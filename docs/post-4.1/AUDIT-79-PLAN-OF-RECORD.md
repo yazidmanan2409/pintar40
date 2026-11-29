@@ -225,3 +225,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - All plants caught; 81 local tests pass.
   - Open before the freeze: the «belum» fixture, L-107, and the L-8 sweep.
   - Sharon is asked to confirm C1 is met by the existing index, and whether C3c needs a learner rather than the Guru.
+- **Sharon (23:02Z):**
+  - C1 is MET by the existing `certificates_one_sealed_replacement`. Her premise is corrected and struck through in her record.
+  - C3c is met by the Guru as the non-owner; no second learner is needed.
+  - She verifies the rest at the freeze.
