@@ -1,4 +1,18 @@
-# Revised evaluation proposal: G, S and H (Bob, 30 Nov 2026), for the owner's approval
+# Revised evaluation proposal: G, S and H (Bob, 30 Nov 2026)
+
+**APPROVED WITH CONDITIONS (ruling 109, 30 Nov):**
+- **H0:** approved now. Baseline counting on normal work.
+- **H1:** 2 working days, **no earlier than 11 Dec**, after E1's measurement ends, and only with Sharon's clearance.
+- **G:** the 2-run screening after 10 Dec, with Sharon's clearance.
+- **S:** passive logging only, with no subagent run just to measure.
+- **Conditions:**
+  - direct lines never bypass governance authority, gates, independent verification or owner rulings;
+  - immediate escalation stays for security, blockers, failed verification, stops and owner matters;
+  - batching never delays dependent work;
+  - **fewer wakes is not the same as fewer tokens**: H is adopted permanently only once a token benefit is measured;
+  - records stay concise.
+
+---
 
 **Owner's decision of 30 Nov (ruling 108):**
 - rejected: claude-mem, Find Skills, the third-party Agent Skills, Caveman;
@@ -15,7 +29,7 @@
 
 ## 1 · H: what the existing arrangement already shows (desk analysis, at no cost)
 
-Source: Bob's own outgoing and incoming messages, 30 Nov 22:00–23:40Z, counted from this session's record. It is approximate.
+Source: Bob's own outgoing and incoming messages, ~~30 Nov 22:00–23:40Z~~ **29 Nov 22:00–23:40 UTC (= 30 Nov 05:00–06:40 WIB)**, counted from this session's record. It is approximate. *(Corrected at the owner's point 7: the UTC times had been given the WIB date.)*
 
 | Observation | Count |
 |---|---|
@@ -23,7 +37,7 @@ Source: Bob's own outgoing and incoming messages, 30 Nov 22:00–23:40Z, counted
 | …of which **pure relays** (one specialist's words forwarded to another) | **~15** |
 | Messages that woke Bob | ~25 |
 | Sessions woken per relay | **2**: the sender's message wakes Bob, and Bob's forward wakes the recipient |
-| Bursts | 11 messages in 22:30–22:41Z |
+| Bursts | 11 messages in 22:30–22:41 UTC, 29 Nov |
 | Rework from crossed messages | 3 (a freeze reported then retracted; gate states re-sent after they had opened; a retargeted dispatch) |
 
 **Causes:**
