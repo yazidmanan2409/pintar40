@@ -159,3 +159,12 @@ Bob paces the work. The usage allowance is shared by every session.
   - Sharon PASS at `c3824c3a`. PR ci 45792146106: success. Merged at `a72203d8`.
   - **Main's ci 45798622469 on `a72203d8`: success (10:49:02Z).** The Agent Skills implementation phase is CLOSED.
   - **CHECKPOINT CLEAN. The long-weekend pause began at 10:51Z** (rulings 105 and 106). It resumes only on the owner's instruction, from `BOB-RESUME.md`.
+
+## Resumption · 30 Nov 2026 (ruling 107 as amended)
+- **Bob's check at 05:00 WIB (22:00Z):**
+  - main is still `a72203d8`; ci 45798622469 **success**; no newer ci run on main;
+  - during the pause only the scheduled read-only jobs ran (production watch: skipped; offsite backup: skipped; daily spend: success);
+  - staging at 311 and production at 111, untouched.
+- **Clean, so the team was released at 05:01 WIB.** Resume messages went to Second Eye, Daisy, Sharon and the audit builder; the 05:10 duplicates are disabled.
+- **AR-79 resumes with AR-A** (`BOB-RESUME.md`). The driver resumes at 07:00 WIB.
+
