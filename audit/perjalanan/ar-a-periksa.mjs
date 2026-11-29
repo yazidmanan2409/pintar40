@@ -80,17 +80,19 @@ export function pemeriksa(j) {
     await page.goto(`${APP}/belajar/${T}/sertifikat`); await tunggu();
     const teks = await page.locator("main").first().innerText().catch(() => "");
     const nomor = nomorDikenal.find((n) => teks.includes(n)) ?? null;
-    return { nomor, keadaan: keadaanDari(teks.split(/Periksa keaslian|Check authenticity/)[0]) };
+    // a valid certificate's page names no state: it shows the certificate, with no review, revoked or replaced banner;
+    // that is read as BERLAKU, said to be implied (the words before «Periksa keaslian», whose own line is not a state)
+    const k = keadaanDari(teks.split(/Periksa keaslian|Check authenticity/)[0]);
+    return { nomor, keadaan: k === "TIDAK_TERBACA" && nomor ? "BERLAKU" : k, tersirat: k === "TIDAK_TERBACA" && !!nomor };
   }
 
-  /** the holder's list: the row for each known number */
-  async function pemegangDaftar(nomorDikenal) {
+  /** the holder's list: its rows carry no number, only the assignment's link and a pill; the pills of the rows that
+   *  open this assignment's certificate page */
+  async function pemegangDaftar(T) {
     await page.goto(`${APP}/belajar/sertifikat`); await tunggu();
-    const out = {};
-    for (const n of nomorDikenal) {
-      const b = page.locator("a, li, tr, [role=row]", { hasText: n }).first();
-      out[n] = (await b.count()) ? keadaanDari(await b.innerText()) : "TIDAK_ADA_BARIS";
-    }
+    const baris = page.locator(`a[href$="/belajar/${T}/sertifikat"]`);
+    const out = [];
+    for (let i = 0; i < await baris.count(); i++) out.push(keadaanDari(await baris.nth(i).innerText()));
     return out;
   }
 
@@ -101,6 +103,7 @@ export function pemeriksa(j) {
   async function a1(titik, adminOrang, orangs, T, foto) {
     const rekam = Object.fromEntries(orangs.map((o) => [o.person, catatan(o)]));
     const baca = {};
+    const daftar = {};
     for (const o of orangs) for (const c of rekam[o.person]) baca[c.nomor] = { orang: o.nama, harap: c.harap, token: c.token };
     await masukEmail(j, adminOrang); await lewatiTur(j);
     for (const o of orangs) for (const c of rekam[o.person]) baca[c.nomor].admin = await admin(c.nomor, o.nama.split(" ")[0]);
@@ -111,9 +114,8 @@ export function pemeriksa(j) {
       const nomor = rekam[o.person].map((c) => c.nomor);
       const h = await pemegangHalaman(T, nomor);
       if (foto) await foto(`ar-a-${titik}-${o.nama.split(" ")[0].toLowerCase()}`);
-      if (h.nomor) baca[h.nomor].pemegang_halaman = h.keadaan;
-      const d = await pemegangDaftar(nomor);
-      for (const n of nomor) baca[n].pemegang_daftar = d[n];
+      if (h.nomor) { baca[h.nomor].pemegang_halaman = h.keadaan; if (h.tersirat) baca[h.nomor].pemegang_halaman_tersirat = true; }
+      daftar[o.nama] = { pil: await pemegangDaftar(T), rekam: rekam[o.person] };
       await keluar(j);
     }
     for (const [nomor, b] of Object.entries(baca)) {
@@ -121,13 +123,22 @@ export function pemeriksa(j) {
       b.publik_halaman = p.halaman; b.publik_api = p.api;
       // a replaced certificate no longer shows in the holder's list, and the holder's page shows one certificate:
       // a surface that does not show this certificate is not counted (A2 asserts which one the page shows)
-      const terlihat = ["admin", "pemegang_halaman", "pemegang_daftar", "publik_halaman", "publik_api"]
+      const terlihat = ["admin", "pemegang_halaman", "publik_halaman", "publik_api"]
         .filter((k) => b[k] !== undefined && b[k] !== "TIDAK_ADA_BARIS").map((k) => [k, b[k]]);
       const beda = terlihat.filter(([, v]) => v !== b.harap);
       nyatakan("A1", titik, beda.length === 0, { orang: b.orang, nomor, harap: b.harap, permukaan: Object.fromEntries(terlihat),
+        ...(b.pemegang_halaman_tersirat ? { pemegang_halaman_tersirat: true } : {}),
         ...(beda.length ? { berbeda: Object.fromEntries(beda) } : {}) });
     }
-    return baca;
+    // the holder's list: every pill it shows is a state one of the person's certificates holds now, and the current
+    // certificate's state is among them
+    for (const [orang, { pil, rekam: r }] of Object.entries(daftar)) {
+      const harap = r.map((c) => c.harap), kini = r[r.length - 1]?.harap;
+      const asing = pil.filter((x) => !harap.includes(x));
+      nyatakan("A1-daftar", titik, pil.length > 0 && asing.length === 0 && pil.includes(kini),
+        { orang, pil_daftar: pil, harap_per_sertifikat: Object.fromEntries(r.map((c) => [c.nomor, c.harap])), ...(asing.length ? { asing } : {}) });
+    }
+    return { sertifikat: baca, daftar: Object.fromEntries(Object.entries(daftar).map(([k, v]) => [k, v.pil])) };
   }
 
   /**
@@ -138,7 +149,7 @@ export function pemeriksa(j) {
     await masukEmail(j, orang); await lewatiTur(j);
     const pintu = [
       ["hasil", `/belajar/${T}/hasil`, () => page.getByRole("link", { name: /^(Lihat sertifikat|See the certificate)/ }).first()],
-      ["daftar", "/belajar/sertifikat", () => page.locator("a", { hasText: new RegExp(`${baru}|${lama}`) }).first()],
+      ["daftar", "/belajar/sertifikat", () => page.locator(`a[href$="/belajar/${T}/sertifikat"]`).first()],
     ];
     for (const [nama, url, tautan] of pintu) {
       await page.goto(`${APP}${url}`); await tunggu();
