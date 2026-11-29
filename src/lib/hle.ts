@@ -885,6 +885,20 @@ export type HleEvent =
   | "sertifikat.periksa.arti"
   | "sertifikat.cetak"
   | "sertifikat.salin"
+  | "sertifikat.tidak_ada.judul"
+  | "sertifikat.tidak_ada.arti"
+  | "sertifikat.belum.arti"
+  | "sertifikat.ganti.hasil_dihitung_ulang"
+  | "sertifikat.ganti.keadaan.DITINJAU"
+  | "sertifikat.ganti.keadaan.DIKONFIRMASI"
+  | "sertifikat.panel.judul"
+  | "sertifikat.menggantikan"
+  | "sertifikat.buka_periksa"
+  | "sertifikat.a4.judul"
+  | "sertifikat.a4.arti"
+  | "sertifikat.status.tidak_terbaca"
+  | "sertifikat.fakta.terbit"
+  | "sertifikat.fakta.dikonfirmasi"
   | "sertifikat.tersalin"
   | "sertifikat.disiapkan.judul"
   | "sertifikat.disiapkan.arti"
@@ -4814,7 +4828,7 @@ const table: Table = {
   "sertifikat.ganti.berubah": { default: "Perbandingan", en: "Comparison" },
   "sertifikat.ganti.berbeda": { default: "berbeda", en: "different" },
   "sertifikat.ganti.hasil": { default: "Hasil", en: "Result" },
-  "sertifikat.ganti.hasil_arti": { default: "Tetap seperti di sertifikat ini; tidak pernah dihitung ulang.", en: "As on this certificate; never recalculated." },
+  "sertifikat.ganti.hasil_arti": { default: "Tetap seperti di sertifikat ini. Penerbitan ulang tidak menghitung ulang hasil.", en: "As on this certificate. Reissuing doesn't recalculate the result." },
   "sertifikat.ganti.sama_kata": { default: "sama", en: "same" },
   "sertifikat.ganti.alasan": { default: "Alasan penerbitan ulang", en: "Reason for reissuing" },
   "sertifikat.ganti.alasan.arti": { default: "10 sampai 300 karakter. Tercatat bersama sertifikat pengganti dan di jejak audit sekolah. Alasan ini tidak ditampilkan di halaman pemeriksaan.", en: "10 to 300 characters. Recorded with the replacement and in the school's audit trail. The reason is not shown on the check page." },
@@ -4886,12 +4900,26 @@ const table: Table = {
   "hasil.percobaan_ke": { default: "Kesempatan ke-{n}", en: "Attempt {n}" },
   "sertifikat.tanggal": { default: "Tanggal terbit", en: "Issue date" },
   "sertifikat.periksa.judul": { default: "Periksa keaslian", en: "Check it is genuine" },
-  "sertifikat.periksa.arti": { default: "Pindai kode ini atau buka tautannya. Halaman itu memastikan sertifikat ini benar diterbitkan dan masih berlaku.", en: "Scan this code or open the link. That page confirms this certificate was genuinely issued and is still valid." },
+  "sertifikat.periksa.arti": { default: "Pindai kode ini atau buka tautannya. Halaman itu menunjukkan apakah sertifikat ini benar diterbitkan dan bagaimana keadaannya sekarang.", en: "Scan this code or open the link. That page shows whether this certificate was genuinely issued and what its status is now." },
   "sertifikat.cetak": { default: "Cetak atau simpan PDF", en: "Print or save as PDF" },
-  "sertifikat.salin": { default: "Salin tautan verifikasi", en: "Copy verification link" },
+  "sertifikat.salin": { default: "Salin tautan pemeriksaan", en: "Copy the check link" },
+  "sertifikat.tidak_ada.judul": { default: "Hasil ini tidak menghasilkan sertifikat", en: "This result doesn't lead to a certificate" },
+  "sertifikat.tidak_ada.arti": { default: "Hasil Anda tetap tersimpan dan bisa dilihat kapan saja.", en: "Your result is kept, and you can see it at any time." },
+  "sertifikat.belum.arti": { default: "Sertifikat diterbitkan setelah Anda lulus Uji Penguasaan ini.", en: "A certificate is issued once you pass this Mastery Check." },
+  "sertifikat.ganti.hasil_dihitung_ulang": { default: "Hasilnya sudah dihitung ulang ({asli} → {baru}); sertifikat ini {keadaan}.", en: "Its result has been recalculated ({asli} → {baru}); this certificate is {keadaan}." },
+  "sertifikat.ganti.keadaan.DITINJAU": { default: "sedang ditinjau", en: "under review" },
+  "sertifikat.ganti.keadaan.DIKONFIRMASI": { default: "dikonfirmasi berlaku", en: "confirmed valid" },
+  "sertifikat.panel.judul": { default: "Sertifikat {nomor}", en: "Certificate {nomor}" },
+  "sertifikat.menggantikan": { default: "Menggantikan sertifikat {nomor}.", en: "Replaces certificate {nomor}." },
+  "sertifikat.buka_periksa": { default: "Buka halaman pemeriksaan", en: "Open the check page" },
+  "sertifikat.a4.judul": { default: "Sertifikat · A4", en: "Certificate · A4" },
+  "sertifikat.a4.arti": { default: "Sertifikat yang sama, diatur untuk kertas A4.", en: "The same certificate, laid out for A4 paper." },
+  "sertifikat.status.tidak_terbaca": { default: "Keadaannya belum dapat ditampilkan sekarang. Muat ulang halaman ini sebentar lagi.", en: "Its status can't be shown right now. Reload this page in a moment." },
+  "sertifikat.fakta.terbit": { default: "Diterbitkan atas hasil {asli} · Lulus.", en: "Issued on a result of {asli} · Passed." },
+  "sertifikat.fakta.dikonfirmasi": { default: "Sekolah Anda sudah meninjaunya: sertifikat ini tetap berlaku.", en: "Your school has reviewed it: this certificate remains valid." },
   "sertifikat.tersalin": { default: "Tautan tersalin", en: "Link copied" },
   "sertifikat.disiapkan.judul": { default: "Sertifikat Anda sedang disiapkan", en: "Your certificate is being prepared" },
-  "sertifikat.disiapkan.arti": { default: "Hasil Uji Penguasaan Anda sudah memenuhi syarat. Sertifikat akan muncul di sini, lengkap dengan nomor dan tautan pemeriksaannya, setelah diterbitkan.", en: "Your Mastery Check result meets the requirement. The certificate will appear here, with its number and verification link, once it has been issued." },
+  "sertifikat.disiapkan.arti": { default: "Anda lulus Uji Penguasaan. Sertifikat akan muncul di sini, lengkap dengan nomor dan tautan pemeriksaannya, setelah diterbitkan.", en: "You passed the Mastery Check. The certificate will appear here, with its number and verification link, once it has been issued." },
   "sertifikat.disiapkan.tenang": { default: "Tidak ada yang perlu dilakukan. Halaman ini memeriksa lagi setiap kali dibuka.", en: "There is nothing you need to do. This page checks again each time it opens." },
   "sertifikat.disiapkan.hasil": { default: "Lihat hasil Uji Penguasaan", en: "See your Mastery Check result" },
   "sertifikat.dicabut.judul": { default: "Sertifikat ini sudah dicabut oleh penerbitnya", en: "This certificate has been revoked by its issuer" },
@@ -8029,7 +8057,7 @@ const table: Table = {
   "tidak_ada.judul": { default: "Halaman ini tidak ada", en: "This page does not exist" },
   "tidak_ada.arti": { default: "Alamatnya mungkin keliru, atau halaman ini sudah dipindahkan.", en: "The address may be mistyped, or the page may have moved." },
   "mengajar.instrumen.sertifikat": { default: "Sertifikat", en: "Certificate" },
-  "mengajar.instrumen.sertifikat.arti": { default: "Diterbitkan sekolah bila murid memenuhi capaian; bisa diperiksa siapa pun lewat tautan.", en: "Issued by the school when a student meets the standard; anyone can check it through its link." },
+  "mengajar.instrumen.sertifikat.arti": { default: "Diterbitkan sekolah bila murid lulus Uji Penguasaan; bisa diperiksa siapa pun lewat tautan.", en: "Issued by the school when a student passes the Mastery Check; anyone can check it through its link." },
   "mengajar.percobaan": { default: "kesempatan", en: "attempt" },
   "mengajar.cepat.eyebrow": { default: "Uji Cepat", en: "Quick Assessment" },
   "mengajar.cepat.judul": { default: "Uji Cepat", en: "Quick Assessment" },

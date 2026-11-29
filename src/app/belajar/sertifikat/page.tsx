@@ -11,6 +11,7 @@ import { BarisLingkup } from "@/components/bukti";
 import { myCertificates, institutionNames, tugasSertifikatSaya, certificateForSession, type CertificateRow } from "@/lib/sertifikat";
 import KakiPintar from "@/components/KakiPintar";
 import { petaSesi } from "@/components/sertifikat/asalSertifikat";
+import { tinjauanDariBacaan } from "@/lib/sertifikat-kontrak";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolahBanyak } from "@/lib/zona-sekolah";
@@ -61,24 +62,27 @@ export default async function DaftarSertifikat() {
   // (a new school year, a transfer). Only a row with no sitting of theirs is not
   // a link.
   // the owner's ruling (10 Nov): each certificate's day on its issuing school's clock
-  const [institutions, bySession, tugasDari, zonaDari] = await Promise.all([
+  // AR-A (L-66): a row is titled through ITS OWN sitting (tugasSertifikatSaya), never through the chapter's latest
+  // begun one (my_cycle_state's post_session), which a retake replaces while it is open: the earned certificate kept its
+  // date and status and lost its title. The assignment that sitting belongs to, when it is still the learner's, titles it.
+  const [institutions, assignments, tugasDari, zonaDari] = await Promise.all([
     institutionNames(rows.map((r) => r.institution_id)),
-    rows.length === 0
-      ? Promise.resolve(petaSesi([]))
-      : engine.myAssignments(db).then(async (assignments) =>
-          petaSesi(await Promise.all(assignments.filter((a) => a.post_test_assignment).map(async (assignment) => ({
-            assignment,
-            postSession: (await engine.cycleState(db, assignment.learning_assignment_id).catch(() => null))?.post_session ?? null,
-          }))))),
+    rows.length === 0 ? Promise.resolve([]) : engine.myAssignments(db).catch(() => []),
     tugasSertifikatSaya(rows.map((r) => r.session_id)),
     zonaSekolahBanyak(db, rows.map((r) => r.institution_id)),
   ]);
+  const bySession = petaSesi(rows.flatMap((r) => {
+    const assignment = assignments.find((a) => a.post_test_assignment && a.learning_assignment_id === tugasDari.get(r.session_id));
+    return assignment ? [{ assignment, postSession: r.session_id }] : [];
+  }));
 
   // C1w (O41-19, Daisy §C1·N1): an issued certificate under review after its result was recalculated reads «Sedang
-  // ditinjau» in place of «Berlaku» (the learner's own read, sertifikat_saya_ditinjau; a refused read claims nothing)
-  const ditinjau = new Set((await Promise.all(rows.filter((r) => r.status === "ISSUED").map(async (r) =>
-    ((await db.rpc("sertifikat_saya_ditinjau", { p_session: r.session_id }).then((x) => x.data, () => false)) === true ? r.id : null))))
-    .filter((x): x is string => x !== null));
+  // ditinjau» in place of «Berlaku» (the learner's own read, sertifikat_saya_ditinjau).
+  // AR-A (Sharon §11(1); Daisy ARA-KATA §11): the read has three states (tinjauanDariBacaan). Only TIDAK says «Berlaku»;
+  // a read that fails claims nothing: no pill, one quiet line in the row.
+  const tinjauan = new Map(await Promise.all(rows.filter((r) => r.status === "ISSUED").map(async (r) =>
+    [r.id, await db.rpc("sertifikat_saya_ditinjau", { p_session: r.session_id }).then((x) => tinjauanDariBacaan(x), () => tinjauanDariBacaan(null))] as const)));
+  const ditinjau = new Set([...tinjauan].filter(([, k]) => k === "YA").map(([id]) => id));
   const institution = rows.length > 0 ? institutions.get(rows[0].institution_id) ?? null : null;
   // Daisy (bcecb425, B12): a certificate whose chapter is no longer assigned keeps its own title, the course sealed on
   // it when it was issued, read by my_certificate (the list's columns stay the ten Q-11 names). Only those rows ask
@@ -103,7 +107,9 @@ export default async function DaftarSertifikat() {
           <div className="pin-list">
             {rows.map((row) => {
               const meta = bySession.get(row.session_id);
-              const pill = (
+              const pill = tinjauan.get(row.id) === "TIDAK_TAHU" ? (
+                <span className="pin-meta" data-tinjauan-tidak-terbaca="">{s("sertifikat.status.tidak_terbaca")}</span>
+              ) : (
                 <span className={`pin-pill ${ditinjau.has(row.id) ? "pin-neutral" : PILL[row.status]}`} data-ditinjau={ditinjau.has(row.id) ? "" : undefined}>
                   {s(ditinjau.has(row.id) ? "sertifikat.status.DITINJAU" : `sertifikat.status.${row.status}` as HleEvent)}
                 </span>

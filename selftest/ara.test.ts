@@ -156,11 +156,21 @@ export const araTests: SelfTest[] = [
         const hibah = psql(`select coalesce(string_agg(a.privilege_type, ','), '') from pg_proc p, aclexplode(p.proacl) a
             where p.oid = 'public.sertifikat_saya_ditinjau(uuid)'::regprocedure and a.grantee = 'authenticated'::regrole`);
         psql(`revoke execute on function public.sertifikat_saya_ditinjau(uuid) from authenticated`);
-        let daftarGagal = "";
-        try { daftarGagal = teks(await halaman(`/belajar/sertifikat`)); } finally {
+        let daftarGagal = "", halamanGagal = "";
+        try {
+          daftarGagal = teks(await halaman(`/belajar/sertifikat`));
+          halamanGagal = tersusun(await halaman(`/belajar/${t1}/sertifikat`));
+        } finally {
           if (hibah.includes("EXECUTE")) psql(`grant execute on function public.sertifikat_saya_ditinjau(uuid) to authenticated`);
         }
         c.expect(!/\bBerlaku\b/.test(daftarGagal.slice(daftarGagal.indexOf("lewat tautannya sendiri."))), "unknown review: with the review read failing, the list says «Berlaku»");
+        // Sharon §11(1)(a)/(b): the certificate page decides from the same three states: the quiet line on screen and no
+        // state banner; the print keeps CI-1b's review line under TIDAK_TAHU
+        c.expect(daftarGagal.includes(kata("sertifikat.status.tidak_terbaca", "id")), "unknown review: the list row has no quiet line in place of the pill");
+        c.expect(teks(halamanGagal).includes(kata("sertifikat.status.tidak_terbaca", "id")) && !/data-ditinjau=""/.test(halamanGagal),
+          "unknown review: the certificate page does not say its state cannot be shown, or claims one");
+        c.expect(/<p [^>]*class="[^"]*pin-noprint[^"]*"[^>]*data-tinjauan-tidak-terbaca/.test(halamanGagal), "unknown review: the quiet line would print");
+        c.expect(/data-cetak-ditinjau=""/.test(halamanGagal), "unknown review: the print lost CI-1b's review line (it must not fail open)");
 
         // ---- the admin panel: L-108 heading, L-70 the recalculation, then L-109 the confirmed line
         const admin0 = await masuk(asal, BOOT_ADMIN, `MENGELOLA:${inst}`);

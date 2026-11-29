@@ -21,7 +21,7 @@ import AksiCetak from "@/components/sertifikat/AksiCetak";
 import { PemberitahuanCetak, BarisDitinjauCetak } from "@/components/sertifikat/CetakKeadaan";
 import SegarkanKeadaan from "@/components/sertifikat/SegarkanKeadaan";
 import type { KonteksSertifikat } from "@/lib/sertifikat-lembar";
-import { tinjauanDariBacaan, type KeadaanTinjauan } from "@/lib/sertifikat-kontrak";
+import { tinjauanDariBacaan, keadaanSertifikat, type KeadaanTinjauan } from "@/lib/sertifikat-kontrak";
 import {
   certificateForSession, myCertificates, institutionNames, replacementFor, issueIfEligible,
   rendersCredential, rendersVerification, layoutFor, tugasSertifikatSaya,
@@ -108,13 +108,31 @@ export default async function SertifikatTugas({ params }: { params: Promise<{ tu
 
   // V-6a closed: a passed, certifying session that has no sealed certificate yet
   // asks the system to issue one on every load (doc 04 §7's retry clause).
-  let detail = await certificateForSession(sessionId).catch(() => null);
-  const passed = (await engine.outcome(db, sessionId).catch(() => null))?.lulus === true;
-  if (passed && (!detail || !rendersCredential(detail.status))) {
-    await issueIfEligible(sessionId);
-    detail = await certificateForSession(sessionId).catch(() => null);
+  // AR-A (L-66): while a retake is open, the chapter's latest sitting has neither a result nor a certificate yet; the
+  // list links here by the certificate's own sitting, so the learner's own certificate of this chapter opens
+  let sesi = sessionId;
+  let detail = await certificateForSession(sesi).catch(() => null);
+  let hasil = await engine.outcome(db, sesi).catch(() => null);
+  if (!detail && !hasil) {
+    const milik = await lama();
+    if (milik && milik !== sesi) {
+      sesi = milik;
+      detail = await certificateForSession(sesi).catch(() => null);
+      hasil = await engine.outcome(db, sesi).catch(() => null);
+    }
   }
-  if (!detail && !passed) return <Refusal locale={locale} />;
+  const passed = hasil?.lulus === true;
+  let jawabTerbit: string | null = null;
+  if (passed && (!detail || !rendersCredential(detail.status))) {
+    jawabTerbit = await issueIfEligible(sesi);
+    detail = await certificateForSession(sesi).catch(() => null);
+  }
+  // AR-A (L-44, L-16; Daisy ARA-KATA §2): a finished sitting of the learner's own with no certificate is told what it
+  // is, by the one authority the result page uses (keadaanSertifikat): being prepared only while one can still come (a
+  // pass the database has not refused: no key yet, a failed seal); otherwise not passed yet (a certifying sitting) or
+  // no certificate at all (not certifying, or its evidence is not OFFICIAL, INV-20). An unfinished sitting: the refusal.
+  if (!detail && !hasil) return <Refusal locale={locale} />;
+  const keadaan = keadaanSertifikat(detail) ?? (passed && jawabTerbit !== "not_eligible" ? "DISIAPKAN" : null);
 
   const all = await myCertificates();
   const row = detail ? all.find((c) => c.id === detail!.certificate_id) ?? null : null;
@@ -147,11 +165,27 @@ export default async function SertifikatTugas({ params }: { params: Promise<{ tu
         <main id="isi" tabIndex={-1} className="pin-col">
           {back}
           <section className="pin-pending">
-            <div className="pin-dots" aria-hidden="true"><i /><i /><i /></div>
-            <p className="pin-eyebrow">{course}</p>
-            <h2>{s("sertifikat.disiapkan.judul")}</h2>
-            <p>{s("sertifikat.disiapkan.arti")}</p>
-            <p>{s("sertifikat.disiapkan.tenang")}</p>
+            {keadaan === "DISIAPKAN" ? (
+              <>
+                <div className="pin-dots" aria-hidden="true"><i /><i /><i /></div>
+                <p className="pin-eyebrow">{course}</p>
+                <h2>{s("sertifikat.disiapkan.judul")}</h2>
+                <p>{s("sertifikat.disiapkan.arti")}</p>
+                <p>{s("sertifikat.disiapkan.tenang")}</p>
+              </>
+            ) : hasil?.bersertifikasi === true && !passed ? (
+              <>
+                <p className="pin-eyebrow">{course}</p>
+                <h2>{s("sertifikat.judul")}</h2>
+                <p>{s("sertifikat.belum.arti")}</p>
+              </>
+            ) : (
+              <>
+                <p className="pin-eyebrow">{course}</p>
+                <h2>{s("sertifikat.tidak_ada.judul")}</h2>
+                <p>{s("sertifikat.tidak_ada.arti")}</p>
+              </>
+            )}
             <div className="pin-actions">
               <Link className="pin-btn" href={`/belajar/${tugas}/hasil`}>
                 {s("sertifikat.disiapkan.hasil")}
@@ -216,6 +250,12 @@ export default async function SertifikatTugas({ params }: { params: Promise<{ tu
       <CangkangPengalaman locale={locale} current="sertifikat" />
       <main id="isi" tabIndex={-1} className="pin-col">
         {back}
+
+        {/* AR-A (Sharon §11(1); Daisy ARA-KATA §11): a review the page cannot read claims no state on screen; one quiet
+            line stands where the banner would be. Screen only: the print keeps CI-1b's review line (barisDitinjau). */}
+        {tinjauan === "TIDAK_TAHU" ? (
+          <p className="pin-meta pin-noprint" role="status" data-tinjauan-tidak-terbaca="">{s("sertifikat.status.tidak_terbaca")}</p>
+        ) : null}
 
         {ditinjau ? (
           <div className="pin-banner pin-neutral pin-noprint" role="status" data-ditinjau="">
@@ -288,12 +328,15 @@ export default async function SertifikatTugas({ params }: { params: Promise<{ tu
             <div className="pin-actions pin-noprint">
               <AksiCetak label={s("sertifikat.cetak")} judulBerkas={judulBerkas} />
               <SalinTautan url={verificationUrl!} locale={locale} />
+              {/* AR-A (L-86; Daisy ARA-KATA §8): the check page, one click away; the address stays as text on the card */}
+              <a className="pin-btn" href={verificationUrl!}>{s("sertifikat.buka_periksa")}</a>
             </div>
 
             <div className="pin-head pin-noprint" style={{ marginTop: "var(--space-9)" }}>
-              <p className="pin-eyebrow pin-noprint">{s("sertifikat.cetak.eyebrow")}</p>
-              <h2 className="pin-h1 pin-noprint">{s("sertifikat.cetak.judul")}</h2>
-              <p className="pin-intro pin-noprint">{s("sertifikat.cetak.arti")}</p>
+              {/* AR-A (L-103; Daisy ARA-KATA §9): the heading, then one line; the preview below is out of the accessibility
+                  tree (LembarA4), so a screen reader hears the certificate once */}
+              <h2 className="pin-h1 pin-noprint">{s("sertifikat.a4.judul")}</h2>
+              <p className="pin-intro pin-noprint">{s("sertifikat.a4.arti")}</p>
             </div>
             {/* CI-1b: under review, the printed certificate carries one fixed line above it (print-only, in the well) */}
             <LembarA4 atas={barisDitinjau}>
