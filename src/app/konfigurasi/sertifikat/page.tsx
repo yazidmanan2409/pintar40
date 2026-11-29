@@ -277,7 +277,7 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
             </dl>
             {dipilih.status === "ISSUED" ? (
               <>
-                <h3>{s("sertifikat.cabut.judul")}</h3>
+                <h3 className="pin-panel-bagian">{s("sertifikat.cabut.judul")}</h3>
                 <FormCabut locale={locale} id={dipilih.id} nomor={dipilih.certificate_number} />
                 {ganti ? <FormTerbitUlang locale={locale} id={dipilih.id} pratinjau={ganti} /> : null}
               </>

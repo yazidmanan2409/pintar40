@@ -4117,3 +4117,6 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 #pin-sertifikat-koleksi .pin-tabel th, #pin-sertifikat-koleksi .pin-tabel td { padding-inline: var(--space-3); }
 #pin-sertifikat-koleksi .pin-tabel thead th { white-space: normal; }
 #pin-sertifikat-koleksi .pin-tabel .pin-tabel-nama { min-width: 0; }
+/* AR-A (L-108; Daisy §5): «Cabut sertifikat» opens the panel's first section, set apart from the facts above as
+   «Terbitkan ulang» is from it (.pin-ganti) */
+.pin-panel-bagian { margin-top: var(--space-5); border-top: var(--border-hairline) solid var(--line); padding-top: var(--space-4); }

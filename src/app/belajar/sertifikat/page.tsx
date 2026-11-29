@@ -87,7 +87,9 @@ export default async function DaftarSertifikat() {
   // Daisy (bcecb425, B12): a certificate whose chapter is no longer assigned keeps its own title, the course sealed on
   // it when it was issued, read by my_certificate (the list's columns stay the ten Q-11 names). Only those rows ask
   const tersegel = new Map((await Promise.all(rows.filter((r) => !bySession.get(r.session_id)).map(async (r) =>
-    [r.session_id, await certificateForSession(r.session_id).catch(() => null)] as const))));
+    // AR-A (L-8 sweep, Sharon C4): each row by its own id, so a replaced certificate keeps its own sealed title (the
+    // session's read alone now gives the chain's end)
+    [r.id, await certificateForSession(r.session_id, r.id).catch(() => null)] as const))));
 
   return (
     <>
@@ -121,9 +123,9 @@ export default async function DaftarSertifikat() {
               const isi = (
                 <>
                   <span className="pin-eyebrow">
-                    {meta ? `${meta.subject} · ${meta.grade}` : (tersegel.get(row.session_id)?.course_subject_as_issued ?? s("sertifikat.judul"))}
+                    {meta ? `${meta.subject} · ${meta.grade}` : (tersegel.get(row.id)?.course_subject_as_issued ?? s("sertifikat.judul"))}
                   </span>
-                  <span className="pin-title">{meta?.title ?? tersegel.get(row.session_id)?.course_title_as_issued ?? s("sertifikat.judul")}</span>
+                  <span className="pin-title">{meta?.title ?? tersegel.get(row.id)?.course_title_as_issued ?? s("sertifikat.judul")}</span>
                   {/* Daisy (bcecb425, B12): the status is said once, in the row's meta (it was drawn a second time after it) */}
                   <span className="pin-rowmeta">
                     <span className="pin-num">{when}</span>
