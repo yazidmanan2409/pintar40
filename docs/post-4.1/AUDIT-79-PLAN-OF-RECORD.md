@@ -203,3 +203,8 @@ Bob paces the work. The usage allowance is shared by every session.
   - L-44/L-16, L-66 and L-82 are **confirmed** by their walks in the tests.
   - L-107 is measured in the L-8 sweep.
   - The build proceeds in Sharon's order. Only the §3 figure strings wait on Daisy's C3a.
+- **AR-A words complete** (22:39Z): Sharon has met both word conditions.
+  - C3a: Daisy §13 `180a41b5`, counts «{b} dari {t} soal», with no learner percentage.
+  - C3b: §12 `ad2d5694`, the neutral clause.
+  - Nothing is on hold; the build proceeds under C1–C4, C3c, C4a and §5. Sharon verifies at the freeze.
+  - Z-UX's «sasaran» workflow input is cleared with V1 and V2 (`a785ccfc`).
