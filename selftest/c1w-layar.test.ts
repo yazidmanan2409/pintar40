@@ -64,7 +64,7 @@ const teks = (html: string) => tersusun(html).replace(/<!-- -->/g, "").replace(/
   .replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ");
 const ke = (r: Response) => (r.headers.get("location") ?? "").replace(/&amp;/g, "&");
 /** A form of a rendered page, found by a mark it holds, as a browser sends it: its hidden fields, then `isi`. */
-function formDengan(html: string, penanda: string, isi: Record<string, string>): Record<string, string> | string {
+export function formDengan(html: string, penanda: string, isi: Record<string, string>): Record<string, string> | string {
   const bentuk = tersusun(html).split(/<form\b/).slice(1).map((b) => b.split(/<\/form>/)[0]).filter((b) => b.includes(penanda));
   if (bentuk.length !== 1) return `${bentuk.length} form(s) hold ${penanda}`;
   const out: Record<string, string> = {};
