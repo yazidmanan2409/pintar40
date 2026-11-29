@@ -167,4 +167,15 @@ Bob paces the work. The usage allowance is shared by every session.
   - staging at 311 and production at 111, untouched.
 - **Clean, so the team was released at 05:01 WIB.** Resume messages went to Second Eye, Daisy, Sharon and the audit builder; the 05:10 duplicates are disabled.
 - **AR-79 resumes with AR-A** (`BOB-RESUME.md`). The driver resumes at 07:00 WIB.
+- **AR-A pre-build (Second Eye, 22:13Z):**
+  - The walk was re-confirmed on `a72203d8`, a fresh production build. Every pre-pause observation holds: L-68, L-70, L-86, L-103, L-106, L-107, L-108, L-109, plus the list's fail-open review read.
+  - 14 dependent screens: 9 walked; 5 are walked through their red-first tests, because the session's permission guard refused the local walk fixtures. Second Eye did not work around it.
+  - L-44, L-16, L-66 and L-82 are walked by their red-first tests in the selftest harness. Z-UX's `ar-a.mjs` also walks `/belajar/sertifikat` and `/api/verifikasi`.
+- **Bob's decisions (22:15Z):**
+  - **(a)** AR-A reads the result in force through **CI-1's existing SQL helper** (it reads `hasil_murid_id`) plus the review rows, with no new helper. **AR-C later builds on that same helper, not a second one** (fix once, at its one authority).
+  - **(b)** L-106 (`my_certificate` reaching the chain's current end), the panel (L-70, L-108, L-109) and the three facts' read go to **Sharon's pre-build review** before any code that touches them.
+  - **Build order:**
+    - red-first tests may be written now;
+    - string changes follow Daisy's committed §11 reconciliation (words before code);
+    - RPC and panel changes follow Sharon's pre-build PASS.
 
