@@ -100,6 +100,26 @@ One sentence for every state, on screen and on paper. It makes no claim about st
 - **L-66** (the list loses the chapter title while a retake is open): the list reads the certificate's own sitting, so the existing title shows. The words are unchanged.
 - **L-107** (the table at 1280): layout only. The long «Dikonfirmasi setelah dihitung ulang · {alasan}» note wraps under the badge, or moves to the selected row's panel. The words are unchanged.
 
-## 11 · Second Eye's walked strings
+## 11 · Second Eye's walked strings (main `a72203d8`, 29 Nov 22:13Z): reconciled
 
-*Pending.* When they come, each string is matched against §1–§10 here, and anything not covered gets words before code.
+- **Everything §1–§10 names was walked as the «now» column states.** Second Eye uses these words verbatim.
+- **§8's optional rename is confirmed:** `sertifikat.salin` becomes «Salin tautan pemeriksaan» / «Copy the check link». It matches «Periksa keaslian» and «halaman pemeriksaan», and the new link sits right beside it, so the two should use the same noun.
+- **§5 L-108, clarified:** the panel heading «Sertifikat {nomor}» carries the number. The Cabut section's heading drops it and becomes plain «Cabut sertifikat» (the existing `sertifikat.cabut.judul`), so the number isn't said twice.
+
+**The four strings walked but not covered here:**
+
+| # | String | Decision |
+|---|---|---|
+| 1 | **The learner list's pill says «Berlaku» when the review read fails** (Sharon's carried AR-A item: an unknown review must not claim valid on screen) | **Required. No pill**, because a state word that can't be read shouldn't be shown in a word that looks like one. In its place, a quiet line in the row. New `sertifikat.status.tidak_terbaca`: «Keadaannya belum dapat ditampilkan sekarang. Muat ulang halaman ini sebentar lagi.» / «Its status can't be shown right now. Reload this page in a moment.» **The same applies on the learner's certificate page:** no «Berlaku» claim, and the same line where the state banner would be. The certificate itself still shows, with its check text (§1), which makes no state claim, so the QR leads to the truth. |
+| 2 | The admin row note «Dikonfirmasi setelah dihitung ulang · {alasan}» (`config.tinjau_sertifikat.dikonfirmasi`) | **Unchanged.** Only its layout moves, for L-107. |
+| 3 | The replaced certificate's banner «Sertifikat ini sudah digantikan dengan yang lebih baru / Penerbit membuat sertifikat pengganti. Gunakan yang baru; yang ini tetap tercatat.» | **Unchanged.** With L-106, «Buka sertifikat yang baru» goes to her own new page, so «Gunakan yang baru» now leads where it says. |
+| 4 | The DITINJAU learner banner «… Selama ditinjau, pemeriksaan sertifikat menyebutnya sedang ditinjau.» | **Unchanged.** It is fact 3 for this state (§3). **The order is fixed:** the banner (the state now) stays first, and facts 1 and 2 follow under the certificate's heading. |
+
+**Still to be seen in the red-first tests, with these words:**
+- L-44/L-16: a non-official pass, «Hasil ini tidak menghasilkan sertifikat»;
+- L-66: the chapter title, with no change of words;
+- L-82: the rendered line.
+
+I'll check them at Daisy's verification of the built batch.
+
+**For Sharon (open):** §3 shows the learner their own two figures ({asli}, {baru}) on the certificate page. They already see both on the result page (`hasil.dikoreksi.asli`). The public check stays scoreless, and nothing in §3 prints.
