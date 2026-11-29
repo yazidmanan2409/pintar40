@@ -208,3 +208,8 @@ Bob paces the work. The usage allowance is shared by every session.
   - C3b: §12 `ad2d5694`, the neutral clause.
   - Nothing is on hold; the build proceeds under C1–C4, C3c, C4a and §5. Sharon verifies at the freeze.
   - Z-UX's «sasaran» workflow input is cleared with V1 and V2 (`a785ccfc`).
+- **AR-A learner screens** (Second Eye, 22:36Z): `ar79/ar-a` `95116200`, strings and UI only.
+  - L-44/L-16, L-86, L-103, L-66 and §11(1) are green locally. The fail-open plant was caught by all four checks.
+  - Held back: the panel, L-106 and the three facts (now unblocked).
+  - Bob ruled that the «belum» branch gets a fixture before the freeze (every branch runs before its freeze).
+  - The ✓ duplication in the L-109 strings is with Daisy.
