@@ -524,6 +524,7 @@ export type HleEvent =
   | "studio.koreksi.galat.cert_review_decided"
   | "studio.koreksi.galat.cert_review_decision_invalid"
   | "studio.koreksi.galat.cert_review_reason_required"
+  | "studio.koreksi.galat.cert_review_result_no_longer_passes"
   | "studio.koreksi.galat.correction_failed"
   | "verifikasi.status.DITINJAU"
   | "verifikasi.status.DITINJAU.arti"
@@ -897,6 +898,15 @@ export type HleEvent =
   | "sertifikat.digantikan.buka"
   | "sertifikat.cetak.eyebrow"
   | "sertifikat.cetak.judul"
+  | "cetak.DICABUT.judul"
+  | "cetak.DICABUT.isi"
+  | "cetak.DIGANTIKAN.judul"
+  | "cetak.DIGANTIKAN.isi"
+  | "cetak.DIGANTIKAN.isi_tanpa_tanggal"
+  | "cetak.bukan_sertifikat"
+  | "cetak.periksa"
+  | "cetak.tanggal_cetak"
+  | "cetak.DITINJAU.baris"
   | "sertifikat.cetak.arti"
   | "nav.belajar"
   | "nav.sertifikat"
@@ -3048,6 +3058,7 @@ export type HleEvent =
   | "aktivasi.ulang.tidak_ketemu"
   | "aktivasi.ulang.akhiran"
   | "aktivasi.ulang.pilih"
+  | "aktivasi.kartu_ulang.tidak_dapat_dipakai"
   | "aktivasi.ulang.alasan"
   | "aktivasi.ulang.hilang"
   | "aktivasi.ulang.rusak"
@@ -3272,6 +3283,12 @@ export type HleEvent =
   | "auth.ke_password"
   | "auth.tutup_tanya"
   | "auth.tutup_go"
+  | "masuk.dibuka_kembali_baru"
+  | "masuk.f6"
+  | "masuk.f6_murid"
+  | "akun.dibuka.kredensial_staf"
+  | "akun.dibuka.kredensial_murid"
+  | "akun.dibuka.kredensial_murid_tautan"
   | "buka_kembali.judul"
   | "buka_kembali.arti"
   | "buka_kembali.identitas"
@@ -4493,6 +4510,8 @@ const table: Table = {
   "studio.koreksi.galat.cert_review_decided": { default: "Peninjauan sertifikat ini sudah diputuskan.", en: "This certificate review has already been decided." },
   "studio.koreksi.galat.cert_review_decision_invalid": { default: "Pilih salah satu: tetap berlaku atau cabut.", en: "Choose one: keep it valid or revoke it." },
   "studio.koreksi.galat.cert_review_reason_required": { default: "Tuliskan alasan keputusan, 10 sampai 300 karakter.", en: "Write the reason for the decision, 10 to 300 characters." },
+  // CI-1 S-1 (ruling 97): Daisy's words (CI1-KATA.md, fb6c0958)
+  "studio.koreksi.galat.cert_review_result_no_longer_passes": { default: "Sertifikat ini tidak dapat dikonfirmasi berlaku: hasilnya setelah dihitung ulang tidak lagi memenuhi kriteria kelulusan. Keputusan yang tersisa adalah «Cabut». Tidak ada yang diubah.", en: "This certificate can't be confirmed as valid: its recalculated result no longer meets the passing criteria. The decision left is «Revoke». Nothing was changed." },
   "studio.koreksi.galat.correction_failed": { default: "Koreksi belum tersimpan. Coba lagi.", en: "The correction was not saved. Try again." },
   // C1w on the screens (Daisy, TINJAUAN-A1-C1W: Q5, Q6, §C1·N1, §C1·N2, C1-B1, C1-B2, C1-R1..R5)
   "verifikasi.status.DITINJAU": { default: "Sedang ditinjau", en: "Under review" },
@@ -4884,6 +4903,21 @@ const table: Table = {
   "sertifikat.cetak.eyebrow": { default: "Pratinjau cetak", en: "Print preview" },
   "sertifikat.cetak.judul": { default: "Sertifikat · A4", en: "Certificate · A4" },
   "sertifikat.cetak.arti": { default: "Satu lembar A4 tegak. Komposisinya tetap pada setiap lebar layar; yang berubah hanya skalanya.", en: "One portrait A4 sheet. The composition is fixed at every screen width; only the scale changes." },
+  // CI-1b (L-105; Daisy, CI1B-KATA.md @cfc65eb6): what a printed copy says when the certificate is not plainly valid.
+  // DICABUT and DIGANTIKAN print a notice in place of the certificate, its headings the public check's own terms
+  // (verifikasi.status.*); DITINJAU prints one line above it. Dates in the certificate's own form («24 November 2026»).
+  "cetak.DICABUT.judul": { default: "Dicabut oleh penerbit", en: "Revoked by the issuer" },
+  "cetak.DICABUT.isi": { default: "Sertifikat {nomor} diterbitkan oleh {sekolah} pada {tanggal_terbit}, lalu dicabut pada {tanggal_cabut}. Sertifikat ini tidak lagi berlaku dan tidak dapat dipakai sebagai bukti.", en: "Certificate {nomor} was issued by {sekolah} on {tanggal_terbit} and revoked on {tanggal_cabut}. It is no longer valid and cannot be used as evidence." },
+  "cetak.DIGANTIKAN.judul": { default: "Digantikan sertifikat yang lebih baru", en: "Replaced by a newer certificate" },
+  "cetak.DIGANTIKAN.isi": { default: "Sertifikat {nomor} diterbitkan oleh {sekolah} pada {tanggal_terbit}, lalu digantikan pada {tanggal_ganti}. Sertifikat ini tidak lagi dipakai. Mintalah sertifikat yang baru kepada pemegangnya.", en: "Certificate {nomor} was issued by {sekolah} on {tanggal_terbit} and replaced on {tanggal_ganti}. It is no longer in use. Ask the holder for the new certificate." },
+  // Daisy §2: no stored replacement date drops «, lalu digantikan pada {tanggal_ganti}» («and replaced on …» in EN);
+  // both lines confirmed in full by Daisy (CI1B-KATA.md @098539b2)
+  "cetak.DIGANTIKAN.isi_tanpa_tanggal": { default: "Sertifikat {nomor} diterbitkan oleh {sekolah} pada {tanggal_terbit}. Sertifikat ini tidak lagi dipakai. Mintalah sertifikat yang baru kepada pemegangnya.", en: "Certificate {nomor} was issued by {sekolah} on {tanggal_terbit}. It is no longer in use. Ask the holder for the new certificate." },
+  "cetak.bukan_sertifikat": { default: "Lembar ini bukan sertifikat.", en: "This page is not a certificate." },
+  "cetak.periksa": { default: "Periksa keadaannya: pindai kode ini atau buka {alamat}.", en: "Check its status: scan this code or open {alamat}." },
+  "cetak.tanggal_cetak": { default: "Dicetak {tanggal_cetak}.", en: "Printed {tanggal_cetak}." },
+  // the label before the first colon is set in bold (BarisDitinjauCetak)
+  "cetak.DITINJAU.baris": { default: "Sedang ditinjau: sekolah penerbit sedang meninjau sertifikat ini. Pindai kode QR untuk keadaannya saat ini. Dicetak {tanggal_cetak}.", en: "Under review: the issuing school is reviewing this certificate. Scan the QR code for its current status. Printed {tanggal_cetak}." },
   "nav.belajar": { default: "Belajar", en: "Learning" },
   "nav.sertifikat": { default: "Sertifikat", en: "Certificates" },
   "nav.akun": { default: "Akun", en: "Account" },
@@ -6893,6 +6927,9 @@ const table: Table = {
   "aktivasi.ulang.tidak_ketemu": { default: "Tidak ada nama yang cocok.", en: "No name matches." },
   "aktivasi.ulang.akhiran": { default: "Kartu berakhiran", en: "Card ending in" },
   "aktivasi.ulang.pilih": { default: "Terbitkan kartu baru", en: "Issue a new card" },
+  // CI-2 (Daisy CI2-KATA §6, d87ef205; Bob, principle 3, C-7; Sharon V-1): for a locked learner this ONE NEUTRAL line,
+  // the same for a suspension and a closure, takes the place of the button and the card. It supersedes §5's two lines
+  "aktivasi.kartu_ulang.tidak_dapat_dipakai": { default: "Kartu dan PIN baru untuk {nama} belum dapat dibuat sekarang, karena akunnya sedang tidak dapat dipakai. Tanyakan kepada admin sekolah Anda; admin sekolah dapat menanyakannya kepada Admin PINTAR.", en: "A new card and PIN can't be made for {nama} right now, because the account can't be used at the moment. Ask your school admin; a school admin can ask Admin PINTAR." },
   "aktivasi.ulang.alasan": { default: "Mengapa?", en: "Why?" },
   "aktivasi.ulang.hilang": { default: "Kartunya hilang", en: "The card is lost" },
   "aktivasi.ulang.rusak": { default: "Kartunya rusak", en: "The card is damaged" },
@@ -7124,6 +7161,16 @@ const table: Table = {
   // owner ruling 2 (9 Nov): a closed account asks to be reopened, signed out; an Admin PINTAR decides after verifying identity
   "auth.tutup_tanya": { default: "Akun Anda sudah ditutup?", en: "Has your account been closed?" },
   "auth.tutup_go": { default: "Minta dibuka kembali", en: "Ask for it to be reopened" },
+  // CI-2 (ruling 98, OD-1 ruling 100; Daisy, CI2-KATA.md f15f33e2). §3 and F-6 are static lines of the sign-in, card and
+  // recovery views, under the refusal and never as its text (Sharon §7, binding): their presence cannot vary by account.
+  // F-6's EN and the re-issue link's words: Daisy confirmed (CI2-KATA.md 35cc08eb), «Forgot your password?» being auth.pw_lupa's own label
+  "masuk.dibuka_kembali_baru": { default: "Akun yang baru dibuka kembali memakai password atau PIN baru. Staf: buat password baru lewat «Lupa password?». Murid: minta PIN baru kepada sekolah.", en: "An account that was just reopened uses a new password or PIN. Staff: make a new password with «Forgot your password?». Learners: ask your school for a new PIN." },
+  "masuk.f6": { default: "Bila akun Anda ditutup atau ditangguhkan, Anda dapat meminta dibuka kembali.", en: "If your account was closed or suspended, you can ask for it to be reopened." },
+  "masuk.f6_murid": { default: "Bila akun Anda ditutup atau ditangguhkan, tanyakan kepada admin sekolah Anda.", en: "If your account was closed or suspended, ask your school admin." },
+  // §1 and §2: the decider's confirmation, before the person's first attempt
+  "akun.dibuka.kredensial_staf": { default: "✓ Akun {nama} dapat dipakai lagi. Password lamanya tidak berlaku lagi. Beri tahu {nama}: buat password baru lewat «Lupa password?» di halaman masuk, dengan email akun ini.", en: "✓ {nama}'s account can be used again. The old password no longer works. Tell {nama}: make a new password with «Forgot your password?» on the sign-in page, using this account's email." },
+  "akun.dibuka.kredensial_murid": { default: "✓ {nama} dapat masuk lagi setelah mendapat PIN baru. PIN dan kartu lamanya tidak berlaku lagi. Buat PIN baru di Aktivasi akun, lalu berikan kepada {nama} sendiri.", en: "✓ {nama} can sign in again once they have a new PIN. The old PIN and card no longer work. Make a new PIN in Account activation, then give it to {nama} in person." },
+  "akun.dibuka.kredensial_murid_tautan": { default: "Buat PIN baru untuk {nama}", en: "Make a new PIN for {nama}" },
   "buka_kembali.judul": { default: "Minta akun dibuka kembali", en: "Ask for your account to be reopened" },
   "buka_kembali.arti": { default: "Akun yang sudah ditutup tidak dibuka dengan sendirinya. Admin PINTAR membaca permintaan ini, memastikan bahwa Anda pemilik akun itu, lalu memutuskan. Catatan Anda tetap tersimpan selama akun tertutup.", en: "A closed account is never reopened by itself. An Admin PINTAR reads this request, makes sure you are the account's owner, then decides. Your records stay kept while the account is closed." },
   "buka_kembali.identitas": { default: "Email atau username", en: "Email or username" },

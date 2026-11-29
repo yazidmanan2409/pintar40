@@ -72,6 +72,8 @@ import { c3wC3Tests } from "./c3w-c3.test";
 import { c3wJalurTests } from "./c3w-jalur.test";
 import { zD1Tests, zD1Tests_01, zD1Tests_03 } from "./z-d1.test";
 import { d2rTests } from "./d2r.test";
+import { ci1Tests } from "./ci1.test";
+import { ci1bTests } from "./ci1b.test";
 import { zV2Tests } from "./z-v2.test";
 import { zK07Tests } from "./z-k07.test";
 import { zK01Tests } from "./z-k01.test";
@@ -111,11 +113,13 @@ import { bob34Tests } from "./bob34.test";
 import { bob38Tests } from "./bob38.test";
 import { bob39Tests } from "./bob39.test";
 import { bob40Tests } from "./bob40.test";
+import { engGuardTests } from "./eng-guard.test";
 import { bob41Tests } from "./bob41.test";
 import { bob25Tests } from "./bob25.test";
 import { bob42Tests } from "./bob42.test";
 import { bob26Tests } from "./bob26.test";
 import { akunTerkunciTests } from "./akun-terkunci.test";
+import { ci2StaticTests } from "./ci2.test";
 import { bob50Tests } from "./bob50.test";
 import { bob51Tests } from "./bob51.test";
 import { emailJujurTests } from "./emailjujur.test";
@@ -2221,6 +2225,8 @@ export const staticTests: SelfTest[] = [
   ...zD1Tests_01,
   ...zD1Tests_03,
   ...d2rTests,
+  ...ci1Tests,
+  ...ci1bTests.filter((x) => x.id === "CI1B-K01"),
   ...zV2Tests,
   ...zK07Tests,
   ...zK01Tests,
@@ -2261,12 +2267,15 @@ export const staticTests: SelfTest[] = [
   ...bob38Tests,
   ...bob39Tests,
   ...bob40Tests,
+  ...engGuardTests,
   ...bob41Tests,
   ...bob25Tests,
   ...bob42Tests,
   ...bob26Tests,
   // the bounded auth correction (owner, 11 Nov): a locked account is each method's ordinary mismatch
   ...akunTerkunciTests,
+  // CI-2 (ruling 98, OD-1 ruling 100): a locked account reads as any wrong password at Auth
+  ...ci2StaticTests,
   ...bob50Tests,
   ...bob51Tests,
   ...emailJujurTests,
