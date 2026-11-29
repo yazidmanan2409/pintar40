@@ -229,3 +229,9 @@ Bob paces the work. The usage allowance is shared by every session.
   - C1 is MET by the existing `certificates_one_sealed_replacement`. Her premise is corrected and struck through in her record.
   - C3c is met by the Guru as the non-owner; no second learner is needed.
   - She verifies the rest at the freeze.
+- **AR-A pre-freeze** (Second Eye, 23:27Z): `7ff34b3b`.
+  - L-107 measured: before, 816 px in a 710 px box; after, it fits at 1280, 390 and 320.
+  - The «belum» branch is walked.
+  - L-8 sweep of 14 screens and 180 views (`SWEEP-L8.md`): 162 clean; 18 are `hasil.dikoreksi` «satu soal», placed in AR-C.
+  - **Bob's ruling:** the list's sealed-title correction is code-read only, so it must be **walked before freeze**: red on the old behaviour, then green, with a plant.
+  - Then the freeze, on a GREEN pre-flight.
