@@ -77,3 +77,17 @@ Could reasonably have been anticipated: C1, yes. "The current end" assumes a lin
 - **I have not queried staging;** this is from Bob's evidence.
 - **The condition for the partial unique index is met on staging.** The index may be built, once Second Eye's local count also reads 0.
 - **Note for production:** with no successors on staging, the index is a pure guard. Before production promotion, the production step 0 for forks goes through the readiness process.
+
+---
+
+## Addendum: C3b met by neutral wording (Daisy ad2d5694, ARA-KATA §12) (2026-11-29 ~22:45Z)
+- **The change:** «Penilaian **soal** di asesmen ini kemudian diperbaiki …» replaces «satu soal» in fact 2 and in `sertifikat.ditinjau.arti`, `verifikasi.status.DITINJAU.arti` and `config.tinjau_sertifikat.arti`.
+- **It is true for any number of corrections, so no `jumlah_koreksi` read is added. C3b is MET.**
+- **The public check (`verifikasi.status.DITINJAU.arti`):**
+  - main's text already says the marking was corrected and the school is reviewing it (`hle.ts:4521`);
+  - the new text only drops «satu», so it discloses **less** (no count) and **nothing new**;
+  - it stays scoreless.
+
+  Acceptable under J7-1.
+- **Second Eye still tests a sitting with two corrections.**
+- **C3a** («{b} dari {t} soal», no percentages, ruling 91) awaits Daisy's confirmation.
