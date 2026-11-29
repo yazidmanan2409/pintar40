@@ -43,8 +43,8 @@ Second Eye, 29–30 Nov 2026 (UTC). The build is `ar79/ar-a` at 03582c79 plus th
 | The reissue redirect | `/api/sertifikat/ganti` → `?pilih&hasil=ok&jenis=ganti` |
 | The teacher's Siapkan | `/mengajar/{kelas}/siapkan?terbitan=` (its own world, c1w-layar's `dunia`) |
 
-## Result: 162 of 180 views clean
-The 18 views not clean are all one known item outside AR-A: `hasil.dikoreksi` on `/belajar/{t}/hasil` still says «penilaian satu soal». Daisy's ARA-KATA §12 places that string with AR-C («Siblings outside AR-A, for Bob to place»), and it is not changed here.
+## Result: 162 of 162 in scope clean, plus 18 placed in AR-C
+The 18 other views are all one item: «known, outside AR-A, AR-C». `hasil.dikoreksi` on `/belajar/{t}/hasil` still says «penilaian satu soal». Bob placed it in AR-C (AUDIT-79-AR79-PLAN.md §2 AR-C, carried from Daisy ARA-KATA §12, ad2d5694; Bob 23:32Z), and it is not changed here.
 
 | State | Screen | Views | Findings |
 |---|---|---|---|
