@@ -235,7 +235,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - L-8 sweep of 14 screens and 180 views (`SWEEP-L8.md`): 162 clean; 18 are `hasil.dikoreksi` «satu soal», placed in AR-C.
   - **Bob's ruling:** the list's sealed-title correction is code-read only, so it must be **walked before freeze**: red on the old behaviour, then green, with a plant.
   - Then the freeze, on a GREEN pre-flight.
-- **AR-A FROZEN at `89e6dbb9`** (Second Eye, 23:31Z).
+- ~~**AR-A FROZEN at `89e6dbb9`**~~ **Corrected by Second Eye (23:33Z): not frozen. The candidate is `256a4d92`** (89e6dbb9 plus the sweep record's docs). Z-UX is retargeted. **Bob ruled that CI's full run counts as the pre-flight** (the local run is void for environmental reasons; the script names CI as the stable route). The freeze follows ci and journeys success on `256a4d92`, read from the API. Original entry:
   - The sealed-title path is walked, with its plant caught. Every finding went red, then green, with its plant caught; nothing is code-read only.
   - **The local full pre-flight was VOID** (8.9 GB free against a 10 GB minimum, and an unstable runner). CI is the verdict: ci and journeys are dispatched on `89e6dbb9`; the `7ff34b3b` runs were cancelled as superseded.
   - Z-UX dispatches A1/A2 against `89e6dbb9`.
