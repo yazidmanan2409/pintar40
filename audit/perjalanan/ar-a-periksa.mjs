@@ -61,10 +61,15 @@ export function pemeriksa(j) {
   /** the public check, signed out: the page's words and the JSON's `validity` */
   async function publik(token) {
     await page.goto(`${APP}/verifikasi/${encodeURIComponent(token)}`); await tunggu();
-    const halaman = keadaanDari(await page.locator("main").first().innerText().catch(() => ""));
+    const teks = RAPI(await page.locator("main").first().innerText().catch(() => ""));
+    const halaman = keadaanDari(teks);
     const r = await page.request.get(`${APP}/api/verifikasi/${encodeURIComponent(token)}`).catch(() => null);
     const json = r ? await r.json().catch(() => ({})) : {};
-    return { halaman, api: keadaanApi(json.validity), api_status: r?.status() ?? null };
+    // Sharon's J7-1 (Second Eye 22:19Z): the public check states NO recalculated result, and no score at all (D2-R R-c)
+    const HITUNG = /dihitung ulang|recalculat|\d+(?:[.,]\d+)?\s?%/i;
+    const hitung_halaman = (teks.match(HITUNG) ?? [null])[0];
+    const hitung_api = Object.entries(json).filter(([k, v]) => /mastery|score|skor|nilai|persen|percent|hitung|recalc/i.test(k) || HITUNG.test(String(v))).map(([k]) => k);
+    return { halaman, api: keadaanApi(json.validity), api_status: r?.status() ?? null, hitung_halaman, hitung_api };
   }
 
   /** the admin panel: the row holding the number (the admin is signed in) */
@@ -121,6 +126,8 @@ export function pemeriksa(j) {
     for (const [nomor, b] of Object.entries(baca)) {
       const p = await publik(b.token);
       b.publik_halaman = p.halaman; b.publik_api = p.api;
+      nyatakan("A1-publik-tanpa-hitung-ulang", titik, !p.hitung_halaman && p.hitung_api.length === 0,
+        { orang: b.orang, nomor, ...(p.hitung_halaman ? { halaman_menyebut: p.hitung_halaman } : {}), ...(p.hitung_api.length ? { api_menyebut: p.hitung_api } : {}) });
       // a replaced certificate no longer shows in the holder's list, and the holder's page shows one certificate:
       // a surface that does not show this certificate is not counted (A2 asserts which one the page shows)
       const terlihat = ["admin", "pemegang_halaman", "publik_halaman", "publik_api"]
@@ -151,17 +158,27 @@ export function pemeriksa(j) {
       ["hasil", `/belajar/${T}/hasil`, () => page.getByRole("link", { name: /^(Lihat sertifikat|See the certificate)/ }).first()],
       ["daftar", "/belajar/sertifikat", () => page.locator(`a[href$="/belajar/${T}/sertifikat"]`).first()],
     ];
-    for (const [nama, url, tautan] of pintu) {
+    // the third door: the replaced certificate's own page, «Buka sertifikat yang baru». On main the holder page IS the
+    // replaced one; after L-106's fix it shows the new one, whose «Menggantikan sertifikat {nomor}» links to the old
+    pintu.push(["digantikan-buka-baru", `/belajar/${T}/sertifikat`, () => page.getByRole("link", { name: /^(Buka sertifikat yang baru|Open the new certificate)/ }).first(), async () => {
+      const ke = page.locator("a", { hasText: lama }).first();
+      if (await ke.count()) { await j.tekan(ke, 300); await tunggu(); }
+    }]);
+    for (const [nama, url, tautan, siapkan] of pintu) {
       await page.goto(`${APP}${url}`); await tunggu();
+      if (siapkan && !(await tautan().count())) await siapkan();
       const t = tautan();
       if (!(await t.count())) { nyatakan("A2", `pintu-${nama}`, false, { orang: orang.nama, baru, lama, mendarat: "(no link)" }); continue; }
       await j.tekan(t, 300);
-      await page.waitForURL((u) => /\/sertifikat/.test(u.pathname) && !u.pathname.endsWith("/belajar/sertifikat"), { timeout: 20000 }).catch(() => {});
+      const dari = page.url();
+      await page.waitForURL((u) => u.href !== dari && !u.pathname.endsWith("/belajar/sertifikat"), { timeout: 20000 }).catch(() => {});
       await tunggu();
       if (foto) await foto(`ar-a-a2-${nama}`);
       const teks = RAPI(await page.locator("main").first().innerText().catch(() => ""));
       const nomor = teks.includes(baru) && !/sudah digantikan|has been replaced/.test(teks) ? baru : teks.includes(lama) ? lama : "(neither)";
-      nyatakan("A2", `pintu-${nama}`, nomor === baru, { orang: orang.nama, baru, lama, mendarat_di: new URL(page.url()).pathname, nomor_tampil: nomor,
+      // the holder's OWN page for the chain's end, never /verifikasi (Second Eye 22:19Z, ARA-KATA §6)
+      const milikSendiri = new URL(page.url()).pathname.startsWith("/belajar/");
+      nyatakan("A2", `pintu-${nama}`, nomor === baru && milikSendiri, { orang: orang.nama, baru, lama, mendarat_di: new URL(page.url()).pathname, nomor_tampil: nomor,
         keadaan: keadaanDari(teks.split(/Periksa keaslian|Check authenticity/)[0]) });
     }
     await keluar(j);
