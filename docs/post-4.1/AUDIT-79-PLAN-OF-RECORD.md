@@ -198,3 +198,8 @@ Bob paces the work. The usage allowance is shared by every session.
   - forked parents **0**; successors 0 of 66 certificates;
   - nothing written.
 - **Daisy on C3b** (22:31Z, `ad2d5694`, ARA-KATA §12): neutral wording, true for any number of corrections, with no count read. The result page's sibling `hasil.dikoreksi` is placed in AR-C. C3a (no percentages) has been asked of her.
+- **AR-A red-first** (Second Eye, 22:33Z): `ar79/ar-a` `e6322eae`, tests only.
+  - ARA-K01 (static) and ARA-A01 (the running app) are red on every finding on `a72203d8`.
+  - L-44/L-16, L-66 and L-82 are **confirmed** by their walks in the tests.
+  - L-107 is measured in the L-8 sweep.
+  - The build proceeds in Sharon's order. Only the §3 figure strings wait on Daisy's C3a.
