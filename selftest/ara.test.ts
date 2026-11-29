@@ -99,6 +99,19 @@ export const araTests: SelfTest[] = [
         const siswa = siswa0 as Komputer;
         const halaman = async (p: string) => (await siswa.halaman(p)).text();
 
+        // ---- L-44 / L-16, the third state: a certifying sitting NOT passed says a certificate comes once it is passed
+        // (Daisy §2: «belum»), never «disiapkan» and never «tidak menghasilkan sertifikat»
+        let sB = "";
+        try { sB = psql(`select selftest.boot_attempt(false)`); } catch (e) { sB = `!! ${String((e as Error).message).slice(0, 160)}`; }
+        if (c.expect(/^[0-9a-f-]{36}$/.test(sB), `«belum» fixture: the failed sitting could not be made: ${sB}`)) {
+          const tB = psql(`select learning_assignment_id from public.assessment_sessions where id = ${lit(sB)}`);
+          const hB = teks(await halaman(`/belajar/${tB}/sertifikat`));
+          c.expect(hB.includes(kata("sertifikat.belum.arti", "id")) && !/disiapkan|akan muncul/i.test(hB) && !hB.includes(kata("sertifikat.tidak_ada.judul", "id")),
+            `L-44/L-16: a certifying sitting not passed does not say «${kata("sertifikat.belum.arti", "id")}»: «${hB.slice(hB.indexOf("Semua sertifikat"), hB.indexOf("Semua sertifikat") + 300)}»`);
+          c.expect(psql(`select count(*) from public.certificates where session_id = ${lit(sB)}`) === "0", "«belum»: a sitting not passed was issued a certificate");
+        }
+        bersih();
+
         // ---- L-44 / L-16: a certifying pass whose evidence is not OFFICIAL can never be certified; the page promises nothing
         const s0 = psql(`select selftest.boot_attempt(true)`);
         // written past the guards (an integrity reviewer's act in the product), as the other fixtures here are

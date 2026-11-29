@@ -212,25 +212,47 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
             { judul: s("sertifikat.kelola.kolom.keadaan") },
             { judul: s("sertifikat.kelola.kolom.tindakan"), sempit: true, tersembunyi: true },
           ]}
-          baris={daftar.map((c) => ({
-            kunci: c.id,
-            nama: c.holder_name,
-            sel: [
-              <span key="n" className="pin-num">{c.certificate_number}</span>,
-              ...(platformIni ? [<span key="s">{c.institution_name}</span>] : []),
-              <span key="k">{c.course_title || "—"}</span>,
-              <span key="t">{tanggal(c.issued_at, "baca", locale, zonaDari(c.institution_id))}</span>,
+          baris={daftar.map((c) => {
+            // AR-A (L-107, Daisy J7-11): below 640 px each certificate is one block, the holder its heading, each fact with
+            // its visible label, then «Cabut» (Koleksi's stacked rows, R-11); the state line is the table's own cell
+            const keadaanSel = (
               <span key="e">
                 <span className={dipersoalkan.has(c.id) && c.status === "ISSUED" ? "pin-pill pin-neutral" : nada(c.status)}>
                   {dipersoalkan.has(c.id) && c.status === "ISSUED" ? s("verifikasi.status.DITINJAU") : keadaan(c.status)}
                 </span>
                 {dikonfirmasi.has(c.id) ? <span className="pin-meta" data-dikonfirmasi-ulang=""> {s("config.tinjau_sertifikat.dikonfirmasi").replace("{alasan}", dikonfirmasi.get(c.id)!)}</span> : null}
-              </span>,
-              c.status === "ISSUED"
-                ? <Link key="a" className="pin-tautan" href={tautanPilih(c.id)} data-cabut-sertifikat={c.id}>{s("sertifikat.kelola.cabut")}</Link>
-                : <span key="a" className="pin-meta">—</span>,
+              </span>
+            );
+            const tindakan = c.status === "ISSUED"
+              ? <Link key="a" className="pin-tautan" href={tautanPilih(c.id)} data-cabut-sertifikat={c.id}>{s("sertifikat.kelola.cabut")}</Link>
+              : <span key="a" className="pin-meta">—</span>;
+            const label = (k: HleEvent, isi: React.ReactNode, kunci: string) => (
+              <p key={kunci} className="pin-koleksi-tumpuk-baris"><span className="pin-koleksi-tumpuk-label">{s(k)}</span> {isi}</p>
+            );
+            return {
+            kunci: c.id,
+            nama: c.holder_name,
+            tumpuk: {
+              judul: c.holder_name,
+              bagian: [
+                label("sertifikat.kelola.kolom.nomor", <span className="pin-num">{c.certificate_number}</span>, "n"),
+                ...(platformIni ? [label("sertifikat.kelola.kolom.sekolah", c.institution_name, "s")] : []),
+                label("sertifikat.kelola.kolom.kursus", c.course_title || "—", "k"),
+                label("sertifikat.kelola.kolom.terbit", tanggal(c.issued_at, "baca", locale, zonaDari(c.institution_id)), "t"),
+                label("sertifikat.kelola.kolom.keadaan", keadaanSel, "e"),
+                ...(c.status === "ISSUED" ? [<p key="a">{tindakan}</p>] : []),
+              ],
+            },
+            sel: [
+              <span key="n" className="pin-num">{c.certificate_number}</span>,
+              ...(platformIni ? [<span key="s">{c.institution_name}</span>] : []),
+              <span key="k">{c.course_title || "—"}</span>,
+              <span key="t">{tanggal(c.issued_at, "baca", locale, zonaDari(c.institution_id))}</span>,
+              keadaanSel,
+              tindakan,
             ],
-          }))}
+          };
+          })}
           posisi={posisi}
           totalSemua={total}
           kosong={<Kosong jenis={cari ? "tidak_cocok" : "belum"} kalimat={s(cari ? "sertifikat.kelola.tidak_cocok" : "sertifikat.kelola.kosong")} />}
