@@ -14,6 +14,16 @@ on:
       - audit/dunia/**
       - audit/perjalanan/**
       - .github/workflows/audit-79-dunia.yml
+  # AR-A (Bob 22:14Z; Sharon's five checks, 22:16Z): a manual run may walk the harness of THIS branch against another
+  # product: a branch or a full sha (main, or Second Eye's frozen AR-A). Empty = today's behaviour (this branch's own
+  # product). The input reaches the shell only through env:, is validated before use, and is used only as checkout's ref.
+  workflow_dispatch:
+    inputs:
+      sasaran:
+        description: "the product to walk: a branch name or a 40-hex sha (empty: this branch's own)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -34,6 +44,40 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # Sharon V2: no token on disk while any product's code runs
+      - name: The target product, validated (a manual run with «sasaran» only)
+        if: ${{ inputs.sasaran != '' }}
+        env:
+          SASARAN: ${{ inputs.sasaran }}
+        run: |
+          set -euo pipefail
+          if [[ "$SASARAN" =~ ^[0-9a-f]{40}$ ]]; then exit 0; fi
+          # Sharon V1: no ref outside this repo's branches (refs/pull/<n>/head would install and build fork code);
+          # refs/heads/<branch> is allowed, any other refs/ is refused
+          if [[ "$SASARAN" == refs/* && "$SASARAN" != refs/heads/* ]]; then
+            echo "sasaran: only this repository's branches (refs/heads/...) or a 40-hex sha; $SASARAN is refused" >&2
+            exit 1
+          fi
+          if [[ "$SASARAN" == *pull/* ]]; then echo "sasaran: a pull ref is refused" >&2; exit 1; fi
+          if [[ "$SASARAN" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$ ]] && [[ "$SASARAN" != *..* ]] && [[ "$SASARAN" != */ ]] \
+             && [[ "$SASARAN" != *.lock ]] && [[ "$SASARAN" != *//* ]]; then exit 0; fi
+          echo "sasaran is neither a 40-hex sha nor a branch name" >&2
+          exit 1
+      - name: Check out the target product (no credentials kept)
+        if: ${{ inputs.sasaran != '' }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sasaran }}
+          path: sasaran
+          persist-credentials: false
+      - name: The target's product replaces this branch's; this branch's harness (audit/) and workflows stay
+        if: ${{ inputs.sasaran != '' }}
+        run: |
+          set -euo pipefail
+          rsync -a --delete --exclude '/.git' --exclude '/.github' --exclude '/audit' --exclude '/sasaran' sasaran/ ./
+          rm -rf sasaran
+          git -C . status --short | head -20 || true
       - name: The world loader refuses every database but the local stack's (Sharon's guard)
         run: audit/dunia/uji-penjaga.sh
       - name: Keep the stack's host ports out of the ephemeral range
@@ -155,6 +199,8 @@ jobs:
           APP_URL: http://127.0.0.1:3999
           AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
           CERT_SECRET_KEY_V1: synthetic-certificate-key-fable04-32plus   # CI's synthetic key (as the app's)
+          # AR-A's assertions (A1, A2) ride J7 on a manual run against a target product; a push run is unchanged
+          AUDIT_AR_A: ${{ inputs.sasaran != '' && '1' || '' }}
         run: |
           set -euo pipefail
           node audit/perjalanan/j7.mjs
