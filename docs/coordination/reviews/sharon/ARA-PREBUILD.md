@@ -67,3 +67,13 @@ I agree with the plan:
 Then: required, ci and journeys green on the frozen head (API conclusion). The Z-UX workflow input needs my clearance before any CI run uses it.
 
 Could reasonably have been anticipated: C1, yes. "The current end" assumes a linear chain, and only the root was ever constrained.
+
+---
+
+## Addendum: C1 step 0 on staging (2026-11-29 ~22:35Z)
+- **Bob's read:** read-only, about 22:30Z, project keijhmdtsgrfvnvocfvk «pintar-staging», ACTIVE_HEALTHY, migration head 20270126100000.
+  - forked parents (more than one non-ELIGIBLE successor): **0**;
+  - successors in total: 0, out of 66 certificates.
+- **I have not queried staging;** this is from Bob's evidence.
+- **The condition for the partial unique index is met on staging.** The index may be built, once Second Eye's local count also reads 0.
+- **Note for production:** with no successors on staging, the index is a pure guard. Before production promotion, the production step 0 for forks goes through the readiness process.
