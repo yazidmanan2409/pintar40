@@ -217,3 +217,11 @@ Bob paces the work. The usage allowance is shared by every session.
   - The plant: a browser-only route alters the public JSON of a revoked certificate, claiming BERLAKU plus a recalculated score.
   - With the plant, A1 is red naming `publik_api`, and the J7-1 check is red too. Without it, A1 is 17/17 green. A2 is red 3/3 in both runs (L-106).
   - A1 and its J7-1 check now count as evidence.
+- **AR-A build** (Second Eye, 22:57Z): `ar79/ar-a` `459f64f3`, not frozen.
+  - One migration, 20270127100000 (312 in total).
+  - C1 is already held by `certificates_one_sealed_replacement` (20270113110000), so no index is added; it is asserted and planted.
+  - `my_certificate` gains its second argument; the one-argument version is dropped; OUT columns and grants are unchanged.
+  - The three facts are counts only. L-106 routes go to the holder's own page; the panel covers L-70, L-108, L-109 and C4a.
+  - All plants caught; 81 local tests pass.
+  - Open before the freeze: the «belum» fixture, L-107, and the L-8 sweep.
+  - Sharon is asked to confirm C1 is met by the existing index, and whether C3c needs a learner rather than the Guru.
