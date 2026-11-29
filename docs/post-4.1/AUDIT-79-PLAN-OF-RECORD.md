@@ -182,3 +182,7 @@ Bob paces the work. The usage allowance is shared by every session.
 - **Daisy: AR-A words reconciled** with the walk (22:21Z) at `ux-1/daisy-experience` `ff0b128c`, `ARA-KATA.md` §1–§11.
   - Her §3 point (the learner's own two figures) and §11(1) (a failed review read shows a quiet line and never «Berlaku») went to Sharon for judgement.
   - String changes may now proceed. Any §3 string waits on Sharon's disclosure verdict.
+- **Sharon on Daisy's §3 and §11(1)** (22:23Z, `ARA-DAISY-S3-S11.md`): both accepted with conditions.
+  - **§3:** a counts-only read under `session_is_mine`, with no new RPC; «satu soal» must be true, tested with two corrections; holder only, and the public check scoreless.
+  - **§11(1):** every surface decides from `tinjauanDariBacaan` (only TIDAK shows «Berlaku»), with a plant failing the read; the quiet line is screen-only, and the print keeps CI-1b's line.
+  - Relayed to Daisy and Second Eye.
