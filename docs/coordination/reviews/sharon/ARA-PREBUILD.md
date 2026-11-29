@@ -13,7 +13,7 @@
 
 What I verified:
 - both replacement paths (`certificate_reissue` and `sertifikat_koreksi_siapkan`, insert at line ~89) copy `v_c.session_id`, so «same session» does identify the chain;
-- the only uniqueness today is the **root** per session (`certificates_core.sql:98`). **Nothing stops two non-ELIGIBLE successors of one certificate** (a fork).
+- ~~the only uniqueness today is the **root** per session (`certificates_core.sql:98`). **Nothing stops two non-ELIGIBLE successors of one certificate** (a fork).~~ **Wrong:** see the addendum of ~23:05Z. a72203d8 already holds `certificates_one_sealed_replacement`.
 
 **Conditions:**
 - **C1, one row.** The read returns **at most one** row in both modes, chosen deterministically.
@@ -100,3 +100,16 @@ Could reasonably have been anticipated: C1, yes. "The current end" assumes a lin
 - **The staff line keeps the admin's percentage form.** Ruling 91 is about learner-facing results, so that is acceptable.
 - **The tests:** two corrections, with no «satu» or «one» anywhere; and a voided question, with `t_baru ≠ t_asli`.
 - **Daisy's word conditions (C3a, C3b) are both met.** The build may proceed under the remaining conditions (C1–C4, C3c, C4a, §5).
+
+---
+
+## Addendum: C1 met by an existing index; C3c tester (2026-11-29 ~23:05Z)
+- **My premise in C1 was wrong.** a72203d8 already holds **`certificates_one_sealed_replacement`** (`20270113110000:40`): a unique index on `supersedes_certificate_id` where it is not null and `status <> 'ELIGIBLE'`. That is exactly what I asked for. My search matched only one-line patterns, and the index is split across two lines.
+  - Could reasonably have been anticipated (my error): yes. I should have read the index definitions rather than grep for them.
+  - **C1 is MET by the existing index.** The step-0 counts agree: staging 0 of 66, local 0.
+  - ARA-A01 asserts the index by name and shows a second live successor is refused, and the plant (dropping it) is caught. Right. **AR-A adds no index.**
+- **C3c, the Guru as tester is ACCEPTED.**
+  - The refusal is by ownership (`session_is_mine`), so any non-owner is refused alike.
+  - A staff member is the **more privileged** non-owner, so the Guru's refusal shows no role shortcut exists.
+  - **A second learner is not required.** If Second Eye's fixtures gain one for other reasons, add it as a second case.
+- **The rest, as Second Eye reports it** (C2, C3, C4, the three facts, C4a, the plants, local 81/0): noted. **I verify it at the freeze.**
