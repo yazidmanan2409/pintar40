@@ -1,0 +1,4 @@
+AR-A on the frozen candidate ar79/ar-a 89e6dbb9 (local: a worktree of that sha, built, the world loaded on its schema), harness claude/audit-79-world fcb50dba, J7 walk 1280 ID.
+1-dengan-tanaman (AUDIT_AR_A_TANAM=1; the revoked PX7F96YP/00001 public JSON altered in the test browser only): A1 MERAH berbeda {publik_api: BERLAKU}; A1-publik-tanpa-hitung-ulang MERAH api_menyebut [skor_dihitung_ulang]; every other assertion green, A2 4/4 green.
+2-tanpa-tanaman: all 21 green (A1 6, A1-daftar 5, A1-publik-tanpa-hitung-ulang 6, A2 4). Exit 0.
+A first pass (harness 0edff802) gave one false red after the reissue: the holder page shows the new certificate and names the replaced one («Menggantikan sertifikat»), and A1 took the first number in the text. Fixed in fcb50dba (the «Nomor sertifikat» field is read); not a product disagreement.
