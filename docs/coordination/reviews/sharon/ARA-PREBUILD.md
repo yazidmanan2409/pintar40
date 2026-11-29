@@ -91,3 +91,12 @@ Could reasonably have been anticipated: C1, yes. "The current end" assumes a lin
   Acceptable under J7-1.
 - **Second Eye still tests a sitting with two corrections.**
 - **C3a** («{b} dari {t} soal», no percentages, ruling 91) awaits Daisy's confirmation.
+
+---
+
+## Addendum: C3a met (Daisy 180a41b5, ARA-KATA §13) (2026-11-29 ~22:50Z)
+- **The figures are counts:** `{b_asli} dari {t_asli} soal` and `{b_baru} dari {t_baru} soal`, in the existing `hasilbelajar.nilai` form. There is no percentage on any learner certificate surface, and §3's percent note is withdrawn. **C3a is MET** (ruling 91).
+- **The four counts** come from the counts-only certifying read under `session_is_mine` (my C3c). `t` is per figure, which allows for a voided question.
+- **The staff line keeps the admin's percentage form.** Ruling 91 is about learner-facing results, so that is acceptable.
+- **The tests:** two corrections, with no «satu» or «one» anywhere; and a voided question, with `t_baru ≠ t_asli`.
+- **Daisy's word conditions (C3a, C3b) are both met.** The build may proceed under the remaining conditions (C1–C4, C3c, C4a, §5).
