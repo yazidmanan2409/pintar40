@@ -123,6 +123,8 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 - a retake open: the learner and the teacher both show the result in force;
 - a sitting ended by the teacher: the learner is told how it ended (ruling 96).
 
+- **Carried from AR-A (Daisy, ARA-KATA §12, `ad2d5694`; 30 Nov):** `hasil.dikoreksi` on the result page claims «satu soal», which is untrue with several corrections. Use the same neutral clause as AR-A: «Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang …».
+
 ### AR-D · «Waiting for you» covers every decision a person owns (C-4)
 
 **Authority:** one count per person over every kind of decision they own. For a teacher: release, continue and retake requests. For an approver: management decisions and retake requests. For the second person: key corrections. The empty line appears only when every kind is empty.

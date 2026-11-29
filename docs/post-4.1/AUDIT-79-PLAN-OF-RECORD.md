@@ -197,3 +197,4 @@ Bob paces the work. The usage allowance is shared by every session.
   - project verified: `pintar-staging`, head 20270126100000 (311);
   - forked parents **0**; successors 0 of 66 certificates;
   - nothing written.
+- **Daisy on C3b** (22:31Z, `ad2d5694`, ARA-KATA §12): neutral wording, true for any number of corrections, with no count read. The result page's sibling `hasil.dikoreksi` is placed in AR-C. C3a (no percentages) has been asked of her.
