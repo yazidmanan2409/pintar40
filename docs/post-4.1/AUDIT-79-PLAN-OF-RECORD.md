@@ -186,3 +186,14 @@ Bob paces the work. The usage allowance is shared by every session.
   - **§3:** a counts-only read under `session_is_mine`, with no new RPC; «satu soal» must be true, tested with two corrections; holder only, and the public check scoreless.
   - **§11(1):** every surface decides from `tinjauanDariBacaan` (only TIDAK shows «Berlaku»), with a plant failing the read; the quiet line is screen-only, and the print keeps CI-1b's line.
   - Relayed to Daisy and Second Eye.
+- **Sharon: AR-A pre-build FIT TO BUILD with conditions** (22:28Z, `ARA-PREBUILD.md`).
+  - C1 to C4 on `my_certificate`: one added argument, no overload, at most one row; a partial unique index if step 0 is clean.
+  - C3a: no percentages (ruling 91); render «{b} dari {t} soal».
+  - C3b: «satu soal» must be true. C3c: `session_is_mine` kept.
+  - C4a: the panel selector only over rows already read.
+  - The banner's plant is restored in finally.
+  - Order: red-first → words → step 0 → one migration plus UI → L-8 sweep → freeze → Sharon → ci and journeys.
+- **C1 step 0 on staging (Bob, read-only transaction, 22:30Z):**
+  - project verified: `pintar-staging`, head 20270126100000 (311);
+  - forked parents **0**; successors 0 of 66 certificates;
+  - nothing written.
