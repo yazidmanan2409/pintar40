@@ -123,3 +123,24 @@ One sentence for every state, on screen and on paper. It makes no claim about st
 I'll check them at Daisy's verification of the built batch.
 
 **For Sharon (open):** §3 shows the learner their own two figures ({asli}, {baru}) on the certificate page. They already see both on the result page (`hasil.dikoreksi.asli`). The public check stays scoreless, and nothing in §3 prints.
+
+## 12 · Sharon's answers (29 Nov 22:25Z; her record `ARA-DAISY-S3-S11.md`) and the «satu soal» decision
+
+- **§3: acceptable.** R-h bars item-level disclosure, not the holder's own aggregate result. **§11(1): meets her condition.** The quiet line is screen-only. Under TIDAK_TAHU the print keeps CI-1b's review line.
+- **Her condition (b): «satu soal» must be true.** A sitting can have two corrections.
+  - **My choice is neutral wording**, not a count. It is true for any number of corrections. It needs no new read and no count plumbing (no unnecessary architecture). The learner learns nothing they need from the number.
+  - Indonesian «penilaian soal» is number-neutral. In English, «the marking of its assessment was corrected» is.
+
+| Key | New ID | New EN |
+|---|---|---|
+| `sertifikat.fakta.dihitung_ulang` (§3, supersedes §3's wording) | «Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang: {baru} · {Lulus / Belum lulus}.» | «The marking of this assessment was later corrected, and your result was recalculated: {baru} · {Passed / Not passed}.» |
+| `sertifikat.ditinjau.arti` (supersedes §11(4)'s «unchanged»: the banner sits beside fact 2 and must say the same) | «Sekolah Anda sedang meninjau sertifikat ini karena penilaian soal di asesmennya diperbaiki. Sertifikat tetap tersimpan. Selama ditinjau, pemeriksaan sertifikat menyebutnya sedang ditinjau.» | «Your school is reviewing this certificate because the marking of its assessment was corrected. The certificate is kept. While it is under review, the certificate check says it is under review.» |
+| `verifikasi.status.DITINJAU.arti` (the public check) | «Sertifikat ini benar diterbitkan oleh {sekolah}. Penilaian soal di asesmennya diperbaiki, dan sekolah penerbit sedang meninjau sertifikat ini. Sampai selesai, sertifikat ini tidak dinyatakan berlaku. Hubungi sekolah penerbit untuk keterangan.» | «This certificate was genuinely issued by {sekolah}. The marking of its assessment was corrected, and the issuing school is reviewing this certificate. Until that is finished, this certificate is not declared valid. Contact the issuing school for details.» |
+| `config.tinjau_sertifikat.arti` (the admin's review card) | «Penilaian soal diperbaiki, jadi hasil sertifikat-sertifikat ini dihitung ulang. Selama ditinjau, pemeriksaan sertifikat menyebutnya sedang ditinjau.» | «The marking of questions was corrected, so these certificates' results were recalculated. While under review, the certificate check says each is under review.» |
+
+- **Only the «satu soal» clause changes.** Every other word in these keys is as now.
+- **Second Eye's test:** a sitting with two corrections. Every certificate surface above reads true, and none says «satu»/«one».
+
+**Siblings outside AR-A (for Bob to place, not built here):**
+- `hasil.dikoreksi` (the result page) carries the same «satu soal» claim. The same neutral fix: «Hasil ini dihitung ulang karena penilaian soal diperbaiki. …» / «This result was recalculated because the marking of its assessment was corrected. …». It belongs with AR-C (the result in force).
+- `config.koreksi_kunci.pemberitahuan` and `mengajar.murid1.dikoreksi_alasan` each describe **one** correction event (with its date or its reason). They stay true as they are, provided each event is shown once.
