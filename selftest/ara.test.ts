@@ -311,6 +311,21 @@ export const araTests: SelfTest[] = [
         c.expect(!!bukaBaru && !bukaBaru.includes("/verifikasi/") && dariBukaBaru.includes(pengganti.certificate_number) && !dariBukaBaru.includes(kata("sertifikat.digantikan.buka", "id")),
           `L-106: «Buka sertifikat yang baru» (${bukaBaru}) does not open the holder's own new certificate`);
 
+        // ---- L-8 sweep correction: once the chapter is no longer assigned (the list's sealed-title path), each row keeps
+        // its OWN sealed title; the replacement here carries a different one, as a reissue after a package rename would
+        const judulLama = psql(`select coalesce(course_title_as_issued, '') from public.certificates where id = ${lit(cert)}`);
+        let barisTersegel = "";
+        try {
+          psql(`begin; set local session_replication_role = replica;
+            update public.certificates set course_title_as_issued = 'ARA judul pengganti' where id = ${lit(pengganti.id)};
+            update public.learning_assignments set status = 'ENDED' where id = ${lit(t1)}; commit`);
+          barisTersegel = teks(await halaman(`/belajar/sertifikat`));
+        } finally {
+          psql(`begin; set local session_replication_role = replica; update public.learning_assignments set status = 'ACTIVE' where id = ${lit(t1)}; commit`);
+        }
+        c.expect(judulLama.length > 0 && barisTersegel.includes(judulLama) && barisTersegel.includes("ARA judul pengganti"),
+          `L-8: with the chapter no longer assigned, the replaced row does not keep its own sealed title «${judulLama}» beside its replacement's: «${barisTersegel.slice(barisTersegel.indexOf("lewat tautannya sendiri."), barisTersegel.indexOf("lewat tautannya sendiri.") + 300)}»`);
+
         // ---- Sharon ARA-PREBUILD C1–C3, C3c: the database's side of the chain
         const sebagai = (email: string, sql: string) => {
           try { return psql(`begin; select selftest.as_user('${email}'); ${sql}; rollback;`).split("\n").filter((l) => !/^(BEGIN|ROLLBACK|COMMIT)?$/.test(l.trim())).pop() ?? ""; }

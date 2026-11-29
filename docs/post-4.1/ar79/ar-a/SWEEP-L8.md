@@ -88,7 +88,8 @@ The 18 views not clean are all one known item outside AR-A: `hasil.dikoreksi` on
 1. **The panel's «Cabut sertifikat».** It is now set apart as the panel's first section, the same way «Terbitkan ulang» is (`.pin-panel-bagian`). The first capture showed it running into the facts list above it.
 2. **The learner list's sealed title**, used for a certificate whose chapter is no longer assigned. It is now read by the certificate's own id (`my_certificate(session, id)`, Sharon C2) and keyed by that id.
    - Before this, the session's read gave the chain's end, so a replaced row took its replacement's title. Two rows of one session also collided in a session-keyed map.
-   - **This is a code-reading correction.** No fixture walks it yet; the path needs a chapter that is no longer assigned and a reissue on it.
+   - ~~**This is a code-reading correction.** No fixture walks it yet; the path needs a chapter that is no longer assigned and a reissue on it.~~
+   - **Walked** (Bob 22:41Z: no code-read-only branch freezes). ARA-A01 ends the chapter's assignment and gives the replacement a different sealed title. The list then shows each row with its own title. Plant: the session-keyed read restored, caught; the replaced row showed its replacement's title.
 
 ## Every `my_certificate` caller (Sharon C4)
 | Caller | Mode | After a reissue | While a replacement is ELIGIBLE |
