@@ -15,6 +15,11 @@ import { join } from "node:path";
 import { APP, keluar, lewatiTur, masukEmail } from "./lib.mjs";
 
 export const AKTIF = process.env.AUDIT_AR_A === "1";
+// THE PLANT (Bob 22:29Z: A1 must be seen red before it counts). AUDIT_AR_A_TANAM=1: after the decisions, the public
+// JSON of the first REVOKED certificate is altered IN THIS BROWSER ONLY (Playwright route; no product, no database
+// change): it claims validity BERLAKU and carries a recalculated score. A1 must go red on publik_api, and the public
+// no-recalculation assertion red on the JSON. Never set on an evidence run.
+const TANAM = process.env.AUDIT_AR_A_TANAM === "1";
 const RAPI = (t) => (t ?? "").replace(/\s+/g, " ").trim();
 
 /** the validity a piece of surface text states; the order matters (a replaced certificate's page also says «Berlaku»
@@ -63,13 +68,15 @@ export function pemeriksa(j) {
     await page.goto(`${APP}/verifikasi/${encodeURIComponent(token)}`); await tunggu();
     const teks = RAPI(await page.locator("main").first().innerText().catch(() => ""));
     const halaman = keadaanDari(teks);
-    const r = await page.request.get(`${APP}/api/verifikasi/${encodeURIComponent(token)}`).catch(() => null);
-    const json = r ? await r.json().catch(() => ({})) : {};
+    // fetched FROM the page (same origin), so a planted route applies to it as to any reader's browser
+    const r = await page.evaluate(async (u) => { const x = await fetch(u); return { status: x.status, json: await x.json().catch(() => ({})) }; },
+      `/api/verifikasi/${encodeURIComponent(token)}`).catch(() => null);
+    const json = r?.json ?? {};
     // Sharon's J7-1 (Second Eye 22:19Z): the public check states NO recalculated result, and no score at all (D2-R R-c)
     const HITUNG = /dihitung ulang|recalculat|\d+(?:[.,]\d+)?\s?%/i;
     const hitung_halaman = (teks.match(HITUNG) ?? [null])[0];
     const hitung_api = Object.entries(json).filter(([k, v]) => /mastery|score|skor|nilai|persen|percent|hitung|recalc/i.test(k) || HITUNG.test(String(v))).map(([k]) => k);
-    return { halaman, api: keadaanApi(json.validity), api_status: r?.status() ?? null, hitung_halaman, hitung_api };
+    return { halaman, api: keadaanApi(json.validity), api_status: r?.status ?? null, hitung_halaman, hitung_api };
   }
 
   /** the admin panel: the row holding the number (the admin is signed in) */
@@ -123,6 +130,15 @@ export function pemeriksa(j) {
       daftar[o.nama] = { pil: await pemegangDaftar(T), rekam: rekam[o.person] };
       await keluar(j);
     }
+    const tanam = TANAM && titik === "setelah-keputusan" ? Object.entries(baca).find(([, b]) => b.harap === "DICABUT") : null;
+    if (tanam) {
+      await page.route(`**/api/verifikasi/${encodeURIComponent(tanam[1].token)}`, async (route) => {
+        const asli = await route.fetch();
+        const json = await asli.json().catch(() => ({}));
+        await route.fulfill({ response: asli, json: { ...json, validity: "BERLAKU", skor_dihitung_ulang: "50%" } });
+      });
+      appendFileSync(berkas, JSON.stringify({ id: "TANAM", titik, nomor: tanam[0], diubah: "publik_api: validity BERLAKU, skor_dihitung_ulang 50% (browser only)" }) + "\n");
+    }
     for (const [nomor, b] of Object.entries(baca)) {
       const p = await publik(b.token);
       b.publik_halaman = p.halaman; b.publik_api = p.api;
@@ -137,6 +153,7 @@ export function pemeriksa(j) {
         ...(b.pemegang_halaman_tersirat ? { pemegang_halaman_tersirat: true } : {}),
         ...(beda.length ? { berbeda: Object.fromEntries(beda) } : {}) });
     }
+    if (tanam) await page.unroute(`**/api/verifikasi/${encodeURIComponent(tanam[1].token)}`);
     // the holder's list: every pill it shows is a state one of the person's certificates holds now, and the current
     // certificate's state is among them
     for (const [orang, { pil, rekam: r }] of Object.entries(daftar)) {
