@@ -213,3 +213,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - Held back: the panel, L-106 and the three facts (now unblocked).
   - Bob ruled that the «belum» branch gets a fixture before the freeze (every branch runs before its freeze).
   - The ✓ duplication in the L-109 strings is with Daisy.
+- **Z-UX A1 seen red with a plant** (22:40Z, `cd546e32`).
+  - The plant: a browser-only route alters the public JSON of a revoked certificate, claiming BERLAKU plus a recalculated score.
+  - With the plant, A1 is red naming `publik_api`, and the J7-1 check is red too. Without it, A1 is 17/17 green. A2 is red 3/3 in both runs (L-106).
+  - A1 and its J7-1 check now count as evidence.
