@@ -144,3 +144,21 @@ I'll check them at Daisy's verification of the built batch.
 **Siblings outside AR-A (for Bob to place, not built here):**
 - `hasil.dikoreksi` (the result page) carries the same «satu soal» claim. The same neutral fix: «Hasil ini dihitung ulang karena penilaian soal diperbaiki. …» / «This result was recalculated because the marking of its assessment was corrected. …». It belongs with AR-C (the result in force).
 - `config.koreksi_kunci.pemberitahuan` and `mengajar.murid1.dikoreksi_alasan` each describe **one** correction event (with its date or its reason). They stay true as they are, provided each event is shown once.
+
+## 13 · §3 revised for Sharon's C3a and C3b (ARA-PREBUILD.md, 29 Nov 22:30Z) · supersedes §3's two figure lines
+
+- **C3a (ruling 91: no percentages on a learner's certifying result):** the figures are counts. They use the existing `hasilbelajar.nilai` form «{b} dari {t} soal» / «{b} of {t} questions».
+- **C3b («satu soal» must be true):** neutral wording, as §12. There is no `jumlah_koreksi`.
+- **{t} is per figure.** A correction can void a question, so the recalculated total may differ from the original.
+
+| Key | ID | EN |
+|---|---|---|
+| `sertifikat.fakta.terbit` | «Diterbitkan atas hasil {b_asli} dari {t_asli} soal · Lulus.» | «Issued on a result of {b_asli} of {t_asli} questions · Passed.» |
+| `sertifikat.fakta.dihitung_ulang` | «Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang: {b_baru} dari {t_baru} soal · {Lulus / Belum lulus}.» | «The marking of this assessment was later corrected, and your result was recalculated: {b_baru} of {t_baru} questions · {Passed / Not passed}.» |
+| `sertifikat.fakta.dikonfirmasi` | unchanged (§3) | unchanged |
+
+- **§3's note on `{asli}` and `{baru}` in percent is withdrawn.** No percentage appears on any learner certificate surface.
+- **The staff line** `sertifikat.ganti.hasil_dihitung_ulang` (§5, `{asli} → {baru}`) is staff-facing, and the admin's review card already shows percentages (`config.tinjau_sertifikat.baris`). It stays in the admin's existing form.
+- **Second Eye's tests:**
+  - a sitting with two corrections, where no surface says «satu» or «one»;
+  - a correction that voids a question, where {t_baru} ≠ {t_asli} and both are shown as stored.
