@@ -197,3 +197,4 @@
 - 29 Nov 22:13Z · Second Eye: AR-A walked strings on a72203d8; four walked strings not in the file. → §11 reconciled: the salin rename confirmed; L-108's section heading clarified; (1) an unreadable review shows no pill, with a new line; (2)–(4) unchanged. The §3 point goes to Sharon via Bob.
 - 29 Nov 22:25Z · Bob relaying Sharon: §3 acceptable; §11(1) meets her condition (screen-only); (b) «satu soal» must be true. → ARA-KATA §12: neutral wording in the four AR-A keys; the hasil.dikoreksi sibling goes to Bob for AR-C.
 - 29 Nov 22:30Z · Bob relaying Sharon (ARA-PREBUILD): C3a no percentages on the learner's §3; C3b «satu soal». → ARA-KATA §13: counts «{b} dari {t} soal», per figure; neutral wording (§12) for C3b.
+- 29 Nov 22:38–22:40Z · Bob relaying Sharon: C3b MET (§12), C3a MET (§13). AR-A's words are closed. → Next: the word check again at Second Eye's freeze, then Daisy's verification of the built screens.
