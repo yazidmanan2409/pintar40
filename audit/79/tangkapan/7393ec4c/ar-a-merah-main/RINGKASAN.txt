@@ -1,2 +1,2 @@
 AR-A assertions on main a72203d8 (merged into claude/audit-79-world at 7393ec4c), J7 walk 1280 ID, AUDIT_AR_A=1.
-A1 green at all three points (13 assertions); A2 red at both doors (L-106): «Lihat sertifikat» and the list row open the replaced certificate.
+A1 green at all three points (11 assertions: 6 A1 per certificate, 5 A1-daftar per holder list); A2 red at both doors (L-106): «Lihat sertifikat» and the list row open the replaced certificate.
