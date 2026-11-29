@@ -170,32 +170,41 @@ export function pemeriksa(j) {
    * land on a page showing the new number. Reached by keyboard (Tab to the link, Enter).
    */
   async function a2(orang, T, baru, lama, foto) {
-    await masukEmail(j, orang); await lewatiTur(j);
+    // L-106's routes, decided by Second Eye (ar79/ar-a 459f64f3; Bob 23:02Z): the holder's page /belajar/{T}/sertifikat
+    // shows the chain's END; ?sertifikat={id} shows that certificate. Each door must land on the holder's own page
+    // (never /verifikasi) showing the number it should, read by its words and number only.
+    const id = (n) => j.baca(`select id from public.certificates where certificate_number = '${n}'`);
+    const idBaru = id(baru), idLama = id(lama);
+    const halaman = `/belajar/${T}/sertifikat`;
     const pintu = [
-      ["hasil", `/belajar/${T}/hasil`, () => page.getByRole("link", { name: /^(Lihat sertifikat|See the certificate)/ }).first()],
-      ["daftar", "/belajar/sertifikat", () => page.locator(`a[href$="/belajar/${T}/sertifikat"]`).first()],
+      { nama: "hasil", dari: `/belajar/${T}/hasil`, harap: baru, sertifikat: [null, idBaru],
+        tautan: () => page.getByRole("link", { name: /^(Lihat sertifikat|See the certificate)/ }).first() },
+      { nama: "daftar", dari: "/belajar/sertifikat", harap: baru, sertifikat: [null, idBaru],
+        tautan: () => page.locator(`a[href*="${halaman}"]`).first() },
+      // the new certificate's «Menggantikan sertifikat {lama}»: the number links to the replaced one's own page
+      { nama: "menggantikan-ke-lama", dari: halaman, harap: lama, sertifikat: [idLama],
+        tautan: () => page.locator("main a", { hasText: lama }).first() },
+      // the replaced certificate's own page: «Buka sertifikat yang baru» opens the new one's own page
+      { nama: "digantikan-buka-baru", dari: `${halaman}?sertifikat=${encodeURIComponent(idLama)}`, harap: baru, sertifikat: [idBaru],
+        tautan: () => page.getByRole("link", { name: /^(Buka sertifikat yang baru|Open the new certificate)/ }).first() },
     ];
-    // the third door: the replaced certificate's own page, «Buka sertifikat yang baru». On main the holder page IS the
-    // replaced one; after L-106's fix it shows the new one, whose «Menggantikan sertifikat {nomor}» links to the old
-    pintu.push(["digantikan-buka-baru", `/belajar/${T}/sertifikat`, () => page.getByRole("link", { name: /^(Buka sertifikat yang baru|Open the new certificate)/ }).first(), async () => {
-      const ke = page.locator("a", { hasText: lama }).first();
-      if (await ke.count()) { await j.tekan(ke, 300); await tunggu(); }
-    }]);
-    for (const [nama, url, tautan, siapkan] of pintu) {
-      await page.goto(`${APP}${url}`); await tunggu();
-      if (siapkan && !(await tautan().count())) await siapkan();
-      const t = tautan();
-      if (!(await t.count())) { nyatakan("A2", `pintu-${nama}`, false, { orang: orang.nama, baru, lama, mendarat: "(no link)" }); continue; }
-      await j.tekan(t, 300);
+    await masukEmail(j, orang); await lewatiTur(j);
+    for (const p of pintu) {
+      await page.goto(`${APP}${p.dari}`); await tunggu();
+      const t = p.tautan();
+      if (!(await t.count())) { nyatakan("A2", `pintu-${p.nama}`, false, { orang: orang.nama, baru, lama, dari: p.dari, mendarat: "(no link)" }); continue; }
       const dari = page.url();
-      await page.waitForURL((u) => u.href !== dari && !u.pathname.endsWith("/belajar/sertifikat"), { timeout: 20000 }).catch(() => {});
+      await j.tekan(t, 300);
+      await page.waitForURL((u) => u.href !== dari, { timeout: 20000 }).catch(() => {});
       await tunggu();
-      if (foto) await foto(`ar-a-a2-${nama}`);
+      if (foto) await foto(`ar-a-a2-${p.nama}`);
+      const u = new URL(page.url());
       const teks = RAPI(await page.locator("main").first().innerText().catch(() => ""));
-      const nomor = teks.includes(baru) && !/sudah digantikan|has been replaced/.test(teks) ? baru : teks.includes(lama) ? lama : "(neither)";
-      // the holder's OWN page for the chain's end, never /verifikasi (Second Eye 22:19Z, ARA-KATA §6)
-      const milikSendiri = new URL(page.url()).pathname.startsWith("/belajar/");
-      nyatakan("A2", `pintu-${nama}`, nomor === baru && milikSendiri, { orang: orang.nama, baru, lama, mendarat_di: new URL(page.url()).pathname, nomor_tampil: nomor,
+      const digantikan = /sudah digantikan|has been replaced/.test(teks);
+      const nomor = teks.includes(baru) && !digantikan ? baru : teks.includes(lama) && digantikan ? lama : "(neither)";
+      const jalurOk = u.pathname === halaman && p.sertifikat.includes(u.searchParams.get("sertifikat"));
+      nyatakan("A2", `pintu-${p.nama}`, nomor === p.harap && jalurOk, { orang: orang.nama, baru, lama, harap: p.harap,
+        mendarat_di: u.pathname + u.search, nomor_tampil: nomor, ...(jalurOk ? {} : { jalur_harap: `${halaman}${p.sertifikat.map((x) => (x ? `?sertifikat=${x}` : "")).join(" | ")}` }),
         keadaan: keadaanDari(teks.split(/Periksa keaslian|Check authenticity/)[0]) });
     }
     await keluar(j);
