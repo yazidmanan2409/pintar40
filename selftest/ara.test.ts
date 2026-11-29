@@ -26,6 +26,7 @@ import { tersusun } from "./konteks-uji";
 import { BOOT_ADMIN, BOOT_SISWA, GURU, bersihkan, dunia, formDengan, masuk, muat, terbitkan, type Dunia } from "./c1w-layar.test";
 import { t, type HleEvent, type Locale } from "../src/lib/hle";
 
+const BOOT_SISWA_EMAIL = BOOT_SISWA.identitas;
 const kata = (k: string, l: Locale, untuk: "learner" | "staff" | "educator" = "learner") => t(k as HleEvent, untuk, { locale: l });
 const ada = (k: string, l: Locale = "id") => { const v = kata(k, l); return v !== k && v !== "—"; };
 const baca = (root: string, f: string) => { try { return readFileSync(join(root, f), "utf8"); } catch { return ""; } };
@@ -83,6 +84,8 @@ export const araTests: SelfTest[] = [
       const asal = ctx.appUrl!;
       const bersih = () => psql(`begin; set local session_replication_role = replica;
         delete from public.certificate_reviews where institution_id in ${BOOT};
+        delete from public.assessment_result_bases where key_correction_id in (select id from public.key_corrections where reason like 'ARA-A01%');
+        delete from public.assessment_results where recomputation_reason like 'ARA-A01%';
         delete from public.key_corrections where institution_id in ${BOOT} and reason like 'ARA-A01%';
         delete from public.evidence_class_overrides where reason like 'ARA-A01%';
         delete from public.attempt_requests where reason like 'ARA-A01%';
@@ -136,22 +139,70 @@ export const araTests: SelfTest[] = [
           c.expect(!/penguasaan|mastery|pass_mark|alasan/.test(JSON.stringify(j)), `three facts: the certifying read discloses more than counts: ${JSON.stringify(j).slice(0, 200)}`);
         }
 
-        // ---- under review (C1W-A02's fixture: a confirmed correction and an open review)
-        psql(`do $$ declare v_s uuid := ${lit(s1)}; v_c uuid := ${lit(cert)}; v_r uuid; v_k uuid; v_item uuid; begin
-            select id into v_r from public.assessment_results where session_id = v_s and supersedes_result_id is null;
+        // ---- under review after TWO corrections (Sharon C3b, Daisy §12/§13): the first marks one answer wrong, the second
+        // voids a question (t_baru ≠ t_asli); each recalculation is a result superseding the one before, on its correction
+        // (assessment_result_bases), as the product's recalculation writes them; then an open review on the second
+        const asli = JSON.parse(psql(`select json_build_object('b', (delta_inputs->>'correct')::int, 't', (delta_inputs->>'item_total')::int)
+            from public.assessment_results where session_id = ${lit(s1)} and supersedes_result_id is null`)) as { b: number; t: number };
+        psql(`do $$ declare v_s uuid := ${lit(s1)}; v_c uuid := ${lit(cert)}; v_r0 uuid; v_r1 uuid; v_r2 uuid; v_k1 uuid; v_k2 uuid; v_item uuid; v_item2 uuid; begin
+            select id into v_r0 from public.assessment_results where session_id = v_s and supersedes_result_id is null;
             select p.item_id into v_item from public.presented_items p where p.session_id = v_s order by p.position limit 1;
+            select p.item_id into v_item2 from public.presented_items p where p.session_id = v_s order by p.position offset 1 limit 1;
             set local session_replication_role = replica;
             insert into public.key_corrections (institution_id, line_root_course_id, asked_item_id, item_id, course_id, release_id, question_digest, key_before, key_after,
                                                 reason, proposed_by_person_id, status, decided_at, decided_by_person_id)
-            select ${lit(inst)}, r.course_id, v_item, v_item, r.course_id, r.id, 'x', '{A}', '{B}', 'ARA-A01 kunci tertukar', ${adminOrang}, 'CONFIRMED', now(),
+            select ${lit(inst)}, r.course_id, x.item, x.item, r.course_id, r.id, 'x', '{A}', '{B}', x.alasan, ${adminOrang}, 'CONFIRMED', now(),
                    (select a.person_id from public.accounts a join auth.users u on u.id = a.auth_user_id where u.email = 'boot-kaprodi@bootstrap.pintar.test')
-              from public.assessment_sessions s join public.plp_releases r on r.id = s.plp_release_id where s.id = v_s returning id into v_k;
+              from public.assessment_sessions s join public.plp_releases r on r.id = s.plp_release_id,
+                   (values (v_item, 'ARA-A01 kunci tertukar'), (v_item2, 'ARA-A01 soal dibatalkan')) x(item, alasan)
+             where s.id = v_s;
+            select id into v_k1 from public.key_corrections where reason = 'ARA-A01 kunci tertukar' and item_id = v_item order by decided_at desc limit 1;
+            select id into v_k2 from public.key_corrections where reason = 'ARA-A01 soal dibatalkan' and item_id = v_item2 order by decided_at desc limit 1;
+            insert into public.assessment_results (session_id, institution_id, person_id, evidence_class, engine_version, scoring_policy_version, mastery, per_domain,
+                                                   safety_gate_passed, delta_inputs, supersedes_result_id, recomputation_reason)
+            select session_id, institution_id, person_id, evidence_class, engine_version, scoring_policy_version, mastery, per_domain, safety_gate_passed,
+                   delta_inputs || jsonb_build_object('correct', ${asli.b - 1}), id, 'ARA-A01 dihitung ulang 1'
+              from public.assessment_results where id = v_r0 returning id into v_r1;
+            insert into public.assessment_result_bases (result_id, session_id, institution_id, key_correction_id, supersedes_result_id, basis)
+            values (v_r1, v_s, ${lit(inst)}, v_k1, v_r0, '{}');
+            insert into public.assessment_results (session_id, institution_id, person_id, evidence_class, engine_version, scoring_policy_version, mastery, per_domain,
+                                                   safety_gate_passed, delta_inputs, supersedes_result_id, recomputation_reason)
+            select session_id, institution_id, person_id, evidence_class, engine_version, scoring_policy_version, mastery, per_domain, safety_gate_passed,
+                   delta_inputs || jsonb_build_object('correct', ${asli.b - 1}, 'item_total', ${asli.t - 1}), id, 'ARA-A01 dihitung ulang 2'
+              from public.assessment_results where id = v_r1 returning id into v_r2;
+            insert into public.assessment_result_bases (result_id, session_id, institution_id, key_correction_id, supersedes_result_id, basis)
+            values (v_r2, v_s, ${lit(inst)}, v_k2, v_r1, '{}');
             insert into public.certificate_reviews (certificate_id, institution_id, session_id, opened_by_result_id, previous_result_id, key_correction_id)
-            values (v_c, ${lit(inst)}, v_s, v_r, v_r, v_k);
+            values (v_c, ${lit(inst)}, v_s, v_r2, v_r1, v_k2);
           end $$`);
+        const bacaKoreksi = async () => {
+          const r = await fetch(`${ctx.supabaseUrl}/rest/v1/rpc/hasil_koreksi_saya`, { method: "POST",
+            headers: { apikey: ctx.supabaseAnonKey!, authorization: `Bearer ${siswa.sesi()!.access}`, "content-type": "application/json" }, body: JSON.stringify({ p_session: s1 }) });
+          return await r.json() as { asli?: { benar: number; total: number }; benar?: number; total?: number; lulus?: boolean; dikonfirmasi?: boolean; dikoreksi?: boolean };
+        };
+        const k2 = await bacaKoreksi();
+        c.expect(k2.dikoreksi === true && k2.asli?.benar === asli.b && k2.asli?.total === asli.t && k2.benar === asli.b - 1 && k2.total === asli.t - 1
+          && k2.lulus === true && k2.dikonfirmasi === false && Object.keys(k2.asli ?? {}).sort().join() === "benar,total",
+          `three facts: after two corrections (one voids a question) the read is not the counts as stored: ${JSON.stringify(k2)}`);
+        const fakta1 = kata("sertifikat.fakta.terbit", "id").replace("{b_asli}", String(asli.b)).replace("{t_asli}", String(asli.t));
+        const fakta2 = kata("sertifikat.fakta.dihitung_ulang", "id").replace("{b_baru}", String(asli.b - 1)).replace("{t_baru}", String(asli.t - 1))
+          .replace("{keputusan}", kata("sertifikat.fakta.keputusan.LULUS", "id"));
         // L-68: nothing on the learner's page says it is still valid while it is reviewed
         const d1 = teks(await halaman(`/belajar/${t1}/sertifikat`));
         c.expect(!/masih berlaku/.test(d1), "L-68: under review, the learner's page says «masih berlaku»");
+        c.expect(d1.includes(fakta1) && d1.includes(fakta2) && d1.includes(kata("sertifikat.ditinjau.arti", "id")),
+          `three facts: under review the holder's page does not state the original and the recalculated counts: «${d1.slice(d1.indexOf("Semua sertifikat"), d1.indexOf("Semua sertifikat") + 500)}»`);
+        // Sharon C3b / Daisy §12: two corrections, and no certificate surface says «satu soal» / «one question»
+        const kue = (siswa as unknown as { kue: Map<string, string> }).kue;
+        kue.set("pintar-lang", "en");
+        let d1en = "";
+        try { d1en = teks(await halaman(`/belajar/${t1}/sertifikat`)); } finally { kue.delete("pintar-lang"); }
+        const publik = teks(await (await fetch(`${asal}/verifikasi/${encodeURIComponent(fakta.token)}`)).text());
+        for (const [nama, tk] of [["the holder's page", d1], ["the holder's page in EN", d1en], ["the public check", publik]] as const) {
+          c.expect(!/satu soal|one question/i.test(tk), `«satu soal»: ${nama} claims one question after two corrections`);
+        }
+        c.expect(!publik.includes(String(asli.b - 1) + " dari") && !/\d+ ?%/.test(publik.slice(publik.indexOf("Sedang ditinjau"))),
+          "three facts: the public check names the recalculated result or a score (it stays scoreless)");
         // Sharon's carry: a failed review read (EXECUTE revoked while the list renders) never shows «Berlaku»
         const hibah = psql(`select coalesce(string_agg(a.privilege_type, ','), '') from pg_proc p, aclexplode(p.proacl) a
             where p.oid = 'public.sertifikat_saya_ditinjau(uuid)'::regprocedure and a.grantee = 'authenticated'::regrole`);
@@ -180,6 +231,9 @@ export const araTests: SelfTest[] = [
         const judul = teks(/<h2 id="pin-cabut-judul">[\s\S]*?<\/h2>/.exec(p1)?.[0] ?? /<section class="pin-sec" id="cabut"[\s\S]*?<h2[^>]*>[\s\S]*?<\/h2>/.exec(p1)?.[0] ?? "");
         c.expect(!judul.startsWith("Cabut sertifikat") && judul.includes(fakta.nomor), `L-108: the panel's heading is «${judul}»`);
         c.expect(!teks(p1).includes("tidak pernah dihitung ulang"), "L-70: the panel says «tidak pernah dihitung ulang» while the certificate is reviewed after a recalculation");
+        c.expect(/data-dihitung-ulang=""/.test(p1) && teks(p1).includes(kata("sertifikat.ganti.keadaan.DITINJAU", "id", "staff")),
+          "L-70: the panel does not say the result was recalculated and the certificate is under review");
+        c.expect(!/satu soal/.test(teks(p1)), "«satu soal»: the admin's review card claims one question after two corrections");
         const s2 = await (await admin.halaman("/konfigurasi/sertifikat")).text();
         const ft = formDengan(s2, 'name="tinjauan"', { alasan: "ARA-A01: hasilnya tetap di atas target.", keputusan: "CONFIRMED" });
         if (c.expect(typeof ft !== "string", `the review's form: ${ft}`)) {
@@ -187,7 +241,29 @@ export const araTests: SelfTest[] = [
           const s3 = teks(await (await admin.halaman(ke(r1).replace(asal, ""))).text());
           const baris = (s3.match(/✓[^.]*\./) ?? [""])[0];
           c.expect(baris.includes(fakta.nomor) && baris.includes(fakta.nama), `L-109: the confirmed line names no number and name: «${baris.slice(0, 120)}»`);
+          // Sharon C4a: an id the reader's rows do not give (unknown) shows no line
+          const asing = teks(await (await admin.halaman(`/konfigurasi/sertifikat?tinjau=dikonfirmasi&sertifikat=00000000-0000-4000-8000-000000000000`)).text());
+          c.expect(!/✓[^.]*dikonfirmasi berlaku\./.test(asing) && !asing.includes("{nomor}"), "L-109 (C4a): an unknown certificate id still shows a confirmed line");
+          // fact 3: the holder's page now says the school confirmed it
+          const k3 = await bacaKoreksi();
+          const d3 = teks(await halaman(`/belajar/${t1}/sertifikat`));
+          c.expect(k3.dikonfirmasi === true && d3.includes(kata("sertifikat.fakta.dikonfirmasi", "id")) && d3.includes(fakta1) && d3.includes(fakta2),
+            `three facts: after «Konfirmasi berlaku» the holder's page does not say the school confirmed it: ${JSON.stringify(k3)}`);
         }
+
+        // ---- Sharon C4: after a correction prepared by the product (sertifikat_koreksi_siapkan: the holder's name corrected,
+        // the replacement numbered and ELIGIBLE until it is sealed), the chain's end is still the certificate in force
+        let c4: string[] = [];
+        try {
+          c4 = psql(`begin;
+            update public.persons set display_name = display_name || ' Koreksi' where id = (select person_id from public.certificates where id = ${lit(cert)});
+            select selftest.as_user('boot-admin@bootstrap.pintar.test');
+            select certificate_id::text from public.sertifikat_koreksi_siapkan(${lit(cert)}, 'ARA-A01 nama diperbaiki (uji)', 1::smallint);
+            select selftest.as_user('${BOOT_SISWA_EMAIL}');
+            select coalesce(string_agg(certificate_id::text, ','), '-') from public.my_certificate(${lit(s1)});
+            rollback;`).split("\n").map((l) => l.trim()).filter((l) => /^[0-9a-f-]{36}$|^-$/.test(l));
+        } catch (e) { c4 = [`!! ${String((e as Error).message).slice(0, 160)}`]; }
+        c.expect(c4.length === 2 && c4[0] !== cert && c4[1] === cert, `C4: after a correction is prepared, my_certificate's end is not the certificate in force: ${c4.join(" | ")}`);
 
         // ---- L-106: a reissue (the replacement written past the guards, as CI1B-A01 does); the holder's links open her own new one
         const pengganti = JSON.parse(psql(`begin; set local session_replication_role = replica;
@@ -204,9 +280,65 @@ export const araTests: SelfTest[] = [
         const dibuka = lihat ? teks(await halaman(lihat.replace(asal, ""))) : "";
         c.expect(dibuka.includes(pengganti.certificate_number) && !dibuka.includes(kata("sertifikat.digantikan.buka", "id")),
           `L-106: after a reissue «Lihat sertifikat» (${lihat}) opens the replaced certificate, not ${pengganti.certificate_number}`);
-        const lama = tersusun(await halaman(`/belajar/${t1}/sertifikat`));
-        const bukaBaru = /<a [^>]*href="([^"]+)"[^>]*>(?:(?!<\/a>)[\s\S])*?Buka sertifikat yang baru/.exec(lama)?.[1] ?? "";
-        c.expect(!bukaBaru.includes("/verifikasi/"), `L-106: «Buka sertifikat yang baru» goes to the public check (${bukaBaru}), not the holder's own new certificate`);
+        // the list's row opens the chain's end too (Daisy §6)
+        const daftarBaru = tersusun(await halaman(`/belajar/sertifikat`));
+        const pintuDaftar = /<a [^>]*class="pin-row"[^>]*href="([^"]+)"/.exec(daftarBaru)?.[1] ?? /<a [^>]*href="([^"]+)"[^>]*class="pin-row"/.exec(daftarBaru)?.[1] ?? "";
+        const dariDaftar = pintuDaftar ? teks(await halaman(pintuDaftar.replace(asal, "").replace(/&amp;/g, "&"))) : "";
+        c.expect(dariDaftar.includes(pengganti.certificate_number) && !dariDaftar.includes(kata("sertifikat.digantikan.buka", "id")),
+          `L-106: after a reissue the list's row (${pintuDaftar}) does not open the new certificate`);
+        // on the new one, «Menggantikan sertifikat {lama}» links the replaced one's own page; there «Buka sertifikat yang baru» comes back
+        const baru = tersusun(await halaman(`/belajar/${t1}/sertifikat`));
+        const keLama = /<p [^>]*data-menggantikan="[^"]*"[^>]*>[\s\S]*?<a [^>]*href="([^"]+)"/.exec(baru)?.[1]?.replace(/&amp;/g, "&") ?? "";
+        c.expect(teks(baru).includes(kata("sertifikat.menggantikan", "id").split("{nomor}")[0].trim()) && keLama.includes(cert),
+          `L-106: the new certificate does not say which one it replaces, linked to its page (${keLama})`);
+        const lama = tersusun(keLama ? await halaman(keLama.replace(asal, "")) : "");
+        c.expect(teks(lama).includes(kata("sertifikat.digantikan.judul", "id")) && teks(lama).includes(fakta.nomor), "L-106: the replaced certificate's own page does not open");
+        const bukaBaru = (/<a [^>]*href="([^"]+)"[^>]*>(?:(?!<\/a>)[\s\S])*?Buka sertifikat yang baru/.exec(lama)?.[1] ?? "").replace(/&amp;/g, "&");
+        const dariBukaBaru = bukaBaru && !bukaBaru.includes("/verifikasi/") ? teks(await halaman(bukaBaru.replace(asal, ""))) : "";
+        c.expect(!!bukaBaru && !bukaBaru.includes("/verifikasi/") && dariBukaBaru.includes(pengganti.certificate_number) && !dariBukaBaru.includes(kata("sertifikat.digantikan.buka", "id")),
+          `L-106: «Buka sertifikat yang baru» (${bukaBaru}) does not open the holder's own new certificate`);
+
+        // ---- Sharon ARA-PREBUILD C1–C3, C3c: the database's side of the chain
+        const sebagai = (email: string, sql: string) => {
+          try { return psql(`begin; select selftest.as_user('${email}'); ${sql}; rollback;`).split("\n").filter((l) => !/^(BEGIN|ROLLBACK|COMMIT)?$/.test(l.trim())).pop() ?? ""; }
+          catch (e) { return `!! ${String((e as Error).message).slice(0, 200)}`; }
+        };
+        // C1: a second live successor of one certificate is refused (certificates_one_sealed_replacement, 20270113110000)
+        let garpu = "";
+        try { garpu = psql(`begin; set local session_replication_role = replica;
+            insert into public.certificates (session_id, person_id, institution_id, snapshot_id, certificate_number, verification_token, status, issued_at, issued_at_iso,
+              canonical_payload, signature, key_version, supersedes_certificate_id)
+            select session_id, person_id, institution_id, snapshot_id, certificate_number || 'GARPU', replace(replace(rtrim(encode(gen_random_bytes(32), 'base64'), '='), '+', '-'), '/', '_'),
+                   'ISSUED', issued_at, issued_at_iso, canonical_payload, signature, key_version, ${lit(cert)} from public.certificates where id = ${lit(cert)};
+            rollback; select 'diterima'`); } catch (e) { garpu = String((e as Error).message); }
+        c.expect(garpu !== "diterima" && psql(`select count(*) from pg_indexes where indexname = 'certificates_one_sealed_replacement' and indexdef like '%(supersedes_certificate_id) WHERE ((supersedes_certificate_id IS NOT NULL) AND (status <> ''ELIGIBLE''::certificate_status))'`) === "1",
+          `C1: a second live successor of one certificate was accepted (${garpu.slice(0, 120)})`);
+        // C2: the chain's end, the named one, never an ELIGIBLE replacement, nothing for another session's id
+        const ujung = sebagai(BOOT_SISWA_EMAIL, `select coalesce(string_agg(certificate_id::text, ','), '-') from public.my_certificate(${lit(s1)})`);
+        const dinamai = sebagai(BOOT_SISWA_EMAIL, `select coalesce(string_agg(certificate_id::text, ','), '-') from public.my_certificate(${lit(s1)}, ${lit(cert)})`);
+        c.expect(ujung === pengganti.id && dinamai === cert, `C2: my_certificate's end ${ujung} (expected ${pengganti.id}), named ${dinamai} (expected ${cert})`);
+        const disiapkan = JSON.parse(psql(`begin; set local session_replication_role = replica;
+            with b as (insert into public.certificates (session_id, person_id, institution_id, snapshot_id, certificate_number, verification_token, status, issued_at, issued_at_iso,
+              canonical_payload, signature, key_version, supersedes_certificate_id)
+            select session_id, person_id, institution_id, snapshot_id, certificate_number || 'SIAP', replace(replace(rtrim(encode(gen_random_bytes(32), 'base64'), '='), '+', '-'), '/', '_'),
+                   'ELIGIBLE', issued_at, issued_at_iso, canonical_payload, signature, key_version, id from public.certificates where id = ${lit(pengganti.id)} returning id)
+            select row_to_json(b) from b; commit;`).split("\n").find((l) => l.startsWith("{")) ?? "{}") as { id: string };
+        const ujungSiap = sebagai(BOOT_SISWA_EMAIL, `select coalesce(string_agg(certificate_id::text, ','), '-') from public.my_certificate(${lit(s1)})`);
+        const siapDinamai = sebagai(BOOT_SISWA_EMAIL, `select coalesce(string_agg(certificate_id::text, ','), '-') from public.my_certificate(${lit(s1)}, ${lit(disiapkan.id ?? cert)})`);
+        c.expect(!!disiapkan.id && ujungSiap === pengganti.id && siapDinamai === "-", `C2: an ELIGIBLE replacement is returned (end ${ujungSiap}, named ${siapDinamai})`);
+        const listSiap = teks(await halaman(`/belajar/${t1}/sertifikat`));
+        c.expect(listSiap.includes(pengganti.certificate_number) && !listSiap.includes(kata("sertifikat.digantikan.buka", "id")),
+          "C2: while a replacement is being prepared the holder's page no longer opens the certificate in force");
+        // another person is refused, by my_certificate and by hasil_koreksi_saya (C3c)
+        const orangLain = sebagai("boot-guru@bootstrap.pintar.test", `select count(*) from public.my_certificate(${lit(s1)})`);
+        const koreksiLain = sebagai("boot-guru@bootstrap.pintar.test", `select public.hasil_koreksi_saya(${lit(s1)})::text`);
+        c.expect(orangLain.startsWith("!!") && koreksiLain.startsWith("!!"), `C2/C3c: another person read the learner's certificate (${orangLain}) or result (${koreksiLain.slice(0, 80)})`);
+        // C3: one signature, the eleven columns, the grants; verify_certificate unchanged
+        const tanda = psql(`select string_agg(p.oid::regprocedure::text || '|' || pg_get_function_result(p.oid) || '|' ||
+            (select string_agg(a.grantee::regrole::text || ':' || a.privilege_type, ',' order by a.grantee::regrole::text) from aclexplode(p.proacl) a), ';' order by 1)
+            from pg_proc p where p.proname in ('my_certificate', 'verify_certificate') and p.pronamespace = 'public'::regnamespace`);
+        c.expect(/^my_certificate\(uuid,uuid\)\|TABLE\(certificate_id uuid, certificate_number text, verification_token text, status certificate_status, issued_at_iso text, predikat text, name_as_issued text, institution_as_issued text, course_subject_as_issued text, course_title_as_issued text, language_as_issued text\)\|authenticated:EXECUTE,postgres:EXECUTE,service_role:EXECUTE;verify_certificate\(text\)\|TABLE\(pass boolean, predikat text, institution text, date text, validity text\)\|postgres:EXECUTE,service_role:EXECUTE$/.test(tanda),
+          `C3: the signatures or grants are not as set: ${tanda}`);
         bersih();
 
         // ---- L-66: a later sitting on the same chapter; the earned certificate keeps its title in the list
@@ -227,6 +359,12 @@ export const araTests: SelfTest[] = [
             perform public.start_learning_session((select assessment_assignment_id from public.assessment_sessions where id = ${lit(s3)}));
             perform selftest.as_owner(); end $$; select 'ok'`); } catch (e) { ulang = `!! ${String((e as Error).message).slice(0, 160)}`; }
         if (c.expect(!ulang.startsWith("!!"), `L-66: the later sitting could not be made: ${ulang}`)) {
+          // Sharon C2: the open retake is the learner's own sitting; the earned certificate's id gives no row through it
+          const sUlang = psql(`select s.id from public.assessment_sessions s where s.assessment_assignment_id = (select assessment_assignment_id from public.assessment_sessions where id = ${lit(s3)})
+              and s.person_id = (select person_id from public.assessment_sessions where id = ${lit(s3)}) and s.id <> ${lit(s3)} order by s.started_at desc nulls last limit 1`);
+          const certS3 = psql(`select id from public.certificates where session_id = ${lit(s3)} and status = 'ISSUED'`);
+          const sesiLain = sebagai(BOOT_SISWA_EMAIL, `select coalesce(string_agg(certificate_id::text, ','), '-') from public.my_certificate(${lit(sUlang)}, ${lit(certS3)})`);
+          c.expect(/^[0-9a-f-]{36}$/.test(sUlang) && sesiLain === "-", `C2: another of the learner's sittings gave a row for this certificate (${sesiLain})`);
           const sesudahUlang = await barisDaftar();
           c.expect(judulBab.length > 0 && sesudahUlang.includes(judulBab), `L-66: with a retake open, the list row lost its title «${judulBab}»: «${sesudahUlang.slice(0, 160)}»`);
           c.expect(sesudahUlang === sebelumUlang, `L-66: opening a retake changed the earned certificate's row: «${sebelumUlang.slice(0, 120)}» → «${sesudahUlang.slice(0, 120)}»`);

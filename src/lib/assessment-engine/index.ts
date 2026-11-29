@@ -339,7 +339,9 @@ export * from "./types";
  * inside the RPC by `session_is_mine`; this module holds no privilege and
  * passes no identity (INV-08).
  */
-export async function myCertificate(client: EngineClient, sessionId: string) {
+// AR-A (L-106; Sharon ARA-PREBUILD C2): no certificate id, the chain's current end; an id, that certificate of this session
+// (a replaced certificate's own page), never an ELIGIBLE replacement
+export async function myCertificate(client: EngineClient, sessionId: string, certificateId?: string | null) {
   const found = rows<{
     certificate_id: string;
     certificate_number: string;
@@ -352,7 +354,7 @@ export async function myCertificate(client: EngineClient, sessionId: string) {
     course_subject_as_issued: string | null;
     course_title_as_issued: string | null;
     language_as_issued: string | null;
-  }>(await call(client, "my_certificate", { p_session: sessionId }));
+  }>(await call(client, "my_certificate", certificateId ? { p_session: sessionId, p_certificate: certificateId } : { p_session: sessionId }));
   return found[0] ?? null;
 }
 

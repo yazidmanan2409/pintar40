@@ -32,7 +32,7 @@ type Sertifikat = {
   course_title: string; issued_at: string; status: KeadaanSertifikat; revoked_at: string | null; revoked_reason: string | null;
   total: number;
 };
-type Sp = { cari?: string; hal?: string; pilih?: string; hasil?: string; kode?: string; jenis?: string; tinjau?: string; ref?: string; baris?: string };
+type Sp = { cari?: string; hal?: string; pilih?: string; hasil?: string; kode?: string; jenis?: string; tinjau?: string; ref?: string; baris?: string; sertifikat?: string };
 type Ditinjau = { tinjauan: string; sertifikat: string; nomor: string; nama: string; paket: string | null; dibuka_pada: string;
   sebelum: number | null; sesudah: number | null; target: number | null; boleh_putuskan: boolean };
 
@@ -110,8 +110,16 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
   const zonaTinjau = zonaDari(sekolahIni);
   const pct = (n: number | null) => (n === null ? "—" : format.percent(n, locale));
   const kodeTinjau: KodeKoreksi = KODE_KOREKSI.includes(sp.kode as KodeKoreksi) ? (sp.kode as KodeKoreksi) : kodeKoreksiDariGalat(null);
-  const hasilTinjau = sp.tinjau === "dikonfirmasi" ? s("config.tinjau_sertifikat.ok_konfirmasi")
-    : sp.tinjau === "dicabut" ? s("config.tinjau_sertifikat.ok_cabut")
+  // AR-A (L-109; Sharon C4a): the decided certificate is named, found only among the rows sertifikat_sekolah gives this
+  // reader; an id it does not give (unknown, another school's) shows no line
+  const diputuskanId = (sp.tinjau === "dikonfirmasi" || sp.tinjau === "dicabut") && sp.sertifikat && UUID.test(sp.sertifikat) ? sp.sertifikat : null;
+  const { data: diputuskanData } = diputuskanId
+    ? await supabase.rpc("sertifikat_sekolah", { p_sekolah: lingkup, p_cari: null, p_hal: 1, p_id: diputuskanId })
+    : { data: null };
+  const diputuskan = ((Array.isArray(diputuskanData) ? diputuskanData : []) as Sertifikat[]).find((c) => c.id === diputuskanId) ?? null;
+  const namai = (k: HleEvent) => diputuskan ? s(k).replace("{nomor}", diputuskan.certificate_number).replace("{nama}", diputuskan.holder_name) : null;
+  const hasilTinjau = sp.tinjau === "dikonfirmasi" ? namai("config.tinjau_sertifikat.ok_konfirmasi")
+    : sp.tinjau === "dicabut" ? namai("config.tinjau_sertifikat.ok_cabut")
     : sp.tinjau === "gagal" ? s(kunciKodeKoreksi(kodeTinjau)) + (sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${s("galat.rujukan")}: ${sp.ref}.` : "")
     : null;
   const digantikan = dipilih?.status === "SUPERSEDED";
@@ -234,7 +242,8 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
 
         {dipilih ? (
           <section className="pin-sec" id="cabut" aria-labelledby="pin-cabut-judul" data-sertifikat={dipilih.id}>
-            <h2 id="pin-cabut-judul">{s("sertifikat.cabut.judul")} · {dipilih.certificate_number}</h2>
+            {/* AR-A (L-108; Daisy §5): the panel is the certificate's; «Cabut sertifikat» and «Terbitkan ulang» are its sections */}
+            <h2 id="pin-cabut-judul">{s("sertifikat.panel.judul").replace("{nomor}", dipilih.certificate_number)}</h2>
             <dl className="pin-facts">
               <div><dt>{s("sertifikat.kelola.kolom.pemegang")}</dt><dd>{dipilih.holder_name}</dd></div>
               <div><dt>{s("sertifikat.kelola.kolom.kursus")}</dt><dd>{dipilih.course_title || "—"}</dd></div>
@@ -246,6 +255,7 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
             </dl>
             {dipilih.status === "ISSUED" ? (
               <>
+                <h3>{s("sertifikat.cabut.judul")}</h3>
                 <FormCabut locale={locale} id={dipilih.id} nomor={dipilih.certificate_number} />
                 {ganti ? <FormTerbitUlang locale={locale} id={dipilih.id} pratinjau={ganti} /> : null}
               </>

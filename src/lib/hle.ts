@@ -898,6 +898,9 @@ export type HleEvent =
   | "sertifikat.a4.arti"
   | "sertifikat.status.tidak_terbaca"
   | "sertifikat.fakta.terbit"
+  | "sertifikat.fakta.dihitung_ulang"
+  | "sertifikat.fakta.keputusan.LULUS"
+  | "sertifikat.fakta.keputusan.BELUM"
   | "sertifikat.fakta.dikonfirmasi"
   | "sertifikat.tersalin"
   | "sertifikat.disiapkan.judul"
@@ -4532,12 +4535,12 @@ const table: Table = {
   // K-05 (ruling 78; Daisy §b): the facts under «Sedang ditinjau» and «Dicabut» are the issue-time ones, headed so
   "verifikasi.fakta.seperti_terbit": { default: "Seperti saat diterbitkan", en: "As issued" },
   "verifikasi.fakta.ditinjau": { default: "Isi ini dapat berubah setelah sekolah penerbit selesai meninjau sertifikat ini.", en: "This may change once the issuing school finishes reviewing the certificate." },
-  "verifikasi.status.DITINJAU.arti": { default: "Sertifikat ini benar diterbitkan oleh {sekolah}. Penilaian satu soal di asesmennya diperbaiki, dan sekolah penerbit sedang meninjau sertifikat ini. Sampai selesai, sertifikat ini tidak dinyatakan berlaku. Hubungi sekolah penerbit untuk keterangan.", en: "This certificate was genuinely issued by {sekolah}. The marking of one question in its assessment was corrected, and the issuing school is reviewing this certificate. Until that is finished, this certificate is not declared valid. Contact the issuing school for details." },
+  "verifikasi.status.DITINJAU.arti": { default: "Sertifikat ini benar diterbitkan oleh {sekolah}. Penilaian soal di asesmennya diperbaiki, dan sekolah penerbit sedang meninjau sertifikat ini. Sampai selesai, sertifikat ini tidak dinyatakan berlaku. Hubungi sekolah penerbit untuk keterangan.", en: "This certificate was genuinely issued by {sekolah}. The marking of its assessment was corrected, and the issuing school is reviewing this certificate. Until that is finished, this certificate is not declared valid. Contact the issuing school for details." },
   "hasil.dikoreksi": { default: "Hasil ini dihitung ulang karena penilaian satu soal diperbaiki. Hasil asli tetap tersimpan.", en: "This result was recalculated because the marking of one question was corrected. The original result is kept." },
   "hasil.dikoreksi.tanda": { default: "Dihitung ulang", en: "Recalculated" },
   "hasil.dikoreksi.asli": { default: "Hasil asli: {asli}", en: "Original result: {asli}" },
   "sertifikat.status.DITINJAU": { default: "Sedang ditinjau", en: "Under review" },
-  "sertifikat.ditinjau.arti": { default: "Sekolah Anda sedang meninjau sertifikat ini karena penilaian satu soal diperbaiki. Sertifikat tetap tersimpan. Selama ditinjau, pemeriksaan sertifikat menyebutnya sedang ditinjau.", en: "Your school is reviewing this certificate because the marking of one question was corrected. The certificate is kept. While it is under review, the certificate check says it is under review." },
+  "sertifikat.ditinjau.arti": { default: "Sekolah Anda sedang meninjau sertifikat ini karena penilaian soal di asesmennya diperbaiki. Sertifikat tetap tersimpan. Selama ditinjau, pemeriksaan sertifikat menyebutnya sedang ditinjau.", en: "Your school is reviewing this certificate because the marking of its assessment was corrected. The certificate is kept. While it is under review, the certificate check says it is under review." },
   "mengajar.murid1.dikoreksi": { default: "Hasil sesi ini dihitung ulang. Hasil yang berlaku sekarang {baru}, juga di halaman hasil murid; hasil asli yang disegel ({asli}) tetap tersimpan.", en: "This sitting's result was recalculated. The result in force is now {baru}, on the student's own result page too; the original sealed result ({asli}) is kept." },
   "mengajar.murid1.dikoreksi_alasan": { default: "Penilaian satu soal diperbaiki: {alasan}", en: "The marking of one question was corrected: {alasan}" },
   "mengajar.materi.dihentikan_penerbit": { default: "Dihentikan penerbit · tidak dapat dimulai lagi; hasil tetap dihitung", en: "Stopped by the publisher · cannot be started again; results still count" },
@@ -4684,15 +4687,15 @@ const table: Table = {
   "studio.kunci.kembali_antrean": { default: "Antrean Tinjauan", en: "Review queue" },
   "studio.kunci.tidak_ada": { default: "Perbaikan ini tidak ditemukan.", en: "This correction was not found." },
   "config.tinjau_sertifikat.judul": { default: "Sedang ditinjau ({n})", en: "Under review ({n})" },
-  "config.tinjau_sertifikat.arti": { default: "Penilaian satu soal diperbaiki, jadi hasil sertifikat-sertifikat ini dihitung ulang. Selama ditinjau, pemeriksaan sertifikat menyebutnya sedang ditinjau.", en: "The marking of one question was corrected, so these certificates' results were recalculated. While under review, the certificate check says each is under review." },
+  "config.tinjau_sertifikat.arti": { default: "Penilaian soal diperbaiki, jadi hasil sertifikat-sertifikat ini dihitung ulang. Selama ditinjau, pemeriksaan sertifikat menyebutnya sedang ditinjau.", en: "The marking of questions was corrected, so these certificates' results were recalculated. While under review, the certificate check says each is under review." },
   "config.tinjau_sertifikat.baris": { default: "{nama} · {paket} · hasil dihitung ulang {asli} → {baru}, target {t} · sejak {tanggal}", en: "{nama} · {paket} · result recalculated {asli} → {baru}, target {t} · since {tanggal}" },
   "config.tinjau_sertifikat.konfirmasi": { default: "Konfirmasi berlaku", en: "Confirm valid" },
   "config.tinjau_sertifikat.alasan": { default: "Alasan keputusan", en: "Reason for the decision" },
   "config.tinjau_sertifikat.alasan.arti": { default: "10 sampai 300 karakter. Dicatat di log audit.", en: "10 to 300 characters. Recorded in the audit log." },
   "config.tinjau_sertifikat.cabut": { default: "Cabut", en: "Revoke" },
   "config.tinjau_sertifikat.cabut.tanya": { default: "Cabut sertifikat {nomor}? Pemeriksaan sertifikat lalu menyebutnya dicabut.", en: "Revoke certificate {nomor}? The certificate check will then say it is revoked." },
-  "config.tinjau_sertifikat.ok_konfirmasi": { default: "Sertifikat dikonfirmasi berlaku.", en: "The certificate is confirmed valid." },
-  "config.tinjau_sertifikat.ok_cabut": { default: "Sertifikat dicabut.", en: "The certificate is revoked." },
+  "config.tinjau_sertifikat.ok_konfirmasi": { default: "Sertifikat {nomor} ({nama}) dikonfirmasi berlaku.", en: "Certificate {nomor} ({nama}) is confirmed valid." },
+  "config.tinjau_sertifikat.ok_cabut": { default: "Sertifikat {nomor} ({nama}) dicabut.", en: "Certificate {nomor} ({nama}) is revoked." },
   "config.tinjau_sertifikat.dikonfirmasi": { default: "Dikonfirmasi setelah dihitung ulang · {alasan}", en: "Confirmed after recalculation · {alasan}" },
   "config.koreksi_kunci.pemberitahuan": { default: "Penilaian satu soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", en: "The marking of one question in {paket} was corrected on {tanggal}. {a} results at this school were recalculated; {c} certificates are under review." },
   "config.koreksi_kunci.buka": { default: "Buka «Sedang ditinjau»", en: "Open «Under review»" },
@@ -4915,7 +4918,10 @@ const table: Table = {
   "sertifikat.a4.judul": { default: "Sertifikat · A4", en: "Certificate · A4" },
   "sertifikat.a4.arti": { default: "Sertifikat yang sama, diatur untuk kertas A4.", en: "The same certificate, laid out for A4 paper." },
   "sertifikat.status.tidak_terbaca": { default: "Keadaannya belum dapat ditampilkan sekarang. Muat ulang halaman ini sebentar lagi.", en: "Its status can't be shown right now. Reload this page in a moment." },
-  "sertifikat.fakta.terbit": { default: "Diterbitkan atas hasil {asli} · Lulus.", en: "Issued on a result of {asli} · Passed." },
+  "sertifikat.fakta.terbit": { default: "Diterbitkan atas hasil {b_asli} dari {t_asli} soal · Lulus.", en: "Issued on a result of {b_asli} of {t_asli} questions · Passed." },
+  "sertifikat.fakta.dihitung_ulang": { default: "Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang: {b_baru} dari {t_baru} soal · {keputusan}.", en: "The marking of this assessment was later corrected, and your result was recalculated: {b_baru} of {t_baru} questions · {keputusan}." },
+  "sertifikat.fakta.keputusan.LULUS": { default: "Lulus", en: "Passed" },
+  "sertifikat.fakta.keputusan.BELUM": { default: "Belum lulus", en: "Not passed" },
   "sertifikat.fakta.dikonfirmasi": { default: "Sekolah Anda sudah meninjaunya: sertifikat ini tetap berlaku.", en: "Your school has reviewed it: this certificate remains valid." },
   "sertifikat.tersalin": { default: "Tautan tersalin", en: "Link copied" },
   "sertifikat.disiapkan.judul": { default: "Sertifikat Anda sedang disiapkan", en: "Your certificate is being prepared" },

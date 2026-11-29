@@ -83,7 +83,8 @@ export async function myCertificates(): Promise<CertificateRow[]> {
 export function replacementFor(row: CertificateRow, all: CertificateRow[]): CertificateRow | null {
   let current = row;
   for (let hops = 0; hops < all.length + 1; hops++) {
-    const next = all.find((c) => c.supersedes_certificate_id === current.id);
+    // AR-A (Sharon C2): a replacement still being prepared (ELIGIBLE) is not the chain's end; my_certificate agrees
+    const next = all.find((c) => c.supersedes_certificate_id === current.id && c.status !== "ELIGIBLE");
     if (!next) break;
     current = next;
   }
@@ -110,9 +111,9 @@ export async function tugasSertifikatSaya(sessionIds: string[]): Promise<Map<str
     .filter((r) => !!r.learning_assignment_id).map((r) => [r.id, r.learning_assignment_id as string]));
 }
 
-export async function certificateForSession(sessionId: string): Promise<CertificateDetail | null> {
+export async function certificateForSession(sessionId: string, certificateId?: string | null): Promise<CertificateDetail | null> {
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
-  return (await engine.myCertificate(db, sessionId)) as CertificateDetail | null;
+  return (await engine.myCertificate(db, sessionId, certificateId)) as CertificateDetail | null;
 }
 
 /**

@@ -233,7 +233,9 @@ export const ci1bTests: SelfTest[] = [
         const daftar = await (await siswa.halaman("/belajar/sertifikat")).text();
         const tugas = /href="\/belajar\/([0-9a-f-]{36})\/sertifikat"/.exec(tersusun(daftar))?.[1];
         if (!c.expect(Boolean(tugas), "the learner's list does not link the certificate")) return c.verdict("");
-        const buka = async () => bagianCetak(await (await siswa.halaman(`/belajar/${tugas}/sertifikat`)).text());
+        // RESTATED (AR-A, L-106; Daisy ARA-KATA §6): the plain page opens the chain's current end; a replaced certificate is
+        // printed from its own page, which the new one links (?sertifikat=<id>)
+        const buka = async (id?: string) => bagianCetak(await (await siswa.halaman(`/belajar/${tugas}/sertifikat${id ? `?sertifikat=${id}` : ""}`)).text());
         const LULUS = "Telah dinyatakan memenuhi kriteria kelulusan";
         const periksaArti = kata("sertifikat.periksa.arti", "id");
 
@@ -314,7 +316,7 @@ export const ci1bTests: SelfTest[] = [
               from public.certificates where id = ${lit(cert)} returning id, certificate_number, issued_at_iso)
           select row_to_json(b) from b;
           update public.certificates set status = 'SUPERSEDED' where id = ${lit(cert)}; commit;`).split("\n").find((l) => l.startsWith("{")) ?? "{}") as { id: string; certificate_number: string; issued_at_iso: string };
-        const g = await buka();
+        const g = await buka(cert);
         pemberitahuan("DIGANTIKAN", g, isi(kata("cetak.DIGANTIKAN.isi", "id"), { nomor: fakta.nomor, sekolah: fakta.sekolah, tanggal_terbit: tgl(fakta.terbit), tanggal_ganti: tgl(pengganti.issued_at_iso) }),
           kata("cetak.DIGANTIKAN.judul", "id"));
         c.expect(!g.tercetak.includes(pengganti.certificate_number), "DIGANTIKAN: the replacement's number reaches the printer");

@@ -261,8 +261,12 @@ begin
       -- Sharon §7.2: only that the result changed, and the new count; never which question, or the key
       v_j := public.hasil_koreksi_saya(k::uuid);
       if v_j ? 'alasan' then v_probs := selftest.f39_note(v_probs, 'D2R-H07', v_t || ': hasil_koreksi_saya carries a correction reason (alasan)'); end if;
-      if (select array_agg(x order by x) from jsonb_object_keys(v_j) x) is distinct from array['benar', 'dikoreksi', 'pada', 'total'] then
-        v_probs := selftest.f39_note(v_probs, 'D2R-H07', v_t || ': hasil_koreksi_saya carries more than that it changed and the new count: ' || v_j::text);
+      -- RESTATED (AR-A, ruling 96; Sharon ARA-PREBUILD §3): and the three facts, counts and booleans only: the sealed
+      -- original's count (asli: benar, total), whether the result in force passes, whether the school's review confirmed it
+      if (select array_agg(x order by x) from jsonb_object_keys(v_j) x) is distinct from array['asli', 'benar', 'dikonfirmasi', 'dikoreksi', 'lulus', 'pada', 'total']
+         or (jsonb_typeof(v_j -> 'asli') = 'object' and (select array_agg(x order by x) from jsonb_object_keys(v_j -> 'asli') x) is distinct from array['benar', 'total'])
+         or jsonb_typeof(v_j -> 'asli') not in ('object', 'null') then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', v_t || ': hasil_koreksi_saya carries more than that it changed and the counts: ' || v_j::text);
       end if;
     end loop;
 
@@ -509,7 +513,7 @@ begin
         when 'D2R-H03' then 'reading_map on the all-right Uji Penguasaan gives no reason and no level other than revisit-advice (no KUAT)'
         when 'D2R-H04' then 'reading_map on the all-wrong Asesmen Mandiri gives its sections as revisit-advice (BACA_LAGI) only, with no reason drawn from the wrong options'
         when 'D2R-H05' then 'session_outcome on both carries lulus and the counts (all right; none of n), and per_domain with no number for any section; the result below the mark carries the server''s revisit list (tujuan_ulang)'
-        when 'D2R-H07' then 'hasil_koreksi_saya on both says only whether the result changed, when, and the new count (benar, total): no reason, no question, no key'
+        when 'D2R-H07' then 'hasil_koreksi_saya on both says only whether the result changed, when, and the counts (benar, total) and the three facts in counts and booleans (asli, lulus, dikonfirmasi; AR-A): no reason, no question, no key'
         when 'D2R-H12' then 'Pemetaan Awal''s reading map keeps its levels and the misconception reasons; the Uji Cepat''s review keeps its rows and explanations'
         when 'D2R-H14' then 'with POST_TEST''s policy row edited after the sitting to not certify and to reveal rationale, session_review still refuses it'
         when 'D2R-H16' then 'session_answers has no correctness, key or explanation column; it refuses a finished certifying sitting and returns the learner''s own Uji Cepat answers'

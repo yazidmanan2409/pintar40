@@ -71,8 +71,17 @@ export const generateMetadata = judulHalaman("/belajar/[tugas]/sertifikat");
  */
 export const dynamic = "force-dynamic";
 
-export default async function SertifikatTugas({ params }: { params: Promise<{ tugas: string }> }) {
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export default async function SertifikatTugas({ params, searchParams }: {
+  params: Promise<{ tugas: string }>;
+  searchParams?: Promise<{ sertifikat?: string }>;
+}) {
   const { tugas } = await params;
+  // AR-A (L-106; Sharon C2): no id, the chain's current end; an id, that one of the learner's own certificates of this
+  // chapter (a replaced certificate's own page), which my_certificate gives only for the session it belongs to
+  const dimintaId = (await searchParams)?.sertifikat;
+  const pilihan = dimintaId && UUID.test(dimintaId) ? dimintaId : null;
   const viewer = await currentViewer();
   if (!viewer) redirect(`/masuk?lanjut=/belajar/${tugas}/sertifikat`);
 
@@ -108,25 +117,28 @@ export default async function SertifikatTugas({ params }: { params: Promise<{ tu
 
   // V-6a closed: a passed, certifying session that has no sealed certificate yet
   // asks the system to issue one on every load (doc 04 §7's retry clause).
-  // AR-A (L-66): while a retake is open, the chapter's latest sitting has neither a result nor a certificate yet; the
-  // list links here by the certificate's own sitting, so the learner's own certificate of this chapter opens
   let sesi = sessionId;
-  let detail = await certificateForSession(sesi).catch(() => null);
+  let detail = await certificateForSession(sesi, pilihan).catch(() => null);
   let hasil = await engine.outcome(db, sesi).catch(() => null);
-  if (!detail && !hasil) {
-    const milik = await lama();
-    if (milik && milik !== sesi) {
-      sesi = milik;
-      detail = await certificateForSession(sesi).catch(() => null);
-      hasil = await engine.outcome(db, sesi).catch(() => null);
-    }
-  }
-  const passed = hasil?.lulus === true;
+  let passed = hasil?.lulus === true;
   let jawabTerbit: string | null = null;
-  if (passed && (!detail || !rendersCredential(detail.status))) {
+  if (!pilihan && passed && (!detail || !rendersCredential(detail.status))) {
     jawabTerbit = await issueIfEligible(sesi);
     detail = await certificateForSession(sesi).catch(() => null);
   }
+  // AR-A (L-66): when the chapter's latest sitting has no certificate (a retake open, or one not passed), the learner's
+  // own certificate of this chapter opens, from its own sitting; so does a replaced certificate a link names
+  if (!detail) {
+    const milik = await lama();
+    const lain = milik && milik !== sesi ? await certificateForSession(milik, pilihan).catch(() => null) : null;
+    if (milik && lain) {
+      sesi = milik;
+      detail = lain;
+      hasil = await engine.outcome(db, sesi).catch(() => null);
+      passed = hasil?.lulus === true;
+    }
+  }
+  if (pilihan && !detail) return <Refusal locale={locale} />;
   // AR-A (L-44, L-16; Daisy ARA-KATA §2): a finished sitting of the learner's own with no certificate is told what it
   // is, by the one authority the result page uses (keadaanSertifikat): being prepared only while one can still come (a
   // pass the database has not refused: no key yet, a failed seal); otherwise not passed yet (a certifying sitting) or
@@ -231,6 +243,21 @@ export default async function SertifikatTugas({ params }: { params: Promise<{ tu
     ? await db.rpc("sertifikat_saya_ditinjau", { p_session: row.session_id }).then((x) => tinjauanDariBacaan(x), () => tinjauanDariBacaan(null))
     : "TIDAK";
   const ditinjau = tinjauan === "YA";
+  // AR-A (ruling 96; Daisy ARA-KATA §3, §12, §13): for a certificate whose result was recalculated, three facts under its
+  // heading, in counts (never a percentage): the result it was issued on, the result in force, and the school's decision.
+  // The same counts-only read as the result page (hasil_koreksi_saya); a failed read adds nothing. None of them prints.
+  const koreksi = (detail.status === "ISSUED" || detail.status === "REVOKED")
+    ? await db.rpc("hasil_koreksi_saya", { p_session: sesi }).then((x) => (x.error ? null : x.data as FaktaKoreksi | null), () => null)
+    : null;
+  const tigaFakta = koreksi?.dikoreksi === true && koreksi.asli && typeof koreksi.asli.benar === "number" ? [
+    s("sertifikat.fakta.terbit").replace("{b_asli}", String(koreksi.asli.benar)).replace("{t_asli}", String(koreksi.asli.total)),
+    ...(typeof koreksi.lulus === "boolean" && typeof koreksi.benar === "number" ? [s("sertifikat.fakta.dihitung_ulang")
+      .replace("{b_baru}", String(koreksi.benar)).replace("{t_baru}", String(koreksi.total))
+      .replace("{keputusan}", s(koreksi.lulus ? "sertifikat.fakta.keputusan.LULUS" : "sertifikat.fakta.keputusan.BELUM"))] : []),
+    ...(detail.status === "ISSUED" && tinjauan === "TIDAK" && koreksi.dikonfirmasi === true ? [s("sertifikat.fakta.dikonfirmasi")] : []),
+  ] : [];
+  // AR-A (L-106; Daisy §6): the certificate this one replaces, by its own page
+  const digantiOlehIni = row?.supersedes_certificate_id ? all.find((c) => c.id === row.supersedes_certificate_id) ?? null : null;
 
   // CI-1b (L-105; Daisy CI1B-KATA §3): under review, the printed certificate carries one fixed line above it
   const barisDitinjau = tinjauan !== "TIDAK" ? <BarisDitinjauCetak locale={bahasaSertifikat} zona={cred.zona} /> : null;
@@ -265,6 +292,12 @@ export default async function SertifikatTugas({ params }: { params: Promise<{ tu
           </div>
         ) : null}
 
+        {tigaFakta.length > 0 ? (
+          <div className="pin-noprint" data-tiga-fakta="">
+            {tigaFakta.map((f) => <p key={f} className="pin-intro">{f}</p>)}
+          </div>
+        ) : null}
+
         {detail.status === "REVOKED" ? (
           <div className="pin-banner pin-neutral pin-noprint" role="status">
             <Ikon nama="info" />
@@ -279,20 +312,13 @@ export default async function SertifikatTugas({ params }: { params: Promise<{ tu
             <Ikon nama="info" />
             <h2>{s("sertifikat.digantikan.judul")}</h2>
             <p>{s("sertifikat.digantikan.arti")}</p>
-            {replacement?.verification_token ? (
+            {replacement ? (
               <div className="pin-cta">
-                {/* THE REPLACEMENT HAS NO LEARNER-SIDE DETAIL READ, and that is a
-                    fact about the contract rather than a choice here. A
-                    replacement carries a non-null `supersedes_certificate_id`,
-                    so by the definition in `certificates_one_root_per_session`
-                    it is the root of no session at all — and `my_certificate`
-                    is per-session and root-only. Its own verification page is
-                    the surface the contract does reach, it is authoritative
-                    about the newer certificate, and the ten-column list already
-                    carries the token that addresses it. */}
+                {/* AR-A (L-106; Daisy §6): the holder's own page for the new certificate, never the public check. my_certificate
+                    reads it now (Sharon C2: the chain's end, or a named certificate of the same session) */}
                 <Link
                   className="pin-btn pin-primary"
-                  href={`/verifikasi/${encodeURIComponent(replacement.verification_token)}`}
+                  href={`/belajar/${tugas}/sertifikat?sertifikat=${replacement.id}`}
                 >
                   {s("sertifikat.digantikan.buka")}
                 </Link>
@@ -322,6 +348,13 @@ export default async function SertifikatTugas({ params }: { params: Promise<{ tu
         <div className="pin-noprint">
           <KartuSertifikat cred={cred} locale={bahasaSertifikat} />
         </div>
+        {digantiOlehIni ? (
+          <p className="pin-meta pin-noprint" data-menggantikan={digantiOlehIni.id}>
+            {s("sertifikat.menggantikan").split("{nomor}")[0]}
+            <Link href={`/belajar/${tugas}/sertifikat?sertifikat=${digantiOlehIni.id}`}>{digantiOlehIni.certificate_number}</Link>
+            {s("sertifikat.menggantikan").split("{nomor}")[1] ?? ""}
+          </p>
+        ) : null}
 
         {issued ? (
           <>
@@ -358,6 +391,12 @@ export default async function SertifikatTugas({ params }: { params: Promise<{ tu
     </>
   );
 }
+
+/** hasil_koreksi_saya's certifying branch (AR-A, ruling 96): counts and booleans only */
+type FaktaKoreksi = {
+  dikoreksi?: boolean; benar?: number; total?: number; lulus?: boolean | null; dikonfirmasi?: boolean;
+  asli?: { benar: number; total: number } | null;
+};
 
 async function Refusal({ locale }: { locale: Awaited<ReturnType<typeof currentLocale>> }) {
   // UX-46: the way back is to the certificates the learner came from, and it says so («Kembali ke Sertifikat»);
