@@ -1,6 +1,13 @@
 # Bob · resume record (long-weekend pause, from 26 Nov 2026 08:10Z, on the owner's instruction)
 
-**Development resumes only on the owner's instruction.** Until then:
+**Development resumes only on the owner's instruction.** **Instructed (ruling 107, 29 Nov): the team resumes Mon 30 Nov 2026, 04:00 WIB (29 Nov 21:00Z).** Scheduled:
+- Bob's pre-resume check at 03:45 WIB (`trig_01ERWKiRacmo998ufAehdPiE`). If main has moved or is red, it disables the team's resume triggers and tells the owner first.
+- The resume messages at 04:00 WIB:
+  - Second Eye: `trig_01JuYjKFhZEZZbHs2HxVVHij`
+  - Daisy: `trig_01PtvwfHpbUB4g3hxGX4iH4y`
+  - Sharon: `trig_01Y3seNyNL3B3apyVhkft7Lp`
+  - Audit builder: `trig_012H3WZCKJhcLhxCMamonpbF`
+- The driver `trig_01WheS53MVmTRwbKs3itPKNQ`, re-enabled from 06:00 WIB. Until then:
 - no development, no new assessments or discretionary reviews, no architectural change;
 - no merges or deployments, and no growth in scope;
 - staging and production stay untouched;
