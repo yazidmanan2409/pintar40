@@ -20,6 +20,7 @@ import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { APP, dunia, jalan, lewatiTur, pilihBahasa, masukEmail, muatUlang, keluar, ringkas, LEBAR } from "./lib.mjs";
+import { AKTIF as AR_A, pemeriksa } from "./ar-a-periksa.mjs";   // AUDIT_AR_A=1: AR-A's assertions ride this walk
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LABEL = ["bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)"];
@@ -34,6 +35,7 @@ function terbitkan() {
 }
 
 const hasil = [];
+let merahAR = 0;
 for (const lebar of LEBAR) {
   muatUlang();
   terbitkan();
@@ -43,6 +45,7 @@ for (const lebar of LEBAR) {
   const kursus = D["w14.bab"].kursus, T = D["w14.bab"].tugas, soal = D["w14.soal_salah_kunci"];
   const j = await jalan({ perjalanan: "j7", lebar, zona: "WIB", nama: "Yohana · Made · Ratih · Bayu · Citra · Admin PINTAR", label: LABEL });
   const { page } = j;
+  const P = AR_A ? pemeriksa(j) : null;
   const isi = async () => RAPI(await page.locator("main").first().innerText().catch(() => ""));
   const status = (s) => RAPI(s).slice(0, 400);
   const koreksi = () => j.baca(`select coalesce(string_agg(status || ' ' || array_to_string(key_before, ',') || '→' || array_to_string(key_after, ','), '; '), 'none')
@@ -198,6 +201,10 @@ for (const lebar of LEBAR) {
     for (const o of [ratih, citra]) data(`certificate_${o.nama.split(" ")[0]}`, sertifikat(o));
   });
 
+  if (P) await j.langkah("A1a", "AR-A A1 after the recalculation (both under review): every surface states the issuer's validity", async ({ foto, data }) => {
+    data("surfaces", await P.a1("setelah-hitung-ulang", admin, [ratih, citra], T, foto));
+  });
+
   await j.langkah("L4", "the admin's «Sedang ditinjau»: Ratih «Konfirmasi berlaku»; Citra «Cabut» through its confirmation", async ({ rec, foto, data }) => {
     await masukEmail(j, admin);
     await lewatiTur(j);
@@ -235,6 +242,10 @@ for (const lebar of LEBAR) {
   await j.langkah("L5", "«Cabut» completed: Citra's certificate page, her printed copy, the public check", async ({ foto, data }) => {
     await murid(citra, foto, data, "citra-dicabut-");
     await periksa(token(citra), foto, data, "citra-dicabut");
+  });
+
+  if (P) await j.langkah("A1b", "AR-A A1 after the decisions (Ratih confirmed valid, Citra revoked)", async ({ foto, data }) => {
+    data("surfaces", await P.a1("setelah-keputusan", admin, [ratih, citra], T, foto));
   });
 
   await j.langkah("L6", "the reissue: Admin PINTAR corrects Ratih's name; the school admin issues the replacement; what Ratih and the verifier see", async ({ rec, foto, data }) => {
@@ -290,6 +301,16 @@ for (const lebar of LEBAR) {
     await periksa(token(ratih), foto, data, "ratih-pengganti");
   });
 
+  if (P) await j.langkah("A2", "AR-A A1 after the reissue, and A2: «Lihat sertifikat» opens the new certificate", async ({ foto, data }) => {
+    data("surfaces", await P.a1("setelah-terbit-ulang", admin, [ratih], T, foto));
+    const c = P.catatan(ratih);
+    const lama = c[0]?.nomor, baru = c[c.length - 1]?.nomor;
+    data("numbers", { lama, baru });
+    await P.a2(ratih, T, baru, lama, foto);
+  });
+
+  if (P) { merahAR += P.merah(); console.log(`AR-A ${lebar}: ${P.merah() ? `${P.merah()} MERAH` : "semua HIJAU"} (${join(j.out, "ar-a.jsonl")})`); }
   hasil.push(await j.selesai());
 }
-process.exit(ringkas("j7", hasil));
+const kode = ringkas("j7", hasil);
+process.exit(AR_A && merahAR ? 1 : kode);
