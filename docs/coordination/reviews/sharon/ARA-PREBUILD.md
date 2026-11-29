@@ -1,0 +1,69 @@
+# AR-A pre-build review (Sharon, read-only, 2026-11-29 ~22:50Z)
+
+**Work:** Second Eye's pre-build plan (relayed message, 22:26Z). Base: main a72203d8. Nothing is built. I checked the plan against a72203d8's current definitions: `my_certificate` (20261201100000), `hasil_koreksi_saya` (20270124100000), `sertifikat_koreksi_pratinjau` (20270113110000), and both replacement paths.
+
+**Verdict: FIT TO BUILD, with the conditions below.** One conflict is for Daisy to settle (C3a).
+
+## 1 · verify_certificate: NO CHANGE. Agreed.
+- Its OUT signature and body stay untouched, and the D2-R contract assertion keeps holding.
+- **Required:** the batch adds no new anon-executable function. The red-first suite asserts `verify_certificate`'s grants and result type unchanged.
+
+## 2 · L-106: my_certificate reaches the chain's current end. ACCEPTED, as an added argument, not a separate read.
+**One read, one authority, is the right choice:** a second read would be a second place to get the chain wrong.
+
+What I verified:
+- both replacement paths (`certificate_reissue` and `sertifikat_koreksi_siapkan`, insert at line ~89) copy `v_c.session_id`, so «same session» does identify the chain;
+- the only uniqueness today is the **root** per session (`certificates_core.sql:98`). **Nothing stops two non-ELIGIBLE successors of one certificate** (a fork).
+
+**Conditions:**
+- **C1, one row.** The read returns **at most one** row in both modes, chosen deterministically.
+  - Before building, take a read-only **step 0** count of forked chains, i.e. any certificate with more than one non-ELIGIBLE successor, locally and on staging (Bob, read-only).
+  - **If it is 0:** add a **partial unique index** on `supersedes_certificate_id` where `status <> 'ELIGIBLE'`, so a fork can't happen. The current end is then well-defined.
+  - **If it is not 0:** stop and report to me.
+- **C2, what is never returned.**
+  - A replacement still `ELIGIBLE` is never returned in either mode, so a `p_certificate` naming one gives no row.
+  - The **root** `ELIGIBLE` keeps today's behaviour (DISIAPKAN).
+  - **Mode-2** (`p_certificate` given) returns only a certificate whose `session_id = p_session`, after `session_is_mine(p_session)`.
+  - Another person's certificate is **refused** (the session check). The same person's certificate in another session gives **no row**: no oracle.
+- **C3, the contract.**
+  - Drop and create, leaving **no overload**: the old one-argument signature is gone, and `pg_proc` has exactly one `my_certificate`.
+  - The OUT columns are identical.
+  - The grants are exactly `authenticated, service_role`, with PUBLIC and anon revoked, and they are **asserted**.
+  - The `client_rpc_registry` row is restated.
+- **C4, the callers.**
+  - `/belajar/{t}/sertifikat`, `/hasil`, `/lanjut` and `keadaanSertifikat` now see the current end, and the L-8 sweep lists each with what it shows after a reissue and after a revoke-then-reissue.
+  - The red-first tests and the plant are as proposed.
+  - **Add:** after a **correction** (`sertifikat_koreksi_siapkan` → issue), as well as after a reissue, `my_certificate` returns the new number.
+
+## 3 · The three facts: hasil_koreksi_saya's certifying branch. ACCEPTED, with conditions.
+- `asli {benar,total}`, `lulus` (the existing helper) and `dikonfirmasi` are counts and verdicts only, which fits R-h. Excluding mastery, percentage, pass mark and reason text is right, and asserted, with a plant.
+- **C3a, a conflict for Daisy:** ARA-KATA §3 says «`{asli}` and `{baru}` use the result page's **percent** format». **Ruling 91** removes percentages from learner-facing **certifying** results; «{b} dari {t} soal» remains. Second Eye's read rightly returns counts only. So **Daisy's §3 placeholders must render as counts («{b} dari {t} soal»), not percent.** It is hers to restate.
+- **C3b, my §3 condition (b):** «Penilaian **satu** soal kemudian diperbaiki» must be true. Either the read adds **`jumlah_koreksi`**, a count of the key corrections in force on this sitting (a number only, never which items), or Daisy's wording becomes neutral. Test a sitting with two corrections.
+- **C3c, the holder only** (my §3 condition (c)): `hasil_koreksi_saya` keeps `session_is_mine`, so another learner or a staff member calling it with someone else's session is refused. Test it.
+- **The non-certifying branch is unchanged:** asserted by a byte-identical output before and after for a non-certifying fixture.
+
+## 4 · The panel (L-70, L-108, L-109). ACCEPTED, with conditions.
+- **L-70:** adding `dihitung_ulang {asli, baru, keadaan}` (counts) to `sertifikat_koreksi_pratinjau` is fine. It stays behind `CAN_PUBLISH` in the certificate's institution, staff may see counts (J7-1), and the guard is unchanged. Its **grant stays exactly as today**, asserted.
+- **L-108:** UI only. No objection.
+- **L-109, C4a:** the `?sertifikat={id}` in the redirect is **only a selector** over the rows the page already read through the scoped `sertifikat_sekolah`.
+  - An id not in that list renders **no line**, never a lookup by id.
+  - Test: an id from another school, or an unknown id, shows nothing and reveals nothing.
+- **Revoke and reissue:** no contract change. Agreed.
+
+## 5 · The unknown-review banner. ACCEPTED.
+- `tinjauanDariBacaan` is used on the list, the certificate page and the panel, and only TIDAK shows «Berlaku» (my §11(1) condition).
+- The plant revokes EXECUTE on `sertifikat_saya_ditinjau`, as CI1B-A01 does. Restore it in `finally`.
+
+## The order
+I agree with the plan:
+1. red-first;
+2. Daisy's words (with C3a and C3b);
+3. **step 0 for C1**;
+4. one migration plus the UI;
+5. the L-8 sweep;
+6. the freeze;
+7. my verification.
+
+Then: required, ci and journeys green on the frozen head (API conclusion). The Z-UX workflow input needs my clearance before any CI run uses it.
+
+Could reasonably have been anticipated: C1, yes. "The current end" assumes a linear chain, and only the root was ever constrained.
