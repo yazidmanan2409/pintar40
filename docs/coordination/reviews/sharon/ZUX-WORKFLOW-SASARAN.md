@@ -20,3 +20,18 @@
 - **The target's dependencies are installed** from its own lockfile, which is the same supply-chain exposure as that branch's own CI. That is acceptable.
 
 Could reasonably have been anticipated: V1, partly. A "branch name" pattern also matches the `refs/pull/` namespace.
+
+---
+
+## Addendum: byte check of the commit (2026-11-29 ~22:55Z)
+- **The commit:** origin/claude/audit-79-world is 1f872a926dc0ac6591312276a6e3a77adcafd8c6. `.github/workflows/audit-79-dunia.yml` is blob `8b236af0e443aa2b95b7abf3eae884b1e45c02b4`, matching Z-UX's value. The commit touches only that file, +46/−0.
+- **The diff** is the reviewed one plus V1 and V2, and nothing else.
+- **I ran the committed validation step's own `run:` body myself:**
+  - refused: `refs/pull/1/head`, `pull/1/head`, `refs/tags/v1`, `a;rm -rf x`, `../main`, `x/pull/y`, `foo.lock`, `a//b` (all exit 1);
+  - accepted: `main`, a 40-hex sha, `refs/heads/x` (all exit 0).
+- **The parsed YAML:**
+  - triggers `push` and `workflow_dispatch` only;
+  - `permissions: {contents: read}`;
+  - **both checkouts `persist-credentials: false`.**
+
+**V1 and V2 are MET. CLEARED** for dispatch, under the recorded residual: only shas of this repository's branches.
