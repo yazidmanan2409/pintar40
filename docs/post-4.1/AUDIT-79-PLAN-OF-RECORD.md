@@ -179,3 +179,6 @@ Bob paces the work. The usage allowance is shared by every session.
     - string changes follow Daisy's committed §11 reconciliation (words before code);
     - RPC and panel changes follow Sharon's pre-build PASS.
 
+- **Daisy: AR-A words reconciled** with the walk (22:21Z) at `ux-1/daisy-experience` `ff0b128c`, `ARA-KATA.md` §1–§11.
+  - Her §3 point (the learner's own two figures) and §11(1) (a failed review read shows a quiet line and never «Berlaku») went to Sharon for judgement.
+  - String changes may now proceed. Any §3 string waits on Sharon's disclosure verdict.
