@@ -91,7 +91,12 @@ export function pemeriksa(j) {
   async function pemegangHalaman(T, nomorDikenal) {
     await page.goto(`${APP}/belajar/${T}/sertifikat`); await tunggu();
     const teks = await page.locator("main").first().innerText().catch(() => "");
-    const nomor = nomorDikenal.find((n) => teks.includes(n)) ?? null;
+    // which certificate the page shows: the number under its «Nomor sertifikat» label. Since L-106 the chain's end also
+    // names the one it replaces («Menggantikan sertifikat {lama}»), so the first number in the text is not enough
+    const berlabel = RAPI(teks).match(/(?:Nomor sertifikat|Certificate number)\s*([A-Z0-9]+\/\d+)/i)?.[1] ?? null;
+    const disebut = (n) => new RegExp(`(Menggantikan sertifikat|Replaces certificate|digantikan oleh|replaced by)\\s*${n.replace("/", "\\/")}`, "i").test(RAPI(teks));
+    const nomor = (berlabel && nomorDikenal.includes(berlabel) ? berlabel : null)
+      ?? nomorDikenal.find((n) => teks.includes(n) && !disebut(n)) ?? nomorDikenal.find((n) => teks.includes(n)) ?? null;
     // a valid certificate's page names no state: it shows the certificate, with no review, revoked or replaced banner;
     // that is read as BERLAKU, said to be implied (the words before «Periksa keaslian», whose own line is not a state)
     const k = keadaanDari(teks.split(/Periksa keaslian|Check authenticity/)[0]);
