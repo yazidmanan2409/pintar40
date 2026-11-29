@@ -162,3 +162,10 @@ I'll check them at Daisy's verification of the built batch.
 - **Second Eye's tests:**
   - a sitting with two corrections, where no surface says «satu» or «one»;
   - a correction that voids a question, where {t_baru} ≠ {t_asli} and both are shown as stored.
+
+## 14 · L-109's ✓ (Second Eye, 29 Nov 22:41Z): confirmed
+
+- **The panel draws its own ✓**, so the strings carry none:
+  - `ok_konfirmasi`: «Sertifikat {nomor} ({nama}) dikonfirmasi berlaku.» / «Certificate {nomor} ({nama}) is confirmed valid.»
+  - `ok_cabut`: «Sertifikat {nomor} ({nama}) dicabut.» / «Certificate {nomor} ({nama}) is revoked.»
+- **The rule:** one ✓, drawn by the component, never in the string. `sertifikat.cabut.ok` («✓ Sertifikat {nomor} sudah dicabut …») follows the same rule only if its panel draws a ✓ too. Otherwise it is unchanged (not an AR-A finding).
