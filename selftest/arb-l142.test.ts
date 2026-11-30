@@ -10,6 +10,8 @@
  *   L142-A01  over the running app: every answer of those routes carries Cache-Control no-store: /api/akun/aktivasi's
  *             refusals and the card with its PIN; /api/assets/upload-url's token; /api/assets/read-url's JSON URL;
  *             /api/evaluation/assume's redirects; and /api/akun/aktivasi from another origin is refused
+ *   (Sharon C142-1) aktivasi authenticates FIRST: the production deploy's anonymous curl (no Origin) still gets 401;
+ *             a signed-in foreign origin gets 403 and nothing is made (S01 reads the order, A01 sends both)
  */
 import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -54,6 +56,12 @@ export const arbL142Tests: SelfTest[] = [
         "the one helper has jawab, kembaliKe and alihkan, each no-store");
       const aktivasi = readFileSync(join(repoRoot, "src/app/api/akun/aktivasi/route.ts"), "utf8");
       c.expect(/asalSendiri\(request\.headers/.test(aktivasi), "POST /api/akun/aktivasi checks the request's origin (asalSendiri), as kartu-kelas does");
+      // Sharon C142-1: authentication first, so an anonymous caller (deploy-vercel-production.yml's curl, no Origin) still
+      // gets 401; then the origin, before the body is read or anything is written
+      const kode = aktivasi.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
+      const [masuk, asal, isi] = [kode.indexOf("auth.getUser()"), kode.indexOf("asalSendiri(request.headers"), kode.indexOf("request.json()")];
+      c.expect(masuk > 0 && asal > masuk && isi > asal,
+        `aktivasi authenticates (${masuk}), then checks the origin (${asal}), then reads the body (${isi})`);
       return c.verdict(`reads the source: the ${RUTE_RAHASIA.length} secret-bearing routes answer only through the one no-store helper (planted route caught), and /api/akun/aktivasi checks its origin`);
     },
   },
@@ -87,6 +95,13 @@ export const arbL142AppTests: SelfTest[] = [
 
       const anon = new Peramban(asal, ipUji());
       lihat("aktivasi, signed out", await anon.kirim("/api/akun/aktivasi", { json: { mode: "CLASSROOM_CARD", person_id: murid } }));
+      // Sharon C142-1: the production deploy's smoke, mirrored: an anonymous POST with no Origin (curl) is 401
+      const asap = await fetch(`${asal}/api/akun/aktivasi`, {
+        method: "POST", redirect: "manual", headers: { "content-type": "application/json", "x-real-ip": ipUji() },
+        body: JSON.stringify({ mode: "CLASSROOM_CARD", person_id: "00000000-0000-0000-0000-000000000000" }),
+      });
+      c.expect(asap.status === 401, `the deploy smoke's anonymous no-Origin POST: ${asap.status} (401)`);
+      lihat("aktivasi, the deploy smoke's anonymous POST", asap);
       const admin = new Peramban(asal, ipUji());
       await admin.jsonDari("/masuk/password", { form: { identitas: "uji.sysadmin", password: "Sintetis-Sys-91!" } });
       await pilihKonteksPeramban(admin, "MENGELOLA:PLATFORM");
