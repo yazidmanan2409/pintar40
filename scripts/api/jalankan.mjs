@@ -5,7 +5,7 @@
  * Runs ONLY in the «pintar-api» cloud environment, by a runner session following scripts/api/RUNNER-BRIEF.md.
  *
  *   node scripts/api/jalankan.mjs hitung                          K-2: the free count_tokens check
- *   node scripts/api/jalankan.mjs triase-ci  <log-file> <caller>  item 3: classify a failed CI log excerpt
+ *   node scripts/api/jalankan.mjs triase-ci  /tmp/<file> <caller>  item 3: classify a failed CI log excerpt
  *   node scripts/api/jalankan.mjs paritas    <path> <from-to> <caller>   item 1: ID↔EN parity of a line range
  *
  * Rules this file keeps (the static test API-01 checks them):
@@ -21,9 +21,9 @@
  *  - One V-7 line per run: date, caller, use, tokens in and out, cost.
  */
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { lstatSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { muatIzin, pindai, putuskan } from "../guard/sensitive-scan.mjs";
 
@@ -124,6 +124,19 @@ function bacaBerkasRepo(p) {
   return { rel, teks: readFileSync(abs, "utf8") };
 }
 
+/** C39-1: a CI log excerpt is read only from a regular file directly under /tmp, never a link or a forbidden name. */
+function bacaLogCi(p) {
+  const abs = resolve(p);
+  let st;
+  try {
+    st = lstatSync(abs);
+  } catch {
+    gagal(`path not allowed: ${p}`);
+  }
+  if (dirname(abs) !== "/tmp" || !st.isFile() || BERKAS_DILARANG.some((r) => r.test(basename(abs)) || r.test(abs))) gagal(`path not allowed: ${p}`);
+  return readFileSync(abs, "utf8");
+}
+
 function tandai(teks) {
   const tanda = [];
   if (/sk-ant-|\b(?:ghp|gho|ghs)_|sb_secret_|-----BEGIN/.test(teks)) tanda.push("something shaped like a key");
@@ -162,7 +175,7 @@ if (guna === "hitung") {
 } else if (guna === "triase-ci") {
   const [berkas, pemanggil] = argumen;
   if (!berkas || !pemanggil) gagal("usage: triase-ci <log-file> <caller>");
-  jalankan("triase-ci", "ci-log", readFileSync(resolve(berkas), "utf8"), pemanggil);
+  jalankan("triase-ci", "ci-log", bacaLogCi(berkas), pemanggil);
 } else if (guna === "paritas") {
   const [p, rentang, pemanggil] = argumen;
   const m = /^(\d+)-(\d+)$/.exec(rentang ?? "");
