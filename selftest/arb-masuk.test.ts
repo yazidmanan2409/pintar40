@@ -14,14 +14,19 @@
  *             «Bukan akun Anda? · Keluar», which stay; the staff strip keeps its menu and gains no second link; /akun
  *             reads the computer's mode and draws «Komputer ini» before the learner's return (a card never shows it); the
  *             stale «STAFF ONLY» comment is gone
+ *   L117-D01  (Daisy's ARB-KATA; Sharon) the plant: sesi_buka's third wrong PIN answers BERAKHIR alone, and BOB29-D01's
+ *             read of the answer catches it; without the plant it reads alasan PIN_GAGAL
+ *   L117-S01  the route, its reader and the lock screen: /api/sesi/buka passes on PIN_GAGAL only, bacaJawabanBuka keeps
+ *             it as a closed value, LayarTerkunci says kunci.berakhir.pin for it and kunci.berakhir otherwise; Daisy's words
  *   L113-A01  the same, over the running app: an email learner's /akun shows «Komputer ini» linking
  *             /perangkat?lanjut=%2Fakun, and the strip links /akun; a class card's /akun does not show the block
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { t, type HleEvent } from "../src/lib/hle";
-import { Komputer } from "./bob29.test";
+import { DB_SKRIP, Komputer } from "./bob29.test";
 import { ipUji } from "./bob26.test";
 import { Checks, type SelfTest } from "./lib";
 
@@ -42,7 +47,64 @@ function render(repoRoot: string, berkas: string, props: Record<string, unknown>
   return { ok: anak.status === 0, html: anak.stdout ?? "", galat: (anak.stderr || "").split("\n").slice(0, 3).join(" ") };
 }
 
+const TANAM_L117 = `
+do $tanam$
+declare v text := pg_get_functiondef('public.sesi_buka(uuid,uuid,text)'::regprocedure);
+        x text := 'return jsonb_build_object(''keadaan'', ''BERAKHIR'', ''alasan'', ''PIN_GAGAL'');';
+begin
+  if position(x in v) = 0 then raise exception 'l117: sesi_buka does not say PIN_GAGAL where it should'; end if;
+  execute replace(v, x, 'return jsonb_build_object(''keadaan'', ''BERAKHIR'');');
+end $tanam$;
+`;
+
 export const arbMasukTests: SelfTest[] = [
+  {
+    id: "L117-D01",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const db = process.env.SUPABASE_DB_URL!;
+      spawnSync("psql", ["-v", "ON_ERROR_STOP=1", "-q", "-1", "-f", join(repoRoot, "selftest", "db", "fable01.sql"), db], { encoding: "utf8" });
+      const jalan = (skrip: string) => {
+        const r = spawnSync("psql", ["-v", "ON_ERROR_STOP=1", "-At", "-c", skrip, db], { encoding: "utf8" });
+        const pesan = (r.stderr || "").trim().split("\n").find((l) => /ERROR/.test(l)) ?? "";
+        let v: Record<string, unknown> = {};
+        try { v = JSON.parse(r.stdout.trim().split("\n").filter((l) => l.startsWith("{")).pop() ?? "{}"); } catch { /* reported */ }
+        return { ok: r.status === 0, pesan, ketiga: v.tiga_ketiga as Record<string, unknown> | undefined };
+      };
+      const asli = jalan(DB_SKRIP);
+      if (c.expect(asli.ok, `BOB29-D01's script could not run: ${asli.pesan}`)) {
+        c.expect(asli.ketiga?.alasan === "PIN_GAGAL", `without the plant the third wrong PIN says ${JSON.stringify(asli.ketiga)}`);
+      }
+      const tanam = jalan(DB_SKRIP.replace("begin;\n", "begin;\n" + TANAM_L117));
+      if (c.expect(tanam.ok, `the planted run could not run: ${tanam.pesan}`)) {
+        c.expect(tanam.ketiga !== undefined && !("alasan" in tanam.ketiga), `the plant was not caught: ${JSON.stringify(tanam.ketiga)}`);
+      }
+      return c.verdict("runs BOB29-D01's rolled-back script against the migrations, then again with sesi_buka planted to answer the third wrong PIN with BERAKHIR alone: the read sees alasan PIN_GAGAL, and the plant takes it away (caught)");
+    },
+  },
+  {
+    id: "L117-S01",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const KATA: [string, string] = ["PIN tidak cocok tiga kali, jadi sesi di komputer ini diakhiri. Masuk lagi untuk melanjutkan.",
+        "The PIN didn't match three times, so the session on this computer was ended. Sign in again to continue."];
+      c.expect(kata("kunci.berakhir.pin", "id") === KATA[0] && kata("kunci.berakhir.pin", "en") === KATA[1],
+        `kunci.berakhir.pin says Daisy's words: «${kata("kunci.berakhir.pin", "id")}» / «${kata("kunci.berakhir.pin", "en")}»`);
+      c.expect(kata("kunci.berakhir", "id") === "Sesi di komputer ini sudah berakhir. Masuk lagi untuk melanjutkan.", "kunci.berakhir is unchanged");
+      const { bacaJawabanBuka } = await import(pathToFileURL(join(repoRoot, "src/lib/penjaga-sesi-kontrak.ts")).href);
+      const j = (x: unknown) => JSON.stringify(bacaJawabanBuka(x));
+      c.expect(j({ ok: false, code: "BERAKHIR", alasan: "PIN_GAGAL" }) === JSON.stringify({ ok: false, code: "BERAKHIR", alasan: "PIN_GAGAL" }),
+        `the reader keeps PIN_GAGAL: ${j({ ok: false, code: "BERAKHIR", alasan: "PIN_GAGAL" })}`);
+      c.expect(j({ ok: false, code: "BERAKHIR", alasan: "APA_SAJA" }) === JSON.stringify({ ok: false, code: "BERAKHIR" })
+        && j({ ok: false, code: "BERAKHIR" }) === JSON.stringify({ ok: false, code: "BERAKHIR" }), "the reader passes on no other reason");
+      const rute = baca(repoRoot, "src/app/api/sesi/buka/route.ts");
+      c.expect(/o\.alasan === "PIN_GAGAL" \? \{ alasan: "PIN_GAGAL" \} : \{\}/.test(rute), "the route passes on PIN_GAGAL alone, and only from sesi_buka");
+      const layar = baca(repoRoot, "src/components/sesi/LayarTerkunci.tsx");
+      c.expect(/s\(berakhir === "PIN_GAGAL" \? "kunci\.berakhir\.pin" : "kunci\.berakhir"\)/.test(layar), "the lock screen says kunci.berakhir.pin for three wrong PINs, kunci.berakhir otherwise");
+      return c.verdict("reads the copy table, runs bacaJawabanBuka and reads the route and LayarTerkunci: three wrong PINs say kunci.berakhir.pin in Daisy's words, every other end kunci.berakhir unchanged; the route and the reader pass on PIN_GAGAL alone");
+    },
+  },
   {
     id: "L113-S01",
     run: async ({ repoRoot }) => {

@@ -7999,6 +7999,16 @@
       "proves": "AR-79 AR-B L-160 (Daisy b71e77c5), red first, selftest/arb-masuk.test.ts reads the source of src/components/masuk/LayarMasuk.tsx: a refused class card clears the PIN on every refusal (one branch) before the focus moves to the card number, which keeps its value with the caret at its end; the PIN is never focused on the card path."
     },
     {
+      "id": "L117-D01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-117, red first, selftest/arb-masuk.test.ts runs BOB29-D01's rolled-back script against the migrations, then again with sesi_buka planted to answer the third wrong PIN with BERAKHIR alone: the read sees alasan PIN_GAGAL, and the plant takes it away (caught)."
+    },
+    {
+      "id": "L117-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-117 (Daisy's ARB-KATA; Sharon), red first, selftest/arb-masuk.test.ts reads the copy table, runs bacaJawabanBuka and reads /api/sesi/buka and LayarTerkunci: three wrong PINs say kunci.berakhir.pin in Daisy's words, every other end kunci.berakhir unchanged; the route and the reader pass on PIN_GAGAL alone."
+    },
+    {
       "id": "L113-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-113 (Daisy's ARB-KATA), red first, selftest/arb-masuk.test.ts renders src/components/BarisSesi.tsx for a learner and a staff member in both languages and reads src/app/akun/page.tsx: a learner's strip links «Akun saya» (sesi.akun) to /akun beside «Bukan akun Anda? · Keluar»; the staff strip keeps one door (its menu); /akun reads sesi_periksa before the learner's return and draws «Komputer ini» for a learner on a declared computer; the stale STAFF ONLY comment is gone."
