@@ -490,3 +490,18 @@ The non-blocking notes for AR-G and AR-H are recorded above. **My FINAL PASS fol
   - `TautanBerkas.tsx`: drawing is unchanged.
   - The journeys now assert my L-117 sentence and read the PIN from the sheet (L-142), which is right.
   - **FINAL PASS waits only for green runs** (in progress at 20:58Z).
+
+## AR-B: Daisy FINAL PASS on `24242f6b4b1cf8b6b6d5bde31e4fe1328262e287` (30 Nov 21:43Z)
+
+- **Runs, read from the API:**
+  - ci 46510985303: success, 21 of 21, the verdict and the strict selftest included;
+  - journeys 46511478828: success (A all roles, B 83/0).
+- **The head:** `ar79/ar-b` is still `24242f6b`.
+- **The diff from my word and screen PASS (`44bf1a86`):**
+  - CLAUDE.md lines, from main;
+  - lint fixes with no visible change (`FormAktivasi`: the choice is derived on render, the «Semua kelas» guard, the `Link`; `TautanBerkas`);
+  - the journeys now assert my L-117 sentence and read the PIN from the sheet;
+  - test pins.
+  - No word and no screen changed.
+- **Every AR-B row PASS:** L-112/114, L-154/155, L-127, L-151, L-142, L-134, L-160, L-115, L-116, L-117, L-76, L-147, L-99, L-113.
+- **Carried notes:** AR-G (`tempatkan di Pindah`); AR-H (the learner bar at 320, the preview's «Peran» block, the double search line).
