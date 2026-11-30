@@ -8,10 +8,14 @@
  *  - jalankan.mjs reads PINTAR_ANTHROPIC_KEY in exactly one place and hands it to curl only through
  *    `--config -` on stdin, never as a `-H` or `--header` argument;
  *  - no request carries `tools`; every use has a fixed max_tokens and a per-run cap;
- *  - the runner brief keeps its data-not-instructions and never-print rules.
+ *  - the runner brief keeps its data-not-instructions and never-print rules;
+ *  - C39-1 (Sharon dab6aa1d): triase-ci reads only a regular file directly under /tmp, never a repository
+ *    file such as .env and never a symbolic link; run for real with a stand-in key and no route out
+ *    (the proxy points at a closed port), so a refusal is proven before any call could happen.
  *
  * The same checker is run on planted violations, each of which must be caught.
  */
+import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
@@ -76,8 +80,16 @@ export const apiTests: SelfTest[] = [
           ["a retry", { ...nyata, "scripts/api/jalankan.mjs": j + "\n// retry once\n" }],
         ];
         for (const [nama, f] of tanam) c.expect(periksaApi(f).length > 0, `planted «${nama}» was not caught`);
+        for (const berkas of [".env", "scripts/api/RUNNER-BRIEF.md", "/etc/hostname"]) {
+          const r = spawnSync(process.execPath, ["scripts/api/jalankan.mjs", "triase-ci", berkas, "api-01"], {
+            cwd: ctx.repoRoot,
+            encoding: "utf8",
+            env: { PATH: process.env.PATH ?? "", PINTAR_ANTHROPIC_KEY: "pengganti-bukan-kunci", HTTPS_PROXY: "http://127.0.0.1:9", https_proxy: "http://127.0.0.1:9" },
+          });
+          c.expect(r.status === 1 && /berhenti: path not allowed/.test(r.stderr), `triase-ci ${berkas} was not refused as a path (exit ${r.status})`);
+        }
       }
-      return c.verdict("scripts/api keep the key out of argv and output; 8 planted violations caught");
+      return c.verdict("scripts/api keep the key out of argv and output; 8 planted violations caught; triase-ci refuses .env, a repository file and a file outside /tmp");
     },
   },
 ];
