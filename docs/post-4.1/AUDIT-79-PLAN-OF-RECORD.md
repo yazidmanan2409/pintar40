@@ -399,3 +399,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - the page shows the count alone;
   - d2r-19 and d2r-17 caught.
   - **Required:** ci 46352279715 and journeys 46352284368 green, then the freeze at exactly `3ed0df69` (it supersedes the `5c7f2f5d` FINAL; the merge conditions stand).
+- **Z-UX on `5c7f2f5d`** (04:28Z): local A1/A2 21/21 green, with the plant caught (evidence 3a642a01); CI 46350604547 in progress.
+  - **Named:** the replacement certificate (…/00002) inherits «Sekolah Anda sudah meninjaunya: sertifikat ini tetap berlaku.», because R2's `dikonfirmasi` is session-level.
+  - Asked of Sharon (true, or misleading) and Daisy (the words) at 04:31Z. If misleading, it rides in AR-A before the re-freeze.
+  - Z-UX: finish the CI run, stop the local J7 set, and rerun on the new freeze.
