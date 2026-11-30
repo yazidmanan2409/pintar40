@@ -1,0 +1,47 @@
+# Claude API allowance · initial assessment (Bob, 30 Nov 2026)
+
+**Status:** assessment only. **No API call has been made.**
+- `api.anthropic.com` is reachable from our cloud sessions (401 without a key).
+- No key exists yet.
+
+## 1 · What must be verified before any spend (owner, in the Console)
+1. **The credit:** amount, expiry, and whether unused credit rolls over. Complimentary credits are usually use-it-or-lose-it per period.
+2. **A payment method:** if a card is attached, usage beyond the credit bills it. **Auto-reload must be off.**
+3. **A workspace «pintar-dev»** with a **monthly spend limit below the credit** (e.g. USD 80), so usage stops at the limit rather than billing.
+4. **One API key in that workspace,** entered by the owner through the session's secure credential form. It never goes in the repository, chat, logs or CI.
+
+## 2 · Prices that matter (per 1M tokens, input/output)
+| Model | Price | Use for |
+|---|---|---|
+| Claude Haiku 5.5 | $0.10 / $0.50 | bulk, mechanical checks (scanning, classifying, comparing) |
+| Claude Sonnet 5.5 | $2 / $10 | reviews that need judgement |
+| Claude Opus 5.5 | $4 / $20 | the hardest reviews only |
+
+**Two levers:**
+- **Message Batches:** 50% off, for anything not urgent.
+- **Prompt caching:** about 90% off repeated context, such as the binding texts and the word list.
+
+## 3 · Recommended uses (ranked by value per dollar)
+| # | Use | Who | Model / mode | Est. cost/month | Measurable benefit |
+|---|---|---|---|---|---|
+| 1 | **ID↔EN parity check** of every hle key: a missing sentence, a mistranslation, or a retired word in context. This catches what regex can't, such as the EN «session» sense and «aktivasi.intro» missing a sentence | Daisy | Haiku 5.5, batch | < $1 | slips caught before the freeze |
+| 2 | **Independent pre-freeze code review** against the batch's binding texts: «does this restate a rule the plan gives one authority for?» (AR-A's R1 class) | Second Eye and Sharon, as a second opinion | Sonnet 5.5; binding texts cached | $5–15 | findings it raises that humans confirm; review rounds per batch |
+| 3 | **CI failure triage:** read a failed job's log and classify it as infrastructure (e.g. CI-W54322) or defect, citing the line | Bob, run by hand | Haiku 5.5 | < $1 | minutes saved per red run |
+| 4 | **PINTAR's own AI capability:** evaluate question-drafting quality on synthetic content, in the provider-independent harness | C3w / E | batch, model per the experiment | $10–30 when run | evidence for provider choice |
+| 5 | **Handbook clean-up drafts** (110 «4.2» lines), for Pete to edit | Pete | Haiku 5.5 | < $1 | hours saved |
+
+**Not recommended:** agents running unattended against the repository, or anything in CI. A CI job needs a key in GitHub secrets and a workflow change, which is the owner's gate. That adds complexity before value is proven.
+
+**«JJ»:** not yet identified. The owner is asked.
+
+## 4 · Boundaries this keeps
+- **Synthetic or repository content only.** No learner or real-person data reaches the API (R-3 / ruling 37).
+- **Provider independence:** item 4 runs through PINTAR's provider-neutral harness, and no Anthropic-only code enters the product. Production AI activation still needs counsel (D-7).
+- **Sharon reviews** the key's handling, where calls run from, data exposure and retention **before the first call.**
+- **No paid spend beyond the credit,** enforced by the workspace spend limit, not by memory.
+
+## 5 · Plan (KISS)
+1. The owner does the §1 checks and enters the key; Sharon reviews.
+2. **Pilot items 1 and 3** (under $2): baseline, then measure.
+3. **Then item 2** on AR-C's freeze, measured against Sharon's and Daisy's findings.
+4. Credits follow demonstrated value. Report monthly, in the plan of record, in one paragraph.
