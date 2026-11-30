@@ -509,3 +509,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - Main ci 46375641545: **success**, 08:19:11Z (Bob, `gh api`).
   - Staging at 312, with Sharon's PASS. Ledger updated.
   - Open outside AR-A: Z-UX's J1 cause, its report due.
+- **Z-UX final AR-A report** (09:41Z; evidence 5f5b70be): **no cross-surface disagreement**.
+  - CI 46359938650: J7 A1/A2 succeeded on all 7 walks. The run concluded failure on J1's first step only: a harness gap, outside AR-A.
+  - **Found:** Sharon's selftest marker guard (refusing a world-loaded DB) exists only on `claude/audit-79-world` (23a08802), never on main. Sent to Sharon at 09:44Z for classification and placement (proposal: an AR-B test-infra row, or §9).
+  - Z-UX fixes its harness (skip the proof on a dispatch; a current probe id).

@@ -260,3 +260,5 @@ Three test faults went red tonight. Each was a test depending on something it di
     - After: 1 incident in runs #671–#682 (12 runs).
     - One event is too few to call a change. It is counted on through the Agent Skills monitoring to 10 Dec (ENGINEERING-EFFICIENCY-EVAL §3).
   - **Still open** as a test-reliability item, with the cause on the runner side (the port is bound before any of our steps run).
+
+- **Selftest marker guard never on main (Z-UX, 30 Nov 09:41Z):** the refusal of a world-loaded database lives only in `claude/audit-79-world` `selftest/run.ts` (23a08802). It was surfaced by J1's proof step failing on a dispatch. With Sharon for classification. **Lesson:** a guard proven on a side branch is not a guard on main. Its existence is checked on main, not on the branch where it was proven.
