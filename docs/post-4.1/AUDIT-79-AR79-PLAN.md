@@ -244,7 +244,7 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 ### AR-C pre-settle checklist (Bob, 30 Nov; every lesson from AR-A and AR-B, applied mechanically)
 Bob reads this list before «settled», and no item is waived.
 1. **Every row's local evidence** is `npm run lint` (also enforced by the pre-commit hook, SEC-G03), tsc, the static set, the db sweep, and the app tests for the touched routes.
-2. **Callers of every changed route or screen** are searched in `.github/workflows`, `scripts/` and `audit/*.mjs`. Every walk that reads a changed screen is run locally. The proxy in front of each route is read.
+2. **Callers of every changed route or screen** are searched in `.github/workflows`, `scripts/` and `audit/*.mjs`. Every walk that reads a changed screen is run locally. The proxy in front of each route is read, including `src/proxy.ts`'s origin check (P-142-1): any new non-GET `/api` route or server-side self-call sends PINTAR's origin, as issueIfEligible does (Sharon).
 3. **Before the freeze:** journeys A and B run in full locally, on the candidate head.
 4. **Migrations:** each one's sha goes to Sharon the hour it exists. Her step 0 and BEFORE are ready before «settled».
 5. **Reviews:** Sharon MET and Daisy PASS on every row at the candidate head. Nothing is pushed after that.
