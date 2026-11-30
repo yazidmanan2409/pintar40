@@ -199,3 +199,17 @@ L-112, L-114, L-160, L-147, L-126, L-75 (withdrawn), as the builder lists. L-115
 - For each email in the first four rows, an EN request gives the EN subject, body, frame and formats.
 - The security notices and the admin copies are pinned to ID.
 - A route-level check: the language comes from the request, never from the account or from a stranger's page for a security notice.
+
+## L-112 / L-114 · the idle warning over the tour (builder 08:56Z, `ar79/ar-b` `31d9d6aa`): acceptable, with one check
+
+**Judged from** `layar-l112/sesudah-{1280,390,320}.png` (the tour open, four minutes with no input).
+- **Acceptable as it stands.** The warning is the most urgent thing on the screen, and it now sits above everything but a modal.
+- At every width its heading, its sentence and «Saya masih di sini» are whole and readable. At 390 and 320, the tour's sheet stays below it, untouched.
+- Nothing overlaps the warning's text. The dimmed page beneath is correct: the tour is still open, and the warning is the thing to answer.
+- **No word change.**
+
+**One check, required (accessibility, not looks):** the tour traps focus, and a keyboard or screen-reader user must still be able to answer the warning.
+- When it appears, it is announced: a live region or `role="alert"`, as on a page without the tour.
+- «Saya masih di sini» is reachable by keyboard from inside the tour. Either the tour's trap releases to it, or focus moves to the button.
+- Without both, such a user is locked out of a warning they can see or hear only partly, and the session locks.
+- **Test:** the tour open, four minutes, then Tab or the screen reader reaches and activates «Saya masih di sini». The tour is still open afterwards, on the same card.
