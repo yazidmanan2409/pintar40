@@ -169,3 +169,25 @@ I'll check them at Daisy's verification of the built batch.
   - `ok_konfirmasi`: «Sertifikat {nomor} ({nama}) dikonfirmasi berlaku.» / «Certificate {nomor} ({nama}) is confirmed valid.»
   - `ok_cabut`: «Sertifikat {nomor} ({nama}) dicabut.» / «Certificate {nomor} ({nama}) is revoked.»
 - **The rule:** one ✓, drawn by the component, never in the string. `sertifikat.cabut.ok` («✓ Sertifikat {nomor} sudah dicabut …») follows the same rule only if its panel draws a ✓ too. Otherwise it is unchanged (not an AR-A finding).
+
+## 15 · Daisy's verification at the freeze, `ar79/ar-a` `9e4c2f7d` (30 Nov 02:30Z): PASS
+
+**The words.** Every key in §1–§14 is in `src/lib/hle.ts` at the freeze, ID and EN, word for word:
+- `periksa.arti`, `salin`, `disiapkan.arti`, `tidak_ada.*`, `belum.arti`, `fakta.*` (counts, with the verdict by key), `ditinjau.arti`, `verifikasi.status.DITINJAU.arti`, `config.tinjau_sertifikat.arti`;
+- `ok_konfirmasi` and `ok_cabut` (no ✓), `ganti.hasil_arti`, `ganti.hasil_dihitung_ulang` (with its two `keadaan` words), `panel.judul`, `menggantikan`, `buka_periksa`, `a4.*`, `status.tidak_terbaca`, `mengajar.instrumen.sertifikat.arti`.
+
+**The screens.** Judged from Second Eye's sweep (`ar79/ar-a-evidence` `2fcc75da`: ID at 1280 and 320 committed, the 10 PDFs; Second Eye's record covers 390 and EN):
+- **Under review (B):** the banner first, then «Diterbitkan atas hasil 6 dari 6 soal · Lulus.» and «… dihitung ulang: 5 dari 5 soal · Lulus.» The voided question shows as its own total. There is no percentage and no «satu soal». «Periksa keaslian» makes no claim about state. There is one card, with the A4 preview labelled «Sertifikat · A4 / Sertifikat yang sama, diatur untuk kertas A4.»
+- **Confirmed (C):** the three facts, with «Sekolah Anda sudah meninjaunya: sertifikat ini tetap berlaku.» The admin sees one ✓ and «Sertifikat MFJ86B1T/00020 (Siswa Bootstrap) dikonfirmasi berlaku.» The table fits at 1280, and the confirmation note wraps under the badge (L-107).
+- **The panel (L-108, L-70):** the heading «Sertifikat {nomor}», then «Cabut sertifikat» and «Terbitkan ulang» as its sections. «Tetap seperti di sertifikat ini. Penerbitan ulang tidak menghitung ulang hasil.» and the recalculation line.
+- **Replaced (D):** the old page has the banner and «Buka sertifikat yang baru», and no print action. The list shows each row with its own state.
+- **Paper:**
+  - Every state prints one A4 page in the issued language (§7 of the plan review).
+  - Under review, CI-1b's band prints; confirmed and valid print none.
+  - The replaced one prints CI-1b's notice.
+  - No screen-only line reaches paper.
+
+**Optional, not blocking (any can ride a later batch or be left):**
+- **O-1:** on a confirmed certificate the state line («… tetap berlaku») comes after the two figures, while under review the state comes first. Put the state line first in both, and set each fact on its own line. At 320 the three currently read as one paragraph.
+- **O-2:** the learner list shows two rows of the same chapter that differ only by their pill («Berlaku», «Digantikan»). Adding each row's certificate number, as the pages already show it, would tell them apart.
+- **O-3:** on the replaced page, the new certificate's number sits under the button without a label. It is clear enough beside «Buka sertifikat yang baru»; leave it unless O-2 is taken.

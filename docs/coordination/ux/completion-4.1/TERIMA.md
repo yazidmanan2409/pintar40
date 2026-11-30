@@ -199,3 +199,4 @@
 - 29 Nov 22:30Z · Bob relaying Sharon (ARA-PREBUILD): C3a no percentages on the learner's §3; C3b «satu soal». → ARA-KATA §13: counts «{b} dari {t} soal», per figure; neutral wording (§12) for C3b.
 - 29 Nov 22:38–22:40Z · Bob relaying Sharon: C3b MET (§12), C3a MET (§13). AR-A's words are closed. → Next: the word check again at Second Eye's freeze, then Daisy's verification of the built screens.
 - 29 Nov 22:41Z · Bob relaying Second Eye: the ✓ would double in L-109's strings. → Confirmed without it (ARA-KATA §14).
+- 30 Nov 02:26Z · Second Eye: AR-A frozen at ar79/ar-a 9e4c2f7d (ci and journeys green); evidence 2fcc75da. → Daisy's verification PASS (ARA-KATA §15): every word matches; the screens hold; the paper holds. Three optional items (O-1 to O-3).
