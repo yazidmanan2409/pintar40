@@ -325,3 +325,27 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
   - Local run: 1351 passed, 0 failed.
   - I read the code; I did not re-run it.
 - **L-155 overall:** the database half and the screen code are MET. It closes with Daisy's PASS on the words and screens, and required: ci and journeys green on the freeze head.
+
+### SG-2 MET (red cc97644a, fix dc8d3026); L-155 after Daisy's verdict (red 806cfaeb, fix 310e7fe5) (2026-11-30 ~11:20Z)
+- **SG-2, MET.**
+  - **One authority.** `scripts/dev/titik-lokal.mjs` holds the table and the guard, and `selftest/basis-lokal.ts` re-exports it, so there is still one table. `DB_URL` and `PINTAR_PLANT_DB_URL` join the table.
+  - **Each script checks the URL it actually resolved, before its first statement:**
+    - `plants.mjs`: `tolakanUrl(dbUrl)` runs before `run`, right after it resolves `--db-url`, then `PINTAR_PLANT_DB_URL`, then `DB_URL`, then `SUPABASE_DB_URL`. `list` reads no database.
+    - `reachability.mjs` does the same.
+    - `redcase-local.mjs` checks `--db-url` or `DB_URL`, and defaults to local.
+  - **The checks fail closed,** as before: an unparseable URL, no port, a non-local host and the wrong port are all refused, followed by the marker read.
+  - **ARB-JAGA-05** covers all four routes and checks that the guard comes before the first psql call. Its red run caught `plants.mjs` trying to load a suite into the non-local host.
+  - **The builder's stated change to his own red test** (from "first mention" to "first call") is narrow, and I accept it.
+  - **ARB-JAGA-04 is widened** to `scripts/dev/`, `.cjs` files and `process.env["…"]`.
+  - **Port 55432 is accepted** for the plant routes only. It is golden-db's own local server, and the host must still be local. The builder decided this under ruling 117, and it is within SG-2's intent.
+  - **Evidence (the builder's local runs; I read the code and did not re-run it):**
+    - 195/195 plants proved their gate through the guarded harness;
+    - JAGA-01..05: 5/5;
+    - every static and db manifest case: 1352/0.
+  - required: the CI plant jobs and guard-scan green on the freeze head.
+- **L-155, Daisy's two fixes: still MET on code.**
+  - **A staff entry with a lapsed role** now gets the same email activation as any staff entry, with «Perpanjang peran» as its second action. This replaces "Perpanjang only", which I had accepted as a screen choice.
+    - No boundary moves. Email activation already exists for people with no role, and an account without a live role grants nothing that role-holding grants.
+    - The card is still decided only by the server's `boleh_kartu`.
+  - **The readiness line** becomes a «Belum» row. It is display only, from the same `staf_menunggu_peran` count.
+  - L-155 closes on Daisy's PASS (her verdict 75f58d31 is now addressed), and required: ci and journeys green on the freeze head.

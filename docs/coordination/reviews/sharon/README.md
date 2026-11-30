@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-B SG-2 (plants/reachability/redcase guard) and L-155 Daisy fixes | SG-2 MET; L-155 still MET on code | 310e7fe5 | ARB-PREBUILD.md |
 | AR-B L-155 screen half | MET on code (Daisy: words/screens) | cd520c32 | ARB-PREBUILD.md |
 | AR-B SG-1 (selftest HTTP route) | MET; SG-2 (plants.mjs unguarded) required before freeze | 425a5dfb | ARB-PREBUILD.md |
 | AR-B selftest guard row | MET on the database route; SG-1 (the HTTP route) required before the freeze | e4b37ea6 | ARB-PREBUILD.md |
