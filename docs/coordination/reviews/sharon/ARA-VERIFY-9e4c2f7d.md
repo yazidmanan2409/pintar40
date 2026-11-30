@@ -95,3 +95,28 @@ Could reasonably have been anticipated: R1, yes. The plan named the helper, and 
 - **Staging:** the migration (312) brings a staging promotion. It needs a step 0 and a BEFORE taken **before** the merge, because a migration push starts `staging.yml`. My promotion verdict follows the AFTER.
 - **Production carry-over:** the production step 0 for forked chains, via readiness.
 - **Ledger:** the non-blocking notes above.
+
+---
+
+## Addendum: Daisy's R1 wording point, whether a real holder can reach it (2026-11-30 ~04:20Z)
+**Yes, it is reachable.**
+- **How:** `effective_evidence_class` (20260912194513) reads the latest `evidence_class_overrides` row. An override can be inserted **after issue** by a person holding **`CAN_REVIEW_INTEGRITY`** over the place the sitting was given (20270112110000, the `enforce_evidence_override` and insert policy). The trigger allows only reductions, i.e. OFFICIAL → a lower class. That is an **integrity decision** setting an issued sitting's evidence aside.
+- **The result:**
+  - `sertifikat_hasil_lulus` becomes false, so `sertifikat_dipersoalkan` questions the certificate: the panel and the public check show DITINJAU (as designed).
+  - If the sitting was also recalculated, so that fact 2 shows, the learner reads «5 dari 5 soal · Belum lulus».
+  - It requires both events, so it is rare, but **reachable for a real holder.**
+
+**Why it matters beyond wording:**
+- «Belum lulus» beside a full score **implies a scoring failure that didn't happen**, which is untrue.
+- It also **hints at the integrity action** through the screen. That cuts against L-134's boundary: the learner learns of an integrity outcome through the referral process, not through a screen.
+
+**My ruling: Daisy's (a), in AR-A, as Bob proposes** (a small re-freeze):
+1. **The read:** in the certifying branch, `lulus` is `sertifikat_hasil_lulus(p_session)` **only while the sitting's effective evidence is OFFICIAL**, and **null** otherwise. It is still the one helper for the verdict, plus an explicit guard. It never returns *why*.
+2. **The page:** with `lulus` null, fact 2 shows the count «{b_baru} dari {t_baru} soal» with **no verdict word and no reason** (Daisy's words). Fact 3 follows the certificate's state (DITINJAU), unchanged.
+3. **Red first:**
+   - an issued, recalculated certifying sitting, then an integrity override to a lower class: `lulus` must be null, and the page shows no «Belum lulus» and no integrity wording;
+   - the PREVIEW-reclassified case in D2R-H07 now expects null, not false;
+   - a plant removes the OFFICIAL guard and must turn the test red.
+4. **Then:** the delta to me, and ci and journeys green on the new head (API).
+
+**Daisy's O-1 to O-3** go to AR-G, as Bob says.
