@@ -519,3 +519,10 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
   - Effect: a name containing `$&`-type sequences displays wrongly. It is display only. React escapes the output, and the print footer's `css()` quotes via `JSON.stringify`, which keeps the text inside its CSS string.
   - **Not a security incident.** It is Low, and a post-4.1 hygiene item: one helper (`isi(templat, nilai)` with a function replacer) and a static test banning a string replacement of a placeholder with a variable.
   - I'm not expanding 4.1's scope for it. Owner instruction: no expansion of the approved 4.1 scope.
+
+### L-151 staging step 0 (Bob, 13:03:01Z; I did not query staging)
+- **Bob's read-only count**, on staging, used the migration's exact `chr()`-built class: **0 of 1,580** `persons.display_name` match. It agrees with his 07:38Z regex read.
+- **This verdict rests on Bob's evidence.**
+- With 0 matches, 316's own step 0 will pass on staging. The CHECK lands on clean data, and nothing awaits the owner's decision.
+- 316 was corrected afterwards (now sha256 `87f81e2f…`), but the step 0 block and the class are unchanged, so this count still applies.
+- It goes into the promotion's BEFORE.
