@@ -1,0 +1,2 @@
+CI run 46485050899 (dispatch, sasaran 44bf1a86, harness c7294925): CANCELLED by me at 21:01Z when Bob named the final head 24242f6b (ruling 115: 44bf1a86 superseded), during J8.
+Before that: J7 step concluded success; all 7 walks «AR-A: semua HIJAU» to the last screen (j7-langkah.txt, from the job log). J1-J6 success; J1's marker-guard proof PASSED on AR-B («selftest refused to start on a world-loaded database (exit 3)»): AR-B carries the guard, so the J1 gap seen on AR-A is gone.
