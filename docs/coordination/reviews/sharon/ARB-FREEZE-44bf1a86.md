@@ -109,3 +109,17 @@ To be completed when they finish.
   - the diff from f8187e32, file by file;
   - the migration shas re-checked;
   - ci (including guard-scan) and the journeys green, read from the API.
+
+## 9 · Second Eye's pre-push evidence on 25ea1d21, still local (20:33Z, the builder's own report)
+- **The checks:**
+  - `npm run lint`: exit 0, 0 errors;
+  - `tsc --noEmit`: clean;
+  - the sweep: 1403/0, plus L142-S06, which was red first on 2ab12348;
+  - the app suite: 234/1, the 1 being F22-K06;
+  - L-142 journey: green;
+  - journey B: 82/0, plus BD11 BLOCKED (no Firefox here; ci decides it);
+  - journey A: all 11 scripts green, including B5-W8 and J2.20.
+- **The class-choice reset is kept** (335d31d5).
+- **TautanBerkas (3bf9b93a):** it discards the body with `await r.arrayBuffer().catch(() => null)`, never `.json()` or `.text()`. That is one of the two forms I named, so no change is needed.
+  - **Requested:** a red-then-green addition to L142-S06 that pins «release only by `arrayBuffer` (discarded) or `body.cancel`», red on `.json()` or `.text()`.
+- **These are the builder's local runs.** Verification still waits for the pushed head, the diff, the shas and ci plus journeys from the API.
