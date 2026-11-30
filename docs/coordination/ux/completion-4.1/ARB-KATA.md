@@ -280,3 +280,8 @@ The first run of `kata-terlarang.json` over main found «classroom card» in two
 **Not mine to hold AR-B for (AR-H, visual pass):**
 - On the preview at 390, «Peran» and its value aren't in the eyebrow and value style the rows above use («BARIS / 2»), and the paragraph after «AKUN YANG BISA MASUK 0» has no space above it.
 - This predates L-154.
+- **Both fixes hold (`310e7fe5`, re-captured):**
+  - Pak Lalu's row has the email field, «Aktifkan dengan email», then «Perpanjang peran», and no card (390 seen);
+  - «Guru dan staf yang belum punya peran · 3» is a «Belum» row with its link, like the others (1280 seen).
+  - **L-154/L-155 screens: PASS.**
+  - *Noted for AR-G:* the readiness row «1 murid belum punya kelas: tempatkan di Pindah» shortens «Pindah kelas», the section's own name.
