@@ -18,7 +18,7 @@
  */
 import { createHash } from "node:crypto";
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
-import { tolakanBasisData } from "./basis-lokal";
+import { tolakanLingkungan } from "./basis-lokal";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -1635,8 +1635,8 @@ async function runTests(tests: SelfTest[], runner: string, ctx: Context, facilit
 // ---------------------------------------------------------------- main
 async function main() {
   loadDotEnvLocal();
-  // THE LOCAL STACK ONLY (ARB-JAGA-01; selftest/basis-lokal.ts): refused before the header and before any suite connects
-  const tolakan = tolakanBasisData(process.env.SUPABASE_DB_URL);
+  // THE LOCAL STACK ONLY (ARB-JAGA-01, -03; selftest/basis-lokal.ts): every endpoint, refused before the header and before any suite connects
+  const tolakan = tolakanLingkungan(process.env);
   if (tolakan) {
     for (const baris of tolakan) log(baris);
     exitAfterFlush(3);

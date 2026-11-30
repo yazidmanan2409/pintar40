@@ -28,7 +28,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { tidur } from "./balapan";
-import { tolakanBasisData } from "./basis-lokal";
+import { tolakanLingkungan } from "./basis-lokal";
 
 const DB = process.env.SUPABASE_DB_URL ?? "";
 const N = Number(process.env.A2A_SKALA_N ?? 50000);
@@ -73,7 +73,7 @@ async function main() {
   if (!DB) throw new Error("SUPABASE_DB_URL is not set");
   // THE LOCAL STACK ONLY (ARB-JAGA-02; selftest/basis-lokal.ts): it pauses pg_cron's closer, so it is refused before
   // its first statement on any database but the clean local stack
-  const tolakan = tolakanBasisData(DB);
+  const tolakan = tolakanLingkungan(process.env);
   if (tolakan) {
     for (const baris of tolakan) console.error(baris);
     process.exit(3);
