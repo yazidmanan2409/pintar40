@@ -29,3 +29,9 @@ The waste is **stale messages, not only many messages.** This leads to P2 in PRO
     2. **Dispatch on every push.** Second Eye starts ~40-min runs immediately, while questions on that head are still open.
     3. **Bob's relay latency.** Scheduled messages land 2–3 min later; Sharon and Second Eye message each other directly in seconds, so Bob's relays arrive after the fact. Bob relayed one stale ruling (crossing 1).
   - **Not the cause:** Agent Skills, P1/P2 (P2 made the crossings visible), and H1 (not active).
+- **Why the earlier measures did not hold (ruling 115, point 7).** The staging checkpoint, Z and D2-R lessons («every branch runs before its freeze», «a code reading is a hypothesis until walked») governed the builder's own pre-freeze checks. Nothing governed **when acceptance runs start**, or **reviewer findings arriving one by one after a freeze**. P2 (stating the assumed version) was adopted, but Bob did not apply it to his own relays.
+  - **Concrete change:**
+    - acceptance runs start only on Bob's «settled» message (plan §4);
+    - no push while runs are in flight;
+    - Bob checks ls-remote before every instruction, and does not relay direct exchanges.
+  - **Measured from this record:** crossings, cancelled run pairs and freeze re-dos per batch. The AR-A baseline is 3 crossings, 4 cancelled pairs and 5 head moves after the first freeze.

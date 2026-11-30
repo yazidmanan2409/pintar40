@@ -198,6 +198,14 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 3. **AR-F, AR-G and AR-H** can go with the batches that touch the same pages, so each page changes once.
 4. **For each batch:**
    - **words before code** (Daisy): the batch's strings are committed and reviewed first, as CI-1 and CI-2 did;
+   - **settle before acceptance (owner directive, ruling 115).** Development pushes run local, focused checks only. Before any acceptance ci or journeys run, Bob confirms in one message to the builder that the candidate is settled:
+     - every approved change is in;
+     - every review round (Sharon, Daisy, the audit builder's early read) is complete, and its findings are reconciled together, by common cause;
+     - the dependent screens, tests and journeys are considered;
+     - no open instruction is expected to change it;
+     - the focused checks are green.
+
+     Only then does the builder dispatch. **No push to the batch branch while its acceptance runs are in flight** (`cancel-in-progress` would kill them). A frozen candidate reopens only for a genuine blocker; findings that are not blockers are collected for the next batch or for one consolidated correction;
    - the frozen head;
    - ci and journeys conclusions read from the API (plan of record §3d);
    - the local suite, plants and redcase;
