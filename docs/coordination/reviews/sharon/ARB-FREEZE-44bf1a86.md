@@ -1,0 +1,53 @@
+# AR-B freeze verification, head 44bf1a86 (PR 40) (2026-11-30, from 18:16Z)
+**Status: IN PROGRESS.** Nothing here is FINAL until ci and the journeys are read green from the API.
+
+## 1 · The head and the PR
+- `origin/ar79/ar-b` = **44bf1a86caa48f7990b691e552ec698ddc2a16a5** (read 18:16:29Z).
+- PR 40 is open, not a draft, with its head at 44bf1a86 and its base main at **c9a7203b**.
+- **The change since my f12b0a15 build review:** 12 files, screens and words only. They are L-113's strip order and captures, L-76's English text (`hle.ts`, 1 line), `BarisSesi.tsx`, CSS and the `arb-masuk` test. Daisy PASSed them (c098e223).
+
+## 2 · The diff against main, accounted for
+- `main...44bf1a86` is 182 files, +9218/−373:
+  - `docs/post-4.1` (71: captures and reports);
+  - `src` (51);
+  - `supabase/migrations` (6);
+  - `selftest` and `selftest/db`;
+  - `scripts/dev` (4: SG-2);
+  - `src/proxy.ts` (P-142-1).
+  - Each path maps to a reviewed row: L-112, L-126, L-155, L-127, L-151, L-142/131, P-142-1, L-134, the sign-in rows, C-9, L-99, SG-1/SG-2 and the selftest guard.
+- **No change under `.github`, `CLAUDE.md`, `.claude` or `supabase/config.toml`** (git diff, empty).
+- **Every migration's sha256 at 44bf1a86, recomputed here, equals the value I reviewed:**
+
+| Migration | sha256 (first 16) | Reviewed |
+|---|---|---|
+| 313 `every_ai_refusal_records_its_code` | `910970c8fd741477` | ✓ |
+| 314 `staff_kind_is_recorded_and_one_card_helper` | `fbdbf05691cafce1` | ✓ |
+| 315 `nis_per_school_and_duplicate_pairs` | `0a2556d67d6f6184` | ✓ (corrected in place, C127-1) |
+| 316 `names_refuse_invisible_characters` | `87f81e2fba4833da` | ✓ (corrected in place) |
+| 317 `teacher_reads_agree_on_an_override` | `b5064e58b7412118` | ✓ |
+| 318 `sesi_buka_says_why_it_ended` | `7889d56d5d452b71` | ✓ |
+
+## 3 · Main has moved: update-branch is required before the merge
+- The merge base is c2261dcd. Main has since gained PR 37 (77884df5, a7067111, merge c9a7203b), which changes **`CLAUDE.md` only**. GitHub reports `mergeable_state: behind`.
+- **I simulated the update** with `git merge-tree --write-tree origin/main 44bf1a86`. The result is tree `84f1c5d8…`, and **its only difference from 44bf1a86 is `CLAUDE.md` (+3/−2)**, which is exactly PR 37's change. There is no conflict.
+- **Required (my governance clause, c5045177):**
+  - update-branch with no rewrite;
+  - the new head's tree equal to `84f1c5d8f9a1b50f9fcb499025d1f0e05f6fc47e`, or its diff against 44bf1a86 being exactly PR 37's `CLAUDE.md` lines;
+  - **ci and the journeys green on that new head**, read from the API.
+  - That new head is what the owner merges.
+
+## 4 · The workflows and scripts searched for each changed route
+The changed `/api` routes are `akun/aktivasi`, `akun/foto`, `assets/read-url`, `assets/upload-url`, `evaluation/assume`, `masuk/kartu`, `masuk/lupa/kode` and `sesi/buka`, plus the proxy's check on every credentialed non-GET request.
+- **`deploy-vercel-production.yml:592–599`:** an anonymous POST to `akun/aktivasi` that requires 401. That still holds: the proxy answers anonymous requests with 401, and the route authenticates first (C142-1).
+- **`.github/vercel-request.txt`:** a request description that expects anonymous 401 at line 38 and lists routes at line 64. It is unchanged in meaning.
+- **`scripts/recovery/functional.mjs`:** `assets/read-url` with GET, unaffected by the origin check.
+- **`scripts/diagnostics/journeys.mjs`:** sends `origin: BASE` on its POSTs (P-142-1).
+- No other caller was found.
+
+## 5 · ci and the journeys on 44bf1a86 (read from the API)
+At 18:16:42Z:
+- run 46482004924, **ci** (pull_request): in progress;
+- run 46482007618, **audit · end-to-end journeys** (workflow_dispatch): in progress;
+- check runs: 6 listed, 3 completed, 3 success, none failing.
+
+To be completed when they finish.
