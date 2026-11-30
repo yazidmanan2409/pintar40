@@ -51,3 +51,32 @@ At 18:16:42Z:
 - check runs: 6 listed, 3 completed, 3 success, none failing.
 
 To be completed when they finish.
+
+## 6 · The update to f8187e32: tree verified. ci is RED on a code defect. No FINAL (2026-11-30 ~18:30Z)
+- **The update:** f8187e32 is a merge commit with parents 44bf1a86 and c9a7203b, so there is no rewrite.
+  - Its tree, `84f1c5d8f9a1b50f9fcb499025d1f0e05f6fc47e`, **equals my simulation**.
+  - Its diff against 44bf1a86 is `CLAUDE.md` +3/−2, PR 37's lines, and nothing else.
+- **ci run 46482711452 (pull_request) on f8187e32: completed, conclusion `failure`.** Read from the API at 18:21:55Z.
+  - Failed: `install · lint · typecheck · build` (job 142074894743, 18:19:18Z → 18:21:21Z), and with it the verdict.
+  - **Cause, from the job log: ESLint, 11 errors and 19 warnings, exit 1.**
+    - `selftest/arb-l127.test.ts` (154, 155 twice, 179, 186) and `selftest/arb-l151.test.ts` (114, 115 twice, 156): `@typescript-eslint/no-explicit-any`;
+    - `src/components/aktivasi/FormAktivasi.tsx:220`: `setState` called synchronously inside an effect;
+    - `FormAktivasi.tsx:343`: an `<a>` navigating to `/konfigurasi/roles` where `next/link`'s `<Link>` is required.
+  - **Every error line was introduced by AR-B.** By `git blame`, `FormAktivasi.tsx:218–222` come from 10448def (L-142), `:343` from 310e7fe5 (L-155), and the two test files are new in AR-B.
+  - **This is a code defect, not infrastructure, so the one-rerun rule does not apply.**
+  - The same code is at 44bf1a86, so its ci (46482004924) would have failed the same way.
+- **Why it wasn't caught:**
+  - The builder's local evidence throughout AR-B was the selftest sweeps and the app suite. **The lint step was never reported.** The static set doesn't run ESLint.
+  - I accepted «local focused checks» and «required: ci green at freeze» without asking for lint along the way.
+  - *Could reasonably have been anticipated:* yes, by me as well. A required ci job that nobody ran locally for a whole batch was always going to surface at the freeze.
+- **Required before the FINAL:**
+  1. The 11 lint errors are fixed on `ar79/ar-b`, in a commit stated as lint-only.
+     - **The `FormAktivasi.tsx:220` change alters runtime behaviour.** It is the class-choice reset after counts are re-read (L-142). It must keep that behaviour: for example, derive the selection during render, or reset it in the handler that re-reads the counts. The L-142 render harnesses and journey must stay green.
+     - `:343` moves to `<Link href="/konfigurasi/roles">`.
+     - The tests' `any` is replaced with a typed shape.
+  2. **`npm run lint`, `tsc` and the static set clean locally**, reported before the push.
+  3. The new head: its diff from f8187e32 is only those files. The six migration shas are unchanged, which I'll re-verify.
+  4. **ci (including guard-scan) and the journeys green on that new head,** read from the API. The journeys must re-run, because `FormAktivasi`'s runtime changes.
+- **The journeys running on f8187e32 (46482723635):** their result tells us about everything except the lint fix, but they don't satisfy (4).
+
+**Status: NOT FINAL. ci is red on f8187e32 (lint, 11 errors, all from AR-B).** I'll verify again on the fixed head.
