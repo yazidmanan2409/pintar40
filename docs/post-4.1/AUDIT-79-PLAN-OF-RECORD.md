@@ -555,3 +555,8 @@ Bob paces the work. The usage allowance is shared by every session.
   - no development runs;
   - one reopen before the freeze: Daisy's L-76 and L-113 items, which settled in 70 min.
 - **Placed by Bob:** Daisy's non-blocking notes go to AR-G («tempatkan di Pindah») and to AR-H (the learner bar is three rows at 320, the preview's «Peran» block, the double search line).
+- **18:19Z: PR #40 updated from main, with no rewrite** (Sharon's freeze verification, ARB-FREEZE 26e9b1b6).
+  - **New head f8187e32:** a merge of 44bf1a86 and c9a7203b. Its tree is 84f1c5d8, equal to Sharon's simulated merge. The diff from 44bf1a86 is PR 37's CLAUDE.md (+3/−2) and nothing else.
+  - **Acceptance moves to f8187e32:** ci 46482711452, plus one journeys dispatch. The 44bf1a86 pair (46482004924 and 46482007618) was superseded after about 4 minutes.
+  - **Bob's miss:** I settled without reading PR #40's mergeable state («behind»).
+  - **Standing fix:** before «settled», read the PR's mergeable_state, and update the branch first if it is behind.
