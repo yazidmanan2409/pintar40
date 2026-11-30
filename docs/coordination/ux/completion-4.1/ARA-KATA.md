@@ -197,3 +197,17 @@ I'll check them at Daisy's verification of the built batch.
 - **O-1:** on a confirmed certificate the state line («… tetap berlaku») comes after the two figures, while under review the state comes first. Put the state line first in both, and set each fact on its own line. At 320 the three currently read as one paragraph.
 - **O-2:** the learner list shows two rows of the same chapter that differ only by their pill («Berlaku», «Digantikan»). Adding each row's certificate number, as the pages already show it, would tell them apart.
 - **O-3:** on the replaced page, the new certificate's number sits under the button without a label. It is clear enough beside «Buka sertifikat yang baru»; leave it unless O-2 is taken.
+
+## 16 · Daisy's verification on the refreeze, `ar79/ar-a` `5c7f2f5d` (30 Nov 03:58Z): PASS · supersedes §15's hold
+
+- **What changed from `9e4c2f7d`:** only the learner's read `hasil_koreksi_saya` (Sharon R1, R2), its migration and its self-tests. `hle.ts`, the components and the pages are unchanged. So §15's word check and its judgement of the screens and the paper carry over, and I re-checked them against the diff.
+- **R1, fact 2's verdict:** it now comes from `sertifikat_hasil_lulus`, the same rule the certificate's own standing uses, so the page and the certificate can't disagree. A recalculated certifying Asesmen Mandiri now shows fact 2 (it was missing before). **Right.**
+- **R2, fact 3:** «Sekolah Anda sudah meninjaunya: sertifikat ini tetap berlaku.» never shows while the certificate is questioned. **Right:** it is a claim of validity and must never sit beside an open question.
+- **The three optional items (O-1 to O-3 in §15) stand.**
+
+**One note for Sharon and Bob, not blocking (an edge case R1 creates; Improvement):**
+- When the pass rule fails for a reason other than the score (the sitting's evidence is no longer OFFICIAL), fact 2 can read, for example, «… dihitung ulang: 5 dari 5 soal · Belum lulus.» A full count beside «Belum lulus» reads as if the score failed. The words are true to the rule but mislead about why.
+- **Two ways out:**
+  - **(a) The simplest:** in that case, show fact 2's count without a verdict word. The certificate's own state, which follows the same rule, already says what it means.
+  - **(b) AR-G §2's third certifying word:** «Belum dapat ditentukan» / «Cannot be determined yet». This needs the read to say why the rule failed, which is more architecture.
+- **I recommend (a), or leaving it** if Sharon judges the case unreachable in practice (evidence ceasing to be OFFICIAL after a certificate was issued).
