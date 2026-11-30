@@ -206,7 +206,11 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
    - Daisy's verification;
    - the owner's request through Bob;
    - a staging promotion only with its own step 0, BEFORE and AFTER, as CI-1 and CI-2 did.
-5. **Readiness rows:** PR-23 closes with AR-B's L-112; PR-24 closes with AR-B's L-126, before C3w-2. PR-22 stays open until the owner's separate production authorisation. PR-25 is the standing rule (main green on the exact commit).
+5. **Ruling 111 (30 Nov):**
+   - AR-B starts immediately after AR-A closes;
+   - if L-124 meets Sharon's High condition, Bob reassesses its priority;
+   - progress is never reported as a share of the finding count.
+6. **Readiness rows:** PR-23 closes with AR-B's L-112; PR-24 closes with AR-B's L-126, before C3w-2. PR-22 stays open until the owner's separate production authorisation. PR-25 is the standing rule (main green on the exact commit).
 
 ## 5 · What would make this plan wrong (for the reviewers)
 
