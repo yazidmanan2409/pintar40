@@ -335,3 +335,10 @@ Bob paces the work. The usage allowance is shared by every session.
     - Sharon's verification sent by Second Eye at 02:23Z;
     - Daisy's at 02:26Z.
   - No merge without the owner.
+- **Sharon, 02:25Z: AR-A at `9e4c2f7d` is NOT YET PASS.** The freeze is void. Her record: ARA-VERIFY-9e4c2f7d.md.
+  - Met: ci, journeys, the migration sha, C1, C2, C3, C3c, F06-S01 and S21j.
+  - **R1 (integrity):** `hasil_koreksi_saya.lulus` restates the pass rule inline (on mode, with no official-evidence condition) instead of calling `sertifikat_hasil_lulus`, so fact 2 can contradict validity. Fix: use the helper, plus a test and a plant.
+  - **R2:** `dikonfirmasi` must exclude a disputed current certificate (`sertifikat_dipersoalkan`), plus a test.
+  - Not blocking: the service_role grant on the pratinjau must be justified or dropped.
+  - **Bob, 02:28Z:** Second Eye builds R1 and R2 red-first, then the delta to Sharon, ci and journeys, and a re-freeze. Daisy holds (Second Eye tells her directly). Z-UX's A1/A2 on `9e4c2f7d` are stopped.
+  - **Lesson:** the plan named the helper, and the build restated the rule inline. This is C-1 inside AR-A itself; Bob's diff accounting checked paths, not semantic reuse.
