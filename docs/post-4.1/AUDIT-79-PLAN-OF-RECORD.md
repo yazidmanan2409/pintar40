@@ -596,3 +596,20 @@ Bob paces the work. The usage allowance is shared by every session.
     - callers include the audit walks;
     - mergeable_state is read before «settled».
 - **21:46Z: Daisy's FINAL PASS on 24242f6b** (ux-1/daisy-experience 91aa08ba). Every word and screen gate is met. The only open item is the Z-UX J7 run in CI (46512302766), at about 22:50Z.
+
+### AR-B staging step 0 and BEFORE (owner authorised «merge as planned», 30 Nov ~22:05Z; Bob read staging keijhmdtsgrfvnvocfvk, read-only, counts and catalogue only)
+- **Staging is at 312** (20270127100000), ACTIVE_HEALTHY.
+- **313 step 0, the must-be-0 counts:**
+  - refused_entitlement 0;
+  - hasil_di_luar_daftar 0;
+  - terbuka_tanpa_tujuan 0;
+  - drafted_tanpa_tujuan 0.
+
+  **PASS.** ai_permintaan has 0 rows (terminal 0, tolak_dengan_tujuan 0). Sharon's `terminal_tanpa_selesai` can't be read before 313, because 313 adds `selesai_at`; with 0 terminal rows it is 0 by construction.
+- **BEFORE:**
+  - role_assignments 99 (STUDENT 0);
+  - persons 1580;
+  - evidence_class_overrides 0;
+  - person_nis, import_pasangan and import_nama_benar absent.
+- **317 BEFORE:** assessment_result_readable, daftar_pengerjaan, pengerjaan_saya, riwayat_hasil_sesi and teacher_question_evidence are each auth t / anon f; sesi_disisihkan_bagi_saya is absent. As expected.
+- **318 BEFORE:** sesi_buka(uuid, uuid, text) is auth f / anon f / service t. As expected.
