@@ -190,7 +190,7 @@ export const arbJagaTests: SelfTest[] = [
       // each entry point asks the guard before it first reaches psql
       for (const skrip of ["plants.mjs", "reachability.mjs", "redcase-local.mjs"]) {
         const kode = readFileSync(join(repoRoot, "scripts", "dev", skrip), "utf8");
-        const tanya = kode.search(/\btolakanUrl\(/), psqlPertama = kode.search(/spawnSync\(\s*["']psql["']|\bpsql\(\[|\bpsql\(`|\bsh\(/);
+        const tanya = kode.search(/\btolakanUrl\(/), psqlPertama = kode.search(/\bpsql\(\[|\bpsql\(`|\bsh\(/);   // the first CALL (a helper defined above is not a call)
         c.expect(/from "\.\/titik-lokal\.mjs"/.test(kode) && tanya >= 0 && (psqlPertama < 0 || tanya < psqlPertama),
           `${skrip} asks titik-lokal.mjs's guard before it first reaches psql`);
       }
