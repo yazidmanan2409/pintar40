@@ -123,6 +123,10 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 - a retake open: the learner and the teacher both show the result in force;
 - a sitting ended by the teacher: the learner is told how it ended (ruling 96).
 
+- **Words enforced by CI (Daisy's proposal, 30 Nov; `USUL-KATA-TERJAGA.md` eedc1a3a; Bob: yes).**
+  - Daisy keeps `kata-terlarang.json`: the retired word or pattern, its key-prefix scope, the replacement, and a reason for any allowlist entry.
+  - Second Eye adds a static selftest over hle.ts (ID and EN) under the verdict, plus a plant: «satu soal» put back must go red.
+  - Its first entries: «satu soal», «tercapai» as a verdict, «classroom card», «Peserta», «percobaan», EN «session» for a sitting, «%» on certifying learner keys, «Not passed» without «yet».
 - **Carried from AR-A (Daisy, ARA-KATA §12, `ad2d5694`; 30 Nov):** `hasil.dikoreksi` on the result page claims «satu soal», which is untrue with several corrections. Use the same neutral clause as AR-A: «Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang …».
 
 ### AR-D · «Waiting for you» covers every decision a person owns (C-4)
