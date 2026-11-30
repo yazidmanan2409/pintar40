@@ -27,3 +27,30 @@ To be completed:
 - `persons` 1,580, `role_assignments` 99, overrides 0, all unchanged;
 - 317: the five still `t/f`, and `sesi_disisihkan_bagi_saya` present with `f/f`;
 - 318: `sesi_buka` `f/f/t`.
+
+## The AFTER (Bob's read-only read of staging, after promotion 46522992625; I did not query staging)
+| Check | Expected | AFTER |
+|---|---|---|
+| Latest migration | 20270128150000 (318) | **20270128150000** ✓ |
+| `ai_permintaan` total, terminal | 0, 0 | **0, 0** ✓ |
+| `terminal_tanpa_selesai`, `tolak_dengan_tujuan` | 0, 0 | **0, 0** ✓ |
+| `persons`, `role_assignments`, overrides | 1,580, 99, 0 (unchanged) | **1,580, 99, 0** ✓ |
+| `person_nis`, `import_pasangan`, `import_nama_benar` | exist, 0 rows each | **exist, 0 each** ✓ |
+| 317: the five reads | auth t / anon f | **t / f** ✓ |
+| 317: `sesi_disisihkan_bagi_saya` | present, auth f / anon f | **present, f / f** (service t) ✓ |
+| 318: `sesi_buka` | f / f / t | **f / f / t** ✓ |
+
+## Promotion verdict: **PASS** (2026-11-30 ~22:20Z)
+- The merge holds exactly the content I passed (tree = 24242f6b).
+- The BEFORE was clean, including 313's must-be-0 counts.
+- The staging run concluded `success`.
+- **Every AFTER value equals the expected value.** No data was changed, beyond the new empty tables and 313's no-op updates on 0 rows.
+- **This verdict rests on Bob's read-only staging reads,** as disclosed.
+- **AR-B is «closed on staging» when main ci 46522992060 on 40eb7cce reads `success` from the API.** It was in progress at 22:15:14Z, and Bob is reading it.
+
+## PR 38 and PR 39 after update-branch (checked at 22:15Z)
+- **PR 38 → c407d159** (a merge of 64a7eb17 and 40eb7cce). Its diff against main is 2 files, and **its +/− lines are identical to the reviewed 64a7eb17 diff.**
+- **PR 39 → 0e5605ea** (a merge of 3774b581 and 40eb7cce). Its diff against main is 6 files, and **its +/− lines are identical to the reviewed 3774b581 diff.**
+- **Each merge needs:** ci green on its exact head, read from the API.
+  - When #39 is updated again after #38 merges, its diff must still equal the reviewed lines (the files don't overlap), with ci green on that new head.
+  - Nothing more is needed from me. The owner authorised both merges.
