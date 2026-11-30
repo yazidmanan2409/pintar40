@@ -239,3 +239,15 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
 ### C155-1 staging step 0 (2026-11-30 ~09:55Z)
 - **Bob's count,** read-only at 09:47:50Z (I did not query staging): `role_assignments` with role 'STUDENT' are **total 0**, with live, revoked, lapsed and future all 0.
 - **So no learner on staging is affected today.** The fix (`ra.role <> 'STUDENT'`) and its test are **still required**: the role exists in the enum, and the binding says *staff* role. With 0 rows, filtering `memegang_peran_staf` the same way is harmless, and I prefer it, so the two checks read alike.
+
+### C155-1 and C155-2, MET (red ad02df41, fix 6ccffa75; migration 314 corrected in place, sha256 begins `fbdbf05691ca`) (2026-11-30 ~10:05Z)
+- **C155-1, MET.**
+  - `ra.role <> 'STUDENT'` is now in `boleh_kartu_kelas`'s "ever held" clause, in `memegang_peran_staf` (`create or replace` keeps its ACL; the restated revoke changes nothing) and in `staf_menunggu_peran`.
+  - **The test I asked for is impossible as specified:** `role_assignments_role_check` refuses any STUDENT row, in replica mode too. That is a stronger invariant than I knew.
+  - **D08's substitute is accepted:** it asserts the refusal (23514), the filter in both helpers (read from the catalogue) and a count of 0.
+  - The corrected regex, now a `position()` match, is a stated change of the builder's own red test, and was red for the right reason.
+- **C155-2, MET.**
+  - `person_kind_records.person_id` is **DIJAGA**, with its guard trigger.
+  - `reklasifikasi_orang` refuses an anonymised person **and** an unknown id with the same PR040 PERSON_UNKNOWN, **before** any other check, so there is no existence oracle.
+  - D09 covers both refusals and the guard, and was red on 9432d5e3: an anonymised person was reclassified.
+- **L-155's database half is MET.** The screen half follows, after the selftest-guard row.
