@@ -62,3 +62,13 @@ It covers no echo, no `-v` or `--verbose`, no `set -x` and no `printenv`, a sing
 - The PR is a draft. The owner merges it, because it is security tooling. The brief clones main, so **activation needs PR 38 and PR 39 both on main.**
 
 **Verdict: PASS on content, with C39-1 required.**
+
+## C39-1 MET (red 63330d77, fix cbdd185d, typecheck 3774b581) (2026-11-30 ~15:25Z)
+- **The fix:** `bacaLogCi` checks the path with `lstat` (so a symbolic link is not followed), and requires a regular file whose directory is exactly `/tmp`. It also applies the forbidden list to the name and the full path.
+- **The test, red first:** API-01 drives `triase-ci` against `.env`, the brief and `/etc/hostname`, with a stand-in key and no route out. Each is refused with «path not allowed».
+- **One gap left open:** the file could be swapped between the `lstat` check and the read. In a single-runner session with no other writer, I accept that.
+- **CI, read from the API at 15:06:41Z:**
+  - PR 38 at 64a7eb17: **19 of 19 success**;
+  - PR 39 at 5ade208c: 19 of 19 success, but that run is superseded.
+  - required: ci green on **3774b581**.
+- **Verdict:** PASS, once ci is green on 3774b581. The owner merges PR 38 and PR 39.

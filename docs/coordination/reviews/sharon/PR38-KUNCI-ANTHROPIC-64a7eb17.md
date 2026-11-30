@@ -17,3 +17,6 @@
 - **CI:** at 14:15:44Z, 3 of 4 check runs had completed, none failing, and 1 was still running.
   - required: ci green on 64a7eb17, read from the API, before the owner merges.
 - **Verdict: PASS on content.** The owner merges, because it is security tooling. It satisfies V-2 and checklist item 1 once it is on main with main's ci green.
+
+## CI on 64a7eb17: green, read from the API at 15:06:41Z
+- 19 of 19 check runs succeeded. My condition is met: **PASS.** The owner merges.
