@@ -2232,7 +2232,7 @@ await step("S21i", "the certificate as students meet it: above the target it is 
 // replacement only after a school's correction, and removed again: S27v revokes this certificate later, through the
 // screens, and the reports in between count it as issued. Each check also proves it can fail: the same print with the
 // notice or the line hidden by a planted print rule must be red.
-await step("S21j", "the certificate printed in each state (CI-1b, L-105): under review it prints Daisy's line ahead of the certificate with its QR and link; replaced, it prints only a notice (no name, no pass sentence, no new number) with the QR and link; «Cetak» on a page loaded before a replacement prints nothing and the page shows the current certificate with «Menggantikan …» (AR-A, Sharon 00:31Z: the print only when the re-read shows the certificate displayed; a planted defeat of that comparison prints the new credential and is caught); the chain's end prints the current credential, the replaced one opened by its own id only the notice; a planted print rule hiding the line or the notice turns each check red", async (rec) => {
+await step("S21j", "the certificate printed in each state (CI-1b, L-105): under review it prints Daisy's line ahead of the certificate with its QR and link; replaced, it prints only a notice (no name, no pass sentence, no new number) with the QR and link; «Cetak» on a page loaded before a replacement prints nothing (AR-A, Sharon 00:55Z: the pin AND the comparison): pinned, the page shows the replaced banner and notice; on a bare address (pin refused) the comparison alone stops the print and the page shows the current certificate with «Menggantikan …»; a planted removal of the comparison and of the pin are each caught; the chain's end prints the current credential, the replaced one opened by its own id only the notice; a planted print rule hiding the line or the notice turns each check red", async (rec) => {
   const lulus = kartuKelas.find((k) => k.nama === MURID[0]);
   const f = lulus ? sertifikatAni(lulus.nama) : null;
   if (!f) { rec.verdict = "BLOCKED"; return "no issued certificate from S21i"; }
@@ -2316,42 +2316,71 @@ await step("S21j", "the certificate printed in each state (CI-1b, L-105): under 
       select x from b; update public.certificates set status = 'SUPERSEDED' where id = '${f.id}'; commit;`).split("\n").find((x) => x.includes("|")) ?? "";
     const pulihkan = (id) => sql(`begin; set local session_replication_role = replica; delete from public.certificates where id = '${id}';
       update public.certificates set status = 'ISSUED' where id = '${f.id}'; commit`);
-    const tekanCetakBasi = async (tanamPerbandingan) => {
-      await BUKA();
-      const ada = await l.getByRole("button", { name: /Cetak atau simpan PDF/ }).count();
-      await l.evaluate(({ lama, tanam }) => {
-        window.__ci1bCetak = [];
-        window.print = () => { window.__ci1bCetak.push({ lembar: !!document.querySelector(".pin-printwell .pin-sheet"), pemberitahuan: !!document.querySelector("[data-cetak-pemberitahuan]") }); };
-        // the plant: the page keeps claiming it displays the old certificate, so «Cetak»'s comparison always matches
-        // (the same as the comparison removed)
-        if (tanam) {
-          const paku = () => document.querySelectorAll("[data-sertifikat-tampil]").forEach((e) => { if (e.getAttribute("data-sertifikat-tampil") !== lama) e.setAttribute("data-sertifikat-tampil", lama); });
-          new MutationObserver(paku).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-sertifikat-tampil"] });
-        }
-      }, { lama: f.id, tanam: tanamPerbandingan });
-      const [idBaru, nomorBaru] = gantikan().split("|");
+    // Sharon 00:55Z: the pin (SematkanSertifikat) AND the comparison (AksiCetak). Each case on its own page of the signed-in
+    // context, so a suppressed pin or a planted observer never leaks into the next one
+    const tekanCetakBasi = async ({ tanpaPin = false, tanamPerbandingan = false } = {}) => {
+      const p = await lc.newPage();
       try {
-        if (!ada) return { ada: false, idBaru, nomorBaru, dicetak: [], teks: "" };
-        await l.getByRole("button", { name: /Cetak atau simpan PDF/ }).first().click();
-        await l.waitForFunction((nb) => (window.__ci1bCetak ?? []).length > 0 || document.body.innerText.includes(nb), nomorBaru, { timeout: SLOW }).catch(() => {});
-        await l.waitForTimeout(1500);
-        return { ada: true, idBaru, nomorBaru, dicetak: await l.evaluate(() => window.__ci1bCetak ?? []), teks: await l.evaluate(() => document.body.innerText) };
-      } finally { pulihkan(idBaru); }
+        // no pin: the page's own replaceState that adds ?sertifikat= is refused, as a failed or missing pin would be. The
+        // refusal is the outermost layer: Next patches history.replaceState to sync its router, and a refusal underneath
+        // that patch would leave the router holding ?sertifikat= while the address bar does not
+        if (tanpaPin) await p.addInitScript(() => {
+          // Next binds the replaceState it finds as its own original and calls it from its patch: that inner call goes
+          // straight to the browser's, never back through the patch
+          const asli = History.prototype.replaceState; let lapisan = asli; let dalam = false;
+          const tolak = function (st, t, u) {
+            if (dalam) return asli.call(history, st, t, u);
+            if (u && String(u).includes("sertifikat=") && !location.search.includes("sertifikat=")) return;
+            dalam = true; try { return lapisan.call(history, st, t, u); } finally { dalam = false; }
+          };
+          Object.defineProperty(history, "replaceState", { configurable: true, get: () => tolak, set: (v) => { lapisan = v; } });
+        });
+        await p.goto(`${APP}/belajar/${f.tugas}/sertifikat`, { waitUntil: "networkidle" });
+        await tutupTur(p);
+        const ada = await p.getByRole("button", { name: /Cetak atau simpan PDF/ }).count();
+        const pinned = p.url().includes(`sertifikat=${f.id}`);
+        await p.evaluate(({ lama, tanam }) => {
+          window.__ci1bCetak = [];
+          window.print = () => { window.__ci1bCetak.push({ lembar: !!document.querySelector(".pin-printwell .pin-sheet"), pemberitahuan: !!document.querySelector("[data-cetak-pemberitahuan]") }); };
+          // the comparison removed: the page keeps claiming it displays the old certificate, so «Cetak»'s check always matches
+          if (tanam) {
+            const paku = () => document.querySelectorAll("[data-sertifikat-tampil]").forEach((e) => { if (e.getAttribute("data-sertifikat-tampil") !== lama) e.setAttribute("data-sertifikat-tampil", lama); });
+            new MutationObserver(paku).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-sertifikat-tampil"] });
+          }
+        }, { lama: f.id, tanam: tanamPerbandingan });
+        const [idBaru, nomorBaru] = gantikan().split("|");
+        try {
+          if (!ada) return { ada: false, pinned, idBaru, nomorBaru, dicetak: [], teks: "", pemberitahuan: false };
+          await p.getByRole("button", { name: /Cetak atau simpan PDF/ }).first().click();
+          await p.waitForFunction((nb) => (window.__ci1bCetak ?? []).length > 0 || document.body.innerText.includes(nb) || !!document.querySelector("[data-cetak-pemberitahuan]"), nomorBaru, { timeout: SLOW }).catch(() => {});
+          await p.waitForTimeout(1500);
+          return { ada: true, pinned, idBaru, nomorBaru, dicetak: await p.evaluate(() => window.__ci1bCetak ?? []), teks: await p.evaluate(() => document.body.innerText),
+            pemberitahuan: await p.evaluate(() => !!document.querySelector('[data-cetak-pemberitahuan="DIGANTIKAN"]')) };
+        } finally { pulihkan(idBaru); }
+      } finally { await p.close(); }
     };
-    // the plant first: with the comparison defeated, the stale page prints the NEW credential, and this check sees it
-    const tanam = await tekanCetakBasi(true);
-    const tanamTertangkap = tanam.dicetak.some((x) => x.lembar);
-    notes.push(`planted: «Cetak»'s certificate comparison defeated → ${tanamTertangkap ? "the new credential printed, caught" : "NOT caught"}`);
-    if (!tanamTertangkap) rec.verdict = "FAIL";
-    // then the product as built
-    const r = await tekanCetakBasi(false);
-    if (!r.ada) { notes.push("«Cetak» was not offered on the valid page"); rec.verdict = "FAIL"; }
-    else {
-      const menggantikan = kataProduk("sertifikat.menggantikan", "id").split("{nomor}")[0].trim();
-      const tampilBaru = r.teks.includes(r.nomorBaru) && r.teks.includes(menggantikan);
-      notes.push(`«Cetak» pressed on the page loaded while valid, after the replacement: ${r.dicetak.length ? `print called ${r.dicetak.length}× (MUST NOT)` : "nothing printed"}; the page ${tampilBaru ? "now shows the current certificate with «Menggantikan …»" : "does NOT show the current certificate"}`);
-      if (r.dicetak.length || !tampilBaru) rec.verdict = "FAIL";
-    }
+    const judulDigantikan = kataProduk("sertifikat.digantikan.judul", "id");
+    const menggantikan = kataProduk("sertifikat.menggantikan", "id").split("{nomor}")[0].trim();
+    // (1) the pin holds: the stale page re-reads the certificate it showed, now replaced: nothing prints, its banner and notice
+    const kasusPin = (r) => !r.dicetak.length && r.pemberitahuan && r.teks.includes(judulDigantikan);
+    // (2) no pin (a bare address): the comparison alone stops the print; the page shows the current certificate
+    const kasusTelanjang = (r) => !r.dicetak.length && r.teks.includes(r.nomorBaru) && r.teks.includes(menggantikan);
+    const pin = await tekanCetakBasi();
+    notes.push(`stale page, pinned (${pin.pinned ? "address pinned" : "address NOT pinned"}): ${pin.dicetak.length ? `print called ${pin.dicetak.length}× (MUST NOT)` : "nothing printed"}; ${kasusPin(pin) ? "the replaced banner and notice shown" : "the replaced banner or notice NOT shown"}`);
+    if (!pin.ada || !pin.pinned || !kasusPin(pin)) rec.verdict = "FAIL";
+    const telanjang = await tekanCetakBasi({ tanpaPin: true });
+    notes.push(`stale page, bare address (pin refused): ${telanjang.dicetak.length ? `print called ${telanjang.dicetak.length}× (MUST NOT)` : "nothing printed"}; ${kasusTelanjang(telanjang) ? "the current certificate shown with «Menggantikan …»" : "the current certificate NOT shown"}`);
+    if (!telanjang.ada || telanjang.pinned || !kasusTelanjang(telanjang)) rec.verdict = "FAIL";
+    // the plants, each caught by its case: the comparison removed (the bare-address case prints the new credential); the pin
+    // removed (the pinned case no longer shows the replaced banner and notice)
+    const tanamBanding = await tekanCetakBasi({ tanpaPin: true, tanamPerbandingan: true });
+    const bandingTertangkap = !kasusTelanjang(tanamBanding) && tanamBanding.dicetak.some((x) => x.lembar);
+    notes.push(`planted: the comparison removed → ${bandingTertangkap ? "the new credential printed, caught by the bare-address case" : "NOT caught"}`);
+    if (!bandingTertangkap) rec.verdict = "FAIL";
+    const tanamPin = await tekanCetakBasi({ tanpaPin: true });
+    const pinTertangkap = !kasusPin(tanamPin);
+    notes.push(`planted: the pin removed → ${pinTertangkap ? "the replaced banner and notice not shown, caught by the pinned case" : "NOT caught"}`);
+    if (!pinTertangkap) rec.verdict = "FAIL";
     // the chain's end prints the current credential; the replaced one, opened by its own id, prints only the notice
     const baru = gantikan();
     const [idBaru, nomorBaru, tokenBaru] = baru.split("|");

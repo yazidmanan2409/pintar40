@@ -20,6 +20,7 @@ import SalinTautan from "@/components/sertifikat/SalinTautan";
 import AksiCetak from "@/components/sertifikat/AksiCetak";
 import { PemberitahuanCetak, BarisDitinjauCetak } from "@/components/sertifikat/CetakKeadaan";
 import SegarkanKeadaan from "@/components/sertifikat/SegarkanKeadaan";
+import SematkanSertifikat from "@/components/sertifikat/SematkanSertifikat";
 import type { KonteksSertifikat } from "@/lib/sertifikat-lembar";
 import { tinjauanDariBacaan, keadaanSertifikat, type KeadaanTinjauan } from "@/lib/sertifikat-kontrak";
 import {
@@ -388,6 +389,9 @@ export default async function SertifikatTugas({ params, searchParams }: {
             corporate footer. */}
         <KakiPintar className="pin-noprint" />
         <SegarkanKeadaan />
+        {/* AR-A (Sharon 00:55Z): the address names the certificate shown, so the re-read reads it (L-106 × L-105); «Cetak»
+            also compares the displayed certificate before and after, for when the pin is missing */}
+        <SematkanSertifikat id={detail.certificate_id} />
       </main>
     </>
   );
