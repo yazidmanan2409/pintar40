@@ -175,3 +175,11 @@
     5. check 5, K-2, with the owner's Console read;
     6. check 6, the owner's one Console confirmation;
     7. check 7, the first triage run.
+
+## 12 · Owner's decision: option D, not activated (30 Nov ~22:40Z)
+- **Probe (22:24Z):** a pintar-api session, holding no key, carried the account's connectors: Claude Docs and claude-code-remote connected, including add_repo; nine more servers were connecting. None of this can be switched off per environment. So Sharon's check 3(h) fails, and V-1 (no push path) is not guaranteed.
+- **Owner:** «pintar-api does not meet our intended isolation requirements. Option D for this environment. Do not activate the API key, including for the narrower wording-only pilot. The financial cap and short expiry are not substitutes for technical isolation.»
+- **Authorised:** PR #38 and PR #39 continue through their verification and merge.
+- **Not authorised:** live API calls and installing the credential.
+- **No new infrastructure project** to use the promotional credit, which lapses unused on 5 Dec. **Spend: $0.**
+- **Key «PINTAR-BOB-PILOT»:** created, never installed. Recommended: the owner disables or deletes it in the Console.
