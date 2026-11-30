@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-A verification at the freeze | NOT YET PASS: R1 (lulus restates the pass rule, omits official evidence) + R2 (dikonfirmasi vs dipersoalkan) | 9e4c2f7d | [ARA-VERIFY-9e4c2f7d.md](ARA-VERIFY-9e4c2f7d.md) |
 | Z-UX «sasaran» input on audit-79-dunia.yml | CLEARED with V1 (reject refs/pull/) and V2 (no persisted credentials) | uncommitted diff | [ZUX-WORKFLOW-SASARAN.md](ZUX-WORKFLOW-SASARAN.md) |
 | AR-A pre-build (my_certificate, hasil_koreksi_saya, panel) | FIT TO BUILD with conditions (C1 chain fork step 0 + index; C3a ruling-91 counts; C3b correction count) | a72203d8 | [ARA-PREBUILD.md](ARA-PREBUILD.md) |
 | AR-A Daisy §3 (holder's two figures) and §11(1) (unknown review) | both ACCEPTABLE with conditions | ff0b128c | [ARA-DAISY-S3-S11.md](ARA-DAISY-S3-S11.md) |
