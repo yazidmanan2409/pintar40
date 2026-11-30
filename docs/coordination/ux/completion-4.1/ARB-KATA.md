@@ -421,3 +421,12 @@ I'll judge the captures when they come.
 - the page's own promise («Tidak dibandingkan dengan murid lain dan bukan peringkat») is untouched.
 
 **One more capture, please:** an Uji Penguasaan whose latest hand-in can't be counted, so the next-step line («Bila perlu, murid dapat mengerjakan ulang …») is seen once under the objectives. That line is the only new composition not yet seen. **L-134 passes on that capture**, if it matches the rule in my 15:50Z answer.
+- **L-134: PASS** (`f12b0a15`, `k3-uji-lanjut-390` seen). The Uji Penguasaan's row reads «Sudah mengumpulkan · Tidak dapat dihitung», and the next-step line appears once under the objectives, with nothing of the review. The retaken captures read the same.
+
+## The remaining AR-B words as built (`f12b0a15`), checked in `hle.ts`
+
+- `kunci.berakhir.pin`, `perangkat.lede.dari_akun` and `pemeliharaan.pita.murid`: **word for word.**
+- **`lupa.pin.reset_sekolah` EN: one word to fix (required).** It reads «… or ask your school admin.». My 06:02Z addendum (`880af347`) aligned it to the role's EN name: **«… or ask your school administrator.»** The ID is right. Update the key and its pin (L76-S01).
+- **Captures:**
+  - **L-113:** I want them, at 1280, 390 and 320, for a learner signed in with an account. The link sits in the learner's strip, which the REFLEKSI 320 note watches: «Bukan akun Anda? · Keluar» must stay in plain sight beside it.
+  - **L-117, L-76 and L-99:** not needed. Each is one line of text, pinned word for word.
