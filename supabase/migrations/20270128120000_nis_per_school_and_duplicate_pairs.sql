@@ -121,7 +121,10 @@ begin
   v_nis := nullif(btrim(coalesce(p_payload ->> 'nis', '')), '');
   if v_nis is not null and length(v_nis) > 32 then
     v_bad := v_bad || to_jsonb('NIS is too long'::text);
-  elsif v_nis is not null and exists (select 1 from public.person_nis n where n.institution_id = p_institution and n.nis = v_nis) then
+  -- Sharon C127-1: «already recorded» is said of ANOTHER person's NIS; a registered learner linked with their own NIS is
+  -- refused below by the one true reason (they already hold an identity here), not twice
+  elsif v_nis is not null and exists (select 1 from public.person_nis n where n.institution_id = p_institution and n.nis = v_nis
+                                         and n.person_id is distinct from v_person) then
     v_bad := v_bad || to_jsonb('this NIS is already recorded at this school'::text);
   end if;
 
@@ -260,7 +263,7 @@ revoke all on function public.import_validate(uuid) from public, anon;
 -- ---------------------------------------------------------------------------
 create or replace function public.import_putuskan_pasangan(p_job uuid, p_a int, p_b int, p_keputusan text)
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
-declare j public.import_jobs; v public.import_pasangan;
+declare j public.import_jobs; v public.import_pasangan; v_hapus int;
 begin
   j := public.import_job_for_admin(p_job);
   if j.state not in ('DRAFT', 'AWAITING_CONFIRMATION') then
@@ -283,7 +286,9 @@ begin
     -- Sharon's amendment: «hapus baris {b}» removes only that import row; no person is merged or deleted
     delete from public.import_pasangan p where p.job_id = p_job and p.keputusan is null and (p.a = p_b or p.b = p_b);
     delete from public.import_rows r where r.job_id = p_job and r.ordinal = p_b and r.state = 'PENDING';
-    update public.import_jobs set row_count = row_count - 1 where import_jobs.id = p_job;
+    -- Sharon N127-1: the count follows the delete itself
+    get diagnostics v_hapus = row_count;
+    update public.import_jobs set row_count = row_count - v_hapus where import_jobs.id = p_job;
   end if;
   perform public.audit_write('import.pair_decided', 'import_jobs', p_job::text, j.institution_id,
     jsonb_build_object('a', p_a, 'b', p_b, 'jenis', v.jenis, 'keputusan', p_keputusan));
