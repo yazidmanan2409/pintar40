@@ -193,3 +193,57 @@ All of these are evidenced to me; the owner's items are shown by his statement o
    - auto-reload off and **no payment method**;
    - the key expiring on 5 Dec.
 7. **The first real run:** item 3 (Haiku 5.5) on a scanned, truncated red-log excerpt, with its V-7 line reported.
+
+## The owner asks: a private «pintar-api-runner» repository with an Actions secret, compared with route B (2026-11-30 ~14:55Z)
+**(a) Recommendation: route B for now (a71fea10, unchanged).** Revisit the runner repository only if the allowance is renewed after the pilot and its value is shown. If it is ever built, it must have the design in (d), not the one proposed.
+
+**Bob's analysis is correct.** I checked its key point myself:
+- **If a session can add the runner repository with push access,** it can commit a workflow that reads the secret and sends it out. Masking is defeated by any encoding.
+- On GitHub Free, a private repository has only repository-level secrets, with no protected branches and no environment restrictions.
+- So **as proposed, the key is extractable by the same sessions that dispatch.** That is no real gain over route B, at the cost of a repository, workflows, a second allowance (Actions minutes) and an extra step in between.
+
+**A dispatch-only path that Bob did not list.** It exists, but it doesn't fit the pilot:
+- A **fine-grained personal access token** scoped to the one runner repository, with **Actions: write** (which is what `workflow_dispatch` needs) and nothing else.
+  - No Contents permission and no Workflows permission, so it can't change a workflow file.
+  - That token can start a fixed workflow but can't rewrite it, which is genuine isolation of the API key.
+- **But it moves the problem rather than removing it:**
+  - the token must itself live where sessions can read it: an environment variable, since the proxy doesn't inject credentials for GitHub;
+  - it needs its own expiry and renewal;
+  - the owner must also **exclude the runner repository from the Claude GitHub App installation**, or any session could add it with push access and bypass everything.
+  - That's three more owner-maintained settings, against the principle of «owner not operator».
+
+**The comparison:**
+
+| | Route B (amended) | The runner repository as proposed | The runner repository with design (d) |
+|---|---|---|---|
+| Security: can sessions extract the API key? | Yes, it's readable in pintar-api. Bounded by the caps, no payment method, expiry, the scanner rule and revocation | Yes, by pushing a workflow | No. Only a dispatch token is exposed, and it can run only fixed workflows |
+| Simplicity | One environment, one variable, scripts | A repository, workflows, secrets, a second allowance | Plus a fine-grained token, the App exclusion and the token's renewal |
+| Accessibility for the team | A session started in pintar-api | Dispatch plus reading the logs | Dispatch through the token plus reading the logs |
+| Reliability | Direct calls | Actions queueing and runner availability | The same |
+| Efficiency | Seconds per call, no extra quota | Minutes of Actions per run, drawn from a separate allowance | The same |
+| Ready before the credit expires (5 Dec) | Yes, once the checklist passes | Not usefully | No: too much to build and verify |
+
+- **The decisive point:** the harm of a leaked key is already capped by things that don't depend on where the key lives:
+  - a workspace limit;
+  - no payment method;
+  - expiry;
+  - immediate revocation;
+  - the scanner rule.
+- With those, route B's residual risk is small and bounded. The runner repository earns its cost only with design (d), and only if the allowance becomes permanent.
+
+**(b) Conditions:** those at b21b45e5 and a71fea10, unchanged.
+
+**(c) The pre-activation checklist:** as at a71fea10, unchanged.
+
+**(d) If the runner repository is ever revisited,** it is to be built this way:
+- a private repository, **excluded from the Claude GitHub App installation**;
+- the API key held as a repository secret;
+- workflows fixed, triggered by `workflow_dispatch` only, reading the public pintar40 by a read-only checkout, and posting no secret-bearing output;
+- the team dispatches with a fine-grained token: that repository only, Actions read and write, **no Contents or Workflows permission**, and a 90-day expiry;
+- no Actions payment method;
+- the same caps, scanner rule and revocation rule as route B.
+
+It is to be verified by:
+- a session failing to add the repository;
+- the token failing to push a file or change a workflow;
+- the token succeeding at a dispatch.
