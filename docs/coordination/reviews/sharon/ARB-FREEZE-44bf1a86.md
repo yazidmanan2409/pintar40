@@ -91,3 +91,21 @@ To be completed when they finish.
   - journeys 46482723635: still in progress.
 - **PR 40's head is still f8187e32.** No fix has been pushed yet.
 - **Status unchanged: NOT FINAL.** I'll re-verify when the lint-fix head lands (§6, requirements 1–4).
+
+## 8 · A preview of Second Eye's local fix set (Bob, 20:08Z): not yet pushed
+- **What's coming:** a set at 25ea1d21 on top of f8187e32, held locally.
+  - lint: 335d31d5 and ece3cf28;
+  - the journey walks read the PIN from the card sheet: 6af3e7ae;
+  - **a product defect from L-142, TautanBerkas:** red 2ab12348, fix 3bf9b93a;
+  - J2.20 expects Daisy's sentence: 25ea1d21.
+- **`origin/ar79/ar-b` is still f8187e32 (read ~20:12Z).** I can't review commits that aren't on the remote.
+- **Preliminary, from `TautanBerkas.tsx` at f8187e32 (lines 16–17):**
+  - the component fetches `read-url` (no-store) only to detect a 404 and never consumes the body, so the described open connection is plausible;
+  - **the answer stays no-store (B2).**
+  - **Preference:** release the body with `r.body?.cancel()`, not by parsing it. The body is a signed URL, and the probe needs only the status.
+  - If the fix parses it, I accept that only if nothing keeps, logs or sets state from the URL.
+- **For the ledger, post-4.1:** every lesson page mints a signed URL per file link just to probe it. A non-minting probe would be better.
+- **Verification on the pushed head:**
+  - the diff from f8187e32, file by file;
+  - the migration shas re-checked;
+  - ci (including guard-scan) and the journeys green, read from the API.
