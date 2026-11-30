@@ -103,6 +103,7 @@ import { j613Tests } from "./j613.test";
 import { j614Tests } from "./j614.test";
 import { l4Tests } from "./l4.test";
 import { effTests } from "./eff.test";
+import { apiTests } from "./api.test";
 import { pitaTests } from "./pita.test";
 import { d006Tests } from "./d006.test";
 import { w16Tests } from "./w16.test";
@@ -2297,6 +2298,7 @@ export const staticTests: SelfTest[] = [
   ...rilis40Tests,
   ...ciwasteTests,
   ...secguardTests,
+  ...apiTests,
   ...cr91Tests,
   ...ux2Tests,
   ...tanggalTests,
