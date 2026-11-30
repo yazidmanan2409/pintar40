@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| PR 39 Claude API runner (check 4) | PASS on content with C39-1 (restrict triase-ci input path) required | 5ade208c | PR39-API-RUNNER-5ade208c.md |
 | PR 38 kunci-anthropic scanner rule (V-2) | PASS on content; ci green required; owner merges | 64a7eb17 | PR38-KUNCI-ANTHROPIC-64a7eb17.md |
 | AR-B L-142 / L-131 (B2) | MET; aktivasi origin check accepted; P-142-1 (origin check for all /api writes) to ledger | 10448def | ARB-PREBUILD.md |
 | Claude API allowance arrangement (Bob's assessment) | ACCEPTABLE with K-1 (own environment), K-2 (session traffic check), carve-out, forbidden list | n/a | CLAUDE-API-ARRANGEMENT-REVIEW.md |
