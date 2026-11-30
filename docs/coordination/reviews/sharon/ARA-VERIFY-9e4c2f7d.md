@@ -191,3 +191,15 @@ Could reasonably have been anticipated: R1, yes. The plan named the helper, and 
 - main ci on the merge commit (API);
 - **step 0 and BEFORE before the merge** (migration 312 starts `staging.yml`), with my promotion verdict after AFTER;
 - production: the forked-chain step 0 via readiness.
+
+---
+
+## Addendum: merged (ruling 116) (2026-11-30 ~07:50Z)
+- **The merge:** origin/main is c2261dcd, with parents a72203d8 and a1536604. **Its tree equals a1536604's** (checked with git). Ruling 116 is present in OWNER-RULINGS.
+- **Staging BEFORE,** per Bob, read-only at 07:41Z (I did not query staging):
+  - 311 migrations;
+  - 66 certificates (60 ISSUED, 6 REVOKED);
+  - 0 successors and 0 reviews;
+  - the three functions present, with no anon execute.
+- **Still to read:** staging 46375641610 and main ci 46375641545, then Bob's AFTER, then my promotion verdict.
+- The early-branch condition in ARB-PREBUILD is moot: AR-B branches from c2261dcd.
