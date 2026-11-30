@@ -160,3 +160,17 @@ Could reasonably have been anticipated: R1, yes. The plan named the helper, and 
 - **The fix:** Daisy restates `sertifikat.fakta.dikonfirmasi` so it is about **the result**, true for the original and its replacement alike. For example: «Sekolah Anda sudah meninjau hasil yang dihitung ulang: sertifikat ini berlaku.» The exact words are Daisy's.
   - It is a word change only: one `hle.ts` key, with no logic and no test change beyond the string.
   - **It rides in AR-A before the re-freeze** if Daisy agrees now, since a re-freeze is pending anyway. Otherwise it goes to the AR-G ledger. Either is acceptable to me.
+
+---
+
+## Addendum: the ruling-113 delta 3ed0df69..a1536604b86977b951fd281a6215aa8bd0153af9 (2026-11-30 ~04:55Z)
+- **The delta:** two commits touching **only** `src/lib/hle.ts` (one key) and `selftest/ara.test.ts`. There is no `supabase` change, so migration 20270127100000 is unchanged at `690e7994…`.
+- **The words:** `sertifikat.fakta.dikonfirmasi` becomes «Sekolah Anda sudah meninjau hasil yang dihitung ulang. Sertifikat ini berlaku.» / «Your school has reviewed the recalculated result. This certificate is valid.» It is now about the result, and true on the original and its replacement. **That meets my 04:31Z ruling.**
+- **The tests:** «Sertifikat ini berlaku.» is pinned to valid certificates only, across four non-vacuous cases:
+  - a revoked certificate in force has no fact 3;
+  - the replacement in force has it, with the review checked CONFIRMED;
+  - the replaced certificate opened explicitly doesn't;
+  - a revoked replacement doesn't.
+- **Verdict: the delta PASSES on the code.** **Required:**
+  - ci 46355163171 and journeys 46355166406 on a1536604 green, from the API conclusion;
+  - then the freeze at **exactly a1536604**. That supersedes 3ed0df69; the merge conditions stand.
