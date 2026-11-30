@@ -289,12 +289,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
                 ) : (
                   <p><strong>{o.display_name}</strong> · <span className="pin-num">{o.institutional_id}</span></p>
                 )}
-                {staf?.keadaan === "BERAKHIR" ? (
-                  // a lapsed role: «Perpanjang peran» is the only action (Daisy; B7), never a card
-                  <div className="pin-actions">
-                    <a className="pin-btn pin-primary" href="/konfigurasi/roles">{s("aktivasi.staf.perpanjang")}</a>
-                  </div>
-                ) : h?.jawaban?.ok ? (
+                {h?.jawaban?.ok ? (
                   <HasilAktivasi locale={locale} mode={h.mode} jawaban={h.jawaban} surel={h.surel} />
                 ) : (
                   <>
@@ -311,7 +306,13 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
                         onClick={() => void kirim(o.person_id, "EMAIL", { person_id: o.person_id, email: alamat.trim() }, { surel: alamat })}>
                         {sibuk === `${o.person_id}:EMAIL` ? s("tombol.mengaktifkan") : s("aktivasi.dengan_surel")}
                       </button>
-                      {staf ? <a className="pin-btn" href="/konfigurasi/roles">{s("aktivasi.staf.buka_peran")}</a> : null}
+                      {/* AR-B L-155 (Daisy's verdict, 75f58d31): staff activate with email like anyone with no role; the second
+                          action is the role: given («Buka Peran & akses»), or renewed when it ended («Perpanjang peran») */}
+                      {staf ? (
+                        <a className="pin-btn" href="/konfigurasi/roles">
+                          {s(staf.keadaan === "BERAKHIR" ? "aktivasi.staf.perpanjang" : "aktivasi.staf.buka_peran")}
+                        </a>
+                      ) : null}
                       {/* CR-91 (D-145(a)): a class card only for a learner; staff activate with email */}
                       {bolehKartu(o) ? (
                         <button type="button" className="pin-btn pin-primary" disabled={sibuk !== null}

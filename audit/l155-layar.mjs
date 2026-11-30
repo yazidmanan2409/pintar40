@@ -7,7 +7,7 @@
  *            «Ya, catat orang-orang ini»; pressing it ends with «✓ {n} guru atau staf tercatat …»
  *   L155-K2  Aktivasi: the two just recorded read «… · guru atau staf · belum punya peran …» with «Aktifkan dengan email»
  *            and «Buka Peran & akses», and no «Buat kartu kelas»; a teacher whose role ended reads «… perannya berakhir
- *            {tanggal} …» with «Perpanjang peran» as the only action; a learner still has «Buat kartu kelas»
+ *            {tanggal} …» with «Aktifkan dengan email» and «Perpanjang peran» (Daisy 75f58d31); a learner still has «Buat kartu kelas»
  *   L155-K3  Konfigurasi's readiness: «Guru dan staf yang belum punya peran · {n}» with «Berikan peran di Peran & akses»
  *
  * Each at 1280, 390 and 320 px; nothing scrolls sideways. The fixture rows it adds carry its tag and are left in the
@@ -136,7 +136,7 @@ await step("L155-K1", "a staff intake: the preview's staff line, each name «Gur
   harus(rec, r[0] === "2", `the server recorded both as STAFF (${r[0]})`);
 });
 
-await step("L155-K2", "Aktivasi: the staff rows say why they wait, never a class card; a lapsed role has «Perpanjang peran» only", async (rec) => {
+await step("L155-K2", "Aktivasi: the staff rows say why they wait and activate with email, never a class card; a lapsed role adds «Perpanjang peran»", async (rec) => {
   for (const lebar of LEBAR) {
     const { context, page } = await halaman(browser, kue, lebar);
     await page.goto(`${APP}/aktivasi?cari_tunggu=${encodeURIComponent(TAG)}`, { waitUntil: "networkidle" });

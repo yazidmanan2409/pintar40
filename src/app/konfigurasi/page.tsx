@@ -997,13 +997,19 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                     ) : null}
                   </li>
                 ))}
+                {/* AR-B L-155 (Daisy's verdict, 75f58d31): the school's teachers and staff with no live role, a row like the
+                    others with its «Belum» chip and its way on */}
+                {nStafTanpaPeran > 0 ? (
+                  <li data-langkah="staf_tanpa_peran" data-selesai="belum"
+                    className="grid gap-1 rounded-[var(--radius-1)] bg-surface-2 px-3 py-2">
+                    <span className="text-ink-1">
+                      <strong className="pin-pill pin-neutral">{sl("config.persiapan.belum")}</strong>
+                      {" "}{sl("config.persiapan.staf_tanpa_peran").replace("{n}", String(nStafTanpaPeran))}
+                    </span>
+                    <a href={alamatBagian("roles")} className={tautanTempat}>{sl("config.persiapan.staf_tanpa_peran.cara")}</a>
+                  </li>
+                ) : null}
               </ul>
-              {nStafTanpaPeran > 0 ? (
-                <p className="mt-3 text-sm text-ink-1" data-staf-tanpa-peran="">
-                  {sl("config.persiapan.staf_tanpa_peran").replace("{n}", String(nStafTanpaPeran))}{" · "}
-                  <a href={alamatBagian("roles")} className={tautanTempat}>{sl("config.persiapan.staf_tanpa_peran.cara")}</a>
-                </p>
-              ) : null}
               {satuAdmin ? <p className="mt-3 text-sm text-ink-2">{sl("config.persiapan.admin_kedua")}</p> : null}
             </section>
           ) : null}
