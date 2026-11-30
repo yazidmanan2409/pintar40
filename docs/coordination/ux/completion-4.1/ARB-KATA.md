@@ -484,3 +484,9 @@ The non-blocking notes for AR-G and AR-H are recorded above. **My FINAL PASS fol
 - **Mine to judge:**
   - The `<a>` → `<Link>` change, if it is «Buka Peran & akses», changes no word and no screen.
   - Once the runs are green on a new head, I re-check only what that diff touches, then give the FINAL PASS.
+- **New head `24242f6b` (from `f8187e32`): diff judged.**
+  - No `hle.ts` change.
+  - `FormAktivasi.tsx`: the class choice is derived on render (an emptied class still falls back to the first); «Semua kelas» is ticked only when there is a class; «Buka Peran & akses» is a `Link` with the same class and text. **Nothing a user sees changes.**
+  - `TautanBerkas.tsx`: drawing is unchanged.
+  - The journeys now assert my L-117 sentence and read the PIN from the sheet (L-142), which is right.
+  - **FINAL PASS waits only for green runs** (in progress at 20:58Z).
