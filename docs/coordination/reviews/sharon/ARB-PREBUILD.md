@@ -280,3 +280,48 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
   - **Not affected:** the app-only `network` suites (UX1-*, DAISY-*-02, D168-B1-1, BOB19-A01) don't plant users, so they don't need `db`. They fall under the same URL check.
   - *Could reasonably have been anticipated:* yes, and by me. My ruling named only the database host. The suite's own manifest lists the `network` facility beside `db`.
 - **CI:** no workflow run exists for e4b37ea6 at 10:15:57Z, because the branch runs CI only through a pull request. The only evidence so far is Second Eye's local 1344/0. required: ci (including guard-scan) green on the freeze head.
+
+### SG-1 MET (red 6162e6a3, fix 425a5dfb); new condition SG-2, `scripts/dev/plants.mjs` (2026-11-30 ~11:00Z)
+- **SG-1, MET.**
+  - **One table.** `TITIK_LOKAL` lists the database, the owner's connection (`ADMIN_DB_URL`), the API (54321) and the app (any local port).
+  - **One guard.** `tolakanLingkungan(process.env)` replaces the database-only check, and `run.ts` and `a2a-skala.ts` both call it first. It still fails closed: no port, or an unparseable URL, is refused. A local host on the wrong port is refused, and so is the right port on another host. Only then does it read the marker.
+  - **ARB-JAGA-03** proves the API route.
+  - **ARB-JAGA-04** fails any `process.env.*URL*` read under `selftest/` that the table doesn't list. That makes the next endpoint guarded by default.
+  - **CI sets only local values,** by Second Eye's account. `ADMIN_DB_URL` appears only for dr150b's child scripts and the staging backup workflow, which runs no selftest.
+  - **Evidence:** JAGA-01..04 pass, 4 of 4, in Second Eye's local run. required: ci (including guard-scan) green on the freeze head.
+- **SG-2: a third entry point writes and is not guarded.** Required before the freeze.
+  - **What it does:** `scripts/dev/plants.mjs` takes its database from `--db-url`, then `$PINTAR_PLANT_DB_URL`, then `$DB_URL`, and only then `$SUPABASE_DB_URL`. Its header says "point it at a clone".
+    - It **installs schema defects** (planted mutations).
+    - It runs the `selftest/db/*.sql` suites **directly through psql** (lines 100–190).
+    - It restores the schema by digest afterwards.
+  - **Why the guard misses it:** none of this goes through `run.ts`, so the guard never runs. `DB_URL` and `PINTAR_PLANT_DB_URL` are not in `TITIK_LOKAL`, and ARB-JAGA-04 scans only `selftest/`. Its regex also misses `.cjs` files and `process.env["…"]`.
+  - **The risk:** a `DB_URL` naming a hosted clone, or worse, gets defects planted into it. If a restoration fails, the defect stays there.
+  - **Why it matters:** CI runs it ten times, against the local stack (`ci.yml` 1776–1938), so it is a real entry point.
+  - **Required:**
+    - `plants.mjs` refuses with exit 3 and REFUSED, before its first statement, unless its chosen URL is local on 54322 with no world marker. It can share `basis-lokal`'s logic or use an equivalent `.mjs` check. It must check the URL it **actually uses**, which can come from the flag or from any of the three variables.
+    - Red first, with a probe id and a manifest row.
+    - ARB-JAGA-04's scan is widened to `scripts/dev/` and to `.cjs` files and `process.env["…"]`. The variables `DB_URL` and `PINTAR_PLANT_DB_URL` either join the table or are refused there.
+    - required: the CI plant jobs green.
+  - **Not required, noted:** `scripts/dev/golden-db.sh` builds on its own server (`PINTAR_PG`, default `localhost:55432`) and drops only databases it names. A host-only check there would be cheap, and it is left to the builder.
+  - *Could reasonably have been anticipated:* yes, and by me. My ruling named `run.ts`, but the risk is "anything that writes to a database it was pointed at", and `plants.mjs` is the clearest case of it.
+
+### L-155 screen half (red 1a51f694, fix cd520c32): MET on code; Daisy has the words and the screens (2026-11-30 ~11:00Z)
+- **The tick reaches the server.**
+  - `actions.ts` sends `p_staf` to `import_open`. Staff-ness is recorded by the database: `person_kind_records`, from migration 314, already MET.
+  - The screens read it back from `import_preview`'s `staf` and never from the client: the preview, `DaftarNama` and the end of the import.
+- **The activation screen.**
+  - **Reading the waiting staff.** It calls `staf_menunggu_peran` once for each school on the page, at most 20 people. The database refuses a reader who may not provision, so that reader sees no staff line. A failed call shows nothing; it doesn't show a wrong state.
+  - **A lapsed role** gets only «Perpanjang peran», which links to the roles screen.
+    - That is a screen choice, not a boundary: an account activated without a live role grants nothing.
+    - **The class card is still decided by the server's `boleh_kartu`** (`bolehKartu(o)`). The screen offers nothing beyond it.
+  - **Names and dates are rendered as React text,** never as markup. The template is split on `{nama}`, and the name goes in a `<strong>`.
+- **The configuration screen:** it shows the count of staff with no role only during setup, for the structure's school. It reads that from the same function.
+- **Stated test changes, both narrow and accepted:**
+  - AKTIVASI-KECUALI-01 now matches Daisy's «guru atau staf».
+  - DAISY-20-NAMA-01's pattern allows an optional `staf={…}` prop and nothing more.
+- **Evidence (Second Eye's account):**
+  - The rendered walk (`audit/l155-layar.mjs`) is green at 1280, 390 and 320.
+  - UX1-DATA-JUJUR-01 refused a first draft of the words, and the words changed, not the guard.
+  - Local run: 1351 passed, 0 failed.
+  - I read the code; I did not re-run it.
+- **L-155 overall:** the database half and the screen code are MET. It closes with Daisy's PASS on the words and screens, and required: ci and journeys green on the freeze head.
