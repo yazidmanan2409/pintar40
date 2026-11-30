@@ -250,3 +250,17 @@ Bob paces the work. The usage allowance is shared by every session.
     - Z-UX ran on the candidate itself: local `256a4d92` is 21/21 green with the plant red (evidence `42326bfb`).
     - The 89e6dbb9 CI run was cancelled by the workflow's concurrency rule.
     - CI run 46326260166 on `256a4d92` is pending.
+- **AR-A candidate `256a4d92` is RED** (read 00:27Z).
+  - **ci 46323900228: failure.** Selftest 1444/8:
+    - F06-S01: a missing `revoke execute from public`, in ADR-0021;
+    - F01-S01: no verification block in the migration;
+    - F01-S04: the word «OFFICIAL» rendered on screen;
+    - B5-CABUT-K01: the panel's revoke form is missing;
+    - X01-KLIK-01: `/verifikasi` is unreached;
+    - F06-S04: an artefact is not named;
+    - UX1-BRAND-02 and UX1-TUR-ORANG-01: the 312-migration baseline.
+  - **Journeys 46323902769: failure**, 81/2.
+    - S21j: after a replacement, the print carries the credential (L-106 interacting with CI-1b's L-105 guard; stale journey or product regression, to be determined).
+    - S27v: the revoke link is rendered twice.
+  - **Not frozen.** Second Eye root-causes; Sharon is asked to classify S21j(b) and is told about F06-S01.
+  - The void local pre-flight is the reason these surfaced only in CI.
