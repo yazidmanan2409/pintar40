@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-B L-142 / L-131 (B2) | MET; aktivasi origin check accepted; P-142-1 (origin check for all /api writes) to ledger | 10448def | ARB-PREBUILD.md |
 | Claude API allowance arrangement (Bob's assessment) | ACCEPTABLE with K-1 (own environment), K-2 (session traffic check), carve-out, forbidden list | n/a | CLAUDE-API-ARRANGEMENT-REVIEW.md |
 | AR-B L-151 screens; 316 sha256 87f81e2f… | MET on code except C151-2 ($-patterns in name substitution) required; P-151-1 to ledger | c84e3248 | ARB-PREBUILD.md |
 | AR-B L-151 database half (migration 316, sha256 8ad5a590…) | MET (C151-1 met: exec_release lists nama_bersih); staging step 0 count before merge | e73d81f3 | ARB-PREBUILD.md |

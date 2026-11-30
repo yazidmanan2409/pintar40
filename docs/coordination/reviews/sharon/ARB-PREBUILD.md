@@ -559,3 +559,46 @@ select count(*) as persons_total from public.persons;
   - `ai_permintaan`: the same total; `terminal_tanpa_selesai` = 0; `tolak_dengan_tujuan` = 0.
   - `person_nis`, `import_pasangan` and `import_nama_benar` all exist, each with 0 rows.
   - `persons_total` and `role_assignments_total` unchanged.
+
+### L-142 / L-131 (B2), server half (red 75ec2be9, fix ea53f53f) and screens (red 27e3601c, fix 10448def): MET; the builder's case decision accepted; P-142-1 to the ledger (2026-11-30 ~13:55Z)
+- **B2, MET.**
+  - **One helper.** `_jawab.ts` holds `jawab`, `kembaliKe` and now `alihkan` (a 302/303 with `no-store`). All seven secret-bearing routes answer through it: `akun/aktivasi`, `assets/upload-url`, `assets/read-url`, `evaluation/assume`, `masuk/kartu`, `akun/foto` and `akun/kartu-kelas`.
+  - **The proxy's /api 401** is now `no-store` as well. L142-A01 found that one.
+  - **L142-S01** is the specific static guard B2 asked for: no listed route builds its own response, and a planted route is caught.
+  - **L142-A01** covers every answer over the running app: refusals, the card with its PIN, the upload token, the read-url JSON and the assume redirects.
+- **I checked the other `/api` routes that build `NextResponse` directly. None carries a secret:**
+  - `certificates/issue` returns a status and `certificate_id`, never the opaque token;
+  - `verifikasi/[token]` is the public check, and its body is the verification projection;
+  - `draf-ai` returns a draft or a code;
+  - `sertifikat/ganti`, `email/uji` and `buka-kembali/kirim` return no code or token.
+  - So the list of seven is complete for today. L142-S01's list is fixed, so a **new** secret-bearing route has to join it by hand. That is accepted, and it's the same as the export list in L151-S02.
+- **The PIN (L-131):**
+  - `tanpaPin` strips it from a row's state, and only the card sheet shows it.
+  - The journey (K1–K3) shows the PIN is not on the page after Back or Reload.
+  - No PIN is in a URL.
+  - A class run refreshes once. A single press refreshes nothing.
+- **The builder's case decision, ACCEPTED: `POST /api/akun/aktivasi` now checks its origin (`asalSendiri`) and answers 403 `refused` with no account made.**
+  - **The defect it closes is real and pre-existing:** L142-A01 made a class card with a foreign `Origin` and the admin's cookies.
+  - **It is not an immediate, material incident:**
+    - the session cookies are `SameSite=Lax`, so a real browser doesn't send them on a cross-site POST;
+    - staging holds synthetic data only;
+    - production is behind PR-22.
+  - So this is defence in depth, rated Medium, and it is fixed inside L-142's own route list. It is consistent with `kartu-kelas`, which already checked.
+- **P-142-1, pre-existing and outside AR-B's scope; for Bob's ledger, not a condition.**
+  - **Nine state-changing routes don't check their origin:** `assets/upload-url`, `certificates/issue`, `draf-ai`, `evaluation/assume`, `sesi/buka`, `sesi/detak`, `sesi/keluar-semua`, `sesi/kunci` and `dev/[[...tool]]`.
+  - The `SameSite=Lax` cookies cover a browser today. But a route-by-route check is exactly how `akun/aktivasi` got missed.
+  - **Post-4.1:**
+    - one origin check in `src/proxy.ts` for every non-GET `/api` request, using `asalSendiri`, with a list of named exceptions;
+    - a static test that no state-changing route is outside it.
+  - It ranks High on the ledger because it is a whole class of defect, though not urgent.
+- **Stated test changes, accepted:**
+  - DAISY-09 allows exactly one refresh, inside the class run;
+  - the three render harnesses use a stand-in `AppRouterContext`;
+  - the CLASSROOM_CARD row asserts that it carries no PIN;
+  - L151-S04's `proves` wording is corrected (the builder's miss on c84e3248, stated).
+- **Evidence (the builder's local runs; I read the code and did not re-run it):**
+  - the static set at 10448def: 1020/0;
+  - L142-S01..S04 and A01 green;
+  - the journey K1–K3 green.
+  - No migration.
+- **Still open from L-151: C151-2** (the `$`-patterns in the name substitution on the intake screen) was not in this delivery.
