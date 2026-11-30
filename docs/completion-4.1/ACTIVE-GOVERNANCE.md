@@ -97,7 +97,7 @@ Additionally:
 - **Learners** are compared only with their own earlier results: no ranking, no cheering, and advice is labelled as advice.
 - **People are told what changed their situation** (an ending, a recalculation, an approved retake). Confidentiality limits how much is said, never whether they learn that something happened.
 - **Accessibility counts as working:** 320 px, keyboard, screen reader, ID and EN, reduced motion.
-- **Language:** ID first, and EN complete. Paper follows the certificate's issued language.
+- **Language:** ID first, and EN complete. Paper follows the certificate's issued language, and the chrome follows the viewer.
 
 **AI**
 - No learner personal information reaches an external provider. The AI is for educators only, and learners never interact with the provider (37, 44).
