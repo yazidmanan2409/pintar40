@@ -386,3 +386,10 @@ Bob paces the work. The usage allowance is shared by every session.
     - If reachable: (a), no verdict word in that case, in a small AR-A re-freeze.
     - If not: carried to AR-C's one-verdict-word work.
 - **Open before the owner's request:** Sharon's reachability call, and Z-UX A1/A2 on `5c7f2f5d`.
+- **Sharon, 04:08Z: the R1 wording case is REACHABLE.** An integrity reviewer's evidence_class_override after issue makes the rule false, and the learner would see «5 dari 5 soal · Belum lulus»: untrue as a score, and **a hint of the integrity action (L-134)**.
+  - **Ruling 112 applies, so (a) is built within AR-A.**
+    - `lulus` is null unless the effective evidence is OFFICIAL, and never carries the reason;
+    - when it is null, the page shows the count with no verdict word;
+    - red first: the override case, PREVIEW expecting null, and a plant on the OFFICIAL guard;
+    - then the delta to Sharon, ci and journeys, a re-freeze, and Daisy's one string.
+  - Sent to Second Eye at 04:11Z. **The `5c7f2f5d` freeze is superseded for the merge request.**
