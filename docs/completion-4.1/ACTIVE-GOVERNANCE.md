@@ -1,4 +1,4 @@
-# PINTAR · Active governance (DRAFT for team review, 30 Nov 2026; Sharon's review folded in)
+# PINTAR · Active governance (FINAL for the owner, 30 Nov 2026; reviewed by Sharon and Daisy)
 
 **What this is.** The governance currently in force, on one page.
 - **The 116 owner rulings** (`OWNER-RULINGS-4.1.md`) stay unchanged as the historical record. Where this page cites a number, that ruling's text is the detail.
@@ -16,7 +16,9 @@
 
 **A Sharon FAIL blocks a merge** until it is resolved, or until the owner accepts the residual risk in writing. Sharon's review records are the binding text for the boundaries they set.
 
-Case decisions (a defect fixed inside a batch, where an item belongs, a wording choice) are made by the responsible person and **noted in the batch record**. They are not rulings, and they lapse when the batch closes.
+Case decisions (a defect fixed inside a batch, where an item belongs, a wording choice) are made by the responsible person and **noted in the batch record**. They are not rulings, and their reasoning lapses when the batch closes. **The product they produce stays:** wording that ships stays in the word list.
+
+Where a word touches confidentiality or integrity, **Sharon's rule wins**, and Daisy's wording fits inside it. A disagreement between Daisy and Second Eye about how a screen behaves is settled by **Bob**.
 
 ## 2 · The owner's gates
 - **Production:** any deployment, migration, configuration or data change (PR-22 open; readiness register).
@@ -79,6 +81,15 @@ Additionally:
 - Key corrections clear stale explanations, and a missing misconception link is not shown as evidence (27–29). Terminology (30, 78).
 - Accountability views never imply completeness when recording failed (24). A print belongs to the school whose evidence it shows (25). Maintenance is scoped to work; emergency containment is per person (31).
 
+**Experience** (Daisy owns these words; `TINJAUAN-ACTIVE-GOVERNANCE.md` 53c3344f)
+- **Every screen** answers one question and offers the next step.
+- **Words:** one name per concept and one word per verdict, from Daisy's word list.
+- **No false promises.** No screen promises what PINTAR doesn't do. A missing figure says what will make it appear, and is never shown as zero.
+- **Learners** are compared only with their own earlier results: no ranking, no cheering, and advice is labelled as advice.
+- **People are told what changed their situation** (an ending, a recalculation, an approved retake). Confidentiality limits how much is said, never whether they learn that something happened.
+- **Accessibility counts as working:** 320 px, keyboard, screen reader, ID and EN, reduced motion.
+- **Language:** ID first, and EN complete. Paper follows the certificate's issued language.
+
 **AI**
 - No learner personal information reaches an external provider. The AI is for educators only, and learners never interact with the provider (37, 44).
 - It is an optional paid add-on per school. Expiry never blocks existing content. There is a platform spending ceiling (38, 39).
@@ -110,10 +121,11 @@ Additionally:
   - the 90b items still awaiting approval;
   - the K5 Vercel plan (67);
   - the username wording (77).
-- **Owner, to decide (Bob's challenge; Sharon supports it, with the §2 conditions):** may a batch's merge and staging promotion be delegated?
+- **Owner, to decide (Bob's challenge; Sharon and Daisy support it, with the §2 conditions):** may a batch's merge and staging promotion be delegated?
   - **Proposed condition:** Sharon PASS, Daisy PASS, and green ci and journeys on the frozen candidate. The owner is informed afterwards, and production stays the owner's without exception.
   - **Why:** staging holds only synthetic data, and a merge commit can be reverted.
   - **Until decided,** the merge stays with the owner.
+- **Owner and Bob, to decide (Daisy):** the informal «kamu» on SD learner pages only. Daisy recommends it.
 - **To reconcile:**
   - 54's trigger, now that the walkthrough has moved (71);
   - 46 and 74 read together, which are compatible: limits apply only where set.
