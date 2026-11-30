@@ -106,7 +106,7 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
        v := v || jsonb_build_object('d08_tulis', 'ok:written');
      exception when others then v := v || jsonb_build_object('d08_tulis', sqlstate || ':' || sqlerrm); end;
      set local session_replication_role = origin;`,
-    langkah("d08_saring", null, `select string_agg(p.proname || '=' || (p.prosrc ~ 'role\s*<>\s*''STUDENT''')::text, ',' order by p.proname)
+    langkah("d08_saring", null, `select string_agg(p.proname || '=' || (position('ra.role <> ''STUDENT''' in p.prosrc) > 0)::text, ',' order by p.proname)
         from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('boleh_kartu_kelas', 'memegang_peran_staf')`),
     // D09: an anonymised person, and an unknown id
     orang("Anon L155"),

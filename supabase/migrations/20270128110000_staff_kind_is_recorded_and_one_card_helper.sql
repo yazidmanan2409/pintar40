@@ -62,11 +62,14 @@ create trigger person_kind_records_append_only before update or delete on public
 insert into public.record_class_registry (table_name, portability, note) values
   ('person_kind_records', 'INSTITUTION_SCOPED', 'L-155: a school''s record that a person is staff, or was reclassified a learner');
 
--- L1-F4's registry: a kind record classifies an identity the school already holds and grants no standing (a card still
--- needs activation, which refuses an anonymised person); recorded_by is an actor
+-- L1-F4's registry (Sharon C155-2): an anonymised person is given nothing new, and a kind record with a reason is new
+-- personal data, so person_id is guarded like every standing column; recorded_by is an actor
 insert into public.orang_lampiran (tabel, kolom, kelas, alasan) values
-  ('person_kind_records', 'person_id', 'BEBAS', 'a classification of an identity the school already holds; it grants no standing, and activation refuses an anonymised person'),
+  ('person_kind_records', 'person_id', 'DIJAGA', 'standing (Sharon C155-2): a kind record, and a reclassification''s free-text reason, is new personal data'),
   ('person_kind_records', 'recorded_by', 'BEBAS', 'an actor record: the administrator who recorded or reclassified the person');
+
+create trigger _l1f4_person_kind_records_person_id before insert on public.person_kind_records
+  for each row execute function public.orang_lampiran_jaga('person_id', 'person');
 
 alter table public.import_jobs add column staf boolean not null default false;
 
@@ -95,15 +98,27 @@ revoke all on function public.catat_jenis_orang(uuid, uuid, text, text, text) fr
 create or replace function public.boleh_kartu_kelas(p_person uuid)
 returns boolean language sql stable security definer set search_path = public, pg_temp as $$
   -- L-155: a class card is for a person with no live staff role who is either reclassified a learner by an audited
-  -- act, or never held a staff role and is not recorded as staff
+  -- act, or never held a staff role and is not recorded as staff; «a role» is a STAFF role (Sharon C155-1). role_assignments
+  -- refuses a STUDENT row (role_assignments_role_check); the filter states the binding where it is read
   with akhir as (select r.kind, r.source from public.person_kind_records r
                   where r.person_id = p_person order by r.recorded_at desc, r.id desc limit 1)
   select not public.memegang_peran_staf(p_person)
      and (exists (select 1 from akhir where akhir.kind = 'LEARNER' and akhir.source = 'RECLASSIFIED')
-          or (not exists (select 1 from public.role_assignments ra where ra.person_id = p_person)
+          or (not exists (select 1 from public.role_assignments ra where ra.person_id = p_person and ra.role <> 'STUDENT')
               and not exists (select 1 from akhir where akhir.kind = 'STAFF')))
 $$;
 revoke all on function public.boleh_kartu_kelas(uuid) from public, anon, authenticated;
+
+-- Sharon C155-1: memegang_peran_staf reads a STAFF role, the same way (restated from its live definition; only the filter
+-- is added)
+create or replace function public.memegang_peran_staf(p_person uuid)
+returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  -- any staff role not revoked and not yet expired, a future-dated one included: a card cannot be issued now and
+  -- the grant take effect later
+  select exists (select 1 from public.role_assignments ra
+                  where ra.person_id = p_person and ra.role <> 'STUDENT' and ra.revoked_at is null and now() < ra.valid_until)
+$$;
+revoke all on function public.memegang_peran_staf(uuid) from public, anon;
 
 -- ---------------------------------------------------------------------------
 -- 3. The intake carries the staff choice.
@@ -326,6 +341,10 @@ begin
   if nullif(btrim(coalesce(p_reason, '')), '') is null then
     raise exception using errcode = '22023', detail = 'KIND_REASON_REQUIRED', message = 'a reclassification names its reason';
   end if;
+  -- Sharon C155-2: an anonymised person is given nothing new, and answers exactly as an unknown id (L1-F4)
+  if not exists (select 1 from public.persons p where p.id = p_person and p.anonymized_at is null) then
+    raise exception using errcode = 'PR040', detail = 'PERSON_UNKNOWN', message = 'no such person';
+  end if;
   select ii.institution_id into v_school from public.institutional_identities ii
    where ii.person_id = p_person and public.can_on_node('CAN_PROVISION_PEOPLE', ii.institution_id)
    order by ii.institution_id limit 1;
@@ -355,7 +374,7 @@ begin
       from public.institutional_identities ii
       join public.persons p on p.id = ii.person_id
       cross join lateral (select max(least(ra.valid_until, coalesce(ra.revoked_at, ra.valid_until))) as berakhir
-                            from public.role_assignments ra where ra.person_id = p.id) x
+                            from public.role_assignments ra where ra.person_id = p.id and ra.role <> 'STUDENT') x
      where ii.institution_id = p_school
        and p.anonymized_at is null
        and not public.memegang_peran_staf(p.id)
