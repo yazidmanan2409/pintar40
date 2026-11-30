@@ -483,3 +483,13 @@ Bob paces the work. The usage allowance is shared by every session.
   - **L-151 staging step 0** (Bob, read-only, counts only): 0/1,580 persons and 0/1,579 activation grants match Sharon's character set.
   - **AR-B:** proposed to Sharon branching from the frozen `a1536604` now; Second Eye starts on her direct yes.
   - **AR-C:** Daisy starts the words before code now.
+- **Z-UX: A1/A2 PASS on `a1536604`.** J7 (A1/A2) succeeded, 06:35:36–07:02:18Z (CI, all seven walks); local 21/21, with the plant caught.
+  - J1's first walk failed, the same as on the earlier candidate. It is outside AR-A and still being diagnosed; the full report is due by 08:16Z.
+- **AR-A MERGED (ruling 116):** PR #36, merge commit **`c2261dcd`**, at 07:41Z (expectedHeadSha `a1536604`; main unmoved at `a72203d8`).
+  - **BEFORE** (07:41:02Z, read-only):
+    - 311 migrations, latest 20270126100000;
+    - 66 certificates (60 ISSUED, 6 REVOKED);
+    - 0 successors, 0 reviews;
+    - function signature md5 98e33a5c….
+  - **Running:** staging 46375641610 and main ci 46375641545.
+  - AR-B branches from `c2261dcd`.
