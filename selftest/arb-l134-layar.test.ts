@@ -72,9 +72,16 @@ export const arbL134LayarTests: SelfTest[] = [
       const anak = spawnSync(process.execPath, ["--conditions=react-server", "--import", "tsx", "-e",
         '(async () => { const m = await import("file://" + process.cwd() + "/src/lib/pengajar.ts");' +
         " const r = m.susunCatatan('o', [{ id: 't1', judul: 'Bab 1', mode: 'POST_TEST' }], [{ id: 'x', assessment_assignment_id: 't1', person_id: 'o', status: 'FINALIZED' }]," +
-        " { status: 'ok', value: [] }, { t1: true }); process.stdout.write(JSON.stringify(r.tidakDihitung ?? null)); })()" +
+        " { status: 'ok', value: [] }, { t1: true });" +
+        // Daisy (6b667523): the next step only when the LATEST Uji Penguasaan hand-in cannot be counted
+        " const dua = (lama, baru) => m.susunCatatan('o', [{ id: 't1', judul: 'Bab 1', mode: 'POST_TEST' }, { id: 't2', judul: 'Bab 2', mode: 'POST_TEST' }]," +
+        "   [{ id: 'a', assessment_assignment_id: 't1', person_id: 'o', status: 'FINALIZED', finalized_at: '2026-11-01T00:00:00Z' }," +
+        "    { id: 'b', assessment_assignment_id: 't2', person_id: 'o', status: 'FINALIZED', finalized_at: '2026-11-20T00:00:00Z' }]," +
+        "   { status: 'ok', value: [] }, { t1: lama, t2: baru }).ujiTerakhirTidakDihitung;" +
+        " process.stdout.write(JSON.stringify([r.tidakDihitung ?? null, dua(true, false), dua(false, true)])); })()" +
         ".catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], { cwd: repoRoot, encoding: "utf8" });
-      c.expect(anak.status === 0 && anak.stdout === '{"t1":true}', `susunCatatan marks the assessment whose hand-in does not count: ${anak.stdout || (anak.stderr || "").split("\n")[0]}`);
+      c.expect(anak.status === 0 && anak.stdout === '[{"t1":true},false,true]',
+        `susunCatatan marks the assessment whose hand-in does not count, and says the next step only when the latest Uji Penguasaan hand-in is the one (older not countable, newer countable: false; newer not countable: true): ${anak.stdout || (anak.stderr || "").split("\n")[0]}`);
       return c.verdict("executes tidakDapatDihitung, susunHasilUjiCepat and susunCatatan: a hand-in that does not count is marked, never a teacher's own «not counted», an unstarted row or a scored hand-in");
     },
   },
@@ -88,7 +95,8 @@ export const arbL134LayarTests: SelfTest[] = [
       const pengajar = baca("src/lib/pengajar.ts");
       c.expect(/catatan\.tidakDihitung\?\.\[x\.id\]/.test(murid) && /"mengajar\.baris\.tidak_dihitung"/.test(murid),
         "the learner's record says «Tidak dapat dihitung» beside the assessment's state");
-      c.expect(/"mengajar\.murid1\.tidak_dihitung\.lanjut"/.test(murid), "under the objectives, the ordinary next step");
+      c.expect(/"mengajar\.murid1\.tidak_dihitung\.lanjut"/.test(murid) && /catatan\.ujiTerakhirTidakDihitung/.test(murid),
+        "under the objectives, the ordinary next step, when the latest Uji Penguasaan hand-in cannot be counted (Daisy 6b667523)");
       c.expect(/m\.tidakDihitung/.test(cepat) && /"mengajar\.baris\.tidak_dihitung"/.test(cepat), "the Uji Cepat row says «Tidak dapat dihitung»");
       const catatan = pengajar.slice(pengajar.indexOf("export async function catatanMurid"), pengajar.indexOf("export function susunCatatan"));
       const ujiCepat = pengajar.slice(pengajar.indexOf("export async function hasilUjiCepat"));
