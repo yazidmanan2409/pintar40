@@ -7984,6 +7984,11 @@
       "proves": "AR-79 AR-B L-134 screens (Daisy's ARB-KATA; Sharon's ruling revised (a)), red first, selftest/arb-l134-layar.test.ts reads the source of the learner's record page, the Uji Cepat result page and src/lib/pengajar.ts: Tidak dapat dihitung beside the state and the ordinary next step under the objectives, read from daftarPengerjaan, with no review, reviewer or reason named."
     },
     {
+      "id": "L160-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-160 (Daisy b71e77c5), red first, selftest/arb-masuk.test.ts reads the source of src/components/masuk/LayarMasuk.tsx: a refused class card clears the PIN on every refusal (one branch) before the focus moves to the card number, which keeps its value with the caret at its end; the PIN is never focused on the card path."
+    },
+    {
       "id": "L142-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-142/L-131 (Sharon B2), red first, selftest/arb-l142.test.ts reads the source: no route on the secret-bearing list (akun/aktivasi, assets/upload-url, assets/read-url, evaluation/assume, masuk/kartu, akun/foto, akun/kartu-kelas) builds a NextResponse JSON or redirect itself; each answers through the one no-store helper (a planted route is caught); /api/akun/aktivasi checks its origin."
