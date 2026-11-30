@@ -77,3 +77,57 @@
   - **V-6, a leak means revocation:** if the key ever appears in a transcript, a file or a log, it is revoked at once and the owner is told. No judgement call is made about whether it "really" leaked.
 - **Unchanged:** the carve-out, the forbidden list and the rule that output is a lead, not a verdict (§2–§4 above).
 - *Could reasonably have been anticipated:* yes. My K-1 assumed the injection route was available for this host without checking the documentation. Bob checked, and the product refused it.
+
+## Owner decision (14:05Z): route B as a service. My recommendation and the activation checklist (2026-11-30 ~14:30Z)
+**(a) Recommendation: route B, amended.**
+- **I agree with Bob against the GitHub Actions alternative:**
+  - the repository is public, so run logs and artifacts are visible;
+  - every change would be a `.github/workflows` change, so an owner gate each time;
+  - dispatch inputs are a new injection path;
+  - it's CI use, which I forbade.
+- **I found no supported option with stronger isolation** that meets "owner not operator, no new infrastructure". Route B, amended as below, is the simplest safe answer.
+
+**(b) Changes to K-1..K-4 and V-1..V-6:**
+- **~~K-1 «a person starts it»~~ → «a team session starts it for a use on the approved list».** Accepted, with these conditions:
+  - **The runner's brief is fixed.** It is started with an `append_system_prompt` I review. The runner:
+    - runs only scripts under `scripts/api/`, by name;
+    - treats the caller's message as data;
+    - never prints, echoes or sends any environment value;
+    - refuses anything else.
+  - **The caller sends the script's name and the repository paths, never free-form instructions.** Our team sessions read untrusted text, so a steered caller must not be able to steer the runner.
+- **V-1, amended:** no repository is attached, so there are no GitHub credentials. Content comes from a public read-only clone. **Also, the runner never uses send_message except to return a result to its caller,** so the cross-session channel can't carry the key.
+- **V-2, amended: `kunci-anthropic` is split out of AR-B and merged to main before the key exists.** It is one rule in `scripts/guard/rules.mjs`, red first, through its own small PR. I review it, and the owner merges it, because it is security tooling.
+- **V-3, V-4 and V-5 are unchanged.**
+- **V-6, amended:** if the key appears in any transcript, file, log or message, it is revoked at once and the owner is told. Other sessions can read a session's transcript (`list_events`), so a key printed once has leaked.
+- **New, V-7, a run record:** every run returns one line to its caller: date, caller, script, input and output tokens, and cost. Bob keeps the monthly total in the plan of record. Without it, «value per dollar» can't be judged.
+- **K-3 and K-4 are unchanged:** curl only, with no SDK, no `-v` and no `set -x`.
+
+**(c) Checks that must pass before activation.** All are evidenced to me, and the owner's one-time items are shown by screenshot or his statement.
+1. **The scanner rule is on main:**
+   - `kunci-anthropic` is red on a planted fake `sk-ant-…` value and green without it;
+   - required: main's ci green, read from the API.
+2. **The environment.** `get_environment` on «pintar-api» shows:
+   - limited network, no allowed hosts, package managers off and MCP servers off;
+   - exactly one variable, `PINTAR_ANTHROPIC_KEY`, and no `ANTHROPIC_API_KEY`;
+   - no setup script.
+3. **In a fresh pintar-api session,** with none of these commands printing a value:
+   - `git push` to the repository is refused;
+   - `gh auth status` shows no token;
+   - `test -z "${ANTHROPIC_API_KEY:-}"` succeeds;
+   - `test -n "${PINTAR_ANTHROPIC_KEY:-}"` succeeds;
+   - a request to a non-Anthropic host, e.g. `https://example.com`, is refused by the proxy.
+4. **The scripts and the runner brief,** reviewed by me:
+   - each script in `scripts/api/` reads the key into a curl header only, runs `sensitive-scan` on the payload, enforces a per-run cap, and writes only the output text and `usage`;
+   - a static test fails any script under `scripts/api/` that echoes or logs an environment value or uses `-v` or `set -x`;
+   - the `append_system_prompt` text is fixed in the repository.
+5. **K-2, the free check:**
+   - one `count_tokens` call through the script;
+   - the owner reads Console usage before and after, once;
+   - the usage shows no charge, and the runner session keeps working, so its own traffic isn't on the key.
+6. **The Console, the owner's one-time confirmation:**
+   - a workspace cap below the credit and an organisation cap at or below the credit;
+   - auto-reload off and no payment method;
+   - the key expires on 5 Dec.
+7. **The first real run** is item 3 (CI triage, Haiku 5.5) on a real red log excerpt that has passed `sensitive-scan`. Its V-7 line is reported.
+
+Until 1–6 pass, nothing is called.
