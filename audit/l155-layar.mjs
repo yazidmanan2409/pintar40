@@ -148,7 +148,11 @@ await step("L155-K2", "Aktivasi: the staff rows say why they wait, never a class
     }
     const lalu = (await page.locator("li.pin-akt-orang", { hasText: `Pak Lalu Guru ${TAG}` }).innerText().catch(() => "")).replace(/\s+/g, " ");
     harus(rec, /Pak Lalu Guru \d+ · guru atau staf · perannya berakhir \d{1,2} [A-Z][a-z]{2} \d{4}\. Perpanjang perannya di Peran & akses\./.test(lalu), `${lebar}: the lapsed teacher: «… perannya berakhir {tanggal} …» (${lalu.slice(0, 140)})`);
-    harus(rec, lalu.includes("Perpanjang peran") && !lalu.includes("Buat kartu kelas") && !lalu.includes("Aktifkan dengan email"), `${lebar}: the lapsed teacher: «Perpanjang peran» only`);
+    // Daisy's verdict (ux-1 75f58d31): a lapsed role with no account may activate by email like any staff entry, with
+    // «Perpanjang peran» as the second action; never a card
+    harus(rec, lalu.includes("Aktifkan dengan email") && lalu.includes("Perpanjang peran") && !lalu.includes("Buat kartu kelas")
+      && await page.locator("li.pin-akt-orang", { hasText: `Pak Lalu Guru ${TAG}` }).locator('input[type="email"]').count() === 1,
+      `${lebar}: the lapsed teacher: the email field, «Aktifkan dengan email», then «Perpanjang peran»; no card`);
     const murid = (await page.locator("li.pin-akt-orang", { hasText: `Siti Murid ${TAG}` }).innerText().catch(() => "")).replace(/\s+/g, " ");
     harus(rec, murid.includes("Buat kartu kelas") && !murid.includes("guru atau staf"), `${lebar}: a learner still has «Buat kartu kelas» and no staff line`);
     harus(rec, !(await melebar(page)), `${lebar}: nothing scrolls sideways`);
@@ -163,9 +167,12 @@ await step("L155-K3", "Konfigurasi readiness: «Guru dan staf yang belum punya p
   for (const lebar of LEBAR) {
     const { context, page } = await halaman(browser, kue, lebar);
     await page.goto(`${APP}/konfigurasi`, { waitUntil: "networkidle" });
-    const baris = page.locator("[data-staf-tanpa-peran]");
-    const t = (await baris.innerText().catch(() => "")).replace(/\s+/g, " ");
-    harus(rec, t === `Guru dan staf yang belum punya peran · ${n} · Berikan peran di Peran & akses`, `${lebar}: «${t}» (n from the database: ${n})`);
+    // Daisy's verdict: a readiness row like the others, its «Belum» chip, the line and the row's link
+    const baris = page.locator('#persiapan li[data-langkah="staf_tanpa_peran"]');
+    const t = (await baris.innerText().catch(() => "")).replace(/\s+/g, " ").trim();
+    harus(rec, (await baris.getAttribute("data-selesai").catch(() => "")) === "belum" && (await baris.locator(".pin-pill").innerText().catch(() => "")).trim() === "Belum",
+      `${lebar}: a readiness row with its «Belum» chip`);
+    harus(rec, t === `Belum Guru dan staf yang belum punya peran · ${n} Berikan peran di Peran & akses`, `${lebar}: «${t}» (n from the database: ${n})`);
     harus(rec, (await baris.locator("a").getAttribute("href").catch(() => "")).includes("roles"), `${lebar}: the action goes to Roles & access`);
     harus(rec, !(await melebar(page)), `${lebar}: nothing scrolls sideways`);
     await baris.scrollIntoViewIfNeeded().catch(() => {});

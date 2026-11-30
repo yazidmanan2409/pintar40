@@ -113,6 +113,8 @@ export const arbL155LayarTests: SelfTest[] = [
         && /"aktivasi\.staf\.buka_peran"/.test(form) && /"aktivasi\.staf\.perpanjang"/.test(form) && /\/konfigurasi\/roles/.test(form),
         "each staff row says why (no role yet, or the role ended on its date) and links to Roles & access");
       c.expect(/\{bolehKartu\(o\)\s*\?/.test(form), "the class card is offered only where the server says boleh_kartu");
+      // Daisy's verdict (75f58d31): a lapsed role keeps email activation; «Perpanjang peran» is the second action
+      c.expect(!/staf\?\.keadaan === "BERAKHIR" \? \(/.test(form), "a lapsed role's row drops the email activation");
       return c.verdict("reads the source: Aktivasi reads staf_menunggu_peran, each staff row says no role yet or the role's end with its way to Roles & access, and a card only where boleh_kartu");
     },
   },
@@ -124,6 +126,8 @@ export const arbL155LayarTests: SelfTest[] = [
       c.expect(/rpc\("staf_menunggu_peran"/.test(hal), "Konfigurasi reads staf_menunggu_peran");
       c.expect(/"config\.persiapan\.staf_tanpa_peran"/.test(hal) && /"config\.persiapan\.staf_tanpa_peran\.cara"/.test(hal),
         "readiness says «Guru dan staf yang belum punya peran · {n}» with «Berikan peran di Peran & akses»");
+      // Daisy's verdict (75f58d31): a readiness row like the others, with its «Belum» chip
+      c.expect(/data-langkah="staf_tanpa_peran" data-selesai="belum"/.test(hal), "the staff line is a readiness row (data-langkah, «Belum»), not a loose line");
       return c.verdict("reads the source: Konfigurasi's readiness counts the staff with no role from staf_menunggu_peran and links to Roles & access");
     },
   },
