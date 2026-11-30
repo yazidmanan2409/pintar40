@@ -30,3 +30,19 @@
 **Simplify further:** §4's "Measure outcomes" and §7's "smaller pending items" could move to Bob's plan rather than governance. That's optional.
 
 **Nothing else.** The rest is accurate, and it carries the CI-2, CI-1, D2-R and AI commitments faithfully.
+
+## Approved as ruling 117: checked against `ACTIVE-GOVERNANCE.md` at acda0865 (2026-11-30 ~10:35Z)
+- **Carried:** all of my additions are on the approved page except the one below.
+  - "A Sharon FAIL blocks a merge" (§1).
+  - The delegation conditions (§2): frozen sha, API green, merge commit, step 0 and BEFORE before the merge, the AFTER verdict plus main ci, the workflows/CLAUDE.md/.claude exception, the owner informed the same day, and the lapse if real data reaches staging.
+  - Security findings stay off the public repository.
+  - Staging is read only within an authorised step, and a verifier who didn't query it says so.
+  - The single infrastructure re-run.
+  - PR-23, PR-26 and R-2.
+- **One clause is missing from §2:** "if main moved, update-branch with the diff proven."
+  - **Why it matters:** if main moves after the freeze, the tree that gets merged is no longer the one that was verified.
+  - **How it stands:** the page itself says an omission never supersedes an approved decision, and that my records are the binding text for the boundaries they set. So the clause stands. Under delegation, a merge after main has moved needs:
+    - update-branch, with no rewrite;
+    - the diff accounted for, by sha256 and tree equality against the verified head;
+    - required: ci and journeys green on the new head.
+  - I've asked Bob to add it at the next edit. It doesn't block anything.
