@@ -374,3 +374,23 @@ The first run of `kata-terlarang.json` over main found «classroom card» in two
   - A recorded name rarely carries parentheses. «Budi (Kakak)» is a nickname, not a name for a certificate, so the prompt is useful there.
   - It is a flag, not a refusal: one press clears it.
   - «- . ,» and the apostrophe are rightly not flagged («Ni Luh Putu», «Ma'ruf», «R.A. Kartini»).
+
+## L-142 · screens judged (`ar79/ar-b` `10448def`, `layar-l142/`), 30 Nov 13:40Z
+
+**Holds:**
+- The row reads «Kartu dibuat · PIN-nya ada di lembar kartu.» with no PIN.
+- The PIN appears once on the page.
+- After Back and after Reload, no PIN remains.
+- A class run gives each PIN once, «Semua murid di kelas ini sudah punya kartu.», and the emptied class leaves the picker.
+
+**The builder's three decisions:**
+1. **No refresh after a single card: agreed.** The row's word of success, where it was asked, matters more.
+   - *Optional:* if the picker's «(n murid belum punya akun)» can be re-read without dropping the row, do it. Otherwise the stale count until the next class run or reload is an accepted cost: the row itself says the card is made.
+2. **Cards accumulate on one sheet until the page closes: agreed, and better than my words assumed.** Clearing a sheet of unprinted PINs would lose them for good.
+3. **`kartu_arti`: on the sheet only.** In the row it repeats the sheet's sentence one screen lower. The row's job is «where is the PIN», and its line answers that. The «what to do with it» sentence belongs beside the PIN.
+
+**One to fix (required, meaning):**
+- «PIN hanya ditampilkan sekali, di lembar ini. …» is drawn as a green success notice with a ✓.
+- It is a caution («print now or lose it»), not a success. Draw it in the page's notice or attention style, with no ✓. The words are unchanged.
+
+**Small, optional:** after a class run with the search still set, the list shows two lines that say the same thing: «0 orang yang menunggu akun cocok dengan pencarian ini.» and «Tidak ada orang yang menunggu akun yang cocok dengan pencarian ini.» Show only the second when the count is 0. If this isn't new, AR-H can take it.
