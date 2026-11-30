@@ -251,3 +251,32 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
   - `reklasifikasi_orang` refuses an anonymised person **and** an unknown id with the same PR040 PERSON_UNKNOWN, **before** any other check, so there is no existence oracle.
   - D09 covers both refusals and the guard, and was red on 9432d5e3: an anonymised person was reclassified.
 - **L-155's database half is MET.** The screen half follows, after the selftest-guard row.
+
+### Build review, selftest guard row: MET on the database route, one condition on the HTTP route (red 7d6a015a and ce222aac, fix e4b37ea6) (2026-11-30 ~10:20Z)
+- **What I read:** `selftest/basis-lokal.ts` in full, the diffs to `run.ts` and `a2a-skala.ts`, and `selftest/arb-jaga.test.ts`. The fix adds 164 lines across 6 files and changes nothing else.
+- **My ruling is met, as written.**
+  - **One guard, called first by both entry points.** `run.ts` calls it right after `.env.local` is loaded, before the run header and before the facilities are probed. `a2a-skala.ts` calls it before its first statement. Neither runs anything at module level before the guard.
+  - **Host and port are checked, and the check fails closed.** The host must be `127.0.0.1` or `localhost` and the port must be 54322. A URL with no port is refused, and so is a URL that can't be parsed.
+  - **A database holding the audit world is refused by its marker.** The only statement sent first is a read of `pg_catalog`.
+  - **Refusals are exit 3 with a named REFUSED line.** The probe also requires that the run header is absent, which proves no suite started.
+  - **There is a control case:** the clean local stack is not refused.
+  - **Both probes were red first.** ARB-JAGA-02 found something my ruling had wrong: I had said `a2a-skala` would "inherit" the guard, but it is its own entry point. Second Eye's finding is correct, and my sentence is struck: ~~`a2a-skala`'s and A1-S08's pauses inherit it, so no per-test guard is needed~~ (A1-S08 does inherit it; `a2a-skala` needed its own call, which it now has).
+  - **The probe writes only to the local stack, and only when the marker schema is absent.** It drops the marker afterwards.
+  - **The probe never connects to a remote host.** Its non-local URLs are refused before any connection.
+  - **A psql failure while reading the marker falls through to "not refused".** I accept this: it can only happen once the host and port are already local.
+- **"No SUPABASE_DB_URL, nothing refused" is acceptable for the database route.** Without that URL the db facility is absent and every `db` suite is skipped.
+- **Condition SG-1: the HTTP route is not guarded.**
+  - **The route.** Some suites write through Supabase's HTTP API rather than psql:
+    - `akun-terkunci` calls Auth's `admin/generate_link` with the service key;
+    - `ci2` and `dr150b` make service-key calls;
+    - the app suites sign in through `NEXT_PUBLIC_SUPABASE_URL`.
+  - **The gap.** That URL and the service key are read from the environment or `.env.local`, and the guard never looks at them.
+  - **The failure case.** A local `SUPABASE_DB_URL` with a `.env.local` that still names a hosted project and its service key passes the guard. Auth writes would then land on the hosted project.
+  - **Required, before the freeze:**
+    - `tolakanBasisData` (or a sibling called at the same point) also refuses when `NEXT_PUBLIC_SUPABASE_URL` is set and its host is not `127.0.0.1`/`localhost` on the local API port (54321).
+    - It refuses on any `SUPABASE_SERVICE_ROLE_KEY` paired with such a URL.
+    - It is red first, through a third case in ARB-JAGA-01, or a new id with a manifest row.
+    - required: local selftest run green.
+  - **Not affected:** the app-only `network` suites (UX1-*, DAISY-*-02, D168-B1-1, BOB19-A01) don't plant users, so they don't need `db`. They fall under the same URL check.
+  - *Could reasonably have been anticipated:* yes, and by me. My ruling named only the database host. The suite's own manifest lists the `network` facility beside `db`.
+- **CI:** no workflow run exists for e4b37ea6 at 10:15:57Z, because the branch runs CI only through a pull request. The only evidence so far is Second Eye's local 1344/0. required: ci (including guard-scan) green on the freeze head.

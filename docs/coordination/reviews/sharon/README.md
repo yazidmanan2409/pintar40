@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-B selftest guard row | MET on the database route; SG-1 (the HTTP route) required before the freeze | e4b37ea6 | ARB-PREBUILD.md |
 | Active Governance one-page draft | accept with 9 safeguard additions + §1 line; delegation supported with conditions | 2c8a68d0 | [ACTIVE-GOVERNANCE-REVIEW-2c8a68d0.md](ACTIVE-GOVERNANCE-REVIEW-2c8a68d0.md) |
 | AR-B pre-build (L-112, L-126, L-155, L-127, L-151, L-142, L-134, C-9, L-99) | FIT TO BUILD with nine answers and conditions | a72203d8 (build on AR-A merge) | [ARB-PREBUILD.md](ARB-PREBUILD.md) |
 | AR-A final (incl. rulings 110/112/113) | FINAL PASS at a1536604 | a1536604 | [ARA-VERIFY-9e4c2f7d.md](ARA-VERIFY-9e4c2f7d.md) |
