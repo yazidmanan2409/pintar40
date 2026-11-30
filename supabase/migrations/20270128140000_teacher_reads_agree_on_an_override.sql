@@ -290,3 +290,32 @@ begin
   into v_out;
   return v_out;
 end $function$;
+
+-- ADR-0021: EXECUTE is granted to PUBLIC by default on every function (re)created here; each keeps only its explicit
+-- grants (authenticated and service_role, as before); the helper has none for any client
+revoke execute on function public.assessment_result_readable(uuid) from public;
+revoke execute on function public.daftar_pengerjaan(uuid, uuid) from public;
+revoke execute on function public.pengerjaan_saya(uuid) from public;
+revoke execute on function public.riwayat_hasil_sesi(uuid) from public;
+revoke execute on function public.teacher_question_evidence(uuid, uuid) from public;
+revoke execute on function public.sesi_disisihkan_bagi_saya(uuid) from public;
+
+-- verification: the helper is no client's to call, and each of the five reads asks it
+do $$
+declare v_fn text;
+begin
+  if has_function_privilege('authenticated', 'public.sesi_disisihkan_bagi_saya(uuid)', 'execute')
+     or has_function_privilege('anon', 'public.sesi_disisihkan_bagi_saya(uuid)', 'execute') then
+    raise exception 'L-134: a client may execute sesi_disisihkan_bagi_saya';
+  end if;
+  foreach v_fn in array array['assessment_result_readable', 'daftar_pengerjaan', 'pengerjaan_saya', 'riwayat_hasil_sesi', 'teacher_question_evidence'] loop
+    if not exists (select 1 from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = v_fn
+                     and p.prosrc like '%sesi_disisihkan_bagi_saya%') then
+      raise exception 'L-134: % does not ask sesi_disisihkan_bagi_saya', v_fn;
+    end if;
+    if not exists (select 1 from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = v_fn
+                     and has_function_privilege('authenticated', p.oid, 'execute')) then
+      raise exception 'L-134: % lost its grant to authenticated', v_fn;
+    end if;
+  end loop;
+end $$;

@@ -2303,7 +2303,9 @@ export const experienceTests: SelfTest[] = [
       // migration (RESTATED, AR-B).
       // MOVED TO 316, AR-B L-151: names refuse invisible characters (20270128130000): no brand or copy change in the
       // migration (RESTATED, AR-B).
-      c.expect(migrations.length === 316, `${migrations.length} migrations; the frozen baseline has 316`);
+      // MOVED TO 317, AR-B L-134: the teacher reads agree on an override (20270128140000): no brand or copy change in the
+      // migration (the words are in hle.ts, L134-S01)
+      c.expect(migrations.length === 317, `${migrations.length} migrations; the frozen baseline has 317`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -4248,7 +4250,8 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 314, AR-B L-155's 20270128110000 is not a tour RPC (RESTATED, AR-B).
       // MOVED TO 315, AR-B L-127's 20270128120000 is not a tour RPC (RESTATED, AR-B).
       // MOVED TO 316, AR-B L-151's 20270128130000 is not a tour RPC (RESTATED, AR-B).
-      c.expect(migs.length === 316, `${migs.length} migrations; the baseline has 316`);
+      // MOVED TO 317, AR-B L-134's 20270128140000 is not a tour RPC (RESTATED, AR-B).
+      c.expect(migs.length === 317, `${migs.length} migrations; the baseline has 317`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";
