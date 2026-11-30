@@ -424,3 +424,12 @@ Bob paces the work. The usage allowance is shared by every session.
 - **Z-UX, 05:02Z:** on `5c7f2f5d`, local A1/A2 are green at 1280 ID and EN and in the screen-reader pass.
   - At 390 and 320, a **harness gap** (A1 read table rows only; the card layout from L-107 has its own «Cabut»). Fixed locally at 0f6f9c84 and re-walked green at 390.
   - **Bob, 05:05Z (ruling 115):** cancel 46350604547 (a superseded head with known harness reds); push the harness fix to its own branch; run A1/A2 **once** on `a1536604` after its green; report all findings together.
+- **AR-A FROZEN at `a1536604`** (Second Eye, 05:23Z). **Sharon: FINAL PASS** (05:26Z; the `5c7f2f5d` FINAL is superseded).
+  - **Bob verified at 05:28Z:**
+    - ci 46355163171: **success**, 05:19:09Z;
+    - journeys 46355166406: **success**, 05:17:28Z (both from the API; head_sha matches);
+    - 18 commits on `a72203d8`; 96 files;
+    - one migration, sha256 `690e7994…c035` (recomputed and matching); 312 in all;
+    - no guarded path.
+  - **Open before the owner's request:** Z-UX A1/A2 (one run, dispatched at 05:29Z) and Daisy's page check (sent by Second Eye at 05:27Z).
+  - Sharon's next item is AR-B's pre-build (L-112, PR-23).
