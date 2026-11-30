@@ -94,3 +94,12 @@
   - environment «pintar-api» (env_014fRuGY6eiz9iEEoZXuW4Pn): no hosts, no package registries, no MCP;
   - a dedicated runner session (session_01FXjU1i9rSej3h3fdZaDVsC) asks for the key there and runs K-2's free `count_tokens` check.
 - **Pilots must run before 5 Dec.**
+
+## 8 · Network secrets can't hold an Anthropic key (30 Nov 14:00Z)
+- **Blocked:** the product refuses network secrets for Anthropic hosts. The owner cancelled; the key is entered nowhere.
+- **The only supported in-cloud route:** an environment variable, readable by that environment's sessions and commands.
+- **Sharon (b017933f):**
+  - the variable route is **acceptable with changes V-1 to V-6** (no push path from pintar-api; an `sk-ant-` guard rule first; the key expiring 5 Dec and revoked after the pilot; the name `PINTAR_ANTHROPIC_KEY`, never `ANTHROPIC_API_KEY`; no untrusted input; revoke at once if the key ever appears anywhere);
+  - **she recommends the owner's own machine first.**
+- **V-2 is taken now regardless:** the `kunci-anthropic` guard rule rides AR-B.
+- **Owner to choose:** route A (his machine) or route B (pintar-api variable with V-1 to V-6).
