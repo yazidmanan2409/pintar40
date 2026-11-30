@@ -28,7 +28,8 @@
 --   D2R-H03  POST_TEST: reading_map gives no reasons and no strength verdict; every line is revisit-advice
 --   D2R-H04  STANDALONE, the same, on a sitting with sections below the mark
 --   D2R-H05  both: session_outcome carries the counts and the decision, and no per-objective mastery
---   D2R-H07  both: hasil_koreksi_saya carries no correction reason
+--   D2R-H07  both: hasil_koreksi_saya carries no correction reason; AR-A R1/R2: lulus is sertifikat_hasil_lulus (not without
+--            official evidence: null, ruling 112), dikonfirmasi is CONFIRMED and not questioned (sertifikat_dipersoalkan)
 --   D2R-H12  PINS: Pemetaan Awal's reading map keeps its levels and reasons; the Uji Cepat's review keeps its explanations
 --   D2R-H14  the disclosure follows the sitting's captured policy, not a later edit of the policy row
 --   D2R-H16  session_answers returns no correctness, key or explanation (by its result type), and none of a finished certifying sitting
@@ -261,8 +262,12 @@ begin
       -- Sharon §7.2: only that the result changed, and the new count; never which question, or the key
       v_j := public.hasil_koreksi_saya(k::uuid);
       if v_j ? 'alasan' then v_probs := selftest.f39_note(v_probs, 'D2R-H07', v_t || ': hasil_koreksi_saya carries a correction reason (alasan)'); end if;
-      if (select array_agg(x order by x) from jsonb_object_keys(v_j) x) is distinct from array['benar', 'dikoreksi', 'pada', 'total'] then
-        v_probs := selftest.f39_note(v_probs, 'D2R-H07', v_t || ': hasil_koreksi_saya carries more than that it changed and the new count: ' || v_j::text);
+      -- RESTATED (AR-A, ruling 96; Sharon ARA-PREBUILD §3): and the three facts, counts and booleans only: the sealed
+      -- original's count (asli: benar, total), whether the result in force passes, whether the school's review confirmed it
+      if (select array_agg(x order by x) from jsonb_object_keys(v_j) x) is distinct from array['asli', 'benar', 'dikonfirmasi', 'dikoreksi', 'lulus', 'pada', 'total']
+         or (jsonb_typeof(v_j -> 'asli') = 'object' and (select array_agg(x order by x) from jsonb_object_keys(v_j -> 'asli') x) is distinct from array['benar', 'total'])
+         or jsonb_typeof(v_j -> 'asli') not in ('object', 'null') then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', v_t || ': hasil_koreksi_saya carries more than that it changed and the counts: ' || v_j::text);
       end if;
     end loop;
 
@@ -420,6 +425,93 @@ begin
     select a.ok, a.detail into v_ok, v_detail from public.assert_public_surface() a;
     if not v_ok then v_probs := selftest.f39_note(v_probs, 'D2R-C04', 'assert_public_surface fails: ' || v_detail); end if;
 
+    -- ═════════════════════════════════════════════════ AR-A (Sharon ARA-VERIFY-9e4c2f7d, R1 and R2), on D2R-H07's read
+    -- R1: fact 2 («Lulus») is the one certifying rule, sertifikat_hasil_lulus (the captured purpose, OFFICIAL evidence, the
+    -- gate, the mark), never a restatement of it. The issued sitting reads lulus; with its evidence reclassified away from
+    -- OFFICIAL it reads not lulus. Each case rolls back (the notes, plpgsql variables, are kept).
+    begin
+      perform selftest.as_user(SISWA);
+      v_j := public.hasil_koreksi_saya(v_post);
+      if (v_j ->> 'lulus') is distinct from 'true' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', format('R1: the issued all-right Uji Penguasaan reads lulus %s, expected true', coalesce(v_j ->> 'lulus', 'null')));
+      end if;
+      perform selftest.as_owner();
+      set local session_replication_role = replica;
+      update public.assessment_sessions set evidence_class = 'PREVIEW' where assessment_sessions.id = v_post;
+      set local session_replication_role = origin;
+      perform selftest.as_user(SISWA);
+      v_j := public.hasil_koreksi_saya(v_post);
+      -- RESTATED (Sharon a223bb3c, owner ruling 112): with the evidence no longer OFFICIAL the read gives no verdict at all
+      -- (null): never «Belum lulus» beside a count the learner passed, and never the reason
+      if jsonb_typeof(v_j -> 'lulus') is distinct from 'null' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', format('R1: a certifying sitting without official evidence reads lulus %s, expected null (no verdict once the evidence is not OFFICIAL)', coalesce(v_j ->> 'lulus', 'absent')));
+      end if;
+      raise exception 'f39-ara-r1-batal';
+    exception when others then
+      set local session_replication_role = origin;
+      if sqlerrm <> 'f39-ara-r1-batal' then v_probs := selftest.f39_note(v_probs, 'D2R-H07', 'R1 could not be set up: ' || left(sqlerrm, 160)); end if;
+    end;
+    -- the same reached the way a real holder reaches it (Sharon a223bb3c): an integrity reviewer's override, after issue,
+    -- lowering the sitting's evidence class (20270112110000). The read gives no verdict (null) and says nothing of why.
+    begin
+      perform selftest.as_owner();
+      set local session_replication_role = replica;
+      insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
+        select s.id, s.institution_id, 'OFFICIAL', 'PREVIEW', 'f39 AR-A R1 (uji): diturunkan setelah terbit', s.person_id
+          from public.assessment_sessions s where s.id = v_post;
+      set local session_replication_role = origin;
+      if public.effective_evidence_class(v_post) <> 'PREVIEW' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', 'R1: the override fixture did not lower the effective evidence class');
+      end if;
+      perform selftest.as_user(SISWA);
+      v_j := public.hasil_koreksi_saya(v_post);
+      if jsonb_typeof(v_j -> 'lulus') is distinct from 'null' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', format('R1: after an integrity override, the read gives lulus %s, expected null', coalesce(v_j ->> 'lulus', 'absent')));
+      end if;
+      if v_j::text ~* '(override|integrit|evidence_class|PREVIEW|OFFICIAL|alasan|reason)' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', 'R1: after an integrity override, the read names the reason: ' || v_j::text);
+      end if;
+      raise exception 'f39-ara-r1-batal';
+    exception when others then
+      set local session_replication_role = origin;
+      if sqlerrm <> 'f39-ara-r1-batal' then v_probs := selftest.f39_note(v_probs, 'D2R-H07', 'R1 could not be set up: ' || left(sqlerrm, 160)); end if;
+    end;
+    -- R2: fact 3 («dikonfirmasi») is the latest review CONFIRMED and the certificate not questioned (sertifikat_dipersoalkan,
+    -- as the school's panel reads it). A confirmed passing certificate reads dikonfirmasi; the same review, with the result in
+    -- force then below the mark (questioned by the helper), does not.
+    begin
+      perform selftest.as_owner();
+      set local session_replication_role = replica;
+      insert into public.certificate_reviews (certificate_id, institution_id, session_id, opened_at, opened_by_result_id, previous_result_id,
+          key_correction_id, decided_at, decided_by_person_id, decision, reason)
+        select c.id, c.institution_id, c.session_id, now(), public.hasil_murid_id(v_post), public.hasil_murid_id(v_post),
+               gen_random_uuid(), now(), c.person_id, 'CONFIRMED', 'f39 AR-A R2 (uji)'
+          from public.certificates c where c.id = v_cert;
+      set local session_replication_role = origin;
+      perform selftest.as_user(SISWA);
+      v_j := public.hasil_koreksi_saya(v_post);
+      if (v_j ->> 'dikonfirmasi') is distinct from 'true' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', format('R2: a confirmed, passing certificate reads dikonfirmasi %s, expected true', coalesce(v_j ->> 'dikonfirmasi', 'null')));
+      end if;
+      perform selftest.as_owner();
+      set local session_replication_role = replica;
+      update public.assessment_results set mastery = 0 where assessment_results.id = public.hasil_murid_id(v_post);
+      set local session_replication_role = origin;
+      if not public.sertifikat_dipersoalkan(v_cert) then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', 'R2: the fixture does not make the helper question the certificate (sertifikat_dipersoalkan false)');
+      end if;
+      perform selftest.as_user(SISWA);
+      v_j := public.hasil_koreksi_saya(v_post);
+      if (v_j ->> 'dikonfirmasi') is distinct from 'false' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', format('R2: a confirmed certificate the helper now questions reads dikonfirmasi %s, expected false', coalesce(v_j ->> 'dikonfirmasi', 'null')));
+      end if;
+      raise exception 'f39-ara-r2-batal';
+    exception when others then
+      set local session_replication_role = origin;
+      if sqlerrm <> 'f39-ara-r2-batal' then v_probs := selftest.f39_note(v_probs, 'D2R-H07', 'R2 could not be set up: ' || left(sqlerrm, 160)); end if;
+    end;
+    perform selftest.as_owner();
+
     -- ═════════════════════════════════════════════════ R-e and R-f: recorded, staff-only, on no public surface
     select s.deadline_extended_count into n from public.assessment_sessions s where s.id = v_sa;
     if n is distinct from 1 then v_probs := selftest.f39_note(v_probs, 'D2R-E01', format('the extended sitting records %s extension(s), expected 1', n)); end if;
@@ -509,7 +601,7 @@ begin
         when 'D2R-H03' then 'reading_map on the all-right Uji Penguasaan gives no reason and no level other than revisit-advice (no KUAT)'
         when 'D2R-H04' then 'reading_map on the all-wrong Asesmen Mandiri gives its sections as revisit-advice (BACA_LAGI) only, with no reason drawn from the wrong options'
         when 'D2R-H05' then 'session_outcome on both carries lulus and the counts (all right; none of n), and per_domain with no number for any section; the result below the mark carries the server''s revisit list (tujuan_ulang)'
-        when 'D2R-H07' then 'hasil_koreksi_saya on both says only whether the result changed, when, and the new count (benar, total): no reason, no question, no key'
+        when 'D2R-H07' then 'hasil_koreksi_saya on both says only whether the result changed, when, and the counts (benar, total) and the three facts in counts and booleans (asli, lulus, dikonfirmasi; AR-A): no reason, no question, no key'
         when 'D2R-H12' then 'Pemetaan Awal''s reading map keeps its levels and the misconception reasons; the Uji Cepat''s review keeps its rows and explanations'
         when 'D2R-H14' then 'with POST_TEST''s policy row edited after the sitting to not certify and to reveal rationale, session_review still refuses it'
         when 'D2R-H16' then 'session_answers has no correctness, key or explanation column; it refuses a finished certifying sitting and returns the learner''s own Uji Cepat answers'

@@ -1,4 +1,4 @@
-import { t, type HleEvent, type Locale } from "@/lib/hle";
+import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import TombolKirim from "@/components/TombolKirim";
 
 /** What sertifikat_koreksi_pratinjau returns, as the panel reads it. */
@@ -8,6 +8,8 @@ export type PratinjauGanti = {
   sekolah_tercetak: string | null; sekolah_kini: string | null;
   kursus_tercetak: string | null; kursus_kini: string | null;
   pengganti: { id: string; nomor: string; status: string } | null;
+  /** AR-A (L-70): when the result in force is not the sealed original; staff read the figures as percent */
+  dihitung_ulang?: { asli: number | null; baru: number | null; keadaan: "DITINJAU" | "DIKONFIRMASI" | null } | null;
 };
 
 /**
@@ -52,7 +54,16 @@ export default function FormTerbitUlang({ locale, id, pratinjau }: { locale: Loc
           ))}
           <tr data-berubah="tidak" data-ganti-hasil="">
             <th scope="row">{s("sertifikat.ganti.hasil")}</th>
-            <td colSpan={2}>{s("sertifikat.ganti.hasil_arti")}</td>
+            <td colSpan={2}>
+              {s("sertifikat.ganti.hasil_arti")}
+              {/* AR-A (L-70; Daisy §5): a reissue never recalculates, and when the result was recalculated the panel says so */}
+              {pratinjau.dihitung_ulang?.keadaan ? (
+                <span className="pin-meta" data-dihitung-ulang=""> {s("sertifikat.ganti.hasil_dihitung_ulang")
+                  .replace("{asli}", pratinjau.dihitung_ulang.asli === null ? "—" : format.percent(pratinjau.dihitung_ulang.asli, locale))
+                  .replace("{baru}", pratinjau.dihitung_ulang.baru === null ? "—" : format.percent(pratinjau.dihitung_ulang.baru, locale))
+                  .replace("{keadaan}", s(`sertifikat.ganti.keadaan.${pratinjau.dihitung_ulang.keadaan}` as HleEvent))}</span>
+              ) : null}
+            </td>
             <td>{s("sertifikat.ganti.sama_kata")}</td>
           </tr>
         </tbody>

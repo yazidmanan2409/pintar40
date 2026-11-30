@@ -23,11 +23,20 @@ import { useRouter } from "next/navigation";
  * loaded re-renders as such: this button is no longer on the page, so nothing prints, and the page now shows the
  * banner (and prints the notice). SegarkanKeadaan re-reads on focus too.
  */
+/** The id the page marks as the certificate it displays (data-sertifikat-tampil), or null. */
+function sertifikatTampil(): string | null {
+  return document.querySelector("[data-sertifikat-tampil]")?.getAttribute("data-sertifikat-tampil") ?? null;
+}
+
 export default function AksiCetak({ label, judulBerkas }: { label: string; judulBerkas?: string }) {
   const router = useRouter();
   const [membaca, mulai] = useTransition();
   // a press waiting for its re-read; a ref, so landing the read never renders twice
   const ingin = useRef(false);
+  // AR-A (Sharon 00:31Z, S21j(b), integrity): the certificate the page displayed when «Cetak» was pressed. The re-read
+  // can resolve to another one (/belajar/{t}/sertifikat opens the chain's end, which a reissue moves); then nothing
+  // prints, and the page now shows the current certificate with its «Menggantikan …» line
+  const ditekanPada = useRef<string | null>(null);
   useEffect(() => {
     if (!judulBerkas) return;
     let semula: string | null = null;
@@ -52,6 +61,7 @@ export default function AksiCetak({ label, judulBerkas }: { label: string; judul
   useEffect(() => {
     if (!ingin.current || membaca) return;
     ingin.current = false;
+    if (!ditekanPada.current || sertifikatTampil() !== ditekanPada.current) return;
     const semula = document.title;
     if (judulBerkas) document.title = judulBerkas;
     window.print();
@@ -63,6 +73,7 @@ export default function AksiCetak({ label, judulBerkas }: { label: string; judul
     // then too, for a browser that sends no «afterprint» on a cancel
     <button type="button" className="pin-btn pin-primary" aria-busy={membaca || undefined} onClick={() => {
       ingin.current = true;
+      ditekanPada.current = sertifikatTampil();
       mulai(() => router.refresh());
     }}>
       {label}

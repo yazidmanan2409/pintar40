@@ -41,7 +41,9 @@ export default function LembarA4({ children, atas = null }: {
   return (
     <div className="pin-printwell">
       {atas}
-      <div className="pin-sheetbox" ref={box}>{children}</div>
+      {/* AR-A (L-103): the sheet repeats the card above it word for word; a screen reader hears the certificate once.
+          aria-hidden and inert change nothing on paper: print is where the sheet becomes the page. */}
+      <div className="pin-sheetbox" ref={box} data-a4="" aria-hidden="true" inert>{children}</div>
     </div>
   );
 }

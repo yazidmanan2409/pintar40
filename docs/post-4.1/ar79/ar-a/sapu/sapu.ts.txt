@@ -1,0 +1,184 @@
+// AR-A L-8 sweep (Second Eye, scratch runner): the 14 dependent screens, four states, 1280/390/320, ID and EN, print and PDF
+import { chromium, type Browser, type BrowserContext, type Page } from "playwright";
+import { execFileSync } from "node:child_process";
+import { writeFileSync, mkdirSync } from "node:fs";
+import { masuk } from "/home/user/ar-a/selftest/a1-layar.test";
+import { BOOT_ADMIN, BOOT_SISWA, GURU, dunia, terbitkan, bersihkan, muat } from "/home/user/ar-a/selftest/c1w-layar.test";
+import { psql } from "/home/user/ar-a/selftest/bob26.test";
+
+const asal = "http://127.0.0.1:3999";
+const OUT = process.env.OUT!;
+mkdirSync(`${OUT}/png`, { recursive: true }); mkdirSync(`${OUT}/pdf`, { recursive: true });
+const hasil: Array<Record<string, unknown>> = [];
+const lit = (s: string) => `'${s.replace(/'/g, "''")}'`;
+const orang = (e: string) => `(select a.person_id from public.accounts a join auth.users u on u.id = a.auth_user_id where u.email = '${e}')`;
+type Kue = { name: string; value: string; url: string }[];
+const kueDari = (k: unknown): Kue => [...(k as { kue: Map<string, string> }).kue].map(([name, value]) => ({ name, value, url: asal }));
+const LEBAR = [1280, 390, 320];
+
+async function lihat(b: Browser, kue: Kue, keadaan: string, layar: string, path: string, opsi: { cetak?: boolean; json?: boolean; harus?: string[]; tidakBoleh?: string[] } = {}) {
+  for (const lang of ["id", "en"]) for (const w of LEBAR) {
+    const ctx: BrowserContext = await b.newContext({ viewport: { width: w, height: 900 } });
+    await ctx.addCookies([...kue, { name: "pintar-lang", value: lang, url: asal }]);
+    const p: Page = await ctx.newPage();
+    const r = await p.goto(`${asal}${path}`, { waitUntil: "networkidle" });
+    const m = await p.evaluate(() => {
+      const d = document.documentElement;
+      const main = document.querySelector("main") ?? document.body;
+      const teks = (main as HTMLElement).innerText ?? "";
+      const lebih: string[] = [];
+      for (const el of Array.from(main.querySelectorAll("*")) as HTMLElement[]) {
+        const cs = getComputedStyle(el);
+        if (cs.display === "none" || cs.visibility === "hidden") continue;
+        if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && el.scrollWidth > el.clientWidth + 1 && el.tagName !== "PRE") lebih.push(`${el.tagName.toLowerCase()}.${el.className}`.slice(0, 80) + ` ${el.scrollWidth}>${el.clientWidth}`);
+      }
+      return { dok: d.scrollWidth, layar: innerWidth, teks, lebih: lebih.slice(0, 5), h1: Array.from(document.querySelectorAll("h1")).filter((h) => !h.closest("[aria-hidden=true]") && (h as HTMLElement).getClientRects().length > 0).length, h1semua: document.querySelectorAll("h1").length };
+    });
+    const temuan: string[] = [];
+    if (r && r.status() >= 400) temuan.push(`HTTP ${r.status()}`);
+    if (!opsi.json && m.dok > m.layar + 1) temuan.push(`the page is ${m.dok} px wide at ${m.layar}`);
+    if (!opsi.json && m.lebih.length) temuan.push(`scrolls sideways: ${m.lebih.join("; ")}`);
+    const ph = m.teks.match(/\{[a-z_]+\}/g); if (ph) temuan.push(`placeholder ${[...new Set(ph)].join(" ")}`);
+    if (/satu soal|one question/i.test(m.teks)) temuan.push(layar === "hasil-tugas" ? "«satu soal» (hasil.dikoreksi: AR-C, Daisy §12)" : "«satu soal»");
+    if (!opsi.json && m.h1 > 1) temuan.push(`${m.h1} h1`);
+    for (const h of (lang === "id" ? opsi.harus ?? [] : [])) if (!m.teks.toLowerCase().includes(h.toLowerCase())) temuan.push(`missing «${h}»`);
+    for (const h of (lang === "id" ? opsi.tidakBoleh ?? [] : [])) if (m.teks.includes(h)) temuan.push(`says «${h}»`);
+    const nama = `${keadaan}-${layar}-${lang}-${w}`;
+    if (!opsi.json && (w !== 390 || lang === "id")) await p.screenshot({ path: `${OUT}/png/${nama}.png`, fullPage: true });
+    if (opsi.cetak && w === 1280) {
+      await p.emulateMedia({ media: "print" });
+      const pdf = `${OUT}/pdf/${keadaan}-${layar}-${lang}.pdf`;
+      await p.pdf({ path: pdf, format: "A4", printBackground: true });
+      let tx = ""; try { tx = execFileSync("pdftotext", ["-layout", pdf, "-"]).toString(); } catch { tx = "!!"; }
+      const hal = (tx.match(/\f/g) ?? []).length;
+      hasil.push({ keadaan, layar: `${layar} PDF`, lang, w: "A4", halaman: hal, teks: tx.replace(/\s+/g, " ").slice(0, 400) });
+    }
+    hasil.push({ keadaan, layar, lang, w, temuan });
+    await ctx.close();
+  }
+}
+
+async function main() {
+  // the learner's sitting and certificate (the page issues it)
+  let s1 = "";
+  try { s1 = psql(`select selftest.boot_attempt(true)`); } catch {
+    psql(`begin; set local session_replication_role = replica; insert into public.attempt_requests (institution_id, person_id, assessment_assignment_id, session_id, requested_by_person_id, reason, status, decided_by_person_id, decided_at)
+      select s.institution_id, s.person_id, s.assessment_assignment_id, s.id, ${orang("boot-admin@bootstrap.pintar.test")}, 'SAPU-ARA satu kesempatan lagi (uji)', 'APPROVED', ${orang("boot-kaprodi@bootstrap.pintar.test")}, now()
+      from public.assessment_sessions s where s.person_id = ${orang("boot-siswa@bootstrap.pintar.test")} and s.mode = 'POST_TEST' order by s.started_at desc limit 1; commit;`);
+    s1 = psql(`select selftest.boot_attempt(true)`);
+  }
+  const t1 = psql(`select learning_assignment_id from public.assessment_sessions where id = ${lit(s1)}`);
+  const siswa = await masuk(asal, BOOT_SISWA, "BELAJAR"); if (typeof siswa === "string") throw new Error(siswa);
+  await siswa.halaman(`/belajar/${t1}/sertifikat`);
+  let cert = "";
+  for (let i = 0; i < 5 && !/^[0-9a-f-]{36}$/.test(cert); i++) {
+    if (i) { await new Promise((r) => setTimeout(r, 1000)); await siswa.halaman(`/belajar/${t1}/sertifikat`); }
+    cert = psql(`select id from public.certificates where session_id = ${lit(s1)} and status = 'ISSUED'`).trim();
+  }
+  if (!/^[0-9a-f-]{36}$/.test(cert)) throw new Error(`no certificate issued (s1 ${JSON.stringify(s1)}, got ${JSON.stringify(cert)})`);
+  const inst = psql(`select institution_id from public.certificates where id = ${lit(cert)}`);
+  const f = JSON.parse(psql(`select row_to_json(t) from (select c.certificate_number as nomor, c.verification_token as token from public.certificates c where c.id = ${lit(cert)}) t`)) as { nomor: string; token: string };
+  const admin = await masuk(asal, BOOT_ADMIN, `MENGELOLA:${inst}`); if (typeof admin === "string") throw new Error(admin);
+  const kS = kueDari(siswa), kA = kueDari(admin);
+  const b = await chromium.launch();
+
+  const pelajar = async (k: string, harusSert: string[] = [], tidakSert: string[] = []) => {
+    await lihat(b, kS, k, "sertifikat", `/belajar/${t1}/sertifikat`, { cetak: true, harus: harusSert, tidakBoleh: tidakSert });
+    await lihat(b, kS, k, "daftar", `/belajar/sertifikat`);
+    await lihat(b, kS, k, "hasil-tugas", `/belajar/${t1}/hasil`);
+  };
+  // ---- A: berlaku
+  await pelajar("A-berlaku", [f.nomor, "Buka halaman pemeriksaan"]);
+  await lihat(b, kS, "A-berlaku", "lanjut", `/belajar/${t1}/lanjut`);
+  await lihat(b, kS, "A-berlaku", "hasil", `/belajar/hasil`);
+  await lihat(b, kS, "A-berlaku", "beranda", `/belajar`);
+  await lihat(b, [], "A-berlaku", "verifikasi", `/verifikasi/${encodeURIComponent(f.token)}`);
+  await lihat(b, [], "A-berlaku", "api-verifikasi", `/api/verifikasi/${encodeURIComponent(f.token)}`, { json: true });
+  await lihat(b, kA, "A-berlaku", "admin-tabel", `/konfigurasi/sertifikat`);
+  await lihat(b, kA, "A-berlaku", "admin-panel", `/konfigurasi/sertifikat?pilih=${cert}`, { harus: [`Sertifikat ${f.nomor}`] });
+
+  // ---- B: two corrections (one voids a question), an open review
+  const asli = JSON.parse(psql(`select json_build_object('b', (delta_inputs->>'correct')::int, 't', (delta_inputs->>'item_total')::int) from public.assessment_results where session_id = ${lit(s1)} and supersedes_result_id is null`)) as { b: number; t: number };
+  psql(`do $$ declare v_s uuid := ${lit(s1)}; v_c uuid := ${lit(cert)}; v_r0 uuid; v_r1 uuid; v_r2 uuid; v_k1 uuid; v_k2 uuid; v_i1 uuid; v_i2 uuid; begin
+      select id into v_r0 from public.assessment_results where session_id = v_s and supersedes_result_id is null;
+      select p.item_id into v_i1 from public.presented_items p where p.session_id = v_s order by p.position limit 1;
+      select p.item_id into v_i2 from public.presented_items p where p.session_id = v_s order by p.position offset 1 limit 1;
+      set local session_replication_role = replica;
+      insert into public.key_corrections (institution_id, line_root_course_id, asked_item_id, item_id, course_id, release_id, question_digest, key_before, key_after, reason, proposed_by_person_id, status, decided_at, decided_by_person_id)
+      select ${lit(inst)}, r.course_id, x.i, x.i, r.course_id, r.id, 'x', '{A}', '{B}', x.a, ${orang("boot-admin@bootstrap.pintar.test")}, 'CONFIRMED', now(), ${orang("boot-kaprodi@bootstrap.pintar.test")}
+        from public.assessment_sessions s join public.plp_releases r on r.id = s.plp_release_id, (values (v_i1, 'SAPU-ARA kunci tertukar'), (v_i2, 'SAPU-ARA soal dibatalkan')) x(i, a) where s.id = v_s;
+      select id into v_k1 from public.key_corrections where reason = 'SAPU-ARA kunci tertukar' order by decided_at desc limit 1;
+      select id into v_k2 from public.key_corrections where reason = 'SAPU-ARA soal dibatalkan' order by decided_at desc limit 1;
+      insert into public.assessment_results (session_id, institution_id, person_id, evidence_class, engine_version, scoring_policy_version, mastery, per_domain, safety_gate_passed, delta_inputs, supersedes_result_id, recomputation_reason)
+      select session_id, institution_id, person_id, evidence_class, engine_version, scoring_policy_version, mastery, per_domain, safety_gate_passed, delta_inputs || jsonb_build_object('correct', ${asli.b - 1}), id, 'SAPU-ARA dihitung ulang 1'
+        from public.assessment_results where id = v_r0 returning id into v_r1;
+      insert into public.assessment_result_bases (result_id, session_id, institution_id, key_correction_id, supersedes_result_id, basis) values (v_r1, v_s, ${lit(inst)}, v_k1, v_r0, '{}');
+      insert into public.assessment_results (session_id, institution_id, person_id, evidence_class, engine_version, scoring_policy_version, mastery, per_domain, safety_gate_passed, delta_inputs, supersedes_result_id, recomputation_reason)
+      select session_id, institution_id, person_id, evidence_class, engine_version, scoring_policy_version, mastery, per_domain, safety_gate_passed, delta_inputs || jsonb_build_object('correct', ${asli.b - 1}, 'item_total', ${asli.t - 1}), id, 'SAPU-ARA dihitung ulang 2'
+        from public.assessment_results where id = v_r1 returning id into v_r2;
+      insert into public.assessment_result_bases (result_id, session_id, institution_id, key_correction_id, supersedes_result_id, basis) values (v_r2, v_s, ${lit(inst)}, v_k2, v_r1, '{}');
+      insert into public.certificate_reviews (certificate_id, institution_id, session_id, opened_by_result_id, previous_result_id, key_correction_id) values (v_c, ${lit(inst)}, v_s, v_r2, v_r1, v_k2);
+    end $$`);
+  const fakta1 = `Diterbitkan atas hasil ${asli.b} dari ${asli.t} soal · Lulus.`;
+  await pelajar("B-ditinjau", [fakta1, `${asli.b - 1} dari ${asli.t - 1} soal`, "Sedang ditinjau"], ["masih berlaku"]);
+  await lihat(b, [], "B-ditinjau", "verifikasi", `/verifikasi/${encodeURIComponent(f.token)}`, { tidakBoleh: [`${asli.b - 1} dari`] });
+  await lihat(b, [], "B-ditinjau", "api-verifikasi", `/api/verifikasi/${encodeURIComponent(f.token)}`, { json: true });
+  await lihat(b, kA, "B-ditinjau", "admin-tabel", `/konfigurasi/sertifikat`, { harus: ["Sedang ditinjau"] });
+  await lihat(b, kA, "B-ditinjau", "admin-panel", `/konfigurasi/sertifikat?pilih=${cert}`, { harus: ["dihitung ulang", "sedang ditinjau"] });
+
+  // ---- C: confirmed, through the admin's own form
+  {
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); await ctx.addCookies(kA);
+    const p = await ctx.newPage(); await p.goto(`${asal}/konfigurasi/sertifikat`, { waitUntil: "networkidle" });
+    await p.locator('form textarea[name="alasan"]').first().fill("SAPU-ARA: hasilnya tetap di atas target.");
+    await Promise.all([p.waitForURL(/tinjau=/, { timeout: 20000 }), p.locator('form button[name="keputusan"][value="CONFIRMED"]').first().click()]);
+    hasil.push({ keadaan: "C-dikonfirmasi", layar: "admin-setelah-putusan", url: p.url().replace(asal, "") }); await ctx.close();
+  }
+  const sesudah = (() => { const u = (hasil[hasil.length - 1] as { url: string }).url; return u; })();
+  await lihat(b, kA, "C-dikonfirmasi", "admin-setelah-putusan", sesudah.replace(/#.*$/, ""), { harus: [`${f.nomor}`, "dikonfirmasi berlaku"] });
+  await pelajar("C-dikonfirmasi", [fakta1, "Sekolah Anda sudah meninjaunya"]);
+  await lihat(b, kA, "C-dikonfirmasi", "admin-tabel", `/konfigurasi/sertifikat`, { harus: ["Dikonfirmasi setelah dihitung ulang"] });
+
+  // ---- D: reissued through the panel (the holder's name corrected, synthetic), then every door
+  const namaLama = psql(`select display_name from public.persons where id = ${orang("boot-siswa@bootstrap.pintar.test")}`);
+  psql(`update public.persons set display_name = display_name || ' Putri' where id = ${orang("boot-siswa@bootstrap.pintar.test")}`);
+  try {
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); await ctx.addCookies(kA);
+    const p = await ctx.newPage(); await p.goto(`${asal}/konfigurasi/sertifikat?pilih=${cert}#cabut`, { waitUntil: "networkidle" });
+    await p.locator("form[data-ganti-form] textarea[name=alasan]").fill("SAPU-ARA: nama pemegang diperbaiki.");
+    await Promise.all([p.waitForURL(/hasil=/, { timeout: 20000 }), p.locator("form[data-ganti-form] button").first().click()]);
+    const ke = p.url().replace(asal, "");
+    hasil.push({ keadaan: "D-diganti", layar: "ganti-redirect", url: ke }); await ctx.close();
+    await lihat(b, kA, "D-diganti", "ganti-redirect", ke.replace(/#.*$/, ""), { harus: ["Sertifikat pengganti"] });
+  } finally { psql(`update public.persons set display_name = ${lit(namaLama)} where id = ${orang("boot-siswa@bootstrap.pintar.test")}`); }
+  const baru = JSON.parse(psql(`select row_to_json(t) from (select id, certificate_number as nomor from public.certificates where supersedes_certificate_id = ${lit(cert)} and status <> 'ELIGIBLE') t`) || "{}") as { id: string; nomor: string };
+  await pelajar("D-diganti", baru.nomor ? [baru.nomor, `Menggantikan sertifikat ${f.nomor}`] : ["(no replacement)"], ["sudah digantikan"]);
+  await lihat(b, kS, "D-diganti", "sertifikat-lama", `/belajar/${t1}/sertifikat?sertifikat=${cert}`, { cetak: true, harus: ["Buka sertifikat yang baru"] });
+  await lihat(b, [], "D-diganti", "verifikasi-lama", `/verifikasi/${encodeURIComponent(f.token)}`);
+  await lihat(b, kA, "D-diganti", "admin-panel-lama", `/konfigurasi/sertifikat?pilih=${cert}`);
+
+  // ---- the teacher's Siapkan step (its own world)
+  muat("/home/user/ar-a");
+  const tag = `s${(Date.now() % 1000000).toString(36)}`;
+  const d = dunia(tag, `C1W layar SAPU ${tag}`);
+  if (typeof d !== "string") {
+    const rel = terbitkan(d.course);
+    const guru = await masuk(asal, GURU, `MENGAJAR:${d.inst}`);
+    if (typeof guru !== "string") await lihat(b, kueDari(guru), "-", "siapkan", `/mengajar/${d.kelas}/siapkan?terbitan=${rel}`, { harus: ["lulus Uji Penguasaan"] });
+  } else hasil.push({ layar: "siapkan", temuan: [d] });
+  await b.close();
+  writeFileSync(`${OUT}/sapu.json`, JSON.stringify(hasil, null, 1));
+  // tidy: the fixture's own rows, then the harness's purge
+  psql(`begin; set local session_replication_role = replica;
+    delete from public.certificate_reviews where institution_id = ${lit(inst)};
+    delete from public.assessment_result_bases where key_correction_id in (select id from public.key_corrections where reason like 'SAPU-ARA%');
+    delete from public.assessment_results where recomputation_reason like 'SAPU-ARA%';
+    delete from public.key_corrections where reason like 'SAPU-ARA%';
+    delete from public.attempt_requests where reason like 'SAPU-ARA%'; commit; select selftest.purge_certificates();`);
+  bersihkan();
+  const masalah = hasil.filter((h) => Array.isArray(h.temuan) && (h.temuan as string[]).length);
+  console.log(`views ${hasil.filter((h) => Array.isArray(h.temuan)).length}, with findings ${masalah.length}`);
+  for (const m of masalah) console.log(JSON.stringify(m).slice(0, 300));
+  for (const h of hasil.filter((h) => String(h.layar).endsWith("PDF"))) console.log(JSON.stringify(h).slice(0, 300));
+}
+main().catch((e) => { console.error(e); process.exit(1); });

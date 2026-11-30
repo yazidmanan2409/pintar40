@@ -32,7 +32,7 @@ type Sertifikat = {
   course_title: string; issued_at: string; status: KeadaanSertifikat; revoked_at: string | null; revoked_reason: string | null;
   total: number;
 };
-type Sp = { cari?: string; hal?: string; pilih?: string; hasil?: string; kode?: string; jenis?: string; tinjau?: string; ref?: string; baris?: string };
+type Sp = { cari?: string; hal?: string; pilih?: string; hasil?: string; kode?: string; jenis?: string; tinjau?: string; ref?: string; baris?: string; sertifikat?: string };
 type Ditinjau = { tinjauan: string; sertifikat: string; nomor: string; nama: string; paket: string | null; dibuka_pada: string;
   sebelum: number | null; sesudah: number | null; target: number | null; boleh_putuskan: boolean };
 
@@ -110,8 +110,16 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
   const zonaTinjau = zonaDari(sekolahIni);
   const pct = (n: number | null) => (n === null ? "—" : format.percent(n, locale));
   const kodeTinjau: KodeKoreksi = KODE_KOREKSI.includes(sp.kode as KodeKoreksi) ? (sp.kode as KodeKoreksi) : kodeKoreksiDariGalat(null);
-  const hasilTinjau = sp.tinjau === "dikonfirmasi" ? s("config.tinjau_sertifikat.ok_konfirmasi")
-    : sp.tinjau === "dicabut" ? s("config.tinjau_sertifikat.ok_cabut")
+  // AR-A (L-109; Sharon C4a): the decided certificate is named, found only among the rows sertifikat_sekolah gives this
+  // reader; an id it does not give (unknown, another school's) shows no line
+  const diputuskanId = (sp.tinjau === "dikonfirmasi" || sp.tinjau === "dicabut") && sp.sertifikat && UUID.test(sp.sertifikat) ? sp.sertifikat : null;
+  const { data: diputuskanData } = diputuskanId
+    ? await supabase.rpc("sertifikat_sekolah", { p_sekolah: lingkup, p_cari: null, p_hal: 1, p_id: diputuskanId })
+    : { data: null };
+  const diputuskan = ((Array.isArray(diputuskanData) ? diputuskanData : []) as Sertifikat[]).find((c) => c.id === diputuskanId) ?? null;
+  const namai = (k: HleEvent) => diputuskan ? s(k).replace("{nomor}", diputuskan.certificate_number).replace("{nama}", diputuskan.holder_name) : null;
+  const hasilTinjau = sp.tinjau === "dikonfirmasi" ? namai("config.tinjau_sertifikat.ok_konfirmasi")
+    : sp.tinjau === "dicabut" ? namai("config.tinjau_sertifikat.ok_cabut")
     : sp.tinjau === "gagal" ? s(kunciKodeKoreksi(kodeTinjau)) + (sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${s("galat.rujukan")}: ${sp.ref}.` : "")
     : null;
   const digantikan = dipilih?.status === "SUPERSEDED";
@@ -204,25 +212,49 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
             { judul: s("sertifikat.kelola.kolom.keadaan") },
             { judul: s("sertifikat.kelola.kolom.tindakan"), sempit: true, tersembunyi: true },
           ]}
-          baris={daftar.map((c) => ({
-            kunci: c.id,
-            nama: c.holder_name,
-            sel: [
-              <span key="n" className="pin-num">{c.certificate_number}</span>,
-              ...(platformIni ? [<span key="s">{c.institution_name}</span>] : []),
-              <span key="k">{c.course_title || "—"}</span>,
-              <span key="t">{tanggal(c.issued_at, "baca", locale, zonaDari(c.institution_id))}</span>,
+          baris={daftar.map((c) => {
+            // AR-A (L-107, Daisy J7-11): below 640 px each certificate is one block, the holder its heading, each fact with
+            // its visible label, then «Cabut» (Koleksi's stacked rows, R-11); the state line is the table's own cell
+            const keadaanSel = (
               <span key="e">
                 <span className={dipersoalkan.has(c.id) && c.status === "ISSUED" ? "pin-pill pin-neutral" : nada(c.status)}>
                   {dipersoalkan.has(c.id) && c.status === "ISSUED" ? s("verifikasi.status.DITINJAU") : keadaan(c.status)}
                 </span>
                 {dikonfirmasi.has(c.id) ? <span className="pin-meta" data-dikonfirmasi-ulang=""> {s("config.tinjau_sertifikat.dikonfirmasi").replace("{alasan}", dikonfirmasi.get(c.id)!)}</span> : null}
-              </span>,
-              c.status === "ISSUED"
-                ? <Link key="a" className="pin-tautan" href={tautanPilih(c.id)} data-cabut-sertifikat={c.id}>{s("sertifikat.kelola.cabut")}</Link>
-                : <span key="a" className="pin-meta">—</span>,
+              </span>
+            );
+            const tindakan = c.status === "ISSUED"
+              ? <Link key="a" className="pin-tautan" href={tautanPilih(c.id)} data-cabut-sertifikat={c.id}>{s("sertifikat.kelola.cabut")}</Link>
+              : <span key="a" className="pin-meta">—</span>;
+            const label = (k: HleEvent, isi: React.ReactNode, kunci: string) => (
+              <p key={kunci} className="pin-koleksi-tumpuk-baris"><span className="pin-koleksi-tumpuk-label">{s(k)}</span> {isi}</p>
+            );
+            return {
+            kunci: c.id,
+            nama: c.holder_name,
+            tumpuk: {
+              judul: c.holder_name,
+              bagian: [
+                label("sertifikat.kelola.kolom.nomor", <span className="pin-num">{c.certificate_number}</span>, "n"),
+                ...(platformIni ? [label("sertifikat.kelola.kolom.sekolah", c.institution_name, "s")] : []),
+                label("sertifikat.kelola.kolom.kursus", c.course_title || "—", "k"),
+                label("sertifikat.kelola.kolom.terbit", tanggal(c.issued_at, "baca", locale, zonaDari(c.institution_id)), "t"),
+                label("sertifikat.kelola.kolom.keadaan", keadaanSel, "e"),
+                // the same act, in the block shown only below 640 px (the table's own link is hidden there): its own marker, so
+                // the page never carries two elements for one row's «Cabut»
+                ...(c.status === "ISSUED" ? [<p key="a"><Link className="pin-tautan" href={tautanPilih(c.id)} data-cabut-sertifikat-tumpuk={c.id}>{s("sertifikat.kelola.cabut")}</Link></p>] : []),
+              ],
+            },
+            sel: [
+              <span key="n" className="pin-num">{c.certificate_number}</span>,
+              ...(platformIni ? [<span key="s">{c.institution_name}</span>] : []),
+              <span key="k">{c.course_title || "—"}</span>,
+              <span key="t">{tanggal(c.issued_at, "baca", locale, zonaDari(c.institution_id))}</span>,
+              keadaanSel,
+              tindakan,
             ],
-          }))}
+          };
+          })}
           posisi={posisi}
           totalSemua={total}
           kosong={<Kosong jenis={cari ? "tidak_cocok" : "belum"} kalimat={s(cari ? "sertifikat.kelola.tidak_cocok" : "sertifikat.kelola.kosong")} />}
@@ -234,7 +266,8 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
 
         {dipilih ? (
           <section className="pin-sec" id="cabut" aria-labelledby="pin-cabut-judul" data-sertifikat={dipilih.id}>
-            <h2 id="pin-cabut-judul">{s("sertifikat.cabut.judul")} · {dipilih.certificate_number}</h2>
+            {/* AR-A (L-108; Daisy §5): the panel is the certificate's; «Cabut sertifikat» and «Terbitkan ulang» are its sections */}
+            <h2 id="pin-cabut-judul">{s("sertifikat.panel.judul").replace("{nomor}", dipilih.certificate_number)}</h2>
             <dl className="pin-facts">
               <div><dt>{s("sertifikat.kelola.kolom.pemegang")}</dt><dd>{dipilih.holder_name}</dd></div>
               <div><dt>{s("sertifikat.kelola.kolom.kursus")}</dt><dd>{dipilih.course_title || "—"}</dd></div>

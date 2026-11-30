@@ -83,7 +83,8 @@ export async function myCertificates(): Promise<CertificateRow[]> {
 export function replacementFor(row: CertificateRow, all: CertificateRow[]): CertificateRow | null {
   let current = row;
   for (let hops = 0; hops < all.length + 1; hops++) {
-    const next = all.find((c) => c.supersedes_certificate_id === current.id);
+    // AR-A (Sharon C2): a replacement still being prepared (ELIGIBLE) is not the chain's end; my_certificate agrees
+    const next = all.find((c) => c.supersedes_certificate_id === current.id && c.status !== "ELIGIBLE");
     if (!next) break;
     current = next;
   }
@@ -110,9 +111,9 @@ export async function tugasSertifikatSaya(sessionIds: string[]): Promise<Map<str
     .filter((r) => !!r.learning_assignment_id).map((r) => [r.id, r.learning_assignment_id as string]));
 }
 
-export async function certificateForSession(sessionId: string): Promise<CertificateDetail | null> {
+export async function certificateForSession(sessionId: string, certificateId?: string | null): Promise<CertificateDetail | null> {
   const db = (await supabaseServer()) as unknown as engine.EngineClient;
-  return (await engine.myCertificate(db, sessionId)) as CertificateDetail | null;
+  return (await engine.myCertificate(db, sessionId, certificateId)) as CertificateDetail | null;
 }
 
 /**
@@ -160,17 +161,22 @@ export async function layoutFor(institutionId: string): Promise<string> {
  * session comes back as not eligible. Any failure is swallowed — the page
  * renders the state it can read, and the next load asks again.
  */
-export async function issueIfEligible(sessionId: string): Promise<void> {
+export async function issueIfEligible(sessionId: string): Promise<string | null> {
   const jar = await cookies();
   const cookie = jar.getAll().map((c) => `${c.name}=${c.value}`).join("; ");
   try {
-    await fetch(`${appUrl()}/api/certificates/issue`, {
+    const r = await fetch(`${appUrl()}/api/certificates/issue`, {
       method: "POST",
       cache: "no-store",
       headers: { "content-type": "application/json", cookie },
       body: JSON.stringify({ session_id: sessionId }),
     });
+    // AR-A (L-44): the route's answer, so the page can tell «this sitting certifies nothing» (not_eligible: the
+    // database's certificate_prepare refused it) from «not yet» (no key, a failed seal, a lost request)
+    const j = (await r.json().catch(() => null)) as { status?: unknown } | null;
+    return typeof j?.status === "string" ? j.status : null;
   } catch {
     /* the next load retries */
+    return null;
   }
 }

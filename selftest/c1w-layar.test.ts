@@ -64,7 +64,7 @@ const teks = (html: string) => tersusun(html).replace(/<!-- -->/g, "").replace(/
   .replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ");
 const ke = (r: Response) => (r.headers.get("location") ?? "").replace(/&amp;/g, "&");
 /** A form of a rendered page, found by a mark it holds, as a browser sends it: its hidden fields, then `isi`. */
-function formDengan(html: string, penanda: string, isi: Record<string, string>): Record<string, string> | string {
+export function formDengan(html: string, penanda: string, isi: Record<string, string>): Record<string, string> | string {
   const bentuk = tersusun(html).split(/<form\b/).slice(1).map((b) => b.split(/<\/form>/)[0]).filter((b) => b.includes(penanda));
   if (bentuk.length !== 1) return `${bentuk.length} form(s) hold ${penanda}`;
   const out: Record<string, string> = {};
@@ -268,9 +268,11 @@ export const c1wLayarTests: SelfTest[] = [
         ["mengajar.materi.ada_perbaikan", "Ada perbaikan · terbit {tanggal}", "educator"], ["mengajar.materi.pindahkan", "Pindahkan penugasan", "educator"],
         ["hasil.dikoreksi", "Hasil ini dihitung ulang karena penilaian satu soal diperbaiki. Hasil asli tetap tersimpan.", "learner"],
         ["verifikasi.status.DITINJAU", "Sedang ditinjau", "public"],
-        ["verifikasi.status.DITINJAU.arti", "Sertifikat ini benar diterbitkan oleh {sekolah}. Penilaian satu soal di asesmennya diperbaiki, dan sekolah penerbit sedang meninjau sertifikat ini. Sampai selesai, sertifikat ini tidak dinyatakan berlaku. Hubungi sekolah penerbit untuk keterangan.", "public"],
+        // RESTATED (AR-A, Daisy ARA-KATA §12 ad2d5694): «satu soal» became number-neutral, true for any number of corrections
+        ["verifikasi.status.DITINJAU.arti", "Sertifikat ini benar diterbitkan oleh {sekolah}. Penilaian soal di asesmennya diperbaiki, dan sekolah penerbit sedang meninjau sertifikat ini. Sampai selesai, sertifikat ini tidak dinyatakan berlaku. Hubungi sekolah penerbit untuk keterangan.", "public"],
         ["sertifikat.status.DITINJAU", "Sedang ditinjau", "learner"],
-        ["sertifikat.ditinjau.arti", "Sekolah Anda sedang meninjau sertifikat ini karena penilaian satu soal diperbaiki. Sertifikat tetap tersimpan. Selama ditinjau, pemeriksaan sertifikat menyebutnya sedang ditinjau.", "learner"],
+        // RESTATED (AR-A, §12)
+        ["sertifikat.ditinjau.arti", "Sekolah Anda sedang meninjau sertifikat ini karena penilaian soal di asesmennya diperbaiki. Sertifikat tetap tersimpan. Selama ditinjau, pemeriksaan sertifikat menyebutnya sedang ditinjau.", "learner"],
         ["config.tinjau_sertifikat.judul", "Sedang ditinjau ({n})", "staff"],
         ["config.tinjau_sertifikat.baris", "{nama} · {paket} · hasil dihitung ulang {asli} → {baru}, target {t} · sejak {tanggal}", "staff"],
         ["config.tinjau_sertifikat.konfirmasi", "Konfirmasi berlaku", "staff"], ["config.tinjau_sertifikat.cabut", "Cabut", "staff"],

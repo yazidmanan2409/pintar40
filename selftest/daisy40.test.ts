@@ -65,8 +65,12 @@ export const daisy40Tests: SelfTest[] = [
       //    link is the found assignment's page and nothing else; a row with
       //    nothing found is not a link
       const hal = code(readFileSync(join(repoRoot, "src", "app", "belajar", "sertifikat", "page.tsx"), "utf8"));
-      c.expect(/petaSesi\(/.test(hal) && /engine\.cycleState\(db, assignment\.learning_assignment_id\)[\s\S]{0,80}\?\.post_session/.test(hal),
-        "the list does not map sessions through the certificate page's own read (my_cycle_state's post_session)");
+      // RESTATED (AR-A, L-66): the map is keyed by each certificate's OWN sitting, mapped to the assignment that sitting
+      // belongs to (tugasSertifikatSaya), never by the chapter's latest begun sitting (my_cycle_state's post_session),
+      // which an open retake replaces; the certificate page opens the learner's own certificate of the chapter then
+      c.expect(/petaSesi\(/.test(hal) && /learning_assignment_id === tugasDari\.get\(r\.session_id\)[\s\S]{0,80}postSession: r\.session_id/.test(hal)
+        && !/cycleState\(/.test(hal),
+        "the list does not map each certificate through its own sitting (tugasSertifikatSaya)");
       c.expect(/const meta = bySession\.get\(row\.session_id\);/.test(hal), "a row is not looked up by its session");
       // RESTATED (cross-batch, 6 Nov): a row whose assignment is no longer current (a new school year, a transfer) still
       // links, to the chapter its own sitting belongs to (tugasSertifikatSaya); the current assignment wins when there is one
@@ -95,8 +99,8 @@ export const daisy40Tests: SelfTest[] = [
       c.expect(!/\.select\(/.test(hal), "the list page reads certificates itself instead of through myCertificates");
 
       return c.verdict(
-        "a certificate row finds its learning assignment through its session, by the inverse of the certificate page's own read " +
-        "(each assignment's my_cycle_state post_session), so it shows the assignment's subject, grade and title and links to " +
+        "a certificate row finds its learning assignment through its session, its own sitting's assignment " +
+        "(tugasSertifikatSaya; AR-A L-66: never the chapter's latest begun sitting, which an open retake replaces), so it shows the assignment's subject, grade and title and links to " +
         "/belajar/<assignment>/sertifikat, the page that reads the same session; an assignment with no post session, a session no " +
         "assignment reports and a second claim on a session change nothing, and a row that finds no assignment is not a link. " +
         "The control, the old map keyed by learning_assignment_id and looked up by session_id, finds nothing: the defect",

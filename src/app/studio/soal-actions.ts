@@ -217,7 +217,8 @@ export async function putuskanTinjauanAksi(fd: FormData): Promise<void> {
     const kode = kodeKoreksiDariGalat(error);
     back({ tinjau: "gagal", kode, ref: kode === "CORRECTION_FAILED" ? catat("putuskan_tinjauan_sertifikat", error) : undefined, baris: tinjauan ?? undefined });
   }
-  back({ tinjau: keputusan === "REVOKED" ? "dicabut" : "dikonfirmasi" });
+  // AR-A (L-109): the line names the certificate decided; the page finds it among the rows it reads (Sharon C4a)
+  back({ tinjau: keputusan === "REVOKED" ? "dicabut" : "dikonfirmasi", sertifikat: id(fd, "sertifikat") ?? undefined });
 }
 
 // ───────────────────────────────────────────────────────────── C2w · «Catatan peninjau» (Daisy, C2W-CATATAN-KATA.md)
