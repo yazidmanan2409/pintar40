@@ -73,6 +73,7 @@ const FRASA: Array<[string, string]> = [
 type Temuan = {
   kalimat: Array<{ kunci: string; isi: Record<string, string | number> }>;
   perBaris: Array<{ ordinal: number; kunci: string[] }>;
+  jumlahBaris?: number;
 };
 type Susun = (h: {
   rows: Array<{ ordinal: number; ok: boolean; problems: string[] }>;
@@ -156,9 +157,12 @@ export const arbL127LayarTests: SelfTest[] = [
         `no row repeats a sentence that already names it (${JSON.stringify(h.perBaris)})`);
       c.expect(h.perBaris.length === 1 && h.perBaris[0].ordinal === 2 && h.perBaris[0].kunci[0] === "pendataan.masalah.nama",
         `a row's other problems stay under its «Baris N» (${JSON.stringify(h.perBaris)})`);
+      // Daisy's verdict (d14c2886) 1: the count is the rows the findings NAME (row 3 is named by the same-data sentence)
+      c.expect(h.jumlahBaris === 6, `«N baris perlu diperbaiki.» counts the rows the findings name: ${h.jumlahBaris} (6: rows 1-6)`);
 
       const daftar = baca(repoRoot, "src/components/pendataan/PeriksaDaftar.tsx");
       c.expect(/susunTemuan\(/.test(daftar) && /data-temuan-kalimat/.test(daftar), "PeriksaDaftar draws the sentences from susunTemuan");
+      c.expect(/format\.number\(temuan\.jumlahBaris, locale\)/.test(daftar), "PeriksaDaftar's count is susunTemuan's jumlahBaris (Daisy d14c2886)");
       const aksi = baca(repoRoot, "src/app/pendataan/actions.ts");
       const periksa = aksi.slice(aksi.indexOf("export async function periksaAksi"), aksi.indexOf("export async function konfirmasiAksi"));
       c.expect(/kembar/.test(periksa) && /sama_persis/.test(periksa) && /barisDisebut\(/.test(periksa),
@@ -181,6 +185,10 @@ export const arbL127LayarTests: SelfTest[] = [
         && /putuskanPasanganAksi/.test(hal) && /name="keputusan" value="BERBEDA"/.test(hal) && /name="keputusan" value="SAMA"/.test(hal),
         "an open pair offers «Dua orang berbeda» and «Orang yang sama: hapus baris {b}», each a form to putuskanPasanganAksi");
       c.expect(/"pendataan\.mungkin_ganda\.dicatat"/.test(hal), "a decided pair says «Pilihan ini dicatat.»");
+      // Daisy's verdict (d14c2886) 2: the choice made comes first, in the existing keys
+      const pilihan = hal.slice(hal.indexOf("data-pilihan"), hal.indexOf('"pendataan.mungkin_ganda.dicatat"'));
+      c.expect(hal.includes("data-pilihan") && /"pendataan\.mungkin_ganda\.berbeda"/.test(pilihan) && /"pendataan\.mungkin_ganda\.sama"/.test(pilihan),
+        "a decided pair names its choice («Dua orang berbeda» or «Orang yang sama: hapus baris {b}») before «Pilihan ini dicatat.»");
       const setuju = hal.indexOf('"pendataan.pratinjau.setuju"');
       const sisa = hal.lastIndexOf('"pendataan.mungkin_ganda.sisa"', setuju);
       c.expect(sisa > 0 && setuju - sisa < 1500, "mungkin_ganda.sisa stands above «Ya, catat orang-orang ini»");
