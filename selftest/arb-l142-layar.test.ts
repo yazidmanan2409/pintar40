@@ -13,6 +13,9 @@
  *   L142-S06  (journeys 46482723635, job A: crawl and B5-W8) a no-store answer is read to its end by whoever asks: L-142
  *             made the read route's answers no-store, and a no-store body is drained only as it is read, so TautanBerkas,
  *             which asked only for the status, left its request open and the lesson page never settled. It reads the body
+ *             (Sharon, 20:37Z) and releases it only by discarding it, `await r.arrayBuffer()` with nothing kept or
+ *             `r.body?.cancel()`; never `.json()` or `.text()`, so the signed URL never becomes a value on the page. Two
+ *             plants (the probe rewritten to `.json()`, then to `.text()`) must be refused
  *   L142-S05  (Daisy's verdict, 93b5cc38) rendered output: the once-only line is a caution in the page's attention style
  *             (.pin-perhatian, its icon), never a success with ✓; «PINTAR tidak mengirim apa pun … /masuk …» stands on the
  *             sheet only, not in the row
@@ -160,9 +163,19 @@ export const arbL142LayarTests: SelfTest[] = [
       const c = new Checks();
       const src = readFileSync(join(repoRoot, "src/components/pelajaran/TautanBerkas.tsx"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
       const minta = src.slice(src.indexOf("fetch("), src.indexOf("return () =>"));
-      c.expect(/fetch\(/.test(minta) && /\.(arrayBuffer|text|json)\(\)|\.body\?\.cancel\(\)/.test(minta),
-        "TautanBerkas reads (or releases) the answer's body, so a no-store answer does not stay open");
-      return c.verdict("reads the source of TautanBerkas: the presence check reads the read route's no-store answer to its end, so the lesson page settles");
+      // the probe needs only the status: it releases the body, and only by discarding it (Sharon, 20:37Z)
+      const lepasSaja = (kode: string) =>
+        /fetch\(/.test(kode)
+        && (/(^|[^=\w.])\s*await\s+\w+\.arrayBuffer\(\)/.test(kode) || /\.body\?\.cancel\(\)/.test(kode))
+        && !/=\s*await\s+\w+\.arrayBuffer\(\)/.test(kode)
+        && !/\.(json|text)\(\)/.test(kode);
+      c.expect(lepasSaja(minta),
+        "TautanBerkas releases the read route's no-store answer by discarding it (arrayBuffer kept nowhere, or body.cancel), so the page settles");
+      c.expect(!/\.(json|text)\(\)/.test(minta), "TautanBerkas never reads the answer as JSON or text: the signed URL never becomes a value on the page");
+      // the plants: the same probe rewritten to read the answer must be refused
+      c.expect(!lepasSaja(minta.replace(/\.arrayBuffer\(\)/, ".json()")), "planted: the probe rewritten to r.json() is refused");
+      c.expect(!lepasSaja(minta.replace(/\.arrayBuffer\(\)/, ".text()")), "planted: the probe rewritten to r.text() is refused");
+      return c.verdict("reads the source of TautanBerkas: the presence check releases the read route's no-store answer only by discarding it (never json or text), so the lesson page settles; two plants refused");
     },
   },
 ];
