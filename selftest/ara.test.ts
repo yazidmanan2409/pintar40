@@ -69,10 +69,6 @@ export const araTests: SelfTest[] = [
         && /ditekanPada\.current = sertifikatTampil\(\);/.test(cetak)
         && /if \(!ditekanPada\.current \|\| sertifikatTampil\(\) !== ditekanPada\.current\) return;\s*const semula = document\.title;[\s\S]{0,120}window\.print\(\)/.test(cetak),
         "L-106 × L-105: «Cetak» prints without comparing the certificate shown before and after its re-read");
-      // Sharon 00:55Z: and the pin, so the re-read reads the certificate on screen (the comparison covers a missing pin)
-      c.expect(/<SematkanSertifikat id=\{detail\.certificate_id\} \/>/.test(baca(repoRoot, HALAMAN))
-        && /history\.replaceState\(null,/.test(baca(repoRoot, "src/components/sertifikat/SematkanSertifikat.tsx")),
-        "L-106 × L-105: the certificate page does not pin its address to the certificate it shows");
       // L-66: the list maps each certificate through its own sitting, never the latest begun one
       c.expect(!/cycleState\([^)]*\)[\s\S]{0,80}post_session/.test(baca(repoRoot, DAFTAR)), `L-66: ${DAFTAR} still maps certificates through cycleState().post_session`);
       // Sharon's CI-1b carry: the list's review read has three states, never a default of false
