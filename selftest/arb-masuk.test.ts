@@ -106,7 +106,7 @@ export const arbMasukTests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const KATA: [string, string] = ["Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.",
-        "If your school has recently reset your PIN, recover your account by email or ask your school admin."];
+        "If your school has recently reset your PIN, recover your account by email or ask your school administrator."];
       c.expect(kata("lupa.pin.reset_sekolah", "id") === KATA[0] && kata("lupa.pin.reset_sekolah", "en") === KATA[1],
         `lupa.pin.reset_sekolah says Sharon's and Daisy's words: «${kata("lupa.pin.reset_sekolah", "id")}» / «${kata("lupa.pin.reset_sekolah", "en")}»`);
       const { STATUS_LUPA_PIN } = await import(pathToFileURL(join(repoRoot, "src/lib/aktivasi-kontrak.ts")).href);
