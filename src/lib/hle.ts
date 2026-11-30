@@ -3151,6 +3151,7 @@ export type HleEvent =
   | "kunci.tidak_cocok.2"
   | "kunci.tidak_cocok.1"
   | "kunci.berakhir"
+  | "kunci.berakhir.pin"
   | "kunci.masuk"
   | "kunci.tanpa_pin"
   | "kunci.lupa"
@@ -7088,6 +7089,8 @@ const table: Table = {
   "kunci.tidak_cocok.2": { default: "PIN tidak cocok. Anda bisa mencoba 2 kali lagi.", en: "That PIN doesn't match. You can try 2 more times." },
   "kunci.tidak_cocok.1": { default: "PIN tidak cocok. Anda bisa mencoba 1 kali lagi; jika tidak cocok lagi, Anda perlu masuk lagi.", en: "That PIN doesn't match. You can try once more; if it doesn't match again, you'll need to sign in again." },
   "kunci.berakhir": { default: "Sesi di komputer ini sudah berakhir. Masuk lagi untuk melanjutkan.", en: "The session on this computer has ended. Sign in again to continue." },
+  // AR-B L-117 (Daisy's ARB-KATA): only when three wrong PINs ended it; it reveals nothing, the person typed them
+  "kunci.berakhir.pin": { default: "PIN tidak cocok tiga kali, jadi sesi di komputer ini diakhiri. Masuk lagi untuk melanjutkan.", en: "The PIN didn't match three times, so the session on this computer was ended. Sign in again to continue." },
   "kunci.masuk": { default: "Masuk", en: "Sign in" },
   "kunci.tanpa_pin": { default: "Akun ini belum punya PIN yang bisa dipakai, jadi layar ini tidak bisa dibuka dengan PIN. Keluar, lalu masuk lagi.", en: "This account has no PIN that can be used, so this screen can't be opened with a PIN. Sign out, then sign in again." },
   "kunci.lupa": { default: "Lupa PIN? Keluar, lalu masuk lagi dengan password Anda.", en: "Forgot your PIN? Sign out, then sign in again with your password." },

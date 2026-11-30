@@ -43,13 +43,14 @@ export async function POST(request: NextRequest) {
 
   const { data: hasil, error: gagal } = await supabaseService().rpc("sesi_buka", {
     p_sesi: s.idSesi, p_auth_user: s.user.id, p_rahasia: rahasia });
-  const o = (hasil && typeof hasil === "object" ? hasil : {}) as { keadaan?: unknown; percobaan_sisa?: unknown };
+  const o = (hasil && typeof hasil === "object" ? hasil : {}) as { keadaan?: unknown; percobaan_sisa?: unknown; alasan?: unknown };
   if (gagal) return tidakTersedia("the PIN could not be checked", gagal.code);
   if (o.keadaan === "BUKA") return jawab({ status: 200, body: { ok: true, keadaan: "BUKA" } });
   if (o.keadaan === "TERKUNCI" && (o.percobaan_sisa === 1 || o.percobaan_sisa === 2)) {
     return jawab({ status: 403, body: { ok: false, code: "PIN_SALAH", percobaanSisa: o.percobaan_sisa } });
   }
-  // the third wrong PIN, 60 minutes locked, or no session to resume: this device signs in again
+  // the third wrong PIN, 60 minutes locked, or no session to resume: this device signs in again. AR-B L-117: three wrong
+  // PINs say so (sesi_buka's PIN_GAGAL, and only that); nothing else about the session is passed on
   await keluarPerangkatIni(s.supabase);
-  return jawab({ status: 401, body: { ok: false, code: "BERAKHIR" } });
+  return jawab({ status: 401, body: { ok: false, code: "BERAKHIR", ...(o.alasan === "PIN_GAGAL" ? { alasan: "PIN_GAGAL" } : {}) } });
 }

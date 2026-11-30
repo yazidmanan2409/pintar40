@@ -76,7 +76,9 @@ export function pinSahUntuk(mode: ModeSesi, pin: string): boolean {
 export type JawabanBuka =
   | { ok: true; keadaan: "BUKA" }
   | { ok: false; code: "PIN_SALAH"; percobaanSisa: number }
-  | { ok: false; code: "BERAKHIR" | "PIN_TIDAK_SAH" | "TANPA_PIN" | "LAYANAN_TIDAK_TERSEDIA" };
+  /** AR-B L-117: alasan PIN_GAGAL when three wrong PINs ended it; absent for every other end */
+  | { ok: false; code: "BERAKHIR"; alasan?: "PIN_GAGAL" }
+  | { ok: false; code: "PIN_TIDAK_SAH" | "TANPA_PIN" | "LAYANAN_TIDAK_TERSEDIA" };
 
 export function bacaJawabanBuka(x: unknown): JawabanBuka {
   const o = (x && typeof x === "object" ? x : {}) as Record<string, unknown>;
@@ -85,6 +87,7 @@ export function bacaJawabanBuka(x: unknown): JawabanBuka {
   if (o.ok === false && o.code === "PIN_SALAH" && Number.isInteger(sisa) && sisa >= 1 && sisa <= 2) {
     return { ok: false, code: "PIN_SALAH", percobaanSisa: sisa };
   }
-  if (o.ok === false && (o.code === "BERAKHIR" || o.code === "PIN_TIDAK_SAH" || o.code === "TANPA_PIN")) return { ok: false, code: o.code };
+  if (o.ok === false && o.code === "BERAKHIR") return o.alasan === "PIN_GAGAL" ? { ok: false, code: "BERAKHIR", alasan: "PIN_GAGAL" } : { ok: false, code: "BERAKHIR" };
+  if (o.ok === false && (o.code === "PIN_TIDAK_SAH" || o.code === "TANPA_PIN")) return { ok: false, code: o.code };
   return { ok: false, code: "LAYANAN_TIDAK_TERSEDIA" };
 }
