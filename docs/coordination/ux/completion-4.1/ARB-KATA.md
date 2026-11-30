@@ -137,7 +137,7 @@ The teacher learns only counts, «not countable» and the ordinary next step: ne
 ## L-76 · PIN recovery · EN
 
 - ID (Sharon's): «Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.»
-- **EN:** «If your school has recently reset your PIN, recover your account by email or ask your school admin.»
+- **EN:** «If your school has recently reset your PIN, recover your account by email or ask your school administrator.»
 - It is shown on **every** PIN-recovery refusal, never conditioned (B9). Its words are conditional on the reader («Bila …»), never on the account.
 
 ## L-99 · the maintenance warning for learners · required
@@ -156,3 +156,46 @@ L-112, L-114, L-160, L-147, L-126, L-75 (withdrawn), as the builder lists. L-115
 ## Out of AR-B, noted only
 
 `config.menunggu.tanpa_kelas`'s EN says «under Pindah kelas», leaving the section name in ID. The EN page name is «Move a student to another class». **For AR-G**, not here.
+
+## Addendum · L-147's sibling emails (builder 05:57Z; Bob placed them in AR-B at 05:54Z)
+
+### Which language each email is sent in: the builder's proposal, agreed
+
+| Email | Language | Why |
+|---|---|---|
+| Recovery code (`email.pulih.*`) | **The requesting page's language** | The person asking reads it, now |
+| Activation code (`email.kode.*`, `email.kode.ulang.*`) | **The requesting page's language** | The same |
+| Card (`email.kartu.*`) | **The language of the page that activated, or that asked for the card from Akun saya** | The person's own act |
+| Password changed (`email.diubah.*`) | **The language of the page where it was changed** | The person's own act |
+| Security notices (`email.aman.*`) | **ID** | They start from someone else's act. A stranger's page must never choose the holder's language |
+| The `*_admin` copies | **ID** | PINTAR's own security recipient |
+
+- **No bilingual security notices.** A second language under every paragraph doubles a notice whose job is to be read at once. PINTAR's default is ID. When PINTAR stores a person's language, this changes to that, and Sharon rules then.
+- **Formats follow the email's language:** the duration (`format.durasi`) and the date and time in `email.diubah.isi`. ID gets «30 menit» and «30 November 2026 pukul 14.05»; EN gets «30 minutes» and «30 November 2026 at 14:05». No ID format sits inside an EN email.
+- **The frame (`email.bingkai.*`) is in the email's language**, the same as its body.
+
+### The EN, reviewed: every key reads right, with two exceptions
+
+**1 · `email.aman.diatur_ulang.isi` names the wrong person (ID and EN): required if a school admin can reset.**
+- The holder's notice says «**Admin PINTAR** mengatur ulang pemulihan dengan PIN …» / «An **Admin PINTAR** reset …».
+- The admin copy (`isi_admin`) says it was «oleh **admin sekolah atau** Admin PINTAR», and my L-76 line tells learners «Bila PIN Anda baru diatur ulang **oleh sekolah** …».
+- If a school admin can reset (the admin copy says so), the holder is told the wrong person.
+- **Words, so the line is true whoever did it:**
+  - ID: «Pemulihan dengan PIN untuk akun Anda diatur ulang oleh admin. PIN lama Anda tidak berlaku lagi, dan Anda sudah dikeluarkan dari semua perangkat: masuk ke PINTAR, lalu buat PIN baru di Akun saya.»
+  - EN: «An administrator reset recovery with a PIN for your account. Your old PIN no longer works, and you have been signed out of every device: sign in to PINTAR, then make a new PIN in My account.»
+- **«oleh admin» / «an administrator»** matches `email.aman.email_dikoreksi.isi`'s «oleh admin». It doesn't name which admin, and the holder's next step doesn't depend on it.
+- **Builder:** confirm who can call `admin_reset_recovery`. If only Admin PINTAR can, the current words are true and this item falls away. In that case, correct `isi_admin` instead.
+
+**2 · «school's administrator» (optional, consistency):** `email.diubah.bukan_anda`, `email.aman.pulih_pin.bukan_anda`, `email.aman.diatur_ulang.bukan_anda` and `email.aman.email_dikoreksi.bukan_anda` say «your school's administrator». The role's EN is «School administrator» (`role.INSTITUTION_ADMIN`), so these are right. **My L-76 EN above says «your school admin»; I change it to match:** «If your school has recently reset your PIN, recover your account by email or ask your school administrator.»
+
+**Everything else reads right in EN:**
+- «Admin PINTAR» stays a name, as `role.SYSTEM_ADMIN`'s EN does;
+- «PINTAR Card» matches the word list's «Kartu PINTAR»;
+- «Forgot your password page» matches `lupa.judul`;
+- the code-validity sentence joins as «This code is valid for {durasi}. If it runs out, …».
+
+### Tests (the builder's, agreed)
+
+- For each email in the first four rows, an EN request gives the EN subject, body, frame and formats.
+- The security notices and the admin copies are pinned to ID.
+- A route-level check: the language comes from the request, never from the account or from a stranger's page for a security notice.
