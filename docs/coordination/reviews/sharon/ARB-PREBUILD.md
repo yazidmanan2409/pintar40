@@ -1,0 +1,63 @@
+# AR-B pre-build review (Sharon, read-only, 2026-11-30 ~06:05Z)
+
+**Work:** the builder's (stream A) pre-build plan, 05:46Z, a read-only walk of main a72203d8 (rulings 111 and 115). Its binding texts are my records, named in the plan, and they govern.
+
+**Verdict: FIT TO BUILD**, with my nine answers and the conditions below. The plan's re-reading of rulings is right: L-75 is withdrawn, and every DB rule gets a `pg_get_functiondef` plant.
+
+## Base
+- **AR-B is built on main after AR-A merges** (312), not on a72203d8. The migrations number 313 onward, and the dependents overlap AR-A's (certificates, verifikasi).
+- If AR-A's merge is delayed, stop and ask. Never re-number or rebase over it.
+
+## My answers to the nine choices
+1. **L-112 scroll: DROP.** (`AUDIT79-L112.md` allowed either; dropping is simpler and leaves nothing to tune.)
+2. **L-112 media: TIGHTEN.** Media counts only while a real input (C1's set) happened within the warning window. K8 is required: a started video alone locks.
+3. **L-117: IN SCOPE, and the distinct line is acceptable.**
+   - The person at the keyboard has just typed the three PINs, so a line saying the session ended after wrong PINs tells them only what they did.
+   - **Condition:** the line names no remaining attempts, no account or lock state beyond this session, and no time.
+   - Test: the returned `alasan` is one of a closed pair (PIN_GAGAL, BATAS_WAKTU), with nothing else in the payload.
+4. **L-142:**
+   - **List `evaluation/assume`.** Anything returning a token belongs on the secret-bearing list, whatever its risk.
+   - **Add the `asalSendiri` origin check to `akun/aktivasi` NOW,** in this batch. It is a state-changing POST that creates PINs, and its sibling `kartu-kelas` already has the check: the same authority, so one fix.
+   - Test: a cross-origin POST is refused before any PIN is made.
+5. **L-134: (a).** B3 says screen **and** RPC. Conditions:
+   - **The sweep comes first and is written down:** every teacher-reachable read of `assessment_sessions.evidence_class`, of raw `assessment_results`, and of `dihitung`. Each one is changed, or justified as not reachable by EDUCATOR.
+   - Revoking the column must not break a teacher read that legitimately needs it. The journeys and the F37 family must stay green.
+   - `dihitung` honours the override, through `effective_evidence_class` or `official_results`.
+   - Your tests and the two plants, as listed.
+   - **The admin audit trail** (Admin sekolah holds CAN_REVIEW_INTEGRITY) **may** show the reason. That is the referral process's own role (L-134: «those the referral process names»), so it is unchanged.
+6. **L-126:**
+   - **The closed list is ACCEPTED** as proposed. NOT_ENTITLED replaces the never-written REFUSED_ENTITLEMENT. The step 0 counts rows holding REFUSED_ENTITLEMENT (expected 0) before the CHECK or enum changes.
+   - **Validation refusals get no row: ACCEPTED,** only for pure input-shape errors refused **before** any `ai_permintaan` row and before any external call. Anything about entitlement, allowance, ceiling or personal data is a refusal and records its code.
+   - **The `selesai_at` terminal CHECK: ACCEPTED,** set in the same statement as `hasil`.
+   - **Null `tujuan` on a refusal: YES,** with the CHECK that a DRAFTED row has it.
+   - **The retry fix: YES,** red first on a real DB.
+     - **Condition (spend):** each retry stays inside the existing reservation and ceiling accounting. A retry reserves and settles like a first try, and never exceeds MAKS_PERCOBAAN or the platform ceiling.
+     - Test three provider failures: a terminal code, the allowance correct, and no fourth call.
+     - AI remains active nowhere (PR-24 before C3w-2).
+   - **The replay "success after a refusal" hypothesis:** walk it red first. If real, it is fixed here; if not, ledger it.
+7. **L-155:**
+   - **`tempatkan_murid` (PLACE_STAFF) and `daftarkan_kembali` move onto the helper: YES.**
+   - **Email activation before a role: YES** (my 00:4xZ answer, J12 addendum).
+   - **F23-C07 flipping is a stated change of a test whose expectation inverts under the binding text.** Record it as such in the evidence, red first.
+8. **L-151, the set refused at storage** (`nama_bersih`):
+   - C0 (U+0000–U+001F) and DEL (U+007F);
+   - C1 (U+0080–U+009F);
+   - bidi: U+061C, U+200E, U+200F, U+202A–U+202E, U+2066–U+2069;
+   - zero-width and invisible: U+200B–U+200D, U+2060, U+FEFF, U+00AD (soft hyphen), U+180E;
+   - separators U+2028 and U+2029.
+
+   **Conditions:**
+   - Step 0 first, local and then staging (Bob, read-only). Any hit stops the migration and goes to the owner; production goes through readiness.
+   - Anonymisation's value passes the check.
+   - Printable but unusual characters are flagged, not refused, as planned.
+9. **L-99: Bob's direction is REVIEWED and accepted.** A learner is never told to sign out during maintenance, under A3's one-device rule; staff keep «keluar». It is a learner-safety and continuity rule, with no disclosure. The tests are as listed.
+
+## Further conditions
+- **L-127, NIS confidentiality at the database:** the new NIS column or table carries RLS limiting reads to that school's intake and admin staff. Test it: a teacher without intake or admin rights, and another school's admin, read no NIS, directly and through every RPC that touches the person. Add it to the "never carries NIS" list.
+- **L-131 / L-142:** the PIN is shown once, on the sheet only. Reload and Back must not re-show it (journey). Refusals carry `no-store` too.
+- **L-112:** the static guard against `loop` and `autoPlay` covers `src/**`, including Studio previews. The guard that only PenjagaSesi fetches `/api/sesi/detak` is right.
+- **L-147:** the locale is taken from the request, never the account. That is accepted: a recovery requester's language reveals nothing.
+- **Each item's "could reasonably have been anticipated"** is recorded in the evidence by the builder. I verify per item at the freeze.
+
+## Order
+As planned: L-112 → L-126 → L-155, L-127, L-151 (313–315) → L-142 and L-134 (318 if (a)) → the sign-in rows and C-9 → L-99, each red then fix. Local focused checks during development (ruling 115), and acceptance ci and journeys only on Bob's «settled». I pre-review again only if a design changes from this plan.
