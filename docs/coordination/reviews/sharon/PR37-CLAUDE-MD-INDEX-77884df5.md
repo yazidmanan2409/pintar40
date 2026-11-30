@@ -20,3 +20,12 @@
   - *Could reasonably have been anticipated:* yes. Ruling 117 changed exactly this line's subject. Leaving it out was a scoping choice (Bob asked for the index line only), not an oversight.
 - **CI:** at 11:14:52Z, three checks on 77884df5 had completed with success (baseline, guard, proof), and install · lint · typecheck · build was in progress. required: ci green on the PR head, read from the API, before the owner merges.
 - **Verdict:** PASS on content.
+
+## The delta at a7067111: line 14 restated, PASS (2026-11-30 ~11:25Z)
+- **The compare 77884df5...a7067111 changes only `CLAUDE.md` line 14.** It now carries my suggested wording, verbatim. The PR's total is still the one file, 3 lines added and 2 removed, against base c2261dcd.
+- **The new wording keeps every boundary:**
+  - delegation covers routine batches only, under §2's conditions;
+  - everything else stays the owner's, and so does every change to workflows, `CLAUDE.md` and `.claude`, which includes this PR;
+  - the staging-write rule is unchanged.
+- **The update-branch clause** that §2 still omits stays binding through my governance record, as noted at c5045177. "§2's conditions, verbatim" doesn't displace it.
+- The ~~recommendation~~ is now taken. **Verdict: PASS on a7067111.** required: ci green on a7067111, read from the API, before the owner merges. The run on 77884df5 is superseded.
