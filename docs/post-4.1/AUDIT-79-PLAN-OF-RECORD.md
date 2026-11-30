@@ -449,3 +449,10 @@ Bob paces the work. The usage allowance is shared by every session.
   - Opening it started ci 46361406055 (its `proof` job reuses the proof of the unchanged code).
   - `mergeable_state: blocked` while that runs.
   - No merge before A1/A2 pass, and before staging step 0 and BEFORE.
+- **AR-B pre-build** (Second Eye, 05:47Z): six migrations (313–318) and the walk findings. **Sharon, 05:51Z: FIT TO BUILD** (ARB-PREBUILD.md), with nine answers.
+  - Notable: scroll DROPPED; media tightened; the `asalSendiri` origin check on `akun/aktivasi` NOW; L-134 option (a) after an EDUCATOR-read sweep; the L-126 retry fix; the L-151 character set with a staging step 0 through Bob; NIS RLS.
+  - Base: main after AR-A merges; no re-numbering.
+  - **Bob's placements:**
+    - L-115's panel visual pass goes to **AR-H**;
+    - the **L-147 sibling emails go in AR-B** (same cause and sender path: one helper for all five).
+  - Second Eye branches only once main has AR-A.
