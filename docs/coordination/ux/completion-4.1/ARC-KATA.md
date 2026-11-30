@@ -155,3 +155,21 @@
 
 - **Words:** `alat/periksa-kata.py` against `alat/arc-harapan.json` (26 keys from §1–§12) checks `ar79/ar-c`'s `hle.ts` in seconds, on every push I'm told of. Baseline at `3e48e03a`: 0 the same, 13 still to change, 13 still to add.
 - **Screens:** any row that changes the learner strip or a result page needs captures at **1280, 390 and 320** before I PASS it (the L-113 lesson).
+
+## Row 6 judged (`ar79/ar-c` `e424ba02`), 30 Nov 23:50Z
+
+**Words:** `periksa-kata.py` reports 13 of row 6's keys matching word for word. The one difference is `hasil.ulang_berjalan`, which is row 2's. `siklus.putusan.*` match the binding pairs. `kata-terlarang.json` is v2, verbatim.
+
+**Second Eye's mapping: confirmed.** TIDAK_TENTU is a finalised certifying sitting with no verdict («Belum dapat ditentukan»). A non-certifying chapter with no pass mark stays «Selesai» alone, which is true because there is no target to reach.
+
+**One fix, mine (required): the second sentence repeats the verdict.**
+- «Belum lulus. Bab ini selesai dikerjakan, tetapi belum lulus.» says «belum lulus» twice in one line (`apa-berikutnya-belum-lulus.png`). My §1 wrote it that way.
+- The verdict word already leads, so the sentence after it should add the fact the learner doesn't yet have: the chapter is finished.
+- **New words, one key for both kinds:**
+  - `siklus.target.lanjut_belum`: «Bab ini sudah selesai dikerjakan.» / «This chapter is finished.»
+  - It follows «Belum lulus.» on a certifying chapter and «Belum mencapai target.» on any other.
+- **Retire `siklus.target.lanjut_belum_lulus`;** it is no longer needed.
+
+**Captures:**
+- The chapter card, Hasil Belajar's L-14 line and the teacher's gate cell are results surfaces, so they need 1280, 390 and 320 (the L-113 rule). **Yes, with row 2**, as offered.
+- At the default width, the card and «Apa berikutnya» otherwise hold.
