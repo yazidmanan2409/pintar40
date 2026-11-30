@@ -271,3 +271,12 @@ Bob paces the work. The usage allowance is shared by every session.
     - S21j covers both paths, plus a new case and an id-comparison plant that must go red.
   - **F06-S01:** revoke from public and anon in the same migration.
   - Sent to Second Eye at 00:34Z.
+- **Second Eye, 00:41Z: the causes, with the fixes at `374a34a7`** (not frozen; its ci and journeys not yet read).
+  - **Product fixes:**
+    - S21j(b): router.refresh() on the bare route resolved to the chain end; fixed by pinning the URL to the certificate shown;
+    - S27v: the stacked copy duplicated the revoke link; it now has its own marker;
+    - F06-S01: the revoke is restated;
+    - F01-S01: a verification block added;
+    - X01: the link is now a literal href.
+  - **Test-only fixes:** B5-CABUT-K01 (heading order), F01-S04 (a comment), F06-S04 (proves text), and the UX1 baselines RESTATED to 312.
+  - **Bob, 00:44Z:** the URL pin is not Sharon's required id comparison. Second Eye must add the comparison, or argue equivalence to Sharon, who decides. It must also add the new case and a red plant, and revoke from anon explicitly. No freeze until then.
