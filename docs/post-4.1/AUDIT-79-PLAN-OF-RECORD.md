@@ -372,3 +372,9 @@ Bob paces the work. The usage allowance is shared by every session.
     - Daisy's verification, with the fact-2 before and after strings;
     - Bob's diff accounting;
     - then the owner's request.
+- **AR-A FROZEN at `5c7f2f5d`** (Second Eye, 03:54Z).
+  - **Bob's diff accounting (04:00Z):**
+    - 14 commits on `a72203d8`; 95 files (27 plus 68 sweep captures, matching the evidence);
+    - one migration (`20270127100000`, sha256 `753f8a9a…94f0ea`, recomputed and matching); 312 in all;
+    - no `.github`, `.claude`, `CLAUDE.md`, `*-request.txt`, `config.toml` or dependency file.
+  - Evidence: `ar79/ar-a-evidence` 5bc5d87a. Daisy sent at 03:58Z; Z-UX dispatched at 04:00Z.
