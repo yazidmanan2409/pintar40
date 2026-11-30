@@ -106,6 +106,22 @@ export const arbL142Tests: SelfTest[] = [
       c.expect(tanam.includes("/api/akun/aktivasi"), "a planted matcher that leaves api/akun out is caught");
       const aktivasi = readFileSync(join(repoRoot, "src/app/api/akun/aktivasi/route.ts"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
       c.expect(!/asalSendiri\(/.test(aktivasi), "akun/aktivasi's own check is folded into the one in the proxy (one authority)");
+      // PINTAR's own server calling its own /api with the person's cookies (issueIfEligible: ARA-A01 caught it refused)
+      // says where it comes from, PINTAR's origin, or the one check refuses it too
+      const sendiri: string[] = [];
+      const telusur = (d: string) => {
+        for (const e of readdirSync(d, { withFileTypes: true })) {
+          const f = join(d, e.name);
+          if (e.isDirectory()) { if (!f.endsWith(join("src", "app", "api"))) telusur(f); continue; }
+          if (!/\.tsx?$/.test(e.name)) continue;
+          const kode = readFileSync(f, "utf8");
+          for (const m of kode.matchAll(/fetch\(`\$\{appUrl\(\)\}\/api\/[^`]*`\s*,\s*\{([\s\S]*?)\}\);/g)) {
+            if (/method:\s*"(POST|PUT|PATCH|DELETE)"/.test(m[1]) && !/origin:/.test(m[1])) sendiri.push(`${relative(repoRoot, f)}: ${m[0].slice(0, 60)}`);
+          }
+        }
+      };
+      telusur(join(repoRoot, "src"));
+      c.expect(sendiri.length === 0, `PINTAR's own server-side calls to its /api say PINTAR's origin (${sendiri.join("; ") || "all do"})`);
       return c.verdict(`executes perluPeriksaAsal (src/lib/asal.ts) and reads the source of src/proxy.ts and the ${rute.length} state-changing route files: one origin check for every cookie-carrying non-GET /api request, first in the proxy; every such route under its matcher (a planted escape caught); aktivasi's own check folded in`);
     },
   },
