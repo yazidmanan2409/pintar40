@@ -174,6 +174,10 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
   - O-1: the certificate page's confirmed line first, one fact per line;
   - O-2: the certificate number on each learner-list row;
   - O-3: leave the unlabelled new number unless O-2 is taken.
+- **«kamu» on SD learner screens (Daisy decided, `KEPUTUSAN-KAMU-SD.md` a9cc9c0c; rides with L-158):**
+  - an id-SD variant on SD learners' own keys, chosen by Tingkat;
+  - «Anda» on official records, emails, staff pages and shared pages;
+  - a guard that keeps the variant off official-record keys.
 - **R-3 (§0a):** on `/pimpinan` and `/dekan/ringkasan`, the empty sections are short, and the non-empty ones keep their method text and figures unchanged.
 
 ### AR-H · Layout and accessibility (its own verification)
