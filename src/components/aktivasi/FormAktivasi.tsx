@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import { isianKurang, kunciGagal, tanpaPin, type JawabanAktivasi, type ModeAktivasi } from "./hasil";
@@ -126,7 +127,10 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
   }
 
   // ─────────────────────────────── M7: a whole class's cards, one press
-  const [pilihKelas, setPilihKelas] = useState(kelas[0]?.id ?? "");
+  const [pilihKelasDiminta, setPilihKelas] = useState(kelas[0]?.id ?? "");
+  // AR-B L-142: after the counts are read again, a class that has emptied leaves the choice. Derived as the page draws
+  // (never set from an effect): the chosen class while it is still listed, else the first that is
+  const pilihKelas = kelas.some((k) => k.id === pilihKelasDiminta) ? pilihKelasDiminta : (kelas[0]?.id ?? "");
   const [kemajuan, setKemajuan] = useState<{ selesai: number; total: number } | null>(null);
   const [lembar, setLembar] = useState<Lembar | null>(null);
   /**
@@ -215,11 +219,6 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
   const isi = (k: HleEvent, n: Record<string, number>) =>
     Object.entries(n).reduce((t0, [a, v]) => t0.replaceAll(`{${a}}`, String(v)), s(k));
 
-  // AR-B L-142: after the counts are read again, a class that has emptied leaves the choice
-  useEffect(() => {
-    if (!kelas.some((k) => k.id === pilihKelas)) setPilihKelas(kelas[0]?.id ?? "");
-    setBanyak((b) => (Array.from(b).every((id) => kelas.some((k) => k.id === id)) ? b : new Set(Array.from(b).filter((id) => kelas.some((k) => k.id === id)))));
-  }, [kelas, pilihKelas]);
   const kelasDipilih = kelas.find((x) => x.id === pilihKelas);
   return (
     <>
@@ -249,7 +248,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
             <fieldset className="pin-akt-banyak" disabled={sibuk !== null}>
               <legend>{s("aktivasi.kelas.banyak.judul")}</legend>
               <label className="pin-akt-pilih-semua">
-                <input type="checkbox" checked={banyak.size === kelas.length}
+                <input type="checkbox" checked={kelas.length > 0 && kelasBanyak.length === kelas.length}
                   onChange={(e) => setBanyak(e.target.checked ? new Set(kelas.map((k) => k.id)) : new Set())} />
                 {s("aktivasi.kelas.banyak.semua")}
               </label>
@@ -340,9 +339,9 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
                       {/* AR-B L-155 (Daisy's verdict, 75f58d31): staff activate with email like anyone with no role; the second
                           action is the role: given («Buka Peran & akses»), or renewed when it ended («Perpanjang peran») */}
                       {staf ? (
-                        <a className="pin-btn" href="/konfigurasi/roles">
+                        <Link className="pin-btn" href="/konfigurasi/roles">
                           {s(staf.keadaan === "BERAKHIR" ? "aktivasi.staf.perpanjang" : "aktivasi.staf.buka_peran")}
-                        </a>
+                        </Link>
                       ) : null}
                       {/* CR-91 (D-145(a)): a class card only for a learner; staff activate with email */}
                       {bolehKartu(o) ? (
