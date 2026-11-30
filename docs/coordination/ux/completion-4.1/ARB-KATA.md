@@ -213,3 +213,12 @@ L-112, L-114, L-160, L-147, L-126, L-75 (withdrawn), as the builder lists. L-115
 - «Saya masih di sini» is reachable by keyboard from inside the tour. Either the tour's trap releases to it, or focus moves to the button.
 - Without both, such a user is locked out of a warning they can see or hear only partly, and the session locks.
 - **Test:** the tour open, four minutes, then Tab or the screen reader reaches and activates «Saya masih di sini». The tour is still open afterwards, on the same card.
+- **Check met (builder 09:00Z, `ar79/ar-b` `7c9c0ca7`; head `8fea36d3`):**
+  - journey step L112-K9 pins all four points:
+    - an alert, with the button exposed;
+    - nothing inert;
+    - reached and activated with Enter from inside the tour (the tour is non-modal, with no trap since W3.15);
+    - the tour still on 1 / 7 afterwards.
+  - Any real key also counts as activity.
+  - The capture `k9-tur-masih-di-sini.png` shows the warning cleared and the tour on its first card.
+  - **L-112/L-114: PASS on the screen.**
