@@ -7734,6 +7734,16 @@
       "proves": "AR-79 AR-B L-155, red first, selftest/arb-l155.test.ts, executes against the migrations: staf_menunggu_peran(school), read by Aktivasi's staff lines and readiness (Daisy's ARB-KATA), lists a recorded staff entry with no role as TANPA_PERAN and an expired or revoked teacher as BERAKHIR with its end, never a reclassified learner nor a person with a live role, and refuses a teacher."
     },
     {
+      "id": "L155-D08",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, Sharon C155-1, red first, selftest/arb-l155.test.ts, executes against the migrations: \u00abnever held a role\u00bb means a STAFF role; boleh_kartu_kelas and memegang_peran_staf read role_assignments with role <> 'STUDENT' (their prosrc in the catalogue), the STUDENT count is 0, and role_assignments refuses a revoked STUDENT row even in replica mode (23514)."
+    },
+    {
+      "id": "L155-D09",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, Sharon C155-2, red first, selftest/arb-l155.test.ts, executes against the migrations: person_kind_records.person_id is DIJAGA in orang_lampiran with its guard trigger, and reklasifikasi_orang refuses an anonymised person and an unknown id alike, PERSON_UNKNOWN."
+    },
+    {
       "id": "L155-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-155 static, selftest/arb-l155.test.ts, reads the catalogue (pg_proc prosrc): no function but the helper itself reads memegang_peran_staf, and every one of the twelve card-context functions reads boleh_kartu_kelas."

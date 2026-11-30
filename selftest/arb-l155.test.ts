@@ -22,6 +22,11 @@
  *   L155-D07  what Aktivasi and readiness read for staff: staf_menunggu_peran(school) lists each staff person with no live
  *             role, as TANPA_PERAN (recorded staff, never a role) or BERAKHIR with the role's end; never a learner, never a
  *             person holding a live role; refused to a teacher
+ *   L155-D08  (Sharon C155-1) «never held a role» means a STAFF role: boleh_kartu_kelas and memegang_peran_staf read
+ *             role_assignments with role <> 'STUDENT'; and no STUDENT assignment can exist at all (role_assignments_role_check
+ *             refuses one, in replica mode too), so a learner can never carry a revoked STUDENT row; the count is 0
+ *   L155-D09  (Sharon C155-2) an anonymised person is given nothing new: person_kind_records.person_id is DIJAGA with its
+ *             guard trigger; reklasifikasi_orang on an anonymised person, and on an unknown id, is refused PERSON_UNKNOWN
  *   L155-S01  static: no card-context function calls memegang_peran_staf; each reads boleh_kartu_kelas (staf_menunggu_peran
  *             asks the live-role question itself and the card question through the helper)
  */
@@ -93,6 +98,23 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
         when ${ORANG("Guru Aktif L155")} then 'AKTIF' when ${ORANG(STAF_B)} then 'B' else 'lain' end || ':' || w.keadaan || ':' || (w.berakhir is not null)::text, ',' order by 1), '')
         from public.staf_menunggu_peran(${SEKOLAH}) w where w.person_id in (${ORANG(STAF_A)}, ${ORANG(STAF_B)}, ${ORANG("Guru Lalu L155")}, ${ORANG("Guru Berhenti L155")}, ${ORANG("Guru Aktif L155")})`),
     langkah("d07_guru", "guru", `select count(*)::text from public.staf_menunggu_peran(${SEKOLAH})`),
+    // D08: a STAFF role, never a STUDENT row
+    langkah("d08_murid", null, `select count(*)::text from public.role_assignments ra where ra.role = 'STUDENT'`),
+    `begin set local session_replication_role = replica;
+       insert into public.role_assignments (person_id, role, scope_node_id, institution_id, valid_until, revoked_at, revoked_reason)
+         values (${ORANG(STAF_A)}, 'STUDENT', ${G("kelas")}, ${SEKOLAH}, now() + interval '1 year', now(), 'L155-D08');
+       v := v || jsonb_build_object('d08_tulis', 'ok:written');
+     exception when others then v := v || jsonb_build_object('d08_tulis', sqlstate || ':' || sqlerrm); end;
+     set local session_replication_role = origin;`,
+    langkah("d08_saring", null, `select string_agg(p.proname || '=' || (p.prosrc ~ 'role\s*<>\s*''STUDENT''')::text, ',' order by p.proname)
+        from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('boleh_kartu_kelas', 'memegang_peran_staf')`),
+    // D09: an anonymised person, and an unknown id
+    orang("Anon L155"),
+    `update public.persons set anonymized_at = now() where id = ${ORANG("Anon L155")};`,
+    langkah("d09_anonim", "admin", `select public.reklasifikasi_orang((select p.id from public.persons p where p.display_name = 'Anon L155 ' || ${S("tag")}), 'LEARNER', 'Ternyata murid kelas 7')::text`),
+    langkah("d09_asing", "admin", `select public.reklasifikasi_orang(gen_random_uuid(), 'LEARNER', 'Ternyata murid kelas 7')::text`),
+    langkah("d09_daftar", null, `select coalesce((select o.kelas from public.orang_lampiran o where o.tabel = 'person_kind_records' and o.kolom = 'person_id'), 'tidak ada')
+        || '|' || exists (select 1 from pg_trigger t where t.tgname = '_l1f4_person_kind_records_person_id')::text`),
     // D06: the plant, inside the same transaction
     `begin execute $p$create or replace function public.boleh_kartu_kelas(p_person uuid) returns boolean language sql stable security definer
         set search_path = public, pg_temp as 'select not public.memegang_peran_staf(p_person)'$p$;
@@ -167,6 +189,18 @@ export const arbL155Tests: SelfTest[] = [
       `staf_menunggu_peran (person:state:has an end): ${daftar} (A:TANPA_PERAN:false, HENTI:BERAKHIR:true, LALU:BERAKHIR:true; never B, reclassified a learner, nor AKTIF, holding a live role)`);
     c.expect(!(h.d07_guru ?? "").startsWith("ok:"), `a teacher reading it: ${h.d07_guru} (refused)`);
     return "staf_menunggu_peran lists the school's staff with no live role: a recorded staff entry with none as TANPA_PERAN, a lapsed one as BERAKHIR with its end; never a reclassified learner or a live role; an admin's read, refused to a teacher";
+  }),
+  uji("L155-D08", (h, c) => {
+    c.expect(h.d08_murid === "ok:0", `STUDENT assignments in role_assignments: ${h.d08_murid} (0)`);
+    c.expect((h.d08_tulis ?? "").startsWith("23514:"), `a revoked STUDENT assignment written in replica mode: ${h.d08_tulis} (refused 23514, role_assignments_role_check)`);
+    c.expect(h.d08_saring === "ok:boleh_kartu_kelas=true,memegang_peran_staf=true", `the helpers read role <> 'STUDENT': ${h.d08_saring}`);
+    return "«never held a role» is a STAFF role: both helpers read role <> 'STUDENT', and role_assignments refuses a STUDENT row outright, so no learner carries one";
+  }),
+  uji("L155-D09", (h, c) => {
+    c.expect(tolak(h.d09_anonim, "PERSON_UNKNOWN"), `reclassifying an anonymised person: ${h.d09_anonim} (PERSON_UNKNOWN)`);
+    c.expect(tolak(h.d09_asing, "PERSON_UNKNOWN"), `reclassifying an unknown id: ${h.d09_asing} (PERSON_UNKNOWN, the same refusal)`);
+    c.expect(h.d09_daftar === "ok:DIJAGA|true", `person_kind_records.person_id in orang_lampiran: ${h.d09_daftar} (DIJAGA|true, with its guard trigger)`);
+    return "an anonymised person is given nothing new: person_kind_records.person_id is guarded, and reklasifikasi_orang refuses an anonymised person exactly as an unknown id (PERSON_UNKNOWN)";
   }),
   uji("L155-S01", (h, c) => {
     c.expect(h.s01_lama === "ok:", `functions still reading memegang_peran_staf: ${h.s01_lama} (none)`);
