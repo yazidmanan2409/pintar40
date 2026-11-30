@@ -150,11 +150,15 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
   return hasil;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- the database's own JSON, read as the repo's other db tests read it
-type Json = any;
+/** The shapes of the database's JSON these cases read (import_validate, import_preview); nothing else is assumed. */
+type Pasangan = { a: number; b: number; jenis?: string; keputusan?: string | null };
+type BarisCek = { ordinal: number; problems?: unknown[] };
+type Tanda = { ordinal: number; nama: unknown; diperiksa: unknown };
+type Cek = { ok?: boolean; rows?: BarisCek[]; kembar?: unknown; sama_persis?: unknown; pasangan?: Pasangan[];
+  nama_tanda?: Tanda[]; nama_sisa?: unknown };
 const ok = (x: string | undefined) => (x ?? "").startsWith("ok:");
-const json = (x: string | undefined): Json => { try { return JSON.parse((x ?? "").replace(/^ok:/, "")); } catch { return null; } };
-const masalah = (cek: Json, ordinal: number): string[] => ((cek?.rows ?? []).find((r: Json) => r.ordinal === ordinal)?.problems ?? []).map(String);
+const json = (x: string | undefined): Cek | null => { try { return JSON.parse((x ?? "").replace(/^ok:/, "")); } catch { return null; } };
+const masalah = (cek: Cek | null, ordinal: number): string[] => ((cek?.rows ?? []).find((r) => r.ordinal === ordinal)?.problems ?? []).map(String);
 
 const uji = (id: string, f: (h: Record<string, string>, c: Checks) => string): SelfTest => ({
   id, requires: ["db"],
@@ -178,14 +182,14 @@ export const arbL127Tests: SelfTest[] = [
   }),
   uji("L127-D02", (h, c) => {
     const cek = json(h.d03_cek);
-    const sitiDanRino = (cek?.pasangan ?? []).filter((p: Json) => [1, 2, 5, 6].includes(p.a) || [1, 2, 5, 6].includes(p.b));
+    const sitiDanRino = (cek?.pasangan ?? []).filter((p) => [1, 2, 5, 6].includes(p.a) || [1, 2, 5, 6].includes(p.b));
     c.expect(cek !== null && sitiDanRino.length === 0 && masalah(cek, 1).length === 0 && masalah(cek, 2).length === 0, `the two Siti Aminah (NIS 2001, 2002) and the two Rino (different dates): ${JSON.stringify(sitiDanRino)}; ${masalah(cek, 1)} / ${masalah(cek, 2)} (no pair, no refusal)`);
     return "a different NIS, or a different birth date, means different people: never «kembar», never a pair";
   }),
   uji("L127-D03", (h, c) => {
     const cek = json(h.d03_cek);
     c.expect(cek?.ok === true, `the file with pairs validates: ${h.d03_cek?.slice(0, 200)}`);
-    const p = (cek?.pasangan ?? []).map((x: Json) => `${x.a}-${x.b}:${x.jenis}:${x.keputusan ?? "null"}`).sort().join(",");
+    const p = (cek?.pasangan ?? []).map((x) => `${x.a}-${x.b}:${x.jenis}:${x.keputusan ?? "null"}`).sort().join(",");
     c.expect(p === "3-4:LAHIR:null,7-8:TANPA:null", `the pairs: ${p} (3-4:LAHIR, 7-8:TANPA, no choice yet)`);
     c.expect((h.d03_pratinjau ?? "").includes('"jenis": "LAHIR"') || (h.d03_pratinjau ?? "").includes('"jenis":"LAHIR"'), `the preview lists the pairs: ${h.d03_pratinjau?.slice(0, 160)}`);
     return "the same name and birth date, and the same name with nothing to tell them apart, are pairs awaiting a choice; the file validates and the preview lists them";

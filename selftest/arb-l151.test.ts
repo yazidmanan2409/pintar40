@@ -110,11 +110,15 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
   return hasil;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- the database's own JSON, read as the repo's other db tests read it
-type Json = any;
+/** The shapes of the database's JSON these cases read (import_validate, import_preview); nothing else is assumed. */
+type Pasangan = { a: number; b: number; jenis?: string; keputusan?: string | null };
+type BarisCek = { ordinal: number; problems?: unknown[] };
+type Tanda = { ordinal: number; nama: unknown; diperiksa: unknown };
+type Cek = { ok?: boolean; rows?: BarisCek[]; kembar?: unknown; sama_persis?: unknown; pasangan?: Pasangan[];
+  nama_tanda?: Tanda[]; nama_sisa?: unknown };
 const ok = (x: string | undefined) => (x ?? "").startsWith("ok:");
-const json = (x: string | undefined): Json => { try { return JSON.parse((x ?? "").replace(/^ok:/, "")); } catch { return null; } };
-const masalah = (cek: Json, ordinal: number): string[] => ((cek?.rows ?? []).find((r: Json) => r.ordinal === ordinal)?.problems ?? []).map(String);
+const json = (x: string | undefined): Cek | null => { try { return JSON.parse((x ?? "").replace(/^ok:/, "")); } catch { return null; } };
+const masalah = (cek: Cek | null, ordinal: number): string[] => ((cek?.rows ?? []).find((r) => r.ordinal === ordinal)?.problems ?? []).map(String);
 const KARAKTER = "display_name contains invisible or control characters";
 
 const uji = (id: string, f: (h: Record<string, string>, c: Checks) => string): SelfTest => ({
@@ -155,7 +159,7 @@ export const arbL151Tests: SelfTest[] = [
     const cek = json(h.d03_cek);
     c.expect(cek?.ok === true, `«Citra 123 <b>» is flagged, not refused: ${h.d03_cek?.slice(0, 200)}`);
     const p = json(h.d03_pratinjau);
-    const tanda = (p?.nama_tanda ?? []).map((x: Json) => `${x.ordinal}:${String(x.nama).startsWith("Citra 123 <b>")}:${x.diperiksa}`).join(",");
+    const tanda = (p?.nama_tanda ?? []).map((x) => `${x.ordinal}:${String(x.nama).startsWith("Citra 123 <b>")}:${x.diperiksa}`).join(",");
     c.expect(tanda === "1:true:false" && Number(p?.nama_sisa) === 1, `the preview's flagged names: ${tanda}, ${p?.nama_sisa} left (1:true:false, 1)`);
     c.expect(!ok(h.d03_catat_tahan) && (h.d03_catat_tahan ?? "").includes("NAMES_UNCHECKED"), `«Catat» with a name unchecked: ${h.d03_catat_tahan} (NAMES_UNCHECKED)`);
     c.expect(!ok(h.d03_guru), `a teacher confirming: ${h.d03_guru} (refused)`);
