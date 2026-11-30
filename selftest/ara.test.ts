@@ -77,7 +77,7 @@ export const araTests: SelfTest[] = [
       // L-86, L-103, L-106: the words exist
       for (const k of ["sertifikat.buka_periksa", "sertifikat.a4.judul", "sertifikat.menggantikan"]) c.expect(ada(k), `no ${k}`);
       // three facts (ruling 96): the learner's lines exist
-      for (const k of ["sertifikat.fakta.terbit", "sertifikat.fakta.dihitung_ulang", "sertifikat.fakta.dikonfirmasi"]) c.expect(ada(k), `three facts: no ${k}`);
+      for (const k of ["sertifikat.fakta.terbit", "sertifikat.fakta.dihitung_ulang", "sertifikat.fakta.dihitung_ulang_jumlah", "sertifikat.fakta.dikonfirmasi"]) c.expect(ada(k), `three facts: no ${k}`);
       return c.verdict("AR-A's words and its one authority: the check sentence claims no validity (L-68), Siapkan says «lulus Uji Penguasaan» (L-82), "
         + "the reissue table never says «never recalculated» (L-70), the panel has its own heading (L-108), the decided line names whose (L-109), the certificate "
         + "page reads keadaanSertifikat (L-44/L-16), the list maps each certificate through its own sitting (L-66) and reads the review in three states");
@@ -212,6 +212,23 @@ export const araTests: SelfTest[] = [
         c.expect(!/masih berlaku/.test(d1), "L-68: under review, the learner's page says «masih berlaku»");
         c.expect(d1.includes(fakta1) && d1.includes(fakta2) && d1.includes(kata("sertifikat.ditinjau.arti", "id")),
           `three facts: under review the holder's page does not state the original and the recalculated counts: «${d1.slice(d1.indexOf("Semua sertifikat"), d1.indexOf("Semua sertifikat") + 500)}»`);
+        // Sharon a223bb3c (owner ruling 112): an integrity reviewer lowers the sitting's evidence after issue. The read gives no
+        // verdict (null), and the learner's page shows the recalculated count alone: never «Belum lulus» beside it, and nothing
+        // of the integrity action (L-134)
+        psql(`begin; set local session_replication_role = replica;
+          insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
+          select s.id, s.institution_id, 'OFFICIAL', 'PREVIEW', 'ARA-A01 diturunkan setelah terbit (uji)', s.person_id
+            from public.assessment_sessions s where s.id = ${lit(s1)}; commit`);
+        try {
+          const kTurun = await bacaKoreksi();
+          const jumlah = kata("sertifikat.fakta.dihitung_ulang_jumlah", "id").replace("{b_baru}", String(asli.b - 1)).replace("{t_baru}", String(asli.t - 1));
+          const dTurun = teks(await halaman(`/belajar/${t1}/sertifikat`));
+          c.expect(kTurun.lulus === null, `ruling 112: after an integrity override the read gives lulus ${JSON.stringify(kTurun.lulus)}, expected null`);
+          c.expect(dTurun.includes(jumlah) && !dTurun.includes(kata("sertifikat.fakta.keputusan.BELUM", "id")) && !/integritas/i.test(dTurun),
+            `ruling 112: after an integrity override the holder's page does not show the count alone (no «Belum lulus», no integrity wording): «${dTurun.slice(dTurun.indexOf("Semua sertifikat"), dTurun.indexOf("Semua sertifikat") + 500)}»`);
+        } finally {
+          psql(`begin; set local session_replication_role = replica; delete from public.evidence_class_overrides where session_id = ${lit(s1)}; commit`);
+        }
         // Sharon C3b / Daisy §12: two corrections, and no certificate surface says «satu soal» / «one question»
         const kue = (siswa as unknown as { kue: Map<string, string> }).kue;
         kue.set("pintar-lang", "en");

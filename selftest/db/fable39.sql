@@ -29,7 +29,7 @@
 --   D2R-H04  STANDALONE, the same, on a sitting with sections below the mark
 --   D2R-H05  both: session_outcome carries the counts and the decision, and no per-objective mastery
 --   D2R-H07  both: hasil_koreksi_saya carries no correction reason; AR-A R1/R2: lulus is sertifikat_hasil_lulus (not without
---            official evidence), dikonfirmasi is CONFIRMED and not questioned (sertifikat_dipersoalkan)
+--            official evidence: null, ruling 112), dikonfirmasi is CONFIRMED and not questioned (sertifikat_dipersoalkan)
 --   D2R-H12  PINS: Pemetaan Awal's reading map keeps its levels and reasons; the Uji Cepat's review keeps its explanations
 --   D2R-H14  the disclosure follows the sitting's captured policy, not a later edit of the policy row
 --   D2R-H16  session_answers returns no correctness, key or explanation (by its result type), and none of a finished certifying sitting
@@ -441,8 +441,35 @@ begin
       set local session_replication_role = origin;
       perform selftest.as_user(SISWA);
       v_j := public.hasil_koreksi_saya(v_post);
-      if (v_j ->> 'lulus') is distinct from 'false' then
-        v_probs := selftest.f39_note(v_probs, 'D2R-H07', format('R1: a certifying sitting without official evidence reads lulus %s, expected false (the pass rule restated, not sertifikat_hasil_lulus)', coalesce(v_j ->> 'lulus', 'null')));
+      -- RESTATED (Sharon a223bb3c, owner ruling 112): with the evidence no longer OFFICIAL the read gives no verdict at all
+      -- (null): never «Belum lulus» beside a count the learner passed, and never the reason
+      if jsonb_typeof(v_j -> 'lulus') is distinct from 'null' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', format('R1: a certifying sitting without official evidence reads lulus %s, expected null (no verdict once the evidence is not OFFICIAL)', coalesce(v_j ->> 'lulus', 'absent')));
+      end if;
+      raise exception 'f39-ara-r1-batal';
+    exception when others then
+      set local session_replication_role = origin;
+      if sqlerrm <> 'f39-ara-r1-batal' then v_probs := selftest.f39_note(v_probs, 'D2R-H07', 'R1 could not be set up: ' || left(sqlerrm, 160)); end if;
+    end;
+    -- the same reached the way a real holder reaches it (Sharon a223bb3c): an integrity reviewer's override, after issue,
+    -- lowering the sitting's evidence class (20270112110000). The read gives no verdict (null) and says nothing of why.
+    begin
+      perform selftest.as_owner();
+      set local session_replication_role = replica;
+      insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
+        select s.id, s.institution_id, 'OFFICIAL', 'PREVIEW', 'f39 AR-A R1 (uji): diturunkan setelah terbit', s.person_id
+          from public.assessment_sessions s where s.id = v_post;
+      set local session_replication_role = origin;
+      if public.effective_evidence_class(v_post) <> 'PREVIEW' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', 'R1: the override fixture did not lower the effective evidence class');
+      end if;
+      perform selftest.as_user(SISWA);
+      v_j := public.hasil_koreksi_saya(v_post);
+      if jsonb_typeof(v_j -> 'lulus') is distinct from 'null' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', format('R1: after an integrity override, the read gives lulus %s, expected null', coalesce(v_j ->> 'lulus', 'absent')));
+      end if;
+      if v_j::text ~* '(override|integrit|evidence_class|PREVIEW|OFFICIAL|alasan|reason)' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', 'R1: after an integrity override, the read names the reason: ' || v_j::text);
       end if;
       raise exception 'f39-ara-r1-batal';
     exception when others then
