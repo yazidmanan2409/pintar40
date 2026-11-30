@@ -11,3 +11,4 @@
 | Day (UTC window) | In | Out | of which relays | Crossings | Notes |
 |---|---|---|---|---|---|
 | 29 Nov 22:00 – 23:59 (30 Nov 05:00–06:59 WIB) | ~25 | ~36 (4 of them resume messages) | ~15 | 3 | AR-A from pre-build to candidate; approximate, counted after the fact |
+| 30 Nov 00:00 – (07:00 WIB –) | running | | | | the coordination rule is applied: decide, don't forward |

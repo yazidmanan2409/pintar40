@@ -240,3 +240,9 @@ Bob paces the work. The usage allowance is shared by every session.
   - **The local full pre-flight was VOID** (8.9 GB free against a 10 GB minimum, and an unstable runner). CI is the verdict: ci and journeys are dispatched on `89e6dbb9`; the `7ff34b3b` runs were cancelled as superseded.
   - Z-UX dispatches A1/A2 against `89e6dbb9`.
   - Next: CI and journeys from the API, the diff accounting, then Sharon, then Daisy.
+- **Z-UX A1/A2 on the AR-A candidate product** (00:01Z): local on `89e6dbb9`, harness `fcb50dba`, evidence at `8e1d33b7`.
+  - 21/21 green. A2 is 4/4, at the L-106 routes.
+  - The plant is red on `publik_api` and on J7-1.
+  - A harness false red (it took the first number on the page) is fixed by reading «Nomor sertifikat».
+  - **`89e6dbb9..256a4d92` is a docs-only diff** (SWEEP-L8.md, 2 lines), so the evidence holds for `256a4d92`; no extra CI dispatch.
+  - CI run 46325532746 is pending.
