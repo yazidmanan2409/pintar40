@@ -132,3 +132,28 @@ To be completed when they finish.
   - Against the real file: `.text()` is red, a kept buffer is red, and 3bf9b93a's code is green.
 - **It adds a test file only.** The builder reports lint at 0 errors, tsc clean and the static set at 1040/0.
 - **The expected pushed delta from f8187e32 is 8 commits, with no migration file**, so the six shas should be unchanged. I'll verify all of this on the pushed head.
+
+## 11 · The pushed head 24242f6b4b1cf8b6b6d5bde31e4fe1328262e287: the diff verified; ci and journeys running (2026-11-30 ~21:05Z)
+- **The head:** `origin/ar79/ar-b` = 24242f6b, a fast-forward from f8187e32.
+  - **Main c9a7203b is included**, so no update-branch is needed.
+  - PR 40's head is 24242f6b, `mergeable_state: blocked` (waiting on required checks and review).
+- **The diff from f8187e32:** 7 commits and 9 files, +79/−25, exactly as stated.
+  - **No file under `supabase/`, `.github`, `CLAUDE.md` or `.claude`.**
+  - **The six AR-B migration shas, recomputed at 24242f6b, are unchanged:** 910970c8…, fbdbf056…, 0a2556d6…, 87f81e2f…, b5064e58…, 7889d56d….
+- **The changes, file by file:**
+  - **`FormAktivasi.tsx`: ACCEPTED.**
+    - The effect is gone. `pilihKelas` is derived while the page draws: the requested class while it is still listed, otherwise the first.
+    - The multi-class run sends `kelasBanyak = kelas.filter(banyak)`, which ignores stale selections.
+    - «All selected» uses `kelasBanyak`.
+    - `<a>` becomes `<Link>`.
+    - The L-142 reset behaviour is kept, and stale IDs are never sent. The server authorises each class anyway.
+  - **`TautanBerkas.tsx`: ACCEPTED.** It runs `await r.arrayBuffer().catch(() => null)` before reading the status. The body is discarded and the answer stays no-store. L142-S06 pins the rule: `.json()`, `.text()` and a kept buffer are each red.
+  - **The journeys (`journey.mjs`, `staging/journey.mjs` and `b8-jalan.mjs`): ACCEPTED.**
+    - They read the card's number and PIN from the card sheet (`.pin-akt-lembar dd.pin-num`), never the row.
+    - **The screenshot mask now covers the sheet's numbers too,** so no PIN appears in a capture.
+    - J2.20 expects Daisy's L-117 sentence word for word.
+  - **`arb-l127` and `arb-l151` tests:** typed shapes instead of `any`. **`manifest.json`:** the L142-S06 row.
+- **ci and the journeys on 24242f6b,** read from the API at 20:58:14Z:
+  - ci 46510985303 (pull_request): in progress;
+  - journeys 46511478828 (workflow_dispatch): in progress.
+- **FINAL on 24242f6b,** once both are read green from the API. The two cases the builder couldn't run locally are F22-K06 (app-suite order) and BD11 (Firefox). Both are decided in ci and the journeys.
