@@ -54,3 +54,21 @@
 - Then the delta to me, and **required: ci and journeys green on the new head** (API conclusion).
 
 Could reasonably have been anticipated: R1, yes. The plan named the helper, and the build restated it.
+
+---
+
+## Addendum: delta 9e4c2f7d..5c7f2f5d5e9c61689d57b1bda133877cdc8a6343 (2026-11-30 ~02:50Z)
+**The delta:** two commits, red-first 35400b62 and the fix 5c7f2f5d. Five files: `selftest/db/fable39.sql`, two plants, `plants.json`, and migration 20270127100000, corrected in place. That is acceptable: the migration is unmerged and has been applied nowhere but CI and local resets. Its new sha256 begins `753f8a9a74e35722`, matching Second Eye's value.
+
+- **R1, MET.** `'lulus', public.sertifikat_hasil_lulus(p_session)`: the one rule, with its official-evidence and captured-purpose conditions.
+  - D2R-H07 covers it: evidence reclassified to PREVIEW must read false.
+  - Plant d2r-17 restores the inline rule and is caught.
+- **R2, MET.** `dikonfirmasi` = the latest CONFIRMED review **and not** `sertifikat_dipersoalkan(sertifikat_sesi_kini(p_session))`, which matches the panel's `keadaan`.
+  - The test sets the result below the mark, asserts the helper questions the certificate, and then requires false.
+  - Plant d2r-18 is caught.
+- **The noted grant is restored.** `sertifikat_koreksi_pratinjau` is back to `authenticated` only, revoked from `public, anon, service_role`, exactly as in 20270113110000. Its one caller is the signed-in panel.
+- **The consequence Second Eye flagged is ACCEPTED.** A recalculated certificate from a certifying Asesmen Mandiri now shows fact 2 from the same rule as its own standing, where before it showed nothing. That is the intended effect of one rule; no words change.
+
+**Verdict: the delta PASSES on the code.** **Required:**
+- ci 46341969848 and journeys 46341973059 on 5c7f2f5d green, from the API conclusion;
+- then the freeze declared at **this exact sha**. A further change means a new delta to me.
