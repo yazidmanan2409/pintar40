@@ -304,3 +304,10 @@ Bob paces the work. The usage allowance is shared by every session.
     - `898649fd`: 46331721796 and 46331725409.
   - Fresh ci and journeys on `64243877` were dispatched at about 00:56Z.
   - (c) confirmed: S21j's product case runs on the bare address.
+- **`64243877`** (Bob read the API at 01:43Z):
+  - ci 46331820866: success, 01:29:55Z;
+  - **journeys 46331823553: failure**, 01:29:23Z. The only failure was the S21j comparison plant, NOT caught: the observer's microtask raced React's commit, and the product still failed closed. Every product check held.
+- **Fix, journey only:** a `getAttribute` patch. The candidate is now **`9e4c2f7d`**; Bob verified that its diff from `4f77bd34` touches only `audit/journey.mjs`.
+  - ci 46336151347 and journeys 46336154473 are running.
+  - Sharon is told the plant mechanism changed.
+- **Z-UX:** its run 46326260166 targets the superseded `256a4d92`. It is told to stop on it and run A1/A2 on the frozen head, restated for no-print-on-replacement.
