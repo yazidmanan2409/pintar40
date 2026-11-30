@@ -318,3 +318,20 @@ Bob paces the work. The usage allowance is shared by every session.
   - Z-UX cancelled its stale run 46326260166 and waits for the freeze (A1/A2 read the screen only, so no restatement is needed);
   - no new ledger finding: S21j(b) is an AR-A build regression found and fixed within AR-A (ruling 110), not an audit finding.
   - The driver is re-armed for 04:00Z.
+- **AR-A FROZEN at `9e4c2f7de4b246f9362538dfcb973dc9e320b28e`** (Second Eye, 02:18Z).
+  - **Bob verified at 02:22Z:**
+    - ci 46336151347: **success**, 02:12:17Z;
+    - journeys 46336154473: **success**, 02:11:38Z (both from the API; head_sha matches);
+    - ls-remote matches;
+    - 12 commits on main `a72203d8`;
+    - 92 files (24 code and docs plus 68 sweep captures);
+    - no `.github`, `*-request.txt`, `config.toml` or dependency file touched;
+    - the migration's sha256 `f0b72dd7…fb7a` was recomputed and matches;
+    - 312 migrations.
+  - CI's full run is the pre-flight (Bob's 23:38Z ruling; the local run was void).
+  - **Evidence:** `ar79/ar-a-evidence` 2fcc75da, FREEZE-EVIDENCE.md.
+  - **§4 under way:**
+    - Z-UX A1/A2 dispatched at 02:24Z;
+    - Sharon's verification sent by Second Eye at 02:23Z;
+    - Daisy's at 02:26Z.
+  - No merge without the owner.
