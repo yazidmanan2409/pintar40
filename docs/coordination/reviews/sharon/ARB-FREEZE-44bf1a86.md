@@ -123,3 +123,12 @@ To be completed when they finish.
 - **TautanBerkas (3bf9b93a):** it discards the body with `await r.arrayBuffer().catch(() => null)`, never `.json()` or `.text()`. That is one of the two forms I named, so no change is needed.
   - **Requested:** a red-then-green addition to L142-S06 that pins «release only by `arrayBuffer` (discarded) or `body.cancel`», red on `.json()` or `.text()`.
 - **These are the builder's local runs.** Verification still waits for the pushed head, the diff, the shas and ci plus journeys from the API.
+
+## 10 · The L142-S06 pin, local commit 24242f6b (Second Eye 20:53Z; not pushed)
+- **What it does:**
+  - the read-url probe must release the body only with a discarded `await r.arrayBuffer()` or `r.body?.cancel()`;
+  - `= await r.arrayBuffer()` (keeping it), `.json()` and `.text()` are refused;
+  - there are two plants inside the test.
+  - Against the real file: `.text()` is red, a kept buffer is red, and 3bf9b93a's code is green.
+- **It adds a test file only.** The builder reports lint at 0 errors, tsc clean and the static set at 1040/0.
+- **The expected pushed delta from f8187e32 is 8 commits, with no migration file**, so the six shas should be unchanged. I'll verify all of this on the pushed head.
