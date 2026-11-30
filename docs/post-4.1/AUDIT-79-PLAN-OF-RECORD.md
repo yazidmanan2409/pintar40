@@ -445,3 +445,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - **Stated limit:** the override page was judged from the code and ARA-A01's page assertions; there is no capture of it.
   - O-1 to O-3 are carried to **AR-G**.
 - **Open before the owner's request: Z-UX A1/A2 only.**
+- **Ruling 116 (05:40Z):** the owner authorises the merge and staging once A1/A2 pass. **PR [#36](https://github.com/yazidmanan2409/pintar40/pull/36) opened** at 05:42Z: `ar79/ar-a` `a1536604` → main `a72203d8`.
+  - Opening it started ci 46361406055 (its `proof` job reuses the proof of the unchanged code).
+  - `mergeable_state: blocked` while that runs.
+  - No merge before A1/A2 pass, and before staging step 0 and BEFORE.
