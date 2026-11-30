@@ -35,3 +35,6 @@ The waste is **stale messages, not only many messages.** This leads to P2 in PRO
     - no push while runs are in flight;
     - Bob checks ls-remote before every instruction, and does not relay direct exchanges.
   - **Measured from this record:** crossings, cancelled run pairs and freeze re-dos per batch. The AR-A baseline is 3 crossings, 4 cancelled pairs and 5 head moves after the first freeze.
+- **30 Nov 11:45Z: a CHANGE IN CONDITIONS for the comparison.** The owner approved a direct line between Daisy and Second Eye now, ahead of H1 (ruling 109's 11 Dec). Sharon already had a direct line to Second Eye.
+  - Counts from here are tagged «post-direct-line».
+  - Bob relays only gates, disagreements and owner matters. The relay count should fall; any crossing involving Daisy is noted.

@@ -522,3 +522,4 @@ Bob paces the work. The usage allowance is shared by every session.
   - A check fails if «available now» returns; 1,260 site checks pass.
   - 110 handbook «4.2» references are listed for the handbook step.
   - **Paused** on the owner's word.
+- **Direct line Daisy ↔ Second Eye** (owner, 11:45Z). Bob is copied only on gates, disagreements and owner matters. The H0 log is noted.
