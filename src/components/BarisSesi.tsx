@@ -69,8 +69,11 @@ export default function BarisSesi({
           s("sesi.bukan_anda")
         )}
       </span>
-      {/* DAISY-20: Akun saya — the PINTAR ID and card — for the reader the strip names, a staff reader and never a
-          learner (C17). W3.5: it lives in the account menu now, with Laporan saya and «Keluar dari semua perangkat…». */}
+      {/* DAISY-20: Akun saya — the PINTAR ID and card — for the reader the strip names; W3.5: it lives in the account
+          menu, with Laporan saya and «Keluar dari semua perangkat…». AR-B L-113 (Daisy's ARB-KATA): a strip without a
+          name (a learner) links «Akun saya» too, beside «Bukan akun Anda? · Keluar», so «ubah nanti di Akun saya» is a
+          promise a learner can keep; the page itself decides what a learner sees there (no PINTAR ID, no card) */}
+      {nama ? null : <a className="pin-sesi-akun" href="/akun">{s("sesi.akun")}</a>}
       <form action="/keluar" method="post">
         <button type="submit" className="pin-sesi-keluar" aria-describedby={idKet} data-tip-host="">
           {/* W3.3: Daisy's 08 row — «Keluar» is the quiet button with the log-out icon (one meaning per icon) */}

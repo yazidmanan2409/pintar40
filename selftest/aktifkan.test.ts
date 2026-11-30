@@ -433,15 +433,19 @@ export const aktifkanTests: SelfTest[] = [
         });
       }
 
-      // 4. THE DOOR TO AKUN SAYA IS ON A STAFF STRIP ONLY: it is drawn with
-      //    the name, and a learner's strip never carries a name (S15)
+      // 4. THE STAFF DOOR TO AKUN SAYA IS THE NAME'S MENU: it is drawn with
+      //    the name, and a learner's strip never carries a name (S15).
+      //    RESTATED FOR AR-B L-113 (Daisy's ARB-KATA): a strip without a name links «Akun saya» too (a plain link, no
+      //    menu); C17 still holds, because the page draws a learner no PINTAR ID and no card (part 1 above)
       const strip = code(baca1(repoRoot, "src", "components", "BarisSesi.tsx"));
       // RESTATED FOR W3.5 (Batch 2, JQ2(a)): the door to Akun saya is in the account menu, which BarisSesi draws only in the
       // branch that has the staff name; the menu itself is MenuAkun's, and it holds the /akun item
       const menuAkun = code(baca1(repoRoot, "src", "components", "sesi", "MenuAkun.tsx"));
       c.expect(/\{nama \? \([\s\S]*?<MenuAkun locale=\{locale\} nama=\{nama\}>[\s\S]*?\) : \(\s*s\("sesi\.bukan_anda"\)\s*\)\}/.test(strip)
         && /<a role="menuitem" className="pin-menu-butir" href="\/akun" tabIndex=\{-1\}>\{s\("sesi\.akun"\)\}<\/a>/.test(menuAkun),
-        "the door to Akun saya is drawn without the staff name");
+        "the staff door to Akun saya is drawn without the staff name");
+      c.expect(/\{nama \? null : <a className="pin-sesi-akun" href="\/akun">\{s\("sesi\.akun"\)\}<\/a>\}/.test(strip),
+        "a strip without a name has no plain link to «Akun saya» (AR-B L-113)");
       c.expect(/nama=\{namaUntukStrip\(v\.displayName, p\)\}/.test(code(baca1(repoRoot, "src", "components", "SesiSaya.tsx"))), "the strip's name is not the staff-only rule's");
 
       // 5. NO WORD ABOUT A CARD WHERE A LEARNER OR AN INTAKE READS: the
@@ -459,8 +463,8 @@ export const aktifkanTests: SelfTest[] = [
         "no PINTAR-ID screen reaches a learner (C17): Akun saya returns the refusal page for anyone without a staff role before it " +
         "draws the one component that asks for the card, and STUDENT is not a staff role; the card is requested in exactly two places, " +
         "Akun saya and the wizard's welcome inside `if (keadaan.staf)`, which reports no card otherwise; RENDERED in both languages, a " +
-        "learner-only account's welcome has no ID, no QR and no word about a card; the door to Akun saya is drawn only with the " +
-        "staff-only name; and no wizard step, intake name list or approval line mentions a card or a PINTAR ID",
+        "learner-only account's welcome has no ID, no QR and no word about a card; the staff door to Akun saya is the " +
+        "staff-only name's menu, and a strip without a name links the page plainly (AR-B L-113, RESTATED); and no wizard step, intake name list or approval line mentions a card or a PINTAR ID",
       );
     },
   },

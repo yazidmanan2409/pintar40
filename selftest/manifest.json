@@ -3686,7 +3686,7 @@
     {
       "id": "DAISY-20-C17-01",
       "runner": "static",
-      "proves": "DAISY-20, C17: no PINTAR-ID screen reaches a learner. /akun returns the refusal page for a reader with no staff role before drawing AkunSaya, the only component that requests the card besides the wizard's welcome, which asks inside `if (keadaan.staf)` and reports TIDAK_ADA otherwise; STUDENT is not in PERAN_STAF; RENDERED in both languages, a learner-only account's welcome has no ID, no QR and no card word; the «Akun saya» door is drawn only with the staff-only strip name (S15); no wizard step, intake name-list or approval line mentions a card or a PINTAR ID"
+      "proves": "DAISY-20, C17: no PINTAR-ID screen reaches a learner. /akun returns the refusal page for a reader with no staff role before drawing AkunSaya, the only component that requests the card besides the wizard's welcome, which asks inside `if (keadaan.staf)` and reports TIDAK_ADA otherwise; STUDENT is not in PERAN_STAF; RENDERED in both languages, a learner-only account's welcome has no ID, no QR and no card word; the staff «Akun saya» door is the staff-only strip name's menu (S15), and a strip without a name links /akun plainly (AR-B L-113, restated); no wizard step, intake name-list or approval line mentions a card or a PINTAR ID"
     },
     {
       "id": "DAISY-20-NAMA-01",
