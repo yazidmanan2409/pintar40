@@ -393,3 +393,9 @@ Bob paces the work. The usage allowance is shared by every session.
     - red first: the override case, PREVIEW expecting null, and a plant on the OFFICIAL guard;
     - then the delta to Sharon, ci and journeys, a re-freeze, and Daisy's one string.
   - Sent to Second Eye at 04:11Z. **The `5c7f2f5d` freeze is superseded for the merge request.**
+- **Sharon, 04:21Z: the delta `5c7f2f5d..3ed0df69` PASSES on the code.**
+  - migration sha `690e7994…`;
+  - the OFFICIAL guard, otherwise null, with no reason;
+  - the page shows the count alone;
+  - d2r-19 and d2r-17 caught.
+  - **Required:** ci 46352279715 and journeys 46352284368 green, then the freeze at exactly `3ed0df69` (it supersedes the `5c7f2f5d` FINAL; the merge conditions stand).
