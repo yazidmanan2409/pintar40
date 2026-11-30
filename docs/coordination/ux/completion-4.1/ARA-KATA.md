@@ -223,3 +223,19 @@ I'll check them at Daisy's verification of the built batch.
 - **It carries no verdict, no reason and nothing of the integrity action.** That is right: the learner hears of an integrity review only through its own process (B3's principle), never through a certificate line.
 - **The page stays true:** the state banner above it reads «Sedang ditinjau», fact 3 «tetap berlaku» can't show (R2), and the count is a plain fact.
 - **On the refreeze I'll check:** that this fixture's screen shows the review banner and the count with no verdict word.
+
+## 18 · Fact 3 on a replacement certificate (Z-UX A1; Bob, 30 Nov 04:31Z; head `3ed0df69`)
+
+**The case:** after a reissue, the replacement (…/00002) shows «Sekolah Anda sudah meninjaunya: sertifikat ini tetap berlaku.», inherited from the certificate it replaced, because R2's «dikonfirmasi» is read per sitting.
+
+**My judgement: misleading on the replacement, whatever the semantics (ii).**
+- «sertifikat **ini** **tetap** berlaku» says *this* certificate went through a review and came out still valid. The replacement never went through one: it was issued afterwards. «tetap» claims a continuity the replacement doesn't have.
+- The fact the learner needs is already on the page: the replacement is valid (no banner), and «Menggantikan sertifikat {nomor}.» says where it came from.
+
+**The words: none new. The line simply doesn't show on a replacement.**
+- Fact 3 «dikonfirmasi» belongs to the certificate the decision was made on. It shows only when **this** certificate's own latest review was decided CONFIRMED and it is not questioned (R2), never by inheritance through the session.
+- **Facts 1 and 2 stay on the replacement.** They are about the result, not the certificate, and the replacement carries the same result (`sertifikat.ganti.arti`: «dengan hasil yang sama»). So «Diterbitkan atas hasil … · Lulus.» and the recalculation line remain true there.
+- **On the replaced certificate** (…/00001), fact 3 doesn't show either. Its state is «Digantikan», and its banner already says so.
+- **A replacement later questioned and confirmed in its own right** shows fact 3, by the same per-certificate rule.
+
+**The test:** reissue after a confirmed review. The replacement's page shows facts 1 and 2, «Menggantikan …», and no «tetap berlaku».
