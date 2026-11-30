@@ -4,7 +4,7 @@
  *  SEC-G01  scripts/guard/sensitive-scan.mjs, executed on planted text: every class it exists for is refused (red)
  *           and every public-on-purpose shape is let through (green). Planted values are BUILT at run time from
  *           pieces, so this file holds no secret shape of its own and the tree scan does not flag it.
- *           Red: a private-key header; GitHub, AWS, Supabase, Stripe, Slack, Google, Resend and npm tokens; a JWT
+ *           Red: a private-key header; GitHub, AWS, Supabase, Stripe, Slack, Google, Resend, Anthropic and npm tokens; a JWT
  *           granting service_role from a real project; a database URL with a password on a real host; a secret
  *           assigned in an env file; a credential inside a synthetic fixture directory (never allowed by path); a
  *           personal address; a plausible NIK; an undeclared answer-key package, including one under audit/fixtures
@@ -76,6 +76,8 @@ export const secguardTests: SelfTest[] = [
         ["token-slack", "kredensial", "ops/notify.sh", `curl -H "Authorization: Bearer ${"xo" + "xb-" + isi(24)}"`],
         ["kunci-google", "kredensial", "src/maps.ts", `const g = "${"AI" + "za" + isi(35)}";`],
         ["kunci-resend", "kredensial", "src/mail.ts", `const r = "${"re" + "_" + isi(10) + "_" + isi(20)}";`],
+        ["kunci-anthropic", "kredensial", "scripts/api/run.sh", `curl -H "x-api-key: ${"sk-" + "ant-" + "api03-" + isi(40)}"`],
+        ["kunci-anthropic", "kredensial", "docs/notes.md", `admin key ${"sk-" + "ant-" + "admin01-" + isi(40)}`],
         ["token-npm", "kredensial", ".npmrc", `//registry.npmjs.org/:_authToken=${"np" + "m_" + isi(36)}`],
         ["jwt-layanan", "kredensial", "src/admin.ts", `const svc = "${jwt({ iss: "supabase", ref: "abcdefghijklmnopqrst", role: "service_role" })}";`],
         ["url-db-berkata-sandi", "kredensial", "scripts/db.sh", `psql "${"postgres" + "ql://postgres.abc:" + isi(20) + at + "aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres"}"`],
@@ -117,6 +119,7 @@ export const secguardTests: SelfTest[] = [
         ["a stand-in token", "selftest/x.test.ts", `const T = "${"sbp_" + "standin_token_never_printed_0123456789"}";`],
         ["a localhost database URL", ".github/workflows/x.yml", `DB: ${"postgres" + "ql://postgres:postgres" + at + "127.0.0.1:54322/postgres"}`],
         ["a secret read from the environment", ".env.example", `RESEND_API_KEY=\${RESEND_API_KEY}`],
+        ["the Anthropic key variable read from the environment", "scripts/api/run.sh", `curl -H "x-api-key: \${PINTAR_ANTHROPIC_KEY}"`],
         ["a workflow secret reference", ".github/workflows/y.yml", "TOKEN: ${{ secrets.VERCEL_TOKEN }}"],
         ["a declared synthetic package", "audit/fixtures/pd-uji-bab1.paket.json", `{${tanda()}}`],
         // F-4: code that merely mentions is_correct, as src/, selftest/ and supabase/ do (at most twice per file)
