@@ -603,11 +603,11 @@ select count(*) as persons_total from public.persons;
   - No migration.
 - **Still open from L-151: C151-2** (the `$`-patterns in the name substitution on the intake screen) was not in this delivery.
 
-### C142-1 (required, blocking): `aktivasi`'s origin check breaks the production deploy smoke. P-142-1's placement in AR-B is accepted, with conditions (2026-11-30 ~14:10Z)
+### ~~C142-1 (required, blocking): `aktivasi`'s origin check breaks the production deploy smoke.~~ (The premise was wrong; see the correction below. C142-1 stands as defence in depth.) P-142-1's placement in AR-B is accepted, with conditions (2026-11-30 ~14:10Z)
 - **~~The builder's case decision, ACCEPTED~~ → accepted in principle, but the order is wrong.**
   - At 10448def, `POST /api/akun/aktivasi` checks `asalSendiri` **before** it authenticates.
   - `asalSendiri` refuses a request with neither `Origin` nor `Sec-Fetch-Site`.
-  - `deploy-vercel-production.yml` (lines 592–599) POSTs to that route anonymously with `curl`, which sends no Origin, and **requires 401**. It would now get **403**, and the production deploy's functional step would fail.
+  - `deploy-vercel-production.yml` (lines 592–599) POSTs to that route anonymously with `curl`, which sends no Origin, and **requires 401**. ~~It would now get **403**, and the production deploy's functional step would fail.~~ (Wrong: the proxy answers it 401 first. See the correction below.)
   - **Required:**
     - authenticate first, so an anonymous caller still gets 401 as before;
     - then check the origin before anything is read from the body or written, so a signed-in caller from another origin gets 403 and nothing is made;
@@ -643,3 +643,16 @@ select count(*) as persons_total from public.persons;
 - **Evidence (the builder's local runs; I read the code):** the static set at 1021/0, and the l151 and l127 journeys K1–K3 green.
 - **L-151 is MET on database and code.** It closes on Daisy's PASS and required: ci and journeys green on the freeze head.
 - **Recommendation for P-151-1** (on the ledger, post-4.1): reuse `isiKalimat` as the shared helper.
+
+### C142-1 MET (red 9bc8fc3d, fix 78be13b5; head afb70a71), and a correction to my premise (2026-11-30 ~15:05Z)
+- **The correction.** At 10448def, `src/proxy.ts` (lines 274–277) answered every anonymous, non-public `/api` request with 401 `{"error":"unauthenticated"}`, **before any route ran.** I read it at 10448def myself.
+  - So the production smoke's anonymous curl got 401 from the proxy and never reached `aktivasi`'s origin check. **The deploy was not broken.**
+  - My claim is struck above. C142-1 stands as **defence in depth**: the route stays correct if the proxy changes.
+  - *Could reasonably have been anticipated:* yes, by me. I read the route but not the proxy in front of it. That's the same lesson again, about reading the whole path.
+- **MET:**
+  - `aktivasi` now authenticates first, then checks the origin, then reads the body;
+  - L142-S01 reads that order in the source;
+  - L142-A01 sends the smoke's exact anonymous, Origin-less request and gets 401, and a signed-in foreign origin gets 403 with no account made.
+- **Daisy's L-142 screen fix rides afb70a71.** The words are hers. The stated restatement, that POLISH2-ADMIN-01 checks the sign-in address on the sheet, is accepted.
+- **Evidence (the builder's local runs; I read the code):** the static set at 1022/0 on a fresh database, L142-S01 and A01 green, and the l142 journey K1–K3 green.
+- **For P-142-1:** the proxy already refuses anonymous `/api` requests with 401, so the cookie-scoped origin check fits naturally after that branch. Condition 1 stands as written.
