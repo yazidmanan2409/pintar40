@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| Claude API allowance: owner decision D (no activation) | CLOSED: $0 spend, PR 38 and PR 39 continue; pilot key to be disabled | n/a | CLAUDE-API-ARRANGEMENT-REVIEW.md |
 | AR-C row 0 (pre-commit eslint) | Design APPROVED with conditions (scan first, fail closed, SEC-G03 red first) | 24242f6b base | ARC-BUILD.md |
 | AR-B staging promotion (merge 40eb7cce) | PASS (AFTER = expected, on Bob's reads); closed on staging when main ci 46522992060 is green | 40eb7cce | ARB-STAGING-40eb7cce.md |
 | ~~AR-B staging promotion (merge 40eb7cce)~~ | ~~IN PROGRESS: awaiting AFTER and main ci~~ (AFTER received) | 40eb7cce | ARB-STAGING-40eb7cce.md |

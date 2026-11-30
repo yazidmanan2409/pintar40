@@ -294,3 +294,13 @@ It is to be verified by:
     4. V-6 stays: any appearance of the key means revocation.
 - **Option (d), don't activate, is equally sound,** and it costs nothing. The pilots are worth under $2. **The choice between (c) and (d) is the owner's.** I don't need (c) to happen.
 - **For the ledger, not this decision:** every team session carries the account's Supabase and Vercel connectors while reading untrusted text. That exposure exists today, independent of the API key. It is worth a post-4.1 look (G or H1): which connectors cloud sessions actually need.
+
+## Owner decision (Bob 22:41Z): option D. No activation (2026-11-30 ~22:55Z)
+- **The decision:** no live API calls and no credential installed. The credit lapses unused, and spend is $0.
+  - The owner's words: «The financial cap and short expiry are not substitutes for technical isolation.»
+  - My (c) view is withdrawn as moot.
+- **What follows:**
+  - PR 38 (`kunci-anthropic`) and PR 39 (the runner scripts) continue through verification and merge as reviewed. The scanner rule protects the public repository whatever happens to the API.
+  - **The pilot key «PINTAR-BOB-PILOT» should be disabled or deleted in the Console now,** rather than left to expire on 5 Dec. A key that exists can leak. I've recommended this to Bob, for the owner.
+  - The ledger note on account-level connectors in team sessions stands, for after 4.1.
+- **Closed:** the API arrangement review, unless the owner reopens it.
