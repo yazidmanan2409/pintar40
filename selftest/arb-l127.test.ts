@@ -33,7 +33,8 @@ import { Checks, type SelfTest } from "./lib";
 import { G, S, jalankan, langkah } from "./c1w.test";
 
 const SEKOLAH = G("inst");
-const nama = (n: string) => `'${n} L127 ' || ${S("tag")}`;
+// STATED at L-151: the run's tag in letters, since a digit in a fixture name is now flagged at intake (nama_perlu_periksa)
+const nama = (n: string) => `'${n} Eltwo ' || translate(${S("tag")}, '0123456789', 'abcdefghij')`;
 const baris = (o: Record<string, string | null>) =>
   `jsonb_strip_nulls(jsonb_build_object(${Object.entries(o).map(([k, v]) => `'${k}', ${v === null ? "null" : v}`).join(", ")}))`;
 const buka = (k: string, rows: string[]) => langkah(k, "admin",

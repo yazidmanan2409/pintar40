@@ -7901,12 +7901,12 @@
     {
       "id": "L151-S01",
       "runner": "static",
-      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts builds the email kirimEmail sends (susunPesan) through a stream transport: the text part states charset=utf-8 and carries \u00abCitra 123 <b>\u00bb as written, the HTML part encoded."
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts builds the rendered output of the email kirimEmail sends (susunPesan) through a stream transport: the text part states charset=utf-8 and carries \u00abCitra 123 <b>\u00bb as written, the HTML part encoded."
     },
     {
       "id": "L151-S02",
       "runner": "static",
-      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts exercises src/lib/ekspor-aman.ts selAman (= + - @ TAB CR prefixed, RFC 4180 quoting) and reads src: every CSV or spreadsheet writer calls it or is listed with why it carries no person data."
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts exercises src/lib/ekspor-aman.ts selAman (= + - @ TAB CR prefixed, RFC 4180 quoting) and reads the source: every CSV or spreadsheet writer calls it or is listed with why it carries no person data."
     },
     {
       "id": "L155-S01",

@@ -34,13 +34,16 @@ import { Checks, type SelfTest } from "./lib";
 import { G, S, jalankan, langkah } from "./c1w.test";
 
 const SEKOLAH = G("inst");
-const ORANG = (nama: string) => `(select p.id from public.persons p where p.display_name = '${nama} ' || ${S("tag")})`;
-const STAF_A = "Staf A L155", STAF_B = "Staf B L155";
+const ORANG = (nama: string) => `(select p.id from public.persons p where p.display_name = '${nama} ' || ${TAGH})`;
+// STATED at AR-B L-151: fixture names carry no digit (a digit in a name is now flagged at intake, nama_perlu_periksa),
+// so the run's tag is spelled in letters and the staff label is «Elsatu»
+const TAGH = `translate(${S("tag")}, '0123456789', 'abcdefghij')`;
+const STAF_A = "Staf A Elsatu", STAF_B = "Staf B Elsatu";
 const boleh = (k: string, nama: string) => langkah(k, "admin", `select coalesce((select w.boleh_kartu::text from public.persons_awaiting_account() w where w.person_id = ${ORANG(nama)}), 'tidak ada')`);
 const kartu = (k: string, nama: string, no: string) => langkah(k, "admin", `select count(*)::text from public.authorize_account_activation(${ORANG(nama)}, 'CLASSROOM_CARD', 'card-${no}@cards.synthetic.pintar.test', '${no}')`);
 /** a fixture person of this school, no account, written as the seed would */
 const orang = (nama: string) => `perform set_config('app.seed_intent', 'synthetic', true);
-  insert into public.persons (display_name) values ('${nama} ' || ${S("tag")});
+  insert into public.persons (display_name) values ('${nama} ' || ${TAGH});
   perform public.issue_institutional_id(${ORANG(nama)}, ${SEKOLAH});
   perform set_config('app.seed_intent', '', true);`;
 const NODE_AKAR = `(select o.id from public.org_nodes o where o.institution_id = ${SEKOLAH} and o.kind = 'INSTITUTION')`;
@@ -55,7 +58,7 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
      set local session_replication_role = origin;`,
     // D01: the intake, as the school's admin, with the staff tick
     langkah("d01_buka", "admin", `select set_config('c1.job', public.import_open(${SEKOLAH}, jsonb_build_array(
-        jsonb_build_object('display_name', '${STAF_A} ' || ${S("tag")}), jsonb_build_object('display_name', '${STAF_B} ' || ${S("tag")})), true)::text, true)`),
+        jsonb_build_object('display_name', '${STAF_A} ' || ${TAGH}), jsonb_build_object('display_name', '${STAF_B} ' || ${TAGH})), true)::text, true)`),
     langkah("d01_preview", "admin", `select coalesce(public.import_preview(${G("job")}) ->> 'staf', 'tidak ada')`),
     langkah("d01_jalan", "admin", `select (public.import_validate(${G("job")}) is not null)::text || '|' || (public.import_confirm(${G("job")}) is not null)::text || '|' || (public.import_advance(${G("job")}, 10) ->> 'state')`),
     langkah("d01_catat", null, `select count(*) filter (where (to_jsonb(r) ->> 'kind') = 'STAFF' and (to_jsonb(r) ->> 'institution_id')::uuid = ${SEKOLAH}
@@ -65,7 +68,7 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     // D02: recorded as staff, no role
     boleh("d02_boleh", STAF_A), kartu("d02_kartu", STAF_A, "9155000001"),
     langkah("d02_akun", null, `insert into public.accounts (auth_user_id, person_id, kind) values (gen_random_uuid(), ${ORANG(STAF_A)}, 'CLASSROOM_CARD') returning kind::text`),
-    langkah("d02_email", "admin", `select count(*)::text from public.authorize_account_activation(${ORANG(STAF_B)}, 'EMAIL', 'staf-b-l155-' || ${S("tag")} || '@local.invalid', null)`),
+    langkah("d02_email", "admin", `select count(*)::text from public.authorize_account_activation(${ORANG(STAF_B)}, 'EMAIL', 'staf-b-l155-' || ${TAGH} || '@local.invalid', null)`),
     // D03: a lapsed role (expired; revoked), set by the owner as a seed would
     orang("Guru Lalu L155"), orang("Guru Berhenti L155"),
     `set local session_replication_role = replica;
@@ -111,7 +114,7 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     // D09: an anonymised person, and an unknown id
     orang("Anon L155"),
     `update public.persons set anonymized_at = now() where id = ${ORANG("Anon L155")};`,
-    langkah("d09_anonim", "admin", `select public.reklasifikasi_orang((select p.id from public.persons p where p.display_name = 'Anon L155 ' || ${S("tag")}), 'LEARNER', 'Ternyata murid kelas 7')::text`),
+    langkah("d09_anonim", "admin", `select public.reklasifikasi_orang((select p.id from public.persons p where p.display_name = 'Anon L155 ' || ${TAGH}), 'LEARNER', 'Ternyata murid kelas 7')::text`),
     langkah("d09_asing", "admin", `select public.reklasifikasi_orang(gen_random_uuid(), 'LEARNER', 'Ternyata murid kelas 7')::text`),
     langkah("d09_daftar", null, `select coalesce((select o.kelas from public.orang_lampiran o where o.tabel = 'person_kind_records' and o.kolom = 'person_id'), 'tidak ada')
         || '|' || exists (select 1 from pg_trigger t where t.tgname = '_l1f4_person_kind_records_person_id')::text`),

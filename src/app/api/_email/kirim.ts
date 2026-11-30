@@ -86,6 +86,25 @@ export function periksaEmailJadi(email: EmailJadi): void {
   if (typeof email.teks !== "string" || email.teks.trim() === "") throw new GalatEmail("the email has no plain-text body");
 }
 
+/**
+ * AR-B L-151: THE ONE MESSAGE A SEND CARRIES, built here so a test can build the same one. The text part is the
+ * non-React renderer: a name is carried as written («Citra 123 <b>» stays that text) and the part states
+ * text/plain; charset=utf-8 (nodemailer writes it for both parts; L151-S01 reads it off the built message). The
+ * HTML part's names are encoded by the frame (bingkai.ts).
+ */
+export function susunPesan(dari: string | { name: string; address: string }, balasKe: string | undefined, alamat: string, email: EmailJadi) {
+  return {
+    from: dari,
+    replyTo: balasKe,
+    to: alamat,
+    subject: email.subjek,
+    text: email.teks,
+    html: email.html,
+    disableFileAccess: true,
+    disableUrlAccess: true,
+  };
+}
+
 /** The transport for one send. TLS from the first byte on 465, with the certificate checked; plain only to the sink. */
 function pengangkut(p: PengaturanEmail) {
   return nodemailer.createTransport({
@@ -142,16 +161,7 @@ export async function kirimEmail(
   let kode: number | null = null;
   let akhir: "SENT" | "REFUSED_BY_HOST" | "FAILED";
   try {
-    const info = await pengangkut(p).sendMail({
-      from: p.dari,
-      replyTo: p.balasKe,
-      to: alamat,
-      subject: email.subjek,
-      text: email.teks,
-      html: email.html,
-      disableFileAccess: true,
-      disableUrlAccess: true,
-    });
+    const info = await pengangkut(p).sendMail(susunPesan(p.dari, p.balasKe, alamat, email));
     kode = kodeSmtp(info.response);
     const diterima = ((info.accepted ?? []) as Array<string | { address: string }>).map((a) =>
       String(typeof a === "string" ? a : a.address).toLowerCase());

@@ -338,6 +338,8 @@ export const MASALAH: Record<string, string> = {
   // AR-B L-127, import_validate: said ONCE for both rows (susunTemuan), never under each row
   "the same NIS is on another row of this import": "pendataan.masalah.ganda",
   "every mapped column repeats another row of this import": "pendataan.masalah.sama_persis",
+  // AR-B L-151 (20270128130000): invisible or control characters in a name, refused as the column refuses them
+  "display_name contains invisible or control characters": "pendataan.masalah.nama_karakter",
 };
 
 /**
@@ -348,7 +350,8 @@ export const MASALAH: Record<string, string> = {
  * lists, once per pair; the row-wide ones name the row and its NIS.
  */
 const PER_PASANGAN = new Set(["pendataan.masalah.ganda", "pendataan.masalah.sama_persis"]);
-const PER_KALIMAT = new Set(["pendataan.masalah.nis_terpakai", "pendataan.masalah.lahir", "pendataan.masalah.nis_panjang"]);
+const PER_KALIMAT = new Set(["pendataan.masalah.nis_terpakai", "pendataan.masalah.lahir", "pendataan.masalah.nis_panjang",
+  "pendataan.masalah.nama_karakter"]);
 
 export type TemuanPeriksa = {
   kalimat: Array<{ kunci: string; isi: Record<string, string | number> }>;

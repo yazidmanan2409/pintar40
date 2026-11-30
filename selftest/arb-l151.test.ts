@@ -30,7 +30,9 @@ import { Checks, type SelfTest } from "./lib";
 import { G, S, jalankan, langkah } from "./c1w.test";
 
 const SEKOLAH = G("inst");
-const nama = (n: string) => `'${n} L151 ' || ${S("tag")}`;
+// the run's tag in letters: a digit in a fixture name would be flagged (nama_perlu_periksa), which is not what these
+// rows are about
+const nama = (n: string) => `'${n} Elfive ' || translate(${S("tag")}, '0123456789', 'abcdefghij')`;
 const baris = (o: Record<string, string>) => `jsonb_build_object(${Object.entries(o).map(([k, v]) => `'${k}', ${v}`).join(", ")})`;
 const buka = (k: string, rows: string[]) => langkah(k, "admin",
   `select set_config('c1.${k}', public.import_open(${SEKOLAH}, jsonb_build_array(${rows.join(", ")}))::text, true)`);
@@ -174,7 +176,7 @@ export const arbL151Tests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const kirim = await import("../src/app/api/_email/kirim") as Record<string, unknown>;
-      const susunPesan = kirim.susunPesan as undefined | ((dari: string, balasKe: string | undefined, alamat: string, e: { subjek: string; teks: string; html: string }) => Record<string, unknown>);
+      const susunPesan = kirim.susunPesan as undefined | ((dari: string | { name: string; address: string }, balasKe: string | undefined, alamat: string, e: { subjek: string; teks: string; html: string }) => Record<string, unknown>);
       if (!c.expect(typeof susunPesan === "function", "kirim.ts exports susunPesan, the one message kirimEmail sends")) return c.verdict("the email's text part");
       const { templatKode } = await import("../src/components/email/identitas");
       const email = templatKode({ kode: "482913", berlakuMenit: 10, nama: "Citra 123 <b>", ulang: false }, { asal: "https://pintar.test", staging: false } as never);
@@ -183,7 +185,11 @@ export const arbL151Tests: SelfTest[] = [
       const info = await nodemailer.createTransport({ streamTransport: true, buffer: true, newline: "unix" })
         .sendMail(susunPesan!("PINTAR <info@pintar.test>", undefined, "orang@pintar.test", email));
       const mentah = String(info.message);
-      const bagian = mentah.split(/\n--/);
+      // each part as a reader gets it: quoted-printable soft breaks joined and =XX decoded (UTF-8)
+      const qp = (b: string) => /quoted-printable/i.test(b)
+        ? Buffer.from(b.replace(/=\n/g, "").replace(/=([0-9A-F]{2})/g, (_m, h: string) => String.fromCharCode(parseInt(h, 16))), "latin1").toString("utf8")
+        : b;
+      const bagian = mentah.split(/\n--/).map(qp);
       const teks = bagian.find((b) => /Content-Type: text\/plain/.test(b)) ?? "";
       const html = bagian.find((b) => /Content-Type: text\/html/.test(b)) ?? "";
       c.expect(/Content-Type: text\/plain; charset=utf-8/i.test(teks), `the text part states its charset: ${teks.split("\n").find((l) => /Content-Type/.test(l))}`);

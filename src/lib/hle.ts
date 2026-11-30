@@ -2414,6 +2414,8 @@ export type HleEvent =
   | "pendataan.kolom.nis" | "pendataan.kolom.nis.arti" | "pendataan.kolom.lahir" | "pendataan.kolom.lahir.arti"
   | "pendataan.masalah.sama_persis" | "pendataan.masalah.nis_terpakai" | "pendataan.masalah.lahir"
   | "pendataan.masalah.nis_panjang" | "pendataan.masalah.orang_ganda"
+  // AR-B L-151 (Daisy, ARB-KATA §L-151)
+  | "pendataan.masalah.nama_karakter"
   | "pendataan.mungkin_ganda.lahir" | "pendataan.mungkin_ganda.tanpa" | "pendataan.mungkin_ganda.berbeda"
   | "pendataan.mungkin_ganda.sama" | "pendataan.mungkin_ganda.dicatat" | "pendataan.mungkin_ganda.sisa"
   | "pendataan.mungkin_ganda.dikonfirmasi"
@@ -4147,6 +4149,8 @@ const table: Table = {
   "pendataan.masalah.orang_ganda": { default: "Baris ini menunjuk orang yang sudah terdaftar, yang juga ditunjuk baris lain di berkas ini. Satu orang cukup satu baris: hapus salah satunya.", en: "This row points to an already-registered person that another row in this file also points to. One person needs one row: remove one of them." },
   // R3-A5-01 (D-171(b), D-173(a)): «(opsional)» is the one shared mark, bentuk.opsional, appended by the screen
   "pendataan.kolom.nis": { default: "NIS", en: "NIS" },
+  // AR-B L-151 (Daisy, ARB-KATA §L-151): refused
+  "pendataan.masalah.nama_karakter": { default: "Baris {a}: nama berisi karakter yang tidak terlihat atau karakter kendali. Ketik ulang namanya di berkas.", en: "Row {a}: the name contains invisible or control characters. Retype the name in the file." },
   "pendataan.kolom.nis.arti": { default: "Dipakai untuk membedakan murid yang namanya sama. Hanya terlihat oleh petugas pendataan dan admin sekolah ini.", en: "Used to tell apart students with the same name. Visible only to this school's intake and admin staff." },
   "pendataan.kolom.lahir": { default: "Tanggal lahir", en: "Birth date" },
   "pendataan.kolom.lahir.arti": { default: "Dipakai untuk membedakan murid yang namanya sama bila tidak ada NIS. Tulis seperti 2019-03-14.", en: "Used to tell apart students with the same name when there's no NIS. Write it like 2019-03-14." },

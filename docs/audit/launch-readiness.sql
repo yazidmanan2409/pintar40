@@ -83,10 +83,12 @@ exec_release as (
                                      'feedback_subjects_for_class', 'my_feedback_cycles', 'open_feedback_cycle',
                                      'publish_feedback_question_set', 'publish_feedback_threshold', 'submit_feedback'])
   union
+  -- AR-B L-151 (20270128130000): nama_bersih, which persons_display_name_bersih calls as whoever writes the row (a
+  -- direct photo_path update included), so the caller needs EXECUTE; it reads nothing
   select unnest(string_to_array(
   'bank_tier_rank difficulty_band eligible_items_for_definition engine_version evidence_readiness ' ||
   'hint_reveals_answer_shape import_pilot_size import_pilot_threshold item_is_drawable ' ||
-  'media_entries_are_storage_paths media_entries_have_transcripts members_of_node_at ' ||
+  'media_entries_are_storage_paths media_entries_have_transcripts members_of_node_at nama_bersih ' ||
   'move_learner_to_class org_kind_level role_capabilities role_rank validate_learner_text', ' '))),
 exec_diff as (
   select '+' || f as d from (select f from exec_now except select f from exec_release) x
