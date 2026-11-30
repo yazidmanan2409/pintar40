@@ -22,9 +22,19 @@
  *           declared nyata-F4 (real keys) and no real keyed file is found;
  *           every registered fingerprint carries a reason; the pre-commit hook runs the scanner on staged files and
  *           npm's prepare script installs it.
+ *  SEC-G03  (AR-C row 0; Bob 22:01Z, Sharon 22:14Z) the local gate made mechanical: .githooks/pre-commit runs the
+ *           sensitive-scan FIRST, and its refusal stops the commit before anything else; then eslint over the staged
+ *           code files only (read from the index with -z / xargs -0, deletions excluded; nothing when no code file is
+ *           staged; warnings do not block); and if eslint cannot run it refuses with a named line, never silently.
+ *           Proved by running the hook as it is on disk in a throwaway worktree: a clean file passes; a planted
+ *           explicit any is refused by eslint; a planted key-shaped value is still refused by the scan, and eslint is
+ *           never reached; with no node_modules a staged code file is refused («eslint not available: run npm ci»);
+ *           with no code file staged nothing needs eslint. `--no-verify` can still skip a local hook: ci stays the
+ *           authority, the hook is the early warning.
  */
-import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Checks, type SelfTest } from "./lib";
@@ -166,6 +176,67 @@ export const secguardTests: SelfTest[] = [
       c.expect(r.f4.length === 0 && izin.berkas_kerja_terdaftar.every((f) => f.jenis !== "nyata-F4"),
         `real answer-key file(s) are in the tree again (F-4): ${r.f4.join(", ")}`);
       return c.verdict(`tree clean; ${terlacak.length} keyed/workbook files all declared, none of them real (F-4); hook installed by prepare`);
+    },
+  },
+  {
+    id: "SEC-G03",
+    run: async (ctx) => {
+      const c = new Checks();
+      const hookPath = join(ctx.repoRoot, ".githooks/pre-commit");
+      const hook = readFileSync(hookPath, "utf8");
+      const kode = hook.split("\n").filter((l) => !/^\s*#/.test(l)).join("\n");
+      const iScan = kode.indexOf("sensitive-scan.mjs --staged");
+      const iLint = kode.search(/\beslint\b/);
+      c.expect(iScan >= 0 && iLint > iScan, "the hook runs the sensitive-scan first and eslint after it");
+      c.expect(!/^\s*exec\s+node\s+scripts\/guard\/sensitive-scan/m.test(kode), "the scan is not the hook's last word (exec would end the hook before eslint)");
+      c.expect(/--cached/.test(kode) && /--diff-filter=ACMR/.test(kode) && /\s-z\b/.test(kode) && /xargs\s+-0/.test(kode),
+        "eslint reads the staged names from the index (--cached --diff-filter=ACMR -z | xargs -0)");
+      c.expect(/eslint not available: run npm ci/.test(kode), "the hook names the refusal when eslint cannot run");
+
+      // the hook as it is on disk, run in a throwaway worktree of HEAD
+      const tmp = mkdtempSync(join(tmpdir(), "sec-g03-"));
+      const wt = join(tmp, "wt");
+      const git = (args: string[], cwd = wt) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+      try {
+        git(["worktree", "add", "--detach", "--quiet", wt, "HEAD"], ctx.repoRoot);
+        const kasus = (nama: string, berkas: Record<string, string>, denganModul: boolean) => {
+          git(["reset", "--quiet", "--hard", "HEAD"]);
+          git(["clean", "-fdq"]);
+          copyFileSync(hookPath, join(wt, ".githooks/pre-commit"));
+          rmSync(join(wt, "node_modules"), { force: true, recursive: false });
+          if (denganModul) symlinkSync(join(ctx.repoRoot, "node_modules"), join(wt, "node_modules"), "dir");
+          for (const [path, teks] of Object.entries(berkas)) {
+            mkdirSync(join(wt, path, ".."), { recursive: true });
+            writeFileSync(join(wt, path), teks);
+            git(["add", "--", path]);
+          }
+          const r = spawnSync("sh", [".githooks/pre-commit"], { cwd: wt, encoding: "utf8", timeout: 120_000 });
+          return { nama, status: r.status, keluaran: `${r.stdout ?? ""}${r.stderr ?? ""}` };
+        };
+        const bersih = kasus("a clean staged file", { "src/__secg03/bersih.ts": "export const satu = 1;\n" }, true);
+        c.expect(bersih.status === 0, `${bersih.nama} was refused (${bersih.status}): ${bersih.keluaran.slice(0, 300)}`);
+
+        const lint = kasus("a planted explicit any", { "src/__secg03/salah.ts": "export const x: any = 1;\n" }, true);
+        c.expect(lint.status !== 0 && /no-explicit-any/.test(lint.keluaran), `${lint.nama} was not refused by eslint (${lint.status}): ${lint.keluaran.slice(0, 300)}`);
+
+        const rahasia = `const k = "${"sk_" + "live_" + isi(24)}";\nexport default k;\n`;
+        const scan = kasus("a planted key-shaped value beside a lint error",
+          { "src/__secg03/kunci.ts": rahasia, "src/__secg03/salah.ts": "export const x: any = 1;\n" }, true);
+        c.expect(scan.status !== 0 && /kunci-stripe/.test(scan.keluaran), `${scan.nama} was not refused by the scan (${scan.status}): ${scan.keluaran.slice(0, 300)}`);
+        c.expect(!/no-explicit-any/.test(scan.keluaran), `${scan.nama}: eslint ran after the scan refused (the scan must stop the commit first)`);
+
+        const tanpa = kasus("a staged code file with no node_modules", { "src/__secg03/bersih.ts": "export const satu = 1;\n" }, false);
+        c.expect(tanpa.status !== 0 && /eslint not available: run npm ci/.test(tanpa.keluaran),
+          `${tanpa.nama} was not refused by name (${tanpa.status}): ${tanpa.keluaran.slice(0, 300)}`);
+
+        const dok = kasus("no code file staged, no node_modules", { "docs/__secg03.md": "Catatan.\n" }, false);
+        c.expect(dok.status === 0, `${dok.nama} was refused (${dok.status}): ${dok.keluaran.slice(0, 300)}`);
+      } finally {
+        try { git(["worktree", "remove", "--force", wt], ctx.repoRoot); } catch { /* removed below */ }
+        rmSync(tmp, { recursive: true, force: true });
+        try { git(["worktree", "prune"], ctx.repoRoot); } catch { /* nothing to prune */ }
+      }
+      return c.verdict("the hook scans first and stops there on a finding; eslint then checks only the staged code files and fails closed by name; five cases run on the hook as it is on disk");
     },
   },
 ];
