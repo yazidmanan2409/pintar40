@@ -10,7 +10,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 |---|---|---|---|
 | Claude API allowance: owner decision D (no activation) | CLOSED: $0 spend, PR 38 and PR 39 continue; pilot key to be disabled | n/a | CLAUDE-API-ARRANGEMENT-REVIEW.md |
 | AR-C row 0 (pre-commit eslint) | Design APPROVED with conditions (scan first, fail closed, SEC-G03 red first) | 24242f6b base | ARC-BUILD.md |
-| AR-B staging promotion (merge 40eb7cce) | PASS (AFTER = expected, on Bob's reads); closed on staging when main ci 46522992060 is green | 40eb7cce | ARB-STAGING-40eb7cce.md |
+| **AR-B: CLOSED ON STAGING** | promotion PASS; main ci 46522992060 success (22:41:04Z) | 40eb7cce | ARB-STAGING-40eb7cce.md |
+| ~~AR-B staging promotion (merge 40eb7cce)~~ | ~~PASS; closed on staging when main ci is green~~ (main ci green) | 40eb7cce | ARB-STAGING-40eb7cce.md |
 | ~~AR-B staging promotion (merge 40eb7cce)~~ | ~~IN PROGRESS: awaiting AFTER and main ci~~ (AFTER received) | 40eb7cce | ARB-STAGING-40eb7cce.md |
 | **AR-B FINAL (PR 40)** | **PASS on 24242f6b**: ci 19/19 and journeys 2/2 success (21:35:54Z / 21:30:46Z); owner merges after the morning step 0/BEFORE (313–318) | 24242f6b | ARB-FREEZE-44bf1a86.md |
 | ~~AR-B freeze verification (PR 40)~~ | ~~NOT FINAL: ci RED on f8187e32 (ESLint)~~ (fixed; FINAL PASS on 24242f6b) | f8187e32 | ARB-FREEZE-44bf1a86.md |
@@ -21,7 +22,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 | AR-B P-142-1 (one origin check for credentialed /api writes) | MET; full app suite green in ci at freeze required | a74d7493 | ARB-PREBUILD.md |
 | PR 39 Claude API runner (check 4) | PASS (C39-1 met); ci green on 3774b581 required; owner merges | 3774b581 | PR39-API-RUNNER-5ade208c.md |
 | ~~PR 39 Claude API runner (check 4)~~ | ~~PASS on content with C39-1 required~~ (C39-1 met) | 5ade208c | PR39-API-RUNNER-5ade208c.md |
-| PR 38 kunci-anthropic scanner rule (V-2) | PASS; ci 19/19 green (15:06:41Z); owner merges | 64a7eb17 | PR38-KUNCI-ANTHROPIC-64a7eb17.md |
+| PR 38 kunci-anthropic scanner rule (V-2) | PASS; MERGED b283c9f5 (22:45:50Z) | c407d159 | PR38-KUNCI-ANTHROPIC-64a7eb17.md |
 | ~~PR 38 kunci-anthropic scanner rule (V-2)~~ | ~~PASS on content; ci green required; owner merges~~ (ci green) | 64a7eb17 | PR38-KUNCI-ANTHROPIC-64a7eb17.md |
 | AR-B L-142 / L-131 (B2) | MET; aktivasi origin check accepted; P-142-1 (origin check for all /api writes) to ledger | 10448def | ARB-PREBUILD.md |
 | Claude API allowance arrangement (Bob's assessment) | ACCEPTABLE with K-1 (own environment), K-2 (session traffic check), carve-out, forbidden list | n/a | CLAUDE-API-ARRANGEMENT-REVIEW.md |

@@ -54,3 +54,13 @@ To be completed:
 - **Each merge needs:** ci green on its exact head, read from the API.
   - When #39 is updated again after #38 merges, its diff must still equal the reviewed lines (the files don't overlap), with ci green on that new head.
   - Nothing more is needed from me. The owner authorised both merges.
+
+## CLOSED ON STAGING (read from the API at 22:51:12Z)
+- **main ci 46522992060 on 40eb7cce: `success`** at 22:41:04Z.
+- With the promotion PASS above, **AR-B is closed on staging.**
+
+## PR 38 and PR 39
+- **PR 38** merged at 22:45:50Z as **b283c9f5** (from c407d159). The `kunci-anthropic` rule is now on main.
+- **PR 39** was updated again, to **0a31bd97** (a merge with b283c9f5). **Its +/− lines against main are still identical to the reviewed 3774b581.**
+  - required: ci green on 0a31bd97, then the merge.
+  - The runner stays inactive under option D.
