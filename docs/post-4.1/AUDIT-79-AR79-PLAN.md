@@ -251,3 +251,4 @@ Bob reads this list before «settled», and no item is waived.
 6. **The PR:** opened before any dispatch. Its `mergeable_state` is read: if it is behind, merge main in and re-verify locally BEFORE «settled».
 7. **Acceptance runs once:** the PR's ci and one journeys dispatch on the exact sha. No push while they run.
 8. **Measures:** cycles to green (target 1), cancelled runs (target 0), crossings (target 0), reopens after the freeze (target 0).
+   - **(Owner, 30 Nov.)** One acceptance cycle is a target, never a reason to suppress or reclassify a finding. A genuine defect found by verification is welcome, and it is corrected properly. The measure judges how well our preparation worked; the verification stays uncompromised.
