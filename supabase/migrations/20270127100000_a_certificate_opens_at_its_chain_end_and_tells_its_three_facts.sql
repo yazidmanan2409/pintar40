@@ -18,6 +18,7 @@
 -- Ruling 96 (the three facts), Sharon §3 (a)–(c), Daisy ARA-KATA §3/§12/§13. hasil_koreksi_saya's CERTIFYING branch adds:
 --       asli         the sealed original result's counts, {benar, total} (fact 1, «{b_asli} dari {t_asli} soal»)
 --       lulus        whether the result in force passes: sertifikat_hasil_lulus, the one certifying rule (fact 2)
+--                    while the sitting's evidence is OFFICIAL; otherwise null (no verdict, no reason; ruling 112)
 --       dikonfirmasi the session's latest certificate review was decided CONFIRMED and sertifikat_dipersoalkan does not
 --                    question the certificate in force (fact 3)
 --     Counts and booleans only (D2-R, R-h): no mastery, no mark, no reason, no question, no key. Same read, same guard
@@ -99,8 +100,11 @@ begin
       'asli', case when v_asli.id is not null then jsonb_build_object(
                 'benar', (v_asli.delta_inputs ->> 'correct')::integer, 'total', (v_asli.delta_inputs ->> 'item_total')::integer) end,
       -- Sharon ARA-VERIFY-9e4c2f7d R1: the one certifying rule (CI-1's helper: the captured purpose, OFFICIAL evidence, the
-      -- gate, the mark), never restated here, so fact 2 can never contradict the certificate's own standing
-      'lulus', public.sertifikat_hasil_lulus(p_session),
+      -- gate, the mark), never restated here, so fact 2 can never contradict the certificate's own standing.
+      -- Sharon a223bb3c (owner ruling 112): and only while the sitting's evidence is OFFICIAL. Once an integrity override
+      -- lowers it, no verdict (null), and never why: «Belum lulus» beside a passing count is untrue as a score and would
+      -- tell the learner of the integrity action (L-134)
+      'lulus', case when public.effective_evidence_class(p_session) = 'OFFICIAL' then public.sertifikat_hasil_lulus(p_session) end,
       -- R2: confirmed only while the one helper does not question the certificate in force, as the school's panel reads it
       'dikonfirmasi', coalesce((select v.decision = 'CONFIRMED' from public.certificate_reviews v
                                  where v.session_id = p_session order by v.opened_at desc, v.id desc limit 1), false)

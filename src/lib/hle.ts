@@ -899,6 +899,7 @@ export type HleEvent =
   | "sertifikat.status.tidak_terbaca"
   | "sertifikat.fakta.terbit"
   | "sertifikat.fakta.dihitung_ulang"
+  | "sertifikat.fakta.dihitung_ulang_jumlah"
   | "sertifikat.fakta.keputusan.LULUS"
   | "sertifikat.fakta.keputusan.BELUM"
   | "sertifikat.fakta.dikonfirmasi"
@@ -4920,6 +4921,9 @@ const table: Table = {
   "sertifikat.status.tidak_terbaca": { default: "Keadaannya belum dapat ditampilkan sekarang. Muat ulang halaman ini sebentar lagi.", en: "Its status can't be shown right now. Reload this page in a moment." },
   "sertifikat.fakta.terbit": { default: "Diterbitkan atas hasil {b_asli} dari {t_asli} soal · Lulus.", en: "Issued on a result of {b_asli} of {t_asli} questions · Passed." },
   "sertifikat.fakta.dihitung_ulang": { default: "Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang: {b_baru} dari {t_baru} soal · {keputusan}.", en: "The marking of this assessment was later corrected, and your result was recalculated: {b_baru} of {t_baru} questions · {keputusan}." },
+  // AR-A (Sharon a223bb3c, owner ruling 112; Daisy ARA-KATA §16 (a)): the recalculated count with no verdict word and no
+  // reason, when the sitting's evidence is no longer OFFICIAL (the read gives lulus null)
+  "sertifikat.fakta.dihitung_ulang_jumlah": { default: "Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang: {b_baru} dari {t_baru} soal.", en: "The marking of this assessment was later corrected, and your result was recalculated: {b_baru} of {t_baru} questions." },
   "sertifikat.fakta.keputusan.LULUS": { default: "Lulus", en: "Passed" },
   "sertifikat.fakta.keputusan.BELUM": { default: "Belum lulus", en: "Not passed" },
   "sertifikat.fakta.dikonfirmasi": { default: "Sekolah Anda sudah meninjaunya: sertifikat ini tetap berlaku.", en: "Your school has reviewed it: this certificate remains valid." },

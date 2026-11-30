@@ -1280,6 +1280,12 @@
       "gate": "db-d2r-gates",
       "expect_red": "D2R-H07",
       "expect_detail": "the helper now questions reads dikonfirmasi true"
+    },
+    {
+      "name": "d2r-19",
+      "gate": "db-d2r-gates",
+      "expect_red": "D2R-H07",
+      "expect_detail": "after an integrity override, the read gives lulus false"
     }
   ]
 }

@@ -253,7 +253,11 @@ export default async function SertifikatTugas({ params, searchParams }: {
     s("sertifikat.fakta.terbit").replace("{b_asli}", String(koreksi.asli.benar)).replace("{t_asli}", String(koreksi.asli.total)),
     ...(typeof koreksi.lulus === "boolean" && typeof koreksi.benar === "number" ? [s("sertifikat.fakta.dihitung_ulang")
       .replace("{b_baru}", String(koreksi.benar)).replace("{t_baru}", String(koreksi.total))
-      .replace("{keputusan}", s(koreksi.lulus ? "sertifikat.fakta.keputusan.LULUS" : "sertifikat.fakta.keputusan.BELUM"))] : []),
+      .replace("{keputusan}", s(koreksi.lulus ? "sertifikat.fakta.keputusan.LULUS" : "sertifikat.fakta.keputusan.BELUM"))]
+      // AR-A (Sharon a223bb3c, ruling 112): the read gives no verdict (null) once the sitting's evidence is no longer
+      // OFFICIAL: the count alone, no verdict word and no reason (Daisy §16 (a)); the certificate's own state says the rest
+      : koreksi.lulus === null && typeof koreksi.benar === "number" ? [s("sertifikat.fakta.dihitung_ulang_jumlah")
+      .replace("{b_baru}", String(koreksi.benar)).replace("{t_baru}", String(koreksi.total))] : []),
     ...(detail.status === "ISSUED" && tinjauan === "TIDAK" && koreksi.dikonfirmasi === true ? [s("sertifikat.fakta.dikonfirmasi")] : []),
   ] : [];
   // AR-A (L-106; Daisy §6): the certificate this one replaces, by its own page
