@@ -93,6 +93,8 @@ export default function LayarMasuk({
   const emailRef = useRef<HTMLInputElement>(null);
   const kirimRef = useRef<HTMLButtonElement>(null);
   const kartuRef = useRef<HTMLInputElement>(null);
+  /** AR-B L-160: the card PIN, cleared after every refusal (never focused: the card number is) */
+  const pinRef = useRef<HTMLInputElement>(null);
   const formEmailRef = useRef<HTMLFormElement>(null);
   const formKartuRef = useRef<HTMLFormElement>(null);
   /** The address the link was sent to, held so a resend uses the same one. */
@@ -111,6 +113,11 @@ export default function LayarMasuk({
             : fokus.ke === "kirim" ? kirimRef.current
               : kartuRef.current;
     el?.focus();
+    // AR-B L-160 (Daisy b71e77c5): the card number keeps what was typed; the caret goes to its end, ready to correct
+    if (fokus.ke === "kartu" && kartuRef.current) {
+      const n = kartuRef.current.value.length;
+      kartuRef.current.setSelectionRange(n, n);
+    }
   }, [fokus]);
 
   // ────────────────────────────────────────────── the password path (Gate 3)
@@ -229,6 +236,9 @@ export default function LayarMasuk({
       return;
     }
     setLayar({ k: "kartu", gagal: jawaban });
+    // AR-B L-160 (Daisy b71e77c5): every refusal clears the PIN (a next try never appends to the old one); the card
+    // number stays, so only the PIN is typed again
+    if (pinRef.current) pinRef.current.value = "";
     // The first of the two fields, because the design does not know which one
     // was wrong and must not imply that it does.
     pindahFokus("kartu");
@@ -306,7 +316,7 @@ export default function LayarMasuk({
         <KolomRahasia
           bungkus={tidakCocok ? "pin-inp pin-inp-big pin-inp-salah" : "pin-inp pin-inp-big"}
           tampilkan={s("auth.card_show")} sembunyikan={s("auth.card_hide")}
-          id="pin" name="pin"
+          id="pin" name="pin" ref={pinRef}
           inputMode="numeric" autoComplete="off"
           readOnly={layar.sibuk}
           aria-invalid={tidakCocok ? "true" : undefined}
