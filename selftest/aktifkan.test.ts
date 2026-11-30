@@ -557,7 +557,8 @@ export const aktifkanTests: SelfTest[] = [
       const hal = code(baca1(repoRoot, "src", "app", "pendataan", "[pekerjaan]", "page.tsx"));
       c.expect(/const namaLengkap = nama !== null && nama\.length === Number\(pratinjau\?\.row_count \?\? -1\);/.test(hal)
         // RESTATED FOR AR-B L-155: DaftarNama also takes the staff choice (each name «Guru atau staf» under the tick)
-        && /\{namaLengkap \? \([\s\S]*?<DaftarNama locale=\{locale\} nama=\{nama!\}(?: staf=\{[^}]*\})? \/>[\s\S]*?<form action=\{konfirmasiAksi\}>[\s\S]*?\) : \([\s\S]*?pendataan\.nama\.gagal/.test(hal),
+        // RESTATED FOR AR-B L-127: and the rows confirmed different (berbeda, «· dikonfirmasi berbeda»)
+        && /\{namaLengkap \? \([\s\S]*?<DaftarNama locale=\{locale\} nama=\{nama!\}(?: staf=\{[^}]*\})?(?: berbeda=\{[^}]*\})? \/>[\s\S]*?<form action=\{konfirmasiAksi\}>[\s\S]*?\) : \([\s\S]*?pendataan\.nama\.gagal/.test(hal),
         "the approval is offered without the complete list (as long as WP5A's own count), or the list comes after it");
       c.expect((hal.match(/action=\{konfirmasiAksi\}/g) ?? []).length === 1, "the intake has more than one approval");
 

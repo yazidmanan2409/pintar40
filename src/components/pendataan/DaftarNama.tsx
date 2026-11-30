@@ -19,7 +19,11 @@ export type NamaDicatat = { baris: number; nama: string; peran: string; baru: bo
  *
  * Presentational, so the guard renders it as drawn.
  */
-export default function DaftarNama({ locale, nama, staf = false }: { locale: Locale; nama: NamaDicatat[]; staf?: boolean }) {
+export default function DaftarNama({ locale, nama, staf = false, berbeda }: {
+  locale: Locale; nama: NamaDicatat[]; staf?: boolean;
+  /** AR-B L-127: the rows of a same-name pair the administrator confirmed are different people */
+  berbeda?: ReadonlySet<number>;
+}) {
   const s = (k: HleEvent) => t(k, "staff", { locale });
   return (
     <>
@@ -35,6 +39,7 @@ export default function DaftarNama({ locale, nama, staf = false }: { locale: Loc
                 {/* AR-B L-155: under the staff tick each name is «Guru atau staf», never «Murid» */}
                 {staf ? s("pendataan.pratinjau.staf_satu") : t(`role.${r.peran}` as HleEvent, "staff", { locale })}
                 {r.baru ? null : <> · {s("pendataan.nama.sudah")}</>}
+                {berbeda?.has(r.baris) ? <> {s("pendataan.mungkin_ganda.dikonfirmasi")}</> : null}
               </span>
             </li>
           ))}

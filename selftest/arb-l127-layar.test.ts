@@ -26,10 +26,12 @@ const kata = (k: string, locale: "id" | "en") => t(k as HleEvent, "staff", { loc
 
 /** ARB-KATA §L-127 and «two refusals» (bf4eaa0b), as Daisy wrote them; DRAFT rows are the builder's, put to her */
 const KATA: Array<[string, string, string]> = [
-  ["pendataan.kolom.nis", "NIS (opsional)", "NIS (optional)"],
+  // STATED at the fix: R3-A5-01 (D-171(b), D-173(a)) keeps «(opsional)» in the one key bentuk.opsional, so a label key
+  // holds the name and the screen appends the mark; the label as rendered (LABEL below) is Daisy's words exactly
+  ["pendataan.kolom.nis", "NIS", "NIS"],
   ["pendataan.kolom.nis.arti", "Dipakai untuk membedakan murid yang namanya sama. Hanya terlihat oleh petugas pendataan dan admin sekolah ini.",
     "Used to tell apart students with the same name. Visible only to this school's intake and admin staff."],
-  ["pendataan.kolom.lahir", "Tanggal lahir (opsional)", "Birth date (optional)"],
+  ["pendataan.kolom.lahir", "Tanggal lahir", "Birth date"],
   ["pendataan.kolom.lahir.arti", "Dipakai untuk membedakan murid yang namanya sama bila tidak ada NIS. Tulis seperti 2019-03-14.",
     "Used to tell apart students with the same name when there's no NIS. Write it like 2019-03-14."],
   ["pendataan.masalah.ganda", "Baris {a} dan {b}: NIS {nis} tertulis dua kali. Satu NIS untuk satu murid: hapus salah satu baris, atau perbaiki NIS-nya.",
@@ -86,6 +88,14 @@ export const arbL127LayarTests: SelfTest[] = [
         c.expect(kata(k, "id") === id, `${k} (ID): «${kata(k, "id")}» (ARB-KATA «${id}»)`);
         c.expect(kata(k, "en") === en, `${k} (EN): «${kata(k, "en")}» (ARB-KATA «${en}»)`);
       }
+      const LABEL: Array<[string, string, string]> = [
+        ["pendataan.kolom.nis", "NIS (opsional)", "NIS (optional)"],
+        ["pendataan.kolom.lahir", "Tanggal lahir (opsional)", "Birth date (optional)"],
+      ];
+      for (const [k, id, en] of LABEL) {
+        c.expect(`${kata(k, "id")} ${kata("bentuk.opsional", "id")}` === id, `${k} as rendered (ID) is «${id}»`);
+        c.expect(`${kata(k, "en")} ${kata("bentuk.opsional", "en")}` === en, `${k} as rendered (EN) is «${en}»`);
+      }
       return c.verdict(`reads the copy table: the ${KATA.length} new and changed L-127 keys say Daisy's ARB-KATA words (two builder drafts put to her), ID and EN`);
     },
   },
@@ -104,7 +114,7 @@ export const arbL127LayarTests: SelfTest[] = [
         kontrak.tebakPemetaan(["Nama", "NIS", "Tanggal lahir"]));
       c.expect(baris[0]?.nis === "1201" && baris[0]?.lahir === "2019-03-14", `the row sends nis and lahir (${JSON.stringify(baris[0])})`);
       const form = baca(repoRoot, "src/components/pendataan/BacaDanPetakan.tsx");
-      c.expect(/pendataan\.kolom\./.test(form) && /\.arti`?\)/.test(form) && /aria-describedby/.test(form),
+      c.expect(/pendataan\.kolom\./.test(form) && /\.arti`?\)/.test(form) && /aria-describedby/.test(form) && /s\("bentuk\.opsional"\)/.test(form),
         "BacaDanPetakan labels NIS and the birth date with pendataan.kolom.* and shows each one's .arti, tied to its field");
       return c.verdict("reads the contract and the source: NIS and the birth date are optional mapped columns with Daisy's labels, guessed from «NIS» and «Tanggal lahir», and sent as nis and lahir");
     },
@@ -173,7 +183,10 @@ export const arbL127LayarTests: SelfTest[] = [
       const setuju = hal.indexOf('"pendataan.pratinjau.setuju"');
       const sisa = hal.lastIndexOf('"pendataan.mungkin_ganda.sisa"', setuju);
       c.expect(sisa > 0 && setuju - sisa < 1500, "mungkin_ganda.sisa stands above «Ya, catat orang-orang ini»");
-      c.expect(/disabled=\{sisaPasangan > 0\}/.test(hal), "«Ya, catat orang-orang ini» is held while any pair is open");
+      // STATED at the fix: the held state is named (tahanSetuju), since DAISY-17-KIRIM-01 reads TombolKirim's props and
+      // a «>» inside one ends the tag it reads
+      c.expect(/const tahanSetuju = sisaPasangan > 0;/.test(hal) && /disabled=\{tahanSetuju\}/.test(hal),
+        "«Ya, catat orang-orang ini» is held while any pair is open");
       c.expect(/berbeda=\{/.test(hal), "the names list is told which rows were confirmed different");
       const nama = baca(repoRoot, "src/components/pendataan/DaftarNama.tsx");
       c.expect(/"pendataan\.mungkin_ganda\.dikonfirmasi"/.test(nama), "the names list marks a confirmed-different row «· dikonfirmasi berbeda»");

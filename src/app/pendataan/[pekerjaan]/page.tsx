@@ -4,7 +4,7 @@ import { currentLocale } from "@/lib/locale";
 import * as data from "@/lib/pendataan";
 import { AKUN_AKTIF, bolehLanjut, percontohanMenunggu, tahap } from "@/lib/pendataan-kontrak";
 import {
-  kemajuanAksi, konfirmasiAksi, majukanAksi, periksaAksi, periksaPercontohanAksi,
+  kemajuanAksi, konfirmasiAksi, majukanAksi, periksaAksi, periksaPercontohanAksi, putuskanPasanganAksi,
 } from "../actions";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -90,6 +90,17 @@ export default async function SatuPendataan({
   // own count of rows.
   const nama = pratinjau ? await semuaNama(pekerjaan) : null;
   const namaLengkap = nama !== null && nama.length === Number(pratinjau?.row_count ?? -1);
+  // AR-B L-127 (Sharon B5): the same-name pairs import_validate found, each waiting for the administrator's choice;
+  // «Catat» (import_confirm) waits for every one, so the approval is held while any is open
+  type Pasangan = { a: number; b: number; jenis: string; keputusan: string | null; nama: string | null; tanggal: string | null };
+  const pasangan: Pasangan[] = Array.isArray(pratinjau?.pasangan) ? (pratinjau.pasangan as Pasangan[]) : [];
+  const sisaPasangan = Number(pratinjau?.pasangan_sisa ?? 0);
+  const tahanSetuju = sisaPasangan > 0;
+  const berbedaBaris = new Set(pasangan.filter((p) => p.keputusan === "BERBEDA").flatMap((p) => [p.a, p.b]));
+  const kalimatPasangan = (p: Pasangan) =>
+    s(p.jenis === "LAHIR" ? "pendataan.mungkin_ganda.lahir" : "pendataan.mungkin_ganda.tanpa")
+      .replace("{a}", format.number(p.a, locale)).replace("{b}", format.number(p.b, locale))
+      .replace("{nama}", p.nama ?? "").replace("{tanggal}", p.tanggal ?? "");
 
   return (
     <>
@@ -176,11 +187,45 @@ export default async function SatuPendataan({
               <p className="pin-msg pin-msg-note">{s("pendataan.percontohan.arti")}</p>
             ) : null}
 
+            {/* AR-B L-127: each same-name pair, why it is one, and its two choices; SAMA removes row b from this intake
+                only, never merging a record. A pair already chosen says so. */}
+            {pasangan.length > 0 ? (
+              <ul className="pin-list pin-data-pasangan">
+                {pasangan.map((p) => (
+                  <li key={`${p.a}-${p.b}`} data-pasangan={p.keputusan ?? "terbuka"}>
+                    <p>{kalimatPasangan(p)}</p>
+                    {p.keputusan ? (
+                      <p className="pin-meta">{s("pendataan.mungkin_ganda.dicatat")}</p>
+                    ) : (
+                      <div className="pin-baris-aksi">
+                        <form action={putuskanPasanganAksi}>
+                          <input type="hidden" name="pekerjaan" value={pekerjaan} />
+                          <input type="hidden" name="a" value={p.a} />
+                          <input type="hidden" name="b" value={p.b} />
+                          <input type="hidden" name="keputusan" value="BERBEDA" />
+                          <TombolKirim className="pin-btn" sibuk={s("tombol.memproses")}>{s("pendataan.mungkin_ganda.berbeda")}</TombolKirim>
+                        </form>
+                        <form action={putuskanPasanganAksi}>
+                          <input type="hidden" name="pekerjaan" value={pekerjaan} />
+                          <input type="hidden" name="a" value={p.a} />
+                          <input type="hidden" name="b" value={p.b} />
+                          <input type="hidden" name="keputusan" value="SAMA" />
+                          <TombolKirim className="pin-btn" sibuk={s("tombol.memproses")}>
+                            {s("pendataan.mungkin_ganda.sama").replace("{b}", format.number(p.b, locale))}
+                          </TombolKirim>
+                        </form>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
             {/* D-077(3): EVERY NAME, THEN ONE APPROVAL. With no complete
                 list there is nothing to approve on, so no form is drawn. */}
             {namaLengkap ? (
               <>
-                <DaftarNama locale={locale} nama={nama!} staf={pratinjau.staf === true} />
+                <DaftarNama locale={locale} nama={nama!} staf={pratinjau.staf === true} berbeda={berbedaBaris} />
                 <p className="pin-mm">{s("pendataan.pratinjau.tanya")}</p>
                 {/* E-K4: a refused confirmation is said at its button, not above the whole preview */}
                 {sp.galat === "konfirmasi" ? <BarisHasil nada="gagal">{s("pendataan.konfirmasi.gagal")}</BarisHasil> : null}
@@ -188,9 +233,15 @@ export default async function SatuPendataan({
                     it calls WP5A's confirmation rather than moving a flag here.
                     UX-08: its press also starts the recording (IsianSetuju). */}
                 {pratinjau.staf === true ? <p className="pin-mm" data-staf-sebelum="">{s("pendataan.staf.sebelum")}</p> : null}
+                {/* AR-B L-127: the pairs still open, above the approval that waits for them */}
+                {sisaPasangan > 0 ? (
+                  <p className="pin-msg pin-msg-note" data-pasangan-sisa="">
+                    {s("pendataan.mungkin_ganda.sisa").replace("{n}", format.number(sisaPasangan, locale))}
+                  </p>
+                ) : null}
                 <form action={konfirmasiAksi}>
                   <IsianSetuju pekerjaan={pekerjaan} />
-                  <TombolKirim className="pin-btn pin-primary pin-go pin-data-btn" sibuk={s("tombol.memproses")}>{s("pendataan.pratinjau.setuju")}</TombolKirim>
+                  <TombolKirim className="pin-btn pin-primary pin-go pin-data-btn" disabled={tahanSetuju} sibuk={s("tombol.memproses")}>{s("pendataan.pratinjau.setuju")}</TombolKirim>
                 </form>
               </>
             ) : (

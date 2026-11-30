@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import { wajibDalamKonteks } from "@/lib/konteks-server";
-import type { Kemajuan } from "@/lib/pendataan-kontrak";
+import { ordinalDisebut, type BarisDisebut, type Kemajuan } from "@/lib/pendataan-kontrak";
+import { barisDisebut } from "@/lib/pendataan";
 import { kodeSekolahSah } from "@/lib/kode-sekolah";
 
 /**
@@ -111,6 +112,12 @@ export type HasilPeriksa = {
   /** Present when the check itself could not run, rather than when rows failed. */
   galat?: string;
   rows: Array<{ ordinal: number; ok: boolean; problems: string[] }>;
+  /** AR-B L-127: the same NIS on two rows, once per pair (import_validate's kembar) */
+  kembar?: Array<{ a: number; b: number; nis: string }>;
+  /** AR-B L-127: two rows repeating every mapped column, once per pair */
+  sama_persis?: Array<{ a: number; b: number }>;
+  /** AR-B L-127: the cited rows' name and NIS, for the sentences that name them */
+  disebut?: BarisDisebut;
 };
 
 /**
@@ -127,11 +134,16 @@ export async function periksaAksi(pekerjaan: string): Promise<HasilPeriksa> {
   const supabase = await supabaseServer();
   const { data, error } = await supabase.rpc("import_validate", { p_job: pekerjaan });
   if (error || !data) return { ok: false, galat: "tak_terbaca", rows: [] };
-  const hasil = data as { ok?: boolean; rows?: Array<{ ordinal: number; ok: boolean; problems: string[] }> };
-  return {
-    ok: hasil.ok === true,
-    rows: Array.isArray(hasil.rows) ? hasil.rows : [],
+  const hasil = data as {
+    ok?: boolean; rows?: Array<{ ordinal: number; ok: boolean; problems: string[] }>;
+    kembar?: Array<{ a: number; b: number; nis: string }>; sama_persis?: Array<{ a: number; b: number }>;
   };
+  const rows = Array.isArray(hasil.rows) ? hasil.rows : [];
+  const kembar = Array.isArray(hasil.kembar) ? hasil.kembar : [];
+  const sama_persis = Array.isArray(hasil.sama_persis) ? hasil.sama_persis : [];
+  // AR-B L-127: only the rows a sentence names are read back, for their name and NIS
+  const disebut = await barisDisebut(pekerjaan, ordinalDisebut({ rows, sama_persis }));
+  return { ok: hasil.ok === true, rows, kembar, sama_persis, disebut };
 }
 
 /**
@@ -208,4 +220,26 @@ export async function majukanAksi(pekerjaan: string): Promise<Kemajuan | null> {
 /** A plain re-read, for the driver to settle on after an uncertain outcome. It acts on nothing (§2.11 is for acts). */
 export async function kemajuanAksi(pekerjaan: string): Promise<Kemajuan | null> {
   return progress(pekerjaan);
+}
+
+/**
+ * AR-B L-127: THE ADMINISTRATOR'S CHOICE FOR ONE SAME-NAME PAIR (Sharon B5).
+ * BERBEDA keeps both rows; SAMA removes row b from this intake only, and never
+ * merges a record. The choice is the database's to check and record
+ * (import_putuskan_pasangan): a refusal (the pair already chosen, the intake
+ * already confirmed) returns to the preview, which then shows what is true.
+ */
+export async function putuskanPasanganAksi(formData: FormData): Promise<void> {
+  const pekerjaan = String(formData.get("pekerjaan") ?? "").trim();
+  if (!pekerjaan) redirect("/pendataan");
+  await pekerjaanDalamKonteks(pekerjaan);
+  const a = Number(formData.get("a"));
+  const b = Number(formData.get("b"));
+  const keputusan = String(formData.get("keputusan") ?? "");
+  if (Number.isInteger(a) && Number.isInteger(b) && (keputusan === "BERBEDA" || keputusan === "SAMA")) {
+    const supabase = await supabaseServer();
+    await supabase.rpc("import_putuskan_pasangan", { p_job: pekerjaan, p_a: a, p_b: b, p_keputusan: keputusan });
+  }
+  revalidatePath(`/pendataan/${pekerjaan}`);
+  redirect(`/pendataan/${pekerjaan}`);
 }

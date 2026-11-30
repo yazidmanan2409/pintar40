@@ -2182,6 +2182,13 @@ a.pin-tautan { display: inline-flex; align-items: center; column-gap: var(--spac
 .pin-data-masalah ul { margin: var(--space-2) 0 0; padding-left: var(--space-5); color: var(--ink-2); }
 .pin-data-masalah ul li { font-size: var(--type-meta); line-height: var(--leading-prose); }
 
+/* AR-B L-127: the same-name pairs on the preview, each with its two choices or the line that it is chosen */
+.pin-data-pasangan { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
+.pin-data-pasangan > li { padding: var(--space-3) var(--space-4); }
+.pin-data-pasangan > li + li { border-top: 1px solid var(--line); }
+.pin-data-pasangan > li > p { margin: 0; }
+.pin-data-pasangan .pin-baris-aksi { margin-top: var(--space-3); }
+
 /* --------------------------------------------------------------- history */
 .pin-data-riwayat { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
 .pin-data-riwayat li + li { border-top: 1px solid var(--line); }

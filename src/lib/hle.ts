@@ -2410,6 +2410,13 @@ export type HleEvent =
   | "pendataan.masalah.peran_asing" | "pendataan.masalah.peran_dilarang"
   | "pendataan.masalah.peran_tanpa_tempat" | "pendataan.masalah.ganda" | "pendataan.masalah.lain"
   | "pendataan.masalah.tempat_murid" | "pendataan.masalah.staf"
+  // AR-B L-127 (Daisy, ARB-KATA §L-127 and her two refusals, bf4eaa0b)
+  | "pendataan.kolom.nis" | "pendataan.kolom.nis.arti" | "pendataan.kolom.lahir" | "pendataan.kolom.lahir.arti"
+  | "pendataan.masalah.sama_persis" | "pendataan.masalah.nis_terpakai" | "pendataan.masalah.lahir"
+  | "pendataan.masalah.nis_panjang" | "pendataan.masalah.orang_ganda"
+  | "pendataan.mungkin_ganda.lahir" | "pendataan.mungkin_ganda.tanpa" | "pendataan.mungkin_ganda.berbeda"
+  | "pendataan.mungkin_ganda.sama" | "pendataan.mungkin_ganda.dicatat" | "pendataan.mungkin_ganda.sisa"
+  | "pendataan.mungkin_ganda.dikonfirmasi"
   | "pendataan.pratinjau.judul" | "pendataan.pratinjau.total" | "pendataan.pratinjau.baru"
   | "pendataan.pratinjau.tertaut" | "pendataan.pratinjau.nomor" | "pendataan.pratinjau.peran"
   | "pendataan.pratinjau.akun" | "pendataan.pratinjau.akun_arti" | "pendataan.pratinjau.setuju"
@@ -4129,7 +4136,28 @@ const table: Table = {
   "pendataan.masalah.peran_asing": { default: "Peran itu tidak dikenal.", en: "That role is not one PINTAR has." },
   "pendataan.masalah.peran_dilarang": { default: "Peran itu tidak diberikan lewat pendataan massal.", en: "That role is not granted through a bulk intake." },
   "pendataan.masalah.peran_tanpa_tempat": { default: "Peran perlu tempat: isi tempat untuk baris ini.", en: "A role needs a place: give this row one." },
-  "pendataan.masalah.ganda": { default: "Baris ini kembar dengan baris lain di berkas yang sama.", en: "This row is a twin of another row in the same file." },
+  // AR-B L-127 (Daisy): CHANGED, the same NIS only, naming both rows
+  "pendataan.masalah.ganda": { default: "Baris {a} dan {b}: NIS {nis} tertulis dua kali. Satu NIS untuk satu murid: hapus salah satu baris, atau perbaiki NIS-nya.", en: "Rows {a} and {b}: NIS {nis} appears twice. One NIS per student: remove one row, or correct the NIS." },
+  "pendataan.masalah.sama_persis": { default: "Baris {a} dan {b}: {nama} tertulis dua kali dengan data yang sama. Hapus salah satunya.", en: "Rows {a} and {b}: {nama} is listed twice with the same data. Remove one." },
+  "pendataan.masalah.nis_terpakai": { default: "Baris {a}: NIS {nis} sudah tercatat di sekolah ini. Satu NIS untuk satu murid: bila orangnya memang sudah tercatat, hapus baris ini; bila belum, perbaiki NIS-nya.", en: "Row {a}: NIS {nis} is already recorded at this school. One NIS per student: if this person is already recorded, remove the row; if not, correct the NIS." },
+  "pendataan.masalah.lahir": { default: "Baris {a}: tanggal lahir tidak terbaca sebagai tanggal. Tulis seperti 2019-03-14.", en: "Row {a}: the birth date can't be read as a date. Write it like 2019-03-14." },
+  // DRAFT (builder, put to Daisy 11:34Z): «NIS is too long» had no key
+  "pendataan.masalah.nis_panjang": { default: "Baris {a}: NIS terlalu panjang (paling banyak 32 karakter). Perbaiki NIS-nya di berkas.", en: "Row {a}: the NIS is too long (32 characters at most). Correct it in the file." },
+  // DRAFT (builder, put to Daisy 11:34Z): two rows naming one registered person keep ganda's old words
+  "pendataan.masalah.orang_ganda": { default: "Baris ini kembar dengan baris lain di berkas yang sama.", en: "This row is a twin of another row in the same file." },
+  // R3-A5-01 (D-171(b), D-173(a)): «(opsional)» is the one shared mark, bentuk.opsional, appended by the screen
+  "pendataan.kolom.nis": { default: "NIS", en: "NIS" },
+  "pendataan.kolom.nis.arti": { default: "Dipakai untuk membedakan murid yang namanya sama. Hanya terlihat oleh petugas pendataan dan admin sekolah ini.", en: "Used to tell apart students with the same name. Visible only to this school's intake and admin staff." },
+  "pendataan.kolom.lahir": { default: "Tanggal lahir", en: "Birth date" },
+  "pendataan.kolom.lahir.arti": { default: "Dipakai untuk membedakan murid yang namanya sama bila tidak ada NIS. Tulis seperti 2019-03-14.", en: "Used to tell apart students with the same name when there's no NIS. Write it like 2019-03-14." },
+  "pendataan.mungkin_ganda.lahir": { default: "Baris {a} dan {b}: nama dan tanggal lahirnya sama ({nama}, {tanggal}). Mungkin orang yang sama tertulis dua kali.", en: "Rows {a} and {b} have the same name and birth date ({nama}, {tanggal}). The same person may be listed twice." },
+  // CHANGED, Daisy's «two refusals» (bf4eaa0b)
+  "pendataan.mungkin_ganda.tanpa": { default: "Baris {a} dan {b}: namanya sama ({nama}), dan tidak ada NIS atau tanggal lahir pada kedua baris yang membedakannya.", en: "Rows {a} and {b} have the same name ({nama}), and no NIS or birth date on both rows tells them apart." },
+  "pendataan.mungkin_ganda.berbeda": { default: "Dua orang berbeda", en: "Two different people" },
+  "pendataan.mungkin_ganda.sama": { default: "Orang yang sama: hapus baris {b}", en: "The same person: remove row {b}" },
+  "pendataan.mungkin_ganda.dicatat": { default: "Pilihan ini dicatat.", en: "This choice is recorded." },
+  "pendataan.mungkin_ganda.sisa": { default: "{n} pasangan nama sama belum dipilih.", en: "{n} same-name pairs still need a choice." },
+  "pendataan.mungkin_ganda.dikonfirmasi": { default: "· dikonfirmasi berbeda", en: "· confirmed different" },
   "pendataan.masalah.lain": { default: "Baris ini belum bisa dicatat.", en: "This row cannot be recorded yet." },
   "pendataan.masalah.tempat_murid": { default: "Murid hanya bisa ditempatkan di Kelas atau Tingkat yang aktif.", en: "A student can only be placed in an active Kelas or Tingkat." },
   "pendataan.masalah.staf": { default: "Peran guru dan staf tidak diberikan lewat pendataan massal. Kosongkan kolom Peran dan Tempat pada baris ini: orangnya tetap tercatat dengan nomor registrasi sekolah, dan perannya Anda berikan di Konfigurasi → Peran & akses.", en: "Teacher and staff roles are not given through a bulk intake. Leave this row's Role and Place empty: the person is still recorded with the school registration number, and you give the role in Konfigurasi → Roles & access." },

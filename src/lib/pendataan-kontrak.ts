@@ -96,16 +96,21 @@ function tebakPemisah(teks: string): string {
 // ═══════════════════════════════════ 2. the fields WP5A accepts, and no others
 
 /**
- * EXACTLY THE FIVE KEYS `import_row_problems` AND `import_advance` READ.
+ * EXACTLY THE KEYS `import_row_problems` AND `import_advance` READ.
  *
- * There is no email here, no phone number, no date of birth, no national
- * student number and no institutional ID column — the last one most
- * deliberately of all: PINTAR generates the ID, and a column for it would
- * invite a school to bring their own, which the identity doctrine forbids.
- * Anything not on this list would be collected, shown, mapped and then
- * silently dropped by the database, which is worse than not offering it.
+ * There is no email here, no phone number, no national student number (NISN)
+ * and no institutional ID column — the last one most deliberately of all:
+ * PINTAR generates the ID, and a column for it would invite a school to bring
+ * their own, which the identity doctrine forbids. Anything not on this list
+ * would be collected, shown, mapped and then silently dropped by the database,
+ * which is worse than not offering it.
+ *
+ * RESTATED FOR AR-B L-127 (20270128120000): the school's own NIS and a birth
+ * date, both optional, are read now. They tell apart two students with the same
+ * name; the NIS is kept per school (person_nis) and shown only to the school's
+ * intake and admin staff.
  */
-export const MEDAN = ["display_name", "person_id", "node_id", "role", "programme_id"] as const;
+export const MEDAN = ["display_name", "person_id", "node_id", "role", "programme_id", "nis", "lahir"] as const;
 export type Medan = (typeof MEDAN)[number];
 
 /** Only a name is required; everything else is optional to WP5A too. */
@@ -133,6 +138,9 @@ const PETUNJUK: Record<Medan, RegExp> = {
   node_id: /^(node[ _]?id)$/i,
   role: /^(peran|role|jabatan)$/i,
   programme_id: /^(program|programme|program[ _]?id|programme[ _]?id)$/i,
+  // AR-B L-127: the school's NIS, never the national NISN (a different number, never guessed as this one)
+  nis: /^(nis|nomor induk|nomor induk siswa|no\.? induk)$/i,
+  lahir: /^(tanggal lahir|tgl\.? lahir|tgl\.? lhr|lahir|birth ?date|date of birth|dob)$/i,
 };
 
 /**
@@ -321,8 +329,76 @@ export const MASALAH: Record<string, string> = {
   "a role needs an organizational node to be scoped to": "pendataan.masalah.peran_tanpa_tempat",
   // BOB-10 (M5b, interim): a staff row, refused until the intake has a staff path
   "a staff row is not recorded by the bulk intake yet": "pendataan.masalah.staf",
-  "duplicate row within this import": "pendataan.masalah.ganda",
+  // AR-B L-127: two rows naming one registered person (import_validate), as the old ganda words said
+  "duplicate row within this import": "pendataan.masalah.orang_ganda",
+  // AR-B L-127 (20270128120000): the row's own NIS and birth date
+  "birth date is not a date (YYYY-MM-DD)": "pendataan.masalah.lahir",
+  "NIS is too long": "pendataan.masalah.nis_panjang",
+  "this NIS is already recorded at this school": "pendataan.masalah.nis_terpakai",
+  // AR-B L-127, import_validate: said ONCE for both rows (susunTemuan), never under each row
+  "the same NIS is on another row of this import": "pendataan.masalah.ganda",
+  "every mapped column repeats another row of this import": "pendataan.masalah.sama_persis",
 };
+
+/**
+ * AR-B L-127: THE PROBLEMS THAT ARE A SENTENCE OF THEIR OWN. Daisy's L-127
+ * words name their rows («Baris {a}: …», «Baris {a} dan {b}: …»), so they stand
+ * alone rather than under a «Baris N» heading that would say the row twice.
+ * The two pair-wide ones come from import_validate's kembar and sama_persis
+ * lists, once per pair; the row-wide ones name the row and its NIS.
+ */
+const PER_PASANGAN = new Set(["pendataan.masalah.ganda", "pendataan.masalah.sama_persis"]);
+const PER_KALIMAT = new Set(["pendataan.masalah.nis_terpakai", "pendataan.masalah.lahir", "pendataan.masalah.nis_panjang"]);
+
+export type TemuanPeriksa = {
+  kalimat: Array<{ kunci: string; isi: Record<string, string | number> }>;
+  perBaris: Array<{ ordinal: number; kunci: string[] }>;
+};
+
+/** The rows a sentence cites, read for their name and NIS only (barisDisebut). */
+export type BarisDisebut = Record<number, { nama: string | null; nis: string | null }>;
+
+export function susunTemuan(
+  h: {
+    rows: ReadonlyArray<{ ordinal: number; ok: boolean; problems: readonly string[] }>;
+    kembar?: ReadonlyArray<{ a: number; b: number; nis: string }>;
+    sama_persis?: ReadonlyArray<{ a: number; b: number }>;
+  },
+  disebut: BarisDisebut,
+): TemuanPeriksa {
+  const kalimat: TemuanPeriksa["kalimat"] = [];
+  for (const k of h.kembar ?? []) kalimat.push({ kunci: "pendataan.masalah.ganda", isi: { a: k.a, b: k.b, nis: k.nis } });
+  for (const p of h.sama_persis ?? []) {
+    kalimat.push({ kunci: "pendataan.masalah.sama_persis", isi: { a: p.a, b: p.b, nama: disebut[p.a]?.nama ?? "" } });
+  }
+  const perBaris: TemuanPeriksa["perBaris"] = [];
+  for (const r of h.rows) {
+    if (r.ok) continue;
+    const lain: string[] = [];
+    for (const f of r.problems) {
+      const kunci = kunciMasalah(f);
+      if (PER_PASANGAN.has(kunci)) continue;
+      if (PER_KALIMAT.has(kunci)) {
+        kalimat.push({ kunci, isi: { a: r.ordinal, nis: disebut[r.ordinal]?.nis ?? "" } });
+        continue;
+      }
+      lain.push(kunci);
+    }
+    if (lain.length > 0) perBaris.push({ ordinal: r.ordinal, kunci: lain });
+  }
+  kalimat.sort((x, y) => Number(x.isi.a) - Number(y.isi.a));
+  return { kalimat, perBaris };
+}
+
+/** The ordinals the sentences cite: the first row of each same-data pair, and each row a row-wide sentence names. */
+export function ordinalDisebut(h: {
+  rows: ReadonlyArray<{ ordinal: number; ok: boolean; problems: readonly string[] }>;
+  sama_persis?: ReadonlyArray<{ a: number; b: number }>;
+}): number[] {
+  const out = new Set<number>((h.sama_persis ?? []).map((p) => p.a));
+  for (const r of h.rows) if (r.problems.some((f) => PER_KALIMAT.has(kunciMasalah(f)))) out.add(r.ordinal);
+  return [...out].sort((a, b) => a - b);
+}
 
 /** The one sentence for a problem no map entry covers. Never a raw phrase. */
 export const MASALAH_LAIN = "pendataan.masalah.lain";
