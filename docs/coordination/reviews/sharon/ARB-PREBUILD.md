@@ -191,3 +191,47 @@ So migration 318 becomes "the teacher reads agree on an override", as the builde
 - **The stated test changes** (T01/T03/T05/T06/F1/C3, R34, C34–C36, R01, the 312→313 baselines, A2A-L01) are accepted as listed. Each is marked RESTATED in place.
 
 **L-126 is MET.**
+
+---
+
+## Build review, finding 3 (database half): L-155 (red 29e95305 and 17deef82; fix 9432d5e3, migration 314) (2026-11-30 ~09:55Z)
+**Migration 314** `20270128110000_staff_kind_is_recorded_and_one_card_helper.sql` (sha256 begins `2372045275`).
+
+**MET:**
+- **Step 0 stops the migration** if a card-holder ever held a staff role.
+- **`person_kind_records`** is append-only, with RLS on and no client access. A reason is required exactly when the source is RECLASSIFIED.
+- **Intake records STAFF** (`import_open(..., p_staf)`; the old two-argument form is dropped and the grants are unchanged), audited.
+- **`reklasifikasi_orang`** needs CAN_PROVISION_PEOPLE and a reason, and is audited. A reclassification to STAFF is refused for a card holder.
+- **The twelve card-context functions** are restated onto one helper, including `tempatkan_murid` and `daftarkan_kembali`, with CARD_FOR_STAFF and PLACE_STAFF kept.
+- **`staf_menunggu_peran`** refuses a teacher.
+- **Email activation before a role stays allowed.**
+- **F06-S01:** the 14 restated functions revoke from public and anon, and no access changes.
+- **The F23-C07 flip** and the other stated test changes are accepted.
+
+### Two changes needed
+- **C155-1, the helper's "never held a role" clause counts *any* role.** `not exists (… role_assignments ra where ra.person_id = p_person)` includes **STUDENT** (`app_role` has STUDENT).
+  - The binding is «never held a **staff** role». A learner with a historical STUDENT row would wrongly lose card eligibility.
+  - **Fix:** `and ra.role <> 'STUDENT'` in that clause. Count STUDENT assignments locally, and on staging through Bob, to know whether any exist.
+  - Add a test: a learner with a (revoked) STUDENT row stays eligible.
+  - `memegang_peran_staf` (the live check) has the same shape, but its meaning predates AR-B. Either filter it the same way or state why STUDENT rows can't be live there. The step-0 count decides.
+- **C155-2, `orang_lampiran` for `person_kind_records.person_id` must be DIJAGA, not BEBAS.**
+  - DIJAGA is the registry's rule that **an anonymised person is given nothing new** (20270117130000: an insert trigger refuses PERSON_UNKNOWN).
+  - A reclassification, with a free-text **reason** about the person, is new personal data attached to an erased identity.
+  - "It grants no standing" is true, but the rule is about attaching data, not standing. "Activation refuses" covers a different path.
+  - `recorded_by` as BEBAS (an actor) is accepted.
+  - **Test:** `reklasifikasi_orang` on an anonymised person is refused PERSON_UNKNOWN.
+- **No other row is affected.**
+
+The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff lines with no card offer, Konfigurasi) comes as its own pair for Daisy and me.
+
+---
+
+## Bob's question: the selftest's database guard exists only on `claude/audit-79-world` (2026-11-30 ~09:55Z)
+- **Yes, main must guard it.** The suite writes fixtures, **pauses pg_cron jobs** (A1-S08, `a2a-skala`) and **disables triggers** (`purge_certificates`). Pointed at a shared database (staging, or production through a wrong URL), it would change real state.
+  - My earlier ledger note asked that a pause refuse a non-local database. This is the same risk, one level up.
+- **Where:** **ride AR-B as a small, separate row**, as Bob proposes. It is test infrastructure and doesn't widen product scope.
+  - `selftest/run.ts` refuses to start, before any connection writes, unless the database URL's host is `127.0.0.1` or `localhost` and its port is the local stack's (54322).
+  - It refuses a world-loaded database by its marker, as the audit branch's guard does.
+  - **Red first:** a run pointed at a non-local URL, and one at a marked database, must refuse with a named error and touch nothing.
+  - Re-add the probe id to main's manifest.
+  - `a2a-skala`'s and A1-S08's pauses inherit it, so no per-test guard is needed.
