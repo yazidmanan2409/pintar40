@@ -523,3 +523,4 @@ Bob paces the work. The usage allowance is shared by every session.
   - 110 handbook «4.2» references are listed for the handbook step.
   - **Paused** on the owner's word.
 - **Direct line Daisy ↔ Second Eye** (owner, 11:45Z). Bob is copied only on gates, disagreements and owner matters. The H0 log is noted.
+- **PR #37 MERGED** (owner approved) at **`c9a7203b`** (a merge commit of `a7067111` on `c2261dcd`). CLAUDE.md's index now points at ACTIVE-GOVERNANCE. No staging run (no migration). Main ci on c9a7203b to be read.
