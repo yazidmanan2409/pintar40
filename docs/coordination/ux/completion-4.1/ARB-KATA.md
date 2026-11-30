@@ -176,7 +176,7 @@ L-112, L-114, L-160, L-147, L-126, L-75 (withdrawn), as the builder lists. L-115
 
 ### The EN, reviewed: every key reads right, with two exceptions
 
-**1 · `email.aman.diatur_ulang.isi` names the wrong person (ID and EN): required if a school admin can reset.**
+**1 · `email.aman.diatur_ulang.isi` names the wrong person (ID and EN): REQUIRED.** *Confirmed 06:17Z: a school admin can reset (`20261122100000`, D-101; live from /konfigurasi/keamanan). The builder takes the words below; `isi_admin` stays.*
 - The holder's notice says «**Admin PINTAR** mengatur ulang pemulihan dengan PIN …» / «An **Admin PINTAR** reset …».
 - The admin copy (`isi_admin`) says it was «oleh **admin sekolah atau** Admin PINTAR», and my L-76 line tells learners «Bila PIN Anda baru diatur ulang **oleh sekolah** …».
 - If a school admin can reset (the admin copy says so), the holder is told the wrong person.
