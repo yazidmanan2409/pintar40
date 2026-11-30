@@ -7699,6 +7699,41 @@
       "proves": "AR-79 AR-B L-126, the screen half of Sharon's replay walk, red first, selftest/arb-l126.test.ts, reads the source of src/components/studio/DrafAi.tsx: an answered refusal forgets the idempotency key (a new press is a new request, never the recorded refusal replayed), and a network failure keeps it (the outcome unknown, the replay is for it)."
     },
     {
+      "id": "L155-D01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-154/L-155 (Sharon's B7, J12-L155-STAFF-CARD.md), red first, selftest/arb-l155.test.ts, executes the intake against the migrations in one rolled-back transaction as the school's admin: import_open with the staff tick (p_staf), validate, confirm, advance; the two people it makes are recorded STAFF in person_kind_records with the school, who and when, each audited (person.kind_recorded), and import_preview reads the choice (staf true)."
+    },
+    {
+      "id": "L155-D02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, red first, selftest/arb-l155.test.ts, executes against the migrations: a person recorded as staff with no role has boleh_kartu false in persons_awaiting_account, a card activation refused 42501 CARD_FOR_STAFF, a CLASSROOM_CARD account written directly refused by accounts_card_is_learners, and an EMAIL activation allowed."
+    },
+    {
+      "id": "L155-D03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, red first, selftest/arb-l155.test.ts, executes against the migrations: a person whose EDUCATOR role expired, and one whose role was revoked, are each boleh_kartu false and refused a card CARD_FOR_STAFF."
+    },
+    {
+      "id": "L155-D04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, red first, selftest/arb-l155.test.ts, executes against the migrations: murid_tanpa_kelas counts none of the staff entries and lapsed staff, and tempatkan_murid refuses to place a staff entry or a lapsed teacher as a learner (PLACE_STAFF)."
+    },
+    {
+      "id": "L155-D05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, red first, selftest/arb-l155.test.ts, executes against the migrations: reklasifikasi_orang by the school's admin with a reason makes a staff entry card-eligible and is audited (person.kind_reclassified); without a reason or by a teacher it is refused; a person with a live staff role is refused a card whatever the record says."
+    },
+    {
+      "id": "L155-D06",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155 plant, selftest/arb-l155.test.ts, executes against the migrations inside the same rolled-back transaction: boleh_kartu_kelas reverted to `not memegang_peran_staf` makes a staff entry card-eligible again; caught."
+    },
+    {
+      "id": "L155-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155 static, selftest/arb-l155.test.ts, reads the catalogue (pg_proc prosrc): no function but the helper itself reads memegang_peran_staf, and every one of the twelve card-context functions reads boleh_kartu_kelas."
+    },
+    {
       "id": "D2R-L01",
       "runner": "static",
       "proves": "Ruling 90, Daisy's D2R-KATA §10 (ccd42fa6), red first, d2r.test.ts, executes the copy table and reads supabase/migrations/20261119100000_a_staff_member_reports_a_problem.sql and src/lib/lapor-masalah.ts: lapor.langkah.awal and lapor.langkah.awal_kelas read word for word in ID and EN and name no time period (a planted period is caught); a new report is DITERIMA, the status enum's first value, and the triage list orders open reports by status, then stops_class first."
