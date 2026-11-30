@@ -253,3 +253,30 @@ The first run of `kata-terlarang.json` over main found «classroom card» in two
 
 - **`aktivasi.intro`'s EN was also missing the ID's staff sentence** («Untuk guru dan staf, berikan perannya … lalu aktifkan dengan email.»). It is restored above.
 - The recommended order is advice; L-155's lines don't contradict it.
+
+## L-154/L-155 · screens judged (`ar79/ar-b` `cd520c32`, `layar-l155/`), 30 Nov 10:50Z
+
+**Holds:**
+- **The preview:** «Guru atau staf (tanpa kelas) · 2» under «Peran», «Guru atau staf» on each name, never «Murid», and the restated line above «Ya, catat orang-orang ini».
+- **The done line.**
+- **Aktivasi:**
+  - the two staff rows have the bold name, the line, «Aktifkan dengan email» and «Buka Peran & akses», and no card;
+  - the student keeps «Buat kartu kelas»;
+  - the intro now carries the staff sentence.
+- **«Yang menunggu»:** «1 murid: buat kartu kelas …» and «3 guru dan staf: aktifkan dengan email …».
+- No sideways scroll at any width.
+
+**Two to fix, both small:**
+1. **A lapsed-role person without an account can't be activated (required; my omission in this file).**
+   - Pak Lalu's row offers «Perpanjang peran» only.
+   - He is in the same position as Bu Ratna (no capability, no account), and Sharon allows email activation before a role. So he gets the same email field and «Aktifkan dengan email», plus «Perpanjang peran» as the second action.
+   - My 25 Nov table said «account activation as today»; I dropped it when I copied the table here.
+   - **The words are unchanged.**
+2. **The new readiness line is a stray sentence (required, composition).**
+   - In «Persiapan», every other check is a row with its «Sudah / Belum» chip.
+   - «Guru dan staf yang belum punya peran · 3 · Berikan peran di Peran & akses» sits below them as plain text, so it reads like a note rather than a step still to do.
+   - Give it the same row form, with a «Belum» chip, and the link as the row's link. It disappears once every one has a role, as the line already does.
+
+**Not mine to hold AR-B for (AR-H, visual pass):**
+- On the preview at 390, «Peran» and its value aren't in the eyebrow and value style the rows above use («BARIS / 2»), and the paragraph after «AKUN YANG BISA MASUK 0» has no space above it.
+- This predates L-154.
