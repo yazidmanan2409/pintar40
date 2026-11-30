@@ -301,3 +301,25 @@ The first run of `kata-terlarang.json` over main found «classroom card» in two
   - ID: «Baris {a} dan {b}: namanya sama ({nama}), dan tidak ada NIS atau tanggal lahir pada kedua baris yang membedakannya.»
   - EN: «Rows {a} and {b} have the same name ({nama}), and no NIS or birth date on both rows tells them apart.»
 - `mungkin_ganda.lahir` («nama dan tanggal lahirnya sama») is already true in that case. **It is unchanged.**
+
+## L-127 · the builder's three questions (11:34Z, db half `1637b302`)
+
+1. **`pendataan.masalah.nis_panjang`: the builder's draft is taken.**
+   - ID: «Baris {a}: NIS terlalu panjang (paling banyak 32 karakter). Perbaiki NIS-nya di berkas.»
+   - EN: «Row {a}: the NIS is too long (32 characters at most). Correct it in the file.»
+2. **`pendataan.masalah.orang_ganda`: new words, not the old ones.**
+   - «kembar» is the word Sharon's B5 retired for this check («never "kembar"»), and «baris lain» doesn't say what the two rows share.
+   - ID: «Baris ini menunjuk orang yang sudah terdaftar, yang juga ditunjuk baris lain di berkas ini. Satu orang cukup satu baris: hapus salah satunya.»
+   - EN: «This row points to an already-registered person that another row in this file also points to. One person needs one row: remove one of them.»
+   - It works under the «Baris N» heading with no partner number.
+3. **Row numbers: the plain row number, as the builder renders it now.**
+   - One screen, one numbering. «(di spreadsheet: baris N+1)» comes with L-128 (C-7), everywhere at once.
+   - Rendering through one helper is right; C-7 changes that one place.
+   - **This supersedes my §L-127 line «Row numbers follow J8-8»** for AR-B.
+
+**The layout as described holds:**
+- the pair sentences above the per-row list;
+- the choices on each undecided pair, and «Pilihan ini dicatat.» once decided;
+- the remaining-pairs line, with the button held at 0;
+- «· dikonfirmasi berbeda» on both rows;
+- NIS only in the refusal sentences on intake.
