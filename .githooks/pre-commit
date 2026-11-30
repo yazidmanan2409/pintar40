@@ -2,4 +2,26 @@
 # Batch 0 (B0-C, D-143): the repository is public. Refuse a commit that adds a credential, real-person data or an
 # undeclared answer-key file. Prints rule, path and a fingerprint, never the value. Installed by `npm install`
 # (the prepare script sets core.hooksPath=.githooks); CI runs the same scanner over the whole tree (SEC-G02).
-exec node scripts/guard/sensitive-scan.mjs --staged
+#
+# AR-C row 0 (Bob 22:01Z; Sharon 22:14Z; SEC-G03): then eslint over the staged code files only, so a lint error is
+# caught before it is pushed. The scan runs FIRST and its refusal stops the commit before eslint. Names are read from
+# the index (-z / xargs -0, deletions excluded); nothing runs when no code file is staged; warnings do not block. If
+# eslint cannot run, the hook refuses by name and never passes silently. `--no-verify` can still skip a local hook:
+# ci stays the authority; this is the early warning.
+
+node scripts/guard/sensitive-scan.mjs --staged || exit 1
+
+if git diff --cached --quiet --diff-filter=ACMR -- '*.ts' '*.tsx' '*.js' '*.mjs' '*.cjs'; then
+  exit 0
+fi
+
+if ! [ -x node_modules/.bin/eslint ] || ! node_modules/.bin/eslint --version > /dev/null 2>&1; then
+  echo "pre-commit: eslint not available: run npm ci" >&2
+  exit 1
+fi
+
+git diff --cached --name-only --diff-filter=ACMR -z -- '*.ts' '*.tsx' '*.js' '*.mjs' '*.cjs' \
+  | xargs -0 node_modules/.bin/eslint --no-warn-ignored || {
+    echo "pre-commit: eslint refused the staged code files (fix them, then commit again)" >&2
+    exit 1
+  }
