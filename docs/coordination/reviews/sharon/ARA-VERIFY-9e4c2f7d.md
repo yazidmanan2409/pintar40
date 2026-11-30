@@ -72,3 +72,26 @@ Could reasonably have been anticipated: R1, yes. The plan named the helper, and 
 **Verdict: the delta PASSES on the code.** **Required:**
 - ci 46341969848 and journeys 46341973059 on 5c7f2f5d green, from the API conclusion;
 - then the freeze declared at **this exact sha**. A further change means a new delta to me.
+
+---
+
+## Addendum: AR-A FINAL at 5c7f2f5d5e9c61689d57b1bda133877cdc8a6343 (2026-11-30 ~04:05Z)
+
+**The runs,** read by me from the API at ~04:00Z:
+- **ci 46341969848, attempt 2:** completed, **conclusion=success**, updated 03:39:50Z.
+- **Attempt 1's failure** (job 141596919519) was the runner's. I searched all 1,293 lines of its log: every gate's «Start stack» failed on Docker «failed to set up container networking», with the retry included. There are no «plant(s) proved» lines at all, so **no test body ran.** **The one rerun is justified.**
+- **Attempt 2** (job 141607676242, all 4,348 lines searched) shows the gates running, including the D2-R gate «18/18 plant(s) proved their gate». Among them:
+  - d2r-17 → D2R-H07 «without official evidence reads lulus true»;
+  - d2r-18 → D2R-H07 «the helper now questions reads dikonfirmasi true».
+
+  There is no `##[error]` and no networking failure.
+- **journeys 46341973059:** completed, **conclusion=success**, updated 03:09:52Z.
+
+**The head:** origin/ar79/ar-a = 5c7f2f5d, the exact sha of my delta PASS, with no commit after it. main is unmoved at a72203d8.
+
+**Verdict: AR-A FINAL PASS at 5c7f2f5d.**
+- **The merge is the owner's to authorise.** PR to main as a merge commit at exactly 5c7f2f5d, with the required check on that head. If main moves, update-branch with no rewrite and the diff proven.
+- **After the merge:** main ci on the merge commit, from the API.
+- **Staging:** the migration (312) brings a staging promotion. It needs a step 0 and a BEFORE taken **before** the merge, because a migration push starts `staging.yml`. My promotion verdict follows the AFTER.
+- **Production carry-over:** the production step 0 for forked chains, via readiness.
+- **Ledger:** the non-blocking notes above.
