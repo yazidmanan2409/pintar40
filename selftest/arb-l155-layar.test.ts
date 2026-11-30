@@ -26,6 +26,12 @@ const kata = (k: string, locale: "id" | "en") => t(k as HleEvent, "staff", { loc
 /** ARB-KATA §L-154/L-155, as Daisy wrote them */
 const KATA: Array<[string, string, string]> = [
   ["aktivasi.dengan_kartu", "Buat kartu kelas", "Make a class card"],
+  // Daisy's word check (ux-1 20050901; Bob 10:46Z): two more EN texts said «classroom card»; aktivasi.intro's EN lacked the
+  // ID's staff sentence
+  ["aktivasi.intro", "Orang yang sudah didata sekolah Anda tetapi belum bisa masuk. Pilih caranya untuk masing-masing: dengan email, atau dengan kartu kelas dan PIN. Untuk guru dan staf, berikan perannya di Peran & akses lebih dulu, lalu aktifkan dengan email. PINTAR tidak mengirim email atau pesan apa pun saat akun dibuat.",
+    "People your school has recorded who cannot sign in yet. Choose how each one signs in: with email, or with a class card and PIN. For teachers and staff, give their role in Roles & access first, then activate them with email. PINTAR sends no email or message of any kind when the account is made."],
+  ["aktivasi.kelas.arti", "Buat kartu kelas untuk semua murid di satu kelas yang belum punya akun, dengan sekali tekan. Setiap kartu tetap dibuat dan dicatat untuk muridnya masing-masing.",
+    "Make class cards for every student in one class who has no account yet, with one press. Each card is still made and recorded for its own student."],
   ["aktivasi.kelas.banyak.staf", "{n} guru atau staf", "{n} teachers or staff"],
   ["config.menunggu.alasan.kartu", "murid: buat kartu kelas di Aktivasi, untuk satu kelas atau beberapa kelas sekaligus.",
     "students: make class cards in Aktivasi, for one class or several at once."],
