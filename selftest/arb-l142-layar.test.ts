@@ -10,6 +10,9 @@
  *   L142-S04  the form's source: what a row keeps passes through tanpaPin; a single card goes onto the sheet (one-card sheet,
  *             or added to the sheet on screen); a class run refreshes the page's counts (router.refresh); a single press
  *             does not (DAISY-09: its row, and its word of success, stays where it was asked)
+ *   L142-S05  (Daisy's verdict, 93b5cc38) rendered output: the once-only line is a caution in the page's attention style
+ *             (.pin-perhatian, its icon), never a success with ✓; «PINTAR tidak mengirim apa pun … /masuk …» stands on the
+ *             sheet only, not in the row
  *             (stated: first written to refresh after a single card too; DAISY-09-AKTIVASI-01 showed that takes the row,
  *             and the row's «PIN-nya ada di lembar kartu», off the screen, so a single press refreshes nothing)
  */
@@ -91,6 +94,42 @@ export const arbL142LayarTests: SelfTest[] = [
           `tanpaPin keeps what the row needs and drops the PIN: ${JSON.stringify(d)}`);
       }
       return c.verdict("rendered output: a card's row names the sheet and carries no PIN; the sheet carries each PIN once with the once-only warning; «Semua murid di kelas ini sudah punya kartu.» when the class has emptied; tanpaPin drops the PIN");
+    },
+  },
+  {
+    id: "L142-S05",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const kasus = {
+        baris: { locale: "id", mode: "CLASSROOM_CARD", jawaban: { ok: true, card: "7001234567" } },
+        lembar: { locale: "id", kelas: "Kelas 1A", gagal: [], kartu: [{ nama: "Budi Murid", nomorInduk: "UJK-002", card: "7001234567", pin: "482913" }] },
+      };
+      const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",
+        "(async () => {" +
+        '  const { createElement: h } = await import("react");' +
+        '  const { renderToStaticMarkup } = await import("react-dom/server");' +
+        '  const a = await import("file://" + process.cwd() + "/src/components/aktivasi/HasilAktivasi.tsx");' +
+        '  const l = await import("file://" + process.cwd() + "/src/components/aktivasi/LembarKartu.tsx");' +
+        "  const H = a.default?.default ?? a.default; const L = l.default?.default ?? l.default;" +
+        "  const k = JSON.parse(process.env.L142_KASUS);" +
+        "  process.stdout.write(JSON.stringify({ baris: renderToStaticMarkup(h(H, k.baris)), lembar: renderToStaticMarkup(h(L, k.lembar)) }));" +
+        "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], {
+        cwd: repoRoot, encoding: "utf8",
+        env: { ...process.env, NEXT_PUBLIC_APP_URL: "https://app.contoh.sch.id", L142_KASUS: JSON.stringify(kasus) },
+      });
+      let r: { baris?: string; lembar?: string } = {};
+      try { r = JSON.parse(anak.stdout); } catch { /* reported below */ }
+      if (c.expect(anak.status === 0, `the row and the sheet could not be rendered: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`)) {
+        const bersih = (x = "") => x.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+        const lembar = bersih(r.lembar), baris = bersih(r.baris);
+        const sekali = kata("aktivasi.lembar.sekali", "id");
+        const blok = lembar.slice(Math.max(0, lembar.lastIndexOf("<div", lembar.indexOf(sekali))), lembar.indexOf(sekali) + sekali.length);
+        c.expect(/class="pin-perhatian"/.test(blok) && /pin-perhatian-ikon/.test(blok), `the once-only line is a caution in the page's attention style: ${blok.slice(0, 200)}`);
+        c.expect(!/pin-hasil-ok|✓/.test(blok), "the once-only line is not drawn as a success with ✓");
+        const arti = kata("aktivasi.kartu_arti", "id");
+        c.expect(lembar.includes(arti) && !baris.includes(arti), "«PINTAR tidak mengirim apa pun …» stands on the sheet only, not in the row");
+      }
+      return c.verdict("rendered output: the once-only line is a caution in the attention style, never a success with ✓; the where-to-use sentence is on the sheet only");
     },
   },
   {

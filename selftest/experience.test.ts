@@ -10188,9 +10188,10 @@ export const experienceTests: SelfTest[] = [
             if (k.mode === "CLASSROOM_CARD") {
               // RESTATED FOR AR-B L-142 (Daisy's ARB-KATA): a PIN is shown once, on the card sheet only (LembarKartu,
               // L142-S03); the row says the card was made and where its PIN is, and still where to use it
-              c.expect(x.includes(s("aktivasi.kartu_dibuat.baris")) && !x.includes("482913")
-                && x.includes(`${s("aktivasi.kartu_arti")} ${alamatDi}${s("aktivasi.kartu_arti.lalu")}`),
-                `${label}: the row does not say the card was made and its PIN is on the sheet, carries the PIN, or does not say where to use the card (the environment's sign-in address)`);
+              // RESTATED AGAIN (Daisy's verdict 93b5cc38): where to use the card stands on the sheet only; its sign-in
+              // address is asserted there (M7-K01, L142-S05), and the row names the sheet
+              c.expect(x.includes(s("aktivasi.kartu_dibuat.baris")) && !x.includes("482913") && !x.includes(s("aktivasi.kartu_arti")),
+                `${label}: the row does not say the card was made and its PIN is on the sheet, carries the PIN, or repeats the sheet's where-to-use sentence`);
             } else {
               c.expect(x.includes(`${s("aktivasi.surel_dibuat")} <strong>${k.surel}</strong>`), `${label}: the address the account was made for is not named`);
               const [awal, akhir] = k.mode === "NEW_PERSON" ? ["aktivasi.baru.ok", "aktivasi.baru.ok.lalu"] as const : ["aktivasi.surel_arti", "aktivasi.surel_arti.lalu"] as const;
