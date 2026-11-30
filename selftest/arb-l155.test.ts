@@ -22,7 +22,8 @@
  *   L155-D07  what Aktivasi and readiness read for staff: staf_menunggu_peran(school) lists each staff person with no live
  *             role, as TANPA_PERAN (recorded staff, never a role) or BERAKHIR with the role's end; never a learner, never a
  *             person holding a live role; refused to a teacher
- *   L155-S01  static: no card-context function calls memegang_peran_staf; each reads boleh_kartu_kelas
+ *   L155-S01  static: no card-context function calls memegang_peran_staf; each reads boleh_kartu_kelas (staf_menunggu_peran
+ *             asks the live-role question itself and the card question through the helper)
  */
 import { Checks, type SelfTest } from "./lib";
 import { G, S, jalankan, langkah } from "./c1w.test";
@@ -100,7 +101,11 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     boleh("d06_boleh", STAF_A),
     // S01: the catalogue
     langkah("s01_lama", null, `select coalesce(string_agg(p.proname, ',' order by p.proname), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-        where n.nspname = 'public' and p.proname <> 'memegang_peran_staf' and p.proname <> 'boleh_kartu_kelas' and p.prosrc like '%memegang_peran_staf(%'`),
+        where n.nspname = 'public' and p.proname not in ('memegang_peran_staf', 'boleh_kartu_kelas', 'staf_menunggu_peran') and p.prosrc like '%memegang_peran_staf(%'`),
+    // RESTATED IN THE FIX: staf_menunggu_peran asks the live-role question itself (who holds no live role) and the card
+    // question through boleh_kartu_kelas; it offers no card. It is the one reader besides the helper
+    langkah("s01_staf", null, `select (position('boleh_kartu_kelas(' in p.prosrc) > 0)::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+        where n.nspname = 'public' and p.proname = 'staf_menunggu_peran'`),
     langkah("s01_baru", null, `select coalesce(string_agg(p.proname, ',' order by p.proname), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
         where n.nspname = 'public' and p.prosrc like '%boleh_kartu_kelas(%' and p.proname <> 'boleh_kartu_kelas'`),
   ];
@@ -113,7 +118,7 @@ const PENGGUNA = ["accounts_card_is_learners", "authorize_account_activation", "
 
 const uji = (id: string, f: (h: Record<string, string>, c: Checks) => string): SelfTest => ({
   id, requires: ["db"],
-  run: async ({ repoRoot }) => { const c = new Checks(); const h = skenario(c, repoRoot); if (!c.expect(h !== null, "the scenario did not run (see the first L155 case)")) return c.verdict(""); return c.verdict(f(h, c)); },
+  run: async ({ repoRoot }) => { const c = new Checks(); const h = skenario(c, repoRoot); if (h === null) { c.expect(false, "the scenario did not run (see the first L155 case)"); return c.verdict(""); } return c.verdict(f(h, c)); },
 });
 
 export const arbL155Tests: SelfTest[] = [
@@ -156,13 +161,16 @@ export const arbL155Tests: SelfTest[] = [
     return "the plant (boleh_kartu_kelas reverted to `not memegang_peran_staf`) turns the staff entry card-eligible: caught";
   }),
   uji("L155-D07", (h, c) => {
-    c.expect(h.d07_daftar === "ok:A:TANPA_PERAN:false,HENTI:BERAKHIR:true,LALU:BERAKHIR:true",
-      `staf_menunggu_peran (person:state:has an end): ${h.d07_daftar} (A:TANPA_PERAN:false, HENTI:BERAKHIR:true, LALU:BERAKHIR:true; never B, reclassified a learner, nor AKTIF, holding a live role)`);
+    // RESTATED IN THE FIX: the red case ordered string_agg «by 1», a constant, so the order was the planner's; sorted here
+    const daftar = (h.d07_daftar ?? "").startsWith("ok:") ? "ok:" + h.d07_daftar.slice(3).split(",").sort().join(",") : h.d07_daftar;
+    c.expect(daftar === "ok:A:TANPA_PERAN:false,HENTI:BERAKHIR:true,LALU:BERAKHIR:true",
+      `staf_menunggu_peran (person:state:has an end): ${daftar} (A:TANPA_PERAN:false, HENTI:BERAKHIR:true, LALU:BERAKHIR:true; never B, reclassified a learner, nor AKTIF, holding a live role)`);
     c.expect(!(h.d07_guru ?? "").startsWith("ok:"), `a teacher reading it: ${h.d07_guru} (refused)`);
     return "staf_menunggu_peran lists the school's staff with no live role: a recorded staff entry with none as TANPA_PERAN, a lapsed one as BERAKHIR with its end; never a reclassified learner or a live role; an admin's read, refused to a teacher";
   }),
   uji("L155-S01", (h, c) => {
     c.expect(h.s01_lama === "ok:", `functions still reading memegang_peran_staf: ${h.s01_lama} (none)`);
+    c.expect(h.s01_staf === "ok:true", `staf_menunggu_peran reads the card helper: ${h.s01_staf}`);
     const baru = (h.s01_baru ?? "").replace(/^ok:/, "").split(",");
     const kurang = PENGGUNA.filter((f) => !baru.includes(f));
     c.expect(kurang.length === 0, `card-context functions not on boleh_kartu_kelas: ${kurang.join(", ")}`);

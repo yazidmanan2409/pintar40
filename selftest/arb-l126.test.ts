@@ -149,7 +149,7 @@ export const arbL126Tests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const h = skenario(c, repoRoot);
-      if (!c.expect(h !== null, "the scenario did not run (see the first L126 case)")) return c.verdict("");
+      if (h === null) { c.expect(false, "the scenario did not run (see the first L126 case)"); return c.verdict(""); }
       for (const [k, b, layar, kode, tanpaSidik] of JALUR) {
         c.expect(dijawab(h[k], layar), `${k}: the refusal raised or answered otherwise: ${h[k]} (an answer, ok false, ${layar})`);
         c.expect(h[b] === `ok:1|${kode}|true|${tanpaSidik}|true`, `${k}: its row (count|hasil|tujuan gone|hash gone|selesai_at): ${h[b]} (1|${kode}|true|${tanpaSidik}|true)`);
@@ -167,7 +167,7 @@ export const arbL126Tests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const h = skenario(c, repoRoot);
-      if (!c.expect(h !== null, "the scenario did not run (see the first L126 case)")) return c.verdict("");
+      if (h === null) { c.expect(false, "the scenario did not run (see the first L126 case)"); return c.verdict(""); }
       c.expect(!ok(h.d02_drafted) && !ok(h.d02_bebas), `ai_catat_tolak took a code off its list: DRAFTED ${h.d02_drafted}; free text ${h.d02_bebas}`);
       c.expect(h.d02_auth === "ok:false|true", `ai_catat_tolak (authenticated|service_role): ${h.d02_auth} (false|true)`);
       for (const k of ["d02_tanpa_selesai", "d02_tanpa_hasil", "d02_draf_tanpa_tujuan"]) c.expect((h[k] ?? "").startsWith("23514:"), `${k}: ${h[k]} (refused by a CHECK, 23514)`);
@@ -180,7 +180,7 @@ export const arbL126Tests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const h = skenario(c, repoRoot);
-      if (!c.expect(h !== null, "the scenario did not run (see the first L126 case)")) return c.verdict("");
+      if (h === null) { c.expect(false, "the scenario did not run (see the first L126 case)"); return c.verdict(""); }
       for (const n of ["1", "2", "3"]) {
         c.expect(ok(h[`d03_c${n}`]) && /\|[0-9a-f-]{36}$/.test(h[`d03_c${n}`] ?? ""), `attempt ${n}'s reservation: ${h[`d03_c${n}`]}`);
         c.expect(h[`d03_g${n}`] === "ok:true|SETTLED", `attempt ${n} sent and failed with usage: ${h[`d03_g${n}`]} (true|SETTLED)`);
@@ -199,7 +199,7 @@ export const arbL126Tests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const h = skenario(c, repoRoot);
-      if (!c.expect(h !== null, "the scenario did not run (see the first L126 case)")) return c.verdict("");
+      if (h === null) { c.expect(false, "the scenario did not run (see the first L126 case)"); return c.verdict(""); }
       c.expect(dijawab(h.d04_ulang_jatah, "AI_JATAH_HABIS"), `the same key after the allowance refused it: ${h.d04_ulang_jatah} (ok false, AI_JATAH_HABIS)`);
       c.expect(dijawab(h.d04_ulang_mati, "AI_TIDAK_TERSEDIA"), `the same key after not-entitled: ${h.d04_ulang_mati} (ok false, AI_TIDAK_TERSEDIA)`);
       return c.verdict("the same idempotency key after a refusal answers that refusal's own screen code, never ok (the replay DrafAi's kept key would hit)");
@@ -211,7 +211,7 @@ export const arbL126Tests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const h = skenario(c, repoRoot);
-      if (!c.expect(h !== null, "the scenario did not run (see the first L126 case)")) return c.verdict("");
+      if (h === null) { c.expect(false, "the scenario did not run (see the first L126 case)"); return c.verdict(""); }
       c.expect(h.d05_jatah_tanam === "true" && h.d05_plat_tanam === "true" && h.d05_cek_tanam === "true",
         `a plant did not reach its target (allowance ${h.d05_jatah_tanam}, ceiling ${h.d05_plat_tanam}, check ${h.d05_cek_tanam})`);
       c.expect(h.d05_jatah_baris !== "ok:1|ALLOWANCE_EXHAUSTED|true|false|true", `the allowance plant (a bare raise) was not caught: ${h.d05_jatah_baris}`);
