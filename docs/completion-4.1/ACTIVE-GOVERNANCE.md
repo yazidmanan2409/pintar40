@@ -1,0 +1,105 @@
+# PINTAR · Active governance (DRAFT for team review, 30 Nov 2026)
+
+**What this is.** The governance currently in force, on one page.
+- **The 116 owner rulings** (`OWNER-RULINGS-4.1.md`) stay unchanged as the historical record. Where this page cites a number, that ruling's text is the detail.
+- **Anything not here is history:** a one-off case decision, completed, or superseded.
+- **Everyone is expected to challenge anything here, the owner's decisions included,** with a better solution. Autonomy comes with accountability: you own the outcome of what you decide.
+
+## 1 · Who decides
+| Decision | Who | Escalate only if |
+|---|---|---|
+| Security, privacy, integrity classification; whether a change weakens a safeguard | **Sharon** | she and the builder disagree, or it is Critical |
+| Words, screens, the learner's and teacher's experience, accessibility | **Daisy** | it conflicts with an educational commitment below |
+| Engineering design and implementation; test design | **Second Eye** (and any builder) | it changes a commitment below, or a gate |
+| Architecture, sequencing, placement between batches, what runs in parallel | **Bob** | it changes scope, or a gate |
+| Everything in §2 | **The owner** | — |
+
+Case decisions (a defect fixed inside a batch, where an item belongs, a wording choice) are made by the responsible person and **noted in the batch record**. They are not rulings, and they lapse when the batch closes.
+
+## 2 · The owner's gates
+- **Production:** any deployment, migration, configuration or data change (PR-22 open; readiness register).
+- **Spending:** paid services, subscriptions, provider activation (D-7: counsel clearance first).
+- **Scope:** adding to, removing from or reordering a release (4.1 → 4.5 → 5.0), or a new workstream.
+- **Merges to main and the staging promotion they trigger,** per batch. *Open question for the owner, see §7.*
+- **Unresolved** security or integrity disagreements, and any Critical finding.
+
+## 3 · Safety and evidence: non-negotiable
+`CLAUDE.md` «Never» and «Always» (on main) is the authoritative text. In short:
+- no production, history rewrite, force-push or credential handling;
+- no skipping or weakening a test, and no bypassing a review or required check;
+- synthetic data only;
+- Sharon reviews supply-chain additions and changes to the guidance paths;
+- a result counts only from the API's conclusion;
+- red first;
+- a code reading is a hypothesis until walked.
+
+Additionally:
+- infrastructure failures are diagnosed apart from defects;
+- no run is repeated under unchanged conditions (83, 86).
+
+## 4 · How we engineer (outcomes, not procedures)
+- **Each fact has one authority, and CI keeps it that way.** Fix a cause once, in the shared layer, and add a guard that fails if a second copy appears (95; CLAUDE.md «Always»).
+- **A change works with everything around it.** Ask: does it work correctly, does it work with everything around it, does it make sense to the person? Every consequential action has a defined next state (2, 3, 79).
+- **One settled candidate, one verification cycle.**
+  - Review the code while it is built, not first at the freeze.
+  - Acceptance runs only on a settled candidate.
+  - A frozen candidate reopens only for a genuine blocker (93, 115).
+- **Proportionate process.** No new document, review cycle or gate unless it demonstrably helps. The repository is the record. When two instructions conflict, ask; a delayed message never reverses a newer agreed decision (5, 8, 9, 115).
+- **Measure outcomes:** accepted capabilities, avoidable cycles, regressions per batch. Never finding counts as completion percentages (111).
+
+## 5 · Product commitments in force
+**Accounts and confidentiality**
+- Sign-in never discloses a suspended or closed state, anywhere in the system (17, 96, 98).
+- Suspension and closure cover accounts created later. No invitation is sent while suspended. Fresh credentials after reinstatement (19, 20, 100).
+- An anonymised person is terminal; a certificate earned afterwards is recorded but not issued (21, 22).
+- Transfers never complete on a lapsed administrator's authority (73).
+- Read access only for a legitimate need (81).
+
+**Assessment, results and certificates**
+- One authoritative verdict for every consumer (78 K-01).
+- The latest completed result is primary, and a retake in progress is secondary (81).
+- Retakes are allowed until passing, with no universal limit; attempt limits, where set, count across versions; a reset needs authorisation (46, 74).
+- Certifying results never show answer keys, per-question correctness or percentages to learners. Feedback is qualitative first, and no mastery is inferred from inadequate evidence (74, 74a, 74b, 91).
+- A certificate means mastery under test conditions (55). No attempt number or «Predikat» on it (59).
+- Truthfully state the original result, the recalculated result and the current validity. No CONFIRMED or BERLAKU unless the result in force passes. Public verification never implies validity under review (96, 97, 78 K-05).
+- Pass mark 1–100%, with history not silently altered; editing one field preserves the others (78).
+- Key corrections clear stale explanations, and a missing misconception link is not shown as evidence (27–29). Terminology (30, 78).
+- Accountability views never imply completeness when recording failed (24). A print belongs to the school whose evidence it shows (25). Maintenance is scoped to work; emergency containment is per person (31).
+
+**AI**
+- No learner personal information reaches an external provider. The AI is for educators only, and learners never interact with the provider (37, 44).
+- It is an optional paid add-on per school. Expiry never blocks existing content. There is a platform spending ceiling (38, 39).
+- Providers are PINTAR-qualified; import from a school's own AI is free and never made harder (40–42, 85).
+- AI drafts are single-answer (88).
+
+**Platform**
+- Windows 10 is the minimum; never require one particular browser (69).
+- No response-time promise without a process behind it (90).
+
+## 6 · Scope and roadmap
+- **Sequence:** 4.1 → 4.5 → 5.0; the comprehensive walkthrough comes after 5.0 (71, 72). 4.5-bound items stay there (89).
+- **Pilot:** 10 adults first, then a classroom pilot (55, 57).
+- **Deferred:** Rationalisation and Guest Mode (54, 66).
+- **External institutional, IP or governance changes** need the owner and legal review (71).
+- **Other projects:** the `pintar` project is not modified, and `pintar-prod` and `pintar-staging` are left untouched without the owner (66–68).
+- **Rejected tools:** claude-mem, Find Skills, third-party Agent Skills and Caveman (108).
+
+## 7 · Open items
+- **Production gate PR-22,** including the hosted Auth check (18, 98, 103).
+- **IP protection,** parked until 4.1 closes (105).
+- **Audit 79:** AR-B to AR-H (99, 111).
+- **Efficiency measures:** the Agent Skills measurement runs to 10 Dec; G and H1 come after that, with Sharon's clearance (108, 109).
+- **D-7:** counsel questions and fees (85).
+- **Smaller pending items:**
+  - post-4.1 compatibility items (69);
+  - the O-5 accommodations review (59);
+  - the 90b items still awaiting approval;
+  - the K5 Vercel plan (67);
+  - the username wording (77).
+- **Owner, to decide (Bob's challenge):** may a batch's merge and staging promotion be delegated?
+  - **Proposed condition:** Sharon PASS, Daisy PASS, and green ci and journeys on the frozen candidate. The owner is informed afterwards, and production stays the owner's without exception.
+  - **Why:** staging holds only synthetic data, and a merge commit can be reverted.
+  - **Until decided,** the merge stays with the owner.
+- **To reconcile:**
+  - 54's trigger, now that the walkthrough has moved (71);
+  - 46 and 74 read together, which are compatible: limits apply only where set.
