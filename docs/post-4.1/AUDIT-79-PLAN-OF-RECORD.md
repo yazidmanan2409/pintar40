@@ -473,3 +473,13 @@ Bob paces the work. The usage allowance is shared by every session.
     - Second Eye checks each change against its binding text before handing it over;
     - acceptance runs start only on Bob's «settled»;
     - Bob checks ls-remote before every instruction and sends no relays of direct exchanges.
+- **Parallel work (owner, 07:3xZ: «where and when possible, work in parallel»):**
+  - **AR-A staging step 0** (Bob, read-only, `keijhmdtsgrfvnvocfvk` confirmed, 07:38Z):
+    - 311 migrations, latest 20270126100000;
+    - 66 certificates (60 ISSUED, 6 REVOKED);
+    - 0 successors, 0 forked parents, 0 certificate reviews;
+    - `my_certificate`, `hasil_koreksi_saya` and `sertifikat_koreksi_pratinjau` present, with no anon execute.
+    - BEFORE is re-read just before the merge.
+  - **L-151 staging step 0** (Bob, read-only, counts only): 0/1,580 persons and 0/1,579 activation grants match Sharon's character set.
+  - **AR-B:** proposed to Sharon branching from the frozen `a1536604` now; Second Eye starts on her direct yes.
+  - **AR-C:** Daisy starts the words before code now.
