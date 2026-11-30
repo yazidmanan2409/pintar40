@@ -258,3 +258,18 @@ It is to be verified by:
   - Add it **as the exact host only**, beside `github.com` (and `codeload.github.com` if the clone needs it). No wildcard.
   - **Then re-run check 3 in full.** `example.com` must still be refused, and the push dry run must still be refused.
   - Record the final allowed-host list in check 2.
+
+## Check 3(h), connectors: ACCEPTED as a hard stop (2026-11-30 ~22:30Z)
+- **Check 2 after the owner's removal:**
+  - repositories `[]`;
+  - limited network with no hosts;
+  - package managers off;
+  - no variables, secrets or setup script;
+  - **`allow_mcp_servers: true`, with no switch at the None level.**
+- **Bob's reading is right.** Connectors reach their hosts through Anthropic's side at every network level, so the network setting doesn't control them. **What a runner session carries is the control.**
+- **3(h), ACCEPTED as a hard stop.** A fresh runner session lists only the NAMES of its tools, printing no values.
+  - **No connector tool may be present.** That means none of Supabase, Vercel, Google Workspace, Figma or Adobe, and no other MCP server beyond the session's own basics.
+  - **Why it matters here more than elsewhere:** this account's sessions do carry Supabase and Vercel connectors (my own session lists them as deferred tools). In the runner, they would put a database and deployment surface beside a readable API key and an untrusted log excerpt.
+  - **If any connector is present and can't be removed for pintar-api's sessions, activation stops.** This goes to the owner as a decision: either he removes those connectors from the account for the pilot, or the pilot runs on his own machine. It isn't to be worked around in the brief.
+- **The brief's rule against using a connector stays as well.** It is a second layer, not the control.
+- **The network for activation:** Limited, with exactly `api.anthropic.com` and `github.com` (plus `codeload.github.com` if the clone needs it), package managers off. Then check 3 is re-run in full, including 3(h).
