@@ -120,3 +120,29 @@ Could reasonably have been anticipated: R1, yes. The plan named the helper, and 
 4. **Then:** the delta to me, and ci and journeys green on the new head (API).
 
 **Daisy's O-1 to O-3** go to AR-G, as Bob says.
+
+---
+
+## Addendum: the ruling-112 delta 5c7f2f5d..3ed0df696a959448a9855f24b0073d17f0bbc411 (2026-11-30 ~04:30Z)
+**The delta:** two commits, red-first 614a0066 and the fix 3ed0df69. It touches the tests (`ara.test.ts`, `fable39.sql`), the plants (d2r-17 re-aimed, d2r-19 new), `plants.json`, the certificate page, `hle.ts` (one new key) and migration 20270127100000, corrected in place and unmerged. Its sha256 begins `690e7994093e078d`, matching Second Eye's value.
+
+**The read, MET:**
+- `'lulus', case when effective_evidence_class(p_session) = 'OFFICIAL' then sertifikat_hasil_lulus(p_session) end`. That is the one helper for the verdict, behind an explicit guard, and null otherwise.
+- The JSON names no reason: the fixture asserts none of override, integrit*, evidence_class, PREVIEW, OFFICIAL, alasan or reason appears.
+
+**The page, MET:**
+- fact 2 with a verdict renders only when `typeof lulus === "boolean"`;
+- with `lulus === null`, the new key `sertifikat.fakta.dihitung_ulang_jumlah` gives the count with **no verdict word and no reason**;
+- fact 1 («Diterbitkan atas hasil … · Lulus») stays historically true: it describes the issue;
+- fact 3 follows the certificate's state, because `dikonfirmasi` requires not-questioned.
+
+**The tests, MET:**
+- D2R-H07's PREVIEW case now expects null;
+- the new post-issue integrity override case gives null with no reason;
+- ARA-A01 shows the count alone, with no «Belum lulus» and no «integritas»;
+- red on 5c7f2f5d;
+- plant d2r-19 (the guard removed) is caught, and d2r-17 is re-aimed and still caught.
+
+**Verdict: the delta PASSES on the code.** **Required:**
+- ci 46352279715 and journeys 46352284368 on 3ed0df69 green, from the API conclusion;
+- then the freeze at **exactly 3ed0df69**. That supersedes the 5c7f2f5d FINAL; the merge conditions stand as written.
