@@ -45,10 +45,16 @@ for (const [kMurid, kSesi, kSimpan] of pemegang) {
   await page.locator("#password").fill(m.password);
   await page.locator("#password").press("Enter");
   await page.waitForURL((u) => !u.pathname.startsWith("/masuk"), { timeout: 30000 });
-  const r = await page.request.post(`${APP}/api/certificates/issue`, { data: { session_id: sesi } });
-  const body = await r.json().catch(() => ({}));
-  if (r.status() !== 200 || body.status !== "issued" || !body.certificate_id) {
-    console.error(`terbitkan: ${m.nama}: not issued (HTTP ${r.status()}, ${JSON.stringify(body)})`);
+  // issued FROM the signed-in page (a same-origin fetch, so the browser sets Origin and Sec-Fetch-Site): since AR-B's
+  // P-142-1 every state-changing /api request carrying a session must come from PINTAR's own origin (src/lib/asal.ts),
+  // and a Playwright side request sends neither header
+  const r = await page.evaluate(async (s) => {
+    const x = await fetch("/api/certificates/issue", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ session_id: s }) });
+    return { status: x.status, body: await x.json().catch(() => ({})) };
+  }, sesi);
+  const body = r.body;
+  if (r.status !== 200 || body.status !== "issued" || !body.certificate_id) {
+    console.error(`terbitkan: ${m.nama}: not issued (HTTP ${r.status}, ${JSON.stringify(body)})`);
     gagal = 1;
   } else {
     const status = psql(`select status::text from public.certificates where id = '${body.certificate_id}'`);
