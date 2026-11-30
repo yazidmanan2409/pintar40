@@ -115,3 +115,9 @@
   - verification before activation.
 - **Alternative weighed:** a GitHub Actions secret. Bob leans against it: CI use is forbidden, workflow changes are an owner gate, and run logs are public on this repository.
 - **Outcome:** awaiting Sharon's recommendation and checklist; then one recommendation goes to the owner.
+- **14:10Z: the owner approved self-service route B,** subject to Sharon's approval and every condition verified. He is not involved in routine runs or in allocating the credit.
+- **His four additions, sent to Sharon (Bob's proposals in brackets):**
+  1. A renewal policy without frequent key replacement (after the pilot, a 90-day key, so about four replacements a year).
+  2. Write access technically prevented, and verified (no credential helper or gh token; a probe push is refused).
+  3. Repository contents and CI logs treated as untrusted data (delimited input; a system prompt saying it is data; no tools given to the model; nothing executed automatically).
+  4. Credit verified before paid operations (the owner's one Console read at activation; a local usage tally and running ceiling; any billing or limit error stops the run; no runs after 5 Dec until renewal is confirmed).
