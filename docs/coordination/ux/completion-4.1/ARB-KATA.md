@@ -394,3 +394,9 @@ The first run of `kata-terlarang.json` over main found «classroom card» in two
 - It is a caution («print now or lose it»), not a success. Draw it in the page's notice or attention style, with no ✓. The words are unchanged.
 
 **Small, optional:** after a class run with the search still set, the list shows two lines that say the same thing: «0 orang yang menunggu akun cocok dengan pencarian ini.» and «Tidak ada orang yang menunggu akun yang cocok dengan pencarian ini.» Show only the second when the count is 0. If this isn't new, AR-H can take it.
+- **Fixed (`afb70a71`, re-captured; 390 seen):**
+  - the once-only line is a caution (`.pin-perhatian`, with the triangle and no ✓);
+  - `kartu_arti` appears on the sheet only;
+  - the row reads its one line.
+  - **The picker's count: leave it** (an accepted cost, as above). **The double search line: AR-H** (W2.10, not new).
+  - **L-142 screens: PASS.**
