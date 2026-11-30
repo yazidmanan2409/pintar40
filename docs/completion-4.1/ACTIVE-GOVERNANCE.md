@@ -1,4 +1,4 @@
-# PINTAR · Active governance (DRAFT for team review, 30 Nov 2026)
+# PINTAR · Active governance (DRAFT for team review, 30 Nov 2026; Sharon's review folded in)
 
 **What this is.** The governance currently in force, on one page.
 - **The 116 owner rulings** (`OWNER-RULINGS-4.1.md`) stay unchanged as the historical record. Where this page cites a number, that ruling's text is the detail.
@@ -14,13 +14,20 @@
 | Architecture, sequencing, placement between batches, what runs in parallel | **Bob** | it changes scope, or a gate |
 | Everything in §2 | **The owner** | — |
 
+**A Sharon FAIL blocks a merge** until it is resolved, or until the owner accepts the residual risk in writing. Sharon's review records are the binding text for the boundaries they set.
+
 Case decisions (a defect fixed inside a batch, where an item belongs, a wording choice) are made by the responsible person and **noted in the batch record**. They are not rulings, and they lapse when the batch closes.
 
 ## 2 · The owner's gates
 - **Production:** any deployment, migration, configuration or data change (PR-22 open; readiness register).
 - **Spending:** paid services, subscriptions, provider activation (D-7: counsel clearance first).
 - **Scope:** adding to, removing from or reordering a release (4.1 → 4.5 → 5.0), or a new workstream.
-- **Merges to main and the staging promotion they trigger,** per batch. *Open question for the owner, see §7.*
+- **Merges to main and the staging promotion they trigger,** per batch. *Open question for the owner, see §7.* If delegated, the delegation applies only under all of these conditions:
+  - Sharon FINAL and Daisy PASS on the exact frozen sha; ci and journeys green from the API; a merge commit at that sha;
+  - a data-writing migration has its step 0 and BEFORE taken before the merge, and is «closed on staging» only with Sharon's AFTER verdict plus main ci;
+  - it is never delegated when `.github/workflows`, `CLAUDE.md` or `.claude` change;
+  - the owner is informed the same day; production stays the owner's;
+  - the delegation lapses if real data ever reaches staging.
 - **Unresolved** security or integrity disagreements, and any Critical finding.
 
 ## 3 · Safety and evidence: non-negotiable
@@ -34,8 +41,10 @@ Case decisions (a defect fixed inside a batch, where an item belongs, a wording 
 - a code reading is a hypothesis until walked.
 
 Additionally:
-- infrastructure failures are diagnosed apart from defects;
-- no run is repeated under unchanged conditions (83, 86).
+- **Security findings** stay off the public repository.
+- **Staging** is read only within an authorised step, and a verifier who didn't query it says so.
+- **Infrastructure failures** are diagnosed apart from defects.
+- **No run is repeated under unchanged conditions,** except the one infrastructure re-run allowed when a job died before any test body ran (83, 86).
 
 ## 4 · How we engineer (outcomes, not procedures)
 - **Each fact has one authority, and CI keeps it that way.** Fix a cause once, in the shared layer, and add a guard that fails if a second copy appears (95; CLAUDE.md «Always»).
@@ -53,7 +62,11 @@ Additionally:
 - Suspension and closure cover accounts created later. No invitation is sent while suspended. Fresh credentials after reinstatement (19, 20, 100).
 - An anonymised person is terminal; a certificate earned afterwards is recorded but not issued (21, 22).
 - Transfers never complete on a lapsed administrator's authority (73).
-- Read access only for a legitimate need (81).
+- Read access only for a legitimate need (81). **Expose what the user needs, and nothing more** (the approved principle).
+- **Class cards are for learners only:** staff, or anyone who ever held a staff role, never get one (CR-91, D-145a, L-155).
+- **Integrity confidentiality:** a teacher never learns why a sitting was set aside (L-134).
+- **Identity and NIS:** same NIS in the same school means the same person; never auto-merged; NIS is never shown outside its school's intake and admin staff (L-127).
+- **PR-26:** an AI reverse-engineering reassessment before every major release.
 
 **Assessment, results and certificates**
 - One authoritative verdict for every consumer (78 K-01).
@@ -86,6 +99,7 @@ Additionally:
 
 ## 7 · Open items
 - **Production gate PR-22,** including the hosted Auth check (18, 98, 103).
+- **PR-23:** no shared-computer use until L-112 is accepted.
 - **IP protection,** parked until 4.1 closes (105).
 - **Audit 79:** AR-B to AR-H (99, 111).
 - **Efficiency measures:** the Agent Skills measurement runs to 10 Dec; G and H1 come after that, with Sharon's clearance (108, 109).
@@ -96,7 +110,7 @@ Additionally:
   - the 90b items still awaiting approval;
   - the K5 Vercel plan (67);
   - the username wording (77).
-- **Owner, to decide (Bob's challenge):** may a batch's merge and staging promotion be delegated?
+- **Owner, to decide (Bob's challenge; Sharon supports it, with the §2 conditions):** may a batch's merge and staging promotion be delegated?
   - **Proposed condition:** Sharon PASS, Daisy PASS, and green ci and journeys on the frozen candidate. The owner is informed afterwards, and production stays the owner's without exception.
   - **Why:** staging holds only synthetic data, and a merge commit can be reverted.
   - **Until decided,** the merge stays with the owner.
