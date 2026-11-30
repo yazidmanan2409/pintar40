@@ -527,3 +527,6 @@ Bob paces the work. The usage allowance is shared by every session.
 - **AR-B, L-127: MET by Sharon on database and code** at `d0e46402` (migration 315's sha256 0a2556d6…, her own check). Waits for Daisy's PASS.
   - **For AR-B's staging step:** BEFORE and AFTER include counts of `person_nis` and `import_pasangan`. Both tables are new and must be 0 before the merge.
 - **Main ci 46416006662 on `c9a7203b` (the PR #37 merge): success**, 12:47:00Z (API). PR #37 is closed.
+- **Owner, 12:50Z: continue overnight under the new governance.**
+  - **Bob's classification: AR-B's merge is NOT delegated** (a material security change: L-112 High, NIS RLS, secrets, integrity reads). AR-B goes to a verified freeze, and the owner decides the merge in the morning.
+  - Second Eye and Sharon are told. AR-C onward is routine unless a batch carries the same.
