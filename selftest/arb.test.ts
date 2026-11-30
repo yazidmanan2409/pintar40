@@ -37,9 +37,8 @@ export function periksaJaga(jaga: string, css: string, semua: Array<[string, str
   c.expect(/addEventListener\("pointermove"/.test(kode) && /movementX\s*\|\|\s*\w*\.?movementY|movementX !== 0 \|\| \w*\.?movementY !== 0/.test(kode),
     "L-112: pointermove is not counted only when the pointer moved (movementX or movementY)");
   c.expect(/!\s*\w+\.isTrusted/.test(kode), "L-112: an event made up by page code (isTrusted false) is counted");
-  // media counts only alongside a real input in the window (Sharon's answer 2)
-  const media = kode.slice(kode.indexOf("video, audio") - 400, kode.indexOf("video, audio") + 400);
-  c.expect(/nyata/.test(media), "L-112: a playing video or sound counts by itself, with no real input in the window");
+  // Sharon's M1 (her review of 31d9d6aa): media adds nothing past the last real input, so no media state reaches aktif
+  c.expect(!/video|audio|HTMLMediaElement|\.paused\b/.test(kode), "L-112 (M1): a playing video or sound still reaches the activity clock");
   // L-114: the warning lies above the tour's scrim (40) and card (41)
   const r = css.match(/\n\.pin-jaga \{([^}]*)\}/)?.[1] ?? "";
   const z = r.match(/z-index:\s*([^;]+);/)?.[1]?.trim() ?? "";
@@ -69,11 +68,12 @@ export const arbTests: SelfTest[] = [
           ["pointermove unguarded", jaga.replace(/const PERISTIWA = \[/, 'const PERISTIWA = ["pointermove", '), css, semua],
           ["a looping video", jaga, css, [...semua, ["src/x.tsx", "<video loop src='a' />"]]],
           ["a second heartbeat", jaga, css, [...semua, ["src/y.ts", 'fetch("/api/sesi/detak")']]],
+          ["the media branch restored", jaga.replace("const periksa = () => {", 'const periksa = () => { if (Array.from(document.querySelectorAll("video, audio")).some((x) => !(x as HTMLMediaElement).paused)) aktif();'), css, semua],
           ["the warning under the tour", jaga, css.replace(/(\n\.pin-jaga \{[^}]*z-index:\s*)[^;]+;/, "$1var(--z-sticky);"), semua],
         ];
         for (const [nama, j, k, s] of tanam) c.expect(!periksaJaga(j, k, s).verdict("").ok, `the guard misses its planted seed: ${nama}`);
       }
-      return c.verdict("PenjagaSesi counts only keydown, pointerdown, touchstart, wheel and a pointermove that moved, never a scroll or an untrusted event; media counts only alongside a real input in the window; the warning lies above the tour (z-index over 41, under a modal); no media in src/ loops or autoplays; PenjagaSesi alone sends /api/sesi/detak (each check catches its planted seed)");
+      return c.verdict("PenjagaSesi counts only keydown, pointerdown, touchstart, wheel and a pointermove that moved, never a scroll or an untrusted event; no playing video or sound counts (M1); the warning lies above the tour (z-index over 41, under a modal); no media in src/ loops or autoplays; PenjagaSesi alone sends /api/sesi/detak (each check catches its planted seed)");
     },
   },
 ];

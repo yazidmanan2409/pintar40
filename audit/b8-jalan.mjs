@@ -361,7 +361,7 @@ await step("L112-K6", "the warning never feeds itself, and page code cannot answ
   await c.context.close();
 });
 
-await step("L112-K8", "a video left playing with no other input never holds a shared screen open: it counts only alongside a real input in the window", async (rec) => {
+await step("L112-K8", "a video left playing adds nothing past the last real input (Sharon, M1): the warning comes at the usual time and the lock about five minutes after the press", async (rec) => {
   const s = await jagaBelajar();
   await s.page.mouse.move(300, 300);
   await s.page.mouse.down(); await s.page.mouse.up();   // the press that would start it
@@ -371,7 +371,8 @@ await step("L112-K8", "a video left playing with no other input never holds a sh
     Object.defineProperty(v, "ended", { get: () => false });
     document.body.appendChild(v);
   });
-  harus(rec, await jalankan(s, "10:10"), `a video playing for ten minutes with no other input: locked (${jalan(s.page)})`);
+  harus(rec, !(await jalankan(s, "04:10")) && await s.page.locator(".pin-jaga").isVisible().catch(() => false), `the video playing, no input: the warning shows at the usual four minutes (${jalan(s.page)})`);
+  harus(rec, await jalankan(s, "01:10"), `and the lock comes at about five minutes after the press (${jalan(s.page)})`);
   await s.context.close();
 });
 
