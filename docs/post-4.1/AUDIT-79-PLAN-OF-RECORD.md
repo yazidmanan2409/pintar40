@@ -246,3 +246,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - A harness false red (it took the first number on the page) is fixed by reading «Nomor sertifikat».
   - **`89e6dbb9..256a4d92` is a docs-only diff** (SWEEP-L8.md, 2 lines), so the evidence holds for `256a4d92`; no extra CI dispatch.
   - CI run 46325532746 is pending.
+  - *Update (00:10Z):* my 23:38Z correction reached Z-UX only at 23:59Z, so the messages crossed.
+    - Z-UX ran on the candidate itself: local `256a4d92` is 21/21 green with the plant red (evidence `42326bfb`).
+    - The 89e6dbb9 CI run was cancelled by the workflow's concurrency rule.
+    - CI run 46326260166 on `256a4d92` is pending.
