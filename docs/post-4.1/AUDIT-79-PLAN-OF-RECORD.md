@@ -311,3 +311,4 @@ Bob paces the work. The usage allowance is shared by every session.
   - ci 46336151347 and journeys 46336154473 are running.
   - Sharon is told the plant mechanism changed.
 - **Z-UX:** its run 46326260166 targets the superseded `256a4d92`. It is told to stop on it and run A1/A2 on the frozen head, restated for no-print-on-replacement.
+- **Sharon, 01:46Z:** the getAttribute plant is ACCEPTED in place of the observer. It is deterministic, and fails closed if the code moves to dataset. She verifies at the freeze. (Not relayed: it changes nothing for Second Eye.)
