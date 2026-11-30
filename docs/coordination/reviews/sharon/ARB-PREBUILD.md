@@ -349,3 +349,43 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
     - The card is still decided only by the server's `boleh_kartu`.
   - **The readiness line** becomes a «Belum» row. It is display only, from the same `staf_menunggu_peran` count.
   - L-155 closes on Daisy's PASS (her verdict 75f58d31 is now addressed), and required: ci and journeys green on the freeze head.
+
+### L-127, database half (red cdd4e926, fix 1637b302; migration 315, 562 lines, sha256 begins `02fd3b005894d3fa`): MET with one condition, C127-1 (2026-11-30 ~11:45Z)
+- **The NIS is guarded at the database (my pre-build addition), MET.**
+  - **Access:** `person_nis` has RLS enabled. Its only grant is `select` to authenticated, and the policy is `can_on_node('CAN_PROVISION_PEOPLE', institution_id)`. There is no insert, update or delete grant, so only the SECURITY DEFINER intake writes it.
+  - **Uniqueness:** a NIS is unique within a school and never matched across schools.
+  - **The person's record:** `person_id` is DIJAGA, with its `_l1f4` trigger, so a NIS can't be attached to an anonymised person. `recorded_by` and `decided_by` are BEBAS, as actor records.
+  - **Exposure:** the NIS is in no view, export, certificate or card, by the header and by grep. The audit payload of `import.pair_decided` carries only row numbers, the pair type and the choice: no name, no NIS.
+- **The pairs, MET.**
+  - `import_pasangan` has RLS and no client grants. `import_pasangan_daftar` is revoked from every client role.
+  - **`import_putuskan_pasangan`** is SECURITY DEFINER with a pinned search_path, registered as STAFF / CAPABILITY CAN_PROVISION_PEOPLE.
+    - It authorises through `import_job_for_admin`, as every import function does, and refuses PAIR_JOB_CONFIRMED, PAIR_CHOICE_INVALID, PAIR_UNKNOWN and PAIR_DECIDED. It locks the pair row (`for update`) and audits every choice.
+    - **SAMA removes only import row b and b's undecided pairs, as my amendment requires.** No person is merged or deleted.
+    - **Concurrent SAMAs that touch the same row** deadlock, and one is refused. Neither double-applies.
+  - `import_confirm` refuses PAIRS_UNDECIDED, then revalidates on the current state of the data as before.
+  - Re-validating keeps choices already made (`on conflict do nothing`).
+- **The validation logic matches B5:**
+  - the same NIS on two rows refuses both, by row;
+  - every mapped column repeated marks the later row;
+  - a different NIS on both rows, or a different birth date on both, means different people;
+  - otherwise the rows are a pair, LAHIR or TANPA.
+  - The builder's case decision (a NIS against a namesake without one is a pair) fails safe, toward asking the admin. Daisy accepted it, and so do I.
+- **Each restated function keeps its PUBLIC and anon revoke.** The migration ends with a self-check on `person_nis`, `import_pasangan` and the policy.
+- **C127-1 (required): an existing learner's own NIS, on re-import.**
+  - A row that links an existing person (`person_id`) and carries the NIS that person already holds at this school is refused at validation («this NIS is already recorded at this school»). The check doesn't ask whose NIS it is.
+  - A linked person who holds a **different** NIS passes validation. At provisioning it then hits `person_nis`'s primary key, and the row fails after «Catat» with a raw constraint error. It is contained by the per-row exception block, but it is unexplained.
+  - **Required:**
+    - The same NIS on the same linked person passes, and is a no-op at advance (`on conflict do nothing`, or the equivalent).
+    - A NIS that belongs to another person stays refused.
+    - A linked person holding a different NIS is refused at validation with a named reason. It is never silently overwritten: changing a recorded NIS is not an intake action.
+    - Red first, with a test for each of the three cases. required: db suites green.
+  - *Could reasonably have been anticipated:* yes. The re-link path (`person_id` rows) predates L-127, and B5 named NIS as identity within the school.
+- **N127-1 (nit, optional):** SAMA decrements `row_count` whether or not the delete removed a row. In DRAFT and AWAITING every row is PENDING, so the counts can't drift today. Taking the decrement from `GET DIAGNOSTICS` would make that hold by construction.
+- **The builder's stated test changes are accepted:**
+  - Rina's row 3 gains a class, so it tests a pair and not sama_persis;
+  - the bigint cast;
+  - the baselines move from 314 to 315;
+  - the a2a-l01 report is regenerated, 258 writers, 0 breaches;
+  - `launch-readiness.sql` gains person_nis=S, for DR-D01.
+- **Evidence:** I read the migration. L127-D01..D08 and S01 green, and DR-* and DOC-P01 at 21/0, are the builder's local runs. The last full sweep showed 1 failure (DR-D01), which the builder reports fixed. required: full local sweep and ci green on the freeze head.
+- **Staging step 0 for this migration:** it creates tables and writes no existing rows. The BEFORE/AFTER needs counts of `person_nis` and `import_pasangan`, both 0 before.
