@@ -240,3 +240,14 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 - A dependent screen missing from a batch's list. The rule from L-148 and L-149 applies: **a code reading is a hypothesis until the path is walked**, so each list is confirmed by the builder's walk before the freeze.
 - Any boundary of Sharon's not carried verbatim into the build's tests.
 - **The lesson from Sharon's A1:** this plan was first drafted from the findings list, not from the rulings that later changed them (L-75 after CI-2's rotation). Every batch request re-reads the rulings and specialist records made since its finding was recorded.
+
+### AR-C pre-settle checklist (Bob, 30 Nov; every lesson from AR-A and AR-B, applied mechanically)
+Bob reads this list before «settled», and no item is waived.
+1. **Every row's local evidence** is `npm run lint` (also enforced by the pre-commit hook, SEC-G03), tsc, the static set, the db sweep, and the app tests for the touched routes.
+2. **Callers of every changed route or screen** are searched in `.github/workflows`, `scripts/` and `audit/*.mjs`. Every walk that reads a changed screen is run locally. The proxy in front of each route is read.
+3. **Before the freeze:** journeys A and B run in full locally, on the candidate head.
+4. **Migrations:** each one's sha goes to Sharon the hour it exists. Her step 0 and BEFORE are ready before «settled».
+5. **Reviews:** Sharon MET and Daisy PASS on every row at the candidate head. Nothing is pushed after that.
+6. **The PR:** opened before any dispatch. Its `mergeable_state` is read: if it is behind, merge main in and re-verify locally BEFORE «settled».
+7. **Acceptance runs once:** the PR's ci and one journeys dispatch on the exact sha. No push while they run.
+8. **Measures:** cycles to green (target 1), cancelled runs (target 0), crossings (target 0), reopens after the freeze (target 0).
