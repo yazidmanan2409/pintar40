@@ -482,3 +482,15 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
   - the baselines move from 315 to 316;
   - a2a-l01 gains `import_benarkan_nama`.
 - **Evidence:** the builder's full sweep on a fresh reset: 1375/0. I read the migration and the code, and did not re-run them.
+
+### C151-1: MET by the second option; nothing changed (head e73d81f3, 316 unchanged at `8ad5a590…`) (2026-11-30 ~13:15Z)
+- **I checked the builder's evidence myself:**
+  - **The registry invariant is SECDEF-only by design.** `assert_engine_takes_no_identity` (20260913140000, lines 140–148) is commented «(a) every client-executable SECURITY DEFINER function is classified». Its predicate is `p.prosecdef and (has_function_privilege('authenticated' …) or … 'anon' …) and not exists (… client_rpc_registry …)`.
+  - **Non-SECDEF client-executable functions are pinned by name in another place:** `docs/audit/launch-readiness.sql`'s `exec_release`.
+    - Lines 73–96 hold the fixed list, «the helpers row security and CHECKs call as the caller». It already lists `validate_learner_text`, `role_rank`, `org_kind_level` and `members_of_node_at`.
+    - `nama_bersih` now joins it, with its reason at line 86.
+    - The check diffs the live grant set against the list in both directions (`+`/`-`), so any addition or removal fails G7 and DR-D01.
+- **So `nama_bersih` is listed, with its reason, in the registry that is meant for its kind.** Adding it to `client_rpc_registry` would make that registry's first non-SECDEF entry and blur its meaning, so I don't ask for it.
+- ~~Required: list it in `client_rpc_registry` …~~ That option is withdrawn, and the second option is met.
+- *Could reasonably have been anticipated:* yes, by me. ADR-0021's two-part listing (SECDEF in the registry, caller-executed helpers in `exec_release`) was already in the repository, and I wrote the condition without reading `launch-readiness.sql`. It's the same lesson again: read the definition before ruling on it.
+- **L-151's database half is MET.** Its screens go to Daisy, and I review them on code. Staging's step 0 count comes before the merge.

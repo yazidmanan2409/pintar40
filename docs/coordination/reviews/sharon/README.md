@@ -8,7 +8,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
-| AR-B L-151 database half (migration 316, sha256 8ad5a590…) | MET with C151-1 (register nama_bersih) required; staging step 0 count before merge | 3c1bbf82 | ARB-PREBUILD.md |
+| AR-B L-151 database half (migration 316, sha256 8ad5a590…) | MET (C151-1 met: exec_release lists nama_bersih); staging step 0 count before merge | e73d81f3 | ARB-PREBUILD.md |
+| ~~AR-B L-151 database half~~ | ~~MET with C151-1 (register nama_bersih) required~~ (C151-1 met by the second option) | 3c1bbf82 | ARB-PREBUILD.md |
 | AR-B L-127 C127-1/N127-1 and screen half (315 sha256 0a2556d6…) | MET on database and code; Daisy for words | d0e46402 | ARB-PREBUILD.md |
 | AR-B L-127 database half (migration 315) | MET with C127-1 (existing learner's NIS on re-import) required | 1637b302 | ARB-PREBUILD.md |
 | PR 37 CLAUDE.md governance index | PASS; merged c9a7203b, main ci success 12:47:00Z; CLOSED | c9a7203b | PR37-CLAUDE-MD-INDEX-77884df5.md |
