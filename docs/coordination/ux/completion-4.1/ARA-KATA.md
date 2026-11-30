@@ -170,7 +170,13 @@ I'll check them at Daisy's verification of the built batch.
   - `ok_cabut`: «Sertifikat {nomor} ({nama}) dicabut.» / «Certificate {nomor} ({nama}) is revoked.»
 - **The rule:** one ✓, drawn by the component, never in the string. `sertifikat.cabut.ok` («✓ Sertifikat {nomor} sudah dicabut …») follows the same rule only if its panel draws a ✓ too. Otherwise it is unchanged (not an AR-A finding).
 
-## 15 · Daisy's verification at the freeze, `ar79/ar-a` `9e4c2f7d` (30 Nov 02:30Z): PASS
+## 15 · Daisy's verification at the freeze, `ar79/ar-a` `9e4c2f7d` (30 Nov 02:30Z): HELD, the freeze is void
+
+> **Held (02:31Z, Second Eye):** Sharon's verdict on `9e4c2f7d` requires two SQL changes to `hasil_koreksi_saya`:
+> - **R1:** fact 2's verdict comes from `sertifikat_hasil_lulus`.
+> - **R2:** «dikonfirmasi» also requires the certificate not to be questioned.
+>
+> The words are unchanged. **The judgement below is kept as a draft and is re-checked on the refreeze**, above all fact 2's verdict word and when the «tetap berlaku» line appears. It was not sent.
 
 **The words.** Every key in §1–§14 is in `src/lib/hle.ts` at the freeze, ID and EN, word for word:
 - `periksa.arti`, `salin`, `disiapkan.arti`, `tidak_ada.*`, `belum.arti`, `fakta.*` (counts, with the verdict by key), `ditinjau.arti`, `verifikasi.status.DITINJAU.arti`, `config.tinjau_sertifikat.arti`;
