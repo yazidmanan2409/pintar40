@@ -7924,6 +7924,11 @@
       "proves": "AR-79 AR-B L-151 screen half (Daisy ARB-KATA), red first, selftest/arb-l151-layar.test.ts reads the source of the intake page: each flagged name says why with its name as text and \u00abNama ini benar\u00bb (import_benarkan_nama); a checked one is recorded; periksa_nama.sisa above \u00abYa, catat orang-orang ini\u00bb, held while it or the pairs' count is open."
     },
     {
+      "id": "L151-S06",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 screens, Sharon C151-2, red first, selftest/arb-l151-layar.test.ts executes isiKalimat (src/lib/pendataan-kontrak.ts) and reads the source of the intake page: a name holding $&, $`, $', $$, $1 or {tanggal} is shown exactly as stored; the flagged-name and possible-pair sentences are filled by it, never by a string .replace(\"{nama}\", ...)."
+    },
+    {
       "id": "L142-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-142/L-131 (Sharon B2), red first, selftest/arb-l142.test.ts reads the source: no route on the secret-bearing list (akun/aktivasi, assets/upload-url, assets/read-url, evaluation/assume, masuk/kartu, akun/foto, akun/kartu-kelas) builds a NextResponse JSON or redirect itself; each answers through the one no-store helper (a planted route is caught); /api/akun/aktivasi checks its origin."
