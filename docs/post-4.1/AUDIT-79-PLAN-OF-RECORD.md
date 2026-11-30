@@ -493,3 +493,9 @@ Bob paces the work. The usage allowance is shared by every session.
     - function signature md5 98e33a5c….
   - **Running:** staging 46375641610 and main ci 46375641545.
   - AR-B branches from `c2261dcd`.
+- **Staging 46375641610: success**, 07:42:06Z. **AFTER** (Bob, read-only, 07:43:14Z):
+  - migrations 311 → **312** (latest 20270127100000);
+  - certificates 60/6, successors 0, forked 0 and reviews 0, all unchanged;
+  - `my_certificate(p_session, p_certificate)` is now the one function;
+  - the three functions: no anon or PUBLIC execute, authenticated execute.
+  - Sent to Sharon for the promotion verdict. Main ci 46375641545 is running.
