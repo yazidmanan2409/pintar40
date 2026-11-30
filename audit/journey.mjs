@@ -2322,11 +2322,12 @@ await step("S21j", "the certificate printed in each state (CI-1b, L-105): under 
       await l.evaluate(({ lama, tanam }) => {
         window.__ci1bCetak = [];
         window.print = () => { window.__ci1bCetak.push({ lembar: !!document.querySelector(".pin-printwell .pin-sheet"), pemberitahuan: !!document.querySelector("[data-cetak-pemberitahuan]") }); };
-        // the plant: the page keeps claiming it displays the old certificate, so «Cetak»'s comparison always matches
-        // (the same as the comparison removed)
+        // the plant: every read of the displayed certificate answers the old one, so «Cetak»'s comparison always matches
+        // (the same as the comparison removed). It patches the read itself: an observer re-pinning the attribute raced
+        // React's commit (the effect can read before the observer's microtask), and missed in CI
         if (tanam) {
-          const paku = () => document.querySelectorAll("[data-sertifikat-tampil]").forEach((e) => { if (e.getAttribute("data-sertifikat-tampil") !== lama) e.setAttribute("data-sertifikat-tampil", lama); });
-          new MutationObserver(paku).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-sertifikat-tampil"] });
+          const asli = Element.prototype.getAttribute;
+          Element.prototype.getAttribute = function (nama) { return nama === "data-sertifikat-tampil" ? lama : asli.call(this, nama); };
         }
       }, { lama: f.id, tanam: tanamPerbandingan });
       const [idBaru, nomorBaru] = gantikan().split("|");
