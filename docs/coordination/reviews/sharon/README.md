@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-B L-151 screens; 316 sha256 87f81e2f… | MET on code except C151-2 ($-patterns in name substitution) required; P-151-1 to ledger | c84e3248 | ARB-PREBUILD.md |
 | AR-B L-151 database half (migration 316, sha256 8ad5a590…) | MET (C151-1 met: exec_release lists nama_bersih); staging step 0 count before merge | e73d81f3 | ARB-PREBUILD.md |
 | ~~AR-B L-151 database half~~ | ~~MET with C151-1 (register nama_bersih) required~~ (C151-1 met by the second option) | 3c1bbf82 | ARB-PREBUILD.md |
 | AR-B L-127 C127-1/N127-1 and screen half (315 sha256 0a2556d6…) | MET on database and code; Daisy for words | d0e46402 | ARB-PREBUILD.md |

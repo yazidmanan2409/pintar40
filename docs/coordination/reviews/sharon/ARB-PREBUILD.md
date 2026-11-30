@@ -494,3 +494,28 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
 - ~~Required: list it in `client_rpc_registry` …~~ That option is withdrawn, and the second option is met.
 - *Could reasonably have been anticipated:* yes, by me. ADR-0021's two-part listing (SECDEF in the registry, caller-executed helpers in `exec_release`) was already in the repository, and I wrote the condition without reading `launch-readiness.sql`. It's the same lesson again: read the definition before ruling on it.
 - **L-151's database half is MET.** Its screens go to Daisy, and I review them on code. Staging's step 0 count comes before the merge.
+
+### L-151: 316 corrected again (sha256 `87f81e2fba4833dab2ecdbf1403b7b34a276a36978821029c98de43722e98a8a`); screens (red a87853ef, fix c84e3248) MET on code except C151-2 (2026-11-30 ~13:25Z)
+- **I recomputed the sha256 of 316 at c84e3248.** It matches. The diff from `8ad5a590…` is one key in `import_nama_tanda_daftar`, «dikonfirmasi» renamed to «diperiksa», with no logic change. It is on no shared database. Earlier MET findings on 316 stand.
+- **The screens:**
+  - `benarkanNamaAksi` checks the job is in context, then sends only a positive integer ordinal. The database authorises and decides.
+  - Approval is held while any pair or flagged name is open (`tahanSetuju`).
+  - Every name is a React text child. There is no `dangerouslySetInnerHTML` in the intake or activation screens, and the journey asserts no `<b>` element.
+- **C151-2 (required): the flagged name shown for «Nama ini benar» can differ from the stored name.**
+  - The screen builds its sentence with `s(…).replace("{nama}", n.nama)` (`pendataan/[pekerjaan]/page.tsx:241`, and the pair sentence at :107).
+  - When `String.prototype.replace` gets a string as its replacement, it expands `$&`, `` $` ``, `$'` and `$$`.
+  - `$` is flagged but not refused (the flag set includes `$`), so the name is stored as written.
+  - **Proof, run locally:**
+    - «Citra $& Dewi» renders as «Citra {nama} Dewi»;
+    - «Ab$`cd» renders with the sentence's own prefix spliced inside the name.
+  - **The harm:** the admin confirms «Nama ini benar» against text that is not the name that will be recorded. That is exactly the check L-151 exists to make honest. It is not an injection: the output is still text.
+  - **Required:**
+    - Both pendataan sites substitute person-supplied values with a function replacer (`.replace("{nama}", () => nama)`) or the split pattern L-155 used.
+    - Red first: a flagged name containing `$&` and `` $` `` is shown exactly as stored, in the S-test or the journey.
+    - required: the focused suites and the journey green.
+  - *Could reasonably have been anticipated:* yes. The flag list includes `$`, so a `$` name is a case this feature invites. L-155's activation line already avoided it with `split("{nama}")`.
+- **P-151-1, pre-existing and outside AR-B's scope; for Bob's ledger, not a condition.**
+  - The same `.replace("{…}", value)` pattern substitutes person-supplied names on about a dozen screens: certificate review, staff, studio review and integrity, report composition, and the print footer.
+  - Effect: a name containing `$&`-type sequences displays wrongly. It is display only. React escapes the output, and the print footer's `css()` quotes via `JSON.stringify`, which keeps the text inside its CSS string.
+  - **Not a security incident.** It is Low, and a post-4.1 hygiene item: one helper (`isi(templat, nilai)` with a function replacer) and a static test banning a string replacement of a placeholder with a variable.
+  - I'm not expanding 4.1's scope for it. Owner instruction: no expansion of the approved 4.1 scope.
