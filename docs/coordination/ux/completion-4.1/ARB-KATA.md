@@ -359,3 +359,18 @@ The first run of `kata-terlarang.json` over main found «classroom card» in two
   - row 5's «Murid» was inside the names box's own scroll (DAISY-20). It is read from the page for 5 of 5 rows, and captured scrolled to the end.
   - **The box: leave it.** A row cut at the box's edge is the cue that the list scrolls, and «BARIS 5» above it gives the total.
   - **L-127 screens: PASS.**
+
+## L-151 · screens judged (`ar79/ar-b` `c84e3248`, `layar-l151/`), 30 Nov 13:10Z: PASS
+
+- **The refusal:** a zero-width name and a bidi-override name each get the refusal on its own line, with «2 baris perlu diperbaiki.» (1280 seen).
+- **The flag:**
+  - «Citra 123 <b> …» shows as text, quoted, with «Nama ini benar» beneath;
+  - the pending line sits above a disabled approval (390 seen);
+  - the checked state and Aktivasi are as described.
+- **The builder's two choices: both confirmed.**
+  1. «Nama ini benar · Pilihan ini dicatat.» is the same pattern as the pairs, with no new key.
+  2. No «salah» button: the only way out is a new intake, as the sentence says, and that is right. A second button would suggest PINTAR can correct the name, which it doesn't.
+- **«( )» stays on the flag list.**
+  - A recorded name rarely carries parentheses. «Budi (Kakak)» is a nickname, not a name for a certificate, so the prompt is useful there.
+  - It is a flag, not a refusal: one press clears it.
+  - «- . ,» and the apostrophe are rightly not flagged («Ni Luh Putu», «Ma'ruf», «R.A. Kartini»).
