@@ -628,3 +628,9 @@ Bob paces the work. The usage allowance is shared by every session.
 - **Pending:** Sharon's promotion verdict, and main ci 46522992060 green.
 - **22:46Z: AR-B CLOSED ON STAGING.** Main ci 46522992060 on 40eb7cce is success; the staging promotion is success; Sharon's promotion PASS (ARB-STAGING-40eb7cce).
 - **PR #38 merged → b283c9f5** (kunci-anthropic, at c407d159). The Claude API initiative is closed (option D).
+- **Z-UX A1/A2 on 24242f6b: no cross-surface disagreement.**
+  - CI 46512302766: J7 success, all 7 walks green. The run was cancelled by design after J7, which was the only step asked for.
+  - Local: 21/21, with the plant caught.
+  - J1's marker guard is proven.
+  - Evidence: 25c3f98f and cdd2674e on claude/audit-79-world.
+  - J5, J6 and J8–J12 are not needed for this batch's record.
