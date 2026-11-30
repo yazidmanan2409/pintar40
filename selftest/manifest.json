@@ -8019,6 +8019,16 @@
       "proves": "AR-79 AR-B L-147 (C-9), red first, selftest/arb-masuk.test.ts renders templatPemulihan with an EN and an ID KonteksEmail and reads /masuk/lupa/kode's route, kirimKodePemulihan and kirimEmail: the EN recovery email is English throughout (subject, body, frame, duration, lang=\"en\") with nothing Indonesian left, the ID one unchanged; the language is the request's (currentLocale, read before after()), passed through, never read from the account."
     },
     {
+      "id": "L99-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-99 (C-11; Daisy's ARB-KATA), red first, selftest/arb-l99.test.ts renders PengingatPemeliharaan for a person-level window at T−60, T−30 and T−15 in both languages: a learner off the player reads pemeliharaan.pita.murid (Daisy's words) with no sitting under way and pemeliharaan.pita.asesmen with one (berjalan) or on the player, never «keluar» or «sign out»; a staff member still reads pemeliharaan.pita.biasa."
+    },
+    {
+      "id": "L99-S02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-99, red first, selftest/arb-l99.test.ts reads every copy key PengingatPemeliharaan names: none a learner can be shown says «keluar» or «sign out» in either language; pemeliharaan.pita.biasa is reached only through staf."
+    },
+    {
       "id": "L113-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-113 (Daisy's ARB-KATA), red first, selftest/arb-masuk.test.ts renders src/components/BarisSesi.tsx for a learner and a staff member in both languages and reads src/app/akun/page.tsx: a learner's strip links «Akun saya» (sesi.akun) to /akun beside «Bukan akun Anda? · Keluar»; the staff strip keeps one door (its menu); /akun reads sesi_periksa before the learner's return and draws «Komputer ini» for a learner on a declared computer; the stale STAFF ONLY comment is gone."
