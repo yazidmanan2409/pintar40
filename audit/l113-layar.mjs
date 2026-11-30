@@ -93,6 +93,13 @@ await step("L113-K1", "the learner strip: «Akun saya» beside «Bukan akun Anda
     harus(rec, await tampak(s.page, strip.locator(".pin-sesi-ket")) && (await strip.locator(".pin-sesi-ket").innerText()).includes("Bukan akun Anda?"), `${lebar}: «Bukan akun Anda?» is on screen`);
     harus(rec, await tampak(s.page, strip.getByRole("button", { name: "Keluar" })), `${lebar}: «Keluar» is on screen`);
     harus(rec, !(await melebar(s.page)), `${lebar}: nothing scrolls sideways`);
+    // Daisy e56e08bf: «Akun saya» first; «Bukan akun Anda?» and «Keluar» a pair on one row; at ≤360 px «Akun saya» on its own line
+    const kotak = async (loc) => loc.first().boundingBox();
+    const [a, k, b] = [await kotak(tautan), await kotak(strip.locator(".pin-sesi-ket")), await kotak(strip.getByRole("button", { name: "Keluar" }))];
+    const sebaris = (x, y) => Math.abs((x.y + x.height / 2) - (y.y + y.height / 2)) < Math.max(x.height, y.height) / 2;
+    harus(rec, sebaris(k, b) && b.x > k.x, `${lebar}: «Bukan akun Anda?» and «Keluar» sit together on one row`);
+    harus(rec, lebar <= 360 ? a.y + a.height <= Math.min(k.y, b.y) + 1 : (sebaris(a, k) && a.x < k.x),
+      `${lebar}: «Akun saya» comes first (${lebar <= 360 ? "its own line above the pair" : "before the pair, on its row"})`);
     await s.page.screenshot({ path: join(OUT, `k1-strip-${lebar}.png`), fullPage: false });
     rec.shots.push(`k1-strip-${lebar}.png`);
     await s.context.close();

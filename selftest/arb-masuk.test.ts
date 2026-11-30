@@ -208,6 +208,10 @@ export const arbMasukTests: SelfTest[] = [
           `(${locale}) «Bukan akun Anda? · Keluar» is not kept in plain sight`);
         c.expect(!/pin-menu|role="menu"/.test(mu.html), `(${locale}) the learner's link is a menu, not a link`);
         c.expect((st.html.match(/href="\/akun"/g) ?? []).length === 1, `(${locale}) the staff strip gained a second door to Akun saya`);
+        // Daisy e56e08bf: «Akun saya» comes BEFORE the safeguard's pair, so «Bukan akun Anda?» and «Keluar» stay a pair
+        const iAkun = mu.html.indexOf('href="/akun"'), iKet = mu.html.indexOf('class="pin-sesi-ket"'), iForm = mu.html.indexOf('<form action="/keluar"');
+        c.expect(iAkun > 0 && iAkun < iKet && iKet < iForm && !mu.html.slice(iKet, iForm).includes("<a "), `(${locale}) the learner strip's order is not «Akun saya», then «Bukan akun Anda?» with «Keluar» (${iAkun}/${iKet}/${iForm})`);
+        c.expect(/class="pin-sesi pin-sesi-kepala pin-sesi-tanpa-nama/.test(mu.html) && !/pin-sesi-tanpa-nama/.test(st.html), `(${locale}) the strip without a name is not marked for its own narrow layout`);
       }
       const hal = baca(repoRoot, "src/app/akun/page.tsx");
       const mentah = readFileSync(join(repoRoot, "src/app/akun/page.tsx"), "utf8");
@@ -218,7 +222,11 @@ export const arbMasukTests: SelfTest[] = [
       c.expect(/\{komputerIni\(/.test(murid) || /akun\.perangkat\.judul/.test(murid), "the learner's page draws «Komputer ini»");
       c.expect(/mode === "SHARED" \|\| mode === "PERSONAL"/.test(hal), "only a declared computer shows the block (a card never does)");
       c.expect(!/STAFF ONLY/.test(mentah), "the stale «STAFF ONLY» comment is corrected");
-      return c.verdict("renders the session strip for a learner and a staff member in both languages, and reads /akun's source: a learner's strip links «Akun saya» beside «Bukan akun Anda? · Keluar»; the staff strip keeps one door; /akun reads the computer's mode for both and draws «Komputer ini» for a learner on a declared computer");
+      const css = readFileSync(join(repoRoot, "src/app/experience.css"), "utf8");
+      const sempit = css.slice(css.indexOf("/* AR-B L-113"));
+      c.expect(/@media \(max-width: 360px\)[\s\S]*\.pin-sesi-tanpa-nama \.pin-sesi-akun \{[^}]*flex: 1 1 100%/.test(sempit)
+        && /\.pin-sesi-tanpa-nama \.pin-sesi-ket \{[^}]*flex: 1 1 auto/.test(sempit), "at ≤360 px «Akun saya» does not take its own line with the pair together under it");
+      return c.verdict("renders the session strip for a learner and a staff member in both languages, and reads /akun's source and the strip's CSS: «Akun saya» comes before the pair «Bukan akun Anda? · Keluar» (Daisy e56e08bf), on its own line at ≤360 px; a learner's strip links «Akun saya» beside «Bukan akun Anda? · Keluar»; the staff strip keeps one door; /akun reads the computer's mode for both and draws «Komputer ini» for a learner on a declared computer");
     },
   },
   {
