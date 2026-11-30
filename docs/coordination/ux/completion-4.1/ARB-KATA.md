@@ -285,3 +285,19 @@ The first run of `kata-terlarang.json` over main found «classroom card» in two
   - «Guru dan staf yang belum punya peran · 3» is a «Belum» row with its link, like the others (1280 seen).
   - **L-154/L-155 screens: PASS.**
   - *Noted for AR-G:* the readiness row «1 murid belum punya kelas: tempatkan di Pindah» shortens «Pindah kelas», the section's own name.
+
+## L-127 · two refusals and one adjustment (Second Eye, 30 Nov 11:17Z)
+
+| Key (new) | ID | EN |
+|---|---|---|
+| `pendataan.masalah.nis_terpakai` (refused: the NIS already belongs to someone recorded at this school) | «Baris {a}: NIS {nis} sudah tercatat di sekolah ini. Satu NIS untuk satu murid: bila orangnya memang sudah tercatat, hapus baris ini; bila belum, perbaiki NIS-nya.» | «Row {a}: NIS {nis} is already recorded at this school. One NIS per student: if this person is already recorded, remove the row; if not, correct the NIS.» |
+| `pendataan.masalah.lahir` (refused: not a date) | «Baris {a}: tanggal lahir tidak terbaca sebagai tanggal. Tulis seperti 2019-03-14.» | «Row {a}: the birth date can't be read as a date. Write it like 2019-03-14.» |
+
+- **`nis_terpakai` names nobody.** It doesn't say «untuk orang lain», because a re-imported row may be the same person, and naming the existing record would show intake who holds an NIS. The way out is the admin's: remove the row, or correct the NIS. Nothing is merged (B5 (4)).
+- **`lahir` echoes the column's own example**, so the two sentences agree.
+
+**Second Eye's case decision** (the same name, one row with an NIS and one without, is a possible pair) **is right**. It changes one word of mine:
+- `pendataan.mungkin_ganda.tanpa` must be true when one of the two rows has an NIS.
+  - ID: «Baris {a} dan {b}: namanya sama ({nama}), dan tidak ada NIS atau tanggal lahir pada kedua baris yang membedakannya.»
+  - EN: «Rows {a} and {b} have the same name ({nama}), and no NIS or birth date on both rows tells them apart.»
+- `mungkin_ganda.lahir` («nama dan tanggal lahirnya sama») is already true in that case. **It is unchanged.**
