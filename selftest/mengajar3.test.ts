@@ -95,7 +95,8 @@ export const mengajar3Tests: SelfTest[] = [
       c.expect(/b\.id === penugasan && b\.adHoc && b\.mode === "QUICK"/.test(fn), "the score is read for something that is not this class's Uji Cepat");
       c.expect(/c\.rpc\("metric_evaluate", \{ p_metric_id: "learner\.result"/.test(fn) && /\(amplop as Amplop\)\.status === "ok"/.test(fn),
         "a learner's score is not the catalogue's learner.result, or is read when the evaluator did not answer ok");
-      c.expect(/susunHasilUjiCepat\(fakta\.murid, sesi, nilai\)/.test(fn), "the class now is not the base of the figure");
+      // RESTATED FOR AR-B L-134: a fourth argument, the hand-ins the database says cannot be counted; the class now is still the base
+      c.expect(/susunHasilUjiCepat\(fakta\.murid, sesi, nilai(, tidak)?\)/.test(fn), "the class now is not the base of the figure");
       c.expect(!/service|admin/i.test(fn.replace(/assessment_sessions/g, "")), "the score's read reaches past the teacher's own session");
 
       // 3. the page: the class first, then the learners

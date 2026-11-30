@@ -101,7 +101,12 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
                 <div key={x.id}>
                   {/* Daisy (1fad2861, B2): by the instrument's name, as «Hasil resmi» below says it */}
                   <dt>{ajar.namaInstrumen(x.mode, x.judul, () => s(`mengajar.instrumen.${x.mode}` as HleEvent))}</dt>
-                  <dd>{s(KEADAAN[x.keadaan])}</dd>
+                  {/* AR-B L-134 (Daisy's ARB-KATA): «Sudah mengumpulkan» stays true; beside it, the database's «cannot be
+                      counted», never why */}
+                  <dd>
+                    {s(KEADAAN[x.keadaan])}
+                    {catatan.tidakDihitung?.[x.id] ? <> · <span data-tidak-dihitung="">{s("mengajar.baris.tidak_dihitung")}</span></> : null}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -191,6 +196,10 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
               ))}
             </div>
           )}
+          {/* AR-B L-134: a Mastery Check hand-in that cannot be counted: the ordinary next step, never why */}
+          {catatan.tugas.some((x) => x.mode === "POST_TEST" && catatan.tidakDihitung?.[x.id]) ? (
+            <p className="pin-meta" data-tidak-dihitung-lanjut="">{s("mengajar.murid1.tidak_dihitung.lanjut")}</p>
+          ) : null}
         </section>
 
         <KakiPintar />

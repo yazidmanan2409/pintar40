@@ -2504,6 +2504,7 @@ export type HleEvent =
   | "mengajar.murid1.tujuan_arti"
   | "mengajar.murid1.tujuan_kosong"
   | "mengajar.murid1.tujuan_belum_uji" | "mengajar.murid1.tujuan_gagal"
+  | "mengajar.baris.tidak_dihitung" | "mengajar.murid1.tidak_dihitung.lanjut"
   | "mengajar.murid.judul"
   | "mengajar.murid.sub"
   | "mengajar.murid.kosong"
@@ -5414,7 +5415,8 @@ const table: Table = {
   "mengajar.cepat.hasil.muncul": { default: "Rata-rata nilai kelas muncul setelah cukup {benda} dinilai.", en: "The class average appears once enough {benda} have been scored." },
   "mengajar.cepat.hasil.dasar": { default: "{n} dari {total} {benda} sudah dinilai", en: "{n} of {total} {benda} scored" },
   "mengajar.cepat.hasil.arti": { default: "Rata-rata nilai yang sudah ada. Yang belum mengumpulkan, atau belum dinilai, tidak dihitung.", en: "The average of the scores there are. Anyone who has not handed in, or has no score yet, is not counted." },
-  "mengajar.cepat.hasil.belum": { default: "Belum ada nilai. Rata-rata nilai kelas muncul di sini setelah ada yang mengumpulkan.", en: "No scores yet. The class average appears here once someone has handed in." },
+  // AR-B L-134 (Daisy's ARB-KATA): a class with hand-ins, none countable, made «setelah ada yang mengumpulkan» false
+  "mengajar.cepat.hasil.belum": { default: "Belum ada nilai yang dapat dihitung. Rata-rata nilai kelas muncul di sini setelah ada.", en: "No score that can be counted yet. The class average appears here once there is one." },
   "mengajar.cepat.hasil.rincian": { default: "Rincian nilai", en: "Score by person" },
   "mengajar.cepat.hasil.rincian.arti": { default: "Diurutkan abjad. Bukan peringkat.", en: "In alphabetical order. Not a ranking." },
   "mengajar.cepat.hasil.kolom.nama": { default: "Nama", en: "Name" },
@@ -8031,7 +8033,10 @@ const table: Table = {
   "mengajar.murid1.tujuan_arti": { default: "Dari Uji Penguasaan terakhir murid ini di kelas ini: tujuan yang belum tercapai, termasuk tujuan dari soal penting yang belum tepat. Ini yang perlu dipelajari lagi, bukan penilaian atas muridnya.", en: "From this student's latest Mastery Check in this class: the objectives not yet reached, including those of an important question not yet right. This is what to study again, not a judgement of the student." },
   "mengajar.murid1.tujuan_kosong": { default: "Tidak ada tujuan pembelajaran yang tercatat di bawah target pada Uji Penguasaan murid ini di kelas ini.", en: "No learning objective is recorded below the target on this student's Mastery Checks in this class." },
   // K-03 (SAPU-VERIFIED; Daisy's sweep words): no scored Uji Penguasaan here is its own state, and a failed read is said
-  "mengajar.murid1.tujuan_belum_uji": { default: "Belum ada Uji Penguasaan dari murid ini di kelas ini.", en: "This student has no Mastery Check in this class yet." },
+  // AR-B L-134 (Daisy's ARB-KATA): «yang dapat dihitung», so it no longer contradicts «Sudah mengumpulkan»
+  "mengajar.murid1.tujuan_belum_uji": { default: "Belum ada Uji Penguasaan yang dapat dihitung dari murid ini di kelas ini.", en: "This student has no Mastery Check that can be counted in this class yet." },
+  "mengajar.baris.tidak_dihitung": { default: "Tidak dapat dihitung", en: "Can't be counted" },
+  "mengajar.murid1.tidak_dihitung.lanjut": { default: "Bila perlu, murid dapat mengerjakan ulang Uji Penguasaan dengan persetujuan seperti biasa.", en: "If needed, the student can retake the Mastery Check with the usual approval." },
   "mengajar.murid1.tujuan_gagal": { default: "Tujuan pembelajaran yang belum tercapai belum dapat dibaca. Muat ulang halaman ini.", en: "The learning objectives not yet reached could not be read. Reload this page." },
   "mengajar.murid.judul": { default: "Murid", en: "Students" },
   "mengajar.murid.sub": { default: "Nama diurutkan abjad; tidak ada peringkat.", en: "Names in alphabetical order; there is no ranking." },

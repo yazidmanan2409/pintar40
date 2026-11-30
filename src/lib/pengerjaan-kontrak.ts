@@ -67,6 +67,17 @@ export const KEADAAN_PENGERJAAN = [
 ] as const;
 export type KeadaanPengerjaan = (typeof KEADAAN_PENGERJAAN)[number];
 
+/**
+ * AR-B L-134 (Sharon's ruling revised (a); Daisy's ARB-KATA): A HAND-IN THAT CANNOT BE COUNTED. The database says
+ * whether a learner's latest sitting counts (daftar_pengerjaan.dihitung, which a sitting set aside by an integrity review
+ * reads false); a hand-in state that does not count is «Tidak dapat dihitung». Never a teacher's own «not counted»
+ * (ENDED_NOT_COUNTED, its own words), a sitting ended with its assignment, or a row with no hand-in. Never says why.
+ */
+export const KEADAAN_SERAH: readonly KeadaanPengerjaan[] = ["HANDED_IN", "ENDED_SCORED", "ENDED_BY_DEADLINE"];
+export function tidakDapatDihitung(b: { dihitung: boolean | null; keadaan: string | null }): boolean {
+  return b.dihitung === false && (KEADAAN_SERAH as readonly string[]).includes(b.keadaan ?? "");
+}
+
 /** One row of daftar_pengerjaan. No score and no rank; the reasons are the teacher's own and the approver's. */
 export type BarisPengerjaan = {
   person_id: string; nama: string; sesi_id: string | null; jumlah_sesi: number; keadaan: KeadaanPengerjaan; status: string | null;
