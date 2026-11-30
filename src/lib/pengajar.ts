@@ -976,6 +976,8 @@ export type CatatanMurid = {
   terakhirUji: string | null;
   /** AR-B L-134: the assessments whose latest hand-in by this learner cannot be counted (the database's word, never why). */
   tidakDihitung: Record<string, boolean>;
+  /** AR-B L-134 (Daisy 6b667523): the learner's latest Uji Penguasaan hand-in in this class cannot be counted. */
+  ujiTerakhirTidakDihitung: boolean;
 };
 
 export async function catatanMurid(kelasId: string, institusi: string, orang: string): Promise<CatatanMurid> {
@@ -1028,9 +1030,13 @@ export function susunCatatan(
   const ujiKelas = new Set(tugas.filter((x) => x.mode === "POST_TEST").map((x) => x.id));
   const terakhirUji = milikNya.filter((x) => x.status === "FINALIZED" && ujiKelas.has(x.assessment_assignment_id) && x.finalized_at)
     .sort((a, b) => String(b.finalized_at).localeCompare(String(a.finalized_at)))[0]?.id ?? null;
+  // Daisy (6b667523): the next step is for the result in force: the latest Uji Penguasaan hand-in, by when it finished
+  const ujiTerakhirSerah = milikNya.filter((x) => ["SUBMITTED", "FINALIZED"].includes(x.status) && ujiKelas.has(x.assessment_assignment_id))
+    .sort((a, b) => String(b.finalized_at ?? "").localeCompare(String(a.finalized_at ?? "")))[0];
   return {
     terakhirUji,
     tidakDihitung: Object.fromEntries(Object.entries(tidakDihitung).filter(([, v]) => v)),
+    ujiTerakhirTidakDihitung: ujiTerakhirSerah ? tidakDihitung[ujiTerakhirSerah.assessment_assignment_id] === true : false,
     tugasSesi: Object.fromEntries(milikNya.map((x) => [x.id, x.assessment_assignment_id])),
     tugasTertutup: Object.fromEntries(tugas.filter((x) => x.tertutup).map((x) => [x.id, true])),
     tugas: tugas.map((x) => ({

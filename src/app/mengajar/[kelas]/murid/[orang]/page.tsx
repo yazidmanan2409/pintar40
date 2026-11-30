@@ -196,8 +196,9 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
               ))}
             </div>
           )}
-          {/* AR-B L-134: a Mastery Check hand-in that cannot be counted: the ordinary next step, never why */}
-          {catatan.tugas.some((x) => x.mode === "POST_TEST" && catatan.tidakDihitung?.[x.id]) ? (
+          {/* AR-B L-134 (Daisy 6b667523): the learner's latest Mastery Check hand-in cannot be counted: the ordinary next
+              step, never why */}
+          {catatan.ujiTerakhirTidakDihitung ? (
             <p className="pin-meta" data-tidak-dihitung-lanjut="">{s("mengajar.murid1.tidak_dihitung.lanjut")}</p>
           ) : null}
         </section>
