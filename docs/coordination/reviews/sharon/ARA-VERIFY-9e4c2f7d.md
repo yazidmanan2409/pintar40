@@ -203,3 +203,24 @@ Could reasonably have been anticipated: R1, yes. The plan named the helper, and 
   - the three functions present, with no anon execute.
 - **Still to read:** staging 46375641610 and main ci 46375641545, then Bob's AFTER, then my promotion verdict.
 - The early-branch condition in ARB-PREBUILD is moot: AR-B branches from c2261dcd.
+
+---
+
+## Addendum: staging promotion 311 → 312, my verdict (2026-11-30 ~07:55Z)
+**I have not queried staging.** This verdict rests on Bob's read-only BEFORE (07:41:02Z) and AFTER (07:43:14Z), plus the API and a code read.
+
+- **staging 46375641610 on c2261dcd:** completed, **conclusion=success**, updated 07:42:06Z (read by me via `gh api` at ~07:54Z).
+- **Why counts suffice:** migration 20270127100000 contains **no data write**. A search for `insert into`, `update`, `delete from`, `truncate` and `alter table` outside comments finds none: only function definitions and a raising verification block. A full preservation diff isn't needed, and the BEFORE and AFTER counts are the right check.
+- **AFTER against BEFORE:**
+  - migrations 311 → **312**;
+  - certificates **unchanged** (60 ISSUED, 6 REVOKED);
+  - successors 0, forked parents 0, reviews 0, **unchanged**;
+  - **one** `my_certificate(uuid, uuid)`;
+  - all three functions have **no anon and no PUBLIC execute** and keep **authenticated execute**.
+
+  All as predicted.
+- **The verification block ran on staging.** It raises on any failure, and the run succeeded: one function, no anon, `certificates_one_sealed_replacement` present, no fork.
+
+**Verdict: AR-A STAGING PROMOTION PASS.**
+- **Required:** main ci 46375641545 on c2261dcd green, from the API. It was in_progress at ~07:54Z. AR-A is closed on staging only then.
+- **Production is untouched at 111.** The forked-chain step 0 goes through readiness, and PR-22 stays open.
