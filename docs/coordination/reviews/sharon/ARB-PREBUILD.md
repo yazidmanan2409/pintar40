@@ -684,3 +684,40 @@ select count(*) as persons_total from public.persons;
   - the deploy smoke is anonymous and unchanged;
   - `functional.mjs` is unchanged;
   - `journeys.mjs:253` now sends `origin: BASE`, as its aktivasi call already did.
+
+### L-134, revised (a) (database: red a185ffec, fix 958715cf and 31355fd5; screens: red e0815617, fix fc73c447; restatement bd9cc053). Migration 317, sha256 `b5064e58b741211857264529346101e4ee9bf6c718a50d9d484ed61acac8e126`: MET on database and code (2026-11-30 ~16:05Z)
+- **I recomputed 317's sha256 myself, and it matches.** 321 lines.
+- **The helper `sesi_disisihkan_bagi_saya`:**
+  - it is "an override row exists for this sitting **and** `not boleh_koreksi_sesi`", the same predicate the override table's policy uses, as I accepted at 06:20Z;
+  - it is SECURITY DEFINER with a pinned search_path, never says why, and is revoked from public, anon and authenticated;
+  - the terminal block asserts no client can execute it, and that **each of the five reads asks it and keeps its authenticated grant**.
+- **The reads agree, as ruled:**
+  - **P1** `assessment_result_readable` refuses an overridden sitting to a non-reviewer;
+  - **F1 / F2** `dihitung` is false;
+  - **F4** gives RESULT_NOT_VISIBLE;
+  - **F14** skips the sitting, per ruling (iii);
+  - the raw column is not revoked (ii); F15 is permitted (iv).
+  - The ADR-0021 PUBLIC revokes change no grant in force.
+- **The screens:**
+  - `tidakDapatDihitung` is a hand-in state whose `dihitung` is false, distinct from the teacher's own NOT_COUNTED;
+  - the learner's record and the Uji Cepat row say «Tidak dapat dihitung» and give Daisy's next step;
+  - **no review, reviewer or reason is named,** and S03 scans for those;
+  - no «Beri ulang» is built for a set-aside sitting, because T4 builds it from official results only.
+  - The words are Daisy's.
+- **The tests (D01–D05, red first, in a rolled-back A1 world)** cover P1, F1/F2, F4 and F14, plus three plants, each caught and undone.
+- **The builder's stated changes, accepted:**
+  1. The reviewer in the tests is the Kepala departemen, because the admin reads no result row (F37-D01, D5). That's right.
+  2. Plant 1 moves to `pengerjaan_saya`, a reason carried in jsonb, instead of «a reason column added to `tujuan_belum_tercapai`». It proves the same thing: a reason leaking into a teacher read is caught. I don't need the drop-and-create version.
+  3. F37-D01 Guru `hasil` 1 → 0, as accepted.
+  4. The baselines move from 316 to 317, and MENGAJAR3-HASIL-01 and Z-K03-01 are restated.
+  5. `a1.test.ts` exports its helpers.
+- **A note on A1-S07:** my accepted list said «A1-S07 gains an override case». I don't see one in `a1.test.ts`. D01–D05 cover the same ground more thoroughly, so **I accept them in its place**, recorded as a stated substitution.
+- **Evidence (the builder's local runs; I read the code):**
+  - static and db on a fresh database: 1392/1, the one failure being Z-K03-01, restated and now green;
+  - the app suite: 232/2.
+    - F22-K06 is the known case that depends on test order.
+    - BOB26-A02 failed on leftover mail in the local mail catcher and passed after clearing it.
+    - required: **the full app suite green in ci on the freeze head.**
+- **Callers:** none in the workflows or scripts.
+- **Still open:** the teacher's-view journey with captures (a fixture is being built), and Daisy's verdict. **L-134 closes on Daisy's PASS and required: ci and journeys green on the freeze head.**
+- **Staging:** 317 creates a function and replaces five. It writes no data, so no data step 0 is needed. AFTER: the helper exists with no client execute, and the five functions still hold their authenticated grant.

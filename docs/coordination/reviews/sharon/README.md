@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-B L-134 revised (a) (migration 317, sha256 b5064e58…) | MET on database and code; Daisy and journey open | bd9cc053 | ARB-PREBUILD.md |
 | AR-B P-142-1 (one origin check for credentialed /api writes) | MET; full app suite green in ci at freeze required | a74d7493 | ARB-PREBUILD.md |
 | PR 39 Claude API runner (check 4) | PASS (C39-1 met); ci green on 3774b581 required; owner merges | 3774b581 | PR39-API-RUNNER-5ade208c.md |
 | ~~PR 39 Claude API runner (check 4)~~ | ~~PASS on content with C39-1 required~~ (C39-1 met) | 5ade208c | PR39-API-RUNNER-5ade208c.md |
