@@ -282,7 +282,8 @@ for (const lebar of LEBAR) {
     await page.waitForLoadState("networkidle").catch(() => {});
     await foto("admin-daftar");
     const id = j.baca(`select id from public.certificates where person_id = '${ratih.person}' order by created_at desc limit 1`);
-    rec.tab += await j.tekan(page.locator(`a[data-cabut-sertifikat="${id}"]`).first(), 300);
+    // the table's link at a wide screen; at a narrow one the list is cards (AR-A, L-107) and the card's own link is the one shown
+    rec.tab += await j.tekan(page.locator(`a[data-cabut-sertifikat="${id}"], a[data-cabut-sertifikat-tumpuk="${id}"]`).locator("visible=true").first(), 300);
     await page.waitForURL((u) => u.search.includes(id) || u.hash === "#cabut", { timeout: 30000 }).catch(() => {});
     await page.locator("[data-ganti]").first().waitFor({ timeout: 30000 });
     await foto("admin-terbit-ulang");

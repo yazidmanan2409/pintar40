@@ -82,9 +82,13 @@ export function pemeriksa(j) {
   /** the admin panel: the row holding the number (the admin is signed in) */
   async function admin(nomor, cari) {
     await page.goto(`${APP}/konfigurasi/sertifikat?cari=${encodeURIComponent(cari)}`); await tunggu();
-    const baris = page.locator("tr, [role=row]", { hasText: nomor }).first();
-    if (!(await baris.count())) return "TIDAK_ADA_BARIS";
-    return keadaanDari(await baris.innerText());
+    // a table row at a wide screen; at a narrow one the list is cards (AR-A, L-107): the innermost VISIBLE element that holds
+    // both the number and a state word is that certificate's row or card
+    const KEADAAN = /Berlaku|Valid|Dicabut|Revoked|Digantikan|Replaced|Sedang ditinjau|Under review/;
+    const baris = page.locator("tr, [role=row], li, article, div", { hasText: nomor }).filter({ hasText: KEADAAN }).locator("visible=true");
+    const n = await baris.count();
+    if (!n) return "TIDAK_ADA_BARIS";
+    return keadaanDari(await baris.nth(n - 1).innerText());
   }
 
   /** the holder's certificate page for the assignment: which number it shows, and what it says of it */
