@@ -235,3 +235,7 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
   - **Red first:** a run pointed at a non-local URL, and one at a marked database, must refuse with a named error and touch nothing.
   - Re-add the probe id to main's manifest.
   - `a2a-skala`'s and A1-S08's pauses inherit it, so no per-test guard is needed.
+
+### C155-1 staging step 0 (2026-11-30 ~09:55Z)
+- **Bob's count,** read-only at 09:47:50Z (I did not query staging): `role_assignments` with role 'STUDENT' are **total 0**, with live, revoked, lapsed and future all 0.
+- **So no learner on staging is affected today.** The fix (`ra.role <> 'STUDENT'`) and its test are **still required**: the role exists in the enum, and the binding says *staff* role. With 0 rows, filtering `memegang_peran_staf` the same way is harmless, and I prefer it, so the two checks read alike.
