@@ -456,3 +456,10 @@ Bob paces the work. The usage allowance is shared by every session.
     - L-115's panel visual pass goes to **AR-H**;
     - the **L-147 sibling emails go in AR-B** (same cause and sender path: one helper for all five).
   - Second Eye branches only once main has AR-A.
+- **Driver, 06:00Z:**
+  - main is `a72203d8`; ar-a is `a1536604`;
+  - PR #36's ci 46361406055 (pull_request) is in_progress;
+  - Z-UX A1/A2 and AR-B are building only after the merge;
+  - no new ledger finding (AR-B's walk findings are sub-items of AR-B rows, carried in its pre-build).
+  - The driver's «no merge, no staging» boundary is superseded **for AR-A only** by ruling 116.
+  - Re-armed for 08:00Z.
