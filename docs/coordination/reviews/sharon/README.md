@@ -9,7 +9,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 | Work | Verdict | Commit | File |
 |---|---|---|---|
 | AR-B L-127 database half (migration 315) | MET with C127-1 (existing learner's NIS on re-import) required | 1637b302 | ARB-PREBUILD.md |
-| PR 37 CLAUDE.md governance index | PASS (line 14 restated at a7067111); owner merges after ci green | a7067111 | PR37-CLAUDE-MD-INDEX-77884df5.md |
+| PR 37 CLAUDE.md governance index | PASS; ci green 19/19 (read 12:07:01Z); owner merges | a7067111 | PR37-CLAUDE-MD-INDEX-77884df5.md |
+| ~~PR 37 CLAUDE.md governance index~~ | ~~PASS (line 14 restated at a7067111); owner merges after ci green~~ (ci now green) | a7067111 | PR37-CLAUDE-MD-INDEX-77884df5.md |
 | ~~PR 37 CLAUDE.md governance index~~ | ~~PASS on content; line 14 restatement recommended; owner merges~~ (superseded by a7067111) | 77884df5 | PR37-CLAUDE-MD-INDEX-77884df5.md |
 | AR-B SG-2 (plants/reachability/redcase guard) and L-155 Daisy fixes | SG-2 MET; L-155 still MET on code | 310e7fe5 | ARB-PREBUILD.md |
 | AR-B L-155 screen half | MET on code (Daisy: words/screens) | cd520c32 | ARB-PREBUILD.md |

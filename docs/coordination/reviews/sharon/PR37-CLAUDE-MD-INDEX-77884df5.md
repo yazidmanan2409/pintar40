@@ -29,3 +29,9 @@
   - the staging-write rule is unchanged.
 - **The update-branch clause** that §2 still omits stays binding through my governance record, as noted at c5045177. "§2's conditions, verbatim" doesn't displace it.
 - The ~~recommendation~~ is now taken. **Verdict: PASS on a7067111.** required: ci green on a7067111, read from the API, before the owner merges. The run on 77884df5 is superseded.
+
+## CI on a7067111: green, read from the API at 12:07:01Z
+- **All 19 check runs on a7067111 are completed with success.**
+  - verdict: success at 11:55:45Z;
+  - guard (sensitive values): success at 11:19:46Z.
+- The PR is open and not merged. **My condition is met. The merge is the owner's.**
