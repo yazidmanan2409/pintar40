@@ -342,3 +342,11 @@ Bob paces the work. The usage allowance is shared by every session.
   - Not blocking: the service_role grant on the pratinjau must be justified or dropped.
   - **Bob, 02:28Z:** Second Eye builds R1 and R2 red-first, then the delta to Sharon, ci and journeys, and a re-freeze. Daisy holds (Second Eye tells her directly). Z-UX's A1/A2 on `9e4c2f7d` are stopped.
   - **Lesson:** the plan named the helper, and the build restated the rule inline. This is C-1 inside AR-A itself; Bob's diff accounting checked paths, not semantic reuse.
+- **Sharon, 02:41Z: the delta `9e4c2f7d..5c7f2f5d` PASSES on the code.**
+  - R1 met: `sertifikat_hasil_lulus`; plant d2r-17 caught.
+  - R2 met: not dipersoalkan; plant d2r-18 caught.
+  - The pratinjau grant is authenticated only.
+  - Migration sha `753f8a9a…`, corrected in place (unmerged).
+  - She accepts the Asesmen Mandiri fact-2 consequence.
+  - **Required:** ci 46341969848 and journeys 46341973059 green, then the freeze at exactly `5c7f2f5d`. ci was in_progress when Bob read it at 02:41Z.
+  - Daisy gets the fact-2 before and after strings.
