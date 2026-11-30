@@ -27,6 +27,7 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
 - **Scope:** adding to, removing from or reordering a release (4.1 → 4.5 → 5.0), or a new workstream.
 - **Merges to main and the staging promotion they trigger:** **delegated on a trial basis** (ruling 117) for routine batches within their approved scope, under **all** of these conditions, with the owner informed of every completed merge and staging outcome:
   - Sharon FINAL and Daisy PASS on the exact frozen sha; ci and journeys green from the API; a merge commit at that sha;
+  - if main moved since the freeze: update the branch with no rewrite, account for the diff by sha256 and tree equality against the verified head, and require ci and journeys green on the new head;
   - a data-writing migration has its step 0 and BEFORE taken before the merge, and is «closed on staging» only with Sharon's AFTER verdict plus main ci;
   - it is never delegated when `.github/workflows`, `CLAUDE.md` or `.claude` change;
   - the owner is informed the same day; production stays the owner's;
