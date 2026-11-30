@@ -574,3 +574,24 @@ Bob paces the work. The usage allowance is shared by every session.
   - **Journey A, B5-W8:** a goto timeout on the lesson PDF page. Infrastructure or defect is to be shown by a local repro.
   - **Root cause of the class:** the caller search covered workflows and scripts, but not the audit/ walks that read a changed screen. **Standing fix:** «callers» includes audit/*.mjs walks that read a changed screen.
   - **Against AR-B's targets:** one acceptance cycle was the target, and two will be needed.
+- **21:40Z: AR-B accepted at 24242f6b.**
+  - **Acceptance runs:** ci 46510985303 success (19/19, attempt 1) and journeys 46511478828 success (2/2, attempt 1), both read from the API. The PR is clean against main c9a7203b.
+  - **Sharon FINAL PASS** (ARB-FREEZE §12, 0df3f303).
+  - **Z-UX A1/A2:** local 21/21, with the plant caught. Its CI run 46512302766 is pending J7, about 22:50Z.
+  - **Daisy's FINAL PASS on the diff:** pending.
+  - **The owner merges** (ruling 117, material security):
+    1. first the staging step 0 and BEFORE for 313–318; any non-zero must-be-0 count stops the merge;
+    2. a merge commit at exactly 24242f6b;
+    3. then AFTER, Sharon's promotion verdict and main ci, which together give «closed on staging».
+  - **Against AR-B's targets:**
+    - no crossings, and no development runs;
+    - 2 acceptance cycles against a target of 1;
+    - 1 avoidable superseded pair: the behind PR.
+  - **Cycle 1's causes:**
+    - lint was not in local evidence;
+    - the journey walks were not searched as callers;
+    - one real defect (TautanBerkas and no-store) was caught by the journeys, as designed.
+  - **Permanent fixes before AR-C:**
+    - the pre-commit hook runs eslint;
+    - callers include the audit walks;
+    - mergeable_state is read before «settled».
