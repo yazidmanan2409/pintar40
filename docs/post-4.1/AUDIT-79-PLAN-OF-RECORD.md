@@ -312,3 +312,9 @@ Bob paces the work. The usage allowance is shared by every session.
   - Sharon is told the plant mechanism changed.
 - **Z-UX:** its run 46326260166 targets the superseded `256a4d92`. It is told to stop on it and run A1/A2 on the frozen head, restated for no-print-on-replacement.
 - **Sharon, 01:46Z:** the getAttribute plant is ACCEPTED in place of the observer. It is deterministic, and fails closed if the code moves to dataset. She verifies at the freeze. (Not relayed: it changes nothing for Second Eye.)
+- **Driver, 02:00Z** (Bob read the API at 02:01Z):
+  - main is `a72203d8`, unchanged; ar-a is `9e4c2f7d`;
+  - ci 46336151347 and journeys 46336154473 are both in_progress, started 01:39Z;
+  - Z-UX cancelled its stale run 46326260166 and waits for the freeze (A1/A2 read the screen only, so no restatement is needed);
+  - no new ledger finding: S21j(b) is an AR-A build regression found and fixed within AR-A (ruling 110), not an audit finding.
+  - The driver is re-armed for 04:00Z.
