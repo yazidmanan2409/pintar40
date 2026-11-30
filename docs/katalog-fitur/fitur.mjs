@@ -23,6 +23,10 @@ export const STATUS = {
 };
 // School availability is a separate label from development status (owner, 18 Nov).
 export const SEKOLAH = { T: "Belum tersedia di sekolah" };
+// Built is not available (Bob, 30 Nov). "Available" means in production. Production is still the September 2026 build
+// (migration 111), so no feature is available yet. When a release reaches production, list its feature ids here;
+// rekam.mjs refuses any document that calls a feature available before it is listed.
+export const PRODUKSI = { keadaan: "Versi September 2026, migrasi 111", tersedia: [] };
 // Planning state for 4.2, 4.5 and 5.0, from Bob's planning-completeness audit (rev. 4, 18 Nov).
 export const KEADAAN = {
   COMPLETE: "Siap untuk perencanaan rinci",

@@ -12,3 +12,10 @@
 
 Status is as of 18 November 2026. The catalogue is **not final** until Bob has verified the inventory and version assignments.
 - `cek-luapan.mjs`: overflow check for `katalog.html`. Run it after every build, at 794 px (A4) and at 650 px; it must print "no overflow".
+
+## The shared feature record (approved 30 Nov 2026)
+
+`fitur.mjs`, `rencana.mjs` and `sumber.mjs` are the single source of feature facts for the catalogue, the handbook and the website (`docs/proposals/ONE-FEATURE-RECORD.md`).
+- `node rekam.mjs` writes `REKAM-FITUR.json` (the record, for other documents to read) and `CEK-REKAM.md` (the check report). It exits 1 on any record error.
+- **Built is not available.** A feature is available in schools only when its id is listed in `PRODUKSI.tersedia` (in `fitur.mjs`); today the list is empty.
+- **Owners.** Daisy owns the status labels. Whoever closes a piece of work updates its line, then runs `node rekam.mjs && node build.mjs`.
