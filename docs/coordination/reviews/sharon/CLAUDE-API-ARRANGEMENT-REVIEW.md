@@ -53,3 +53,27 @@
 - **Item 4:** synthetic content only, through the provider-neutral harness, as stated.
 
 *Could reasonably have been anticipated:* the assessment covers spend thoroughly. The open points are blast radius (K-1) and the sessions' own traffic (K-2), both of which follow from how the proxy injects credentials.
+
+## Revision: network secrets are refused for Anthropic hosts. Bob's environment-variable proposal (2026-11-30 ~14:20Z)
+- ~~K-1: the key in its own environment, injected by the proxy~~ ~~K-2: confirm the injection doesn't touch the sessions' own traffic~~ Both are superseded. The product refuses network secrets for Anthropic hosts, so the injection route doesn't exist.
+- **Verdict on the variable route: acceptable with changes. The owner's own machine is the better route, and I recommend it first.**
+- **The risk that changes:** a variable is **readable by the model** in the runner session.
+  - Our repository is **public**.
+  - The worst plausible leak is not a large bill, which the cap stops. It is the key being written into a file and pushed, or printed into a transcript.
+  - The guard scanner (`scripts/guard/rules.mjs`) has **no rule for Anthropic keys**. I checked, and there are rules for GitHub, AWS, Supabase, Stripe, Slack, Google, Resend and npm, but not Anthropic. So `guard-scan` would not stop a pushed key.
+- **The better route (recommended first): the owner runs the scripts on his own machine.**
+  - The key never enters a session that a model operates.
+  - The scripts are reviewed by me before he runs them, and their outputs (content and `usage` only) are brought back.
+  - The pilots are small (items 1 and 3, under USD 2), and the credit expires on 5 Dec, so a few hand-runs are enough.
+- **If the variable route is used, these changes are required on top of Bob's points 1–6:**
+  - **V-1, no write path to GitHub from «pintar-api».**
+    - No repository is attached with push access, and the runner session never commits or pushes.
+    - The repository content it needs is read through a read-only clone, or given to it by the person.
+    - **Why:** it closes the "key in a pushed file" path.
+  - **V-2, a scanner rule first.** Before the key is created, `rules.mjs` gains `kunci-anthropic` (the `sk-ant-` prefix), red first with a planted value, through an ordinary reviewed change. Then `guard-scan` and the pre-commit `sensitive-scan` both refuse a leaked key anywhere.
+  - **V-3, an expiry matched to the credit:** the key expires on 5 Dec, not after 30 days, and is revoked in the Console when the pilot ends, whichever comes first.
+  - **V-4, a non-standard name, accepted:** `PINTAR_ANTHROPIC_KEY`, and never `ANTHROPIC_API_KEY`. That keeps it out of the runner's own model path, which is the right design for K-2. The free `count_tokens` call with a usage read before and after still comes first.
+  - **V-5, no untrusted input**, as Bob's point 3 says. The model in that session should not read text that could tell it to print or send the key. The one exception is item 3's log excerpt, after `sensitive-scan`.
+  - **V-6, a leak means revocation:** if the key ever appears in a transcript, a file or a log, it is revoked at once and the owner is told. No judgement call is made about whether it "really" leaked.
+- **Unchanged:** the carve-out, the forbidden list and the rule that output is a lead, not a verdict (§2–§4 above).
+- *Could reasonably have been anticipated:* yes. My K-1 assumed the injection route was available for this host without checking the documentation. Bob checked, and the product refused it.
