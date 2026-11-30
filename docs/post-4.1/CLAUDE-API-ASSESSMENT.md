@@ -154,3 +154,12 @@
   6. The owner's one-time Console confirmation (caps, no auto-reload, no payment method, key expiring 5 Dec).
   7. The first real run is item 3, on Haiku.
 - **Still open with Sharon:** the renewal length, and confirming renewal without the owner.
+- **Sharon's final verdicts** (a71fea10, then 08c0ba1d with a comparison table): self-service route B is **APPROVED**, including the owner's four additions.
+  - **Renewal:** a 90-day key after the pilot. Each replacement re-runs checks 2, 3 and 6 in one sitting, and the owner then confirms «no payment method, caps set». Revoke the key on any exposure, on a lapse of credit, or if a payment method is ever added.
+  - **Write-access check:** `git push --dry-run` to a probe ref (no real push), plus `gh auth status` failing and an empty credential config.
+  - **Untrusted input:**
+    - `max_tokens` fixed per script;
+    - output never feeds another automated step;
+    - output that looks like a key, a command or a URL is shown with a warning.
+  - **Credit:** count_tokens proves nothing. With no payment method and auto-reload off, a call without credit fails rather than bills, so the HTTP 400 hard stop is the protection.
+  - **pintar-api-runner:** not now. It is reconsidered only if the allowance becomes permanent, and then only as a dispatch-only design: a fine-grained PAT with Actions access only, and the repository excluded from the Claude App.
