@@ -526,3 +526,4 @@ Bob paces the work. The usage allowance is shared by every session.
 - **PR #37 MERGED** (owner approved) at **`c9a7203b`** (a merge commit of `a7067111` on `c2261dcd`). CLAUDE.md's index now points at ACTIVE-GOVERNANCE. No staging run (no migration). Main ci on c9a7203b to be read.
 - **AR-B, L-127: MET by Sharon on database and code** at `d0e46402` (migration 315's sha256 0a2556d6…, her own check). Waits for Daisy's PASS.
   - **For AR-B's staging step:** BEFORE and AFTER include counts of `person_nis` and `import_pasangan`. Both tables are new and must be 0 before the merge.
+- **Main ci 46416006662 on `c9a7203b` (the PR #37 merge): success**, 12:47:00Z (API). PR #37 is closed.
