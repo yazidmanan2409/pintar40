@@ -84,3 +84,13 @@
 3. The owner starts one session there and enters the key through the secure form.
 4. K-2's `count_tokens` check.
 5. Pilots 1 and 3.
+
+## 7 · Console set up (owner, 30 Nov)
+- **Credit:** about USD 99.51, **expiring 5 Dec 2026 07:00 WIB.** Renewal is not assumed; it is checked before any further month.
+- **Limits:** organisation USD 100, workspace PINTAR-DEVELOPMENT USD 80.
+- **Billing:** no payment method; auto-reload off.
+- **Key:** workspace-scoped, 30-day expiry. No Admin API.
+- **K-1 met:**
+  - environment «pintar-api» (env_014fRuGY6eiz9iEEoZXuW4Pn): no hosts, no package registries, no MCP;
+  - a dedicated runner session (session_01FXjU1i9rSej3h3fdZaDVsC) asks for the key there and runs K-2's free `count_tokens` check.
+- **Pilots must run before 5 Dec.**
