@@ -86,6 +86,10 @@ await step("L113-K1", "the learner strip: «Akun saya» beside «Bukan akun Anda
   for (const lebar of LEBAR) {
     const s = await masuk(browser, MURID, lebar);
     await s.page.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
+    // the product tour opens on a first visit to /belajar: closed, and the page back at its top, before the strip is read
+    const lewati = s.page.getByRole("button", { name: /^Lewati tur$/ }).first();
+    if (await lewati.isVisible().catch(() => false)) { await lewati.click(); await s.page.waitForTimeout(300); }
+    await s.page.evaluate(() => window.scrollTo(0, 0));
     const strip = s.page.locator(".pin-sesi");
     const tautan = strip.locator('a[href="/akun"]');
     harus(rec, (await tautan.count()) === 1 && (await tautan.innerText()).trim() === "Akun saya", `${lebar}: the strip has one «Akun saya» link to /akun`);

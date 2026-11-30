@@ -2842,6 +2842,14 @@ a.pin-tautan { display: inline-flex; align-items: center; column-gap: var(--spac
 
 /* The door to Akun saya in the session strip: a link, 44px tall like the
    button beside it, kept with that button on a phone's own row. */
+/* AR-B L-113 (Daisy e56e08bf): in a strip without a name the link comes first, then the pair «Bukan akun Anda? ·
+   Keluar»; on the narrowest phones the link takes its own line and the pair stays together on the next. */
+.pin-sesi-tanpa-nama .pin-sesi-akun { margin-inline-start: 0; }
+@media (max-width: 360px) {
+  .pin-sesi-tanpa-nama { flex-wrap: wrap; }
+  .pin-sesi-tanpa-nama .pin-sesi-akun { flex: 1 1 100%; }
+  .pin-top .pin-sesi-tanpa-nama .pin-sesi-ket, .pin-sesi-tanpa-nama .pin-sesi-ket { flex: 1 1 auto; }
+}
 .pin-sesi-akun {
   display: inline-flex; align-items: center; flex: none; min-height: 44px; padding: 0 var(--space-2);
   margin-inline-start: auto;

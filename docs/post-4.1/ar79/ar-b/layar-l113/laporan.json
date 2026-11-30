@@ -10,16 +10,22 @@
         "ok 1280: «Bukan akun Anda?» is on screen",
         "ok 1280: «Keluar» is on screen",
         "ok 1280: nothing scrolls sideways",
+        "ok 1280: «Bukan akun Anda?» and «Keluar» sit together on one row",
+        "ok 1280: «Akun saya» comes first (before the pair, on its row)",
         "ok 390: the strip has one «Akun saya» link to /akun",
         "ok 390: «Akun saya» is on screen",
         "ok 390: «Bukan akun Anda?» is on screen",
         "ok 390: «Keluar» is on screen",
         "ok 390: nothing scrolls sideways",
+        "ok 390: «Bukan akun Anda?» and «Keluar» sit together on one row",
+        "ok 390: «Akun saya» comes first (before the pair, on its row)",
         "ok 320: the strip has one «Akun saya» link to /akun",
         "ok 320: «Akun saya» is on screen",
         "ok 320: «Bukan akun Anda?» is on screen",
         "ok 320: «Keluar» is on screen",
-        "ok 320: nothing scrolls sideways"
+        "ok 320: nothing scrolls sideways",
+        "ok 320: «Bukan akun Anda?» and «Keluar» sit together on one row",
+        "ok 320: «Akun saya» comes first (its own line above the pair)"
       ],
       "shots": [
         "k1-strip-1280.png",
