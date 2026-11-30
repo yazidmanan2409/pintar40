@@ -2,7 +2,7 @@ import Link from "next/link";
 import { t, format, type HleEvent } from "@/lib/hle";
 import { currentLocale } from "@/lib/locale";
 import * as data from "@/lib/pendataan";
-import { AKUN_AKTIF, bolehLanjut, percontohanMenunggu, tahap } from "@/lib/pendataan-kontrak";
+import { AKUN_AKTIF, bolehLanjut, isiKalimat, percontohanMenunggu, tahap } from "@/lib/pendataan-kontrak";
 import {
   benarkanNamaAksi, kemajuanAksi, konfirmasiAksi, majukanAksi, periksaAksi, periksaPercontohanAksi, putuskanPasanganAksi,
 } from "../actions";
@@ -102,9 +102,9 @@ export default async function SatuPendataan({
   const tahanSetuju = sisaPasangan > 0 || sisaNama > 0;
   const berbedaBaris = new Set(pasangan.filter((p) => p.keputusan === "BERBEDA").flatMap((p) => [p.a, p.b]));
   const kalimatPasangan = (p: Pasangan) =>
-    s(p.jenis === "LAHIR" ? "pendataan.mungkin_ganda.lahir" : "pendataan.mungkin_ganda.tanpa")
-      .replace("{a}", format.number(p.a, locale)).replace("{b}", format.number(p.b, locale))
-      .replace("{nama}", p.nama ?? "").replace("{tanggal}", p.tanggal ?? "");
+    // Sharon C151-2: the name as stored, every placeholder filled in one pass (isiKalimat)
+    isiKalimat(s(p.jenis === "LAHIR" ? "pendataan.mungkin_ganda.lahir" : "pendataan.mungkin_ganda.tanpa"),
+      { a: format.number(p.a, locale), b: format.number(p.b, locale), nama: p.nama ?? "", tanggal: p.tanggal ?? "" });
 
   return (
     <>
@@ -238,7 +238,7 @@ export default async function SatuPendataan({
                 {namaTanda.map((n) => (
                   <li key={n.ordinal} data-nama-tanda={n.diperiksa ? "benar" : "terbuka"}>
                     <p>
-                      {s("pendataan.periksa_nama").replace("{a}", format.number(n.ordinal, locale)).replace("{nama}", n.nama ?? "")}
+                      {isiKalimat(s("pendataan.periksa_nama"), { a: format.number(n.ordinal, locale), nama: n.nama ?? "" })}
                     </p>
                     {n.diperiksa ? (
                       <p className="pin-meta" data-nama-benar="">
