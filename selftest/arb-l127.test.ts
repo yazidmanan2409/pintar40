@@ -71,7 +71,8 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     buka("bersih", [
       baris({ display_name: nama("Siti Aminah"), nis: "'2001'" }),
       baris({ display_name: nama("Siti Aminah"), nis: "'2002'" }),
-      baris({ display_name: nama("Rina"), lahir: "'2019-03-14'" }),
+      // the same name and date, and a different class: not the same in every column, so a LAHIR pair
+      baris({ display_name: nama("Rina"), lahir: "'2019-03-14'", node_id: `${KELAS}::text` }),
       baris({ display_name: nama("Rina"), lahir: "'2019-03-14'" }),
       baris({ display_name: nama("Rino"), lahir: "'2019-03-14'" }),
       baris({ display_name: nama("Rino"), lahir: "'2019-03-15'" }),
@@ -91,7 +92,7 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     langkah("d05_akibat", null, `select (select count(*) from public.import_rows r where r.job_id = ${G("bersih")})::text || '|'
         || (select j.row_count from public.import_jobs j where j.id = ${G("bersih")})::text || '|'
         || exists (select 1 from public.import_rows r where r.job_id = ${G("bersih")} and r.ordinal = 4)::text || '|'
-        || ((select count(*) from public.persons) = ${G("orang")}::bigint)::text || '|'
+        || ((select count(*) from public.persons) = current_setting('c1.orang')::bigint)::text || '|'
         || (select count(*) from public.audit_log l where l.action = 'import.pair_decided' and l.target_id = ${G("bersih")}::text)::text`),
     // D06: then «Catat» and the provisioning
     langkah("d06_jalan", "admin", `select (public.import_confirm(${G("bersih")}) is not null)::text || '|' || (public.import_advance(${G("bersih")}, 25) ->> 'state')`),

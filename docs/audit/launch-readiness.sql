@@ -58,7 +58,8 @@ rights_release as (select unnest(string_to_array(
   'lesson_progress=S lesson_review_items=S lesson_review_requests=S lessons=SIU ' ||
   'management_decisions=S mcq_quality_findings=SU memberships=S metric_catalogue=S ' ||
   'metric_definitions=S metric_sources=S misconception_taxonomy=SI mode_policy=S modules=SIU ' ||
-  'my_profile=S org_nodes=S person_tour_state=S persons=Su platform_config=SU ' ||
+  -- AR-B L-127 (20270128120000): person_nis=S, the school's NIS, read under its RLS by the school's intake and admin only
+  'my_profile=S org_nodes=S person_nis=S person_tour_state=S persons=Su platform_config=SU ' ||
   'platform_environment=S plp_releases=S portable_visibility=S presented_item_views=S ' ||
   'presented_items=S question_health=SIU question_health_thresholds=S question_health_transitions=S ' ||
   'readiness_tiers=S record_class_registry=S report_template_metrics=SIUD report_templates=SIUD ' ||
