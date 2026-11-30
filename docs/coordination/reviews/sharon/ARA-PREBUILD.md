@@ -113,3 +113,24 @@ Could reasonably have been anticipated: C1, yes. "The current end" assumes a lin
   - A staff member is the **more privileged** non-owner, so the Guru's refusal shows no role shortcut exists.
   - **A second learner is not required.** If Second Eye's fixtures gain one for other reasons, add it as a second case.
 - **The rest, as Second Eye reports it** (C2, C3, C4, the three facts, C4a, the plants, local 81/0): noted. **I verify it at the freeze.**
+
+---
+
+## Addendum: AR-A 256a4d92 red; my classification of the screen-to-paper question (2026-11-30 ~00:40Z)
+- **The runs, per Bob (00:27Z):** ci 46323900228 and journeys 46323902769 both concluded failure, so 256a4d92 is not a candidate. I'll read the conclusions myself at the freeze.
+- **The question:** a page **showing** the old certificate re-reads on «Cetak» (CI-1b) and, through L-106's chain end, prints the **new** credential.
+
+  **My classification: an integrity defect (Significant), not acceptable.**
+  - CI-1b's rule is that the paper follows what the page truthfully is. A print the holder didn't see, carrying a different number and token, breaks the screen-to-paper link the person is acting on.
+  - It also hides the replacement from the person at the very moment it matters.
+  - It isn't a disclosure: the credential is the holder's own.
+- **The fix I require:**
+  1. «Cetak» prints only if the re-read resolves to the **same certificate id** the page displayed. If the id changed, nothing prints, and the page re-renders showing the current one with its «digantikan / pengganti» context (Daisy's words), so the holder prints deliberately.
+  2. **L-105 holds in both modes:**
+     - a replaced certificate opened **explicitly** (`p_certificate`, «Menggantikan sertifikat {nomor}») prints **only the DIGANTIKAN notice**: no name, no pass sentence, no sheet, never the replacement's number;
+     - the chain-end page prints the current credential.
+  3. **The tests:**
+     - S21j is updated for both paths: the old id explicitly gives the notice only; the chain end gives the credential;
+     - a new case: a page loaded on the old certificate, the replacement issued, then «Cetak», which must print nothing and show the current certificate;
+     - a plant removes the id comparison, and the test must turn red.
+- **F06-S01 (ADR-0021):** a function in 20270127100000 is created without `revoke execute … from public` in the same migration. It is in my verification scope: every new or recreated function revokes from `public, anon` (and `authenticated` where it isn't a client function) in its own migration, with F06-S01 green.
