@@ -1,0 +1,39 @@
+{
+  "langkah": [
+    {
+      "id": "L134-K1",
+      "judul": "the learner finishes the Pemetaan Awal; its teacher's record reads «Sudah mengumpulkan», and nothing says it cannot be counted",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the seeded cycle: the learner and the chapter (560d99c4-6f65-469a-923e-b9755d3778d9)",
+        "ok the Pemetaan Awal is handed in (6d0f1765-eba8-4e3f-8b68-aee7f51a8095|26319f10-5a85-49c5-9fe9-08eaa28c1275|FINALIZED)",
+        "ok the teacher's record: «Sudah mengumpulkan», and nothing says it cannot be counted"
+      ],
+      "shots": [
+        "k1-sebelum-1280.png"
+      ]
+    },
+    {
+      "id": "L134-K2",
+      "judul": "set aside by an integrity review: «Sudah mengumpulkan · Tidak dapat dihitung», never why, at 1280, 390 and 320 px",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the sitting from K1",
+        "ok 1280: the assessment reads «Sudah mengumpulkan · Tidak dapat dihitung» (PEMETAAN AWAL · PECAHAN Sudah mengumpulkan · Tidak dapat dihitung UJI PENGUASAAN · PECAHAN Belum mengerjakan)",
+        "ok 1280: no review, reviewer or reason anywhere on the page",
+        "ok 1280: nothing scrolls sideways",
+        "ok 390: the assessment reads «Sudah mengumpulkan · Tidak dapat dihitung» (PEMETAAN AWAL · PECAHAN Sudah mengumpulkan · Tidak dapat dihitung UJI PENGUASAAN · PECAHAN Belum mengerjakan)",
+        "ok 390: no review, reviewer or reason anywhere on the page",
+        "ok 390: nothing scrolls sideways",
+        "ok 320: the assessment reads «Sudah mengumpulkan · Tidak dapat dihitung» (PEMETAAN AWAL · PECAHAN Sudah mengumpulkan · Tidak dapat dihitung UJI PENGUASAAN · PECAHAN Belum mengerjakan)",
+        "ok 320: no review, reviewer or reason anywhere on the page",
+        "ok 320: nothing scrolls sideways"
+      ],
+      "shots": [
+        "k2-tidak-dihitung-1280.png",
+        "k2-tidak-dihitung-390.png",
+        "k2-tidak-dihitung-320.png"
+      ]
+    }
+  ]
+}
