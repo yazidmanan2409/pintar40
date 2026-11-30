@@ -221,3 +221,4 @@
 - 30 Nov 18:16Z · Bob: AR-B frozen at 44bf1a86 (PR #40); my FINAL PASS is due once the acceptance runs are green; my notes placed in AR-G and AR-H.
 - 30 Nov 18:58Z · The AR-B runs on f8187e32 are red (lint: 11 errors; then verdict and journeys A and B). FINAL PASS not given; told Bob and Second Eye.
 - 30 Nov 21:43Z · AR-B: Daisy FINAL PASS on 24242f6b (ci 21/21 and journeys green, read from the API).
+- 30 Nov 22:15Z · Second Eye: a schedule close scores saved answers (pengerjaan_putus_tenggat → finalize_session). → ARC §9: sisa_lima stays; never on a held sitting (checked in row 4).

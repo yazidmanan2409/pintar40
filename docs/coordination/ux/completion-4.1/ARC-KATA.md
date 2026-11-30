@@ -124,7 +124,8 @@
 | New `pengerjaan.sisa_lima` (one quiet notice at 5 minutes) | «Sisa 5 menit. Jawaban yang sudah tersimpan tetap dinilai.» | «5 minutes left. Answers already saved are still scored.» |
 | New `atur.tanpa_batas` (L-119, in place of «Tambah waktu») | «Tanpa batas waktu · jadwal ditutup {tanggal}» | «No time limit · the schedule closes {tanggal}» |
 
-- **`pengerjaan.sisa_lima`'s second sentence must be true:** the schedule's close scores saved answers. **Builder: confirm.** If the close doesn't score them, drop that sentence and tell me.
+- **`pengerjaan.sisa_lima`'s second sentence is true** (Second Eye, 22:12Z, read from `pengerjaan_putus_tenggat` 20270114100000): the close sets the sitting EXPIRED with no answer deleted, then `finalize_session` scores what was saved, at the next request or within about five minutes. A failure is retried, never dropped. **The line stays.**
+- **Never on a held sitting.** A held sitting is skipped by the close (Sharon C9), so the line would be false there. Second Eye checks this in row 4.
 - **«Tambah waktu»** isn't offered on an untimed sitting. Where it is offered, it uses the normal button style, not danger.
 
 ## 10 · «Minta membaca lagi» (L-141) · no new words
