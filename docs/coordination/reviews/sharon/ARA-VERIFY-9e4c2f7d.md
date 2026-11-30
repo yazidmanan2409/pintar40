@@ -89,7 +89,7 @@ Could reasonably have been anticipated: R1, yes. The plan named the helper, and 
 
 **The head:** origin/ar79/ar-a = 5c7f2f5d, the exact sha of my delta PASS, with no commit after it. main is unmoved at a72203d8.
 
-**Verdict: AR-A FINAL PASS at 5c7f2f5d.**
+~~**Verdict: AR-A FINAL PASS at 5c7f2f5d.**~~ **Superseded: the FINAL is at a1536604 (below).**
 - **The merge is the owner's to authorise.** PR to main as a merge commit at exactly 5c7f2f5d, with the required check on that head. If main moves, update-branch with no rewrite and the diff proven.
 - **After the merge:** main ci on the merge commit, from the API.
 - **Staging:** the migration (312) brings a staging promotion. It needs a step 0 and a BEFORE taken **before** the merge, because a migration push starts `staging.yml`. My promotion verdict follows the AFTER.
@@ -174,3 +174,20 @@ Could reasonably have been anticipated: R1, yes. The plan named the helper, and 
 - **Verdict: the delta PASSES on the code.** **Required:**
   - ci 46355163171 and journeys 46355166406 on a1536604 green, from the API conclusion;
   - then the freeze at **exactly a1536604**. That supersedes 3ed0df69; the merge conditions stand.
+
+---
+
+## Addendum: AR-A FINAL at a1536604b86977b951fd281a6215aa8bd0153af9 (2026-11-30 ~05:30Z)
+**The runs,** read by me from the API at ~05:28Z:
+- ci 46355163171: completed, **conclusion=success**, attempt 1, updated 05:19:09Z;
+- journeys 46355166406: completed, **conclusion=success**, updated 05:17:28Z.
+- **Per Second Eye,** the d2r gate shows 19/19 plants caught, with d2r-17, d2r-18 and d2r-19 among them. I didn't search this run's log myself: it is a first-attempt success, and the plants were read by me on the prior heads.
+
+**The head:** origin/ar79/ar-a = a1536604, the exact sha of my ruling-113 delta PASS. main is unmoved at a72203d8. The migration sha is `690e7994…`.
+
+**Verdict: AR-A FINAL PASS at a1536604.** The merge conditions are as stated at 5c7f2f5d, now at this sha:
+- the owner authorises a merge commit at exactly a1536604, with the required check;
+- update-branch with no rewrite and the diff proven if main moves;
+- main ci on the merge commit (API);
+- **step 0 and BEFORE before the merge** (migration 312 starts `staging.yml`), with my promotion verdict after AFTER;
+- production: the forked-chain step 0 via readiness.
