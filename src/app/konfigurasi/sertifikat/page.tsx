@@ -240,7 +240,9 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
                 label("sertifikat.kelola.kolom.kursus", c.course_title || "—", "k"),
                 label("sertifikat.kelola.kolom.terbit", tanggal(c.issued_at, "baca", locale, zonaDari(c.institution_id)), "t"),
                 label("sertifikat.kelola.kolom.keadaan", keadaanSel, "e"),
-                ...(c.status === "ISSUED" ? [<p key="a">{tindakan}</p>] : []),
+                // the same act, in the block shown only below 640 px (the table's own link is hidden there): its own marker, so
+                // the page never carries two elements for one row's «Cabut»
+                ...(c.status === "ISSUED" ? [<p key="a"><Link className="pin-tautan" href={tautanPilih(c.id)} data-cabut-sertifikat-tumpuk={c.id}>{s("sertifikat.kelola.cabut")}</Link></p>] : []),
               ],
             },
             sel: [
@@ -277,7 +279,6 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
             </dl>
             {dipilih.status === "ISSUED" ? (
               <>
-                <h3 className="pin-panel-bagian">{s("sertifikat.cabut.judul")}</h3>
                 <FormCabut locale={locale} id={dipilih.id} nomor={dipilih.certificate_number} />
                 {ganti ? <FormTerbitUlang locale={locale} id={dipilih.id} pratinjau={ganti} /> : null}
               </>

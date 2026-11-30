@@ -23,6 +23,8 @@ export default function FormCabut({ locale, id, nomor }: { locale: Locale; id: s
 
   return (
     <form ref={form} action={cabutSertifikatAksi} className="pin-koreksi" data-cabut={id}>
+      {/* AR-A (L-108; Daisy §5): the panel is «Sertifikat {nomor}»; «Cabut sertifikat» heads this, its first section */}
+      <h3 className="pin-panel-bagian">{s("sertifikat.cabut.judul")}</h3>
       <input type="hidden" name="sertifikat" value={id} />
       <div className="pin-bidang">
         <label htmlFor="cabut-alasan" className="pin-bidang-label">{s("sertifikat.cabut.alasan")}</label>

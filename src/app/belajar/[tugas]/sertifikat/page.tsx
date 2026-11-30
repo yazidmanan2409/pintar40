@@ -20,6 +20,7 @@ import SalinTautan from "@/components/sertifikat/SalinTautan";
 import AksiCetak from "@/components/sertifikat/AksiCetak";
 import { PemberitahuanCetak, BarisDitinjauCetak } from "@/components/sertifikat/CetakKeadaan";
 import SegarkanKeadaan from "@/components/sertifikat/SegarkanKeadaan";
+import SematkanSertifikat from "@/components/sertifikat/SematkanSertifikat";
 import type { KonteksSertifikat } from "@/lib/sertifikat-lembar";
 import { tinjauanDariBacaan, keadaanSertifikat, type KeadaanTinjauan } from "@/lib/sertifikat-kontrak";
 import {
@@ -142,7 +143,7 @@ export default async function SertifikatTugas({ params, searchParams }: {
   // AR-A (L-44, L-16; Daisy ARA-KATA §2): a finished sitting of the learner's own with no certificate is told what it
   // is, by the one authority the result page uses (keadaanSertifikat): being prepared only while one can still come (a
   // pass the database has not refused: no key yet, a failed seal); otherwise not passed yet (a certifying sitting) or
-  // no certificate at all (not certifying, or its evidence is not OFFICIAL, INV-20). An unfinished sitting: the refusal.
+  // no certificate at all (not certifying, or its evidence is not official, INV-20). An unfinished sitting: the refusal.
   if (!detail && !hasil) return <Refusal locale={locale} />;
   const keadaan = keadaanSertifikat(detail) ?? (passed && jawabTerbit !== "not_eligible" ? "DISIAPKAN" : null);
 
@@ -362,7 +363,7 @@ export default async function SertifikatTugas({ params, searchParams }: {
               <AksiCetak label={s("sertifikat.cetak")} judulBerkas={judulBerkas} />
               <SalinTautan url={verificationUrl!} locale={locale} />
               {/* AR-A (L-86; Daisy ARA-KATA §8): the check page, one click away; the address stays as text on the card */}
-              <a className="pin-btn" href={verificationUrl!}>{s("sertifikat.buka_periksa")}</a>
+              <a className="pin-btn" href={`/verifikasi/${encodeURIComponent(detail.verification_token)}`}>{s("sertifikat.buka_periksa")}</a>
             </div>
 
             <div className="pin-head pin-noprint" style={{ marginTop: "var(--space-9)" }}>
@@ -387,6 +388,8 @@ export default async function SertifikatTugas({ params, searchParams }: {
             corporate footer. */}
         <KakiPintar className="pin-noprint" />
         <SegarkanKeadaan />
+        {/* AR-A: the address names the certificate shown, so «Cetak»'s re-read never prints another one (L-106 × L-105) */}
+        <SematkanSertifikat id={detail.certificate_id} />
       </main>
     </>
   );

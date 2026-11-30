@@ -110,6 +110,9 @@ begin
               'lulus', case when s.mode = 'POST_TEST' and s.pass_mark is not null then v_kini.safety_gate_passed and v_kini.mastery >= s.pass_mark end) end,
     'sertifikat_ditinjau', coalesce(public.sertifikat_ditinjau(public.sertifikat_sesi_kini(p_session)), false));
 end $$;
+-- ADR-0021: restated in the migration that replaces it (grants as before: the learner's own read)
+revoke all on function public.hasil_koreksi_saya(uuid) from public, anon;
+grant execute on function public.hasil_koreksi_saya(uuid) to authenticated, service_role;
 
 -- ═══════════════════════════════════════════════════════════ L-70, the staff's preview
 create or replace function public.sertifikat_koreksi_pratinjau(p_certificate uuid)
@@ -141,4 +144,33 @@ begin
         'keadaan', case when public.sertifikat_dipersoalkan(v_c.id) then 'DITINJAU'
                         when coalesce((select v.decision = 'CONFIRMED' from public.certificate_reviews v where v.session_id = v_c.session_id
                                         order by v.opened_at desc, v.id desc limit 1), false) then 'DIKONFIRMASI' end) end);
+end $$;
+-- ADR-0021: restated in the migration that replaces it (grants as before: the staff's preview, its own check inside)
+revoke all on function public.sertifikat_koreksi_pratinjau(uuid) from public, anon;
+grant execute on function public.sertifikat_koreksi_pratinjau(uuid) to authenticated, service_role;
+
+-- ═══════════════════════════════════════════════════════════ verification (F01-S01): the migration proves its own shape
+do $$
+begin
+  if (select count(*) from pg_proc where proname = 'my_certificate' and pronamespace = 'public'::regnamespace) <> 1
+     or to_regprocedure('public.my_certificate(uuid,uuid)') is null then
+    raise exception 'AR-A: my_certificate is not one function of (uuid, uuid)';
+  end if;
+  if has_function_privilege('anon', 'public.my_certificate(uuid,uuid)', 'execute')
+     or has_function_privilege('anon', 'public.hasil_koreksi_saya(uuid)', 'execute')
+     or has_function_privilege('anon', 'public.sertifikat_koreksi_pratinjau(uuid)', 'execute') then
+    raise exception 'AR-A: an anon role can execute a certificate read';
+  end if;
+  if not has_function_privilege('authenticated', 'public.my_certificate(uuid,uuid)', 'execute')
+     or not has_function_privilege('authenticated', 'public.hasil_koreksi_saya(uuid)', 'execute')
+     or not has_function_privilege('authenticated', 'public.sertifikat_koreksi_pratinjau(uuid)', 'execute') then
+    raise exception 'AR-A: a signed-in reader lost a certificate read';
+  end if;
+  if not exists (select 1 from pg_indexes where indexname = 'certificates_one_sealed_replacement') then
+    raise exception 'AR-A: the chain end relies on certificates_one_sealed_replacement, which is gone (C1)';
+  end if;
+  if exists (select 1 from public.certificates c where c.supersedes_certificate_id is not null and c.status <> 'ELIGIBLE'
+             group by c.supersedes_certificate_id having count(*) > 1) then
+    raise exception 'AR-A: a certificate has two live successors (C1)';
+  end if;
 end $$;
