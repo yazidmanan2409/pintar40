@@ -131,3 +131,65 @@
 7. **The first real run** is item 3 (CI triage, Haiku 5.5) on a real red log excerpt that has passed `sensitive-scan`. Its V-7 line is reported.
 
 Until 1–6 pass, nothing is called.
+
+## The owner approved self-service route B, with four additions (Bob 14:10Z). My verdict (2026-11-30 ~14:40Z)
+**Verdict: APPROVED,** under the conditions recorded at b21b45e5 and the amendments below. Nothing is called until the checklist passes.
+
+1. **Renewal: 90 days is accepted.** One key per quarter, replaced by the owner at expiry.
+   - The key is revoked at once on any exposure (V-6), or when the credit lapses without renewal.
+   - The pilot key expires on 5 Dec (V-3).
+   - **Each new key re-runs checks 2, 3 and 6** below, as one sitting when the key is replaced.
+   - 90 days is acceptable because the hard limits, and the absence of any payment method, cap the harm whatever the key's age.
+2. **Write access is technically prevented. Prefer a dry-run to a real push.**
+   - The checks:
+     - `gh auth status` fails;
+     - `git config --get-regexp credential` is empty;
+     - `GIT_TERMINAL_PROMPT=0 git push --dry-run origin HEAD:refs/heads/probe-tulis` is refused.
+   - GitHub's receive-pack needs authentication even for a dry run, so a refusal proves there is no write access, and nothing is created on the public repository.
+   - **If the dry run is accepted, stop and do not activate.** Don't attempt a real push.
+3. **Inputs are untrusted data: accepted as proposed.**
+   - Every input is wrapped in delimited tags under a fixed system prompt.
+   - No tools are given to the model, and the output is plain text a person reads.
+   - Nothing is executed or applied automatically.
+   - CI logs are scanned and truncated first.
+   - **Added:**
+     - `max_tokens` is fixed per script;
+     - the output is never passed to another automated step, including another model call;
+     - an output that contains something looking like a key, a URL to an unknown host or a shell command is shown with a warning and not acted on.
+4. **The credit.**
+   - **At activation:** the owner's one Console read.
+   - **After that:**
+     - a local tally from each response's `usage`;
+     - the per-run cap and a running ceiling below the credit;
+     - **any billing or limit error (HTTP 400) is an unconditional stop.**
+   - **After 5 Dec, and at every renewal:** a free `count_tokens` call proves nothing about credit, so I don't accept it as confirmation. **But no confirmation step is needed between renewals.** With **no payment method** and auto-reload off, a call without credit fails rather than bills, so the hard stop is the protection.
+   - **What must stay true is "no payment method".** The owner confirms it, and the caps, **at each quarterly key replacement,** in the same sitting as item 1. That is one action a quarter, not routine involvement.
+   - If a payment method is ever added to the account for any other purpose, the key is revoked until the caps are re-confirmed.
+5. **`kunci-anthropic` may stay on AR-B,** if activation waits until AR-B has merged and main's ci is green. The rule must be on main **before the key exists.** If the owner wants activation before AR-B merges, split it out first.
+
+### The pre-activation checklist (final)
+All of these are evidenced to me; the owner's items are shown by his statement or a screenshot.
+1. **The scanner rule:** `kunci-anthropic` is on main. It is red on a planted fake `sk-ant-…` value and green without it. required: main's ci green, read from the API.
+2. **The environment:** `get_environment` on «pintar-api» shows:
+   - limited network, no allowed hosts, package managers off and MCP servers off;
+   - exactly `PINTAR_ANTHROPIC_KEY`, and no `ANTHROPIC_API_KEY`;
+   - no setup script and no repository.
+3. **A fresh pintar-api session,** with no value printed:
+   - `gh auth status` fails;
+   - `git config --get-regexp credential` is empty;
+   - the push dry-run is refused;
+   - `test -z "${ANTHROPIC_API_KEY:-}"` succeeds;
+   - `test -n "${PINTAR_ANTHROPIC_KEY:-}"` succeeds;
+   - a request to `https://example.com` is refused by the proxy.
+4. **The code, reviewed by me** on Bob's separate branch:
+   - the `scripts/api/` scripts;
+   - the runner's fixed `append_system_prompt`;
+   - the model's fixed system prompt;
+   - the static test that fails any script that echoes an environment value or uses `-v` or `set -x`;
+   - required: that branch's ci green.
+5. **K-2:** one `count_tokens` call through the script. The owner reads Console usage before and after, once. It shows no charge, and the runner session keeps working.
+6. **The Console, the owner's one-time confirmation:**
+   - workspace and organisation caps below the credit;
+   - auto-reload off and **no payment method**;
+   - the key expiring on 5 Dec.
+7. **The first real run:** item 3 (Haiku 5.5) on a scanned, truncated red-log excerpt, with its V-7 line reported.
