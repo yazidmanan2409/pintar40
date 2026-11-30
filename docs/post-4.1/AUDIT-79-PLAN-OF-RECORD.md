@@ -560,3 +560,11 @@ Bob paces the work. The usage allowance is shared by every session.
   - **Acceptance moves to f8187e32:** ci 46482711452, plus one journeys dispatch. The 44bf1a86 pair (46482004924 and 46482007618) was superseded after about 4 minutes.
   - **Bob's miss:** I settled without reading PR #40's mergeable state («behind»).
   - **Standing fix:** before «settled», read the PR's mergeable_state, and update the branch first if it is behind.
+- **18:22Z: ci RED on f8187e32** (46482711452; Sharon c4ba5945). ESLint found 11 errors, all from AR-B commits:
+  - `no-explicit-any` in arb-l127 and arb-l151;
+  - FormAktivasi :220, setState in an effect (L-142);
+  - FormAktivasi :343, an `<a>` that should be `<Link>` (L-155).
+  - **No re-run:** this is a code defect.
+  - **Fix:** a lint-only commit set, built locally by Second Eye. It is pushed only after journeys 46482723635 concludes, so one cycle covers any other defect.
+  - **Root cause:** the local evidence for each row never included `npm run lint`, and no reviewer asked for it. Every development run was local by design (settle-before-acceptance), so the lint job ran for the first time at acceptance.
+  - **Standing fix (Sharon, Bob):** the local evidence for every row includes `npm run lint`, next to tsc and the suites.
