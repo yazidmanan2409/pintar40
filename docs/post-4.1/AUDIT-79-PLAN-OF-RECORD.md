@@ -634,3 +634,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - J1's marker guard is proven.
   - Evidence: 25c3f98f and cdd2674e on claude/audit-79-world.
   - J5, J6 and J8–J12 are not needed for this batch's record.
+- **23:08Z: main ci 46530287147 on b283c9f5 (#38's merge) is RED: infrastructure, CI-W54322.**
+  - The job «red case · db · bob37…» died in «Start a clean seeded stack»: Docker could not bind 54322 («address already in use»), twice, before any test body ran.
+  - #38 changes only rules.mjs and secguard.test.ts.
+  - **The one allowed infrastructure re-run** of the failed jobs was requested (ACTIVE-GOVERNANCE §3). #39's merge is held until it concludes, so the re-run is not cancelled.
