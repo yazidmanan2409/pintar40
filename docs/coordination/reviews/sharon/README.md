@@ -23,6 +23,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 | PR 39 Claude API runner (check 4) | PASS (C39-1 met); ci green on 3774b581 required; owner merges | 3774b581 | PR39-API-RUNNER-5ade208c.md |
 | ~~PR 39 Claude API runner (check 4)~~ | ~~PASS on content with C39-1 required~~ (C39-1 met) | 5ade208c | PR39-API-RUNNER-5ade208c.md |
 | PR 38 kunci-anthropic scanner rule (V-2) | PASS; MERGED b283c9f5 (22:45:50Z) | c407d159 | PR38-KUNCI-ANTHROPIC-64a7eb17.md |
+| ~~PR 38 kunci-anthropic scanner rule (V-2)~~ | ~~PASS; ci 19/19 green (15:06:41Z); owner merges~~ (merged) | 64a7eb17 | PR38-KUNCI-ANTHROPIC-64a7eb17.md |
 | ~~PR 38 kunci-anthropic scanner rule (V-2)~~ | ~~PASS on content; ci green required; owner merges~~ (ci green) | 64a7eb17 | PR38-KUNCI-ANTHROPIC-64a7eb17.md |
 | AR-B L-142 / L-131 (B2) | MET; aktivasi origin check accepted; P-142-1 (origin check for all /api writes) to ledger | 10448def | ARB-PREBUILD.md |
 | Claude API allowance arrangement (Bob's assessment) | ACCEPTABLE with K-1 (own environment), K-2 (session traffic check), carve-out, forbidden list | n/a | CLAUDE-API-ARRANGEMENT-REVIEW.md |
