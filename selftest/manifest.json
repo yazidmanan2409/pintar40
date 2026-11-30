@@ -7934,6 +7934,16 @@
       "proves": "AR-79 AR-B L-151 screens, Sharon C151-2, red first, selftest/arb-l151-layar.test.ts executes isiKalimat (src/lib/pendataan-kontrak.ts) and reads the source of the intake page: a name holding $&, $`, $', $$, $1 or {tanggal} is shown exactly as stored; the flagged-name and possible-pair sentences are filled by it, never by a string .replace(\"{nama}\", ...)."
     },
     {
+      "id": "P142-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B P-142-1 (Bob 13:37Z; Sharon's conditions 13:38Z), red first, selftest/arb-l142.test.ts executes perluPeriksaAsal (src/lib/asal.ts) over a table and reads the source of src/proxy.ts and every state-changing route file under src/app/api: one origin check for every non-GET /api request carrying session cookies (sb-*-auth-token or pintar_*), only /api/dev/* excepted, first in the proxy, 403 no-store; every such route under the proxy's matcher, a planted matcher that leaves one out caught; akun/aktivasi's own check folded in."
+    },
+    {
+      "id": "P142-A01",
+      "runner": "app",
+      "proves": "AR-79 AR-B P-142-1, red first, selftest/arb-l142.test.ts over the running app: a signed-in admin's cookies sent from another origin, or cross-site with no Origin, are refused 403 no-store on one POST per route class (assets/upload-url, certificates/issue, draf-ai, evaluation/assume, sesi/buka, sesi/detak, sesi/kunci, akun/aktivasi, sesi/keluar-semua) and the session still stands; PINTAR's own origin is not refused; a request with no cookies is not checked (401)."
+    },
+    {
       "id": "L142-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-142/L-131 (Sharon B2), red first, selftest/arb-l142.test.ts reads the source: no route on the secret-bearing list (akun/aktivasi, assets/upload-url, assets/read-url, evaluation/assume, masuk/kartu, akun/foto, akun/kartu-kelas) builds a NextResponse JSON or redirect itself; each answers through the one no-store helper (a planted route is caught); /api/akun/aktivasi checks its origin."
