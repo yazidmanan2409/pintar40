@@ -291,3 +291,9 @@ Bob paces the work. The usage allowance is shared by every session.
   - Second Eye built Sharon's 00:31Z requirements at `4f77bd34`: the id comparison, the pin withdrawn, an explicit public and anon revoke, and a runtime-observer plant.
   - Sharon's 00:48Z ruling (pin AND comparison) was written before she saw it, and conflicts with her own (1) on the bare address.
   - **00:52Z:** Sharon is asked to rule against `4f77bd34` (a/b/c). Second Eye holds the pin instruction and does not freeze until she answers.
+- **Sharon, 00:52Z: reconciled against `4f77bd34`.** Second Eye is right, and her «keep the pin» is withdrawn.
+  - (a) The comparison without the pin: ACCEPTED.
+  - (b) The observer plant plus ARA-K01: ACCEPTED.
+  - (c) The replaceState case is not needed; the bare-address case is required.
+  - F06-S01: met.
+  - Second Eye may freeze on green ci and journeys. Sent at 00:55Z.
