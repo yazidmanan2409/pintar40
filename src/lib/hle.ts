@@ -3161,6 +3161,7 @@ export type HleEvent =
   | "jaga.masih"
   | "perangkat.judul"
   | "perangkat.lede"
+  | "perangkat.lede.dari_akun"
   | "perangkat.bersama"
   | "perangkat.bersama.arti"
   | "perangkat.pribadi"
@@ -7097,6 +7098,8 @@ const table: Table = {
   "jaga.masih": { default: "Saya masih di sini", en: "I'm still here" },
   "perangkat.judul": { default: "Komputer siapa ini?", en: "Whose computer is this?" },
   "perangkat.lede": { default: "PINTAR menjaga akun Anda sesuai komputer yang Anda pakai. Anda bisa mengubah pilihan ini nanti di Akun saya.", en: "PINTAR looks after your account to suit the computer you use. You can change this later in My account." },
+  // AR-B L-116 (Daisy's ARB-KATA): its own key, so the two never drift apart
+  "perangkat.lede.dari_akun": { default: "PINTAR menjaga akun Anda sesuai komputer yang Anda pakai.", en: "PINTAR looks after your account to suit the computer you use." },
   "perangkat.bersama": { default: "Komputer bersama", en: "A shared computer" },
   "perangkat.bersama.arti": { default: "Dipakai bergantian, seperti komputer sekolah atau lab. Setelah 5 menit tidak dipakai, PINTAR menutup layar dan Anda membukanya lagi dengan PIN. Ini pilihan yang lebih aman.", en: "Used by others too, like a school or lab computer. After 5 minutes without use, PINTAR closes the screen and you open it again with your PIN. This is the safer choice." },
   "perangkat.pribadi": { default: "Komputer pribadi saya", en: "My personal computer" },
