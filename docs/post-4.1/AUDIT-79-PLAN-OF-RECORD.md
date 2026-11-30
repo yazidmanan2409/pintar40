@@ -433,3 +433,8 @@ Bob paces the work. The usage allowance is shared by every session.
     - no guarded path.
   - **Open before the owner's request:** Z-UX A1/A2 (one run, dispatched at 05:29Z) and Daisy's page check (sent by Second Eye at 05:27Z).
   - Sharon's next item is AR-B's pre-build (L-112, PR-23).
+- **AR-B preparation started in parallel** (Bob, 05:32Z; rulings 111 and 115). Second Eye:
+  - re-reads the rulings and records;
+  - walks the dependent screens on `a72203d8`, L-112 first;
+  - writes one pre-build plan, sent directly to Sharon (pre-build) and to Daisy (words).
+  - No code and no runs; the build starts on Sharon's pre-build PASS.
