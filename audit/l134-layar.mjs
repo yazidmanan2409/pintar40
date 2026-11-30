@@ -5,9 +5,14 @@
  *
  *   L134-K1  the learner finishes the Pemetaan Awal by the screens; its teacher's record of the learner reads
  *            «Sudah mengumpulkan», and nothing says it cannot be counted (the control)
- *   L134-K2  an integrity reviewer sets that sitting aside (an override row, as the product records it); the same record,
- *            at 1280, 390 and 320 px, reads «Sudah mengumpulkan · Tidak dapat dihitung», and nowhere on the page is a
- *            review, a reviewer or the reason; nothing scrolls sideways
+ *   L134-K2  the integrity reviewer (the Kepala program studi, CAN_REVIEW_INTEGRITY) sets that sitting aside AS THE
+ *            PRODUCT DOES: signed in, an insert into evidence_class_overrides through PostgREST, so the trigger decides
+ *            (C134-1, Sharon 30f55d27: the sitting starts OFFICIAL, forced as setup only; OFFICIAL -> PREVIEW); a
+ *            promotion back is refused by the trigger; the same record, at 1280, 390 and 320 px, reads «Sudah
+ *            mengumpulkan · Tidak dapat dihitung», and nowhere on the page is a review, a reviewer or the reason; nothing
+ *            scrolls sideways
+ *   L134-K3  (Daisy 2b468783) the learner hands in the Uji Penguasaan; the reviewer sets it aside the same way; the record
+ *            shows the next step (mengajar.murid1.tidak_dihitung.lanjut) exactly once, at 1280 and 390 px
  *
  * The fixture rows it adds are left in the local database (a reset clears them).
  *
@@ -27,9 +32,11 @@ const OUT = process.env.OUT_DIR ?? "audit-out/l134-layar";
 const SLOW = 30000;
 const require = createRequire(join(process.env.APP_DIR ?? process.cwd(), "package.json"));
 const { createServerClient } = require("@supabase/ssr");
+const { createClient } = require("@supabase/supabase-js");
 const MURID = { email: "siklus-email@synthetic.pintar.test", password: "Sintetis-SiklusEmail-84!" };
 const GURU = { email: "siklus-guru@synthetic.pintar.test", password: "Sintetis-SiklusGuru-11!" };
-const ADMIN = "siklus-admin@synthetic.pintar.test";
+const PENINJAU = { email: "siklus-kaprodi@synthetic.pintar.test", password: "Sintetis-SiklusKaprodi-22!" };
+const LANJUT = "Bila perlu, murid dapat mengerjakan ulang Uji Penguasaan dengan persetujuan seperti biasa.";
 const ALASAN = "L134 alasan peninjau: jawaban disalin dari murid lain";
 const LEBAR = [1280, 390, 320];
 
@@ -80,6 +87,22 @@ async function masuk(browser, p, lebar = 1280) {
   if (await lewati.isVisible().catch(() => false)) await lewati.click().catch(() => {});
   return { context, page };
 }
+/** C134-1: the sitting's starting class, forced to OFFICIAL as setup (never the override itself) */
+const resmi = (id) => sql(`begin; set local session_replication_role = replica;
+  update public.assessment_sessions set evidence_class = 'OFFICIAL' where id = ${lit(id)}; commit;`);
+/** C134-1: the reviewer's act as the product makes it: signed in, an insert through PostgREST; the trigger decides */
+async function sisihkan(rec, id) {
+  const k = createClient(SB, ANON, { auth: { persistSession: false } });
+  const { error: e0 } = await k.auth.signInWithPassword(PENINJAU);
+  if (!harus(rec, !e0, `the reviewer signs in (${e0?.message ?? "ok"})`)) return false;
+  const { data, error } = await k.from("evidence_class_overrides").insert({ session_id: id, to_class: "PREVIEW", reason: ALASAN }).select("from_class, to_class");
+  const ok = harus(rec, !error && data?.[0]?.from_class === "OFFICIAL" && data?.[0]?.to_class === "PREVIEW",
+    `the reviewer sets the sitting aside through the trigger: ${error ? error.message : JSON.stringify(data)}`);
+  const naik = await k.from("evidence_class_overrides").insert({ session_id: id, to_class: "OFFICIAL", reason: "L134 naik" }).select("id");
+  harus(rec, Boolean(naik.error) && /only reduce eligibility/.test(naik.error?.message ?? ""), `a promotion back is refused by the trigger: ${naik.error?.message ?? "written"}`);
+  await k.auth.signOut();
+  return ok;
+}
 const melebar = (page) => page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 const teks = async (page) => (await page.locator("main").innerText()).replace(/\s+/g, " ");
 
@@ -119,6 +142,7 @@ await step("L134-K1", "the learner finishes the Pemetaan Awal; its teacher's rec
     where s.person_id = ${lit(pMurid)} and aa.learning_assignment_id = ${lit(tugas)} and d.mode = 'PRE_TEST' order by s.created_at desc limit 1`);
   [sesi, kelas] = baris.split("|");
   if (!harus(rec, /\|(SUBMITTED|FINALIZED)$/.test(baris), `the Pemetaan Awal is handed in (${baris})`)) return;
+  resmi(sesi);
   const g = await masuk(browser, GURU);
   await g.page.goto(halamanCatatan(), { waitUntil: "networkidle" });
   const t = await teks(g.page);
@@ -129,13 +153,7 @@ await step("L134-K1", "the learner finishes the Pemetaan Awal; its teacher's rec
 
 await step("L134-K2", "set aside by an integrity review: «Sudah mengumpulkan · Tidak dapat dihitung», never why, at 1280, 390 and 320 px", async (rec) => {
   if (!harus(rec, Boolean(sesi && kelas), "the sitting from K1")) return;
-  // the reviewer's act, as the product records it (an override row), past the guards like the selftest fixtures
-  sql(`begin; set local session_replication_role = replica;
-    insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
-    select s.id, s.institution_id, s.evidence_class,
-           case when s.evidence_class = 'PREVIEW' then 'SYNTHETIC'::public.evidence_class else 'PREVIEW'::public.evidence_class end,
-           ${lit(ALASAN)}, (select a.person_id from public.accounts a join auth.users u on u.id = a.auth_user_id where u.email = ${lit(ADMIN)})
-      from public.assessment_sessions s where s.id = ${lit(sesi)}; commit;`);
+  if (!(await sisihkan(rec, sesi))) return;
   for (const lebar of LEBAR) {
     const g = await masuk(browser, GURU, lebar);
     await g.page.goto(halamanCatatan(), { waitUntil: "networkidle" });
@@ -145,6 +163,51 @@ await step("L134-K2", "set aside by an integrity review: «Sudah mengumpulkan ·
     harus(rec, !/integrit|ditinjau|peninjau|disalin|dibatalkan oleh|alasan peninjau/i.test(t) && !t.includes(ALASAN), `${lebar}: no review, reviewer or reason anywhere on the page`);
     harus(rec, !(await melebar(g.page)), `${lebar}: nothing scrolls sideways`);
     await shot(g.page, rec, `k2-tidak-dihitung-${lebar}`);
+    await g.context.close();
+  }
+});
+
+await step("L134-K3", "an Uji Penguasaan set aside: the record shows the next step once, at 1280 and 390 px", async (rec) => {
+  const s = await masuk(browser, MURID);
+  await s.page.goto(`${APP}/belajar/${tugas}/penguasaan`, { waitUntil: "networkidle" });
+  const mulai = s.page.getByRole("button", { name: /^Mulai Uji Penguasaan$/ });
+  if (await mulai.count()) await mulai.click();
+  for (let n = 0; n < 60; n++) {
+    const stem = s.page.locator("h2.pin-stem").first();
+    await stem.waitFor({ state: "visible", timeout: SLOW });
+    const sebelum = await stem.innerText();
+    await s.page.locator(".pin-bantuan-soal").getByRole("button", { name: /Sudah cukup/ }).click().catch(() => {});
+    await s.page.locator("ul.pin-opsi button.pin-op").first().click();
+    const simpan = s.page.getByRole("button", { name: /^(Kunci|Simpan) jawaban ini$/ });
+    if (await simpan.count()) { await simpan.click(); await s.page.getByRole("button", { name: "Tersimpan", exact: true }).waitFor({ timeout: SLOW }).catch(() => {}); }
+    const lanjut = s.page.getByRole("button", { name: "Berikutnya", exact: true });
+    if (await lanjut.count() && await lanjut.isEnabled().catch(() => false)) {
+      await lanjut.click();
+      await s.page.waitForFunction((prev) => document.querySelector("h2.pin-stem")?.innerText !== prev, sebelum, { timeout: SLOW });
+      continue;
+    }
+    await s.page.getByRole("button", { name: "Kumpulkan", exact: true }).first().click();
+    const tanya = s.page.locator('[aria-labelledby="kumpulkan-tanya"]');
+    if (await tanya.waitFor({ state: "visible", timeout: 5000 }).then(() => true, () => false)) await tanya.getByRole("button", { name: "Kumpulkan", exact: true }).click();
+    await s.page.waitForURL((u) => !u.pathname.endsWith("/penguasaan"), { timeout: 60000 });
+    break;
+  }
+  await s.context.close();
+  const baris = sql(`select s.id || '|' || s.status from public.assessment_sessions s
+    join public.assessment_assignments aa on aa.id = s.assessment_assignment_id join public.assessment_definitions d on d.id = aa.assessment_definition_id
+    where s.person_id = ${lit(pMurid)} and aa.learning_assignment_id = ${lit(tugas)} and d.mode = 'POST_TEST' order by s.created_at desc limit 1`);
+  const [uji] = baris.split("|");
+  if (!harus(rec, /\|(SUBMITTED|FINALIZED)$/.test(baris), `the Uji Penguasaan is handed in (${baris})`)) return;
+  resmi(uji);
+  if (!(await sisihkan(rec, uji))) return;
+  for (const lebar of [1280, 390]) {
+    const g = await masuk(browser, GURU, lebar);
+    await g.page.goto(halamanCatatan(), { waitUntil: "networkidle" });
+    const t = await teks(g.page);
+    harus(rec, t.split(LANJUT).length - 1 === 1, `${lebar}: the next step is shown exactly once (${t.split(LANJUT).length - 1})`);
+    harus(rec, !/integrit|ditinjau|peninjau|disalin|dibatalkan oleh|alasan peninjau/i.test(t) && !t.includes(ALASAN), `${lebar}: no review, reviewer or reason anywhere on the page`);
+    harus(rec, !(await melebar(g.page)), `${lebar}: nothing scrolls sideways`);
+    await shot(g.page, rec, `k3-uji-lanjut-${lebar}`);
     await g.context.close();
   }
 });

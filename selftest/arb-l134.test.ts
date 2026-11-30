@@ -3,11 +3,14 @@
  * A SITTING SET ASIDE BY AN INTEGRITY REVIEW, AS A TEACHER READS IT. Every teacher read agrees the sitting is «not
  * countable», with no reason, reviewer, class or review mentioned; the learner's own read agrees; the integrity reviewer
  * (boleh_koreksi_sesi: CAN_REVIEW_INTEGRITY over the sitting's place) still reads it whole. The predicate is «an override
- * exists on this sitting» (ruling (ii)), never effective_evidence_class (the fixtures' tenants derive SYNTHETIC).
+ * exists on this sitting» (ruling (ii)), never effective_evidence_class. C134-1 (Sharon 30f55d27): with
+ * enforce_evidence_override in place an override can only reduce, so «an override exists» already means «reduced»; the
+ * fixture starts both sittings OFFICIAL and the reviewer sets one aside THROUGH THE TRIGGER (OFFICIAL -> PREVIEW), and a
+ * promotion is shown refused.
  *
  * RED FIRST on a74d7493. One rolled-back A1 world (the seeded learning cycle; guru_a over its Kelas; kadep, the Kepala departemen, who holds
- * CAN_REVIEW_INTEGRITY and CAN_VIEW_LEARNER_RESULT over it; the school admin reads no result, F37-D01): two learners hand in the same Pemetaan Awal; one sitting is then overridden, written
- * past the guards as an integrity reviewer's act in the product would be.
+ * CAN_REVIEW_INTEGRITY and CAN_VIEW_LEARNER_RESULT over it; the school admin reads no result, F37-D01): two learners hand in the same Pemetaan Awal (both OFFICIAL, forced as setup); the Kepala
+ * departemen then sets one aside as the product records it, through the trigger.
  *
  *   L134-D01  P1 assessment_result_readable: the teacher reads no raw result row of the overridden sitting (and still
  *             reads the other's); the reviewer reads both; the override table itself reads nothing for the teacher
@@ -47,12 +50,19 @@ const BADAN: string[] = [
   mulai("m_ok", "aa_pre", 2), mulai("m_dua", "aa_pre", 2),
   serah("m_ok"), serah("m_dua"),
   langkah("hasil_ada", null, hasilDua),
-  // the integrity reviewer's act, as the product records it (an override row), past the guards like the other fixtures
-  paksa(`insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
-         select s.id, s.institution_id, s.evidence_class,
-                case when s.evidence_class = 'OFFICIAL' then 'SYNTHETIC'::public.evidence_class else 'OFFICIAL'::public.evidence_class end,
-                '${ALASAN_TINJAU}', current_setting('a1.p_admin')::uuid
-           from public.assessment_sessions s where s.id = ${G("s_m_dua")}`),
+  // C134-1 (Sharon, 30f55d27): both sittings start OFFICIAL (the starting class forced, as setup only), so an override
+  // can reduce one; RESTATED: the override was planted past the guards (SYNTHETIC -> OFFICIAL, a promotion the product
+  // refuses), a state that can never happen
+  paksa(`update public.assessment_sessions set evidence_class = 'OFFICIAL' where id in (${G("s_m_ok")}, ${G("s_m_dua")})`),
+  // the integrity reviewer's act, AS THE REVIEWER, THROUGH THE TRIGGER (enforce_evidence_override sets from_class,
+  // institution and decider, and refuses a promotion): OFFICIAL -> PREVIEW
+  langkah("tinjau", "kadep", `with x as (insert into public.evidence_class_overrides (session_id, to_class, reason)
+     values (${G("s_m_dua")}, 'PREVIEW', '${ALASAN_TINJAU}') returning from_class::text || '>' || to_class::text || '|'
+       || (decided_by_person_id = ${G("p_kadep")})::text) select * from x`),
+  // the invariant the predicate relies on: a promotion is refused by the trigger (PREVIEW -> OFFICIAL), nothing written
+  langkah("naik", "kadep", `with x as (insert into public.evidence_class_overrides (session_id, to_class, reason)
+     values (${G("s_m_dua")}, 'OFFICIAL', 'L134 naik') returning id) select count(*) from x`),
+  langkah("naik_baris", null, `select count(*) from public.evidence_class_overrides o where o.session_id = ${G("s_m_dua")}`),
   // D01: P1 and the override table
   langkah("p1_guru", "guru_a", hasilDua),
   langkah("p1_kadep", "kadep", hasilDua),
@@ -108,6 +118,9 @@ export const arbL134Tests: SelfTest[] = [
       const m = await baca(c, repoRoot);
       if (!m) return c.verdict("");
       harap(c, m, "hasil_ada", "ok:1/1", "the fixture: each hand-in has its result row");
+      harap(c, m, "tinjau", "ok:OFFICIAL>PREVIEW|true", "C134-1: the reviewer's override, through the trigger (from, to | decided by the reviewer)");
+      c.expect(/^P0001:an override may only reduce eligibility/.test(m.naik ?? ""), `C134-1: a promotion (PREVIEW -> OFFICIAL) is refused by the trigger: ${m.naik}`);
+      harap(c, m, "naik_baris", "ok:1", "C134-1: the refused promotion wrote nothing");
       harap(c, m, "p1_guru", "ok:0/1", "P1: the teacher reads the overridden sitting's result row / the other's");
       harap(c, m, "p1_kadep", "ok:1/1", "P1: the integrity reviewer (the Kepala departemen, CAN_REVIEW_INTEGRITY and CAN_VIEW_LEARNER_RESULT) still reads both");
       harap(c, m, "tabel_guru", "ok:0", "the override record, read directly by the teacher");

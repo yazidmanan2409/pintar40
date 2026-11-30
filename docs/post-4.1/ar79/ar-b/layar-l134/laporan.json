@@ -5,8 +5,8 @@
       "judul": "the learner finishes the Pemetaan Awal; its teacher's record reads «Sudah mengumpulkan», and nothing says it cannot be counted",
       "verdict": "PASS",
       "catatan": [
-        "ok the seeded cycle: the learner and the chapter (560d99c4-6f65-469a-923e-b9755d3778d9)",
-        "ok the Pemetaan Awal is handed in (6d0f1765-eba8-4e3f-8b68-aee7f51a8095|26319f10-5a85-49c5-9fe9-08eaa28c1275|FINALIZED)",
+        "ok the seeded cycle: the learner and the chapter (2aff4408-f03d-4af1-a197-ddead569669d)",
+        "ok the Pemetaan Awal is handed in (3f1fe090-58ef-48ad-8a91-5d79ba6e55e8|b2fba40b-5719-4c64-a6e9-1ce91ab0e31e|FINALIZED)",
         "ok the teacher's record: «Sudah mengumpulkan», and nothing says it cannot be counted"
       ],
       "shots": [
@@ -19,6 +19,9 @@
       "verdict": "PASS",
       "catatan": [
         "ok the sitting from K1",
+        "ok the reviewer signs in (ok)",
+        "ok the reviewer sets the sitting aside through the trigger: [{\"from_class\":\"OFFICIAL\",\"to_class\":\"PREVIEW\"}]",
+        "ok a promotion back is refused by the trigger: an override may only reduce eligibility: PREVIEW -> OFFICIAL would promote it",
         "ok 1280: the assessment reads «Sudah mengumpulkan · Tidak dapat dihitung» (PEMETAAN AWAL · PECAHAN Sudah mengumpulkan · Tidak dapat dihitung UJI PENGUASAAN · PECAHAN Belum mengerjakan)",
         "ok 1280: no review, reviewer or reason anywhere on the page",
         "ok 1280: nothing scrolls sideways",
@@ -33,6 +36,27 @@
         "k2-tidak-dihitung-1280.png",
         "k2-tidak-dihitung-390.png",
         "k2-tidak-dihitung-320.png"
+      ]
+    },
+    {
+      "id": "L134-K3",
+      "judul": "an Uji Penguasaan set aside: the record shows the next step once, at 1280 and 390 px",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the Uji Penguasaan is handed in (1f24b235-d317-4c0b-b606-fed43032e6fb|FINALIZED)",
+        "ok the reviewer signs in (ok)",
+        "ok the reviewer sets the sitting aside through the trigger: [{\"from_class\":\"OFFICIAL\",\"to_class\":\"PREVIEW\"}]",
+        "ok a promotion back is refused by the trigger: an override may only reduce eligibility: PREVIEW -> OFFICIAL would promote it",
+        "ok 1280: the next step is shown exactly once (1)",
+        "ok 1280: no review, reviewer or reason anywhere on the page",
+        "ok 1280: nothing scrolls sideways",
+        "ok 390: the next step is shown exactly once (1)",
+        "ok 390: no review, reviewer or reason anywhere on the page",
+        "ok 390: nothing scrolls sideways"
+      ],
+      "shots": [
+        "k3-uji-lanjut-1280.png",
+        "k3-uji-lanjut-390.png"
       ]
     }
   ]
