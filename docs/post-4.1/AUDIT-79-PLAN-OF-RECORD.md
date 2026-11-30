@@ -536,3 +536,6 @@ Bob paces the work. The usage allowance is shared by every session.
   - **313 `ai_permintaan`:** the four «must be 0» counts gate the merge.
   - 314 and 315/316: totals (STUDENT 0 and 316 step 0 already read).
   - The queries for 317/318 are to come.
+- **Sharon, 13:38Z: C142-1 BLOCKING.** L-142's aktivasi origin check ran before authentication and would have broken the production deploy smoke check (`deploy-vercel-production.yml:592–599`: anonymous, no Origin, expects 401). The fix is to authenticate first. Caught before any merge.
+  - P-142-1: no objection, provided the check applies only to cookie-carrying non-GET /api requests.
+  - New standing step (plan §4): search the workflows and scripts for callers of every changed route.

@@ -219,6 +219,7 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
      - the focused checks are green.
 
      Only then does the builder dispatch. **No push to the batch branch while its acceptance runs are in flight** (`cancel-in-progress` would kill them). A frozen candidate reopens only for a genuine blocker; findings that are not blockers are collected for the next batch or for one consolidated correction;
+   - **callers outside the app** (from 30 Nov, C142-1): for every route a batch changes, search `.github/workflows/` and `scripts/` for its callers and list them in the batch record. A deploy smoke check depends on aktivasi's anonymous 401;
    - the frozen head;
    - ci and journeys conclusions read from the API (plan of record §3d);
    - the local suite, plants and redcase;
