@@ -872,3 +872,8 @@ Throttled and reduced motion: everything reached, nothing seen. **EN holds**, bu
 - **What happens:** TautanBerkas fetches /api/assets/read-url on mount only to learn whether a file exists. Every file link on a lesson page mints one signed URL that nobody uses.
 - **Better:** a probe that mints nothing, such as a HEAD request or a status-only route.
 - **Placement:** after 4.1. Not AR-B, whose fix only discards the body (L142-S06).
+
+### P-API-1 · team sessions carry the account's connectors while reading untrusted text (Sharon, 30 Nov 22:36Z; Medium; post-4.1)
+- **What:** every cloud session on this account carries the Supabase and Vercel connectors, and claude-code-remote's add_repo, while it reads PR bodies, CI logs and other untrusted text. This holds with or without an API key; the pintar-api probe made it visible.
+- **To do:** decide which connectors cloud sessions actually need, and keep the rest off by default.
+- **Placement:** post-4.1, with G and H1 (efficiency and tooling), under Sharon's clearance. Not now.
