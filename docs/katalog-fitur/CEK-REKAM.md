@@ -129,19 +129,6 @@ Handbook: **110** lines. Website: **0** lines. Section numbers such as «## 4.2 
 
 Nothing is available in schools until production has it (Bob, 30 Nov). Each line below needs reading: it may describe the product truthfully (for example, a feature of the September production build), or it may claim more than the evidence supports.
 
-Handbook: **0** lines. Website: **12** lines.
+Handbook: **0** lines. Website: **0** lines.
 
-| Document | File | Line | Text |
-|---|---|---|---|
-| Situs web | `website/pintar-site/site/en/features/index.html` | 51 | <nav class="wrap" style="margin-top: var(--s-8)" aria-label="On this page"><div class="anchors"><a href="#belajar-mengajar">Learning and teaching</… |
-| Situs web | `website/pintar-site/site/en/features/index.html` | 158 | <div><p class="aud__role">06 · Available now / Future direction</p> |
-| Situs web | `website/pintar-site/site/en/features/index.html` | 159 | <h2 class="h2 feat__h" id="arah-h" data-reveal>Available now, <em>and the future direction.</em></h2> |
-| Situs web | `website/pintar-site/site/en/features/index.html` | 161 | <p class="feat__intro" data-reveal>Everything described on this page is available now. The future direction has no dates yet and may change.</p> |
-| Situs web | `website/pintar-site/site/en/features/index.html` | 166 | <span class="roadmap__s">Available now</span> |
-| Situs web | `website/pintar-site/site/en/features/index.html` | 172 | <span class="roadmap__s">Available now</span> |
-| Situs web | `website/pintar-site/site/fitur/index.html` | 51 | <nav class="wrap" style="margin-top: var(--s-8)" aria-label="Isi halaman"><div class="anchors"><a href="#belajar-mengajar">Belajar dan mengajar</a>… |
-| Situs web | `website/pintar-site/site/fitur/index.html` | 158 | <div><p class="aud__role">06 · Tersedia sekarang / Arah ke depan</p> |
-| Situs web | `website/pintar-site/site/fitur/index.html` | 159 | <h2 class="h2 feat__h" id="arah-h" data-reveal>Tersedia sekarang, <em>dan arah ke depan.</em></h2> |
-| Situs web | `website/pintar-site/site/fitur/index.html` | 161 | <p class="feat__intro" data-reveal>Semua yang dijelaskan di halaman ini tersedia sekarang. Arah ke depan belum memiliki tanggal dan dapat berubah.</p> |
-| Situs web | `website/pintar-site/site/fitur/index.html` | 166 | <span class="roadmap__s">Tersedia sekarang</span> |
-| Situs web | `website/pintar-site/site/fitur/index.html` | 172 | <span class="roadmap__s">Tersedia sekarang</span> |
+None.

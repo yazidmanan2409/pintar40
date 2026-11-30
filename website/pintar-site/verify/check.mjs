@@ -137,7 +137,7 @@ for (const lang of ["id", "en"]) {
   const ben = main.slice(main.indexOf('<ul class="benefits"'), main.indexOf("</ul>", main.indexOf('<ul class="benefits"')));
   assert((ben.match(/<li/g) || []).length === 3 && main.indexOf('<ul class="benefits"') < main.indexOf('id="thread-h"'), `${lang}/home: three practical benefits beneath the hero, before the first section`);
   const arah = fmain.slice(fmain.indexOf('id="arah"'));
-  assert(arah.includes(lang === "id" ? "Tersedia sekarang" : "Available now") && arah.includes(lang === "id" ? "Arah ke depan" : "Future direction") && /class="roadmap__s">[^<]+<\/span>\s*<span class="roadmap__name"/.test(arah), `${lang}/features: the status leads the versions section; version numbers are secondary`);
+  assert(arah.includes(lang === "id" ? "Sudah dibangun" : "Built") && !/Tersedia sekarang|Available now|available now|tersedia sekarang/.test(fmain) && arah.includes(lang === "id" ? "Arah ke depan" : "Future direction") && /class="roadmap__s">[^<]+<\/span>\s*<span class="roadmap__name"/.test(arah), `${lang}/features: the status leads the versions section; version numbers are secondary`);
   // Revision 4: 12 of 24 is half the class, and an answer pattern is something to investigate, not proof of reasoning.
   assert(!/Sebagian besar kelas|Most of the class/.test(homeMain + fmain) && panel.includes(lang === "id" ? "Separuh kelas" : "Half the class") && panel.includes(lang === "id" ? "Saya perlu memeriksanya" : "I need to check"), `${lang}/home: the educator's note says half the class, and frames the pattern as something to check`);
   assert((homeMain.match(/data-photo=/g) || []).length === 2, `${lang}/home: two images, each attached to a section (classroom with the thread, staff room with capabilities)`);

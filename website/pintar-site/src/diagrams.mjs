@@ -252,17 +252,18 @@ export function layers(c) {
 </figure>`;
 }
 
-// D8 · Available now / Future direction (Features, at the end). The status
+// D8 · Built / Future direction (Features, at the end). Built is not available: nothing is in schools until
+// production has it (the shared feature record, docs/katalog-fitur/REKAM-FITUR.json). The status
 // leads; version numbers are secondary. The boundaries between what is
 // available and what is a direction are stated here, once.
 export function roadmap(c) {
   const rows = [
     ["available", "4.0", c.t("Fondasi", "Foundation"), c.t("Belajar dan mengajar, laporan dan asesmen, Studio Konten, serta akun dan institusi.", "Learning and teaching, reports and assessment, the Content Studio, and accounts and institutions.")],
-    ["available", "4.1", c.t("Konten dan kesinambungan", "Content and continuity"), c.t("Draf soal dengan bantuan AI, riwayat setiap soal, dan melanjutkan di perangkat lain.", "AI-assisted question drafts, a history for every question, and continuing on another device.")],
-    ["direction", "4.5", c.t("Memahami", "Understand"), c.t("Quiet Intelligence: sedikit pengamatan dari bukti yang dapat dijelaskan, termasuk penilaian mutu soal (kesehatan soal).", "Quiet Intelligence: a few explainable observations drawn from the evidence, including judging question quality (question health).")],
-    ["direction", "5.0", c.t("Bertindak dan bertumbuh", "Act and grow"), c.t("Perjalanan pertumbuhan pendidik, jalur belajar yang terus menyesuaikan, dan intervensi yang direncanakan lalu diukur.", "Educator growth journeys, learning paths that keep adapting, and interventions that are planned and then measured.")],
+    ["available", "4.1", c.t("Konten dan kesinambungan", "Content and continuity"), c.t("Riwayat setiap soal, perbaikan kunci jawaban yang keliru, dan melanjutkan di perangkat lain. Draf soal dengan bantuan AI sedang dikembangkan.", "A history for every question, correcting a wrong answer key, and continuing on another device. AI-assisted question drafts are in development.")],
+    ["direction", "4.5", c.t("Memahami", "Understand"), c.t("Penyempurnaan operasional sekolah, lalu Quiet Intelligence: sedikit pengamatan dari bukti yang dapat dijelaskan, termasuk penilaian mutu soal (kesehatan soal).", "Completing school operations, then Quiet Intelligence: a few explainable observations drawn from the evidence, including judging question quality (question health).")],
+    ["direction", "5.0", c.t("Bertindak dan bertumbuh", "Act and grow"), c.t("Perjalanan pertumbuhan pendidik, jalur belajar yang diatur pendidik, dan intervensi yang direncanakan lalu diukur.", "Educator growth journeys, learning paths set by educators, and interventions that are planned and then measured.")],
   ];
-  const S = { available: c.t("Tersedia sekarang", "Available now"), direction: c.t("Arah ke depan", "Future direction") };
+  const S = { available: c.t("Dibangun; belum di sekolah", "Built; not yet in schools"), direction: c.t("Arah ke depan", "Future direction") };
   return `<ol class="roadmap" data-sequence>
   ${rows.map(([k, v, name, d]) => `<li class="roadmap__item roadmap__item--${k}" data-step>
       <span class="roadmap__mark" aria-hidden="true"></span>

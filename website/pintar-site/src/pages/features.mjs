@@ -22,7 +22,7 @@ export default function features(c) {
     studio: { id: "studio-konten", lab: t("Studio Konten", "Content Studio") },
     acct: { id: "akun-institusi", lab: t("Akun dan institusi", "Accounts and institutions") },
     ai: { id: "draf-ai", lab: t("Draf soal dengan bantuan AI", "AI-assisted question drafts") },
-    ahead: { id: "arah", lab: t("Tersedia sekarang / Arah ke depan", "Available now / Future direction") },
+    ahead: { id: "arah", lab: t("Sudah dibangun / Arah ke depan", "Built / Future direction") },
   };
 
   const body = `
@@ -123,7 +123,7 @@ export default function features(c) {
   <div class="wrap">
     <div class="feat__text feat__text--split" data-reveal-group>
       <div>${head("05", S.ai.id, S.ai.lab, t("AI membantu. <em>Pendidik memutuskan.</em>", "AI assists. <em>Educators decide.</em>"), "", ` ${isNew}`)}</div>
-      <p class="feat__intro" data-reveal>${t("AI menyusun draf soal pilihan ganda dari sumber dan tujuan yang dipilih pendidik, untuk menghemat waktu. Pendidik memeriksa, mengubah, atau menolaknya, dan soal yang diterima tetap ditinjau orang kedua sebelum dirilis.", "AI drafts multiple-choice questions from the source and objective an educator chooses, to save time. The educator checks, edits or rejects them, and an accepted question is still reviewed by a second person before release.")}</p>
+      <p class="feat__intro" data-reveal>${t("AI menyusun draf soal pilihan ganda dari sumber dan tujuan yang dipilih pendidik, untuk menghemat waktu. Pendidik memeriksa, mengubah, atau menolaknya, dan soal yang diterima tetap ditinjau orang kedua sebelum dirilis. Fitur ini sedang dikembangkan, dan akan ditawarkan sebagai tambahan opsional bagi sekolah. Sekolah juga dapat menulis soal sendiri atau memakai AI yang sudah dimilikinya, lalu mengimpornya.", "AI drafts multiple-choice questions from the source and objective an educator chooses, to save time. The educator checks, edits or rejects them, and an accepted question is still reviewed by a second person before release. This feature is in development and will be offered to schools as an optional add-on. Schools can also write questions themselves, or use an AI they already have, and import them.")}</p>
     </div>
     <div class="feat__visual">${aiFlow(c)}</div>
   </div>
@@ -132,8 +132,8 @@ export default function features(c) {
 <section class="feat feat--wide" id="${S.ahead.id}" aria-labelledby="${S.ahead.id}-h">
   <div class="wrap">
     <div class="feat__text feat__text--split" data-reveal-group>
-      <div>${head("06", S.ahead.id, S.ahead.lab, t("Tersedia sekarang, <em>dan arah ke depan.</em>", "Available now, <em>and the future direction.</em>"), "")}</div>
-      <p class="feat__intro" data-reveal>${t("Semua yang dijelaskan di halaman ini tersedia sekarang. Arah ke depan belum memiliki tanggal dan dapat berubah.", "Everything described on this page is available now. The future direction has no dates yet and may change.")}</p>
+      <div>${head("06", S.ahead.id, S.ahead.lab, t("Sudah dibangun, <em>dan arah ke depan.</em>", "Built, <em>and the future direction.</em>"), "")}</div>
+      <p class="feat__intro" data-reveal>${t("Fitur 4.0 dan 4.1 di halaman ini sudah dibangun dan diuji di lingkungan uji, tetapi belum tersedia di sekolah. Sekolah dapat memakainya setelah pemilik PINTAR menyetujui rilisnya. Arah ke depan belum memiliki tanggal dan dapat berubah.", "The 4.0 and 4.1 features on this page are built and tested on staging, but not yet available in schools. Schools can use them once PINTAR\u2019s owner approves their release. The future direction has no dates yet and may change.")}</p>
     </div>
     ${roadmap(c)}
   </div>

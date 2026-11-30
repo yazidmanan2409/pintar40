@@ -4,8 +4,10 @@ The public website for PINTAR, in Bahasa Indonesia (default) and English. It is
 a static site with one small PHP contact handler. It is **in review**: every page
 is `noindex`, carries a review strip, and nothing has been deployed.
 
-The copy is **launch wording for PINTAR 4.1**: 4.0 and 4.1 are presented as
-available; 4.5, 5.0 and beyond as future direction without dates. The site
+The copy presents 4.0 and 4.1 as **built and tested, not yet available in
+schools** (30 Nov 2026: built is not available until production has it; see
+`docs/katalog-fitur/REKAM-FITUR.json`). 4.5, 5.0 and beyond are future direction
+without dates. The site
 launches only once Dr Gladys and her team have accepted 4.1, and only with the
 owner's explicit authorisation. Preparing the wording does not mean acceptance
 has occurred. Every claim presented as available is listed in

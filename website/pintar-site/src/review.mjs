@@ -28,7 +28,7 @@ const DIAGRAMS = [
   ["D9", "AI-assisted question drafts", "Features · AI-assisted drafts", "Educator chooses → AI drafts → drafts checked → educator decides (the thread’s diamond) → reviewed by a second person, approved, released.", "“AI assists. Educators decide.”"],
   ["D5", "Evidence states", "Why PINTAR · Principles", "The same figure with enough data (shown) and with too little (the product’s sentence).", "Too little evidence is not weakness."],
   ["D7", "Layered cross-section", "Home 05 (dark); Trust", "The calm surface, then seven named safeguards.", "“Calm on the surface. Rigorous underneath.”"],
-  ["D8", "Versions and the future direction", "Features, at the end", "4.0 and 4.1 available; 4.5 and 5.0 future direction, with the boundaries (question health, growth journeys, adaptive paths) stated here once.", "History and the future kept out of the current offer’s way."],
+  ["D8", "Versions and the future direction", "Features, at the end", "4.0 and 4.1 built, not yet in schools (30 Nov); 4.5 and 5.0 future direction, with the boundaries (question health, growth journeys, adaptive paths) stated here once.", "History and the future kept out of the current offer’s way."],
 ];
 
 const SECTIONS = [
