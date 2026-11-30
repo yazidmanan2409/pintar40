@@ -7924,6 +7924,11 @@
       "proves": "AR-79 AR-B L-151 screen half (Daisy ARB-KATA), red first, selftest/arb-l151-layar.test.ts reads the source of the intake page: each flagged name says why with its name as text and \u00abNama ini benar\u00bb (import_benarkan_nama); a checked one is recorded; periksa_nama.sisa above \u00abYa, catat orang-orang ini\u00bb, held while it or the pairs' count is open."
     },
     {
+      "id": "L142-S06",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-142 (journeys 46482723635 job A, crawl and B5-W8), red first, selftest/arb-l142-layar.test.ts reads the source of src/components/pelajaran/TautanBerkas.tsx: its presence check reads the read route's answer body to its end (the route's answers are no-store since L-142, and a no-store body is drained only as it is read), so a lesson page with a PDF settles."
+    },
+    {
       "id": "L142-S05",
       "runner": "static",
       "proves": "AR-79 AR-B L-142 screens, Daisy's verdict 93b5cc38, red first, selftest/arb-l142-layar.test.ts executes HasilAktivasi and LembarKartu (rendered output): the once-only PIN line is a caution in the page's attention style (.pin-perhatian with its icon), never a success with a check mark; the where-to-use sentence stands on the sheet only, not in the row."

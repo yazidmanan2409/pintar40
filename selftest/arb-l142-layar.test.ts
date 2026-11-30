@@ -10,6 +10,9 @@
  *   L142-S04  the form's source: what a row keeps passes through tanpaPin; a single card goes onto the sheet (one-card sheet,
  *             or added to the sheet on screen); a class run refreshes the page's counts (router.refresh); a single press
  *             does not (DAISY-09: its row, and its word of success, stays where it was asked)
+ *   L142-S06  (journeys 46482723635, job A: crawl and B5-W8) a no-store answer is read to its end by whoever asks: L-142
+ *             made the read route's answers no-store, and a no-store body is drained only as it is read, so TautanBerkas,
+ *             which asked only for the status, left its request open and the lesson page never settled. It reads the body
  *   L142-S05  (Daisy's verdict, 93b5cc38) rendered output: the once-only line is a caution in the page's attention style
  *             (.pin-perhatian, its icon), never a success with ✓; «PINTAR tidak mengirim apa pun … /masuk …» stands on the
  *             sheet only, not in the row
@@ -149,6 +152,17 @@ export const arbL142LayarTests: SelfTest[] = [
       c.expect(/semuaBerkartu=\{/.test(form), "the sheet is told when its classes no longer wait");
       c.expect(/import \{ useRouter \} from "next\/navigation";/.test(form) && /const router = useRouter\(\);/.test(form), "the form has the router");
       return c.verdict("reads the source: what a row keeps passes through tanpaPin; a single card goes onto the sheet; a class run refreshes the counts, a single press does not (DAISY-09); the sheet learns when its classes have emptied");
+    },
+  },
+  {
+    id: "L142-S06",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const src = readFileSync(join(repoRoot, "src/components/pelajaran/TautanBerkas.tsx"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+      const minta = src.slice(src.indexOf("fetch("), src.indexOf("return () =>"));
+      c.expect(/fetch\(/.test(minta) && /\.(arrayBuffer|text|json)\(\)|\.body\?\.cancel\(\)/.test(minta),
+        "TautanBerkas reads (or releases) the answer's body, so a no-store answer does not stay open");
+      return c.verdict("reads the source of TautanBerkas: the presence check reads the read route's no-store answer to its end, so the lesson page settles");
     },
   },
 ];
