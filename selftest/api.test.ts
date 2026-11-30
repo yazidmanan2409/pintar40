@@ -84,7 +84,7 @@ export const apiTests: SelfTest[] = [
           const r = spawnSync(process.execPath, ["scripts/api/jalankan.mjs", "triase-ci", berkas, "api-01"], {
             cwd: ctx.repoRoot,
             encoding: "utf8",
-            env: { PATH: process.env.PATH ?? "", PINTAR_ANTHROPIC_KEY: "pengganti-bukan-kunci", HTTPS_PROXY: "http://127.0.0.1:9", https_proxy: "http://127.0.0.1:9" },
+            env: { NODE_ENV: "test", PATH: process.env.PATH ?? "", PINTAR_ANTHROPIC_KEY: "pengganti-bukan-kunci", HTTPS_PROXY: "http://127.0.0.1:9", https_proxy: "http://127.0.0.1:9" },
           });
           c.expect(r.status === 1 && /berhenti: path not allowed/.test(r.stderr), `triase-ci ${berkas} was not refused as a path (exit ${r.status})`);
         }
