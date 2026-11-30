@@ -1,0 +1,3 @@
+AR-A on the FROZEN head ar79/ar-a 9e4c2f7de4b246f9362538dfcb973dc9e320b28e (Bob 02:24Z). Local: a worktree of that sha, built, the world loaded on its schema; harness fcb50dba (audit/perjalanan as on claude/audit-79-world); J7 walk 1280 ID.
+1-dengan-tanaman (AUDIT_AR_A_TANAM=1, once; the revoked 4R5NQETG/00001 public JSON altered in the test browser only): A1 MERAH berbeda {publik_api: BERLAKU}; A1-publik-tanpa-hitung-ulang MERAH api_menyebut [skor_dihitung_ulang]; every other assertion green (A2 4/4). Exit 1.
+2-tanpa-tanaman: all 21 green (A1 6, A1-daftar 5, A1-publik-tanpa-hitung-ulang 6, A2 4). Exit 0.
