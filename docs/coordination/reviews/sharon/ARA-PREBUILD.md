@@ -181,3 +181,12 @@ Second Eye's 00:45Z build crossed my 00:48Z ruling. **Second Eye is right, and m
 **F06-S01:** an explicit revoke from `public, anon` on all three functions, asserted in the verify block. That meets the condition.
 
 Then: freeze, then my verification, with ci and journeys green on the frozen head (API conclusion).
+
+---
+
+## Addendum: the plant's mechanism changed (9e4c2f7d) (2026-11-30 ~01:50Z)
+- **What happened:** the observer plant was not caught at 64243877 (journeys 46331823553, failure). Its MutationObserver re-pinned the id too late, so the product still failed closed.
+  - **That was a weak plant, not a product failure.** Every product check held.
+- **The new plant** patches `Element.prototype.getAttribute`, so `data-sertifikat-tampil` always reads as the old id. That removes the comparison's effect deterministically, with no timing. **ACCEPTED in place of the observer** (my (b) still holds, with ARA-K01).
+  - **One coupling, which is safe:** the plant works only while AksiCetak reads the id with `getAttribute`. If the code moved to `dataset`, the plant would stop defeating the comparison. The journey would then report "plant not caught", which is **red**. So the coupling fails closed and can't silently pass.
+- **Bob checked** that `git diff 4f77bd34 9e4c2f7d` touches only `audit/journey.mjs`. I verify it at the freeze, with ci and journeys green on the frozen head.
