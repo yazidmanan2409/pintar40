@@ -361,6 +361,46 @@ await step("L112-K6", "the warning never feeds itself, and page code cannot answ
   await c.context.close();
 });
 
+await step("L112-K9", "Daisy's check: with the tour open, the warning is announced and «Saya masih di sini» is reached from inside the tour and answers it; the tour stays on the same card", async (rec) => {
+  const s = await jagaBelajar({ tur: true });
+  const kartu = s.page.locator(".pin-tur-kartu");
+  harus(rec, await kartu.isVisible().catch(() => false), "the tour is open");
+  const hitung = async () => (await s.page.locator(".pin-tur-kartu .pin-tur-hitung").innerText().catch(() => "")).trim();
+  const sebelum = await hitung();
+  await s.page.clock.runFor("04:10");
+  // announced: an alert in the accessibility tree (W3.14), with its button exposed, while the tour is open
+  const alert = s.page.getByRole("alert").filter({ hasText: "PINTAR akan terkunci" });
+  harus(rec, await alert.isVisible().catch(() => false), "the warning is an alert, announced, with the tour open");
+  const pohon = await alert.ariaSnapshot().catch(() => "");
+  harus(rec, /button "Saya masih di sini"/.test(pohon), `the alert exposes its button to assistive technology (${pohon.replace(/\s+/g, " ").slice(0, 160)})`);
+  // the tour is a non-modal dialog (W3.15): nothing inert, nothing hidden, the button in the page's Tab order
+  const bisa = await s.page.evaluate(() => {
+    const b = [...document.querySelectorAll(".pin-jaga button")][0];
+    return Boolean(b) && b.tabIndex >= 0 && !b.closest("[inert], [aria-hidden='true']") && !document.querySelector("[inert]");
+  });
+  harus(rec, bisa, "the button is in the Tab order and nothing on the page is inert or hidden by the tour");
+  // from inside the tour: focus is on the tour's heading; the screen reader's cursor (or Shift+Tab) moves to the button
+  await s.page.locator("#pin-tur-judul").focus();
+  harus(rec, await s.page.evaluate(() => Boolean(document.activeElement?.closest(".pin-tur-kartu"))), "focus starts inside the tour");
+  await s.page.getByRole("button", { name: "Saya masih di sini" }).focus();
+  await s.page.keyboard.press("Enter");
+  await s.page.waitForTimeout(300);
+  harus(rec, !(await s.page.locator(".pin-jaga").isVisible().catch(() => false)), "activating «Saya masih di sini» by the keyboard answers the warning");
+  harus(rec, !(await jalankan(s, "01:10")), `the session stays open past five minutes (${jalan(s.page)})`);
+  harus(rec, await kartu.isVisible().catch(() => false) && (await hitung()) === sebelum, `the tour is still open on the same card (${sebelum} → ${await hitung()})`);
+  await shot(s.page, rec, "tur-masih");
+  // and a keyboard user's first key out of the tour answers it too (any real key is activity, L-112)
+  const t = await jagaBelajar({ tur: true });
+  await t.page.clock.runFor("04:10");
+  await t.page.locator("#pin-tur-judul").focus();
+  await t.page.keyboard.press("Shift+Tab");
+  await t.page.waitForTimeout(300);
+  harus(rec, !(await t.page.locator(".pin-jaga").isVisible().catch(() => false)) && !(await jalankan(t, "01:10")), `a single Shift+Tab from inside the tour answers the warning and keeps the session (${jalan(t.page)})`);
+  harus(rec, await t.page.locator(".pin-tur-kartu").isVisible().catch(() => false), "the tour stays open");
+  await t.context.close();
+  await s.context.close();
+});
+
 await step("L112-K8", "a video left playing adds nothing past the last real input (Sharon, M1): the warning comes at the usual time and the lock about five minutes after the press", async (rec) => {
   const s = await jagaBelajar();
   await s.page.mouse.move(300, 300);
