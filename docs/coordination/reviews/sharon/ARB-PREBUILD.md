@@ -444,3 +444,41 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
   - I review each row as it lands, then run the freeze verification on the frozen head: every row's condition met, the diff accounted for, and required: ci and journeys green from the API.
   - My FINAL goes to the owner, who decides the merge in the morning.
   - The staging promotion follows the merge as before: step 0 and BEFORE taken before the merge, including the `ai_permintaan`, `person_nis` and `import_pasangan` counts; then AFTER; then my verdict; then main ci.
+
+### L-151, database half (red 6360f68a, fix 3c1bbf82; migration 316, 350 lines, sha256 `8ad5a590c66cd3555216bfae114857816e0286bd2691a9386a7262759b731167`): MET with one condition, C151-1 (2026-11-30 ~13:10Z)
+- **I recomputed the sha256 of 316 at 3c1bbf82 myself.** It matches the builder's.
+- **Step 0 (B6), MET.**
+  - The migration raises with a **count and no name** if any stored `display_name` fails the pattern, so the owner decides before it runs.
+  - Locally the count is 0 of 239. **Staging's count is Bob's to take before the merge, as a read inside step 0, and goes into the BEFORE.** A non-zero count stops the migration on its own.
+- **The pattern matches my 05:51Z set exactly:** C0 from U+0001 (Postgres text can't hold NUL), DEL, C1, U+061C, U+200E/F, U+202A–E, U+2066–9, U+200B–D, U+2060, U+FEFF, U+00AD, U+180E, U+2028/9.
+  - It is one function, `nama_bersih`, used identically by step 0, the `persons_display_name_bersih` CHECK (so every writer is covered), `nama_kanonik` and `import_row_problems`.
+- **Flagging, MET.** `nama_perlu_periksa` flags digits and markup and never refuses them.
+  - Its set is **wider than mine**: it adds `( ) # $ % ^ & * _ ~ + ; : " ! ? /`. A wider flag is only a prompt, not a safety question, so I accept it.
+  - Whether `( )` in a name is common enough to make the prompt noisy is Daisy's call.
+  - `-`, `.`, `,` and the apostrophe are never flagged.
+- **`import_nama_benar`:**
+  - RLS on and no client grants.
+  - It references the row (job, ordinal) with `on delete cascade`, so a row removed by «hapus baris» takes its confirmation with it.
+  - `confirmed_by` is BEBAS.
+  - **A confirmation can't go stale:** an import row's payload is changed only by anonymisation, which sets it to `{}` (checked across migrations). Rows are never edited after intake.
+- **`import_benarkan_nama`:**
+  - SECURITY DEFINER with a pinned search_path, authorised by `import_job_for_admin`, and registered as STAFF / CAN_PROVISION_PEOPLE.
+  - Refuses NAME_JOB_CONFIRMED, and refuses NAME_NOT_FLAGGED for an unknown row or an unflagged name.
+  - Idempotent: a second confirmation writes no second audit.
+  - The audit `import.name_confirmed` holds the ordinal only, **never the name**.
+  - The two helpers, `_tanda_daftar` and `_sisa`, are revoked from every client role. `import_confirm` refuses NAMES_UNCHECKED.
+- **C151-1 (required): `nama_bersih` is now executable by `authenticated`.**
+  - The grant is needed: a CHECK runs with the writer's privileges, and the builder's rolled-back probe shows the direct `persons.photo_path` update is refused without it.
+  - The function is IMMUTABLE, not SECURITY DEFINER, and reads nothing, so calling it as an RPC discloses nothing. **The grant is accepted.**
+  - But it becomes a client-callable function that `client_rpc_registry` doesn't list. ADR-0021's rule is that every client-callable function is listed with its reason.
+  - **Required:** list it, with an exposure and note saying it is a pure predicate that a CHECK needs and that it reads nothing. Alternatively, show me the registry invariant and its test deliberately cover only SECURITY DEFINER functions. Either way, required: db suites green.
+  - *Could reasonably have been anticipated:* partly. This is the first CHECK in the schema that needs a client grant.
+- **Email and exports (code), MET.**
+  - **Email:** `susunPesan` builds one message. L151-S01 proves the text part is `text/plain; charset=utf-8` with the name as written, and that the HTML part escapes `<b>`.
+  - **Exports:** `selAman` prefixes `'` on a leading `= + - @`, TAB or CR, then quotes per RFC 4180. L151-S02 makes every CSV or spreadsheet writer call it, or be listed with its reason. Only the two course-template writers are listed, and they hold no person data.
+- **The plants are sound (L151-D04):** dropping the CHECK lets U+202E through, and the pre-L-151 `import_row_problems` passes a zero-width name. Both are caught and undone.
+- **Stated test changes, accepted:**
+  - fixture run-tags and fable06's numbered names are spelled in letters, because digits are now flagged;
+  - the baselines move from 315 to 316;
+  - a2a-l01 gains `import_benarkan_nama`.
+- **Evidence:** the builder's full sweep on a fresh reset: 1375/0. I read the migration and the code, and did not re-run them.
