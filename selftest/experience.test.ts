@@ -6328,6 +6328,28 @@ export const experienceTests: SelfTest[] = [
       c.expect(cek.length > 500 && maju.length > 500, "the WP5A row checker or advance body could not be read");
       const dibaca = new Set<string>();
       for (const m of (cek + maju).matchAll(/payload ->> '([a-z_]+)'/g)) dibaca.add(m[1]);
+      // AR-B L-127 (STATED): and the fields the definitions the database RUNS read (nis and lahir, 20270128120000),
+      // found in either case and closed by their own dollar tag. Read from WP5A alone, a field a later migration
+      // added could never be offered without failing here, and one it dropped would never be noticed.
+      const migrasiSemua = walk(join(repoRoot, "supabase", "migrations")).filter((f) => f.endsWith(".sql")).sort()
+        .map((f) => readFileSync(f, "utf8"));
+      const badanTerkini = (fn: string): string => {
+        let badan = "";
+        for (const teks of migrasiSemua) {
+          for (const h of teks.matchAll(new RegExp(`create (?:or replace )?function public\\.${fn}\\s*\\(`, "gi"))) {
+            const tag = /\bas\s+(\$[A-Za-z_]*\$)/i.exec(teks.slice(h.index!));
+            if (!tag) continue;
+            const buka = h.index! + tag.index + tag[0].length;
+            const tutup = teks.indexOf(tag[1], buka);
+            if (tutup > 0) badan = teks.slice(h.index!, tutup + tag[1].length);
+          }
+        }
+        return badan;
+      };
+      const cekTerkini = badanTerkini("import_row_problems");
+      const majuTerkini = badanTerkini("import_advance");
+      c.expect(cekTerkini.length > 500 && majuTerkini.length > 500, "the current row checker or advance body could not be read");
+      for (const m of (cekTerkini + majuTerkini).matchAll(/payload ->> '([a-z_]+)'/g)) dibaca.add(m[1]);
       const ditawarkan = new Set<string>(MEDAN);
       for (const f of dibaca) {
         c.expect(ditawarkan.has(f), `WP5A reads ${f} and the intake surface never offers it`);
@@ -6349,10 +6371,8 @@ export const experienceTests: SelfTest[] = [
       //    DEPARTMENT or DEAN would fail every row it was chosen for at
       //    "Periksa". When M5b gives the intake a staff path and drops that
       //    branch, this reads four accepted roles again.
-      const pemeriksa = walk(join(repoRoot, "supabase", "migrations")).filter((f) => f.endsWith(".sql")).sort()
-        .map((f) => readFileSync(f, "utf8"))
-        .filter((x) => /create (?:or replace )?function public\.import_row_problems\s*\(/.test(x));
-      const cekKini = /create (?:or replace )?function public\.import_row_problems[\s\S]*?\$\$;/.exec(pemeriksa[pemeriksa.length - 1] ?? "")?.[0] ?? "";
+      // AR-B L-127 (STATED): the current definition as badanTerkini reads it, in either case and to its own tag
+      const cekKini = cekTerkini;
       c.expect(cekKini.length > 500, "the current row checker (import_row_problems) could not be read");
       const ditolakDb = [...cekKini.matchAll(/v_role in \(([^)]*)\)/g)]
         .flatMap((m) => [...m[1].matchAll(/'([A-Z_]+)'/g)].map((x) => x[1]));

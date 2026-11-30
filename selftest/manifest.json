@@ -7839,6 +7839,26 @@
       "proves": "AR-79 AR-B L-155 screen half, red first, selftest/arb-l155-layar.test.ts reads the source: Konfigurasi's readiness says \u00abGuru dan staf yang belum punya peran \u00b7 {n}\u00bb from staf_menunggu_peran with \u00abBerikan peran di Peran & akses\u00bb."
     },
     {
+      "id": "L127-S03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 screen half, red first, selftest/arb-l127-layar.test.ts reads the copy table: every new and changed L-127 key in Daisy's ARB-KATA (and her two refusals, bf4eaa0b) says her words, ID and EN, exactly; two builder drafts put to her are marked DRAFT."
+    },
+    {
+      "id": "L127-S04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 screen half, red first, selftest/arb-l127-layar.test.ts reads the contract and the source: NIS and the birth date are optional mapped columns (nis, lahir) labelled pendataan.kolom.nis/.lahir with their .arti, guessed from \u00abNIS\u00bb and \u00abTanggal lahir\u00bb (never \u00abNISN\u00bb), and sent with the row."
+    },
+    {
+      "id": "L127-S05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 screen half, red first, selftest/arb-l127-layar.test.ts reads the contract and the source: every phrase 20270128120000 can return has its sentence; at \u00abPeriksa\u00bb the same NIS and the same data are one sentence naming both rows, nis_terpakai and lahir name their row, from the cited rows' name and NIS only."
+    },
+    {
+      "id": "L127-S06",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 screen half, red first, selftest/arb-l127-layar.test.ts reads the source of the intake page: each same-name pair says mungkin_ganda.lahir or .tanpa with \u00abDua orang berbeda\u00bb and \u00abOrang yang sama: hapus baris {b}\u00bb (import_putuskan_pasangan), a decided pair \u00abPilihan ini dicatat.\u00bb, mungkin_ganda.sisa above \u00abYa, catat orang-orang ini\u00bb which waits for it, and \u00ab\u00b7 dikonfirmasi berbeda\u00bb in the names list."
+    },
+    {
       "id": "L155-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-155 static, selftest/arb-l155.test.ts, reads the catalogue (pg_proc prosrc): no function but the helper itself reads memegang_peran_staf, and every one of the twelve card-context functions reads boleh_kartu_kelas."
