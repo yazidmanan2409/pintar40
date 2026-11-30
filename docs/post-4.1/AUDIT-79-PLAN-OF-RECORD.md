@@ -515,3 +515,10 @@ Bob paces the work. The usage allowance is shared by every session.
   - Z-UX fixes its harness (skip the proof on a dispatch; a current probe id).
 - **Sharon, 09:45Z: the selftest guard rides AR-B as a separate row.** `run.ts` refuses before any write unless the host is localhost:54322, and refuses a world-loaded marker; red first; the probe id goes back into main's manifest. Sent to Second Eye.
   - **C155-1 staging step 0** (Bob, read-only, 09:47Z): `role_assignments` STUDENT total 0, live 0.
+- **Pete, first step of the shared feature record** (`76f89401`; the website is still unpublished, review copy only):
+  - «Available now» → «Dibangun; belum di sekolah».
+  - AI drafting → in development (an optional add-on).
+  - 4.5 includes the retired 4.2 operations work; 5.0 paths are «set by educators».
+  - A check fails if «available now» returns; 1,260 site checks pass.
+  - 110 handbook «4.2» references are listed for the handbook step.
+  - **Paused** on the owner's word.
