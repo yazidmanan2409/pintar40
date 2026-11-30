@@ -8,7 +8,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
-| AR-B freeze verification (PR 40) | NOT FINAL: update-branch verified (tree 84f1c5d8); ci RED on f8187e32, ESLint 11 errors from AR-B; fix and re-verify | f8187e32 | ARB-FREEZE-44bf1a86.md |
+| **AR-B FINAL (PR 40)** | **PASS on 24242f6b**: ci 19/19 and journeys 2/2 success (21:35:54Z / 21:30:46Z); owner merges after the morning step 0/BEFORE (313–318) | 24242f6b | ARB-FREEZE-44bf1a86.md |
+| ~~AR-B freeze verification (PR 40)~~ | ~~NOT FINAL: ci RED on f8187e32 (ESLint)~~ (fixed; FINAL PASS on 24242f6b) | f8187e32 | ARB-FREEZE-44bf1a86.md |
 | ~~AR-B freeze verification (PR 40)~~ | ~~IN PROGRESS: shas match, diff accounted, update-branch required, ci and journeys running~~ (ci red) | 44bf1a86 | ARB-FREEZE-44bf1a86.md |
 | AR-B C134-1, sign-in rows, L-117 (migration 318, sha256 7889d56d…), C-9, L-99 | MET (UI rows on builder's account; Daisy for words); freeze verification next | f12b0a15 | ARB-PREBUILD.md |
 | AR-B L-134 revised (a) (migration 317, sha256 b5064e58…) | MET on database and code; C134-1 (fixtures through the trigger) required; Daisy open | ffd49865 | ARB-PREBUILD.md |

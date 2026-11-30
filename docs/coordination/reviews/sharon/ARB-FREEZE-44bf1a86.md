@@ -157,3 +157,44 @@ To be completed when they finish.
   - ci 46510985303 (pull_request): in progress;
   - journeys 46511478828 (workflow_dispatch): in progress.
 - **FINAL on 24242f6b,** once both are read green from the API. The two cases the builder couldn't run locally are F22-K06 (app-suite order) and BD11 (Firefox). Both are decided in ci and the journeys.
+
+## 12 · FINAL: **PASS on 24242f6b4b1cf8b6b6d5bde31e4fe1328262e287** (2026-11-30, read from the API at 21:39:36Z)
+**ci and the journeys on 24242f6b:**
+
+| Run | Event | Conclusion | Completed | Jobs |
+|---|---|---|---|---|
+| ci 46510985303 | pull_request | **success** (attempt 1) | 21:35:54Z | 19 of 19 success |
+| journeys 46511478828 | workflow_dispatch | **success** (attempt 1) | 21:30:46Z | 2 of 2 success |
+
+- **Included in ci:** guard-scan («no sensitive values anywhere in the tree», success), `install · lint · typecheck · build`, the migrations (upgrade path and clean), every red case, the strict selftest contract, and the verdict job.
+- **F22-K06 is PASS in the ci selftest log,** which confirms the builder's reading that it is a local partial-run artefact.
+- **BD11 is PASS in the journeys,** in Chromium, Firefox and WebKit.
+- **There were no reruns.**
+
+**Every condition holds on this sha:**
+- every AR-B row reviewed during the build is MET;
+- C127-1, C151-1/2, C142-1, SG-1/2, P-142-1 and C134-1 are met;
+- Daisy's PASS: c098e223, plus the late screen fixes she reviewed;
+- the diff against main is accounted for (§2, §11);
+- main c9a7203b is included, through the merge commit f8187e32, with no rewrite;
+- the six migration shas equal the reviewed values;
+- callers have been searched for every changed route (§4);
+- there is no `.github`, `CLAUDE.md`, `.claude` or `config.toml` change.
+
+**What the owner's merge still needs (ruling 117: material security and integrity, so it is the owner's, not delegated):**
+1. **The morning staging batch BEFORE the merge:** the step 0 and BEFORE queries for 313–318 in ARB-PREBUILD (92aeade5, plus the 317 and 318 additions).
+   - The **313 must-be-0 counts** (`refused_entitlement`, `hasil_di_luar_daftar`, `terbuka_tanpa_tujuan`, `drafted_tanpa_tujuan`) must all be 0. **If any is not 0, stop and do not merge.**
+   - 316's step 0 is already read (0 of 1,580).
+2. **The merge commit at exactly 24242f6b.** If main moves first, update-branch again, with the diff proven and ci and journeys green on the new head.
+3. **After the merge:**
+   - the staging AFTER (the same queries, against the expected values);
+   - my promotion verdict;
+   - then main's ci green.
+   - Only then is AR-B «closed on staging».
+
+**Lessons, recorded for the next batch:**
+- **lint belongs in the local evidence for every row,** not only at freeze;
+- **search the callers, and read the proxy in front of a route,** before ruling on its order;
+- **a fixture forced past a guard can test a state that can never happen.**
+
+**Verdict: PASS. AR-B at 24242f6b is fit for the owner to merge**, under steps 1–3 above.
