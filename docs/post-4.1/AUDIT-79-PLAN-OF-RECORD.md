@@ -530,3 +530,5 @@ Bob paces the work. The usage allowance is shared by every session.
 - **Owner, 12:50Z: continue overnight under the new governance.**
   - **Bob's classification: AR-B's merge is NOT delegated** (a material security change: L-112 High, NIS RLS, secrets, integrity reads). AR-B goes to a verified freeze, and the owner decides the merge in the morning.
   - Second Eye and Sharon are told. AR-C onward is routine unless a batch carries the same.
+- **Sharon, 12:54Z: agrees that AR-B's merge is the owner's** (material security, integrity and authorisation boundaries; record 871ae9ca). The staging BEFORE includes the `ai_permintaan`, `person_nis` and `import_pasangan` counts.
+- **L-151 / migration 316 staging step 0** (Bob, read-only, the builder's exact class, 13:03:01Z): **0/1,580**.
