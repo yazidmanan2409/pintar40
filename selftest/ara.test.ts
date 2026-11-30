@@ -345,6 +345,24 @@ export const araTests: SelfTest[] = [
         const dariBukaBaru = bukaBaru && !bukaBaru.includes("/verifikasi/") ? teks(await halaman(bukaBaru.replace(asal, ""))) : "";
         c.expect(!!bukaBaru && !bukaBaru.includes("/verifikasi/") && dariBukaBaru.includes(pengganti.certificate_number) && !dariBukaBaru.includes(kata("sertifikat.digantikan.buka", "id")),
           `L-106: «Buka sertifikat yang baru» (${bukaBaru}) does not open the holder's own new certificate`);
+        // Bob 04:40Z / Daisy §19 (ruling 113): «Sertifikat ini berlaku.» asserts validity, so it shows only on a valid
+        // certificate. The session's review is still CONFIRMED here (checked, so the cases below cannot pass vacuously):
+        // the replacement in force shows it; the replaced one opened by its own id does not; a revoked replacement does not
+        const berlakuKalimat = kata("sertifikat.fakta.dikonfirmasi", "id");
+        const kGanti = await bacaKoreksi();
+        if (c.expect(kGanti.dikonfirmasi === true, `ruling 113: the fixture is not confirmed after the reissue (${JSON.stringify(kGanti)}), so the cases below would prove nothing`)) {
+          c.expect(teks(baru).includes(berlakuKalimat), "ruling 113: the replacement in force does not state the reviewed result (fact 3)");
+          c.expect(!teks(lama).includes(berlakuKalimat) && !teks(lama).includes("Sertifikat ini berlaku."),
+            "ruling 113: the replaced certificate, opened by ?sertifikat={old}, says «Sertifikat ini berlaku.»");
+          psql(`begin; set local session_replication_role = replica; update public.certificates set status = 'REVOKED', revoked_at = now(), revoked_reason = 'ARA-A01 pengganti dicabut (uji)' where id = ${lit(pengganti.id)}; commit`);
+          try {
+            const gantiCabut = teks(await halaman(`/belajar/${t1}/sertifikat`));
+            c.expect(gantiCabut.includes(pengganti.certificate_number) && !gantiCabut.includes(berlakuKalimat) && !gantiCabut.includes("Sertifikat ini berlaku."),
+              "ruling 113: a revoked replacement's page says «Sertifikat ini berlaku.» (or the page did not open the revoked replacement)");
+          } finally {
+            psql(`begin; set local session_replication_role = replica; update public.certificates set status = 'ISSUED', revoked_at = null, revoked_reason = null where id = ${lit(pengganti.id)}; commit`);
+          }
+        }
 
         // ---- L-8 sweep correction: once the chapter is no longer assigned (the list's sealed-title path), each row keeps
         // its OWN sealed title; the replacement here carries a different one, as a reissue after a package rename would
