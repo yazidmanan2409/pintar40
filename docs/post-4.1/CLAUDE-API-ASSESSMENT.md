@@ -56,3 +56,31 @@
 2. **Pilot items 1 and 3** (under $2): baseline, then measure.
 3. **Then item 2** on AR-C's freeze, measured against Sharon's and Daisy's findings.
 4. Credits follow demonstrated value. Report monthly, in the plan of record, in one paragraph.
+
+## 6 · Sharon's review: ACCEPTABLE WITH CONDITIONS (30 Nov, CLAUDE-API-ARRANGEMENT-REVIEW.md 78a5b483)
+- **K-1: the key lives in its own cloud environment, «pintar-api»,** never the team's. Only a session a person starts there, for a named use, calls the API.
+- **K-2: the first call is a free `count_tokens`,** with the Console usage read before and after. It confirms the key's injection neither bills nor breaks the sessions' own model traffic. If that isn't confirmed, stop.
+- **K-3: no SDK dependency** without the owner; use `curl` or `fetch`.
+- **K-4: no logging** of headers or key metadata.
+- **Never sent:**
+  - the off-repository security records;
+  - any secret, key, `.env*` or `config.toml`;
+  - any staging or production data or query output;
+  - anything about a real person.
+
+  Each script names its files explicitly, refuses those paths, and runs `sensitive-scan` on the payload before sending.
+- **Forbidden:**
+  - unattended or looping agents, CI or product code;
+  - tool use that executes or writes;
+  - applying output with no person in between;
+  - **model output as evidence or a verdict** (item 2 gives leads only, each confirmed by a person, never a PASS);
+  - new uses without telling Sharon first.
+- Items 1, 3 and 5 are fine. Item 3 scans the log excerpt first.
+- **The owner also confirms the API data-use and retention terms** in the Console.
+
+**Morning order:**
+1. The owner checks the Console (§1 and the data terms).
+2. Bob proposes the «pintar-api» environment, which the owner approves in a prompt.
+3. The owner starts one session there and enters the key through the secure form.
+4. K-2's `count_tokens` check.
+5. Pilots 1 and 3.
