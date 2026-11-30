@@ -134,3 +134,26 @@ Could reasonably have been anticipated: C1, yes. "The current end" assumes a lin
      - a new case: a page loaded on the old certificate, the replacement issued, then «Cetak», which must print nothing and show the current certificate;
      - a plant removes the id comparison, and the test must turn red.
 - **F06-S01 (ADR-0021):** a function in 20270127100000 is created without `revoke execute … from public` in the same migration. It is in my verification scope: every new or recreated function revokes from `public, anon` (and `authenticated` where it isn't a client function) in its own migration, with F06-S01 green.
+
+---
+
+## Addendum: pin versus comparison, my ruling (2026-11-30 ~00:55Z; owner ruling 110 makes my 00:31Z text binding)
+**Keep the pin, AND add the id comparison.**
+- **Why the pin is right:** it makes the re-read read the certificate on screen. For the mode-2 path, that gives the right result (banner, no «Cetak», the notice prints).
+- **Why it isn't enough on its own:** it relies on client state that can be missing at the moment of printing:
+  - `replaceState` hasn't run yet, because hydration hasn't finished;
+  - it failed, or was overridden by a later navigation;
+  - a restore from the back/forward cache, or Back after an in-app navigation, gives a bare address;
+  - a future change to the routing.
+
+  In each case the bare address resolves to the chain end and reproduces the defect silently.
+- **The comparison is cheap and fails closed:**
+  1. At the press, take the displayed certificate's id from the rendered page, e.g. `data-sertifikat-id` on the sheet.
+  2. After the re-read lands, compare it with the id now rendered.
+  3. Print only if they are equal. Otherwise print nothing and let the page show the current certificate with its replacement context.
+- **Tests:**
+  - S21j covers both paths;
+  - the new case: loaded on the old certificate, replacement issued, «Cetak» prints nothing;
+  - a **bare-address** case: `replaceState` suppressed, then the same sequence still prints nothing;
+  - **two plants**, each turning its test red: one removes the comparison (caught by the bare-address case), one removes the pin (caught by the mode-2 notice case).
+- **F06-S01:** an explicit `revoke … from public, anon` on each recreated function in its own migration, as Bob asked, with the assertion kept.
