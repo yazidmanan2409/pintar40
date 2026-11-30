@@ -406,3 +406,29 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
   - **N127-1:** taken.
   - **Staging:** `person_nis` and `import_pasangan` counts go into the BEFORE/AFTER, both 0 before.
   - Red first. required: db suites green, and the corrected 315's sha256 reported.
+
+### C127-1 and N127-1 MET (red f4e6475d, fix b5617090, invariant d0e46402); corrected 315 sha256 `0a2556d67d6f61846436b029d9f27ca630312cb9ef617b7f7a88998d32798392`. L-127 screen half MET on code (2026-11-30 ~12:30Z)
+- **The sha is checked.** I recomputed the sha256 of 315 at d0e46402 myself, and it matches the builder's report. 315 is corrected in place and is on no shared database.
+- **The 315 diff since 1637b302 has two changes and nothing else:**
+  - `nis_terpakai` adds `and n.person_id is distinct from v_person`. A linked person's own NIS is now refused once, by the identity reason. Another person's NIS stays refused. `is distinct from` handles an unlinked row (`v_person` null) correctly: any recorded NIS refuses it.
+  - SAMA's decrement is now `row_count - v_hapus`, taken from `get diagnostics` right after the `import_rows` delete. **N127-1 MET.**
+  - `import_advance`'s plain insert is unchanged, so a race fails the row and never overwrites.
+- **The invariant (d0e46402):**
+  - D11 counts `person_nis` rows with no `institutional_identities` row for the same person and school, and requires 0.
+  - Its plant writes such an orphan inside a block that raises, then undoes it, and requires 1. The invariant is proven to bite.
+- **The red was right:** D09 was red because the own NIS gave two reasons. D10 and D11 were green before the fix, as expected: they pin behaviour that already held.
+- **L-127 screen half (a0c0f3de red, 81c76fb1 and 7e727622 fix): MET on code. Daisy has the words.**
+  - **The pair choice** goes only through `import_putuskan_pasangan`.
+    - `putuskanPasanganAksi` first confirms that the job is in the reader's context (`pekerjaanDalamKonteks`).
+    - It sends only an integer `a`, an integer `b` and BERBEDA/SAMA. The database authorises, refuses and audits.
+    - A refusal returns to the preview, which shows the true state.
+  - **The names and NIS in the refusal sentences** come from `barisDisebut`.
+    - It reads only the cited rows' `display_name` and `nis` from `import_rows`, through the **user's own client** (`supabaseServer`) under `import_rows_select`, which is CAN_PROVISION_PEOPLE on the job's school. That is the same audience as `person_nis`.
+    - The NIS shown is the row's own. **No other person's identity or NIS is disclosed.**
+  - The NIS reaches only the intake screen.
+- **Evidence (the builder's local runs; I read the code and did not re-run it):**
+  - full sweep on a fresh reset: 1368/0;
+  - L127-D01..D11 and S01: 16/16;
+  - a2a-l01 unchanged.
+- **Staging BEFORE/AFTER:** add `person_nis` and `import_pasangan` counts, both 0 before.
+- **L-127 overall:** MET on database and code. It closes on Daisy's PASS on the words and screens, and required: ci and journeys green on the freeze head.
