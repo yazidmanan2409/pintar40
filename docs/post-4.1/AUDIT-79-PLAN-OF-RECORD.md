@@ -403,3 +403,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - **Named:** the replacement certificate (…/00002) inherits «Sekolah Anda sudah meninjaunya: sertifikat ini tetap berlaku.», because R2's `dikonfirmasi` is session-level.
   - Asked of Sharon (true, or misleading) and Daisy (the words) at 04:31Z. If misleading, it rides in AR-A before the re-freeze.
   - Z-UX: finish the CI run, stop the local J7 set, and rerun on the new freeze.
+- **Sharon, 04:31Z, on the replacement-page line:**
+  - the logic is correct (the review is of the sitting's result, and a reissue never recalculates);
+  - **the words are misleading**: «sudah meninjauNYA … sertifikat INI TETAP berlaku» implies the replacement was reviewed.
+  - **Ruling 113: fixed within AR-A.** Daisy restates `sertifikat.fakta.dikonfirmasi` about the result (one hle key, ID and EN, no logic). Sent to Daisy and Second Eye at 04:34Z; the re-freeze waits for it.
