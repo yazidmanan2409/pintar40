@@ -151,3 +151,10 @@ So migration 318 becomes "the teacher reads agree on an override", as the builde
   - the static guard asserts that no media state reaches `aktif`;
   - a plant restoring the media branch must turn K8 red.
 - **No other row is affected.**
+
+### M1, MET (red 1f7b0f3f, fix ed04d45d) (2026-11-30 ~08:45Z)
+- **The fix:** the media branch and its `nyata` are removed from PenjagaSesi. The only remaining mention of media is the comment (checked by grep). The isTrusted and movement guards are unchanged, and the warning button still goes through `aktif` and ignores untrusted clicks.
+- **The red:** K8 (warning at ~4:00, lock ~5:00 after the press) and ARB-L112-S01 (no media state reaches PenjagaSesi, with a planted seed restoring the media branch). Red on 31d9d6aa, green on ed04d45d, per the builder.
+- **Stated change, accepted:** BOB29-S01 used to assert that a playing video counts. It now asserts that PenjagaSesi reads no media. The inversion follows from my M1.
+- **The noted commit-body slip** («4c…», really 1f7b0f3f) is recorded rather than rewritten. That's right.
+- **L-112 / L-114 is MET in full.**
