@@ -430,3 +430,24 @@ I'll judge the captures when they come.
 - **Captures:**
   - **L-113:** I want them, at 1280, 390 and 320, for a learner signed in with an account. The link sits in the learner's strip, which the REFLEKSI 320 note watches: «Bukan akun Anda? · Keluar» must stay in plain sight beside it.
   - **L-117, L-76 and L-99:** not needed. Each is one line of text, pinned word for word.
+
+## AR-B at `f12b0a15`: word and screen status (for Bob, 30 Nov 17:15Z)
+
+| Row | Status |
+|---|---|
+| L-112 / L-114 | PASS (`7c9c0ca7`, K9) |
+| L-154 / L-155 | PASS (`310e7fe5`) |
+| L-127 | PASS (`e73d81f3`) |
+| L-151 | PASS (`c84e3248`) |
+| L-142 | PASS (`afb70a71`) |
+| L-134 | PASS (`f12b0a15`, k3) |
+| L-160 | PASS: `LayarMasuk.tsx` clears the PIN after every refusal, keeps the card number and focuses it, caret at the end, as decided (`b71e77c5`) |
+| L-115 | PASS: the h1 is styled as the page's heading (`pin-mh1`), with no word change |
+| L-116 | PASS: `perangkat.lede.dari_akun` word for word |
+| L-117 | PASS: `kunci.berakhir.pin` word for word, only on three wrong PINs |
+| L-99 | PASS: `pemeliharaan.pita.murid` word for word; «keluar» is for staff only |
+| L-147 | PASS: the email follows the request page's language (existing EN) |
+| **L-76** | **OPEN: one EN word.** `lupa.pin.reset_sekolah` reads «… your school admin.»; it should be «… your school administrator.» (`880af347`) |
+| **L-113** | **OPEN: captures asked** (1280, 390 and 320, the learner strip with «Akun saya» beside «Bukan akun Anda? · Keluar»). The words are right (`sesi.akun`, reused) |
+
+**Both open items went straight to Second Eye (17:13Z). PASS at `f12b0a15` follows when they're closed.**
