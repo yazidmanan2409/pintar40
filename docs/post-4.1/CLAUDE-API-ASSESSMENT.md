@@ -183,3 +183,4 @@
 - **Not authorised:** live API calls and installing the credential.
 - **No new infrastructure project** to use the promotional credit, which lapses unused on 5 Dec. **Spend: $0.**
 - **Key «PINTAR-BOB-PILOT»:** created, never installed. Recommended: the owner disables or deletes it in the Console.
+- **Closed (owner, ~22:45Z):** both keys (PINTAR-BOB-DEVELOPMENT and PINTAR-BOB-PILOT) are disabled. Neither was installed or used, and spend is $0. The remaining credit lapses unused. PR #38 and PR #39 complete as agreed, and the runner stays inactive. P-API-1 goes to the post-4.1 security review. No further owner action.
