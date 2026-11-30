@@ -6921,7 +6921,7 @@ const table: Table = {
   "lupa.pin.terkunci": { default: "Pemulihan dengan PIN untuk PINTAR ID ini ditutup sementara setelah beberapa PIN tidak cocok. Anda tetap bisa memulihkan akun lewat email.", en: "Recovery with a PIN for this PINTAR ID is locked for a while after several PINs that didn't match. You can still recover your account by email." },
   "lupa.pin.sering": { default: "Terlalu banyak percobaan dari jaringan ini.", en: "Too many tries from this network." },
   // AR-B L-76 (C-9; Sharon B9, her ID; Daisy's EN): under every PIN-recovery refusal, conditioned on the reader, never the account
-  "lupa.pin.reset_sekolah": { default: "Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.", en: "If your school has recently reset your PIN, recover your account by email or ask your school admin." },
+  "lupa.pin.reset_sekolah": { default: "Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.", en: "If your school has recently reset your PIN, recover your account by email or ask your school administrator." },
   "lupa.pin.ditangguhkan": { default: "Pemulihan dengan PIN untuk PINTAR ID ini dihentikan setelah terlalu banyak PIN tidak cocok. Pulihkan akun lewat email, lalu buat PIN baru di Akun saya.", en: "Recovery with a PIN for this PINTAR ID has been stopped after too many PINs that didn't match. Recover your account by email, then make a new PIN in My account." },
   "lupa.pin.belum_aktif": { default: "Akun ini belum selesai diaktifkan. Aktifkan akun PINTAR Anda lebih dulu.", en: "This account hasn't finished activation. Activate your PINTAR account first." },
   "lupa.pin.ke_email": { default: "Pulihkan lewat email", en: "Recover by email" },
