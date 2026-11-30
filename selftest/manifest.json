@@ -7704,6 +7704,11 @@
       "proves": "AR-79 AR-B, the selftest guard (Sharon, Bob 2026-11-30; the successor to the audit branch's world-loaded probe), red first, selftest/arb-jaga.test.ts executes selftest/run.ts as a child: a database URL whose host is not 127.0.0.1 or localhost, or whose port is not 54322, is refused with exit 3 and REFUSED before the run header; the local stack carrying the audit world's marker dunia.penanda is refused; the clean local stack runs."
     },
     {
+      "id": "ARB-JAGA-02",
+      "runner": "static",
+      "proves": "AR-79 AR-B, the selftest guard, red first, selftest/arb-jaga.test.ts executes selftest/a2a-skala.ts as a child: that entry point pauses pg_cron's closer and does not run through run.ts, so it refuses a non-local host and the wrong port with exit 3 and REFUSED before its first statement, by the same shared guard."
+    },
+    {
       "id": "L155-D01",
       "runner": "static",
       "proves": "AR-79 AR-B L-154/L-155 (Sharon's B7, J12-L155-STAFF-CARD.md), red first, selftest/arb-l155.test.ts, executes the intake against the migrations in one rolled-back transaction as the school's admin: import_open with the staff tick (p_staf), validate, confirm, advance; the two people it makes are recorded STAFF in person_kind_records with the school, who and when, each audited (person.kind_recorded), and import_preview reads the choice (staf true)."
