@@ -19,6 +19,9 @@
  *             with a reason, audited; then a card is offered; with no reason, or by a teacher, it is refused; a live
  *             staff role still refuses a card whatever the record says (CR-91)
  *   L155-D06  the plant: the helper reverted to `not memegang_peran_staf` lets the staff entry's card through: caught
+ *   L155-D07  what Aktivasi and readiness read for staff: staf_menunggu_peran(school) lists each staff person with no live
+ *             role, as TANPA_PERAN (recorded staff, never a role) or BERAKHIR with the role's end; never a learner, never a
+ *             person holding a live role; refused to a teacher
  *   L155-S01  static: no card-context function calls memegang_peran_staf; each reads boleh_kartu_kelas
  */
 import { Checks, type SelfTest } from "./lib";
@@ -84,6 +87,11 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
      set local session_replication_role = origin;`,
     langkah("d05_aktif_rek", "admin", `select public.reklasifikasi_orang(${ORANG("Guru Aktif L155")}, 'LEARNER', 'Salah catat')::text`),
     kartu("d05_aktif_kartu", "Guru Aktif L155", "9155000005"),
+    // D07: what Aktivasi and readiness read (before the plant)
+    langkah("d07_daftar", "admin", `select coalesce(string_agg(case w.person_id when ${ORANG(STAF_A)} then 'A' when ${ORANG("Guru Lalu L155")} then 'LALU' when ${ORANG("Guru Berhenti L155")} then 'HENTI'
+        when ${ORANG("Guru Aktif L155")} then 'AKTIF' when ${ORANG(STAF_B)} then 'B' else 'lain' end || ':' || w.keadaan || ':' || (w.berakhir is not null)::text, ',' order by 1), '')
+        from public.staf_menunggu_peran(${SEKOLAH}) w where w.person_id in (${ORANG(STAF_A)}, ${ORANG(STAF_B)}, ${ORANG("Guru Lalu L155")}, ${ORANG("Guru Berhenti L155")}, ${ORANG("Guru Aktif L155")})`),
+    langkah("d07_guru", "guru", `select count(*)::text from public.staf_menunggu_peran(${SEKOLAH})`),
     // D06: the plant, inside the same transaction
     `begin execute $p$create or replace function public.boleh_kartu_kelas(p_person uuid) returns boolean language sql stable security definer
         set search_path = public, pg_temp as 'select not public.memegang_peran_staf(p_person)'$p$;
@@ -146,6 +154,12 @@ export const arbL155Tests: SelfTest[] = [
     // the plant is caught only if the staff entry was refused before it (D02) and offered a card under it
     c.expect(h.d02_boleh === "ok:false" && h.d06_boleh === "ok:true", `the plant (the helper reverted to not memegang_peran_staf) was not caught: before ${h.d02_boleh}, under the plant ${h.d06_boleh} (false, then true)`);
     return "the plant (boleh_kartu_kelas reverted to `not memegang_peran_staf`) turns the staff entry card-eligible: caught";
+  }),
+  uji("L155-D07", (h, c) => {
+    c.expect(h.d07_daftar === "ok:A:TANPA_PERAN:false,HENTI:BERAKHIR:true,LALU:BERAKHIR:true",
+      `staf_menunggu_peran (person:state:has an end): ${h.d07_daftar} (A:TANPA_PERAN:false, HENTI:BERAKHIR:true, LALU:BERAKHIR:true; never B, reclassified a learner, nor AKTIF, holding a live role)`);
+    c.expect(!(h.d07_guru ?? "").startsWith("ok:"), `a teacher reading it: ${h.d07_guru} (refused)`);
+    return "staf_menunggu_peran lists the school's staff with no live role: a recorded staff entry with none as TANPA_PERAN, a lapsed one as BERAKHIR with its end; never a reclassified learner or a live role; an admin's read, refused to a teacher";
   }),
   uji("L155-S01", (h, c) => {
     c.expect(h.s01_lama === "ok:", `functions still reading memegang_peran_staf: ${h.s01_lama} (none)`);

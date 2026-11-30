@@ -7729,6 +7729,11 @@
       "proves": "AR-79 AR-B L-155 plant, selftest/arb-l155.test.ts, executes against the migrations inside the same rolled-back transaction: boleh_kartu_kelas reverted to `not memegang_peran_staf` makes a staff entry card-eligible again; caught."
     },
     {
+      "id": "L155-D07",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, red first, selftest/arb-l155.test.ts, executes against the migrations: staf_menunggu_peran(school), read by Aktivasi's staff lines and readiness (Daisy's ARB-KATA), lists a recorded staff entry with no role as TANPA_PERAN and an expired or revoked teacher as BERAKHIR with its end, never a reclassified learner nor a person with a live role, and refuses a teacher."
+    },
+    {
       "id": "L155-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-155 static, selftest/arb-l155.test.ts, reads the catalogue (pg_proc prosrc): no function but the helper itself reads memegang_peran_staf, and every one of the twelve card-context functions reads boleh_kartu_kelas."
