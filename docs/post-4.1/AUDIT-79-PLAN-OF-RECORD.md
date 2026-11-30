@@ -499,3 +499,5 @@ Bob paces the work. The usage allowance is shared by every session.
   - `my_certificate(p_session, p_certificate)` is now the one function;
   - the three functions: no anon or PUBLIC execute, authenticated execute.
   - Sent to Sharon for the promotion verdict. Main ci 46375641545 is running.
+- **Sharon, 07:47Z: the AR-A staging promotion 311→312 PASSES.** It rests on Bob's BEFORE/AFTER, staging 46375641610 (her own API read) and a code read; the migration writes no data.
+  - **AR-A closes on staging when main ci 46375641545 is green** (checked at 08:19Z).
