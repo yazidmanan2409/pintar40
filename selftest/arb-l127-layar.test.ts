@@ -194,7 +194,8 @@ export const arbL127LayarTests: SelfTest[] = [
       c.expect(sisa > 0 && setuju - sisa < 1500, "mungkin_ganda.sisa stands above «Ya, catat orang-orang ini»");
       // STATED at the fix: the held state is named (tahanSetuju), since DAISY-17-KIRIM-01 reads TombolKirim's props and
       // a «>» inside one ends the tag it reads
-      c.expect(/const tahanSetuju = sisaPasangan > 0;/.test(hal) && /disabled=\{tahanSetuju\}/.test(hal),
+      // RESTATED at L-151: the approval also waits for the flagged names (sisaNama)
+      c.expect(/const tahanSetuju = sisaPasangan > 0(?: \|\| sisaNama > 0)?;/.test(hal) && /disabled=\{tahanSetuju\}/.test(hal),
         "«Ya, catat orang-orang ini» is held while any pair is open");
       c.expect(/berbeda=\{/.test(hal), "the names list is told which rows were confirmed different");
       const nama = baca(repoRoot, "src/components/pendataan/DaftarNama.tsx");

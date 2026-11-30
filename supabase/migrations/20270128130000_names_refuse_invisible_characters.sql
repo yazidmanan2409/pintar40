@@ -182,7 +182,7 @@ create or replace function public.import_nama_tanda_daftar(p_job uuid)
 returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
   select coalesce(jsonb_agg(jsonb_build_object(
            'ordinal', r.ordinal, 'nama', btrim(r.payload ->> 'display_name'),
-           'dikonfirmasi', exists (select 1 from public.import_nama_benar b where b.job_id = r.job_id and b.ordinal = r.ordinal))
+           'diperiksa', exists (select 1 from public.import_nama_benar b where b.job_id = r.job_id and b.ordinal = r.ordinal))
            order by r.ordinal), '[]'::jsonb)
     from public.import_rows r
    where r.job_id = p_job and public.nama_perlu_periksa(r.payload ->> 'display_name')

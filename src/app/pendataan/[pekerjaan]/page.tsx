@@ -4,7 +4,7 @@ import { currentLocale } from "@/lib/locale";
 import * as data from "@/lib/pendataan";
 import { AKUN_AKTIF, bolehLanjut, percontohanMenunggu, tahap } from "@/lib/pendataan-kontrak";
 import {
-  kemajuanAksi, konfirmasiAksi, majukanAksi, periksaAksi, periksaPercontohanAksi, putuskanPasanganAksi,
+  benarkanNamaAksi, kemajuanAksi, konfirmasiAksi, majukanAksi, periksaAksi, periksaPercontohanAksi, putuskanPasanganAksi,
 } from "../actions";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -95,7 +95,11 @@ export default async function SatuPendataan({
   type Pasangan = { a: number; b: number; jenis: string; keputusan: string | null; nama: string | null; tanggal: string | null };
   const pasangan: Pasangan[] = Array.isArray(pratinjau?.pasangan) ? (pratinjau.pasangan as Pasangan[]) : [];
   const sisaPasangan = Number(pratinjau?.pasangan_sisa ?? 0);
-  const tahanSetuju = sisaPasangan > 0;
+  // AR-B L-151: the names flagged for digits or markup, each waiting for the admin's «Nama ini benar»
+  type NamaTanda = { ordinal: number; nama: string | null; diperiksa: boolean };
+  const namaTanda: NamaTanda[] = Array.isArray(pratinjau?.nama_tanda) ? (pratinjau.nama_tanda as NamaTanda[]) : [];
+  const sisaNama = Number(pratinjau?.nama_sisa ?? 0);
+  const tahanSetuju = sisaPasangan > 0 || sisaNama > 0;
   const berbedaBaris = new Set(pasangan.filter((p) => p.keputusan === "BERBEDA").flatMap((p) => [p.a, p.b]));
   const kalimatPasangan = (p: Pasangan) =>
     s(p.jenis === "LAHIR" ? "pendataan.mungkin_ganda.lahir" : "pendataan.mungkin_ganda.tanpa")
@@ -227,6 +231,33 @@ export default async function SatuPendataan({
               </ul>
             ) : null}
 
+            {/* AR-B L-151: each name flagged for digits or markup, shown as text (React never renders it as markup), and
+                the admin's «Nama ini benar»; a wrong one is corrected in the file, so it has no second button */}
+            {namaTanda.length > 0 ? (
+              <ul className="pin-list pin-data-pasangan pin-data-nama-tanda">
+                {namaTanda.map((n) => (
+                  <li key={n.ordinal} data-nama-tanda={n.diperiksa ? "benar" : "terbuka"}>
+                    <p>
+                      {s("pendataan.periksa_nama").replace("{a}", format.number(n.ordinal, locale)).replace("{nama}", n.nama ?? "")}
+                    </p>
+                    {n.diperiksa ? (
+                      <p className="pin-meta" data-nama-benar="">
+                        {s("pendataan.periksa_nama.benar")}{" · "}{s("pendataan.mungkin_ganda.dicatat")}
+                      </p>
+                    ) : (
+                      <div className="pin-baris-aksi">
+                        <form action={benarkanNamaAksi}>
+                          <input type="hidden" name="pekerjaan" value={pekerjaan} />
+                          <input type="hidden" name="ordinal" value={n.ordinal} />
+                          <TombolKirim className="pin-btn" sibuk={s("tombol.memproses")}>{s("pendataan.periksa_nama.benar")}</TombolKirim>
+                        </form>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
             {/* D-077(3): EVERY NAME, THEN ONE APPROVAL. With no complete
                 list there is nothing to approve on, so no form is drawn. */}
             {namaLengkap ? (
@@ -243,6 +274,12 @@ export default async function SatuPendataan({
                 {sisaPasangan > 0 ? (
                   <p className="pin-msg pin-msg-note" data-pasangan-sisa="">
                     {s("pendataan.mungkin_ganda.sisa").replace("{n}", format.number(sisaPasangan, locale))}
+                  </p>
+                ) : null}
+                {/* AR-B L-151: the flagged names still unchecked, above the approval that waits for them */}
+                {sisaNama > 0 ? (
+                  <p className="pin-msg pin-msg-note" data-nama-sisa="">
+                    {s("pendataan.periksa_nama.sisa").replace("{n}", format.number(sisaNama, locale))}
                   </p>
                 ) : null}
                 <form action={konfirmasiAksi}>

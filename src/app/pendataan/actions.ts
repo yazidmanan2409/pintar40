@@ -243,3 +243,21 @@ export async function putuskanPasanganAksi(formData: FormData): Promise<void> {
   revalidatePath(`/pendataan/${pekerjaan}`);
   redirect(`/pendataan/${pekerjaan}`);
 }
+
+/**
+ * AR-B L-151: THE ADMINISTRATOR'S «Nama ini benar» FOR ONE NAME FLAGGED FOR DIGITS OR MARKUP. The database decides
+ * and records it (import_benarkan_nama: the admin's, audited, refused for a row nobody flagged or a confirmed intake);
+ * a refusal returns to the preview, which then shows what is true.
+ */
+export async function benarkanNamaAksi(formData: FormData): Promise<void> {
+  const pekerjaan = String(formData.get("pekerjaan") ?? "").trim();
+  if (!pekerjaan) redirect("/pendataan");
+  await pekerjaanDalamKonteks(pekerjaan);
+  const ordinal = Number(formData.get("ordinal"));
+  if (Number.isInteger(ordinal) && ordinal > 0) {
+    const supabase = await supabaseServer();
+    await supabase.rpc("import_benarkan_nama", { p_job: pekerjaan, p_ordinal: ordinal });
+  }
+  revalidatePath(`/pendataan/${pekerjaan}`);
+  redirect(`/pendataan/${pekerjaan}`);
+}

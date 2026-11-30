@@ -2416,6 +2416,7 @@ export type HleEvent =
   | "pendataan.masalah.nis_panjang" | "pendataan.masalah.orang_ganda"
   // AR-B L-151 (Daisy, ARB-KATA §L-151)
   | "pendataan.masalah.nama_karakter"
+  | "pendataan.periksa_nama" | "pendataan.periksa_nama.benar" | "pendataan.periksa_nama.sisa"
   | "pendataan.mungkin_ganda.lahir" | "pendataan.mungkin_ganda.tanpa" | "pendataan.mungkin_ganda.berbeda"
   | "pendataan.mungkin_ganda.sama" | "pendataan.mungkin_ganda.dicatat" | "pendataan.mungkin_ganda.sisa"
   | "pendataan.mungkin_ganda.dikonfirmasi"
@@ -4151,6 +4152,10 @@ const table: Table = {
   "pendataan.kolom.nis": { default: "NIS", en: "NIS" },
   // AR-B L-151 (Daisy, ARB-KATA §L-151): refused
   "pendataan.masalah.nama_karakter": { default: "Baris {a}: nama berisi karakter yang tidak terlihat atau karakter kendali. Ketik ulang namanya di berkas.", en: "Row {a}: the name contains invisible or control characters. Retype the name in the file." },
+  // AR-B L-151 (Daisy): flagged, the admin's check
+  "pendataan.periksa_nama": { default: "Baris {a}: nama «{nama}» berisi angka atau tanda yang jarang ada pada nama. Bila memang benar, pilih «Nama ini benar»; bila tidak, perbaiki di berkas.", en: "Row {a}: the name «{nama}» contains digits or symbols that names rarely have. If it is right, choose «This name is right»; if not, correct it in the file." },
+  "pendataan.periksa_nama.benar": { default: "Nama ini benar", en: "This name is right" },
+  "pendataan.periksa_nama.sisa": { default: "{n} nama yang ditandai belum diperiksa.", en: "{n} flagged names still need a check." },
   "pendataan.kolom.nis.arti": { default: "Dipakai untuk membedakan murid yang namanya sama. Hanya terlihat oleh petugas pendataan dan admin sekolah ini.", en: "Used to tell apart students with the same name. Visible only to this school's intake and admin staff." },
   "pendataan.kolom.lahir": { default: "Tanggal lahir", en: "Birth date" },
   "pendataan.kolom.lahir.arti": { default: "Dipakai untuk membedakan murid yang namanya sama bila tidak ada NIS. Tulis seperti 2019-03-14.", en: "Used to tell apart students with the same name when there's no NIS. Write it like 2019-03-14." },
