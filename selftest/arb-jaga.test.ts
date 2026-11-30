@@ -9,18 +9,24 @@
  *                the clean local stack is not refused (the control)
  *   ARB-JAGA-02  selftest/a2a-skala.ts, which pauses pg_cron's closer and runs as its own entry point (not through
  *                run.ts), refuses the same way: a non-local host and the wrong port, exit 3, before its first statement
+ *   ARB-JAGA-03  (Sharon SG-1) THE HTTP ROUTE: with a local database, a NEXT_PUBLIC_SUPABASE_URL naming a hosted project
+ *                (or the local host on another port than the API's 54321) is refused the same way, since the Auth and
+ *                service-key writes (akun-terkunci, ci2, dr150b) and the app suites' sign-ins go through it
+ *   ARB-JAGA-04  (Sharon's suggestion) ONE TABLE OF ENDPOINTS: every process.env.*URL* read under selftest/ is a variable
+ *                in basis-lokal.ts's table, each with its local host and port, so a new endpoint is guarded by default
  *
  * Each case runs the real runner as a child with `--only` naming no id, so a run that is NOT refused does nothing but
  * print its header and a contract problem: the red case cannot touch a database either.
  */
 import { spawnSync } from "node:child_process";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
 
 const LOKAL = "127.0.0.1:54322";
 
-function jalankanPelari(repoRoot: string, dbUrl: string): { kode: number | null; keluaran: string } {
-  const env: NodeJS.ProcessEnv = { ...process.env, SUPABASE_DB_URL: dbUrl };
+function jalankanPelari(repoRoot: string, dbUrl: string, lagi: Record<string, string> = {}): { kode: number | null; keluaran: string } {
+  const env: NodeJS.ProcessEnv = { ...process.env, SUPABASE_DB_URL: dbUrl, ...lagi };
   delete env.PINTAR_SELFTEST_RSC;
   const r = spawnSync(process.execPath, [join(repoRoot, "node_modules", "tsx", "dist", "cli.mjs"), join(repoRoot, "selftest", "run.ts"), "--only=ARB-JAGA-TIDAK-ADA"],
     { cwd: repoRoot, env, encoding: "utf8", timeout: 120_000 });
@@ -93,6 +99,44 @@ export const arbJagaTests: SelfTest[] = [
         c.expect(h.kode === 3 && /REFUSED/.test(h.keluaran), `a2a-skala with ${nama}: exit ${h.kode}, ${h.keluaran.trim().split("\n").slice(0, 2).join(" / ")} (exit 3, REFUSED)`);
       }
       return c.verdict("executes selftest/a2a-skala.ts as a child: a non-local host and the wrong port are refused with exit 3 before its first statement (it pauses pg_cron's closer, so it carries the same guard as run.ts)");
+    },
+  },
+  {
+    id: "ARB-JAGA-03",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const asli = process.env.SUPABASE_DB_URL ?? "";
+      for (const [nama, api] of [["a hosted project", "https://abcdefghijklmnop.supabase.co"], ["the local host on another port", "http://127.0.0.1:8000"],
+        ["a non-local host on the API port", "http://10.0.0.1:54321"]]) {
+        const h = jalankanPelari(repoRoot, asli, { NEXT_PUBLIC_SUPABASE_URL: api });
+        c.expect(h.kode === 3 && /REFUSED/.test(h.keluaran) && !/PINTAR selftest —/.test(h.keluaran),
+          `NEXT_PUBLIC_SUPABASE_URL ${nama}: exit ${h.kode}, ${h.keluaran.trim().split("\n").slice(0, 2).join(" / ")} (exit 3, REFUSED, before the run header)`);
+      }
+      const k = jalankanPelari(repoRoot, asli, { NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321" });
+      c.expect(!/REFUSED/.test(k.keluaran) && /PINTAR selftest —/.test(k.keluaran), `the local API (127.0.0.1:54321): exit ${k.kode} (not refused)`);
+      return c.verdict("executes selftest/run.ts as a child with the local database: a NEXT_PUBLIC_SUPABASE_URL naming a hosted project, the local host on another port, or another host on 54321 is refused with exit 3 before the run header; the local API runs");
+    },
+  },
+  {
+    id: "ARB-JAGA-04",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const guard = readFileSync(join(repoRoot, "selftest", "basis-lokal.ts"), "utf8");
+      const tabel = /export const TITIK_LOKAL[\s\S]*?\n\};/.exec(guard)?.[0] ?? "";
+      c.expect(tabel !== "", "basis-lokal.ts has no table of the endpoints it guards (TITIK_LOKAL)");
+      const dijaga = new Set([...tabel.matchAll(/^\s*([A-Z][A-Z0-9_]*):/gm)].map((m) => m[1]));
+      const dibaca = new Map<string, string>();
+      const jalan = (d: string): string[] => readdirSync(d, { withFileTypes: true })
+        .flatMap((e) => e.isDirectory() ? jalan(join(d, e.name)) : /\.(ts|mjs|js)$/.test(e.name) ? [join(d, e.name)] : []);
+      for (const f of jalan(join(repoRoot, "selftest"))) {
+        for (const m of readFileSync(f, "utf8").matchAll(/process\.env\.([A-Z][A-Z0-9_]*URL[A-Z0-9_]*)/g)) {
+          if (!dibaca.has(m[1])) dibaca.set(m[1], f.slice(repoRoot.length + 1));
+        }
+      }
+      const lepas = [...dibaca].filter(([v]) => !dijaga.has(v));
+      c.expect(lepas.length === 0, `endpoint variables read under selftest/ and not in TITIK_LOKAL: ${lepas.map(([v, f]) => `${v} (${f})`).join(", ")}`);
+      return c.verdict(`reads the source: every endpoint variable read under selftest/ (${[...dibaca.keys()].sort().join(", ")}) is in basis-lokal.ts's TITIK_LOKAL table`);
     },
   },
 ];
