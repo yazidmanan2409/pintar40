@@ -202,3 +202,4 @@
 - 30 Nov 02:26Z · Second Eye: AR-A frozen at ar79/ar-a 9e4c2f7d (ci and journeys green); evidence 2fcc75da. → Daisy's verification PASS (ARA-KATA §15): every word matches; the screens hold; the paper holds. Three optional items (O-1 to O-3).
 - 30 Nov 02:31Z · Second Eye: hold. The freeze at 9e4c2f7d is void (Sharon R1, R2 on hasil_koreksi_saya); the words are unchanged. → §15 marked HELD; my PASS messages cancelled before sending. Re-verify on the refreeze.
 - 30 Nov 03:58Z · Second Eye: AR-A refrozen at 5c7f2f5d (Sharon R1, R2; SQL only). → Verification PASS (§16). One non-blocking note: a non-score pass failure gives «n dari n soal · Belum lulus»; I recommend (a), the count without a verdict, or leaving it.
+- 30 Nov 04:22Z · Second Eye: ruling 112 takes §16 (a) into AR-A; the new key fakta.dihitung_ulang_jumlah at 3ed0df69. → Words confirmed (§17).

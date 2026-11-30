@@ -211,3 +211,15 @@ I'll check them at Daisy's verification of the built batch.
   - **(a) The simplest:** in that case, show fact 2's count without a verdict word. The certificate's own state, which follows the same rule, already says what it means.
   - **(b) AR-G §2's third certifying word:** «Belum dapat ditentukan» / «Cannot be determined yet». This needs the read to say why the rule failed, which is more architecture.
 - **I recommend (a), or leaving it** if Sharon judges the case unreachable in practice (evidence ceasing to be OFFICIAL after a certificate was issued).
+
+## 17 · Ruling 112: fact 2 without a verdict (Second Eye, 30 Nov 04:18Z; head `3ed0df69`): words confirmed
+
+| Key | ID | EN |
+|---|---|---|
+| `sertifikat.fakta.dihitung_ulang_jumlah` | «Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang: {b_baru} dari {t_baru} soal.» | «The marking of this assessment was later corrected, and your result was recalculated: {b_baru} of {t_baru} questions.» |
+
+- **In `hle.ts` at `3ed0df69`, word for word.** It is §13's fact 2 with « · {keputusan}» removed.
+- **It shows when** the sitting's evidence is no longer OFFICIAL.
+- **It carries no verdict, no reason and nothing of the integrity action.** That is right: the learner hears of an integrity review only through its own process (B3's principle), never through a certificate line.
+- **The page stays true:** the state banner above it reads «Sedang ditinjau», fact 3 «tetap berlaku» can't show (R2), and the count is a plain fact.
+- **On the refreeze I'll check:** that this fixture's screen shows the review banner and the count with no verdict word.
