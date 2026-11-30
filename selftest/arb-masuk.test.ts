@@ -10,11 +10,19 @@
  *             perangkat.lede (rendered output, both arrivals)
  *   L115-S01  (Daisy's ARB-KATA) «Minta akun dibuka kembali» is the page's heading as it looks: /masuk/buka-kembali's h1
  *             carries the page-heading class (pin-mh1), no word changed
+ *   L113-S01  (Daisy's ARB-KATA) a learner reaches «Akun saya»: the strip without a name links /akun with sesi.akun, beside
+ *             «Bukan akun Anda? · Keluar», which stay; the staff strip keeps its menu and gains no second link; /akun
+ *             reads the computer's mode and draws «Komputer ini» before the learner's return (a card never shows it); the
+ *             stale «STAFF ONLY» comment is gone
+ *   L113-A01  the same, over the running app: an email learner's /akun shows «Komputer ini» linking
+ *             /perangkat?lanjut=%2Fakun, and the strip links /akun; a class card's /akun does not show the block
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { t, type HleEvent } from "../src/lib/hle";
+import { Komputer } from "./bob29.test";
+import { ipUji } from "./bob26.test";
 import { Checks, type SelfTest } from "./lib";
 
 const buang = (x: string) => x.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1").replace(/\{\s*\}/g, "{}");
@@ -22,7 +30,46 @@ const baca = (root: string, f: string) => buang(readFileSync(join(root, f), "utf
 
 const kata = (k: string, locale: "id" | "en") => t(k as HleEvent, "staff", { locale });
 
+function render(repoRoot: string, berkas: string, props: Record<string, unknown>): { ok: boolean; html: string; galat: string } {
+  const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",
+    "(async () => {" +
+    '  const { createElement: h } = await import("react");' +
+    '  const { renderToStaticMarkup } = await import("react-dom/server");' +
+    `  const m = await import("file://" + process.cwd() + ${JSON.stringify("/" + berkas)});` +
+    "  const K = m.default?.default ?? m.default;" +
+    `  process.stdout.write(renderToStaticMarkup(h(K, ${JSON.stringify(props)})));` +
+    "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], { cwd: repoRoot, encoding: "utf8" });
+  return { ok: anak.status === 0, html: anak.stdout ?? "", galat: (anak.stderr || "").split("\n").slice(0, 3).join(" ") };
+}
+
 export const arbMasukTests: SelfTest[] = [
+  {
+    id: "L113-S01",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      for (const locale of ["id", "en"] as const) {
+        const mu = render(repoRoot, "src/components/BarisSesi.tsx", { locale, persona: "learner", nama: null });
+        const st = render(repoRoot, "src/components/BarisSesi.tsx", { locale, persona: "staff", nama: "Rina Kartika" });
+        if (!c.expect(mu.ok && st.ok, `the strip could not be rendered: ${mu.galat || st.galat}`)) continue;
+        const akun = t("sesi.akun", "learner", { locale });
+        c.expect(new RegExp(`<a [^>]*href="/akun"[^>]*>${akun}</a>`).test(mu.html), `(${locale}) a learner's strip has no «${akun}» link to /akun`);
+        c.expect(mu.html.includes(t("sesi.bukan_anda", "learner", { locale })) && /<form action="\/keluar" method="post">/.test(mu.html),
+          `(${locale}) «Bukan akun Anda? · Keluar» is not kept in plain sight`);
+        c.expect(!/pin-menu|role="menu"/.test(mu.html), `(${locale}) the learner's link is a menu, not a link`);
+        c.expect((st.html.match(/href="\/akun"/g) ?? []).length === 1, `(${locale}) the staff strip gained a second door to Akun saya`);
+      }
+      const hal = baca(repoRoot, "src/app/akun/page.tsx");
+      const mentah = readFileSync(join(repoRoot, "src/app/akun/page.tsx"), "utf8");
+      const pintu = hal.indexOf("if (!staf)");
+      const periksa = hal.indexOf('rpc("sesi_periksa")');
+      c.expect(periksa > 0 && periksa < pintu, "the computer's mode is read before the learner's return, for both");
+      const murid = hal.slice(pintu, hal.indexOf("\n  }\n", pintu));
+      c.expect(/\{komputerIni\(/.test(murid) || /akun\.perangkat\.judul/.test(murid), "the learner's page draws «Komputer ini»");
+      c.expect(/mode === "SHARED" \|\| mode === "PERSONAL"/.test(hal), "only a declared computer shows the block (a card never does)");
+      c.expect(!/STAFF ONLY/.test(mentah), "the stale «STAFF ONLY» comment is corrected");
+      return c.verdict("renders the session strip for a learner and a staff member in both languages, and reads /akun's source: a learner's strip links «Akun saya» beside «Bukan akun Anda? · Keluar»; the staff strip keeps one door; /akun reads the computer's mode for both and draws «Komputer ini» for a learner on a declared computer");
+    },
+  },
   {
     id: "L115-S01",
     run: async ({ repoRoot }) => {
@@ -78,6 +125,37 @@ export const arbMasukTests: SelfTest[] = [
       c.expect(!/pinRef\.current\??\.focus\(/.test(layar), "the PIN is never focused on the card path");
       c.expect(/setSelectionRange\(/.test(layar) && /fokus\.ke === "kartu"/.test(layar), "the card number is focused with the caret at its end");
       return c.verdict("reads the source of LayarMasuk: a refused class card clears the PIN on every refusal before the focus moves to the card number, caret at its end; the PIN is never focused");
+    },
+  },
+];
+
+export const arbMasukAppTests: SelfTest[] = [
+  {
+    id: "L113-A01",
+    requires: ["app", "network", "db"],
+    run: async (ctx) => {
+      const c = new Checks();
+      const id = (k: string) => t(k as HleEvent, "learner", { locale: "id" });
+      const pc = new Komputer(ctx.appUrl!, ipUji());
+      const m = await pc.jsonDari("/masuk/password", { form: { identitas: "siklus-email@synthetic.pintar.test", password: "Sintetis-SiklusEmail-84!" } });
+      if (!c.expect(m.status === 200, `the email learner could not sign in (${m.status})`)) return c.verdict("");
+      const pilih = await pc.jsonDari("/api/sesi/perangkat", { form: { mode: "PERSONAL" } });
+      c.expect(pilih.status === 200 && pilih.body?.mode === "PERSONAL", `declaring the computer → ${pilih.status} ${JSON.stringify(pilih.body)}`);
+      const belajar = await (await pc.halaman("/belajar")).text();
+      c.expect(/<a [^>]*href="\/akun"[^>]*>/.test(belajar) && belajar.includes(id("sesi.akun")), "the learner's strip on /belajar has no link to «Akun saya»");
+      const r = await pc.halaman("/akun");
+      const akun = await r.text();
+      c.expect(r.status === 200 && akun.includes(id("akun.perangkat.judul")) && akun.includes(id("akun.perangkat.PERSONAL"))
+        && akun.includes('href="/perangkat?lanjut=%2Fakun"'), `an email learner's /akun → ${r.status}, «Komputer ini» with its change link not shown`);
+
+      const kartu = new Komputer(ctx.appUrl!, ipUji());
+      const k = await kartu.jsonDari("/masuk/kartu", { form: { kartu: "7001", pin: "2468" } });
+      if (!c.expect(k.status === 200, `card 7001 could not sign in (${k.status})`)) return c.verdict("");
+      const rk = await kartu.halaman("/akun");
+      const ak = await rk.text();
+      c.expect(rk.status === 200 && !ak.includes(id("akun.perangkat.judul")) && !ak.includes("/perangkat?lanjut"), `a class card's /akun → ${rk.status}, and shows «Komputer ini»`);
+      c.expect(/<a [^>]*href="\/akun"[^>]*>/.test(ak), "a class card's strip has no link to «Akun saya»");
+      return c.verdict("over the running app: an email learner who declared a personal computer finds «Akun saya» in the strip, and /akun shows «Komputer ini» with the link to change it; a class card's /akun does not show the block");
     },
   },
 ];

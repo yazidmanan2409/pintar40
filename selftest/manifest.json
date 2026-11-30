@@ -7999,6 +7999,16 @@
       "proves": "AR-79 AR-B L-160 (Daisy b71e77c5), red first, selftest/arb-masuk.test.ts reads the source of src/components/masuk/LayarMasuk.tsx: a refused class card clears the PIN on every refusal (one branch) before the focus moves to the card number, which keeps its value with the caret at its end; the PIN is never focused on the card path."
     },
     {
+      "id": "L113-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-113 (Daisy's ARB-KATA), red first, selftest/arb-masuk.test.ts renders src/components/BarisSesi.tsx for a learner and a staff member in both languages and reads src/app/akun/page.tsx: a learner's strip links «Akun saya» (sesi.akun) to /akun beside «Bukan akun Anda? · Keluar»; the staff strip keeps one door (its menu); /akun reads sesi_periksa before the learner's return and draws «Komputer ini» for a learner on a declared computer; the stale STAFF ONLY comment is gone."
+    },
+    {
+      "id": "L113-A01",
+      "runner": "app",
+      "proves": "AR-79 AR-B L-113, red first, selftest/arb-masuk.test.ts over the running app: an email learner who declared a personal computer finds a link to «Akun saya» in the strip, and /akun shows «Komputer ini» with /perangkat?lanjut=%2Fakun; a class card's /akun does not show the block and its strip links /akun."
+    },
+    {
       "id": "L142-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-142/L-131 (Sharon B2), red first, selftest/arb-l142.test.ts reads the source: no route on the secret-bearing list (akun/aktivasi, assets/upload-url, assets/read-url, evaluation/assume, masuk/kartu, akun/foto, akun/kartu-kelas) builds a NextResponse JSON or redirect itself; each answers through the one no-store helper (a planted route is caught); /api/akun/aktivasi checks its origin."
