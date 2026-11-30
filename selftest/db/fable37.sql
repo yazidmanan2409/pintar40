@@ -225,7 +225,10 @@ begin
         ('the learner',                u_murid,   'hasil=1 jawaban=1 soal=1 integritas=0 kemajuan=1 sesi=1 koreksi=0'),
         ('the Kepala departemen of A', u_kadep_a, 'hasil=1 jawaban=1 soal=1 integritas=1 kemajuan=1 sesi=1 koreksi=1'),
         ('the Admin sekolah (D5)',     u_admin,   'hasil=0 jawaban=0 soal=0 integritas=1 kemajuan=1 sesi=1 koreksi=1'),
-        ('the Guru of Kelas A',        u_guru_a,  'hasil=1 jawaban=0 soal=0 integritas=0 kemajuan=1 sesi=1 koreksi=0'),
+        -- RESTATED FOR AR-B L-134 (Sharon's ruling revised (a), accepted as stated): the sitting was reclassified by an
+        -- integrity review, so its teacher reads no result row of it (assessment_result_readable); the Kepala departemen,
+        -- who may review it, still does
+        ('the Guru of Kelas A',        u_guru_a,  'hasil=0 jawaban=0 soal=0 integritas=0 kemajuan=1 sesi=1 koreksi=0'),
         ('the Kepala departemen of B', u_kadep_b, 'hasil=0 jawaban=0 soal=0 integritas=0 kemajuan=0 sesi=0 koreksi=0'),
         ('the Guru of Kelas B',        u_guru_b,  'hasil=0 jawaban=0 soal=0 integritas=0 kemajuan=0 sesi=0 koreksi=0'),
         ('another learner',            u_lain,    'hasil=0 jawaban=0 soal=0 integritas=0 kemajuan=0 sesi=0 koreksi=0')) t(siapa, uid, mau) loop

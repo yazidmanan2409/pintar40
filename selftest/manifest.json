@@ -5066,7 +5066,7 @@
     {
       "id": "F37-D01",
       "runner": "db",
-      "proves": "System Integrity Gate, chain D (owner, 9 Nov), selftest/db/fable37.sql against 20270112100000 and 20270112110000 (Sharon's review of SI-D01; D5): one learner's sitting in Kelas A of Departemen A, with an answer, an observation, lesson progress of an assignment to Kelas A and a reclassification, read through row security alone, every expectation an exact count (a lost reader fails like an exposed one). The learner reads result, answer, question shown, progress and sitting; A's Kepala departemen all of them plus the observation and the reclassification; A's Guru result, progress and sitting; the Admin sekolah observation, progress, sitting and reclassification and NO answer and NO question shown (D5); B's Kepala departemen, B's Guru and another learner nothing. Red on the school-wide policies (B's head read the answer, the question, the observation, the progress and the sitting; B's Guru the progress and the sitting; the Admin the answers)."
+      "proves": "System Integrity Gate, chain D (owner, 9 Nov), selftest/db/fable37.sql against 20270112100000 and 20270112110000 (Sharon's review of SI-D01; D5): one learner's sitting in Kelas A of Departemen A, with an answer, an observation, lesson progress of an assignment to Kelas A and a reclassification, read through row security alone, every expectation an exact count (a lost reader fails like an exposed one). The learner reads result, answer, question shown, progress and sitting; A's Kepala departemen all of them plus the observation and the reclassification; A's Guru progress and sitting, and not the result of the reclassified sitting (restated for AR-B L-134); the Admin sekolah observation, progress, sitting and reclassification and NO answer and NO question shown (D5); B's Kepala departemen, B's Guru and another learner nothing. Red on the school-wide policies (B's head read the answer, the question, the observation, the progress and the sitting; B's Guru the progress and the sitting; the Admin the answers)."
     },
     {
       "id": "F37-B01",
@@ -7942,6 +7942,31 @@
       "id": "P142-A01",
       "runner": "app",
       "proves": "AR-79 AR-B P-142-1, red first, selftest/arb-l142.test.ts over the running app: a signed-in admin's cookies sent from another origin, or cross-site with no Origin, are refused 403 no-store on one POST per route class (assets/upload-url, certificates/issue, draf-ai, evaluation/assume, sesi/buka, sesi/detak, sesi/kunci, akun/aktivasi, sesi/keluar-semua) and the session still stands; PINTAR's own origin is not refused; a request with no cookies is not checked (401)."
+    },
+    {
+      "id": "L134-D01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 (Sharon B3; her ruling revised (a), 06:10Z), red first, selftest/arb-l134.test.ts executes against the migrations in a rolled-back A1 world (two hand-ins of the Pemetaan Awal, one then overridden): assessment_result_readable: the teacher reads no result row of the overridden sitting and no override record; the integrity reviewer reads both sittings."
+    },
+    {
+      "id": "L134-D02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 (Sharon B3; her ruling revised (a), 06:10Z), red first, selftest/arb-l134.test.ts executes against the migrations in a rolled-back A1 world (two hand-ins of the Pemetaan Awal, one then overridden): daftar_pengerjaan and pengerjaan_saya: the overridden sitting is not countable to its teacher and its learner, its state otherwise the same, with no reason, reviewer or review."
+    },
+    {
+      "id": "L134-D03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 (Sharon B3; her ruling revised (a), 06:10Z), red first, selftest/arb-l134.test.ts executes against the migrations in a rolled-back A1 world (two hand-ins of the Pemetaan Awal, one then overridden): riwayat_hasil_sesi: refused RESULT_NOT_VISIBLE to the teacher for the overridden sitting; answered for the other sitting and for the reviewer."
+    },
+    {
+      "id": "L134-D04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 (Sharon B3; her ruling revised (a), 06:10Z), red first, selftest/arb-l134.test.ts executes against the migrations in a rolled-back A1 world (two hand-ins of the Pemetaan Awal, one then overridden): teacher_question_evidence: the teacher's count of sittings is the raw hand-ins less the overridden one."
+    },
+    {
+      "id": "L134-D05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 (Sharon B3; her ruling revised (a), 06:10Z), red first, selftest/arb-l134.test.ts executes against the migrations in a rolled-back A1 world (two hand-ins of the Pemetaan Awal, one then overridden): three plants, each undone and caught: a read carrying the reason (pengerjaan_saya), the override table opened to every signed-in reader, assessment_result_readable without the override check."
     },
     {
       "id": "L142-S01",
