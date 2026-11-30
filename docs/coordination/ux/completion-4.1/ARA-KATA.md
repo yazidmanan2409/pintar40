@@ -253,3 +253,20 @@ I'll check them at Daisy's verification of the built batch.
 - **Two sentences, not a colon:** two facts, side by side. The review was of the **result**, which the original and the replacement share. The certificate on screen is valid now. Neither sentence claims the other caused it, so both are true on the original and on its replacement.
 - **«tetap» is dropped:** it claimed a continuity the replacement doesn't have.
 - **For the re-freeze:** «Sertifikat ini berlaku.» must never sit on a certificate that isn't valid. R2 keeps it off a questioned one, the replaced original shows «Digantikan», and **a revoked replacement must not show it either.** I'll check that on the screen. If the read doesn't already exclude it, that's Sharon's to rule; the words don't change.
+
+## 20 · Daisy's page check on the freeze, `ar79/ar-a` `a1536604` (30 Nov 05:30Z): PASS
+
+**The integrity-override fixture's page (ruling 112):**
+- **The count alone:** at `page.tsx:259`, `lulus === null` gives `sertifikat.fakta.dihitung_ulang_jumlah` («… dihitung ulang: {b} dari {t} soal.»). ARA-A01 checks it on the rendered page: the count is present, «Belum lulus» is absent and no integrity wording appears.
+- **The «Sedang ditinjau» banner:**
+  - `sertifikat_dipersoalkan` is true for an ISSUED certificate whose `sertifikat_hasil_lulus` fails (migration `20270125100000`).
+  - So the override that sets the pass rule to null also puts the certificate under review, and the page shows the DITINJAU banner (`sertifikat.ditinjau.arti`).
+  - In ARA-A01's fixture the review is also open, and the test checks `ditinjau.arti` on the same page.
+- **No «tetap berlaku»:** the old words no longer exist (§19). Fact 3 «Sertifikat ini berlaku.» needs `status ISSUED`, `tinjauan TIDAK` and `dikonfirmasi` (`page.tsx:261`). Each is false while the certificate is questioned.
+- **The page reads true:** under review, here is the recalculated count, and nothing claims a verdict or a validity.
+
+**Ruling 113:** `sertifikat.fakta.dikonfirmasi` is in `hle.ts` word for word. It is pinned present on the replacement in force and absent on a revoked certificate, a revoked replacement and the replaced original (ARA-A01).
+
+**What was not seen:** there is no capture of the override page in the evidence (`d4303a5c` holds the earlier sweep), so this check rests on the code and ARA-A01's rendered-page assertions. The words and the rule leave no other outcome.
+
+**AR-A, Daisy: PASS at `a1536604`.** O-1 to O-3 (§15) are non-blocking. Under ruling 115 they go to the next batch if taken.

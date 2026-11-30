@@ -206,3 +206,4 @@
 - 30 Nov 04:31Z · Bob: Z-UX A1, the replacement inherits «sudah meninjaunya … tetap berlaku». → §18: misleading on the replacement; no new words; fact 3 is per certificate; facts 1 and 2 stay.
 - 30 Nov 04:34Z · Bob: Sharon (i) logic right, (ii) words misleading; ruling 113 fixes it in AR-A. → §19: fakta.dikonfirmasi restated about the result; §18 superseded; my 04:35 message cancelled.
 - 30 Nov 04:49Z · Second Eye: the §19 words are in at a1536604 (checked word for word); the non-valid cases are walked in ARA-A01 (revoked, replaced, revoked replacement, questioned: no fact 3). → Waiting for the refreeze to check the page.
+- 30 Nov 05:27Z · Second Eye: AR-A frozen at a1536604 (ci and journeys green); my page check. → PASS (§20): the override page shows the review banner, the count alone, no verdict and no «tetap berlaku»; the ruling-113 words are pinned. O-1 to O-3 go to the next batch (ruling 115).
