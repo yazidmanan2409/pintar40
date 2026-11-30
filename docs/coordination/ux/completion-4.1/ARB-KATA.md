@@ -1,0 +1,158 @@
+# AR-B words: confidentiality boundaries (Daisy, 30 Nov 2026)
+
+> **What holds now:**
+> - **Words before code** for AR-B, from the builder's (stream A) read-only walk of main `a72203d8` (05:46Z). The build waits for Sharon's pre-build PASS. **Where a line touches a boundary, Sharon's binding wins** and these words fit inside it.
+> - **«Unchanged»** means the existing key stays word for word. **«New»** gives ID and EN.
+> - **Name conventions (AR-G §2):**
+>   - «kartu kelas» = **class card**;
+>   - «murid» = student;
+>   - page names in EN as the EN UI shows them: «Peran & akses» = **Roles & access**, «Akun saya» = **My account**.
+
+## L-113 · a learner reaches «Akun saya» · required
+
+- **The link, not the fallback:** the promise («ubah nanti di Akun saya») is kept by giving learners the way there. It is the setting that protects them on a lab computer, so a softened promise would be the weaker fix.
+- **Words: none new.** It reuses `sesi.akun`: «Akun saya» / «My account».
+- **Where:** the learner's session strip, beside «Bukan akun Anda? · Keluar». That is where the staff menu sits, and where a learner looks for anything about their own account.
+  - **Not a nav tab:** Belajar and Sertifikat are the learner's work. The account isn't.
+  - **At 320** it shares the row. AR-H's learner-bar check (REFLEKSI, the 320 note) covers it.
+  - «Bukan akun Anda? · Keluar» must stay in plain sight.
+- **The block itself:** `akun.perangkat.*` is **unchanged**. It already reads right for a learner.
+
+## L-116 · /perangkat opened from «Akun saya» · required
+
+- New `perangkat.lede.dari_akun`, used when `tujuan=/akun`:
+  - ID: «PINTAR menjaga akun Anda sesuai komputer yang Anda pakai.»
+  - EN: «PINTAR looks after your account to suit the computer you use.»
+- It is the first sentence of `perangkat.lede` alone. Its own key keeps the two from drifting apart.
+- `perangkat.lede` is **unchanged** for the first-time question.
+
+## L-115 · «Minta akun dibuka kembali» · no words
+
+- J10-6 meant /buka-kembali: the page's title wasn't recognisable as its heading.
+- **It is already an `<h1>`** (buka-kembali/page.tsx:33), so style it as the page's h1. On /akun, the h3 inside its section is right. No word change.
+- The cramped /terkunci and /perangkat layouts are the visual pass (AR-H), not words.
+
+## L-117 · three wrong PINs (optional; Sharon confirms it reveals nothing)
+
+- New `kunci.berakhir.pin`, shown only when the lock ended because the PIN failed three times:
+  - ID: «PIN tidak cocok tiga kali, jadi sesi di komputer ini diakhiri. Masuk lagi untuk melanjutkan.»
+  - EN: «The PIN didn't match three times, so the session on this computer was ended. Sign in again to continue.»
+- **It reveals nothing:** the person at the screen typed the three PINs themselves.
+- `kunci.berakhir` is **unchanged** for the 60-minute end.
+
+## L-142 · a PIN shown once, on the sheet only · required
+
+| Key | ID | EN |
+|---|---|---|
+| New `aktivasi.kartu_dibuat.baris` (the per-person row after a card is made, no PIN) | «Kartu dibuat · PIN-nya ada di lembar kartu.» | «Card made · the PIN is on the card sheet.» |
+| New `aktivasi.lembar.sekali` (the card sheet's own line, above the cards) | «PIN hanya ditampilkan sekali, di lembar ini. Cetak lembar ini atau catat PIN-nya sekarang.» | «The PINs are shown only once, on this sheet. Print the sheet or write the PINs down now.» |
+| New `aktivasi.kelas.semua_berkartu` (the count once it refreshes and none is left) | «Semua murid di kelas ini sudah punya kartu.» | «Every student in this class now has a card.» |
+
+- `aktivasi.kartu_dibuat` («Kartu dibuat. Catat sekarang — PIN hanya ditampilkan sekali:») **leaves the row**. Its warning moves to the sheet, as `aktivasi.lembar.sekali`.
+- **The partial counts** («(3 murid belum punya akun)», «3 orang menunggu akun») keep their words and refresh their numbers.
+- **The words must never imply the PIN can be shown again.** None of these lines does. On a reload or Back, the sheet isn't re-shown (Sharon B2), so `aktivasi.lembar.sekali` stays true.
+
+## L-134 · an overridden sitting, as the teacher sees it · required
+
+The teacher learns only counts, «not countable» and the ordinary next step: never why, who, or that an integrity review happened (Sharon B3).
+
+| Key | Decision | ID | EN |
+|---|---|---|---|
+| `mengajar.murid1.tujuan_belum_uji` | **Changed** | «Belum ada Uji Penguasaan yang dapat dihitung dari murid ini di kelas ini.» | «This student has no Mastery Check that can be counted in this class yet.» |
+| `mengajar.cepat.hasil.belum` | **Changed** (a class with hand-ins, none countable, made «setelah ada yang mengumpulkan» false) | «Belum ada nilai yang dapat dihitung. Rata-rata nilai kelas muncul di sini setelah ada.» | «No score that can be counted yet. The class average appears here once there is one.» |
+| `mengajar.cepat.hasil.nilai_belum` | **Unchanged** for a row with no hand-in | «Belum ada nilai» | «No score yet» |
+| `mengajar.murid1.hasil_kosong` | **Unchanged**: «hasil resmi» is true and gives no reason | — | — |
+| New `mengajar.baris.tidak_dihitung` (the per-row state, Tugas and Uji Cepat) | **New** | «Tidak dapat dihitung» | «Can't be counted» |
+| New `mengajar.murid1.tidak_dihitung.lanjut` (under the objectives, when a sitting isn't countable) | **New** | «Bila perlu, murid dapat mengerjakan ulang Uji Penguasaan dengan persetujuan seperti biasa.» | «If needed, the student can retake the Mastery Check with the usual approval.» |
+
+- **`atur.keadaan.tidak_dihitung` is not reused.** «Diakhiri guru» would name a cause, and a false one. The builder is right.
+- «Sudah mengumpulkan» stays: it is true, and with the lines above it no longer contradicts the objectives.
+
+## L-127 · intake duplicates (my J8 words, with Sharon's B5) · the keys are final
+
+**The keys are final as worded in TEMUAN-J8 §«J8-7 (L-127)»**, with Sharon's confirmation that the same name with neither NIS nor birth date is a possible duplicate. These are the keys:
+
+| Key | ID | EN |
+|---|---|---|
+| New `pendataan.kolom.nis` + `.arti` | «NIS (opsional)» · «Dipakai untuk membedakan murid yang namanya sama. Hanya terlihat oleh petugas pendataan dan admin sekolah ini.» | «NIS (optional)» · «Used to tell apart students with the same name. Visible only to this school's intake and admin staff.» |
+| New `pendataan.kolom.lahir` + `.arti` | «Tanggal lahir (opsional)» · «Dipakai untuk membedakan murid yang namanya sama bila tidak ada NIS. Tulis seperti 2019-03-14.» | «Birth date (optional)» · «Used to tell apart students with the same name when there's no NIS. Write it like 2019-03-14.» |
+| `pendataan.masalah.ganda` (**changed**: the same NIS only, naming both rows) | «Baris {a} dan {b}: NIS {nis} tertulis dua kali. Satu NIS untuk satu murid: hapus salah satu baris, atau perbaiki NIS-nya.» | «Rows {a} and {b}: NIS {nis} appears twice. One NIS per student: remove one row, or correct the NIS.» |
+| New `pendataan.masalah.sama_persis` (every mapped column the same) | «Baris {a} dan {b}: {nama} tertulis dua kali dengan data yang sama. Hapus salah satunya.» | «Rows {a} and {b}: {nama} is listed twice with the same data. Remove one.» |
+| New `pendataan.mungkin_ganda.lahir` | «Baris {a} dan {b}: nama dan tanggal lahirnya sama ({nama}, {tanggal}). Mungkin orang yang sama tertulis dua kali.» | «Rows {a} and {b} have the same name and birth date ({nama}, {tanggal}). The same person may be listed twice.» |
+| New `pendataan.mungkin_ganda.tanpa` | «Baris {a} dan {b}: namanya sama ({nama}), dan tidak ada NIS atau tanggal lahir untuk membedakannya.» | «Rows {a} and {b} have the same name ({nama}), with no NIS or birth date to tell them apart.» |
+| New `pendataan.mungkin_ganda.berbeda` | «Dua orang berbeda» | «Two different people» |
+| New `pendataan.mungkin_ganda.sama` | «Orang yang sama: hapus baris {b}» | «The same person: remove row {b}» |
+| New `pendataan.mungkin_ganda.dicatat` | «Pilihan ini dicatat.» | «This choice is recorded.» |
+| New `pendataan.mungkin_ganda.sisa` (above «Ya, catat orang-orang ini», which is held until it is 0) | «{n} pasangan nama sama belum dipilih.» | «{n} same-name pairs still need a choice.» |
+| New `pendataan.mungkin_ganda.dikonfirmasi` (in the approval list) | «· dikonfirmasi berbeda» | «· confirmed different» |
+
+- **«Orang yang sama: hapus baris {b}» removes only that import row** (Sharon B5 (4)). It never merges records. The words say «hapus baris», not «gabungkan».
+- `pendataan.periksa.perbaiki` is **unchanged**. It is still true for a refused list.
+- `pendataan.nomor.arti` and `aktivasi.tunggu.cari_arti` are **unchanged**. «Berbeda dari PINTAR ID dan NIS/NISN» stays true, and they are shown only to staff who may see NIS.
+- **Row numbers** follow J8-8: «Baris 2 (di spreadsheet: baris 3)».
+- **NIS appears nowhere else** (B5 (3)).
+
+## L-151 · names · required
+
+| Key | ID | EN |
+|---|---|---|
+| `pendataan.masalah.nama` | **unchanged** | — |
+| New `pendataan.masalah.nama_karakter` (**refused**) | «Baris {a}: nama berisi karakter yang tidak terlihat atau karakter kendali. Ketik ulang namanya di berkas.» | «Row {a}: the name contains invisible or control characters. Retype the name in the file.» |
+| New `pendataan.periksa_nama` (a **flag**, for digits or markup) | «Baris {a}: nama «{nama}» berisi angka atau tanda yang jarang ada pada nama. Bila memang benar, pilih «Nama ini benar»; bila tidak, perbaiki di berkas.» | «Row {a}: the name «{nama}» contains digits or symbols that names rarely have. If it is right, choose «This name is right»; if not, correct it in the file.» |
+| New `pendataan.periksa_nama.benar` | «Nama ini benar» | «This name is right» |
+| New `pendataan.periksa_nama.sisa` (with the pairs; «Catat» is held until both are 0) | «{n} nama yang ditandai belum diperiksa.» | «{n} flagged names still need a check.» |
+
+- **`{nama}` is shown encoded.** «Citra 123 <b>» shows its «<b>» as text.
+
+## L-154, L-155 · staff never get a class card · EN confirmed
+
+**Changing:**
+
+| Key | Decision | ID | EN |
+|---|---|---|---|
+| `aktivasi.dengan_kartu` | Never offered to staff. **EN corrected** to the word list's «class card» | «Buat kartu kelas» (unchanged) | «Make a class card» (was «Make a classroom card») |
+| `aktivasi.kelas.banyak.staf` | **Changed**: staff-kind now includes people with no role yet | «{n} guru atau staf» | «{n} teachers or staff» |
+| `config.menunggu.alasan.kartu` | **Changed**: staff are no longer among them | «murid: buat kartu kelas di Aktivasi, untuk satu kelas atau beberapa kelas sekaligus.» | «students: make class cards in Aktivasi, for one class or several at once.» |
+| `config.menunggu.alasan.email` | **Changed**: by kind, not by role | «guru dan staf: aktifkan dengan email di Aktivasi; kartu kelas hanya untuk murid. Orangnya lalu meminta sendiri kode aktivasinya.» | «teachers and staff: activate them with email in Aktivasi; class cards are for students only. The person then asks for their own activation code.» |
+| `config.persiapan.murid.tanpa_kelas`, `config.menunggu.tanpa_kelas` | **Unchanged**: they now count students only, which makes them true | — | — |
+| `pendataan.pratinjau.peran` | **Unchanged** label. Its value under the tick is the new summary line below | — | — |
+| `role.STUDENT` | **Unchanged**. The summary uses the new staff line under the tick, never «Murid» | — | — |
+| `pendataan.peta.tanpa_kelas_ya` | ID unchanged; **EN corrected** to the page's EN name | — | «This is a list of teachers or staff: record them without a class. Their role is given afterwards in Roles & access.» |
+
+**New (my J8 words; the EN confirmed here):**
+
+| Key | ID | EN |
+|---|---|---|
+| `pendataan.pratinjau.staf` | «Guru atau staf (tanpa kelas) · {n}» | «Teacher or staff (no class) · {n}» |
+| `pendataan.pratinjau.staf_satu` | «Guru atau staf» | «Teacher or staff» |
+| `pendataan.staf.sebelum` (above «Ya, catat orang-orang ini») | «Orang-orang ini dicatat tanpa kelas dan tanpa peran. Perannya Anda berikan sesudahnya di Peran & akses; akunnya diaktifkan dengan email.» | «These people are recorded without a class and without a role. You give their role afterwards in Roles & access; their account is activated by email.» |
+| `pendataan.staf.selesai` | «✓ {n} guru atau staf tercatat di sekolah ini. Langkah berikutnya: berikan perannya di Peran & akses.» (or without «✓» if the component draws one, ARA §14's rule) | «✓ {n} teachers or staff recorded at this school. Next: give their role in Roles & access.» |
+| `aktivasi.staf.tanpa_peran` | «{nama} · guru atau staf · belum punya peran. Akunnya dapat diaktifkan dengan email sekarang; perannya diberikan di Peran & akses.» + «Aktifkan dengan email» + «Buka Peran & akses» | «{nama} · teacher or staff · no role yet. The account can be activated by email now; the role is given in Roles & access.» + «Activate by email» + «Open Roles & access» |
+| `aktivasi.staf.peran_berakhir` | «{nama} · guru atau staf · perannya berakhir {tanggal}. Perpanjang perannya di Peran & akses.» + «Perpanjang peran» | «{nama} · teacher or staff · their role ended on {tanggal}. Renew it in Roles & access.» + «Renew the role» |
+| `config.persiapan.staf_tanpa_peran` + action | «Guru dan staf yang belum punya peran · {n}» + «Berikan peran di Peran & akses» | «Teachers and staff without a role · {n}» + «Give roles in Roles & access» |
+
+- **Email activation before a role** is answered: Sharon allows it (25 Nov 00:44, my 00:45 adjustment; B7 restates it). These words assume it.
+- **A lapsed role** keeps email sign-in with no capability (B7). «Perpanjang peran» is the only action. A class card is never offered.
+
+## L-76 · PIN recovery · EN
+
+- ID (Sharon's): «Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.»
+- **EN:** «If your school has recently reset your PIN, recover your account by email or ask your school admin.»
+- It is shown on **every** PIN-recovery refusal, never conditioned (B9). Its words are conditional on the reader («Bila …»), never on the account.
+
+## L-99 · the maintenance warning for learners · required
+
+- **With a sitting under way:** `pemeliharaan.pita.asesmen`, **as the builder proposes**. It never says keluar.
+- **With no sitting**, new `pemeliharaan.pita.murid`:
+  - ID: «Selesaikan yang sedang Anda kerjakan sebelum pemeliharaan dimulai. Pekerjaan yang sudah tersimpan tetap aman.»
+  - EN: «Finish what you're doing before maintenance begins. Work that's already saved stays safe.»
+- `pemeliharaan.pita.biasa` («… dan keluar …») stays **for staff only**.
+- **The rule:** no learner line, in any maintenance state, says «keluar» or «sign out».
+
+## No words
+
+L-112, L-114, L-160, L-147, L-126, L-75 (withdrawn), as the builder lists. L-115 is the h1 styling (above).
+
+## Out of AR-B, noted only
+
+`config.menunggu.tanpa_kelas`'s EN says «under Pindah kelas», leaving the section name in ID. The EN page name is «Move a student to another class». **For AR-G**, not here.
