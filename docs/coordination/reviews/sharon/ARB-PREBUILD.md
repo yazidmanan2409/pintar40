@@ -158,3 +158,36 @@ So migration 318 becomes "the teacher reads agree on an override", as the builde
 - **Stated change, accepted:** BOB29-S01 used to assert that a playing video counts. It now asserts that PenjagaSesi reads no media. The inversion follows from my M1.
 - **The noted commit-body slip** («4c…», really 1f7b0f3f) is recorded rather than rewritten. That's right.
 - **L-112 / L-114 is MET in full.**
+
+---
+
+## Build review, finding 2: L-126 / PR-24 (red 6a60a70b, fix cba77573; screen red a0e878d5, fix 8fea36d3) (2026-11-30 ~09:15Z)
+**Migration 313** `20270128100000_every_ai_refusal_records_its_code.sql` (sha256 begins `910970c8fd74`).
+
+**MET:**
+- **The closed list,** with NOT_ENTITLED replacing REFUSED_ENTITLEMENT; the migration stops if step 0 finds a row.
+- **The terminal CHECK** `(selesai_at is null) = (hasil is null)`, and the `tujuan` CHECK, so a non-DRAFTED terminal row keeps no request content.
+- **One place to end a request** (`ai_akhiri`), with every refusal after the row exists recorded and **answered**, not raised. `ai_minta_draf` writes NOT_ENTITLED, and personal data keeps no `tujuan`.
+- **The grants:**
+  - `ai_akhiri`, `ai_cadangkan_tolak` and `ai_minta_tolak` are revoked from everyone, including service_role, so they are called only by definer code;
+  - `ai_catat_tolak`, `ai_cadangkan` and `ai_gagal` are service_role only.
+- **The retry, my spend condition:**
+  - every attempt reserves the worst case again against the school, the per-educator, option and platform ceilings, under the platform row's `FOR UPDATE` lock;
+  - the request ends PROVIDER_FAILED at the third failure, and a fourth reservation is refused;
+  - D03 asserts that what the school has used is **exactly the three settled costs**;
+  - INVALID_OUTPUT ends the request at once.
+- **The replay:** walked and confirmed (D04). The screen half is fixed: an answered refusal forgets the key, and an unknown outcome keeps it (S02). It fixes the older personal-data dead end too. Good.
+- **The plants** (a bare raise for the allowance, the same for the ceiling, the terminal CHECK dropped) run inside the rolled-back transaction, the C3W pattern. That is acceptable.
+
+**The builder's question, the no-row validations: ACCEPTED as pure input-shape**, each checked before any row or call:
+- the key and the lengths;
+- a missing or foreign lesson;
+- AI_TANPA_TUJUAN and AI_TUJUAN_LAIN;
+- **AI_HAK_SUMBER, the requester's own rights attestation left unticked.** That is a missing input, not an entitlement decision.
+
+**Noted for the freeze and promotion:**
+- **The migration writes data:** `selesai_at = dibuat_at` on existing terminal rows, and `tujuan` cleared on refused rows. The staging promotion therefore needs a **step 0 and a BEFORE/AFTER count of `ai_permintaan`** (total, terminal, refused-with-`tujuan`, REFUSED_ENTITLEMENT, expected 0). Production goes through readiness. AI is active nowhere, so the counts are likely 0. Show them.
+- **The full static manifest was last run before its 8 fixes** (961/8, fixed and re-run as 68/68). Acceptance ci will cover it; nothing more is needed from me now.
+- **The stated test changes** (T01/T03/T05/T06/F1/C3, R34, C34–C36, R01, the 312→313 baselines, A2A-L01) are accepted as listed. Each is marked RESTATED in place.
+
+**L-126 is MET.**
