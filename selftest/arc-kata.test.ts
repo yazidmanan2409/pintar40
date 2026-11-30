@@ -9,10 +9,19 @@
  *            and AR-C here: merged, or this branch); a later batch's rule reports its hits without failing, so AR-G's
  *            rules never block AR-C. Plant: «penilaian satu soal» put back into hasil.dikoreksi must be found. Every
  *            allowlisted key still exists and still matches its rule (a stale exception is a finding).
+ *   ARC-K02  ONE VERDICT WORD PER bersertifikasi (ARC-KATA §1, L-33/L-48/L-61/L-74) and L-14 (§2). putusan() in
+ *            src/lib/siklus.ts reads the sitting's own outcome: certifying → LULUS / BELUM / TIDAK_TENTU, otherwise
+ *            CAPAI / BELUM_CAPAI, none for a Pemetaan Awal or a non-certifying result with no mark. Rendered: the chapter
+ *            card says «Selesai · Lulus», «… · Belum lulus», «… · Belum dapat ditentukan», «… · Mencapai target», «… ·
+ *            Belum mencapai target», «Selesai» alone; Hasil Belajar says «Semua bab yang selesai sudah lulus atau mencapai
+ *            target.» only when every finished chapter has a verdict, otherwise «{n} dari {m} bab yang selesai …» with
+ *            «{k} bab yang selesai belum dapat ditentukan.» beside it. Read in the source: the home and «Apa berikutnya»
+ *            derive the word with putusan(), and «Apa berikutnya» says «belum lulus» on a certifying chapter.
  *
  * The file is Daisy's (the words, each rule's scope and each exception's reason); this check and its plant are Second
  * Eye's; Bob decides where it runs (the static set: no new job).
  */
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { allKeys, renderAll, telling, type HleEvent } from "../src/lib/hle";
@@ -111,6 +120,57 @@ export const arcKataTests: SelfTest[] = [
 
       const lapor = [...perAturan].map(([k, n]) => `${k} ${n}`).join(", ") || "none";
       return c.verdict(`${berkas.aturan.length} rules (${tegak.length} enforced: ${[...DITEGAKKAN].join(", ")}) over ${teks.size} keys; the plant refused; later batches report: ${lapor}`);
+    },
+  },
+  {
+    id: "ARC-K02",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",
+        "(async () => {" +
+        '  const { createElement: h } = await import("react");' +
+        '  const { renderToStaticMarkup } = await import("react-dom/server");' +
+        '  const sik = await import("file://" + process.cwd() + "/src/lib/siklus.ts");' +
+        '  const putusan = sik.putusan ?? sik.default?.putusan;' +
+        '  const m = await import("file://" + process.cwd() + "/src/components/siklus/KartuTugas.tsx");' +
+        "  const K = m.default?.default ?? m.default;" +
+        '  const km = await import("file://" + process.cwd() + "/src/components/laporan/KomposisiMurid.tsx");' +
+        "  const KM = km.default?.default ?? km.default;" +
+        "  const tugas = { learning_assignment_id: 't', course_id: 'c', plp_release_id: 'r', subject: 'Matematika', stage: 'SD', grade_label: 'Kelas 5', title: 'Bab 1' };" +
+        "  const posisi = { langkah: 'HASIL', pelajaranSelesai: 3, pelajaranTotal: 3, selesai: true };" +
+        "  const o = (bersertifikasi, lulus) => ({ diagnostik: false, bersertifikasi, lulus });" +
+        "  const kasus = [o(true, true), o(true, false), o(true, null), o(false, true), o(false, false), o(false, null), { diagnostik: true, bersertifikasi: false, lulus: null }, null];" +
+        "  const p = typeof putusan === 'function' ? kasus.map((x) => putusan(x)) : null;" +
+        "  const kartu = (p ?? []).map((target) => renderToStaticMarkup(h(K, { tugas, posisi, locale: 'id', aksi: null, target })));" +
+        "  const bab = (tugas, bersertifikasi, tercapai) => ({ tugas, judul: tugas, keadaan: 'SELESAI', bersertifikasi, tercapai, benar: 5, total: 6, nilai: 0.83, awal: null, ambang: 0.6, bagian: [], ulang: [], gerbang: false, ditarik: false, sertifikat: false, ulang_berjalan: false, dikoreksi: false });" +
+        "  const hb = (bs) => { try { return renderToStaticMarkup(h(KM, { bab: bs, locale: 'id' })); } catch (e) { return 'ERR ' + String(e && e.message || e); } };" +
+        "  const semua = hb([bab('A', true, 'TERCAPAI'), bab('B', false, 'TERCAPAI')]);" +
+        "  const satuTakTentu = hb([bab('A', true, 'TERCAPAI'), bab('B', true, null)]);" +
+        "  process.stdout.write(JSON.stringify({ p, kartu, semua, satuTakTentu }));" +
+        "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], { cwd: repoRoot, encoding: "utf8" });
+      let r: { p: (string | null)[] | null; kartu: string[]; semua: string; satuTakTentu: string } | null = null;
+      try { r = JSON.parse(anak.stdout); } catch { /* reported below */ }
+      if (c.expect(anak.status === 0 && !!r, `could not render: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`) && r) {
+        c.expect(JSON.stringify(r.p) === JSON.stringify(["LULUS", "BELUM", "TIDAK_TENTU", "CAPAI", "BELUM_CAPAI", null, null, null]),
+          `putusan() reads ${JSON.stringify(r.p)}; expected certifying LULUS/BELUM/TIDAK_TENTU, otherwise CAPAI/BELUM_CAPAI, none without a verdict`);
+        const status = (x: string) => (/<span class="pin-tstatus">([\s\S]*?)<\/span>/.exec(x)?.[1] ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+        const harap = ["Selesai · Lulus", "Selesai · Belum lulus", "Selesai · Belum dapat ditentukan", "Selesai · Mencapai target", "Selesai · Belum mencapai target", "Selesai", "Selesai", "Selesai"];
+        const nyata = r.kartu.map(status);
+        c.expect(JSON.stringify(nyata) === JSON.stringify(harap), `the chapter card reads ${JSON.stringify(nyata)}; expected ${JSON.stringify(harap)}`);
+        const teks = (x: string) => x.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+        c.expect(teks(r.semua).includes("Semua bab yang selesai sudah lulus atau mencapai target."),
+          `Hasil Belajar with every finished chapter decided does not say «Semua bab yang selesai sudah lulus atau mencapai target.»: ${teks(r.semua).slice(0, 200)}`);
+        c.expect(!teks(r.satuTakTentu).includes("Semua bab yang selesai") && teks(r.satuTakTentu).includes("1 dari 2 bab yang selesai sudah lulus atau mencapai target.")
+          && teks(r.satuTakTentu).includes("1 bab yang selesai belum dapat ditentukan."),
+          `L-14: with one finished chapter undecided, Hasil Belajar must count it, not say «semua»: ${teks(r.satuTakTentu).slice(0, 240)}`);
+      }
+      const buang = (x: string) => x.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+      const rumah = buang(readFileSync(join(repoRoot, "src/app/belajar/page.tsx"), "utf8"));
+      c.expect(/putusan\(await engine\.outcome\(db, /.test(rumah), "the home derives a finished chapter's word with putusan(), from the sitting's own outcome");
+      const lanjut = buang(readFileSync(join(repoRoot, "src/app/belajar/[tugas]/lanjut/page.tsx"), "utf8"));
+      c.expect(/\.then\(putusan\)/.test(lanjut) && /siklus\.target\.lanjut_belum_lulus/.test(lanjut) && /hasil\.belum_lulus/.test(lanjut),
+        "«Apa berikutnya» derives the word with putusan() and says «belum lulus» on a certifying chapter");
+      return c.verdict("one verdict word per bersertifikasi on the chapter card, Hasil Belajar and «Apa berikutnya»; «semua» only when every finished chapter is decided (L-14)");
     },
   },
 ];
