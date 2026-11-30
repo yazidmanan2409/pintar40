@@ -7969,6 +7969,21 @@
       "proves": "AR-79 AR-B L-134 (Sharon B3; her ruling revised (a), 06:10Z), red first, selftest/arb-l134.test.ts executes against the migrations in a rolled-back A1 world (two hand-ins of the Pemetaan Awal, one then overridden): three plants, each undone and caught: a read carrying the reason (pengerjaan_saya), the override table opened to every signed-in reader, assessment_result_readable without the override check."
     },
     {
+      "id": "L134-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 screens (Daisy's ARB-KATA; Sharon's ruling revised (a)), red first, selftest/arb-l134-layar.test.ts reads the copy table: mengajar.murid1.tujuan_belum_uji and mengajar.cepat.hasil.belum (changed), mengajar.baris.tidak_dihitung and mengajar.murid1.tidak_dihitung.lanjut (new) say Daisy's words in ID and EN; nilai_belum unchanged."
+    },
+    {
+      "id": "L134-S02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 screens (Daisy's ARB-KATA; Sharon's ruling revised (a)), red first, selftest/arb-l134-layar.test.ts executes tidakDapatDihitung (src/lib/pengerjaan-kontrak.ts), susunHasilUjiCepat and susunCatatan: a hand-in whose dihitung is false is marked not countable, never a teacher's own not-counted, an unstarted row or a scored hand-in."
+    },
+    {
+      "id": "L134-S03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 screens (Daisy's ARB-KATA; Sharon's ruling revised (a)), red first, selftest/arb-l134-layar.test.ts reads the source of the learner's record page, the Uji Cepat result page and src/lib/pengajar.ts: Tidak dapat dihitung beside the state and the ordinary next step under the objectives, read from daftarPengerjaan, with no review, reviewer or reason named."
+    },
+    {
       "id": "L142-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-142/L-131 (Sharon B2), red first, selftest/arb-l142.test.ts reads the source: no route on the secret-bearing list (akun/aktivasi, assets/upload-url, assets/read-url, evaluation/assume, masuk/kartu, akun/foto, akun/kartu-kelas) builds a NextResponse JSON or redirect itself; each answers through the one no-store helper (a planted route is caught); /api/akun/aktivasi checks its origin."
