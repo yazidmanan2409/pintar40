@@ -163,3 +163,4 @@
     - output that looks like a key, a command or a URL is shown with a warning.
   - **Credit:** count_tokens proves nothing. With no payment method and auto-reload off, a call without credit fails rather than bills, so the HTTP 400 hard stop is the protection.
   - **pintar-api-runner:** not now. It is reconsidered only if the allowance becomes permanent, and then only as a dispatch-only design: a fine-grained PAT with Actions access only, and the repository excluded from the Claude App.
+- **PR #38 (64a7eb17): Sharon PASS on content** (43b0d32a). Required before merge: ci green from the API. The owner merges; that meets V-2 and check 1. **PR #39 (5ade208c), the runner for check 4:** with Sharon for review, as a draft.
