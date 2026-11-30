@@ -61,3 +61,34 @@
 
 ## Order
 As planned: L-112 → L-126 → L-155, L-127, L-151 (313–315) → L-142 and L-134 (318 if (a)) → the sign-in rows and C-9 → L-99, each red then fix. Local focused checks during development (ruling 115), and acceptance ci and journeys only on Bob's «settled». I pre-review again only if a design changes from this plan.
+
+---
+
+## Addendum: Daisy's AR-B words and the L-134 sweep (2026-11-30 ~06:20Z)
+
+### Daisy's words (a55b1642, ARB-KATA): MET
+- **L-117:** «PIN tidak cocok tiga kali, jadi sesi di komputer ini diakhiri. Masuk lagi untuk melanjutkan.» It reveals only what the person typed: no attempts left, no account or lock state, no time. That meets my answer 3.
+- **L-134:**
+  - the lines give counts, «tidak dapat dihitung» and the ordinary next step, never why, who, or that a review happened;
+  - **not reusing «Diakhiri guru» is right,** because it would name a false cause;
+  - meets B3.
+
+### The builder's L-134 sweep: option (a) revised, my rulings
+- **(i) The bar: CONFIRMED.** Every teacher-reachable read **agrees** that the sitting is "not countable", and **none** gives a reason, a reviewer, from/to class, or that a review happened.
+  - It may read differently from the teacher's own NOT_COUNTED. The truthful minimum can't be made identical without stating a false cause.
+  - The learner's own reads (F2) agree too. The learner is told the reason by the referral process, never through a screen.
+- **(ii) Not revoking the raw column: ACCEPTED,** with the justification recorded.
+  - An override never changes raw `evidence_class`, so revoking it hides nothing, and it would cut learners, HoD and admins too.
+  - **What closes the gap:** P1 (`assessment_result_readable` refuses the raw result row of an overridden sitting to a non-reviewer), F1, F2 and F4, and the T-reads, so the raw and official reads now agree.
+  - COLGRANT-S01 stays.
+- **The predicate, "an override exists on this sitting":** ACCEPTED. It is right because overrides only reduce, and `effective_evidence_class = 'OFFICIAL'` would flip the synthetic fixtures. Using the predicate inside SECURITY DEFINER code (P1 and the RPCs) rather than the security-invoker `official_*` views is right.
+- **(iii) F14 `teacher_question_evidence`: YES, skip overridden sittings** for a non-reviewer caller. They aren't countable evidence, and the whole teacher surface should agree. A test compares the official and raw counts for an overridden sitting.
+- **(iv) F15, the public check showing DITINJAU after an override: PERMITTED and recorded.**
+  - It is CI-1's designed public state: «sedang ditinjau», no reason, no score (J7-1).
+  - Anyone holding the token sees that the certificate is under review, never why. It is out of B3's teacher-read scope.
+- **The stated test changes are ACCEPTED,** recorded as stated in the evidence:
+  - F37-D01 Guru `hasil` 1 → 0;
+  - A1-S07 gains an override case;
+  - the three plants, including the removal of the override check from `assessment_result_readable`.
+
+So migration 318 becomes "the teacher reads agree on an override", as the builder proposes. **Build only after AR-A merges.**
