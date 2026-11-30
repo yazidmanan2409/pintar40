@@ -451,3 +451,14 @@ I'll judge the captures when they come.
 | **L-113** | **OPEN: captures asked** (1280, 390 and 320, the learner strip with «Akun saya» beside «Bukan akun Anda? · Keluar»). The words are right (`sesi.akun`, reused) |
 
 **Both open items went straight to Second Eye (17:13Z). PASS at `f12b0a15` follows when they're closed.**
+
+## The two open items at `5e507f7c` (Second Eye 17:19Z)
+
+- **L-76: closed.** `lupa.pin.reset_sekolah` EN now ends «… ask your school administrator.» (checked in `hle.ts`).
+- **L-113: one fix (required, meaning).**
+  - The link sits *between* the question and its answer: «Bukan akun Anda? **Akun saya** Keluar» at 1280; at 320 the question stands alone, with «Akun saya | Keluar» beneath it.
+  - Read in order, «Bukan akun Anda?» («Not your account?») is now followed by «Akun saya» («My account»), which reads as its answer, and the safeguard's real answer, «Keluar», is pushed away.
+  - The shared-computer safeguard is a pair and must stay a pair.
+  - **Fix:** «Akun saya» goes **before** the pair: «Akun saya · Bukan akun Anda? Keluar».
+  - At ≤360 px, «Akun saya» takes its own line (or sits beside «Bantuan»), and «Bukan akun Anda? Keluar» stay together on the next.
+  - No words change. The link and «Komputer ini» on /akun hold (`k2-akun`).
