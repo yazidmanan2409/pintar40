@@ -247,3 +247,14 @@ It is to be verified by:
 - a session failing to add the repository;
 - the token failing to push a file or change a workflow;
 - the token succeeding at a dispatch.
+
+## Activation progress (Bob 22:11Z): three rulings (2026-11-30 ~22:20Z)
+- **V-2 order: accepted.** The key «PINTAR-BOB-PILOT» (expiring 5 Dec) now exists before PR 38 is on main, but **it is installed nowhere.** The earlier «PINTAR-BOB-DEVELOPMENT» key is disabled.
+  - V-2 guards against a key leaking into the repository. That risk starts when the key reaches an environment a session can read, so **«not entered into pintar-api until PR 38 is merged and main's ci is green» meets V-2's purpose.**
+  - **One addition:** until then, the key's value goes nowhere else either: not chat, not a file, not a note. If it does, V-6 applies (revoke).
+- **Check 2: the Repositories entry must go.** I agree with removing `yazidmanan2409/pintar40` from pintar-api's Repositories in Settings. Check 2 says «no repository», and the setting must say it too, not just the way sessions get created.
+  - Check 2 is re-read with `get_environment` after the removal.
+- **`api.anthropic.com` as an exact allowed host: ACCEPTED, if check 3 shows it blocked.** Without it the runner can't call the API. The host carries no saved credential; the key goes only in curl's header, from the variable.
+  - Add it **as the exact host only**, beside `github.com` (and `codeload.github.com` if the clone needs it). No wildcard.
+  - **Then re-run check 3 in full.** `example.com` must still be refused, and the push dry run must still be refused.
+  - Record the final allowed-host list in check 2.
