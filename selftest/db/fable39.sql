@@ -28,7 +28,8 @@
 --   D2R-H03  POST_TEST: reading_map gives no reasons and no strength verdict; every line is revisit-advice
 --   D2R-H04  STANDALONE, the same, on a sitting with sections below the mark
 --   D2R-H05  both: session_outcome carries the counts and the decision, and no per-objective mastery
---   D2R-H07  both: hasil_koreksi_saya carries no correction reason
+--   D2R-H07  both: hasil_koreksi_saya carries no correction reason; AR-A R1/R2: lulus is sertifikat_hasil_lulus (not without
+--            official evidence), dikonfirmasi is CONFIRMED and not questioned (sertifikat_dipersoalkan)
 --   D2R-H12  PINS: Pemetaan Awal's reading map keeps its levels and reasons; the Uji Cepat's review keeps its explanations
 --   D2R-H14  the disclosure follows the sitting's captured policy, not a later edit of the policy row
 --   D2R-H16  session_answers returns no correctness, key or explanation (by its result type), and none of a finished certifying sitting
@@ -423,6 +424,66 @@ begin
     end if;
     select a.ok, a.detail into v_ok, v_detail from public.assert_public_surface() a;
     if not v_ok then v_probs := selftest.f39_note(v_probs, 'D2R-C04', 'assert_public_surface fails: ' || v_detail); end if;
+
+    -- ═════════════════════════════════════════════════ AR-A (Sharon ARA-VERIFY-9e4c2f7d, R1 and R2), on D2R-H07's read
+    -- R1: fact 2 («Lulus») is the one certifying rule, sertifikat_hasil_lulus (the captured purpose, OFFICIAL evidence, the
+    -- gate, the mark), never a restatement of it. The issued sitting reads lulus; with its evidence reclassified away from
+    -- OFFICIAL it reads not lulus. Each case rolls back (the notes, plpgsql variables, are kept).
+    begin
+      perform selftest.as_user(SISWA);
+      v_j := public.hasil_koreksi_saya(v_post);
+      if (v_j ->> 'lulus') is distinct from 'true' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', format('R1: the issued all-right Uji Penguasaan reads lulus %s, expected true', coalesce(v_j ->> 'lulus', 'null')));
+      end if;
+      perform selftest.as_owner();
+      set local session_replication_role = replica;
+      update public.assessment_sessions set evidence_class = 'PREVIEW' where assessment_sessions.id = v_post;
+      set local session_replication_role = origin;
+      perform selftest.as_user(SISWA);
+      v_j := public.hasil_koreksi_saya(v_post);
+      if (v_j ->> 'lulus') is distinct from 'false' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', format('R1: a certifying sitting without official evidence reads lulus %s, expected false (the pass rule restated, not sertifikat_hasil_lulus)', coalesce(v_j ->> 'lulus', 'null')));
+      end if;
+      raise exception 'f39-ara-r1-batal';
+    exception when others then
+      set local session_replication_role = origin;
+      if sqlerrm <> 'f39-ara-r1-batal' then v_probs := selftest.f39_note(v_probs, 'D2R-H07', 'R1 could not be set up: ' || left(sqlerrm, 160)); end if;
+    end;
+    -- R2: fact 3 («dikonfirmasi») is the latest review CONFIRMED and the certificate not questioned (sertifikat_dipersoalkan,
+    -- as the school's panel reads it). A confirmed passing certificate reads dikonfirmasi; the same review, with the result in
+    -- force then below the mark (questioned by the helper), does not.
+    begin
+      perform selftest.as_owner();
+      set local session_replication_role = replica;
+      insert into public.certificate_reviews (certificate_id, institution_id, session_id, opened_at, opened_by_result_id, previous_result_id,
+          key_correction_id, decided_at, decided_by_person_id, decision, reason)
+        select c.id, c.institution_id, c.session_id, now(), public.hasil_murid_id(v_post), public.hasil_murid_id(v_post),
+               gen_random_uuid(), now(), c.person_id, 'CONFIRMED', 'f39 AR-A R2 (uji)'
+          from public.certificates c where c.id = v_cert;
+      set local session_replication_role = origin;
+      perform selftest.as_user(SISWA);
+      v_j := public.hasil_koreksi_saya(v_post);
+      if (v_j ->> 'dikonfirmasi') is distinct from 'true' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', format('R2: a confirmed, passing certificate reads dikonfirmasi %s, expected true', coalesce(v_j ->> 'dikonfirmasi', 'null')));
+      end if;
+      perform selftest.as_owner();
+      set local session_replication_role = replica;
+      update public.assessment_results set mastery = 0 where assessment_results.id = public.hasil_murid_id(v_post);
+      set local session_replication_role = origin;
+      if not public.sertifikat_dipersoalkan(v_cert) then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', 'R2: the fixture does not make the helper question the certificate (sertifikat_dipersoalkan false)');
+      end if;
+      perform selftest.as_user(SISWA);
+      v_j := public.hasil_koreksi_saya(v_post);
+      if (v_j ->> 'dikonfirmasi') is distinct from 'false' then
+        v_probs := selftest.f39_note(v_probs, 'D2R-H07', format('R2: a confirmed certificate the helper now questions reads dikonfirmasi %s, expected false', coalesce(v_j ->> 'dikonfirmasi', 'null')));
+      end if;
+      raise exception 'f39-ara-r2-batal';
+    exception when others then
+      set local session_replication_role = origin;
+      if sqlerrm <> 'f39-ara-r2-batal' then v_probs := selftest.f39_note(v_probs, 'D2R-H07', 'R2 could not be set up: ' || left(sqlerrm, 160)); end if;
+    end;
+    perform selftest.as_owner();
 
     -- ═════════════════════════════════════════════════ R-e and R-f: recorded, staff-only, on no public surface
     select s.deadline_extended_count into n from public.assessment_sessions s where s.id = v_sa;
