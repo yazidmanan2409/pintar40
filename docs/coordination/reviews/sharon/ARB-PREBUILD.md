@@ -740,3 +740,31 @@ select count(*) as persons_total from public.persons;
   - **Add one case:** an attempted promotion is refused by the trigger. This pins the invariant that the predicate relies on, so if the trigger is ever weakened, this case fails red.
   - required: L134-D01..D05 and the journey K1–K2 green.
 - *Could reasonably have been anticipated:* yes. The rule «overrides reduce only» is the reason I accepted the predicate at 06:20Z, and a fixture forced past the guards can create states that rule forbids. The builder's own journey surfaced it, which is good: a fixture that bypasses a guard can test a state that can never happen.
+
+### Staging step 0 and BEFORE for 317, added to the morning batch (2026-11-30 ~16:30Z)
+- **317 writes no data.** It creates one function and replaces five, with ADR-0021 PUBLIC revokes, and its terminal block checks grants. So **no data step 0 is needed.** It reads `evidence_class_overrides`, and that count is recorded for context.
+
+```sql
+-- 317, BEFORE (read-only, counts and catalogue only)
+select count(*) as overrides_total from public.evidence_class_overrides;
+select p.proname,
+       has_function_privilege('authenticated', p.oid, 'execute') as auth_exec,
+       has_function_privilege('anon', p.oid, 'execute') as anon_exec
+  from pg_proc p
+ where p.pronamespace = 'public'::regnamespace
+   and p.proname in ('assessment_result_readable','daftar_pengerjaan','pengerjaan_saya','riwayat_hasil_sesi',
+                     'teacher_question_evidence','sesi_disisihkan_bagi_saya')
+ order by 1;
+```
+
+- **Expected BEFORE:**
+  - five rows, each with `auth_exec = t` and `anon_exec = f`;
+  - `sesi_disisihkan_bagi_saya` is absent.
+- **Expected AFTER:**
+  - the same five, each still `auth_exec = t` and `anon_exec = f`;
+  - `sesi_disisihkan_bagi_saya` is present, with `auth_exec = f` and `anon_exec = f`;
+  - `overrides_total` unchanged.
+- **If any of the five shows `anon_exec = t` BEFORE,** that is a pre-existing grant. Record it, and don't stop.
+- **Is a 318 expected?** At head 1b2d2f89, AR-B carries **313–317 only.** The plan's «318 if (a)» became 317, because L-134 went in after 316.
+  - The remaining rows (the sign-in rows and C-9, L-99) may add a migration.
+  - If they do, I'll add its queries here when I review it. **Until then, the batch is 313–317.**
