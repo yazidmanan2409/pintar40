@@ -35,3 +35,9 @@
   - verdict: success at 11:55:45Z;
   - guard (sensitive values): success at 11:19:46Z.
 - The PR is open and not merged. **My condition is met. The merge is the owner's.**
+
+## Merged and closed (read from the API at 12:50:38Z)
+- **The merge:** PR 37 was merged at 12:10:07Z as merge commit c9a7203b, by the owner. That commit is main's head.
+- **Main's ci** (run 46416006662, on c9a7203b): completed, success, at 12:47:00Z.
+- **Main's `CLAUDE.md`** now names `ACTIVE-GOVERNANCE.md` (line 6) and carries the restated merges and staging line (line 15).
+- **Closed.**
