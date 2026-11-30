@@ -22,7 +22,8 @@
  *             identity reason alone («already holds an institutional identity here»), never also «already recorded»
  *   L127-D10  C127-1: another person's NIS stays refused, «already recorded at this school»
  *   L127-D11  C127-1: a registered learner linked with a DIFFERENT NIS is refused at validation by the named identity
- *             reason; their recorded NIS is untouched
+ *             reason; their recorded NIS is untouched; and (Sharon d55607db) every NIS row has its identity at that
+ *             school, a planted second writer's orphan row caught
  *   L127-S01  static: no function but the intake's and the NIS table's own reads person_nis, and no certificate,
  *             public-check or card source names it
  */
@@ -120,6 +121,20 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     buka("beda", [baris({ display_name: nama("Lama"), person_id: `${ORANG("Lama")}::text`, nis: "'7777'" })]),
     langkah("d11_cek", "admin", `select public.import_validate(${G("beda")})::text`),
     langkah("d11_nis", null, `select coalesce(string_agg(n.nis, ',' order by n.nis), '') from public.person_nis n where n.person_id = ${ORANG("Lama")}`),
+    // Sharon d55607db: the invariant, every NIS row has its identity at that school; and its plant (a second writer
+    // recording a NIS for Baru, who has none here), undone by its own sub-block
+    langkah("d11_invarian", null, `select (select count(*) from public.person_nis n where not exists (select 1 from public.institutional_identities ii
+        where ii.person_id = n.person_id and ii.institution_id = n.institution_id))::text`),
+    `begin
+       set local session_replication_role = replica;
+       insert into public.person_nis (person_id, institution_id, nis) values (${ORANG("Baru")}, ${SEKOLAH}, '5555');
+       set local session_replication_role = origin;
+       v := v || jsonb_build_object('d11_tanam', (select count(*) from public.person_nis n where not exists (select 1 from public.institutional_identities ii
+        where ii.person_id = n.person_id and ii.institution_id = n.institution_id))::text);
+       raise exception 'undo the plant';
+     exception when others then
+       if sqlerrm <> 'undo the plant' then v := v || jsonb_build_object('d11_tanam', 'ERR:' || sqlerrm); end if;
+     end;`,
     // D08: the plant, in the same transaction
     `begin execute ${validateLama ? `$p$${validateLama}$p$` : "'select 1'"};
        v := v || jsonb_build_object('d08_tanam', ${validateLama ? "'true'" : "'no old definition found'"});
@@ -218,6 +233,9 @@ export const arbL127Tests: SelfTest[] = [
       && !masalah(cek, 1).includes("this NIS is already recorded at this school"),
       `a registered learner linked with a different NIS: ${JSON.stringify(masalah(cek, 1))} (refused at validation, the identity reason)`);
     c.expect(h.d11_nis === "ok:9999", `their recorded NIS: ${h.d11_nis} (9999, untouched)`);
+    // Sharon d55607db: the invariant, and its plant caught
+    c.expect(h.d11_invarian === "ok:0", `NIS rows with no identity for that person at that school: ${h.d11_invarian} (0)`);
+    c.expect(h.d11_tanam === "1", `a second writer's NIS with no identity (planted, undone): ${h.d11_tanam} (1: caught)`);
     return "a registered learner linked with a different NIS is refused at validation by the named identity reason, and their NIS is untouched";
   }),
   {
