@@ -355,3 +355,20 @@ Bob paces the work. The usage allowance is shared by every session.
   - **ci 46341969848 attempt 1: failure**, 02:55:24Z. The red-case db group died at «Start stack» on port 54322 (CI-W54322) before any test or plant ran, and selftest was skipped;
   - **one infra re-run** (attempt 2, failed jobs) is in_progress since 03:14:23Z. It is permitted: the job died before any test body ran.
 - **The freeze needs attempt 2 green, with selftest and the d2r plants actually executed.** A skipped job is not a pass.
+- **`5c7f2f5d`:** ci 46341969848 attempt 2 **success**, 03:39:50Z (Bob read the API at 03:45Z).
+  - **Sharon, 03:57Z: AR-A FINAL PASS at `5c7f2f5d`.**
+    - She read attempt 1's log: every Start stack died on Docker networking, no test body ran, so the re-run is justified.
+    - Attempt 2: d2r 18/18, with d2r-17 and d2r-18 caught.
+    - journeys 46341973059: success.
+    - main is unmoved at `a72203d8`.
+  - **Her merge conditions** (authorisation is the owner's):
+    - a merge commit at `5c7f2f5d`, with the required check;
+    - if main moves: update-branch and prove the diff;
+    - main ci on the merge commit, read from the API.
+    - **Migration 312 triggers `staging.yml`** (its paths include `supabase/migrations/**`; Bob checked), **so the merge IS a staging promotion.** Step 0 and BEFORE come before the merge; her promotion verdict follows the AFTER.
+    - Production: the forked-chain step 0, via readiness.
+  - **Remaining §4:**
+    - Z-UX A1/A2 on `5c7f2f5d` (dispatched at 04:00Z);
+    - Daisy's verification, with the fact-2 before and after strings;
+    - Bob's diff accounting;
+    - then the owner's request.
