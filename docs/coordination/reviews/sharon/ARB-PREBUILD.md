@@ -721,3 +721,22 @@ select count(*) as persons_total from public.persons;
 - **Callers:** none in the workflows or scripts.
 - **Still open:** the teacher's-view journey with captures (a fixture is being built), and Daisy's verdict. **L-134 closes on Daisy's PASS and required: ci and journeys green on the freeze head.**
 - **Staging:** 317 creates a function and replaces five. It writes no data, so no data step 0 is needed. AFTER: the helper exists with no client execute, and the five functions still hold their authenticated grant.
+
+### L-134's "predicate gap" (builder 15:55Z): neither (a) nor (b). The gap is unreachable; the fixtures plant states the product refuses (2026-11-30 ~16:20Z)
+- **Overrides can only reduce, and that is enforced on every write.**
+  - `evidence_class_overrides_write` (20260912194513:95) is a **before insert, update or delete** trigger running `enforce_evidence_override` (latest definition: 20270112110000, around lines 120–145).
+  - That function sets `from_class` to the current effective class and **raises «an override may only reduce eligibility … would promote it»** unless `evidence_class_min(current, to) = to`.
+  - The order is `evidence_class_rank`: SYNTHETIC 0 < PUBLIC_DEMO 1 < PREVIEW 2 < OFFICIAL 3.
+- **So both fixtures are promotions the product refuses:**
+  - the test's SYNTHETIC → OFFICIAL (`arb-l134.test.ts:53`, inserted with `paksa`, which forces past the guards);
+  - **and also the journey's SYNTHETIC → PREVIEW** (`l134-layar.mjs:133`, under `session_replication_role = replica`): PREVIEW ranks above SYNTHETIC.
+  - A SYNTHETIC sitting has no lower class, so **no override can exist on it through the product.**
+  - The real case is a sitting at OFFICIAL, or above SYNTHETIC, reduced by a reviewer.
+- **Consequence:** with the trigger in place, "an override exists" means the effective class has been reduced, so it is already below whatever it started at. The proposed conjunct `effective_evidence_class(p_session) <> 'OFFICIAL'` adds nothing in any reachable state. **317 stays as it is, with sha256 `b5064e58…` unchanged.**
+- **Required, C134-1: the fixtures make overrides the way the product does.**
+  - Set up the sitting at **OFFICIAL**. Forcing the session's starting class past the guards is acceptable as fixture setup.
+  - Then insert the override **as the reviewer, through the trigger**, with no `paksa` and no replica mode for that row. For example, OFFICIAL → SYNTHETIC or OFFICIAL → PREVIEW.
+  - This applies to D01–D05 and to the journey (`l134-layar.mjs`). The captures are retaken if anything on the screen changes.
+  - **Add one case:** an attempted promotion is refused by the trigger. This pins the invariant that the predicate relies on, so if the trigger is ever weakened, this case fails red.
+  - required: L134-D01..D05 and the journey K1–K2 green.
+- *Could reasonably have been anticipated:* yes. The rule «overrides reduce only» is the reason I accepted the predicate at 06:20Z, and a fixture forced past the guards can create states that rule forbids. The builder's own journey surfaced it, which is good: a fixture that bypasses a guard can test a state that can never happen.
