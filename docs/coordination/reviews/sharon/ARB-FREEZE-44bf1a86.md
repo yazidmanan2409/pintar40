@@ -80,3 +80,14 @@ To be completed when they finish.
 - **The journeys running on f8187e32 (46482723635):** their result tells us about everything except the lint fix, but they don't satisfy (4).
 
 **Status: NOT FINAL. ci is red on f8187e32 (lint, 11 errors, all from AR-B).** I'll verify again on the fixed head.
+
+## 7 · Check-in at 18:53:44Z (read from the API)
+- **44bf1a86:**
+  - ci 46482004924: `cancelled` at 18:18:02Z;
+  - journeys 46482007618: `cancelled` at 18:18:06Z.
+  - Both were superseded by the update to f8187e32 and cancelled by concurrency, as Bob said.
+- **f8187e32:**
+  - ci 46482711452: **`failure`** at 18:21:38Z (ESLint, §6);
+  - journeys 46482723635: still in progress.
+- **PR 40's head is still f8187e32.** No fix has been pushed yet.
+- **Status unchanged: NOT FINAL.** I'll re-verify when the lint-fix head lands (§6, requirements 1–4).
