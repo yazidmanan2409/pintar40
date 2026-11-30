@@ -513,3 +513,5 @@ Bob paces the work. The usage allowance is shared by every session.
   - CI 46359938650: J7 A1/A2 succeeded on all 7 walks. The run concluded failure on J1's first step only: a harness gap, outside AR-A.
   - **Found:** Sharon's selftest marker guard (refusing a world-loaded DB) exists only on `claude/audit-79-world` (23a08802), never on main. Sent to Sharon at 09:44Z for classification and placement (proposal: an AR-B test-infra row, or §9).
   - Z-UX fixes its harness (skip the proof on a dispatch; a current probe id).
+- **Sharon, 09:45Z: the selftest guard rides AR-B as a separate row.** `run.ts` refuses before any write unless the host is localhost:54322, and refuses a world-loaded marker; red first; the probe id goes back into main's manifest. Sent to Second Eye.
+  - **C155-1 staging step 0** (Bob, read-only, 09:47Z): `role_assignments` STUDENT total 0, live 0.
