@@ -323,3 +323,33 @@ The first run of `kata-terlarang.json` over main found «classroom card» in two
 - the remaining-pairs line, with the button held at 0;
 - «· dikonfirmasi berbeda» on both rows;
 - NIS only in the refusal sentences on intake.
+
+## L-127 · screens judged (`ar79/ar-b` `d0e46402`, `layar-l127/`), 30 Nov 12:25Z
+
+**Holds:**
+- **«Periksa»:** each pair finding appears once, naming both rows; `nis_terpakai` and `lahir` are on their own lines; row 7 stays under its heading.
+- **The preview:**
+  - the pairs carry `.lahir` and the changed `.tanpa`;
+  - the two choices have equal weight, which is right for a neutral choice;
+  - the remaining-pairs line sits above a disabled approval;
+  - after «Dua orang berbeda», both rows read «· dikonfirmasi berbeda»;
+  - after «hapus baris 4», the approval is enabled.
+- **The mapping:**
+  - «NIS (opsional)» and «Tanggal lahir (opsional)», each with its line, guessed from the headers;
+  - the shared «(opsional)» mark is right.
+- **NIS** appears only in the refusal sentences.
+
+**Three to fix:**
+1. **«6 baris perlu diperbaiki.» above seven named rows (required, truthfulness).**
+   - Rows 1 to 7 are each named, but the count says 6. It seems to count findings or only the later row of a pair.
+   - Count the distinct rows the findings name (here 7), so the number matches what the admin reads.
+   - The words are unchanged.
+2. **A decided pair says «Pilihan ini dicatat.» but not which choice (required, clarity).**
+   - The admin can see it only by finding «· dikonfirmasi berbeda» further down.
+   - Show the chosen option first, then the line: «Dua orang berbeda · Pilihan ini dicatat.»
+   - It reuses the two keys; no new words.
+3. **Row 5 (Tono) has no role label** in the names list, where every other row says «Murid» (`k2-pasangan-390`, `k2-berbeda-320`). Check: either the last row loses its label, or it really has none. Every row should carry its label.
+
+**Not words, not now:**
+- A pair refused by a race reloads to the true state, which is fine; no line is needed.
+- The preview's «Peran» block and the spacing at 390 are for AR-H, as before.
