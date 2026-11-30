@@ -12,8 +12,14 @@
  *   ARB-JAGA-03  (Sharon SG-1) THE HTTP ROUTE: with a local database, a NEXT_PUBLIC_SUPABASE_URL naming a hosted project
  *                (or the local host on another port than the API's 54321) is refused the same way, since the Auth and
  *                service-key writes (akun-terkunci, ci2, dr150b) and the app suites' sign-ins go through it
- *   ARB-JAGA-04  (Sharon's suggestion) ONE TABLE OF ENDPOINTS: every process.env.*URL* read under selftest/ is a variable
- *                in basis-lokal.ts's table, each with its local host and port, so a new endpoint is guarded by default
+ *   ARB-JAGA-04  (Sharon's suggestion; widened for SG-2) ONE TABLE OF ENDPOINTS: every endpoint variable read under
+ *                selftest/ or scripts/dev/ (process.env.X or process.env["X"], in .ts, .mjs, .js and .cjs) is in the one
+ *                table, scripts/dev/titik-lokal.mjs's TITIK_LOKAL, so a new endpoint is guarded by default
+ *   ARB-JAGA-05  (Sharon SG-2) THE PLANT ROUTE: scripts/dev/plants.mjs (and reachability.mjs, which resolves its database the
+ *                same way) checks the URL it actually uses: --db-url, PINTAR_PLANT_DB_URL or DB_URL naming a non-local host,
+ *                the wrong port, or a local database carrying the world marker is refused, exit 3, REFUSED, before its
+ *                first statement; and plants.mjs, reachability.mjs and redcase-local.mjs each ask the guard before they
+ *                first reach psql
  *
  * Each case runs the real runner as a child with `--only` naming no id, so a run that is NOT refused does nothing but
  * print its header and a contract problem: the red case cannot touch a database either.
@@ -122,21 +128,73 @@ export const arbJagaTests: SelfTest[] = [
     id: "ARB-JAGA-04",
     run: async ({ repoRoot }) => {
       const c = new Checks();
-      const guard = readFileSync(join(repoRoot, "selftest", "basis-lokal.ts"), "utf8");
+      // SG-2: the one table lives in a plain module every entry point can import, run by node or by tsx
+      const guard = (() => { try { return readFileSync(join(repoRoot, "scripts", "dev", "titik-lokal.mjs"), "utf8"); } catch { return ""; } })();
       const tabel = /export const TITIK_LOKAL[\s\S]*?\n\};/.exec(guard)?.[0] ?? "";
-      c.expect(tabel !== "", "basis-lokal.ts has no table of the endpoints it guards (TITIK_LOKAL)");
+      c.expect(tabel !== "", "scripts/dev/titik-lokal.mjs has no table of the endpoints it guards (TITIK_LOKAL)");
       const dijaga = new Set([...tabel.matchAll(/^\s*([A-Z][A-Z0-9_]*):/gm)].map((m) => m[1]));
       const dibaca = new Map<string, string>();
       const jalan = (d: string): string[] => readdirSync(d, { withFileTypes: true })
-        .flatMap((e) => e.isDirectory() ? jalan(join(d, e.name)) : /\.(ts|mjs|js)$/.test(e.name) ? [join(d, e.name)] : []);
-      for (const f of jalan(join(repoRoot, "selftest"))) {
-        for (const m of readFileSync(f, "utf8").matchAll(/process\.env\.([A-Z][A-Z0-9_]*URL[A-Z0-9_]*)/g)) {
-          if (!dibaca.has(m[1])) dibaca.set(m[1], f.slice(repoRoot.length + 1));
+        .flatMap((e) => e.isDirectory() ? jalan(join(d, e.name)) : /\.(ts|mjs|js|cjs)$/.test(e.name) ? [join(d, e.name)] : []);
+      for (const f of [...jalan(join(repoRoot, "selftest")), ...jalan(join(repoRoot, "scripts", "dev"))]) {
+        for (const m of readFileSync(f, "utf8").matchAll(/process\.env(?:\.([A-Z][A-Z0-9_]*URL[A-Z0-9_]*)|\[\s*["'`]([A-Z][A-Z0-9_]*URL[A-Z0-9_]*)["'`]\s*\])/g)) {
+          const v = m[1] ?? m[2];
+          if (!dibaca.has(v)) dibaca.set(v, f.slice(repoRoot.length + 1));
         }
       }
       const lepas = [...dibaca].filter(([v]) => !dijaga.has(v));
-      c.expect(lepas.length === 0, `endpoint variables read under selftest/ and not in TITIK_LOKAL: ${lepas.map(([v, f]) => `${v} (${f})`).join(", ")}`);
-      return c.verdict(`reads the source: every endpoint variable read under selftest/ (${[...dibaca.keys()].sort().join(", ")}) is in basis-lokal.ts's TITIK_LOKAL table`);
+      c.expect(lepas.length === 0, `endpoint variables read under selftest/ or scripts/dev/ and not in TITIK_LOKAL: ${lepas.map(([v, f]) => `${v} (${f})`).join(", ")}`);
+      return c.verdict(`reads the source: every endpoint variable read under selftest/ or scripts/dev/ (${[...dibaca.keys()].sort().join(", ")}) is in scripts/dev/titik-lokal.mjs's TITIK_LOKAL table`);
+    },
+  },
+  {
+    id: "ARB-JAGA-05",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const asli = process.env.SUPABASE_DB_URL ?? "";
+      const u = new URL(asli);
+      const kredensial = `${u.protocol}//${u.username}:${u.password}@`;
+      // a plant gate that defines and plants against whatever it was given; a refused run never gets that far
+      const jalankan = (skrip: string, args: string[], env: Record<string, string>) => {
+        const e: NodeJS.ProcessEnv = { ...process.env, PGCONNECT_TIMEOUT: "3", ...env };
+        delete e.PINTAR_PLANT_DB_URL; delete e.DB_URL;
+        Object.assign(e, env);
+        const r = spawnSync(process.execPath, [join(repoRoot, "scripts", "dev", skrip), ...args], { cwd: repoRoot, env: e, encoding: "utf8", timeout: 120_000 });
+        return { kode: r.status, keluaran: `${r.stdout ?? ""}${r.stderr ?? ""}` };
+      };
+      const ditolak = (h: { kode: number | null; keluaran: string }) => h.kode === 3 && /REFUSED/.test(h.keluaran);
+      const kasus: Array<[string, string, string[], Record<string, string>]> = [
+        ["plants.mjs --db-url naming a non-local host", "plants.mjs", ["run", "--gate=db-bob12-gates", `--db-url=${kredensial}10.0.0.1:54322${u.pathname}`], {}],
+        ["plants.mjs with DB_URL naming a hosted project", "plants.mjs", ["run", "--gate=db-bob12-gates"], { DB_URL: `${kredensial}db.abcdefghijklmnop.supabase.co:5432${u.pathname}` }],
+        ["plants.mjs with PINTAR_PLANT_DB_URL on the local host's wrong port", "plants.mjs", ["run", "--gate=db-bob12-gates"], { PINTAR_PLANT_DB_URL: `${kredensial}127.0.0.1:5432${u.pathname}` }],
+        ["reachability.mjs --db-url naming a non-local host", "reachability.mjs", [`--db-url=${kredensial}10.0.0.1:54322${u.pathname}`], {}],
+      ];
+      for (const [nama, skrip, args, env] of kasus) {
+        const h = jalankan(skrip, args, env);
+        c.expect(ditolak(h), `${nama}: exit ${h.kode}, ${h.keluaran.trim().split("\n").slice(0, 2).join(" / ").slice(0, 200)} (exit 3, REFUSED, before its first statement)`);
+      }
+      // the marker, on the local stack: written only if absent, dropped after
+      const ada = psql(asli, "select count(*) from pg_namespace where nspname = 'dunia'").out === "1";
+      if (!ada) {
+        const w = psql(asli, "create schema dunia; create table dunia.penanda (dimuat_pada timestamptz not null default now())");
+        if (c.expect(w.ok, `writing the marker: ${w.out}`)) {
+          try {
+            const h = jalankan("plants.mjs", ["run", "--gate=db-bob12-gates", `--db-url=${asli}`], {});
+            c.expect(ditolak(h), `plants.mjs on the local stack carrying dunia.penanda: exit ${h.kode} (exit 3, REFUSED)`);
+          } finally {
+            psql(asli, "drop schema dunia cascade");
+          }
+        }
+      }
+      // each entry point asks the guard before it first reaches psql
+      for (const skrip of ["plants.mjs", "reachability.mjs", "redcase-local.mjs"]) {
+        const kode = readFileSync(join(repoRoot, "scripts", "dev", skrip), "utf8");
+        const tanya = kode.search(/\btolakanUrl\(/), psqlPertama = kode.search(/spawnSync\(\s*["']psql["']|\bpsql\(\[|\bpsql\(`|\bsh\(/);
+        c.expect(/from "\.\/titik-lokal\.mjs"/.test(kode) && tanya >= 0 && (psqlPertama < 0 || tanya < psqlPertama),
+          `${skrip} asks titik-lokal.mjs's guard before it first reaches psql`);
+      }
+      return c.verdict("executes scripts/dev/plants.mjs and reachability.mjs: a --db-url, DB_URL or PINTAR_PLANT_DB_URL naming a non-local host or the wrong port, or a local database carrying dunia.penanda, is refused with exit 3 before the first statement; and reads the source: plants.mjs, reachability.mjs and redcase-local.mjs ask the guard before they first reach psql");
     },
   },
 ];

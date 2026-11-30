@@ -7719,6 +7719,11 @@
       "proves": "AR-79 AR-B, Sharon SG-1 (her one-table suggestion), red first, selftest/arb-jaga.test.ts reads the source: every process.env.*URL* variable read under selftest/ is in basis-lokal.ts's TITIK_LOKAL table with its local host and port, so a new endpoint is guarded by default or fails here."
     },
     {
+      "id": "ARB-JAGA-05",
+      "runner": "static",
+      "proves": "AR-79 AR-B, Sharon SG-2, red first, selftest/arb-jaga.test.ts executes scripts/dev/plants.mjs and reachability.mjs as children: a --db-url, DB_URL or PINTAR_PLANT_DB_URL naming a non-local host or the wrong port, or a local database carrying dunia.penanda, is refused with exit 3 and REFUSED before the first statement; and reads the source: plants.mjs, reachability.mjs and redcase-local.mjs ask scripts/dev/titik-lokal.mjs's guard before they first reach psql."
+    },
+    {
       "id": "L155-D01",
       "runner": "static",
       "proves": "AR-79 AR-B L-154/L-155 (Sharon's B7, J12-L155-STAFF-CARD.md), red first, selftest/arb-l155.test.ts, executes the intake against the migrations in one rolled-back transaction as the school's admin: import_open with the staff tick (p_staf), validate, confirm, advance; the two people it makes are recorded STAFF in person_kind_records with the school, who and when, each audited (person.kind_recorded), and import_preview reads the choice (staf true)."
