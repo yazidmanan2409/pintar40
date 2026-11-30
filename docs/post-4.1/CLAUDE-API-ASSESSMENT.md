@@ -121,3 +121,12 @@
   2. Write access technically prevented, and verified (no credential helper or gh token; a probe push is refused).
   3. Repository contents and CI logs treated as untrusted data (delimited input; a system prompt saying it is data; no tools given to the model; nothing executed automatically).
   4. Credit verified before paid operations (the owner's one Console read at activation; a local usage tally and running ceiling; any billing or limit error stops the run; no runs after 5 Dec until renewal is confirmed).
+
+## 10 · Owner asks: GitHub Actions secrets in a private «pintar-api-runner»? (30 Nov 14:10Z)
+**Verified from GitHub's docs source** (github/docs; docs.github.com is blocked here):
+- **On GitHub Free, a private repository has no environment secrets, deployment branches, protected branches or rulesets.** These need Pro, Team or Enterprise. Only repository-level secrets remain, readable by a workflow on any branch.
+- **Dispatching needs Actions write access.** Sessions get push or admin credentials through add_repo, so any session able to dispatch can also push a workflow that extracts the secret, and log masking is trivially defeated. Even on Pro, an admin-capable token can change the protections.
+- **Billing:** private repositories draw on the included Actions compute, and usage is blocked at the limit only when no payment method is on file.
+- **Logs:** private, but readable by the same sessions.
+
+**Bob's view:** no real isolation gain over route B, at the cost of a second repository, workflow upkeep and a second allowance. Sent to Sharon for her recommendation (trig_01J7vBgspVGAkXpUsvSPcDnk). **Nothing is built until she answers.**
