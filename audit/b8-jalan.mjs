@@ -180,7 +180,9 @@ await step("J2.20", "a shared computer left idle: warned at four minutes, locked
     await s.page.waitForTimeout(800);
   }
   const akhir = (await s.page.locator('[role="status"]').first().innerText().catch(() => "")).trim();
-  harus(rec, /berakhir/i.test(akhir), `after three wrong PINs the screen says the session has ended («${akhir.slice(0, 100)}»)`);
+  // RESTATED FOR AR-B L-117 (Daisy's ARB-KATA): three wrong PINs say so, in kunci.berakhir.pin's words (the 60-minute
+  // end keeps kunci.berakhir, «… sudah berakhir …»)
+  harus(rec, akhir.includes("PIN tidak cocok tiga kali, jadi sesi di komputer ini diakhiri."), `after three wrong PINs the screen says the session was ended by them («${akhir.slice(0, 100)}»)`);
   await s.page.goto(`${APP}/mengajar`, { waitUntil: "networkidle" });
   harus(rec, jalan(s.page) === "/masuk", `and the next page is ${jalan(s.page)}`);
   await shot(s.page, rec, "tiga-pin");
