@@ -463,3 +463,13 @@ Bob paces the work. The usage allowance is shared by every session.
   - no new ledger finding (AR-B's walk findings are sub-items of AR-B rows, carried in its pre-build).
   - The driver's «no merge, no staging» boundary is superseded **for AR-A only** by ruling 116.
   - Re-armed for 08:00Z.
+- **AR-B targets (owner agreed, 06:30Z), measured at AR-B close from this record:**
+  - one acceptance cycle;
+  - no reopening after the freeze;
+  - no crossings;
+  - no self-inflicted cancelled runs.
+  - **Applied for AR-B:**
+    - Sharon reviews each finding's code during the build, and Z-UX reads the development head locally, so findings come before the freeze;
+    - Second Eye checks each change against its binding text before handing it over;
+    - acceptance runs start only on Bob's «settled»;
+    - Bob checks ls-remote before every instruction and sends no relays of direct exchanges.
