@@ -378,3 +378,11 @@ Bob paces the work. The usage allowance is shared by every session.
     - one migration (`20270127100000`, sha256 `753f8a9a…94f0ea`, recomputed and matching); 312 in all;
     - no `.github`, `.claude`, `CLAUDE.md`, `*-request.txt`, `config.toml` or dependency file.
   - Evidence: `ar79/ar-a-evidence` 5bc5d87a. Daisy sent at 03:58Z; Z-UX dispatched at 04:00Z.
+- **Daisy, 04:03Z: AR-A PASS on `5c7f2f5d`** (`ux-1/daisy-experience` 09a218ce, ARA-KATA §15 and §16).
+  - Only `hasil_koreksi_saya` changed since `9e4c2f7d`, so the word, screen and paper judgements carry over.
+  - R1 and R2: right.
+  - **Optional O-1 to O-3** (state line first; a certificate number per row; the unlabelled number): not taken into AR-A, carried to **AR-G**.
+  - **Her note for Sharon:** R1 can read «5 dari 5 soal · Belum lulus» when the rule fails for a non-score reason. Asked of Sharon at 04:06Z: is it reachable?
+    - If reachable: (a), no verdict word in that case, in a small AR-A re-freeze.
+    - If not: carried to AR-C's one-verdict-word work.
+- **Open before the owner's request:** Sharon's reachability call, and Z-UX A1/A2 on `5c7f2f5d`.
