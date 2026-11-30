@@ -32,7 +32,7 @@
 
 **Not recommended:** agents running unattended against the repository, or anything in CI. A CI job needs a key in GitHub secrets and a workflow change, which is the owner's gate. That adds complexity before value is proven.
 
-**«JJ»:** not yet identified. The owner is asked.
+**JJ:** works on another project, not PINTAR, so out of scope (owner, 30 Nov).
 
 ## 4 · Boundaries this keeps
 - **Synthetic or repository content only.** No learner or real-person data reaches the API (R-3 / ruling 37).
