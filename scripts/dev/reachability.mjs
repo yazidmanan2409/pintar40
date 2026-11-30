@@ -42,6 +42,7 @@
  *   caller_choice  a value the caller invents (a new uuid, an idempotency key)
  */
 import { spawnSync } from "node:child_process";
+import { tolakanUrl } from "./titik-lokal.mjs";
 import { readFileSync, existsSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -58,6 +59,11 @@ const dbUrl = flag("db-url") ?? process.env.PINTAR_PLANT_DB_URL ?? process.env.D
 if (!dbUrl) {
   process.stderr.write("reachability: no database url (--db-url, $DB_URL or $SUPABASE_DB_URL)\n");
   process.exit(1);
+}
+// SG-2 (ARB-JAGA-05): the local stack or a local clone only, refused before the first statement
+{
+  const tolakan = tolakanUrl(dbUrl);
+  if (tolakan) { for (const b of tolakan) process.stderr.write(`${b}\n`); process.exit(3); }
 }
 
 const psql = (sql) => {

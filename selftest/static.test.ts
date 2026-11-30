@@ -75,6 +75,21 @@ import { d2rTests } from "./d2r.test";
 import { ci1Tests } from "./ci1.test";
 import { ci1bTests } from "./ci1b.test";
 import { araTests } from "./ara.test";
+import { arbTests } from "./arb.test";
+import { arbL126Tests } from "./arb-l126.test";
+import { arbL155Tests } from "./arb-l155.test";
+import { arbJagaTests } from "./arb-jaga.test";
+import { arbL155LayarTests } from "./arb-l155-layar.test";
+import { arbL127LayarTests } from "./arb-l127-layar.test";
+import { arbL151Tests } from "./arb-l151.test";
+import { arbL151LayarTests } from "./arb-l151-layar.test";
+import { arbL142Tests } from "./arb-l142.test";
+import { arbL142LayarTests } from "./arb-l142-layar.test";
+import { arbL134Tests } from "./arb-l134.test";
+import { arbL134LayarTests } from "./arb-l134-layar.test";
+import { arbMasukTests } from "./arb-masuk.test";
+import { arbL99Tests } from "./arb-l99.test";
+import { arbL127Tests } from "./arb-l127.test";
 import { zV2Tests } from "./z-v2.test";
 import { zK07Tests } from "./z-k07.test";
 import { zK01Tests } from "./z-k01.test";
@@ -2229,6 +2244,21 @@ export const staticTests: SelfTest[] = [
   ...ci1Tests,
   ...ci1bTests.filter((x) => x.id === "CI1B-K01"),
   ...araTests.filter((x) => x.id === "ARA-K01"),
+  ...arbTests,
+  ...arbL126Tests,
+  ...arbL155Tests,
+  ...arbJagaTests,
+  ...arbL155LayarTests,
+  ...arbL127LayarTests,
+  ...arbL151Tests,
+  ...arbL151LayarTests,
+  ...arbL142Tests,
+  ...arbL142LayarTests,
+  ...arbL134Tests,
+  ...arbL134LayarTests,
+  ...arbMasukTests,
+  ...arbL99Tests,
+  ...arbL127Tests,
   ...zV2Tests,
   ...zK07Tests,
   ...zK01Tests,

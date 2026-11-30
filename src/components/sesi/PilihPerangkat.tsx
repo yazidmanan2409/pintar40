@@ -50,7 +50,8 @@ export default function PilihPerangkat({ locale, awal, tujuan }: { locale: Local
   return (
     <form className="pin-form" onSubmit={simpan} noValidate>
       <h1 className="pin-mh1">{s("perangkat.judul")}</h1>
-      <p className="pin-lede-m">{s("perangkat.lede")}</p>
+      {/* AR-B L-116 (Daisy's ARB-KATA): opened from «Akun saya», the promise to change it there later is not repeated */}
+      <p className="pin-lede-m">{s(tujuan === "/akun" ? "perangkat.lede.dari_akun" : "perangkat.lede")}</p>
       <fieldset className="pin-perangkat">
         <legend className="pin-sr">{s("perangkat.judul")}</legend>
         {pilihan("SHARED", "perangkat.bersama", "perangkat.bersama.arti")}

@@ -30,7 +30,8 @@ export default async function BukaKembali({ searchParams }: { searchParams: Prom
             <PengalihBahasa locale={locale} />
           </div>
           <div className="pin-authbody" data-buka-kembali="">
-            <h1>{s("buka_kembali.judul")}</h1>
+            {/* AR-B L-115 (Daisy): the page's heading, styled as one */}
+            <h1 className="pin-mh1">{s("buka_kembali.judul")}</h1>
             <p className="pin-meta">{s("buka_kembali.arti")}</p>
             {sp.hasil === "terkirim" ? <BarisHasil nada="ok">{s("buka_kembali.terkirim")}</BarisHasil> : null}
             {sp.kode ? <BarisHasil nada="gagal">{s(sp.kode === "ISIAN" ? "buka_kembali.galat.isian" : sp.kode === "TUNGGU" ? "buka_kembali.galat.tunggu" : "buka_kembali.galat.umum")}</BarisHasil> : null}

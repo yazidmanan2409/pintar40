@@ -63,7 +63,7 @@ const AWAL = [
      on conflict (sekolah) do update set opsi = excluded.opsi, aktif = true, jatah = excluded.jatah, mulai = excluded.mulai, berakhir = null;`,
   langkah("t_minta", "guru", `select set_config('c1.t_minta', (public.ai_minta_draf(${G("d1")}, ${PELAJARAN}, 'Budi membeli lima apel di pasar.',
       'Membandingkan pecahan', 2, 'c3-satu', true) ->> 'permintaan'), true)`),
-  langkah("t_coba", null, `select set_config('c1.t_coba', public.ai_cadangkan(current_setting('c1.t_minta')::uuid)::text, true)`),
+  langkah("t_coba", null, `select set_config('c1.t_coba', (public.ai_cadangkan(current_setting('c1.t_minta')::uuid) ->> 'percobaan'), true)`),
   langkah("t_kirim", null, `select public.ai_tandai_kirim(current_setting('c1.t_coba')::uuid)::text`),
   `perform set_config('c1.z', ${soalZ}::text, true);
    perform set_config('c1.x', ${soalKe(1)}::text, true); perform set_config('c1.y', ${soalKe(2)}::text, true);`,
@@ -189,6 +189,8 @@ delete from public.ai_opsi where id in (select opsi from public.ai_hak_sekolah w
 delete from public.ai_hak_sekolah where sekolah in (${s});
 commit;`;
 }
+/** ai_cadangkan as one statement that raises PR220 <kode> on a refusal it answered (AR-B L-126), for the race */
+const CADANG = (m: string) => `select case when r ->> 'ok' = 'true' then r ->> 'percobaan' else public.ai_tolak(r ->> 'kode')::text end from (select public.ai_cadangkan('${m}') as r) s`;
 const coba = `create or replace function pg_temp.coba(p_sql text) returns text language plpgsql as $f$
 declare v text; d text; st text;
 begin execute p_sql into v; return 'ok:' || coalesce(v, '');
@@ -247,7 +249,9 @@ export const c3wC3Tests: SelfTest[] = [
         if (!c.expect(r.status === 0, `the ledger world (${urutan}): ${r.stderr}`)) return;
         try {
           const [a, b] = urutan === "AB" ? [m1, m2] : [m2, m1];
-          const ras = await balapan(`select public.ai_cadangkan('${a}')`, `select public.ai_cadangkan('${b}')`);
+          // RESTATED FOR AR-B L-126 (stated): ai_cadangkan answers a refusal (and records it) instead of raising; the race
+          // turns an answered refusal back into its PR220 so «reserved» and «refused AI_JATAH_HABIS» read as before
+          const ras = await balapan(CADANG(a), CADANG(b));
           const n = psql(`select count(*) from public.ai_percobaan where permintaan in ('${m1}', '${m2}')`).stdout.trim();
           if (tanam) {
             c.expect(ras.satu.ok && ras.dua.ok && n === "2", `the plant (the three row locks removed) did not let both through: ${ras.satu.ok}/${ras.dua.ok}, ${n} attempts`);
@@ -270,13 +274,19 @@ export const c3wC3Tests: SelfTest[] = [
       } catch (e) { c.expect(false, `the plant could not be set: ${(e as Error).message}`); } finally { for (const p of pulih.reverse()) p(); }
       // a retry is its own attempt; the third is the last
       const sk = randomUUID(), op = randomUUID(), m = randomUUID();
-      const r = psql(`begin; ${dunia2(tag + "u", [{ id: sk, opsi: op, jatah: 100000, plafon: 1000000000, minta: [m] }])} ${coba}
-        select string_agg(pg_temp.coba($$select public.ai_cadangkan('${m}')::text$$) ~ '^ok:' || '', ',') from generate_series(1, 3);
-        select pg_temp.coba($$select public.ai_cadangkan('${m}')::text$$);
+      // RESTATED FOR AR-B L-126 (stated): the world is committed first and removed after (a refusal now records on the
+      // request row), and the fourth is ANSWERED {ok: false, kode: AI_GAGAL}, recorded PROVIDER_FAILED
+      psql(`begin; ${dunia2(tag + "u", [{ id: sk, opsi: op, jatah: 100000, plafon: 1000000000, minta: [m] }])} commit;`);
+      const r = psql(`begin; ${coba}
+        select string_agg((pg_temp.coba($$select (public.ai_cadangkan('${m}') ->> 'ok')$$) = 'ok:true')::text, ',') from generate_series(1, 3);
+        select pg_temp.coba($$select (public.ai_cadangkan('${m}') ->> 'kode')$$);
+        select coalesce(hasil, 'null') from public.ai_permintaan where id = '${m}';
         select count(distinct id) from public.ai_percobaan where permintaan = '${m}';
         rollback;`);
-      const [tiga, keempat, beda] = r.stdout.trim().split("\n");
-      c.expect(tiga === "true,true,true" && keempat === "PR220:AI_GAGAL" && beda === "3",
+      psql(hapus2([sk]));
+      const [tiga, kode4, hasil4, beda] = r.stdout.trim().split("\n");
+      const keempat = `${kode4}|${hasil4}`;
+      c.expect(tiga === "true,true,true" && keempat === "ok:AI_GAGAL|PROVIDER_FAILED" && beda === "3",
         `three retries: ${tiga}; a fourth: ${keempat}; distinct attempts: ${beda} (each its own reservation; the fourth refused AI_GAGAL)`);
       } finally { if (!adaPlafon) psql("delete from public.ai_plafon_platform"); }
       return c.verdict("executes ai_cadangkan on two real connections at an allowance of exactly one worst case, in both orders: the second waits on the school's row and is refused AI_JATAH_HABIS, one attempt reserved; with its three row locks removed (planted, then restored) both are reserved; a retry is its own attempt and the fourth is refused AI_GAGAL");
@@ -290,14 +300,20 @@ export const c3wC3Tests: SelfTest[] = [
       const tag = Date.now().toString(36);
       const A = { id: randomUUID(), opsi: randomUUID(), jatah: 420, plafon: 420, minta: [randomUUID(), randomUUID(), randomUUID()] };
       const B = { id: randomUUID(), opsi: randomUUID(), jatah: 210, plafon: 210, minta: [randomUUID()] };
-      const r = psql(`begin; ${dunia2(tag, [A, B])} ${coba}
-        select pg_temp.coba($$select public.ai_cadangkan('${A.minta[0]}')::text$$) ~ '^ok:';
-        select pg_temp.coba($$select public.ai_cadangkan('${A.minta[1]}')::text$$) ~ '^ok:';
-        select pg_temp.coba($$select public.ai_cadangkan('${A.minta[2]}')::text$$);
-        select pg_temp.coba($$select public.ai_cadangkan('${B.minta[0]}')::text$$) ~ '^ok:';
+      // RESTATED FOR AR-B L-126 (stated): committed world, probes in their own transaction, a refusal answered; the
+      // platform singleton removed again if this test made it (as C34 does)
+      const adaPlafon = psql("select count(*) from public.ai_plafon_platform").stdout.trim() !== "0";
+      psql(`begin; ${dunia2(tag, [A, B])} commit;`);
+      const r = psql(`begin; ${coba}
+        select pg_temp.coba($$select public.ai_cadangkan('${A.minta[0]}') ->> 'ok'$$) = 'ok:true';
+        select pg_temp.coba($$select public.ai_cadangkan('${A.minta[1]}') ->> 'ok'$$) = 'ok:true';
+        select 'PR220:' || (public.ai_cadangkan('${A.minta[2]}') ->> 'kode');
+        select pg_temp.coba($$select public.ai_cadangkan('${B.minta[0]}') ->> 'ok'$$) = 'ok:true';
         select string_agg((m.sekolah::text = '${A.id}' and p.opsi = '${A.opsi}' or m.sekolah::text = '${B.id}' and p.opsi = '${B.opsi}')::text, ',')
           from public.ai_percobaan p join public.ai_permintaan m on m.id = p.permintaan where m.sekolah in ('${A.id}', '${B.id}');
         rollback;`);
+      psql(hapus2([A.id, B.id]));
+      if (!adaPlafon) psql("delete from public.ai_plafon_platform");
       if (!c.expect(r.status === 0, `the ledger world: ${r.stderr}`)) return c.verdict("");
       const [a1, a2, a3, b1, rute] = r.stdout.trim().split("\n");
       c.expect(a1 === "t" && a2 === "t" && a3 === "PR220:AI_JATAH_HABIS", `school A's three requests: ${a1}, ${a2}, ${a3} (two reserved, the third AI_JATAH_HABIS)`);
@@ -313,7 +329,8 @@ export const c3wC3Tests: SelfTest[] = [
       const c = new Checks();
       const h = skenario(c, repoRoot);
       if (!c.expect(h !== null, "the scenario did not run")) return c.verdict("");
-      c.expect(/^PR220:AI_(TIDAK_TERSEDIA|HAK_BERAKHIR)$|^ok:\{"ok": false, "kode": "AI_(TIDAK_TERSEDIA|HAK_BERAKHIR)"\}$/.test(h!.c36_minta ?? ""),
+      // RESTATED FOR AR-B L-126 (stated): the refusal is now recorded, so its answer carries the request it wrote
+      c.expect(/^PR220:AI_(TIDAK_TERSEDIA|HAK_BERAKHIR)$|^ok:\{"ok": false, "kode": "AI_(TIDAK_TERSEDIA|HAK_BERAKHIR)"(, "permintaan": "[0-9a-f-]{36}")?\}$/.test(h!.c36_minta ?? ""),
         `a new request with the entitlement off: ${h!.c36_minta} (refused AI_TIDAK_TERSEDIA)`);
       c.expect(h!.c36_x === "ok:ACCEPTED" && h!.c36_y === "ok:EDITED" && h!.c36_z === "ok:DELETED", `deciding with the entitlement off: ${h!.c36_x}, ${h!.c36_y}, ${h!.c36_z} (ACCEPTED, EDITED, DELETED)`);
       c.expect(h!.c36_asal === "ok:ACCEPTED:false:Uji Stub,EDITED:true:Uji Stub", `the provenance the teacher reads: ${h!.c36_asal} (the kept two, the edit seen, the option's display name)`);

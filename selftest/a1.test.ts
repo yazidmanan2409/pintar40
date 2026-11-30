@@ -64,18 +64,18 @@ function siapkan(repoRoot: string): string | null {
 }
 
 // ------------------------------------------------------------------ the scenario's own language
-const q = (s: string) => `$q$${s}$q$`;
+export const q = (s: string) => `$q$${s}$q$`;
 /** An id the world recorded: a1.<name> (people are u_<name> and p_<name>, sittings s_<name>). */
-const G = (k: string) => `current_setting('a1.${k}')::uuid`;
+export const G = (k: string) => `current_setting('a1.${k}')::uuid`;
 /** One probe: as the person `siapa` (the database owner, with no signed-in actor, when null) run `sql`; kept. */
-const langkah = (k: string, siapa: string | null, sql: string) =>
+export const langkah = (k: string, siapa: string | null, sql: string) =>
   `v := v || jsonb_build_object('${k}', pg_temp.a1(${siapa ? G(`u_${siapa}`) : "null"}, ${q(sql)}));`;
 /** A learner of the class, by name. */
-const murid = (nama: string) => `perform pg_temp.a1_murid('${nama}');`;
+export const murid = (nama: string) => `perform pg_temp.a1_murid('${nama}');`;
 /** That learner starts an assessment and answers its first `n` questions correctly. */
-const mulai = (nama: string, aa: "aa_pre" | "aa_post", n: number) => `perform pg_temp.a1_mulai('${nama}', ${G(aa)}, ${n});`;
+export const mulai = (nama: string, aa: "aa_pre" | "aa_post", n: number) => `perform pg_temp.a1_mulai('${nama}', ${G(aa)}, ${n});`;
 /** A fixture's own correction of a clock or a state, past the guards (the harness, never a product path). */
-const paksa = (sql: string) => `set local session_replication_role = replica; execute ${q(sql)}; set local session_replication_role = origin;`;
+export const paksa = (sql: string) => `set local session_replication_role = replica; execute ${q(sql)}; set local session_replication_role = origin;`;
 /** The learner's next answer to the last question of a sitting. */
 const jawab = (sesi: string, seq: number) => {
   const pi = `(select p.id from public.presented_items p where p.session_id = ${G(sesi)} order by p.position desc limit 1)`;
@@ -190,7 +190,7 @@ rollback;
 `;
 }
 
-function jalankan(c: Checks, repoRoot: string, badan: string[]): Record<string, string> | null {
+export function jalankan(c: Checks, repoRoot: string, badan: string[]): Record<string, string> | null {
   const gagal = siapkan(repoRoot);
   if (!c.expect(gagal === null, gagal ?? "")) return null;
   const r = spawnSync("psql", ["-v", "ON_ERROR_STOP=1", "-At", "-c", skenario(badan), db()], { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
@@ -206,7 +206,7 @@ function jalankan(c: Checks, repoRoot: string, badan: string[]): Record<string, 
 
 const TAK_BOLEH = "PR170:SITTING_NOT_ALLOWED";
 const tambah = (sesi: string, menit = 10, alasan = ALASAN) => `select public.tambah_waktu_pengerjaan(${G(sesi)}, ${menit}, '${alasan}') ->> 'ok'`;
-const akhiri = (sesi: string, cara: string, alasan = ALASAN) => `select public.akhiri_pengerjaan(${G(sesi)}, '${cara}', '${alasan}') ->> 'status'`;
+export const akhiri = (sesi: string, cara: string, alasan = ALASAN) => `select public.akhiri_pengerjaan(${G(sesi)}, '${cara}', '${alasan}') ->> 'status'`;
 const audit = (aksi: string, sesi: string, lagi = "true") =>
   `select count(*) from public.audit_log l where l.action = '${aksi}' and l.target_id = (${G(sesi)})::text and ${lagi}`;
 const jadwal = `select public.pengerjaan_tutup_terjadwal(1000) ->> 'ok'`;

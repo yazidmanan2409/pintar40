@@ -1,0 +1,88 @@
+{
+  "tag": "hbijc",
+  "pekerjaan": "73277c9d-b08f-4bbf-8f16-b3bf9b0ff459",
+  "langkah": [
+    {
+      "id": "L151-K1",
+      "judul": "«Periksa»: a zero-width and a bidi-override name are each refused in their own sentence",
+      "verdict": "PASS",
+      "catatan": [
+        "ok import_open: f86219ab-10e7-4e5d-ad09-a1d69dce6f1c",
+        "ok 1280: row 1 refused in its own sentence",
+        "ok 1280: row 2 refused in its own sentence",
+        "ok 1280: «2 baris perlu diperbaiki.»",
+        "ok 1280: nothing scrolls sideways",
+        "ok 390: row 1 refused in its own sentence",
+        "ok 390: row 2 refused in its own sentence",
+        "ok 390: «2 baris perlu diperbaiki.»",
+        "ok 390: nothing scrolls sideways",
+        "ok 320: row 1 refused in its own sentence",
+        "ok 320: row 2 refused in its own sentence",
+        "ok 320: «2 baris perlu diperbaiki.»",
+        "ok 320: nothing scrolls sideways"
+      ],
+      "shots": [
+        "k1-tolak-1280.png",
+        "k1-tolak-390.png",
+        "k1-tolak-320.png"
+      ]
+    },
+    {
+      "id": "L151-K2",
+      "judul": "the preview: «Citra 123 <b>» flagged as text, «Nama ini benar», the count above a held approval; then «Catat»",
+      "verdict": "PASS",
+      "catatan": [
+        "ok import_open: 73277c9d-b08f-4bbf-8f16-b3bf9b0ff459",
+        "ok import_validate: ok (flagged, not refused)",
+        "ok 1280: the flag names «Citra 123 <b> hbijc» as text",
+        "ok 1280: no <b> element on the page (the name stays text)",
+        "ok 1280: one «Nama ini benar»",
+        "ok 1280: «1 nama yang ditandai belum diperiksa.» above the approval",
+        "ok 1280: the approval is held",
+        "ok 1280: nothing scrolls sideways",
+        "ok 390: the flag names «Citra 123 <b> hbijc» as text",
+        "ok 390: no <b> element on the page (the name stays text)",
+        "ok 390: one «Nama ini benar»",
+        "ok 390: «1 nama yang ditandai belum diperiksa.» above the approval",
+        "ok 390: the approval is held",
+        "ok 390: nothing scrolls sideways",
+        "ok 320: the flag names «Citra 123 <b> hbijc» as text",
+        "ok 320: no <b> element on the page (the name stays text)",
+        "ok 320: one «Nama ini benar»",
+        "ok 320: «1 nama yang ditandai belum diperiksa.» above the approval",
+        "ok 320: the approval is held",
+        "ok 320: nothing scrolls sideways",
+        "ok after «Nama ini benar»: «Nama ini benar · Pilihan ini dicatat.», none left",
+        "ok the approval is free",
+        "ok the person is recorded with the name exactly as written (1)"
+      ],
+      "shots": [
+        "k2-tanda-1280.png",
+        "k2-tanda-390.png",
+        "k2-tanda-320.png",
+        "k2-benar-320.png"
+      ]
+    },
+    {
+      "id": "L151-K3",
+      "judul": "Aktivasi lists the recorded «Citra 123 <b> …» as text",
+      "verdict": "PASS",
+      "catatan": [
+        "ok 1280: «Citra 123 <b> hbijc» listed as text",
+        "ok 1280: no <b> element on the page",
+        "ok 1280: nothing scrolls sideways",
+        "ok 390: «Citra 123 <b> hbijc» listed as text",
+        "ok 390: no <b> element on the page",
+        "ok 390: nothing scrolls sideways",
+        "ok 320: «Citra 123 <b> hbijc» listed as text",
+        "ok 320: no <b> element on the page",
+        "ok 320: nothing scrolls sideways"
+      ],
+      "shots": [
+        "k3-aktivasi-1280.png",
+        "k3-aktivasi-390.png",
+        "k3-aktivasi-320.png"
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseService } from "@/lib/supabase/service";
 import { alamatKlien, fetchBerpenerus } from "@/lib/auth-forwarding";
 import { asalSendiri, masukDenganKartu, type HasilRuteKartu } from "@/lib/kartu-masuk";
+import { jawab as jawabRahasia } from "@/app/api/aktifkan/_jawab";
 import { tujuanMasuk } from "@/app/masuk/actions";
 import { keluarPerangkatIni } from "@/lib/keluar";
 import { catatAkuntabilitas, normalPengenal } from "@/app/api/_akuntabilitas/catat";
@@ -86,8 +87,7 @@ export async function POST(request: NextRequest) {
   return jawab(hasil);
 }
 
-function jawab(h: HasilRuteKartu): NextResponse {
-  const headers: Record<string, string> = { "cache-control": "no-store" };
-  if (h.retryAfter) headers["retry-after"] = String(h.retryAfter);
-  return NextResponse.json(h.body, { status: h.status, headers });
+// AR-B L-142: the one no-store helper, not a private copy of it
+function jawab(h: HasilRuteKartu) {
+  return jawabRahasia({ status: h.status, body: h.body, retryAfter: h.retryAfter });
 }

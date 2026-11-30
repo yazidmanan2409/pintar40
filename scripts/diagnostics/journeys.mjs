@@ -251,7 +251,8 @@ async function j10() {
 
   // The issuance route exists; nothing calls it. Call it as the learner would have to.
   const issue = await http("/api/certificates/issue", {
-    jar: L.jar, method: "POST", body: JSON.stringify({ session_id: session }), headers: { "content-type": "application/json" },
+    // P-142-1: a learner's browser sends its own Origin; without it the proxy's origin check answers first (403)
+    jar: L.jar, method: "POST", body: JSON.stringify({ session_id: session }), headers: { "content-type": "application/json", origin: BASE },
   });
   step("POST /api/certificates/issue as the learner (the route no page calls)", "issued",
     `status=${issue.status} body=${issue.body.slice(0, 120)}`, /issued/.test(issue.body));

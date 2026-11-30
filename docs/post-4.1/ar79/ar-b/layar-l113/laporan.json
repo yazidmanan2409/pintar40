@@ -1,0 +1,58 @@
+{
+  "langkah": [
+    {
+      "id": "L113-K1",
+      "judul": "the learner strip: «Akun saya» beside «Bukan akun Anda? · Keluar», in plain sight at 1280, 390 and 320 px",
+      "verdict": "PASS",
+      "catatan": [
+        "ok 1280: the strip has one «Akun saya» link to /akun",
+        "ok 1280: «Akun saya» is on screen",
+        "ok 1280: «Bukan akun Anda?» is on screen",
+        "ok 1280: «Keluar» is on screen",
+        "ok 1280: nothing scrolls sideways",
+        "ok 1280: «Bukan akun Anda?» and «Keluar» sit together on one row",
+        "ok 1280: «Akun saya» comes first (before the pair, on its row)",
+        "ok 390: the strip has one «Akun saya» link to /akun",
+        "ok 390: «Akun saya» is on screen",
+        "ok 390: «Bukan akun Anda?» is on screen",
+        "ok 390: «Keluar» is on screen",
+        "ok 390: nothing scrolls sideways",
+        "ok 390: «Bukan akun Anda?» and «Keluar» sit together on one row",
+        "ok 390: «Akun saya» comes first (before the pair, on its row)",
+        "ok 320: the strip has one «Akun saya» link to /akun",
+        "ok 320: «Akun saya» is on screen",
+        "ok 320: «Bukan akun Anda?» is on screen",
+        "ok 320: «Keluar» is on screen",
+        "ok 320: nothing scrolls sideways",
+        "ok 320: «Bukan akun Anda?» and «Keluar» sit together on one row",
+        "ok 320: «Akun saya» comes first (its own line above the pair)"
+      ],
+      "shots": [
+        "k1-strip-1280.png",
+        "k1-strip-390.png",
+        "k1-strip-320.png"
+      ]
+    },
+    {
+      "id": "L113-K2",
+      "judul": "the link leads to /akun, which shows «Komputer ini» with its change link",
+      "verdict": "PASS",
+      "catatan": [
+        "ok 1280: /akun shows «Komputer ini»",
+        "ok 1280: with its change link",
+        "ok 1280: nothing scrolls sideways",
+        "ok 390: /akun shows «Komputer ini»",
+        "ok 390: with its change link",
+        "ok 390: nothing scrolls sideways",
+        "ok 320: /akun shows «Komputer ini»",
+        "ok 320: with its change link",
+        "ok 320: nothing scrolls sideways"
+      ],
+      "shots": [
+        "k2-akun-1280.png",
+        "k2-akun-390.png",
+        "k2-akun-320.png"
+      ]
+    }
+  ]
+}

@@ -157,7 +157,10 @@ export default async function HasilUjiCepat({
               sel: [
                 <span key="k" className={KEADAAN[m.keadaan].badge} data-keadaan={m.keadaan}>{s(KEADAAN[m.keadaan].kunci)}</span>,
                 m.nilai === null
-                  ? <span key="n" className="pin-cepat-tanpa">{m.keadaan === "sudah" ? s("mengajar.cepat.hasil.nilai_belum") : "—"}</span>
+                  // AR-B L-134: a hand-in the database says cannot be counted says so, never why
+                  ? <span key="n" className="pin-cepat-tanpa" {...(m.tidakDihitung ? { "data-tidak-dihitung": "" } : {})}>
+                      {m.tidakDihitung ? s("mengajar.baris.tidak_dihitung") : m.keadaan === "sudah" ? s("mengajar.cepat.hasil.nilai_belum") : "—"}
+                    </span>
                   : <span key="n" className="pin-num">{format.percent(m.nilai, locale)}</span>,
               ],
             }))}

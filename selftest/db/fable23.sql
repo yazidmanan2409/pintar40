@@ -19,10 +19,12 @@
 --            card session can provision nobody, review nothing, administer no school, and is no Admin platform
 --   F23-C06  EDUCATOR AS LEARNER IS INTACT (J9): a Guru who is enrolled keeps one EMAIL account and holds Belajar and
 --            Mengajar
---   F23-C07  ROLE TRANSITIONS: a Guru not yet activated whose role is revoked (revoke_role, with its reason) and a
---            person whose role has expired are no longer staff, so Aktivasi offers a card and the card is granted;
---            once either holds the card, granting a staff role again is refused (42501 STAFF_ROLE_FOR_CARD), so the
---            card never carries a staff role in either direction
+--   F23-C07  ROLE TRANSITIONS (RESTATED FOR AR-B L-155, Sharon's answer 7): a Guru not yet activated whose role is
+--            revoked (revoke_role, with its reason) and a person whose role has expired are STILL refused a card
+--            (Aktivasi boleh_kartu false; activation 42501 CARD_FOR_STAFF); only an admin's audited reclassification to
+--            learner (reklasifikasi_orang, with a reason) makes them card-eligible, and the card is then granted; once
+--            either holds the card, granting a staff role again is refused (42501 STAFF_ROLE_FOR_CARD), so the card never
+--            carries a staff role in either direction
 --   F23-W01  ONE STEP, ONE TRANSACTION (W1.13): langkah_konten moves the whole tree as the caller (items, lessons,
 --            modules, the course; the approver stamped on each); a step refused at its LAST table (the course) leaves
 --            items, lessons and modules exactly where they were, never a mixed tree
@@ -377,6 +379,19 @@ begin
         v_probs := selftest.f23_note(v_probs, 'F23-C07', format('before the revocation Aktivasi says boleh_kartu %s for the Guru', v_b));
       end if;
       perform public.revoke_role(v_ra, 'Tidak lagi mengajar; menjadi murid');
+      -- RESTATED FOR AR-B L-155: a lapsed role alone is still refused a card
+      for r in select * from (values (v_bekas, '9100000071', 'the revoked Guru'), (v_habis, '9100000072', 'the expired Guru')) as t(p, kartu, siapa) loop
+        select w.boleh_kartu into v_b from public.persons_awaiting_account() w where w.person_id = r.p;
+        if v_b is distinct from false then
+          v_probs := selftest.f23_note(v_probs, 'F23-C07', format('with only the role lapsed, Aktivasi says boleh_kartu %s for %s', v_b, r.siapa));
+        end if;
+        v_err := selftest.f23_raised(format('select * from public.authorize_account_activation(%L::uuid, %L, %L, %L)',
+          r.p, 'CLASSROOM_CARD', 'card-' || r.kartu || '@cards.synthetic.pintar.test', r.kartu));
+        if v_err is distinct from '42501 CARD_FOR_STAFF' then
+          v_probs := selftest.f23_note(v_probs, 'F23-C07', format('with only the role lapsed, a card for %s answered %s', r.siapa, coalesce(v_err, 'a grant')));
+        end if;
+        perform public.reklasifikasi_orang(r.p, 'LEARNER', 'Tidak lagi mengajar; menjadi murid');
+      end loop;
       for r in select * from (values (v_bekas, '9100000071', 'the revoked Guru'), (v_habis, '9100000072', 'the expired Guru')) as t(p, kartu, siapa) loop
         select w.boleh_kartu into v_b from public.persons_awaiting_account() w where w.person_id = r.p;
         if v_b is distinct from true then
@@ -844,9 +859,10 @@ begin
         'no person in the seeded world holds a class card and a staff role; card 7001''s session can provision nobody, '
           || 'review nothing, administer no school, is no Admin platform and is offered nobody to activate',
         'the enrolled Guru holds exactly one EMAIL account and, through it, Belajar and Mengajar',
-        'a Guru whose role was revoked (with its reason) and a person whose role expired are offered a card and granted '
-          || 'it; once either holds the card, a Guru role is refused 42501 STAFF_ROLE_FOR_CARD; neither card holder holds '
-          || 'a staff role',
+        'a Guru whose role was revoked (with its reason) and a person whose role expired are still refused a card '
+          || '(boleh_kartu false, 42501 CARD_FOR_STAFF); after an admin''s audited reclassification to learner they are '
+          || 'offered a card and granted it; once either holds the card, a Guru role is refused 42501 STAFF_ROLE_FOR_CARD; '
+          || 'neither card holder holds a staff role',
         'langkah_konten approves the whole tree as the head of department, every item, lesson, module and the course '
           || 'stamped with them; a step refused at the course leaves items, lessons and modules IN_REVIEW, never mixed',
         'kembalikan_paket by the head of department with a reason moves the whole tree to VALIDATION_FAILED and records '

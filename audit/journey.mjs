@@ -618,10 +618,13 @@ await step("S10", "the school admin makes a class card for one student by clicki
   const baris = a.locator("li.pin-akt-orang", { hasText: "Ani Murid" }).first();
   if (!(await baris.count())) { rec.verdict = "FAIL"; return `Ani is not listed on Aktivasi: ${(await bodyText(a)).slice(0, 300)}`; }
   await baris.getByRole("button", { name: "Buat kartu kelas", exact: true }).click();
-  await baris.locator("strong.pin-num").nth(1).waitFor({ timeout: SLOW });
-  const [nomor, pin] = await baris.locator("strong.pin-num").allInnerTexts();
+  // RESTATED FOR AR-B L-142: the row says «Kartu dibuat · PIN-nya ada di lembar kartu.» and shows no PIN; the card's
+  // number and PIN are on the card sheet, once (the golden school's walk reads it the same way)
+  const lembarAni = a.locator(".pin-akt-lembar li.pin-akt-kartu").filter({ hasText: "Ani Murid" }).first();
+  await lembarAni.waitFor({ timeout: SLOW });
+  const [nomor, pin] = await lembarAni.locator("dd.pin-num").evaluateAll((ds) => ds.map((d) => (d.textContent ?? "").trim()));
   rec.shots.push(await shot(a, "aktivasi-kartu-ani"));
-  if (!/^\d{10}$/.test(nomor ?? "") || !/^\d{6}$/.test(pin ?? "")) { rec.verdict = "FAIL"; return `the row reads: ${norm(await baris.innerText()).slice(0, 200)}`; }
+  if (!/^\d{10}$/.test(nomor ?? "") || !/^\d{6}$/.test(pin ?? "")) { rec.verdict = "FAIL"; return `the card sheet reads: ${norm(await lembarAni.innerText()).slice(0, 200)}`; }
   card = { number: nomor, pin };
   return `card made by clicking on Ani's row (number ${nomor.length} digits, PIN ${pin.length} digits)`;
 });
@@ -4043,8 +4046,10 @@ await step("S26d", "two chapters: Gita, part-way through Bab 1, finds her home c
   const barisGita = a.locator("li.pin-akt-orang", { hasText: "Gita Murid" }).first();
   if (!(await barisGita.count())) { rec.verdict = "FAIL"; notes.push("Gita is not listed on Aktivasi"); return notes.join("; "); }
   await barisGita.getByRole("button", { name: "Buat kartu kelas", exact: true }).click();
-  await barisGita.locator("strong.pin-num").nth(1).waitFor({ timeout: SLOW });
-  const [nomor, pin] = await barisGita.locator("strong.pin-num").allInnerTexts();
+  // RESTATED FOR AR-B L-142: the number and PIN are read from the card sheet, never the row
+  const lembarGita = a.locator(".pin-akt-lembar li.pin-akt-kartu").filter({ hasText: "Gita Murid" }).first();
+  await lembarGita.waitFor({ timeout: SLOW });
+  const [nomor, pin] = await lembarGita.locator("dd.pin-num").evaluateAll((ds) => ds.map((d) => (d.textContent ?? "").trim()));
 
   // 6. Gita: Bab 1's Pemetaan Awal, then its first lesson to the last page
   const sc = await ctx();

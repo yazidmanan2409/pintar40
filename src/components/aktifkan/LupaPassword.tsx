@@ -34,6 +34,21 @@ type Layar =
 
 type Fokus = "judul" | "nama" | "kode" | "id" | "pin" | null;
 
+/**
+ * AR-B L-76 (C-9; Sharon B9; Daisy's ARB-KATA): PIN RECOVERY'S REFUSAL, AND SHARON'S LINE UNDER IT, EVERY TIME. Whoever
+ * is refused may be someone whose school has just reset their PIN, so the way on (email, or the school's admin) is
+ * said under every refusal alike. It takes the refusal's sentence and nothing else, so nothing about the account,
+ * or why it was refused, can decide whether the line is shown.
+ */
+export function PesanPemulihanPin({ locale, teks, tunggu }: { locale: Locale; teks: string; tunggu: boolean }) {
+  return (
+    <>
+      <p className={tunggu ? "pin-msg pin-msg-note" : "pin-msg pin-msg-err"} role="alert" id="pin-err">{teks}</p>
+      <p className="pin-rute" data-l76="">{t("lupa.pin.reset_sekolah", "public", { locale })}</p>
+    </>
+  );
+}
+
 export default function LupaPassword({ locale, aturan, idAwal = null }: { locale: Locale; aturan: AturanPassword; idAwal?: string | null }) {
   const s = (k: HleEvent) => t(k, "public", { locale });
   const siap = useSiap();
@@ -282,7 +297,7 @@ export default function LupaPassword({ locale, aturan, idAwal = null }: { locale
           readOnly={layar.sibuk} aria-invalid={salah ? "true" : undefined} aria-describedby={layar.pesan ? "pin-err" : undefined} required
         />
         {layar.pesan ? (
-          <p className={layar.pesan.tunggu ? "pin-msg pin-msg-note" : "pin-msg pin-msg-err"} role="alert" id="pin-err">{layar.pesan.teks}</p>
+          <PesanPemulihanPin locale={locale} teks={layar.pesan.teks} tunggu={layar.pesan.tunggu} />
         ) : null}
 
         {catatan}

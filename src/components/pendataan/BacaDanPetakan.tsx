@@ -139,13 +139,17 @@ export default function BacaDanPetakan({
               const kini = peta[m];
               const nilai = !kini ? "" : kini.jenis === "kolom" ? `k:${kini.kolom}` : `t:${kini.nilai}`;
               const tetap = pilihanTetap[m];
+              // AR-B L-127: NIS and the birth date carry Daisy's own label and what each is for, tied to the field
+              const kolomL127 = m === "nis" || m === "lahir";
               return (
                 <div key={m}>
                   <dt>
-                    <label htmlFor={`pin-medan-${m}`}>{s(`pendataan.medan.${m}`)}</label>
+                    <label htmlFor={`pin-medan-${m}`}>{kolomL127 ? `${s(`pendataan.kolom.${m}`)} ${s("bentuk.opsional")}` : s(`pendataan.medan.${m}`)}</label>
                   </dt>
                   <dd>
-                    <select id={`pin-medan-${m}`} value={nilai} onChange={(e) => ubah(m, e.target.value)}>
+                    {kolomL127 ? <p className="pin-meta" id={`pin-medan-${m}-arti`}>{s(`pendataan.kolom.${m}.arti`)}</p> : null}
+                    <select id={`pin-medan-${m}`} value={nilai} onChange={(e) => ubah(m, e.target.value)}
+                      aria-describedby={kolomL127 ? `pin-medan-${m}-arti` : undefined}>
                       <option value="">{s("pendataan.peta.tidak")}</option>
                       <optgroup label={s("pendataan.peta.kolom")}>
                         {kisi.kepala.map((h, i) => (
@@ -195,6 +199,8 @@ export default function BacaDanPetakan({
           <form action={aksi}>
             <input type="hidden" name="institusi" value={institusi} />
             <input type="hidden" name="baris" value={JSON.stringify(baris)} />
+            {/* AR-B L-155: the tick is staff-ness, and the server records it (import_open's p_staf, person_kind_records) */}
+            <input type="hidden" name="staf" value={tanpaKelas ? "1" : "0"} />
             <TombolKirim className="pin-btn pin-primary pin-go pin-data-btn" disabled={!siap} sibuk={s("tombol.memproses")}>
               {s("pendataan.peta.lanjut")}
             </TombolKirim>
