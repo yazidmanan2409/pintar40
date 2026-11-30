@@ -12,3 +12,10 @@
 |---|---|---|---|---|---|
 | 29 Nov 22:00 – 23:59 (30 Nov 05:00–06:59 WIB) | ~25 | ~36 (4 of them resume messages) | ~15 | 3 | AR-A from pre-build to candidate; approximate, counted after the fact |
 | 30 Nov 00:00 – (07:00 WIB –) | running | | | 1 (Z-UX: the 23:38Z correction arrived 21 min late) | the coordination rule is applied: decide, don't forward |
+
+**Observed 30 Nov (morning):** 3 crossings, all with Z-UX.
+1. An instruction arrived 21 min late.
+2. A dispatch cancelled the run that instruction meant to protect (the workflow's per-branch concurrency).
+3. An acknowledgement was considered, and not sent.
+
+The waste is **stale messages, not only many messages.** This leads to P2 in PROPOSAL-3.

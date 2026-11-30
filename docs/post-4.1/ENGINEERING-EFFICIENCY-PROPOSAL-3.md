@@ -49,7 +49,14 @@ Source: Bob's own outgoing and incoming messages, ~~30 Nov 22:00–23:40Z~~ **29
 
 ## 2 · H: the proposed change
 
-Three rules, with no tool, no code and no configuration:
+Two principles first (owner, 30 Nov), then three rules. There is no tool, no code and no configuration.
+
+- **P1 · Send only what matters.** No message unless it gives new information, requires action, changes a decision or fulfils a governance requirement. No acknowledgements, no repeated instructions, no forwarding for its own sake.
+- **P2 · State what the message assumes.** A message that tells someone to act names the state it assumes: the sha, the run id, or the gate. Before acting, the recipient checks that state is still current, which is one cheap read. If it isn't, the recipient acts on the current state and says so once.
+
+  This addresses the 30 Nov crossings: an instruction arrived 21 minutes late, and a CI dispatch cancelled the run that instruction meant to protect.
+
+The three rules:
 
 1. **Direct lines for specialist-to-specialist exchanges.**
    - Each session gets the team directory (four session ids, recorded in `BOB-RESUME.md`).
