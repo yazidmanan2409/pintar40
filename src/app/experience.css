@@ -3023,8 +3023,10 @@ a.pin-tautan { display: inline-flex; align-items: center; column-gap: var(--spac
 .pin-jaga {
   /* W3.14 (Daisy, IdleWarning): attention, not error — the attention ground and the clock, at the top, in the flow.
      E3 #3 (Daisy): kept in view while the page is scrolled (sticky, never fixed), below the shell's own sticky bar,
-     so a person who has scrolled while reading still sees it; it never takes focus */
-  position: sticky; top: var(--space-2); z-index: var(--z-sticky);
+     so a person who has scrolled while reading still sees it; it never takes focus.
+     AR-B L-114: it lies ABOVE the welcome tour (its scrim is 40, its ring and card 41), so the warning is never hidden
+     under a tour nobody is answering; still below a modal (--z-modal) */
+  position: sticky; top: var(--space-2); z-index: 42;
   display: grid; grid-template-columns: var(--icon-md) minmax(0, 1fr); column-gap: var(--space-3); align-items: start;
   margin: var(--space-3) auto; max-width: var(--measure-read); padding: var(--space-4) var(--space-5);
   background: var(--status-attention-soft); color: var(--ink-1); border: 0; border-radius: var(--radius-lg);
