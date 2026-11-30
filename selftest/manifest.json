@@ -7909,6 +7909,21 @@
       "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts exercises src/lib/ekspor-aman.ts selAman (= + - @ TAB CR prefixed, RFC 4180 quoting) and reads the source: every CSV or spreadsheet writer calls it or is listed with why it carries no person data."
     },
     {
+      "id": "L151-S03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 screen half (Daisy ARB-KATA), red first, selftest/arb-l151-layar.test.ts reads the copy table: pendataan.masalah.nama_karakter and pendataan.periksa_nama (.benar, .sisa) say Daisy's words, ID and EN."
+    },
+    {
+      "id": "L151-S04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 screen half (Daisy ARB-KATA), red first, selftest/arb-l151-layar.test.ts reads the contract: a name with invisible or control characters is refused in its own \u00abBaris {a}\u00bb sentence."
+    },
+    {
+      "id": "L151-S05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 screen half (Daisy ARB-KATA), red first, selftest/arb-l151-layar.test.ts reads the source of the intake page: each flagged name says why with its name as text and \u00abNama ini benar\u00bb (import_benarkan_nama); a checked one is recorded; periksa_nama.sisa above \u00abYa, catat orang-orang ini\u00bb, held while it or the pairs' count is open."
+    },
+    {
       "id": "L155-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-155 static, selftest/arb-l155.test.ts, reads the catalogue (pg_proc prosrc): no function but the helper itself reads memegang_peran_staf, and every one of the twelve card-context functions reads boleh_kartu_kelas."
