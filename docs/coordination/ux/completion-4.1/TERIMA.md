@@ -216,3 +216,4 @@
 - 30 Nov 10:37Z · Bob: «kamu» placed in AR-G with L-158. → Its words go into AR-G's KATA.
 - 30 Nov 10:49Z · Second Eye: aktivasi.intro and kelas.arti EN fixed at e311585d (checked: no «classroom card» left; the staff sentence restored).
 - 30 Nov 11:47Z · Bob (the owner): a direct line to Second Eye (session_01LhA2NxHQmzZtsAheG5XsiM); copy Bob only on a freeze PASS/FAIL, an unsettled disagreement, or something for the owner; state the assumed head in each message.
+- 30 Nov 16:06Z · The builder: the L-134 next-step rule built at 1b2d2f89 (latest Uji Penguasaan hand-in only; L134-S02 tests both orders). → Waiting for the Uji Penguasaan capture I asked for at 16:01Z.
