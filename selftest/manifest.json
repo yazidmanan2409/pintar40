@@ -8009,6 +8009,11 @@
       "proves": "AR-79 AR-B L-117 (Daisy's ARB-KATA; Sharon), red first, selftest/arb-masuk.test.ts reads the copy table, runs bacaJawabanBuka and reads /api/sesi/buka and LayarTerkunci: three wrong PINs say kunci.berakhir.pin in Daisy's words, every other end kunci.berakhir unchanged; the route and the reader pass on PIN_GAGAL alone."
     },
     {
+      "id": "L76-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-76 (C-9; Sharon B9; Daisy's ARB-KATA), red first, selftest/arb-masuk.test.ts renders PIN recovery's refusal (PesanPemulihanPin in src/components/aktifkan/LupaPassword.tsx) for each of STATUS_LUPA_PIN's refusal codes and a broken connection, in both languages: Sharon's line lupa.pin.reset_sekolah is shown once under every refusal, conditioned on nothing but a refusal being shown; the route, periksaPinPemulihan and recovery_by_pin are unchanged."
+    },
+    {
       "id": "L113-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-113 (Daisy's ARB-KATA), red first, selftest/arb-masuk.test.ts renders src/components/BarisSesi.tsx for a learner and a staff member in both languages and reads src/app/akun/page.tsx: a learner's strip links «Akun saya» (sesi.akun) to /akun beside «Bukan akun Anda? · Keluar»; the staff strip keeps one door (its menu); /akun reads sesi_periksa before the learner's return and draws «Komputer ini» for a learner on a declared computer; the stale STAFF ONLY comment is gone."

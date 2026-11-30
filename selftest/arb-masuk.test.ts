@@ -18,6 +18,9 @@
  *             read of the answer catches it; without the plant it reads alasan PIN_GAGAL
  *   L117-S01  the route, its reader and the lock screen: /api/sesi/buka passes on PIN_GAGAL only, bacaJawabanBuka keeps
  *             it as a closed value, LayarTerkunci says kunci.berakhir.pin for it and kunci.berakhir otherwise; Daisy's words
+ *   L76-S01   (C-9; Sharon B9; Daisy's ARB-KATA §L-76) PIN recovery: Sharon's line (lupa.pin.reset_sekolah) is shown
+ *             once under EVERY refusal, rendered for each of the route's refusal codes and a broken connection, never
+ *             conditioned on the code or on whether a reset happened (the component takes no code)
  *   L113-A01  the same, over the running app: an email learner's /akun shows «Komputer ini» linking
  *             /perangkat?lanjut=%2Fakun, and the strip links /akun; a class card's /akun does not show the block
  */
@@ -58,6 +61,52 @@ end $tanam$;
 `;
 
 export const arbMasukTests: SelfTest[] = [
+  {
+    id: "L76-S01",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const KATA: [string, string] = ["Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.",
+        "If your school has recently reset your PIN, recover your account by email or ask your school admin."];
+      c.expect(kata("lupa.pin.reset_sekolah", "id") === KATA[0] && kata("lupa.pin.reset_sekolah", "en") === KATA[1],
+        `lupa.pin.reset_sekolah says Sharon's and Daisy's words: «${kata("lupa.pin.reset_sekolah", "id")}» / «${kata("lupa.pin.reset_sekolah", "en")}»`);
+      const { STATUS_LUPA_PIN } = await import(pathToFileURL(join(repoRoot, "src/lib/aktivasi-kontrak.ts")).href);
+      const kode = [...Object.keys(STATUS_LUPA_PIN), "PUTUS"];
+      c.expect(["ID_TIDAK_SAH", "PIN_KOSONG", "PIN_TIDAK_COCOK", "PIN_TERKUNCI", "PIN_DITANGGUHKAN", "PIN_TUNGGU", "AKUN_BELUM_AKTIF", "LAYANAN_TIDAK_TERSEDIA"].every((k) => kode.includes(k)),
+        `the route's refusal codes: ${kode.join(", ")}`);
+      const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",
+        "(async () => {" +
+        '  const { createElement: h } = await import("react");' +
+        '  const { renderToStaticMarkup } = await import("react-dom/server");' +
+        '  const { t } = await import("file://" + process.cwd() + "/src/lib/hle.ts");' +
+        '  const j = await import("file://" + process.cwd() + "/src/components/aktifkan/jawaban.ts");' +
+        '  const m = await import("file://" + process.cwd() + "/src/components/aktifkan/LupaPassword.tsx");' +
+        "  const P = m.PesanPemulihanPin ?? m.default?.PesanPemulihanPin;" +
+        "  if (!P) throw new Error('LupaPassword has no PesanPemulihanPin');" +
+        "  const out = {};" +
+        `  for (const locale of ["id", "en"]) for (const kode of ${JSON.stringify(kode)}) {` +
+        "    const s = (k) => t(k, 'learner', { locale });" +
+        "    const g = { kode, tunggu: 60, ref: null, alasan: [], langkah: [] };" +
+        "    out[locale + ':' + kode] = renderToStaticMarkup(h(P, { locale, teks: j.kalimat(g, s, locale), tunggu: j.menunggu(g) }));" +
+        "  }" +
+        "  process.stdout.write(JSON.stringify(out));" +
+        "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], { cwd: repoRoot, encoding: "utf8" });
+      let html: Record<string, string> = {};
+      try { html = JSON.parse(anak.stdout); } catch { /* reported below */ }
+      if (c.expect(anak.status === 0, `the refusal could not be rendered: ${(anak.stderr || "").split("\n").slice(0, 2).join(" ")}`)) {
+        for (const [k, x] of Object.entries(html)) {
+          const [locale] = k.split(":") as ["id" | "en"];
+          const n = x.split(kata("lupa.pin.reset_sekolah", locale)).length - 1;
+          c.expect(n === 1, `${k}: Sharon's line is shown ${n} time(s)`);
+        }
+      }
+      const src = baca(repoRoot, "src/components/aktifkan/LupaPassword.tsx");
+      const komponen = src.slice(src.indexOf("export function PesanPemulihanPin"), src.indexOf("export default function LupaPassword"));
+      c.expect(komponen.length > 0 && !/\bkode\b|reset_required|diatur|keEmail/.test(komponen), "the line is conditioned on nothing but a refusal being shown");
+      c.expect(/\{layar\.pesan \? \(\s*<PesanPemulihanPin locale=\{locale\} teks=\{layar\.pesan\.teks\} tunggu=\{layar\.pesan\.tunggu\} \/>/.test(src),
+        "the PIN step shows the refusal through PesanPemulihanPin whenever there is one");
+      return c.verdict("renders PIN recovery's refusal for each of the route's refusal codes and a broken connection, in both languages, and reads LupaPassword: Sharon's line is shown once under every refusal, conditioned on nothing but a refusal being shown");
+    },
+  },
   {
     id: "L117-D01",
     requires: ["db"],
