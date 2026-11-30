@@ -103,3 +103,15 @@
   - **she recommends the owner's own machine first.**
 - **V-2 is taken now regardless:** the `kunci-anthropic` guard rule rides AR-B.
 - **Owner to choose:** route A (his machine) or route B (pintar-api variable with V-1 to V-6).
+
+## 9 · Owner's decision: route B, owner as owner not operator (30 Nov 14:05Z)
+- **Route A is rejected:** it needs the owner for routine runs.
+- **Requirements:** one-time setup; the team uses it independently; secure credentials; no paid spend beyond the credit; no new infrastructure; no lowering of standards.
+- **Route B is preferred,** with **V-1 to V-6 implemented and verified before activation.** A better supported option with stronger isolation may be proposed.
+- **Bob's proposal, now with Sharon:**
+  - B as a service: no repository is attached to pintar-api sessions, so there is no push path;
+  - team sessions start one for an approved use, which relaxes K-1;
+  - one reviewed curl script per use;
+  - verification before activation.
+- **Alternative weighed:** a GitHub Actions secret. Bob leans against it: CI use is forbidden, workflow changes are an owner gate, and run logs are public on this repository.
+- **Outcome:** awaiting Sharon's recommendation and checklist; then one recommendation goes to the owner.
