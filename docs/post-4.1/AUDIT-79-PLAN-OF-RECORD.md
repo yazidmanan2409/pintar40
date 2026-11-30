@@ -505,3 +505,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - Carried into AR-C: AR-A's `sertifikat.fakta.keputusan.BELUM` EN «Not passed» → the binding «Not passed yet» (AR-C owns the verdict words).
   - Open for the builder in AR-C: confirm that a schedule close scores the saved answers.
 - **Tooling, 07:5xZ:** GitHub is now reached via `gh api` (REST) only; the MCP GitHub tools are retired.
+- **AR-A CLOSED on staging** (08:20Z).
+  - Main ci 46375641545: **success**, 08:19:11Z (Bob, `gh api`).
+  - Staging at 312, with Sharon's PASS. Ledger updated.
+  - Open outside AR-A: Z-UX's J1 cause, its report due.

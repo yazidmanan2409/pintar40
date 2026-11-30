@@ -849,3 +849,18 @@ Throttled and reduced motion: everything reached, nothing seen. **EN holds**, bu
 | L-158 (J1-1) | The tour's register is adult («Anda», «penguasaan», «keasliannya lewat tautan») for a 9-year-old SD learner | H | J1 | Improvement | — | Daisy proposes an SD register. **Whether SD learner pages use «kamu» is a voice and policy decision: OD-3, the owner's**, with Daisy's recommendation (yes). AR-79 does the plain-word changes that need no decision |
 | L-159 (J1-2) | The tour card's text is clipped at 320 | G | J1 | Improvement | — | Visual pass |
 | L-160 (J1-3) | A wrong card PIN stays in the field | F | J1 | Improvement | — | ~~Clear and focus it~~ **Daisy (`b71e77c5`, TINJAUAN-AR79-PLAN §6): clear the PIN, keep the card number, focus the card number** (cursor at the end, nothing selected). The older rule holds: CARD_NOT_MATCHED also covers a wrong number, so focusing the PIN would imply «your card is right». The same for the wait message and a CI-2 lock, so nothing is distinguishable. Optional: the password path clears the same way |
+
+## AR-A closure (30 Nov 2026)
+
+**AR-A CLOSED on staging.**
+- **Fixed:** L-16, L-44, L-66, L-68, L-70, L-82, L-86, L-103, L-106, L-107, L-108 and L-109.
+- **Merged:** PR #36, merge commit `c2261dcd` (candidate `a1536604`, owner ruling 116).
+- **Main ci 46375641545: success** (08:19:11Z, from the API).
+- **Staging** 311 → 312 (run 46375641610: success; BEFORE and AFTER in the plan of record). Sharon's promotion verdict: PASS.
+- **Production:** untouched at 111. PR-22 stays open; the forked-chain step 0 goes through readiness.
+- **Fixed within AR-A, not ledger rows:**
+  - the S21j print-integrity regression (ruling 110);
+  - rulings 112–114 (no verdict on a non-score failure; the confirmed line about the result; never on a non-valid certificate).
+- **Carried:**
+  - Daisy's O-1 to O-3 go to AR-G;
+  - the EN «Not passed» → «Not passed yet» goes to AR-C.
