@@ -237,3 +237,5 @@ Three test faults went red tonight. Each was a test depending on something it di
 | **Carried to AR-79** (Sharon, 26 Nov: non-blocking for CI-1b) | the non-PDF part of the fail-closed sweep (catch → pass, empty-text matches, absent-file guards) across the journey scripts; `journey.mjs`'s 65 swallowed waits; a static check that the certificate's print parts render only on its page | each is done in AR-79 with red first. CI-1b's candidate is `145bd8dc` |
 
 **The lesson:** a passing run is evidence only for the order, time and data it ran with. Tests pin each of these or are independent of them. (Also: a run result is quoted only from the API's conclusion, plan of record §3d.)
+
+- **CI-W54322 recurrence, 30 Nov 02:55Z** (ci 46341969848 on `ar79/ar-a` `5c7f2f5d`): bob50, d2r and zr1 failed «Start stack» with 0.0.0.0:54322 already in use, and the retry failed the same way. One permitted re-run. Still OPEN as a test-reliability item.

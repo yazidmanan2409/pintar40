@@ -350,3 +350,8 @@ Bob paces the work. The usage allowance is shared by every session.
   - She accepts the Asesmen Mandiri fact-2 consequence.
   - **Required:** ci 46341969848 and journeys 46341973059 green, then the freeze at exactly `5c7f2f5d`. ci was in_progress when Bob read it at 02:41Z.
   - Daisy gets the fact-2 before and after strings.
+- **`5c7f2f5d`** (Bob read the API at 03:18Z):
+  - journeys 46341973059: success, 03:09:52Z (Second Eye's read);
+  - **ci 46341969848 attempt 1: failure**, 02:55:24Z. The red-case db group died at «Start stack» on port 54322 (CI-W54322) before any test or plant ran, and selftest was skipped;
+  - **one infra re-run** (attempt 2, failed jobs) is in_progress since 03:14:23Z. It is permitted: the job died before any test body ran.
+- **The freeze needs attempt 2 green, with selftest and the d2r plants actually executed.** A skipped job is not a pass.
