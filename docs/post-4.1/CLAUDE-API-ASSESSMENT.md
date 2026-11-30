@@ -164,3 +164,14 @@
   - **Credit:** count_tokens proves nothing. With no payment method and auto-reload off, a call without credit fails rather than bills, so the HTTP 400 hard stop is the protection.
   - **pintar-api-runner:** not now. It is reconsidered only if the allowance becomes permanent, and then only as a dispatch-only design: a fine-grained PAT with Actions access only, and the repository excluded from the Claude App.
 - **PR #38 (64a7eb17): Sharon PASS on content** (43b0d32a). Required before merge: ci green from the API. The owner merges; that meets V-2 and check 1. **PR #39 (5ade208c), the runner for check 4:** with Sharon for review, as a draft.
+- **15:51Z: both ready for the owner's merge.**
+  - **PR #38** at 64a7eb17: ci 19/19 green, Sharon full PASS (6e56c279).
+  - **PR #39** at 3774b581: ci 19/19 green (run 46446022666), and Sharon finds C39-1 MET (6e56c279). The C39-1 commits are red first 63330d77, then fix cbdd185d.
+  - **Activation order after the merges:**
+    1. check 1 on main;
+    2. check 2 (get_environment);
+    3. the owner enters the key once;
+    4. check 3, in a fresh runner;
+    5. check 5, K-2, with the owner's Console read;
+    6. check 6, the owner's one Console confirmation;
+    7. check 7, the first triage run.
