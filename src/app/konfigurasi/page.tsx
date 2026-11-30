@@ -727,6 +727,12 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
     ? persiapanSekolah(struktur.rows, (assignments ?? []) as PeranTerbaca[],
         new Map((nodes ?? []).map((n) => [n.id as string, ((n as { jalur?: string[] }).jalur ?? []) as string[]])), new Date().valueOf(), nTanpaKelas)
     : null;
+  // AR-B L-155 (Daisy's ARB-KATA): the school's teachers and staff with no live role (none yet, or ended), from
+  // staf_menunggu_peran; a reader who may not provision there is refused by the database and sees no line
+  const { data: stafTanpaPeranRows } = sekolahStruktur && persiapan
+    ? await supabase.rpc("staf_menunggu_peran", { p_school: sekolahStruktur.id })
+    : { data: null };
+  const nStafTanpaPeran = Array.isArray(stafTanpaPeranRows) ? stafTanpaPeranRows.length : 0;
   // D-101(e): one School Admin is never an error; a second is recommended quietly, as recovery cover
   const satuAdmin = sekolahStruktur
     ? jumlahAdminSekolah((assignments ?? []) as Array<PeranTerbaca & { institution_id: string | null; person_id: string }>,
@@ -992,6 +998,12 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                   </li>
                 ))}
               </ul>
+              {nStafTanpaPeran > 0 ? (
+                <p className="mt-3 text-sm text-ink-1" data-staf-tanpa-peran="">
+                  {sl("config.persiapan.staf_tanpa_peran").replace("{n}", String(nStafTanpaPeran))}{" · "}
+                  <a href={alamatBagian("roles")} className={tautanTempat}>{sl("config.persiapan.staf_tanpa_peran.cara")}</a>
+                </p>
+              ) : null}
               {satuAdmin ? <p className="mt-3 text-sm text-ink-2">{sl("config.persiapan.admin_kedua")}</p> : null}
             </section>
           ) : null}

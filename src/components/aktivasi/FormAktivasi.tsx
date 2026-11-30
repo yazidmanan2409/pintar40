@@ -34,8 +34,11 @@ type Hasil = { mode: ModeAktivasi; jawaban: JawabanAktivasi | null; surel?: stri
  * «Ubah» goes back to the fields with what was typed. What is sent is exactly
  * what was shown.
  */
-export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], pencarian = null, penomoran = null, dicari = "" }: {
-  locale: Locale; orang: Orang[]; adminSistem: boolean;
+/** AR-B L-155: a staff person waiting for an account, and why: no role yet, or the role ended on {tanggal} */
+export type StafMenunggu = { keadaan: "TANPA_PERAN" | "BERAKHIR"; tanggal: string };
+
+export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], pencarian = null, penomoran = null, dicari = "", stafMenunggu = {} }: {
+  locale: Locale; orang: Orang[]; adminSistem: boolean; stafMenunggu?: Record<string, StafMenunggu>;
   /** M7: the classes with people awaiting an account, and how many in each (W2.10: their learners are read at the run). */
   kelas?: KelasKartu[];
   /** W2.10 (D-153): the search (CariTunggu, with the count), the pager, and the words the page was asked with. */
@@ -270,10 +273,28 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
           {orang.map((o) => {
             const h = hasil[o.person_id];
             const alamat = surel[o.person_id] ?? "";
+            const staf = stafMenunggu[o.person_id];
             return (
               <li key={o.person_id} className="pin-akt-orang">
-                <p><strong>{o.display_name}</strong> · <span className="pin-num">{o.institutional_id}</span></p>
-                {h?.jawaban?.ok ? (
+                {staf ? (
+                  // AR-B L-155 (Daisy's ARB-KATA): a staff person says why they wait; the name is text, never markup
+                  <p data-staf={staf.keadaan}>
+                    {/* Daisy (10:30Z): the name bold, as in the other rows */}
+                    {(() => {
+                      const [sebelum, sesudah = ""] = s(staf.keadaan === "BERAKHIR" ? "aktivasi.staf.peran_berakhir" : "aktivasi.staf.tanpa_peran").split("{nama}");
+                      return <>{sebelum}<strong>{o.display_name}</strong>{sesudah.replace("{tanggal}", staf.tanggal)}</>;
+                    })()}
+                    {" · "}<span className="pin-num">{o.institutional_id}</span>
+                  </p>
+                ) : (
+                  <p><strong>{o.display_name}</strong> · <span className="pin-num">{o.institutional_id}</span></p>
+                )}
+                {staf?.keadaan === "BERAKHIR" ? (
+                  // a lapsed role: «Perpanjang peran» is the only action (Daisy; B7), never a card
+                  <div className="pin-actions">
+                    <a className="pin-btn pin-primary" href="/konfigurasi/roles">{s("aktivasi.staf.perpanjang")}</a>
+                  </div>
+                ) : h?.jawaban?.ok ? (
                   <HasilAktivasi locale={locale} mode={h.mode} jawaban={h.jawaban} surel={h.surel} />
                 ) : (
                   <>
@@ -290,6 +311,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
                         onClick={() => void kirim(o.person_id, "EMAIL", { person_id: o.person_id, email: alamat.trim() }, { surel: alamat })}>
                         {sibuk === `${o.person_id}:EMAIL` ? s("tombol.mengaktifkan") : s("aktivasi.dengan_surel")}
                       </button>
+                      {staf ? <a className="pin-btn" href="/konfigurasi/roles">{s("aktivasi.staf.buka_peran")}</a> : null}
                       {/* CR-91 (D-145(a)): a class card only for a learner; staff activate with email */}
                       {bolehKartu(o) ? (
                         <button type="button" className="pin-btn pin-primary" disabled={sibuk !== null}

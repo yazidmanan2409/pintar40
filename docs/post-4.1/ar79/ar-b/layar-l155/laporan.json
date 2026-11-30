@@ -1,0 +1,95 @@
+{
+  "tag": "27829",
+  "pekerjaan": "54d103a0-c24e-40ed-a5da-3080e99010c5",
+  "langkah": [
+    {
+      "id": "L155-K1",
+      "judul": "a staff intake: the preview's staff line, each name «Guru atau staf», the line above the approval, and its end",
+      "verdict": "PASS",
+      "catatan": [
+        "ok import_open with p_staf: 54d103a0-c24e-40ed-a5da-3080e99010c5",
+        "ok import_validate: ok",
+        "ok 1280: «Guru atau staf (tanpa kelas) · 2» in place of the role summary",
+        "ok 1280: no name reads «Murid»",
+        "ok 1280: each name reads «Guru atau staf»",
+        "ok 1280: the line above «Ya, catat orang-orang ini»",
+        "ok 1280: nothing scrolls sideways",
+        "ok 390: «Guru atau staf (tanpa kelas) · 2» in place of the role summary",
+        "ok 390: no name reads «Murid»",
+        "ok 390: each name reads «Guru atau staf»",
+        "ok 390: the line above «Ya, catat orang-orang ini»",
+        "ok 390: nothing scrolls sideways",
+        "ok 320: «Guru atau staf (tanpa kelas) · 2» in place of the role summary",
+        "ok 320: no name reads «Murid»",
+        "ok 320: each name reads «Guru atau staf»",
+        "ok 320: the line above «Ya, catat orang-orang ini»",
+        "ok 320: nothing scrolls sideways",
+        "ok the end: «✓ 2 guru atau staf tercatat …»",
+        "ok the server recorded both as STAFF (2)"
+      ],
+      "shots": [
+        "k1-pratinjau-1280.png",
+        "k1-pratinjau-390.png",
+        "k1-pratinjau-320.png",
+        "k1-selesai-320.png"
+      ]
+    },
+    {
+      "id": "L155-K2",
+      "judul": "Aktivasi: the staff rows say why they wait, never a class card; a lapsed role has «Perpanjang peran» only",
+      "verdict": "PASS",
+      "catatan": [
+        "ok 1280: Bu Ratna Staf 27829: «… belum punya peran …»",
+        "ok 1280: Bu Ratna Staf 27829: email and Roles & access, no class card",
+        "ok 1280: Pak Hadi Staf 27829: «… belum punya peran …»",
+        "ok 1280: Pak Hadi Staf 27829: email and Roles & access, no class card",
+        "ok 1280: the lapsed teacher: «… perannya berakhir {tanggal} …» (Pak Lalu Guru 27829 · guru atau staf · perannya berakhir 29 Nov 2026. Perpanjang perannya di Peran & akses. · L5J0000029J Perpanjang peran)",
+        "ok 1280: the lapsed teacher: «Perpanjang peran» only",
+        "ok 1280: a learner still has «Buat kartu kelas» and no staff line",
+        "ok 1280: nothing scrolls sideways",
+        "ok 390: Bu Ratna Staf 27829: «… belum punya peran …»",
+        "ok 390: Bu Ratna Staf 27829: email and Roles & access, no class card",
+        "ok 390: Pak Hadi Staf 27829: «… belum punya peran …»",
+        "ok 390: Pak Hadi Staf 27829: email and Roles & access, no class card",
+        "ok 390: the lapsed teacher: «… perannya berakhir {tanggal} …» (Pak Lalu Guru 27829 · guru atau staf · perannya berakhir 29 Nov 2026. Perpanjang perannya di Peran & akses. · L5J0000029J Perpanjang peran)",
+        "ok 390: the lapsed teacher: «Perpanjang peran» only",
+        "ok 390: a learner still has «Buat kartu kelas» and no staff line",
+        "ok 390: nothing scrolls sideways",
+        "ok 320: Bu Ratna Staf 27829: «… belum punya peran …»",
+        "ok 320: Bu Ratna Staf 27829: email and Roles & access, no class card",
+        "ok 320: Pak Hadi Staf 27829: «… belum punya peran …»",
+        "ok 320: Pak Hadi Staf 27829: email and Roles & access, no class card",
+        "ok 320: the lapsed teacher: «… perannya berakhir {tanggal} …» (Pak Lalu Guru 27829 · guru atau staf · perannya berakhir 29 Nov 2026. Perpanjang perannya di Peran & akses. · L5J0000029J Perpanjang peran)",
+        "ok 320: the lapsed teacher: «Perpanjang peran» only",
+        "ok 320: a learner still has «Buat kartu kelas» and no staff line",
+        "ok 320: nothing scrolls sideways"
+      ],
+      "shots": [
+        "k2-aktivasi-1280.png",
+        "k2-aktivasi-390.png",
+        "k2-aktivasi-320.png"
+      ]
+    },
+    {
+      "id": "L155-K3",
+      "judul": "Konfigurasi readiness: «Guru dan staf yang belum punya peran · {n}» with «Berikan peran di Peran & akses»",
+      "verdict": "PASS",
+      "catatan": [
+        "ok 1280: «Guru dan staf yang belum punya peran · 3 · Berikan peran di Peran & akses» (n from the database: 3)",
+        "ok 1280: the action goes to Roles & access",
+        "ok 1280: nothing scrolls sideways",
+        "ok 390: «Guru dan staf yang belum punya peran · 3 · Berikan peran di Peran & akses» (n from the database: 3)",
+        "ok 390: the action goes to Roles & access",
+        "ok 390: nothing scrolls sideways",
+        "ok 320: «Guru dan staf yang belum punya peran · 3 · Berikan peran di Peran & akses» (n from the database: 3)",
+        "ok 320: the action goes to Roles & access",
+        "ok 320: nothing scrolls sideways"
+      ],
+      "shots": [
+        "k3-persiapan-1280.png",
+        "k3-persiapan-390.png",
+        "k3-persiapan-320.png"
+      ]
+    }
+  ]
+}

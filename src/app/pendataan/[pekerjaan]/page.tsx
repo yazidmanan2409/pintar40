@@ -83,6 +83,8 @@ export default async function SatuPendataan({
     ? await data.barisPekerjaan(pekerjaan, { keadaan: "FAILED" })
     : [];
   const pratinjau = fase === "menunggu_konfirmasi" ? await data.pratinjau(pekerjaan) : null;
+  // AR-B L-155: a staff intake (import_preview 'staf', the server's record of the tick) says so at its end too
+  const stafUsai = fase === "selesai" ? (await data.pratinjau(pekerjaan))?.staf === true : false;
   // D-077(3): the approval is given on every name, or not offered. The list
   // must be complete (`semuaNama` is null otherwise) and as long as WP5A's
   // own count of rows.
@@ -148,7 +150,15 @@ export default async function SatuPendataan({
             </dl>
             <p className="pin-mm">{s("pendataan.pratinjau.akun_arti")}</p>
 
-            {pratinjau.by_role && typeof pratinjau.by_role === "object" ? (
+            {/* AR-B L-155: under the staff tick, one line in place of the role summary, never «Murid» (role.STUDENT) */}
+            {pratinjau.staf === true ? (
+              <>
+                <h3 className="pin-ml">{s("pendataan.pratinjau.peran")}</h3>
+                <p className="pin-data-peran" data-staf="">
+                  {s("pendataan.pratinjau.staf").replace("{n}", format.number(Number(pratinjau.row_count ?? 0), locale))}
+                </p>
+              </>
+            ) : pratinjau.by_role && typeof pratinjau.by_role === "object" ? (
               <>
                 <h3 className="pin-ml">{s("pendataan.pratinjau.peran")}</h3>
                 <ul className="pin-list pin-data-peran">
@@ -170,13 +180,14 @@ export default async function SatuPendataan({
                 list there is nothing to approve on, so no form is drawn. */}
             {namaLengkap ? (
               <>
-                <DaftarNama locale={locale} nama={nama!} />
+                <DaftarNama locale={locale} nama={nama!} staf={pratinjau.staf === true} />
                 <p className="pin-mm">{s("pendataan.pratinjau.tanya")}</p>
                 {/* E-K4: a refused confirmation is said at its button, not above the whole preview */}
                 {sp.galat === "konfirmasi" ? <BarisHasil nada="gagal">{s("pendataan.konfirmasi.gagal")}</BarisHasil> : null}
                 {/* A PLAIN FORM. The consequential act needs no script to work, and
                     it calls WP5A's confirmation rather than moving a flag here.
                     UX-08: its press also starts the recording (IsianSetuju). */}
+                {pratinjau.staf === true ? <p className="pin-mm" data-staf-sebelum="">{s("pendataan.staf.sebelum")}</p> : null}
                 <form action={konfirmasiAksi}>
                   <IsianSetuju pekerjaan={pekerjaan} />
                   <TombolKirim className="pin-btn pin-primary pin-go pin-data-btn" sibuk={s("tombol.memproses")}>{s("pendataan.pratinjau.setuju")}</TombolKirim>
@@ -243,10 +254,16 @@ export default async function SatuPendataan({
         {fase === "selesai" ? (
           <section className="pin-sec" aria-labelledby="pin-usai">
             <h2 id="pin-usai">{s("pendataan.selesai.judul")}</h2>
-            <p className="pin-lede">
-              <span className="pin-num">{format.number(kemajuan.completed, locale)}</span>{" "}
-              {s("pendataan.selesai.arti")}
-            </p>
+            {stafUsai ? (
+              <p className="pin-lede" data-staf-selesai="">
+                {s("pendataan.staf.selesai").replace("{n}", format.number(kemajuan.completed, locale))}
+              </p>
+            ) : (
+              <p className="pin-lede">
+                <span className="pin-num">{format.number(kemajuan.completed, locale)}</span>{" "}
+                {s("pendataan.selesai.arti")}
+              </p>
+            )}
             {/* Repeated here rather than only on the preview: this is the
                 screen an administrator screenshots and sends to a colleague. */}
             <p className="pin-mm">{s("pendataan.pratinjau.akun_arti")}</p>

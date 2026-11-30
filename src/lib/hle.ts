@@ -2848,6 +2848,17 @@ export type HleEvent =
   | "aktivasi.surel"
   | "aktivasi.dengan_surel"
   | "aktivasi.dengan_kartu"
+  // AR-B L-154/L-155 (Daisy's ARB-KATA): the staff lines
+  | "pendataan.pratinjau.staf"
+  | "pendataan.pratinjau.staf_satu"
+  | "pendataan.staf.sebelum"
+  | "pendataan.staf.selesai"
+  | "aktivasi.staf.tanpa_peran"
+  | "aktivasi.staf.buka_peran"
+  | "aktivasi.staf.peran_berakhir"
+  | "aktivasi.staf.perpanjang"
+  | "config.persiapan.staf_tanpa_peran"
+  | "config.persiapan.staf_tanpa_peran.cara"
   | "aktivasi.kelas.judul" | "aktivasi.kelas.arti" | "aktivasi.kelas.pilih" | "aktivasi.kelas.murid" | "aktivasi.kelas.tombol"
   | "aktivasi.kelas.banyak.judul" | "aktivasi.kelas.banyak.semua" | "aktivasi.kelas.banyak.terpilih" | "aktivasi.kelas.banyak.dikecualikan" | "aktivasi.kelas.banyak.tombol"
   | "aktivasi.kelas.membuat" | "aktivasi.kelas.lembar" | "aktivasi.kelas.sekali" | "aktivasi.kelas.cetak" | "aktivasi.kelas.nomor" | "aktivasi.kelas.belum"
@@ -3843,7 +3854,7 @@ const table: Table = {
   "laporan.sekolah.mapel_belum_cukup": { default: "{kelas}: sudah ada, belum cukup ({ada} dari {perlu} murid)", en: "{kelas}: some, not enough yet ({ada} of {perlu} students)" },
   "aktivasi.kelas.banyak.tidak_termasuk": { default: "Tidak termasuk: {daftar}.", en: "Not included: {daftar}." },
   "aktivasi.kelas.banyak.akun": { default: "{n} yang sudah punya akun", en: "{n} who already have an account" },
-  "aktivasi.kelas.banyak.staf": { default: "{n} yang memegang peran staf", en: "{n} who hold a staff role" },
+  "aktivasi.kelas.banyak.staf": { default: "{n} guru atau staf", en: "{n} teachers or staff" },
   "aktivasi.kelas.banyak.pendataan": { default: "{n} murid yang datanya masih menunggu di Pendataan", en: "{n} students whose data still waits in Pendataan" },
   "laporan.bagian": { default: "Bagian", en: "Section" },
   "laporan.komposisi.lainnya": { default: "Angka lain", en: "Other figures" },
@@ -4083,7 +4094,7 @@ const table: Table = {
   "pendataan.peta.sama": { default: "Satu pilihan untuk semua", en: "One choice for everyone" },
   "pendataan.peta.wajib": { default: "Kolom nama harus dipilih.", en: "A name column must be chosen." },
   "pendataan.peta.tanpa_kelas": { default: "{n} baris belum punya kelas. Murid tanpa kelas bisa masuk, tetapi tidak menerima materi apa pun. Untuk daftar murid, pilih kelasnya pada Tempat («Satu pilihan untuk semua»).", en: "{n} rows have no class yet. A student without a class can sign in but receives no material. For a list of students, choose their class under Place («One choice for everyone»)." },
-  "pendataan.peta.tanpa_kelas_ya": { default: "Ini daftar guru atau staf: catat tanpa kelas. Perannya diberikan sesudahnya di Peran & akses.", en: "This is a list of teachers or staff: record them without a class. Their role is given afterwards on Peran & akses." },
+  "pendataan.peta.tanpa_kelas_ya": { default: "Ini daftar guru atau staf: catat tanpa kelas. Perannya diberikan sesudahnya di Peran & akses.", en: "This is a list of teachers or staff: record them without a class. Their role is given afterwards in Roles & access." },
   "pendataan.peta.lanjut": { default: "Lanjut ke pemeriksaan", en: "Continue to the check" },
   "pendataan.peta.pratayang": { default: "Beberapa baris pertama", en: "The first few rows" },
   "pendataan.medan.display_name": { default: "Nama", en: "Name" },
@@ -5134,8 +5145,8 @@ const table: Table = {
   "config.menunggu.aktivasi": { default: "orang menunggu akun di Aktivasi", en: "people waiting for an account in Aktivasi" },
   "config.menunggu.tanpa_kelas": { default: "murid belum punya kelas: masukkan ke kelas di Pindah kelas", en: "students without a class: place them in a class under Pindah kelas" },
   "belajar.tanpa_kelas": { default: "Anda belum masuk kelas mana pun, jadi belum ada materi untuk Anda. Admin sekolah Anda dapat memasukkan Anda ke kelas.", en: "You are not in any class yet, so there is no material for you. Your school administrator can place you in a class." },
-  "config.menunggu.alasan.kartu": { default: "orang tanpa peran staf: buat kartu kelas di Aktivasi, untuk satu kelas atau beberapa kelas sekaligus. Bila ada guru atau staf di antaranya, berikan perannya di Peran & akses lebih dulu; kartu kelas hanya untuk murid.", en: "people with no staff role: make class cards in Aktivasi, for one class or several at once. If a teacher or staff member is among them, give their role on Peran & akses first; class cards are for students only." },
-  "config.menunggu.alasan.email": { default: "orang yang memegang peran staf: aktifkan dengan email di Aktivasi; kartu kelas hanya untuk murid. Orangnya lalu meminta sendiri kode aktivasinya.", en: "people who hold a staff role: activate them with email in Aktivasi; class cards are for students only. The person then asks for their own activation code." },
+  "config.menunggu.alasan.kartu": { default: "murid: buat kartu kelas di Aktivasi, untuk satu kelas atau beberapa kelas sekaligus.", en: "students: make class cards in Aktivasi, for one class or several at once." },
+  "config.menunggu.alasan.email": { default: "guru dan staf: aktifkan dengan email di Aktivasi; kartu kelas hanya untuk murid. Orangnya lalu meminta sendiri kode aktivasinya.", en: "teachers and staff: activate them with email in Aktivasi; class cards are for students only. The person then asks for their own activation code." },
   "config.menunggu.alasan.pendataan": { default: "Orang di dalamnya belum bisa dibuatkan akun sampai pendataannya disetujui.", en: "No account can be made for the people in it until the import is approved." },
   "config.menunggu.studio": { default: "paket menunggu tindakan atau tinjauan Anda di Studio", en: "packages waiting for your action or review in Studio" },
   "config.section.system": { default: "Sistem & Konfigurasi", en: "System & Configuration" },
@@ -6719,7 +6730,18 @@ const table: Table = {
   "aktivasi.tunggu.tidak_cocok": { default: "Tidak ada orang yang menunggu akun yang cocok dengan pencarian ini.", en: "Nobody waiting for an account matches this search." },
   "aktivasi.surel": { default: "Alamat email", en: "Email address" },
   "aktivasi.dengan_surel": { default: "Aktifkan dengan email", en: "Activate with email" },
-  "aktivasi.dengan_kartu": { default: "Buat kartu kelas", en: "Make a classroom card" },
+  "aktivasi.dengan_kartu": { default: "Buat kartu kelas", en: "Make a class card" },
+  // AR-B L-154/L-155 (Daisy's ARB-KATA, a55b1642): staff-ness is recorded; a class card is never offered to staff
+  "pendataan.pratinjau.staf": { default: "Guru atau staf (tanpa kelas) · {n}", en: "Teacher or staff (no class) · {n}" },
+  "pendataan.pratinjau.staf_satu": { default: "Guru atau staf", en: "Teacher or staff" },
+  "pendataan.staf.sebelum": { default: "Orang-orang ini dicatat tanpa kelas dan tanpa peran. Perannya Anda berikan sesudahnya di Peran & akses.", en: "These people are recorded without a class and without a role. You give their role afterwards in Roles & access." },
+  "pendataan.staf.selesai": { default: "✓ {n} guru atau staf tercatat di sekolah ini. Langkah berikutnya: berikan perannya di Peran & akses.", en: "✓ {n} teachers or staff recorded at this school. Next: give their role in Roles & access." },
+  "aktivasi.staf.tanpa_peran": { default: "{nama} · guru atau staf · belum punya peran. Akunnya dapat diaktifkan dengan email sekarang; perannya diberikan di Peran & akses.", en: "{nama} · teacher or staff · no role yet. The account can be activated with email now; the role is given in Roles & access." },
+  "aktivasi.staf.buka_peran": { default: "Buka Peran & akses", en: "Open Roles & access" },
+  "aktivasi.staf.peran_berakhir": { default: "{nama} · guru atau staf · perannya berakhir {tanggal}. Perpanjang perannya di Peran & akses.", en: "{nama} · teacher or staff · their role ended on {tanggal}. Renew it in Roles & access." },
+  "aktivasi.staf.perpanjang": { default: "Perpanjang peran", en: "Renew the role" },
+  "config.persiapan.staf_tanpa_peran": { default: "Guru dan staf yang belum punya peran · {n}", en: "Teachers and staff without a role · {n}" },
+  "config.persiapan.staf_tanpa_peran.cara": { default: "Berikan peran di Peran & akses", en: "Give roles in Roles & access" },
   // M7 (D-085): a whole class's cards in one press, and the printable class set
   "aktivasi.kelas.judul": { default: "Kartu untuk satu kelas", en: "Cards for a whole class" },
   "aktivasi.kelas.arti": { default: "Buat kartu kelas untuk semua murid di satu kelas yang belum punya akun, dengan sekali tekan. Setiap kartu tetap dibuat dan dicatat untuk muridnya masing-masing.", en: "Make classroom cards for every student in one class who has no account yet, with one press. Each card is still made and recorded for its own student." },
@@ -6729,7 +6751,7 @@ const table: Table = {
   "aktivasi.kelas.banyak.judul": { default: "Beberapa kelas sekaligus", en: "Several classes at once" },
   "aktivasi.kelas.banyak.semua": { default: "Pilih semua", en: "Select all" },
   "aktivasi.kelas.banyak.terpilih": { default: "Dipilih: {murid} murid di {kelas} kelas.", en: "Selected: {murid} students in {kelas} classes." },
-  "aktivasi.kelas.banyak.dikecualikan": { default: "Tidak dihitung: murid yang sudah punya kartu atau akun, murid yang memegang peran staf, dan murid yang datanya masih menunggu di Pendataan.", en: "Not counted: students who already have a card or an account, students who hold a staff role, and students whose data still waits in Pendataan." },
+  "aktivasi.kelas.banyak.dikecualikan": { default: "Tidak dihitung: murid yang sudah punya kartu atau akun, guru atau staf, dan murid yang datanya masih menunggu di Pendataan.", en: "Not counted: students who already have a card or an account, teachers or staff, and students whose data still waits in Pendataan." },
   "aktivasi.kelas.banyak.tombol": { default: "Buat kartu untuk {murid} murid", en: "Make cards for {murid} students" },
   "aktivasi.kelas.membuat": { default: "Membuat kartu…", en: "Making cards…" },
   "aktivasi.kelas.lembar": { default: "Kartu kelas", en: "Class cards" },

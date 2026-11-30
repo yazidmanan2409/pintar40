@@ -94,9 +94,12 @@ export async function bukaPendataanAksi(formData: FormData): Promise<void> {
   await wajibDalamKonteks({ sekolah: institusi });
 
   const supabase = await supabaseServer();
+  // AR-B L-155: «Ini daftar guru atau staf» reaches the server, which records each person it makes as staff
+  const staf = String(formData.get("staf") ?? "") === "1";
   const { data, error } = await supabase.rpc("import_open", {
     p_institution: institusi,
     p_rows: baris,
+    p_staf: staf,
   });
   if (error || !data) redirect("/pendataan?galat=baris");
   revalidatePath("/pendataan");

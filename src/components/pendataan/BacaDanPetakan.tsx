@@ -195,6 +195,8 @@ export default function BacaDanPetakan({
           <form action={aksi}>
             <input type="hidden" name="institusi" value={institusi} />
             <input type="hidden" name="baris" value={JSON.stringify(baris)} />
+            {/* AR-B L-155: the tick is staff-ness, and the server records it (import_open's p_staf, person_kind_records) */}
+            <input type="hidden" name="staf" value={tanpaKelas ? "1" : "0"} />
             <TombolKirim className="pin-btn pin-primary pin-go pin-data-btn" disabled={!siap} sibuk={s("tombol.memproses")}>
               {s("pendataan.peta.lanjut")}
             </TombolKirim>
