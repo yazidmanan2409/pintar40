@@ -7984,6 +7984,11 @@
       "proves": "AR-79 AR-B L-134 screens (Daisy's ARB-KATA; Sharon's ruling revised (a)), red first, selftest/arb-l134-layar.test.ts reads the source of the learner's record page, the Uji Cepat result page and src/lib/pengajar.ts: Tidak dapat dihitung beside the state and the ordinary next step under the objectives, read from daftarPengerjaan, with no review, reviewer or reason named."
     },
     {
+      "id": "L115-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-115 (Daisy's ARB-KATA), red first, selftest/arb-masuk.test.ts reads the source of src/app/masuk/buka-kembali/page.tsx: its h1 \u00abMinta akun dibuka kembali\u00bb carries the page-heading class pin-mh1; no word changes."
+    },
+    {
       "id": "L116-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-116 (Daisy's ARB-KATA), red first, selftest/arb-masuk.test.ts reads the copy table and the rendered output of PilihPerangkat: opened from Akun saya (tujuan /akun) it says perangkat.lede.dari_akun, never the promise to change it later in Akun saya; the first-time question keeps perangkat.lede."

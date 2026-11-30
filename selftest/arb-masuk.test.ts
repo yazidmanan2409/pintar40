@@ -8,6 +8,8 @@
  *   L116-S01  (Daisy's ARB-KATA) /perangkat opened from «Akun saya» says perangkat.lede.dari_akun (the first sentence alone),
  *             never the promise «ubah nanti di Akun saya» to a person already there; the first-time question keeps
  *             perangkat.lede (rendered output, both arrivals)
+ *   L115-S01  (Daisy's ARB-KATA) «Minta akun dibuka kembali» is the page's heading as it looks: /masuk/buka-kembali's h1
+ *             carries the page-heading class (pin-mh1), no word changed
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -21,6 +23,15 @@ const baca = (root: string, f: string) => buang(readFileSync(join(root, f), "utf
 const kata = (k: string, locale: "id" | "en") => t(k as HleEvent, "staff", { locale });
 
 export const arbMasukTests: SelfTest[] = [
+  {
+    id: "L115-S01",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const hal = baca(repoRoot, "src/app/masuk/buka-kembali/page.tsx");
+      c.expect(/<h1 className="pin-mh1">\{s\("buka_kembali\.judul"\)\}<\/h1>/.test(hal), "the page's h1 carries pin-mh1, the sign-in pages' heading style");
+      return c.verdict("reads the source of /masuk/buka-kembali: its h1 is styled as the page's heading (pin-mh1); no word changes");
+    },
+  },
   {
     id: "L116-S01",
     run: async ({ repoRoot }) => {
