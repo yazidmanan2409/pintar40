@@ -532,3 +532,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - Second Eye and Sharon are told. AR-C onward is routine unless a batch carries the same.
 - **Sharon, 12:54Z: agrees that AR-B's merge is the owner's** (material security, integrity and authorisation boundaries; record 871ae9ca). The staging BEFORE includes the `ai_permintaan`, `person_nis` and `import_pasangan` counts.
 - **L-151 / migration 316 staging step 0** (Bob, read-only, the builder's exact class, 13:03:01Z): **0/1,580**.
+- **MORNING STAGING BATCH (queued; it needs the owner's SQL click):** Sharon's step 0 and BEFORE queries for 313–316 are in ARB-PREBUILD.md on her branch (92aeade5), «Staging step 0 and BEFORE queries».
+  - **313 `ai_permintaan`:** the four «must be 0» counts gate the merge.
+  - 314 and 315/316: totals (STUDENT 0 and 316 step 0 already read).
+  - The queries for 317/318 are to come.
