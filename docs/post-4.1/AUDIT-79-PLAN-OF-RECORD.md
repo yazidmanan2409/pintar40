@@ -595,3 +595,4 @@ Bob paces the work. The usage allowance is shared by every session.
     - the pre-commit hook runs eslint;
     - callers include the audit walks;
     - mergeable_state is read before «settled».
+- **21:46Z: Daisy's FINAL PASS on 24242f6b** (ux-1/daisy-experience 91aa08ba). Every word and screen gate is met. The only open item is the Z-UX J7 run in CI (46512302766), at about 22:50Z.
