@@ -92,3 +92,23 @@ As planned: L-112 → L-126 → L-155, L-127, L-151 (313–315) → L-142 and L-
   - the three plants, including the removal of the override check from `assessment_result_readable`.
 
 So migration 318 becomes "the teacher reads agree on an override", as the builder proposes. **Build only after AR-A merges.**
+
+---
+
+## Addendum: L-147, the email language split (Daisy 880af347) (2026-11-30 ~06:25Z)
+**CONFIRMED, with one adjustment.**
+- **Agreed:**
+  - the language comes from the **request**, never the account;
+  - there are no bilingual notices;
+  - security notices and every admin copy are **always ID**, so a stranger's page never chooses the holder's language;
+  - the recovery code, the activation code and its resend, and the card email follow the request page.
+
+  A code requested in a stranger's language reveals nothing to anyone.
+- **The adjustment:** «**password changed**» moves to the **always-ID** group.
+  - It is the notice that alerts the holder to a possible takeover. A password changed through recovery may be the attacker's act, from the attacker's page and language.
+  - The alert must not depend on the requester's choice, the same reasoning as the other security notices.
+- **Daisy's flag** (the reset notice may name «Admin PINTAR» when a school admin can reset): the builder checks who can call `admin_reset_recovery`, and the words name the true actor's role. It is a truthfulness point, with no disclosure.
+- **Tests:**
+  - EN requests give the EN subject on the request-language set;
+  - the always-ID set stays ID whatever the request's language, password-changed included;
+  - a route check that the locale comes from the request.
