@@ -1,0 +1,4 @@
+AR-A on the candidate ar79/ar-a 256a4d92 (Bob 23:38Z; the same product as 89e6dbb9 plus docs/post-4.1/ar79/ar-a/SWEEP-L8.md). Local: a worktree of that sha, built, the world loaded on its schema; harness fcb50dba; J7 walk 1280 ID.
+1-dengan-tanaman (AUDIT_AR_A_TANAM=1; the revoked HH98P79A/00001 public JSON altered in the test browser only): A1 MERAH berbeda {publik_api: BERLAKU}; A1-publik-tanpa-hitung-ulang MERAH api_menyebut [skor_dihitung_ulang]; every other assertion green (A2 4/4).
+2-tanpa-tanaman: all 21 green (A1 6, A1-daftar 5, A1-publik-tanpa-hitung-ulang 6, A2 4). Exit 0.
+The 89e6dbb9 local evidence (ar-a-89e6dbb9-lokal) is superseded by this.
