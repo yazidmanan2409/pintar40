@@ -539,3 +539,19 @@ Bob paces the work. The usage allowance is shared by every session.
 - **Sharon, 13:38Z: C142-1 BLOCKING.** L-142's aktivasi origin check ran before authentication and would have broken the production deploy smoke check (`deploy-vercel-production.yml:592–599`: anonymous, no Origin, expects 401). The fix is to authenticate first. Caught before any merge.
   - P-142-1: no objection, provided the check applies only to cookie-carrying non-GET /api requests.
   - New standing step (plan §4): search the workflows and scripts for callers of every changed route.
+
+### AR-B settled (30 Nov 18:14Z)
+- **Frozen at 44bf1a86.** Sharon has every row MET (505c11d2); Daisy PASS (c098e223).
+- **Diff against main:** 89 commits, 182 files, migrations 313–318. No change to workflows, CLAUDE.md or .claude.
+- **Acceptance:** PR #40's ci (pull_request), plus one audit-journeys dispatch on the sha. The PR was opened first so the two runs don't share a concurrency group and cancel each other, as happened on 30 Nov.
+- **Next:**
+  1. Sharon's freeze verification and FINAL;
+  2. Daisy's FINAL PASS;
+  3. the Z-UX A1/A2 checks on the sha.
+- **Merge:** the owner's (material security), after the morning staging step 0 and BEFORE queries for 313–318 (ARB-PREBUILD fff04b69).
+- **Against AR-B's targets:**
+  - no crossings;
+  - no self-inflicted cancelled runs;
+  - no development runs;
+  - one reopen before the freeze: Daisy's L-76 and L-113 items, which settled in 70 min.
+- **Placed by Bob:** Daisy's non-blocking notes go to AR-G («tempatkan di Pindah») and to AR-H (the learner bar is three rows at 320, the preview's «Peran» block, the double search line).
