@@ -7694,6 +7694,11 @@
       "proves": "AR-79 AR-B L-126 static, selftest/arb-l126.test.ts, reading the latest migration definitions and src/lib/ai/jalur.ts: ai_cadangkan raises none of AI_JATAH_HABIS, AI_PLAFON, AI_TIDAK_TERSEDIA, AI_HAK_BERAKHIR, AI_GAGAL; ai_minta_draf records NOT_ENTITLED; jalur.ts returns no ok false after the request exists except through its one recording path."
     },
     {
+      "id": "L126-S02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126, the screen half of Sharon's replay walk, red first, selftest/arb-l126.test.ts, reads the source of src/components/studio/DrafAi.tsx: an answered refusal forgets the idempotency key (a new press is a new request, never the recorded refusal replayed), and a network failure keeps it (the outcome unknown, the replay is for it)."
+    },
+    {
       "id": "D2R-L01",
       "runner": "static",
       "proves": "Ruling 90, Daisy's D2R-KATA §10 (ccd42fa6), red first, d2r.test.ts, executes the copy table and reads supabase/migrations/20261119100000_a_staff_member_reports_a_problem.sql and src/lib/lapor-masalah.ts: lapor.langkah.awal and lapor.langkah.awal_kelas read word for word in ID and EN and name no time period (a planted period is caught); a new report is DITERIMA, the status enum's first value, and the triage list orders open reports by status, then stops_class first."

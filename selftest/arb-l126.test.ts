@@ -19,6 +19,9 @@
  *   L126-D04  the replay (Sharon: walk it): the same idempotency key after a refusal answers that refusal, never ok.
  *   L126-D05  the plants, inside the same rolled-back transaction: the allowance's recording replaced by a bare raise, the
  *             platform ceiling's likewise, and the terminal CHECK dropped; each is caught.
+ *   L126-S02  static: DrafAi forgets its idempotency key once a refusal has been ANSWERED (the request is over and the
+ *             replay would answer that refusal forever, so a corrected excerpt or a raised allowance could never be
+ *             tried), and keeps it only when the outcome is unknown (a network failure), which is what the replay is for.
  *   L126-S01  static: no terminal code reaches ai_tolak in ai_cadangkan; ai_minta_draf records NOT_ENTITLED; in
  *             src/lib/ai/jalur.ts no `ok: false` is returned after the request exists without its recording call.
  */
@@ -246,6 +249,18 @@ export const arbL126Tests: SelfTest[] = [
       const mentah = (sesudah.match(/return \{ ok: false/g) ?? []).length;
       c.expect(jalur.includes("const permintaan = String(") && mentah === 0, `src/lib/ai/jalur.ts returns ok: false ${mentah} time(s) after the request exists without its recording call (use the one recording path)`);
       return c.verdict("ai_cadangkan raises no terminal code after the request exists (it records and answers); ai_minta_draf records NOT_ENTITLED; jalur.ts returns no refusal after the request exists except through its one recording path");
+    },
+  },
+  {
+    id: "L126-S02",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const src = readFileSync(join(repoRoot, "src", "components", "studio", "DrafAi.tsx"), "utf8").replace(/\/\/[^\n]*/g, "");
+      const tolak = src.slice(src.indexOf('const kode = kodeAi('), src.indexOf("} catch {"));
+      const tangkap = src.slice(src.indexOf("} catch {"), src.indexOf("} finally {"));
+      c.expect(tolak.length > 0 && /kunci\.current = null/.test(tolak), "DrafAi keeps its idempotency key after an answered refusal: the next press replays the refusal forever");
+      c.expect(tangkap.length > 0 && !/kunci\.current = null/.test(tangkap), "DrafAi forgets its key on a network failure, where the outcome is unknown and only the same key can learn it");
+      return c.verdict("reads src/components/studio/DrafAi.tsx: after an answered refusal the idempotency key is forgotten, so the next press is a new request; on a network failure (outcome unknown) it is kept for the replay");
     },
   },
 ];
