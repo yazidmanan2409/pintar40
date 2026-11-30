@@ -4,6 +4,7 @@ import { supabaseService } from "@/lib/supabase/service";
 import type { EmailJadi, JenisEmail, KonteksEmail } from "@/lib/email/templat";
 import { bacaPengaturanEmail, type PengaturanEmail } from "./pengaturan";
 import { GalatEmail, hashAlamat, normalisasiAlamat } from "@/lib/email/alamat";
+import type { Locale } from "@/lib/hle";
 
 export { GalatEmail, hashAlamat, normalisasiAlamat };
 
@@ -134,16 +135,19 @@ export async function kirimEmail(
     ke,
     jenis,
     susun,
+    locale,
   }: {
     ke: string;
     jenis: JenisEmail;
     susun: (konteks: KonteksEmail) => EmailJadi;
+    /** AR-B L-147: the language the email is written in (the request's); absent, Bahasa Indonesia */
+    locale?: Locale;
   },
   catatan: CatatanKirim = catatanLayanan(),
 ): Promise<HasilKirim> {
   const p = bacaPengaturanEmail();
   const alamat = normalisasiAlamat(ke);
-  const email = susun({ asal: p.asal, staging: p.staging });
+  const email = susun({ asal: p.asal, staging: p.staging, ...(locale ? { locale } : {}) });
   periksaEmailJadi(email);
 
   if (p.staging && !penerimaBolehDiUji(alamat)) {

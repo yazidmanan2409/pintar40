@@ -32,6 +32,8 @@
  * UJI_PENGIRIMAN is Gate 2E's own deliverability proof, sent only by a
  * platform admin.
  */
+import type { Locale } from "@/lib/hle";
+
 export type JenisEmail =
   | "KODE_AKTIVASI"
   | "KODE_ULANG"
@@ -65,6 +67,11 @@ export type KonteksEmail = {
    * ruling 3); the module has already set the «(Staging)» sender name.
    */
   readonly staging: boolean;
+  /**
+   * AR-B L-147 (C-9): the language the email is written in, the request's (currentLocale), never the account's.
+   * Absent: Bahasa Indonesia. Only the recovery code is sent with one so far.
+   */
+  readonly locale?: Locale;
 };
 
 /** A finished email: the subject line and both bodies. Exactly what the frame's `bingkaiEmail()` returns. */

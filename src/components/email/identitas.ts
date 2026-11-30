@@ -28,7 +28,7 @@ import type { DataEmailKartu, DataEmailKode, DataEmailPasswordDiubah } from "@/l
 import { tampilPintarId } from "@/lib/aktivasi-kontrak";
 import { susunKartu } from "@/lib/kartu-pintar";
 import { barisKonteks } from "@/lib/email/konteks";
-import { bingkaiEmail, kata, WARNA, WARNA_KELUARGA, type Blok } from "./bingkai";
+import { bingkaiEmail, kata, kataDalam, WARNA, WARNA_KELUARGA, type Blok } from "./bingkai";
 
 /** KODE_AKTIVASI, or KODE_ULANG when `ulang`: a code the person asked for again. */
 export const templatKode: Templat<DataEmailKode & { ulang: boolean }> = (data, konteks) => {
@@ -84,19 +84,22 @@ export const templatKartu: Templat<DataEmailKartu> = (data, konteks) => {
  */
 export const templatPemulihan: Templat<DataEmailKode> = (data, konteks) => {
   const nama = data.nama.trim();
+  // AR-B L-147 (C-9): in the language the person asked in (the context's), Bahasa Indonesia when none is given
+  const bahasa = konteks.locale ?? "id";
+  const kt = kataDalam(bahasa);
   return bingkaiEmail(
     {
-      subjek: kata("email.pulih.subjek"),
-      pratinjau: kata("email.pulih.pratinjau"),
-      judul: kata("email.pulih.judul"),
+      subjek: kt("email.pulih.subjek"),
+      pratinjau: kt("email.pulih.pratinjau"),
+      judul: kt("email.pulih.judul"),
       isi: [
-        ...(nama ? [{ jenis: "paragraf" as const, teks: `${kata("email.kode.halo")} ${nama}.` }] : []),
-        { jenis: "paragraf", teks: kata("email.pulih.isi") },
-        { jenis: "kode", label: kata("email.pulih.label"), kode: data.kode },
-        { jenis: "paragraf", teks: `${kata("email.kode.berlaku")} ${format.durasi(data.berlakuMenit * 60, "id")}${kata("email.kode.berlaku_lalu")}` },
-        { jenis: "catatan", nada: "perhatian", teks: kata("email.pulih.bukan_anda") },
+        ...(nama ? [{ jenis: "paragraf" as const, teks: `${kt("email.kode.halo")} ${nama}.` }] : []),
+        { jenis: "paragraf", teks: kt("email.pulih.isi") },
+        { jenis: "kode", label: kt("email.pulih.label"), kode: data.kode },
+        { jenis: "paragraf", teks: `${kt("email.kode.berlaku")} ${format.durasi(data.berlakuMenit * 60, bahasa)}${kt("email.kode.berlaku_lalu")}` },
+        { jenis: "catatan", nada: "perhatian", teks: kt("email.pulih.bukan_anda") },
       ],
-      alasan: kata("email.pulih.alasan"),
+      alasan: kt("email.pulih.alasan"),
     },
     konteks,
   );
