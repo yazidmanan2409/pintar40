@@ -400,3 +400,13 @@ The first run of `kata-terlarang.json` over main found «classroom card» in two
   - the row reads its one line.
   - **The picker's count: leave it** (an accepted cost, as above). **The double search line: AR-H** (W2.10, not new).
   - **L-142 screens: PASS.**
+
+## L-134 · the builder's two questions (15:46Z, head `bd9cc053`)
+
+1. **One line, « · », is right:** «Sudah mengumpulkan · Tidak dapat dihitung». It follows the product's «state · qualifier» pattern («Diakhiri … · dinilai», «Murid · dikonfirmasi berbeda»), and both facts are about the same hand-in.
+2. **The next-step line: only when the latest Uji Penguasaan hand-in can't be counted.** Not when any one can't.
+   - If a later hand-in counted, the learner's result in force is countable, and the line would answer a question the page no longer asks.
+   - Its condition also stays as narrow as its purpose (Sharon B3: counts, «tidak dapat dihitung», the ordinary next step, nothing more).
+   - The earlier uncountable row still reads «· Tidak dapat dihitung» in «Tugas»; that is enough.
+
+I'll judge the captures when they come.
