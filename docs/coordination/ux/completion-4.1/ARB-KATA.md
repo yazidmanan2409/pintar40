@@ -474,3 +474,13 @@ Every word and screen row is PASS:
 - L-160, L-115, L-116, L-117, L-76, L-147, L-99, L-113.
 
 The non-blocking notes for AR-G and AR-H are recorded above. **My FINAL PASS follows on the frozen sha**, after acceptance.
+
+## FINAL PASS on `f8187e32`: NOT GIVEN. The acceptance runs are red (30 Nov 18:58Z)
+
+- **Red:**
+  - `install · lint · typecheck · build`: lint fails with 11 errors. They are mostly `no-explicit-any` in AR-B's new test files (`selftest/arb-l127`, `arb-l151`, `arb-l155`), plus one `setState` in an effect and one `<a>` to `/konfigurasi/roles/` where `next/link` is required.
+  - Then `verdict`, and the journeys A and B (run 46482723635).
+- **Green:** baseline, proof, guard.
+- **Mine to judge:**
+  - The `<a>` → `<Link>` change, if it is «Buka Peran & akses», changes no word and no screen.
+  - Once the runs are green on a new head, I re-check only what that diff touches, then give the FINAL PASS.

@@ -219,3 +219,4 @@
 - 30 Nov 16:06Z · The builder: the L-134 next-step rule built at 1b2d2f89 (latest Uji Penguasaan hand-in only; L134-S02 tests both orders). → Waiting for the Uji Penguasaan capture I asked for at 16:01Z.
 - 30 Nov 18:12Z · AR-B: Daisy PASS at 44bf1a86 (words and screens); FINAL on the frozen sha.
 - 30 Nov 18:16Z · Bob: AR-B frozen at 44bf1a86 (PR #40); my FINAL PASS is due once the acceptance runs are green; my notes placed in AR-G and AR-H.
+- 30 Nov 18:58Z · The AR-B runs on f8187e32 are red (lint: 11 errors; then verdict and journeys A and B). FINAL PASS not given; told Bob and Second Eye.
