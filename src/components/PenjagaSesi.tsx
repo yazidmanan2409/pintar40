@@ -16,9 +16,9 @@ import { BATAS_SESI, COOKIE_JAGA, HALAMAN_TERKUNCI } from "@/lib/penjaga-sesi-ko
  *    one. AR-B L-112 (Sharon, AUDIT79-L112.md; her answers 1-2): ONLY A PERSON'S REAL INPUT IS ACTIVITY — a key, a
  *    press, a touch, a wheel, or the pointer actually moving (movementX or movementY not 0). Never a scroll (a page,
  *    the tour or the warning itself moves the page with no person there), never a focus or a layout change, and never
- *    an event page code made up (isTrusted false). A video or sound playing on the visible page counts only while a
- *    real input happened within the lock window, so media someone started and left can never hold a shared screen
- *    open by itself.
+ *    an event page code made up (isTrusted false). A video or sound playing adds nothing (Sharon, M1): a person
+ *    watching answers «Saya masih di sini» at the usual warning, so media left playing never holds a shared screen
+ *    open.
  *  - ONE CLOCK FOR EVERY TAB: the latest activity is shared through localStorage, so reading in one tab keeps the
  *    others open; a lock in one tab sends every tab to «PINTAR terkunci» (BroadcastChannel).
  *  - A WARNING at 4 minutes, «Saya masih di sini», announced politely.
@@ -64,7 +64,6 @@ export default function PenjagaSesi({ locale }: { locale: Locale }) {
     let terkirim = Date.now(); // the page load itself reached the server as activity (src/proxy.ts)
     let tertunda = false;
     let selesai = false;
-    let nyata = Date.now(); // the last REAL input; the page load is one (the person navigated, and the server counted it)
 
     const baca = () => { try { return Number(window.localStorage.getItem(KUNCI_AKTIVITAS)) || 0; } catch { return 0; } };
     const simpan = (w: number) => { try { window.localStorage.setItem(KUNCI_AKTIVITAS, String(w)); } catch { /* private window */ } disimpan = w; };
@@ -101,26 +100,13 @@ export default function PenjagaSesi({ locale }: { locale: Locale }) {
       else tertunda = true;
     };
     // L-112: what reaches `aktif` from the page is a person's own input, never page code's (isTrusted false)
-    const masukan = (e: Event) => {
-      if (!e.isTrusted) return;
-      nyata = Date.now();
-      aktif();
-    };
-    const gerak = (e: PointerEvent) => {
-      if (!e.isTrusted || !(e.movementX || e.movementY)) return;
-      nyata = Date.now();
-      aktif();
-    };
-    aktifRef.current = () => { nyata = Date.now(); aktif(); };
+    const masukan = (e: Event) => { if (!e.isTrusted) return; aktif(); };
+    const gerak = (e: PointerEvent) => { if (!e.isTrusted || !(e.movementX || e.movementY)) return; aktif(); };
+    aktifRef.current = aktif;
 
     const periksa = () => {
       if (selesai) return;
       const kini = Date.now();
-      // L-112 (Sharon, answer 2): media counts only alongside a real input within the lock window
-      if (document.visibilityState === "visible" && kini - nyata < BATAS_SESI.kunciDetik * 1000
-          && Array.from(document.querySelectorAll("video, audio")).some((x) => !(x as HTMLMediaElement).paused && !(x as HTMLMediaElement).ended)) {
-        aktif();
-      }
       if (tertunda && kini - terkirim >= BATAS_SESI.detakDetik * 1000) void kirimDetak();
       const diam = kini - terakhir();
       if (diam >= BATAS_SESI.kunciDetik * 1000) void keTerkunci(true);

@@ -560,9 +560,11 @@ export const bob29Tests: SelfTest[] = [
       const layout = baca("src/app/layout.tsx");
       const jaga = baca("src/components/PenjagaSesi.tsx");
       c.expect(/<PenjagaSesi locale=\{locale\} \/>/.test(layout) && /fetch\("\/api\/sesi\/kunci"/.test(jaga) && /fetch\("\/api\/sesi\/detak"/.test(jaga)
-        && /BroadcastChannel/.test(jaga) && /e\.persisted\) window\.location\.reload\(\)/.test(jaga) && /video, audio/.test(jaga)
+        && /BroadcastChannel/.test(jaga) && /e\.persisted\) window\.location\.reload\(\)/.test(jaga)
+        // RESTATED FOR AR-B L-112 (Sharon's M1, stated change): a playing video or sound no longer counts as activity
+        && !/querySelectorAll\("video, audio"\)/.test(jaga)
         && /window\.location\.replace\(`\$\{HALAMAN_TERKUNCI\}/.test(jaga),
-        "the inactivity clock is not on every page, or does not lock the server first, share its clock across tabs, reload a page from the back-forward cache, count a playing video, or leave with a full load");
+        "the inactivity clock is not on every page, or does not lock the server first, share its clock across tabs, reload a page from the back-forward cache, leave with a full load, or still count a playing video (AR-B M1: it must not)");
       const terkunci = baca("src/app/terkunci/page.tsx");
       c.expect(/nama=\{kartu \? null : jaga\.nama\}/.test(terkunci), "«PINTAR terkunci» could name a learner");
       c.expect(/action="\/keluar" method="post"/.test(baca("src/components/sesi/LayarTerkunci.tsx")), "«Bukan akun Anda?» is not a real form to /keluar");
@@ -576,8 +578,8 @@ export const bob29Tests: SelfTest[] = [
         "(/masuk?sesi=berakhir), asks «Komputer siapa ini?» of a browser's page load only and writes no cookie on a server action; migration " +
         "20261117100000 makes pintar_permintaan.periksa PostgREST's pre-request (PT423, PT401; only sesi_periksa and sesi_akhiri_saya pass); " +
         "src/lib/keluar.ts ends PINTAR's record before Auth's; /api/sesi/buka asks sesi_buka for the verified token's session with the card " +
-        "secret derived as at sign-in; PenjagaSesi is in the root layout and locks the server first, shares one clock across tabs, counts a " +
-        "playing video and reloads a restored page; «PINTAR terkunci» never names a learner; no phone, message or code anywhere in it");
+        "secret derived as at sign-in; PenjagaSesi is in the root layout and locks the server first, shares one clock across tabs, counts no " +
+        "playing video (AR-B M1) and reloads a restored page; «PINTAR terkunci» never names a learner; no phone, message or code anywhere in it");
     },
   },
   {
