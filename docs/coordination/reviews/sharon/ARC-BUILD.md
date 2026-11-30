@@ -51,3 +51,18 @@
   - From this design it **writes no data.** It creates a function, replaces one, and drops and creates one.
   - So step 0 is catalogue-only: `my_cycle_state`'s grants and the absence of `sesi_berlaku` BEFORE; the new grants and the helper's lack of any client execute AFTER.
 - **Local evidence:** lint, tsc and the static set, with the row.
+
+## Row 0: MET (red caae6f21, fix 3e48e03a; ar79/ar-c at 3e48e03a, fast-forwarded on main 40eb7cce) (2026-11-30 ~22:45Z)
+- **The diff from 40eb7cce:** 3 files: `.githooks/pre-commit` (+24/−1), `selftest/secguard.test.ts` and `manifest.json`. **No change to `scripts/guard/**`, the workflows or `CLAUDE.md`.**
+- **I read the hook in full. All conditions are MET:**
+  1. `sensitive-scan --staged || exit 1` comes **first**. SEC-G03 plants a key-shaped value next to a staged `any`; the scan refuses it, and eslint is never reached.
+  2. **It fails closed by name.** A missing or broken `node_modules/.bin/eslint` refuses with «eslint not available: run npm ci». Using the repository's own binary rather than `npx` is **better than I asked for**: no eslint from elsewhere on the machine can stand in.
+  3. **It reads the index:** `--diff-filter=ACMR -z` into `xargs -0`, so deletions are excluded and odd names are safe.
+     - With no code file staged, it exits 0 before touching eslint.
+     - When `xargs` batches the files, any failing batch still fails the hook.
+     - Warnings don't block.
+  4. SEC-G03 is a new id, red on the old hook, then green. SEC-G01 (26 plants) and SEC-G02 are unchanged.
+  5. `--no-verify` can still skip the hook. **ci stays the authority.**
+- **The stated limit is accepted:** eslint reads a partly staged file as it stands on disk, not the index blob. Since this is an early warning and ci decides, it's acceptable.
+- **SEC-G03's method:** it runs the hook as it is on disk, in a throwaway worktree with `node_modules` symlinked in, across 5 cases, then removes and prunes the worktree.
+- **Local evidence (the builder's):** lint exit 0, with 0 errors and the same 19 warnings as main; tsc clean; the static set at 1041/0. There is no ci on the branch yet. required: ci green on AR-C's freeze head.
