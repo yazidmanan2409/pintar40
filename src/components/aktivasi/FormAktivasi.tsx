@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
-import { isianKurang, kunciGagal, type JawabanAktivasi, type ModeAktivasi } from "./hasil";
+import { isianKurang, kunciGagal, tanpaPin, type JawabanAktivasi, type ModeAktivasi } from "./hasil";
 import HasilAktivasi from "./HasilAktivasi";
 import BarisHasil from "@/components/BarisHasil";
 import LembarKartu, { type KartuCetak } from "./LembarKartu";
@@ -11,6 +12,9 @@ import { daftarKata } from "@/components/laporan/tata";
 import { anggotaKelasMenungguAksi } from "@/app/aktivasi/actions";
 
 type Orang = { person_id: string; display_name: string; institutional_id: string; institution_id: string; boleh_kartu: boolean };
+
+/** AR-B L-142: the one card sheet on screen: the classes run, every card made on this page, the last run's failures. */
+type Lembar = { kelas: Array<{ id: string; label: string }>; kartu: KartuCetak[]; gagal: Array<{ nama: string; kunci: HleEvent }> };
 
 /** One press and what came of it: the route's answer, or the check that stopped it being sent. */
 type Hasil = { mode: ModeAktivasi; jawaban: JawabanAktivasi | null; surel?: string; nama?: string };
@@ -47,6 +51,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
   dicari?: string;
 }) {
   const s = (k: HleEvent) => t(k, "staff", { locale });
+  const router = useRouter();
   const [surel, setSurel] = useState<Record<string, string>>({});
   const [hasil, setHasil] = useState<Record<string, Hasil>>({});
   const [kurang, setKurang] = useState<Record<string, HleEvent>>({});
@@ -106,7 +111,13 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
       berjalan.current = false;
       setSibuk(null);
     }
-    setHasil((h) => ({ ...h, [key]: { mode, jawaban, surel: isian.surel?.trim(), nama: isian.nama?.trim() } }));
+    setHasil((h) => ({ ...h, [key]: { mode, jawaban: tanpaPin(jawaban), surel: isian.surel?.trim(), nama: isian.nama?.trim() } }));
+    // AR-B L-142: a single card's PIN is shown once, on the sheet. The page is not refreshed (DAISY-09): the row stays
+    // where it was asked and says the PIN is on the sheet.
+    if (mode === "CLASSROOM_CARD" && jawaban?.ok && jawaban.card && jawaban.pin) {
+      const o = orang.find((x) => x.person_id === key);
+      tambahLembar({ kelas: [], kartu: [{ nama: o?.display_name ?? "", nomorInduk: o?.institutional_id ?? "", card: jawaban.card, pin: jawaban.pin }], gagal: [] });
+    }
     if (key === "baru") {
       if (jawaban?.ok) setBaru({ nama: "", surel: "" });
       setPeriksa(null);
@@ -117,7 +128,18 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
   // ─────────────────────────────── M7: a whole class's cards, one press
   const [pilihKelas, setPilihKelas] = useState(kelas[0]?.id ?? "");
   const [kemajuan, setKemajuan] = useState<{ selesai: number; total: number } | null>(null);
-  const [lembar, setLembar] = useState<{ kelas: string; kartu: KartuCetak[]; gagal: Array<{ nama: string; kunci: HleEvent }> } | null>(null);
+  const [lembar, setLembar] = useState<Lembar | null>(null);
+  /**
+   * AR-B L-142: every card made on this page goes onto the one sheet, and stays there until the page is closed: no
+   * control on the page (another class chosen, another run, a single card) takes a PIN off the screen before it is
+   * printed or written down. A run's failures are that run's.
+   */
+  function tambahLembar(baru: { kelas: Array<{ id: string; label: string }>; kartu: KartuCetak[]; gagal: Lembar["gagal"] }) {
+    setLembar((l) => {
+      const kelasSemua = [...(l?.kelas ?? []), ...baru.kelas.filter((k) => !(l?.kelas ?? []).some((x) => x.id === k.id))];
+      return { kelas: kelasSemua, kartu: [...(l?.kartu ?? []), ...baru.kartu], gagal: baru.gagal };
+    });
+  }
   // H30 (Daisy, owner's report review R7-02): several classes in one run, the same run as one class, class after class
   const [banyak, setBanyak] = useState<Set<string>>(() => new Set());
 
@@ -132,7 +154,6 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
     if (daftar.length === 0 || berjalan.current) return;
     berjalan.current = true;
     setSibuk(kunciSibuk);
-    setLembar(null);
     const kartu: KartuCetak[] = [];
     const gagal: Array<{ nama: string; kunci: HleEvent }> = [];
     const total = daftar.reduce((n, k) => n + k.jumlah, 0);
@@ -153,7 +174,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
           const p = giliran[i];
           const o = siapa.get(p);
           const jawaban = await minta("CLASSROOM_CARD", { person_id: p });
-          setHasil((h) => ({ ...h, [p]: { mode: "CLASSROOM_CARD", jawaban } }));
+          setHasil((h) => ({ ...h, [p]: { mode: "CLASSROOM_CARD", jawaban: tanpaPin(jawaban) } }));
           if (jawaban?.ok && jawaban.card && jawaban.pin) {
             kartu.push({ nama: o?.display_name ?? "", nomorInduk: o?.institutional_id ?? "", card: jawaban.card, pin: jawaban.pin,
               kelas: daftar.length > 1 ? k.label : undefined });
@@ -175,7 +196,9 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
       berjalan.current = false;
       setSibuk(null);
       setKemajuan(null);
-      setLembar({ kelas: daftar.map((k) => k.label).join(", "), kartu, gagal });
+      tambahLembar({ kelas: daftar.map((k) => ({ id: k.id, label: k.label })), kartu, gagal });
+      // AR-B L-142: the class counts are read again, so a class that has emptied is no longer offered
+      router.refresh();
     }
   }
   const kartuSatuKelas = () => {
@@ -192,6 +215,11 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
   const isi = (k: HleEvent, n: Record<string, number>) =>
     Object.entries(n).reduce((t0, [a, v]) => t0.replaceAll(`{${a}}`, String(v)), s(k));
 
+  // AR-B L-142: after the counts are read again, a class that has emptied leaves the choice
+  useEffect(() => {
+    if (!kelas.some((k) => k.id === pilihKelas)) setPilihKelas(kelas[0]?.id ?? "");
+    setBanyak((b) => (Array.from(b).every((id) => kelas.some((k) => k.id === id)) ? b : new Set(Array.from(b).filter((id) => kelas.some((k) => k.id === id)))));
+  }, [kelas, pilihKelas]);
   const kelasDipilih = kelas.find((x) => x.id === pilihKelas);
   return (
     <>
@@ -203,7 +231,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
             <label className="pin-akt-isian">
               <span className="pin-meta">{s("aktivasi.kelas.pilih")}</span>
               <select className="pin-input" value={pilihKelas} disabled={sibuk !== null}
-                onChange={(e) => { setPilihKelas(e.target.value); setLembar(null); }}>
+                onChange={(e) => setPilihKelas(e.target.value)}>
                 {kelas.map((k) => (
                   <option key={k.id} value={k.id}>{k.label} ({k.jumlah} {s("aktivasi.kelas.murid")})</option>
                 ))}
@@ -222,7 +250,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
               <legend>{s("aktivasi.kelas.banyak.judul")}</legend>
               <label className="pin-akt-pilih-semua">
                 <input type="checkbox" checked={banyak.size === kelas.length}
-                  onChange={(e) => { setBanyak(e.target.checked ? new Set(kelas.map((k) => k.id)) : new Set()); setLembar(null); }} />
+                  onChange={(e) => setBanyak(e.target.checked ? new Set(kelas.map((k) => k.id)) : new Set())} />
                 {s("aktivasi.kelas.banyak.semua")}
               </label>
               <ul className="pin-akt-banyak-daftar">
@@ -233,7 +261,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
                         onChange={(e) => {
                           const n = new Set(banyak);
                           if (e.target.checked) n.add(k.id); else n.delete(k.id);
-                          setBanyak(n); setLembar(null);
+                          setBanyak(n);
                         }} />
                       {k.label} <span className="pin-meta">({k.jumlah} {s("aktivasi.kelas.murid")})</span>
                     </label>
@@ -262,7 +290,10 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
           ) : null}
         </section>
       ) : null}
-      {lembar ? <LembarKartu locale={locale} kelas={lembar.kelas} kartu={lembar.kartu} gagal={lembar.gagal} /> : null}
+      {lembar ? (
+        <LembarKartu locale={locale} kelas={lembar.kelas.map((k) => k.label).join(", ")} kartu={lembar.kartu} gagal={lembar.gagal}
+          semuaBerkartu={lembar.kelas.length > 0 && lembar.kelas.every((k) => !kelas.some((x) => x.id === k.id))} />
+      ) : null}
 
       {/* W2.10 (D-153): the people waiting for an account, searched and paged by the database (20 a page) */}
       {pencarian}

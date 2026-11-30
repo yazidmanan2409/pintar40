@@ -87,12 +87,16 @@ function gambar(repoRoot: string, kasus: Kasus[]): { html: string[]; galat: stri
     "    const m = await dari(f); mod[n] = m.default?.default ?? m.default;" +
     "  }" +
     "  const fungsi = () => {};" +
+    // RESTATED FOR AR-B L-142: FormAktivasi refreshes the page's counts after a card (useRouter); every case is drawn
+    // inside a stand-in app router, as Penggerak's guard draws it (the other components do not read it)
+    '  const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime.js");' +
+    "  const r = { refresh() {}, push() {}, replace() {}, back() {}, forward() {}, prefetch() {} };" +
     '  const { readFileSync } = await import("node:fs");' +
     "  const out = JSON.parse(readFileSync(0, \"utf8\")).map((k) => {" +
     "    const p = { ...k.props };" +
     '    for (const x of ["onKirim", "onBenar", "onUbah", "onBatal", "onKirimUbah"]) p[x] = fungsi;' +
     '    if (p.tindakanKlik) { p.tindakan = { onClick: fungsi, label: p.tindakanKlik }; delete p.tindakanKlik; }' +
-    "    return renderToStaticMarkup(h(mod[k.komponen], p));" +
+    "    return renderToStaticMarkup(h(AppRouterContext.Provider, { value: r }, h(mod[k.komponen], p)));" +
     "  });" +
     "  process.stdout.write(JSON.stringify(out));" +
     "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], {

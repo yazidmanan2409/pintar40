@@ -8,8 +8,10 @@
  *             carries each PIN exactly once with «PIN hanya ditampilkan sekali, di lembar ini …»; a sheet whose classes no
  *             longer wait says «Semua murid di kelas ini sudah punya kartu.»; tanpaPin drops the PIN from what the row keeps
  *   L142-S04  the form's source: what a row keeps passes through tanpaPin; a single card goes onto the sheet (one-card sheet,
- *             or added to the sheet on screen); a card run refreshes the page's counts (router.refresh), an email activation
- *             does not (DAISY-09: its word of success stays in the row)
+ *             or added to the sheet on screen); a class run refreshes the page's counts (router.refresh); a single press
+ *             does not (DAISY-09: its row, and its word of success, stays where it was asked)
+ *             (stated: first written to refresh after a single card too; DAISY-09-AKTIVASI-01 showed that takes the row,
+ *             and the row's «PIN-nya ada di lembar kartu», off the screen, so a single press refreshes nothing)
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -97,18 +99,17 @@ export const arbL142LayarTests: SelfTest[] = [
       const c = new Checks();
       const form = buang(readFileSync(join(repoRoot, "src/components/aktivasi/FormAktivasi.tsx"), "utf8"));
       const simpan = [...form.matchAll(/setHasil\(\(h\) => \(\{ \.\.\.h, \[(\w+)\]: \{ mode(?:: "CLASSROOM_CARD")?, jawaban([^,}]*)/g)];
-      c.expect(simpan.length === 2 && simpan.every((m) => m[2] === ": tanpaPin(jawaban)"),
+      c.expect(simpan.length === 2 && simpan.every((m) => m[2].trim() === ": tanpaPin(jawaban)"),
         `every answer a row keeps passes through tanpaPin (${simpan.map((m) => `${m[1]}: jawaban${m[2]}`).join("; ")})`);
-      const kirim = form.slice(form.indexOf("async function kirim("), form.indexOf("// ─", form.indexOf("async function kirim(")));
+      const kirim = form.slice(form.indexOf("async function kirim("), form.indexOf("const [pilihKelas"));
       c.expect(/mode === "CLASSROOM_CARD" && jawaban\?\.ok && jawaban\.card && jawaban\.pin/.test(kirim) && /tambahLembar\(/.test(kirim),
         "a single card goes onto the sheet (tambahLembar), its PIN shown there only");
-      c.expect(/router\.refresh\(\)/.test(kirim) && /if \(mode === "CLASSROOM_CARD"[^\n]*\)[\s\S]{0,200}router\.refresh\(\)/.test(kirim),
-        "a single card refreshes the page's counts; an email activation does not (DAISY-09: its row stays)");
+      c.expect(!/router\.refresh\(\)/.test(kirim), "a single press refreshes nothing (DAISY-09: its row, and its word of success, stays)");
       const kelas = form.slice(form.indexOf("async function kartuKelas("), form.indexOf("const kartuSatuKelas"));
       c.expect(/router\.refresh\(\)/.test(kelas), "a class run refreshes the class counts");
       c.expect(/semuaBerkartu=\{/.test(form), "the sheet is told when its classes no longer wait");
       c.expect(/import \{ useRouter \} from "next\/navigation";/.test(form) && /const router = useRouter\(\);/.test(form), "the form has the router");
-      return c.verdict("reads the source: what a row keeps passes through tanpaPin; a single card goes onto the sheet; a card run or a single card refreshes the counts, an email activation does not; the sheet learns when its classes have emptied");
+      return c.verdict("reads the source: what a row keeps passes through tanpaPin; a single card goes onto the sheet; a class run refreshes the counts, a single press does not (DAISY-09); the sheet learns when its classes have emptied");
     },
   },
 ];

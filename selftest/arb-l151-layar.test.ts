@@ -47,7 +47,7 @@ export const arbL151LayarTests: SelfTest[] = [
       const h = kontrak.susunTemuan({ rows: [{ ordinal: 3, ok: false, problems: ["display_name contains invisible or control characters"] }] }, {});
       c.expect(h.kalimat.length === 1 && h.kalimat[0].kunci === "pendataan.masalah.nama_karakter" && h.kalimat[0].isi.a === 3 && h.perBaris.length === 0,
         `the refusal is one «Baris {a}» sentence, never under a «Baris N»: ${JSON.stringify(h)}`);
-      return c.verdict("reads the contract: an invisible-character name is refused in its own «Baris {a}: …» sentence");
+      return c.verdict("executes susunTemuan: an invisible-character name is refused in its own «Baris {a}: …» sentence");
     },
   },
   {

@@ -2871,8 +2871,8 @@ export type HleEvent =
   | "config.persiapan.staf_tanpa_peran.cara"
   | "aktivasi.kelas.judul" | "aktivasi.kelas.arti" | "aktivasi.kelas.pilih" | "aktivasi.kelas.murid" | "aktivasi.kelas.tombol"
   | "aktivasi.kelas.banyak.judul" | "aktivasi.kelas.banyak.semua" | "aktivasi.kelas.banyak.terpilih" | "aktivasi.kelas.banyak.dikecualikan" | "aktivasi.kelas.banyak.tombol"
-  | "aktivasi.kelas.membuat" | "aktivasi.kelas.lembar" | "aktivasi.kelas.sekali" | "aktivasi.kelas.cetak" | "aktivasi.kelas.nomor" | "aktivasi.kelas.belum"
-  | "aktivasi.kartu_dibuat"
+  | "aktivasi.kelas.membuat" | "aktivasi.kelas.lembar" | "aktivasi.lembar.sekali" | "aktivasi.kelas.semua_berkartu" | "aktivasi.kelas.cetak" | "aktivasi.kelas.nomor" | "aktivasi.kelas.belum"
+  | "aktivasi.kartu_dibuat.baris"
   | "aktivasi.gagal"
   | "aktivasi.baru.judul"
   | "aktivasi.baru.arti"
@@ -6792,11 +6792,14 @@ const table: Table = {
   "aktivasi.kelas.banyak.tombol": { default: "Buat kartu untuk {murid} murid", en: "Make cards for {murid} students" },
   "aktivasi.kelas.membuat": { default: "Membuat kartu…", en: "Making cards…" },
   "aktivasi.kelas.lembar": { default: "Kartu kelas", en: "Class cards" },
-  "aktivasi.kelas.sekali": { default: "Kartu dibuat. Cetak atau catat sekarang: PIN hanya ditampilkan sekali dan tidak bisa ditampilkan lagi setelah halaman ini ditutup.", en: "Cards made. Print them or write them down now: the PINs are shown only once and cannot be shown again once this page is closed." },
+  // AR-B L-142 (Daisy's ARB-KATA): the once-only warning stands on the sheet, where the PINs are
+  "aktivasi.lembar.sekali": { default: "PIN hanya ditampilkan sekali, di lembar ini. Cetak lembar ini atau catat PIN-nya sekarang.", en: "The PINs are shown only once, on this sheet. Print the sheet or write the PINs down now." },
+  "aktivasi.kelas.semua_berkartu": { default: "Semua murid di kelas ini sudah punya kartu.", en: "Every student in this class now has a card." },
   "aktivasi.kelas.cetak": { default: "Cetak kartu kelas", en: "Print the class cards" },
   "aktivasi.kelas.nomor": { default: "Nomor kartu", en: "Card number" },
   "aktivasi.kelas.belum": { default: "Kartu untuk murid berikut belum dibuat. Mereka tetap ada di daftar di bawah:", en: "No card was made for these students. They are still in the list below:" },
-  "aktivasi.kartu_dibuat": { default: "Kartu dibuat. Catat sekarang — PIN hanya ditampilkan sekali:", en: "Card made. Write it down now — the PIN is shown only once:" },
+  // AR-B L-142: the row names the sheet; the PIN is shown there only
+  "aktivasi.kartu_dibuat.baris": { default: "Kartu dibuat · PIN-nya ada di lembar kartu.", en: "Card made · the PIN is on the card sheet." },
   "aktivasi.gagal": { default: "Belum berhasil, dan belum ada yang dibuat. Coba lagi. Jika tetap gagal, muat ulang halaman ini.", en: "That did not work, and nothing was made. Try again. If it still fails, reload this page." },
   "aktivasi.baru.judul": { default: "Orang baru di luar pendataan", en: "A new person outside the intake" },
   "aktivasi.baru.arti": { default: "Untuk pengelola pertama sebuah sekolah. Setelah dibuat, beri peran di Konfigurasi.", en: "For a school's first administrator. Once created, give them a role in Configuration." },

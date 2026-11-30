@@ -10161,7 +10161,11 @@ export const experienceTests: SelfTest[] = [
         '  const f = await import("file://" + process.cwd() + "/src/components/aktivasi/FormAktivasi.tsx");' +
         "  const Hasil = a.default?.default ?? a.default; const Form = f.default?.default ?? f.default;" +
         "  const out = JSON.parse(process.env.KASUS_AKT).map((k) => renderToStaticMarkup(h(Hasil, k)));" +
-        "  out.push(renderToStaticMarkup(h(Form, JSON.parse(process.env.FORM_AKT))));" +
+        // RESTATED FOR AR-B L-142: the form refreshes the page's counts after a card (useRouter), so it is drawn inside a
+        // stand-in app router, as Penggerak's guard draws it
+        '  const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime.js");' +
+        "  const r = { refresh() {}, push() {}, replace() {}, back() {}, forward() {}, prefetch() {} };" +
+        "  out.push(renderToStaticMarkup(h(AppRouterContext.Provider, { value: r }, h(Form, JSON.parse(process.env.FORM_AKT)))));" +
         "  process.stdout.write(JSON.stringify(out));" +
         "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], {
         cwd: repoRoot, encoding: "utf8",
@@ -10219,7 +10223,11 @@ export const experienceTests: SelfTest[] = [
       c.expect(/const cegah = isianKurang\(mode, isian\);[\s\S]*if \(cegah(?: \|\| berjalan\.current)?\) return;[\s\S]*fetch\(/.test(form), "the form sends before checking what is missing");
       c.expect(!/\.detail\b/.test(form + code(readFileSync(join(repoRoot, "src", "components", "aktivasi", "HasilAktivasi.tsx"), "utf8"))),
         "the route's detail -- the server's own text -- is read by the form or its outcome");
-      c.expect(!/router\.refresh|useRouter/.test(form), "a success still refreshes the list and takes its message off the screen");
+      // RESTATED FOR AR-B L-142: a class run refreshes the class counts (its outcome is the card sheet, which stays); a
+      // single press still refreshes nothing, so its row and its word of success stay where they were asked
+      const refresh = [...form.matchAll(/router\.refresh\(\)/g)].map((m) => m.index ?? 0);
+      const lari = [form.indexOf("async function kartuKelas("), form.indexOf("const kartuSatuKelas")];
+      c.expect(refresh.length === 1 && refresh[0] > lari[0] && refresh[0] < lari[1], "a success still refreshes the list and takes its message off the screen");
       // RESTATED FOR POLISH BATCH 2 (UX-11): the introduction ends with the
       // sign-in address, composed by KeMasuk as the results are
       // RESTATED FOR DAISY-20 (D-019 amended): it ends with the activation

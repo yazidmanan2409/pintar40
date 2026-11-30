@@ -98,7 +98,10 @@ export const cr91Tests: SelfTest[] = [
         '  const { renderToStaticMarkup } = await import("react-dom/server");' +
         '  const m = await import("file://" + process.cwd() + "/src/components/aktivasi/FormAktivasi.tsx");' +
         "  const F = m.default?.default ?? m.default;" +
-        "  process.stdout.write(renderToStaticMarkup(h(F, { locale: 'id', adminSistem: false, orang: JSON.parse(process.env.CR91_ORANG), kelas: [] })));" +
+        // RESTATED FOR AR-B L-142: the form refreshes the page's counts after a card (useRouter); a stand-in app router
+        '  const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime.js");' +
+        "  const r = { refresh() {}, push() {}, replace() {}, back() {}, forward() {}, prefetch() {} };" +
+        "  process.stdout.write(renderToStaticMarkup(h(AppRouterContext.Provider, { value: r }, h(F, { locale: 'id', adminSistem: false, orang: JSON.parse(process.env.CR91_ORANG), kelas: [] }))));" +
         "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], {
         cwd: ctx.repoRoot, encoding: "utf8", env: { ...process.env, CR91_ORANG: JSON.stringify(orang) },
       });

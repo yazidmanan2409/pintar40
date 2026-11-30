@@ -7916,7 +7916,7 @@
     {
       "id": "L151-S04",
       "runner": "static",
-      "proves": "AR-79 AR-B L-151 screen half (Daisy ARB-KATA), red first, selftest/arb-l151-layar.test.ts reads the contract: a name with invisible or control characters is refused in its own \u00abBaris {a}\u00bb sentence."
+      "proves": "AR-79 AR-B L-151 screen half (Daisy ARB-KATA), red first, selftest/arb-l151-layar.test.ts executes susunTemuan (src/lib/pendataan-kontrak.ts): a name with invisible or control characters is refused in its own \u00abBaris {a}\u00bb sentence."
     },
     {
       "id": "L151-S05",
