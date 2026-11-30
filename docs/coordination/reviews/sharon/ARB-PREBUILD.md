@@ -656,3 +656,31 @@ select count(*) as persons_total from public.persons;
 - **Daisy's L-142 screen fix rides afb70a71.** The words are hers. The stated restatement, that POLISH2-ADMIN-01 checks the sign-in address on the sheet, is accepted.
 - **Evidence (the builder's local runs; I read the code):** the static set at 1022/0 on a fresh database, L142-S01 and A01 green, and the l142 journey K1–K3 green.
 - **For P-142-1:** the proxy already refuses anonymous `/api` requests with 401, so the cookie-scoped origin check fits naturally after that branch. Condition 1 stands as written.
+
+### P-142-1 MET (red ff2e2215, fix d46669bd; regression red 8094fdb1, fix a74d7493) (2026-11-30 ~15:20Z)
+- **The check (`src/lib/asal.ts`, read in full):**
+  - `perluPeriksaAsal` returns true only for a non-GET, non-HEAD, non-OPTIONS request to `/api/`, outside `/api/dev` and `/api/dev/*`, that carries a session cookie: Supabase's `sb-*-auth-token`, whole or chunked, or a `pintar_*` / `pintar-*` cookie.
+  - The proxy asks it **first**, and refuses with 403 `no-store` unless `asalSendiri`.
+- **Against my five conditions:**
+  1. **Only requests that carry credentials: MET.** A request with no cookies passes on to the proxy's 401, and the builder's curl against the build shows the deploy smoke still gets 401.
+  2. **The only exception is `/api/dev*`: MET.** The table shows `/api/dev-lain` is checked.
+  3. **The beacons and journeys: MET,** on the builder's account: b8-jalan (J2.9 «Keluar dari semua perangkat», J2.20 idle and lock) and L112-K1..K9 (the detak and kunci beacons) are green.
+  4. **The static test, red first: MET.** P142-S01 covers a 15-row table, the proxy's order, every state-changing route under the matcher, and a planted matcher that leaves `api/akun` out.
+  5. **The full app suite and the smoke mirror:** 233 passed, 1 failed.
+     - The failure, F22-K06, depends on order: its persona comes from another database suite's fixture, and the builder reports it fails the same way at c84e3248 when run alone. I accept that explanation for now.
+     - **required: the full app suite green in ci on the freeze head,** where the suites run in order.
+     - The smoke mirror (L142-A01) is green.
+- **Placement (first in the proxy, before Auth): ACCEPTED,** over my suggested "after the 401 branch".
+  - It is gated on cookies, so a forged request costs no Auth call.
+  - The only difference is a stale session cookie from another origin, which gets 403 instead of 401. Both refuse.
+- **What it found:** `assets/upload-url` handed a signed upload token to a cross-origin request carrying the admin's cookies. That is now 403. It was pre-existing, covered by SameSite=Lax in browsers, and is closed now.
+- **The regression it caught, ARA-A01, is fixed.** `issueIfEligible` (`sertifikat.ts:168`) makes a server-side self-call with the learner's cookies, and now sends `origin: new URL(appUrl()).origin`.
+  - I checked: the only other server-side `${appUrl()}/api` fetch in `src` is the verification page's GET, which isn't state-changing.
+  - P142-S01 pins the rule for the future.
+- **The builder's miss, stated:** F09-C02 had failed since ea53f53f because of aktivasi's own origin check. It's restated in d46669bd (the admin posts from PINTAR's own origin, as a browser does). Accepted.
+  - The lesson is the same as C142-1: **a full app suite run, not only focused tests, for any change to a check shared across routes.**
+- **The route-level checks kept (17)** are allowed, since they cover doors whose callers have no session yet.
+- **The workflows and scripts searched (Bob's standing rule):**
+  - the deploy smoke is anonymous and unchanged;
+  - `functional.mjs` is unchanged;
+  - `journeys.mjs:253` now sends `origin: BASE`, as its aktivasi call already did.

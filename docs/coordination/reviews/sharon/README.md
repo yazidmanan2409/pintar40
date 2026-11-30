@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-B P-142-1 (one origin check for credentialed /api writes) | MET; full app suite green in ci at freeze required | a74d7493 | ARB-PREBUILD.md |
 | PR 39 Claude API runner (check 4) | PASS on content with C39-1 (restrict triase-ci input path) required | 5ade208c | PR39-API-RUNNER-5ade208c.md |
 | PR 38 kunci-anthropic scanner rule (V-2) | PASS on content; ci green required; owner merges | 64a7eb17 | PR38-KUNCI-ANTHROPIC-64a7eb17.md |
 | AR-B L-142 / L-131 (B2) | MET; aktivasi origin check accepted; P-142-1 (origin check for all /api writes) to ledger | 10448def | ARB-PREBUILD.md |
