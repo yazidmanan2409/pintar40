@@ -1,8 +1,9 @@
-# PINTAR · Active governance (FINAL for the owner, 30 Nov 2026; reviewed by Sharon and Daisy)
+# PINTAR · Active governance (APPROVED by the owner, 30 Nov 2026, ruling 117; reviewed by Sharon and Daisy; in force from AR-B)
 
 **What this is.** The governance currently in force, on one page.
 - **The 116 owner rulings** (`OWNER-RULINGS-4.1.md`) stay unchanged as the historical record. Where this page cites a number, that ruling's text is the detail.
-- **Anything not here is history:** a one-off case decision, completed, or superseded.
+- **An omission from this page never supersedes an approved decision.** Every binding product requirement, educational policy, governing specification, roadmap commitment and outstanding readiness item stays in force where it is recorded: the rulings, the specs and `PRODUCTION-READINESS-REGISTER.md`. Only a decision that is explicitly completed, one-off or superseded is history.
+- **This page restores professional judgement; it does not weaken any standard.**
 - **Everyone is expected to challenge anything here, the owner's decisions included,** with a better solution. Autonomy comes with accountability: you own the outcome of what you decide.
 
 ## 1 · Who decides
@@ -24,12 +25,20 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
 - **Production:** any deployment, migration, configuration or data change (PR-22 open; readiness register).
 - **Spending:** paid services, subscriptions, provider activation (D-7: counsel clearance first).
 - **Scope:** adding to, removing from or reordering a release (4.1 → 4.5 → 5.0), or a new workstream.
-- **Merges to main and the staging promotion they trigger,** per batch. *Open question for the owner, see §7.* If delegated, the delegation applies only under all of these conditions:
+- **Merges to main and the staging promotion they trigger:** **delegated on a trial basis** (ruling 117) for routine batches within their approved scope, under **all** of these conditions, with the owner informed of every completed merge and staging outcome:
   - Sharon FINAL and Daisy PASS on the exact frozen sha; ci and journeys green from the API; a merge commit at that sha;
   - a data-writing migration has its step 0 and BEFORE taken before the merge, and is «closed on staging» only with Sharon's AFTER verdict plus main ci;
   - it is never delegated when `.github/workflows`, `CLAUDE.md` or `.claude` change;
   - the owner is informed the same day; production stays the owner's;
   - the delegation lapses if real data ever reaches staging.
+- **Always the owner's, delegation or not:**
+  - material security or integrity changes;
+  - destructive data operations;
+  - unresolved disagreements;
+  - Critical findings;
+  - changes to authorisation boundaries.
+
+  Every independent review, verification step, piece of preservation evidence and branch protection stays mandatory.
 - **Unresolved** security or integrity disagreements, and any Critical finding.
 
 ## 3 · Safety and evidence: non-negotiable
@@ -103,7 +112,7 @@ Additionally:
 ## 6 · Scope and roadmap
 - **Sequence:** 4.1 → 4.5 → 5.0; the comprehensive walkthrough comes after 5.0 (71, 72). 4.5-bound items stay there (89).
 - **Pilot:** 10 adults first, then a classroom pilot (55, 57).
-- **Deferred:** Rationalisation and Guest Mode (54, 66).
+- **Deferred:** Guest Mode (66). Rationalisation: see §7.
 - **External institutional, IP or governance changes** need the owner and legal review (71).
 - **Other projects:** the `pintar` project is not modified, and `pintar-prod` and `pintar-staging` are left untouched without the owner (66–68).
 - **Rejected tools:** claude-mem, Find Skills, third-party Agent Skills and Caveman (108).
@@ -112,7 +121,9 @@ Additionally:
 - **Production gate PR-22,** including the hosted Auth check (18, 98, 103).
 - **PR-23:** no shared-computer use until L-112 is accepted.
 - **IP protection,** parked until 4.1 closes (105).
-- **Audit 79:** AR-B to AR-H (99, 111).
+- **Audit 79:** AR-B to AR-H (99, 111). **Part II is approved in principle**, with its scope set after Part I closes.
+- **Rationalisation milestone (54):** follows Audit 79 Part II and comes before substantive 4.5 development.
+- **R-2, retention and deletion (PR-2):** including backup retention (O11), a restore resurrecting deleted data (M-2), and its extension to support records. An outstanding policy and production-readiness requirement; counsel per PRQ-3.
 - **Efficiency measures:** the Agent Skills measurement runs to 10 Dec; G and H1 come after that, with Sharon's clearance (108, 109).
 - **D-7:** counsel questions and fees (85).
 - **Smaller pending items:**
@@ -121,11 +132,11 @@ Additionally:
   - the 90b items still awaiting approval;
   - the K5 Vercel plan (67);
   - the username wording (77).
-- **Owner, to decide (Bob's challenge; Sharon and Daisy support it, with the §2 conditions):** may a batch's merge and staging promotion be delegated?
+- **Delegated merge and staging: trial approved (ruling 117).** Its effectiveness is judged on engineering outcomes.
+- ~~Owner, to decide: may a batch's merge and staging promotion be delegated?~~
   - **Proposed condition:** Sharon PASS, Daisy PASS, and green ci and journeys on the frozen candidate. The owner is informed afterwards, and production stays the owner's without exception.
   - **Why:** staging holds only synthetic data, and a merge commit can be reverted.
   - **Until decided,** the merge stays with the owner.
-- **Owner and Bob, to decide (Daisy):** the informal «kamu» on SD learner pages only. Daisy recommends it.
+- **«kamu» on SD learner pages:** Daisy settles its age-appropriate use, keeping appropriate formality in official records and communications (ruling 117).
 - **To reconcile:**
-  - 54's trigger, now that the walkthrough has moved (71);
   - 46 and 74 read together, which are compatible: limits apply only where set.
