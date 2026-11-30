@@ -613,3 +613,16 @@ Bob paces the work. The usage allowance is shared by every session.
   - person_nis, import_pasangan and import_nama_benar absent.
 - **317 BEFORE:** assessment_result_readable, daftar_pengerjaan, pengerjaan_saya, riwayat_hasil_sesi and teacher_question_evidence are each auth t / anon f; sesi_disisihkan_bagi_saya is absent. As expected.
 - **318 BEFORE:** sesi_buka(uuid, uuid, text) is auth f / anon f / service t. As expected.
+- **22:05Z: PR #40 merged as a merge commit at exactly 24242f6b → main 40eb7cce** (parents c9a7203b and 24242f6b).
+- **Staging promotion 46522992625: success** at 22:03:32Z.
+- **AFTER** (Bob, read-only, staging keijhmdtsgrfvnvocfvk):
+  - latest migration 20270128150000 (318);
+  - ai_permintaan 0 rows, terminal_tanpa_selesai 0, tolak_dengan_tujuan 0;
+  - role_assignments 99 and persons 1580, both unchanged;
+  - person_nis, import_pasangan and import_nama_benar each exist with 0 rows;
+  - overrides 0, unchanged;
+  - **317:** the five are auth t / anon f, and sesi_disisihkan_bagi_saya is present with auth f / anon f / service t;
+  - **318:** sesi_buka is f/f/t.
+
+  **Every value is as expected.**
+- **Pending:** Sharon's promotion verdict, and main ci 46522992060 green.
