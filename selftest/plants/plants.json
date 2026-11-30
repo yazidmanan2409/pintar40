@@ -1268,6 +1268,18 @@
       "gate": "db-d2r-gates",
       "expect_red": "D2R-H20",
       "expect_detail": "the gate read the mode"
+    },
+    {
+      "name": "d2r-17",
+      "gate": "db-d2r-gates",
+      "expect_red": "D2R-H07",
+      "expect_detail": "without official evidence reads lulus true"
+    },
+    {
+      "name": "d2r-18",
+      "gate": "db-d2r-gates",
+      "expect_red": "D2R-H07",
+      "expect_detail": "the helper now questions reads dikonfirmasi true"
     }
   ]
 }
