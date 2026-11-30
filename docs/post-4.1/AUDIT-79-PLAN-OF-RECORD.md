@@ -416,3 +416,8 @@ Bob paces the work. The usage allowance is shared by every session.
   - Second Eye's walk: the confirmed line is never on a non-valid certificate, because fact 3 is ISSUED-only (no logic change, so ruling 114's fix is not needed).
   - ci 46354941814 and journeys 46354944602 dispatched at 04:42Z.
   - **Bob, 04:48Z:** one pinned test per case is required (revoked ✓ ARA-A01; a revoked replacement; the replaced original opened explicitly). If 2 or 3 are added, the freeze moves to that head.
+- **`a1536604`** (`251df4b5` + tests only): all three non-valid cases are pinned in ARA-A01, with the review checked as still CONFIRMED so that none passes vacuously, plus the positive replacement case.
+  - **No product change; ruling 114's fix is not needed.**
+  - The `251df4b5` runs were cancelled. ci 46355163171 and journeys 46355166406 were dispatched at 04:44Z.
+  - The re-freeze is at exactly `a1536604`, on green.
+  - My 04:48Z request crossed this message and is already satisfied.
