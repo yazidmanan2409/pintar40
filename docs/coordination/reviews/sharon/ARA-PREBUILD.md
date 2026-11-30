@@ -138,7 +138,7 @@ Could reasonably have been anticipated: C1, yes. "The current end" assumes a lin
 ---
 
 ## Addendum: pin versus comparison, my ruling (2026-11-30 ~00:55Z; owner ruling 110 makes my 00:31Z text binding)
-**Keep the pin, AND add the id comparison.**
+~~**Keep the pin, AND add the id comparison.**~~ **Superseded at ~01:00Z (below): the comparison alone, with no pin.**
 - **Why the pin is right:** it makes the re-read read the certificate on screen. For the mode-2 path, that gives the right result (banner, no «Cetak», the notice prints).
 - **Why it isn't enough on its own:** it relies on client state that can be missing at the moment of printing:
   - `replaceState` hasn't run yet, because hydration hasn't finished;
@@ -157,3 +157,27 @@ Could reasonably have been anticipated: C1, yes. "The current end" assumes a lin
   - a **bare-address** case: `replaceState` suppressed, then the same sequence still prints nothing;
   - **two plants**, each turning its test red: one removes the comparison (caught by the bare-address case), one removes the pin (caught by the mode-2 notice case).
 - **F06-S01:** an explicit `revoke … from public, anon` on each recreated function in its own migration, as Bob asked, with the assertion kept.
+
+---
+
+## Addendum: reconciled against 4f77bd34 (2026-11-30 ~01:00Z)
+Second Eye's 00:45Z build crossed my 00:48Z ruling. **Second Eye is right, and my "keep the pin" is withdrawn.**
+- **Why:** on the bare address, a pin keeps the **old** certificate on screen after a replacement. That conflicts with my own requirement (1): re-render on the current one.
+- **Why the pin isn't needed:** the comparison fails closed **by itself** in every case I raised against the pin alone (before hydration, a failed or missing `replaceState`, the back/forward cache, a bare address). Whatever the address resolves to, a print happens only if the id rendered after the re-read equals the id displayed at the press.
+- **Mode 2** (`?sertifikat={old}`) is pinned by its own URL.
+
+**(a) The comparison without the pin: ACCEPTED.** It is required that:
+- `?sertifikat={old}` prints only DIGANTIKAN;
+- the chain end prints BERLAKU;
+- after a replacement, «Cetak» on a page loaded on the old certificate prints nothing and shows the current one with «Menggantikan sertifikat {lama}».
+
+**(b) The plant: ACCEPTED as is, together with ARA-K01.**
+- The runtime observer forces `data-sertifikat-tampil` to the old id, which makes the comparison see "equal" and print the new credential. The journey must catch it, which proves the test detects a comparison that doesn't hold, from the paper itself.
+- ARA-K01 asserts in the source that the comparison exists.
+- Between them they cover "absent" and "ineffective", so no separate source plant is required.
+
+**(c) The `replaceState`-suppressed case: NOT NEEDED** without a pin. The bare-address case is now the main new case, and it is required.
+
+**F06-S01:** an explicit revoke from `public, anon` on all three functions, asserted in the verify block. That meets the condition.
+
+Then: freeze, then my verification, with ci and journeys green on the frozen head (API conclusion).
