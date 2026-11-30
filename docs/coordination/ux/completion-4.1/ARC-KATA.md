@@ -1,0 +1,149 @@
+# AR-C words: the result in force and the retake (Daisy, 30 Nov 2026)
+
+> **What holds now:**
+> - **Words before code** for AR-C (AUDIT-79-AR79-PLAN.md §2 AR-C), drafted from main's `hle.ts` (`a72203d8`'s text, unchanged on main since).
+> - **To be reconciled** against Second Eye's walked strings when AR-C's walk happens (§13).
+> - **Binding:** AR-G's word list (TINJAUAN-AR79-PLAN §2). Sharon's C-1 and C-5 conditions stand; where a line touches them, hers win.
+> - **«Unchanged»** keeps the key word for word. **«New»** gives ID and EN.
+
+## 1 · One verdict word per `bersertifikasi` (L-33, L-48, L-61, L-74) · required
+
+**The binding pairs (AR-G §2):**
+- certifying: «Lulus / Belum lulus / Belum dapat ditentukan», EN «Passed / Not passed yet / Can't be decided yet»;
+- not certifying: «Mencapai target / Belum mencapai target», EN «Reached the target / Not yet at the target».
+- **Staff add the figure after the word.** «tercapai» alone is retired.
+
+| Key | Now | New ID | New EN |
+|---|---|---|---|
+| `siklus.target.tercapai` (the chapter card after «Selesai ·») | «target tercapai» | certifying «Lulus»; otherwise «Mencapai target». **Split into `siklus.putusan.LULUS` / `.BELUM` / `.TIDAK_TENTU` / `.CAPAI` / `.BELUM_CAPAI`** | «Passed» / «Not passed yet» / «Can't be decided yet» / «Reached the target» / «Not yet at the target» |
+| `siklus.target.belum` | «belum mencapai target» | by the same split | by the same split |
+| `hasilbelajar.tercapai`, `hasilbelajar.belum_capai` | «target tercapai» / «belum mencapai target» | the same split (reuse `siklus.putusan.*`) | the same |
+| `hasil.target.tercapai` (non-certifying result page) | «Target tercapai.» | «Mencapai target.» | «Reached the target.» |
+| `hasil.target.belum` | «Belum mencapai target.» | **unchanged** | «Not yet at the target.» (EN aligned) |
+| `siklus.target.lanjut_belum` | «Bab ini selesai dikerjakan, tetapi targetnya belum tercapai.» | «Bab ini selesai dikerjakan, tetapi belum mencapai target.» (non-certifying); certifying: «Bab ini selesai dikerjakan, tetapi belum lulus.» | «This chapter is finished, but it is not yet at the target.» / «This chapter is finished, but not passed yet.» |
+| `mengajar.murid1.gerbang` (staff) | «belum mencapai target: soal penting belum tepat · target {p}» | «Belum lulus · soal penting belum tepat (target {p})» | «Not passed yet · an important question is not right yet (target {p})» |
+| `mengajar.murid1.gerbang_tak_diketahui` | «belum dapat disimpulkan apakah target tercapai · target {p}» | «Belum dapat ditentukan (target {p})» | «Can't be decided yet (target {p})» |
+| `mengajar.ulang.tak_diketahui` | «Belum dapat disimpulkan apakah target tercapai.» | «Hasilnya belum dapat ditentukan.» | «The result can't be decided yet.» |
+| `kesempatan.baris.hasil_tak_diketahui` | «hasil terakhir {hasil}, target {target}: belum dapat disimpulkan apakah tercapai» | «hasil terakhir {hasil} (target {target}): belum dapat ditentukan» | «last result {hasil} (target {target}): can't be decided yet» |
+| `sertifikat.fakta.keputusan.BELUM` (AR-A, carried) | EN «Not passed» | ID unchanged | **«Not passed yet»**: AR-A's EN missed the binding pair. Fix it here, since AR-C owns the verdict words |
+
+- **The teacher's rows** read the same word, then the figure: «Lulus · 83% (target 60%)» (L-141's format).
+- **Unchanged and not verdicts:**
+  - `mengajar.murid1.tujuan` («Tujuan pembelajaran yang belum tercapai») is about objectives, not the chapter's verdict.
+  - `pengembangan.*` is outside the learner's result.
+  - `studio.kunci.dampak.tercapai` / `.belum` is the Studio correction impact, staff only. **For AR-G's sweep**, not here.
+
+## 2 · L-14 · «Semua bab yang selesai …» counts only chapters with a verdict · required
+
+| Key | ID | EN |
+|---|---|---|
+| `hasilbelajar.semua_capai` (**changed**; shown only when every finished chapter has a verdict) | «Semua bab yang selesai sudah lulus atau mencapai target.» | «Every finished chapter has passed or reached its target.» |
+| `hasilbelajar.capai` (**changed**) | «{n} dari {m} bab yang selesai sudah lulus atau mencapai target.» | «{n} of {m} finished chapters have passed or reached their target.» |
+| New `hasilbelajar.belum_ditentukan` (beside it, when some can't be decided) | «{k} bab yang selesai belum dapat ditentukan.» | «{k} finished chapters can't be decided yet.» |
+
+*Optional:* when every finished chapter is certifying, say «… sudah lulus.» / «… have passed.» alone. That is J2-5's shorter form.
+
+## 3 · The result in force, labelled (L-54; Sharon C-1: «the result is labelled as the previous attempt's») · required
+
+| Key | ID | EN |
+|---|---|---|
+| `hasil.ulang_berjalan` (**changed**) | «Kesempatan ke-{m} sedang berjalan. Hasil di bawah ini dari Kesempatan ke-{n}.» | «Attempt {m} is in progress. The result below is from Attempt {n}.» |
+| Its action (existing `siklus.aksi.penguasaan_lanjut`) | «Lanjutkan Uji Penguasaan» | «Continue the Mastery Check» |
+
+- **The result page never 404s while a retake is open.** It shows the result in force, under this line.
+- `hasil.percobaan_ke` («Kesempatan ke-{n}») stays the result's own label.
+
+## 4 · The teacher's attempts (L-43, L-55) · required
+
+| Key | ID | EN |
+|---|---|---|
+| Each Uji Penguasaan row: existing `hasil.percobaan_ke` | «Kesempatan ke-{n}» | «Attempt {n}» |
+| New `mengajar.kesempatan.berlaku` (the row in force, first) | «Hasil yang berlaku» | «Result in force» |
+| New `mengajar.kesempatan.sebelumnya` (earlier attempts, folded under it) | «Kesempatan sebelumnya ({n})» | «Earlier attempts ({n})» |
+
+- **«Minta membaca lagi» sits on the row in force only.**
+- The ordinal never reaches a certificate or the public check (R-f, as now).
+
+## 5 · The approved retake (L-56, L-57) · required
+
+- **«Langkah berikutnya» at the top:**
+  - existing `siklus.kartu.sekali_lagi` «{instrumen} dapat dikerjakan sekali lagi.» + existing `siklus.aksi.penguasaan` «Mulai Uji Penguasaan»;
+  - **`siklus.habis.*` («Tidak ada lagi yang menunggu») never shows while an approved retake waits.**
+- **On the result,** new `hasil.ulang_disetujui` replaces `hasil.ulang_boleh` once a retake is approved:
+  - ID: «Kesempatan berikutnya sudah disetujui.» + «Mulai Uji Penguasaan»;
+  - EN: «Your next attempt has been approved.» + «Start the Mastery Check».
+- `hasil.ulang_boleh` is **unchanged** for the case before any approval.
+- **The chapter panel** offers the same action, with the same words.
+
+## 6 · How the sitting ended (L-63; ruling 96) · required
+
+| Key | ID | EN |
+|---|---|---|
+| New `hasil.diakhiri_guru` (on the result, under the decision) | «{instrumen} ini diakhiri oleh guru Anda pada {waktu}. Jawaban yang sudah tersimpan dinilai.» | «Your teacher ended this {instrumen} at {waktu}. The answers already saved were scored.» |
+| Not counted, on the start page: existing `sync.diakhiri_guru_tidak_dihitung` | **unchanged** | — |
+| New `siklus.kartu.mulai_lagi` (after it, **only while the schedule is still open**) | «Anda dapat memulai lagi selama jadwalnya masih terbuka.» | «You can start again while the schedule is still open.» |
+
+- **{waktu}** is «17.41 WIB», in the school's own zone (§9).
+
+## 7 · The step card says what is happening (L-46, L-59, L-64) · required
+
+- **L-46:** with every lesson read, `map.intro` («Mulailah dari kartu paling atas …») gives way to the existing `siklus.siap.arti` «Semua pelajaran sudah dibaca.» **No new key.**
+- **L-64:** a begun Uji Penguasaan. New `siklus.di.penguasaan_berjalan` «Uji Penguasaan sedang berjalan» / «The Mastery Check is in progress», with the existing `siklus.aksi.penguasaan_lanjut`. Never «Siap untuk Uji Penguasaan» on a begun sitting.
+- **L-59:** after the Uji Penguasaan, the map shows the result's «Baca lagi» sections, labelled by provenance (§8). «Sudah kuat» from the Pemetaan Awal isn't shown beside a certifying result (Sharon C-5, that view only).
+
+## 8 · Each recommendation block names where it came from (Sharon C-5) · required
+
+| Key (new) | ID | EN |
+|---|---|---|
+| `rekomendasi.dari.pemetaan` | «Saran dari Pemetaan Awal» | «Suggested by the Initial Mapping» |
+| `rekomendasi.dari.penguasaan` | «Saran dari Uji Penguasaan, Kesempatan ke-{n}» | «Suggested by the Mastery Check, Attempt {n}» |
+
+- Each sits as the block's eyebrow.
+- `hasil.baca_lagi_arti` («… bukan penilaian atas penguasaan Anda …») is **unchanged** under its block.
+- `map.tier.KUAT` («Sudah kuat») is dropped only where it would sit beside a certifying result, in that view.
+
+## 9 · How long, in human units, from one timestamp (L-47, L-118, L-119, L-121) · required
+
+**The duration rule** (`format.durasi`, both languages):
+- under 60 minutes: «{n} menit» / «{n} min»;
+- under 48 hours: «{n} jam» / «{n} h»;
+- otherwise: «{n} hari» / «{n} days».
+- **Round down**, so PINTAR never promises time that isn't there.
+- So «sisa 259191 menit» becomes «sisa 179 hari». `atur.meta.sisa` and its family keep their words around `{durasi}`.
+
+**The time label:**
+- One timestamp gives one label everywhere: «{instrumen} · 25 Nov 2026, 03.20 {zona}» (ID, with a dot in the time) / «{instrumen} · 25 Nov 2026, 03:20 {zona}» (EN).
+- **{zona}** is the school's own zone (WIB, WITA or WIT), never a hard-coded WIB (L-121).
+
+| Key | ID | EN |
+|---|---|---|
+| New `siklus.ditutup_pukul` (the start page, L-118) | «Ditutup pukul {jam} {zona} (sisa {durasi})» | «Closes at {jam} {zona} ({durasi} left)» |
+| New `pengerjaan.sisa_jadwal` (in the sitting, for a windowed assessment, in place of the elapsed clock) | «Sisa waktu {durasi}» | «Time left: {durasi}» |
+| New `pengerjaan.sisa_lima` (one quiet notice at 5 minutes) | «Sisa 5 menit. Jawaban yang sudah tersimpan tetap dinilai.» | «5 minutes left. Answers already saved are still scored.» |
+| New `atur.tanpa_batas` (L-119, in place of «Tambah waktu») | «Tanpa batas waktu · jadwal ditutup {tanggal}» | «No time limit · the schedule closes {tanggal}» |
+
+- **`pengerjaan.sisa_lima`'s second sentence must be true:** the schedule's close scores saved answers. **Builder: confirm.** If the close doesn't score them, drop that sentence and tell me.
+- **«Tambah waktu»** isn't offered on an untimed sitting. Where it is offered, it uses the normal button style, not danger.
+
+## 10 · «Minta membaca lagi» (L-141) · no new words
+
+- Pre-tick only the lessons of the unmet objectives, the same set the learner's «Baca lagi:» names.
+- The target sits beside the figure: «83% (target 60%)». `mengajar.ulang.*` words are **unchanged**.
+
+## 11 · R-1 · the next-step chapter appears once (owner-approved; REFLEKSI) · required, with an optional word
+
+- In «Pembelajaran Anda», the chapter already shown in «Langkah berikutnya» keeps its title and its one status line. It drops its step line and its button.
+- *Optional,* new `siklus.kartu.di_atas`: «Langkah berikutnya, di atas» / «Your next step, above», as its status line.
+- Other chapters are unchanged. Checked at 1280, 390 and 320.
+
+## 12 · The carried «satu soal» fix (`hasil.dikoreksi`, from ARA §12) · required
+
+| Key | ID | EN |
+|---|---|---|
+| `hasil.dikoreksi` | «Hasil ini dihitung ulang karena penilaian soal diperbaiki. Hasil asli tetap tersimpan.» | «This result was recalculated because the marking of its assessment was corrected. The original result is kept.» |
+
+`hasil.dikoreksi.tanda`, `.asli` and `hasil.dihitung_ulang` are **unchanged**. None says «satu».
+
+## 13 · Second Eye's walked strings
+
+*Pending AR-C's walk.* Each walked string is matched against §1–§12, and anything not covered gets words before code.
