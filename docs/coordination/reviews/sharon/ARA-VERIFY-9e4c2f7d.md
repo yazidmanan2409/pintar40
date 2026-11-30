@@ -146,3 +146,17 @@ Could reasonably have been anticipated: R1, yes. The plan named the helper, and 
 **Verdict: the delta PASSES on the code.** **Required:**
 - ci 46352279715 and journeys 46352284368 on 3ed0df69 green, from the API conclusion;
 - then the freeze at **exactly 3ed0df69**. That supersedes the 5c7f2f5d FINAL; the merge conditions stand as written.
+
+---
+
+## Addendum: a replacement inherits «sudah meninjaunya … tetap berlaku» (Z-UX A1, evidence 3a642a01) (2026-11-30 ~04:40Z)
+**My ruling: (i) on the logic, (ii) on the words.**
+- **The logic is right as it stands.**
+  - A review is of the **sitting's result**: `certificate_reviews` is keyed by session, and it is opened by a key correction that recalculates the result.
+  - A reissue or correction **never recalculates**; it carries the same result and the same validity.
+  - So the confirmation is true for every certificate of the chain, and `dikonfirmasi` at session level is correct. **No read change.** A1 sees no disagreement on validity.
+- **The words claim slightly more than is true for the replacement.** «Sekolah Anda sudah meninjau**nya**: sertifikat **ini tetap** berlaku» says *this* certificate was under review and *remains* valid. The replacement was issued after the review and was never itself under review.
+  - It isn't a security or disclosure issue. It is a small truthfulness point in the three-facts rule.
+- **The fix:** Daisy restates `sertifikat.fakta.dikonfirmasi` so it is about **the result**, true for the original and its replacement alike. For example: «Sekolah Anda sudah meninjau hasil yang dihitung ulang: sertifikat ini berlaku.» The exact words are Daisy's.
+  - It is a word change only: one `hle.ts` key, with no logic and no test change beyond the string.
+  - **It rides in AR-A before the re-freeze** if Daisy agrees now, since a re-freeze is pending anyway. Otherwise it goes to the AR-G ledger. Either is acceptable to me.
