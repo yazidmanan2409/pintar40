@@ -26,3 +26,9 @@
    - before that, it reports its hits without failing;
    - so AR-G's rules don't block AR-C.
 4. **The plant:** «penilaian satu soal» put back into `hasil.dikoreksi` goes red.
+
+## v2 (30 Nov 22:47Z): `satu-soal-koreksi` is case-insensitive
+
+- **Second Eye found it:** v1's pattern was case-sensitive, so it missed «Penilaian satu soal …». Its two allowlisted keys start with a capital, so the exceptions guarded nothing, and any other capitalised use would have passed unseen.
+- **The fix:** `"flags": "i"`. On main the rule now matches exactly three keys: `hasil.dikoreksi` (fixed by AR-C) and the two allowlisted keys, which become real exceptions.
+- **The lesson, for every future rule:** a rule about a phrase that can start a sentence carries `"i"`.

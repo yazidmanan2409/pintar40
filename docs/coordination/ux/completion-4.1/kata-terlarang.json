@@ -1,5 +1,5 @@
 {
-  "versi": 1,
+  "versi": 2,
   "pemilik": "Daisy (words); Second Eye (the check); Bob (where it runs)",
   "sumber": "TINJAUAN-AR79-PLAN.md §2 (the word list); ARA-KATA §12; ARB-KATA; ARC-KATA",
   "cara_baca": "Each rule: a pattern (regex, case-sensitive unless 'i' is in flags) checked in the given language(s) of every hle.ts key whose name starts with one of 'lingkup' ('*' = all keys). 'izin' lists exact keys allowed despite the pattern, each with a reason. 'berlaku_sejak' names the batch that removes the existing hits; the check enforces a rule only once that batch has merged, and before that it reports hits without failing.",
@@ -8,33 +8,64 @@
       "id": "satu-soal-koreksi",
       "pola": "penilaian satu soal",
       "bahasa": "id",
-      "lingkup": ["*"],
+      "lingkup": [
+        "*"
+      ],
       "ganti": "«penilaian soal» (neutral: true for any number of corrections)",
       "alasan": "Sharon C3b; ARA-KATA §12. A correction clause must be true for two corrections.",
       "berlaku_sejak": "AR-C",
       "izin": [
-        { "kunci": "mengajar.murid1.dikoreksi_alasan", "alasan": "Describes one correction event, with its own reason (ARB-KATA addendum)." },
-        { "kunci": "config.koreksi_kunci.pemberitahuan", "alasan": "Describes one correction event, with its date." }
-      ]
+        {
+          "kunci": "mengajar.murid1.dikoreksi_alasan",
+          "alasan": "Describes one correction event, with its own reason (ARB-KATA addendum)."
+        },
+        {
+          "kunci": "config.koreksi_kunci.pemberitahuan",
+          "alasan": "Describes one correction event, with its date."
+        }
+      ],
+      "flags": "i"
     },
     {
       "id": "one-question-correction",
       "pola": "marking of one question",
       "bahasa": "en",
-      "lingkup": ["*"],
+      "lingkup": [
+        "*"
+      ],
       "ganti": "«the marking of its assessment»",
       "alasan": "As satu-soal-koreksi, EN.",
       "berlaku_sejak": "AR-C",
       "izin": [
-        { "kunci": "mengajar.murid1.dikoreksi_alasan", "alasan": "One correction event." },
-        { "kunci": "config.koreksi_kunci.pemberitahuan", "alasan": "One correction event." }
+        {
+          "kunci": "mengajar.murid1.dikoreksi_alasan",
+          "alasan": "One correction event."
+        },
+        {
+          "kunci": "config.koreksi_kunci.pemberitahuan",
+          "alasan": "One correction event."
+        }
       ]
     },
     {
       "id": "tercapai-sebagai-putusan",
       "pola": "\\btercapai\\b",
       "bahasa": "id",
-      "lingkup": ["hasil.target.", "siklus.target.", "siklus.putusan.", "hasilbelajar.tercapai", "hasilbelajar.belum_capai", "hasilbelajar.sertifikat", "hasilbelajar.semua_capai", "hasilbelajar.capai", "mengajar.murid1.gerbang", "mengajar.ulang.", "kesempatan.baris.", "sertifikat.", "verifikasi."],
+      "lingkup": [
+        "hasil.target.",
+        "siklus.target.",
+        "siklus.putusan.",
+        "hasilbelajar.tercapai",
+        "hasilbelajar.belum_capai",
+        "hasilbelajar.sertifikat",
+        "hasilbelajar.semua_capai",
+        "hasilbelajar.capai",
+        "mengajar.murid1.gerbang",
+        "mengajar.ulang.",
+        "kesempatan.baris.",
+        "sertifikat.",
+        "verifikasi."
+      ],
       "ganti": "the verdict pair: «Lulus / Belum lulus / Belum dapat ditentukan» (certifying) or «Mencapai target / Belum mencapai target»",
       "alasan": "AR-G §2: «tercapai» alone is retired as a verdict (L-33, L-48, L-61, L-74).",
       "berlaku_sejak": "AR-C",
@@ -44,7 +75,9 @@
       "id": "not-passed-tanpa-yet",
       "pola": "\\bNot passed\\b(?! yet)",
       "bahasa": "en",
-      "lingkup": ["*"],
+      "lingkup": [
+        "*"
+      ],
       "ganti": "«Not passed yet»",
       "alasan": "AR-G §2's binding EN pair. Caught once by reading (ARA keputusan.BELUM).",
       "berlaku_sejak": "AR-C",
@@ -54,7 +87,12 @@
       "id": "persen-sertifikasi-murid",
       "pola": "%|\\bpersen\\b|\\bpercent\\b",
       "bahasa": "both",
-      "lingkup": ["sertifikat.fakta.", "hasil.lulus", "hasil.belum_lulus", "siklus.putusan."],
+      "lingkup": [
+        "sertifikat.fakta.",
+        "hasil.lulus",
+        "hasil.belum_lulus",
+        "siklus.putusan."
+      ],
       "ganti": "counts: «{b} dari {t} soal» / «{b} of {t} questions»",
       "alasan": "Ruling 91; Sharon C3a. No percentage on a learner's certifying result.",
       "berlaku_sejak": "AR-A",
@@ -64,7 +102,9 @@
       "id": "classroom-card",
       "pola": "classroom card",
       "bahasa": "en",
-      "lingkup": ["*"],
+      "lingkup": [
+        "*"
+      ],
       "ganti": "«class card»",
       "alasan": "AR-G §2 (L-25).",
       "berlaku_sejak": "AR-B",
@@ -74,7 +114,9 @@
       "id": "kartu-pintar-huruf-kecil",
       "pola": "kartu PINTAR",
       "bahasa": "id",
-      "lingkup": ["*"],
+      "lingkup": [
+        "*"
+      ],
       "ganti": "«Kartu PINTAR» (capital K)",
       "alasan": "AR-G §2 (L-25).",
       "berlaku_sejak": "AR-G",
@@ -84,7 +126,12 @@
       "id": "peserta-di-halaman-pimpinan",
       "pola": "\\bPeserta\\b",
       "bahasa": "id",
-      "lingkup": ["metrik.", "laporan.", "pimpinan.", "dekan."],
+      "lingkup": [
+        "metrik.",
+        "laporan.",
+        "pimpinan.",
+        "dekan."
+      ],
       "ganti": "«murid»",
       "alasan": "AR-G §2 (L-23): a count of students on leaders' pages.",
       "berlaku_sejak": "AR-G",
@@ -94,32 +141,47 @@
       "id": "percobaan-untuk-kesempatan",
       "pola": "\\b[Pp]ercobaan\\b",
       "bahasa": "id",
-      "lingkup": ["*"],
+      "lingkup": [
+        "*"
+      ],
       "ganti": "«kesempatan» («Batas kesempatan», «kesempatan paling banyak»)",
       "alasan": "AR-G §2 (L-22): one go at an assessment is «kesempatan».",
       "berlaku_sejak": "AR-G",
       "izin": [
-        { "kunci": "akuntabilitas.hasil.pin_tunggu", "alasan": "Tries at a PIN, not an assessment attempt." },
-        { "kunci": "lupa.pin.sering", "alasan": "Tries at a PIN, not an assessment attempt." }
+        {
+          "kunci": "akuntabilitas.hasil.pin_tunggu",
+          "alasan": "Tries at a PIN, not an assessment attempt."
+        },
+        {
+          "kunci": "lupa.pin.sering",
+          "alasan": "Tries at a PIN, not an assessment attempt."
+        }
       ]
     },
     {
       "id": "learner-en",
       "pola": "\\b[Ll]earners?\\b",
       "bahasa": "en",
-      "lingkup": ["*"],
+      "lingkup": [
+        "*"
+      ],
       "ganti": "«student»",
       "alasan": "AR-G §2 (L-21): EN «learner» is for internal docs only.",
       "berlaku_sejak": "AR-G",
       "izin": [
-        { "kunci": "config.kesehatan.cek.learner_rpcs_guarded_ok", "alasan": "Only if it names an internal check for staff; AR-G confirms, or rewords." }
+        {
+          "kunci": "config.kesehatan.cek.learner_rpcs_guarded_ok",
+          "alasan": "Only if it names an internal check for staff; AR-G confirms, or rewords."
+        }
       ]
     },
     {
       "id": "surel",
       "pola": "\\bsurel\\b",
       "bahasa": "id",
-      "lingkup": ["*"],
+      "lingkup": [
+        "*"
+      ],
       "ganti": "«email»",
       "alasan": "AR-G §2 (L-25).",
       "berlaku_sejak": "AR-G",
@@ -129,7 +191,9 @@
       "id": "academic-year",
       "pola": "academic year",
       "bahasa": "en",
-      "lingkup": ["*"],
+      "lingkup": [
+        "*"
+      ],
       "ganti": "«school year»",
       "alasan": "AR-G §2 (L-20, L-89).",
       "berlaku_sejak": "AR-G",
@@ -139,7 +203,9 @@
       "id": "tahun-ajaran-pendek",
       "pola": "\\b20\\d{2}/\\d{2}\\b",
       "bahasa": "both",
-      "lingkup": ["*"],
+      "lingkup": [
+        "*"
+      ],
       "ganti": "«2026/2027»",
       "alasan": "AR-G §2 (L-89): the school year is written in full.",
       "berlaku_sejak": "AR-A",
@@ -149,7 +215,9 @@
       "id": "demonstrasi",
       "pola": "\\bDemonstrasi\\b",
       "bahasa": "id",
-      "lingkup": ["*"],
+      "lingkup": [
+        "*"
+      ],
       "ganti": "«Peragaan publik»",
       "alasan": "AR-G §2 (L-19).",
       "berlaku_sejak": "AR-G",
@@ -159,7 +227,11 @@
       "id": "keluar-untuk-murid-saat-pemeliharaan",
       "pola": "\\bkeluar\\b|\\bsign out\\b",
       "bahasa": "both",
-      "lingkup": ["pemeliharaan.pita.murid", "pemeliharaan.pita.asesmen", "pemeliharaan.pita.berjalan"],
+      "lingkup": [
+        "pemeliharaan.pita.murid",
+        "pemeliharaan.pita.asesmen",
+        "pemeliharaan.pita.berjalan"
+      ],
       "ganti": "never tell a learner to sign out during maintenance",
       "alasan": "L-99 (C-11): signing out mid-sitting locks the learner.",
       "berlaku_sejak": "AR-B",
@@ -167,7 +239,13 @@
     }
   ],
   "tidak_dimasukkan": [
-    { "kata": "EN «session» for a sitting", "alasan": "Most hits mean a sign-in session, which is correct. A machine can't tell the senses apart, so this stays a reading check." },
-    { "kata": "«tercapai» outside verdict keys", "alasan": "Objectives «belum tercapai», an AI limit «sudah tercapai» and the gain explainer are other senses. They aren't verdicts, so they're left out of scope rather than allowlisted." }
+    {
+      "kata": "EN «session» for a sitting",
+      "alasan": "Most hits mean a sign-in session, which is correct. A machine can't tell the senses apart, so this stays a reading check."
+    },
+    {
+      "kata": "«tercapai» outside verdict keys",
+      "alasan": "Objectives «belum tercapai», an AI limit «sudah tercapai» and the gain explainer are other senses. They aren't verdicts, so they're left out of scope rather than allowlisted."
+    }
   ]
 }
