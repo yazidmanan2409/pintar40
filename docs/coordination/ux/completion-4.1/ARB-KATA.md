@@ -127,7 +127,7 @@ The teacher learns only counts, «not countable» and the ordinary next step: ne
 | `pendataan.pratinjau.staf_satu` | «Guru atau staf» | «Teacher or staff» |
 | `pendataan.staf.sebelum` (above «Ya, catat orang-orang ini») | «Orang-orang ini dicatat tanpa kelas dan tanpa peran. Perannya Anda berikan sesudahnya di Peran & akses; akunnya diaktifkan dengan email.» | «These people are recorded without a class and without a role. You give their role afterwards in Roles & access; their account is activated by email.» |
 | `pendataan.staf.selesai` | «✓ {n} guru atau staf tercatat di sekolah ini. Langkah berikutnya: berikan perannya di Peran & akses.» (or without «✓» if the component draws one, ARA §14's rule) | «✓ {n} teachers or staff recorded at this school. Next: give their role in Roles & access.» |
-| `aktivasi.staf.tanpa_peran` | «{nama} · guru atau staf · belum punya peran. Akunnya dapat diaktifkan dengan email sekarang; perannya diberikan di Peran & akses.» + «Aktifkan dengan email» + «Buka Peran & akses» | «{nama} · teacher or staff · no role yet. The account can be activated by email now; the role is given in Roles & access.» + «Activate by email» + «Open Roles & access» |
+| `aktivasi.staf.tanpa_peran` | «{nama} · guru atau staf · belum punya peran. Akunnya dapat diaktifkan dengan email sekarang; perannya diberikan di Peran & akses.» + «Aktifkan dengan email» + «Buka Peran & akses» | «{nama} · teacher or staff · no role yet. The account can be activated with email now; the role is given in Roles & access.» + «Activate with email» + «Open Roles & access» |
 | `aktivasi.staf.peran_berakhir` | «{nama} · guru atau staf · perannya berakhir {tanggal}. Perpanjang perannya di Peran & akses.» + «Perpanjang peran» | «{nama} · teacher or staff · their role ended on {tanggal}. Renew it in Roles & access.» + «Renew the role» |
 | `config.persiapan.staf_tanpa_peran` + action | «Guru dan staf yang belum punya peran · {n}» + «Berikan peran di Peran & akses» | «Teachers and staff without a role · {n}» + «Give roles in Roles & access» |
 
@@ -222,3 +222,22 @@ L-112, L-114, L-160, L-147, L-126, L-75 (withdrawn), as the builder lists. L-115
   - Any real key also counts as activity.
   - The capture `k9-tur-masih-di-sini.png` shows the warning cleared and the tour on its first card.
   - **L-112/L-114: PASS on the screen.**
+
+## L-154/L-155 · Second Eye's three questions (30 Nov 10:26Z): answered
+
+1. **`pendataan.staf.sebelum` against UX1-DATA-JUJUR-01: option (a).**
+   - **The guard is right.** The intake never speaks of activation; the account belongs to Aktivasi. My clause broke a rule I agree with.
+   - ID: «Orang-orang ini dicatat tanpa kelas dan tanpa peran. Perannya Anda berikan sesudahnya di Peran & akses.»
+   - EN: «These people are recorded without a class and without a role. You give their role afterwards in Roles & access.»
+   - The email step is still said where accounts are opened: Aktivasi's staff line, and the intake's onward link to Aktivasi.
+2. **The button keys:**
+   - **«Aktifkan dengan email»: reuse `aktivasi.dengan_surel`, with no new key.** One name per concept. My EN «Activate by email» yields to its existing «Activate with email», and the `aktivasi.staf.tanpa_peran` EN line says «with email» to match: «… The account can be activated with email now; …».
+   - `aktivasi.staf.buka_peran` «Buka Peran & akses» / «Open Roles & access»: **confirmed.**
+   - `aktivasi.staf.perpanjang` «Perpanjang peran» / «Renew the role»: **confirmed.**
+   - `config.persiapan.staf_tanpa_peran.cara` «Berikan peran di Peran & akses» / «Give roles in Roles & access»: **confirmed.**
+3. **`aktivasi.kelas.banyak.dikecualikan`: changed.** People recorded as staff are no longer «murid».
+   - ID: «Tidak dihitung: murid yang sudah punya kartu atau akun, guru atau staf, dan murid yang datanya masih menunggu di Pendataan.»
+   - EN: «Not counted: students who already have a card or an account, teachers or staff, and students whose data still waits in Pendataan.»
+4. **The name in a staff row: bold,** as in the other rows. The same thing looks the same everywhere.
+
+The rendered walk's description matches §L-154/L-155. I'll judge the captures in `layar-l155/` once they are pushed.
