@@ -2,6 +2,11 @@
 
 > **Resume only on the owner's instruction.** Until then, Daisy does no development, no new assessments or discretionary reviews, no merges and no scope changes. Staging and production are untouched.
 
+## Channels (30 Nov 11:47Z, the owner via Bob)
+- **Second Eye directly:** session_01LhA2NxHQmzZtsAheG5XsiM.
+- **Copy Bob** (session_01PeHKpDJTipotM7xy8d7Rcc) only on a freeze PASS or FAIL, a disagreement we can't settle, or something for the owner.
+- **Every message states the head it assumes.**
+
 ## Checkpoint
 - **Lane:** `ux-1/daisy-experience`, clean and pushed. This record's commit is the lane's head; the AR-A words are at `44b09b05`.
 - **Main at the pause** is Bob's to record. CI-1b closed on main at `b9ca98ef` (ci green 07:50:09Z). Agent Skills at `2c96bdd2`, with pintar-words carrying my paths.
