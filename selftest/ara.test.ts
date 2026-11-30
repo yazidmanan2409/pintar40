@@ -286,6 +286,17 @@ export const araTests: SelfTest[] = [
           const d3 = teks(await halaman(`/belajar/${t1}/sertifikat`));
           c.expect(k3.dikonfirmasi === true && d3.includes(kata("sertifikat.fakta.dikonfirmasi", "id")) && d3.includes(fakta1) && d3.includes(fakta2),
             `three facts: after «Konfirmasi berlaku» the holder's page does not say the school confirmed it: ${JSON.stringify(k3)}`);
+          // Daisy ARA-KATA §19 (ruling 113): «Sertifikat ini berlaku.» never shows on a certificate that is not valid. The
+          // certificate in force, revoked: the holder's page states no fact 3 (only an ISSUED certificate carries it)
+          const berlakuKini = psql(`select id from public.certificates where session_id = ${lit(s1)} and status = 'ISSUED' order by issued_at desc limit 1`).trim();
+          psql(`begin; set local session_replication_role = replica; update public.certificates set status = 'REVOKED', revoked_at = now(), revoked_reason = 'ARA-A01 dicabut (uji)' where id = ${lit(berlakuKini)}; commit`);
+          try {
+            const dCabut = teks(await halaman(`/belajar/${t1}/sertifikat`));
+            c.expect(!!berlakuKini && !dCabut.includes(kata("sertifikat.fakta.dikonfirmasi", "id")) && !dCabut.includes("Sertifikat ini berlaku."),
+              "ruling 113: a revoked certificate's page still says «Sertifikat ini berlaku.»");
+          } finally {
+            psql(`begin; set local session_replication_role = replica; update public.certificates set status = 'ISSUED', revoked_at = null, revoked_reason = null where id = ${lit(berlakuKini)}; commit`);
+          }
         }
 
         // ---- Sharon C4: after a correction prepared by the product (sertifikat_koreksi_siapkan: the holder's name corrected,

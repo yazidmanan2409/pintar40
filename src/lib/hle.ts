@@ -4926,7 +4926,9 @@ const table: Table = {
   "sertifikat.fakta.dihitung_ulang_jumlah": { default: "Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang: {b_baru} dari {t_baru} soal.", en: "The marking of this assessment was later corrected, and your result was recalculated: {b_baru} of {t_baru} questions." },
   "sertifikat.fakta.keputusan.LULUS": { default: "Lulus", en: "Passed" },
   "sertifikat.fakta.keputusan.BELUM": { default: "Belum lulus", en: "Not passed" },
-  "sertifikat.fakta.dikonfirmasi": { default: "Sekolah Anda sudah meninjaunya: sertifikat ini tetap berlaku.", en: "Your school has reviewed it: this certificate remains valid." },
+  // owner ruling 113 (Sharon 04:31Z; Daisy ARA-KATA §19): about the result, which the original and its replacement share,
+  // then the state now; true on either certificate («tetap» dropped)
+  "sertifikat.fakta.dikonfirmasi": { default: "Sekolah Anda sudah meninjau hasil yang dihitung ulang. Sertifikat ini berlaku.", en: "Your school has reviewed the recalculated result. This certificate is valid." },
   "sertifikat.tersalin": { default: "Tautan tersalin", en: "Link copied" },
   "sertifikat.disiapkan.judul": { default: "Sertifikat Anda sedang disiapkan", en: "Your certificate is being prepared" },
   "sertifikat.disiapkan.arti": { default: "Anda lulus Uji Penguasaan. Sertifikat akan muncul di sini, lengkap dengan nomor dan tautan pemeriksaannya, setelah diterbitkan.", en: "You passed the Mastery Check. The certificate will appear here, with its number and verification link, once it has been issued." },
