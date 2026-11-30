@@ -53,7 +53,7 @@
  * WHAT THE FRAME NEVER DOES: choose FROM, Reply-To or the recipient, read
  * configuration, or send (BOB-25 §1).
  */
-import { t, type HleEvent } from "@/lib/hle";
+import { t, type HleEvent, type Locale } from "@/lib/hle";
 import type { EmailJadi, KonteksEmail } from "@/lib/email/templat";
 
 export type Nada = "netral" | "perhatian";
@@ -100,8 +100,13 @@ export type Email = {
   konteks?: string;
 };
 
-/** Emails are Bahasa Indonesia only. */
-export const kata = (k: HleEvent) => t(k, "public", { locale: "id" });
+/**
+ * An email's words in one language. AR-B L-147 (C-9): the frame speaks the language its KonteksEmail carries (the
+ * request's, never the account's); a send that carries none is Bahasa Indonesia, as every email was before.
+ */
+export const kataDalam = (locale: Locale = "id") => (k: HleEvent) => t(k, "public", { locale });
+/** Bahasa Indonesia: the templates that are not yet sent in another language. */
+export const kata = kataDalam("id");
 
 /**
  * Fixed at Gate 0 (M4): who and where to write. Proper nouns, not words: the
@@ -165,7 +170,7 @@ export function tampilKode(kode: string): string {
 
 const T = WARNA.terang;
 
-function blokHtml(b: Blok, gambar: { merek: string }): string {
+function blokHtml(b: Blok, gambar: { merek: string }, kt: (k: HleEvent) => string): string {
   switch (b.jenis) {
     case "paragraf":
       return `<p class="pin-teks" style="margin:0 0 16px 0;font-family:${HURUF};font-size:16px;line-height:26px;color:${T.tinta};">${esc(b.teks)}</p>`;
@@ -182,7 +187,7 @@ function blokHtml(b: Blok, gambar: { merek: string }): string {
 <a class="pin-tombol-a" href="${href}" target="_blank" style="display:inline-block;padding:14px 28px;mso-padding-alt:0;font-family:${HURUF};font-size:16px;line-height:20px;font-weight:600;color:${T.utamaTinta};text-decoration:none;border-radius:8px;">${esc(b.teks)}</a>
 </td></tr></table>`;
       const cadangan = b.cadangan
-        ? `<p class="pin-kecil" style="margin:-8px 0 20px 0;font-family:${HURUF};font-size:14px;line-height:22px;color:${T.tinta2};">${esc(kata("email.bingkai.cadangan"))}<br><a class="pin-tautan" href="${href}" target="_blank" style="color:${T.utama};text-decoration:underline;word-break:break-all;">${esc(b.href)}</a></p>`
+        ? `<p class="pin-kecil" style="margin:-8px 0 20px 0;font-family:${HURUF};font-size:14px;line-height:22px;color:${T.tinta2};">${esc(kt("email.bingkai.cadangan"))}<br><a class="pin-tautan" href="${href}" target="_blank" style="color:${T.utama};text-decoration:underline;word-break:break-all;">${esc(b.href)}</a></p>`
         : "";
       return tombol + cadangan;
     }
@@ -227,9 +232,9 @@ function kartuHtml(k: KartuEmail, gambar: { merek: string }): string {
 }
 
 /** Ruling 3: the slim line a staging email carries at the top of its body. */
-function barisUji(): string {
+function barisUji(kt: (k: HleEvent) => string): string {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px 0;">
-<tr><td class="pin-uji" bgcolor="${T.perhatianLembut}" style="background-color:${T.perhatianLembut};border-left:4px solid ${T.perhatian};border-radius:4px;padding:6px 12px;font-family:${HURUF};font-size:13px;line-height:20px;font-weight:600;color:${T.tinta};">${esc(kata("email.bingkai.uji"))}</td></tr></table>`;
+<tr><td class="pin-uji" bgcolor="${T.perhatianLembut}" style="background-color:${T.perhatianLembut};border-left:4px solid ${T.perhatian};border-radius:4px;padding:6px 12px;font-family:${HURUF};font-size:13px;line-height:20px;font-weight:600;color:${T.tinta};">${esc(kt("email.bingkai.uji"))}</td></tr></table>`;
 }
 
 /** Enhancements only. Everything above renders without this block. */
@@ -278,15 +283,17 @@ export function bingkaiEmail(e: Email, konteks: KonteksEmail): EmailJadi {
   // when the template is written, not as a send that never happens
   if (!e.subjek.trim() || /[\r\n]/.test(e.subjek)) throw new Error("an email subject must be one non-empty line");
   asalEmail(konteks);
-  const merek = kata("email.bingkai.merek");
-  const alasan = e.alasan ?? kata("email.bingkai.alasan");
+  const bahasa = konteks.locale ?? "id";
+  const kt = kataDalam(bahasa);
+  const merek = kt("email.bingkai.merek");
+  const alasan = e.alasan ?? kt("email.bingkai.alasan");
   // D-192: the header is the text wordmark; in a client's dark mode it takes the light teal (.pin-merek-teks)
   const kepala = `<span class="pin-merek-teks" style="display:block;font-family:${HURUF_MEREK};font-size:22px;line-height:28px;font-weight:700;letter-spacing:3px;color:${WARNA_MEREK};">${esc(merek)}</span>`;
   // the inbox preview, then filler so the client does not pull body text into it
   const isiPratinjau = `${esc(e.pratinjau)}${"&#847;&zwnj;&nbsp;".repeat(40)}`;
 
   const html = `<!DOCTYPE html>
-<html lang="id" dir="ltr" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<html lang="${bahasa}" dir="ltr" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -302,20 +309,20 @@ ${gaya()}
 </head>
 <body class="pin-latar" style="margin:0;padding:0;width:100%;background-color:${T.latar};-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
 <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">${isiPratinjau}</div>
-<div role="article" aria-roledescription="email" aria-label="${esc(e.subjek)}" lang="id" dir="ltr" style="margin:0;padding:0;">
+<div role="article" aria-roledescription="email" aria-label="${esc(e.subjek)}" lang="${bahasa}" dir="ltr" style="margin:0;padding:0;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${T.latar}" style="background-color:${T.latar};">
 <tr><td class="pin-bungkus" align="center" style="padding:28px 12px;background-color:${T.latar};">
 <!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;margin:0 auto;">
 <tr><td style="padding:0 4px 18px 4px;" align="left">${kepala}</td></tr>
 <tr><td class="pin-kartu" bgcolor="${T.kartu}" style="background-color:${T.kartu};border:1px solid ${T.garis};border-top:3px solid ${T.emas};border-radius:12px;padding:32px 32px 16px 32px;">
-${konteks.staging ? barisUji() : ""}<h1 class="pin-judul" style="margin:0 0 8px 0;font-family:${HURUF};font-size:24px;line-height:32px;font-weight:600;color:${T.tinta};">${esc(e.judul)}</h1>
+${konteks.staging ? barisUji(kt) : ""}<h1 class="pin-judul" style="margin:0 0 8px 0;font-family:${HURUF};font-size:24px;line-height:32px;font-weight:600;color:${T.tinta};">${esc(e.judul)}</h1>
 <p class="pin-alasan" style="margin:0 0 ${e.konteks ? 4 : 20}px 0;font-family:${HURUF};font-size:14px;line-height:21px;color:${T.tinta2};">${esc(alasan)}</p>
-${e.konteks ? `<p class="pin-konteks" style="margin:0 0 20px 0;font-family:${HURUF};font-size:14px;line-height:21px;font-weight:600;color:${T.tinta2};">${esc(e.konteks)}</p>\n` : ""}${e.isi.map((b) => blokHtml(b, { merek })).join("\n")}
+${e.konteks ? `<p class="pin-konteks" style="margin:0 0 20px 0;font-family:${HURUF};font-size:14px;line-height:21px;font-weight:600;color:${T.tinta2};">${esc(e.konteks)}</p>\n` : ""}${e.isi.map((b) => blokHtml(b, { merek }, kt)).join("\n")}
 </td></tr>
 <tr><td class="pin-kaki" style="padding:20px 4px 8px 4px;font-family:${HURUF};font-size:13px;line-height:20px;color:${T.tinta3};">
-<p style="margin:0 0 8px 0;font-family:${HURUF};font-size:13px;line-height:20px;font-weight:600;color:${T.tinta3};">${esc(kata("email.bingkai.tidak_pernah"))}</p>
-<p style="margin:0 0 8px 0;font-family:${HURUF};font-size:13px;line-height:20px;color:${T.tinta3};">${esc(kata("email.bingkai.tanya"))} <a class="pin-tautan" href="mailto:${KONTAK}" style="color:${T.utama};text-decoration:underline;">${KONTAK}</a>.</p>
+<p style="margin:0 0 8px 0;font-family:${HURUF};font-size:13px;line-height:20px;font-weight:600;color:${T.tinta3};">${esc(kt("email.bingkai.tidak_pernah"))}</p>
+<p style="margin:0 0 8px 0;font-family:${HURUF};font-size:13px;line-height:20px;color:${T.tinta3};">${esc(kt("email.bingkai.tanya"))} <a class="pin-tautan" href="mailto:${KONTAK}" style="color:${T.utama};text-decoration:underline;">${KONTAK}</a>.</p>
 <p style="margin:0;font-family:${HURUF};font-size:13px;line-height:20px;color:${T.tinta3};">${esc(BADAN_HUKUM)} · <a class="pin-tautan" href="https://${RANAH}" target="_blank" style="color:${T.utama};text-decoration:underline;">${RANAH}</a></p>
 </td></tr>
 </table>
@@ -345,8 +352,9 @@ export function bungkus(s: string, lebar = 72): string {
 }
 
 function teksBiasa(e: Email, alasan: string, konteks: KonteksEmail): string {
-  const bagian: string[] = [kata("email.bingkai.merek"), ""];
-  if (konteks.staging) bagian.push(`[${kata("email.bingkai.uji")}]`, "");
+  const kt = kataDalam(konteks.locale ?? "id");
+  const bagian: string[] = [kt("email.bingkai.merek"), ""];
+  if (konteks.staging) bagian.push(`[${kt("email.bingkai.uji")}]`, "");
   bagian.push(bungkus(e.judul), bungkus(alasan));
   if (e.konteks) bagian.push(bungkus(e.konteks));
   bagian.push("");
@@ -361,8 +369,8 @@ function teksBiasa(e: Email, alasan: string, konteks: KonteksEmail): string {
     }
   }
   bagian.push(
-    "--", bungkus(kata("email.bingkai.tidak_pernah")),
-    `${kata("email.bingkai.tanya")} ${KONTAK}.`, `${BADAN_HUKUM} · ${RANAH}`, "",
+    "--", bungkus(kt("email.bingkai.tidak_pernah")),
+    `${kt("email.bingkai.tanya")} ${KONTAK}.`, `${BADAN_HUKUM} · ${RANAH}`, "",
   );
   return bagian.join("\n");
 }

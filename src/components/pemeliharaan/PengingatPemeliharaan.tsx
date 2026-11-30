@@ -132,7 +132,11 @@ export default function PengingatPemeliharaan({ locale, status: awal, staf = fal
           {/* while the last-check line shows, the stage's own start sentence is dropped: it would repeat the start (Daisy, C-2) */}
           {gagal ? null : <>{tempat ? s("pemeliharaan.tempat.pukul").replace("{untuk}", untuk) : s("pemeliharaan.pita.pukul")} {jamPenuh(jendela.mulai, jendela, kini, locale)}.{" "}</>}
           {jendela.selesai ? <>{s("pemeliharaan.pita.selesai_kira")} {jamPenuh(jendela.selesai, jendela, kini, locale)}. </> : null}
-          {asesmen ? s("pemeliharaan.pita.asesmen") : tempat ? s("pemeliharaan.tempat.biasa").replace("{untuk}", untuk) : s("pemeliharaan.pita.biasa")}{" "}
+          {/* AR-B L-99 (C-11; Daisy's ARB-KATA): a learner is never told to sign out. With a sitting under way (on the
+              player, or berjalan elsewhere) the sitting's line; with none, the learner's own line; «… dan keluar …» is
+              a staff member's only */}
+          {asesmen ? s("pemeliharaan.pita.asesmen") : tempat ? s("pemeliharaan.tempat.biasa").replace("{untuk}", untuk)
+            : staf ? s("pemeliharaan.pita.biasa") : jendela.berjalan ? s("pemeliharaan.pita.asesmen") : s("pemeliharaan.pita.murid")}{" "}
           {tahap === 15 ? s(staf ? "pemeliharaan.pita.asesmen_baru_staf" : "pemeliharaan.pita.asesmen_baru") : null}
         </p>,
       );

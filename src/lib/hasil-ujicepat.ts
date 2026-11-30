@@ -31,6 +31,8 @@ export type BarisHasilMurid = {
   keadaan: KeadaanHasil;
   /** The official score of the sitting (0..1), only as the evaluator gave it; null when there is none to show. */
   nilai: number | null;
+  /** AR-B L-134: handed in, and the database says it cannot be counted (never why). */
+  tidakDihitung?: true;
 };
 
 export type HasilUjiCepat = {
@@ -59,11 +61,13 @@ const DIKUMPULKAN = new Set(["SUBMITTED", "FINALIZED"]);
  * @param roster   the class now, in the order it is listed
  * @param sesi     every sitting of this Uji Cepat, oldest first (the latest scored sitting is the learner's score)
  * @param nilai    the score of each sitting the evaluator gave this reader, by sitting id; nothing else
+ * @param tidakDihitung  AR-B L-134: the learners whose hand-in the database says cannot be counted (tidakDapatDihitung)
  */
 export function susunHasilUjiCepat(
   roster: ReadonlyArray<{ id: string; nama: string }>,
   sesi: readonly SesiHasil[],
   nilai: ReadonlyMap<string, number | null>,
+  tidakDihitung: ReadonlySet<string> = new Set(),
 ): HasilUjiCepat {
   const murid = roster.map((m): BarisHasilMurid => {
     const milik = sesi.filter((x) => x.person_id === m.id);
@@ -73,7 +77,9 @@ export function susunHasilUjiCepat(
       const v = nilai.get(x.id);
       if (DIKUMPULKAN.has(x.status) && typeof v === "number" && Number.isFinite(v)) skor = v;
     }
-    return { id: m.id, nama: m.nama, keadaan, nilai: keadaan === "sudah" ? skor : null };
+    const nilaiIni = keadaan === "sudah" ? skor : null;
+    return { id: m.id, nama: m.nama, keadaan, nilai: nilaiIni,
+      ...(keadaan === "sudah" && nilaiIni === null && tidakDihitung.has(m.id) ? { tidakDihitung: true as const } : {}) };
   });
   const ada = murid.map((m) => m.nilai).filter((v): v is number => v !== null);
   return {

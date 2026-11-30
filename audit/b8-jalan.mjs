@@ -82,8 +82,8 @@ async function cookies(p) {
   return { kue: [...jar].map(([name, value]) => ({ name, value, domain: host, path: "/", httpOnly: false, secure: false, sameSite: "Lax" })), sesi: data.session };
 }
 /** A signed-in browser on a computer declared PERSONAL or SHARED; with jam, the page's clock is simulated from the start. */
-async function masuk(browser, p, { mode = "PERSONAL", jam = false } = {}) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 860 }, locale: "id-ID", timezoneId: "Asia/Jakarta" });
+async function masuk(browser, p, { mode = "PERSONAL", jam = false, tur = false, sentuh = false, lebar = 1280 } = {}) {
+  const context = await browser.newContext({ viewport: { width: lebar, height: lebar < 640 ? 780 : 860 }, locale: "id-ID", timezoneId: "Asia/Jakarta", hasTouch: sentuh });
   const { kue, sesi } = await cookies(p);
   await context.addCookies(kue);
   const page = await context.newPage();
@@ -95,8 +95,9 @@ async function masuk(browser, p, { mode = "PERSONAL", jam = false } = {}) {
     await page.waitForURL((u) => u.pathname !== "/perangkat", { timeout: SLOW }).catch(() => {});
     await page.waitForLoadState("networkidle");
   }
+  // AR-B L-112: with tur, the welcome tour is left open, as a person who has not touched it yet meets it
   const lewati = page.getByRole("button", { name: /Lewati tur|Lewati|Tutup tur/ }).first();
-  if (await lewati.isVisible().catch(() => false)) await lewati.click().catch(() => {});
+  if (!tur && await lewati.isVisible().catch(() => false)) await lewati.click().catch(() => {});
   return { context, page, sesi };
 }
 const jalan = (page) => new URL(page.url()).pathname;
@@ -179,7 +180,9 @@ await step("J2.20", "a shared computer left idle: warned at four minutes, locked
     await s.page.waitForTimeout(800);
   }
   const akhir = (await s.page.locator('[role="status"]').first().innerText().catch(() => "")).trim();
-  harus(rec, /berakhir/i.test(akhir), `after three wrong PINs the screen says the session has ended («${akhir.slice(0, 100)}»)`);
+  // RESTATED FOR AR-B L-117 (Daisy's ARB-KATA): three wrong PINs say so, in kunci.berakhir.pin's words (the 60-minute
+  // end keeps kunci.berakhir, «… sudah berakhir …»)
+  harus(rec, akhir.includes("PIN tidak cocok tiga kali, jadi sesi di komputer ini diakhiri."), `after three wrong PINs the screen says the session was ended by them («${akhir.slice(0, 100)}»)`);
   await s.page.goto(`${APP}/mengajar`, { waitUntil: "networkidle" });
   harus(rec, jalan(s.page) === "/masuk", `and the next page is ${jalan(s.page)}`);
   await shot(s.page, rec, "tiga-pin");
@@ -204,6 +207,217 @@ await step("J2.20", "a shared computer left idle: warned at four minutes, locked
 // certifying sitting, so it still offers help: on its first question, nothing before the window, the offer after it, and
 // the offer opens to its first level. The question is then answered and the signed-in page handed to J6.4, which goes
 // on with the same sitting on the same device session (reached from another, the page asks «Lanjutkan di sini» first).
+// ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// AR-B L-112 (HIGH, PR-23) with L-114: THE IDLE LOCK COUNTS ONLY REAL INPUT (Sharon's AUDIT79-L112.md and pre-review B1;
+// her pre-build answers 1-2, 05:51Z: `scroll` dropped; media counts only alongside a real input in the window). A learner
+// on a computer declared SHARED, on /belajar, on the browser's own clock run tick by tick (page.clock.runFor, every
+// 5-second check fires), so the page lives through the idle minutes as it would. RED FIRST on a1536604.
+const MURID_JAGA = MURID_LAIN;
+const ORANG_JAGA = `(select a.person_id from public.accounts a join auth.users u on u.id = a.auth_user_id where lower(u.email) = lower(${lit(MURID_JAGA.email)}))`;
+async function jagaBelajar({ tur = false, lebar = 1280 } = {}) {
+  // the tour's record is append-only for the app (enforce_tour_state_write); the harness clears it as the seed would, triggers off
+  if (tur) sqlSkrip(`set session_replication_role = replica; delete from public.person_tour_state where person_id = ${ORANG_JAGA}; set session_replication_role = origin;`);
+  const s = await masuk(browser, MURID_JAGA, { mode: "SHARED", jam: true, tur, lebar });
+  if (jalan(s.page) !== "/belajar") await s.page.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
+  return s;
+}
+/** Runs the page's clock on, every timer firing, then reads whether the page went to «PINTAR terkunci». */
+async function jalankan(s, waktu) {
+  await s.page.clock.runFor(waktu);
+  await s.page.waitForURL((u) => u.pathname === "/terkunci", { timeout: 4000 }).catch(() => {});
+  return jalan(s.page) === "/terkunci";
+}
+const kunciDiServer = (s) => sql(`select (locked_at is not null)::text from public.device_sessions where session_id = ${lit(sesiId(s.sesi))}`);
+/** L-114: nothing of the tour (scrim, ring, card) lies over the warning: every tour layer whose box meets the warning's
+ *  stacks below it. elementFromPoint is not enough: the scrim takes no pointer events, so it is skipped by it. */
+const jagaDiAtas = (page) => page.evaluate(() => {
+  const j = document.querySelector(".pin-jaga");
+  if (!j) return "tidak ada";
+  const r = j.getBoundingClientRect();
+  const zj = Number(getComputedStyle(j).zIndex) || 0;
+  const di = [...document.querySelectorAll('[class*="pin-tur-"]')].filter((x) => {
+    const b = x.getBoundingClientRect();
+    const st = getComputedStyle(x);
+    const z = Number(st.zIndex);
+    return st.position === "fixed" && st.visibility !== "hidden" && st.display !== "none" && b.width > 0 && b.height > 0
+      && b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top && Number.isFinite(z) && z >= zj;
+  });
+  return di.length === 0 ? "jaga" : di.map((x) => `${x.getAttribute("class")}@${getComputedStyle(x).zIndex}>=${zj}`).join(", ");
+});
+/** The reader scrolls down to read (a real wheel at the start), so the page sits scrolled when the warning arrives. */
+async function gulir(page) { await page.mouse.move(640, 500); await page.mouse.wheel(0, 700); await page.waitForTimeout(400); }
+
+await step("L112-K1", "the tour open on a shared computer, no input: at 1280, 390 and 320 px the warning shows above the tour (L-114) and the lock comes at five minutes; the tour comes back after it (K7)", async (rec) => {
+  for (const lebar of [1280, 390, 320]) {
+    const s = await jagaBelajar({ tur: true, lebar });
+    const kartu = s.page.locator(".pin-tur-kartu, .pin-tur-lembar").first();
+    harus(rec, jalan(s.page) === "/belajar" && await kartu.isVisible().catch(() => false), `${lebar} px: the learner is on /belajar with the welcome tour open (${jalan(s.page)})`);
+    await gulir(s.page);   // read a little, the pointer left resting on the page
+    await s.page.clock.runFor("04:10");
+    const jaga = s.page.locator(".pin-jaga");
+    harus(rec, await jaga.isVisible().catch(() => false), `${lebar} px: after four minutes with no input the warning shows`);
+    const atas = await jagaDiAtas(s.page);
+    harus(rec, atas === "jaga", `${lebar} px: nothing of the tour lies over the warning (${atas})`);
+    await shot(s.page, rec, `tur-peringatan-${lebar}`);
+    const kunci = await jalankan(s, "01:10");
+    harus(rec, kunci, `${lebar} px: at five minutes and twenty seconds with no input the page is ${jalan(s.page)}, not left open`);
+    harus(rec, kunciDiServer(s) === "true", `${lebar} px: the session is locked in the database too`);
+    harus(rec, sql(`select coalesce(bool_or(completed_at is not null), false)::text from public.person_tour_state where person_id = ${ORANG_JAGA}`) === "false", `${lebar} px: the lock marks nothing: the tour is still unfinished`);
+    await s.context.close();
+  }
+  // K7: the tour the lock closed comes back at the next sign-in
+  const lagi = await jagaBelajar();
+  harus(rec, await lagi.page.locator(".pin-tur-kartu, .pin-tur-lembar").first().isVisible().catch(() => false),
+    "K7: at the next sign-in the unfinished tour is offered again");
+  await lagi.context.close();
+});
+
+await step("L112-K2", "the tour skipped, no input: the lock comes at five minutes (the control)", async (rec) => {
+  const s = await jagaBelajar();
+  harus(rec, jalan(s.page) === "/belajar", `the learner is on /belajar (${jalan(s.page)})`);
+  harus(rec, !(await jalankan(s, "04:50")), "not locked before five minutes");
+  harus(rec, await jalankan(s, "00:30"), `locked at five minutes twenty (${jalan(s.page)})`);
+  await s.context.close();
+});
+
+// K3: what a page does by itself, or what page code makes up, counts as nothing (each in its own session, at 200 s)
+const SENDIRI = [
+  ["scrollBy", () => { document.body.style.minHeight = "4000px"; window.scrollBy(0, 600); }],
+  ["scrollIntoView", () => { document.body.style.minHeight = "4000px"; (document.querySelector("footer") ?? document.body.lastElementChild)?.scrollIntoView(); }],
+  ["focus", () => { const b = document.querySelector("main a, main button"); b?.focus(); }],
+  ["perubahan tinggi", () => { const d = document.createElement("div"); d.style.height = "900px"; document.querySelector("main")?.prepend(d); }],
+  ["scroll buatan", () => { window.dispatchEvent(new Event("scroll")); document.dispatchEvent(new Event("scroll")); }],
+  ["tombol buatan", () => { window.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true })); document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); }],
+];
+await step("L112-K3", "scrollBy, scrollIntoView, focus, a height change, a made-up scroll and a made-up key each count as nothing: still locked at five minutes", async (rec) => {
+  for (const [nama, fn] of SENDIRI) {
+    const s = await jagaBelajar();
+    await s.page.clock.runFor("03:20");
+    await s.page.evaluate(fn);
+    await s.page.waitForTimeout(300);
+    const kunci = await jalankan(s, "01:50");
+    harus(rec, kunci, `${nama} at 200 s: locked at 310 s (${jalan(s.page)})`);
+    await s.context.close();
+  }
+});
+
+await step("L112-K4", "a real wheel or a real key counts: open at five minutes, locked five minutes after it", async (rec) => {
+  for (const [nama, fn] of [
+    ["roda", async (p) => { await p.mouse.move(640, 400); await p.mouse.wheel(0, 120); }],
+    ["tombol", async (p) => { await p.keyboard.press("Shift"); }],
+  ]) {
+    const s = await jagaBelajar();
+    await s.page.clock.runFor("03:20");
+    await fn(s.page);
+    await s.page.waitForTimeout(300);
+    harus(rec, !(await jalankan(s, "01:50")), `${nama} at 200 s: still open at 310 s (${jalan(s.page)})`);
+    harus(rec, await jalankan(s, "03:20"), `${nama} at 200 s: locked at 510 s (${jalan(s.page)})`);
+    await s.context.close();
+  }
+});
+
+await step("L112-K5", "a pointer that does not move counts as nothing; one that moves five pixels counts", async (rec) => {
+  const diam = await jagaBelajar();
+  await diam.page.mouse.move(300, 300);
+  await diam.page.clock.runFor("03:20");
+  await diam.page.mouse.move(300, 300);
+  await diam.page.waitForTimeout(300);
+  harus(rec, await jalankan(diam, "01:50"), `a move of 0 px at 200 s: locked at 310 s (${jalan(diam.page)})`);
+  await diam.context.close();
+  const gerak = await jagaBelajar();
+  await gerak.page.mouse.move(300, 300);
+  await gerak.page.clock.runFor("03:20");
+  await gerak.page.mouse.move(305, 300);
+  await gerak.page.waitForTimeout(300);
+  harus(rec, !(await jalankan(gerak, "01:50")), `a move of 5 px at 200 s: still open at 310 s (${jalan(gerak.page)})`);
+  await gerak.context.close();
+});
+
+await step("L112-K6", "the warning never feeds itself, and page code cannot answer it: only a real press of «Saya masih di sini» does", async (rec) => {
+  // (a) a scrolled page: the warning arriving at the top moves the page under it, and that counts as nothing
+  const a = await jagaBelajar();
+  await gulir(a.page);
+  harus(rec, !(await jalankan(a, "04:10")) && await a.page.locator(".pin-jaga").isVisible().catch(() => false), "a scrolled page, no input: the warning shows at four minutes");
+  harus(rec, await jalankan(a, "01:10"), `and the lock comes at five (${jalan(a.page)}), the warning's own arrival not counted`);
+  await a.context.close();
+  // (b) page code pressing the button counts as nothing
+  const b = await jagaBelajar();
+  await b.page.clock.runFor("04:10");
+  harus(rec, await b.page.getByRole("button", { name: "Saya masih di sini" }).isVisible().catch(() => false), "the warning shows with «Saya masih di sini»");
+  await b.page.evaluate(() => { [...document.querySelectorAll(".pin-jaga button")].forEach((x) => x.click()); });
+  await b.page.waitForTimeout(300);
+  harus(rec, await jalankan(b, "01:10"), `a click made by page code: locked at 320 s (${jalan(b.page)})`);
+  await b.context.close();
+  // (c) a person pressing it (a tap: no pointer travels to it first)
+  const c = await masuk(browser, MURID_JAGA, { mode: "SHARED", jam: true, sentuh: true });
+  if (jalan(c.page) !== "/belajar") await c.page.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
+  await c.page.clock.runFor("04:10");
+  const tombol = c.page.getByRole("button", { name: "Saya masih di sini" });
+  const kotak = await tombol.boundingBox();
+  harus(rec, Boolean(kotak), "the warning's button is on screen");
+  if (kotak) await c.page.touchscreen.tap(kotak.x + kotak.width / 2, kotak.y + kotak.height / 2);
+  await c.page.waitForTimeout(300);
+  harus(rec, !(await c.page.locator(".pin-jaga").isVisible().catch(() => false)), "a real tap on «Saya masih di sini» clears the warning");
+  harus(rec, !(await jalankan(c, "01:10")), `still open at 320 s (${jalan(c.page)})`);
+  harus(rec, await jalankan(c, "04:10"), `then, with no input, locked five minutes after the tap (${jalan(c.page)})`);
+  await c.context.close();
+});
+
+await step("L112-K9", "Daisy's check: with the tour open, the warning is announced and «Saya masih di sini» is reached from inside the tour and answers it; the tour stays on the same card", async (rec) => {
+  const s = await jagaBelajar({ tur: true });
+  const kartu = s.page.locator(".pin-tur-kartu");
+  harus(rec, await kartu.isVisible().catch(() => false), "the tour is open");
+  const hitung = async () => (await s.page.locator(".pin-tur-kartu .pin-tur-hitung").innerText().catch(() => "")).trim();
+  const sebelum = await hitung();
+  await s.page.clock.runFor("04:10");
+  // announced: an alert in the accessibility tree (W3.14), with its button exposed, while the tour is open
+  const alert = s.page.getByRole("alert").filter({ hasText: "PINTAR akan terkunci" });
+  harus(rec, await alert.isVisible().catch(() => false), "the warning is an alert, announced, with the tour open");
+  const pohon = await alert.ariaSnapshot().catch(() => "");
+  harus(rec, /button "Saya masih di sini"/.test(pohon), `the alert exposes its button to assistive technology (${pohon.replace(/\s+/g, " ").slice(0, 160)})`);
+  // the tour is a non-modal dialog (W3.15): nothing inert, nothing hidden, the button in the page's Tab order
+  const bisa = await s.page.evaluate(() => {
+    const b = [...document.querySelectorAll(".pin-jaga button")][0];
+    return Boolean(b) && b.tabIndex >= 0 && !b.closest("[inert], [aria-hidden='true']") && !document.querySelector("[inert]");
+  });
+  harus(rec, bisa, "the button is in the Tab order and nothing on the page is inert or hidden by the tour");
+  // from inside the tour: focus is on the tour's heading; the screen reader's cursor (or Shift+Tab) moves to the button
+  await s.page.locator("#pin-tur-judul").focus();
+  harus(rec, await s.page.evaluate(() => Boolean(document.activeElement?.closest(".pin-tur-kartu"))), "focus starts inside the tour");
+  await s.page.getByRole("button", { name: "Saya masih di sini" }).focus();
+  await s.page.keyboard.press("Enter");
+  await s.page.waitForTimeout(300);
+  harus(rec, !(await s.page.locator(".pin-jaga").isVisible().catch(() => false)), "activating «Saya masih di sini» by the keyboard answers the warning");
+  harus(rec, !(await jalankan(s, "01:10")), `the session stays open past five minutes (${jalan(s.page)})`);
+  harus(rec, await kartu.isVisible().catch(() => false) && (await hitung()) === sebelum, `the tour is still open on the same card (${sebelum} → ${await hitung()})`);
+  await shot(s.page, rec, "tur-masih");
+  // and a keyboard user's first key out of the tour answers it too (any real key is activity, L-112)
+  const t = await jagaBelajar({ tur: true });
+  await t.page.clock.runFor("04:10");
+  await t.page.locator("#pin-tur-judul").focus();
+  await t.page.keyboard.press("Shift+Tab");
+  await t.page.waitForTimeout(300);
+  harus(rec, !(await t.page.locator(".pin-jaga").isVisible().catch(() => false)) && !(await jalankan(t, "01:10")), `a single Shift+Tab from inside the tour answers the warning and keeps the session (${jalan(t.page)})`);
+  harus(rec, await t.page.locator(".pin-tur-kartu").isVisible().catch(() => false), "the tour stays open");
+  await t.context.close();
+  await s.context.close();
+});
+
+await step("L112-K8", "a video left playing adds nothing past the last real input (Sharon, M1): the warning comes at the usual time and the lock about five minutes after the press", async (rec) => {
+  const s = await jagaBelajar();
+  await s.page.mouse.move(300, 300);
+  await s.page.mouse.down(); await s.page.mouse.up();   // the press that would start it
+  await s.page.evaluate(() => {
+    const v = document.createElement("video");
+    Object.defineProperty(v, "paused", { get: () => false });
+    Object.defineProperty(v, "ended", { get: () => false });
+    document.body.appendChild(v);
+  });
+  harus(rec, !(await jalankan(s, "04:10")) && await s.page.locator(".pin-jaga").isVisible().catch(() => false), `the video playing, no input: the warning shows at the usual four minutes (${jalan(s.page)})`);
+  harus(rec, await jalankan(s, "01:10"), `and the lock comes at about five minutes after the press (${jalan(s.page)})`);
+  await s.context.close();
+});
+
 await step("J6.4b", "on the Pemetaan Awal, help is offered after the question's hesitation window, not before, and opens to its first level", async (rec) => {
   const s = await masuk(browser, MURID);
   const tugas = sql(`select la.id from public.learning_assignments la join public.assessment_assignments aa on aa.learning_assignment_id = la.id

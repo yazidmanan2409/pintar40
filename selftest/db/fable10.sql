@@ -232,7 +232,8 @@ begin
   perform selftest.as_owner();
   begin
     ------------------------------------------------------------ the fixture
-    v_tag := substr(md5(random()::text), 1, 8);
+    -- STATED at AR-B L-151: the tag in letters; a digit in a fixture name is now flagged at intake (nama_perlu_periksa)
+    v_tag := translate(substr(md5(random()::text), 1, 8), '0123456789', 'ghijklmnop');
     perform set_config('app.seed_intent', 'synthetic', true);
     insert into public.institutions (name, slug, is_synthetic, is_active)
     values ('Sekolah F10 ' || v_tag, 'f10a-' || v_tag, true, true) returning institutions.id into v_a;

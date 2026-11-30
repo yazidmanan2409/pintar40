@@ -102,6 +102,9 @@ export default function DrafAi({
         return;
       }
       const kode = kodeAi(j?.kode ?? "AI_GAGAL");
+      // AR-B L-126: an answered refusal ends the request (it is recorded), so the next press is a new request with a new
+      // key; replaying this key would only answer the same refusal. Kept on a network failure below: the outcome unknown.
+      if (j) kunci.current = null;
       // the package was checked during the call: that state's sentence, without «Tidak ada yang dikirim» (§5)
       const kal = kode === "AI_PAKET_LOLOS_PERIKSA" && j?.terkirim ? s("galat.ai_paket_lolos_periksa_setelah") : s(kunciKode(kode));
       setHasil({ nada: "gagal", isi: <Tebal teks={kal} /> });

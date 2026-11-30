@@ -4,6 +4,8 @@ import { bagianJakarta, geserZona } from "@/lib/tanggal";
 import { supabaseServer } from "@/lib/supabase/server";
 import { alamatPilih } from "@/lib/konteks";
 import { susunHasilUjiCepat, type HasilUjiCepat, type SesiHasil } from "@/lib/hasil-ujicepat";
+import { daftarPengerjaan } from "@/lib/pengerjaan";
+import { tidakDapatDihitung } from "@/lib/pengerjaan-kontrak";
 import { alihkan, jalurIni, konteksHalaman, tempatSaya } from "@/lib/konteks-server";
 import {
   kelasDalamLingkup, nodeLingkup,
@@ -972,6 +974,10 @@ export type CatatanMurid = {
   /** Z (Sharon's C2 nit): the learner's latest FINISHED Uji Penguasaan in this class (its sitting), the one the objectives
    *  section reads; null when there is none */
   terakhirUji: string | null;
+  /** AR-B L-134: the assessments whose latest hand-in by this learner cannot be counted (the database's word, never why). */
+  tidakDihitung: Record<string, boolean>;
+  /** AR-B L-134 (Daisy 6b667523): the learner's latest Uji Penguasaan hand-in in this class cannot be counted. */
+  ujiTerakhirTidakDihitung: boolean;
 };
 
 export async function catatanMurid(kelasId: string, institusi: string, orang: string): Promise<CatatanMurid> {
@@ -993,7 +999,12 @@ export async function catatanMurid(kelasId: string, institusi: string, orang: st
   type BarisSegel = { id: string; pass_mark: number | string | null; learning_assignment_id: string | null; learning_assignments: { status: string } | null };
   const segel = new Map(rows<BarisSegel>(segelData).map((x) => [x.id, x.pass_mark == null ? null : Number(x.pass_mark)]));
   const tutup = new Set(rows<BarisSegel>(segelData).filter((x) => x.learning_assignment_id && x.learning_assignments?.status !== "ACTIVE").map((x) => x.id));
-  return susunCatatan(orang, tugas.map((x) => ({ ...x, batas: segel.get(x.id) ?? null, tertutup: tutup.has(x.id) })), rows<SesiMurid>(sesiData), hasil);
+  // AR-B L-134: whether this learner's latest hand-in counts is the database's word (daftar_pengerjaan), the one authority
+  const tidakDihitung = Object.fromEntries(await Promise.all(tugas.map(async (x) => {
+    const baris = (await daftarPengerjaan(kelasId, x.id))?.find((b) => b.person_id === orang);
+    return [x.id, baris ? tidakDapatDihitung(baris) : false] as const;
+  })));
+  return susunCatatan(orang, tugas.map((x) => ({ ...x, batas: segel.get(x.id) ?? null, tertutup: tutup.has(x.id) })), rows<SesiMurid>(sesiData), hasil, tidakDihitung);
 }
 
 type SesiMurid = { id: string; assessment_assignment_id: string; person_id: string; status: string; finalized_at?: string | null };
@@ -1004,6 +1015,7 @@ export function susunCatatan(
   tugas: ReadonlyArray<Pick<Berjalan, "id" | "judul" | "mode"> & { batas?: number | null; tertutup?: boolean }>,
   sesi: readonly SesiMurid[],
   hasil: Amplop,
+  tidakDihitung: Record<string, boolean> = {},
 ): CatatanMurid {
   const milikNya = sesi.filter((x) => x.person_id === orang);
   const judulTugas = new Map(tugas.map((x) => [x.id, x.judul]));
@@ -1018,8 +1030,13 @@ export function susunCatatan(
   const ujiKelas = new Set(tugas.filter((x) => x.mode === "POST_TEST").map((x) => x.id));
   const terakhirUji = milikNya.filter((x) => x.status === "FINALIZED" && ujiKelas.has(x.assessment_assignment_id) && x.finalized_at)
     .sort((a, b) => String(b.finalized_at).localeCompare(String(a.finalized_at)))[0]?.id ?? null;
+  // Daisy (6b667523): the next step is for the result in force: the latest Uji Penguasaan hand-in, by when it finished
+  const ujiTerakhirSerah = milikNya.filter((x) => ["SUBMITTED", "FINALIZED"].includes(x.status) && ujiKelas.has(x.assessment_assignment_id))
+    .sort((a, b) => String(b.finalized_at ?? "").localeCompare(String(a.finalized_at ?? "")))[0];
   return {
     terakhirUji,
+    tidakDihitung: Object.fromEntries(Object.entries(tidakDihitung).filter(([, v]) => v)),
+    ujiTerakhirTidakDihitung: ujiTerakhirSerah ? tidakDihitung[ujiTerakhirSerah.assessment_assignment_id] === true : false,
     tugasSesi: Object.fromEntries(milikNya.map((x) => [x.id, x.assessment_assignment_id])),
     tugasTertutup: Object.fromEntries(tugas.filter((x) => x.tertutup).map((x) => [x.id, true])),
     tugas: tugas.map((x) => ({
@@ -1609,5 +1626,7 @@ export async function hasilUjiCepat(
       if (Number.isFinite(m)) nilai.set(id, m);
     }
   }));
-  return { tugas, hasil: susunHasilUjiCepat(fakta.murid, sesi, nilai) };
+  // AR-B L-134: the hand-ins the database says cannot be counted, from the one authority (daftar_pengerjaan)
+  const tidak = new Set(((await daftarPengerjaan(kelasId, penugasan)) ?? []).filter((b) => tidakDapatDihitung(b)).map((b) => b.person_id));
+  return { tugas, hasil: susunHasilUjiCepat(fakta.murid, sesi, nilai, tidak) };
 }

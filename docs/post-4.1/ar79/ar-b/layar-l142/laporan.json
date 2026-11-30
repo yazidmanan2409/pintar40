@@ -1,0 +1,72 @@
+{
+  "tag": "fdeid",
+  "langkah": [
+    {
+      "id": "L142-K1+K2",
+      "judul": "a single card: the row names the sheet with no PIN, the sheet shows it once; Back and Reload never show it again",
+      "verdict": "PASS",
+      "catatan": [
+        "ok 1280: the sheet carries a six-digit PIN",
+        "ok 1280: the row says «Kartu dibuat · PIN-nya ada di lembar kartu.» and carries no PIN",
+        "ok 1280: the sheet: «PIN hanya ditampilkan sekali, di lembar ini. …» and the learner's card",
+        "ok 1280: a one-card sheet is headed «Kartu kelas», no dangling «·»",
+        "ok 1280: the PIN appears once on the whole page",
+        "ok 1280: nothing scrolls sideways",
+        "ok 1280: after leaving and pressing Back, the PIN is not on the page",
+        "ok 1280: after Reload, the PIN is not on the page",
+        "ok 1280: after Reload the learner has left the waiting list",
+        "ok 390: the sheet carries a six-digit PIN",
+        "ok 390: the row says «Kartu dibuat · PIN-nya ada di lembar kartu.» and carries no PIN",
+        "ok 390: the sheet: «PIN hanya ditampilkan sekali, di lembar ini. …» and the learner's card",
+        "ok 390: a one-card sheet is headed «Kartu kelas», no dangling «·»",
+        "ok 390: the PIN appears once on the whole page",
+        "ok 390: nothing scrolls sideways",
+        "ok 390: after leaving and pressing Back, the PIN is not on the page",
+        "ok 390: after Reload, the PIN is not on the page",
+        "ok 390: after Reload the learner has left the waiting list",
+        "ok 320: the sheet carries a six-digit PIN",
+        "ok 320: the row says «Kartu dibuat · PIN-nya ada di lembar kartu.» and carries no PIN",
+        "ok 320: the sheet: «PIN hanya ditampilkan sekali, di lembar ini. …» and the learner's card",
+        "ok 320: a one-card sheet is headed «Kartu kelas», no dangling «·»",
+        "ok 320: the PIN appears once on the whole page",
+        "ok 320: nothing scrolls sideways",
+        "ok 320: after leaving and pressing Back, the PIN is not on the page",
+        "ok 320: after Reload, the PIN is not on the page",
+        "ok 320: after Reload the learner has left the waiting list",
+        "ok the server made the three cards (3)"
+      ],
+      "shots": [
+        "k1-satu-kartu-1280.png",
+        "k2-kembali-1280.png",
+        "k2-muat-ulang-1280.png",
+        "k1-satu-kartu-390.png",
+        "k2-kembali-390.png",
+        "k2-muat-ulang-390.png",
+        "k1-satu-kartu-320.png",
+        "k2-kembali-320.png",
+        "k2-muat-ulang-320.png"
+      ]
+    },
+    {
+      "id": "L142-K3",
+      "judul": "a whole class: each PIN once on the sheet; the counts read again, «Semua murid di kelas ini sudah punya kartu.»",
+      "verdict": "PASS",
+      "catatan": [
+        "ok the sheet carries the class's two cards (2)",
+        "ok each PIN appears once on the whole page",
+        "ok the sheet, headed «Kartu kelas · Kelas L fdeid»: the once-only line and «Semua murid di kelas ini sudah punya kartu.»",
+        "ok the counts were read again: the emptied class has left the choice",
+        "ok the class's learners have left the waiting list (0 row(s) left)",
+        "ok 1280: nothing scrolls sideways",
+        "ok 390: nothing scrolls sideways",
+        "ok 320: nothing scrolls sideways",
+        "ok the server made the class's two cards (2)"
+      ],
+      "shots": [
+        "k3-kelas-1280.png",
+        "k3-kelas-390.png",
+        "k3-kelas-320.png"
+      ]
+    }
+  ]
+}

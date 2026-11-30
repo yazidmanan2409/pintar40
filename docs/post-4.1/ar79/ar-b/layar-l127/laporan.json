@@ -1,0 +1,120 @@
+{
+  "tag": "hjeic",
+  "pekerjaan": "11b1883b-45c6-42d5-bf4a-76585a3ca3cc",
+  "langkah": [
+    {
+      "id": "L127-K1",
+      "judul": "«Periksa»: the same NIS and the same data are one sentence naming both rows; a recorded NIS and a bad date name their row",
+      "verdict": "PASS",
+      "catatan": [
+        "ok import_open: 1fec6767-978e-4226-85b7-90e27693b9ef",
+        "ok 1280: the same NIS, once, naming rows 1 and 2",
+        "ok 1280: the same data, once, naming rows 3 and 4 and the name",
+        "ok 1280: row 5's NIS is already recorded at this school",
+        "ok 1280: row 6's birth date",
+        "ok 1280: each pair sentence said once, not under each row",
+        "ok 1280: «7 baris perlu diperbaiki.», the seven rows the findings name",
+        "ok 1280: only row 7 under its «Baris N» ([\"Baris 7 Nama kosong atau terlalu panjang.\"])",
+        "ok 1280: nothing scrolls sideways",
+        "ok 390: the same NIS, once, naming rows 1 and 2",
+        "ok 390: the same data, once, naming rows 3 and 4 and the name",
+        "ok 390: row 5's NIS is already recorded at this school",
+        "ok 390: row 6's birth date",
+        "ok 390: each pair sentence said once, not under each row",
+        "ok 390: «7 baris perlu diperbaiki.», the seven rows the findings name",
+        "ok 390: only row 7 under its «Baris N» ([\"Baris 7 Nama kosong atau terlalu panjang.\"])",
+        "ok 390: nothing scrolls sideways",
+        "ok 320: the same NIS, once, naming rows 1 and 2",
+        "ok 320: the same data, once, naming rows 3 and 4 and the name",
+        "ok 320: row 5's NIS is already recorded at this school",
+        "ok 320: row 6's birth date",
+        "ok 320: each pair sentence said once, not under each row",
+        "ok 320: «7 baris perlu diperbaiki.», the seven rows the findings name",
+        "ok 320: only row 7 under its «Baris N» ([\"Baris 7 Nama kosong atau terlalu panjang.\"])",
+        "ok 320: nothing scrolls sideways"
+      ],
+      "shots": [
+        "k1-periksa-1280.png",
+        "k1-periksa-390.png",
+        "k1-periksa-320.png"
+      ]
+    },
+    {
+      "id": "L127-K2",
+      "judul": "the preview's same-name pairs: why, two choices, the count above a held approval; choosing records it",
+      "verdict": "PASS",
+      "catatan": [
+        "ok import_open: 11b1883b-45c6-42d5-bf4a-76585a3ca3cc",
+        "ok import_validate: ok, two pairs ([{\"a\":1,\"b\":2,\"nama\":\"Rina hjeic\",\"jenis\":\"LAHIR\",\"tanggal\":\"2019-03-14\",\"keputusan\":null},{\"a\":3,\"b\":4,\"nama\":\"Sari hjeic\",\"jenis\":\"TANPA\",\"tanggal\":\"2018-01-01\",\"keputusan\":null}])",
+        "ok 1280: pair 1-2, the same name and birth date",
+        "ok 1280: pair 3-4, nothing on both rows to tell them apart",
+        "ok 1280: each open pair has its two choices",
+        "ok 1280: «2 pasangan nama sama belum dipilih.» above the approval",
+        "ok 1280: the approval is held",
+        "ok 1280: nothing scrolls sideways",
+        "ok 1280: every row carries its label ([\"Murid\",\"Murid\",\"Murid\",\"Murid\",\"Murid\"])",
+        "ok 390: pair 1-2, the same name and birth date",
+        "ok 390: pair 3-4, nothing on both rows to tell them apart",
+        "ok 390: each open pair has its two choices",
+        "ok 390: «2 pasangan nama sama belum dipilih.» above the approval",
+        "ok 390: the approval is held",
+        "ok 390: nothing scrolls sideways",
+        "ok 390: every row carries its label ([\"Murid\",\"Murid\",\"Murid\",\"Murid\",\"Murid\"])",
+        "ok 320: pair 1-2, the same name and birth date",
+        "ok 320: pair 3-4, nothing on both rows to tell them apart",
+        "ok 320: each open pair has its two choices",
+        "ok 320: «2 pasangan nama sama belum dipilih.» above the approval",
+        "ok 320: the approval is held",
+        "ok 320: nothing scrolls sideways",
+        "ok 320: every row carries its label ([\"Murid\",\"Murid\",\"Murid\",\"Murid\",\"Murid\"])",
+        "ok after «Dua orang berbeda»: «Dua orang berbeda · Pilihan ini dicatat.», one pair left",
+        "ok both rows of the pair read «· dikonfirmasi berbeda» (2)",
+        "ok after «Orang yang sama»: no pair left",
+        "ok the decided pair names its choice: «Orang yang sama: hapus baris 4 · Pilihan ini dicatat.»",
+        "ok the approval is free",
+        "ok row 4 removed from this intake: 4 names",
+        "ok the database holds 4 rows (4)"
+      ],
+      "shots": [
+        "k2-pasangan-1280.png",
+        "k2-nama-akhir-1280.png",
+        "k2-pasangan-390.png",
+        "k2-nama-akhir-390.png",
+        "k2-pasangan-320.png",
+        "k2-nama-akhir-320.png",
+        "k2-berbeda-320.png",
+        "k2-sama-320.png"
+      ]
+    },
+    {
+      "id": "L127-K3",
+      "judul": "the mapping: «NIS (opsional)» and «Tanggal lahir (opsional)», each with what it is for, guessed from the file's headers",
+      "verdict": "PASS",
+      "catatan": [
+        "ok 1280: «NIS (opsional)»",
+        "ok 1280: «Tanggal lahir (opsional)»",
+        "ok 1280: what the NIS is for, and who sees it",
+        "ok 1280: the birth date's help is tied to its field",
+        "ok 1280: «NIS» and «Tanggal lahir» guessed",
+        "ok 1280: nothing scrolls sideways",
+        "ok 390: «NIS (opsional)»",
+        "ok 390: «Tanggal lahir (opsional)»",
+        "ok 390: what the NIS is for, and who sees it",
+        "ok 390: the birth date's help is tied to its field",
+        "ok 390: «NIS» and «Tanggal lahir» guessed",
+        "ok 390: nothing scrolls sideways",
+        "ok 320: «NIS (opsional)»",
+        "ok 320: «Tanggal lahir (opsional)»",
+        "ok 320: what the NIS is for, and who sees it",
+        "ok 320: the birth date's help is tied to its field",
+        "ok 320: «NIS» and «Tanggal lahir» guessed",
+        "ok 320: nothing scrolls sideways"
+      ],
+      "shots": [
+        "k3-peta-1280.png",
+        "k3-peta-390.png",
+        "k3-peta-320.png"
+      ]
+    }
+  ]
+}

@@ -1195,7 +1195,7 @@ export type HleEvent =
   | "config.struktur.untuk" | "config.struktur.untuk.murid" | "config.struktur.untuk.guru" | "config.struktur.untuk.arti" | "config.struktur.untuk_guru" | "config.struktur.peserta.satu" | "config.struktur.peserta.banyak" | "config.section.peserta" | "config.peserta.arti" | "config.peserta.orang" | "config.peserta.tempat" | "config.peserta.daftarkan" | "config.peserta.tanpa_tempat" | "config.peserta.tanpa_calon" | "config.peserta.catatan" | "galat.pd_not_allowed" | "galat.pd_place_invalid" | "galat.pd_place_not_for_educators" | "galat.pd_person_not_staff" | "galat.pd_already_enrolled" | "galat.pd_other_purpose" | "galat.pd_input_incomplete" | "galat.pd_enrolled" | "mengajar.sedia.kode.assign_context_mismatch" | "mengajar.cepat.tolak.konteks" | "mengajar.fakta.peserta" | "mengajar.peserta.judul" | "mengajar.peserta.kosong" | "mengajar.bukti.peserta" | "mengajar.siap.terdaftar_peserta" | "mengajar.siapa.kosong_peserta" | "mengajar.kelas.catatan_pengembangan" | "pengembangan.eyebrow" | "pengembangan.judul" | "pengembangan.arti" | "pengembangan.arti_terbatas" | "pengembangan.kosong" | "pengembangan.paket_kosong" | "pengembangan.kolom.paket" | "pengembangan.kolom.mulai" | "pengembangan.kolom.pelajaran" | "pengembangan.kolom.pemetaan" | "pengembangan.kolom.penguasaan" | "pengembangan.kolom.selesai" | "pengembangan.kolom.hasil" | "pengembangan.status.BELUM" | "pengembangan.status.SEDANG" | "pengembangan.status.SELESAI" | "pengembangan.ya" | "pengembangan.belum" | "pengembangan.tercapai" | "pengembangan.belum_tercapai" | "pengembangan.daftar.ACTIVE" | "pengembangan.daftar.PENDING" | "pengembangan.buka" | "pengembangan.ditolak"
   | "nav.lapor" | "lapor.eyebrow" | "lapor.judul" | "lapor.arti" | "lapor.murid" | "lapor.halaman" | "lapor.halaman.awal" | "lapor.halaman.lain" | "lapor.rujukan" | "lapor.lakukan" | "lapor.harapan" | "lapor.terjadi" | "lapor.hentikan" | "lapor.hentikan.singkat" | "lapor.tangkapan" | "lapor.tangkapan.arti" | "lapor.tangkapan.naik" | "lapor.tangkapan.siap" | "lapor.tangkapan.gagal" | "lapor.tangkapan.besar" | "lapor.kirim" | "lapor.privasi" | "lapor.diterima" | "lapor.saya.judul" | "lapor.saya.arti" | "lapor.saya.kosong" | "lapor.saya.buka" | "lapor.langkah" | "lapor.langkah.awal" | "lapor.langkah.awal_kelas" | "lapor.status.DITERIMA" | "lapor.status.DITANGANI" | "lapor.status.SELESAI" | "lapor.kode.report_not_staff" | "lapor.kode.report_input_invalid" | "lapor.kode.report_not_allowed" | "lapor.kode.report_status_invalid" | "lapor.kode.report_next_step_required" | "lapor.kode.report_failed" | "config.section.laporan_masalah" | "lapor.triase.arti" | "lapor.triase.arti_platform" | "lapor.triase.kosong" | "lapor.triase.ubah" | "lapor.triase.langkah" | "lapor.triase.simpan" | "lapor.triase.tangkapan" | "lapor.triase.ok"
   // #148 (D-094, D-100): maintenance and notices
-  | "galat.maintenance_place_kelas" | "galat.maintenance_place_sekolah" | "pemeliharaan.basi.platform" | "pemeliharaan.basi.kelas" | "pemeliharaan.basi.sekolah" | "pemeliharaan.tempat.kelas" | "pemeliharaan.tempat.sekolah" | "pemeliharaan.tempat.berlangsung" | "pemeliharaan.tempat.arti" | "pemeliharaan.tempat.pukul" | "pemeliharaan.tempat.biasa" | "pemeliharaan.pita.dalam" | "pemeliharaan.pita.menit" | "pemeliharaan.pita.pukul" | "pemeliharaan.pita.selesai_kira" | "pemeliharaan.pita.asesmen" | "pemeliharaan.pita.biasa" | "pemeliharaan.pita.asesmen_baru" | "pemeliharaan.pita.asesmen_baru_staf" | "pemeliharaan.pita.berlangsung" | "pemeliharaan.pita.berjalan" | "pemeliharaan.pita.menguasai" | "pemeliharaan.pita.pengumuman" | "pemeliharaan.judul" | "pemeliharaan.sejak" | "pemeliharaan.kira" | "pemeliharaan.kira_belum" | "pemeliharaan.pesan" | "pemeliharaan.terkumpul" | "pemeliharaan.aman" | "pemeliharaan.langkah" | "pemeliharaan.menjelang.judul" | "pemeliharaan.menjelang.arti" | "pemeliharaan.darurat.judul" | "pemeliharaan.darurat.judul_kelas" | "pemeliharaan.darurat.arti_kelas" | "pemeliharaan.darurat.kelas_lain" | "pemeliharaan.darurat.arti" | "pemeliharaan.darurat.aman" | "pemeliharaan.darurat.asesmen" | "pemeliharaan.darurat.langkah" | "pemeliharaan.kembali.judul" | "pemeliharaan.kembali.arti" | "pemeliharaan.kembali.tautan" | "pemeliharaan.kembali.ditahan" | "pengerjaan.dilepas_henti" | "pengerjaan.dilepas_henti_tanpa" | "mengajar.cepat.hasil.masih_ditahan" | "config.section.pemeliharaan" | "config.pemeliharaan.arti" | "config.pemeliharaan.cakupan" | "config.pemeliharaan.platform" | "config.pemeliharaan.mulai" | "config.pemeliharaan.selesai" | "config.pemeliharaan.periksa" | "config.pemeliharaan.tabrakan.perhatian" | "config.pemeliharaan.tabrakan.jumlah" | "config.pemeliharaan.tabrakan.terakhir" | "config.pemeliharaan.tabrakan.saran" | "config.pemeliharaan.tabrakan.nihil" | "config.pemeliharaan.pesan" | "config.pemeliharaan.alasan" | "config.pemeliharaan.umumkan" | "config.pemeliharaan.jadwalkan" | "config.pemeliharaan.daftar" | "config.pemeliharaan.kosong" | "config.pemeliharaan.keadaan.TERJADWAL" | "config.pemeliharaan.keadaan.MENJELANG" | "config.pemeliharaan.keadaan.AKTIF" | "config.pemeliharaan.keadaan.BERAKHIR" | "config.pemeliharaan.jenis.PLANNED" | "config.pemeliharaan.jenis.EMERGENCY" | "config.pemeliharaan.hingga" | "config.pemeliharaan.tanpa_akhir" | "config.pemeliharaan.mulai_sekarang" | "config.pemeliharaan.akhiri" | "config.pemeliharaan.batalkan" | "config.pemeliharaan.pengumuman" | "config.pemeliharaan.pengumuman.arti" | "config.pemeliharaan.pengumuman.pesan" | "config.pemeliharaan.pengumuman.terbit" | "config.pemeliharaan.pengumuman.sampai" | "config.pemeliharaan.pengumuman.terbitkan" | "config.pemeliharaan.pengumuman.tarik" | "config.pemeliharaan.pengumuman.ditarik" | "config.pemeliharaan.pengumuman.kosong" | "config.pemeliharaan.darurat.judul" | "config.pemeliharaan.darurat.arti" | "config.pemeliharaan.darurat.ketik" | "config.pemeliharaan.darurat.tombol" | "config.pemeliharaan.darurat.kelas" | "config.pemeliharaan.darurat.kelas_petunjuk" | "config.pemeliharaan.darurat.dampak" | "config.pemeliharaan.darurat.baris" | "config.pemeliharaan.darurat.akhiri" | "config.pemeliharaan.darurat.akhiri_tanya" | "config.pemeliharaan.darurat.hanya_admin" | "galat.maintenance_stop_ended" | "galat.maintenance_not_allowed" | "galat.maintenance_input_invalid" | "galat.maintenance_not_open" | "galat.maintenance_confirmation" | "galat.maintenance_no_new_start" | "galat.notice_input_invalid" | "galat.notice_not_open" | "galat.maintenance_active" | "galat.maintenance_node_invalid" | "galat.maintenance_stop_not_in_force" | "galat.maintenance_lift_not_done" | "galat.maintenance_emergency_lift_only" | "galat.maintenance_place" | "galat.maintenance_scheduled" | "galat.maintenance_started" | "galat.maintenance_ended" | "galat.maintenance_stopped" | "galat.notice_published" | "galat.notice_withdrawn" | "config.pemeliharaan.alasan.legenda" | "config.pemeliharaan.alasan.petunjuk" | "pemeliharaan.alasan.RUTIN" | "pemeliharaan.alasan.PEMBARUAN" | "pemeliharaan.alasan.GANGGUAN" | "pemeliharaan.alasan.JARINGAN_LISTRIK" | "pemeliharaan.alasan.LAINNYA" | "config.pemeliharaan.alasan.jelaskan" | "galat.maintenance_reason_invalid" | "pemeliharaan.alasan.baris" | "config.pemeliharaan.perpanjang" | "config.pemeliharaan.perpanjang.judul" | "config.pemeliharaan.perpanjang.sekarang" | "config.pemeliharaan.perpanjang.selesai_baru" | "config.pemeliharaan.perpanjang.simpan" | "config.pemeliharaan.perpanjang.batal" | "galat.maintenance_extended" | "galat.maintenance_extend_not_later" | "galat.maintenance_extend_reason" | "config.pemeliharaan.akhiri.tanya_kelas" | "config.pemeliharaan.akhiri.tanya_sekolah" | "config.pemeliharaan.akhiri.tanya_platform" | "config.pemeliharaan.kelas_petunjuk" | "galat.maintenance_planned_node_invalid" | "config.pemeliharaan.dijadwalkan_oleh"
+  | "galat.maintenance_place_kelas" | "galat.maintenance_place_sekolah" | "pemeliharaan.basi.platform" | "pemeliharaan.basi.kelas" | "pemeliharaan.basi.sekolah" | "pemeliharaan.tempat.kelas" | "pemeliharaan.tempat.sekolah" | "pemeliharaan.tempat.berlangsung" | "pemeliharaan.tempat.arti" | "pemeliharaan.tempat.pukul" | "pemeliharaan.tempat.biasa" | "pemeliharaan.pita.dalam" | "pemeliharaan.pita.menit" | "pemeliharaan.pita.pukul" | "pemeliharaan.pita.selesai_kira" | "pemeliharaan.pita.asesmen" | "pemeliharaan.pita.biasa" | "pemeliharaan.pita.murid" | "pemeliharaan.pita.asesmen_baru" | "pemeliharaan.pita.asesmen_baru_staf" | "pemeliharaan.pita.berlangsung" | "pemeliharaan.pita.berjalan" | "pemeliharaan.pita.menguasai" | "pemeliharaan.pita.pengumuman" | "pemeliharaan.judul" | "pemeliharaan.sejak" | "pemeliharaan.kira" | "pemeliharaan.kira_belum" | "pemeliharaan.pesan" | "pemeliharaan.terkumpul" | "pemeliharaan.aman" | "pemeliharaan.langkah" | "pemeliharaan.menjelang.judul" | "pemeliharaan.menjelang.arti" | "pemeliharaan.darurat.judul" | "pemeliharaan.darurat.judul_kelas" | "pemeliharaan.darurat.arti_kelas" | "pemeliharaan.darurat.kelas_lain" | "pemeliharaan.darurat.arti" | "pemeliharaan.darurat.aman" | "pemeliharaan.darurat.asesmen" | "pemeliharaan.darurat.langkah" | "pemeliharaan.kembali.judul" | "pemeliharaan.kembali.arti" | "pemeliharaan.kembali.tautan" | "pemeliharaan.kembali.ditahan" | "pengerjaan.dilepas_henti" | "pengerjaan.dilepas_henti_tanpa" | "mengajar.cepat.hasil.masih_ditahan" | "config.section.pemeliharaan" | "config.pemeliharaan.arti" | "config.pemeliharaan.cakupan" | "config.pemeliharaan.platform" | "config.pemeliharaan.mulai" | "config.pemeliharaan.selesai" | "config.pemeliharaan.periksa" | "config.pemeliharaan.tabrakan.perhatian" | "config.pemeliharaan.tabrakan.jumlah" | "config.pemeliharaan.tabrakan.terakhir" | "config.pemeliharaan.tabrakan.saran" | "config.pemeliharaan.tabrakan.nihil" | "config.pemeliharaan.pesan" | "config.pemeliharaan.alasan" | "config.pemeliharaan.umumkan" | "config.pemeliharaan.jadwalkan" | "config.pemeliharaan.daftar" | "config.pemeliharaan.kosong" | "config.pemeliharaan.keadaan.TERJADWAL" | "config.pemeliharaan.keadaan.MENJELANG" | "config.pemeliharaan.keadaan.AKTIF" | "config.pemeliharaan.keadaan.BERAKHIR" | "config.pemeliharaan.jenis.PLANNED" | "config.pemeliharaan.jenis.EMERGENCY" | "config.pemeliharaan.hingga" | "config.pemeliharaan.tanpa_akhir" | "config.pemeliharaan.mulai_sekarang" | "config.pemeliharaan.akhiri" | "config.pemeliharaan.batalkan" | "config.pemeliharaan.pengumuman" | "config.pemeliharaan.pengumuman.arti" | "config.pemeliharaan.pengumuman.pesan" | "config.pemeliharaan.pengumuman.terbit" | "config.pemeliharaan.pengumuman.sampai" | "config.pemeliharaan.pengumuman.terbitkan" | "config.pemeliharaan.pengumuman.tarik" | "config.pemeliharaan.pengumuman.ditarik" | "config.pemeliharaan.pengumuman.kosong" | "config.pemeliharaan.darurat.judul" | "config.pemeliharaan.darurat.arti" | "config.pemeliharaan.darurat.ketik" | "config.pemeliharaan.darurat.tombol" | "config.pemeliharaan.darurat.kelas" | "config.pemeliharaan.darurat.kelas_petunjuk" | "config.pemeliharaan.darurat.dampak" | "config.pemeliharaan.darurat.baris" | "config.pemeliharaan.darurat.akhiri" | "config.pemeliharaan.darurat.akhiri_tanya" | "config.pemeliharaan.darurat.hanya_admin" | "galat.maintenance_stop_ended" | "galat.maintenance_not_allowed" | "galat.maintenance_input_invalid" | "galat.maintenance_not_open" | "galat.maintenance_confirmation" | "galat.maintenance_no_new_start" | "galat.notice_input_invalid" | "galat.notice_not_open" | "galat.maintenance_active" | "galat.maintenance_node_invalid" | "galat.maintenance_stop_not_in_force" | "galat.maintenance_lift_not_done" | "galat.maintenance_emergency_lift_only" | "galat.maintenance_place" | "galat.maintenance_scheduled" | "galat.maintenance_started" | "galat.maintenance_ended" | "galat.maintenance_stopped" | "galat.notice_published" | "galat.notice_withdrawn" | "config.pemeliharaan.alasan.legenda" | "config.pemeliharaan.alasan.petunjuk" | "pemeliharaan.alasan.RUTIN" | "pemeliharaan.alasan.PEMBARUAN" | "pemeliharaan.alasan.GANGGUAN" | "pemeliharaan.alasan.JARINGAN_LISTRIK" | "pemeliharaan.alasan.LAINNYA" | "config.pemeliharaan.alasan.jelaskan" | "galat.maintenance_reason_invalid" | "pemeliharaan.alasan.baris" | "config.pemeliharaan.perpanjang" | "config.pemeliharaan.perpanjang.judul" | "config.pemeliharaan.perpanjang.sekarang" | "config.pemeliharaan.perpanjang.selesai_baru" | "config.pemeliharaan.perpanjang.simpan" | "config.pemeliharaan.perpanjang.batal" | "galat.maintenance_extended" | "galat.maintenance_extend_not_later" | "galat.maintenance_extend_reason" | "config.pemeliharaan.akhiri.tanya_kelas" | "config.pemeliharaan.akhiri.tanya_sekolah" | "config.pemeliharaan.akhiri.tanya_platform" | "config.pemeliharaan.kelas_petunjuk" | "galat.maintenance_planned_node_invalid" | "config.pemeliharaan.dijadwalkan_oleh"
   | "config.struktur.murid.satu"
   | "config.struktur.murid.banyak"
   | "config.struktur.nonaktif"
@@ -2410,6 +2410,16 @@ export type HleEvent =
   | "pendataan.masalah.peran_asing" | "pendataan.masalah.peran_dilarang"
   | "pendataan.masalah.peran_tanpa_tempat" | "pendataan.masalah.ganda" | "pendataan.masalah.lain"
   | "pendataan.masalah.tempat_murid" | "pendataan.masalah.staf"
+  // AR-B L-127 (Daisy, ARB-KATA §L-127 and her two refusals, bf4eaa0b)
+  | "pendataan.kolom.nis" | "pendataan.kolom.nis.arti" | "pendataan.kolom.lahir" | "pendataan.kolom.lahir.arti"
+  | "pendataan.masalah.sama_persis" | "pendataan.masalah.nis_terpakai" | "pendataan.masalah.lahir"
+  | "pendataan.masalah.nis_panjang" | "pendataan.masalah.orang_ganda"
+  // AR-B L-151 (Daisy, ARB-KATA §L-151)
+  | "pendataan.masalah.nama_karakter"
+  | "pendataan.periksa_nama" | "pendataan.periksa_nama.benar" | "pendataan.periksa_nama.sisa"
+  | "pendataan.mungkin_ganda.lahir" | "pendataan.mungkin_ganda.tanpa" | "pendataan.mungkin_ganda.berbeda"
+  | "pendataan.mungkin_ganda.sama" | "pendataan.mungkin_ganda.dicatat" | "pendataan.mungkin_ganda.sisa"
+  | "pendataan.mungkin_ganda.dikonfirmasi"
   | "pendataan.pratinjau.judul" | "pendataan.pratinjau.total" | "pendataan.pratinjau.baru"
   | "pendataan.pratinjau.tertaut" | "pendataan.pratinjau.nomor" | "pendataan.pratinjau.peran"
   | "pendataan.pratinjau.akun" | "pendataan.pratinjau.akun_arti" | "pendataan.pratinjau.setuju"
@@ -2494,6 +2504,7 @@ export type HleEvent =
   | "mengajar.murid1.tujuan_arti"
   | "mengajar.murid1.tujuan_kosong"
   | "mengajar.murid1.tujuan_belum_uji" | "mengajar.murid1.tujuan_gagal"
+  | "mengajar.baris.tidak_dihitung" | "mengajar.murid1.tidak_dihitung.lanjut"
   | "mengajar.murid.judul"
   | "mengajar.murid.sub"
   | "mengajar.murid.kosong"
@@ -2848,10 +2859,21 @@ export type HleEvent =
   | "aktivasi.surel"
   | "aktivasi.dengan_surel"
   | "aktivasi.dengan_kartu"
+  // AR-B L-154/L-155 (Daisy's ARB-KATA): the staff lines
+  | "pendataan.pratinjau.staf"
+  | "pendataan.pratinjau.staf_satu"
+  | "pendataan.staf.sebelum"
+  | "pendataan.staf.selesai"
+  | "aktivasi.staf.tanpa_peran"
+  | "aktivasi.staf.buka_peran"
+  | "aktivasi.staf.peran_berakhir"
+  | "aktivasi.staf.perpanjang"
+  | "config.persiapan.staf_tanpa_peran"
+  | "config.persiapan.staf_tanpa_peran.cara"
   | "aktivasi.kelas.judul" | "aktivasi.kelas.arti" | "aktivasi.kelas.pilih" | "aktivasi.kelas.murid" | "aktivasi.kelas.tombol"
   | "aktivasi.kelas.banyak.judul" | "aktivasi.kelas.banyak.semua" | "aktivasi.kelas.banyak.terpilih" | "aktivasi.kelas.banyak.dikecualikan" | "aktivasi.kelas.banyak.tombol"
-  | "aktivasi.kelas.membuat" | "aktivasi.kelas.lembar" | "aktivasi.kelas.sekali" | "aktivasi.kelas.cetak" | "aktivasi.kelas.nomor" | "aktivasi.kelas.belum"
-  | "aktivasi.kartu_dibuat"
+  | "aktivasi.kelas.membuat" | "aktivasi.kelas.lembar" | "aktivasi.lembar.sekali" | "aktivasi.kelas.semua_berkartu" | "aktivasi.kelas.cetak" | "aktivasi.kelas.nomor" | "aktivasi.kelas.belum"
+  | "aktivasi.kartu_dibuat.baris"
   | "aktivasi.gagal"
   | "aktivasi.baru.judul"
   | "aktivasi.baru.arti"
@@ -2961,6 +2983,7 @@ export type HleEvent =
   | "lupa.pin.salah"
   | "lupa.pin.terkunci"
   | "lupa.pin.sering"
+  | "lupa.pin.reset_sekolah"
   | "lupa.pin.ditangguhkan"
   | "lupa.pin.belum_aktif"
   | "lupa.pin.ke_email"
@@ -3129,6 +3152,7 @@ export type HleEvent =
   | "kunci.tidak_cocok.2"
   | "kunci.tidak_cocok.1"
   | "kunci.berakhir"
+  | "kunci.berakhir.pin"
   | "kunci.masuk"
   | "kunci.tanpa_pin"
   | "kunci.lupa"
@@ -3139,6 +3163,7 @@ export type HleEvent =
   | "jaga.masih"
   | "perangkat.judul"
   | "perangkat.lede"
+  | "perangkat.lede.dari_akun"
   | "perangkat.bersama"
   | "perangkat.bersama.arti"
   | "perangkat.pribadi"
@@ -3843,7 +3868,7 @@ const table: Table = {
   "laporan.sekolah.mapel_belum_cukup": { default: "{kelas}: sudah ada, belum cukup ({ada} dari {perlu} murid)", en: "{kelas}: some, not enough yet ({ada} of {perlu} students)" },
   "aktivasi.kelas.banyak.tidak_termasuk": { default: "Tidak termasuk: {daftar}.", en: "Not included: {daftar}." },
   "aktivasi.kelas.banyak.akun": { default: "{n} yang sudah punya akun", en: "{n} who already have an account" },
-  "aktivasi.kelas.banyak.staf": { default: "{n} yang memegang peran staf", en: "{n} who hold a staff role" },
+  "aktivasi.kelas.banyak.staf": { default: "{n} guru atau staf", en: "{n} teachers or staff" },
   "aktivasi.kelas.banyak.pendataan": { default: "{n} murid yang datanya masih menunggu di Pendataan", en: "{n} students whose data still waits in Pendataan" },
   "laporan.bagian": { default: "Bagian", en: "Section" },
   "laporan.komposisi.lainnya": { default: "Angka lain", en: "Other figures" },
@@ -4083,7 +4108,7 @@ const table: Table = {
   "pendataan.peta.sama": { default: "Satu pilihan untuk semua", en: "One choice for everyone" },
   "pendataan.peta.wajib": { default: "Kolom nama harus dipilih.", en: "A name column must be chosen." },
   "pendataan.peta.tanpa_kelas": { default: "{n} baris belum punya kelas. Murid tanpa kelas bisa masuk, tetapi tidak menerima materi apa pun. Untuk daftar murid, pilih kelasnya pada Tempat («Satu pilihan untuk semua»).", en: "{n} rows have no class yet. A student without a class can sign in but receives no material. For a list of students, choose their class under Place («One choice for everyone»)." },
-  "pendataan.peta.tanpa_kelas_ya": { default: "Ini daftar guru atau staf: catat tanpa kelas. Perannya diberikan sesudahnya di Peran & akses.", en: "This is a list of teachers or staff: record them without a class. Their role is given afterwards on Peran & akses." },
+  "pendataan.peta.tanpa_kelas_ya": { default: "Ini daftar guru atau staf: catat tanpa kelas. Perannya diberikan sesudahnya di Peran & akses.", en: "This is a list of teachers or staff: record them without a class. Their role is given afterwards in Roles & access." },
   "pendataan.peta.lanjut": { default: "Lanjut ke pemeriksaan", en: "Continue to the check" },
   "pendataan.peta.pratayang": { default: "Beberapa baris pertama", en: "The first few rows" },
   "pendataan.medan.display_name": { default: "Nama", en: "Name" },
@@ -4118,7 +4143,34 @@ const table: Table = {
   "pendataan.masalah.peran_asing": { default: "Peran itu tidak dikenal.", en: "That role is not one PINTAR has." },
   "pendataan.masalah.peran_dilarang": { default: "Peran itu tidak diberikan lewat pendataan massal.", en: "That role is not granted through a bulk intake." },
   "pendataan.masalah.peran_tanpa_tempat": { default: "Peran perlu tempat: isi tempat untuk baris ini.", en: "A role needs a place: give this row one." },
-  "pendataan.masalah.ganda": { default: "Baris ini kembar dengan baris lain di berkas yang sama.", en: "This row is a twin of another row in the same file." },
+  // AR-B L-127 (Daisy): CHANGED, the same NIS only, naming both rows
+  "pendataan.masalah.ganda": { default: "Baris {a} dan {b}: NIS {nis} tertulis dua kali. Satu NIS untuk satu murid: hapus salah satu baris, atau perbaiki NIS-nya.", en: "Rows {a} and {b}: NIS {nis} appears twice. One NIS per student: remove one row, or correct the NIS." },
+  "pendataan.masalah.sama_persis": { default: "Baris {a} dan {b}: {nama} tertulis dua kali dengan data yang sama. Hapus salah satunya.", en: "Rows {a} and {b}: {nama} is listed twice with the same data. Remove one." },
+  "pendataan.masalah.nis_terpakai": { default: "Baris {a}: NIS {nis} sudah tercatat di sekolah ini. Satu NIS untuk satu murid: bila orangnya memang sudah tercatat, hapus baris ini; bila belum, perbaiki NIS-nya.", en: "Row {a}: NIS {nis} is already recorded at this school. One NIS per student: if this person is already recorded, remove the row; if not, correct the NIS." },
+  "pendataan.masalah.lahir": { default: "Baris {a}: tanggal lahir tidak terbaca sebagai tanggal. Tulis seperti 2019-03-14.", en: "Row {a}: the birth date can't be read as a date. Write it like 2019-03-14." },
+  // Daisy (ux-1 11a04675): the builder's draft taken as written
+  "pendataan.masalah.nis_panjang": { default: "Baris {a}: NIS terlalu panjang (paling banyak 32 karakter). Perbaiki NIS-nya di berkas.", en: "Row {a}: the NIS is too long (32 characters at most). Correct it in the file." },
+  // Daisy (ux-1 11a04675): new words; «kembar» is retired for this check by Sharon's B5
+  "pendataan.masalah.orang_ganda": { default: "Baris ini menunjuk orang yang sudah terdaftar, yang juga ditunjuk baris lain di berkas ini. Satu orang cukup satu baris: hapus salah satunya.", en: "This row points to an already-registered person that another row in this file also points to. One person needs one row: remove one of them." },
+  // R3-A5-01 (D-171(b), D-173(a)): «(opsional)» is the one shared mark, bentuk.opsional, appended by the screen
+  "pendataan.kolom.nis": { default: "NIS", en: "NIS" },
+  // AR-B L-151 (Daisy, ARB-KATA §L-151): refused
+  "pendataan.masalah.nama_karakter": { default: "Baris {a}: nama berisi karakter yang tidak terlihat atau karakter kendali. Ketik ulang namanya di berkas.", en: "Row {a}: the name contains invisible or control characters. Retype the name in the file." },
+  // AR-B L-151 (Daisy): flagged, the admin's check
+  "pendataan.periksa_nama": { default: "Baris {a}: nama «{nama}» berisi angka atau tanda yang jarang ada pada nama. Bila memang benar, pilih «Nama ini benar»; bila tidak, perbaiki di berkas.", en: "Row {a}: the name «{nama}» contains digits or symbols that names rarely have. If it is right, choose «This name is right»; if not, correct it in the file." },
+  "pendataan.periksa_nama.benar": { default: "Nama ini benar", en: "This name is right" },
+  "pendataan.periksa_nama.sisa": { default: "{n} nama yang ditandai belum diperiksa.", en: "{n} flagged names still need a check." },
+  "pendataan.kolom.nis.arti": { default: "Dipakai untuk membedakan murid yang namanya sama. Hanya terlihat oleh petugas pendataan dan admin sekolah ini.", en: "Used to tell apart students with the same name. Visible only to this school's intake and admin staff." },
+  "pendataan.kolom.lahir": { default: "Tanggal lahir", en: "Birth date" },
+  "pendataan.kolom.lahir.arti": { default: "Dipakai untuk membedakan murid yang namanya sama bila tidak ada NIS. Tulis seperti 2019-03-14.", en: "Used to tell apart students with the same name when there's no NIS. Write it like 2019-03-14." },
+  "pendataan.mungkin_ganda.lahir": { default: "Baris {a} dan {b}: nama dan tanggal lahirnya sama ({nama}, {tanggal}). Mungkin orang yang sama tertulis dua kali.", en: "Rows {a} and {b} have the same name and birth date ({nama}, {tanggal}). The same person may be listed twice." },
+  // CHANGED, Daisy's «two refusals» (bf4eaa0b)
+  "pendataan.mungkin_ganda.tanpa": { default: "Baris {a} dan {b}: namanya sama ({nama}), dan tidak ada NIS atau tanggal lahir pada kedua baris yang membedakannya.", en: "Rows {a} and {b} have the same name ({nama}), and no NIS or birth date on both rows tells them apart." },
+  "pendataan.mungkin_ganda.berbeda": { default: "Dua orang berbeda", en: "Two different people" },
+  "pendataan.mungkin_ganda.sama": { default: "Orang yang sama: hapus baris {b}", en: "The same person: remove row {b}" },
+  "pendataan.mungkin_ganda.dicatat": { default: "Pilihan ini dicatat.", en: "This choice is recorded." },
+  "pendataan.mungkin_ganda.sisa": { default: "{n} pasangan nama sama belum dipilih.", en: "{n} same-name pairs still need a choice." },
+  "pendataan.mungkin_ganda.dikonfirmasi": { default: "· dikonfirmasi berbeda", en: "· confirmed different" },
   "pendataan.masalah.lain": { default: "Baris ini belum bisa dicatat.", en: "This row cannot be recorded yet." },
   "pendataan.masalah.tempat_murid": { default: "Murid hanya bisa ditempatkan di Kelas atau Tingkat yang aktif.", en: "A student can only be placed in an active Kelas or Tingkat." },
   "pendataan.masalah.staf": { default: "Peran guru dan staf tidak diberikan lewat pendataan massal. Kosongkan kolom Peran dan Tempat pada baris ini: orangnya tetap tercatat dengan nomor registrasi sekolah, dan perannya Anda berikan di Konfigurasi → Peran & akses.", en: "Teacher and staff roles are not given through a bulk intake. Leave this row's Role and Place empty: the person is still recorded with the school registration number, and you give the role in Konfigurasi → Roles & access." },
@@ -5134,8 +5186,8 @@ const table: Table = {
   "config.menunggu.aktivasi": { default: "orang menunggu akun di Aktivasi", en: "people waiting for an account in Aktivasi" },
   "config.menunggu.tanpa_kelas": { default: "murid belum punya kelas: masukkan ke kelas di Pindah kelas", en: "students without a class: place them in a class under Pindah kelas" },
   "belajar.tanpa_kelas": { default: "Anda belum masuk kelas mana pun, jadi belum ada materi untuk Anda. Admin sekolah Anda dapat memasukkan Anda ke kelas.", en: "You are not in any class yet, so there is no material for you. Your school administrator can place you in a class." },
-  "config.menunggu.alasan.kartu": { default: "orang tanpa peran staf: buat kartu kelas di Aktivasi, untuk satu kelas atau beberapa kelas sekaligus. Bila ada guru atau staf di antaranya, berikan perannya di Peran & akses lebih dulu; kartu kelas hanya untuk murid.", en: "people with no staff role: make class cards in Aktivasi, for one class or several at once. If a teacher or staff member is among them, give their role on Peran & akses first; class cards are for students only." },
-  "config.menunggu.alasan.email": { default: "orang yang memegang peran staf: aktifkan dengan email di Aktivasi; kartu kelas hanya untuk murid. Orangnya lalu meminta sendiri kode aktivasinya.", en: "people who hold a staff role: activate them with email in Aktivasi; class cards are for students only. The person then asks for their own activation code." },
+  "config.menunggu.alasan.kartu": { default: "murid: buat kartu kelas di Aktivasi, untuk satu kelas atau beberapa kelas sekaligus.", en: "students: make class cards in Aktivasi, for one class or several at once." },
+  "config.menunggu.alasan.email": { default: "guru dan staf: aktifkan dengan email di Aktivasi; kartu kelas hanya untuk murid. Orangnya lalu meminta sendiri kode aktivasinya.", en: "teachers and staff: activate them with email in Aktivasi; class cards are for students only. The person then asks for their own activation code." },
   "config.menunggu.alasan.pendataan": { default: "Orang di dalamnya belum bisa dibuatkan akun sampai pendataannya disetujui.", en: "No account can be made for the people in it until the import is approved." },
   "config.menunggu.studio": { default: "paket menunggu tindakan atau tinjauan Anda di Studio", en: "packages waiting for your action or review in Studio" },
   "config.section.system": { default: "Sistem & Konfigurasi", en: "System & Configuration" },
@@ -5366,7 +5418,8 @@ const table: Table = {
   "mengajar.cepat.hasil.muncul": { default: "Rata-rata nilai kelas muncul setelah cukup {benda} dinilai.", en: "The class average appears once enough {benda} have been scored." },
   "mengajar.cepat.hasil.dasar": { default: "{n} dari {total} {benda} sudah dinilai", en: "{n} of {total} {benda} scored" },
   "mengajar.cepat.hasil.arti": { default: "Rata-rata nilai yang sudah ada. Yang belum mengumpulkan, atau belum dinilai, tidak dihitung.", en: "The average of the scores there are. Anyone who has not handed in, or has no score yet, is not counted." },
-  "mengajar.cepat.hasil.belum": { default: "Belum ada nilai. Rata-rata nilai kelas muncul di sini setelah ada yang mengumpulkan.", en: "No scores yet. The class average appears here once someone has handed in." },
+  // AR-B L-134 (Daisy's ARB-KATA): a class with hand-ins, none countable, made «setelah ada yang mengumpulkan» false
+  "mengajar.cepat.hasil.belum": { default: "Belum ada nilai yang dapat dihitung. Rata-rata nilai kelas muncul di sini setelah ada.", en: "No score that can be counted yet. The class average appears here once there is one." },
   "mengajar.cepat.hasil.rincian": { default: "Rincian nilai", en: "Score by person" },
   "mengajar.cepat.hasil.rincian.arti": { default: "Diurutkan abjad. Bukan peringkat.", en: "In alphabetical order. Not a ranking." },
   "mengajar.cepat.hasil.kolom.nama": { default: "Nama", en: "Name" },
@@ -5516,7 +5569,10 @@ const table: Table = {
   "pemeliharaan.pita.pukul": { default: "PINTAR akan menjalani pemeliharaan pukul", en: "PINTAR goes into maintenance at" },
   "pemeliharaan.pita.selesai_kira": { default: "Perkiraan selesai pukul", en: "Expected to end at" },
   "pemeliharaan.pita.asesmen": { default: "Asesmen yang sedang Anda kerjakan tetap dapat diselesaikan dan dikumpulkan. Pastikan jawaban terakhir sudah «Tersimpan» sebelum mengumpulkan asesmen.", en: "An assessment you are working on can still be finished and submitted. Make sure your last answer shows «Saved» before you submit it." },
+  // AR-B L-99 (Daisy's ARB-KATA): «… dan keluar …» is a staff member's line only; a learner never reads it
   "pemeliharaan.pita.biasa": { default: "Selesaikan aktivitas Anda dan keluar sebelum pemeliharaan dimulai.", en: "Finish what you are doing and sign out before maintenance begins." },
+  // AR-B L-99 (Daisy's ARB-KATA): a learner with no sitting under way; never «keluar» or «sign out»
+  "pemeliharaan.pita.murid": { default: "Selesaikan yang sedang Anda kerjakan sebelum pemeliharaan dimulai. Pekerjaan yang sudah tersimpan tetap aman.", en: "Finish what you're doing before maintenance begins. Work that's already saved stays safe." },
   "pemeliharaan.pita.asesmen_baru": { default: "Asesmen baru tidak dapat dimulai sampai pemeliharaan selesai.", en: "No new assessment can be started until maintenance ends." },
   "pemeliharaan.pita.asesmen_baru_staf": { default: "Murid tidak dapat memulai asesmen baru sampai pemeliharaan selesai.", en: "Students cannot start a new assessment until maintenance ends." },
   "pemeliharaan.pita.berlangsung": { default: "Pemeliharaan sedang berlangsung.", en: "Maintenance is under way." },
@@ -6707,7 +6763,7 @@ const table: Table = {
   "aktivasi.judul": { default: "Aktifkan akun", en: "Activate accounts" },
   // polish batch 2 (UX-11): each sentence stops where the sign-in address goes; the screen puts the
   // environment's own address there (src/components/aktivasi/alamat.ts), or «halaman Masuk PINTAR» when it has none
-  "aktivasi.intro": { default: "Orang yang sudah didata sekolah Anda tetapi belum bisa masuk. Pilih caranya untuk masing-masing: dengan email, atau dengan kartu kelas dan PIN. Untuk guru dan staf, berikan perannya di Peran & akses lebih dulu, lalu aktifkan dengan email. PINTAR tidak mengirim email atau pesan apa pun saat akun dibuat.", en: "People your school has recorded who cannot sign in yet. Choose how each one signs in: with email, or with a classroom card and PIN. PINTAR sends no email or message of any kind when the account is made." },
+  "aktivasi.intro": { default: "Orang yang sudah didata sekolah Anda tetapi belum bisa masuk. Pilih caranya untuk masing-masing: dengan email, atau dengan kartu kelas dan PIN. Untuk guru dan staf, berikan perannya di Peran & akses lebih dulu, lalu aktifkan dengan email. PINTAR tidak mengirim email atau pesan apa pun saat akun dibuat.", en: "People your school has recorded who cannot sign in yet. Choose how each one signs in: with email, or with a class card and PIN. For teachers and staff, give their role in Roles & access first, then activate them with email. PINTAR sends no email or message of any kind when the account is made." },
   "aktivasi.intro.buka": { default: "Untuk akun email, minta orangnya mengaktifkan akunnya di", en: "For an email account, ask the person to activate it at" },
   "aktivasi.halaman_masuk": { default: "halaman Masuk PINTAR", en: "PINTAR's sign-in page" },
   "aktivasi.kosong": { default: "Tidak ada orang yang menunggu akun. Orang yang baru dicatat di Pendataan muncul di sini.", en: "Nobody is waiting for an account. People newly recorded on Pendataan appear here." },
@@ -6719,25 +6775,39 @@ const table: Table = {
   "aktivasi.tunggu.tidak_cocok": { default: "Tidak ada orang yang menunggu akun yang cocok dengan pencarian ini.", en: "Nobody waiting for an account matches this search." },
   "aktivasi.surel": { default: "Alamat email", en: "Email address" },
   "aktivasi.dengan_surel": { default: "Aktifkan dengan email", en: "Activate with email" },
-  "aktivasi.dengan_kartu": { default: "Buat kartu kelas", en: "Make a classroom card" },
+  "aktivasi.dengan_kartu": { default: "Buat kartu kelas", en: "Make a class card" },
+  // AR-B L-154/L-155 (Daisy's ARB-KATA, a55b1642): staff-ness is recorded; a class card is never offered to staff
+  "pendataan.pratinjau.staf": { default: "Guru atau staf (tanpa kelas) · {n}", en: "Teacher or staff (no class) · {n}" },
+  "pendataan.pratinjau.staf_satu": { default: "Guru atau staf", en: "Teacher or staff" },
+  "pendataan.staf.sebelum": { default: "Orang-orang ini dicatat tanpa kelas dan tanpa peran. Perannya Anda berikan sesudahnya di Peran & akses.", en: "These people are recorded without a class and without a role. You give their role afterwards in Roles & access." },
+  "pendataan.staf.selesai": { default: "✓ {n} guru atau staf tercatat di sekolah ini. Langkah berikutnya: berikan perannya di Peran & akses.", en: "✓ {n} teachers or staff recorded at this school. Next: give their role in Roles & access." },
+  "aktivasi.staf.tanpa_peran": { default: "{nama} · guru atau staf · belum punya peran. Akunnya dapat diaktifkan dengan email sekarang; perannya diberikan di Peran & akses.", en: "{nama} · teacher or staff · no role yet. The account can be activated with email now; the role is given in Roles & access." },
+  "aktivasi.staf.buka_peran": { default: "Buka Peran & akses", en: "Open Roles & access" },
+  "aktivasi.staf.peran_berakhir": { default: "{nama} · guru atau staf · perannya berakhir {tanggal}. Perpanjang perannya di Peran & akses.", en: "{nama} · teacher or staff · their role ended on {tanggal}. Renew it in Roles & access." },
+  "aktivasi.staf.perpanjang": { default: "Perpanjang peran", en: "Renew the role" },
+  "config.persiapan.staf_tanpa_peran": { default: "Guru dan staf yang belum punya peran · {n}", en: "Teachers and staff without a role · {n}" },
+  "config.persiapan.staf_tanpa_peran.cara": { default: "Berikan peran di Peran & akses", en: "Give roles in Roles & access" },
   // M7 (D-085): a whole class's cards in one press, and the printable class set
   "aktivasi.kelas.judul": { default: "Kartu untuk satu kelas", en: "Cards for a whole class" },
-  "aktivasi.kelas.arti": { default: "Buat kartu kelas untuk semua murid di satu kelas yang belum punya akun, dengan sekali tekan. Setiap kartu tetap dibuat dan dicatat untuk muridnya masing-masing.", en: "Make classroom cards for every student in one class who has no account yet, with one press. Each card is still made and recorded for its own student." },
+  "aktivasi.kelas.arti": { default: "Buat kartu kelas untuk semua murid di satu kelas yang belum punya akun, dengan sekali tekan. Setiap kartu tetap dibuat dan dicatat untuk muridnya masing-masing.", en: "Make class cards for every student in one class who has no account yet, with one press. Each card is still made and recorded for its own student." },
   "aktivasi.kelas.pilih": { default: "Kelas", en: "Class" },
   "aktivasi.kelas.murid": { default: "murid belum punya akun", en: "students without an account" },
   "aktivasi.kelas.tombol": { default: "Buat kartu untuk kelas ini", en: "Make cards for this class" },
   "aktivasi.kelas.banyak.judul": { default: "Beberapa kelas sekaligus", en: "Several classes at once" },
   "aktivasi.kelas.banyak.semua": { default: "Pilih semua", en: "Select all" },
   "aktivasi.kelas.banyak.terpilih": { default: "Dipilih: {murid} murid di {kelas} kelas.", en: "Selected: {murid} students in {kelas} classes." },
-  "aktivasi.kelas.banyak.dikecualikan": { default: "Tidak dihitung: murid yang sudah punya kartu atau akun, murid yang memegang peran staf, dan murid yang datanya masih menunggu di Pendataan.", en: "Not counted: students who already have a card or an account, students who hold a staff role, and students whose data still waits in Pendataan." },
+  "aktivasi.kelas.banyak.dikecualikan": { default: "Tidak dihitung: murid yang sudah punya kartu atau akun, guru atau staf, dan murid yang datanya masih menunggu di Pendataan.", en: "Not counted: students who already have a card or an account, teachers or staff, and students whose data still waits in Pendataan." },
   "aktivasi.kelas.banyak.tombol": { default: "Buat kartu untuk {murid} murid", en: "Make cards for {murid} students" },
   "aktivasi.kelas.membuat": { default: "Membuat kartu…", en: "Making cards…" },
   "aktivasi.kelas.lembar": { default: "Kartu kelas", en: "Class cards" },
-  "aktivasi.kelas.sekali": { default: "Kartu dibuat. Cetak atau catat sekarang: PIN hanya ditampilkan sekali dan tidak bisa ditampilkan lagi setelah halaman ini ditutup.", en: "Cards made. Print them or write them down now: the PINs are shown only once and cannot be shown again once this page is closed." },
+  // AR-B L-142 (Daisy's ARB-KATA): the once-only warning stands on the sheet, where the PINs are
+  "aktivasi.lembar.sekali": { default: "PIN hanya ditampilkan sekali, di lembar ini. Cetak lembar ini atau catat PIN-nya sekarang.", en: "The PINs are shown only once, on this sheet. Print the sheet or write the PINs down now." },
+  "aktivasi.kelas.semua_berkartu": { default: "Semua murid di kelas ini sudah punya kartu.", en: "Every student in this class now has a card." },
   "aktivasi.kelas.cetak": { default: "Cetak kartu kelas", en: "Print the class cards" },
   "aktivasi.kelas.nomor": { default: "Nomor kartu", en: "Card number" },
   "aktivasi.kelas.belum": { default: "Kartu untuk murid berikut belum dibuat. Mereka tetap ada di daftar di bawah:", en: "No card was made for these students. They are still in the list below:" },
-  "aktivasi.kartu_dibuat": { default: "Kartu dibuat. Catat sekarang — PIN hanya ditampilkan sekali:", en: "Card made. Write it down now — the PIN is shown only once:" },
+  // AR-B L-142: the row names the sheet; the PIN is shown there only
+  "aktivasi.kartu_dibuat.baris": { default: "Kartu dibuat · PIN-nya ada di lembar kartu.", en: "Card made · the PIN is on the card sheet." },
   "aktivasi.gagal": { default: "Belum berhasil, dan belum ada yang dibuat. Coba lagi. Jika tetap gagal, muat ulang halaman ini.", en: "That did not work, and nothing was made. Try again. If it still fails, reload this page." },
   "aktivasi.baru.judul": { default: "Orang baru di luar pendataan", en: "A new person outside the intake" },
   "aktivasi.baru.arti": { default: "Untuk pengelola pertama sebuah sekolah. Setelah dibuat, beri peran di Konfigurasi.", en: "For a school's first administrator. Once created, give them a role in Configuration." },
@@ -6850,6 +6920,8 @@ const table: Table = {
   "lupa.pin.salah": { default: "PINTAR ID atau PIN tidak cocok. Periksa keduanya, lalu coba lagi.", en: "The PINTAR ID or the PIN doesn't match. Check both, then try again." },
   "lupa.pin.terkunci": { default: "Pemulihan dengan PIN untuk PINTAR ID ini ditutup sementara setelah beberapa PIN tidak cocok. Anda tetap bisa memulihkan akun lewat email.", en: "Recovery with a PIN for this PINTAR ID is locked for a while after several PINs that didn't match. You can still recover your account by email." },
   "lupa.pin.sering": { default: "Terlalu banyak percobaan dari jaringan ini.", en: "Too many tries from this network." },
+  // AR-B L-76 (C-9; Sharon B9, her ID; Daisy's EN): under every PIN-recovery refusal, conditioned on the reader, never the account
+  "lupa.pin.reset_sekolah": { default: "Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.", en: "If your school has recently reset your PIN, recover your account by email or ask your school administrator." },
   "lupa.pin.ditangguhkan": { default: "Pemulihan dengan PIN untuk PINTAR ID ini dihentikan setelah terlalu banyak PIN tidak cocok. Pulihkan akun lewat email, lalu buat PIN baru di Akun saya.", en: "Recovery with a PIN for this PINTAR ID has been stopped after too many PINs that didn't match. Recover your account by email, then make a new PIN in My account." },
   "lupa.pin.belum_aktif": { default: "Akun ini belum selesai diaktifkan. Aktifkan akun PINTAR Anda lebih dulu.", en: "This account hasn't finished activation. Activate your PINTAR account first." },
   "lupa.pin.ke_email": { default: "Pulihkan lewat email", en: "Recover by email" },
@@ -7023,6 +7095,8 @@ const table: Table = {
   "kunci.tidak_cocok.2": { default: "PIN tidak cocok. Anda bisa mencoba 2 kali lagi.", en: "That PIN doesn't match. You can try 2 more times." },
   "kunci.tidak_cocok.1": { default: "PIN tidak cocok. Anda bisa mencoba 1 kali lagi; jika tidak cocok lagi, Anda perlu masuk lagi.", en: "That PIN doesn't match. You can try once more; if it doesn't match again, you'll need to sign in again." },
   "kunci.berakhir": { default: "Sesi di komputer ini sudah berakhir. Masuk lagi untuk melanjutkan.", en: "The session on this computer has ended. Sign in again to continue." },
+  // AR-B L-117 (Daisy's ARB-KATA): only when three wrong PINs ended it; it reveals nothing, the person typed them
+  "kunci.berakhir.pin": { default: "PIN tidak cocok tiga kali, jadi sesi di komputer ini diakhiri. Masuk lagi untuk melanjutkan.", en: "The PIN didn't match three times, so the session on this computer was ended. Sign in again to continue." },
   "kunci.masuk": { default: "Masuk", en: "Sign in" },
   "kunci.tanpa_pin": { default: "Akun ini belum punya PIN yang bisa dipakai, jadi layar ini tidak bisa dibuka dengan PIN. Keluar, lalu masuk lagi.", en: "This account has no PIN that can be used, so this screen can't be opened with a PIN. Sign out, then sign in again." },
   "kunci.lupa": { default: "Lupa PIN? Keluar, lalu masuk lagi dengan password Anda.", en: "Forgot your PIN? Sign out, then sign in again with your password." },
@@ -7033,6 +7107,8 @@ const table: Table = {
   "jaga.masih": { default: "Saya masih di sini", en: "I'm still here" },
   "perangkat.judul": { default: "Komputer siapa ini?", en: "Whose computer is this?" },
   "perangkat.lede": { default: "PINTAR menjaga akun Anda sesuai komputer yang Anda pakai. Anda bisa mengubah pilihan ini nanti di Akun saya.", en: "PINTAR looks after your account to suit the computer you use. You can change this later in My account." },
+  // AR-B L-116 (Daisy's ARB-KATA): its own key, so the two never drift apart
+  "perangkat.lede.dari_akun": { default: "PINTAR menjaga akun Anda sesuai komputer yang Anda pakai.", en: "PINTAR looks after your account to suit the computer you use." },
   "perangkat.bersama": { default: "Komputer bersama", en: "A shared computer" },
   "perangkat.bersama.arti": { default: "Dipakai bergantian, seperti komputer sekolah atau lab. Setelah 5 menit tidak dipakai, PINTAR menutup layar dan Anda membukanya lagi dengan PIN. Ini pilihan yang lebih aman.", en: "Used by others too, like a school or lab computer. After 5 minutes without use, PINTAR closes the screen and you open it again with your PIN. This is the safer choice." },
   "perangkat.pribadi": { default: "Komputer pribadi saya", en: "My personal computer" },
@@ -7969,7 +8045,10 @@ const table: Table = {
   "mengajar.murid1.tujuan_arti": { default: "Dari Uji Penguasaan terakhir murid ini di kelas ini: tujuan yang belum tercapai, termasuk tujuan dari soal penting yang belum tepat. Ini yang perlu dipelajari lagi, bukan penilaian atas muridnya.", en: "From this student's latest Mastery Check in this class: the objectives not yet reached, including those of an important question not yet right. This is what to study again, not a judgement of the student." },
   "mengajar.murid1.tujuan_kosong": { default: "Tidak ada tujuan pembelajaran yang tercatat di bawah target pada Uji Penguasaan murid ini di kelas ini.", en: "No learning objective is recorded below the target on this student's Mastery Checks in this class." },
   // K-03 (SAPU-VERIFIED; Daisy's sweep words): no scored Uji Penguasaan here is its own state, and a failed read is said
-  "mengajar.murid1.tujuan_belum_uji": { default: "Belum ada Uji Penguasaan dari murid ini di kelas ini.", en: "This student has no Mastery Check in this class yet." },
+  // AR-B L-134 (Daisy's ARB-KATA): «yang dapat dihitung», so it no longer contradicts «Sudah mengumpulkan»
+  "mengajar.murid1.tujuan_belum_uji": { default: "Belum ada Uji Penguasaan yang dapat dihitung dari murid ini di kelas ini.", en: "This student has no Mastery Check that can be counted in this class yet." },
+  "mengajar.baris.tidak_dihitung": { default: "Tidak dapat dihitung", en: "Can't be counted" },
+  "mengajar.murid1.tidak_dihitung.lanjut": { default: "Bila perlu, murid dapat mengerjakan ulang Uji Penguasaan dengan persetujuan seperti biasa.", en: "If needed, the student can retake the Mastery Check with the usual approval." },
   "mengajar.murid1.tujuan_gagal": { default: "Tujuan pembelajaran yang belum tercapai belum dapat dibaca. Muat ulang halaman ini.", en: "The learning objectives not yet reached could not be read. Reload this page." },
   "mengajar.murid.judul": { default: "Murid", en: "Students" },
   "mengajar.murid.sub": { default: "Nama diurutkan abjad; tidak ada peringkat.", en: "Names in alphabetical order; there is no ranking." },

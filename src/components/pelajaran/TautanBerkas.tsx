@@ -13,8 +13,10 @@ export default function TautanBerkas({ href, className, children }: { href: stri
   const [ada, setAda] = useState(true);
   useEffect(() => {
     let aktif = true;
+    // AR-B L-142: the route's answers are no-store, and a no-store body is drained only as it is read; the body is read
+    // to its end (its JSON is not needed) so the request ends and the page settles
     fetch(href.replace(/&alih=1\b/, ""), { credentials: "same-origin", cache: "no-store" })
-      .then((r) => { if (aktif && r.status === 404) setAda(false); })
+      .then(async (r) => { await r.arrayBuffer().catch(() => null); if (aktif && r.status === 404) setAda(false); })
       .catch(() => { /* the network decides nothing: the link stays */ });
     return () => { aktif = false; };
   }, [href]);

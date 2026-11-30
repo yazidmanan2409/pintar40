@@ -71,11 +71,9 @@ export default function HasilAktivasi({ locale, mode, jawaban, surel, nama }: {
   if (mode === "CLASSROOM_CARD") {
     return (
       <BarisHasil nada="ok" kelas="pin-akt-hasil">
-        <p>
-          {s("aktivasi.kartu_dibuat")} <strong className="pin-num">{jawaban.card}</strong> · PIN{" "}
-          <strong className="pin-num">{jawaban.pin}</strong>
-        </p>
-        <p className="pin-meta"><KeMasuk s={s} sebelum="aktivasi.kartu_arti" sesudah="aktivasi.kartu_arti.lalu" /></p>
+        {/* AR-B L-142 (Daisy's ARB-KATA; her verdict 93b5cc38): the PIN is shown once, on the card sheet, and where to use
+            the card is said there too; the row names the sheet */}
+        <p>{s("aktivasi.kartu_dibuat.baris")}</p>
       </BarisHasil>
     );
   }

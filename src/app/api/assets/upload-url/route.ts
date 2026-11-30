@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { jawab } from "@/app/api/aktifkan/_jawab";
+import { type NextRequest } from "next/server";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseService } from "@/lib/supabase/service";
 import { sasaranDalamKonteks, sekolahDari } from "@/lib/konteks-server";
@@ -22,12 +23,12 @@ import { sasaranDalamKonteks, sekolahDari } from "@/lib/konteks-server";
 export async function POST(request: NextRequest) {
   const supabase = await supabaseServer();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
+  if (!user) return jawab({ status: 401, body: { error: "unauthenticated" } });
 
   const body = (await request.json().catch(() => null)) as { path?: string; nodeId?: string } | null;
   const path = body?.path ?? "";
   if (!/^[a-z0-9/_.-]{3,200}$/i.test(path) || path.includes("..")) {
-    return NextResponse.json({ error: "invalid_path" }, { status: 400 });
+    return jawab({ status: 400, body: { error: "invalid_path" } });
   }
 
   const { data: personId } = await supabase.rpc("current_person_id");
@@ -56,15 +57,15 @@ export async function POST(request: NextRequest) {
     jalur = `laporan/${personId}/${tangkapan[1]}`;
     allowed = true;
   }
-  if (!allowed) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (!allowed) return jawab({ status: 403, body: { error: "forbidden" } });
 
   const service = supabaseService();
   const { data, error } = await service.storage.from("assets").createSignedUploadUrl(jalur);
-  if (error || !data) return NextResponse.json({ error: "signing_failed" }, { status: 500 });
-  return NextResponse.json({ path: data.path, token: data.token });
+  if (error || !data) return jawab({ status: 500, body: { error: "signing_failed" } });
+  return jawab({ status: 200, body: { path: data.path, token: data.token } });
 }
 
 /** §2.11: the target is outside the working context; nothing is signed. */
 function lainKonteks() {
-  return NextResponse.json({ error: "CONTEXT_OTHER_PLACE" }, { status: 409 });
+  return jawab({ status: 409, body: { error: "CONTEXT_OTHER_PLACE" } });
 }

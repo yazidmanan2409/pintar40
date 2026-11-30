@@ -61,7 +61,7 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
        select ${G("inst")}, o.id, true, 100000000, now() - interval '1 day' from public.ai_opsi o where o.kunci = 't-' || ${S("tag")};`,
     langkah("t_minta", "guru", `select set_config('c1.t_minta', (public.ai_minta_draf(${G("d1")}, ${PELAJARAN}, 'Budi membeli lima apel di pasar.',
         'Membandingkan pecahan', 2, 't-satu', true) ->> 'permintaan'), true)`),
-    langkah("t_coba", null, `select set_config('c1.t_coba', public.ai_cadangkan(current_setting('c1.t_minta')::uuid)::text, true)`),
+    langkah("t_coba", null, `select set_config('c1.t_coba', (public.ai_cadangkan(current_setting('c1.t_minta')::uuid) ->> 'percobaan'), true)`),
     langkah("t_kirim", null, `select public.ai_tandai_kirim(current_setting('c1.t_coba')::uuid)::text`),
     // three generated drafts (X kept, Y edited then kept, Z removed) and one written by hand (W)
     `perform set_config('c1.z', ${soalZ}::text, true);
@@ -139,7 +139,7 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     `perform pg_temp.c1_draf('d2');`, tanamTujuan(G("d2")),
     langkah("t3_minta", "guru", `select set_config('c1.t3_minta', (public.ai_minta_draf(${G("d2")}, (select l.id from public.lessons l join public.modules md on md.id = l.module_id where md.course_id = ${G("d2")} order by l.ordinal limit 1), 'Budi membeli lima apel.',
         'Membandingkan pecahan', 2, 't3-satu', true) ->> 'permintaan'), true)`),
-    langkah("t3_coba", null, `select set_config('c1.t3_coba', public.ai_cadangkan(current_setting('c1.t3_minta')::uuid)::text, true)`),
+    langkah("t3_coba", null, `select set_config('c1.t3_coba', (public.ai_cadangkan(current_setting('c1.t3_minta')::uuid) ->> 'percobaan'), true)`),
     langkah("t3_kirim", null, `select public.ai_tandai_kirim(current_setting('c1.t3_coba')::uuid)::text`),
     // T06: the package checked VALIDATED while the claimed call ran: the write names that state, undone at once
     `begin
@@ -153,7 +153,7 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
      end;`,
     langkah("t3_hak", null, `select has_function_privilege('authenticated', to_regprocedure('public.ai_tulis_draf(uuid,jsonb,jsonb)'), 'execute')::text
         || '|' || has_function_privilege('service_role', to_regprocedure('public.ai_tulis_draf(uuid,jsonb,jsonb)'), 'execute')::text`),
-    langkah("t3_belum_kirim", null, `select public.ai_tulis_draf(public.ai_cadangkan(current_setting('c1.t3_minta')::uuid),
+    langkah("t3_belum_kirim", null, `select public.ai_tulis_draf((public.ai_cadangkan(current_setting('c1.t3_minta')::uuid) ->> 'percobaan')::uuid,
         jsonb_build_array(${soalJson("Belum dikirim satu", "A")}, ${soalJson("Belum dikirim dua", "B")}), ${PAKAI})::text`),
     langkah("t3_dua_kunci", null, `select public.ai_tulis_draf(current_setting('c1.t3_coba')::uuid, jsonb_build_array(
         jsonb_build_object('stem', 'Dua kunci', 'options', jsonb_build_array(
@@ -183,8 +183,8 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     langkah("t5_minta", "guru", `select (public.ai_minta_draf(${G("d2")}, (select l.id from public.lessons l join public.modules md on md.id = l.module_id where md.course_id = ${G("d2")} order by l.ordinal limit 1), 'Citra membeli tiga pisang.',
         'Membandingkan pecahan', 2, 't5', true) ->> 'sidik') = encode(extensions.digest('Citra membeli tiga pisang.', 'sha256'), 'hex')`),
     `perform set_config('c1.t5_minta', (select m.id::text from public.ai_permintaan m where m.kunci_idempoten = 't5'), true);`,
-    langkah("t5_belum", null, `select public.ai_gagal(public.ai_cadangkan(current_setting('c1.t5_minta')::uuid), ${PAKAI}, 'PROVIDER_FAILED')::text`),
-    langkah("t5_coba", null, `select set_config('c1.t5_coba', public.ai_cadangkan(current_setting('c1.t5_minta')::uuid)::text, true)`),
+    langkah("t5_belum", null, `select public.ai_gagal((public.ai_cadangkan(current_setting('c1.t5_minta')::uuid) ->> 'percobaan')::uuid, ${PAKAI}, 'PROVIDER_FAILED')::text`),
+    langkah("t5_coba", null, `select set_config('c1.t5_coba', (public.ai_cadangkan(current_setting('c1.t5_minta')::uuid) ->> 'percobaan'), true)`),
     langkah("t5_kirim", null, `select public.ai_tandai_kirim(current_setting('c1.t5_coba')::uuid)::text`),
     langkah("t5_hasil_salah", null, `select public.ai_gagal(current_setting('c1.t5_coba')::uuid, ${PAKAI}, 'DRAFTED')::text`),
     langkah("t5_gagal", null, `select public.ai_gagal(current_setting('c1.t5_coba')::uuid, ${PAKAI}, 'PROVIDER_FAILED')::text`),
@@ -193,7 +193,7 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     // Sharon's addition 1: the requester's CAN_DRAFT re-checked at write time (the role revoked after the claim)
     langkah("t3b_minta", "guru", `select set_config('c1.t3b_minta', (public.ai_minta_draf(${G("d2")}, (select l.id from public.lessons l join public.modules md on md.id = l.module_id where md.course_id = ${G("d2")} order by l.ordinal limit 1), 'Ani membeli dua jeruk.',
         'Membandingkan pecahan', 2, 't3-dua', true) ->> 'permintaan'), true)`),
-    langkah("t3b_coba", null, `select set_config('c1.t3b_coba', public.ai_cadangkan(current_setting('c1.t3b_minta')::uuid)::text, true)`),
+    langkah("t3b_coba", null, `select set_config('c1.t3b_coba', (public.ai_cadangkan(current_setting('c1.t3b_minta')::uuid) ->> 'percobaan'), true)`),
     langkah("t3b_kirim", null, `select public.ai_tandai_kirim(current_setting('c1.t3b_coba')::uuid)::text`),
     `update public.role_assignments set revoked_at = now() where person_id = ${G("p_guru")} and revoked_at is null;`,
     langkah("t3b_tulis", null, `select public.ai_tulis_draf(current_setting('c1.t3b_coba')::uuid,
@@ -291,8 +291,10 @@ export const c3wTerimaTests: SelfTest[] = [
       c.expect(h!.t5_minta === "ok:true", `the request's answer carries the sha-256 of the text it checked: ${h!.t5_minta} (F-2's comparison)`);
       c.expect(refused(h!.t5_belum), `settling a failure on an attempt never claimed: ${h!.t5_belum} (refused: it never left, so it is released instead)`);
       c.expect(refused(h!.t5_hasil_salah), `a failure recorded as DRAFTED: ${h!.t5_hasil_salah} (refused: PROVIDER_FAILED or INVALID_OUTPUT only)`);
-      c.expect((h!.t5_gagal ?? "").startsWith("ok:") && h!.t5_akhir === "ok:SETTLED:280|PROVIDER_FAILED",
-        `a claimed attempt that failed: ${h!.t5_gagal}; attempt|request: ${h!.t5_akhir} (SETTLED:280|PROVIDER_FAILED)`);
+      // RESTATED FOR AR-B L-126 (stated; Sharon's retry ruling): one provider failure settles the attempt but leaves the
+      // request open for the bounded retry; it ends PROVIDER_FAILED at the third attempt (L126-D03)
+      c.expect((h!.t5_gagal ?? "").startsWith("ok:") && h!.t5_akhir === "ok:SETTLED:280|null",
+        `a claimed attempt that failed: ${h!.t5_gagal}; attempt|request: ${h!.t5_akhir} (SETTLED:280|null: the request stays open for the retry)`);
       return c.verdict("executes ai_minta_draf and ai_gagal against the migrations in one rolled-back transaction (Bob's decision 2, Sharon's F-2): the request's answer carries the sha-256 of the text it checked; ai_gagal refuses an attempt never claimed and an outcome other than PROVIDER_FAILED or INVALID_OUTPUT, and settles a claimed attempt at its reported usage with the request's outcome recorded");
     },
   },

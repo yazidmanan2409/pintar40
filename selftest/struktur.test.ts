@@ -35,13 +35,18 @@ function migrations(repoRoot: string): Array<{ name: string; text: string }> {
 /** The body of the LAST definition of a public function, as the database holds it. */
 function latest(repoRoot: string, fn: string): { name: string; body: string } | null {
   let found: { name: string; body: string } | null = null;
-  const head = new RegExp(`create (?:or replace )?function public\\.${fn}\\(`, "g");
+  // AR-B L-127 (STATED): a definition is found in either case («CREATE OR REPLACE FUNCTION», as pg_get_functiondef
+  // writes it) and its body is closed by its own dollar tag ($function$ as well as $$). Before, an upper-case
+  // restatement was invisible and this read an older body, so a new phrase could pass with no sentence.
+  const head = new RegExp(`create (?:or replace )?function public\\.${fn}\\(`, "gi");
   for (const m of migrations(repoRoot)) {
     for (const h of m.text.matchAll(head)) {
-      const open = m.text.indexOf("$$", h.index!);
-      const close = m.text.indexOf("$$", open + 2);
-      if (open < 0 || close < 0) continue;
-      found = { name: m.name, body: m.text.slice(h.index!, close + 2) };
+      const tag = /\bas\s+(\$[A-Za-z_]*\$)/i.exec(m.text.slice(h.index!));
+      if (!tag) continue;
+      const open = h.index! + tag.index + tag[0].length;
+      const close = m.text.indexOf(tag[1], open);
+      if (close < 0) continue;
+      found = { name: m.name, body: m.text.slice(h.index!, close + tag[1].length) };
     }
   }
   return found;
