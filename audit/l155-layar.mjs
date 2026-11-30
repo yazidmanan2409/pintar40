@@ -32,7 +32,8 @@ const { createServerClient } = require("@supabase/ssr");
 const ADMIN = { email: "alpha-admin@synthetic.pintar.test", password: "Sintetis-AlphaAdmin-27!" };
 // the seed generates its ids, so Alpha is found by its name each run
 let ALPHA = "";
-const TAG = `${Date.now() % 100000}`;
+// a digit in a name is flagged at intake since L-151, so the run tag is spelled in letters
+const TAG = `${Date.now() % 100000}`.replace(/[0-9]/g, (d) => "abcdefghij"[Number(d)]);
 const LEBAR = [1280, 390, 320];
 
 mkdirSync(OUT, { recursive: true });
@@ -147,7 +148,7 @@ await step("L155-K2", "Aktivasi: the staff rows say why they wait and activate w
       harus(rec, t.includes("Aktifkan dengan email") && t.includes("Buka Peran & akses") && !t.includes("Buat kartu kelas"), `${lebar}: ${n}: email and Roles & access, no class card`);
     }
     const lalu = (await page.locator("li.pin-akt-orang", { hasText: `Pak Lalu Guru ${TAG}` }).innerText().catch(() => "")).replace(/\s+/g, " ");
-    harus(rec, /Pak Lalu Guru \d+ · guru atau staf · perannya berakhir \d{1,2} [A-Z][a-z]{2} \d{4}\. Perpanjang perannya di Peran & akses\./.test(lalu), `${lebar}: the lapsed teacher: «… perannya berakhir {tanggal} …» (${lalu.slice(0, 140)})`);
+    harus(rec, /Pak Lalu Guru [a-j]+ · guru atau staf · perannya berakhir \d{1,2} [A-Z][a-z]{2} \d{4}\. Perpanjang perannya di Peran & akses\./.test(lalu), `${lebar}: the lapsed teacher: «… perannya berakhir {tanggal} …» (${lalu.slice(0, 140)})`);
     // Daisy's verdict (ux-1 75f58d31): a lapsed role with no account may activate by email like any staff entry, with
     // «Perpanjang peran» as the second action; never a card
     harus(rec, lalu.includes("Aktifkan dengan email") && lalu.includes("Perpanjang peran") && !lalu.includes("Buat kartu kelas")

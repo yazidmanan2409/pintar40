@@ -35,7 +35,8 @@ const { createServerClient } = require("@supabase/ssr");
 const ADMIN = { email: "alpha-admin@synthetic.pintar.test", password: "Sintetis-AlphaAdmin-27!" };
 // the seed generates its ids, so Alpha is found by its name each run
 let ALPHA = "";
-const TAG = `${Date.now() % 100000}`;
+// a digit in a name is flagged at intake since L-151, so the run tag is spelled in letters
+const TAG = `${Date.now() % 100000}`.replace(/[0-9]/g, (d) => "abcdefghij"[Number(d)]);
 const LEBAR = [1280, 390, 320];
 
 mkdirSync(OUT, { recursive: true });
@@ -129,6 +130,8 @@ await step("L127-K1", "«Periksa»: the same NIS and the same data are one sente
     harus(rec, t.includes(`Baris 5: NIS ${NIS_ADA} sudah tercatat di sekolah ini.`), `${lebar}: row 5's NIS is already recorded at this school`);
     harus(rec, t.includes("Baris 6: tanggal lahir tidak terbaca sebagai tanggal. Tulis seperti 2019-03-14."), `${lebar}: row 6's birth date`);
     harus(rec, (t.match(/tertulis dua kali/g) ?? []).length === 2, `${lebar}: each pair sentence said once, not under each row`);
+    // Daisy (d14c2886): the count is the rows the findings name, 1 to 7
+    harus(rec, t.includes("7 baris perlu diperbaiki."), `${lebar}: «7 baris perlu diperbaiki.», the seven rows the findings name`);
     const perBaris = (await page.locator(".pin-data-masalah:not([data-temuan-kalimat]) > li").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
     harus(rec, perBaris.length === 1 && perBaris[0].startsWith("Baris 7") && perBaris[0].includes("Nama kosong atau terlalu panjang."), `${lebar}: only row 7 under its «Baris N» (${JSON.stringify(perBaris)})`);
     harus(rec, !(await melebar(page)), `${lebar}: nothing scrolls sideways`);
@@ -165,13 +168,20 @@ await step("L127-K2", "the preview's same-name pairs: why, two choices, the coun
     harus(rec, iSisa > 0 && iSisa < iSetuju, `${lebar}: «2 pasangan nama sama belum dipilih.» above the approval`);
     harus(rec, await page.getByRole("button", { name: "Ya, catat orang-orang ini" }).isDisabled(), `${lebar}: the approval is held`);
     harus(rec, !(await melebar(page)), `${lebar}: nothing scrolls sideways`);
+    // Daisy (d14c2886) 3: every row carries its label; the list scrolls inside its own box (DAISY-20), so its end is
+    // captured too
+    const label = await page.locator(".pin-data-nama-peran").allInnerTexts();
+    harus(rec, label.length === 5 && label.every((x) => x.trim().startsWith("Murid")), `${lebar}: every row carries its label (${JSON.stringify(label)})`);
     await page.locator(".pin-data-pasangan").scrollIntoViewIfNeeded().catch(() => {});
     await shot(page, rec, `k2-pasangan-${lebar}`);
+    await page.locator(".pin-data-nama").evaluate((e) => { e.scrollTop = e.scrollHeight; }).catch(() => {});
+    await page.locator(".pin-data-nama").scrollIntoViewIfNeeded().catch(() => {});
+    await shot(page, rec, `k2-nama-akhir-${lebar}`);
     if (lebar === LEBAR[LEBAR.length - 1]) {
       await page.getByRole("button", { name: "Dua orang berbeda" }).first().click();
       await page.waitForSelector('[data-pasangan="BERBEDA"]', { timeout: SLOW }).catch(() => {});
       const t2 = await teksUtama(page);
-      harus(rec, t2.includes("Pilihan ini dicatat.") && t2.includes("1 pasangan nama sama belum dipilih."), "after «Dua orang berbeda»: recorded, one pair left");
+      harus(rec, t2.includes("Dua orang berbeda · Pilihan ini dicatat.") && t2.includes("1 pasangan nama sama belum dipilih."), "after «Dua orang berbeda»: «Dua orang berbeda · Pilihan ini dicatat.», one pair left");
       const tanda = (await page.locator(".pin-data-nama-peran").allInnerTexts()).filter((x) => x.includes("· dikonfirmasi berbeda")).length;
       harus(rec, tanda === 2, `both rows of the pair read «· dikonfirmasi berbeda» (${tanda})`);
       await shot(page, rec, `k2-berbeda-${lebar}`);
@@ -179,6 +189,7 @@ await step("L127-K2", "the preview's same-name pairs: why, two choices, the coun
       await page.waitForSelector('[data-pasangan="SAMA"]', { timeout: SLOW }).catch(() => {});
       const t3 = await teksUtama(page);
       harus(rec, !t3.includes("pasangan nama sama belum dipilih"), "after «Orang yang sama»: no pair left");
+      harus(rec, t3.includes("Orang yang sama: hapus baris 4 · Pilihan ini dicatat."), "the decided pair names its choice: «Orang yang sama: hapus baris 4 · Pilihan ini dicatat.»");
       harus(rec, !(await page.getByRole("button", { name: "Ya, catat orang-orang ini" }).isDisabled()), "the approval is free");
       const n = (await page.locator(".pin-data-nama li").count());
       harus(rec, n === 4, `row 4 removed from this intake: ${n} names`);

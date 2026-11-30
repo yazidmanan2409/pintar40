@@ -55,7 +55,7 @@ export default function PeriksaDaftar({
   const buruk = hasil ? hasil.rows.filter((r) => !r.ok) : [];
   // AR-B L-127: the sentences that name their rows (the same NIS, the same data, a NIS already recorded, a date that
   // is not one), once each; every other problem under its «Baris N». Row numbers are the job's own, as «Baris N» is.
-  const temuan = hasil ? susunTemuan(hasil, hasil.disebut ?? {}) : { kalimat: [], perBaris: [] };
+  const temuan = hasil ? susunTemuan(hasil, hasil.disebut ?? {}) : { kalimat: [], perBaris: [], jumlahBaris: 0 };
   const isi = (k: string, v: Record<string, string | number>) =>
     s(k).replace(/\{(a|b|nis|nama)\}/g, (_m, x: string) => (typeof v[x] === "number" ? format.number(v[x] as number, locale) : String(v[x] ?? "")));
 
@@ -80,7 +80,7 @@ export default function PeriksaDaftar({
       {buruk.length > 0 ? (
         <>
           <p className="pin-lede" role="status">
-            <span className="pin-num">{format.number(buruk.length, locale)}</span>{" "}
+            <span className="pin-num">{format.number(temuan.jumlahBaris, locale)}</span>{" "}
             {s("pendataan.periksa.ada")}
           </p>
           {temuan.kalimat.length > 0 ? (

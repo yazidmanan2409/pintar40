@@ -195,7 +195,13 @@ export default async function SatuPendataan({
                   <li key={`${p.a}-${p.b}`} data-pasangan={p.keputusan ?? "terbuka"}>
                     <p>{kalimatPasangan(p)}</p>
                     {p.keputusan ? (
-                      <p className="pin-meta">{s("pendataan.mungkin_ganda.dicatat")}</p>
+                      // Daisy (d14c2886): the choice made, then that it is recorded, in the existing keys
+                      <p className="pin-meta" data-pilihan="">
+                        {p.keputusan === "BERBEDA"
+                          ? s("pendataan.mungkin_ganda.berbeda")
+                          : s("pendataan.mungkin_ganda.sama").replace("{b}", format.number(p.b, locale))}
+                        {" · "}{s("pendataan.mungkin_ganda.dicatat")}
+                      </p>
                     ) : (
                       <div className="pin-baris-aksi">
                         <form action={putuskanPasanganAksi}>

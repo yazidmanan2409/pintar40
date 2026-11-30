@@ -356,6 +356,8 @@ const PER_KALIMAT = new Set(["pendataan.masalah.nis_terpakai", "pendataan.masala
 export type TemuanPeriksa = {
   kalimat: Array<{ kunci: string; isi: Record<string, string | number> }>;
   perBaris: Array<{ ordinal: number; kunci: string[] }>;
+  /** Daisy (d14c2886): the rows the findings NAME, so «N baris perlu diperbaiki.» matches what the admin reads */
+  jumlahBaris: number;
 };
 
 /** The rows a sentence cites, read for their name and NIS only (barisDisebut). */
@@ -390,7 +392,11 @@ export function susunTemuan(
     if (lain.length > 0) perBaris.push({ ordinal: r.ordinal, kunci: lain });
   }
   kalimat.sort((x, y) => Number(x.isi.a) - Number(y.isi.a));
-  return { kalimat, perBaris };
+  const disebutBaris = new Set<number>(perBaris.map((r) => r.ordinal));
+  for (const k of kalimat) {
+    for (const x of [k.isi.a, k.isi.b]) if (typeof x === "number") disebutBaris.add(x);
+  }
+  return { kalimat, perBaris, jumlahBaris: disebutBaris.size };
 }
 
 /** The ordinals the sentences cite: the first row of each same-data pair, and each row a row-wide sentence names. */
