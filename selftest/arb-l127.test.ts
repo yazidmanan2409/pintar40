@@ -18,6 +18,11 @@
  *   L127-D07  NIS is the school's: as a non-intake teacher and as another school's admin, person_nis reads nothing,
  *             directly; and through the intake's RPCs they are refused
  *   L127-D08  the plant: import_validate's old name-only key turns the different-NIS Siti pair into «kembar»: caught
+ *   L127-D09  Sharon C127-1 (as proposed 12:05Z): a registered learner linked with their OWN NIS is refused by the
+ *             identity reason alone («already holds an institutional identity here»), never also «already recorded»
+ *   L127-D10  C127-1: another person's NIS stays refused, «already recorded at this school»
+ *   L127-D11  C127-1: a registered learner linked with a DIFFERENT NIS is refused at validation by the named identity
+ *             reason; their recorded NIS is untouched
  *   L127-S01  static: no function but the intake's and the NIS table's own reads person_nis, and no certificate,
  *             public-check or card source names it
  */
@@ -104,6 +109,17 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     langkah("d07_lain", "lain", `select count(*)::text from public.person_nis n where n.institution_id = ${SEKOLAH}`),
     langkah("d07_guru_rpc", "guru", `select public.import_preview(${G("bersih")})::text`),
     langkah("d07_lain_rpc", "lain", `select public.import_preview_names(${G("bersih")}, 0, 50)::text`),
+    // D09-D11 (C127-1): a registered learner (Lama, NIS 9999 here) linked by person_id; each its own intake
+    `perform set_config('app.seed_intent', 'synthetic', true);
+     insert into public.persons (display_name) values (${nama("Baru")});
+     perform set_config('app.seed_intent', '', true);`,
+    buka("sendiri", [baris({ display_name: nama("Lama"), person_id: `${ORANG("Lama")}::text`, nis: "'9999'" })]),
+    langkah("d09_cek", "admin", `select public.import_validate(${G("sendiri")})::text`),
+    buka("orang_lain", [baris({ display_name: nama("Baru"), person_id: `${ORANG("Baru")}::text`, nis: "'9999'" })]),
+    langkah("d10_cek", "admin", `select public.import_validate(${G("orang_lain")})::text`),
+    buka("beda", [baris({ display_name: nama("Lama"), person_id: `${ORANG("Lama")}::text`, nis: "'7777'" })]),
+    langkah("d11_cek", "admin", `select public.import_validate(${G("beda")})::text`),
+    langkah("d11_nis", null, `select coalesce(string_agg(n.nis, ',' order by n.nis), '') from public.person_nis n where n.person_id = ${ORANG("Lama")}`),
     // D08: the plant, in the same transaction
     `begin execute ${validateLama ? `$p$${validateLama}$p$` : "'select 1'"};
        v := v || jsonb_build_object('d08_tanam', ${validateLama ? "'true'" : "'no old definition found'"});
@@ -183,6 +199,26 @@ export const arbL127Tests: SelfTest[] = [
     c.expect(h.d08_tanam === "true", `the plant did not apply: ${h.d08_tanam}`);
     c.expect(h.d08_cek === "ok:false", `under the old name-only key, the different-NIS Siti pair: ok ${h.d08_cek} (false: caught)`);
     return "the plant (import_validate's old name-only key) refuses two Siti with different NIS as «kembar»: caught";
+  }),
+  uji("L127-D09", (h, c) => {
+    const cek = json(h.d09_cek);
+    c.expect(cek?.ok === false && JSON.stringify(masalah(cek, 1)) === JSON.stringify(["this person already holds an institutional identity here"]),
+      `a registered learner linked with their own NIS: ${JSON.stringify(masalah(cek, 1))} (the identity reason alone)`);
+    return "a registered learner linked with their own NIS is refused by the one true reason: they already hold an identity here";
+  }),
+  uji("L127-D10", (h, c) => {
+    const cek = json(h.d10_cek);
+    c.expect(cek?.ok === false && masalah(cek, 1).includes("this NIS is already recorded at this school"),
+      `a person new to this school linked with another person's NIS: ${JSON.stringify(masalah(cek, 1))} (already recorded)`);
+    return "another person's NIS stays refused: already recorded at this school";
+  }),
+  uji("L127-D11", (h, c) => {
+    const cek = json(h.d11_cek);
+    c.expect(cek?.ok === false && masalah(cek, 1).includes("this person already holds an institutional identity here")
+      && !masalah(cek, 1).includes("this NIS is already recorded at this school"),
+      `a registered learner linked with a different NIS: ${JSON.stringify(masalah(cek, 1))} (refused at validation, the identity reason)`);
+    c.expect(h.d11_nis === "ok:9999", `their recorded NIS: ${h.d11_nis} (9999, untouched)`);
+    return "a registered learner linked with a different NIS is refused at validation by the named identity reason, and their NIS is untouched";
   }),
   {
     id: "L127-S01",

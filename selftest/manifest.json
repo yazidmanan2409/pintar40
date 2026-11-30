@@ -7764,6 +7764,21 @@
       "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: the plant (import_validate's old name-only key) refuses two people named Siti with different NIS as kembar: caught."
     },
     {
+      "id": "L127-D09",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127, red first, selftest/arb-l127.test.ts executes against the migrations, rolled back: Sharon C127-1: a registered learner linked by person_id with their OWN NIS is refused by the identity reason alone, never also \u00abalready recorded\u00bb."
+    },
+    {
+      "id": "L127-D10",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127, red first, selftest/arb-l127.test.ts executes against the migrations, rolled back: Sharon C127-1: a person new to the school linked with another person's NIS stays refused, \u00abthis NIS is already recorded at this school\u00bb."
+    },
+    {
+      "id": "L127-D11",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127, red first, selftest/arb-l127.test.ts executes against the migrations, rolled back: Sharon C127-1: a registered learner linked with a different NIS is refused at validation by the named identity reason, and their recorded NIS is untouched."
+    },
+    {
       "id": "L127-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-127, red first, selftest/arb-l127.test.ts reads the catalogue and the source: only the intake's functions read person_nis, and no certificate, public-check or card source names NIS."
