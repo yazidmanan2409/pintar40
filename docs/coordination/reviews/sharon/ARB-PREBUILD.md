@@ -602,3 +602,31 @@ select count(*) as persons_total from public.persons;
   - the journey K1–K3 green.
   - No migration.
 - **Still open from L-151: C151-2** (the `$`-patterns in the name substitution on the intake screen) was not in this delivery.
+
+### C142-1 (required, blocking): `aktivasi`'s origin check breaks the production deploy smoke. P-142-1's placement in AR-B is accepted, with conditions (2026-11-30 ~14:10Z)
+- **~~The builder's case decision, ACCEPTED~~ → accepted in principle, but the order is wrong.**
+  - At 10448def, `POST /api/akun/aktivasi` checks `asalSendiri` **before** it authenticates.
+  - `asalSendiri` refuses a request with neither `Origin` nor `Sec-Fetch-Site`.
+  - `deploy-vercel-production.yml` (lines 592–599) POSTs to that route anonymously with `curl`, which sends no Origin, and **requires 401**. It would now get **403**, and the production deploy's functional step would fail.
+  - **Required:**
+    - authenticate first, so an anonymous caller still gets 401 as before;
+    - then check the origin before anything is read from the body or written, so a signed-in caller from another origin gets 403 and nothing is made;
+    - red first, with two cases: an anonymous POST with no Origin gets 401, mirroring the production smoke; a signed-in POST from a foreign origin gets 403 with no account.
+    - required: the app suite and the journeys green.
+  - **This takes away nothing.** A cross-site forgery needs the victim's cookies, so an unauthenticated request has nothing to forge.
+  - *Could reasonably have been anticipated:* yes, by me. I accepted the case decision without searching the workflows for callers of that route.
+- **P-142-1 in AR-B (Bob's placement): no objection, under these conditions.**
+  1. **Scope it to requests that carry credentials.** The proxy's check applies to non-GET `/api` requests that carry the session cookies: Supabase's auth cookie, or PINTAR's own session cookies. A request with no credentials passes through to the route's own 401 or 403.
+     - This keeps the production smoke and every server-to-server or `curl` caller as it is.
+     - It loses no protection, for the same reason as C142-1.
+  2. **Exceptions:** I agree to exactly one, `/api/dev/*`, which is a 404 outside development. Any other needs its name, its reason and my agreement. In the code I see none needed:
+     - the journeys send `origin: BASE`;
+     - `functional.mjs` uses GET;
+     - no workflow POSTs with cookies.
+  3. **Beacons:** `sesi/detak`, `sesi/kunci` and `sesi/keluar-semua` may be sent as beacons on pagehide or idle. Browsers send `Origin` and `Sec-Fetch-Site: same-origin` with them. Required: the idle-lock and sign-out journeys green.
+  4. **The static test, red first:**
+     - every non-GET `/api` route is under the proxy matcher, and none is excluded except the named exceptions;
+     - a planted route outside the check is caught.
+     - Route-level checks such as `kartu-kelas` and `aktivasi` may stay, as defence in depth. Each one must still put authentication first (C142-1).
+  5. **Required:** the full app suite and the journeys green, plus the production-smoke mirror from C142-1.
+- **Risk this late in the batch: acceptable.** Scoped to requests with credentials, it can't change what a caller without credentials sees, and a wrongly refused signed-in route fails loudly in the journeys.
