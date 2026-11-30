@@ -205,3 +205,4 @@
 - 30 Nov 04:22Z · Second Eye: ruling 112 takes §16 (a) into AR-A; the new key fakta.dihitung_ulang_jumlah at 3ed0df69. → Words confirmed (§17).
 - 30 Nov 04:31Z · Bob: Z-UX A1, the replacement inherits «sudah meninjaunya … tetap berlaku». → §18: misleading on the replacement; no new words; fact 3 is per certificate; facts 1 and 2 stay.
 - 30 Nov 04:34Z · Bob: Sharon (i) logic right, (ii) words misleading; ruling 113 fixes it in AR-A. → §19: fakta.dikonfirmasi restated about the result; §18 superseded; my 04:35 message cancelled.
+- 30 Nov 04:49Z · Second Eye: the §19 words are in at a1536604 (checked word for word); the non-valid cases are walked in ARA-A01 (revoked, replaced, revoked replacement, questioned: no fact 3). → Waiting for the refreeze to check the page.
