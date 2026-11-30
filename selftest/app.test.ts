@@ -2269,7 +2269,9 @@ export const appTests: SelfTest[] = [
         const post = (body: object, cookie?: string) =>
           get(`${base}/api/akun/aktivasi`, {
             method: "POST",
-            headers: { "content-type": "application/json", ...(cookie ? { cookie } : {}) },
+            // RESTATED FOR AR-B L-142 / P-142-1: a signed-in POST to /api is refused from another origin, so this
+            // administrator's request comes from PINTAR's own page, as a browser's does (its Origin)
+            headers: { "content-type": "application/json", origin: base, ...(cookie ? { cookie } : {}) },
             body: JSON.stringify(body),
           });
 

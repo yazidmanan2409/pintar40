@@ -15,6 +15,7 @@ import { HEADER_JALUR } from "@/lib/konteks";
 import { aturTanda, COOKIE_HADIR, COOKIE_SELESAI, opsiTanda } from "@/lib/tanda-keluar";
 import { NextResponse, type NextRequest } from "next/server";
 import { adalahBagian, alamatBagian, bagianDariParameter } from "@/lib/bagian-konfigurasi";
+import { asalSendiri, perluPeriksaAsal } from "@/lib/asal";
 
 /**
  * Server-side route protection (FABLE-01 §4/§10; INV-37). Every
@@ -85,6 +86,12 @@ function alamatKonfigurasiBaru(url: URL): string | null {
 const PUBLIC_PREFIXES = ["/verifikasi/", "/api/verifikasi/", "/id/"];
 
 export async function proxy(request: NextRequest) {
+  // P-142-1 (Bob 13:37Z; Sharon's conditions 13:38Z): before anything else, a state-changing /api request that carries a
+  // session and does not come from PINTAR's own origin is refused (src/lib/asal.ts); nothing is read or written for it
+  if (perluPeriksaAsal(request.method, request.nextUrl.pathname, request.cookies.getAll().map((k) => k.name))
+      && !asalSendiri(request.headers, process.env.NEXT_PUBLIC_APP_URL ?? null)) {
+    return NextResponse.json({ ok: false, error: "refused" }, { status: 403, headers: { "cache-control": "no-store" } });
+  }
   // E-B1-1 (B1, D-166(a)): an older Konfigurasi address goes to its section's page before anything is drawn (the page
   // streams behind its loading state, so a redirect inside it would reach the browser late, as a refresh): one that
   // names a section by its parameters (every action's result before B1, a section's own GET forms and pagers), with

@@ -70,33 +70,8 @@ export function detikJeda(v: string | null | undefined): number | null {
   return n >= 1 && n <= 3600 ? n : null;
 }
 
-/**
- * Same origin, by the two signals a browser sets and a page cannot choose. A
- * route handler, unlike the server action it replaces, gets no origin check
- * from Next, so this is it:
- *  - `Sec-Fetch-Site`, when sent, must be `same-origin` (a cross-site or
- *    same-site POST, or one the person did not start from a page, is refused);
- *  - `Origin`, when sent, must be PINTAR's configured origin or the origin the
- *    request was addressed to (the rule Next applies to server actions);
- *  - with neither, the request is refused: every browser sends at least one.
- */
-export function asalSendiri(headers: Headers, asalAplikasi: string | null): boolean {
-  const situs = headers.get("sec-fetch-site")?.trim().toLowerCase();
-  if (situs && situs !== "same-origin") return false;
-  const origin = headers.get("origin");
-  if (!origin) return situs === "same-origin";
-  if (origin === "null") return false;
-  const izin = new Set<string>();
-  if (asalAplikasi) {
-    try { izin.add(new URL(asalAplikasi).origin); } catch { /* not configured */ }
-  }
-  const host = (headers.get("x-forwarded-host") ?? headers.get("host"))?.split(",")[0]?.trim();
-  if (host) {
-    const proto = headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
-    for (const p of proto ? [proto] : ["https", "http"]) izin.add(`${p}://${host}`);
-  }
-  return izin.has(origin);
-}
+// P-142-1: the same-origin rule moved to src/lib/asal.ts, where the proxy reads it too (one rule, one place)
+export { asalSendiri } from "@/lib/asal";
 
 /**
  * Auth's refusal, read for two things: what the person is told, and whether

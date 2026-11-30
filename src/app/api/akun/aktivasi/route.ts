@@ -1,5 +1,4 @@
 import { jawab } from "@/app/api/aktifkan/_jawab";
-import { asalSendiri } from "@/lib/kartu-masuk";
 import { randomInt } from "node:crypto";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseService } from "@/lib/supabase/service";
@@ -51,11 +50,8 @@ export async function POST(request: Request) {
   const caller = await supabaseServer();
   const { data: { user } } = await caller.auth.getUser();
   if (!user) return jawab({ status: 401, body: { ok: false, error: "unauthenticated" } });
-  // AR-B L-142 (case decision, ruling 117): then a signed-in request from another origin makes nothing, before the body
-  // is read or anything written, as kartu-kelas refuses it
-  if (!asalSendiri(request.headers, process.env.NEXT_PUBLIC_APP_URL ?? null)) {
-    return jawab({ status: 403, body: { ok: false, error: "refused" } });
-  }
+  // AR-B L-142 (case decision, ruling 117), folded by P-142-1: a signed-in request from another origin is refused by the
+  // one origin check in src/proxy.ts (src/lib/asal.ts) before it reaches this route
   const body = (await request.json().catch(() => null)) as Body | null;
   if (!body?.mode) return jawab({ status: 400, body: { ok: false, error: "mode" } });
 
