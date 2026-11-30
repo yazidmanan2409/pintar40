@@ -20,7 +20,6 @@ import SalinTautan from "@/components/sertifikat/SalinTautan";
 import AksiCetak from "@/components/sertifikat/AksiCetak";
 import { PemberitahuanCetak, BarisDitinjauCetak } from "@/components/sertifikat/CetakKeadaan";
 import SegarkanKeadaan from "@/components/sertifikat/SegarkanKeadaan";
-import SematkanSertifikat from "@/components/sertifikat/SematkanSertifikat";
 import type { KonteksSertifikat } from "@/lib/sertifikat-lembar";
 import { tinjauanDariBacaan, keadaanSertifikat, type KeadaanTinjauan } from "@/lib/sertifikat-kontrak";
 import {
@@ -276,7 +275,8 @@ export default async function SertifikatTugas({ params, searchParams }: {
   return (
     <>
       <CangkangPengalaman locale={locale} current="sertifikat" />
-      <main id="isi" tabIndex={-1} className="pin-col">
+      {/* AR-A (Sharon 00:31Z, S21j(b)): the certificate this page shows, which «Cetak» compares before and after its re-read */}
+      <main id="isi" tabIndex={-1} className="pin-col" data-sertifikat-tampil={detail.certificate_id}>
         {back}
 
         {/* AR-A (Sharon §11(1); Daisy ARA-KATA §11): a review the page cannot read claims no state on screen; one quiet
@@ -388,8 +388,6 @@ export default async function SertifikatTugas({ params, searchParams }: {
             corporate footer. */}
         <KakiPintar className="pin-noprint" />
         <SegarkanKeadaan />
-        {/* AR-A: the address names the certificate shown, so «Cetak»'s re-read never prints another one (L-106 × L-105) */}
-        <SematkanSertifikat id={detail.certificate_id} />
       </main>
     </>
   );

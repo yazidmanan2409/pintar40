@@ -2232,7 +2232,7 @@ await step("S21i", "the certificate as students meet it: above the target it is 
 // replacement only after a school's correction, and removed again: S27v revokes this certificate later, through the
 // screens, and the reports in between count it as issued. Each check also proves it can fail: the same print with the
 // notice or the line hidden by a planted print rule must be red.
-await step("S21j", "the certificate printed in each state (CI-1b, L-105): under review it prints Daisy's line ahead of the certificate with its QR and link; replaced, it prints only a notice (no name, no pass sentence, no new number) with the QR and link; «Cetak» on a page loaded before a replacement prints no credential; a planted print rule hiding the line or the notice turns each check red", async (rec) => {
+await step("S21j", "the certificate printed in each state (CI-1b, L-105): under review it prints Daisy's line ahead of the certificate with its QR and link; replaced, it prints only a notice (no name, no pass sentence, no new number) with the QR and link; «Cetak» on a page loaded before a replacement prints nothing and the page shows the current certificate with «Menggantikan …» (AR-A, Sharon 00:31Z: the print only when the re-read shows the certificate displayed; a planted defeat of that comparison prints the new credential and is caught); the chain's end prints the current credential, the replaced one opened by its own id only the notice; a planted print rule hiding the line or the notice turns each check red", async (rec) => {
   const lulus = kartuKelas.find((k) => k.nama === MURID[0]);
   const f = lulus ? sertifikatAni(lulus.nama) : null;
   if (!f) { rec.verdict = "BLOCKED"; return "no issued certificate from S21i"; }
@@ -2298,39 +2298,77 @@ await step("S21j", "the certificate printed in each state (CI-1b, L-105): under 
       sql(`begin; set local session_replication_role = replica; delete from public.certificate_reviews where certificate_id = '${f.id}';
         delete from public.key_corrections where reason = 'CI1B-S21j kunci tertukar (uji perjalanan)'; commit`);
     }
-    // ---- DIGANTIKAN, and the print at print time: the page is loaded while the certificate is valid, then replaced
-    await BUKA();
-    const cetakAda = await l.getByRole("button", { name: /Cetak atau simpan PDF/ }).count();
-    await l.evaluate(() => { window.__ci1bCetak = []; window.print = () => { window.__ci1bCetak.push({ lembar: !!document.querySelector(".pin-printwell .pin-sheet"), pemberitahuan: !!document.querySelector("[data-cetak-pemberitahuan]") }); }; });
-    const baru = sql(`begin; set local session_replication_role = replica;
+    // ---- DIGANTIKAN, and the print at print time. AR-A (L-106; Sharon 00:31Z, S21j(b), integrity): /belajar/{t}/sertifikat
+    // opens the chain's END, so a page loaded while this certificate was current re-reads, after a reissue, to the NEW one.
+    // «Cetak» prints only when the re-read shows the certificate the page displayed when it was pressed
+    // (data-sertifikat-tampil); otherwise nothing prints and the page shows the current certificate with «Menggantikan …».
+    const BUKA_LAMA = async () => {
+      await l.goto(`${APP}/belajar/${f.tugas}/sertifikat?sertifikat=${f.id}`, { waitUntil: "networkidle" });
+      await tutupTur(l);
+    };
+    const gantikan = () => sql(`begin; set local session_replication_role = replica;
       with b as (insert into public.certificates (session_id, person_id, institution_id, snapshot_id, certificate_number, verification_token, status, issued_at, issued_at_iso,
           canonical_payload, signature, key_version, supersedes_certificate_id, institution_as_issued, course_subject_as_issued, course_title_as_issued, language_as_issued)
         select session_id, person_id, institution_id, snapshot_id, certificate_number || 'G', replace(replace(rtrim(encode(gen_random_bytes(32), 'base64'), '='), '+', '-'), '/', '_'),
                'ISSUED', now(), to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'), canonical_payload, signature, key_version, id,
                institution_as_issued, course_subject_as_issued, course_title_as_issued, language_as_issued
-          from public.certificates where id = '${f.id}' returning id || '|' || certificate_number as x)
+          from public.certificates where id = '${f.id}' returning id || '|' || certificate_number || '|' || verification_token as x)
       select x from b; update public.certificates set status = 'SUPERSEDED' where id = '${f.id}'; commit;`).split("\n").find((x) => x.includes("|")) ?? "";
-    const [idBaru, nomorBaru] = baru.split("|");
-    try {
-      // Daisy's requirement 3: «Cetak» on the page loaded before the replacement prints the state at print time
-      if (cetakAda) {
-        await l.getByRole("button", { name: /Cetak atau simpan PDF/ }).first().click();
-        await l.waitForFunction(() => (window.__ci1bCetak ?? []).length > 0 || !!document.querySelector("[data-cetak-pemberitahuan]"), null, { timeout: SLOW }).catch(() => {});
-        await l.waitForTimeout(1500);
-        const dicetak = await l.evaluate(() => window.__ci1bCetak ?? []);
-        const bersih = dicetak.every((x) => !x.lembar);
-        notes.push(`«Cetak» pressed on the page loaded while valid, after the replacement: ${dicetak.length ? `print called ${dicetak.length}×, ${bersih ? "with no credential on the page" : "WITH THE CREDENTIAL ON THE PAGE"}` : "no print (the page re-read the state)"}`);
-        if (!bersih) rec.verdict = "FAIL";
-      } else { notes.push("«Cetak» was not offered on the valid page"); rec.verdict = "FAIL"; }
+    const pulihkan = (id) => sql(`begin; set local session_replication_role = replica; delete from public.certificates where id = '${id}';
+      update public.certificates set status = 'ISSUED' where id = '${f.id}'; commit`);
+    const tekanCetakBasi = async (tanamPerbandingan) => {
       await BUKA();
+      const ada = await l.getByRole("button", { name: /Cetak atau simpan PDF/ }).count();
+      await l.evaluate(({ lama, tanam }) => {
+        window.__ci1bCetak = [];
+        window.print = () => { window.__ci1bCetak.push({ lembar: !!document.querySelector(".pin-printwell .pin-sheet"), pemberitahuan: !!document.querySelector("[data-cetak-pemberitahuan]") }); };
+        // the plant: the page keeps claiming it displays the old certificate, so «Cetak»'s comparison always matches
+        // (the same as the comparison removed)
+        if (tanam) {
+          const paku = () => document.querySelectorAll("[data-sertifikat-tampil]").forEach((e) => { if (e.getAttribute("data-sertifikat-tampil") !== lama) e.setAttribute("data-sertifikat-tampil", lama); });
+          new MutationObserver(paku).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-sertifikat-tampil"] });
+        }
+      }, { lama: f.id, tanam: tanamPerbandingan });
+      const [idBaru, nomorBaru] = gantikan().split("|");
+      try {
+        if (!ada) return { ada: false, idBaru, nomorBaru, dicetak: [], teks: "" };
+        await l.getByRole("button", { name: /Cetak atau simpan PDF/ }).first().click();
+        await l.waitForFunction((nb) => (window.__ci1bCetak ?? []).length > 0 || document.body.innerText.includes(nb), nomorBaru, { timeout: SLOW }).catch(() => {});
+        await l.waitForTimeout(1500);
+        return { ada: true, idBaru, nomorBaru, dicetak: await l.evaluate(() => window.__ci1bCetak ?? []), teks: await l.evaluate(() => document.body.innerText) };
+      } finally { pulihkan(idBaru); }
+    };
+    // the plant first: with the comparison defeated, the stale page prints the NEW credential, and this check sees it
+    const tanam = await tekanCetakBasi(true);
+    const tanamTertangkap = tanam.dicetak.some((x) => x.lembar);
+    notes.push(`planted: «Cetak»'s certificate comparison defeated → ${tanamTertangkap ? "the new credential printed, caught" : "NOT caught"}`);
+    if (!tanamTertangkap) rec.verdict = "FAIL";
+    // then the product as built
+    const r = await tekanCetakBasi(false);
+    if (!r.ada) { notes.push("«Cetak» was not offered on the valid page"); rec.verdict = "FAIL"; }
+    else {
+      const menggantikan = kataProduk("sertifikat.menggantikan", "id").split("{nomor}")[0].trim();
+      const tampilBaru = r.teks.includes(r.nomorBaru) && r.teks.includes(menggantikan);
+      notes.push(`«Cetak» pressed on the page loaded while valid, after the replacement: ${r.dicetak.length ? `print called ${r.dicetak.length}× (MUST NOT)` : "nothing printed"}; the page ${tampilBaru ? "now shows the current certificate with «Menggantikan …»" : "does NOT show the current certificate"}`);
+      if (r.dicetak.length || !tampilBaru) rec.verdict = "FAIL";
+    }
+    // the chain's end prints the current credential; the replaced one, opened by its own id, prints only the notice
+    const baru = gantikan();
+    const [idBaru, nomorBaru, tokenBaru] = baru.split("|");
+    try {
+      await BUKA();
+      const e = await cetakSertifikat(l, "ci1b-ujung-rantai");
+      const salahUjung = salahCetak(e, "BERLAKU", { ...f, nomor: nomorBaru, tautan: `${APP}/verifikasi/${tokenBaru}`.replace(/^https?:\/\//, "") });
+      notes.push(`the chain's end printed: ${salahUjung.length ? salahUjung.join(", ") : "the current credential, as it must"}`);
+      if (salahUjung.length || !rapat(e.teks).includes(rapat(nomorBaru))) rec.verdict = "FAIL";
+      await BUKA_LAMA();
       rec.shots.push(await shot(l, "ci1b-digantikan"));
       const h = await cetakSertifikat(l, "ci1b-digantikan");
-      await BUKA();
+      await BUKA_LAMA();
       const t = await cetakSertifikat(l, "ci1b-digantikan-tanam", "@media print { [data-cetak-pemberitahuan] { display: none !important; } }");
-      ulas("DIGANTIKAN printed", salahCetak(h, "DIGANTIKAN", { ...f, nomorBaru }), salahCetak(t, "DIGANTIKAN", { ...f, nomorBaru }));
+      ulas("DIGANTIKAN printed (opened by its own id)", salahCetak(h, "DIGANTIKAN", { ...f, nomorBaru }), salahCetak(t, "DIGANTIKAN", { ...f, nomorBaru }));
     } finally {
-      sql(`begin; set local session_replication_role = replica; delete from public.certificates where id = '${idBaru}';
-        update public.certificates set status = 'ISSUED' where id = '${f.id}'; commit`);
+      pulihkan(idBaru);
     }
     const kembali = sql(`select status from public.certificates where id = '${f.id}'`).trim();
     notes.push(`the certificate is ${kembali} again for the steps after`);
