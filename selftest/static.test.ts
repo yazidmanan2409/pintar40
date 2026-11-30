@@ -76,6 +76,7 @@ import { ci1Tests } from "./ci1.test";
 import { ci1bTests } from "./ci1b.test";
 import { araTests } from "./ara.test";
 import { arbTests } from "./arb.test";
+import { arbL126Tests } from "./arb-l126.test";
 import { zV2Tests } from "./z-v2.test";
 import { zK07Tests } from "./z-k07.test";
 import { zK01Tests } from "./z-k01.test";
@@ -2231,6 +2232,7 @@ export const staticTests: SelfTest[] = [
   ...ci1bTests.filter((x) => x.id === "CI1B-K01"),
   ...araTests.filter((x) => x.id === "ARA-K01"),
   ...arbTests,
+  ...arbL126Tests,
   ...zV2Tests,
   ...zK07Tests,
   ...zK01Tests,

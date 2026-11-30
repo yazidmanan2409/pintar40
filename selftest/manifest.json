@@ -7664,6 +7664,36 @@
       "proves": "AR-79 AR-B L-112 (HIGH, PR-23) and L-114, Sharon's AUDIT79-L112.md, pre-review B1 and her pre-build answers 1-2 (ARB-PREBUILD.md), red first, selftest/arb.test.ts, reading src/components/PenjagaSesi.tsx, src/app/experience.css and every file under src/: the idle clock counts keydown, pointerdown, touchstart and wheel, and a pointermove only when movementX or movementY is not 0, never a scroll or an untrusted event; a playing video or sound counts only alongside a real input in the window; the warning's z-index lies above the tour's scrim and card (41) and below a modal; no video or audio in src/ loops or autoplays; only PenjagaSesi sends /api/sesi/detak. Each check is shown to catch its own planted seed. The browser half is audit/b8-jalan.mjs L112-K1..K8."
     },
     {
+      "id": "L126-D01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126 (Sharon's pre-review B4 and her pre-build answer 6), red first, selftest/arb-l126.test.ts, executes ai_minta_draf, ai_cadangkan and ai_catat_tolak in one rolled-back transaction as a class's teacher and as the service role: each refusal path (not entitled switched off, out of dates and switched off before the reservation; the school's and the educator's allowance; the option's and the platform's ceiling and the platform stopped; personal data; the route's provider-unavailable, text-changed and timed-out) answers without raising and leaves exactly one request row with exactly its code, no tujuan, the excerpt's hash only where it may be, and selesai_at."
+    },
+    {
+      "id": "L126-D02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126, red first, selftest/arb-l126.test.ts, in the same rolled-back transaction: ai_catat_tolak refuses DRAFTED and free text and is executable by the service role only; the terminal CHECK refuses hasil without selesai_at, selesai_at without hasil, and DRAFTED without tujuan (23514)."
+    },
+    {
+      "id": "L126-D03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126, Sharon's retry ruling (red first), selftest/arb-l126.test.ts: three provider failures with usage are three reserved, claimed and settled attempts; the request stays open after two and ends PROVIDER_FAILED at the third; a fourth reservation is refused; the attempts' settled cost is exactly 15 with none left open; an INVALID_OUTPUT ends the request at once."
+    },
+    {
+      "id": "L126-D04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126, Sharon's replay walk, selftest/arb-l126.test.ts: ai_minta_draf with the key of a request refused for the allowance answers ok false with AI_JATAH_HABIS, and with the key of a not-entitled request AI_TIDAK_TERSEDIA, never ok."
+    },
+    {
+      "id": "L126-D05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126 plants, selftest/arb-l126.test.ts, inside the same rolled-back transaction (the C3W family's pattern): ai_cadangkan's allowance recording replaced by a bare ai_tolak raise, the platform ceiling's likewise, and the terminal CHECK dropped; each is caught."
+    },
+    {
+      "id": "L126-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126 static, selftest/arb-l126.test.ts, reading the latest migration definitions and src/lib/ai/jalur.ts: ai_cadangkan raises none of AI_JATAH_HABIS, AI_PLAFON, AI_TIDAK_TERSEDIA, AI_HAK_BERAKHIR, AI_GAGAL; ai_minta_draf records NOT_ENTITLED; jalur.ts returns no ok false after the request exists except through its one recording path."
+    },
+    {
       "id": "D2R-L01",
       "runner": "static",
       "proves": "Ruling 90, Daisy's D2R-KATA §10 (ccd42fa6), red first, d2r.test.ts, executes the copy table and reads supabase/migrations/20261119100000_a_staff_member_reports_a_problem.sql and src/lib/lapor-masalah.ts: lapor.langkah.awal and lapor.langkah.awal_kelas read word for word in ID and EN and name no time period (a planted period is caught); a new report is DITERIMA, the status enum's first value, and the triage list orders open reports by status, then stops_class first."
