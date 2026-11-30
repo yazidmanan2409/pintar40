@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { t, format, type Locale } from "@/lib/hle";
-import { statusKey, type Ketuntasan, type Posisi } from "@/lib/siklus";
+import { statusKey, type Posisi, type Putusan } from "@/lib/siklus";
 import type { AssignmentEntry } from "@/lib/assessment-engine/types";
 import JejakSiklus from "./JejakSiklus";
 
@@ -27,8 +27,8 @@ export default function KartuTugas({
   aksi: { href: string; labelKey: Parameters<typeof t>[0]; label?: string } | null;
   /** A1: what the chapter's sitting adds (held, not counted, ended at its deadline, one more attempt); never a reason */
   catatan?: string | null;
-  /** D-085 M3: on a finished chapter, whether the target was met (the session's own verdict); null when there is none */
-  target?: Ketuntasan | null;
+  /** D-085 M3, AR-C (ARC-KATA §1): on a finished chapter, its own verdict word (putusan()); null when there is none */
+  target?: Putusan | null;
 }) {
   const s = (k: Parameters<typeof t>[0]) => t(k, "learner", { locale });
   // "Sedang di Pelajaran — 3 dari 5 selesai". The counts are only meaningful
@@ -51,10 +51,9 @@ export default function KartuTugas({
         <span className="pin-tstatus">
           {s(statusKey(posisi) as Parameters<typeof t>[0])}
           {hitung}
-          {/* M3: «Selesai» alone would say a finished chapter was mastered; it says which holds */}
-          {posisi.langkah === "HASIL" && target
-            ? ` · ${s(target === "TERCAPAI" ? "siklus.target.tercapai" : "siklus.target.belum")}`
-            : ""}
+          {/* M3: «Selesai» alone would say a finished chapter was mastered; it says which holds, in the one verdict word
+              its own bersertifikasi takes (AR-C, ARC-KATA §1) */}
+          {posisi.langkah === "HASIL" && target ? ` · ${s(`siklus.putusan.${target}`)}` : ""}
         </span>
         {aksi ? (
           <Link className="pin-btn" href={aksi.href}>

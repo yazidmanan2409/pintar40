@@ -3072,7 +3072,7 @@
     {
       "id": "M3-K01",
       "runner": "static",
-      "proves": "D-085 M3, W4: completion is not mastery and the learner is told which holds. Executes ketuntasan and bagianUlang (src/lib/siklus.ts): the target reached or not from the session's own verdict (the mark sealed on it), none for a Pemetaan Awal or an unsealed result; below target the objectives under the mark, lowest first, with their lessons. Rendered output: a finished chapter card reads «Selesai · target tercapai» or «Selesai · belum mencapai target». Reads the source of the result page, «Apa berikutnya», the home and the teacher's learner record; the copy table in id and en"
+      "proves": "D-085 M3, W4: completion is not mastery and the learner is told which holds. Executes ketuntasan and bagianUlang (src/lib/siklus.ts): the target reached or not from the session's own verdict (the mark sealed on it), none for a Pemetaan Awal or an unsealed result; below target the objectives under the mark, lowest first, with their lessons. Rendered output: a finished chapter card reads «Selesai · Mencapai target» or «Selesai · Belum mencapai target». Reads the source of the result page, «Apa berikutnya», the home and the teacher's learner record; the copy table in id and en"
     },
     {
       "id": "M6-S01",

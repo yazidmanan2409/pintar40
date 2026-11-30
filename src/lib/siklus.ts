@@ -302,6 +302,23 @@ export function ketuntasan(o: { diagnostik?: boolean | null; lulus?: boolean | n
   return o.lulus ? "TERCAPAI" : "BELUM";
 }
 
+/**
+ * AR-C (ARC-KATA §1; L-33, L-48, L-61, L-74; C-6): ONE VERDICT WORD PER `bersertifikasi`. A certifying sitting's own
+ * outcome is «Lulus» / «Belum lulus», or «Belum dapat ditentukan» when it carries no verdict; any other finished sitting
+ * is «Mencapai target» / «Belum mencapai target», and nothing at all without a sealed mark. A Pemetaan Awal is never a
+ * verdict. The word is the key `siklus.putusan.<Putusan>`; the chapter card, Hasil Belajar and «Apa berikutnya» read it.
+ */
+export type Putusan = "LULUS" | "BELUM" | "TIDAK_TENTU" | "CAPAI" | "BELUM_CAPAI";
+
+export function putusan(
+  o: { diagnostik?: boolean | null; lulus?: boolean | null; bersertifikasi?: boolean | null } | null | undefined,
+): Putusan | null {
+  if (!o || o.diagnostik !== false) return null;
+  if (o.bersertifikasi === true) return o.lulus === true ? "LULUS" : o.lulus === false ? "BELUM" : "TIDAK_TENTU";
+  if (typeof o.lulus !== "boolean") return null;
+  return o.lulus ? "CAPAI" : "BELUM_CAPAI";
+}
+
 /** A part below the target, and the lesson to read again for it (when the reading map names one). Z K-01: or a part
  *  whose must-be-right question was missed (gerbang), whatever its own figure; its figure is then not the reason. */
 export type BagianUlang = { kode: string; nama: string; penguasaan: number | null; lessonId: string | null; pelajaran: string | null; gerbang: boolean };

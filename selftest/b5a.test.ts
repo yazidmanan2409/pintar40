@@ -561,9 +561,10 @@ export const b5aTests: SelfTest[] = [
         const teks = (h: string) => (h ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
         const [isi, belum] = x;
         const t1 = teks(isi);
-        c.expect(t1.includes("1 dari 2 bab yang selesai sudah mencapai target.") && t1.includes("Pelajari lagi: Massa jenis serta Campuran dan larutan (IPA · Bab 1)."),
+        // RESTATED (AR-C, Daisy's ARC-KATA §1 and §2): «… sudah lulus atau mencapai target.»; a non-certifying row says «Mencapai target»
+        c.expect(t1.includes("1 dari 2 bab yang selesai sudah lulus atau mencapai target.") && t1.includes("Pelajari lagi: Massa jenis serta Campuran dan larutan (IPA · Bab 1)."),
           `the lead is not counted from the learner's own chapters, or does not name what to study again: ${t1.slice(0, 250)}`);
-        c.expect(t1.includes("18 dari 20 soal") && t1.includes("target tercapai") && /class="pin-lk-bawah">belum mencapai target</.test(isi) && (isi.match(/<li data-bawah="">/g) ?? []).length >= 2,
+        c.expect(t1.includes("18 dari 20 soal") && t1.includes("Mencapai target") && /class="pin-lk-bawah">Belum mencapai target</.test(isi) && (isi.match(/<li data-bawah="">/g) ?? []).length >= 2,
           "a chapter's count, its verdict, or below-the-target in words and amber is missing (G-03)");
         c.expect(/data-awal="" style="left:45%"/.test(isi) && /class="pin-lk-target" style="left:75%"/.test(isi) && t1.includes("Pemetaan Awal: 45%.") && t1.includes("Uji Penguasaan: 90%."),
           "the Pemetaan Awal mark, the chapter's own target line, or the row's text equivalent is missing");

@@ -1835,13 +1835,15 @@ await step("S21d", "after the Uji Penguasaan's result, the student follows «Apa
     // the page offers a way on, or says honestly that nothing is waiting; it never leaves the student with neither
     if (h1 !== "Apa berikutnya" || (baris === 0 && !habis)) rec.verdict = "FAIL";
     // D-085 M3 (W4): this student is below the target (4 of 8, the school's mark 60%): never told only that all is done,
-    // and her home's chapter card says the chapter is finished and the target not reached
-    const belumTarget = /Belum mencapai target/.test(teks) && (await s.locator('a[href$="/hasil#ulang"]').count()) > 0;
+    // and her home's chapter card says the chapter is finished and the target not reached. RESTATED FOR AR-C (Daisy's
+    // ARC-KATA §1): Bab 1 is a certifying chapter (S21i issues its certificate), so both say its one verdict word,
+    // «Belum lulus», not the non-certifying «Belum mencapai target»
+    const belumTarget = /Belum lulus/.test(teks) && (await s.locator('a[href$="/hasil#ulang"]').count()) > 0;
     await s.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
     await tutupTur(s);
     const kartu = norm(await s.locator('[data-tur="daftar"] .pin-tstatus').first().innerText().catch(() => ""));
     rec.shots.push(await shot(s, "m3-kartu-belum-target"));
-    if (!belumTarget || !/Selesai · belum mencapai target/.test(kartu)) rec.verdict = "FAIL";
+    if (!belumTarget || !/Selesai · Belum lulus/.test(kartu)) rec.verdict = "FAIL";
     await sc.close();
     return `${k.nama} followed «Apa berikutnya» from the result: "${h1}"; ${baris} thing(s) offered${sertifikat ? " (a certificate among them)" : ""}; ` +
       `the honest end shown ${habis}; below target said with the way to review: ${belumTarget}; her home's card reads "${kartu}"; the page says: "${teks.slice(0, 260)}"`;

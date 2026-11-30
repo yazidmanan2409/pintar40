@@ -9,7 +9,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
-import { posisi, peringkat, lessonRead, ketuntasan, tanpaPemetaan, type Kandidat, type Ketuntasan } from "@/lib/siklus";
+import { posisi, peringkat, lessonRead, putusan, tanpaPemetaan, type Kandidat, type Putusan } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import Tur from "@/components/tur/Tur";
@@ -116,8 +116,9 @@ export default async function Belajar({
   // the reading map set, so «Lanjutkan pelajaran» opens that lesson rather than
   // the page a second button also opens.
   const berikutnya = new Map<string, string>();
-  // D-085 M3: a finished chapter's own verdict, so its card says whether the target was met, not only «Selesai»
-  const capaian = new Map<string, Ketuntasan | null>();
+  // D-085 M3: a finished chapter's own verdict, so its card says whether the target was met, not only «Selesai»; AR-C:
+  // in the one word its own bersertifikasi takes (putusan())
+  const capaian = new Map<string, Putusan | null>();
   // A1 (Daisy, Q5 and §A1·N1): what a chapter's sitting adds to its card: held, resumed, not counted, ended at its
   // deadline, or one more attempt granted. Never a reason, and nothing while a request waits or after a decline.
   const catatan = new Map<string, CatatanBab>();
@@ -136,7 +137,7 @@ export default async function Belajar({
       const cat = await catatanBab(state).catch(() => null);
       if (cat) catatan.set(a.learning_assignment_id, cat);
       if (state.post_session && state.post_status === "FINALIZED") {
-        capaian.set(a.learning_assignment_id, ketuntasan(await engine.outcome(db, state.post_session).catch(() => null)));
+        capaian.set(a.learning_assignment_id, putusan(await engine.outcome(db, state.post_session).catch(() => null)));
       }
       return {
         tugas: a,

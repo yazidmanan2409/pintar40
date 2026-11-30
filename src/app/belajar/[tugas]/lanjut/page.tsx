@@ -6,7 +6,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
-import { ketuntasan, posisi, peringkat, statusKey, type Kandidat } from "@/lib/siklus";
+import { putusan, posisi, peringkat, statusKey, type Kandidat } from "@/lib/siklus";
 import { rendersCredential, type CertificateStatus } from "@/lib/sertifikat-kontrak";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -45,10 +45,11 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
   const state = await engine.cycleState(db, tugas);
   if (!state.post_session || state.post_status !== "FINALIZED") notFound();
 
-  // The certificate for the session just finished, if one exists yet; and (D-085 M3) whether its target was met.
+  // The certificate for the session just finished, if one exists yet; and (D-085 M3) whether its target was met, in the
+  // one verdict word its bersertifikasi takes (AR-C, ARC-KATA §1).
   const [sertifikat, target] = await Promise.all([
     engine.myCertificate(db, state.post_session),
-    engine.outcome(db, state.post_session).then(ketuntasan).catch(() => null),
+    engine.outcome(db, state.post_session).then(putusan).catch(() => null),
   ]);
 
   // What else is genuinely mid-cycle, ranked the same way the home ranks it.
@@ -92,10 +93,12 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
         </div>
 
         {/* M3 (W4): a learner below the target is never told only that everything is done */}
-        {target === "BELUM" ? (
+        {target === "BELUM" || target === "BELUM_CAPAI" ? (
           <div className="pin-banner pin-attention pin-target" role="status" data-target="belum">
             <Ikon nama="triangle-alert" />
-            <p><strong>{s("hasil.target.belum")}</strong> {s("siklus.target.lanjut_belum")}</p>
+            {target === "BELUM"
+              ? <p><strong>{s("hasil.belum_lulus")}</strong> {s("siklus.target.lanjut_belum_lulus")}</p>
+              : <p><strong>{s("hasil.target.belum")}</strong> {s("siklus.target.lanjut_belum")}</p>}
             <p><Link href={`/belajar/${tugas}/hasil#ulang`}>{s("siklus.target.lihat_ulang")}</Link></p>
           </div>
         ) : null}

@@ -37,8 +37,13 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
 
   let kalimat: string;
   if (selesai.length === 0) kalimat = s("hasilbelajar.belum_ada");
-  else if (dinilai.length > 0 && capai === dinilai.length) kalimat = s("hasilbelajar.semua_capai");
-  else if (dinilai.length > 0) kalimat = s("hasilbelajar.capai").replace("{n}", format.number(capai, locale)).replace("{m}", format.number(dinilai.length, locale));
+  // AR-C (ARC-KATA §2, L-14): «semua» only when every finished chapter has a verdict; otherwise the count is over every
+  // finished chapter, and the ones that can't be decided are counted beside it, never silently inside «all»
+  else if (dinilai.length > 0 && capai === dinilai.length && dinilai.length === selesai.length) kalimat = s("hasilbelajar.semua_capai");
+  else if (dinilai.length > 0) {
+    kalimat = s("hasilbelajar.capai").replace("{n}", format.number(capai, locale)).replace("{m}", format.number(selesai.length, locale));
+    if (selesai.length > dinilai.length) kalimat += ` ${s("hasilbelajar.belum_ditentukan").replace("{k}", format.number(selesai.length - dinilai.length, locale))}`;
+  }
   else kalimat = s("hasilbelajar.selesai").replace("{n}", format.number(selesai.length, locale));
   // Reporting Quality Gate (9 Nov): with a real chapter's objectives (each a sentence) more than two parts to study
   // again ran into a paragraph of 25 lines on a phone; the lead then counts them and points to section B, which lists
@@ -101,8 +106,9 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
                 </span>
                 <span className="pin-lk-nilai">
                   {s("hasilbelajar.nilai").replace("{b}", format.number(b.benar, locale)).replace("{t}", format.number(b.total, locale))}
-                  {/* D2-R (R-h, Daisy §3): a certifying result's verdict word is «Lulus» / «Belum lulus»; the counts line is unchanged */}
-                  {b.tercapai ? <small className={kurang ? "pin-lk-bawah" : undefined}>{s(b.bersertifikasi ? (kurang ? "hasil.belum_lulus" : "hasil.lulus") : kurang ? "hasilbelajar.belum_capai" : "hasilbelajar.tercapai")}</small> : null}
+                  {/* D2-R (R-h, Daisy §3): a certifying result's verdict word is «Lulus» / «Belum lulus»; the counts line is unchanged.
+                      AR-C (ARC-KATA §1): a non-certifying row says the chapter card's own words (siklus.putusan.CAPAI / BELUM_CAPAI) */}
+                  {b.tercapai ? <small className={kurang ? "pin-lk-bawah" : undefined}>{s(b.bersertifikasi ? (kurang ? "hasil.belum_lulus" : "hasil.lulus") : kurang ? "siklus.putusan.BELUM_CAPAI" : "siklus.putusan.CAPAI")}</small> : null}
                 </span>
                 {/* Ruling 74a item 4, Daisy's C-1: after a certifying «Lulus», the certificate, in the existing words */}
                 {b.bersertifikasi && b.tercapai === "TERCAPAI" && b.sertifikat ? <small data-sertifikat="" className="pin-noprint"><Link className="pin-noprint" href={`/belajar/${b.tugas}/sertifikat`}>{s("siklus.lihat_sertifikat")}</Link></small> : null}

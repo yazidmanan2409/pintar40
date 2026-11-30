@@ -61,14 +61,16 @@ export const m3Tests: SelfTest[] = [
         "  const K = m.default?.default ?? m.default;" +
         "  const tugas = { learning_assignment_id: 't', course_id: 'c', plp_release_id: 'r', subject: 'Matematika', stage: 'SD', grade_label: 'Kelas 5', title: 'Bab 1' };" +
         "  const posisi = { langkah: 'HASIL', pelajaranSelesai: 3, pelajaranTotal: 3, selesai: true };" +
-        "  process.stdout.write(JSON.stringify(['TERCAPAI', 'BELUM', null].map((target) => renderToStaticMarkup(h(K, { tugas, posisi, locale: 'id', aksi: null, target })))));" +
+        "  process.stdout.write(JSON.stringify(['CAPAI', 'BELUM_CAPAI', null].map((target) => renderToStaticMarkup(h(K, { tugas, posisi, locale: 'id', aksi: null, target })))));" +
         "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], { cwd: repoRoot, encoding: "utf8" });
       let html: string[] = [];
       try { html = JSON.parse(anak.stdout); } catch { /* reported below */ }
       if (c.expect(anak.status === 0 && html.length === 3, `the chapter card could not be rendered: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`)) {
         const status = (x: string) => (/<span class="pin-tstatus">([\s\S]*?)<\/span>/.exec(x)?.[1] ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-        c.expect(status(html[0]) === "Selesai · target tercapai", `a finished chapter at target reads "${status(html[0])}"`);
-        c.expect(status(html[1]) === "Selesai · belum mencapai target", `a finished chapter below target reads "${status(html[1])}"`);
+        // RESTATED (AR-C, Daisy's ARC-KATA §1): the card takes putusan()'s word; a non-certifying chapter reads «Mencapai target»
+        // / «Belum mencapai target» (the certifying words are ARC-K02's)
+        c.expect(status(html[0]) === "Selesai · Mencapai target", `a finished chapter at target reads "${status(html[0])}"`);
+        c.expect(status(html[1]) === "Selesai · Belum mencapai target", `a finished chapter below target reads "${status(html[1])}"`);
         c.expect(status(html[2]) === "Selesai", `a finished chapter with no verdict reads "${status(html[2])}"`);
       }
 
@@ -89,7 +91,7 @@ export const m3Tests: SelfTest[] = [
 
       for (const locale of ["id", "en"] as const) {
         for (const k of ["hasil.target.tercapai", "hasil.target.belum", "hasil.target.belum_arti", "hasil.target.ulang",
-          "siklus.target.tercapai", "siklus.target.belum", "siklus.target.lanjut_belum", "siklus.target.lihat_ulang",
+          "siklus.putusan.CAPAI", "siklus.putusan.BELUM_CAPAI", "siklus.target.lanjut_belum", "siklus.target.lihat_ulang",
           "mengajar.murid1.di_bawah_target"] as const) {
           const kal = t(k, "learner", { locale });
           c.expect(kal.length > 3 && kal !== k, `(${locale}) ${k} has no text`);
@@ -100,8 +102,8 @@ export const m3Tests: SelfTest[] = [
       return c.verdict(
         "executes ketuntasan and bagianUlang (src/lib/siklus.ts): the target reached or not from the session's own verdict, " +
           "none for a Pemetaan Awal or an unsealed result; below target the objectives under the mark, lowest first, each " +
-          "with the lesson the reading map ties it to. Rendered: a finished chapter reads «Selesai · target tercapai» or " +
-          "«Selesai · belum mencapai target», «Selesai» alone with no verdict. Reads the source of the result page (the " +
+          "with the lesson the reading map ties it to. Rendered: a finished chapter reads «Selesai · Mencapai target» or " +
+          "«Selesai · Belum mencapai target», «Selesai» alone with no verdict. Reads the source of the result page (the " +
           "verdict, the lessons to review), «Apa berikutnya» (never only 'all done' below target), the home and the " +
           "teacher's learner record (below target shown); the copy table in id and en, never worded as failure",
       );

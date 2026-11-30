@@ -162,9 +162,9 @@ export type HleEvent =
   | "laporan.komposisi.pita_ket" | "laporan.komposisi.saran" | "laporan.komposisi.penguatan_soal" | "laporan.komposisi.soal_wajib_belum"
   | "config.menunggu.alasan.kartu" | "config.menunggu.alasan.email" | "config.menunggu.alasan.pendataan"
   | "hasilbelajar.judul" | "hasilbelajar.cakupan" | "hasilbelajar.a" | "hasilbelajar.b" | "hasilbelajar.b_arti"
-  | "hasilbelajar.belum_ada" | "hasilbelajar.semua_capai" | "hasilbelajar.capai" | "hasilbelajar.selesai" | "hasilbelajar.ulang" | "hasilbelajar.ulang_banyak" | "hasilbelajar.baca_lagi" | "hasilbelajar.baca_lagi_banyak" | "hasilbelajar.baca_lagi_tanda" | "hasilbelajar.berikutnya_baca_lagi"
+  | "hasilbelajar.belum_ada" | "hasilbelajar.semua_capai" | "hasilbelajar.capai" | "hasilbelajar.belum_ditentukan" | "hasilbelajar.selesai" | "hasilbelajar.ulang" | "hasilbelajar.ulang_banyak" | "hasilbelajar.baca_lagi" | "hasilbelajar.baca_lagi_banyak" | "hasilbelajar.baca_lagi_tanda" | "hasilbelajar.berikutnya_baca_lagi"
   | "hasilbelajar.awal" | "hasilbelajar.akhir" | "hasilbelajar.target" | "hasilbelajar.berjalan"
-  | "hasilbelajar.nilai" | "hasilbelajar.tercapai" | "hasilbelajar.belum_capai" | "hasilbelajar.pelajari_lagi"
+  | "hasilbelajar.nilai" | "hasilbelajar.pelajari_lagi"
   | "hasilbelajar.lanjutkan" | "hasilbelajar.berikutnya_ulang" | "hasilbelajar.buka_bab" | "hasilbelajar.sertifikat"
   | "hasilbelajar.buka" | "hasilbelajar.buka_arti" | "hasilbelajar.kosong"
   | "pengembangan.langkah" | "pengembangan.belum_mulai" | "pengembangan.urutan" | "pengembangan.urutan_hasil"
@@ -1536,7 +1536,9 @@ export type HleEvent =
   | "siklus.ambang_belum"
   | "mengajar.murid1.target" | "mengajar.murid1.di_bawah_target"
   | "hasil.target.tercapai" | "hasil.target.tercapai_arti" | "hasil.target.belum" | "hasil.target.belum_arti" | "hasil.target.ulang"
-  | "siklus.target.tercapai" | "siklus.target.belum" | "siklus.target.lanjut_belum" | "siklus.target.lihat_ulang"
+  | "siklus.target.lanjut_belum" | "siklus.target.lanjut_belum_lulus" | "siklus.target.lihat_ulang"
+  // AR-C (ARC-KATA §1): one verdict word per bersertifikasi, the chapter card and Hasil Belajar alike
+  | "siklus.putusan.LULUS" | "siklus.putusan.BELUM" | "siklus.putusan.TIDAK_TENTU" | "siklus.putusan.CAPAI" | "siklus.putusan.BELUM_CAPAI"
   | "siklus.tepat_dari"
   | "siklus.setelah"
   | "siklus.berikutnya"
@@ -4589,7 +4591,7 @@ const table: Table = {
   "verifikasi.fakta.seperti_terbit": { default: "Seperti saat diterbitkan", en: "As issued" },
   "verifikasi.fakta.ditinjau": { default: "Isi ini dapat berubah setelah sekolah penerbit selesai meninjau sertifikat ini.", en: "This may change once the issuing school finishes reviewing the certificate." },
   "verifikasi.status.DITINJAU.arti": { default: "Sertifikat ini benar diterbitkan oleh {sekolah}. Penilaian soal di asesmennya diperbaiki, dan sekolah penerbit sedang meninjau sertifikat ini. Sampai selesai, sertifikat ini tidak dinyatakan berlaku. Hubungi sekolah penerbit untuk keterangan.", en: "This certificate was genuinely issued by {sekolah}. The marking of its assessment was corrected, and the issuing school is reviewing this certificate. Until that is finished, this certificate is not declared valid. Contact the issuing school for details." },
-  "hasil.dikoreksi": { default: "Hasil ini dihitung ulang karena penilaian satu soal diperbaiki. Hasil asli tetap tersimpan.", en: "This result was recalculated because the marking of one question was corrected. The original result is kept." },
+  "hasil.dikoreksi": { default: "Hasil ini dihitung ulang karena penilaian soal diperbaiki. Hasil asli tetap tersimpan.", en: "This result was recalculated because the marking of its assessment was corrected. The original result is kept." },
   "hasil.dikoreksi.tanda": { default: "Dihitung ulang", en: "Recalculated" },
   "hasil.dikoreksi.asli": { default: "Hasil asli: {asli}", en: "Original result: {asli}" },
   "sertifikat.status.DITINJAU": { default: "Sedang ditinjau", en: "Under review" },
@@ -4977,7 +4979,7 @@ const table: Table = {
   // reason, when the sitting's evidence is no longer OFFICIAL (the read gives lulus null)
   "sertifikat.fakta.dihitung_ulang_jumlah": { default: "Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang: {b_baru} dari {t_baru} soal.", en: "The marking of this assessment was later corrected, and your result was recalculated: {b_baru} of {t_baru} questions." },
   "sertifikat.fakta.keputusan.LULUS": { default: "Lulus", en: "Passed" },
-  "sertifikat.fakta.keputusan.BELUM": { default: "Belum lulus", en: "Not passed" },
+  "sertifikat.fakta.keputusan.BELUM": { default: "Belum lulus", en: "Not passed yet" },
   // owner ruling 113 (Sharon 04:31Z; Daisy ARA-KATA §19): about the result, which the original and its replacement share,
   // then the state now; true on either certificate («tetap» dropped)
   "sertifikat.fakta.dikonfirmasi": { default: "Sekolah Anda sudah meninjau hasil yang dihitung ulang. Sertifikat ini berlaku.", en: "Your school has reviewed the recalculated result. This certificate is valid." },
@@ -5439,8 +5441,10 @@ const table: Table = {
   "hasilbelajar.b": { default: "Bagian per bab", en: "Parts of each chapter" },
   "hasilbelajar.b_arti": { default: "Setiap kotak satu soal yang dijawab tepat pada Uji Penguasaan.", en: "Each square is one question answered right in the Mastery Check." },
   "hasilbelajar.belum_ada": { default: "Belum ada bab yang selesai. Bab yang sedang dikerjakan ada di bawah.", en: "No chapter is finished yet. The chapters under way are below." },
-  "hasilbelajar.semua_capai": { default: "Semua bab yang selesai sudah mencapai target.", en: "Every finished chapter has reached its target." },
-  "hasilbelajar.capai": { default: "{n} dari {m} bab yang selesai sudah mencapai target.", en: "{n} of {m} finished chapters have reached their target." },
+  // AR-C (ARC-KATA §2, L-14): «semua» only when every finished chapter has a verdict; the undecided are counted beside it
+  "hasilbelajar.semua_capai": { default: "Semua bab yang selesai sudah lulus atau mencapai target.", en: "Every finished chapter has passed or reached its target." },
+  "hasilbelajar.capai": { default: "{n} dari {m} bab yang selesai sudah lulus atau mencapai target.", en: "{n} of {m} finished chapters have passed or reached their target." },
+  "hasilbelajar.belum_ditentukan": { default: "{k} bab yang selesai belum dapat ditentukan.", en: "{k} finished chapters can't be decided yet." },
   "hasilbelajar.selesai": { default: "{n} bab sudah selesai.", en: "{n} chapters are finished." },
   "hasilbelajar.ulang": { default: "Pelajari lagi: {daftar}.", en: "Study again: {daftar}." },
   "hasilbelajar.ulang_banyak": { default: "Ada {n} bagian untuk dipelajari lagi; semuanya ditandai «pelajari lagi» di bagian B.", en: "There are {n} parts to study again; each is marked «study again» in section B." },
@@ -5455,13 +5459,11 @@ const table: Table = {
   "hasilbelajar.target": { default: "Target bab ini", en: "This chapter's target" },
   "hasilbelajar.berjalan": { default: "Sedang dikerjakan", en: "Under way" },
   "hasilbelajar.nilai": { default: "{b} dari {t} soal", en: "{b} of {t} questions" },
-  "hasilbelajar.tercapai": { default: "target tercapai", en: "target reached" },
-  "hasilbelajar.belum_capai": { default: "belum mencapai target", en: "target not reached yet" },
   "hasilbelajar.pelajari_lagi": { default: "pelajari lagi", en: "study again" },
   "hasilbelajar.lanjutkan": { default: "Lanjutkan {judul}", en: "Continue {judul}" },
   "hasilbelajar.berikutnya_ulang": { default: "Pelajari lagi bagian yang ditandai «pelajari lagi» ({daftar}), lalu tanyakan kepada guru langkah berikutnya.", en: "Study again the parts marked «study again» ({daftar}), then ask your teacher for the next step." },
   "hasilbelajar.buka_bab": { default: "Hasil lengkap {judul}", en: "Full result of {judul}" },
-  "hasilbelajar.sertifikat": { default: "Sertifikat bab yang targetnya tercapai ada di Sertifikat.", en: "The certificates of chapters whose target you reached are in Certificates." },
+  "hasilbelajar.sertifikat": { default: "Sertifikat bab yang sudah lulus ada di Sertifikat.", en: "The certificates of the chapters you have passed are in Certificates." },
   "hasilbelajar.kosong": { default: "Belum ada bab yang Anda kerjakan. Mulai dari Belajar.", en: "You have not worked on a chapter yet. Start from Learning." },
   "hasilbelajar.buka": { default: "Lihat hasil belajar", en: "See your learning results" },
   "hasilbelajar.buka_arti": { default: "Semua bab yang sudah Anda kerjakan dalam satu halaman, dengan bagian yang perlu dipelajari lagi.", en: "Every chapter you have worked on, on one page, with the parts to study again." },
@@ -6119,14 +6121,19 @@ const table: Table = {
   "hasil.dihitung_ulang": { default: "Hasil ini kemudian dihitung ulang untuk laporan sekolah. Hasil di atas adalah hasil asli, dan tetap tersimpan.", en: "This result was later recalculated for the school's reports. The result above is the original, and it is kept." },
   "mengajar.murid1.dihitung_ulang": { default: "Hasil sesi ini dihitung ulang setelah disegel. Laporan memakai hasil terbaru ({baru}); hasil asli yang disegel ({asli}) tetap tersimpan dan tetap dipakai halaman hasil murid.", en: "This sitting's result was recalculated after it was sealed. Reports use the latest result ({baru}); the original sealed result ({asli}) is kept, and the student's own result page still uses it." },
   "mengajar.murid1.di_bawah_target": { default: "di bawah target", en: "below target" },
-  "hasil.target.tercapai": { default: "Target tercapai.", en: "Target reached." },
+  "hasil.target.tercapai": { default: "Mencapai target.", en: "Reached the target." },
   "hasil.target.tercapai_arti": { default: "Penguasaan bab ini memenuhi targetnya.", en: "Mastery of this chapter meets its target." },
-  "hasil.target.belum": { default: "Belum mencapai target.", en: "Target not reached yet." },
+  "hasil.target.belum": { default: "Belum mencapai target.", en: "Not yet at the target." },
   "hasil.target.belum_arti": { default: "Bab ini sudah selesai dikerjakan, tetapi penguasaannya masih di bawah target. Pelajari lagi bagian di bawah ini, lalu tanyakan kepada guru langkah berikutnya.", en: "This chapter is finished, but its mastery is still below the target. Review the parts below, then ask the teacher what comes next." },
   "hasil.target.ulang": { default: "Pelajari lagi:", en: "Review:" },
-  "siklus.target.tercapai": { default: "target tercapai", en: "target reached" },
-  "siklus.target.belum": { default: "belum mencapai target", en: "target not reached yet" },
-  "siklus.target.lanjut_belum": { default: "Bab ini selesai dikerjakan, tetapi targetnya belum tercapai.", en: "This chapter is finished, but its target has not been reached." },
+  // AR-C (ARC-KATA §1, L-33/L-48/L-61/L-74): one verdict word per bersertifikasi, read through putusan() (src/lib/siklus.ts)
+  "siklus.putusan.LULUS": { default: "Lulus", en: "Passed" },
+  "siklus.putusan.BELUM": { default: "Belum lulus", en: "Not passed yet" },
+  "siklus.putusan.TIDAK_TENTU": { default: "Belum dapat ditentukan", en: "Can't be decided yet" },
+  "siklus.putusan.CAPAI": { default: "Mencapai target", en: "Reached the target" },
+  "siklus.putusan.BELUM_CAPAI": { default: "Belum mencapai target", en: "Not yet at the target" },
+  "siklus.target.lanjut_belum": { default: "Bab ini selesai dikerjakan, tetapi belum mencapai target.", en: "This chapter is finished, but it is not yet at the target." },
+  "siklus.target.lanjut_belum_lulus": { default: "Bab ini selesai dikerjakan, tetapi belum lulus.", en: "This chapter is finished, but not passed yet." },
   "siklus.target.lihat_ulang": { default: "Lihat bagian yang perlu dipelajari lagi", en: "See the parts to review" },
   "siklus.tepat_dari": { default: "Terjawab tepat", en: "Answered correctly:" },
   "siklus.setelah": { default: "Setelah bab ini", en: "After this chapter" },
@@ -8318,13 +8325,13 @@ const table: Table = {
   // Z3-A: K-01 (one verdict: the gate as the reason), the gate-unknown state (Sharon's Q3), V2's retake line. Daisy's final words.
   // D2-R (Daisy's D2R-KATA.md §3): the K-01 gate line ends «belum lulus»
   "hasil.target.belum_gerbang": { default: "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada guru Anda langkah berikutnya.", en: "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your teacher about the next step." },
-  "mengajar.murid1.gerbang": { default: "belum mencapai target: soal penting belum tepat · target {p}", en: "target not reached: an important question is not right yet · target {p}" },
-  "mengajar.murid1.gerbang_tak_diketahui": { default: "belum dapat disimpulkan apakah target tercapai · target {p}", en: "whether the target is reached cannot be concluded yet · target {p}" },
+  "mengajar.murid1.gerbang": { default: "Belum lulus · soal penting belum tepat (target {p})", en: "Not passed yet · an important question is not right yet (target {p})" },
+  "mengajar.murid1.gerbang_tak_diketahui": { default: "Belum dapat ditentukan (target {p})", en: "Can't be decided yet (target {p})" },
   "mengajar.murid1.gerbang_tak_diketahui_arti": { default: "Data soal penting untuk hasil ini tidak dapat dibaca sekarang. Muat ulang halaman ini nanti.", en: "The important-question data for this result cannot be read right now. Reload this page later." },
   "mengajar.ulang.gerbang": { default: "Persentase sudah memenuhi target, tetapi ada soal penting yang belum tepat.", en: "The percentage meets the target, but an important question is not right yet." },
-  "mengajar.ulang.tak_diketahui": { default: "Belum dapat disimpulkan apakah target tercapai.", en: "Whether the target is reached cannot be concluded yet." },
-  "kesempatan.baris.hasil_gerbang": { default: "hasil terakhir {hasil}, target {target} belum tercapai: soal penting belum tepat", en: "last result {hasil}, target {target} not reached: an important question is not right yet" },
-  "kesempatan.baris.hasil_tak_diketahui": { default: "hasil terakhir {hasil}, target {target}: belum dapat disimpulkan apakah tercapai", en: "last result {hasil}, target {target}: whether it is reached cannot be concluded yet" },
+  "mengajar.ulang.tak_diketahui": { default: "Hasilnya belum dapat ditentukan.", en: "The result can't be decided yet." },
+  "kesempatan.baris.hasil_gerbang": { default: "hasil terakhir {hasil} (target {target}): Belum lulus · soal penting belum tepat", en: "last result {hasil} (target {target}): Not passed yet · an important question is not right yet" },
+  "kesempatan.baris.hasil_tak_diketahui": { default: "hasil terakhir {hasil} (target {target}): belum dapat ditentukan", en: "last result {hasil} (target {target}): can't be decided yet" },
   "hasil.ulang_berjalan": { default: "Uji Penguasaan ulang sedang berlangsung. Hasil yang tampil adalah hasil uji sebelumnya.", en: "A Mastery Check retake is in progress. The result shown is from the earlier check." },
   // Sharon's C2 nit (Daisy accepted, via Bob 13:22Z): the teacher's objectives, the gate failed on a question with no objective
   "mengajar.murid1.gerbang_tanpa_tujuan": { default: "Soal penting yang belum tepat tidak terhubung ke tujuan pembelajaran mana pun, jadi tidak ada tujuan yang dapat ditunjukkan di sini. Lihat soalnya bersama murid.", en: "The important question that is not right yet is not linked to any learning objective, so no objective can be shown here. Go over the question with the student." },
