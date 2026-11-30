@@ -280,3 +280,10 @@ Bob paces the work. The usage allowance is shared by every session.
     - X01: the link is now a literal href.
   - **Test-only fixes:** B5-CABUT-K01 (heading order), F01-S04 (a comment), F06-S04 (proves text), and the UX1 baselines RESTATED to 312.
   - **Bob, 00:44Z:** the URL pin is not Sharon's required id comparison. Second Eye must add the comparison, or argue equivalence to Sharon, who decides. It must also add the new case and a red plant, and revoke from anon explicitly. No freeze until then.
+- **Sharon, 00:48Z: S21j ruled: KEEP THE PIN AND ADD THE ID COMPARISON.**
+  - The pin rests on client state that can be absent at the press (pre-hydration, a failed replaceState, bfcache or Back, routing changes).
+  - «Cetak» prints only if the displayed id (`data-sertifikat-id`) equals the re-read certificate's id.
+  - **Tests:** S21j covers both paths; the new case; a bare-address case with replaceState suppressed.
+  - **Plants:** (a) remove the comparison, caught by the bare-address case; (b) remove the pin, caught by the mode-2 notice case.
+  - **F06-S01:** an explicit revoke from public and anon.
+  - Sent to Second Eye at 00:51Z.
