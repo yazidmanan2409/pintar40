@@ -630,3 +630,16 @@ select count(*) as persons_total from public.persons;
      - Route-level checks such as `kartu-kelas` and `aktivasi` may stay, as defence in depth. Each one must still put authentication first (C142-1).
   5. **Required:** the full app suite and the journeys green, plus the production-smoke mirror from C142-1.
 - **Risk this late in the batch: acceptable.** Scoped to requests with credentials, it can't change what a caller without credentials sees, and a wrongly refused signed-in route fails loudly in the journeys.
+
+### C151-2 MET (red 9c2f3b25, fix 168f78ea) (2026-11-30 ~14:15Z)
+- **How it works:** `isiKalimat` (`pendataan-kontrak.ts:437`) fills placeholders in **one pass over the template**, through a function replacer.
+  - Substituted values are never rescanned, so a name holding `{tanggal}` stays as written.
+  - `$` patterns are not expanded.
+  - An unknown placeholder stays as it is.
+  - It looks keys up with `hasOwnProperty`, so `{constructor}`-style keys can't reach the prototype.
+- **Both sites are fixed:** the intake page (`pendataan/`) has no `.replace("{nama}"` or `.replace("{tanggal}"` left.
+- **The builder found a second defect:** the chained replace spliced the date into a name holding `{tanggal}`. The one-pass fill closes it too.
+- **The test:** L151-S06 executes `isiKalimat` on `$&`, `` $` ``, `$'`, `$$`, `{tanggal}` and `$1` names, each shown exactly as stored. It was red first.
+- **Evidence (the builder's local runs; I read the code):** the static set at 1021/0, and the l151 and l127 journeys K1–K3 green.
+- **L-151 is MET on database and code.** It closes on Daisy's PASS and required: ci and journeys green on the freeze head.
+- **Recommendation for P-151-1** (on the ledger, post-4.1): reuse `isiKalimat` as the shared helper.
