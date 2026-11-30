@@ -353,3 +353,9 @@ The first run of `kata-terlarang.json` over main found «classroom card» in two
 **Not words, not now:**
 - A pair refused by a race reloads to the true state, which is fine; no line is needed.
 - The preview's «Peran» block and the spacing at 390 are for AR-H, as before.
+- **All three fixed (`e73d81f3`, re-captured):**
+  - «7 baris perlu diperbaiki.» above rows 1–7;
+  - «Dua orang berbeda · Pilihan ini dicatat.» on the decided pair;
+  - row 5's «Murid» was inside the names box's own scroll (DAISY-20). It is read from the page for 5 of 5 rows, and captured scrolled to the end.
+  - **The box: leave it.** A row cut at the box's edge is the cue that the list scrolls, and «BARIS 5» above it gives the total.
+  - **L-127 screens: PASS.**
