@@ -8021,12 +8021,12 @@
     {
       "id": "L99-S01",
       "runner": "static",
-      "proves": "AR-79 AR-B L-99 (C-11; Daisy's ARB-KATA), red first, selftest/arb-l99.test.ts renders PengingatPemeliharaan for a person-level window at T−60, T−30 and T−15 in both languages: a learner off the player reads pemeliharaan.pita.murid (Daisy's words) with no sitting under way and pemeliharaan.pita.asesmen with one (berjalan) or on the player, never «keluar» or «sign out»; a staff member still reads pemeliharaan.pita.biasa."
+      "proves": "AR-79 AR-B L-99 (C-11; Daisy's ARB-KATA), red first, selftest/arb-l99.test.ts reads the rendered output of src/components/pemeliharaan/PengingatPemeliharaan.tsx for a person-level window at T−60, T−30 and T−15 in both languages: a learner off the player reads pemeliharaan.pita.murid (Daisy's words) with no sitting under way and pemeliharaan.pita.asesmen with one (berjalan) or on the player, never «keluar» or «sign out»; a staff member still reads pemeliharaan.pita.biasa."
     },
     {
       "id": "L99-S02",
       "runner": "static",
-      "proves": "AR-79 AR-B L-99, red first, selftest/arb-l99.test.ts reads every copy key PengingatPemeliharaan names: none a learner can be shown says «keluar» or «sign out» in either language; pemeliharaan.pita.biasa is reached only through staf."
+      "proves": "AR-79 AR-B L-99, red first, selftest/arb-l99.test.ts reads the source of src/components/pemeliharaan/PengingatPemeliharaan.tsx and every key it names in the copy table: none a learner can be shown says «keluar» or «sign out» in either language; pemeliharaan.pita.biasa is reached only through staf."
     },
     {
       "id": "L113-S01",

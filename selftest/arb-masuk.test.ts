@@ -290,6 +290,9 @@ export const arbMasukAppTests: SelfTest[] = [
       const pc = new Komputer(ctx.appUrl!, ipUji());
       const m = await pc.jsonDari("/masuk/password", { form: { identitas: "siklus-email@synthetic.pintar.test", password: "Sintetis-SiklusEmail-84!" } });
       if (!c.expect(m.status === 200, `the email learner could not sign in (${m.status})`)) return c.verdict("");
+      // the first page load records this browser and asks «Komputer siapa ini?» (BOB29-A01's order), then the answer
+      const tanya = await pc.halaman("/belajar");
+      c.expect(tanya.status === 307 && /\/perangkat\?lanjut=/.test(tanya.headers.get("location") ?? ""), `an email learner's unknown browser is asked first (${tanya.status} ${tanya.headers.get("location")})`);
       const pilih = await pc.jsonDari("/api/sesi/perangkat", { form: { mode: "PERSONAL" } });
       c.expect(pilih.status === 200 && pilih.body?.mode === "PERSONAL", `declaring the computer → ${pilih.status} ${JSON.stringify(pilih.body)}`);
       const belajar = await (await pc.halaman("/belajar")).text();
