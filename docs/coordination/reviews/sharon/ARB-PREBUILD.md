@@ -112,3 +112,16 @@ So migration 318 becomes "the teacher reads agree on an override", as the builde
   - EN requests give the EN subject on the request-language set;
   - the always-ID set stays ID whatever the request's language, password-changed included;
   - a route check that the locale comes from the request.
+
+---
+
+## Addendum: branching from the frozen AR-A head; the L-151 staging step 0 (2026-11-30 ~07:50Z)
+**YES:** `ar79/ar-b` may branch from **a1536604** (AR-A's FINAL, PR #36) now.
+- **Why it is equivalent:** AR-A's merge into an unmoved a72203d8 has a tree equal to a1536604's, so 313+ numbers as planned. My "build on main after AR-A merges" was to avoid renumbering and dependent conflicts, and this meets it.
+- **Conditions:**
+  1. Once AR-A merges, `main` is **merged into** ar-b (a merge commit, no rebase). At that point, prove that ar-b's diff against the new main equals its diff against a1536604.
+  2. **No acceptance runs** until then, and Bob's «settled».
+  3. ar-b changes nothing in AR-A's reviewed content except where an AR-B finding requires it, and each such change is named to me as it is built.
+  4. If AR-A reopens, which only a genuine blocker can do, ar-b rebuilds on AR-A's new head, and the affected AR-B commits come back to me.
+
+**L-151 staging step 0, from Bob's read-only count at 07:38Z** (I did not query staging): with my character set, **0 of 1,580** `persons.display_name` and **0 of 1,579** `account_activation_grants.display_name` match. **The condition is met on staging.** The local count is the builder's, before migration 315; production goes through readiness.
