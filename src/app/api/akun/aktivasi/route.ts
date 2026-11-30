@@ -47,16 +47,17 @@ type Body = {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function POST(request: Request) {
-  // AR-B L-142 (case decision, ruling 117): a request from another origin makes nothing, as kartu-kelas refuses it
+  // Sharon C142-1: authentication first, so an anonymous caller (the production deploy's curl, no Origin) is 401
+  const caller = await supabaseServer();
+  const { data: { user } } = await caller.auth.getUser();
+  if (!user) return jawab({ status: 401, body: { ok: false, error: "unauthenticated" } });
+  // AR-B L-142 (case decision, ruling 117): then a signed-in request from another origin makes nothing, before the body
+  // is read or anything written, as kartu-kelas refuses it
   if (!asalSendiri(request.headers, process.env.NEXT_PUBLIC_APP_URL ?? null)) {
     return jawab({ status: 403, body: { ok: false, error: "refused" } });
   }
   const body = (await request.json().catch(() => null)) as Body | null;
   if (!body?.mode) return jawab({ status: 400, body: { ok: false, error: "mode" } });
-
-  const caller = await supabaseServer();
-  const { data: { user } } = await caller.auth.getUser();
-  if (!user) return jawab({ status: 401, body: { ok: false, error: "unauthenticated" } });
 
   const email = String(body.email ?? "").trim().toLowerCase();
   const service = supabaseService();
