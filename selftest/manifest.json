@@ -8014,6 +8014,11 @@
       "proves": "AR-79 AR-B L-76 (C-9; Sharon B9; Daisy's ARB-KATA), red first, selftest/arb-masuk.test.ts renders PIN recovery's refusal (PesanPemulihanPin in src/components/aktifkan/LupaPassword.tsx) for each of STATUS_LUPA_PIN's refusal codes and a broken connection, in both languages: Sharon's line lupa.pin.reset_sekolah is shown once under every refusal, conditioned on nothing but a refusal being shown; the route, periksaPinPemulihan and recovery_by_pin are unchanged."
     },
     {
+      "id": "L147-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-147 (C-9), red first, selftest/arb-masuk.test.ts renders templatPemulihan with an EN and an ID KonteksEmail and reads /masuk/lupa/kode's route, kirimKodePemulihan and kirimEmail: the EN recovery email is English throughout (subject, body, frame, duration, lang=\"en\") with nothing Indonesian left, the ID one unchanged; the language is the request's (currentLocale, read before after()), passed through, never read from the account."
+    },
+    {
       "id": "L113-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-113 (Daisy's ARB-KATA), red first, selftest/arb-masuk.test.ts renders src/components/BarisSesi.tsx for a learner and a staff member in both languages and reads src/app/akun/page.tsx: a learner's strip links «Akun saya» (sesi.akun) to /akun beside «Bukan akun Anda? · Keluar»; the staff strip keeps one door (its menu); /akun reads sesi_periksa before the learner's return and draws «Komputer ini» for a learner on a declared computer; the stale STAFF ONLY comment is gone."

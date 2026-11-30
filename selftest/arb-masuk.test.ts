@@ -21,6 +21,10 @@
  *   L76-S01   (C-9; Sharon B9; Daisy's ARB-KATA §L-76) PIN recovery: Sharon's line (lupa.pin.reset_sekolah) is shown
  *             once under EVERY refusal, rendered for each of the route's refusal codes and a broken connection, never
  *             conditioned on the code or on whether a reset happened (the component takes no code)
+ *   L147-S01  (C-9) the recovery email goes out in the language the person asked in: rendered with an EN context, the
+ *             subject, every frame and body sentence, the duration and lang="en" are English, and nothing Indonesian is
+ *             left; the ID context is unchanged; /masuk/lupa/kode reads the request's language (currentLocale) before
+ *             the work deferred with after(), and passes it to kirimKodePemulihan and kirimEmail; never from the account
  *   L113-A01  the same, over the running app: an email learner's /akun shows «Komputer ini» linking
  *             /perangkat?lanjut=%2Fakun, and the strip links /akun; a class card's /akun does not show the block
  */
@@ -61,6 +65,42 @@ end $tanam$;
 `;
 
 export const arbMasukTests: SelfTest[] = [
+  {
+    id: "L147-S01",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const { templatPemulihan } = await import(pathToFileURL(join(repoRoot, "src/components/email/identitas.ts")).href);
+      const { format } = await import(pathToFileURL(join(repoRoot, "src/lib/hle.ts")).href);
+      const teks = (h: string) => h.replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/\s+/g, " ");
+      const data = { kode: "482913", berlakuMenit: 60, nama: "Ani" };
+      const en = templatPemulihan(data, { asal: "https://app.pintarselalu.com", staging: false, locale: "en" });
+      const id = templatPemulihan(data, { asal: "https://app.pintarselalu.com", staging: false });
+      const e = (k: string) => t(k as HleEvent, "public", { locale: "en" });
+      const i = (k: string) => t(k as HleEvent, "public", { locale: "id" });
+      c.expect(en.subjek === e("email.pulih.subjek") && id.subjek === i("email.pulih.subjek"), `the subject: EN «${en.subjek}», ID «${id.subjek}»`);
+      const kunciEn = ["email.pulih.judul", "email.pulih.isi", "email.pulih.label", "email.pulih.bukan_anda", "email.pulih.alasan", "email.kode.halo",
+        "email.bingkai.merek", "email.bingkai.tidak_pernah", "email.bingkai.tanya"];
+      const tidakAda = kunciEn.filter((k) => !teks(en.html).includes(e(k)) || !en.teks.replace(/\s+/g, " ").includes(e(k)));
+      c.expect(tidakAda.length === 0, `the EN email lacks: ${tidakAda.join(", ")}`);
+      const masihId = kunciEn.filter((k) => i(k) !== e(k) && (teks(en.html).includes(i(k)) || en.teks.includes(i(k))));
+      c.expect(masihId.length === 0, `the EN email still says in Indonesian: ${masihId.join(", ")}`);
+      c.expect(teks(en.html).includes(format.durasi(3600, "en")) && !teks(en.html).includes(format.durasi(3600, "id")), "the EN email's duration is not English");
+      c.expect(/<html lang="en"/.test(en.html) && /role="article"[^>]*lang="en"/.test(en.html) && /<html lang="id"/.test(id.html), "the document's language is not the email's");
+      c.expect(kunciEn.every((k) => teks(id.html).includes(i(k))) && teks(id.html).includes(format.durasi(3600, "id")), "the ID email changed");
+      const rute = baca(repoRoot, "src/app/api/masuk/lupa/kode/route.ts");
+      const bahasa = rute.indexOf("await currentLocale()");
+      c.expect(bahasa > 0 && bahasa < rute.indexOf("mintaKodePemulihan(") && /kirimKodePemulihan\(s, locale\)/.test(rute),
+        "the route reads the request's language before the deferred work and passes it on");
+      const identitas = baca(repoRoot, "src/app/api/_email/identitas.ts");
+      const fn = identitas.slice(identitas.indexOf("export async function kirimKodePemulihan"), identitas.indexOf("\n}\n", identitas.indexOf("export async function kirimKodePemulihan")));
+      c.expect(/kirimKodePemulihan\(sasaran: \{ authUserId: string; nama: string \}, locale: Locale\)/.test(fn) && /kirimEmail\(\{[\s\S]*locale,/.test(fn),
+        "kirimKodePemulihan takes the language and gives it to kirimEmail");
+      c.expect(!/user_metadata|app_metadata|preferred|bahasa_akun|locale\s*=\s*.*(data|pengguna)/.test(fn), "the language is read from the account");
+      const kirim = baca(repoRoot, "src/app/api/_email/kirim.ts");
+      c.expect(/susun\(\{ asal: p\.asal, staging: p\.staging, \.\.\.\(locale \? \{ locale \} : \{\}\) \}\)/.test(kirim), "kirimEmail gives the template the language");
+      return c.verdict("renders the recovery email with an EN and an ID context and reads the route, kirimKodePemulihan and kirimEmail: the EN email is English throughout (subject, body, frame, duration, lang), the ID one unchanged; the language is the request's, read before the deferred work, never the account's");
+    },
+  },
   {
     id: "L76-S01",
     run: async ({ repoRoot }) => {
