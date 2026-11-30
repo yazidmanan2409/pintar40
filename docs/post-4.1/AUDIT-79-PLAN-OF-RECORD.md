@@ -568,3 +568,9 @@ Bob paces the work. The usage allowance is shared by every session.
   - **Fix:** a lint-only commit set, built locally by Second Eye. It is pushed only after journeys 46482723635 concludes, so one cycle covers any other defect.
   - **Root cause:** the local evidence for each row never included `npm run lint`, and no reviewer asked for it. Every development run was local by design (settle-before-acceptance), so the lint job ran for the first time at acceptance.
   - **Standing fix (Sharon, Bob):** the local evidence for every row includes `npm run lint`, next to tsc and the suites.
+- **19:04Z: journeys RED on f8187e32 too** (46482723635). Sent to Second Eye to fold into the same fix set, with no push until the go.
+  - **Journey B, S10:** the walk reads the class card's PIN from the /aktivasi list, which L-142 deliberately removed (the PIN is shown once, on the card sheet). S11 is blocked, and S22–S27 fail, probably as knock-on effects; S26 is checked separately.
+  - **Journey A, J2.20:** the three-wrong-PINs ending, changed by L-117. Either the walk or the product is wrong; Daisy rules on the wording.
+  - **Journey A, B5-W8:** a goto timeout on the lesson PDF page. Infrastructure or defect is to be shown by a local repro.
+  - **Root cause of the class:** the caller search covered workflows and scripts, but not the audit/ walks that read a changed screen. **Standing fix:** «callers» includes audit/*.mjs walks that read a changed screen.
+  - **Against AR-B's targets:** one acceptance cycle was the target, and two will be needed.
