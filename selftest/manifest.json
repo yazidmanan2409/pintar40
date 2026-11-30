@@ -7874,6 +7874,41 @@
       "proves": "AR-79 AR-B L-127 screen half, red first, selftest/arb-l127-layar.test.ts reads the source of the intake page: each same-name pair says mungkin_ganda.lahir or .tanpa with \u00abDua orang berbeda\u00bb and \u00abOrang yang sama: hapus baris {b}\u00bb (import_putuskan_pasangan), a decided pair \u00abPilihan ini dicatat.\u00bb, mungkin_ganda.sisa above \u00abYa, catat orang-orang ini\u00bb which waits for it, and \u00ab\u00b7 dikonfirmasi berbeda\u00bb in the names list."
     },
     {
+      "id": "L151-D01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts executes against the migrations, rolled back: persons.display_name refuses every kind of character in the set (C0, DEL, C1, U+061C, U+200E/F, U+202A-E, U+2066-9, U+200B-D, U+2060, U+FEFF, U+00AD, U+180E, U+2028/9) on insert and on rename, and keeps real names and an anonymised id."
+    },
+    {
+      "id": "L151-D02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts executes against the migrations, rolled back: nama_kanonik gives null and the intake refuses the row for a bidi or zero-width name."
+    },
+    {
+      "id": "L151-D03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts executes against the migrations, rolled back: a name with digits or markup is flagged, not refused, listed in the preview with the count left; import_confirm is held NAMES_UNCHECKED until the admin's audited import_benarkan_nama, which refuses a teacher and a row nobody flagged."
+    },
+    {
+      "id": "L151-D04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts executes against the migrations, rolled back: the plants (the CHECK dropped; import_row_problems as 20270128120000 left it) each let a bad name through, caught and undone."
+    },
+    {
+      "id": "L151-D05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts reads the catalogue, rolled back: the persons CHECK, nama_kanonik and import_row_problems all call nama_bersih."
+    },
+    {
+      "id": "L151-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts builds the email kirimEmail sends (susunPesan) through a stream transport: the text part states charset=utf-8 and carries \u00abCitra 123 <b>\u00bb as written, the HTML part encoded."
+    },
+    {
+      "id": "L151-S02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts exercises src/lib/ekspor-aman.ts selAman (= + - @ TAB CR prefixed, RFC 4180 quoting) and reads src: every CSV or spreadsheet writer calls it or is listed with why it carries no person data."
+    },
+    {
       "id": "L155-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-155 static, selftest/arb-l155.test.ts, reads the catalogue (pg_proc prosrc): no function but the helper itself reads memegang_peran_staf, and every one of the twelve card-context functions reads boleh_kartu_kelas."
