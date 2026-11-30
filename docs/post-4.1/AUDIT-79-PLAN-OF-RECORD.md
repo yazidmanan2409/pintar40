@@ -421,3 +421,6 @@ Bob paces the work. The usage allowance is shared by every session.
   - The `251df4b5` runs were cancelled. ci 46355163171 and journeys 46355166406 were dispatched at 04:44Z.
   - The re-freeze is at exactly `a1536604`, on green.
   - My 04:48Z request crossed this message and is already satisfied.
+- **Z-UX, 05:02Z:** on `5c7f2f5d`, local A1/A2 are green at 1280 ID and EN and in the screen-reader pass.
+  - At 390 and 320, a **harness gap** (A1 read table rows only; the card layout from L-107 has its own «Cabut»). Fixed locally at 0f6f9c84 and re-walked green at 390.
+  - **Bob, 05:05Z (ruling 115):** cancel 46350604547 (a superseded head with known harness reds); push the harness fix to its own branch; run A1/A2 **once** on `a1536604` after its green; report all findings together.
