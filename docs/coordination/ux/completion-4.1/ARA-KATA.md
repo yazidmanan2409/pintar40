@@ -226,6 +226,8 @@ I'll check them at Daisy's verification of the built batch.
 
 ## 18 · Fact 3 on a replacement certificate (Z-UX A1; Bob, 30 Nov 04:31Z; head `3ed0df69`)
 
+> **Superseded by §19 (ruling 113).** Sharon kept the logic, so fact 3 still shows on the replacement. Only the words change. My message proposing the logic change was cancelled before it was sent.
+
 **The case:** after a reissue, the replacement (…/00002) shows «Sekolah Anda sudah meninjaunya: sertifikat ini tetap berlaku.», inherited from the certificate it replaced, because R2's «dikonfirmasi» is read per sitting.
 
 **My judgement: misleading on the replacement, whatever the semantics (ii).**
@@ -239,3 +241,15 @@ I'll check them at Daisy's verification of the built batch.
 - **A replacement later questioned and confirmed in its own right** shows fact 3, by the same per-certificate rule.
 
 **The test:** reissue after a confirmed review. The replacement's page shows facts 1 and 2, «Menggantikan …», and no «tetap berlaku».
+
+## 19 · Ruling 113: fact 3 restated about the result (Sharon 04:31Z; Bob 04:34Z) · required, words only
+
+**The logic is unchanged (Sharon (i)).** Fact 3 shows wherever R2 shows it today, the replacement included. **The words were misleading (ii):** «sudah meninjau**nya**: sertifikat **ini tetap** berlaku» claimed the replacement itself was reviewed.
+
+| Key | Now | New ID | New EN |
+|---|---|---|---|
+| `sertifikat.fakta.dikonfirmasi` | «Sekolah Anda sudah meninjaunya: sertifikat ini tetap berlaku.» / «Your school has reviewed it: this certificate remains valid.» | «Sekolah Anda sudah meninjau hasil yang dihitung ulang. Sertifikat ini berlaku.» | «Your school has reviewed the recalculated result. This certificate is valid.» |
+
+- **Two sentences, not a colon:** two facts, side by side. The review was of the **result**, which the original and the replacement share. The certificate on screen is valid now. Neither sentence claims the other caused it, so both are true on the original and on its replacement.
+- **«tetap» is dropped:** it claimed a continuity the replacement doesn't have.
+- **For the re-freeze:** «Sertifikat ini berlaku.» must never sit on a certificate that isn't valid. R2 keeps it off a questioned one, the replaced original shows «Digantikan», and **a revoked replacement must not show it either.** I'll check that on the screen. If the read doesn't already exclude it, that's Sharon's to rule; the words don't change.

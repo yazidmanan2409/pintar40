@@ -204,3 +204,4 @@
 - 30 Nov 03:58Z · Second Eye: AR-A refrozen at 5c7f2f5d (Sharon R1, R2; SQL only). → Verification PASS (§16). One non-blocking note: a non-score pass failure gives «n dari n soal · Belum lulus»; I recommend (a), the count without a verdict, or leaving it.
 - 30 Nov 04:22Z · Second Eye: ruling 112 takes §16 (a) into AR-A; the new key fakta.dihitung_ulang_jumlah at 3ed0df69. → Words confirmed (§17).
 - 30 Nov 04:31Z · Bob: Z-UX A1, the replacement inherits «sudah meninjaunya … tetap berlaku». → §18: misleading on the replacement; no new words; fact 3 is per certificate; facts 1 and 2 stay.
+- 30 Nov 04:34Z · Bob: Sharon (i) logic right, (ii) words misleading; ruling 113 fixes it in AR-A. → §19: fakta.dikonfirmasi restated about the result; §18 superseded; my 04:35 message cancelled.
