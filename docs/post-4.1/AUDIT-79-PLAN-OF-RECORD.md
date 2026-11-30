@@ -297,3 +297,10 @@ Bob paces the work. The usage allowance is shared by every session.
   - (c) The replaceState case is not needed; the bare-address case is required.
   - F06-S01: met.
   - Second Eye may freeze on green ci and journeys. Sent at 00:55Z.
+- **Crossing 2, 00:54–00:57Z.** My stale 00:51Z relay reached Second Eye before the hold. It pushed `898649fd` (the pin re-added), then reverted it without a rewrite.
+  - Head **`64243877`**: Bob verified that its tree equals `4f77bd34` (`git diff` empty, 01:00Z).
+  - Runs cancelled with no conclusion:
+    - `4f77bd34`: 46330816590 and 46330819527;
+    - `898649fd`: 46331721796 and 46331725409.
+  - Fresh ci and journeys on `64243877` were dispatched at about 00:56Z.
+  - (c) confirmed: S21j's product case runs on the bare address.

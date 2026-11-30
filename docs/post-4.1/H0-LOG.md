@@ -20,3 +20,4 @@
 
 The waste is **stale messages, not only many messages.** This leads to P2 in PROPOSAL-3.
 - 30 Nov 00:45–00:51Z: **crossing** (AR-A S21j). Sharon's ruling and Second Eye's build passed each other, and Bob relayed the stale ruling at 00:51Z. Rework: one hold message plus one reconciliation request. With a direct line plus P2, Sharon would have seen `4f77bd34` before ruling.
+- 30 Nov 00:54Z: **crossing 2**, a consequence of the 00:51Z stale relay. Rework: one commit plus a revert, and two pairs of cancelled CI runs (about one CI cycle lost). Root cause: Bob relayed a ruling without checking the head it assumed (a P2 failure on Bob's side).
