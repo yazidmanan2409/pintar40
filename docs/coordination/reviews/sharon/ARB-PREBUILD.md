@@ -526,3 +526,36 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
 - With 0 matches, 316's own step 0 will pass on staging. The CHECK lands on clean data, and nothing awaits the owner's decision.
 - 316 was corrected afterwards (now sha256 `87f81e2f…`), but the step 0 block and the class are unchanged, so this count still applies.
 - It goes into the promotion's BEFORE.
+
+### Staging step 0 and BEFORE queries for AR-B, queued for Bob's morning batch (2026-11-30 ~13:35Z)
+These are read-only, counts only, with no names. I did not query staging myself. 317 and 318 follow when I've reviewed them.
+
+```sql
+-- 313 (ai_permintaan): every row the new constraints would refuse must be 0 AFTER the migration's own updates.
+-- Before: counts as they stand, and each predicate the migration fixes or the constraints refuse.
+select count(*) as total,
+       count(*) filter (where hasil is not null) as terminal,
+       count(*) filter (where hasil is not null and selesai_at is null) as terminal_tanpa_selesai,  -- the update sets these
+       count(*) filter (where hasil is not null and hasil <> 'DRAFTED' and tujuan is not null) as tolak_dengan_tujuan, -- the update clears these
+       count(*) filter (where hasil = 'REFUSED_ENTITLEMENT') as refused_entitlement,              -- expect 0
+       count(*) filter (where hasil is not null and hasil not in ('DRAFTED','ALLOWANCE_EXHAUSTED','PLATFORM_CEILING',
+         'NOT_ENTITLED','REFUSED_PERSONAL_DATA','PROVIDER_FAILED','PROVIDER_UNAVAILABLE','TEXT_CHANGED','TIMED_OUT',
+         'INVALID_OUTPUT')) as hasil_di_luar_daftar,                                                 -- expect 0
+       count(*) filter (where hasil is null and tujuan is null) as terbuka_tanpa_tujuan,           -- expect 0 (tolak_tanpa_isi)
+       count(*) filter (where hasil = 'DRAFTED' and tujuan is null) as drafted_tanpa_tujuan        -- expect 0 (tolak_tanpa_isi)
+  from public.ai_permintaan;
+-- 314: (already read: STUDENT role_assignments 0 at 09:47:50Z.) BEFORE of the new table's source:
+select count(*) as role_assignments_total, count(*) filter (where role = 'STUDENT') as student from public.role_assignments;
+-- 315 and 316: the new tables don't exist before. AFTER expects person_nis = 0, import_pasangan = 0, import_nama_benar = 0.
+-- 316 step 0: already read, 0 of 1,580 (13:03:01Z), and the migration repeats it.
+select count(*) as persons_total from public.persons;
+```
+
+- **Expected:**
+  - `refused_entitlement`, `hasil_di_luar_daftar`, `terbuka_tanpa_tujuan` and `drafted_tanpa_tujuan` are all **0**.
+  - **If any of them is not 0, 313 would fail on staging, or need an owner decision.** In that case, stop before the merge.
+  - The other counts are the BEFORE, against which the AFTER is checked.
+- **AFTER, once migrated:**
+  - `ai_permintaan`: the same total; `terminal_tanpa_selesai` = 0; `tolak_dengan_tujuan` = 0.
+  - `person_nis`, `import_pasangan` and `import_nama_benar` all exist, each with 0 rows.
+  - `persons_total` and `role_assignments_total` unchanged.
