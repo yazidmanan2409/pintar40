@@ -501,3 +501,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - Sent to Sharon for the promotion verdict. Main ci 46375641545 is running.
 - **Sharon, 07:47Z: the AR-A staging promotion 311→312 PASSES.** It rests on Bob's BEFORE/AFTER, staging 46375641610 (her own API read) and a code read; the migration writes no data.
   - **AR-A closes on staging when main ci 46375641545 is green** (checked at 08:19Z).
+- **Daisy, 07:58Z: AR-C words before code** (`ux-1/daisy-experience` 6582a86c, ARC-KATA §1–§12; §13 waits for the walk).
+  - Carried into AR-C: AR-A's `sertifikat.fakta.keputusan.BELUM` EN «Not passed» → the binding «Not passed yet» (AR-C owns the verdict words).
+  - Open for the builder in AR-C: confirm that a schedule close scores the saved answers.
+- **Tooling, 07:5xZ:** GitHub is now reached via `gh api` (REST) only; the MCP GitHub tools are retired.
