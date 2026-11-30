@@ -462,3 +462,15 @@ I'll judge the captures when they come.
   - **Fix:** «Akun saya» goes **before** the pair: «Akun saya · Bukan akun Anda? Keluar».
   - At ≤360 px, «Akun saya» takes its own line (or sits beside «Bantuan»), and «Bukan akun Anda? Keluar» stay together on the next.
   - No words change. The link and «Komputer ini» on /akun hold (`k2-akun`).
+- **L-113: closed (`44bf1a86`, 1280 and 320 seen).**
+  - At 1280: «Akun saya · Bukan akun Anda? [Keluar]».
+  - At 320: «Akun saya» on its own line, and the pair together on the next.
+  - **For AR-H (the REFLEKSI 320 note):** the learner bar at 320 is now three rows above the tabs. AR-H's 320 pass should fold «Akun saya» beside «Bantuan» to win one back. That isn't AR-B's.
+
+## AR-B: Daisy PASS at `44bf1a86` (30 Nov 18:12Z)
+
+Every word and screen row is PASS:
+- L-112/114, L-154/155, L-127, L-151, L-142, L-134;
+- L-160, L-115, L-116, L-117, L-76, L-147, L-99, L-113.
+
+The non-blocking notes for AR-G and AR-H are recorded above. **My FINAL PASS follows on the frozen sha**, after acceptance.
