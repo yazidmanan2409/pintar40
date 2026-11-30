@@ -166,6 +166,10 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 - **Daisy's word list** (`2f5a6ac8` §2) is the binding text: one name each for L-17 to L-25 (e.g. kesempatan = attempt, pengerjaan = sitting, never «session»; murid, not «Peserta»; tahun ajaran «2026/2027»); the verdict words per `bersertifikasi`: Lulus / Belum lulus / Belum dapat ditentukan when certifying, Mencapai target / Belum mencapai target otherwise, with staff adding the figure after the word.
 - **L-31 (principle 4):** a response-time promise is made only where a fact supports it (ruling 90's lesson).
 - **Assertion:** a static check that every visible string on the changed pages comes from the lookup, in both ID and EN.
+- **Carried from AR-A (Daisy, ARA-KATA §15–§20, 95b18269; ruling 115):**
+  - O-1: the certificate page's confirmed line first, one fact per line;
+  - O-2: the certificate number on each learner-list row;
+  - O-3: leave the unlabelled new number unless O-2 is taken.
 - **R-3 (§0a):** on `/pimpinan` and `/dekan/ringkasan`, the empty sections are short, and the non-empty ones keep their method text and figures unchanged.
 
 ### AR-H · Layout and accessibility (its own verification)

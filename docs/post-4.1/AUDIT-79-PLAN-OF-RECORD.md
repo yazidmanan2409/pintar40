@@ -438,3 +438,10 @@ Bob paces the work. The usage allowance is shared by every session.
   - walks the dependent screens on `a72203d8`, L-112 first;
   - writes one pre-build plan, sent directly to Sharon (pre-build) and to Daisy (words).
   - No code and no runs; the build starts on Sharon's pre-build PASS.
+- **Daisy, 05:33Z: AR-A PASS at the freeze `a1536604`** (`ux-1/daisy-experience` 95b18269, ARA-KATA §16–§20).
+  - Every word is in hle.ts.
+  - The override page is true (the count alone, no verdict, no integrity hint).
+  - Ruling 113's words show only on a valid replacement in force.
+  - **Stated limit:** the override page was judged from the code and ARA-A01's page assertions; there is no capture of it.
+  - O-1 to O-3 are carried to **AR-G**.
+- **Open before the owner's request: Z-UX A1/A2 only.**
