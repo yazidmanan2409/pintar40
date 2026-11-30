@@ -1,0 +1,32 @@
+{
+  "sumber": "ARC-KATA.md (7df0b1ce) + kata-terlarang v2; exact strings expected in hle.ts once each row lands",
+  "kunci": {
+    "hasil.dikoreksi": ["Hasil ini dihitung ulang karena penilaian soal diperbaiki. Hasil asli tetap tersimpan.", "This result was recalculated because the marking of its assessment was corrected. The original result is kept."],
+    "sertifikat.fakta.keputusan.BELUM": ["Belum lulus", "Not passed yet"],
+    "hasil.target.tercapai": ["Mencapai target.", "Reached the target."],
+    "hasil.target.belum": ["Belum mencapai target.", "Not yet at the target."],
+    "mengajar.murid1.gerbang": ["Belum lulus · soal penting belum tepat (target {p})", "Not passed yet · an important question is not right yet (target {p})"],
+    "mengajar.murid1.gerbang_tak_diketahui": ["Belum dapat ditentukan (target {p})", "Can't be decided yet (target {p})"],
+    "mengajar.ulang.tak_diketahui": ["Hasilnya belum dapat ditentukan.", "The result can't be decided yet."],
+    "kesempatan.baris.hasil_tak_diketahui": ["hasil terakhir {hasil} (target {target}): belum dapat ditentukan", "last result {hasil} (target {target}): can't be decided yet"],
+    "kesempatan.baris.hasil_gerbang": ["hasil terakhir {hasil} (target {target}): Belum lulus · soal penting belum tepat", "last result {hasil} (target {target}): Not passed yet · an important question is not right yet"],
+    "hasilbelajar.sertifikat": ["Sertifikat bab yang sudah lulus ada di Sertifikat.", "The certificates of the chapters you have passed are in Certificates."],
+    "hasilbelajar.semua_capai": ["Semua bab yang selesai sudah lulus atau mencapai target.", "Every finished chapter has passed or reached its target."],
+    "hasilbelajar.capai": ["{n} dari {m} bab yang selesai sudah lulus atau mencapai target.", "{n} of {m} finished chapters have passed or reached their target."],
+    "hasilbelajar.belum_ditentukan": ["{k} bab yang selesai belum dapat ditentukan.", "{k} finished chapters can't be decided yet."],
+    "hasil.ulang_berjalan": ["Kesempatan ke-{m} sedang berjalan. Hasil di bawah ini dari Kesempatan ke-{n}.", "Attempt {m} is in progress. The result below is from Attempt {n}."],
+    "mengajar.kesempatan.berlaku": ["Hasil yang berlaku", "Result in force"],
+    "mengajar.kesempatan.sebelumnya": ["Kesempatan sebelumnya ({n})", "Earlier attempts ({n})"],
+    "hasil.ulang_disetujui": ["Kesempatan berikutnya sudah disetujui.", "Your next attempt has been approved."],
+    "hasil.diakhiri_guru": ["{instrumen} ini diakhiri oleh guru Anda pada {waktu}. Jawaban yang sudah tersimpan dinilai.", "Your teacher ended this {instrumen} at {waktu}. The answers already saved were scored."],
+    "siklus.kartu.mulai_lagi": ["Anda dapat memulai lagi selama jadwalnya masih terbuka.", "You can start again while the schedule is still open."],
+    "siklus.di.penguasaan_berjalan": ["Uji Penguasaan sedang berjalan", "The Mastery Check is in progress"],
+    "rekomendasi.dari.pemetaan": ["Saran dari Pemetaan Awal", "Suggested by the Initial Mapping"],
+    "rekomendasi.dari.penguasaan": ["Saran dari Uji Penguasaan, Kesempatan ke-{n}", "Suggested by the Mastery Check, Attempt {n}"],
+    "siklus.ditutup_pukul": ["Ditutup pukul {jam} {zona} (sisa {durasi})", "Closes at {jam} {zona} ({durasi} left)"],
+    "pengerjaan.sisa_jadwal": ["Sisa waktu {durasi}", "Time left: {durasi}"],
+    "pengerjaan.sisa_lima": ["Sisa 5 menit. Jawaban yang sudah tersimpan tetap dinilai.", "5 minutes left. Answers already saved are still scored."],
+    "atur.tanpa_batas": ["Tanpa batas waktu · jadwal ditutup {tanggal}", "No time limit · the schedule closes {tanggal}"]
+  },
+  "catatan": "The split verdict keys (siklus.putusan.*) and siklus.target.lanjut_belum's two variants are checked by reading, because their key names are the builder's."
+}

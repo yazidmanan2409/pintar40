@@ -150,3 +150,8 @@
 ## 13 · Second Eye's walked strings
 
 *Pending AR-C's walk.* Each walked string is matched against §1–§12, and anything not covered gets words before code.
+
+## How I check AR-C as it lands (30 Nov 23:00Z, the owner's word via Bob)
+
+- **Words:** `alat/periksa-kata.py` against `alat/arc-harapan.json` (26 keys from §1–§12) checks `ar79/ar-c`'s `hle.ts` in seconds, on every push I'm told of. Baseline at `3e48e03a`: 0 the same, 13 still to change, 13 still to add.
+- **Screens:** any row that changes the learner strip or a result page needs captures at **1280, 390 and 320** before I PASS it (the L-113 lesson).
