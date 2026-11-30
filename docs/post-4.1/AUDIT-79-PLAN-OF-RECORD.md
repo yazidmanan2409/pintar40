@@ -407,3 +407,8 @@ Bob paces the work. The usage allowance is shared by every session.
   - the logic is correct (the review is of the sitting's result, and a reissue never recalculates);
   - **the words are misleading**: «sudah meninjauNYA … sertifikat INI TETAP berlaku» implies the replacement was reviewed.
   - **Ruling 113: fixed within AR-A.** Daisy restates `sertifikat.fakta.dikonfirmasi` about the result (one hle key, ID and EN, no logic). Sent to Daisy and Second Eye at 04:34Z; the re-freeze waits for it.
+- **Daisy, 04:37Z: the ruling-113 words** (`ux-1/daisy-experience` d6f8da1b, ARA-KATA §19).
+  - ID: «Sekolah Anda sudah meninjau hasil yang dihitung ulang. Sertifikat ini berlaku.» EN: «Your school has reviewed the recalculated result. This certificate is valid.»
+  - Because the line now asserts validity, **Second Eye walks it** before the re-freeze: it must never show on a revoked certificate (including a revoked replacement), or on a replaced one opened explicitly.
+    - If it is already excluded: a test per case.
+    - If not: Sharon rules, and the words stay.
