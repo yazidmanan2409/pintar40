@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { type NextRequest } from "next/server";
+import { alihkan } from "@/app/api/aktifkan/_jawab";
 import { createClient } from "@supabase/supabase-js";
 import { publicSupabaseAnonKey, publicSupabaseUrl } from "@/lib/env";
 import { supabaseServer } from "@/lib/supabase/server";
@@ -27,25 +28,25 @@ export async function POST(request: NextRequest) {
   const back = new URL("/evaluasi", request.url);
   if (!personaId) {
     back.searchParams.set("galat", "1");
-    return NextResponse.redirect(back, { status: 303 });
+    return alihkan(back);
   }
 
   const caller = await supabaseServer();
   const { data: { user } } = await caller.auth.getUser();
-  if (!user) return NextResponse.redirect(new URL("/masuk", request.url), { status: 303 });
+  if (!user) return alihkan(new URL("/masuk", request.url));
 
   // The evaluator gate is the DATABASE's, asked under the evaluator's own
   // token, before anything is minted. A non-evaluator never reaches the mint.
   const { error: hubError } = await caller.rpc("evaluation_hub");
   if (hubError) {
     back.searchParams.set("galat", "1");
-    return NextResponse.redirect(back, { status: 303 });
+    return alihkan(back);
   }
   const { data: me } = await caller.from("my_profile").select("person_id").maybeSingle();
   const evaluatorPersonId = me?.person_id as string | undefined;
   if (!evaluatorPersonId) {
     back.searchParams.set("galat", "1");
-    return NextResponse.redirect(back, { status: 303 });
+    return alihkan(back);
   }
 
   const service = supabaseService();
@@ -54,20 +55,20 @@ export async function POST(request: NextRequest) {
   const personaPersonId = personaRows?.[0]?.person_id as string | undefined;
   if (!personaPersonId) {
     back.searchParams.set("galat", "1");
-    return NextResponse.redirect(back, { status: 303 });
+    return alihkan(back);
   }
   const { data: accountRows } = await service
     .from("accounts").select("auth_user_id").eq("person_id", personaPersonId).limit(1);
   const personaAuthUserId = accountRows?.[0]?.auth_user_id as string | undefined;
   if (!personaAuthUserId) {
     back.searchParams.set("galat", "1");
-    return NextResponse.redirect(back, { status: 303 });
+    return alihkan(back);
   }
   const { data: personaUser } = await service.auth.admin.getUserById(personaAuthUserId);
   const email = personaUser?.user?.email;
   if (!email) {
     back.searchParams.set("galat", "1");
-    return NextResponse.redirect(back, { status: 303 });
+    return alihkan(back);
   }
 
   // MINT. The persona has no password — the seed gives it none and
@@ -77,7 +78,7 @@ export async function POST(request: NextRequest) {
   const hashedToken = link?.properties?.hashed_token;
   if (!hashedToken) {
     back.searchParams.set("galat", "1");
-    return NextResponse.redirect(back, { status: 303 });
+    return alihkan(back);
   }
   // persistSession:false and autoRefreshToken:false are the control, not
   // hygiene: this client must be incapable of keeping or renewing what it gets.
@@ -88,7 +89,7 @@ export async function POST(request: NextRequest) {
   const accessToken = verified?.session?.access_token;
   if (!accessToken) {
     back.searchParams.set("galat", "1");
-    return NextResponse.redirect(back, { status: 303 });
+    return alihkan(back);
   }
   // The refresh token is present in `verified.session` and is deliberately never
   // destructured, stored, returned or logged. Reading it is the renewal path
@@ -106,12 +107,12 @@ export async function POST(request: NextRequest) {
   });
   if (assumeError) {
     back.searchParams.set("galat", "1");
-    return NextResponse.redirect(back, { status: 303 });
+    return alihkan(back);
   }
 
   // the evaluator's own session is set aside, unchanged, to be put back when they leave (not lost: ADR-0020's
   // «exit to the Hub, then assume»; owner, Batch 5 promotion gate)
   await sisihkanSesiPenilai();
   await writePersonaSessionCookie(accessToken, expiresAt);
-  return NextResponse.redirect(new URL("/", request.url), { status: 303 });
+  return alihkan(new URL("/", request.url));
 }

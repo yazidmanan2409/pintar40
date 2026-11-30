@@ -273,7 +273,8 @@ export async function proxy(request: NextRequest) {
 
   if (!user && !isPublic) {
     if (path.startsWith("/api/")) {
-      return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
+      // AR-B L-142 (Sharon B2): an /api refusal is no-store like the route's own answers, the secret-bearing ones included
+      return NextResponse.json({ error: "unauthenticated" }, { status: 401, headers: { "cache-control": "no-store" } });
     }
     const url = request.nextUrl.clone();
     url.pathname = "/masuk";

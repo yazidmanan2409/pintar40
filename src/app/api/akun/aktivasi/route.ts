@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { jawab } from "@/app/api/aktifkan/_jawab";
+import { asalSendiri } from "@/lib/kartu-masuk";
 import { randomInt } from "node:crypto";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseService } from "@/lib/supabase/service";
@@ -46,18 +47,22 @@ type Body = {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function POST(request: Request) {
+  // AR-B L-142 (case decision, ruling 117): a request from another origin makes nothing, as kartu-kelas refuses it
+  if (!asalSendiri(request.headers, process.env.NEXT_PUBLIC_APP_URL ?? null)) {
+    return jawab({ status: 403, body: { ok: false, error: "refused" } });
+  }
   const body = (await request.json().catch(() => null)) as Body | null;
-  if (!body?.mode) return NextResponse.json({ ok: false, error: "mode" }, { status: 400 });
+  if (!body?.mode) return jawab({ status: 400, body: { ok: false, error: "mode" } });
 
   const caller = await supabaseServer();
   const { data: { user } } = await caller.auth.getUser();
-  if (!user) return NextResponse.json({ ok: false, error: "unauthenticated" }, { status: 401 });
+  if (!user) return jawab({ status: 401, body: { ok: false, error: "unauthenticated" } });
 
   const email = String(body.email ?? "").trim().toLowerCase();
   const service = supabaseService();
 
   if (body.mode === "NEW_PERSON") {
-    if (!email) return NextResponse.json({ ok: false, error: "email" }, { status: 400 });
+    if (!email) return jawab({ status: 400, body: { ok: false, error: "email" } });
     if (!(await sasaranDalamKonteks({ platform: true }))) return lainKonteks();
     const { data: name, error } = await caller.rpc("authorize_new_person", {
       p_display_name: body.display_name ?? "", p_email: email,
@@ -67,11 +72,11 @@ export async function POST(request: Request) {
       email, email_confirm: true, user_metadata: { display_name: name },
     });
     if (created) return gagalBuat(created);
-    return NextResponse.json({ ok: true, mode: body.mode });
+    return jawab({ status: 200, body: { ok: true, mode: body.mode } });
   }
 
   const person = String(body.person_id ?? "");
-  if (!UUID.test(person)) return NextResponse.json({ ok: false, error: "person_id" }, { status: 400 });
+  if (!UUID.test(person)) return jawab({ status: 400, body: { ok: false, error: "person_id" } });
   if (!(await sasaranDalamKonteks({ sekolah: await sekolahOrang(person), atauPlatform: true }))) return lainKonteks();
   const authorize = async (kind: "EMAIL" | "CLASSROOM_CARD", address: string, card: string | null) => {
     const { data, error } = await caller.rpc("authorize_account_activation", {
@@ -88,10 +93,10 @@ export async function POST(request: Request) {
       email, email_confirm: true, user_metadata: { display_name: row.display_name },
     });
     if (created) return gagalBuat(created);
-    return NextResponse.json({ ok: true, mode: body.mode });
+    return jawab({ status: 200, body: { ok: true, mode: body.mode } });
   }
 
-  if (body.mode !== "CLASSROOM_CARD") return NextResponse.json({ ok: false, error: "mode" }, { status: 400 });
+  if (body.mode !== "CLASSROOM_CARD") return jawab({ status: 400, body: { ok: false, error: "mode" } });
   // CLASSROOM_CARD: a fresh number until one is free, each one granted before
   // it is created; the PIN leaves once and is never stored
   for (let attempt = 0; attempt < 5; attempt++) {
@@ -103,12 +108,12 @@ export async function POST(request: Request) {
       email: cardEmail(card), password: deriveCardSecret(card, pin), email_confirm: true,
       user_metadata: { display_name: row.display_name },
     });
-    if (!created) return NextResponse.json({ ok: true, mode: body.mode, card, pin });
+    if (!created) return jawab({ status: 200, body: { ok: true, mode: body.mode, card, pin } });
     if (!/already|exists|registered/i.test(created.message)) {
       return gagalBuat(created);
     }
   }
-  return NextResponse.json({ ok: false, error: "create_failed" }, { status: 409 });
+  return jawab({ status: 409, body: { ok: false, error: "create_failed" } });
 }
 
 /**
@@ -119,17 +124,17 @@ export async function POST(request: Request) {
 function refused(fn: string, error: { code?: string | null; message?: string | null } | null) {
   const ref = rujukan();
   console.error(`[aktivasi ${ref}] ${fn} refused`, error?.code, error?.message);
-  return NextResponse.json({ ok: false, error: "refused", ref }, { status: 403 });
+  return jawab({ status: 403, body: { ok: false, error: "refused", ref } });
 }
 
 function gagalBuat(created: { code?: string | null; status?: number; message?: string | null }) {
   const ref = rujukan();
   console.error(`[aktivasi ${ref}] auth.admin.createUser failed`, created.code ?? created.status, created.message);
   // S-15: an address already registered is said apart from an outage or a limit (galatBuat)
-  return NextResponse.json({ ok: false, error: galatBuat(created), ref }, { status: 409 });
+  return jawab({ status: 409, body: { ok: false, error: galatBuat(created), ref } });
 }
 
 /** §2.11: the target is outside the working context; the route's own word, and nothing was asked. */
 function lainKonteks() {
-  return NextResponse.json({ ok: false, error: "CONTEXT_OTHER_PLACE" }, { status: 409 });
+  return jawab({ status: 409, body: { ok: false, error: "CONTEXT_OTHER_PLACE" } });
 }
