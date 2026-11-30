@@ -66,3 +66,16 @@
 - **The stated limit is accepted:** eslint reads a partly staged file as it stands on disk, not the index blob. Since this is an early warning and ci decides, it's acceptable.
 - **SEC-G03's method:** it runs the hook as it is on disk, in a throwaway worktree with `node_modules` symlinked in, across 5 cases, then removes and prunes the worktree.
 - **Local evidence (the builder's):** lint exit 0, with 0 errors and the same 19 warnings as main; tsc clean; the static set at 1041/0. There is no ci on the branch yet. required: ci green on AR-C's freeze head.
+
+## Row 6: MET on code (red 974ea005 ARC-K01, red d9b5ff44 ARC-K02, fix a97fe30c, captures e424ba02) (2026-11-30 ~23:55Z)
+- **The scope:** 17 files, words and logic only.
+  - **No file under `supabase/`, `.github`, `CLAUDE.md`, `.claude`, `src/app/api` or `src/proxy.ts`** (checked with git diff 3e48e03a..e424ba02).
+  - No migration, RPC, grant or route.
+- **`putusan()`** (`siklus.ts:313`) is a pure function over the sitting's own outcome and its own `bersertifikasi`. It returns one verdict word, or null when the result is diagnostic or can't be told.
+  - Its callers use **the read they already make** (`engine.outcome(post_session)`), with no new read and no new id.
+  - **Which sitting is read is row 1's subject.** Today `post_session` can be an open retake, and row 1 moves the home and result page onto the result in force, under the static plant I required. So nothing here widens a read.
+- **L-14 on Hasil Belajar:** a counting change only.
+- **ARC-K01** enforces Daisy's `kata-terlarang.json` over `hle.ts`: AR-A, AR-B and AR-C rules fail the build, later batches report only. The words are Daisy's.
+- **The restated pins (M3-K01, LAPORAN-MURID-01, C1W-K02 and Z-K01-02) are accepted,** as stated. The D2-R certifying row is unchanged.
+- **Callers:** `journey.mjs` S21d is restated and passes locally. No workflow or script reads these words, and no route changed.
+- **Evidence (the builder's local runs; I read `putusan` and the scope):** lint 0 errors, tsc clean, static 1043/0, sweep 1407/0, app 234/1 (F22-K06), journey B 82 PASS plus BD11 (environment).
