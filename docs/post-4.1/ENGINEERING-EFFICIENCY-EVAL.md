@@ -130,6 +130,11 @@ On `claude/eng-skills` (`ecf2b5cc`, from main `0c155a5c`), **not merged**:
   - **Session recovery:** the tool calls and files read before the first useful action after a resume.
   - **Engineering consistency:** the governance errors per change (a premature «green», an unread ruling, an unswept dependent screen).
   - **Reduced rework:** the freeze re-dos and review rounds per change. CI-1b and CI-2 are the before-adoption baseline.
+- **CI side effects (owner, 30 Nov): CI-W54322 checked.**
+  - The skills' only CI change, `guard-scan`, runs on its own runner with no Docker, and cannot cause the port clash.
+  - The clash predates the adoption (9 Oct onwards; the 26 Nov case was on a branch without the skills).
+  - Recorded rate: before, about 1 per 37 ci runs (a lower bound); after, 1 in 12 runs (one event, not significant).
+  - This is counted to 10 Dec. Detail: COMMON-CAUSES §9.
 - Results go into this file at two weeks, and the decision follows the numbers: keep, trim or remove each skill.
 
 ## 4 · Measurement limits

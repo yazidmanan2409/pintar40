@@ -239,3 +239,24 @@ Three test faults went red tonight. Each was a test depending on something it di
 **The lesson:** a passing run is evidence only for the order, time and data it ran with. Tests pin each of these or are independent of them. (Also: a run result is quoted only from the API's conclusion, plan of record §3d.)
 
 - **CI-W54322 recurrence, 30 Nov 02:55Z** (ci 46341969848 on `ar79/ar-a` `5c7f2f5d`): bob50, d2r and zr1 failed «Start stack» with 0.0.0.0:54322 already in use, and the retry failed the same way. One permitted re-run. Still OPEN as a test-reliability item.
+
+- **CI-W54322 and Agent Skills (owner's question, 30 Nov; a desk check from the records and the API, with no new workstream).**
+  - **No direct contribution.**
+    - PR #34 (`2c96bdd2`) changed one CI file: it added the `guard-scan` job and made `verdict` depend on it.
+    - `guard-scan` runs on its own runner with checkout, node and a file scan only: no Docker and no stack, so it cannot hold port 54322.
+    - The jobs that fail (red-case, selftest, journeys) and the local-stack action are unchanged. That action was last changed on 7 Nov (`ab9e00a6`, the retry).
+    - AR-A's head changes no `.github` file.
+  - **No indirect contribution found.**
+    - Each GitHub-hosted job gets a fresh VM, so an added job shares no ports with another.
+    - The engineering workflow changes (H0 counting, P1/P2) change messages, not CI.
+  - **It predates the adoption by seven weeks.** Recorded occurrences, all before 26 Nov 07:58Z:
+    - 9 Oct, ci 37917925527 (run #372);
+    - early Nov, ci 41474549982 and 41748270096, plus batch-5's job 126169919461;
+    - 7 Nov, ci 42376999983 and 42377635978 (the retry was added then);
+    - 12–13 Nov, runs 43272608696/43272615741 and 43365152777/43365156148;
+    - 26 Nov, ci 45763080807 on `5cd81f9d`, a branch **without** the skills (run #667).
+  - **Frequency: no measurable change.**
+    - Before: at least 8 recorded incidents in ci runs #372–#670, about 1 per 37 runs. That is a lower bound, since an incident is counted only where a report recorded it.
+    - After: 1 incident in runs #671–#682 (12 runs).
+    - One event is too few to call a change. It is counted on through the Agent Skills monitoring to 10 Dec (ENGINEERING-EFFICIENCY-EVAL §3).
+  - **Still open** as a test-reliability item, with the cause on the runner side (the port is bound before any of our steps run).
