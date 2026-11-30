@@ -21,3 +21,11 @@
 The waste is **stale messages, not only many messages.** This leads to P2 in PROPOSAL-3.
 - 30 Nov 00:45–00:51Z: **crossing** (AR-A S21j). Sharon's ruling and Second Eye's build passed each other, and Bob relayed the stale ruling at 00:51Z. Rework: one hold message plus one reconciliation request. With a direct line plus P2, Sharon would have seen `4f77bd34` before ruling.
 - 30 Nov 00:54Z: **crossing 2**, a consequence of the 00:51Z stale relay. Rework: one commit plus a revert, and two pairs of cancelled CI runs (about one CI cycle lost). Root cause: Bob relayed a ruling without checking the head it assumed (a P2 failure on Bob's side).
+- **30 Nov 04:46Z: crossing 3** (Bob's 04:48Z request for per-case tests reached Second Eye after it had already added them at `a1536604`; `251df4b5`'s runs had been cancelled for the same purpose).
+- **30 Nov tally (00:00–04:50Z):** 3 crossings; 4 pairs of ci+journeys runs cancelled before a conclusion (`374a34a7`, `4f77bd34`, `898649fd`, `251df4b5`), plus 2 Z-UX runs on superseded heads.
+  - **Mechanism:** both workflows run with `cancel-in-progress: true` per branch (ci.yml:65, audit-journeys.yml:29, since early Nov). Any new dispatch on `ar79/ar-a` kills the run in flight. Not new; not from Agent Skills.
+  - **Causes (Bob's reading):**
+    1. **Serial post-freeze questions.** Each reviewer's point (S21j pin, R1/R2, the R1 wording, the replacement line, the non-valid cases) was raised, ruled and built one at a time, and each moved the head. Five head moves after the first freeze.
+    2. **Dispatch on every push.** Second Eye starts ~40-min runs immediately, while questions on that head are still open.
+    3. **Bob's relay latency.** Scheduled messages land 2–3 min later; Sharon and Second Eye message each other directly in seconds, so Bob's relays arrive after the fact. Bob relayed one stale ruling (crossing 1).
+  - **Not the cause:** Agent Skills, P1/P2 (P2 made the crossings visible), and H1 (not active).
