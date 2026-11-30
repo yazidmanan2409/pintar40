@@ -264,3 +264,10 @@ Bob paces the work. The usage allowance is shared by every session.
     - S27v: the revoke link is rendered twice.
   - **Not frozen.** Second Eye root-causes; Sharon is asked to classify S21j(b) and is told about F06-S01.
   - The void local pre-flight is the reason these surfaced only in CI.
+- **Sharon, 00:31Z: S21j(b) is an INTEGRITY DEFECT (Significant)**, not a disclosure. On `256a4d92` a page showing the old certificate printed the new credential on «Cetak».
+  - **Required in AR-A:**
+    - «Cetak» prints only if the re-read id equals the id shown; otherwise it prints nothing and re-renders on the current certificate;
+    - L-105 holds in both modes (an explicit old certificate prints only DIGANTIKAN; the chain end prints the current one);
+    - S21j covers both paths, plus a new case and an id-comparison plant that must go red.
+  - **F06-S01:** revoke from public and anon in the same migration.
+  - Sent to Second Eye at 00:34Z.
