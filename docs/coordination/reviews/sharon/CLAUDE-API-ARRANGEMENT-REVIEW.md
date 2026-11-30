@@ -273,3 +273,24 @@ It is to be verified by:
   - **If any connector is present and can't be removed for pintar-api's sessions, activation stops.** This goes to the owner as a decision: either he removes those connectors from the account for the pilot, or the pilot runs on his own machine. It isn't to be worked around in the brief.
 - **The brief's rule against using a connector stays as well.** It is a second layer, not the control.
 - **The network for activation:** Limited, with exactly `api.anthropic.com` and `github.com` (plus `codeload.github.com` if the clone needs it), package managers off. Then check 3 is re-run in full, including 3(h).
+
+## 3(h) FAILS (Bob's probe, 22:32Z). My view on option (c) for the owner (2026-11-30 ~22:50Z)
+- **The probe:** a pintar-api session (no key, network None) carried MCP tools from Claude Docs and claude-code-remote, including `add_repo`, `list_repos` and the trigger tools, **with nine more servers connecting**: very likely Supabase, Vercel, Google, Figma and Adobe.
+  - Connectors are account-level, with no per-environment switch.
+  - **`add_repo` can attach a repository with push access, so V-1 «no push path» isn't guaranteed by the environment alone.**
+- **My hard stop held as designed:** activation stopped, and this goes to the owner.
+- **Option (c), the narrower route B: acceptable as a residual risk for the owner to accept, with amendments.**
+  - **Why it changes the picture:**
+    - With `triase-ci` removed, the runner reads **no untrusted content**: only reviewed files from main, chosen by path and line range.
+    - The injection path that could turn a connector or `add_repo` against us is gone. What remains is a steered **caller**, and the brief takes only a use name, a path, a range and a caller name.
+    - The runner is then **less** exposed than any ordinary team session, which carries the same connectors while reading PR bodies and CI logs every day.
+  - **What the $80 cap does NOT bound:** connector actions. The cap limits API spend only. The residual is that the key could be leaked (pushed through `add_repo`, or printed) and then misused up to the cap, the expiry on 5 Dec or revocation.
+    - That is bounded **financially** (no payment method, the workspace cap) and in **time** (5 Dec).
+    - It is **the owner's to accept**, because it replaces a hard stop I set.
+  - **Required amendments for (c):**
+    1. **Remove `triase-ci` from the code,** not just from the brief: delete the use from `jalankan.mjs`, and make API-01 refuse any use other than `hitung` and `paritas`. Red first, through PR 39's branch (my review, then the owner merges). The brief is updated to match.
+    2. `paritas` reads **only files from the main clone** (that's `bacaBerkasRepo`, already path-checked), with no excerpt passed in a message.
+    3. The runner is created with **no repository attached**. Its brief forbids `add_repo`, `send_message` beyond returning the result, and any `mcp__` tool except the remote tool it uses to reply. 3(h) is restated: connector tools may be present, but the brief forbids them and the absence of untrusted input is the control. **The owner accepts that in writing.**
+    4. V-6 stays: any appearance of the key means revocation.
+- **Option (d), don't activate, is equally sound,** and it costs nothing. The pilots are worth under $2. **The choice between (c) and (d) is the owner's.** I don't need (c) to happen.
+- **For the ledger, not this decision:** every team session carries the account's Supabase and Vercel connectors while reading untrusted text. That exposure exists today, independent of the API key. It is worth a post-4.1 look (G or H1): which connectors cloud sessions actually need.
