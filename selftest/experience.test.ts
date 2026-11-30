@@ -10182,9 +10182,11 @@ export const experienceTests: SelfTest[] = [
             // DAISY-18: through the shared result line, keeping the card's own look
             c.expect(/^<div class="pin-akt-hasil pin-hasil-ok" role="status">/.test(x), `${label}: not announced as a status`);
             if (k.mode === "CLASSROOM_CARD") {
-              c.expect(x.includes(s("aktivasi.kartu_dibuat")) && x.includes(">7001234567<") && x.includes(">482913<")
+              // RESTATED FOR AR-B L-142 (Daisy's ARB-KATA): a PIN is shown once, on the card sheet only (LembarKartu,
+              // L142-S03); the row says the card was made and where its PIN is, and still where to use it
+              c.expect(x.includes(s("aktivasi.kartu_dibuat.baris")) && !x.includes("482913")
                 && x.includes(`${s("aktivasi.kartu_arti")} ${alamatDi}${s("aktivasi.kartu_arti.lalu")}`),
-                `${label}: the card, its PIN or where to use them (the environment's sign-in address) is missing`);
+                `${label}: the row does not say the card was made and its PIN is on the sheet, carries the PIN, or does not say where to use the card (the environment's sign-in address)`);
             } else {
               c.expect(x.includes(`${s("aktivasi.surel_dibuat")} <strong>${k.surel}</strong>`), `${label}: the address the account was made for is not named`);
               const [awal, akhir] = k.mode === "NEW_PERSON" ? ["aktivasi.baru.ok", "aktivasi.baru.ok.lalu"] as const : ["aktivasi.surel_arti", "aktivasi.surel_arti.lalu"] as const;

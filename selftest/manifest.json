@@ -7934,6 +7934,21 @@
       "proves": "AR-79 AR-B L-142/L-131 (Sharon B2), red first, selftest/arb-l142.test.ts over the running app: every answer of the secret-bearing routes carries Cache-Control no-store, the class card with its PIN, the signed upload token and the read URL JSON included; /api/akun/aktivasi from another origin is refused 403 and makes nothing."
     },
     {
+      "id": "L142-S02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-142 screen half (Daisy ARB-KATA), red first, selftest/arb-l142-layar.test.ts reads the copy table: aktivasi.kartu_dibuat.baris, aktivasi.lembar.sekali and aktivasi.kelas.semua_berkartu say Daisy's words in ID and EN; the row's old PIN sentence aktivasi.kartu_dibuat is gone."
+    },
+    {
+      "id": "L142-S03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-142 screen half (Daisy ARB-KATA), red first, selftest/arb-l142-layar.test.ts executes HasilAktivasi, LembarKartu and tanpaPin (rendered output): a card's row names the sheet and carries no PIN; the sheet carries each PIN exactly once with the once-only warning; \u00abSemua murid di kelas ini sudah punya kartu.\u00bb when the class has emptied; tanpaPin drops the PIN."
+    },
+    {
+      "id": "L142-S04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-142 screen half (Daisy ARB-KATA), red first, selftest/arb-l142-layar.test.ts reads the source of FormAktivasi: every answer a row keeps passes through tanpaPin; a single card goes onto the sheet; a card run or single card refreshes the counts (router.refresh), an email activation does not (DAISY-09); the sheet learns when its classes have emptied."
+    },
+    {
       "id": "L155-S01",
       "runner": "static",
       "proves": "AR-79 AR-B L-155 static, selftest/arb-l155.test.ts, reads the catalogue (pg_proc prosrc): no function but the helper itself reads memegang_peran_staf, and every one of the twelve card-context functions reads boleh_kartu_kelas."
