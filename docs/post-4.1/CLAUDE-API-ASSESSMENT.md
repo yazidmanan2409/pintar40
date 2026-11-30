@@ -10,6 +10,17 @@
 3. **A workspace «pintar-dev»** with a **monthly spend limit below the credit** (e.g. USD 80), so usage stops at the limit rather than billing.
 4. **One API key in that workspace,** entered by the owner through the session's secure credential form. It never goes in the repository, chat, logs or CI.
 
+**Owner approved the approach (30 Nov). The controls must STOP spend, not merely warn.** Per Anthropic's rate-limits page, a spend limit you set is **enforced**: at the limit, requests fail with HTTP 400 «You have reached your specified (workspace) API usage limits». Hence three hard layers plus one local layer:
+1. **A workspace spend limit** (hard) for «pintar-dev», set below the credit.
+2. **An organisation spend limit** (hard), set at or below the credit. It catches any key outside the workspace.
+3. **Auto-reload off, and no purchased balance.** The docs read do not state how a zero balance or promotional-credit order behaves, so the owner confirms in Billing that nothing can be charged automatically.
+4. **A local ceiling in every script:**
+   - estimate with `count_tokens` before a run;
+   - tally `usage` after it;
+   - stop at a per-run cap.
+
+   A runaway loop then can't eat the month.
+
 ## 2 · Prices that matter (per 1M tokens, input/output)
 | Model | Price | Use for |
 |---|---|---|
