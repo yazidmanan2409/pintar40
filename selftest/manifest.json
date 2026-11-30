@@ -7724,6 +7724,51 @@
       "proves": "AR-79 AR-B, Sharon SG-2, red first, selftest/arb-jaga.test.ts executes scripts/dev/plants.mjs and reachability.mjs as children: a --db-url, DB_URL or PINTAR_PLANT_DB_URL naming a non-local host or the wrong port, or a local database carrying dunia.penanda, is refused with exit 3 and REFUSED before the first statement; and reads the source: plants.mjs, reachability.mjs and redcase-local.mjs ask scripts/dev/titik-lokal.mjs's guard before they first reach psql."
     },
     {
+      "id": "L127-D01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: the same NIS on two rows is refused naming both rows (kembar); rows the same in every mapped column are refused (sama_persis); a NIS already recorded at this school and a birth date that is not a date are refused."
+    },
+    {
+      "id": "L127-D02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: a different NIS, or a different birth date, means different people: never kembar, never a pair."
+    },
+    {
+      "id": "L127-D03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: the same name and birth date (LAHIR), and the same name with nothing to tell them apart (TANPA), are possible-duplicate pairs awaiting a choice; the file validates and import_preview lists the pairs."
+    },
+    {
+      "id": "L127-D04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: import_confirm (\u00abCatat\u00bb) is refused PAIRS_UNDECIDED while a pair has no choice."
+    },
+    {
+      "id": "L127-D05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: each pair choice is the admin's, recorded and audited (import.pair_decided); \u00abDua orang berbeda\u00bb keeps both rows; \u00abhapus baris {b}\u00bb removes only that import row (row_count follows) and touches no person; a teacher is refused."
+    },
+    {
+      "id": "L127-D06",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: once every pair is chosen, \u00abCatat\u00bb and the provisioning run, and each NIS is recorded for its person with the school and who."
+    },
+    {
+      "id": "L127-D07",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: person_nis is the school's: its admin reads it; a non-intake teacher and another school's admin read nothing directly and are refused through the intake's RPCs (Sharon's NIS RLS)."
+    },
+    {
+      "id": "L127-D08",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: the plant (import_validate's old name-only key) refuses two people named Siti with different NIS as kembar: caught."
+    },
+    {
+      "id": "L127-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127, red first, selftest/arb-l127.test.ts reads the catalogue and the source: only the intake's functions read person_nis, and no certificate, public-check or card source names NIS."
+    },
+    {
       "id": "L155-D01",
       "runner": "static",
       "proves": "AR-79 AR-B L-154/L-155 (Sharon's B7, J12-L155-STAFF-CARD.md), red first, selftest/arb-l155.test.ts, executes the intake against the migrations in one rolled-back transaction as the school's admin: import_open with the staff tick (p_staf), validate, confirm, advance; the two people it makes are recorded STAFF in person_kind_records with the school, who and when, each audited (person.kind_recorded), and import_preview reads the choice (staf true)."
