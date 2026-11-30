@@ -214,3 +214,4 @@
 - 30 Nov 10:03Z · Bob: review the Active Governance draft (2c8a68d0). → TINJAUAN-ACTIVE-GOVERNANCE.md: a new «Experience» block for §5 (one question and the next; the word list; no unkept promise; compared only with oneself; told what changed; accessibility; language); two §1 clarifications; the merge delegation supported; the SD register added as an open item.
 - 30 Nov 10:30Z · Bob: ruling 117 approves Active Governance with my additions; I settle «kamu» for SD. → KEPUTUSAN-KAMU-SD.md: «kamu» on SD learners' own screens, by Tingkat; «Anda» for official records, emails, staff pages, shared pages and SMP+; one register per page; rides with L-158 (or AR-G).
 - 30 Nov 10:37Z · Bob: «kamu» placed in AR-G with L-158. → Its words go into AR-G's KATA.
+- 30 Nov 10:49Z · Second Eye: aktivasi.intro and kelas.arti EN fixed at e311585d (checked: no «classroom card» left; the staff sentence restored).
