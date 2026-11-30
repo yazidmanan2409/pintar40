@@ -224,3 +224,9 @@ Could reasonably have been anticipated: R1, yes. The plan named the helper, and 
 **Verdict: AR-A STAGING PROMOTION PASS.**
 - **Required:** main ci 46375641545 on c2261dcd green, from the API. It was in_progress at ~07:54Z. AR-A is closed on staging only then.
 - **Production is untouched at 111.** The forked-chain step 0 goes through readiness, and PR-22 stays open.
+
+---
+
+## Addendum: AR-A CLOSED on staging (2026-11-30 ~08:25Z)
+- **main ci 46375641545 on c2261dcd:** status=completed, **conclusion=success**, updated 08:19:11Z (read by me via `gh api` at ~08:25Z).
+- With the staging promotion PASS, **AR-A is CLOSED on staging.** Production is untouched at 111, and PR-22 stays open.
