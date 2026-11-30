@@ -768,3 +768,48 @@ select p.proname,
 - **Is a 318 expected?** At head 1b2d2f89, AR-B carries **313–317 only.** The plan's «318 if (a)» became 317, because L-134 went in after 316.
   - The remaining rows (the sign-in rows and C-9, L-99) may add a migration.
   - If they do, I'll add its queries here when I review it. **Until then, the batch is 313–317.**
+
+### The rest of AR-B's build at f12b0a15: C134-1, the sign-in rows, migration 318, C-9 and L-99 (2026-11-30 ~17:30Z)
+- **C134-1, MET (15a95f2c).**
+  - The sittings start OFFICIAL (forced, as setup only).
+  - The Kepala departemen sets one aside **through the trigger**, OFFICIAL → PREVIEW, with no `paksa` and no replica mode for that row (`arb-l134.test.ts:59`). The journey does the same, signed in through PostgREST.
+  - A promotion back (PREVIEW → OFFICIAL) is refused by the trigger, and nothing is written (`:63–65`).
+  - 317 is unchanged, at sha256 `b5064e58…`.
+  - The builder reports D01–D05 and the journey K1–K3 green, with the captures retaken.
+- **L-117, migration 318 (`20270128150000_sesi_buka_says_why_it_ended`, 67 lines). I recomputed its sha256: `7889d56d5d452b7189ff3acda5fde80e82a065fbd3aa2e8330d1d29e2ec81234`. It matches. MET.**
+  - The BERAKHIR answer gains `alasan`, a **closed pair**: PIN_GAGAL (this session was ended by three wrong PINs) or LAIN (any other end). It carries no tries, account or lock state, or time. That meets my answer 3.
+  - `sesi_buka` stays **service_role only**: revoked from public, anon and authenticated. The migration's own check refuses if a client can resume a session, or if the reason isn't stated.
+  - The route passes on PIN_GAGAL alone, and `bacaJawabanBuka` accepts only that value.
+  - L117-D01's plant (BERAKHIR with no reason) is caught.
+  - **318 writes no data.** For staging, see the queries below.
+- **L-113, MET on code** (by the builder's account and the diff summary).
+  - `/akun` reads `sesi_periksa` and draws «Komputer ini» only on a declared computer, never for a CARD session. The learner's page draws no ID or card, so C17 holds.
+  - The fix to L113-A01's ordering is a correction to the test, not the code. Accepted.
+- **L-147, MET.** The language of the recovery email follows `currentLocale()` (the request), **never the account**.
+  - So the reply can't reveal whether an account exists.
+  - A send with no locale is ID, as before.
+- **L-160, L-116, L-115 and L-76 are screens only. L-99 is the banner.** None changes a route, status, code or timing, and I spot-checked none of them. **I rely on the builder's account and on Daisy's verdicts for the words.**
+  - For L-99, Bob's direction matches the build: no sign-out line for a learner, and `pita.biasa` reached only through `staf`.
+- **Evidence (the builder's local runs; I read 318 and the L-134 fixture):**
+  - sweep 1403/0;
+  - app 234/1, the one failure F22-K06, the known partial-run case;
+  - required: **the full app suite and the journeys green in ci on the freeze head.**
+- **Callers:** the builder found none in the workflows or scripts for any changed route.
+
+```sql
+-- 318, BEFORE and AFTER (read-only catalogue): writes no data
+select has_function_privilege('authenticated', 'public.sesi_buka(uuid, uuid, text)', 'execute') as auth_exec,
+       has_function_privilege('anon', 'public.sesi_buka(uuid, uuid, text)', 'execute') as anon_exec,
+       has_function_privilege('service_role', 'public.sesi_buka(uuid, uuid, text)', 'execute') as service_exec;
+```
+- **Expected, both BEFORE and AFTER:** `f`, `f`, `t`.
+- **The batch is now 313–318.**
+
+**Remaining before my FINAL:**
+- Daisy's PASS on L-155, L-127, L-151, L-142, L-134, the sign-in rows, C-9 and L-99;
+- the freeze head named by Bob;
+- then my freeze verification:
+  - every row's condition, checked on the frozen sha;
+  - the diff accounted for against main;
+  - the workflows searched for every changed route;
+  - ci (including guard-scan) and the journeys green, read from the API.

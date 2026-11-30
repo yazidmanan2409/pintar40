@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-B C134-1, sign-in rows, L-117 (migration 318, sha256 7889d56d…), C-9, L-99 | MET (UI rows on builder's account; Daisy for words); freeze verification next | f12b0a15 | ARB-PREBUILD.md |
 | AR-B L-134 revised (a) (migration 317, sha256 b5064e58…) | MET on database and code; C134-1 (fixtures through the trigger) required; Daisy open | ffd49865 | ARB-PREBUILD.md |
 | ~~AR-B L-134 revised (a)~~ | ~~MET on database and code; Daisy and journey open~~ (C134-1 added) | bd9cc053 | ARB-PREBUILD.md |
 | AR-B P-142-1 (one origin check for credentialed /api writes) | MET; full app suite green in ci at freeze required | a74d7493 | ARB-PREBUILD.md |
