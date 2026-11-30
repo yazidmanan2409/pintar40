@@ -287,3 +287,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - **Plants:** (a) remove the comparison, caught by the bare-address case; (b) remove the pin, caught by the mode-2 notice case.
   - **F06-S01:** an explicit revoke from public and anon.
   - Sent to Second Eye at 00:51Z.
+- **Crossing, 00:45–00:51Z.**
+  - Second Eye built Sharon's 00:31Z requirements at `4f77bd34`: the id comparison, the pin withdrawn, an explicit public and anon revoke, and a runtime-observer plant.
+  - Sharon's 00:48Z ruling (pin AND comparison) was written before she saw it, and conflicts with her own (1) on the bare address.
+  - **00:52Z:** Sharon is asked to rule against `4f77bd34` (a/b/c). Second Eye holds the pin instruction and does not freeze until she answers.
