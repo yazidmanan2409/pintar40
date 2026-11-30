@@ -4141,10 +4141,10 @@ const table: Table = {
   "pendataan.masalah.sama_persis": { default: "Baris {a} dan {b}: {nama} tertulis dua kali dengan data yang sama. Hapus salah satunya.", en: "Rows {a} and {b}: {nama} is listed twice with the same data. Remove one." },
   "pendataan.masalah.nis_terpakai": { default: "Baris {a}: NIS {nis} sudah tercatat di sekolah ini. Satu NIS untuk satu murid: bila orangnya memang sudah tercatat, hapus baris ini; bila belum, perbaiki NIS-nya.", en: "Row {a}: NIS {nis} is already recorded at this school. One NIS per student: if this person is already recorded, remove the row; if not, correct the NIS." },
   "pendataan.masalah.lahir": { default: "Baris {a}: tanggal lahir tidak terbaca sebagai tanggal. Tulis seperti 2019-03-14.", en: "Row {a}: the birth date can't be read as a date. Write it like 2019-03-14." },
-  // DRAFT (builder, put to Daisy 11:34Z): «NIS is too long» had no key
+  // Daisy (ux-1 11a04675): the builder's draft taken as written
   "pendataan.masalah.nis_panjang": { default: "Baris {a}: NIS terlalu panjang (paling banyak 32 karakter). Perbaiki NIS-nya di berkas.", en: "Row {a}: the NIS is too long (32 characters at most). Correct it in the file." },
-  // DRAFT (builder, put to Daisy 11:34Z): two rows naming one registered person keep ganda's old words
-  "pendataan.masalah.orang_ganda": { default: "Baris ini kembar dengan baris lain di berkas yang sama.", en: "This row is a twin of another row in the same file." },
+  // Daisy (ux-1 11a04675): new words; «kembar» is retired for this check by Sharon's B5
+  "pendataan.masalah.orang_ganda": { default: "Baris ini menunjuk orang yang sudah terdaftar, yang juga ditunjuk baris lain di berkas ini. Satu orang cukup satu baris: hapus salah satunya.", en: "This row points to an already-registered person that another row in this file also points to. One person needs one row: remove one of them." },
   // R3-A5-01 (D-171(b), D-173(a)): «(opsional)» is the one shared mark, bentuk.opsional, appended by the screen
   "pendataan.kolom.nis": { default: "NIS", en: "NIS" },
   "pendataan.kolom.nis.arti": { default: "Dipakai untuk membedakan murid yang namanya sama. Hanya terlihat oleh petugas pendataan dan admin sekolah ini.", en: "Used to tell apart students with the same name. Visible only to this school's intake and admin staff." },

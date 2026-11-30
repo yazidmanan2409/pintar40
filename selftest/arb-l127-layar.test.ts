@@ -4,7 +4,7 @@
  * the same data twice, and holds «Catat» until every same-name pair has a choice. The screens now say it, red first:
  *
  *   L127-S03  the words: every new and changed L-127 key, ID and EN, exactly (two are builder drafts put to Daisy
- *             11:34Z, marked DRAFT, and change to her words when they come)
+ *             11:34Z; her answers at ux-1 11a04675 take one as written and give new words for the other)
  *   L127-S04  the mapping offers NIS and the birth date as optional columns, labelled pendataan.kolom.nis/.lahir with
  *             their .arti, guesses «NIS» and «Tanggal lahir» headers (never «NISN»), and sends them as nis and lahir
  *   L127-S05  «Periksa»: every phrase the database can now return has its sentence; the same NIS and the same data are
@@ -24,7 +24,7 @@ import { Checks, type SelfTest } from "./lib";
 const baca = (root: string, f: string) => readFileSync(join(root, f), "utf8");
 const kata = (k: string, locale: "id" | "en") => t(k as HleEvent, "staff", { locale });
 
-/** ARB-KATA §L-127 and «two refusals» (bf4eaa0b), as Daisy wrote them; DRAFT rows are the builder's, put to her */
+/** ARB-KATA §L-127 and «two refusals» (bf4eaa0b), as Daisy wrote them; and her answers (11a04675) */
 const KATA: Array<[string, string, string]> = [
   // STATED at the fix: R3-A5-01 (D-171(b), D-173(a)) keeps «(opsional)» in the one key bentuk.opsional, so a label key
   // holds the name and the screen appends the mark; the label as rendered (LABEL below) is Daisy's words exactly
@@ -52,11 +52,12 @@ const KATA: Array<[string, string, string]> = [
     "Row {a}: NIS {nis} is already recorded at this school. One NIS per student: if this person is already recorded, remove the row; if not, correct the NIS."],
   ["pendataan.masalah.lahir", "Baris {a}: tanggal lahir tidak terbaca sebagai tanggal. Tulis seperti 2019-03-14.",
     "Row {a}: the birth date can't be read as a date. Write it like 2019-03-14."],
-  // DRAFT (builder, put to Daisy 11:34Z): «NIS is too long» had no key
+  // Daisy (ux-1 11a04675): the builder's draft, taken as written
   ["pendataan.masalah.nis_panjang", "Baris {a}: NIS terlalu panjang (paling banyak 32 karakter). Perbaiki NIS-nya di berkas.",
     "Row {a}: the NIS is too long (32 characters at most). Correct it in the file."],
-  // DRAFT (builder, put to Daisy 11:34Z): two rows naming one registered person keep the old ganda words under «Baris N»
-  ["pendataan.masalah.orang_ganda", "Baris ini kembar dengan baris lain di berkas yang sama.", "This row is a twin of another row in the same file."],
+  // Daisy (ux-1 11a04675): new words, «kembar» retired for this check (Sharon B5)
+  ["pendataan.masalah.orang_ganda", "Baris ini menunjuk orang yang sudah terdaftar, yang juga ditunjuk baris lain di berkas ini. Satu orang cukup satu baris: hapus salah satunya.",
+    "This row points to an already-registered person that another row in this file also points to. One person needs one row: remove one of them."],
 ];
 
 /** Each phrase 20270128120000 can return, and the key that says it */
