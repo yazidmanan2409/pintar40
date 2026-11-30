@@ -864,3 +864,5 @@ Throttled and reduced motion: everything reached, nothing seen. **EN holds**, bu
 - **Carried:**
   - Daisy's O-1 to O-3 go to AR-G;
   - the EN «Not passed» → «Not passed yet» goes to AR-C.
+
+| P-151-1 (Sharon, 30 Nov, record 9691e1d6) | About a dozen screens fill name placeholders with `String.replace("{nama}", value)`, which expands `$&`, `` $` ``, `$'` and `$$`, so a name containing them displays wrongly. Affected: certificate review, staff, studio review and integrity, report composition, the print footer. Display only, not an injection (React escapes it; the footer uses `JSON.stringify`) | B | — | **Low** (pre-existing) | C-1 (one helper for filling a template) | **Placed in AR-G** (Bob): one `isi(templat, nilai)` helper with a function replacer, in the translation layer, plus a static test that bans the pattern. AR-G owns «every word through the lookup», so it isn't deferred past 4.1. AR-B's two new intake sites get the fix now (Sharon's C151-2) |

@@ -178,6 +178,7 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
   - an id-SD variant on SD learners' own keys, chosen by Tingkat;
   - «Anda» on official records, emails, staff pages and shared pages;
   - a guard that keeps the variant off official-record keys.
+- **P-151-1 (Low, Sharon):** one `isi(templat, nilai)` helper with a function replacer for every `{nama}`-style fill, plus a static test banning `String.replace` on templates.
 - **R-3 (§0a):** on `/pimpinan` and `/dekan/ringkasan`, the empty sections are short, and the non-empty ones keep their method text and figures unchanged.
 
 ### AR-H · Layout and accessibility (its own verification)
