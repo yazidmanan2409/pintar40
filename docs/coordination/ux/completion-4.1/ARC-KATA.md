@@ -24,6 +24,8 @@
 | `mengajar.murid1.gerbang` (staff) | «belum mencapai target: soal penting belum tepat · target {p}» | «Belum lulus · soal penting belum tepat (target {p})» | «Not passed yet · an important question is not right yet (target {p})» |
 | `mengajar.murid1.gerbang_tak_diketahui` | «belum dapat disimpulkan apakah target tercapai · target {p}» | «Belum dapat ditentukan (target {p})» | «Can't be decided yet (target {p})» |
 | `mengajar.ulang.tak_diketahui` | «Belum dapat disimpulkan apakah target tercapai.» | «Hasilnya belum dapat ditentukan.» | «The result can't be decided yet.» |
+| `kesempatan.baris.hasil_gerbang` (found by the word check's first run) | «hasil terakhir {hasil}, target {target} belum tercapai: soal penting belum tepat» | «hasil terakhir {hasil} (target {target}): Belum lulus · soal penting belum tepat» | «last result {hasil} (target {target}): Not passed yet · an important question is not right yet» |
+| `hasilbelajar.sertifikat` (found by the same run; certificates come only from certifying chapters) | «Sertifikat bab yang targetnya tercapai ada di Sertifikat.» | «Sertifikat bab yang sudah lulus ada di Sertifikat.» | «The certificates of the chapters you have passed are in Certificates.» |
 | `kesempatan.baris.hasil_tak_diketahui` | «hasil terakhir {hasil}, target {target}: belum dapat disimpulkan apakah tercapai» | «hasil terakhir {hasil} (target {target}): belum dapat ditentukan» | «last result {hasil} (target {target}): can't be decided yet» |
 | `sertifikat.fakta.keputusan.BELUM` (AR-A, carried) | EN «Not passed» | ID unchanged | **«Not passed yet»**: AR-A's EN missed the binding pair. Fix it here, since AR-C owns the verdict words |
 

@@ -241,3 +241,15 @@ L-112, L-114, L-160, L-147, L-126, L-75 (withdrawn), as the builder lists. L-115
 4. **The name in a staff row: bold,** as in the other rows. The same thing looks the same everywhere.
 
 The rendered walk's description matches §L-154/L-155. I'll judge the captures in `layar-l155/` once they are pushed.
+
+## Two EN texts the word check found («classroom card»), for AR-B with L-154/L-155
+
+The first run of `kata-terlarang.json` over main found «classroom card» in two more keys beside `aktivasi.dengan_kartu`. Both are on the same Aktivasi page. ID is unchanged.
+
+| Key | New EN |
+|---|---|
+| `aktivasi.intro` | «People your school has recorded who cannot sign in yet. Choose how each one signs in: with email, or with a class card and PIN. For teachers and staff, give their role in Roles & access first, then activate them with email. PINTAR sends no email or message of any kind when the account is made.» |
+| `aktivasi.kelas.arti` | «Make class cards for every student in one class who has no account yet, with one press. Each card is still made and recorded for its own student.» |
+
+- **`aktivasi.intro`'s EN was also missing the ID's staff sentence** («Untuk guru dan staf, berikan perannya … lalu aktifkan dengan email.»). It is restored above.
+- The recommended order is advice; L-155's lines don't contradict it.
