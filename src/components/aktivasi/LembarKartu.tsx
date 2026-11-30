@@ -2,6 +2,7 @@
 
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import BarisHasil from "@/components/BarisHasil";
+import Ikon from "@/components/Ikon";
 import { KeMasuk } from "./HasilAktivasi";
 import { alamatMasuk } from "./alamat";
 
@@ -37,8 +38,12 @@ export default function LembarKartu({ locale, kelas, kartu, gagal, semuaBerkartu
       {kartu.length > 0 ? (
         <>
           <div className="pin-noprint">
-            {/* AR-B L-142 (Daisy's ARB-KATA): the once-only warning stands here, where the PINs are */}
-            <BarisHasil nada="ok">{s("aktivasi.lembar.sekali")}</BarisHasil>
+            {/* AR-B L-142 (Daisy's ARB-KATA; her verdict 93b5cc38): the once-only warning stands here, where the PINs are,
+                as a caution in the page's attention style, never a success with ✓ */}
+            <div className="pin-perhatian" role="status" data-lembar-sekali="">
+              <Ikon nama="triangle-alert" kelas="pin-perhatian-ikon" />
+              <p className="pin-what">{s("aktivasi.lembar.sekali")}</p>
+            </div>
             {semuaBerkartu ? <p className="pin-meta" data-semua-berkartu="">{s("aktivasi.kelas.semua_berkartu")}</p> : null}
             <div className="pin-actions">
               <button type="button" className="pin-btn pin-primary" onClick={() => window.print()}>

@@ -1,5 +1,5 @@
 {
-  "tag": "edgbh",
+  "tag": "fdeid",
   "langkah": [
     {
       "id": "L142-K1+K2",
@@ -54,7 +54,7 @@
       "catatan": [
         "ok the sheet carries the class's two cards (2)",
         "ok each PIN appears once on the whole page",
-        "ok the sheet, headed «Kartu kelas · Kelas L edgbh»: the once-only line and «Semua murid di kelas ini sudah punya kartu.»",
+        "ok the sheet, headed «Kartu kelas · Kelas L fdeid»: the once-only line and «Semua murid di kelas ini sudah punya kartu.»",
         "ok the counts were read again: the emptied class has left the choice",
         "ok the class's learners have left the waiting list (0 row(s) left)",
         "ok 1280: nothing scrolls sideways",

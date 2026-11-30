@@ -12608,8 +12608,12 @@ export const experienceTests: SelfTest[] = [
         && alamatAktifkan("https://staging.pintarselalu.com/") === "staging.pintarselalu.com/aktifkan"
         && alamatAktifkan("") === null && alamatAktifkan("javascript:alert(1)") === null && alamatAktifkan("bukan alamat") === null,
         "the activation address is not the environment's own host plus /aktifkan, or something that is not a web address becomes one");
+      // RESTATED FOR AR-B L-142 (Daisy's verdict 93b5cc38): a card's where-to-use sentence stands on the card sheet only,
+      // so the card case renders the sheet (LembarKartu); the address may appear there more than once (the sentence and
+      // each card's own line), each time the environment's
       const KASUS = [
-        { locale: "id", mode: "CLASSROOM_CARD", jawaban: { ok: true, card: "7001234567", pin: "482913" } },
+        { locale: "id", mode: "CLASSROOM_CARD", jawaban: { ok: true, card: "7001234567", pin: "482913" },
+          lembar: { locale: "id", kelas: "", gagal: [], kartu: [{ nama: "Budi Murid", nomorInduk: "UJK-002", card: "7001234567", pin: "482913" }] } },
         { locale: "en", mode: "EMAIL", jawaban: { ok: true, mode: "EMAIL" }, surel: "guru@sekolah.sch.id" },
       ];
       const render = (asal: string | null) => {
@@ -12620,8 +12624,9 @@ export const experienceTests: SelfTest[] = [
           '  const { createElement: h } = await import("react");' +
           '  const { renderToStaticMarkup } = await import("react-dom/server");' +
           '  const a = await import("file://" + process.cwd() + "/src/components/aktivasi/HasilAktivasi.tsx");' +
-          "  const Hasil = a.default?.default ?? a.default;" +
-          "  process.stdout.write(JSON.stringify(JSON.parse(process.env.KASUS_P2).map((k) => renderToStaticMarkup(h(Hasil, k)))));" +
+          '  const l = await import("file://" + process.cwd() + "/src/components/aktivasi/LembarKartu.tsx");' +
+          "  const Hasil = a.default?.default ?? a.default; const Lembar = l.default?.default ?? l.default;" +
+          "  process.stdout.write(JSON.stringify(JSON.parse(process.env.KASUS_P2).map((k) => renderToStaticMarkup(k.lembar ? h(Lembar, k.lembar) : h(Hasil, k)))));" +
           "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], { cwd: repoRoot, encoding: "utf8", env });
         let html: string[] = [];
         try { html = JSON.parse(anak.stdout); } catch { /* reported below */ }
@@ -12635,7 +12640,7 @@ export const experienceTests: SelfTest[] = [
         const nama = t(k.mode === "CLASSROOM_CARD" ? "aktivasi.halaman_masuk" : "aktivasi.halaman_aktifkan", "staff", { locale: k.locale as "id" | "en" });
         const a = denganAlamat[n] ?? "", b = tanpaAlamat[n] ?? "";
         const alamat = `app.pintarselalu.com${jalur}`;
-        c.expect(a.includes(`<strong class="pin-num">${alamat}</strong>`) && !/\/(masuk|aktifkan)\b/.test(a.replace(alamat, "")),
+        c.expect(a.includes(`<strong class="pin-num">${alamat}</strong>`) && !/\/(masuk|aktifkan)\b/.test(a.replaceAll(alamat, "")),
           `${k.mode} (${k.locale}): with an address, the result does not send the person to ${jalur} there: ${a.slice(0, 200)}`);
         c.expect(b.includes(nama) && !/\/(masuk|aktifkan)\b/.test(b),
           `${k.mode} (${k.locale}): with no address, the result does not name «${nama}»: ${b.slice(0, 200)}`);
