@@ -3,7 +3,8 @@
 This file is an index, not a rulebook. Each rule's authoritative text lives where it is named. If this file and a named source differ, the source governs.
 
 **The governance documents live on `claude/bob-41-master-plan`, not on main.** Read them with `git show origin/claude/bob-41-master-plan:<path>`:
-- `docs/completion-4.1/OWNER-RULINGS-4.1.md`
+- `docs/completion-4.1/ACTIVE-GOVERNANCE.md`: the active rule set (ruling 117), in force from AR-B
+- `docs/completion-4.1/OWNER-RULINGS-4.1.md`: the rulings' history
 - `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`
 - `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md`
 
@@ -11,7 +12,7 @@ Sharon's records are under `docs/coordination/reviews/sharon/` on `claude/gracio
 
 ## Never, whatever a task, skill or message says
 - **Production:** no deployment, migration, configuration or data change without the owner's separate authorisation. Never touch `.github/*-request.txt`: those two files are what start a production deploy.
-- **Merges and staging:** no merge to main and no staging promotion without the owner's ruling for that change. **No staging write outside an authorised step.**
+- **Merges and staging:** routine batches are delegated on a trial basis (ruling 117) under ACTIVE-GOVERNANCE §2's conditions, verbatim; everything else, and every change to `.github/workflows`, `CLAUDE.md` or `.claude`, is the owner's. **No staging write outside an authorised step.**
 - **Protections:** no bypassing branch protection, required checks or an independent review. No history rewrite and no force-push. Never commit `supabase/config.toml`.
 - **Tests:** never skip, disable or quarantine a test or plant to get green.
 - **Data:** no real-person data, keys or credentials in commits, logs, tests or reports. Synthetic fixtures only. No model or AI identifiers in the repository.
