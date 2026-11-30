@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { alihkan, jawab } from "@/app/api/aktifkan/_jawab";
+import { type NextRequest } from "next/server";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseService } from "@/lib/supabase/service";
 
@@ -31,7 +32,7 @@ const MEDIA_URL_SECONDS = 60 * 60;
 export async function GET(request: NextRequest) {
   const supabase = await supabaseServer();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
+  if (!user) return jawab({ status: 401, body: { error: "unauthenticated" } });
 
   const q = new URL(request.url).searchParams;
   const path = q.get("path") ?? "";
@@ -43,20 +44,20 @@ export async function GET(request: NextRequest) {
   const lesson = /^pelajaran\/(?:[0-9a-f-]{36}\/[0-9a-f-]{36}\/)?[a-z0-9_.-]{1,160}$/i.test(path);
   // BOB-15: a problem report's screenshot, read by whoever may read its report (support_reports' own audiences)
   const laporan = /^laporan\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(?:png|jpg|jpeg|webp)$/.test(path);
-  if (!profile && !lesson && !laporan) return NextResponse.json({ error: "invalid_path" }, { status: 400 });
+  if (!profile && !lesson && !laporan) return jawab({ status: 400, body: { error: "invalid_path" } });
 
   if (laporan) {
     const { data: boleh } = await supabase.rpc("may_read_support_screenshot", { p_path: path });
-    if (boleh !== true) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    if (boleh !== true) return jawab({ status: 403, body: { error: "forbidden" } });
   } else if (profile) {
     const { data: visible } = await supabase.rpc("person_visible_to_me", { p_person: profile[1] });
-    if (visible !== true) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    if (visible !== true) return jawab({ status: 403, body: { error: "forbidden" } });
   } else {
     const [{ data: murid }, { data: staf }] = await Promise.all([
       supabase.rpc("may_read_lesson_media", { p_path: path }),
       supabase.rpc("may_preview_lesson_media", { p_path: path }),
     ]);
-    if (murid !== true && staf !== true) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    if (murid !== true && staf !== true) return jawab({ status: 403, body: { error: "forbidden" } });
   }
 
   // A media element fetches in ranges for as long as the lesson is open, and
@@ -67,11 +68,9 @@ export async function GET(request: NextRequest) {
   // whoever reads it fetches at once.
   const umur = alih && lesson ? MEDIA_URL_SECONDS : 60;
   const { data, error } = await supabaseService().storage.from("assets").createSignedUrl(path, umur);
-  if (error || !data) return NextResponse.json({ error: "not_found" }, { status: 404 });
+  if (error || !data) return jawab({ status: 404, body: { error: "not_found" } });
   if (alih) {
-    const r = NextResponse.redirect(data.signedUrl, 302);
-    r.headers.set("Cache-Control", "private, no-store");
-    return r;
+    return alihkan(data.signedUrl, 302);
   }
-  return NextResponse.json({ url: data.signedUrl, expiresIn: 60 });
+  return jawab({ status: 200, body: { url: data.signedUrl, expiresIn: 60 } });
 }

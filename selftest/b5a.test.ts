@@ -699,7 +699,8 @@ export const b5aTests: SelfTest[] = [
       const hal = kode(baca(ctx.repoRoot, "src/app/aktivasi/page.tsx"));
       c.expect(/supabase\.rpc\("kelas_dikecualikan_kartu", \{ p_classes: kelasTawar\.map\(\(k\) => k\.id\) \}\)/.test(hal) && /dikecualikan: Array\.isArray\(data\) \? \{\} : undefined/.test(hal),
         "Aktivasi does not ask kelas_dikecualikan_kartu for the classes it offers, or guesses on an unread answer");
-      for (const [k, re] of [["akun", /yang sudah punya akun/], ["staf", /yang memegang peran staf/], ["pendataan", /masih menunggu di Pendataan/]] as const) {
+      // RESTATED FOR AR-B L-155 (Daisy's ARB-KATA): staff-kind now includes people with no role yet, «{n} guru atau staf»
+      for (const [k, re] of [["akun", /yang sudah punya akun/], ["staf", /guru atau staf/], ["pendataan", /masih menunggu di Pendataan/]] as const) {
         c.expect(re.test(t(`aktivasi.kelas.banyak.${k}` as HleEvent, "staff", { locale: "id" })) && !t(`aktivasi.kelas.banyak.${k}` as HleEvent, "staff", { locale: "en" }).startsWith("aktivasi."),
           `aktivasi.kelas.banyak.${k} does not name its reason in both languages`);
       }

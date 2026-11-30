@@ -26,7 +26,8 @@ export default function LayarTerkunci(p: {
   const s = useCallback((k: HleEvent) => t(k, p.persona, { locale: p.locale }), [p.persona, p.locale]);
   // a class card's own words: its PIN, and help from the teacher rather than a password
   const k = (x: "kunci.lede" | "kunci.pin_label" | "kunci.kosong" | "kunci.lupa"): HleEvent => (p.kartu ? `${x}.kartu` : x);
-  const [berakhir, setBerakhir] = useState(p.berakhir);
+  // AR-B L-117: false while open; true when it ended; "PIN_GAGAL" when three wrong PINs ended it
+  const [berakhir, setBerakhir] = useState<boolean | "PIN_GAGAL">(p.berakhir);
   const [sibuk, setSibuk] = useState(false);
   const [pesan, setPesan] = useState<Pesan | null>(
     p.percobaanSisa === 1 || p.percobaanSisa === 2 ? { teks: s(`kunci.tidak_cocok.${p.percobaanSisa}` as HleEvent), salah: true } : null);
@@ -63,7 +64,7 @@ export default function LayarTerkunci(p: {
     }
     setSibuk(false);
     if (pinRef.current) pinRef.current.value = "";
-    if (j.code === "BERAKHIR") { setBerakhir(true); return; }
+    if (j.code === "BERAKHIR") { setBerakhir(j.alasan === "PIN_GAGAL" ? "PIN_GAGAL" : true); return; }
     if (j.code === "PIN_SALAH") setPesan({ teks: s(`kunci.tidak_cocok.${j.percobaanSisa}` as HleEvent), salah: true });
     else if (j.code === "PIN_TIDAK_SAH") setPesan({ teks: s(k("kunci.kosong")), salah: true });
     else if (j.code === "TANPA_PIN") setPesan({ teks: s("kunci.tanpa_pin"), salah: false });
@@ -75,7 +76,8 @@ export default function LayarTerkunci(p: {
     return (
       <div className="pin-form">
         <h1 className="pin-mh1" tabIndex={-1} ref={judulRef}>{s("kunci.judul")}</h1>
-        <p className="pin-lede-m" role="status">{s("kunci.berakhir")}</p>
+        {/* AR-B L-117 (Daisy's ARB-KATA): three wrong PINs say so; the person at the screen typed them */}
+        <p className="pin-lede-m" role="status">{s(berakhir === "PIN_GAGAL" ? "kunci.berakhir.pin" : "kunci.berakhir")}</p>
         <a className="pin-mbtn pin-mbtn-1" href="/masuk">{s("kunci.masuk")}</a>
       </div>
     );

@@ -6,6 +6,7 @@ import { mintaKodePemulihan } from "@/lib/pemulihan";
 import { kirimKodePemulihan } from "@/app/api/_email/identitas";
 import { alatTunggu } from "@/app/api/_email/tunggu";
 import { jawab, kembaliKe } from "@/app/api/aktifkan/_jawab";
+import { currentLocale } from "@/lib/locale";
 
 /**
  * BOB-27: ASK FOR A PASSWORD RECOVERY CODE, served at `/masuk/lupa/kode`
@@ -23,6 +24,9 @@ export async function POST(request: NextRequest) {
   const origin = asalSendiri(request.headers, process.env.NEXT_PUBLIC_APP_URL ?? null);
   const fd = origin ? await request.formData().catch(() => null) : null;
   const layanan = supabaseService();
+  // AR-B L-147 (C-9): the email speaks the language the person asked in, read from this request before the work
+  // after() defers (the request is gone by then); never from the account, which a stranger's name would reveal nothing of
+  const locale = await currentLocale();
   const hasil = await mintaKodePemulihan(
     { origin, nama: fd?.get("nama") },
     {
@@ -34,7 +38,7 @@ export async function POST(request: NextRequest) {
         return r?.auth_user_id ? { authUserId: String(r.auth_user_id), nama: String(r.nama ?? "") } : null;
       },
       kirim: async (s) => {
-        const h = await kirimKodePemulihan(s);
+        const h = await kirimKodePemulihan(s, locale);
         if (h && !h.terkirim) console.error(`[masuk/lupa/kode] ref=${h.rujukan} not sent (${h.alasan})`);
       },
       nanti: (kerja) => after(kerja),

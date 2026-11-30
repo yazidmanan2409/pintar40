@@ -2295,7 +2295,19 @@ export const experienceTests: SelfTest[] = [
       // institution mark
       // MOVED TO 312, AR-A: a certificate opens at its chain's end and tells its three facts (20270127100000): no brand
       // or copy change in the institution mark (RESTATED, AR-A)
-      c.expect(migrations.length === 312, `${migrations.length} migrations; the frozen baseline has 312`);
+      // MOVED TO 313, AR-B L-126: every AI refusal records its code (20270128100000): no brand or copy change in the
+      // institution mark (RESTATED, AR-B)
+      // MOVED TO 314, AR-B L-155: staff-ness recorded and one card helper (20270128110000): no brand or copy change in the
+      // migration (RESTATED, AR-B).
+      // MOVED TO 315, AR-B L-127: NIS per school and duplicate pairs (20270128120000): no brand or copy change in the
+      // migration (RESTATED, AR-B).
+      // MOVED TO 316, AR-B L-151: names refuse invisible characters (20270128130000): no brand or copy change in the
+      // migration (RESTATED, AR-B).
+      // MOVED TO 317, AR-B L-134: the teacher reads agree on an override (20270128140000): no brand or copy change in the
+      // migration (the words are in hle.ts, L134-S01)
+      // MOVED TO 318, AR-B L-117: sesi_buka says why it ended (20270128150000): no brand or copy change in the migration
+      // (the words are in hle.ts, L117-S01)
+      c.expect(migrations.length === 318, `${migrations.length} migrations; the frozen baseline has 318`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -4236,7 +4248,13 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 310, CI-1's 20270125100000 is not a tour RPC.
       // MOVED TO 311, CI-2's 20270126100000 is not a tour RPC.
       // MOVED TO 312, AR-A's 20270127100000 is not a tour RPC (RESTATED, AR-A).
-      c.expect(migs.length === 312, `${migs.length} migrations; the baseline has 312`);
+      // MOVED TO 313, AR-B L-126's 20270128100000 is not a tour RPC (RESTATED, AR-B).
+      // MOVED TO 314, AR-B L-155's 20270128110000 is not a tour RPC (RESTATED, AR-B).
+      // MOVED TO 315, AR-B L-127's 20270128120000 is not a tour RPC (RESTATED, AR-B).
+      // MOVED TO 316, AR-B L-151's 20270128130000 is not a tour RPC (RESTATED, AR-B).
+      // MOVED TO 317, AR-B L-134's 20270128140000 is not a tour RPC (RESTATED, AR-B).
+      // MOVED TO 318, AR-B L-117's 20270128150000 is not a tour RPC (RESTATED, AR-B).
+      c.expect(migs.length === 318, `${migs.length} migrations; the baseline has 318`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";
@@ -6319,6 +6337,28 @@ export const experienceTests: SelfTest[] = [
       c.expect(cek.length > 500 && maju.length > 500, "the WP5A row checker or advance body could not be read");
       const dibaca = new Set<string>();
       for (const m of (cek + maju).matchAll(/payload ->> '([a-z_]+)'/g)) dibaca.add(m[1]);
+      // AR-B L-127 (STATED): and the fields the definitions the database RUNS read (nis and lahir, 20270128120000),
+      // found in either case and closed by their own dollar tag. Read from WP5A alone, a field a later migration
+      // added could never be offered without failing here, and one it dropped would never be noticed.
+      const migrasiSemua = walk(join(repoRoot, "supabase", "migrations")).filter((f) => f.endsWith(".sql")).sort()
+        .map((f) => readFileSync(f, "utf8"));
+      const badanTerkini = (fn: string): string => {
+        let badan = "";
+        for (const teks of migrasiSemua) {
+          for (const h of teks.matchAll(new RegExp(`create (?:or replace )?function public\\.${fn}\\s*\\(`, "gi"))) {
+            const tag = /\bas\s+(\$[A-Za-z_]*\$)/i.exec(teks.slice(h.index!));
+            if (!tag) continue;
+            const buka = h.index! + tag.index + tag[0].length;
+            const tutup = teks.indexOf(tag[1], buka);
+            if (tutup > 0) badan = teks.slice(h.index!, tutup + tag[1].length);
+          }
+        }
+        return badan;
+      };
+      const cekTerkini = badanTerkini("import_row_problems");
+      const majuTerkini = badanTerkini("import_advance");
+      c.expect(cekTerkini.length > 500 && majuTerkini.length > 500, "the current row checker or advance body could not be read");
+      for (const m of (cekTerkini + majuTerkini).matchAll(/payload ->> '([a-z_]+)'/g)) dibaca.add(m[1]);
       const ditawarkan = new Set<string>(MEDAN);
       for (const f of dibaca) {
         c.expect(ditawarkan.has(f), `WP5A reads ${f} and the intake surface never offers it`);
@@ -6340,10 +6380,8 @@ export const experienceTests: SelfTest[] = [
       //    DEPARTMENT or DEAN would fail every row it was chosen for at
       //    "Periksa". When M5b gives the intake a staff path and drops that
       //    branch, this reads four accepted roles again.
-      const pemeriksa = walk(join(repoRoot, "supabase", "migrations")).filter((f) => f.endsWith(".sql")).sort()
-        .map((f) => readFileSync(f, "utf8"))
-        .filter((x) => /create (?:or replace )?function public\.import_row_problems\s*\(/.test(x));
-      const cekKini = /create (?:or replace )?function public\.import_row_problems[\s\S]*?\$\$;/.exec(pemeriksa[pemeriksa.length - 1] ?? "")?.[0] ?? "";
+      // AR-B L-127 (STATED): the current definition as badanTerkini reads it, in either case and to its own tag
+      const cekKini = cekTerkini;
       c.expect(cekKini.length > 500, "the current row checker (import_row_problems) could not be read");
       const ditolakDb = [...cekKini.matchAll(/v_role in \(([^)]*)\)/g)]
         .flatMap((m) => [...m[1].matchAll(/'([A-Z_]+)'/g)].map((x) => x[1]));
@@ -10129,7 +10167,11 @@ export const experienceTests: SelfTest[] = [
         '  const f = await import("file://" + process.cwd() + "/src/components/aktivasi/FormAktivasi.tsx");' +
         "  const Hasil = a.default?.default ?? a.default; const Form = f.default?.default ?? f.default;" +
         "  const out = JSON.parse(process.env.KASUS_AKT).map((k) => renderToStaticMarkup(h(Hasil, k)));" +
-        "  out.push(renderToStaticMarkup(h(Form, JSON.parse(process.env.FORM_AKT))));" +
+        // RESTATED FOR AR-B L-142: the form refreshes the page's counts after a card (useRouter), so it is drawn inside a
+        // stand-in app router, as Penggerak's guard draws it
+        '  const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime.js");' +
+        "  const r = { refresh() {}, push() {}, replace() {}, back() {}, forward() {}, prefetch() {} };" +
+        "  out.push(renderToStaticMarkup(h(AppRouterContext.Provider, { value: r }, h(Form, JSON.parse(process.env.FORM_AKT)))));" +
         "  process.stdout.write(JSON.stringify(out));" +
         "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], {
         cwd: repoRoot, encoding: "utf8",
@@ -10150,9 +10192,12 @@ export const experienceTests: SelfTest[] = [
             // DAISY-18: through the shared result line, keeping the card's own look
             c.expect(/^<div class="pin-akt-hasil pin-hasil-ok" role="status">/.test(x), `${label}: not announced as a status`);
             if (k.mode === "CLASSROOM_CARD") {
-              c.expect(x.includes(s("aktivasi.kartu_dibuat")) && x.includes(">7001234567<") && x.includes(">482913<")
-                && x.includes(`${s("aktivasi.kartu_arti")} ${alamatDi}${s("aktivasi.kartu_arti.lalu")}`),
-                `${label}: the card, its PIN or where to use them (the environment's sign-in address) is missing`);
+              // RESTATED FOR AR-B L-142 (Daisy's ARB-KATA): a PIN is shown once, on the card sheet only (LembarKartu,
+              // L142-S03); the row says the card was made and where its PIN is, and still where to use it
+              // RESTATED AGAIN (Daisy's verdict 93b5cc38): where to use the card stands on the sheet only; its sign-in
+              // address is asserted there (M7-K01, L142-S05), and the row names the sheet
+              c.expect(x.includes(s("aktivasi.kartu_dibuat.baris")) && !x.includes("482913") && !x.includes(s("aktivasi.kartu_arti")),
+                `${label}: the row does not say the card was made and its PIN is on the sheet, carries the PIN, or repeats the sheet's where-to-use sentence`);
             } else {
               c.expect(x.includes(`${s("aktivasi.surel_dibuat")} <strong>${k.surel}</strong>`), `${label}: the address the account was made for is not named`);
               const [awal, akhir] = k.mode === "NEW_PERSON" ? ["aktivasi.baru.ok", "aktivasi.baru.ok.lalu"] as const : ["aktivasi.surel_arti", "aktivasi.surel_arti.lalu"] as const;
@@ -10185,7 +10230,11 @@ export const experienceTests: SelfTest[] = [
       c.expect(/const cegah = isianKurang\(mode, isian\);[\s\S]*if \(cegah(?: \|\| berjalan\.current)?\) return;[\s\S]*fetch\(/.test(form), "the form sends before checking what is missing");
       c.expect(!/\.detail\b/.test(form + code(readFileSync(join(repoRoot, "src", "components", "aktivasi", "HasilAktivasi.tsx"), "utf8"))),
         "the route's detail -- the server's own text -- is read by the form or its outcome");
-      c.expect(!/router\.refresh|useRouter/.test(form), "a success still refreshes the list and takes its message off the screen");
+      // RESTATED FOR AR-B L-142: a class run refreshes the class counts (its outcome is the card sheet, which stays); a
+      // single press still refreshes nothing, so its row and its word of success stay where they were asked
+      const refresh = [...form.matchAll(/router\.refresh\(\)/g)].map((m) => m.index ?? 0);
+      const lari = [form.indexOf("async function kartuKelas("), form.indexOf("const kartuSatuKelas")];
+      c.expect(refresh.length === 1 && refresh[0] > lari[0] && refresh[0] < lari[1], "a success still refreshes the list and takes its message off the screen");
       // RESTATED FOR POLISH BATCH 2 (UX-11): the introduction ends with the
       // sign-in address, composed by KeMasuk as the results are
       // RESTATED FOR DAISY-20 (D-019 amended): it ends with the activation
@@ -12565,8 +12614,12 @@ export const experienceTests: SelfTest[] = [
         && alamatAktifkan("https://staging.pintarselalu.com/") === "staging.pintarselalu.com/aktifkan"
         && alamatAktifkan("") === null && alamatAktifkan("javascript:alert(1)") === null && alamatAktifkan("bukan alamat") === null,
         "the activation address is not the environment's own host plus /aktifkan, or something that is not a web address becomes one");
+      // RESTATED FOR AR-B L-142 (Daisy's verdict 93b5cc38): a card's where-to-use sentence stands on the card sheet only,
+      // so the card case renders the sheet (LembarKartu); the address may appear there more than once (the sentence and
+      // each card's own line), each time the environment's
       const KASUS = [
-        { locale: "id", mode: "CLASSROOM_CARD", jawaban: { ok: true, card: "7001234567", pin: "482913" } },
+        { locale: "id", mode: "CLASSROOM_CARD", jawaban: { ok: true, card: "7001234567", pin: "482913" },
+          lembar: { locale: "id", kelas: "", gagal: [], kartu: [{ nama: "Budi Murid", nomorInduk: "UJK-002", card: "7001234567", pin: "482913" }] } },
         { locale: "en", mode: "EMAIL", jawaban: { ok: true, mode: "EMAIL" }, surel: "guru@sekolah.sch.id" },
       ];
       const render = (asal: string | null) => {
@@ -12577,8 +12630,9 @@ export const experienceTests: SelfTest[] = [
           '  const { createElement: h } = await import("react");' +
           '  const { renderToStaticMarkup } = await import("react-dom/server");' +
           '  const a = await import("file://" + process.cwd() + "/src/components/aktivasi/HasilAktivasi.tsx");' +
-          "  const Hasil = a.default?.default ?? a.default;" +
-          "  process.stdout.write(JSON.stringify(JSON.parse(process.env.KASUS_P2).map((k) => renderToStaticMarkup(h(Hasil, k)))));" +
+          '  const l = await import("file://" + process.cwd() + "/src/components/aktivasi/LembarKartu.tsx");' +
+          "  const Hasil = a.default?.default ?? a.default; const Lembar = l.default?.default ?? l.default;" +
+          "  process.stdout.write(JSON.stringify(JSON.parse(process.env.KASUS_P2).map((k) => renderToStaticMarkup(k.lembar ? h(Lembar, k.lembar) : h(Hasil, k)))));" +
           "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], { cwd: repoRoot, encoding: "utf8", env });
         let html: string[] = [];
         try { html = JSON.parse(anak.stdout); } catch { /* reported below */ }
@@ -12592,7 +12646,7 @@ export const experienceTests: SelfTest[] = [
         const nama = t(k.mode === "CLASSROOM_CARD" ? "aktivasi.halaman_masuk" : "aktivasi.halaman_aktifkan", "staff", { locale: k.locale as "id" | "en" });
         const a = denganAlamat[n] ?? "", b = tanpaAlamat[n] ?? "";
         const alamat = `app.pintarselalu.com${jalur}`;
-        c.expect(a.includes(`<strong class="pin-num">${alamat}</strong>`) && !/\/(masuk|aktifkan)\b/.test(a.replace(alamat, "")),
+        c.expect(a.includes(`<strong class="pin-num">${alamat}</strong>`) && !/\/(masuk|aktifkan)\b/.test(a.replaceAll(alamat, "")),
           `${k.mode} (${k.locale}): with an address, the result does not send the person to ${jalur} there: ${a.slice(0, 200)}`);
         c.expect(b.includes(nama) && !/\/(masuk|aktifkan)\b/.test(b),
           `${k.mode} (${k.locale}): with no address, the result does not name «${nama}»: ${b.slice(0, 200)}`);

@@ -34,6 +34,7 @@
  *   node scripts/dev/plants.mjs run --gate=db-wp7-gates --db-url=...
  */
 import { spawnSync } from "node:child_process";
+import { tolakanUrl } from "./titik-lokal.mjs";
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { tmpdir } from "node:os";
@@ -49,6 +50,12 @@ const flag = (name) => argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.
 const names = argv.slice(1).filter((a) => !a.startsWith("-"));
 const gate = flag("gate");
 const dbUrl = flag("db-url") ?? process.env.PINTAR_PLANT_DB_URL ?? process.env.DB_URL ?? process.env.SUPABASE_DB_URL;
+// SG-2 (ARB-JAGA-05): the URL a run actually uses is the local stack, or a local clone, and carries no world marker;
+// refused before the first statement (list reads no database)
+if (verb === "run" && dbUrl) {
+  const tolakan = tolakanUrl(dbUrl);
+  if (tolakan) { for (const b of tolakan) process.stderr.write(`${b}\n`); process.exit(3); }
+}
 
 /**
  * A digest of everything a plant can plausibly change: function bodies,

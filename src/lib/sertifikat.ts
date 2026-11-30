@@ -168,7 +168,9 @@ export async function issueIfEligible(sessionId: string): Promise<string | null>
     const r = await fetch(`${appUrl()}/api/certificates/issue`, {
       method: "POST",
       cache: "no-store",
-      headers: { "content-type": "application/json", cookie },
+      // P-142-1: PINTAR's own server says where it comes from; the proxy refuses a cookie-carrying /api POST from
+      // anywhere else, and this request carries the learner's cookies
+      headers: { "content-type": "application/json", cookie, origin: new URL(appUrl()).origin },
       body: JSON.stringify({ session_id: sessionId }),
     });
     // AR-A (L-44): the route's answer, so the page can tell «this sitting certifies nothing» (not_eligible: the

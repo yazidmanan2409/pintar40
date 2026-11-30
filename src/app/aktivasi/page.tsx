@@ -17,6 +17,8 @@ import KartuUlang, { type PemegangKartu } from "@/components/aktivasi/KartuUlang
 import KartuJadiEmail from "@/components/aktivasi/KartuJadiEmail";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { adaPemegangKartu, cariPemegangKartu, kataAman } from "@/lib/pemegang-kartu";
+import { tanggal } from "@/lib/tanggal";
+import type { StafMenunggu } from "@/components/aktivasi/FormAktivasi";
 
 export const generateMetadata = judulHalaman("/aktivasi");
 
@@ -66,6 +68,16 @@ export default async function Aktivasi({ searchParams }: { searchParams: Promise
     person_id: string; display_name: string; institutional_id: string; institution_id: string; boleh_kartu: boolean; total: number;
   }>;
   const totalTunggu = orang[0] ? Number(orang[0].total) : 0;
+  // AR-B L-155 (Daisy's ARB-KATA): the staff among them, and why they wait (no role yet, or the role's end), from the
+  // school's own list (staf_menunggu_peran; the database refuses a reader who may not provision there)
+  const sekolahStaf = sekolahIni ? [sekolahIni] : [...new Set(orang.map((o) => o.institution_id))];
+  const stafMenunggu: Record<string, StafMenunggu> = {};
+  await Promise.all(sekolahStaf.map(async (id) => {
+    const { data } = await supabase.rpc("staf_menunggu_peran", { p_school: id });
+    for (const r of (Array.isArray(data) ? data : []) as Array<{ person_id: string; keadaan: string; berakhir: string | null }>) {
+      stafMenunggu[r.person_id] = { keadaan: r.keadaan === "BERAKHIR" ? "BERAKHIR" : "TANPA_PERAN", tanggal: tanggal(r.berakhir, "baca", locale) };
+    }
+  }));
   // BOB-28 (D-088(e)) and D-152(a): the class-card holders a card can be re-issued for, or converted. W2.10 (Batch 4;
   // CR-49, CAP-10): searched on the server, at most twenty for the words asked, never every holder at once; in a
   // school's context only that school's learners (cariPemegangKartu)
@@ -111,7 +123,7 @@ export default async function Aktivasi({ searchParams }: { searchParams: Promise
         <p className="pin-meta">
           <Link className="pin-tautan" href="/aktivasi/orang">{s("aktivasi.orang.tautan")}</Link> · {s("aktivasi.orang.arti")}
         </p>
-        <FormAktivasi locale={locale} orang={orang} adminSistem={platformIni} kelas={kelas} dicari={cariTunggu}
+        <FormAktivasi locale={locale} orang={orang} adminSistem={platformIni} kelas={kelas} dicari={cariTunggu} stafMenunggu={stafMenunggu}
           pencarian={orang.length > 0 || cariTunggu ? <CariTunggu locale={locale} total={totalTunggu} dicari={cariTunggu} /> : null}
           penomoran={<Penomoran locale={locale} halaman={halTunggu} lagi={halTunggu * 20 < totalTunggu}
             ke={(n) => halamanTunggu(cariTunggu, n)} benda={s("orang.benda")} jumlah={orang.length} total={totalTunggu} />} />

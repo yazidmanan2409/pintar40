@@ -2,9 +2,9 @@ import Link from "next/link";
 import { t, format, type HleEvent } from "@/lib/hle";
 import { currentLocale } from "@/lib/locale";
 import * as data from "@/lib/pendataan";
-import { AKUN_AKTIF, bolehLanjut, percontohanMenunggu, tahap } from "@/lib/pendataan-kontrak";
+import { AKUN_AKTIF, bolehLanjut, isiKalimat, percontohanMenunggu, tahap } from "@/lib/pendataan-kontrak";
 import {
-  kemajuanAksi, konfirmasiAksi, majukanAksi, periksaAksi, periksaPercontohanAksi,
+  benarkanNamaAksi, kemajuanAksi, konfirmasiAksi, majukanAksi, periksaAksi, periksaPercontohanAksi, putuskanPasanganAksi,
 } from "../actions";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -83,11 +83,28 @@ export default async function SatuPendataan({
     ? await data.barisPekerjaan(pekerjaan, { keadaan: "FAILED" })
     : [];
   const pratinjau = fase === "menunggu_konfirmasi" ? await data.pratinjau(pekerjaan) : null;
+  // AR-B L-155: a staff intake (import_preview 'staf', the server's record of the tick) says so at its end too
+  const stafUsai = fase === "selesai" ? (await data.pratinjau(pekerjaan))?.staf === true : false;
   // D-077(3): the approval is given on every name, or not offered. The list
   // must be complete (`semuaNama` is null otherwise) and as long as WP5A's
   // own count of rows.
   const nama = pratinjau ? await semuaNama(pekerjaan) : null;
   const namaLengkap = nama !== null && nama.length === Number(pratinjau?.row_count ?? -1);
+  // AR-B L-127 (Sharon B5): the same-name pairs import_validate found, each waiting for the administrator's choice;
+  // «Catat» (import_confirm) waits for every one, so the approval is held while any is open
+  type Pasangan = { a: number; b: number; jenis: string; keputusan: string | null; nama: string | null; tanggal: string | null };
+  const pasangan: Pasangan[] = Array.isArray(pratinjau?.pasangan) ? (pratinjau.pasangan as Pasangan[]) : [];
+  const sisaPasangan = Number(pratinjau?.pasangan_sisa ?? 0);
+  // AR-B L-151: the names flagged for digits or markup, each waiting for the admin's «Nama ini benar»
+  type NamaTanda = { ordinal: number; nama: string | null; diperiksa: boolean };
+  const namaTanda: NamaTanda[] = Array.isArray(pratinjau?.nama_tanda) ? (pratinjau.nama_tanda as NamaTanda[]) : [];
+  const sisaNama = Number(pratinjau?.nama_sisa ?? 0);
+  const tahanSetuju = sisaPasangan > 0 || sisaNama > 0;
+  const berbedaBaris = new Set(pasangan.filter((p) => p.keputusan === "BERBEDA").flatMap((p) => [p.a, p.b]));
+  const kalimatPasangan = (p: Pasangan) =>
+    // Sharon C151-2: the name as stored, every placeholder filled in one pass (isiKalimat)
+    isiKalimat(s(p.jenis === "LAHIR" ? "pendataan.mungkin_ganda.lahir" : "pendataan.mungkin_ganda.tanpa"),
+      { a: format.number(p.a, locale), b: format.number(p.b, locale), nama: p.nama ?? "", tanggal: p.tanggal ?? "" });
 
   return (
     <>
@@ -148,7 +165,15 @@ export default async function SatuPendataan({
             </dl>
             <p className="pin-mm">{s("pendataan.pratinjau.akun_arti")}</p>
 
-            {pratinjau.by_role && typeof pratinjau.by_role === "object" ? (
+            {/* AR-B L-155: under the staff tick, one line in place of the role summary, never «Murid» (role.STUDENT) */}
+            {pratinjau.staf === true ? (
+              <>
+                <h3 className="pin-ml">{s("pendataan.pratinjau.peran")}</h3>
+                <p className="pin-data-peran" data-staf="">
+                  {s("pendataan.pratinjau.staf").replace("{n}", format.number(Number(pratinjau.row_count ?? 0), locale))}
+                </p>
+              </>
+            ) : pratinjau.by_role && typeof pratinjau.by_role === "object" ? (
               <>
                 <h3 className="pin-ml">{s("pendataan.pratinjau.peran")}</h3>
                 <ul className="pin-list pin-data-peran">
@@ -166,20 +191,100 @@ export default async function SatuPendataan({
               <p className="pin-msg pin-msg-note">{s("pendataan.percontohan.arti")}</p>
             ) : null}
 
+            {/* AR-B L-127: each same-name pair, why it is one, and its two choices; SAMA removes row b from this intake
+                only, never merging a record. A pair already chosen says so. */}
+            {pasangan.length > 0 ? (
+              <ul className="pin-list pin-data-pasangan">
+                {pasangan.map((p) => (
+                  <li key={`${p.a}-${p.b}`} data-pasangan={p.keputusan ?? "terbuka"}>
+                    <p>{kalimatPasangan(p)}</p>
+                    {p.keputusan ? (
+                      // Daisy (d14c2886): the choice made, then that it is recorded, in the existing keys
+                      <p className="pin-meta" data-pilihan="">
+                        {p.keputusan === "BERBEDA"
+                          ? s("pendataan.mungkin_ganda.berbeda")
+                          : s("pendataan.mungkin_ganda.sama").replace("{b}", format.number(p.b, locale))}
+                        {" · "}{s("pendataan.mungkin_ganda.dicatat")}
+                      </p>
+                    ) : (
+                      <div className="pin-baris-aksi">
+                        <form action={putuskanPasanganAksi}>
+                          <input type="hidden" name="pekerjaan" value={pekerjaan} />
+                          <input type="hidden" name="a" value={p.a} />
+                          <input type="hidden" name="b" value={p.b} />
+                          <input type="hidden" name="keputusan" value="BERBEDA" />
+                          <TombolKirim className="pin-btn" sibuk={s("tombol.memproses")}>{s("pendataan.mungkin_ganda.berbeda")}</TombolKirim>
+                        </form>
+                        <form action={putuskanPasanganAksi}>
+                          <input type="hidden" name="pekerjaan" value={pekerjaan} />
+                          <input type="hidden" name="a" value={p.a} />
+                          <input type="hidden" name="b" value={p.b} />
+                          <input type="hidden" name="keputusan" value="SAMA" />
+                          <TombolKirim className="pin-btn" sibuk={s("tombol.memproses")}>
+                            {s("pendataan.mungkin_ganda.sama").replace("{b}", format.number(p.b, locale))}
+                          </TombolKirim>
+                        </form>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+            {/* AR-B L-151: each name flagged for digits or markup, shown as text (React never renders it as markup), and
+                the admin's «Nama ini benar»; a wrong one is corrected in the file, so it has no second button */}
+            {namaTanda.length > 0 ? (
+              <ul className="pin-list pin-data-pasangan pin-data-nama-tanda">
+                {namaTanda.map((n) => (
+                  <li key={n.ordinal} data-nama-tanda={n.diperiksa ? "benar" : "terbuka"}>
+                    <p>
+                      {isiKalimat(s("pendataan.periksa_nama"), { a: format.number(n.ordinal, locale), nama: n.nama ?? "" })}
+                    </p>
+                    {n.diperiksa ? (
+                      <p className="pin-meta" data-nama-benar="">
+                        {s("pendataan.periksa_nama.benar")}{" · "}{s("pendataan.mungkin_ganda.dicatat")}
+                      </p>
+                    ) : (
+                      <div className="pin-baris-aksi">
+                        <form action={benarkanNamaAksi}>
+                          <input type="hidden" name="pekerjaan" value={pekerjaan} />
+                          <input type="hidden" name="ordinal" value={n.ordinal} />
+                          <TombolKirim className="pin-btn" sibuk={s("tombol.memproses")}>{s("pendataan.periksa_nama.benar")}</TombolKirim>
+                        </form>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
             {/* D-077(3): EVERY NAME, THEN ONE APPROVAL. With no complete
                 list there is nothing to approve on, so no form is drawn. */}
             {namaLengkap ? (
               <>
-                <DaftarNama locale={locale} nama={nama!} />
+                <DaftarNama locale={locale} nama={nama!} staf={pratinjau.staf === true} berbeda={berbedaBaris} />
                 <p className="pin-mm">{s("pendataan.pratinjau.tanya")}</p>
                 {/* E-K4: a refused confirmation is said at its button, not above the whole preview */}
                 {sp.galat === "konfirmasi" ? <BarisHasil nada="gagal">{s("pendataan.konfirmasi.gagal")}</BarisHasil> : null}
                 {/* A PLAIN FORM. The consequential act needs no script to work, and
                     it calls WP5A's confirmation rather than moving a flag here.
                     UX-08: its press also starts the recording (IsianSetuju). */}
+                {pratinjau.staf === true ? <p className="pin-mm" data-staf-sebelum="">{s("pendataan.staf.sebelum")}</p> : null}
+                {/* AR-B L-127: the pairs still open, above the approval that waits for them */}
+                {sisaPasangan > 0 ? (
+                  <p className="pin-msg pin-msg-note" data-pasangan-sisa="">
+                    {s("pendataan.mungkin_ganda.sisa").replace("{n}", format.number(sisaPasangan, locale))}
+                  </p>
+                ) : null}
+                {/* AR-B L-151: the flagged names still unchecked, above the approval that waits for them */}
+                {sisaNama > 0 ? (
+                  <p className="pin-msg pin-msg-note" data-nama-sisa="">
+                    {s("pendataan.periksa_nama.sisa").replace("{n}", format.number(sisaNama, locale))}
+                  </p>
+                ) : null}
                 <form action={konfirmasiAksi}>
                   <IsianSetuju pekerjaan={pekerjaan} />
-                  <TombolKirim className="pin-btn pin-primary pin-go pin-data-btn" sibuk={s("tombol.memproses")}>{s("pendataan.pratinjau.setuju")}</TombolKirim>
+                  <TombolKirim className="pin-btn pin-primary pin-go pin-data-btn" disabled={tahanSetuju} sibuk={s("tombol.memproses")}>{s("pendataan.pratinjau.setuju")}</TombolKirim>
                 </form>
               </>
             ) : (
@@ -243,10 +348,16 @@ export default async function SatuPendataan({
         {fase === "selesai" ? (
           <section className="pin-sec" aria-labelledby="pin-usai">
             <h2 id="pin-usai">{s("pendataan.selesai.judul")}</h2>
-            <p className="pin-lede">
-              <span className="pin-num">{format.number(kemajuan.completed, locale)}</span>{" "}
-              {s("pendataan.selesai.arti")}
-            </p>
+            {stafUsai ? (
+              <p className="pin-lede" data-staf-selesai="">
+                {s("pendataan.staf.selesai").replace("{n}", format.number(kemajuan.completed, locale))}
+              </p>
+            ) : (
+              <p className="pin-lede">
+                <span className="pin-num">{format.number(kemajuan.completed, locale)}</span>{" "}
+                {s("pendataan.selesai.arti")}
+              </p>
+            )}
             {/* Repeated here rather than only on the preview: this is the
                 screen an administrator screenshots and sends to a colleague. */}
             <p className="pin-mm">{s("pendataan.pratinjau.akun_arti")}</p>

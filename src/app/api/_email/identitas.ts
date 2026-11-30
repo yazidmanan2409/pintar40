@@ -6,6 +6,7 @@ import { HALAMAN_PEMULIHAN, type DataKartu, type PeranKartu } from "@/lib/aktiva
 import { appUrl } from "@/lib/env";
 import { hashAlamat, kirimEmail, normalisasiAlamat, type HasilKirim } from "./kirim";
 import { terbitkanKodeEmail } from "./kode";
+import type { Locale } from "@/lib/hle";
 
 /**
  * BOB-26: GATE 3'S TWO SENDS, through BOB-25's one module (D-057(a), D-079).
@@ -39,7 +40,8 @@ export async function kirimKodeAktivasi(sasaran: { authUserId: string; nama: str
  * BOB-27: a recovery code, to an account recovery_code_target has already
  * named; the limits asked first, as for activation.
  */
-export async function kirimKodePemulihan(sasaran: { authUserId: string; nama: string }): Promise<HasilKirim | null> {
+/** AR-B L-147 (C-9): in the language the person asked in, the request's (never read from the account). */
+export async function kirimKodePemulihan(sasaran: { authUserId: string; nama: string }, locale: Locale): Promise<HasilKirim | null> {
   const db = supabaseService();
   const { data: pengguna } = await db.auth.admin.getUserById(sasaran.authUserId);
   const alamat = pengguna?.user?.email ? normalisasiAlamat(pengguna.user.email) : null;
@@ -51,6 +53,7 @@ export async function kirimKodePemulihan(sasaran: { authUserId: string; nama: st
   return kirimEmail({
     ke: kode.email,
     jenis: "PEMULIHAN_PASSWORD",
+    locale,
     susun: (k) => templatPemulihan({ kode: kode.kode, berlakuMenit: PENGATURAN.berlakuMenit, nama: sasaran.nama }, k),
   });
 }

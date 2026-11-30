@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { type NextRequest } from "next/server";
+import { jawab as jawabRahasia } from "@/app/api/aktifkan/_jawab";
 import { revalidatePath } from "next/cache";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseService } from "@/lib/supabase/service";
@@ -35,9 +36,10 @@ export async function POST(request: NextRequest) {
   const { error } = await supabase.from("persons").update({ photo_path: jalur }).eq("id", aku);
   if (error) return jawab(500, "GAGAL");
   revalidatePath("/akun");
-  return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
+  return jawabRahasia({ status: 200, body: { ok: true } });
 }
 
+// AR-B L-142: through the one no-store helper
 function jawab(status: number, kode: string) {
-  return NextResponse.json({ ok: false, kode }, { status, headers: { "Cache-Control": "no-store" } });
+  return jawabRahasia({ status, body: { ok: false, kode } });
 }

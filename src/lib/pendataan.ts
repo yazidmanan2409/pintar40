@@ -1,7 +1,7 @@
 import "server-only";
 import { supabaseServer } from "@/lib/supabase/server";
 import { konteksHalaman } from "@/lib/konteks-server";
-import type { Kemajuan } from "@/lib/pendataan-kontrak";
+import type { BarisDisebut, Kemajuan } from "@/lib/pendataan-kontrak";
 import { pilihanTempat, type SimpulPohon } from "@/lib/struktur-kontrak";
 
 /**
@@ -223,6 +223,36 @@ export async function barisPekerjaan(
     identitas: r.institutional_id ? String(r.institutional_id) : null,
     masalah: r.failure_reason ? String(r.failure_reason) : null,
   }));
+}
+
+/**
+ * AR-B L-127: THE ROWS A CHECK'S SENTENCES CITE, for their name and NIS only.
+ *
+ * «Baris {a}: NIS {nis} sudah tercatat …» and «… {nama} tertulis dua kali …»
+ * need what the row itself says, and `import_validate` returns phrases. So the
+ * cited ordinals, and nothing else, are read back from the job's own rows under
+ * the reader's own access (the same read the pilot check makes). The NIS goes
+ * no further than the intake screen, which only the school's intake and admin
+ * staff reach.
+ */
+export async function barisDisebut(pekerjaan: string, ordinal: readonly number[]): Promise<BarisDisebut> {
+  if (ordinal.length === 0) return {};
+  const c = await db();
+  const { data } = await c
+    .from("import_rows")
+    .select("ordinal, payload")
+    .eq("job_id", pekerjaan)
+    .in("ordinal", [...ordinal]);
+  const out: BarisDisebut = {};
+  for (const r of rows<{ ordinal: number; payload: Record<string, unknown> }>(data)) {
+    const nama = r.payload?.display_name;
+    const nis = r.payload?.nis;
+    out[Number(r.ordinal)] = {
+      nama: typeof nama === "string" ? nama.trim() : null,
+      nis: typeof nis === "string" ? nis.trim() : null,
+    };
+  }
+  return out;
 }
 
 // ═══════════════════════════════════════════════ 3. the places a row can name

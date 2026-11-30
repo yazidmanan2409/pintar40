@@ -5033,7 +5033,7 @@ begin
       perform selftest.as_user_uid(c.adm_u);
 
       -- T. AT OR UNDER THE THRESHOLD THERE IS NO PILOT CHECKPOINT.
-      select jsonb_agg(jsonb_build_object('display_name', 'Kecil ' || g)) into v_rows
+      select jsonb_agg(jsonb_build_object('display_name', 'Kecil ' || translate(g::text, '0123456789', 'abcdefghij'))) into v_rows
         from generate_series(1, 10) g;
       v_small := public.import_open(c.inst, v_rows);
       perform public.import_validate(v_small);
@@ -5047,7 +5047,7 @@ begin
       end if;
 
       ------------------------------------------------ the thousand
-      select jsonb_agg(jsonb_build_object('display_name', 'Orang ' || g)) into v_rows
+      select jsonb_agg(jsonb_build_object('display_name', 'Orang ' || translate(g::text, '0123456789', 'abcdefghij'))) into v_rows
         from generate_series(1, 1000) g;
       v_persons_before := (selftest.wp5_counts() ->> 'persons')::int;
       v_job := public.import_open(c.inst, v_rows);

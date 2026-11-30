@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { t, format, type HleEvent, type Locale } from "@/lib/hle";
-import { kunciMasalah } from "@/lib/pendataan-kontrak";
+import { susunTemuan } from "@/lib/pendataan-kontrak";
 import BarisHasil from "@/components/BarisHasil";
 import type { HasilPeriksa } from "@/app/pendataan/actions";
 
@@ -53,6 +53,11 @@ export default function PeriksaDaftar({
   }
 
   const buruk = hasil ? hasil.rows.filter((r) => !r.ok) : [];
+  // AR-B L-127: the sentences that name their rows (the same NIS, the same data, a NIS already recorded, a date that
+  // is not one), once each; every other problem under its «Baris N». Row numbers are the job's own, as «Baris N» is.
+  const temuan = hasil ? susunTemuan(hasil, hasil.disebut ?? {}) : { kalimat: [], perBaris: [], jumlahBaris: 0 };
+  const isi = (k: string, v: Record<string, string | number>) =>
+    s(k).replace(/\{(a|b|nis|nama)\}/g, (_m, x: string) => (typeof v[x] === "number" ? format.number(v[x] as number, locale) : String(v[x] ?? "")));
 
   return (
     <section className="pin-sec" aria-labelledby="pin-periksa">
@@ -75,25 +80,34 @@ export default function PeriksaDaftar({
       {buruk.length > 0 ? (
         <>
           <p className="pin-lede" role="status">
-            <span className="pin-num">{format.number(buruk.length, locale)}</span>{" "}
+            <span className="pin-num">{format.number(temuan.jumlahBaris, locale)}</span>{" "}
             {s("pendataan.periksa.ada")}
           </p>
-          <ul className="pin-list pin-data-masalah">
-            {buruk.map((r) => (
-              <li key={r.ordinal}>
-                <span className="pin-ml">
-                  {s("pendataan.periksa.baris")} {format.number(r.ordinal, locale)}
-                </span>
-                <ul>
-                  {/* Each phrase the database returned, as a sentence about a
-                      spreadsheet rather than about a column of a table. */}
-                  {r.problems.map((p, i) => (
-                    <li key={i}>{s(kunciMasalah(p))}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
+          {temuan.kalimat.length > 0 ? (
+            <ul className="pin-list pin-data-masalah" data-temuan-kalimat="">
+              {temuan.kalimat.map((k, i) => (
+                <li key={`k${i}`}>{isi(k.kunci, k.isi)}</li>
+              ))}
+            </ul>
+          ) : null}
+          {temuan.perBaris.length > 0 ? (
+            <ul className="pin-list pin-data-masalah">
+              {temuan.perBaris.map((r) => (
+                <li key={r.ordinal}>
+                  <span className="pin-ml">
+                    {s("pendataan.periksa.baris")} {format.number(r.ordinal, locale)}
+                  </span>
+                  <ul>
+                    {/* Each phrase the database returned, as a sentence about a
+                        spreadsheet rather than about a column of a table. */}
+                    {r.kunci.map((k, i) => (
+                      <li key={i}>{s(k)}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          ) : null}
           <p className="pin-mm">{s("pendataan.periksa.perbaiki")}</p>
         </>
       ) : null}

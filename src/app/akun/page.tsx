@@ -22,13 +22,12 @@ export const generateMetadata = judulHalaman("/akun");
 export const dynamic = "force-dynamic";
 
 /**
- * AKUN SAYA (DAISY-20, BOB-26 §4): the staff member's PINTAR ID, QR and card.
+ * AKUN SAYA (DAISY-20, BOB-26 §4; L1, owner 9 Nov): every signed-in person's account page.
  *
- * STAFF ONLY, DECIDED BEFORE ANYTHING IS ASKED (C17). Students keep the class
- * card and see no PINTAR-ID screen in 4.0, so a reader without a staff role —
- * or whose roles could not be read — gets the one refusal page, and the card's
- * data is never requested for them. The route refuses them too
- * (`403 TIDAK_BERLAKU`); this is the page not asking.
+ * THE PINTAR ID, QR AND CARD ARE A STAFF MEMBER'S, DECIDED BEFORE ANYTHING IS ASKED (C17). A reader without a staff
+ * role — or whose roles could not be read — is drawn the learner's page: what leaving means, «Komputer ini» on a
+ * declared computer (AR-B L-113), and signing out everywhere; the card's data is never requested for them, and the
+ * route refuses them too (`403 TIDAK_BERLAKU`).
  *
  * L3 (CR-83; D-127 Q1, D-132 §2.6): AKUN SAYA KEEPS THE WORKING CONTEXT. It is a neutral surface: it changes no
  * context and wears the active one's shell, whose tabs include that context's home, so Dr Gladys in Mengajar · SD B
@@ -61,6 +60,22 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ h
   const tinggal = (persona: "staff" | "learner") => (
     <MeninggalkanPintar locale={locale} bisaMinta={bisaMinta} permintaan={permintaan} hasil={sp.hasil} kode={kodeAkunDari(sp.kode)} persona={persona} />
   );
+  // BOB-29 (C11): what this browser was declared for this person, to show and to change. AR-B L-113: read for everyone,
+  // so a learner on an email account can change it here as /perangkat promised; a class card is never asked (CARD)
+  const { data: sesi } = await sb.rpc("sesi_periksa");
+  const mode = bacaPenjagaan(sesi)?.mode;
+  const komputerIni = (persona: "staff" | "learner") => {
+    const k = (x: HleEvent) => t(x, persona, { locale });
+    return mode === "SHARED" || mode === "PERSONAL" ? (
+      <section className="pin-sec" aria-labelledby="pin-akun-perangkat">
+        <h2 id="pin-akun-perangkat">{k("akun.perangkat.judul")}</h2>
+        <p className="pin-meta">{k(mode === "SHARED" ? "akun.perangkat.SHARED" : "akun.perangkat.PERSONAL")}</p>
+        <div className="pin-actions">
+          <a className="pin-btn" href={`${HALAMAN_PERANGKAT}?lanjut=%2Fakun`}>{k("akun.perangkat.ubah")}</a>
+        </div>
+      </section>
+    ) : null;
+  };
   if (!staf) {
     const sl = (k: HleEvent) => t(k, "learner", { locale });
     return (
@@ -71,6 +86,7 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ h
             <h1 className="pin-h1">{sl("akun.judul")}</h1>
             <p className="pin-intro">{sl("akun.tinggal.intro_murid")}</p>
           </div>
+          {komputerIni("learner")}
           {tinggal("learner")}
           <KeluarSemua locale={locale} />
           <KakiPintar />
@@ -78,9 +94,7 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ h
       </>
     );
   }
-  // BOB-29 (C11): what this browser was declared for this person, to show and to change
   const supabase = await supabaseServer();
-  const { data: sesi } = await supabase.rpc("sesi_periksa");
   // W2.8 (CR-07): the person's own photo, shown through the read route (/api/assets/read-url, alih=1: a 60-second signed
   // URL, the database deciding who may see whose photo), never through a URL this page signs itself
   const { data: aku } = await supabase.rpc("current_person_id");
@@ -89,7 +103,6 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ h
   const urlFoto = jalurFoto && aku && jalurFoto.startsWith(`profile/${aku}/`)
     ? `/api/assets/read-url?path=${encodeURIComponent(jalurFoto)}&alih=1`
     : null;
-  const mode = bacaPenjagaan(sesi)?.mode;
   const k = await konteksSaya();
   const kind = k?.keadaan === "ADA"
     ? (k.tujuan === "BELAJAR" ? "learner" : k.tujuan === "MENGAJAR" ? "pengajar"
@@ -108,15 +121,7 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ h
         </div>
         <AkunSaya locale={locale} />
         {aku ? <FotoProfil locale={locale} personId={String(aku)} url={urlFoto} /> : null}
-        {mode === "SHARED" || mode === "PERSONAL" ? (
-          <section className="pin-sec" aria-labelledby="pin-akun-perangkat">
-            <h2 id="pin-akun-perangkat">{s("akun.perangkat.judul")}</h2>
-            <p className="pin-meta">{s(mode === "SHARED" ? "akun.perangkat.SHARED" : "akun.perangkat.PERSONAL")}</p>
-            <div className="pin-actions">
-              <a className="pin-btn" href={`${HALAMAN_PERANGKAT}?lanjut=%2Fakun`}>{s("akun.perangkat.ubah")}</a>
-            </div>
-          </section>
-        ) : null}
+        {komputerIni("staff")}
         {tinggal("staff")}
         <KeluarSemua locale={locale} />
         <KakiPintar />

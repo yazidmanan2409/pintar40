@@ -23,12 +23,18 @@
  */
 import { existsSync, symlinkSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { tolakanUrl } from "./titik-lokal.mjs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 
 const repo = resolve(new URL("../..", import.meta.url).pathname);
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split("=").slice(1).join("=");
 const DB = arg("db-url") || process.env.DB_URL || "postgresql://postgres:postgres@127.0.0.1:54322/postgres";
+// SG-2 (ARB-JAGA-05): the local stack only, refused before any group runs against it
+{
+  const tolakan = tolakanUrl(DB);
+  if (tolakan) { for (const b of tolakan) process.stderr.write(`${b}\n`); process.exit(3); }
+}
 const only = arg("group");
 const { default: yaml } = await import(join(repo, "node_modules/js-yaml/index.js"));
 const ref0 = arg("ref") || "HEAD";

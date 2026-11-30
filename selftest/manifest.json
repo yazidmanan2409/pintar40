@@ -3569,7 +3569,7 @@
     {
       "id": "F23-C07",
       "runner": "db",
-      "proves": "CR-91 (D-145(a), staging closeout item 7), measured in selftest/db/fable23.sql: role transitions. A Guru not yet activated whose role is revoked through revoke_role (with its reason), and a person whose role has expired, are no longer staff: Aktivasi says boleh_kartu true and authorize_account_activation grants the card, which becomes an account. Once either holds the card, grant_role refuses a Guru role 42501 STAFF_ROLE_FOR_CARD, and neither card holder holds a staff role. A role that has not yet started still blocks a card (F23-C01).",
+      "proves": "CR-91 (D-145(a), staging closeout item 7), measured in selftest/db/fable23.sql: role transitions. RESTATED FOR AR-B L-155 (Sharon's answer 7): a Guru not yet activated whose role is revoked through revoke_role (with its reason), and a person whose role has expired, are still refused a card (Aktivasi boleh_kartu false; authorize_account_activation 42501 CARD_FOR_STAFF); after an admin's audited reclassification to learner (reklasifikasi_orang, with a reason) Aktivasi says boleh_kartu true and authorize_account_activation grants the card, which becomes an account. Once either holds the card, grant_role refuses a Guru role 42501 STAFF_ROLE_FOR_CARD, and neither card holder holds a staff role. A role that has not yet started still blocks a card (F23-C01).",
       "skip_justification": "needs a reachable Postgres with the migrations and the synthetic seed applied (CI local stack via SUPABASE_DB_URL)"
     },
     {
@@ -3686,7 +3686,7 @@
     {
       "id": "DAISY-20-C17-01",
       "runner": "static",
-      "proves": "DAISY-20, C17: no PINTAR-ID screen reaches a learner. /akun returns the refusal page for a reader with no staff role before drawing AkunSaya, the only component that requests the card besides the wizard's welcome, which asks inside `if (keadaan.staf)` and reports TIDAK_ADA otherwise; STUDENT is not in PERAN_STAF; RENDERED in both languages, a learner-only account's welcome has no ID, no QR and no card word; the «Akun saya» door is drawn only with the staff-only strip name (S15); no wizard step, intake name-list or approval line mentions a card or a PINTAR ID"
+      "proves": "DAISY-20, C17: no PINTAR-ID screen reaches a learner. /akun returns the refusal page for a reader with no staff role before drawing AkunSaya, the only component that requests the card besides the wizard's welcome, which asks inside `if (keadaan.staf)` and reports TIDAK_ADA otherwise; STUDENT is not in PERAN_STAF; RENDERED in both languages, a learner-only account's welcome has no ID, no QR and no card word; the staff «Akun saya» door is the staff-only strip name's menu (S15), and a strip without a name links /akun plainly (AR-B L-113, restated); no wizard step, intake name-list or approval line mentions a card or a PINTAR ID"
     },
     {
       "id": "DAISY-20-NAMA-01",
@@ -5071,7 +5071,7 @@
     {
       "id": "F37-D01",
       "runner": "db",
-      "proves": "System Integrity Gate, chain D (owner, 9 Nov), selftest/db/fable37.sql against 20270112100000 and 20270112110000 (Sharon's review of SI-D01; D5): one learner's sitting in Kelas A of Departemen A, with an answer, an observation, lesson progress of an assignment to Kelas A and a reclassification, read through row security alone, every expectation an exact count (a lost reader fails like an exposed one). The learner reads result, answer, question shown, progress and sitting; A's Kepala departemen all of them plus the observation and the reclassification; A's Guru result, progress and sitting; the Admin sekolah observation, progress, sitting and reclassification and NO answer and NO question shown (D5); B's Kepala departemen, B's Guru and another learner nothing. Red on the school-wide policies (B's head read the answer, the question, the observation, the progress and the sitting; B's Guru the progress and the sitting; the Admin the answers)."
+      "proves": "System Integrity Gate, chain D (owner, 9 Nov), selftest/db/fable37.sql against 20270112100000 and 20270112110000 (Sharon's review of SI-D01; D5): one learner's sitting in Kelas A of Departemen A, with an answer, an observation, lesson progress of an assignment to Kelas A and a reclassification, read through row security alone, every expectation an exact count (a lost reader fails like an exposed one). The learner reads result, answer, question shown, progress and sitting; A's Kepala departemen all of them plus the observation and the reclassification; A's Guru progress and sitting, and not the result of the reclassified sitting (restated for AR-B L-134); the Admin sekolah observation, progress, sitting and reclassification and NO answer and NO question shown (D5); B's Kepala departemen, B's Guru and another learner nothing. Red on the school-wide policies (B's head read the answer, the question, the observation, the progress and the sitting; B's Guru the progress and the sitting; the Admin the answers)."
     },
     {
       "id": "F37-B01",
@@ -7662,6 +7662,421 @@
       "id": "ARA-A01",
       "runner": "app",
       "proves": "AR-79 AR-A, red first, selftest/ara.test.ts, the rendered html of the running app and the migration's functions on one sealed bootstrap certificate taken through its states (a non-OFFICIAL evidence override, a review, a replacement, a later sitting, written past the guards and removed): a pass that can never be certified promises nothing (L-44/L-16); the issued page links its check page (L-86) and its A4 preview is out of the accessibility tree (L-103); the learner's read carries the original count and only counts (ruling 96, R-h); under review nothing says «masih berlaku» (L-68); a failed review read (EXECUTE revoked, restored) never shows «Berlaku» in the list; the panel's heading is the certificate's (L-108), never «tidak pernah dihitung ulang» (L-70), and the confirmed line names whose (L-109); after a reissue «Lihat sertifikat» and «Buka sertifikat yang baru» open the holder's own new certificate (L-106); a later sitting keeps the title in the list (L-66); Siapkan says «lulus Uji Penguasaan» (L-82)."
+    },
+    {
+      "id": "ARB-L112-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-112 (HIGH, PR-23) and L-114, Sharon's AUDIT79-L112.md, pre-review B1 and her pre-build answers 1-2 (ARB-PREBUILD.md), red first, selftest/arb.test.ts, reading src/components/PenjagaSesi.tsx, src/app/experience.css and every file under src/: the idle clock counts keydown, pointerdown, touchstart and wheel, and a pointermove only when movementX or movementY is not 0, never a scroll or an untrusted event; a playing video or sound counts only alongside a real input in the window; the warning's z-index lies above the tour's scrim and card (41) and below a modal; no video or audio in src/ loops or autoplays; only PenjagaSesi sends /api/sesi/detak. Each check is shown to catch its own planted seed. The browser half is audit/b8-jalan.mjs L112-K1..K8."
+    },
+    {
+      "id": "L126-D01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126 (Sharon's pre-review B4 and her pre-build answer 6), red first, selftest/arb-l126.test.ts, executes ai_minta_draf, ai_cadangkan and ai_catat_tolak in one rolled-back transaction as a class's teacher and as the service role: each refusal path (not entitled switched off, out of dates and switched off before the reservation; the school's and the educator's allowance; the option's and the platform's ceiling and the platform stopped; personal data; the route's provider-unavailable, text-changed and timed-out) answers without raising and leaves exactly one request row with exactly its code, no tujuan, the excerpt's hash only where it may be, and selesai_at."
+    },
+    {
+      "id": "L126-D02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126, red first, selftest/arb-l126.test.ts, executes against the migrations in the same rolled-back transaction: ai_catat_tolak refuses DRAFTED and free text and is executable by the service role only; the terminal CHECK refuses hasil without selesai_at, selesai_at without hasil, and DRAFTED without tujuan (23514)."
+    },
+    {
+      "id": "L126-D03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126, Sharon's retry ruling (red first), selftest/arb-l126.test.ts: three provider failures with usage are three reserved, claimed and settled attempts; the request stays open after two and ends PROVIDER_FAILED at the third; a fourth reservation is refused; the attempts' settled cost is exactly 15 with none left open; an INVALID_OUTPUT ends the request at once."
+    },
+    {
+      "id": "L126-D04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126, Sharon's replay walk, selftest/arb-l126.test.ts, executes against the migrations: ai_minta_draf with the key of a request refused for the allowance answers ok false with AI_JATAH_HABIS, and with the key of a not-entitled request AI_TIDAK_TERSEDIA, never ok."
+    },
+    {
+      "id": "L126-D05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126 plants, selftest/arb-l126.test.ts, executes against the migrations inside the same rolled-back transaction (the C3W family's pattern): ai_cadangkan's allowance recording replaced by a bare ai_tolak raise, the platform ceiling's likewise, and the terminal CHECK dropped; each is caught."
+    },
+    {
+      "id": "L126-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126 static, selftest/arb-l126.test.ts, reading the latest migration definitions and src/lib/ai/jalur.ts: ai_cadangkan raises none of AI_JATAH_HABIS, AI_PLAFON, AI_TIDAK_TERSEDIA, AI_HAK_BERAKHIR, AI_GAGAL; ai_minta_draf records NOT_ENTITLED; jalur.ts returns no ok false after the request exists except through its one recording path."
+    },
+    {
+      "id": "L126-S02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-126, the screen half of Sharon's replay walk, red first, selftest/arb-l126.test.ts, reads the source of src/components/studio/DrafAi.tsx: an answered refusal forgets the idempotency key (a new press is a new request, never the recorded refusal replayed), and a network failure keeps it (the outcome unknown, the replay is for it)."
+    },
+    {
+      "id": "ARB-JAGA-01",
+      "runner": "static",
+      "proves": "AR-79 AR-B, the selftest guard (Sharon, Bob 2026-11-30; the successor to the audit branch's world-loaded probe), red first, selftest/arb-jaga.test.ts executes selftest/run.ts as a child: a database URL whose host is not 127.0.0.1 or localhost, or whose port is not 54322, is refused with exit 3 and REFUSED before the run header; the local stack carrying the audit world's marker dunia.penanda is refused; the clean local stack runs."
+    },
+    {
+      "id": "ARB-JAGA-02",
+      "runner": "static",
+      "proves": "AR-79 AR-B, the selftest guard, red first, selftest/arb-jaga.test.ts executes selftest/a2a-skala.ts as a child: that entry point pauses pg_cron's closer and does not run through run.ts, so it refuses a non-local host and the wrong port with exit 3 and REFUSED before its first statement, by the same shared guard."
+    },
+    {
+      "id": "ARB-JAGA-03",
+      "runner": "static",
+      "proves": "AR-79 AR-B, Sharon SG-1, red first, selftest/arb-jaga.test.ts executes selftest/run.ts as a child with the local database: a NEXT_PUBLIC_SUPABASE_URL naming a hosted project, the local host on another port, or another host on 54321 is refused with exit 3 and REFUSED before the run header (the Auth and service-key writes and the app sign-ins go through it); the local API runs."
+    },
+    {
+      "id": "ARB-JAGA-04",
+      "runner": "static",
+      "proves": "AR-79 AR-B, Sharon SG-1 (her one-table suggestion), red first, selftest/arb-jaga.test.ts reads the source: every process.env.*URL* variable read under selftest/ is in basis-lokal.ts's TITIK_LOKAL table with its local host and port, so a new endpoint is guarded by default or fails here."
+    },
+    {
+      "id": "ARB-JAGA-05",
+      "runner": "static",
+      "proves": "AR-79 AR-B, Sharon SG-2, red first, selftest/arb-jaga.test.ts executes scripts/dev/plants.mjs and reachability.mjs as children: a --db-url, DB_URL or PINTAR_PLANT_DB_URL naming a non-local host or the wrong port, or a local database carrying dunia.penanda, is refused with exit 3 and REFUSED before the first statement; and reads the source: plants.mjs, reachability.mjs and redcase-local.mjs ask scripts/dev/titik-lokal.mjs's guard before they first reach psql."
+    },
+    {
+      "id": "L127-D01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: the same NIS on two rows is refused naming both rows (kembar); rows the same in every mapped column are refused (sama_persis); a NIS already recorded at this school and a birth date that is not a date are refused."
+    },
+    {
+      "id": "L127-D02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: a different NIS, or a different birth date, means different people: never kembar, never a pair."
+    },
+    {
+      "id": "L127-D03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: the same name and birth date (LAHIR), and the same name with nothing to tell them apart (TANPA), are possible-duplicate pairs awaiting a choice; the file validates and import_preview lists the pairs."
+    },
+    {
+      "id": "L127-D04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: import_confirm (\u00abCatat\u00bb) is refused PAIRS_UNDECIDED while a pair has no choice."
+    },
+    {
+      "id": "L127-D05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: each pair choice is the admin's, recorded and audited (import.pair_decided); \u00abDua orang berbeda\u00bb keeps both rows; \u00abhapus baris {b}\u00bb removes only that import row (row_count follows) and touches no person; a teacher is refused."
+    },
+    {
+      "id": "L127-D06",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: once every pair is chosen, \u00abCatat\u00bb and the provisioning run, and each NIS is recorded for its person with the school and who."
+    },
+    {
+      "id": "L127-D07",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: person_nis is the school's: its admin reads it; a non-intake teacher and another school's admin read nothing directly and are refused through the intake's RPCs (Sharon's NIS RLS)."
+    },
+    {
+      "id": "L127-D08",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 (Sharon B5, 21:35Z and amendment; Daisy's ARB-KATA), red first, selftest/arb-l127.test.ts executes against the migrations, in one rolled-back transaction: the plant (import_validate's old name-only key) refuses two people named Siti with different NIS as kembar: caught."
+    },
+    {
+      "id": "L127-D09",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127, red first, selftest/arb-l127.test.ts executes against the migrations, rolled back: Sharon C127-1: a registered learner linked by person_id with their OWN NIS is refused by the identity reason alone, never also \u00abalready recorded\u00bb."
+    },
+    {
+      "id": "L127-D10",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127, red first, selftest/arb-l127.test.ts executes against the migrations, rolled back: Sharon C127-1: a person new to the school linked with another person's NIS stays refused, \u00abthis NIS is already recorded at this school\u00bb."
+    },
+    {
+      "id": "L127-D11",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127, red first, selftest/arb-l127.test.ts executes against the migrations, rolled back: Sharon C127-1: a registered learner linked with a different NIS is refused at validation by the named identity reason, and their recorded NIS is untouched."
+    },
+    {
+      "id": "L127-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127, red first, selftest/arb-l127.test.ts reads the catalogue and the source: only the intake's functions read person_nis, and no certificate, public-check or card source names NIS."
+    },
+    {
+      "id": "L155-D01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-154/L-155 (Sharon's B7, J12-L155-STAFF-CARD.md), red first, selftest/arb-l155.test.ts, executes the intake against the migrations in one rolled-back transaction as the school's admin: import_open with the staff tick (p_staf), validate, confirm, advance; the two people it makes are recorded STAFF in person_kind_records with the school, who and when, each audited (person.kind_recorded), and import_preview reads the choice (staf true)."
+    },
+    {
+      "id": "L155-D02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, red first, selftest/arb-l155.test.ts, executes against the migrations: a person recorded as staff with no role has boleh_kartu false in persons_awaiting_account, a card activation refused 42501 CARD_FOR_STAFF, a CLASSROOM_CARD account written directly refused by accounts_card_is_learners, and an EMAIL activation allowed."
+    },
+    {
+      "id": "L155-D03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, red first, selftest/arb-l155.test.ts, executes against the migrations: a person whose EDUCATOR role expired, and one whose role was revoked, are each boleh_kartu false and refused a card CARD_FOR_STAFF."
+    },
+    {
+      "id": "L155-D04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, red first, selftest/arb-l155.test.ts, executes against the migrations: murid_tanpa_kelas counts none of the staff entries and lapsed staff, and tempatkan_murid refuses to place a staff entry or a lapsed teacher as a learner (PLACE_STAFF)."
+    },
+    {
+      "id": "L155-D05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, red first, selftest/arb-l155.test.ts, executes against the migrations: reklasifikasi_orang by the school's admin with a reason makes a staff entry card-eligible and is audited (person.kind_reclassified); without a reason or by a teacher it is refused; a person with a live staff role is refused a card whatever the record says."
+    },
+    {
+      "id": "L155-D06",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155 plant, selftest/arb-l155.test.ts, executes against the migrations inside the same rolled-back transaction: boleh_kartu_kelas reverted to `not memegang_peran_staf` makes a staff entry card-eligible again; caught."
+    },
+    {
+      "id": "L155-D07",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, red first, selftest/arb-l155.test.ts, executes against the migrations: staf_menunggu_peran(school), read by Aktivasi's staff lines and readiness (Daisy's ARB-KATA), lists a recorded staff entry with no role as TANPA_PERAN and an expired or revoked teacher as BERAKHIR with its end, never a reclassified learner nor a person with a live role, and refuses a teacher."
+    },
+    {
+      "id": "L155-D08",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, Sharon C155-1, red first, selftest/arb-l155.test.ts, executes against the migrations: \u00abnever held a role\u00bb means a STAFF role; boleh_kartu_kelas and memegang_peran_staf read role_assignments with role <> 'STUDENT' (their prosrc in the catalogue), the STUDENT count is 0, and role_assignments refuses a revoked STUDENT row even in replica mode (23514)."
+    },
+    {
+      "id": "L155-D09",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155, Sharon C155-2, red first, selftest/arb-l155.test.ts, executes against the migrations: person_kind_records.person_id is DIJAGA in orang_lampiran with its guard trigger, and reklasifikasi_orang refuses an anonymised person and an unknown id alike, PERSON_UNKNOWN."
+    },
+    {
+      "id": "L155-S02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155 screen half, red first, selftest/arb-l155-layar.test.ts reads the source: the intake's tick \u00abIni daftar guru atau staf\u00bb is posted by BacaDanPetakan as staf and bukaPendataanAksi passes it to import_open as p_staf."
+    },
+    {
+      "id": "L155-S03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155 screen half, red first, selftest/arb-l155-layar.test.ts reads the copy table: every changed and new L-154/L-155 key in Daisy's ARB-KATA (a55b1642) says her words, ID and EN, exactly."
+    },
+    {
+      "id": "L155-S04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155 screen half, red first, selftest/arb-l155-layar.test.ts reads the source of the intake page: a staff intake (import_preview 'staf') shows \u00abGuru atau staf (tanpa kelas) \u00b7 {n}\u00bb in place of the role summary, pendataan.staf.sebelum above \u00abYa, catat orang-orang ini\u00bb, and pendataan.staf.selesai at its end."
+    },
+    {
+      "id": "L155-S05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155 screen half, red first, selftest/arb-l155-layar.test.ts reads the source: Aktivasi reads staf_menunggu_peran; each staff row says aktivasi.staf.tanpa_peran or aktivasi.staf.peran_berakhir with its way to Roles & access; a class card only where boleh_kartu."
+    },
+    {
+      "id": "L155-S06",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155 screen half, red first, selftest/arb-l155-layar.test.ts reads the source: Konfigurasi's readiness says \u00abGuru dan staf yang belum punya peran \u00b7 {n}\u00bb from staf_menunggu_peran with \u00abBerikan peran di Peran & akses\u00bb."
+    },
+    {
+      "id": "L127-S03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 screen half, red first, selftest/arb-l127-layar.test.ts reads the copy table: every new and changed L-127 key in Daisy's ARB-KATA (and her two refusals, bf4eaa0b) says her words, ID and EN, exactly; two builder drafts put to her are marked DRAFT."
+    },
+    {
+      "id": "L127-S04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 screen half, red first, selftest/arb-l127-layar.test.ts reads the contract and the source: NIS and the birth date are optional mapped columns (nis, lahir) labelled pendataan.kolom.nis/.lahir with their .arti, guessed from \u00abNIS\u00bb and \u00abTanggal lahir\u00bb (never \u00abNISN\u00bb), and sent with the row."
+    },
+    {
+      "id": "L127-S05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 screen half, red first, selftest/arb-l127-layar.test.ts reads the contract and the source: every phrase 20270128120000 can return has its sentence; at \u00abPeriksa\u00bb the same NIS and the same data are one sentence naming both rows, nis_terpakai and lahir name their row, from the cited rows' name and NIS only."
+    },
+    {
+      "id": "L127-S06",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-127 screen half, red first, selftest/arb-l127-layar.test.ts reads the source of the intake page: each same-name pair says mungkin_ganda.lahir or .tanpa with \u00abDua orang berbeda\u00bb and \u00abOrang yang sama: hapus baris {b}\u00bb (import_putuskan_pasangan), a decided pair \u00abPilihan ini dicatat.\u00bb, mungkin_ganda.sisa above \u00abYa, catat orang-orang ini\u00bb which waits for it, and \u00ab\u00b7 dikonfirmasi berbeda\u00bb in the names list."
+    },
+    {
+      "id": "L151-D01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts executes against the migrations, rolled back: persons.display_name refuses every kind of character in the set (C0, DEL, C1, U+061C, U+200E/F, U+202A-E, U+2066-9, U+200B-D, U+2060, U+FEFF, U+00AD, U+180E, U+2028/9) on insert and on rename, and keeps real names and an anonymised id."
+    },
+    {
+      "id": "L151-D02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts executes against the migrations, rolled back: nama_kanonik gives null and the intake refuses the row for a bidi or zero-width name."
+    },
+    {
+      "id": "L151-D03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts executes against the migrations, rolled back: a name with digits or markup is flagged, not refused, listed in the preview with the count left; import_confirm is held NAMES_UNCHECKED until the admin's audited import_benarkan_nama, which refuses a teacher and a row nobody flagged."
+    },
+    {
+      "id": "L151-D04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts executes against the migrations, rolled back: the plants (the CHECK dropped; import_row_problems as 20270128120000 left it) each let a bad name through, caught and undone."
+    },
+    {
+      "id": "L151-D05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts reads the catalogue, rolled back: the persons CHECK, nama_kanonik and import_row_problems all call nama_bersih."
+    },
+    {
+      "id": "L151-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts builds the rendered output of the email kirimEmail sends (susunPesan) through a stream transport: the text part states charset=utf-8 and carries \u00abCitra 123 <b>\u00bb as written, the HTML part encoded."
+    },
+    {
+      "id": "L151-S02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 (Sharon J8 cabe37ed, B6, 05:51Z set), red first, selftest/arb-l151.test.ts exercises src/lib/ekspor-aman.ts selAman (= + - @ TAB CR prefixed, RFC 4180 quoting) and reads the source: every CSV or spreadsheet writer calls it or is listed with why it carries no person data."
+    },
+    {
+      "id": "L151-S03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 screen half (Daisy ARB-KATA), red first, selftest/arb-l151-layar.test.ts reads the copy table: pendataan.masalah.nama_karakter and pendataan.periksa_nama (.benar, .sisa) say Daisy's words, ID and EN."
+    },
+    {
+      "id": "L151-S04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 screen half (Daisy ARB-KATA), red first, selftest/arb-l151-layar.test.ts executes susunTemuan (src/lib/pendataan-kontrak.ts): a name with invisible or control characters is refused in its own \u00abBaris {a}\u00bb sentence."
+    },
+    {
+      "id": "L151-S05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 screen half (Daisy ARB-KATA), red first, selftest/arb-l151-layar.test.ts reads the source of the intake page: each flagged name says why with its name as text and \u00abNama ini benar\u00bb (import_benarkan_nama); a checked one is recorded; periksa_nama.sisa above \u00abYa, catat orang-orang ini\u00bb, held while it or the pairs' count is open."
+    },
+    {
+      "id": "L142-S06",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-142 (journeys 46482723635 job A, crawl and B5-W8), red first, selftest/arb-l142-layar.test.ts reads the source of src/components/pelajaran/TautanBerkas.tsx: its presence check reads the read route's answer body to its end (the route's answers are no-store since L-142, and a no-store body is drained only as it is read), so a lesson page with a PDF settles."
+    },
+    {
+      "id": "L142-S05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-142 screens, Daisy's verdict 93b5cc38, red first, selftest/arb-l142-layar.test.ts executes HasilAktivasi and LembarKartu (rendered output): the once-only PIN line is a caution in the page's attention style (.pin-perhatian with its icon), never a success with a check mark; the where-to-use sentence stands on the sheet only, not in the row."
+    },
+    {
+      "id": "L151-S06",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-151 screens, Sharon C151-2, red first, selftest/arb-l151-layar.test.ts executes isiKalimat (src/lib/pendataan-kontrak.ts) and reads the source of the intake page: a name holding $&, $`, $', $$, $1 or {tanggal} is shown exactly as stored; the flagged-name and possible-pair sentences are filled by it, never by a string .replace(\"{nama}\", ...)."
+    },
+    {
+      "id": "P142-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B P-142-1 (Bob 13:37Z; Sharon's conditions 13:38Z), red first, selftest/arb-l142.test.ts executes perluPeriksaAsal (src/lib/asal.ts) over a table and reads the source of src/proxy.ts and every state-changing route file under src/app/api: one origin check for every non-GET /api request carrying session cookies (sb-*-auth-token or pintar_*), only /api/dev/* excepted, first in the proxy, 403 no-store; every such route under the proxy's matcher, a planted matcher that leaves one out caught; akun/aktivasi's own check folded in."
+    },
+    {
+      "id": "P142-A01",
+      "runner": "app",
+      "proves": "AR-79 AR-B P-142-1, red first, selftest/arb-l142.test.ts over the running app: a signed-in admin's cookies sent from another origin, or cross-site with no Origin, are refused 403 no-store on one POST per route class (assets/upload-url, certificates/issue, draf-ai, evaluation/assume, sesi/buka, sesi/detak, sesi/kunci, akun/aktivasi, sesi/keluar-semua) and the session still stands; PINTAR's own origin is not refused; a request with no cookies is not checked (401)."
+    },
+    {
+      "id": "L134-D01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 (Sharon B3; her ruling revised (a), 06:10Z), red first, selftest/arb-l134.test.ts executes against the migrations in a rolled-back A1 world (two hand-ins of the Pemetaan Awal, one then overridden): assessment_result_readable: the teacher reads no result row of the overridden sitting and no override record; the integrity reviewer reads both sittings."
+    },
+    {
+      "id": "L134-D02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 (Sharon B3; her ruling revised (a), 06:10Z), red first, selftest/arb-l134.test.ts executes against the migrations in a rolled-back A1 world (two hand-ins of the Pemetaan Awal, one then overridden): daftar_pengerjaan and pengerjaan_saya: the overridden sitting is not countable to its teacher and its learner, its state otherwise the same, with no reason, reviewer or review."
+    },
+    {
+      "id": "L134-D03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 (Sharon B3; her ruling revised (a), 06:10Z), red first, selftest/arb-l134.test.ts executes against the migrations in a rolled-back A1 world (two hand-ins of the Pemetaan Awal, one then overridden): riwayat_hasil_sesi: refused RESULT_NOT_VISIBLE to the teacher for the overridden sitting; answered for the other sitting and for the reviewer."
+    },
+    {
+      "id": "L134-D04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 (Sharon B3; her ruling revised (a), 06:10Z), red first, selftest/arb-l134.test.ts executes against the migrations in a rolled-back A1 world (two hand-ins of the Pemetaan Awal, one then overridden): teacher_question_evidence: the teacher's count of sittings is the raw hand-ins less the overridden one."
+    },
+    {
+      "id": "L134-D05",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 (Sharon B3; her ruling revised (a), 06:10Z), red first, selftest/arb-l134.test.ts executes against the migrations in a rolled-back A1 world (two hand-ins of the Pemetaan Awal, one then overridden): three plants, each undone and caught: a read carrying the reason (pengerjaan_saya), the override table opened to every signed-in reader, assessment_result_readable without the override check."
+    },
+    {
+      "id": "L134-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 screens (Daisy's ARB-KATA; Sharon's ruling revised (a)), red first, selftest/arb-l134-layar.test.ts reads the copy table: mengajar.murid1.tujuan_belum_uji and mengajar.cepat.hasil.belum (changed), mengajar.baris.tidak_dihitung and mengajar.murid1.tidak_dihitung.lanjut (new) say Daisy's words in ID and EN; nilai_belum unchanged."
+    },
+    {
+      "id": "L134-S02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 screens (Daisy's ARB-KATA; Sharon's ruling revised (a)), red first, selftest/arb-l134-layar.test.ts executes tidakDapatDihitung (src/lib/pengerjaan-kontrak.ts), susunHasilUjiCepat and susunCatatan: a hand-in whose dihitung is false is marked not countable, never a teacher's own not-counted, an unstarted row or a scored hand-in."
+    },
+    {
+      "id": "L134-S03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-134 screens (Daisy's ARB-KATA; Sharon's ruling revised (a)), red first, selftest/arb-l134-layar.test.ts reads the source of the learner's record page, the Uji Cepat result page and src/lib/pengajar.ts: Tidak dapat dihitung beside the state and the ordinary next step under the objectives, read from daftarPengerjaan, with no review, reviewer or reason named."
+    },
+    {
+      "id": "L115-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-115 (Daisy's ARB-KATA), red first, selftest/arb-masuk.test.ts reads the source of src/app/masuk/buka-kembali/page.tsx: its h1 \u00abMinta akun dibuka kembali\u00bb carries the page-heading class pin-mh1; no word changes."
+    },
+    {
+      "id": "L116-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-116 (Daisy's ARB-KATA), red first, selftest/arb-masuk.test.ts reads the copy table and the rendered output of PilihPerangkat: opened from Akun saya (tujuan /akun) it says perangkat.lede.dari_akun, never the promise to change it later in Akun saya; the first-time question keeps perangkat.lede."
+    },
+    {
+      "id": "L160-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-160 (Daisy b71e77c5), red first, selftest/arb-masuk.test.ts reads the source of src/components/masuk/LayarMasuk.tsx: a refused class card clears the PIN on every refusal (one branch) before the focus moves to the card number, which keeps its value with the caret at its end; the PIN is never focused on the card path."
+    },
+    {
+      "id": "L117-D01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-117, red first, selftest/arb-masuk.test.ts runs BOB29-D01's rolled-back script against the migrations, then again with sesi_buka planted to answer the third wrong PIN with BERAKHIR alone: the read sees alasan PIN_GAGAL, and the plant takes it away (caught)."
+    },
+    {
+      "id": "L117-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-117 (Daisy's ARB-KATA; Sharon), red first, selftest/arb-masuk.test.ts reads the copy table, runs bacaJawabanBuka and reads /api/sesi/buka and LayarTerkunci: three wrong PINs say kunci.berakhir.pin in Daisy's words, every other end kunci.berakhir unchanged; the route and the reader pass on PIN_GAGAL alone."
+    },
+    {
+      "id": "L76-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-76 (C-9; Sharon B9; Daisy's ARB-KATA), red first, selftest/arb-masuk.test.ts renders PIN recovery's refusal (PesanPemulihanPin in src/components/aktifkan/LupaPassword.tsx) for each of STATUS_LUPA_PIN's refusal codes and a broken connection, in both languages: Sharon's line lupa.pin.reset_sekolah is shown once under every refusal, conditioned on nothing but a refusal being shown; the route, periksaPinPemulihan and recovery_by_pin are unchanged."
+    },
+    {
+      "id": "L147-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-147 (C-9), red first, selftest/arb-masuk.test.ts renders templatPemulihan with an EN and an ID KonteksEmail and reads /masuk/lupa/kode's route, kirimKodePemulihan and kirimEmail: the EN recovery email is English throughout (subject, body, frame, duration, lang=\"en\") with nothing Indonesian left, the ID one unchanged; the language is the request's (currentLocale, read before after()), passed through, never read from the account."
+    },
+    {
+      "id": "L99-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-99 (C-11; Daisy's ARB-KATA), red first, selftest/arb-l99.test.ts reads the rendered output of src/components/pemeliharaan/PengingatPemeliharaan.tsx for a person-level window at T−60, T−30 and T−15 in both languages: a learner off the player reads pemeliharaan.pita.murid (Daisy's words) with no sitting under way and pemeliharaan.pita.asesmen with one (berjalan) or on the player, never «keluar» or «sign out»; a staff member still reads pemeliharaan.pita.biasa."
+    },
+    {
+      "id": "L99-S02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-99, red first, selftest/arb-l99.test.ts reads the source of src/components/pemeliharaan/PengingatPemeliharaan.tsx and every key it names in the copy table: none a learner can be shown says «keluar» or «sign out» in either language; pemeliharaan.pita.biasa is reached only through staf."
+    },
+    {
+      "id": "L113-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-113 (Daisy's ARB-KATA), red first, selftest/arb-masuk.test.ts reads the rendered output of src/components/BarisSesi.tsx for a learner and a staff member in both languages and the source of src/app/akun/page.tsx: a learner's strip links «Akun saya» (sesi.akun) to /akun beside «Bukan akun Anda? · Keluar»; the staff strip keeps one door (its menu); /akun reads sesi_periksa before the learner's return and draws «Komputer ini» for a learner on a declared computer; the stale STAFF ONLY comment is gone."
+    },
+    {
+      "id": "L113-A01",
+      "runner": "app",
+      "proves": "AR-79 AR-B L-113, red first, selftest/arb-masuk.test.ts reads the rendered html of the running app: an email learner who declared a personal computer finds a link to «Akun saya» in the strip, and /akun shows «Komputer ini» with /perangkat?lanjut=%2Fakun; a class card's /akun does not show the block and its strip links /akun."
+    },
+    {
+      "id": "L142-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-142/L-131 (Sharon B2), red first, selftest/arb-l142.test.ts reads the source: no route on the secret-bearing list (akun/aktivasi, assets/upload-url, assets/read-url, evaluation/assume, masuk/kartu, akun/foto, akun/kartu-kelas) builds a NextResponse JSON or redirect itself; each answers through the one no-store helper (a planted route is caught); /api/akun/aktivasi checks its origin."
+    },
+    {
+      "id": "L142-A01",
+      "runner": "app",
+      "proves": "AR-79 AR-B L-142/L-131 (Sharon B2), red first, selftest/arb-l142.test.ts over the running app: every answer of the secret-bearing routes carries Cache-Control no-store, the class card with its PIN, the signed upload token and the read URL JSON included; /api/akun/aktivasi from another origin is refused 403 and makes nothing."
+    },
+    {
+      "id": "L142-S02",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-142 screen half (Daisy ARB-KATA), red first, selftest/arb-l142-layar.test.ts reads the copy table: aktivasi.kartu_dibuat.baris, aktivasi.lembar.sekali and aktivasi.kelas.semua_berkartu say Daisy's words in ID and EN; the row's old PIN sentence aktivasi.kartu_dibuat is gone."
+    },
+    {
+      "id": "L142-S03",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-142 screen half (Daisy ARB-KATA), red first, selftest/arb-l142-layar.test.ts executes HasilAktivasi, LembarKartu and tanpaPin (rendered output): a card's row names the sheet and carries no PIN; the sheet carries each PIN exactly once with the once-only warning; \u00abSemua murid di kelas ini sudah punya kartu.\u00bb when the class has emptied; tanpaPin drops the PIN."
+    },
+    {
+      "id": "L142-S04",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-142 screen half (Daisy ARB-KATA), red first, selftest/arb-l142-layar.test.ts reads the source of FormAktivasi: every answer a row keeps passes through tanpaPin; a single card goes onto the sheet; a card run or single card refreshes the counts (router.refresh), an email activation does not (DAISY-09); the sheet learns when its classes have emptied."
+    },
+    {
+      "id": "L155-S01",
+      "runner": "static",
+      "proves": "AR-79 AR-B L-155 static, selftest/arb-l155.test.ts, reads the catalogue (pg_proc prosrc): no function but the helper itself reads memegang_peran_staf, and every one of the twelve card-context functions reads boleh_kartu_kelas."
     },
     {
       "id": "D2R-L01",

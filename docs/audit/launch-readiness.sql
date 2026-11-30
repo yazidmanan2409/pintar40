@@ -58,7 +58,8 @@ rights_release as (select unnest(string_to_array(
   'lesson_progress=S lesson_review_items=S lesson_review_requests=S lessons=SIU ' ||
   'management_decisions=S mcq_quality_findings=SU memberships=S metric_catalogue=S ' ||
   'metric_definitions=S metric_sources=S misconception_taxonomy=SI mode_policy=S modules=SIU ' ||
-  'my_profile=S org_nodes=S person_tour_state=S persons=Su platform_config=SU ' ||
+  -- AR-B L-127 (20270128120000): person_nis=S, the school's NIS, read under its RLS by the school's intake and admin only
+  'my_profile=S org_nodes=S person_nis=S person_tour_state=S persons=Su platform_config=SU ' ||
   'platform_environment=S plp_releases=S portable_visibility=S presented_item_views=S ' ||
   'presented_items=S question_health=SIU question_health_thresholds=S question_health_transitions=S ' ||
   'readiness_tiers=S record_class_registry=S report_template_metrics=SIUD report_templates=SIUD ' ||
@@ -82,10 +83,12 @@ exec_release as (
                                      'feedback_subjects_for_class', 'my_feedback_cycles', 'open_feedback_cycle',
                                      'publish_feedback_question_set', 'publish_feedback_threshold', 'submit_feedback'])
   union
+  -- AR-B L-151 (20270128130000): nama_bersih, which persons_display_name_bersih calls as whoever writes the row (a
+  -- direct photo_path update included), so the caller needs EXECUTE; it reads nothing
   select unnest(string_to_array(
   'bank_tier_rank difficulty_band eligible_items_for_definition engine_version evidence_readiness ' ||
   'hint_reveals_answer_shape import_pilot_size import_pilot_threshold item_is_drawable ' ||
-  'media_entries_are_storage_paths media_entries_have_transcripts members_of_node_at ' ||
+  'media_entries_are_storage_paths media_entries_have_transcripts members_of_node_at nama_bersih ' ||
   'move_learner_to_class org_kind_level role_capabilities role_rank validate_learner_text', ' '))),
 exec_diff as (
   select '+' || f as d from (select f from exec_now except select f from exec_release) x

@@ -27,6 +27,17 @@ export type JawabanAktivasi = {
   detail?: string | null;
 };
 
+/**
+ * AR-B L-142: WHAT A ROW KEEPS OF AN ANSWER. A PIN is a secret shown once, on the card sheet (LembarKartu) only; the
+ * person's row keeps the answer without it, so the PIN is never drawn twice and never outlives the sheet in state.
+ */
+export function tanpaPin(j: JawabanAktivasi | null): JawabanAktivasi | null {
+  if (!j) return j;
+  const { pin: _pin, ...sisa } = j;
+  void _pin;
+  return sisa;
+}
+
 /** The words the route itself writes into `error`. */
 export const GALAT_RUTE = ["mode", "unauthenticated", "email", "person_id", "refused", "email_taken", "create_failed", "CONTEXT_OTHER_PLACE"] as const;
 

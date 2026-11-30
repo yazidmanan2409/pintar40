@@ -68,7 +68,8 @@ const K02: Array<[string, string, string]> = [
 ];
 
 const K03: Array<[string, string, string]> = [
-  ["mengajar.murid1.tujuan_belum_uji", "Belum ada Uji Penguasaan dari murid ini di kelas ini.", "This student has no Mastery Check in this class yet."],
+  // RESTATED FOR AR-B L-134 (Daisy's ARB-KATA): «yang dapat dihitung», beside a hand-in that cannot be counted
+  ["mengajar.murid1.tujuan_belum_uji", "Belum ada Uji Penguasaan yang dapat dihitung dari murid ini di kelas ini.", "This student has no Mastery Check that can be counted in this class yet."],
   ["mengajar.murid1.tujuan_gagal", "Tujuan pembelajaran yang belum tercapai belum dapat dibaca. Muat ulang halaman ini.",
     "The learning objectives not yet reached could not be read. Reload this page."],
 ];

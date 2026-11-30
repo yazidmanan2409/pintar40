@@ -82,7 +82,8 @@ const secret = (v) => { for (const x of new Set([v, v.replace(/\D/g, ""), v.repl
 let shotN = 0;
 async function shot(page, name) {
   const f = `${String(++shotN).padStart(3, "0")}-${name}.png`;
-  await page.evaluate(() => document.querySelectorAll(".pin-akt-hasil strong.pin-num").forEach((e) => { e.textContent = "••••"; })).catch(() => {});
+  // AR-B L-142: the card's number and PIN are on the card sheet now (dd.pin-num), masked there as on the row
+  await page.evaluate(() => document.querySelectorAll(".pin-akt-hasil strong.pin-num, .pin-akt-lembar .pin-num").forEach((e) => { e.textContent = "••••"; })).catch(() => {});
   await page.screenshot({ path: join(OUT, "shots", f), fullPage: true }).catch(() => {});
   return f;
 }
@@ -240,7 +241,8 @@ await step("J03", "the admin makes a class card for each student (Aktivasi → B
     const li = A.locator("li.pin-akt-orang").filter({ hasText: n }).first();
     if (!(await li.count())) { notes.push(`${n}: not listed as waiting for an account`); cards.push(null); continue; }
     await li.getByRole("button", { name: "Buat kartu kelas", exact: true }).click();
-    const nums = li.locator(".pin-akt-hasil strong.pin-num");
+    // RESTATED FOR AR-B L-142: the row shows no PIN; the number and PIN are read from the card sheet, once
+    const nums = A.locator(".pin-akt-lembar li.pin-akt-kartu").filter({ hasText: n }).first().locator("dd.pin-num");
     await nums.nth(1).waitFor({ state: "visible", timeout: SLOW });
     const number = norm(await nums.nth(0).innerText()), pin = norm(await nums.nth(1).innerText());
     secret(number); secret(pin);

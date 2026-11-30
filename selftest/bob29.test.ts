@@ -34,7 +34,7 @@ const token = (isi: Record<string, unknown>) =>
   `${Buffer.from('{"alg":"HS256"}').toString("base64url")}.${Buffer.from(JSON.stringify(isi)).toString("base64url")}.tanda`;
 
 // ═══════════════════════════════════════════════════════════════ the database half
-const DB_SKRIP = `
+export const DB_SKRIP = `
 begin;
 create temp table b29 (v jsonb) on commit drop;
 create function pg_temp.kode(p_sql text) returns text language plpgsql as $f$
@@ -168,9 +168,13 @@ begin
   -- (6) three wrong PINs end that session only: its Auth session is gone, its token refused; the other stays
   update public.device_sessions set last_activity_at = now() - interval '6 minutes' where session_id = s1;
   set local role service_role;
-  v := v || jsonb_build_object('tiga', jsonb_build_array(public.sesi_buka(s1, u_staf, '1111')->>'keadaan',
-    public.sesi_buka(s1, u_staf, '2222')->>'keadaan', public.sesi_buka(s1, u_staf, '3333')->>'keadaan'));
-  v := v || jsonb_build_object('tiga_lalu_benar', public.sesi_buka(s1, u_staf, '2817')->>'keadaan');
+  -- AR-B L-117 (RESTATED): each answer is kept whole, so what a wrong PIN and the third one say is read, not only keadaan
+  v := v || jsonb_build_object('tiga_pertama', public.sesi_buka(s1, u_staf, '1111'));
+  v := v || jsonb_build_object('tiga_kedua', public.sesi_buka(s1, u_staf, '2222'));
+  v := v || jsonb_build_object('tiga_ketiga', public.sesi_buka(s1, u_staf, '3333'));
+  v := v || jsonb_build_object('tiga', jsonb_build_array(v->'tiga_pertama'->>'keadaan', v->'tiga_kedua'->>'keadaan', v->'tiga_ketiga'->>'keadaan'));
+  v := v || jsonb_build_object('tiga_lalu', public.sesi_buka(s1, u_staf, '2817'));
+  v := v || jsonb_build_object('tiga_lalu_benar', v->'tiga_lalu'->>'keadaan');
   reset role;
   v := v || jsonb_build_object(
     'tiga_alasan', (select ended_reason from public.device_sessions where session_id = s1),
@@ -195,6 +199,8 @@ begin
     'enam_puluh_data', pg_temp.pintu(u_kartu, k1, 'authenticated', '/accounts'),
     'terbengkalai', (select ended_reason from public.device_sessions where session_id = s5),
     'terbengkalai_auth', exists (select 1 from auth.sessions where id = s5));
+  -- AR-B L-117: a resume tried on the session the 60 minutes ended says it ended, and not that a PIN failed
+  v := v || jsonb_build_object('enam_puluh_buka', public.sesi_buka(k1, u_kartu, 'x'));
 
   -- (8) the screen's clock locks now; never on a personal computer
   perform pg_temp.sebagai(u_staf, s4);
@@ -560,9 +566,11 @@ export const bob29Tests: SelfTest[] = [
       const layout = baca("src/app/layout.tsx");
       const jaga = baca("src/components/PenjagaSesi.tsx");
       c.expect(/<PenjagaSesi locale=\{locale\} \/>/.test(layout) && /fetch\("\/api\/sesi\/kunci"/.test(jaga) && /fetch\("\/api\/sesi\/detak"/.test(jaga)
-        && /BroadcastChannel/.test(jaga) && /e\.persisted\) window\.location\.reload\(\)/.test(jaga) && /video, audio/.test(jaga)
+        && /BroadcastChannel/.test(jaga) && /e\.persisted\) window\.location\.reload\(\)/.test(jaga)
+        // RESTATED FOR AR-B L-112 (Sharon's M1, stated change): a playing video or sound no longer counts as activity
+        && !/querySelectorAll\("video, audio"\)/.test(jaga)
         && /window\.location\.replace\(`\$\{HALAMAN_TERKUNCI\}/.test(jaga),
-        "the inactivity clock is not on every page, or does not lock the server first, share its clock across tabs, reload a page from the back-forward cache, count a playing video, or leave with a full load");
+        "the inactivity clock is not on every page, or does not lock the server first, share its clock across tabs, reload a page from the back-forward cache, leave with a full load, or still count a playing video (AR-B M1: it must not)");
       const terkunci = baca("src/app/terkunci/page.tsx");
       c.expect(/nama=\{kartu \? null : jaga\.nama\}/.test(terkunci), "«PINTAR terkunci» could name a learner");
       c.expect(/action="\/keluar" method="post"/.test(baca("src/components/sesi/LayarTerkunci.tsx")), "«Bukan akun Anda?» is not a real form to /keluar");
@@ -576,8 +584,8 @@ export const bob29Tests: SelfTest[] = [
         "(/masuk?sesi=berakhir), asks «Komputer siapa ini?» of a browser's page load only and writes no cookie on a server action; migration " +
         "20261117100000 makes pintar_permintaan.periksa PostgREST's pre-request (PT423, PT401; only sesi_periksa and sesi_akhiri_saya pass); " +
         "src/lib/keluar.ts ends PINTAR's record before Auth's; /api/sesi/buka asks sesi_buka for the verified token's session with the card " +
-        "secret derived as at sign-in; PenjagaSesi is in the root layout and locks the server first, shares one clock across tabs, counts a " +
-        "playing video and reloads a restored page; «PINTAR terkunci» never names a learner; no phone, message or code anywhere in it");
+        "secret derived as at sign-in; PenjagaSesi is in the root layout and locks the server first, shares one clock across tabs, counts no " +
+        "playing video (AR-B M1) and reloads a restored page; «PINTAR terkunci» never names a learner; no phone, message or code anywhere in it");
     },
   },
   {
@@ -611,6 +619,16 @@ export const bob29Tests: SelfTest[] = [
       c.expect(JSON.stringify(v.tiga) === JSON.stringify(["TERKUNCI", "TERKUNCI", "BERAKHIR"]) && v.tiga_lalu_benar === "BERAKHIR"
         && v.tiga_alasan === "PIN_GAGAL" && v.tiga_auth === false && v.tiga_data === "PT401:SESI_BERAKHIR" && v.tiga_lain === "LEWAT" && v.tiga_lain_auth === true,
         `three wrong: ${JSON.stringify([v.tiga, v.tiga_lalu_benar, v.tiga_alasan, v.tiga_auth, v.tiga_data, v.tiga_lain, v.tiga_lain_auth])}`);
+      // AR-B L-117 (Daisy's ARB-KATA; Sharon: the reason, and nothing else): the third wrong PIN's answer says why it ended,
+      // as one of a closed pair, and nothing more (no tries, no account or lock state, no time); a wrong PIN before it says
+      // no reason; the session the 60 minutes ended says LAIN
+      const kunci = (o: unknown) => Object.keys((o ?? {}) as object).sort().join(",");
+      c.expect(kunci(v.tiga_ketiga) === "alasan,keadaan" && v.tiga_ketiga?.keadaan === "BERAKHIR" && v.tiga_ketiga?.alasan === "PIN_GAGAL",
+        `the third wrong PIN's answer: ${JSON.stringify(v.tiga_ketiga)}`);
+      c.expect(kunci(v.tiga_lalu) === "alasan,keadaan" && v.tiga_lalu?.alasan === "PIN_GAGAL", `the right PIN after three wrong: ${JSON.stringify(v.tiga_lalu)}`);
+      c.expect(!("alasan" in (v.tiga_pertama ?? {})) && !("alasan" in (v.tiga_kedua ?? {})), `a wrong PIN before the third gave a reason: ${JSON.stringify([v.tiga_pertama, v.tiga_kedua])}`);
+      c.expect(kunci(v.enam_puluh_buka) === "alasan,keadaan" && v.enam_puluh_buka?.keadaan === "BERAKHIR" && v.enam_puluh_buka?.alasan === "LAIN",
+        `a resume on the session the 60 minutes ended: ${JSON.stringify(v.enam_puluh_buka)}`);
       c.expect(v.enam_puluh === "BERAKHIR" && v.enam_puluh_alasan === "KUNCI_HABIS" && v.enam_puluh_auth === false && v.enam_puluh_data === "PT401:SESI_BERAKHIR"
         && v.terbengkalai === "KUNCI_HABIS" && v.terbengkalai_auth === false,
         `60 minutes: ${JSON.stringify([v.enam_puluh, v.enam_puluh_alasan, v.enam_puluh_auth, v.enam_puluh_data, v.terbengkalai, v.terbengkalai_auth])}`);
@@ -628,7 +646,7 @@ export const bob29Tests: SelfTest[] = [
         "idle is refused PT423 for data and calls, its lock screen's two questions pass, the person's other session, the service role and anon pass; " +
         "activity and a page visit never unlock; staff are named and a card never; sesi_buka counts a wrong PIN, opens with the right one (staff PIN, " +
         "card secret), never for another person; three wrong end it (PIN_GAGAL, Auth session deleted, PT401) and the right PIN then too, the other " +
-        "session untouched; 60 minutes locked end it (KUNCI_HABIS) and an abandoned one ends on another's request; sesi_kunci_saya locks a shared " +
+        "session untouched, and its answer says why as one of a closed pair, nothing more (AR-B L-117: alasan PIN_GAGAL; LAIN after the 60 minutes); 60 minutes locked end it (KUNCI_HABIS) and an abandoned one ends on another's request; sesi_kunci_saya locks a shared " +
         "session now and never a personal one; sesi_akhiri_saya ends this session (KELUAR) and sesi_akhiri_semua all three left; audit_log holds " +
         "each; only the service role resumes, no client reads the tables or reaches sesi_akhiri_inti, and the pre-request is no RPC");
     },
