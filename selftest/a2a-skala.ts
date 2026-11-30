@@ -28,6 +28,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { tidur } from "./balapan";
+import { tolakanBasisData } from "./basis-lokal";
 
 const DB = process.env.SUPABASE_DB_URL ?? "";
 const N = Number(process.env.A2A_SKALA_N ?? 50000);
@@ -70,6 +71,13 @@ function fase(nama: string) { const t = Date.now(); console.log(`phase ${nama}: 
 
 async function main() {
   if (!DB) throw new Error("SUPABASE_DB_URL is not set");
+  // THE LOCAL STACK ONLY (ARB-JAGA-02; selftest/basis-lokal.ts): it pauses pg_cron's closer, so it is refused before
+  // its first statement on any database but the clean local stack
+  const tolakan = tolakanBasisData(DB);
+  if (tolakan) {
+    for (const baris of tolakan) console.error(baris);
+    process.exit(3);
+  }
   // Sharon's B1: only N = 50,000 and the full cycles are evidence; in CI neither may be set
   if ((process.env.CI || process.env.GITHUB_ACTIONS) && (process.env.A2A_SKALA_N !== undefined || process.env.A2A_SKALA_SIKLUS !== undefined)) {
     throw new Error("A2A_SKALA_N or A2A_SKALA_SIKLUS is set in CI: a run of another size is not the evidence");
