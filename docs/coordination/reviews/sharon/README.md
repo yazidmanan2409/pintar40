@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-C row 0 (pre-commit eslint) | Design APPROVED with conditions (scan first, fail closed, SEC-G03 red first) | 24242f6b base | ARC-BUILD.md |
 | AR-B staging promotion (merge 40eb7cce) | IN PROGRESS: merge tree = 24242f6b; BEFORE clean; staging run success; awaiting AFTER and main ci | 40eb7cce | ARB-STAGING-40eb7cce.md |
 | **AR-B FINAL (PR 40)** | **PASS on 24242f6b**: ci 19/19 and journeys 2/2 success (21:35:54Z / 21:30:46Z); owner merges after the morning step 0/BEFORE (313–318) | 24242f6b | ARB-FREEZE-44bf1a86.md |
 | ~~AR-B freeze verification (PR 40)~~ | ~~NOT FINAL: ci RED on f8187e32 (ESLint)~~ (fixed; FINAL PASS on 24242f6b) | f8187e32 | ARB-FREEZE-44bf1a86.md |
