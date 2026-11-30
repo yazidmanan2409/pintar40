@@ -412,3 +412,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - Because the line now asserts validity, **Second Eye walks it** before the re-freeze: it must never show on a revoked certificate (including a revoked replacement), or on a replaced one opened explicitly.
     - If it is already excluded: a test per case.
     - If not: Sharon rules, and the words stay.
+- **`251df4b5`** = `3ed0df69` + ruling 113's hle key; the migration is unchanged.
+  - Second Eye's walk: the confirmed line is never on a non-valid certificate, because fact 3 is ISSUED-only (no logic change, so ruling 114's fix is not needed).
+  - ci 46354941814 and journeys 46354944602 dispatched at 04:42Z.
+  - **Bob, 04:48Z:** one pinned test per case is required (revoked ✓ ARA-A01; a revoked replacement; the replaced original opened explicitly). If 2 or 3 are added, the freeze moves to that head.
