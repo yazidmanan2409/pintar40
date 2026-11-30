@@ -125,3 +125,29 @@ So migration 318 becomes "the teacher reads agree on an override", as the builde
   4. If AR-A reopens, which only a genuine blocker can do, ar-b rebuilds on AR-A's new head, and the affected AR-B commits come back to me.
 
 **L-151 staging step 0, from Bob's read-only count at 07:38Z** (I did not query staging): with my character set, **0 of 1,580** `persons.display_name` and **0 of 1,579** `account_activation_grants.display_name` match. **The condition is met on staging.** The local count is the builder's, before migration 315; production goes through readiness.
+
+---
+
+## Build review, finding 1: L-112 with L-114 (red 37acfc33, fix 31d9d6aa, branch ar79/ar-b) (2026-11-30 ~08:40Z)
+- **The branch:** from a1536604, with main c2261dcd merged in as 13038456 (no rebase). The trees are equal, so the diff equals its diff against a1536604. My condition 1 is met, and no AR-A content is touched.
+- **The red is real** (K1 at 390/320, K3, K5, K6, K8, and S01's 6 checks failed on a1536604), and K2/K4 are controls. **K6 is a good find:** the warning button counted a click made by page code.
+- **MET:**
+  - `PERISTIWA` is keydown, pointerdown, touchstart and wheel (scroll dropped);
+  - pointermove counts only with movement;
+  - every listener **and** the warning button's onClick ignore `!isTrusted`;
+  - L-114: `.pin-jaga` z-index 42, above the tour's 40/41 and below a modal, with captures at 1280/390/320. UX2-JAGA-01's stated change is accepted;
+  - the static guard (loop/autoPlay over `src/**`; only PenjagaSesi sends detak) and the journey plants (scroll restored; the movement guard removed) are caught.
+
+### Change needed, M1: media must add nothing past the last real input
+- **The problem:** as built, a playing video calls `aktif()` on each 5 s check while `kini - nyata < kunciDetik`. That resets the **local idle clock** (`lokal`) and clears the warning.
+  - So the idle count restarts at the last media tick, as late as about one lock window after the press, and the lock comes **about two lock windows after the last real input** (K8's «within 10:10»).
+  - **No warning shows during the first window.**
+  - That doubles the time a shared screen can stay open after the person left, which is what L-112 exists to prevent. It also isn't my answer 2, which said the **warning** window, not the lock window.
+- **My one line:** **media adds nothing past the last real input.** Remove media as activity: the media branch in `periksa` goes.
+  - A learner watching a long video gets the warning at the usual time after their last press, and one press on «Saya masih di sini» continues. That is the designed human path.
+  - (An equivalent that never moves the deadline past `nyata + kunciDetik` is acceptable, but removal is simpler and leaves nothing to tune.)
+- **Tests:**
+  - K8 becomes: a video started by a press, then no input, warns at the usual time and locks at about `kunciDetik` after the press, not ~10 min;
+  - the static guard asserts that no media state reaches `aktif`;
+  - a plant restoring the media branch must turn K8 red.
+- **No other row is affected.**
