@@ -83,7 +83,7 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     langkah("d02_bebas", null, `select public.ai_catat_tolak(${ID("l126-kode")}, 'Budi Santoso kelas 7A')::text`),
     langkah("d02_auth", null, `select has_function_privilege('authenticated', 'public.ai_catat_tolak(uuid,text)', 'execute')::text || '|' || has_function_privilege('service_role', 'public.ai_catat_tolak(uuid,text)', 'execute')::text`),
     // D02: the terminal CHECK, by the owner past the triggers
-    langkah("d02_tanpa_selesai", null, `update public.ai_permintaan set hasil = 'PROVIDER_FAILED' where id = ${ID("l126-kode")} returning hasil`),
+    langkah("d02_tanpa_selesai", null, `update public.ai_permintaan set hasil = 'PROVIDER_FAILED', tujuan = null where id = ${ID("l126-kode")} returning hasil`),
     langkah("d02_tanpa_hasil", null, `update public.ai_permintaan set selesai_at = now() where id = ${ID("l126-kode")} returning id::text`),
     langkah("d02_draf_tanpa_tujuan", null, `update public.ai_permintaan set hasil = 'DRAFTED', selesai_at = now(), tujuan = null where id = ${ID("l126-kode")} returning hasil`),
     // D03: the retry, inside the reservation and the ceilings
@@ -115,7 +115,7 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     `update public.ai_plafon_platform set plafon = 100000000 where id;`,
     `begin alter table public.ai_permintaan drop constraint ai_permintaan_akhir_punya_hasil; v := v || jsonb_build_object('d05_cek_tanam', 'true');
      exception when others then v := v || jsonb_build_object('d05_cek_tanam', 'ERR:' || sqlerrm); end;`,
-    langkah("d05_cek", null, `update public.ai_permintaan set hasil = 'PROVIDER_FAILED' where id = ${ID("l126-kode")} returning hasil`),
+    langkah("d05_cek", null, `update public.ai_permintaan set hasil = 'PROVIDER_FAILED', tujuan = null where id = ${ID("l126-kode")} returning hasil`),
   ];
   hasil = jalankan(c, repoRoot, L);
   return hasil;
@@ -235,9 +235,14 @@ export const arbL126Tests: SelfTest[] = [
       const cadang = terakhir("ai_cadangkan").replace(/--[^\n]*/g, "");
       const terminal = ["AI_JATAH_HABIS", "AI_PLAFON", "AI_TIDAK_TERSEDIA", "AI_HAK_BERAKHIR", "AI_GAGAL"].filter((k) => new RegExp(`ai_tolak\\('${k}'\\)`).test(cadang));
       c.expect(cadang.length > 0 && terminal.length === 0, `ai_cadangkan still raises a terminal code after the request exists: ${terminal.join(", ")}`);
-      c.expect(/NOT_ENTITLED/.test(terakhir("ai_minta_draf")), "ai_minta_draf does not record NOT_ENTITLED");
+      // the not-entitled answers go through the recorder, and the recorder writes NOT_ENTITLED
+      const minta = terakhir("ai_minta_draf");
+      const tanpaCatat = (minta.match(/'kode', 'AI_(TIDAK_TERSEDIA|HAK_BERAKHIR)'/g) ?? []).length;
+      c.expect(tanpaCatat === 0 && /ai_minta_tolak\(/.test(minta) && /'NOT_ENTITLED'/.test(terakhir("ai_minta_tolak")),
+        `ai_minta_draf answers not-entitled without recording it (${tanpaCatat} bare answer(s); recorder ${/ai_minta_tolak\(/.test(minta)})`);
       const jalur = readFileSync(join(repoRoot, "src", "lib", "ai", "jalur.ts"), "utf8");
-      const sesudah = jalur.slice(jalur.indexOf("const permintaan = String("));
+      // after the request exists; the one recording path's own body (`const tolak = …};`) is the only place it may be built
+      const sesudah = jalur.slice(jalur.indexOf("const permintaan = String(")).replace(/const tolak = async[\s\S]*?\n  \};\n/, "");
       const mentah = (sesudah.match(/return \{ ok: false/g) ?? []).length;
       c.expect(jalur.includes("const permintaan = String(") && mentah === 0, `src/lib/ai/jalur.ts returns ok: false ${mentah} time(s) after the request exists without its recording call (use the one recording path)`);
       return c.verdict("ai_cadangkan raises no terminal code after the request exists (it records and answers); ai_minta_draf records NOT_ENTITLED; jalur.ts returns no refusal after the request exists except through its one recording path");

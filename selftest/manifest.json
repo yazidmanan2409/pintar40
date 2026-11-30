@@ -7671,7 +7671,7 @@
     {
       "id": "L126-D02",
       "runner": "static",
-      "proves": "AR-79 AR-B L-126, red first, selftest/arb-l126.test.ts, in the same rolled-back transaction: ai_catat_tolak refuses DRAFTED and free text and is executable by the service role only; the terminal CHECK refuses hasil without selesai_at, selesai_at without hasil, and DRAFTED without tujuan (23514)."
+      "proves": "AR-79 AR-B L-126, red first, selftest/arb-l126.test.ts, executes against the migrations in the same rolled-back transaction: ai_catat_tolak refuses DRAFTED and free text and is executable by the service role only; the terminal CHECK refuses hasil without selesai_at, selesai_at without hasil, and DRAFTED without tujuan (23514)."
     },
     {
       "id": "L126-D03",
@@ -7681,12 +7681,12 @@
     {
       "id": "L126-D04",
       "runner": "static",
-      "proves": "AR-79 AR-B L-126, Sharon's replay walk, selftest/arb-l126.test.ts: ai_minta_draf with the key of a request refused for the allowance answers ok false with AI_JATAH_HABIS, and with the key of a not-entitled request AI_TIDAK_TERSEDIA, never ok."
+      "proves": "AR-79 AR-B L-126, Sharon's replay walk, selftest/arb-l126.test.ts, executes against the migrations: ai_minta_draf with the key of a request refused for the allowance answers ok false with AI_JATAH_HABIS, and with the key of a not-entitled request AI_TIDAK_TERSEDIA, never ok."
     },
     {
       "id": "L126-D05",
       "runner": "static",
-      "proves": "AR-79 AR-B L-126 plants, selftest/arb-l126.test.ts, inside the same rolled-back transaction (the C3W family's pattern): ai_cadangkan's allowance recording replaced by a bare ai_tolak raise, the platform ceiling's likewise, and the terminal CHECK dropped; each is caught."
+      "proves": "AR-79 AR-B L-126 plants, selftest/arb-l126.test.ts, executes against the migrations inside the same rolled-back transaction (the C3W family's pattern): ai_cadangkan's allowance recording replaced by a bare ai_tolak raise, the platform ceiling's likewise, and the terminal CHECK dropped; each is caught."
     },
     {
       "id": "L126-S01",

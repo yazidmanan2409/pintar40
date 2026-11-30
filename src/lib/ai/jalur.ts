@@ -16,12 +16,19 @@
  *   8. ai_tulis_draf writes the drafts and settles at once; a refused output, or a provider failure with usage, is
  *      settled by ai_gagal. A failure with usage is retried as a new attempt, at most MAKS_PERCOBAAN in all; a timeout
  *      with no usage is left to the sweep (ai_sapu) and not retried; a refused output is not retried.
+ *
+ * AR-B L-126 (Sharon's B4): once the request exists, every refusal is RECORDED with its closed code before it is
+ * answered, through one path (`tolak` below): the database records its own (ai_cadangkan answers, ai_gagal ends the
+ * request at the last attempt, ai_tulis_draf's invalid output), and the route records its own through ai_catat_tolak
+ * (no provider, the text changed, a timeout, a failure with no usage, a sending claim that failed).
  */
 import { createHash } from "node:crypto";
 import type { HasilPenyedia, PermintaanPenyedia, SoalDraf } from "@/lib/ai/kontrak";
 import { bangunPermintaan } from "@/lib/ai/permintaan";
 
 export const MAKS_PERCOBAAN = 3;
+/** L-126: the route's own terminal codes, recorded by ai_catat_tolak (the database's closed list). */
+type KodeRute = "PROVIDER_UNAVAILABLE" | "TEXT_CHANGED" | "TIMED_OUT" | "PROVIDER_FAILED";
 
 type GalatRpc = { message: string; details?: string | null } | null;
 export type Rpc = (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: GalatRpc }>;
@@ -30,7 +37,7 @@ export type PenyediaJalur = { panggil: (p: PermintaanPenyedia) => Promise<HasilP
 export type Dependensi = {
   /** the teacher's own client: c3w_bahan, ai_minta_draf */
   pengguna: Rpc;
-  /** the service client: ai_cadangkan, ai_tandai_kirim, ai_lepaskan, ai_tulis_draf, ai_gagal */
+  /** the service client: ai_cadangkan, ai_tandai_kirim, ai_lepaskan, ai_tulis_draf, ai_gagal, ai_catat_tolak */
   layanan: Rpc;
   penyedia: PenyediaJalur;
   batasMs: number;
@@ -119,29 +126,40 @@ export async function buatDrafAi(dep: Dependensi, masuk: MasukDraf): Promise<Has
   // D11: a repeated key answers its first outcome and sends nothing
   if (jawab.ulang) return { ok: true, permintaan, items: null, ulang: true };
 
+  /**
+   * L-126: THE ONE WAY A REFUSAL LEAVES ONCE THE REQUEST EXISTS. `catat` is the route's own closed code, recorded by
+   * ai_catat_tolak before the answer; DICATAT means the database already recorded it in the act that refused.
+   */
+  const tolak = async (kode: string, catat: KodeRute | "DICATAT", lagi: { terkirim?: boolean } = {}): Promise<HasilDraf> => {
+    if (catat !== "DICATAT") await dep.layanan("ai_catat_tolak", { p_permintaan: permintaan, p_kode: catat });
+    return { ok: false, kode, permintaan, ...lagi };
+  };
+
   // 3. no provider, no reservation
   const pv = dep.penyedia;
-  if (!("panggil" in pv)) return { ok: false, kode: pv.kode, permintaan };
+  if (!("panggil" in pv)) return tolak(pv.kode, "PROVIDER_UNAVAILABLE");
 
   const req = bangunPermintaan({ excerpt: teks, objectives: masuk.objectives, jumlah: masuk.jumlah });
 
   for (let ke = 1; ke <= MAKS_PERCOBAAN; ke++) {
     // 4. reserve
+    // L-126: a refusal at the reservation is answered and already recorded; an error left the request as it was
     const c = await dep.layanan("ai_cadangkan", { p_permintaan: permintaan });
-    if (c.error || !c.data) return { ok: false, kode: kodeDari(c.error), permintaan };
-    const percobaan = String(c.data);
+    const cadang = (c.data ?? {}) as { ok?: boolean; kode?: string; percobaan?: string };
+    if (c.error || cadang.ok !== true || typeof cadang.percobaan !== "string") return tolak(c.error ? kodeDari(c.error) : cadang.kode ?? "AI_GAGAL", "DICATAT");
+    const percobaan = cadang.percobaan;
 
     // 5. F-2: only the checked text is sent
     if (typeof jawab.sidik !== "string" || sha256(req.excerpt) !== jawab.sidik) {
       await dep.layanan("ai_lepaskan", { p_percobaan: percobaan });
-      return { ok: false, kode: "AI_TEKS_BERUBAH", permintaan };
+      return tolak("AI_TEKS_BERUBAH", "TEXT_CHANGED");
     }
 
     // 6. claim the sending
     const k = await dep.layanan("ai_tandai_kirim", { p_percobaan: percobaan });
     if (k.error || k.data !== true) {
       await dep.layanan("ai_lepaskan", { p_percobaan: percobaan });
-      return { ok: false, kode: k.error ? kodeDari(k.error) : "AI_PERCOBAAN_TIDAK_TERBUKA", permintaan };
+      return tolak(k.error ? kodeDari(k.error) : "AI_PERCOBAAN_TIDAK_TERBUKA", "PROVIDER_FAILED");
     }
 
     // 7. the provider, under the timeout
@@ -152,9 +170,10 @@ export async function buatDrafAi(dep: Dependensi, masuk: MasukDraf): Promise<Has
       hasil = { ok: false, sebab: "GAGAL", penggunaan: null };
     }
     // a timeout or a failure with no usage: the sweep settles it at its reservation; never retried
-    if (hasil === "HABIS") return { ok: false, kode: "AI_GAGAL", permintaan };
+    if (hasil === "HABIS") return tolak("AI_GAGAL", "TIMED_OUT");
     if (!hasil.ok) {
-      if (!hasil.penggunaan) return { ok: false, kode: "AI_GAGAL", permintaan };
+      if (!hasil.penggunaan) return tolak("AI_GAGAL", "PROVIDER_FAILED");
+      // ai_gagal ends the request PROVIDER_FAILED at the last attempt only (L-126, Sharon's retry ruling)
       await dep.layanan("ai_gagal", { p_percobaan: percobaan, p_penggunaan: hasil.penggunaan, p_hasil: "PROVIDER_FAILED" });
       continue;
     }
@@ -164,9 +183,10 @@ export async function buatDrafAi(dep: Dependensi, masuk: MasukDraf): Promise<Has
     if (t.error) {
       await dep.layanan("ai_gagal", { p_percobaan: percobaan, p_penggunaan: hasil.penggunaan, p_hasil: "INVALID_OUTPUT" });
       // after the call: the screen says a state change without «Tidak ada yang dikirim» (Daisy, TAMBAHAN §5)
-      return { ok: false, kode: kodeDari(t.error), permintaan, terkirim: true };
+      return tolak(kodeDari(t.error), "DICATAT", { terkirim: true });
     }
     return { ok: true, permintaan, items: (t.data as { items?: unknown } | null)?.items ?? null };
   }
-  return { ok: false, kode: "AI_GAGAL", permintaan };
+  // the third failure with usage: ai_gagal has already ended the request PROVIDER_FAILED
+  return tolak("AI_GAGAL", "DICATAT");
 }

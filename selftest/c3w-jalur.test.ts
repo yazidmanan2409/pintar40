@@ -31,7 +31,7 @@ const PAKAI = { token_masuk: 200, token_keluar: 80, biaya_mikro: 280 };
 /** A recording world: what the database answers, and every call made. */
 function dunia(o: {
   minta?: Record<string, unknown>; cadang?: string[]; kirim?: boolean; tulis?: { error?: string };
-  penyedia?: Array<"ok" | "gagal" | "habis" | "dua-kunci"> | "tidak-ada"; bahan?: string;
+  penyedia?: Array<"ok" | "gagal" | "gagal-tanpa" | "habis" | "dua-kunci"> | "tidak-ada"; bahan?: string;
 }) {
   const log: Panggilan[] = [];
   let ke = 0;
@@ -44,7 +44,9 @@ function dunia(o: {
   };
   const layanan: Rpc = async (fn, args) => {
     log.push({ fn, args });
-    if (fn === "ai_cadangkan") { const id = cadang.shift(); return id ? { data: id, error: null } : { data: null, error: { message: "x", details: "AI_GAGAL" } }; }
+    // RESTATED FOR AR-B L-126 (stated): the reservation ANSWERS {ok, percobaan} or {ok: false, kode}, recorded by the database
+    if (fn === "ai_cadangkan") { const id = cadang.shift(); return { data: id ? { ok: true, percobaan: id } : { ok: false, kode: "AI_GAGAL" }, error: null }; }
+    if (fn === "ai_catat_tolak") return { data: { ok: true, hasil: args.p_kode }, error: null };
     if (fn === "ai_tandai_kirim") return { data: o.kirim ?? true, error: null };
     if (fn === "ai_tulis_draf") return o.tulis?.error ? { data: null, error: { message: "x", details: o.tulis.error } } : { data: { ok: true, items: ["i1", "i2"] }, error: null };
     if (fn === "ai_gagal" || fn === "ai_lepaskan") return { data: { ok: true }, error: null };
@@ -58,6 +60,7 @@ function dunia(o: {
       if (m === "ok") return { ok: true, soal: SOAL(p.itemSchema.maxItems), penggunaan: PAKAI };
       if (m === "dua-kunci") return { ok: true, soal: SOAL(p.itemSchema.maxItems).map((s) => ({ ...s, options: s.options.map((x) => ({ ...x, correct: true })) })), penggunaan: PAKAI };
       if (m === "gagal") return { ok: false, sebab: "GAGAL", penggunaan: PAKAI };
+      if (m === "gagal-tanpa") return { ok: false, sebab: "GAGAL", penggunaan: null };
       return new Promise(() => undefined); // never answers: the core's own timeout ends it
     },
   };
@@ -132,7 +135,27 @@ export const c3wJalurTests: SelfTest[] = [
       c.expect(r.ok === false && r.kode === "AI_KELUARAN_TIDAK_SAH" && kali(w, "PENYEDIA") === 1
         && JSON.stringify(w.log.filter((x) => x.fn === "ai_gagal").map((x) => x.args.p_hasil)) === JSON.stringify(["INVALID_OUTPUT"]),
         `an output the write refuses: ${JSON.stringify(r)}; calls ${kali(w, "PENYEDIA")} (1, settled INVALID_OUTPUT, not retried)`);
-      return c.verdict("imports src/lib/ai/jalur.ts and executes buatDrafAi against recording fakes of the database and the provider: the happy path calls request, reserve, claim, provider, write in order, the provider once, the write given the usage as reported and options of label, body, is_correct; F-2: a text checked on one version and sent with another is refused AI_TEKS_BERUBAH before the claim, the provider never reached and the reservation released; a lesson's text is read once and sent exactly as checked; a refused request, a repeated key and an absent provider reach no reservation and no provider; a failed claim reaches no provider; a provider failing with usage is settled PROVIDER_FAILED and retried, 3 attempts at most; a timeout with no usage is left to the sweep, not retried; an output the write refuses is settled INVALID_OUTPUT, not retried");
+      // AR-B L-126: every route-only refusal after the request exists records its closed code through ai_catat_tolak
+      const catat = (w: ReturnType<typeof dunia>) => JSON.stringify(w.log.filter((x) => x.fn === "ai_catat_tolak").map((x) => x.args.p_kode));
+      for (const [nama, opsi, kode] of [
+        ["no provider available", { penyedia: "tidak-ada" as const }, "PROVIDER_UNAVAILABLE"],
+        ["F-2, the text changed", { minta: { ok: true, permintaan: "m1", sidik: sha("Teks versi lama.") } }, "TEXT_CHANGED"],
+        ["a timeout", { penyedia: ["habis"] }, "TIMED_OUT"],
+        ["a failure with no usage", { penyedia: ["gagal-tanpa"] }, "PROVIDER_FAILED"],
+        ["a claim that fails", { kirim: false }, "PROVIDER_FAILED"],
+      ] as const) {
+        w = dunia(opsi as Parameters<typeof dunia>[0]);
+        await jalan(w);
+        c.expect(catat(w) === JSON.stringify([kode]), `L-126, ${nama}: recorded ${catat(w)} ([${kode}], once)`);
+      }
+      for (const [nama, opsi] of [["the happy path", {}], ["three failures with usage (ai_gagal records)", { penyedia: ["gagal", "gagal", "gagal"] }],
+        ["an output the write refuses (ai_gagal records)", { penyedia: ["dua-kunci"], tulis: { error: "AI_KELUARAN_TIDAK_SAH" } }],
+        ["a refusal at the reservation (it records)", { cadang: [] }]] as const) {
+        w = dunia(opsi as Parameters<typeof dunia>[0]);
+        await jalan(w);
+        c.expect(catat(w) === "[]", `L-126, ${nama}: the route recorded ${catat(w)} (nothing: none, or the database already did)`);
+      }
+      return c.verdict("imports src/lib/ai/jalur.ts and executes buatDrafAi against recording fakes of the database and the provider: the happy path calls request, reserve, claim, provider, write in order, the provider once, the write given the usage as reported and options of label, body, is_correct; F-2: a text checked on one version and sent with another is refused AI_TEKS_BERUBAH before the claim, the provider never reached and the reservation released; a lesson's text is read once and sent exactly as checked; a refused request, a repeated key and an absent provider reach no reservation and no provider; a failed claim reaches no provider; a provider failing with usage is settled PROVIDER_FAILED and retried, 3 attempts at most; a timeout with no usage is left to the sweep, not retried; an output the write refuses is settled INVALID_OUTPUT, not retried; AR-B L-126: no provider, a changed text, a timeout and a failed claim each record exactly their closed code through ai_catat_tolak once, and nothing is recorded twice where the database already recorded it");
     },
   },
   {

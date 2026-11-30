@@ -2295,7 +2295,9 @@ export const experienceTests: SelfTest[] = [
       // institution mark
       // MOVED TO 312, AR-A: a certificate opens at its chain's end and tells its three facts (20270127100000): no brand
       // or copy change in the institution mark (RESTATED, AR-A)
-      c.expect(migrations.length === 312, `${migrations.length} migrations; the frozen baseline has 312`);
+      // MOVED TO 313, AR-B L-126: every AI refusal records its code (20270128100000): no brand or copy change in the
+      // institution mark (RESTATED, AR-B)
+      c.expect(migrations.length === 313, `${migrations.length} migrations; the frozen baseline has 313`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -4236,7 +4238,8 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 310, CI-1's 20270125100000 is not a tour RPC.
       // MOVED TO 311, CI-2's 20270126100000 is not a tour RPC.
       // MOVED TO 312, AR-A's 20270127100000 is not a tour RPC (RESTATED, AR-A).
-      c.expect(migs.length === 312, `${migs.length} migrations; the baseline has 312`);
+      // MOVED TO 313, AR-B L-126's 20270128100000 is not a tour RPC (RESTATED, AR-B).
+      c.expect(migs.length === 313, `${migs.length} migrations; the baseline has 313`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";

@@ -225,7 +225,7 @@ begin
     perform set_config('c3.panjang', v_id_teks, true);
   exception when others then v := v || jsonb_build_object('f1_fixture', 'ERR:' || sqlerrm);
   end;
-  ${p("f1_cadang", `select set_config('c3.f1', public.ai_cadangkan(current_setting('c3.panjang')::uuid)::text, true)`)}
+  ${p("f1_cadang", `select set_config('c3.f1', (public.ai_cadangkan(current_setting('c3.panjang')::uuid) ->> 'percobaan'), true)`)}
   ${p("f1_kirim", "select public.ai_tandai_kirim(current_setting('c3.f1')::uuid)::text")}
   ${p("f1_selesai", `select public.ai_selesaikan(current_setting('c3.f1')::uuid, (select jsonb_build_object(
       'token_masuk', ceil(20000 * public.ai_token_per_karakter())::bigint + o.batas_token_prompt,
@@ -241,7 +241,7 @@ begin
       v := v || jsonb_build_object('f1_tanam', 'ERR:the reservation has no length term to plant');
     else
       execute replace(d, 'ceil(m.panjang_karakter * public.ai_token_per_karakter())::bigint', '0::bigint');
-      perform set_config('c3.f1t', public.ai_cadangkan(current_setting('c3.panjang')::uuid)::text, true);
+      perform set_config('c3.f1t', (public.ai_cadangkan(current_setting('c3.panjang')::uuid) ->> 'percobaan'), true);
       perform public.ai_tandai_kirim(current_setting('c3.f1t')::uuid);
       v := v || jsonb_build_object('f1_tanam', (select public.ai_selesaikan(current_setting('c3.f1t')::uuid, jsonb_build_object(
           'token_masuk', ceil(20000 * public.ai_token_per_karakter())::bigint + o.batas_token_prompt, 'token_keluar', o.maks_token_keluar,
@@ -255,8 +255,10 @@ begin
   end;
 
   -- R-3 control 4: the check constraint, by violating it
-  ${p("r34_dengan_sidik", "update public.ai_permintaan set hasil = 'REFUSED_PERSONAL_DATA' where id = current_setting('c3.minta')::uuid returning hasil")}
-  ${p("r34_tanpa_sidik", "update public.ai_permintaan set hasil = 'REFUSED_PERSONAL_DATA', excerpt_sha256 = null where id = current_setting('c3.minta')::uuid returning hasil")}
+  -- RESTATED FOR AR-B L-126 (stated): a terminal row now also carries selesai_at and no tujuan, so each probe sets both and
+  -- only R-3's own constraint (the hash) can decide it
+  ${p("r34_dengan_sidik", "update public.ai_permintaan set hasil = 'REFUSED_PERSONAL_DATA', selesai_at = now(), tujuan = null where id = current_setting('c3.minta')::uuid returning hasil")}
+  ${p("r34_tanpa_sidik", "update public.ai_permintaan set hasil = 'REFUSED_PERSONAL_DATA', selesai_at = now(), tujuan = null, excerpt_sha256 = null where id = current_setting('c3.minta')::uuid returning hasil")}
   ${p("r34_sidik_bukan_hex", "update public.ai_permintaan set hasil = null, excerpt_sha256 = 'Budi Santoso kelas 7A' where id = current_setting('c3.minta')::uuid returning hasil")}
 
   -- the plant (D-3), caught: with every row trigger on ai_percobaan dropped, a SETTLED attempt is released
