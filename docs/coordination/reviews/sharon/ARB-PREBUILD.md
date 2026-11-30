@@ -432,3 +432,15 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
   - a2a-l01 unchanged.
 - **Staging BEFORE/AFTER:** add `person_nis` and `import_pasangan` counts, both 0 before.
 - **L-127 overall:** MET on database and code. It closes on Daisy's PASS on the words and screens, and required: ci and journeys green on the freeze head.
+
+### Classification under ruling 117: AR-B's merge is NOT delegated. I agree with Bob (2026-11-30 ~12:55Z)
+- **Why it is the owner's, by §2's "always the owner's" list:**
+  - **Material security changes.** A new table holding personal data, with its own RLS (`person_nis`). New DIJAGA attachments, with PERSON_UNKNOWN refusals on anonymised people. A new STAFF client RPC (`import_putuskan_pasangan`). Staff-ness now changes who can hold a class card (`boleh_kartu`).
+  - **Integrity changes.** Migrations 313–316 rewrite import and sign-in logic, and 313 writes existing data (`ai_permintaan`).
+  - **Changes to authorisation boundaries.** The `ra.role <> 'STUDENT'` filter, and staff-without-role handling in `staf_menunggu_peran`.
+  - Any one of these takes the batch out of delegation.
+- **Checked:** the branch changes nothing under `.github`, `CLAUDE.md` or `.claude` against main (`git diff origin/main...origin/ar79/ar-b`, empty). So that exclusion does not apply, but it isn't needed.
+- **Overnight plan:**
+  - I review each row as it lands, then run the freeze verification on the frozen head: every row's condition met, the diff accounted for, and required: ci and journeys green from the API.
+  - My FINAL goes to the owner, who decides the merge in the morning.
+  - The staging promotion follows the merge as before: step 0 and BEFORE taken before the merge, including the `ai_permintaan`, `person_nis` and `import_pasangan` counts; then AFTER; then my verdict; then main ci.
