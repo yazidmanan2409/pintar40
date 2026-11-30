@@ -638,3 +638,5 @@ Bob paces the work. The usage allowance is shared by every session.
   - The job «red case · db · bob37…» died in «Start a clean seeded stack»: Docker could not bind 54322 («address already in use»), twice, before any test body ran.
   - #38 changes only rules.mjs and secguard.test.ts.
   - **The one allowed infrastructure re-run** of the failed jobs was requested (ACTIVE-GOVERNANCE §3). #39's merge is held until it concludes, so the re-run is not cancelled.
+- **Main ci 46530287147 on b283c9f5: success on its one infrastructure re-run** (attempt 2; confirmed by the owner and from the API). CI-W54322 is confirmed as infrastructure.
+- **PR #39 merged at 0a31bd97.** The runner is inactive (option D). The Claude API work is complete.
