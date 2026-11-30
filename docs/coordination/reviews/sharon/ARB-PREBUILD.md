@@ -389,3 +389,20 @@ The screen half (BacaDanPetakan, pratinjau and DaftarNama, Aktivasi's staff line
   - `launch-readiness.sql` gains person_nis=S, for DR-D01.
 - **Evidence:** I read the migration. L127-D01..D08 and S01 green, and DR-* and DOC-P01 at 21/0, are the builder's local runs. The last full sweep showed 1 failure (DR-D01), which the builder reports fixed. required: full local sweep and ci green on the freeze head.
 - **Staging step 0 for this migration:** it creates tables and writes no existing rows. The BEFORE/AFTER needs counts of `person_nis` and `import_pasangan`, both 0 before.
+
+### C127-1 ruled: the builder's proposal is accepted, and part of my condition is withdrawn (2026-11-30 ~12:20Z)
+- **The builder's probe** (at head 81c76fb1, migration 315 unchanged at `02fd3b00…`; one rolled-back transaction, as the school's admin, on the local stack) shows both failure modes are already closed. I checked the reason in the code myself:
+  - `import_row_problems` refuses a row that links a person who **already holds an institutional identity at this school** (WP5A, lines 44–50 of the restated function).
+  - `person_nis` has a single writer: `import_advance`, after it issues that identity (line 427). Clients have no write grant, and the self-check at line 556 enforces that.
+  - Identities are never deleted. The trigger in 20260926100000 raises «an institutional identity is never deleted», and that migration's own proof (lines 378–382) shows the delete is refused.
+  - **So anyone with a NIS at a school holds an identity there and can't be re-linked by an intake there.** A linked person with a different NIS is refused at validation with a named reason, never after «Catat».
+- **Withdrawn:** ~~"the same NIS on the same linked person passes, and is a no-op at advance"~~. That would lift the 4.0 rule that a person already registered at a school is never recorded there again, which I did not intend. *Could reasonably have been anticipated:* yes, by me. I read `import_row_problems`' NIS clause without reading its identity clause, six lines further down. That's the same lesson as L-152: read the whole definition.
+- **C127-1 now means:**
+  - **L127-D09:** a linked person's own NIS is refused **by the identity reason alone**. `nis_terpakai` is narrowed to another person's NIS (`n.person_id is distinct from v_person`), so the screen gives one true reason.
+  - **L127-D10:** another person's NIS stays refused («already recorded at this school»).
+  - **L127-D11:** a linked registered person with a different NIS is refused at validation. `person_nis` is never overwritten, and advance is never reached.
+    - Advance keeps its plain `insert` with no `on conflict`, so a race fails the row (FAILED, with its reason recorded) and never overwrites.
+    - **Added:** D11 also asserts the invariant this ruling rests on, that every `person_nis` row has an institutional identity for the same person and school. A future second writer then fails red.
+  - **N127-1:** taken.
+  - **Staging:** `person_nis` and `import_pasangan` counts go into the BEFORE/AFTER, both 0 before.
+  - Red first. required: db suites green, and the corrected 315's sha256 reported.
