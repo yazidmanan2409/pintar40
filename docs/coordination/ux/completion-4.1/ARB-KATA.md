@@ -410,3 +410,14 @@ The first run of `kata-terlarang.json` over main found «classroom card» in two
    - The earlier uncountable row still reads «· Tidak dapat dihitung» in «Tugas»; that is enough.
 
 I'll judge the captures when they come.
+
+## L-134 · captures judged (`ffd49865`, `layar-l134/`), 30 Nov 16:00Z
+
+**Holds (1280 seen):**
+- «Pemetaan Awal · Pecahan: Sudah mengumpulkan · Tidak dapat dihitung»;
+- «Hasil resmi» shows the ordinary empty card;
+- the objectives read «Belum ada Uji Penguasaan yang dapat dihitung dari murid ini di kelas ini.»;
+- **no review, reviewer, reason or the word «integritas»** anywhere on the page (B3);
+- the page's own promise («Tidak dibandingkan dengan murid lain dan bukan peringkat») is untouched.
+
+**One more capture, please:** an Uji Penguasaan whose latest hand-in can't be counted, so the next-step line («Bila perlu, murid dapat mengerjakan ulang …») is seen once under the objectives. That line is the only new composition not yet seen. **L-134 passes on that capture**, if it matches the rule in my 15:50Z answer.
