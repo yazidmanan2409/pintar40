@@ -200,3 +200,56 @@ L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), f
 - **Full run r21 on 79eaad1e (read 20:08:08Z): lint 0 errors (19 warnings), tsc; static 1086/0 (ARC-C501–C505); sweep 1455/0; app 250/0, 1 justified (mail sink up), ARC-C506 included; C1W-J02 alone PASS. GREEN.**
 - **Machine note:** the container rebooted at 19:04Z with 2.5 GB free (minimum 10). Twelve pushed, clean worktrees were removed and bersih.sh removed 3.8 GB of harness leftovers; l78 (local-only) and ci2-cand (one modified file) kept. 12 GB free.
 - **Next:** Sharon's read of the code and her ruling on /peta's D5-1 proof; Daisy's captures (1280/390/320: certifying not passed, passed, retake open, all-KUAT) on a world with a Pemetaan Awal and a certifying Uji Penguasaan. Proposed: the audit builder's J2/J3 world (audit/dunia/13-j2-j3.sql; J3's W7/W8 for the retake), no new seed on ar79/ar-c.
+
+## Row 5: Daisy's captures and the Dimas fixture (1 Dec, 21:16–21:36Z)
+
+- **r22 on 3b8d047e (read 21:16:22Z): static 1087/0; sweep 1456/0; app 250/0, 1 justified; C1W-J02 PASS. GREEN.** Pushed.
+- **Captures** `ee6c07b4`, pushed: dimas-campur (1280/390/320) on the audit builder's fixture j3-pemetaan-campur (claude/audit-79-world 813b2fe2), loaded locally with muat.sh; nothing of the world is committed here. Folder `layar-row5/`, README updated.
+- **Daisy, «Row 5 captures judged» (21:46Z).** Right: the eyebrows, KUAT dropped, the all-KUAT block not drawn, the Uji Penguasaan block first, Hana, the result page. Blocking: **R5-A** (no map intro on «Selesai») and **R5-B** (on /peta, the eyebrow and intro only while the Pemetaan Awal block draws cards). **R5-C**, put to Sharon. Row 5b Hasil Belajar: confirmed.
+- **Sharon, R5-C (21:53Z): ruled (a).** Beside a certifying «Lulus» in force, the Pemetaan Awal block is not drawn; beside «Belum lulus», the cards that are not KUAT stay. Its only new input is «it passed», from the same in-force sitting's outcome (keadaan RESMI && bersertifikasi && lulus === true). A non-RESMI state counts as no certifying result.
+- **Daisy (22:05Z; ARC-KATA 2562b0ba):** /peta with neither block drawing says map.kosong in her words; the lesson link stays.
+- **Built red first:**
+  - R5-A and R5-B: red `130b9ef6` (ARC-C508, C509 FAIL), fix `792425ab`. One test-parse refinement after red: C509 reads every adaPetaAwal piece of the header; its rule is unchanged.
+  - R5-C: red `5fd07fcd` (ARC-C503, C504, C507 RESTATED, FAIL), fix `322de439`.
+  - map.kosong: red `be547c0f` (ARC-C510 FAIL), fix `d0dae195`.
+  - Found by r26: map.kosong drawn as a bare line (R2-KOSONG-01). Fixed in `4fd511c4` with `<Kosong jenis="belum">`; ARC-C510's pattern restated to match.
+
+## Row 5b (C-R5-1, Medium): built, 1 Dec (Sharon APPROVED with D5B-1, D5B-2; scope ruling (a) 21:13Z)
+
+- **Scope question (21:09Z).** Every sitting in an is_synthetic school is SYNTHETIC by derivation (derive_evidence_class), so a literal «not in official_sessions» would have taken every verdict from the synthetic test and rehearsal schools. **Sharon ruled (a):** TANPA_HASIL_RESMI applies only when the sitting is not OFFICIAL **and** its school is not is_synthetic, read from institutions for the sitting's own institution_id. TIDAK_DIHITUNG (L-134) is asked first and applies everywhere.
+- **Red** `c6bc33cd` and `9ebe5fb3`:
+  - ARC-C5B1 (db): seven checks and three plants (the set-aside question removed; a verdict key added; the is_synthetic clause dropped).
+  - ARC-C5B2: Daisy's words, kata-terlarang v3.3, ketuntasan/putusan/bacaLagiHasil executed, the «beside» flag asking keadaan, and the D5B-1 sweep with its plant.
+  - ARC-C5B3: the result page and Hasil Belajar answer the state before any review read.
+  - RESTATED: ARC-C504, C507, C506 (b)/(c).
+  - Shown red at 9ebe5fb3: C5B1 FAIL (no keadaan; the full verdict on a set-aside and a non-official sitting). The D5B-1 sweep found exactly one unguarded read: siklus.ts putusan.
+- **Fix** `a561a961`. Migration **20270128180000_a_sitting_not_counted_says_so.sql, sha256 c800f2106c129abb0a9034212c47b1004483c9a28a5089ee8f6a228b9563e301**:
+  - session_outcome is restated from pg_get_functiondef at base 20270124100000.
+  - After the Pemetaan Awal's return: set aside gives exactly {diagnostik:false, keadaan:TIDAK_DIHITUNG, percobaan_ke}; not official in a school that is not synthetic gives exactly {diagnostik:false, keadaan:TANPA_HASIL_RESMI, percobaan_ke}; otherwise the result as before plus keadaan RESMI.
+  - The final DO asserts the order, the key sets, the is_synthetic read from institutions, the result in force, the gate objectives and the grants.
+  - App: hasilTanpaPutusan; HasilTanpaPutusan on the result page; Hasil Belajar's row (the word, no figure, left out of the summary's counts, as Daisy confirmed); the «beside» flag with keadaan RESMI; Daisy's six words.
+  - One change to test setup after red: the synthetic-school case also clears is_official_bootstrap and official_evidence_purpose (two institution CHECKs). Sharon accepted it (21:45Z).
+- **Found by r23 and r26, each fixed in its own commit:**
+  - `2807b133`: the frozen migration baseline moves to 321 (UX1-BRAND-02, UX1-TUR-ORANG-01).
+  - `f35a1d4c`: ARC-C5B3's manifest names its artefacts (F06-S04).
+  - `4fd511c4`: «Apa berikutnya» says the state, neutrally (ARC-C506 (b)/(c)).
+- **Runs void:**
+  - r23's app stage reached my capture server, left on :3999 (pid 28649, `next-server`, missed by my pkill pattern), not the build under test.
+  - r24 and r25 were stopped for a newer head.
+  - r26 (d0dae195): static 1092/1, sweep 1455/1 (R2-KOSONG-01); app 249/1 (ARC-C506 «Apa berikutnya»). Both fixed in 4fd511c4.
+- **Sharon will check after this push:** the sha recomputes; the body equals base 20270124100000 plus the branches; the DO asserts hold; the D5B-1 diff; lint and tsc. The migration then joins the staging set.
+- **Full run r27 on 4fd511c4 (read 23:02:11Z): static 1093/0; sweep 1456/0; app 250/0, 1 justified (mail sink); C1W-J02 alone PASS. GREEN.** It covers row 5b, R5-A, R5-B, R5-C and map.kosong.
+
+## End of session, 1 Dec (pause on the owner's instruction via Bob, 22:50Z)
+
+- **Head:** ar79/ar-c is this commit, the record on top of code head `4fd511c4` (r27 GREEN above). Pushed, ls-remote confirmed. No CI dispatched.
+- **MET:**
+  - Row 5 code: Sharon MET at 79eaad1e; R5-C built to her ruling (a).
+  - Row 5b: Sharon APPROVED the design, ruled the scope (a), and accepted the test-setup change.
+  - Daisy: row 5 words PASS; row 5b Hasil Belajar confirmed.
+- **Pending:**
+  1. Sharon's checks on 20270128180000 (sha c800f210…e301), which she does on this push; then it joins the staging set. Her ruling on /peta's D5-1 proof (source pins plus chapter page at runtime) is still open from row 5.
+  2. Daisy's capture PASS. Recapture still to do, at 390/320, ID: dimas-campur 01-bab and 02-peta (map.kosong); sinta-belum and sinta-ulang 02-peta (R5-B); plus row 5b's two states (TIDAK_DIHITUNG, TANPA_HASIL_RESMI) on the result page, home, «Apa berikutnya» and Hasil Belajar. World: audit/dunia from claude/audit-79-world 813b2fe2, loaded locally and never committed here. Capture harness: layar-row5/row5-layar.mjs. **Stop the capture app by its pid (`next-server`) before any selftest run.**
+  3. Then F §2 with the audit builder, row 7, and the pre-settle checklist, in Bob's order.
+- **Local runs in flight:** none. r23's app stage, r24 and r25 are void (see Row 5b); r26 is superseded by r27.
+- **Local state:** nothing unpushed. /home/user/arb-build is detached at 4fd511c4 with no world loaded; the local DB was last reset by r27.
