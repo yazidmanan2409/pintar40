@@ -57,11 +57,11 @@
 
 ## 3 · Gaps (no authoritative doc exists)
 
-1. *(In progress: ARCHITECTURE-OVERVIEW.md, Bob; Second Eye checks it.)* **No current architecture overview.** The nearest is the 8 Oct codex handoff, which is 141 migrations behind (177 on 8 Oct; 318 on main at `98601a9a`, measured by Second Eye and Bob).
-2. **No developer setup runbook from zero.** *(In progress: DEV-SETUP.md, the audit builder.)* Nothing covers env vars, the Supabase local stack, the mail sink, known exclusions and infra recovery end to end.
+1. ~~**No current architecture overview.**~~ *Closed: [ARCHITECTURE-OVERVIEW.md](ARCHITECTURE-OVERVIEW.md), with Second Eye's «facts people get wrong».* The nearest is the 8 Oct codex handoff, which is 141 migrations behind (177 on 8 Oct; 318 on main at `98601a9a`, measured by Second Eye and Bob).
+2. ~~**No developer setup runbook from zero.**~~ *Closed: F · Development §2 (Second Eye); test-driven from zero by the audit builder.* Nothing covers env vars, the Supabase local stack, the mail sink, known exclusions and infra recovery end to end.
 3. ~~**No single statement of educational policy on evidence sufficiency and uncertainty.**~~ *Closed: [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md).* It is scattered across the D2 spec, ADR-0006/7/9 and rebuild/06.
 4. ~~**No map of scheduled jobs and external services.**~~ *Closed: [JOBS-AND-SERVICES.md](JOBS-AND-SERVICES.md).*
-5. *(In progress: F · Development, the audit builder; HANDOVER §5 meanwhile.)* **No doc for CI-W54322** or the other known infra faults and their handling.
+5. ~~**No doc for CI-W54322** or the other known infra faults and their handling.~~ *Closed: F · Development §3 (Second Eye). CI-W54322 itself stays OPEN as a fault.*
 6. ~~**No map of which branch holds which authority.**~~ *Closed: README §4.* This index's §4 is the first.
 7. ~~**No single current-state handover.**~~ *Closed: [HANDOVER.md](HANDOVER.md).* BOB-RESUME (branch) and the plan of record partly serve.
 

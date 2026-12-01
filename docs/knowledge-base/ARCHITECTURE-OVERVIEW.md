@@ -4,7 +4,7 @@
 
 ## 1 · The stack
 
-- **Next.js 16** (App Router, Turbopack) and **React 19**, in TypeScript, hosted on **Vercel**.
+- **Next.js 16** (App Router, Turbopack) and **React 19**, in TypeScript, hosted on **Vercel** (region `sin1`, Singapore; `vercel.json`).
 - **Supabase:** Postgres, Auth and Storage, reached through `@supabase/ssr` and `@supabase/supabase-js`. Two hosted projects: staging, and production (untouched at migration 111).
 - **The database holds the rules.** Business rules and authorisation live in Postgres functions and row-level security, not in the browser. The app calls a closed set of functions.
 - **Language:** identifiers and routes are mostly Indonesian. Every screen's copy is in Indonesian and English, through one copy table (`src/lib/kata-halaman.ts`, with Daisy's word lists).
@@ -68,8 +68,18 @@ From the frozen baseline and the ADRs; the sources govern:
 - **Refusals are codes**, each with one sentence in each language, and never the database's words (`src/lib/galat-kontrak.ts`).
 - **Migrations prove themselves:** each carries its own probes and verification blocks (ADR-0003 and ADR-0014).
 
-## 6 · What is not in this picture
+## 6 · Facts an incoming engineer gets wrong
 
+From Second Eye (C's owner):
+- **Production is at migration 111; main and staging are at 318.** Most of what this page describes is not in production yet. See HANDOVER.
+- **The newest migration that defines a function is its definition.** Older files show history, not behaviour.
+- **One helper per truth.** The result in force is read through one SQL helper, `hasil_murid_id`, and nothing adds a second. The same goes for scheduled jobs: one declaration, one installer.
+- **Branches that haven't merged are not the system.** Read code only from main.
+
+## 7 · What is not in this picture
+
+- There is no data-model diagram beyond `docs/rebuild/02`; the tables have grown since the freeze.
+- There is no per-function catalogue: the registry and the migrations are the catalogue.
 - Scheduled jobs and external services: [JOBS-AND-SERVICES.md](JOBS-AND-SERVICES.md).
 - Environments and release: G · Release.
-- How to run and verify locally: F · Development and DEV-SETUP (in progress).
+- How to set up from zero, run and verify: F · Development.

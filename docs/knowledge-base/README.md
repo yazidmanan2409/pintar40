@@ -1,6 +1,6 @@
 # PINTAR Knowledge Base: start here
 
-**Status: IN COMPLETION (Bob, 1 Dec 2026).** Nine of the ten domain pages exist; F · Development and the setup runbook are being written. See INVENTORY §3 for the remaining gaps.
+**Status: IN COMPLETION (Bob, 1 Dec 2026).** All ten domain pages exist, and every gap in INVENTORY §3 is closed. Remaining: the restricted repository (the owner), then Sol's two assessments.
 
 ## What this is
 

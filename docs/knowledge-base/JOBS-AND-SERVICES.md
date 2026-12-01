@@ -32,7 +32,7 @@ Every PINTAR database job is **declared once** in `public.pintar_jadwal_daftar()
 | Service | What PINTAR uses it for | Where it is configured |
 |---|---|---|
 | **Supabase** | Database, Auth and Storage, as two projects: staging (`pintar-staging`) and production (`pintar-prod`). Production is untouched at migration 111 | `supabase/`, `staging.yml`, `deploy-supabase-production.yml`, `configure-supabase-auth.yml` |
-| **Vercel** | Hosting the app (staging and production) | `deploy-vercel-production.yml`, `docs/deployment/` |
+| **Vercel** | Hosting the app (staging and production), region `sin1` (`vercel.json`) | `deploy-vercel-production.yml`, `docs/deployment/` |
 | **GitHub** | The repository, Actions (CI, staging, the scheduled jobs above) and the review records | `.github/workflows/` |
 | **Cloud object storage (the owner's own bucket)** | The offsite backup target, outside Supabase and Vercel | `backup-offsite.yml`, `docs/recovery/` |
 | **An SMTP provider** | Auth email (codes and recovery) | `configure-supabase-smtp.yml` |
@@ -40,4 +40,8 @@ Every PINTAR database job is **declared once** in `public.pintar_jadwal_daftar()
 | **Mailpit** | The local mail sink, for development and CI only. Not a hosted service | `scripts/dev/` |
 
 - **Credentials** for all of these live only in the platforms' secret stores. The owner enters every one of them, and none is in either repository.
-- **Not a service PINTAR uses:** Google Drive backup tooling exists only as an unmerged proposal (PR #9).
+- **Deliberately absent** (Second Eye, at `e9567c40`):
+  - no error-monitoring service;
+  - no web-font CDN (fonts are served with the app);
+  - no AI provider in use.
+  - Google Drive backup tooling exists only as an unmerged proposal (PR #9).
