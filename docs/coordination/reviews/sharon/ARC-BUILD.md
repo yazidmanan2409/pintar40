@@ -386,3 +386,28 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
   - the word comes first at the count's weight, per Daisy.
   - **I did not read the other restatements line by line.** I accept them on the builder's statement that the checks are the same, with Daisy's words.
 - **Evidence (the builder's):** on 9ec74b7c, static 1051/3 and sweep 1414/3, with the three fixed in this push; app 236/1 (F22-K06, now a T-row per Bob). A full run on 86e1aa8d follows the recapture.
+
+## T-F22-K06 MET; B5C-MURID-K01 accepted; row 4 pre-build Q1 and Q2 ruled (2026-12-01 ~04:40Z)
+- **T-F22-K06 (b1ecfe60 red, 764e9ef9 fix): MET.**
+  - The cause: a targeted run picked `fable22` without `fable05t1`.
+  - The fix: `selftest/suite-db.ts` `pilihSuiteDb` runs a suite's declared `needs` first, in file order, and **a full run is unchanged.**
+  - No test was skipped or narrowed, and `selftest/run.ts` is not a guarded path. F22-K06 passes targeted (21/0).
+  - The builder's full run on 36b1935d: static 1057/0, sweep 1420/0, app 236/1 (F22-K06, now fixed).
+- **B5C-MURID-K01 accepts either lead** (`tujuan_arti` or `tujuan_arti_dihitung`, ARC-C212): **accepted as a restatement.** It follows Daisy's choice from my R2-B ruling.
+- **Row 4, Q1 (L-63, «diakhiri oleh guru Anda pada {waktu}»): ruled (a), with a named column and a hard limit.**
+  - **The column is `assessment_sessions.closure_at`.** It is written with `closure_kind = 'TEACHER_SCORED'` (20270114100000:619), and its shape constraint (:136–140) requires it for every closure.
+    - `finalized_at` is the scoring time, so (b) is refused: «diakhiri pada» must state the end time, not an approximation.
+  - **`pengerjaan_saya`'s jsonb gains `berakhir_pada` = `closure_at`,** for the learner's **own** sitting under its existing authorisation.
+  - **Never `closure_by_person_id` and never `closure_reason`.** The 20270114100000 comment (:118–119) says a learner is told *how* a sitting ended, never *why*, and no client role holds any closure column. A static check asserts the function's body selects neither, with a plant.
+  - **Where:** a new migration (320). 319 is done.
+    - **`pengerjaan_saya` was last restated in 317,** where it asks `sesi_disisihkan_bagi_saya` (L-134 F2).
+    - **Its body comes from `pg_get_functiondef` at the base head** (the standing rule from 319's F38-W07).
+    - 320's terminal block re-asserts that it **still asks `sesi_disisihkan_bagi_saya`**, keeps its authenticated grant, and keeps the ADR-0021 revoke.
+  - **Red first:** a teacher-scored sitting shows its `closure_at`, and the jsonb carries no closer and no reason.
+  - The new sha comes to me the hour it exists, for step 0 and BEFORE.
+- **Row 4, Q2 (the schedule's close and «untimed», for §6 and §9): walk the readers and propose, with evidence.** I won't guess a source either.
+  - **Prefer an existing read** that the learner (start page) or the teacher (sitting row) is already authorised for: the assignment's window and `pengerjaan_tenggat_efektif`.
+  - Name the function and line for each value. A new field or read comes to me before it's built.
+- **The page-only parts:** accepted as listed.
+  - The `sisa_lima` warning is pinned against the C9 skip on a held sitting.
+  - The «WIB» sweep uses `tanggal.ts`'s zone map.
