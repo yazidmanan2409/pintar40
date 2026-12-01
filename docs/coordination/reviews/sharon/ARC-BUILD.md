@@ -330,3 +330,22 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
   - The terminal verification's exact result shape gains the column.
   - **The new sha comes to me in the hour.** I'll redraft the AFTER (`berlaku_murid_kelas`'s result gains `bersertifikasi boolean`).
 - **Daisy's gate question** (the format of the gate case) is hers to answer. It's words only, and doesn't affect this contract.
+
+## Fix 2 built (319 sha256 `ebdc2adccba6acb8def82088fd86d77eabd8528b3f51443aa645da4d792ee528`, ar79/ar-c 9c28b0d6): the contract MET; one new condition, C-RW1 (2026-12-01 ~03:25Z)
+- **I recomputed 319's sha256 at 9c28b0d6:** `ebdc2adc…`. It matches.
+  - **AFTER redraft:** `berlaku_murid_kelas`'s result is now `TABLE(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean, bersertifikasi boolean)`.
+  - Everything else in the 01:35Z redraft is unchanged.
+- **ARC-C103 (red first, 95149f3b):** certifying and non-certifying cases are both covered, the exact shape is asserted, and the overridden case reads attempt 1 as `false`. **MET.**
+  - **ARC-C102's plant restated (653e340f):** the plant now carries the new shape. **Accepted, and well caught:** with the old shape the plant silently planted nothing.
+- **The two pins restated (Z-K01-02, M3-K01): accepted as restatements.** They follow Daisy's new words: the verdict word comes from the family, and the gate is a reason line.
+- **C-RW1 (required): «Tidak dapat dihitung» must come from L-134's signal, not from a missing row.**
+  - **The problem:** `pengajar.ts:1008` marks an in-force sitting `tidakDihitung` whenever it **has no `learner.result` row**. The 9c28b0d6 page fix then draws «Tidak dapat dihitung» whenever every in-force sitting lacks a row.
+  - **But a missing row has more than one cause.** `learner.result` reads **official** results. A FINALIZED sitting whose evidence isn't official (PREVIEW, PUBLIC_DEMO or SYNTHETIC channels; INV-20) also has no row, **with no integrity review at all.**
+  - Labelling it «Tidak dapat dihitung» would state L-134's outcome where none happened. That's a false statement to the teacher, and the inference L-134 was written to avoid.
+  - **Required:**
+    - the label comes from **the database's own L-134 signal** for that sitting: `dihitung = false` from the L-134-aware reads (`daftar_pengerjaan`, `pengerjaan_saya`), which the learner record already reads (AR-B L-134 T3);
+    - an in-force sitting with no row **and** no L-134 signal is drawn as what it is (the existing no-official-evidence wording, Daisy's), never as «Tidak dapat dihitung»;
+    - the no-evidence card's exception (`hanyaTakTerhitung`) keys on the same L-134 signal;
+    - **red first:** an in-force sitting on a non-official channel with no override must **not** read «Tidak dapat dihitung», and the overridden case still must.
+  - **No migration is needed:** the signal is already readable to the teacher.
+  - *Could reasonably have been anticipated:* yes. AR-B's L-134 work deliberately made «not countable» come only from the database (`tidakDapatDihitung`), and this read re-derived it from absence.
