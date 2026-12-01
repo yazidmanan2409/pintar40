@@ -653,3 +653,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - **Row 4** (how a sitting ends): C403–C409 built red first, with Daisy's word fixes and Sharon's rulings (04:42Z, 05:27Z).
   - **New migration 320 (20270128170000):** MET by Sharon at 05:11Z. **Staging queue: 319 and 320**, both with Sharon's step 0 and BEFORE, run before AR-C's merge.
   - **Next:** rows 3, 5 and 7.
+- **09:28Z, AR-C at 539791f2:**
+  - **Row 4 CLOSED:** Daisy PASS (55c15fcc) and Sharon MET. Full run r14 is green: static 1064/0, sweep 1431/0, app 230/0. The 22 mail-dependent tests were re-run with the stack as CI starts it: 22/0. r13 is void (infrastructure).
+  - **Row 3 built,** page only, red first (C301–C303 plus Sharon's 08:59Z and 09:02Z rulings).
+  - **Staging step 0 addition (Sharon):** a read-only count of sittings that are EXPIRED, with closure_kind null and no result. It goes with the 319 and 320 queries before AR-C's merge.
