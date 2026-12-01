@@ -57,7 +57,7 @@
 
 ## 3 · Gaps (no authoritative doc exists)
 
-1. **No current architecture overview.** The nearest is the 8 Oct codex handoff, which predates about 200 migrations.
+1. **No current architecture overview.** The nearest is the 8 Oct codex handoff, which is 141 migrations behind (177 on 8 Oct; 318 on main at `98601a9a`, measured by Second Eye and Bob).
 2. **No developer setup runbook from zero.** Nothing covers env vars, the Supabase local stack, the mail sink, known exclusions and infra recovery end to end.
 3. **No single statement of educational policy on evidence sufficiency and uncertainty.** It is scattered across the D2 spec, ADR-0006/7/9 and rebuild/06.
 4. **No map of scheduled jobs and external services.**
