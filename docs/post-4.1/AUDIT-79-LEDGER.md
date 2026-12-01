@@ -898,3 +898,9 @@ Throttled and reduced motion: everything reached, nothing seen. **EN holds**, bu
 - **Placement (Bob): AR-C.** It is the same cause class (an attempt's state after a retake or a not-counted ending), in the function 320 already recreates, so fixing it later would mean recreating it again.
   - Fixed red first in 320, with a test for the open-sitting-after-approved-retake case.
   - Sharon re-checks 320's sha; Daisy confirms the row's word.
+
+### L-164 (candidate) · inside the 120 s late-sync grace, the player still invites answers and a late answer is scored (Second Eye, 1 Dec 10:41Z; ar79/ar-c 4f7fd946)
+- **Seen:** past the deadline but within the grace, the player still invites answering; a save shows «Tersimpan»; record_answer scores the answer, as built.
+- **The question:** the grace exists to sync answers given BEFORE the deadline. Accepting new answers inside it may be an integrity gap (Sharon), and inviting them is a screen question (Daisy).
+- **Status:** rulings awaited from Sharon (scoring) and Daisy (screen).
+- **Placement:** Bob places it once they rule. If a change is ruled, it is «how a sitting ends», AR-C row 4's cause, and is weighed against tonight's stopping point. It is not dropped.
