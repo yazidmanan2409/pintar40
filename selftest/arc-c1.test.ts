@@ -28,6 +28,7 @@
  */
 import { Checks, type SelfTest } from "./lib";
 import { lit, psql } from "./bob26.test";
+import { readFileSync } from "node:fs";
 
 const SISWA = "peraga-siswa@evaluasi.pintar.test";
 const GURU = "peraga-guru@evaluasi.pintar.test";
@@ -290,4 +291,81 @@ rollback;`);
       return c.verdict(`tujuan_belum_tercapai as the class's teacher, rolled back: attempt 1 alone ${n(dasar)} objective(s); attempt 2 overridden ${n(ditimpa)} (unchanged); planted, attempt 2 counted ${n(tanam)}`);
     },
   },
+  {
+    id: "ARC-C104",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      // Sharon C-B1 and C-B2 (09:39Z, 319 amended in place): berlaku_murid_kelas lists only sittings in a learning context
+      // its reader may see (no professional-learning sitting), and says per sitting whether it can be counted
+      // (dapat_dihitung = not sesi_disisihkan_bagi_saya), so the label is the sitting's own, never the latest-begun row's.
+      const baca = (siapkan: string): string => {
+        try {
+          const keluar = psql(`begin;
+create temp table t_s on commit drop as select s.* from public.assessment_sessions s join public.accounts a on a.person_id = s.person_id
+  join auth.users u on u.id = a.auth_user_id where u.email = ${lit(SISWA)} and s.status = 'FINALIZED' and s.mode = 'POST_TEST';
+create temp table t_baru on commit drop as select gen_random_uuid() as id;
+create function pg_temp.nama(v uuid) returns text language sql stable as $$
+  select case when v = (select id from t_s) then 'asli' when v = (select id from t_baru) then 'baru' else v::text end $$;
+grant select on t_s, t_baru to authenticated;
+set local session_replication_role = replica;${siapkan}
+set local session_replication_role = origin;
+select selftest.as_user(${lit(GURU)});
+create temp table t_r on commit drop as select to_jsonb(r) as j from public.berlaku_murid_kelas((select class_node_id from t_s), (select person_id from t_s)) r;
+reset role;
+select 'baris|' || coalesce(string_agg(pg_temp.nama((j ->> 'session_id')::uuid) || ':' || (j ->> 'berlaku') || ':' || coalesce(j ->> 'dapat_dihitung', 'NULL'),
+  ',' order by (j ->> 'berlaku') desc, (j ->> 'percobaan_ke') desc), '')
+  from t_r where j ->> 'mode' = 'POST_TEST';
+rollback;`);
+          return keluar.split("\n").find((b) => b.startsWith("baris|"))?.slice(6) ?? `no row: ${keluar.slice(0, 200)}`;
+        } catch (e) { return `error: ${(e as Error).message.slice(0, 300)}`; }
+      };
+      const ulang = (st: string) => `
+insert into public.assessment_sessions select (jsonb_populate_record(t, jsonb_build_object('id', (select id from t_baru), 'status', ${lit(st)},
+  'percobaan_ke', coalesce(t.percobaan_ke, 1) + 1, 'created_at', now() + interval '1 minute', 'started_at', now() + interval '1 minute',
+  'submitted_at', ${st === "FINALIZED" ? "now() + interval '30 minutes'" : "null"}, 'finalized_at', ${st === "FINALIZED" ? "now() + interval '30 minutes'" : "null"}))).* from t_s t;`;
+      const timpaAsli = `
+insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
+  select t.id, t.institution_id, 'OFFICIAL', 'SYNTHETIC', 'ARC-C104 tidak dapat dihitung (uji)', t.person_id from t_s t;`;
+      const kasus: Array<[string, string, string]> = [
+        ["attempt 1 alone, counted", "", "asli:true:true"],
+        // C-B1: the same sitting in a professional-learning course is not the teacher's to list
+        ["a professional-learning sitting in the class", `
+update public.courses set learning_context = 'PROFESSIONAL_DEVELOPMENT'
+ where id = (select pr.course_id from public.plp_releases pr where pr.id = (select plp_release_id from t_s));`, ""],
+        // C-B2: the in-force attempt overridden, a retake open: it is the one in force and cannot be counted
+        ["in force overridden, a retake open", `${timpaAsli}${ulang("IN_PROGRESS")}`, "asli:true:false"],
+        // C-B2: an earlier attempt overridden, the retake in force: the earlier row says so by itself
+        ["an earlier attempt overridden", `${timpaAsli}${ulang("FINALIZED")}`, "baru:true:true,asli:false:false"],
+      ];
+      for (const [nama, siapkan, mau] of kasus) {
+        const dapat = baca(siapkan);
+        c.expect(dapat === mau, `${nama}: ${dapat} (expected ${mau}; nama:berlaku:dapat_dihitung)`);
+      }
+      const src = psql(`select prosrc from pg_proc where oid = 'public.berlaku_murid_kelas(uuid, uuid)'::regprocedure`);
+      c.expect(/sesi_disisihkan_bagi_saya\(s\.id\)/.test(src) && /row_in_learning_context\(s\.plp_release_id\)/.test(src) && /release_is_professional\(/.test(src),
+        "berlaku_murid_kelas does not ask sesi_disisihkan_bagi_saya, row_in_learning_context and release_is_professional of each sitting");
+      return c.verdict("berlaku_murid_kelas as the class's teacher, rolled back: no professional-learning sitting; dapat_dihitung per sitting, for the one in force with a retake open and for an earlier attempt");
+    },
+  },
+  {
+    id: "ARC-C105",
+    run: async () => {
+      const c = new Checks();
+      // Sharon C-B2: the label is the sitting's own (berlaku_murid_kelas.dapat_dihitung), never the latest-begun row's
+      const { kelompokHasil } = await import("../src/lib/pengajar");
+      const b = (id: string, ke: number, berlaku: boolean, dapat: boolean) =>
+        ({ assessment_assignment_id: "t", mode: "POST_TEST", session_id: id, percobaan_ke: ke, berlaku, dapat_dihitung: dapat });
+      const label = (k: { tidakDihitung?: boolean; tanpaBukti?: boolean; sesi: string }) => `${k.sesi}:${k.tidakDihitung ? "tidak" : k.tanpaBukti ? "tanpa" : "hasil"}`;
+      const r1 = kelompokHasil([], [b("s1", 1, true, false), b("s2", 2, false, true)] as never);
+      c.expect(r1.uji.length === 1 && label(r1.uji[0].berlaku) === "s1:tidak", `in force overridden: ${r1.uji.map((k) => label(k.berlaku)).join(",")} (expected s1:tidak)`);
+      const r2 = kelompokHasil([], [b("s2", 2, true, true), b("s1", 1, false, false)] as never);
+      c.expect(r2.uji.length === 1 && r2.uji[0].sebelumnya.map(label).join(",") === "s1:tidak", `an earlier attempt overridden: ${r2.uji[0]?.sebelumnya.map(label).join(",")} (expected s1:tidak)`);
+      c.expect(label(r2.uji[0].berlaku) === "s2:tanpa", `a sitting with no official result that can be counted: ${label(r2.uji[0].berlaku)} (expected s2:tanpa, «Tanpa hasil resmi»)`);
+      const hal = readFileSync("src/lib/pengajar.ts", "utf8");
+      c.expect(!/takTerhitung/.test(hal), "pengajar.ts still takes «Tidak dapat dihitung» from daftar_pengerjaan's latest-begun row (takTerhitung)");
+      return c.verdict("kelompokHasil labels each sitting from its own dapat_dihitung: in force or earlier overridden reads «Tidak dapat dihitung», a non-official one «Tanpa hasil resmi»");
+    },
+  },
 ];
+
