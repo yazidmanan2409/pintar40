@@ -811,3 +811,4 @@ Bob paces the work. The usage allowance is shared by every session.
   - The estimate for 30 Nov is about 3,198 billable minutes against a 600 budget; ci is the largest line, and one commit ran ci twice.
   - It is not a code defect. Spending is the owner's, and he should check the billing page. Keep ci lean: one consolidation PR at a time, and no duplicate runs.
 - **#45** is brought up to date (e2633d05, a main-merge only; Daisy's files unchanged). It waits on Sharon's confirmation and ci.
+- **19:40Z: three owner decisions from Pete's research assessment** are recorded in ACTIVE-GOVERNANCE §5 (the guidance principle) and §6 (the first-experience instrument, kept for the walkthrough after 5.0; first-use guidance for leaders, for future design assessment only). Documentation only; no change to the plan. They ride the next consolidation.
