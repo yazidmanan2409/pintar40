@@ -700,3 +700,9 @@ Bob paces the work. The usage allowance is shared by every session.
     - sistem-desain/.
   - **Gaps Daisy will own:** an H index plus three short pages (H-KOSAKATA, H-PRINSIP, H-PERIKSA). The First Experience vision is in no document yet.
   - **Stale on main:** PINTAR-DESIGN-LANGUAGE 2.0, which still calls itself canonical, and Terminology v1. Each gets a one-line «superseded» note.
+- **~11:50Z, owner:**
+  - KB-A is approved in principle, with conditions.
+  - Daily or milestone consolidation onto main is approved.
+  - First Experience goes into the knowledge base as product philosophy.
+  - PR #41's review and verification must be complete before he is asked to authorise the merge.
+  - **From here, this branch's edits to files on main reach main through the next daily consolidation PR. PR #41 is not amended again.**

@@ -134,6 +134,14 @@ Additionally:
     - how the public index points to restricted records.
 
     The proposal comes to the owner **before implementation**. Neither repository holds credentials or operational secrets. Sensitive material already in public history is reported separately to the owner, with Sharon's assessment. Removing a file from a branch does not undo past exposure.
+  - **KB-A approved (owner, 1 Dec ~11:50Z):** Sharon's restricted-repository proposal (`KB-A-RESTRICTED-REPOSITORY-PROPOSAL.md`, b9bb9315) is approved in principle, on these conditions:
+    - least-privilege access and independent review;
+    - no credentials or operational secrets in either repository;
+    - authorised successors can obtain the restricted knowledge without depending on any AI session;
+    - sensitive records are kept out of AI-session contexts that don't need them;
+    - historical public-exposure concerns go to the owner separately.
+  - **KB-G · Consolidating working records (owner, 1 Dec):** working records reach main daily or at milestones, through docs-only PRs. **Main holds the latest authoritative record.** Work in progress since that merge is on the working branch, clearly marked as such.
+  - **The First Experience vision** is preserved in the knowledge base as product philosophy, **not** as a governance requirement.
   - **KB-B · Learner-safeguarding policy:** approved for preparation. Sharon leads, with Daisy's contribution and Dr Gladys's educational input. It covers:
     - institutional responsibilities;
     - confidentiality;
