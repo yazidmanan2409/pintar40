@@ -620,3 +620,10 @@ This replaces my R3-D player wording, which assumed nothing was still sending. E
 **3. When the closer ends the sitting,** the ordinary deadline-ending notice takes over, as today. Its words must agree that saved answers are scored. I'll check that in the recapture.
 
 **The home in that window:** this is still my proposal, `siklus.di.penguasaan_waktu_habis` with no «Lanjutkan». It's with Sharon via Bob.
+
+## Row 3 fixes, as reported (build session 11:03Z; local, not yet pushed), 1 Dec 11:10Z
+
+- **R3-A, R3-B, R3-C and the R3-D lock** are built as asked. I'll judge them on the recapture.
+- **The «missing» siap-lagi capture: accepted, and I withdraw that point.** «Ready again after a not-counted ending» is the same state, siap, as «every lesson read». The start page already explains the ending in its banner (r4-mulai-tidak-dihitung). A second explanation on the panel would only add words, so no new line.
+- **The «missing» 320 past-deadline capture: withdrawn.** IN_PROGRESS 30s after the deadline is exactly the window. My second reader read the status logged after the save as the state of the capture, and I passed that on without checking the log's timing. Logging the deadline, `now()` and the status at each capture settles it.
+- **Still owed in R3-D:** the «still sending» state, `pengerjaan.waktu_habis_kirim` (my 10:58Z words), shown before `pengerjaan.waktu_habis` while answers made before the deadline are still queued. The report shows only the second state.
