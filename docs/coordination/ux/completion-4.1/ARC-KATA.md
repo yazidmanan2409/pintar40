@@ -189,3 +189,27 @@
 - **19 keys match word for word, with no difference.** That covers rows 6 and 2: §1, §2, §3 including `ulang_berjalan_ringkas`, §4, §5 and §12, plus `lanjut_belum`'s new sentence. `lanjut_belum_lulus` is gone.
 - **9 keys are still to come:** §6, §7, §8 and §9, for rows 3 and 4.
 - **Row 2's PASS waits for its captures** at 1280, 390 and 320, as the builder plans.
+
+## Row 2 captures judged (`ar79/ar-c` `b2076dea`, `layar-row2/`), 1 Dec 02:50Z
+
+**Holds:**
+- **§5:** «Kesempatan berikutnya sudah disetujui.» + «Mulai Uji Penguasaan» on the result page (`s5-hasil-disetujui-390`).
+- **§3:** the banner «Kesempatan ke-2 sedang berjalan. Hasil di bawah ini dari Kesempatan ke-1.» + «Lanjutkan Uji Penguasaan».
+- **Row 6:** Hasil Belajar's «Semua bab yang selesai sudah lulus atau mencapai target.» (L-14).
+- The learner strip at 390, as AR-B left it.
+- 0 px overflow, per the log.
+
+**Four to fix:**
+1. **§3: the result page with a retake open still says «Anda dapat mengerjakan Uji Penguasaan lagi … Tanyakan kepada guru Anda kapan dapat mengulang.»** (`s3-hasil-ulang-berjalan-390`). The learner is already in that retake, so the line is false, and it competes with the banner's «Lanjutkan». **Required:** `hasil.ulang_boleh` (and `ulang_disetujui`) is not drawn while a retake is open. The banner is the only next step.
+2. **§1 on the teacher's rows: the verdict word is missing, and «di bawah target» isn't in the word list** (`s4-guru-dua-kesempatan-1280`). **Required:** each attempt reads word first, then figure, as §1 says for staff:
+   - in force: «Lulus · 100% (target 60%)»;
+   - earlier: «Belum lulus · 0% (target 60%)»;
+   - non-certifying: «Mencapai target / Belum mencapai target · …».
+3. **The disclosure's chevron floats** on its own line, below and to the right of «Kesempatan sebelumnya (1)», as a stray mark (1280). **Required (composition):** it sits beside the summary text, at its start or end on the same line, as on every other disclosure that reads right.
+4. **Hasil Belajar's row: «6 dari 6 soal · Lulus.» sits beside an empty bar track** (`r6-hasil-belajar-l14-390`). An empty track beside a full count reads as zero.
+   - **Required:** either fill it to the count, or, if certifying rows deliberately show no bar (ruling 91: no proportion shown as a score), draw no track at all.
+   - If this predates AR-C, it still rides here, because the row is AR-C's.
+
+**For AR-G:** the teacher page's breadcrumb shows «2026/27»; the word list writes the school year in full («2026/2027», L-89).
+
+**The gate cell: yes please,** with a planted gate case, since it carries §1's «Belum lulus · soal penting belum tepat (target {p})».
