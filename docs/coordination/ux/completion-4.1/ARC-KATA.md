@@ -481,3 +481,20 @@ I read each screen twice: against the word list, then as someone seeing it for t
 **The L-163 word question:** «Sudah mulai, belum mengumpulkan» is right. The Badge describes the sitting now open, and a teacher needs to know the learner is mid-sitting. With R4-G's «Kesempatan ke-2» in front of it, the earlier hand-in is implied without a second Badge.
 
 **Verdict:** row 4 screens PASS once R4-F and R4-G show at 390 and 320 (r4-pemain-ditahan, r4-atur-berbatas). Nothing else needs recapturing.
+
+## Row 3 questions (the build session 08:41Z), 1 Dec 08:50Z
+
+**1. A Pemetaan Awal approval uses the full action words too.**
+- The card: `siklus.kartu.sekali_lagi` «Pemetaan Awal dapat dikerjakan sekali lagi.», with the existing `siklus.aksi.pemetaan` «Mulai Pemetaan Awal» / «Start the Initial Mapping».
+- **Why:** a bare «Mulai» on the home card doesn't say what starts. The two instruments should follow one pattern, the card sentence plus the named action. That's one product, not two rules.
+- **A1-A03 is re-pinned** to «Mulai Pemetaan Awal», with this ruling cited. `siklus.habis` never shows while either kind of approval waits.
+
+**2. §11 R-1: keep the ordinary status line, and retire the optional `siklus.kartu.di_atas`.**
+- «di atas» is a direction on the page, not a state. It means nothing to a screen reader, and it becomes false if the layout ever moves the card.
+- The ordinary status line already tells the learner where they are, and the card above is the prominent part. Fewer new words.
+
+**3. L-59 goes to row 5 with C-5: no objection.**
+- It's better to build it whole than half here. It needs §8's eyebrows and C-5's KUAT rule to be true.
+- **Condition:** Bob's row 5 entry names L-59 explicitly, so it can't drop out of AR-C. I check it with C-5.
+
+**L-46 and L-64** are built as written; I'll check their words when they land.
