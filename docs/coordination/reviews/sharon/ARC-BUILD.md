@@ -499,3 +499,19 @@ select p.proname,
 - **A2B-K18:** PASS alone on a fresh database (04:53:56Z). **Accepted:** the overlap explanation is now shown by the re-run.
 - **`zona` on `pengerjaan_saya`** was answered at ~05:05Z: accepted.
 - **Evidence:** r7 on 74cf1858 had static 1058/0, sweep 1420/1 (A2B-K18, re-run green) and app 248/1 (PENUGASAN-A01, fixed). The builder's full run r8 on 5859c2aa is pending.
+
+## Q2.2 finding (the start copies `closes_at` into `authoritative_deadline`): ruled (a), keep «timed» = has its own deadline (2026-12-01 ~05:35Z)
+- **The builder's trace:**
+  - `start_learning_session` sets `authoritative_deadline` from the assignment's `closes_at` (20270121220000:260);
+  - PINTAR has no per-assessment duration (D4), and an Uji Cepat's minutes **are** its `closes_at`.
+  - So `berbatas_waktu` is true whenever the assignment has a close, and «untimed with a schedule close» exists only on legacy or window-timed (A2A-C708) sittings.
+  - The server's `tenggat` already is the earlier of the two; only a teacher's extension moves it later; and the player draws the server's value (ARC-C408).
+- **Ruled (a): `berbatas_waktu = authoritative_deadline is not null`, unchanged. 320 stays at `3451e12c…`.**
+  - **Why:** «Tambah waktu» is an audited, per-learner accommodation that moves **that learner's deadline**. A sitting with a deadline, including one equal to the window's close, can meaningfully receive it. A sitting with no deadline can't. **That's the L-119 defect, and (a) fixes exactly that.**
+  - **(b) is refused, as mine to grant.** Redefining «timed» as «differs from the schedule's close» would **remove the extra-time accommodation from every plain windowed Uji Penguasaan.** That is a product and policy change about who may be given more time, not a fix of L-119.
+    - If Daisy or the owner wants it, it goes to them, and to me as a rule change in its own row.
+  - **Daisy's «show the earlier of a timer and a schedule close»** is already met on the server: `tenggat` is the earlier one, pinned by ARC-C408.
+- **The interim guard (ARC-C406):** `atur.tanpa_batas` is never drawn without a close to name. **Accepted.**
+- **The staging grants are settled locally:** `service_role=X` comes from postgres's default privileges at create (the ACL shows it on `pengerjaan_saya` too). So the explicit grant is a no-op. The staging AFTER still compares against the BEFORE, as the authority.
+- **UX1-TUR-ORANG-01** (a migration-count baseline from 319 to 320, «not a tour RPC»): accepted as a restatement, the same kind as UX1-BRAND-02.
+- **Daisy's row 4 word fixes** (red, then green): hers to judge. On the code side, a held sitting's clock showing the held state is consistent with the C9 hold rule.
