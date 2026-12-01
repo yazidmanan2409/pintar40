@@ -174,3 +174,19 @@ r17 on 5d6639aa is **void** (stopped 11:57Z after its static stage read 1078/1, 
 **Full run r18 on 060d2bba (read 12:30:50Z): lint 0 errors (19 warnings), tsc; static 1080/0 (ARC-C304–C312, F06-S04 included); sweep 1449/0 (ARC-C111, C304–C312 included); app 249/0, 1 justified (mail sink up); C1W-J02 alone PASS. GREEN. ROW 3 CLOSES** (Sharon MET on every condition; Daisy PASS 12:23Z at 2764702c, code 060d2bba).
 
 L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), fix 5debb2d3 (pengerjaan.pilih_dulu_banyak for MCQ_MULTI; alasan.nonaktif.jawab kept for MCQ_SINGLE; ARC-C410 R4-F restated to allow the item-type choice, every lock condition still required). Pushed with this record; full run r19 on that head follows and must be green before 16:00Z, or L-165 is recorded as tomorrow's.
+
+**Full run r19 on 17a8cb97 (read 13:00:34Z): lint 0 errors (19 warnings), tsc; static 1081/0 (ARC-C313 included); sweep 1450/0; app 249/0, 1 justified (mail sink up); C1W-J02 alone PASS. GREEN. L-165 is in.**
+
+## End of day, 1 Dec (stop per Bob 09:51Z and 12:08Z)
+
+- **Head:** ar79/ar-c code at **17a8cb97** (every later commit is this record only). Nothing unpushed; no local run, sub-agent or CI run in flight at the stop.
+- **Last green full run:** r19 on 17a8cb97, read 13:00:34Z (above). Earlier today: r15 (539791f2), r16 (4f7fd946), r18 (060d2bba) green; r13 and r17 void (stack recycle; a manifest wording fault, fixed).
+- **Rows:** 0, 1, 2, 3, 4, 6 closed (row 6's Daisy PASS: see its row); **row 3 closed today** (Sharon MET on every condition; Daisy PASS 12:23Z; r18). **Row 5 (C-5 + L-59): design agreed** by Sharon (12:24Z, with D5-1) and Daisy (12:27Z); no code. **L-165** carried and in (r19).
+- **Staging queue (for the owner's authorisation; nothing applied):** 319 `20270128160000_one_rule_for_the_result_in_force.sql` sha256 `e4543431c00e436d29d1529a7f8cfb490b227ff6e810ccc559927c3906b7fc4b` (Sharon MET); 320 `20270128170000_the_learner_is_told_when_it_ended.sql` sha256 `79c03aed841f62659fe75994f7172569bb64b2a1cbb1f83b458ce1a6f6f2908b` (Sharon MET 11:23Z). Step 0 gains Sharon's read-only count of legacy EXPIRED rows with closure_kind null and no result (her 08:59Z note; Bob owns step 0). The API reading (ci and the journeys on the freeze head) stays required at the freeze (Sharon 11:15Z).
+- **Open questions and owners:**
+  - Row 5, the non-certifying Uji Penguasaan: accepted as proposed (Sharon Q1); whether «Sudah kuat» beside «Baca lagi» for one section reads as a contradiction under the two eyebrows is Daisy's on the row 5 captures.
+  - The residual of the late-sync grace (a client bypassing the player can post within the grace, bounded by INV-29): noted for the owner by Sharon (10:46Z); the contract is the owner's (Ruling 117).
+  - Optional, not done: the hook's `ACMR` → `ACMRT` (.githooks is gated; needs Sharon as its own change).
+  - CI's app suite must run with the mail sink up (Sharon's freeze note, 09:29Z): Bob, at the freeze.
+- **First thing tomorrow:** row 5 red-first, ARC-C501–C506 (the two reads and their ids with the post_in_force plant; the eyebrows with {n} the shown sitting's percobaan_ke, retake case; kartuPemetaan dropping KUAT cards beside a certifying result, the all-KUAT block not drawn, map.tingkat.arti only while a tier mark shows; neither block from the other; the pre block refusing BACA_LAGI rows; D5-1: the post block equals the result page for a set-aside sitting in force and a non-official channel), then the fix, then Daisy's captures (chapter page and /peta at 1280/390/320: certifying not passed, passed, retake open, all-KUAT).
+- **The capture and browser harnesses** used today (row3-layar.mjs, r3-tenggat.mjs) are local only, as before; their outputs are committed under layar-row3 and layar-row3-g.
