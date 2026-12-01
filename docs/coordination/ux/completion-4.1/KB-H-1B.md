@@ -29,7 +29,8 @@ Daisy, 1 Dec 2026, for Bob. These are the authoritative and public H records on 
 
 ## D. The H index page (new; copy)
 
-- `docs/knowledge-base/H-experience.md`
+- `docs/knowledge-base/H-experience.md` (updated 772c7961: links the three pages; journeys and recovery in §5)
+- `docs/knowledge-base/H-KOSAKATA.md`, `H-PRINSIP.md`, `H-PERIKSA.md` (new, 772c7961)
 
 ## Not to copy: working records, not authoritative
 
