@@ -87,7 +87,8 @@ export const daisy40Tests: SelfTest[] = [
       // assigned), the learner's own certificate whose own sitting belongs to this chapter (tugasSertifikatSaya)
       // RESTATED again (Z, R-8): the same two places, in the same order, behind the segment's ownership guard, which lets
       // the learner's own certificate of a chapter no longer assigned through (jugaMilik)
-      c.expect(/const state = mine \? await engine\.cycleState\(db, tugas\)\.catch\(\(\) => null\) : null;\s*const sessionId = state\?\.post_session \?\? \(await lama\(\)\);/.test(detail)
+      // RESTATED (AR-C row 2, C-1, Sharon's condition: the result is read from the sitting IN FORCE, never the latest begun one)
+      c.expect(/const state = mine \? await engine\.cycleState\(db, tugas\)\.catch\(\(\) => null\) : null;\s*const sessionId = state\?\.post_in_force \?\? \(await lama\(\)\);/.test(detail)
         && /tugasSertifikatSaya\(milik\.map\(\(c\) => c\.session_id\)\)[\s\S]{0,160}tugasDari\.get\(c\.session_id\) === tugas/.test(detail)
         && /const mine = await tugasSaya\(db, tugas, \{ jugaMilik: async \(\) => \(await lama\(\)\) !== null \}\);/.test(detail),
         "the certificate page no longer finds its session by my_cycle_state's post_session first and the learner's own sitting after, so the list's links no longer open it");

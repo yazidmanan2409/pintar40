@@ -12871,7 +12871,8 @@ export const experienceTests: SelfTest[] = [
        *    same round of reads, and draws the rows through PerTujuan only.
        */
       const hal = baca("src", "app", "belajar", "[tugas]", "hasil", "page.tsx");
-      c.expect(/Promise\.all\(\[[\s\S]*engine\.readingMap\(db, state\.post_session\)[\s\S]*?\]\)/.test(hal)
+      // RESTATED (AR-C row 2, C-1, Sharon's condition: the result is read from the sitting IN FORCE, never the latest begun one)
+      c.expect(/Promise\.all\(\[[\s\S]*engine\.readingMap\(db, state\.post_in_force\)[\s\S]*?\]\)/.test(hal)
         && /<PerTujuan perDomain=\{outcome\.per_domain\} peta=\{peta\} locale=\{locale\} \/>/.test(hal),
         "the result page does not name its rows from the learner's own reading map");
       c.expect(!/<span>\{code\}<\/span>/.test(hal) && !/per_domain \?\? \{\}\)\.map/.test(hal),
