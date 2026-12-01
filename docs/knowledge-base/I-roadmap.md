@@ -5,9 +5,16 @@
 ## 1 · Where PINTAR is going
 
 - **Sequence:** 4.1 → 4.5 → 5.0. The comprehensive walkthrough with real users comes after 5.0 (ACTIVE-GOVERNANCE §6; rulings 71 and 72).
-- **The governing roadmap:** `PINTAR-ROADMAP.md`, approved 11 Nov. It is still on `claude/roadmap-45-50` and moves to main in step 1b.
-- **The coordination of the sequence:** `docs/roadmap/MASTER-SEQUENCE-4.1-TO-5.0.md` (ruling 71). It names the roadmap above as governing.
-- **Open question, for the owner to confirm:** `docs/roadmap/PINTAR-CONSOLIDATED-ROADMAP-4.0-TO-5.0-REV3.md` is the owner's Revision 3 as handed over and «submitted for owner adoption». `DECISIONS-TO-TRACK.md` records one part of it, the 4.2 list as Rev 3.1, as owner-approved on 16 Nov. **Until the owner confirms otherwise, read Rev 3 as input to the governing roadmap, not as a replacement for it.**
+- **The authoritative roadmap (owner, 1 Dec):** `docs/roadmap/PINTAR-CONSOLIDATED-ROADMAP-4.0-TO-5.0-REV3.md`, **Revision 3.3** (16 Nov). It is read together with the owner decisions approved since, which prevail where they differ:
+  - the rationalisation milestone (ruling 54);
+  - one continuous sequence to 5.0 (ruling 71);
+  - 4.5 absorbs 4.2, and 4.2 is retired (ruling 72);
+  - the strategic audits: Audit 79 (rulings 79, 99, 111 and 117) and the post-4.5 audit;
+  - PINTAR Support's direction (ruling 90b).
+- **Proposals and open decisions inside it stay proposals and open decisions** until the owner explicitly approves them.
+- **The sequence:** `docs/roadmap/MASTER-SEQUENCE-4.1-TO-5.0.md` (ruling 71) orders the work and points to the same roadmap. It authorises no implementation.
+- **Historical:** the 11 Nov roadmap (`PINTAR-ROADMAP.md`, on `claude/roadmap-45-50`) is kept as evidence of the earlier direction.
+- The record of this decision is ACTIVE-GOVERNANCE §6.
 
 ## 2 · What is happening now
 

@@ -112,6 +112,13 @@ Additionally:
 - No response-time promise without a process behind it (90).
 
 ## 6 · Scope and roadmap
+- **The authoritative roadmap (owner, 1 Dec):** `docs/roadmap/PINTAR-CONSOLIDATED-ROADMAP-4.0-TO-5.0-REV3.md`, Revision 3.3 of 16 Nov, **as amended by the approved owner decisions since 16 Nov:**
+  - the **rationalisation milestone** (ruling 54; deferred, opening after Audit 79 Part II and before substantive 4.5 work);
+  - **one continuous development sequence 4.1 → 4.5 → 5.0**, with the comprehensive walkthrough after 5.0 (ruling 71);
+  - **4.5 absorbs the complete approved scope of 4.2**, and 4.2 is retired as a delivery milestone (ruling 72);
+  - **the strategic audits:** Audit 79 (ruling 79; Part I's eight-batch sequence, rulings 99 and 111; Part II approved in principle, ruling 117) and the post-4.5 audit the owner names in his First Experience vision;
+  - PINTAR Support's direction for 4.5 (ruling 90b).
+  A proposal or unresolved decision inside it **stays a proposal or unresolved decision until the owner explicitly approves it.** The 11 Nov roadmap (`PINTAR-ROADMAP.md`, `claude/roadmap-45-50`) is **historical evidence**. The master sequence and the knowledge base point here.
 - **Sequence:** 4.1 → 4.5 → 5.0; the comprehensive walkthrough comes after 5.0 (71, 72). 4.5-bound items stay there (89).
 - **Pilot:** 10 adults first, then a classroom pilot (55, 57).
 - **Deferred:** Guest Mode (66). Rationalisation: see §7.
@@ -134,6 +141,22 @@ Additionally:
     - how the public index points to restricted records.
 
     The proposal comes to the owner **before implementation**. Neither repository holds credentials or operational secrets. Sensitive material already in public history is reported separately to the owner, with Sharon's assessment. Removing a file from a branch does not undo past exposure.
+  - **KB-A approved (owner, 1 Dec ~11:50Z):** Sharon's restricted-repository proposal (`KB-A-RESTRICTED-REPOSITORY-PROPOSAL.md`, b9bb9315) is approved in principle, on these conditions:
+    - least-privilege access and independent review;
+    - no credentials or operational secrets in either repository;
+    - authorised successors can obtain the restricted knowledge without depending on any AI session;
+    - sensitive records are kept out of AI-session contexts that don't need them;
+    - historical public-exposure concerns go to the owner separately.
+  - **KB-G · Consolidating working records (owner, 1 Dec):** working records reach main daily or at milestones, through docs-only PRs. **Main holds the latest authoritative record.** Work in progress since that merge is on the working branch, clearly marked as such.
+  - **The First Experience vision** is preserved in the knowledge base as product philosophy, **not** as a governance requirement.
+  - **KB-E · Public-history sweep (Sharon, `KB-E-PUBLIC-HISTORY-SWEEP.md` d81f2259); recommendations approved (owner, 1 Dec):**
+    - the owner's personal email is replaced in current records by a role-based address, through new commits. The workflow and the protected request file go through the existing authorisation;
+    - the scanner's personal-information rule is improved, under Sharon's independent review;
+    - future commits use non-personal author emails;
+    - restricted finding detail moves to the private repository once it exists;
+    - **no history rewrite is authorised.**
+
+    **The sweep's limits, as recorded:** it covered every branch, commit and text blob, deleted files included. It **did not** examine pull-request refs, forks, comments, Actions logs and artifacts, binary files, home addresses, or generic high-entropy strings. **Those sources are unexamined, not verified clean.**
   - **KB-B · Learner-safeguarding policy:** approved for preparation. Sharon leads, with Daisy's contribution and Dr Gladys's educational input. It covers:
     - institutional responsibilities;
     - confidentiality;

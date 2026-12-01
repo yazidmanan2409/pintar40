@@ -34,7 +34,7 @@ See ACTIVE-GOVERNANCE §7 and `docs/roadmap/DECISIONS-TO-TRACK.md`. In short:
 - creating the restricted repository;
 - the role address for the staging teacher account;
 - R-2 retention and deletion, with counsel;
-- the roadmap Rev 3 question (see I · Roadmap).
+- the open decisions inside the authoritative roadmap (see I · Roadmap).
 
 ## 5 · Known infrastructure faults
 

@@ -700,3 +700,28 @@ Bob paces the work. The usage allowance is shared by every session.
     - sistem-desain/.
   - **Gaps Daisy will own:** an H index plus three short pages (H-KOSAKATA, H-PRINSIP, H-PERIKSA). The First Experience vision is in no document yet.
   - **Stale on main:** PINTAR-DESIGN-LANGUAGE 2.0, which still calls itself canonical, and Terminology v1. Each gets a one-line «superseded» note.
+- **~11:50Z, owner:**
+  - KB-A is approved in principle, with conditions.
+  - Daily or milestone consolidation onto main is approved.
+  - First Experience goes into the knowledge base as product philosophy.
+  - PR #41's review and verification must be complete before he is asked to authorise the merge.
+  - **From here, this branch's edits to files on main reach main through the next daily consolidation PR. PR #41 is not amended again.**
+- **11:49Z, PR #41:**
+  - Sharon passes the carry-over (eda148a9).
+  - **ci's lint went red on 2e7f96f1:** two print helpers kept as records used require(). **Bob's miss: the PR was treated as docs-only, so lint wasn't run, but it carries scripts.**
+  - Fixed in 1f8f004b: a historical-record lint marker, with the code unchanged. Locally, lint has 0 errors and tsc is clean.
+  - **Lesson, applied from now:** a "docs-only" PR that carries any .js, .mjs, .ts or .py file gets the full local lint and tsc like any other PR.
+  - Merge still needs Sharon's confirmation on 1f8f004b, then ci green on that head, then the owner.
+- **~12:05Z, owner: KB-E recommendations approved** (recorded in ACTIVE-GOVERNANCE with the sweep's limits; unexamined sources are not verified clean).
+  - **Author emails, read from the API:**
+    - every team session already commits under a non-personal no-reply author address;
+    - the personal address enters main only through the owner's own merges in the GitHub web interface (author: his personal address; committer: GitHub's no-reply address). Fixing that is an owner setting on GitHub: keep the email private.
+  - **The address sits in three places:**
+    - docs/recovery/JOURNEY-LOG.md:20, a record. Replaced by a role reference in the next consolidation PR, after Sharon's review;
+    - .github/staging-human-request.txt:10 and .github/workflows/staging-human-setup.yml:33. Both are **functional**: the staging teacher account's login. The first is a never-touch request file and the second is a workflow, so both are the owner's, with his choice of role address.
+- **~12:10Z, KB-E author email:** the owner turned on «Keep my email addresses private» and «Block command line pushes that expose my email» on the account that merges into main (and on his second account). **To verify:** the author address of the next web merge (PR #41), read from the API.
+- **~12:45Z, owner: the authoritative roadmap is the consolidated roadmap Revision 3.3** (16 Nov), read with the later approved decisions: rulings 54, 71, 72, 79, 99, 111, 117 and 90b, and the post-4.5 audit.
+  - Its proposals and open decisions stay so until approved.
+  - The 11 Nov roadmap is historical.
+  - ACTIVE-GOVERNANCE §6, MASTER-SEQUENCE and the REV3 header all point to it, and so does the knowledge base (claude/kb-work).
+  - No planning exercise and no scope change.

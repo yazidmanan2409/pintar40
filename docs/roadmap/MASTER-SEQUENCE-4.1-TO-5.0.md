@@ -3,7 +3,13 @@
 Bob, 23 Nov 2026. **Coordination document, deliberately short.**
 
 **What governs, unchanged:**
-- the roadmap (`PINTAR-ROADMAP.md`, `claude/roadmap-45-50`, approved 11 Nov);
+- **the roadmap: `PINTAR-CONSOLIDATED-ROADMAP-4.0-TO-5.0-REV3.md`, Revision 3.3, authoritative from 1 Dec (owner),** **as amended by the approved owner decisions since 16 Nov:**
+  - the **rationalisation milestone** (ruling 54; deferred, opening after Audit 79 Part II and before substantive 4.5 work);
+  - **one continuous development sequence 4.1 → 4.5 → 5.0**, with the comprehensive walkthrough after 5.0 (ruling 71);
+  - **4.5 absorbs the complete approved scope of 4.2**, and 4.2 is retired as a delivery milestone (ruling 72);
+  - **the strategic audits:** Audit 79 (ruling 79; Part I's eight-batch sequence, rulings 99 and 111; Part II approved in principle, ruling 117) and the post-4.5 audit the owner names in his First Experience vision;
+  - PINTAR Support's direction for 4.5 (ruling 90b).
+  Its proposals and unresolved decisions stay so until the owner approves them. *(Until 1 Dec this line named the 11 Nov roadmap, `PINTAR-ROADMAP.md` on `claude/roadmap-45-50`, which is now historical evidence.)*
 - the planning audit (`PLANNING-AUDIT-4.2-4.5-5.0.md`);
 - the 4.1 records (`docs/completion-4.1/`);
 - the Guest Mode plan (`GUEST-EXPLORATION-4.5-PLAN.md` at `3160b3d0`).

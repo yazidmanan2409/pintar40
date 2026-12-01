@@ -57,7 +57,7 @@ Still on branches, to be brought to main in step 1b once each owner confirms wha
 |---|---|
 | `ux-1/daisy-experience` | the word lists and Daisy's reviews |
 | `claude/gracious-lamport-0m1qjr` | Sharon's review records (some restricted by her rule; those stay off the public repository) |
-| `claude/roadmap-45-50` | the approved roadmap, PINTAR-ROADMAP.md |
+| `claude/roadmap-45-50` | the 11 Nov roadmap, PINTAR-ROADMAP.md: **historical evidence** (the authoritative roadmap is Revision 3.3, see I · Roadmap) |
 | `claude/audit-79-world` | journey and audit evidence |
 | `ar79/ar-c` | the AR-C build record (ARC-BUILD.md), until AR-C merges |
 
