@@ -27,8 +27,8 @@ The documents trail the code. When they disagree, **main governs**:
 3. **What is proved:** `selftest/manifest.json`. It lists every self-test and what each one proves, by the artefact it inspects. A behaviour with no row there is not proved by the self-tests.
 4. **Code:** `src/`. Branch heads that have not merged (for example `ar79/ar-c`) are work in progress, not the architecture.
 
-## 4 · Gaps (named, not filled)
+## 4 · Further pages and gaps
 
-- **No current architecture overview** (INVENTORY §3, item 1). The nearest is the codex handoff above, 141 migrations behind.
-- **No map of scheduled jobs and external services** (INVENTORY §3, item 4).
-- **No doc for CI-W54322** or the other known infra faults and their handling (INVENTORY §3, item 5). This belongs with F · Development.
+- **[C-overview.md](C-overview.md): the system as it stands on main**, an orientation that fills INVENTORY §3 item 1. It describes; it decides nothing.
+- **[C-services.md](C-services.md): the scheduled jobs and external services**, filling INVENTORY §3 item 4.
+- The infrastructure faults and their handling (INVENTORY §3 item 5) are in F · Development §3.

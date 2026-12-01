@@ -57,11 +57,11 @@
 
 ## 3 · Gaps (no authoritative doc exists)
 
-1. **No current architecture overview.** The nearest is the 8 Oct codex handoff, which is 141 migrations behind (177 on 8 Oct; 318 on main at `98601a9a`, measured by Second Eye and Bob).
-2. **No developer setup runbook from zero.** Nothing covers env vars, the Supabase local stack, the mail sink, known exclusions and infra recovery end to end.
+1. ~~**No current architecture overview.** The nearest is the 8 Oct codex handoff, which is 141 migrations behind (177 on 8 Oct; 318 on main at `98601a9a`, measured by Second Eye and Bob).~~ **Filled:** [C-overview.md](C-overview.md) (Second Eye, 1 Dec).
+2. ~~**No developer setup runbook from zero.** Nothing covers env vars, the Supabase local stack, the mail sink, known exclusions and infra recovery end to end.~~ **Filled:** F · Development §2 (Second Eye, 1 Dec).
 3. **No single statement of educational policy on evidence sufficiency and uncertainty.** It is scattered across the D2 spec, ADR-0006/7/9 and rebuild/06.
-4. **No map of scheduled jobs and external services.**
-5. **No doc for CI-W54322** or the other known infra faults and their handling.
+4. ~~**No map of scheduled jobs and external services.**~~ **Filled:** [C-services.md](C-services.md) (Second Eye, 1 Dec).
+5. ~~**No doc for CI-W54322** or the other known infra faults and their handling.~~ **Filled:** F · Development §3 (Second Eye, 1 Dec).
 6. **No map of which branch holds which authority.** This index's §4 is the first.
 7. **No single current-state handover.** BOB-RESUME (branch) and the plan of record partly serve.
 
