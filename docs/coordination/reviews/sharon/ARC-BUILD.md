@@ -281,7 +281,7 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
 - **The ruling:** a certificate is an issued credential with its own lifecycle (CI-1: passed, disputed, replaced, revoked; ruling 96: «three facts»).
   - A later attempt, finalised, not passed or overridden, **neither revokes nor replaces it.**
   - «Which sitting is in force» (C-1) decides which **result** is shown. It never decides which **certificate** the learner holds.
-  - So the chapter's certificate page finds the certificate **through the learner's own certificate rows for this chapter, by the same lookup the list uses** (`tugasSertifikatSaya`: one rule, ideally the same function). It shows that certificate's own state.
+  - ~~So the chapter's certificate page finds the certificate **through the learner's own certificate rows for this chapter, by the same lookup the list uses** (`tugasSertifikatSaya`: one rule, ideally the same function). It shows that certificate's own state.~~ *(Superseded at ~02:45Z by ruling (i) below: «held first» would change issuance.)*
 - **My correction:** I accepted DAISY-40-SERTIFIKAT-01's restatement to `post_in_force` at 02:15Z as «a result read». **It isn't one, and that acceptance is struck above.** The pin is restated again: the page reads the certificate held through the list's lookup.
   - *Could reasonably have been anticipated:* yes, by me. My own C-1 clarification said «in force» means which sitting, not whether it is countable, and that certificate eligibility stays with its own reads. I didn't apply it to this page's pin.
 - **The cases, red first, through the running app, each fixture cleaned up:**
@@ -290,3 +290,23 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
   - **(c) Attempt 2 finalised and not passed:** the same as (b).
   - **(d) Attempt 1's own sitting overridden** (CI-1's dispute path): the page shows that certificate's own state (`sertifikat_dipersoalkan`) exactly as the list does. One state, one source.
 - **Not changed:** the certificate's issuance, its validity rules and the public check (F15).
+
+## L-66, revised: ruled (i). Keep the code: in force first, then the certificate held (2026-12-01 ~02:45Z)
+- **What the builder found, which I checked in `belajar/[tugas]/sertifikat/page.tsx` at 797ddab2:**
+  - line 112 takes `state?.post_in_force ?? lama()`;
+  - lines 120–125 (V-6a) issue a certificate for that sitting if it **passed** and has none;
+  - **lines 126–139 (AR-A, L-66):** when that sitting still has no certificate, the page opens **the learner's own certificate for this chapter, by `lama()`**, which is the list's own lookup (`myCertificates` + `tugasSertifikatSaya`).
+  - So **cases (a)–(d) already hold.** ARC-C206 passes all four on the current code, and its one first-run failure was in the test, not the page.
+- **Why my «held first» was wrong:** it would stop the page from issuing a later **passing** attempt's certificate (V-6a), because the page is the only on-load issuer. That changes issuance, which I had said must not change.
+- **Ruling (i):**
+  - **The sitting in force decides only whether a certificate is ISSUED, and for which sitting.** That is the existing V-6a path, and the database still refuses non-official evidence (INV-20), so an overridden attempt 2 issues nothing.
+  - **The certificate HELD opens whenever the sitting in force has none,** through the list's own lookup, with the certificate's own state shown (passed, disputed, replaced). One state, one source.
+  - (ii) and (iii) are refused: (ii) needs a two-certificates rule that is out of scope, and (iii) needs a new issuance path that is out of scope.
+- **Restate ARC-C205 and DAISY-40-SERTIFIKAT-01 to rule (i):**
+  - the page reads `post_in_force` **for issuance**, and falls back to `lama()` for display;
+  - the source pin asserts both halves;
+  - **a plant that removes the fallback must go red.**
+  - Red, as at 49dd261d, then green.
+- **ARC-C206 (a)–(d) is the behavioural proof.** Add **(e):** attempt 1 certified, then attempt 2 finalised **and passed on official evidence** → attempt 2's certificate is issued on load and shown. This pins issuance as unchanged.
+- **b5fc3cc3** (the fold as a chevron Disclosure, declared under E-P17): UI only, and accepted. UX2-PRIMITIF-01 and R-PROSES-01 are green again on the builder's run.
+- *Could reasonably have been anticipated:* yes, by me. I ruled the page's rule without reading the page's issuance path. The builder read it, and built red first before fixing.
