@@ -4126,12 +4126,12 @@
     {
       "id": "ARC-C205",
       "runner": "static",
-      "proves": "AR-C row 2, L-66 (Sharon's ruling 02:11Z), red first, selftest/arc-c2.test.ts reads the source of the chapter's certificate page: it finds the certificate HELD first, through the learner's own certificate rows by the list's own lookup (myCertificates + tugasSertifikatSaya), and the result in force only when none is held, never the result in force first"
+      "proves": "AR-C row 2, L-66 (Sharon's ruling (i), 02:35Z; her «held first» struck), selftest/arc-c2.test.ts reads the source of the chapter's certificate page: the sitting in force decides only issuance (V-6a), and the certificate held opens whenever the in-force sitting has none, through lama() (myCertificates + tugasSertifikatSaya, the list's own lookup); a plant that removes the fallback is caught"
     },
     {
       "id": "ARC-C206",
       "runner": "app",
-      "proves": "AR-C row 2, L-66 (Sharon's ruling 02:11Z), red first, selftest/arc-c2-app.test.ts, the rendered html of the running app on the bootstrap learner, attempt 1 passed and its certificate issued by its page, each case from a clean tenant written past the guards and removed: with a retake open, with attempt 2 finalised and overridden (no hint of the override), with attempt 2 finalised and not passed, and with attempt 1's own sitting overridden, the chapter's certificate page shows attempt 1's certificate (data-sertifikat-tampil), in the last case in the same under-review state as the list row"
+      "proves": "AR-C row 2, L-66 (Sharon's ruling (i), 02:35Z), selftest/arc-c2-app.test.ts, the rendered html of the running app on the bootstrap learner, attempt 1 passed and its certificate issued by its page, each case from a clean tenant written past the guards and removed: with a retake open, with attempt 2 finalised and overridden (no hint of the override), with attempt 2 finalised and not passed, and with attempt 1's own sitting overridden, the chapter's certificate page shows attempt 1's certificate (data-sertifikat-tampil), in the last case in the same under-review state as the list row; with attempt 2 finalised and passed on official evidence, attempt 2's certificate is issued on load and shown (issuance unchanged)"
     },
     {
       "id": "API-01",

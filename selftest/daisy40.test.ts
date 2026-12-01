@@ -87,12 +87,12 @@ export const daisy40Tests: SelfTest[] = [
       // assigned), the learner's own certificate whose own sitting belongs to this chapter (tugasSertifikatSaya)
       // RESTATED again (Z, R-8): the same two places, in the same order, behind the segment's ownership guard, which lets
       // the learner's own certificate of a chapter no longer assigned through (jugaMilik)
-      // ~~RESTATED (AR-C row 2, C-1: the result in force)~~ struck (Sharon 02:11Z: a certificate is not a result read).
-      // RESTATED (AR-C row 2, L-66, Sharon 02:11Z): the certificate HELD first, by the list's lookup; the result in force only to issue a first one
-      c.expect(/const state = mine \? await engine\.cycleState\(db, tugas\)\.catch\(\(\) => null\) : null;\s*const sessionId = \(await lama\(\)\) \?\? state\?\.post_in_force \?\? null;/.test(detail)
+      // RESTATED (AR-C row 2, C-1): the sitting in force. ~~Struck (Sharon 02:11Z)~~ and ~~held first~~, struck in turn by her ruling (i),
+      // 02:35Z: the sitting in force decides only issuance; the certificate held opens whenever it has none (ARC-C205)
+      c.expect(/const state = mine \? await engine\.cycleState\(db, tugas\)\.catch\(\(\) => null\) : null;\s*const sessionId = state\?\.post_in_force \?\? \(await lama\(\)\);/.test(detail)
         && /tugasSertifikatSaya\(milik\.map\(\(c\) => c\.session_id\)\)[\s\S]{0,160}tugasDari\.get\(c\.session_id\) === tugas/.test(detail)
         && /const mine = await tugasSaya\(db, tugas, \{ jugaMilik: async \(\) => \(await lama\(\)\) !== null \}\);/.test(detail),
-        "the certificate page no longer finds the certificate HELD first (the learner's own certificate rows, by the list's lookup) and the result in force only after, so a later attempt can hide the certificate held (L-66)");
+        "the certificate page no longer takes the sitting in force for issuance and the learner's own certificate (the list's lookup) after, so the list's links no longer open it (L-66, ruling (i))");
       // the helper reads only the learner's own sessions, by the ids of their own certificates
       const lib = code(readFileSync(join(repoRoot, "src", "lib", "sertifikat.ts"), "utf8"));
       c.expect(/export async function tugasSertifikatSaya\(sessionIds: string\[\]\)[\s\S]{0,400}\.from\("assessment_sessions"\)\.select\("id, learning_assignment_id"\)\.in\("id", ids\)/.test(lib),

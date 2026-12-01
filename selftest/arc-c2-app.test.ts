@@ -1,9 +1,9 @@
 /**
- * AR-79 · AR-C row 2, L-66 (Sharon's ruling 02:11Z): THE CHAPTER'S CERTIFICATE PAGE SHOWS THE CERTIFICATE HELD, found
- * through the learner's own certificate rows for the chapter (the list's lookup, tugasSertifikatSaya), never through the
- * result in force. A certificate is an issued credential with its own lifecycle (CI-1, ruling 96): a later finalised,
- * failed or overridden attempt neither revokes nor replaces it; C-1 decides which RESULT is shown, never which
- * certificate is held. Issuance, validity and the public check are unchanged. Red first.
+ * AR-79 · AR-C row 2, L-66 (Sharon's ruling (i), 02:35Z; her 02:11Z «held first» struck): ON THE CHAPTER'S CERTIFICATE
+ * PAGE THE SITTING IN FORCE DECIDES ONLY ISSUANCE (V-6a; INV-20 still refuses non-official evidence), AND THE CERTIFICATE
+ * HELD OPENS WHENEVER THE IN-FORCE SITTING HAS NONE, through lama(), the list's lookup. A certificate is an issued
+ * credential with its own lifecycle (CI-1, ruling 96): a later finalised, failed or overridden attempt neither revokes nor
+ * replaces it. Issuance, validity and the public check are unchanged.
  *
  *   ARC-C206  the running app, on the bootstrap learner: attempt 1 passed and its certificate issued by the page, then
  *             (a) a retake open → the page shows attempt 1's certificate;
@@ -11,7 +11,9 @@
  *                 override;
  *             (c) attempt 2 finalised and not passed → attempt 1's;
  *             (d) attempt 1's own sitting overridden, no retake → attempt 1's, in the certificate's own state exactly as
- *                 the list shows it (under review on both, or on neither).
+ *                 the list shows it (under review on both, or on neither);
+ *             (e) attempt 2 finalised and PASSED on official evidence → attempt 2's certificate is issued on load and shown
+ *                 (issuance unchanged, Sharon's ruling (i)).
  *             Each case from a clean bootstrap tenant, written past the guards and removed.
  */
 import { Checks, type SelfTest } from "./lib";
@@ -54,7 +56,7 @@ export const arcC2AppTests: SelfTest[] = [
         const tampil = (html: string) => /data-sertifikat-tampil="([0-9a-f-]{36})"/.exec(html)?.[1] ?? "none";
         const ditinjauHalaman = (html: string) => /data-ditinjau=""/.test(html);
 
-        for (const kasus of ["a", "b", "c", "d"] as const) {
+        for (const kasus of ["a", "b", "c", "d", "e"] as const) {
           bersih();
           let s1 = "";
           try { s1 = psql(`select selftest.boot_attempt(true)`); } catch (e) { s1 = `!! ${String((e as Error).message).slice(0, 160)}`; }
@@ -75,6 +77,9 @@ export const arcC2AppTests: SelfTest[] = [
               izinkan(s1);
               s2 = psql(`select selftest.boot_attempt(true)`);
               timpa(s2);
+            } else if (kasus === "e") {
+              izinkan(s1);
+              s2 = psql(`select selftest.boot_attempt(true)`);
             } else if (kasus === "c") {
               izinkan(s1);
               s2 = psql(`select selftest.boot_attempt(false)`);
@@ -84,7 +89,7 @@ export const arcC2AppTests: SelfTest[] = [
           } catch (e) { langkah = `!! ${String((e as Error).message).slice(0, 200)}`; }
           if (!c.expect(langkah === "", `(${kasus}) the later state could not be made: ${langkah}`)) continue;
           // (b) and (c) prove their case only if attempt 2 is finalised after attempt 1, so it is the result in force
-          if (kasus === "b" || kasus === "c") {
+          if (kasus === "b" || kasus === "c" || kasus === "e") {
             const urut = psql(`select (select status::text from public.assessment_sessions where id = ${lit(s2)}) || '|' ||
               ((select finalized_at from public.assessment_sessions where id = ${lit(s2)}) > (select finalized_at from public.assessment_sessions where id = ${lit(s1)}))::text`);
             if (!c.expect(urut === "FINALIZED|true", `(${kasus}) attempt 2 is not finalised after attempt 1 (${urut}), so it is not the result in force and the case proves nothing`)) continue;
@@ -93,8 +98,15 @@ export const arcC2AppTests: SelfTest[] = [
           const daftar = await halaman(`/belajar/sertifikat`);
           const shown = tampil(hal);
           lihat.push(`${kasus}: shows ${shown === c1 ? "attempt 1's" : shown}`);
-          const apa = { a: "a retake open", b: "attempt 2 finalised and overridden", c: "attempt 2 finalised and not passed", d: "attempt 1's own sitting overridden" }[kasus];
-          c.expect(shown === c1, `(${kasus}) ${apa}: the chapter's certificate page shows «${shown}», not the certificate held (${c1})`);
+          const apa = { a: "a retake open", b: "attempt 2 finalised and overridden", c: "attempt 2 finalised and not passed", d: "attempt 1's own sitting overridden", e: "attempt 2 finalised and passed on official evidence" }[kasus];
+          if (kasus === "e") {
+            const c2 = psql(`select coalesce((select id::text from public.certificates where session_id = ${lit(s2)} and status = 'ISSUED'), 'none')`);
+            c.expect(/^[0-9a-f-]{36}$/.test(c2), `(e) ${apa}: attempt 2's certificate was not issued on load (issuance must be unchanged)`);
+            c.expect(shown === c2 && c2 !== c1, `(e) ${apa}: the page shows «${shown}», not attempt 2's newly issued certificate (${c2})`);
+            lihat[lihat.length - 1] = `e: shows ${shown === c2 ? "attempt 2's, issued on load" : shown}`;
+          } else {
+            c.expect(shown === c1, `(${kasus}) ${apa}: the chapter's certificate page shows «${shown}», not the certificate held (${c1})`);
+          }
           if (kasus === "b") {
             c.expect(!ditinjauHalaman(hal) && !hal.includes(tidakDihitung), `(b) the held certificate carries a hint of attempt 2's override`);
           }
@@ -109,7 +121,7 @@ export const arcC2AppTests: SelfTest[] = [
       } finally {
         try { bersih(); } catch { /* the next run cleans */ }
       }
-      return c.verdict(`the chapter's certificate page shows the certificate held through each later state (${lihat.join("; ")}); its own state as the list shows it`);
+      return c.verdict(`the chapter's certificate page: the certificate held through each later state, a later official pass issued and shown (${lihat.join("; ")}); its own state as the list shows it`);
     },
   },
 ];

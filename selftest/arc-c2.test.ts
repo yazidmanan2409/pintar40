@@ -238,12 +238,22 @@ export const arcC2Tests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const baca = (f: string) => { try { return buang(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
+      // ~~held first~~ struck (Sharon 02:35Z, ruling (i)): the sitting in force decides only ISSUANCE (V-6a); the certificate
+      // HELD opens whenever the in-force sitting has none, through lama(), the list's own lookup
       const hal = baca("src/app/belajar/[tugas]/sertifikat/page.tsx");
-      c.expect(/const milik = await myCertificates\(\);\s*const tugasDari = await tugasSertifikatSaya\(milik\.map\(\(c\) => c\.session_id\)\);/.test(hal),
-        "the chapter's certificate page does not find the certificate held by the list's own lookup (myCertificates + tugasSertifikatSaya)");
-      c.expect(/const sessionId = \(await lama\(\)\) \?\? state\?\.post_in_force \?\? null;/.test(hal) && !/state\?\.post_in_force \?\? \(await lama\(\)\)/.test(hal),
-        "the chapter's certificate page does not look for the certificate held first (the result in force only when none is held)");
-      return c.verdict("the chapter's certificate page: the certificate held first, by the list's lookup; the result in force only to issue a first certificate");
+      const aturan = (src: string) => ({
+        masuk: /const sessionId = state\?\.post_in_force \?\? \(await lama\(\)\);/.test(src),
+        terbit: /if \(!pilihan && passed && \(!detail \|\| !rendersCredential\(detail\.status\)\)\) \{\s*jawabTerbit = await issueIfEligible\(sesi\);/.test(src),
+        cadang: /if \(!detail\) \{\s*const milik = await lama\(\);\s*const lain = milik && milik !== sesi \? await certificateForSession\(milik, pilihan\)/.test(src),
+        lama: /const milik = await myCertificates\(\);\s*const tugasDari = await tugasSertifikatSaya\(milik\.map\(\(c\) => c\.session_id\)\);/.test(src),
+      });
+      const a = aturan(hal);
+      c.expect(a.masuk && a.terbit, "the chapter's certificate page does not take the sitting in force for issuance (V-6a)");
+      c.expect(a.cadang && a.lama, "the chapter's certificate page does not open the certificate held (lama(), the list's lookup) when the in-force sitting has none");
+      // the plant: the fallback removed must be caught
+      const tanam = hal.replace(/if \(!detail\) \{\s*const milik = await lama\(\);/, "if (false) { const milik = null;");
+      c.expect(tanam !== hal && !aturan(tanam).cadang, "the plant (the held-certificate fallback removed) is not caught");
+      return c.verdict("the chapter's certificate page: the sitting in force decides only issuance; the certificate held opens whenever it has none, by the list's lookup; the fallback's removal is caught");
     },
   },
 ];
