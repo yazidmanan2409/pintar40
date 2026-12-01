@@ -49,9 +49,24 @@ export type Posisi = {
    * refusal page. Optional so a position built elsewhere reads as "has one".
    */
   pemetaanAda?: boolean;
+  /**
+   * AR-C row 3 (C-2, Sharon 08:44Z): at the Uji Penguasaan, which of its states this is. berjalan: a sitting is open
+   * (held included); dikumpulkan: handed in, its result being prepared (no start); sekali_lagi: an approved further
+   * attempt waits; siap: it may be started; berakhir: begun, none in force, and no longer on offer (no start).
+   */
+  penguasaan?: "berjalan" | "dikumpulkan" | "sekali_lagi" | "siap" | "berakhir";
 };
 
 const FINAL = "FINALIZED";
+
+/** AR-C row 3 (Sharon 08:44Z): THE ONE «OPEN» RULE, the database's own (CREATED, IN_PROGRESS, PAUSED); a held sitting is open. */
+export const SESI_TERBUKA = ["CREATED", "IN_PROGRESS", "PAUSED"] as const;
+export function sesiTerbuka(status: string | null | undefined): boolean {
+  return (SESI_TERBUKA as readonly string[]).includes(status ?? "");
+}
+
+/** What posisi may know beyond the cycle state: an approved further attempt waits (percobaan_saya); the Uji Penguasaan is offered (the open assessments). */
+export type OpsiPosisi = { sekaliLagi?: boolean; ditawarkan?: boolean };
 
 /**
  * BOB-22. WHAT A SAVED POSITION MEANS: the number of pages the learner has
@@ -137,28 +152,33 @@ export function lessonRead(l: Pick<LessonEntry, "furthest_position" | "total_pos
  * never opened a single lesson, because the cycle is a record of what happened
  * and not a checklist somebody has to satisfy in order.
  */
-export function posisi(state: CycleState, lessons: readonly LessonEntry[]): Posisi {
+export function posisi(state: CycleState, lessons: readonly LessonEntry[], opsi: OpsiPosisi = {}): Posisi {
   const total = lessons.length;
   const read = lessons.filter(lessonRead).length;
   const base = { pelajaranSelesai: read, pelajaranTotal: total, pemetaanAda: Boolean(state.pre_assignment) };
+  const uji = (penguasaan: NonNullable<Posisi["penguasaan"]>): Posisi => ({ langkah: "PENGUASAAN", indeks: 3, ...base, selesai: false, penguasaan });
 
-  if (state.post_status === FINAL) {
+  // AR-C row 3 (C-2), Sharon's order (08:44Z), first match wins:
+  // 1. a sitting open (the database's open set; a held sitting is open), whatever came before it
+  if (state.post_session && sesiTerbuka(state.post_status)) return uji("berjalan");
+  // 2. handed in, its result being prepared: not open, not in force, and a start would be refused
+  if (state.post_session && state.post_status === "SUBMITTED") return uji("dikumpulkan");
+  // 3. an approved further attempt waits (percobaan_saya, asked only once the latest sitting has ended)
+  if (opsi.sekaliLagi) return uji("sekali_lagi");
+  // 4. a sitting in force (the latest finalised): the result
+  if (state.post_status === FINAL || (state as { post_in_force?: string | null }).post_in_force) {
     return { langkah: "HASIL", indeks: 4, ...base, selesai: true };
   }
-  // A Mastery Check that is open, paused or submitted-but-unscored is still
-  // the thing in front of the learner.
-  if (state.post_session) {
-    return { langkah: "PENGUASAAN", indeks: 3, ...base, selesai: false };
-  }
+  // 5. begun, none in force (ended not counted, or expired): ready only while it is offered (may_start_assessment's
+  //    decision, read through the open assessments); otherwise ended, with no start
+  if (state.post_session) return uji(opsi.ditawarkan === false ? "berakhir" : "siap");
   if (state.pre_status !== FINAL) {
     return { langkah: "PEMETAAN", indeks: 0, ...base, selesai: false };
   }
   // Mapping is done, so the reading map exists. Whether the learner is AT the
   // map or past it is the difference between having read nothing and having
   // read something.
-  if (total > 0 && read >= total) {
-    return { langkah: "PENGUASAAN", indeks: 3, ...base, selesai: false };
-  }
+  if (total > 0 && read >= total) return uji("siap");
   if (read > 0) {
     return { langkah: "PELAJARAN", indeks: 2, ...base, selesai: false };
   }
