@@ -731,3 +731,24 @@ Bob paces the work. The usage allowance is shared by every session.
   - mergeable, state clean, 0 behind main;
   - Sharon PASS (1a1b35dd).
   - Merge authorisation requested from the owner, because the PR touches CLAUDE.md.
+- **~12:35Z, owner:** Bob may merge routine documentation-only knowledge-base consolidations on Sharon's confidentiality PASS and green CI. This excludes new decisions, policy changes, approval boundaries, code, workflows, CLAUDE.md and .claude. Recorded in ACTIVE-GOVERNANCE §7. PR #41 merged at f807118f.
+- **~12:40Z, owner:** the knowledge base is updated at every version or major accepted milestone, before the next phase, as part of normal closure (ACTIVE-GOVERNANCE §4). **Applied from AR-C:** each batch closure on staging includes a knowledge-base update (HANDOVER, and any page the batch changed) in that day's consolidation.
+- **12:35Z, AR-C ROW 3 CLOSED:**
+  - full run r18 on 060d2bba is green: lint 0 errors, tsc clean, static 1080/0, sweep 1449/0, app 249/0 with 1 justified skip;
+  - Sharon MET on every condition; Daisy PASS at 12:23Z (2764702c);
+  - r17 is void.
+- **Row 5's design (C-5 + L-59) is agreed:** Sharon approves with D5-1, and Daisy agrees. Code starts tomorrow, red-first (ARC-C501–C506).
+- **L-165** is red-first plus fix (ARC-C313) at 17a8cb97; it is in tonight only if r19 is green.
+- **AR-C now:** rows 0–4 and 6 are met; rows 5 and 7 remain; then the checklist, then «settled».
+- **13:06Z, AR-C stops for the day (Bob agrees):**
+  - r19 on 17a8cb97 is green: lint 0, tsc clean, static 1081/0, sweep 1450/0, app 249/0 with 1 justified skip.
+  - L-165 is in (red dfd6ccb1, fix 5debb2d3).
+  - ar79/ar-c is at 8f063ff9 (record only after 17a8cb97). Nothing is unpushed or in flight.
+  - The handover is ARC-BUILD.md «End of day, 1 Dec». The staging queue is unchanged: 319 e4543431…, 320 79c03aed….
+  - **Tomorrow:** row 5 red-first (ARC-C501–C506, D5-1), Daisy's captures, row 7, then the pre-settle checklist.
+  - Main's ci on f807118f (PR #41's merge) is **success**.
+- **13:07Z, PR #42 merged** (the first daily consolidation) under the owner's delegation:
+  - merge commit 98601a9a; head 91a67bb3;
+  - ci 19 of 19 success; Sharon PASS 2065ffe4; documentation only;
+  - main now holds the knowledge-base pages A, B, I, J and HANDOVER, the Rev 3.3 roadmap pointers and KB-A…G.
+  - Edits since are on claude/kb-next and this branch, and go into the next consolidation.
