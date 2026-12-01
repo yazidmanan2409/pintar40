@@ -662,3 +662,55 @@ select p.proname,
   - **`--diff-filter=ACMR` → `ACMRT`:** a type change (a symlink replaced by a `.ts` file) skips eslint. Optional and cheap; the builder's call.
   - **320's header** says «the one column added» but also carries L-163. A comment fix only.
 - **Staging:** 319's AFTER gains `berlaku_murid_kelas`'s new column and its L-134 call once the new sha arrives.
+
+## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z)
+**Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
+- **319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.
+- **320** `20270128170000_the_learner_is_told_when_it_ended.sql`: `501dce5a…`, verified at 6059a20c and 76ddcb50.
+- **Neither writes learner or school data.** 319 updates the registry note for `my_cycle_state` and inserts the `berlaku_murid_kelas` registry row.
+
+```sql
+-- step 0 (must be 0, else stop and bring to Sharon): legacy EXPIRED sittings the closer will never score
+select count(*) as legacy_expired_unscored
+  from public.assessment_sessions s
+ where s.status = 'EXPIRED' and s.closure_kind is null
+   and not exists (select 1 from public.assessment_results r where r.session_id = s.id);
+
+-- BEFORE and AFTER (catalogue)
+select p.proname,
+       has_function_privilege('authenticated', p.oid, 'execute') as auth_exec,
+       has_function_privilege('anon', p.oid, 'execute') as anon_exec,
+       has_function_privilege('service_role', p.oid, 'execute') as service_exec,
+       pg_get_function_result(p.oid) as result_cols,
+       p.prosecdef as definer,
+       p.prosrc like '%sesi_berlaku%' as calls_in_force_helper,
+       p.prosrc like '%sesi_disisihkan_bagi_saya%' as asks_l134,
+       p.prosrc like '%my_learning_history%' as reads_history,
+       p.prosrc ~ '\mclosure_(by_person_id|reason)\M' as names_closer_or_reason
+  from pg_proc p
+ where p.pronamespace = 'public'::regnamespace
+   and p.proname in ('my_cycle_state','hasil_belajar_sesi_orang','sesi_berlaku','berlaku_murid_kelas',
+                     'pengerjaan_saya','daftar_pengerjaan')
+ order by 1;
+select function_name, exposure, authorization_kind, authorization_requirement, length(note) as note_len
+  from public.client_rpc_registry
+ where function_name in ('my_cycle_state','berlaku_murid_kelas') order by 1;
+```
+
+**Expected BEFORE:**
+- `legacy_expired_unscored` is **0**.
+- **`my_cycle_state`:** t/f, six columns, `reads_history` t.
+- **`hasil_belajar_sesi_orang`:** f/f/f.
+- **`pengerjaan_saya` and `daftar_pengerjaan`:** t/f, `asks_l134` t, `names_closer_or_reason` f. Record `service_exec` for each.
+- `sesi_berlaku` and `berlaku_murid_kelas` are absent.
+- The registry has the `my_cycle_state` row only.
+
+**Expected AFTER:**
+- **`my_cycle_state`:** t/f, **nine** columns ending `pre_in_force`, `post_in_force`, `post_percobaan_ke`; `reads_history` t; `calls_in_force_helper` t.
+- **`hasil_belajar_sesi_orang`:** f/f/f, `calls_in_force_helper` t.
+- **`sesi_berlaku`:** present, f/f/f, definer **f**.
+- **`berlaku_murid_kelas`:** present, t/f, definer t, `calls_in_force_helper` t, **`asks_l134` t (C-B2)**. Its result is `(assessment_assignment_id, mode, session_id, percobaan_ke, berlaku, bersertifikasi, dapat_dihitung)`, **to be confirmed against the new 319**.
+- **`pengerjaan_saya`:** t/f, `asks_l134` t, `names_closer_or_reason` **f**, `prosrc` contains `closure_at`.
+- **`daftar_pengerjaan`:** t/f, `asks_l134` t, its result ends in `berbatas_waktu boolean`.
+- **`service_exec` equals the BEFORE value for every function.** If BEFORE is f and AFTER is t, it comes to me before closing.
+- **The registry:** both rows. `berlaku_murid_kelas` is STAFF / CAPABILITY / CAN_VIEW_LEARNER_RESULT, and `my_cycle_state`'s exposure and authorisation are unchanged.
