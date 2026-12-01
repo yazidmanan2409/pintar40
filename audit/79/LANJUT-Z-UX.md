@@ -10,6 +10,20 @@ Branch `claude/audit-79-world`, head after 2919d361. Nothing is in flight: no ru
   - the stale probe id F01-D01 in `audit/dunia/uji-selftest-menolak.sh`;
   - the cross-surface checks as a per-batch layer.
 
+## Tomorrow (2 Dec), set by Bob 15:30Z: the AR-C freeze walk comes FIRST the moment his sha arrives
+- **AR-C:** the walk plan is approved (Bob 12:07Z).
+  - G3 is built (`audit/perjalanan/ar-c-periksa.mjs`, in J4 with `AUDIT_AR_C=1`). Its red-first proof is on 23868e95 (`audit/79/tangkapan/23868e95/ar-c-g3-merah-lokal/`).
+  - Still to build: C1, C1-approved, C2/R-1 and C6. C5 stays a skeleton until Daisy's row 5 keys exist.
+  - Fixtures: `w9-lewat-tenggat`, `w9-tanpa-batas`.
+  - CI after the freeze: run through J7, then cancel.
+- **Knowledge base:** `docs/knowledge-base/DEV-SETUP.md` at 9a800198 IS the setup runbook (claude/kb-next3 9476fc1e, PR #47). INVENTORY gap 2 is «partly test-driven».
+  - In a FRESH worktree of main, run: the full `selftest:local`; `scripts/dev/preflight.sh` (about 75 min: keep the session active); and the journeys step (`audit/crawl.mjs`), with the preinstalled Chromium through executablePath and no second `playwright install`.
+  - Turn the «not run here» marks into results.
+  - With Second Eye, amend F §2 from the ⚠ box.
+  - Re-run §2 from zero. Only a green run with a real passed count closes gap 2.
+  - Record: `audit/79/F-UJI-JALAN.md`.
+- **The machine:** after a recycle, `scripts/dev/siap.sh` (main) restores Docker, the stack and Mailpit. Before the self-tests, run `supabase db reset --local`: never on a world-loaded database.
+
 ## ~~Paused 25 Nov 2026, 01:3xZ, on Bob's pause-and-save~~ (superseded by the state above)
 
 ~~Branch `claude/audit-79-world`. Nothing is in flight: no run, no uncommitted work.~~
