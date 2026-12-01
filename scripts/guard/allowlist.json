@@ -4,7 +4,11 @@
   {
    "sidik": "c36e91689fa2",
    "kelas": "data-pribadi",
-   "alasan": "the owner's own personal address (+guru alias), used by the staging human-account request; public since D-143. Registered so CI can run; removal awaits the owner (B0-C report §4). Not an approval for any other address."
+   "alasan": "the owner's own personal address (+guru alias), used by the staging human-account request; public since D-143. Registered so CI can run; removal awaits the owner (B0-C report §4). Not an approval for any other address.",
+   "jalur": [
+    ".github/staging-human-request.txt",
+    ".github/workflows/staging-human-setup.yml"
+   ]
   }
  ],
  "berkas_kerja_terdaftar": [
