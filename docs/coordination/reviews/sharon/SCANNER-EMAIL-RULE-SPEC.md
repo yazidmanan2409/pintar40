@@ -35,3 +35,19 @@ I review the change at its exact sha:
 - lint and tsc in the local evidence.
 
 It touches `scripts/guard`, the CI guard, so the merge is under the usual ACTIVE-GOVERNANCE §2 conditions.
+
+## PR #48: the build, reviewed at 5ec13de8d3ac6a16c04af02a4de67b7ab7168592 (red 790b2b58): PASS (2026-12-01 ~19:25Z)
+- **The fix:** 3 lines of logic across 3 files.
+  - `diizinkan` honours an entry's `jalur` by exact path.
+  - `rules.mjs` allows `noreply` at `github.com` and **no other local part there**.
+  - `allowlist.json` scopes entry `c36e91689fa2` to the two functional files.
+  - Nothing broader. **This is exactly the owner-approved scope.**
+- **SEC-G04 covers R1–R5 plus the real entry's scope.** Every address is built from parts at run time, so no real address is in the test.
+- **My own run, in a scratch worktree at 5ec13de8 (removed afterwards):**
+  - SEC-G01, SEC-G02 and SEC-G04 PASS;
+  - with `scripts/guard` reverted to 790b2b58, **SEC-G04 FAILS on R1, R3, R5 and the scope.** R2 and R4 pass, as Bob reported;
+  - `--tree`: 0 not allowed, 29 allowed;
+  - eslint on the three touched files exits 0.
+- **R5 in `--history`:** older blobs holding the value outside its paths now show as findings. **Confirmed, that is the intent:** no exposure is hidden, and `--history` never fails a build.
+- **required: ci green on 5ec13de8, read from the API.** This changes the CI guard (`scripts/guard`), so the merge is under ACTIVE-GOVERNANCE §2.
+- **Publishing this spec:** once #48 merges, the gap is closed, and this record (with its pre-fix description) may then go to main.
