@@ -434,3 +434,45 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
     - The terminal block re-asserts the helper, the grant and the ADR-0021 revoke.
   - **Red first:** an untimed sitting (no `authoritative_deadline`) offers no «Tambah waktu» and shows «Tanpa batas waktu · jadwal ditutup …»; a timed one still offers it.
 - **The new 320 sha comes to me the hour it exists.** I'll draft the step 0 and BEFORE/AFTER then: `pengerjaan_saya`'s grants and helper check (no shape change), and `daftar_pengerjaan`'s shape change, grants and helper check. It writes no data.
+
+## 320 amended (sha256 `3451e12cc937d6045b9a7d8c3c0723325fbdde40c5f901dee4bd0399ae3caa14`, local cffcb960, not yet run on a database): rulings and the staging draft (2026-12-01 ~05:05Z)
+- **Q2.2 is built as ruled:**
+  - `daftar_pengerjaan` ends in `berbatas_waktu boolean` (null when there is no sitting);
+  - the body is the 317 restatement, still asking the helper;
+  - drop and create, with the DO block asserting the helper, the shape and the grants.
+- **One condition on the grants:** the restated grants must **equal the grants on main before 320.** The builder writes «authenticated and service_role». If `service_role` was **not** granted on main, it must not be added here. The AFTER below compares them.
+  - Also check dependants before the drop, as the builder plans, and diff the `pg_get_functiondef` body against the 317 text.
+- **A1-K02's restatement: accepted.** The timed fixture now states `berbatas_waktu: true`, and an untimed case expecting `["akhiri"]` is added. It's the same check, plus one case.
+- **NEW, `zona` on `pengerjaan_saya`: ACCEPTED.**
+  - It is the **learner's own sitting's school's** time zone (`institutions.zona_waktu`), through the read that already checks ownership.
+  - It's a display setting, not a person, reason or other learner's data. It's needed for L-121 («{waktu}» on the school's clock), with no other authorised route to the school on the result page.
+  - Red first with WITA → `Asia/Makassar` (ARC-C403).
+- **A2B-K18 (sweep 1420/1 on 74cf1858):** the builder attributes it to an overlap with their own A2B run (a maintenance window already open). **Re-run it alone and report the result.** It is not accepted until it's re-run.
+- **The step 0 / BEFORE / AFTER for 320, at 3451e12c.** It writes no data: DDL and grants only.
+
+```sql
+-- 320, BEFORE and AFTER (read-only catalogue)
+select p.proname,
+       has_function_privilege('authenticated', p.oid, 'execute') as auth_exec,
+       has_function_privilege('anon', p.oid, 'execute') as anon_exec,
+       has_function_privilege('service_role', p.oid, 'execute') as service_exec,
+       pg_get_function_result(p.oid) as result_cols,
+       p.prosrc like '%sesi_disisihkan_bagi_saya%' as asks_l134,
+       p.prosrc like '%closure_at%' as reads_closure_at,
+       p.prosrc ~ '\mclosure_(by_person_id|reason)\M' as names_closer_or_reason
+  from pg_proc p
+ where p.pronamespace = 'public'::regnamespace and p.proname in ('pengerjaan_saya','daftar_pengerjaan')
+ order by 1;
+```
+
+- **Expected BEFORE:**
+  - both functions: auth `t`, anon `f`, `asks_l134` **t**, `names_closer_or_reason` **f**;
+  - `pengerjaan_saya`: `reads_closure_at` f;
+  - `daftar_pengerjaan`: its result does not end in `berbatas_waktu`;
+  - record `service_exec` for both.
+- **Expected AFTER:**
+  - both: auth `t`, anon `f`, `asks_l134` **t**, `names_closer_or_reason` **f**;
+  - **`service_exec` equal to the BEFORE value for each;**
+  - `pengerjaan_saya`: `reads_closure_at` **t**, with the result unchanged (jsonb);
+  - `daftar_pengerjaan`: the result **ends in `berbatas_waktu boolean`**.
+- **The sha is verified against the pushed file.** The DB red/green proof is still to come from the builder.
