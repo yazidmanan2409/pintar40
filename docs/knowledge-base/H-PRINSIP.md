@@ -13,6 +13,10 @@
 - **One text names one outcome.**
 - **A teacher ending a sitting** («tidak dihitung») is the excluded case with another cause, not a fourth outcome.
 - **A sitting with no official result** is not an outcome at all: «Tidak ada hasil resmi untuk kesempatan ini.»
+- **«Belum dapat ditentukan» is not «Belum dapat disimpulkan».**
+  - The first is a verdict whose deciding data is missing or can't be read.
+  - The second is a figure with too little evidence, always followed by why and by what would make it possible (KOSAKATA §4).
+- **«Tidak dapat dihitung» means excluded,** not «cannot be computed». The result may exist; it isn't counted.
 - **Why:** a child told «Belum lulus» when the truth is «we couldn't decide» carries a failure home that never happened.
 - **Source:** `KATA-TERLARANG-CATATAN.md` §v3, enforced in CI by `kata-terlarang.json`.
 
