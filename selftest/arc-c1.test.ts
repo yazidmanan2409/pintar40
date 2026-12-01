@@ -180,7 +180,7 @@ rollback;`).split("\n").find((l) => l.startsWith("pilih|"))?.slice(6) ?? "no row
       // the teacher's read, each case in its own rolled-back transaction beside the seeded learner's finalised Uji Penguasaan
       // (attempt 1): a later sitting of st (its own ordinal 2), optionally overridden (OFFICIAL → SYNTHETIC, «tidak dapat
       // dihitung»); read by `siapa` for the sitting's class and learner. Rows: nama|percobaan_ke|berlaku, in-force first.
-      const baca = (st: string | null, timpa: boolean, siapa: string): string => {
+      const baca = (st: string | null, timpa: boolean, siapa: string, bukanSertifikasi = false): string => {
         const tambah = st === null ? "" : `
 insert into public.assessment_sessions select (jsonb_populate_record(t, jsonb_build_object('id', (select id from t_baru), 'status', ${lit(st)},
   'percobaan_ke', coalesce(t.percobaan_ke, 1) + 1,
@@ -189,6 +189,10 @@ insert into public.assessment_sessions select (jsonb_populate_record(t, jsonb_bu
         const ganti = !timpa ? "" : `
 insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
   select (select id from t_baru), t.institution_id, 'OFFICIAL', 'SYNTHETIC', 'ARC-C103 tidak dapat dihitung (uji)', t.person_id from t_s t;`;
+        // a non-certifying sitting: the seeded attempt's captured purpose set false past its guard (Sharon's fix-2 ruling (a))
+        const ubah = !bukanSertifikasi ? "" : `
+update public.assessment_sessions set bersertifikasi = false where id = (select id from t_s);
+update t_s set bersertifikasi = false;`;
         try {
           const keluar = psql(`begin;
 create temp table t_s on commit drop as select s.* from public.assessment_sessions s join public.accounts a on a.person_id = s.person_id
@@ -197,30 +201,38 @@ create temp table t_baru on commit drop as select gen_random_uuid() as id;
 create function pg_temp.nama(v uuid) returns text language sql stable as $$
   select case when v = (select id from t_s) then 'asli' when v = (select id from t_baru) then 'baru' else v::text end $$;
 grant select on t_s, t_baru to authenticated;
-set local session_replication_role = replica;${tambah}${ganti}
+set local session_replication_role = replica;${ubah}${tambah}${ganti}
 set local session_replication_role = origin;
 select selftest.as_user(${lit(siapa)});
 create temp table t_r on commit drop as select * from public.berlaku_murid_kelas((select class_node_id from t_s), (select person_id from t_s));
 reset role;
-select 'baris|' || coalesce(string_agg(pg_temp.nama(session_id) || ':' || coalesce(percobaan_ke::text, 'NULL') || ':' || berlaku, ',' order by berlaku desc, percobaan_ke desc), '')
+select 'baris|' || coalesce(string_agg(pg_temp.nama(session_id) || ':' || coalesce(percobaan_ke::text, 'NULL') || ':' || berlaku || ':' || coalesce(bersertifikasi::text, 'NULL'), ',' order by berlaku desc, percobaan_ke desc), '')
   from t_r where mode = 'POST_TEST';
 rollback;`);
           return keluar.split("\n").find((b) => b.startsWith("baris|"))?.slice(6) ?? `no row: ${keluar.slice(0, 200)}`;
         } catch (e) { return `error: ${(e as Error).message.slice(0, 300)}`; }
       };
-      const kasus: Array<[string | null, boolean, string, string, string]> = [
-        [null, false, GURU, "asli:1:true", "the class's teacher, no retake: attempt 1 is in force"],
-        ["IN_PROGRESS", false, GURU, "asli:1:true", "THE PINNED CASE: a retake open: the open sitting is not listed and attempt 1 stays in force"],
-        ["FINALIZED", false, GURU, "baru:2:true,asli:1:false", "a retake finalised: attempt 2 is in force, attempt 1 is an earlier attempt"],
-        ["FINALIZED", true, GURU, "baru:2:true,asli:1:false", "L-134, THE OVERRIDDEN IN-FORCE CASE: attempt 2 overridden («tidak dapat dihitung») stays in force by id and ordinal; attempt 1 is never promoted"],
+      // each row also carries the sitting's captured purpose, bersertifikasi (Sharon's ruling (a) on Daisy's fix 2, 02:56Z),
+      // so the teacher's row can say its verdict word first in the right family
+      const kasus: Array<[string | null, boolean, string, string, string, boolean?]> = [
+        [null, false, GURU, "asli:1:true:true", "the class's teacher, no retake: attempt 1 is in force, and it certifies"],
+        [null, false, GURU, "asli:1:true:false", "a non-certifying in-force sitting: bersertifikasi false", true],
+        ["IN_PROGRESS", false, GURU, "asli:1:true:true", "THE PINNED CASE: a retake open: the open sitting is not listed and attempt 1 stays in force"],
+        ["FINALIZED", false, GURU, "baru:2:true:true,asli:1:false:true", "a retake finalised: attempt 2 is in force, attempt 1 is an earlier attempt"],
+        ["FINALIZED", true, GURU, "baru:2:true:true,asli:1:false:true", "L-134, THE OVERRIDDEN IN-FORCE CASE: attempt 2 overridden («tidak dapat dihitung») stays in force by id and ordinal; attempt 1 is never promoted"],
         ["FINALIZED", false, SISWA, "", "a reader with no non-STUDENT audience role over the class (the learner herself): nothing"],
       ];
       const lihat: string[] = [];
-      for (const [st, timpa, siapa, mau, apa] of kasus) {
-        const dapat = baca(st, timpa, siapa);
-        lihat.push(`${st ?? "none"}${timpa ? "+override" : ""} as ${siapa === GURU ? "teacher" : "learner"}: «${dapat}»`);
-        c.expect(dapat === mau, `${apa}: «${dapat}» (expected «${mau}»; sitting:percobaan_ke:berlaku)`);
+      for (const [st, timpa, siapa, mau, apa, bukan] of kasus) {
+        const dapat = baca(st, timpa, siapa, bukan === true);
+        lihat.push(`${st ?? "none"}${timpa ? "+override" : ""}${bukan ? " non-certifying" : ""} as ${siapa === GURU ? "teacher" : "learner"}: «${dapat}»`);
+        c.expect(dapat === mau, `${apa}: «${dapat}» (expected «${mau}»; sitting:percobaan_ke:berlaku:bersertifikasi)`);
       }
+      // the exact shape (Sharon: «the exact shape in the terminal verification»): ids, ordinals, the in-force mark and the
+      // captured purpose, nothing more
+      const bentuk = psql(`select pg_get_function_result('public.berlaku_murid_kelas(uuid, uuid)'::regprocedure)`);
+      c.expect(bentuk === "TABLE(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean, bersertifikasi boolean)",
+        `berlaku_murid_kelas returns «${bentuk}», not ids, ordinals, the in-force mark and bersertifikasi`);
       return c.verdict(`berlaku_murid_kelas read for the seeded learner's class, each case rolled back: ${lihat.join("; ")}`);
     },
   },
