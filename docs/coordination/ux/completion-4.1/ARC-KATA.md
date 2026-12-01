@@ -543,3 +543,56 @@ The `siklus.di.*` lines are headings (h2, the card's status line, the top card's
 - **One edge to see in the captures:** Sharon's rule says «a sitting past its deadline not yet closed stays berjalan», so for up to about five minutes the home shows «Lanjutkan Uji Penguasaan» for time already spent.
   - **What I need to see:** the player opened in that window does not invite answering. The clock reads «kurang dari 1 menit», never a negative or «0 menit». A save is refused with the ordinary time-up message, not an error.
   - **If it isn't so:** in that window, the step line should read `waktu_habis`.
+
+## Row 3 captures judged (`4f7fd946`, code `0bbf936a`, `layar-row3/`, 42 PNGs), 1 Dec 11:05Z
+
+A sub-agent read every 390 and 320 capture as a second reader. I checked its findings against the images myself; this verdict is mine.
+
+**Right:**
+- **Home, sekali lagi:** «Uji Penguasaan dapat dikerjakan sekali lagi.» with «Mulai». No `habis`.
+- **Home, berjalan:** one «Lanjutkan», and the lower card shows its status line only (R-1).
+- **Home, dikumpulkan:** the heading and `_arti`, with no button.
+- **Panel, semua dibaca (L-46):** right.
+- **Panel, berakhir:** right.
+- Overflow is 0px.
+
+**Two captures are missing:**
+- `r3-panel-siap-lagi-*` is byte-identical to `r3-panel-semua-dibaca-*`, so the «ready again after a not-counted ending» state was never captured.
+- The 320 `lewat-tenggat` world was still IN_PROGRESS (LOG.txt); only the 390 shots are past the deadline.
+
+**R3-A, blocking: the step card contradicts itself.**
+- In the panel's dikumpulkan and waktu-habis states, «Anda tidak perlu melakukan apa pun.» is followed by the map's «Mulailah dari kartu paling atas. Urutannya sudah disusun untuk Anda.».
+- In berjalan and sekali-lagi, the same map line competes with the step's own button.
+- **The rule:** the map's intro belongs to the reading steps only. On every Uji Penguasaan step state, the step card shows its heading, its own line, and its own button (if it has one), and nothing else.
+- **Also:** on the panel, sekali-lagi shows `siklus.kartu.sekali_lagi` as its line, like the home. It doesn't currently say «dapat dikerjakan sekali lagi».
+
+**R3-B, blocking: «Apa berikutnya» with an approved retake** (r3-lanjut-sekali-lagi).
+- «Kesempatan berikutnya sudah disetujui.» and «Mulai Uji Penguasaan» sit directly on top of the amber «Belum lulus. Bab ini sudah selesai dikerjakan.».
+- «sudah selesai» is false once a retake is approved, and the button reads as part of the warning.
+- **The fix:** while a retake is approved, this page doesn't show the verdict card. The verdict stays on the result page, which is one tap back («← Hasil»). The page shows:
+  - the approval line;
+  - «Mulai Uji Penguasaan»;
+  - beneath, as a secondary link, the existing «Lihat bagian yang perlu dipelajari lagi».
+
+**R3-C, same push (a removal): home, berakhir.**
+- The card adds the unchanged teacher-ended notice «Asesmen ini tidak dihitung dan tidak memakai kesempatan Anda. Jawaban yang sudah tersimpan tetap ada.».
+- Under «sudah berakhir · tanyakan guru», «tetap ada» suggests something can be resumed, and the panel doesn't show the notice.
+- **The fix:** in the berakhir state, show the heading and its `_arti` only, as the panel does. The notice stays where a restart is possible (r4-mulai-tidak-dihitung).
+
+**R3-D, blocking: between the deadline and the close.** The build session's finding is confirmed at 390. Thirty seconds past the deadline, the player says «Sisa waktu kurang dari 1 menit», invites answering, and a save reports «Tersimpan». It never says the time is up.
+- **The player, once the deadline has passed** (by the server's deadline, not when the close job runs):
+  - it locks exactly as a held sitting does (every control disabled, no answer hint);
+  - its clock slot shows new `pengerjaan.waktu_habis`: «Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai.» / «Time is up. Answers already saved will be scored.», then «Kembali ke Belajar».
+  - These words are true whatever Sharon rules about live answers inside the grace period: they speak only of saved answers.
+- **The home in that window:**
+  - it shows `siklus.di.penguasaan_waktu_habis` with its `_arti`, and no «Lanjutkan»;
+  - this is a display rule only; the state stays `berjalan` in the database, as Sharon ruled;
+  - it needs her agreement, so I'm asking through Bob.
+- **Recapture:** the 320 world must actually be past the deadline.
+
+**Not row 3, for Bob's ledger:**
+- On a «Pilih semua …» (choose all) question, the player's hint says «Pilih satu jawaban dulu.» (choose one). The hint should follow the item type. Proposed new key `pengerjaan.pilih_dulu_banyak`: «Pilih paling sedikit satu jawaban dulu.» / «Choose at least one answer first.»
+- «SUDAH KUAT» next to «bukan pernyataan penguasaan» is C-5's to settle in row 5.
+- At 320 the header takes about 245px before the first card. This is carried to AR-H with the learner bar.
+
+**Verdict:** row 3 is not yet a PASS. R3-A, R3-B and R3-D block, R3-C rides the same push, and the two missing captures are needed.
