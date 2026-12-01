@@ -349,3 +349,21 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
     - **red first:** an in-force sitting on a non-official channel with no override must **not** read «Tidak dapat dihitung», and the overridden case still must.
   - **No migration is needed:** the signal is already readable to the teacher.
   - *Could reasonably have been anticipated:* yes. AR-B's L-134 work deliberately made «not countable» come only from the database (`tidakDapatDihitung`), and this read re-derived it from absence.
+
+## Daisy's question: «Tujuan yang belum tercapai» from an overridden sitting. Ruled: the latest COUNTED sitting, which is already true by construction (2026-12-01 ~03:40Z)
+- **What I checked:**
+  - `tujuan_belum_tercapai` (20270123130000) reads only `scoped_official_results` and `scoped_official_sessions`;
+  - `scoped_official_sessions` is built on `official_sessions`;
+  - `official_sessions` is `where effective_evidence_class(s.id) = 'OFFICIAL'` (20260912194513:111–118).
+  - **An overridden sitting has a reduced effective class,** because overrides only reduce (the trigger). So it **never feeds this list.**
+  - The list already comes from the most recent **counted** sitting, per objective.
+  - **Daisy's premise doesn't hold at the database level, and her recommendation is what the code already does.**
+- **Ruled: Daisy's option.** An excluded sitting feeds no derived view. The alternative (show nothing) is refused: it would hide a valid, counted result for no reason.
+- **The L-134 constraints:**
+  - **Naming «the latest counted sitting» is permitted.** It reveals only that a later sitting isn't counted, and the same page already says «Tidak dapat dihitung» for it. No reason, reviewer or review is named.
+  - **A caution on naming it:** the list is built **per objective** (each objective's most recent attempt that recorded it), so one list can draw on more than one sitting.
+    - If Daisy's words name a single «Kesempatan ke-{n}», they need the source sitting for each row.
+    - That would mean `tujuan_belum_tercapai` returns each row's source `session_id`: ids only, same authorisation, a shape change with its grants restated, red first.
+    - **Otherwise, use a phrase with no ordinal** (e.g. «dari hasil yang dapat dihitung terakhir»).
+    - Daisy chooses; I accept either.
+- **Required, red first, whichever wording:** a test pinning that an overridden latest sitting contributes no objective to the list, while an earlier counted sitting's objectives still appear. It pins the property, not the wording.
