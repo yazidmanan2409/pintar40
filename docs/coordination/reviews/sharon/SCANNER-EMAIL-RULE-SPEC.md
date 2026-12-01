@@ -51,3 +51,4 @@ It touches `scripts/guard`, the CI guard, so the merge is under the usual ACTIVE
 - **R5 in `--history`:** older blobs holding the value outside its paths now show as findings. **Confirmed, that is the intent:** no exposure is hidden, and `--history` never fails a build.
 - **required: ci green on 5ec13de8, read from the API.** This changes the CI guard (`scripts/guard`), so the merge is under ACTIVE-GOVERNANCE §2.
 - **Publishing this spec:** once #48 merges, the gap is closed, and this record (with its pre-fix description) may then go to main.
+- **PR #48 updated to f200f93482c4bf667f8545c52160a12bcf7cb07e (~19:50Z): the PASS carries.** It is a main-merge only (parents 5ec13de8 and fe52bee1). `git diff 5ec13de8 f200f934` over the five files is empty, and against main the PR still differs in exactly those five. **required: ci green on f200f934, read from the API.**

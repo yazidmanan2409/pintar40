@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| PR #48, main-merge only | **PASS** carries; required: ci green (API) | f200f93482c4bf667f8545c52160a12bcf7cb07e | SCANNER-EMAIL-RULE-SPEC.md |
 | PR #48, the scanner email-rule correction (KB-E ii) | **PASS** (red/green re-run by me; scope exactly as approved); required: ci green (API) | 5ec13de8d3ac6a16c04af02a4de67b7ab7168592 | SCANNER-EMAIL-RULE-SPEC.md |
 | PR #45, main-merge only | **PASS** carries; required: ci green (API) | e2633d059ee209a22a04900dbabaa7e9d8dd8212 | KB1B-DAISY-H-a2aeb1b5.md |
 | PR #47, main-merge only (after #46 merged at 905dc690) | **PASS** carries; required: ci green (API) | b2c0e4143adc17c02a131272cedb8d8b479f52b9 | KB-F-C-8f779b0c.md |
