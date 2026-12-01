@@ -262,7 +262,7 @@ The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» 
 - **The guard:** kata-terlarang v3 adds four rules, simulated at 0 hits on `9ec74b7c`. The reasons and the parts that stay a review rule are in `KATA-TERLARANG-CATATAN.md` §v3.
 - **Sent to Second Eye** for row 6, to be copied to `selftest/kata-terlarang.json` like ARC-K01.
 
-## Row 2 recapture judged (`9ec74b7c`, code `9c28b0d6`, `layar-row2/`, 30 PNGs), 1 Dec 03:35Z
+## Row 2 recapture judged (`9ec74b7c`, code `9c28b0d6`, `layar-row2/`, 30 PNGs), 1 Dec 03:25Z
 
 **Verdict: not yet a PASS.** Two findings block it; a third should ride the same push.
 
