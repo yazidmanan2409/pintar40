@@ -249,3 +249,25 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
   - **`berlaku_murid_kelas`:** present, auth t / anon f, definer t, `calls_helper` t, result `(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean)`;
   - **the registry:** both rows, with `berlaku_murid_kelas` as STAFF / CAPABILITY / CAN_VIEW_LEARNER_RESULT, and `my_cycle_state`'s exposure and authorisation unchanged.
 - **The sha is verified against the pushed file** when 958a559e lands.
+
+## Row 2 progress at 234e5c3c (pushed): 319's sha verified; C102 widened; §4 page side MET on code; five pins restated, accepted (2026-12-01 ~02:15Z)
+- **I recomputed 319's sha256 at 234e5c3c: `292bad4a…`.** It matches the redraft of 01:35Z, which stands.
+- **ARC-C102, widened (aca6cae3, test-only):** none of the three callers picks a sitting itself. The listing filter is allowed, and a planted `limit 1` choice in `berlaku_murid_kelas` is caught. **MET.**
+- **§4's page side (red bd791f89, fix 63e5993c), MET on code,** from the builder's description and test ARC-C204:
+  - the in-force sitting comes first;
+  - earlier attempts are folded and numbered;
+  - an overridden in-force sitting stays in force, «Tidak dapat dihitung», and attempt 1 is never promoted;
+  - a failed read claims nothing;
+  - «Minta membaca lagi» appears on the in-force row only.
+  - The words are Daisy's.
+- **The five restated pins (2d45ee35): I read all five diffs. They are restatements, not regressions.**
+  - Each moves a **result read** (`noteResultSeen`, `sesiDihitungUlang`, `readingMap`, the certificate detail's `sessionId`) from `post_session` or `pre_session` to `post_in_force` or `pre_in_force`. That is exactly C-1's condition: results come from the sitting in force, never the latest begun one.
+  - What each test proves is unchanged.
+  - **That they went red is the evidence that row 2 moved every result read,** and the static plant (ARC-C201) keeps it that way.
+- **Evidence (the builder's):**
+  - 12 of 12 targeted tests pass on aca6cae3 after a reset;
+  - lint 0 errors, tsc ok;
+  - on 958a559e, the static and sweep failures were exactly the five pins, now restated;
+  - app 234/1 (F22-K06).
+  - **The full run on 234e5c3c is pending, on the builder's side.**
+- **Still open in row 2:** L-66's overridden-sitting tests on the learner's certificate list, and the captures.
