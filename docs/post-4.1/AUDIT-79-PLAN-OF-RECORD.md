@@ -732,3 +732,4 @@ Bob paces the work. The usage allowance is shared by every session.
   - Sharon PASS (1a1b35dd).
   - Merge authorisation requested from the owner, because the PR touches CLAUDE.md.
 - **~12:35Z, owner:** Bob may merge routine documentation-only knowledge-base consolidations on Sharon's confidentiality PASS and green CI. This excludes new decisions, policy changes, approval boundaries, code, workflows, CLAUDE.md and .claude. Recorded in ACTIVE-GOVERNANCE §7. PR #41 merged at f807118f.
+- **~12:40Z, owner:** the knowledge base is updated at every version or major accepted milestone, before the next phase, as part of normal closure (ACTIVE-GOVERNANCE §4). **Applied from AR-C:** each batch closure on staging includes a knowledge-base update (HANDOVER, and any page the batch changed) in that day's consolidation.

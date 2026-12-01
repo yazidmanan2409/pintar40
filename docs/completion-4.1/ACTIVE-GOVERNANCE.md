@@ -69,6 +69,8 @@ Additionally:
 - **Sub-agents** (owner, 1 Dec): every team member may use them, within their own responsibilities, when doing so genuinely improves quality or efficiency, never just to delegate. The delegating member stays accountable for the result. Sub-agents are bound by the same governance and security limits, and no paid or external service is authorised. In practice, a sub-agent investigates and reports; only its delegating member pushes to a shared branch or messages another team member, so there are no crossings.
 - **Measure outcomes:** accepted capabilities, avoidable cycles, regressions per batch. Never finding counts as completion percentages (111).
 
+- **The knowledge base closes every version (owner, 1 Dec):** after every PINTAR version or major accepted milestone, and before the next development phase, the knowledge base is updated to the actual accepted architecture, capabilities, educational policies, engineering lessons, outstanding work and current environment state. Existing authoritative records are updated rather than duplicated. This is part of normal version closure, not an additional process.
+
 ## 5 · Product commitments in force
 **Accounts and confidentiality**
 - Sign-in never discloses a suspended or closed state, anywhere in the system (17, 96, 98).
