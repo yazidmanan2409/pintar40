@@ -4335,6 +4335,11 @@
       "proves": "AR-C row 5, Sharon's D5-1, red first, selftest/arc-c5-app.test.ts, the rendered html of the running app on the bootstrap learner with a not-passed certifying attempt in force, each case from a clean tenant written past the guards and removed: on official evidence, set aside (OFFICIAL → SYNTHETIC override) and on a non-official channel, the chapter page lists exactly the result page's sections to read again (data-baca-kode), in order, under «Saran dari Uji Penguasaan, Kesempatan ke-1», with no «Sudah kuat» in a Pemetaan Awal block; /peta is checked the same where the chapter has a finalised Pemetaan Awal, and otherwise must answer «Halaman ini tidak ada» (its own rule; the bootstrap chapter has none)"
     },
     {
+      "id": "ARC-C507",
+      "runner": "static",
+      "proves": "AR-C row 5, found on Daisy's captures (the J3 world), red first, selftest/arc-c5.test.ts reads the source of the chapter page: the step card's line about the map's cards (map.intro via barisLangkah) is drawn only while the Pemetaan Awal block draws cards (adaSaranAwal, kartuPemetaan with the same «beside» flag), never over hidden cards beside a certifying result"
+    },
+    {
       "id": "ARC-C413",
       "runner": "static",
       "proves": "AR-C row 4, Daisy's «Row 4 recapture judged» R4-G (0fd0a02e), red first, selftest/arc-c4.test.ts executes src/lib/pengerjaan-tampil.ts metaBaris: an open sitting from the second attempt on reads «Kesempatan ke-{n} · Mulai … · sisa …» (hasil.percobaan_ke, ID and EN), the first attempt, no ordinal and an ended sitting do not"

@@ -19,6 +19,10 @@
  *             the Pemetaan Awal block learns of the other is whether a certifying result sits beside it.
  *   ARC-C505  the Pemetaan Awal block refuses any BACA_LAGI row (C-5 cond. 5(ii)), executed: a certifying sitting's map
  *             (BACA_LAGI rows only) fed to it draws nothing.
+ *   ARC-C507  found on Daisy's captures (J3 world, Sinta): the chapter page's step-card line about the map's cards
+ *             («Mulailah dari kartu paling atas …», map.intro, barisLangkah) is drawn only when the Pemetaan Awal block
+ *             itself draws cards (adaSaranAwal), never because the map is non-empty while its cards are hidden beside a
+ *             certifying result.
  *   (ARC-C506, D5-1, runs the app: selftest/arc-c5-app.test.ts.)
  */
 import { spawnSync } from "node:child_process";
@@ -193,6 +197,21 @@ export const arcC5Tests: SelfTest[] = [
       c.expect(o.sisa === 0, `a certifying sitting's map (BACA_LAGI rows) fed to the Pemetaan Awal block leaves ${o.sisa} card(s)`);
       c.expect(o.html === "", `a certifying sitting's map fed to the Pemetaan Awal block is drawn: ${o.html.slice(0, 160)}`);
       return c.verdict("the Pemetaan Awal block refuses BACA_LAGI rows: a certifying sitting's map fed to it draws nothing");
+    },
+  },
+  {
+    id: "ARC-C507",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      let src = "";
+      try { src = kode(readFileSync(join(repoRoot, BAB), "utf8")); } catch { /* reported */ }
+      if (!c.expect(src.length > 0, `${BAB} is missing`)) return c.verdict("");
+      const syarat = /\{baris && \(([^)]*)\) \? \(/.exec(src)?.[1] ?? "";
+      c.expect(/p\.langkah === "PENGUASAAN" \|\| adaSaranAwal$/.test(syarat.trim()),
+        `the step card's map line is drawn on «${syarat}», not only while the Pemetaan Awal block draws cards (adaSaranAwal)`);
+      c.expect(/const adaSaranAwal = kartuPemetaan\(petaAwal, hasilUji\?\.bersertifikasi === true\)\.length > 0;/.test(src),
+        "adaSaranAwal is not the Pemetaan Awal block's own rule (kartuPemetaan with the same «beside» flag)");
+      return c.verdict("the step card speaks of the map's cards only while the Pemetaan Awal block draws them");
     },
   },
 ];
