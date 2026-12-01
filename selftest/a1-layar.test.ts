@@ -529,13 +529,17 @@ rollback;
         person_id: "p", nama: "Murid", sesi_id: "s", jumlah_sesi: 1, keadaan: "OPEN", status: "IN_PROGRESS", mulai: "2026-11-12T02:05:00Z", tenggat: "2026-11-12T03:00:00Z",
         sisa_detik: 725, diperpanjang: 0, ditahan_sejak: null, sisa_ditahan_detik: null, murid_aktif: true, berakhir_pada: null, dihitung: true, percobaan_terpakai: 1,
         batas_percobaan: 1, percobaan_diizinkan: false, izin_belum_dipakai: false, permintaan_id: null, permintaan_status: null, permintaan_pada: null, permintaan_alasan: null,
-        permintaan_oleh_saya: null, keputusan_pada: null, keputusan_alasan: null, ...x,
+        permintaan_oleh_saya: null, keputusan_pada: null, keputusan_alasan: null,
+        // AR-C row 4 (L-119, Sharon's Q2.2): the open sitting here is TIMED; extra time keys on berbatas_waktu, never on tenggat
+        berbatas_waktu: true, ...x,
       });
       const sama = (x: Partial<BarisPengerjaan>, harap: string[], apa: string) =>
         c.expect(JSON.stringify(tindakanUntuk(b(x))) === JSON.stringify(harap), `${apa}: offered ${JSON.stringify(tindakanUntuk(b(x)))}; expected ${JSON.stringify(harap)}`);
       sama({}, ["waktu", "akhiri"], "an open sitting");
       sama({ tenggat: null, sisa_detik: null }, ["akhiri"], "an open sitting with no deadline");
       sama({ diperpanjang: 3 }, ["akhiri"], "an open sitting extended three times");
+      // AR-C row 4 (L-119): an untimed open sitting has a tenggat (the schedule's close) and is still offered no extra time
+      sama({ berbatas_waktu: false }, ["akhiri"], "an untimed open sitting (a tenggat from the schedule's close)");
       sama({ keadaan: "NOT_STARTED", sesi_id: null, status: null }, [], "a learner who has not started");
       sama({ keadaan: "FROZEN", murid_aktif: false }, [], "a held sitting while the account is suspended");
       sama({ keadaan: "FROZEN", murid_aktif: true }, ["lanjut", "tutup"], "a held sitting once the learner is reinstated");

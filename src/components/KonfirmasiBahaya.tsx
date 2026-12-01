@@ -15,7 +15,7 @@ import TombolKirim from "@/components/TombolKirim";
  * decides the act; this only makes the screen ask before it.
  */
 export default function KonfirmasiBahaya({
-  tombol, tanya, akibat, ya, batal, sibuk, id, nama, nilai, terbuka, batalKe,
+  tombol, tanya, akibat, ya, batal, sibuk, id, nama, nilai, terbuka, batalKe, nada,
 }: {
   /** the first button's words: the act's name */
   tombol: ReactNode;
@@ -37,6 +37,8 @@ export default function KonfirmasiBahaya({
    *  (`akibat`); its one «Batal» then closes the panel (`batalKe`, the address without it), never a second cancel */
   terbuka?: boolean;
   batalKe?: string;
+  /** AR-C row 4 (ARC-KATA §9): an act that destroys nothing (extra time) is asked the same way in the normal style */
+  nada?: "biasa";
 }) {
   const [yakin, setYakin] = useState(terbuka === true);
   const lanjut = useRef<HTMLButtonElement>(null);
@@ -47,7 +49,7 @@ export default function KonfirmasiBahaya({
 
   if (!yakin) {
     return (
-      <button ref={lanjut} type="button" className="pin-btn pin-bahaya" data-bahaya-buka=""
+      <button ref={lanjut} type="button" className={nada === "biasa" ? "pin-btn pin-primary" : "pin-btn pin-bahaya"} data-bahaya-buka=""
         onClick={(e) => { if (e.currentTarget.form?.reportValidity() ?? true) setYakin(true); }}>
         {tombol}
       </button>
@@ -58,7 +60,7 @@ export default function KonfirmasiBahaya({
       <p id={judul} className="pin-konfirmasi-judul">{tanya}</p>
       {akibat ? <div>{akibat}</div> : null}
       <div className="pin-actions">
-        <TombolKirim className="pin-btn pin-bahaya-pasti" sibuk={sibuk} name={nama} value={nilai}>{ya}</TombolKirim>
+        <TombolKirim className={nada === "biasa" ? "pin-btn pin-primary" : "pin-btn pin-bahaya-pasti"} sibuk={sibuk} name={nama} value={nilai}>{ya}</TombolKirim>
         {batalKe ? (
           <a ref={tidak} href={batalKe} className="pin-btn pin-quiet">{batal}</a>
         ) : (

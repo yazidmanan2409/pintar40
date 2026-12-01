@@ -100,11 +100,16 @@ export default function AturPengerjaan({ kelasId, kelasNama, penugasan, baris, i
               choice; the stylesheet shows the chosen one's) */}
           {MENIT_TAMBAHAN.map((n) => (
             <div key={n} className="pin-actions" data-menit-untuk={n}>
-              <KonfirmasiBahaya id={`atur-waktu-${n}-${sesi}`} sibuk={s("tombol.menyimpan")} tombol={s("atur.waktu.judul")} ya={s("atur.waktu.judul")} batal={s("mengajar.akhiri.batal")}
+              <KonfirmasiBahaya nada="biasa" id={`atur-waktu-${n}-${sesi}`} sibuk={s("tombol.menyimpan")} tombol={s("atur.waktu.judul")} ya={s("atur.waktu.judul")} batal={s("mengajar.akhiri.batal")}
                 tanya={isi(s("atur.waktu.tanya"), { n, nama, waktu: waktuSekolah(baris.tenggat ? new Date(Date.parse(baris.tenggat) + n * 60_000).toISOString() : null, zona, locale) })} />
             </div>
           ))}
         </form>
+      ) : null}
+
+      {/* AR-C row 4, L-119 (ARC-KATA §9): an untimed open sitting offers no extra time; it says so, with the schedule's close */}
+      {baris.keadaan === "OPEN" && baris.berbatas_waktu === false ? (
+        <p className="pin-sub" data-atur-tanpa-batas="">{isi(s("atur.tanpa_batas"), { tanggal: waktuSekolah(baris.tenggat, zona, locale) })}</p>
       ) : null}
 
       {ada.includes("akhiri") ? (

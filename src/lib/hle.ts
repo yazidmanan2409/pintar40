@@ -736,6 +736,7 @@ export type HleEvent =
   | "atur.lanjut.judul"
   | "atur.lanjut.arti"
   | "atur.lanjut.arti_tanpa_batas"
+  | "atur.tanpa_batas"
   | "atur.lanjut.ok"
   | "jadwal.buka"
   | "jadwal.judul"
@@ -4809,6 +4810,8 @@ const table: Table = {
   "atur.minta.ok": { default: "Permintaan dikirim, menunggu persetujuan.", en: "Request sent. Waiting for approval." },
   "atur.lanjut.judul": { default: "Lanjutkan", en: "Resume" },
   "atur.lanjut.arti": { default: "Murid melanjutkan dengan sisa waktu yang tersimpan, {durasi}. Waktu tidak ditambah.", en: "The student continues with the preserved time, {durasi}. No time is added." },
+  // AR-C row 4, L-119 (ARC-KATA §9): an untimed open sitting, in place of «Tambah waktu»; {tanggal} the schedule's close
+  "atur.tanpa_batas": { default: "Tanpa batas waktu · jadwal ditutup {tanggal}", en: "No time limit · the schedule closes {tanggal}" },
   "atur.lanjut.arti_tanpa_batas": { default: "Murid melanjutkan sesi ini. Sesi ini tidak memiliki batas waktu, dan tidak ada waktu yang ditambah.", en: "The student continues this sitting. It has no time limit, and no time is added." },
   "atur.lanjut.ok": { default: "Sesi {nama} dilanjutkan dengan sisa waktu yang tersimpan.", en: "{nama}'s sitting was resumed with the preserved time." },
   "jadwal.buka": { default: "Ubah jadwal", en: "Change schedule" },

@@ -85,6 +85,8 @@ export type BarisPengerjaan = {
   mulai: string | null; tenggat: string | null; sisa_detik: number | null; diperpanjang: number | null;
   ditahan_sejak: string | null; sisa_ditahan_detik: number | null; murid_aktif: boolean;
   berakhir_pada: string | null; dihitung: boolean | null;
+  /** AR-C row 4, L-119 (Sharon's Q2.2): the sitting is timed (a deadline set at open); null with no sitting */
+  berbatas_waktu?: boolean | null;
   percobaan_terpakai: number; batas_percobaan: number | null; percobaan_diizinkan: boolean; izin_belum_dipakai: boolean;
   permintaan_id: string | null; permintaan_status: "PENDING" | "APPROVED" | "DECLINED" | null; permintaan_pada: string | null;
   permintaan_alasan: string | null; permintaan_oleh_saya: boolean | null; keputusan_pada: string | null; keputusan_alasan: string | null;
@@ -129,18 +131,20 @@ export const MENIT_TAMBAHAN = [5, 10, 15, 30] as const;
 /**
  * The acts that apply to one learner's row. An act that cannot apply is ABSENT, never disabled, and a row with no act
  * gets no «Atur» link at all:
- *   open                                   extra time (while it has a deadline and fewer than three extensions) and ending it
+ *   open                                   extra time (while it is timed and has fewer than three extensions) and ending it
  *   held, the learner reinstated           resume, or close without counting
  *   held, the account still suspended      nothing
  *   handed in or ended, no attempt left    request one more (never while a request waits or a granted one is unused)
  *   not started                            nothing
  */
-export function tindakanUntuk(b: Pick<BarisPengerjaan, "keadaan" | "tenggat" | "diperpanjang" | "murid_aktif" | "percobaan_terpakai"
+export function tindakanUntuk(b: Pick<BarisPengerjaan, "keadaan" | "tenggat" | "berbatas_waktu" | "diperpanjang" | "murid_aktif" | "percobaan_terpakai"
   | "batas_percobaan" | "permintaan_status" | "izin_belum_dipakai" | "sesi_id" | "mode_asesmen" | "izin_berlaku_sampai">): Tindakan[] {
   if (!b.sesi_id) return [];
   // A3 (D7; Daisy §6.3, §8): an open Uji Penguasaan without a valid permission may be allowed to continue; a low-stakes
   // sitting never offers it (it needs no teacher), and one already allowed offers it again only once that lapses
-  if (b.keadaan === "OPEN") return [...(b.tenggat !== null && (b.diperpanjang ?? 0) < 3 ? ["waktu" as const] : []), "akhiri",
+  // AR-C row 4, L-119 (Sharon's Q2.2): extra time only on a TIMED sitting (berbatas_waktu), never inferred from tenggat,
+  // which an untimed sitting also has (the schedule's close)
+  if (b.keadaan === "OPEN") return [...(b.berbatas_waktu === true && b.tenggat !== null && (b.diperpanjang ?? 0) < 3 ? ["waktu" as const] : []), "akhiri",
     ...(b.mode_asesmen === "POST_TEST" && !b.izin_berlaku_sampai ? ["izinkan" as const] : [])];
   if (b.keadaan === "FROZEN") return b.murid_aktif ? ["lanjut", "tutup"] : [];
   if (b.keadaan === "NOT_STARTED" || b.keadaan === "HELD_STOP") return [];   // A2a: no «Atur» during a stop (Daisy)
