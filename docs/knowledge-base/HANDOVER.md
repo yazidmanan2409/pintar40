@@ -1,12 +1,12 @@
 # HANDOVER · the current state of PINTAR
 
-**As of 1 Dec 2026, 12:30Z (Bob).** Refreshed at each daily or milestone consolidation onto main. **If this date is old, read the plan of record's latest entries on the working branch** (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`). They are work in progress until the next consolidation.
+**As of 1 Dec 2026, 12:50Z (Bob).** Refreshed at each daily or milestone consolidation onto main. **If this date is old, read the plan of record's latest entries on the working branch** (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`). They are work in progress until the next consolidation.
 
 ## 1 · Versions
 
 | | Where | State |
 |---|---|---|
-| **main** | `9f85c1cf` | ci green. Code, migrations, CI and skills: always read main |
+| **main** | `f807118f` (PR #41 merged) | ci on that commit: see the plan of record. Code, migrations, CI and skills: always read main |
 | **staging** | `pintar-staging`, migration 318 (`20270128150000`) | AR-B closed on staging. Synthetic data only |
 | **production** | `pintar-prod`, migration **111** | **Untouched.** Every promotion needs the owner's separate authorisation, and gate PR-22 is open |
 
@@ -23,7 +23,7 @@
 
 ## 3 · Knowledge base and continuity (owner decisions KB-A to KB-G, 1 Dec)
 
-- Step 1a (governance onto main) is PR #41. Then the daily consolidations, then step 1b (word lists, review records, the roadmap).
+- **Step 1a is merged** (PR #41, `f807118f`): governance, the plans and the knowledge-base index are on main. Next come the daily consolidations, then step 1b (Daisy's word lists and Sharon's public review records).
 - A restricted private repository is approved in principle. It needs the owner to create it; Sharon maintains it.
 - Sol's two independent assessments come once the knowledge base is complete.
 

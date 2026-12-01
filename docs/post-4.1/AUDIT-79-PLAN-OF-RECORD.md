@@ -725,3 +725,9 @@ Bob paces the work. The usage allowance is shared by every session.
   - The 11 Nov roadmap is historical.
   - ACTIVE-GOVERNANCE §6, MASTER-SEQUENCE and the REV3 header all point to it, and so does the knowledge base (claude/kb-work).
   - No planning exercise and no scope change.
+- **12:25Z, PR #41 is ready for the owner's merge:**
+  - head 1f8f004b;
+  - ci run 46640120644: 19 of 19 success, including the verdict and the strict selftest, read from the API;
+  - mergeable, state clean, 0 behind main;
+  - Sharon PASS (1a1b35dd).
+  - Merge authorisation requested from the owner, because the PR touches CLAUDE.md.
