@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| PR #47, fourth consolidation (head moved twice; DEV-SETUP restored) | **PASS** on the actual head; required: ci green (API) | 9476fc1e22f07316c6bff5822095bcddbf519d0c | KB-F-C-8f779b0c.md |
 | PR #45, head moved (H-PRINSIP +4) | **PASS** carries; required: ci green (API) | 4c084680a7582144e0ea6301fe7594225be7ed46 | KB1B-DAISY-H-a2aeb1b5.md |
 | KB fourth consolidation (kb-next3: F, DEV-SETUP, folded C lines, owner decisions) | **PASS**; required: PR head = this sha, ci green (API) | claude/kb-next3 cae4c9a8 | KB-F-C-8f779b0c.md |
 | PR #44, head moved (Daisy's three-outcomes correction) | **PASS** carries; required: ci green (API) | 5c28fa72324ff296ceb28655ccc0321b1902cd36 | PR44-KB-CONSOLIDATION-2d9d7490.md |

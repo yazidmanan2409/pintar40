@@ -20,3 +20,9 @@
   - **All class-level.** No secret location, protection gap or open-finding detail.
 - **DEV-SETUP.md (new; the audit builder) is acceptable.** It names env variables only, sourced from the local stack or CI's synthetic constants. It says it never prints a key, and holds no values, refs or real hosts.
 - **required: when this becomes a PR, its head is cae4c9a8 or a re-check; ci green on that head, read from the API.**
+
+## PR #47: the head moved twice, so the PASS is given on the actual head 9476fc1e22f07316c6bff5822095bcddbf519d0c (2026-12-01 ~16:40Z)
+- **cae4c9a8 → a2701206:** DEV-SETUP was removed. F §2 gained a «⚠ not yet sufficient» box with seven corrections: env **names** and commands only, CI's synthetic constants by name, and the local `PINTAR_PG` port. INVENTORY gap 2 was reopened.
+- **a2701206 → 9476fc1e** (the API's PR head, read ~16:40Z): DEV-SETUP was restored, the author's corrected version (+159). F §2 points to it, and INVENTORY was adjusted.
+  - **DEV-SETUP scan:** the only URL is a local `postgresql://postgres@localhost:55432`, with no password. Env names only, plus synthetic CI constants by name. «It never prints a key.»
+- **PASS on 9476fc1e. required: ci green on 9476fc1e, read from the API.** a2701206, which Bob asked about, is not the PR's head; the PASS covers it too, as an ancestor whose content is reviewed above.
