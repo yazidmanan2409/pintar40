@@ -45,8 +45,11 @@ export const KATA_Z3A: Array<[string, string, string]> = [
     "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada guru Anda langkah berikutnya.",
     "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your teacher about the next step."],
   // RESTATED (AR-C, Daisy's ARC-KATA §1, 7df0b1ce): one verdict word per bersertifikasi; «tercapai» as a verdict is retired
-  ["mengajar.murid1.gerbang", "Belum lulus · soal penting belum tepat (target {p})", "Not passed yet · an important question is not right yet (target {p})"],
-  ["mengajar.murid1.gerbang_tak_diketahui", "Belum dapat ditentukan (target {p})", "Can't be decided yet (target {p})"],
+  // RESTATED (AR-C row 2, Daisy's fix 2, ARC-KATA «Row 2 fix 2» 0761b26e): the verdict word moves to mengajar.baris.putusan;
+  // these become the reason on its own line (~~«Belum lulus · soal penting belum tepat (target {p})»~~,
+  // ~~«Belum dapat ditentukan (target {p})»~~)
+  ["mengajar.murid1.gerbang", "Soal penting belum tepat.", "An important question is not right yet."],
+  ["mengajar.murid1.gerbang_tak_diketahui", "Data soal penting tidak dapat dibaca sekarang.", "The important-question data can't be read right now."],
   ["mengajar.murid1.gerbang_tak_diketahui_arti", "Data soal penting untuk hasil ini tidak dapat dibaca sekarang. Muat ulang halaman ini nanti.",
     "The important-question data for this result cannot be read right now. Reload this page later."],
   ["mengajar.ulang.gerbang", "Persentase sudah memenuhi target, tetapi ada soal penting yang belum tepat.", "The percentage meets the target, but an important question is not right yet."],
@@ -137,8 +140,11 @@ export const zK01LayarTests: SelfTest[] = [
         for (const [x, mau] of kasus) c.expect(vonisHasil(x) === mau, `vonisHasil(${JSON.stringify(x)}) = ${vonisHasil(x)} (expected ${mau})`);
       }
       const murid1 = baca("src", "app", "mengajar", "[kelas]", "murid", "[orang]", "page.tsx");
-      c.expect(/v === "GERBANG" \? s\("mengajar\.murid1\.gerbang"\)/.test(murid1) && /v === "TAK_DIKETAHUI" \? s\("mengajar\.murid1\.gerbang_tak_diketahui"\)/.test(murid1),
-        "the teacher's page does not say mengajar.murid1.gerbang / gerbang_tak_diketahui");
+      // RESTATED (Daisy's fix 2): the verdict by pengajar.putusanBaris (vonisHasil's, in the sitting's family); a missed gate's
+      // reason on its own line; an unreadable gate's _arti alone (its reason line left out, Daisy)
+      c.expect(/ajar\.putusanBaris\(h\)/.test(murid1) && /alasan === "GERBANG" \? <small[^>]*>\{s\("mengajar\.murid1\.gerbang"\)/.test(murid1)
+        && /alasan === "TAK_DIKETAHUI" \? <small[^>]*>\{s\("mengajar\.murid1\.gerbang_tak_diketahui_arti"\)/.test(murid1),
+        "the teacher's page does not say mengajar.murid1.gerbang / gerbang_tak_diketahui_arti");
       // Daisy's Z3-A verdict (29a4e841): in each row, figure → verdict tag → the gate-unknown _arti line, directly under
       // its tag (b) → hasil.ulang_berjalan (C-2) → «Minta membaca lagi»
       const dd = /<dd className="pin-num">[\s\S]*?<\/dd>/.exec(murid1)?.[0] ?? "";
@@ -146,7 +152,7 @@ export const zK01LayarTests: SelfTest[] = [
       c.expect(di("data-target=") >= 0 && di("data-target=") < di("data-gerbang-tak-diketahui") && di("data-gerbang-tak-diketahui") < di("data-ulang-berjalan")
         && di("data-ulang-berjalan") < di("pin-ulang-tautan"),
         "the teacher's row is not in Daisy's order: figure → verdict tag → gerbang_tak_diketahui_arti (under its tag) → hasil.ulang_berjalan → «Minta membaca lagi»");
-      c.expect(/v === "TAK_DIKETAHUI"[\s\S]{0,160}mengajar\.murid1\.gerbang_tak_diketahui_arti/.test(dd) && !/<\/dl>[\s\S]{0,400}gerbang_tak_diketahui_arti/.test(murid1),
+      c.expect(/alasan === "TAK_DIKETAHUI"[\s\S]{0,160}mengajar\.murid1\.gerbang_tak_diketahui_arti/.test(dd) && !/<\/dl>[\s\S]{0,400}gerbang_tak_diketahui_arti/.test(murid1),
         "the gate-unknown _arti line is not in its row, under its tag (or is still under the table)");
       c.expect(/\["DI_BAWAH", "GERBANG", "TAK_DIKETAHUI"\]\.includes\(ajar\.vonisHasil\(h\)/.test(murid1), "«Minta membaca lagi» is not offered for every verdict that is not reached");
       c.expect(/gerbang: typeof v\.safety_gate_passed === "boolean" \? v\.safety_gate_passed : null/.test(baca("src", "lib", "pengajar.ts")), "the teacher's read does not keep the gate, or reads a non-boolean as known");

@@ -2508,6 +2508,7 @@ export type HleEvent =
   | "mengajar.murid1.tujuan_kosong"
   | "mengajar.murid1.tujuan_belum_uji" | "mengajar.murid1.tujuan_gagal"
   | "mengajar.baris.tidak_dihitung" | "mengajar.murid1.tidak_dihitung.lanjut"
+  | "mengajar.baris.putusan"
   | "mengajar.kesempatan.berlaku" | "mengajar.kesempatan.sebelumnya"
   | "mengajar.murid.judul"
   | "mengajar.murid.sub"
@@ -8059,6 +8060,9 @@ const table: Table = {
   // AR-B L-134 (Daisy's ARB-KATA): «yang dapat dihitung», so it no longer contradicts «Sudah mengumpulkan»
   "mengajar.murid1.tujuan_belum_uji": { default: "Belum ada Uji Penguasaan yang dapat dihitung dari murid ini di kelas ini.", en: "This student has no Mastery Check that can be counted in this class yet." },
   "mengajar.baris.tidak_dihitung": { default: "Tidak dapat dihitung", en: "Can't be counted" },
+  // AR-C row 2, Daisy's fix 2 (ARC-KATA «Row 2 fix 2», 0761b26e): the teacher's row, verdict word first ({putusan} from
+  // siklus.putusan.*, by the sitting's bersertifikasi, Sharon's ruling (a)); one key so the phrase stays whole
+  "mengajar.baris.putusan": { default: "{putusan} · {nilai} (target {target})", en: "{putusan} · {nilai} (target {target})" },
   // AR-C (Daisy's ARC-KATA §4; L-43, L-55): the teacher's attempts, the row in force first, earlier ones folded under it
   "mengajar.kesempatan.berlaku": { default: "Hasil yang berlaku", en: "Result in force" },
   "mengajar.kesempatan.sebelumnya": { default: "Kesempatan sebelumnya ({n})", en: "Earlier attempts ({n})" },
@@ -8332,8 +8336,9 @@ const table: Table = {
   // Z3-A: K-01 (one verdict: the gate as the reason), the gate-unknown state (Sharon's Q3), V2's retake line. Daisy's final words.
   // D2-R (Daisy's D2R-KATA.md §3): the K-01 gate line ends «belum lulus»
   "hasil.target.belum_gerbang": { default: "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada guru Anda langkah berikutnya.", en: "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your teacher about the next step." },
-  "mengajar.murid1.gerbang": { default: "Belum lulus · soal penting belum tepat (target {p})", en: "Not passed yet · an important question is not right yet (target {p})" },
-  "mengajar.murid1.gerbang_tak_diketahui": { default: "Belum dapat ditentukan (target {p})", en: "Can't be decided yet (target {p})" },
+  // Daisy's fix 2: the reason, on its own line under the verdict line (~~«Belum lulus · soal penting belum tepat (target {p})»~~)
+  "mengajar.murid1.gerbang": { default: "Soal penting belum tepat.", en: "An important question is not right yet." },
+  "mengajar.murid1.gerbang_tak_diketahui": { default: "Data soal penting tidak dapat dibaca sekarang.", en: "The important-question data can't be read right now." },
   "mengajar.murid1.gerbang_tak_diketahui_arti": { default: "Data soal penting untuk hasil ini tidak dapat dibaca sekarang. Muat ulang halaman ini nanti.", en: "The important-question data for this result cannot be read right now. Reload this page later." },
   "mengajar.ulang.gerbang": { default: "Persentase sudah memenuhi target, tetapi ada soal penting yang belum tepat.", en: "The percentage meets the target, but an important question is not right yet." },
   "mengajar.ulang.tak_diketahui": { default: "Hasilnya belum dapat ditentukan.", en: "The result can't be decided yet." },

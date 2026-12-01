@@ -934,6 +934,9 @@ export type HasilResmi = {
   /** Z V2 (R-22): an Uji Penguasaan result whose assignment has another sitting open (a retake under way); the result
    *  shown stays this finished one */
   ulangBerjalan?: boolean;
+  /** AR-C row 2 (Sharon's ruling (a) on Daisy's fix 2): the sitting's captured purpose, as berlaku_murid_kelas reads it;
+   *  absent when the read does not list the sitting */
+  bersertifikasi?: boolean;
 };
 
 /**
@@ -950,6 +953,23 @@ export function vonisHasil(h: Pick<HasilResmi, "mode" | "penguasaan" | "batas" |
   if (h.mode !== "POST_TEST") return "TERCAPAI";
   if (h.gerbang === false) return "GERBANG";
   return h.gerbang === true ? "TERCAPAI" : "TAK_DIKETAHUI";
+}
+
+/**
+ * AR-C row 2, Daisy's fix 2 (ARC-KATA «Row 2 fix 2»; Sharon's ruling (a)): the teacher's verdict word, first on the row,
+ * in the family of the sitting's captured purpose: a certifying sitting «Lulus / Belum lulus / Belum dapat ditentukan», any
+ * other «Mencapai target / Belum mencapai target» (a sitting the read does not mark certifying is never called «Lulus»).
+ * `alasan` is the line under it: a missed must-be-right question, or a gate that cannot be read. Null where vonisHasil
+ * gives no verdict (withdrawn, no sealed mark, no figure).
+ */
+export type PutusanBaris = { putusan: "LULUS" | "BELUM" | "TIDAK_TENTU" | "CAPAI" | "BELUM_CAPAI"; alasan: "GERBANG" | "TAK_DIKETAHUI" | null };
+export function putusanBaris(h: Pick<HasilResmi, "mode" | "penguasaan" | "batas" | "ditarik" | "gerbang" | "bersertifikasi">): PutusanBaris | null {
+  const v = vonisHasil(h);
+  if (v === null) return null;
+  const sertifikat = h.bersertifikasi === true;
+  if (v === "TAK_DIKETAHUI") return { putusan: "TIDAK_TENTU", alasan: "TAK_DIKETAHUI" };
+  if (v === "TERCAPAI") return { putusan: sertifikat ? "LULUS" : "CAPAI", alasan: null };
+  return { putusan: sertifikat ? "BELUM" : "BELUM_CAPAI", alasan: v === "GERBANG" ? "GERBANG" : null };
 }
 
 /**
@@ -985,7 +1005,7 @@ export function kelompokHasil(daftar: readonly HasilResmi[], berlaku: readonly B
   const satu = (b: BarisBerlaku): DenganHasil | TanpaHasil => {
     dipakai.add(b.session_id);
     const h = perSesi.get(b.session_id);
-    return h ? { ...h, percobaanKe: b.percobaan_ke } : { sesi: b.session_id, percobaanKe: b.percobaan_ke, tidakDihitung: true };
+    return h ? { ...h, percobaanKe: b.percobaan_ke, bersertifikasi: b.bersertifikasi } : { sesi: b.session_id, percobaanKe: b.percobaan_ke, tidakDihitung: true };
   };
   const uji = berlaku.filter((b) => b.mode === "POST_TEST");
   const kelompok: KelompokHasil[] = [];

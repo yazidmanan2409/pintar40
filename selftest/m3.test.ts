@@ -86,7 +86,10 @@ export const m3Tests: SelfTest[] = [
       c.expect(/target=\{capaian\.get\(k\.tugas\.learning_assignment_id\) \?\? null\}/.test(rumah), "the home's chapter cards are not told the verdict");
       const murid = buang(readFileSync(join(repoRoot, "src", "app", "mengajar", "[kelas]", "murid", "[orang]", "page.tsx"), "utf8"));
       // Z K-01: the verdict beside a result is pengajar.vonisHasil's (below the mark is DI_BAWAH there; Z-K01-02)
-      c.expect(/mengajar\.murid1\.di_bawah_target/.test(murid) && /ajar\.vonisHasil\(h\)/.test(murid) && /v === "DI_BAWAH"/.test(murid),
+      // RESTATED (AR-C row 2, Daisy's fix 2): below the mark is said by the verdict word first («Belum lulus» / «Belum mencapai
+      // target»), pengajar.putusanBaris over vonisHasil's DI_BAWAH; ~~«di bawah target»~~ is not in the word list
+      c.expect(/s\("mengajar\.baris\.putusan"\)/.test(murid) && /ajar\.putusanBaris\(h\)/.test(murid)
+        && /if \(v === "TERCAPAI"\)[^\n]*\n\s*return \{ putusan: sertifikat \? "BELUM" : "BELUM_CAPAI"/.test(readFileSync(join(repoRoot, "src", "lib", "pengajar.ts"), "utf8")),
         "the teacher's record of a learner does not show a result below its target as below it");
 
       for (const locale of ["id", "en"] as const) {
