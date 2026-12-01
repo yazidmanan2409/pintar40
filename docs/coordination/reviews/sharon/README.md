@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| PR #42, the first daily KB consolidation: confidentiality | **PASS**; required: ci green (API), then the merge | 91a67bb33b7582958739607eacbeab17fcf0c880 | PR42-KB-CONSOLIDATION-91a67bb3.md |
 | KB-E public-history sweep (report to the owner) | No live credential in history; the owner's personal email is public (Medium); open-finding locations listed; recommendations (i)–(v) | all 75 branches | KB-E-PUBLIC-HISTORY-SWEEP.md |
 | Knowledge base step 1a (PR #41 head, the lint fix) | **PASS** carries; required: ci green on this head (API), then the owner's merge | 1f8f004bf0663e3715791a6908e8b69f3bbe4d84 | KB1A-CONFIDENTIALITY-1c4c2f00.md |
 | ~~Knowledge base step 1a carry-over (PR #41 head)~~ | ~~**PASS**; required: ci green (API), then the owner's merge~~ (ci red on lint; the head moved to 1f8f004b) | 2e7f96f15a2a82eb2ce3bb291373fa6c13104611 | KB1A-CONFIDENTIALITY-1c4c2f00.md |
