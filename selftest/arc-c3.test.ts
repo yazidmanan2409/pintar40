@@ -60,6 +60,9 @@
  *             the deadline. With the device 3 min fast the player is not locked before the server's deadline; 3 min slow
  *             and opened at +30 s it stays locked. The player, the countdown and the five-minute notice use the offset;
  *             keadaanSesi returns the server's now; the route passes its request time.
+ *   ARC-C312  Daisy R3-E (c1d2907e): the offline note («Sedang luring. …») has its own full-width row under the status
+ *             line at every width, never sharing a row with the buttons: it stands outside pin-sbchrome, directly after
+ *             the clock's slot, and .pin-baris-penuh takes the bar's whole width.
  */
 import { Checks, type SelfTest } from "./lib";
 import * as siklus from "../src/lib/siklus";
@@ -462,6 +465,21 @@ export const arcC3Tests: SelfTest[] = [
         "keadaanSesi does not return the server's now");
       c.expect(/kiniServer=\{kiniPemain\}/.test(rute), "the route does not pass its request time (kiniServer) to the player");
       return c.verdict("the lock and the countdown are judged on the server's clock (offset from the request time and each read); a device 3 min fast is not locked early, 3 min slow stays locked; only a moved deadline unlocks");
+    },
+  },
+  {
+    id: "ARC-C312",
+    run: async () => {
+      const c = new Checks();
+      const pemain = readFileSync(new URL("../src/app/belajar/_components/ItemPlayer.tsx", import.meta.url), "utf8");
+      const css = readFileSync(new URL("../src/app/experience.css", import.meta.url), "utf8");
+      const krom = pemain.slice(pemain.indexOf('<span className="pin-sbchrome">'), pemain.indexOf('<span className="pin-sbchrome">') + 400);
+      c.expect(!/sync\.offline/.test(krom), "R3-E: the offline note still shares the row with the buttons (inside pin-sbchrome)");
+      const iNote = pemain.indexOf('<p className="pin-luring pin-baris-penuh" role="status" data-luring="">{kata("sync.offline")}</p>');
+      const iKrom = pemain.indexOf('<span className="pin-sbchrome">');
+      c.expect(iNote > 0 && iNote < iKrom, "R3-E: the offline note is not its own row (pin-baris-penuh, role=status) directly before the buttons");
+      c.expect(/\.pin-soalbar \.pin-baris-penuh \{[^}]*flex: 1 1 100%/.test(css), "R3-E: .pin-baris-penuh does not take the bar's whole width");
+      return c.verdict("the offline note has its own full-width row under the status line, never beside the buttons");
     },
   },
 ];

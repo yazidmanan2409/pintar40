@@ -4295,6 +4295,11 @@
       "proves": "AR-C row 3, Sharon C-R3-G3 (11:23Z), red first, selftest/arc-c3.test.ts executes selisihJam and kunciLewat (a device 3 min fast is not locked before the server's deadline; 3 min slow and opened at +30 s is locked and stays locked on its own clock; only a later deadline from the server unlocks; held and untimed never lock) and reads ItemPlayer, PermukaanAsesmen and actions: the tick, the countdown and the five-minute notice use device time plus the server offset, each keadaanSesi read refreshes it, keadaanSesi returns the server's now, the route passes its request time"
     },
     {
+      "id": "ARC-C312",
+      "runner": "static",
+      "proves": "AR-C row 3, Daisy R3-E (c1d2907e), red first, selftest/arc-c3.test.ts reads ItemPlayer and experience.css: the offline note is its own full-width row (pin-baris-penuh, role=status) directly after the clock's slot, outside the buttons' pin-sbchrome, and .pin-baris-penuh takes the bar's whole width"
+    },
+    {
       "id": "ARC-C413",
       "runner": "static",
       "proves": "AR-C row 4, Daisy's «Row 4 recapture judged» R4-G (0fd0a02e), red first, selftest/arc-c4.test.ts executes src/lib/pengerjaan-tampil.ts metaBaris: an open sitting from the second attempt on reads «Kesempatan ke-{n} · Mulai … · sisa …» (hasil.percobaan_ke, ID and EN), the first attempt, no ordinal and an ended sitting do not"
