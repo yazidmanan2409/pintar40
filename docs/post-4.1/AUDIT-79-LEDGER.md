@@ -883,3 +883,10 @@ Throttled and reduced motion: everything reached, nothing seen. **EN holds**, bu
 - **Why it matters:** a standing «known» failure trains everyone to read past a red row. That is exactly how a real failure gets missed.
 - **Fix:** the app runner's invocation loads what F22-K06 needs, or F22-K06 builds its own persona. Then the local app run is 235/0.
 - **Placement:** AR-C (Second Eye), as a small test-only row. Red first means showing the failure today.
+
+### L-162 (candidate) · the teacher's «Siapa yang sudah mengumpulkan» reads «Belum mengerjakan» for every learner (Daisy, 1 Dec 06:34Z; ARC-KATA fad449d8; on ar79/ar-c afc67d03)
+- **Seen:** all nine learners, including the fixtures named Dinilai, Serah and Tahan, read «Belum mengerjakan». Second Eye's A1 finding sits beside it.
+- **If those learners have sittings in the class:** the list is wrong, and more widely than the approved-attempt chain. «0 submitted» after a class sat the test would cost a teacher's trust on day one.
+- **Severity:** Significant if real.
+- **Open question:** a regression from AR-C (row 2 moved my_cycle_state's consumers to the result in force), or pre-existing on main? Second Eye establishes which by comparing with main 9f85c1cf.
+- **Placement:** if AR-C caused it, it is a blocker in AR-C, fixed red first. If pre-existing, Bob places it: AR-C if it is the same cause (the result in force), otherwise AR-D (C-4, what a teacher is told).
