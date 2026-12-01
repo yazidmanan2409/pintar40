@@ -10,7 +10,21 @@ Branch `claude/audit-79-world`, head after 2919d361. Nothing is in flight: no ru
   - the stale probe id F01-D01 in `audit/dunia/uji-selftest-menolak.sh`;
   - the cross-surface checks as a per-batch layer.
 
-## Tomorrow (2 Dec), set by Bob 15:30Z: the AR-C freeze walk comes FIRST the moment his sha arrives
+## Paused 1 Dec 2026, 22:5xZ (owner, via Bob 22:50Z): what is pending, in order
+Nothing is running and nothing is uncommitted; every worktree's `config.toml` is restored. The local world is loaded with fixture `j3-pemetaan-campur` (main stack); reset before any self-test.
+1. **The AR-C freeze walk, the moment Bob sends the sha** (after rows 5 and 7).
+   - G3 is built and shown red on 23868e95.
+   - C1, C1-approved, C2/R-1 and C6 are still to build; C5 stays a skeleton until Daisy's row 5 keys exist.
+   - Run locally first, then the CI dispatch through J7 (if the spend alarm allows; ask Bob).
+2. **Amend F §2 with Second Eye**, from the ⚠ box (`audit/79/F-UJI-JALAN.md`'s seven items).
+3. **Re-run F §2 / DEV-SETUP from zero** in a fresh worktree of main. Only a green re-run with a real passed count closes INVENTORY gap 2.
+   - **Done tonight on main 3db85b82** (DEV-SETUP §6, §9a; ba1a7dc4):
+     - `preflight.sh` RUN GREEN (1,535 passed, 0 failed, 1 justified skip F01-R04; plants 195/195; redcase PASS);
+     - the release crawl GREEN (14 personas, broken=0), with the two local fixes (remove siap's Mailpit; link the preinstalled Playwright).
+4. **Second Eye's row 5 captures:** fixture `j3-pemetaan-campur` (813b2fe2): Dimas Pratama, Pemetaan Awal 1 of 3, a certifying «Lulus.». Variants (a certifying «Belum lulus.», an open retake) are offered, waiting on his answer.
+5. **KB-D consolidation proposal** (what moves to main, evidence, workflow, guards, CI cost): after AR-C.
+
+## ~~Tomorrow (2 Dec)~~ (the order above supersedes it), set by Bob 15:30Z: the AR-C freeze walk comes FIRST the moment his sha arrives
 - **AR-C:** the walk plan is approved (Bob 12:07Z).
   - G3 is built (`audit/perjalanan/ar-c-periksa.mjs`, in J4 with `AUDIT_AR_C=1`). Its red-first proof is on 23868e95 (`audit/79/tangkapan/23868e95/ar-c-g3-merah-lokal/`).
   - Still to build: C1, C1-approved, C2/R-1 and C6. C5 stays a skeleton until Daisy's row 5 keys exist.
