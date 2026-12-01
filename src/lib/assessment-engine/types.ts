@@ -86,7 +86,7 @@ export type Outcome = {
   /** D2-R (R-h, 74b; Sharon §7.2): on a certifying result, the server's codes to read again (below the mark, and the gate's) */
   tujuan_ulang?: string[];
   /** D2-R (R-f): the attempt ordinal, fixed when the sitting started; null with no assignment */
-  percobaan_ke?: number | null;
+  readonly percobaan_ke?: number | null;
 };
 
 export type ReadingMapCard = {

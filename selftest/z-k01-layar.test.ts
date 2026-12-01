@@ -56,8 +56,10 @@ export const KATA_Z3A: Array<[string, string, string]> = [
     "last result {hasil} (target {target}): Not passed yet · an important question is not right yet"],
   ["kesempatan.baris.hasil_tak_diketahui", "hasil terakhir {hasil} (target {target}): belum dapat ditentukan",
     "last result {hasil} (target {target}): can't be decided yet"],
-  ["hasil.ulang_berjalan", "Uji Penguasaan ulang sedang berlangsung. Hasil yang tampil adalah hasil uji sebelumnya.",
-    "A Mastery Check retake is in progress. The result shown is from the earlier check."],
+  // RESTATED (AR-C row 2, Daisy's «Row 2» ece87871): the summary and the teacher's row have no ordinals, so they say the
+  // short sentence; the numbered hasil.ulang_berjalan is the result page's (ARC-C203)
+  ["hasil.ulang_berjalan_ringkas", "Kesempatan berikutnya sedang berjalan. Hasil yang tampil dari kesempatan sebelumnya.",
+    "The next attempt is in progress. The result shown is from the previous attempt."],
   // Sharon's C2 nit (Daisy accepted, via Bob 13:22Z): the teacher's objectives when the gate failed on a question with no objective
   ["mengajar.murid1.gerbang_tanpa_tujuan",
     "Soal penting yang belum tepat tidak terhubung ke tujuan pembelajaran mana pun, jadi tidak ada tujuan yang dapat ditunjukkan di sini. Lihat soalnya bersama murid.",
@@ -211,9 +213,9 @@ export const zK01LayarTests: SelfTest[] = [
         try { x = JSON.parse(r.out); } catch { /* reported below */ }
         for (const [i, locale] of (["id", "en"] as const).entries()) {
           const baris = [...(x[i] ?? "").matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((mm) => mm[1]);
-          const ber = t("hasil.ulang_berjalan" as never, "learner", { locale }), dh = t("hasil.dihitung_ulang" as never, "learner", { locale });
+          const ber = t("hasil.ulang_berjalan_ringkas" as never, "learner", { locale }), dh = t("hasil.dihitung_ulang" as never, "learner", { locale });
           const satu = baris.find((b) => b.includes("Bab 1")) ?? "", dua = baris.find((b) => b.includes("Bab 2")) ?? "", tiga = baris.find((b) => b.includes("Bab 3")) ?? "";
-          c.expect(satu.includes("data-ulang-berjalan") && satu.includes(ber.replace(/'/g, "&#x27;")), `(${locale}) the chapter with a retake open does not say hasil.ulang_berjalan`);
+          c.expect(satu.includes("data-ulang-berjalan") && satu.includes(ber.replace(/'/g, "&#x27;")), `(${locale}) the chapter with a retake open does not say hasil.ulang_berjalan_ringkas`);
           c.expect(dua.includes("data-dihitung-ulang") && !dua.includes("data-ulang-berjalan"), `(${locale}) the recalculated chapter does not carry the D14 marker alone (${dh.slice(0, 30)}…)`);
           c.expect(!tiga.includes("data-ulang-berjalan") && !tiga.includes("data-dihitung-ulang"), `(${locale}) an ordinary chapter carries a V2 or D14 line`);
           const empat = baris.find((b) => b.includes("Bab 4")) ?? "", lima = baris.find((b) => b.includes("Bab 5")) ?? "";
@@ -225,7 +227,7 @@ export const zK01LayarTests: SelfTest[] = [
       }
       c.expect(/\.\.\.\(alasanBelum\(outcome\) === "GERBANG" \? \{ gerbang: true \} : \{\}\)/.test(baca("src", "lib", "hasil-belajar.ts")), "the summary does not mark the gate case (alasanBelum)");
       c.expect(/\.\.\.\(t\.ulang_berjalan === true \? \{ ulangBerjalan: true \} : \{\}\)/.test(baca("src", "lib", "hasil-belajar.ts")), "the summary does not take ulang_berjalan from hasil_belajar_sesi_saya");
-      c.expect(/h\.ulangBerjalan \? <small className="pin-meta" data-ulang-berjalan="">\{s\("hasil\.ulang_berjalan"\)\}/.test(murid1), "the teacher's page does not say hasil.ulang_berjalan beside a finished result with a retake open");
+      c.expect(/h\.ulangBerjalan \? <small className="pin-meta" data-ulang-berjalan="">\{s\("hasil\.ulang_berjalan_ringkas"\)\}/.test(murid1), "the teacher's page does not say hasil.ulang_berjalan_ringkas beside a finished result with a retake open");
 
       // (f) the words, exactly
       for (const [k, id, en] of KATA_Z3A) {

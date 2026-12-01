@@ -51,9 +51,9 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
   // is open; the open retake's id is read by nothing here (Sharon: never outcome, map or review with it)
   if (!state.post_in_force) notFound();
   // a later attempt is open: this result is labelled as the earlier attempt's, with the way back to the test page
-  const ulangBerjalan = state.post_session !== null && state.post_session !== state.post_in_force && state.post_status !== "FINALIZED";
+  const terbuka = state.post_session !== null && state.post_session !== state.post_in_force && state.post_status !== "FINALIZED";
   // ARC-KATA §5 (L-56, L-57): an approved further attempt that waits is offered here, not described (percobaan_saya)
-  const disetujui = !ulangBerjalan && state.post_assignment ? await kesempatanSaya(state.post_assignment).catch(() => false) : false;
+  const disetujui = !terbuka && state.post_assignment ? await kesempatanSaya(state.post_assignment).catch(() => false) : false;
 
   // D2-R (R-h): the outcome first, because a certifying result (the sitting's captured purpose) discloses counts only:
   // its review is never asked for (the database refuses it too), and it is drawn by HasilBersertifikasi
@@ -85,6 +85,10 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
   await engine.noteResultSeen(db, state.post_in_force).catch(() => false);
   // D-085 M3 (W4): finishing is not mastering. The verdict is the session's own, from the mark sealed on it (D-088(b)).
   const target = ketuntasan(outcome);
+  // ARC-KATA §3: the numbered sentence needs both ordinals, the open attempt's (319's post_percobaan_ke, never its id) and
+  // this result's; with either missing nothing is said rather than a raw {m} or {n}
+  const ulangBerjalan = state.post_session !== null && state.post_session !== state.post_in_force && state.post_status !== "FINALIZED"
+    && typeof state.post_percobaan_ke === "number" && typeof outcome.percobaan_ke === "number";
   // Z K-01: below target by the gate alone says so, and «Pelajari lagi» also takes the missed must-be-right question's
   // objectives (never shown empty: an empty list draws nothing, and belum_gerbang reads right without one; C2)
   const ulang = target === "BELUM" && !bersertifikasi ? bagianUlang(outcome.per_domain, outcome.ambang, peta, pelajaran, outcome.tujuan_gerbang_kode ?? []) : [];
@@ -124,7 +128,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         {ulangBerjalan ? (
           <div className="pin-banner pin-attention" role="status" data-ulang-berjalan="">
             <Ikon nama="info" />
-            <p>{s("hasil.ulang_berjalan").replace("{n}", format.number(outcome.percobaan_ke ?? 0, locale))}</p>
+            <p>{s("hasil.ulang_berjalan").replace("{m}", format.number(state.post_percobaan_ke, locale)).replace("{n}", format.number(outcome.percobaan_ke, locale))}</p>
             <p><Link href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan_lanjut")}</Link></p>
           </div>
         ) : null}

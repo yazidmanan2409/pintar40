@@ -158,12 +158,14 @@ export type CycleState = {
   /** AR-C (C-1, migration 319): the sitting whose result is in force (the latest FINALIZED), or null. pre_session and
    *  post_session stay the latest BEGUN sitting, which a test page resumes; a result is read only from these two. */
   pre_in_force: string | null; post_in_force: string | null;
+  /** AR-C (Sharon's ruling (a) on ARC-KATA §3): the latest begun Uji Penguasaan sitting's own ordinal, a count only. */
+  readonly post_percobaan_ke: number | null;
 };
 
 export async function cycleState(db: EngineClient, learningAssignmentId: string): Promise<CycleState> {
   const r = rows<CycleState>(await call(db, "my_cycle_state", { p_learning_assignment: learningAssignmentId }));
   return r[0] ?? { pre_assignment: null, pre_session: null, pre_status: null,
-                   post_assignment: null, post_session: null, post_status: null, pre_in_force: null, post_in_force: null };
+                   post_assignment: null, post_session: null, post_status: null, pre_in_force: null, post_in_force: null, post_percobaan_ke: null };
 }
 
 /**

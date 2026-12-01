@@ -3468,6 +3468,7 @@ export type HleEvent =
   | "kesempatan.baris.hasil_gerbang"
   | "kesempatan.baris.hasil_tak_diketahui"
   | "hasil.ulang_berjalan"
+  | "hasil.ulang_berjalan_ringkas"
   | "mengajar.murid1.gerbang_tanpa_tujuan"
   | "akun.tinggal.galat.account_last_school_admin"
   | "hasilbelajar.gerbang";
@@ -8334,7 +8335,10 @@ const table: Table = {
   "mengajar.ulang.tak_diketahui": { default: "Hasilnya belum dapat ditentukan.", en: "The result can't be decided yet." },
   "kesempatan.baris.hasil_gerbang": { default: "hasil terakhir {hasil} (target {target}): Belum lulus · soal penting belum tepat", en: "last result {hasil} (target {target}): Not passed yet · an important question is not right yet" },
   "kesempatan.baris.hasil_tak_diketahui": { default: "hasil terakhir {hasil} (target {target}): belum dapat ditentukan", en: "last result {hasil} (target {target}): can't be decided yet" },
-  "hasil.ulang_berjalan": { default: "Uji Penguasaan ulang sedang berlangsung. Hasil yang tampil adalah hasil uji sebelumnya.", en: "A Mastery Check retake is in progress. The result shown is from the earlier check." },
+  // AR-C (Daisy's ARC-KATA §3; L-54): the result page, with both ordinals ({m} the open attempt's, {n} the result's)
+  "hasil.ulang_berjalan": { default: "Kesempatan ke-{m} sedang berjalan. Hasil di bawah ini dari Kesempatan ke-{n}.", en: "Attempt {m} is in progress. The result below is from Attempt {n}." },
+  // AR-C (Daisy's «Row 2», ece87871): where there are no ordinals (Hasil Belajar's chapter row, the teacher's learner page)
+  "hasil.ulang_berjalan_ringkas": { default: "Kesempatan berikutnya sedang berjalan. Hasil yang tampil dari kesempatan sebelumnya.", en: "The next attempt is in progress. The result shown is from the previous attempt." },
   // Sharon's C2 nit (Daisy accepted, via Bob 13:22Z): the teacher's objectives, the gate failed on a question with no objective
   "mengajar.murid1.gerbang_tanpa_tujuan": { default: "Soal penting yang belum tepat tidak terhubung ke tujuan pembelajaran mana pun, jadi tidak ada tujuan yang dapat ditunjukkan di sini. Lihat soalnya bersama murid.", en: "The important question that is not right yet is not linked to any learning objective, so no objective can be shown here. Go over the question with the student." },
   // Z8 item 8 (Daisy e53c612e, via Bob 13:22Z): the closure refused, the last usable school administrator; names no school

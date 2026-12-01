@@ -155,7 +155,7 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
                     })() : null}
                     {/* Z V2 (R-22): a retake under way, said neutrally; the figure is this finished result's. Daisy's Z3-A
                         verdict C-2: after the verdict, a secondary status; the finished result keeps its verdict */}
-                    {h.ulangBerjalan ? <small className="pin-meta" data-ulang-berjalan="">{s("hasil.ulang_berjalan")}</small> : null}
+                    {h.ulangBerjalan ? <small className="pin-meta" data-ulang-berjalan="">{s("hasil.ulang_berjalan_ringkas")}</small> : null}
                     {/* D-085 M3 (J5.12): under the target on this class's Uji Penguasaan, the teacher may give material back */}
                     {/* ... nor «Beri ulang»: giving material back because of a mistaken assessment repeats the mistake */}
                     {/* Z K-01: every result whose verdict is «belum mencapai target», the gate included; a gate not known keeps it */}
