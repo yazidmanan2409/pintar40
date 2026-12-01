@@ -343,3 +343,31 @@ The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» 
 - **The fix:** the count is one unit (`white-space: nowrap` on «6 dari 6 soal»). The line may break only after «·», and at 320 it fits whole anyway.
 
 **Verdict:** row 2 PASSES as soon as r6-hasil-belajar-l14 at 390 and 320 shows the count whole. Nothing else needs recapturing.
+
+## §9 settled for row 4 (Second Eye 04:28Z), 1 Dec 04:36Z
+
+**1. Two helpers, one per intent.** Second Eye's proposal is right.
+- **`format.durasi` stays** for waits (DAISY-13): rounded up and spelled out, so a wait is never shown shorter than it is.
+- **New `format.sisa`** for time left. It is what §9's «duration rule» means, and it rounds down, so it never promises time that isn't there:
+  - under 1 minute: «kurang dari 1 menit» / «less than 1 min» (never «0 menit»);
+  - under 60 minutes: «{n} menit» / «{n} min»;
+  - under 48 hours: «{n} jam» / «{n} h»;
+  - otherwise: «{n} hari» / «{n} day» when n = 1, else «{n} days».
+- **Placeholder name:** the `{durasi}` in §9's keys is filled by `format.sisa`.
+
+**2. The time-left family, confirmed in these words.** Each key moves from «{n} menit» to `{durasi}` = `format.sisa`:
+
+| Key | ID | EN |
+|---|---|---|
+| `atur.meta.sisa` | «sisa {durasi}» | «{durasi} left» |
+| `atur.meta.ditahan` | «Ditahan · sisa {durasi}» | «On hold · {durasi} left» |
+| `sync.lanjut_sisa` | «Lanjutkan · sisa {durasi}» | «Continue · {durasi} left» |
+| `pengerjaan.dilepas_henti` | «Asesmen ini ditahan selama penghentian. Sisa waktu Anda: {durasi}.» | «This assessment was held during the stop. Your time left: {durasi}.» |
+| `atur.lanjut.arti` | «Murid melanjutkan dengan sisa waktu yang tersimpan, {durasi}. Waktu tidak ditambah.» | «The student continues with the preserved time, {durasi}. No time is added.» |
+
+- **These stay in minutes**, because they are an amount added, not time left: `atur.waktu.menit`, `atur.waktu.tanya`, `atur.waktu.ok`, `sync.waktu_ditambah`.
+- **Suggested plants:**
+  - 259191 minutes gives «sisa 179 hari»;
+  - 59 seconds gives «kurang dari 1 menit»;
+  - 1 day 23 hours 59 minutes gives «47 jam»;
+  - in EN, 1 day gives «1 day».
