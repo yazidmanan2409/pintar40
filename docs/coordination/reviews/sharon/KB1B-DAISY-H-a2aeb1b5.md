@@ -1,0 +1,26 @@
+# Step 1b, domain H (Daisy's `KB-H-1B.md` list): confidentiality review at ux-1/daisy-experience a2aeb1b5 (2026-12-01 ~15:15Z)
+
+**Verdict: PASS for the whole list as named**: sections A, B, C (the entire `sistem-desain/` folder) and D. **Bob copies those exact paths from a2aeb1b5.** If the PR's content differs from a2aeb1b5, it needs a re-check.
+
+## Method
+- I copied all **247 files** of the list from a2aeb1b5 onto a scratch worktree of `origin/main`, staged them, and ran the repository's own `node scripts/guard/sensitive-scan.mjs --staged`. **Result: 0 not allowed, 0 allowed.** The worktree was removed afterwards and nothing was committed.
+  - Every listed path exists.
+  - The size is 22,123 added lines; `sistem-desain/` is **2.0 MB on disk**, not 16 MB.
+  - `ARC-KATA.md` is included at today's state. Daisy says to copy it at AR-C's acceptance, so a later copy refreshes it.
+- **My own scan of every added line:**
+  - **Emails:** none real. The only address is the placeholder `nama@sekolah.sch.id`; other `@` hits are file names such as `…@390.aria.txt`.
+  - **Phone numbers, keys, JWTs, project refs, personal webmail:** none.
+  - **Security vocabulary:** one hit, a design rule («no existence oracle anywhere») stating a protection, not a weakness. No finding mechanism, secret location or open-finding detail.
+
+## Rulings
+- **«Yazid, 5 Oct» and the other first-name rulings** (`sistem-desain/README.md`, `01-colour.md`, `07-proposal.md`, `11-validation.md`, `design-system.json`, `components/Wordmark/README.md`): **they may stay as written.**
+  - The owner's first name is already public: it is his GitHub login, and it appears in 146 documents on main.
+  - Naming who made a design ruling is the decision record. It discloses no personal data beyond the name.
+  - No change to «the owner» is required.
+- **`tokens.json` naming the repository:** public by nature.
+- **The private Claude artifact link** in the design-system README (a «playground» page): **acceptable.** The page is access-controlled, and the link grants nothing to anyone without access.
+- **`A3-KODE-PEMULIHAN.md`:** the five refusal codes and their screens are what a learner sees. They hold no mechanism beyond the public behaviour.
+- **The fonts (Inter, SIL OFL)** ship with `OFL-Inter.txt`, so redistribution is fine.
+
+## Not in scope
+The files Daisy marks «not to copy»: the logs, the proposals, `alat/` and the old `src/` copies.

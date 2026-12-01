@@ -1,6 +1,6 @@
 # PINTAR Knowledge Base: start here
 
-**Status: DRAFT STRUCTURE (Bob, 1 Dec 2026).** Domain pages are being filled by their owners; see §4.
+**Status: IN COMPLETION (Bob, 1 Dec 2026).** All ten domain pages exist. One gap stays open: the setup runbook (F §2) failed parts of its test-drive and is being amended. Remaining: the restricted repository (the owner), then Sol's two assessments.
 
 ## What this is
 
@@ -31,6 +31,13 @@ PINTAR belongs to its mission. It must never depend on one person, AI or provide
 | H | [Design and human experience](H-experience.md) | Daisy |
 | I | [Roadmap and outstanding work](I-roadmap.md) | Bob |
 | J | [Engineering lessons and common causes](J-lessons.md) | Bob |
+
+### Reference pages (cross-domain)
+
+- [ARCHITECTURE-OVERVIEW.md](ARCHITECTURE-OVERVIEW.md): orientation to main as it stands.
+- [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md): when evidence is enough, and the three outcomes.
+- [JOBS-AND-SERVICES.md](JOBS-AND-SERVICES.md): scheduled jobs (including which are switched off) and external services.
+- [history/](history/): records of how PINTAR came to be, such as the brief that began 4.0.
 
 ## 3 · Status words: never interchangeable
 

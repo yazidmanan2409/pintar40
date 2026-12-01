@@ -165,6 +165,16 @@ Additionally:
     - **no history rewrite is authorised.**
 
     **The sweep's limits, as recorded:** it covered every branch, commit and text blob, deleted files included. It **did not** examine pull-request refs, forks, comments, Actions logs and artifacts, binary files, home addresses, or generic high-entropy strings. **Those sources are unexamined, not verified clean.**
+  - **Owner decisions, 1 Dec (~15:20Z):**
+    - **Scanner email rule:** approved as Sharon's narrowly scoped correction:
+      - the allow-list entry is scoped to the two functional files;
+      - GitHub's no-reply addresses are allowed;
+      - nothing broader.
+
+      The optional CI author-email check (a workflow change) is **deferred until there is demonstrated need**.
+    - **Safeguarding (KB-B):** the outline is approved. **A named safeguarding contact and an alternate are required before a school activates sensitive reporting** (the owner's recommendation, carried into the policy). It is finalised with Dr Gladys's educational input and appropriate legal advice.
+    - **The restricted repository (KB-A):** proceed as agreed.
+    - **The backup and recovery jobs** (PR-4, PR-5, PR-6 and PR-27) stay explicitly visible as production-readiness conditions. **Documenting that they exist is never confirmation that they operate.**
   - **KB-B · Learner-safeguarding policy:** approved for preparation. Sharon leads, with Daisy's contribution and Dr Gladys's educational input. It covers:
     - institutional responsibilities;
     - confidentiality;

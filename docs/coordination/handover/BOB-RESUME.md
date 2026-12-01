@@ -1,3 +1,5 @@
+> **Historical (1 Dec 2026).** This is an older resume record. The current state is `docs/knowledge-base/HANDOVER.md`. The text below is unchanged.
+
 # Bob: resume note (updated 1 Oct, TEAM PAUSE by Yazid)
 
 This note is for a fresh session picking up Bob's lane. Read it first, then the board and the decisions on `origin/claude/awesome-rubin-bqxp6p` (`docs/coordination/BOARD.md`, `DECISIONS.md`) and `briefs/BOB.md`.
