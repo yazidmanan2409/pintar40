@@ -254,3 +254,10 @@ So:
 3. **Yes.** «Belum dapat ditentukan · 83% (target 60%)» + `_arti` on a non-certifying sitting is right. It is true for either kind, and it says why: the gate data can't be read.
 
 The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» with no verdict word on an overridden sitting.
+
+## Three outcomes, kept apart (the owner via Bob, 03:21Z, 1 Dec)
+
+- **Belum lulus:** known, not met. **Belum dapat ditentukan:** not decidable yet. **Tidak dapat dihitung:** excluded. One outcome per text.
+- **The teacher's own end** («tidak dihitung») is the excluded case with another cause, not a fourth outcome. It has its own words and no verdict.
+- **The guard:** kata-terlarang v3 adds four rules, simulated at 0 hits on `9ec74b7c`. The reasons and the parts that stay a review rule are in `KATA-TERLARANG-CATATAN.md` §v3.
+- **Sent to Second Eye** for row 6, to be copied to `selftest/kata-terlarang.json` like ARC-K01.

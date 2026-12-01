@@ -32,3 +32,35 @@
 - **Second Eye found it:** v1's pattern was case-sensitive, so it missed «Penilaian satu soal …». Its two allowlisted keys start with a capital, so the exceptions guarded nothing, and any other capitalised use would have passed unseen.
 - **The fix:** `"flags": "i"`. On main the rule now matches exactly three keys: `hasil.dikoreksi` (fixed by AR-C) and the two allowlisted keys, which become real exceptions.
 - **The lesson, for every future rule:** a rule about a phrase that can start a sentence carries `"i"`.
+
+## v3 (1 Dec): the three outcomes stay apart (the owner, via Bob 03:21Z)
+
+**The rule.** PINTAR has three different outcomes, and one text names only one of them:
+
+| Words | Meaning | Who may use it |
+|---|---|---|
+| «Belum lulus» / «Not passed yet» | A **known** outcome: the attempt was assessed and did not meet the bar. | Certifying verdicts only (`siklus.putusan.BELUM`, `hasil.belum_lulus`, `sertifikat.fakta.keputusan.BELUM`). It never hedges. |
+| «Belum dapat ditentukan» / «Can't be decided yet» | **No** outcome yet: the data needed to decide is missing or unreadable. | The undetermined keys. It is never told as a failure. A reason may follow, for example `gerbang_tak_diketahui`. |
+| «Tidak dapat dihitung» / «Can't be counted» | The result is **excluded**, for an integrity reason. | `mengajar.baris.tidak_dihitung`. It carries no verdict word. |
+
+**Why.**
+- A learner or parent who reads «Belum lulus» when the truth is «we could not decide» is told they failed when they did not. That is a fairness harm and a complaint waiting to happen.
+- A teacher who reads «Belum dapat ditentukan» when the result was excluded may wait for a decision that will never come.
+- A sentence that names two outcomes («belum lulus … belum dapat ditentukan») contradicts itself.
+
+**The teacher's own end** («tidak dihitung, tidak memakai kesempatan»: `atur.*.tidak_dihitung`, `siklus.kartu.tidak_dihitung`, `sync.diakhiri_guru_tidak_dihitung`):
+- This is **not** a fourth outcome. It is the excluded case, with a different cause (the teacher's choice, not integrity).
+- It keeps its own words because the cause matters to the learner: it does not use up an attempt.
+- It follows the same guard: no verdict word beside it.
+
+**The mechanical guard: four rules, all with `"i"`.**
+- **`tiga-hasil-satu-teks`** (every key): no text holds two of the three phrases, in either language.
+- **`tak-tentu-bukan-gagal`** (the undetermined keys): no «belum lulus / not passed» and no «tidak dapat dihitung / can't be counted».
+- **`tidak-dihitung-tanpa-putusan`** (the excluded keys, both causes): no «lulus», «passed», «mencapai target», «reached the target», «ditentukan» or «decided».
+- **`belum-lulus-pasti`** (the not-passed keys): no «ditentukan», «decided», «dihitung» or «counted».
+
+**Simulated on `ar79/ar-c` hle:** 0 hits on all four. The plant «Belum lulus · belum dapat ditentukan» trips `tiga-hasil-satu-teks`.
+
+**What a script can't see**, which stays a review rule for every later batch:
+- **A new key for one of the three outcomes must join the right scope.** Its author adds the key to `lingkup` in the same change; I check this at each word review.
+- **Screens:** a page must not show two outcomes for the same attempt, even when each string is clean on its own. I judge this on captures.
