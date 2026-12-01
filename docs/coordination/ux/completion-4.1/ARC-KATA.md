@@ -317,3 +317,16 @@ The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» 
 - **It is not one of the three outcomes:** no verdict, not excluded, not undecided.
   - kata-terlarang v3.1 adds `tanpa-hasil-resmi-netral`: no «dihitung / counted / lulus / passed / ditentukan / decided / target» on this key.
   - «Tidak dapat dihitung» stays reserved for the L-134 signal (`dihitung = false`), as Sharon ruled.
+
+## R2-B settled (Sharon 03:33Z via Second Eye 03:37Z), 1 Dec 03:42Z
+
+- **My correction:** R2-B's premise was wrong. `tujuan_belum_tercapai` reads only `scoped_official_*` (OFFICIAL evidence), so an overridden sitting never feeds the list. Per objective, the list already comes from the latest sitting that counts. I read the `finalized_at` ordering without the view it runs over.
+- **What remains true:** when the latest sitting doesn't count, the lead «Dari Uji Penguasaan terakhir …» points the teacher at the wrong sitting.
+- **My choice: (b), a lead without an ordinal.** No change to the database's shape.
+  - The list can draw on more than one sitting, so naming one «Kesempatan ke-{n}» would be untrue as well as costly.
+- **`mengajar.murid1.tujuan_arti_dari` is retired before it was built.**
+- **New key `mengajar.murid1.tujuan_arti_dihitung`,** shown only when the latest sitting doesn't count (the L-134 signal or no official result) and an earlier one does:
+  - ID: «Dari Uji Penguasaan murid ini di kelas ini yang dihitung: tujuan yang belum tercapai, termasuk tujuan dari soal penting yang belum tepat. Ini yang perlu dipelajari lagi, bukan penilaian atas muridnya.»
+  - EN: «From this learner's Mastery Checks in this class that count: the objectives not reached yet, including those from important questions not right yet. This is what to study again, not a judgement of the learner.»
+- **Otherwise:** `tujuan_arti` stays as it is. `tujuan_tidak_dihitung` is unchanged.
+- **Word check:** v3.1 gives 0 hits on these words.
