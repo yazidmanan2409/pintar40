@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| Step 1b, domain H (Daisy's KB-H-1B list, 247 files incl. sistem-desain) | **PASS** (the first-name rulings may stay) | ux-1/daisy-experience a2aeb1b5 | KB1B-DAISY-H-a2aeb1b5.md |
 | KB-B: learner-safeguarding policy | OUTLINE for the owner to confirm; needs Dr Gladys, Daisy and counsel | n/a | drafts/KB-B-SAFEGUARDING-OUTLINE.md |
 | KB-E (ii): the scanner personal-email rule | SPECIFIED (path-scoped allow-list entry; GitHub no-reply allowed; R1–R5); Sharon reviews the build | n/a | SCANNER-EMAIL-RULE-SPEC.md |
 | **End of day, 1 Dec** | Every pushed row has a verdict; open items listed with owners; the AR-C staging set is current | ar79/ar-c 8f063ff9 | END-OF-DAY-2026-12-01.md |
