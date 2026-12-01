@@ -8,6 +8,8 @@
 --   * and 'zona' = institutions.zona_waktu of the sitting's own school (assessment_sessions.institution_id; WIB, WITA or
 --     WIT), so that time is written on the school's clock, never a hard-coded WIB (L-121).
 --   * NEVER closure_by_person_id or closure_reason: the learner is told how, never why (20270114100000:118-119).
+--   * L-163 (Bob, 1 Dec 07:06Z; Sharon MET 07:14Z): daftar_pengerjaan's izin_belum_dipakai is true only while no sitting
+--     of the learner's is open, so an open sitting's own state wins over an approved attempt not yet used.
 --   * The body is pg_get_functiondef at the base head (restated by 20270128140000, which asks sesi_disisihkan_bagi_saya,
 --     AR-B L-134 F2), with the one key added. Same signature and return type: create or replace.
 --   * ADR-0021: (re)creating a function grants EXECUTE to PUBLIC; the explicit grant is restored and asserted below.

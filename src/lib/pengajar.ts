@@ -991,7 +991,9 @@ export function namaInstrumen(mode: string, judul: string | null, kata: () => st
  * AR-C §4 (Daisy's ARC-KATA §4; L-43, L-55; Sharon's ruling (b)): which of a learner's finalised sittings in this class
  * is the result in force, as the database says it (berlaku_murid_kelas, by sesi_berlaku): ids and ordinals only.
  */
-export type BarisBerlaku = { assessment_assignment_id: string; mode: string; session_id: string; percobaan_ke: number | null; berlaku: boolean; bersertifikasi?: boolean };
+export type BarisBerlaku = { assessment_assignment_id: string; mode: string; session_id: string; percobaan_ke: number | null; berlaku: boolean; bersertifikasi?: boolean;
+  /** Sharon C-B2: whether THIS sitting can be counted (not set aside by an integrity review), the sitting's own word */
+  dapat_dihitung?: boolean };
 /** A sitting the read lists that has no learner.result row: its id and ordinal, nothing else. Sharon's C-RW1: it is
  *  «Tidak dapat dihitung» (tidakDihitung) only where the database's L-134 signal names it (daftar_pengerjaan.dihitung =
  *  false, an integrity review's set-aside); otherwise it has no official result (tanpaBukti: a non-official channel,
@@ -1008,8 +1010,7 @@ export type KelompokHasil = { tugas: string; berlaku: DenganHasil | TanpaHasil; 
  * «tidak dapat dihitung», and never promotes an earlier attempt (L-134). A failed read (null) groups nothing and claims
  * nothing; a result the read does not list stays a plain row. Pure, so a test drives exactly what the page shows.
  */
-export function kelompokHasil(daftar: readonly HasilResmi[], berlaku: readonly BarisBerlaku[] | null,
-  takTerhitung: ReadonlySet<string> = new Set()): { uji: KelompokHasil[]; lain: HasilResmi[] } {
+export function kelompokHasil(daftar: readonly HasilResmi[], berlaku: readonly BarisBerlaku[] | null): { uji: KelompokHasil[]; lain: HasilResmi[] } {
   if (!berlaku) return { uji: [], lain: [...daftar] };
   const perSesi = new Map(daftar.map((h) => [h.sesi, h]));
   const dipakai = new Set<string>();
@@ -1017,7 +1018,9 @@ export function kelompokHasil(daftar: readonly HasilResmi[], berlaku: readonly B
     dipakai.add(b.session_id);
     const h = perSesi.get(b.session_id);
     if (h) return { ...h, percobaanKe: b.percobaan_ke, bersertifikasi: b.bersertifikasi };
-    return takTerhitung.has(b.session_id)
+    // Sharon C-B2 (09:39Z): «Tidak dapat dihitung» from the sitting's own dapat_dihitung (berlaku_murid_kelas), for the one
+    // in force and every earlier attempt alike; never from the latest-begun row's
+    return b.dapat_dihitung === false
       ? { sesi: b.session_id, percobaanKe: b.percobaan_ke, tidakDihitung: true }
       : { sesi: b.session_id, percobaanKe: b.percobaan_ke, tanpaBukti: true };
   };
@@ -1088,18 +1091,16 @@ export async function catatanMurid(kelasId: string, institusi: string, orang: st
   type BarisSegel = { id: string; pass_mark: number | string | null; learning_assignment_id: string | null; learning_assignments: { status: string } | null };
   const segel = new Map(rows<BarisSegel>(segelData).map((x) => [x.id, x.pass_mark == null ? null : Number(x.pass_mark)]));
   const tutup = new Set(rows<BarisSegel>(segelData).filter((x) => x.learning_assignment_id && x.learning_assignments?.status !== "ACTIVE").map((x) => x.id));
-  // AR-B L-134: whether this learner's latest hand-in counts is the database's word (daftar_pengerjaan), the one authority;
-  // AR-C C-RW1 (Sharon): the same signal, by the sitting it names, is the only source of «Tidak dapat dihitung» below
-  const takTerhitung = new Set<string>();
+  // AR-B L-134: whether this learner's latest hand-in counts is the database's word (daftar_pengerjaan), the one authority
+  // for the record's per-assignment line; the grouped results take each sitting's own word (berlaku_murid_kelas.dapat_dihitung)
   const tidakDihitung = Object.fromEntries(await Promise.all(tugas.map(async (x) => {
     const baris = (await daftarPengerjaan(kelasId, x.id))?.find((b) => b.person_id === orang);
-    if (baris?.sesi_id && tidakDapatDihitung(baris)) takTerhitung.add(baris.sesi_id);
     return [x.id, baris ? tidakDapatDihitung(baris) : false] as const;
   })));
   // AR-C §4 (Sharon's ruling (b)): which sitting is in force is the database's word; a failed read groups nothing
   const { data: berlakuData, error: berlakuGalat } = await c.rpc("berlaku_murid_kelas", { p_class: kelasId, p_learner: orang });
   const catatan = susunCatatan(orang, tugas.map((x) => ({ ...x, batas: segel.get(x.id) ?? null, tertutup: tutup.has(x.id) })), rows<SesiMurid>(sesiData), hasil, tidakDihitung);
-  return { ...catatan, kelompok: kelompokHasil(catatan.daftarHasil, berlakuGalat ? null : rows<BarisBerlaku>(berlakuData), takTerhitung) };
+  return { ...catatan, kelompok: kelompokHasil(catatan.daftarHasil, berlakuGalat ? null : rows<BarisBerlaku>(berlakuData)) };
 }
 
 type SesiMurid = { id: string; assessment_assignment_id: string; person_id: string; status: string; finalized_at?: string | null };

@@ -199,13 +199,16 @@ export const arcC2Tests: SelfTest[] = [
         const w = kata(k);
         c.expect(w.default === id && w.en === en, `${k} reads «${w.default}» / «${w.en}»; Daisy's §4: «${id}» / «${en}»`);
       }
-      type Baris = { assessment_assignment_id: string; mode: string; session_id: string; percobaan_ke: number | null; berlaku: boolean };
+      type Baris = { assessment_assignment_id: string; mode: string; session_id: string; percobaan_ke: number | null; berlaku: boolean; dapat_dihitung?: boolean };
       type Kelompok = { tugas: string; berlaku: { sesi: string; percobaanKe: number | null; tidakDihitung?: boolean; tanpaBukti?: boolean }; sebelumnya: Array<{ sesi: string; percobaanKe: number | null; tidakDihitung?: boolean; tanpaBukti?: boolean }> };
-      const ajar = await import("../src/lib/pengajar").catch(() => null) as null | { kelompokHasil?: (d: unknown[], b: Baris[] | null, takTerhitung?: ReadonlySet<string>) => { uji: Kelompok[]; lain: Array<{ sesi: string }> } };
+      const ajar = await import("../src/lib/pengajar").catch(() => null) as null | { kelompokHasil?: (d: unknown[], b: Baris[] | null) => { uji: Kelompok[]; lain: Array<{ sesi: string }> } };
       const kelompokHasil = ajar?.kelompokHasil;
       if (c.expect(typeof kelompokHasil === "function", "pengajar.kelompokHasil (the teacher's grouping by the result in force) is missing") && kelompokHasil) {
         const h = (sesi: string, mode = "POST_TEST") => ({ sesi, mode, penguasaan: 0.5, judul: "Uji", batas: 0.6, dihitungUlang: false, asli: null, alasan: null, gerbang: true });
-        const b = (session_id: string, percobaan_ke: number, berlaku: boolean, mode = "POST_TEST", aa = "A"): Baris => ({ assessment_assignment_id: aa, mode, session_id, percobaan_ke, berlaku });
+        // RESTATED (Sharon C-B2, 09:39Z): the L-134 signal is each sitting's own (berlaku_murid_kelas.dapat_dihitung), no longer
+        // a set taken from daftar_pengerjaan's latest-begun row; same cases, same expectations
+        const b = (session_id: string, percobaan_ke: number, berlaku: boolean, mode = "POST_TEST", aa = "A", dapat = true): Baris =>
+          ({ assessment_assignment_id: aa, mode, session_id, percobaan_ke, berlaku, dapat_dihitung: dapat });
         // RESTATED (Sharon's C-RW1, 03:15Z): «Tidak dapat dihitung» (!) only where the database's L-134 signal names the
         // sitting (daftar_pengerjaan.dihitung = false); no learner.result row and no signal (a non-official channel, INV-20)
         // is «no official result» (?), never «Tidak dapat dihitung»
@@ -213,27 +216,27 @@ export const arcC2Tests: SelfTest[] = [
         const ringkas = (r: { uji: Kelompok[]; lain: Array<{ sesi: string }> }) =>
           r.uji.map((k) => `${k.tugas}:${k.berlaku.sesi}/${k.berlaku.percobaanKe}${tanda(k.berlaku)}[${k.sebelumnya.map((x) => `${x.sesi}/${x.percobaanKe}${tanda(x)}`).join(",")}]`).join(";")
           + `|${r.lain.map((x) => x.sesi).join(",")}`;
-        const kasus: Array<[unknown[], Baris[] | null, string, string, ReadonlySet<string>?]> = [
+        const kasus: Array<[unknown[], Baris[] | null, string, string]> = [
           [[h("u1"), h("u2"), h("p1", "PRE_TEST")], [b("u2", 2, true), b("u1", 1, false)], "A:u2/2[u1/1]|p1", "two finalised attempts: attempt 2 in force, attempt 1 folded under it; the Pemetaan Awal as before"],
           [[h("u1")], [b("u1", 1, true)], "A:u1/1[]|", "THE PINNED CASE, a retake open: attempt 1 is in force, nothing folded"],
-          [[h("u1")], [b("u2", 2, true), b("u1", 1, false)], "A:u2/2![u1/1]|", "L-134, the overridden sitting in force (no learner.result row, the database's signal names it): it stays in force, «Tidak dapat dihitung», and attempt 1 is never promoted", new Set(["u2"])],
-          [[h("u1")], [b("u2", 2, true), b("u1", 1, false)], "A:u2/2?[u1/1]|", "C-RW1: the sitting in force with no learner.result row and NO L-134 signal (a non-official channel): «no official result», never «Tidak dapat dihitung»; attempt 1 is never promoted", new Set()],
-          [[h("u2")], [b("u2", 2, true), b("u1", 1, false)], "A:u2/2[u1/1?]|", "C-RW1: an earlier attempt with no row and no signal is «no official result» too", new Set()],
+          [[h("u1")], [b("u2", 2, true, "POST_TEST", "A", false), b("u1", 1, false)], "A:u2/2![u1/1]|", "L-134, the overridden sitting in force (no learner.result row, the database's signal names it): it stays in force, «Tidak dapat dihitung», and attempt 1 is never promoted"],
+          [[h("u1")], [b("u2", 2, true), b("u1", 1, false)], "A:u2/2?[u1/1]|", "C-RW1: the sitting in force with no learner.result row and NO L-134 signal (a non-official channel): «no official result», never «Tidak dapat dihitung»; attempt 1 is never promoted"],
+          [[h("u2")], [b("u2", 2, true), b("u1", 1, false)], "A:u2/2[u1/1?]|", "C-RW1: an earlier attempt with no row and no signal is «no official result» too"],
           [[h("u1"), h("u2")], null, "|u1,u2", "the read failed: nothing is grouped or called in force; the rows as before"],
           [[h("u1"), h("x9")], [b("u1", 1, true)], "A:u1/1[]|x9", "a result the read does not list (another class) stays a plain row"],
         ];
-        for (const [d, br, mau, apa, takTerhitung] of kasus) {
+        for (const [d, br, mau, apa] of kasus) {
           let dapat = "";
-          try { dapat = ringkas(kelompokHasil(d, br, takTerhitung ?? new Set())); } catch (e) { dapat = `threw ${(e as Error).message}`; }
+          try { dapat = ringkas(kelompokHasil(d, br)); } catch (e) { dapat = `threw ${(e as Error).message}`; }
           c.expect(dapat === mau, `${apa}: «${dapat}» (expected «${mau}»)`);
         }
       }
       const ajarSrc = baca("src/lib/pengajar.ts");
       c.expect(/c\.rpc\("berlaku_murid_kelas", \{ p_class: kelasId, p_learner: orang \}\)/.test(ajarSrc) && /kelompok: kelompokHasil\(/.test(ajarSrc),
         "the teacher's record does not read berlaku_murid_kelas, or does not group by it");
-      // C-RW1: the signal is the database's, per sitting: daftar_pengerjaan's latest sitting (sesi_id) where it does not count
-      c.expect(/takTerhitung\.add\(baris\.sesi_id\)/.test(ajarSrc) && /tidakDapatDihitung\(baris\)/.test(ajarSrc)
-        && /kelompokHasil\(catatan\.daftarHasil, berlakuGalat \? null : rows<BarisBerlaku>\(berlakuData\), takTerhitung\)/.test(ajarSrc),
+      // C-RW1, restated by Sharon C-B2 (09:39Z): the signal is the database's, per sitting: berlaku_murid_kelas.dapat_dihitung
+      c.expect(/b\.dapat_dihitung === false/.test(ajarSrc) && !/takTerhitung/.test(ajarSrc)
+        && /kelompokHasil\(catatan\.daftarHasil, berlakuGalat \? null : rows<BarisBerlaku>\(berlakuData\)\)/.test(ajarSrc),
         "the teacher's record does not take «Tidak dapat dihitung» from the database's L-134 signal (daftar_pengerjaan, per sitting)");
       const murid = baca("src/app/mengajar/[kelas]/murid/[orang]/page.tsx");
       c.expect(/data-hasil-berlaku=""[\s\S]{0,300}mengajar\.kesempatan\.berlaku/.test(murid), "the teacher's page does not label the row in force «Hasil yang berlaku»");

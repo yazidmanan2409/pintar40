@@ -157,7 +157,7 @@ update public.client_rpc_registry
 -- berlaku_murid_kelas: the teacher's read of the result in force among a learner's finalised sittings in one class.
 create function public.berlaku_murid_kelas(p_class uuid, p_learner uuid)
 returns table (assessment_assignment_id uuid, mode public.assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean,
-               bersertifikasi boolean)
+               bersertifikasi boolean, dapat_dihitung boolean)
 language plpgsql stable security definer set search_path = public, pg_temp as $function$
 declare
   v_me uuid; v_inst uuid; v_jalur uuid[]; v_cat text; v_aud public.app_role[];
@@ -199,12 +199,20 @@ begin
   return query
     select s.assessment_assignment_id, s.mode, s.id, s.percobaan_ke,
            s.id is not distinct from public.sesi_berlaku(p_learner, s.learning_assignment_id, s.mode),
-           s.bersertifikasi
+           s.bersertifikasi,
+           -- Sharon C-B2 (09:39Z): whether THIS sitting can be counted (an integrity review's set-aside, AR-B L-134), per
+           -- sitting, so the teacher's label is the sitting's own and never the latest-begun row's
+           not public.sesi_disisihkan_bagi_saya(s.id)
       from public.assessment_sessions s
      where s.person_id = p_learner
        and s.institution_id = v_inst
        and s.class_node_id = p_class
        and s.status = 'FINALIZED'
+       -- Sharon C-B1 (09:39Z): only sittings in a learning context this reader may see: never a professional-learning
+       -- release (as daftar_pengerjaan refuses one), and the same context rule the official views read
+       and not exists (select 1 from public.learning_assignments la
+                         where la.id = s.learning_assignment_id and public.release_is_professional(la.plp_release_id))
+       and public.row_in_learning_context(s.plp_release_id)
      order by s.assessment_assignment_id, s.mode, s.finalized_at desc nulls last, s.created_at desc;
 end $function$;
 revoke all on function public.berlaku_murid_kelas(uuid, uuid) from public, anon;
@@ -214,8 +222,9 @@ insert into public.client_rpc_registry (function_name, exposure, note, authoriza
   ('berlaku_murid_kelas', 'STAFF',
    'AR-C §4 (L-43, L-55): which of a learner''s finalised sittings in this class is the result in force (by sesi_berlaku), '
    || 'with each sitting''s id, own ordinal (percobaan_ke) and captured purpose (bersertifikasi, Sharon''s ruling (a) on '
-   || 'Daisy''s fix 2: the verdict word''s family, which the teacher already knows from the assignment); no scores, answers, '
-   || 'timings, reasons or override flags. '
+   || 'Daisy''s fix 2: the verdict word''s family, which the teacher already knows from the assignment), and whether it can '
+   || 'be counted (dapat_dihitung, never why; Sharon C-B2); no scores, answers, timings or reasons; academic learning '
+   || 'context only, never a professional-learning sitting (Sharon C-B1). '
    || 'Nothing unless the reader holds a non-STUDENT learner.result audience role over the class and the learner is in it now.',
    'CAPABILITY', 'CAN_VIEW_LEARNER_RESULT');
 
@@ -266,6 +275,17 @@ begin
             from pg_proc p where p.oid = 'public.berlaku_murid_kelas(uuid, uuid)'::regprocedure) then
     raise exception 'AR-C §4: berlaku_murid_kelas must be SECURITY DEFINER with search_path pinned';
   end if;
+  -- Sharon C-B1 and C-B2 (09:39Z): its rows are filtered by learning context and say per sitting whether they can be counted
+  if (select p.prosrc from pg_proc p where p.oid = 'public.berlaku_murid_kelas(uuid, uuid)'::regprocedure)
+     !~ 'not public\.sesi_disisihkan_bagi_saya\(s\.id\)' then
+    raise exception 'AR-C C-B2: berlaku_murid_kelas does not ask sesi_disisihkan_bagi_saya of each sitting (L-134)';
+  end if;
+  if (select p.prosrc from pg_proc p where p.oid = 'public.berlaku_murid_kelas(uuid, uuid)'::regprocedure)
+     !~ 'public\.release_is_professional\(la\.plp_release_id\)' or
+     (select p.prosrc from pg_proc p where p.oid = 'public.berlaku_murid_kelas(uuid, uuid)'::regprocedure)
+     !~ 'public\.row_in_learning_context\(s\.plp_release_id\)' then
+    raise exception 'AR-C C-B1: berlaku_murid_kelas lists sittings outside the reader''s learning context';
+  end if;
   if has_function_privilege('anon', 'public.berlaku_murid_kelas(uuid, uuid)', 'execute')
      or not has_function_privilege('authenticated', 'public.berlaku_murid_kelas(uuid, uuid)', 'execute')
      or exists (select 1 from aclexplode((select proacl from pg_proc where oid = 'public.berlaku_murid_kelas(uuid, uuid)'::regprocedure)) x
@@ -277,7 +297,7 @@ begin
     raise exception 'AR-C §4: berlaku_murid_kelas is not declared STAFF / CAPABILITY CAN_VIEW_LEARNER_RESULT';
   end if;
   if pg_get_function_result('public.berlaku_murid_kelas(uuid, uuid)'::regprocedure)
-       <> 'TABLE(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean, bersertifikasi boolean)' then
-    raise exception 'AR-C §4: berlaku_murid_kelas returns more or other than ids, ordinals, the in-force mark and the captured purpose';
+       <> 'TABLE(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean, bersertifikasi boolean, dapat_dihitung boolean)' then
+    raise exception 'AR-C §4: berlaku_murid_kelas returns more or other than ids, ordinals, the in-force mark, the captured purpose and whether it can be counted';
   end if;
 end $$;
