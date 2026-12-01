@@ -775,3 +775,9 @@ Bob paces the work. The usage allowance is shared by every session.
   - The corrections are boxed at the top of F §2 (PR #47 a2701206); DEV-SETUP is withdrawn; **gap 2 is reopened** until a green re-run.
   - **New ledger item T-LOCAL-ZERO** (test reliability).
   - **Owner decisions:** recorded 15:20Z. Sharon's KB-B outline carries the contact-and-alternate rule. pintar-restricted does not exist yet (Sharon, list_repos ~15:20Z).
+- **15:45Z, the knowledge-base PRs:**
+  - **PR #46 merged** (905dc690; head 7b3e94d5; ci 19/19; Sharon PASS): Sharon's public review records are on main.
+  - **Branch protection requires PRs to be up to date,** so #44, #45 and #47 went «behind».
+  - **#47** is updated by a main-merge only (b2c0e414; verified: no change outside #46's files). It contains #44, so it lands #44 too. It merges on Sharon's confirmation and green ci, tonight or first thing tomorrow.
+  - **#45** goes tomorrow morning.
+  - **Lesson:** documentation consolidations go **one PR at a time**, each carrying everything ready. Parallel PRs cost a full ci cycle per merge under the up-to-date rule.
