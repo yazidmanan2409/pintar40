@@ -812,3 +812,5 @@ Bob paces the work. The usage allowance is shared by every session.
   - It is not a code defect. Spending is the owner's, and he should check the billing page. Keep ci lean: one consolidation PR at a time, and no duplicate runs.
 - **#45** is brought up to date (e2633d05, a main-merge only; Daisy's files unchanged). It waits on Sharon's confirmation and ci.
 - **19:40Z: three owner decisions from Pete's research assessment** are recorded in ACTIVE-GOVERNANCE §5 (the guidance principle) and §6 (the first-experience instrument, kept for the walkthrough after 5.0; first-use guidance for leaders, for future design assessment only). Documentation only; no change to the plan. They ride the next consolidation.
+- **19:44Z: #45 merged** at e2633d05 (19/19 green, clean) as merge commit **fe52bee1** on main, under the delegation. Daisy's 1b H pages are on main.
+- **#48** brought up to date: f200f934, a main-merge only (its scanner and selftest files are byte-identical to the 5ec13de8 Sharon passed). It waits on her confirmation and ci.
