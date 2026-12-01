@@ -162,14 +162,14 @@ rollback;`);
       const c = new Checks();
       const w = (telling("hasil.diakhiri_guru" as HleEvent) ?? {}) as Record<string, string | undefined>;
       c.expect(w.default === "{instrumen} ini diakhiri oleh guru Anda pada {waktu}. Jawaban yang sudah tersimpan dinilai."
-        && w.en === "Your teacher ended this {instrumen} at {waktu}. The answers already saved were scored.",
+        && w.en === "Your teacher ended this {instrumen} on {waktu}. The answers already saved were scored.",
         `hasil.diakhiri_guru reads «${w.default}» / «${w.en}»; Daisy's §6 words differ`);
       const f = (kontrak as unknown as { kalimatDiakhiriGuru?: (k: unknown, mode: string, locale: "id" | "en") => string | null }).kalimatDiakhiriGuru;
       if (c.expect(typeof f === "function", "kalimatDiakhiriGuru (the result's «ended by your teacher» line) is missing") && f) {
         const k = { status: "FINALIZED", penutupan: "TEACHER_SCORED", berakhir_pada: "2026-11-25T10:41:00+00:00", zona: "Asia/Makassar" };
         const kasus: Array<[string, unknown, "id" | "en", string | null]> = [
           ["WITA", k, "id", "Uji Penguasaan ini diakhiri oleh guru Anda pada 25 Nov 2026, 18.41 WITA. Jawaban yang sudah tersimpan dinilai."],
-          ["WITA en", k, "en", "Your teacher ended this Mastery Check at 25 Nov 2026, 18.41 WITA. The answers already saved were scored."],
+          ["WITA en", k, "en", "Your teacher ended this Mastery Check on 25 Nov 2026, 18.41 WITA. The answers already saved were scored."],
           ["no zone: WIB", { ...k, zona: null }, "id", "Uji Penguasaan ini diakhiri oleh guru Anda pada 25 Nov 2026, 17.41 WIB. Jawaban yang sudah tersimpan dinilai."],
           ["deadline", { ...k, penutupan: "DEADLINE" }, "id", null],
           ["not counted", { ...k, penutupan: "TEACHER_NOT_COUNTED" }, "id", null],
@@ -237,6 +237,11 @@ rollback;`);
       c.expect(/<KonfirmasiBahaya[^>]*nada="biasa"/.test(waktu), "«Tambah waktu» is drawn in the danger style (KonfirmasiBahaya without nada=\"biasa\")");
       c.expect(/nada\?: "biasa"/.test(konf) && /nada === "biasa" \? "pin-btn pin-primary" : "pin-btn pin-bahaya"/.test(konf),
         "KonfirmasiBahaya has no normal-style variant");
+      // Daisy answer 4: the zone stays on the time-only form, «jadwal ditutup 17.41 WIB», never a bare «17.41»
+      const { waktuSekolah } = await import("../src/lib/pengerjaan-tampil");
+      const hariIni = waktuSekolah("2026-11-25T10:41:00Z", "Asia/Jakarta", "id", new Date("2026-11-25T08:00:00Z"));
+      const lain = waktuSekolah("2026-11-27T10:41:00Z", "Asia/Makassar", "id", new Date("2026-11-25T08:00:00Z"));
+      c.expect(hariIni === "17.41 WIB" && /18\.41 WITA$/.test(lain), `{tanggal} in atur.tanpa_batas: today «${hariIni}», another day «${lain}» (the zone on both)`);
       return c.verdict("«Tambah waktu» keys on berbatas_waktu (absent untimed, offered timed, not after three); atur.tanpa_batas in Daisy's words in its place; the normal button style where it is offered");
     },
   },
@@ -293,7 +298,7 @@ rollback;`);
       const kata = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
       for (const [k, id, en] of [
         ["pengerjaan.sisa_jadwal", "Sisa waktu {durasi}", "Time left: {durasi}"],
-        ["pengerjaan.sisa_lima", "Sisa 5 menit. Jawaban yang sudah tersimpan tetap dinilai.", "5 minutes left. Answers already saved are still scored."],
+        ["pengerjaan.sisa_lima", "Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai.", "Less than 5 minutes left. Answers already saved are still scored."],
       ] as const) {
         const w = kata(k);
         c.expect(w.default === id && w.en === en, `${k} reads «${w.default}» / «${w.en}»; Daisy's: «${id}» / «${en}»`);
@@ -332,6 +337,12 @@ rollback;`);
       c.expect(/perluSisaLima\(/.test(pemain) && /data-sisa-lima/.test(pemain) && /pengerjaan\.sisa_lima/.test(pemain), "the player does not say the 5-minute notice through perluSisaLima");
       const lima = pemain.slice(pemain.indexOf("data-sisa-lima") - 200, pemain.indexOf("data-sisa-lima") + 200);
       c.expect(/role="status"/.test(lima), "the 5-minute notice is not a quiet status line");
+      // Daisy «Row 4 words judged» (a533ba7a) answer 3: on a held sitting the clock shows the held state, never a count
+      c.expect(/data-sisa-ditahan/.test(pemain) && /siklus\.kartu\.ditahan/.test(pemain) && /jamSesi\?\.ditahan \?/.test(pemain),
+        "a held sitting's clock is not the held state");
+      // and the time left is the server's own deadline (pengerjaan_saya's tenggat: at the start the earlier of the two, the
+      // schedule's close; a teacher's extension moves it later and the sitting then ends later), never a client minimum
+      c.expect(/kalimatSisaJadwal\(jamSesi\.tenggat,/.test(pemain), "the time left is not drawn from the server's deadline");
       return c.verdict("pengerjaan.sisa_jadwal and pengerjaan.sisa_lima in Daisy's words; time left rounded down in place of the elapsed clock; the 5-minute notice once, at ≤ 5 min, never held, never past, never twice");
     },
   },
