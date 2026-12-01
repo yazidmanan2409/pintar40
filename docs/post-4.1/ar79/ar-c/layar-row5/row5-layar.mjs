@@ -4,15 +4,17 @@
 //   state  sinta-belum   the world as loaded: Sinta, «Belum lulus.» by the gate (certifying), her Pemetaan Awal all right
 //          sinta-ulang   the world + fixture w7a: a retake approved, begun and open; her first result in force
 //          hana-lulus    Hana after J2's walk to «Lulus.» (run j2.mjs with AUDIT_SAMPAI=L6 first; this does not reload)
+//          dimas-campur  the world + fixture j3-pemetaan-campur: Dimas, Pemetaan Awal 1 of 3 (CDK8-2, CDK8-3 not KUAT), certifying «Lulus.»
 import { APP, dunia, jalan, lewatiTur, masukEmail, muatUlang, keluar, LEBAR } from "./lib.mjs";
 
 const KEADAAN = process.argv[2];
 const LABEL = ["bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)", `AR-C row 5 · ${KEADAAN}`];
-const orang = { "sinta-belum": ["j3.murid_resmi", "j3.bab"], "sinta-ulang": ["j3.murid_resmi", "j3.bab"], "hana-lulus": ["j2.murid_resmi", "j2.bab"] }[KEADAAN];
-if (!orang) { console.error("state: sinta-belum | sinta-ulang | hana-lulus"); process.exit(2); }
+const orang = { "sinta-belum": ["j3.murid_resmi", "j3.bab"], "sinta-ulang": ["j3.murid_resmi", "j3.bab"], "hana-lulus": ["j2.murid_resmi", "j2.bab"], "dimas-campur": ["j3.murid_campur", "j3.bab"] }[KEADAAN];
+if (!orang) { console.error("state: sinta-belum | sinta-ulang | hana-lulus | dimas-campur"); process.exit(2); }
 
 if (KEADAAN === "sinta-belum") muatUlang();
 if (KEADAAN === "sinta-ulang") muatUlang("w7a");
+if (KEADAAN === "dimas-campur") muatUlang("j3-pemetaan-campur");
 const D = dunia();
 const murid = D[orang[0]];
 const T = D[orang[1]].tugas;

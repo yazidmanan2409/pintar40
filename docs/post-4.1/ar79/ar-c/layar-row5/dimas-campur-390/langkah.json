@@ -1,0 +1,100 @@
+{
+  "perjalanan": "row5-dimas-campur",
+  "nama": "AR-C row 5 · dimas-campur",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "AR-C row 5 · dimas-campur"
+  ],
+  "mulai": "2026-12-01T21:19:01.218Z",
+  "langkah": [
+    {
+      "id": "R1",
+      "judul": "sign in",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/belajar",
+      "ms": 2402
+    },
+    {
+      "id": "R2",
+      "judul": "bab",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-bab"
+      ],
+      "amatan": [],
+      "data": {
+        "saran_penguasaan": false,
+        "saran_pemetaan": true,
+        "sudah_kuat": false,
+        "baca_kode": [],
+        "eyebrow": [
+          "Saran dari Pemetaan Awal"
+        ]
+      },
+      "tab": 0,
+      "url": "/belajar/0ad5c567-7b21-4631-a70b-3686672e8fd9",
+      "ms": 1123
+    },
+    {
+      "id": "R3",
+      "judul": "peta",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-peta"
+      ],
+      "amatan": [],
+      "data": {
+        "saran_penguasaan": false,
+        "saran_pemetaan": true,
+        "sudah_kuat": false,
+        "baca_kode": [],
+        "eyebrow": [
+          "Saran dari Pemetaan Awal"
+        ]
+      },
+      "tab": 0,
+      "url": "/belajar/0ad5c567-7b21-4631-a70b-3686672e8fd9/peta",
+      "ms": 1125
+    },
+    {
+      "id": "R4",
+      "judul": "hasil",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-hasil"
+      ],
+      "amatan": [],
+      "data": {
+        "saran_penguasaan": false,
+        "saran_pemetaan": false,
+        "sudah_kuat": false,
+        "baca_kode": [],
+        "eyebrow": []
+      },
+      "tab": 0,
+      "url": "/belajar/0ad5c567-7b21-4631-a70b-3686672e8fd9/hasil",
+      "ms": 1110
+    },
+    {
+      "id": "R5",
+      "judul": "sign out",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/",
+      "ms": 252
+    }
+  ],
+  "selesai": "2026-12-01T21:19:07.231Z",
+  "sampai_akhir": true
+}
