@@ -521,3 +521,10 @@ The `siklus.di.*` lines are headings (h2, the card's status line, the top card's
   - an expired sitting waiting to be scored reads as **A**, with its own heading `siklus.di.penguasaan_waktu_habis`, «Waktu Uji Penguasaan sudah habis» / «The Mastery Check's time is up», and A's `_arti`;
   - B is only for a sitting that will produce no result: one ended as not counted, or one Sharon names.
 - Please confirm which expired cases produce no result.
+
+## Row 4 PASS (`021eaad0`, code `4ccffe51`, `layar-row4d/`), 1 Dec 09:00Z
+
+- **R4-F:** the held player at 390 and 320 shows the full sentence and «Kembali ke Belajar», with every control disabled and no answer hint.
+- **R4-G:** Masuk reads «Kesempatan ke-2 · Mulai 15.41 WIB · sisa 40 menit» under «Sudah mulai, belum mengumpulkan». A first attempt carries no ordinal.
+- **Row 4 words and screens: PASS.** The rest of the set stands as judged at `72402feb`. Overflow is 0px.
+- **Carried to AR-H:** the Atur panel's three stacked forms.
