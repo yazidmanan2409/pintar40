@@ -940,6 +940,22 @@ select p.proname,
   - ARC-C506 (b) and (c) restated.
   - **Then the migration's sha comes to me, and the staging set gains it.**
 
+## Row 5b scope question (non-official inside a synthetic tenant): ruled (a), with conditions (2026-12-01 ~21:20Z)
+- **The finding (the builder, 21:09Z), verified in source:** `derive_evidence_class` (20260912133821) returns SYNTHETIC for **every** sitting in an `is_synthetic` institution, unconditionally and first. Read literally, my «not in `official_sessions` → TANPA_HASIL_RESMI» would blank every verdict in every synthetic test, rehearsal or demo school.
+- **`is_synthetic` cannot be flipped by a school.** 20261110100000 (S16) closed the institution admin's write. Founding goes through `operator_found_school` (SECURITY DEFINER). So the flag is an operator declaration, not a school's lever.
+- **Ruled (a):** TANPA_HASIL_RESMI applies only when the sitting's effective class is not OFFICIAL **and** its institution is **not** `is_synthetic`. That covers PUBLIC_DEMO, PREVIEW, and a SYNTHETIC-class sitting inside a real school.
+  - A wholly synthetic school keeps its verdicts: it is non-official by declaration, it never issues, and certificates read official sittings only.
+  - **TIDAK_DIHITUNG (L-134) applies everywhere and is checked first.**
+- **Conditions:**
+  1. **`is_synthetic` is read in the function from `institutions` for the sitting's own `institution_id`,** the same source `derive_evidence_class` reads. Never a page or client value, never a session column.
+  2. **ARC-C5B1 adds both sides:**
+     - a SYNTHETIC-class sitting in a real school gives TANPA_HASIL_RESMI;
+     - a sitting in an `is_synthetic` school gives RESMI with its verdict;
+     - a plant that drops the `is_synthetic` clause is caught, as the literal reading would be.
+  3. **ARC-C506 (c) stays** a SYNTHETIC-class sitting in the OFFICIAL bootstrap school.
+  4. The terminal DO asserts that the new branch reads `is_synthetic` from `institutions`.
+- *Could reasonably have been anticipated:* yes, by me. I wrote «not official» without checking how the class is derived for synthetic tenants.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
