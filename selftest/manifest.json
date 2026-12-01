@@ -4259,6 +4259,21 @@
       "proves": "AR-C row 3, Sharon C-R3-G1 (10:46Z), red first, selftest/arc-c3.test.ts reads ItemPlayer: every control the ended or held lock disables also carries the past-deadline lock from lewatTenggat, the keyboard is guarded by it, a data-tenggat-lewat status line stands in place of the time left, and the outbox replay is not gated by it; three plants on a copy of the source (one button unlocked, the keyboard guard removed, the replay gated) are caught"
     },
     {
+      "id": "ARC-C306",
+      "runner": "static",
+      "proves": "AR-C row 3, Daisy R3-A (02dfed5f), red first, selftest/arc-c3.test.ts executes barisLangkah over every Uji Penguasaan state and two reading-step states (the step's own line only: sekali_lagi, the L-46 line when ready with every lesson read, else none; map.intro only on a reading step) and reads the chapter panel (draws barisLangkah, never map.intro itself)"
+    },
+    {
+      "id": "ARC-C307",
+      "runner": "static",
+      "proves": "AR-C row 3, Daisy R3-B, red first, selftest/arc-c3.test.ts reads «Apa berikutnya»: no verdict card while a retake is approved; the approval line, «Mulai Uji Penguasaan», then «Lihat bagian yang perlu dipelajari lagi» as a secondary link to the result's parts to review"
+    },
+    {
+      "id": "ARC-C308",
+      "runner": "static",
+      "proves": "AR-C row 3, Daisy R3-C, red first, selftest/arc-c3.test.ts executes catatanTampil (the ended state withholds the chapter's note; every other state and no position keep it) and reads the home: both cards ask it"
+    },
+    {
       "id": "ARC-C413",
       "runner": "static",
       "proves": "AR-C row 4, Daisy's «Row 4 recapture judged» R4-G (0fd0a02e), red first, selftest/arc-c4.test.ts executes src/lib/pengerjaan-tampil.ts metaBaris: an open sitting from the second attempt on reads «Kesempatan ke-{n} · Mulai … · sisa …» (hasil.percobaan_ke, ID and EN), the first attempt, no ordinal and an ended sitting do not"

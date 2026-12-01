@@ -35,6 +35,15 @@
  *             keyboard is guarded by it, a status line (data-tenggat-lewat) stands in place of the time left, and the
  *             outbox replay is NOT gated by it, so answers made before the deadline and still queued still send.
  *             Plants on a copy of the source: one button without the lock, the keyboard guard removed, the replay gated.
+ *   ARC-C306  Daisy R3-A (02dfed5f): the map's intro belongs to the reading steps only. barisLangkah(p, semuaDibaca) is the
+ *             step card's own line: on the Uji Penguasaan step, siklus.kartu.sekali_lagi for an approved retake,
+ *             siklus.siap.arti when ready with every lesson read (L-46), else nothing (berjalan, dikumpulkan, waktu_habis,
+ *             berakhir have their _arti only); on a reading step the L-46 line or map.intro. The panel draws only it.
+ *   ARC-C307  Daisy R3-B: «Apa berikutnya» with a retake approved drops the verdict card (it stays on the result page) and
+ *             shows the approval line, «Mulai Uji Penguasaan», then «Lihat bagian yang perlu dipelajari lagi» as a
+ *             secondary link.
+ *   ARC-C308  Daisy R3-C: in the ended state (berakhir) the home's card says its heading and _arti only; catatanTampil
+ *             withholds the chapter's note there, and both of the home's cards ask it.
  */
 import { Checks, type SelfTest } from "./lib";
 import * as siklus from "../src/lib/siklus";
@@ -261,6 +270,71 @@ export const arcC3Tests: SelfTest[] = [
       c.expect(kh === "Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai." && ke === "Time is up. Answers already saved will be scored.",
         `pengerjaan.waktu_habis is not Daisy's R3-D words: «${kh}» / «${ke}»`);
       return c.verdict("past the deadline every answering control and the keyboard are locked, the clock's slot says Daisy's pengerjaan.waktu_habis then «Kembali ke Belajar», and the outbox still sends; three plants caught");
+    },
+  },
+  {
+    id: "ARC-C306",
+    run: async () => {
+      const c = new Checks();
+      const sk = siklus as unknown as Record<string, unknown>;
+      const baris = sk.barisLangkah as ((p: siklus.Posisi, semuaDibaca: boolean) => string | null) | undefined;
+      c.expect(typeof baris === "function", "siklus has no barisLangkah (the step card's own line)");
+      if (typeof baris === "function") {
+        const P = (langkah: string, penguasaan?: string): siklus.Posisi =>
+          ({ langkah, indeks: 3, pelajaranSelesai: 2, pelajaranTotal: 2, selesai: false, penguasaan } as unknown as siklus.Posisi);
+        const kasus: Array<[string, siklus.Posisi, boolean, string | null]> = [
+          ["Uji Penguasaan, retake approved", P("PENGUASAAN", "sekali_lagi"), false, "siklus.kartu.sekali_lagi"],
+          ["Uji Penguasaan, open", P("PENGUASAAN", "berjalan"), true, null],
+          ["Uji Penguasaan, handed in", P("PENGUASAAN", "dikumpulkan"), false, null],
+          ["Uji Penguasaan, time up", P("PENGUASAAN", "waktu_habis"), false, null],
+          ["Uji Penguasaan, ended", P("PENGUASAAN", "berakhir"), true, null],
+          ["Uji Penguasaan, ready, every lesson read", P("PENGUASAAN", "siap"), true, "siklus.siap.arti"],
+          ["Uji Penguasaan, ready, lessons left", P("PENGUASAAN", "siap"), false, null],
+          ["a reading step, lessons left", P("PELAJARAN"), false, "map.intro"],
+          ["a reading step, every lesson read", P("PELAJARAN"), true, "siklus.siap.arti"],
+        ];
+        for (const [apa, p, semua, mau] of kasus) c.expect(baris(p, semua) === mau, `barisLangkah ${apa}: ${baris(p, semua)} (expected ${mau})`);
+      }
+      const panel = readFileSync(new URL("../src/app/belajar/[tugas]/page.tsx", import.meta.url), "utf8");
+      c.expect(/barisLangkah\(p, semuaDibaca\)/.test(panel), "the chapter panel does not draw barisLangkah's line");
+      c.expect(!/s\("map\.intro"\)/.test(panel), "the chapter panel still draws map.intro itself (beside the step's own line)");
+      return c.verdict("barisLangkah: the Uji Penguasaan step says only its own line (sekali_lagi, or the L-46 line when ready), never the map's intro; the panel draws only it");
+    },
+  },
+  {
+    id: "ARC-C307",
+    run: async () => {
+      const c = new Checks();
+      const src = readFileSync(new URL("../src/app/belajar/[tugas]/lanjut/page.tsx", import.meta.url), "utf8");
+      c.expect(/\{!disetujui && \(target === "BELUM" \|\| target === "BELUM_CAPAI"\) \?/.test(src),
+        "R3-B: the verdict card («Belum lulus. Bab ini sudah selesai dikerjakan.») is drawn while a retake is approved");
+      const blok = src.slice(src.indexOf("data-ulang-disetujui"), src.indexOf("data-ulang-disetujui") + 700);
+      const iMulai = blok.indexOf('s("siklus.aksi.penguasaan")'), iLihat = blok.indexOf('s("siklus.target.lihat_ulang")');
+      c.expect(blok.indexOf('s("hasil.ulang_disetujui")') >= 0 && iMulai > 0 && iLihat > iMulai,
+        "R3-B: the approval block is not the approval line, «Mulai Uji Penguasaan», then «Lihat bagian yang perlu dipelajari lagi»");
+      c.expect(/<Link className="pin-tautan" href=\{`\/belajar\/\$\{tugas\}\/hasil#ulang`\} data-lihat-ulang="">\{s\("siklus\.target\.lihat_ulang"\)\}/.test(blok),
+        "R3-B: «Lihat bagian yang perlu dipelajari lagi» is not a secondary link (pin-tautan) to the result's parts to review");
+      return c.verdict("with a retake approved «Apa berikutnya» has no verdict card: the approval line, «Mulai Uji Penguasaan», then the secondary link");
+    },
+  },
+  {
+    id: "ARC-C308",
+    run: async () => {
+      const c = new Checks();
+      const sk = siklus as unknown as Record<string, unknown>;
+      const tampil = sk.catatanTampil as (<T>(p: siklus.Posisi | null | undefined, cat: T | undefined) => T | undefined) | undefined;
+      c.expect(typeof tampil === "function", "siklus has no catatanTampil (whether the home card's note is said)");
+      if (typeof tampil === "function") {
+        const cat = { jenis: "tidak_dihitung" };
+        const P = (penguasaan?: string) => ({ langkah: "PENGUASAAN", penguasaan } as unknown as siklus.Posisi);
+        c.expect(tampil(P("berakhir"), cat) === undefined, "R3-C: the ended state still says the chapter's note");
+        for (const st of ["siap", "berjalan", "sekali_lagi", "dikumpulkan", "waktu_habis"]) c.expect(tampil(P(st), cat) === cat, `the note is withheld in ${st}`);
+        c.expect(tampil(null, cat) === cat, "the note is withheld with no position");
+      }
+      const home = readFileSync(new URL("../src/app/belajar/page.tsx", import.meta.url), "utf8");
+      const n = (home.match(/kalimatCatatan\(catatanTampil\(/g) ?? []).length;
+      c.expect(n === 2, `R3-C: ${n} of the home's two cards ask catatanTampil before saying the note`);
+      return c.verdict("the ended state says its heading and _arti only: catatanTampil withholds the note there, and both of the home's cards ask it");
     },
   },
 ];
