@@ -69,6 +69,8 @@ Additionally:
 - **Sub-agents** (owner, 1 Dec): every team member may use them, within their own responsibilities, when doing so genuinely improves quality or efficiency, never just to delegate. The delegating member stays accountable for the result. Sub-agents are bound by the same governance and security limits, and no paid or external service is authorised. In practice, a sub-agent investigates and reports; only its delegating member pushes to a shared branch or messages another team member, so there are no crossings.
 - **Measure outcomes:** accepted capabilities, avoidable cycles, regressions per batch. Never finding counts as completion percentages (111).
 
+- **The knowledge base closes every version (owner, 1 Dec):** after every PINTAR version or major accepted milestone, and before the next development phase, the knowledge base is updated to the actual accepted architecture, capabilities, educational policies, engineering lessons, outstanding work and current environment state. Existing authoritative records are updated rather than duplicated. This is part of normal version closure, not an additional process.
+
 ## 5 · Product commitments in force
 **Accounts and confidentiality**
 - Sign-in never discloses a suspended or closed state, anywhere in the system (17, 96, 98).
@@ -148,6 +150,12 @@ Additionally:
     - sensitive records are kept out of AI-session contexts that don't need them;
     - historical public-exposure concerns go to the owner separately.
   - **KB-G · Consolidating working records (owner, 1 Dec):** working records reach main daily or at milestones, through docs-only PRs. **Main holds the latest authoritative record.** Work in progress since that merge is on the working branch, clearly marked as such.
+  - **Merging daily knowledge-base consolidations (owner, 1 Dec):**
+    - **Bob may merge routine documentation-only knowledge-base consolidations** once Sharon passes the confidentiality review and CI is green.
+    - **Covers:** recording existing approved decisions, updating handovers, and preserving engineering evidence.
+    - **Does not cover:** new product decisions, policy changes, or changes to existing approval boundaries.
+    - Any change to code, workflows, `CLAUDE.md` or `.claude` stays under the existing governance.
+    - Completed consolidations are reported in normal status updates; no separate approval is needed.
   - **The First Experience vision** is preserved in the knowledge base as product philosophy, **not** as a governance requirement.
   - **KB-E · Public-history sweep (Sharon, `KB-E-PUBLIC-HISTORY-SWEEP.md` d81f2259); recommendations approved (owner, 1 Dec):**
     - the owner's personal email is replaced in current records by a role-based address, through new commits. The workflow and the protected request file go through the existing authorisation;

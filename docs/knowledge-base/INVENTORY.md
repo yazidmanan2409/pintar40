@@ -43,16 +43,21 @@
   - ADR-0014 and ADR-0021;
   - about 57 workflows (`ci.yml`, `staging*`, `deploy-*`, the backup and restore drills, `production-watch`).
 - **G · Release:** `.claude/skills/pintar-release-governance`; `docs/completion-4.1/checkpoint/PROMOTION-PRECONDITIONS.md`.
-- **H · Experience:**
-  - `docs/product/PINTAR-DESIGN-LANGUAGE.md` and `PINTAR-VOICE-GUIDE.md` (possibly dated);
-  - `TERMINOLOGY-V1-FREEZE-PACKAGE.md`;
-  - the accessibility baseline and the screen-reader docs;
-  - `src/lib/kata-halaman.ts`.
+- **H · Experience** (corrected per Daisy's inventory, `KB-H-INVENTARIS.md`, ux-1/daisy-experience 5d810fb6):
+  - **The current binding rules are NOT on main yet.** They are on `ux-1/daisy-experience` and move to main in step 1b:
+    - the binding word list (TINJAUAN-AR79-PLAN §2);
+    - the forbidden-word list v3.2 and its notes;
+    - the shared phrases (KOSAKATA);
+    - the «kamu» decision;
+    - the recovery-screen rule;
+    - the design-system source.
+  - On main, the implementation: `src/lib/kata-halaman.ts`, `hle.ts`, `globals.css`, the a11y checks, and the pintar-words skill.
+  - **Partly out of date (historical; one-line notes to follow):** `docs/product/PINTAR-DESIGN-LANGUAGE.md` 2.0 (which calls itself canonical) and `TERMINOLOGY-V1-FREEZE-PACKAGE.md`.
 - **J · Lessons:** `docs/ENGINEERING-LESSONS.md`; `docs/completion-4.0/retrospektif/*`.
 
 ## 3 · Gaps (no authoritative doc exists)
 
-1. **No current architecture overview.** The nearest is the 8 Oct codex handoff, which predates about 200 migrations.
+1. **No current architecture overview.** The nearest is the 8 Oct codex handoff, which is 141 migrations behind (177 on 8 Oct; 318 on main at `98601a9a`, measured by Second Eye and Bob).
 2. **No developer setup runbook from zero.** Nothing covers env vars, the Supabase local stack, the mail sink, known exclusions and infra recovery end to end.
 3. **No single statement of educational policy on evidence sufficiency and uncertainty.** It is scattered across the D2 spec, ADR-0006/7/9 and rebuild/06.
 4. **No map of scheduled jobs and external services.**
