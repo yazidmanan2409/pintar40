@@ -261,7 +261,7 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
   - «Minta membaca lagi» appears on the in-force row only.
   - The words are Daisy's.
 - **The five restated pins (2d45ee35): I read all five diffs. They are restatements, not regressions.**
-  - Each moves a **result read** (`noteResultSeen`, `sesiDihitungUlang`, `readingMap`, the certificate detail's `sessionId`) from `post_session` or `pre_session` to `post_in_force` or `pre_in_force`. That is exactly C-1's condition: results come from the sitting in force, never the latest begun one.
+  - Each moves a **result read** (`noteResultSeen`, `sesiDihitungUlang`, `readingMap`, ~~the certificate detail's `sessionId`~~) from `post_session` or `pre_session` to `post_in_force` or `pre_in_force`. That is exactly C-1's condition: results come from the sitting in force, never the latest begun one. *(Struck at ~02:20Z: the certificate page is not a result read. See the L-66 ruling below. DAISY-40-SERTIFIKAT-01's restatement is withdrawn.)*
   - What each test proves is unchanged.
   - **That they went red is the evidence that row 2 moved every result read,** and the static plant (ARC-C201) keeps it that way.
 - **Evidence (the builder's):**
@@ -271,3 +271,22 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
   - app 234/1 (F22-K06).
   - **The full run on 234e5c3c is pending, on the builder's side.**
 - **Still open in row 2:** L-66's overridden-sitting tests on the learner's certificate list, and the captures.
+
+## L-66, the chapter's certificate page: ruled. It shows **the certificate held**, never «the result in force» (2026-12-01 ~02:20Z)
+- **The builder's case:**
+  - attempt 1 passed, and its certificate was issued;
+  - attempt 2 is finalised, and is either (i) overridden or (ii) not passed.
+  - `sesi_berlaku` makes attempt 2 the sitting in force in both cases. The page at `belajar/[tugas]/sertifikat/page.tsx:112` (`state?.post_in_force ?? lama()`) then finds no certificate, while the list still shows attempt 1's as valid.
+  - **The builder's recommendation is right.**
+- **The ruling:** a certificate is an issued credential with its own lifecycle (CI-1: passed, disputed, replaced, revoked; ruling 96: «three facts»).
+  - A later attempt, finalised, not passed or overridden, **neither revokes nor replaces it.**
+  - «Which sitting is in force» (C-1) decides which **result** is shown. It never decides which **certificate** the learner holds.
+  - So the chapter's certificate page finds the certificate **through the learner's own certificate rows for this chapter, by the same lookup the list uses** (`tugasSertifikatSaya`: one rule, ideally the same function). It shows that certificate's own state.
+- **My correction:** I accepted DAISY-40-SERTIFIKAT-01's restatement to `post_in_force` at 02:15Z as «a result read». **It isn't one, and that acceptance is struck above.** The pin is restated again: the page reads the certificate held through the list's lookup.
+  - *Could reasonably have been anticipated:* yes, by me. My own C-1 clarification said «in force» means which sitting, not whether it is countable, and that certificate eligibility stays with its own reads. I didn't apply it to this page's pin.
+- **The cases, red first, through the running app, each fixture cleaned up:**
+  - **(a) Retake open:** the list row is unchanged, and the chapter page opens attempt 1's certificate.
+  - **(b) Attempt 2 finalised and overridden:** the list row is unchanged, and the chapter page shows attempt 1's certificate, valid, with no mention of the override.
+  - **(c) Attempt 2 finalised and not passed:** the same as (b).
+  - **(d) Attempt 1's own sitting overridden** (CI-1's dispute path): the page shows that certificate's own state (`sertifikat_dipersoalkan`) exactly as the list does. One state, one source.
+- **Not changed:** the certificate's issuance, its validity rules and the public check (F15).
