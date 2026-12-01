@@ -712,3 +712,10 @@ Bob paces the work. The usage allowance is shared by every session.
   - Fixed in 1f8f004b: a historical-record lint marker, with the code unchanged. Locally, lint has 0 errors and tsc is clean.
   - **Lesson, applied from now:** a "docs-only" PR that carries any .js, .mjs, .ts or .py file gets the full local lint and tsc like any other PR.
   - Merge still needs Sharon's confirmation on 1f8f004b, then ci green on that head, then the owner.
+- **~12:05Z, owner: KB-E recommendations approved** (recorded in ACTIVE-GOVERNANCE with the sweep's limits; unexamined sources are not verified clean).
+  - **Author emails, read from the API:**
+    - every team session already commits under a non-personal no-reply author address;
+    - the personal address enters main only through the owner's own merges in the GitHub web interface (author: his personal address; committer: GitHub's no-reply address). Fixing that is an owner setting on GitHub: keep the email private.
+  - **The address sits in three places:**
+    - docs/recovery/JOURNEY-LOG.md:20, a record. Replaced by a role reference in the next consolidation PR, after Sharon's review;
+    - .github/staging-human-request.txt:10 and .github/workflows/staging-human-setup.yml:33. Both are **functional**: the staging teacher account's login. The first is a never-touch request file and the second is a workflow, so both are the owner's, with his choice of role address.

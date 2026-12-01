@@ -142,6 +142,14 @@ Additionally:
     - historical public-exposure concerns go to the owner separately.
   - **KB-G · Consolidating working records (owner, 1 Dec):** working records reach main daily or at milestones, through docs-only PRs. **Main holds the latest authoritative record.** Work in progress since that merge is on the working branch, clearly marked as such.
   - **The First Experience vision** is preserved in the knowledge base as product philosophy, **not** as a governance requirement.
+  - **KB-E · Public-history sweep (Sharon, `KB-E-PUBLIC-HISTORY-SWEEP.md` d81f2259); recommendations approved (owner, 1 Dec):**
+    - the owner's personal email is replaced in current records by a role-based address, through new commits. The workflow and the protected request file go through the existing authorisation;
+    - the scanner's personal-information rule is improved, under Sharon's independent review;
+    - future commits use non-personal author emails;
+    - restricted finding detail moves to the private repository once it exists;
+    - **no history rewrite is authorised.**
+
+    **The sweep's limits, as recorded:** it covered every branch, commit and text blob, deleted files included. It **did not** examine pull-request refs, forks, comments, Actions logs and artifacts, binary files, home addresses, or generic high-entropy strings. **Those sources are unexamined, not verified clean.**
   - **KB-B · Learner-safeguarding policy:** approved for preparation. Sharon leads, with Daisy's contribution and Dr Gladys's educational input. It covers:
     - institutional responsibilities;
     - confidentiality;
