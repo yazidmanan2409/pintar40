@@ -140,6 +140,18 @@
     "siklus.di.penguasaan_waktu_habis": [
       "Waktu Uji Penguasaan sudah habis",
       "The Mastery Check's time is up"
+    ],
+    "pengerjaan.pilih_dulu_banyak": [
+      "Pilih paling sedikit satu jawaban dulu.",
+      "Choose at least one answer first."
+    ],
+    "pengerjaan.waktu_habis": [
+      "Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai.",
+      "Time is up. Answers already saved will be scored."
+    ],
+    "pengerjaan.waktu_habis_kirim": [
+      "Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka.",
+      "Time is up. Your answers are being sent. Keep this page open."
     ]
   },
   "catatan": "The split verdict keys (siklus.putusan.*) and siklus.target.lanjut_belum's two variants are checked by reading, because their key names are the builder's."

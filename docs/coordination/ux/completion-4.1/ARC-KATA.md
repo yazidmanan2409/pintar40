@@ -695,3 +695,18 @@ This replaces my R3-D player wording, which assumed nothing was still sending. E
 **Captures I'll want (1280/390/320):**
 - the chapter page and /peta: after a certifying not-yet-passed result; after a pass; with a retake open;
 - one view where every Pemetaan Awal card was KUAT.
+
+## End of day (`ar79/ar-c` `8f063ff9`), 1 Dec 14:25Z
+
+- **Word check:** 36 SAMA, 0 BEDA, 2 BELUM. The two BELUM are `rekomendasi.dari.*`, for row 5. That covers `pengerjaan.pilih_dulu_banyak` (L-165), `waktu_habis` and `waktu_habis_kirim`.
+- **Full runs:** r18 green (row 3 closed) and r19 green (L-165 in), as ARC-BUILD records them. They're local runs; the `[skip ci]` record commits carry no GitHub checks.
+- **My verdicts:**
+  - rows 2, 3 and 4: PASS (words and screens);
+  - row 6: words PASS;
+  - row 5: design agreed, code tomorrow;
+  - then the AR-C FINAL PASS on the frozen sha, with green runs.
+- **Carried to AR-H:**
+  - the figure column at 390 («Lulus ·»);
+  - the Atur panel's three stacked forms;
+  - the 320 header height;
+  - the EN time separator.
