@@ -372,7 +372,9 @@ export const d78Tests: SelfTest[] = [
         "the per-question review does not say, beside itself, that it uses the corrected key where it differs from the sealed count");
       const peta = kode(baca(ctx.repoRoot, "src/app/belajar/[tugas]/peta/page.tsx"));
       // RESTATED (AR-C row 2, C-1, Sharon's condition: the result is read from the sitting IN FORCE, never the latest begun one)
-      c.expect(/engine\.sesiDihitungUlang\(db, state\.pre_in_force\)/.test(peta) && /\{dihitungUlang \? <p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">\{s\("map\.kunci_terkini"\)\}<\/p> : null\}\s*<PetaBacaan/.test(peta),
+      // RESTATED (AR-C row 5, C-5: the Pemetaan Awal's map is drawn through BlokPemetaan, next to the Uji Penguasaan's block;
+      // ~~directly before <PetaBacaan~~): the note still sits directly beside the Pemetaan Awal's map, and only while it is drawn
+      c.expect(/engine\.sesiDihitungUlang\(db, state\.pre_in_force\)/.test(peta) && /\{dihitungUlang && adaPetaAwal \? <p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">\{s\("map\.kunci_terkini"\)\}<\/p> : null\}\s*<BlokPemetaan kartu=\{petaAwal\}/.test(peta),
         "the reading map of a recalculated sitting does not say it uses the corrected key");
       const hle2 = baca(ctx.repoRoot, "src/lib/hle.ts");
       const baris = (k: string) => (hle2.split("\n").find((l) => l.startsWith(`  "${k}": `)) ?? "");
