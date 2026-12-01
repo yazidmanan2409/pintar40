@@ -84,3 +84,8 @@
 - No paid or external services.
 - Bob's rule: a sub-agent reports to me, and only I send verdicts.
 - **State at 08:20Z:** the row 4 recapture on `b63a2593` hasn't landed yet. `ar79/ar-c` is at `76ddcb50`, which includes the L-163 fix for «Masuk».
+
+## Owed after AR-C (as of 1 Dec 11:40Z)
+
+- **Knowledge base, domain H:** the inventory is drafted in `KB-H-INVENTARIS.md` (5d810fb6) and sent to Bob. It decides what reaches main in step 1b. Then I write the H index and the three short pages.
+- **KB-B, the learner-safeguarding policy:** Sharon leads; my part is the human-experience side. That covers how learners and educators meet confidentiality, sensitive reporting and human oversight on screen, and what PINTAR must never imply it takes responsibility for. It informs future capabilities (PINTAR Support first) and adds no unapproved function. It doesn't interrupt AR-C. It's recorded in ACTIVE-GOVERNANCE §7 (bob-41 690046ab).
