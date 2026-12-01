@@ -1,0 +1,6 @@
+G1-A 390: PASS (home says time up: true, «Lanjutkan» links: 0; time left said: false; data-tenggat-lewat: 1; enabled buttons: []; option-like enabled: 0; responses 0 → 0)
+G1-A 320: PASS (home says time up: true, «Lanjutkan» links: 0; time left said: false; data-tenggat-lewat: 1; enabled buttons: []; option-like enabled: 0; responses 0 → 0)
+G1-B 390: PASS (queued: 1; sending line: 1, link while sending: 0; responses before online 0, after 1; then time-up line: 1, link: 1; response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 11:32:25.685167+00|asserted -)
+G1-B 320: PASS (queued: 1; sending line: 1, link while sending: 0; responses before online 0, after 1; then time-up line: 1, link: 1; response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 11:33:25.261093+00|asserted -)
+G3-cepat: FAIL (device clock +3 min; locked at 3 s: 1, at 7 s: 1; enabled buttons 0 → 0; time left «»)
+G3-lambat: FAIL (device clock -3 min; locked at 3 s: 0, at 7 s: 0; enabled buttons 8 → 8; time left «Sisa waktu 2 menit»)

@@ -1,0 +1,34 @@
+A 390 home at capture: IN_PROGRESS|deadline 2026-12-01 11:11:41.828772+00|now 2026-12-01 11:12:15.033856+00
+g1-beranda-lewat-390	/belajar	overflow 0px	
+g1-pemain-lewat-390	/belajar/5f50b617-315a-439d-bb11-0c4c74ac9384/penguasaan	overflow 0px	
+g1-pemain-lewat-tekan-390	/belajar/5f50b617-315a-439d-bb11-0c4c74ac9384/penguasaan	overflow 0px	Sudah dijawab: 1 dari 5.
+== A 390 after the press
+sitting|IN_PROGRESS|-|deadline 2026-12-01 11:11:41.828772+00|effective 2026-12-01 11:11:41.828772+00|grace 120|closure_at -|now 2026-12-01 11:12:25.797514+00
+response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 11:12:23.190076+00|asserted -
+A 320 home at capture: IN_PROGRESS|deadline 2026-12-01 11:11:55.880233+00|now 2026-12-01 11:12:31.364363+00
+g1-beranda-lewat-320	/belajar	overflow 0px	
+g1-pemain-lewat-320	/belajar/5f50b617-315a-439d-bb11-0c4c74ac9384/penguasaan	overflow 0px	Sudah dijawab: 1 dari 5.
+g1-pemain-lewat-tekan-320	/belajar/5f50b617-315a-439d-bb11-0c4c74ac9384/penguasaan	overflow 0px	Sudah dijawab: 2 dari 5.
+== A 320 after the press
+sitting|IN_PROGRESS|-|deadline 2026-12-01 11:11:55.880233+00|effective 2026-12-01 11:11:55.880233+00|grace 120|closure_at -|now 2026-12-01 11:12:42.046253+00
+response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 11:12:23.190076+00|asserted -
+response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 11:12:39.447511+00|asserted -
+B 390 sending, at capture: IN_PROGRESS|deadline 2026-12-01 11:13:07.14703+00|now 2026-12-01 11:13:32.284252+00
+g1-antre-kirim-390	/belajar/5f50b617-315a-439d-bb11-0c4c74ac9384/penguasaan	overflow 0px	Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai.
+B 390 sent, at capture: IN_PROGRESS|deadline 2026-12-01 11:13:07.14703+00|now 2026-12-01 11:13:36.515422+00
+g1-antre-terkirim-390	/belajar/5f50b617-315a-439d-bb11-0c4c74ac9384/penguasaan	overflow 0px	Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai. | Sudah dijawab: 1 dari 5.
+== B 390 queued before the deadline, sent after it
+sitting|IN_PROGRESS|-|deadline 2026-12-01 11:13:07.14703+00|effective 2026-12-01 11:13:07.14703+00|grace 120|closure_at -|now 2026-12-01 11:13:36.624318+00
+response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 11:13:32.494776+00|asserted -
+B 320 sending, at capture: IN_PROGRESS|deadline 2026-12-01 11:14:01.739078+00|now 2026-12-01 11:14:26.942473+00
+g1-antre-kirim-320	/belajar/5f50b617-315a-439d-bb11-0c4c74ac9384/penguasaan	overflow 0px	Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai.
+B 320 sent, at capture: IN_PROGRESS|deadline 2026-12-01 11:14:01.739078+00|now 2026-12-01 11:14:31.133251+00
+g1-antre-terkirim-320	/belajar/5f50b617-315a-439d-bb11-0c4c74ac9384/penguasaan	overflow 0px	Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai. | Sudah dijawab: 1 dari 5.
+== B 320 queued before the deadline, sent after it
+sitting|IN_PROGRESS|-|deadline 2026-12-01 11:14:01.739078+00|effective 2026-12-01 11:14:01.739078+00|grace 120|closure_at -|now 2026-12-01 11:14:31.248632+00
+response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 11:14:27.112572+00|asserted -
+world: t 5f50b617-315a-439d-bb11-0c4c74ac9384 aa e7353672-7c6d-4d38-939f-38da2c714d90 s b1d236cb-5724-4094-ba1a-1d732849901a
+G1-A 390: FAIL (home says time up: false, «Lanjutkan» links: 1; time left said: true; data-tenggat-lewat: 0; enabled buttons: ["Simpan & Jeda","Daftar soal","A1/2","B3/15","C3/10","D2/10","Tandai soal ini","Berikutnya"]; option-like enabled: 4; responses 0 → 1)
+G1-A 320: FAIL (home says time up: false, «Lanjutkan» links: 1; time left said: true; data-tenggat-lewat: 0; enabled buttons: ["Simpan & Jeda","Daftar soal","A3/6","B2/4","C2/3","D1/4","Tandai soal ini","Kembali","Berikutnya"]; option-like enabled: 4; responses 1 → 2)
+G1-B 390: FAIL (queued: 1; sending line: 0, link while sending: 0; responses before online 0, after 1; then time-up line: 0, link: 0; response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 11:13:32.494776+00|asserted -)
+G1-B 320: FAIL (queued: 1; sending line: 0, link while sending: 0; responses before online 0, after 1; then time-up line: 0, link: 0; response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 11:14:27.112572+00|asserted -)
