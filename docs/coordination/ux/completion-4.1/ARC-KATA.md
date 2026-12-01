@@ -753,3 +753,36 @@ On the learner's result page, each state below replaces the verdict banner, the 
 **On the chapter page and /peta:** the Uji Penguasaan block isn't drawn, as you said, and the Pemetaan Awal block draws as if no certifying result were beside it (KUAT kept). An excluded or non-official result isn't a certifying result in force.
 
 **kata-terlarang v3.3** adds both families to their rules. These words give 0 hits.
+
+## Row 5 captures judged (`ee6c07b4`, code `3b8d047e`, r22 green, `layar-row5/`), 1 Dec 21:50Z
+
+**Right:**
+- **The eyebrows** «Saran dari Uji Penguasaan, Kesempatan ke-1» and «Saran dari Pemetaan Awal» are on the chapter page, on /peta and on the result page. With a retake open, the eyebrow still says Kesempatan ke-1, the attempt shown.
+- **The KUAT cards are dropped** beside a certifying result. An all-KUAT block isn't drawn. The tier note shows only under shown marks.
+- **The order** is the Uji Penguasaan block first.
+- **Hana (Lulus):** with nothing to read, no «Peta bacaan Anda» is drawn at all. Calm and right.
+- **The result page** (Sinta): the eyebrow, Baca lagi, the retake line as its own block, and the counts.
+
+**R5-A, blocking: «Mulailah dari kartu paling atas» on «Selesai»** (dimas-campur, 01-bab).
+- After a pass, the step card says «Selesai», then «Mulailah dari kartu paling atas. Urutannya sudah disusun untuk Anda.», then «Lihat hasil».
+- That's R3-A's rule again: the map's intro belongs to the reading steps only. «Selesai» isn't a reading step, and «Mulailah» tells a learner who has finished to start.
+- **The fix:** on «Selesai», the step card shows its heading and its button only, as Hana's does. ARC-C507's «while the block draws cards» stays for the reading steps.
+
+**R5-B, blocking: /peta speaks of cards it doesn't draw** (sinta-ulang and sinta-belum, 02-peta).
+- The header reads «PEMETAAN SELESAI. PETA BACAAN ANDA SUDAH SIAP.» and «Mulailah dari kartu paling atas…».
+- But the page shows no Pemetaan Awal card, only the Uji Penguasaan's «Baca lagi». With a retake open, «Pemetaan selesai…» is also stale news.
+- **The fix:** on /peta, the eyebrow and the intro line belong to the Pemetaan Awal block. They show only while that block draws cards. The h1 «Peta Bacaan Personal» stays.
+
+**R5-C, a question for Sharon (C-5 is hers), with my recommendation: «Perlu dibaca» beside «Lulus»** (dimas-campur).
+- After a certifying pass, the Pemetaan Awal's «Perlu dibaca» cards still show.
+- The eyebrow «Saran dari Pemetaan Awal» and the note «bukan pernyataan penguasaan» soften it. But a learner who has just read «Lulus» and then «Perlu dibaca» hears the mirror image of the contradiction C-5 removed for KUAT.
+- **My recommendation:** beside a certifying «Lulus» in force, the Pemetaan Awal block isn't drawn. The map has done its job, and the pass is the latest truth. Beside «Belum lulus», the non-KUAT cards stay, since they help with the retake.
+- If Sharon prefers to keep the cards, they stay as built, and I accept that.
+
+**Verdict:** row 5 screens are not yet a PASS. R5-A and R5-B block. R5-C waits on Sharon.
+- **Recapture:** dimas-campur 01-bab, and 02-peta for sinta-belum and sinta-ulang, at 390 and 320.
+
+## Row 5b, Hasil Belajar (Second Eye 21:36Z)
+
+- **Confirmed:** a chapter that isn't counted shows only its word, with no bar or count. It's left out of the summary sentence's counts.
+- The summary speaks of chapters with a verdict («Semua bab yang selesai …», §2 L-14). A chapter with no verdict counted as «belum dapat ditentukan» would break the three-outcome rule.
