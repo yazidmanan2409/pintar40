@@ -4096,7 +4096,12 @@
     {
       "id": "ARC-C102",
       "runner": "static",
-      "proves": "AR-C row 1, C-1, the authority (Sharon's rulings (a) and (b), 22:40Z), selftest/arc-c1.test.ts: sesi_berlaku(uuid, uuid, assessment_mode) exists, is SECURITY INVOKER, returns the sitting id (uuid), and is executable by none of public, anon, authenticated and service_role; my_cycle_state returns its six columns in order with pre_in_force, post_in_force and post_percobaan_ke appended (nine), is executable by authenticated and not anon, and is declared in client_rpc_registry; the functions whose body calls sesi_berlaku are exactly hasil_belajar_sesi_orang and my_cycle_state, and a third caller planted in a rolled-back transaction is found by the same read; neither caller restates a status = 'FINALIZED' rule of its own."
+      "proves": "AR-C row 1, C-1, the authority (Sharon's rulings (a) and (b), 22:40Z), selftest/arc-c1.test.ts: sesi_berlaku(uuid, uuid, assessment_mode) exists, is SECURITY INVOKER, returns the sitting id (uuid), and is executable by none of public, anon, authenticated and service_role; my_cycle_state returns its six columns in order with pre_in_force, post_in_force and post_percobaan_ke appended (nine), is executable by authenticated and not anon, and is declared in client_rpc_registry; the functions whose body calls sesi_berlaku are exactly berlaku_murid_kelas, hasil_belajar_sesi_orang and my_cycle_state (Sharon's §4 ruling), and a fourth caller planted in a rolled-back transaction is found by the same read; neither caller restates a status = 'FINALIZED' rule of its own."
+    },
+    {
+      "id": "ARC-C103",
+      "runner": "static",
+      "proves": "AR-C row 2, §4's authority (Sharon's ruling (b), 01:02Z; L-43, L-55, L-134), red first, selftest/arc-c1.test.ts executes berlaku_murid_kelas (migration 20270128160000) beside the seeded learner's finalised Uji Penguasaan, each case rolled back: as the class's teacher, attempt 1 is in force with no retake and while a retake is open (the open sitting is not listed); a finalised retake is in force with attempt 1 earlier; that retake overridden (not counted) stays in force by id and ordinal and attempt 1 is never promoted; read by the learner herself (no non-STUDENT audience role), nothing"
     },
     {
       "id": "ARC-C201",

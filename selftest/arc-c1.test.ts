@@ -14,6 +14,11 @@
  *             own ordinal: 2 with the retake open, the in-force ordinal with none, null with no sitting.
  *             pre_in_force is the learner's finalised Pemetaan Awal. Another learner asking for her assignment is
  *             refused (CYCLE_NOT_ASSIGNED): there is no person parameter.
+ *   ARC-C103  the teacher's read of the result in force (Sharon's §4 ruling (b), 01:02Z; L-43, L-55, L-134):
+ *             berlaku_murid_kelas(class, learner) as the class's teacher: no retake → attempt 1 in force; THE PINNED CASE,
+ *             a retake open → the open sitting is not listed, attempt 1 stays in force; a retake finalised → attempt 2 in
+ *             force, attempt 1 earlier; the in-force attempt 2 overridden (not counted) → still in force by id and ordinal,
+ *             attempt 1 never promoted; a reader with no non-STUDENT audience role (the learner herself) → nothing.
  *   ARC-C102  the authority, structurally: sesi_berlaku(uuid, uuid, assessment_mode) exists, is SECURITY INVOKER
  *             (Sharon (a)), returns the sitting id (uuid), and no role among public, anon, authenticated and
  *             service_role may execute it; my_cycle_state returns the nine columns in order, is executable by
@@ -140,13 +145,66 @@ select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_name
  where n.nspname = 'public' and p.prosrc ~ '\\msesi_berlaku\\s*\\(' and p.proname <> 'sesi_berlaku';
 rollback;`).split("\n").filter((l) => l && !/^(BEGIN|CREATE FUNCTION|ROLLBACK)$/.test(l)).join("");
       const asli = pemanggil(false);
-      c.expect(asli === "hasil_belajar_sesi_orang,my_cycle_state", `the callers of sesi_berlaku are exactly hasil_belajar_sesi_orang and my_cycle_state (Sharon (b)): ${asli}`);
+      // RESTATED (Sharon's §4 ruling (b), 01:02Z): berlaku_murid_kelas is the third caller; the plant is the fourth
+      c.expect(asli === "berlaku_murid_kelas,hasil_belajar_sesi_orang,my_cycle_state", `the callers of sesi_berlaku are exactly berlaku_murid_kelas, hasil_belajar_sesi_orang and my_cycle_state (Sharon (b), §4): ${asli}`);
       const tanam = pemanggil(true);
-      c.expect(tanam === "arc_c102_tanam,hasil_belajar_sesi_orang,my_cycle_state", `planted: a third caller is found by the same read: ${tanam}`);
+      c.expect(tanam === "arc_c102_tanam,berlaku_murid_kelas,hasil_belajar_sesi_orang,my_cycle_state", `planted: a fourth caller is found by the same read: ${tanam}`);
       const sendiri = q(`select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
  where n.nspname = 'public' and p.proname in ('hasil_belajar_sesi_orang', 'my_cycle_state') and p.prosrc ~ 'status\\s*=\\s*''FINALIZED'''`);
       c.expect(sendiri === "", `a caller restates the FINALIZED rule instead of calling the helper: ${sendiri}`);
-      return c.verdict(`sesi_berlaku: ${fungsi}; my_cycle_state: ${siklusTipe}; callers ${asli}, a planted third caller found (${tanam})`);
+      return c.verdict(`sesi_berlaku: ${fungsi}; my_cycle_state: ${siklusTipe}; callers ${asli}, a planted fourth caller found (${tanam})`);
+    },
+  },
+  {
+    id: "ARC-C103",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      // the teacher's read, each case in its own rolled-back transaction beside the seeded learner's finalised Uji Penguasaan
+      // (attempt 1): a later sitting of st (its own ordinal 2), optionally overridden (OFFICIAL → SYNTHETIC, «tidak dapat
+      // dihitung»); read by `siapa` for the sitting's class and learner. Rows: nama|percobaan_ke|berlaku, in-force first.
+      const baca = (st: string | null, timpa: boolean, siapa: string): string => {
+        const tambah = st === null ? "" : `
+insert into public.assessment_sessions select (jsonb_populate_record(t, jsonb_build_object('id', (select id from t_baru), 'status', ${lit(st)},
+  'percobaan_ke', coalesce(t.percobaan_ke, 1) + 1,
+  'created_at', now() + interval '1 minute', 'started_at', now() + interval '1 minute',
+  'submitted_at', ${st === "FINALIZED" ? "now() + interval '30 minutes'" : "null"}, 'finalized_at', ${st === "FINALIZED" ? "now() + interval '30 minutes'" : "null"}))).* from t_s t;`;
+        const ganti = !timpa ? "" : `
+insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
+  select (select id from t_baru), t.institution_id, 'OFFICIAL', 'SYNTHETIC', 'ARC-C103 tidak dapat dihitung (uji)', t.person_id from t_s t;`;
+        try {
+          const keluar = psql(`begin;
+create temp table t_s on commit drop as select s.* from public.assessment_sessions s join public.accounts a on a.person_id = s.person_id
+  join auth.users u on u.id = a.auth_user_id where u.email = ${lit(SISWA)} and s.status = 'FINALIZED' and s.mode = 'POST_TEST';
+create temp table t_baru on commit drop as select gen_random_uuid() as id;
+create function pg_temp.nama(v uuid) returns text language sql stable as $$
+  select case when v = (select id from t_s) then 'asli' when v = (select id from t_baru) then 'baru' else v::text end $$;
+grant select on t_s, t_baru to authenticated;
+set local session_replication_role = replica;${tambah}${ganti}
+set local session_replication_role = origin;
+select selftest.as_user(${lit(siapa)});
+create temp table t_r on commit drop as select * from public.berlaku_murid_kelas((select class_node_id from t_s), (select person_id from t_s));
+reset role;
+select 'baris|' || coalesce(string_agg(pg_temp.nama(session_id) || ':' || coalesce(percobaan_ke::text, 'NULL') || ':' || berlaku, ',' order by berlaku desc, percobaan_ke desc), '')
+  from t_r where mode = 'POST_TEST';
+rollback;`);
+          return keluar.split("\n").find((b) => b.startsWith("baris|"))?.slice(6) ?? `no row: ${keluar.slice(0, 200)}`;
+        } catch (e) { return `error: ${(e as Error).message.slice(0, 300)}`; }
+      };
+      const kasus: Array<[string | null, boolean, string, string, string]> = [
+        [null, false, GURU, "asli:1:true", "the class's teacher, no retake: attempt 1 is in force"],
+        ["IN_PROGRESS", false, GURU, "asli:1:true", "THE PINNED CASE: a retake open: the open sitting is not listed and attempt 1 stays in force"],
+        ["FINALIZED", false, GURU, "baru:2:true,asli:1:false", "a retake finalised: attempt 2 is in force, attempt 1 is an earlier attempt"],
+        ["FINALIZED", true, GURU, "baru:2:true,asli:1:false", "L-134, THE OVERRIDDEN IN-FORCE CASE: attempt 2 overridden («tidak dapat dihitung») stays in force by id and ordinal; attempt 1 is never promoted"],
+        ["FINALIZED", false, SISWA, "", "a reader with no non-STUDENT audience role over the class (the learner herself): nothing"],
+      ];
+      const lihat: string[] = [];
+      for (const [st, timpa, siapa, mau, apa] of kasus) {
+        const dapat = baca(st, timpa, siapa);
+        lihat.push(`${st ?? "none"}${timpa ? "+override" : ""} as ${siapa === GURU ? "teacher" : "learner"}: «${dapat}»`);
+        c.expect(dapat === mau, `${apa}: «${dapat}» (expected «${mau}»; sitting:percobaan_ke:berlaku)`);
+      }
+      return c.verdict(`berlaku_murid_kelas read for the seeded learner's class, each case rolled back: ${lihat.join("; ")}`);
     },
   },
 ];
