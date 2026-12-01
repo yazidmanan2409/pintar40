@@ -71,7 +71,7 @@
     ],
     "hasil.diakhiri_guru": [
       "{instrumen} ini diakhiri oleh guru Anda pada {waktu}. Jawaban yang sudah tersimpan dinilai.",
-      "Your teacher ended this {instrumen} at {waktu}. The answers already saved were scored."
+      "Your teacher ended this {instrumen} on {waktu}. The answers already saved were scored."
     ],
     "siklus.kartu.mulai_lagi": [
       "Anda dapat memulai lagi selama jadwalnya masih terbuka.",

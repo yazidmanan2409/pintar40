@@ -397,3 +397,11 @@ The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» 
 2. **The EN separator:** not in row 4. It becomes its own item, because the helper is global and has many pins. Until then EN keeps the helper's «03.20». §9's «03:20» is deferred, not dropped. It's carried to AR-H.
 3. **`sisa_jadwal` on a windowed sitting:** confirmed. Replace the elapsed clock whenever a deadline exists, and keep the Pemetaan Awal as it is (dots, no clock). One condition: when a sitting has both a timer and a schedule close, show the **earlier** of the two. On a held sitting, show the held state, not a running count.
 4. **{tanggal} in `atur.tanpa_batas`:** OK, with the zone kept on the time-only form too: «jadwal ditutup 17.41 WIB», never a bare «17.41».
+
+## Row 4 words re-checked (`3f61af1e`), 1 Dec 05:30Z
+
+- **Word check:** 27 SAMA, 0 BEDA, 3 BELUM (rows 3 and 7), after updating `arc-harapan.json` to the EN «on {waktu}».
+- **`sisa_lima`, `diakhiri_guru` EN, the held clock slot and the zone on the time-only form:** all built as asked.
+- **«The earlier of the two» holds by construction.** The schedule's close is copied into the sitting's deadline at the start, and only «Tambah waktu» moves it later, for real. So the player shows the server's deadline exactly. Accepted.
+- **Where «Tanpa batas waktu» appears** is with Sharon. Its words are unchanged either way.
+- **Row 4 words: PASS.** The screens wait for captures at 1280, 390 and 320, including a sitting resumed with under 5 minutes left and a held sitting's clock slot.
