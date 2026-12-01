@@ -43,7 +43,7 @@ export const arcTTests: SelfTest[] = [
       const run = readFileSync(join(repoRoot, "selftest/run.ts"), "utf8");
       c.expect(/\{ file: "fable22\.sql", fn: "selftest\.run_fable22\(\)", done: "F22-DONE", emits: \["F22-"\], needs: \["fable05t1_quick_canonical\.sql"\] \}/.test(run),
         "run.ts does not declare that fable22.sql needs fable05t1_quick_canonical.sql (F22-K06's persona)");
-      c.expect(/return pilihSuiteDb\(DB_RUNNERS, only\);/.test(run), "run.ts does not pick its targeted db suites through pilihSuiteDb");
+      c.expect(/return pilihSuiteDb\(DB_RUNNERS, only \?\? null\);/.test(run), "run.ts does not pick its targeted db suites through pilihSuiteDb");
       return c.verdict("a targeted run runs a suite's prerequisites first (fable22 needs fable05t1, so F22-K06 finds its persona)");
     },
   },
