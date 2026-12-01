@@ -267,3 +267,25 @@ export function kalimatDitutupPukul(closes: string | null | undefined, zona: str
     .replace("{jam}", jam(closes, zona ?? null)).replace("{zona}", kataZona(zona ?? null))
     .replace("{durasi}", format.sisa((Date.parse(closes) - kini) / 1000, locale));
 }
+
+/**
+ * AR-C row 4, ARC-KATA §9 (L-47): the sitting's time left, «Sisa waktu 12 menit», from pengerjaan_saya's tenggat (a
+ * timed sitting's deadline, or the schedule's close), rounded down (format.sisa); null with no deadline. Pure.
+ */
+export function kalimatSisaJadwal(tenggat: string | null | undefined, kini: number, locale: "id" | "en"): string | null {
+  const t0 = tenggat ? Date.parse(tenggat) : NaN;
+  if (!Number.isFinite(t0)) return null;
+  return t("pengerjaan.sisa_jadwal", "learner", { locale }).replace("{durasi}", format.sisa((t0 - kini) / 1000, locale));
+}
+
+/**
+ * AR-C row 4, ARC-KATA §9: whether the one quiet notice «Sisa 5 menit. Jawaban yang sudah tersimpan tetap dinilai.» is
+ * due: five minutes or less left and the deadline not yet passed, said once, and NEVER on a held sitting (Sharon C9:
+ * the close skips a held sitting, so «tetap dinilai» at the deadline would be false there). Pure.
+ */
+export function perluSisaLima(k: Pick<PengerjaanSaya, "tenggat" | "ditahan"> | { tenggat?: string | null; ditahan?: boolean } | null | undefined,
+                              kini: number, sudah: boolean): boolean {
+  if (sudah || !k || k.ditahan === true || !k.tenggat) return false;
+  const sisa = Date.parse(k.tenggat) - kini;
+  return Number.isFinite(sisa) && sisa > 0 && sisa <= 5 * 60_000;
+}

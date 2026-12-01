@@ -35,7 +35,7 @@ import { TeksBaris } from "@/components/teks/Teks";
 import { belumDisimpan, sameAnswer, soalAwal, type Answer, type Entry } from "@/lib/kumpulkan";
 import { ALAMAT_PERIKSA, dijawabDiHalaman, jedaAwal, jedaBantuan, periksaSaatLuring } from "@/lib/bantuan-terjadwal";
 import AlasanNonaktif from "@/components/AlasanNonaktif";
-import { KUNCI_AKHIR_PEMAIN, akhirDariGalat, akhirDariKeadaan, type AkhirPemain, type PengerjaanSaya } from "@/lib/pengerjaan-kontrak";
+import { KUNCI_AKHIR_PEMAIN, akhirDariGalat, akhirDariKeadaan, kalimatSisaJadwal, perluSisaLima, type AkhirPemain, type PengerjaanSaya } from "@/lib/pengerjaan-kontrak";
 
 export type ItemPlayerProps = {
   sessionId: string;
@@ -218,6 +218,12 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   // take focus. The first answer only records the deadline, so nothing is announced for time added before the page opened.
   const tenggat = useRef<string | null | undefined>(undefined);
   const [tambahan, setTambahan] = useState<number | null>(null);
+  // AR-C row 4 (ARC-KATA §9, L-47): the deadline and the hold as the database last told them, the time left drawn from
+  // them, and the one five-minute notice (never on a held sitting, never twice)
+  const [jamSesi, setJamSesi] = useState<Pick<PengerjaanSaya, "tenggat" | "ditahan"> | null>(null);
+  const [sisaJadwal, setSisaJadwal] = useState<string | null>(null);
+  const [sisaLima, setSisaLima] = useState(false);
+  const limaSudah = useRef(false);
   const periksaKeadaan = useCallback(async () => {
     if (!actions.keadaanSesi) return;
     let r: Awaited<ReturnType<NonNullable<typeof actions.keadaanSesi>>>;
@@ -229,6 +235,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     const baru = r.keadaan.tenggat, lama = tenggat.current;
     if (lama && baru && Date.parse(baru) > Date.parse(lama)) setTambahan(Math.round((Date.parse(baru) - Date.parse(lama)) / 60_000));
     tenggat.current = baru;
+    setJamSesi({ tenggat: baru, ditahan: r.keadaan.ditahan });
   }, [actions, akhiri, sessionId]);
   useEffect(() => {
     if (diakhiri || lain) return;
@@ -553,6 +560,20 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     return () => window.clearInterval(timer);
   }, [formal, paused, props.startedAt]);
 
+  // AR-C row 4 (ARC-KATA §9): with a deadline the clock says the time left (rounded down) in place of the elapsed time,
+  // and at five minutes one quiet notice; the server still owns the deadline, this is display
+  useEffect(() => {
+    if (diakhiri || lain || !jamSesi?.tenggat) return;
+    const tick = () => {
+      const kini = Date.now();
+      setSisaJadwal(kalimatSisaJadwal(jamSesi.tenggat, kini, props.locale));
+      if (perluSisaLima(jamSesi, kini, limaSudah.current)) { limaSudah.current = true; setSisaLima(true); }
+    };
+    tick();
+    const timer = window.setInterval(tick, 1000);
+    return () => window.clearInterval(timer);
+  }, [diakhiri, lain, jamSesi, props.locale]);
+
   const answerOf = (entry: PaperEntry): Answer | undefined =>
     draft[entry.presentedItemId] ?? accepted[entry.presentedItemId];
 
@@ -648,7 +669,9 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     <div className="pin-player">
       {/* ---------------------------------------------------------- chrome */}
       <div className="pin-soalbar">
-        {formal ? (
+        {formal && sisaJadwal ? (
+          <span className="pin-time" aria-live="off" data-sisa-jadwal="">{sisaJadwal}</span>
+        ) : formal ? (
           <span className="pin-time" aria-live="off">
             {kata("posttest.elapsed")} {String(Math.floor(elapsed / 60)).padStart(2, "0")}:
             {String(elapsed % 60).padStart(2, "0")}
@@ -803,6 +826,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
 
       {/* ------------------------------------------------------ move / finish */}
       {/* A1: time the teacher added is said without taking focus; the sitting goes on */}
+      {sisaLima && !diakhiri && !jamSesi?.ditahan ? <p className="pin-meta" role="status" data-sisa-lima="">{kata("pengerjaan.sisa_lima")}</p> : null}
       {tambahan && !diakhiri ? <p className="pin-meta" role="status" data-waktu-ditambah={tambahan}>{kata("sync.waktu_ditambah").replace("{n}", format.number(tambahan, props.locale))}</p> : null}
       {(notice || closed) && (
         <p className="pin-pending" role="status" ref={pemberitahuan} tabIndex={diakhiri ? -1 : undefined} data-diakhiri={diakhiri ? "" : undefined} data-akhir={akhir ?? undefined}>
