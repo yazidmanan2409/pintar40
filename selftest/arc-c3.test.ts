@@ -12,9 +12,20 @@
  *             5. a sitting begun, none in force: ready only while the assignment is on offer (may_start_assessment's
  *                decision, read through the open assessments), else the ended state with no start;
  *             then the Pemetaan Awal and the lessons as before. sesiTerbuka is the one «open» rule.
+ *   ARC-C302  the callers (Bob 08:49Z, Daisy 49c0c4b2): the home, the chapter panel and «Apa berikutnya» call it
+ *             «berjalan» only through sesiTerbuka (never «≠ FINALIZED»); the home and the panel give posisi the
+ *             approved retake they already read (catatanBab); a sitting handed in or ended offers no start; an approval
+ *             of either instrument offers the instrument's own action (labelTujuan: «Mulai Pemetaan Awal», «Mulai Uji
+ *             Penguasaan»), never a bare «Mulai»; siklus.habis never while an approval waits (the home's menunggu,
+ *             lanjut's adaSesuatu); the result page's «a later attempt is open» is sesiTerbuka (Sharon); L-64
+ *             siklus.di.penguasaan_berjalan in Daisy's words for an open sitting; L-46 siklus.siap.arti in place of
+ *             map.intro once every lesson is read; R-1 the chapter in «Langkah berikutnya» keeps its title and its one
+ *             status line in «Pembelajaran Anda», with no trail, button or note.
  */
 import { Checks, type SelfTest } from "./lib";
 import * as siklus from "../src/lib/siklus";
+import { readFileSync } from "node:fs";
+import { telling, type HleEvent } from "../src/lib/hle";
 
 type Opsi = { sekaliLagi?: boolean; ditawarkan?: boolean };
 
@@ -62,6 +73,48 @@ export const arcC3Tests: SelfTest[] = [
       const lagi = { tugas: tugas("B"), posisi: pos(S({ post_session: "p1", post_status: "FINALIZED", post_in_force: "p1" }), L(5, 5), { sekaliLagi: true }), berjalan: false };
       c.expect(siklus.peringkat([selesai, lagi]).utama?.tugas.title === "B", "an approved retake does not lead the home over a finished chapter");
       return c.verdict("posisi reads open (CREATED, IN_PROGRESS, PAUSED), handed in, approved, in force and on offer in Sharon's order; an approved retake leads the home");
+    },
+  },
+  {
+    id: "ARC-C302",
+    run: async () => {
+      const c = new Checks();
+      const baca = (f: string) => readFileSync(f, "utf8");
+      const beranda = baca("src/app/belajar/page.tsx"), panel = baca("src/app/belajar/[tugas]/page.tsx");
+      const lanjut = baca("src/app/belajar/[tugas]/lanjut/page.tsx"), hasil = baca("src/app/belajar/[tugas]/hasil/page.tsx");
+      const kartu = baca("src/components/siklus/KartuTugas.tsx");
+      // (a) one «open» rule; never «≠ FINALIZED» for whether a sitting is running
+      for (const [nama, src] of [["the home", beranda], ["the chapter panel", panel], ["«Apa berikutnya»", lanjut]] as const) {
+        c.expect(!/(post|pre)_status !== "FINALIZED"/.test(src) && /sesiTerbuka\(/.test(src), `${nama} still calls a sitting running by «≠ FINALIZED», or does not use sesiTerbuka`);
+      }
+      c.expect(/const terbuka = [^;]*sesiTerbuka\(state\.post_status\)/.test(hasil) && !/state\.post_status !== "FINALIZED"/.test(hasil),
+        "the result page's «a later attempt is open» is not sesiTerbuka (Sharon 08:44Z)");
+      // (b) the approved retake reaches posisi on the home and the panel, from the read they already make
+      c.expect(/posisi\(state, lessons, \{[^}]*sekaliLagi: [^}]*\}\)/.test(beranda) && /posisi\(state, lessons, \{[^}]*sekaliLagi: [^}]*\}\)/.test(panel)
+        && /catatanBab\(state\)/.test(panel), "the home or the chapter panel does not give posisi the approved retake (catatanBab)");
+      // handed in or ended: no start offered
+      c.expect(/penguasaan === "dikumpulkan" \|\| [^?]*penguasaan === "berakhir"\s*\?\s*null/.test(beranda.replace(/\s+/g, " "))
+        && /penguasaan === "dikumpulkan" \|\| [^?]*penguasaan === "berakhir"\s*\?\s*null/.test(panel.replace(/\s+/g, " ")),
+        "a sitting handed in, or ended and no longer on offer, still offers a start on the home or the panel");
+      // an approval offers the instrument's own action, never a bare «Mulai» (Daisy 49c0c4b2)
+      c.expect(!/sync\.mulai_lagi/.test(beranda), "the home still offers an approval with a bare «Mulai» (sync.mulai_lagi)");
+      // siklus.habis never while an approval waits
+      c.expect(/const menunggu = [^;]*catatan\.values\(\)[^;]*sekali_lagi/.test(beranda), "the home's menunggu does not count an approval that waits");
+      c.expect(/const adaSesuatu =[^;]*disetujui/.test(lanjut), "«Apa berikutnya» says nothing waits while an approved retake waits (adaSesuatu)");
+      // L-64: an open sitting's status line
+      const w = (telling("siklus.di.penguasaan_berjalan" as HleEvent) ?? {}) as Record<string, string | undefined>;
+      c.expect(w.default === "Uji Penguasaan sedang berjalan" && w.en === "The Mastery Check is in progress",
+        `siklus.di.penguasaan_berjalan reads «${w.default}» / «${w.en}»; Daisy's §7 words differ`);
+      const p = siklus.posisi({ pre_assignment: "a", pre_session: "q", pre_status: "FINALIZED", post_assignment: "b", post_session: "p", post_status: "IN_PROGRESS" } as unknown as Parameters<typeof siklus.posisi>[0], []);
+      c.expect(siklus.statusKey(p) === "siklus.di.penguasaan_berjalan", `an open sitting's status line is ${siklus.statusKey(p)}, not siklus.di.penguasaan_berjalan (L-64)`);
+      // L-46: with every lesson read, siklus.siap.arti gives the map's intro way
+      c.expect(/semuaDibaca \? s\("siklus\.siap\.arti"\) : s\("map\.intro"\)/.test(panel), "the chapter panel still says map.intro once every lesson is read (L-46)");
+      // R-1: the chapter in «Langkah berikutnya» keeps its title and one status line
+      c.expect(/diAtas=\{k === utama\}/.test(beranda) && /<KartuTugas[^>]*aksi=\{aksi\(k\)\}/.test(beranda),
+        "the home does not tell the list's card that it is the one in «Langkah berikutnya» (R-1)");
+      c.expect(/\{diAtas \? null : <JejakSiklus/.test(kartu) && /\{aksi && !diAtas \?/.test(kartu) && /\{catatan && !diAtas \?/.test(kartu),
+        "KartuTugas keeps its trail, button or note for the chapter shown above (R-1)");
+      return c.verdict("one open rule on every caller; the approved retake reaches posisi and leads; no start on handed in or ended; an approval offers its instrument's action; siklus.habis never while one waits; L-64, L-46 and R-1 as Daisy wrote them");
     },
   },
 ];

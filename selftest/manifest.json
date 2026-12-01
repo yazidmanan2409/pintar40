@@ -4228,6 +4228,11 @@
       "proves": "AR-C row 3 (C-2, Sharon's order 08:44Z), red first, selftest/arc-c3.test.ts executes src/lib/siklus.ts posisi with { sekaliLagi, ditawarkan } over the Uji Penguasaan's states: open (CREATED, IN_PROGRESS, PAUSED) is berjalan, never ≠ FINALIZED; SUBMITTED is dikumpulkan; an approved retake is sekali_lagi and not finished; a sitting in force is HASIL; begun with none in force is ready only while on offer, else ended; sesiTerbuka is the one open set; peringkat leads with an approved retake"
     },
     {
+      "id": "ARC-C302",
+      "runner": "static",
+      "proves": "AR-C row 3 callers (Bob 08:49Z, Daisy 49c0c4b2, Sharon 08:44Z), red first, selftest/arc-c3.test.ts reads the home, the chapter panel, «Apa berikutnya», the result page and KartuTugas and executes statusKey: sesiTerbuka is the one running rule; posisi gets the approved retake from catatanBab; no start on handed in or ended; an approval offers its instrument's own action; siklus.habis never while an approval waits; siklus.di.penguasaan_berjalan (L-64) in Daisy's words; siklus.siap.arti once every lesson is read (L-46); the card shown above keeps title and status line only (R-1)"
+    },
+    {
       "id": "ARC-C413",
       "runner": "static",
       "proves": "AR-C row 4, Daisy's «Row 4 recapture judged» R4-G (0fd0a02e), red first, selftest/arc-c4.test.ts executes src/lib/pengerjaan-tampil.ts metaBaris: an open sitting from the second attempt on reads «Kesempatan ke-{n} · Mulai … · sisa …» (hasil.percobaan_ke, ID and EN), the first attempt, no ordinal and an ended sitting do not"
