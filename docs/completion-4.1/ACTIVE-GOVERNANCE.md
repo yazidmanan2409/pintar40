@@ -121,7 +121,7 @@ Additionally:
 
 ## 7 · Open items
 - **Production gate PR-22,** including the hosted Auth check (18, 98, 103).
-- **PR-23:** no shared-computer use until L-112 is accepted.
+- **PR-23:** L-112 is closed on staging by AR-B (main `40eb7cce`, staging 318). Production shared-computer use waits on a promotion that takes it.
 - **IP protection,** parked until 4.1 closes (105).
 - **Audit 79:** AR-B to AR-H (99, 111). **Part II is approved in principle**, with its scope set after Part I closes.
 - **Rationalisation milestone (54):** follows Audit 79 Part II and comes before substantive 4.5 development.
