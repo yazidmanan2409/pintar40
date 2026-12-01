@@ -663,10 +663,38 @@ select p.proname,
   - **320's header** says «the one column added» but also carries L-163. A comment fix only.
 - **Staging:** 319's AFTER gains `berlaku_murid_kelas`'s new column and its L-134 call once the new sha arrives.
 
-## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z)
+## C-B1 and C-B2: MET (ar79/ar-c 0bbf936a; red 058a9e93 and a28e72b9); ARC-C102's plant restatement accepted (2026-12-01 ~10:20Z)
+- **The shas, recomputed at 0bbf936a:**
+  - 319: `e4543431c00e436d29d1529a7f8cfb490b227ff6e810ccc559927c3906b7fc4b`. It matches the builder's report.
+  - 320: `a72b4c3de19de2eefa6bee3f84af12239960db40d6d9cc693814d750abafd956`. It matches. **The diff from `501dce5a…` (539791f2) is two comment lines in the header**, naming L-163. The body is unchanged, so my 320 MET stands. The header nit is closed.
+- **The scope since 539791f2:** six files: 319, 320's header, `src/lib/pengajar.ts`, `selftest/arc-c1.test.ts`, `selftest/arc-c2.test.ts` and `selftest/manifest.json`. **No change under `src/app/api`, `src/proxy.ts`, `.github` or the gated paths.**
+- **C-B1, MET.** `berlaku_murid_kelas`'s `where` (319) now adds:
+  - `not exists (… learning_assignments la … release_is_professional(la.plp_release_id))`. That is the same test `daftar_pengerjaan` applies (170000:82), on the same column;
+  - `row_in_learning_context(s.plp_release_id)`. I read its latest definition (20261118100000:949). Academic is true. Professional development is admitted only under a person binding or a ruled audience's node binding, and neither is set in this read, so it **fails closed**. A missing release or course is false too.
+  - Both helpers are SECDEF with search_path pinned, called from the owner's context, so there is no grant change.
+  - **The DO** asserts both calls in `prosrc`. **ARC-C104** executes the read as the class's teacher with the sitting's course set to `PROFESSIONAL_DEVELOPMENT`, and gets no row. It was red against the old 319.
+- **C-B2, MET.**
+  - **319:** `dapat_dihitung = not sesi_disisihkan_bagi_saya(s.id)`, per listed sitting, under the same gate. The registry note says «whether it can be counted, never why». The DO asserts the call and the **exact seven-column shape**.
+  - **`pengajar.ts`:** `kelompokHasil` labels each sitting `b.dapat_dihitung === false` → «Tidak dapat dihitung», for the sitting in force and earlier attempts alike. `takTerhitung` is gone (C105 asserts its absence). `daftar_pengerjaan` keeps only the per-assignment line, which is its own read.
+  - **The tests:**
+    - ARC-C104 (db) covers the in-force sitting overridden with a retake open (`asli:true:false`) and an earlier overridden attempt (`baru:true:true,asli:false:false`);
+    - ARC-C105 covers both labels plus a countable sitting with no official result reading «Tanpa hasil resmi»;
+    - ARC-C204's cases are restated onto the field with the same expectations, so nothing is loosened.
+  - **The missing-evidence card:** with the in-force row now `tidakDihitung`, `hanyaTakTerhitung` holds for the scenario. That is in C204's L-134 case. I read the code path. I haven't seen it rendered.
+- **A note, not a condition:** `sesi_disisihkan_bagi_saya` is «set aside **and the caller may not review it**». For a reader who may review the sitting, an overridden sitting reads `dapat_dihitung` t. It has no official row, so it shows «Tanpa hasil resmi», which is true and discloses nothing. This is the same per-reader meaning `daftar_pengerjaan` has had since AR-B L-134 F2 (accepted), so the two reads agree.
+- **ARC-C102's plant restatement, accepted.** The plant declares the seven-column return type, so `create or replace` is accepted, and it returns a constant `true` for the new column. The planted choice is unchanged (`order by s.finalized_at desc nulls last limit 1`), and so is the detector. **The same strength.**
+- **My local evidence at 0bbf936a** (a scratch worktree, removed):
+  - `eslint src/lib/pengajar.ts selftest/arc-c1.test.ts selftest/arc-c2.test.ts`: exit 0;
+  - `tsc --noEmit`: exit 0.
+  - **I didn't run the db tests.** C101–C105 green is the builder's local run. Required: the next full run, green, as read from the API.
+- *Could reasonably have been anticipated:* not applicable to the fix. The conditions' own notes stand above.
+
+## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
-- **319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.
-- **320** `20270128170000_the_learner_is_told_when_it_ended.sql`: `501dce5a…`, verified at 6059a20c and 76ddcb50.
+- ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
+- **319** `20270128160000_one_rule_for_the_result_in_force.sql`: **`e4543431c00e436d29d1529a7f8cfb490b227ff6e810ccc559927c3906b7fc4b`**, verified at 0bbf936a (C-B1 and C-B2 MET).
+- ~~**320** `20270128170000_the_learner_is_told_when_it_ended.sql`: `501dce5a…`, verified at 6059a20c and 76ddcb50.~~ *(Superseded ~10:20Z.)*
+- **320** `20270128170000_the_learner_is_told_when_it_ended.sql`: **`a72b4c3de19de2eefa6bee3f84af12239960db40d6d9cc693814d750abafd956`**, verified at 0bbf936a. It differs from `501dce5a…` in two header comment lines only.
 - **Neither writes learner or school data.** 319 updates the registry note for `my_cycle_state` and inserts the `berlaku_murid_kelas` registry row.
 
 ```sql
@@ -709,7 +737,7 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
 - **`my_cycle_state`:** t/f, **nine** columns ending `pre_in_force`, `post_in_force`, `post_percobaan_ke`; `reads_history` t; `calls_in_force_helper` t.
 - **`hasil_belajar_sesi_orang`:** f/f/f, `calls_in_force_helper` t.
 - **`sesi_berlaku`:** present, f/f/f, definer **f**.
-- **`berlaku_murid_kelas`:** present, t/f, definer t, `calls_in_force_helper` t, **`asks_l134` t (C-B2)**. Its result is `(assessment_assignment_id, mode, session_id, percobaan_ke, berlaku, bersertifikasi, dapat_dihitung)`, **to be confirmed against the new 319**.
+- **`berlaku_murid_kelas`:** present, t/f, definer t, `calls_in_force_helper` t, **`asks_l134` t (C-B2)**. ~~Its result is `(assessment_assignment_id, mode, session_id, percobaan_ke, berlaku, bersertifikasi, dapat_dihitung)`, **to be confirmed against the new 319**.~~ *(Confirmed ~10:20Z.)* Its `result_cols` is exactly `TABLE(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean, bersertifikasi boolean, dapat_dihitung boolean)`, the string 319's DO asserts. `prosrc` also contains `release_is_professional` and `row_in_learning_context` (C-B1).
 - **`pengerjaan_saya`:** t/f, `asks_l134` t, `names_closer_or_reason` **f**, `prosrc` contains `closure_at`.
 - **`daftar_pengerjaan`:** t/f, `asks_l134` t, its result ends in `berbatas_waktu boolean`.
 - **`service_exec` equals the BEFORE value for every function.** If BEFORE is f and AFTER is t, it comes to me before closing.
