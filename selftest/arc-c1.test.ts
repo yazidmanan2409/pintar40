@@ -232,11 +232,11 @@ rollback;`);
         lihat.push(`${st ?? "none"}${timpa ? "+override" : ""}${bukan ? " non-certifying" : ""} as ${siapa === GURU ? "teacher" : "learner"}: «${dapat}»`);
         c.expect(dapat === mau, `${apa}: «${dapat}» (expected «${mau}»; sitting:percobaan_ke:berlaku:bersertifikasi)`);
       }
-      // the exact shape (Sharon: «the exact shape in the terminal verification»): ids, ordinals, the in-force mark and the
-      // captured purpose, nothing more
+      // the exact shape (Sharon: «the exact shape in the terminal verification»): ids, ordinals, the in-force mark, the
+      // captured purpose and whether the sitting can be counted (Sharon C-B2, 09:39Z), nothing more
       const bentuk = psql(`select pg_get_function_result('public.berlaku_murid_kelas(uuid, uuid)'::regprocedure)`);
-      c.expect(bentuk === "TABLE(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean, bersertifikasi boolean)",
-        `berlaku_murid_kelas returns «${bentuk}», not ids, ordinals, the in-force mark and bersertifikasi`);
+      c.expect(bentuk === "TABLE(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean, bersertifikasi boolean, dapat_dihitung boolean)",
+        `berlaku_murid_kelas returns «${bentuk}», not ids, ordinals, the in-force mark, bersertifikasi and dapat_dihitung`);
       return c.verdict(`berlaku_murid_kelas read for the seeded learner's class, each case rolled back: ${lihat.join("; ")}`);
     },
   },
