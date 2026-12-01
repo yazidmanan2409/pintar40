@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| PR #43, the second KB consolidation (C, D, E, G, H pages): confidentiality | **PASS**; required: ci green (API); one G-release accuracy nit for the next consolidation | 2385cc6abfbd35cf14fdf1bc679b45fb5cfb8249 | PR43-KB-CONSOLIDATION-2385cc6a.md |
 | Knowledge base E · Security page (draft for Bob to copy in) | DRAFT; to be reviewed again when it is part of a consolidation PR | n/a | drafts/E-security.md |
 | PR #42, the first daily KB consolidation: confidentiality | **PASS**; required: ci green (API), then the merge | 91a67bb33b7582958739607eacbeab17fcf0c880 | PR42-KB-CONSOLIDATION-91a67bb3.md |
 | KB-E public-history sweep (report to the owner) | No live credential in history; the owner's personal email is public (Medium); open-finding locations listed; recommendations (i)–(v) | all 75 branches | KB-E-PUBLIC-HISTORY-SWEEP.md |
