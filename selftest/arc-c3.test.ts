@@ -44,6 +44,16 @@
  *             secondary link.
  *   ARC-C308  Daisy R3-C: in the ended state (berakhir) the home's card says its heading and _arti only; catatanTampil
  *             withholds the chapter's note there, and both of the home's cards ask it.
+ *   ARC-C309  Sharon 10:57Z (Daisy's display rule, part of C-R3-G1): between a TIMED sitting's deadline and the close the
+ *             state stays berjalan, but the home and the panel say «Waktu Uji Penguasaan sudah habis» with its _arti and no
+ *             «Lanjutkan». catatanDari gives lewat_tenggat only for an open, timed, unheld sitting past its deadline (a
+ *             held sitting keeps its own state; an untimed one is untouched); posisi carries it as lewatTenggat;
+ *             statusKey, artiKey and tanpaMulai read it.
+ *   ARC-C310  The player in that window (Daisy c9c4d17f; Sharon 10:57Z (2), (3)): two states in the clock's slot,
+ *             pengerjaan.waktu_habis_kirim with no link while answers made before the deadline are still queued, then
+ *             pengerjaan.waktu_habis with «Kembali ke Belajar»; the route opened directly is locked from its own server
+ *             read (lewatAwal, keadaanAwal), not after the first poll; «Tersimpan» only on the server's acknowledgement;
+ *             the home and the panel pass the window to posisi.
  */
 import { Checks, type SelfTest } from "./lib";
 import * as siklus from "../src/lib/siklus";
@@ -223,12 +233,17 @@ export const arcC3Tests: SelfTest[] = [
       const lewat = k.lewatTenggat as ((x: { tenggat?: string | null; ditahan?: boolean } | null | undefined, kini: number) => boolean) | undefined;
       c.expect(typeof lewat === "function", "pengerjaan-kontrak has no lewatTenggat (the one past-deadline rule)");
       if (typeof lewat === "function") {
-        const kasus: Array<[string, { tenggat?: string | null; ditahan?: boolean } | null, number, boolean]> = [
-          ["30 s before", { tenggat: tg, ditahan: false }, t0 - 30_000, false],
-          ["at the deadline", { tenggat: tg, ditahan: false }, t0, true],
-          ["30 s after", { tenggat: tg, ditahan: false }, t0 + 30_000, true],
-          ["held, after", { tenggat: tg, ditahan: true }, t0 + 30_000, false],
-          ["no deadline", { tenggat: null, ditahan: false }, t0 + 30_000, false],
+        // Sharon 10:57Z (1): the deadline is authoritative_deadline; an UNTIMED sitting (whose tenggat is the schedule's
+        // close) is untouched, so the rule asks berbatas_waktu, never infers it from tenggat
+        const B = true;
+        const kasus: Array<[string, { tenggat?: string | null; ditahan?: boolean; berbatas_waktu?: boolean } | null, number, boolean]> = [
+          ["30 s before", { tenggat: tg, ditahan: false, berbatas_waktu: B }, t0 - 30_000, false],
+          ["at the deadline", { tenggat: tg, ditahan: false, berbatas_waktu: B }, t0, true],
+          ["30 s after", { tenggat: tg, ditahan: false, berbatas_waktu: B }, t0 + 30_000, true],
+          ["held, after", { tenggat: tg, ditahan: true, berbatas_waktu: B }, t0 + 30_000, false],
+          ["untimed, its window closed 30 s ago", { tenggat: tg, ditahan: false, berbatas_waktu: false }, t0 + 30_000, false],
+          ["timing unknown, after", { tenggat: tg, ditahan: false }, t0 + 30_000, false],
+          ["no deadline", { tenggat: null, ditahan: false, berbatas_waktu: B }, t0 + 30_000, false],
           ["no state", null, t0 + 30_000, false],
         ];
         for (const [apa, x, kini, mau] of kasus) c.expect(lewat(x, kini) === mau, `lewatTenggat ${apa}: ${lewat(x, kini)} (expected ${mau})`);
@@ -340,6 +355,60 @@ export const arcC3Tests: SelfTest[] = [
       const n = (home.match(/kalimatCatatan\(catatanTampil\(/g) ?? []).length;
       c.expect(n === 2, `R3-C: ${n} of the home's two cards ask catatanTampil before saying the note`);
       return c.verdict("the ended state says its heading and _arti only: catatanTampil withholds the note there, and both of the home's cards ask it");
+    },
+  },
+  {
+    id: "ARC-C309",
+    run: async () => {
+      const c = new Checks();
+      const t0 = Date.parse("2026-12-01T10:00:00Z"), tg = new Date(t0).toISOString(), kini = t0 + 30_000;
+      const K = (x: Record<string, unknown>) => ({ status: "IN_PROGRESS", ditahan: false, penutupan: null, dihitung: true, tenggat: tg, diperpanjang: 0,
+        percobaan_diizinkan: false, berbatas_waktu: true, ...x }) as unknown as kontrak.PengerjaanSaya;
+      const jenis = (k: kontrak.PengerjaanSaya, st = "IN_PROGRESS", t = kini) => kontrak.catatanDari("POST_TEST", st, k, false, t)?.jenis ?? null;
+      c.expect(jenis(K({})) === "lewat_tenggat", `a timed open sitting 30 s past its deadline reads ${jenis(K({}))}, not lewat_tenggat`);
+      c.expect(jenis(K({}), "IN_PROGRESS", t0 - 30_000) === null, "a timed open sitting before its deadline reads past it");
+      c.expect(jenis(K({ ditahan: true })) === "ditahan", "a held sitting past its deadline does not keep its own state (ditahan)");
+      c.expect(jenis(K({ berbatas_waktu: false })) === null, "an untimed sitting past its schedule's close reads lewat_tenggat (untimed is untouched)");
+      c.expect(jenis(K({}), "SUBMITTED") === null, "a handed-in sitting reads lewat_tenggat");
+      const st = { pre_assignment: "a", pre_session: "q", pre_status: "FINALIZED", post_assignment: "b", post_session: "p", post_status: "IN_PROGRESS" } as unknown as Parameters<typeof siklus.posisi>[0];
+      const lewat = siklus.posisi(st, [], { lewatTenggat: true } as siklus.OpsiPosisi);
+      const biasa = siklus.posisi(st, [], {});
+      c.expect(lewat.penguasaan === "berjalan", `the window changes the state: ${lewat.penguasaan} (it stays berjalan)`);
+      c.expect(siklus.statusKey(lewat) === "siklus.di.penguasaan_waktu_habis", `the window's heading is ${siklus.statusKey(lewat)}`);
+      c.expect(siklus.artiKey(lewat) === "siklus.di.penguasaan_dikumpulkan_arti", `the window's line is ${siklus.artiKey(lewat)}`);
+      c.expect(siklus.tanpaMulai(lewat) === true, "the window offers «Lanjutkan»");
+      c.expect(siklus.statusKey(biasa) === "siklus.di.penguasaan_berjalan" && siklus.tanpaMulai(biasa) === false, "an open sitting before its deadline lost «Lanjutkan» or its heading");
+      return c.verdict("between a timed sitting's deadline and the close: berjalan, «Waktu Uji Penguasaan sudah habis» with its line and no «Lanjutkan»; held keeps its own state; untimed untouched");
+    },
+  },
+  {
+    id: "ARC-C310",
+    run: async () => {
+      const c = new Checks();
+      const baca = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
+      const pemain = baca("../src/app/belajar/_components/ItemPlayer.tsx");
+      const rute = baca("../src/app/belajar/_components/PermukaanAsesmen.tsx");
+      const home = baca("../src/app/belajar/page.tsx");
+      const panel = baca("../src/app/belajar/[tugas]/page.tsx");
+      const w = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
+      const kirim = w("pengerjaan.waktu_habis_kirim");
+      c.expect(kirim.default === "Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka." && kirim.en === "Time is up. Your answers are being sent. Keep this page open.",
+        `pengerjaan.waktu_habis_kirim is not Daisy's words (c9c4d17f): «${kirim.default}» / «${kirim.en}»`);
+      c.expect(/pending > 0 \? \(\s*<span className="pin-time" role="status" data-tenggat-lewat="kirim">\{kata\("pengerjaan\.waktu_habis_kirim"\)\}<\/span>/.test(pemain),
+        "while answers are queued past the deadline the slot is not pengerjaan.waktu_habis_kirim alone (no link)");
+      c.expect(/data-tenggat-lewat="">\s*\{kata\("pengerjaan\.waktu_habis"\)\} <Link/.test(pemain), "once nothing is queued the slot is not pengerjaan.waktu_habis then «Kembali ke Belajar»");
+      c.expect(/lewatAwal\?: boolean/.test(pemain) && /useState\(props\.lewatAwal === true\)/.test(pemain) && /keadaanAwal/.test(pemain),
+        "the player is not locked from its first paint (lewatAwal / keadaanAwal from the route)");
+      c.expect(/lewatAwal=\{lewatTenggat\(keadaan, Date\.now\(\)\)\}/.test(rute) && /keadaanAwal=\{keadaan\}/.test(rute),
+        "the route opened directly does not lock from its own server read of pengerjaan_saya");
+      // Sharon (3): «Tersimpan» only on the server's acknowledgement: accepted is set only after r.ok
+      const iAcc = pemain.indexOf("setAccepted((a) => ({ ...a, [item]: v }));"), iOk = pemain.lastIndexOf("if (r.ok) {", iAcc);
+      c.expect(iAcc > 0 && iOk > 0 && iAcc - iOk < 600 && (pemain.match(/setAccepted\(/g) ?? []).length === 1,
+        "«Tersimpan» (accepted) is set somewhere other than on the server's acknowledgement");
+      const nHome = (home.match(/lewatTenggat: (catatan\.get\([^)]*\)|cat)\?\.jenis === "lewat_tenggat"/g) ?? []).length;
+      c.expect(nHome >= 1, "the home does not pass the window (catatan lewat_tenggat) to posisi");
+      c.expect(/lewatTenggat: catatanBab\?\.jenis === "lewat_tenggat"/.test(panel), "the panel does not pass the window to posisi");
+      return c.verdict("the player says «sedang dikirim» with no link while queued, then pengerjaan.waktu_habis with «Kembali ke Belajar»; locked from the route's own read; «Tersimpan» only on acknowledgement; home and panel pass the window");
     },
   },
 ];

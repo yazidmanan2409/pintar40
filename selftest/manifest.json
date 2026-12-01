@@ -4274,6 +4274,16 @@
       "proves": "AR-C row 3, Daisy R3-C, red first, selftest/arc-c3.test.ts executes catatanTampil (the ended state withholds the chapter's note; every other state and no position keep it) and reads the home: both cards ask it"
     },
     {
+      "id": "ARC-C309",
+      "runner": "static",
+      "proves": "AR-C row 3, Sharon 10:57Z (Daisy's display rule within C-R3-G1), red first, selftest/arc-c3.test.ts executes catatanDari (lewat_tenggat only for an open, timed, unheld sitting past its deadline; held keeps ditahan; untimed and handed in untouched) and posisi, statusKey, artiKey and tanpaMulai in the window (berjalan, «Waktu Uji Penguasaan sudah habis», its line, no «Lanjutkan») and before it"
+    },
+    {
+      "id": "ARC-C310",
+      "runner": "static",
+      "proves": "AR-C row 3, Daisy c9c4d17f and Sharon 10:57Z (2), (3), red first, selftest/arc-c3.test.ts reads the copy table (pengerjaan.waktu_habis_kirim in Daisy's words) and ItemPlayer, PermukaanAsesmen, the home and the panel: «sedang dikirim» with no link while answers are queued past the deadline, then pengerjaan.waktu_habis with «Kembali ke Belajar»; the player locked from the route's own server read (lewatAwal, keadaanAwal); «Tersimpan» set only on the server's acknowledgement; the home and the panel pass the window to posisi"
+    },
+    {
       "id": "ARC-C413",
       "runner": "static",
       "proves": "AR-C row 4, Daisy's «Row 4 recapture judged» R4-G (0fd0a02e), red first, selftest/arc-c4.test.ts executes src/lib/pengerjaan-tampil.ts metaBaris: an open sitting from the second attempt on reads «Kesempatan ke-{n} · Mulai … · sisa …» (hasil.percobaan_ke, ID and EN), the first attempt, no ordinal and an ended sitting do not"
