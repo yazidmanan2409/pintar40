@@ -65,10 +65,14 @@
 6. **No map of which branch holds which authority.** This index's §4 is the first.
 7. **No single current-state handover.** BOB-RESUME (branch) and the plan of record partly serve.
 
-## 4 · Conflicts to resolve (name one authority; mark the rest historical)
+## 4 · Conflicts: each now has one named authority (1 Dec)
 
-- **Planning chain:** SCOPE-REGISTER → EXECUTION-PLAN → THE-PLAN → MASTER-SEQUENCE → the Audit 79 plan of record.
-- **Decision registers:** D-nnn, the M/T rulings, the 4.0 owner rulings and OWNER-RULINGS-4.1. ACTIVE-GOVERNANCE is the current one.
-- **Readiness measures:** RELEASE-CHECKLIST (retired), RECOVERY-BOARD and the PRODUCTION-READINESS-REGISTER.
-- ~~**Roadmaps:** PINTAR-ROADMAP (roadmap-45-50) against CONSOLIDATED-REV3.~~ **Resolved (owner, 1 Dec):** Revision 3.3, with the later approved decisions, is authoritative; the 11 Nov roadmap is historical.
-- **Two BOB-RESUME files:** one on main (old) and one on the branch (current).
+Recorded here from existing approved decisions; no new decision is made.
+
+| Subject | **Authoritative now** | Historical (kept, not followed) |
+|---|---|---|
+| **Planning chain** | The authoritative roadmap, Revision 3.3, with later rulings (I · Roadmap); `MASTER-SEQUENCE-4.1-TO-5.0.md` for the order; for current execution, `AUDIT-79-AR79-PLAN.md` and the plan of record | `SCOPE-REGISTER.md` §4–6 (superseded), `EXECUTION-PLAN.md`, `THE-PLAN.md` and its addendum, the `PLAN-*` files |
+| **Decision registers** | `ACTIVE-GOVERNANCE.md` (ruling 117), plus each ruling's text in `OWNER-RULINGS-4.1.md` | `docs/coordination/DECISIONS.md` (D-nnn), the M/T rulings, the 4.0 owner rulings (B · Governance §3) |
+| **Readiness measures** | `PRODUCTION-READINESS-REGISTER.md` | `docs/coordination/RELEASE-CHECKLIST.md` and the Release-Checklist .docx/.pdf versions (retired, D-084); `docs/recovery/RECOVERY-BOARD.md` (the 4.0 operational board; since 4.1 the plan of record is the working record) |
+| **Roadmaps** | Revision 3.3 (owner, 1 Dec) | the 11 Nov `PINTAR-ROADMAP.md` |
+| **Resume and handover** | **[HANDOVER.md](HANDOVER.md)** | `docs/coordination/handover/BOB-RESUME.md` and `docs/post-4.1/BOB-RESUME.md` (pause records; now marked historical) |

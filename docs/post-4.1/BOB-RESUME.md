@@ -1,3 +1,5 @@
+> **Historical (1 Dec 2026).** This is the resume record for the 26–30 Nov pause. The current state is `docs/knowledge-base/HANDOVER.md`. The text below is unchanged.
+
 # Bob · resume record (long-weekend pause, from 26 Nov 2026 08:10Z, on the owner's instruction)
 
 **Development resumes only on the owner's instruction.** **Instructed (ruling 107 as amended, 29 Nov): Bob checks main at 05:00 WIB on Mon 30 Nov (29 Nov 22:00Z); only after that does the team resume development.** Scheduled:
