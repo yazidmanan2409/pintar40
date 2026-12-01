@@ -54,6 +54,12 @@
  *             pengerjaan.waktu_habis with «Kembali ke Belajar»; the route opened directly is locked from its own server
  *             read (lewatAwal, keadaanAwal), not after the first poll; «Tersimpan» only on the server's acknowledgement;
  *             the home and the panel pass the window to posisi.
+ *   ARC-C311  Sharon C-R3-G3 (11:23Z): the lock is judged on the SERVER's clock. selisihJam gives the offset (server now
+ *             minus the midpoint of the device's clock around the read); kunciLewat judges past on device time plus that
+ *             offset and, once the server's time says past for a deadline, stays locked until a later server read moves
+ *             the deadline. With the device 3 min fast the player is not locked before the server's deadline; 3 min slow
+ *             and opened at +30 s it stays locked. The player, the countdown and the five-minute notice use the offset;
+ *             keadaanSesi returns the server's now; the route passes its request time.
  */
 import { Checks, type SelfTest } from "./lib";
 import * as siklus from "../src/lib/siklus";
@@ -410,6 +416,50 @@ export const arcC3Tests: SelfTest[] = [
       c.expect(nHome >= 1, "the home does not pass the window (catatan lewat_tenggat) to posisi");
       c.expect(/lewatTenggat: cat\?\.jenis === "lewat_tenggat"/.test(panel), "the panel does not pass the window to posisi");
       return c.verdict("the player says «sedang dikirim» with no link while queued, then pengerjaan.waktu_habis with «Kembali ke Belajar»; locked from the route's own read; «Tersimpan» only on acknowledgement; home and panel pass the window");
+    },
+  },
+  {
+    id: "ARC-C311",
+    run: async () => {
+      const c = new Checks();
+      const k = kontrak as unknown as Record<string, unknown>;
+      const kunciLewat = k.kunciLewat as ((kunci: string | null, x: Record<string, unknown> | null, kiniServer: number) => string | null) | undefined;
+      const selisihJam = k.selisihJam as ((kiniServer: number, t0: number, t1: number) => number) | undefined;
+      c.expect(typeof kunciLewat === "function", "pengerjaan-kontrak has no kunciLewat (the lock judged on the server's clock)");
+      c.expect(typeof selisihJam === "function", "pengerjaan-kontrak has no selisihJam (the server-clock offset)");
+      if (typeof kunciLewat === "function" && typeof selisihJam === "function") {
+        const T = Date.parse("2026-12-01T10:00:00Z"), tg = new Date(T).toISOString(), M = 60_000;
+        const K = (x: Record<string, unknown> = {}) => ({ tenggat: tg, ditahan: false, berbatas_waktu: true, ...x });
+        // the offset: the server read 10:00:00 while the device read 10:03:00 before and 10:03:00.2 after → about −3 min
+        const cepat = selisihJam(T, T + 3 * M, T + 3 * M + 200), lambat = selisihJam(T, T - 3 * M, T - 3 * M + 200);
+        c.expect(Math.abs(cepat + 3 * M + 100) < 2 && Math.abs(lambat - 3 * M + 100) < 2, `selisihJam: fast device ${cepat} ms, slow device ${lambat} ms (expected about −180100 and +179900)`);
+        // device 3 min FAST, 60 s before the server's deadline: device time reads 2 min past; the server's time says not yet
+        const perangkatCepat = T - M + 3 * M;
+        c.expect(kunciLewat(null, K(), perangkatCepat + cepat) === null, "a device 3 min fast locks the learner out before the server's deadline");
+        // device 3 min SLOW, opened 30 s past the server's deadline: device time reads 2.5 min before; locked, and stays
+        const perangkatLambat = T + 30_000 - 3 * M;
+        c.expect(kunciLewat(null, K(), perangkatLambat + lambat) === tg, "a device 3 min slow, opened 30 s past the server's deadline, is not locked");
+        c.expect(kunciLewat(tg, K(), perangkatLambat) === tg, "a lock for this deadline is lifted by the device's own (slow) clock");
+        // only a later server read that moves the deadline unlocks it
+        const baru = new Date(T + 10 * M).toISOString();
+        c.expect(kunciLewat(tg, K({ tenggat: baru }), T + 31_000) === null, "a deadline moved later by the server does not unlock");
+        c.expect(kunciLewat(null, K({ ditahan: true }), T + 31_000) === null && kunciLewat(null, K({ berbatas_waktu: false }), T + 31_000) === null,
+          "a held or an untimed sitting is locked");
+        c.expect(kunciLewat(null, K(), T - 1) === null && kunciLewat(null, K(), T) === tg, "the lock does not fall exactly at the server's deadline");
+      }
+      const baca = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
+      const pemain = baca("../src/app/belajar/_components/ItemPlayer.tsx");
+      const rute = baca("../src/app/belajar/_components/PermukaanAsesmen.tsx");
+      const aksi = baca("../src/app/belajar/actions.ts");
+      c.expect(/kunciLewat\(lama, jamSesi, Date\.now\(\) \+ selisih\.current\)/.test(pemain), "the player's tick does not judge the lock with kunciLewat on device time plus the server offset");
+      c.expect(!/lewatTenggat\(jamSesi, Date\.now\(\)\)/.test(pemain), "the player still judges the deadline on the device's clock alone");
+      c.expect(/kalimatSisaJadwal\(jamSesi\.tenggat, Date\.now\(\) \+ selisih\.current/.test(pemain) && /perluSisaLima\(jamSesi, Date\.now\(\) \+ selisih\.current/.test(pemain),
+        "the countdown and the five-minute notice do not use the server offset");
+      c.expect(/selisih\.current = selisihJam\(r\.sekarang, t0, t1\)/.test(pemain), "each keadaanSesi read does not refresh the server offset");
+      c.expect(/sekarang: Date\.now\(\)/.test(aksi.slice(aksi.indexOf("export async function keadaanSesi"), aksi.indexOf("export async function keadaanSesi") + 800)),
+        "keadaanSesi does not return the server's now");
+      c.expect(/kiniServer=\{kiniPemain\}/.test(rute), "the route does not pass its request time (kiniServer) to the player");
+      return c.verdict("the lock and the countdown are judged on the server's clock (offset from the request time and each read); a device 3 min fast is not locked early, 3 min slow stays locked; only a moved deadline unlocks");
     },
   },
 ];
