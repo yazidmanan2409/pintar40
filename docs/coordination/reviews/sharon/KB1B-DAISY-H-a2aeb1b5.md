@@ -33,3 +33,8 @@ The files Daisy marks «not to copy»: the logs, the proposals, `alat/` and the 
 ## PR #45 head moved to 4c084680a7582144e0ea6301fe7594225be7ed46: the PASS carries (2026-12-01 ~16:35Z)
 - **`git diff 47338eab 4c084680`:** one file, `docs/knowledge-base/H-PRINSIP.md` (+4). It is blob-identical to ux-1 a3023fa9. Those 4 lines are Daisy's three-outcomes wording, with no personal or security content.
 - **required: ci green on 4c084680, read from the API.**
+
+## PR #45 brought up to date: e2633d059ee209a22a04900dbabaa7e9d8dd8212, a main-merge only; the PASS carries (2026-12-01 ~19:10Z)
+- **Parents:** 4c084680 (my PASS) and 3db85b82 (main). The API confirms the head.
+- **Against main it differs in exactly 233 files, each blob-identical to 4c084680.** The diff from 4c084680 under `docs/coordination/ux` and `docs/knowledge-base/H-*` is empty.
+- **required: ci green on e2633d05, read from the API.**
