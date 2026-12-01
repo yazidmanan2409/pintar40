@@ -89,10 +89,6 @@
       "Saran dari Uji Penguasaan, Kesempatan ke-{n}",
       "Suggested by the Mastery Check, Attempt {n}"
     ],
-    "siklus.ditutup_pukul": [
-      "Ditutup pukul {jam} {zona} (sisa {durasi})",
-      "Closes at {jam} {zona} ({durasi} left)"
-    ],
     "pengerjaan.sisa_jadwal": [
       "Sisa waktu {durasi}",
       "Time left: {durasi}"
@@ -120,6 +116,26 @@
     "mengajar.baris.angka": [
       "{nilai} (target {target})",
       "{nilai} (target {target})"
+    ],
+    "siklus.di.penguasaan_dikumpulkan": [
+      "Uji Penguasaan sudah dikumpulkan",
+      "The Mastery Check is handed in"
+    ],
+    "siklus.di.penguasaan_dikumpulkan_arti": [
+      "Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.",
+      "Its result is being prepared. You don't need to do anything."
+    ],
+    "siklus.di.penguasaan_berakhir": [
+      "Uji Penguasaan sudah berakhir",
+      "The Mastery Check has ended"
+    ],
+    "siklus.di.penguasaan_berakhir_arti": [
+      "Tanyakan langkah berikutnya kepada guru Anda.",
+      "Ask your teacher what comes next."
+    ],
+    "siklus.ditutup_sisa": [
+      "Sisa {durasi}",
+      "{durasi} left"
     ]
   },
   "catatan": "The split verdict keys (siklus.putusan.*) and siklus.target.lanjut_belum's two variants are checked by reading, because their key names are the builder's."

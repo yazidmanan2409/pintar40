@@ -528,3 +528,10 @@ The `siklus.di.*` lines are headings (h2, the card's status line, the top card's
 - **R4-G:** Masuk reads «Kesempatan ke-2 · Mulai 15.41 WIB · sisa 40 menit» under «Sudah mulai, belum mengumpulkan». A first attempt carries no ordinal.
 - **Row 4 words and screens: PASS.** The rest of the set stands as judged at `72402feb`. Overflow is 0px.
 - **Carried to AR-H:** the Atur panel's three stacked forms.
+
+## Row 3 words checked (`55c26aa0`), 1 Dec 09:05Z
+
+- **Word check:** 31 SAMA, 0 BEDA, 2 BELUM. The two BELUM are `rekomendasi.dari.*`, for row 5.
+- **`arc-harapan.json` updated:** it now covers A and B, drops the retired `siklus.ditutup_pukul`, and adds `siklus.ditutup_sisa`.
+- **L-59 is named in row 5** (Bob, 89d556a9), so my condition is met.
+- **Waiting on:** Sharon's answer on «expired» (`penguasaan_waktu_habis`), then the row 3 captures.
