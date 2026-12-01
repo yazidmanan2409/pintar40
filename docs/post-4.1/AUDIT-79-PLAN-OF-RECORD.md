@@ -706,3 +706,9 @@ Bob paces the work. The usage allowance is shared by every session.
   - First Experience goes into the knowledge base as product philosophy.
   - PR #41's review and verification must be complete before he is asked to authorise the merge.
   - **From here, this branch's edits to files on main reach main through the next daily consolidation PR. PR #41 is not amended again.**
+- **11:49Z, PR #41:**
+  - Sharon passes the carry-over (eda148a9).
+  - **ci's lint went red on 2e7f96f1:** two print helpers kept as records used require(). **Bob's miss: the PR was treated as docs-only, so lint wasn't run, but it carries scripts.**
+  - Fixed in 1f8f004b: a historical-record lint marker, with the code unchanged. Locally, lint has 0 errors and tsc is clean.
+  - **Lesson, applied from now:** a "docs-only" PR that carries any .js, .mjs, .ts or .py file gets the full local lint and tsc like any other PR.
+  - Merge still needs Sharon's confirmation on 1f8f004b, then ci green on that head, then the owner.
