@@ -1,0 +1,106 @@
+/**
+ * AR-79 · AR-C row 2, L-66 (Sharon's ruling 02:11Z): THE CHAPTER'S CERTIFICATE PAGE SHOWS THE CERTIFICATE HELD, found
+ * through the learner's own certificate rows for the chapter (the list's lookup, tugasSertifikatSaya), never through the
+ * result in force. A certificate is an issued credential with its own lifecycle (CI-1, ruling 96): a later finalised,
+ * failed or overridden attempt neither revokes nor replaces it; C-1 decides which RESULT is shown, never which
+ * certificate is held. Issuance, validity and the public check are unchanged. Red first.
+ *
+ *   ARC-C206  the running app, on the bootstrap learner: attempt 1 passed and its certificate issued by the page, then
+ *             (a) a retake open → the page shows attempt 1's certificate;
+ *             (b) attempt 2 finalised and overridden (OFFICIAL → SYNTHETIC) → attempt 1's, valid, with no hint of the
+ *                 override;
+ *             (c) attempt 2 finalised and not passed → attempt 1's;
+ *             (d) attempt 1's own sitting overridden, no retake → attempt 1's, in the certificate's own state exactly as
+ *                 the list shows it (under review on both, or on neither).
+ *             Each case from a clean bootstrap tenant, written past the guards and removed.
+ */
+import { Checks, type SelfTest } from "./lib";
+import { lit, psql } from "./bob26.test";
+import { Komputer } from "./bob29.test";
+import { BOOT_SISWA, masuk } from "./c1w-layar.test";
+import { t, type HleEvent } from "../src/lib/hle";
+
+const BOOT = "(select id from public.institutions where official_evidence_purpose = 'D1_ENGINEERING_BOOTSTRAP')";
+const ADMIN = `(select a.person_id from public.accounts a join auth.users u on u.id = a.auth_user_id where u.email = 'boot-admin@bootstrap.pintar.test')`;
+const KAPRODI = `(select a.person_id from public.accounts a join auth.users u on u.id = a.auth_user_id where u.email = 'boot-kaprodi@bootstrap.pintar.test')`;
+
+export const arcC2AppTests: SelfTest[] = [
+  {
+    id: "ARC-C206",
+    requires: ["app", "network", "db"],
+    run: async (ctx) => {
+      const c = new Checks();
+      const asal = ctx.appUrl!;
+      const bersih = () => psql(`begin; set local session_replication_role = replica;
+        delete from public.certificate_reviews where institution_id in ${BOOT};
+        delete from public.evidence_class_overrides where reason like 'ARC-C206%';
+        delete from public.attempt_requests where reason like 'ARC-C206%';
+        commit; select selftest.purge_certificates();`);
+      const timpa = (sesi: string) => psql(`begin; set local session_replication_role = replica;
+        insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
+        select s.id, s.institution_id, 'OFFICIAL', 'SYNTHETIC', 'ARC-C206 tidak dapat dihitung (uji)', ${ADMIN} from public.assessment_sessions s where s.id = ${lit(sesi)}; commit`);
+      const izinkan = (sesi: string) => psql(`begin; set local session_replication_role = replica;
+        insert into public.attempt_requests (institution_id, person_id, assessment_assignment_id, session_id, requested_by_person_id, reason, status, decided_by_person_id, decided_at)
+        select s.institution_id, s.person_id, s.assessment_assignment_id, s.id, ${ADMIN}, 'ARC-C206 satu kesempatan lagi (uji)', 'APPROVED', ${KAPRODI}, now()
+          from public.assessment_sessions s where s.id = ${lit(sesi)}; commit`);
+      const tidakDihitung = t("mengajar.baris.tidak_dihitung" as HleEvent, "learner", { locale: "id" });
+      const lihat: string[] = [];
+      try {
+        bersih();
+        const siswa0 = await masuk(asal, BOOT_SISWA, "BELAJAR");
+        if (!c.expect(typeof siswa0 !== "string", String(siswa0))) return c.verdict("");
+        const siswa = siswa0 as Komputer;
+        const halaman = async (p: string) => (await siswa.halaman(p)).text();
+        const tampil = (html: string) => /data-sertifikat-tampil="([0-9a-f-]{36})"/.exec(html)?.[1] ?? "none";
+        const ditinjauHalaman = (html: string) => /data-ditinjau=""/.test(html);
+
+        for (const kasus of ["a", "b", "c", "d"] as const) {
+          bersih();
+          let s1 = "";
+          try { s1 = psql(`select selftest.boot_attempt(true)`); } catch (e) { s1 = `!! ${String((e as Error).message).slice(0, 160)}`; }
+          if (!c.expect(/^[0-9a-f-]{36}$/.test(s1), `(${kasus}) attempt 1 could not be made: ${s1}`)) continue;
+          const tugas = psql(`select learning_assignment_id from public.assessment_sessions where id = ${lit(s1)}`);
+          await halaman(`/belajar/${tugas}/sertifikat`);
+          const c1 = psql(`select coalesce((select id::text from public.certificates where session_id = ${lit(s1)} and status = 'ISSUED'), 'none')`);
+          if (!c.expect(/^[0-9a-f-]{36}$/.test(c1), `(${kasus}) attempt 1's certificate was not issued by its page: ${c1}`)) continue;
+          let langkah = "";
+          try {
+            if (kasus === "a") {
+              izinkan(s1);
+              psql(`do $$ begin perform selftest.as_user('${BOOT_SISWA.identitas}');
+                perform public.start_learning_session((select assessment_assignment_id from public.assessment_sessions where id = ${lit(s1)}));
+                perform selftest.as_owner(); end $$; select 'ok'`);
+            } else if (kasus === "b") {
+              izinkan(s1);
+              const s2 = psql(`select selftest.boot_attempt(true)`);
+              timpa(s2);
+            } else if (kasus === "c") {
+              izinkan(s1);
+              psql(`select selftest.boot_attempt(false)`);
+            } else {
+              timpa(s1);
+            }
+          } catch (e) { langkah = `!! ${String((e as Error).message).slice(0, 200)}`; }
+          if (!c.expect(langkah === "", `(${kasus}) the later state could not be made: ${langkah}`)) continue;
+          const hal = await halaman(`/belajar/${tugas}/sertifikat`);
+          const daftar = await halaman(`/belajar/sertifikat`);
+          const shown = tampil(hal);
+          lihat.push(`${kasus}: shows ${shown === c1 ? "attempt 1's" : shown}`);
+          const apa = { a: "a retake open", b: "attempt 2 finalised and overridden", c: "attempt 2 finalised and not passed", d: "attempt 1's own sitting overridden" }[kasus];
+          c.expect(shown === c1, `(${kasus}) ${apa}: the chapter's certificate page shows «${shown}», not the certificate held (${c1})`);
+          if (kasus === "b") {
+            c.expect(!ditinjauHalaman(hal) && !hal.includes(tidakDihitung), `(b) the held certificate carries a hint of attempt 2's override`);
+          }
+          if (kasus === "d") {
+            const baris = new RegExp(`<[^>]*${c1}[\\s\\S]{0,4000}?(?=<li|</ul>|$)`).exec(daftar)?.[0] ?? "";
+            const daftarDitinjau = /data-ditinjau=""/.test(baris);
+            c.expect(ditinjauHalaman(hal) === daftarDitinjau, `(d) the page (under review: ${ditinjauHalaman(hal)}) and the list (under review: ${daftarDitinjau}) disagree on the certificate's own state`);
+          }
+        }
+      } finally {
+        try { bersih(); } catch { /* the next run cleans */ }
+      }
+      return c.verdict(`the chapter's certificate page shows the certificate held through each later state (${lihat.join("; ")}); its own state as the list shows it`);
+    },
+  },
+];

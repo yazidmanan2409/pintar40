@@ -30,6 +30,9 @@
  *             sitting in force (no learner.result row) stays the one in force, read «Tidak dapat dihitung», and never
  *             promotes an earlier attempt; a failed read groups nothing (the rows as before, no claim of which is in
  *             force); «Minta membaca lagi» only on the row in force.
+ *   ARC-C205  L-66 (Sharon's ruling 02:11Z): the chapter's certificate page finds the CERTIFICATE HELD through the learner's
+ *             own certificate rows for the chapter (myCertificates + tugasSertifikatSaya, the list's own lookup) first, and the result in force only when none is held (so a first pass is still issued on load);
+ *             never the result in force first. ARC-C206 (app) proves it through four later states.
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -228,6 +231,19 @@ export const arcC2Tests: SelfTest[] = [
         && /minta && h\.mode === "POST_TEST"/.test(murid),
         "«Minta membaca lagi» is not offered on the row in force only (earlier attempts drawn with minta=false)");
       return c.verdict("the teacher's attempts grouped by the database's in-force mark: in force first, earlier folded, each numbered; an overridden sitting in force never promotes an earlier one; a failed read claims nothing; «Minta membaca lagi» on the row in force only");
+    },
+  },
+  {
+    id: "ARC-C205",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const baca = (f: string) => { try { return buang(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
+      const hal = baca("src/app/belajar/[tugas]/sertifikat/page.tsx");
+      c.expect(/const milik = await myCertificates\(\);\s*const tugasDari = await tugasSertifikatSaya\(milik\.map\(\(c\) => c\.session_id\)\);/.test(hal),
+        "the chapter's certificate page does not find the certificate held by the list's own lookup (myCertificates + tugasSertifikatSaya)");
+      c.expect(/const sessionId = \(await lama\(\)\) \?\? state\?\.post_in_force \?\? null;/.test(hal) && !/state\?\.post_in_force \?\? \(await lama\(\)\)/.test(hal),
+        "the chapter's certificate page does not look for the certificate held first (the result in force only when none is held)");
+      return c.verdict("the chapter's certificate page: the certificate held first, by the list's lookup; the result in force only to issue a first certificate");
     },
   },
 ];

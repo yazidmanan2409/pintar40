@@ -4124,6 +4124,16 @@
       "proves": "AR-C row 2, §4 the teacher's attempts (Daisy's ARC-KATA §4; L-43, L-55; Sharon's ruling (b), L-134), red first, selftest/arc-c2.test.ts: the copy table's mengajar.kesempatan.berlaku, mengajar.kesempatan.sebelumnya and hasil.percobaan_ke read Daisy's words; pengajar.kelompokHasil, executed on five cases, puts the sitting in force first and earlier attempts under it, keeps attempt 1 in force with a retake open, keeps an overridden sitting in force («Tidak dapat dihitung») without promoting attempt 1, groups nothing when the read failed, and leaves a result the read does not list as a plain row; the source of the teacher's record reads berlaku_murid_kelas and the page labels, folds, numbers and offers «Minta membaca lagi» on the row in force only"
     },
     {
+      "id": "ARC-C205",
+      "runner": "static",
+      "proves": "AR-C row 2, L-66 (Sharon's ruling 02:11Z), red first, selftest/arc-c2.test.ts reads the source of the chapter's certificate page: it finds the certificate HELD first, through the learner's own certificate rows by the list's own lookup (myCertificates + tugasSertifikatSaya), and the result in force only when none is held, never the result in force first"
+    },
+    {
+      "id": "ARC-C206",
+      "runner": "app",
+      "proves": "AR-C row 2, L-66 (Sharon's ruling 02:11Z), red first, selftest/arc-c2-app.test.ts, the rendered html of the running app on the bootstrap learner, attempt 1 passed and its certificate issued by its page, each case from a clean tenant written past the guards and removed: with a retake open, with attempt 2 finalised and overridden (no hint of the override), with attempt 2 finalised and not passed, and with attempt 1's own sitting overridden, the chapter's certificate page shows attempt 1's certificate (data-sertifikat-tampil), in the last case in the same under-review state as the list row"
+    },
+    {
       "id": "API-01",
       "runner": "static",
       "proves": "The Claude API runner never exposes its key (Sharon's activation check 4; docs/post-4.1/CLAUDE-API-ASSESSMENT.md §11): in scripts/api/ no shell trace, no curl verbose or trace flag, nothing that prints the environment or an environment value; jalankan.mjs reads PINTAR_ANTHROPIC_KEY in exactly one place and gives it to curl only through --config on stdin, never as a header argument; no request carries tools; every use has a fixed max_tokens and a per-run cap; no retry or loop; the runner brief keeps its data-not-instructions, never-print and no-retry rules. Eight planted violations are each caught. C39-1: triase-ci, run with a stand-in key and no route out, refuses .env, a repository file and a file outside /tmp as a path before any call (selftest/api.test.ts)."
