@@ -657,3 +657,4 @@ Bob paces the work. The usage allowance is shared by every session.
   - **Row 4 CLOSED:** Daisy PASS (55c15fcc) and Sharon MET. Full run r14 is green: static 1064/0, sweep 1431/0, app 230/0. The 22 mail-dependent tests were re-run with the stack as CI starts it: 22/0. r13 is void (infrastructure).
   - **Row 3 built,** page only, red first (C301–C303 plus Sharon's 08:59Z and 09:02Z rulings).
   - **Staging step 0 addition (Sharon):** a read-only count of sittings that are EXPIRED, with closure_kind null and no result. It goes with the 319 and 320 queries before AR-C's merge.
+- **10:02Z: migration shas changed again** (Sharon's C-B1 and C-B2; ar79/ar-c 0bbf936a). **Staging queue: 319 = e4543431…7fc4b, 320 = a72b4c3d…fd956** (a header nit only). The earlier 319 and 320 shas are superseded. Sharon re-checks; the sha at the freeze is the one that counts.
