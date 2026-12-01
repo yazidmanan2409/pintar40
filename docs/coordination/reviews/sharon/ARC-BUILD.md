@@ -375,7 +375,7 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
   - No row and no signal reads Daisy's «Tidak ada hasil resmi untuk kesempatan ini.», with no cause, figure or verdict word.
   - `hanyaTakTerhitung` keys on the same signal.
   - **Red first, through the running app:** a PREVIEW in-force sitting with no override failed on 9ec74b7c with exactly the defect («… · Tidak dapat dihitung») and passes on 86e1aa8d. The overridden case still reads «Tidak dapat dihitung».
-  - **A noted limit, accepted:** `daftar_pengerjaan` gives each learner's latest sitting per assignment, so the signal set names only that sitting. An **earlier** overridden attempt reads «Tidak ada hasil resmi», which under-claims but is still true. Never the reverse.
+  - ~~**A noted limit, accepted:** `daftar_pengerjaan` gives each learner's latest sitting per assignment, so the signal set names only that sitting. An **earlier** overridden attempt reads «Tidak ada hasil resmi», which under-claims but is still true. Never the reverse.~~ *(Withdrawn at ~09:55Z: the independent review found the same limit hits the **in-force** sitting when a retake is open. See C-B2.)*
 - **R2-B (ARC-C211):** an overridden attempt 2 contributes no objective (2 → 2), and the planted «counted» attempt 2 changes the result (→ 0), so the test can see the difference. The test's seeding correction (attempt 1 below the mark) is accepted. **MET.**
 - **Daisy's answers:**
   - the unknown kind shows the figure only;
@@ -626,3 +626,39 @@ select p.proname,
   - **A maintenance refusal counts as on offer:** accepted. It's true (the assessment exists for the learner), and the start page explains the refusal. The home never says «ended» about something that will open again.
   - **ARC-C201's `ulangBerjalan` pin is restated to `sesiTerbuka`,** at the same strength, per my ruling. Accepted.
 - **Still to come:** the full run on 539791f2, the captures (Daisy), and the builder's row 3 contract read.
+
+## The independent review of AR-C (a sub-agent, read-only, under the owner's 4dc55930 permission): two conditions after my verification (2026-12-01 ~09:55Z)
+- **Method:** a fresh agent, not given my reasoning, reviewed `origin/main...origin/ar79/ar-c`. It compared each restated function with its **latest** prior definition.
+  - **Every finding below I verified in the code myself.** Nothing is recorded on the agent's word.
+  - Its clean areas are noted as its result, not my re-verification:
+    - no authorisation holes in the grants;
+    - no closer or reason disclosed;
+    - no regression in the restated bodies;
+    - no open sitting's id passed into a result read.
+- **C-B1 (required): `berlaku_murid_kelas` lacks the exclusions every other teacher read applies.**
+  - **What I verified:** its `return query` (319, 160000:197–208) reads **raw `assessment_sessions`**, filtered only by learner, school, class and FINALIZED.
+  - **What the others do:**
+    - `daftar_pengerjaan` refuses a professional-learning release (`release_is_professional`, 170000:80);
+    - `tujuan_belum_tercapai` reads `scoped_official_sessions` (metric boundary, `row_in_learning_context`, withdrawn assignments excluded; 20270113150000:121–135).
+  - **The effect:** a holder of a role over the class can learn the sitting ids, ordinals, in-force mark and `bersertifikasi` of an educator's professional-learning sittings, which the other reads deliberately hide. No scores leak.
+  - **It's Medium:** a boundary the rest of the system keeps, broken by one read.
+  - **Required:**
+    - apply the same professional-release exclusion as `daftar_pengerjaan` (and `row_in_learning_context`) in the `where`;
+    - red first, with an educator's professional-learning sitting in the class → not listed;
+    - amend 319 in place (unmerged), and send the new sha.
+  - *Could reasonably have been anticipated:* yes, by me. I ruled the gate «copied from `tujuan_belum_tercapai`», and didn't check that the **source rows** matched as well.
+- **C-B2 (required): «Tidak dapat dihitung» must come from each sitting's own L-134 signal.**
+  - **What I verified:** `pengajar.ts:1093–1096` fills `takTerhitung` only from `daftar_pengerjaan`'s one row per assignment, which is the **latest begun** sitting.
+  - **The scenario:** attempt 1 is finalised, then overridden, so it is still the sitting in force. Then a retake opens. `daftar_pengerjaan` names the retake, so attempt 1 isn't in the set, and the in-force row reads «Tanpa hasil resmi». `hanyaTakTerhitung` is false, so the missing-evidence card shows as well.
+  - **That's an under-claim, but a misleading one:** «no evidence yet» about a sitting that was set aside.
+  - **Required:**
+    - `berlaku_murid_kelas` returns **`dapat_dihitung boolean` per listed sitting = `not sesi_disisihkan_bagi_saya(s.id)`**: the L-134 helper, asked per sitting, under the same gate. That makes it the sixth L-134-aware teacher read, which meets L-134's bar (not countable, no reason).
+    - `kelompokHasil` takes «Tidak dapat dihitung» from that field, for the in-force row and earlier attempts alike. `daftar_pengerjaan`'s set is no longer needed for the label.
+    - The terminal verification adds `berlaku_murid_kelas` to the functions that must ask `sesi_disisihkan_bagi_saya`.
+    - **Red first:** the scenario above (in force overridden, retake open) reads «Tidak dapat dihitung» with no missing-evidence card; an earlier overridden attempt does too; a non-official sitting still reads «Tanpa hasil resmi».
+    - Amend 319 in the same edit as C-B1.
+- **Not conditions:**
+  - **The pre-commit hook linting the on-disk copy:** already accepted at row 0 as a stated limit (ci decides), and it stays accepted.
+  - **`--diff-filter=ACMR` → `ACMRT`:** a type change (a symlink replaced by a `.ts` file) skips eslint. Optional and cheap; the builder's call.
+  - **320's header** says «the one column added» but also carries L-163. A comment fix only.
+- **Staging:** 319's AFTER gains `berlaku_murid_kelas`'s new column and its L-134 call once the new sha arrives.
