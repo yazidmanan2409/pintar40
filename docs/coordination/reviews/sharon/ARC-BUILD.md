@@ -553,3 +553,16 @@ select p.proname,
   - So **a held sitting refuses an answer, a hand-in and the learner's own pause or resume (PR170 SITTING_FROZEN), and only an item view is allowed.**
   - **The player locking every control on a held sitting, Simpan & Jeda included, matches the server.** The item may still be shown read-only.
 - **Row 4's page changes (R4-A..D: `ditutup_sisa` replaces `ditutup_pukul`, and the held-state lock)** are page only. They're consistent with the above, and the words are Daisy's.
+
+## r12 green at 76ddcb50; PEMAIN-K01 regression and the L-163 page half accepted (2026-12-01 ~08:35Z)
+- **Checked at 76ddcb50:** 319 `ebdc2adc…` and 320 `501dce5a…`, both unchanged. **No change under `supabase/`, `src/app/api`, `src/proxy.ts` or the gated paths since 6059a20c.** Head 72402feb is docs only.
+- **The builder's r12 (read 08:19:03Z):** lint 0 errors, tsc, **static 1066/0, sweep 1433/0** (ARC-C401..C412), **app 249/0**, C1W-J02 PASS.
+- **PEMAIN-K01, the builder's own regression from 0ced9add, found by r11 and fixed in 96259b80:**
+  - PEMAIN-K01's form is kept, with the held lock added beside it;
+  - ARC-C410 is re-expressed at the same strength, and a plant is caught.
+  - **Accepted.** The pin was not weakened to make the change fit, which is the right way round.
+- **The L-163 page half (red ARC-C412 ba0fcfb8, fix 76ddcb50):**
+  - the corrected flag exposed a **pre-existing** grouping fault on main: `pisahSiapa` put an open granted retake under «Sudah mengumpulkan»;
+  - `kelompokA1` now lets the latest sitting decide (open or held → «sedang» / «Ditahan»; granted and unused → «belum»; otherwise the lists' state);
+  - it reads only `daftar_pengerjaan`'s `keadaan`, `status` and `izin_belum_dipakai`, with no new read.
+  - **MET on code.** The word is Daisy's.
