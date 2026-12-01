@@ -4340,6 +4340,21 @@
       "proves": "AR-C row 5, found on Daisy's captures (the J3 world), red first, selftest/arc-c5.test.ts reads the source of the chapter page: the step card's line about the map's cards (map.intro via barisLangkah) is drawn only while the Pemetaan Awal block draws cards (adaSaranAwal, kartuPemetaan with the same «beside» flag), never over hidden cards beside a certifying result"
     },
     {
+      "id": "ARC-C5B1",
+      "runner": "static",
+      "proves": "AR-C row 5b (C-R5-1; Sharon D5B-2), red first, selftest/arc-c5b.test.ts executes session_outcome as the learner on her own Uji Penguasaan, each case rolled back: official reads as before plus keadaan RESMI; set aside by an integrity review (sesi_disisihkan_bagi_saya, asked first) reads exactly {diagnostik:false, keadaan:TIDAK_DIHITUNG, percobaan_ke}; outside official_sessions reads exactly {diagnostik:false, keadaan:TANPA_HASIL_RESMI, percobaan_ke}; the branch sits after the Pemetaan Awal's return; plants (the set-aside question removed, a verdict key added) are caught"
+    },
+    {
+      "id": "ARC-C5B2",
+      "runner": "static",
+      "proves": "AR-C row 5b (Sharon D5B-1; Daisy's words), red first, selftest/arc-c5b.test.ts reads the copy table and executes src/lib/siklus.ts and saran-bab.ts: Daisy's four hasil.* keys and two siklus.putusan.* words in ID and EN; kata-terlarang v3.3; ketuntasan null, putusan the state and bacaLagiHasil empty for both new states, a stray verdict notwithstanding; the «beside» flag on the chapter page and /peta asks bersertifikasi === true && keadaan === RESMI; a sweep of src finds no lulus === false or !x.lulus without the state beside it (plant caught)"
+    },
+    {
+      "id": "ARC-C5B3",
+      "runner": "static",
+      "proves": "AR-C row 5b (Sharon D5B-1), red first, selftest/arc-c5b.test.ts reads the result page and hasil-belajar.ts and renders HasilTanpaPutusan and KomposisiMurid: a state without a verdict is answered before any review read; the result says the heading, its meaning and «Kesempatan ke-{n}» alone (no verdict, count, list or retake line); the Hasil Belajar row says the heading with no figure; the home and «Apa berikutnya» say it through putusan()"
+    },
+    {
       "id": "ARC-C413",
       "runner": "static",
       "proves": "AR-C row 4, Daisy's «Row 4 recapture judged» R4-G (0fd0a02e), red first, selftest/arc-c4.test.ts executes src/lib/pengerjaan-tampil.ts metaBaris: an open sitting from the second attempt on reads «Kesempatan ke-{n} · Mulai … · sisa …» (hasil.percobaan_ke, ID and EN), the first attempt, no ordinal and an ended sitting do not"

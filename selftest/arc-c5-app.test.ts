@@ -15,6 +15,9 @@
  *             chapter has no Pemetaan Awal, so there /peta must answer «Halaman ini tidak ada» and is checked like the
  *             chapter page only in a world that has one; /peta draws the same two components with the same reads, which
  *             ARC-C501 and ARC-C504 pin from source.
+ *             RESTATED (row 5b, C-R5-1): in (b) the result page says «Tidak dapat dihitung» and in (c) «Tidak ada hasil
+ *             resmi», each with its meaning and never «Belum lulus»; the home, «Apa berikutnya» and Hasil Belajar say the
+ *             same word (siklus.putusan.<state>); the certificate page says there is no certificate and promises none.
  *             Each case from a clean bootstrap tenant, written past the guards and removed.
  */
 import { Checks, type SelfTest } from "./lib";
@@ -95,7 +98,8 @@ export const arcC5AppTests: SelfTest[] = [
           // /peta's own rule: it exists once the chapter's Pemetaan Awal is finalised
           const adaPemetaan = psql(`select count(*) from public.assessment_sessions where person_id = (select person_id from public.assessment_sessions where id = ${lit(s1)})
             and learning_assignment_id = ${lit(tugas)} and mode = 'PRE_TEST' and status = 'FINALIZED'`) !== "0";
-          const hasil = barisHasil(await halaman(`/belajar/${tugas}/hasil`));
+          const hasilHtml = await halaman(`/belajar/${tugas}/hasil`);
+          const hasil = barisHasil(hasilHtml);
           const bab = await halaman(`/belajar/${tugas}`);
           const peta = await halaman(`/belajar/${tugas}/peta`);
           lihat.push(`${kasus}: result page ${hasil.length}, chapter ${JSON.stringify(barisSaran(bab)?.length ?? null)}, /peta ${adaPemetaan ? JSON.stringify(barisSaran(peta)?.length ?? null) : "not found (no Pemetaan Awal)"}`);
@@ -117,6 +121,29 @@ export const arcC5AppTests: SelfTest[] = [
               c.expect(html.includes("Saran dari Uji Penguasaan, Kesempatan ke-1"), `(${kasus}) ${apa}: ${nama}'s block has no «Saran dari Uji Penguasaan, Kesempatan ke-1» eyebrow`);
             }
             c.expect(!blokPemetaan(html).includes(kuat), `(${kasus}) ${apa}: ${nama}'s Pemetaan Awal block shows «${kuat}» beside a certifying result`);
+          }
+          // RESTATED (row 5b, C-R5-1; Sharon D5B-1 and Q2, Daisy's words): a sitting the record does not count says so on
+          // the result page, the home, «Apa berikutnya» and Hasil Belajar, never «Belum lulus», and offers no certificate
+          if (kasus !== "a") {
+            const keadaan = kasus === "b" ? "TIDAK_DIHITUNG" : "TANPA_HASIL_RESMI";
+            const judul = t((kasus === "b" ? "hasil.tidak_dihitung" : "hasil.tanpa_hasil_resmi") as HleEvent, "learner", { locale: "id" });
+            const arti = t((kasus === "b" ? "hasil.tidak_dihitung_arti" : "hasil.tanpa_hasil_resmi_arti") as HleEvent, "learner", { locale: "id" });
+            const kata = t(`siklus.putusan.${keadaan}` as HleEvent, "learner", { locale: "id" });
+            const belum = t("siklus.putusan.BELUM" as HleEvent, "learner", { locale: "id" });
+            const polos = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ");
+            const ph = polos(hasilHtml);
+            c.expect(hasilHtml.includes(`data-keadaan="${keadaan}"`) && ph.includes(judul) && ph.includes(arti) && !ph.includes(belum),
+              `(${kasus}) ${apa}: the result page does not say «${judul}» with its meaning alone (data-keadaan ${hasilHtml.includes(`data-keadaan="${keadaan}"`)}, «${belum}» ${ph.includes(belum)})`);
+            for (const [nama, jalur] of [["the home", "/belajar"], ["«Apa berikutnya»", `/belajar/${tugas}/lanjut`], ["Hasil Belajar", "/belajar/hasil"]] as const) {
+              const tx = polos(await halaman(jalur));
+              c.expect(tx.includes(kata), `(${kasus}) ${apa}: ${nama} (${jalur}) does not say «${kata}»`);
+              lihat.push(`${kasus} ${nama}: ${tx.includes(kata) ? "says it" : "silent"}`);
+            }
+            const sert = polos(await halaman(`/belajar/${tugas}/sertifikat`));
+            const tiada = t("sertifikat.tidak_ada.judul" as HleEvent, "learner", { locale: "id" });
+            const nanti = t("sertifikat.belum.arti" as HleEvent, "learner", { locale: "id" });
+            c.expect(sert.includes(tiada) && !sert.includes(nanti),
+              `(${kasus}) ${apa}: the certificate page does not say «${tiada}», or still promises one once passed («${nanti}»)`);
           }
           if (kasus === "c") { kembalikan(s1); sesiResmiDiubah = ""; }
         }

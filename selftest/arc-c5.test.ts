@@ -177,8 +177,10 @@ export const arcC5Tests: SelfTest[] = [
         let src = "";
         try { src = kode(readFileSync(join(repoRoot, f), "utf8")); } catch { /* */ }
         const samping = /disampingSertifikasi=\{([^}]*)\}/.exec(src)?.[1] ?? "";
-        c.expect(/^hasilUji\?\.bersertifikasi === true$/.test(samping.trim()),
-          `${f}: the Pemetaan Awal block's «beside» flag is «${samping}», not only whether the result in force certifies`);
+        // RESTATED (row 5b, Daisy; Sharon's approval of C-R5-1): the flag asks the state explicitly, so a sitting the record
+        // does not count is never «a certifying result beside it» (~~`^hasilUji\?\.bersertifikasi === true$`~~)
+        c.expect(/^hasilUji\?\.bersertifikasi === true && hasilUji\?\.keadaan === "RESMI"$/.test(samping.trim()),
+          `${f}: the Pemetaan Awal block's «beside» flag is «${samping}», not only whether the result in force is an official certifying one`);
         c.expect(!/petaAwal[^;\n]*petaUji|petaUji[^;\n]*petaAwal/.test(src), `${f}: one block's cards are computed from the other's`);
       }
       return c.verdict("BlokPemetaan takes its own cards and the «beside» flag only, BlokPenguasaan the Uji Penguasaan sitting's own outcome and map only; nothing merges or subtracts one from the other");
@@ -209,7 +211,8 @@ export const arcC5Tests: SelfTest[] = [
       const syarat = /\{baris && \(([^)]*)\) \? \(/.exec(src)?.[1] ?? "";
       c.expect(/p\.langkah === "PENGUASAAN" \|\| adaSaranAwal$/.test(syarat.trim()),
         `the step card's map line is drawn on «${syarat}», not only while the Pemetaan Awal block draws cards (adaSaranAwal)`);
-      c.expect(/const adaSaranAwal = kartuPemetaan\(petaAwal, hasilUji\?\.bersertifikasi === true\)\.length > 0;/.test(src),
+      // RESTATED (row 5b): the same «beside» flag as BlokPemetaan's, now asking the state (~~`hasilUji?.bersertifikasi === true`~~)
+      c.expect(/const adaSaranAwal = kartuPemetaan\(petaAwal, hasilUji\?\.bersertifikasi === true && hasilUji\?\.keadaan === "RESMI"\)\.length > 0;/.test(src),
         "adaSaranAwal is not the Pemetaan Awal block's own rule (kartuPemetaan with the same «beside» flag)");
       return c.verdict("the step card speaks of the map's cards only while the Pemetaan Awal block draws them");
     },
