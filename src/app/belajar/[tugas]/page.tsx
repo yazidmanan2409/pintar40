@@ -118,8 +118,9 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
               : ""}
           </h2>
           {artiKey(p) ? <p className="pin-sub" data-arti-langkah="">{s(artiKey(p) as HleEvent)}</p> : null}
-          {/* Daisy R3-A (02dfed5f): the step's own line only; the map's intro belongs to the reading steps */}
-          {baris && (p.langkah === "PENGUASAAN" || petaAwal.length > 0) ? (
+          {/* Daisy R3-A (02dfed5f): the step's own line only; the map's intro belongs to the reading steps, and (AR-C row 5)
+              speaks of the map's cards only while the Pemetaan Awal block draws them */}
+          {baris && (p.langkah === "PENGUASAAN" || adaSaranAwal) ? (
             <p className="pin-sub" data-baris-langkah="">
               {baris === "siklus.kartu.sekali_lagi" ? s(baris as HleEvent).replace("{instrumen}", s("jenis.mode.POST_TEST")) : s(baris as HleEvent)}
             </p>
