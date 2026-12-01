@@ -118,6 +118,18 @@ export const arcKataTests: SelfTest[] = [
       const tangkap = periksa(tegak, tanam).filter((h) => h.kunci === "hasil.dikoreksi" && h.aturan === "satu-soal-koreksi");
       c.expect(tangkap.length === 1, "planted: «penilaian satu soal» put back into hasil.dikoreksi is refused by satu-soal-koreksi");
 
+      // v3 (Daisy, dcc9d6e8; the owner via Bob 03:21Z: the three outcomes stay apart): her plant, hasil.belum_lulus set to
+      // «Belum lulus · belum dapat ditentukan», names two outcomes and hedges a known one: refused by tiga-hasil-satu-teks
+      // and by belum-lulus-pasti
+      const tanam3: Teks = new Map(teks);
+      const asal3 = teks.get("hasil.belum_lulus" as HleEvent);
+      c.expect(!!asal3, "hasil.belum_lulus is in the copy table (the v3 plant's key)");
+      tanam3.set("hasil.belum_lulus", { id: ["Belum lulus · belum dapat ditentukan"], en: asal3?.en ?? [] });
+      const tangkap3 = new Set(periksa(tegak, tanam3).filter((h) => h.kunci === "hasil.belum_lulus").map((h) => h.aturan));
+      c.expect(tangkap3.has("tiga-hasil-satu-teks") && tangkap3.has("belum-lulus-pasti"),
+        `planted: «Belum lulus · belum dapat ditentukan» in hasil.belum_lulus is not refused by both tiga-hasil-satu-teks and belum-lulus-pasti (caught by: ${[...tangkap3].join(", ") || "none"})`);
+      c.expect(berkas.versi >= 3, `kata-terlarang.json is v${berkas.versi}, not Daisy's v3 (the three outcomes apart)`);
+
       const lapor = [...perAturan].map(([k, n]) => `${k} ${n}`).join(", ") || "none";
       return c.verdict(`${berkas.aturan.length} rules (${tegak.length} enforced: ${[...DITEGAKKAN].join(", ")}) over ${teks.size} keys; the plant refused; later batches report: ${lapor}`);
     },
