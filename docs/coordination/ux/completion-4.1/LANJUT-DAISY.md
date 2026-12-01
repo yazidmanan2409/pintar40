@@ -102,3 +102,29 @@
 - **My part, after AR-C, with Sharon leading:**
   - the words for learners and educators;
   - what PINTAR must never imply it takes responsibility for.
+
+## Resume here: state at the pause (1 Dec 16:20Z)
+
+**AR-C** (`ar79/ar-c` at `8f063ff9`; no change since the stop):
+- **Rows 2, 3 and 4: PASS** (words and screens). Row 3 closed on r18, and L-165 went in on r19.
+- **Row 6: words PASS.**
+- **Row 5 (C-5 and L-59):** the design is agreed (ARC-KATA «Row 5 design pre-review»). Code starts tomorrow, red first.
+  - **Judge the captures** at 1280, 390 and 320: the chapter page and /peta after a certifying not-passed result, after a pass, with a retake open, and with every Pemetaan Awal card KUAT.
+  - **Word check:** `rekomendasi.dari.*` (the 2 BELUM). The KUAT cards are dropped beside a certifying result, and an all-KUAT block isn't drawn.
+- **Then the AR-C FINAL PASS** on the frozen sha, after reading the green runs myself.
+- **Every pushed item has a recorded verdict** in ARC-KATA. Nothing is pending from me.
+
+**Carried to AR-H:**
+- the figure column at 390 («Lulus ·»);
+- the Atur panel's three stacked forms;
+- the 320 header height;
+- the EN time separator.
+
+**AR-G:** the «kamu» variant, the carried notes (Pindah, «2026/27»), and kata-terlarang's AR-G rules (30 report-only hits today).
+
+**Knowledge base:**
+- `H-experience.md` is on main (#43).
+- PR #45 (my 1b set, including the three H pages) and PR #44 (the evidence policy with my §2 wording) are **open**. Each merges on Sharon's re-check and green CI.
+- Still to write: the state-by-state journey map, after AR-C.
+
+**KB-B (safeguarding):** my words come after AR-C, with Sharon leading.
