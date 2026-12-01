@@ -825,3 +825,10 @@ Bob paces the work. The usage allowance is shared by every session.
   - **crawl.mjs journeys: GREEN** on the third attempt. 14 personas, broken=0; axe found 54 screens clean. The two local fixes (Mailpit ports; linking Playwright, which ran 1.63.0 rather than the pinned 1.55.0) are in §9a. Two refusals were recorded, not judged.
   - **What remains for gap 2:** the F §2 amendment (Second Eye with Z-UX), then a re-run from zero. The §9a notes ride the next consolidation.
 - **21:43Z: #49 merged** at 65aee4cd (19/19 green, clean; Sharon confidentiality PASS, record PR49-KB-CONSOLIDATION-65aee4cd.md; C-R5-1 kept as written, as a correctness inconsistency rather than an attack path) as merge commit **5cbf08cf** on main, under the delegation. Main now carries the accuracy read, the research decisions, the plan of record to 21:03Z, and HANDOVER.
+
+### End of session, 2 Dec 2026, 22:52Z (05:52 WIB), paused on the owner's instruction
+- **main 5cbf08cf: ci success** (#45 fe52bee1, #48 8d4a0bfa, #49 5cbf08cf merged today). Staging 318; production 111, untouched. Open PRs: only #9 (dormant).
+- **AR-C** (ar79/ar-c ee6c07b4): rows 0–6 MET on code. Row 5's captures are pushed for Daisy, and ARC-C507 was found and fixed on them (red 3c708e93, fix 5d66ba3c). **Pending:** Daisy's capture PASS; Sharon's /peta proof ruling; **row 5b (C-R5-1, Medium, required before the freeze)** next, red first, with Daisy's words; then row 7, the checklist, «settled», the walk, merge and staging.
+- **KB:** gap 2 remains: the F §2 amendment (Second Eye with the audit builder), the re-run from zero, and the DEV-SETUP §9a notes onto main. Then Sol's two assessments.
+- **Owner:** create pintar-restricted (Sharon only); the staging teacher's role address; the CLAUDE.md line; Dr Gladys and legal for KB-B; billing (the spend alarm).
+- **The team was told to pause at a clean point,** push, and record its state. Their branch heads are added here as they reply. **The two-hourly driver is disabled;** re-enable it on resume.
