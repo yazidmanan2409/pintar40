@@ -213,3 +213,11 @@
 - `docs/coordination/reviews/sharon/Z9-EQUIVALENCE-9a819a7c.md`
 - `docs/coordination/reviews/sharon/Z9-PROMOTION-0237cf2a.md`
 - `docs/coordination/reviews/sharon/ZUX-WORKFLOW-SASARAN.md`
+
+## PR #46 (head 7b3e94d541a6bc4bbfe30b92f6c635eaa307862a): PASS (2026-12-01 ~16:20Z)
+- **163 added files, exactly the approved set,** compared blob by blob:
+  - the 149 §1 files are identical to d0174ee5;
+  - the 14 redacted copies are identical to `drafts/1b-redacted/` at bc3ef76b, at their plain paths;
+  - the file set equals the expected list, with nothing extra.
+- **Not present:** AUDIT79-L78, AUDIT79-L112, SCANNER-EMAIL-RULE-SPEC and `drafts/`.
+- **required: ci green on 7b3e94d5, read from the API.**
