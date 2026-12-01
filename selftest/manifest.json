@@ -4220,7 +4220,12 @@
     {
       "id": "ARC-C410",
       "runner": "static",
-      "proves": "AR-C row 4, Daisy's «Row 4 screens judged» (fad449d8) and «Row 4 answers» (651663c9), red first, selftest/arc-c4.test.ts reads the copy table and the source of ItemPlayer, HasilBersertifikasi and experience.css: the 5-minute notice is a status line directly under «Sisa waktu»; one lock for an ended or held sitting (a held sitting accepts no answer, PR170), the whole siklus.kartu.ditahan then «Kembali ke Belajar»; R4-D (b): the §3 order kept (D2R-H08), the retake line its own block at body size with the result's block gap before and after"
+      "proves": "AR-C row 4, Daisy's «Row 4 screens judged» (fad449d8) and «Row 4 answers» (651663c9), red first, selftest/arc-c4.test.ts reads the copy table and the source of ItemPlayer, HasilBersertifikasi and experience.css: the 5-minute notice is a status line directly under «Sisa waktu»; one lock for an ended or held sitting (a held sitting accepts no answer, PR170), the whole siklus.kartu.ditahan then «Kembali ke Belajar», and no «Pilih satu jawaban dulu.» on a locked player (R4-F, 0fd0a02e); R4-D (b): the §3 order kept (D2R-H08), the retake line its own block at body size with the result's block gap before and after"
+    },
+    {
+      "id": "ARC-C413",
+      "runner": "static",
+      "proves": "AR-C row 4, Daisy's «Row 4 recapture judged» R4-G (0fd0a02e), red first, selftest/arc-c4.test.ts executes src/lib/pengerjaan-tampil.ts metaBaris: an open sitting from the second attempt on reads «Kesempatan ke-{n} · Mulai … · sisa …» (hasil.percobaan_ke, ID and EN), the first attempt, no ordinal and an ended sitting do not"
     },
     {
       "id": "ARC-C412",

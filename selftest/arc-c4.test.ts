@@ -395,6 +395,9 @@ rollback;`);
       c.expect(/data-ditahan-kembali/.test(pemain) && /\{kata\("siklus\.kartu\.ditahan"\)\}\s*<Link[^>]*data-ditahan-kembali/.test(pemain)
         && t("siklus.kartu.ditahan", "learner") === "Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya.",
         "R4-B: the held slot does not say the whole siklus.kartu.ditahan before «Kembali ke Belajar» (Daisy 651663c9)");
+      // R4-F (Daisy 0fd0a02e): a locked player asks for nothing it will not allow: no «Pilih satu jawaban dulu.» when ended or held
+      c.expect(/\{formal && !chosen && !committed && !diakhiri && !ditahan \? <AlasanNonaktif id="jawab-alasan">\{kata\("alasan\.nonaktif\.jawab"\)\}/.test(pemain),
+        "R4-F: «Pilih satu jawaban dulu.» is drawn under the disabled buttons of an ended or held player");
       // R4-D (b): the §3 order stands (D2R-H08 pins it); the retake line is its own block with the result's block gap
       const kartu = readFileSync("src/components/siklus/HasilBersertifikasi.tsx", "utf8");
       const blok = /<section className="pin-sec pin-ulang-blok" data-ulang="">([\s\S]*?)<\/section>/.exec(kartu)?.[1] ?? "";
@@ -470,6 +473,37 @@ rollback;`);
       c.expect(/kelompokA1\(/.test(hal) && !/izin_belum_dipakai/.test(hal), "the teacher's list does not group each row through kelompokA1 (or still applies the grant rule on its own)");
       c.expect(/const jumlah = \{ sudah: 0, sedang: 0, belum: 0 \};/.test(hal) && /jumlah\[m\.kelompok\] \+= 1/.test(hal), "the state filter's counts are not counted from the rows as grouped");
       return c.verdict("an open sitting's own state decides the row's group and Badge (sedang, or its own Badge when held), a granted attempt not yet started is «belum», otherwise the three lists' own state; the filter counts the rows as grouped");
+    },
+  },
+  {
+    id: "ARC-C413",
+    run: async () => {
+      const c = new Checks();
+      // R4-G (Daisy 0fd0a02e): an open sitting that is not the learner's first says which attempt it is, before its line
+      const tampil = await import("../src/lib/pengerjaan-tampil");
+      const b = (x: Record<string, unknown>) => ({
+        person_id: "p", nama: "Murid", sesi_id: "s", jumlah_sesi: 1, keadaan: "OPEN", status: "IN_PROGRESS", mulai: "2026-11-12T02:05:00Z", tenggat: "2026-11-12T03:00:00Z",
+        sisa_detik: 725, diperpanjang: 0, ditahan_sejak: null, sisa_ditahan_detik: null, murid_aktif: true, berakhir_pada: null, dihitung: true, percobaan_terpakai: 1,
+        batas_percobaan: 2, percobaan_diizinkan: false, izin_belum_dipakai: false, permintaan_id: null, permintaan_status: null, permintaan_pada: null, permintaan_alasan: null,
+        permintaan_oleh_saya: null, keputusan_pada: null, keputusan_alasan: null, berbatas_waktu: true, ...x,
+      }) as unknown as Parameters<typeof tampil.metaBaris>[0];
+      const o = { locale: "id" as const, zona: "Asia/Makassar", sekarang: new Date("2026-11-12T02:48:00Z") };
+      const en = { ...o, locale: "en" as const };
+      const kasus: Array<[string, Record<string, unknown>, typeof o | typeof en, string]> = [
+        ["the second attempt open", { percobaan_ke: 2 }, o, "Kesempatan ke-2 · Mulai 10.05 WITA · sisa 12 menit"],
+        ["the second attempt open, en", { percobaan_ke: 2 }, en, "Attempt 2 · Started 10.05 WITA · 12 min left"],
+        ["the first attempt open", { percobaan_ke: 1 }, o, "Mulai 10.05 WITA · sisa 12 menit"],
+        ["no ordinal read", { percobaan_ke: null }, o, "Mulai 10.05 WITA · sisa 12 menit"],
+        ["the second attempt handed in (not open)", { percobaan_ke: 2, keadaan: "HANDED_IN", status: "FINALIZED", berakhir_pada: "2026-11-12T02:41:00Z" }, o, ""],
+      ];
+      for (const [nama, x, lok, mau] of kasus) {
+        const dapat = tampil.metaBaris(b(x), lok)[0] ?? "";
+        if (mau === "") c.expect(!/^Kesempatan ke-/.test(dapat), `${nama}: «${dapat}» says the attempt (only an open sitting does)`);
+        else c.expect(dapat === mau, `${nama}: «${dapat}» (expected «${mau}»)`);
+      }
+      const w = (telling("hasil.percobaan_ke" as HleEvent) ?? {}) as Record<string, string | undefined>;
+      c.expect(w.default === "Kesempatan ke-{n}" && w.en === "Attempt {n}", `hasil.percobaan_ke reads «${w.default}» / «${w.en}»`);
+      return c.verdict("an open sitting from the second attempt on reads «Kesempatan ke-{n} · Mulai … · sisa …» (hasil.percobaan_ke, no new key); the first attempt and an ended sitting do not");
     },
   },
 ];
