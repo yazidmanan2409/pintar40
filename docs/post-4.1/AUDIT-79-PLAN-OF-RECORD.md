@@ -689,3 +689,14 @@ Bob paces the work. The usage allowance is shared by every session.
   - PR-23 status corrected (c4c26c88).
   - Sharon's KB-A proposal (claude/gracious-lamport-0m1qjr b9bb9315, KB-A-RESTRICTED-REPOSITORY-PROPOSAL.md) has gone to the owner. Nothing is created before he approves.
   - Her KB-E public-history sweep is running; its report comes separately.
+- **11:41Z, Daisy's domain H inventory** (ux-1/daisy-experience 5d810fb6, `KB-H-INVENTARIS.md`):
+  - **Almost every binding H rule is only on ux-1.** ux-1 shares no history with main, so step 1b copies files.
+  - **Step 1b files, after AR-C's acceptance, each through Sharon's confidentiality review:**
+    - kata-terlarang and its CATATAN;
+    - TINJAUAN-AR79-PLAN §2;
+    - KOSAKATA-RIWAYAT-DAN-PENOLAKAN;
+    - KEPUTUSAN-KAMU-SD;
+    - A3-KODE-PEMULIHAN;
+    - sistem-desain/.
+  - **Gaps Daisy will own:** an H index plus three short pages (H-KOSAKATA, H-PRINSIP, H-PERIKSA). The First Experience vision is in no document yet.
+  - **Stale on main:** PINTAR-DESIGN-LANGUAGE 2.0, which still calls itself canonical, and Terminology v1. Each gets a one-line «superseded» note.
