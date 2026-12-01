@@ -737,7 +737,7 @@ export type HleEvent =
   | "atur.lanjut.arti"
   | "atur.lanjut.arti_tanpa_batas"
   | "atur.tanpa_batas"
-  | "siklus.ditutup_pukul"
+  | "siklus.ditutup_sisa"
   | "siklus.kartu.mulai_lagi"
   | "atur.lanjut.ok"
   | "jadwal.buka"
@@ -6108,9 +6108,9 @@ const table: Table = {
   "siklus.langkah_dari": { default: "Lima langkah.", en: "Five steps." },
   "siklus.jumlah_soal": { default: "Jumlah soal", en: "Questions" },
   "siklus.ditutup": { default: "Ditutup", en: "Closes" },
-  // AR-C row 4, ARC-KATA §9 (L-118): the start page, while the schedule is open; {jam} {zona} on the school's clock,
-  // {durasi} format.sisa (time left, rounded down)
-  "siklus.ditutup_pukul": { default: "Ditutup pukul {jam} {zona} (sisa {durasi})", en: "Closes at {jam} {zona} ({durasi} left)" },
+  // AR-C row 4, Daisy R4-C (fad449d8; L-118): the start page's DITUTUP card, its quiet second line while the schedule is
+  // open; {durasi} format.sisa (time left, rounded down). The separate «Ditutup pukul …» line (siklus.ditutup_pukul) is retired
+  "siklus.ditutup_sisa": { default: "sisa {durasi}", en: "{durasi} left" },
   "siklus.soal": { default: "soal", en: "questions" },
   "siklus.lihat_peta": { default: "Lihat peta bacaan", en: "See the reading map" },
   // A LESSON, not a page. lesson.next / lesson.prev turn the pages INSIDE a

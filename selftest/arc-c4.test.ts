@@ -43,8 +43,8 @@
  *   ARC-C410  Daisy «Row 4 screens judged» (fad449d8): R4-A the 5-minute notice sits directly under «Sisa waktu», on its
  *             own line, role="status"; R4-B a held sitting accepts no answer, hand-in or pause (PR170 SITTING_FROZEN,
  *             20270114100000), so the held player is not answerable: every control is locked by one flag (ended or
- *             held) and «Kembali ke Belajar» is the way out; R4-D on a certifying result the retake line sits directly
- *             above «Apa berikutnya», after the counts.
+ *             held) and «Kembali ke Belajar» is the way out; R4-D (the retake line above «Apa berikutnya»)
+ *             is held: it reverses D2R-H08's pinned order, and the question is with Daisy.
  */
 import { Checks, type SelfTest } from "./lib";
 import { format, telling, t, type HleEvent } from "../src/lib/hle";
@@ -385,10 +385,9 @@ rollback;`);
       c.expect(/const terkunci = diakhiri \|\| jamSesi\?\.ditahan === true;/.test(pemain), "R4-B: no one lock for an ended or held sitting");
       c.expect(!/disabled=\{diakhiri\b/.test(pemain), "R4-B: a control is still locked by the ended state alone (a held sitting would look answerable)");
       c.expect(/data-ditahan-kembali/.test(pemain) && /tolak\.kembali/.test(pemain), "R4-B: the held player offers no way back to Belajar");
-      const kartu = readFileSync("src/components/siklus/HasilBersertifikasi.tsx", "utf8");
-      const hit = kartu.indexOf("data-hitungan"), tak = kartu.indexOf("data-tidak-ditampilkan"), boleh = kartu.indexOf("data-ulang-boleh"), setuju = kartu.indexOf("data-ulang-disetujui");
-      c.expect(hit > 0 && boleh > hit && boleh > tak && setuju > tak, "R4-D: the retake line is not after the counts, directly above «Apa berikutnya»");
-      return c.verdict("the 5-minute notice under «Sisa waktu»; one lock for an ended or held sitting with «Kembali ke Belajar»; the retake line directly above «Apa berikutnya»");
+      // R4-D (the retake line directly above «Apa berikutnya») is held: it reverses the order D2R-H08 pins from Daisy's
+      // §3 (decision, revisit, retake, counts, not shown), and that question is with Daisy. It is pinned once she rules.
+      return c.verdict("the 5-minute notice under «Sisa waktu»; one lock for an ended or held sitting with «Kembali ke Belajar»");
     },
   },
 ];

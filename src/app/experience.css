@@ -1041,6 +1041,9 @@
 }
 .pin-soalbar .pin-sbar i { display: block; height: 100%; background: var(--pintar-primary); }
 .pin-soalbar .pin-time { font-size: var(--type-meta); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+/* AR-C row 4, Daisy R4-A: the time left, and under it on its own line the one quiet five-minute notice */
+.pin-soalbar .pin-jam { display: flex; flex-direction: column; gap: var(--space-1); }
+.pin-soalbar .pin-jam .pin-meta { margin: 0; }
 .pin-soalbar .pin-btn {
   position: relative; min-height: var(--control-sm); padding: 0 var(--space-3);
   font-size: var(--t-label); line-height: var(--t-label-lh);

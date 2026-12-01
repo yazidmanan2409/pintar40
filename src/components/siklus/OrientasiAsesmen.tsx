@@ -2,7 +2,7 @@ import Link from "next/link";
 import { t, format, type Locale } from "@/lib/hle";
 import type { Orientation } from "@/lib/assessment-engine/types";
 import { tanggal } from "@/lib/tanggal";
-import { kalimatDitutupPukul, masihTerbuka } from "@/lib/pengerjaan-kontrak";
+import { kalimatDitutupSisa, masihTerbuka } from "@/lib/pengerjaan-kontrak";
 
 /**
  * SCREEN D — ORIENTATION BEFORE COMMITMENT.
@@ -78,7 +78,7 @@ export default function OrientasiAsesmen({
 
   // AR-C row 4 (Sharon's Q2.1): «still open» and the time left are decided here, on the server, from the orientation's
   // own closes_at (the authorised read) at the request's instant; a page served after the close says neither
-  const ditutupPukul = kini === undefined ? null : kalimatDitutupPukul(orientasi.closes_at, zona ?? null, locale, kini);
+  const ditutupSisa = kini === undefined ? null : kalimatDitutupSisa(orientasi.closes_at, locale, kini);
 
   return (
     <>
@@ -116,12 +116,12 @@ export default function OrientasiAsesmen({
           {orientasi.closes_at ? (
             <div>
               <dt>{s("siklus.ditutup")}</dt>
-              <dd className="pin-num">{tanggal(orientasi.closes_at, "hari", locale, zona)}</dd>
+              {/* Daisy R4-C: the close said once, with its hour on the school's clock; the time left quiet under it */}
+              <dd className="pin-num">{tanggal(orientasi.closes_at, "hariJam", locale, zona)}</dd>
+              {ditutupSisa ? <dd className="pin-meta pin-num" data-ditutup-sisa="">{ditutupSisa}</dd> : null}
             </div>
           ) : null}
         </dl>
-        {/* L-118 (ARC-KATA §9): the hour it closes on the school's clock, and the time left */}
-        {ditutupPukul ? <p className="pin-sub pin-num" data-ditutup-pukul="">{ditutupPukul}</p> : null}
 
         <div>
           <p className="pin-eyebrow">{s("siklus.bisa_lakukan")}</p>
