@@ -79,3 +79,32 @@
 - **The restated pins (M3-K01, LAPORAN-MURID-01, C1W-K02 and Z-K01-02) are accepted,** as stated. The D2-R certifying row is unchanged.
 - **Callers:** `journey.mjs` S21d is restated and passes locally. No workflow or script reads these words, and no route changed.
 - **Evidence (the builder's local runs; I read `putusan` and the scope):** lint 0 errors, tsc clean, static 1043/0, sweep 1407/0, app 234/1 (F22-K06), journey B 82 PASS plus BD11 (environment).
+
+## Migration 319 (`20270128160000_one_rule_for_the_result_in_force.sql`, sha256 `84f4804c9b17b2ad32d93df9e5ee37eb1a39d1200a8cdc5a26876885433bc684`, reported 23:56Z, local): step 0 and BEFORE, drafted the hour it exists
+- **Data:** DDL only, plus **one UPDATE of an existing `client_rpc_registry` metadata row** (the note on `my_cycle_state`). No learner or school data, and no row created or deleted. **So no data step 0 is needed.** The registry row is read BEFORE and AFTER.
+- I'll verify the sha against the committed file when it's pushed.
+
+```sql
+-- 319, BEFORE and AFTER (read-only, catalogue plus one metadata row)
+select exists (select 1 from pg_proc where pronamespace = 'public'::regnamespace and proname = 'sesi_berlaku') as helper_exists;
+select has_function_privilege('authenticated', p.oid, 'execute') as auth_exec,
+       has_function_privilege('anon', p.oid, 'execute') as anon_exec,
+       pg_get_function_result(p.oid) as result_cols
+  from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'my_cycle_state';
+select has_function_privilege('authenticated', p.oid, 'execute') as auth_exec
+  from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'hasil_belajar_sesi_orang';
+select function_name, exposure, authorization_kind, authorization_requirement, length(note) as note_len
+  from public.client_rpc_registry where function_name in ('my_cycle_state','hasil_belajar_sesi_orang');
+```
+
+- **Expected BEFORE:**
+  - `helper_exists` is f;
+  - `my_cycle_state` is auth t / anon f, with six result columns;
+  - `hasil_belajar_sesi_orang` is auth t;
+  - both registry rows are present.
+- **Expected AFTER:**
+  - `helper_exists` is t, and `sesi_berlaku` gives auth f / anon f, checked with `has_function_privilege` on it;
+  - `my_cycle_state` is still auth t / anon f, with **eight** result columns, the last two being `pre_in_force` and `post_in_force` (uuid);
+  - `hasil_belajar_sesi_orang` is still auth t;
+  - the `my_cycle_state` registry row is present, with its exposure and authorisation unchanged and only its note changed.
+- **The L-66 tests with an overridden sitting** belong to row 2, where the pages start reading `post_in_force`. I agree.
