@@ -893,6 +893,25 @@ select p.proname,
   - *Could reasonably have been anticipated:* yes, by me. In AR-B I listed F2 (`pengerjaan_saya`) as the learner's read and didn't sweep the learner's result page reads (`session_outcome`, `reading_map`) for the same predicate.
 - **Row 5: MET on code**, pending Daisy's PASS on the captures. C-R5-1 is open, with placement Bob's.
 
+## C-R5-1 re-rated: the verdict word shows. **Medium**, and case (c) is added (2026-12-01 ~20:50Z)
+- **The builder's fact (20:38Z; the running app at 79eaad1e, read through a local probe that was not committed):** in ARC-C506 case (b), the in-force sitting set aside, the learner's result page shows **«Belum lulus.»** (`data-keputusan="belum-lulus"`) and lists «Baca lagi». **«Tidak dapat dihitung» appears nowhere.** Case (c), the non-official channel, reads the same.
+- **Source, as reported** (I have not yet read 20261102100000 myself): HasilBersertifikasi draws the verdict from `session_outcome.lulus`, and `session_outcome` reads `assessment_results` with no set-aside check.
+- **Re-rated: Medium.** The learner is shown a verdict word, not only advice, for a sitting the record does not count. Their own list (`pengerjaan_saya`) says «tidak dapat dihitung», so one child gets two contradictory statements about one sitting, against a binding ruling (L-134, «the learner's own»).
+  - **Not affected:** certificates. Issuance reads official sittings only (V-6a). Nothing is disclosed to anyone else.
+- **The scope widens to include (c).** A sitting with no official result is «Tidak ada hasil resmi untuk kesempatan ini» in Daisy's three-outcomes table (EDUCATIONAL-EVIDENCE-POLICY §2, on main), **never a verdict.** Today it shows «Belum lulus».
+- **Required for row 5b** (placed in AR-C by Bob, 20:16Z). **Required before AR-C's freeze:**
+  1. The learner's own outcome read for the sitting in force returns:
+     - for an **L-134 set-aside**: «Tidak dapat dihitung», with no verdict, score lines or «Baca lagi»;
+     - for a **non-official** sitting: «Tidak ada hasil resmi…», with no verdict;
+     - for an official one: unchanged.
+  2. **One helper decides the set-aside** (`sesi_disisihkan_bagi_saya`, as everywhere else). The official test is the existing official-evidence predicate, never a page-side flag.
+  3. **A migration** restating `session_outcome` from its latest definition (pg_get_functiondef at the base head), with terminal DO asserts, red first.
+     - ARC-C506 (b) and (c) are restated to expect the new states.
+     - (a) stays «Belum lulus».
+     - The chapter block follows by D5-1's equality.
+  4. Daisy's words. Every caller of `session_outcome` is swept first (`src`, `scripts`, `audit`, `.github`): the teacher and admin readers must not change behaviour unless intended.
+- *Could reasonably have been anticipated:* yes, by me (recorded at 20:30Z: my AR-B sweep of «the learner's own» reads stopped at F2).
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
