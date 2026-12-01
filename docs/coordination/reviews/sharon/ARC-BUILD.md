@@ -515,3 +515,9 @@ select p.proname,
 - **The staging grants are settled locally:** `service_role=X` comes from postgres's default privileges at create (the ACL shows it on `pengerjaan_saya` too). So the explicit grant is a no-op. The staging AFTER still compares against the BEFORE, as the authority.
 - **UX1-TUR-ORANG-01** (a migration-count baseline from 319 to 320, «not a tour RPC»): accepted as a restatement, the same kind as UX1-BRAND-02.
 - **Daisy's row 4 word fixes** (red, then green): hers to judge. On the code side, a held sitting's clock showing the held state is consistent with the C9 hold rule.
+
+## r8 on 5859c2aa (the builder's full local run, read 05:34:20Z): noted
+- lint 0 errors (19 warnings, none new); tsc OK.
+- static 1061/1 and sweep 1427/1. **The one failure in both is UX1-TUR-ORANG-01,** whose baseline restatement (7c55133b) I accepted. It is on the later head.
+- **app 249/0:** PENUGASAN-A01 and F22-K06 both pass in the full app phase. C1W-J02 alone: PASS.
+- **r9 on aeba1e2a** (ARC-C401..C409 in its lists) is pending. Daisy's captures follow it.
