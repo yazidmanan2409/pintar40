@@ -531,7 +531,7 @@ The `siklus.di.*` lines are headings (h2, the card's status line, the top card's
 
 ## Row 3 words checked (`55c26aa0`), 1 Dec 09:05Z
 
-- **Word check:** 31 SAMA, 0 BEDA, 2 BELUM. The two BELUM are `rekomendasi.dari.*`, for row 5.
+- **Word check:** 32 SAMA, 0 BEDA, 2 BELUM. The two BELUM are `rekomendasi.dari.*`, for row 5.
 - **`arc-harapan.json` updated:** it now covers A and B, drops the retired `siklus.ditutup_pukul`, and adds `siklus.ditutup_sisa`.
 - **L-59 is named in row 5** (Bob, 89d556a9), so my condition is met.
 - **Waiting on:** Sharon's answer on «expired» (`penguasaan_waktu_habis`), then the row 3 captures.
