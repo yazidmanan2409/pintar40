@@ -8,6 +8,7 @@ import { tugasSaya } from "@/lib/tugas-saya";
 import { lessonRead } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
+import Kosong from "@/components/Kosong";
 import { BlokPemetaan, BlokPenguasaan } from "@/components/siklus/BlokSaran";
 import { bacaLagiHasil, judulSaranPenguasaan, kartuPemetaan } from "@/lib/saran-bab";
 import { judulHalaman } from "@/lib/judul-halaman";
@@ -74,7 +75,8 @@ export default async function Peta({ params }: { params: Promise<{ tugas: string
         {dihitungUlang && adaPetaAwal ? <p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">{s("map.kunci_terkini")}</p> : null}
         <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} disampingLulus={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true} locale={locale} />
 
-        {!adaPetaAwal && !adaSaranUji ? <p className="pin-meta" data-peta-kosong="">{s("map.kosong")}</p> : null}
+        {/* R2-KOSONG-01: an empty state is the shared Empty state (Kosong, «belum»), never a bare line */}
+        {!adaPetaAwal && !adaSaranUji ? <Kosong jenis="belum" kalimat={s("map.kosong")} /> : null}
 
         {berikutnya ? (
           <div className="pin-actions">

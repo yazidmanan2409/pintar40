@@ -114,6 +114,15 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
           </div>
         ) : null}
 
+        {/* AR-C row 5b (C-R5-1; Sharon D5B-1, Daisy's words): a sitting the record does not count says so, neutrally, and
+            never «Belum lulus»; putusan() gives the state, never a verdict */}
+        {target === "TIDAK_DIHITUNG" || target === "TANPA_HASIL_RESMI" ? (
+          <div className="pin-banner pin-target" role="status" data-keadaan={target}>
+            <Ikon nama="info" />
+            <p><strong>{s(`siklus.putusan.${target}`)}</strong> {s(target === "TIDAK_DIHITUNG" ? "hasil.tidak_dihitung_arti" : "hasil.tanpa_hasil_resmi_arti")}</p>
+          </div>
+        ) : null}
+
         {adaSesuatu ? (
           <div className="pin-next">
             {sertifikat && rendersCredential(sertifikat.status as CertificateStatus) ? (

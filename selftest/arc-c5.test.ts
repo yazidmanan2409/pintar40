@@ -305,8 +305,9 @@ export const arcC5Tests: SelfTest[] = [
           f.push("/peta does not know whether the Uji Penguasaan block draws (adaSaranUji, the chapter page's rule)");
         }
         const n = (k.match(/s\("map\.kosong"\)/g) ?? []).length;
-        if (n !== 1 || !/\{!adaPetaAwal && !adaSaranUji \? <p[^>]*data-peta-kosong=""[^>]*>\{s\("map\.kosong"\)\}<\/p> : null\}/.test(k)) {
-          f.push(`map.kosong is drawn ${n} time(s), not once and only when neither block draws (!adaPetaAwal && !adaSaranUji, data-peta-kosong)`);
+        // RESTATED after r26 (R2-KOSONG-01): drawn as the shared Empty state (Kosong «belum»), never a bare line
+        if (n !== 1 || !/\{!adaPetaAwal && !adaSaranUji \? <Kosong jenis="belum" kalimat=\{s\("map\.kosong"\)\} \/> : null\}/.test(k)) {
+          f.push(`map.kosong is drawn ${n} time(s), not once, as the Empty state (Kosong), and only when neither block draws (!adaPetaAwal && !adaSaranUji)`);
         }
         if (!/\{berikutnya \? \(/.test(k)) f.push("the lesson link (berikutnya) is gone");
         return f;
