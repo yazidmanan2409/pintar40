@@ -173,3 +173,13 @@
 **Captures:**
 - The chapter card, Hasil Belajar's L-14 line and the teacher's gate cell are results surfaces, so they need 1280, 390 and 320 (the L-113 rule). **Yes, with row 2**, as offered.
 - At the default width, the card and «Apa berikutnya» otherwise hold.
+
+## Row 2: `hasil.ulang_berjalan` in three places (builder 00:54Z)
+
+- **The builder's proposal is taken, with no database change.** The result page (§3) uses the numbered sentence. Hasil Belajar's chapter row and the teacher's learner page get a short form with no numbers.
+- **New `hasil.ulang_berjalan_ringkas`, in the word list's terms (kesempatan, not «uji»):**
+  - ID: «Kesempatan berikutnya sedang berjalan. Hasil yang tampil dari kesempatan sebelumnya.»
+  - EN: «The next attempt is in progress. The result shown is from the previous attempt.»
+- **Why not today's words:** «Uji Penguasaan ulang … hasil uji sebelumnya» names the same thing two ways («ulang», «uji sebelumnya»). The word list's «kesempatan» says it once.
+- **On the teacher's page,** §4's «Kesempatan ke-{n}» and «Hasil yang berlaku» already label the rows, so the short line agrees with them.
+- **Row 6's fix (`17b535f0`)** will be checked with the script once it's pushed.

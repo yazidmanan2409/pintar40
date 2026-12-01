@@ -108,6 +108,10 @@
     "siklus.target.lanjut_belum": [
       "Bab ini sudah selesai dikerjakan.",
       "This chapter is finished."
+    ],
+    "hasil.ulang_berjalan_ringkas": [
+      "Kesempatan berikutnya sedang berjalan. Hasil yang tampil dari kesempatan sebelumnya.",
+      "The next attempt is in progress. The result shown is from the previous attempt."
     ]
   },
   "catatan": "The split verdict keys (siklus.putusan.*) and siklus.target.lanjut_belum's two variants are checked by reading, because their key names are the builder's."
