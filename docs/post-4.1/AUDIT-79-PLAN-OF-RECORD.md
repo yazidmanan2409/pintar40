@@ -675,3 +675,12 @@ Bob paces the work. The usage allowance is shared by every session.
     - E-gap (a): no durable restricted store for security-sensitive findings.
     - E-gap (c): there is no learner-safeguarding (minors) policy.
     - F-gap (a): audit/ and its workflow are only on claude/audit-79-world. Landing them on main includes a workflow, so it is the owner's.
+- **~11:40Z, owner decisions KB-A to KB-G on the knowledge base** (recorded in ACTIVE-GOVERNANCE §7):
+  - a private restricted repository, approved in principle; Sharon proposes it before implementation;
+  - a learner-safeguarding policy (Sharon leads, with Daisy and Dr Gladys);
+  - R-2 extended to knowledge-base and operational records;
+  - audit consolidation onto main, as a proposal for approval;
+  - step 1a gated on the verdict and verification;
+  - Sol's two assessments.
+
+  AR-C stays the priority, and tonight's stop is unchanged.
