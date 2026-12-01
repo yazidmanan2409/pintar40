@@ -350,9 +350,13 @@ export const arcC2Tests: SelfTest[] = [
         for (const [judul, mau] of [["SerLulus", "Lulus · 6 dari 6 soal"], ["SerBelum", "Belum lulus · 6 dari 6 soal"],
           ["Biasa", "Mencapai target · 6 dari 6 soal"], ["BiasaBelum", "Belum mencapai target · 6 dari 6 soal"]] as const) {
           const n = nilai(judul);
-          c.expect(n === mau, `R2-C: the ${judul} row reads «${n.replace(/<[^>]+>/g, "|")}», not «${mau}» at the count's weight (no small grey verdict under it)`);
+          const teks = n.replace(/<[^>]+>/g, "");
+          c.expect(teks === mau && !/<small/.test(n), `R2-C: the ${judul} row reads «${n.replace(/<[^>]+>/g, "|")}», not «${mau}» at the count's weight (no small grey verdict under it)`);
+          // Daisy (ea178675): the count is kept whole, so the line breaks only after «·»
+          c.expect(/<span class="pin-lk-hitung">\d+ dari \d+ soal<\/span>$/.test(n), `R2-C: the ${judul} row's count «${mau.split(" · ")[1]}» is not kept whole (pin-lk-hitung)`);
         }
       }
+      c.expect(/\.pin-lk-hitung \{ white-space: nowrap; \}/.test(css), "R2-C: the stylesheet does not keep the count whole (.pin-lk-hitung nowrap)");
       return c.verdict("the earlier attempts' summary one row with its chevron at the end, still where motion is reduced; the record's facts not boxed narrow; a Hasil Belajar row word first at the count's weight");
     },
   },
