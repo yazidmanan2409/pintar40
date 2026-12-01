@@ -7,7 +7,7 @@
 | | What moves it | Authority |
 |---|---|---|
 | **main** | A merged pull request. Routine batch merges are delegated only under every condition in ACTIVE-GOVERNANCE §2; everything else is the owner's | ACTIVE-GOVERNANCE §2; CLAUDE.md «Never» |
-| **staging** | `.github/workflows/staging.yml` applies main's migrations **when a push to main adds a migration**, or when run by hand. Staging holds synthetic data only | ACTIVE-GOVERNANCE §2 and §3 |
+| **staging** | `.github/workflows/staging.yml` runs on a push to main that changes `supabase/migrations/**`, `supabase/auth-identitas.json` or the workflow itself, or when run by hand. It applies main's migrations to staging. Staging holds synthetic data only | ACTIVE-GOVERNANCE §2 and §3 |
 | **production** | **Only the owner's separate authorisation, every time.** The production deploy workflows start from a change to the request files `.github/*-request.txt` on main, which nobody else touches (CLAUDE.md «Never»), or from a manual run | the readiness register; rulings; the owner |
 
 ## 2 · How a batch reaches staging

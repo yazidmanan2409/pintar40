@@ -129,3 +129,10 @@
 | `docs/completion-4.1/STANDING-PRINCIPLE-ONE-SYSTEM.md` | In force: one system, never a collection of features |
 
 **A known gap** (INVENTORY §3, item 3): there is no single statement of the educational policy on evidence sufficiency and uncertainty. It is scattered across the D2 certificate spec, ADR-0006, ADR-0007, ADR-0009 and rebuild/06. **To be written**, as pointers rather than a rewrite.
+
+## 3 · Where PINTAR 4.0 came from
+
+PINTAR 4.0 is a **ground-zero rebuild**: a new codebase, database and architecture, inheriting PINTAR 3.0's requirements, product philosophy, validated behaviour, invariants and lessons, but not its implementation.
+- **The owner's brief that began it:** [history/4.0-GROUND-ZERO-BRIEF.md](history/4.0-GROUND-ZERO-BRIEF.md). It is a historical record, kept verbatim.
+- **What it produced:** `docs/rebuild/00`–`16`, now the frozen baseline (see C · Architecture and J · Lessons).
+- **Its principle, which still holds:** *Requirements survive. Evidence survives. Product lessons survive. Proven domain rules survive. Implementation does not. Build the PINTAR we now understand, not the PINTAR that history happened to produce.*
