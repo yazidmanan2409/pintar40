@@ -1,0 +1,48 @@
+# Educational policy: when evidence is enough, and what PINTAR says when it isn't
+
+**Owner: Bob** (accuracy), with Daisy for the words. This closes INVENTORY §3, gap 3. **It states no new rule.** It gathers in one place the approved rules on evidence sufficiency and uncertainty, which were scattered. **Each rule's source governs.** Where this page and a source differ, the source wins and this page is corrected.
+
+## 1 · The principle
+
+PINTAR judges learning **only from evidence it can stand behind**, and says honestly when that evidence is not enough.
+- A result is a statement about **evidence under known conditions**, never a guess.
+- When the evidence doesn't support a verdict, PINTAR says so rather than inventing one.
+- No mastery is inferred from inadequate evidence.
+
+Sources: ACTIVE-GOVERNANCE §5, «Assessment, results and certificates» (rulings 74, 74a, 74b and 91); `docs/product/PINTAR-3.0-PHILOSOPHY.md`.
+
+## 2 · The three outcomes: never interchangeable
+
+| Outcome | Means |
+|---|---|
+| **«Belum lulus»** (not yet passed) | There is enough evidence, and it shows the standard is not yet met |
+| **«Belum dapat ditentukan»** (cannot be decided yet) | The evidence so far is **not enough** to decide |
+| **«Tidak dapat dihitung»** (cannot be calculated) | A result cannot be computed at all, for example because the record or the conditions don't allow it |
+
+They must stay distinct on every surface (owner, 1 Dec; Daisy's forbidden-word list v3 and the binding word list). **Authority: H · Experience** (`docs/knowledge-base/H-experience.md`) and the records it names.
+
+## 3 · The rules, by question
+
+| Question | The rule | Source |
+|---|---|---|
+| **Which result counts?** | One authoritative verdict for every consumer. The **latest completed** result is primary; a retake in progress is secondary. «The result in force» is computed by one shared helper | ACTIVE-GOVERNANCE §5 (rulings 78 K-01, 81); `docs/post-4.1/AUDIT-79-AR79-PLAN.md` (AR-A and AR-C); `batches/verify-58/V2-RESULT-IN-FORCE.md` (historical) |
+| **What makes a certificate?** | Mastery **under test conditions** (ruling 55). The certificate's conditions are in the spec. No attempt number and no «Predikat» on it (59) | `docs/completion-4.1/D2-CERTIFICATE-CONDITIONS-SPEC.md`; ADR-0009; ADR-0010 |
+| **When is a certificate valid?** | Never CONFIRMED or BERLAKU unless the result in force passes. Public verification never implies validity under review. State the original result, the recalculated result and the current validity truthfully | ACTIVE-GOVERNANCE §5 (96, 97, 78 K-05) |
+| **What may a learner see of a certifying result?** | No answer keys, per-question correctness or percentages. Feedback is qualitative first | ACTIVE-GOVERNANCE §5 (74, 74a, 74b, 91) |
+| **Which assessment modes count as evidence?** | Each mode's completion and evidential standing | ADR-0006; ADR-0008; ADR-0011; ADR-0018 |
+| **How is a result scored?** | By the declared scoring policy. Pass mark 1–100%, with history never silently altered | ADR-0007; `docs/coordination/design/SCHOOL-PASS-MARK-ARCHITECTURE.md` (ruled); ruling 78 |
+| **When an answer key is corrected?** | Stale explanations are cleared, and a missing misconception link is never shown as evidence | ADR-0025; rulings 27–29 |
+| **Assistance and retakes?** | Certifying assistance, retakes and attempt limits (counted across versions; a reset needs authorisation) | `batches/verify-58/V1-…`; ACTIVE-GOVERNANCE §5 (46, 74) |
+| **Reading before testing; question health; gain counts** | The reading gate, changed answers and question health, and gain measured on question counts | `batches/verify-58/V3-…`, `V4-…` and `V7-…` |
+| **Evidence that may never silently change** | Frozen assessment evidence is immutable; derived analytics never become source-of-truth evidence | `docs/rebuild/03-PINTAR-INVARIANTS.md`; `06-…EVIDENCE-AND-TELEMETRY-CONTRACT.md`; `07-…ASSESSMENT-ENGINE-CONTRACT.md`; `08-…CONTENT-VERSIONING-CONTRACT.md` (frozen baseline) |
+| **A sitting set aside for integrity** | A teacher never learns why (L-134). The person is told that something changed, within confidentiality | ACTIVE-GOVERNANCE §5; E · Security |
+| **Missing figures** | Never shown as zero. A missing figure says what will make it appear | ACTIVE-GOVERNANCE §5, «Experience» |
+| **Comparison** | Learners are compared only with their own earlier results. No ranking | ACTIVE-GOVERNANCE §5, «Experience» |
+
+## 4 · The pedagogy behind it
+
+The learning cycle (pre-test diagnosis → personal reading → post-test mastery) is in `docs/product/SPEC - Siklus Belajar Dr. Gladys.md`. Its pedagogy is current; its technical detail is historical. ADR-0005 covers the learning-cycle engine.
+
+## 5 · Known gap
+
+**There is no statement yet of minimum evidence quantities** (for example, how many items make a domain judgement sufficient) beyond what each mode's ADR and the D2 spec define. If one is needed, it is a product decision for the owner with Dr Gladys's educational input. **It is not to be invented in code.**
