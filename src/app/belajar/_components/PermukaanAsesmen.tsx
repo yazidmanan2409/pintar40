@@ -19,6 +19,7 @@ import LanjutkanDiSini from "./LanjutkanDiSini";
 import BarisLanjut from "./BarisLanjut";
 import { kiniPermintaan, pengerjaanSaya } from "@/lib/pengerjaan";
 import { arahTolakMulai } from "@/lib/pemeliharaan-kontrak";
+import { lewatTenggat } from "@/lib/pengerjaan-kontrak";
 
 /**
  * ONE ASSESSMENT EXPERIENCE, THREE WAYS IN.
@@ -200,6 +201,8 @@ export default async function PermukaanAsesmen({
     engine.answersSoFar(db, sesi),
     engine.sessionState(db, sesi),
   ]);
+  // Sharon 10:57Z (2): the request's own time, read as the rest of this page reads it, for the player's first-paint lock
+  const kiniPemain = await kiniPermintaan();
 
   const accepted: Record<string, { posisi: number } | { posisi: number[] }> = {};
   const seqs: Record<string, number> = {};
@@ -236,6 +239,8 @@ export default async function PermukaanAsesmen({
           startedAt={session?.started_at ?? null}
           assistanceWindow={session?.hesitation_window_seconds ?? null}
           finishHref={selesaiHref}
+          lewatAwal={lewatTenggat(keadaan, kiniPemain)}
+          keadaanAwal={keadaan}
           locale={locale}
           actions={actions}
         />

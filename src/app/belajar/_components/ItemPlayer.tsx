@@ -57,6 +57,10 @@ export type ItemPlayerProps = {
   /** The assessment's hesitation window in seconds, from the server (session_state); null: it offers no help. */
   assistanceWindow: number | null;
   finishHref: string;
+  /** AR-C row 3, Sharon 10:57Z (2): the route's own server read of pengerjaan_saya, and whether that read already finds the
+   * sitting past its deadline, so a player opened directly in the window is locked from its first paint */
+  lewatAwal?: boolean;
+  keadaanAwal?: PengerjaanSaya | null;
   /** J6.14 (STU-20): the reader's language for the player's own words; questions and options are never translated. */
   locale: Locale;
   actions: {
@@ -220,7 +224,8 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   const [tambahan, setTambahan] = useState<number | null>(null);
   // AR-C row 4 (ARC-KATA §9, L-47): the deadline and the hold as the database last told them, the time left drawn from
   // them, and the one five-minute notice (never on a held sitting, never twice)
-  const [jamSesi, setJamSesi] = useState<Pick<PengerjaanSaya, "tenggat" | "ditahan"> | null>(null);
+  const [jamSesi, setJamSesi] = useState<Pick<PengerjaanSaya, "tenggat" | "ditahan" | "berbatas_waktu"> | null>(
+    () => props.keadaanAwal ? { tenggat: props.keadaanAwal.tenggat, ditahan: props.keadaanAwal.ditahan, berbatas_waktu: props.keadaanAwal.berbatas_waktu } : null);
   const [sisaJadwal, setSisaJadwal] = useState<string | null>(null);
   const [sisaLima, setSisaLima] = useState(false);
   const limaSudah = useRef(false);
@@ -230,7 +235,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   // Sharon C-R3-G1 (10:46Z): from the server's deadline (tenggat, with restored stop time) the sitting takes no new answer
   // here: nothing is answerable and no time left is said; what was answered before it and is still queued still sends
   // (the outbox below is not gated by this). The closer's ending, read by the same polling, then takes over.
-  const [lewatJam, setLewatJam] = useState(false);
+  const [lewatJam, setLewatJam] = useState(props.lewatAwal === true);
   const lewat = lewatJam && !!jamSesi?.tenggat && !ditahan && !diakhiri && !lain;
   const periksaKeadaan = useCallback(async () => {
     if (!actions.keadaanSesi) return;
@@ -243,7 +248,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     const baru = r.keadaan.tenggat, lama = tenggat.current;
     if (lama && baru && Date.parse(baru) > Date.parse(lama)) setTambahan(Math.round((Date.parse(baru) - Date.parse(lama)) / 60_000));
     tenggat.current = baru;
-    setJamSesi({ tenggat: baru, ditahan: r.keadaan.ditahan });
+    setJamSesi({ tenggat: baru, ditahan: r.keadaan.ditahan, berbatas_waktu: r.keadaan.berbatas_waktu });
   }, [actions, akhiri, sessionId]);
   useEffect(() => {
     if (diakhiri || lain) return;
@@ -694,10 +699,15 @@ export default function ItemPlayer(props: ItemPlayerProps) {
             {kata("siklus.kartu.ditahan")} <Link className="pin-tautan" href="/belajar" data-ditahan-kembali="">{kata("tolak.kembali")}</Link>
           </span>
         ) : lewat && !diakhiri ? (
-          // Sharon C-R3-G1, Daisy R3-D (02dfed5f): past the deadline the clock's slot says so, then «Kembali ke Belajar», as a held sitting does
+          // Daisy c9c4d17f: while answers made before the deadline are still sending, that alone (no link); then the
+          // time-up line with «Kembali ke Belajar» (Daisy R3-D), as a held sitting does
+          pending > 0 ? (
+            <span className="pin-time" role="status" data-tenggat-lewat="kirim">{kata("pengerjaan.waktu_habis_kirim")}</span>
+          ) : (
           <span className="pin-time" role="status" data-tenggat-lewat="">
             {kata("pengerjaan.waktu_habis")} <Link className="pin-tautan" href="/belajar" data-tenggat-lewat-kembali="">{kata("tolak.kembali")}</Link>
           </span>
+          )
         ) : formal && sisaJadwal ? (
           // Daisy R4-A: the five-minute notice directly under the time left, on its own quiet line
           <span className="pin-jam">

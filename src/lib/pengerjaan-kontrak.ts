@@ -115,6 +115,9 @@ export type PengerjaanSaya = {
   perlu_izin?: boolean;
   /** A3 (Daisy §2.3): this generation came by a teacher's permission */
   izin_dipakai?: boolean;
+  /** AR-C row 3, Sharon 10:57Z (1): whether the sitting is TIMED (authoritative_deadline set at open); an untimed one's
+   * tenggat is the schedule's close, and the deadline-to-close window never applies to it */
+  berbatas_waktu?: boolean;
 };
 
 /** The recovery acts' answer to the learner's page (lanjutkan_di_sini, minta_izin_lanjut): never a session id. */
@@ -216,7 +219,7 @@ export function akhirDariGalat(code: string | null | undefined, detail: string |
  * reason, never a waiting or a declined request.
  */
 export type CatatanBab = {
-  jenis: "ditahan" | "lanjut" | "tidak_dihitung" | "waktu_habis" | "sekali_lagi";
+  jenis: "ditahan" | "lanjut" | "tidak_dihitung" | "waktu_habis" | "sekali_lagi" | "lewat_tenggat";
   instrumen: "PRE_TEST" | "POST_TEST";
   /** whole minutes left on a resumed sitting, when it has a deadline */
   sisaMenit: number | null;
@@ -227,6 +230,8 @@ export function catatanDari(instrumen: CatatanBab["instrumen"], status: string |
   const dasar = { instrumen, sisaMenit: null };
   if (status !== null && TERBUKA.includes(status) && k) {
     if (k.ditahan) return { ...dasar, jenis: "ditahan" };
+    // Sharon 10:57Z: a timed open sitting past its deadline, not yet closed (the closer's grace): still open, said as time up
+    if (lewatTenggat(k, sekarang)) return { ...dasar, jenis: "lewat_tenggat" };
     if (k.dilanjutkan) return { ...dasar, jenis: "lanjut", sisaMenit: k.tenggat ? Math.max(0, Math.floor((Date.parse(k.tenggat) - sekarang) / 60_000)) : null };
     return null;
   }
@@ -284,9 +289,10 @@ export function kalimatSisaJadwal(tenggat: string | null | undefined, kini: numb
  * client-computed one) is at or before now; never on a held sitting (the close skips it) or with no deadline. The player
  * takes no new answer from then on; answers made before it and still queued still send (the server's late-sync grace).
  */
-export function lewatTenggat(k: Pick<PengerjaanSaya, "tenggat" | "ditahan"> | { tenggat?: string | null; ditahan?: boolean } | null | undefined,
+export function lewatTenggat(k: Pick<PengerjaanSaya, "tenggat" | "ditahan" | "berbatas_waktu"> | { tenggat?: string | null; ditahan?: boolean; berbatas_waktu?: boolean } | null | undefined,
                              kini: number): boolean {
-  if (!k || k.ditahan === true || !k.tenggat) return false;
+  // Sharon 10:57Z (1): a TIMED sitting only (berbatas_waktu, never inferred from tenggat); a held one keeps its own state
+  if (!k || k.ditahan === true || k.berbatas_waktu !== true || !k.tenggat) return false;
   const t0 = Date.parse(k.tenggat);
   return Number.isFinite(t0) && t0 <= kini;
 }

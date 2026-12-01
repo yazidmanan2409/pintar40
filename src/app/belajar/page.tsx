@@ -146,7 +146,8 @@ export default async function Belajar({
       const ditawarkan = perluCekTawaran(state, { sekaliLagi }) ? (await engine.orientation(db, state.post_assignment as string).catch(() => null)) !== null : undefined;
       return {
         tugas: a,
-        posisi: posisi(state, lessons, { sekaliLagi, ditawarkan }),
+        // Sharon 10:57Z: a timed open sitting past its deadline, not yet closed, is said as time up with no «Lanjutkan»
+        posisi: posisi(state, lessons, { sekaliLagi, ditawarkan, lewatTenggat: cat?.jenis === "lewat_tenggat" && cat.instrumen === "POST_TEST" }),
         // A session already open or paused is the one obvious next action, whatever step it belongs to: the database's
         // own open set (sesiTerbuka; Sharon 08:44Z), never «not finalised»
         berjalan: Boolean((state.post_session && sesiTerbuka(state.post_status)) || (state.pre_session && sesiTerbuka(state.pre_status))),
@@ -268,6 +269,7 @@ export default async function Belajar({
       case "ditahan": return s("siklus.kartu.ditahan");
       case "tidak_dihitung": return s("siklus.kartu.tidak_dihitung");
       case "waktu_habis": return s("sync.waktu_habis");
+      case "lewat_tenggat": return null;   // said by the step's own heading and line (Sharon 10:57Z)
       case "sekali_lagi": return s("siklus.kartu.sekali_lagi").replace("{instrumen}", s(`jenis.mode.${cat.instrumen}` as HleEvent));
       default: return null;
     }

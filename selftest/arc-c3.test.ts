@@ -144,7 +144,8 @@ export const arcC3Tests: SelfTest[] = [
       // rule 5's «on offer» from assessment_orientation, asked only in its own state (Sharon 08:59Z)
       for (const [nama, src] of [["the home", beranda], ["the chapter panel", panel]] as const) {
         c.expect(/perluCekTawaran\(state, \{ sekaliLagi \}\)\s*\?\s*\(await engine\.orientation\(db, state\.post_assignment as string\)\.catch\(\(\) => null\)\) !== null\s*:\s*undefined/.test(src)
-          && /posisi\(state, lessons, \{ sekaliLagi, ditawarkan \}\)/.test(src), `${nama} does not read rule 5's «on offer» from assessment_orientation, in that state only`);
+          // RESTATED (Sharon 10:57Z): posisi also takes the deadline-to-close window (lewatTenggat, ARC-C309); nothing else
+          && /posisi\(state, lessons, \{ sekaliLagi, ditawarkan(, lewatTenggat: cat\?\.jenis === "lewat_tenggat" && cat\.instrumen === "POST_TEST")? \}\)/.test(src), `${nama} does not read rule 5's «on offer» from assessment_orientation, in that state only`);
       }
       c.expect(/posisi\(state, lessons, \{[^}]*sekaliLagi[^}]*\}\)/.test(beranda) && /posisi\(state, lessons, \{[^}]*sekaliLagi[^}]*\}\)/.test(panel)
         && /catatanBab\(state\)/.test(panel), "the home or the chapter panel does not give posisi the approved retake (catatanBab)");
@@ -399,7 +400,7 @@ export const arcC3Tests: SelfTest[] = [
       c.expect(/data-tenggat-lewat="">\s*\{kata\("pengerjaan\.waktu_habis"\)\} <Link/.test(pemain), "once nothing is queued the slot is not pengerjaan.waktu_habis then «Kembali ke Belajar»");
       c.expect(/lewatAwal\?: boolean/.test(pemain) && /useState\(props\.lewatAwal === true\)/.test(pemain) && /keadaanAwal/.test(pemain),
         "the player is not locked from its first paint (lewatAwal / keadaanAwal from the route)");
-      c.expect(/lewatAwal=\{lewatTenggat\(keadaan, Date\.now\(\)\)\}/.test(rute) && /keadaanAwal=\{keadaan\}/.test(rute),
+      c.expect(/lewatAwal=\{lewatTenggat\(keadaan, kiniPemain\)\}/.test(rute) && /const kiniPemain = await kiniPermintaan\(\);/.test(rute) && /keadaanAwal=\{keadaan\}/.test(rute),
         "the route opened directly does not lock from its own server read of pengerjaan_saya");
       // Sharon (3): «Tersimpan» only on the server's acknowledgement: accepted is set only after r.ok
       const iAcc = pemain.indexOf("setAccepted((a) => ({ ...a, [item]: v }));"), iOk = pemain.lastIndexOf("if (r.ok) {", iAcc);
@@ -407,7 +408,7 @@ export const arcC3Tests: SelfTest[] = [
         "«Tersimpan» (accepted) is set somewhere other than on the server's acknowledgement");
       const nHome = (home.match(/lewatTenggat: (catatan\.get\([^)]*\)|cat)\?\.jenis === "lewat_tenggat"/g) ?? []).length;
       c.expect(nHome >= 1, "the home does not pass the window (catatan lewat_tenggat) to posisi");
-      c.expect(/lewatTenggat: catatanBab\?\.jenis === "lewat_tenggat"/.test(panel), "the panel does not pass the window to posisi");
+      c.expect(/lewatTenggat: cat\?\.jenis === "lewat_tenggat"/.test(panel), "the panel does not pass the window to posisi");
       return c.verdict("the player says «sedang dikirim» with no link while queued, then pengerjaan.waktu_habis with «Kembali ke Belajar»; locked from the route's own read; «Tersimpan» only on acknowledgement; home and panel pass the window");
     },
   },

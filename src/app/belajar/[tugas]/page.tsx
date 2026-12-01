@@ -44,7 +44,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
   const sekaliLagi = cat?.jenis === "sekali_lagi" && cat.instrumen === "POST_TEST";
   // rule 5's «on offer» is assessment_orientation, asked only in its own state (Sharon 08:59Z)
   const ditawarkan = perluCekTawaran(state, { sekaliLagi }) ? (await engine.orientation(db, state.post_assignment as string).catch(() => null)) !== null : undefined;
-  const p = posisi(state, lessons, { sekaliLagi, ditawarkan });
+  const p = posisi(state, lessons, { sekaliLagi, ditawarkan, lewatTenggat: cat?.jenis === "lewat_tenggat" && cat.instrumen === "POST_TEST" });
   // L-46 (ARC-KATA §7): with every lesson read, siklus.siap.arti gives the map's intro way
   const semuaDibaca = p.pelajaranTotal > 0 && p.pelajaranSelesai >= p.pelajaranTotal;
   const baris = barisLangkah(p, semuaDibaca);
