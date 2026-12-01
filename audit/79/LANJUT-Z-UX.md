@@ -1,6 +1,18 @@
-# Z-UX builder · resume note (paused 25 Nov 2026, 01:3xZ, on Bob's pause-and-save)
+# Z-UX builder · resume note
 
-Branch `claude/audit-79-world`. Nothing is in flight: no run, no uncommitted work. `audit/dunia/dunia.json` stays uncommitted.
+## Current state (1 Dec 2026, 11:2xZ)
+Branch `claude/audit-79-world`, head after 2919d361. Nothing is in flight: no run, no uncommitted work. `audit/dunia/dunia.json` stays uncommitted.
+- **AR-A** (A1/A2 cross-surface assertions, `audit/perjalanan/ar-a-periksa.mjs`, inside J7 with `AUDIT_AR_A=1`): accepted on candidate a1536604. Evidence is under `audit/79/tangkapan/0f6f9c84/ar-a-a1536604-*`.
+- **AR-B**: final head 24242f6b. CI run 46512302766: J7 success, 7 of 7 walks green. Locally: 21 of 21, and the plant was caught. Evidence is under `audit/79/tangkapan/*/ar-b-24242f6b-*`. Reported to Bob.
+- **Knowledge base, domain F**: the local recipe is `audit/79/MENJALANKAN.md` (2919d361). The inventory went to Bob at 11:24Z.
+- **Open, waiting on Bob:**
+  - land audit/ and the workflow on main, or name this branch as their authority;
+  - the stale probe id F01-D01 in `audit/dunia/uji-selftest-menolak.sh`;
+  - the cross-surface checks as a per-batch layer.
+
+## ~~Paused 25 Nov 2026, 01:3xZ, on Bob's pause-and-save~~ (superseded by the state above)
+
+~~Branch `claude/audit-79-world`. Nothing is in flight: no run, no uncommitted work.~~
 
 ## Done (track 3c)
 - Captures J1–J12 at 1280/390/320, EN and the three passes are saved under `audit/79/tangkapan/<sha>/<jn>/`.
@@ -10,7 +22,7 @@ Branch `claude/audit-79-world`. Nothing is in flight: no run, no uncommitted wor
 
 ## Next, in order
 
-**Long-weekend pause (Bob, 26 Nov 08:11Z, the owner's word).** No development, captures or journey work, merges or deployments until the owner says so. **AR-79 resumes with AR-A,** where Z-UX owns the cross-surface journey assertions.
+~~**Long-weekend pause (Bob, 26 Nov 08:11Z, the owner's word).** No development, captures or journey work, merges or deployments until the owner says so. **AR-79 resumes with AR-A,** where Z-UX owns the cross-surface journey assertions.~~ (Lifted: AR-A and AR-B are done; see the current state.)
 
 1. **AR-79 cross-surface journey assertions, per batch.**
    - The plan and Daisy's review are in `docs/coordination/ux/roadmap/TINJAUAN-AR79-PLAN.md` on `origin/ux-1/daisy-experience`, read at 0bfd741f.
@@ -28,7 +40,7 @@ Branch `claude/audit-79-world`. Nothing is in flight: no run, no uncommitted wor
 
 ## How to resume the local world (after a container restart)
 - Start Docker, then the stack and Mailpit: `nohup dockerd &`, then `docker start mailpit`. The supabase containers come back with Docker.
-- Start the app with the scratchpad's `app-start.sh`; CI's equivalent is `.github/workflows/audit-79-dunia.yml`, «Build and start the app».
+- ~~Start the app with the scratchpad's `app-start.sh`;~~ Start the app as `audit/79/MENJALANKAN.md` §2 says; CI's equivalent is `.github/workflows/audit-79-dunia.yml`, «Build and start the app».
 - Reload the world with `audit/dunia/muat.sh` (and `--fiksasi <name>` for a fixture). Reload it before each J1 pass; see J1's note.
 
 ## Standing rules
