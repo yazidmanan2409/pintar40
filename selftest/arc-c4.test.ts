@@ -231,6 +231,8 @@ rollback;`);
         `atur.tanpa_batas reads «${w.default}» / «${w.en}»; Daisy's §9 words differ`);
       const panel = readFileSync("src/components/mengajar/AturPengerjaan.tsx", "utf8");
       const konf = readFileSync("src/components/KonfirmasiBahaya.tsx", "utf8");
+      // never «jadwal ditutup » with nothing after it: the line needs a close to name
+      c.expect(/berbatas_waktu === false && baris\.tenggat \?/.test(panel), "atur.tanpa_batas is drawn with no close to name ({tanggal} empty)");
       c.expect(/data-atur-tanpa-batas/.test(panel) && /atur\.tanpa_batas/.test(panel) && /berbatas_waktu === false/.test(panel),
         "the panel does not say atur.tanpa_batas on an untimed open sitting");
       const waktu = panel.slice(panel.indexOf('data-atur-tindakan="waktu"'), panel.indexOf('data-atur-tindakan="akhiri"'));
