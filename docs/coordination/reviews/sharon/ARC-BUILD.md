@@ -166,3 +166,16 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
   - on 22c936de, before the merge: sweep 1409/0 with F38-W07 passing, and app 234/1 (F22-K06).
   - required: sweep and app green in ci at AR-C's freeze head.
 - **Still to come, in row 2:** the consumers move onto the in-force columns, under the static plant on the open retake's id, plus L-66's tests with an overridden sitting.
+
+## Row 2 contract question, {m} in «Kesempatan ke-{m} sedang berjalan»: ruled (a) (2026-12-01 ~01:00Z)
+- **Ruled (a): amend 319 in place.** It is on no shared database yet.
+  - `my_cycle_state` gains a 9th column, `post_percobaan_ke smallint`: the ordinal of the current (latest begun) Uji Penguasaan sitting.
+- **Why it's safe to disclose:** it is the learner's **own** attempt number, which the learner started and already knows. It is a count only, with no score, answer, state or timing, and it comes through the same owner-checked read (`my_learning_history`).
+  - It lets the page avoid calling any outcome, map or review on the open retake's id, so **C-1's disclosure rule stays intact.**
+- **(c) is refused,** as the builder says: deriving m = n + 1 is a second rule in the app, and it's wrong whenever the ordinals aren't consecutive.
+- **(b) is refused:** a second drop and create of the same function in the next migration splits one shape across two files for no gain.
+- **Required:**
+  - ARC-C101 gains the column's cases. The pinned case: retake open → `post_percobaan_ke` 2 and `post_in_force` the attempt-1 sitting. Also no retake (it equals the in-force sitting's ordinal), and no sitting (null).
+  - 319's terminal verification asserts the nine columns.
+  - **The new sha comes to me the hour it exists.** I'll redraft the BEFORE/AFTER (`my_cycle_state`: six → **nine** result columns; nothing else changes).
+- *Could reasonably have been anticipated:* yes, at the design review. Daisy's ARC-KATA §3 sentence was already written with {m} and {n}. I approved two columns without matching them against her words, and will read the words with the shape next time.
