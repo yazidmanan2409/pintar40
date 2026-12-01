@@ -46,6 +46,17 @@
 - `KB-E-PUBLIC-HISTORY-SWEEP.md`
 - `SCANNER-EMAIL-RULE-SPEC.md`
 
+## 3a · Update (~15:55Z): redacted copies made. 14 of the 15 are now ready
+- **In `drafts/1b-redacted/`, ready to copy** to `docs/coordination/reviews/sharon/<same name>` on main:
+  - **12 redacted copies** of the §3 files. Each redaction is one marked line («Redacted from the public copy: <category>. Detail: restricted, maintained by Sharon.»), and a header comment names the source commit;
+  - **`README.md`**, with one verdict cell redacted;
+  - **`CLAUDE-API-ARRANGEMENT-REVIEW.md`**, replaced by a **public summary**: the decision (option D, $0) and the standing key recommendation. **The full review is restricted:** it analyses AI-session isolation, P-API-1.
+- **Still held: `SCANNER-EMAIL-RULE-SPEC.md`.** It describes an open guard gap, so it is published only once the fix lands.
+- **My checks:**
+  - a re-grep of the copies: the residual mentions are class-level or fixed items only;
+  - `sensitive-scan --staged` on a scratch copy of main: **0 not allowed.**
+- **The README copy:** it is regenerated at each consolidation by the same rule (one cell redacted), so it doesn't go stale.
+
 ## 4 · Not copied: working drafts
 - `drafts/E-security.md`: already on main as `docs/knowledge-base/E-security.md`.
 - `drafts/KB-B-SAFEGUARDING-OUTLINE.md`: an outline awaiting the owner.
