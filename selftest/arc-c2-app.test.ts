@@ -15,11 +15,16 @@
  *             (e) attempt 2 finalised and PASSED on official evidence → attempt 2's certificate is issued on load and shown
  *                 (issuance unchanged, Sharon's ruling (i)).
  *             Each case from a clean bootstrap tenant, written past the guards and removed.
+ *
+ *   ARC-C209  Sharon's ruling (a) on Daisy's fix 2 (02:56Z), on the page: the teacher's record of the bootstrap learner
+ *             says a certifying passed sitting in force «Lulus · n% (target m%)»; with its must-be-right question missed
+ *             (planted on the result) «Belum lulus · n% (target m%)» with «Soal penting belum tepat.» on its own line;
+ *             and the sitting in force overridden «Tidak dapat dihitung» with NO verdict word in its group.
  */
 import { Checks, type SelfTest } from "./lib";
 import { lit, psql } from "./bob26.test";
 import { Komputer } from "./bob29.test";
-import { BOOT_SISWA, masuk } from "./c1w-layar.test";
+import { BOOT_GURU, BOOT_SISWA, masuk } from "./c1w-layar.test";
 import { t, type HleEvent } from "../src/lib/hle";
 
 const BOOT = "(select id from public.institutions where official_evidence_purpose = 'D1_ENGINEERING_BOOTSTRAP')";
@@ -122,6 +127,63 @@ export const arcC2AppTests: SelfTest[] = [
         try { bersih(); } catch { /* the next run cleans */ }
       }
       return c.verdict(`the chapter's certificate page: the certificate held through each later state, a later official pass issued and shown (${lihat.join("; ")}); its own state as the list shows it`);
+    },
+  },  {
+    id: "ARC-C209",
+    requires: ["app", "network", "db"],
+    run: async (ctx) => {
+      const c = new Checks();
+      const asal = ctx.appUrl!;
+      const bersih = () => psql(`begin; set local session_replication_role = replica;
+        delete from public.evidence_class_overrides where reason like 'ARC-C209%';
+        commit; select selftest.purge_certificates();`);
+      const kata = (k: string) => t(k as HleEvent, "educator", { locale: "id" });
+      const putusan = ["LULUS", "BELUM", "TIDAK_TENTU", "CAPAI", "BELUM_CAPAI"].map((k) => kata(`siklus.putusan.${k}`));
+      const tidakDihitung = kata("mengajar.baris.tidak_dihitung");
+      const alasanGerbang = kata("mengajar.murid1.gerbang");
+      const lihat: string[] = [];
+      try {
+        bersih();
+        const s1 = psql(`select selftest.boot_attempt(true)`);
+        if (!c.expect(/^[0-9a-f-]{36}$/.test(s1), `the sitting could not be made: ${s1}`)) return c.verdict("");
+        const [kelas, orang, inst] = psql(`select class_node_id || '|' || person_id || '|' || institution_id from public.assessment_sessions where id = ${lit(s1)}`).split("|");
+        const guru0 = await masuk(asal, BOOT_GURU, `MENGAJAR:${inst}`);
+        if (!c.expect(typeof guru0 !== "string", String(guru0))) return c.verdict("");
+        const guru = guru0 as Komputer;
+        // the group of the Uji Penguasaan in force, as drawn
+        const kelompok = async () => {
+          const html = await (await guru.halaman(`/mengajar/${kelas}/murid/${orang}`)).text();
+          const i = html.indexOf("data-kelompok-uji");
+          if (i < 0) return "";
+          const j = html.indexOf("data-kesempatan-sebelumnya", i);
+          return html.slice(i, j > 0 ? j : i + 4000).replace(/<[^>]+>/g, " ").replace(/&nbsp;| /g, " ").replace(/\s+/g, " ");
+        };
+        const baris = (word: string) => new RegExp(`${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} · [0-9.,]+ ?% \\(target [0-9.,]+ ?%\\)`);
+
+        const lulus = await kelompok();
+        lihat.push(`passed: «${lulus.slice(0, 160)}»`);
+        c.expect(baris(putusan[0]).test(lulus), `a certifying passed sitting in force does not read «${putusan[0]} · n% (target m%)»: «${lulus.slice(0, 300)}»`);
+
+        psql(`begin; set local session_replication_role = replica; update public.assessment_results set safety_gate_passed = false where session_id = ${lit(s1)}; commit`);
+        const gerbang = await kelompok();
+        lihat.push(`gate missed: «${gerbang.slice(0, 160)}»`);
+        c.expect(baris(putusan[1]).test(gerbang) && gerbang.includes(alasanGerbang),
+          `a missed must-be-right question does not read «${putusan[1]} · n% (target m%)» with «${alasanGerbang}» on its own line: «${gerbang.slice(0, 300)}»`);
+
+        psql(`begin; set local session_replication_role = replica;
+          insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
+          select s.id, s.institution_id, 'OFFICIAL', 'SYNTHETIC', 'ARC-C209 tidak dapat dihitung (uji)', s.person_id from public.assessment_sessions s where s.id = ${lit(s1)}; commit`);
+        const timpa = await kelompok();
+        lihat.push(`overridden: «${timpa.slice(0, 160)}»`);
+        c.expect(timpa.includes(tidakDihitung), `an overridden sitting in force does not read «${tidakDihitung}»: «${timpa.slice(0, 300)}»`);
+        const kataVonis = putusan.filter((w) => timpa.includes(w));
+        c.expect(kataVonis.length === 0, `an overridden sitting in force carries a verdict word (${kataVonis.join(", ")}): «${timpa.slice(0, 300)}»`);
+      } catch (e) {
+        c.expect(false, `threw: ${String((e as Error).message).slice(0, 300)}`);
+      } finally {
+        try { bersih(); } catch { /* the next run cleans */ }
+      }
+      return c.verdict(`the teacher's record, word first by the sitting's purpose: ${lihat.join("; ")}`);
     },
   },
 ];

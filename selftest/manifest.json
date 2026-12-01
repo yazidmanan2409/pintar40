@@ -4139,6 +4139,16 @@
       "proves": "AR-C row 2, Daisy's row 2 captures verdict (13fd3347), red first, selftest/arc-c2.test.ts: HasilBersertifikasi rendered with a retake open draws neither hasil.ulang_boleh nor hasil.ulang_disetujui, and the result page's source passes it the open retake; KomposisiMurid rendered marks a certifying row's track tanpa-jalur and not a non-certifying one's, and experience.css draws no track for it; the «Kesempatan sebelumnya (n)» summary does not wrap its chevron"
     },
     {
+      "id": "ARC-C208",
+      "runner": "static",
+      "proves": "AR-C row 2, Daisy's fix 2 (ARC-KATA «Row 2 fix 2», 0761b26e) on Sharon's ruling (a), red first, selftest/arc-c2.test.ts: the teacher's row says its verdict word first through mengajar.baris.putusan and siklus.putusan.*, by the sitting's bersertifikasi (pengajar.putusanBaris driven: Lulus, Belum lulus, Belum dapat ditentukan, Mencapai target, Belum mencapai target), the reason on its own line, an unreadable gate explained once by _arti; kelompokHasil carries the read's bersertifikasi; «di bawah target» gone from the teacher's row"
+    },
+    {
+      "id": "ARC-C209",
+      "runner": "app",
+      "proves": "AR-C row 2, Sharon's ruling (a) requirement, red first, selftest/arc-c2-app.test.ts: on the running app the teacher's record of the bootstrap learner says a certifying passed sitting in force «Lulus · n% (target m%)», a missed must-be-right question «Belum lulus · …» with «Soal penting belum tepat.» on its own line, and an overridden in-force sitting «Tidak dapat dihitung» with NO verdict word"
+    },
+    {
       "id": "API-01",
       "runner": "static",
       "proves": "The Claude API runner never exposes its key (Sharon's activation check 4; docs/post-4.1/CLAUDE-API-ASSESSMENT.md §11): in scripts/api/ no shell trace, no curl verbose or trace flag, nothing that prints the environment or an environment value; jalankan.mjs reads PINTAR_ANTHROPIC_KEY in exactly one place and gives it to curl only through --config on stdin, never as a header argument; no request carries tools; every use has a fixed max_tokens and a per-run cap; no retry or loop; the runner brief keeps its data-not-instructions, never-print and no-retry rules. Eight planted violations are each caught. C39-1: triase-ci, run with a stand-in key and no route out, refuses .env, a repository file and a file outside /tmp as a path before any call (selftest/api.test.ts)."

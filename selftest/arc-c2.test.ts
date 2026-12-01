@@ -293,5 +293,58 @@ export const arcC2Tests: SelfTest[] = [
       c.expect(/\[data-kesempatan-sebelumnya\]\s*>\s*summary\s*\{\s*flex-wrap:\s*nowrap;?\s*\}/.test(css), "(3) «Kesempatan sebelumnya (n)» may still wrap its chevron off the summary's line");
       return c.verdict("with a retake open the banner is the only next step; the fold's chevron stays on its line; a certifying Hasil Belajar row draws no track");
     },
+  },  {
+    id: "ARC-C208",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const baca = (f: string) => { try { return buang(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
+      const kata = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
+      // Daisy's «Row 2 fix 2» (ARC-KATA at ux-1/daisy-experience 0761b26e): one key for the verdict line, the reason on its
+      // own line under it
+      for (const [k, id, en] of [["mengajar.baris.putusan", "{putusan} · {nilai} (target {target})", "{putusan} · {nilai} (target {target})"],
+        ["mengajar.murid1.gerbang", "Soal penting belum tepat.", "An important question is not right yet."],
+        ["mengajar.murid1.gerbang_tak_diketahui", "Data soal penting tidak dapat dibaca sekarang.", "The important-question data can't be read right now."]] as const) {
+        const w = kata(k);
+        c.expect(w.default === id && w.en === en, `${k} reads «${w.default}» / «${w.en}»; Daisy's fix 2: «${id}» / «${en}»`);
+      }
+      // the verdict word's family is the sitting's captured purpose (Sharon's ruling (a): berlaku_murid_kelas.bersertifikasi)
+      type H = { mode: string; penguasaan: number | null; batas: number | null; ditarik?: boolean; gerbang?: boolean | null; bersertifikasi?: boolean };
+      const ajar = await import("../src/lib/pengajar").catch(() => null) as null | {
+        putusanBaris?: (h: H) => { putusan: string; alasan: string | null } | null;
+        kelompokHasil?: (d: unknown[], b: unknown[] | null) => { uji: Array<{ berlaku: { bersertifikasi?: boolean } }> };
+      };
+      const putusanBaris = ajar?.putusanBaris;
+      if (c.expect(typeof putusanBaris === "function", "pengajar.putusanBaris (the teacher's verdict word, by the sitting's purpose) is missing") && putusanBaris) {
+        const u = (penguasaan: number, gerbang: boolean | null, bersertifikasi?: boolean): H => ({ mode: "POST_TEST", penguasaan, batas: 0.6, gerbang, bersertifikasi });
+        const kasus: Array<[H, string, string]> = [
+          [u(1, true, true), "LULUS", "certifying, at or above the mark, the gate right: «Lulus»"],
+          [u(0.5, true, true), "BELUM", "certifying, below the mark: «Belum lulus»"],
+          [u(0.83, false, true), "BELUM/GERBANG", "certifying, the mark met but a must-be-right question missed: «Belum lulus» + «Soal penting belum tepat.»"],
+          [u(0.83, null, true), "TIDAK_TENTU/TAK_DIKETAHUI", "certifying, the gate unreadable: «Belum dapat ditentukan» + its explanation"],
+          [u(1, true, false), "CAPAI", "non-certifying, at or above the mark: «Mencapai target»"],
+          [u(0.5, true, false), "BELUM_CAPAI", "non-certifying, below the mark: «Belum mencapai target»"],
+          [u(0.83, false, false), "BELUM_CAPAI/GERBANG", "non-certifying, a must-be-right question missed: «Belum mencapai target» + «Soal penting belum tepat.»"],
+          [{ ...u(1, true, true), ditarik: true }, "none", "a withdrawn result invites no verdict"],
+          [{ ...u(1, true, true), batas: null }, "none", "no sealed mark, no verdict"],
+        ];
+        for (const [h, mau, apa] of kasus) {
+          let dapat = "";
+          try { const r = putusanBaris(h); dapat = r ? `${r.putusan}${r.alasan ? `/${r.alasan}` : ""}` : "none"; } catch (e) { dapat = `threw ${(e as Error).message}`; }
+          c.expect(dapat === mau, `${apa}: «${dapat}» (expected «${mau}»)`);
+        }
+      }
+      if (ajar?.kelompokHasil) {
+        const r = ajar.kelompokHasil([{ sesi: "u1", mode: "POST_TEST", penguasaan: 1, judul: null, batas: 0.6, gerbang: true }],
+          [{ assessment_assignment_id: "A", mode: "POST_TEST", session_id: "u1", percobaan_ke: 1, berlaku: true, bersertifikasi: true }]);
+        c.expect(r.uji[0]?.berlaku.bersertifikasi === true, "kelompokHasil does not carry the read's bersertifikasi onto the row");
+      }
+      const murid = baca("src/app/mengajar/[kelas]/murid/[orang]/page.tsx");
+      c.expect(/s\("mengajar\.baris\.putusan"\)\.replace\("\{putusan\}", s\(`siklus\.putusan\.\$\{[^}]+\}`/.test(murid), "the teacher's row does not say its verdict word first, through mengajar.baris.putusan and siklus.putusan.*");
+      c.expect(/alasan === "GERBANG" \?[\s\S]{0,200}s\("mengajar\.murid1\.gerbang"\)/.test(murid), "a missed must-be-right question's reason is not on its own line");
+      c.expect(/alasan === "TAK_DIKETAHUI" \?[\s\S]{0,200}mengajar\.murid1\.gerbang_tak_diketahui_arti/.test(murid) && !/s\("mengajar\.murid1\.gerbang_tak_diketahui"\)/.test(murid),
+        "an unreadable gate does not draw its _arti line alone (Daisy: leave the reason line out where _arti is drawn)");
+      c.expect(!/mengajar\.murid1\.di_bawah_target/.test(murid), "the teacher's row still says «di bawah target», which is not in the word list");
+      return c.verdict("the teacher's row says its verdict word first, by the sitting's captured purpose, then the figure and the target; the reason on its own line; an unreadable gate explained once");
+    },
   },
 ];
