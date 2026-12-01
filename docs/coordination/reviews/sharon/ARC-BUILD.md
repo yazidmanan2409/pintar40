@@ -912,6 +912,34 @@ select p.proname,
   4. Daisy's words. Every caller of `session_outcome` is swept first (`src`, `scripts`, `audit`, `.github`): the teacher and admin readers must not change behaviour unless intended.
 - *Could reasonably have been anticipated:* yes, by me (recorded at 20:30Z: my AR-B sweep of «the learner's own» reads stopped at F2).
 
+## Row 5b (C-R5-1) design: APPROVED with two conditions, D5B-1 and D5B-2; Q1, Q2 and Daisy's point answered (2026-12-01 ~21:10Z)
+- **What I verified:**
+  - `session_outcome`'s latest definition is 20270124100000:618: SECURITY DEFINER, refusing a non-owner (`session_is_mine`), reading `assessment_results` through `hasil_murid_id`.
+  - `official_sessions` (20260912194513:111) is `effective_evidence_class(s.id) = 'OFFICIAL'`, a security-invoker view with no context or boundary filter. **Inside the definer function it reads every sitting**, so an educator's professional sitting won't falsely read as non-official. That is the INV-20 predicate certificate eligibility uses.
+  - The builder's caller sweep: only `engine.outcome`, all learner pages, the l1 perf timing, and ci.yml's plant. No staff reader.
+- **The design meets requirements 1–4:**
+  - set-aside first, then non-official, then unchanged plus `keadaan: 'RESMI'`;
+  - one helper;
+  - the official predicate, never a page flag;
+  - the earlier DO source pins re-asserted.
+  - PRE_TEST is excluded, because it carries no verdict.
+- **D5B-1 (required): every app consumer of an outcome treats a non-RESMI state explicitly.**
+  - **Today 31 places in `src` read outcome fields** (`lulus`, `ketuntasan()`, `putusan()`, `per_domain`, `bersertifikasi`): the retake offer, `posisi`, the home's word, Hasil Belajar, «Apa berikutnya», the certificate page and the result page.
+  - **None may read a missing `lulus` as «not passed».** For example, a retake or «sekali lagi» offer, a «Belum lulus» word, or a next step keyed on failure. **An integrity set-aside is the teacher's to resolve; the screen offers nothing on its own.**
+  - **Pinned:** `ketuntasan()` returns null for TIDAK_DIHITUNG and TANPA_HASIL_RESMI (executed). A static sweep finds no consumer branching on `lulus === false` / `!lulus` without the state check. The home, «Apa berikutnya» and Hasil Belajar are captured in ARC-C506 (b) and (c).
+- **D5B-2 (required): the new states disclose nothing beyond the state.**
+  - Only `diagnostik`, `keadaan` and `percobaan_ke`, as designed: no reviewer, reason, override row, evidence class name or score.
+  - **ARC-C5B1 asserts the exact key set** for both states.
+- **Daisy's point: YES.** `disampingSertifikasi` = `bersertifikasi === true && keadaan === 'RESMI'`, made explicit. An excluded or non-official result is not a certifying result in force, so the Pemetaan Awal keeps its KUAT cards beside it.
+- **Q1 (a set-aside or non-official Pemetaan Awal): agreed, not in 5b.** PRE_TEST returns a diagnostic with no verdict, and C-R5-1 is about the result in force.
+  - **For the ledger, low:** a set-aside Pemetaan Awal's map still advises from its answers. It is advice, not a count. Daisy and Bob may consider it in AR-H.
+- **Q2 (the certificate page): OK.** Issuance stays with `certificate_eligibility` (official only). For these states the display falls to the existing «no certificate» path, **shown in the app test.**
+- **Red first as planned:**
+  - ARC-C5B1 (db): three states, the key sets, a non-owner refused, and two plants (the set-aside branch removed; the official check replaced by a flag);
+  - the static pins;
+  - ARC-C506 (b) and (c) restated.
+  - **Then the migration's sha comes to me, and the staging set gains it.**
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
