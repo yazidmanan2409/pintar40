@@ -1,6 +1,6 @@
 # KB-B · Learner safeguarding policy: OUTLINE for discussion (Sharon, 2026-12-01 ~15:30Z)
 
-**Status: an outline, not a policy.** The owner approved preparing it (KB-B): Sharon leads, Daisy contributes, and Dr Gladys gives educational input through the owner.
+**Status: an outline, APPROVED by the owner (1 Dec ~15:20Z) as the policy's shape; it is finalised with Dr Gladys's educational input and legal advice. Not yet a policy.** The owner approved preparing it (KB-B): Sharon leads, Daisy contributes, and Dr Gladys gives educational input through the owner.
 - **It adds no functionality.** It describes responsibilities, and the limits of what PINTAR does.
 - **Legal questions** (Indonesian child-protection and personal-data law) go to counsel under the existing authorisation. They are marked **[counsel]** and are not answered here.
 
@@ -25,7 +25,7 @@
   - activation, and cards with a PIN;
   - suspension and closure decisions;
   - the shared-computer rules (the PR-23 idle lock);
-  - a named safeguarding contact. *[Open: does PINTAR record one?]*
+  - ~~a named safeguarding contact. *[Open: does PINTAR record one?]*~~ *(Decided, owner 1 Dec:)* **a named safeguarding contact AND an alternate are required before a school activates sensitive reporting.**
 - **The teacher:** sees results and evidence for their own classes only, and acts through the school's process, not through PINTAR alone.
 - **PINTAR (the operator):**
   - keeps the boundaries in §2;
@@ -48,7 +48,8 @@
   - PINTAR Support's direction for 4.5 (ruling 90b).
   - *[To map: what each path collects, and who reads it.]*
 - **The rule to set:**
-  - a report that suggests a child is at risk goes to the **school's** named contact and to the operator's designated person, **not** into a general queue;
+  - **sensitive reporting is not activated for a school until it has named a safeguarding contact and an alternate** (owner, 1 Dec);
+  - a report that suggests a child is at risk goes to the **school's** named contact (or the alternate when the contact is unavailable) and to the operator's designated person, **not** into a general queue;
   - its content is restricted;
   - PINTAR does not investigate. *[owner decision; counsel on any duty to report]*
 - **This informs PINTAR Support's design.** No feature is added by this policy.
@@ -66,7 +67,7 @@
 |---|---|
 | Educational framing: what «safeguarding» means in a learning record; wellbeing signals that must never be inferred | Dr Gladys (via the owner) |
 | The child-facing and teacher-facing words for any report or refusal | Daisy |
-| A school's named contact: whether PINTAR records one | The owner |
+| ~~A school's named contact: whether PINTAR records one~~ | Decided (owner, 1 Dec): a named contact and an alternate, required before sensitive reporting is activated |
 | Duties to report, retention, consent for minors | Counsel (PRQ-3 / R-2) **[counsel]** |
 | The map of today's report paths (what is collected, who reads it) | Sharon, from the code |
 
