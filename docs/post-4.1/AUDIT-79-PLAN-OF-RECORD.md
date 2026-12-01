@@ -770,3 +770,8 @@ Bob paces the work. The usage allowance is shared by every session.
   - the safeguarding outline is approved, requiring a named contact and an alternate before sensitive reporting is activated; it is finalised with Dr Gladys and legal advice;
   - restricted repository: proceed as agreed;
   - the backup and recovery jobs stay visible as readiness conditions. **PR-27 (the key-possession check) is added**, and a note sits above PR-4 to PR-6.
+- **15:25Z, the knowledge base:**
+  - **The from-zero test-drive of F §2** (the audit builder, F-UJI-JALAN 372f6d32) found it insufficient as written: «GREEN» with 0 passed, a missing db reset, db:golden needing a superuser Postgres, plants needing --db-url, and the journeys' prerequisites.
+  - The corrections are boxed at the top of F §2 (PR #47 a2701206); DEV-SETUP is withdrawn; **gap 2 is reopened** until a green re-run.
+  - **New ledger item T-LOCAL-ZERO** (test reliability).
+  - **Owner decisions:** recorded 15:20Z. Sharon's KB-B outline carries the contact-and-alternate rule. pintar-restricted does not exist yet (Sharon, list_repos ~15:20Z).
