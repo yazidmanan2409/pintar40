@@ -2508,6 +2508,7 @@ export type HleEvent =
   | "mengajar.murid1.tujuan_kosong"
   | "mengajar.murid1.tujuan_belum_uji" | "mengajar.murid1.tujuan_gagal"
   | "mengajar.baris.tidak_dihitung" | "mengajar.murid1.tidak_dihitung.lanjut"
+  | "mengajar.murid1.tujuan_arti_dihitung" | "mengajar.murid1.tujuan_tidak_dihitung"
   | "mengajar.baris.putusan" | "mengajar.baris.angka" | "mengajar.baris.tanpa_hasil_resmi"
   | "mengajar.kesempatan.berlaku" | "mengajar.kesempatan.sebelumnya"
   | "mengajar.murid.judul"
@@ -8071,6 +8072,10 @@ const table: Table = {
   // AR-C (Daisy's ARC-KATA §4; L-43, L-55): the teacher's attempts, the row in force first, earlier ones folded under it
   "mengajar.kesempatan.berlaku": { default: "Hasil yang berlaku", en: "Result in force" },
   "mengajar.kesempatan.sebelumnya": { default: "Kesempatan sebelumnya ({n})", en: "Earlier attempts ({n})" },
+  // AR-C row 2, Daisy's «R2-B settled» (ARC-KATA 4bd478dc; Sharon 03:33Z): the objectives come from the sittings that
+  // count; the lead says so when the latest does not count, and with nothing counted there is no list
+  "mengajar.murid1.tujuan_arti_dihitung": { default: "Dari Uji Penguasaan murid ini di kelas ini yang dihitung: tujuan yang belum tercapai, termasuk tujuan dari soal penting yang belum tepat. Ini yang perlu dipelajari lagi, bukan penilaian atas muridnya.", en: "From this learner's Mastery Checks in this class that count: the objectives not reached yet, including those from important questions not right yet. This is what to study again, not a judgement of the learner." },
+  "mengajar.murid1.tujuan_tidak_dihitung": { default: "Belum ada Uji Penguasaan yang dihitung di kelas ini, jadi belum ada tujuan yang dapat ditunjukkan.", en: "No Mastery Check in this class counts yet, so there are no objectives to show." },
   "mengajar.murid1.tidak_dihitung.lanjut": { default: "Bila perlu, murid dapat mengerjakan ulang Uji Penguasaan dengan persetujuan seperti biasa.", en: "If needed, the student can retake the Mastery Check with the usual approval." },
   "mengajar.murid1.tujuan_gagal": { default: "Tujuan pembelajaran yang belum tercapai belum dapat dibaca. Muat ulang halaman ini.", en: "The learning objectives not yet reached could not be read. Reload this page." },
   "mengajar.murid.judul": { default: "Murid", en: "Students" },

@@ -52,7 +52,9 @@ export const b5cTests: SelfTest[] = [
       const hal = kode(baca(ctx.repoRoot, "src/app/mengajar/[kelas]/murid/[orang]/page.tsx"));
       c.expect(/ajar\.tujuanBelum\(id, orang\)/.test(hal), "the learner page does not ask which objectives the learner has not yet reached");
       const bagian = /<section className="pin-sec" aria-labelledby="pin-murid-tujuan">[\s\S]*?<\/section>/.exec(hal)?.[0] ?? "";
-      c.expect(/s\("mengajar\.murid1\.tujuan"\)/.test(bagian) && /s\("mengajar\.murid1\.tujuan_arti"\)/.test(bagian)
+      // RESTATED (AR-C row 2, Daisy's «R2-B settled»): the meaning is tujuan_arti, or tujuan_arti_dihitung where the latest
+      // sitting does not count (ARC-C212)
+      c.expect(/s\("mengajar\.murid1\.tujuan"\)/.test(bagian) && /"mengajar\.murid1\.tujuan_arti"\)/.test(bagian)
         && /<Kosong jenis="belum" kalimat=\{s\("mengajar\.murid1\.tujuan_kosong"\)\} \/>/.test(bagian),
         "the page has no section «Tujuan pembelajaran yang belum tercapai» with its meaning and its empty state");
       c.expect(/belum\.map\(\(x\) => \([\s\S]*?className="pin-drow"[\s\S]*?<TeksBaris teks=\{x\.pernyataan\} \/>/.test(bagian),

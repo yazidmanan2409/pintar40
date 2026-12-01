@@ -85,6 +85,7 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
   // and nothing is called not counted without the in-force read saying so
   const hanyaTakTerhitung = catatan.hasil.status === "below_minimum" && catatan.hasil.have === 0
     && (catatan.kelompok?.uji.length ?? 0) > 0 && (catatan.kelompok?.uji ?? []).every((k) => k.berlaku.tidakDihitung === true);
+  const sumber = ajar.sumberTujuan(catatan.kelompok?.uji ?? [], catatan.daftarHasil);
   const barisHasil = (h: ajar.HasilResmi, minta: boolean) => {
     // AR-C row 2, Daisy's fix 2 (ARC-KATA «Row 2 fix 2»; Sharon's ruling (a)): verdict word first, in the family of the
     // sitting's purpose, then the figure and its sealed target; the reason on its own line under it. Z K-01 (ruling 78):
@@ -223,12 +224,15 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
             and no item; «belum» is what to work on next, never a failure (X.5) */}
         <section className="pin-sec" aria-labelledby="pin-murid-tujuan">
           <h2 id="pin-murid-tujuan">{s("mengajar.murid1.tujuan")}</h2>
-          <p className="pin-sub">{s("mengajar.murid1.tujuan_arti")}</p>
+          {/* AR-C row 2 (Daisy's «R2-B settled»): the lead names the counted sittings when the latest does not count */}
+          <p className="pin-sub">{s(sumber === "YANG_DIHITUNG" ? "mengajar.murid1.tujuan_arti_dihitung" : "mengajar.murid1.tujuan_arti")}</p>
           {/* K-03: a failed read is said as one, and no Uji Penguasaan yet is its own state, before «none below target» */}
           {belum === null ? (
             <p className="pin-ket" data-tujuan-gagal="">{s("mengajar.murid1.tujuan_gagal")}</p>
           ) : !adaUji ? (
             <Kosong jenis="belum" kalimat={s("mengajar.murid1.tujuan_belum_uji")} />
+          ) : sumber === "TIDAK_ADA" ? (
+            <Kosong jenis="belum" kalimat={s("mengajar.murid1.tujuan_tidak_dihitung")} />
           ) : belum.length === 0 && gerbangTanpaTujuan ? (
             <p className="pin-ket" data-gerbang-tanpa-tujuan="">{s("mengajar.murid1.gerbang_tanpa_tujuan")}</p>
           ) : belum.length === 0 ? (

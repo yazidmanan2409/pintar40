@@ -1036,6 +1036,19 @@ export function kelompokHasil(daftar: readonly HasilResmi[], berlaku: readonly B
   return { uji: kelompok, lain: daftar.filter((h) => !dipakai.has(h.sesi)) };
 }
 
+/**
+ * AR-C row 2, Daisy's «R2-B settled» (4bd478dc), on Sharon's ruling (03:33Z): which lead the objectives carry. They are
+ * read from the sittings that count (tujuan_belum_tercapai reads official sittings only); when a latest sitting in force
+ * does not count (the L-134 signal, or no official result) the lead names the counted ones, and when no Uji Penguasaan
+ * counts there is no list. No grouping (a failed in-force read) claims nothing. Pure.
+ */
+export function sumberTujuan(uji: ReadonlyArray<{ berlaku: { tidakDihitung?: boolean; tanpaBukti?: boolean } }>,
+  daftar: ReadonlyArray<{ mode: string }>): "TERAKHIR" | "YANG_DIHITUNG" | "TIDAK_ADA" {
+  const terakhirTak = uji.some((k) => k.berlaku.tidakDihitung === true || k.berlaku.tanpaBukti === true);
+  if (!terakhirTak) return "TERAKHIR";
+  return daftar.some((h) => h.mode === "POST_TEST") ? "YANG_DIHITUNG" : "TIDAK_ADA";
+}
+
 export type CatatanMurid = {
   tugas: Array<{ id: string; judul: string; mode: string; keadaan: KeadaanMurid }>;
   hasil: Amplop;
