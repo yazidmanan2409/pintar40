@@ -909,3 +909,11 @@ Throttled and reduced motion: everything reached, nothing seen. **EN holds**, bu
   - **C-R3-G2:** the 390 save's facts are confirmed from the database.
   - **Placed in AR-C row 3.** The database's grace stays as specified (server clock at arrival, LATE_SYNC scored).
   - **Residual, for the owner's information:** a client that bypasses the player can still post scored answers inside the grace window. That is the designed trade-off for offline learners, bounded by the grace; changing it is the owner's call.
+
+### L-165 · a «Pilih semua …» question's hint says «Pilih satu jawaban dulu.» (Daisy, 1 Dec 10:52Z; ARC-KATA 02dfed5f)
+- **The problem:** a child is told to choose one answer when the question says choose all. The hint must follow the item type.
+- **Words (Daisy):** «Pilih paling sedikit satu jawaban dulu.» / «Choose at least one answer first.»
+- **Severity:** Improvement, child-facing.
+- **Placement (Bob):** AR-C, as a carried item after row 5. It doesn't block row 3 or tonight's stop.
+  - The player file is already changing for C-R3-G1, so the item is cheap to fix here and costly to leave for a later batch.
+  - Red first, with a test per item type.
