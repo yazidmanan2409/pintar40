@@ -641,3 +641,10 @@ Bob paces the work. The usage allowance is shared by every session.
 - **Main ci 46530287147 on b283c9f5: success on its one infrastructure re-run** (attempt 2; confirmed by the owner and from the API). CI-W54322 is confirmed as infrastructure.
 - **PR #39 merged at 0a31bd97.** The runner is inactive (option D). The Claude API work is complete.
 - **Main ci 46538495492 on 9f85c1cf (#39's merge): success, attempt 1.** Main is green.
+
+### AR-C in build (1 Dec 02:00Z): ar79/ar-c 234e5c3c
+- **Rows MET:** 0 and 1 (Sharon). **Row 6:** Sharon MET; Daisy's fix 17b535f0 awaits her PASS.
+- **Row 2 built, red first:** C201–C204.
+  - Migration 319 was amended in place under Sharon's rulings (a) and (b). **Final sha 292bad4a…, MET by Sharon at 01:29Z.**
+  - **Staging queue: Sharon's redrafted 319 step 0 and BEFORE replace the earlier draft.** Bob runs them before AR-C's merge.
+- **Next:** L-66 and the captures, then rows 4, 3, 5 and 7. No PR yet (checklist item 6).
