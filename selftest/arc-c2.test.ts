@@ -18,6 +18,11 @@
  *             before any approval, never both; the result page asks percobaan_saya (kesempatanSaya) on the chapter's Uji
  *             Penguasaan and offers the same on a non-certifying result; «Apa berikutnya» offers it too. (The home and
  *             the chapter panel follow the step derivation, row 3, C-2.)
+ *   ARC-C203  §3's words (Daisy's ARC-KATA §3 and «Row 2», ece87871; Sharon's ruling (a) on {m}): hasil.ulang_berjalan
+ *             is the numbered sentence and the result page fills {m} from my_cycle_state's post_percobaan_ke (the open
+ *             attempt's own ordinal, never its id) and {n} from the result in force's percobaan_ke, rendering neither
+ *             placeholder raw; Hasil Belajar's chapter row and the teacher's learner page, which have no ordinals, say
+ *             hasil.ulang_berjalan_ringkas in Daisy's words; no surface still draws hasil.ulang_berjalan without numbers.
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -141,6 +146,32 @@ export const arcC2Tests: SelfTest[] = [
       c.expect(/kesempatanSaya\(state\.post_assignment\)/.test(lanjut) && /disetujui \? \([\s\S]{0,500}hasil\.ulang_disetujui[\s\S]{0,400}href=\{`\/belajar\/\$\{tugas\}\/penguasaan`\}[\s\S]{0,200}siklus\.aksi\.penguasaan"/.test(lanjut),
         "«Apa berikutnya» does not offer the approved retake");
       return c.verdict("the approved retake is offered on the result (both kinds) and on «Apa berikutnya» in Daisy's words; hasil.ulang_boleh only before any approval");
+    },
+  },
+  {
+    id: "ARC-C203",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const baca = (f: string) => { try { return buang(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
+      const kata = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
+      const ber = kata("hasil.ulang_berjalan"), ring = kata("hasil.ulang_berjalan_ringkas");
+      c.expect(ber.default === "Kesempatan ke-{m} sedang berjalan. Hasil di bawah ini dari Kesempatan ke-{n}." && ber.en === "Attempt {m} is in progress. The result below is from Attempt {n}.",
+        `hasil.ulang_berjalan reads «${ber.default}» / «${ber.en}»; Daisy's §3 is the numbered sentence`);
+      c.expect(ring.default === "Kesempatan berikutnya sedang berjalan. Hasil yang tampil dari kesempatan sebelumnya." && ring.en === "The next attempt is in progress. The result shown is from the previous attempt.",
+        `hasil.ulang_berjalan_ringkas reads «${ring.default}» / «${ring.en}»; Daisy's «Row 2» (ece87871)`);
+      const mesin = baca("src/lib/assessment-engine/index.ts");
+      c.expect(/post_percobaan_ke: number \| null/.test(/export type CycleState = \{([\s\S]*?)\};/.exec(mesin)?.[1] ?? "") && /post_percobaan_ke: null/.test(mesin),
+        "CycleState does not carry post_percobaan_ke (319's ninth column), or cycleState()'s empty answer does not name it");
+      const hasil = baca("src/app/belajar/[tugas]/hasil/page.tsx");
+      c.expect(/s\("hasil\.ulang_berjalan"\)[\s\S]{0,40}\.replace\("\{m\}", format\.number\(state\.post_percobaan_ke, locale\)\)[\s\S]{0,40}\.replace\("\{n\}", format\.number\(outcome\.percobaan_ke, locale\)\)/.test(hasil),
+        "the result page does not fill {m} from state.post_percobaan_ke and {n} from the result in force's percobaan_ke");
+      c.expect(/const ulangBerjalan = [^;]*typeof state\.post_percobaan_ke === "number" && typeof outcome\.percobaan_ke === "number"/.test(hasil),
+        "the result page can draw the numbered sentence without both ordinals (a raw {m} or {n} on screen)");
+      for (const f of ["src/components/laporan/KomposisiMurid.tsx", "src/app/mengajar/[kelas]/murid/[orang]/page.tsx"]) {
+        const src = baca(f);
+        c.expect(/hasil\.ulang_berjalan_ringkas/.test(src) && !/"hasil\.ulang_berjalan"/.test(src), `${f} does not say hasil.ulang_berjalan_ringkas (it has no ordinals), or still draws the numbered sentence`);
+      }
+      return c.verdict("the numbered sentence on the result page with both ordinals from the database; the short one, in Daisy's words, where there are none");
     },
   },
 ];

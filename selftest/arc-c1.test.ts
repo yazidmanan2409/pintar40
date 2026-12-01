@@ -10,11 +10,13 @@
  *             (IN_PROGRESS) after a finished attempt → post_session = the retake, post_status IN_PROGRESS,
  *             post_in_force = attempt 1; paused the same; a retake ended unfinished (TERMINATED) → post_session = the
  *             retake, post_in_force = attempt 1; a retake finalised later → both are the retake; none → both attempt 1.
+ *             post_percobaan_ke (Sharon's ruling (a) on ARC-KATA §3's {m}, appended ninth) is the latest begun sitting's
+ *             own ordinal: 2 with the retake open, the in-force ordinal with none, null with no sitting.
  *             pre_in_force is the learner's finalised Pemetaan Awal. Another learner asking for her assignment is
  *             refused (CYCLE_NOT_ASSIGNED): there is no person parameter.
  *   ARC-C102  the authority, structurally: sesi_berlaku(uuid, uuid, assessment_mode) exists, is SECURITY INVOKER
  *             (Sharon (a)), returns the sitting id (uuid), and no role among public, anon, authenticated and
- *             service_role may execute it; my_cycle_state returns the eight columns in order, is executable by
+ *             service_role may execute it; my_cycle_state returns the nine columns in order, is executable by
  *             authenticated and not anon, and is declared in client_rpc_registry; the functions whose body calls
  *             sesi_berlaku are exactly {hasil_belajar_sesi_orang, my_cycle_state} (Sharon (b)), and a third caller
  *             planted in a rolled-back transaction is found; both callers restate no FINALIZED ordering of their own.
@@ -25,15 +27,22 @@ import { lit, psql } from "./bob26.test";
 const SISWA = "peraga-siswa@evaluasi.pintar.test";
 const GURU = "peraga-guru@evaluasi.pintar.test";
 
-/** The learner's my_cycle_state with a later sitting of st added (null: none): post_session|post_status|post_in_force|pre_in_force. */
-function siklus(st: string | null, praSelesai = false): string {
+/** The learner's my_cycle_state with a later sitting of st added (null: none):
+ *  post_session|post_status|post_in_force|pre_in_force|post_percobaan_ke. tanpa: her Uji Penguasaan sitting is taken away
+ *  (handed to another person inside the rolled-back transaction), so she has none. */
+function siklus(st: string | null, praSelesai = false, tanpa = false): string {
   const pra = !praSelesai ? "" : `
 insert into public.assessment_sessions select (jsonb_populate_record(t, jsonb_build_object('id', (select id from t_baru), 'mode', 'PRE_TEST',
   'assessment_assignment_id', (select a.id from public.assessment_assignments a join public.assessment_definitions d on d.id = a.assessment_definition_id
     where a.learning_assignment_id = t.learning_assignment_id and d.mode = 'PRE_TEST' limit 1),
   'created_at', now() + interval '1 minute', 'finalized_at', now() + interval '2 minutes'))).* from t_s t;`;
+  const hilang = !tanpa ? "" : `
+update public.assessment_sessions set person_id = (select a.person_id from public.accounts a join auth.users u on u.id = a.auth_user_id
+  where u.email = ${lit(GURU)}) where id = (select id from t_s);`;
+  // the retake carries its own ordinal (the trigger that sets it at the start does not run under replica): attempt 2
   const tambah = st === null ? "" : `
 insert into public.assessment_sessions select (jsonb_populate_record(t, jsonb_build_object('id', (select id from t_baru), 'status', ${lit(st)},
+  'percobaan_ke', coalesce(t.percobaan_ke, 1) + 1,
   'created_at', now() + interval '1 minute', 'started_at', now() + interval '1 minute',
   'submitted_at', ${st === "FINALIZED" ? "now() + interval '30 minutes'" : "null"}, 'finalized_at', ${st === "FINALIZED" ? "now() + interval '30 minutes'" : "null"}))).* from t_s t;`;
   const baris = psql(`begin;
@@ -49,7 +58,7 @@ create function pg_temp.pra(v text) returns text language sql stable as $$
   select case when v is null and not exists (select 1 from t_pre) then 'tiada' when v = (select id::text from t_pre) then 'pemetaan'
     when v = (select id::text from t_baru) then 'baru' else coalesce(v, 'NULL') end $$;
 grant select on t_s, t_baru, t_pre to authenticated;
-set local session_replication_role = replica;${tambah}${pra}
+set local session_replication_role = replica;${tambah}${pra}${hilang}
 set local session_replication_role = origin;
 create temp table t_la on commit drop as select learning_assignment_id from t_s;
 grant select on t_la to authenticated;
@@ -57,7 +66,7 @@ select selftest.as_user(${lit(SISWA)});
 create temp table t_m on commit drop as select to_jsonb(c) as m from public.my_cycle_state((select learning_assignment_id from t_la)) c;
 reset role;
 select 'siklus|' || pg_temp.nama(m ->> 'post_session') || '|' || coalesce(m ->> 'post_status', 'NULL') || '|' || pg_temp.nama(m ->> 'post_in_force')
-  || '|' || pg_temp.pra(m ->> 'pre_in_force') from t_m;
+  || '|' || pg_temp.pra(m ->> 'pre_in_force') || '|' || coalesce(m ->> 'post_percobaan_ke', 'NULL') from t_m;
 rollback;`).split("\n");
   return baris.find((b) => b.startsWith("siklus|"))?.slice(7) ?? "no row";
 }
@@ -72,22 +81,26 @@ export const arcC1Tests: SelfTest[] = [
       // pre_in_force: the seeded learner's own finalised Pemetaan Awal if she has one («pemetaan»), else none («tiada»);
       // and a finalised Pemetaan Awal planted beside it must become the one in force («baru»)
       const awal = baca(null).split("|")[3];
+      // post_percobaan_ke (Sharon's ruling (a), ARC-KATA §3's {m}): the latest begun sitting's own ordinal; the seed's is 1
       c.expect(awal === "pemetaan" || awal === "tiada", `pre_in_force is not the learner's own finalised Pemetaan Awal (or none): ${awal}`);
       const kasus: Array<[string | null, string, string]> = [
-        [null, `asli|FINALIZED|asli|${awal}`, "no later sitting: the attempt and the result in force are the same"],
-        ["IN_PROGRESS", `baru|IN_PROGRESS|asli|${awal}`, "THE PINNED CASE: a retake open after a finished attempt: the test page resumes attempt 2, the result in force is attempt 1"],
-        ["PAUSED", `baru|PAUSED|asli|${awal}`, "a retake paused: still the current attempt; attempt 1 in force"],
-        ["TERMINATED", `baru|TERMINATED|asli|${awal}`, "a retake ended unfinished: the latest begun is the retake; attempt 1 stays in force"],
-        ["FINALIZED", `baru|FINALIZED|baru|${awal}`, "a retake finalised later: it is both the latest begun and the result in force"],
+        [null, `asli|FINALIZED|asli|${awal}|1`, "no later sitting: the attempt and the result in force are the same, and so is the ordinal (1)"],
+        ["IN_PROGRESS", `baru|IN_PROGRESS|asli|${awal}|2`, "THE PINNED CASE: a retake open after a finished attempt: the test page resumes attempt 2, the result in force is attempt 1, the current attempt is «Kesempatan ke-2»"],
+        ["PAUSED", `baru|PAUSED|asli|${awal}|2`, "a retake paused: still the current attempt (2); attempt 1 in force"],
+        ["TERMINATED", `baru|TERMINATED|asli|${awal}|2`, "a retake ended unfinished: the latest begun is the retake (2); attempt 1 stays in force"],
+        ["FINALIZED", `baru|FINALIZED|baru|${awal}|2`, "a retake finalised later: it is both the latest begun and the result in force (2)"],
       ];
       const lihat: string[] = [];
       const pra = (() => { try { return siklus(null, true); } catch (e) { return `error: ${(e as Error).message}`; } })();
       lihat.push(`a finalised Pemetaan Awal planted: ${pra}`);
-      c.expect(pra === "asli|FINALIZED|asli|baru", `a finalised Pemetaan Awal planted beside the seed is not the one in force: ${pra} (expected asli|FINALIZED|asli|baru)`);
+      c.expect(pra === "asli|FINALIZED|asli|baru|1", `a finalised Pemetaan Awal planted beside the seed is not the one in force: ${pra} (expected asli|FINALIZED|asli|baru|1)`);
+      const tiada = (() => { try { return siklus(null, false, true); } catch (e) { return `error: ${(e as Error).message}`; } })();
+      lihat.push(`no Uji Penguasaan sitting: ${tiada}`);
+      c.expect(tiada === `NULL|NULL|NULL|${awal}|NULL`, `with no Uji Penguasaan sitting, the attempt, the result in force and the ordinal are not all null: ${tiada} (expected NULL|NULL|NULL|${awal}|NULL)`);
       for (const [st, mau, apa] of kasus) {
         const dapat = baca(st);
         lihat.push(`${st ?? "none"}: ${dapat}`);
-        c.expect(dapat === mau, `${apa}: ${dapat} (expected ${mau}; post_session|post_status|post_in_force|pre_in_force)`);
+        c.expect(dapat === mau, `${apa}: ${dapat} (expected ${mau}; post_session|post_status|post_in_force|pre_in_force|post_percobaan_ke)`);
       }
       // no person parameter: another learner asking for her assignment is refused
       let tolak = "";
@@ -100,7 +113,7 @@ rollback;`);
       } catch (e) { tolak = (e as Error).message; }
       c.expect(/CYCLE_NOT_ASSIGNED|PR050|not assigned/i.test(tolak) || /^x\|0$/m.test(tolak) === false && /psql:/.test(tolak),
         `another person asking for the learner's assignment is not refused: ${tolak.slice(0, 200)}`);
-      return c.verdict(`my_cycle_state read as the learner, each case rolled back (post_session|post_status|post_in_force|pre_in_force): ${lihat.join("; ")}; another person refused`);
+      return c.verdict(`my_cycle_state read as the learner, each case rolled back (post_session|post_status|post_in_force|pre_in_force|post_percobaan_ke): ${lihat.join("; ")}; another person refused`);
     },
   },
   {
@@ -119,8 +132,8 @@ rollback;`);
       const siklusTipe = q(`select coalesce((select pg_get_function_result(p.oid) || '|' || has_function_privilege('authenticated', p.oid, 'execute')
           || has_function_privilege('anon', p.oid, 'execute') || '|' || exists (select 1 from public.client_rpc_registry r where r.function_name = 'my_cycle_state')
         from pg_proc p where p.oid = to_regprocedure('public.my_cycle_state(uuid)')), 'MISSING')`);
-      c.expect(siklusTipe === "TABLE(pre_assignment uuid, pre_session uuid, pre_status session_status, post_assignment uuid, post_session uuid, post_status session_status, pre_in_force uuid, post_in_force uuid)|truefalse|true",
-        `my_cycle_state keeps its six columns in order and appends pre_in_force and post_in_force; executable by authenticated, not anon; declared: ${siklusTipe}`);
+      c.expect(siklusTipe === "TABLE(pre_assignment uuid, pre_session uuid, pre_status session_status, post_assignment uuid, post_session uuid, post_status session_status, pre_in_force uuid, post_in_force uuid, post_percobaan_ke smallint)|truefalse|true",
+        `my_cycle_state keeps its six columns in order and appends pre_in_force, post_in_force and post_percobaan_ke (nine); executable by authenticated, not anon; declared: ${siklusTipe}`);
       const pemanggil = (tanam: boolean) => q(`begin;
 ${tanam ? "create function public.arc_c102_tanam(p uuid) returns uuid language sql stable as $f$ select public.sesi_berlaku(p, p, 'POST_TEST') $f$;" : ""}
 select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
