@@ -4263,7 +4263,8 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 317, AR-B L-134's 20270128140000 is not a tour RPC (RESTATED, AR-B).
       // MOVED TO 318, AR-B L-117's 20270128150000 is not a tour RPC (RESTATED, AR-B).
       // MOVED TO 319, AR-C row 1's 20270128160000 is not a tour RPC (RESTATED, AR-C).
-      c.expect(migs.length === 319, `${migs.length} migrations; the baseline has 319`);
+      // MOVED TO 320, AR-C row 4's 20270128170000 is not a tour RPC (RESTATED, AR-C).
+      c.expect(migs.length === 320, `${migs.length} migrations; the baseline has 320`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";
