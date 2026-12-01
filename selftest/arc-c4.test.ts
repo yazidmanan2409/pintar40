@@ -26,6 +26,11 @@
  *   ARC-C406  L-119, ARC-KATA §9: «Tambah waktu» is not an act on an untimed open sitting (tindakanUntuk keys on
  *             berbatas_waktu, not tenggat); in its place the panel says atur.tanpa_batas in Daisy's words; where it is
  *             offered it is the normal button style, never the danger one (KonfirmasiBahaya nada="biasa").
+ *   ARC-C407  L-118 and ARC-KATA §6, Sharon's Q2.1 (04:42Z): the start page says when the schedule closes, «Ditutup pukul
+ *             {jam} {zona} (sisa {durasi})», on the school's clock, only while now < closes_at (from the authorised
+ *             orientation read, never a direct table select); after a not-counted ending it says the existing
+ *             sync.diakhiri_guru_tidak_dihitung and then siklus.kartu.mulai_lagi, the latter only while the schedule is
+ *             still open; both decided on the server.
  */
 import { Checks, type SelfTest } from "./lib";
 import { format, telling, t, type HleEvent } from "../src/lib/hle";
@@ -224,6 +229,52 @@ rollback;`);
       c.expect(/nada\?: "biasa"/.test(konf) && /nada === "biasa" \? "pin-btn pin-primary" : "pin-btn pin-bahaya"/.test(konf),
         "KonfirmasiBahaya has no normal-style variant");
       return c.verdict("«Tambah waktu» keys on berbatas_waktu (absent untimed, offered timed, not after three); atur.tanpa_batas in Daisy's words in its place; the normal button style where it is offered");
+    },
+  },
+  {
+    id: "ARC-C407",
+    run: async () => {
+      const c = new Checks();
+      const kata = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
+      for (const [k, id, en] of [
+        ["siklus.ditutup_pukul", "Ditutup pukul {jam} {zona} (sisa {durasi})", "Closes at {jam} {zona} ({durasi} left)"],
+        ["siklus.kartu.mulai_lagi", "Anda dapat memulai lagi selama jadwalnya masih terbuka.", "You can start again while the schedule is still open."],
+      ] as const) {
+        const w = kata(k);
+        c.expect(w.default === id && w.en === en, `${k} reads «${w.default}» / «${w.en}»; Daisy's: «${id}» / «${en}»`);
+      }
+      const kk = kontrak as unknown as {
+        kalimatDitutupPukul?: (closes: string | null, zona: string | null, locale: "id" | "en", kini: number) => string | null;
+        masihTerbuka?: (closes: string | null, kini: number) => boolean;
+      };
+      const kini = Date.parse("2026-11-25T08:00:00Z");
+      if (c.expect(typeof kk.kalimatDitutupPukul === "function", "kalimatDitutupPukul (the start page's closing line) is missing") && kk.kalimatDitutupPukul) {
+        const f = kk.kalimatDitutupPukul;
+        const kasus: Array<[string, string | null, string | null, "id" | "en", string | null]> = [
+          ["WITA, hours", "2026-11-25T10:41:00Z", "Asia/Makassar", "id", "Ditutup pukul 18.41 WITA (sisa 2 jam)"],
+          ["WIB with no zone", "2026-11-25T10:41:00Z", null, "en", "Closes at 17.41 WIB (2 h left)"],
+          ["days", "2026-11-28T10:00:00Z", "Asia/Jakarta", "id", "Ditutup pukul 17.00 WIB (sisa 3 hari)"],
+          ["already closed", "2026-11-25T07:59:00Z", "Asia/Jakarta", "id", null],
+          ["no close", null, "Asia/Jakarta", "id", null],
+        ];
+        for (const [nama, closes, zona, l, mau] of kasus) {
+          let dapat: string | null = ""; try { dapat = f(closes, zona, l, kini); } catch (e) { dapat = `threw ${(e as Error).message}`; }
+          c.expect(dapat === mau, `${nama}: «${dapat}» (expected «${mau}»)`);
+        }
+      }
+      if (c.expect(typeof kk.masihTerbuka === "function", "masihTerbuka (now < closes_at) is missing") && kk.masihTerbuka) {
+        c.expect(kk.masihTerbuka("2026-11-25T08:00:01Z", kini) && !kk.masihTerbuka("2026-11-25T08:00:00Z", kini) && !kk.masihTerbuka(null, kini),
+          "masihTerbuka is not now < closes_at (open a second before, closed at the instant, false with no close)");
+      }
+      const per = readFileSync("src/app/belajar/_components/PermukaanAsesmen.tsx", "utf8");
+      const ori = readFileSync("src/components/siklus/OrientasiAsesmen.tsx", "utf8");
+      c.expect(/tidakDihitung=\{tidakDihitung\}/.test(per), "the start page does not tell the orientation the last sitting was not counted");
+      c.expect(!/from\(["']assessment_assignments["']\)/.test(per) && !/from\(["']assessment_assignments["']\)/.test(ori), "the start page reads assessment_assignments directly (Sharon: never)");
+      c.expect(/data-ditutup-pukul/.test(ori) && /kalimatDitutupPukul\(orientasi\.closes_at/.test(ori), "the orientation does not draw siklus.ditutup_pukul from its closes_at");
+      c.expect(/data-tidak-dihitung/.test(ori) && /sync\.diakhiri_guru_tidak_dihitung/.test(ori)
+        && /masihTerbuka\(orientasi\.closes_at/.test(ori) && /data-mulai-lagi/.test(ori) && /siklus\.kartu\.mulai_lagi/.test(ori),
+        "after a not-counted ending the orientation does not say sync.diakhiri_guru_tidak_dihitung and then siklus.kartu.mulai_lagi while still open");
+      return c.verdict("siklus.ditutup_pukul and siklus.kartu.mulai_lagi in Daisy's words; the closing line on the school's clock only while open; masihTerbuka is now < closes_at; the not-counted notice then «mulai lagi» while open, from the orientation read");
     },
   },
 ];
