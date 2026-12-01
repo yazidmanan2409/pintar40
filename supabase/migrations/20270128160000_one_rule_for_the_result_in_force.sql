@@ -15,7 +15,9 @@
 --     A TABLE return changes, so drop and create, with its grant and registry entry asserted.
 --   * berlaku_murid_kelas(class, learner) (Sharon's ruling (b) on ARC-KATA §4, 01:02Z): the teacher's read of which of a
 --     learner's finalised sittings in a class is in force, per assessment assignment and mode: each FINALIZED sitting's id
---     and percobaan_ke, and whether it is the one sesi_berlaku names. No scores, answers, timings, reasons or override
+--     and percobaan_ke, whether it is the one sesi_berlaku names, and the sitting's captured purpose, bersertifikasi
+--     (Sharon's ruling (a) on Daisy's fix 2, 02:56Z: the family of the teacher's verdict word, which the teacher already
+--     knows from the assignment; through the same audience check). No scores, answers, timings, reasons or override
 --     flags; the page joins it to the learner.result rows it already has. Authorised exactly as tujuan_belum_tercapai
 --     (20270123130000): the reader holds a non-STUDENT learner.result audience role over this class and the learner is in
 --     the class now; otherwise nothing. An overridden (not counted) sitting in force stays in force (L-134): nothing here
@@ -154,7 +156,8 @@ update public.client_rpc_registry
 
 -- berlaku_murid_kelas: the teacher's read of the result in force among a learner's finalised sittings in one class.
 create function public.berlaku_murid_kelas(p_class uuid, p_learner uuid)
-returns table (assessment_assignment_id uuid, mode public.assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean)
+returns table (assessment_assignment_id uuid, mode public.assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean,
+               bersertifikasi boolean)
 language plpgsql stable security definer set search_path = public, pg_temp as $function$
 declare
   v_me uuid; v_inst uuid; v_jalur uuid[]; v_cat text; v_aud public.app_role[];
@@ -195,7 +198,8 @@ begin
 
   return query
     select s.assessment_assignment_id, s.mode, s.id, s.percobaan_ke,
-           s.id is not distinct from public.sesi_berlaku(p_learner, s.learning_assignment_id, s.mode)
+           s.id is not distinct from public.sesi_berlaku(p_learner, s.learning_assignment_id, s.mode),
+           s.bersertifikasi
       from public.assessment_sessions s
      where s.person_id = p_learner
        and s.institution_id = v_inst
@@ -209,7 +213,9 @@ grant execute on function public.berlaku_murid_kelas(uuid, uuid) to authenticate
 insert into public.client_rpc_registry (function_name, exposure, note, authorization_kind, authorization_requirement) values
   ('berlaku_murid_kelas', 'STAFF',
    'AR-C §4 (L-43, L-55): which of a learner''s finalised sittings in this class is the result in force (by sesi_berlaku), '
-   || 'with each sitting''s id and own ordinal (percobaan_ke); no scores, answers, timings, reasons or override flags. '
+   || 'with each sitting''s id, own ordinal (percobaan_ke) and captured purpose (bersertifikasi, Sharon''s ruling (a) on '
+   || 'Daisy''s fix 2: the verdict word''s family, which the teacher already knows from the assignment); no scores, answers, '
+   || 'timings, reasons or override flags. '
    || 'Nothing unless the reader holds a non-STUDENT learner.result audience role over the class and the learner is in it now.',
    'CAPABILITY', 'CAN_VIEW_LEARNER_RESULT');
 
@@ -271,7 +277,7 @@ begin
     raise exception 'AR-C §4: berlaku_murid_kelas is not declared STAFF / CAPABILITY CAN_VIEW_LEARNER_RESULT';
   end if;
   if pg_get_function_result('public.berlaku_murid_kelas(uuid, uuid)'::regprocedure)
-       <> 'TABLE(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean)' then
-    raise exception 'AR-C §4: berlaku_murid_kelas returns more or other than ids, ordinals and the in-force mark';
+       <> 'TABLE(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean, bersertifikasi boolean)' then
+    raise exception 'AR-C §4: berlaku_murid_kelas returns more or other than ids, ordinals, the in-force mark and the captured purpose';
   end if;
 end $$;

@@ -966,7 +966,7 @@ export function namaInstrumen(mode: string, judul: string | null, kata: () => st
  * AR-C §4 (Daisy's ARC-KATA §4; L-43, L-55; Sharon's ruling (b)): which of a learner's finalised sittings in this class
  * is the result in force, as the database says it (berlaku_murid_kelas, by sesi_berlaku): ids and ordinals only.
  */
-export type BarisBerlaku = { assessment_assignment_id: string; mode: string; session_id: string; percobaan_ke: number | null; berlaku: boolean };
+export type BarisBerlaku = { assessment_assignment_id: string; mode: string; session_id: string; percobaan_ke: number | null; berlaku: boolean; bersertifikasi?: boolean };
 /** A sitting the read lists that has no learner.result row (overridden, not counted): its id and ordinal, nothing else. */
 export type TanpaHasil = { sesi: string; percobaanKe: number | null; tidakDihitung: true };
 export type DenganHasil = HasilResmi & { percobaanKe: number | null; tidakDihitung?: undefined };
