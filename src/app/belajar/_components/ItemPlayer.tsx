@@ -683,6 +683,8 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       ? (chosen as { posisi: number[] }).posisi.includes(posisi)
       : (chosen as { posisi: number } | undefined)?.posisi === posisi;
   const committed = sameAnswer(accepted[current.presentedItemId], chosen ?? { posisi: -1 });
+  // L-165: the disabled-answer hint follows the item type («Pilih semua …» is never told «Pilih satu»)
+  const banyak = current.item.item_type === "MCQ_MULTI";
   const jumlahDijawab = paper.filter((p) => accepted[p.presentedItemId]).length;
 
   const itemId = current.presentedItemId;
@@ -839,7 +841,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
               </div>
             )}
             {/* E3 #4: the answer button, disabled before a choice, says why; a locked player asks for nothing (Daisy R4-F) */}
-            {formal && !chosen && !committed && !diakhiri && !ditahan && !lewat ? <AlasanNonaktif id="jawab-alasan">{kata("alasan.nonaktif.jawab")}</AlasanNonaktif> : null}
+            {formal && !chosen && !committed && !diakhiri && !ditahan && !lewat ? (banyak ? <AlasanNonaktif id="jawab-alasan">{kata("pengerjaan.pilih_dulu_banyak")}</AlasanNonaktif> : <AlasanNonaktif id="jawab-alasan">{kata("alasan.nonaktif.jawab")}</AlasanNonaktif>) : null}
             {/* W3.10 (J4Murid): after a saved answer, how many are answered, in words («Sudah dijawab: 7 dari 10.») */}
             {formal && (
               <p className="pin-meta" role="status" data-dijawab="">

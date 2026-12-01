@@ -397,7 +397,8 @@ rollback;`);
         "R4-B: the held slot does not say the whole siklus.kartu.ditahan before «Kembali ke Belajar» (Daisy 651663c9)");
       // R4-F (Daisy 0fd0a02e): a locked player asks for nothing it will not allow: no «Pilih satu jawaban dulu.» when ended or held
       // RESTATED (Sharon C-R3-G1, 10:46Z): nor past the deadline; the ended and held conditions are still required
-      c.expect(/\{formal && !chosen && !committed && !diakhiri && !ditahan && !lewat \? <AlasanNonaktif id="jawab-alasan">\{kata\("alasan\.nonaktif\.jawab"\)\}/.test(pemain),
+      // RESTATED (L-165): the hint may be chosen by item type; every condition above is still required
+      c.expect(/\{formal && !chosen && !committed && !diakhiri && !ditahan && !lewat \? (?:\(banyak \? <AlasanNonaktif id="jawab-alasan">\{kata\("pengerjaan\.pilih_dulu_banyak"\)\}<\/AlasanNonaktif> : )?<AlasanNonaktif id="jawab-alasan">\{kata\("alasan\.nonaktif\.jawab"\)\}/.test(pemain),
         "R4-F: «Pilih satu jawaban dulu.» is drawn under the disabled buttons of an ended or held player");
       // R4-D (b): the §3 order stands (D2R-H08 pins it); the retake line is its own block with the result's block gap
       const kartu = readFileSync("src/components/siklus/HasilBersertifikasi.tsx", "utf8");

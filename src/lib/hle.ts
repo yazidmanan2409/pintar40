@@ -1980,7 +1980,7 @@ export type HleEvent =
   | "studio.bank.judul"
   | "studio.bank.intro"
   | "studio.bank.kesehatan"
-  | "studio.bank.prediksi" | "studio.soal.miskonsepsi" | "alasan.nonaktif.jawab" | "alasan.nonaktif.periksa"
+  | "studio.bank.prediksi" | "studio.soal.miskonsepsi" | "alasan.nonaktif.jawab" | "pengerjaan.pilih_dulu_banyak" | "alasan.nonaktif.periksa"
   | "studio.bank.empiris"
   | "studio.bank.akui_ok"
   | "studio.bank.tindakan"
@@ -3663,6 +3663,8 @@ const table: Table = {
   "studio.soal.pager_label": { default: "Pelajaran dalam paket ini", en: "Lessons in this package" },
   // E3 #4 (Daisy): a disabled button says why, beside it (AlasanNonaktif); pending Dr Gladys (question pack B7, B8)
   "alasan.nonaktif.jawab": { default: "Pilih satu jawaban dulu.", en: "Choose one answer first." },
+  // L-165 (Daisy, ARC-KATA 02dfed5f): a «Pilih semua …» (MCQ_MULTI) question's hint, never «Pilih satu»
+  "pengerjaan.pilih_dulu_banyak": { default: "Pilih paling sedikit satu jawaban dulu.", en: "Choose at least one answer first." },
   "alasan.nonaktif.periksa": { default: "Pilih buku kerja dulu.", en: "Choose a workbook first." },
   // E-A1-1: an option's misconception in the reviewer's question list (the metric's own word; pending Dr Gladys)
   "studio.soal.miskonsepsi": { default: "Pemahaman keliru", en: "Misunderstanding" },
