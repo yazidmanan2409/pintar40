@@ -585,8 +585,8 @@ select p.proname,
   - Red first.
 - **Q2: rule 4 (a first attempt ended not counted or expired, nothing in force) reads «ready» only if the learner may actually start.**
   - Whether a learner may start again is the database's decision, not the app's: `may_start_assessment`, through attempt counts, the window and approvals. The app must not guess it.
-  - **Use the existing authorised read that already asks that predicate:** the assignment's presence in `engine.openAssessments` / `assessment_orientation` (gated by `may_start_assessment`). If it is offered, then «ready»; otherwise the ended state, in Daisy's words, with no «Mulai».
-  - So rule 4 makes no new rule and no new read beyond the one the home already has.
+  - **Use the existing authorised read that already asks that predicate:** ~~the assignment's presence in `engine.openAssessments` /~~ `assessment_orientation` (gated by `may_start_assessment`). If it is offered, then «ready»; otherwise the ended state, in Daisy's words, with no «Mulai». *(Struck at ~09:15Z: `my_open_assessments` returns only `learning_assignment_id is null` (20260920090000:15), so a chapter's Uji Penguasaan is never in it. The source is `assessment_orientation` alone, as accepted at ~09:10Z.)*
+  - So rule 4 makes no new rule. ~~and no new read beyond the one the home already has~~ It makes one existing read, `assessment_orientation`, only in that state.
 - **`percobaan_saya` asked only after the latest POST sitting has ended:** accepted. It's the learner's own read, one per chapter, as its five callers do.
 - **Red first for each:** (a), (b), (c), SUBMITTED, and rule 4 both ways (offered and not offered).
 
