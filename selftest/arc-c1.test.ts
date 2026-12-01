@@ -239,4 +239,52 @@ rollback;`);
       return c.verdict(`berlaku_murid_kelas read for the seeded learner's class, each case rolled back: ${lihat.join("; ")}`);
     },
   },
+  {
+    id: "ARC-C211",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      // Daisy's R2-B, Sharon's ruling (03:33Z): «Tujuan pembelajaran yang belum tercapai» comes from the latest COUNTED
+      // sitting; tujuan_belum_tercapai reads only official sittings, so an overridden one never feeds it. Each case rolled
+      // back beside the seeded learner's finalised Uji Penguasaan (attempt 1): attempt 2 finalised later with every
+      // objective mastered, overridden (OFFICIAL → SYNTHETIC) or not; read by the class's teacher.
+      const baca = (kedua: boolean, timpa: boolean): string => {
+        const tambah = !kedua ? "" : `
+insert into public.assessment_sessions select (jsonb_populate_record(t, jsonb_build_object('id', (select id from t_baru),
+  'percobaan_ke', coalesce(t.percobaan_ke, 1) + 1, 'created_at', now() + interval '1 minute', 'started_at', now() + interval '1 minute',
+  'submitted_at', now() + interval '30 minutes', 'finalized_at', now() + interval '30 minutes'))).* from t_s t;
+insert into public.assessment_results select (jsonb_populate_record(r, jsonb_build_object('id', gen_random_uuid(), 'session_id', (select id from t_baru),
+  'computed_at', now() + interval '30 minutes', 'supersedes_result_id', null,
+  'per_domain', (select coalesce(jsonb_object_agg(k, case when jsonb_typeof(v) = 'object' then v || '{"penguasaan": 1}'::jsonb else v end), '{}'::jsonb)
+                   from jsonb_each(coalesce(r.per_domain, '{}'::jsonb)) e(k, v))))).*
+  from public.assessment_results r where r.session_id = (select id from t_s)
+   and not exists (select 1 from public.assessment_results q where q.supersedes_result_id = r.id);`;
+        const ganti = !timpa ? "" : `
+insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
+  select (select id from t_baru), t.institution_id, 'OFFICIAL', 'SYNTHETIC', 'ARC-C211 tidak dapat dihitung (uji)', t.person_id from t_s t;`;
+        try {
+          const keluar = psql(`begin;
+create temp table t_s on commit drop as select s.* from public.assessment_sessions s join public.accounts a on a.person_id = s.person_id
+  join auth.users u on u.id = a.auth_user_id where u.email = ${lit(SISWA)} and s.status = 'FINALIZED' and s.mode = 'POST_TEST';
+create temp table t_baru on commit drop as select gen_random_uuid() as id;
+grant select on t_s, t_baru to authenticated;
+set local session_replication_role = replica;${tambah}${ganti}
+set local session_replication_role = origin;
+select selftest.as_user(${lit(GURU)});
+create temp table t_r on commit drop as select * from public.tujuan_belum_tercapai((select class_node_id from t_s), (select person_id from t_s));
+reset role;
+select 'tujuan|' || coalesce(string_agg(objective_id::text, ',' order by objective_id), '') from t_r;
+rollback;`);
+          return keluar.split("\n").find((b) => b.startsWith("tujuan|"))?.slice(7) ?? `no row: ${keluar.slice(0, 200)}`;
+        } catch (e) { return `error: ${(e as Error).message.slice(0, 300)}`; }
+      };
+      const dasar = baca(false, false), ditimpa = baca(true, true), tanam = baca(true, false);
+      const n = (x: string) => (x === "" ? 0 : x.split(",").length);
+      c.expect(!dasar.startsWith("error") && n(dasar) > 0, `attempt 1 alone lists no objective to study again (the case proves nothing): «${dasar}»`);
+      c.expect(ditimpa === dasar, `an overridden later attempt changes the list (it fed «Tujuan yang belum tercapai»): «${ditimpa}» vs attempt 1's «${dasar}»`);
+      // the plant: the same later attempt NOT overridden counts, and its mastered objectives leave the list (the test can see it)
+      c.expect(tanam !== dasar && n(tanam) < n(dasar), `planted: the same later attempt counted does not change the list, so the test cannot tell (${n(tanam)} vs ${n(dasar)})`);
+      return c.verdict(`tujuan_belum_tercapai as the class's teacher, rolled back: attempt 1 alone ${n(dasar)} objective(s); attempt 2 overridden ${n(ditimpa)} (unchanged); planted, attempt 2 counted ${n(tanam)}`);
+    },
+  },
 ];
