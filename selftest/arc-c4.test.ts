@@ -7,8 +7,13 @@
  *             why or who: the body names neither closure_by_person_id nor closure_reason (a planted body that does is
  *             caught). It still asks sesi_disisihkan_bagi_saya, and keeps its grant (authenticated only) and the
  *             ADR-0021 revoke from PUBLIC. Executed on the seeded learner's own sitting, rolled back.
+ *   ARC-C402  §9 (Daisy, ARC-KATA «§9 settled for row 4», 1c53d5a3): format.sisa, time LEFT rounded DOWN («kurang dari 1
+ *             menit» under a minute, never «0 menit»; menit under an hour; jam under 48 hours; hari after), format.durasi
+ *             (a WAIT, DAISY-13) unchanged; the time-left family says {durasi} in her words, the amounts added stay in
+ *             minutes.
  */
 import { Checks, type SelfTest } from "./lib";
+import { format, telling, type HleEvent } from "../src/lib/hle";
 import { lit, psql } from "./bob26.test";
 
 const SISWA = "peraga-siswa@evaluasi.pintar.test";
@@ -59,6 +64,41 @@ rollback;`);
         || exists (select 1 from aclexplode((select proacl from pg_proc where oid = 'public.pengerjaan_saya(uuid)'::regprocedure)) x where x.grantee = 0)::text`);
       c.expect(hak === "true|false|false", `pengerjaan_saya's grants are not authenticated only (authenticated|anon|PUBLIC: ${hak})`);
       return c.verdict(`pengerjaan_saya on the learner's own teacher-ended sitting, rolled back: ${baris}; the body names no reason or person (plant caught); grants ${hak}`);
+    },
+  },
+  {
+    id: "ARC-C402",
+    run: async () => {
+      const c = new Checks();
+      const f = (format as unknown as { sisa?: (detik: number, locale?: "id" | "en") => string }).sisa;
+      if (c.expect(typeof f === "function", "format.sisa (time left, rounded down) is missing") && f) {
+        const kasus: Array<[number, "id" | "en", string]> = [
+          [59, "id", "kurang dari 1 menit"], [59, "en", "less than 1 min"], [0, "id", "kurang dari 1 menit"],
+          [60, "id", "1 menit"], [125, "en", "2 min"], [3599, "id", "59 menit"],
+          [3600, "id", "1 jam"], [47 * 3600 + 59 * 60, "id", "47 jam"], [47 * 3600 + 59 * 60, "en", "47 h"],
+          [48 * 3600, "id", "2 hari"], [48 * 3600, "en", "2 days"], [259191 * 60, "id", "179 hari"], [259191 * 60, "en", "179 days"],
+        ];
+        for (const [d, l, mau] of kasus) {
+          let dapat = ""; try { dapat = f(d, l); } catch (e) { dapat = `threw ${(e as Error).message}`; }
+          c.expect(dapat === mau, `format.sisa(${d}, ${l}) = «${dapat}» (expected «${mau}»)`);
+        }
+      }
+      // the wait helper is unchanged (DAISY-13: rounded up, spelled out)
+      c.expect(format.durasi(61, "en") === "2 minutes" && format.durasi(30, "id") === "30 detik", `format.durasi changed: «${format.durasi(61, "en")}», «${format.durasi(30, "id")}»`);
+      const kata = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
+      for (const [k, id, en] of [
+        ["atur.meta.sisa", "sisa {durasi}", "{durasi} left"],
+        ["atur.meta.ditahan", "Ditahan · sisa {durasi}", "On hold · {durasi} left"],
+        ["sync.lanjut_sisa", "Lanjutkan · sisa {durasi}", "Continue · {durasi} left"],
+        ["pengerjaan.dilepas_henti", "Asesmen ini ditahan selama penghentian. Sisa waktu Anda: {durasi}.", "This assessment was held during the stop. Your time left: {durasi}."],
+        ["atur.lanjut.arti", "Murid melanjutkan dengan sisa waktu yang tersimpan, {durasi}. Waktu tidak ditambah.", "The student continues with the preserved time, {durasi}. No time is added."],
+        ["atur.waktu.menit", "{n} menit", "{n} minutes"],
+        ["sync.waktu_ditambah", "Waktu Anda ditambah {n} menit.", "You were given {n} more minutes."],
+      ] as const) {
+        const w = kata(k);
+        c.expect(w.default === id && w.en === en, `${k} reads «${w.default}» / «${w.en}»; Daisy's: «${id}» / «${en}»`);
+      }
+      return c.verdict("format.sisa rounds time left down in menit, jam and hari (never «0 menit»); format.durasi unchanged; the time-left family says {durasi}, the amounts added stay in minutes");
     },
   },
 ];

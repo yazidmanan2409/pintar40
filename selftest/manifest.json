@@ -4176,6 +4176,11 @@
       "proves": "AR-C row 4, L-63, Sharon's ruling (a) on Q1 (04:29Z), red first, selftest/arc-c4.test.ts executes pengerjaan_saya (migration 320) as the learner on her own teacher-ended sitting, rolled back: penutupan TEACHER_SCORED and berakhir_pada equal to closure_at, never finalized_at, and no reason or person in the answer; reads its prosrc: names neither closure_by_person_id nor closure_reason (a planted body that does is caught), still asks sesi_disisihkan_bagi_saya; grants authenticated only, none to anon or PUBLIC"
     },
     {
+      "id": "ARC-C402",
+      "runner": "static",
+      "proves": "AR-C row 4, §9 (Daisy's «§9 settled for row 4», 1c53d5a3), red first, selftest/arc-c4.test.ts executes src/lib/hle.ts format.sisa (time left rounded down: kurang dari 1 menit, menit, jam under 48 hours, hari; ID and EN) and format.durasi (unchanged) and reads the copy table: the time-left family (atur.meta.sisa, atur.meta.ditahan, sync.lanjut_sisa, pengerjaan.dilepas_henti, atur.lanjut.arti) says {durasi} in her words; the amounts added stay in minutes"
+    },
+    {
       "id": "API-01",
       "runner": "static",
       "proves": "The Claude API runner never exposes its key (Sharon's activation check 4; docs/post-4.1/CLAUDE-API-ASSESSMENT.md §11): in scripts/api/ no shell trace, no curl verbose or trace flag, nothing that prints the environment or an environment value; jalankan.mjs reads PINTAR_ANTHROPIC_KEY in exactly one place and gives it to curl only through --config on stdin, never as a header argument; no request carries tools; every use has a fixed max_tokens and a per-run cap; no retry or loop; the runner brief keeps its data-not-instructions, never-print and no-retry rules. Eight planted violations are each caught. C39-1: triase-ci, run with a stand-in key and no route out, refuses .env, a repository file and a file outside /tmp as a path before any call (selftest/api.test.ts)."
