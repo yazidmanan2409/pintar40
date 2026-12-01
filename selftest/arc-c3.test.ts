@@ -236,7 +236,10 @@ export const arcC3Tests: SelfTest[] = [
         if (dengan < 10) salah.push(`only ${dengan} control(s) carry the past-deadline lock`);
         const kunci = src.slice(src.indexOf("const onKey"), src.indexOf("window.addEventListener(\"keydown\""));
         if (!/if \(lewat\) return;/.test(kunci)) salah.push("the keyboard is not guarded past the deadline");
-        if (!/data-tenggat-lewat/.test(src)) salah.push("no status line (data-tenggat-lewat) past the deadline");
+        if (!/data-tenggat-lewat=""/.test(src)) salah.push("no status line (data-tenggat-lewat) past the deadline");
+        // Daisy R3-D (02dfed5f): her words in the clock's slot, then «Kembali ke Belajar»
+        if (!/data-tenggat-lewat="">\s*\{kata\("pengerjaan\.waktu_habis"\)\} <Link className="pin-tautan" href="\/belajar" data-tenggat-lewat-kembali="">\{kata\("tolak\.kembali"\)\}/.test(src))
+          salah.push("the past-deadline slot is not Daisy's pengerjaan.waktu_habis then «Kembali ke Belajar» (R3-D)");
         const antre = src.slice(src.indexOf("// ------------------------------------------------------------- the outbox"), src.indexOf("pulihkanRef.current = pulihkan"));
         if (antre.length < 100) salah.push("the outbox section was not found");
         if (/\blewat\b/.test(antre)) salah.push("the outbox replay is gated by the past-deadline lock (queued answers would not send)");
@@ -253,7 +256,11 @@ export const arcC3Tests: SelfTest[] = [
         const gerbang = asli.slice(0, i + 80) + "\n  // planted\n  if (lewat) return;\n" + asli.slice(i + 80);
         c.expect(periksa(gerbang).length > 0, "planted: the replay gated by the lock is not caught");
       }
-      return c.verdict("past the deadline every answering control and the keyboard are locked, a status line stands in for the time left, and the outbox still sends; three plants caught");
+      const wh = (telling("pengerjaan.waktu_habis" as HleEvent) ?? {}) as Record<string, string | undefined>;
+      const kh = wh.default, ke = wh.en;
+      c.expect(kh === "Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai." && ke === "Time is up. Answers already saved will be scored.",
+        `pengerjaan.waktu_habis is not Daisy's R3-D words: «${kh}» / «${ke}»`);
+      return c.verdict("past the deadline every answering control and the keyboard are locked, the clock's slot says Daisy's pengerjaan.waktu_habis then «Kembali ke Belajar», and the outbox still sends; three plants caught");
     },
   },
 ];
