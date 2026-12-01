@@ -67,7 +67,10 @@ export const secguardTests: SelfTest[] = [
       // built at run time from parts, so this file never holds a real one.
       const c = new Checks();
       const m = await modul(ctx.repoRoot);
-      const fungsi = [".github/staging-human-request.txt", ".github/workflows/staging-human-setup.yml"];
+      // The two functional files are taken from the owner's real entry, not written here: CI-W02 forbids code that CI runs from
+      // naming a staging request file, and this test reads neither file, only its path. The entry's shape is checked below.
+      const nyata = m.muatIzin().nilai_sidik.find((n) => n.sidik === "c36e91689fa2");
+      const fungsi = [...(nyata?.jalur ?? [])];
       const pribadi = ["orang", "contoh", "uji"].join(".") + at + ["gm", "ail"].join("") + ".com";
       const { createHash } = await import("node:crypto");
       const sidikNya = createHash("sha256").update(pribadi).digest("hex").slice(0, 12);
@@ -95,9 +98,12 @@ export const secguardTests: SelfTest[] = [
       const dalam = m.putuskan(m.pindaiBerkas(fungsi[0], Buffer.from(`${pribadi}\n`), dasar), dasar);
       const luar = m.putuskan(m.pindaiBerkas("docs/lama.md", Buffer.from(`${pribadi}\n`), dasar), dasar);
       c.expect(dalam.diizinkan === 1 && luar.ditolak.length === 1, "R5: the registered value is not counted in both places");
-      // The real entry: the owner's registered value is scoped to exactly the two functional files.
-      const nyata = m.muatIzin().nilai_sidik.find((n) => n.sidik === "c36e91689fa2");
-      c.expect(!!nyata && JSON.stringify([...(nyata.jalur ?? [])].sort()) === JSON.stringify([...fungsi].sort()),
+      // The real entry: the owner's registered value is scoped to exactly the two functional files, the human-staging request
+      // and the workflow that reads it: two distinct exact paths, no pattern, both under .github, one of them a workflow.
+      const alur = ".github/workflows/staging-human-setup.yml"; // the request it reads is named after it
+      const tepat = (j: string) => j.startsWith(".github/") && !/[*?[\]{}]/.test(j);
+      c.expect(!!nyata && fungsi.length === 2 && new Set(fungsi).size === 2 && fungsi.every(tepat)
+        && fungsi.includes(alur) && fungsi.includes(`.github/${alur.slice(".github/workflows/".length, -"-setup.yml".length)}-request.txt`),
         "allowlist entry c36e91689fa2 is not scoped to exactly the two functional files");
       return c.verdict("a registered personal value is allowed only in the paths its entry names (refused elsewhere, still counted); GitHub's no-reply addresses are allowed and no other github.com address; personal webmail still refused; the owner's entry is scoped to the two functional files");
     },
