@@ -30,6 +30,10 @@
  *   ARC-C509  Daisy R5-B: on /peta the eyebrow (pretest.done, «Pemetaan selesai…») and the intro (map.intro) belong to the
  *             Pemetaan Awal block: drawn only while it draws cards (adaPetaAwal); the h1 stays. Read from source; a plant
  *             (the header as built at 3b8d047e) is caught.
+ *   ARC-C510  Daisy, after R5-B and R5-C (22:05Z; ARC-KATA ux-1/daisy-experience 2562b0ba): /peta with neither block drawing
+ *             is not an h1 over nothing: map.kosong in her words, drawn only when the Pemetaan Awal block draws no card
+ *             (adaPetaAwal) and the Uji Penguasaan block draws nothing (adaSaranUji, the chapter page's own rule); the
+ *             lesson link stays. Read from source; a plant (/peta as at 322de439) is caught.
  *   (ARC-C506, D5-1, runs the app: selftest/arc-c5-app.test.ts.)
  */
 import { spawnSync } from "node:child_process";
@@ -282,6 +286,35 @@ export const arcC5Tests: SelfTest[] = [
         </div>`);
       c.expect(tanam.length > 0, "R5-B plant: the header as built at 3b8d047e passes the check");
       return c.verdict("/peta's eyebrow and intro are drawn only while the Pemetaan Awal block draws cards; the h1 stays; the plant (the header as built) is caught");
+    },
+  },
+  {
+    id: "ARC-C510",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const w = telling("map.kosong" as HleEvent) as { default?: string; en?: string } | undefined;
+      c.expect(w?.default === "Tidak ada bagian yang disarankan untuk dibaca sekarang. Semua pelajaran tetap bisa dibuka kapan saja."
+        && w?.en === "Nothing is suggested for reading right now. Every lesson can still be opened at any time.",
+        `map.kosong is not Daisy's words: «${w?.default}» / «${w?.en}»`);
+      let src = "";
+      try { src = readFileSync(join(repoRoot, PETA), "utf8"); } catch { /* reported */ }
+      if (!c.expect(src.length > 0, `${PETA} is missing`)) return c.verdict("");
+      const salah = (k: string): string[] => {
+        const f: string[] = [];
+        if (!/const adaSaranUji = bacaLagiHasil\(hasilUji, petaUji, lessons\)\.length > 0 && judulSaranPenguasaan\(hasilUji\?\.percobaan_ke, locale\) !== null;/.test(k)) {
+          f.push("/peta does not know whether the Uji Penguasaan block draws (adaSaranUji, the chapter page's rule)");
+        }
+        const n = (k.match(/s\("map\.kosong"\)/g) ?? []).length;
+        if (n !== 1 || !/\{!adaPetaAwal && !adaSaranUji \? <p[^>]*data-peta-kosong=""[^>]*>\{s\("map\.kosong"\)\}<\/p> : null\}/.test(k)) {
+          f.push(`map.kosong is drawn ${n} time(s), not once and only when neither block draws (!adaPetaAwal && !adaSaranUji, data-peta-kosong)`);
+        }
+        if (!/\{berikutnya \? \(/.test(k)) f.push("the lesson link (berikutnya) is gone");
+        return f;
+      };
+      const f = salah(kode(src));
+      c.expect(f.length === 0, `/peta with nothing to draw: ${f.join("; ")}`);
+      c.expect(salah(`const x = 1; {berikutnya ? (<a/>) : null}`).length > 0, "plant (/peta without map.kosong) passes the check");
+      return c.verdict("map.kosong in Daisy's words, drawn on /peta once and only when neither block draws; the lesson link stays; the plant is caught");
     },
   },
 ];
