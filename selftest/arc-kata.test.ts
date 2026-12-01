@@ -168,8 +168,19 @@ export const arcKataTests: SelfTest[] = [
       const rumah = buang(readFileSync(join(repoRoot, "src/app/belajar/page.tsx"), "utf8"));
       c.expect(/putusan\(await engine\.outcome\(db, /.test(rumah), "the home derives a finished chapter's word with putusan(), from the sitting's own outcome");
       const lanjut = buang(readFileSync(join(repoRoot, "src/app/belajar/[tugas]/lanjut/page.tsx"), "utf8"));
-      c.expect(/\.then\(putusan\)/.test(lanjut) && /siklus\.target\.lanjut_belum_lulus/.test(lanjut) && /hasil\.belum_lulus/.test(lanjut),
+      c.expect(/\.then\(putusan\)/.test(lanjut) && /hasil\.belum_lulus/.test(lanjut),
         "«Apa berikutnya» derives the word with putusan() and says «belum lulus» on a certifying chapter");
+      // Daisy's row 6 verdict (6109798e): the sentence after the verdict word only says the chapter is finished, in one key
+      // for both kinds; the verdict word in front of it says the rest. lanjut_belum_lulus is retired.
+      c.expect(!/lanjut_belum_lulus/.test(lanjut) && (lanjut.match(/siklus\.target\.lanjut_belum\b/g) ?? []).length === 1,
+        "«Apa berikutnya» uses siklus.target.lanjut_belum once, for both kinds, and never lanjut_belum_lulus");
+      c.expect(!(allKeys() as string[]).includes("siklus.target.lanjut_belum_lulus"),
+        "siklus.target.lanjut_belum_lulus is still in the copy table");
+      const lb = telling("siklus.target.lanjut_belum" as HleEvent) as Record<string, string | undefined>;
+      for (const [locale, kunci, harap] of [["id", "default", "Bab ini sudah selesai dikerjakan."], ["en", "en", "This chapter is finished."]] as const) {
+        const kal = lb[kunci];
+        c.expect(kal === harap, `(${locale}) siklus.target.lanjut_belum reads «${kal}»; Daisy's text is «${harap}»`);
+      }
       return c.verdict("one verdict word per bersertifikasi on the chapter card, Hasil Belajar and «Apa berikutnya»; «semua» only when every finished chapter is decided (L-14)");
     },
   },
