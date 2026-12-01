@@ -72,6 +72,10 @@ A file being on main does not make it approved. Each document's own header says 
 - **Proposal or assessment, not a decision:** `*-PROPOSAL.md`, `*-ASSESSMENT.md`, `E-*` and `C3*` provider work. The decision, if any, is the ruling that cites it.
 - **Not authorisation:** nothing here authorises a production deployment, migration or configuration change. That needs the owner's separate authorisation every time.
 
-## 5 · Keeping it useful
+## 5 · Keeping it current
 
-Update this knowledge base when a material decision, an architectural change, an accepted milestone or a handover changes what an incoming engineer needs to know. Don't update it for every commit. The domain owner keeps their page accurate.
+**After every PINTAR version or major accepted milestone, and before the next development phase**, this knowledge base is brought up to date with the actual accepted architecture, capabilities, educational policies, engineering lessons, outstanding work and environment state. This is part of normal version closure, not an extra process (owner, 1 Dec; ACTIVE-GOVERNANCE §4).
+
+- **Update the existing authoritative record; never duplicate it.** These pages point to records; they don't copy them.
+- **Between milestones:** the daily or milestone consolidation brings working records to main. HANDOVER is refreshed in each one.
+- **Each domain owner keeps their page accurate** (§2). Bob checks at each closure that no page contradicts main.
