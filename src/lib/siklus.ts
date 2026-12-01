@@ -353,8 +353,17 @@ export function hitunganSegel(
   return { benar: review.filter((r) => r.benar === true).length, total: review.length, tersegel: false };
 }
 
-export function ketuntasan(o: { diagnostik?: boolean | null; lulus?: boolean | null } | null | undefined): Ketuntasan | null {
-  if (!o || o.diagnostik !== false || typeof o.lulus !== "boolean") return null;
+/**
+ * AR-C row 5b (C-R5-1; Sharon D5B-1): a Uji Penguasaan the record does not count (TIDAK_DIHITUNG) or with no official
+ * result (TANPA_HASIL_RESMI) has no verdict, whatever else the object carries; every consumer asks this first.
+ */
+export type KeadaanTanpaPutusan = "TIDAK_DIHITUNG" | "TANPA_HASIL_RESMI";
+export function hasilTanpaPutusan(o: { keadaan?: string | null } | null | undefined): o is { keadaan: KeadaanTanpaPutusan } {
+  return o?.keadaan === "TIDAK_DIHITUNG" || o?.keadaan === "TANPA_HASIL_RESMI";
+}
+
+export function ketuntasan(o: { diagnostik?: boolean | null; lulus?: boolean | null; keadaan?: string | null } | null | undefined): Ketuntasan | null {
+  if (!o || hasilTanpaPutusan(o) || o.diagnostik !== false || typeof o.lulus !== "boolean") return null;
   return o.lulus ? "TERCAPAI" : "BELUM";
 }
 
@@ -364,12 +373,14 @@ export function ketuntasan(o: { diagnostik?: boolean | null; lulus?: boolean | n
  * is «Mencapai target» / «Belum mencapai target», and nothing at all without a sealed mark. A Pemetaan Awal is never a
  * verdict. The word is the key `siklus.putusan.<Putusan>`; the chapter card, Hasil Belajar and «Apa berikutnya» read it.
  */
-export type Putusan = "LULUS" | "BELUM" | "TIDAK_TENTU" | "CAPAI" | "BELUM_CAPAI";
+export type Putusan = "LULUS" | "BELUM" | "TIDAK_TENTU" | "CAPAI" | "BELUM_CAPAI" | KeadaanTanpaPutusan;
 
 export function putusan(
-  o: { diagnostik?: boolean | null; lulus?: boolean | null; bersertifikasi?: boolean | null } | null | undefined,
+  o: { diagnostik?: boolean | null; lulus?: boolean | null; bersertifikasi?: boolean | null; keadaan?: string | null } | null | undefined,
 ): Putusan | null {
   if (!o || o.diagnostik !== false) return null;
+  // AR-C row 5b: the state, never a verdict, for a sitting the record does not count (D5B-1)
+  if (hasilTanpaPutusan(o)) return o.keadaan;
   if (o.bersertifikasi === true) return o.lulus === true ? "LULUS" : o.lulus === false ? "BELUM" : "TIDAK_TENTU";
   if (typeof o.lulus !== "boolean") return null;
   return o.lulus ? "CAPAI" : "BELUM_CAPAI";

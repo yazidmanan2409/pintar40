@@ -96,7 +96,7 @@ export const arcC5bTests: SelfTest[] = [
         // Sharon's ruling (a), 21:13Z: a school synthetic by declaration keeps its verdicts (non-official by declaration,
         // never issues): the same sitting, SYNTHETIC, in its school declared is_synthetic
         sekolah_sintetis: `update public.assessment_sessions set evidence_class = 'SYNTHETIC' where id = ${sesi};
-          update public.institutions set is_synthetic = true where id = (select institution_id from public.assessment_sessions where id = ${sesi});`,
+          update public.institutions set is_synthetic = true, is_official_bootstrap = false, official_evidence_purpose = null where id = (select institution_id from public.assessment_sessions where id = ${sesi});`,
       };
       /** session_outcome as the learner, after `ubah` (and an optional planted body), all rolled back */
       const baca = (kasus: string, tanam = ""): Record<string, unknown> | string => {

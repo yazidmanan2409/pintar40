@@ -48,7 +48,7 @@ export default async function Peta({ params }: { params: Promise<{ tugas: string
   ]);
   const berikutnya = lessons.find((l) => !lessonRead(l));
   // whether the Pemetaan Awal block draws anything (its own rule), so its note is never left above nothing
-  const adaPetaAwal = kartuPemetaan(petaAwal, hasilUji?.bersertifikasi === true).length > 0;
+  const adaPetaAwal = kartuPemetaan(petaAwal, hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI").length > 0;
 
   return (
     <>
@@ -67,7 +67,7 @@ export default async function Peta({ params }: { params: Promise<{ tugas: string
         {/* O-B3: the note about the corrected key belongs to the Pemetaan Awal's map, so it sits directly beside it, and only
             while that block is drawn (AR-C row 5: beside a certifying result an all-KUAT block is not drawn) */}
         {dihitungUlang && adaPetaAwal ? <p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">{s("map.kunci_terkini")}</p> : null}
-        <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true} locale={locale} />
+        <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} locale={locale} />
 
         {berikutnya ? (
           <div className="pin-actions">

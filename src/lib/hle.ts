@@ -1551,6 +1551,9 @@ export type HleEvent =
   | "siklus.target.lanjut_belum" | "siklus.target.lihat_ulang"
   // AR-C (ARC-KATA §1): one verdict word per bersertifikasi, the chapter card and Hasil Belajar alike
   | "siklus.putusan.LULUS" | "siklus.putusan.BELUM" | "siklus.putusan.TIDAK_TENTU" | "siklus.putusan.CAPAI" | "siklus.putusan.BELUM_CAPAI"
+  // AR-C row 5b (C-R5-1, Daisy): a Uji Penguasaan the record does not count, and one with no official result
+  | "siklus.putusan.TIDAK_DIHITUNG" | "siklus.putusan.TANPA_HASIL_RESMI"
+  | "hasil.tidak_dihitung" | "hasil.tidak_dihitung_arti" | "hasil.tanpa_hasil_resmi" | "hasil.tanpa_hasil_resmi_arti"
   | "siklus.tepat_dari"
   | "siklus.setelah"
   | "siklus.berikutnya"
@@ -6183,6 +6186,13 @@ const table: Table = {
   "siklus.putusan.TIDAK_TENTU": { default: "Belum dapat ditentukan", en: "Can't be decided yet" },
   "siklus.putusan.CAPAI": { default: "Mencapai target", en: "Reached the target" },
   "siklus.putusan.BELUM_CAPAI": { default: "Belum mencapai target", en: "Not yet at the target" },
+  // AR-C row 5b (C-R5-1; Daisy's words, kata-terlarang v3.3): the heading reused on the home and Hasil Belajar
+  "siklus.putusan.TIDAK_DIHITUNG": { default: "Tidak dapat dihitung", en: "Can't be counted" },
+  "siklus.putusan.TANPA_HASIL_RESMI": { default: "Tidak ada hasil resmi", en: "No official result" },
+  "hasil.tidak_dihitung": { default: "Tidak dapat dihitung", en: "Can't be counted" },
+  "hasil.tidak_dihitung_arti": { default: "Kesempatan ini tidak dihitung sebagai hasil. Tanyakan langkah berikutnya kepada guru Anda.", en: "This attempt isn't counted as a result. Ask your teacher what comes next." },
+  "hasil.tanpa_hasil_resmi": { default: "Tidak ada hasil resmi", en: "No official result" },
+  "hasil.tanpa_hasil_resmi_arti": { default: "Kesempatan ini bukan pengerjaan resmi, jadi tidak ada hasil yang dicatat untuk bab ini.", en: "This was not an official sitting, so no result is recorded for this chapter." },
   "siklus.target.lanjut_belum": { default: "Bab ini sudah selesai dikerjakan.", en: "This chapter is finished." },
   "siklus.target.lihat_ulang": { default: "Lihat bagian yang perlu dipelajari lagi", en: "See the parts to review" },
   "siklus.tepat_dari": { default: "Terjawab tepat", en: "Answered correctly:" },

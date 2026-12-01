@@ -11,9 +11,10 @@ import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import PerTujuan from "@/components/siklus/PerTujuan";
 import { TeksBaris } from "@/components/teks/Teks";
-import { alasanBelum, bagianUlang, ketuntasan, hitunganSegel, sesiTerbuka } from "@/lib/siklus";
+import { alasanBelum, bagianUlang, hasilTanpaPutusan, ketuntasan, hitunganSegel, sesiTerbuka } from "@/lib/siklus";
 import { judulHalaman } from "@/lib/judul-halaman";
 import HasilBersertifikasi from "@/components/siklus/HasilBersertifikasi";
+import HasilTanpaPutusan from "@/components/siklus/HasilTanpaPutusan";
 import { keadaanSertifikat } from "@/lib/sertifikat-kontrak";
 import { kesempatanSaya, pengerjaanSaya } from "@/lib/pengerjaan";
 import { kalimatDiakhiriGuru } from "@/lib/pengerjaan-kontrak";
@@ -61,6 +62,30 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
   // its review is never asked for (the database refuses it too), and it is drawn by HasilBersertifikasi
   const outcome = await engine.outcome(db, state.post_in_force);
   if (!outcome) notFound();
+  // AR-C row 5b (C-R5-1; Sharon D5B-1): a sitting the record does not count, or with no official result, says so and
+  // nothing else, before any review, certificate or verdict is asked for (the database sends none for these states)
+  if (hasilTanpaPutusan(outcome)) {
+    const bab = await engine.myLearningHistory(db).then((a) => a.find((x) => x.learning_assignment_id === tugas)).catch(() => undefined);
+    // UX-40: seen, so the home stops offering it as the next step (not evidence; a failed note changes nothing)
+    await engine.noteResultSeen(db, state.post_in_force).catch(() => false);
+    return (
+      <>
+        <CangkangPengalaman locale={locale} current="belajar" />
+        <main id="isi" tabIndex={-1} className="pin-col">
+          <Link className="pin-back" href={`/belajar/${tugas}`}>← {s("cycle.title")}</Link>
+          <div className="pin-head">
+            {bab ? <p className="pin-eyebrow">{namaBab(bab.subject, bab.title)}</p> : null}
+            <h1 className="pin-h1">{s("hasil.title")}</h1>
+          </div>
+          <HasilTanpaPutusan keadaan={outcome.keadaan} percobaanKe={outcome.percobaan_ke} locale={locale} />
+          <div className="pin-actions">
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/lanjut`}>{s("siklus.berikutnya")} →</Link>
+          </div>
+          <KakiPintar />
+        </main>
+      </>
+    );
+  }
   const bersertifikasi = outcome.bersertifikasi === true;
   const tanpaTinjauan: Awaited<ReturnType<typeof engine.review>> = [];
   const [review, delta, mine, peta, pelajaran, pengembangan, dihitungUlang, keadaanSesi] = await Promise.all([

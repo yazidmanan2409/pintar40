@@ -20,8 +20,11 @@ import { daftarKata, JudulBagian } from "@/components/laporan/tata";
 export default function KomposisiMurid({ bab, locale, persona = "learner" }: { bab: readonly BabHasil[]; locale: Locale; persona?: Persona }) {
   const s = (k: string) => t(k as HleEvent, persona, { locale });
   const selesai = bab.filter((b) => b.keadaan === "SELESAI");
+  // AR-C row 5b (C-R5-1): a chapter whose Uji Penguasaan the record does not count is shown with its word and no figure,
+  // and is never counted as «can't be decided yet» or drawn on the scale
+  const terhitung = selesai.filter((b) => !b.tanpaPutusan);
   const berjalan = bab.filter((b) => b.keadaan === "BERJALAN");
-  const dinilai = selesai.filter((b) => b.tercapai !== null);
+  const dinilai = terhitung.filter((b) => b.tercapai !== null);
   const capai = dinilai.filter((b) => b.tercapai === "TERCAPAI").length;
   const ulang = selesai.filter((b) => b.ulang.length > 0);
   // Daisy's §11: a certifying row's sections are «baca lagi», pass or not; the others keep «pelajari lagi»
@@ -33,18 +36,18 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
   const bacaBelum = bacaLagi.filter((b) => b.tercapai === "BELUM");
   const adaB = selesai.some((b) => b.bagian.length > 0) || bacaLagi.length > 0;
   // H-1: the bar's legend and the Pemetaan Awal comparison line only where a row draws figures (a non-certifying one)
-  const berAngka = selesai.some((b) => !b.bersertifikasi);
+  const berAngka = terhitung.some((b) => !b.bersertifikasi);
 
   let kalimat: string;
-  if (selesai.length === 0) kalimat = s("hasilbelajar.belum_ada");
+  if (terhitung.length === 0) kalimat = s("hasilbelajar.belum_ada");
   // AR-C (ARC-KATA §2, L-14): «semua» only when every finished chapter has a verdict; otherwise the count is over every
   // finished chapter, and the ones that can't be decided are counted beside it, never silently inside «all»
-  else if (dinilai.length > 0 && capai === dinilai.length && dinilai.length === selesai.length) kalimat = s("hasilbelajar.semua_capai");
+  else if (dinilai.length > 0 && capai === dinilai.length && dinilai.length === terhitung.length) kalimat = s("hasilbelajar.semua_capai");
   else if (dinilai.length > 0) {
-    kalimat = s("hasilbelajar.capai").replace("{n}", format.number(capai, locale)).replace("{m}", format.number(selesai.length, locale));
-    if (selesai.length > dinilai.length) kalimat += ` ${s("hasilbelajar.belum_ditentukan").replace("{k}", format.number(selesai.length - dinilai.length, locale))}`;
+    kalimat = s("hasilbelajar.capai").replace("{n}", format.number(capai, locale)).replace("{m}", format.number(terhitung.length, locale));
+    if (terhitung.length > dinilai.length) kalimat += ` ${s("hasilbelajar.belum_ditentukan").replace("{k}", format.number(terhitung.length - dinilai.length, locale))}`;
   }
-  else kalimat = s("hasilbelajar.selesai").replace("{n}", format.number(selesai.length, locale));
+  else kalimat = s("hasilbelajar.selesai").replace("{n}", format.number(terhitung.length, locale));
   // Reporting Quality Gate (9 Nov): with a real chapter's objectives (each a sentence) more than two parts to study
   // again ran into a paragraph of 25 lines on a phone; the lead then counts them and points to section B, which lists
   // every one of them by chapter
@@ -93,7 +96,7 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
               );
             }
             // H-1: a certifying row shows no mastery figure (no bar, marks or percentages), as its result page withholds it
-            const angka = !b.bersertifikasi;
+            const angka = !b.bersertifikasi && !b.tanpaPutusan;
             const v = angka ? b.akhir : null;
             const kurang = b.tercapai === "BELUM";
             return (
@@ -110,9 +113,14 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
                       non-certifying row says the chapter card's own words (siklus.putusan.CAPAI / BELUM_CAPAI). AR-C row 2, Daisy's
                       recapture R2-C (7569a010): the word first, at the count's weight, «Lulus · 6 dari 6 soal» (~~a small grey
                       «Lulus.» under the count~~) */}
+                  {/* AR-C row 5b (Daisy): a sitting the record does not count says the result page's heading, and no count */}
+                  {b.tanpaPutusan ? <span data-keadaan={b.tanpaPutusan}>{s(`siklus.putusan.${b.tanpaPutusan}`)}</span> : (
+                    <>
                   {b.tercapai ? `${s(`siklus.putusan.${b.bersertifikasi ? (kurang ? "BELUM" : "LULUS") : kurang ? "BELUM_CAPAI" : "CAPAI"}`)} · ` : null}
                   {/* Daisy (ea178675): the count kept whole, so the line breaks only after «·» */}
                   <span className="pin-lk-hitung">{s("hasilbelajar.nilai").replace("{b}", format.number(b.benar, locale)).replace("{t}", format.number(b.total, locale))}</span>
+                    </>
+                  )}
                 </span>
                 {/* Ruling 74a item 4, Daisy's C-1: after a certifying «Lulus», the certificate, in the existing words */}
                 {b.bersertifikasi && b.tercapai === "TERCAPAI" && b.sertifikat ? <small data-sertifikat="" className="pin-noprint"><Link className="pin-noprint" href={`/belajar/${b.tugas}/sertifikat`}>{s("siklus.lihat_sertifikat")}</Link></small> : null}

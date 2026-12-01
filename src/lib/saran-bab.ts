@@ -1,6 +1,6 @@
 import { format, t, type Locale } from "@/lib/hle";
 import type { LessonEntry, Outcome, ReadingMapCard } from "@/lib/assessment-engine/types";
-import { bagianUlang, ketuntasan, type BagianUlang } from "@/lib/siklus";
+import { bagianUlang, hasilTanpaPutusan, ketuntasan, type BagianUlang } from "@/lib/siklus";
 
 /**
  * AR-C row 5 (C-5 + L-59; the design in ARC-BUILD.md «Row 5», Sharon 12:24Z with D5-1, Daisy 12:27Z): A CHAPTER'S TWO
@@ -34,7 +34,8 @@ export function bacaLagiHasil(
   peta: ReadonlyArray<{ kode: string; pernyataan: string; pelajaran: string }>,
   pelajaran: ReadonlyArray<{ lesson_id: string; judul: string }>,
 ): BagianUlang[] {
-  if (!outcome) return [];
+  // AR-C row 5b: a sitting the record does not count (or with no official result) has nothing to read again
+  if (!outcome || hasilTanpaPutusan(outcome)) return [];
   const keputusan = ketuntasan(outcome);
   if (outcome.bersertifikasi === true) {
     return keputusan ? bagianUlang(null, null, peta, pelajaran, outcome.tujuan_gerbang_kode ?? [], outcome.tujuan_ulang ?? []) : [];
