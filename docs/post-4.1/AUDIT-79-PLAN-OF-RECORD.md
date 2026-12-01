@@ -640,3 +640,4 @@ Bob paces the work. The usage allowance is shared by every session.
   - **The one allowed infrastructure re-run** of the failed jobs was requested (ACTIVE-GOVERNANCE §3). #39's merge is held until it concludes, so the re-run is not cancelled.
 - **Main ci 46530287147 on b283c9f5: success on its one infrastructure re-run** (attempt 2; confirmed by the owner and from the API). CI-W54322 is confirmed as infrastructure.
 - **PR #39 merged at 0a31bd97.** The runner is inactive (option D). The Claude API work is complete.
+- **Main ci 46538495492 on 9f85c1cf (#39's merge): success, attempt 1.** Main is green.
