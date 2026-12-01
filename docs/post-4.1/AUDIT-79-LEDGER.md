@@ -877,3 +877,9 @@ Throttled and reduced motion: everything reached, nothing seen. **EN holds**, bu
 - **What:** every cloud session on this account carries the Supabase and Vercel connectors, and claude-code-remote's add_repo, while it reads PR bodies, CI logs and other untrusted text. This holds with or without an API key; the pintar-api probe made it visible.
 - **To do:** decide which connectors cloud sessions actually need, and keep the rest off by default.
 - **Placement:** post-4.1, with G and H1 (efficiency and tooling), under Sharon's clearance. Not now.
+
+### T-F22-K06 · the app runner's partial db load fails F22-K06 (owner, 1 Dec 03:15Z: a test-reliability issue, not an accepted exception)
+- **What happens:** the app runner loads only six db files, while F22-K06's persona (qac-guru-a) is created by fable05t1_quick_canonical.sql. The test fails in every local app run and passes in the full sweep and in CI. Every report since 30 Nov carries «app 234/1 (F22-K06 known)».
+- **Why it matters:** a standing «known» failure trains everyone to read past a red row. That is exactly how a real failure gets missed.
+- **Fix:** the app runner's invocation loads what F22-K06 needs, or F22-K06 builds its own persona. Then the local app run is 235/0.
+- **Placement:** AR-C (Second Eye), as a small test-only row. Red first means showing the failure today.
