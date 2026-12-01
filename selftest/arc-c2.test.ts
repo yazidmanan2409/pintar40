@@ -307,6 +307,53 @@ export const arcC2Tests: SelfTest[] = [
       return c.verdict("with a retake open the banner is the only next step; the fold's chevron stays on its line; a certifying Hasil Belajar row draws no track");
     },
   },  {
+    id: "ARC-C210",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const baca = (f: string) => { try { return buang(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
+      // Daisy's recapture verdict (ARC-KATA «Row 2 recapture judged», 7569a010)
+      // R2-A: the «Kesempatan sebelumnya (n)» summary is one row, its chevron at the end; the nowrap must OUTRANK
+      // .pin-disclosure > summary's wrap (ARC-C207's rule existed but lost the cascade: same specificity, earlier in the file)
+      const css = baca("src/app/experience.css");
+      const bungkus = css.search(/\.pin-disclosure > summary \{[^}]*flex-wrap: wrap/);
+      const tahan = /\.pin-disclosure\[data-kesempatan-sebelumnya\] > summary \{\s*flex-wrap: nowrap;?\s*\}/.exec(css);
+      c.expect(!!tahan, "R2-A: «Kesempatan sebelumnya (n)»'s nowrap does not outrank .pin-disclosure > summary (it needs .pin-disclosure[data-kesempatan-sebelumnya] > summary)");
+      c.expect(bungkus >= 0, "R2-A: .pin-disclosure > summary's own rule is not where it was (the cascade check reads it)");
+      // the chevron: down when closed, up when open, with no transition where motion is reduced (and so in captures)
+      c.expect(/\.pin-disclosure\[open\] > summary > \.pin-chevron \{ transform: rotate\(180deg\); \}/.test(css)
+        && /@media \(prefers-reduced-motion: reduce\) \{\s*\.pin-disclosure > summary > \.pin-chevron \{ transition: none; \}\s*\}/.test(css),
+        "R2-A: the chevron still turns where motion is reduced (a capture can catch it mid-turn, pointing left)");
+      // the history block and the class's assessments are not boxed into a third of the page
+      const murid = baca("src/app/mengajar/[kelas]/murid/[orang]/page.tsx");
+      c.expect((murid.match(/className="pin-facts pin-facts-catatan"/g) ?? []).length === 2
+        && /\.pin-facts\.pin-facts-catatan \{ grid-template-columns: repeat\(auto-fill, minmax\(min\(100%, 26rem\), 1fr\)\); \}/.test(css)
+        && /\.pin-facts > \[data-kelompok-uji\] \{ grid-column: 1 \/ -1; \}/.test(css),
+        "R2-A: the learner record's facts are still three narrow columns at 1280 (a result in force and its earlier attempts wrap)");
+      // R2-C: a Hasil Belajar row says its verdict word first, at the count's weight: «Lulus · 6 dari 6 soal»
+      const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",
+        "(async () => {" +
+        '  const { createElement: h } = await import("react");' +
+        '  const { renderToStaticMarkup } = await import("react-dom/server");' +
+        '  const km = await import("file://" + process.cwd() + "/src/components/laporan/KomposisiMurid.tsx");' +
+        "  const KM = km.default?.default ?? km.default;" +
+        "  const bab = (tugas, bersertifikasi, tercapai) => ({ tugas, judul: tugas, keadaan: 'SELESAI', bersertifikasi, tercapai, benar: 6, total: 6, awal: null, akhir: 1, ambang: 0.6, bagian: [], ulang: [] });" +
+        "  process.stdout.write(renderToStaticMarkup(h(KM, { bab: [bab('SerLulus', true, 'TERCAPAI'), bab('SerBelum', true, 'BELUM'), bab('Biasa', false, 'TERCAPAI'), bab('BiasaBelum', false, 'BELUM')], locale: 'id' })));" +
+        "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], { cwd: repoRoot, encoding: "utf8" });
+      if (c.expect(anak.status === 0, `could not render KomposisiMurid: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`)) {
+        const nilai = (judul: string) => {
+          const li = [...anak.stdout.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]).find((b) => b.includes(`>${judul}<`)) ?? "";
+          return /<span class="pin-lk-nilai">([\s\S]*?)<\/span>/.exec(li)?.[1] ?? "";
+        };
+        for (const [judul, mau] of [["SerLulus", "Lulus · 6 dari 6 soal"], ["SerBelum", "Belum lulus · 6 dari 6 soal"],
+          ["Biasa", "Mencapai target · 6 dari 6 soal"], ["BiasaBelum", "Belum mencapai target · 6 dari 6 soal"]] as const) {
+          const n = nilai(judul);
+          c.expect(n === mau, `R2-C: the ${judul} row reads «${n.replace(/<[^>]+>/g, "|")}», not «${mau}» at the count's weight (no small grey verdict under it)`);
+        }
+      }
+      return c.verdict("the earlier attempts' summary one row with its chevron at the end, still where motion is reduced; the record's facts not boxed narrow; a Hasil Belajar row word first at the count's weight");
+    },
+  },
+  {
     id: "ARC-C208",
     run: async ({ repoRoot }) => {
       const c = new Checks();
