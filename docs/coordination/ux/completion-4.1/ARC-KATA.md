@@ -372,3 +372,9 @@ The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» 
   - 1 day 23 hours 59 minutes gives «47 jam»;
   - 24 hours gives «24 jam» / «24 h»;
   - 48 hours gives «2 hari» / «2 days».
+
+## Row 2 PASS (`74cf1858`, code `d0c927c1`), 1 Dec 04:38Z
+
+- **The fix holds:** r6-hasil-belajar-l14 at 390 and 320 keeps «6 dari 6 soal» whole, breaking only after «Lulus ·». At 1280 the line is whole. Overflow is 0px.
+- **Row 2 words and screens: PASS.** The rest of the set is recaptured unchanged on the same head, as judged at `36b1935d`.
+- **Polish for AR-H, not blocking:** at 390 the right-aligned figure column is narrower than its card allows, so the line still breaks. A `min-width: max-content` on the figure column, or stacking it under the chapter name below 480px, would keep «Lulus · 6 dari 6 soal» on one line.
