@@ -1536,7 +1536,7 @@ export type HleEvent =
   | "siklus.ambang_belum"
   | "mengajar.murid1.target" | "mengajar.murid1.di_bawah_target"
   | "hasil.target.tercapai" | "hasil.target.tercapai_arti" | "hasil.target.belum" | "hasil.target.belum_arti" | "hasil.target.ulang"
-  | "siklus.target.lanjut_belum" | "siklus.target.lanjut_belum_lulus" | "siklus.target.lihat_ulang"
+  | "siklus.target.lanjut_belum" | "siklus.target.lihat_ulang"
   // AR-C (ARC-KATA §1): one verdict word per bersertifikasi, the chapter card and Hasil Belajar alike
   | "siklus.putusan.LULUS" | "siklus.putusan.BELUM" | "siklus.putusan.TIDAK_TENTU" | "siklus.putusan.CAPAI" | "siklus.putusan.BELUM_CAPAI"
   | "siklus.tepat_dari"
@@ -6132,8 +6132,7 @@ const table: Table = {
   "siklus.putusan.TIDAK_TENTU": { default: "Belum dapat ditentukan", en: "Can't be decided yet" },
   "siklus.putusan.CAPAI": { default: "Mencapai target", en: "Reached the target" },
   "siklus.putusan.BELUM_CAPAI": { default: "Belum mencapai target", en: "Not yet at the target" },
-  "siklus.target.lanjut_belum": { default: "Bab ini selesai dikerjakan, tetapi belum mencapai target.", en: "This chapter is finished, but it is not yet at the target." },
-  "siklus.target.lanjut_belum_lulus": { default: "Bab ini selesai dikerjakan, tetapi belum lulus.", en: "This chapter is finished, but not passed yet." },
+  "siklus.target.lanjut_belum": { default: "Bab ini sudah selesai dikerjakan.", en: "This chapter is finished." },
   "siklus.target.lihat_ulang": { default: "Lihat bagian yang perlu dipelajari lagi", en: "See the parts to review" },
   "siklus.tepat_dari": { default: "Terjawab tepat", en: "Answered correctly:" },
   "siklus.setelah": { default: "Setelah bab ini", en: "After this chapter" },

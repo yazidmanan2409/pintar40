@@ -96,9 +96,8 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
         {target === "BELUM" || target === "BELUM_CAPAI" ? (
           <div className="pin-banner pin-attention pin-target" role="status" data-target="belum">
             <Ikon nama="triangle-alert" />
-            {target === "BELUM"
-              ? <p><strong>{s("hasil.belum_lulus")}</strong> {s("siklus.target.lanjut_belum_lulus")}</p>
-              : <p><strong>{s("hasil.target.belum")}</strong> {s("siklus.target.lanjut_belum")}</p>}
+            {/* Daisy (6109798e): the verdict word says which; the sentence after it is the same for both kinds */}
+            <p><strong>{s(target === "BELUM" ? "hasil.belum_lulus" : "hasil.target.belum")}</strong> {s("siklus.target.lanjut_belum")}</p>
             <p><Link href={`/belajar/${tugas}/hasil#ulang`}>{s("siklus.target.lihat_ulang")}</Link></p>
           </div>
         ) : null}
