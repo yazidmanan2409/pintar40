@@ -88,6 +88,8 @@ export type BarisPengerjaan = {
   /** AR-C row 4, L-119 (Sharon's Q2.2): the sitting is timed (a deadline set at open); null with no sitting */
   berbatas_waktu?: boolean | null;
   percobaan_terpakai: number; batas_percobaan: number | null; percobaan_diizinkan: boolean; izin_belum_dipakai: boolean;
+  /** D2-R (R-f): the shown sitting's attempt ordinal, fixed when it started (daftar_pengerjaan.percobaan_ke) */
+  percobaan_ke?: number | null;
   permintaan_id: string | null; permintaan_status: "PENDING" | "APPROVED" | "DECLINED" | null; permintaan_pada: string | null;
   permintaan_alasan: string | null; permintaan_oleh_saya: boolean | null; keputusan_pada: string | null; keputusan_alasan: string | null;
   /** A3 (the screens' reads): the sitting's mode; while it is open, the learner's request and a valid permission's end */

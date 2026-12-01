@@ -63,7 +63,9 @@ export function metaBaris(b: BarisPengerjaan, o: { locale: Locale; zona: string 
     case "OPEN": {
       // AR-C row 4, §9: time left in human units, rounded down (format.sisa)
       const sisa = b.sisa_detik ?? null;
-      utama = [isi(s("atur.meta.mulai"), { waktu: w(b.mulai) }), ...(sisa !== null ? [isi(s("atur.meta.sisa"), { durasi: format.sisa(sisa, o.locale) })] : [])].join(" · ");
+      // Daisy R4-G (0fd0a02e): which attempt is open, from the second on (hasil.percobaan_ke)
+      const ke = (b.percobaan_ke ?? 0) >= 2 ? [isi(t("hasil.percobaan_ke", "educator", { locale: o.locale }), { n: format.number(b.percobaan_ke as number, o.locale) })] : [];
+      utama = [...ke, isi(s("atur.meta.mulai"), { waktu: w(b.mulai) }), ...(sisa !== null ? [isi(s("atur.meta.sisa"), { durasi: format.sisa(sisa, o.locale) })] : [])].join(" · ");
       break;
     }
     case "FROZEN": {

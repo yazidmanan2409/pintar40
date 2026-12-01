@@ -796,8 +796,8 @@ export default function ItemPlayer(props: ItemPlayerProps) {
                 </button>
               </div>
             )}
-            {/* E3 #4: the answer button, disabled before a choice, says why */}
-            {formal && !chosen && !committed ? <AlasanNonaktif id="jawab-alasan">{kata("alasan.nonaktif.jawab")}</AlasanNonaktif> : null}
+            {/* E3 #4: the answer button, disabled before a choice, says why; a locked player asks for nothing (Daisy R4-F) */}
+            {formal && !chosen && !committed && !diakhiri && !ditahan ? <AlasanNonaktif id="jawab-alasan">{kata("alasan.nonaktif.jawab")}</AlasanNonaktif> : null}
             {/* W3.10 (J4Murid): after a saved answer, how many are answered, in words («Sudah dijawab: 7 dari 10.») */}
             {formal && (
               <p className="pin-meta" role="status" data-dijawab="">
