@@ -64,6 +64,7 @@ export const arcC2AppTests: SelfTest[] = [
           const c1 = psql(`select coalesce((select id::text from public.certificates where session_id = ${lit(s1)} and status = 'ISSUED'), 'none')`);
           if (!c.expect(/^[0-9a-f-]{36}$/.test(c1), `(${kasus}) attempt 1's certificate was not issued by its page: ${c1}`)) continue;
           let langkah = "";
+          let s2 = "";
           try {
             if (kasus === "a") {
               izinkan(s1);
@@ -72,16 +73,22 @@ export const arcC2AppTests: SelfTest[] = [
                 perform selftest.as_owner(); end $$; select 'ok'`);
             } else if (kasus === "b") {
               izinkan(s1);
-              const s2 = psql(`select selftest.boot_attempt(true)`);
+              s2 = psql(`select selftest.boot_attempt(true)`);
               timpa(s2);
             } else if (kasus === "c") {
               izinkan(s1);
-              psql(`select selftest.boot_attempt(false)`);
+              s2 = psql(`select selftest.boot_attempt(false)`);
             } else {
               timpa(s1);
             }
           } catch (e) { langkah = `!! ${String((e as Error).message).slice(0, 200)}`; }
           if (!c.expect(langkah === "", `(${kasus}) the later state could not be made: ${langkah}`)) continue;
+          // (b) and (c) prove their case only if attempt 2 is finalised after attempt 1, so it is the result in force
+          if (kasus === "b" || kasus === "c") {
+            const urut = psql(`select (select status::text from public.assessment_sessions where id = ${lit(s2)}) || '|' ||
+              ((select finalized_at from public.assessment_sessions where id = ${lit(s2)}) > (select finalized_at from public.assessment_sessions where id = ${lit(s1)}))::text`);
+            if (!c.expect(urut === "FINALIZED|true", `(${kasus}) attempt 2 is not finalised after attempt 1 (${urut}), so it is not the result in force and the case proves nothing`)) continue;
+          }
           const hal = await halaman(`/belajar/${tugas}/sertifikat`);
           const daftar = await halaman(`/belajar/sertifikat`);
           const shown = tampil(hal);
@@ -92,8 +99,10 @@ export const arcC2AppTests: SelfTest[] = [
             c.expect(!ditinjauHalaman(hal) && !hal.includes(tidakDihitung), `(b) the held certificate carries a hint of attempt 2's override`);
           }
           if (kasus === "d") {
-            const baris = new RegExp(`<[^>]*${c1}[\\s\\S]{0,4000}?(?=<li|</ul>|$)`).exec(daftar)?.[0] ?? "";
-            const daftarDitinjau = /data-ditinjau=""/.test(baris);
+            // the tenant is clean for each case, so the list holds this one certificate: its state pill is the row's
+            const pil = (daftar.match(/class="pin-pill[^"]*"/g) ?? []).length + (daftar.match(/data-tinjauan-tidak-terbaca=""/g) ?? []).length;
+            c.expect(pil === 1, `(d) the list does not hold exactly the one certificate (${pil} state pills)`);
+            const daftarDitinjau = /data-ditinjau=""/.test(daftar);
             c.expect(ditinjauHalaman(hal) === daftarDitinjau, `(d) the page (under review: ${ditinjauHalaman(hal)}) and the list (under review: ${daftarDitinjau}) disagree on the certificate's own state`);
           }
         }
