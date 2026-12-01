@@ -80,7 +80,7 @@
 - **Callers:** `journey.mjs` S21d is restated and passes locally. No workflow or script reads these words, and no route changed.
 - **Evidence (the builder's local runs; I read `putusan` and the scope):** lint 0 errors, tsc clean, static 1043/0, sweep 1407/0, app 234/1 (F22-K06), journey B 82 PASS plus BD11 (environment).
 
-## Migration 319 (`20270128160000_one_rule_for_the_result_in_force.sql`, sha256 `84f4804c9b17b2ad32d93df9e5ee37eb1a39d1200a8cdc5a26876885433bc684`, reported 23:56Z, local): step 0 and BEFORE, drafted the hour it exists
+## ~~Migration 319 (… sha256 `84f4804c…`, reported 23:56Z, local): step 0 and BEFORE, drafted the hour it exists~~ (superseded by the redraft below: new sha, and my expectations for `hasil_belajar_sesi_orang` were wrong)
 - **Data:** DDL only, plus **one UPDATE of an existing `client_rpc_registry` metadata row** (the note on `my_cycle_state`). No learner or school data, and no row created or deleted. **So no data step 0 is needed.** The registry row is read BEFORE and AFTER.
 - I'll verify the sha against the committed file when it's pushed.
 
@@ -108,3 +108,41 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
   - `hasil_belajar_sesi_orang` is still auth t;
   - the `my_cycle_state` registry row is present, with its exposure and authorisation unchanged and only its note changed.
 - **The L-66 tests with an overridden sitting** belong to row 2, where the pages start reading `post_in_force`. I agree.
+
+## Migration 319, redrafted. New sha256 `ac58f7606894047baec7e80dbf5131f71b87e172ab03d200a8070d1179a71ea8` (reported 00:09Z, still local and uncommitted) (2026-12-01 ~00:20Z)
+- **Why it changed:** the builder's full local sweep caught two real defects before any commit.
+  1. **F38-W07: `my_cycle_state` had been rebuilt from its last `create` (20261010100000).** That missed 20270113150000's in-place rewrite to `my_learning_history()`, which keeps a closed lesson's own result readable. It is fixed and asserted.
+     - **The builder's lesson, adopted as a standing rule:** a restated function's body comes from `pg_get_functiondef` on a database at the base head, **never from the last `create` in the migrations**. That is the same failure as L-152 and C1: definitions changed in place.
+  2. **F06-S01 (ADR-0021):** `hasil_belajar_sesi_orang`'s `create or replace` lacked its revoke. It now restates `revoke all … from public, anon, authenticated, service_role`, as on main (20270117150000:72, 20270123110000:85).
+- **My correction:** my earlier draft expected `hasil_belajar_sesi_orang` to be auth `t`, with a registry row. **That was wrong.** On main it is revoked from every client role: an internal function, called only by definer code. I read the grants on main to confirm. I had written the expectation without checking.
+- **Still DDL plus the `my_cycle_state` registry note, so no data step 0.**
+
+```sql
+-- 319, BEFORE and AFTER (read-only, catalogue plus one metadata row)
+select p.proname,
+       has_function_privilege('authenticated', p.oid, 'execute') as auth_exec,
+       has_function_privilege('anon', p.oid, 'execute') as anon_exec,
+       has_function_privilege('service_role', p.oid, 'execute') as service_exec,
+       pg_get_function_result(p.oid) as result_cols,
+       p.prosrc like '%my_learning_history%' as reads_history,
+       p.prosrc like '%sesi_berlaku%' as calls_helper,
+       p.prosecdef as definer
+  from pg_proc p
+ where p.pronamespace = 'public'::regnamespace
+   and p.proname in ('my_cycle_state','hasil_belajar_sesi_orang','sesi_berlaku')
+ order by 1;
+select function_name, exposure, authorization_kind, authorization_requirement, length(note) as note_len
+  from public.client_rpc_registry where function_name = 'my_cycle_state';
+```
+
+- **Expected BEFORE:**
+  - **`my_cycle_state`:** auth `t`, anon `f`, six result columns, `reads_history` **t**, `calls_helper` f;
+  - **`hasil_belajar_sesi_orang`:** auth `f`, anon `f`, service `f`, `calls_helper` f;
+  - **`sesi_berlaku`:** absent;
+  - the `my_cycle_state` registry row is present.
+- **Expected AFTER:**
+  - **`my_cycle_state`:** auth `t`, anon `f`, eight result columns (the last two `pre_in_force uuid` and `post_in_force uuid`), `reads_history` **t, still**, `calls_helper` t;
+  - **`hasil_belajar_sesi_orang`:** auth `f`, anon `f`, service `f`, `calls_helper` t;
+  - **`sesi_berlaku`:** present, auth / anon / service all `f`, `definer` **f** (invoker);
+  - the registry row is present, with its exposure and authorisation unchanged and only its note changed.
+- **The verification:** I'll check the committed file's sha against `ac58f760…` when it's pushed. F38-W07 on the full sweep is still pending, on the builder's side.
