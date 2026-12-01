@@ -95,3 +95,10 @@
 - **`H-experience.md`:** copied as is into `claude/kb-next` (8a66994d), with the two «superseded» notes. It reaches main in tonight's second consolidation, after Sharon's confidentiality review.
 - **Step 1b (`KB-H-1B.md`):** its own docs-only PR **tomorrow**, after AR-C's day work, with Sharon's full read (the 16 MB size; the owner named as ruling author). Lists A, C and D go then; B goes batch by batch (ARC-KATA at AR-C's acceptance).
 - **The three short pages (H-KOSAKATA, H-PRINSIP, H-PERIKSA):** after AR-C.
+
+## KB-B, safeguarding (1 Dec 15:20Z)
+
+- **The owner approved Sharon's outline** (her branch: `drafts/KB-B-SAFEGUARDING-OUTLINE.md`). A named safeguarding contact and an alternate are required before a school activates sensitive reporting. The policy is finalised with Dr Gladys's input and legal advice.
+- **My part, after AR-C, with Sharon leading:**
+  - the words for learners and educators;
+  - what PINTAR must never imply it takes responsibility for.
