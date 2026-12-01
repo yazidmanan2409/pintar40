@@ -686,7 +686,7 @@ select p.proname,
 - **My local evidence at 0bbf936a** (a scratch worktree, removed):
   - `eslint src/lib/pengajar.ts selftest/arc-c1.test.ts selftest/arc-c2.test.ts`: exit 0;
   - `tsc --noEmit`: exit 0.
-  - **I didn't run the db tests.** C101–C105 green is the builder's local run. Required: the next full run, green, as read from the API.
+  - **I didn't run the db tests.** C101–C105 green is the builder's local run. ~~Required: the next full run, green, as read from the API.~~ *(Corrected ~11:20Z: AR-C has no ci run on its branch, and the builder's full runs are local. The local full run is r16, below. The API reading is required at the freeze, as everywhere else in this record.)*
 - *Could reasonably have been anticipated:* not applicable to the fix. The conditions' own notes stand above.
 
 ## Row 3 captures, world 3: a live answer 30 s past the deadline is saved and scored. Ruled: the database's grace stands; the player must stop at the deadline (2026-12-01 ~10:55Z)
@@ -741,12 +741,35 @@ select p.proname,
   - Green in the next full run (API).
 - **C-R3-G2 (the facts of the 390 save) stays open.**
 
+## r16 green at 4f7fd946 (the code is 0bbf936a), the builder's local full run; C-R3-G1 built locally, not pushed (2026-12-01 ~11:20Z)
+- **The builder's r16 (read from its own log 11:09:41Z; the run ended 11:09:36Z):**
+  - lint 0 errors (19 warnings, the same as main); tsc clean;
+  - **static 1071/0, sweep 1439/0** (ARC-C104 included);
+  - **app 249/0**, 1 justified skip, with the mail sink up as ci starts it (ARC-C206 included);
+  - C1W-J02 PASS.
+- **I checked the API (`actions/runs?head_sha=4f7fd946…`): there is no run.** r16 is local, on the builder's word. That is enough for C-B1/C-B2's test evidence at this stage.
+  - **Required at the freeze: ci and the journeys green from the API**, unchanged.
+- **C-R3-G1 and the 10:57Z points: built locally, red first each time, nothing pushed.** I review on the push. Expected:
+  - the player lock, red 1b71402b, fix 46e63a04;
+  - Daisy's R3-D words, red 25d1c1ed, fix 6c5037e2;
+  - the window, red ac8e1e8f, fix 9440a78a;
+  - «Tersimpan» set only on the server's ok.
+- **320 to be amended in place for my point (1):** `pengerjaan_saya` gains `berbatas_waktu` = `s.authoritative_deadline is not null`, the same test `daftar_pengerjaan` already makes.
+  - Red: ARC-C111 (db, as the learner, rolled back).
+  - **On the push, the same checks as before:** the new sha recomputed; the column only; the `pg_get_function_result` and DO asserts; grants restored; `names_closer_or_reason` still f. The staging set's 320 sha and `pengerjaan_saya` shape will then change. **Until then the 320 entry in the current set is pending.**
+- **Two restatements to read on the push:**
+  - ARC-C302's posisi pin: only `lewatTenggat` is added, and `sekaliLagi` and `ditawarkan` are still required;
+  - ARC-C410 R4-F: adds «no hint past the deadline», with ended and held still required.
+  - Each is accepted only if nothing it required before is dropped.
+- **C-R3-G2:** the builder's account of the counters is that the same sitting was reused across the 390 and 320 widths, so 320 started at 1. It is plausible, and it **stays open** until the reproduction's rows arrive: each `responses` row, the sitting's times, and `now()`.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
 - **319** `20270128160000_one_rule_for_the_result_in_force.sql`: **`e4543431c00e436d29d1529a7f8cfb490b227ff6e810ccc559927c3906b7fc4b`**, verified at 0bbf936a (C-B1 and C-B2 MET).
 - ~~**320** `20270128170000_the_learner_is_told_when_it_ended.sql`: `501dce5a…`, verified at 6059a20c and 76ddcb50.~~ *(Superseded ~10:20Z.)*
 - **320** `20270128170000_the_learner_is_told_when_it_ended.sql`: **`a72b4c3de19de2eefa6bee3f84af12239960db40d6d9cc693814d750abafd956`**, verified at 0bbf936a. It differs from `501dce5a…` in two header comment lines only.
+  - **PENDING (~11:20Z):** 320 is to be amended in place again, adding `pengerjaan_saya.berbatas_waktu`. Not for staging until the new sha is verified here.
 - **Neither writes learner or school data.** 319 updates the registry note for `my_cycle_state` and inserts the `berlaku_murid_kelas` registry row.
 
 ```sql
