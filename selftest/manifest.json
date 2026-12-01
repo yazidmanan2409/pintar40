@@ -4170,6 +4170,12 @@
       "proves": "AR-C row T-F22-K06 (Bob 03:20Z, the owner's addition), red first, selftest/arc-t.test.ts executes selftest/suite-db.ts's pilihSuiteDb (a needed suite added transitively in file order, a full run unchanged, no unneeded suite) and reads the run.ts source: fable22.sql declares it needs fable05t1_quick_canonical.sql and targeted runs pick through pilihSuiteDb, so F22-K06 finds its persona in the local app run"
     },
     {
+      "id": "ARC-C401",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-C row 4, L-63, Sharon's ruling (a) on Q1 (04:29Z), red first, selftest/arc-c4.test.ts executes pengerjaan_saya (migration 320) as the learner on her own teacher-ended sitting, rolled back: penutupan TEACHER_SCORED and berakhir_pada equal to closure_at, never finalized_at, and no reason or person in the answer; reads its prosrc: names neither closure_by_person_id nor closure_reason (a planted body that does is caught), still asks sesi_disisihkan_bagi_saya; grants authenticated only, none to anon or PUBLIC"
+    },
+    {
       "id": "API-01",
       "runner": "static",
       "proves": "The Claude API runner never exposes its key (Sharon's activation check 4; docs/post-4.1/CLAUDE-API-ASSESSMENT.md §11): in scripts/api/ no shell trace, no curl verbose or trace flag, nothing that prints the environment or an environment value; jalankan.mjs reads PINTAR_ANTHROPIC_KEY in exactly one place and gives it to curl only through --config on stdin, never as a header argument; no request carries tools; every use has a fixed max_tokens and a per-run cap; no retry or loop; the runner brief keeps its data-not-instructions, never-print and no-retry rules. Eight planted violations are each caught. C39-1: triase-ci, run with a stand-in key and no route out, refuses .env, a repository file and a file outside /tmp as a path before any call (selftest/api.test.ts)."
