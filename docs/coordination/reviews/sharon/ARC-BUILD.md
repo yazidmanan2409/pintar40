@@ -476,3 +476,26 @@ select p.proname,
   - `pengerjaan_saya`: `reads_closure_at` **t**, with the result unchanged (jsonb);
   - `daftar_pengerjaan`: the result **ends in `berbatas_waktu boolean`**.
 - **The sha is verified against the pushed file.** The DB red/green proof is still to come from the builder.
+
+## 320 MET (pushed at 5859c2aa; sha256 `3451e12c…`, recomputed); Q2.1 MET; PENUGASAN-A01 and A2B-K18 accepted (2026-12-01 ~05:20Z)
+- **I recomputed 320's sha at 5859c2aa: `3451e12c…`.** It matches. The staging draft of ~05:05Z stands.
+- **The database proof (the builder's):**
+  - red on the old schema (05:04:26Z): C401 has no `berakhir_pada`, C403 zona is NULL, C405 `berbatas_waktu` is NULL;
+  - **no dependants of `daftar_pengerjaan`** in `pg_depend` or `pg_rewrite`, and **the base `pg_get_functiondef` is identical to the 317 body amended**;
+  - green after a reset (05:05:34Z), 9 of 0, with the DO block's assertions passing.
+- **The grants, against main:**
+  - main's last explicit grant on `daftar_pengerjaan` is `revoke all … from public, anon, authenticated; grant … to authenticated` (20270124100000:850–851), plus 317's PUBLIC revoke;
+  - 320 grants `authenticated, service_role`.
+  - **`service_role` usually holds EXECUTE on public functions already, through the project's default privileges,** so the explicit grant should change nothing. **The staging AFTER settles it:** `service_exec` must equal the BEFORE value. If BEFORE is `f`, that is a widening, and it needs my review before the merge.
+- **Q2.1 (ARC-C407, red b86dda94, fix ad260442): MET.**
+  - `closes_at` comes from `assessment_orientation`, the definer read gated by `may_start_assessment`, with **no direct select**, pinned by the test.
+  - It is shown only while `now < closes_at`, with the instant read once on the server.
+  - The not-counted line comes first.
+- **PENUGASAN-A01's fixture restatement: accepted.**
+  - **The root cause is traced to data:** `qac_reset()` withdraws every active canonical grant, and T-F22-K06's `needs` now loads fable05t1 in targeted runs, so a shared lesson is no longer offered.
+  - The fixture now creates the ACTIVE grant it assumes (setup only, written as its other setup rows are), and every check is unchanged.
+  - Not scoping `qac_reset` is right, because QAC tests need the withdrawn state.
+  - **It's an honest consequence of the builder's own T-F22-K06, found and stated.**
+- **A2B-K18:** PASS alone on a fresh database (04:53:56Z). **Accepted:** the overlap explanation is now shown by the re-run.
+- **`zona` on `pengerjaan_saya`** was answered at ~05:05Z: accepted.
+- **Evidence:** r7 on 74cf1858 had static 1058/0, sweep 1420/1 (A2B-K18, re-run green) and app 248/1 (PENUGASAN-A01, fixed). The builder's full run r8 on 5859c2aa is pending.
