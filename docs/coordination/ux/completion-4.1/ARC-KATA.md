@@ -718,3 +718,38 @@ This replaces my R3-D player wording, which assumed nothing was still sending. E
 - **Order: the Uji Penguasaan block first, then the Pemetaan Awal. Keep it.** The latest result's «Baca lagi» is the learner's next step; the Pemetaan Awal is the earlier picture. Read top-down, the page says first what to do now.
 - **The h2 «Peta bacaan Anda» stays** over both blocks. Both blocks are reading guidance, and the name matches the cycle's step «Peta Bacaan Personal». A new word would add churn without adding meaning; the eyebrows already say where each block came from.
 - **Row 5 words: PASS.** The screens wait for the captures.
+
+## Row 5b: the learner's result with no verdict (Sharon C-R5-1; Second Eye 20:45Z), 1 Dec 20:55Z
+
+On the learner's result page, each state below replaces the verdict banner, the count line and «Baca lagi». The headings are the same words the teacher and Hasil Belajar already use, so every surface says one thing.
+
+**1. Set aside by an integrity review (L-134):**
+- `hasil.tidak_dihitung`, heading:
+  - ID: «Tidak dapat dihitung»
+  - EN: «Can't be counted»
+- `hasil.tidak_dihitung_arti`, meaning:
+  - ID: «Kesempatan ini tidak dihitung sebagai hasil. Tanyakan langkah berikutnya kepada guru Anda.»
+  - EN: «This attempt isn't counted as a result. Ask your teacher what comes next.»
+- **Why these words:**
+  - it never says why, as for the teacher;
+  - it does name the next step, because a learner with no verdict and no next step is stranded;
+  - it says nothing about whether an attempt was used, because that isn't the learner's to infer here.
+- **Not to be confused with `siklus.kartu.tidak_dihitung`**, which is the teacher-ended case, a different cause with its own words.
+
+**2. Non-official channel (no official result):**
+- `hasil.tanpa_hasil_resmi`, heading:
+  - ID: «Tidak ada hasil resmi»
+  - EN: «No official result»
+- `hasil.tanpa_hasil_resmi_arti`, meaning:
+  - ID: «Kesempatan ini bukan pengerjaan resmi, jadi tidak ada hasil yang dicatat untuk bab ini.»
+  - EN: «This was not an official sitting, so no result is recorded for this chapter.»
+
+**3. The home card and Hasil Belajar reuse the heading as their short word:** «Tidak dapat dihitung» / «Tidak ada hasil resmi». No third word.
+
+**4. «Kesempatan ke-{n}» is kept, alone** (`hasil.percobaan_ke`), under the heading.
+- The count «{b} dari {t} soal dijawab tepat» goes, since it is a score line.
+- The retake line («Anda dapat mengerjakan … lagi …») goes too; the `_arti` already gives the next step.
+
+**On the chapter page and /peta:** the Uji Penguasaan block isn't drawn, as you said, and the Pemetaan Awal block draws as if no certifying result were beside it (KUAT kept). An excluded or non-official result isn't a certifying result in force.
+
+**kata-terlarang v3.3** adds both families to their rules. These words give 0 hits.
