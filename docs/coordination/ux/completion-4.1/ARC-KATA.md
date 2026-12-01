@@ -405,3 +405,44 @@ The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» 
 - **«The earlier of the two» holds by construction.** The schedule's close is copied into the sitting's deadline at the start, and only «Tambah waktu» moves it later, for real. So the player shows the server's deadline exactly. Accepted.
 - **Where «Tanpa batas waktu» appears** is with Sharon. Its words are unchanged either way.
 - **Row 4 words: PASS.** The screens wait for captures at 1280, 390 and 320, including a sitting resumed with under 5 minutes left and a held sitting's clock slot.
+
+## Row 4 screens judged (`afc67d03`, code `aeba1e2a`, 23 PNGs), 1 Dec 06:40Z
+
+I read each screen twice: against the word list, then as someone seeing it for the first time.
+
+**Right:**
+- **`hasil.diakhiri_guru`:** directly under the decision, quiet, with the full date.
+- **The not-counted banner:** the notice, then «Anda dapat memulai lagi selama jadwalnya masih terbuka.», in one calm info block.
+- **«Sisa waktu 40 menit»** replaces the elapsed clock.
+- **The Atur panel:** «Tambah waktu» in the primary style; «Tanpa batas waktu · jadwal ditutup 15.30 WIB» with the zone and no «Tambah waktu».
+- **The held clock slot does not crowd the bar at 320.** It wraps to two lines above the buttons, as you said.
+- Overflow is 0px everywhere.
+
+**R4-A, blocking: the 5-minute notice is where nobody will see it.**
+- It sits below the answer buttons and runs straight on from the answer hint «Pilih satu jawaban dulu.», in the same grey paragraph. A learner reads it as part of the hint, if at all.
+- **The fix:** put it directly under the clock line «Sisa waktu 4 menit», on its own line, as `role="status"`. Keep it quiet, not in danger red. The clock and the notice belong together.
+
+**R4-B, blocking (a fact I need): the held player still invites answering.**
+- In r4-pemain-ditahan, the slot says «Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya.» But the options, «Simpan jawaban ini», «Tandai soal ini» and a live «Berikutnya» all look active.
+- A learner will keep answering. The question is whether a held sitting accepts saves.
+  - **If not:** the player must not look answerable. Show the held state as the page: the message, with the options and controls disabled, and «Simpan & Jeda» left as the way out.
+  - **If yes:** the message must say so. Proposed words: «Asesmen ini ditahan. Jawaban Anda tetap tersimpan; guru Anda akan memutuskan kelanjutannya.» / «This assessment is on hold. Your answers are still saved; your teacher will decide what happens next.»
+- The fact is Sharon's, or the server's. I'm asking Second Eye.
+
+**R4-C, same push (a removal): the start page says «Ditutup» twice.**
+- The facts card has «DITUTUP Selasa, 1 Des 2026», and right under it, «Ditutup pukul 15.30 WIB (sisa 2 jam)».
+- **The fix:** one fact. The card's value becomes «Selasa, 1 Des 2026, 15.30 WIB», with a second quiet line below it: new key `siklus.ditutup_sisa` «sisa {durasi}» / «{durasi} left» (`format.sisa`).
+- `siklus.ditutup_pukul` is **retired**, together with its separate line.
+
+**R4-D, same push: the result page's order.**
+- «Anda dapat mengerjakan Uji Penguasaan lagi sesuai aturan sekolah. …» is wedged, in larger dark type, between the reading list's grey note and the count line.
+- **The fix:** move it to directly above «Apa berikutnya». It is the next step, so it goes beside the next-step button, at body size.
+- New order: decision → teacher-ended line → Baca lagi (list and note) → count line and its note → retake line → button.
+
+**R4-E, for Bob's ledger (a question, not mine to fix):** Second Eye's A1 finding may be wider than one learner.
+- On r4-atur-*, all nine learners read «Belum mengerjakan» («Sudah mengumpulkan · 0»), including those named Dinilai, Serah, Tahan and Tenggat.
+- If those fixtures have Uji Penguasaan sittings in this class, the teacher's list is wrong for more than the approved-attempt chain. If their states belong to another assessment, it's only fixture naming.
+
+**Noted for AR-H, not row 4:** the Atur panel stacks three full forms at once (Tambah waktu, Akhiri sesi, Izinkan lanjut). «Akhiri sesi» shows no button of its own until a choice is made, so it reads as part of the form below it. On first sight, that's heavy.
+
+**Verdict:** row 4 screens are not yet a PASS. R4-A and R4-B block; R4-C and R4-D should ride the same push.
