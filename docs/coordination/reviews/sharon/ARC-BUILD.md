@@ -537,3 +537,19 @@ select p.proname,
   - the button style.
   - The words and captures are Daisy's.
 - **Row 4 closes on Daisy's PASS on the captures.** required at the freeze: ci and the journeys green from the API.
+
+## 320 amended for L-163 (sha256 `501dce5a829751fc91451e46fa713c789f84b5cf4f192d3eee1e708880dda6ff` at 6059a20c, recomputed); the held-sitting fact confirmed (2026-12-01 ~07:25Z)
+- **The one change in 320,** in `daftar_pengerjaan`'s `izin_belum_dipakai`: `coalesce(s.status not in ('CREATED','IN_PROGRESS','PAUSED'), true) and exists (…approved and unused…)`.
+  - **An open sitting (held included) now reads its own state,** not «Belum mengerjakan».
+  - With no sitting (`s` null), `coalesce` gives true, so the A1 «belum» rule is unchanged.
+  - The DO block asserts the precedence. The grants, the L-134 helper assertion and `pengerjaan_saya` are unchanged.
+- **Red first:** ARC-C411 was `OPEN:true` at 72e9dcf2 and is `OPEN:false` after the fix. The control gives `ENDED_NOT_COUNTED:true`. C401, C403 and C405 are still green. **MET.**
+- **The other readers of the same rule** (`percobaan_saya`, `percobaan_tandai`): **I accept the builder's trace** without re-reading each caller.
+  - `percobaan_saya`'s five callers ask it only once the latest sitting has ended, so an open sitting already wins.
+  - `percobaan_tandai` is the writer, not a display.
+- **Staging:** the 320 BEFORE/AFTER of ~05:05Z still applies, because there is no new shape or grant. Only the sha changes, to `501dce5a…`.
+- **Bob's question, confirmed against the LATEST definition of `pengerjaan_gerbang`** (20270121220000:114–149, not the first one in 20270114100000):
+  - `if p_untuk <> 'VIEW' and public.pengerjaan_ditahan(s) then perform public.pengerjaan_tolak('SITTING_FROZEN')` at **:139**.
+  - So **a held sitting refuses an answer, a hand-in and the learner's own pause or resume (PR170 SITTING_FROZEN), and only an item view is allowed.**
+  - **The player locking every control on a held sitting, Simpan & Jeda included, matches the server.** The item may still be shown read-only.
+- **Row 4's page changes (R4-A..D: `ditutup_sisa` replaces `ditutup_pukul`, and the held-state lock)** are page only. They're consistent with the above, and the words are Daisy's.
