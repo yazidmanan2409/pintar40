@@ -694,8 +694,10 @@ export default function ItemPlayer(props: ItemPlayerProps) {
             {kata("siklus.kartu.ditahan")} <Link className="pin-tautan" href="/belajar" data-ditahan-kembali="">{kata("tolak.kembali")}</Link>
           </span>
         ) : lewat && !diakhiri ? (
-          // Sharon C-R3-G1: past the deadline, in place of the time left (Daisy's words to come)
-          <p className="pin-time" role="status" data-tenggat-lewat="">{kata("pengerjaan.tenggat_lewat")}</p>
+          // Sharon C-R3-G1, Daisy R3-D (02dfed5f): past the deadline the clock's slot says so, then «Kembali ke Belajar», as a held sitting does
+          <span className="pin-time" role="status" data-tenggat-lewat="">
+            {kata("pengerjaan.waktu_habis")} <Link className="pin-tautan" href="/belajar" data-tenggat-lewat-kembali="">{kata("tolak.kembali")}</Link>
+          </span>
         ) : formal && sisaJadwal ? (
           // Daisy R4-A: the five-minute notice directly under the time left, on its own quiet line
           <span className="pin-jam">
