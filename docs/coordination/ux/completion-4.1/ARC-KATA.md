@@ -710,3 +710,11 @@ This replaces my R3-D player wording, which assumed nothing was still sending. E
   - the Atur panel's three stacked forms;
   - the 320 header height;
   - the EN time separator.
+
+## Row 5 words (`6dc6e8f2`, code `79eaad1e`, r21 green), 1 Dec 20:20Z
+
+- **Word check:** 38 SAMA, 0 BEDA, 0 BELUM. Every AR-C key is now built in my words. kata-terlarang's AR-C rules give 0 hits.
+- **No eyebrow when there's no ordinal,** never a raw «{n}». Right.
+- **Order: the Uji Penguasaan block first, then the Pemetaan Awal. Keep it.** The latest result's «Baca lagi» is the learner's next step; the Pemetaan Awal is the earlier picture. Read top-down, the page says first what to do now.
+- **The h2 «Peta bacaan Anda» stays** over both blocks. Both blocks are reading guidance, and the name matches the cycle's step «Peta Bacaan Personal». A new word would add churn without adding meaning; the eyebrows already say where each block came from.
+- **Row 5 words: PASS.** The screens wait for the captures.
