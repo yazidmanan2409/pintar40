@@ -740,3 +740,10 @@ Bob paces the work. The usage allowance is shared by every session.
 - **Row 5's design (C-5 + L-59) is agreed:** Sharon approves with D5-1, and Daisy agrees. Code starts tomorrow, red-first (ARC-C501–C506).
 - **L-165** is red-first plus fix (ARC-C313) at 17a8cb97; it is in tonight only if r19 is green.
 - **AR-C now:** rows 0–4 and 6 are met; rows 5 and 7 remain; then the checklist, then «settled».
+- **13:06Z, AR-C stops for the day (Bob agrees):**
+  - r19 on 17a8cb97 is green: lint 0, tsc clean, static 1081/0, sweep 1450/0, app 249/0 with 1 justified skip.
+  - L-165 is in (red dfd6ccb1, fix 5debb2d3).
+  - ar79/ar-c is at 8f063ff9 (record only after 17a8cb97). Nothing is unpushed or in flight.
+  - The handover is ARC-BUILD.md «End of day, 1 Dec». The staging queue is unchanged: 319 e4543431…, 320 79c03aed….
+  - **Tomorrow:** row 5 red-first (ARC-C501–C506, D5-1), Daisy's captures, row 7, then the pre-settle checklist.
+  - Main's ci on f807118f (PR #41's merge) is **success**.
