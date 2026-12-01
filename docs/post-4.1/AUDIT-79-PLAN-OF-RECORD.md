@@ -719,3 +719,4 @@ Bob paces the work. The usage allowance is shared by every session.
   - **The address sits in three places:**
     - docs/recovery/JOURNEY-LOG.md:20, a record. Replaced by a role reference in the next consolidation PR, after Sharon's review;
     - .github/staging-human-request.txt:10 and .github/workflows/staging-human-setup.yml:33. Both are **functional**: the staging teacher account's login. The first is a never-touch request file and the second is a workflow, so both are the owner's, with his choice of role address.
+- **~12:10Z, KB-E author email:** the owner turned on «Keep my email addresses private» and «Block command line pushes that expose my email» on the account that merges into main (and on his second account). **To verify:** the author address of the next web merge (PR #41), read from the API.
