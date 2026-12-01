@@ -52,7 +52,7 @@ import { Checks, type SelfTest } from "./lib";
 import { format, telling, t, type HleEvent } from "../src/lib/hle";
 import { readFileSync } from "node:fs";
 import * as kontrak from "../src/lib/pengerjaan-kontrak";
-import { G, jalankan, langkah, mulai, murid, paksa } from "./a1.test";
+import { G, akhiri, jalankan, langkah, mulai, murid, paksa } from "./a1.test";
 import { lit, psql } from "./bob26.test";
 
 const SISWA = "peraga-siswa@evaluasi.pintar.test";
@@ -399,6 +399,42 @@ rollback;`);
       c.expect(/\.pin-sec \{ margin-top: var\(--space-7\); \}/.test(css) && /\.pin-sec\.pin-ulang-blok \{ margin-bottom: var\(--space-7\); \}/.test(css),
         "R4-D: the retake block has not the result's block gap (--space-7) before and after");
       return c.verdict("the 5-minute notice under «Sisa waktu»; one lock for an ended or held sitting, the whole «Asesmen ini ditahan…» and «Kembali ke Belajar»; the retake its own block with the result's gap, §3 order kept");
+    },
+  },
+  {
+    id: "ARC-C411",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const daftar = `public.daftar_pengerjaan(${G("kelas")}, ${G("aa_post")})`;
+      // the approved further attempt, as an administrator records it (the harness inserts it past the guards)
+      const izin = (nama: string) => paksa(`insert into public.attempt_requests (institution_id, person_id, assessment_assignment_id, session_id,
+          requested_by_person_id, reason, status, decided_by_person_id, decided_at)
+        select s.institution_id, s.person_id, s.assessment_assignment_id, s.id, ${G("p_guru_a")}, 'uji ARC-C411 satu kesempatan lagi', 'APPROVED',
+               ${G("p_admin")}, now() from public.assessment_sessions s where s.id = ${G(`s_${nama}`)}`);
+      // the Pemetaan Awal handed in first (INV-27), as the learner
+      const awal = (nama: string) => [mulai(nama, "aa_pre", 1), langkah(`awal_${nama}`, nama, `select public.finish_my_session(${G(`s_${nama}`)}, null) is not null`)];
+      const baris = (nama: string) => `select d.keadaan || ':' || d.izin_belum_dipakai::text from ${daftar} d where d.person_id = ${G(`p_${nama}`)}`;
+      const m = jalankan(c, repoRoot, [
+        // L-163, the r4-atur case: approved, the next sitting ended as not counted, then a new sitting open on an ordinary attempt
+        murid("m_buka"), ...awal("m_buka"), mulai("m_buka", "aa_post", 1), izin("m_buka"),
+        langkah("akhir_buka", "guru_a", akhiri("s_m_buka", "NOT_COUNTED")),
+        mulai("m_buka", "aa_post", 1),
+        langkah("biasa", null, `select (s.attempt_request_id is null)::text from public.assessment_sessions s where s.id = ${G("s_m_buka")}`),
+        // the A1 rule kept: approved and no sitting open, the row is «not started» again
+        murid("m_tunggu"), ...awal("m_tunggu"), mulai("m_tunggu", "aa_post", 1), izin("m_tunggu"),
+        langkah("akhir_tunggu", "guru_a", akhiri("s_m_tunggu", "NOT_COUNTED")),
+        langkah("buka", "guru_a", baris("m_buka")),
+        langkah("tunggu", "guru_a", baris("m_tunggu")),
+      ]);
+      if (m) {
+        c.expect(m.biasa === "ok:true", `the new sitting was not on an ordinary attempt (the grant still unused), so the case is not L-163's: ${m.biasa}`);
+        c.expect(m.buka === "ok:OPEN:false", `an open sitting with an approved attempt unused reads ${m.buka} (expected ok:OPEN:false: the open sitting's own state wins, L-163)`);
+        c.expect(m.tunggu === "ok:ENDED_NOT_COUNTED:true", `approved with no sitting open reads ${m.tunggu} (expected ok:ENDED_NOT_COUNTED:true: the A1 «belum» rule kept)`);
+      }
+      const src = psql(`select prosrc from pg_proc where oid = 'public.daftar_pengerjaan(uuid, uuid)'::regprocedure`);
+      c.expect(/sesi_disisihkan_bagi_saya\(s\.id\)/.test(src), "daftar_pengerjaan no longer asks sesi_disisihkan_bagi_saya (L-134)");
+      return c.verdict(`L-163: an open sitting's own state wins over an approved attempt not yet used (${m?.buka}); with none open the row is «not started» again (${m?.tunggu})`);
     },
   },
 ];
