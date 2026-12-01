@@ -330,3 +330,16 @@ The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» 
   - EN: «From this learner's Mastery Checks in this class that count: the objectives not reached yet, including those from important questions not right yet. This is what to study again, not a judgement of the learner.»
 - **Otherwise:** `tujuan_arti` stays as it is. `tujuan_tidak_dihitung` is unchanged.
 - **Word check:** v3.1 gives 0 hits on these words.
+
+## Row 2 recapture 2 judged (`36b1935d`, code `dae070be`, 33 PNGs, reduced motion), 1 Dec 04:02Z
+
+**Met:**
+- **R2-A:** the summary is one row, with the chevron at its end, at all three widths. It points down when closed (`-tutup-`) and up when open. Nothing wraps at 1280.
+- **R2-B:** `tujuan_arti_dihitung` shows on s4-guru-tidak-dihitung. Where the latest sitting counts, `tujuan_arti` stays (s4-guru-dua-kesempatan).
+- **C-RW1:** met. The «Minta membaca lagi» list puts the word first. Fix 1, the gate cell and ARC-C209 are unchanged.
+
+**One line left, R2-C at 390 and 320:**
+- On r6-hasil-belajar-l14, «Lulus · 6 dari / 6 soal» breaks inside the count.
+- **The fix:** the count is one unit (`white-space: nowrap` on «6 dari 6 soal»). The line may break only after «·», and at 320 it fits whole anyway.
+
+**Verdict:** row 2 PASSES as soon as r6-hasil-belajar-l14 at 390 and 320 shows the count whole. Nothing else needs recapturing.
