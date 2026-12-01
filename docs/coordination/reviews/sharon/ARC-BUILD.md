@@ -521,3 +521,19 @@ select p.proname,
 - static 1061/1 and sweep 1427/1. **The one failure in both is UX1-TUR-ORANG-01,** whose baseline restatement (7c55133b) I accepted. It is on the later head.
 - **app 249/0:** PENUGASAN-A01 and F22-K06 both pass in the full app phase. C1W-J02 alone: PASS.
 - **r9 on aeba1e2a** (ARC-C401..C409 in its lists) is pending. Daisy's captures follow it.
+
+## Row 4: MET on the contract (r9 green on aeba1e2a; head 9d66d3e3, docs only on top) (2026-12-01 ~06:10Z)
+- **The shas at 9d66d3e3, recomputed:** 319 is `ebdc2adc…` and 320 is `3451e12c…`, both unchanged. The top commit touches `ARC-BUILD.md` only.
+- **The builder's r9 (read 06:02:27Z):** lint 0 errors (19 warnings, none new), tsc OK, **static 1064/0, sweep 1430/0** (ARC-C401..C409), **app 249/0**, C1W-J02 PASS.
+- **What I reviewed and hold MET:**
+  - **320:** `closure_at` only, never the closer or the reason; `zona` from the learner's own school; `berbatas_waktu`; L-134 kept; grants asserted.
+  - **Q2.1:** `closes_at` through `assessment_orientation`, never a direct select.
+  - **Q2.2:** ruled (a).
+- **What I did not read line by line,** and accept on the builder's account and ARC-C40x:
+  - `format.durasi`;
+  - the school-zone sweep;
+  - `sisa_jadwal`;
+  - `sisa_lima` (pinned against the C9 hold skip);
+  - the button style.
+  - The words and captures are Daisy's.
+- **Row 4 closes on Daisy's PASS on the captures.** required at the freeze: ci and the journeys green from the API.
