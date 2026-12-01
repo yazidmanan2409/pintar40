@@ -6,7 +6,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
-import { putusan, posisi, peringkat, statusKey, type Kandidat } from "@/lib/siklus";
+import { putusan, posisi, peringkat, statusKey, sesiTerbuka, type Kandidat } from "@/lib/siklus";
 import { rendersCredential, type CertificateStatus } from "@/lib/sertifikat-kontrak";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -67,10 +67,8 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
         return {
           tugas: a,
           posisi: posisi(st, ls),
-          berjalan: Boolean(
-            (st.post_session && st.post_status !== "FINALIZED") ||
-              (st.pre_session && st.pre_status !== "FINALIZED"),
-          ),
+          // the database's own open set (sesiTerbuka; Sharon 08:44Z), never «not finalised»
+          berjalan: Boolean((st.post_session && sesiTerbuka(st.post_status)) || (st.pre_session && sesiTerbuka(st.pre_status))),
         };
       }),
   );
@@ -80,7 +78,8 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
   const terbuka = await engine.openAssessments(db);
 
   const adaSesuatu =
-    (sertifikat && rendersCredential(sertifikat.status as CertificateStatus)) || berjalan.length > 0 || terbuka.length > 0;
+    // §5 (Bob 08:49Z): an approved retake waits, so «Tidak ada lagi yang menunggu» is never said under it
+    disetujui || (sertifikat && rendersCredential(sertifikat.status as CertificateStatus)) || berjalan.length > 0 || terbuka.length > 0;
 
   return (
     <>

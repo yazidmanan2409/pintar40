@@ -11,7 +11,7 @@ import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import PerTujuan from "@/components/siklus/PerTujuan";
 import { TeksBaris } from "@/components/teks/Teks";
-import { alasanBelum, bagianUlang, ketuntasan, hitunganSegel } from "@/lib/siklus";
+import { alasanBelum, bagianUlang, ketuntasan, hitunganSegel, sesiTerbuka } from "@/lib/siklus";
 import { judulHalaman } from "@/lib/judul-halaman";
 import HasilBersertifikasi from "@/components/siklus/HasilBersertifikasi";
 import { keadaanSertifikat } from "@/lib/sertifikat-kontrak";
@@ -52,7 +52,8 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
   // is open; the open retake's id is read by nothing here (Sharon: never outcome, map or review with it)
   if (!state.post_in_force) notFound();
   // a later attempt is open: this result is labelled as the earlier attempt's, with the way back to the test page
-  const terbuka = state.post_session !== null && state.post_session !== state.post_in_force && state.post_status !== "FINALIZED";
+  // (Sharon 08:44Z: the database's own open set, sesiTerbuka; a later sitting handed in or ended is not «open»)
+  const terbuka = state.post_session !== null && state.post_session !== state.post_in_force && sesiTerbuka(state.post_status);
   // ARC-KATA §5 (L-56, L-57): an approved further attempt that waits is offered here, not described (percobaan_saya)
   const disetujui = !terbuka && state.post_assignment ? await kesempatanSaya(state.post_assignment).catch(() => false) : false;
 
@@ -91,7 +92,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
   const target = ketuntasan(outcome);
   // ARC-KATA §3: the numbered sentence needs both ordinals, the open attempt's (319's post_percobaan_ke, never its id) and
   // this result's; with either missing nothing is said rather than a raw {m} or {n}
-  const ulangBerjalan = state.post_session !== null && state.post_session !== state.post_in_force && state.post_status !== "FINALIZED"
+  const ulangBerjalan = state.post_session !== null && state.post_session !== state.post_in_force && sesiTerbuka(state.post_status)
     && typeof state.post_percobaan_ke === "number" && typeof outcome.percobaan_ke === "number";
   // Z K-01: below target by the gate alone says so, and «Pelajari lagi» also takes the missed must-be-right question's
   // objectives (never shown empty: an empty list draws nothing, and belum_gerbang reads right without one; C2)

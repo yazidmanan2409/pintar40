@@ -108,7 +108,8 @@ export const arcC2Tests: SelfTest[] = [
         "the Pemetaan Awal page no longer resumes the latest begun sitting");
 
       // L-54: the result is labelled as the earlier attempt's while a later one is open, with the way back to it
-      c.expect(/const ulangBerjalan = state\.post_session !== null && state\.post_session !== state\.post_in_force && state\.post_status !== "FINALIZED"/.test(hasil),
+      // restated for AR-C row 3 (Sharon 08:44Z): «a later attempt is open» is the database's own open set (sesiTerbuka)
+      c.expect(/const ulangBerjalan = state\.post_session !== null && state\.post_session !== state\.post_in_force && sesiTerbuka\(state\.post_status\)/.test(hasil),
         "the result page does not know that a later attempt is open (post_session is not the sitting in force and not finalised)");
       c.expect(/ulangBerjalan \? \([\s\S]{0,600}hasil\.ulang_berjalan[\s\S]{0,600}href=\{`\/belajar\/\$\{tugas\}\/penguasaan`\}[\s\S]{0,200}siklus\.aksi\.penguasaan_lanjut/.test(hasil),
         "the result page does not label its result as the earlier attempt's (hasil.ulang_berjalan) with «Lanjutkan Uji Penguasaan» to the test page");

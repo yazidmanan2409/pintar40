@@ -9,7 +9,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
-import { posisi, peringkat, lessonRead, putusan, tanpaPemetaan, type Kandidat, type Putusan } from "@/lib/siklus";
+import { posisi, peringkat, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, type Kandidat, type Putusan } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import Tur from "@/components/tur/Tur";
@@ -141,13 +141,12 @@ export default async function Belajar({
       }
       return {
         tugas: a,
-        posisi: posisi(state, lessons),
-        // A session already open or paused is the one obvious next action,
-        // whatever step it belongs to.
-        berjalan: Boolean(
-          (state.post_session && state.post_status !== "FINALIZED") ||
-            (state.pre_session && state.pre_status !== "FINALIZED"),
-        ),
+        // AR-C row 3 (C-2): the approved retake read above (catatanBab asks percobaan_saya only once the latest sitting
+        // has ended) is the step, so it leads and siklus.habis never shows beside it
+        posisi: posisi(state, lessons, { sekaliLagi: cat?.jenis === "sekali_lagi" && cat.instrumen === "POST_TEST" }),
+        // A session already open or paused is the one obvious next action, whatever step it belongs to: the database's
+        // own open set (sesiTerbuka; Sharon 08:44Z), never «not finalised»
+        berjalan: Boolean((state.post_session && sesiTerbuka(state.post_status)) || (state.pre_session && sesiTerbuka(state.pre_status))),
       };
     }),
   );
@@ -237,7 +236,8 @@ export default async function Belajar({
       return denganKata(`/belajar/${id}/${instrumen}`, label,
         cat.sisaMenit === null ? s("sync.lanjut_polos") : s("sync.lanjut_sisa").replace("{durasi}", format.sisa(cat.sisaMenit * 60, locale)));
     }
-    if (cat?.jenis === "sekali_lagi") return denganKata(`/belajar/${id}/${instrumen}`, label, s("sync.mulai_lagi"));
+    // an approval offers its instrument's own action, never a bare «Mulai» (Daisy 49c0c4b2)
+    if (cat?.jenis === "sekali_lagi") return { href: `/belajar/${id}/${instrumen}`, labelKey: labelTujuan(cat.instrumen === "PRE_TEST" ? "PEMETAAN" : "PENGUASAAN") };
     if (cat?.jenis === "waktu_habis" && cat.instrumen === "POST_TEST") return denganKata(`/belajar/${id}/hasil`, label, s("sync.lihat_hasil"));
     switch (k.posisi.langkah) {
       // W2.12 (RV-7): never offer a Pemetaan Awal the chapter does not have (the offer led to a refusal page)
@@ -247,7 +247,8 @@ export default async function Belajar({
         const l = berikutnya.get(id);
         return { href: l ? `/belajar/${id}/pelajaran/${l}` : `/belajar/${id}`, labelKey: label };
       }
-      case "PENGUASAAN": return { href: `/belajar/${id}/penguasaan`, labelKey: label };
+      // AR-C row 3 (Sharon 08:44Z): handed in (its result being prepared) or ended and no longer offered: no start
+      case "PENGUASAAN": return k.posisi.penguasaan === "dikumpulkan" || k.posisi.penguasaan === "berakhir" ? null : { href: `/belajar/${id}/penguasaan`, labelKey: label };
       case "HASIL": return { href: `/belajar/${id}/hasil`, labelKey: label };
     }
   }
@@ -280,7 +281,7 @@ export default async function Belajar({
   // D-084 J6.13 (STU-18): WHETHER ANYTHING IS WAITING. A learner whose every chapter is finished, with no open
   // assessment, no lesson a teacher asked to be read again and no feedback still owed, is told so in so many words
   // where the next step would stand, and is not told that something is under way today.
-  const menunggu = Boolean(utama) || terbuka.length > 0 || berjalan.length > 0 || diminta.length > 0 || umpanBalik.some((u) => !u.sudahDijawab);
+  const menunggu = Boolean(utama) || [...catatan.values()].some((c) => c.jenis === "sekali_lagi") || terbuka.length > 0 || berjalan.length > 0 || diminta.length > 0 || umpanBalik.some((u) => !u.sudahDijawab);
 
   return (
     <>
@@ -405,6 +406,7 @@ export default async function Belajar({
                 posisi={k.posisi}
                 locale={locale}
                 aksi={aksi(k)}
+                diAtas={k === utama}
                 target={capaian.get(k.tugas.learning_assignment_id) ?? null}
                 catatan={kalimatCatatan(catatan.get(k.tugas.learning_assignment_id))}
               />

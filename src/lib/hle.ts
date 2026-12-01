@@ -1516,6 +1516,7 @@ export type HleEvent =
   | "siklus.di.peta"
   | "siklus.di.pelajaran"
   | "siklus.di.penguasaan"
+  | "siklus.di.penguasaan_berjalan"
   | "siklus.di.hasil"
   | "siklus.dari"
   | "siklus.selesai_n"
@@ -6100,6 +6101,8 @@ const table: Table = {
   "siklus.di.peta": { default: "Peta bacaan sudah siap", en: "The reading map is ready" },
   "siklus.di.pelajaran": { default: "Sedang di Pelajaran", en: "You are at Lessons" },
   "siklus.di.penguasaan": { default: "Siap untuk Uji Penguasaan", en: "Ready for the Mastery Check" },
+  // AR-C row 3, L-64 (ARC-KATA §7): a begun Uji Penguasaan is never «Siap untuk»
+  "siklus.di.penguasaan_berjalan": { default: "Uji Penguasaan sedang berjalan", en: "The Mastery Check is in progress" },
   "siklus.di.hasil": { default: "Selesai", en: "Finished" },
   "siklus.dari": { default: "dari", en: "of" },
   "siklus.selesai_n": { default: "selesai", en: "finished" },

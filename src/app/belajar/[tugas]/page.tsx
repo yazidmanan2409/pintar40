@@ -4,7 +4,8 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
-import { posisi, statusKey, lessonRead, tanpaPemetaan, penguasaanTerbuka } from "@/lib/siklus";
+import { posisi, statusKey, lessonRead, tanpaPemetaan, penguasaanTerbuka, sesiTerbuka } from "@/lib/siklus";
+import { catatanBab } from "@/lib/pengerjaan";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import JejakSiklus from "@/components/siklus/JejakSiklus";
@@ -38,7 +39,11 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
     engine.cycleState(db, tugas),
     engine.lessons(db, tugas),
   ]);
-  const p = posisi(state, lessons);
+  // AR-C row 3 (C-2): the approved retake (catatanBab asks percobaan_saya only once the latest sitting has ended), as the home reads it
+  const cat = await catatanBab(state).catch(() => null);
+  const p = posisi(state, lessons, { sekaliLagi: cat?.jenis === "sekali_lagi" && cat.instrumen === "POST_TEST" });
+  // L-46 (ARC-KATA §7): with every lesson read, siklus.siap.arti gives the map's intro way
+  const semuaDibaca = p.pelajaranTotal > 0 && p.pelajaranSelesai >= p.pelajaranTotal;
 
   // The map is derived from the MAPPING session's evidence, so it exists only
   // once that session is finalized.
@@ -59,7 +64,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
       case "PEMETAAN":
         return tanpaPemetaan(p) ? null : {
           href: `/belajar/${tugas}/pemetaan`,
-          labelKey: labelTujuan("PEMETAAN", { berjalan: Boolean(state.pre_session && state.pre_status !== "FINALIZED") }),
+          labelKey: labelTujuan("PEMETAAN", { berjalan: Boolean(state.pre_session && sesiTerbuka(state.pre_status)) }),
         };
       case "PETA":
       case "PELAJARAN":
@@ -69,10 +74,11 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
               labelKey: labelTujuan("PELAJARAN", { belumMembaca: p.pelajaranSelesai === 0 }),
             }
           : null;
+      // AR-C row 3 (Sharon 08:44Z): handed in (its result being prepared) or ended and no longer offered: no start
       case "PENGUASAAN":
-        return {
+        return p.penguasaan === "dikumpulkan" || p.penguasaan === "berakhir" ? null : {
           href: `/belajar/${tugas}/penguasaan`,
-          labelKey: labelTujuan("PENGUASAAN", { berjalan: Boolean(state.post_session && state.post_status !== "FINALIZED") }),
+          labelKey: labelTujuan("PENGUASAAN", { berjalan: p.penguasaan === "berjalan" }),
         };
       case "HASIL": return { href: `/belajar/${tugas}/hasil`, labelKey: labelTujuan("HASIL") };
     }
@@ -103,7 +109,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
               ? ` — ${format.number(p.pelajaranSelesai, locale)} ${s("siklus.dari")} ${format.number(p.pelajaranTotal, locale)} ${s("siklus.selesai_n")}`
               : ""}
           </h2>
-          {peta.length > 0 ? <p className="pin-sub">{s("map.intro")}</p> : null}
+          {peta.length > 0 ? <p className="pin-sub">{semuaDibaca ? s("siklus.siap.arti") : s("map.intro")}</p> : null}
           {aksi ? (
             <div className="pin-actions">
               <Link className="pin-btn pin-primary" href={aksi.href}>

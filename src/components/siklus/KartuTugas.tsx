@@ -19,6 +19,7 @@ export default function KartuTugas({
   aksi,
   target = null,
   catatan = null,
+  diAtas = false,
 }: {
   tugas: AssignmentEntry;
   posisi: Posisi;
@@ -29,6 +30,8 @@ export default function KartuTugas({
   catatan?: string | null;
   /** D-085 M3, AR-C (ARC-KATA §1): on a finished chapter, its own verdict word (putusan()); null when there is none */
   target?: Putusan | null;
+  /** R-1 (AR-C row 3): this chapter is the one in «Langkah berikutnya» above; it keeps its title and one status line */
+  diAtas?: boolean;
 }) {
   const s = (k: Parameters<typeof t>[0]) => t(k, "learner", { locale });
   // "Sedang di Pelajaran — 3 dari 5 selesai". The counts are only meaningful
@@ -46,7 +49,7 @@ export default function KartuTugas({
         {tugas.subject} · {tugas.grade_label}
       </span>
       <span className="pin-ttitle">{tugas.title}</span>
-      <JejakSiklus posisi={posisi} locale={locale} />
+      {diAtas ? null : <JejakSiklus posisi={posisi} locale={locale} />}
       <div className="pin-tfoot">
         <span className="pin-tstatus">
           {s(statusKey(posisi) as Parameters<typeof t>[0])}
@@ -55,13 +58,13 @@ export default function KartuTugas({
               its own bersertifikasi takes (AR-C, ARC-KATA §1) */}
           {posisi.langkah === "HASIL" && target ? ` · ${s(`siklus.putusan.${target}`)}` : ""}
         </span>
-        {aksi ? (
+        {aksi && !diAtas ? (
           <Link className="pin-btn" href={aksi.href}>
             {aksi.label ?? s(aksi.labelKey)}
           </Link>
         ) : null}
       </div>
-      {catatan ? <p className="pin-meta" data-catatan-bab="">{catatan}</p> : null}
+      {catatan && !diAtas ? <p className="pin-meta" data-catatan-bab="">{catatan}</p> : null}
     </article>
   );
 }

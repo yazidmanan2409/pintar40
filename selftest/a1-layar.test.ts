@@ -1010,8 +1010,10 @@ rollback;
         c.expect(k6.length > 0 && !/sekali lagi|ditolak|belum perlu/i.test(kata(k6)) && reasonFree(k6), `after a decline the card reads: ${kata(k6).slice(0, 300)}`);
         sebagaiEmail(GURU.identitas, `select public.minta_percobaan(${lit(s2)}, 'uji A1: diminta sekali lagi')`);
         sebagaiEmail(KADEP.identitas, `select public.putuskan_percobaan(${lit(menunggu())}, true, null)`);
+        // restated for AR-C row 3 (Daisy, ARC-KATA «Row 3 questions», 49c0c4b2): an approval offers its instrument's own
+        // action, «Mulai Pemetaan Awal», never a bare «Mulai»
         const k7 = await kartu();
-        c.expect(k7.length > 0 && k7.every((k) => teks(k).includes("Pemetaan Awal dapat dikerjakan sekali lagi.") && new RegExp(`href="/belajar/${d.la}/pemetaan"[^>]*>Mulai<`).test(k.replace(/<!-- -->/g, ""))) && reasonFree(k7),
+        c.expect(k7.length > 0 && k7.every((k) => teks(k).includes("Pemetaan Awal dapat dikerjakan sekali lagi.") && new RegExp(`href="/belajar/${d.la}/pemetaan"[^>]*>Mulai Pemetaan Awal<`).test(k.replace(/<!-- -->/g, ""))) && reasonFree(k7),
           `after an approval the card reads: ${kata(k7).slice(0, 300)}`);
         const hs = await (await murid.halaman(`/belajar/${d.la}/pemetaan`)).text();
         c.expect(rapi(hs).includes('name="penugasan"'), "the granted attempt's orientation is not offered at the instrument's address (it leads to the map of the finished sitting)");

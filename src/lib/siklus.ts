@@ -288,7 +288,7 @@ export function statusKey(p: Posisi): string {
     case "PEMETAAN": return "siklus.di.pemetaan";
     case "PETA": return "siklus.di.peta";
     case "PELAJARAN": return "siklus.di.pelajaran";
-    case "PENGUASAAN": return "siklus.di.penguasaan";
+    case "PENGUASAAN": return p.penguasaan === "berjalan" ? "siklus.di.penguasaan_berjalan" : "siklus.di.penguasaan";
     case "HASIL": return "siklus.di.hasil";
   }
 }
