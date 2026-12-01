@@ -747,3 +747,8 @@ Bob paces the work. The usage allowance is shared by every session.
   - The handover is ARC-BUILD.md «End of day, 1 Dec». The staging queue is unchanged: 319 e4543431…, 320 79c03aed….
   - **Tomorrow:** row 5 red-first (ARC-C501–C506, D5-1), Daisy's captures, row 7, then the pre-settle checklist.
   - Main's ci on f807118f (PR #41's merge) is **success**.
+- **13:07Z, PR #42 merged** (the first daily consolidation) under the owner's delegation:
+  - merge commit 98601a9a; head 91a67bb3;
+  - ci 19 of 19 success; Sharon PASS 2065ffe4; documentation only;
+  - main now holds the knowledge-base pages A, B, I, J and HANDOVER, the Rev 3.3 roadmap pointers and KB-A…G.
+  - Edits since are on claude/kb-next and this branch, and go into the next consolidation.
