@@ -1,0 +1,67 @@
+{
+  "perjalanan": "j4-arc-jam",
+  "nama": "Galih · guru 8A",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "keadaan fiksasi: tenggat satu pengerjaan dimajukan, lalu sudah lewat dan belum ditutup (dibuat melewati penjaga hari ini)",
+    "jam perangkat digeser di halaman uji ini saja (±10 menit)"
+  ],
+  "mulai": "2026-12-01T12:13:30.920Z",
+  "langkah": [
+    {
+      "id": "G3a",
+      "judul": "Galih asks to continue; his teacher allows it",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-guru-mengajar-menunggu",
+        "02-guru-siapa-permintaan",
+        "03-guru-diizinkan"
+      ],
+      "amatan": [],
+      "data": {
+        "permission_needed": true,
+        "teacher_home_while_waiting": "SMP Sintetis Cendekia / TA 2026/2027 SELASA, 1 DES 2026 Selamat malam, Dimas Saputra Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. Tidak ada yang menunggu keputusan Anda hari ini. KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8A Matematika 6 murid Pemetaan Awal — Persamaan Linear Satu Variabel · 2/6 mengumpulkan Uji Penguasaan — Persamaan Linear Satu Variabel · 1/6 mengumpulkan Pemetaan Awal — Statistika Dasar · 1/6 mengumpulkan Uji Penguasaan — Statistika Dasar · 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid SEDANG BERJALAN Pemetaan Awal — Persamaan Linear Satu Variabel · 8A Minggu, 30 Mei 2027 2/6 mengumpulkan Berjalan Uji Penguasaan — Persamaan Linear Satu Variabel · 8A Minggu, 30 Mei 2027",
+        "teacher_allow_question": "Izinkan Galih Pratama melanjutkan Uji Penguasaan setelah masuk lagi? Sesi sebelumnya tidak menyimpan jawabannya lagi. Jawaban yang sudah tersimpan tetap ada. Tindakan ini dicatat.",
+        "teacher_allow_words": "✓Galih Pratama dapat melanjutkan sampai pukul 19.23 WIB."
+      },
+      "tab": 25,
+      "url": "/belajar",
+      "ms": 15114
+    },
+    {
+      "id": "G3b",
+      "judul": "deadline in 75 s; the device's clock 10 minutes ahead: no lock",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "deadline": "2026-12-01T12:15:01.125Z",
+        "G3-i": false
+      },
+      "tab": 0,
+      "url": "/belajar",
+      "ms": 5811
+    },
+    {
+      "id": "G3c",
+      "judul": "deadline 30 s ago, not yet closed; the device's clock 10 minutes behind: locked",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "deadline": "2026-12-01T12:13:21.942Z",
+        "status_before": "IN_PROGRESS",
+        "G3-ii": false,
+        "status_after": "IN_PROGRESS"
+      },
+      "tab": 0,
+      "url": "/belajar",
+      "ms": 5605
+    }
+  ],
+  "selesai": "2026-12-01T12:13:57.451Z",
+  "sampai_akhir": true
+}

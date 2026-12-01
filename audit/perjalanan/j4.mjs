@@ -14,6 +14,10 @@
 //   «waktu-habis»     the time runs out while he is away (fixture w9-tenggat, labelled); the two views after
 //   «pemeliharaan»    a platform maintenance planned in 10 minutes (fixture w9-pemeliharaan: the T−15 staff line), then
 //                     started now (w9-pemeliharaan-mulai: stage 0); the two views at each moment
+// AR-C (AUDIT_AR_C=1, ar-c-periksa.mjs): after the walks, per width on a fresh world, G3 «the deadline lock on the
+//   server's clock»: L1 and L2 again (allowed to continue), then w9-tenggat (G3-i, device +10 min) and w9-lewat-tenggat
+//   (G3-ii, device −10 min). AUDIT_AR_C_SAJA=jam runs that block alone (a partial J4).
+import { AKTIF as AR_C, SAJA as AR_C_SAJA, pemeriksa as pemeriksaC } from "./ar-c-periksa.mjs";
 import { APP, dunia, jalan, lewatiTur, kerjakan, kunciBab, pilihBahasa, ringkas, masukEmail, muatUlang, keluar, BAHASA, LEBAR } from "./lib.mjs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
@@ -126,6 +130,7 @@ function orang(j, D) {
 
 const hasil = [];
 if (CABANG) process.exit(await cabang());
+if (AR_C && AR_C_SAJA === "jam") process.exit(await jamArc());
 
 for (const lebar of LEBAR) {
   muatUlang();
@@ -193,7 +198,54 @@ for (const lebar of LEBAR) {
 
   hasil.push(await j.selesai());
 }
+if (AR_C) { const m = await jamArc(); if (m) process.exit(m); }
 process.exit(ringkas("j4", hasil));
+
+/** AR-C G3, per width on a fresh world (returns non-zero when anything is red, or the walk failed) */
+async function jamArc() {
+  let merahAR = 0; const hasilJ = [];
+  for (const lebar of LEBAR) {
+    muatUlang();
+    const D = dunia();
+    const j = await jalan({ perjalanan: "j4-arc-jam", lebar, zona: "WIB", nama: "Galih · guru 8A",
+      label: ["keadaan fiksasi: tenggat satu pengerjaan dimajukan, lalu sudah lewat dan belum ditutup (dibuat melewati penjaga hari ini)",
+              "jam perangkat digeser di halaman uji ini saja (±10 menit)"] });
+    const { page } = j;
+    const O = orang(j, D);
+    const P = pemeriksaC(j);
+    await j.langkah("G3a", "Galih asks to continue; his teacher allows it", async ({ rec, foto, data }) => {
+      await page.goto(`${APP}/masuk`);
+      await pilihBahasa(j);
+      await masukEmail(j, O.galih);
+      await page.goto(`${APP}/belajar/${O.T}/penguasaan`);
+      await page.waitForLoadState("networkidle").catch(() => {});
+      data("permission_needed", rec_true(RAPI(await page.locator("main").innerText())));
+      await keluar(j);
+      await O.izinkan(rec, foto, data);
+      await masukEmail(j, O.galih);
+    });
+    await j.langkah("G3b", "deadline in 75 s; the device's clock 10 minutes ahead: no lock", async ({ data }) => {
+      fiksasi("w9-tenggat");
+      const tenggat = j.baca(`select to_char(authoritative_deadline at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') from public.assessment_sessions where id = '${D["w9.sesi"]}'`);
+      data("deadline", tenggat);
+      data("G3-i", await P.g3Maju(O.T, tenggat, true));
+    });
+    await j.langkah("G3c", "deadline 30 s ago, not yet closed; the device's clock 10 minutes behind: locked", async ({ data }) => {
+      fiksasi("w9-lewat-tenggat");
+      const tenggat = j.baca(`select to_char(authoritative_deadline at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') from public.assessment_sessions where id = '${D["w9.sesi"]}'`);
+      const status = j.baca(`select status::text from public.assessment_sessions where id = '${D["w9.sesi"]}'`);
+      data("deadline", tenggat); data("status_before", status);
+      data("G3-ii", await P.g3Mundur(O.T, tenggat, status, true));
+      data("status_after", j.baca(`select status::text from public.assessment_sessions where id = '${D["w9.sesi"]}'`));
+    });
+    const h = await j.selesai();
+    hasilJ.push(h);
+    merahAR += P.merah();
+    console.log(`AR-C G3 ${lebar}: ${P.merah() ? `${P.merah()} MERAH` : "semua HIJAU"} (${join(j.out, "ar-c.jsonl")})`);
+  }
+  const r = ringkas("j4-arc-jam", hasilJ);
+  return merahAR ? 1 : r;
+}
 
 function rec_true(t) { return /perlu diizinkan guru|teacher's permission|needs your teacher/i.test(t); }
 
