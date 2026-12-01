@@ -16,3 +16,8 @@
 - **history/4.0-GROUND-ZERO-BRIEF.md:** the owner's 4.0 brief, a description of review scope and principles. It holds no secrets, credentials or finding detail. The neutralised tool name is noted in its own custody note.
 - **EDUCATIONAL-EVIDENCE-POLICY, INVENTORY, the BOB-RESUME notes, README, A-product (+7) and the plan of record:** index, policy pointers and status only.
 - **G-release:** my staging.yml nit is applied.
+
+## The head moved to 5c28fa72324ff296ceb28655ccc0321b1902cd36: the PASS carries (2026-12-01 ~16:25Z)
+- **The change:** `git diff 2d9d7490 5c28fa72` touches one file, `EDUCATIONAL-EVIDENCE-POLICY.md` (+9/−4). It brings in Daisy's three-outcomes table and two lines, plus one source cell.
+- **«Set aside by an integrity review»** is said at class level, with no reason, as L-134 requires. That is the same as the public learner and teacher wording. No mechanism and no personal data.
+- **required: ci green on 5c28fa72, read from the API.**

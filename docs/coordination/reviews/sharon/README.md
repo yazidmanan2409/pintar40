@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| PR #44, head moved (Daisy's three-outcomes correction) | **PASS** carries; required: ci green (API) | 5c28fa72324ff296ceb28655ccc0321b1902cd36 | PR44-KB-CONSOLIDATION-2d9d7490.md |
 | PR #46, step 1b my records (149 + 14 redacted) | **PASS** (exact set, blob-identical); required: ci green (API) | 7b3e94d541a6bc4bbfe30b92f6c635eaa307862a | KB1B-SHARON-LIST.md |
 | KB pages F, C-overview, C-services (Second Eye) | **PASS** (names only, all already public on main) | claude/kb-f 8f779b0c | KB-F-C-8f779b0c.md |
 | PR #45, step 1b domain H (233 files; alat/ left out) | **PASS** carries; required: ci green (API) | 47338eabb1e9ba62725f8335a3b54d0a86126ee7 | KB1B-DAISY-H-a2aeb1b5.md |
