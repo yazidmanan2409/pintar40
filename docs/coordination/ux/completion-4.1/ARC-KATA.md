@@ -544,7 +544,7 @@ The `siklus.di.*` lines are headings (h2, the card's status line, the top card's
   - **What I need to see:** the player opened in that window does not invite answering. The clock reads «kurang dari 1 menit», never a negative or «0 menit». A save is refused with the ordinary time-up message, not an error.
   - **If it isn't so:** in that window, the step line should read `waktu_habis`.
 
-## Row 3 captures judged (`4f7fd946`, code `0bbf936a`, `layar-row3/`, 42 PNGs), 1 Dec 11:05Z
+## Row 3 captures judged (`4f7fd946`, code `0bbf936a`, `layar-row3/`, 42 PNGs), 1 Dec 10:50Z
 
 A sub-agent read every 390 and 320 capture as a second reader. I checked its findings against the images myself; this verdict is mine.
 
