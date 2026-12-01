@@ -119,7 +119,10 @@ begin
                      and not public.sesi_disisihkan_bagi_saya(s.id) end,   -- AR-B L-134 (F1): set aside by a review, never why
            public.percobaan_terpakai(m.pid, aa.id), v_batas,
            s.attempt_request_id is not null,
-           exists (select 1 from public.attempt_requests g where g.person_id = m.pid
+           -- AR-C L-163 (Bob 07:06Z): an open sitting's own state wins; the granted attempt waits unused, but the row
+           -- reads «not started» again only when no sitting of the learner's is open
+           coalesce(s.status not in ('CREATED', 'IN_PROGRESS', 'PAUSED'), true)
+           and exists (select 1 from public.attempt_requests g where g.person_id = m.pid
                      and g.assessment_assignment_id in (select public.percobaan_penugasan_segaris(aa.id))
                      and g.status = 'APPROVED'
                      and not exists (select 1 from public.assessment_sessions x where x.attempt_request_id = g.id)),
@@ -173,6 +176,10 @@ begin
   end if;
   if (select prosrc from pg_proc where oid = 'public.daftar_pengerjaan(uuid, uuid)'::regprocedure) !~ 'sesi_disisihkan_bagi_saya\(s\.id\)' then
     raise exception 'AR-C row 4: daftar_pengerjaan no longer asks sesi_disisihkan_bagi_saya (L-134)';
+  end if;
+  if (select prosrc from pg_proc where oid = 'public.daftar_pengerjaan(uuid, uuid)'::regprocedure)
+     !~ 'coalesce\(s\.status not in \(''CREATED'', ''IN_PROGRESS'', ''PAUSED''\), true\)\s+and exists \(select 1 from public\.attempt_requests g' then
+    raise exception 'AR-C L-163: daftar_pengerjaan lets an approved attempt not yet used override an open sitting';
   end if;
   if pg_get_function_result('public.daftar_pengerjaan(uuid, uuid)'::regprocedure) !~ 'berbatas_waktu boolean\)?$' then
     raise exception 'AR-C row 4: daftar_pengerjaan does not say whether a sitting is timed (L-119)';
