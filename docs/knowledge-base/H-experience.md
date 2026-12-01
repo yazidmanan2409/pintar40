@@ -8,7 +8,11 @@
 
 1. **[A · Product](A-product.md), «The First Experience».** It's the test every H decision answers to: would a teacher, a parent or a ten-year-old understand this screen without being told?
 2. **The binding word list:** `docs/coordination/ux/roadmap/TINJAUAN-AR79-PLAN.md` §2.
-3. **The forbidden-word rules and their reasons:**
+3. **This domain's own pages:**
+   - [H-KOSAKATA](H-KOSAKATA.md): the current words in one place;
+   - [H-PRINSIP](H-PRINSIP.md): the principles, with examples;
+   - [H-PERIKSA](H-PERIKSA.md): the checklist and the review procedure.
+4. **The forbidden-word rules and their reasons:**
    - the rules: `docs/coordination/ux/completion-4.1/kata-terlarang.json`;
    - the reasons: `docs/coordination/ux/completion-4.1/KATA-TERLARANG-CATATAN.md`.
 
@@ -46,9 +50,16 @@
 - **Two readings:** against the word list, then as someone seeing PINTAR for the first time (a teacher between lessons, a parent on a phone, a ten-year-old). A second reader (a sub-agent) is allowed; the verdict stays Daisy's.
 - **Verdicts:** PASS, or open items with their words, recorded in the batch's KATA record.
 
-## 5 · Gaps (known; being filled)
+## 5 · Journeys and recovery
 
-- **One consolidated current glossary.** Today it's split across §2 of TINJAUAN, KOSAKATA, KEPUTUSAN-KAMU-SD, kata-terlarang and the per-batch records.
-- **A principles page:** the three outcomes, honest uncertainty, the next action, recovery, «kamu/Anda». Each would come with examples.
-- **One accessibility and responsive checklist** with the review procedure. Today it's spread across SKILL-SPEC §12/§13/§17, `sistem-desain/project/06` and batch evidence.
-- **A map of journeys and recovery** linking J1–J12 to their states.
+| Journey | Who | Where |
+|---|---|---|
+| J1 First day (SD) · J2 One chapter, start to certificate · J3 The gate, the retake, the new result · J4 An interrupted sitting | learner | `docs/coordination/ux/roadmap/AUDIT-79-SKRIP-PERJALANAN.md` §2; the composed screens in `sistem-desain/project/` (J1–J7) |
+| J5 A teacher's week · J6 Authoring with AI drafts · J7 A key correction after results exist | teacher | the same |
+| J8 A school year set up · J9 A promotion, then a transfer · J10 Locked out · J11 Reading the school · J12 Operating PINTAR | admin, head, operator | the same |
+| Recovery: an interrupted or moved sitting, permissions, nothing to resume | learner and teacher | `docs/coordination/ux/completion-4.1/A3-KODE-PEMULIHAN.md` |
+| Time running out, held, ended, past the deadline | learner and teacher | `ARC-KATA.md` §9 and rows 3 and 4 |
+
+## 6 · Gaps (known)
+
+- **A state-by-state map** of each journey (J1–J12 against its screens and recovery), drawn from the script and the batch records. To come after AR-C.
