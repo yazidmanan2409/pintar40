@@ -658,3 +658,7 @@ Bob paces the work. The usage allowance is shared by every session.
   - **Row 3 built,** page only, red first (C301–C303 plus Sharon's 08:59Z and 09:02Z rulings).
   - **Staging step 0 addition (Sharon):** a read-only count of sittings that are EXPIRED, with closure_kind null and no result. It goes with the 319 and 320 queries before AR-C's merge.
 - **10:02Z: migration shas changed again** (Sharon's C-B1 and C-B2; ar79/ar-c 0bbf936a). **Staging queue: 319 = e4543431…7fc4b, 320 = a72b4c3d…fd956** (a header nit only). The earlier 319 and 320 shas are superseded. Sharon re-checks; the sha at the freeze is the one that counts.
+- **11:15Z:**
+  - **AR-C full run r16 is green** (Sharon, 5086c68a).
+  - **Migration 320 will be amended once more** (adding pengerjaan_saya.berbatas_waktu). **The 320 sha in the staging queue is PENDING Sharon's verification: don't stage it before then.**
+  - **319 is unchanged** at e4543431….
