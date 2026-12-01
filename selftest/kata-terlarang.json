@@ -1,5 +1,5 @@
 {
-  "versi": 3,
+  "versi": "3.1",
   "pemilik": "Daisy (words); Second Eye (the check); Bob (where it runs)",
   "sumber": "TINJAUAN-AR79-PLAN.md §2 (the word list); ARA-KATA §12; ARB-KATA; ARC-KATA",
   "cara_baca": "Each rule: a pattern (regex, case-sensitive unless 'i' is in flags) checked in the given language(s) of every hle.ts key whose name starts with one of 'lingkup' ('*' = all keys). 'izin' lists exact keys allowed despite the pattern, each with a reason. 'berlaku_sejak' names the batch that removes the existing hits; the check enforces a rule only once that batch has merged, and before that it reports hits without failing.",
@@ -295,6 +295,19 @@
       ],
       "ganti": "«Belum lulus» says a known outcome and nothing else",
       "alasan": "«Belum lulus» is a known unsuccessful outcome; it never hedges (the owner, 1 Dec).",
+      "berlaku_sejak": "AR-C",
+      "izin": []
+    },
+    {
+      "id": "tanpa-hasil-resmi-netral",
+      "pola": "dihitung|counted|lulus|passed|ditentukan|decided|target",
+      "flags": "i",
+      "bahasa": "both",
+      "lingkup": [
+        "mengajar.baris.tanpa_hasil_resmi"
+      ],
+      "ganti": "«Tidak ada hasil resmi untuk kesempatan ini.» and nothing else",
+      "alasan": "Sharon C-RW1 (1 Dec 03:15Z): a sitting with no official result (a non-official channel, INV-20) is not excluded and has no verdict. It is never told as «Tidak dapat dihitung», nor with any outcome word.",
       "berlaku_sejak": "AR-C",
       "izin": []
     }
