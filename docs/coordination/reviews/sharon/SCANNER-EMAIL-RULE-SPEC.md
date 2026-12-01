@@ -52,3 +52,12 @@ It touches `scripts/guard`, the CI guard, so the merge is under the usual ACTIVE
 - **required: ci green on 5ec13de8, read from the API.** This changes the CI guard (`scripts/guard`), so the merge is under ACTIVE-GOVERNANCE §2.
 - **Publishing this spec:** once #48 merges, the gap is closed, and this record (with its pre-fix description) may then go to main.
 - **PR #48 updated to f200f93482c4bf667f8545c52160a12bcf7cb07e (~19:50Z): the PASS carries.** It is a main-merge only (parents 5ec13de8 and fe52bee1). `git diff 5ec13de8 f200f934` over the five files is empty, and against main the PR still differs in exactly those five. **required: ci green on f200f934, read from the API.**
+- **PR #48 at da03439312af52cc075c37a1ed2ea7e345219ea0 (~20:40Z): PASS, re-reviewed because the assertion changed.**
+  - **Why it changed:** ci's full selftest was red on f200f934 (CI-W02: code that CI runs may not name a staging request file). The fix touches `selftest/secguard.test.ts` only; `scripts/guard` and `allowlist.json` are unchanged.
+  - **The test now takes its paths from the real entry, and still pins them as strongly:** exactly two distinct exact `.github/` paths with no pattern characters, the human-staging workflow, and the request derived from its name. An empty, widened or patterned scope fails, and R1–R5 run over those paths.
+  - **My own run** (scratch worktree, removed):
+    - CI-W02, SEC-G01, SEC-G02 and SEC-G04 PASS;
+    - with `scripts/guard` reverted to main 3db85b82, SEC-G04 FAILS on R1, R3, R5 and the scope;
+    - eslint is clean.
+  - **required: ci green on da034393, read from the API.**
+  - *Lesson (Bob's, and in my evidence rule too):* a targeted run is not the gate. Run the stage that owns the file, here the static stage with CI-W02.
