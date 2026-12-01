@@ -718,6 +718,29 @@ select p.proname,
   - **«Tersimpan» must be true when shown.** If that save was refused or kept unscored, the screen claimed something false, and that becomes part of C-R3-G1.
 - *Could reasonably have been anticipated:* yes, by me. At row 4 I ruled «one lock for an ended or held sitting» and didn't ask about the stretch between the deadline and the closer's end, when the sitting isn't yet ended but no time remains.
 
+## Daisy's display rule for the deadline → closer window (ARC-KATA 02dfed5f, via Bob 10:56Z): confirmed within C-R3-G1 (2026-12-01 ~11:00Z)
+- **The proposal.** Between `authoritative_deadline` and the closer's end (up to about 5 min), the state stays *berjalan*.
+  - The player locks and says «Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai.»
+  - The home says «Waktu Uji Penguasaan sudah habis», with no «Lanjutkan».
+- **Confirmed. It fits C-R3-G1, and the home half is part of it:** the home must not invite the learner to answer when no time remains.
+- **The words are true, as I read the contract:**
+  - an answer the server stored before the deadline is LIVE and scored;
+  - one stored within the grace is LATE_SYNC and scored.
+  - «Jawaban yang sudah tersimpan akan dinilai» claims nothing about answers not yet stored. Wording is Daisy's.
+- **What comes with it** (part of C-R3-G1, not new conditions):
+  - **The deadline is the server's `authoritative_deadline`**, including any restored stop time. A sitting with no deadline is untouched.
+    - A **held** sitting keeps its own state and words (SITTING_FROZEN; row 4's lock). The window rule does not override a hold.
+  - **The lock is on the player route itself, not only the hidden link.** Opening `/penguasaan` directly in the window shows the locked state with no answerable item.
+  - **Answers still queued:** while the player's own unsent queue holds answers made before the deadline, it keeps sending them.
+    - It must not show «Tersimpan» for an answer until the server has acknowledged it.
+    - A «sedang dikirim» line while the queue drains is Daisy's to word.
+  - **Red first:** world 3 at +30 s:
+    - the home shows «Waktu Uji Penguasaan sudah habis» and no «Lanjutkan»;
+    - the player route, opened directly, is locked with Daisy's line;
+    - a queued pre-deadline answer is still saved LATE_SYNC and scored.
+  - Green in the next full run (API).
+- **C-R3-G2 (the facts of the 390 save) stays open.**
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
