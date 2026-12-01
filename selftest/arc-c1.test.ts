@@ -293,6 +293,38 @@ rollback;`);
     },
   },
   {
+    id: "ARC-C111",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      // Sharon 10:57Z (1): the deadline-to-close window applies to a TIMED sitting only, so the learner's own read says
+      // whether the sitting is timed (berbatas_waktu = authoritative_deadline is not null, set at open), as the teacher's
+      // daftar_pengerjaan already does; an untimed sitting's tenggat is the schedule's close and must not be read as one
+      const baca = (batas: string): string => {
+        try {
+          const keluar = psql(`begin;
+create temp table t_s on commit drop as select s.* from public.assessment_sessions s join public.accounts a on a.person_id = s.person_id
+  join auth.users u on u.id = a.auth_user_id where u.email = ${lit(SISWA)} and s.status = 'FINALIZED' and s.mode = 'POST_TEST';
+grant select on t_s to authenticated;
+set local session_replication_role = replica;
+update public.assessment_sessions set authoritative_deadline = ${batas} where id = (select id from t_s);
+set local session_replication_role = origin;
+select selftest.as_user(${lit(SISWA)});
+select 'baca|' || coalesce(public.pengerjaan_saya((select id from t_s)) ->> 'berbatas_waktu', 'NULL');
+reset role;
+rollback;`);
+          return keluar.split("\n").find((b) => b.startsWith("baca|"))?.slice(5) ?? `no row: ${keluar.slice(0, 200)}`;
+        } catch (e) { return `error: ${(e as Error).message.slice(0, 300)}`; }
+      };
+      const ya = baca("now() + interval '1 hour'"), tidak = baca("null");
+      c.expect(ya === "true", `a timed sitting: pengerjaan_saya.berbatas_waktu is ${ya} (expected true)`);
+      c.expect(tidak === "false", `an untimed sitting: pengerjaan_saya.berbatas_waktu is ${tidak} (expected false)`);
+      const src = psql(`select prosrc from pg_proc where oid = 'public.pengerjaan_saya(uuid)'::regprocedure`);
+      c.expect(/'berbatas_waktu', s\.authoritative_deadline is not null/.test(src), "pengerjaan_saya does not say berbatas_waktu from authoritative_deadline");
+      return c.verdict(`pengerjaan_saya as the learner, rolled back: timed ${ya}, untimed ${tidak}; read from authoritative_deadline`);
+    },
+  },
+  {
     id: "ARC-C104",
     requires: ["db"],
     run: async () => {
