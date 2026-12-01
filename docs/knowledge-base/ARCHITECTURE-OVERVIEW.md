@@ -1,6 +1,6 @@
 # Architecture overview: PINTAR as it stands on main
 
-**Owner: Bob; accuracy read by Second Eye** (C's owner). This closes INVENTORY §3, gap 1. It is **an orientation, not a specification.** It describes main as read on 1 Dec 2026 (main `e9567c40`, 318 migrations). The frozen baseline (`docs/rebuild/00`–`16`) and the ADRs are the specifications; the code and migrations are the truth. **Where this page and the code differ, the code is right and this page is corrected.**
+**Owner: Bob. Second Eye's accuracy read (as C's owner): pending.** This closes INVENTORY §3, gap 1. It is **an orientation, not a specification.** It describes main as read on 1 Dec 2026 (main `e9567c40`, 318 migrations). The frozen baseline (`docs/rebuild/00`–`16`) and the ADRs are the specifications; the code and migrations are the truth. **Where this page and the code differ, the code is right and this page is corrected.**
 
 ## 1 · The stack
 

@@ -1,6 +1,6 @@
 # Scheduled jobs and external services
 
-**Owner: Bob.** This closes INVENTORY §3, gap 4. **Read from main on 1 Dec 2026, 15:20Z:** the workflow files, the migrations, and the run history from the GitHub API. Re-read them before relying on any row. **Nothing here authorises switching a job on or changing a service.**
+**Owner: Bob.** This closes INVENTORY §3, gap 4. **Read from main on 1 Dec 2026, about 15:00Z:** the workflow files, the migrations, and the run history from the GitHub API. Re-read them before relying on any row. **Nothing here authorises switching a job on or changing a service.**
 
 ## 1 · Scheduled jobs in GitHub Actions
 
