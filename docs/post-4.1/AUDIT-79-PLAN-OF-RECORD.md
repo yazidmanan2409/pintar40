@@ -684,3 +684,8 @@ Bob paces the work. The usage allowance is shared by every session.
   - Sol's two assessments.
 
   AR-C stays the priority, and tonight's stop is unchanged.
+- **11:40Z, knowledge base:**
+  - Sharon's step 1a verdict: FAIL, narrowly (R1–R5). Redactions applied in kb-to-main 434da7a2, and the same on this branch at 42950feb. Her PASS is pending, along with her ruling on the residue in CI-2-FOR-OWNER.md:4.
+  - PR-23 status corrected (c4c26c88).
+  - Sharon's KB-A proposal (claude/gracious-lamport-0m1qjr b9bb9315, KB-A-RESTRICTED-REPOSITORY-PROPOSAL.md) has gone to the owner. Nothing is created before he approves.
+  - Her KB-E public-history sweep is running; its report comes separately.
