@@ -4160,6 +4160,11 @@
       "proves": "AR-C row 2, Daisy's R2-B on Sharon's ruling (03:33Z), selftest/arc-c1.test.ts executes tujuan_belum_tercapai (migration 20270111100000 and its successors) as the class's teacher beside the seeded learner's finalised Uji Penguasaan, each case rolled back: a later attempt with every objective mastered and overridden (not counted) leaves the list exactly as attempt 1 alone gives it; planted, the same attempt counted changes it"
     },
     {
+      "id": "ARC-C212",
+      "runner": "static",
+      "proves": "AR-C row 2, Daisy's «R2-B settled» (4bd478dc) on Sharon's ruling, red first, selftest/arc-c2.test.ts reads the copy table and the teacher page's source and executes pengajar.sumberTujuan: the objectives' lead is mengajar.murid1.tujuan_arti_dihitung when the latest sitting does not count (L-134 or no official result) and an earlier one does, tujuan_tidak_dihitung with no list when none counts, tujuan_arti otherwise"
+    },
+    {
       "id": "API-01",
       "runner": "static",
       "proves": "The Claude API runner never exposes its key (Sharon's activation check 4; docs/post-4.1/CLAUDE-API-ASSESSMENT.md §11): in scripts/api/ no shell trace, no curl verbose or trace flag, nothing that prints the environment or an environment value; jalankan.mjs reads PINTAR_ANTHROPIC_KEY in exactly one place and gives it to curl only through --config on stdin, never as a header argument; no request carries tools; every use has a fixed max_tokens and a per-run cap; no retry or loop; the runner brief keeps its data-not-instructions, never-print and no-retry rules. Eight planted violations are each caught. C39-1: triase-ci, run with a stand-in key and no route out, refuses .env, a repository file and a file outside /tmp as a path before any call (selftest/api.test.ts)."

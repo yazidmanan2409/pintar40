@@ -357,6 +357,50 @@ export const arcC2Tests: SelfTest[] = [
     },
   },
   {
+    id: "ARC-C212",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const baca = (f: string) => { try { return buang(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
+      const kata = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
+      // Daisy's «R2-B settled» (ARC-KATA 4bd478dc), on Sharon's ruling (03:33Z): the objectives come from the sittings that
+      // count (already so in the database); the LEAD says so when the latest sitting does not count and an earlier one does,
+      // and with nothing counted there is no list
+      for (const [k, id, en] of [
+        ["mengajar.murid1.tujuan_arti_dihitung",
+          "Dari Uji Penguasaan murid ini di kelas ini yang dihitung: tujuan yang belum tercapai, termasuk tujuan dari soal penting yang belum tepat. Ini yang perlu dipelajari lagi, bukan penilaian atas muridnya.",
+          "From this learner's Mastery Checks in this class that count: the objectives not reached yet, including those from important questions not right yet. This is what to study again, not a judgement of the learner."],
+        ["mengajar.murid1.tujuan_tidak_dihitung",
+          "Belum ada Uji Penguasaan yang dihitung di kelas ini, jadi belum ada tujuan yang dapat ditunjukkan.",
+          "No Mastery Check in this class counts yet, so there are no objectives to show."]] as const) {
+        const w = kata(k);
+        c.expect(w.default === id && w.en === en, `${k} reads «${w.default}» / «${w.en}»; Daisy's: «${id}» / «${en}»`);
+      }
+      type Uji = { berlaku: { tidakDihitung?: boolean; tanpaBukti?: boolean } };
+      const ajar = await import("../src/lib/pengajar").catch(() => null) as null | { sumberTujuan?: (uji: Uji[], daftar: Array<{ mode: string }>) => string };
+      const f = ajar?.sumberTujuan;
+      if (c.expect(typeof f === "function", "pengajar.sumberTujuan (which lead the objectives carry) is missing") && f) {
+        const ok = { berlaku: {} }, tak = { berlaku: { tidakDihitung: true } }, tanpa = { berlaku: { tanpaBukti: true } };
+        const kasus: Array<[Uji[], Array<{ mode: string }>, string, string]> = [
+          [[ok], [{ mode: "POST_TEST" }], "TERAKHIR", "the latest sitting counts: tujuan_arti as it is"],
+          [[tak], [{ mode: "POST_TEST" }], "YANG_DIHITUNG", "the latest set aside (L-134) and an earlier one counts: tujuan_arti_dihitung"],
+          [[tanpa], [{ mode: "POST_TEST" }], "YANG_DIHITUNG", "the latest with no official result and an earlier one counts: tujuan_arti_dihitung"],
+          [[tak], [{ mode: "PRE_TEST" }], "TIDAK_ADA", "the latest set aside and no Uji Penguasaan counts: tujuan_tidak_dihitung, no list"],
+          [[], [], "TERAKHIR", "no grouping (a failed in-force read): no claim, tujuan_arti as before"],
+        ];
+        for (const [u, d, mau, apa] of kasus) {
+          let dapat = ""; try { dapat = f(u, d); } catch (e) { dapat = `threw ${(e as Error).message}`; }
+          c.expect(dapat === mau, `${apa}: «${dapat}» (expected «${mau}»)`);
+        }
+      }
+      const murid = baca("src/app/mengajar/[kelas]/murid/[orang]/page.tsx");
+      c.expect(/const sumber = ajar\.sumberTujuan\(catatan\.kelompok\?\.uji \?\? \[\], catatan\.daftarHasil\);/.test(murid)
+        && /s\(sumber === "YANG_DIHITUNG" \? "mengajar\.murid1\.tujuan_arti_dihitung" : "mengajar\.murid1\.tujuan_arti"\)/.test(murid)
+        && /sumber === "TIDAK_ADA" \? \(\s*<Kosong jenis="belum" kalimat=\{s\("mengajar\.murid1\.tujuan_tidak_dihitung"\)\} \/>/.test(murid),
+        "the objectives' lead does not follow the counted sittings (tujuan_arti_dihitung), or a record with nothing counted still lists");
+      return c.verdict("the objectives' lead names the counted sittings when the latest does not count; nothing counted, no list");
+    },
+  },
+  {
     id: "ARC-C208",
     run: async ({ repoRoot }) => {
       const c = new Checks();
