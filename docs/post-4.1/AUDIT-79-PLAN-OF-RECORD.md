@@ -662,3 +662,41 @@ Bob paces the work. The usage allowance is shared by every session.
   - **AR-C full run r16 is green** (Sharon, 5086c68a).
   - **Migration 320 will be amended once more** (adding pengerjaan_saya.berbatas_waktu). **The 320 sha in the staging queue is PENDING Sharon's verification: don't stage it before then.**
   - **319 is unchanged** at e4543431….
+- **11:24Z (Sharon 1198c861, at ar79/ar-c 23868e95):**
+  - **320 is MET at 79c03aed841f62659fe75994f7172569bb64b2a1cbb1f83b458ce1a6f6f2908b.** This is the staging queue's 320; the previous 320 sha is void. 319 is unchanged at e4543431….
+  - **C-R3-G2 is closed.**
+  - **New condition C-R3-G3:** the player's past-deadline lock must be judged on server time. Today the device clock overrides it both ways: a slow clock reopens the player, and a fast clock locks the learner out early. Row 3 stays open until it is met.
+- **11:29Z, knowledge base step 1a (owner-approved):** `claude/kb-to-main` 1c4c2f00, off main 9f85c1cf.
+  - It holds the 197 docs that were only on this branch, the knowledge-base index, and the CLAUDE.md correction. The workflow file is excluded.
+  - It awaits Sharon's confidentiality verdict; then the PR opens and the owner merges.
+  - **Until it merges, every edit made here to a copied file is carried to that branch before the PR opens.**
+  - Domain inventories received: E (Sharon) and F journeys (Z-UX).
+  - Findings for the owner:
+    - E-gap (a): no durable restricted store for security-sensitive findings.
+    - E-gap (c): there is no learner-safeguarding (minors) policy.
+    - F-gap (a): audit/ and its workflow are only on claude/audit-79-world. Landing them on main includes a workflow, so it is the owner's.
+- **~11:40Z, owner decisions KB-A to KB-G on the knowledge base** (recorded in ACTIVE-GOVERNANCE §7):
+  - a private restricted repository, approved in principle; Sharon proposes it before implementation;
+  - a learner-safeguarding policy (Sharon leads, with Daisy and Dr Gladys);
+  - R-2 extended to knowledge-base and operational records;
+  - audit consolidation onto main, as a proposal for approval;
+  - step 1a gated on the verdict and verification;
+  - Sol's two assessments.
+
+  AR-C stays the priority, and tonight's stop is unchanged.
+- **11:40Z, knowledge base:**
+  - Sharon's step 1a verdict: FAIL, narrowly (R1–R5). Redactions applied in kb-to-main 434da7a2, and the same on this branch at 42950feb. Her PASS is pending, along with her ruling on the residue in CI-2-FOR-OWNER.md:4.
+  - PR-23 status corrected (c4c26c88).
+  - Sharon's KB-A proposal (claude/gracious-lamport-0m1qjr b9bb9315, KB-A-RESTRICTED-REPOSITORY-PROPOSAL.md) has gone to the owner. Nothing is created before he approves.
+  - Her KB-E public-history sweep is running; its report comes separately.
+- **11:41Z, Daisy's domain H inventory** (ux-1/daisy-experience 5d810fb6, `KB-H-INVENTARIS.md`):
+  - **Almost every binding H rule is only on ux-1.** ux-1 shares no history with main, so step 1b copies files.
+  - **Step 1b files, after AR-C's acceptance, each through Sharon's confidentiality review:**
+    - kata-terlarang and its CATATAN;
+    - TINJAUAN-AR79-PLAN §2;
+    - KOSAKATA-RIWAYAT-DAN-PENOLAKAN;
+    - KEPUTUSAN-KAMU-SD;
+    - A3-KODE-PEMULIHAN;
+    - sistem-desain/.
+  - **Gaps Daisy will own:** an H index plus three short pages (H-KOSAKATA, H-PRINSIP, H-PERIKSA). The First Experience vision is in no document yet.
+  - **Stale on main:** PINTAR-DESIGN-LANGUAGE 2.0, which still calls itself canonical, and Terminology v1. Each gets a one-line «superseded» note.

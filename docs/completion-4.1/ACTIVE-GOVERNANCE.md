@@ -121,11 +121,34 @@ Additionally:
 
 ## 7 · Open items
 - **Production gate PR-22,** including the hosted Auth check (18, 98, 103).
-- **PR-23:** no shared-computer use until L-112 is accepted.
+- **PR-23:** L-112 is closed on staging by AR-B (main `40eb7cce`, staging 318). Production shared-computer use waits on a promotion that takes it.
 - **IP protection,** parked until 4.1 closes (105).
 - **Audit 79:** AR-B to AR-H (99, 111). **Part II is approved in principle**, with its scope set after Part I closes.
 - **Rationalisation milestone (54):** follows Audit 79 Part II and comes before substantive 4.5 development.
-- **R-2, retention and deletion (PR-2):** including backup retention (O11), a restore resurrecting deleted data (M-2), and its extension to support records. An outstanding policy and production-readiness requirement; counsel per PRQ-3.
+- **R-2, retention and deletion (PR-2):** including backup retention (O11), a restore resurrecting deleted data (M-2), and its extension to support records **and to the knowledge base and operational records** (owner, 1 Dec, KB-C: covered without pre-empting the policy or legal decisions). An outstanding policy and production-readiness requirement; counsel per PRQ-3.
+- **Knowledge base and continuity (owner, 1 Dec).** Keep it comprehensive in substance and simple in structure; reuse authoritative records; no new governance layer. AR-C stays the priority.
+  - **KB-A · Restricted knowledge:** a separate private GitHub repository is approved in principle. Sharon proposes:
+    - its structure;
+    - access responsibilities and confidentiality boundaries;
+    - backup and continuity;
+    - how the public index points to restricted records.
+
+    The proposal comes to the owner **before implementation**. Neither repository holds credentials or operational secrets. Sensitive material already in public history is reported separately to the owner, with Sharon's assessment. Removing a file from a branch does not undo past exposure.
+  - **KB-B · Learner-safeguarding policy:** approved for preparation. Sharon leads, with Daisy's contribution and Dr Gladys's educational input. It covers:
+    - institutional responsibilities;
+    - confidentiality;
+    - sensitive reporting;
+    - human oversight;
+    - the limits of PINTAR's responsibility.
+
+    It informs PINTAR Support. It adds no unapproved functionality and does not interrupt AR-C. Any legal or external engagement stays under existing authorisation.
+  - **KB-D · Audit and verification continuity:** consolidating the synthetic world, the journeys and the evidence onto main is supported. Preserving verification means preserving the ability to reproduce it. The proposal, including any workflow change, comes for separate approval.
+  - **KB-E · Step 1a:** Sharon's confidentiality verdict, then full verification, then a request for merge authorisation. Main becomes authoritative once the consolidation is accepted. Being publicly available already does not remove the need for review before further publication.
+  - **KB-F · Sol's two assessments** come once the knowledge base is complete:
+    1. **Knowledge preservation:** architectural, educational, operational and historical knowledge.
+    2. **Continuity:** can an independent engineer, using only the knowledge base and the repository, understand PINTAR, find its current state and resume authorised work safely?
+
+    Material gaps are corrected. A collection of documents is not proof of continuity; using them successfully is.
 - **Efficiency measures:** the Agent Skills measurement runs to 10 Dec; G and H1 come after that, with Sharon's clearance (108, 109).
 - **D-7:** counsel questions and fees (85).
 - **Smaller pending items:**
