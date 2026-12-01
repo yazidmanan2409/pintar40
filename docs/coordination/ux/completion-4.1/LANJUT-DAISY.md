@@ -89,3 +89,9 @@
 
 - **Knowledge base, domain H:** the inventory is drafted in `KB-H-INVENTARIS.md` (5d810fb6) and sent to Bob. It decides what reaches main in step 1b. Then I write the H index and the three short pages.
 - **KB-B, the learner-safeguarding policy:** Sharon leads; my part is the human-experience side. That covers how learners and educators meet confidentiality, sensitive reporting and human oversight on screen, and what PINTAR must never imply it takes responsibility for. It informs future capabilities (PINTAR Support first) and adds no unapproved function. It doesn't interrupt AR-C. It's recorded in ACTIVE-GOVERNANCE §7 (bob-41 690046ab).
+
+## Knowledge base state (1 Dec 13:42Z)
+
+- **`H-experience.md`:** copied as is into `claude/kb-next` (8a66994d), with the two «superseded» notes. It reaches main in tonight's second consolidation, after Sharon's confidentiality review.
+- **Step 1b (`KB-H-1B.md`):** its own docs-only PR **tomorrow**, after AR-C's day work, with Sharon's full read (the 16 MB size; the owner named as ruling author). Lists A, C and D go then; B goes batch by batch (ARC-KATA at AR-C's acceptance).
+- **The three short pages (H-KOSAKATA, H-PRINSIP, H-PERIKSA):** after AR-C.
