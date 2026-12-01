@@ -22,6 +22,7 @@ import { jam, kataZona } from "@/lib/tanggal";
 import type { BarisKoleksi } from "@/components/koleksi/Koleksi";
 import { supabaseServer } from "@/lib/supabase/server";
 import { zonaSekolah } from "@/lib/zona-sekolah";
+import { judulAsesmen } from "@/lib/judul-asesmen";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/siapa");
 
@@ -163,7 +164,7 @@ export default async function Siapa({
   });
   // A1: the instrument's name, the one panel that is open, and the result line of the act just taken
   const modeIni = saudara.find((x) => x.id === tugasId)?.mode ?? ini.mode;
-  const namaInstrumen = modeIni === "PRE_TEST" || modeIni === "POST_TEST" ? s(`jenis.mode.${modeIni}` as HleEvent) : ini.judul;
+  const namaInstrumen = modeIni === "PRE_TEST" || modeIni === "POST_TEST" ? s(`jenis.mode.${modeIni}` as HleEvent) : judulAsesmen(ini, locale, zona);
   const dasar = `/mengajar/${id}/siapa?penugasan=${tugasId}`;
   const dipilih = a1 && sp.sesi ? a1.find((b) => b.sesi_id === sp.sesi) ?? null : null;
   const untuk = a1 && sp.untuk ? a1.find((b) => b.sesi_id === sp.untuk) ?? null : null;
@@ -184,7 +185,7 @@ export default async function Siapa({
           locale={locale}
         />
         <div className="pin-head">
-          <p className="pin-eyebrow">{ini.judul}</p>
+          <p className="pin-eyebrow">{judulAsesmen(ini, locale, zona)}</p>
           <h1 className="pin-h1">{s("mengajar.siapa.judul")}</h1>
           <p className="pin-intro">{s("mengajar.siapa.catatan")}</p>
         </div>

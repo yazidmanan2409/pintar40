@@ -17,6 +17,7 @@ import { kataMenunggu } from "@/components/mengajar/menunggu";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolahBanyak } from "@/lib/zona-sekolah";
+import { judulAsesmen } from "@/lib/judul-asesmen";
 import { supabaseServer } from "@/lib/supabase/server";
 
 export const generateMetadata = judulHalaman("/mengajar");
@@ -190,7 +191,7 @@ export default async function BerandaPengajar({
                   `${format.number(r?.murid ?? 0, locale)} ${format.satuan(r?.murid ?? 0, s(kataAnggota("mengajar.bukti.murid", k.jenis)), locale)}`,
                   ...jalan.map(
                     (b) =>
-                      `${b.judul} · ${format.number(b.mengumpulkan, locale)}/${format.number(r?.murid ?? 0, locale)} ${s("mengajar.bukti.kumpul").toLowerCase()}`,
+                      `${judulAsesmen(b, locale, zonaDari(k.institusi))} · ${format.number(b.mengumpulkan, locale)}/${format.number(r?.murid ?? 0, locale)} ${s("mengajar.bukti.kumpul").toLowerCase()}`,
                   ),
                 ].filter(Boolean);
                 const tunggu = menunggu[k.id] ?? [];
@@ -227,7 +228,7 @@ export default async function BerandaPengajar({
                 // UX-37: a running assessment opens who has submitted it, as «Lihat bukti» and /langkah lead there
                 <Link key={b.id} className="pin-row" href={`/mengajar/${b.nodeId}/siapa?penugasan=${b.id}`}>
                   <span className="pin-title">
-                    {b.judul} · {nama.get(b.nodeId) ?? ""}
+                    {judulAsesmen(b, locale, zonaDari(sekolahKelas.get(b.nodeId)))} · {nama.get(b.nodeId) ?? ""}
                   </span>
                   <span className="pin-rowmeta">
                     {b.ditutup ? <span>{tanggal(b.ditutup, "hari", locale, zonaDari(sekolahKelas.get(b.nodeId)))}</span> : null}
