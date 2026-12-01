@@ -18,7 +18,9 @@
 
 ## 2 · From zero to a verified change (gap 2, filled from the records above)
 
-> **⚠ Test-driven on 1 Dec, and NOT yet sufficient as written.** The audit builder followed this section exactly, in a fresh worktree of main `e9567c40` (record: `audit/79/F-UJI-JALAN.md` on `claude/audit-79-world`, `372f6d32`). Until the steps below are amended and re-run, **apply these corrections**:
+> **Use [DEV-SETUP.md](DEV-SETUP.md): it is the setup runbook, with run evidence** (the audit builder, `claude/audit-79-world` `9a800198`). This section is a summary.
+>
+> **⚠ This summary was test-driven on 1 Dec and is NOT yet sufficient as written.** The audit builder followed this section exactly, in a fresh worktree of main `e9567c40` (record: `audit/79/F-UJI-JALAN.md` on `claude/audit-79-world`, `372f6d32`). Until the steps below are amended and re-run, **apply these corrections**:
 > 1. **Step 2, the environment:**
 >    - get the stack's values with `npx --no-install supabase status -o env` and export them;
 >    - `CARD_PEPPER`, `CARD_EMAIL_DOMAIN` and `CERT_SECRET_KEY_V1` are **not** stack values: use CI's synthetic constants from `ci.yml`;

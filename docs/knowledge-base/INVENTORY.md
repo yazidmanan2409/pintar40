@@ -58,7 +58,7 @@
 ## 3 · Gaps (no authoritative doc exists)
 
 1. ~~**No current architecture overview.**~~ *Closed: [ARCHITECTURE-OVERVIEW.md](ARCHITECTURE-OVERVIEW.md), with Second Eye's «facts people get wrong».* The nearest is the 8 Oct codex handoff, which is 141 migrations behind (177 on 8 Oct; 318 on main at `98601a9a`, measured by Second Eye and Bob).
-2. **Developer setup runbook from zero: written (F · Development §2), test-driven on 1 Dec, and found insufficient as written.** The corrections are listed at the top of F §2. **Open until it is amended and re-run green.** (Second Eye and the audit builder.)
+2. **Developer setup runbook from zero: [DEV-SETUP.md](DEV-SETUP.md)** (the audit builder), **partly test-driven on 1 Dec.** The test-drive's findings are folded in, and steps not yet run are marked «not run here». F · Development §2 is its summary, and carries a warning until it is amended. **Open until the full re-run from zero is green with a real passed count.** (Second Eye and the audit builder.)
 3. ~~**No single statement of educational policy on evidence sufficiency and uncertainty.**~~ *Closed: [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md).* It is scattered across the D2 spec, ADR-0006/7/9 and rebuild/06.
 4. ~~**No map of scheduled jobs and external services.**~~ *Closed: [JOBS-AND-SERVICES.md](JOBS-AND-SERVICES.md).*
 5. ~~**No doc for CI-W54322** or the other known infra faults and their handling.~~ *Closed: F · Development §3 (Second Eye). CI-W54322 itself stays OPEN as a fault.*
