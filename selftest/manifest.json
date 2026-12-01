@@ -4121,7 +4121,7 @@
     {
       "id": "ARC-C204",
       "runner": "static",
-      "proves": "AR-C row 2, §4 the teacher's attempts (Daisy's ARC-KATA §4; L-43, L-55; Sharon's ruling (b), L-134), red first, selftest/arc-c2.test.ts: the copy table's mengajar.kesempatan.berlaku, mengajar.kesempatan.sebelumnya and hasil.percobaan_ke read Daisy's words; pengajar.kelompokHasil, executed on five cases, puts the sitting in force first and earlier attempts under it, keeps attempt 1 in force with a retake open, keeps an overridden sitting in force («Tidak dapat dihitung») without promoting attempt 1, groups nothing when the read failed, and leaves a result the read does not list as a plain row; the source of the teacher's record reads berlaku_murid_kelas and the page labels, folds, numbers and offers «Minta membaca lagi» on the row in force only"
+      "proves": "AR-C row 2, §4 the teacher's attempts (Daisy's ARC-KATA §4; L-43, L-55; Sharon's ruling (b), L-134), red first, selftest/arc-c2.test.ts: the copy table's mengajar.kesempatan.berlaku, mengajar.kesempatan.sebelumnya and hasil.percobaan_ke read Daisy's words; pengajar.kelompokHasil, executed on five cases, puts the sitting in force first and earlier attempts under it, keeps attempt 1 in force with a retake open, keeps an overridden sitting in force («Tidak dapat dihitung») without promoting attempt 1, groups nothing when the read failed, and leaves a result the read does not list as a plain row; the source of the teacher's record reads berlaku_murid_kelas and the page labels, folds, numbers and offers «Minta membaca lagi» on the row in force only; RESTATED (Sharon's C-RW1): «Tidak dapat dihitung» only where the database's L-134 signal (daftar_pengerjaan, per sitting) names the sitting; no row and no signal reads «no official result»"
     },
     {
       "id": "ARC-C205",
@@ -4141,12 +4141,12 @@
     {
       "id": "ARC-C208",
       "runner": "static",
-      "proves": "AR-C row 2, Daisy's fix 2 (ARC-KATA «Row 2 fix 2», 0761b26e) on Sharon's ruling (a), red first, selftest/arc-c2.test.ts: the teacher's row says its verdict word first through mengajar.baris.putusan and siklus.putusan.*, by the sitting's bersertifikasi (pengajar.putusanBaris driven: Lulus, Belum lulus, Belum dapat ditentukan, Mencapai target, Belum mencapai target), the reason on its own line, an unreadable gate explained once by _arti; kelompokHasil carries the read's bersertifikasi; «di bawah target» gone from the teacher's row"
+      "proves": "AR-C row 2, Daisy's fix 2 (ARC-KATA «Row 2 fix 2», 0761b26e) on Sharon's ruling (a), red first, selftest/arc-c2.test.ts: the teacher's row says its verdict word first through mengajar.baris.putusan and siklus.putusan.*, by the sitting's bersertifikasi (pengajar.putusanBaris driven: Lulus, Belum lulus, Belum dapat ditentukan, Mencapai target, Belum mencapai target), the reason on its own line, an unreadable gate explained once by _arti; kelompokHasil carries the read's bersertifikasi; «di bawah target» gone from the teacher's row; Daisy's answers (5ed9f64f): the kind unknown shows the figure only (mengajar.baris.angka), a Pemetaan Awal known by type; the «Minta membaca lagi» list word first by berlaku_murid_kelas's bersertifikasi; the reports' objective cells keep «di bawah target»"
     },
     {
       "id": "ARC-C209",
       "runner": "app",
-      "proves": "AR-C row 2, Sharon's ruling (a) requirement, red first, selftest/arc-c2-app.test.ts: on the running app the teacher's record of the bootstrap learner says a certifying passed sitting in force «Lulus · n% (target m%)», a missed must-be-right question «Belum lulus · …» with «Soal penting belum tepat.» on its own line, and an overridden in-force sitting «Tidak dapat dihitung» with NO verdict word"
+      "proves": "AR-C row 2, Sharon's ruling (a) requirement, red first, selftest/arc-c2-app.test.ts: on the running app the teacher's record of the bootstrap learner says a certifying passed sitting in force «Lulus · n% (target m%)», a missed must-be-right question «Belum lulus · …» with «Soal penting belum tepat.» on its own line, and an overridden in-force sitting «Tidak dapat dihitung» with NO verdict word; C-RW1: the same sitting on a non-official channel with no override never reads «Tidak dapat dihitung» nor a verdict line"
     },
     {
       "id": "API-01",

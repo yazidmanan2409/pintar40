@@ -158,6 +158,13 @@ export const arcC2AppTests: SelfTest[] = [
           const j = html.indexOf("data-kesempatan-sebelumnya", i);
           return html.slice(i, j > 0 ? j : i + 4000).replace(/<[^>]+>/g, " ").replace(/&nbsp;| /g, " ").replace(/\s+/g, " ");
         };
+        // the whole «Hasil resmi» section, as drawn (tags stripped), for a case that may draw a card instead of the group
+        const halamanHasil = async () => {
+          const html = await (await guru.halaman(`/mengajar/${kelas}/murid/${orang}`)).text();
+          const i = html.indexOf('id="pin-murid-hasil"');
+          const j = html.indexOf("</section>", i);
+          return i < 0 ? "" : html.slice(i, j > 0 ? j : i + 6000).replace(/<[^>]+>/g, " ").replace(/&nbsp;|\u00a0/g, " ").replace(/\s+/g, " ");
+        };
         const baris = (word: string) => new RegExp(`${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} · [0-9.,]+ ?% \\(target [0-9.,]+ ?%\\)`);
 
         const lulus = await kelompok();
@@ -169,6 +176,16 @@ export const arcC2AppTests: SelfTest[] = [
         lihat.push(`gate missed: «${gerbang.slice(0, 160)}»`);
         c.expect(baris(putusan[1]).test(gerbang) && gerbang.includes(alasanGerbang),
           `a missed must-be-right question does not read «${putusan[1]} · n% (target m%)» with «${alasanGerbang}» on its own line: «${gerbang.slice(0, 300)}»`);
+
+        // C-RW1 (Sharon 03:15Z): the same sitting on a non-official channel (INV-20), with NO override: no learner.result row
+        // and no L-134 signal, so never «Tidak dapat dihitung»
+        psql(`begin; set local session_replication_role = replica; update public.assessment_results set safety_gate_passed = true where session_id = ${lit(s1)};
+          update public.assessment_sessions set evidence_class = 'PREVIEW' where id = ${lit(s1)}; commit`);
+        const bukanResmi = await halamanHasil();
+        lihat.push(`non-official: «${bukanResmi.slice(0, 160)}»`);
+        c.expect(!bukanResmi.includes(tidakDihitung), `a non-official sitting in force with no override reads «${tidakDihitung}»: «${bukanResmi.slice(0, 300)}»`);
+        c.expect(putusan.every((w) => !bukanResmi.includes(`${w} ·`)), `a non-official sitting in force carries a verdict line: «${bukanResmi.slice(0, 300)}»`);
+        psql(`begin; set local session_replication_role = replica; update public.assessment_sessions set evidence_class = 'OFFICIAL' where id = ${lit(s1)}; commit`);
 
         psql(`begin; set local session_replication_role = replica;
           insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)

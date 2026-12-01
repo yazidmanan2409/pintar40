@@ -197,36 +197,49 @@ export const arcC2Tests: SelfTest[] = [
         c.expect(w.default === id && w.en === en, `${k} reads «${w.default}» / «${w.en}»; Daisy's §4: «${id}» / «${en}»`);
       }
       type Baris = { assessment_assignment_id: string; mode: string; session_id: string; percobaan_ke: number | null; berlaku: boolean };
-      type Kelompok = { tugas: string; berlaku: { sesi: string; percobaanKe: number | null; tidakDihitung?: boolean }; sebelumnya: Array<{ sesi: string; percobaanKe: number | null }> };
-      const ajar = await import("../src/lib/pengajar").catch(() => null) as null | { kelompokHasil?: (d: unknown[], b: Baris[] | null) => { uji: Kelompok[]; lain: Array<{ sesi: string }> } };
+      type Kelompok = { tugas: string; berlaku: { sesi: string; percobaanKe: number | null; tidakDihitung?: boolean; tanpaBukti?: boolean }; sebelumnya: Array<{ sesi: string; percobaanKe: number | null; tidakDihitung?: boolean; tanpaBukti?: boolean }> };
+      const ajar = await import("../src/lib/pengajar").catch(() => null) as null | { kelompokHasil?: (d: unknown[], b: Baris[] | null, takTerhitung?: ReadonlySet<string>) => { uji: Kelompok[]; lain: Array<{ sesi: string }> } };
       const kelompokHasil = ajar?.kelompokHasil;
       if (c.expect(typeof kelompokHasil === "function", "pengajar.kelompokHasil (the teacher's grouping by the result in force) is missing") && kelompokHasil) {
         const h = (sesi: string, mode = "POST_TEST") => ({ sesi, mode, penguasaan: 0.5, judul: "Uji", batas: 0.6, dihitungUlang: false, asli: null, alasan: null, gerbang: true });
         const b = (session_id: string, percobaan_ke: number, berlaku: boolean, mode = "POST_TEST", aa = "A"): Baris => ({ assessment_assignment_id: aa, mode, session_id, percobaan_ke, berlaku });
+        // RESTATED (Sharon's C-RW1, 03:15Z): «Tidak dapat dihitung» (!) only where the database's L-134 signal names the
+        // sitting (daftar_pengerjaan.dihitung = false); no learner.result row and no signal (a non-official channel, INV-20)
+        // is «no official result» (?), never «Tidak dapat dihitung»
+        const tanda = (x: { tidakDihitung?: boolean; tanpaBukti?: boolean }) => (x.tidakDihitung ? "!" : "") + (x.tanpaBukti ? "?" : "");
         const ringkas = (r: { uji: Kelompok[]; lain: Array<{ sesi: string }> }) =>
-          r.uji.map((k) => `${k.tugas}:${k.berlaku.sesi}/${k.berlaku.percobaanKe}${k.berlaku.tidakDihitung ? "!" : ""}[${k.sebelumnya.map((x) => `${x.sesi}/${x.percobaanKe}`).join(",")}]`).join(";")
+          r.uji.map((k) => `${k.tugas}:${k.berlaku.sesi}/${k.berlaku.percobaanKe}${tanda(k.berlaku)}[${k.sebelumnya.map((x) => `${x.sesi}/${x.percobaanKe}${tanda(x)}`).join(",")}]`).join(";")
           + `|${r.lain.map((x) => x.sesi).join(",")}`;
-        const kasus: Array<[unknown[], Baris[] | null, string, string]> = [
+        const kasus: Array<[unknown[], Baris[] | null, string, string, ReadonlySet<string>?]> = [
           [[h("u1"), h("u2"), h("p1", "PRE_TEST")], [b("u2", 2, true), b("u1", 1, false)], "A:u2/2[u1/1]|p1", "two finalised attempts: attempt 2 in force, attempt 1 folded under it; the Pemetaan Awal as before"],
           [[h("u1")], [b("u1", 1, true)], "A:u1/1[]|", "THE PINNED CASE, a retake open: attempt 1 is in force, nothing folded"],
-          [[h("u1")], [b("u2", 2, true), b("u1", 1, false)], "A:u2/2![u1/1]|", "L-134, the overridden sitting in force (no learner.result row): it stays in force, «Tidak dapat dihitung», and attempt 1 is never promoted"],
+          [[h("u1")], [b("u2", 2, true), b("u1", 1, false)], "A:u2/2![u1/1]|", "L-134, the overridden sitting in force (no learner.result row, the database's signal names it): it stays in force, «Tidak dapat dihitung», and attempt 1 is never promoted", new Set(["u2"])],
+          [[h("u1")], [b("u2", 2, true), b("u1", 1, false)], "A:u2/2?[u1/1]|", "C-RW1: the sitting in force with no learner.result row and NO L-134 signal (a non-official channel): «no official result», never «Tidak dapat dihitung»; attempt 1 is never promoted", new Set()],
+          [[h("u2")], [b("u2", 2, true), b("u1", 1, false)], "A:u2/2[u1/1?]|", "C-RW1: an earlier attempt with no row and no signal is «no official result» too", new Set()],
           [[h("u1"), h("u2")], null, "|u1,u2", "the read failed: nothing is grouped or called in force; the rows as before"],
           [[h("u1"), h("x9")], [b("u1", 1, true)], "A:u1/1[]|x9", "a result the read does not list (another class) stays a plain row"],
         ];
-        for (const [d, br, mau, apa] of kasus) {
+        for (const [d, br, mau, apa, takTerhitung] of kasus) {
           let dapat = "";
-          try { dapat = ringkas(kelompokHasil(d, br)); } catch (e) { dapat = `threw ${(e as Error).message}`; }
+          try { dapat = ringkas(kelompokHasil(d, br, takTerhitung ?? new Set())); } catch (e) { dapat = `threw ${(e as Error).message}`; }
           c.expect(dapat === mau, `${apa}: «${dapat}» (expected «${mau}»)`);
         }
       }
       const ajarSrc = baca("src/lib/pengajar.ts");
       c.expect(/c\.rpc\("berlaku_murid_kelas", \{ p_class: kelasId, p_learner: orang \}\)/.test(ajarSrc) && /kelompok: kelompokHasil\(/.test(ajarSrc),
         "the teacher's record does not read berlaku_murid_kelas, or does not group by it");
+      // C-RW1: the signal is the database's, per sitting: daftar_pengerjaan's latest sitting (sesi_id) where it does not count
+      c.expect(/takTerhitung\.add\(baris\.sesi_id\)/.test(ajarSrc) && /tidakDapatDihitung\(baris\)/.test(ajarSrc)
+        && /kelompokHasil\(catatan\.daftarHasil, berlakuGalat \? null : rows<BarisBerlaku>\(berlakuData\), takTerhitung\)/.test(ajarSrc),
+        "the teacher's record does not take «Tidak dapat dihitung» from the database's L-134 signal (daftar_pengerjaan, per sitting)");
       const murid = baca("src/app/mengajar/[kelas]/murid/[orang]/page.tsx");
       c.expect(/data-hasil-berlaku=""[\s\S]{0,300}mengajar\.kesempatan\.berlaku/.test(murid), "the teacher's page does not label the row in force «Hasil yang berlaku»");
       c.expect(/<details[^>]*data-kesempatan-sebelumnya=""[\s\S]{0,300}mengajar\.kesempatan\.sebelumnya"\)\.replace\("\{n\}"/.test(murid), "earlier attempts are not folded under «Kesempatan sebelumnya ({n})»");
       c.expect((murid.match(/hasil\.percobaan_ke/g) ?? []).length >= 2, "the in-force row and the earlier attempts do not each say «Kesempatan ke-{n}»");
       c.expect(/k\.berlaku\.tidakDihitung \?[\s\S]{0,300}mengajar\.baris\.tidak_dihitung/.test(murid), "an overridden sitting in force is not read «Tidak dapat dihitung»");
+      c.expect(/k\.berlaku\.tanpaBukti \? \(\s*<dd data-tanpa-bukti=""/.test(murid) && /x\.tanpaBukti \? <dd data-tanpa-bukti=""/.test(murid)
+        && !/data-tanpa-bukti=""[^\n]*mengajar\.baris\.tidak_dihitung/.test(murid),
+        "C-RW1: a sitting with no official result and no L-134 signal is not drawn apart from «Tidak dapat dihitung» (in force and earlier)");
       c.expect(/barisHasil\(h, true\)/.test(murid) && /barisHasil\(x, false\)/.test(murid) && /const barisHasil = \(h: [^)]*, minta: boolean\)/.test(murid)
         && /minta && h\.mode === "POST_TEST"/.test(murid),
         "«Minta membaca lagi» is not offered on the row in force only (earlier attempts drawn with minta=false)");
@@ -302,6 +315,8 @@ export const arcC2Tests: SelfTest[] = [
       // Daisy's «Row 2 fix 2» (ARC-KATA at ux-1/daisy-experience 0761b26e): one key for the verdict line, the reason on its
       // own line under it
       for (const [k, id, en] of [["mengajar.baris.putusan", "{putusan} · {nilai} (target {target})", "{putusan} · {nilai} (target {target})"],
+        // Daisy's answers (ARC-KATA 5ed9f64f, 2): where the kind is unknown, the figure only
+        ["mengajar.baris.angka", "{nilai} (target {target})", "{nilai} (target {target})"],
         ["mengajar.murid1.gerbang", "Soal penting belum tepat.", "An important question is not right yet."],
         ["mengajar.murid1.gerbang_tak_diketahui", "Data soal penting tidak dapat dibaca sekarang.", "The important-question data can't be read right now."]] as const) {
         const w = kata(k);
@@ -310,7 +325,7 @@ export const arcC2Tests: SelfTest[] = [
       // the verdict word's family is the sitting's captured purpose (Sharon's ruling (a): berlaku_murid_kelas.bersertifikasi)
       type H = { mode: string; penguasaan: number | null; batas: number | null; ditarik?: boolean; gerbang?: boolean | null; bersertifikasi?: boolean };
       const ajar = await import("../src/lib/pengajar").catch(() => null) as null | {
-        putusanBaris?: (h: H) => { putusan: string; alasan: string | null } | null;
+        putusanBaris?: (h: H) => { putusan: string | null; alasan: string | null } | null;
         kelompokHasil?: (d: unknown[], b: unknown[] | null) => { uji: Array<{ berlaku: { bersertifikasi?: boolean } }> };
       };
       const putusanBaris = ajar?.putusanBaris;
@@ -324,12 +339,20 @@ export const arcC2Tests: SelfTest[] = [
           [u(1, true, false), "CAPAI", "non-certifying, at or above the mark: «Mencapai target»"],
           [u(0.5, true, false), "BELUM_CAPAI", "non-certifying, below the mark: «Belum mencapai target»"],
           [u(0.83, false, false), "BELUM_CAPAI/GERBANG", "non-certifying, a must-be-right question missed: «Belum mencapai target» + «Soal penting belum tepat.»"],
+          // Daisy's answers (5ed9f64f): (2) the kind unknown → no verdict word, the figure only (ANGKA), the reason still under it;
+          // a Pemetaan Awal is never certifying, so known by type; (3) an unreadable gate is «Belum dapat ditentukan» for either kind
+          [u(1, true), "ANGKA", "the kind unknown (the read failed, or not listed), at or above the mark: the figure only, never «Mencapai target» or «Lulus»"],
+          [u(0.5, true), "ANGKA", "the kind unknown, below the mark: the figure only"],
+          [u(0.83, false), "ANGKA/GERBANG", "the kind unknown, a must-be-right question missed: the figure only, with «Soal penting belum tepat.»"],
+          [u(0.83, null), "TIDAK_TENTU/TAK_DIKETAHUI", "the kind unknown, the gate unreadable: «Belum dapat ditentukan» (true for either kind)"],
+          [u(0.83, null, false), "TIDAK_TENTU/TAK_DIKETAHUI", "non-certifying, the gate unreadable: «Belum dapat ditentukan» (Daisy's 3)"],
+          [{ mode: "PRE_TEST", penguasaan: 0.9, batas: 0.6, gerbang: null }, "CAPAI", "a Pemetaan Awal, the kind known by type: «Mencapai target»"],
           [{ ...u(1, true, true), ditarik: true }, "none", "a withdrawn result invites no verdict"],
           [{ ...u(1, true, true), batas: null }, "none", "no sealed mark, no verdict"],
         ];
         for (const [h, mau, apa] of kasus) {
           let dapat = "";
-          try { const r = putusanBaris(h); dapat = r ? `${r.putusan}${r.alasan ? `/${r.alasan}` : ""}` : "none"; } catch (e) { dapat = `threw ${(e as Error).message}`; }
+          try { const r = putusanBaris(h); dapat = r ? `${r.putusan ?? "ANGKA"}${r.alasan ? `/${r.alasan}` : ""}` : "none"; } catch (e) { dapat = `threw ${(e as Error).message}`; }
           c.expect(dapat === mau, `${apa}: «${dapat}» (expected «${mau}»)`);
         }
       }
@@ -344,6 +367,17 @@ export const arcC2Tests: SelfTest[] = [
       c.expect(/alasan === "TAK_DIKETAHUI" \?[\s\S]{0,200}mengajar\.murid1\.gerbang_tak_diketahui_arti/.test(murid) && !/s\("mengajar\.murid1\.gerbang_tak_diketahui"\)/.test(murid),
         "an unreadable gate does not draw its _arti line alone (Daisy: leave the reason line out where _arti is drawn)");
       c.expect(!/mengajar\.murid1\.di_bawah_target/.test(murid), "the teacher's row still says «di bawah target», which is not in the word list");
+      c.expect(/pb\.putusan === null \? s\("mengajar\.baris\.angka"\)/.test(murid), "where the kind is unknown the row does not show the figure only (mengajar.baris.angka)");
+      // Daisy (5ed9f64f, 1): the «Minta membaca lagi» list's learner line is a chapter verdict, word first by the sitting's
+      // bersertifikasi (read through berlaku_murid_kelas); «di bawah target» stays only on the reports' objective cells
+      const ulang = baca("src/app/mengajar/[kelas]/ulang/page.tsx");
+      c.expect(!/mengajar\.murid1\.di_bawah_target/.test(ulang) && /s\("mengajar\.baris\.putusan"\)/.test(ulang) && /ajar\.putusanBaris\(/.test(ulang),
+        "the «Minta membaca lagi» list does not say the learner's verdict word first (mengajar.baris.putusan), or still says «di bawah target»");
+      c.expect(/c\.rpc\("berlaku_murid_kelas", \{ p_class: kelasId, p_learner: m\.id \}\)/.test(baca("src/lib/pengajar.ts")),
+        "the «Minta membaca lagi» list does not read each learner's sitting purpose through berlaku_murid_kelas");
+      for (const f of ["src/components/laporan/KisiTopik.tsx", "src/components/laporan/KomposisiKelas.tsx"]) {
+        c.expect(/mengajar\.murid1\.di_bawah_target/.test(baca(f)), `${f}: the objective cell's screen-reader «di bawah target» is kept (Daisy 5ed9f64f, 1)`);
+      }
       // ARC-C209's finding (03:20Z): a learner whose every sitting in force is overridden has learner.result below its minimum
       // with nothing in it; those sittings are drawn «Tidak dapat dihitung», and ONLY then: an unavailable or refused read
       // keeps its card, and nothing is called not counted without the in-force read
