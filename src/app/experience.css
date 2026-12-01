@@ -3791,6 +3791,8 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-lk-target { position: absolute; top: calc(var(--space-1) * -1); bottom: calc(var(--space-1) * -1); width: var(--border-selected); margin-left: calc(var(--border-hairline) * -1); background: var(--ink-1); }
 .pin-lk-nilai { font-variant-numeric: tabular-nums; color: var(--ink-1); font-weight: 600; text-align: right; }
 .pin-lk-nilai small { display: block; font-weight: 400; color: var(--ink-2); }
+/* AR-C row 2, Daisy ea178675: «Lulus · 6 dari 6 soal» breaks only after «·» */
+.pin-lk-hitung { white-space: nowrap; }
 .pin-lk-bawah { color: var(--status-attention); font-weight: 600; }
 .pin-lk-skala { font-size: var(--t-eyebrow); line-height: var(--t-eyebrow-lh); color: var(--ink-3); }
 .pin-lk-skala-garis { position: relative; height: var(--t-eyebrow-lh); }

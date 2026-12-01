@@ -345,7 +345,8 @@ export const arcC2Tests: SelfTest[] = [
       if (c.expect(anak.status === 0, `could not render KomposisiMurid: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`)) {
         const nilai = (judul: string) => {
           const li = [...anak.stdout.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]).find((b) => b.includes(`>${judul}<`)) ?? "";
-          return /<span class="pin-lk-nilai">([\s\S]*?)<\/span>/.exec(li)?.[1] ?? "";
+          // the figure span from its start to the end of the count (which may sit in its own span)
+          return /<span class="pin-lk-nilai">([\s\S]*?soal(?:<\/span>)?)/.exec(li)?.[1] ?? "";
         };
         for (const [judul, mau] of [["SerLulus", "Lulus · 6 dari 6 soal"], ["SerBelum", "Belum lulus · 6 dari 6 soal"],
           ["Biasa", "Mencapai target · 6 dari 6 soal"], ["BiasaBelum", "Belum mencapai target · 6 dari 6 soal"]] as const) {

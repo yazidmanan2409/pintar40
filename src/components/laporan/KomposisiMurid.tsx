@@ -111,7 +111,8 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
                       recapture R2-C (7569a010): the word first, at the count's weight, «Lulus · 6 dari 6 soal» (~~a small grey
                       «Lulus.» under the count~~) */}
                   {b.tercapai ? `${s(`siklus.putusan.${b.bersertifikasi ? (kurang ? "BELUM" : "LULUS") : kurang ? "BELUM_CAPAI" : "CAPAI"}`)} · ` : null}
-                  {s("hasilbelajar.nilai").replace("{b}", format.number(b.benar, locale)).replace("{t}", format.number(b.total, locale))}
+                  {/* Daisy (ea178675): the count kept whole, so the line breaks only after «·» */}
+                  <span className="pin-lk-hitung">{s("hasilbelajar.nilai").replace("{b}", format.number(b.benar, locale)).replace("{t}", format.number(b.total, locale))}</span>
                 </span>
                 {/* Ruling 74a item 4, Daisy's C-1: after a certifying «Lulus», the certificate, in the existing words */}
                 {b.bersertifikasi && b.tercapai === "TERCAPAI" && b.sertifikat ? <small data-sertifikat="" className="pin-noprint"><Link className="pin-noprint" href={`/belajar/${b.tugas}/sertifikat`}>{s("siklus.lihat_sertifikat")}</Link></small> : null}
