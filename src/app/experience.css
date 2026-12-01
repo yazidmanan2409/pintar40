@@ -319,6 +319,7 @@
 }
 .pin-facts dd { margin: var(--space-1) 0 0; font-size: var(--type-body); font-weight: var(--weight-strong); }
 /* AR-C §4: the earlier attempts folded under the result in force, one per line inside its cell (never a second grid) */
+[data-kesempatan-sebelumnya] > summary { flex-wrap: nowrap; }
 .pin-facts.pin-facts-satu { grid-template-columns: 1fr; gap: var(--space-3); margin-top: var(--space-3); }
 .pin-facts dd.pin-mono { font-size: 15px; }
 
@@ -3768,6 +3769,7 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-lk-baris li, .pin-lk-skala { display: grid; grid-template-columns: minmax(0, var(--lk-kolom-nama)) minmax(0, 1fr) var(--lk-kolom-nilai); gap: var(--space-4); align-items: center; font-size: var(--t-small); line-height: var(--t-small-lh); }
 .pin-lk-nama { color: var(--ink-1); }
 .pin-lk-jalur { position: relative; height: var(--lk-jalur); }
+.pin-lk-jalur[data-tanpa-jalur]::before { content: none; }
 .pin-lk-jalur::before { content: ""; position: absolute; left: 0; right: 0; top: calc((var(--lk-jalur) - var(--border-selected)) / 2); height: var(--border-selected); background: var(--lk-alur); border-radius: var(--border-hairline); }
 .pin-lk-isi { position: absolute; left: 0; top: calc((var(--lk-jalur) - var(--lk-batang)) / 2); height: var(--lk-batang); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--lk-isi); }
 .pin-lk-baris li[data-bawah] .pin-lk-isi { background: var(--lk-bawah); }

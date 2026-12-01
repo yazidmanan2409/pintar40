@@ -99,7 +99,8 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
             return (
               <li key={b.tugas} data-bawah={kurang ? "" : undefined}>
                 <span className="pin-lk-nama">{b.judul}</span>
-                <span className="pin-lk-jalur" aria-hidden="true">
+                {/* Daisy (13fd3347): a certifying row draws no figure (H-1), so no track either; an empty one reads as zero */}
+                <span className="pin-lk-jalur" aria-hidden="true" data-tanpa-jalur={angka ? undefined : ""}>
                   {v !== null ? <span className="pin-lk-isi" style={{ width: `${Math.max(0, Math.min(1, v)) * 100}%` }} /> : null}
                   {angka && b.awal !== null ? <span className="pin-lk-titik" data-awal="" style={{ left: `${Math.max(0, Math.min(1, b.awal)) * 100}%` }} /> : null}
                   {angka && b.ambang !== null ? <span className="pin-lk-target" style={{ left: `${b.ambang * 100}%` }} /> : null}

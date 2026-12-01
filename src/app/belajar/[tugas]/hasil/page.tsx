@@ -134,7 +134,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         ) : null}
 
         {outcome.bersertifikasi ? (
-          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} />
+          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} ulangBerjalan={terbuka} />
         ) : (
           <>
         {/* The result, and what it is out of. */}

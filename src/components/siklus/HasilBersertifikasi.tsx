@@ -20,7 +20,7 @@ import { alasanBelum, bagianUlang, hitunganSegel, ketuntasan } from "@/lib/siklu
  * Never «tidak lulus». No per-question row, no key, no explanation, no mastery figure per objective: the database
  * withholds them (20270124100000) and the engine refuses a result that carries one (jagaHasil). Staff views are unchanged.
  */
-export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, locale, dihitungUlang, sertifikat = null, disetujui = false }: {
+export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, locale, dihitungUlang, sertifikat = null, disetujui = false, ulangBerjalan = false }: {
   outcome: Outcome; peta: readonly ReadingMapCard[]; pelajaran: readonly LessonEntry[]; tugas: string; locale: Locale;
   dihitungUlang: boolean;
   /** Daisy's §9 and her ruling on the null case (keadaanSertifikat): DISIAPKAN, the line and the link; ADA, the link
@@ -28,6 +28,8 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
   sertifikat?: "DISIAPKAN" | "ADA" | null;
   /** AR-C (ARC-KATA §5; L-56, L-57): an approved further attempt waits (percobaan_saya), so the retake is offered, not described. */
   disetujui?: boolean;
+  /** Daisy (13fd3347): a later attempt is open; its banner on the page is the only next step, so no retake line here. */
+  ulangBerjalan?: boolean;
 }) {
   const s = (k: HleEvent) => t(k, "learner", { locale });
   const keputusan = ketuntasan(outcome);
@@ -79,7 +81,7 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
       ) : null}
 
       {/* 3. The retake, under the school's rules. */}
-      {keputusan === "BELUM" ? (disetujui ? (
+      {keputusan === "BELUM" && !ulangBerjalan ? (disetujui ? (
         <div className="pin-actions" data-ulang-disetujui="">
           <p>{s("hasil.ulang_disetujui")}</p>
           <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
