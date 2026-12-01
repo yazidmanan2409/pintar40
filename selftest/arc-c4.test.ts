@@ -35,6 +35,11 @@
  *             schedule's close) shows pengerjaan.sisa_jadwal «Sisa waktu {durasi}» (format.sisa, rounded down) in place of
  *             the elapsed clock; one quiet notice pengerjaan.sisa_lima at 5 minutes, once, never on a held sitting (the
  *             close skips a held sitting, Sharon C9, so its second sentence would be false there) and never once ended.
+ *   ARC-C409  L-121 (one Uji Cepat showed two times in two formats, «03:16» raw against «03.20 WIB»): every teacher
+ *             surface that names a running assessment from ajar.berjalan names it through judulAsesmen, so an Uji Cepat
+ *             reads «Uji Cepat · 25 Nov 2026, 18.41 WITA» from its opening on the school's clock, never the database's
+ *             stamped title «Uji Cepat — 2026-11-25 10:16» (another timestamp, in another format). Swept: the Mengajar home,
+ *             the class page and the sittings page (its eyebrow and the Atur panel's instrument name).
  */
 import { Checks, type SelfTest } from "./lib";
 import { format, telling, t, type HleEvent } from "../src/lib/hle";
@@ -328,6 +333,25 @@ rollback;`);
       const lima = pemain.slice(pemain.indexOf("data-sisa-lima") - 200, pemain.indexOf("data-sisa-lima") + 200);
       c.expect(/role="status"/.test(lima), "the 5-minute notice is not a quiet status line");
       return c.verdict("pengerjaan.sisa_jadwal and pengerjaan.sisa_lima in Daisy's words; time left rounded down in place of the elapsed clock; the 5-minute notice once, at ≤ 5 min, never held, never past, never twice");
+    },
+  },
+  {
+    id: "ARC-C409",
+    run: async () => {
+      const c = new Checks();
+      const { judulAsesmen } = await import("../src/lib/judul-asesmen");
+      const cepat = { judul: "Uji Cepat — 2026-11-25 10:16", mode: "QUICK", dibuka: "2026-11-25T10:41:00Z" };
+      c.expect(judulAsesmen(cepat, "id", "Asia/Makassar") === "Uji Cepat · 25 Nov 2026, 18.41 WITA",
+        `judulAsesmen on WITA: «${judulAsesmen(cepat, "id", "Asia/Makassar")}»`);
+      c.expect(judulAsesmen({ ...cepat, mode: "POST_TEST", judul: "Uji Penguasaan" }, "id", null) === "Uji Penguasaan", "judulAsesmen changes a packaged title");
+      const berkas = ["src/app/mengajar/page.tsx", "src/app/mengajar/[kelas]/page.tsx", "src/app/mengajar/[kelas]/siapa/page.tsx"];
+      for (const f of berkas) {
+        const src = readFileSync(f, "utf8");
+        const mentah = [...src.matchAll(/(?:\{|\$\{|: )(b|ini)\.judul\b(?!Asesmen)/g)].map((m) => m[0]);
+        c.expect(mentah.length === 0, `${f} names a running assessment by its stamped title: ${mentah.join(", ")}`);
+        c.expect(/judulAsesmen\(/.test(src), `${f} does not name its running assessments through judulAsesmen`);
+      }
+      return c.verdict("judulAsesmen gives one label from the opening on the school's clock; the Mengajar home, the class page and the sittings page name every running assessment through it, never the stamped title");
     },
   },
 ];
