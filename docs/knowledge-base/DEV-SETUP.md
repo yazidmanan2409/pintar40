@@ -1,6 +1,6 @@
 # Developer setup from zero
 
-> **SUPERSEDED, NOT FOR CONSOLIDATION (Bob 15:12Z).** Second Eye's F page on `claude/kb-next3` (`a9610437`) is the page; this draft is kept only as a record. What it adds that F lacks is listed in `audit/79/F-UJI-JALAN.md` (§ What F §2 needs).
+> ~~**SUPERSEDED, NOT FOR CONSOLIDATION (Bob 15:12Z).** Second Eye's F page on `claude/kb-next3` (`a9610437`) is the page; this draft is kept only as a record. What it adds that F lacks is listed in `audit/79/F-UJI-JALAN.md` (§ What F §2 needs).~~ **Struck (Bob 15:18Z, the messages crossed): this page IS the setup runbook, taken onto `claude/kb-next3` (`cae4c9a8`); F §2 points here. Only the F draft beside it is superseded.**
 
 **Owner: Second Eye (accuracy); drafted by Z-UX, 1 Dec 2026, against main `e9567c40`.** It fills INVENTORY §3 gap 2. It points to `scripts/dev/README.md` (the dev loop) and, for the journeys, to `audit/79/MENJALANKAN.md` on `claude/audit-79-world`; it adds only what neither covers. **Nothing here touches staging or production, and no value of any key appears here: names only.**
 
@@ -100,14 +100,18 @@ To restart it, stop `next-server` (not only `next start`); `siap.sh` stops a lea
 | the whole manifest, local | `npm run selftest:local` (accepts justified skips) | not run here |
 | the whole manifest, strict (as CI) | `npm run selftest` | not run here |
 | the db functions | `npm run selftest:db` | not run here |
-| plants | `npm run plants -- list`, then `run --gate=<gate> --db-url=…` | not run here |
+| plants | `npm run plants -- list`, then `run --gate=<gate> --db-url=…`. **Without `--db-url` (or `$PINTAR_PLANT_DB_URL`, `$DB_URL`, `$SUPABASE_DB_URL`) it stops: «plants: no database url»** | **run here**: `--gate=db-bob12-gates bob12-1 --db-url=<stack DB_URL>`, 15:16:55–15:16:59Z, «1/1 plant(s) proved their gate» |
 | the whole local candidate | `scripts/dev/preflight.sh`: GREEN, RED or VOID, under a heartbeat | not run here |
 | lint, types | `npm run lint`, `npm run typecheck` | not run here |
 | the sensitive scan | `npm run guard:scan` | runs on every commit through the hook |
 
 A faster inner loop is the golden database: `npm run db:golden`, then `db:clone`. **It needs pg_cron** set in the server's config, exactly as `scripts/dev/README.md` says; this was not run here.
 
+**Not run here, and why (tried 15:14Z):** `golden-db.sh` builds on its own server, `PINTAR_PG` (default `postgresql://postgres@localhost:55432`), not on the stack. With nothing on 55432: «Connection refused». Pointed at the stack's database: «"supabase_auth_admin" role memberships are reserved, only superusers can grant them». It needs a separate **superuser** Postgres with pg_cron preloaded and `cron.database_name` set, which this container doesn't have. The stack plus `supabase db reset --local` (§3) is the route that works here. A failed build leaves `pintar_golden_<fp>_building` behind; drop it.
+
 ## 7 · Known exclusions
+
+- **«GREEN» with «0 passed» is not a run.** Without `SUPABASE_DB_URL` exported, every db row becomes a justified skip and `selftest:only` still prints GREEN. Seen here, 15:14:48Z: «0 passed, 0 failed, 0 skipped, 9 justified skips accepted (local only) … → GREEN». Read the counts, not only the word.
 
 - **The strict suite has no skips.** CI never passes `--accept-justified-skips`. Locally, `selftest:local` accepts the 268 rows with a `skip_justification`. Most need a reachable Postgres; with the stack up they run.
 - **The mail-sink tests** (22) skip without Mailpit. `siap.sh` starts it.
@@ -128,3 +132,28 @@ A faster inner loop is the golden database: `npm run db:golden`, then `db:clone`
 ## 9 · The journeys and the synthetic world
 
 These live on `claude/audit-79-world` until KB-D's move is approved. Follow **`audit/79/MENJALANKAN.md` there**, from step 1. It reuses everything above, and adds Mailpit, the build env for port 3999, `audit/dunia/muat.sh`, the J1–J12 harnesses and the A1/A2 assertions.
+
+## 10 · What a full run checks (for reading a result)
+
+**The self-tests at `e9567c40`** (`selftest/manifest.json`, 1,536 ids):
+
+| Runner | What it reads | Ids |
+|---|---|---|
+| `static` | the repository and the production build | 874 |
+| `db` | `selftest/db/*.sql` against `SUPABASE_DB_URL` (build records call a full db run «the sweep») | 531 |
+| `app` | black-box HTTP against the production-mode app, with real persona JWTs | 131 |
+
+268 ids carry a `skip_justification`. CI never accepts them. The 22 mail-sink tests need Mailpit up.
+
+**CI's jobs** (`.github/workflows/ci.yml`), by the name the API gives:
+- `proof · runners free, code not already proven`
+- `install · lint · typecheck · build`
+- `migrations · clean database + seed`
+- `migrations · previous schema → HEAD (upgrade path)`
+- `red case · <group>`
+- `baseline · frozen documents are what they say they are`
+- `guard · no sensitive values anywhere in the tree`
+- `selftest contract (strict, local stack)`
+- **`verdict · green only when every job ran and succeeded`**: the required check. Any skipped, failed or cancelled job fails it
+
+Quote a run only from the API's `conclusion`, with the time you read it.
