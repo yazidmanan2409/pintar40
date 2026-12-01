@@ -256,4 +256,42 @@ export const arcC2Tests: SelfTest[] = [
       return c.verdict("the chapter's certificate page: the sitting in force decides only issuance; the certificate held opens whenever it has none, by the list's lookup; the fallback's removal is caught");
     },
   },
+  {
+    id: "ARC-C207",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const baca = (f: string) => { try { return buang(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
+      const kata = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
+      const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",
+        "(async () => {" +
+        '  const { createElement: h } = await import("react");' +
+        '  const { renderToStaticMarkup } = await import("react-dom/server");' +
+        '  const m = await import("file://" + process.cwd() + "/src/components/siklus/HasilBersertifikasi.tsx");' +
+        "  const K = m.default?.default ?? m.default;" +
+        '  const km = await import("file://" + process.cwd() + "/src/components/laporan/KomposisiMurid.tsx");' +
+        "  const KM = km.default?.default ?? km.default;" +
+        "  const outcome = { diagnostik: false, bersertifikasi: true, lulus: false, ringkasan: { correct: 2, item_total: 5 }, percobaan_ke: 1, tujuan_gerbang_kode: [], tujuan_ulang: [] };" +
+        "  const r = (o) => renderToStaticMarkup(h(K, { outcome, peta: [], pelajaran: [], tugas: 't', locale: 'id', dihitungUlang: false, sertifikat: null, ...o }));" +
+        "  const bab = (tugas, bersertifikasi) => ({ tugas, judul: tugas, keadaan: 'SELESAI', bersertifikasi, tercapai: 'TERCAPAI', benar: 6, total: 6, awal: null, akhir: 1, ambang: 0.6, bagian: [], ulang: [] });" +
+        "  const hb = renderToStaticMarkup(h(KM, { bab: [bab('Sertifikat', true), bab('Biasa', false)], locale: 'id' }));" +
+        "  process.stdout.write(JSON.stringify({ terbuka: r({ ulangBerjalan: true, disetujui: true }), terbukaBoleh: r({ ulangBerjalan: true }), hb }));" +
+        "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], { cwd: repoRoot, encoding: "utf8" });
+      let r: { terbuka: string; terbukaBoleh: string; hb: string } | null = null;
+      try { r = JSON.parse(anak.stdout); } catch { /* reported below */ }
+      if (c.expect(anak.status === 0 && !!r, `could not render: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`) && r) {
+        const boleh = kata("hasil.ulang_boleh").default ?? "\u0000";
+        c.expect(!r.terbukaBoleh.includes(boleh) && !r.terbukaBoleh.includes("data-ulang-boleh") && !r.terbuka.includes("data-ulang-disetujui"),
+          "(1) with a retake open the certifying result still draws hasil.ulang_boleh or hasil.ulang_disetujui (the banner must be the only next step)");
+        const baris = [...r.hb.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+        const ser = baris.find((b) => b.includes("Sertifikat")) ?? "", biasa = baris.find((b) => b.includes("Biasa")) ?? "";
+        c.expect(/class="pin-lk-jalur"[^>]*data-tanpa-jalur=""/.test(ser) && !/data-tanpa-jalur/.test(biasa),
+          "(4) a certifying Hasil Belajar row still draws a bar track (or a non-certifying one lost its own)");
+      }
+      c.expect(/ulangBerjalan=\{terbuka\}/.test(baca("src/app/belajar/[tugas]/hasil/page.tsx")), "(1) the result page does not tell the certifying result that a retake is open");
+      const css = baca("src/app/experience.css");
+      c.expect(/\.pin-lk-jalur\[data-tanpa-jalur\]::before\s*\{\s*content:\s*none;?\s*\}/.test(css), "(4) the stylesheet still draws a track for a certifying row");
+      c.expect(/\[data-kesempatan-sebelumnya\]\s*>\s*summary\s*\{\s*flex-wrap:\s*nowrap;?\s*\}/.test(css), "(3) «Kesempatan sebelumnya (n)» may still wrap its chevron off the summary's line");
+      return c.verdict("with a retake open the banner is the only next step; the fold's chevron stays on its line; a certifying Hasil Belajar row draws no track");
+    },
+  },
 ];

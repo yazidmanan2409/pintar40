@@ -4134,6 +4134,11 @@
       "proves": "AR-C row 2, L-66 (Sharon's ruling (i), 02:35Z), selftest/arc-c2-app.test.ts, the rendered html of the running app on the bootstrap learner, attempt 1 passed and its certificate issued by its page, each case from a clean tenant written past the guards and removed: with a retake open, with attempt 2 finalised and overridden (no hint of the override), with attempt 2 finalised and not passed, and with attempt 1's own sitting overridden, the chapter's certificate page shows attempt 1's certificate (data-sertifikat-tampil), in the last case in the same under-review state as the list row; with attempt 2 finalised and passed on official evidence, attempt 2's certificate is issued on load and shown (issuance unchanged)"
     },
     {
+      "id": "ARC-C207",
+      "runner": "static",
+      "proves": "AR-C row 2, Daisy's row 2 captures verdict (13fd3347), red first, selftest/arc-c2.test.ts: HasilBersertifikasi rendered with a retake open draws neither hasil.ulang_boleh nor hasil.ulang_disetujui, and the result page's source passes it the open retake; KomposisiMurid rendered marks a certifying row's track tanpa-jalur and not a non-certifying one's, and experience.css draws no track for it; the «Kesempatan sebelumnya (n)» summary does not wrap its chevron"
+    },
+    {
       "id": "API-01",
       "runner": "static",
       "proves": "The Claude API runner never exposes its key (Sharon's activation check 4; docs/post-4.1/CLAUDE-API-ASSESSMENT.md §11): in scripts/api/ no shell trace, no curl verbose or trace flag, nothing that prints the environment or an environment value; jalankan.mjs reads PINTAR_ANTHROPIC_KEY in exactly one place and gives it to curl only through --config on stdin, never as a header argument; no request carries tools; every use has a fixed max_tokens and a per-run cap; no retry or loop; the runner brief keeps its data-not-instructions, never-print and no-retry rules. Eight planted violations are each caught. C39-1: triase-ci, run with a stand-in key and no route out, refuses .env, a repository file and a file outside /tmp as a path before any call (selftest/api.test.ts)."
