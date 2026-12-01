@@ -14,9 +14,16 @@ Times are UTC; a run's result is quoted with the time it was read.
 | 2 | §3's numbered sentence: Sharon's ruling (a) (00:55Z): 319 amended in place, my_cycle_state's ninth column post_percobaan_ke; Daisy's «Row 2» (ece87871): hasil.ulang_berjalan_ringkas where there are no ordinals (ARC-C101/C102 restated, ARC-C203) | df22258a; 63f29709 (ARC-C103, §4 read) | 8423df8c (app); 958a559e (319 amended: post_percobaan_ke and berlaku_murid_kelas, sha256 `292bad4a7acbe2598a763ab0b93f0fab9a9f1581e0fd7f48725f4790f36fd645`, writes no data) | ARC-C203 red then green directly; ARC-C101/C102/C103 red on the old 319, green after a reset on 958a559e | 319 at 292bad4a MEETS the design on (a) and (b) (01:29Z); ARC-C102 widened to protect the choice (her ask) | |
 | 6a | Daisy 6109798e: «Apa berikutnya» says `siklus.target.lanjut_belum` («Bab ini sudah selesai dikerjakan.» / «This chapter is finished.») for both kinds; `lanjut_belum_lulus` retired | c0e352bb | 17b535f0 | lint 0 errors, tsc, static 1046/0 (read 00:45Z); app 233/2 (F22-K06 known; C1W-J02 «tuple concurrently updated», caused by my concurrent targeted run, re-run pending); job B on d0155dd0 running | | |
 
-| 2 | §4 page side, the teacher's attempts grouped by berlaku_murid_kelas (L-43, L-55, L-134) (ARC-C204) | bd791f89 | 63e5993c | ARC-C201–C204, Z-K01-02/03, DAISY-04, ARC-K01/K02, ARC-C101–C103 green on aca6cae3 (01:58Z) | | |
-| 2 | five source pins restated to the sitting in force (POLISH3-HASIL-01, B5B-HASIL-K01, D78-A01, D78-B01, DAISY-40-SERTIFIKAT-01): the sweep on 958a559e found them (1408/5, static 1045/5); same checks, in-force sitting | — | 2d45ee35 | the five PASS | | |
-| 2 | ARC-C102 widened (Sharon 01:29Z): no caller picks a sitting of its own; a planted LIMIT 1 in berlaku_murid_kelas caught | — | aca6cae3 | PASS | | |
+| 2 | §4 page side, the teacher's attempts grouped by berlaku_murid_kelas (L-43, L-55, L-134) (ARC-C204) | bd791f89 | 63e5993c | ARC-C201–C204, Z-K01-02/03, DAISY-04, ARC-K01/K02, ARC-C101–C103 green on aca6cae3 (01:58Z) | MET on code (02:05Z); the words are Daisy's | |
+| 2 | five source pins restated to the sitting in force (POLISH3-HASIL-01, B5B-HASIL-K01, D78-A01, D78-B01, DAISY-40-SERTIFIKAT-01): the sweep on 958a559e found them (1408/5, static 1045/5); same checks, in-force sitting | — | 2d45ee35 | the five PASS | RESTATEMENTS, not regressions (02:05Z): each moves a result read to the in-force sitting, C-1 exactly | |
+| 2 | ARC-C102 widened (Sharon 01:29Z): no caller picks a sitting of its own; a planted LIMIT 1 in berlaku_murid_kelas caught | — | aca6cae3 | PASS | MET (02:05Z); 319's sha recomputed at 234e5c3c: 292bad4a…, the staging redraft stands | |
+
+L-66 (Sharon 02:11Z: the chapter's certificate page shows the CERTIFICATE HELD; ~~her acceptance of DAISY-40's restatement to post_in_force~~ struck by her). Red 49dd261d: ARC-C205 and DAISY-40 restated to held first (static, red), ARC-C206 (app, four cases). Finding (02:31Z, to Sharon): ARC-C206 PASSES on the existing code in all four cases (an AR-A fallback already opens the held certificate when the in-force sitting has none; the test corrected in d240a3e0), and held first would change issuance of a later passing attempt's certificate. Ruling awaited; no fix applied.
+Disclosure fix b5fc3cc3 (UX2-PRIMITIF-01, R-PROSES-01, found by the full run on 234e5c3c).
+
+Full run on 234e5c3c (read 02:22Z): lint 0 errors, tsc; static 1048/2 and sweep 1411/2 (the two disclosure tests, fixed in b5fc3cc3); app 234/1 (F22-K06); C1W-J02 PASS.
+
+Open: captures at 1280, 390 and 320; the full run on 234e5c3c.
 
 Evidence on 958a559e (read 01:51Z): lint 0 errors, tsc; static 1045/5 and sweep 1408/5 (the five pins above, restated in 2d45ee35); app 234/1 (F22-K06 known); C1W-J02 alone PASS (its earlier «tuple concurrently updated» was my concurrent run). Job B on d0155dd0: 82 + BD11 (S21d PASS).
 

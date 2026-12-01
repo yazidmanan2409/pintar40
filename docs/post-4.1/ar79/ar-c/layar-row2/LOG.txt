@@ -1,0 +1,28 @@
+s5-hasil-disetujui-1280	/belajar/378bdce4-951a-493e-91bd-1895377d9d59/hasil	overflow 0px	Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+s5-hasil-disetujui-390	/belajar/378bdce4-951a-493e-91bd-1895377d9d59/hasil	overflow 0px	Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+s5-hasil-disetujui-320	/belajar/378bdce4-951a-493e-91bd-1895377d9d59/hasil	overflow 0px	Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+s5-lanjut-disetujui-1280	/belajar/378bdce4-951a-493e-91bd-1895377d9d59/lanjut	overflow 0px	Belum lulus. Bab ini sudah selesai dikerjakan.Lihat bagian yang perlu dipelajari lagi
+s5-lanjut-disetujui-390	/belajar/378bdce4-951a-493e-91bd-1895377d9d59/lanjut	overflow 0px	Belum lulus. Bab ini sudah selesai dikerjakan.Lihat bagian yang perlu dipelajari lagi
+s5-lanjut-disetujui-320	/belajar/378bdce4-951a-493e-91bd-1895377d9d59/lanjut	overflow 0px	Belum lulus. Bab ini sudah selesai dikerjakan.Lihat bagian yang perlu dipelajari lagi
+s3-hasil-ulang-berjalan-1280	/belajar/378bdce4-951a-493e-91bd-1895377d9d59/hasil	overflow 0px	Kesempatan ke-2 sedang berjalan. Hasil di bawah ini dari Kesempatan ke-1.Lanjutkan Uji Penguasaan | Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+s3-hasil-ulang-berjalan-390	/belajar/378bdce4-951a-493e-91bd-1895377d9d59/hasil	overflow 0px	Kesempatan ke-2 sedang berjalan. Hasil di bawah ini dari Kesempatan ke-1.Lanjutkan Uji Penguasaan | Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+s3-hasil-ulang-berjalan-320	/belajar/378bdce4-951a-493e-91bd-1895377d9d59/hasil	overflow 0px	Kesempatan ke-2 sedang berjalan. Hasil di bawah ini dari Kesempatan ke-1.Lanjutkan Uji Penguasaan | Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+s3-hasil-belajar-ringkas-1280	/belajar/hasil	overflow 0px	
+s3-hasil-belajar-ringkas-390	/belajar/hasil	overflow 0px	
+s3-hasil-belajar-ringkas-320	/belajar/hasil	overflow 0px	
+s3-guru-ulang-berjalan-1280	/mengajar/d5d948e8-6da2-4794-996e-7e1148e848bd/murid/4d5c8f4b-72c5-4c59-b91c-3b18123b660c	overflow 0px	
+s3-guru-ulang-berjalan-390	/mengajar/d5d948e8-6da2-4794-996e-7e1148e848bd/murid/4d5c8f4b-72c5-4c59-b91c-3b18123b660c	overflow 0px	
+s3-guru-ulang-berjalan-320	/mengajar/d5d948e8-6da2-4794-996e-7e1148e848bd/murid/4d5c8f4b-72c5-4c59-b91c-3b18123b660c	overflow 0px	
+s4-guru-dua-kesempatan-1280	/mengajar/d5d948e8-6da2-4794-996e-7e1148e848bd/murid/4d5c8f4b-72c5-4c59-b91c-3b18123b660c	overflow 0px	
+s4-guru-dua-kesempatan-390	/mengajar/d5d948e8-6da2-4794-996e-7e1148e848bd/murid/4d5c8f4b-72c5-4c59-b91c-3b18123b660c	overflow 0px	
+s4-guru-dua-kesempatan-320	/mengajar/d5d948e8-6da2-4794-996e-7e1148e848bd/murid/4d5c8f4b-72c5-4c59-b91c-3b18123b660c	overflow 0px	
+r6-kartu-bab-1280	/belajar	overflow 0px	Tur tidak akan muncul otomatis lagi. Bisa dibuka dari Bantuan kapan saja.Mengerti
+r6-kartu-bab-390	/belajar	overflow 0px	
+r6-kartu-bab-320	/belajar	overflow 0px	
+r6-hasil-belajar-l14-1280	/belajar/hasil	overflow 0px	
+r6-hasil-belajar-l14-390	/belajar/hasil	overflow 0px	
+r6-hasil-belajar-l14-320	/belajar/hasil	overflow 0px	
+s4-guru-tidak-dihitung-1280	/mengajar/d5d948e8-6da2-4794-996e-7e1148e848bd/murid/4d5c8f4b-72c5-4c59-b91c-3b18123b660c	overflow 0px	
+s4-guru-tidak-dihitung-390	/mengajar/d5d948e8-6da2-4794-996e-7e1148e848bd/murid/4d5c8f4b-72c5-4c59-b91c-3b18123b660c	overflow 0px	
+s4-guru-tidak-dihitung-320	/mengajar/d5d948e8-6da2-4794-996e-7e1148e848bd/murid/4d5c8f4b-72c5-4c59-b91c-3b18123b660c	overflow 0px	
+fixtures: s1 8bad0769-8aa9-4b4a-a9be-07680963715d t 378bdce4-951a-493e-91bd-1895377d9d59; a1 b297be0b-bf10-41f3-98af-16c08c34eca8 a2 1b303a9b-b19b-4cb3-868e-ba406d151678 t2 378bdce4-951a-493e-91bd-1895377d9d59
