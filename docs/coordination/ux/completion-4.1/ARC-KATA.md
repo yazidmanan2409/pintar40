@@ -352,7 +352,7 @@ The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» 
   - under 1 minute: «kurang dari 1 menit» / «less than 1 min» (never «0 menit»);
   - under 60 minutes: «{n} menit» / «{n} min»;
   - under 48 hours: «{n} jam» / «{n} h»;
-  - otherwise: «{n} hari» / «{n} day» when n = 1, else «{n} days».
+  - otherwise: «{n} hari» / «{n} days». n is always 2 or more here, so no singular is needed.
 - **Placeholder name:** the `{durasi}` in §9's keys is filled by `format.sisa`.
 
 **2. The time-left family, confirmed in these words.** Each key moves from «{n} menit» to `{durasi}` = `format.sisa`:
@@ -370,4 +370,5 @@ The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» 
   - 259191 minutes gives «sisa 179 hari»;
   - 59 seconds gives «kurang dari 1 menit»;
   - 1 day 23 hours 59 minutes gives «47 jam»;
-  - in EN, 1 day gives «1 day».
+  - 24 hours gives «24 jam» / «24 h»;
+  - 48 hours gives «2 hari» / «2 days».
