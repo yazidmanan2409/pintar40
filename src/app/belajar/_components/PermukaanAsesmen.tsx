@@ -17,7 +17,7 @@ import { zonaSimpulBanyak } from "@/lib/zona-sekolah";
 import ItemPlayer from "./ItemPlayer";
 import LanjutkanDiSini from "./LanjutkanDiSini";
 import BarisLanjut from "./BarisLanjut";
-import { pengerjaanSaya } from "@/lib/pengerjaan";
+import { kiniPermintaan, pengerjaanSaya } from "@/lib/pengerjaan";
 import { arahTolakMulai } from "@/lib/pemeliharaan-kontrak";
 
 /**
@@ -121,7 +121,7 @@ export default async function PermukaanAsesmen({
   // ---------------------------------------------------------- D. orientation
   if (!sesi) {
     // W2.16 (DAISY-35 item 2): a refusal here speaks to the reader's own context (the roles are read once per request)
-    const [orientasi, persona, zona] = await Promise.all([
+    const [orientasi, persona, zona, kini] = await Promise.all([
       engine.orientation(db, penugasan),
       peranSaya().then(personaPembelajaran),
       // the owner's ruling (10 Nov): the assessment's school's clock; the orientation names no school, so the class the
@@ -132,6 +132,8 @@ export default async function PermukaanAsesmen({
           return (await zonaSimpulBanyak(db, [node]))(node);
         })
         .catch(() => "Asia/Jakarta"),
+      // AR-C row 4 (Sharon's Q2.1): the request's instant, for «still open» and the time left
+      kiniPermintaan(),
     ]);
     if (!orientasi) {
       return <HalamanPenolakan locale={locale} persona={persona} backHref={kembali.href} backKey={kembali.key}
@@ -163,6 +165,8 @@ export default async function PermukaanAsesmen({
             orientasi={orientasi}
             locale={locale}
             zona={zona}
+            tidakDihitung={tidakDihitung}
+            kini={kini}
             mode={mode}
             eyebrow={eyebrow}
             judul={nama}

@@ -79,3 +79,11 @@ export async function catatanBab(state: {
   ]);
   return catatanDari(post ? "POST_TEST" : "PRE_TEST", status, k, izin, Date.now());
 }
+
+/**
+ * AR-C row 4 (Sharon's Q2.1): the request's instant, read once on the server alongside the page's other reads, so
+ * «still open» (now < closes_at) and the time left are decided there and passed down, never read during a render.
+ */
+export async function kiniPermintaan(): Promise<number> {
+  return Date.now();
+}

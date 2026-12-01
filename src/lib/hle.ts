@@ -737,6 +737,8 @@ export type HleEvent =
   | "atur.lanjut.arti"
   | "atur.lanjut.arti_tanpa_batas"
   | "atur.tanpa_batas"
+  | "siklus.ditutup_pukul"
+  | "siklus.kartu.mulai_lagi"
   | "atur.lanjut.ok"
   | "jadwal.buka"
   | "jadwal.judul"
@@ -4845,6 +4847,8 @@ const table: Table = {
   "siklus.kartu.ditahan": { default: "Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya.", en: "This assessment is on hold. Your teacher will decide what happens next." },
   "sync.lanjut_sisa": { default: "Lanjutkan · sisa {durasi}", en: "Continue · {durasi} left" },
   "sync.lanjut_polos": { default: "Lanjutkan", en: "Continue" },
+  // AR-C row 4, ARC-KATA §6 (L-63): after the not-counted notice on the start page, only while the schedule is still open
+  "siklus.kartu.mulai_lagi": { default: "Anda dapat memulai lagi selama jadwalnya masih terbuka.", en: "You can start again while the schedule is still open." },
   "siklus.kartu.tidak_dihitung": { default: "Asesmen ini tidak dihitung dan tidak memakai kesempatan Anda. Jawaban yang sudah tersimpan tetap ada.", en: "This assessment is not counted and does not use one of your attempts. The answers already saved are kept." },
   "siklus.kartu.sekali_lagi": { default: "{instrumen} dapat dikerjakan sekali lagi.", en: "{instrumen} can be taken once more." },
   "sync.mulai_lagi": { default: "Mulai", en: "Start" },
@@ -6100,6 +6104,9 @@ const table: Table = {
   "siklus.langkah_dari": { default: "Lima langkah.", en: "Five steps." },
   "siklus.jumlah_soal": { default: "Jumlah soal", en: "Questions" },
   "siklus.ditutup": { default: "Ditutup", en: "Closes" },
+  // AR-C row 4, ARC-KATA §9 (L-118): the start page, while the schedule is open; {jam} {zona} on the school's clock,
+  // {durasi} format.sisa (time left, rounded down)
+  "siklus.ditutup_pukul": { default: "Ditutup pukul {jam} {zona} (sisa {durasi})", en: "Closes at {jam} {zona} ({durasi} left)" },
   "siklus.soal": { default: "soal", en: "questions" },
   "siklus.lihat_peta": { default: "Lihat peta bacaan", en: "See the reading map" },
   // A LESSON, not a page. lesson.next / lesson.prev turn the pages INSIDE a

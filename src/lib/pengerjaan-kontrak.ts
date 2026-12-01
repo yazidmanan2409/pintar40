@@ -4,8 +4,8 @@
  * putuskan_percobaan, percobaan_antrean, ubah_jadwal_penugasan, daftar_pengerjaan, pengerjaan_saya).
  * Pure: no database, no React.
  */
-import { t, type HleEvent } from "./hle";
-import { tanggal } from "./tanggal";
+import { t, format, type HleEvent } from "./hle";
+import { tanggal, jam, kataZona } from "./tanggal";
 
 /** Every code a signed-in caller can be answered (PR170, code in DETAIL). The scheduler's own code never reaches a screen. */
 export const KODE_PENGERJAAN_DB = [
@@ -247,4 +247,23 @@ export function kalimatDiakhiriGuru(k: Pick<PengerjaanSaya, "penutupan" | "berak
   if (!waktu) return null;
   const instrumen = t(`jenis.mode.${mode}` as HleEvent, "learner", { locale });
   return t("hasil.diakhiri_guru", "learner", { locale }).replace("{instrumen}", instrumen).replace("{waktu}", waktu);
+}
+
+/** AR-C row 4 (Sharon's Q2.1, 04:42Z): the schedule is still open, now < closes_at, decided on the server. Pure. */
+export function masihTerbuka(closes: string | null | undefined, kini: number): boolean {
+  const t0 = closes ? Date.parse(closes) : NaN;
+  return Number.isFinite(t0) && kini < t0;
+}
+
+/**
+ * AR-C row 4, ARC-KATA §9 (L-118): the start page's closing line, «Ditutup pukul 18.41 WITA (sisa 2 jam)», the time on
+ * the school's clock (WIB with no zone, L-121) and the time left rounded down (format.sisa); nothing once the schedule
+ * has closed or with no close. closes_at comes from the authorised orientation read, never a direct select. Pure.
+ */
+export function kalimatDitutupPukul(closes: string | null | undefined, zona: string | null | undefined, locale: "id" | "en",
+                                   kini: number): string | null {
+  if (!closes || !masihTerbuka(closes, kini)) return null;
+  return t("siklus.ditutup_pukul", "learner", { locale })
+    .replace("{jam}", jam(closes, zona ?? null)).replace("{zona}", kataZona(zona ?? null))
+    .replace("{durasi}", format.sisa((Date.parse(closes) - kini) / 1000, locale));
 }
