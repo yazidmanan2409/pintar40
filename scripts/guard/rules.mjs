@@ -40,6 +40,7 @@ export const aturan = [
   { id: "kunci-stripe", pola: /\b(?<v>(?:sk|rk)_live_[A-Za-z0-9]{20,})\b/g },
   { id: "token-slack", pola: /\b(?<v>xox[abprs]-[A-Za-z0-9-]{10,})\b/g },
   { id: "kunci-google", pola: /\b(?<v>AIza[0-9A-Za-z_-]{35})\b/g },
+  { id: "kunci-anthropic", pola: /\b(?<v>sk-ant-[a-z]+\d{2}-[A-Za-z0-9_-]{20,})/g },
   { id: "kunci-resend", pola: /\b(?<v>re_[A-Za-z0-9]{8,}_[A-Za-z0-9]{16,})\b/g },
   { id: "token-npm", pola: /\b(?<v>npm_[A-Za-z0-9]{36})\b/g },
   {
@@ -111,6 +112,7 @@ export const kelas = {
   "kunci-stripe": "kredensial",
   "token-slack": "kredensial",
   "kunci-google": "kredensial",
+  "kunci-anthropic": "kredensial",
   "kunci-resend": "kredensial",
   "token-npm": "kredensial",
   "jwt-layanan": "kredensial",
