@@ -146,3 +146,23 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
   - **`sesi_berlaku`:** present, auth / anon / service all `f`, `definer` **f** (invoker);
   - the registry row is present, with its exposure and authorisation unchanged and only its note changed.
 - **The verification:** I'll check the committed file's sha against `ac58f760…` when it's pushed. F38-W07 on the full sweep is still pending, on the builder's side.
+
+## Row 1 (C-1): MET (red 12877557, fix 22c936de, merge of main 93026b31) (2026-12-01 ~00:45Z)
+- **319 at 93026b31: I recomputed the sha256, `ac58f7606894047baec7e80dbf5131f71b87e172ab03d200a8070d1179a71ea8`.** It equals the redrafted value, so the step 0 and BEFORE/AFTER redraft (00:20Z) stand.
+- **The merge of main:** 93026b31's parents are 22c936de and 9f85c1cf, main after PR 39 (no rebase). The delta is PR 39's 8 files (`scripts/api`, `rules.mjs`, selftest), and the manifest conflict was resolved by keeping both sides. No route and no migration came in with it.
+- **My conditions, read in the file:**
+  - **(a) `sesi_berlaku`:** `security invoker` (line 18), revoked from public, anon, authenticated and service_role (27), and the verification raises unless it is invoker (149). **MET.**
+  - **(b) Callers pinned to exactly the two:** the builder reports ARC-C102 includes the third-caller plant, found. **MET** on the builder's evidence.
+  - **`hasil_belajar_sesi_orang`:** calls the helper, keeps its ADR-0021 revoke from every client role (92), reads `my_learning_history`. **MET.**
+  - **`my_cycle_state`:**
+    - drop and create, with the live body: it reads `my_learning_history()` (107), and the verification raises if not (169–170);
+    - `revoke … public, anon` and `grant … authenticated` (133–134);
+    - its grants are asserted (164);
+    - both in-force columns are appended.
+    - **MET. The F38-W07 regression is closed and pinned.**
+  - Q2 (both columns) is MET.
+- **Evidence (the builder's local runs):**
+  - merged tree: lint 0 errors, tsc ok, static 1046/0, with SEC-G01/02/03, API-01, ARC-K01/K02 and ARC-C101/C102 passing;
+  - on 22c936de, before the merge: sweep 1409/0 with F38-W07 passing, and app 234/1 (F22-K06).
+  - required: sweep and app green in ci at AR-C's freeze head.
+- **Still to come, in row 2:** the consumers move onto the in-force columns, under the static plant on the open retake's id, plus L-66's tests with an overridden sitting.
