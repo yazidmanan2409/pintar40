@@ -877,6 +877,7 @@ export type HleEvent =
   | "hasil.baca_lagi"
   | "hasil.baca_lagi_arti"
   | "hasil.ulang_boleh"
+  | "hasil.ulang_disetujui"
   | "hasil.dijawab_tepat"
   | "hasil.tidak_ditampilkan"
   | "hasil.percobaan_ke"
@@ -4951,6 +4952,8 @@ const table: Table = {
   // §6 (no evidence threshold in 4.1, Sharon): one revisit list, so «Baca lagi:» without «juga», and the advice-not-judgement note
   "hasil.baca_lagi": { default: "Baca lagi:", en: "Read again:" },
   "hasil.baca_lagi_arti": { default: "Bagian ini disarankan untuk dibaca lagi. Saran ini bukan penilaian atas penguasaan Anda pada bagian ini.", en: "These parts are suggested for reading again. This is advice, not a judgement of your mastery of them." },
+  // AR-C (Daisy's ARC-KATA §5; L-56, L-57): replaces hasil.ulang_boleh once a retake is approved, with siklus.aksi.penguasaan
+  "hasil.ulang_disetujui": { default: "Kesempatan berikutnya sudah disetujui.", en: "Your next attempt has been approved." },
   "hasil.ulang_boleh": { default: "Anda dapat mengerjakan Uji Penguasaan lagi sesuai aturan sekolah. Tanyakan kepada guru Anda kapan dapat mengulang.", en: "You can take the Mastery Check again under your school's rules. Ask your teacher when you can retake it." },
   "hasil.dijawab_tepat": { default: "dijawab tepat", en: "answered right" },
   "hasil.tidak_ditampilkan": { default: "Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan.", en: "In a Mastery Check, the right answers and the result of each question are not shown." },

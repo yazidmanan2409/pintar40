@@ -11,6 +11,7 @@ import { rendersCredential, type CertificateStatus } from "@/lib/sertifikat-kont
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { kesempatanSaya } from "@/lib/pengerjaan";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/lanjut");
 
@@ -44,6 +45,8 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
 
   const state = await engine.cycleState(db, tugas);
   if (!state.post_in_force) notFound();
+  // ARC-KATA §5 (L-56, L-57): an approved further attempt that waits is offered here too (percobaan_saya)
+  const disetujui = state.post_assignment && state.post_session === state.post_in_force ? await kesempatanSaya(state.post_assignment).catch(() => false) : false;
 
   // The certificate for the session just finished, if one exists yet; and (D-085 M3) whether its target was met, in the
   // one verdict word its bersertifikasi takes (AR-C, ARC-KATA §1).
@@ -91,6 +94,13 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
           <h1 className="pin-h1">{s("siklus.berikutnya")}</h1>
           {adaSesuatu ? <p className="pin-intro">{s("siklus.terbuka_kini")}</p> : null}
         </div>
+
+        {disetujui ? (
+          <div className="pin-actions" data-ulang-disetujui="">
+            <p>{s("hasil.ulang_disetujui")}</p>
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+          </div>
+        ) : null}
 
         {/* M3 (W4): a learner below the target is never told only that everything is done */}
         {target === "BELUM" || target === "BELUM_CAPAI" ? (

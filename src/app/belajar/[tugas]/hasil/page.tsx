@@ -15,6 +15,7 @@ import { alasanBelum, bagianUlang, ketuntasan, hitunganSegel } from "@/lib/siklu
 import { judulHalaman } from "@/lib/judul-halaman";
 import HasilBersertifikasi from "@/components/siklus/HasilBersertifikasi";
 import { keadaanSertifikat } from "@/lib/sertifikat-kontrak";
+import { kesempatanSaya } from "@/lib/pengerjaan";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/hasil");
 
@@ -51,6 +52,8 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
   if (!state.post_in_force) notFound();
   // a later attempt is open: this result is labelled as the earlier attempt's, with the way back to the test page
   const ulangBerjalan = state.post_session !== null && state.post_session !== state.post_in_force && state.post_status !== "FINALIZED";
+  // ARC-KATA §5 (L-56, L-57): an approved further attempt that waits is offered here, not described (percobaan_saya)
+  const disetujui = !ulangBerjalan && state.post_assignment ? await kesempatanSaya(state.post_assignment).catch(() => false) : false;
 
   // D2-R (R-h): the outcome first, because a certifying result (the sitting's captured purpose) discloses counts only:
   // its review is never asked for (the database refuses it too), and it is drawn by HasilBersertifikasi
@@ -127,7 +130,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         ) : null}
 
         {outcome.bersertifikasi ? (
-          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} dihitungUlang={dihitungUlang} sertifikat={sertifikat} />
+          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} />
         ) : (
           <>
         {/* The result, and what it is out of. */}
@@ -153,6 +156,13 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
             </div>
           ) : dihitungUlang ? <p className="pin-meta" data-dihitung-ulang="">{s("hasil.dihitung_ulang")}</p> : null}
         </section>
+
+        {disetujui ? (
+          <div className="pin-actions" data-ulang-disetujui="">
+            <p>{s("hasil.ulang_disetujui")}</p>
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+          </div>
+        ) : null}
 
         {/* M3: whether the target was met, said plainly; below it, what to read again. */}
         {target === "TERCAPAI" ? (
