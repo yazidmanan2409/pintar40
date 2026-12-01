@@ -18,6 +18,8 @@
 
 ## 2 · From zero to a verified change (gap 2, filled from the records above)
 
+> **The step-by-step setup runbook, with what was actually run, is [DEV-SETUP.md](DEV-SETUP.md)** (the audit builder, 1 Dec; steps run on `e9567c40` are marked as run, the rest «not run here»). This section is the summary; where they differ, DEV-SETUP's run evidence wins and this section is corrected.
+
 1. **Clone, then `npm ci`.** `npm ci` runs the `prepare` script, which points git at `.githooks`. The pre-commit guard (`npm run guard:scan`, the sensitive scan) then runs on every commit. Never bypass it.
 2. **Environment.** `.env.example` is the contract, with placeholders only:
    - public: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_APP_URL`;

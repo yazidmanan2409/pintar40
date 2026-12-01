@@ -58,7 +58,7 @@
 ## 3 · Gaps (no authoritative doc exists)
 
 1. ~~**No current architecture overview.**~~ *Closed: [ARCHITECTURE-OVERVIEW.md](ARCHITECTURE-OVERVIEW.md), with Second Eye's «facts people get wrong».* The nearest is the 8 Oct codex handoff, which is 141 migrations behind (177 on 8 Oct; 318 on main at `98601a9a`, measured by Second Eye and Bob).
-2. ~~**No developer setup runbook from zero.**~~ *Closed: F · Development §2 (Second Eye). A from-zero test-drive by the audit builder is pending.* Nothing covers env vars, the Supabase local stack, the mail sink, known exclusions and infra recovery end to end.
+2. ~~**No developer setup runbook from zero.**~~ *Closed: [DEV-SETUP.md](DEV-SETUP.md) (the audit builder) and F · Development §2 (Second Eye). **Partly test-driven:** on 1 Dec, siap.sh recovered a real container recycle, `supabase db reset --local` finished, and two targeted selftest groups were green. The remaining steps are marked «not run here» until run.* Nothing covers env vars, the Supabase local stack, the mail sink, known exclusions and infra recovery end to end.
 3. ~~**No single statement of educational policy on evidence sufficiency and uncertainty.**~~ *Closed: [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md).* It is scattered across the D2 spec, ADR-0006/7/9 and rebuild/06.
 4. ~~**No map of scheduled jobs and external services.**~~ *Closed: [JOBS-AND-SERVICES.md](JOBS-AND-SERVICES.md).*
 5. ~~**No doc for CI-W54322** or the other known infra faults and their handling.~~ *Closed: F · Development §3 (Second Eye). CI-W54322 itself stays OPEN as a fault.*
