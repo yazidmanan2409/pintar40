@@ -179,3 +179,23 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
   - 319's terminal verification asserts the nine columns.
   - **The new sha comes to me the hour it exists.** I'll redraft the BEFORE/AFTER (`my_cycle_state`: six → **nine** result columns; nothing else changes).
 - *Could reasonably have been anticipated:* yes, at the design review. Daisy's ARC-KATA §3 sentence was already written with {m} and {n}. I approved two columns without matching them against her words, and will read the words with the shape next time.
+
+## Row 2 contract question 2, Daisy §4 (L-43, L-55), the teacher's learner page: ruled (b), narrowed (2026-12-01 ~01:15Z)
+- **What I checked:** `learner.result` is a **catalogue metric**, `metric_definitions` keyed by `catalogue_version`, read through the metric engine with its boundary settings. Its rows also feed reports and the other metric consumers.
+- **(a) is refused.** Changing a catalogue metric's shape for one screen alters a versioned, shared contract, and every consumer of `learner.result` inherits fields it doesn't need.
+- **(c) is refused,** as the builder says: it's a second rule.
+- **(b), a new read, is ACCEPTED, narrowed as follows:**
+  - **The name and shape:** for example `berlaku_murid_kelas(p_class uuid, p_learner uuid)`, returning per assessment assignment and mode:
+    - the **in-force sitting id** (from `sesi_berlaku`);
+    - and for each FINALIZED sitting, its **id and `percobaan_ke`**.
+    - **No scores, answers, timings, reasons or override details.** The page joins these ids to the `learner.result` rows it already reads, by `session_id`.
+  - **Authorisation, exactly as the existing teacher learner read does it** (the `20270123130000` wrapper):
+    - the reader holds a catalogue audience role for `learner.result`, other than STUDENT, over this class (`v_jalur @> scope_node_id`);
+    - **and** the learner is in this class now.
+    - Otherwise it returns nothing. Same audience, same refusal, no new door.
+  - **L-134:** a sitting set aside for this reader still appears by id and ordinal, because the L-134 reads already tell the teacher it can't be counted. **But this read must never carry a reason, reviewer or override flag.** A test with an overridden in-force sitting shows the page reads it as «Tidak dapat dihitung», consistent with L-134, **and doesn't promote an earlier attempt to «Hasil yang berlaku».** «In force» means which sitting, not whether it counts.
+  - **The grants:** SECURITY DEFINER with a pinned search_path; `revoke … public, anon`; `grant … authenticated`; a `client_rpc_registry` row (STAFF / CAPABILITY, naming the audience); asserted in the terminal block.
+  - **The pinned callers of `sesi_berlaku` grow to exactly three:** `hasil_belajar_sesi_orang`, `my_cycle_state` and this read. The pin test is updated with its third-caller plant moved to a fourth.
+  - **Where:** in 319, amended in place, since it is still undeployed and the pin assertion lives there. The new sha comes to me the hour it exists.
+- **Red first:** the pinned case (attempt 1 FINALIZED, then the retake open), the overridden-in-force case, and a reader with no role over the class (nothing returned).
+- **For staging,** the BEFORE/AFTER gain this read's grants (absent → auth t / anon f) and its registry row. I'll redraft with the new sha.
