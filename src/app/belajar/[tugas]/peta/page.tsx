@@ -33,13 +33,13 @@ export default async function Peta({ params }: { params: Promise<{ tugas: string
   // R-8 (X-2): an id that is not one of the learner's answers «not found», as every page of this assignment does
   await tugasSaya(db, tugas);
   const state = await engine.cycleState(db, tugas);
-  if (!state.pre_session || state.pre_status !== "FINALIZED") notFound();
+  if (!state.pre_in_force) notFound();
 
   const [kartu, lessons, dihitungUlang] = await Promise.all([
-    engine.readingMap(db, state.pre_session),
+    engine.readingMap(db, state.pre_in_force),
     engine.lessons(db, tugas),
     // O-B3: the map reads the answers by today's key; a recalculated sitting says the map may differ from its sealed result
-    engine.sesiDihitungUlang(db, state.pre_session).catch(() => false),
+    engine.sesiDihitungUlang(db, state.pre_in_force).catch(() => false),
   ]);
   const berikutnya = lessons.find((l) => !lessonRead(l));
 

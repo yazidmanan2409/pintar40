@@ -43,8 +43,8 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
   // The map is derived from the MAPPING session's evidence, so it exists only
   // once that session is finalized.
   const peta =
-    state.pre_session && state.pre_status === "FINALIZED"
-      ? await engine.readingMap(db, state.pre_session)
+    state.pre_in_force
+      ? await engine.readingMap(db, state.pre_in_force)
       : [];
 
   // The next unread lesson, which is what "continue" means here. The reading

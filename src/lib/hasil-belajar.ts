@@ -57,7 +57,7 @@ export async function adaHasilTertutup(db: engine.EngineClient, aktif: Set<strin
   for (const a of tugas) {
     if (aktif.has(a.learning_assignment_id)) continue;
     const state = await engine.cycleState(db, a.learning_assignment_id).catch(() => null);
-    if (state && ((state.post_session && state.post_status === "FINALIZED") || (state.pre_session && state.pre_status === "FINALIZED"))) return true;
+    if (state && (state.post_in_force || state.pre_in_force)) return true;
   }
   return false;
 }

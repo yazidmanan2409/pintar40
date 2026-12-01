@@ -46,36 +46,40 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
   // R-8 (X-2): an id that is not one of the learner's answers «not found», as every page of this assignment does
   await tugasSaya(db, tugas);
   const state = await engine.cycleState(db, tugas);
-  if (!state.post_session || state.post_status !== "FINALIZED") notFound();
+  // AR-C (C-1, L-54): the page shows the result IN FORCE (the latest finalised sitting), so it never 404s while a retake
+  // is open; the open retake's id is read by nothing here (Sharon: never outcome, map or review with it)
+  if (!state.post_in_force) notFound();
+  // a later attempt is open: this result is labelled as the earlier attempt's, with the way back to the test page
+  const ulangBerjalan = state.post_session !== null && state.post_session !== state.post_in_force && state.post_status !== "FINALIZED";
 
   // D2-R (R-h): the outcome first, because a certifying result (the sitting's captured purpose) discloses counts only:
   // its review is never asked for (the database refuses it too), and it is drawn by HasilBersertifikasi
-  const outcome = await engine.outcome(db, state.post_session);
+  const outcome = await engine.outcome(db, state.post_in_force);
   if (!outcome) notFound();
   const bersertifikasi = outcome.bersertifikasi === true;
   const tanpaTinjauan: Awaited<ReturnType<typeof engine.review>> = [];
   const [review, delta, mine, peta, pelajaran, pengembangan, dihitungUlang] = await Promise.all([
-    bersertifikasi ? Promise.resolve(tanpaTinjauan) : engine.review(db, state.post_session),
+    bersertifikasi ? Promise.resolve(tanpaTinjauan) : engine.review(db, state.post_in_force),
     engine.delta(db, tugas),
     engine.myLearningHistory(db).then((a) => a.find((x) => x.learning_assignment_id === tugas)),
     // UX-26: the objectives' names, from this learner's own session. Only
     // names hang on it, so a failed read leaves the rows on their codes
     // rather than the result unreadable.
-    engine.readingMap(db, state.post_session).catch(() => []),
+    engine.readingMap(db, state.post_in_force).catch(() => []),
     // M3: the chapter's lessons, so a part below the target links to the lesson to read again
     engine.lessons(db, tugas).catch(() => []),
     // D-195(4): an educator's own professional-learning package says who else may see this result (D-069(b),(c))
     engine.isProfessionalLearning(db, tugas),
     // D14: a sitting recalculated after it was sealed is said, neutrally; what this page shows is the sealed result
-    engine.sesiDihitungUlang(db, state.post_session).catch(() => false),
+    engine.sesiDihitungUlang(db, state.post_in_force).catch(() => false),
   ]);
   // Daisy's §9 and her ruling on the null case: being prepared, the line and the link; a certificate that exists, the
   // link alone; none (a pass never to be certified) or a failed read, nothing
   const sertifikat = bersertifikasi && outcome.lulus === true
-    ? keadaanSertifikat(await engine.myCertificate(db, state.post_session).catch(() => null)) : null;
+    ? keadaanSertifikat(await engine.myCertificate(db, state.post_in_force).catch(() => null)) : null;
   // UX-40: this result has now been seen, so Belajar's home stops offering it as the next step. Not evidence; a
   // failed note changes nothing on this page.
-  await engine.noteResultSeen(db, state.post_session).catch(() => false);
+  await engine.noteResultSeen(db, state.post_in_force).catch(() => false);
   // D-085 M3 (W4): finishing is not mastering. The verdict is the session's own, from the mark sealed on it (D-088(b)).
   const target = ketuntasan(outcome);
   // Z K-01: below target by the gate alone says so, and «Pelajari lagi» also takes the missed must-be-right question's
@@ -113,6 +117,14 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
           ) : null}
           <h1 className="pin-h1">{s("hasil.title")}</h1>
         </div>
+
+        {ulangBerjalan ? (
+          <div className="pin-banner pin-attention" role="status" data-ulang-berjalan="">
+            <Ikon nama="info" />
+            <p>{s("hasil.ulang_berjalan").replace("{n}", format.number(outcome.percobaan_ke ?? 0, locale))}</p>
+            <p><Link href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan_lanjut")}</Link></p>
+          </div>
+        ) : null}
 
         {outcome.bersertifikasi ? (
           <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} dihitungUlang={dihitungUlang} sertifikat={sertifikat} />

@@ -136,8 +136,8 @@ export default async function Belajar({
       if (belum) berikutnya.set(a.learning_assignment_id, belum.lesson_id);
       const cat = await catatanBab(state).catch(() => null);
       if (cat) catatan.set(a.learning_assignment_id, cat);
-      if (state.post_session && state.post_status === "FINALIZED") {
-        capaian.set(a.learning_assignment_id, putusan(await engine.outcome(db, state.post_session).catch(() => null)));
+      if (state.post_in_force) {
+        capaian.set(a.learning_assignment_id, putusan(await engine.outcome(db, state.post_in_force).catch(() => null)));
       }
       return {
         tugas: a,

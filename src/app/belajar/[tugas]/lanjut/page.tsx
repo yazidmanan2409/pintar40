@@ -43,13 +43,13 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
   const mine = await tugasSaya(db, tugas, { daftar: semua });
 
   const state = await engine.cycleState(db, tugas);
-  if (!state.post_session || state.post_status !== "FINALIZED") notFound();
+  if (!state.post_in_force) notFound();
 
   // The certificate for the session just finished, if one exists yet; and (D-085 M3) whether its target was met, in the
   // one verdict word its bersertifikasi takes (AR-C, ARC-KATA §1).
   const [sertifikat, target] = await Promise.all([
-    engine.myCertificate(db, state.post_session),
-    engine.outcome(db, state.post_session).then(putusan).catch(() => null),
+    engine.myCertificate(db, state.post_in_force),
+    engine.outcome(db, state.post_in_force).then(putusan).catch(() => null),
   ]);
 
   // What else is genuinely mid-cycle, ranked the same way the home ranks it.
