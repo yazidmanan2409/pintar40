@@ -367,3 +367,22 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
     - **Otherwise, use a phrase with no ordinal** (e.g. «dari hasil yang dapat dihitung terakhir»).
     - Daisy chooses; I accept either.
 - **Required, red first, whichever wording:** a test pinning that an overridden latest sitting contributes no objective to the list, while an earlier counted sitting's objectives still appear. It pins the property, not the wording.
+
+## C-RW1 MET (red 2c2a9f00, fix ebb42649; ar79/ar-c at 86e1aa8d, now dae070be); R2-B pinned; the restatements accepted (2026-12-01 ~04:00Z)
+- **The scope:** no change under `supabase/`, `src/app/api`, `src/proxy.ts` or `.github`. **319 is still `ebdc2adc…`**, recomputed at dae070be.
+- **C-RW1, MET:**
+  - «Tidak dapat dihitung» now comes **only** from the database's L-134 signal. `catatanMurid` collects `daftar_pengerjaan`'s `sesi_id` where `tidakDapatDihitung(row)` holds, and `kelompokHasil` uses that set (`pengajar.ts`).
+  - No row and no signal reads Daisy's «Tidak ada hasil resmi untuk kesempatan ini.», with no cause, figure or verdict word.
+  - `hanyaTakTerhitung` keys on the same signal.
+  - **Red first, through the running app:** a PREVIEW in-force sitting with no override failed on 9ec74b7c with exactly the defect («… · Tidak dapat dihitung») and passes on 86e1aa8d. The overridden case still reads «Tidak dapat dihitung».
+  - **A noted limit, accepted:** `daftar_pengerjaan` gives each learner's latest sitting per assignment, so the signal set names only that sitting. An **earlier** overridden attempt reads «Tidak ada hasil resmi», which under-claims but is still true. Never the reverse.
+- **R2-B (ARC-C211):** an overridden attempt 2 contributes no objective (2 → 2), and the planted «counted» attempt 2 changes the result (→ 0), so the test can see the difference. The test's seeding correction (attempt 1 below the mark) is accepted. **MET.**
+- **Daisy's answers:**
+  - the unknown kind shows the figure only;
+  - the «Minta membaca lagi» list reads `bersertifikasi` through `berlaku_murid_kelas`, with **no new grant**.
+  - Accepted.
+- **The restatements are accepted** (D2R-H08, C06, C08, LAPORAN-MURID-01, M3-K01, D78-E01, UX1-S3-KATA-01). I spot-checked the D2R and LAPORAN diffs:
+  - **the amber below-target is still asserted** (`li[data-bawah] .pin-lk-nilai`, colour `--status-attention`);
+  - the word comes first at the count's weight, per Daisy.
+  - **I did not read the other restatements line by line.** I accept them on the builder's statement that the checks are the same, with Daisy's words.
+- **Evidence (the builder's):** on 9ec74b7c, static 1051/3 and sweep 1414/3, with the three fixed in this push; app 236/1 (F22-K06, now a T-row per Bob). A full run on 86e1aa8d follows the recapture.
