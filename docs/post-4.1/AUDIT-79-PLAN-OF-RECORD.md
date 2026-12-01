@@ -662,3 +662,16 @@ Bob paces the work. The usage allowance is shared by every session.
   - **AR-C full run r16 is green** (Sharon, 5086c68a).
   - **Migration 320 will be amended once more** (adding pengerjaan_saya.berbatas_waktu). **The 320 sha in the staging queue is PENDING Sharon's verification: don't stage it before then.**
   - **319 is unchanged** at e4543431….
+- **11:24Z (Sharon 1198c861, at ar79/ar-c 23868e95):**
+  - **320 is MET at 79c03aed841f62659fe75994f7172569bb64b2a1cbb1f83b458ce1a6f6f2908b.** This is the staging queue's 320; the previous 320 sha is void. 319 is unchanged at e4543431….
+  - **C-R3-G2 is closed.**
+  - **New condition C-R3-G3:** the player's past-deadline lock must be judged on server time. Today the device clock overrides it both ways: a slow clock reopens the player, and a fast clock locks the learner out early. Row 3 stays open until it is met.
+- **11:29Z, knowledge base step 1a (owner-approved):** `claude/kb-to-main` 1c4c2f00, off main 9f85c1cf.
+  - It holds the 197 docs that were only on this branch, the knowledge-base index, and the CLAUDE.md correction. The workflow file is excluded.
+  - It awaits Sharon's confidentiality verdict; then the PR opens and the owner merges.
+  - **Until it merges, every edit made here to a copied file is carried to that branch before the PR opens.**
+  - Domain inventories received: E (Sharon) and F journeys (Z-UX).
+  - Findings for the owner:
+    - E-gap (a): no durable restricted store for security-sensitive findings.
+    - E-gap (c): there is no learner-safeguarding (minors) policy.
+    - F-gap (a): audit/ and its workflow are only on claude/audit-79-world. Landing them on main includes a workflow, so it is the owner's.
