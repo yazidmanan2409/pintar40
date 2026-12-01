@@ -40,3 +40,9 @@
 - **(iii) Check D2R-FOR-OWNER.md and RECONCILIATION.md** for P-API-1 / PRQ-4 detail in the next consolidation PR.
 - **(iv) Move the open-finding detail** into the restricted repository (KB-A) once it exists.
 - **(v) Rewriting history is not recommended.** Nothing found is a live credential, and the exposed items are either fixed or are configuration facts that need write access to exploit.
+
+## (iii) checked (~12:05Z)
+- I read `D2R-FOR-OWNER.md:71` and `RECONCILIATION.md:51` at PR #41's head, 1f8f004b.
+  - Line 71 is a bare «PRQ-4» in a list of open items.
+  - Line 51 names PRQ-4 and its owner, with the settings page returning 404.
+- **Both are class-level labels.** Neither holds the four items, a secret's location, the branch restriction or the automation identity. **Nothing to redact in #41.** Item (iii) is closed.
