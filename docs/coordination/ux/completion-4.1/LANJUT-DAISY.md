@@ -76,3 +76,11 @@
   - Separate the meaningful from the aesthetic. Cross-reference Audit 79 and the AR-79 plan, so nothing is duplicated or contradicts them.
 - **The form:** concise observations, not an audit or a redesign.
 - **Read-only:** no changes to code, compositions, the Design System, approved words or AR-79's scope, and no instructions to the builder. Every suggestion stays a recommendation until it is approved.
+
+## Sub-agents (the owner via Bob, 1 Dec 08:16Z; ACTIVE-GOVERNANCE §4, 4dc55930)
+
+- I may use sub-agents without asking, where they genuinely improve quality or efficiency. Natural fits: a parallel sweep of a page's words, or a second read of the 320 captures.
+- I stay accountable for their work, and they work within the same governance and security limits.
+- No paid or external services.
+- Bob's rule: a sub-agent reports to me, and only I send verdicts.
+- **State at 08:20Z:** the row 4 recapture on `b63a2593` hasn't landed yet. `ar79/ar-c` is at `76ddcb50`, which includes the L-163 fix for «Masuk».
