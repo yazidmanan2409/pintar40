@@ -462,3 +462,22 @@ I read each screen twice: against the word list, then as someone seeing it for t
 - **The fix:** give the retake line block spacing before and after it, the same gap as between the result's blocks. Keep its body size. D2R-H08 is unchanged.
 
 **R4-E:** understood. It's how the capture world is built; only «Masuk» has sittings here. The ledger finding is just that learner's chain: an approved retake surviving a not-counted ending reads «Belum mengerjakan» while a sitting is open.
+
+## Row 4 recapture judged (`72402feb`, code `76ddcb50`, `layar-row4c/`, 24 PNGs), 1 Dec 08:35Z
+
+**Met:**
+- **R4-A:** the notice is on its own line directly under «Sisa waktu 3 menit».
+- **R4-B:** the held player says the full sentence, then «Kembali ke Belajar», and every control is disabled.
+- **R4-C:** one «DITUTUP», showing «Selasa, 1 Des 2026, 16.57 WIB», then «Sisa 2 jam».
+- **R4-D (b):** the retake line is its own block, with the result's gap before and after it. The §3 order is unchanged.
+- **L-163:** «Murid A1 Masuk» now sits under «Sudah mulai, belum mengumpulkan · 1».
+- Overflow is 0px.
+
+**Two lines to fix before PASS:**
+- **R4-F, the locked player:** the held player still shows the answer hint «Pilih satu jawaban dulu.» under its disabled buttons. It tells the learner to do something the screen won't let them do. Hide the hint whenever the player is locked (held or ended).
+- **R4-G, L-163's row:** before the fix, Masuk's row said «kesempatan tambahan»; now the meta reads only «Mulai 14.47 WIB · sisa 40 menit». The teacher loses which attempt is open.
+  - **The fix:** prefix the existing `hasil.percobaan_ke`, giving «Kesempatan ke-2 · Mulai 14.47 WIB · sisa 40 menit». No new key is needed.
+
+**The L-163 word question:** «Sudah mulai, belum mengumpulkan» is right. The Badge describes the sitting now open, and a teacher needs to know the learner is mid-sitting. With R4-G's «Kesempatan ke-2» in front of it, the earlier hand-in is implied without a second Badge.
+
+**Verdict:** row 4 screens PASS once R4-F and R4-G show at 390 and 320 (r4-pemain-ditahan, r4-atur-berbatas). Nothing else needs recapturing.
