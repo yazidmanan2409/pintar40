@@ -184,7 +184,7 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
                     <dd>
                       <details className="pin-disclosure" data-kesempatan-sebelumnya="">
                         <summary>{s("mengajar.kesempatan.sebelumnya").replace("{n}", format.number(k.sebelumnya.length, locale))}<Ikon nama="chevron-down" kelas="pin-chevron" /></summary>
-                        <dl className="pin-facts">
+                        <dl className="pin-facts pin-facts-satu">
                           {k.sebelumnya.map((x) => (
                             <div key={x.sesi}>
                               <dt>{typeof x.percobaanKe === "number" ? s("hasil.percobaan_ke").replace("{n}", format.number(x.percobaanKe, locale)) : "—"}</dt>

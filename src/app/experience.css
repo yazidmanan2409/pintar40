@@ -318,6 +318,8 @@
   letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--ink-3);
 }
 .pin-facts dd { margin: var(--space-1) 0 0; font-size: var(--type-body); font-weight: var(--weight-strong); }
+/* AR-C §4: the earlier attempts folded under the result in force, one per line inside its cell (never a second grid) */
+.pin-facts.pin-facts-satu { grid-template-columns: 1fr; gap: var(--space-3); margin-top: var(--space-3); }
 .pin-facts dd.pin-mono { font-size: 15px; }
 
 .pin-verify {
