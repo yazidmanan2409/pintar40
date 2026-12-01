@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| **End of day, 1 Dec** | Every pushed row has a verdict; open items listed with owners; the AR-C staging set is current | ar79/ar-c 8f063ff9 | END-OF-DAY-2026-12-01.md |
 | PR #43, the second KB consolidation (C, D, E, G, H pages): confidentiality | **PASS**; required: ci green (API); one G-release accuracy nit for the next consolidation | 2385cc6abfbd35cf14fdf1bc679b45fb5cfb8249 | PR43-KB-CONSOLIDATION-2385cc6a.md |
 | Knowledge base E · Security page (draft for Bob to copy in) | DRAFT; to be reviewed again when it is part of a consolidation PR | n/a | drafts/E-security.md |
 | PR #42, the first daily KB consolidation: confidentiality | **PASS**; required: ci green (API), then the merge | 91a67bb33b7582958739607eacbeab17fcf0c880 | PR42-KB-CONSOLIDATION-91a67bb3.md |
