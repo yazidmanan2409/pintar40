@@ -879,6 +879,8 @@ export type HleEvent =
   | "hasil.belum_lulus_arti"
   | "hasil.baca_lagi"
   | "hasil.baca_lagi_arti"
+  /** AR-C row 5, Daisy's ARC-KATA §8 (Sharon C-5): each recommendation block names where it came from */
+  | "rekomendasi.dari.pemetaan" | "rekomendasi.dari.penguasaan"
   | "hasil.ulang_boleh"
   | "hasil.ulang_disetujui"
   | "hasil.dijawab_tepat"
@@ -4972,6 +4974,9 @@ const table: Table = {
   // §6 (no evidence threshold in 4.1, Sharon): one revisit list, so «Baca lagi:» without «juga», and the advice-not-judgement note
   "hasil.baca_lagi": { default: "Baca lagi:", en: "Read again:" },
   "hasil.baca_lagi_arti": { default: "Bagian ini disarankan untuk dibaca lagi. Saran ini bukan penilaian atas penguasaan Anda pada bagian ini.", en: "These parts are suggested for reading again. This is advice, not a judgement of your mastery of them." },
+  // AR-C row 5, Daisy's ARC-KATA §8: the eyebrow of each recommendation block; {n} is the SHOWN sitting's ordinal (Sharon Q2)
+  "rekomendasi.dari.pemetaan": { default: "Saran dari Pemetaan Awal", en: "Suggested by the Initial Mapping" },
+  "rekomendasi.dari.penguasaan": { default: "Saran dari Uji Penguasaan, Kesempatan ke-{n}", en: "Suggested by the Mastery Check, Attempt {n}" },
   // AR-C (Daisy's ARC-KATA §5; L-56, L-57): replaces hasil.ulang_boleh once a retake is approved, with siklus.aksi.penguasaan
   "hasil.ulang_disetujui": { default: "Kesempatan berikutnya sudah disetujui.", en: "Your next attempt has been approved." },
   "hasil.ulang_boleh": { default: "Anda dapat mengerjakan Uji Penguasaan lagi sesuai aturan sekolah. Tanyakan kepada guru Anda kapan dapat mengulang.", en: "You can take the Mastery Check again under your school's rules. Ask your teacher when you can retake it." },

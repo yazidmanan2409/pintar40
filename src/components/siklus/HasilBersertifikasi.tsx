@@ -3,7 +3,8 @@ import Ikon from "@/components/Ikon";
 import { TeksBaris } from "@/components/teks/Teks";
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import type { LessonEntry, Outcome, ReadingMapCard } from "@/lib/assessment-engine/types";
-import { alasanBelum, bagianUlang, hitunganSegel, ketuntasan } from "@/lib/siklus";
+import { alasanBelum, hitunganSegel, ketuntasan } from "@/lib/siklus";
+import { bacaLagiHasil, judulSaranPenguasaan } from "@/lib/saran-bab";
 
 /**
  * D2-R (R-h, ruling 74, 74a, 74b; Daisy's D2R-KATA.md §3 and §6): A CERTIFYING RESULT, IN COUNTS ONLY.
@@ -38,7 +39,10 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
   const gerbang = alasanBelum(outcome) === "GERBANG";
   // ruling 74a item 2 (the owner, via Bob 04:02Z): the sections still to learn are advice on EVERY certifying result, a
   // pass included (a pass with an objective below the mark still names it); the retake line stays on «Belum lulus»
-  const baca = keputusan ? bagianUlang(null, null, peta, pelajaran, outcome.tujuan_gerbang_kode ?? [], outcome.tujuan_ulang ?? []) : [];
+  // AR-C row 5 (D5-1): the one list the chapter page and /peta also draw for this sitting (bacaLagiHasil), never a second
+  const baca = bacaLagiHasil(outcome, peta, pelajaran);
+  // AR-C row 5, Daisy's ARC-KATA §8: the block names its source, «… Kesempatan ke-{n}» of THIS sitting (Sharon Q2)
+  const saran = judulSaranPenguasaan(outcome.percobaan_ke, locale);
   const hitungan = hitunganSegel(outcome.ringkasan, []);
 
   return (
@@ -69,11 +73,12 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
 
       {/* 2. What to read again: advice, never a verdict on mastery (74b). */}
       {baca.length > 0 ? (
-        <section className="pin-sec" data-baca-lagi="">
+        <section className="pin-sec" data-baca-lagi="" data-saran="penguasaan">
+          {saran ? <p className="pin-eyebrow">{saran}</p> : null}
           <p className="pin-ulang-judul">{s("hasil.baca_lagi")}</p>
           <ul className="pin-ulang">
             {baca.map((b) => (
-              <li key={b.kode}>
+              <li key={b.kode} data-baca-kode={b.kode}>
                 {b.lessonId ? <Link href={`/belajar/${tugas}/pelajaran/${b.lessonId}`}>{b.pelajaran}</Link> : null}
                 {b.lessonId ? " · " : ""}<TeksBaris teks={b.nama} />
               </li>

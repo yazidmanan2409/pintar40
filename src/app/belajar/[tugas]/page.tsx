@@ -9,7 +9,8 @@ import { catatanBab } from "@/lib/pengerjaan";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import JejakSiklus from "@/components/siklus/JejakSiklus";
-import PetaBacaan from "@/components/siklus/PetaBacaan";
+import { BlokPemetaan, BlokPenguasaan } from "@/components/siklus/BlokSaran";
+import { bacaLagiHasil, judulSaranPenguasaan, kartuPemetaan } from "@/lib/saran-bab";
 import { labelTujuan } from "@/components/siklus/aksi";
 import { judulHalaman } from "@/lib/judul-halaman";
 
@@ -50,11 +51,14 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
   const baris = barisLangkah(p, semuaDibaca);
 
   // The map is derived from the MAPPING session's evidence, so it exists only
-  // once that session is finalized.
-  const peta =
-    state.pre_in_force
-      ? await engine.readingMap(db, state.pre_in_force)
-      : [];
+  // once that session is finalized. AR-C row 5 (C-5 cond. 1): the Pemetaan Awal block reads its own sitting only.
+  const petaAwal = state.pre_in_force ? await engine.readingMap(db, state.pre_in_force) : [];
+  // AR-C row 5 (C-5, L-59; D5-1): the Uji Penguasaan block reads the sitting in force only (C-1), its outcome and its
+  // map, so it lists exactly what the result page lists; a failed read draws nothing rather than a different state
+  const [hasilUji, petaUji] = state.post_in_force ? await Promise.all([engine.outcome(db, state.post_in_force).catch(() => null), engine.readingMap(db, state.post_in_force).catch(() => [])]) : ([null, []] as [null, never[]]);
+  // the section is drawn only when one of its blocks has something to say (each decides by its own pure rule)
+  const adaSaranAwal = kartuPemetaan(petaAwal, hasilUji?.bersertifikasi === true).length > 0;
+  const adaSaranUji = bacaLagiHasil(hasilUji, petaUji, lessons).length > 0 && judulSaranPenguasaan(hasilUji?.percobaan_ke, locale) !== null;
 
   // The next unread lesson, which is what "continue" means here. The reading
   // map set the order; this follows it rather than inventing a second one.
@@ -115,7 +119,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
           </h2>
           {artiKey(p) ? <p className="pin-sub" data-arti-langkah="">{s(artiKey(p) as HleEvent)}</p> : null}
           {/* Daisy R3-A (02dfed5f): the step's own line only; the map's intro belongs to the reading steps */}
-          {baris && (p.langkah === "PENGUASAAN" || peta.length > 0) ? (
+          {baris && (p.langkah === "PENGUASAAN" || petaAwal.length > 0) ? (
             <p className="pin-sub" data-baris-langkah="">
               {baris === "siklus.kartu.sekali_lagi" ? s(baris as HleEvent).replace("{instrumen}", s("jenis.mode.POST_TEST")) : s(baris as HleEvent)}
             </p>
@@ -138,10 +142,13 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
           ) : null}
         </section>
 
-        {peta.length > 0 ? (
-          <section className="pin-sec">
+        {/* AR-C row 5 (C-5, L-59): two recommendation blocks, each from its own sitting and named by its source (Daisy §8);
+            beside a certifying Uji Penguasaan result the Pemetaan Awal block shows no KUAT card */}
+        {adaSaranAwal || adaSaranUji ? (
+          <section className="pin-sec" data-peta-bab="">
             <h2>{s("siklus.peta_anda")}</h2>
-            <PetaBacaan kartu={peta} locale={locale} />
+            <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} />
+            <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true} locale={locale} />
           </section>
         ) : null}
 

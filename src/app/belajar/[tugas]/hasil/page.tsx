@@ -188,7 +188,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
                 <p className="pin-ulang-judul">{s("hasil.target.ulang")}</p>
                 <ul className="pin-ulang">
                   {ulang.map((u) => (
-                    <li key={u.kode}>
+                    <li key={u.kode} data-baca-kode={u.kode}>
                       {u.lessonId ? (
                         <Link href={`/belajar/${tugas}/pelajaran/${u.lessonId}`}>{u.pelajaran}</Link>
                       ) : null}

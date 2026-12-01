@@ -8,7 +8,7 @@ import { tugasSaya } from "@/lib/tugas-saya";
 import { lessonRead } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
-import PetaBacaan from "@/components/siklus/PetaBacaan";
+import { BlokPemetaan, BlokPenguasaan } from "@/components/siklus/BlokSaran";
 import { judulHalaman } from "@/lib/judul-halaman";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/peta");
@@ -35,8 +35,12 @@ export default async function Peta({ params }: { params: Promise<{ tugas: string
   const state = await engine.cycleState(db, tugas);
   if (!state.pre_in_force) notFound();
 
-  const [kartu, lessons, dihitungUlang] = await Promise.all([
-    engine.readingMap(db, state.pre_in_force),
+  // AR-C row 5 (C-5 cond. 1): the Pemetaan Awal block reads its own sitting only
+  const petaAwal = await engine.readingMap(db, state.pre_in_force);
+  // AR-C row 5 (C-5, L-59; D5-1): the Uji Penguasaan block reads the sitting in force only, so it lists exactly what the
+  // result page lists; Daisy: /peta counts as «beside a certifying result» once one is in force
+  const [hasilUji, petaUji] = state.post_in_force ? await Promise.all([engine.outcome(db, state.post_in_force).catch(() => null), engine.readingMap(db, state.post_in_force).catch(() => [])]) : ([null, []] as [null, never[]]);
+  const [lessons, dihitungUlang] = await Promise.all([
     engine.lessons(db, tugas),
     // O-B3: the map reads the answers by today's key; a recalculated sitting says the map may differ from its sealed result
     engine.sesiDihitungUlang(db, state.pre_in_force).catch(() => false),
@@ -57,7 +61,8 @@ export default async function Peta({ params }: { params: Promise<{ tugas: string
         </div>
 
         {dihitungUlang ? <p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">{s("map.kunci_terkini")}</p> : null}
-        <PetaBacaan kartu={kartu} locale={locale} />
+        <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} />
+        <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true} locale={locale} />
 
         {berikutnya ? (
           <div className="pin-actions">
