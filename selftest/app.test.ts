@@ -46,6 +46,7 @@ import { c1wLayarTests } from "./c1w-layar.test";
 import { ci1bTests } from "./ci1b.test";
 import { araTests } from "./ara.test";
 import { arcC2AppTests } from "./arc-c2-app.test";
+import { arcC5AppTests } from "./arc-c5-app.test";
 import { c3wLayarTests } from "./c3w-layar.test";
 import { c2wCatatanLayarTests } from "./c2w-catatan-layar.test";
 import { b1AppTests } from "./b1-layar.test";
@@ -3634,6 +3635,7 @@ export const appTests: SelfTest[] = [
   // AR-79 AR-A (certificates: three facts, one state), red first
   ...araTests.filter((x) => x.id !== "ARA-K01"),
   ...arcC2AppTests,
+  ...arcC5AppTests,
   ...c3wLayarTests,
   ...c2wCatatanLayarTests.filter((x) => x.id !== "C2W-K01"),
   // B1 · accountability events through the running app (every sign-in path, a failing writer, the reader)

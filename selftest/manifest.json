@@ -4305,6 +4305,36 @@
       "proves": "AR-C, L-165 (Daisy's words), red first, selftest/arc-c3.test.ts reads the copy table (pengerjaan.pilih_dulu_banyak in Daisy's words; alasan.nonaktif.jawab unchanged) and the source of ItemPlayer: the disabled-answer hint per item type, MCQ_MULTI the «at least one» key, MCQ_SINGLE the single-answer key"
     },
     {
+      "id": "ARC-C501",
+      "runner": "static",
+      "proves": "AR-C row 5, C-5 cond. 1 and 5(i) (Sharon 12:24Z), red first, selftest/arc-c5.test.ts reads the source of the chapter page and /peta: the Pemetaan Awal block's map is read with state.pre_in_force only and the Uji Penguasaan block's outcome and map with state.post_in_force only (BlokPemetaan, BlokPenguasaan); a plant putting post_in_force into the Pemetaan Awal read is caught by the same check"
+    },
+    {
+      "id": "ARC-C502",
+      "runner": "static",
+      "proves": "AR-C row 5, Daisy's ARC-KATA \u00a78 and Sharon Q2, red first, selftest/arc-c5.test.ts reads the copy table and executes src/lib/saran-bab.ts: rekomendasi.dari.pemetaan and rekomendasi.dari.penguasaan in Daisy's words; {n} filled from the shown sitting's outcome.percobaan_ke and nothing said without one; no page or block source hands post_percobaan_ke to a recommendation block; the result page's \u00abBaca lagi\u00bb block (HasilBersertifikasi source) carries the same eyebrow"
+    },
+    {
+      "id": "ARC-C503",
+      "runner": "static",
+      "proves": "AR-C row 5, C-5 cond. 3 and Daisy 12:27Z, red first, selftest/arc-c5.test.ts executes kartuPemetaan (src/lib/saran-bab.ts) and renders BlokPemetaan (src/components/siklus/BlokSaran.tsx): beside a certifying result the KUAT cards are dropped and the rest keep their order, otherwise KUAT stays; an all-KUAT block beside it is not drawn, eyebrow included; map.tingkat.arti only under a shown tier mark"
+    },
+    {
+      "id": "ARC-C504",
+      "runner": "static",
+      "proves": "AR-C row 5, C-5 cond. 4, red first, selftest/arc-c5.test.ts reads the source of BlokSaran.tsx, saran-bab.ts, the chapter page and /peta: BlokPemetaan takes only its own cards and the \u00abbeside a certifying result\u00bb flag (hasilUji?.bersertifikasi === true), BlokPenguasaan only the Uji Penguasaan sitting's own outcome and map; bacaLagiHasil reads nothing of the Pemetaan Awal; neither block's cards are computed from the other's"
+    },
+    {
+      "id": "ARC-C505",
+      "runner": "static",
+      "proves": "AR-C row 5, C-5 cond. 5(ii), red first, selftest/arc-c5.test.ts executes kartuPemetaan (src/lib/saran-bab.ts) and renders BlokPemetaan: a certifying sitting's map (BACA_LAGI rows only) fed to the Pemetaan Awal block leaves no card and draws nothing"
+    },
+    {
+      "id": "ARC-C506",
+      "runner": "app",
+      "proves": "AR-C row 5, Sharon's D5-1, red first, selftest/arc-c5-app.test.ts, the rendered html of the running app on the bootstrap learner with a not-passed certifying attempt in force, each case from a clean tenant written past the guards and removed: on official evidence, set aside (OFFICIAL \u2192 SYNTHETIC override) and on a non-official channel, the chapter page and /peta list exactly the result page's sections to read again (data-baca-kode), in order, under \u00abSaran dari Uji Penguasaan, Kesempatan ke-1\u00bb, and their Pemetaan Awal block shows no \u00abSudah kuat\u00bb"
+    },
+    {
       "id": "ARC-C413",
       "runner": "static",
       "proves": "AR-C row 4, Daisy's «Row 4 recapture judged» R4-G (0fd0a02e), red first, selftest/arc-c4.test.ts executes src/lib/pengerjaan-tampil.ts metaBaris: an open sitting from the second attempt on reads «Kesempatan ke-{n} · Mulai … · sisa …» (hasil.percobaan_ke, ID and EN), the first attempt, no ordinal and an ended sitting do not"
