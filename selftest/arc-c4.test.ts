@@ -31,6 +31,10 @@
  *             orientation read, never a direct table select); after a not-counted ending it says the existing
  *             sync.diakhiri_guru_tidak_dihitung and then siklus.kartu.mulai_lagi, the latter only while the schedule is
  *             still open; both decided on the server.
+ *   ARC-C408  L-47, ARC-KATA §9: in the sitting, a sitting with a deadline (pengerjaan_saya's tenggat: timed, or the
+ *             schedule's close) shows pengerjaan.sisa_jadwal «Sisa waktu {durasi}» (format.sisa, rounded down) in place of
+ *             the elapsed clock; one quiet notice pengerjaan.sisa_lima at 5 minutes, once, never on a held sitting (the
+ *             close skips a held sitting, Sharon C9, so its second sentence would be false there) and never once ended.
  */
 import { Checks, type SelfTest } from "./lib";
 import { format, telling, t, type HleEvent } from "../src/lib/hle";
@@ -275,6 +279,55 @@ rollback;`);
         && /masihTerbuka\(orientasi\.closes_at/.test(ori) && /data-mulai-lagi/.test(ori) && /siklus\.kartu\.mulai_lagi/.test(ori),
         "after a not-counted ending the orientation does not say sync.diakhiri_guru_tidak_dihitung and then siklus.kartu.mulai_lagi while still open");
       return c.verdict("siklus.ditutup_pukul and siklus.kartu.mulai_lagi in Daisy's words; the closing line on the school's clock only while open; masihTerbuka is now < closes_at; the not-counted notice then «mulai lagi» while open, from the orientation read");
+    },
+  },
+  {
+    id: "ARC-C408",
+    run: async () => {
+      const c = new Checks();
+      const kata = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
+      for (const [k, id, en] of [
+        ["pengerjaan.sisa_jadwal", "Sisa waktu {durasi}", "Time left: {durasi}"],
+        ["pengerjaan.sisa_lima", "Sisa 5 menit. Jawaban yang sudah tersimpan tetap dinilai.", "5 minutes left. Answers already saved are still scored."],
+      ] as const) {
+        const w = kata(k);
+        c.expect(w.default === id && w.en === en, `${k} reads «${w.default}» / «${w.en}»; Daisy's: «${id}» / «${en}»`);
+      }
+      const kk = kontrak as unknown as {
+        kalimatSisaJadwal?: (tenggat: string | null | undefined, kini: number, locale: "id" | "en") => string | null;
+        perluSisaLima?: (k: { tenggat?: string | null; ditahan?: boolean } | null, kini: number, sudah: boolean) => boolean;
+      };
+      const kini = Date.parse("2026-11-25T08:00:00Z");
+      if (c.expect(typeof kk.kalimatSisaJadwal === "function", "kalimatSisaJadwal (the sitting's time left) is missing") && kk.kalimatSisaJadwal) {
+        const f = kk.kalimatSisaJadwal;
+        for (const [nama, t0, l, mau] of [
+          ["12 min", "2026-11-25T08:12:59Z", "id", "Sisa waktu 12 menit"],
+          ["en", "2026-11-25T08:12:59Z", "en", "Time left: 12 min"],
+          ["under a minute", "2026-11-25T08:00:30Z", "id", "Sisa waktu kurang dari 1 menit"],
+          ["days", "2026-11-28T09:00:00Z", "id", "Sisa waktu 3 hari"],
+          ["no deadline", null, "id", null],
+        ] as Array<[string, string | null, "id" | "en", string | null]>) {
+          let dapat: string | null = ""; try { dapat = f(t0, kini, l); } catch (e) { dapat = `threw ${(e as Error).message}`; }
+          c.expect(dapat === mau, `kalimatSisaJadwal ${nama}: «${dapat}» (expected «${mau}»)`);
+        }
+      }
+      if (c.expect(typeof kk.perluSisaLima === "function", "perluSisaLima (the one 5-minute notice) is missing") && kk.perluSisaLima) {
+        const f = kk.perluSisaLima;
+        const at = (detik: number) => new Date(kini + detik * 1000).toISOString();
+        c.expect(f({ tenggat: at(299), ditahan: false }, kini, false), "no notice with 4 min 59 s left");
+        c.expect(f({ tenggat: at(300), ditahan: false }, kini, false), "no notice with exactly 5 min left");
+        c.expect(!f({ tenggat: at(301), ditahan: false }, kini, false), "a notice with more than 5 min left");
+        c.expect(!f({ tenggat: at(120), ditahan: true }, kini, false), "a notice on a HELD sitting (Sharon C9: the close skips it, so «tetap dinilai» would be false)");
+        c.expect(!f({ tenggat: at(120), ditahan: false }, kini, true), "the notice is said twice");
+        c.expect(!f({ tenggat: at(0), ditahan: false }, kini, false) && !f({ tenggat: at(-30), ditahan: false }, kini, false), "a notice once the deadline has passed");
+        c.expect(!f({ tenggat: null, ditahan: false }, kini, false) && !f(null, kini, false), "a notice with no deadline or no read");
+      }
+      const pemain = readFileSync("src/app/belajar/_components/ItemPlayer.tsx", "utf8");
+      c.expect(/pengerjaan\.sisa_jadwal|kalimatSisaJadwal\(/.test(pemain) && /data-sisa-jadwal/.test(pemain), "the player does not show the time left in place of the elapsed clock");
+      c.expect(/perluSisaLima\(/.test(pemain) && /data-sisa-lima/.test(pemain) && /pengerjaan\.sisa_lima/.test(pemain), "the player does not say the 5-minute notice through perluSisaLima");
+      const lima = pemain.slice(pemain.indexOf("data-sisa-lima") - 200, pemain.indexOf("data-sisa-lima") + 200);
+      c.expect(/role="status"/.test(lima), "the 5-minute notice is not a quiet status line");
+      return c.verdict("pengerjaan.sisa_jadwal and pengerjaan.sisa_lima in Daisy's words; time left rounded down in place of the elapsed clock; the 5-minute notice once, at ≤ 5 min, never held, never past, never twice");
     },
   },
 ];
