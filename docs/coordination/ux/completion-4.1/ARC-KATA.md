@@ -754,7 +754,7 @@ On the learner's result page, each state below replaces the verdict banner, the 
 
 **kata-terlarang v3.3** adds both families to their rules. These words give 0 hits.
 
-## Row 5 captures judged (`ee6c07b4`, code `3b8d047e`, r22 green, `layar-row5/`), 1 Dec 21:50Z
+## Row 5 captures judged (`ee6c07b4`, code `3b8d047e`, r22 green, `layar-row5/`), 1 Dec 21:43Z
 
 **Right:**
 - **The eyebrows** «Saran dari Uji Penguasaan, Kesempatan ke-1» and «Saran dari Pemetaan Awal» are on the chapter page, on /peta and on the result page. With a retake open, the eyebrow still says Kesempatan ke-1, the attempt shown.
