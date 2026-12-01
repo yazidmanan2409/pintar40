@@ -27,7 +27,7 @@
  *             berbatas_waktu, not tenggat); in its place the panel says atur.tanpa_batas in Daisy's words; where it is
  *             offered it is the normal button style, never the danger one (KonfirmasiBahaya nada="biasa").
  *   ARC-C407  L-118 and ARC-KATA §6, Sharon's Q2.1 (04:42Z): the start page says when the schedule closes, «Ditutup pukul
- *             {jam} {zona} (sisa {durasi})», on the school's clock, only while now < closes_at (from the authorised
+ *             {jam} {zona} (Sisa {durasi})», on the school's clock, only while now < closes_at (from the authorised
  *             orientation read, never a direct table select); after a not-counted ending it says the existing
  *             sync.diakhiri_guru_tidak_dihitung and then siklus.kartu.mulai_lagi, the latter only while the schedule is
  *             still open; both decided on the server.
@@ -43,8 +43,10 @@
  *   ARC-C410  Daisy «Row 4 screens judged» (fad449d8): R4-A the 5-minute notice sits directly under «Sisa waktu», on its
  *             own line, role="status"; R4-B a held sitting accepts no answer, hand-in or pause (PR170 SITTING_FROZEN,
  *             20270114100000), so the held player is not answerable: every control is locked by one flag (ended or
- *             held) and «Kembali ke Belajar» is the way out; R4-D (the retake line above «Apa berikutnya»)
- *             is held: it reverses D2R-H08's pinned order, and the question is with Daisy.
+ *             held) and «Kembali ke Belajar» is the way out; the held slot says the whole
+ *             siklus.kartu.ditahan, then «Kembali ke Belajar» (Daisy, «Row 4 answers» 651663c9); R4-D (b): the §3 order
+ *             stands (D2R-H08 unchanged) and the retake line is its own block, at body size, with the result's block gap
+ *             (--space-7) before and after.
  */
 import { Checks, type SelfTest } from "./lib";
 import { format, telling, t, type HleEvent } from "../src/lib/hle";
@@ -259,7 +261,7 @@ rollback;`);
       const kata = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
       for (const [k, id, en] of [
         // Daisy R4-C (fad449d8): the card says the close once, with its hour; the time left is its quiet second line
-        ["siklus.ditutup_sisa", "sisa {durasi}", "{durasi} left"],
+        ["siklus.ditutup_sisa", "Sisa {durasi}", "{durasi} left"],
         ["siklus.kartu.mulai_lagi", "Anda dapat memulai lagi selama jadwalnya masih terbuka.", "You can start again while the schedule is still open."],
       ] as const) {
         const w = kata(k);
@@ -292,7 +294,7 @@ rollback;`);
       c.expect(!/from\(["']assessment_assignments["']\)/.test(per) && !/from\(["']assessment_assignments["']\)/.test(ori), "the start page reads assessment_assignments directly (Sharon: never)");
       c.expect(!/data-ditutup-pukul|kalimatDitutupPukul/.test(ori), "the start page still says «Ditutup» twice (the separate closing line, R4-C)");
       c.expect(/tanggal\(orientasi\.closes_at, "hariJam", locale, zona\)/.test(ori) && /data-ditutup-sisa/.test(ori) && /kalimatDitutupSisa\(orientasi\.closes_at/.test(ori),
-        "the card's DITUTUP is not «Selasa, 1 Des 2026, 15.30 WIB» with the quiet «sisa {durasi}» under it (R4-C)");
+        "the card's DITUTUP is not «Selasa, 1 Des 2026, 15.30 WIB» with the quiet «Sisa {durasi}» under it (R4-C)");
       c.expect(/data-tidak-dihitung/.test(ori) && /sync\.diakhiri_guru_tidak_dihitung/.test(ori)
         && /masihTerbuka\(orientasi\.closes_at/.test(ori) && /data-mulai-lagi/.test(ori) && /siklus\.kartu\.mulai_lagi/.test(ori),
         "after a not-counted ending the orientation does not say sync.diakhiri_guru_tidak_dihitung and then siklus.kartu.mulai_lagi while still open");
@@ -385,9 +387,18 @@ rollback;`);
       c.expect(/const terkunci = diakhiri \|\| jamSesi\?\.ditahan === true;/.test(pemain), "R4-B: no one lock for an ended or held sitting");
       c.expect(!/disabled=\{diakhiri\b/.test(pemain), "R4-B: a control is still locked by the ended state alone (a held sitting would look answerable)");
       c.expect(/data-ditahan-kembali/.test(pemain) && /tolak\.kembali/.test(pemain), "R4-B: the held player offers no way back to Belajar");
-      // R4-D (the retake line directly above «Apa berikutnya») is held: it reverses the order D2R-H08 pins from Daisy's
-      // §3 (decision, revisit, retake, counts, not shown), and that question is with Daisy. It is pinned once she rules.
-      return c.verdict("the 5-minute notice under «Sisa waktu»; one lock for an ended or held sitting with «Kembali ke Belajar»");
+      c.expect(/data-ditahan-kembali/.test(pemain) && /\{kata\("siklus\.kartu\.ditahan"\)\}\s*<Link[^>]*data-ditahan-kembali/.test(pemain)
+        && t("siklus.kartu.ditahan", "learner") === "Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya.",
+        "R4-B: the held slot does not say the whole siklus.kartu.ditahan before «Kembali ke Belajar» (Daisy 651663c9)");
+      // R4-D (b): the §3 order stands (D2R-H08 pins it); the retake line is its own block with the result's block gap
+      const kartu = readFileSync("src/components/siklus/HasilBersertifikasi.tsx", "utf8");
+      const blok = /<section className="pin-sec pin-ulang-blok" data-ulang="">([\s\S]*?)<\/section>/.exec(kartu)?.[1] ?? "";
+      c.expect(/data-ulang-boleh/.test(blok) && /data-ulang-disetujui/.test(blok) && !/pin-meta/.test(blok),
+        "R4-D: the retake line (either form) is not its own block at body size");
+      const css = readFileSync("src/app/experience.css", "utf8");
+      c.expect(/\.pin-sec \{ margin-top: var\(--space-7\); \}/.test(css) && /\.pin-sec\.pin-ulang-blok \{ margin-bottom: var\(--space-7\); \}/.test(css),
+        "R4-D: the retake block has not the result's block gap (--space-7) before and after");
+      return c.verdict("the 5-minute notice under «Sisa waktu»; one lock for an ended or held sitting, the whole «Asesmen ini ditahan…» and «Kembali ke Belajar»; the retake its own block with the result's gap, §3 order kept");
     },
   },
 ];
