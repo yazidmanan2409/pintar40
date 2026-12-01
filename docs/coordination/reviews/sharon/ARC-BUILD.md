@@ -611,3 +611,18 @@ select p.proname,
   - Opening the sitting runs the learner's entry path, which calls `pengerjaan_putus_tenggat(…, true)` and closes it on the spot. So «Lanjutkan» leads to the player's true «time is up», never to answering past the deadline.
   - `posisi` has no deadline to read, and doesn't need one.
 - **Rule 5's source:** reading `assessment_orientation` (gated by `may_start_assessment`) **only for that state** is accepted. It's the learner's own read, the same predicate as the start, and no new rule.
+
+## Row 4 closed (my MET plus Daisy's PASS, 021eaad0); row 3 built to the rulings, MET on code (ar79/ar-c 539791f2) (2026-12-01 ~09:35Z)
+- **Checked at 539791f2:** 319 `ebdc2adc…` and 320 `501dce5a…`, both unchanged. **No change under `supabase/`, `src/app/api`, `src/proxy.ts` or the gated paths since 76ddcb50.** Row 3 is page only.
+- **Row 4: CLOSED.**
+  - The builder's r14 on 4ccffe51: static 1064/0, sweep 1431/0, app 230/0, C1W-J02 PASS.
+  - **22 mail-sink tests were skipped in r14,** because the sink was down after a container recycle. **They re-ran 22/0 with the stack as ci starts it** (Mailpit, SMTP 54325). That's recorded, not waived. r13 is void.
+  - required at the freeze: the full app suite **with the mail sink up** in ci, so that no skip is counted as a pass.
+- **Row 3 (red first in four pairs: fb36fb90→7e7e0496, 486b4df0→cd417312, eec8efca→55c26aa0, 508bc3ac→4737f225): MET on code,** per the builder's description against my rulings:
+  - `posisi` runs in the ruled order;
+  - SUBMITTED and EXPIRED read as «being prepared» (EXPIRED with its own heading), with no start;
+  - «ended» appears only when the sitting has no result and isn't on offer, read from `assessment_orientation` in that state only (`perluCekTawaran`);
+  - **one running rule, `sesiTerbuka`,** used on the home, the chapter panel, «Apa berikutnya» and the result page.
+  - **A maintenance refusal counts as on offer:** accepted. It's true (the assessment exists for the learner), and the start page explains the refusal. The home never says «ended» about something that will open again.
+  - **ARC-C201's `ulangBerjalan` pin is restated to `sesiTerbuka`,** at the same strength, per my ruling. Accepted.
+- **Still to come:** the full run on 539791f2, the captures (Daisy), and the builder's row 3 contract read.
