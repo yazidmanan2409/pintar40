@@ -310,3 +310,10 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
 - **ARC-C206 (a)–(d) is the behavioural proof.** Add **(e):** attempt 1 certified, then attempt 2 finalised **and passed on official evidence** → attempt 2's certificate is issued on load and shown. This pins issuance as unchanged.
 - **b5fc3cc3** (the fold as a chevron Disclosure, declared under E-P17): UI only, and accepted. UX2-PRIMITIF-01 and R-PROSES-01 are green again on the builder's run.
 - *Could reasonably have been anticipated:* yes, by me. I ruled the page's rule without reading the page's issuance path. The builder read it, and built red first before fixing.
+
+## L-66 (i): MET (b2076dea) (2026-12-01 ~02:55Z)
+- **The push:** one commit since 797ddab2, 5 files, all tests and docs. **No page or product change**, and no change under `supabase/`, `src/app/api`, `src/proxy.ts` or the gated paths. 319's sha256 is still `292bad4a…`.
+- **ARC-C205 and DAISY-40** are restated to (i): `post_in_force` for issuance (V-6a), and the `lama()` fallback for display. A plant that removes the fallback is caught.
+- **ARC-C206, 5 of 5:** (a)–(d) show attempt 1's certificate, with (d) agreeing with the list's state. **(e) attempt 2, passed on official evidence → its certificate issued on load and shown**, which pins issuance as unchanged.
+- **The captures and the layout fix** (`.pin-facts-satu`, one fact per line): UI only. Daisy has the captures.
+- **Row 2 is MET on my side.** It closes on Daisy's PASS on the captures, and on the builder's full run on this head.
