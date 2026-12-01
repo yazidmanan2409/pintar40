@@ -246,7 +246,7 @@ rollback;`);
       const c = new Checks();
       // Daisy's R2-B, Sharon's ruling (03:33Z): «Tujuan pembelajaran yang belum tercapai» comes from the latest COUNTED
       // sitting; tujuan_belum_tercapai reads only official sittings, so an overridden one never feeds it. Each case rolled
-      // back beside the seeded learner's finalised Uji Penguasaan (attempt 1): attempt 2 finalised later with every
+      // back beside the seeded learner's finalised Uji Penguasaan (attempt 1, set below the mark on every objective): attempt 2 finalised later with every
       // objective mastered, overridden (OFFICIAL → SYNTHETIC) or not; read by the class's teacher.
       const baca = (kedua: boolean, timpa: boolean): string => {
         const tambah = !kedua ? "" : `
@@ -268,7 +268,10 @@ create temp table t_s on commit drop as select s.* from public.assessment_sessio
   join auth.users u on u.id = a.auth_user_id where u.email = ${lit(SISWA)} and s.status = 'FINALIZED' and s.mode = 'POST_TEST';
 create temp table t_baru on commit drop as select gen_random_uuid() as id;
 grant select on t_s, t_baru to authenticated;
-set local session_replication_role = replica;${tambah}${ganti}
+set local session_replication_role = replica;
+-- attempt 1 below the mark on every objective (the seeded result is fully mastered, which would prove nothing)
+update public.assessment_results r set per_domain = (select coalesce(jsonb_object_agg(k, case when jsonb_typeof(v) = 'object' then v || '{"penguasaan": 0}'::jsonb else v end), '{}'::jsonb)
+  from jsonb_each(coalesce(r.per_domain, '{}'::jsonb)) e(k, v)) where r.session_id = (select id from t_s);${tambah}${ganti}
 set local session_replication_role = origin;
 select selftest.as_user(${lit(GURU)});
 create temp table t_r on commit drop as select * from public.tujuan_belum_tercapai((select class_node_id from t_s), (select person_id from t_s));
