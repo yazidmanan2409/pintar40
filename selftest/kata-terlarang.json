@@ -1,5 +1,5 @@
 {
-  "versi": 2,
+  "versi": 3,
   "pemilik": "Daisy (words); Second Eye (the check); Bob (where it runs)",
   "sumber": "TINJAUAN-AR79-PLAN.md §2 (the word list); ARA-KATA §12; ARB-KATA; ARC-KATA",
   "cara_baca": "Each rule: a pattern (regex, case-sensitive unless 'i' is in flags) checked in the given language(s) of every hle.ts key whose name starts with one of 'lingkup' ('*' = all keys). 'izin' lists exact keys allowed despite the pattern, each with a reason. 'berlaku_sejak' names the batch that removes the existing hits; the check enforces a rule only once that batch has merged, and before that it reports hits without failing.",
@@ -235,6 +235,67 @@
       "ganti": "never tell a learner to sign out during maintenance",
       "alasan": "L-99 (C-11): signing out mid-sitting locks the learner.",
       "berlaku_sejak": "AR-B",
+      "izin": []
+    },
+    {
+      "id": "tiga-hasil-satu-teks",
+      "pola": "((belum lulus|not passed).*(belum dapat ditentukan|can't be decided|tidak dapat dihitung|can't be counted))|((belum dapat ditentukan|can't be decided).*(belum lulus|not passed|tidak dapat dihitung|can't be counted))|((tidak dapat dihitung|can't be counted).*(belum lulus|not passed|belum dapat ditentukan|can't be decided))",
+      "flags": "i",
+      "bahasa": "both",
+      "lingkup": [
+        "*"
+      ],
+      "ganti": "one outcome per text: «Belum lulus» (known, not met) · «Belum dapat ditentukan» (not decidable yet) · «Tidak dapat dihitung» (excluded)",
+      "alasan": "The owner, 1 Dec (via Bob): the three outcomes stay distinct throughout PINTAR. A text that names two of them contradicts itself.",
+      "berlaku_sejak": "AR-C",
+      "izin": []
+    },
+    {
+      "id": "tak-tentu-bukan-gagal",
+      "pola": "belum lulus|not passed|tidak dapat dihitung|can't be counted",
+      "flags": "i",
+      "bahasa": "both",
+      "lingkup": [
+        "siklus.putusan.TIDAK_TENTU",
+        "mengajar.murid1.gerbang_tak_diketahui",
+        "mengajar.ulang.tak_diketahui",
+        "kesempatan.baris.hasil_tak_diketahui"
+      ],
+      "ganti": "«Belum dapat ditentukan» / «can't be decided yet» only",
+      "alasan": "An undecidable outcome is never told as a failure or as an exclusion (the owner, 1 Dec).",
+      "berlaku_sejak": "AR-C",
+      "izin": []
+    },
+    {
+      "id": "tidak-dihitung-tanpa-putusan",
+      "pola": "lulus|passed|mencapai target|reached the target|ditentukan|decided",
+      "flags": "i",
+      "bahasa": "both",
+      "lingkup": [
+        "mengajar.baris.tidak_dihitung",
+        "siklus.kartu.tidak_dihitung",
+        "sync.diakhiri_guru_tidak_dihitung",
+        "atur.keadaan.tidak_dihitung",
+        "atur.meta.tidak_dihitung"
+      ],
+      "ganti": "no verdict word beside an excluded result",
+      "alasan": "An excluded result carries no verdict (the owner, 1 Dec; Sharon B3 for the integrity case).",
+      "berlaku_sejak": "AR-C",
+      "izin": []
+    },
+    {
+      "id": "belum-lulus-pasti",
+      "pola": "ditentukan|decided|dihitung|counted",
+      "flags": "i",
+      "bahasa": "both",
+      "lingkup": [
+        "siklus.putusan.BELUM",
+        "hasil.belum_lulus",
+        "sertifikat.fakta.keputusan.BELUM"
+      ],
+      "ganti": "«Belum lulus» says a known outcome and nothing else",
+      "alasan": "«Belum lulus» is a known unsuccessful outcome; it never hedges (the owner, 1 Dec).",
+      "berlaku_sejak": "AR-C",
       "izin": []
     }
   ],
