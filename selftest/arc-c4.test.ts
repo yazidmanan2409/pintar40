@@ -18,11 +18,20 @@
  *             teacher ended and scored with a known end time («… pada 25 Nov 2026, 18.41 WITA. …» on the school's clock,
  *             WIB when no zone is known), never for a deadline, a not-counted ending or no end time; the result page
  *             reads pengerjaan_saya on the result in force and draws it under the decision in both branches.
+ *   ARC-C405  L-119, Sharon's Q2.2 (04:42Z): the teacher's list (daftar_pengerjaan) says whether a sitting is TIMED,
+ *             berbatas_waktu = authoritative_deadline is not null (set at open), never inferred on the page from tenggat
+ *             (which an untimed sitting also has, from the schedule's close). One rolled-back A1 world: an untimed and a
+ *             timed open sitting read false, true; the list still asks sesi_disisihkan_bagi_saya; its grants stay
+ *             authenticated and service_role, none to anon or PUBLIC.
+ *   ARC-C406  L-119, ARC-KATA §9: «Tambah waktu» is not an act on an untimed open sitting (tindakanUntuk keys on
+ *             berbatas_waktu, not tenggat); in its place the panel says atur.tanpa_batas in Daisy's words; where it is
+ *             offered it is the normal button style, never the danger one (KonfirmasiBahaya nada="biasa").
  */
 import { Checks, type SelfTest } from "./lib";
 import { format, telling, t, type HleEvent } from "../src/lib/hle";
 import { readFileSync } from "node:fs";
 import * as kontrak from "../src/lib/pengerjaan-kontrak";
+import { G, jalankan, langkah, mulai, murid, paksa } from "./a1.test";
 import { lit, psql } from "./bob26.test";
 
 const SISWA = "peraga-siswa@evaluasi.pintar.test";
@@ -166,6 +175,55 @@ rollback;`);
         "the line is not drawn under the decision in both branches (the page and HasilBersertifikasi)");
       void t;
       return c.verdict("hasil.diakhiri_guru in Daisy's words; said only for a teacher-ended, scored sitting with an end time, on the school's clock (WIB with none); drawn under the decision in both branches of the result page");
+    },
+  },
+  {
+    id: "ARC-C405",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const daftar = `public.daftar_pengerjaan(${G("kelas")}, ${G("aa_pre")})`;
+      const m = jalankan(c, repoRoot, [
+        murid("m_bebas"), murid("m_batas"),
+        mulai("m_bebas", "aa_pre", 1), mulai("m_batas", "aa_pre", 1),
+        paksa(`update public.assessment_sessions set authoritative_deadline = null where id = ${G("s_m_bebas")}`),
+        paksa(`update public.assessment_sessions set authoritative_deadline = now() + interval '30 minutes' where id = ${G("s_m_batas")}`),
+        langkah("berbatas", "guru_a", `select string_agg(coalesce((to_jsonb(d) ->> 'berbatas_waktu'), 'NULL') || ':' || d.keadaan, ',' order by x.ord)
+           from unnest(array[${G("p_m_bebas")}, ${G("p_m_batas")}]) with ordinality x(pid, ord) join ${daftar} d on d.person_id = x.pid`),
+      ]);
+      if (m) c.expect(m.berbatas === "ok:false:OPEN,true:OPEN", `daftar_pengerjaan's berbatas_waktu for an untimed and a timed open sitting: ${m.berbatas} (expected ok:false:OPEN,true:OPEN)`);
+      const src = psql(`select prosrc from pg_proc where oid = 'public.daftar_pengerjaan(uuid, uuid)'::regprocedure`);
+      c.expect(/sesi_disisihkan_bagi_saya\(s\.id\)/.test(src), "daftar_pengerjaan no longer asks sesi_disisihkan_bagi_saya (L-134)");
+      const hak = psql(`select has_function_privilege('authenticated', 'public.daftar_pengerjaan(uuid, uuid)', 'execute')::text || '|'
+        || has_function_privilege('service_role', 'public.daftar_pengerjaan(uuid, uuid)', 'execute')::text || '|'
+        || has_function_privilege('anon', 'public.daftar_pengerjaan(uuid, uuid)', 'execute')::text || '|'
+        || exists (select 1 from aclexplode((select proacl from pg_proc where oid = 'public.daftar_pengerjaan(uuid, uuid)'::regprocedure)) x where x.grantee = 0)::text`);
+      c.expect(hak === "true|true|false|false", `daftar_pengerjaan's grants (authenticated|service_role|anon|PUBLIC): ${hak}`);
+      return c.verdict(`daftar_pengerjaan over a rolled-back A1 world: untimed and timed open sittings read ${m?.berbatas}; asks the L-134 helper; grants ${hak}`);
+    },
+  },
+  {
+    id: "ARC-C406",
+    run: async () => {
+      const c = new Checks();
+      const dasar = { sesi_id: "s", keadaan: "OPEN", tenggat: "2026-12-01T10:00:00Z", diperpanjang: 0, murid_aktif: true, percobaan_terpakai: 1,
+        batas_percobaan: 2, permintaan_status: null, izin_belum_dipakai: false, mode_asesmen: "PRE_TEST", izin_berlaku_sampai: null };
+      const tu = kontrak.tindakanUntuk as unknown as (b: Record<string, unknown>) => string[];
+      c.expect(!tu({ ...dasar, berbatas_waktu: false }).includes("waktu"), `an untimed open sitting (a tenggat from the schedule's close) is offered «Tambah waktu»: ${tu({ ...dasar, berbatas_waktu: false }).join(",")}`);
+      c.expect(tu({ ...dasar, berbatas_waktu: true }).includes("waktu"), `a timed open sitting is not offered «Tambah waktu»: ${tu({ ...dasar, berbatas_waktu: true }).join(",")}`);
+      c.expect(!tu({ ...dasar, berbatas_waktu: true, diperpanjang: 3 }).includes("waktu"), "a timed sitting extended three times is still offered «Tambah waktu»");
+      const w = (telling("atur.tanpa_batas" as HleEvent) ?? {}) as Record<string, string | undefined>;
+      c.expect(w.default === "Tanpa batas waktu · jadwal ditutup {tanggal}" && w.en === "No time limit · the schedule closes {tanggal}",
+        `atur.tanpa_batas reads «${w.default}» / «${w.en}»; Daisy's §9 words differ`);
+      const panel = readFileSync("src/components/mengajar/AturPengerjaan.tsx", "utf8");
+      const konf = readFileSync("src/components/KonfirmasiBahaya.tsx", "utf8");
+      c.expect(/data-atur-tanpa-batas/.test(panel) && /atur\.tanpa_batas/.test(panel) && /berbatas_waktu === false/.test(panel),
+        "the panel does not say atur.tanpa_batas on an untimed open sitting");
+      const waktu = panel.slice(panel.indexOf('data-atur-tindakan="waktu"'), panel.indexOf('data-atur-tindakan="akhiri"'));
+      c.expect(/<KonfirmasiBahaya[^>]*nada="biasa"/.test(waktu), "«Tambah waktu» is drawn in the danger style (KonfirmasiBahaya without nada=\"biasa\")");
+      c.expect(/nada\?: "biasa"/.test(konf) && /nada === "biasa" \? "pin-btn pin-primary" : "pin-btn pin-bahaya"/.test(konf),
+        "KonfirmasiBahaya has no normal-style variant");
+      return c.verdict("«Tambah waktu» keys on berbatas_waktu (absent untimed, offered timed, not after three); atur.tanpa_batas in Daisy's words in its place; the normal button style where it is offered");
     },
   },
 ];
