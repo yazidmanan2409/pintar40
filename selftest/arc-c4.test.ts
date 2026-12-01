@@ -442,4 +442,34 @@ rollback;`);
       return c.verdict(`L-163: an open sitting's own state wins over an approved attempt not yet used (${m?.buka}); with none open the row is «not started» again (${m?.tunggu})`);
     },
   },
+  {
+    id: "ARC-C412",
+    run: async () => {
+      const c = new Checks();
+      // L-163 on the page: the row's group and Badge follow the latest sitting when it is open, as its line does
+      const tampil = await import("../src/lib/pengerjaan-tampil");
+      const f = (tampil as unknown as { kelompokA1?: (asal: string, b: unknown) => { kelompok: string; keadaan: string } }).kelompokA1;
+      if (c.expect(typeof f === "function", "kelompokA1 (one row's group and Badge on the teacher's list) is missing") && f) {
+        const b = (x: Record<string, unknown>) => ({ keadaan: "OPEN", status: "IN_PROGRESS", izin_belum_dipakai: false, ...x });
+        const kasus: Array<[string, string, unknown, string]> = [
+          ["handed in before, a new sitting open (L-163)", "sudah", b({}), "sedang/sedang"],
+          ["handed in before, a new sitting held", "sudah", b({ keadaan: "FROZEN" }), "sedang/ditahan"],
+          ["handed in before, a granted retake open", "sudah", b({ status: "PAUSED" }), "sedang/sedang"],
+          ["a granted attempt not yet started (A1)", "sudah", b({ keadaan: "HANDED_IN", status: "FINALIZED", izin_belum_dipakai: true }), "belum/belum"],
+          ["handed in", "sudah", b({ keadaan: "HANDED_IN", status: "FINALIZED" }), "sudah/sudah"],
+          ["ended by the teacher, scored", "sudah", b({ keadaan: "ENDED_SCORED", status: "FINALIZED" }), "sudah/dinilai"],
+          ["open, first sitting", "sedang", b({}), "sedang/sedang"],
+          ["not started", "belum", undefined, "belum/belum"],
+        ];
+        for (const [nama, asal, baris, mau] of kasus) {
+          const r = f(asal, baris);
+          c.expect(`${r.kelompok}/${r.keadaan}` === mau, `${nama}: ${r.kelompok}/${r.keadaan} (expected ${mau})`);
+        }
+      }
+      const hal = readFileSync("src/app/mengajar/[kelas]/siapa/page.tsx", "utf8");
+      c.expect(/kelompokA1\(/.test(hal) && !/izin_belum_dipakai/.test(hal), "the teacher's list does not group each row through kelompokA1 (or still applies the grant rule on its own)");
+      c.expect(/const jumlah = \{ sudah: 0, sedang: 0, belum: 0 \};/.test(hal) && /jumlah\[m\.kelompok\] \+= 1/.test(hal), "the state filter's counts are not counted from the rows as grouped");
+      return c.verdict("an open sitting's own state decides the row's group and Badge (sedang, or its own Badge when held), a granted attempt not yet started is «belum», otherwise the three lists' own state; the filter counts the rows as grouped");
+    },
+  },
 ];

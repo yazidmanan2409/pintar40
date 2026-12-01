@@ -4223,6 +4223,11 @@
       "proves": "AR-C row 4, Daisy's «Row 4 screens judged» (fad449d8) and «Row 4 answers» (651663c9), red first, selftest/arc-c4.test.ts reads the copy table and the source of ItemPlayer, HasilBersertifikasi and experience.css: the 5-minute notice is a status line directly under «Sisa waktu»; one lock for an ended or held sitting (a held sitting accepts no answer, PR170), the whole siklus.kartu.ditahan then «Kembali ke Belajar»; R4-D (b): the §3 order kept (D2R-H08), the retake line its own block at body size with the result's block gap before and after"
     },
     {
+      "id": "ARC-C412",
+      "runner": "static",
+      "proves": "AR-C L-163 on the page (red first), selftest/arc-c4.test.ts executes src/lib/pengerjaan-tampil.ts kelompokA1: a learner who handed in before and has a new sitting open is grouped «sedang» (its own Badge when held), a granted attempt not yet started «belum», otherwise the three lists' state; reads /mengajar/[kelas]/siapa: every row grouped through kelompokA1 and the state filter's counts counted from the rows as grouped"
+    },
+    {
       "id": "ARC-C411",
       "runner": "static",
       "requires": ["db"],
