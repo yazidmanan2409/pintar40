@@ -76,6 +76,50 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
   const ujiTerakhir = catatan.daftarHasil.find((h) => h.sesi === catatan.terakhirUji);
   const gerbangTanpaTujuan = ujiTerakhir !== undefined && ajar.vonisHasil(ujiTerakhir) === "GERBANG";
 
+  // AR-C §4 (Daisy's ARC-KATA §4): one result's figure, verdict and notes; «Minta membaca lagi» only where minta (the row in
+  // force, or a row the in-force read does not group)
+  const barisHasil = (h: ajar.HasilResmi, minta: boolean) => (
+      <dd className="pin-num">
+        {h.penguasaan === null ? "—" : format.percent(h.penguasaan, locale)}
+        {/* owner decisions E1, D14: a recalculated sitting is explained directly under its figure, with its reason */}
+        {h.dihitungUlang ? <CatatanHitungUlang baru={h.penguasaan} asli={h.asli} alasan={h.alasan} locale={locale} /> : null}
+        {h.ditarik ? <small data-ditarik="">{s("mengajar.murid1.ditarik")}</small> : null}
+        {/* D-085 M3: below the sealed target, the teacher sees it; the target is shown beside the mastery.
+            Daisy (435a2856, §1.3): not for a withdrawn result, given by mistake, which invites no judgement */}
+        {/* Z K-01 (ruling 78): one verdict. A missed must-be-right question is «belum mencapai target» although the
+            figure meets the mark; a gate that cannot be read is said so, never «reached» (Sharon's Q3) */}
+        {h.batas !== null && !h.ditarik ? (() => {
+          const v = ajar.vonisHasil(h);
+          const p = format.percent(h.batas, locale);
+          return (
+            <>
+              <small data-target={v === "DI_BAWAH" || v === "GERBANG" ? "belum" : v === "TAK_DIKETAHUI" ? "tak-diketahui" : "batas"}
+                data-vonis={v === "GERBANG" ? "gerbang" : undefined}>
+                {v === "GERBANG" ? s("mengajar.murid1.gerbang").replace("{p}", p)
+                  : v === "TAK_DIKETAHUI" ? s("mengajar.murid1.gerbang_tak_diketahui").replace("{p}", p)
+                  : <>{v === "DI_BAWAH" ? `${s("mengajar.murid1.di_bawah_target")} · ` : ""}{s("mengajar.murid1.target")} {p}</>}
+              </small>
+              {/* Daisy's Z3-A verdict (b): the reason directly under its tag, before the action */}
+              {v === "TAK_DIKETAHUI" ? <small className="pin-ket" data-gerbang-tak-diketahui="">{s("mengajar.murid1.gerbang_tak_diketahui_arti")}</small> : null}
+            </>
+          );
+        })() : null}
+        {/* Z V2 (R-22): a retake under way, said neutrally; the figure is this finished result's. Daisy's Z3-A
+            verdict C-2: after the verdict, a secondary status; the finished result keeps its verdict */}
+        {h.ulangBerjalan ? <small className="pin-meta" data-ulang-berjalan="">{s("hasil.ulang_berjalan_ringkas")}</small> : null}
+        {/* D-085 M3 (J5.12): under the target on this class's Uji Penguasaan, the teacher may give material back */}
+        {/* ... nor «Beri ulang»: giving material back because of a mistaken assessment repeats the mistake */}
+        {/* Z K-01: every result whose verdict is «belum mencapai target», the gate included; a gate not known keeps it */}
+        {minta && h.mode === "POST_TEST" && ["DI_BAWAH", "GERBANG", "TAK_DIKETAHUI"].includes(ajar.vonisHasil(h) ?? "") && catatan.tugasSesi[h.sesi]
+          // Daisy (1fad2861, B2): never on a chapter the class is no longer given; the database refuses it there
+          && !catatan.tugasTertutup[catatan.tugasSesi[h.sesi]] ? (
+          <Link className="pin-ulang-tautan" href={`/mengajar/${id}/ulang?penugasan=${catatan.tugasSesi[h.sesi]}&murid=${orang}`}>
+            {s("mengajar.ulang.judul")}
+          </Link>
+        ) : null}
+      </dd>
+  );
+
   return (
     <>
       <CangkangPengalaman locale={locale} kind="pengajar" current="kelas" />
@@ -122,51 +166,43 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
             <Kosong jenis="belum" kalimat={s("mengajar.murid1.hasil_kosong")} />
           ) : (
             <dl className="pin-facts">
-              {catatan.daftarHasil.map((h) => (
+              {/* AR-C §4 (Daisy's ARC-KATA §4; L-43, L-55; Sharon's ruling (b)): each Uji Penguasaan by the database's
+                  in-force mark: the row in force first, earlier attempts folded under it, each numbered; an overridden
+                  sitting in force is read «Tidak dapat dihitung» and never replaced by an earlier one (L-134) */}
+              {(catatan.kelompok?.uji ?? []).map((k) => (
+                <div key={k.tugas} data-kelompok-uji="">
+                  <dt>{ajar.namaInstrumen("POST_TEST", catatan.tugas.find((x) => x.id === k.tugas)?.judul ?? null, () => s("mengajar.instrumen.POST_TEST" as HleEvent))}</dt>
+                  <dd data-hasil-berlaku="">
+                    <span className="pin-pill pin-neutral">{s("mengajar.kesempatan.berlaku")}</span>
+                    {typeof k.berlaku.percobaanKe === "number" ? <small className="pin-meta"> {s("hasil.percobaan_ke").replace("{n}", format.number(k.berlaku.percobaanKe, locale))}</small> : null}
+                  </dd>
+                  {k.berlaku.tidakDihitung ? (
+                    <dd data-tidak-dihitung="">{s("mengajar.baris.tidak_dihitung")}</dd>
+                  ) : barisHasil(k.berlaku, true)}
+                  {k.sebelumnya.length > 0 ? (
+                    <dd>
+                      <details data-kesempatan-sebelumnya="">
+                        <summary>{s("mengajar.kesempatan.sebelumnya").replace("{n}", format.number(k.sebelumnya.length, locale))}</summary>
+                        <dl className="pin-facts">
+                          {k.sebelumnya.map((x) => (
+                            <div key={x.sesi}>
+                              <dt>{typeof x.percobaanKe === "number" ? s("hasil.percobaan_ke").replace("{n}", format.number(x.percobaanKe, locale)) : "—"}</dt>
+                              {x.tidakDihitung ? <dd data-tidak-dihitung="">{s("mengajar.baris.tidak_dihitung")}</dd> : barisHasil(x, false)}
+                            </div>
+                          ))}
+                        </dl>
+                      </details>
+                    </dd>
+                  ) : null}
+                </div>
+              ))}
+              {(catatan.kelompok?.lain ?? catatan.daftarHasil).map((h) => (
                 <div key={h.sesi}>
                   {/* Daisy (bcecb425, B2): the cycle's instruments by their names, as the student's page and the reports say them,
                       with the course: «Uji Penguasaan · Matematika Kelas 5 · Bab 1», never the authoring title («Cek
                       penguasaan — …», «Pemetaan awal — …», which the database writes on the definition) */}
                   <dt>{ajar.namaInstrumen(h.mode, h.judul, () => s(`mengajar.instrumen.${h.mode}` as HleEvent))}</dt>
-                  <dd className="pin-num">
-                    {h.penguasaan === null ? "—" : format.percent(h.penguasaan, locale)}
-                    {/* owner decisions E1, D14: a recalculated sitting is explained directly under its figure, with its reason */}
-                    {h.dihitungUlang ? <CatatanHitungUlang baru={h.penguasaan} asli={h.asli} alasan={h.alasan} locale={locale} /> : null}
-                    {h.ditarik ? <small data-ditarik="">{s("mengajar.murid1.ditarik")}</small> : null}
-                    {/* D-085 M3: below the sealed target, the teacher sees it; the target is shown beside the mastery.
-                        Daisy (435a2856, §1.3): not for a withdrawn result, given by mistake, which invites no judgement */}
-                    {/* Z K-01 (ruling 78): one verdict. A missed must-be-right question is «belum mencapai target» although the
-                        figure meets the mark; a gate that cannot be read is said so, never «reached» (Sharon's Q3) */}
-                    {h.batas !== null && !h.ditarik ? (() => {
-                      const v = ajar.vonisHasil(h);
-                      const p = format.percent(h.batas, locale);
-                      return (
-                        <>
-                          <small data-target={v === "DI_BAWAH" || v === "GERBANG" ? "belum" : v === "TAK_DIKETAHUI" ? "tak-diketahui" : "batas"}
-                            data-vonis={v === "GERBANG" ? "gerbang" : undefined}>
-                            {v === "GERBANG" ? s("mengajar.murid1.gerbang").replace("{p}", p)
-                              : v === "TAK_DIKETAHUI" ? s("mengajar.murid1.gerbang_tak_diketahui").replace("{p}", p)
-                              : <>{v === "DI_BAWAH" ? `${s("mengajar.murid1.di_bawah_target")} · ` : ""}{s("mengajar.murid1.target")} {p}</>}
-                          </small>
-                          {/* Daisy's Z3-A verdict (b): the reason directly under its tag, before the action */}
-                          {v === "TAK_DIKETAHUI" ? <small className="pin-ket" data-gerbang-tak-diketahui="">{s("mengajar.murid1.gerbang_tak_diketahui_arti")}</small> : null}
-                        </>
-                      );
-                    })() : null}
-                    {/* Z V2 (R-22): a retake under way, said neutrally; the figure is this finished result's. Daisy's Z3-A
-                        verdict C-2: after the verdict, a secondary status; the finished result keeps its verdict */}
-                    {h.ulangBerjalan ? <small className="pin-meta" data-ulang-berjalan="">{s("hasil.ulang_berjalan_ringkas")}</small> : null}
-                    {/* D-085 M3 (J5.12): under the target on this class's Uji Penguasaan, the teacher may give material back */}
-                    {/* ... nor «Beri ulang»: giving material back because of a mistaken assessment repeats the mistake */}
-                    {/* Z K-01: every result whose verdict is «belum mencapai target», the gate included; a gate not known keeps it */}
-                    {h.mode === "POST_TEST" && ["DI_BAWAH", "GERBANG", "TAK_DIKETAHUI"].includes(ajar.vonisHasil(h) ?? "") && catatan.tugasSesi[h.sesi]
-                      // Daisy (1fad2861, B2): never on a chapter the class is no longer given; the database refuses it there
-                      && !catatan.tugasTertutup[catatan.tugasSesi[h.sesi]] ? (
-                      <Link className="pin-ulang-tautan" href={`/mengajar/${id}/ulang?penugasan=${catatan.tugasSesi[h.sesi]}&murid=${orang}`}>
-                        {s("mengajar.ulang.judul")}
-                      </Link>
-                    ) : null}
-                  </dd>
+                  {barisHasil(h, true)}
                 </div>
               ))}
             </dl>

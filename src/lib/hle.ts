@@ -2508,6 +2508,7 @@ export type HleEvent =
   | "mengajar.murid1.tujuan_kosong"
   | "mengajar.murid1.tujuan_belum_uji" | "mengajar.murid1.tujuan_gagal"
   | "mengajar.baris.tidak_dihitung" | "mengajar.murid1.tidak_dihitung.lanjut"
+  | "mengajar.kesempatan.berlaku" | "mengajar.kesempatan.sebelumnya"
   | "mengajar.murid.judul"
   | "mengajar.murid.sub"
   | "mengajar.murid.kosong"
@@ -8058,6 +8059,9 @@ const table: Table = {
   // AR-B L-134 (Daisy's ARB-KATA): «yang dapat dihitung», so it no longer contradicts «Sudah mengumpulkan»
   "mengajar.murid1.tujuan_belum_uji": { default: "Belum ada Uji Penguasaan yang dapat dihitung dari murid ini di kelas ini.", en: "This student has no Mastery Check that can be counted in this class yet." },
   "mengajar.baris.tidak_dihitung": { default: "Tidak dapat dihitung", en: "Can't be counted" },
+  // AR-C (Daisy's ARC-KATA §4; L-43, L-55): the teacher's attempts, the row in force first, earlier ones folded under it
+  "mengajar.kesempatan.berlaku": { default: "Hasil yang berlaku", en: "Result in force" },
+  "mengajar.kesempatan.sebelumnya": { default: "Kesempatan sebelumnya ({n})", en: "Earlier attempts ({n})" },
   "mengajar.murid1.tidak_dihitung.lanjut": { default: "Bila perlu, murid dapat mengerjakan ulang Uji Penguasaan dengan persetujuan seperti biasa.", en: "If needed, the student can retake the Mastery Check with the usual approval." },
   "mengajar.murid1.tujuan_gagal": { default: "Tujuan pembelajaran yang belum tercapai belum dapat dibaca. Muat ulang halaman ini.", en: "The learning objectives not yet reached could not be read. Reload this page." },
   "mengajar.murid.judul": { default: "Murid", en: "Students" },

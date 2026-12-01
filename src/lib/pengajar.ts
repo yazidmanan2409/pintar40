@@ -962,6 +962,46 @@ export function namaInstrumen(mode: string, judul: string | null, kata: () => st
   return [kata(), (judul ?? "").replace(/^\s*(pemetaan awal|cek penguasaan|uji penguasaan)\s*[—–-]\s*/i, "").trim()].filter(Boolean).join(" · ");
 }
 
+/**
+ * AR-C §4 (Daisy's ARC-KATA §4; L-43, L-55; Sharon's ruling (b)): which of a learner's finalised sittings in this class
+ * is the result in force, as the database says it (berlaku_murid_kelas, by sesi_berlaku): ids and ordinals only.
+ */
+export type BarisBerlaku = { assessment_assignment_id: string; mode: string; session_id: string; percobaan_ke: number | null; berlaku: boolean };
+/** A sitting the read lists that has no learner.result row (overridden, not counted): its id and ordinal, nothing else. */
+export type TanpaHasil = { sesi: string; percobaanKe: number | null; tidakDihitung: true };
+export type DenganHasil = HasilResmi & { percobaanKe: number | null; tidakDihitung?: undefined };
+export type KelompokHasil = { tugas: string; berlaku: DenganHasil | TanpaHasil; sebelumnya: Array<DenganHasil | TanpaHasil> };
+
+/**
+ * The teacher's Uji Penguasaan results grouped by the database's in-force mark: the sitting in force first, the earlier
+ * attempts under it (newest first). An in-force sitting with no learner.result row (overridden) stays the one in force,
+ * «tidak dapat dihitung», and never promotes an earlier attempt (L-134). A failed read (null) groups nothing and claims
+ * nothing; a result the read does not list stays a plain row. Pure, so a test drives exactly what the page shows.
+ */
+export function kelompokHasil(daftar: readonly HasilResmi[], berlaku: readonly BarisBerlaku[] | null): { uji: KelompokHasil[]; lain: HasilResmi[] } {
+  if (!berlaku) return { uji: [], lain: [...daftar] };
+  const perSesi = new Map(daftar.map((h) => [h.sesi, h]));
+  const dipakai = new Set<string>();
+  const satu = (b: BarisBerlaku): DenganHasil | TanpaHasil => {
+    dipakai.add(b.session_id);
+    const h = perSesi.get(b.session_id);
+    return h ? { ...h, percobaanKe: b.percobaan_ke } : { sesi: b.session_id, percobaanKe: b.percobaan_ke, tidakDihitung: true };
+  };
+  const uji = berlaku.filter((b) => b.mode === "POST_TEST");
+  const kelompok: KelompokHasil[] = [];
+  for (const tugas of [...new Set(uji.map((b) => b.assessment_assignment_id))]) {
+    const baris = uji.filter((b) => b.assessment_assignment_id === tugas);
+    const inti = baris.find((b) => b.berlaku);
+    if (!inti) continue;
+    kelompok.push({
+      tugas,
+      berlaku: satu(inti),
+      sebelumnya: baris.filter((b) => !b.berlaku).sort((a, b) => (b.percobaan_ke ?? 0) - (a.percobaan_ke ?? 0)).map(satu),
+    });
+  }
+  return { uji: kelompok, lain: daftar.filter((h) => !dipakai.has(h.sesi)) };
+}
+
 export type CatatanMurid = {
   tugas: Array<{ id: string; judul: string; mode: string; keadaan: KeadaanMurid }>;
   hasil: Amplop;
@@ -978,6 +1018,8 @@ export type CatatanMurid = {
   tidakDihitung: Record<string, boolean>;
   /** AR-B L-134 (Daisy 6b667523): the learner's latest Uji Penguasaan hand-in in this class cannot be counted. */
   ujiTerakhirTidakDihitung: boolean;
+  /** AR-C §4: the results grouped by the result in force (kelompokHasil over berlaku_murid_kelas); absent when not read. */
+  kelompok?: { uji: KelompokHasil[]; lain: HasilResmi[] };
 };
 
 export async function catatanMurid(kelasId: string, institusi: string, orang: string): Promise<CatatanMurid> {
@@ -1004,7 +1046,10 @@ export async function catatanMurid(kelasId: string, institusi: string, orang: st
     const baris = (await daftarPengerjaan(kelasId, x.id))?.find((b) => b.person_id === orang);
     return [x.id, baris ? tidakDapatDihitung(baris) : false] as const;
   })));
-  return susunCatatan(orang, tugas.map((x) => ({ ...x, batas: segel.get(x.id) ?? null, tertutup: tutup.has(x.id) })), rows<SesiMurid>(sesiData), hasil, tidakDihitung);
+  // AR-C §4 (Sharon's ruling (b)): which sitting is in force is the database's word; a failed read groups nothing
+  const { data: berlakuData, error: berlakuGalat } = await c.rpc("berlaku_murid_kelas", { p_class: kelasId, p_learner: orang });
+  const catatan = susunCatatan(orang, tugas.map((x) => ({ ...x, batas: segel.get(x.id) ?? null, tertutup: tutup.has(x.id) })), rows<SesiMurid>(sesiData), hasil, tidakDihitung);
+  return { ...catatan, kelompok: kelompokHasil(catatan.daftarHasil, berlakuGalat ? null : rows<BarisBerlaku>(berlakuData)) };
 }
 
 type SesiMurid = { id: string; assessment_assignment_id: string; person_id: string; status: string; finalized_at?: string | null };
