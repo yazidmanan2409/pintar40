@@ -4352,7 +4352,7 @@
     {
       "id": "ARC-C5B3",
       "runner": "static",
-      "proves": "AR-C row 5b (Sharon D5B-1), red first, selftest/arc-c5b.test.ts reads the result page and hasil-belajar.ts and renders HasilTanpaPutusan and KomposisiMurid: a state without a verdict is answered before any review read; the result says the heading, its meaning and «Kesempatan ke-{n}» alone (no verdict, count, list or retake line); the Hasil Belajar row says the heading with no figure; the home and «Apa berikutnya» say it through putusan()"
+      "proves": "AR-C row 5b (Sharon D5B-1), red first, selftest/arc-c5b.test.ts reads the source of the result page and hasil-belajar.ts, and the rendered output of HasilTanpaPutusan and KomposisiMurid: a state without a verdict is answered before any review read; the result says the heading, its meaning and «Kesempatan ke-{n}» alone (no verdict, count, list or retake line); the Hasil Belajar row says the heading with no figure; the home and «Apa berikutnya» say it through putusan()"
     },
     {
       "id": "ARC-C413",
