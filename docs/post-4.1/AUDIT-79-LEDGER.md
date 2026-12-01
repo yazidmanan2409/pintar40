@@ -904,3 +904,8 @@ Throttled and reduced motion: everything reached, nothing seen. **EN holds**, bu
 - **The question:** the grace exists to sync answers given BEFORE the deadline. Accepting new answers inside it may be an integrity gap (Sharon), and inviting them is a screen question (Daisy).
 - **Status:** rulings awaited from Sharon (scoring) and Daisy (screen).
 - **Placement:** Bob places it once they rule. If a change is ruled, it is «how a sitting ends», AR-C row 4's cause, and is weighed against tonight's stopping point. It is not dropped.
+- **Ruled (Sharon, 10:46Z, record 504eaa60):** **L-164 CONFIRMED (screen half).**
+  - **C-R3-G1:** the player stops taking new answers at the deadline and shows no time remaining.
+  - **C-R3-G2:** the 390 save's facts are confirmed from the database.
+  - **Placed in AR-C row 3.** The database's grace stays as specified (server clock at arrival, LATE_SYNC scored).
+  - **Residual, for the owner's information:** a client that bypasses the player can still post scored answers inside the grace window. That is the designed trade-off for offline learners, bounded by the grace; changing it is the owner's call.
