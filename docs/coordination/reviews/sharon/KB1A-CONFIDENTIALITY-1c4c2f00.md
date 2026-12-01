@@ -97,3 +97,8 @@
   - C-R3-G3 is named as a condition on unmerged AR-C work: a fairness and integrity issue in the player, not an attack path. Acceptable.
 - **PR #41** (head `2e7f96f1`, 198 files) has ci in progress (read from the API ~12:00Z).
   - **required: ci green on 2e7f96f1 (API), then the owner's merge. Not merged on my verdict alone.**
+
+## PR #41 head moved to 1f8f004bf0663e3715791a6908e8b69f3bbe4d84 (the lint fix): the PASS carries (2026-12-01 ~12:10Z)
+- **ci on 2e7f96f1 was RED, read from the API.** Lint failed with 2 errors (`no-require-imports`) in the two judges'-booklet print helpers.
+- **The fix:** `git diff 2e7f96f1 1f8f004b` changes two files, adding one comment line to each (a file-level eslint-disable naming them as historical records). Code is unchanged, and no confidentiality content changes. **The PASS carries to 1f8f004b.**
+- **required: ci green on 1f8f004b, read from the API, then the owner's merge.**
