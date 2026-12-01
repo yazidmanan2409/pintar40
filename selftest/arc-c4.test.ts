@@ -276,8 +276,8 @@ rollback;`);
       if (c.expect(typeof kk.kalimatDitutupSisa === "function", "kalimatDitutupSisa (the card's quiet second line) is missing") && kk.kalimatDitutupSisa) {
         const f = kk.kalimatDitutupSisa;
         const kasus: Array<[string, string | null, "id" | "en", string | null]> = [
-          ["hours", "2026-11-25T10:41:00Z", "id", "sisa 2 jam"], ["en", "2026-11-25T10:41:00Z", "en", "2 h left"],
-          ["days", "2026-11-28T10:00:00Z", "id", "sisa 3 hari"], ["already closed", "2026-11-25T07:59:00Z", "id", null], ["no close", null, "id", null],
+          ["hours", "2026-11-25T10:41:00Z", "id", "Sisa 2 jam"], ["en", "2026-11-25T10:41:00Z", "en", "2 h left"],
+          ["days", "2026-11-28T10:00:00Z", "id", "Sisa 3 hari"], ["already closed", "2026-11-25T07:59:00Z", "id", null], ["no close", null, "id", null],
         ];
         for (const [nama, closes, l, mau] of kasus) {
           let dapat: string | null = ""; try { dapat = f(closes, l, kini); } catch (e) { dapat = `threw ${(e as Error).message}`; }

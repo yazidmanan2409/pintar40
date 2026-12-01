@@ -6110,7 +6110,7 @@ const table: Table = {
   "siklus.ditutup": { default: "Ditutup", en: "Closes" },
   // AR-C row 4, Daisy R4-C (fad449d8; L-118): the start page's DITUTUP card, its quiet second line while the schedule is
   // open; {durasi} format.sisa (time left, rounded down). The separate «Ditutup pukul …» line (siklus.ditutup_pukul) is retired
-  "siklus.ditutup_sisa": { default: "sisa {durasi}", en: "{durasi} left" },
+  "siklus.ditutup_sisa": { default: "Sisa {durasi}", en: "{durasi} left" },
   "siklus.soal": { default: "soal", en: "questions" },
   "siklus.lihat_peta": { default: "Lihat peta bacaan", en: "See the reading map" },
   // A LESSON, not a page. lesson.next / lesson.prev turn the pages INSIDE a

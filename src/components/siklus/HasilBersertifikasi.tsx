@@ -84,12 +84,15 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
       ) : null}
 
       {/* 3. The retake, under the school's rules. */}
-      {keputusan === "BELUM" && !ulangBerjalan ? (disetujui ? (
-        <div className="pin-actions" data-ulang-disetujui="">
-          <p>{s("hasil.ulang_disetujui")}</p>
-          <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
-        </div>
-      ) : <p data-ulang-boleh="">{s("hasil.ulang_boleh")}</p>) : null}
+      {/* Daisy R4-D (b): its own block at body size, with the result's block gap before and after */}
+      {keputusan === "BELUM" && !ulangBerjalan ? (
+        <section className="pin-sec pin-ulang-blok" data-ulang="">{disetujui ? (
+          <div className="pin-actions" data-ulang-disetujui="">
+            <p>{s("hasil.ulang_disetujui")}</p>
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+          </div>
+        ) : <p data-ulang-boleh="">{s("hasil.ulang_boleh")}</p>}</section>
+      ) : null}
 
       {/* 4. The counts, secondary; the attempt this was (R-f). */}
       <p className="pin-meta pin-num" data-hitungan="">

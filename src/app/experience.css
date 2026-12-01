@@ -906,6 +906,9 @@
 .pin-perhatian .pin-why { font-size: var(--t-small); line-height: var(--t-small-lh); color: var(--ink-1); }
 
 .pin-sec { margin-top: var(--space-7); }
+/* AR-C row 4, Daisy R4-D (b): the retake line on a certifying result is its own block, the same gap after as before */
+.pin-sec.pin-ulang-blok { margin-bottom: var(--space-7); }
+.pin-ulang-blok > p { margin: 0; }
 .pin-sec > h2 {
   font-size: var(--type-eyebrow); font-weight: var(--weight-strong);
   letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--ink-3);
