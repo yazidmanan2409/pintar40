@@ -825,6 +825,34 @@ select p.proname,
 - **The harness note:** a sitting can go EXPIRED/DEADLINE at the closer's next minute tick (+31 s seen), while LATE_SYNC still scores within the grace. That is consistent with the contract I read at 10:55Z. «The window» is up to a minute on screen, not five. No condition.
 - **Row 3: open only for r17** (local, on 5d6639aa, ARC-C111 and C304–C311 listed), plus Daisy's PASS on the recaptures. The API reading stays required at the freeze.
 
+## Row 5 (C-5 + L-59): design pre-review at ar79/ar-c 2764702c: APPROVED with one condition, D5-1; both questions answered (2026-12-01 ~12:35Z)
+- **The read, checked against its latest definition.** `reading_map(p_session)` is last defined in 20270124100000; no later migration restates it.
+  - It refuses a sitting that is not the caller's (`session_is_mine`).
+  - When the sitting's own captured `bersertifikasi` is true, it returns only BACA_LAGI rows for `tujuan_ulang_sesi`, with no reason and no strength.
+  - **No migration is needed, as the design says.**
+- **C-5 conditions 1 to 5: the design meets each.**
+  - Each block reads its own id, and the gate is the database's.
+  - Daisy's §8 eyebrows, with `{n}` from the shown sitting's `outcome.percobaan_ke`.
+  - KUAT is dropped only in a view that also shows a certifying post block (a pure function).
+  - Two reads and two components, nothing merged.
+  - A static plant guard (ARC-C201 widened to pin `pre_in_force` exactly), plus a runtime refusal of BACA_LAGI rows in the pre block.
+    - **A note, not a condition:** the runtime guard catches a *certifying* id only; a non-certifying post id carries KUAT rows. The static guard is the primary, and it is enough.
+- **D5-1 (required): the post block follows the result page exactly for the same sitting in force.**
+  - When `post_in_force` cannot be counted (L-134 set-aside) or has no official result, the post block shows what the result page shows for it.
+  - **Never a «Baca lagi» list drawn from a sitting the record does not count**, and never a different state from the result page.
+  - **Red first:**
+    - an in-force post sitting set aside: no «Baca lagi» rows that the result page does not show;
+    - a non-official channel: the same.
+  - *Could reasonably have been anticipated:* yes. C-5's text predates L-134's per-sitting signal (C-B2 today).
+- **Question 1 (a NON-certifying Uji Penguasaan result): the proposal is accepted.**
+  - The post block draws «Baca lagi» through `bagianUlang` as the result page does.
+  - The pre block keeps KUAT, since C-5's drop concerns a mastery verdict beside a *certifying* result, and none sits beside it.
+  - L-59's two lines about one section («Sudah kuat» from the Pemetaan Awal, «Baca lagi» from the Uji Penguasaan) are explained by the two provenance eyebrows. Whether that still reads as a contradiction is **Daisy's** judgement on the captures.
+- **Question 2 (an open retake): integrity is met by «Kesempatan ke-{n}»,** provided `{n}` is the **shown** sitting's `percobaan_ke` (the one in force, by C-1), never the open attempt's.
+  - Pinned in ARC-C502: the shown block's `{n}` differs from the open attempt's ordinal in the retake case.
+  - Whether to also say «Hasil percobaan sebelumnya» is Daisy's words.
+- **L-165** (the «Pilih semua» hint, copy only, a key per item type, MCQ_SINGLE unchanged): no objection. **Tonight only inside a green full run before 16:00Z, as Bob set.**
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
