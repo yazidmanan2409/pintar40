@@ -11,7 +11,8 @@
  *             outcome.percobaan_ke and never the open attempt's (Sharon Q2): judulSaranPenguasaan fills it, says nothing
  *             rather than a raw {n}, and no page hands it state.post_percobaan_ke; the result page's «Baca lagi» block
  *             carries the same eyebrow.
- *   ARC-C503  kartuPemetaan(kartu, disampingSertifikasi), executed: beside a certifying Uji Penguasaan result in force the
+ *   ARC-C503  RESTATED (Sharon's R5-C ruling (a), 21:53Z): beside a certifying result in force that PASSED, no Pemetaan Awal
+ *             card and no block (kartuPemetaan(kartu, true, true) is empty). kartuPemetaan(kartu, disampingSertifikasi), executed: beside a certifying Uji Penguasaan result in force the
  *             KUAT cards are dropped and the others keep their order; otherwise KUAT stays; a block whose every card was
  *             KUAT is not drawn at all, eyebrow included (Daisy 12:27Z); map.tingkat.arti only under a shown tier mark.
  *   ARC-C504  neither block is computed from the other (C-5 cond. 4): BlokPemetaan takes no outcome and BlokPenguasaan no
@@ -147,12 +148,18 @@ export const arcC5Tests: SelfTest[] = [
         + "process.stdout.write(JSON.stringify({ "
         + "disamping: sb.kartuPemetaan(kartu, true).map((x) => x.kode), tanpa: sb.kartuPemetaan(kartu, false).map((x) => x.kode), "
         + "semua: sb.kartuPemetaan(semua, true).map((x) => x.kode), "
+        // RESTATED (Sharon's R5-C ruling (a), 21:53Z): beside a certifying result that PASSED, no Pemetaan Awal card at all
+        + "lulus: sb.kartuPemetaan(kartu, true, true).map((x) => x.kode), "
+        + "htmlLulus: r(h(B.BlokPemetaan, { kartu, disampingSertifikasi: true, disampingLulus: true, locale: 'id' })), "
         + "htmlDisamping: blok(kartu, true), htmlTanpa: blok(kartu, false), htmlSemua: blok(semua, true), htmlSemuaTanpa: blok(semua, false) }));");
       const o = r.out as Record<string, string[] & string> | null;
       if (!c.expect(r.ok && !!o, `could not run kartuPemetaan / BlokPemetaan: ${r.err}`) || !o) return c.verdict("");
       c.expect(JSON.stringify(o.disamping) === JSON.stringify(["a", "c", "e"]), `beside a certifying result the KUAT cards are not dropped in order: ${JSON.stringify(o.disamping)}`);
       c.expect(JSON.stringify(o.tanpa) === JSON.stringify(["a", "b", "c", "d", "e"]), `with no certifying result beside it a card is dropped: ${JSON.stringify(o.tanpa)}`);
       c.expect(Array.isArray(o.semua) && o.semua.length === 0, `every card KUAT, beside a certifying result: ${JSON.stringify(o.semua)} left`);
+      // R5-C (a): passed → no card; not passed → the cards that are not KUAT (above); no certifying result → every card (above)
+      c.expect(Array.isArray(o.lulus) && o.lulus.length === 0, `R5-C: beside a certifying «Lulus» the Pemetaan Awal still has cards: ${JSON.stringify(o.lulus)}`);
+      c.expect(o.htmlLulus === "", `R5-C: beside a certifying «Lulus» the Pemetaan Awal block is drawn: ${String(o.htmlLulus).slice(0, 120)}`);
       const kuat = (telling("map.tier.KUAT" as HleEvent) as { default?: string })?.default ?? "\u0000";
       const arti = (telling("map.tingkat.arti" as HleEvent) as { default?: string })?.default ?? "\u0000";
       const awal = "Saran dari Pemetaan Awal";
@@ -161,7 +168,7 @@ export const arcC5Tests: SelfTest[] = [
       c.expect(o.htmlTanpa.includes(kuat) && o.htmlTanpa.includes(awal), "with no certifying result beside it «Sudah kuat» is not kept");
       c.expect(o.htmlSemua === "", `every card KUAT beside a certifying result: the block is drawn (${o.htmlSemua.slice(0, 120)}); Daisy: not drawn at all, eyebrow included`);
       c.expect(o.htmlSemuaTanpa.includes(kuat) && o.htmlSemuaTanpa.includes(arti), "every card KUAT and no certifying result: the block is not drawn as before");
-      return c.verdict("beside a certifying result the KUAT cards go and the rest keep their order; otherwise KUAT stays; an all-KUAT block beside it is not drawn; map.tingkat.arti only under a shown tier mark");
+      return c.verdict("beside a certifying «Lulus» no Pemetaan Awal card (R5-C); beside «Belum lulus» the KUAT cards go and the rest keep their order; otherwise KUAT stays; an all-KUAT block beside it is not drawn; map.tingkat.arti only under a shown tier mark");
     },
   },
   {
@@ -173,8 +180,9 @@ export const arcC5Tests: SelfTest[] = [
       if (!c.expect(blok.length > 0 && saran.length > 0, `${BLOK} or ${SARAN} is missing`)) return c.verdict("");
       const propsPem = /export function BlokPemetaan\(\{([^}]*)\}/.exec(blok)?.[1] ?? "";
       const propsPen = /export function BlokPenguasaan\(\{([^}]*)\}/.exec(blok)?.[1] ?? "";
-      c.expect(/kartu/.test(propsPem) && /disampingSertifikasi/.test(propsPem) && !/outcome|peta\b|pelajaran/.test(propsPem),
-        `BlokPemetaan takes more than its own cards and the «beside» flag: {${propsPem}}`);
+      // RESTATED (R5-C (a), Sharon's condition 1): its only new input is whether the certifying result beside it passed
+      c.expect(/kartu/.test(propsPem) && /disampingSertifikasi/.test(propsPem) && /disampingLulus/.test(propsPem) && !/outcome|peta\b|pelajaran/.test(propsPem),
+        `BlokPemetaan takes more than its own cards and the two «beside» flags, or not the «passed» one: {${propsPem}}`);
       c.expect(/outcome/.test(propsPen) && /peta/.test(propsPen) && !/kartu|disampingSertifikasi/.test(propsPen),
         `BlokPenguasaan takes a Pemetaan Awal card or flag: {${propsPen}}`);
       const fBaca = /export function bacaLagiHasil\(([\s\S]*?)\)\s*:/.exec(saran)?.[1] ?? "";
@@ -188,6 +196,9 @@ export const arcC5Tests: SelfTest[] = [
         // does not count is never «a certifying result beside it» (~~`^hasilUji\?\.bersertifikasi === true$`~~)
         c.expect(/^hasilUji\?\.bersertifikasi === true && hasilUji\?\.keadaan === "RESMI"$/.test(samping.trim()),
           `${f}: the Pemetaan Awal block's «beside» flag is «${samping}», not only whether the result in force is an official certifying one`);
+        const lulus = /disampingLulus=\{([^}]*)\}/.exec(src)?.[1] ?? "";
+        c.expect(/^hasilUji\?\.bersertifikasi === true && hasilUji\?\.keadaan === "RESMI" && hasilUji\?\.lulus === true$/.test(lulus.trim()),
+          `${f}: R5-C: the «passed» flag is «${lulus}», not the same sitting's keadaan RESMI && bersertifikasi && lulus === true`);
         c.expect(!/petaAwal[^;\n]*petaUji|petaUji[^;\n]*petaAwal/.test(src), `${f}: one block's cards are computed from the other's`);
       }
       return c.verdict("BlokPemetaan takes its own cards and the «beside» flag only, BlokPenguasaan the Uji Penguasaan sitting's own outcome and map only; nothing merges or subtracts one from the other");
@@ -219,7 +230,8 @@ export const arcC5Tests: SelfTest[] = [
       c.expect(/p\.langkah === "PENGUASAAN" \|\| adaSaranAwal$/.test(syarat.trim()),
         `the step card's map line is drawn on «${syarat}», not only while the Pemetaan Awal block draws cards (adaSaranAwal)`);
       // RESTATED (row 5b): the same «beside» flag as BlokPemetaan's, now asking the state (~~`hasilUji?.bersertifikasi === true`~~)
-      c.expect(/const adaSaranAwal = kartuPemetaan\(petaAwal, hasilUji\?\.bersertifikasi === true && hasilUji\?\.keadaan === "RESMI"\)\.length > 0;/.test(src),
+      // RESTATED (R5-C): the block's own rule, with its «passed» flag too
+      c.expect(/const adaSaranAwal = kartuPemetaan\(petaAwal, hasilUji\?\.bersertifikasi === true && hasilUji\?\.keadaan === "RESMI", hasilUji\?\.bersertifikasi === true && hasilUji\?\.keadaan === "RESMI" && hasilUji\?\.lulus === true\)\.length > 0;/.test(src),
         "adaSaranAwal is not the Pemetaan Awal block's own rule (kartuPemetaan with the same «beside» flag)");
       return c.verdict("the step card speaks of the map's cards only while the Pemetaan Awal block draws them");
     },

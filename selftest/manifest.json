@@ -4317,12 +4317,12 @@
     {
       "id": "ARC-C503",
       "runner": "static",
-      "proves": "AR-C row 5, C-5 cond. 3 and Daisy 12:27Z, red first, selftest/arc-c5.test.ts executes kartuPemetaan (src/lib/saran-bab.ts) and renders BlokPemetaan (src/components/siklus/BlokSaran.tsx): beside a certifying result the KUAT cards are dropped and the rest keep their order, otherwise KUAT stays; an all-KUAT block beside it is not drawn, eyebrow included; map.tingkat.arti only under a shown tier mark"
+      "proves": "AR-C row 5, C-5 cond. 3 and Daisy 12:27Z, red first, selftest/arc-c5.test.ts executes kartuPemetaan (src/lib/saran-bab.ts) and renders BlokPemetaan (src/components/siklus/BlokSaran.tsx): RESTATED (Sharon's R5-C (a)) beside a certifying result that passed no card and no block; beside one not passed the KUAT cards are dropped and the rest keep their order, otherwise KUAT stays; an all-KUAT block beside it is not drawn, eyebrow included; map.tingkat.arti only under a shown tier mark"
     },
     {
       "id": "ARC-C504",
       "runner": "static",
-      "proves": "AR-C row 5, C-5 cond. 4, red first, selftest/arc-c5.test.ts reads the source of BlokSaran.tsx, saran-bab.ts, the chapter page and /peta: BlokPemetaan takes only its own cards and the \u00abbeside a certifying result\u00bb flag (hasilUji?.bersertifikasi === true), BlokPenguasaan only the Uji Penguasaan sitting's own outcome and map; bacaLagiHasil reads nothing of the Pemetaan Awal; neither block's cards are computed from the other's"
+      "proves": "AR-C row 5, C-5 cond. 4, red first, selftest/arc-c5.test.ts reads the source of BlokSaran.tsx, saran-bab.ts, the chapter page and /peta: BlokPemetaan takes only its own cards, the \u00abbeside a certifying result\u00bb flag and (R5-C) the \u00abit passed\u00bb flag, each from the same sitting's outcome (keadaan RESMI, bersertifikasi, lulus === true), BlokPenguasaan only the Uji Penguasaan sitting's own outcome and map; bacaLagiHasil reads nothing of the Pemetaan Awal; neither block's cards are computed from the other's"
     },
     {
       "id": "ARC-C505",
