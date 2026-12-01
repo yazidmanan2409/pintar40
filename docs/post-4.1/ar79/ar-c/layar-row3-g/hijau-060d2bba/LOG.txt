@@ -1,0 +1,39 @@
+A 390 home at capture: IN_PROGRESS|deadline 2026-12-01 11:56:32.25659+00|now 2026-12-01 11:57:05.427753+00
+g1-beranda-lewat-390	/belajar	overflow 0px	
+g1-pemain-lewat-390	/belajar/73f5a164-65ed-4431-99c3-cbeceab8ca77/penguasaan	overflow 0px	Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai. Kembali ke Belajar
+g1-pemain-lewat-tekan-390	/belajar/73f5a164-65ed-4431-99c3-cbeceab8ca77/penguasaan	overflow 0px	Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai. Kembali ke Belajar
+== A 390 after the press
+sitting|IN_PROGRESS|-|deadline 2026-12-01 11:56:32.25659+00|effective 2026-12-01 11:56:32.25659+00|grace 120|closure_at -|now 2026-12-01 11:57:19.13044+00
+response|none
+A 320 home at capture: IN_PROGRESS|deadline 2026-12-01 11:57:32.286368+00|now 2026-12-01 11:58:07.849295+00
+g1-beranda-lewat-320	/belajar	overflow 0px	
+g1-pemain-lewat-320	/belajar/73f5a164-65ed-4431-99c3-cbeceab8ca77/penguasaan	overflow 0px	Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai. Kembali ke Belajar
+g1-pemain-lewat-tekan-320	/belajar/73f5a164-65ed-4431-99c3-cbeceab8ca77/penguasaan	overflow 0px	Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai. Kembali ke Belajar
+== A 320 after the press
+sitting|IN_PROGRESS|-|deadline 2026-12-01 11:57:32.286368+00|effective 2026-12-01 11:57:32.286368+00|grace 120|closure_at -|now 2026-12-01 11:58:21.493202+00
+response|none
+B 390 sending, at capture: IN_PROGRESS|deadline 2026-12-01 11:59:22.659516+00|now 2026-12-01 11:59:25.740651+00
+g1-antre-kirim-390	/belajar/73f5a164-65ed-4431-99c3-cbeceab8ca77/penguasaan	overflow 0px	Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka. | Sedang luring. Jawaban Anda disimpan dan dikirim saat tersambung lagi.
+B 390 sent, at capture: IN_PROGRESS|deadline 2026-12-01 11:59:22.659516+00|now 2026-12-01 11:59:29.940925+00
+g1-antre-terkirim-390	/belajar/73f5a164-65ed-4431-99c3-cbeceab8ca77/penguasaan	overflow 0px	Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai. Kembali ke Belajar | Sudah dijawab: 1 dari 5.
+== B 390 queued before the deadline, sent after it
+sitting|IN_PROGRESS|-|deadline 2026-12-01 11:59:22.659516+00|effective 2026-12-01 11:59:22.659516+00|grace 120|closure_at -|now 2026-12-01 11:59:30.057571+00
+response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 11:59:25.907328+00|asserted -
+B 320 sending, at capture: IN_PROGRESS|deadline 2026-12-01 12:00:22.221826+00|now 2026-12-01 12:00:25.304956+00
+g1-antre-kirim-320	/belajar/73f5a164-65ed-4431-99c3-cbeceab8ca77/penguasaan	overflow 0px	Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka. | Sedang luring. Jawaban Anda disimpan dan dikirim saat tersambung lagi.
+B 320 sent, at capture: IN_PROGRESS|deadline 2026-12-01 12:00:22.221826+00|now 2026-12-01 12:00:29.511356+00
+g1-antre-terkirim-320	/belajar/73f5a164-65ed-4431-99c3-cbeceab8ca77/penguasaan	overflow 0px	Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai. Kembali ke Belajar | Sudah dijawab: 1 dari 5.
+== B 320 queued before the deadline, sent after it
+sitting|IN_PROGRESS|-|deadline 2026-12-01 12:00:22.221826+00|effective 2026-12-01 12:00:22.221826+00|grace 120|closure_at -|now 2026-12-01 12:00:29.619035+00
+response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 12:00:25.49754+00|asserted -
+C cepat at capture: device 2026-12-01T12:04:14.649Z | IN_PROGRESS|deadline 2026-12-01 12:02:02.228378+00|now 2026-12-01 12:01:14.680012+00
+g3-jam-cepat-390	/belajar/73f5a164-65ed-4431-99c3-cbeceab8ca77/penguasaan	overflow 0px	Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai.
+C lambat at capture: device 2026-12-01T11:59:44.767Z | IN_PROGRESS|deadline 2026-12-01 12:01:32.359371+00|now 2026-12-01 12:02:44.802887+00
+g3-jam-lambat-390	/belajar/73f5a164-65ed-4431-99c3-cbeceab8ca77/penguasaan	overflow 0px	Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai. Kembali ke Belajar
+world: t 73f5a164-65ed-4431-99c3-cbeceab8ca77 aa 214ac2d5-1dac-4230-9fea-6d691c7a19a4 s ca3f42b0-678e-4e14-899d-ddf5b732e578
+G1-A 390: PASS (home says time up: true, «Lanjutkan» links: 0; time left said: false; data-tenggat-lewat: 1; enabled buttons: []; option-like enabled: 0; responses 0 → 0)
+G1-A 320: PASS (home says time up: true, «Lanjutkan» links: 0; time left said: false; data-tenggat-lewat: 1; enabled buttons: []; option-like enabled: 0; responses 0 → 0)
+G1-B 390: PASS (queued: 1; sending line: 1, link while sending: 0; responses before online 0, after 1; then time-up line: 1, link: 1; response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 11:59:25.907328+00|asserted -)
+G1-B 320: PASS (queued: 1; sending line: 1, link while sending: 0; responses before online 0, after 1; then time-up line: 1, link: 1; response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 12:00:25.49754+00|asserted -)
+G3-cepat: PASS (device clock +3 min; locked at 3 s: 0, at 7 s: 0; enabled buttons 8 → 8; time left «Sisa waktu kurang dari 1 menit»)
+G3-lambat: PASS (device clock -3 min; locked at 3 s: 1, at 7 s: 1; enabled buttons 0 → 0; time left «»)
