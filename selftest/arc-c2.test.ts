@@ -12,10 +12,18 @@
  *             page resumes attempt 2); the result page labels its result as the earlier attempt's when the latest begun
  *             sitting is not the one in force, and offers «Lanjutkan Uji Penguasaan» to the test page. A plant puts
  *             post_session back on the result page and must be caught.
+ *   ARC-C202  the approved retake on the result (Daisy's ARC-KATA §5; L-56, L-57): hasil.ulang_disetujui has Daisy's words
+ *             and hasil.ulang_boleh is unchanged; the certifying result, rendered, says «Kesempatan berikutnya sudah
+ *             disetujui.» with «Mulai Uji Penguasaan» to the test page once a retake is approved, and hasil.ulang_boleh
+ *             before any approval, never both; the result page asks percobaan_saya (kesempatanSaya) on the chapter's Uji
+ *             Penguasaan and offers the same on a non-certifying result; «Apa berikutnya» offers it too. (The home and
+ *             the chapter panel follow the step derivation, row 3, C-2.)
  */
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
+import { telling, type HleEvent } from "../src/lib/hle";
 
 /** A cycle-state variable (state, st, s0 ...) passed to a result read with its latest-begun sitting. */
 const BACA_HASIL = /\b(?:outcome|readingMap|review|myCertificate|sesiDihitungUlang|noteResultSeen)\(\s*db\s*,\s*(?:state|st)\??\.(?:pre|post)_session\b/;
@@ -90,6 +98,49 @@ export const arcC2Tests: SelfTest[] = [
       c.expect(/ulangBerjalan \? \([\s\S]{0,600}hasil\.ulang_berjalan[\s\S]{0,600}href=\{`\/belajar\/\$\{tugas\}\/penguasaan`\}[\s\S]{0,200}siklus\.aksi\.penguasaan_lanjut/.test(hasil),
         "the result page does not label its result as the earlier attempt's (hasil.ulang_berjalan) with «Lanjutkan Uji Penguasaan» to the test page");
       return c.verdict("the result in force on every consumer of my_cycle_state; the open retake's id reaches no result read; the result page and «Apa berikutnya» answer while a retake is open and say so; the test pages resume the open sitting; the post_session plant is caught");
+    },
+  },
+  {
+    id: "ARC-C202",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const baca = (f: string) => { try { return buang(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
+      const kata = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
+      const disetujui = kata("hasil.ulang_disetujui");
+      c.expect(disetujui.default === "Kesempatan berikutnya sudah disetujui." && disetujui.en === "Your next attempt has been approved.",
+        `hasil.ulang_disetujui reads «${disetujui.default}» / «${disetujui.en}»; Daisy's §5: «Kesempatan berikutnya sudah disetujui.» / «Your next attempt has been approved.»`);
+      const mulai = kata("siklus.aksi.penguasaan");
+      c.expect(mulai.default === "Mulai Uji Penguasaan" && mulai.en === "Start the Mastery Check", `siklus.aksi.penguasaan reads «${mulai.default}» / «${mulai.en}»`);
+      c.expect((kata("hasil.ulang_boleh").default ?? "").startsWith("Anda dapat mengerjakan Uji Penguasaan lagi"), "hasil.ulang_boleh changed (§5: unchanged before any approval)");
+
+      // the certifying result, rendered, below the mark: approved and not approved
+      const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",
+        "(async () => {" +
+        '  const { createElement: h } = await import("react");' +
+        '  const { renderToStaticMarkup } = await import("react-dom/server");' +
+        '  const m = await import("file://" + process.cwd() + "/src/components/siklus/HasilBersertifikasi.tsx");' +
+        "  const K = m.default?.default ?? m.default;" +
+        "  const outcome = { diagnostik: false, bersertifikasi: true, lulus: false, ringkasan: { correct: 2, item_total: 5 }, percobaan_ke: 1, tujuan_gerbang_kode: [], tujuan_ulang: [] };" +
+        "  const r = (disetujui) => renderToStaticMarkup(h(K, { outcome, peta: [], pelajaran: [], tugas: 't', locale: 'id', dihitungUlang: false, sertifikat: null, disetujui }));" +
+        "  process.stdout.write(JSON.stringify({ ya: r(true), tidak: r(false) }));" +
+        "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], { cwd: repoRoot, encoding: "utf8" });
+      let r: { ya: string; tidak: string } | null = null;
+      try { r = JSON.parse(anak.stdout); } catch { /* reported below */ }
+      if (c.expect(anak.status === 0 && !!r, `could not render the certifying result: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`) && r) {
+        const boleh = kata("hasil.ulang_boleh").default ?? "";
+        c.expect(r.ya.includes("data-ulang-disetujui") && r.ya.includes(disetujui.default ?? "\u0000") && /href="\/belajar\/t\/penguasaan"[^>]*>Mulai Uji Penguasaan</.test(r.ya) && !r.ya.includes(boleh),
+          "an approved retake on a certifying result: not «Kesempatan berikutnya sudah disetujui.» with «Mulai Uji Penguasaan» to the test page, or hasil.ulang_boleh still beside it");
+        c.expect(r.tidak.includes(boleh) && !r.tidak.includes("data-ulang-disetujui"), "before any approval, the certifying result does not say hasil.ulang_boleh alone");
+      }
+      const hasil = baca("src/app/belajar/[tugas]/hasil/page.tsx");
+      c.expect(/kesempatanSaya\(state\.post_assignment\)/.test(hasil) && /disetujui=\{disetujui\}/.test(hasil),
+        "the result page does not ask whether a retake is approved (percobaan_saya on the chapter's Uji Penguasaan) or does not tell the certifying result");
+      c.expect(/disetujui \? \([\s\S]{0,500}hasil\.ulang_disetujui[\s\S]{0,400}href=\{`\/belajar\/\$\{tugas\}\/penguasaan`\}[\s\S]{0,200}siklus\.aksi\.penguasaan"/.test(hasil.slice(hasil.indexOf(") : (") )),
+        "a non-certifying result does not offer the approved retake (hasil.ulang_disetujui with «Mulai Uji Penguasaan»)");
+      const lanjut = baca("src/app/belajar/[tugas]/lanjut/page.tsx");
+      c.expect(/kesempatanSaya\(state\.post_assignment\)/.test(lanjut) && /disetujui \? \([\s\S]{0,500}hasil\.ulang_disetujui[\s\S]{0,400}href=\{`\/belajar\/\$\{tugas\}\/penguasaan`\}[\s\S]{0,200}siklus\.aksi\.penguasaan"/.test(lanjut),
+        "«Apa berikutnya» does not offer the approved retake");
+      return c.verdict("the approved retake is offered on the result (both kinds) and on «Apa berikutnya» in Daisy's words; hasil.ulang_boleh only before any approval");
     },
   },
 ];

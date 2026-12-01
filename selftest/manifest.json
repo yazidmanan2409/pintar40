@@ -4104,6 +4104,11 @@
       "proves": "AR-C row 2, C-1's consumers (Sharon's C-1 conditions; Daisy's ARC-KATA §3, L-54), red first, selftest/arc-c2.test.ts reads the source of the eleven my_cycle_state consumers: CycleState carries pre_in_force and post_in_force; no result read (outcome, readingMap, review, myCertificate, sesiDihitungUlang, noteResultSeen) is given a cycle state's latest begun sitting, and a plant putting post_session back on the result page is caught; the result page and «Apa berikutnya» refuse only when there is no result in force; the map, the home's verdict, the certificate page and adaHasilTertutup read the sitting in force; the test pages still resume the latest begun sitting; the result page labels its result as the earlier attempt's (hasil.ulang_berjalan) with «Lanjutkan Uji Penguasaan» while a later attempt is open"
     },
     {
+      "id": "ARC-C202",
+      "runner": "static",
+      "proves": "AR-C row 2, the approved retake on the result (Daisy's ARC-KATA §5; L-56, L-57), red first, selftest/arc-c2.test.ts: hasil.ulang_disetujui and siklus.aksi.penguasaan in the copy table read Daisy's words and hasil.ulang_boleh is unchanged; HasilBersertifikasi, rendered below the mark, says «Kesempatan berikutnya sudah disetujui.» with «Mulai Uji Penguasaan» to the test page once a retake is approved and hasil.ulang_boleh before, never both; the result page's source asks percobaan_saya on the chapter's Uji Penguasaan and offers the same on a non-certifying result; «Apa berikutnya» offers it too"
+    },
+    {
       "id": "API-01",
       "runner": "static",
       "proves": "The Claude API runner never exposes its key (Sharon's activation check 4; docs/post-4.1/CLAUDE-API-ASSESSMENT.md §11): in scripts/api/ no shell trace, no curl verbose or trace flag, nothing that prints the environment or an environment value; jalankan.mjs reads PINTAR_ANTHROPIC_KEY in exactly one place and gives it to curl only through --config on stdin, never as a header argument; no request carries tools; every use has a fixed max_tokens and a per-run cap; no retry or loop; the runner brief keeps its data-not-instructions, never-print and no-retry rules. Eight planted violations are each caught. C39-1: triase-ci, run with a stand-in key and no route out, refuses .env, a repository file and a file outside /tmp as a path before any call (selftest/api.test.ts)."
