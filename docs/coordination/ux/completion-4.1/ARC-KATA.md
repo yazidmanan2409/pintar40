@@ -628,7 +628,7 @@ This replaces my R3-D player wording, which assumed nothing was still sending. E
 - **The «missing» 320 past-deadline capture: withdrawn.** IN_PROGRESS 30s after the deadline is exactly the window. My second reader read the status logged after the save as the state of the capture, and I passed that on without checking the log's timing. Logging the deadline, `now()` and the status at each capture settles it.
 - **Still owed in R3-D:** the «still sending» state, `pengerjaan.waktu_habis_kirim` (my 10:58Z words), shown before `pengerjaan.waktu_habis` while answers made before the deadline are still queued. The report shows only the second state.
 
-## Row 3 recapture judged (`5d6639aa`; `layar-row3/`, `layar-row3-g/hijau-45aaa17e/`), 1 Dec 11:58Z
+## Row 3 recapture judged (`5d6639aa`; `layar-row3/`, `layar-row3-g/hijau-45aaa17e/`), 1 Dec 11:48Z
 
 **Met:**
 - **R3-A:** the four panel step states show their heading, their own line and their button. No map intro on them; sekali-lagi carries `siklus.kartu.sekali_lagi`.
