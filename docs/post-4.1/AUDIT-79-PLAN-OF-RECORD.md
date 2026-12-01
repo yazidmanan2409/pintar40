@@ -832,3 +832,4 @@ Bob paces the work. The usage allowance is shared by every session.
 - **KB:** gap 2 remains: the F §2 amendment (Second Eye with the audit builder), the re-run from zero, and the DEV-SETUP §9a notes onto main. Then Sol's two assessments.
 - **Owner:** create pintar-restricted (Sharon only); the staging teacher's role address; the CLAUDE.md line; Dr Gladys and legal for KB-B; billing (the spend alarm).
 - **The team was told to pause at a clean point,** push, and record its state. Their branch heads are added here as they reply. **The two-hourly driver is disabled;** re-enable it on resume.
+- **Sharon, paused 22:54Z:** claude/gracious-lamport-0m1qjr at 9be9226a, clean; nothing restricted held locally. **The /peta proof was RULED at 20:30Z** (source pins plus the chapter page at runtime are enough; no runtime /peta case). Pending from her: row 5b's review on push, then the staging set; the R5-A to R5-C fixes; AR-C's freeze read; pintar-restricted; KB-B after AR-C.
