@@ -54,7 +54,7 @@ export type Posisi = {
    * (held included); dikumpulkan: handed in, its result being prepared (no start); sekali_lagi: an approved further
    * attempt waits; siap: it may be started; berakhir: begun, none in force, and no longer on offer (no start).
    */
-  penguasaan?: "berjalan" | "dikumpulkan" | "sekali_lagi" | "siap" | "berakhir";
+  penguasaan?: "berjalan" | "dikumpulkan" | "waktu_habis" | "sekali_lagi" | "siap" | "berakhir";
 };
 
 const FINAL = "FINALIZED";
@@ -63,6 +63,21 @@ const FINAL = "FINALIZED";
 export const SESI_TERBUKA = ["CREATED", "IN_PROGRESS", "PAUSED"] as const;
 export function sesiTerbuka(status: string | null | undefined): boolean {
   return (SESI_TERBUKA as readonly string[]).includes(status ?? "");
+}
+
+/**
+ * AR-C row 3 (Sharon 08:59Z): whether rule 5 needs to know if the Uji Penguasaan is offered: begun, nothing open,
+ * handed in or being scored, none in force and no approval waiting. Only then is assessment_orientation asked.
+ */
+export function perluCekTawaran(state: CycleState, opsi: OpsiPosisi = {}): boolean {
+  const st = state.post_status;
+  return Boolean(state.post_session) && !sesiTerbuka(st) && st !== "SUBMITTED" && st !== "EXPIRED" && st !== FINAL
+    && !(state as { post_in_force?: string | null }).post_in_force && !opsi.sekaliLagi;
+}
+
+/** AR-C row 3 (Sharon 08:44Z): a state with nothing to start: handed in, being scored, or ended and not offered. */
+export function tanpaMulai(p: Posisi): boolean {
+  return p.langkah === "PENGUASAAN" && (p.penguasaan === "dikumpulkan" || p.penguasaan === "waktu_habis" || p.penguasaan === "berakhir");
 }
 
 /** What posisi may know beyond the cycle state: an approved further attempt waits (percobaan_saya); the Uji Penguasaan is offered (the open assessments). */
@@ -161,8 +176,10 @@ export function posisi(state: CycleState, lessons: readonly LessonEntry[], opsi:
   // AR-C row 3 (C-2), Sharon's order (08:44Z), first match wins:
   // 1. a sitting open (the database's open set; a held sitting is open), whatever came before it
   if (state.post_session && sesiTerbuka(state.post_status)) return uji("berjalan");
-  // 2. handed in, its result being prepared: not open, not in force, and a start would be refused
+  // 2. handed in, or its time up, its result being prepared: not open, not in force, and a start would be refused.
+  //    Every EXPIRED sitting is scored in time (Sharon 08:59Z), so it reads the same, under its own heading
   if (state.post_session && state.post_status === "SUBMITTED") return uji("dikumpulkan");
+  if (state.post_session && state.post_status === "EXPIRED") return uji("waktu_habis");
   // 3. an approved further attempt waits (percobaan_saya, asked only once the latest sitting has ended)
   if (opsi.sekaliLagi) return uji("sekali_lagi");
   // 4. a sitting in force (the latest finalised): the result
@@ -292,6 +309,7 @@ export function statusKey(p: Posisi): string {
       switch (p.penguasaan) {
         case "berjalan": return "siklus.di.penguasaan_berjalan";
         case "dikumpulkan": return "siklus.di.penguasaan_dikumpulkan";
+        case "waktu_habis": return "siklus.di.penguasaan_waktu_habis";
         case "berakhir": return "siklus.di.penguasaan_berakhir";
         default: return "siklus.di.penguasaan";
       }
@@ -302,7 +320,7 @@ export function statusKey(p: Posisi): string {
 /** AR-C row 3 (Daisy 2536d42f): the line under a step's heading, for a state with no button to say what happens next. */
 export function artiKey(p: Posisi): string | null {
   if (p.langkah !== "PENGUASAAN") return null;
-  if (p.penguasaan === "dikumpulkan") return "siklus.di.penguasaan_dikumpulkan_arti";
+  if (p.penguasaan === "dikumpulkan" || p.penguasaan === "waktu_habis") return "siklus.di.penguasaan_dikumpulkan_arti";
   if (p.penguasaan === "berakhir") return "siklus.di.penguasaan_berakhir_arti";
   return null;
 }

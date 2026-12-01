@@ -4,7 +4,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
-import { posisi, statusKey, artiKey, lessonRead, tanpaPemetaan, penguasaanTerbuka, sesiTerbuka } from "@/lib/siklus";
+import { posisi, statusKey, artiKey, lessonRead, tanpaPemetaan, penguasaanTerbuka, sesiTerbuka, perluCekTawaran, tanpaMulai } from "@/lib/siklus";
 import { catatanBab } from "@/lib/pengerjaan";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -41,7 +41,10 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
   ]);
   // AR-C row 3 (C-2): the approved retake (catatanBab asks percobaan_saya only once the latest sitting has ended), as the home reads it
   const cat = await catatanBab(state).catch(() => null);
-  const p = posisi(state, lessons, { sekaliLagi: cat?.jenis === "sekali_lagi" && cat.instrumen === "POST_TEST" });
+  const sekaliLagi = cat?.jenis === "sekali_lagi" && cat.instrumen === "POST_TEST";
+  // rule 5's «on offer» is assessment_orientation, asked only in its own state (Sharon 08:59Z)
+  const ditawarkan = perluCekTawaran(state, { sekaliLagi }) ? (await engine.orientation(db, state.post_assignment as string).catch(() => null)) !== null : undefined;
+  const p = posisi(state, lessons, { sekaliLagi, ditawarkan });
   // L-46 (ARC-KATA §7): with every lesson read, siklus.siap.arti gives the map's intro way
   const semuaDibaca = p.pelajaranTotal > 0 && p.pelajaranSelesai >= p.pelajaranTotal;
 
@@ -76,7 +79,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
           : null;
       // AR-C row 3 (Sharon 08:44Z): handed in (its result being prepared) or ended and no longer offered: no start
       case "PENGUASAAN":
-        return p.penguasaan === "dikumpulkan" || p.penguasaan === "berakhir" ? null : {
+        return tanpaMulai(p) ? null : {
           href: `/belajar/${tugas}/penguasaan`,
           labelKey: labelTujuan("PENGUASAAN", { berjalan: p.penguasaan === "berjalan" }),
         };

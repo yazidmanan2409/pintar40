@@ -1521,6 +1521,7 @@ export type HleEvent =
   | "siklus.di.penguasaan_dikumpulkan_arti"
   | "siklus.di.penguasaan_berakhir"
   | "siklus.di.penguasaan_berakhir_arti"
+  | "siklus.di.penguasaan_waktu_habis"
   | "siklus.di.hasil"
   | "siklus.dari"
   | "siklus.selesai_n"
@@ -6112,6 +6113,7 @@ const table: Table = {
   "siklus.di.penguasaan_dikumpulkan_arti": { default: "Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.", en: "Its result is being prepared. You don't need to do anything." },
   "siklus.di.penguasaan_berakhir": { default: "Uji Penguasaan sudah berakhir", en: "The Mastery Check has ended" },
   "siklus.di.penguasaan_berakhir_arti": { default: "Tanyakan langkah berikutnya kepada guru Anda.", en: "Ask your teacher what comes next." },
+  "siklus.di.penguasaan_waktu_habis": { default: "Waktu Uji Penguasaan sudah habis", en: "The Mastery Check's time is up" },
   "siklus.di.hasil": { default: "Selesai", en: "Finished" },
   "siklus.dari": { default: "dari", en: "of" },
   "siklus.selesai_n": { default: "selesai", en: "finished" },

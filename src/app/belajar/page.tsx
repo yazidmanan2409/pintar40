@@ -9,7 +9,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
-import { posisi, peringkat, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, type Kandidat, type Putusan } from "@/lib/siklus";
+import { posisi, peringkat, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import Tur from "@/components/tur/Tur";
@@ -139,11 +139,14 @@ export default async function Belajar({
       if (state.post_in_force) {
         capaian.set(a.learning_assignment_id, putusan(await engine.outcome(db, state.post_in_force).catch(() => null)));
       }
+      // AR-C row 3 (C-2): the approved retake read above (catatanBab asks percobaan_saya only once the latest sitting
+      // has ended) is the step, so it leads and siklus.habis never shows beside it; rule 5's «on offer» is
+      // assessment_orientation, asked only in its own state (Sharon 08:59Z)
+      const sekaliLagi = cat?.jenis === "sekali_lagi" && cat.instrumen === "POST_TEST";
+      const ditawarkan = perluCekTawaran(state, { sekaliLagi }) ? (await engine.orientation(db, state.post_assignment as string).catch(() => null)) !== null : undefined;
       return {
         tugas: a,
-        // AR-C row 3 (C-2): the approved retake read above (catatanBab asks percobaan_saya only once the latest sitting
-        // has ended) is the step, so it leads and siklus.habis never shows beside it
-        posisi: posisi(state, lessons, { sekaliLagi: cat?.jenis === "sekali_lagi" && cat.instrumen === "POST_TEST" }),
+        posisi: posisi(state, lessons, { sekaliLagi, ditawarkan }),
         // A session already open or paused is the one obvious next action, whatever step it belongs to: the database's
         // own open set (sesiTerbuka; Sharon 08:44Z), never «not finalised»
         berjalan: Boolean((state.post_session && sesiTerbuka(state.post_status)) || (state.pre_session && sesiTerbuka(state.pre_status))),
@@ -248,7 +251,7 @@ export default async function Belajar({
         return { href: l ? `/belajar/${id}/pelajaran/${l}` : `/belajar/${id}`, labelKey: label };
       }
       // AR-C row 3 (Sharon 08:44Z): handed in (its result being prepared) or ended and no longer offered: no start
-      case "PENGUASAAN": return k.posisi.penguasaan === "dikumpulkan" || k.posisi.penguasaan === "berakhir" ? null : { href: `/belajar/${id}/penguasaan`, labelKey: label };
+      case "PENGUASAAN": return tanpaMulai(k.posisi) ? null : { href: `/belajar/${id}/penguasaan`, labelKey: label };
       case "HASIL": return { href: `/belajar/${id}/hasil`, labelKey: label };
     }
   }
