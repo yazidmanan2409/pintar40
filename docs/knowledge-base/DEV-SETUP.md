@@ -2,7 +2,7 @@
 
 > ~~**SUPERSEDED, NOT FOR CONSOLIDATION (Bob 15:12Z).** Second Eye's F page on `claude/kb-next3` (`a9610437`) is the page; this draft is kept only as a record. What it adds that F lacks is listed in `audit/79/F-UJI-JALAN.md` (§ What F §2 needs).~~ **Struck (Bob 15:18Z, the messages crossed): this page IS the setup runbook, taken onto `claude/kb-next3` (`cae4c9a8`); F §2 points here. Only the F draft beside it is superseded.**
 
-**Owner: Second Eye (accuracy); drafted by Z-UX, 1 Dec 2026, against main `e9567c40`.** It fills INVENTORY §3 gap 2. It points to `scripts/dev/README.md` (the dev loop) and, for the journeys, to `audit/79/MENJALANKAN.md` on `claude/audit-79-world`; it adds only what neither covers. **Nothing here touches staging or production, and no value of any key appears here: names only.**
+**Owner: Second Eye (accuracy); drafted by Z-UX, 1 Dec 2026, against main `e9567c40`; the full runs (`preflight.sh`, the crawl) on main `3db85b82`, 1 Dec 19:07–20:39Z.** It fills INVENTORY §3 gap 2. It points to `scripts/dev/README.md` (the dev loop) and, for the journeys, to `audit/79/MENJALANKAN.md` on `claude/audit-79-world`; it adds only what neither covers. **Nothing here touches staging or production, and no value of any key appears here: names only.**
 
 Each step says whether it was **run here** (a cloud session container, Linux, 1 Dec 15:0xZ, on `e9567c40`) or **not run here**.
 
@@ -97,12 +97,12 @@ To restart it, stop `next-server` (not only `next start`); `siap.sh` stops a lea
 |---|---|---|
 | one or more ids, or a suite pattern | `npm run selftest:only -- 'F01-T0*'` (runs every suite that owns the ids) | **run here**: 15:05:57–15:06:13Z, 23 passed, 0 failed, 0 skipped, GREEN |
 | one app id | `npm run selftest:only -- F01-R01`, with §4's env | **run here**: 15:07:06–15:07:55Z, the runner built the bundle (fingerprint recorded), 24 passed, GREEN |
-| the whole manifest, local | `npm run selftest:local` (accepts justified skips) | not run here |
-| the whole manifest, strict (as CI) | `npm run selftest` | not run here |
-| the db functions | `npm run selftest:db` | not run here |
+| the whole manifest, local | `npm run selftest:local` (accepts justified skips) | **run here, inside `preflight.sh`** (its suite step is `selftest/run.ts --accept-justified-skips`, the same thing): main `3db85b82`, 1,535 passed, 0 failed, 1 justified skip (F01-R04, which needs CI's upstream job results), GREEN |
+| the whole manifest, strict (as CI) | `npm run selftest` | not run here: locally it can't be green, because F01-R04 reads CI's upstream results (`SELFTEST_CI_UPSTREAM`); CI runs it |
+| the db functions | `npm run selftest:db` | not run on its own here; the same `selftest/db` files run in the suite's 531 db rows above |
 | plants | `npm run plants -- list`, then `run --gate=<gate> --db-url=…`. **Without `--db-url` (or `$PINTAR_PLANT_DB_URL`, `$DB_URL`, `$SUPABASE_DB_URL`) it stops: «plants: no database url»** | **run here**: `--gate=db-bob12-gates bob12-1 --db-url=<stack DB_URL>`, 15:16:55–15:16:59Z, «1/1 plant(s) proved their gate» |
-| the whole local candidate | `scripts/dev/preflight.sh`: GREEN, RED or VOID, under a heartbeat | not run here |
-| lint, types | `npm run lint`, `npm run typecheck` | not run here |
+| the whole local candidate | `scripts/dev/preflight.sh`: GREEN, RED or VOID, under a heartbeat. **It reads the stack's values and sets CI's synthetic constants itself: export nothing.** About 75 min; keep the session active (`--ukur` estimates) | **run here: «RUN GREEN»**, main `3db85b82`, a fresh worktree, 19:07:44–20:18:58Z, exit 0. lint 52 s, typecheck 22 s, build-identity 2 s, suite 1,084 s (1,536 rows classed, 0 FAIL, 0 INFRA), plants 347 s (195/195 proved), redcase 2,655 s; every heartbeat READY. Its first step `bersih.sh` refuses when the checkout is inside the temp folder (as a worktree under /tmp is): harmless, it only skips the cleanup |
+| lint, types | `npm run lint`, `npm run typecheck` | **run here**, inside `preflight.sh` (above): both PASS |
 | the sensitive scan | `npm run guard:scan` | runs on every commit through the hook |
 
 A faster inner loop is the golden database: `npm run db:golden`, then `db:clone`. **It needs pg_cron** set in the server's config, exactly as `scripts/dev/README.md` says; this was not run here.
@@ -132,6 +132,19 @@ A faster inner loop is the golden database: `npm run db:golden`, then `db:clone`
 ## 9 · The journeys and the synthetic world
 
 These live on `claude/audit-79-world` until KB-D's move is approved. Follow **`audit/79/MENJALANKAN.md` there**, from step 1. It reuses everything above, and adds Mailpit, the build env for port 3999, `audit/dunia/muat.sh`, the J1–J12 harnesses and the A1/A2 assertions.
+
+### 9a · The release crawl (`audit/crawl.mjs`, CI's `audit-journeys.yml` job A) by hand, locally
+
+**Run here: GREEN.** Main `3db85b82`, 20:23–20:39Z, `crawl.mjs` exit 0: 14 personas in three seeded schools, every one with **broken=0**. axe: 54 screens clean, could not run on 0. Two recorded refusals, both a teacher on `/mengajar/<class>/siapa` («Halaman ini belum tersedia untuk akun Anda»); they are recorded, not judged, and the crawl stays green.
+
+The workflow's steps, and what a local machine needs that CI doesn't (each one met here):
+1. In your checkout's `supabase/config.toml` **only, never committed**: `site_url` and `additional_redirect_urls` to `http://127.0.0.1:3999`, and the first `enable_signup = true` set to `false` (the workflow's sed lines). Restore it afterwards with `git checkout supabase/config.toml`.
+2. **Locally, first remove `siap.sh`'s Mailpit** (`docker rm -f mailpit`). It holds 54324/54325, which the workflow's stack start wants for its own mail service. A CI runner has none, so it never meets this; seen here as «supabase start» failing.
+3. `supabase stop`, then `supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta` (Mailpit NOT excluded), then `supabase db reset --local`.
+4. The app's own sink: `docker run -d --name pintar-mailpit -p 127.0.0.1:54335:1025 -p 127.0.0.1:54334:8025 axllent/mailpit:v1.31.3 …` (the workflow's line).
+5. Export the build env exactly as the workflow's «Build and start the release» step does (names in §4; `PINTAR_SMTP_PORT` is **54335** here). Then `npm run build` and `npx next start -p 3999 -H 127.0.0.1`.
+6. `cd audit`, then `APP_URL=http://127.0.0.1:3999 APP_DIR=<the checkout> OUT_DIR=<somewhere> node crawl.mjs`. **CI runs `npm install` in `audit/` (playwright 1.55.0, axe-core) and `npx playwright install`.** Where a second Playwright may not be installed (a cloud session), link the preinstalled one: `mkdir -p node_modules && ln -s "$(npm root -g)/playwright" node_modules/playwright`. ES module imports don't search the global folder, so without the link it stops at `ERR_MODULE_NOT_FOUND: Cannot find package 'playwright'`. Here that ran Playwright **1.63.0, not the pinned 1.55.0**; axe-core resolves from the app's own `node_modules`.
+7. Afterwards: stop the app, `docker rm -f pintar-mailpit`, restore `config.toml`, `supabase stop`, then `scripts/dev/siap.sh` (READY again).
 
 ## 10 · What a full run checks (for reading a result)
 
