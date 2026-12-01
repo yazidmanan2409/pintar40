@@ -64,3 +64,9 @@
 **What a script can't see**, which stays a review rule for every later batch:
 - **A new key for one of the three outcomes must join the right scope.** Its author adds the key to `lingkup` in the same change; I check this at each word review.
 - **Screens:** a page must not show two outcomes for the same attempt, even when each string is clean on its own. I judge this on captures.
+
+## v3.1 (1 Dec 03:30Z): no official result is not an outcome
+
+- **Sharon C-RW1:** «Tidak dapat dihitung» comes only from the L-134 signal.
+- **A sitting on a non-official channel** (INV-20) reads `mengajar.baris.tanpa_hasil_resmi` «Tidak ada hasil resmi untuk kesempatan ini.»
+- **Rule `tanpa-hasil-resmi-netral`** keeps every outcome or verdict word off that key.

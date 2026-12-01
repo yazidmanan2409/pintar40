@@ -303,3 +303,17 @@ The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» 
 - On a certifying row the word is the point. Put it first, at the count's weight: «Lulus · 6 dari 6 soal».
 
 **Not mine for row 2, carried:** the staff header wraps to two rows at 320 (AR-H), and the «2026/27» crumb (AR-G).
+
+## A sitting with no official result (Sharon C-RW1; Second Eye 03:24Z), 1 Dec 03:30Z
+
+- **A new row key, educator:** `mengajar.baris.tanpa_hasil_resmi`
+  - ID: «Tidak ada hasil resmi untuk kesempatan ini.»
+  - EN: «There is no official result for this attempt.»
+- **Where:** in the verdict line's place, under «Hasil yang berlaku · Kesempatan ke-n», with no figure and no verdict word. The same words go on an earlier attempt that has no row and no L-134 signal.
+- **Why not the candidates:**
+  - `mengajar.murid1.hasil_kosong` speaks for the whole learner, so it is false on a single row.
+  - `laporan.metrik.belum_ada_bukti` speaks of «angka ini», a figure the row doesn't show.
+- **It names no cause.** A preview or demo channel is not the teacher's business on this row, and naming it would hint at why.
+- **It is not one of the three outcomes:** no verdict, not excluded, not undecided.
+  - kata-terlarang v3.1 adds `tanpa-hasil-resmi-netral`: no «dihitung / counted / lulus / passed / ditentukan / decided / target» on this key.
+  - «Tidak dapat dihitung» stays reserved for the L-134 signal (`dihitung = false`), as Sharon ruled.
