@@ -1,0 +1,37 @@
+# The sensitive-scan personal-email rule: specification (KB-E item (ii); Sharon, 2026-12-01 ~15:20Z)
+
+**Owner approval:** KB-E (ii), 1 Dec. Sharon specifies, and independently reviews whoever builds it. **The address itself is never written here or in the change.**
+
+## What I found when reading the code
+- **The rule exists and works.** `scripts/guard/rules.mjs` `surel-pribadi` matches any address whose domain is not synthetic, an example school or an allowed role address. It matches the owner's address.
+- **The address passes because the allow-list lets it.** The entry is `nilai_sidik` `c36e91689fa2` («the owner's own personal address (+guru alias) … removal awaits the owner»), and a fingerprint entry is honoured in **every file**. So the same value could appear in any new record (as it did in `docs/recovery/JOURNEY-LOG.md`) and the hook would let it through.
+- **A false positive:** GitHub's own committer address (local part `noreply`, domain `github.com`) is refused, because only `users.noreply.github.com` is on the allowed-domain line. My own record hit this today.
+- **Out of the scanner's reach, by design:** commit author and committer metadata.
+
+## Required changes
+1. **Scope a fingerprint allowance to paths.** A `nilai_sidik` entry may carry a `jalur` list. When present, the value is allowed **only** in those exact paths.
+   - Give entry `c36e91689fa2` exactly `.github/staging-human-request.txt` and `.github/workflows/staging-human-setup.yml`, the two functional files.
+   - Anywhere else the same value is refused.
+   - When the owner replaces the address with a role address, the entry is deleted.
+2. **Allow GitHub's own no-reply addresses**: the local part `noreply` at `github.com`, and any address at `users.noreply.github.com`. Both are public by construction. **Nothing broader**: no other `github.com` local part, and no new domain wildcard.
+3. **Keep everything else as it is.** Synthetic domains, example schools and role addresses at `pintarselalu.com`, and the rule that the scanner **never prints a matched value**.
+
+## Optional, the owner's (it is a workflow change)
+4. **A CI check that the commits in a PR carry no personal author or committer email.** It reads the commit metadata from the API and applies the same domain rules. It would have caught nothing today, because team sessions already commit as no-reply and the owner's privacy setting now covers his web merges. This is defence in depth only.
+
+## Red first (the tests the builder adds)
+- **R1:** the allowed value in a file **outside** its `jalur` (a fixture copy of a Markdown record) is refused. It is red on today's code.
+- **R2:** the same value in each of the two functional files is still allowed.
+- **R3:** `noreply` at `github.com` and a `users.noreply.github.com` address are allowed; any other local part at `github.com` is still refused.
+- **R4:** a plain personal webmail address in a new Markdown file is refused, as today.
+- **R5:** `--history` still counts the registered value, so no exposure is hidden from the audit mode.
+- **Each fixture builds the address at runtime** from parts or a placeholder, so no test file holds the real value.
+
+## Review
+I review the change at its exact sha:
+- the diff of `rules.mjs`, `sensitive-scan.mjs` and `allowlist.json`;
+- R1–R5 red, then green;
+- `--tree` still at 0 not allowed;
+- lint and tsc in the local evidence.
+
+It touches `scripts/guard`, the CI guard, so the merge is under the usual ACTIVE-GOVERNANCE §2 conditions.
