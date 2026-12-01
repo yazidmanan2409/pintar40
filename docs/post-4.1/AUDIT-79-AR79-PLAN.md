@@ -114,6 +114,7 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 - KUAT is dropped where it would read as a mastery verdict beside a certifying result, **in that view only** (a presentation choice, with no new analytics);
 - neither block is computed from the other's answers;
 - a plant that feeds the certifying id to the pre-test block must be refused.
+- **L-59 lands here, in row 5 with C-5** (Bob, 1 Dec 08:46Z; Daisy agrees): the result's «Baca lagi» on the chapter map needs §8's provenance eyebrows and the KUAT rule. Daisy checks L-59 together with C-5. It may not drop out of AR-C.
 
 **Findings:** L-14, L-33, L-43, L-46, L-47, L-48, L-54, L-55, L-56, L-57, L-59, L-61, L-63, L-64, L-74, L-118, L-119, L-121, L-141.
 
