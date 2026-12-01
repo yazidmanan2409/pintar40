@@ -804,3 +804,10 @@ Bob paces the work. The usage allowance is shared by every session.
   - the one-line CLAUDE.md update (Sharon's records are now on main);
   - Dr Gladys's input and legal advice for KB-B.
 - **The two-hourly driver is paused** until 2 Dec 00:30Z (07:30 WIB).
+
+### 2 Dec 2026, resumed on the owner's instruction (19:01Z on 1 Dec, which is 02:01 WIB on 2 Dec)
+- **main 3db85b82: ci success.**
+- **«actions · daily spend (D-090)» failed by design, as the cost alarm.**
+  - The estimate for 30 Nov is about 3,198 billable minutes against a 600 budget; ci is the largest line, and one commit ran ci twice.
+  - It is not a code defect. Spending is the owner's, and he should check the billing page. Keep ci lean: one consolidation PR at a time, and no duplicate runs.
+- **#45** is brought up to date (e2633d05, a main-merge only; Daisy's files unchanged). It waits on Sharon's confirmation and ci.
