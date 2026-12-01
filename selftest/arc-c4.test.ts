@@ -11,9 +11,18 @@
  *             menit» under a minute, never «0 menit»; menit under an hour; jam under 48 hours; hari after), format.durasi
  *             (a WAIT, DAISY-13) unchanged; the time-left family says {durasi} in her words, the amounts added stay in
  *             minutes.
+ *   ARC-C403  L-63 with L-121: the same read carries the sitting's school's own zone, zona = institutions.zona_waktu of
+ *             assessment_sessions.institution_id (WIB, WITA or WIT), so {waktu} is written on that school's clock and
+ *             never a hard-coded WIB. Executed on the seeded learner's sitting with its school set to WITA, rolled back.
+ *   ARC-C404  ARC-KATA §6: hasil.diakhiri_guru in Daisy's words; kalimatDiakhiriGuru says it only for a sitting the
+ *             teacher ended and scored with a known end time («… pada 25 Nov 2026, 18.41 WITA. …» on the school's clock,
+ *             WIB when no zone is known), never for a deadline, a not-counted ending or no end time; the result page
+ *             reads pengerjaan_saya on the result in force and draws it under the decision in both branches.
  */
 import { Checks, type SelfTest } from "./lib";
-import { format, telling, type HleEvent } from "../src/lib/hle";
+import { format, telling, t, type HleEvent } from "../src/lib/hle";
+import { readFileSync } from "node:fs";
+import * as kontrak from "../src/lib/pengerjaan-kontrak";
 import { lit, psql } from "./bob26.test";
 
 const SISWA = "peraga-siswa@evaluasi.pintar.test";
@@ -99,6 +108,64 @@ rollback;`);
         c.expect(w.default === id && w.en === en, `${k} reads «${w.default}» / «${w.en}»; Daisy's: «${id}» / «${en}»`);
       }
       return c.verdict("format.sisa rounds time left down in menit, jam and hari (never «0 menit»); format.durasi unchanged; the time-left family says {durasi}, the amounts added stay in minutes");
+    },
+  },
+  {
+    id: "ARC-C403",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      let keluar = "";
+      try {
+        keluar = psql(`begin;
+create temp table t_s on commit drop as select s.* from public.assessment_sessions s join public.accounts a on a.person_id = s.person_id
+  join auth.users u on u.id = a.auth_user_id where u.email = ${lit(SISWA)} and s.status = 'FINALIZED' and s.mode = 'POST_TEST' limit 1;
+grant select on t_s to authenticated;
+update public.institutions set zona_waktu = 'Asia/Makassar' where id = (select institution_id from t_s);
+select selftest.as_user(${lit(SISWA)});
+create temp table t_j on commit drop as select public.pengerjaan_saya((select id from t_s)) as j;
+reset role;
+select 'baca|' || coalesce((select j ->> 'zona' from t_j), 'NULL');
+rollback;`);
+      } catch (e) { keluar = `error: ${(e as Error).message.slice(0, 300)}`; }
+      const zona = keluar.split("\n").find((b) => b.startsWith("baca|"))?.slice(5) ?? keluar.slice(0, 300);
+      c.expect(zona === "Asia/Makassar", `pengerjaan_saya's zona is «${zona}», not the sitting's school's zone (Asia/Makassar)`);
+      return c.verdict(`pengerjaan_saya on the learner's sitting with its school on WITA, rolled back: zona ${zona}`);
+    },
+  },
+  {
+    id: "ARC-C404",
+    run: async () => {
+      const c = new Checks();
+      const w = (telling("hasil.diakhiri_guru" as HleEvent) ?? {}) as Record<string, string | undefined>;
+      c.expect(w.default === "{instrumen} ini diakhiri oleh guru Anda pada {waktu}. Jawaban yang sudah tersimpan dinilai."
+        && w.en === "Your teacher ended this {instrumen} at {waktu}. The answers already saved were scored.",
+        `hasil.diakhiri_guru reads «${w.default}» / «${w.en}»; Daisy's §6 words differ`);
+      const f = (kontrak as unknown as { kalimatDiakhiriGuru?: (k: unknown, mode: string, locale: "id" | "en") => string | null }).kalimatDiakhiriGuru;
+      if (c.expect(typeof f === "function", "kalimatDiakhiriGuru (the result's «ended by your teacher» line) is missing") && f) {
+        const k = { status: "FINALIZED", penutupan: "TEACHER_SCORED", berakhir_pada: "2026-11-25T10:41:00+00:00", zona: "Asia/Makassar" };
+        const kasus: Array<[string, unknown, "id" | "en", string | null]> = [
+          ["WITA", k, "id", "Uji Penguasaan ini diakhiri oleh guru Anda pada 25 Nov 2026, 18.41 WITA. Jawaban yang sudah tersimpan dinilai."],
+          ["WITA en", k, "en", "Your teacher ended this Mastery Check at 25 Nov 2026, 18.41 WITA. The answers already saved were scored."],
+          ["no zone: WIB", { ...k, zona: null }, "id", "Uji Penguasaan ini diakhiri oleh guru Anda pada 25 Nov 2026, 17.41 WIB. Jawaban yang sudah tersimpan dinilai."],
+          ["deadline", { ...k, penutupan: "DEADLINE" }, "id", null],
+          ["not counted", { ...k, penutupan: "TEACHER_NOT_COUNTED" }, "id", null],
+          ["no end time", { ...k, berakhir_pada: null }, "id", null],
+          ["no read", null, "id", null],
+        ];
+        for (const [nama, masuk, l, mau] of kasus) {
+          let dapat: string | null = ""; try { dapat = f(masuk, "POST_TEST", l); } catch (e) { dapat = `threw ${(e as Error).message}`; }
+          c.expect(dapat === mau, `${nama}: «${dapat}» (expected «${mau}»)`);
+        }
+      }
+      const hal = readFileSync("src/app/belajar/[tugas]/hasil/page.tsx", "utf8");
+      const kartu = readFileSync("src/components/siklus/HasilBersertifikasi.tsx", "utf8");
+      c.expect(/pengerjaanSaya\(state\.post_in_force\)/.test(hal), "the result page does not read pengerjaan_saya on the result in force");
+      c.expect(/kalimatDiakhiriGuru\(/.test(hal), "the result page does not build the «ended by your teacher» line");
+      c.expect((hal.match(/data-diakhiri-guru/g) ?? []).length >= 1 && /diakhiriGuru=\{/.test(hal) && /data-diakhiri-guru/.test(kartu),
+        "the line is not drawn under the decision in both branches (the page and HasilBersertifikasi)");
+      void t;
+      return c.verdict("hasil.diakhiri_guru in Daisy's words; said only for a teacher-ended, scored sitting with an end time, on the school's clock (WIB with none); drawn under the decision in both branches of the result page");
     },
   },
 ];
