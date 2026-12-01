@@ -4141,12 +4141,12 @@
     {
       "id": "ARC-C208",
       "runner": "static",
-      "proves": "AR-C row 2, Daisy's fix 2 (ARC-KATA «Row 2 fix 2», 0761b26e) on Sharon's ruling (a), red first, selftest/arc-c2.test.ts: the teacher's row says its verdict word first through mengajar.baris.putusan and siklus.putusan.*, by the sitting's bersertifikasi (pengajar.putusanBaris driven: Lulus, Belum lulus, Belum dapat ditentukan, Mencapai target, Belum mencapai target), the reason on its own line, an unreadable gate explained once by _arti; kelompokHasil carries the read's bersertifikasi; «di bawah target» gone from the teacher's row; Daisy's answers (5ed9f64f): the kind unknown shows the figure only (mengajar.baris.angka), a Pemetaan Awal known by type; the «Minta membaca lagi» list word first by berlaku_murid_kelas's bersertifikasi; the reports' objective cells keep «di bawah target»"
+      "proves": "AR-C row 2, Daisy's fix 2 (ARC-KATA «Row 2 fix 2», 0761b26e) on Sharon's ruling (a), red first, selftest/arc-c2.test.ts: the teacher's row says its verdict word first through mengajar.baris.putusan and siklus.putusan.*, by the sitting's bersertifikasi (pengajar.putusanBaris driven: Lulus, Belum lulus, Belum dapat ditentukan, Mencapai target, Belum mencapai target), the reason on its own line, an unreadable gate explained once by _arti; kelompokHasil carries the read's bersertifikasi; «di bawah target» gone from the teacher's row; Daisy's answers (5ed9f64f): the kind unknown shows the figure only (mengajar.baris.angka), a Pemetaan Awal known by type; the «Minta membaca lagi» list word first by berlaku_murid_kelas's bersertifikasi; the reports' objective cells keep «di bawah target» (reads the copy table and the teacher page's source)"
     },
     {
       "id": "ARC-C209",
       "runner": "app",
-      "proves": "AR-C row 2, Sharon's ruling (a) requirement, red first, selftest/arc-c2-app.test.ts: on the running app the teacher's record of the bootstrap learner says a certifying passed sitting in force «Lulus · n% (target m%)», a missed must-be-right question «Belum lulus · …» with «Soal penting belum tepat.» on its own line, and an overridden in-force sitting «Tidak dapat dihitung» with NO verdict word; C-RW1: the same sitting on a non-official channel with no override never reads «Tidak dapat dihitung» nor a verdict line"
+      "proves": "AR-C row 2, Sharon's ruling (a) requirement, red first, selftest/arc-c2-app.test.ts: on the running app the teacher's record of the bootstrap learner says a certifying passed sitting in force «Lulus · n% (target m%)», a missed must-be-right question «Belum lulus · …» with «Soal penting belum tepat.» on its own line, and an overridden in-force sitting «Tidak dapat dihitung» with NO verdict word; C-RW1: the same sitting on a non-official channel with no override never reads «Tidak dapat dihitung» nor a verdict line (reads the rendered html of the running app)"
     },
     {
       "id": "ARC-C210",
