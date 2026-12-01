@@ -19,7 +19,10 @@ import { bagianUlang, hasilTanpaPutusan, ketuntasan, type BagianUlang } from "@/
  * The Pemetaan Awal block's cards. Never a BACA_LAGI row: only a certifying sitting's map carries one, so a certifying
  * id fed to this block draws nothing (C-5 cond. 5(ii)). Beside a certifying result, no KUAT card.
  */
-export function kartuPemetaan(kartu: readonly ReadingMapCard[], disampingSertifikasi: boolean): ReadingMapCard[] {
+export function kartuPemetaan(kartu: readonly ReadingMapCard[], disampingSertifikasi: boolean, disampingLulus = false): ReadingMapCard[] {
+  // AR-C row 5, Sharon's R5-C ruling (a): beside a certifying result in force that PASSED, «Perlu dibaca» would read as a
+  // competing verdict (the cause of cond. 3), so the Pemetaan Awal draws nothing; beside «Belum lulus» its other cards stay
+  if (disampingSertifikasi && disampingLulus) return [];
   return kartu.filter((k) => k.tingkat !== "BACA_LAGI" && !(disampingSertifikasi && k.tingkat === "KUAT"));
 }
 

@@ -15,8 +15,9 @@ import { bacaLagiHasil, judulSaranPemetaan, judulSaranPenguasaan, kartuPemetaan 
  * (kartuPemetaan); with nothing left the block is not drawn at all, eyebrow included (Daisy 12:27Z). PetaBacaan draws
  * map.tingkat.arti under its cards, so it shows only while a tier mark does.
  */
-export function BlokPemetaan({ kartu, disampingSertifikasi, locale }: { kartu: readonly ReadingMapCard[]; disampingSertifikasi: boolean; locale: Locale }) {
-  const tampil = kartuPemetaan(kartu, disampingSertifikasi);
+export function BlokPemetaan({ kartu, disampingSertifikasi, disampingLulus = false, locale }: { kartu: readonly ReadingMapCard[]; disampingSertifikasi: boolean; disampingLulus?: boolean; locale: Locale }) {
+  // R5-C (Sharon (a)): the only other thing it learns of the Uji Penguasaan is whether that certifying result passed
+  const tampil = kartuPemetaan(kartu, disampingSertifikasi, disampingLulus);
   if (tampil.length === 0) return null;
   return (
     <section className="pin-sec" data-saran="pemetaan">

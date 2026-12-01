@@ -57,7 +57,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
   // map, so it lists exactly what the result page lists; a failed read draws nothing rather than a different state
   const [hasilUji, petaUji] = state.post_in_force ? await Promise.all([engine.outcome(db, state.post_in_force).catch(() => null), engine.readingMap(db, state.post_in_force).catch(() => [])]) : ([null, []] as [null, never[]]);
   // the section is drawn only when one of its blocks has something to say (each decides by its own pure rule)
-  const adaSaranAwal = kartuPemetaan(petaAwal, hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI").length > 0;
+  const adaSaranAwal = kartuPemetaan(petaAwal, hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI", hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true).length > 0;
   const adaSaranUji = bacaLagiHasil(hasilUji, petaUji, lessons).length > 0 && judulSaranPenguasaan(hasilUji?.percobaan_ke, locale) !== null;
 
   // The next unread lesson, which is what "continue" means here. The reading
@@ -149,7 +149,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
           <section className="pin-sec" data-peta-bab="">
             <h2>{s("siklus.peta_anda")}</h2>
             <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} />
-            <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} locale={locale} />
+            <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} disampingLulus={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true} locale={locale} />
           </section>
         ) : null}
 
