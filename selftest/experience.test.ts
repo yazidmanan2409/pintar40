@@ -2309,7 +2309,9 @@ export const experienceTests: SelfTest[] = [
       // (the words are in hle.ts, L117-S01)
       // MOVED TO 319, AR-C row 1: one rule for the result in force (20270128160000): no brand or copy change in the
       // migration (a helper and my_cycle_state's two appended columns; RESTATED, AR-C)
-      c.expect(migrations.length === 319, `${migrations.length} migrations; the frozen baseline has 319`);
+      // MOVED TO 320, AR-C row 4: the learner is told when it ended (20270128170000): no brand or copy change in the
+      // migration (pengerjaan_saya gains berakhir_pada; the words are in hle.ts, ARC-C401)
+      c.expect(migrations.length === 320, `${migrations.length} migrations; the frozen baseline has 320`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
