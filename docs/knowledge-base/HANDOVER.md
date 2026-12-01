@@ -6,7 +6,7 @@
 
 | | Where | State |
 |---|---|---|
-| **main** | `MAINSHA` (PR #48, the scanner correction; PR #45, Daisy's H pages, at `fe52bee1`) | ci green. Code, migrations, CI and skills: always read main |
+| **main** | `8d4a0bfa` (PR #48, the scanner correction; PR #45, Daisy's H pages, at `fe52bee1`) | ci green. Code, migrations, CI and skills: always read main |
 | **staging** | `pintar-staging`, migration 318 (`20270128150000`) | AR-B closed on staging. Synthetic data only |
 | **production** | `pintar-prod`, migration **111** | **Untouched.** Every promotion needs the owner's separate authorisation, and gate PR-22 is open |
 

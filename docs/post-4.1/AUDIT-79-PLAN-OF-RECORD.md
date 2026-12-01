@@ -824,3 +824,4 @@ Bob paces the work. The usage allowance is shared by every session.
   - **preflight.sh: RUN GREEN.** Suite 1535/0, with 1 justified skip (F01-R04, which is green only in CI). Plants 195/195; redcase PASS.
   - **crawl.mjs journeys: GREEN** on the third attempt. 14 personas, broken=0; axe found 54 screens clean. The two local fixes (Mailpit ports; linking Playwright, which ran 1.63.0 rather than the pinned 1.55.0) are in §9a. Two refusals were recorded, not judged.
   - **What remains for gap 2:** the F §2 amendment (Second Eye with Z-UX), then a re-run from zero. The §9a notes ride the next consolidation.
+- **21:03Z: #48 merged** at da034393 (19/19 green, clean; Sharon PASS re-reviewed) as merge commit **8d4a0bfa** on main, under the owner's approval of the narrowly scoped scanner correction (KB-E ii). The additional workflow change stays deferred until there is demonstrated need.
