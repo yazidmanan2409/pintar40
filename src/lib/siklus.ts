@@ -455,6 +455,9 @@ export function barisLangkah(p: Posisi, semuaDibaca: boolean): string | null {
     if (p.penguasaan === "siap" && semuaDibaca) return "siklus.siap.arti";
     return null;
   }
+  // AR-C row 5, Daisy R5-A: the map's intro (and the L-46 line) belong to the reading steps only; «Selesai» (HASIL) is
+  // its heading and button, and before the Pemetaan Awal (PEMETAAN) there is no map to speak of
+  if (p.langkah !== "PETA" && p.langkah !== "PELAJARAN") return null;
   return semuaDibaca ? "siklus.siap.arti" : "map.intro";
 }
 

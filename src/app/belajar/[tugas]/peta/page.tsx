@@ -58,9 +58,11 @@ export default async function Peta({ params }: { params: Promise<{ tugas: string
           ← {s("cycle.title")}
         </Link>
         <div className="pin-head">
-          <p className="pin-eyebrow">{s("pretest.done")}</p>
+          {/* AR-C row 5, Daisy R5-B: the eyebrow and the intro speak of the Pemetaan Awal's cards, so they are drawn only while
+              its block draws some; the h1 stays */}
+          {adaPetaAwal ? <p className="pin-eyebrow">{s("pretest.done")}</p> : null}
           <h1 className="pin-h1">{s("map.title")}</h1>
-          <p className="pin-intro">{s("map.intro")}</p>
+          {adaPetaAwal ? <p className="pin-intro">{s("map.intro")}</p> : null}
         </div>
 
         <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} />

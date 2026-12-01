@@ -252,7 +252,8 @@ export const arcC5Tests: SelfTest[] = [
         const f: string[] = [];
         const kepala = /<div className="pin-head">([\s\S]*?)<\/div>/.exec(k)?.[1] ?? "";
         if (!/<h1 className="pin-h1">\{s\("map\.title"\)\}<\/h1>/.test(kepala)) f.push("the h1 (map.title) is not drawn unconditionally");
-        const gated = /\{adaPetaAwal \? \(?\s*<>([\s\S]*?)<\/>\s*\)? : null\}/.exec(kepala)?.[1] ?? "";
+        // every piece drawn under adaPetaAwal (the eyebrow above the h1, the intro below it)
+        const gated = [...kepala.matchAll(/\{adaPetaAwal \? (?:\(\s*)?([\s\S]*?)(?:\s*\))? : null\}/g)].map((m) => m[1]).join("\n");
         for (const key of ["pretest.done", "map.intro"]) {
           const semua = (kepala.match(new RegExp(`s\\("${key.replace(".", "\\.")}"\\)`, "g")) ?? []).length;
           const dalam = (gated.match(new RegExp(`s\\("${key.replace(".", "\\.")}"\\)`, "g")) ?? []).length;
