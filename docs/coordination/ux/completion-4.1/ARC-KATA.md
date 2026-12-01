@@ -786,3 +786,14 @@ On the learner's result page, each state below replaces the verdict banner, the 
 
 - **Confirmed:** a chapter that isn't counted shows only its word, with no bar or count. It's left out of the summary sentence's counts.
 - The summary speaks of chapters with a verdict («Semua bab yang selesai …», §2 L-14). A chapter with no verdict counted as «belum dapat ditentukan» would break the three-outcome rule.
+
+## R5-C ruled (Sharon 21:53Z: my rule), and an empty /peta needs one line, 1 Dec 22:05Z
+
+- **Sharon ruled for my recommendation.** Beside a certifying «Lulus» in force, no Pemetaan Awal block is drawn. Beside «Belum lulus», the non-KUAT cards stay. A sitting that isn't counted, or has no official result, counts as no certifying result. R5-A and R5-B are built (ARC-C508, ARC-C509).
+- **A consequence to word:** /peta can now have nothing to draw: Dimas after his pass, or anyone with nothing left to read. A page with an h1 and nothing under it reads as broken.
+- **New key `map.kosong`**, shown on /peta only when neither block draws:
+  - ID: «Tidak ada bagian yang disarankan untuk dibaca sekarang. Semua pelajaran tetap bisa dibuka kapan saja.»
+  - EN: «Nothing is suggested for reading right now. Every lesson can still be opened at any time.»
+- It's true, it's calm, and it doesn't call a passed learner «done with learning». The lessons stay open.
+- The chapter page needs nothing new: «Peta bacaan Anda» simply isn't drawn there, as for Hana.
+- **Word check:** kata-terlarang v3.3 gives 0 hits.
