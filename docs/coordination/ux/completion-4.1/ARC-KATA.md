@@ -651,3 +651,23 @@ This replaces my R3-D player wording, which assumed nothing was still sending. E
 - **The words are fine together:** «sedang dikirim» says what is happening, and «luring … saat tersambung lagi» says why it's waiting.
 
 **Verdict:** row 3 PASSES as soon as g1-antre-kirim at 390 and 320 shows R3-E, with r17 green. Nothing else needs recapturing.
+
+## Row 3 PASS (`2764702c`, code `060d2bba`), 1 Dec 12:25Z
+
+- **R3-E:** g1-antre-kirim at 390 and 320 puts the offline note on its own full-width row under the status line, in three lines at 320. The disabled buttons sit on the row below. HASIL.txt is all PASS.
+- **Row 3 words and screens: PASS.** It closes with r18 green.
+
+## Row 5 pre-review: two answers (the build session 12:16Z)
+
+**1. The eyebrows are §8's «Saran dari …», not «Dari …».**
+- «Saran» tells the learner it's a suggestion and not a judgement. That's the point of C-5 for a learner who just read «Belum lulus».
+- The record can say «Dari»; the screen says «Saran dari Pemetaan Awal» / «Saran dari Uji Penguasaan, Kesempatan ke-{n}».
+
+**2. KUAT on /peta, and `map.tingkat.arti`:**
+- **/peta counts as «beside a certifying result»** once the chapter has a certifying Uji Penguasaan result in force. From then on, the Pemetaan Awal block shows no «Sudah kuat». The cards keep their reading order.
+  - A learner told «Belum lulus» and then «Sudah kuat» for the same objective hears two contradictory things.
+  - Before any certifying result, KUAT stays as it is.
+- **`map.tingkat.arti` follows what's on the screen:**
+  - it stays while any tier mark (any `map.tier.*`) is still shown in that block;
+  - it goes when no tier mark is shown, since there's nothing left to explain;
+  - it never sits under a block with no tier marks.
