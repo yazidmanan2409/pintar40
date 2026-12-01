@@ -26,3 +26,9 @@
 - **a2701206 → 9476fc1e** (the API's PR head, read ~16:40Z): DEV-SETUP was restored, the author's corrected version (+159). F §2 points to it, and INVENTORY was adjusted.
   - **DEV-SETUP scan:** the only URL is a local `postgresql://postgres@localhost:55432`, with no password. Env names only, plus synthetic CI constants by name. «It never prints a key.»
 - **PASS on 9476fc1e. required: ci green on 9476fc1e, read from the API.** a2701206, which Bob asked about, is not the PR's head; the PASS covers it too, as an ancestor whose content is reviewed above.
+
+## PR #47 brought up to date: b2c0e4143adc17c02a131272cedb8d8b479f52b9, a main-merge only; the PASS carries (2026-12-01 ~16:50Z)
+- **Parents:** 9476fc1e (my PASS) and 905dc690 (main, with #46 merged). The API confirms #47's head is b2c0e414.
+- **`git diff 9476fc1e b2c0e414 -- . ':!docs/coordination/reviews/sharon'` is empty.** The only additions are #46's files, which are already on main, and the review-records tree is identical to main's.
+- **#47 contains #44** (it was built on #44's branch), so merging it lands #44's passed content too.
+- **required: ci green on b2c0e414, read from the API.**
