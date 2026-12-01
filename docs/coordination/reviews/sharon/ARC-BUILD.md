@@ -199,3 +199,53 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
   - **Where:** in 319, amended in place, since it is still undeployed and the pin assertion lives there. The new sha comes to me the hour it exists.
 - **Red first:** the pinned case (attempt 1 FINALIZED, then the retake open), the overridden-in-force case, and a reader with no role over the class (nothing returned).
 - **For staging,** the BEFORE/AFTER gain this read's grants (absent → auth t / anon f) and its registry row. I'll redraft with the new sha.
+
+## 319 amended (sha256 `292bad4a7acbe2598a763ab0b93f0fab9a9f1581e0fd7f48725f4790f36fd645`, local commit 958a559e): the design is met; the staging step redrafted again (2026-12-01 ~01:35Z)
+- **(a) is MET as ruled:** `post_percobaan_ke smallint` is the ninth column, asserted, and named in the registry note.
+- **(b) is MET as ruled:**
+  - `berlaku_murid_kelas(p_class, p_learner)` returns `(assessment_assignment_id, mode, session_id, percobaan_ke, berlaku)`, one row per FINALIZED sitting. **No scores, reasons or flags.**
+  - Its authorisation is copied from `tujuan_belum_tercapai` (20270123130000).
+  - SECURITY DEFINER with a pinned path, revoke public and anon, grant authenticated, registry STAFF / CAPABILITY / CAN_VIEW_LEARNER_RESULT, and the exact shape is asserted.
+  - **The callers are exactly three, asserted, with a planted fourth found.**
+- **The red and green cases, from the builder's runs:**
+  - **The pinned case:** the open retake is not listed, and attempt 1 stays `berlaku`.
+  - **The overridden in-force case:** attempt 2 is `berlaku`, and **attempt 1 is never promoted.**
+  - **The learner, with no role:** nothing returned.
+  - Red at 63f29709 against the old 319; green on 958a559e.
+- **The builder's question, ARC-C102's «no caller restates the rule»: widen it, precisely.**
+  - The rule being protected is **the choice** of the in-force sitting, not the filter `status = 'FINALIZED'`.
+  - So for all three callers, assert that **none chooses a sitting of its own:** no `order by … finalized_at … limit 1`, and no `distinct on` over sittings with a finalized ordering. The in-force choice must come from `sesi_berlaku` alone.
+  - `berlaku_murid_kelas`'s `status = 'FINALIZED'` listing filter is **allowed**.
+  - A plant (a `limit 1` choice added to `berlaku_murid_kelas`) must be caught.
+- **The step 0 / BEFORE / AFTER is redrafted for 292bad4a.** It is still DDL plus registry metadata: an updated note on `my_cycle_state`, and a new row for `berlaku_murid_kelas`. No learner data.
+
+```sql
+-- 319 (292bad4a), BEFORE and AFTER (read-only)
+select p.proname,
+       has_function_privilege('authenticated', p.oid, 'execute') as auth_exec,
+       has_function_privilege('anon', p.oid, 'execute') as anon_exec,
+       has_function_privilege('service_role', p.oid, 'execute') as service_exec,
+       pg_get_function_result(p.oid) as result_cols,
+       p.prosrc like '%my_learning_history%' as reads_history,
+       p.prosrc like '%sesi_berlaku%' as calls_helper,
+       p.prosecdef as definer
+  from pg_proc p
+ where p.pronamespace = 'public'::regnamespace
+   and p.proname in ('my_cycle_state','hasil_belajar_sesi_orang','sesi_berlaku','berlaku_murid_kelas')
+ order by 1;
+select function_name, exposure, authorization_kind, authorization_requirement, length(note) as note_len
+  from public.client_rpc_registry where function_name in ('my_cycle_state','berlaku_murid_kelas') order by 1;
+```
+
+- **Expected BEFORE:**
+  - **`my_cycle_state`:** t / f, **six** columns, `reads_history` t;
+  - **`hasil_belajar_sesi_orang`:** f / f / f;
+  - **`sesi_berlaku` and `berlaku_murid_kelas`:** absent;
+  - the registry has the `my_cycle_state` row only.
+- **Expected AFTER:**
+  - **`my_cycle_state`:** t / f, **nine** columns ending `pre_in_force`, `post_in_force`, `post_percobaan_ke`; `reads_history` t; `calls_helper` t;
+  - **`hasil_belajar_sesi_orang`:** f / f / f, `calls_helper` t;
+  - **`sesi_berlaku`:** present, f / f / f, definer f;
+  - **`berlaku_murid_kelas`:** present, auth t / anon f, definer t, `calls_helper` t, result `(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean)`;
+  - **the registry:** both rows, with `berlaku_murid_kelas` as STAFF / CAPABILITY / CAN_VIEW_LEARNER_RESULT, and `my_cycle_state`'s exposure and authorisation unchanged.
+- **The sha is verified against the pushed file** when 958a559e lands.
