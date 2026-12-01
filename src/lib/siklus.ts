@@ -288,9 +288,23 @@ export function statusKey(p: Posisi): string {
     case "PEMETAAN": return "siklus.di.pemetaan";
     case "PETA": return "siklus.di.peta";
     case "PELAJARAN": return "siklus.di.pelajaran";
-    case "PENGUASAAN": return p.penguasaan === "berjalan" ? "siklus.di.penguasaan_berjalan" : "siklus.di.penguasaan";
+    case "PENGUASAAN":
+      switch (p.penguasaan) {
+        case "berjalan": return "siklus.di.penguasaan_berjalan";
+        case "dikumpulkan": return "siklus.di.penguasaan_dikumpulkan";
+        case "berakhir": return "siklus.di.penguasaan_berakhir";
+        default: return "siklus.di.penguasaan";
+      }
     case "HASIL": return "siklus.di.hasil";
   }
+}
+
+/** AR-C row 3 (Daisy 2536d42f): the line under a step's heading, for a state with no button to say what happens next. */
+export function artiKey(p: Posisi): string | null {
+  if (p.langkah !== "PENGUASAAN") return null;
+  if (p.penguasaan === "dikumpulkan") return "siklus.di.penguasaan_dikumpulkan_arti";
+  if (p.penguasaan === "berakhir") return "siklus.di.penguasaan_berakhir_arti";
+  return null;
 }
 
 /**

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { t, format, type HleEvent, type Locale, type Persona } from "@/lib/hle";
-import { statusKey, type Posisi } from "@/lib/siklus";
+import { statusKey, artiKey, type Posisi } from "@/lib/siklus";
 import JejakSiklus from "./JejakSiklus";
 
 /**
@@ -47,6 +47,7 @@ export default function PanelLanjut({
           ? ` — ${format.number(posisi.pelajaranSelesai, locale)} ${s("siklus.dari")} ${format.number(posisi.pelajaranTotal, locale)} ${s("siklus.selesai_n")}`
           : ""}
       </h2>
+      {artiKey(posisi) ? <p className="pin-sub" data-arti-langkah="">{s(artiKey(posisi) as HleEvent)}</p> : null}
       <JejakSiklus posisi={posisi} locale={locale} />
       {catatan ? <p data-catatan-bab="">{catatan}</p> : null}
       <div className="pin-actions">

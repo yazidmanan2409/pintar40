@@ -1517,6 +1517,10 @@ export type HleEvent =
   | "siklus.di.pelajaran"
   | "siklus.di.penguasaan"
   | "siklus.di.penguasaan_berjalan"
+  | "siklus.di.penguasaan_dikumpulkan"
+  | "siklus.di.penguasaan_dikumpulkan_arti"
+  | "siklus.di.penguasaan_berakhir"
+  | "siklus.di.penguasaan_berakhir_arti"
   | "siklus.di.hasil"
   | "siklus.dari"
   | "siklus.selesai_n"
@@ -6103,6 +6107,11 @@ const table: Table = {
   "siklus.di.penguasaan": { default: "Siap untuk Uji Penguasaan", en: "Ready for the Mastery Check" },
   // AR-C row 3, L-64 (ARC-KATA §7): a begun Uji Penguasaan is never «Siap untuk»
   "siklus.di.penguasaan_berjalan": { default: "Uji Penguasaan sedang berjalan", en: "The Mastery Check is in progress" },
+  // AR-C row 3 (Daisy, ARC-KATA «Row 3: two more step states», 2536d42f): a short heading and a line under it; no verdict word
+  "siklus.di.penguasaan_dikumpulkan": { default: "Uji Penguasaan sudah dikumpulkan", en: "The Mastery Check is handed in" },
+  "siklus.di.penguasaan_dikumpulkan_arti": { default: "Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.", en: "Its result is being prepared. You don't need to do anything." },
+  "siklus.di.penguasaan_berakhir": { default: "Uji Penguasaan sudah berakhir", en: "The Mastery Check has ended" },
+  "siklus.di.penguasaan_berakhir_arti": { default: "Tanyakan langkah berikutnya kepada guru Anda.", en: "Ask your teacher what comes next." },
   "siklus.di.hasil": { default: "Selesai", en: "Finished" },
   "siklus.dari": { default: "dari", en: "of" },
   "siklus.selesai_n": { default: "selesai", en: "finished" },
