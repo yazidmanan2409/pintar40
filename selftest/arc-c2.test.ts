@@ -23,6 +23,13 @@
  *             attempt's own ordinal, never its id) and {n} from the result in force's percobaan_ke, rendering neither
  *             placeholder raw; Hasil Belajar's chapter row and the teacher's learner page, which have no ordinals, say
  *             hasil.ulang_berjalan_ringkas in Daisy's words; no surface still draws hasil.ulang_berjalan without numbers.
+ *   ARC-C204  §4, the teacher's attempts (Daisy's ARC-KATA §4; L-43, L-55; Sharon's ruling (b) and L-134): the teacher's
+ *             record reads berlaku_murid_kelas and groups each Uji Penguasaan by it (pengajar.kelompokHasil, pure, driven
+ *             here): the sitting in force first («Hasil yang berlaku»), earlier attempts folded under «Kesempatan
+ *             sebelumnya ({n})», each «Kesempatan ke-{n}»; with a retake open, attempt 1 is in force; an overridden
+ *             sitting in force (no learner.result row) stays the one in force, read «Tidak dapat dihitung», and never
+ *             promotes an earlier attempt; a failed read groups nothing (the rows as before, no claim of which is in
+ *             force); «Minta membaca lagi» only on the row in force.
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -172,6 +179,55 @@ export const arcC2Tests: SelfTest[] = [
         c.expect(/hasil\.ulang_berjalan_ringkas/.test(src) && !/"hasil\.ulang_berjalan"/.test(src), `${f} does not say hasil.ulang_berjalan_ringkas (it has no ordinals), or still draws the numbered sentence`);
       }
       return c.verdict("the numbered sentence on the result page with both ordinals from the database; the short one, in Daisy's words, where there are none");
+    },
+  },
+  {
+    id: "ARC-C204",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const baca = (f: string) => { try { return buang(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
+      const kata = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
+      for (const [k, id, en] of [["mengajar.kesempatan.berlaku", "Hasil yang berlaku", "Result in force"],
+        ["mengajar.kesempatan.sebelumnya", "Kesempatan sebelumnya ({n})", "Earlier attempts ({n})"],
+        ["hasil.percobaan_ke", "Kesempatan ke-{n}", "Attempt {n}"]] as const) {
+        const w = kata(k);
+        c.expect(w.default === id && w.en === en, `${k} reads «${w.default}» / «${w.en}»; Daisy's §4: «${id}» / «${en}»`);
+      }
+      type Baris = { assessment_assignment_id: string; mode: string; session_id: string; percobaan_ke: number | null; berlaku: boolean };
+      type Kelompok = { tugas: string; berlaku: { sesi: string; percobaanKe: number | null; tidakDihitung?: boolean }; sebelumnya: Array<{ sesi: string; percobaanKe: number | null }> };
+      const ajar = await import("../src/lib/pengajar").catch(() => null) as null | { kelompokHasil?: (d: unknown[], b: Baris[] | null) => { uji: Kelompok[]; lain: Array<{ sesi: string }> } };
+      const kelompokHasil = ajar?.kelompokHasil;
+      if (c.expect(typeof kelompokHasil === "function", "pengajar.kelompokHasil (the teacher's grouping by the result in force) is missing") && kelompokHasil) {
+        const h = (sesi: string, mode = "POST_TEST") => ({ sesi, mode, penguasaan: 0.5, judul: "Uji", batas: 0.6, dihitungUlang: false, asli: null, alasan: null, gerbang: true });
+        const b = (session_id: string, percobaan_ke: number, berlaku: boolean, mode = "POST_TEST", aa = "A"): Baris => ({ assessment_assignment_id: aa, mode, session_id, percobaan_ke, berlaku });
+        const ringkas = (r: { uji: Kelompok[]; lain: Array<{ sesi: string }> }) =>
+          r.uji.map((k) => `${k.tugas}:${k.berlaku.sesi}/${k.berlaku.percobaanKe}${k.berlaku.tidakDihitung ? "!" : ""}[${k.sebelumnya.map((x) => `${x.sesi}/${x.percobaanKe}`).join(",")}]`).join(";")
+          + `|${r.lain.map((x) => x.sesi).join(",")}`;
+        const kasus: Array<[unknown[], Baris[] | null, string, string]> = [
+          [[h("u1"), h("u2"), h("p1", "PRE_TEST")], [b("u2", 2, true), b("u1", 1, false)], "A:u2/2[u1/1]|p1", "two finalised attempts: attempt 2 in force, attempt 1 folded under it; the Pemetaan Awal as before"],
+          [[h("u1")], [b("u1", 1, true)], "A:u1/1[]|", "THE PINNED CASE, a retake open: attempt 1 is in force, nothing folded"],
+          [[h("u1")], [b("u2", 2, true), b("u1", 1, false)], "A:u2/2![u1/1]|", "L-134, the overridden sitting in force (no learner.result row): it stays in force, «Tidak dapat dihitung», and attempt 1 is never promoted"],
+          [[h("u1"), h("u2")], null, "|u1,u2", "the read failed: nothing is grouped or called in force; the rows as before"],
+          [[h("u1"), h("x9")], [b("u1", 1, true)], "A:u1/1[]|x9", "a result the read does not list (another class) stays a plain row"],
+        ];
+        for (const [d, br, mau, apa] of kasus) {
+          let dapat = "";
+          try { dapat = ringkas(kelompokHasil(d, br)); } catch (e) { dapat = `threw ${(e as Error).message}`; }
+          c.expect(dapat === mau, `${apa}: «${dapat}» (expected «${mau}»)`);
+        }
+      }
+      const ajarSrc = baca("src/lib/pengajar.ts");
+      c.expect(/c\.rpc\("berlaku_murid_kelas", \{ p_class: kelasId, p_learner: orang \}\)/.test(ajarSrc) && /kelompok: kelompokHasil\(/.test(ajarSrc),
+        "the teacher's record does not read berlaku_murid_kelas, or does not group by it");
+      const murid = baca("src/app/mengajar/[kelas]/murid/[orang]/page.tsx");
+      c.expect(/data-hasil-berlaku=""[\s\S]{0,300}mengajar\.kesempatan\.berlaku/.test(murid), "the teacher's page does not label the row in force «Hasil yang berlaku»");
+      c.expect(/<details[^>]*data-kesempatan-sebelumnya=""[\s\S]{0,300}mengajar\.kesempatan\.sebelumnya"\)\.replace\("\{n\}"/.test(murid), "earlier attempts are not folded under «Kesempatan sebelumnya ({n})»");
+      c.expect((murid.match(/hasil\.percobaan_ke/g) ?? []).length >= 2, "the in-force row and the earlier attempts do not each say «Kesempatan ke-{n}»");
+      c.expect(/k\.berlaku\.tidakDihitung \?[\s\S]{0,300}mengajar\.baris\.tidak_dihitung/.test(murid), "an overridden sitting in force is not read «Tidak dapat dihitung»");
+      c.expect(/barisHasil\(h, true\)/.test(murid) && /barisHasil\(x, false\)/.test(murid) && /const barisHasil = \(h: [^)]*, minta: boolean\)/.test(murid)
+        && /minta && h\.mode === "POST_TEST"/.test(murid),
+        "«Minta membaca lagi» is not offered on the row in force only (earlier attempts drawn with minta=false)");
+      return c.verdict("the teacher's attempts grouped by the database's in-force mark: in force first, earlier folded, each numbered; an overridden sitting in force never promotes an earlier one; a failed read claims nothing; «Minta membaca lagi» on the row in force only");
     },
   },
 ];
