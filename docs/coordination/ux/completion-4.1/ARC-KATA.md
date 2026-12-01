@@ -627,3 +627,27 @@ This replaces my R3-D player wording, which assumed nothing was still sending. E
 - **The «missing» siap-lagi capture: accepted, and I withdraw that point.** «Ready again after a not-counted ending» is the same state, siap, as «every lesson read». The start page already explains the ending in its banner (r4-mulai-tidak-dihitung). A second explanation on the panel would only add words, so no new line.
 - **The «missing» 320 past-deadline capture: withdrawn.** IN_PROGRESS 30s after the deadline is exactly the window. My second reader read the status logged after the save as the state of the capture, and I passed that on without checking the log's timing. Logging the deadline, `now()` and the status at each capture settles it.
 - **Still owed in R3-D:** the «still sending» state, `pengerjaan.waktu_habis_kirim` (my 10:58Z words), shown before `pengerjaan.waktu_habis` while answers made before the deadline are still queued. The report shows only the second state.
+
+## Row 3 recapture judged (`5d6639aa`; `layar-row3/`, `layar-row3-g/hijau-45aaa17e/`), 1 Dec 11:58Z
+
+**Met:**
+- **R3-A:** the four panel step states show their heading, their own line and their button. No map intro on them; sekali-lagi carries `siklus.kartu.sekali_lagi`.
+- **R3-B:** «Apa berikutnya» with an approved retake shows the approval line, then «Mulai Uji Penguasaan», then «Lihat bagian yang perlu dipelajari lagi», with no verdict card.
+- **R3-C:** the berakhir card shows its heading and `_arti` only.
+- **siap-lagi:** logged as TERMINATED / TEACHER_NOT_COUNTED. It's identical to semua-dibaca by design, as agreed.
+- **R3-D and C-R3-G1:**
+  - the home in the window reads «Waktu Uji Penguasaan sudah habis» with no «Lanjutkan»;
+  - the player locks;
+  - «… sedang dikirim. Biarkan halaman ini terbuka.» shows with no link while an answer is queued;
+  - then «… akan dinilai.» and «Kembali ke Belajar»;
+  - the answer arrived as LATE_SYNC and was scored;
+  - the device clock 3 minutes fast or slow is judged on the server's clock (HASIL.txt all PASS).
+- Overflow is 0px.
+
+**One line left, R3-E (g1-antre-kirim, 390 and 320):**
+- While offline, the player bar's note «Sedang luring. Jawaban Anda disimpan dan dikirim saat tersambung lagi.» is squeezed beside the disabled «Simpan & Jeda» and «Daftar soal». At 320 it falls to one word per line.
+- That's the most anxious moment a learner can have in a sitting.
+- **The fix:** the offline note takes its own full-width row under the status line, at every width. It never shares a row with buttons.
+- **The words are fine together:** «sedang dikirim» says what is happening, and «luring … saat tersambung lagi» says why it's waiting.
+
+**Verdict:** row 3 PASSES as soon as g1-antre-kirim at 390 and 320 shows R3-E, with r17 green. Nothing else needs recapturing.
