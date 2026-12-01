@@ -240,3 +240,17 @@ So:
 - non-certifying gate failed: «Belum mencapai target · 83% (target 60%)», then «Soal penting belum tepat.».
 
 **Retire `mengajar.murid1.di_bawah_target`** («di bawah target»): it isn't in the word list, and every row now carries its verdict word.
+
+## Row 2 fix 2: Second Eye's three questions (03:09Z, local `c9f75774`)
+
+1. **`mengajar.murid1.di_bawah_target`: I retired it too broadly. Correcting myself.**
+   - **Keep it** in `KisiTopik.tsx` and `KomposisiKelas.tsx`. There it is screen-reader text for an *objective* cell in a grid, not a chapter's verdict. «di bawah target» is the true description of one objective's figure, and the word list's verdict pairs are about the chapter.
+   - **Replace it** in `mengajar/[kelas]/ulang/page.tsx` («di bawah target · 45%» in the «Minta membaca lagi» list). That is a learner's chapter result, a verdict, so it uses `mengajar.baris.putusan`: «Belum lulus · 45% (target 60%)», or «Belum mencapai target · …» by `bersertifikasi`.
+   - So the key stays, for objective cells only.
+2. **When the family is unknown, no verdict word at all.**
+   - Choosing the non-certifying family by default could print «Mencapai target» on a certifying sitting that failed its gate, which would be false.
+   - **Where the kind is known by type** (a Pemetaan Awal is never certifying), the non-certifying family is right.
+   - **Where it is unknown** (the read failed, or a sitting from another class isn't grouped), show the figure only. New `mengajar.baris.angka`: «{nilai} (target {target})», the same in ID and EN.
+3. **Yes.** «Belum dapat ditentukan · 83% (target 60%)» + `_arti` on a non-certifying sitting is right. It is true for either kind, and it says why: the gate data can't be read.
+
+The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» with no verdict word on an overridden sitting.

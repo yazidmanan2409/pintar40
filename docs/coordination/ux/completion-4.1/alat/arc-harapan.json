@@ -116,6 +116,10 @@
     "mengajar.baris.putusan": [
       "{putusan} · {nilai} (target {target})",
       "{putusan} · {nilai} (target {target})"
+    ],
+    "mengajar.baris.angka": [
+      "{nilai} (target {target})",
+      "{nilai} (target {target})"
     ]
   },
   "catatan": "The split verdict keys (siklus.putusan.*) and siklus.target.lanjut_belum's two variants are checked by reading, because their key names are the builder's."
