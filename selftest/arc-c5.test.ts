@@ -23,6 +23,12 @@
  *             («Mulailah dari kartu paling atas …», map.intro, barisLangkah) is drawn only when the Pemetaan Awal block
  *             itself draws cards (adaSaranAwal), never because the map is non-empty while its cards are hidden beside a
  *             certifying result.
+ *   ARC-C508  Daisy R5-A («Row 5 captures judged», 21:46Z): the map's intro belongs to the reading steps only (R3-A), and
+ *             «Selesai» is not one: barisLangkah says nothing on the HASIL step (nor on PEMETAAN), executed; on «Selesai»
+ *             the step card is its heading and button, as Hana's. ARC-C507's «while the block draws cards» stays.
+ *   ARC-C509  Daisy R5-B: on /peta the eyebrow (pretest.done, «Pemetaan selesai…») and the intro (map.intro) belong to the
+ *             Pemetaan Awal block: drawn only while it draws cards (adaPetaAwal); the h1 stays. Read from source; a plant
+ *             (the header as built at 3b8d047e) is caught.
  *   (ARC-C506, D5-1, runs the app: selftest/arc-c5-app.test.ts.)
  */
 import { spawnSync } from "node:child_process";
@@ -30,6 +36,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
 import { telling, type HleEvent } from "../src/lib/hle";
+import * as siklus from "../src/lib/siklus";
 
 const BAB = "src/app/belajar/[tugas]/page.tsx";
 const PETA = "src/app/belajar/[tugas]/peta/page.tsx";
@@ -215,6 +222,53 @@ export const arcC5Tests: SelfTest[] = [
       c.expect(/const adaSaranAwal = kartuPemetaan\(petaAwal, hasilUji\?\.bersertifikasi === true && hasilUji\?\.keadaan === "RESMI"\)\.length > 0;/.test(src),
         "adaSaranAwal is not the Pemetaan Awal block's own rule (kartuPemetaan with the same «beside» flag)");
       return c.verdict("the step card speaks of the map's cards only while the Pemetaan Awal block draws them");
+    },
+  },
+{
+    id: "ARC-C508",
+    run: async () => {
+      const c = new Checks();
+      const P = (langkah: string): siklus.Posisi =>
+        ({ langkah, indeks: 4, pelajaranSelesai: 3, pelajaranTotal: 3, selesai: langkah === "HASIL" } as unknown as siklus.Posisi);
+      const kasus: Array<[string, boolean, string | null]> = [
+        ["HASIL", false, null], ["HASIL", true, null], ["PEMETAAN", false, null],
+        ["PETA", false, "map.intro"], ["PELAJARAN", false, "map.intro"], ["PELAJARAN", true, "siklus.siap.arti"],
+      ];
+      for (const [l, semua, mau] of kasus) {
+        const dapat = siklus.barisLangkah(P(l), semua);
+        c.expect(dapat === mau, `R5-A: barisLangkah on ${l} (every lesson read: ${semua}) says ${dapat}, expected ${mau}`);
+      }
+      return c.verdict("the step card's line: the map's intro or the L-46 line on the reading steps only; nothing on «Selesai» or before the Pemetaan Awal");
+    },
+  },
+  {
+    id: "ARC-C509",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      let src = "";
+      try { src = readFileSync(join(repoRoot, PETA), "utf8"); } catch { /* reported */ }
+      if (!c.expect(src.length > 0, `${PETA} is missing`)) return c.verdict("");
+      const salah = (k: string): string[] => {
+        const f: string[] = [];
+        const kepala = /<div className="pin-head">([\s\S]*?)<\/div>/.exec(k)?.[1] ?? "";
+        if (!/<h1 className="pin-h1">\{s\("map\.title"\)\}<\/h1>/.test(kepala)) f.push("the h1 (map.title) is not drawn unconditionally");
+        const gated = /\{adaPetaAwal \? \(?\s*<>([\s\S]*?)<\/>\s*\)? : null\}/.exec(kepala)?.[1] ?? "";
+        for (const key of ["pretest.done", "map.intro"]) {
+          const semua = (kepala.match(new RegExp(`s\\("${key.replace(".", "\\.")}"\\)`, "g")) ?? []).length;
+          const dalam = (gated.match(new RegExp(`s\\("${key.replace(".", "\\.")}"\\)`, "g")) ?? []).length;
+          if (semua !== 1 || dalam !== 1) f.push(`${key} is drawn ${semua} time(s) in the header, ${dalam} of them only while the Pemetaan Awal block draws cards (adaPetaAwal)`);
+        }
+        return f;
+      };
+      const f = salah(kode(src));
+      c.expect(f.length === 0, `R5-B: /peta's header: ${f.join("; ")}`);
+      const tanam = salah(`<div className="pin-head">
+          <p className="pin-eyebrow">{s("pretest.done")}</p>
+          <h1 className="pin-h1">{s("map.title")}</h1>
+          <p className="pin-intro">{s("map.intro")}</p>
+        </div>`);
+      c.expect(tanam.length > 0, "R5-B plant: the header as built at 3b8d047e passes the check");
+      return c.verdict("/peta's eyebrow and intro are drawn only while the Pemetaan Awal block draws cards; the h1 stays; the plant (the header as built) is caught");
     },
   },
 ];

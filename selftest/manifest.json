@@ -4340,6 +4340,16 @@
       "proves": "AR-C row 5, found on Daisy's captures (the J3 world), red first, selftest/arc-c5.test.ts reads the source of the chapter page: the step card's line about the map's cards (map.intro via barisLangkah) is drawn only while the Pemetaan Awal block draws cards (adaSaranAwal, kartuPemetaan with the same «beside» flag), never over hidden cards beside a certifying result"
     },
     {
+      "id": "ARC-C508",
+      "runner": "static",
+      "proves": "AR-C row 5, Daisy R5-A (21:46Z), red first, selftest/arc-c5.test.ts executes barisLangkah (src/lib/siklus.ts): the step card's map intro or L-46 line on the reading steps (PETA, PELAJARAN) only; nothing on HASIL («Selesai») or PEMETAAN"
+    },
+    {
+      "id": "ARC-C509",
+      "runner": "static",
+      "proves": "AR-C row 5, Daisy R5-B (21:46Z), red first, selftest/arc-c5.test.ts reads the source of /peta (src/app/belajar/[tugas]/peta/page.tsx): the eyebrow pretest.done and the intro map.intro are drawn once each, only while the Pemetaan Awal block draws cards (adaPetaAwal); the h1 map.title unconditionally; a plant (the header as built at 3b8d047e) is caught"
+    },
+    {
       "id": "ARC-C5B1",
       "runner": "static",
       "proves": "AR-C row 5b (C-R5-1; Sharon D5B-2), red first, selftest/arc-c5b.test.ts executes session_outcome as the learner on her own Uji Penguasaan, each case rolled back: official reads as before plus keadaan RESMI; set aside by an integrity review (sesi_disisihkan_bagi_saya, asked first) reads exactly {diagnostik:false, keadaan:TIDAK_DIHITUNG, percobaan_ke}; outside official_sessions reads exactly {diagnostik:false, keadaan:TANPA_HASIL_RESMI, percobaan_ke}; the same sitting in a school declared is_synthetic keeps its verdict (Sharon's ruling (a)); the branch sits after the Pemetaan Awal's return; plants (the set-aside question removed, a verdict key added, the is_synthetic clause dropped) are caught"
