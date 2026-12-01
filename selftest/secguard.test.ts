@@ -36,7 +36,7 @@ type Modul = {
   pindaiRepo: (root: string, mode: string) => { ditolak: Temuan[]; diizinkan: number; f4: string[] };
   muatIzin: () => Izin;
 };
-type Izin = { nilai_sidik: { sidik: string; alasan?: string }[]; berkas_kerja_terdaftar: { path: string; jenis: string; alasan?: string }[] };
+type Izin = { nilai_sidik: { sidik: string; alasan?: string; jalur?: string[] }[]; berkas_kerja_terdaftar: { path: string; jenis: string; alasan?: string }[] };
 
 /** Deterministic filler of a given alphabet, so a planted value looks like the real thing without being one. */
 function isi(n: number, abjad = "Ab3Cd5Ef7Gh9Jk2Lm4Np6Qr8St"): string {
@@ -59,6 +59,49 @@ async function modul(root: string): Promise<Modul> {
 }
 
 export const secguardTests: SelfTest[] = [
+  {
+    id: "SEC-G04",
+    run: async (ctx) => {
+      // KB-E (ii), owner 1 Dec: a registered personal value is allowed only in the paths its entry names; GitHub's
+      // own no-reply addresses are not personal. Sharon's R1–R5 (SCANNER-EMAIL-RULE-SPEC). Every address here is
+      // built at run time from parts, so this file never holds a real one.
+      const c = new Checks();
+      const m = await modul(ctx.repoRoot);
+      const fungsi = [".github/staging-human-request.txt", ".github/workflows/staging-human-setup.yml"];
+      const pribadi = ["orang", "contoh", "uji"].join(".") + at + ["gm", "ail"].join("") + ".com";
+      const { createHash } = await import("node:crypto");
+      const sidikNya = createHash("sha256").update(pribadi).digest("hex").slice(0, 12);
+      const dasar = { ...m.muatIzin(), nilai_sidik: [{ sidik: sidikNya, alasan: "SEC-G04 planted registered value", jalur: fungsi }] };
+      const nilai = (path: string, teks: string) => m.putuskan(m.pindaiBerkas(path, Buffer.from(teks), dasar), dasar);
+      // R1: outside its paths, the registered value is refused.
+      const r1 = nilai("docs/recovery/JOURNEY-LOG.md", `teacher ${pribadi}\n`);
+      c.expect(r1.ditolak.some((x) => x.aturan === "surel-pribadi"), "R1: a registered value outside its jalur was not refused");
+      // R2: in each functional file, still allowed.
+      for (const f of fungsi) {
+        const r2 = nilai(f, `TEACHER_EMAIL: ${pribadi}\n`);
+        c.expect(r2.ditolak.length === 0 && r2.diizinkan >= 1, `R2: the registered value in ${f} was not allowed`);
+      }
+      // R3: GitHub's own no-reply addresses are allowed; another github.com local part is still refused.
+      const gh1 = "noreply" + at + "github.com";
+      const gh2 = "12345+someone" + at + "users.noreply.github.com";
+      const gh3 = "someone" + at + "github.com";
+      c.expect(nilai("docs/x.md", `${gh1}\n`).ditolak.length === 0, "R3: GitHub's committer no-reply address was refused");
+      c.expect(nilai("docs/x.md", `${gh2}\n`).ditolak.length === 0, "R3: a users.noreply.github.com address was refused");
+      c.expect(nilai("docs/x.md", `${gh3}\n`).ditolak.some((x) => x.aturan === "surel-pribadi"), "R3: another github.com address was allowed");
+      // R4: an unregistered personal webmail address is refused, as before.
+      const lain = ["siapa", "saja"].join("") + at + ["ya", "hoo"].join("") + ".com";
+      c.expect(nilai("docs/baru.md", `${lain}\n`).ditolak.some((x) => x.aturan === "surel-pribadi"), "R4: a personal webmail address was allowed");
+      // R5: the audit view still counts the registered value: allowed in its path, refused elsewhere, never dropped.
+      const dalam = m.putuskan(m.pindaiBerkas(fungsi[0], Buffer.from(`${pribadi}\n`), dasar), dasar);
+      const luar = m.putuskan(m.pindaiBerkas("docs/lama.md", Buffer.from(`${pribadi}\n`), dasar), dasar);
+      c.expect(dalam.diizinkan === 1 && luar.ditolak.length === 1, "R5: the registered value is not counted in both places");
+      // The real entry: the owner's registered value is scoped to exactly the two functional files.
+      const nyata = m.muatIzin().nilai_sidik.find((n) => n.sidik === "c36e91689fa2");
+      c.expect(!!nyata && JSON.stringify([...(nyata.jalur ?? [])].sort()) === JSON.stringify([...fungsi].sort()),
+        "allowlist entry c36e91689fa2 is not scoped to exactly the two functional files");
+      return c.verdict("a registered personal value is allowed only in the paths its entry names (refused elsewhere, still counted); GitHub's no-reply addresses are allowed and no other github.com address; personal webmail still refused; the owner's entry is scoped to the two functional files");
+    },
+  },
   {
     id: "SEC-G01",
     run: async (ctx) => {
