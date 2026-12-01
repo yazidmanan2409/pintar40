@@ -4205,7 +4205,7 @@
     {
       "id": "ARC-C407",
       "runner": "static",
-      "proves": "AR-C row 4, L-118 and ARC-KATA §6, Sharon's Q2.1 (04:42Z), red first, selftest/arc-c4.test.ts reads the copy table (siklus.ditutup_pukul, siklus.kartu.mulai_lagi in Daisy's words), executes src/lib/pengerjaan-kontrak.ts kalimatDitutupPukul (rendered on the school's clock, format.sisa, nothing once closed or with no close) and masihTerbuka (now < closes_at), and reads the source of PermukaanAsesmen and OrientasiAsesmen: no direct assessment_assignments select; the closing line from the orientation's closes_at; after a not-counted ending sync.diakhiri_guru_tidak_dihitung then siklus.kartu.mulai_lagi while still open"
+      "proves": "AR-C row 4, L-118 and ARC-KATA §6, Sharon's Q2.1 (04:42Z), red first, selftest/arc-c4.test.ts reads the copy table (siklus.ditutup_pukul, siklus.kartu.mulai_lagi in Daisy's words), executes src/lib/pengerjaan-kontrak.ts kalimatDitutupSisa (rendered with format.sisa, nothing once closed or with no close; siklus.ditutup_pukul retired) and masihTerbuka (now < closes_at), and reads the source of PermukaanAsesmen and OrientasiAsesmen: no direct assessment_assignments select; the closing line from the orientation's closes_at; after a not-counted ending sync.diakhiri_guru_tidak_dihitung then siklus.kartu.mulai_lagi while still open"
     },
     {
       "id": "ARC-C408",
@@ -4216,6 +4216,11 @@
       "id": "ARC-C409",
       "runner": "static",
       "proves": "AR-C row 4, L-121, red first, selftest/arc-c4.test.ts executes src/lib/judul-asesmen.ts judulAsesmen (an Uji Cepat rendered from its opening on the school's clock, a packaged title unchanged) and reads the source of the Mengajar home, the class page and the sittings page: no running assessment named by its stamped database title (b.judul, ini.judul), each through judulAsesmen"
+    },
+    {
+      "id": "ARC-C410",
+      "runner": "static",
+      "proves": "AR-C row 4, Daisy's «Row 4 screens judged» (fad449d8), red first, selftest/arc-c4.test.ts reads the source of ItemPlayer and HasilBersertifikasi: the 5-minute notice is a status line directly under «Sisa waktu»; one lock for an ended or held sitting (a held sitting accepts no answer, PR170) with «Kembali ke Belajar»; the retake line after the counts, directly above «Apa berikutnya»"
     },
     {
       "id": "API-01",

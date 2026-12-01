@@ -40,6 +40,11 @@
  *             reads «Uji Cepat · 25 Nov 2026, 18.41 WITA» from its opening on the school's clock, never the database's
  *             stamped title «Uji Cepat — 2026-11-25 10:16» (another timestamp, in another format). Swept: the Mengajar home,
  *             the class page and the sittings page (its eyebrow and the Atur panel's instrument name).
+ *   ARC-C410  Daisy «Row 4 screens judged» (fad449d8): R4-A the 5-minute notice sits directly under «Sisa waktu», on its
+ *             own line, role="status"; R4-B a held sitting accepts no answer, hand-in or pause (PR170 SITTING_FROZEN,
+ *             20270114100000), so the held player is not answerable: every control is locked by one flag (ended or
+ *             held) and «Kembali ke Belajar» is the way out; R4-D on a certifying result the retake line sits directly
+ *             above «Apa berikutnya», after the counts.
  */
 import { Checks, type SelfTest } from "./lib";
 import { format, telling, t, type HleEvent } from "../src/lib/hle";
@@ -253,28 +258,27 @@ rollback;`);
       const c = new Checks();
       const kata = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
       for (const [k, id, en] of [
-        ["siklus.ditutup_pukul", "Ditutup pukul {jam} {zona} (sisa {durasi})", "Closes at {jam} {zona} ({durasi} left)"],
+        // Daisy R4-C (fad449d8): the card says the close once, with its hour; the time left is its quiet second line
+        ["siklus.ditutup_sisa", "sisa {durasi}", "{durasi} left"],
         ["siklus.kartu.mulai_lagi", "Anda dapat memulai lagi selama jadwalnya masih terbuka.", "You can start again while the schedule is still open."],
       ] as const) {
         const w = kata(k);
         c.expect(w.default === id && w.en === en, `${k} reads «${w.default}» / «${w.en}»; Daisy's: «${id}» / «${en}»`);
       }
       const kk = kontrak as unknown as {
-        kalimatDitutupPukul?: (closes: string | null, zona: string | null, locale: "id" | "en", kini: number) => string | null;
+        kalimatDitutupSisa?: (closes: string | null, locale: "id" | "en", kini: number) => string | null;
         masihTerbuka?: (closes: string | null, kini: number) => boolean;
       };
       const kini = Date.parse("2026-11-25T08:00:00Z");
-      if (c.expect(typeof kk.kalimatDitutupPukul === "function", "kalimatDitutupPukul (the start page's closing line) is missing") && kk.kalimatDitutupPukul) {
-        const f = kk.kalimatDitutupPukul;
-        const kasus: Array<[string, string | null, string | null, "id" | "en", string | null]> = [
-          ["WITA, hours", "2026-11-25T10:41:00Z", "Asia/Makassar", "id", "Ditutup pukul 18.41 WITA (sisa 2 jam)"],
-          ["WIB with no zone", "2026-11-25T10:41:00Z", null, "en", "Closes at 17.41 WIB (2 h left)"],
-          ["days", "2026-11-28T10:00:00Z", "Asia/Jakarta", "id", "Ditutup pukul 17.00 WIB (sisa 3 hari)"],
-          ["already closed", "2026-11-25T07:59:00Z", "Asia/Jakarta", "id", null],
-          ["no close", null, "Asia/Jakarta", "id", null],
+      c.expect(telling("siklus.ditutup_pukul" as HleEvent) === undefined, "siklus.ditutup_pukul is still in the copy table (retired by R4-C)");
+      if (c.expect(typeof kk.kalimatDitutupSisa === "function", "kalimatDitutupSisa (the card's quiet second line) is missing") && kk.kalimatDitutupSisa) {
+        const f = kk.kalimatDitutupSisa;
+        const kasus: Array<[string, string | null, "id" | "en", string | null]> = [
+          ["hours", "2026-11-25T10:41:00Z", "id", "sisa 2 jam"], ["en", "2026-11-25T10:41:00Z", "en", "2 h left"],
+          ["days", "2026-11-28T10:00:00Z", "id", "sisa 3 hari"], ["already closed", "2026-11-25T07:59:00Z", "id", null], ["no close", null, "id", null],
         ];
-        for (const [nama, closes, zona, l, mau] of kasus) {
-          let dapat: string | null = ""; try { dapat = f(closes, zona, l, kini); } catch (e) { dapat = `threw ${(e as Error).message}`; }
+        for (const [nama, closes, l, mau] of kasus) {
+          let dapat: string | null = ""; try { dapat = f(closes, l, kini); } catch (e) { dapat = `threw ${(e as Error).message}`; }
           c.expect(dapat === mau, `${nama}: «${dapat}» (expected «${mau}»)`);
         }
       }
@@ -286,11 +290,13 @@ rollback;`);
       const ori = readFileSync("src/components/siklus/OrientasiAsesmen.tsx", "utf8");
       c.expect(/tidakDihitung=\{tidakDihitung\}/.test(per), "the start page does not tell the orientation the last sitting was not counted");
       c.expect(!/from\(["']assessment_assignments["']\)/.test(per) && !/from\(["']assessment_assignments["']\)/.test(ori), "the start page reads assessment_assignments directly (Sharon: never)");
-      c.expect(/data-ditutup-pukul/.test(ori) && /kalimatDitutupPukul\(orientasi\.closes_at/.test(ori), "the orientation does not draw siklus.ditutup_pukul from its closes_at");
+      c.expect(!/data-ditutup-pukul|kalimatDitutupPukul/.test(ori), "the start page still says «Ditutup» twice (the separate closing line, R4-C)");
+      c.expect(/tanggal\(orientasi\.closes_at, "hariJam", locale, zona\)/.test(ori) && /data-ditutup-sisa/.test(ori) && /kalimatDitutupSisa\(orientasi\.closes_at/.test(ori),
+        "the card's DITUTUP is not «Selasa, 1 Des 2026, 15.30 WIB» with the quiet «sisa {durasi}» under it (R4-C)");
       c.expect(/data-tidak-dihitung/.test(ori) && /sync\.diakhiri_guru_tidak_dihitung/.test(ori)
         && /masihTerbuka\(orientasi\.closes_at/.test(ori) && /data-mulai-lagi/.test(ori) && /siklus\.kartu\.mulai_lagi/.test(ori),
         "after a not-counted ending the orientation does not say sync.diakhiri_guru_tidak_dihitung and then siklus.kartu.mulai_lagi while still open");
-      return c.verdict("siklus.ditutup_pukul and siklus.kartu.mulai_lagi in Daisy's words; the closing line on the school's clock only while open; masihTerbuka is now < closes_at; the not-counted notice then «mulai lagi» while open, from the orientation read");
+      return c.verdict("siklus.ditutup_sisa and siklus.kartu.mulai_lagi in Daisy's words, siklus.ditutup_pukul retired; the card's DITUTUP with its hour and the quiet time left only while open; masihTerbuka is now < closes_at; the not-counted notice then «mulai lagi» while open, from the orientation read");
     },
   },
   {
@@ -365,6 +371,24 @@ rollback;`);
         c.expect(/judulAsesmen\(/.test(src), `${f} does not name its running assessments through judulAsesmen`);
       }
       return c.verdict("judulAsesmen gives one label from the opening on the school's clock; the Mengajar home, the class page and the sittings page name every running assessment through it, never the stamped title");
+    },
+  },
+  {
+    id: "ARC-C410",
+    run: async () => {
+      const c = new Checks();
+      const pemain = readFileSync("src/app/belajar/_components/ItemPlayer.tsx", "utf8");
+      const jadwal = pemain.indexOf("data-sisa-jadwal"), lima = pemain.indexOf("data-sisa-lima"), krom = pemain.indexOf('className="pin-sbchrome"');
+      c.expect(jadwal > 0 && lima > jadwal && lima < krom, "R4-A: the 5-minute notice is not directly under «Sisa waktu» in the player bar");
+      const potong = pemain.slice(lima - 160, lima + 60);
+      c.expect(/role="status"/.test(potong) && /<p\b/.test(potong), "R4-A: the 5-minute notice is not its own quiet status line");
+      c.expect(/const terkunci = diakhiri \|\| jamSesi\?\.ditahan === true;/.test(pemain), "R4-B: no one lock for an ended or held sitting");
+      c.expect(!/disabled=\{diakhiri\b/.test(pemain), "R4-B: a control is still locked by the ended state alone (a held sitting would look answerable)");
+      c.expect(/data-ditahan-kembali/.test(pemain) && /tolak\.kembali/.test(pemain), "R4-B: the held player offers no way back to Belajar");
+      const kartu = readFileSync("src/components/siklus/HasilBersertifikasi.tsx", "utf8");
+      const hit = kartu.indexOf("data-hitungan"), tak = kartu.indexOf("data-tidak-ditampilkan"), boleh = kartu.indexOf("data-ulang-boleh"), setuju = kartu.indexOf("data-ulang-disetujui");
+      c.expect(hit > 0 && boleh > hit && boleh > tak && setuju > tak, "R4-D: the retake line is not after the counts, directly above «Apa berikutnya»");
+      return c.verdict("the 5-minute notice under «Sisa waktu»; one lock for an ended or held sitting with «Kembali ke Belajar»; the retake line directly above «Apa berikutnya»");
     },
   },
 ];
