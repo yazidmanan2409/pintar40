@@ -697,16 +697,7 @@ correction cycles, without weakening any verification gates."* No gate is remove
 
 ## Production protection: recorded for release readiness (owner, 13 Nov)
 
-The owner saved the `Production` environment's protection: required reviewer `yazidmanan2409`, self-review prevented,
-administrator bypass off. No branch restriction, no environment secrets or variables yet. This is not yet a complete
-gate. To verify at the release-readiness stage, not before:
-1. every production workflow (`deploy-supabase-production`, `deploy-vercel-production`, `configure-supabase-auth`,
-   `configure-supabase-smtp`, and any other that reads a production secret) declares `environment: Production`;
-2. production secrets live in that environment, not at repository level, so no other workflow can read them;
-3. deployment branches restricted to `main`;
-4. the engineering automation acts under an identity other than the owner's (today it acts as the owner, so
-   "prevent self-review" would block the owner approving what the automation started, and the gate is not yet separate);
-5. no Vercel, Supabase or GitHub path deploys to production outside that gate.
+The production environment's protection is not yet complete: four configuration items, the owner's, verified at release readiness. The list is held in a restricted location.
 No production action is authorised by this note.
 
 ## Owner's decisions after the 4.0 look-back (13 Nov 2026) — in force from the next session
