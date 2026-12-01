@@ -83,3 +83,17 @@
   - Main already carries the same in `docs/post-4.1/ci-2/RED-dfab09b6.txt`, `AUTH-SUSPENDED-SIGNIN-CREDENTIAL-PATHS.md` and the fixed code. Also staying, as design text: `AUTH-SUSPENDED-SIGNIN-CORRECTION.md:177`, `STAGING-CHECKPOINT-BEFORE-A2A.md:77` and `THE-PLAN-ADDENDUM-1.md:132`.
 - **The same edits on bob-41 (42950feb)** are noted, so a later carry-over can't reintroduce the detail. I didn't diff bob-41 myself.
 - **Next:** I'll review the carry-over commit when it arrives, as its own diff.
+
+## The carry-over commit 2e7f96f15a2a82eb2ce3bb291373fa6c13104611: PASS (2026-12-01 ~12:00Z)
+- **The commit:** one commit on 434da7a2, touching three files: ACTIVE-GOVERNANCE, the PRR and AUDIT-79-PLAN-OF-RECORD.
+  - Each file's sha256 equals the same file at the current bob-41 tip (`edf8b249…`, `7df38d53…`, `34a5e090…`, recomputed by me).
+  - So the R1–R5 redactions on bob-41 carry over with them.
+- **What it adds:**
+  - governance text (KB-A to KB-F, the R-2 scope line);
+  - PR-23's corrected status, as my accuracy note asked;
+  - the plan-of-record entries.
+- **No mechanism, endpoint, secret location or open-finding detail.**
+  - Gaps (a) and (c) are named at class level only: no restricted store yet, no safeguarding policy. These are governance facts, acceptable.
+  - C-R3-G3 is named as a condition on unmerged AR-C work: a fairness and integrity issue in the player, not an attack path. Acceptable.
+- **PR #41** (head `2e7f96f1`, 198 files) has ci in progress (read from the API ~12:00Z).
+  - **required: ci green on 2e7f96f1 (API), then the owner's merge. Not merged on my verdict alone.**

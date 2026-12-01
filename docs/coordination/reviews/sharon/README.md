@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| Knowledge base step 1a carry-over (PR #41 head) | **PASS**; required: ci green (API), then the owner's merge | 2e7f96f15a2a82eb2ce3bb291373fa6c13104611 | KB1A-CONFIDENTIALITY-1c4c2f00.md |
 | KB-A restricted repository: proposal to the owner | PROPOSED; nothing is created until the owner approves | n/a | KB-A-RESTRICTED-REPOSITORY-PROPOSAL.md |
 | Knowledge base step 1a (`claude/kb-to-main`) confidentiality | **PASS** (R1–R5 applied; the CI-2-FOR-OWNER residue passes as fixed and already on main) | 434da7a2c566d3d3dc2bf44c27c457cb6739c3bf | KB1A-CONFIDENTIALITY-1c4c2f00.md |
 | ~~Knowledge base step 1a (`claude/kb-to-main`) confidentiality~~ | ~~FAIL, narrowly: five redactions (R1–R5); PASS follows on a head with only those edits~~ (superseded by the PASS on 434da7a2) | 1c4c2f001aa4614cd6b9328fd0c4bebde4aec9f8 | KB1A-CONFIDENTIALITY-1c4c2f00.md |
