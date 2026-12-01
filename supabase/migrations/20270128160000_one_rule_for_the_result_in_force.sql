@@ -8,9 +8,20 @@
 --     reads with their rights; a stray future grant would run under the client's own RLS. Executable by no role.
 --   * hasil_belajar_sesi_orang calls it instead of restating the rule (its shape, grants and registry row unchanged).
 --   * my_cycle_state keeps its six columns and their meaning (the latest BEGUN sitting, the current attempt) and
---     appends pre_in_force and post_in_force (the result in force). Same own-assignment refusal, no person parameter.
+--     appends pre_in_force and post_in_force (the result in force), then post_percobaan_ke (Sharon's ruling (a) on
+--     ARC-KATA §3's {m}): the latest begun Uji Penguasaan sitting's own ordinal, a count only, so the result page can say
+--     «Kesempatan ke-{m} sedang berjalan» without touching the open retake's id. Same own-assignment refusal, no person
+--     parameter.
 --     A TABLE return changes, so drop and create, with its grant and registry entry asserted.
---   * The callers of sesi_berlaku are exactly these two (Sharon (b)); ARC-C102 pins it, with a planted third caller.
+--   * berlaku_murid_kelas(class, learner) (Sharon's ruling (b) on ARC-KATA §4, 01:02Z): the teacher's read of which of a
+--     learner's finalised sittings in a class is in force, per assessment assignment and mode: each FINALIZED sitting's id
+--     and percobaan_ke, and whether it is the one sesi_berlaku names. No scores, answers, timings, reasons or override
+--     flags; the page joins it to the learner.result rows it already has. Authorised exactly as tujuan_belum_tercapai
+--     (20270123130000): the reader holds a non-STUDENT learner.result audience role over this class and the learner is in
+--     the class now; otherwise nothing. An overridden (not counted) sitting in force stays in force (L-134): nothing here
+--     promotes an earlier attempt.
+--   * The callers of sesi_berlaku are exactly these three (Sharon (b), widened by her §4 ruling); ARC-C102 pins it, with
+--     a planted fourth caller.
 -- ---------------------------------------------------------------------------
 
 create function public.sesi_berlaku(p_person uuid, p_learning_assignment uuid, p_mode public.assessment_mode)
@@ -98,7 +109,7 @@ drop function public.my_cycle_state(uuid);
 create function public.my_cycle_state(p_learning_assignment uuid)
 returns table (pre_assignment uuid, pre_session uuid, pre_status public.session_status,
                post_assignment uuid, post_session uuid, post_status public.session_status,
-               pre_in_force uuid, post_in_force uuid)
+               pre_in_force uuid, post_in_force uuid, post_percobaan_ke smallint)
 language plpgsql stable security definer set search_path = public, pg_temp as $function$
 declare v_person uuid;
 begin
@@ -116,7 +127,7 @@ begin
      where a.learning_assignment_id = p_learning_assignment
   ),
   latest as (
-    select distinct on (s.mode) s.mode, s.id, s.status
+    select distinct on (s.mode) s.mode, s.id, s.status, s.percobaan_ke
       from public.assessment_sessions s
      where s.person_id = v_person and s.learning_assignment_id = p_learning_assignment
      order by s.mode, s.created_at desc
@@ -128,7 +139,8 @@ begin
          (select id from latest where mode = 'POST_TEST'),
          (select status from latest where mode = 'POST_TEST'),
          public.sesi_berlaku(v_person, p_learning_assignment, 'PRE_TEST'),
-         public.sesi_berlaku(v_person, p_learning_assignment, 'POST_TEST');
+         public.sesi_berlaku(v_person, p_learning_assignment, 'POST_TEST'),
+         (select percobaan_ke from latest where mode = 'POST_TEST');
 end $function$;
 revoke all on function public.my_cycle_state(uuid) from public, anon;
 grant execute on function public.my_cycle_state(uuid) to authenticated;
@@ -136,8 +148,70 @@ grant execute on function public.my_cycle_state(uuid) to authenticated;
 update public.client_rpc_registry
    set note = 'where the learner is in the cycle: the current attempt of each test (the latest begun sitting, as before) '
            || 'and, AR-C C-1, the result in force of each (pre_in_force, post_in_force: the latest finalised sitting, '
-           || 'by sesi_berlaku), as sitting ids, never values'
+           || 'by sesi_berlaku), as sitting ids, never values; and post_percobaan_ke, the current attempt''s own '
+           || 'ordinal, a count only'
  where function_name = 'my_cycle_state';
+
+-- berlaku_murid_kelas: the teacher's read of the result in force among a learner's finalised sittings in one class.
+create function public.berlaku_murid_kelas(p_class uuid, p_learner uuid)
+returns table (assessment_assignment_id uuid, mode public.assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean)
+language plpgsql stable security definer set search_path = public, pg_temp as $function$
+declare
+  v_me uuid; v_inst uuid; v_jalur uuid[]; v_cat text; v_aud public.app_role[];
+begin
+  v_me := public.current_person_id();
+  if v_me is null or p_class is null or p_learner is null then return; end if;
+
+  select n.institution_id, n.jalur into v_inst, v_jalur
+    from public.org_nodes n where n.id = p_class and n.kind = 'CLASS';
+  if v_inst is null then return; end if;
+
+  -- the audiences the catalogue gives the learner's record, less the learner's own (as tujuan_belum_tercapai)
+  v_cat := public.current_metric_catalogue();
+  select array(select a from unnest(m.allowed_audiences) a where a <> 'STUDENT') into v_aud
+    from public.metric_definitions m
+   where m.catalogue_version = v_cat and m.metric_id = 'learner.result';
+  if v_aud is null or cardinality(v_aud) = 0 then return; end if;
+
+  -- the reader stands over THIS class
+  if not exists (select 1 from public.role_assignments ra
+                  where ra.person_id = v_me
+                    and ra.revoked_at is null
+                    and now() >= ra.valid_from and now() < ra.valid_until
+                    and ra.role = any (v_aud)
+                    and ra.scope_node_id is not null
+                    and v_jalur @> array[ra.scope_node_id]) then
+    return;
+  end if;
+
+  -- the learner is in this class now
+  if not exists (select 1 from public.memberships m
+                   join public.enrollments e on e.id = m.enrollment_id
+                  where m.node_id = p_class and m.valid_to is null
+                    and e.person_id = p_learner and e.institution_id = v_inst
+                    and e.status in ('PENDING', 'ACTIVE')) then
+    return;
+  end if;
+
+  return query
+    select s.assessment_assignment_id, s.mode, s.id, s.percobaan_ke,
+           s.id is not distinct from public.sesi_berlaku(p_learner, s.learning_assignment_id, s.mode)
+      from public.assessment_sessions s
+     where s.person_id = p_learner
+       and s.institution_id = v_inst
+       and s.class_node_id = p_class
+       and s.status = 'FINALIZED'
+     order by s.assessment_assignment_id, s.mode, s.finalized_at desc nulls last, s.created_at desc;
+end $function$;
+revoke all on function public.berlaku_murid_kelas(uuid, uuid) from public, anon;
+grant execute on function public.berlaku_murid_kelas(uuid, uuid) to authenticated;
+
+insert into public.client_rpc_registry (function_name, exposure, note, authorization_kind, authorization_requirement) values
+  ('berlaku_murid_kelas', 'STAFF',
+   'AR-C §4 (L-43, L-55): which of a learner''s finalised sittings in this class is the result in force (by sesi_berlaku), '
+   || 'with each sitting''s id and own ordinal (percobaan_ke); no scores, answers, timings, reasons or override flags. '
+   || 'Nothing unless the reader holds a non-STUDENT learner.result audience role over the class and the learner is in it now.',
+   'CAPABILITY', 'CAN_VIEW_LEARNER_RESULT');
 
 -- ---------------------------------------------------------------------------
 -- TERMINAL VERIFICATION (ADR-0014). Structural; selftest/arc-c1.test.ts (ARC-C101, ARC-C102) proves the behaviour.
@@ -156,14 +230,14 @@ begin
   select string_agg(p.proname, ',' order by p.proname) into v_callers
     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and p.prosrc ~ '\msesi_berlaku\s*\(' and p.proname <> 'sesi_berlaku';
-  if v_callers is distinct from 'hasil_belajar_sesi_orang,my_cycle_state' then
-    raise exception 'AR-C C-1: the callers of sesi_berlaku are %, not exactly hasil_belajar_sesi_orang and my_cycle_state', v_callers;
+  if v_callers is distinct from 'berlaku_murid_kelas,hasil_belajar_sesi_orang,my_cycle_state' then
+    raise exception 'AR-C C-1: the callers of sesi_berlaku are %, not exactly berlaku_murid_kelas, hasil_belajar_sesi_orang and my_cycle_state', v_callers;
   end if;
   if not has_function_privilege('authenticated', 'public.my_cycle_state(uuid)', 'execute')
      or has_function_privilege('anon', 'public.my_cycle_state(uuid)', 'execute') then
     raise exception 'AR-C C-1: my_cycle_state''s grants moved';
   end if;
-  if not exists (select 1 from public.client_rpc_registry where function_name = 'my_cycle_state' and note ~ 'post_in_force') then
+  if not exists (select 1 from public.client_rpc_registry where function_name = 'my_cycle_state' and note ~ 'post_in_force' and note ~ 'post_percobaan_ke') then
     raise exception 'AR-C C-1: my_cycle_state is not declared with the result in force';
   end if;
   if pg_get_functiondef('public.my_cycle_state(uuid)'::regprocedure) !~ 'public\.my_learning_history\(\)' then
@@ -173,11 +247,31 @@ begin
      or has_function_privilege('anon', 'public.hasil_belajar_sesi_orang(uuid)', 'execute') then
     raise exception 'AR-C C-1: hasil_belajar_sesi_orang became client-callable';
   end if;
-  if pg_get_function_result('public.my_cycle_state(uuid)'::regprocedure) !~ 'post_status session_status, pre_in_force uuid, post_in_force uuid\)$' then
-    raise exception 'AR-C C-1: my_cycle_state does not keep its six columns and append the two';
+  if pg_get_function_result('public.my_cycle_state(uuid)'::regprocedure) !~ 'post_status session_status, pre_in_force uuid, post_in_force uuid, post_percobaan_ke smallint\)$' then
+    raise exception 'AR-C C-1: my_cycle_state does not keep its six columns and append the three (nine in all)';
   end if;
   -- Z V2's own assertion, restated: the summary still takes the latest FINALIZED sitting, now through the helper
   if pg_get_functiondef('public.hasil_belajar_sesi_orang(uuid)'::regprocedure) !~ 'sesi_berlaku\(p_person, h\.id, ''POST_TEST''\)' then
     raise exception 'AR-C C-1: hasil_belajar_sesi_orang no longer reads the result in force through sesi_berlaku';
+  end if;
+  -- §4: the teacher's read (Sharon's ruling (b)): SECDEF with a pinned search_path, no public or anon, authenticated,
+  -- a STAFF/CAPABILITY registry row
+  if not (select p.prosecdef and coalesce(array_to_string(p.proconfig, ',') ~ 'search_path=public, pg_temp', false)
+            from pg_proc p where p.oid = 'public.berlaku_murid_kelas(uuid, uuid)'::regprocedure) then
+    raise exception 'AR-C §4: berlaku_murid_kelas must be SECURITY DEFINER with search_path pinned';
+  end if;
+  if has_function_privilege('anon', 'public.berlaku_murid_kelas(uuid, uuid)', 'execute')
+     or not has_function_privilege('authenticated', 'public.berlaku_murid_kelas(uuid, uuid)', 'execute')
+     or exists (select 1 from aclexplode((select proacl from pg_proc where oid = 'public.berlaku_murid_kelas(uuid, uuid)'::regprocedure)) x
+                 where x.grantee = 0) then
+    raise exception 'AR-C §4: berlaku_murid_kelas''s grants are not authenticated only';
+  end if;
+  if not exists (select 1 from public.client_rpc_registry where function_name = 'berlaku_murid_kelas' and exposure = 'STAFF'
+                    and authorization_kind = 'CAPABILITY' and authorization_requirement = 'CAN_VIEW_LEARNER_RESULT') then
+    raise exception 'AR-C §4: berlaku_murid_kelas is not declared STAFF / CAPABILITY CAN_VIEW_LEARNER_RESULT';
+  end if;
+  if pg_get_function_result('public.berlaku_murid_kelas(uuid, uuid)'::regprocedure)
+       <> 'TABLE(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean)' then
+    raise exception 'AR-C §4: berlaku_murid_kelas returns more or other than ids, ordinals and the in-force mark';
   end if;
 end $$;
