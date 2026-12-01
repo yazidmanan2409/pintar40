@@ -213,3 +213,30 @@
 **For AR-G:** the teacher page's breadcrumb shows «2026/27»; the word list writes the school year in full («2026/2027», L-89).
 
 **The gate cell: yes please,** with a planted gate case, since it carries §1's «Belum lulus · soal penting belum tepat (target {p})».
+
+## Row 2 fix 2: the teacher's rows, word first (builder 02:52Z)
+
+**One line per attempt, one composition for every case**, with the verdict word from `siklus.putusan.*`.
+
+| Key | ID | EN |
+|---|---|---|
+| New `mengajar.baris.putusan` | «{putusan} · {nilai} (target {target})» | «{putusan} · {nilai} (target {target})» |
+
+- `{putusan}` is one of: «Lulus», «Belum lulus», «Belum dapat ditentukan», «Mencapai target», «Belum mencapai target».
+- `{nilai}` is «83%» (staff see the figure).
+- `{target}` is «60%».
+- **No reuse of `mengajar.murid1.target`:** a single word «target» glued to a figure would split one phrase across two keys. One key keeps the order translatable.
+
+**The reason line, under the verdict line, only when there is one:**
+
+| Key | Now | New ID | New EN |
+|---|---|---|---|
+| `mengajar.murid1.gerbang` (**now the reason only**) | «Belum lulus · soal penting belum tepat (target {p})» | «Soal penting belum tepat.» | «An important question is not right yet.» |
+| `mengajar.murid1.gerbang_tak_diketahui` (**the reason only**) | «Belum dapat ditentukan (target {p})» | «Data soal penting tidak dapat dibaca sekarang.» | «The important-question data can't be read right now.» |
+
+So:
+- gate failed, certifying: «Belum lulus · 83% (target 60%)», then «Soal penting belum tepat.»;
+- gate unknown: «Belum dapat ditentukan · 83% (target 60%)», then the reason. The existing `gerbang_tak_diketahui_arti` («… Muat ulang halaman ini nanti.») stays beneath it as the next step; the reason line repeats its first clause, so **drop the new reason line where `_arti` is shown**, and keep it only where `_arti` isn't drawn;
+- non-certifying gate failed: «Belum mencapai target · 83% (target 60%)», then «Soal penting belum tepat.».
+
+**Retire `mengajar.murid1.di_bawah_target`** («di bawah target»): it isn't in the word list, and every row now carries its verdict word.

@@ -18,12 +18,12 @@
       "Not yet at the target."
     ],
     "mengajar.murid1.gerbang": [
-      "Belum lulus · soal penting belum tepat (target {p})",
-      "Not passed yet · an important question is not right yet (target {p})"
+      "Soal penting belum tepat.",
+      "An important question is not right yet."
     ],
     "mengajar.murid1.gerbang_tak_diketahui": [
-      "Belum dapat ditentukan (target {p})",
-      "Can't be decided yet (target {p})"
+      "Data soal penting tidak dapat dibaca sekarang.",
+      "The important-question data can't be read right now."
     ],
     "mengajar.ulang.tak_diketahui": [
       "Hasilnya belum dapat ditentukan.",
@@ -112,6 +112,10 @@
     "hasil.ulang_berjalan_ringkas": [
       "Kesempatan berikutnya sedang berjalan. Hasil yang tampil dari kesempatan sebelumnya.",
       "The next attempt is in progress. The result shown is from the previous attempt."
+    ],
+    "mengajar.baris.putusan": [
+      "{putusan} · {nilai} (target {target})",
+      "{putusan} · {nilai} (target {target})"
     ]
   },
   "catatan": "The split verdict keys (siklus.putusan.*) and siklus.target.lanjut_belum's two variants are checked by reading, because their key names are the builder's."
