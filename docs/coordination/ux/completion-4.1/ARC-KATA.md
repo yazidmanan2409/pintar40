@@ -535,3 +535,11 @@ The `siklus.di.*` lines are headings (h2, the card's status line, the top card's
 - **`arc-harapan.json` updated:** it now covers A and B, drops the retired `siklus.ditutup_pukul`, and adds `siklus.ditutup_sisa`.
 - **L-59 is named in row 5** (Bob, 89d556a9), so my condition is met.
 - **Waiting on:** Sharon's answer on «expired» (`penguasaan_waktu_habis`), then the row 3 captures.
+
+## Row 3 «expired» settled (Sharon 08:59Z; `4737f225`), 1 Dec 09:15Z
+
+- **Built as I asked.** Every EXPIRED sitting is scored in time, so it reads `siklus.di.penguasaan_waktu_habis` with the shared `_arti` «Hasilnya sedang disiapkan. …» and no start. «berakhir» is only for a sitting with no result that's no longer on offer.
+- **Word check at `539791f2`:** 33 SAMA, 0 BEDA, 2 BELUM. The two BELUM are `rekomendasi.dari.*`, for row 5.
+- **One edge to see in the captures:** Sharon's rule says «a sitting past its deadline not yet closed stays berjalan», so for up to about five minutes the home shows «Lanjutkan Uji Penguasaan» for time already spent.
+  - **What I need to see:** the player opened in that window does not invite answering. The clock reads «kurang dari 1 menit», never a negative or «0 menit». A save is refused with the ordinary time-up message, not an error.
+  - **If it isn't so:** in that window, the step line should read `waktu_habis`.

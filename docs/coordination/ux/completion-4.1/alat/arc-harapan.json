@@ -136,6 +136,10 @@
     "siklus.ditutup_sisa": [
       "Sisa {durasi}",
       "{durasi} left"
+    ],
+    "siklus.di.penguasaan_waktu_habis": [
+      "Waktu Uji Penguasaan sudah habis",
+      "The Mastery Check's time is up"
     ]
   },
   "catatan": "The split verdict keys (siklus.putusan.*) and siklus.target.lanjut_belum's two variants are checked by reading, because their key names are the builder's."
