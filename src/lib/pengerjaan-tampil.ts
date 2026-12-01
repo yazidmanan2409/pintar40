@@ -40,6 +40,19 @@ export function lencanaA1(b: Pick<BarisPengerjaan, "keadaan"> | undefined): Lenc
   }
 }
 
+/**
+ * AR-C L-163: one row's group on the teacher's list and its Badge. The latest sitting decides: open (held included),
+ * the learner is working on it, whatever an earlier sitting was; a granted attempt not yet started, «not started»
+ * again (A1, Daisy's missing state 2b); otherwise the three lists' own state (handed in, started, not started), with
+ * the sitting's own Badge where it has one.
+ */
+export type KelompokSiapa = "sudah" | "sedang" | "belum";
+export function kelompokA1(asal: KelompokSiapa, b: Pick<BarisPengerjaan, "keadaan" | "status" | "izin_belum_dipakai"> | undefined): { kelompok: KelompokSiapa; keadaan: LencanaA1 | KelompokSiapa } {
+  if (b?.izin_belum_dipakai) return { kelompok: "belum", keadaan: "belum" };
+  if (b && (b.status === "CREATED" || b.status === "IN_PROGRESS" || b.status === "PAUSED")) return { kelompok: "sedang", keadaan: lencanaA1(b) ?? "sedang" };
+  return { kelompok: asal, keadaan: lencanaA1(b) ?? asal };
+}
+
 /** The lines under a learner's name: what the sitting's state says, then the request's, each one fact, never a reason for an ending. */
 export function metaBaris(b: BarisPengerjaan, o: { locale: Locale; zona: string | null | undefined; sekarang?: Date }): string[] {
   const s = (k: HleEvent) => t(k, "educator", { locale: o.locale });
