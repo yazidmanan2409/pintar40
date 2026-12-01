@@ -1,13 +1,13 @@
 # Architecture overview: PINTAR as it stands on main
 
-**Owner: Bob. Second Eye's accuracy read (as C's owner): pending.** This closes INVENTORY §3, gap 1. It is **an orientation, not a specification.** It describes main as read on 1 Dec 2026 (main `e9567c40`, 318 migrations). The frozen baseline (`docs/rebuild/00`–`16`) and the ADRs are the specifications; the code and migrations are the truth. **Where this page and the code differ, the code is right and this page is corrected.**
+**Owner: Bob. Accuracy read by Second Eye (C's owner), 2 Dec: five corrections applied.** This closes INVENTORY §3, gap 1. It is **an orientation, not a specification.** It describes main as read on 1 Dec 2026 (main `e9567c40`, 318 migrations). The frozen baseline (`docs/rebuild/00`–`16`) and the ADRs are the specifications; the code and migrations are the truth. **Where this page and the code differ, the code is right and this page is corrected.**
 
 ## 1 · The stack
 
 - **Next.js 16** (App Router, Turbopack) and **React 19**, in TypeScript, hosted on **Vercel** (region `sin1`, Singapore; `vercel.json`).
 - **Supabase:** Postgres, Auth and Storage, reached through `@supabase/ssr` and `@supabase/supabase-js`. Two hosted projects: staging, and production (untouched at migration 111).
 - **The database holds the rules.** Business rules and authorisation live in Postgres functions and row-level security, not in the browser. The app calls a closed set of functions.
-- **Language:** identifiers and routes are mostly Indonesian. Every screen's copy is in Indonesian and English, through one copy table (`src/lib/kata-halaman.ts`, with Daisy's word lists).
+- **Language:** identifiers and routes are mostly Indonesian. Every user-facing string passes through one Human Language Engine, `t(event, persona, context)` in `src/lib/hle.ts`, in Indonesian and English, governed by Daisy's word lists. (`src/lib/kata-halaman.ts` only puts a page's place into words.)
 
 ## 2 · How a request flows
 
@@ -38,10 +38,10 @@ browser
 | `src/ai-gateway/` | Contracts and provenance only. **No provider integration** (the AI is inactive) |
 | `src/care/`, `src/integrations/` | **Reserved and empty by design** (FABLE-01 §10) |
 | `supabase/migrations/` | **318 migrations: the schema and every server rule.** Read newest-first for the current definition of a function |
-| `selftest/` | The selftest suites (static, sweep, app and db) and `manifest.json` |
+| `selftest/` | The selftest suites, run by three runners (**static, db and app**: 874, 531 and 131 tests at `3db85b82`), declared in `manifest.json` |
 | `scripts/` | `dev/` (the dev loop), `guard/` (sensitive-scan and the guards), `recovery/` (backup and restore), `release/`, `api/` (the closed Claude API runner) |
 | `.github/workflows/` | CI, staging, the production deploys (owner-gated) and the scheduled jobs |
-| `audit/` | **Not on main:** the synthetic world and journeys are on `claude/audit-79-world` (F · Development) |
+| `audit/` | **On main:** the end-to-end journey crawler (`audit/crawl.mjs` and its siblings), which `audit-journeys.yml` runs against a dispatched sha. **On `claude/audit-79-world` only:** Audit 79's synthetic world (`audit/dunia/`), its journey harnesses (`audit/perjalanan/`) and its evidence (`audit/79/`); see F · Development |
 
 ## 4 · The domain, and where each part is specified
 

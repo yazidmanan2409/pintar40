@@ -22,7 +22,7 @@ Every PINTAR database job is **declared once** in `public.pintar_jadwal_daftar()
 | Job | Schedule (UTC) | Command |
 |---|---|---|
 | `pintar-pengerjaan-tutup-terjadwal` | `*/5 * * * *` | `call public.pengerjaan_tutup_berkala()`: closes abandoned sittings in small batches |
-| `pintar-akuntabilitas-buang-lama` | `17 19 * * *` (02:17 WIB) | `select public.akuntabilitas_buang_lama()`: the twelve-month purge of the sign-in record |
+| `pintar-akuntabilitas-buang-lama` | `17 19 * * *` (02:17 WIB) | `select public.akuntabilitas_buang_lama()`: the twelve-month purge of the accountability record (sign-in, failed sign-in, sign-out and official-print requests) |
 
 - **Health:** `pintar_periksa_kesehatan()` (owner only) names any declared job that is missing or different, and any undeclared `pintar-*` job.
 - **After a restore:** pg_cron's own tables are not in the application backup. A restored database has the functions but no jobs until the installer runs. See `docs/recovery/RUNBOOK-NATIVE-RESTORE.md`.
@@ -35,7 +35,7 @@ Every PINTAR database job is **declared once** in `public.pintar_jadwal_daftar()
 | **Vercel** | Hosting the app (staging and production), region `sin1` (`vercel.json`) | `deploy-vercel-production.yml`, `docs/deployment/` |
 | **GitHub** | The repository, Actions (CI, staging, the scheduled jobs above) and the review records | `.github/workflows/` |
 | **Cloud object storage (the owner's own bucket)** | The offsite backup target, outside Supabase and Vercel | `backup-offsite.yml`, `docs/recovery/` |
-| **An SMTP provider** | Auth email (codes and recovery) | `configure-supabase-smtp.yml` |
+| **An SMTP provider** | Auth email (codes and recovery), **and the app's own email**, sent over the same SMTP through nodemailer | `configure-supabase-smtp.yml`; `src/app/api/_email/` (the `PINTAR_SMTP_*` settings) |
 | **The Claude API** | **Inactive:** the runner is closed (owner, option D, 1 Dec). No key is installed and no calls are made | `docs/post-4.1/CLAUDE-API-ASSESSMENT.md` |
 | **Mailpit** | The local mail sink, for development and CI only. Not a hosted service | `scripts/dev/` |
 

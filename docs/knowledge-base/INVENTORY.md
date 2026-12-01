@@ -51,7 +51,7 @@
     - the «kamu» decision;
     - the recovery-screen rule;
     - the design-system source.
-  - On main, the implementation: `src/lib/kata-halaman.ts`, `hle.ts`, `globals.css`, the a11y checks, and the pintar-words skill.
+  - On main, the implementation: `src/lib/hle.ts` (the copy table), `src/lib/kata-halaman.ts`, `globals.css`, the a11y checks, and the pintar-words skill.
   - **Partly out of date (historical; one-line notes to follow):** `docs/product/PINTAR-DESIGN-LANGUAGE.md` 2.0 (which calls itself canonical) and `TERMINOLOGY-V1-FREEZE-PACKAGE.md`.
 - **J · Lessons:** `docs/ENGINEERING-LESSONS.md`; `docs/completion-4.0/retrospektif/*`.
 

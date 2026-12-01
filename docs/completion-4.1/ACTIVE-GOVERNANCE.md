@@ -102,6 +102,7 @@ Additionally:
 - **People are told what changed their situation** (an ending, a recalculation, an approved retake). Confidentiality limits how much is said, never whether they learn that something happened.
 - **Accessibility counts as working:** 320 px, keyboard, screen reader, ID and EN, reduced motion.
 - **Language:** ID first, and EN complete. Paper follows the certificate's issued language, and the chrome follows the viewer.
+- **Guidance principle (owner, 1 Dec; Pete's research assessment §9, `docs/research/RESEARCH-ASSESSMENT-VISINF-2019.md` on `claude/hopeful-turing-43hvpr` 7fa711a5):** «PINTAR guides people clearly on how to use it, step by step where that helps. On educational decisions, PINTAR may make evidence-based recommendations, each with its basis, the evidence it rests on and its limits. The educator decides, and may set any recommendation aside.» It bears on Quiet Intelligence and 5.0 planning. The Indonesian wording is Daisy's, from the draft in §9, when convenient.
 
 **AI**
 - No learner personal information reaches an external provider. The AI is for educators only, and learners never interact with the provider (37, 44).
@@ -127,6 +128,9 @@ Additionally:
 - **External institutional, IP or governance changes** need the owner and legal review (71).
 - **Other projects:** the `pintar` project is not modified, and `pintar-prod` and `pintar-staging` are left untouched without the owner (66–68).
 - **Rejected tools:** claude-mem, Find Skills, third-party Agent Skills and Caveman (108).
+- **Kept for later (owner, 1 Dec; documentation only, no build, no change to the current plan):**
+  - the **first-experience instrument** (`docs/research/INSTRUMEN-PENGALAMAN-PERTAMA.md`: five questions after each journey, and independent repetition of an equivalent task without help) is kept for the walkthrough after 5.0;
+  - **first-use guidance for heads of department, deans and administrators** is approved for future design assessment only: no mandatory tours, and no interruption to current development.
 
 ## 7 · Open items
 - **Production gate PR-22,** including the hosted Auth check (18, 98, 103).

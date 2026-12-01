@@ -770,3 +770,58 @@ Bob paces the work. The usage allowance is shared by every session.
   - the safeguarding outline is approved, requiring a named contact and an alternate before sensitive reporting is activated; it is finalised with Dr Gladys and legal advice;
   - restricted repository: proceed as agreed;
   - the backup and recovery jobs stay visible as readiness conditions. **PR-27 (the key-possession check) is added**, and a note sits above PR-4 to PR-6.
+- **15:25Z, the knowledge base:**
+  - **The from-zero test-drive of F §2** (the audit builder, F-UJI-JALAN 372f6d32) found it insufficient as written: «GREEN» with 0 passed, a missing db reset, db:golden needing a superuser Postgres, plants needing --db-url, and the journeys' prerequisites.
+  - The corrections are boxed at the top of F §2 (PR #47 a2701206); DEV-SETUP is withdrawn; **gap 2 is reopened** until a green re-run.
+  - **New ledger item T-LOCAL-ZERO** (test reliability).
+  - **Owner decisions:** recorded 15:20Z. Sharon's KB-B outline carries the contact-and-alternate rule. pintar-restricted does not exist yet (Sharon, list_repos ~15:20Z).
+- **15:45Z, the knowledge-base PRs:**
+  - **PR #46 merged** (905dc690; head 7b3e94d5; ci 19/19; Sharon PASS): Sharon's public review records are on main.
+  - **Branch protection requires PRs to be up to date,** so #44, #45 and #47 went «behind».
+  - **#47** is updated by a main-merge only (b2c0e414; verified: no change outside #46's files). It contains #44, so it lands #44 too. It merges on Sharon's confirmation and green ci, tonight or first thing tomorrow.
+  - **#45** goes tomorrow morning.
+  - **Lesson:** documentation consolidations go **one PR at a time**, each carrying everything ready. Parallel PRs cost a full ci cycle per merge under the up-to-date rule.
+
+### End of day, 1 Dec 2026 (16:33Z; Bob)
+- **AR-C:** ar79/ar-c **8f063ff9** (code head 17a8cb97). The builder's local full run r19 is green. Rows 0–4 and 6 are MET; L-165 is in. Row 5's design is agreed (Sharon D5-1, Daisy). **Nothing unpushed and nothing in flight** (0 runs on ar79/ar-c).
+- **Staging queue (unchanged):** 319 e4543431…, 320 79c03aed…, both Sharon MET. Step 0 gains Sharon's EXPIRED count. ci on the frozen sha, read from the API, is required at the freeze.
+- **main: 3db85b82** (PR #47, which carries #44). ci was in progress at 16:33Z; the previous main heads 905dc690 and e9567c40 are success. **Staging 318 and production 111 are unchanged.**
+- **Knowledge base on main today:** PRs #41, #42, #43, #46 and #47 (with #44) are merged. That brings:
+  - the governance, the A–J pages, the overview, the evidence policy, the jobs map, F and DEV-SETUP;
+  - Sharon's public review records;
+  - the owner's decisions KB-A…G and those of 15:20Z.
+  - **Open:** #45 (Daisy's 1b), to be brought up to date with main tomorrow and re-confirmed by Sharon; gap 2 (the setup runbook) until a green re-run from zero; T-LOCAL-ZERO.
+- **First thing tomorrow:**
+  1. Main's ci on 3db85b82, read from the API.
+  2. Merge main into #45, then Sharon's confirmation, then ci, then merge.
+  3. Second Eye: row 5 red-first (ARC-C501–C506).
+  4. Daisy: row 5 captures.
+  5. The audit builder: preflight, the journeys step, and the F §2 re-run.
+  6. Bob: the scanner correction, red-first, for Sharon's review.
+- **The owner's items:**
+  - create pintar-restricted (attached to Sharon's session only);
+  - choose the role address for the staging teacher;
+  - the one-line CLAUDE.md update (Sharon's records are now on main);
+  - Dr Gladys's input and legal advice for KB-B.
+- **The two-hourly driver is paused** until 2 Dec 00:30Z (07:30 WIB).
+
+### 2 Dec 2026, resumed on the owner's instruction (19:01Z on 1 Dec, which is 02:01 WIB on 2 Dec)
+- **main 3db85b82: ci success.**
+- **«actions · daily spend (D-090)» failed by design, as the cost alarm.**
+  - The estimate for 30 Nov is about 3,198 billable minutes against a 600 budget; ci is the largest line, and one commit ran ci twice.
+  - It is not a code defect. Spending is the owner's, and he should check the billing page. Keep ci lean: one consolidation PR at a time, and no duplicate runs.
+- **#45** is brought up to date (e2633d05, a main-merge only; Daisy's files unchanged). It waits on Sharon's confirmation and ci.
+- **19:40Z: three owner decisions from Pete's research assessment** are recorded in ACTIVE-GOVERNANCE §5 (the guidance principle) and §6 (the first-experience instrument, kept for the walkthrough after 5.0; first-use guidance for leaders, for future design assessment only). Documentation only; no change to the plan. They ride the next consolidation.
+- **19:44Z: #45 merged** at e2633d05 (19/19 green, clean) as merge commit **fe52bee1** on main, under the delegation. Daisy's 1b H pages are on main.
+- **#48** brought up to date: f200f934, a main-merge only (its scanner and selftest files are byte-identical to the 5ec13de8 Sharon passed). It waits on her confirmation and ci.
+- **20:11–20:16Z: AR-C row 5 is MET on code** (ar79/ar-c 6dc6e8f2, code head 79eaad1e; red 5cee9181, fix b08fe929, test scope e92d6268, regression fix 79eaad1e). r20 was void (D78-B01 found and fixed, then restated). **r21 is GREEN:** lint 0, tsc clean, static 1086/0, sweep 1455/0, app 250/0 with 1 justified skip, C1W-J02 PASS. It waits on Daisy's capture PASS; the captures use the audit builder's J2/J3 world, loaded locally, with no seed on ar79/ar-c (Bob: yes). Sharon rules on /peta's proof framing.
+- **C-R5-1 (Sharon, Medium-low), placed in AR-C as row 5b:** the learner's own result reads (session_outcome, reading_map) do not consult the L-134 helper, so an in-force set-aside sitting shows «Baca lagi» on the result and chapter pages while the list says «Tidak dapat dihitung». It affects the learner only, with no disclosure to others. Sharon owns it as her AR-B sweep gap. It is a small migration, red first, with Daisy's words, joining the staging queue after 320. Severity is re-rated if a verdict word also shows (Second Eye to answer).
+- **AR-C order:** the captures, then row 5b, then F §2; row 7 after rows 5 and 5b close.
+- **20:20Z: #48 full selftest RED on f200f934** (1536/1, CI-W02): SEC-G04 named a staging request file as a literal, which CI-W02 forbids in code CI runs. It was Bob's miss: the local check ran SEC-G04 alone. **Fixed in da034393** (test only): the paths come from the real entry, whose shape is checked; watched red on a planted wildcard. The whole static stage passes locally, except BOB26-K01 (it needs a server-only setting). The fix goes back to Sharon (the assertion changed) and to ci. **Lesson:** a change to a selftest file runs the whole static stage locally before pushing, not only its own id.
+- **20:19Z: C-R5-1 severity rises** (Second Eye, read in the running app on 79eaad1e, ARC-C506 cases a, b and c). For the set-aside sitting in force, the learner's result page shows the verdict «Belum lulus.» and «Baca lagi», and never «Tidak dapat dihitung», while their own pengerjaan_saya says «tidak dapat dihitung». The two reads contradict each other. Cause: HasilBersertifikasi takes `lulus` from session_outcome, which does not consult sesi_disisihkan_bagi_saya. Sharon sets the class. Row 5b's order is unchanged: the captures first, then 5b red first.
+- **20:42Z: Sharon rates C-R5-1 MEDIUM.** Row 5b is required before AR-C's freeze, with four requirements (ARC-BUILD.md). Its scope includes the non-official channel, which should read «Tidak ada hasil resmi» rather than a verdict. Certificates are unaffected, and nothing is disclosed to others. Daisy owns the words for both states.
+- **20:45Z: KB gap 2, the runbook steps not yet run here, are now run** (Z-UX, local only, on a fresh worktree of main 3db85b82; recorded on claude/audit-79-world ba1a7dc4: DEV-SETUP §6 and a new §9a, F-UJI-JALAN steps 7 and 10).
+  - **preflight.sh: RUN GREEN.** Suite 1535/0, with 1 justified skip (F01-R04, which is green only in CI). Plants 195/195; redcase PASS.
+  - **crawl.mjs journeys: GREEN** on the third attempt. 14 personas, broken=0; axe found 54 screens clean. The two local fixes (Mailpit ports; linking Playwright, which ran 1.63.0 rather than the pinned 1.55.0) are in §9a. Two refusals were recorded, not judged.
+  - **What remains for gap 2:** the F §2 amendment (Second Eye with Z-UX), then a re-run from zero. The §9a notes ride the next consolidation.
+- **21:03Z: #48 merged** at da034393 (19/19 green, clean; Sharon PASS re-reviewed) as merge commit **8d4a0bfa** on main, under the owner's approval of the narrowly scoped scanner correction (KB-E ii). The additional workflow change stays deferred until there is demonstrated need.
