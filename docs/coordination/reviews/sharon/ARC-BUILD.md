@@ -763,13 +763,51 @@ select p.proname,
   - Each is accepted only if nothing it required before is dropped.
 - **C-R3-G2:** the builder's account of the counters is that the same sitting was reused across the 390 and 320 widths, so 320 started at 1. It is plausible, and it **stays open** until the reproduction's rows arrive: each `responses` row, the sitting's times, and `now()`.
 
+## Push 23868e95: 320 MET (79c03aed); C-R3-G2 closed; C-R3-G1 built, with one new condition, C-R3-G3 (the lock's clock) (2026-12-01 ~11:40Z)
+- **The shas at 23868e95, recomputed:**
+  - 319 is `e4543431…`, unchanged.
+  - 320 is **`79c03aed841f62659fe75994f7172569bb64b2a1cbb1f83b458ce1a6f6f2908b`**, matching the builder's report.
+- **320, MET.** The diff from 0bbf936a is:
+  - one key in `pengerjaan_saya`: `'berbatas_waktu', s.authoritative_deadline is not null` (the same test as `daftar_pengerjaan`'s column);
+  - one DO assert;
+  - one header bullet.
+  - No signature, return-type or grant line changed, and the closer and reason asserts are untouched. Red ARC-C111 (2e6e5bf0) is on the builder's run.
+- **C-R3-G2, CLOSED on the builder's database reproduction** (old build 4f7fd946, 11:12–11:14Z; I didn't run it):
+  - 390: one row, LATE_SYNC, `is_final` t, 41 s past the deadline, inside the 120 s grace, sitting IN_PROGRESS.
+  - 320: the same sitting reopened, its own row, LATE_SYNC, scored. **That is the 1 → 2 counter.**
+  - Offline-queued before the deadline and sent after: LATE_SYNC, scored.
+  - **«Tersimpan» was true each time.** The contract behaved as specified; only the screen was wrong, and G1 covers that.
+  - The earlier capture's EXPIRED-around-the-save timing couldn't be reproduced. The rows show a save inside the grace is recorded before any close. Accepted.
+- **C-R3-G1, built** (page code read at 23868e95):
+  - `lewatTenggat` applies to a **timed** sitting only (`berbatas_waktu`), never a held one, from the server's `tenggat` (effective deadline). That meets my points (1) and the server's deadline.
+  - Every player control and the keyboard handler is disabled while `lewat`.
+  - The outbox is not gated: «…sedang dikirim» shows while `pending > 0`, then `pengerjaan.waktu_habis` with «Kembali ke Belajar» (point 3).
+  - `kalimatSisaJadwal` returns null at or after the deadline, so there is no «kurang dari 1 menit» after zero.
+  - The home and panel `posisi` take `lewatTenggat` (no «Lanjutkan»). The route passes its own request-time `pengerjaan_saya` read as `lewatAwal` (point 2).
+- **C-R3-G3 (required): the lock must be judged on the server's clock, not the device's.**
+  - The first paint uses the request's time (`kiniPermintaan`). But the client tick then re-evaluates `lewatTenggat(jamSesi, Date.now())` every second, and **overwrites** the lock with the device clock's answer:
+    - **a device clock running slow unlocks the player after first paint.** The route-level lock (point 2) is undone, and the screen is answerable in the window again: the defect G1 fixes;
+    - **a device clock running fast locks the learner out before the real deadline.** It takes time from a timed assessment. That is new harm: before G1, a fast clock only mis-stated the countdown.
+  - **Required:** the client judges «past the deadline» on server time, `Date.now() + offset`. The offset comes from a server-supplied «now» (for example the request time already read for `lewatAwal`, or each `keadaanSesi` read), and the countdown uses the same offset.
+    - Once the server's time says past, nothing unlocks it except a later server read that moves the deadline (an extension, or a restored stop).
+  - **Red first:**
+    - a device clock 3 min fast is not locked before the server's deadline;
+    - a device clock 3 min slow, with the route opened at +30 s, stays locked after first paint.
+  - Green in the next full run.
+  - *Could reasonably have been anticipated:* yes, by me. At 10:46Z I ruled «never a client-computed deadline» and didn't say the same of the «now» it is compared with.
+- **Restatements, both accepted:**
+  - **ARC-C302**'s `posisi` pin now allows only the optional `lewatTenggat` argument; `sekaliLagi` and `ditawarkan` are still required. Its L-46 check now *executes* `barisLangkah`, which is stronger.
+  - **ARC-C410** R4-F adds `!lewat`, with `!diakhiri` and `!ditahan` still required.
+- **Daisy's words** (`pengerjaan.waktu_habis`, `…_kirim`) are hers, and true under the contract, as ruled at 11:00Z. «Biarkan halaman ini terbuka» is a fair instruction while the queue drains.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
 - **319** `20270128160000_one_rule_for_the_result_in_force.sql`: **`e4543431c00e436d29d1529a7f8cfb490b227ff6e810ccc559927c3906b7fc4b`**, verified at 0bbf936a (C-B1 and C-B2 MET).
 - ~~**320** `20270128170000_the_learner_is_told_when_it_ended.sql`: `501dce5a…`, verified at 6059a20c and 76ddcb50.~~ *(Superseded ~10:20Z.)*
 - **320** `20270128170000_the_learner_is_told_when_it_ended.sql`: **`a72b4c3de19de2eefa6bee3f84af12239960db40d6d9cc693814d750abafd956`**, verified at 0bbf936a. It differs from `501dce5a…` in two header comment lines only.
-  - **PENDING (~11:20Z):** 320 is to be amended in place again, adding `pengerjaan_saya.berbatas_waktu`. Not for staging until the new sha is verified here.
+  - ~~**PENDING (~11:20Z):** 320 is to be amended in place again, adding `pengerjaan_saya.berbatas_waktu`. Not for staging until the new sha is verified here.~~ *(Resolved ~11:40Z.)*
+- **320, CURRENT (~11:40Z):** **`79c03aed841f62659fe75994f7172569bb64b2a1cbb1f83b458ce1a6f6f2908b`**, verified at 23868e95. It supersedes `a72b4c3d…` above.
 - **Neither writes learner or school data.** 319 updates the registry note for `my_cycle_state` and inserts the `berlaku_murid_kelas` registry row.
 
 ```sql
@@ -813,7 +851,7 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
 - **`hasil_belajar_sesi_orang`:** f/f/f, `calls_in_force_helper` t.
 - **`sesi_berlaku`:** present, f/f/f, definer **f**.
 - **`berlaku_murid_kelas`:** present, t/f, definer t, `calls_in_force_helper` t, **`asks_l134` t (C-B2)**. ~~Its result is `(assessment_assignment_id, mode, session_id, percobaan_ke, berlaku, bersertifikasi, dapat_dihitung)`, **to be confirmed against the new 319**.~~ *(Confirmed ~10:20Z.)* Its `result_cols` is exactly `TABLE(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean, bersertifikasi boolean, dapat_dihitung boolean)`, the string 319's DO asserts. `prosrc` also contains `release_is_professional` and `row_in_learning_context` (C-B1).
-- **`pengerjaan_saya`:** t/f, `asks_l134` t, `names_closer_or_reason` **f**, `prosrc` contains `closure_at`.
+- **`pengerjaan_saya`:** t/f, `asks_l134` t, `names_closer_or_reason` **f**, `prosrc` contains `closure_at` **and `'berbatas_waktu', s.authoritative_deadline is not null`** (~11:40Z).
 - **`daftar_pengerjaan`:** t/f, `asks_l134` t, its result ends in `berbatas_waktu boolean`.
 - **`service_exec` equals the BEFORE value for every function.** If BEFORE is f and AFTER is t, it comes to me before closing.
 - **The registry:** both rows. `berlaku_murid_kelas` is STAFF / CAPABILITY / CAN_VIEW_LEARNER_RESULT, and `my_cycle_state`'s exposure and authorisation are unchanged.
