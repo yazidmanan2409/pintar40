@@ -2307,7 +2307,9 @@ export const experienceTests: SelfTest[] = [
       // migration (the words are in hle.ts, L134-S01)
       // MOVED TO 318, AR-B L-117: sesi_buka says why it ended (20270128150000): no brand or copy change in the migration
       // (the words are in hle.ts, L117-S01)
-      c.expect(migrations.length === 318, `${migrations.length} migrations; the frozen baseline has 318`);
+      // MOVED TO 319, AR-C row 1: one rule for the result in force (20270128160000): no brand or copy change in the
+      // migration (a helper and my_cycle_state's two appended columns; RESTATED, AR-C)
+      c.expect(migrations.length === 319, `${migrations.length} migrations; the frozen baseline has 319`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -4254,7 +4256,8 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 316, AR-B L-151's 20270128130000 is not a tour RPC (RESTATED, AR-B).
       // MOVED TO 317, AR-B L-134's 20270128140000 is not a tour RPC (RESTATED, AR-B).
       // MOVED TO 318, AR-B L-117's 20270128150000 is not a tour RPC (RESTATED, AR-B).
-      c.expect(migs.length === 318, `${migs.length} migrations; the baseline has 318`);
+      // MOVED TO 319, AR-C row 1's 20270128160000 is not a tour RPC (RESTATED, AR-C).
+      c.expect(migs.length === 319, `${migs.length} migrations; the baseline has 319`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";
