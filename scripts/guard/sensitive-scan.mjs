@@ -37,7 +37,8 @@ const cocokPola = (p, pola) => pola.some((g) => new RegExp("^" + g.replace(/[.+^
 
 /** Is this finding allowed (public on purpose, or already public and registered awaiting a decision)? */
 export function diizinkan(t, izin) {
-  if (izin.nilai_sidik.some((n) => n.sidik === t.sidik)) return true;
+  // KB-E (ii), owner 1 Dec: an entry with `jalur` allows its value only in those exact paths; elsewhere it is refused.
+  if (izin.nilai_sidik.some((n) => n.sidik === t.sidik && (!n.jalur || n.jalur.includes(t.path)))) return true;
   // Answer-key material is never allowed by its directory alone: audit/fixtures held two copies of real chapters
   // (B0-C finding). Every keyed package and workbook is declared by path: real (F-4 inventory), synthetic, or no keys.
   if (kelas[t.aturan] === "kunci-jawaban") return izin.berkas_kerja_terdaftar.some((f) => f.path === t.path);
