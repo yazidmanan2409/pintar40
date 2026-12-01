@@ -98,8 +98,8 @@
       "Time left: {durasi}"
     ],
     "pengerjaan.sisa_lima": [
-      "Sisa 5 menit. Jawaban yang sudah tersimpan tetap dinilai.",
-      "5 minutes left. Answers already saved are still scored."
+      "Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai.",
+      "Less than 5 minutes left. Answers already saved are still scored."
     ],
     "atur.tanpa_batas": [
       "Tanpa batas waktu · jadwal ditutup {tanggal}",

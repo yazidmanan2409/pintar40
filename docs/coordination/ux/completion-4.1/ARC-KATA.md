@@ -378,3 +378,22 @@ The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» 
 - **The fix holds:** r6-hasil-belajar-l14 at 390 and 320 keeps «6 dari 6 soal» whole, breaking only after «Lulus ·». At 1280 the line is whole. Overflow is 0px.
 - **Row 2 words and screens: PASS.** The rest of the set is recaptured unchanged on the same head, as judged at `36b1935d`.
 - **Polish for AR-H, not blocking:** at 390 the right-aligned figure column is narrower than its card allows, so the line still breaks. A `min-width: max-content` on the figure column, or stacking it under the chapter name below 480px, would keep «Lulus · 6 dari 6 soal» on one line.
+
+## Row 4 words judged (`b5b1c773`), 1 Dec 05:22Z
+
+**Word check:** 27 SAMA, 0 BEDA, 3 BELUM. The three BELUM are `siklus.di.penguasaan_berjalan` and `rekomendasi.dari.*`, which belong to rows 3 and 7. kata-terlarang v3.1 gives 0 hits on the AR-C rules. The 30 hits on AR-G rules are reported only.
+
+**Placement as Second Eye describes it:** right. `sisa_lima` appears once, never on a held sitting, never once the time is past. «Tambah waktu» uses the primary style.
+
+**One fix, mine: `pengerjaan.sisa_lima` makes a false promise.**
+- It shows at «5 minutes or less», and a learner who opens or reloads with 3 minutes left would read «Sisa 5 menit». Beside the clock's «Sisa waktu 3 menit», it contradicts itself.
+- New words:
+  - ID: «Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai.»
+  - EN: «Less than 5 minutes left. Answers already saved are still scored.»
+- `arc-harapan.json` is updated to match.
+
+**Second Eye's four questions:**
+1. **{waktu} in `hasil.diakhiri_guru`:** keep the full label («25 Nov 2026, 18.41 WITA»). A result is read on later days. In EN, use «on {waktu}» rather than «at {waktu}», since the value starts with a date: «Your teacher ended this {instrumen} on 25 Nov 2026, 18.41 WITA. …». The ID wording stays as built.
+2. **The EN separator:** not in row 4. It becomes its own item, because the helper is global and has many pins. Until then EN keeps the helper's «03.20». §9's «03:20» is deferred, not dropped. It's carried to AR-H.
+3. **`sisa_jadwal` on a windowed sitting:** confirmed. Replace the elapsed clock whenever a deadline exists, and keep the Pemetaan Awal as it is (dots, no clock). One condition: when a sitting has both a timer and a schedule close, show the **earlier** of the two. On a held sitting, show the held state, not a running count.
+4. **{tanggal} in `atur.tanpa_batas`:** OK, with the zone kept on the time-only form too: «jadwal ditutup 17.41 WIB», never a bare «17.41».
