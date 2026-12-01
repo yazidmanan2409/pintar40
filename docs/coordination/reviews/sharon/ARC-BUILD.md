@@ -411,3 +411,26 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
 - **The page-only parts:** accepted as listed.
   - The `sisa_lima` warning is pinned against the C9 skip on a held sitting.
   - The «WIB» sweep uses `tanggal.ts`'s zone map.
+
+## Migration 320 (first sha `8dc5b022…`, local) and Q2: ruled (2026-12-01 ~04:55Z)
+- **320 as described meets Q1:**
+  - `pengerjaan_saya`'s body comes from `pg_get_functiondef` at the base head, still asking `sesi_disisihkan_bagi_saya`, with one added line, `'berakhir_pada', s.closure_at`;
+  - revoke public, anon and authenticated, then grant authenticated;
+  - the terminal block asserts (i) the helper, (ii) the new key, **(iii) neither `closure_by_person_id` nor `closure_reason` named (word-bounded)**, and (iv) the grants.
+  - **On `select * into s`:** it loads every column, as before. That's acceptable, because only named keys leave the function and (iii) forbids naming the two.
+  - The red-then-green proof on the database is still pending (after 04:52Z).
+- **Q2.1, the schedule's close: ACCEPTED, `closes_at`. But the source must be stated correctly.**
+  - **A learner cannot read `assessment_assignments` directly.** Its RLS SELECT policy admits only CAN_DRAFT or CAN_ASSIGN_LEARNING holders (20260920090000, header). A column grant without a matching row policy returns nothing.
+  - The learner's start page already receives `closes_at` **through an authorised definer read** (`engine.openAssessments` and the learner's assignment reads, e.g. the 20270124100000 read returning `opens_at, closes_at`).
+  - **Use that existing read. Don't add a direct table select.** «Still open» = `now() < closes_at`, evaluated on the server.
+  - The sitting's effective deadline (`pengerjaan_tenggat_efektif`) stays the source for «Sisa waktu», as the builder says. The two are not interchangeable.
+- **Q2.2, «untimed»: the new field is ACCEPTED.** `daftar_pengerjaan` gains `berbatas_waktu boolean = (s.authoritative_deadline is not null)`.
+  - **It is safe:** a fact about the teacher's own class's sitting, with no value or reason, under the same authorisation.
+  - **It fixes a real defect:** today `tenggat` falls back to the assignment's `closes_at`, so an untimed sitting looks timed and gets «Tambah waktu» (L-119).
+  - **The page-side alternative is refused:** inferring the fact from two values happening to match is a second rule.
+  - **Where:** amend 320 in place, since it's unpushed.
+    - **`daftar_pengerjaan` was last restated in 317 and asks `sesi_disisihkan_bagi_saya` (L-134 F1).**
+    - Its body comes from `pg_get_functiondef` at the base head. Drop and create for the shape change, with the grants restated.
+    - The terminal block re-asserts the helper, the grant and the ADR-0021 revoke.
+  - **Red first:** an untimed sitting (no `authoritative_deadline`) offers no «Tambah waktu» and shows «Tanpa batas waktu · jadwal ditutup …»; a timed one still offers it.
+- **The new 320 sha comes to me the hour it exists.** I'll draft the step 0 and BEFORE/AFTER then: `pengerjaan_saya`'s grants and helper check (no shape change), and `daftar_pengerjaan`'s shape change, grants and helper check. It writes no data.
