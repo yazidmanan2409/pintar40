@@ -47,7 +47,7 @@ PINTAR belongs to its mission. It must never depend on one person, AI or provide
 
 ## 4 · Where records live
 
-**Main is the authoritative location for maintained knowledge.** Governance, the plans, the Audit 79 plan of record, ledger and common causes, the production-readiness register and the roadmap documents are under `docs/completion-4.1/`, `docs/post-4.1/` and `docs/roadmap/`. Change them only through a docs-only pull request to main.
+**Main is the authoritative location for maintained knowledge** and holds **the latest authoritative record**. Working records (the plan of record, the ledger, governance edits) are written during the day on the working branch, and reach main daily or at a milestone through a docs-only pull request (owner, 1 Dec). **Anything on a working branch and not yet on main is work in progress**, not the authoritative record. Governance, the plans, the Audit 79 plan of record, ledger and common causes, the production-readiness register and the roadmap documents are under `docs/completion-4.1/`, `docs/post-4.1/` and `docs/roadmap/`. Change them only through a docs-only pull request to main.
 
 `claude/bob-41-master-plan` is **historical**: its commit history is the original decision record (who changed what, when). It is kept, not deleted. Its code is stale; never read code from it.
 
@@ -57,7 +57,7 @@ Still on branches, to be brought to main in step 1b once each owner confirms wha
 |---|---|
 | `ux-1/daisy-experience` | the word lists and Daisy's reviews |
 | `claude/gracious-lamport-0m1qjr` | Sharon's review records (some restricted by her rule; those stay off the public repository) |
-| `claude/roadmap-45-50` | the approved roadmap, PINTAR-ROADMAP.md |
+| `claude/roadmap-45-50` | the 11 Nov roadmap, PINTAR-ROADMAP.md: **historical evidence** (the authoritative roadmap is Revision 3.3, see I · Roadmap) |
 | `claude/audit-79-world` | journey and audit evidence |
 | `ar79/ar-c` | the AR-C build record (ARC-BUILD.md), until AR-C merges |
 

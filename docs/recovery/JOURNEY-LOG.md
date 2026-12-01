@@ -17,7 +17,7 @@ One line of evidence per walk, newest first. A journey is DONE when a person can
 | 1 Oct 06:50–07:05 | Teacher signs in like a person (`/masuk` → real email in the staging test mailbox → same browser), uploads Bab 1, prepares and submits in Studio, assigns; 5 students sign in on the real card form, pre-test, every lesson by clicking, post-test, results; teacher reads evidence; Uji Cepat | 19 PASS, 1 NOTE, 1 NOT RUN; no 5xx, no page error | run 36826806100, main `28d3015` on staging |
 | 1 Oct 06:43 | Same walk, attempt 1 | Stopped at the teacher's sign-in: the setup's server-made check had started the address's 60 s email window, so the real request was refused (429) while the screen said «Periksa email Anda» (D2). Tooling fixed (`a72f64d`) | run 36825095220; staging Auth log 06:42:48 / 06:43:04 |
 | 1 Oct 06:26–06:41 | Same walk, all staff by server-made session (machine support only) | 19 PASS, 1 NOTE, 1 NOT RUN | run 36824753809 |
-| 1 Oct 06:22 | Setup for Yazid: teacher `yazidmanan2904+guru@gmail.com` (Guru at the class) and two class cards | done; Yazid's own walk **WAITING FOR OWNER** (his acceptance) | run 36824315868 |
+| 1 Oct 06:22 | Setup for Yazid: teacher `the owner's staging teacher address, withheld from this record (KB-E, 1 Dec)` (Guru at the class) and two class cards | done; Yazid's own walk **WAITING FOR OWNER** (his acceptance) | run 36824315868 |
 
 **Fixed on the coordinator branch; on `main` since 1 Oct 09:29 UTC (`3aba2a7`)** (each with an executable test that is red on `main`; they reach staging only with the push to `main`, item 4 below):
 

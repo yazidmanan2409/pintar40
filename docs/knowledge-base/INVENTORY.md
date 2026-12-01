@@ -11,7 +11,7 @@
   - MASTER-SEQUENCE-4.1-TO-5.0 and the consolidated roadmap REV3; DECISIONS-TO-TRACK (open owner decisions);
   - D2-CERTIFICATE-CONDITIONS-SPEC; verify-58 V1–V7; the production-upgrade rehearsal (production is at migration 111);
   - CLAUDE-API-ASSESSMENT; the E-* and C3W provider assessments; H0-LOG; the efficiency evaluations; BOB-RESUME.
-- **`claude/roadmap-45-50`:** PINTAR-ROADMAP.md, the approved roadmap.
+- **`claude/roadmap-45-50`:** PINTAR-ROADMAP.md, the 11 Nov roadmap. **Historical evidence since 1 Dec;** the authoritative roadmap is Revision 3.3 (see I · Roadmap).
 - **`ux-1/daisy-experience`:** the word lists (TINJAUAN-AR79-PLAN §2, *-KATA.md, kata-terlarang source) and all of Daisy's reviews.
 - **`claude/gracious-lamport-0m1qjr`:** Sharon's 145 review records, which bind merges. Some are restricted by her rule.
 - **`claude/audit-79-world`:** journey captures and audit evidence.
@@ -65,5 +65,5 @@
 - **Planning chain:** SCOPE-REGISTER → EXECUTION-PLAN → THE-PLAN → MASTER-SEQUENCE → the Audit 79 plan of record.
 - **Decision registers:** D-nnn, the M/T rulings, the 4.0 owner rulings and OWNER-RULINGS-4.1. ACTIVE-GOVERNANCE is the current one.
 - **Readiness measures:** RELEASE-CHECKLIST (retired), RECOVERY-BOARD and the PRODUCTION-READINESS-REGISTER.
-- **Roadmaps:** PINTAR-ROADMAP (roadmap-45-50) against CONSOLIDATED-REV3.
+- ~~**Roadmaps:** PINTAR-ROADMAP (roadmap-45-50) against CONSOLIDATED-REV3.~~ **Resolved (owner, 1 Dec):** Revision 3.3, with the later approved decisions, is authoritative; the 11 Nov roadmap is historical.
 - **Two BOB-RESUME files:** one on main (old) and one on the branch (current).
