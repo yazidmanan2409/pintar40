@@ -752,3 +752,11 @@ Bob paces the work. The usage allowance is shared by every session.
   - ci 19 of 19 success; Sharon PASS 2065ffe4; documentation only;
   - main now holds the knowledge-base pages A, B, I, J and HANDOVER, the Rev 3.3 roadmap pointers and KB-A…G.
   - Edits since are on claude/kb-next and this branch, and go into the next consolidation.
+- **14:15Z, PR #43 merged** (the second consolidation) under the owner's delegation:
+  - merge commit e9567c40; head 2385cc6a;
+  - ci 19 of 19 success; Sharon PASS 8d338cc7; Markdown only.
+  - **Main now has the knowledge-base domain pages A, B, C, D, E, G, H, I and J**, plus HANDOVER, the inventory and the index. **F (development) is the one page still to write**, after AR-C.
+  - Next on claude/kb-next2:
+    - the owner's 4.0 ground-zero brief (history; verbatim, with the AI-tool name neutralised);
+    - A §3;
+    - G: staging.yml's exact triggers (Sharon's nit).
