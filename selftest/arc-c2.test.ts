@@ -192,7 +192,9 @@ export const arcC2Tests: SelfTest[] = [
       const kata = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
       for (const [k, id, en] of [["mengajar.kesempatan.berlaku", "Hasil yang berlaku", "Result in force"],
         ["mengajar.kesempatan.sebelumnya", "Kesempatan sebelumnya ({n})", "Earlier attempts ({n})"],
-        ["hasil.percobaan_ke", "Kesempatan ke-{n}", "Attempt {n}"]] as const) {
+        ["hasil.percobaan_ke", "Kesempatan ke-{n}", "Attempt {n}"],
+        // Daisy (be887731) on Sharon's C-RW1: no official result for this attempt, naming no cause
+        ["mengajar.baris.tanpa_hasil_resmi", "Tidak ada hasil resmi untuk kesempatan ini.", "There is no official result for this attempt."]] as const) {
         const w = kata(k);
         c.expect(w.default === id && w.en === en, `${k} reads «${w.default}» / «${w.en}»; Daisy's §4: «${id}» / «${en}»`);
       }
@@ -238,7 +240,8 @@ export const arcC2Tests: SelfTest[] = [
       c.expect((murid.match(/hasil\.percobaan_ke/g) ?? []).length >= 2, "the in-force row and the earlier attempts do not each say «Kesempatan ke-{n}»");
       c.expect(/k\.berlaku\.tidakDihitung \?[\s\S]{0,300}mengajar\.baris\.tidak_dihitung/.test(murid), "an overridden sitting in force is not read «Tidak dapat dihitung»");
       c.expect(/k\.berlaku\.tanpaBukti \? \(\s*<dd data-tanpa-bukti=""/.test(murid) && /x\.tanpaBukti \? <dd data-tanpa-bukti=""/.test(murid)
-        && !/data-tanpa-bukti=""[^\n]*mengajar\.baris\.tidak_dihitung/.test(murid),
+        && !/data-tanpa-bukti=""[^\n]*mengajar\.baris\.tidak_dihitung/.test(murid)
+        && (murid.match(/<dd data-tanpa-bukti="">\{s\("mengajar\.baris\.tanpa_hasil_resmi"\)\}<\/dd>/g) ?? []).length === 2,
         "C-RW1: a sitting with no official result and no L-134 signal is not drawn apart from «Tidak dapat dihitung» (in force and earlier)");
       c.expect(/barisHasil\(h, true\)/.test(murid) && /barisHasil\(x, false\)/.test(murid) && /const barisHasil = \(h: [^)]*, minta: boolean\)/.test(murid)
         && /minta && h\.mode === "POST_TEST"/.test(murid),
@@ -326,7 +329,7 @@ export const arcC2Tests: SelfTest[] = [
       // the history block and the class's assessments are not boxed into a third of the page
       const murid = baca("src/app/mengajar/[kelas]/murid/[orang]/page.tsx");
       c.expect((murid.match(/className="pin-facts pin-facts-catatan"/g) ?? []).length === 2
-        && /\.pin-facts\.pin-facts-catatan \{ grid-template-columns: repeat\(auto-fill, minmax\(min\(100%, 26rem\), 1fr\)\); \}/.test(css)
+        && /\.pin-facts\.pin-facts-catatan \{ grid-template-columns: 1fr; \}/.test(css)
         && /\.pin-facts > \[data-kelompok-uji\] \{ grid-column: 1 \/ -1; \}/.test(css),
         "R2-A: the learner record's facts are still three narrow columns at 1280 (a result in force and its earlier attempts wrap)");
       // R2-C: a Hasil Belajar row says its verdict word first, at the count's weight: «Lulus · 6 dari 6 soal»

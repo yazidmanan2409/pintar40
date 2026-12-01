@@ -3566,7 +3566,11 @@ export const experienceTests: SelfTest[] = [
       for (const [, key, id, en] of s3) {
         c.expect(id.trim().length > 0, `${key} has an empty Indonesian telling`);
         c.expect(en.trim().length > 0, `${key} has an empty English telling`);
-        c.expect(id !== en || /^[A-Z][a-z]*$/.test(id) || id.length < 12,
+        // RESTATED (AR-C row 2): a template whose words are only placeholders around a word both languages share (Daisy's
+        // mengajar.baris.putusan «{putusan} · {nilai} (target {target})», «the same in ID and EN») is not a long string left
+        // unwritten; its words come from keys that are written in both
+        const kata = id.replace(/\{[a-z_]+\}/g, "").replace(/\s+/g, " ").trim();
+        c.expect(id !== en || /^[A-Z][a-z]*$/.test(id) || id.length < 12 || kata.length < 12,
           `${key} has the same long string in both languages — one of them was not written`);
       }
 

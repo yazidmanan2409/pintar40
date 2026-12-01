@@ -319,7 +319,12 @@
 }
 .pin-facts dd { margin: var(--space-1) 0 0; font-size: var(--type-body); font-weight: var(--weight-strong); }
 /* AR-C §4: the earlier attempts folded under the result in force, one per line inside its cell (never a second grid) */
-[data-kesempatan-sebelumnya] > summary { flex-wrap: nowrap; }
+/* AR-C row 2, Daisy's recapture R2-A (7569a010): the earlier attempts' summary is one row, the chevron at its end. The
+   selector outranks .pin-disclosure > summary's wrap below (~~[data-kesempatan-sebelumnya] > summary~~ lost the cascade) */
+.pin-disclosure[data-kesempatan-sebelumnya] > summary { flex-wrap: nowrap; }
+/* the learner record's facts are not boxed into a third of a wide page; a result group spans the row */
+.pin-facts.pin-facts-catatan { grid-template-columns: 1fr; }
+.pin-facts > [data-kelompok-uji] { grid-column: 1 / -1; }
 .pin-facts.pin-facts-satu { grid-template-columns: 1fr; gap: var(--space-3); margin-top: var(--space-3); }
 .pin-facts dd.pin-mono { font-size: 15px; }
 
@@ -3292,6 +3297,10 @@ select:not([multiple]):not([size]) {
 .pin-disclosure > summary::marker { content: ""; }
 .pin-disclosure > summary > .pin-chevron { margin-left: auto; color: var(--ink-3); flex: none; transition: transform var(--duration-base) var(--ease-standard); }
 .pin-disclosure[open] > summary > .pin-chevron { transform: rotate(180deg); }
+/* R2-A: down when closed, up when open, never caught mid-turn where motion is reduced */
+@media (prefers-reduced-motion: reduce) {
+  .pin-disclosure > summary > .pin-chevron { transition: none; }
+}
 /* Empty state (components/EmptyState): a sentence and, where there is one, the action. */
 .pin-kosong { display: grid; gap: var(--space-3); justify-items: start; }
 .pin-kosong-kalimat { margin: 0; color: var(--ink-2); max-width: var(--measure); }

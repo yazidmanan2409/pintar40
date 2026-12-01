@@ -89,7 +89,7 @@ export const m3Tests: SelfTest[] = [
       // RESTATED (AR-C row 2, Daisy's fix 2): below the mark is said by the verdict word first («Belum lulus» / «Belum mencapai
       // target»), pengajar.putusanBaris over vonisHasil's DI_BAWAH; ~~«di bawah target»~~ is not in the word list
       c.expect(/s\("mengajar\.baris\.putusan"\)/.test(murid) && /ajar\.putusanBaris\(h\)/.test(murid)
-        && /if \(v === "TERCAPAI"\)[^\n]*\n\s*return \{ putusan: sertifikat \? "BELUM" : "BELUM_CAPAI"/.test(readFileSync(join(repoRoot, "src", "lib", "pengajar.ts"), "utf8")),
+        && /if \(v === "TERCAPAI"\)[^\n]*\n\s*return \{ putusan: jenis \? "BELUM" : "BELUM_CAPAI", alasan \}/.test(readFileSync(join(repoRoot, "src", "lib", "pengajar.ts"), "utf8")),
         "the teacher's record of a learner does not show a result below its target as below it");
 
       for (const locale of ["id", "en"] as const) {

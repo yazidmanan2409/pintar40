@@ -94,8 +94,10 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
     return (
       <dd className="pin-num">
         {pb && h.batas !== null ? (
-          <span data-putusan={pb.putusan}>
-            {s("mengajar.baris.putusan").replace("{putusan}", s(`siklus.putusan.${pb.putusan}` as HleEvent)).replace("{nilai}", nilai).replace("{target}", format.percent(h.batas, locale))}
+          <span data-putusan={pb.putusan ?? "angka"}>
+            {(pb.putusan === null ? s("mengajar.baris.angka")
+              : s("mengajar.baris.putusan").replace("{putusan}", s(`siklus.putusan.${pb.putusan}` as HleEvent)))
+              .replace("{nilai}", nilai).replace("{target}", format.percent(h.batas, locale))}
           </span>
         ) : nilai}
         {/* owner decisions E1, D14: a recalculated sitting is explained directly under its figure, with its reason */}
@@ -143,7 +145,7 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
           {catatan.tugas.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("mengajar.murid1.tugas_kosong")} />
           ) : (
-            <dl className="pin-facts">
+            <dl className="pin-facts pin-facts-catatan">
               {catatan.tugas.map((x) => (
                 <div key={x.id}>
                   {/* Daisy (1fad2861, B2): by the instrument's name, as «Hasil resmi» below says it */}
@@ -168,7 +170,7 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
           ) : catatan.daftarHasil.length === 0 && !hanyaTakTerhitung ? (
             <Kosong jenis="belum" kalimat={s("mengajar.murid1.hasil_kosong")} />
           ) : (
-            <dl className="pin-facts">
+            <dl className="pin-facts pin-facts-catatan">
               {/* AR-C §4 (Daisy's ARC-KATA §4; L-43, L-55; Sharon's ruling (b)): each Uji Penguasaan by the database's
                   in-force mark: the row in force first, earlier attempts folded under it, each numbered; an overridden
                   sitting in force is read «Tidak dapat dihitung» and never replaced by an earlier one (L-134) */}
@@ -181,6 +183,10 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
                   </dd>
                   {k.berlaku.tidakDihitung ? (
                     <dd data-tidak-dihitung="">{s("mengajar.baris.tidak_dihitung")}</dd>
+                  ) : k.berlaku.tanpaBukti ? (
+                    // Sharon's C-RW1: no learner.result row and no L-134 signal (a non-official channel): no official result,
+                    // in Daisy's words, never «Tidak dapat dihitung»; no figure, no verdict word
+                    <dd data-tanpa-bukti="">{s("mengajar.baris.tanpa_hasil_resmi")}</dd>
                   ) : barisHasil(k.berlaku, true)}
                   {k.sebelumnya.length > 0 ? (
                     <dd>
@@ -190,7 +196,8 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
                           {k.sebelumnya.map((x) => (
                             <div key={x.sesi}>
                               <dt>{typeof x.percobaanKe === "number" ? s("hasil.percobaan_ke").replace("{n}", format.number(x.percobaanKe, locale)) : "—"}</dt>
-                              {x.tidakDihitung ? <dd data-tidak-dihitung="">{s("mengajar.baris.tidak_dihitung")}</dd> : barisHasil(x, false)}
+                              {x.tidakDihitung ? <dd data-tidak-dihitung="">{s("mengajar.baris.tidak_dihitung")}</dd>
+                                : x.tanpaBukti ? <dd data-tanpa-bukti="">{s("mengajar.baris.tanpa_hasil_resmi")}</dd> : barisHasil(x, false)}
                             </div>
                           ))}
                         </dl>

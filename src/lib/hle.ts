@@ -2508,7 +2508,7 @@ export type HleEvent =
   | "mengajar.murid1.tujuan_kosong"
   | "mengajar.murid1.tujuan_belum_uji" | "mengajar.murid1.tujuan_gagal"
   | "mengajar.baris.tidak_dihitung" | "mengajar.murid1.tidak_dihitung.lanjut"
-  | "mengajar.baris.putusan"
+  | "mengajar.baris.putusan" | "mengajar.baris.angka" | "mengajar.baris.tanpa_hasil_resmi"
   | "mengajar.kesempatan.berlaku" | "mengajar.kesempatan.sebelumnya"
   | "mengajar.murid.judul"
   | "mengajar.murid.sub"
@@ -8063,6 +8063,11 @@ const table: Table = {
   // AR-C row 2, Daisy's fix 2 (ARC-KATA «Row 2 fix 2», 0761b26e): the teacher's row, verdict word first ({putusan} from
   // siklus.putusan.*, by the sitting's bersertifikasi, Sharon's ruling (a)); one key so the phrase stays whole
   "mengajar.baris.putusan": { default: "{putusan} · {nilai} (target {target})", en: "{putusan} · {nilai} (target {target})" },
+  // Daisy (ARC-KATA 5ed9f64f, 2): where the sitting's kind is unknown, no verdict word, the figure only
+  "mengajar.baris.angka": { default: "{nilai} (target {target})", en: "{nilai} (target {target})" },
+  // Daisy (ARC-KATA «A sitting with no official result», be887731; Sharon's C-RW1): a sitting with no learner.result row and
+  // no L-134 signal, in the verdict line's place; it names no cause
+  "mengajar.baris.tanpa_hasil_resmi": { default: "Tidak ada hasil resmi untuk kesempatan ini.", en: "There is no official result for this attempt." },
   // AR-C (Daisy's ARC-KATA §4; L-43, L-55): the teacher's attempts, the row in force first, earlier ones folded under it
   "mengajar.kesempatan.berlaku": { default: "Hasil yang berlaku", en: "Result in force" },
   "mengajar.kesempatan.sebelumnya": { default: "Kesempatan sebelumnya ({n})", en: "Earlier attempts ({n})" },

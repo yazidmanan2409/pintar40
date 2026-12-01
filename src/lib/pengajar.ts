@@ -962,14 +962,19 @@ export function vonisHasil(h: Pick<HasilResmi, "mode" | "penguasaan" | "batas" |
  * `alasan` is the line under it: a missed must-be-right question, or a gate that cannot be read. Null where vonisHasil
  * gives no verdict (withdrawn, no sealed mark, no figure).
  */
-export type PutusanBaris = { putusan: "LULUS" | "BELUM" | "TIDAK_TENTU" | "CAPAI" | "BELUM_CAPAI"; alasan: "GERBANG" | "TAK_DIKETAHUI" | null };
+export type PutusanBaris = { putusan: "LULUS" | "BELUM" | "TIDAK_TENTU" | "CAPAI" | "BELUM_CAPAI" | null; alasan: "GERBANG" | "TAK_DIKETAHUI" | null };
 export function putusanBaris(h: Pick<HasilResmi, "mode" | "penguasaan" | "batas" | "ditarik" | "gerbang" | "bersertifikasi">): PutusanBaris | null {
   const v = vonisHasil(h);
   if (v === null) return null;
-  const sertifikat = h.bersertifikasi === true;
+  // Daisy (ARC-KATA 5ed9f64f): (3) a gate that cannot be read is «Belum dapat ditentukan» for either kind; (2) the kind is
+  // the sitting's captured purpose, known by type for a Pemetaan Awal (never certifying); where it is unknown (the read
+  // failed, or the sitting is not listed) no verdict word at all, the figure only (putusan null), never a guessed family
   if (v === "TAK_DIKETAHUI") return { putusan: "TIDAK_TENTU", alasan: "TAK_DIKETAHUI" };
-  if (v === "TERCAPAI") return { putusan: sertifikat ? "LULUS" : "CAPAI", alasan: null };
-  return { putusan: sertifikat ? "BELUM" : "BELUM_CAPAI", alasan: v === "GERBANG" ? "GERBANG" : null };
+  const alasan = v === "GERBANG" ? "GERBANG" : null;
+  const jenis = h.mode === "PRE_TEST" ? false : h.bersertifikasi;
+  if (jenis === undefined) return { putusan: null, alasan };
+  if (v === "TERCAPAI") return { putusan: jenis ? "LULUS" : "CAPAI", alasan: null };
+  return { putusan: jenis ? "BELUM" : "BELUM_CAPAI", alasan };
 }
 
 /**
@@ -987,9 +992,14 @@ export function namaInstrumen(mode: string, judul: string | null, kata: () => st
  * is the result in force, as the database says it (berlaku_murid_kelas, by sesi_berlaku): ids and ordinals only.
  */
 export type BarisBerlaku = { assessment_assignment_id: string; mode: string; session_id: string; percobaan_ke: number | null; berlaku: boolean; bersertifikasi?: boolean };
-/** A sitting the read lists that has no learner.result row (overridden, not counted): its id and ordinal, nothing else. */
-export type TanpaHasil = { sesi: string; percobaanKe: number | null; tidakDihitung: true };
-export type DenganHasil = HasilResmi & { percobaanKe: number | null; tidakDihitung?: undefined };
+/** A sitting the read lists that has no learner.result row: its id and ordinal, nothing else. Sharon's C-RW1: it is
+ *  «Tidak dapat dihitung» (tidakDihitung) only where the database's L-134 signal names it (daftar_pengerjaan.dihitung =
+ *  false, an integrity review's set-aside); otherwise it has no official result (tanpaBukti: a non-official channel,
+ *  INV-20), which says nothing of a review. */
+export type TanpaHasil =
+  | { sesi: string; percobaanKe: number | null; tidakDihitung: true; tanpaBukti?: undefined }
+  | { sesi: string; percobaanKe: number | null; tanpaBukti: true; tidakDihitung?: undefined };
+export type DenganHasil = HasilResmi & { percobaanKe: number | null; tidakDihitung?: undefined; tanpaBukti?: undefined };
 export type KelompokHasil = { tugas: string; berlaku: DenganHasil | TanpaHasil; sebelumnya: Array<DenganHasil | TanpaHasil> };
 
 /**
@@ -998,14 +1008,18 @@ export type KelompokHasil = { tugas: string; berlaku: DenganHasil | TanpaHasil; 
  * «tidak dapat dihitung», and never promotes an earlier attempt (L-134). A failed read (null) groups nothing and claims
  * nothing; a result the read does not list stays a plain row. Pure, so a test drives exactly what the page shows.
  */
-export function kelompokHasil(daftar: readonly HasilResmi[], berlaku: readonly BarisBerlaku[] | null): { uji: KelompokHasil[]; lain: HasilResmi[] } {
+export function kelompokHasil(daftar: readonly HasilResmi[], berlaku: readonly BarisBerlaku[] | null,
+  takTerhitung: ReadonlySet<string> = new Set()): { uji: KelompokHasil[]; lain: HasilResmi[] } {
   if (!berlaku) return { uji: [], lain: [...daftar] };
   const perSesi = new Map(daftar.map((h) => [h.sesi, h]));
   const dipakai = new Set<string>();
   const satu = (b: BarisBerlaku): DenganHasil | TanpaHasil => {
     dipakai.add(b.session_id);
     const h = perSesi.get(b.session_id);
-    return h ? { ...h, percobaanKe: b.percobaan_ke, bersertifikasi: b.bersertifikasi } : { sesi: b.session_id, percobaanKe: b.percobaan_ke, tidakDihitung: true };
+    if (h) return { ...h, percobaanKe: b.percobaan_ke, bersertifikasi: b.bersertifikasi };
+    return takTerhitung.has(b.session_id)
+      ? { sesi: b.session_id, percobaanKe: b.percobaan_ke, tidakDihitung: true }
+      : { sesi: b.session_id, percobaanKe: b.percobaan_ke, tanpaBukti: true };
   };
   const uji = berlaku.filter((b) => b.mode === "POST_TEST");
   const kelompok: KelompokHasil[] = [];
@@ -1061,15 +1075,18 @@ export async function catatanMurid(kelasId: string, institusi: string, orang: st
   type BarisSegel = { id: string; pass_mark: number | string | null; learning_assignment_id: string | null; learning_assignments: { status: string } | null };
   const segel = new Map(rows<BarisSegel>(segelData).map((x) => [x.id, x.pass_mark == null ? null : Number(x.pass_mark)]));
   const tutup = new Set(rows<BarisSegel>(segelData).filter((x) => x.learning_assignment_id && x.learning_assignments?.status !== "ACTIVE").map((x) => x.id));
-  // AR-B L-134: whether this learner's latest hand-in counts is the database's word (daftar_pengerjaan), the one authority
+  // AR-B L-134: whether this learner's latest hand-in counts is the database's word (daftar_pengerjaan), the one authority;
+  // AR-C C-RW1 (Sharon): the same signal, by the sitting it names, is the only source of «Tidak dapat dihitung» below
+  const takTerhitung = new Set<string>();
   const tidakDihitung = Object.fromEntries(await Promise.all(tugas.map(async (x) => {
     const baris = (await daftarPengerjaan(kelasId, x.id))?.find((b) => b.person_id === orang);
+    if (baris?.sesi_id && tidakDapatDihitung(baris)) takTerhitung.add(baris.sesi_id);
     return [x.id, baris ? tidakDapatDihitung(baris) : false] as const;
   })));
   // AR-C §4 (Sharon's ruling (b)): which sitting is in force is the database's word; a failed read groups nothing
   const { data: berlakuData, error: berlakuGalat } = await c.rpc("berlaku_murid_kelas", { p_class: kelasId, p_learner: orang });
   const catatan = susunCatatan(orang, tugas.map((x) => ({ ...x, batas: segel.get(x.id) ?? null, tertutup: tutup.has(x.id) })), rows<SesiMurid>(sesiData), hasil, tidakDihitung);
-  return { ...catatan, kelompok: kelompokHasil(catatan.daftarHasil, berlakuGalat ? null : rows<BarisBerlaku>(berlakuData)) };
+  return { ...catatan, kelompok: kelompokHasil(catatan.daftarHasil, berlakuGalat ? null : rows<BarisBerlaku>(berlakuData), takTerhitung) };
 }
 
 type SesiMurid = { id: string; assessment_assignment_id: string; person_id: string; status: string; finalized_at?: string | null };
@@ -1267,7 +1284,10 @@ export const JENDELA_MENIT = [10, 15, 30] as const;
  * «gerbang», listed and pre-ticked with those below it; a gate that cannot be read is «tak_diketahui», listed after
  * them and before the rest, never pre-ticked and never «capai» (Sharon's Q3; Daisy). The figure shows in every row.
  */
-export type BarisUlang = { id: string; nama: string; penguasaan: number | null; status: "bawah" | "gerbang" | "tak_diketahui" | "belum" | "capai" };
+export type BarisUlang = { id: string; nama: string; penguasaan: number | null; status: "bawah" | "gerbang" | "tak_diketahui" | "belum" | "capai";
+  /** AR-C row 2 (Daisy 5ed9f64f, 1): that latest attempt's captured purpose, as berlaku_murid_kelas reads it; absent when
+   *  not read, and then the line shows the figure only */
+  bersertifikasi?: boolean };
 
 /** Pure: those not reaching the target first (below it lowest first, then the gate), then those whose gate cannot be
  *  read, then those not finished, then the rest; by name within each. `gerbang` is each learner's gate on that latest
@@ -1277,6 +1297,7 @@ export function urutUlang(
   penguasaan: ReadonlyMap<string, number | null>,
   batas: number | null,
   gerbang: ReadonlyMap<string, boolean | null> = new Map(),
+  sertifikat: ReadonlyMap<string, boolean> = new Map(),
 ): BarisUlang[] {
   const peringkat = { bawah: 0, gerbang: 0, tak_diketahui: 1, belum: 2, capai: 3 } as const;
   return murid
@@ -1284,7 +1305,7 @@ export function urutUlang(
       const p = penguasaan.has(m.id) ? penguasaan.get(m.id) ?? null : null;
       const v = vonisHasil({ mode: "POST_TEST", penguasaan: p, batas, gerbang: gerbang.get(m.id) ?? null });
       const status = p === null ? "belum" : v === "DI_BAWAH" ? "bawah" : v === "GERBANG" ? "gerbang" : v === "TAK_DIKETAHUI" ? "tak_diketahui" : "capai";
-      return { id: m.id, nama: m.nama, penguasaan: p, status };
+      return { id: m.id, nama: m.nama, penguasaan: p, status, bersertifikasi: sertifikat.get(m.id) };
     })
     .sort((a, b) => peringkat[a.status] - peringkat[b.status]
       || (peringkat[a.status] === 0 ? (a.penguasaan ?? 0) - (b.penguasaan ?? 0) : 0)
@@ -1355,6 +1376,7 @@ export async function bahanUlang(kelasId: string, institusi: string, penugasan: 
   const penguasaan = new Map<string, number | null>();
   // Z K-01: and that same attempt's gate, as learner.result gives it (anything but a boolean is not known)
   const gerbang = new Map<string, boolean | null>();
+  const sertifikat = new Map<string, boolean>();
   await Promise.all(fakta.murid.filter((m) => terakhir.has(m.id)).map(async (m) => {
     const { data: amplop, error } = await c.rpc("metric_evaluate", { p_metric_id: "learner.result", p_node: m.id, p_institution: institusi });
     const nilai = !error && amplop && (amplop as Amplop).status === "ok" && Array.isArray((amplop as Amplop).value)
@@ -1363,6 +1385,10 @@ export async function bahanUlang(kelasId: string, institusi: string, penugasan: 
     const v = baris?.mastery;
     penguasaan.set(m.id, typeof v === "number" ? v : v == null ? null : Number(v));
     gerbang.set(m.id, typeof baris?.safety_gate_passed === "boolean" ? baris.safety_gate_passed : null);
+    // AR-C row 2 (Daisy 5ed9f64f, 1; Sharon's ruling (a)): that attempt's captured purpose, the verdict word's family
+    const { data: berlakuData, error: berlakuGalat } = await c.rpc("berlaku_murid_kelas", { p_class: kelasId, p_learner: m.id });
+    const jenis = berlakuGalat ? undefined : rows<BarisBerlaku>(berlakuData).find((b) => b.session_id === terakhir.get(m.id)?.id)?.bersertifikasi;
+    if (typeof jenis === "boolean") sertifikat.set(m.id, jenis);
   }));
   const batas = aa.pass_mark == null ? null : Number(aa.pass_mark);
   const nama = new Map(fakta.murid.map((m) => [m.id, m.nama]));
@@ -1373,7 +1399,7 @@ export async function bahanUlang(kelasId: string, institusi: string, penugasan: 
     tertutup: la.status !== "ACTIVE",
     judul,
     batas,
-    murid: urutUlang(fakta.murid, penguasaan, batas, gerbang),
+    murid: urutUlang(fakta.murid, penguasaan, batas, gerbang, sertifikat),
     pelajaran,
     permintaan: rows<BarisMinta>(minta).map((r) => ({
       id: r.id, orang: r.person_id, nama: nama.get(r.person_id) ?? "—", kapan: r.requested_at,

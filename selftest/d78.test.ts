@@ -436,7 +436,10 @@ export const d78Tests: SelfTest[] = [
         c.expect(en.includes("Reports use the latest result (70%)") && !en.includes("Reason recorded"), `the English note, or a blank reason drawn: «${en}»`);
       }
       const hal = kode(baca(ctx.repoRoot, "src/app/mengajar/[kelas]/murid/[orang]/page.tsx"));
-      c.expect(/\{h\.penguasaan === null \? "—" : format\.percent\(h\.penguasaan, locale\)\}\s*\{h\.dihitungUlang \? <CatatanHitungUlang baru=\{h\.penguasaan\} asli=\{h\.asli\} alasan=\{h\.alasan\}/.test(hal),
+      // RESTATED (AR-C row 2, Daisy's fix 2): the figure is now the verdict line («Lulus · 70% (target 60%)», or the figure
+      // alone where no verdict is known); the note still comes directly under it
+      c.expect(/const nilai = h\.penguasaan === null \? "—" : format\.percent\(h\.penguasaan, locale\);/.test(hal)
+        && /\) : nilai\}\s*(?:\{\/\*[^*]*\*\/\}\s*)?\{h\.dihitungUlang \? <CatatanHitungUlang baru=\{h\.penguasaan\} asli=\{h\.asli\} alasan=\{h\.alasan\}/.test(hal),
         "the teacher's learner page does not place the recalculation note directly under the figure");
       // the owner's Kenaikan question: the figure is a mean over (learner, chapter) pairs, said as such, with both counts
       const naik = { status: "ok", metric_id: "class.net_gain", label_key: "metrik.kenaikan.label", meaning_key: "metrik.kenaikan.arti", value: 0.18, sample: 7, pairs: 10 };

@@ -121,7 +121,16 @@ export default async function UlangKelas({
                             ? s("mengajar.ulang.belum_uji")
                             : m.status === "gerbang" || m.status === "tak_diketahui"
                             ? `${m.penguasaan === null ? "—" : format.percent(m.penguasaan, locale)} · ${s(m.status === "gerbang" ? "mengajar.ulang.gerbang" : "mengajar.ulang.tak_diketahui")}`
-                            : `${m.status === "bawah" ? `${s("mengajar.murid1.di_bawah_target")} · ` : ""}${m.penguasaan === null ? "—" : format.percent(m.penguasaan, locale)}`}
+                            : (() => {
+                              // AR-C row 2 (Daisy 5ed9f64f, 1): a learner's chapter result is a verdict, word first by that
+                              // attempt's purpose (~~«di bawah target · 45%»~~); the kind unknown, the figure only
+                              const nilai = m.penguasaan === null ? "—" : format.percent(m.penguasaan, locale);
+                              const pb = bahan.batas === null ? null : ajar.putusanBaris({ mode: "POST_TEST", penguasaan: m.penguasaan, batas: bahan.batas, gerbang: true, bersertifikasi: m.bersertifikasi });
+                              if (!pb || bahan.batas === null) return nilai;
+                              return (pb.putusan === null ? s("mengajar.baris.angka")
+                                : s("mengajar.baris.putusan").replace("{putusan}", s(`siklus.putusan.${pb.putusan}` as HleEvent)))
+                                .replace("{nilai}", nilai).replace("{target}", format.percent(bahan.batas, locale));
+                            })()}
                         </small>
                       </span>
                     </label>
