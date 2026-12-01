@@ -1,5 +1,7 @@
 # F · Development and verification
 
+> **SUPERSEDED, NOT FOR CONSOLIDATION (Bob 15:12Z).** Second Eye's F page on `claude/kb-next3` (`a9610437`) is the page; this draft is kept only as a record. What it adds that F lacks is listed in `audit/79/F-UJI-JALAN.md` (§ What F §2 needs).
+
 **Owner: Second Eye; journeys: the audit builder (Z-UX).** This page is an index. It describes nothing itself. Where it and a named record differ, the record governs. **Nothing here authorises a production deployment, migration or configuration change.**
 
 Drafted by Z-UX on 1 Dec 2026 against main `e9567c40`, for Second Eye's accuracy check. From zero to a green local run: **[DEV-SETUP.md](DEV-SETUP.md)**.

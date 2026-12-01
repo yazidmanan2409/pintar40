@@ -1,5 +1,7 @@
 # Developer setup from zero
 
+> **SUPERSEDED, NOT FOR CONSOLIDATION (Bob 15:12Z).** Second Eye's F page on `claude/kb-next3` (`a9610437`) is the page; this draft is kept only as a record. What it adds that F lacks is listed in `audit/79/F-UJI-JALAN.md` (§ What F §2 needs).
+
 **Owner: Second Eye (accuracy); drafted by Z-UX, 1 Dec 2026, against main `e9567c40`.** It fills INVENTORY §3 gap 2. It points to `scripts/dev/README.md` (the dev loop) and, for the journeys, to `audit/79/MENJALANKAN.md` on `claude/audit-79-world`; it adds only what neither covers. **Nothing here touches staging or production, and no value of any key appears here: names only.**
 
 Each step says whether it was **run here** (a cloud session container, Linux, 1 Dec 15:0xZ, on `e9567c40`) or **not run here**.
