@@ -24,3 +24,8 @@
 
 ## Not in scope
 The files Daisy marks «not to copy»: the logs, the proposals, `alat/` and the old `src/` copies.
+
+## PR #45 (head 47338eabb1e9ba62725f8335a3b54d0a86126ee7): the PASS carries (2026-12-01 ~16:10Z)
+- **233 files** (232 added; `docs/knowledge-base/H-experience.md` modified). **Every one is byte-identical to a2aeb1b5**, which I checked blob by blob.
+- **The only difference from what I reviewed:** `sistem-desain/alat/` (14 build-tool files) is left out, because main's tsc fails on them. That is a subtraction, so nothing new is published.
+- **required: ci green on 47338eab, read from the API.**
