@@ -21,6 +21,9 @@
  *             siklus.di.penguasaan_berjalan in Daisy's words for an open sitting; L-46 siklus.siap.arti in place of
  *             map.intro once every lesson is read; R-1 the chapter in «Langkah berikutnya» keeps its title and its one
  *             status line in «Pembelajaran Anda», with no trail, button or note.
+ *   ARC-C303  Daisy's «Row 3: two more step states» (2536d42f): a short heading and an _arti line for handed in
+ *             (siklus.di.penguasaan_dikumpulkan) and ended (siklus.di.penguasaan_berakhir), no verdict word; statusKey and
+ *             artiKey name them; the _arti line is drawn under the heading on the chapter panel and the home's top card.
  */
 import { Checks, type SelfTest } from "./lib";
 import * as siklus from "../src/lib/siklus";
@@ -115,6 +118,42 @@ export const arcC3Tests: SelfTest[] = [
       c.expect(/\{diAtas \? null : <JejakSiklus/.test(kartu) && /\{aksi && !diAtas \?/.test(kartu) && /\{catatan && !diAtas \?/.test(kartu),
         "KartuTugas keeps its trail, button or note for the chapter shown above (R-1)");
       return c.verdict("one open rule on every caller; the approved retake reaches posisi and leads; no start on handed in or ended; an approval offers its instrument's action; siklus.habis never while one waits; L-64, L-46 and R-1 as Daisy wrote them");
+    },
+  },
+  {
+    id: "ARC-C303",
+    run: async () => {
+      const c = new Checks();
+      const kata: Array<[string, string, string]> = [
+        ["siklus.di.penguasaan_dikumpulkan", "Uji Penguasaan sudah dikumpulkan", "The Mastery Check is handed in"],
+        ["siklus.di.penguasaan_dikumpulkan_arti", "Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.", "Its result is being prepared. You don't need to do anything."],
+        ["siklus.di.penguasaan_berakhir", "Uji Penguasaan sudah berakhir", "The Mastery Check has ended"],
+        ["siklus.di.penguasaan_berakhir_arti", "Tanyakan langkah berikutnya kepada guru Anda.", "Ask your teacher what comes next."],
+      ];
+      for (const [k, id, en] of kata) {
+        const w = (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
+        c.expect(w.default === id && w.en === en, `${k} reads «${w.default}» / «${w.en}»; Daisy's (2536d42f) differ`);
+      }
+      const S = (o: Record<string, string | null>) => ({ pre_assignment: "a", pre_session: "q", pre_status: "FINALIZED", post_assignment: "b", post_session: "p", post_status: null, post_in_force: null, ...o }) as unknown as Parameters<typeof siklus.posisi>[0];
+      const pos = siklus.posisi as unknown as (s: unknown, l: unknown, o?: { ditawarkan?: boolean }) => siklus.Posisi;
+      const arti = (siklus as unknown as { artiKey?: (p: siklus.Posisi) => string | null }).artiKey;
+      const kasus: Array<[string, siklus.Posisi, string, string | null]> = [
+        ["handed in", pos(S({ post_status: "SUBMITTED" }), []), "siklus.di.penguasaan_dikumpulkan", "siklus.di.penguasaan_dikumpulkan_arti"],
+        ["ended, not offered", pos(S({ post_status: "TERMINATED" }), [], { ditawarkan: false }), "siklus.di.penguasaan_berakhir", "siklus.di.penguasaan_berakhir_arti"],
+        ["ended, still offered", pos(S({ post_status: "TERMINATED" }), [], { ditawarkan: true }), "siklus.di.penguasaan", null],
+        ["open", pos(S({ post_status: "IN_PROGRESS" }), []), "siklus.di.penguasaan_berjalan", null],
+      ];
+      if (c.expect(typeof arti === "function", "artiKey (the line under a step's heading) is missing") && arti) {
+        for (const [nama, p, kunci, a] of kasus) {
+          c.expect(siklus.statusKey(p) === kunci && arti(p) === a, `${nama}: ${siklus.statusKey(p)} / ${arti(p)} (expected ${kunci} / ${a})`);
+        }
+      }
+      const panel = readFileSync("src/app/belajar/[tugas]/page.tsx", "utf8"), atas = readFileSync("src/components/siklus/PanelLanjut.tsx", "utf8");
+      for (const [nama, src] of [["the chapter panel", panel], ["the home's top card", atas]] as const) {
+        c.expect(/<\/h2>\s*\{artiKey\((p|posisi)\) \? <p className="pin-sub" data-arti-langkah="">\{s\(artiKey\((p|posisi)\) as HleEvent\)\}<\/p> : null\}/.test(src),
+          `${nama} does not draw the step's _arti line directly under its heading`);
+      }
+      return c.verdict("handed in and ended each a short heading and an _arti line in Daisy's words (2536d42f), named by statusKey and artiKey, drawn under the heading on the chapter panel and the home's top card");
     },
   },
 ];
