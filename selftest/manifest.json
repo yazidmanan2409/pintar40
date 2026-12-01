@@ -4226,7 +4226,7 @@
       "id": "ARC-C111",
       "runner": "static",
       "requires": ["db"],
-      "proves": "AR-C row 3, Sharon 10:57Z (1), red first, selftest/arc-c1.test.ts reads pengerjaan_saya as the learner over a rolled-back sitting with and without authoritative_deadline: berbatas_waktu true for a timed sitting, false for an untimed one, read from authoritative_deadline"
+      "proves": "AR-C row 3, Sharon 10:57Z (1), red first, selftest/arc-c1.test.ts executes pengerjaan_saya against the migrations as the learner over a rolled-back sitting with and without authoritative_deadline (berbatas_waktu true for a timed sitting, false for an untimed one) and reads its prosrc (the key is read from authoritative_deadline)"
     },
     {
       "id": "ARC-C104",
@@ -4272,7 +4272,7 @@
     {
       "id": "ARC-C307",
       "runner": "static",
-      "proves": "AR-C row 3, Daisy R3-B, red first, selftest/arc-c3.test.ts reads «Apa berikutnya»: no verdict card while a retake is approved; the approval line, «Mulai Uji Penguasaan», then «Lihat bagian yang perlu dipelajari lagi» as a secondary link to the result's parts to review"
+      "proves": "AR-C row 3, Daisy R3-B, red first, selftest/arc-c3.test.ts reads the source of «Apa berikutnya» (src/app/belajar/[tugas]/lanjut/page.tsx): no verdict card while a retake is approved; the approval line, «Mulai Uji Penguasaan», then «Lihat bagian yang perlu dipelajari lagi» as a secondary link to the result's parts to review"
     },
     {
       "id": "ARC-C308",
@@ -4297,7 +4297,7 @@
     {
       "id": "ARC-C312",
       "runner": "static",
-      "proves": "AR-C row 3, Daisy R3-E (c1d2907e), red first, selftest/arc-c3.test.ts reads ItemPlayer and experience.css: the offline note is its own full-width row (pin-baris-penuh, role=status) directly after the clock's slot, outside the buttons' pin-sbchrome, and .pin-baris-penuh takes the bar's whole width"
+      "proves": "AR-C row 3, Daisy R3-E (c1d2907e), red first, selftest/arc-c3.test.ts reads the source of ItemPlayer and experience.css: the offline note is its own full-width row (pin-baris-penuh, role=status) directly after the clock's slot, outside the buttons' pin-sbchrome, and .pin-baris-penuh takes the bar's whole width"
     },
     {
       "id": "ARC-C413",
