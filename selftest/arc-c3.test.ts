@@ -10,7 +10,9 @@
  *                leads the home (defect (b));
  *             4. a sitting in force (or the latest finalised) → HASIL, finished;
  *             5. a sitting begun, none in force: ready only while the assignment is on offer (may_start_assessment's
- *                decision, read through the open assessments), else the ended state with no start;
+ *                decision, read through assessment_orientation for that state only; Sharon 08:59Z), else the ended
+ *                state with no start; an EXPIRED sitting is scored in time, so it reads as being prepared, under its
+ *                own heading (Sharon 08:59Z; Daisy 2536d42f);
  *             then the Pemetaan Awal and the lessons as before. sesiTerbuka is the one «open» rule.
  *   ARC-C302  the callers (Bob 08:49Z, Daisy 49c0c4b2): the home, the chapter panel and «Apa berikutnya» call it
  *             «berjalan» only through sesiTerbuka (never «≠ FINALIZED»); the home and the panel give posisi the
@@ -57,7 +59,9 @@ export const arcC3Tests: SelfTest[] = [
         ["a retake ended not counted after a finished attempt", { post_session: "p2", post_status: "TERMINATED", post_in_force: "p1" }, {}, "HASIL/-/true"],
         ["…and another attempt approved", { post_session: "p2", post_status: "TERMINATED", post_in_force: "p1" }, { sekaliLagi: true }, "PENGUASAAN/sekali_lagi/false"],
         ["(a) a first attempt ended not counted, still on offer", { post_session: "p1", post_status: "TERMINATED" }, { ditawarkan: true }, "PENGUASAAN/siap/false"],
-        ["(a) a first attempt expired, no longer on offer", { post_session: "p1", post_status: "EXPIRED" }, { ditawarkan: false }, "PENGUASAAN/berakhir/false"],
+        // Sharon 08:59Z: every EXPIRED sitting is scored in time, so it reads as being prepared, under its own heading
+        ["an expired sitting waiting to be scored", { post_session: "p1", post_status: "EXPIRED" }, { ditawarkan: false }, "PENGUASAAN/waktu_habis/false"],
+        ["(a) a first attempt ended not counted, no longer on offer", { post_session: "p1", post_status: "TERMINATED" }, { ditawarkan: false }, "PENGUASAAN/berakhir/false"],
         ["every lesson read, not begun", {}, {}, "PENGUASAAN/siap/false"],
       ];
       for (const [nama, o, opsi, mau] of kasus) {
@@ -69,6 +73,21 @@ export const arcC3Tests: SelfTest[] = [
       if (c.expect(typeof terbuka === "function", "sesiTerbuka (the one «open» rule) is missing") && terbuka) {
         const set = ["CREATED", "IN_PROGRESS", "PAUSED", "SUBMITTED", "FINALIZED", "TERMINATED", "EXPIRED", null].filter((x) => terbuka(x));
         c.expect(set.join(",") === "CREATED,IN_PROGRESS,PAUSED", `sesiTerbuka admits ${set.join(",")} (expected CREATED,IN_PROGRESS,PAUSED)`);
+      }
+      // rule 5's «on offer» is read only for its own state (Sharon 08:59Z: assessment_orientation, that state only)
+      const perlu = (siklus as unknown as { perluCekTawaran?: (s: unknown, o?: Opsi) => boolean }).perluCekTawaran;
+      if (c.expect(typeof perlu === "function", "perluCekTawaran (when rule 5 needs the orientation read) is missing") && perlu) {
+        const tanya: Array<[string, Record<string, string | null>, Opsi, boolean]> = [
+          ["ended not counted, none in force", { post_session: "p1", post_status: "TERMINATED" }, {}, true],
+          ["ended not counted, a result in force", { post_session: "p2", post_status: "TERMINATED", post_in_force: "p1" }, {}, false],
+          ["ended not counted, an approval waits", { post_session: "p1", post_status: "TERMINATED" }, { sekaliLagi: true }, false],
+          ["open", { post_session: "p1", post_status: "IN_PROGRESS" }, {}, false],
+          ["handed in", { post_session: "p1", post_status: "SUBMITTED" }, {}, false],
+          ["expired", { post_session: "p1", post_status: "EXPIRED" }, {}, false],
+          ["finished", { post_session: "p1", post_status: "FINALIZED", post_in_force: "p1" }, {}, false],
+          ["not begun", {}, {}, false],
+        ];
+        for (const [nama, o, opsi, mau] of tanya) c.expect(perlu(S(o), opsi) === mau, `perluCekTawaran, ${nama}: ${perlu(S(o), opsi)} (expected ${mau})`);
       }
       // (b) on the home: an approved retake leads, so siklus.habis never shows beside it
       const tugas = (t: string) => ({ learning_assignment_id: t, title: t }) as unknown as siklus.Kandidat["tugas"];
@@ -93,11 +112,16 @@ export const arcC3Tests: SelfTest[] = [
       c.expect(/const terbuka = [^;]*sesiTerbuka\(state\.post_status\)/.test(hasil) && !/state\.post_status !== "FINALIZED"/.test(hasil),
         "the result page's «a later attempt is open» is not sesiTerbuka (Sharon 08:44Z)");
       // (b) the approved retake reaches posisi on the home and the panel, from the read they already make
-      c.expect(/posisi\(state, lessons, \{[^}]*sekaliLagi: [^}]*\}\)/.test(beranda) && /posisi\(state, lessons, \{[^}]*sekaliLagi: [^}]*\}\)/.test(panel)
+      // rule 5's «on offer» from assessment_orientation, asked only in its own state (Sharon 08:59Z)
+      for (const [nama, src] of [["the home", beranda], ["the chapter panel", panel]] as const) {
+        c.expect(/perluCekTawaran\(state, \{ sekaliLagi \}\)\s*\?\s*\(await engine\.orientation\(db, state\.post_assignment as string\)\.catch\(\(\) => null\)\) !== null\s*:\s*undefined/.test(src)
+          && /posisi\(state, lessons, \{ sekaliLagi, ditawarkan \}\)/.test(src), `${nama} does not read rule 5's «on offer» from assessment_orientation, in that state only`);
+      }
+      c.expect(/posisi\(state, lessons, \{[^}]*sekaliLagi[^}]*\}\)/.test(beranda) && /posisi\(state, lessons, \{[^}]*sekaliLagi[^}]*\}\)/.test(panel)
         && /catatanBab\(state\)/.test(panel), "the home or the chapter panel does not give posisi the approved retake (catatanBab)");
       // handed in or ended: no start offered
-      c.expect(/penguasaan === "dikumpulkan" \|\| [^?]*penguasaan === "berakhir"\s*\?\s*null/.test(beranda.replace(/\s+/g, " "))
-        && /penguasaan === "dikumpulkan" \|\| [^?]*penguasaan === "berakhir"\s*\?\s*null/.test(panel.replace(/\s+/g, " ")),
+      c.expect(/tanpaMulai\(k\.posisi\)\s*\?\s*null/.test(beranda.replace(/\s+/g, " ")) && /tanpaMulai\(p\)\s*\?\s*null/.test(panel.replace(/\s+/g, " "))
+        && typeof (siklus as unknown as { tanpaMulai?: unknown }).tanpaMulai === "function",
         "a sitting handed in, or ended and no longer on offer, still offers a start on the home or the panel");
       // an approval offers the instrument's own action, never a bare «Mulai» (Daisy 49c0c4b2)
       c.expect(!/sync\.mulai_lagi/.test(beranda), "the home still offers an approval with a bare «Mulai» (sync.mulai_lagi)");
@@ -129,6 +153,7 @@ export const arcC3Tests: SelfTest[] = [
         ["siklus.di.penguasaan_dikumpulkan_arti", "Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.", "Its result is being prepared. You don't need to do anything."],
         ["siklus.di.penguasaan_berakhir", "Uji Penguasaan sudah berakhir", "The Mastery Check has ended"],
         ["siklus.di.penguasaan_berakhir_arti", "Tanyakan langkah berikutnya kepada guru Anda.", "Ask your teacher what comes next."],
+        ["siklus.di.penguasaan_waktu_habis", "Waktu Uji Penguasaan sudah habis", "The Mastery Check's time is up"],
       ];
       for (const [k, id, en] of kata) {
         const w = (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
@@ -141,6 +166,7 @@ export const arcC3Tests: SelfTest[] = [
         ["handed in", pos(S({ post_status: "SUBMITTED" }), []), "siklus.di.penguasaan_dikumpulkan", "siklus.di.penguasaan_dikumpulkan_arti"],
         ["ended, not offered", pos(S({ post_status: "TERMINATED" }), [], { ditawarkan: false }), "siklus.di.penguasaan_berakhir", "siklus.di.penguasaan_berakhir_arti"],
         ["ended, still offered", pos(S({ post_status: "TERMINATED" }), [], { ditawarkan: true }), "siklus.di.penguasaan", null],
+        ["expired, being scored (Sharon 08:59Z)", pos(S({ post_status: "EXPIRED" }), []), "siklus.di.penguasaan_waktu_habis", "siklus.di.penguasaan_dikumpulkan_arti"],
         ["open", pos(S({ post_status: "IN_PROGRESS" }), []), "siklus.di.penguasaan_berjalan", null],
       ];
       if (c.expect(typeof arti === "function", "artiKey (the line under a step's heading) is missing") && arti) {
