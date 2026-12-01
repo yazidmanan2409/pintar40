@@ -63,6 +63,9 @@
  *   ARC-C312  Daisy R3-E (c1d2907e): the offline note («Sedang luring. …») has its own full-width row under the status
  *             line at every width, never sharing a row with the buttons: it stands outside pin-sbchrome, directly after
  *             the clock's slot, and .pin-baris-penuh takes the bar's whole width.
+ *   ARC-C313  L-165 (ledger; Daisy's words, ARC-KATA 02dfed5f): the disabled-answer hint follows the item type. A «Pilih
+ *             semua …» question (MCQ_MULTI) says pengerjaan.pilih_dulu_banyak «Pilih paling sedikit satu jawaban dulu.»; a
+ *             single-answer one (MCQ_SINGLE) keeps alasan.nonaktif.jawab «Pilih satu jawaban dulu.»; one test per type.
  */
 import { Checks, type SelfTest } from "./lib";
 import * as siklus from "../src/lib/siklus";
@@ -480,6 +483,23 @@ export const arcC3Tests: SelfTest[] = [
       c.expect(iNote > 0 && iNote < iKrom, "R3-E: the offline note is not its own row (pin-baris-penuh, role=status) directly before the buttons");
       c.expect(/\.pin-soalbar \.pin-baris-penuh \{[^}]*flex: 1 1 100%/.test(css), "R3-E: .pin-baris-penuh does not take the bar's whole width");
       return c.verdict("the offline note has its own full-width row under the status line, never beside the buttons");
+    },
+  },
+  {
+    id: "ARC-C313",
+    run: async () => {
+      const c = new Checks();
+      const w = (k: string) => (telling(k as HleEvent) ?? {}) as Record<string, string | undefined>;
+      const banyak = w("pengerjaan.pilih_dulu_banyak"), satu = w("alasan.nonaktif.jawab");
+      c.expect(banyak.default === "Pilih paling sedikit satu jawaban dulu." && banyak.en === "Choose at least one answer first.",
+        `L-165: pengerjaan.pilih_dulu_banyak is not Daisy's words: «${banyak.default}» / «${banyak.en}»`);
+      c.expect(satu.default === "Pilih satu jawaban dulu." && satu.en === "Choose one answer first.", `alasan.nonaktif.jawab changed: «${satu.default}» / «${satu.en}»`);
+      const pemain = readFileSync(new URL("../src/app/belajar/_components/ItemPlayer.tsx", import.meta.url), "utf8");
+      c.expect(/const banyak = current\.item\.item_type === "MCQ_MULTI";/.test(pemain), "L-165: the player does not ask the current item's type for the hint");
+      // per item type: MCQ_MULTI → the «at least one» hint; MCQ_SINGLE (else) → the single-answer hint
+      c.expect(/\(banyak \? <AlasanNonaktif id="jawab-alasan">\{kata\("pengerjaan\.pilih_dulu_banyak"\)\}<\/AlasanNonaktif> : <AlasanNonaktif id="jawab-alasan">\{kata\("alasan\.nonaktif\.jawab"\)\}<\/AlasanNonaktif>\)/.test(pemain),
+        "L-165: a «Pilih semua» (MCQ_MULTI) question is told «Pilih satu jawaban dulu.»; a single-answer one must keep it");
+      return c.verdict("the disabled-answer hint follows the item type: MCQ_MULTI «Pilih paling sedikit satu jawaban dulu.», MCQ_SINGLE «Pilih satu jawaban dulu.»");
     },
   },
 ];
