@@ -733,3 +733,10 @@ Bob paces the work. The usage allowance is shared by every session.
   - Merge authorisation requested from the owner, because the PR touches CLAUDE.md.
 - **~12:35Z, owner:** Bob may merge routine documentation-only knowledge-base consolidations on Sharon's confidentiality PASS and green CI. This excludes new decisions, policy changes, approval boundaries, code, workflows, CLAUDE.md and .claude. Recorded in ACTIVE-GOVERNANCE §7. PR #41 merged at f807118f.
 - **~12:40Z, owner:** the knowledge base is updated at every version or major accepted milestone, before the next phase, as part of normal closure (ACTIVE-GOVERNANCE §4). **Applied from AR-C:** each batch closure on staging includes a knowledge-base update (HANDOVER, and any page the batch changed) in that day's consolidation.
+- **12:35Z, AR-C ROW 3 CLOSED:**
+  - full run r18 on 060d2bba is green: lint 0 errors, tsc clean, static 1080/0, sweep 1449/0, app 249/0 with 1 justified skip;
+  - Sharon MET on every condition; Daisy PASS at 12:23Z (2764702c);
+  - r17 is void.
+- **Row 5's design (C-5 + L-59) is agreed:** Sharon approves with D5-1, and Daisy agrees. Code starts tomorrow, red-first (ARC-C501–C506).
+- **L-165** is red-first plus fix (ARC-C313) at 17a8cb97; it is in tonight only if r19 is green.
+- **AR-C now:** rows 0–4 and 6 are met; rows 5 and 7 remain; then the checklist, then «settled».
