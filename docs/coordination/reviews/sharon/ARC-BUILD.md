@@ -566,3 +566,26 @@ select p.proname,
   - `kelompokA1` now lets the latest sitting decide (open or held → «sedang» / «Ditahan»; granted and unused → «belum»; otherwise the lists' state);
   - it reads only `daftar_pengerjaan`'s `keadaan`, `status` and `izin_belum_dipakai`, with no new read.
   - **MET on code.** The word is Daisy's.
+
+## Row 3 (C-2), `posisi()`: design ruled (2026-12-01 ~08:55Z)
+- **The builder's three defects are real:**
+  - (a) an ended sitting shows «Lanjutkan»;
+  - (b) a waiting approved retake sits beside «Tidak ada lagi yang menunggu»;
+  - (c) an open retake reads as a first attempt.
+  - The proposed first-match order is approved, **with the two answers and one addition below.**
+- **Q1: yes. The open set `status in ('CREATED','IN_PROGRESS','PAUSED')` is the single rule for «berjalan».**
+  - It is the database's own definition of open: it's used ~100 times across the migrations, including `pengerjaan_gerbang`'s claim («only to an open sitting»), `daftar_pengerjaan`'s L-163 precedence, `ulang_berjalan` and `pengajar.ts:1156`.
+  - `≠ FINALIZED` is wrong because it counts TERMINATED and EXPIRED as running. That is defect (a).
+  - **The result page's `post_session ≠ post_in_force && post_status ≠ FINALIZED` should be restated to the same open set,** so that one rule serves every page. Red first if it changes any case.
+  - **A held sitting is still open** (its status is unchanged by the hold), so it reads «berjalan», and the player shows the held state, consistent with SITTING_FROZEN.
+- **The addition, SUBMITTED, must be handled. It is neither open nor in force.**
+  - A sitting handed in but not yet FINALIZED (`'SUBMITTED'`, which the database itself reads as HANDED_IN, e.g. 20270121250000:50) has no `post_in_force` yet.
+  - As proposed, it would fall to rule 4 and read as ready to start again. That's untrue, and the start would refuse it.
+  - **Add before rule 4:** latest POST `SUBMITTED` → «sudah dikumpulkan, hasil sedang disiapkan» (Daisy's words). Not berjalan, and no start offered.
+  - Red first.
+- **Q2: rule 4 (a first attempt ended not counted or expired, nothing in force) reads «ready» only if the learner may actually start.**
+  - Whether a learner may start again is the database's decision, not the app's: `may_start_assessment`, through attempt counts, the window and approvals. The app must not guess it.
+  - **Use the existing authorised read that already asks that predicate:** the assignment's presence in `engine.openAssessments` / `assessment_orientation` (gated by `may_start_assessment`). If it is offered, then «ready»; otherwise the ended state, in Daisy's words, with no «Mulai».
+  - So rule 4 makes no new rule and no new read beyond the one the home already has.
+- **`percobaan_saya` asked only after the latest POST sitting has ended:** accepted. It's the learner's own read, one per chapter, as its five callers do.
+- **Red first for each:** (a), (b), (c), SUBMITTED, and rule 4 both ways (offered and not offered).
