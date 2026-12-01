@@ -1,3 +1,5 @@
+> **Partly superseded (1 Dec 2026).** This is Terminology v1, kept as a historical record. Its text below is unchanged. The current binding rules are listed in `docs/knowledge-base/H-experience.md` §3, maintained by Daisy.
+
 # PINTAR Terminology v1
 
 **Status: FROZEN, 30 Sep 2026, by Yazid (D-068). PINTAR Terminology v1 is canonical.** Nothing is implemented yet: application strings change during UI/UX POLISHED (D-052).

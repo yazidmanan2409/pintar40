@@ -1,3 +1,5 @@
+> **Partly superseded (1 Dec 2026).** This is the 2.0 design language, kept as a historical record. Its text below is unchanged. The current binding rules are listed in `docs/knowledge-base/H-experience.md` §3, maintained by Daisy.
+
 # PINTAR 2.0 — Design Language (baked)
 
 Status: applied site-wide across all `.dc.html` screens and specs. This file is the
