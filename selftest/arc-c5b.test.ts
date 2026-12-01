@@ -8,9 +8,12 @@
  *             (an integrity review's override, sesi_disisihkan_bagi_saya) reads EXACTLY {diagnostik:false,
  *             keadaan:'TIDAK_DIHITUNG', percobaan_ke}; a sitting outside official_sessions (its own class SYNTHETIC in
  *             a real tenant) reads EXACTLY {diagnostik:false, keadaan:'TANPA_HASIL_RESMI', percobaan_ke} (D5B-2: no
- *             verdict, mark, figure or list rides on either). The set-aside is asked FIRST. The branch sits after the
- *             Pemetaan Awal's own return (Q1: the Pemetaan Awal is not in 5b). Two plants on the function body, each
- *             caught: the set-aside question removed, and a verdict key added to a new state.
+ *             verdict, mark, figure or list rides on either). The set-aside is asked FIRST. Sharon's ruling (a) (21:13Z):
+ *             the same SYNTHETIC sitting in a school declared is_synthetic (read from institutions, for the sitting's own
+ *             school) keeps its verdict (RESMI). The branch sits after the
+ *             Pemetaan Awal's own return (Q1: the Pemetaan Awal is not in 5b). Three plants on the function body,
+ *             each caught: the set-aside question removed, a verdict key added to a new state, the is_synthetic clause
+ *             dropped.
  *   ARC-C5B2  the words and D5B-1, read and executed: Daisy's four hasil.* keys and the two siklus.putusan.* words
  *             (the heading reused), in ID and EN, clear of kata-terlarang v3.3; ketuntasan() null and putusan() the
  *             state for both new states, whatever else the object carries; bacaLagiHasil empty for both; the «beside a
@@ -90,6 +93,10 @@ export const arcC5bTests: SelfTest[] = [
         disisihkan: `insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
           select s.id, s.institution_id, 'OFFICIAL', 'SYNTHETIC', 'ARC-C5B1 disisihkan (uji)', s.person_id from public.assessment_sessions s where s.id = ${sesi};`,
         tidak_resmi: `update public.assessment_sessions set evidence_class = 'SYNTHETIC' where id = ${sesi};`,
+        // Sharon's ruling (a), 21:13Z: a school synthetic by declaration keeps its verdicts (non-official by declaration,
+        // never issues): the same sitting, SYNTHETIC, in its school declared is_synthetic
+        sekolah_sintetis: `update public.assessment_sessions set evidence_class = 'SYNTHETIC' where id = ${sesi};
+          update public.institutions set is_synthetic = true where id = (select institution_id from public.assessment_sessions where id = ${sesi});`,
       };
       /** session_outcome as the learner, after `ubah` (and an optional planted body), all rolled back */
       const baca = (kasus: string, tanam = ""): Record<string, unknown> | string => {
@@ -135,6 +142,11 @@ rollback;`);
       const tSalah = tepat(tr, "TANPA_HASIL_RESMI");
       c.expect(tSalah.length === 0, `a sitting outside official_sessions does not read TANPA_HASIL_RESMI alone: ${tSalah.join("; ")}`);
 
+      const sint = baca("sekolah_sintetis");
+      lihat.push(`synthetic school: ${typeof sint === "string" ? sint : `keadaan ${JSON.stringify(sint.keadaan)}, lulus ${JSON.stringify(sint.lulus)}`}`);
+      const sintBenar = (o: Record<string, unknown> | string) => typeof o !== "string" && o.keadaan === "RESMI" && "lulus" in o && "ambang" in o && o.diagnostik === false;
+      c.expect(sintBenar(sint), `ruling (a): a sitting in a school synthetic by declaration does not keep its verdict (RESMI): ${JSON.stringify(sint).slice(0, 240)}`);
+
       // the body: the set-aside asked before the official boundary, both after the Pemetaan Awal's own return (Q1)
       const def = psql(`select pg_get_functiondef('public.session_outcome(uuid)'::regprocedure)`);
       const iPra = def.indexOf("v_s.mode = 'PRE_TEST'");
@@ -156,6 +168,13 @@ rollback;`);
         const p = tepat(baca("disisihkan", `${denganLulus};`), "TIDAK_DIHITUNG");
         c.expect(p.length > 0, "plant 2: a verdict key on TIDAK_DIHITUNG passes the exact key set");
         lihat.push(`plant 2 caught: ${p.join("; ").slice(0, 80)}`);
+      }
+      // plant 3 (Sharon's condition 2): the is_synthetic clause dropped; the synthetic school must then lose its verdict
+      const tanpaSintetis = def.replace(/\s*and not \(select i\.is_synthetic from public\.institutions i where i\.id = v_s\.institution_id\)/, "");
+      if (c.expect(tanpaSintetis !== def, "plant 3 could not be made (no is_synthetic clause read from institutions for the sitting's own school)")) {
+        const p = baca("sekolah_sintetis", `${tanpaSintetis};`);
+        c.expect(!sintBenar(p), "plant 3: with the is_synthetic clause dropped the synthetic school still reads RESMI (the check proves nothing)");
+        lihat.push(`plant 3 caught: ${typeof p === "string" ? p.slice(0, 60) : `keadaan ${JSON.stringify(p.keadaan)}`}`);
       }
       return c.verdict(`session_outcome as the learner on her own Uji Penguasaan, each case rolled back (${lihat.join("; ")})`);
     },
@@ -238,7 +257,7 @@ rollback;`);
       const r = anak(ctx.repoRoot, `const H = await import("file://" + process.cwd() + "/src/components/siklus/HasilTanpaPutusan.tsx");
         const { createElement: h } = await import("react");
         const { renderToStaticMarkup: r } = await import("react-dom/server");
-        const C = H.default;
+        const C = H.default?.default ?? H.default;
         process.stdout.write(JSON.stringify({
           td: r(h(C, { keadaan: "TIDAK_DIHITUNG", percobaanKe: 2, locale: "id" })),
           tr: r(h(C, { keadaan: "TANPA_HASIL_RESMI", percobaanKe: 1, locale: "id" })),
@@ -267,7 +286,7 @@ rollback;`);
         const { createElement: h } = await import("react");
         const { renderToStaticMarkup: r } = await import("react-dom/server");
         const b = { tugas: "t1", judul: "Bab Satu", keadaan: "SELESAI", awal: null, akhir: null, ambang: null, tercapai: null, benar: 0, total: 0, bagian: [], ulang: [], tanpaPutusan: "TIDAK_DIHITUNG" };
-        process.stdout.write(JSON.stringify(r(h(K.default, { bab: [b], locale: "id" }))));`);
+        process.stdout.write(JSON.stringify(r(h(K.default?.default ?? K.default, { bab: [b], locale: "id" }))));`);
       if (c.expect(rk.ok, `KomposisiMurid could not be rendered: ${rk.err}`)) {
         const html = String(rk.out);
         const baris = /<li[^>]*>(?:(?!<\/li>)[\s\S])*Bab Satu[\s\S]*?<\/li>/.exec(html)?.[0] ?? "";

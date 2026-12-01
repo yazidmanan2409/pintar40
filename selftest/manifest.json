@@ -4342,7 +4342,7 @@
     {
       "id": "ARC-C5B1",
       "runner": "static",
-      "proves": "AR-C row 5b (C-R5-1; Sharon D5B-2), red first, selftest/arc-c5b.test.ts executes session_outcome as the learner on her own Uji Penguasaan, each case rolled back: official reads as before plus keadaan RESMI; set aside by an integrity review (sesi_disisihkan_bagi_saya, asked first) reads exactly {diagnostik:false, keadaan:TIDAK_DIHITUNG, percobaan_ke}; outside official_sessions reads exactly {diagnostik:false, keadaan:TANPA_HASIL_RESMI, percobaan_ke}; the branch sits after the Pemetaan Awal's return; plants (the set-aside question removed, a verdict key added) are caught"
+      "proves": "AR-C row 5b (C-R5-1; Sharon D5B-2), red first, selftest/arc-c5b.test.ts executes session_outcome as the learner on her own Uji Penguasaan, each case rolled back: official reads as before plus keadaan RESMI; set aside by an integrity review (sesi_disisihkan_bagi_saya, asked first) reads exactly {diagnostik:false, keadaan:TIDAK_DIHITUNG, percobaan_ke}; outside official_sessions reads exactly {diagnostik:false, keadaan:TANPA_HASIL_RESMI, percobaan_ke}; the same sitting in a school declared is_synthetic keeps its verdict (Sharon's ruling (a)); the branch sits after the Pemetaan Awal's return; plants (the set-aside question removed, a verdict key added, the is_synthetic clause dropped) are caught"
     },
     {
       "id": "ARC-C5B2",
