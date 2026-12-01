@@ -155,11 +155,14 @@ rollback;`).split("\n").filter((l) => l && !/^(BEGIN|CREATE FUNCTION|ROLLBACK)$/
       // WIDENED (Sharon, 01:29Z): protect the CHOICE, not the filter. None of the three callers picks a sitting of its own:
       // no ORDER BY … finalized_at … LIMIT 1 and no DISTINCT ON over sittings with a finalized ordering (berlaku_murid_kelas's
       // status = 'FINALIZED' listing filter is allowed). A LIMIT 1 choice planted into berlaku_murid_kelas must be caught.
+      // RESTATED (Sharon's ruling (a), 02:56Z): the plant keeps the function's returned shape, now with bersertifikasi
       const pilih = (tanam: boolean) => q(`begin;
 ${tanam ? `create or replace function public.berlaku_murid_kelas(p_class uuid, p_learner uuid)
-returns table (assessment_assignment_id uuid, mode public.assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean)
+returns table (assessment_assignment_id uuid, mode public.assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean,
+               bersertifikasi boolean)
 language sql stable security definer set search_path = public, pg_temp as $f$
-  select s.assessment_assignment_id, s.mode, s.id, s.percobaan_ke, s.id is not distinct from public.sesi_berlaku(p_learner, s.learning_assignment_id, s.mode)
+  select s.assessment_assignment_id, s.mode, s.id, s.percobaan_ke, s.id is not distinct from public.sesi_berlaku(p_learner, s.learning_assignment_id, s.mode),
+         s.bersertifikasi
     from public.assessment_sessions s where s.person_id = p_learner and s.status = 'FINALIZED'
    order by s.finalized_at desc nulls last limit 1 $f$;` : ""}
 select 'pilih|' || coalesce(string_agg(p.proname, ',' order by p.proname), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
