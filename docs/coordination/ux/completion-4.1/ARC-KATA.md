@@ -261,3 +261,45 @@ The rest of fix 2 as built matches my words, including «Tidak dapat dihitung» 
 - **The teacher's own end** («tidak dihitung») is the excluded case with another cause, not a fourth outcome. It has its own words and no verdict.
 - **The guard:** kata-terlarang v3 adds four rules, simulated at 0 hits on `9ec74b7c`. The reasons and the parts that stay a review rule are in `KATA-TERLARANG-CATATAN.md` §v3.
 - **Sent to Second Eye** for row 6, to be copied to `selftest/kata-terlarang.json` like ARC-K01.
+
+## Row 2 recapture judged (`9ec74b7c`, code `9c28b0d6`, `layar-row2/`, 30 PNGs), 1 Dec 03:35Z
+
+**Verdict: not yet a PASS.** Two findings block it; a third should ride the same push.
+
+**Confirmed right:**
+- **Fix 1:** s3-hasil-ulang-berjalan. The banner and «Lanjutkan Uji Penguasaan» are the only next step, with no ulang_boleh or ulang_disetujui.
+- **Fix 2:** word first, at all three widths (s4-guru-dua-kesempatan, s4-guru-tidak-dihitung). The in-force «Tidak dapat dihitung» carries no verdict.
+- **The gate cell:** r6-guru-gerbang. «Belum lulus · 100% (target 60%)», then «Soal penting belum tepat.», then «Minta membaca lagi».
+- **ARC-C209:** an in-force sitting that was overridden draws «Tidak dapat dihitung» rather than the no-evidence card.
+- Every screen has 0px overflow.
+
+**R2-A, blocking (layout): the history disclosure.**
+- The chevron for «Kesempatan sebelumnya (1)» points left while the section is open, at 1280 and 320. At 390 it is a broken corner glyph, probably caught mid-rotation.
+- At 1280 the chevron drops to its own line under the text.
+- The history block sits in a narrow column at 1280: «Belum lulus · 0% (target 60%)» and «Sudah mengumpulkan · Tidak dapat dihitung» wrap on a 1900px page.
+- **The fix:**
+  - the summary is one row, with the label left and the chevron at the end;
+  - the chevron points down when closed and up when open, with no transition in captures (`prefers-reduced-motion`);
+  - remove the narrow max-width, so verdict lines stay on one line at 1280.
+
+**R2-B, blocking (meaning, the three-outcome rule): the objectives come from an excluded sitting.**
+- On s4-guru-tidak-dihitung, «Tujuan pembelajaran yang belum tercapai» says «Dari Uji Penguasaan terakhir …» and lists objectives.
+- `tujuan_belum_tercapai` (migration 20270123130000) picks the latest sitting by `finalized_at`, whether or not that sitting counts.
+- So the list is drawn from Kesempatan ke-2, which the same page calls «Tidak dapat dihitung». An excluded result must not feed what to study next.
+- **The fix:** the list comes from the latest sitting that counts, and the lead names it. If no sitting counts, show no list.
+- **Words** (new keys, educator):
+  - `mengajar.murid1.tujuan_arti_dari`, shown only when the latest sitting doesn't count but an earlier one does:
+    - ID: «Dari Kesempatan ke-{n}, Uji Penguasaan terakhir yang dihitung: tujuan yang belum tercapai, termasuk tujuan dari soal penting yang belum tepat. Ini yang perlu dipelajari lagi, bukan penilaian atas muridnya.»
+    - EN: «From attempt {n}, the latest Mastery Check that counts: the objectives not reached yet, including those from important questions not right yet. This is what to study again, not a judgement of the learner.»
+  - `mengajar.murid1.tujuan_tidak_dihitung`, shown when no sitting counts:
+    - ID: «Belum ada Uji Penguasaan yang dihitung di kelas ini, jadi belum ada tujuan yang dapat ditunjukkan.»
+    - EN: «No Mastery Check in this class counts yet, so there are no objectives to show.»
+  - The existing `tidak_dihitung.lanjut` stays beneath.
+- These words pass all 19 kata-terlarang v3 rules.
+- The data side is Sharon's: whether an overridden sitting may feed any derived view. I'm asking via Bob.
+
+**R2-C, same push (learner Hasil belajar, r6-hasil-belajar-l14):**
+- With the empty track gone, the verdict «Lulus.» is now the smallest, greyest thing in the row, under «6 dari 6 soal».
+- On a certifying row the word is the point. Put it first, at the count's weight: «Lulus · 6 dari 6 soal».
+
+**Not mine for row 2, carried:** the staff header wraps to two rows at 320 (AR-H), and the «2026/27» crumb (AR-G).
