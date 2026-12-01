@@ -866,6 +866,33 @@ select p.proname,
 - **Required at the freeze, unchanged:** ci and the journeys green, read from the API.
 - **AR-C stopped for the day.** Row 5 is agreed by Daisy and me (D5-1 plus Daisy's KUAT-card correction) and starts red-first tomorrow (ARC-C501–C506). **No open verdict of mine is outstanding on pushed AR-C rows.**
 
+## Row 5 (C-5 + L-59): MET on code at 79eaad1e (ar79/ar-c 6dc6e8f2). D5-1 met as equality; its second clause becomes a finding, C-R5-1 (2026-12-01 ~20:30Z)
+- **Scope since 8f063ff9:** page and library code plus tests. **No change under `supabase/`.** 319 `e4543431…` and 320 `79c03aed…`, recomputed at 6dc6e8f2, are unchanged, so the staging set stands.
+- **What I read:** `src/lib/saran-bab.ts`, which is pure.
+  - `kartuPemetaan` drops every BACA_LAGI row, and drops KUAT only beside a certifying result.
+  - `bacaLagiHasil` reads only the shown sitting's outcome and map. A certifying result gives the server's codes; otherwise it is `bagianUlang` below the mark, the same call the non-certifying result page keeps.
+  - `judulSaranPenguasaan` takes `{n}` from the **shown** sitting's `percobaan_ke`, and says nothing if it has none.
+  - **C-5 conditions 1–5: met.** ARC-C501–C505 static pins, with the `post_in_force` plant caught.
+- **D5-1, first clause («the post block shows exactly what the result page shows»): MET.** There is one function for both, and ARC-C506 (app) shows equality on the bootstrap learner for (a) official, (b) set aside, and (c) non-official.
+- **/peta:** no runtime case is required. The bootstrap chapter has no Pemetaan Awal, so /peta rightly answers «tidak ada». Its equality is proven by C501 and C504 (the same components, the same reads) and by the chapter page at runtime. **Accepted.** Daisy's /peta captures need a world with a Pemetaan Awal; that's for her and the builder, with no seed on ar79/ar-c.
+- **D78-B01 restated** (the «map.kunci_terkini» note now sits before the Pemetaan Awal block, while it draws): same claim. **Accepted.**
+- **My local evidence at 6dc6e8f2** (scratch worktree, removed): eslint on the 8 touched files exits 0, and `tsc --noEmit` exits 0.
+- **The builder's r21 on 79eaad1e (read 20:08:08Z), a local run:** static 1086/0, sweep 1455/0, app 250/0 with 1 justified skip, C1W-J02 PASS. **The API reading is still required at the freeze.**
+- ~~**D5-1, second clause: «never a «Baca lagi» list drawn from a sitting the record does not count».**~~ *(Struck ~20:30Z. It cannot be met inside row 5: the builder found the **result page itself** lists «Baca lagi» for an in-force sitting that is set aside or non-official, because the learner's outcome and map reads carry no set-aside signal. Equality is the right build for row 5.)*
+- **C-R5-1 (a finding, for Bob to place; I recommend AR-C): the learner's own result reads are not L-134-aware.**
+  - **What I verified:** AR-B's L-134 ruling (20270128140000:1–4) binds «every teacher read, **and the learner's own**» to read «not countable». F2 made `pengerjaan_saya` agree.
+    - But `session_outcome` and `reading_map` (20270124100000) do not ask `sesi_disisihkan_bagi_saya`. So the learner's result page, and now the chapter page by equality, give «Baca lagi» advice drawn from a set-aside sitting.
+    - Meanwhile the learner's own list says it cannot be counted. **Two learner-facing reads disagree about one sitting.**
+  - **To establish first (the builder, from ARC-C506's case (b)):** does the learner's result page also show a **verdict word** («Belum lulus»/«Lulus») for the set-aside sitting? If it does, the severity rises.
+  - **Severity: Medium-low.** Nothing is disclosed to anyone else; it is a learner-facing inconsistency against a binding ruling. **The non-official channel (c) is different:** a sitting with no official result is «Tidak ada hasil resmi». Whether advice may be shown there is Daisy's call, not an L-134 matter.
+  - **Required fix, wherever it is placed:**
+    - the learner's outcome read for an in-force set-aside sitting returns the «Tidak dapat dihitung» state, with no verdict, no score and no «Baca lagi»;
+    - one helper decides, `sesi_disisihkan_bagi_saya`, as everywhere else;
+    - a migration, red first; Daisy's words.
+    - The chapter block then follows by D5-1's equality, so it needs no extra code.
+  - *Could reasonably have been anticipated:* yes, by me. In AR-B I listed F2 (`pengerjaan_saya`) as the learner's read and didn't sweep the learner's result page reads (`session_outcome`, `reading_map`) for the same predicate.
+- **Row 5: MET on code**, pending Daisy's PASS on the captures. C-R5-1 is open, with placement Bob's.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
