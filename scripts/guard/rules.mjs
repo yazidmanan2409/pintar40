@@ -71,6 +71,7 @@ export const aturan = [
       const dom = m.groups.dom.toLowerCase(), lokal = m.groups.lokal.toLowerCase();
       if (DOMAIN_SINTETIS.test(dom) || SEKOLAH_CONTOH.test(dom)) return false;
       if (/^(pintarselalu\.com|anthropic\.com|users\.noreply\.github\.com|email\.com)$/.test(dom) && (ALAMAT_PERAN.test(lokal) || dom !== "pintarselalu.com")) return false;
+      if (dom === "github.com" && lokal === "noreply") return false; // GitHub's own committer address (KB-E ii); no other github.com local part
       if (/\.(png|jpe?g|svg|webp|gif|js|css)$/.test(dom)) return false; // asset@2x.png and the like
       return true;
     },
