@@ -671,3 +671,27 @@ This replaces my R3-D player wording, which assumed nothing was still sending. E
   - it stays while any tier mark (any `map.tier.*`) is still shown in that block;
   - it goes when no tier mark is shown, since there's nothing left to explain;
   - it never sits under a block with no tier marks.
+
+## Row 5 design pre-review (ARC-BUILD «Row 5 (C-5 + L-59): DESIGN», `2764702c`), 1 Dec 12:30Z
+
+**The design is agreed from the human-experience side.** Two separate blocks, each with its own eyebrow, and neither computed from the other. That is what a learner needs: two sources, each named.
+
+**A correction to my 12:22Z answer on KUAT.**
+- The design drops the KUAT **cards**, not only their label, and that's better: a card saying «Anda boleh membacanya sekilas» beside a certifying «Baca lagi» is the contradiction itself.
+- So beside a certifying result, the KUAT cards go and the other cards keep their order.
+- **If every card was KUAT,** the Pemetaan Awal block isn't drawn at all, eyebrow included. An eyebrow over an empty block says nothing. The Uji Penguasaan block then guides alone.
+- **`map.tingkat.arti`** follows the same rule: it shows only while a tier mark is shown in that block.
+
+**The open-retake question, mine with Sharon:**
+- The eyebrow «Saran dari Uji Penguasaan, Kesempatan ke-{n}» already names which attempt.
+- The step card above says «Uji Penguasaan sedang berjalan». A further «Hasil percobaan sebelumnya» would say the same thing a third time.
+- **«percobaan» is never shown on a learner's screen;** the word is «kesempatan» (kata-terlarang `percobaan-untuk-kesempatan`).
+- So no extra line; the eyebrow is enough.
+
+**The non-certifying post result** is Sharon's call. On the words, the post block reads «Baca lagi» from `bagianUlang` as the result page does, and it never shows KUAT in a post block.
+
+**L-165:** agreed as scoped. `pengerjaan.pilih_dulu_banyak` for MCQ_MULTI.
+
+**Captures I'll want (1280/390/320):**
+- the chapter page and /peta: after a certifying not-yet-passed result; after a pass; with a retake open;
+- one view where every Pemetaan Awal card was KUAT.
