@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { menitTersisa } from "@/lib/pengerjaan-tampil";
-import { t, type HleEvent, type Locale } from "@/lib/hle";
+import { detikTersisa } from "@/lib/pengerjaan-tampil";
+import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import { supabaseServer } from "@/lib/supabase/server";
 import * as engine from "@/lib/assessment-engine";
 import * as actions from "../actions";
@@ -214,7 +214,7 @@ export default async function PermukaanAsesmen({
         {keadaan?.dilepas_henti ? (
           <p className="pin-mm" role="status" data-dilepas-henti="">
             {keadaan.tenggat
-              ? s("pengerjaan.dilepas_henti").replace("{n}", String(menitTersisa(keadaan.tenggat)))
+              ? s("pengerjaan.dilepas_henti").replace("{durasi}", format.sisa(detikTersisa(keadaan.tenggat), locale))
               : s("pengerjaan.dilepas_henti_tanpa")}
           </p>
         ) : null}

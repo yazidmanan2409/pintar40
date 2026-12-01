@@ -1,6 +1,6 @@
 import { UMPAN_BALIK_TERBUKA } from "@/lib/umpanbalik-kontrak";
 import Link from "next/link";
-import { menitTersisa } from "@/lib/pengerjaan-tampil";
+import { detikTersisa } from "@/lib/pengerjaan-tampil";
 import Kosong from "@/components/Kosong";
 import { redirect } from "next/navigation";
 import Ikon from "@/components/Ikon";
@@ -235,7 +235,7 @@ export default async function Belajar({
     // (the step's own name stays the button's key; the A1 state gives the words it is drawn with)
     if (cat?.jenis === "lanjut") {
       return denganKata(`/belajar/${id}/${instrumen}`, label,
-        cat.sisaMenit === null ? s("sync.lanjut_polos") : s("sync.lanjut_sisa").replace("{n}", format.number(cat.sisaMenit, locale)));
+        cat.sisaMenit === null ? s("sync.lanjut_polos") : s("sync.lanjut_sisa").replace("{durasi}", format.sisa(cat.sisaMenit * 60, locale)));
     }
     if (cat?.jenis === "sekali_lagi") return denganKata(`/belajar/${id}/${instrumen}`, label, s("sync.mulai_lagi"));
     if (cat?.jenis === "waktu_habis" && cat.instrumen === "POST_TEST") return denganKata(`/belajar/${id}/hasil`, label, s("sync.lihat_hasil"));
@@ -451,7 +451,7 @@ export default async function Belajar({
                 <div className="pin-tfoot">
                   <span className="pin-tstatus">{format.number(a.item_count, locale)} {s("siklus.soal")} · {a.node_name}</span>
                   <Link className="pin-btn" href={`/belajar/asesmen/${a.assessment_assignment_id}`}>
-                    {s("sync.lanjut_sisa").replace("{n}", String(menitTersisa(a.tenggat)))}
+                    {s("sync.lanjut_sisa").replace("{durasi}", format.sisa(detikTersisa(a.tenggat), locale))}
                   </Link>
                 </div>
               </div>

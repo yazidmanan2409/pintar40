@@ -482,7 +482,8 @@ rollback;
         ["atur.minta.sertifikat", "educator", "Karena Uji Penguasaan dapat menghasilkan sertifikat, kesempatan ini perlu disetujui orang lain."],
         ["atur.minta.tombol", "educator", "Kirim permintaan"],
         ["atur.minta.ok", "educator", "Permintaan dikirim, menunggu persetujuan."],
-        ["atur.lanjut.arti", "educator", "Murid melanjutkan dengan sisa waktu yang tersimpan, {n} menit. Waktu tidak ditambah."],
+        // RESTATED (AR-C row 4, Daisy's §9, 1c53d5a3): time left in human units, {durasi} from format.sisa
+        ["atur.lanjut.arti", "educator", "Murid melanjutkan dengan sisa waktu yang tersimpan, {durasi}. Waktu tidak ditambah."],
         ["jadwal.buka", "educator", "Ubah jadwal"],
         ["jadwal.catatan", "educator", "Murid yang sedang mengerjakan tetap memakai batas waktunya sendiri."],
         ["pengerjaan.galat.sitting_already_ended", "educator", "Sesi ini sudah berakhir sebelum perubahan Anda disimpan. Tidak ada yang diubah."],
@@ -498,7 +499,7 @@ rollback;
         ["sync.waktu_ditambah", "learner", "Waktu Anda ditambah {n} menit."],
         ["sync.waktu_habis", "learner", "Waktu habis. Jawaban yang sudah tersimpan sudah dinilai."],
         ["siklus.kartu.ditahan", "learner", "Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya."],
-        ["sync.lanjut_sisa", "learner", "Lanjutkan · sisa {n} menit"],
+        ["sync.lanjut_sisa", "learner", "Lanjutkan · sisa {durasi}"],
         ["siklus.kartu.tidak_dihitung", "learner", "Asesmen ini tidak dihitung dan tidak memakai kesempatan Anda. Jawaban yang sudah tersimpan tetap ada."],
         ["siklus.kartu.sekali_lagi", "learner", "{instrumen} dapat dikerjakan sekali lagi."],
       ];

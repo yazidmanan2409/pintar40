@@ -2,9 +2,9 @@
  * A1 on the screens: how one row of the teacher's list reads (Daisy, TINJAUAN-A1-C1W Q4, §A1·N1, §A1·N2). Pure: the
  * copy table's words, the school's own clock (D-199) and a clock passed in, so a test drives it with its own.
  */
-import { t, type HleEvent, type Locale } from "./hle";
+import { format, t, type HleEvent, type Locale } from "./hle";
 import { bagianJakarta, geserZona, jam, kataZona, tanggal } from "./tanggal";
-import { menitDari, type BarisPengerjaan } from "./pengerjaan-kontrak";
+import { type BarisPengerjaan } from "./pengerjaan-kontrak";
 
 /** A copy-table sentence with its {placeholders} filled; a person's words go in last, so nothing typed is read as one. */
 export function isi(kalimat: string, nilai: Record<string, string | number>): string {
@@ -48,13 +48,14 @@ export function metaBaris(b: BarisPengerjaan, o: { locale: Locale; zona: string 
   let utama = "";
   switch (b.keadaan) {
     case "OPEN": {
-      const sisa = menitDari(b.sisa_detik);
-      utama = [isi(s("atur.meta.mulai"), { waktu: w(b.mulai) }), ...(sisa !== null ? [isi(s("atur.meta.sisa"), { n: sisa })] : [])].join(" · ");
+      // AR-C row 4, §9: time left in human units, rounded down (format.sisa)
+      const sisa = b.sisa_detik ?? null;
+      utama = [isi(s("atur.meta.mulai"), { waktu: w(b.mulai) }), ...(sisa !== null ? [isi(s("atur.meta.sisa"), { durasi: format.sisa(sisa, o.locale) })] : [])].join(" · ");
       break;
     }
     case "FROZEN": {
-      const sisa = menitDari(b.sisa_ditahan_detik);
-      utama = b.murid_aktif ? s("atur.meta.ditahan_menunggu") : sisa !== null ? isi(s("atur.meta.ditahan"), { n: sisa }) : s("atur.meta.ditahan_polos");
+      const sisa = b.sisa_ditahan_detik ?? null;
+      utama = b.murid_aktif ? s("atur.meta.ditahan_menunggu") : sisa !== null ? isi(s("atur.meta.ditahan"), { durasi: format.sisa(sisa, o.locale) }) : s("atur.meta.ditahan_polos");
       break;
     }
     case "HELD_STOP": utama = s("atur.meta.ditahan_henti"); break;
@@ -78,6 +79,11 @@ export function metaBaris(b: BarisPengerjaan, o: { locale: Locale; zona: string 
   // «di perangkat lain» (the device is not known to differ)
   if (b.keadaan === "OPEN" && b.lanjut_diminta_pada) out.push(s("mengajar.siapa.minta_lanjut"));
   return out;
+}
+
+/** AR-C row 4, §9: the seconds left before a deadline, never below zero (said through format.sisa, rounded down). */
+export function detikTersisa(tenggat: string, sekarang: Date = new Date()): number {
+  return Math.max(0, Math.floor((Date.parse(tenggat) - sekarang.valueOf()) / 1000));
 }
 
 /** A2a (THE PLAN item 3; DITUTUP §3): the whole minutes left before a deadline, never below zero. */

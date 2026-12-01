@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { t, type HleEvent, type Locale } from "@/lib/hle";
+import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import { MENIT_TAMBAHAN, kunciKodePengerjaan, menitDari, tindakanUntuk, type BarisPengerjaan, type KodePengerjaan, type Tindakan } from "@/lib/pengerjaan-kontrak";
 import { isi, waktuSekolah } from "@/lib/pengerjaan-tampil";
 import { akhiriSesiAksi, izinkanLanjutAksi, lanjutkanSesiAksi, mintaKesempatanAksi, tambahWaktuAksi, tutupDitahanAksi } from "@/app/mengajar/pengerjaan-aksi";
@@ -138,7 +138,7 @@ export default function AturPengerjaan({ kelasId, kelasNama, penugasan, baris, i
           {tersembunyi}
           <h3>{s("atur.lanjut.judul")}</h3>
           {galat("lanjut")}
-          <p className="pin-sub">{sisaDitahan !== null ? isi(s("atur.lanjut.arti"), { n: sisaDitahan }) : s("atur.lanjut.arti_tanpa_batas")}</p>
+          <p className="pin-sub">{sisaDitahan !== null ? isi(s("atur.lanjut.arti"), { durasi: format.sisa(baris.sisa_ditahan_detik ?? 0, locale) }) : s("atur.lanjut.arti_tanpa_batas")}</p>
           {alasan("lanjut")}
           <div className="pin-actions"><TombolKirim className="pin-btn pin-primary" sibuk={s("tombol.menyimpan")}>{s("atur.lanjut.judul")}</TombolKirim></div>
         </form>

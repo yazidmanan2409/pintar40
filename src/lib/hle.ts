@@ -4768,8 +4768,9 @@ const table: Table = {
   "atur.keadaan.tidak_dihitung": { default: "Diakhiri guru · tidak dihitung", en: "Ended by teacher · not counted" },
   "atur.keadaan.waktu_habis": { default: "Waktu habis", en: "Time ran out" },
   "atur.meta.mulai": { default: "Mulai {waktu}", en: "Started {waktu}" },
-  "atur.meta.sisa": { default: "sisa {n} menit", en: "{n} min left" },
-  "atur.meta.ditahan": { default: "Ditahan · sisa {n} menit", en: "On hold · {n} min left" },
+  // AR-C row 4, §9 (Daisy 1c53d5a3): time left in human units, {durasi} from format.sisa (~~«sisa {n} menit»~~)
+  "atur.meta.sisa": { default: "sisa {durasi}", en: "{durasi} left" },
+  "atur.meta.ditahan": { default: "Ditahan · sisa {durasi}", en: "On hold · {durasi} left" },
   "atur.meta.ditahan_polos": { default: "Ditahan", en: "On hold" },
   // A2a, Daisy (THE PLAN §5.3 F item 5): the teacher's list during a stop; no «Atur»
   "atur.meta.ditahan_henti": { default: "Ditahan · dilanjutkan setelah penghentian diakhiri", en: "On hold · continues once the stop has ended" },
@@ -4807,7 +4808,7 @@ const table: Table = {
   "atur.minta.tombol": { default: "Kirim permintaan", en: "Send request" },
   "atur.minta.ok": { default: "Permintaan dikirim, menunggu persetujuan.", en: "Request sent. Waiting for approval." },
   "atur.lanjut.judul": { default: "Lanjutkan", en: "Resume" },
-  "atur.lanjut.arti": { default: "Murid melanjutkan dengan sisa waktu yang tersimpan, {n} menit. Waktu tidak ditambah.", en: "The student continues with the preserved time, {n} minutes. No time is added." },
+  "atur.lanjut.arti": { default: "Murid melanjutkan dengan sisa waktu yang tersimpan, {durasi}. Waktu tidak ditambah.", en: "The student continues with the preserved time, {durasi}. No time is added." },
   "atur.lanjut.arti_tanpa_batas": { default: "Murid melanjutkan sesi ini. Sesi ini tidak memiliki batas waktu, dan tidak ada waktu yang ditambah.", en: "The student continues this sitting. It has no time limit, and no time is added." },
   "atur.lanjut.ok": { default: "Sesi {nama} dilanjutkan dengan sisa waktu yang tersimpan.", en: "{nama}'s sitting was resumed with the preserved time." },
   "jadwal.buka": { default: "Ubah jadwal", en: "Change schedule" },
@@ -4839,7 +4840,7 @@ const table: Table = {
   "sync.waktu_ditambah": { default: "Waktu Anda ditambah {n} menit.", en: "You were given {n} more minutes." },
   "sync.waktu_habis": { default: "Waktu habis. Jawaban yang sudah tersimpan sudah dinilai.", en: "Time ran out. The answers already saved have been scored." },
   "siklus.kartu.ditahan": { default: "Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya.", en: "This assessment is on hold. Your teacher will decide what happens next." },
-  "sync.lanjut_sisa": { default: "Lanjutkan · sisa {n} menit", en: "Continue · {n} min left" },
+  "sync.lanjut_sisa": { default: "Lanjutkan · sisa {durasi}", en: "Continue · {durasi} left" },
   "sync.lanjut_polos": { default: "Lanjutkan", en: "Continue" },
   "siklus.kartu.tidak_dihitung": { default: "Asesmen ini tidak dihitung dan tidak memakai kesempatan Anda. Jawaban yang sudah tersimpan tetap ada.", en: "This assessment is not counted and does not use one of your attempts. The answers already saved are kept." },
   "siklus.kartu.sekali_lagi": { default: "{instrumen} dapat dikerjakan sekali lagi.", en: "{instrumen} can be taken once more." },
@@ -5614,7 +5615,7 @@ const table: Table = {
   // A2a, Daisy (THE PLAN item 2, TINJAUAN-THE-PLAN-r5.md): after the lift, for a person whose sitting was held
   "pemeliharaan.kembali.ditahan": { default: "Asesmen yang ditahan selama penghentian dapat dibuka lagi. Jawaban yang sudah «Tersimpan» tetap ada, dan sisa waktunya sama seperti saat dihentikan.", en: "An assessment held during the stop can be opened again. Answers that showed «Saved» are still there, and the time left is what it was when the stop began." },
   // A2a, Daisy (THE PLAN item 3): on reopening the sitting, in the player (the second form: a sitting with no time of its own)
-  "pengerjaan.dilepas_henti": { default: "Asesmen ini ditahan selama penghentian. Sisa waktu Anda: {n} menit.", en: "This assessment was held during the stop. Your time left: {n} min." },
+  "pengerjaan.dilepas_henti": { default: "Asesmen ini ditahan selama penghentian. Sisa waktu Anda: {durasi}.", en: "This assessment was held during the stop. Your time left: {durasi}." },
   "pengerjaan.dilepas_henti_tanpa": { default: "Asesmen ini ditahan selama penghentian.", en: "This assessment was held during the stop." },
   // A2a, Daisy (A2A-DITUTUP-BERJALAN.md §2): the results stage while held sittings still run past the assignment's close
   "mengajar.cepat.hasil.masih_ditahan": { default: "Pengumpulan sudah ditutup, tetapi {n} murid masih mengerjakan asesmen yang ditahan selama penghentian, sampai pukul {jam} {zona}. Nilainya masuk setelah mereka mengumpulkan.", en: "Submissions have closed, but {n} students are still working on assessments held during the stop, until {jam} {zona}. Their scores come in once they hand in." },
@@ -8479,6 +8480,20 @@ export const format = {
     const menit = detik >= 60;
     return new Intl.NumberFormat(LOCALE_TAG[locale], { style: "unit", unit: menit ? "minute" : "second", unitDisplay: "long" })
       .format(menit ? Math.ceil(detik / 60) : Math.ceil(detik));
+  },
+  /**
+   * AR-C row 4, §9 (Daisy, ARC-KATA «§9 settled for row 4», 1c53d5a3): TIME LEFT, in human units, rounded DOWN so
+   * PINTAR never promises time that is not there: under a minute «kurang dari 1 menit» (never «0 menit»), under an hour
+   * minutes, under 48 hours hours, otherwise days. A WAIT is format.durasi (rounded up, DAISY-13), never this.
+   */
+  sisa(detik: number, locale: Locale = "id"): string {
+    const d = Math.max(0, Math.floor(Number.isFinite(detik) ? detik : 0));
+    const n = (x: number) => new Intl.NumberFormat(LOCALE_TAG[locale]).format(x);
+    if (d < 60) return locale === "en" ? "less than 1 min" : "kurang dari 1 menit";
+    if (d < 3600) return locale === "en" ? `${n(Math.floor(d / 60))} min` : `${n(Math.floor(d / 60))} menit`;
+    if (d < 48 * 3600) return locale === "en" ? `${n(Math.floor(d / 3600))} h` : `${n(Math.floor(d / 3600))} jam`;
+    const hari = Math.floor(d / 86400);
+    return locale === "en" ? (hari === 1 ? "1 day" : `${n(hari)} days`) : `${n(hari)} hari`;
   },
   // W3.3 (Batch 2): the formal form, «9 Oktober 2026», written by the one date helper (src/lib/tanggal.ts); on the
   // issuing school's clock when the caller passes its zone (the owner's ruling, 10 Nov), else WIB as before.
