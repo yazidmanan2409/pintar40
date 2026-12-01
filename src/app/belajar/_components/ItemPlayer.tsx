@@ -224,9 +224,9 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   const [sisaJadwal, setSisaJadwal] = useState<string | null>(null);
   const [sisaLima, setSisaLima] = useState(false);
   const limaSudah = useRef(false);
-  // Daisy R4-B (fad449d8): a held sitting accepts no answer, hand-in or pause (PR170 SITTING_FROZEN, 20270114100000),
-  // so it must not look answerable: one lock for an ended or a held sitting; the next read that finds it resumed unlocks it
-  const terkunci = diakhiri || jamSesi?.ditahan === true;
+  // Daisy R4-B (fad449d8): a held sitting accepts no answer, hand-in or pause (PR170 SITTING_FROZEN,
+  // pengerjaan_gerbang 20270121220000:139, Sharon 07:14Z), so it must not look answerable: one lock for an ended or a held sitting; the next read that finds it resumed unlocks it
+  const ditahan = jamSesi?.ditahan === true;
   const periksaKeadaan = useCallback(async () => {
     if (!actions.keadaanSesi) return;
     let r: Awaited<ReturnType<NonNullable<typeof actions.keadaanSesi>>>;
@@ -613,7 +613,8 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   // ------------------------------------------------------------- keyboard nav
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!current || terkunci) return;
+      if (!current || diakhiri) return;
+      if (ditahan) return;
       const target = e.target as HTMLElement | null;
       if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
       // Daisy (bcecb425, A1; WCAG 2.1.1): Enter belongs to the control that has focus (an answer, «Selesaikan», a
@@ -630,7 +631,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [choose, current, terkunci, go, index]);
+  }, [choose, current, diakhiri, ditahan, go, index]);
 
   if (!current) return null;
   // A3 (Daisy §1, §4 (c), §5): the old session's neutral panel, in place of the question area. Not an error colour and
@@ -703,7 +704,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
           {!online && <span className="pin-luring">{kata("sync.offline")}</span>}
           {online && pending > 0 && <span className="pin-meta">{kata("sync.pending")}</span>}
           {formal && allowsPause && (
-            <button disabled={terkunci}
+            <button disabled={diakhiri || ditahan}
               type="button"
               onClick={async () => {
                 // the server decides; the screen follows what it said
@@ -720,7 +721,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
             </button>
           )}
           {formal && (
-            <button disabled={terkunci} type="button" onClick={() => setNavOpen((o) => !o)}
+            <button disabled={diakhiri || ditahan} type="button" onClick={() => setNavOpen((o) => !o)}
               className="pin-btn">
               {kata("posttest.navigator")}
             </button>
@@ -732,7 +733,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         <ol className="pin-daftar">
           {paper.map((p, i) => (
             <li key={p.presentedItemId}>
-              <button disabled={terkunci} type="button" onClick={() => go(i)}
+              <button disabled={diakhiri || ditahan} type="button" onClick={() => go(i)}
                 className={`pin-num-btn${accepted[p.presentedItemId] ? " pin-ans" : ""}${flagged[p.presentedItemId] ? " pin-flag" : ""}${i === index ? " pin-at" : ""}`}
                 aria-label={`${i + 1} — ${accepted[p.presentedItemId] ? kata("posttest.answered") : kata("posttest.unanswered")}`}>
                 {i + 1}
@@ -758,7 +759,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
             <ul className="pin-opsi">
               {current.item.opsi.map((o) => (
                 <li key={o.posisi}>
-                  <button disabled={terkunci}
+                  <button disabled={diakhiri || ditahan}
                     type="button"
                     onClick={() => choose(o.posisi)}
                     aria-pressed={selected(o.posisi)}
@@ -779,14 +780,14 @@ export default function ItemPlayer(props: ItemPlayerProps) {
               <div className="pin-actions">
                 <button
                   type="button"
-                  disabled={terkunci || !chosen || committed}
+                  disabled={diakhiri || ditahan || !chosen || committed}
                   aria-describedby={!chosen && !committed ? "jawab-alasan" : undefined}
                   onClick={() => chosen && void send(current, chosen)}
                   className="pin-btn pin-primary"
                 >
                   {committed ? kata("posttest.confirmed") : kata("posttest.confirm")}
                 </button>
-                <button disabled={terkunci}
+                <button disabled={diakhiri || ditahan}
                   type="button"
                   onClick={() => setFlagged((f) => ({ ...f, [current.presentedItemId]: !f[current.presentedItemId] }))}
                   className="pin-btn"
@@ -820,12 +821,12 @@ export default function ItemPlayer(props: ItemPlayerProps) {
               ))}
               <div className="pin-actions">
                 {state.nextLevel !== null && (
-                  <button disabled={terkunci} type="button" onClick={() => void openLevel(state.nextLevel as number)}
+                  <button disabled={diakhiri || ditahan} type="button" onClick={() => void openLevel(state.nextLevel as number)}
                     className="pin-btn">
                     {opened.length === 0 ? kata(stageKey(stage)) : kata("assist.more")}
                   </button>
                 )}
-                <button disabled={terkunci} type="button"
+                <button disabled={diakhiri || ditahan} type="button"
                   onClick={() => { ditutup.current.add(itemId); void actions.dismissAssistance(itemId); setAssist(null); }}
                   className="pin-btn pin-quiet">
                   {kata("assist.close")}
@@ -853,30 +854,30 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         <div className="pin-pending" role="group" aria-labelledby="kumpulkan-tanya">
           <p id="kumpulkan-tanya">{kata("posttest.submit_confirm")}</p>
           <div className="pin-actions">
-            <button type="button" onClick={() => void finish()} disabled={terkunci || finishing}
+            <button type="button" onClick={() => void finish()} disabled={diakhiri || ditahan || finishing}
               className="pin-btn pin-primary">
               {kata("posttest.submit")}
             </button>
             {/* the button that asked is gone: focus lands on the safe answer, so the question is read out */}
-            <button disabled={terkunci} type="button" onClick={() => { balikKumpulkan.current = true; setAsking(false); }} className="pin-btn" autoFocus>
+            <button disabled={diakhiri || ditahan} type="button" onClick={() => { balikKumpulkan.current = true; setAsking(false); }} className="pin-btn" autoFocus>
               {kata("komitmen.kembali")}
             </button>
           </div>
         </div>
       )}
       <nav className="pin-actions pin-between">
-        <button type="button" onClick={() => go(index - 1)} disabled={terkunci || index === 0}
+        <button type="button" onClick={() => go(index - 1)} disabled={diakhiri || ditahan || index === 0}
           className="pin-btn">
           {kata(formal ? "pretest.back" : "pretest.back")}
         </button>
         {index < paper.length - 1 ? (
-          <button disabled={terkunci} type="button" onClick={() => go(index + 1)}
+          <button disabled={diakhiri || ditahan} type="button" onClick={() => go(index + 1)}
             className="pin-btn pin-primary">
             {kata("pretest.next")}
           </button>
         ) : formal ? (
           !asking && (
-            <button disabled={terkunci} ref={kumpulkan} type="button" onClick={() => { setNotice(null); setAsking(true); }}
+            <button disabled={diakhiri || ditahan} ref={kumpulkan} type="button" onClick={() => { setNotice(null); setAsking(true); }}
               className="pin-btn pin-primary">
               {kata("posttest.submit")}
             </button>
@@ -885,7 +886,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
           <button
             type="button"
             onClick={() => void finish()}
-            disabled={terkunci || finishing}
+            disabled={diakhiri || ditahan || finishing}
             className="pin-btn pin-primary"
           >
             {kata("pretest.finish")}

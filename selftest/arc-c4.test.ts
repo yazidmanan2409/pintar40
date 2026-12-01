@@ -42,8 +42,8 @@
  *             the class page and the sittings page (its eyebrow and the Atur panel's instrument name).
  *   ARC-C410  Daisy «Row 4 screens judged» (fad449d8): R4-A the 5-minute notice sits directly under «Sisa waktu», on its
  *             own line, role="status"; R4-B a held sitting accepts no answer, hand-in or pause (PR170 SITTING_FROZEN,
- *             20270114100000), so the held player is not answerable: every control is locked by one flag (ended or
- *             held) and «Kembali ke Belajar» is the way out; the held slot says the whole
+ *             pengerjaan_gerbang 20270121220000:139, Sharon 07:14Z), so the held player is not answerable: every control and the keyboard are locked when
+ *             ended or held and «Kembali ke Belajar» is the way out; the held slot says the whole
  *             siklus.kartu.ditahan, then «Kembali ke Belajar» (Daisy, «Row 4 answers» 651663c9); R4-D (b): the §3 order
  *             stands (D2R-H08 unchanged) and the retake line is its own block, at body size, with the result's block gap
  *             (--space-7) before and after.
@@ -384,8 +384,13 @@ rollback;`);
       c.expect(jadwal > 0 && lima > jadwal && lima < krom, "R4-A: the 5-minute notice is not directly under «Sisa waktu» in the player bar");
       const potong = pemain.slice(lima - 160, lima + 60);
       c.expect(/role="status"/.test(potong) && /<p\b/.test(potong), "R4-A: the 5-minute notice is not its own quiet status line");
-      c.expect(/const terkunci = diakhiri \|\| jamSesi\?\.ditahan === true;/.test(pemain), "R4-B: no one lock for an ended or held sitting");
-      c.expect(!/disabled=\{diakhiri\b/.test(pemain), "R4-B: a control is still locked by the ended state alone (a held sitting would look answerable)");
+      // the lock keeps PEMAIN-K01's ended form (disabled={diakhiri …}, the ended keyboard guard) and adds the held one
+      c.expect(/const ditahan = jamSesi\?\.ditahan === true;/.test(pemain), "R4-B: the player does not know the sitting is held");
+      const tombol = [...pemain.matchAll(/<button\b([^<]*)/g)].map((x) => x[1]);
+      const terbuka = tombol.filter((x) => !/disabled=\{diakhiri \|\| ditahan\b/.test(x));
+      c.expect(tombol.length >= 12 && terbuka.length === 0, `R4-B: ${terbuka.length} of the player's ${tombol.length} buttons stay usable on a held sitting (a held sitting would look answerable)`);
+      const kunci = /const onKey = \(e: KeyboardEvent\) => \{([\s\S]*?)\n {4}\};/.exec(pemain)?.[1] ?? "";
+      c.expect(/if \(ditahan\) return;/.test(kunci), "R4-B: the keyboard shortcuts still answer on a held sitting");
       c.expect(/data-ditahan-kembali/.test(pemain) && /tolak\.kembali/.test(pemain), "R4-B: the held player offers no way back to Belajar");
       c.expect(/data-ditahan-kembali/.test(pemain) && /\{kata\("siklus\.kartu\.ditahan"\)\}\s*<Link[^>]*data-ditahan-kembali/.test(pemain)
         && t("siklus.kartu.ditahan", "learner") === "Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya.",
