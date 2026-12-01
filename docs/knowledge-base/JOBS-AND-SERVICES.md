@@ -13,7 +13,7 @@
 | `environment-facts.yml` | `17 19 * * *` (daily) | Reads what each environment actually runs; read-only | **Running:** daily runs succeed |
 | `actions-spend.yml` | `41 1 * * *` (daily) | Counts the previous day's billed Actions minutes by workflow; read-only | **Running:** daily runs succeed |
 
-**Why four are off:** they are switched on at production readiness, by the owner. The skipped runs prove that the schedule gate holds. They do **not** prove that a missing secret fails closed, and **that test runs at switch-on** (PRODUCTION-READINESS-REGISTER, PRQ-1). Until then, a backup or drill runs only by hand (`workflow_dispatch`). **An incoming engineer must not assume nightly backups are running.**
+**Why four are off:** they are switched on at production readiness, by the owner. The skipped runs prove that the schedule gate holds. They do **not** prove that a missing secret fails closed, and **that test runs at switch-on** (PRODUCTION-READINESS-REGISTER, PRQ-1). Until then, a backup or drill runs only by hand (`workflow_dispatch`). **An incoming engineer must not assume nightly backups are running.** **Documenting that a job exists is never confirmation that it operates** (owner, 1 Dec). These four are production-readiness conditions PR-4, PR-5, PR-6 and PR-27 in the readiness register, and stay listed there until each is switched on and its switch-on test passes.
 
 ## 2 · Scheduled jobs inside the database (pg_cron)
 

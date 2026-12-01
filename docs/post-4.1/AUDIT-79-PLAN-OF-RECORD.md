@@ -760,3 +760,13 @@ Bob paces the work. The usage allowance is shared by every session.
     - the owner's 4.0 ground-zero brief (history; verbatim, with the AI-tool name neutralised);
     - A §3;
     - G: staging.yml's exact triggers (Sharon's nit).
+- **15:10Z, the knowledge-base PRs:**
+  - **#44** (the third consolidation): Sharon PASS. **Standing condition:** JOBS-AND-SERVICES is re-read and updated when the gated jobs are switched on, or before production holds real data.
+  - **#45** (1b H) and **#46** (1b E): open.
+  - **#45's «proof» job died before any test ran:** GitHub's API returned HTTP 502 three times in proof-reuse.mjs (run 46675238618). It is infrastructure; **one re-run, the only one allowed.**
+- **~15:20Z, owner:**
+  - the scanner correction is approved, narrowly scoped (Bob builds it tomorrow, Sharon reviews);
+  - the CI author-email check is deferred;
+  - the safeguarding outline is approved, requiring a named contact and an alternate before sensitive reporting is activated; it is finalised with Dr Gladys and legal advice;
+  - restricted repository: proceed as agreed;
+  - the backup and recovery jobs stay visible as readiness conditions. **PR-27 (the key-possession check) is added**, and a note sits above PR-4 to PR-6.
