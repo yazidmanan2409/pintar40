@@ -70,3 +70,7 @@
 - **Sharon C-RW1:** «Tidak dapat dihitung» comes only from the L-134 signal.
 - **A sitting on a non-official channel** (INV-20) reads `mengajar.baris.tanpa_hasil_resmi` «Tidak ada hasil resmi untuk kesempatan ini.»
 - **Rule `tanpa-hasil-resmi-netral`** keeps every outcome or verdict word off that key.
+
+## v3.2 (1 Dec 08:55Z)
+
+- `tidak-dihitung-tanpa-putusan` now also covers `siklus.di.penguasaan_berakhir` and its `_arti`. An ended sitting that produces no result carries no verdict word.

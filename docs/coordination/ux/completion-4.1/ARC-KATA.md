@@ -498,3 +498,26 @@ I read each screen twice: against the word list, then as someone seeing it for t
 - **Condition:** Bob's row 5 entry names L-59 explicitly, so it can't drop out of AR-C. I check it with C-5.
 
 **L-46 and L-64** are built as written; I'll check their words when they land.
+
+## Row 3: two more step states (Sharon 08:44Z, via the build session), 1 Dec 08:55Z
+
+The `siklus.di.*` lines are headings (h2, the card's status line, the top card's heading), and their siblings are short: «Siap untuk Uji Penguasaan», «Selesai». So each state gets a short heading, plus one `_arti` line beneath it for the explanation.
+
+**A. Handed in, result not ready yet** (SUBMITTED, not FINALIZED); no button:
+- `siklus.di.penguasaan_dikumpulkan`: «Uji Penguasaan sudah dikumpulkan» / «The Mastery Check is handed in».
+- `siklus.di.penguasaan_dikumpulkan_arti`: «Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.» / «Its result is being prepared. You don't need to do anything.»
+- **Why:** with no button, a learner's first question is «did I do something wrong, should I do something?». The second sentence answers it, and it's true: no action is possible.
+
+**B. Ended without counting, no longer on offer;** no «Mulai»:
+- `siklus.di.penguasaan_berakhir`: «Uji Penguasaan sudah berakhir» / «The Mastery Check has ended».
+- `siklus.di.penguasaan_berakhir_arti`: «Tanyakan langkah berikutnya kepada guru Anda.» / «Ask your teacher what comes next.»
+- **No verdict word,** under the three-outcome rule. I'm adding both B keys to the scope of v3.1's `tidak-dihitung-tanpa-putusan`.
+
+**A question before B is built: «expired».**
+- §9's `sisa_lima` rests on the fact that an expired sitting is scored: `finalize_session` scores what was saved.
+- So an expired sitting normally becomes a result. It is not «ended without counting».
+- If B includes every EXPIRED sitting, a learner whose time ran out would read «sudah berakhir, tanyakan guru» while their result is being prepared, which contradicts `sisa_lima`.
+- **My rule:**
+  - an expired sitting waiting to be scored reads as **A**, with its own heading `siklus.di.penguasaan_waktu_habis`, «Waktu Uji Penguasaan sudah habis» / «The Mastery Check's time is up», and A's `_arti`;
+  - B is only for a sitting that will produce no result: one ended as not counted, or one Sharon names.
+- Please confirm which expired cases produce no result.

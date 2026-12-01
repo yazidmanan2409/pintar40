@@ -1,5 +1,5 @@
 {
-  "versi": "3.1",
+  "versi": "3.2",
   "pemilik": "Daisy (words); Second Eye (the check); Bob (where it runs)",
   "sumber": "TINJAUAN-AR79-PLAN.md §2 (the word list); ARA-KATA §12; ARB-KATA; ARC-KATA",
   "cara_baca": "Each rule: a pattern (regex, case-sensitive unless 'i' is in flags) checked in the given language(s) of every hle.ts key whose name starts with one of 'lingkup' ('*' = all keys). 'izin' lists exact keys allowed despite the pattern, each with a reason. 'berlaku_sejak' names the batch that removes the existing hits; the check enforces a rule only once that batch has merged, and before that it reports hits without failing.",
@@ -276,7 +276,8 @@
         "siklus.kartu.tidak_dihitung",
         "sync.diakhiri_guru_tidak_dihitung",
         "atur.keadaan.tidak_dihitung",
-        "atur.meta.tidak_dihitung"
+        "atur.meta.tidak_dihitung",
+        "siklus.di.penguasaan_berakhir"
       ],
       "ganti": "no verdict word beside an excluded result",
       "alasan": "An excluded result carries no verdict (the owner, 1 Dec; Sharon B3 for the integrity case).",
