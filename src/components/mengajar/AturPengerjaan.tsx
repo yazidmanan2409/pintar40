@@ -108,7 +108,7 @@ export default function AturPengerjaan({ kelasId, kelasNama, penugasan, baris, i
       ) : null}
 
       {/* AR-C row 4, L-119 (ARC-KATA §9): an untimed open sitting offers no extra time; it says so, with the schedule's close */}
-      {baris.keadaan === "OPEN" && baris.berbatas_waktu === false ? (
+      {baris.keadaan === "OPEN" && baris.berbatas_waktu === false && baris.tenggat ? (
         <p className="pin-sub" data-atur-tanpa-batas="">{isi(s("atur.tanpa_batas"), { tanggal: waktuSekolah(baris.tenggat, zona, locale) })}</p>
       ) : null}
 
