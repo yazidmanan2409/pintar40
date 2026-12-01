@@ -13,8 +13,8 @@
 ## 2 · Active work
 
 - **AR-C, «the result in force and the retake»** (Audit 79 Part I), on branch `ar79/ar-c`:
-  - **rows 0 to 4 and 6 are met.** Row 3 closed on full run r18 (12:30Z), with Sharon MET and Daisy PASS;
-  - **L-165 is in** (red-first plus fix, green on r19 at 13:00Z, code head `17a8cb97`);
+  - **rows 0 to 4 and 6 are met.** Row 3 closed on the builder's local full run r18 (12:30Z), with Sharon MET and Daisy PASS. CI on the frozen sha, read from the API, is still required at the freeze;
+  - **L-165 is in** (red-first plus fix, green on local full run r19 at 13:00Z, code head `17a8cb97`);
   - **row 5 (C-5 plus L-59):** the design is agreed by Sharon (condition D5-1) and Daisy. The code starts next, red-first (ARC-C501–C506);
   - row 7 follows;
   - migrations 319 and 320 have passed Sharon's review and are queued for staging, by exact sha in the plan of record;
