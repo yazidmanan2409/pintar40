@@ -596,3 +596,27 @@ A sub-agent read every 390 and 320 capture as a second reader. I checked its fin
 - At 320 the header takes about 245px before the first card. This is carried to AR-H with the learner bar.
 
 **Verdict:** row 3 is not yet a PASS. R3-A, R3-B and R3-D block, R3-C rides the same push, and the two missing captures are needed.
+
+## The player between deadline and close (Sharon C-R3-G1, 10:46Z), 1 Dec 11:00Z
+
+This replaces my R3-D player wording, which assumed nothing was still sending. Each state is one status line, in the clock's place, with `role="status"`.
+
+**1. Two states:**
+- **While answers made before the deadline are still sending:** `pengerjaan.waktu_habis_kirim`
+  - ID: «Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka.»
+  - EN: «Time is up. Your answers are being sent. Keep this page open.»
+  - No link in this state; leaving could stop the send.
+  - If a send fails and retries, the line stays as it is. It never says «gagal» while a retry is pending.
+- **Once nothing is left to send:** `pengerjaan.waktu_habis`
+  - ID: «Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai.»
+  - EN: «Time is up. Answers already saved will be scored.»
+  - Then «Kembali ke Belajar».
+
+**2. What the learner can do:**
+- The same lock as a held sitting. The current question stays visible but disabled, and nothing is answerable. There's no answer hint, and no «Simpan & Jeda», «Daftar soal», «Tandai», «Kumpulkan», «Kembali» or «Berikutnya».
+- The only action is «Kembali ke Belajar», and only once sending is finished.
+- There's no read-only browsing of the other questions. Moving through them invites changing them, and Sharon's rule is «no answerable item».
+
+**3. When the closer ends the sitting,** the ordinary deadline-ending notice takes over, as today. Its words must agree that saved answers are scored. I'll check that in the recapture.
+
+**The home in that window:** this is still my proposal, `siklus.di.penguasaan_waktu_habis` with no «Lanjutkan». It's with Sharon via Bob.
