@@ -971,6 +971,21 @@ select p.proname,
      - Dimas recaptured for Daisy.
 - **R5-A and R5-B** are Daisy's wording and layout. No security point.
 
+## Row 5b (C-R5-1) and R5-C: MET on code at 4fd511c4 (ar79/ar-c fc737b76). Migration 321 joins the staging set (2026-12-01 ~23:20Z)
+- **My five checks:**
+  1. **The sha:** `20270128180000_a_sitting_not_counted_says_so.sql` recomputes to **`c800f2106c129abb0a9034212c47b1004483c9a28a5089ee8f6a228b9563e301`**. 319 `e4543431…` and 320 `79c03aed…` are unchanged. It is the only change under `supabase/` since ee6c07b4.
+  2. **The body:** I diffed the restated `session_outcome` against 20270124100000:618. The **only** changes are the two added branches, placed after the Pemetaan Awal's return, and the `'keadaan', 'RESMI'` key. Everything else is identical.
+     - **Set-aside first** (`sesi_disisihkan_bagi_saya`), returning exactly `{diagnostik:false, keadaan:'TIDAK_DIHITUNG', percobaan_ke}`.
+     - **Then** `not exists (official_sessions)` **and** `not institutions.is_synthetic` for `v_s.institution_id`, returning exactly the TANPA_HASIL_RESMI keys.
+     - Grants restated: authenticated and service_role, revoked from public and anon. DDL only.
+  3. **The DO asserts:** the order (PRE_TEST before set-aside before official), the exact key sets (D5B-2), the `is_synthetic` read (ruling (a) condition 4), `keadaan RESMI`, `hasil_murid_id` and `tujuan_gerbang_terlewat` kept, and the grants. **Ruling (a) conditions 1–4 are met.**
+  4. **D5B-1:** `hasilTanpaPutusan` gates `ketuntasan` (null), `putusan` (returns the state) and `bacaLagiHasil`. The one unguarded `lulus === false` read in `putusan` is now behind the state check. «Apa berikutnya», Hasil Belajar and the result page answer the state before any review read.
+  5. **Lint and tsc** in a scratch worktree at fc737b76 (removed): eslint on the touched src and selftest files gives 0 errors (2 warnings), and `tsc --noEmit` exits 0.
+- **R5-C, to ruling (a)** (red 5fd07fcd, fix 322de439): «passed» is `bersertifikasi === true && keadaan === 'RESMI' && lulus === true`, on both pages, from the same in-force outcome. **C503, C504 and C507 restated: accepted.**
+- **The builder's r27 on 4fd511c4 (read 23:02:11Z), a local run:** static 1093/0, sweep 1456/0, app 250/0 with 1 justified skip, C1W-J02 PASS. It includes ARC-C5B1 with its three plants and C506 (b) and (c).
+- **Row 5b: MET on code, and C-R5-1 is closed on code.** The words are Daisy's. **Required at the freeze:** ci and the journeys from the API.
+- **Note:** the builder's 23:04Z message lists my «/peta D5-1 ruling» as still open. **It was ruled at 20:30Z** (the row 5 MET section): source pins plus the chapter page at runtime, with no runtime /peta case.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
@@ -979,6 +994,9 @@ select p.proname,
 - **320** `20270128170000_the_learner_is_told_when_it_ended.sql`: **`a72b4c3de19de2eefa6bee3f84af12239960db40d6d9cc693814d750abafd956`**, verified at 0bbf936a. It differs from `501dce5a…` in two header comment lines only.
   - ~~**PENDING (~11:20Z):** 320 is to be amended in place again, adding `pengerjaan_saya.berbatas_waktu`. Not for staging until the new sha is verified here.~~ *(Resolved ~11:40Z.)*
 - **320, CURRENT (~11:40Z):** **`79c03aed841f62659fe75994f7172569bb64b2a1cbb1f83b458ce1a6f6f2908b`**, verified at 23868e95. It supersedes `a72b4c3d…` above.
+- **321, ADDED (~23:20Z):** `20270128180000_a_sitting_not_counted_says_so.sql`: **`c800f2106c129abb0a9034212c47b1004483c9a28a5089ee8f6a228b9563e301`**, verified at fc737b76. DDL only (restates `session_outcome`); it writes no data. **Add `'session_outcome'` to the catalogue query's `proname in (…)` list.**
+  - **Expected BEFORE:** auth t, anon f, definer t; `asks_l134` f; `prosrc` contains no `official_sessions` and no `is_synthetic`.
+  - **Expected AFTER:** auth t, anon f, definer t; `asks_l134` **t**; `prosrc` contains `official_sessions`, `is_synthetic` and `'keadaan', 'RESMI'`; `service_exec` equals BEFORE; the result type is unchanged (`jsonb`).
 - **Neither writes learner or school data.** 319 updates the registry note for `my_cycle_state` and inserts the `berlaku_murid_kelas` registry row.
 
 ```sql
