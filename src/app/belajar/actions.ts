@@ -119,7 +119,8 @@ export async function keadaanSesi(sessionId: string) {
     const c = (await supabaseServer({ tulisJikaBerubah: true })) as unknown as { rpc: (f: string, a: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }> };
     const { data, error } = await c.rpc("pengerjaan_saya", { p_session: sessionId });
     if (error || !data) return { ok: false as const };
-    return { ok: true as const, keadaan: data as PengerjaanSaya };
+    // Sharon C-R3-G3: the server's now, so the player judges the deadline on the server's clock
+    return { ok: true as const, keadaan: data as PengerjaanSaya, sekarang: Date.now() };
   } catch {
     return { ok: false as const };
   }

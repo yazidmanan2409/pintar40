@@ -308,3 +308,26 @@ export function perluSisaLima(k: Pick<PengerjaanSaya, "tenggat" | "ditahan"> | {
   const sisa = Date.parse(k.tenggat) - kini;
   return Number.isFinite(sisa) && sisa > 0 && sisa <= 5 * 60_000;
 }
+
+/**
+ * AR-C row 3, Sharon C-R3-G3 (11:23Z): THE SERVER-CLOCK OFFSET. The server's now (a request time, or keadaanSesi's
+ * sekarang) minus the midpoint of the device's clock read just before and just after the call. Device time plus this
+ * is the server's time, whatever the device's clock says. Pure.
+ */
+export function selisihJam(kiniServer: number, t0: number, t1: number): number {
+  return kiniServer - (t0 + t1) / 2;
+}
+
+/**
+ * AR-C row 3, Sharon C-R3-G3: THE DEADLINE LOCK, judged on the SERVER's time (kiniServer = device time + selisihJam),
+ * never the device's alone. Returns the deadline the sitting is locked at, or null. Once the server's time says past for
+ * a deadline, the lock holds for that deadline whatever a later device reading says; only a server read that MOVES the
+ * deadline (extra time, a restored stop) can lift it. Never on a held or an untimed sitting (lewatTenggat). Pure.
+ */
+export function kunciLewat(kunci: string | null,
+                           k: Pick<PengerjaanSaya, "tenggat" | "ditahan" | "berbatas_waktu"> | { tenggat?: string | null; ditahan?: boolean; berbatas_waktu?: boolean } | null | undefined,
+                           kiniServer: number): string | null {
+  if (!k || k.ditahan === true || k.berbatas_waktu !== true || !k.tenggat) return null;
+  if (kunci !== null && kunci === k.tenggat) return kunci;
+  return lewatTenggat(k, kiniServer) ? k.tenggat : null;
+}

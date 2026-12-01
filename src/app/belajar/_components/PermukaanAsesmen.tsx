@@ -241,6 +241,7 @@ export default async function PermukaanAsesmen({
           finishHref={selesaiHref}
           lewatAwal={lewatTenggat(keadaan, kiniPemain)}
           keadaanAwal={keadaan}
+          kiniServer={kiniPemain}
           locale={locale}
           actions={actions}
         />

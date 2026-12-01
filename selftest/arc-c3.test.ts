@@ -265,7 +265,8 @@ export const arcC3Tests: SelfTest[] = [
       const asli = readFileSync(new URL("../src/app/belajar/_components/ItemPlayer.tsx", import.meta.url), "utf8");
       const periksa = (src: string): string[] => {
         const salah: string[] = [];
-        if (!/lewatTenggat\(/.test(src)) salah.push("the player does not ask lewatTenggat");
+        // RESTATED (Sharon C-R3-G3, 11:23Z): the player asks kunciLewat, which is lewatTenggat judged on the server's time (ARC-C311)
+        if (!/kunciLewat\(/.test(src)) salah.push("the player does not ask kunciLewat (lewatTenggat on the server's time)");
         const tanpa = (src.match(/disabled=\{diakhiri \|\| ditahan(?! \|\| lewat)/g) ?? []).length;
         const dengan = (src.match(/disabled=\{diakhiri \|\| ditahan \|\| lewat/g) ?? []).length;
         if (tanpa > 0) salah.push(`${tanpa} control(s) locked for ended or held but not past the deadline`);
@@ -404,7 +405,8 @@ export const arcC3Tests: SelfTest[] = [
       c.expect(/pending > 0 \? \(\s*<span className="pin-time" role="status" data-tenggat-lewat="kirim">\{kata\("pengerjaan\.waktu_habis_kirim"\)\}<\/span>/.test(pemain),
         "while answers are queued past the deadline the slot is not pengerjaan.waktu_habis_kirim alone (no link)");
       c.expect(/data-tenggat-lewat="">\s*\{kata\("pengerjaan\.waktu_habis"\)\} <Link/.test(pemain), "once nothing is queued the slot is not pengerjaan.waktu_habis then «Kembali ke Belajar»");
-      c.expect(/lewatAwal\?: boolean/.test(pemain) && /useState\(props\.lewatAwal === true\)/.test(pemain) && /keadaanAwal/.test(pemain),
+      // RESTATED (Sharon C-R3-G3): the first-paint lock is the deadline the route found past (kunciLewat's form)
+      c.expect(/lewatAwal\?: boolean/.test(pemain) && /useState<string \| null>\(props\.lewatAwal === true \? \(props\.keadaanAwal\?\.tenggat \?\? null\) : null\)/.test(pemain) && /keadaanAwal/.test(pemain),
         "the player is not locked from its first paint (lewatAwal / keadaanAwal from the route)");
       c.expect(/lewatAwal=\{lewatTenggat\(keadaan, kiniPemain\)\}/.test(rute) && /const kiniPemain = await kiniPermintaan\(\);/.test(rute) && /keadaanAwal=\{keadaan\}/.test(rute),
         "the route opened directly does not lock from its own server read of pengerjaan_saya");

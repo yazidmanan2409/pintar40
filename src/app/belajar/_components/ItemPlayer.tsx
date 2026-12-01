@@ -35,7 +35,7 @@ import { TeksBaris } from "@/components/teks/Teks";
 import { belumDisimpan, sameAnswer, soalAwal, type Answer, type Entry } from "@/lib/kumpulkan";
 import { ALAMAT_PERIKSA, dijawabDiHalaman, jedaAwal, jedaBantuan, periksaSaatLuring } from "@/lib/bantuan-terjadwal";
 import AlasanNonaktif from "@/components/AlasanNonaktif";
-import { KUNCI_AKHIR_PEMAIN, akhirDariGalat, akhirDariKeadaan, kalimatSisaJadwal, lewatTenggat, perluSisaLima, type AkhirPemain, type PengerjaanSaya } from "@/lib/pengerjaan-kontrak";
+import { KUNCI_AKHIR_PEMAIN, akhirDariGalat, akhirDariKeadaan, kalimatSisaJadwal, kunciLewat, perluSisaLima, selisihJam, type AkhirPemain, type PengerjaanSaya } from "@/lib/pengerjaan-kontrak";
 
 export type ItemPlayerProps = {
   sessionId: string;
@@ -61,6 +61,8 @@ export type ItemPlayerProps = {
    * sitting past its deadline, so a player opened directly in the window is locked from its first paint */
   lewatAwal?: boolean;
   keadaanAwal?: PengerjaanSaya | null;
+  /** Sharon C-R3-G3: the route's request time, the first server now the player's clock is judged against */
+  kiniServer?: number;
   /** J6.14 (STU-20): the reader's language for the player's own words; questions and options are never translated. */
   locale: Locale;
   actions: {
@@ -81,7 +83,7 @@ export type ItemPlayerProps = {
     finishSession: (sessionId: string, manifest: Record<string, number>) =>
       Promise<{ ok: true; resultId: string } | { ok: false; code: string | null; detail: string | null }>;
     /** A1 (A1-R1): how the sitting stands now, as the database tells its learner (pengerjaan_saya); never a reason. */
-    keadaanSesi?: (sessionId: string) => Promise<{ ok: true; keadaan: PengerjaanSaya } | { ok: false }>;
+    keadaanSesi?: (sessionId: string) => Promise<{ ok: true; keadaan: PengerjaanSaya; sekarang?: number } | { ok: false }>;
   };
 };
 
@@ -235,13 +237,19 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   // Sharon C-R3-G1 (10:46Z): from the server's deadline (tenggat, with restored stop time) the sitting takes no new answer
   // here: nothing is answerable and no time left is said; what was answered before it and is still queued still sends
   // (the outbox below is not gated by this). The closer's ending, read by the same polling, then takes over.
-  const [lewatJam, setLewatJam] = useState(props.lewatAwal === true);
-  const lewat = lewatJam && !!jamSesi?.tenggat && !ditahan && !diakhiri && !lain;
+  // Sharon C-R3-G3 (11:23Z): the lock is the deadline it was taken at (kunciLewat), judged on the SERVER's clock: device
+  // time plus selisih (from the route's request time, then every keadaanSesi read); only a moved deadline lifts it
+  const [kunci, setKunci] = useState<string | null>(props.lewatAwal === true ? (props.keadaanAwal?.tenggat ?? null) : null);
+  const selisih = useRef(0);
+  const lewat = kunci !== null && !!jamSesi?.tenggat && !ditahan && !diakhiri && !lain;
   const periksaKeadaan = useCallback(async () => {
     if (!actions.keadaanSesi) return;
     let r: Awaited<ReturnType<NonNullable<typeof actions.keadaanSesi>>>;
+    const t0 = Date.now();
     try { r = await actions.keadaanSesi(sessionId); } catch { return; }
+    const t1 = Date.now();
     if (!r.ok) return;
+    if (typeof r.sekarang === "number") selisih.current = selisihJam(r.sekarang, t0, t1);
     const a = akhirDariKeadaan(r.keadaan);
     if (a) { akhiri(a); return; }
     if (r.keadaan.di_sesi_ini === false) { setLain(true); return; }
@@ -578,19 +586,22 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   useEffect(() => {
     if (diakhiri || lain || !jamSesi?.tenggat || jamSesi.ditahan) return;
     const tick = () => {
-      const kini = Date.now();
-      setSisaJadwal(kalimatSisaJadwal(jamSesi.tenggat, kini, props.locale));
-      if (perluSisaLima(jamSesi, kini, limaSudah.current)) { limaSudah.current = true; setSisaLima(true); }
+      setSisaJadwal(kalimatSisaJadwal(jamSesi.tenggat, Date.now() + selisih.current, props.locale));
+      if (perluSisaLima(jamSesi, Date.now() + selisih.current, limaSudah.current)) { limaSudah.current = true; setSisaLima(true); }
     };
     tick();
     const timer = window.setInterval(tick, 1000);
     return () => window.clearInterval(timer);
   }, [diakhiri, lain, jamSesi, props.locale]);
 
-  // Sharon C-R3-G1: the past-deadline lock, on the same second as the clock; read from the server's tenggat only
+  // Sharon C-R3-G3: the first server now is the route's request time (a mount effect: the device clock is read here, not in render)
+  useEffect(() => {
+    if (typeof props.kiniServer === "number") { const t = Date.now(); selisih.current = selisihJam(props.kiniServer, t, t); }
+  }, [props.kiniServer]);
+  // Sharon C-R3-G1, G3: the past-deadline lock, on the same second as the clock; the server's tenggat, the server's time
   useEffect(() => {
     if (diakhiri || lain || !jamSesi?.tenggat || jamSesi.ditahan) return;
-    const tick = () => setLewatJam(lewatTenggat(jamSesi, Date.now()));
+    const tick = () => setKunci((lama) => kunciLewat(lama, jamSesi, Date.now() + selisih.current));
     tick();
     const timer = window.setInterval(tick, 1000);
     return () => window.clearInterval(timer);
