@@ -87,6 +87,7 @@ import { arbL142Tests } from "./arb-l142.test";
 import { arbL142LayarTests } from "./arb-l142-layar.test";
 import { arcKataTests } from "./arc-kata.test";
 import { arcC1Tests } from "./arc-c1.test";
+import { arcC2Tests } from "./arc-c2.test";
 import { arbL134Tests } from "./arb-l134.test";
 import { arbL134LayarTests } from "./arb-l134-layar.test";
 import { arbMasukTests } from "./arb-masuk.test";
@@ -2259,6 +2260,7 @@ export const staticTests: SelfTest[] = [
   ...arbL142LayarTests,
   ...arcKataTests,
   ...arcC1Tests,
+  ...arcC2Tests,
   ...arbL134Tests,
   ...arbL134LayarTests,
   ...arbMasukTests,
