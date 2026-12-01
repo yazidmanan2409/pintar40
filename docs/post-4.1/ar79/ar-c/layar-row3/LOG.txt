@@ -1,0 +1,47 @@
+r3-beranda-sekali-lagi-1280	/belajar	overflow 0px	
+r3-beranda-sekali-lagi-390	/belajar	overflow 0px	
+r3-beranda-sekali-lagi-320	/belajar	overflow 0px	
+r3-panel-sekali-lagi-1280	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d	overflow 0px	
+r3-panel-sekali-lagi-390	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d	overflow 0px	
+r3-panel-sekali-lagi-320	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d	overflow 0px	
+r3-lanjut-sekali-lagi-1280	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d/lanjut	overflow 0px	Belum lulus. Bab ini sudah selesai dikerjakan.Lihat bagian yang perlu dipelajari lagi
+r3-lanjut-sekali-lagi-390	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d/lanjut	overflow 0px	Belum lulus. Bab ini sudah selesai dikerjakan.Lihat bagian yang perlu dipelajari lagi
+r3-lanjut-sekali-lagi-320	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d/lanjut	overflow 0px	Belum lulus. Bab ini sudah selesai dikerjakan.Lihat bagian yang perlu dipelajari lagi
+r3-beranda-berjalan-1280	/belajar	overflow 0px	
+r3-beranda-berjalan-390	/belajar	overflow 0px	
+r3-beranda-berjalan-320	/belajar	overflow 0px	
+r3-panel-berjalan-1280	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d	overflow 0px	
+r3-panel-berjalan-390	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d	overflow 0px	
+r3-panel-berjalan-320	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d	overflow 0px	
+r3-beranda-dikumpulkan-1280	/belajar	overflow 0px	
+r3-beranda-dikumpulkan-390	/belajar	overflow 0px	
+r3-beranda-dikumpulkan-320	/belajar	overflow 0px	
+r3-panel-dikumpulkan-1280	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d	overflow 0px	
+r3-panel-dikumpulkan-390	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d	overflow 0px	
+r3-panel-dikumpulkan-320	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d	overflow 0px	
+r3-panel-waktu-habis-1280	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d	overflow 0px	
+r3-panel-waktu-habis-390	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d	overflow 0px	
+r3-panel-waktu-habis-320	/belajar/a2f68ac0-72ce-4813-bcbf-992c5794e77d	overflow 0px	
+world 1: t a2f68ac0-72ce-4813-bcbf-992c5794e77d aa e9c13aec-d0ce-4362-a71f-445ae1946d52 s1 c21d7168-5bac-4231-939a-5314788f1377 s2 893c6d88-48ba-47f3-b2cf-eebce2d0333e
+r3-panel-semua-dibaca-1280	/belajar/21cebd7c-682e-41ec-a48f-d0b1ae3cc323	overflow 0px	
+r3-panel-semua-dibaca-390	/belajar/21cebd7c-682e-41ec-a48f-d0b1ae3cc323	overflow 0px	
+r3-panel-semua-dibaca-320	/belajar/21cebd7c-682e-41ec-a48f-d0b1ae3cc323	overflow 0px	
+r3-panel-siap-lagi-1280	/belajar/21cebd7c-682e-41ec-a48f-d0b1ae3cc323	overflow 0px	
+r3-panel-siap-lagi-390	/belajar/21cebd7c-682e-41ec-a48f-d0b1ae3cc323	overflow 0px	
+r3-panel-siap-lagi-320	/belajar/21cebd7c-682e-41ec-a48f-d0b1ae3cc323	overflow 0px	
+r3-beranda-berakhir-1280	/belajar	overflow 0px	
+r3-beranda-berakhir-390	/belajar	overflow 0px	
+r3-beranda-berakhir-320	/belajar	overflow 0px	
+r3-panel-berakhir-1280	/belajar/21cebd7c-682e-41ec-a48f-d0b1ae3cc323	overflow 0px	
+r3-panel-berakhir-390	/belajar/21cebd7c-682e-41ec-a48f-d0b1ae3cc323	overflow 0px	
+r3-panel-berakhir-320	/belajar/21cebd7c-682e-41ec-a48f-d0b1ae3cc323	overflow 0px	
+world 2: t 21cebd7c-682e-41ec-a48f-d0b1ae3cc323 aa 54790be4-feff-4a3b-a2ca-1c3612d2c0ff s3 6b9a0f27-5189-45b1-920e-8ddf6657dcfc
+r3-beranda-lewat-tenggat-390	/belajar	overflow 0px	
+r3-beranda-lewat-tenggat-320	/belajar	overflow 0px	
+r3-pemain-lewat-tenggat-390	/belajar/74bcae99-d085-4576-bf82-e69f948a9cb7/penguasaan	overflow 0px	
+r3-pemain-lewat-tenggat-simpan-390	/belajar/74bcae99-d085-4576-bf82-e69f948a9cb7/penguasaan	overflow 0px	Sudah dijawab: 1 dari 5.
+world 3 390: status EXPIRED|DEADLINE
+r3-pemain-lewat-tenggat-320	/belajar/74bcae99-d085-4576-bf82-e69f948a9cb7/penguasaan	overflow 0px	Sudah dijawab: 1 dari 5.
+r3-pemain-lewat-tenggat-simpan-320	/belajar/74bcae99-d085-4576-bf82-e69f948a9cb7/penguasaan	overflow 0px	Sudah dijawab: 2 dari 5.
+world 3 320: status IN_PROGRESS|-
+world 3: t 74bcae99-d085-4576-bf82-e69f948a9cb7 aa cb24ff12-06cc-4c38-b071-21631a4a648e s4 064fa158-24b5-41b8-876b-87ec4dbd54e0
