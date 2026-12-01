@@ -183,3 +183,9 @@
 - **Why not today's words:** «Uji Penguasaan ulang … hasil uji sebelumnya» names the same thing two ways («ulang», «uji sebelumnya»). The word list's «kesempatan» says it once.
 - **On the teacher's page,** §4's «Kesempatan ke-{n}» and «Hasil yang berlaku» already label the rows, so the short line agrees with them.
 - **Row 6's fix (`17b535f0`)** will be checked with the script once it's pushed.
+
+## Word check at `234e5c3c` (1 Dec 02:05Z)
+
+- **19 keys match word for word, with no difference.** That covers rows 6 and 2: §1, §2, §3 including `ulang_berjalan_ringkas`, §4, §5 and §12, plus `lanjut_belum`'s new sentence. `lanjut_belum_lulus` is gone.
+- **9 keys are still to come:** §6, §7, §8 and §9, for rows 3 and 4.
+- **Row 2's PASS waits for its captures** at 1280, 390 and 320, as the builder plans.
