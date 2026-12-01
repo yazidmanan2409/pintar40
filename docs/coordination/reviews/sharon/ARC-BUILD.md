@@ -853,6 +853,19 @@ select p.proname,
   - Whether to also say «Hasil percobaan sebelumnya» is Daisy's words.
 - **L-165** (the «Pilih semua» hint, copy only, a key per item type, MCQ_SINGLE unchanged): no objection. **Tonight only inside a green full run before 16:00Z, as Bob set.**
 
+## Row 3 CLOSED; L-165 accepted; AR-C stopped for the day at 8f063ff9 (2026-12-01 ~13:40Z)
+- **Since 5d6639aa:** `src` and `selftest` only. **No change under `supabase/`, so 319 `e4543431…` and 320 `79c03aed…` stand.**
+  - **R3-E** (Daisy c1d2907e): the offline note moves to its own full-width row. Page only.
+  - **L-165** (red dfd6ccb1 ARC-C313, fix 5debb2d3): an MCQ_MULTI question's disabled hint uses `pengerjaan.pilih_dulu_banyak`, and MCQ_SINGLE keeps `alasan.nonaktif.jawab`.
+  - **ARC-C410 R4-F restated:** it allows only the item-type choice, and every lock condition (`!diakhiri && !ditahan && !lewat`) is still required. **Accepted.**
+- **The full runs, all the builder's local runs (none on the API):**
+  - **r17 on 5d6639aa: VOID.** Its static stage read 1078/1, because three manifest entries did not name their artefact (F06-S04). It was fixed by wording only in 060d2bba. My earlier «waiting for r17» is overtaken.
+  - **r18 on 060d2bba (read 12:30:50Z): green.** Static 1080/0, sweep 1449/0, app 249/0 with 1 justified skip (the mail sink up). Lint 0 errors, tsc clean.
+  - **r19 on 17a8cb97 (read 13:00:34Z): green**, with L-165 in. Static 1081/0, sweep 1450/0, app 249/0.
+- **Row 3: CLOSED.** My MET stands on every condition: the code, C-B1 and C-B2, 320, G1, G2 and G3. Daisy gave her PASS at 12:23Z (2764702c, code 060d2bba), and r18 was green on the builder's word.
+- **Required at the freeze, unchanged:** ci and the journeys green, read from the API.
+- **AR-C stopped for the day.** Row 5 is agreed by Daisy and me (D5-1 plus Daisy's KUAT-card correction) and starts red-first tomorrow (ARC-C501–C506). **No open verdict of mine is outstanding on pushed AR-C rows.**
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
