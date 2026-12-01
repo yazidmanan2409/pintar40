@@ -648,3 +648,8 @@ Bob paces the work. The usage allowance is shared by every session.
   - Migration 319 was amended in place under Sharon's rulings (a) and (b). **Final sha 292bad4a…, MET by Sharon at 01:29Z.**
   - **Staging queue: Sharon's redrafted 319 step 0 and BEFORE replace the earlier draft.** Bob runs them before AR-C's merge.
 - **Next:** L-66 and the captures, then rows 4, 3, 5 and 7. No PR yet (checklist item 6).
+- **06:00Z, AR-C at aeba1e2a:**
+  - **Row 2:** Daisy PASS (ca3d9bd2). **T-F22-K06:** MET. The PENUGASAN-A01 fixture now builds its own world, another test-reliability fix.
+  - **Row 4** (how a sitting ends): C403–C409 built red first, with Daisy's word fixes and Sharon's rulings (04:42Z, 05:27Z).
+  - **New migration 320 (20270128170000):** MET by Sharon at 05:11Z. **Staging queue: 319 and 320**, both with Sharon's step 0 and BEFORE, run before AR-C's merge.
+  - **Next:** rows 3, 5 and 7.
