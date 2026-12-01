@@ -128,3 +128,28 @@
 - Still to write: the state-by-state journey map, after AR-C.
 
 **KB-B (safeguarding):** my words come after AR-C, with Sharon leading.
+
+## Resume here: the second pause (1 Dec 22:56Z, the owner via Bob)
+
+**AR-C row 5** (`ar79/ar-c` at the head below):
+- **Words: PASS** (`79eaad1e`; 38 SAMA, 0 BEDA, 0 BELUM).
+- **Screens at `ee6c07b4`: not yet a PASS.** R5-A («Selesai» says «Mulailah…») and R5-B (/peta speaks of cards it doesn't draw) block. R5-C was ruled by Sharon for my rule.
+  - All three are built locally by Second Eye. They push after r25 green.
+  - **To judge on the recapture at 390 and 320:**
+    - dimas-campur 01-bab and 02-peta, the latter showing the new `map.kosong`;
+    - sinta-belum and sinta-ulang 02-peta.
+  - `map.kosong`: «Tidak ada bagian yang disarankan untuk dibaca sekarang. Semua pelajaran tetap bisa dibuka kapan saja.» (sent 22:01Z).
+- **Row 5b words: SENT** at 20:52Z (ARC-KATA «Row 5b», 0d8735e1):
+  - `hasil.tidak_dihitung` with its `_arti`;
+  - `hasil.tanpa_hasil_resmi` with its `_arti`;
+  - the home card and Hasil Belajar reuse the heading;
+  - «Kesempatan ke-{n}» stays alone.
+  - Built by Second Eye. I judge its two states' captures in the same batch.
+- **Then the AR-C FINAL PASS** on the frozen sha, after reading the green runs.
+
+**Pending, when convenient:** the Indonesian wording of the owner's guidance principle (research assessment §9). I haven't seen the source yet; I'll ask Bob for the path.
+
+**Knowledge base:**
+- My H pages are on main via #45.
+- #44 (the evidence policy with my §2 words) is to be checked at resume.
+- Still to write: the state-by-state journey map, after AR-C.
