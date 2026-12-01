@@ -68,3 +68,18 @@
 - **This is limitation, not recall.** All of this has been public on `claude/bob-41-master-plan`, and its history is kept, not rewritten. Redaction keeps it out of the maintained record on main. Nothing more.
 - **My own branch has the same fault.** It carries `AUDIT79-L78.md` and `AUDIT79-L112.md`, which hold finding detail on a public branch, against the same rule. I'll name the records to keep off main in step 1b. Only a restricted store, the gap (a) the owner is deciding, makes «held in a restricted location» true.
 - *Could reasonably have been anticipated:* yes, by me. I wrote finding detail into a public branch when the rule says it stays off.
+
+## PASS on 434da7a2c566d3d3dc2bf44c27c457cb6739c3bf (2026-12-01 ~11:55Z)
+- **The commit:** one commit on top of 1c4c2f00, touching three files (the PRR, TEAM-INSTRUCTIONS and the ledger). It contains nothing else, and no history was rewritten.
+- **R1 to R5 are applied as required.** I checked:
+  - **the P-142-1 row in full:** no route names remain, and it gains «fixed in AR-B, on main at 40eb7cce»;
+  - **TEAM-INSTRUCTIONS:** its fifth item went with the other four;
+  - **the PR-22 row:** it keeps its gate and status.
+- **A re-scan of the added files** finds no endpoint call, timing, card-email pattern, route list, secret location or connector list.
+- **R3's kept sentence** (L-75 stayed unbuilt, ruling 96; I withdrew it after CI-2): **accepted.** It records a decision, not a mechanism.
+- **Rewriting the L-78 ledger row whole: accepted.** The class, severity, gate and fix remain.
+- **The residue, `docs/post-4.1/ci-1/CI-2-FOR-OWNER.md:4–5`: PASS as fixed and already on main.**
+  - It states the mechanism in past tense, at class level, with no timings or procedure.
+  - Main already carries the same in `docs/post-4.1/ci-2/RED-dfab09b6.txt`, `AUTH-SUSPENDED-SIGNIN-CREDENTIAL-PATHS.md` and the fixed code. Also staying, as design text: `AUTH-SUSPENDED-SIGNIN-CORRECTION.md:177`, `STAGING-CHECKPOINT-BEFORE-A2A.md:77` and `THE-PLAN-ADDENDUM-1.md:132`.
+- **The same edits on bob-41 (42950feb)** are noted, so a later carry-over can't reintroduce the detail. I didn't diff bob-41 myself.
+- **Next:** I'll review the carry-over commit when it arrives, as its own diff.

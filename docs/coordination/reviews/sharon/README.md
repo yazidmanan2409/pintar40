@@ -9,7 +9,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 | Work | Verdict | Commit | File |
 |---|---|---|---|
 | KB-A restricted repository: proposal to the owner | PROPOSED; nothing is created until the owner approves | n/a | KB-A-RESTRICTED-REPOSITORY-PROPOSAL.md |
-| Knowledge base step 1a (`claude/kb-to-main`) confidentiality | FAIL, narrowly: five redactions (R1–R5); PASS follows on a head with only those edits | 1c4c2f001aa4614cd6b9328fd0c4bebde4aec9f8 | KB1A-CONFIDENTIALITY-1c4c2f00.md |
+| Knowledge base step 1a (`claude/kb-to-main`) confidentiality | **PASS** (R1–R5 applied; the CI-2-FOR-OWNER residue passes as fixed and already on main) | 434da7a2c566d3d3dc2bf44c27c457cb6739c3bf | KB1A-CONFIDENTIALITY-1c4c2f00.md |
+| ~~Knowledge base step 1a (`claude/kb-to-main`) confidentiality~~ | ~~FAIL, narrowly: five redactions (R1–R5); PASS follows on a head with only those edits~~ (superseded by the PASS on 434da7a2) | 1c4c2f001aa4614cd6b9328fd0c4bebde4aec9f8 | KB1A-CONFIDENTIALITY-1c4c2f00.md |
 | AR-C build (ar79/ar-c): rows 0, 1, 4, 6 MET; row 3 MET on code; independent review C-B1 and C-B2 MET | 319 `e4543431…`, 320 `a72b4c3d…`; staging set current; required: the next full run green (API) | 0bbf936ad1522ce7a2320d49746218aed679f4c4 | ARC-BUILD.md |
 | Claude API allowance: owner decision D (no activation) | CLOSED: $0 spend, PR 38 and PR 39 continue; pilot key to be disabled | n/a | CLAUDE-API-ARRANGEMENT-REVIEW.md |
 | AR-C row 0 (pre-commit eslint) | Design APPROVED with conditions (scan first, fail closed, SEC-G03 red first) | 24242f6b base | ARC-BUILD.md |
