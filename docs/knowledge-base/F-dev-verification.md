@@ -18,7 +18,26 @@
 
 ## 2 · From zero to a verified change (gap 2, filled from the records above)
 
-> **The step-by-step setup runbook, with what was actually run, is [DEV-SETUP.md](DEV-SETUP.md)** (the audit builder, 1 Dec; steps run on `e9567c40` are marked as run, the rest «not run here»). This section is the summary; where they differ, DEV-SETUP's run evidence wins and this section is corrected.
+> **⚠ Test-driven on 1 Dec, and NOT yet sufficient as written.** The audit builder followed this section exactly, in a fresh worktree of main `e9567c40` (record: `audit/79/F-UJI-JALAN.md` on `claude/audit-79-world`, `372f6d32`). Until the steps below are amended and re-run, **apply these corrections**:
+> 1. **Step 2, the environment:**
+>    - get the stack's values with `npx --no-install supabase status -o env` and export them;
+>    - `CARD_PEPPER`, `CARD_EMAIL_DOMAIN` and `CERT_SECRET_KEY_V1` are **not** stack values: use CI's synthetic constants from `ci.yml`;
+>    - `PINTAR_SMTP_*` and `SELFTEST_APP_PORT` are also needed.
+> 2. **After step 3, reset the database:** run `supabase db reset --local`. `siap.sh` starts the stack but never resets it.
+> 3. **Step 4 (`db:golden`) needs a separate superuser Postgres with pg_cron at `PINTAR_PG`** (default `localhost:55432`). Without it, step 4 fails, so treat it as optional.
+> 4. **«GREEN» with 0 passed is NOT a run.** Without the environment, step 5 reports «0 passed … 9 justified skips … GREEN». Count the passed tests: with the environment and the reset, `F01-T0*` passed 23 and `F01-R01` passed 24.
+> 5. **Step 8:** `plants` needs `--db-url`.
+> 6. **The build:** `NEXT_PUBLIC_*` is baked in at build time. A build made with the stack down returns 500, and a stale `next-server` can hold `:3999`.
+> 7. **Step 10 (journeys) needs more than is written:**
+>    - edits to `supabase/config.toml` (never commit them);
+>    - a second Mailpit;
+>    - the synthetic build env;
+>    - `npm install` and the Playwright browser in `audit/`;
+>    - `APP_URL`, `APP_DIR` and `OUT_DIR`.
+>
+>    The ruling 79 set (J1–J12, A1/A2 and the synthetic world) is separate, and lives on `claude/audit-79-world`.
+>
+> **Worked as written:** steps 1, 3 and 9. **Not yet run:** step 7 (about 75 min) and step 10. Amendment and re-run: Second Eye and the audit builder.
 
 1. **Clone, then `npm ci`.** `npm ci` runs the `prepare` script, which points git at `.githooks`. The pre-commit guard (`npm run guard:scan`, the sensitive scan) then runs on every commit. Never bypass it.
 2. **Environment.** `.env.example` is the contract, with placeholders only:

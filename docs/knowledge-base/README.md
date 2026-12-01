@@ -1,6 +1,6 @@
 # PINTAR Knowledge Base: start here
 
-**Status: IN COMPLETION (Bob, 1 Dec 2026).** All ten domain pages exist, and every gap in INVENTORY §3 is closed. Remaining: the restricted repository (the owner), then Sol's two assessments.
+**Status: IN COMPLETION (Bob, 1 Dec 2026).** All ten domain pages exist. One gap stays open: the setup runbook (F §2) failed parts of its test-drive and is being amended. Remaining: the restricted repository (the owner), then Sol's two assessments.
 
 ## What this is
 
