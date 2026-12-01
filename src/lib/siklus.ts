@@ -426,3 +426,27 @@ export function bagianUlang(
     .map((kode) => ({ kode, ...sisi(kode), penguasaan: null, gerbang: true }));
   return [...bawah, ...lewat];
 }
+
+/**
+ * AR-C row 3, Daisy R3-A (02dfed5f): THE STEP CARD'S OWN LINE. The map's intro belongs to the reading steps only; on the
+ * Uji Penguasaan step the card says its heading, its own line and its own button, nothing else: siklus.kartu.sekali_lagi
+ * for an approved retake (as on the home), siklus.siap.arti when ready with every lesson read (L-46), and otherwise no
+ * line here (berjalan, dikumpulkan, waktu_habis and berakhir say their _arti, artiKey). On a reading step, the L-46 line
+ * once every lesson is read, else map.intro. Pure; the page draws only this.
+ */
+export function barisLangkah(p: Posisi, semuaDibaca: boolean): string | null {
+  if (p.langkah === "PENGUASAAN") {
+    if (p.penguasaan === "sekali_lagi") return "siklus.kartu.sekali_lagi";
+    if (p.penguasaan === "siap" && semuaDibaca) return "siklus.siap.arti";
+    return null;
+  }
+  return semuaDibaca ? "siklus.siap.arti" : "map.intro";
+}
+
+/**
+ * AR-C row 3, Daisy R3-C (02dfed5f): whether the home's card says the chapter's note. In the ended state (berakhir) the
+ * card says its heading and _arti only: a not-counted note there suggests something can be resumed. Pure.
+ */
+export function catatanTampil<T>(p: Posisi | null | undefined, cat: T | undefined): T | undefined {
+  return p?.penguasaan === "berakhir" ? undefined : cat;
+}

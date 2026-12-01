@@ -9,7 +9,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
-import { posisi, peringkat, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
+import { posisi, peringkat, catatanTampil, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import Tur from "@/components/tur/Tur";
@@ -320,7 +320,7 @@ export default async function Belajar({
             ringkasan={`/belajar/${utama.tugas.learning_assignment_id}`}
             locale={locale}
             persona={persona}
-            catatan={kalimatCatatan(catatan.get(utama.tugas.learning_assignment_id))}
+            catatan={kalimatCatatan(catatanTampil(utama.posisi, catatan.get(utama.tugas.learning_assignment_id)))}
           />
         ) : tugas.length > 0 && !menunggu ? (
           /* THE HONEST END (J6.13), on the home as on «Apa berikutnya»: the same words, standing where the next step would. */
@@ -411,7 +411,7 @@ export default async function Belajar({
                 aksi={aksi(k)}
                 diAtas={k === utama}
                 target={capaian.get(k.tugas.learning_assignment_id) ?? null}
-                catatan={kalimatCatatan(catatan.get(k.tugas.learning_assignment_id))}
+                catatan={kalimatCatatan(catatanTampil(k.posisi, catatan.get(k.tugas.learning_assignment_id)))}
               />
             ))
           )}

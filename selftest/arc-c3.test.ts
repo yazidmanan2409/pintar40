@@ -154,7 +154,12 @@ export const arcC3Tests: SelfTest[] = [
       const p = siklus.posisi({ pre_assignment: "a", pre_session: "q", pre_status: "FINALIZED", post_assignment: "b", post_session: "p", post_status: "IN_PROGRESS" } as unknown as Parameters<typeof siklus.posisi>[0], []);
       c.expect(siklus.statusKey(p) === "siklus.di.penguasaan_berjalan", `an open sitting's status line is ${siklus.statusKey(p)}, not siklus.di.penguasaan_berjalan (L-64)`);
       // L-46: with every lesson read, siklus.siap.arti gives the map's intro way
-      c.expect(/semuaDibaca \? s\("siklus\.siap\.arti"\) : s\("map\.intro"\)/.test(panel), "the chapter panel still says map.intro once every lesson is read (L-46)");
+      // RESTATED (Daisy R3-A, 02dfed5f): the rule now lives in barisLangkah, executed here; the panel draws only it (ARC-C306)
+      const bl = (siklus as unknown as { barisLangkah?: (p: siklus.Posisi, semua: boolean) => string | null }).barisLangkah;
+      const pl = (langkah: string, penguasaan?: string) => ({ langkah, penguasaan } as unknown as siklus.Posisi);
+      c.expect(typeof bl === "function" && bl(pl("PELAJARAN"), true) === "siklus.siap.arti" && bl(pl("PENGUASAAN", "siap"), true) === "siklus.siap.arti"
+        && bl(pl("PELAJARAN"), false) === "map.intro" && /barisLangkah\(p, semuaDibaca\)/.test(panel),
+        "the chapter panel still says map.intro once every lesson is read (L-46)");
       // R-1: the chapter in «Langkah berikutnya» keeps its title and one status line
       c.expect(/diAtas=\{k === utama\}/.test(beranda) && /<KartuTugas[^>]*aksi=\{aksi\(k\)\}/.test(beranda),
         "the home does not tell the list's card that it is the one in «Langkah berikutnya» (R-1)");

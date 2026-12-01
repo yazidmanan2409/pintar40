@@ -98,11 +98,14 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
           <div className="pin-actions" data-ulang-disetujui="">
             <p>{s("hasil.ulang_disetujui")}</p>
             <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+            {/* Daisy R3-B (02dfed5f): the parts to review stay one step away, as a secondary link */}
+            <Link className="pin-tautan" href={`/belajar/${tugas}/hasil#ulang`} data-lihat-ulang="">{s("siklus.target.lihat_ulang")}</Link>
           </div>
         ) : null}
 
         {/* M3 (W4): a learner below the target is never told only that everything is done */}
-        {target === "BELUM" || target === "BELUM_CAPAI" ? (
+        {/* Daisy R3-B: while a retake is approved «sudah selesai» is false, so the verdict card stays on the result page only */}
+        {!disetujui && (target === "BELUM" || target === "BELUM_CAPAI") ? (
           <div className="pin-banner pin-attention pin-target" role="status" data-target="belum">
             <Ikon nama="triangle-alert" />
             {/* Daisy (6109798e): the verdict word says which; the sentence after it is the same for both kinds */}

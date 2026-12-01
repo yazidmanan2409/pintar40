@@ -4,7 +4,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
-import { posisi, statusKey, artiKey, lessonRead, tanpaPemetaan, penguasaanTerbuka, sesiTerbuka, perluCekTawaran, tanpaMulai } from "@/lib/siklus";
+import { posisi, statusKey, artiKey, barisLangkah, lessonRead, tanpaPemetaan, penguasaanTerbuka, sesiTerbuka, perluCekTawaran, tanpaMulai } from "@/lib/siklus";
 import { catatanBab } from "@/lib/pengerjaan";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -47,6 +47,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
   const p = posisi(state, lessons, { sekaliLagi, ditawarkan });
   // L-46 (ARC-KATA §7): with every lesson read, siklus.siap.arti gives the map's intro way
   const semuaDibaca = p.pelajaranTotal > 0 && p.pelajaranSelesai >= p.pelajaranTotal;
+  const baris = barisLangkah(p, semuaDibaca);
 
   // The map is derived from the MAPPING session's evidence, so it exists only
   // once that session is finalized.
@@ -113,7 +114,12 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
               : ""}
           </h2>
           {artiKey(p) ? <p className="pin-sub" data-arti-langkah="">{s(artiKey(p) as HleEvent)}</p> : null}
-          {peta.length > 0 ? <p className="pin-sub">{semuaDibaca ? s("siklus.siap.arti") : s("map.intro")}</p> : null}
+          {/* Daisy R3-A (02dfed5f): the step's own line only; the map's intro belongs to the reading steps */}
+          {baris && (p.langkah === "PENGUASAAN" || peta.length > 0) ? (
+            <p className="pin-sub" data-baris-langkah="">
+              {baris === "siklus.kartu.sekali_lagi" ? s(baris as HleEvent).replace("{instrumen}", s("jenis.mode.POST_TEST")) : s(baris as HleEvent)}
+            </p>
+          ) : null}
           {aksi ? (
             <div className="pin-actions">
               <Link className="pin-btn pin-primary" href={aksi.href}>
