@@ -72,3 +72,7 @@ Sharon 05:27Z (copy Bob, Daisy): the berbatas_waktu finding (start_learning_sess
 Full run r8 on 5859c2aa (read 05:34:20Z): lint 0 errors, tsc; static 1061/1 and sweep 1427/1 (UX1-TUR-ORANG-01, the 319 baseline, moved in 7c55133b); app 249/0 (PENUGASAN-A01 and F22-K06 PASS); C1W-J02 alone PASS.
 
 **Full run r9 on aeba1e2a (read 06:02:27Z): lint 0 errors (19 warnings), tsc; static 1064/0; sweep 1430/0 (ARC-C401–C409 included); app 249/0; C1W-J02 alone PASS. Row 4 GREEN.** Open for row 4: captures at 1280, 390 and 320 for Daisy.
+
+**Sharon 06:07Z: row 4 MET on the contract** (both shas recomputed at 9d66d3e3: 319 `ebdc2adc…`, 320 `3451e12c…`, unchanged; r9 green noted; the page-only parts of ARC-C401–C409 accepted on my account; the words are Daisy's). Daisy: row 4 words PASS at 3f61af1e (ddefc11b). Captures at 1280, 390 and 320 pushed in afc67d03 (docs/post-4.1/ar79/ar-c/layar-row4/, on the A1 world, since neither the bootstrap nor the evaluation seed gives its chapter a Pemetaan Awal and the start page rightly waits for one); to Daisy 06:29Z. Row 4 closes on her capture verdict.
+
+Finding for the ledger (not row 4, not fixed): on the teacher's list a learner with an open sitting reads «Belum mengerjakan» when an approved extra attempt survived a not-counted ending (izin_belum_dipakai, the A1 «granted and not yet started reads belum» rule, overrides the open sitting's state). Seen in r4-atur-*.
