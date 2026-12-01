@@ -153,3 +153,8 @@
 - My H pages are on main via #45.
 - #44 (the evidence policy with my §2 words) is to be checked at resume.
 - Still to write: the state-by-state journey map, after AR-C.
+
+**The guidance principle, at resume (no action tonight):**
+- The source: `git show 7fa711a5:docs/research/RESEARCH-ASSESSMENT-VISINF-2019.md` §9, on branch `claude/hopeful-turing-43hvpr`. Pete's Indonesian draft is there.
+- The approved English (ACTIVE-GOVERNANCE §5, main): «PINTAR guides people clearly on how to use it, step by step where that helps. On educational decisions, PINTAR may make evidence-based recommendations, each with its basis, the evidence it rests on and its limits. The educator decides, and may set any recommendation aside.»
+- My job: the Indonesian wording.
