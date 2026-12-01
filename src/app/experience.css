@@ -1116,6 +1116,8 @@
 .pin-soalbar .pin-sbchrome { display: flex; align-items: center; gap: var(--space-3); font-size: var(--type-meta); margin-left: auto; }
 .pin-soalbar .pin-dots { display: flex; align-items: center; gap: 6px; }
 .pin-luring { color: var(--status-attention); font-weight: var(--weight-strong); }
+/* Daisy R3-E: a line in the question bar that takes the bar's whole width (its own row, never beside the buttons) */
+.pin-soalbar .pin-baris-penuh { flex: 1 1 100%; margin: 0; }
 .pin-soal { display: grid; gap: 0; }
 .pin-stimulus { white-space: pre-wrap; color: var(--ink-2); max-width: 60ch; margin: 0 0 var(--space-4); }
 /* The navigator is a wrapping row of targets, not a six-column table: 24 of

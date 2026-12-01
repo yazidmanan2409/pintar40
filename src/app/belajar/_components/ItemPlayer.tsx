@@ -741,8 +741,9 @@ export default function ItemPlayer(props: ItemPlayerProps) {
             ))}
           </span>
         )}
+        {/* Daisy R3-E (c1d2907e): the offline note has its own full-width row under the status line, never beside the buttons */}
+        {!online ? <p className="pin-luring pin-baris-penuh" role="status" data-luring="">{kata("sync.offline")}</p> : null}
         <span className="pin-sbchrome">
-          {!online && <span className="pin-luring">{kata("sync.offline")}</span>}
           {online && pending > 0 && <span className="pin-meta">{kata("sync.pending")}</span>}
           {formal && allowsPause && (
             <button disabled={diakhiri || ditahan || lewat}
