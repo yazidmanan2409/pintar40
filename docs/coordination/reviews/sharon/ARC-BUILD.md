@@ -689,6 +689,35 @@ select p.proname,
   - **I didn't run the db tests.** C101–C105 green is the builder's local run. Required: the next full run, green, as read from the API.
 - *Could reasonably have been anticipated:* not applicable to the fix. The conditions' own notes stand above.
 
+## Row 3 captures, world 3: a live answer 30 s past the deadline is saved and scored. Ruled: the database's grace stands; the player must stop at the deadline (2026-12-01 ~10:55Z)
+- **The question (the builder, 10:44Z, from Daisy's captures 499d1ce1):** within `late_sync_grace_seconds` after `authoritative_deadline`, the player still offers the item. `record_answer` takes the answer as LATE_SYNC, scorable. Is a live answer after the deadline meant to count?
+- **What I read:**
+  - `record_answer`'s timing clause, latest file definition at 20261005100000:136–145. Grace is measured as `now()` against `deadline + grace`, on the **server's clock at arrival**.
+  - 20270114100000:461–464 restates the function by inserting `pengerjaan_gerbang` after the sitting is resolved. The timing clause is untouched.
+  - `p_client_asserted_at` is the client's own value (default `now()`). It is stored and decides nothing.
+  - I read these from the files, not from `pg_get_functiondef` on a database. That is disclosed.
+- **The contract** is the specification's (PINTAR-4.0-CORE-DB-BACKEND-SPEC:5287–5288): within the grace, LATE_SYNC and scored; beyond it, retained unscored. F04-T05, A2A-C712 and A2A-C717 hold it.
+- **Ruled, on the database: no change in AR-C.**
+  - The server cannot know when an answer was *made*. Only the client says so, and a learner controls the client's clock. «Count only an answer whose own time is before the deadline» would make scoring depend on a value the learner can set, which is weaker, not stronger.
+  - Changing what the grace scores is a material integrity change, so it is the owner's (Ruling 117), and it is outside AR-C.
+  - **The residual, stated:** a client that bypasses the player can still post within the grace and be scored. It is bounded by the grace, a definition field held by INV-29 once the assessment is sat. It is the designed trade-off for offline learners. Information for the owner, not a condition.
+- **What the captures show** (`r3-pemain-lewat-tenggat-simpan-390.png`, read by me), 30 s past the deadline:
+  - the player reads **«Sisa waktu kurang dari 1 menit»**, the item is answerable, and «Tersimpan» shows;
+  - LOG.txt puts the 390 sitting at **EXPIRED|DEADLINE** with «Sudah dijawab: 1 dari 5», while the 320 one is IN_PROGRESS with 2 of 5.
+  - **Telling a learner time remains when it does not is a false statement on the learner's screen.**
+- **C-R3-G1 (required, row 3 / row 4's lock): at `authoritative_deadline` the player stops taking new answers.**
+  - Past the deadline, no item is answerable, and no line claims time remains. Daisy owns the words: the ended state, or a «waktu habis, jawaban sedang dikirim» state.
+  - Answers made before the deadline and still queued (offline, unsynced) **still send**. The grace exists for exactly those.
+  - The deadline is the sitting's `authoritative_deadline` as the server gives it, including any restored stop time (A2A-C712/C717). It is never a client-computed one.
+  - **Red first:** world 3 at +30 s shows no answerable item and no remaining-time claim. A queued answer made before the deadline is still saved LATE_SYNC and scored after it.
+  - Required: that test green in the next full run (API).
+- **C-R3-G2 (required, a fact before I rule further): what the 390 save actually was.**
+  - From the database, for that save: does a `responses` row exist, with what `receipt_mode`, and was it scored or `+retained_unscored`?
+  - The sitting's `authoritative_deadline`, the grace, the time it became EXPIRED and its `closure_at`.
+  - Why the 390 counter stayed at 1 while the 320 went to 2.
+  - **«Tersimpan» must be true when shown.** If that save was refused or kept unscored, the screen claimed something false, and that becomes part of C-R3-G1.
+- *Could reasonably have been anticipated:* yes, by me. At row 4 I ruled «one lock for an ended or held sitting» and didn't ask about the stretch between the deadline and the closer's end, when the sitting isn't yet ended but no time remains.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
