@@ -100,6 +100,8 @@ export type PengerjaanSaya = {
   dilanjutkan?: boolean;
   penutupan: "DEADLINE" | "TEACHER_SCORED" | "TEACHER_NOT_COUNTED" | "ASSIGNMENT_ENDED" | "OTHER" | null;
   dihitung: boolean; tenggat: string | null; diperpanjang: number; percobaan_diizinkan: boolean;
+  /** AR-C row 4, L-63 (Sharon's ruling (a)): when the sitting ended (closure_at), never who or why */
+  berakhir_pada?: string | null;
   /** A3: this verified session controls the sitting (or none does yet: the first writer claims it) */
   di_sesi_ini?: boolean;
   /** A3 (D7): an Uji Penguasaan, whose recovery on another session needs the teacher's permission */
