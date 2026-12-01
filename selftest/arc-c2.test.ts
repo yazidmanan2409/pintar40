@@ -344,6 +344,12 @@ export const arcC2Tests: SelfTest[] = [
       c.expect(/alasan === "TAK_DIKETAHUI" \?[\s\S]{0,200}mengajar\.murid1\.gerbang_tak_diketahui_arti/.test(murid) && !/s\("mengajar\.murid1\.gerbang_tak_diketahui"\)/.test(murid),
         "an unreadable gate does not draw its _arti line alone (Daisy: leave the reason line out where _arti is drawn)");
       c.expect(!/mengajar\.murid1\.di_bawah_target/.test(murid), "the teacher's row still says «di bawah target», which is not in the word list");
+      // ARC-C209's finding (03:20Z): a learner whose every sitting in force is overridden has learner.result below its minimum
+      // with nothing in it; those sittings are drawn «Tidak dapat dihitung», and ONLY then: an unavailable or refused read
+      // keeps its card, and nothing is called not counted without the in-force read
+      c.expect(/const hanyaTakTerhitung = catatan\.hasil\.status === "below_minimum" && catatan\.hasil\.have === 0\s*&& \(catatan\.kelompok\?\.uji\.length \?\? 0\) > 0 && \(catatan\.kelompok\?\.uji \?\? \[\]\)\.every\(\(k\) => k\.berlaku\.tidakDihitung === true\);/.test(murid)
+        && /catatan\.hasil\.status !== "ok" && !hanyaTakTerhitung \? \(\s*<KartuKetiadaan/.test(murid),
+        "the teacher's page does not draw an all-overridden in-force record «Tidak dapat dihitung», or draws it beyond that one case (an unavailable read must keep its card)");
       return c.verdict("the teacher's row says its verdict word first, by the sitting's captured purpose, then the figure and the target; the reason on its own line; an unreadable gate explained once");
     },
   },

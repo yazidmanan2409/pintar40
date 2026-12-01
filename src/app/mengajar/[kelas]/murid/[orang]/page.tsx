@@ -79,6 +79,12 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
 
   // AR-C §4 (Daisy's ARC-KATA §4): one result's figure, verdict and notes; «Minta membaca lagi» only where minta (the row in
   // force, or a row the in-force read does not group)
+  // AR-C row 2 (Sharon's ruling (a), ARC-C209; L-134): a learner whose every sitting in force is overridden has no counted
+  // result, so learner.result is below its minimum with nothing in it (have 0); those sittings are still the ones in force
+  // and are read «Tidak dapat dihitung», not «no evidence yet». Only then: an unavailable or refused read keeps its card,
+  // and nothing is called not counted without the in-force read saying so
+  const hanyaTakTerhitung = catatan.hasil.status === "below_minimum" && catatan.hasil.have === 0
+    && (catatan.kelompok?.uji.length ?? 0) > 0 && (catatan.kelompok?.uji ?? []).every((k) => k.berlaku.tidakDihitung === true);
   const barisHasil = (h: ajar.HasilResmi, minta: boolean) => {
     // AR-C row 2, Daisy's fix 2 (ARC-KATA «Row 2 fix 2»; Sharon's ruling (a)): verdict word first, in the family of the
     // sitting's purpose, then the figure and its sealed target; the reason on its own line under it. Z K-01 (ruling 78):
@@ -157,9 +163,9 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
         <section className="pin-sec" aria-labelledby="pin-murid-hasil">
           <h2 id="pin-murid-hasil">{s("mengajar.murid1.hasil")}</h2>
           <p className="pin-sub">{s("mengajar.murid1.hasil_arti")}</p>
-          {catatan.hasil.status !== "ok" ? (
+          {catatan.hasil.status !== "ok" && !hanyaTakTerhitung ? (
             <KartuKetiadaan entry={catatan.hasil} locale={locale} persona="educator" />
-          ) : catatan.daftarHasil.length === 0 ? (
+          ) : catatan.daftarHasil.length === 0 && !hanyaTakTerhitung ? (
             <Kosong jenis="belum" kalimat={s("mengajar.murid1.hasil_kosong")} />
           ) : (
             <dl className="pin-facts">
