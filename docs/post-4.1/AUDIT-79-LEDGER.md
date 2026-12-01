@@ -884,9 +884,17 @@ Throttled and reduced motion: everything reached, nothing seen. **EN holds**, bu
 - **Fix:** the app runner's invocation loads what F22-K06 needs, or F22-K06 builds its own persona. Then the local app run is 235/0.
 - **Placement:** AR-C (Second Eye), as a small test-only row. Red first means showing the failure today.
 
-### L-162 (candidate) · the teacher's «Siapa yang sudah mengumpulkan» reads «Belum mengerjakan» for every learner (Daisy, 1 Dec 06:34Z; ARC-KATA fad449d8; on ar79/ar-c afc67d03)
+### ~~L-162 (candidate)~~ WITHDRAWN as a fixture artefact (1 Dec 07:01Z) · the teacher's «Siapa yang sudah mengumpulkan» reads «Belum mengerjakan» for every learner (Daisy, 1 Dec 06:34Z; ARC-KATA fad449d8; on ar79/ar-c afc67d03)
 - **Seen:** all nine learners, including the fixtures named Dinilai, Serah and Tahan, read «Belum mengerjakan». Second Eye's A1 finding sits beside it.
 - **If those learners have sittings in the class:** the list is wrong, and more widely than the approved-attempt chain. «0 submitted» after a class sat the test would cost a teacher's trust on day one.
 - **Severity:** Significant if real.
 - **Open question:** a regression from AR-C (row 2 moved my_cycle_state's consumers to the result in force), or pre-existing on main? Second Eye establishes which by comparing with main 9f85c1cf.
 - **Placement:** if AR-C caused it, it is a blocker in AR-C, fixed red first. If pre-existing, Bob places it: AR-C if it is the same cause (the result in force), otherwise AR-D (C-4, what a teacher is told).
+- **Withdrawn (Second Eye, evidence):** the capture world enrols the nine learners but starts sittings only for Masuk; the others have 0 assessment_sessions, so the list was right to read «Belum mengerjakan». With real sittings, A1-A01, A1-A02 and A1-S09 PASS on the AR-C head; daftar_pengerjaan, recreated by 320, keeps its states.
+
+### L-163 · an open sitting reads «Belum mengerjakan» when an approved extra attempt survived a not-counted ending (Second Eye's A1 finding, ARC-BUILD ae26feea; pre-existing on main 9f85c1cf; Significant)
+- **Cause:** daftar_pengerjaan's rule izin_belum_dipakai («granted and not yet started reads belum») takes precedence over an open sitting's own state. It is in 20270121250000, 20270124100000 and 20270128140000; AR-C's 320 restates it unchanged.
+- **Effect:** the teacher is told a learner hasn't started while that learner is mid-sitting.
+- **Placement (Bob): AR-C.** It is the same cause class (an attempt's state after a retake or a not-counted ending), in the function 320 already recreates, so fixing it later would mean recreating it again.
+  - Fixed red first in 320, with a test for the open-sitting-after-approved-retake case.
+  - Sharon re-checks 320's sha; Daisy confirms the row's word.
