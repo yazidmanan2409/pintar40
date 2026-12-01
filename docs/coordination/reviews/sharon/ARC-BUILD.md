@@ -589,3 +589,25 @@ select p.proname,
   - So rule 4 makes no new rule and no new read beyond the one the home already has.
 - **`percobaan_saya` asked only after the latest POST sitting has ended:** accepted. It's the learner's own read, one per chapter, as its five callers do.
 - **Red first for each:** (a), (b), (c), SUBMITTED, and rule 4 both ways (offered and not offered).
+
+## Row 3: which EXPIRED sittings produce no result? (Daisy via the builder): answered (2026-12-01 ~09:10Z)
+- **What I read** (the latest definitions):
+  - `EXPIRED` is set in **one place only**, `pengerjaan_putus_tenggat` (20270114100000:343), always with `closure_kind` **DEADLINE or WINDOW_CLOSED**;
+  - a held sitting is never expired while held (:332);
+  - with `p_nilai = true`, the same function scores an EXPIRED-by-deadline sitting **once the late-sync grace has passed**, by calling `finalize_session` (:353–368).
+  - **The scheduled closer runs every 5 minutes** (`pintar-pengerjaan-tutup-terjadwal`, 20270114110000:90) and calls it with `true` (20270114110000:63, 20270119150000:59). So do the learner's own entry paths (`…:87`, `…:114`).
+  - If scoring raises, it **warns and stays EXPIRED, and the next run retries**, because the condition is re-checked (`not exists` a result).
+- **Q1: yes. Every EXPIRED sitting of the current design is scored eventually.** «Waiting to be scored» is true, and Daisy's rule stands:
+  - SUBMITTED and EXPIRED → «result being prepared», with no button;
+  - EXPIRED takes its own heading.
+  - **Rule 5's «ended» is only for TERMINATED or ended not counted or administratively, and only when not on offer.**
+  - **Two edge cases, neither a design path:**
+    - (i) **a scoring fault that keeps failing.** That's an operational defect the closer's warning surfaces, not a «no result» outcome, so the screen stays «being prepared». That's still the truth: a result is owed.
+    - (ii) **a legacy EXPIRED row from before 20270114100000, with a null `closure_kind`.** The closer's condition skips it.
+    - **The staging step 0 for AR-C gains one read-only count:** `select count(*) from assessment_sessions s where s.status = 'EXPIRED' and s.closure_kind is null and not exists (select 1 from assessment_results r where r.session_id = s.id)`.
+    - **If it is 0,** the case doesn't exist and nothing more is needed. **If it isn't 0,** it comes to me before the merge.
+- **Q2: agreed. A sitting past its deadline but not yet closed stays «berjalan» (Lanjutkan).**
+  - The window is at most the closer's 5 minutes.
+  - Opening the sitting runs the learner's entry path, which calls `pengerjaan_putus_tenggat(…, true)` and closes it on the spot. So «Lanjutkan» leads to the player's true «time is up», never to answering past the deadline.
+  - `posisi` has no deadline to read, and doesn't need one.
+- **Rule 5's source:** reading `assessment_orientation` (gated by `may_start_assessment`) **only for that state** is accepted. It's the learner's own read, the same predicate as the start, and no new rule.
