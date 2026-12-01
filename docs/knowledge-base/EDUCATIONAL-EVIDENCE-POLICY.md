@@ -15,9 +15,14 @@ Sources: ACTIVE-GOVERNANCE §5, «Assessment, results and certificates» (ruling
 
 | Outcome | Means |
 |---|---|
-| **«Belum lulus»** (not yet passed) | There is enough evidence, and it shows the standard is not yet met |
-| **«Belum dapat ditentukan»** (cannot be decided yet) | The evidence so far is **not enough** to decide |
-| **«Tidak dapat dihitung»** (cannot be calculated) | A result cannot be computed at all, for example because the record or the conditions don't allow it |
+| **«Belum lulus»** (Not passed yet) | A known outcome: the certifying Uji Penguasaan was assessed, and it does not yet meet the bar. It never hedges. (Not certifying: «Belum mencapai target».) |
+| **«Belum dapat ditentukan»** (Can't be decided yet) | No outcome yet: the data needed to decide is missing or can't be read. It's never told as a failure. |
+| **«Tidak dapat dihitung»** (Can't be counted) | The result is excluded: set aside by an integrity review, or ended by the teacher as not counted. It carries no verdict word. |
+
+- One text names one outcome. A sitting with no official result (a non-official channel) is none of the three: «Tidak ada hasil resmi untuk kesempatan ini.»
+- «Belum dapat disimpulkan» (Not enough to conclude yet) is the separate phrase for a figure with too little evidence (KOSAKATA-RIWAYAT-DAN-PENOLAKAN §4).
+
+Wording: Daisy, 1 Dec. Authority: H · Experience, H-PRINSIP §1, and KATA-TERLARANG-CATATAN §v3.
 
 They must stay distinct on every surface (owner, 1 Dec; Daisy's forbidden-word list v3 and the binding word list). **Authority: H · Experience** (`docs/knowledge-base/H-experience.md`) and the records it names.
 
@@ -36,7 +41,7 @@ They must stay distinct on every surface (owner, 1 Dec; Daisy's forbidden-word l
 | **Reading before testing; question health; gain counts** | The reading gate, changed answers and question health, and gain measured on question counts | `batches/verify-58/V3-…`, `V4-…` and `V7-…` |
 | **Evidence that may never silently change** | Frozen assessment evidence is immutable; derived analytics never become source-of-truth evidence | `docs/rebuild/03-PINTAR-INVARIANTS.md`; `06-…EVIDENCE-AND-TELEMETRY-CONTRACT.md`; `07-…ASSESSMENT-ENGINE-CONTRACT.md`; `08-…CONTENT-VERSIONING-CONTRACT.md` (frozen baseline) |
 | **A sitting set aside for integrity** | A teacher never learns why (L-134). The person is told that something changed, within confidentiality | ACTIVE-GOVERNANCE §5; E · Security |
-| **Missing figures** | Never shown as zero. A missing figure says what will make it appear | ACTIVE-GOVERNANCE §5, «Experience» |
+| **Missing figures** | Never shown as zero. A missing figure says what will make it appear | ACTIVE-GOVERNANCE §5, «Experience»; KOSAKATA-RIWAYAT-DAN-PENOLAKAN §4; TINJAUAN-AR79-PLAN §2 L-97 («—» means «belum cukup data») |
 | **Comparison** | Learners are compared only with their own earlier results. No ranking | ACTIVE-GOVERNANCE §5, «Experience» |
 
 ## 4 · The pedagogy behind it
