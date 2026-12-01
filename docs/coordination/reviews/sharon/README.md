@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| PR #44, the third KB consolidation (jobs and services, architecture, evidence policy, 4.0 brief) | **PASS**; JOBS page updated at switch-on or before real production data | 2d9d7490b14bc743898bcf2fdddba54b17982e00 | PR44-KB-CONSOLIDATION-2d9d7490.md |
 | Step 1b, my own records | 149 PUBLIC to copy; 2 RESTRICTED; 15 held for redacted copies | this branch | KB1B-SHARON-LIST.md |
 | Step 1b, domain H (Daisy's KB-H-1B list, 247 files incl. sistem-desain) | **PASS** (the first-name rulings may stay) | ux-1/daisy-experience a2aeb1b5 | KB1B-DAISY-H-a2aeb1b5.md |
 | KB-B: learner-safeguarding policy | OUTLINE for the owner to confirm; needs Dr Gladys, Daisy and counsel | n/a | drafts/KB-B-SAFEGUARDING-OUTLINE.md |
