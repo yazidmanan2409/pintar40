@@ -1,7 +1,7 @@
 # Research assessment · three papers from *Visual Informatics* 3 (2019), for PINTAR
 
 **From:** Pete. **To:** the owner, for deliberation. **Date:** 1 December 2026.
-**Status:** research and strategic assessment only. It changes no roadmap, implements nothing and does not interrupt the current work.
+**Status:** research and strategic assessment only. It changes no roadmap, implements nothing and does not interrupt the current work. **The owner decided the three questions in §7 on 1 December 2026; see §9.**
 
 ## The papers
 
@@ -354,3 +354,18 @@ In almost every case the simpler alternative is better:
 ## 8 · A note on the source set
 
 All three papers come from the same journal issue, *Visual Informatics* 3 (2019), and two share an author. It is a visualisation journal, not an education one. Only P2 runs a controlled study, and none measures learning. A decision about PINTAR's learning design should rest on education research as well. If you want, a second assessment could look at the evidence on learning-analytics dashboards, feedback and graduated help from education journals, to test the conclusions above against that literature.
+
+---
+
+## 9 · The owner's decisions (1 December 2026)
+
+1. **The guidance principle: approved, with revised wording** that keeps evidence-based educational recommendations and educator authority. It replaces the wording in §1 and P2-b:
+
+   > **PINTAR guides people clearly on how to use it, step by step where that helps. On educational decisions, PINTAR may make evidence-based recommendations, each with its basis, the evidence it rests on and its limits. The educator decides, and may set any recommendation aside.**
+   >
+   > *Bahasa Indonesia (draft, for Daisy's wording):* PINTAR membimbing cara memakainya dengan jelas, langkah demi langkah bila itu membantu. Untuk keputusan pendidikan, PINTAR dapat memberi rekomendasi berbasis bukti, disertai dasarnya, bukti yang mendasarinya, dan batasnya. Pendidik yang memutuskan, dan boleh mengesampingkan rekomendasi apa pun.
+
+   **What this changes from my draft:** PINTAR may recommend an educational step when the evidence supports it. It is not limited to pointing at evidence. What it must never do is present a recommendation without its basis, or as a decision.
+
+2. **The first-experience instrument: drafted, and kept for the walkthrough after 5.0.** See `INSTRUMEN-PENGALAMAN-PERTAMA.md`. It includes independent task repetition: the same kind of task done again later, with no help, to show whether a first success becomes the ability to work alone.
+3. **First-use guidance for other roles: approved for future design assessment only.** No mandatory tours, and no interruption to current development.
