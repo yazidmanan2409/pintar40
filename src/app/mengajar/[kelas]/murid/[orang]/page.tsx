@@ -1,5 +1,6 @@
 import CatatanHitungUlang from "@/components/CatatanHitungUlang";
 import Link from "next/link";
+import Ikon from "@/components/Ikon";
 import Kosong from "@/components/Kosong";
 import { t, format, type HleEvent } from "@/lib/hle";
 import { currentLocale } from "@/lib/locale";
@@ -181,8 +182,8 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
                   ) : barisHasil(k.berlaku, true)}
                   {k.sebelumnya.length > 0 ? (
                     <dd>
-                      <details data-kesempatan-sebelumnya="">
-                        <summary>{s("mengajar.kesempatan.sebelumnya").replace("{n}", format.number(k.sebelumnya.length, locale))}</summary>
+                      <details className="pin-disclosure" data-kesempatan-sebelumnya="">
+                        <summary>{s("mengajar.kesempatan.sebelumnya").replace("{n}", format.number(k.sebelumnya.length, locale))}<Ikon nama="chevron-down" kelas="pin-chevron" /></summary>
                         <dl className="pin-facts">
                           {k.sebelumnya.map((x) => (
                             <div key={x.sesi}>
