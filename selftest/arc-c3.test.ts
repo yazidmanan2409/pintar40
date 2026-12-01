@@ -26,11 +26,21 @@
  *   ARC-C303  Daisy's «Row 3: two more step states» (2536d42f): a short heading and an _arti line for handed in
  *             (siklus.di.penguasaan_dikumpulkan) and ended (siklus.di.penguasaan_berakhir), no verdict word; statusKey and
  *             artiKey name them; the _arti line is drawn under the heading on the chapter panel and the home's top card.
+ *   ARC-C304  Sharon C-R3-G1 (10:46Z): the time left is never said once the deadline has passed (kalimatSisaJadwal is
+ *             null at and after zero, never «kurang dari 1 menit»); lewatTenggat is true exactly when the sitting's
+ *             effective deadline (pengerjaan_saya.tenggat, which carries restored stop time) is at or before now, and
+ *             never on a held sitting or one with no deadline.
+ *   ARC-C305  Sharon C-R3-G1, the player: past the deadline nothing is answerable. Every control the ended or held lock
+ *             disables also carries the past-deadline lock (lewat, from lewatTenggat on the server's tenggat), the
+ *             keyboard is guarded by it, a status line (data-tenggat-lewat) stands in place of the time left, and the
+ *             outbox replay is NOT gated by it, so answers made before the deadline and still queued still send.
+ *             Plants on a copy of the source: one button without the lock, the keyboard guard removed, the replay gated.
  */
 import { Checks, type SelfTest } from "./lib";
 import * as siklus from "../src/lib/siklus";
 import { readFileSync } from "node:fs";
 import { telling, type HleEvent } from "../src/lib/hle";
+import * as kontrak from "../src/lib/pengerjaan-kontrak";
 
 type Opsi = { sekaliLagi?: boolean; ditawarkan?: boolean };
 
@@ -180,6 +190,70 @@ export const arcC3Tests: SelfTest[] = [
           `${nama} does not draw the step's _arti line directly under its heading`);
       }
       return c.verdict("handed in and ended each a short heading and an _arti line in Daisy's words (2536d42f), named by statusKey and artiKey, drawn under the heading on the chapter panel and the home's top card");
+    },
+  },
+  {
+    id: "ARC-C304",
+    run: async () => {
+      const c = new Checks();
+      const k = kontrak as unknown as Record<string, unknown>;
+      const t0 = Date.parse("2026-12-01T10:00:00Z");
+      const tg = new Date(t0).toISOString();
+      for (const [dt, apa] of [[-30_000, "30 s before"], [-90_000, "90 s before"]] as const) {
+        c.expect(kontrak.kalimatSisaJadwal(tg, t0 + dt, "id") !== null, `the time left is said ${apa} the deadline`);
+      }
+      for (const [dt, apa] of [[0, "at"], [30_000, "30 s after"], [120_000, "120 s after"]] as const) {
+        const kal = kontrak.kalimatSisaJadwal(tg, t0 + dt, "id");
+        c.expect(kal === null, `the time left is said ${apa} the deadline: «${kal}» (Sharon C-R3-G1: never after zero)`);
+      }
+      const lewat = k.lewatTenggat as ((x: { tenggat?: string | null; ditahan?: boolean } | null | undefined, kini: number) => boolean) | undefined;
+      c.expect(typeof lewat === "function", "pengerjaan-kontrak has no lewatTenggat (the one past-deadline rule)");
+      if (typeof lewat === "function") {
+        const kasus: Array<[string, { tenggat?: string | null; ditahan?: boolean } | null, number, boolean]> = [
+          ["30 s before", { tenggat: tg, ditahan: false }, t0 - 30_000, false],
+          ["at the deadline", { tenggat: tg, ditahan: false }, t0, true],
+          ["30 s after", { tenggat: tg, ditahan: false }, t0 + 30_000, true],
+          ["held, after", { tenggat: tg, ditahan: true }, t0 + 30_000, false],
+          ["no deadline", { tenggat: null, ditahan: false }, t0 + 30_000, false],
+          ["no state", null, t0 + 30_000, false],
+        ];
+        for (const [apa, x, kini, mau] of kasus) c.expect(lewat(x, kini) === mau, `lewatTenggat ${apa}: ${lewat(x, kini)} (expected ${mau})`);
+      }
+      return c.verdict("the time left is said only before the deadline; lewatTenggat is the deadline passed, never on a held sitting or with no deadline");
+    },
+  },
+  {
+    id: "ARC-C305",
+    run: async () => {
+      const c = new Checks();
+      const asli = readFileSync(new URL("../src/app/belajar/_components/ItemPlayer.tsx", import.meta.url), "utf8");
+      const periksa = (src: string): string[] => {
+        const salah: string[] = [];
+        if (!/lewatTenggat\(/.test(src)) salah.push("the player does not ask lewatTenggat");
+        const tanpa = (src.match(/disabled=\{diakhiri \|\| ditahan(?! \|\| lewat)/g) ?? []).length;
+        const dengan = (src.match(/disabled=\{diakhiri \|\| ditahan \|\| lewat/g) ?? []).length;
+        if (tanpa > 0) salah.push(`${tanpa} control(s) locked for ended or held but not past the deadline`);
+        if (dengan < 10) salah.push(`only ${dengan} control(s) carry the past-deadline lock`);
+        const kunci = src.slice(src.indexOf("const onKey"), src.indexOf("window.addEventListener(\"keydown\""));
+        if (!/if \(lewat\) return;/.test(kunci)) salah.push("the keyboard is not guarded past the deadline");
+        if (!/data-tenggat-lewat/.test(src)) salah.push("no status line (data-tenggat-lewat) past the deadline");
+        const antre = src.slice(src.indexOf("// ------------------------------------------------------------- the outbox"), src.indexOf("pulihkanRef.current = pulihkan"));
+        if (antre.length < 100) salah.push("the outbox section was not found");
+        if (/\blewat\b/.test(antre)) salah.push("the outbox replay is gated by the past-deadline lock (queued answers would not send)");
+        return salah;
+      };
+      const hasil = periksa(asli);
+      c.expect(hasil.length === 0, `ItemPlayer: ${hasil.join("; ")}`);
+      if (hasil.length === 0) {
+        const satu = asli.replace(/disabled=\{diakhiri \|\| ditahan \|\| lewat/, "disabled={diakhiri || ditahan");
+        c.expect(periksa(satu).length > 0, "planted: one button without the lock is not caught");
+        const papan = asli.replace(/if \(lewat\) return;/, "");
+        c.expect(periksa(papan).length > 0, "planted: the keyboard guard removed is not caught");
+        const i = asli.indexOf("// ------------------------------------------------------------- the outbox");
+        const gerbang = asli.slice(0, i + 80) + "\n  // planted\n  if (lewat) return;\n" + asli.slice(i + 80);
+        c.expect(periksa(gerbang).length > 0, "planted: the replay gated by the lock is not caught");
+      }
+      return c.verdict("past the deadline every answering control and the keyboard are locked, a status line stands in for the time left, and the outbox still sends; three plants caught");
     },
   },
 ];

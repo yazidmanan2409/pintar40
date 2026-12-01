@@ -4249,6 +4249,16 @@
       "proves": "AR-C row 3, Daisy's «Row 3: two more step states» (2536d42f), red first, selftest/arc-c3.test.ts reads the copy table (siklus.di.penguasaan_dikumpulkan, _arti, siklus.di.penguasaan_berakhir, _arti in ID and EN), executes statusKey and artiKey over handed in, ended and not offered, ended and offered, and open, and reads the chapter panel and PanelLanjut: the _arti line directly under the heading"
     },
     {
+      "id": "ARC-C304",
+      "runner": "static",
+      "proves": "AR-C row 3, Sharon C-R3-G1 (10:46Z), red first, selftest/arc-c3.test.ts executes kalimatSisaJadwal before, at and after a deadline (null at and after zero, never «kurang dari 1 menit») and lewatTenggat over before, at, after, held, no deadline and no state"
+    },
+    {
+      "id": "ARC-C305",
+      "runner": "static",
+      "proves": "AR-C row 3, Sharon C-R3-G1 (10:46Z), red first, selftest/arc-c3.test.ts reads ItemPlayer: every control the ended or held lock disables also carries the past-deadline lock from lewatTenggat, the keyboard is guarded by it, a data-tenggat-lewat status line stands in place of the time left, and the outbox replay is not gated by it; three plants on a copy of the source (one button unlocked, the keyboard guard removed, the replay gated) are caught"
+    },
+    {
       "id": "ARC-C413",
       "runner": "static",
       "proves": "AR-C row 4, Daisy's «Row 4 recapture judged» R4-G (0fd0a02e), red first, selftest/arc-c4.test.ts executes src/lib/pengerjaan-tampil.ts metaBaris: an open sitting from the second attempt on reads «Kesempatan ke-{n} · Mulai … · sisa …» (hasil.percobaan_ke, ID and EN), the first attempt, no ordinal and an ended sitting do not"
