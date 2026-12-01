@@ -2,7 +2,7 @@
 
 This file is an index, not a rulebook. Each rule's authoritative text lives where it is named. If this file and a named source differ, the source governs.
 
-**The governance documents live on `claude/bob-41-master-plan`, not on main.** Read them with `git show origin/claude/bob-41-master-plan:<path>`:
+**The governance documents live on main** (`docs/completion-4.1/`, `docs/post-4.1/`, `docs/roadmap/`; start at `docs/knowledge-base/README.md`). `claude/bob-41-master-plan` is the historical working branch: its commit history is the original decision record, and it is kept, not deleted. Change these documents only through a docs-only pull request to main:
 - `docs/completion-4.1/ACTIVE-GOVERNANCE.md`: the active rule set (ruling 117), in force from AR-B
 - `docs/completion-4.1/OWNER-RULINGS-4.1.md`: the rulings' history
 - `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`

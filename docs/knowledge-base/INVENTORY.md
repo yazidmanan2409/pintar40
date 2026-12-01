@@ -1,0 +1,69 @@
+# Knowledge base inventory (1 Dec 2026, read-only sweep of headers; Bob, with a sub-agent)
+
+**Main is 9f85c1cf.** `claude/bob-41-master-plan` is a docs-only line, about 684 commits behind main: read it for governance, never for code.
+
+## 1 · Authority that exists ONLY on branches (the main continuity gap)
+
+- **`claude/bob-41-master-plan`:**
+  - ACTIVE-GOVERNANCE; OWNER-RULINGS-4.1 (1–117); THE-PLAN and its addendum;
+  - AUDIT-79 PLAN-OF-RECORD, LEDGER (L-1…L-165), COMMON-CAUSES and AR79-PLAN;
+  - PRODUCTION-READINESS-REGISTER; SYSTEM-INTEGRITY-4.1; STANDING-PRINCIPLE-ONE-SYSTEM;
+  - MASTER-SEQUENCE-4.1-TO-5.0 and the consolidated roadmap REV3; DECISIONS-TO-TRACK (open owner decisions);
+  - D2-CERTIFICATE-CONDITIONS-SPEC; verify-58 V1–V7; the production-upgrade rehearsal (production is at migration 111);
+  - CLAUDE-API-ASSESSMENT; the E-* and C3W provider assessments; H0-LOG; the efficiency evaluations; BOB-RESUME.
+- **`claude/roadmap-45-50`:** PINTAR-ROADMAP.md, the approved roadmap.
+- **`ux-1/daisy-experience`:** the word lists (TINJAUAN-AR79-PLAN §2, *-KATA.md, kata-terlarang source) and all of Daisy's reviews.
+- **`claude/gracious-lamport-0m1qjr`:** Sharon's 145 review records, which bind merges. Some are restricted by her rule.
+- **`claude/audit-79-world`:** journey captures and audit evidence.
+- **`ar79/ar-c`:** ARC-BUILD.md, AR-C's build record.
+
+## 2 · Authoritative on main (by domain)
+
+- **A · Product:**
+  - `docs/product/PINTAR-3.0-PHILOSOPHY.md` (binding);
+  - `docs/product/SPEC - Siklus Belajar Dr. Gladys.md` (its pedagogy is current; its technical detail is historical);
+  - `docs/rebuild/15-FABLE-5.1-START-HERE.md`;
+  - `docs/coordination/content/EDUCATOR-LEARNING-CONTENT-STANDARD.md`.
+- **B · Governance (historical layers):** `docs/coordination/DECISIONS.md` (D-nnn); `docs/recovery/*` (the 4.0 charter); `docs/completion-4.1/OWNER-DECISIONS-2026-11-11.md` and `EXECUTION-PLAN.md`.
+- **C · Architecture:**
+  - `docs/rebuild/00–16` (frozen baseline: 02 domain, 03 invariants, 04 state machines, 05 authorization, 07 assessment, 16 verification);
+  - `docs/adr/0001–0025` (current);
+  - `docs/coordination/auth/IDENTITY-4.0.md`;
+  - `docs/deployment/STAGING.md`;
+  - `docs/handoff/codex-2026-10-09/*` (stale: 8 Oct).
+- **D · Functional:**
+  - `docs/completion-4.1/SCOPE-REGISTER.md` (§4–6 superseded);
+  - `docs/completion-4.0/acceptance/{ACCOUNT-LIFECYCLE,ACTION-CONSEQUENCE,REPORTING-ACCEPTANCE}*.md`;
+  - ADR-0017 and ADR-0024; the pass-mark design docs.
+- **E · Security** (located, not read): `docs/rebuild/05`; `docs/audit/L3-*` and FABLE-04; `SYSTEM-INTEGRITY-MATRIX.md`; `docs/recovery/BACKUP-*`; `.claude/skills/pintar-security-boundaries`.
+- **F · Development:**
+  - `scripts/dev/README.md` (the dev loop);
+  - `CLAUDE.md` and `.claude/skills/pintar-verification`;
+  - `docs/ENGINEERING-LESSONS.md`;
+  - ADR-0014 and ADR-0021;
+  - about 57 workflows (`ci.yml`, `staging*`, `deploy-*`, the backup and restore drills, `production-watch`).
+- **G · Release:** `.claude/skills/pintar-release-governance`; `docs/completion-4.1/checkpoint/PROMOTION-PRECONDITIONS.md`.
+- **H · Experience:**
+  - `docs/product/PINTAR-DESIGN-LANGUAGE.md` and `PINTAR-VOICE-GUIDE.md` (possibly dated);
+  - `TERMINOLOGY-V1-FREEZE-PACKAGE.md`;
+  - the accessibility baseline and the screen-reader docs;
+  - `src/lib/kata-halaman.ts`.
+- **J · Lessons:** `docs/ENGINEERING-LESSONS.md`; `docs/completion-4.0/retrospektif/*`.
+
+## 3 · Gaps (no authoritative doc exists)
+
+1. **No current architecture overview.** The nearest is the 8 Oct codex handoff, which predates about 200 migrations.
+2. **No developer setup runbook from zero.** Nothing covers env vars, the Supabase local stack, the mail sink, known exclusions and infra recovery end to end.
+3. **No single statement of educational policy on evidence sufficiency and uncertainty.** It is scattered across the D2 spec, ADR-0006/7/9 and rebuild/06.
+4. **No map of scheduled jobs and external services.**
+5. **No doc for CI-W54322** or the other known infra faults and their handling.
+6. **No map of which branch holds which authority.** This index's §4 is the first.
+7. **No single current-state handover.** BOB-RESUME (branch) and the plan of record partly serve.
+
+## 4 · Conflicts to resolve (name one authority; mark the rest historical)
+
+- **Planning chain:** SCOPE-REGISTER → EXECUTION-PLAN → THE-PLAN → MASTER-SEQUENCE → the Audit 79 plan of record.
+- **Decision registers:** D-nnn, the M/T rulings, the 4.0 owner rulings and OWNER-RULINGS-4.1. ACTIVE-GOVERNANCE is the current one.
+- **Readiness measures:** RELEASE-CHECKLIST (retired), RECOVERY-BOARD and the PRODUCTION-READINESS-REGISTER.
+- **Roadmaps:** PINTAR-ROADMAP (roadmap-45-50) against CONSOLIDATED-REV3.
+- **Two BOB-RESUME files:** one on main (old) and one on the branch (current).
