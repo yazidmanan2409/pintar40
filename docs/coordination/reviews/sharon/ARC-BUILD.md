@@ -317,3 +317,16 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
 - **ARC-C206, 5 of 5:** (a)–(d) show attempt 1's certificate, with (d) agreeing with the list's state. **(e) attempt 2, passed on official evidence → its certificate issued on load and shown**, which pins issuance as unchanged.
 - **The captures and the layout fix** (`.pin-facts-satu`, one fact per line): UI only. Daisy has the captures.
 - **Row 2 is MET on my side.** It closes on Daisy's PASS on the captures, and on the builder's full run on this head.
+
+## Row 2, Daisy's fix 2 (the teacher's rows: verdict word first): ruled (a) (2026-12-01 ~03:00Z)
+- **Ruled (a):** `berlaku_murid_kelas` gains `bersertifikasi boolean`, the listed sitting's captured purpose. 319 is amended in place.
+  - **It is safe to disclose:** it is a property of the sitting the teacher's own class sat, whether it counts towards a certificate. It is not a score, answer, timing, reason or override detail.
+  - The teacher already knows it from the assignment, so it comes through the same audience check as the rest of the read.
+- **(b) is refused:** a column grant on `assessment_sessions` to every authenticated user is wider than one screen needs.
+- **(c) is refused:** it contradicts Daisy's §1 for staff, and the column is cheap and safe.
+- **Required:**
+  - **ARC-C103 restated red first** with the new column: a certifying in-force sitting → `true`, a non-certifying one → `false`.
+  - **The L-134 case stays:** an overridden in-force sitting reads «Tidak dapat dihitung» and shows **no verdict word** (neither «Lulus» nor «Belum lulus»). The page test asserts it.
+  - The terminal verification's exact result shape gains the column.
+  - **The new sha comes to me in the hour.** I'll redraft the AFTER (`berlaku_murid_kelas`'s result gains `bersertifikasi boolean`).
+- **Daisy's gate question** (the format of the gate case) is hers to answer. It's words only, and doesn't affect this contract.
