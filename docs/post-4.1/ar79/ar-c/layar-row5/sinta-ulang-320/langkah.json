@@ -1,0 +1,108 @@
+{
+  "perjalanan": "row5-sinta-ulang",
+  "nama": "AR-C row 5 · sinta-ulang",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "AR-C row 5 · sinta-ulang"
+  ],
+  "mulai": "2026-12-01T20:24:34.805Z",
+  "langkah": [
+    {
+      "id": "R1",
+      "judul": "sign in",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/belajar",
+      "ms": 2350
+    },
+    {
+      "id": "R2",
+      "judul": "bab",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-bab"
+      ],
+      "amatan": [],
+      "data": {
+        "saran_penguasaan": true,
+        "saran_pemetaan": false,
+        "sudah_kuat": false,
+        "baca_kode": [
+          "CDK8-2"
+        ],
+        "eyebrow": [
+          "Saran dari Uji Penguasaan, Kesempatan ke-1"
+        ]
+      },
+      "tab": 0,
+      "url": "/belajar/910334b0-f12c-4adf-a51d-2c1877a9fb05",
+      "ms": 1139
+    },
+    {
+      "id": "R3",
+      "judul": "peta",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-peta"
+      ],
+      "amatan": [],
+      "data": {
+        "saran_penguasaan": true,
+        "saran_pemetaan": false,
+        "sudah_kuat": false,
+        "baca_kode": [
+          "CDK8-2"
+        ],
+        "eyebrow": [
+          "Saran dari Uji Penguasaan, Kesempatan ke-1"
+        ]
+      },
+      "tab": 0,
+      "url": "/belajar/910334b0-f12c-4adf-a51d-2c1877a9fb05/peta",
+      "ms": 1190
+    },
+    {
+      "id": "R4",
+      "judul": "hasil",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-hasil"
+      ],
+      "amatan": [],
+      "data": {
+        "saran_penguasaan": true,
+        "saran_pemetaan": false,
+        "sudah_kuat": false,
+        "baca_kode": [
+          "CDK8-2"
+        ],
+        "eyebrow": [
+          "Saran dari Uji Penguasaan, Kesempatan ke-1"
+        ]
+      },
+      "tab": 0,
+      "url": "/belajar/910334b0-f12c-4adf-a51d-2c1877a9fb05/hasil",
+      "ms": 1139
+    },
+    {
+      "id": "R5",
+      "judul": "sign out",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/",
+      "ms": 245
+    }
+  ],
+  "selesai": "2026-12-01T20:24:40.871Z",
+  "sampai_akhir": true
+}
