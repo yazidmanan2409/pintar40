@@ -4,7 +4,8 @@
  * putuskan_percobaan, percobaan_antrean, ubah_jadwal_penugasan, daftar_pengerjaan, pengerjaan_saya).
  * Pure: no database, no React.
  */
-import type { HleEvent } from "./hle";
+import { t, type HleEvent } from "./hle";
+import { tanggal } from "./tanggal";
 
 /** Every code a signed-in caller can be answered (PR170, code in DETAIL). The scheduler's own code never reaches a screen. */
 export const KODE_PENGERJAAN_DB = [
@@ -102,6 +103,8 @@ export type PengerjaanSaya = {
   dihitung: boolean; tenggat: string | null; diperpanjang: number; percobaan_diizinkan: boolean;
   /** AR-C row 4, L-63 (Sharon's ruling (a)): when the sitting ended (closure_at), never who or why */
   berakhir_pada?: string | null;
+  /** AR-C row 4, L-121: the sitting's school's own zone (institutions.zona_waktu), so a time is said on its clock */
+  zona?: string | null;
   /** A3: this verified session controls the sitting (or none does yet: the first writer claims it) */
   di_sesi_ini?: boolean;
   /** A3 (D7): an Uji Penguasaan, whose recovery on another session needs the teacher's permission */
@@ -225,4 +228,19 @@ export function catatanDari(instrumen: CatatanBab["instrumen"], status: string |
   if (status === "TERMINATED" && k?.penutupan === "TEACHER_NOT_COUNTED") return { ...dasar, jenis: "tidak_dihitung" };
   if (status === "FINALIZED" && k?.penutupan === "DEADLINE") return { ...dasar, jenis: "waktu_habis" };
   return null;
+}
+
+/**
+ * AR-C row 4, ARC-KATA §6 (L-63): the result's line under the decision when the TEACHER ended the sitting and its saved
+ * answers were scored, «Uji Penguasaan ini diakhiri oleh guru Anda pada 25 Nov 2026, 18.41 WITA. …», the time on the
+ * sitting's school's clock (pengerjaan_saya's zona; WIB with none, L-121). Nothing for any other ending (a deadline, a
+ * not-counted ending, the school's), with no end time, or with no read: never a guessed time. Pure.
+ */
+export function kalimatDiakhiriGuru(k: Pick<PengerjaanSaya, "penutupan" | "berakhir_pada" | "zona"> | null | undefined,
+                                    mode: string, locale: "id" | "en"): string | null {
+  if (!k || k.penutupan !== "TEACHER_SCORED" || !k.berakhir_pada) return null;
+  const waktu = tanggal(k.berakhir_pada, "cap", locale, k.zona ?? null);
+  if (!waktu) return null;
+  const instrumen = t(`jenis.mode.${mode}` as HleEvent, "learner", { locale });
+  return t("hasil.diakhiri_guru", "learner", { locale }).replace("{instrumen}", instrumen).replace("{waktu}", waktu);
 }

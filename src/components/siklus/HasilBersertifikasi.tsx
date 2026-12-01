@@ -20,7 +20,7 @@ import { alasanBelum, bagianUlang, hitunganSegel, ketuntasan } from "@/lib/siklu
  * Never «tidak lulus». No per-question row, no key, no explanation, no mastery figure per objective: the database
  * withholds them (20270124100000) and the engine refuses a result that carries one (jagaHasil). Staff views are unchanged.
  */
-export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, locale, dihitungUlang, sertifikat = null, disetujui = false, ulangBerjalan = false }: {
+export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, locale, dihitungUlang, sertifikat = null, disetujui = false, ulangBerjalan = false, diakhiriGuru = null }: {
   outcome: Outcome; peta: readonly ReadingMapCard[]; pelajaran: readonly LessonEntry[]; tugas: string; locale: Locale;
   dihitungUlang: boolean;
   /** Daisy's §9 and her ruling on the null case (keadaanSertifikat): DISIAPKAN, the line and the link; ADA, the link
@@ -30,6 +30,8 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
   disetujui?: boolean;
   /** Daisy (13fd3347): a later attempt is open; its banner on the page is the only next step, so no retake line here. */
   ulangBerjalan?: boolean;
+  /** AR-C row 4, ARC-KATA §6 (L-63): the teacher ended and scored this sitting, said under the decision (kalimatDiakhiriGuru) */
+  diakhiriGuru?: string | null;
 }) {
   const s = (k: HleEvent) => t(k, "learner", { locale });
   const keputusan = ketuntasan(outcome);
@@ -63,6 +65,7 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
           <p data-alasan={gerbang ? "gerbang" : "di-bawah"}><strong>{s("hasil.belum_lulus")}</strong> {s(gerbang ? "hasil.target.belum_gerbang" : "hasil.belum_lulus_arti")}</p>
         </div>
       ) : null}
+      {diakhiriGuru ? <p className="pin-meta" data-diakhiri-guru="">{diakhiriGuru}</p> : null}
 
       {/* 2. What to read again: advice, never a verdict on mastery (74b). */}
       {baca.length > 0 ? (

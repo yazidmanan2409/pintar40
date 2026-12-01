@@ -15,7 +15,8 @@ import { alasanBelum, bagianUlang, ketuntasan, hitunganSegel } from "@/lib/siklu
 import { judulHalaman } from "@/lib/judul-halaman";
 import HasilBersertifikasi from "@/components/siklus/HasilBersertifikasi";
 import { keadaanSertifikat } from "@/lib/sertifikat-kontrak";
-import { kesempatanSaya } from "@/lib/pengerjaan";
+import { kesempatanSaya, pengerjaanSaya } from "@/lib/pengerjaan";
+import { kalimatDiakhiriGuru } from "@/lib/pengerjaan-kontrak";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/hasil");
 
@@ -61,7 +62,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
   if (!outcome) notFound();
   const bersertifikasi = outcome.bersertifikasi === true;
   const tanpaTinjauan: Awaited<ReturnType<typeof engine.review>> = [];
-  const [review, delta, mine, peta, pelajaran, pengembangan, dihitungUlang] = await Promise.all([
+  const [review, delta, mine, peta, pelajaran, pengembangan, dihitungUlang, keadaanSesi] = await Promise.all([
     bersertifikasi ? Promise.resolve(tanpaTinjauan) : engine.review(db, state.post_in_force),
     engine.delta(db, tugas),
     engine.myLearningHistory(db).then((a) => a.find((x) => x.learning_assignment_id === tugas)),
@@ -75,7 +76,10 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
     engine.isProfessionalLearning(db, tugas),
     // D14: a sitting recalculated after it was sealed is said, neutrally; what this page shows is the sealed result
     engine.sesiDihitungUlang(db, state.post_in_force).catch(() => false),
+    // AR-C row 4 (ARC-KATA §6, L-63): how the result in force ended and when, on its school's clock; a failed read says nothing
+    pengerjaanSaya(state.post_in_force).catch(() => null),
   ]);
+  const diakhiriGuru = kalimatDiakhiriGuru(keadaanSesi, "POST_TEST", locale);
   // Daisy's §9 and her ruling on the null case: being prepared, the line and the link; a certificate that exists, the
   // link alone; none (a pass never to be certified) or a failed read, nothing
   const sertifikat = bersertifikasi && outcome.lulus === true
@@ -134,7 +138,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         ) : null}
 
         {outcome.bersertifikasi ? (
-          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} ulangBerjalan={terbuka} />
+          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} ulangBerjalan={terbuka} diakhiriGuru={diakhiriGuru} />
         ) : (
           <>
         {/* The result, and what it is out of. */}
@@ -197,6 +201,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
             ) : null}
           </div>
         ) : null}
+        {diakhiriGuru ? <p className="pin-meta" data-diakhiri-guru="">{diakhiriGuru}</p> : null}
 
         {/* The feedback on the safety gate, when there is one. */}
         {keadaanGerbang === "tidak_ada" ? (

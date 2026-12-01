@@ -5,6 +5,8 @@
 --     'berakhir_pada' = assessment_sessions.closure_at, the instant the closure was recorded (written with closure_kind,
 --     20270114100000; required by assessment_sessions_closure_shape for every closure kind). Sharon's ruling (a) on Q1
 --     (1 Dec 04:29Z); (b) finalized_at, the scoring time, refused.
+--   * and 'zona' = institutions.zona_waktu of the sitting's own school (assessment_sessions.institution_id; WIB, WITA or
+--     WIT), so that time is written on the school's clock, never a hard-coded WIB (L-121).
 --   * NEVER closure_by_person_id or closure_reason: the learner is told how, never why (20270114100000:118-119).
 --   * The body is pg_get_functiondef at the base head (restated by 20270128140000, which asks sesi_disisihkan_bagi_saya,
 --     AR-B L-134 F2), with the one key added. Same signature and return type: create or replace.
@@ -39,6 +41,8 @@ begin
     -- AR-C row 4, L-63 (Sharon's ruling (a), 04:29Z): WHEN the sitting ended (closure_at, written with closure_kind),
     -- so the result can say «diakhiri oleh guru Anda pada {waktu}»; never the scoring time, never who or why
     'berakhir_pada', s.closure_at,
+    -- L-121: the sitting's school's own zone, so {waktu} is said on that school's clock
+    'zona', (select i.zona_waktu from public.institutions i where i.id = s.institution_id),
     'tenggat', public.pengerjaan_tenggat_efektif(s.id),
     'diperpanjang', s.deadline_extended_count,
     'percobaan_diizinkan', s.attempt_request_id is not null,
@@ -62,6 +66,9 @@ begin
   end if;
   if v_src !~ '''berakhir_pada'', s\.closure_at' then
     raise exception 'AR-C row 4: pengerjaan_saya does not say when the sitting ended (closure_at)';
+  end if;
+  if v_src !~ '''zona'', \(select i\.zona_waktu from public\.institutions i where i\.id = s\.institution_id\)' then
+    raise exception 'AR-C row 4: pengerjaan_saya does not say the sitting''s school''s zone (L-121)';
   end if;
   if v_src ~ '\mclosure_by_person_id\M' or v_src ~ '\mclosure_reason\M' then
     raise exception 'AR-C row 4: pengerjaan_saya names who or why a sitting ended';
