@@ -781,3 +781,26 @@ Bob paces the work. The usage allowance is shared by every session.
   - **#47** is updated by a main-merge only (b2c0e414; verified: no change outside #46's files). It contains #44, so it lands #44 too. It merges on Sharon's confirmation and green ci, tonight or first thing tomorrow.
   - **#45** goes tomorrow morning.
   - **Lesson:** documentation consolidations go **one PR at a time**, each carrying everything ready. Parallel PRs cost a full ci cycle per merge under the up-to-date rule.
+
+### End of day, 1 Dec 2026 (16:33Z; Bob)
+- **AR-C:** ar79/ar-c **8f063ff9** (code head 17a8cb97). The builder's local full run r19 is green. Rows 0–4 and 6 are MET; L-165 is in. Row 5's design is agreed (Sharon D5-1, Daisy). **Nothing unpushed and nothing in flight** (0 runs on ar79/ar-c).
+- **Staging queue (unchanged):** 319 e4543431…, 320 79c03aed…, both Sharon MET. Step 0 gains Sharon's EXPIRED count. ci on the frozen sha, read from the API, is required at the freeze.
+- **main: 3db85b82** (PR #47, which carries #44). ci was in progress at 16:33Z; the previous main heads 905dc690 and e9567c40 are success. **Staging 318 and production 111 are unchanged.**
+- **Knowledge base on main today:** PRs #41, #42, #43, #46 and #47 (with #44) are merged. That brings:
+  - the governance, the A–J pages, the overview, the evidence policy, the jobs map, F and DEV-SETUP;
+  - Sharon's public review records;
+  - the owner's decisions KB-A…G and those of 15:20Z.
+  - **Open:** #45 (Daisy's 1b), to be brought up to date with main tomorrow and re-confirmed by Sharon; gap 2 (the setup runbook) until a green re-run from zero; T-LOCAL-ZERO.
+- **First thing tomorrow:**
+  1. Main's ci on 3db85b82, read from the API.
+  2. Merge main into #45, then Sharon's confirmation, then ci, then merge.
+  3. Second Eye: row 5 red-first (ARC-C501–C506).
+  4. Daisy: row 5 captures.
+  5. The audit builder: preflight, the journeys step, and the F §2 re-run.
+  6. Bob: the scanner correction, red-first, for Sharon's review.
+- **The owner's items:**
+  - create pintar-restricted (attached to Sharon's session only);
+  - choose the role address for the staging teacher;
+  - the one-line CLAUDE.md update (Sharon's records are now on main);
+  - Dr Gladys's input and legal advice for KB-B.
+- **The two-hourly driver is paused** until 2 Dec 00:30Z (07:30 WIB).
