@@ -1,3 +1,5 @@
+> **Authoritative roadmap (owner, 1 Dec 2026).** This revision (3.3) is PINTAR's authoritative roadmap, **read together with the owner decisions approved after 16 Nov**, which prevail where they differ: rulings 54 (rationalisation), 71 (one continuous sequence to 5.0), 72 (4.5 absorbs 4.2), 79, 99, 111 and 117 (Audit 79), 90b (PINTAR Support) and the post-4.5 audit. **Anything this document marks as proposed or open stays proposed or open until the owner explicitly approves it.** The 11 Nov roadmap is historical evidence. The text below is unchanged. Recorded in `docs/completion-4.1/ACTIVE-GOVERNANCE.md` §6.
+
 > **Custody note (Bob, 16 Nov 2026).**
 > - This is the owner's Revision 3 as handed over, with two source references neutralised under the standing
 >   repository rule (no AI-tool identifiers in the repository): S1's source-package folder name, and S5's

@@ -112,6 +112,13 @@ Additionally:
 - No response-time promise without a process behind it (90).
 
 ## 6 · Scope and roadmap
+- **The authoritative roadmap (owner, 1 Dec):** `docs/roadmap/PINTAR-CONSOLIDATED-ROADMAP-4.0-TO-5.0-REV3.md`, Revision 3.3 of 16 Nov, **as amended by the approved owner decisions since 16 Nov:**
+  - the **rationalisation milestone** (ruling 54; deferred, opening after Audit 79 Part II and before substantive 4.5 work);
+  - **one continuous development sequence 4.1 → 4.5 → 5.0**, with the comprehensive walkthrough after 5.0 (ruling 71);
+  - **4.5 absorbs the complete approved scope of 4.2**, and 4.2 is retired as a delivery milestone (ruling 72);
+  - **the strategic audits:** Audit 79 (ruling 79; Part I's eight-batch sequence, rulings 99 and 111; Part II approved in principle, ruling 117) and the post-4.5 audit the owner names in his First Experience vision;
+  - PINTAR Support's direction for 4.5 (ruling 90b).
+  A proposal or unresolved decision inside it **stays a proposal or unresolved decision until the owner explicitly approves it.** The 11 Nov roadmap (`PINTAR-ROADMAP.md`, `claude/roadmap-45-50`) is **historical evidence**. The master sequence and the knowledge base point here.
 - **Sequence:** 4.1 → 4.5 → 5.0; the comprehensive walkthrough comes after 5.0 (71, 72). 4.5-bound items stay there (89).
 - **Pilot:** 10 adults first, then a classroom pilot (55, 57).
 - **Deferred:** Guest Mode (66). Rationalisation: see §7.
