@@ -5625,7 +5625,7 @@ const table: Table = {
   // AR-C row 4, ARC-KATA §9 (L-47): in the sitting, for a sitting with a deadline, in place of the elapsed clock
   // ({durasi} format.sisa, rounded down); and one quiet notice at five minutes, never on a held sitting (Sharon C9)
   "pengerjaan.sisa_jadwal": { default: "Sisa waktu {durasi}", en: "Time left: {durasi}" },
-  "pengerjaan.sisa_lima": { default: "Sisa 5 menit. Jawaban yang sudah tersimpan tetap dinilai.", en: "5 minutes left. Answers already saved are still scored." },
+  "pengerjaan.sisa_lima": { default: "Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai.", en: "Less than 5 minutes left. Answers already saved are still scored." },
   "pengerjaan.dilepas_henti": { default: "Asesmen ini ditahan selama penghentian. Sisa waktu Anda: {durasi}.", en: "This assessment was held during the stop. Your time left: {durasi}." },
   "pengerjaan.dilepas_henti_tanpa": { default: "Asesmen ini ditahan selama penghentian.", en: "This assessment was held during the stop." },
   // A2a, Daisy (A2A-DITUTUP-BERJALAN.md §2): the results stage while held sittings still run past the assignment's close
@@ -6142,7 +6142,7 @@ const table: Table = {
   "map.kunci_terkini": { default: "Peta ini mengikuti jawaban benar yang sudah diperbaiki, jadi bisa berbeda dari hasil Pemetaan Awal Anda.", en: "This map follows the corrected answers, so it can differ from your Initial Mapping result." },
   // AR-C row 4, ARC-KATA §6 (L-63): under the decision, when the teacher ended and scored the sitting; {waktu} on the
   // school's own clock (pengerjaan_saya's berakhir_pada and zona), {instrumen} the sitting's kind
-  "hasil.diakhiri_guru": { default: "{instrumen} ini diakhiri oleh guru Anda pada {waktu}. Jawaban yang sudah tersimpan dinilai.", en: "Your teacher ended this {instrumen} at {waktu}. The answers already saved were scored." },
+  "hasil.diakhiri_guru": { default: "{instrumen} ini diakhiri oleh guru Anda pada {waktu}. Jawaban yang sudah tersimpan dinilai.", en: "Your teacher ended this {instrumen} on {waktu}. The answers already saved were scored." },
   "hasil.dihitung_ulang": { default: "Hasil ini kemudian dihitung ulang untuk laporan sekolah. Hasil di atas adalah hasil asli, dan tetap tersimpan.", en: "This result was later recalculated for the school's reports. The result above is the original, and it is kept." },
   "mengajar.murid1.dihitung_ulang": { default: "Hasil sesi ini dihitung ulang setelah disegel. Laporan memakai hasil terbaru ({baru}); hasil asli yang disegel ({asli}) tetap tersimpan dan tetap dipakai halaman hasil murid.", en: "This sitting's result was recalculated after it was sealed. Reports use the latest result ({baru}); the original sealed result ({asli}) is kept, and the student's own result page still uses it." },
   "mengajar.murid1.di_bawah_target": { default: "di bawah target", en: "below target" },

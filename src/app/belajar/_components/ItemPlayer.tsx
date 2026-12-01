@@ -563,7 +563,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   // AR-C row 4 (ARC-KATA §9): with a deadline the clock says the time left (rounded down) in place of the elapsed time,
   // and at five minutes one quiet notice; the server still owns the deadline, this is display
   useEffect(() => {
-    if (diakhiri || lain || !jamSesi?.tenggat) return;
+    if (diakhiri || lain || !jamSesi?.tenggat || jamSesi.ditahan) return;
     const tick = () => {
       const kini = Date.now();
       setSisaJadwal(kalimatSisaJadwal(jamSesi.tenggat, kini, props.locale));
@@ -669,7 +669,10 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     <div className="pin-player">
       {/* ---------------------------------------------------------- chrome */}
       <div className="pin-soalbar">
-        {formal && sisaJadwal ? (
+        {/* Daisy (a533ba7a): a held sitting shows its held state, never a running count */}
+        {formal && jamSesi?.ditahan ? (
+          <span className="pin-time" aria-live="off" data-sisa-ditahan="">{kata("siklus.kartu.ditahan")}</span>
+        ) : formal && sisaJadwal ? (
           <span className="pin-time" aria-live="off" data-sisa-jadwal="">{sisaJadwal}</span>
         ) : formal ? (
           <span className="pin-time" aria-live="off">
