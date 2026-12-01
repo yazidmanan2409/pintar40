@@ -1,35 +1,35 @@
-captured on dae070be 03:52:49Z, 1280/390/320, prefers-reduced-motion; s4-guru-dua-kesempatan-tutup: the disclosure closed
-s5-hasil-disetujui-1280	/belajar/9221ebab-0d0f-4d8f-b58d-7045078ea85d/hasil	overflow 0px	Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
-s5-hasil-disetujui-390	/belajar/9221ebab-0d0f-4d8f-b58d-7045078ea85d/hasil	overflow 0px	Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
-s5-hasil-disetujui-320	/belajar/9221ebab-0d0f-4d8f-b58d-7045078ea85d/hasil	overflow 0px	Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
-s5-lanjut-disetujui-1280	/belajar/9221ebab-0d0f-4d8f-b58d-7045078ea85d/lanjut	overflow 0px	Belum lulus. Bab ini sudah selesai dikerjakan.Lihat bagian yang perlu dipelajari lagi
-s5-lanjut-disetujui-390	/belajar/9221ebab-0d0f-4d8f-b58d-7045078ea85d/lanjut	overflow 0px	Belum lulus. Bab ini sudah selesai dikerjakan.Lihat bagian yang perlu dipelajari lagi
-s5-lanjut-disetujui-320	/belajar/9221ebab-0d0f-4d8f-b58d-7045078ea85d/lanjut	overflow 0px	Belum lulus. Bab ini sudah selesai dikerjakan.Lihat bagian yang perlu dipelajari lagi
-s3-hasil-ulang-berjalan-1280	/belajar/9221ebab-0d0f-4d8f-b58d-7045078ea85d/hasil	overflow 0px	Kesempatan ke-2 sedang berjalan. Hasil di bawah ini dari Kesempatan ke-1.Lanjutkan Uji Penguasaan | Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
-s3-hasil-ulang-berjalan-390	/belajar/9221ebab-0d0f-4d8f-b58d-7045078ea85d/hasil	overflow 0px	Kesempatan ke-2 sedang berjalan. Hasil di bawah ini dari Kesempatan ke-1.Lanjutkan Uji Penguasaan | Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
-s3-hasil-ulang-berjalan-320	/belajar/9221ebab-0d0f-4d8f-b58d-7045078ea85d/hasil	overflow 0px	Kesempatan ke-2 sedang berjalan. Hasil di bawah ini dari Kesempatan ke-1.Lanjutkan Uji Penguasaan | Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+captured on d0c927c1 04:25:04Z, 1280/390/320, prefers-reduced-motion; r6-hasil-belajar-l14: the count kept whole (Daisy ea178675)
+s5-hasil-disetujui-1280	/belajar/f5706693-c69f-4ed0-874d-65f34c569880/hasil	overflow 0px	Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+s5-hasil-disetujui-390	/belajar/f5706693-c69f-4ed0-874d-65f34c569880/hasil	overflow 0px	Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+s5-hasil-disetujui-320	/belajar/f5706693-c69f-4ed0-874d-65f34c569880/hasil	overflow 0px	Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+s5-lanjut-disetujui-1280	/belajar/f5706693-c69f-4ed0-874d-65f34c569880/lanjut	overflow 0px	Belum lulus. Bab ini sudah selesai dikerjakan.Lihat bagian yang perlu dipelajari lagi
+s5-lanjut-disetujui-390	/belajar/f5706693-c69f-4ed0-874d-65f34c569880/lanjut	overflow 0px	Belum lulus. Bab ini sudah selesai dikerjakan.Lihat bagian yang perlu dipelajari lagi
+s5-lanjut-disetujui-320	/belajar/f5706693-c69f-4ed0-874d-65f34c569880/lanjut	overflow 0px	Belum lulus. Bab ini sudah selesai dikerjakan.Lihat bagian yang perlu dipelajari lagi
+s3-hasil-ulang-berjalan-1280	/belajar/f5706693-c69f-4ed0-874d-65f34c569880/hasil	overflow 0px	Kesempatan ke-2 sedang berjalan. Hasil di bawah ini dari Kesempatan ke-1.Lanjutkan Uji Penguasaan | Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+s3-hasil-ulang-berjalan-390	/belajar/f5706693-c69f-4ed0-874d-65f34c569880/hasil	overflow 0px	Kesempatan ke-2 sedang berjalan. Hasil di bawah ini dari Kesempatan ke-1.Lanjutkan Uji Penguasaan | Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+s3-hasil-ulang-berjalan-320	/belajar/f5706693-c69f-4ed0-874d-65f34c569880/hasil	overflow 0px	Kesempatan ke-2 sedang berjalan. Hasil di bawah ini dari Kesempatan ke-1.Lanjutkan Uji Penguasaan | Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
 s3-hasil-belajar-ringkas-1280	/belajar/hasil	overflow 0px	
 s3-hasil-belajar-ringkas-390	/belajar/hasil	overflow 0px	
 s3-hasil-belajar-ringkas-320	/belajar/hasil	overflow 0px	
-s3-guru-ulang-berjalan-1280	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-s3-guru-ulang-berjalan-390	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-s3-guru-ulang-berjalan-320	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-s4-guru-dua-kesempatan-1280	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-s4-guru-dua-kesempatan-390	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-s4-guru-dua-kesempatan-320	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-s4-guru-dua-kesempatan-tutup-1280	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-s4-guru-dua-kesempatan-tutup-390	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-s4-guru-dua-kesempatan-tutup-320	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
+s3-guru-ulang-berjalan-1280	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+s3-guru-ulang-berjalan-390	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+s3-guru-ulang-berjalan-320	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+s4-guru-dua-kesempatan-1280	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+s4-guru-dua-kesempatan-390	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+s4-guru-dua-kesempatan-320	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+s4-guru-dua-kesempatan-tutup-1280	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+s4-guru-dua-kesempatan-tutup-390	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+s4-guru-dua-kesempatan-tutup-320	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
 r6-kartu-bab-1280	/belajar	overflow 0px	Tur tidak akan muncul otomatis lagi. Bisa dibuka dari Bantuan kapan saja.Mengerti
 r6-kartu-bab-390	/belajar	overflow 0px	
 r6-kartu-bab-320	/belajar	overflow 0px	
 r6-hasil-belajar-l14-1280	/belajar/hasil	overflow 0px	
 r6-hasil-belajar-l14-390	/belajar/hasil	overflow 0px	
 r6-hasil-belajar-l14-320	/belajar/hasil	overflow 0px	
-s4-guru-tidak-dihitung-1280	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-s4-guru-tidak-dihitung-390	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-s4-guru-tidak-dihitung-320	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-r6-guru-gerbang-1280	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-r6-guru-gerbang-390	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-r6-guru-gerbang-320	/mengajar/3a13edca-25ad-42a6-9f24-24352278d5c3/murid/e8701b2a-a8ca-4e46-a97d-56fc4d4f0e49	overflow 0px	
-fixtures: s1 5024df20-bf79-42a0-b498-146c6ce5135c t 9221ebab-0d0f-4d8f-b58d-7045078ea85d; a1 58faea7b-4896-4b27-b85b-00c0dd731fc0 a2 a6c0580e-4446-493a-89bb-cbe59d8f52ae t2 9221ebab-0d0f-4d8f-b58d-7045078ea85d
+s4-guru-tidak-dihitung-1280	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+s4-guru-tidak-dihitung-390	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+s4-guru-tidak-dihitung-320	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+r6-guru-gerbang-1280	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+r6-guru-gerbang-390	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+r6-guru-gerbang-320	/mengajar/009741b8-31f8-4769-ba64-7eba10fff809/murid/09502177-75a9-48cd-a131-708913d84b74	overflow 0px	
+fixtures: s1 90db7ebf-5324-42d8-8ad6-84ca57d7f220 t f5706693-c69f-4ed0-874d-65f34c569880; a1 b5ab8820-71d4-4612-9b75-8bd5c5fe4142 a2 0aa328a8-4604-4aee-b6b5-4f4b72f08ec4 t2 f5706693-c69f-4ed0-874d-65f34c569880
