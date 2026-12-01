@@ -19,6 +19,9 @@
 --     the schedule's close). Its body is pg_get_functiondef at the base head (restated by 20270128140000, which asks
 --     sesi_disisihkan_bagi_saya, AR-B L-134 F1) with the one column added; a new return type, so drop and create; its
 --     grants (authenticated and service_role) are restated, the revoke from PUBLIC asserted.
+--   * AR-C row 3 (Sharon 10:57Z (1), C-R3-G1): pengerjaan_saya also gains 'berbatas_waktu' = authoritative_deadline is not
+--     null, the same test daftar_pengerjaan's column makes, so the player, the home and the panel apply the
+--     deadline-to-close window to a TIMED sitting only. Amended in place.
 --   * DDL and grants only; writes no data.
 -- ---------------------------------------------------------------------------
 
@@ -52,6 +55,9 @@ begin
     -- L-121: the sitting's school's own zone, so {waktu} is said on that school's clock
     'zona', (select i.zona_waktu from public.institutions i where i.id = s.institution_id),
     'tenggat', public.pengerjaan_tenggat_efektif(s.id),
+    -- AR-C row 3, Sharon 10:57Z (1): whether the sitting is TIMED (set at open), as daftar_pengerjaan's berbatas_waktu; an
+    -- untimed sitting's tenggat is the schedule's close, so the deadline-to-close window is never inferred from it
+    'berbatas_waktu', s.authoritative_deadline is not null,
     'diperpanjang', s.deadline_extended_count,
     'percobaan_diizinkan', s.attempt_request_id is not null,
     -- A3 (the screens): whether THIS verified session controls the sitting (no controller yet: the first writer claims
@@ -172,6 +178,9 @@ begin
   end if;
   if v_src !~ '''zona'', \(select i\.zona_waktu from public\.institutions i where i\.id = s\.institution_id\)' then
     raise exception 'AR-C row 4: pengerjaan_saya does not say the sitting''s school''s zone (L-121)';
+  end if;
+  if v_src !~ '''berbatas_waktu'', s\.authoritative_deadline is not null' then
+    raise exception 'AR-C row 3: pengerjaan_saya does not say whether the sitting is timed (berbatas_waktu, Sharon 10:57Z)';
   end if;
   if v_src ~ '\mclosure_by_person_id\M' or v_src ~ '\mclosure_reason\M' then
     raise exception 'AR-C row 4: pengerjaan_saya names who or why a sitting ended';
