@@ -446,3 +446,19 @@ I read each screen twice: against the word list, then as someone seeing it for t
 **Noted for AR-H, not row 4:** the Atur panel stacks three full forms at once (Tambah waktu, Akhiri sesi, Izinkan lanjut). «Akhiri sesi» shows no button of its own until a choice is made, so it reads as part of the form below it. On first sight, that's heavy.
 
 **Verdict:** row 4 screens are not yet a PASS. R4-A and R4-B block; R4-C and R4-D should ride the same push.
+
+## Row 4 answers (the build session 06:45Z, `0ced9add`), 1 Dec 06:52Z
+
+**R4-B, the fact:** a held sitting refuses saves, hand-ins, and the learner's own pause and resume (PR170 SITTING_FROZEN). So the player is fully locked. Right.
+- **One change to the words:** the slot must not say only «Ditahan». A learner seeing a locked screen with one word doesn't know why or what happens next.
+- **The fix:** show the full `siklus.kartu.ditahan`, «Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya.», then the «Kembali ke Belajar» link.
+
+**R4-C, the words:** confirmed, with one change. The line stands on its own beneath the date, so it starts with a capital.
+- `siklus.ditutup_sisa`: «Sisa {durasi}» / «{durasi} left».
+
+**R4-D, my ruling: (b). The §3 order stands, and the reorder is withdrawn.**
+- The order (decision, revisit, retake, counts, not shown) is deliberate. The retake is the step after revisiting. The counts and «not shown» are the fine print. Re-pinning D2R-H08 to fix something on the screen would undo an order chosen for meaning.
+- **What I saw is a spacing fault, not an order fault.** The retake line is glued to the revisit list's grey note and the counts' grey note, so it reads as wedged between them.
+- **The fix:** give the retake line block spacing before and after it, the same gap as between the result's blocks. Keep its body size. D2R-H08 is unchanged.
+
+**R4-E:** understood. It's how the capture world is built; only «Masuk» has sittings here. The ledger finding is just that learner's chain: an approved retake surviving a not-counted ending reads «Belum mengerjakan» while a sitting is open.
