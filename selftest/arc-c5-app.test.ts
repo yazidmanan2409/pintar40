@@ -11,6 +11,10 @@
  *             (c) a non-official channel (the sitting's own evidence class SYNTHETIC, with no override);
  *             in (b) and (c) the chapter page and /peta show exactly the sections the result page shows for that sitting
  *             (none where it shows none), never a list of their own.
+ *             /peta exists only once the chapter's Pemetaan Awal is finalised (its own rule, unchanged). The bootstrap
+ *             chapter has no Pemetaan Awal, so there /peta must answer «Halaman ini tidak ada» and is checked like the
+ *             chapter page only in a world that has one; /peta draws the same two components with the same reads, which
+ *             ARC-C501 and ARC-C504 pin from source.
  *             Each case from a clean bootstrap tenant, written past the guards and removed.
  */
 import { Checks, type SelfTest } from "./lib";
@@ -88,17 +92,27 @@ export const arcC5AppTests: SelfTest[] = [
           if (!c.expect(langkah === "", `(${kasus}) the state could not be made: ${langkah}`)) continue;
           const apa = { a: "official evidence", b: "the sitting in force set aside (OFFICIAL → SYNTHETIC override)", c: "a non-official channel (SYNTHETIC from the start)" }[kasus];
 
+          // /peta's own rule: it exists once the chapter's Pemetaan Awal is finalised
+          const adaPemetaan = psql(`select count(*) from public.assessment_sessions where person_id = (select person_id from public.assessment_sessions where id = ${lit(s1)})
+            and learning_assignment_id = ${lit(tugas)} and mode = 'PRE_TEST' and status = 'FINALIZED'`) !== "0";
           const hasil = barisHasil(await halaman(`/belajar/${tugas}/hasil`));
           const bab = await halaman(`/belajar/${tugas}`);
           const peta = await halaman(`/belajar/${tugas}/peta`);
-          lihat.push(`${kasus}: result page ${hasil.length}, chapter ${JSON.stringify(barisSaran(bab)?.length ?? null)}, /peta ${JSON.stringify(barisSaran(peta)?.length ?? null)}`);
+          lihat.push(`${kasus}: result page ${hasil.length}, chapter ${JSON.stringify(barisSaran(bab)?.length ?? null)}, /peta ${adaPemetaan ? JSON.stringify(barisSaran(peta)?.length ?? null) : "not found (no Pemetaan Awal)"}`);
           if (kasus === "a") {
             c.expect(hasil.length > 0, `(a) ${apa}: the result page lists no section to read again (data-baca-kode) for a not-passed certifying result`);
           }
-          for (const [nama, html] of [["the chapter page", bab], ["/peta", peta]] as const) {
+          const tidakAda = t("tidak_ada.judul" as HleEvent, "learner", { locale: "id" });
+          if (!adaPemetaan) {
+            c.expect(peta.includes(tidakAda) && barisSaran(peta) === null,
+              `(${kasus}) ${apa}: with no Pemetaan Awal in the chapter /peta does not answer «${tidakAda}» (its own rule), or draws a recommendation`);
+          }
+          const halamanDiuji: Array<readonly [string, string]> = adaPemetaan ? [["the chapter page", bab], ["/peta", peta]] : [["the chapter page", bab]];
+          for (const [nama, html] of halamanDiuji) {
             const baris = barisSaran(html) ?? [];
+            const judul = /<h1[^>]*>([^<]*)</.exec(html)?.[1] ?? "no h1";
             c.expect(JSON.stringify(baris) === JSON.stringify(hasil),
-              `(${kasus}) ${apa}: ${nama} lists ${JSON.stringify(baris)}, the result page ${JSON.stringify(hasil)} (D5-1: exactly the result page's)`);
+              `(${kasus}) ${apa}: ${nama} lists ${JSON.stringify(baris)}, the result page ${JSON.stringify(hasil)} (D5-1: exactly the result page's) [page «${judul}», ${html.length} bytes, Pemetaan Awal block ${blokPemetaan(html) ? "drawn" : "absent"}]`);
             if (hasil.length > 0) {
               c.expect(html.includes("Saran dari Uji Penguasaan, Kesempatan ke-1"), `(${kasus}) ${apa}: ${nama}'s block has no «Saran dari Uji Penguasaan, Kesempatan ke-1» eyebrow`);
             }

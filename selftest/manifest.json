@@ -4332,7 +4332,7 @@
     {
       "id": "ARC-C506",
       "runner": "app",
-      "proves": "AR-C row 5, Sharon's D5-1, red first, selftest/arc-c5-app.test.ts, the rendered html of the running app on the bootstrap learner with a not-passed certifying attempt in force, each case from a clean tenant written past the guards and removed: on official evidence, set aside (OFFICIAL \u2192 SYNTHETIC override) and on a non-official channel, the chapter page and /peta list exactly the result page's sections to read again (data-baca-kode), in order, under \u00abSaran dari Uji Penguasaan, Kesempatan ke-1\u00bb, and their Pemetaan Awal block shows no \u00abSudah kuat\u00bb"
+      "proves": "AR-C row 5, Sharon's D5-1, red first, selftest/arc-c5-app.test.ts, the rendered html of the running app on the bootstrap learner with a not-passed certifying attempt in force, each case from a clean tenant written past the guards and removed: on official evidence, set aside (OFFICIAL → SYNTHETIC override) and on a non-official channel, the chapter page lists exactly the result page's sections to read again (data-baca-kode), in order, under «Saran dari Uji Penguasaan, Kesempatan ke-1», with no «Sudah kuat» in a Pemetaan Awal block; /peta is checked the same where the chapter has a finalised Pemetaan Awal, and otherwise must answer «Halaman ini tidak ada» (its own rule; the bootstrap chapter has none)"
     },
     {
       "id": "ARC-C413",
