@@ -1432,6 +1432,7 @@ export type HleEvent =
   | "pretest.done"
   | "map.title"
   | "map.intro"
+  | "map.kosong"
   | "map.tier.PERLU_SEGERA"
   | "map.tier.WAJIB"
   | "map.tier.DISARANKAN"
@@ -6011,6 +6012,8 @@ const table: Table = {
   "pretest.done": { default: "Pemetaan selesai. Peta bacaan Anda sudah siap.", en: "Mapping finished. Your reading map is ready." },
 
   "map.title": { default: "Peta Bacaan Personal", en: "Personal Reading Map" },
+  // AR-C row 5 (Daisy, after R5-B and R5-C; ARC-KATA 2562b0ba): /peta when neither recommendation block draws
+  "map.kosong": { default: "Tidak ada bagian yang disarankan untuk dibaca sekarang. Semua pelajaran tetap bisa dibuka kapan saja.", en: "Nothing is suggested for reading right now. Every lesson can still be opened at any time." },
   "map.intro": { default: "Mulailah dari kartu paling atas. Urutannya sudah disusun untuk Anda.", en: "Start from the card at the top. The order has already been arranged for you." },
   "map.tier.PERLU_SEGERA": { default: "Baca ini lebih dulu", en: "Read this first" },
   "map.tier.WAJIB": { default: "Perlu dibaca", en: "Needs reading" },

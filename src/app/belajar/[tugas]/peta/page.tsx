@@ -9,7 +9,7 @@ import { lessonRead } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import { BlokPemetaan, BlokPenguasaan } from "@/components/siklus/BlokSaran";
-import { kartuPemetaan } from "@/lib/saran-bab";
+import { bacaLagiHasil, judulSaranPenguasaan, kartuPemetaan } from "@/lib/saran-bab";
 import { judulHalaman } from "@/lib/judul-halaman";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/peta");
@@ -49,6 +49,9 @@ export default async function Peta({ params }: { params: Promise<{ tugas: string
   const berikutnya = lessons.find((l) => !lessonRead(l));
   // whether the Pemetaan Awal block draws anything (its own rule), so its note is never left above nothing
   const adaPetaAwal = kartuPemetaan(petaAwal, hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI", hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true).length > 0;
+  // Daisy (after R5-B and R5-C): whether the Uji Penguasaan block draws anything (the chapter page's own rule), so a page
+  // with neither block says map.kosong rather than an h1 over nothing
+  const adaSaranUji = bacaLagiHasil(hasilUji, petaUji, lessons).length > 0 && judulSaranPenguasaan(hasilUji?.percobaan_ke, locale) !== null;
 
   return (
     <>
@@ -70,6 +73,8 @@ export default async function Peta({ params }: { params: Promise<{ tugas: string
             while that block is drawn (AR-C row 5: beside a certifying result an all-KUAT block is not drawn) */}
         {dihitungUlang && adaPetaAwal ? <p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">{s("map.kunci_terkini")}</p> : null}
         <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} disampingLulus={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true} locale={locale} />
+
+        {!adaPetaAwal && !adaSaranUji ? <p className="pin-meta" data-peta-kosong="">{s("map.kosong")}</p> : null}
 
         {berikutnya ? (
           <div className="pin-actions">
