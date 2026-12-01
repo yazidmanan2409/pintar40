@@ -273,8 +273,22 @@ export function kalimatDitutupSisa(closes: string | null | undefined, locale: "i
  */
 export function kalimatSisaJadwal(tenggat: string | null | undefined, kini: number, locale: "id" | "en"): string | null {
   const t0 = tenggat ? Date.parse(tenggat) : NaN;
-  if (!Number.isFinite(t0)) return null;
+  // Sharon C-R3-G1 (10:46Z): never a time left once the deadline has passed (no «kurang dari 1 menit» after zero)
+  if (!Number.isFinite(t0) || t0 <= kini) return null;
   return t("pengerjaan.sisa_jadwal", "learner", { locale }).replace("{durasi}", format.sisa((t0 - kini) / 1000, locale));
+}
+
+/**
+ * AR-C row 3, Sharon C-R3-G1 (10:46Z): THE ONE PAST-DEADLINE RULE. True exactly when the sitting's effective deadline
+ * (pengerjaan_saya.tenggat = pengerjaan_tenggat_efektif: authoritative_deadline with any restored stop time, never a
+ * client-computed one) is at or before now; never on a held sitting (the close skips it) or with no deadline. The player
+ * takes no new answer from then on; answers made before it and still queued still send (the server's late-sync grace).
+ */
+export function lewatTenggat(k: Pick<PengerjaanSaya, "tenggat" | "ditahan"> | { tenggat?: string | null; ditahan?: boolean } | null | undefined,
+                             kini: number): boolean {
+  if (!k || k.ditahan === true || !k.tenggat) return false;
+  const t0 = Date.parse(k.tenggat);
+  return Number.isFinite(t0) && t0 <= kini;
 }
 
 /**
