@@ -152,7 +152,24 @@ rollback;`).split("\n").filter((l) => l && !/^(BEGIN|CREATE FUNCTION|ROLLBACK)$/
       const sendiri = q(`select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
  where n.nspname = 'public' and p.proname in ('hasil_belajar_sesi_orang', 'my_cycle_state') and p.prosrc ~ 'status\\s*=\\s*''FINALIZED'''`);
       c.expect(sendiri === "", `a caller restates the FINALIZED rule instead of calling the helper: ${sendiri}`);
-      return c.verdict(`sesi_berlaku: ${fungsi}; my_cycle_state: ${siklusTipe}; callers ${asli}, a planted fourth caller found (${tanam})`);
+      // WIDENED (Sharon, 01:29Z): protect the CHOICE, not the filter. None of the three callers picks a sitting of its own:
+      // no ORDER BY … finalized_at … LIMIT 1 and no DISTINCT ON over sittings with a finalized ordering (berlaku_murid_kelas's
+      // status = 'FINALIZED' listing filter is allowed). A LIMIT 1 choice planted into berlaku_murid_kelas must be caught.
+      const pilih = (tanam: boolean) => q(`begin;
+${tanam ? `create or replace function public.berlaku_murid_kelas(p_class uuid, p_learner uuid)
+returns table (assessment_assignment_id uuid, mode public.assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean)
+language sql stable security definer set search_path = public, pg_temp as $f$
+  select s.assessment_assignment_id, s.mode, s.id, s.percobaan_ke, s.id is not distinct from public.sesi_berlaku(p_learner, s.learning_assignment_id, s.mode)
+    from public.assessment_sessions s where s.person_id = p_learner and s.status = 'FINALIZED'
+   order by s.finalized_at desc nulls last limit 1 $f$;` : ""}
+select 'pilih|' || coalesce(string_agg(p.proname, ',' order by p.proname), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+ where n.nspname = 'public' and p.proname in ('berlaku_murid_kelas', 'hasil_belajar_sesi_orang', 'my_cycle_state')
+   and (p.prosrc ~* 'order\\s+by[^;]*finalized_at[^;]*limit\\s+1' or p.prosrc ~* 'distinct\\s+on[^;]*order\\s+by[^;]*finalized_at');
+rollback;`).split("\n").find((l) => l.startsWith("pilih|"))?.slice(6) ?? "no row";
+      const pilihAsli = pilih(false), pilihTanam = pilih(true);
+      c.expect(pilihAsli === "", `a caller of sesi_berlaku picks a sitting of its own (ORDER BY … finalized_at … LIMIT 1, or DISTINCT ON with a finalized ordering): ${pilihAsli}`);
+      c.expect(pilihTanam === "berlaku_murid_kelas", `planted: a LIMIT 1 choice put into berlaku_murid_kelas is not caught: «${pilihTanam}»`);
+      return c.verdict(`sesi_berlaku: ${fungsi}; my_cycle_state: ${siklusTipe}; callers ${asli}, a planted fourth caller found (${tanam}); no caller picks a sitting of its own, a planted LIMIT 1 choice caught (${pilihTanam})`);
     },
   },
   {
