@@ -264,7 +264,7 @@ Nine findings: 5 Significant, 4 Improvement, none Critical. **The core cross-rol
 
 | L-id | Observation | Dimension | Journey | Severity | Cause | Notes |
 |---|---|---|---|---|---|---|
-| L-78 | Closed and suspended accounts are banned in Supabase Auth, and Auth's token endpoint is callable directly with the public anon key. **If Auth answers `user_banned` before checking the password, an account's closed state is already public to anyone who knows its email**, whatever PINTAR's screens say | D | J10 | **CONFIRMED (Second Eye, 24 Nov 11:33Z).** **Sharon (`AUDIT79-L78.md`): HIGH now, a PRODUCTION BLOCKER (PR-22), and Critical by nature once real minors hold accounts** (a suspension can be a safeguarding act). A second oracle: on a banned account, the right password takes 71 ms and a wrong one 27 ms. **Fix: CI-2** | — | **The test (Second Eye, local stack only):** `/auth/v1/token?grant_type=password` directly, 20 calls each: banned + right password; banned + wrong password; ordinary + wrong password. Record status, error_code, body and median time, and do the same for the card path. If `user_banned` doesn't depend on the password, stop: it's an existing oracle, and the fix belongs at the Auth layer. L-75 waits on this |
+| L-78 | A locked account's state was detectable from outside Auth | D | J10 | **CONFIRMED (Second Eye, 24 Nov).** **Sharon (`AUDIT79-L78.md`): HIGH, a PRODUCTION BLOCKER (PR-22), and Critical by nature once real minors hold accounts** (a suspension can be a safeguarding act). **Fix: CI-2** | — | Confirmed on a local stack only, with synthetic accounts. Measurement detail held in a restricted location. |
 
 ## J5 walked in part (Daisy, `AUDIT-79-TEMUAN-J5.md` `01441d33`; 24 Nov)
 
@@ -318,21 +318,7 @@ Nine findings: 5 Significant, 4 Improvement, none Critical. **The core cross-rol
 | L-92 (J8-5) | A bare «Belum ada.» on Sistem & Konfigurasi | A | J8 | Improvement | — | — |
 | L-93 (J8-6) | «Struktur sekolah di atas», but it isn't above | B | J8 | Improvement | — | — |
 
-**L-78 result** (Second Eye, `docs/completion-4.1/audit-79/L78-AUTH-BANNED-LOCAL.md`, `e59276ce` on `claude/l78-auth-banned`, local stack from main `429b7dcc`, synthetic accounts, no code change; stopped after round 1 as instructed). `POST /auth/v1/token?grant_type=password` with the anon key:
-
-| Case | Status | error_code | Time |
-|---|---|---|---|
-| (a) banned, right password | 400 | `user_banned` | 71 ms (first call) |
-| (b) banned, wrong password | 400 | `user_banned` | 27 ms |
-| (c) ordinary, wrong password | 400 | `invalid_credentials` | 28 ms |
-| (d) ordinary, right password | 200 | — | 42 ms |
-
-- **(b) ≠ (c), and (a) = (b):** Auth answers the ban BEFORE checking the password. Anyone holding the public anon key and an email learns whether that account is closed or suspended.
-- **Cards too:** a card's Auth email is derived from its number (`card-<n>@<CARD_EMAIL_DOMAIN>`). Card 7002 (suspended) with a wrong password gives `user_banned`; card 7001 gives `invalid_credentials`. A card number alone, with no PIN, reveals whether that learner's account is suspended.
-- **PINTAR's own routes mask it.** `/masuk/kartu` answers 401 CARD_NOT_MATCHED alike for (a), (b) and (c), because `akunTerkunci` maps `user_banned` to the ordinary non-match. A direct call to Auth bypasses the mask.
-- Suspension and closure both set the same `banned_until` (2999-12-31) through `akun_kunci`, so Auth tells «locked» apart, but not which kind.
-
-**Exposure, by migration order (no production read):** `banned_until` is first used by migration 221 (`20270113130000`). **Production (111) does not have the mechanism, so nobody is banned there and nothing leaks.** **Staging (309) has it, and its accounts are synthetic.** **L-75 stays unbuilt, and the existing protections stay (ruling 96).** **Sharon withdraws L-75 as designed:** after CI-2 there is no proven-password path, so everyone sees one line instead: «Bila akun Anda ditutup atau ditangguhkan, Anda dapat meminta dibuka kembali.», with the link.
+**L-78:** confirmed on a local stack with synthetic accounts; fixed by CI-2 (`0c155a5c`; staging 311). Measurement detail held in a restricted location. Production (111) predates the mechanism. **L-75 stayed unbuilt and the existing protections stayed (ruling 96); Sharon withdrew L-75 as designed after CI-2.**
 
 ## J9, J11 and J12 walked (Daisy, with the builder's harnesses run locally at 1280, 390 and 320; 24 Nov). **All twelve journeys now have a TEMUAN file.**
 
@@ -866,17 +852,15 @@ Throttled and reduced motion: everything reached, nothing seen. **EN holds**, bu
   - the EN «Not passed» → «Not passed yet» goes to AR-C.
 
 | P-151-1 (Sharon, 30 Nov, record 9691e1d6) | About a dozen screens fill name placeholders with `String.replace("{nama}", value)`, which expands `$&`, `` $` ``, `$'` and `$$`, so a name containing them displays wrongly. Affected: certificate review, staff, studio review and integrity, report composition, the print footer. Display only, not an injection (React escapes it; the footer uses `JSON.stringify`) | B | — | **Low** (pre-existing) | C-1 (one helper for filling a template) | **Placed in AR-G** (Bob): one `isi(templat, nilai)` helper with a function replacer, in the translation layer, plus a static test that bans the pattern. AR-G owns «every word through the lookup», so it isn't deferred past 4.1. AR-B's two new intake sites get the fix now (Sharon's C151-2) |
-| P-142-1 (Sharon, 30 Nov, record 25d18cff) | Nine state-changing `/api` routes have no origin check and rely on SameSite=Lax alone: assets/upload-url, certificates/issue, draf-ai, evaluation/assume, sesi/buka, detak, keluar-semua, kunci, dev. Found through L-142's cross-origin test on `akun/aktivasi`, which AR-B fixes. Not an incident: Lax cookies, synthetic staging, production behind PR-22 | D | — | **High as a class** (pre-existing, not urgent) | C-1 (one authority for request origin) | **Placed in AR-B** (Bob): one `asalSendiri` check in `src/proxy.ts` for every non-GET `/api` request, with named exceptions, plus a static test. It is the same cause as the L-142 row already in AR-B, fixed once at the shared layer in the same cycle, not a second pass after 4.1 |
+| P-142-1 (Sharon, 30 Nov, record 25d18cff) | Nine state-changing `/api` routes had no origin check and relied on SameSite=Lax alone. **Fixed in AR-B (an origin check in `src/proxy.ts`), on main at `40eb7cce`.** Found through L-142's cross-origin test. Not an incident: Lax cookies, synthetic staging, production behind PR-22 | D | — | **High as a class** (pre-existing, not urgent) | C-1 (one authority for request origin) | **Placed in AR-B** (Bob): one `asalSendiri` check in `src/proxy.ts` for every non-GET `/api` request, with named exceptions, plus a static test. It is the same cause as the L-142 row already in AR-B, fixed once at the shared layer in the same cycle, not a second pass after 4.1 |
 
 ### P-142-2 · a lesson page mints a signed URL just to probe a file (Sharon, 30 Nov 20:11Z; pre-existing; Low)
 - **What happens:** TautanBerkas fetches /api/assets/read-url on mount only to learn whether a file exists. Every file link on a lesson page mints one signed URL that nobody uses.
 - **Better:** a probe that mints nothing, such as a HEAD request or a status-only route.
 - **Placement:** after 4.1. Not AR-B, whose fix only discards the body (L142-S06).
 
-### P-API-1 · team sessions carry the account's connectors while reading untrusted text (Sharon, 30 Nov 22:36Z; Medium; post-4.1)
-- **What:** every cloud session on this account carries the Supabase and Vercel connectors, and claude-code-remote's add_repo, while it reads PR bodies, CI logs and other untrusted text. This holds with or without an API key; the pintar-api probe made it visible.
-- **To do:** decide which connectors cloud sessions actually need, and keep the rest off by default.
-- **Placement:** post-4.1, with G and H1 (efficiency and tooling), under Sharon's clearance. Not now.
+### P-API-1
+- P-API-1: review the tool and connector scope of team AI sessions (post-4.1; Sharon). Detail held in a restricted location.
 
 ### T-F22-K06 · the app runner's partial db load fails F22-K06 (owner, 1 Dec 03:15Z: a test-reliability issue, not an accepted exception)
 - **What happens:** the app runner loads only six db files, while F22-K06's persona (qac-guru-a) is created by fable05t1_quick_canonical.sql. The test fails in every local app run and passes in the full sweep and in CI. Every report since 30 Nov carries «app 234/1 (F22-K06 known)».
