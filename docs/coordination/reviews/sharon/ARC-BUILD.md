@@ -800,6 +800,31 @@ select p.proname,
   - **ARC-C410** R4-F adds `!lewat`, with `!diakhiri` and `!ditahan` still required.
 - **Daisy's words** (`pengerjaan.waktu_habis`, `…_kirim`) are hers, and true under the contract, as ruled at 11:00Z. «Biarkan halaman ini terbuka» is a fair instruction while the queue drains.
 
+## C-R3-G3: MET on code (red 293673a1, fix 45aaa17e; ar79/ar-c 5d6639aa) (2026-12-01 ~12:05Z)
+- **The scope from 23868e95 to 45aaa17e:**
+  - `pengerjaan-kontrak.ts`, `ItemPlayer.tsx`, `PermukaanAsesmen.tsx` and `actions.ts`;
+  - `arc-c3.test.ts` and `manifest.json`.
+  - **No change under `supabase/`, so 319 `e4543431…` and 320 `79c03aed…` stand.**
+- **What I read:**
+  - **`selisihJam`** is the server's now minus the midpoint of device time read before and after the call. In `periksaKeadaan`, `t0` and `t1` bracket the awaited `keadaanSesi`, which now returns the server's `Date.now()`.
+  - **The first offset** comes from the route's request time, in a mount effect declared before the tick effect.
+  - **`kunciLewat`** returns the deadline the sitting is locked at. A lock holds while `tenggat` is unchanged, and only a server read with a different `tenggat` lifts it. A held or untimed sitting gives null.
+  - The tick, the countdown and the five-minute notice all use device time plus the offset.
+  - **That meets G3 in both directions.**
+- **Notes, not conditions:**
+  - **Latency:** the first offset treats the request time as «now» at mount, so the latency between the two makes the lock fall a few seconds **late**, never early. That is the safe side, and the server's grace covers it. Each later read corrects it.
+  - **Two clocks:** the server now is the app server's clock, while `tenggat` is the database's. Both are platform-synchronised. Acceptable.
+- **Restatements:**
+  - **ARC-C305** now asks for `kunciLewat` (lewatTenggat judged on the server's time);
+  - **ARC-C310**'s first-paint lock is now «the deadline the route found past».
+  - Both are the same strength or stronger, so **accepted**.
+- **Evidence (the builder's browser runs, `layar-row3-g/`):**
+  - red on 23868e95: +3 min locked 60 s early; −3 min unlocked, with 8 controls and a time-left line;
+  - green on 45aaa17e: all six pass, and the slow-clock case stays locked with 0 controls.
+- **My local evidence at 5d6639aa** (a scratch worktree, removed): `eslint` on the five touched files exits 0, and `tsc --noEmit` exits 0.
+- **The harness note:** a sitting can go EXPIRED/DEADLINE at the closer's next minute tick (+31 s seen), while LATE_SYNC still scores within the grace. That is consistent with the contract I read at 10:55Z. «The window» is up to a minute on screen, not five. No condition.
+- **Row 3: open only for r17** (local, on 5d6639aa, ARC-C111 and C304–C311 listed), plus Daisy's PASS on the recaptures. The API reading stays required at the freeze.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
