@@ -956,6 +956,21 @@ select p.proname,
   4. The terminal DO asserts that the new branch reads `is_synthetic` from `institutions`.
 - *Could reasonably have been anticipated:* yes, by me. I wrote «not official» without checking how the class is derived for synthetic tenants.
 
+## R5-C (Daisy's row 5 captures): ruled (a). Beside a certifying «Lulus» in force, the Pemetaan Awal block is not drawn (2026-12-01 ~22:00Z)
+- **The case** (dimas-campur at ee6c07b4): a certifying «Lulus.» in force sits beside the Pemetaan Awal's two «Perlu dibaca» cards. That is the mirror of the KUAT contradiction that C-5 condition 3 removed.
+- **Ruled (a), Daisy's rule.** The reason C-5 condition 3 drops KUAT also applies here: beside a **certifying** result, a strength line from the earlier diagnostic reads as a competing verdict.
+  - «Perlu dibaca» beside «Lulus» suggests the certified pass is doubtful.
+  - A certified pass supersedes the diagnostic advice, and hiding it withholds nothing the learner needs to act on.
+  - Beside «Belum lulus», the non-KUAT cards stay, as built.
+- **Conditions:**
+  1. **The only new fact the Pemetaan Awal block learns is that the certifying result beside it passed.** It is taken from the **same** in-force sitting's outcome as the existing flag: `keadaan === 'RESMI' && bersertifikasi === true && lulus === true`. **Never computed from the Uji Penguasaan block's cards.** C-5 condition 4 holds.
+  2. **A non-RESMI state** (TIDAK_DIHITUNG or TANPA_HASIL_RESMI) is not «beside a certifying result», so the Pemetaan Awal draws as without one. That is consistent with Daisy's point at 21:10Z.
+  3. **Red first:**
+     - ARC-C503 restated, executing three cases: a pass gives no cards; a not-passed result keeps the non-KUAT cards; no certifying result keeps everything;
+     - ARC-C504's pin restated for the input;
+     - Dimas recaptured for Daisy.
+- **R5-A and R5-B** are Daisy's wording and layout. No security point.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
