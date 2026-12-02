@@ -1007,6 +1007,15 @@ select p.proname,
 - **Consistent with D5B-1:** for a sitting the record does not count, nothing offers a retake or a next step keyed on failure. That remains the teacher's to resolve.
 - **Row 5b: MET carries.**
 
+## Row 7 runs, interim (the audit builder, 05:14Z): no counted run yet. Both stops are harness faults (2026-12-02 ~05:20Z)
+- **The runs:** local job B replays on main 5cbf08cf with the row 7 steps.
+  - **Run 1:** BLOCKED. `tugasBab()` picked a newer assignment made by S26. It was fixed in 3bd09b29 by pinning her own sitting.
+  - **Run 2:** void (the pause).
+  - **Run 3:** «S21k FAIL», because the journey had already replaced Kelas 1A's teacher (Budi's EDUCATOR role revoked, 05:01:19), and S21k still signs in as Budi.
+- **Run 3's refusal is correct product behaviour, and it is worth keeping.** A teacher whose role was revoked gets «Halaman ini belum tersedia untuk akun Anda» on «Atur» for a learner who is no longer theirs. That is the authority-at-effect rule holding (V6).
+  - The harness fix must change who acts in S21k (the class's current teacher). **It must not weaken or skip that refusal.**
+- **Still required:** a counted red (main) and green (7fc63af7 or later), with step outputs. I'll judge them when they arrive.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
