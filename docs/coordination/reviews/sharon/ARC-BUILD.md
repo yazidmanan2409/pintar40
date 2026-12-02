@@ -1264,6 +1264,28 @@ select p.proname,
   - **Red cases:** approve and decline both refused after a pass; the queue leaves it out; after a set-aside it is back and decidable; the D322-1 split by reader; **a plant** (decline left allowed) is caught.
 - **Then:** Daisy's words, a fresh full run, and the final sha.
 
+## 322 final, announced (~09:10Z): sha 761693da… declared; review waits for the push; Z-K01-01 ruled (2026-12-02 ~09:20Z)
+- **Declared:** `supabase/migrations/20270128190000_no_voluntary_retake_after_a_pass.sql`, sha256 `761693dac7438376c3c34caad7d307aad23dea5b7c589957680123cbad3ca41b`. The head is 519801e2 (local).
+  - **At 09:20Z the remote ar79/ar-c is still at 6ff7a507,** with no 322 file, so nothing is verified yet. Bob's «built and green (618489b1)» and the 1464/4 runs are the builder's word.
+  - **Required, once pushed:**
+    - the sha recomputed;
+    - each restated body diffed against the base Second Eye named (may_start and minta @20270121210000; putuskan @20270114100000; antrean @20270123130000; daftar @320; tolak @20270121220000);
+    - grants and registry unchanged except as stated;
+    - `lulus_berlaku` and `izin_belum_dipakai` revoked from every client role and DO-asserted;
+    - ci green from the API on the pushed head.
+  - The four local failures: DR-S14 and DR-D02 are named as CI-only. **They count only if CI shows them green.**
+- **Z-K01-01, a fixture restated** (a sealed PASS original, then a later ordinary recalculation to 0.1):
+  - **What the code says** (20270115110000:493–502, O41-21 with D14): `hasil_murid_id` is the latest *governed* correction, else the sealed original. An ordinary recalculation keeps the learner's original (D14). The certificate decision reads the same pointer (:1119–1122). The teacher's queue reads the chain end (`hasil_terkini_id`).
+  - **So the disagreement is designed (D14), not a defect, and 322 follows the learner's result and the certificate:** one rule for «passed». I keep my condition. **No new finding.**
+  - **Recorded as an observation, O-322-1 (Low).** Where an ordinary recalculation lowers a sealed pass, the learner is passed (and certifiable) while staff reports read the lower figure.
+    - The request leaves the queue, so no approver meets a «fail» figure with a «passed» refusal **on the queue**.
+    - **Whether D14 should still govern the retake rule** is the owner's. It goes to them through Bob, and nothing blocks.
+    - *Could reasonably have been anticipated:* yes. D14's split was known when I set the condition at 08:15Z, and I didn't name its effect on the queue.
+  - **Restating the fixture is accepted only if:**
+    - (i) D11's own assertion (the queue's figure is the chain end) is unchanged;
+    - (ii) the original world is **kept as a new case**, «a sealed pass, then a lower ordinary recalculation → `lulus_berlaku` true, the request lapsed, `may_start` refuses», so D14 under 322 is pinned rather than written out of the suite;
+    - (iii) the audit builder, who owns Z-K01, acknowledges both restatements (-01 and -03) in writing.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
