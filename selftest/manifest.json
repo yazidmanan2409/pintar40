@@ -4380,6 +4380,11 @@
       "proves": "AR-C, L-166 (L166-1, L166-4), red first, selftest/arc-l166.test.ts reads the source of the home, the chapter page, the result page, «Apa berikutnya», /penguasaan, HasilBersertifikasi, HasilTanpaPutusan, src/lib/pengerjaan.ts and pengerjaan-kontrak.ts: each surface reads ulangDalamBatas (the database's answer); /penguasaan starts a new attempt in that state; the result page and «Apa berikutnya» offer «Mulai Uji Penguasaan»; no surface reads an attempt count or limit (plant caught); «minta» stays at used-up only"
     },
     {
+      "id": "ARC-L1663",
+      "runner": "static",
+      "proves": "AR-C, L-166, migration 322 (the owner 07:43Z, ACTIVE-GOVERNANCE §5; Sharon's 322 conditions), red first, selftest/arc-l166-db.test.ts executes may_start_assessment and start_learning_session as the learner, each case rolled back: within the limit not passed starts; a certifying counted pass refuses PASSED_IN_FORCE (before the limit), except with an unused approved grant, a set-aside pass, a pass undone by a key correction, a non-official sitting in a real school or a non-certifying assessment; a synthetic-by-declaration school's pass refuses; the Pemetaan Awal is unchanged; lulus_berlaku equals session_outcome.lulus; a suspended learner does not start; five plants caught"
+    },
+    {
       "id": "ARC-C5C1",
       "runner": "static",
       "proves": "AR-C row 5c (Daisy, ARC-KATA 1367341f), red first, selftest/arc-c5c.test.ts reads the copy table (atur.tanpa_batas_polos «Tanpa batas waktu» / «No time limit») and the source of AturPengerjaan (src/components/mengajar/AturPengerjaan.tsx): the new key drawn once, only for an open untimed sitting with no close (no tenggat); atur.tanpa_batas kept for the case with a close; a plant (the panel as at 1d8978db) is caught"
