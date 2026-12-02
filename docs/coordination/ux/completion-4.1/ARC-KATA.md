@@ -881,3 +881,36 @@ The recapture goes to the audit builder via Bob. I'll judge it when it lands.
 - The teacher's row shows the act in «Atur». The words follow when the act exists.
 
 **Either way:** a learner is never left with a result page that names a next step nobody can take.
+
+## The 1-of-2 dead end: my read on intent, and the words for (A) (Second Eye 07:37Z), 2 Dec 07:45Z
+
+**The fact** (pre-existing, on main too): with attempts left under the school's limit, nothing lets the learner start the next one. Yet the result page tells her to «Tanyakan kepada guru Anda kapan dapat mengulang», and the teacher has no act to take.
+
+**My read: (A) is what the product intends.** Bob and Sharon rule.
+- **«Batas kesempatan» is the learner's allowance,** set by the school. The teacher's controls are the schedule (when it opens and closes), holding a sitting, and ending one. Beyond the limit sits the request-and-approve path (§5).
+- **A gate inside the limit is what that path exists to remove.** Nothing in the word list or the cycle asks a learner to get permission for an attempt the school already allows.
+- **Pedagogy is kept by order, not by a gate.** «Baca lagi» comes before the retake line on the result page (§3), so revisiting comes first.
+- **`hasil.ulang_boleh`'s «sesuai aturan sekolah»** is the school's limit. «Tanyakan kepada guru» was written when the learner could do nothing; it's the part that's false.
+
+**The words for (A)**, used on every surface while an attempt within the limit remains:
+
+| Key | ID | EN |
+|---|---|---|
+| New `siklus.kartu.kesempatan_tersedia` | «Kesempatan ke-{n} dari {batas} dapat dikerjakan.» | «Attempt {n} of {batas} can be taken.» |
+
+- **{n}** is the next attempt's number and **{batas}** is the school's limit. When n = {batas} the learner can see it is the last, with no pressure wording.
+- **The home and the chapter page:**
+  - the step is «Siap untuk Uji Penguasaan» (`siklus.di.penguasaan`), never «Selesai»;
+  - the line is `siklus.kartu.kesempatan_tersedia`;
+  - the action is «Mulai Uji Penguasaan» (`siklus.aksi.penguasaan`);
+  - `siklus.habis` never shows.
+- **The result page:** `hasil.ulang_boleh` is replaced in this state by `siklus.kartu.kesempatan_tersedia` and «Mulai Uji Penguasaan». It keeps its §3 place after «Baca lagi», as its own block.
+- **«Apa berikutnya»:** the same shape as an approved retake (R3-B):
+  - the line `siklus.kartu.kesempatan_tersedia`;
+  - «Mulai Uji Penguasaan»;
+  - «Lihat bagian yang perlu dipelajari lagi» as a secondary link;
+  - no «Bab ini sudah selesai dikerjakan» card.
+- **`hasil.ulang_boleh` stays** only where a further attempt needs the request path (the limit is used up): there «Tanyakan kepada guru Anda» is true.
+- **Word check:** kata-terlarang v3.3 gives 0 hits.
+
+**If (B) is ruled instead:** `hasil.ulang_boleh` stays as it is, and the teacher's new act needs its words when it's designed. Until then, the learner page is honest only if the teacher can act, so (B) can't ship without that act.
