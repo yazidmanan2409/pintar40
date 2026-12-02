@@ -999,6 +999,14 @@ select p.proname,
   - **MET on code.** **Required:** the red on main 5cbf08cf, then green on 0be7d015, both on the audit builder's stack, with their outputs to me. Then CI and the journeys from the API at the freeze.
 - No change under `supabase/`. 319, 320 and 321 still match ARC-STAGING-CHECKLIST.md.
 
+## Daisy's R5-D and R5-E (ar79/ar-c 7fc63af7; red 8445d468, fix ecd603b8): row 5b's MET carries (2026-12-02 ~04:10Z)
+- **`git diff 0be7d015 7fc63af7 -- src`:** display only. **No change under `supabase/`**, and 319, 320 and 321 recompute unchanged (`e4543431…`, `79c03aed…`, `c800f210…`). No RPC, grant or data path changes.
+- **What it does:**
+  - **R5-D:** a finished chapter in a 5b state leads the home when nothing else does. «Tidak ada lagi yang menunggu» is never said beside it. Its panel shows the state's heading and line with **«Lihat semua langkah» alone. It offers no step of its own** (`aksi` is null).
+  - **R5-E:** Hasil Belajar says `hasilbelajar.belum_berlaku` rather than «belum ada».
+- **Consistent with D5B-1:** for a sitting the record does not count, nothing offers a retake or a next step keyed on failure. That remains the teacher's to resolve.
+- **Row 5b: MET carries.**
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
