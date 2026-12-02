@@ -178,7 +178,7 @@ rollback;`).split("\n").find((l) => l.startsWith("pilih|"))?.slice(6) ?? "no row
       const pilihAsli = pilih(false), pilihTanam = pilih(true);
       c.expect(pilihAsli === "", `a caller of sesi_berlaku picks a sitting of its own (ORDER BY … finalized_at … LIMIT 1, or DISTINCT ON with a finalized ordering): ${pilihAsli}`);
       c.expect(pilihTanam === "berlaku_murid_kelas", `planted: a LIMIT 1 choice put into berlaku_murid_kelas is not caught: «${pilihTanam}»`);
-      return c.verdict(`sesi_berlaku: ${fungsi}; my_cycle_state: ${siklusTipe}; callers ${asli}, a planted fourth caller found (${tanam}); no caller picks a sitting of its own, a planted LIMIT 1 choice caught (${pilihTanam})`);
+      return c.verdict(`sesi_berlaku: ${fungsi}; my_cycle_state: ${siklusTipe}; callers ${asli}, a planted sixth caller found (${tanam}); no caller picks a sitting of its own, a planted LIMIT 1 choice caught (${pilihTanam})`);
     },
   },
   {

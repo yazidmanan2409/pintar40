@@ -23,10 +23,15 @@
 --     (ARC-L1663 S) found the database allowed it; the sign-in ban alone was not the database's answer.
 --   * Not caught, by design: a set-aside or invalidated pass, a non-official sitting in a real school, a pass undone by a
 --     key correction (all not counted or not passed); PRE_TEST; a non-certifying Uji Penguasaan.
---   * Sharon's 08:15Z terms, A PASS ENDS THE CYCLE: (1) izin_belum_dipakai counts a grant only if it was decided after
---     the in-force result's computed_at (hasil_murid_id of sesi_berlaku), so a grant made before a pass lapses; (2)
+--   * Sharon's 08:15Z terms, A PASS ENDS THE CYCLE: (1) while a pass is in force, izin_belum_dipakai counts a grant only
+--     if it was decided after that result's computed_at (hasil_murid_id of sesi_berlaku), so a grant made at or before
+--     a pass lapses; with no pass in force a grant stays live (Bob 08:17Z: «lapses when the learner passes»); (2)
 --     minta_percobaan refuses PASSED_IN_FORCE by the same lulus_berlaku; (3) daftar_pengerjaan reads the one helper.
---   * DDL and grants only; writes no data. ADR-0021: grants restated and asserted below.
+--   * Second Eye's finding, accepted by Sharon 08:27Z: putuskan_percobaan refuses to grant after a pass (a request that
+--     waited while the pass landed), declining stays open. Sharon D322-1: daftar_pengerjaan's new lulus_berlaku, and the
+--     PASSED_IN_FORCE refusals of minta_percobaan and putuskan_percobaan, reach only a reader with
+--     CAN_VIEW_LEARNER_RESULT over the class; anyone else reads null or the generic SITTING_NOT_ALLOWED.
+--   * DDL, grants and daftar_pengerjaan's registry note; writes no learner data. ADR-0021: grants restated and asserted below.
 -- ---------------------------------------------------------------------------
 
 create or replace function public.izin_belum_dipakai(p_person uuid, p_assessment_assignment uuid)
@@ -36,15 +41,19 @@ returns boolean language sql stable security definer set search_path = public, p
                     and g.assessment_assignment_id in (select public.percobaan_penugasan_segaris(p_assessment_assignment))
                     and g.status = 'APPROVED'
                     and not exists (select 1 from public.assessment_sessions x where x.attempt_request_id = g.id)
-                    -- Sharon 08:15Z (1): a pass ends the cycle. A grant counts only if it was decided after the result
-                    -- in force of this assignment's own test was computed, so a grant made before a pass lapses
-                    and g.decided_at > coalesce((
-                          select r.computed_at
+                    -- Sharon 08:15Z (1), Bob 08:17Z: a pass ends the cycle. While a certifying counted pass is in force,
+                    -- a grant counts only if it was decided after that result was computed, so a grant made at or before
+                    -- the pass lapses. The bound is the pass's alone: with no pass in force (a fail, or a recomputation
+                    -- that is still a fail) a grant stays live as before
+                    and not exists (
+                          select 1
                             from public.assessment_assignments aa
                             join public.assessment_definitions d on d.id = aa.assessment_definition_id
                             join public.assessment_results r
                               on r.id = public.hasil_murid_id(public.sesi_berlaku(p_person, aa.learning_assignment_id, d.mode))
-                           where aa.id = p_assessment_assignment and aa.learning_assignment_id is not null), '-infinity'))
+                           where aa.id = p_assessment_assignment and aa.learning_assignment_id is not null
+                             and public.lulus_berlaku(p_person, aa.learning_assignment_id)
+                             and g.decided_at <= r.computed_at))
 $$;
 revoke all on function public.izin_belum_dipakai(uuid, uuid) from public, anon, authenticated, service_role;
 
@@ -167,6 +176,60 @@ $function$;
 revoke all on function public.may_start_assessment(uuid) from public, anon;
 grant execute on function public.may_start_assessment(uuid) to authenticated, service_role;
 
+-- pengerjaan_tolak: pg_get_functiondef at the base head (20270121220000), with PASSED_IN_FORCE's own message (the screens'
+-- contract: every code raised has a message, A1-K01); not callable by a client, as before
+CREATE OR REPLACE FUNCTION public.pengerjaan_tolak(p_code text)
+ RETURNS void
+ LANGUAGE plpgsql
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+begin
+  raise exception using
+    errcode = 'PR170',
+    detail  = p_code,
+    message = case p_code
+      when 'SITTING_NOT_ALLOWED'          then 'managing a sitting requires CAN_MANAGE_SITTINGS over the class (or Angkatan) it was given in'
+      when 'SITTING_PROFESSIONAL'         then 'this act is not offered on a professional-learning sitting'
+      when 'SITTING_REASON_REQUIRED'      then 'the reason is 10 to 300 characters'
+      when 'SITTING_NOTE_TOO_LONG'        then 'the note is at most 300 characters'
+      when 'SITTING_ALREADY_ENDED'        then 'the sitting ended before this change was saved'
+      when 'SITTING_FROZEN'               then 'the sitting is held; it is resumed or closed by its class''s teacher'
+      when 'SITTING_NOT_FROZEN'           then 'the sitting is not held'
+      when 'SITTING_LEARNER_SUSPENDED'    then 'a held sitting is resumed or closed once its learner''s account is active again'
+      when 'SITTING_END_KIND_INVALID'     then 'a sitting is ended scored (SCORED) or not counted (NOT_COUNTED)'
+      when 'SITTING_MINUTES_INVALID'      then 'extra time is 1 to 120 minutes'
+      when 'SITTING_EXTEND_LIMIT'         then 'this sitting has already been given extra time three times'
+      when 'SITTING_NO_DEADLINE'          then 'this sitting has no deadline to extend'
+      when 'ATTEMPT_NOT_LIMITED'          then 'this assessment has no attempt limit, so nothing is requested'
+      when 'ATTEMPT_SITTING_OPEN'         then 'another attempt is not requested while a sitting is open'
+      when 'ATTEMPT_NOT_NEEDED'           then 'the learner can still start this assessment'
+      when 'ATTEMPT_REQUEST_OPEN'         then 'a request for this learner and assessment is already waiting'
+      when 'ATTEMPT_DECISION_NOT_ALLOWED' then 'a request is decided by a holder of CAN_REVIEW_INTEGRITY over the class it concerns, never a platform admin'
+      when 'ATTEMPT_OWN_REQUEST'          then 'nobody decides their own request'
+      when 'ATTEMPT_ALREADY_DECIDED'      then 'this request has already been decided'
+      when 'ATTEMPT_REASON_REQUIRED'      then 'declining records why, in 10 to 300 characters'
+      when 'WINDOW_NOT_ALLOWED'           then 'changing an assignment''s window requires CAN_ASSIGN_LEARNING over the class it was given to'
+      when 'WINDOW_ASSIGNMENT_ENDED'      then 'an ended or withdrawn assignment is not reopened'
+      when 'WINDOW_INVALID'               then 'the window opens at a given time and closes later, after now'
+      when 'WINDOW_UNCHANGED'             then 'the window is already as given'
+      when 'WINDOW_NOT_CHANGEABLE'        then 'this assignment''s window cannot be changed now'
+      when 'SITTING_JOB_NOT_SERVICE'      then 'this is the scheduler''s entry point, not a signed-in one'
+      when 'SITTING_CLASS_STOPPED'        then 'the class is stopped by an Admin PINTAR; this can be done once the stop has ended; nothing was changed'
+      when 'SITTING_FENCE_BUSY'           then 'PINTAR is processing a stop or its end; nothing was changed; try again in a moment'
+      when 'SITTING_EMERGENCY_HELD'       then 'the sitting is held during a stop; it is not ended, scored or re-timed'
+      when 'SITTING_NOT_CONTROLLER'       then 'this sitting is written by one signed-in session at a time, and this is not it; nothing was saved'
+      when 'RECOVERY_NOT_AUTHORISED'      then 'this Uji Penguasaan continues on another session only once the class''s teacher allows it'
+      when 'RECOVERY_AUTHORISATION_EXPIRED' then 'the teacher''s permission to continue has lapsed; it lasts 10 minutes'
+      when 'RECOVERY_AUTHORISATION_USED'  then 'the teacher''s permission to continue has already been used once'
+      when 'RECOVERY_NOTHING'             then 'there is nothing to continue: the sitting is finished or closed, or already continues here'
+      when 'RECOVERY_NOT_NEEDED'          then 'this sitting needs no permission to continue'
+      -- ADDED IN 20270128190000 (AR-C L-166): raised only to a reader who may view the learner's result (D322-1)
+      when 'PASSED_IN_FORCE'              then 'the learner has passed this assessment; a pass ends its attempts, so none is requested or granted'
+      else 'the sitting could not be changed' end;
+end $function$;
+revoke all on function public.pengerjaan_tolak(text) from public, anon, authenticated;
+grant execute on function public.pengerjaan_tolak(text) to service_role;
+
 -- minta_percobaan: pg_get_functiondef at the base head (20270121210000), with one block added before the attempt count
 CREATE OR REPLACE FUNCTION public.minta_percobaan(p_session uuid, p_alasan text)
  RETURNS jsonb
@@ -209,10 +272,16 @@ begin
     perform public.pengerjaan_tolak('ATTEMPT_SITTING_OPEN');
   end if;
   -- ADDED IN 20270128190000 (AR-C L-166; Sharon 08:15Z (2)): a pass ends the cycle, so no further attempt is asked for
-  -- a learner whose Uji Penguasaan result in force is a certifying, counted pass (the same lulus_berlaku may_start asks)
+  -- a learner whose Uji Penguasaan result in force is a certifying, counted pass (the same lulus_berlaku may_start asks).
+  -- Sharon D322-1: the refusal names the pass only to a reader who may view the result; anyone else (a school admin
+  -- holds CAN_MANAGE_SITTINGS without CAN_VIEW_LEARNER_RESULT) is refused generically, so a refusal discloses no verdict
   if s.learning_assignment_id is not null and s.mode = 'POST_TEST'
      and public.lulus_berlaku(s.person_id, s.learning_assignment_id) then
-    perform public.pengerjaan_tolak('PASSED_IN_FORCE');
+    if public.can_on_node('CAN_VIEW_LEARNER_RESULT', coalesce(s.class_node_id, s.cohort_node_id)) then
+      perform public.pengerjaan_tolak('PASSED_IN_FORCE');
+    else
+      perform public.pengerjaan_tolak('SITTING_NOT_ALLOWED');
+    end if;
   end if;
   v_pakai := public.percobaan_terpakai(s.person_id, s.assessment_assignment_id);
   v_izin := public.percobaan_izin_jumlah(s.person_id, s.assessment_assignment_id);
@@ -230,10 +299,67 @@ begin
 end
 $function$;
 
+-- putuskan_percobaan: pg_get_functiondef at the base head (20270114100000), with one block added before a grant is written
+CREATE OR REPLACE FUNCTION public.putuskan_percobaan(p_permintaan uuid, p_setuju boolean, p_alasan text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare v_actor uuid := public.current_person_id(); r public.attempt_requests;
+        v_alasan text := nullif(btrim(coalesce(p_alasan, '')), ''); v_status text; v_la uuid;
+begin
+  select * into r from public.attempt_requests x where x.id = p_permintaan for update;
+  if v_actor is null or r.id is null then perform public.pengerjaan_tolak('ATTEMPT_DECISION_NOT_ALLOWED'); end if;
+  -- never the requester, whatever else they hold; never the learner
+  if r.requested_by_person_id = v_actor then perform public.pengerjaan_tolak('ATTEMPT_OWN_REQUEST'); end if;
+  if r.person_id = v_actor or not public.boleh_putuskan_percobaan(r.session_id) then
+    perform public.pengerjaan_tolak('ATTEMPT_DECISION_NOT_ALLOWED');
+  end if;
+  if r.status <> 'PENDING' then perform public.pengerjaan_tolak('ATTEMPT_ALREADY_DECIDED'); end if;
+  if p_setuju is null then perform public.pengerjaan_tolak('ATTEMPT_REASON_REQUIRED'); end if;
+  if (not p_setuju and char_length(coalesce(v_alasan, '')) < 10) or char_length(coalesce(v_alasan, '')) > 300 then
+    perform public.pengerjaan_tolak('ATTEMPT_REASON_REQUIRED');
+  end if;
+  -- ADDED IN 20270128190000 (AR-C L-166; Second Eye's finding, accepted by Sharon 08:27Z): a request still waiting when
+  -- the learner's pass landed is not granted, or a grant decided after the pass would count (izin_belum_dipakai) and
+  -- reopen the retake the owner ended; declining stays open. The refusal names the pass only to a reader who may view
+  -- the result (D322-1), otherwise the generic refusal
+  if p_setuju then
+    select aa.learning_assignment_id into v_la from public.assessment_assignments aa where aa.id = r.assessment_assignment_id;
+    if v_la is not null and public.lulus_berlaku(r.person_id, v_la) then
+      if public.can_on_node('CAN_VIEW_LEARNER_RESULT',
+                            (select coalesce(x.class_node_id, x.cohort_node_id) from public.assessment_sessions x where x.id = r.session_id)) then
+        perform public.pengerjaan_tolak('PASSED_IN_FORCE');
+      else
+        perform public.pengerjaan_tolak('SITTING_NOT_ALLOWED');
+      end if;
+    end if;
+  end if;
+  if p_setuju then perform public.maintenance_jaga_sesi(r.session_id); end if;   -- A2b: a grant only
+  v_status := case when p_setuju then 'APPROVED' else 'DECLINED' end;
+  update public.attempt_requests
+     set status = v_status, decided_by_person_id = v_actor, decided_at = now(), decision_reason = v_alasan
+   where id = r.id;
+  perform public.audit_write(case when p_setuju then 'attempt_request.approved' else 'attempt_request.declined' end,
+    'attempt_requests', r.id::text, r.institution_id,
+    jsonb_build_object('request_id', r.id, 'session_id', r.session_id, 'person_id', r.person_id,
+                       'assessment_assignment_id', r.assessment_assignment_id, 'requested_by', r.requested_by_person_id,
+                       'reason', v_alasan, 'actor', v_actor,
+                       'from', jsonb_build_object('status', 'PENDING'), 'to', jsonb_build_object('status', v_status)));
+  return jsonb_build_object('ok', true, 'id', r.id, 'status', v_status);
+end $function$;
+revoke all on function public.putuskan_percobaan(uuid, boolean, text) from public, anon;
+grant execute on function public.putuskan_percobaan(uuid, boolean, text) to authenticated, service_role;
+
 -- daftar_pengerjaan: pg_get_functiondef at the base head (20270128170000, 320), with its inline grant test replaced by
--- the one helper; same signature and result columns
+-- the one helper, and one trailing result column (so dropped and created, grants restated): lulus_berlaku, whether the
+-- learner's certifying counted pass is in force, only to a reader with CAN_VIEW_LEARNER_RESULT over the class, null to
+-- anyone else (Sharon D322-1: a school admin manages sittings but is not an examiner). tindakanUntuk offers «minta» only
+-- when it is false; Daisy's kesempatan.gugur_lulus reads it
+drop function public.daftar_pengerjaan(uuid, uuid);
 CREATE OR REPLACE FUNCTION public.daftar_pengerjaan(p_kelas uuid, p_assessment_assignment uuid)
- RETURNS TABLE(person_id uuid, nama text, sesi_id uuid, jumlah_sesi integer, keadaan text, status session_status, mulai timestamp with time zone, tenggat timestamp with time zone, sisa_detik integer, diperpanjang integer, ditahan_sejak timestamp with time zone, sisa_ditahan_detik integer, murid_aktif boolean, berakhir_pada timestamp with time zone, dihitung boolean, percobaan_terpakai integer, batas_percobaan integer, percobaan_diizinkan boolean, izin_belum_dipakai boolean, permintaan_id uuid, permintaan_status text, permintaan_pada timestamp with time zone, permintaan_alasan text, permintaan_oleh_saya boolean, keputusan_pada timestamp with time zone, keputusan_alasan text, mode_asesmen text, lanjut_diminta_pada timestamp with time zone, izin_berlaku_sampai timestamp with time zone, percobaan_ke integer, berbatas_waktu boolean)
+ RETURNS TABLE(person_id uuid, nama text, sesi_id uuid, jumlah_sesi integer, keadaan text, status session_status, mulai timestamp with time zone, tenggat timestamp with time zone, sisa_detik integer, diperpanjang integer, ditahan_sejak timestamp with time zone, sisa_ditahan_detik integer, murid_aktif boolean, berakhir_pada timestamp with time zone, dihitung boolean, percobaan_terpakai integer, batas_percobaan integer, percobaan_diizinkan boolean, izin_belum_dipakai boolean, permintaan_id uuid, permintaan_status text, permintaan_pada timestamp with time zone, permintaan_alasan text, permintaan_oleh_saya boolean, keputusan_pada timestamp with time zone, keputusan_alasan text, mode_asesmen text, lanjut_diminta_pada timestamp with time zone, izin_berlaku_sampai timestamp with time zone, percobaan_ke integer, berbatas_waktu boolean, lulus_berlaku boolean)
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
@@ -303,7 +429,9 @@ begin
            s.percobaan_ke::integer,
            -- AR-C row 4, L-119 (Sharon's Q2.2, 04:42Z): whether the sitting is TIMED, from the deadline set at open; an
            -- untimed sitting still has a tenggat (the schedule's close), so the page never infers this from it
-           case when s.id is null then null else s.authoritative_deadline is not null end
+           case when s.id is null then null else s.authoritative_deadline is not null end,
+           -- ADDED IN 20270128190000 (AR-C L-166, Sharon D322-1): the pass in force, to an examiner only
+           case when public.can_on_node('CAN_VIEW_LEARNER_RESULT', p_kelas) then public.lulus_berlaku(m.pid, aa.learning_assignment_id) end
       from murid m
       join public.persons p on p.id = m.pid
       left join lateral (select x.* from public.assessment_sessions x
@@ -323,6 +451,10 @@ revoke all on function public.minta_percobaan(uuid, text) from public, anon;
 grant execute on function public.minta_percobaan(uuid, text) to authenticated, service_role;
 revoke all on function public.daftar_pengerjaan(uuid, uuid) from public, anon;
 grant execute on function public.daftar_pengerjaan(uuid, uuid) to authenticated, service_role;
+-- the registry's note says what the list now carries, and its gate (D322-1)
+update public.client_rpc_registry
+   set note = note || ' AR-C L-166 (322): lulus_berlaku, whether a certifying counted pass is in force, only to a reader with CAN_VIEW_LEARNER_RESULT over the class, null otherwise (D322-1).'
+ where function_name = 'daftar_pengerjaan' and note not like '%D322-1%';
 
 do $$
 declare v_src text := (select prosrc from pg_proc where oid = 'public.may_start_assessment(uuid)'::regprocedure);
@@ -348,7 +480,8 @@ begin
   if position('izin_belum_dipakai' in (select prosrc from pg_proc where oid = 'public.percobaan_saya(uuid)'::regprocedure)) = 0 then
     raise exception 'AR-C L-166: percobaan_saya does not read the one unused-grant predicate';
   end if;
-  if position('g.decided_at >' in (select prosrc from pg_proc where oid = 'public.izin_belum_dipakai(uuid,uuid)'::regprocedure)) = 0 then
+  if position('g.decided_at <= r.computed_at' in (select prosrc from pg_proc where oid = 'public.izin_belum_dipakai(uuid,uuid)'::regprocedure)) = 0
+     or position('public.lulus_berlaku(p_person, aa.learning_assignment_id)' in (select prosrc from pg_proc where oid = 'public.izin_belum_dipakai(uuid,uuid)'::regprocedure)) = 0 then
     raise exception 'AR-C L-166: izin_belum_dipakai counts a grant decided before the result in force (Sharon 08:15Z (1))';
   end if;
   if position('public.lulus_berlaku(s.person_id, s.learning_assignment_id)' in (select prosrc from pg_proc where oid = 'public.minta_percobaan(uuid,text)'::regprocedure)) = 0
@@ -358,6 +491,25 @@ begin
   if position('public.izin_belum_dipakai(m.pid, aa.id)' in (select prosrc from pg_proc where oid = 'public.daftar_pengerjaan(uuid,uuid)'::regprocedure)) = 0
      or position('g.status = ''APPROVED''' in (select prosrc from pg_proc where oid = 'public.daftar_pengerjaan(uuid,uuid)'::regprocedure)) > 0 then
     raise exception 'AR-C L-166: daftar_pengerjaan keeps its own grant test instead of the one helper (Sharon 08:15Z (3))';
+  end if;
+  if position('public.lulus_berlaku(r.person_id, v_la)' in (select prosrc from pg_proc where oid = 'public.putuskan_percobaan(uuid,boolean,text)'::regprocedure)) = 0
+     or position('PASSED_IN_FORCE' in (select prosrc from pg_proc where oid = 'public.putuskan_percobaan(uuid,boolean,text)'::regprocedure)) = 0 then
+    raise exception 'AR-C L-166: putuskan_percobaan grants after a pass (the finding accepted 08:27Z)';
+  end if;
+  if position('CAN_VIEW_LEARNER_RESULT' in (select prosrc from pg_proc where oid = 'public.minta_percobaan(uuid,text)'::regprocedure)) = 0
+     or position('CAN_VIEW_LEARNER_RESULT' in (select prosrc from pg_proc where oid = 'public.putuskan_percobaan(uuid,boolean,text)'::regprocedure)) = 0
+     or position('can_on_node(''CAN_VIEW_LEARNER_RESULT'', p_kelas) then public.lulus_berlaku(m.pid, aa.learning_assignment_id)' in (select prosrc from pg_proc where oid = 'public.daftar_pengerjaan(uuid,uuid)'::regprocedure)) = 0 then
+    raise exception 'AR-C L-166: a pass is disclosed to a reader without CAN_VIEW_LEARNER_RESULT (D322-1)';
+  end if;
+  if position('''PASSED_IN_FORCE''' in (select prosrc from pg_proc where oid = 'public.pengerjaan_tolak(text)'::regprocedure)) = 0 then
+    raise exception 'AR-C L-166: pengerjaan_tolak has no message for PASSED_IN_FORCE';
+  end if;
+  if has_function_privilege('authenticated', 'public.pengerjaan_tolak(text)', 'execute') then
+    raise exception 'AR-C L-166: pengerjaan_tolak became client-callable (ADR-0021)';
+  end if;
+  if not has_function_privilege('authenticated', 'public.putuskan_percobaan(uuid,boolean,text)', 'execute')
+     or has_function_privilege('anon', 'public.putuskan_percobaan(uuid,boolean,text)', 'execute') then
+    raise exception 'AR-C L-166: putuskan_percobaan grants changed (ADR-0021)';
   end if;
   if not has_function_privilege('authenticated', 'public.minta_percobaan(uuid,text)', 'execute')
      or has_function_privilege('anon', 'public.minta_percobaan(uuid,text)', 'execute')

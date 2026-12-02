@@ -89,6 +89,10 @@ export function metaBaris(b: BarisPengerjaan, o: { locale: Locale; zona: string 
   if (b.permintaan_status === "PENDING") out.push(s("atur.meta.diminta"));
   else if (b.permintaan_status === "APPROVED" && (b.izin_belum_dipakai || b.percobaan_diizinkan)) {
     out.push(isi(s("atur.meta.disetujui"), { tanggal: tanggal(b.keputusan_pada, "baca", o.locale, o.zona) }));
+  } else if (b.permintaan_status === "APPROVED" && b.lulus_berlaku === true) {
+    // AR-C L-166 (322; Daisy 08:15Z, Bob 08:17Z): a grant left unused when the pass came lapsed; said, never silent, in
+    // place of «disetujui». Only to a reader who may view the result (lulus_berlaku is null otherwise, Sharon D322-1)
+    out.push(s("kesempatan.gugur_lulus"));
   } else if (b.permintaan_status === "DECLINED") out.push(isi(s("atur.meta.ditolak"), { alasan: b.keputusan_alasan ?? "" }));
   // A3 (Daisy §6.2, O-4): the learner asked to continue after signing in again; said while the sitting is open, never
   // «di perangkat lain» (the device is not known to differ)

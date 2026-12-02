@@ -16,6 +16,8 @@ export const KODE_PENGERJAAN_DB = [
   "SITTING_END_KIND_INVALID", "SITTING_MINUTES_INVALID", "SITTING_EXTEND_LIMIT", "SITTING_NO_DEADLINE",
   "ATTEMPT_NOT_LIMITED", "ATTEMPT_SITTING_OPEN", "ATTEMPT_NOT_NEEDED", "ATTEMPT_REQUEST_OPEN",
   "ATTEMPT_DECISION_NOT_ALLOWED", "ATTEMPT_OWN_REQUEST", "ATTEMPT_ALREADY_DECIDED", "ATTEMPT_REASON_REQUIRED",
+  // AR-C L-166 (322): a pass ends the cycle; said only to a reader who may view the result (Sharon D322-1)
+  "PASSED_IN_FORCE",
   "WINDOW_NOT_ALLOWED", "WINDOW_ASSIGNMENT_ENDED", "WINDOW_INVALID", "WINDOW_UNCHANGED", "WINDOW_NOT_CHANGEABLE",
   // A2a D6.2: the class is stopped (Daisy's teacher line, «{kelas}» filled by the screen); the fence busy (her line);
   // held by a stop (the guard's code: it reaches a screen only through a path no act takes, said as the stopped class)
@@ -88,6 +90,11 @@ export type BarisPengerjaan = {
   /** AR-C row 4, L-119 (Sharon's Q2.2): the sitting is timed (a deadline set at open); null with no sitting */
   berbatas_waktu?: boolean | null;
   percobaan_terpakai: number; batas_percobaan: number | null; percobaan_diizinkan: boolean; izin_belum_dipakai: boolean;
+  /**
+   * AR-C L-166 (322): whether the learner's certifying counted pass is in force; null to a reader who may not view the
+   * result (Sharon D322-1: a school admin manages sittings but is not an examiner), so null is never «no pass»
+   */
+  lulus_berlaku?: boolean | null;
   /** D2-R (R-f): the shown sitting's attempt ordinal, fixed when it started (daftar_pengerjaan.percobaan_ke) */
   percobaan_ke?: number | null;
   permintaan_id: string | null; permintaan_status: "PENDING" | "APPROVED" | "DECLINED" | null; permintaan_pada: string | null;
@@ -143,7 +150,7 @@ export const MENIT_TAMBAHAN = [5, 10, 15, 30] as const;
  *   not started                            nothing
  */
 export function tindakanUntuk(b: Pick<BarisPengerjaan, "keadaan" | "tenggat" | "berbatas_waktu" | "diperpanjang" | "murid_aktif" | "percobaan_terpakai"
-  | "batas_percobaan" | "permintaan_status" | "izin_belum_dipakai" | "sesi_id" | "mode_asesmen" | "izin_berlaku_sampai">): Tindakan[] {
+  | "batas_percobaan" | "permintaan_status" | "izin_belum_dipakai" | "sesi_id" | "mode_asesmen" | "izin_berlaku_sampai" | "lulus_berlaku">): Tindakan[] {
   if (!b.sesi_id) return [];
   // A3 (D7; Daisy §6.3, §8): an open Uji Penguasaan without a valid permission may be allowed to continue; a low-stakes
   // sitting never offers it (it needs no teacher), and one already allowed offers it again only once that lapses
@@ -154,7 +161,9 @@ export function tindakanUntuk(b: Pick<BarisPengerjaan, "keadaan" | "tenggat" | "
   if (b.keadaan === "FROZEN") return b.murid_aktif ? ["lanjut", "tutup"] : [];
   if (b.keadaan === "NOT_STARTED" || b.keadaan === "HELD_STOP") return [];   // A2a: no «Atur» during a stop (Daisy)
   const habis = b.batas_percobaan !== null && b.percobaan_terpakai >= b.batas_percobaan;
-  return habis && b.permintaan_status !== "PENDING" && !b.izin_belum_dipakai ? ["minta"] : [];
+  // AR-C L-166 (322; Sharon D322-1): a pass ends the cycle, so «minta» only when the list says no pass is in force (false);
+  // null, a reader who may not view the result, is never taken for «no pass»
+  return habis && b.permintaan_status !== "PENDING" && !b.izin_belum_dipakai && b.lulus_berlaku === false ? ["minta"] : [];
 }
 
 /** Whole minutes of a number of seconds, rounded down and never below zero («sisa 12 menit»). */

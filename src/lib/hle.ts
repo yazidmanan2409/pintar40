@@ -442,7 +442,7 @@ export type HleEvent =
   | "pengerjaan.galat.sitting_no_deadline"
   | "pengerjaan.galat.attempt_not_limited"
   | "pengerjaan.galat.attempt_sitting_open"
-  | "pengerjaan.galat.attempt_not_needed"
+  | "pengerjaan.galat.attempt_not_needed" | "pengerjaan.galat.passed_in_force" | "kesempatan.gugur_lulus"
   | "pengerjaan.galat.attempt_request_open"
   | "pengerjaan.galat.attempt_decision_not_allowed"
   | "pengerjaan.galat.attempt_own_request"
@@ -4521,6 +4521,10 @@ const table: Table = {
   "pengerjaan.galat.attempt_not_limited": { default: "Asesmen ini tidak membatasi jumlah kesempatan, jadi tidak ada yang perlu diminta.", en: "This assessment does not limit attempts, so there is nothing to request." },
   "pengerjaan.galat.attempt_sitting_open": { default: "Murid ini masih memiliki sesi yang terbuka. Akhiri atau lanjutkan dulu sebelum meminta kesempatan lagi.", en: "This learner still has an open sitting. End or resume it before requesting another attempt." },
   "pengerjaan.galat.attempt_not_needed": { default: "Murid ini masih dapat memulai asesmen ini.", en: "This learner can still start this assessment." },
+  // AR-C L-166 (322): PROVISIONAL words, asked of Daisy 08:35Z; replaced by hers before the push
+  "pengerjaan.galat.passed_in_force": { default: "Murid ini sudah lulus asesmen ini, jadi kesempatan tambahan tidak diminta atau diberikan.", en: "This student has passed this assessment, so no extra attempt is requested or granted." },
+  // AR-C L-166 (322; Daisy 08:15Z, ARC-KATA 864b2f24): a grant left unused when the pass came, on the teacher's row
+  "kesempatan.gugur_lulus": { default: "Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.", en: "No longer needed: the student passed before using this extra attempt." },
   "pengerjaan.galat.attempt_request_open": { default: "Permintaan untuk murid dan asesmen ini sudah menunggu keputusan.", en: "A request for this learner and assessment is already waiting for a decision." },
   "pengerjaan.galat.attempt_decision_not_allowed": { default: "Anda tidak dapat memutuskan permintaan ini.", en: "You cannot decide this request." },
   "pengerjaan.galat.attempt_own_request": { default: "Permintaan Anda sendiri diputuskan oleh orang lain.", en: "Your own request is decided by someone else." },

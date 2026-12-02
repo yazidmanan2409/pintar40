@@ -531,7 +531,9 @@ rollback;
         batas_percobaan: 1, percobaan_diizinkan: false, izin_belum_dipakai: false, permintaan_id: null, permintaan_status: null, permintaan_pada: null, permintaan_alasan: null,
         permintaan_oleh_saya: null, keputusan_pada: null, keputusan_alasan: null,
         // AR-C row 4 (L-119, Sharon's Q2.2): the open sitting here is TIMED; extra time keys on berbatas_waktu, never on tenggat
-        berbatas_waktu: true, ...x,
+        // RESTATED (AR-C L-166, 322; Sharon D322-1): the list now says whether a pass is in force, and «minta» is offered
+        // only on false; these rows are a learner with no pass, read by her teacher (ARC-L1667 pins true and null)
+        berbatas_waktu: true, lulus_berlaku: false, ...x,
       });
       const sama = (x: Partial<BarisPengerjaan>, harap: string[], apa: string) =>
         c.expect(JSON.stringify(tindakanUntuk(b(x))) === JSON.stringify(harap), `${apa}: offered ${JSON.stringify(tindakanUntuk(b(x)))}; expected ${JSON.stringify(harap)}`);
