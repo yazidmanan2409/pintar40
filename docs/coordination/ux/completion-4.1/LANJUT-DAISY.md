@@ -174,3 +174,18 @@
   - the state-by-state journey map (knowledge base);
   - KB-B safeguarding words, with Sharon leading;
   - AR-G (the «kamu» variant, the carried notes).
+
+## 2 Dec 10:10Z: state before the 14:00Z pause (Bob, on the owner's instruction)
+
+- **The pause:** before 21:00 WIB (14:00Z), at the AR-C freeze with CI green, or else at the last clean step (Bob calls it at 20:15 WIB).
+- **My queue:**
+  1. the L-166 captures;
+  2. the AR-C FINAL PASS on the frozen sha (its CI and journeys green, plus the `hle.ts` word check).
+- **L-166 words, all settled in ARC-KATA (latest `16e9f172`):**
+  - the after-pass /penguasaan state;
+  - the must-nots for a learner who has passed;
+  - the line for no attempt limit;
+  - `gugur_lulus` and `gugur_lulus_diminta`;
+  - `pengerjaan.galat.passed_in_force`;
+  - (b): a pending request lapses at the pass.
+- **On the owner's request (visual review only):** class-report captures on main `9927cfbf` are in `$S/laporan-kelas/foto/`. The local stack now runs main with the audit world plus a scratch class 8C (`$S/laporan-kelas/kelas-8c.sql`, never committed).
