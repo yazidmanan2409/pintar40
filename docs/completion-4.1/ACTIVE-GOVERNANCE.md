@@ -42,6 +42,12 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
   Every independent review, verification step, piece of preservation evidence and branch protection stays mandatory.
 - **Unresolved** security or integrity disagreements, and any Critical finding.
 
+- **CI resources (owner, 2 Dec 2026, two directives).** November's GitHub Actions were USD 216.39 metered and **USD 0.00 billed**; the Actions budget is USD 10.
+  - **The 600-minute threshold is an advisory efficiency alert, never a hard restriction.** No necessary verification is skipped, reduced or deferred to stay within it.
+  - **Report actual expenditure apart from estimated consumption.** Distinguish necessary consumption from avoidable waste. Monitoring continues as an engineering efficiency metric.
+  - **Efficiency stays mandatory:** test locally before CI, and eliminate redundant tests, unnecessary runs, and repeats caused by preventable infrastructure failures. The objective is responsible use of resources, not merely zero expenditure.
+  - **No paid runners or other chargeable services without the owner's approval.** Every security, verification, acceptance, merge and deployment gate is unchanged.
+
 ## 3 · Safety and evidence: non-negotiable
 `CLAUDE.md` «Never» and «Always» (on main) is the authoritative text. In short:
 - no production, history rewrite, force-push or credential handling;
