@@ -22,7 +22,9 @@
  *              14. (Second Eye's finding 08:22Z; Sharon round 3 ruled (b), Daisy's lapse) a request still PENDING when
  *                  the pass lands lapses, derived (no write, no new status): the approver's queue leaves it out, and
  *                  both APPROVE and DECLINE are refused PASSED_IN_FORCE; 14s and 14g: once the pass is set aside, or
- *                  corrected to a fail, it is back in the queue and decidable.
+ *                  corrected to a fail, it is back in the queue and decidable; 14d (Sharon 09:10Z (ii), O-322-1): a
+ *                  sealed pass beside a LOWER ordinary recalculation is still the pass in force (D14), so the request
+ *                  lapses and may_start refuses.
  *              D322-1 (Sharon 08:27Z): the school admin (CAN_MANAGE_SITTINGS without CAN_VIEW_LEARNER_RESULT) reads
  *                  lulus_berlaku null, and her request, approval or decline after a pass is refused with the
  *                  generic SITTING_NOT_ALLOWED, never PASSED_IN_FORCE; her queue leaves it out too.
@@ -74,7 +76,7 @@ export type Jawab1664 = { ms: string; minta: string; daftar: string; helper: str
 const KAPRODI = "peraga-kaprodi@evaluasi.pintar.test";
 
 export type Alur = { ms: string; setuju: string; tolak: string; antre?: string };
-type KasusAlur = "a13" | "a14" | "a14adm" | "a14s" | "a14g";
+type KasusAlur = "a13" | "a14" | "a14adm" | "a14s" | "a14g" | "a14d";
 /**
  * Sharon's 13 and the finding's 14, by the product's own acts in turn, rolled back: a fail in force at 1 of 1; the
  * teacher requests (minta_percobaan); for 13 the approver approves, then a governed correction makes it a pass; for 14
@@ -88,7 +90,14 @@ export function jalankanAlur(kasus: KasusAlur, tanam = ""): Alur | string {
   const sesudah = kasus === "a14s"
     ? `insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
     select s.id, s.institution_id, 'OFFICIAL', 'SYNTHETIC', 'ARC-L1664 disisihkan setelah lulus (uji)', ${LAIN(0)} from public.assessment_sessions s where s.id = ${S};`
-    : kasus === "a14g" ? KOREKSI_GAGAL : "";
+    : kasus === "a14g" ? KOREKSI_GAGAL
+    // Sharon 09:10Z condition (ii), O-322-1: Z-K01-01's original world kept. A sealed pass, then a LOWER ordinary
+    // recalculation (no governed basis row, stamped before its original). hasil_murid_id keeps the sealed original (D14,
+    // 20270115110000), as the certificate decision does, so the pass is in force and the request lapses
+    : kasus === "a14d" ? `insert into public.assessment_results select (jsonb_populate_record(r, jsonb_build_object('id', gen_random_uuid(), 'supersedes_result_id', r.id,
+  'recomputation_reason', 'ARC-L1664 14d: an ordinary recalculation, lower (D14)', 'mastery', 0.1, 'safety_gate_passed', true,
+  'computed_at', r.computed_at - interval '1 day'))).*
+  from public.assessment_results r where r.id = ${R};` : "";
   const lulus14 = `update public.assessment_results set mastery = 1.0 where id = ${R};` + sesudah;
   try {
     const out = psql(`begin;
@@ -214,6 +223,10 @@ export function salah1664(j: Record<string, Jawab1664 | Alur | string>): string[
   if (a("a14").setuju !== "tolak:PASSED_IN_FORCE") f.push(`14. approving a request that waited while the pass landed: ${a("a14").setuju} (expected tolak:PASSED_IN_FORCE)`);
   if (a("a14").tolak !== "tolak:PASSED_IN_FORCE") f.push(`14. declining that request: ${a("a14").tolak} (expected tolak:PASSED_IN_FORCE: it lapsed, nothing to decide)`);
   if (a("a14").ms !== "false:PASSED_IN_FORCE") f.push(`14. may_start after it: ${a("a14").ms} (expected false:PASSED_IN_FORCE)`);
+  // 14d (Sharon 09:10Z (ii); O-322-1): a sealed pass with a lower ordinary recalculation is still a pass in force (D14)
+  if (a("a14d").antre !== "0" || a("a14d").setuju !== "tolak:PASSED_IN_FORCE" || a("a14d").tolak !== "tolak:PASSED_IN_FORCE" || a("a14d").ms !== "false:PASSED_IN_FORCE") {
+    f.push(`14d. a sealed pass beside a lower ordinary recalculation: queue ${a("a14d").antre}, approve ${a("a14d").setuju}, decline ${a("a14d").tolak}, may_start ${a("a14d").ms} (expected 0, refused, refused, PASSED_IN_FORCE: D14 keeps the sealed original)`);
+  }
   for (const [k, apa] of [["a14s", "the pass set aside"], ["a14g", "the pass corrected to a fail"]] as const) {
     if (a(k).antre !== "1" || a(k).setuju !== "APPROVED" || a(k).tolak !== "DECLINED") {
       f.push(`14. with ${apa} the request does not return and stay decidable: queue ${a(k).antre}, approve ${a(k).setuju}, decline ${a(k).tolak} (expected 1, APPROVED, DECLINED)`);
@@ -234,7 +247,7 @@ export const arcL166IzinTests: SelfTest[] = [
     requires: ["db"],
     run: async () => {
       const c = new Checks();
-      const j: Record<string, Jawab1664 | Alur | string> = { ...Object.fromEntries(Object.keys(KASUS).map((k) => [k, jalankan1664(k)])), a13: jalankanAlur("a13"), a14: jalankanAlur("a14"), a14adm: jalankanAlur("a14adm"), a14s: jalankanAlur("a14s"), a14g: jalankanAlur("a14g") };
+      const j: Record<string, Jawab1664 | Alur | string> = { ...Object.fromEntries(Object.keys(KASUS).map((k) => [k, jalankan1664(k)])), a13: jalankanAlur("a13"), a14: jalankanAlur("a14"), a14adm: jalankanAlur("a14adm"), a14s: jalankanAlur("a14s"), a14g: jalankanAlur("a14g"), a14d: jalankanAlur("a14d") };
       const f = salah1664(j);
       c.expect(f.length === 0, f.join("; "));
       const lihat = Object.entries(j).map(([k, v]) => `${k} ${typeof v === "string" ? v.slice(0, 40) : Object.values(v).join("/")}`).join("; ");
