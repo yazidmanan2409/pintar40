@@ -9,13 +9,18 @@
 //   compute    the minutes jobs actually ran on a runner (a runner assigned and at least one step)
 //   queue      the minutes jobs waited: before their runner for those that ran; their whole life for those that never
 //              got one
-//   estimate   the billable estimate: each job that ran, rounded UP to the whole minute, as GitHub bills hosted
-//              runners. It is an estimate: GitHub's per-run timing API reports 0 for this repository, so the bill
-//              itself is on the owner's billing page
+//   estimate   estimated resource consumption: each job that ran, rounded UP to the whole minute, the way GitHub meters
+//              hosted runners. It is NOT the bill (owner, 2 Dec): this public repository's standard hosted runners are
+//              metered but not billed (Nov 2026: about USD 216 gross, USD 0 billed). The billed amount is only on the
+//              owner's billing page, which this job cannot read
 // and the jobs by outcome: completed, cancelled after they started, never started (no runner), skipped.
 //
+// OWNER DIRECTIVE, 2 Dec 2026 (the CI budget): the estimate is an efficiency metric, never a hard restriction. Over the
+// REFERENCE it is reported and the job stays green on that alone; necessary testing is never deferred for it.
+//
 // TWO ALARMS, either one RED:
-//   cost   the day's estimate exceeds BUDGET
+//   chargeable  a job ran on a runner GitHub bills even for a public repository (neither the standard «GitHub Actions»
+//               group nor self-hosted, e.g. a larger runner): no chargeable service without the owner's approval
 //   waste  work that could not influence a decision:
 //            - WASTE_UNSTARTED or more jobs that never got a runner after waiting longer than WASTE_STARVED_MINUTES
 //              (defaults 10 and 5). A job a newer run superseded before it got a runner ends within a minute or two, costs
@@ -29,7 +34,8 @@
 // What to do about a red day is a decision, not this script's.
 //
 //   GH_TOKEN  the workflow's token (actions: read)   REPO  owner/name
-//   DAY       YYYY-MM-DD, UTC (default: yesterday)   BUDGET  estimated billable minutes a day (default 600)
+//   DAY       YYYY-MM-DD, UTC (default: yesterday)   BUDGET  the efficiency reference, estimated minutes a day (default 600);
+//                                                    reported against, never a failure
 //   WASTE_UNSTARTED, WASTE_STARVED_MINUTES, WASTE_WAIT_MINUTES   the waste thresholds (defaults 10, 5 and 15)
 import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -46,7 +52,12 @@ export function classify(j) {
     const compute = Math.max(0, min(first, j.completed_at));
     const queue = j.created_at ? Math.max(0, min(j.created_at, first)) : 0;
     const kind = j.conclusion === "cancelled" ? "cancelledAfterStart" : "completed";
-    return { kind, compute, estimate: compute > 0 ? Math.ceil(compute) : 0, queue };
+    // standard hosted runners are in the «GitHub Actions» group; self-hosted ones carry that label. Anything else that
+    // reports a group (a larger runner) is billed even for a public repository. No group reported: not judged.
+    const labels = Array.isArray(j.labels) ? j.labels : [];
+    const chargeable = typeof j.runner_group_name === "string" && j.runner_group_name !== "" &&
+      j.runner_group_name !== "GitHub Actions" && !labels.includes("self-hosted");
+    return { kind, compute, estimate: compute > 0 ? Math.ceil(compute) : 0, queue, chargeable };
   }
   // never got a runner: nothing ran and nothing is billed, but the time it sat in the queue is waste
   const end = j.completed_at ?? j.started_at ?? j.created_at;
@@ -61,6 +72,7 @@ export function judge(runs, { budget = 600, unstarted = 10, waitMinutes = 15, st
   const per = new Map();
   const total = blank();
   const findings = [];
+  const chargeable = [];
   const ranByCommit = new Map();
   for (const run of runs) {
     const w = per.get(run.name) ?? blank();
@@ -73,6 +85,7 @@ export function judge(runs, { budget = 600, unstarted = 10, waitMinutes = 15, st
         t.compute += c.compute; t.estimate += c.estimate; t.queue += c.queue;
       }
       if (c.kind === "completed" || c.kind === "cancelledAfterStart") ranJobs++;
+      if (c.chargeable) chargeable.push(`«${run.name}» run ${run.id}: «${j.name}» ran on a chargeable runner (group «${j.runner_group_name}», labels ${JSON.stringify(j.labels ?? [])})`);
       if (c.kind !== "skipped" && c.kind !== "neverStarted" && c.queue > waitMinutes) {
         findings.push(`«${run.name}» run ${run.id}: «${j.name}» waited ${Math.round(c.queue)} minutes for a runner`);
       }
@@ -94,24 +107,29 @@ export function judge(runs, { budget = 600, unstarted = 10, waitMinutes = 15, st
   if (total.starved >= unstarted) {
     findings.unshift(`${total.starved} jobs never got a runner after waiting more than ${starvedMinutes} minutes (threshold ${unstarted}); they waited ${Math.round(per.size ? [...per.values()].reduce((m, w) => Math.max(m, w.longestWait), 0) : 0)} minutes at the longest before they ended`);
   }
-  return { per, total, findings, costRed: total.estimate > budget, wasteRed: findings.length > 0 };
+  const wasteRed = findings.length > 0;
+  findings.push(...chargeable);
+  return { per, total, findings, overReference: total.estimate > budget, wasteRed, chargeableRed: chargeable.length > 0 };
 }
 
 export function report(day, budget, j) {
   const r = (x) => Math.round(x);
   const rows = [...j.per.entries()].sort((a, b) => b[1].estimate - a[1].estimate);
   return [
-    `### Actions on ${day} (UTC): compute ${r(j.total.compute)} min · queue ${r(j.total.queue)} min · estimated billable ${j.total.estimate} min (budget ${budget})`,
+    `### Actions on ${day} (UTC): compute ${r(j.total.compute)} min · queue ${r(j.total.queue)} min · estimated consumption ${j.total.estimate} min (efficiency reference ${budget})`,
     "",
     "| Workflow | Runs | Compute min | Queue min | Estimate min | Completed | Cancelled after start | Never started | Skipped |",
     "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ...rows.map(([n, w]) => `| ${n} | ${w.runs} | ${r(w.compute)} | ${r(w.queue)} | ${w.estimate} | ${w.completed} | ${w.cancelledAfterStart} | ${w.neverStarted} | ${w.skipped} |`),
     "",
-    "The estimate rounds each job that ran up to the whole minute; jobs that never got a runner are not billed. The bill itself is on the owner's billing page.",
+    "The estimate is resource consumption, not a bill: it rounds each job that ran up to the whole minute, and jobs that never got a runner consume nothing. Standard hosted runners on this public repository are metered but not billed; the billed amount is only on the owner's billing page.",
     `Never started: ${j.total.starved} waited more than the starvation threshold for a runner; ${j.total.cancelledEarly} were superseded or cancelled before a runner within it (no cost, not waste).`,
     "",
-    j.costRed ? `**COST: over budget by ${j.total.estimate - budget} minutes.** The biggest line is «${rows[0]?.[0]}» (D-091).` : "Cost: within budget.",
-    j.wasteRed ? `**WASTE:**\n${j.findings.map((f) => `- ${f}`).join("\n")}` : "Waste: none found.",
+    j.overReference
+      ? `Consumption: ${j.total.estimate - budget} minutes above the efficiency reference (information, not a failure; owner, 2 Dec). The biggest line is «${rows[0]?.[0]}»: look there for waste first.`
+      : "Consumption: within the efficiency reference.",
+    j.chargeableRed ? `**CHARGEABLE RUNNER (needs the owner's approval):**\n${j.findings.filter((f) => /chargeable runner/.test(f)).map((f) => `- ${f}`).join("\n")}` : "Chargeable runners: none.",
+    j.wasteRed ? `**WASTE:**\n${j.findings.filter((f) => !/chargeable runner/.test(f)).map((f) => `- ${f}`).join("\n")}` : "Waste: none found.",
   ];
 }
 
@@ -161,7 +179,7 @@ async function main() {
   const lines = report(day, budget, j);
   console.log(lines.join("\n"));
   if (GITHUB_STEP_SUMMARY) appendFileSync(GITHUB_STEP_SUMMARY, `${lines.join("\n")}\n`);
-  if (j.costRed || j.wasteRed) process.exit(1);
+  if (j.chargeableRed || j.wasteRed) process.exit(1); // never on consumption alone (owner, 2 Dec)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
