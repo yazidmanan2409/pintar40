@@ -799,7 +799,10 @@ export const a1Tests: SelfTest[] = [
         // m1: the Pemetaan Awal finished, then the Uji Penguasaan (its limit set to one attempt, so the fixture's bank can still draw a second paper)
         murid("m1"), mulai("m1", "aa_pre", 5), selesai("m1"),
         paksa(`update public.assessment_definitions set attempt_limit = 1 where id = (select aa.assessment_definition_id from public.assessment_assignments aa where aa.id = ${G("aa_post")})`),
-        mulai("m1", "aa_post", 5), selesai("m1"), murid("m2"), mulai("m2", "aa_pre", 1), murid("m3"), mulai("m3", "aa_pre", 5), selesai("m3"),
+        // RESTATED (AR-C L-166, migration 322; the owner 2 Dec 07:43Z): m1's Uji Penguasaan answered 5 right was a
+        // certifying pass, which now ends the cycle (PASSED_IN_FORCE before the limit; no request after it). This test is
+        // the request for an attempt beyond a used-up limit, so m1 answers one right and has not passed. Was: 5.
+        mulai("m1", "aa_post", 1), selesai("m1"), murid("m2"), mulai("m2", "aa_pre", 1), murid("m3"), mulai("m3", "aa_pre", 5), selesai("m3"),
         langkah("awal", null, `select (${sesiRingkas("s_m1")}) || ' ' || (select set_config('a1.lama', ${sidikLama}, true) is not null)`),
         langkah("habis", "m1", boleh("m1", "aa_post")),
         // ---- the request: who may, and what it grants (nothing)

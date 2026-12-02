@@ -147,11 +147,15 @@ select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_name
 rollback;`).split("\n").filter((l) => l && !/^(BEGIN|CREATE FUNCTION|ROLLBACK)$/.test(l)).join("");
       const asli = pemanggil(false);
       // RESTATED (Sharon's §4 ruling (b), 01:02Z): berlaku_murid_kelas is the third caller; the plant is the fourth
-      c.expect(asli === "berlaku_murid_kelas,hasil_belajar_sesi_orang,my_cycle_state", `the callers of sesi_berlaku are exactly berlaku_murid_kelas, hasil_belajar_sesi_orang and my_cycle_state (Sharon (b), §4): ${asli}`);
+      // RESTATED again (AR-C L-166, migration 322; Sharon's 322 conditions and her 08:15Z term (1)): lulus_berlaku (the pass
+      // in force) and izin_belum_dipakai (a grant counts only if decided after the result in force) read the sitting in
+      // force by this helper, as required; five callers, and the plant is the sixth
+      const PEMANGGIL = "berlaku_murid_kelas,hasil_belajar_sesi_orang,izin_belum_dipakai,lulus_berlaku,my_cycle_state";
+      c.expect(asli === PEMANGGIL, `the callers of sesi_berlaku are exactly ${PEMANGGIL} (Sharon (b), §4; 322): ${asli}`);
       const tanam = pemanggil(true);
-      c.expect(tanam === "arc_c102_tanam,berlaku_murid_kelas,hasil_belajar_sesi_orang,my_cycle_state", `planted: a fourth caller is found by the same read: ${tanam}`);
+      c.expect(tanam === `arc_c102_tanam,${PEMANGGIL}`, `planted: a sixth caller is found by the same read: ${tanam}`);
       const sendiri = q(`select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
- where n.nspname = 'public' and p.proname in ('hasil_belajar_sesi_orang', 'my_cycle_state') and p.prosrc ~ 'status\\s*=\\s*''FINALIZED'''`);
+ where n.nspname = 'public' and p.proname in ('hasil_belajar_sesi_orang', 'my_cycle_state', 'izin_belum_dipakai', 'lulus_berlaku') and p.prosrc ~ 'status\\s*=\\s*''FINALIZED'''`);
       c.expect(sendiri === "", `a caller restates the FINALIZED rule instead of calling the helper: ${sendiri}`);
       // WIDENED (Sharon, 01:29Z): protect the CHOICE, not the filter. None of the three callers picks a sitting of its own:
       // no ORDER BY … finalized_at … LIMIT 1 and no DISTINCT ON over sittings with a finalized ordering (berlaku_murid_kelas's
@@ -168,7 +172,7 @@ language sql stable security definer set search_path = public, pg_temp as $f$
     from public.assessment_sessions s where s.person_id = p_learner and s.status = 'FINALIZED'
    order by s.finalized_at desc nulls last limit 1 $f$;` : ""}
 select 'pilih|' || coalesce(string_agg(p.proname, ',' order by p.proname), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
- where n.nspname = 'public' and p.proname in ('berlaku_murid_kelas', 'hasil_belajar_sesi_orang', 'my_cycle_state')
+ where n.nspname = 'public' and p.proname in ('berlaku_murid_kelas', 'hasil_belajar_sesi_orang', 'my_cycle_state', 'izin_belum_dipakai', 'lulus_berlaku')
    and (p.prosrc ~* 'order\\s+by[^;]*finalized_at[^;]*limit\\s+1' or p.prosrc ~* 'distinct\\s+on[^;]*order\\s+by[^;]*finalized_at');
 rollback;`).split("\n").find((l) => l.startsWith("pilih|"))?.slice(6) ?? "no row";
       const pilihAsli = pilih(false), pilihTanam = pilih(true);

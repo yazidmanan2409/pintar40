@@ -26,6 +26,14 @@
  *              - the start action maps the database's PASSED_IN_FORCE refusal (a stale «Mulai») back to the page, so
  *                it lands on the same state, never on an error.
  *              Plant: a SudahLulus that offers «Mulai Uji Penguasaan» is caught.
+ *   ARC-L1667  the teacher's row after a pass (Sharon's case 12, app half; Daisy 08:15Z kesempatan.gugur_lulus, accepted
+ *              by Bob 08:17Z): daftar_pengerjaan carries lulus_berlaku (BarisPengerjaan); tindakanUntuk offers no «minta»
+ *              when it holds, at any count; metaBaris says «Tidak lagi diperlukan: murid sudah lulus sebelum memakai
+ *              kesempatan tambahan ini.» in place of «disetujui» for an APPROVED grant left unused when the pass came, and
+ *              «disetujui» as before for a grant that is live or that the shown sitting used. Executed on rows; the
+ *              copy word for word in ID and EN. Sharon D322-1: the column is null for a reader without
+ *              CAN_VIEW_LEARNER_RESULT; «minta» only when it is false, gugur_lulus never on null. Plant: a tindakanUntuk
+ *              that ignores lulus_berlaku is caught.
  *   The must-nots on /hasil, the chapter page, the home and «Apa berikutnya» after a pass are ARC-L1661's executed rule
  *   (bolehUlangDalamBatas is false at LULUS and CAPAI whatever the database says; its plant «offered after a pass»).
  */
@@ -34,6 +42,8 @@ import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
 import { t, type HleEvent } from "../src/lib/hle";
 import * as siklus from "../src/lib/siklus";
+import { tindakanUntuk, type BarisPengerjaan } from "../src/lib/pengerjaan-kontrak";
+import { metaBaris } from "../src/lib/pengerjaan-tampil";
 
 const kode = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
 const kata = (k: string, locale: "id" | "en") => t(k as HleEvent, "learner", { locale });
@@ -48,6 +58,33 @@ const PERSIS: Record<string, [string, string]> = {
   "siklus.di.penguasaan_sudah_lulus_arti": ["Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran bab ini dan latihannya tetap terbuka untuk Anda.", "A Mastery Check you have passed isn't taken again. This chapter's lessons and their practice stay open to you."],
   "siklus.aksi.pelajaran_buka": ["Buka pelajaran bab ini", "Open this chapter's lessons"],
 };
+const GUGUR: [string, string] = ["Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.", "No longer needed: the student passed before using this extra attempt."];
+
+/** A teacher's row of a finished sitting at 1 of 1 with the latest request APPROVED (the fields the two helpers read). */
+export function barisUji(o: Partial<BarisPengerjaan> & { lulus_berlaku?: boolean | null }): BarisPengerjaan {
+  return {
+    person_id: "p", nama: "Murid", sesi_id: "s", jumlah_sesi: 1, keadaan: "ENDED_SCORED", status: "FINALIZED", mulai: "2026-12-01T01:00:00Z",
+    tenggat: null, sisa_detik: null, diperpanjang: 0, ditahan_sejak: null, sisa_ditahan_detik: null, murid_aktif: true,
+    berakhir_pada: "2026-12-01T02:00:00Z", dihitung: true, berbatas_waktu: false, percobaan_terpakai: 1, batas_percobaan: 1,
+    percobaan_diizinkan: false, izin_belum_dipakai: false, percobaan_ke: 1, permintaan_id: "q", permintaan_status: "APPROVED",
+    permintaan_pada: "2026-12-01T03:00:00Z", permintaan_alasan: "alasan uji", permintaan_oleh_saya: true, keputusan_pada: "2026-12-01T04:00:00Z",
+    keputusan_alasan: null, mode_asesmen: "POST_TEST", lanjut_diminta_pada: null, izin_berlaku_sampai: null, ...o,
+  } as BarisPengerjaan;
+}
+
+type FnTindakan = (b: BarisPengerjaan) => string[];
+/** The faults of a tindakanUntuk for the pass (empty: it holds). Exported for the plant. */
+export function salahTindakan(f: FnTindakan): string[] {
+  const out: string[] = [];
+  for (const [n, batas] of [[1, 1], [2, 2], [1, 2]] as const) {
+    const a = f(barisUji({ percobaan_terpakai: n, batas_percobaan: batas, lulus_berlaku: true }));
+    if (a.includes("minta")) out.push(`«minta» offered after a pass at ${n} of ${batas}`);
+  }
+  if (!f(barisUji({ lulus_berlaku: false })).includes("minta")) out.push("«minta» no longer offered at 1 of 1 with no pass in force");
+  // Sharon D322-1: null (a reader who may not view the result) is never «no pass»
+  if (f(barisUji({ lulus_berlaku: null })).includes("minta")) out.push("«minta» offered with lulus_berlaku null (D322-1: only when it is false)");
+  return out;
+}
 const SEMENTARA = ["siklus.di.penguasaan_ulang", "siklus.kartu.ulang_dalam_batas", "hasil.ulang_dalam_batas"];
 
 type Kesempatan = { n: number | null; batas: number | null } | null | undefined;
@@ -156,6 +193,30 @@ export const arcL166KataTests: SelfTest[] = [
       const mulai = aksi.slice(aksi.indexOf("export async function mulaiAsesmen("), aksi.indexOf("export async function mulaiAsesmen(") + 4000);
       c.expect(/PASSED_IN_FORCE[\s\S]{0,160}redirect\(kembali\)/.test(mulai), "the start action does not send a PASSED_IN_FORCE refusal back to the page (a stale «Mulai» would show an error)");
       return c.verdict("Daisy's after-pass words word for word; /penguasaan draws SudahLulus on the database's PASSED_IN_FORCE with focus on its heading, the lessons first and the result second, and no start of any kind (plant caught); a stale «Mulai» lands on the same state");
+    },
+  },
+  {
+    id: "ARC-L1667",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const id = t("kesempatan.gugur_lulus" as HleEvent, "educator", { locale: "id" }), en = t("kesempatan.gugur_lulus" as HleEvent, "educator", { locale: "en" });
+      c.expect(id === GUGUR[0] && en === GUGUR[1], `kesempatan.gugur_lulus is «${id}» / «${en}», not Daisy's words`);
+      const kontrak = kode(readFileSync(join(repoRoot, "src/lib/pengerjaan-kontrak.ts"), "utf8"));
+      c.expect(/lulus_berlaku\??: boolean( \| null)?;/.test(kontrak), "BarisPengerjaan does not carry daftar_pengerjaan's lulus_berlaku");
+      const f = salahTindakan((b) => tindakanUntuk(b) as string[]);
+      c.expect(f.length === 0, `tindakanUntuk: ${f.join("; ")}`);
+      c.expect(salahTindakan((b) => { const h = b.batas_percobaan !== null && b.percobaan_terpakai >= b.batas_percobaan; return h && b.permintaan_status !== "PENDING" && !b.izin_belum_dipakai ? ["minta"] : []; }).length > 0,
+        "plant (a tindakanUntuk that ignores lulus_berlaku) passes the check");
+      const baca = (b: BarisPengerjaan) => metaBaris(b, { locale: "id", zona: "Asia/Jakarta", sekarang: new Date("2026-12-02T00:00:00Z") }).join(" | ");
+      const gugur = baca(barisUji({ lulus_berlaku: true }));
+      c.expect(gugur.includes(GUGUR[0]) && !/disetujui/.test(gugur), `a grant lapsed by a pass reads «${gugur}», not «${GUGUR[0]}» in place of «disetujui»`);
+      for (const [apa, b] of [["a live grant", barisUji({ izin_belum_dipakai: true, lulus_berlaku: false })], ["a grant the shown sitting used, then passed", barisUji({ percobaan_diizinkan: true, lulus_berlaku: true })]] as const) {
+        const m = baca(b);
+        c.expect(/disetujui/.test(m) && !m.includes(GUGUR[0]), `${apa} reads «${m}», not «disetujui» as before`);
+      }
+      c.expect(!baca(barisUji({ lulus_berlaku: false })).includes(GUGUR[0]), "a used grant with no pass in force says it lapsed");
+      c.expect(!baca(barisUji({ lulus_berlaku: null })).includes(GUGUR[0]), "a reader who may not view the result is told the grant lapsed by a pass (D322-1)");
+      return c.verdict("no «minta» after a pass at any count (plant caught); a grant lapsed by a pass reads Daisy's gugur_lulus in place of «disetujui»; a live or used grant reads as before");
     },
   },
 ];
