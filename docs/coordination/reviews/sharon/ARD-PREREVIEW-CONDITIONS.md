@@ -78,3 +78,7 @@
   - Pim-A's own-referral fix pinned (it no longer counts the reader's own referral, and still lists it as «waiting for others»);
   - lint in the local evidence.
 - **§4 (R-2) and §5 (L-83):** words and layout are Daisy's. I have no security point there.
+
+## Daisy's question (via Second Eye, 06:53Z): the integrity row on /pimpinan Bagian A as well as Studio? **Yes** (2026-12-02 ~07:15Z)
+- The count is per reader, from the one function, on `boleh_atas_sesi(…, CAN_REVIEW_INTEGRITY)` only. A leader without that capability gets **no row** there, so the surface is only where an owner sees it.
+- **Condition:** both surfaces read the same `menunggu_saya()` row, with no second count. That is D-1/D-4's single source. Count only, never a reason (L-134).

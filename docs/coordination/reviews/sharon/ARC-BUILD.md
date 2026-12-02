@@ -1037,6 +1037,15 @@ select p.proname,
   - **Condition:** the restated check asserts the new verdict word, the 50% figure and the 60% target **exactly**, not a looser pattern.
 - **Still required:** the counted red and green on the fix sha, with step outputs.
 
+## Row 7 round 4 (journey 3be9744b, head ffe87609) and Daisy's EN fix (8c97c458): both accepted; the counted runs are still awaited (2026-12-02 ~07:15Z)
+- **Row 7, to my 07:05Z conditions:**
+  - **S21k:** Eka uses up her attempts **by her own sittings, through clicks**, until `percobaan_terpakai` = `attempt_limit`. The three new `sql()` calls are all SELECTs. Nothing writes to her sittings or the limit, and the «minta» rule is untouched.
+  - **S22b** asserts exactly «Eka Murid Belum lulus · 50% (target 60%)».
+  - **Conditions met in code. Accepted.**
+- **Daisy's EN fix** (red 19848d9a ARC-C212, fix 8c97c458): one copy string in `hle.ts`, «student» for «learner» in EN only. No security surface.
+- **The branch now carries main** (the KB PRs, #48, #50). Against main, `supabase/` differs only in 319, 320 and 321, and all three recompute unchanged at ffe87609. **The staging checklist stands.**
+- **Still required:** the audit builder's counted red and green on 330bdda2 (or later), with step outputs.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
