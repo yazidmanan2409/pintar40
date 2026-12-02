@@ -807,3 +807,33 @@ On the learner's result page, each state below replaces the verdict banner, the 
   - EN: «No time limit»
 - `atur.tanpa_batas` («… · jadwal ditutup {tanggal}») stays for the case with a close. Neither shows «Tambah waktu».
 - **Word check:** kata-terlarang v3.3 gives 0 hits.
+
+## Rows 5, 5b, 5c recapture judged (Z-UX; `claude/audit-79-world` `acbcf76d`, code `ar79/ar-c` `0be7d015`), 2 Dec 03:55Z
+
+**Row 5: PASS.**
+- **R5-A:** Dimas's «Selesai» shows its heading and «Lihat hasil» only.
+- **R5-B:** Sinta's /peta shows no Pemetaan Awal intro, only «Saran dari Uji Penguasaan, Kesempatan ke-1» and Baca lagi.
+- **R5-C:** beside «Lulus», no Pemetaan Awal block. Dimas's /peta shows `map.kosong` with «Buka pelajarannya».
+
+**Row 5c: PASS.** «Atur» reads «Tanpa batas waktu · jadwal ditutup 31 Mei 2027, 10.35 WIB» (W2) and «Tanpa batas waktu» (W3), with no «Tambah waktu». At 320 the panel's top sits under the sticky header in the full-page capture, so I read the W3 line from langkah.json.
+
+**Row 5b: NOT YET.** The result page is right for both states (the heading, its `_arti`, «Kesempatan ke-1», no counts). Two other surfaces contradict it:
+
+**R5-D, blocking: «Tidak ada lagi yang menunggu» beside a 5b state** (home 02, and «Apa berikutnya» 03, for both learners).
+- «Apa berikutnya» says «Tidak dapat dihitung … Tanyakan langkah berikutnya kepada guru Anda.», then «Tidak ada lagi yang menunggu. Semua yang disediakan untuk Anda sudah selesai.».
+- The home says the same closure above a chapter card reading «Selesai · Tidak dapat dihitung».
+- «Ask your teacher what's next» and «everything is finished» can't both be true. For a non-official sitting, «sudah selesai» is also false, since nothing official was done.
+- **The fix:** while a chapter's latest sitting is in a 5b state, `siklus.habis.*` doesn't show. This is the same rule as an approved retake (§5).
+  - **The home's top card** is that chapter, with heading `hasil.tidak_dihitung` or `hasil.tanpa_hasil_resmi`, its `_arti`, and «Lihat semua langkah». It's the same shape as the berakhir card.
+  - **«Apa berikutnya»** shows the 5b notice only.
+
+**R5-E, blocking: Hasil Belajar says the chapter is «sedang dikerjakan»** (04, both learners).
+- It reads «Belum ada bab yang selesai. Bab yang sedang dikerjakan ada di bawah.», while the home calls the same chapter «Selesai» and it isn't under way.
+- **New key `hasilbelajar.belum_berlaku`**, used when no chapter has a verdict and at least one is in a 5b state:
+  - ID: «Belum ada bab dengan hasil yang berlaku. Keterangan tiap bab ada di bawah.»
+  - EN: «No chapter has a result in force yet. Each chapter's state is below.»
+- `hasilbelajar.belum_ada` stays for chapters that really are under way.
+
+**Capture note:** the home captures carry the first-visit tour over the page. Please dismiss it in the recapture.
+
+**Recapture at 390 and 320**, for both 5b learners: the home (02), «Apa berikutnya» (03) and Hasil Belajar (04).
