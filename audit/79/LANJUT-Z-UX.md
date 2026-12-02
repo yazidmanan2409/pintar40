@@ -10,7 +10,22 @@ Branch `claude/audit-79-world`, head after 2919d361. Nothing is in flight: no ru
   - the stale probe id F01-D01 in `audit/dunia/uji-selftest-menolak.sh`;
   - the cross-surface checks as a per-batch layer.
 
-## Paused 2 Dec 2026, 04:4xZ (owner, via Bob 04:34Z: «calling it a day before the freeze»): FIRST ON RESUME, in order
+## Paused 2 Dec 2026, 13:2xZ (owner, via Bob 10:08Z: pause before 14:00Z): FIRST ON RESUME, in order
+Nothing is running; every worktree is clean (config.toml restored); the stack is READY. **Reset the local stack before any
+selftest** (`supabase db reset --local`); journey B's data is left in it. Every world load needs audit/dunia ≥ 52de2f41
+(W18's first R2 sitting below the target, since L-166/322 refuses a retake after a pass).
+Done today on the critical path (reported to Bob, Second Eye, Sharon):
+- **Preflight on ar79/ar-c a143b3ec: RUN GREEN** (eceb6f9d): suite 1,607/0 (1 justified skip, F01-R04), plants 195/195, redcase.
+- **Row 7 journey B** (743cd536): GREEN on 01709119 (85 pass, BD11 environment); RED on main 5cbf08cf + the steps
+  (S21d, S22b, S21k fail for the product reason). Earlier runs not counted are listed in its BACA.
+1. **The L-166 walk** (`audit/perjalanan/ar-c-l166.mjs`, L1-L4, fixtures l166-dalam-batas, l166-izin-lewat) on the AR-C
+   head Bob names. On a143b3ec at 10:27Z: 10 of 11 at every width; the 11th (L1-kesempatan) was a harness read, fixed in
+   e49a8c3f; the re-run was stopped for row 7 (VOID). Red-first evidence: ffe87609/ar-c-l166-merah-lokal-3 (eec5fdc1).
+2. **The AR-C freeze walk** on the frozen sha when Bob calls it: ar-c-periksa.mjs (G3, C1*, C2/R-1, C5, C6*), the L-166
+   walk, and the AR-D walk only once AR-D exists (`ar-d.mjs`: red-first on ffe87609, 892d7794; block hook data-menunggu-anda).
+3. Then the F §2 re-run from zero (gap 2), and the KB-D proposal.
+
+## ~~Paused 2 Dec 2026, 04:4xZ~~ (superseded by the order above; row 7 done)
 Nothing is running; every worktree is clean (config.toml restored); the stack is READY. **Reset the local stack before any
 selftest** (`supabase db reset --local`); the world/journey data left in it is not for the self-tests.
 1. **Row 7, journey B, red then green** (Second Eye's S21k–S21m, option (a)):
