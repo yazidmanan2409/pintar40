@@ -1148,6 +1148,23 @@ select p.proname,
 
 **5 · Staging:** 322 is added to ARC-STAGING-CHECKLIST.md as PENDING its sha.
 
+## 322 exception (a) reconciled with Daisy (Bob 07:59Z): ruled. Pre-pass grants lapse; minta refuses after a pass at the RPC (2026-12-02 ~08:15Z)
+- **What I verified:** `minta_percobaan` (20270121210000:835) does **not** require the attempts to be used up. Only the screen's `tindakanUntuk` does, and only below the limit. **At 2 of 2 a passed learner is offered «minta» today,** and the RPC would accept it. That is the gap Bob's point closes.
+- **Ruled, Bob's reconciliation, with exact terms:**
+  1. **A grant approved BEFORE the pass in force lapses.** «Before» means the grant's decision time is not after the **in-force result's** `computed_at`, the row `hasil_murid_id` points to. So a key correction that flips fail → pass also lapses an earlier grant.
+     - **Plant:** a pre-pass, approved, unused grant must **not** unblock PASSED_IN_FORCE.
+  2. **`minta_percobaan` refuses `PASSED_IN_FORCE`** when `lulus_berlaku` is true. That uses the same helper, at the RPC, not only the screen.
+     - **`daftar_pengerjaan` exposes it,** either the refusal reason or a flag, so `tindakanUntuk` offers no «minta» for a passed learner **from the database's own word**, never a page-side pass test.
+     - **`izin_belum_dipakai` reads false for a lapsed grant,** so the teacher never sees an unusable grant as pending.
+  3. **A grant decided AFTER the pass in force still unblocks** in `may_start`. With (2), **no route creates one today**, so the clause is **dormant by design**: a future governed reassessment or exception route the owner creates needs no change to `may_start`. **That route is the owner's,** and 322 creates none.
+- **What this means:** after a certifying pass, nothing in the product today can start another attempt. That matches «no voluntary retake after a pass». Invalidation (a set-aside or a correction to a fail) unblocks, as before.
+- **Added red-first cases:**
+  - **10.** A pre-pass approved unused grant, then a pass, gives PASSED_IN_FORCE (the plant above).
+  - **11.** `minta_percobaan` on a passed learner gives PASSED_IN_FORCE at the RPC, at both 1 of 2 and 2 of 2.
+  - **12.** For a passed learner, `daftar_pengerjaan` shows no «minta» offer and `izin_belum_dipakai` false.
+  - **13.** A correction fail → pass lapses an earlier grant.
+- **Staging:** 322 now also restates `minta_percobaan` and `daftar_pengerjaan`. The checklist gains both in its catalogue (`prosrc` contains `lulus_berlaku`), with `service_exec` unchanged.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*

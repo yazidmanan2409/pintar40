@@ -12,7 +12,7 @@ Staging is at **318** (`20270128150000`, main's last migration). `staging.yml` a
 | 319 | `supabase/migrations/20270128160000_one_rule_for_the_result_in_force.sql` | `e4543431c00e436d29d1529a7f8cfb490b227ff6e810ccc559927c3906b7fc4b` | `sesi_berlaku` (the result in force); `my_cycle_state` gains 3 columns; `hasil_belajar_sesi_orang`; new `berlaku_murid_kelas` + its registry row; `my_cycle_state` registry note |
 | 320 | `supabase/migrations/20270128170000_the_learner_is_told_when_it_ended.sql` | `79c03aed841f62659fe75994f7172569bb64b2a1cbb1f83b458ce1a6f6f2908b` | `pengerjaan_saya` gains `closure_at`, `zona`, `berbatas_waktu`; `daftar_pengerjaan` gains `berbatas_waktu` |
 | 321 | `supabase/migrations/20270128180000_a_sitting_not_counted_says_so.sql` | `c800f2106c129abb0a9034212c47b1004483c9a28a5089ee8f6a228b9563e301` | `session_outcome` returns TIDAK_DIHITUNG / TANPA_HASIL_RESMI / RESMI |
-| 322 | *(PENDING, added ~08:15Z)* the «no voluntary retake after a pass» migration | **sha to be verified here before staging** | `may_start_assessment` refuses `PASSED_IN_FORCE`; new internal helper `lulus_berlaku` |
+| 322 | *(PENDING, added ~08:15Z)* the «no voluntary retake after a pass» migration | **sha to be verified here before staging** | `may_start_assessment` and `minta_percobaan` refuse `PASSED_IN_FORCE`; `daftar_pengerjaan` reflects it; new internal helper `lulus_berlaku` |
 
 - **All three are DDL and registry metadata only. None writes learner or school data.**
 - **Before the merge:** recompute each sha at the frozen head (`git show <sha>:<file> | sha256sum`). **Any mismatch: stop, and bring it to me.**
@@ -51,7 +51,7 @@ select p.proname,
  where p.pronamespace = 'public'::regnamespace
    and p.proname in ('my_cycle_state','hasil_belajar_sesi_orang','sesi_berlaku','berlaku_murid_kelas',
                      'pengerjaan_saya','daftar_pengerjaan','session_outcome',
-                     'may_start_assessment','lulus_berlaku')
+                     'may_start_assessment','lulus_berlaku','minta_percobaan')
  order by 1;
 
 select function_name, exposure, authorization_kind, authorization_requirement, length(note) as note_len
@@ -72,7 +72,7 @@ select function_name, exposure, authorization_kind, authorization_requirement, l
 - **Write down `service_exec` for every function present.**
 
 ## 4 · Expected AFTER (staging at 321; at 322 once it is added)
-- *(322)* `last_migration` = 322's version. **`may_start_assessment`:** auth t, anon f, `service_exec` unchanged; `prosrc` contains `PASSED_IN_FORCE` and `lulus_berlaku`. **`lulus_berlaku`:** present; f/f/f (no client role); definer t.
+- *(322)* `last_migration` = 322's version. **`may_start_assessment`:** auth t, anon f, `service_exec` unchanged; `prosrc` contains `PASSED_IN_FORCE` and `lulus_berlaku`. **`lulus_berlaku`:** present; f/f/f (no client role); definer t. **`minta_percobaan`** and **`daftar_pengerjaan`:** `prosrc` contains `lulus_berlaku`; `service_exec` unchanged.
 - `last_migration` = **`20270128180000`**.
 - **`my_cycle_state`:** t/f; **nine** columns, ending `pre_in_force`, `post_in_force`, `post_percobaan_ke`; `reads_history` t; `calls_in_force_helper` t.
 - **`hasil_belajar_sesi_orang`:** f/f/f; `calls_in_force_helper` t.
