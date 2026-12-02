@@ -337,3 +337,7 @@ L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), f
      - **S26d, S26e, S27v:** read other students.
      - None asserts her exact result or attempt count. If S21m fails and leaves her retake open, S25 moves a student with an open sitting. That is visible in S21m's own FAIL, which names it.
   - node --check OK, and the tests that read journey.mjs pass (32 passed, 0 failed; CI1B-A01 needs the app). The guard is clean on commit.
+- **Main merged, 06:4xZ** (Bob 04:35Z: branch protection requires the branch up to date. 06:32Z: normal pace, so this runs alongside row 7's runs, which it does not touch). Merge commit `b023fae3` (`git merge --no-ff 9927cfbf`), clean, with no conflicts; the manifest merged on its own.
+  - **What it brings:** 63 commits and 621 files: docs, scripts/guard, CLAUDE.md, the actions-spend workflow header, audit/ci/actions-spend.mjs, selftest/ciwaste and secguard, and the manifest. **Nothing under src or supabase, so 319, 320 and 321 are unchanged.**
+  - **Checks on the merge:** sensitive-scan --tree 0 findings not allowed (29 allowed by the allowlist); lint 0 errors; tsc clean; the whole suite without a stack (CI's synthetic constants set) 624 passed, 0 failed, with the db and app rows needing a stack.
+  - Row 7's green may run on 4e92139e or on the merge: the journey and the product are the same in both. The frozen sha is this merge or later.
