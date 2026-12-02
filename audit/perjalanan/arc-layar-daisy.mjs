@@ -1,6 +1,7 @@
 // AR-C rows 5, 5b and 5c: the recapture for Daisy's judgement (Bob 01:39Z), at 390 and 320 by default, ID. A harness:
 // it records, it does not judge. Each state on a fresh world (muatUlang with its fixtures), on the product at APP_URL.
 //   node audit/perjalanan/arc-layar-daisy.mjs [state …]      (no state: every one)
+//   AUDIT_HALAMAN=02,03,04 limits each state to the pages whose ids start with those prefixes (e.g. Daisy's R5-D/R5-E pages)
 //   dimas-campur       fixture j3-pemetaan-campur: Dimas, Pemetaan Awal 1 of 3, certifying «Lulus.»   01-bab, 02-peta
 //   sinta-belum        the world as loaded: Sinta, certifying «Belum lulus.»                          02-peta
 //   sinta-ulang        fixture w7a: Sinta's retake approved, begun and open                            02-peta
@@ -48,10 +49,12 @@ for (const nama of pilihan) {
       await j.page.goto(`${APP}/masuk`); await pilihBahasa(j);
       await masukEmail(j, D[k.murid]); await lewatiTur(j);
     });
-    for (const [id, jalur] of k.halaman) {
+    const hanya = (process.env.AUDIT_HALAMAN ?? "").split(",").filter(Boolean);
+    for (const [id, jalur] of k.halaman.filter(([id]) => !hanya.length || hanya.some((h) => id.startsWith(h)))) {
       await j.langkah(id, id, async ({ foto, data }) => {
         await j.page.goto(`${APP}${jalur.startsWith("@") ? jalur.slice(1) : `/belajar/${T}${jalur}`}`);
         await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(600);
+        await lewatiTur(j);   // Bob 04:00Z: the first-visit tour dismissed on every page, not only after sign-in
         await foto(id);
         data("words", RAPI(await j.page.locator("main").innerText().catch(() => "")).slice(0, 900));
       });
