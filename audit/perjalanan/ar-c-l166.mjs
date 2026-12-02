@@ -37,8 +37,9 @@ const MULAI = /^(Mulai Uji Penguasaan|Start the Mastery Check)$/i;
 const TANAM = new Set((process.env.AUDIT_L166_TANAM ?? "").split(",").map((x) => x.trim()).filter(Boolean));
 const SUDAH_LULUS = /^(Anda sudah lulus Uji Penguasaan bab ini|You have passed this chapter's Mastery Check)\.?$/i;
 // L1's offer line (Second Eye 08:38Z): [data-kesempatan] «Kesempatan ke-{n} dari {batas} dapat dikerjakan.»
-const KESEMPATAN = /^(Kesempatan ke-2 dari 2 dapat dikerjakan\.|Attempt 2 of 2 (is available|can be taken)\.)$/i;
+const KESEMPATAN = /^(Kesempatan ke-2 dari 2 dapat dikerjakan\.|Attempt 2 of 2 can be taken\.)$/i;
 const LEWAT = /Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini\.|No longer needed: the student passed before using this extra attempt\./i;
+const KESEMPATAN_KATA = /Kesempatan ke-2 dari 2 dapat dikerjakan\.|Attempt 2 of 2 can be taken\./;
 const TIDAK_ADA = /Halaman ini tidak ada|This page does not exist/i;
 const LABEL = ["bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)"];
 let merahSemua = 0;
@@ -205,9 +206,12 @@ async function tawaran(j, T, foto, awalan) {
     await foto(`${awalan}-${nama}`);
     n[nama] = await j.page.locator("main a, main button").filter({ hasText: MULAI }).count();
     if (TIDAK_ADA.test(await teks(j))) n.tidak_ada.push(nama);
+    // /hasil and /lanjut carry the line as [data-kesempatan]; the home's card line and the chapter's step line carry it as
+    // words only (Second Eye 08:38Z), so there it is read from the page's text
     const baris = await j.page.locator("main [data-kesempatan]").allInnerTexts().catch(() => []);
-    n.kesempatan[nama] = baris.map(RAPI).some((x) => KESEMPATAN.test(x));
-    if (nama === "hasil") n.dalamBatas = await j.page.locator("main [data-ulang-dalam-batas]").filter({ hasText: MULAI }).count();
+    n.kesempatan[nama] = baris.map(RAPI).some((x) => KESEMPATAN.test(x))
+      || ((nama === "beranda" || nama === "bab") && KESEMPATAN_KATA.test(await teks(j)));
+    if (nama === "hasil") n.dalamBatas = await j.page.locator("main [data-ulang-dalam-batas] a, main [data-ulang-dalam-batas] button").filter({ hasText: MULAI }).count();
   }
   return n;
 }
