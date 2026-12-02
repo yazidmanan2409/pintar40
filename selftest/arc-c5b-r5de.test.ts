@@ -15,6 +15,7 @@
  *             berlaku. Keterangan tiap bab ada di bawah.» / «No chapter has a result in force yet. Each chapter's state
  *             is below.»), rendered: it leads when no chapter has a verdict and at least one is in a 5b state;
  *             hasilbelajar.belum_ada stays for chapters actually under way.
+ *   Each judge (salahAturan, salahPanel, salahKalimat) has a plant: the behaviour as at 0be7d015, caught.
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -34,6 +35,37 @@ function anak(repoRoot: string, skrip: string): { ok: boolean; out: unknown; err
   let out: unknown = null;
   try { out = JSON.parse(r.stdout); } catch { /* reported by ok */ }
   return { ok: r.status === 0 && out !== null, out, err: (r.stderr || "").split("\n").slice(0, 3).join(" ") };
+}
+
+/** R5-D's rules, judged from what they returned (empty: they hold). Exported for the plant. */
+export function salahAturan(o: Record<string, unknown[]>): string[] {
+  const f: string[] = [];
+  const sama = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+  if (!sama(o.sendiri, ["tp", "TIDAK_DIHITUNG", ["rs"]])) f.push(`a finished chapter not counted, with nothing else waiting, does not lead the home in its state: ${JSON.stringify(o.sendiri)}`);
+  if (!sama(o.tr, ["tr", "TANPA_HASIL_RESMI"])) f.push(`a finished chapter with no official result does not lead the home in its state: ${JSON.stringify(o.tr)}`);
+  if (!sama(o.lain, ["bc", null, ["tp"]])) f.push(`with a lesson under way the ranking is not left alone (W18): ${JSON.stringify(o.lain)}`);
+  if (!sama(o.resmi, [null, null])) f.push(`a finished chapter with a verdict leads the home: ${JSON.stringify(o.resmi)}`);
+  if (!sama(o.habis, [false, false, true, true, false])) f.push(`habisBoleh (5b states, BELUM, none, something waiting) gives ${JSON.stringify(o.habis)}; expected [false,false,true,true,false]`);
+  return f;
+}
+
+/** The lead panel in a 5b state, judged from its rendered HTML (empty: it holds). Exported for the plant. */
+export function salahPanel(nama: string, html: string, judul: string): string[] {
+  const f: string[] = [];
+  const h2 = teks(/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(html)?.[1] ?? "");
+  if (h2 !== kata(judul)) f.push(`${nama}: the panel's heading is «${h2}», not «${kata(judul)}»`);
+  if (!teks(html).includes(kata(`${judul}_arti`))) f.push(`${nama}: the panel does not say «${kata(`${judul}_arti`)}»`);
+  if (!teks(html).includes(kata("siklus.lihat_langkah")) || /pin-primary/.test(html)) f.push(`${nama}: the panel is not «${kata("siklus.lihat_langkah")}» alone (a primary button, or no way to the steps)`);
+  if (teks(html).includes(kata("siklus.di.hasil")) || teks(html).includes("CATATAN")) f.push(`${nama}: the panel still says «${kata("siklus.di.hasil")}» or the chapter's note`);
+  return f;
+}
+
+/** R5-E: Hasil Belajar's lead sentence per case (td, tr, campur: 5b; jalan: only under way), judged (empty: it holds). Exported for the plant. */
+export function salahKalimat(lead: Record<string, string>): string[] {
+  const f: string[] = [];
+  for (const k of ["td", "tr", "campur"]) if (lead[k] !== kata("hasilbelajar.belum_berlaku")) f.push(`${k}: Hasil Belajar leads with «${lead[k]}», not «${kata("hasilbelajar.belum_berlaku")}»`);
+  if (lead.jalan !== kata("hasilbelajar.belum_ada")) f.push(`a chapter only under way: Hasil Belajar leads with «${lead.jalan}», not «${kata("hasilbelajar.belum_ada")}»`);
+  return f;
 }
 
 export const arcC5bR5deTests: SelfTest[] = [
@@ -61,13 +93,12 @@ export const arcC5bR5deTests: SelfTest[] = [
           habis: [m.habisBoleh(false, "TIDAK_DIHITUNG"), m.habisBoleh(false, "TANPA_HASIL_RESMI"), m.habisBoleh(false, "BELUM"), m.habisBoleh(false, null), m.habisBoleh(true, null)],
         }));`);
       if (c.expect(p.ok, `the rules in src/lib/siklus.ts could not be executed (utamaDenganTanpaPutusan, habisBoleh): ${p.err}`)) {
-        const o = p.out as Record<string, unknown[]>;
-        c.expect(JSON.stringify(o.sendiri) === JSON.stringify(["tp", "TIDAK_DIHITUNG", ["rs"]]), `a finished chapter not counted, with nothing else waiting, does not lead the home in its state: ${JSON.stringify(o.sendiri)}`);
-        c.expect(JSON.stringify(o.tr) === JSON.stringify(["tr", "TANPA_HASIL_RESMI"]), `a finished chapter with no official result does not lead the home in its state: ${JSON.stringify(o.tr)}`);
-        c.expect(JSON.stringify(o.lain) === JSON.stringify(["bc", null, ["tp"]]), `with a lesson under way the ranking is not left alone (W18): ${JSON.stringify(o.lain)}`);
-        c.expect(JSON.stringify(o.resmi) === JSON.stringify([null, null]), `a finished chapter with a verdict leads the home: ${JSON.stringify(o.resmi)}`);
-        c.expect(JSON.stringify(o.habis) === JSON.stringify([false, false, true, true, false]), `habisBoleh (5b states, BELUM, none, something waiting) gives ${JSON.stringify(o.habis)}; expected [false,false,true,true,false]`);
+        const f = salahAturan(p.out as Record<string, unknown[]>);
+        c.expect(f.length === 0, f.join("; "));
       }
+      // plant: the rules as at 0be7d015 (peringkat alone, so no lead; the honest end whenever nothing else waits)
+      const tanam = salahAturan({ sendiri: [null, null, ["rs", "tp"]], tr: [null, null], lain: ["bc", null, ["tp"]], resmi: [null, null], habis: [true, true, true, true, false] });
+      c.expect(tanam.length > 0, "plant (the rules as at 0be7d015: no lead for a chapter not counted, siklus.habis beside it) passes the check");
       // (b): PanelLanjut in a 5b state, rendered
       const r = anak(repoRoot, `const P = await import("file://" + process.cwd() + "/src/components/siklus/PanelLanjut.tsx");
         const { createElement: h } = await import("react");
@@ -79,13 +110,13 @@ export const arcC5bR5deTests: SelfTest[] = [
       if (c.expect(r.ok, `PanelLanjut could not be rendered: ${r.err}`)) {
         const o = r.out as { td: string; tr: string };
         for (const [nama, html, judul] of [["TIDAK_DIHITUNG", o.td, "hasil.tidak_dihitung"], ["TANPA_HASIL_RESMI", o.tr, "hasil.tanpa_hasil_resmi"]] as const) {
-          const h2 = teks(/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(html)?.[1] ?? "");
-          c.expect(h2 === kata(judul), `${nama}: the panel's heading is «${h2}», not «${kata(judul)}»`);
-          c.expect(teks(html).includes(kata(`${judul}_arti`)), `${nama}: the panel does not say «${kata(`${judul}_arti`)}»`);
-          c.expect(teks(html).includes(kata("siklus.lihat_langkah")) && !/pin-primary/.test(html), `${nama}: the panel is not «${kata("siklus.lihat_langkah")}» alone (a primary button, or no way to the steps)`);
-          c.expect(!teks(html).includes(kata("siklus.di.hasil")) && !teks(html).includes("CATATAN"), `${nama}: the panel still says «${kata("siklus.di.hasil")}» or the chapter's note`);
+          const f = salahPanel(nama, html, judul);
+          c.expect(f.length === 0, f.join("; "));
         }
       }
+      // plant: the panel as at 0be7d015 for the same chapter («Selesai», its note, «Lihat semua langkah»)
+      const tanamPanel = salahPanel("plant", `<section class="pin-lanjut"><h2>${kata("siklus.di.hasil")}</h2><p data-catatan-bab="">CATATAN</p><div class="pin-actions"><a class="pin-btn" href="/belajar/t1">${kata("siklus.lihat_langkah")}</a></div></section>`, "hasil.tidak_dihitung");
+      c.expect(tanamPanel.length > 0, "plant (the panel as at 0be7d015, «Selesai» for a chapter not counted) passes the check");
       // (d): the two pages draw the honest end only through those rules
       const beranda = kode(readFileSync(join(repoRoot, "src/app/belajar/page.tsx"), "utf8"));
       c.expect(/utamaDenganTanpaPutusan\(\s*peringkat\(kandidat\)/.test(beranda) && /tanpaPutusan=\{tanpaPutusan\}/.test(beranda),
@@ -120,11 +151,12 @@ export const arcC5bR5deTests: SelfTest[] = [
       if (c.expect(r.ok, `KomposisiMurid could not be rendered: ${r.err}`)) {
         const o = r.out as Record<string, string>;
         const lead = (html: string) => teks(/<p[^>]*data-lk-kalimat=""[^>]*>([\s\S]*?)<\/p>/.exec(html)?.[1] ?? "");
-        for (const kasus of ["td", "tr", "campur"]) {
-          c.expect(lead(o[kasus]) === kata("hasilbelajar.belum_berlaku"), `${kasus}: Hasil Belajar leads with «${lead(o[kasus])}», not «${kata("hasilbelajar.belum_berlaku")}»`);
-        }
-        c.expect(lead(o.jalan) === kata("hasilbelajar.belum_ada"), `a chapter only under way: Hasil Belajar leads with «${lead(o.jalan)}», not «${kata("hasilbelajar.belum_ada")}»`);
+        const f = salahKalimat({ td: lead(o.td), tr: lead(o.tr), campur: lead(o.campur), jalan: lead(o.jalan) });
+        c.expect(f.length === 0, f.join("; "));
       }
+      // plant: Hasil Belajar as at 0be7d015 (belum_ada over every case)
+      const ada = kata("hasilbelajar.belum_ada");
+      c.expect(salahKalimat({ td: ada, tr: ada, campur: ada, jalan: ada }).length > 0, "plant (Hasil Belajar as at 0be7d015, «Belum ada bab yang selesai» over a chapter not counted) passes the check");
       return c.verdict("hasilbelajar.belum_berlaku in Daisy's words leads Hasil Belajar when no chapter has a verdict and one is not counted or has no official result; hasilbelajar.belum_ada stays for chapters under way");
     },
   },

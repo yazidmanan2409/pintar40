@@ -4357,12 +4357,12 @@
     {
       "id": "ARC-C5B4",
       "runner": "static",
-      "proves": "AR-C row 5b, Daisy R5-D (ARC-KATA 49477768), red first, selftest/arc-c5b-r5de.test.ts executes utamaDenganTanpaPutusan and habisBoleh (src/lib/siklus.ts), reads the rendered PanelLanjut and the source of the home and «Apa berikutnya»: a finished chapter not counted (or with no official result) leads the home when nothing else does, with its heading, its meaning and «Lihat semua langkah» alone; siklus.habis is never drawn beside a 5b state"
+      "proves": "AR-C row 5b, Daisy R5-D (ARC-KATA 49477768), red first, selftest/arc-c5b-r5de.test.ts executes utamaDenganTanpaPutusan and habisBoleh (src/lib/siklus.ts), reads the rendered PanelLanjut and the source of the home and «Apa berikutnya»: a finished chapter not counted (or with no official result) leads the home when nothing else does, with its heading, its meaning and «Lihat semua langkah» alone; siklus.habis is never drawn beside a 5b state; plants (the rules and the panel as at 0be7d015) are caught"
     },
     {
       "id": "ARC-C5B5",
       "runner": "static",
-      "proves": "AR-C row 5b, Daisy R5-E (ARC-KATA 49477768), red first, selftest/arc-c5b-r5de.test.ts reads the copy table (hasilbelajar.belum_berlaku in Daisy's words) and the rendered KomposisiMurid: the new key leads Hasil Belajar when no chapter has a verdict and one is in a 5b state; hasilbelajar.belum_ada stays for chapters under way"
+      "proves": "AR-C row 5b, Daisy R5-E (ARC-KATA 49477768), red first, selftest/arc-c5b-r5de.test.ts reads the copy table (hasilbelajar.belum_berlaku in Daisy's words) and the rendered KomposisiMurid: the new key leads Hasil Belajar when no chapter has a verdict and one is in a 5b state; hasilbelajar.belum_ada stays for chapters under way; a plant (Hasil Belajar as at 0be7d015) is caught"
     },
     {
       "id": "ARC-C5C1",
