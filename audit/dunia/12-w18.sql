@@ -128,7 +128,11 @@ begin
   -- (12b-w18-pindah.sql, its own transaction: one transaction gives every sitting the same now(), and «the latest
   -- sitting» would then be decided by a random id)
   perform dunia.duduk('w18.murid10', (r2 ->> 'pa')::uuid);
-  perform dunia.simpan('w18.sesi_pindah_lama', dunia.duduk('w18.murid10', (r2 ->> 'up')::uuid)::text);
+  -- L-166 (the owner, 2 Dec 07:43Z; migration 322): no voluntary retake after a pass, so his first sitting in 8R is
+  -- BELOW the target (both questions wrong), and his second, in 8Q, is the retake within the limit (2) that L-166 allows
+  -- without approval. Was: the first sitting all right, which 322 now refuses to sit again (PASSED_IN_FORCE)
+  perform dunia.simpan('w18.sesi_pindah_lama', dunia.duduk('w18.murid10', (r2 ->> 'up')::uuid,
+                                                          array['Satuan gaya adalah?', 'Gaya dapat mengubah?'])::text);
   for n in 1..9 loop
     perform dunia.duduk('w18.murid' || n, (r2 ->> 'pa')::uuid);
     perform dunia.duduk('w18.murid' || n, (r2 ->> 'up')::uuid);
