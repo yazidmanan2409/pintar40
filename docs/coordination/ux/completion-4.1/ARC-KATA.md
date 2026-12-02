@@ -797,3 +797,13 @@ On the learner's result page, each state below replaces the verdict banner, the 
 - It's true, it's calm, and it doesn't call a passed learner «done with learning». The lessons stay open.
 - The chapter page needs nothing new: «Peta bacaan Anda» simply isn't drawn there, as for Hana.
 - **Word check:** kata-terlarang v3.3 gives 0 hits.
+
+## Atur: an untimed sitting with no scheduled close (the audit builder via Bob, 01:22Z), 2 Dec 01:28Z
+
+- **Silence isn't acceptable.** A teacher who opens «Atur» to add time and finds nothing about time doesn't know whether the sitting has no limit or the page is missing something.
+- **The fix:** say what is true.
+- **New key `atur.tanpa_batas_polos`**, in the same place, drawn when the sitting is untimed and has no close:
+  - ID: «Tanpa batas waktu»
+  - EN: «No time limit»
+- `atur.tanpa_batas` («… · jadwal ditutup {tanggal}») stays for the case with a close. Neither shows «Tambah waktu».
+- **Word check:** kata-terlarang v3.3 gives 0 hits.
