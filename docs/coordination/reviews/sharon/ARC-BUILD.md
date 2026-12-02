@@ -1313,7 +1313,14 @@ select p.proname,
   - For another mode's assignment, read through `percobaan_saya` or `daftar_pengerjaan`, the bound compares against that mode's result time.
   - Please confirm this is intended, or restrict the bound to `d.mode = 'POST_TEST'`. A case either way.
 - **Lint and tsc:** not run by me (no dependencies installed here). **Required: ci green, from the API, on the final head.**
-- **Still open:** the Z-K01 acknowledgement by the audit builder (iii); CI from the API on the final head.
+- ~~**Still open:** the Z-K01 acknowledgement by the audit builder (iii); CI from the API on the final head.~~
+- *(~10:05Z)* **Z-K01 conditions (i)–(iii): MET.**
+  - (iii) Z-UX acknowledged in writing (09:14Z to Second Eye, 09:42Z to me).
+  - I read the d458de39 diff myself:
+    - (a) Z-K01-03 asserts `antrean === "none"` explicitly for both learner (ii→right) and the untouched sitting. Nothing is skipped or removed.
+    - (b) Z-K01-01 changes only the fixture (the original's mastery set to 0.3); D11's assertion is untouched.
+    - (c) `selftest/arc-l166-izin.test.ts:226–228`: 14d asserts queue 0, approve and decline refused PASSED_IN_FORCE, and may_start refused PASSED_IN_FORCE. It runs in the suite (:250).
+- **Still open:** 322-G1 (a new sha); Q-322-1; ci green from the API on the final head.
 
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
