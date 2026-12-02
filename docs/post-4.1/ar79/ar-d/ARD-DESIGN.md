@@ -1,0 +1,97 @@
+# AR-D · «Menunggu Anda»: one count per person over every decision they own (C-4) — design record
+
+Second Eye, 2 Dec 06:40Z. For Sharon (authority and the confidentiality of counts) and Daisy (words, ARD-KATA `5de9a6f8`). **No code until AR-C merges**; then on `ar79/ar-d` from that main. Committed on ar79/ar-c (2 Dec), so ar79/ar-d starts from it once AR-C merges.
+
+Findings: L-45, L-58, L-69, L-83; R-2 rides along. The inventory was read on ar79/ar-c (migrations up to 321); every citation is the latest definition.
+
+## 1 · The decisions people own today (the inventory)
+
+| Kind | Pending marker | Owner, by the act's own authority check | Counted today by a «nothing waits» line? |
+|---|---|---|---|
+| A · held sitting (resume or close) | a sitting frozen by a suspension (`ditahan_sejak`) | CAN_MANAGE_SITTINGS over the place; blocked while the account is suspended (`pengerjaan_ditahan_periksa`, 20270114100000:704) | no: per-learner panel on «Siapa» only |
+| B · continue on another device | `assessment_sessions.lanjut_diminta_pada` (Uji Penguasaan) | CAN_MANAGE_SITTINGS (`izinkan_lanjut`, 20270121240000:146) | no: said only on that learner's «Siapa» panel row («minta lanjut», pengerjaan-tampil.ts:95), with the «Izinkan lanjut» act (pengerjaan-aksi.ts:118). Nothing above that panel counts it: this is L-45 (the learner is told it «tampil di daftar kelas guru Anda») |
+| C · extra attempt | `attempt_requests.status='PENDING'` | CAN_REVIEW_INTEGRITY over the class; never the requester, the learner or SYSTEM_ADMIN (`boleh_putuskan_percobaan`, 20270114100000:831) | no: a separate line above Pim-A (L-58) |
+| D · management decision | `management_decisions.state <> 'DECIDED'` | HoD or dean over the node; **not whoever referred it** (20261205100000:41) | Pim-A, but **over-counts** one case: `menunggu()` (pimpinan-kontrak.ts:240) is «not DECIDED», so it includes the reader's own open INTEGRITY_REFERRAL, which `menungguOrangLain` (:150) says they cannot decide |
+| E · answer-key correction | `key_corrections.status='PENDING'` | `koreksi_penegas`, not the proposer (20270115110000:123, 674) | no: Studio home has no bucket; /studio/tinjau's empty line checks packages only (L-69) |
+| F · integrity observation | `integrity_signal_decided` false | CAN_REVIEW_INTEGRITY over the sitting (`boleh_atas_sesi`) | no: only /studio/integritas. **A fourth C-4 sighting**, not in the findings: Studio home and Pim-A say nothing waits while observations do |
+| G · content review, H · release step, I · question health | Studio buckets | CAN_REVIEW (not the author), CAN_FREEZE/PUBLISH, CAN_REVIEW_QUESTION_HEALTH | yes, Studio home |
+| J · certificate review, K · incoming transfer, L · account request, M · provisioning to-dos | various | CAN_PUBLISH; CAN_AUTHORIZE_TRANSFER; SYSTEM_ADMIN; CAN_PROVISION_PEOPLE | Konfigurasi's «Yang menunggu», which has **no empty line**: hidden when nothing waits, so no false claim |
+
+**Daisy's question:** there is no retake decision of the teacher's. The teacher only requests one, and the approver decides. After a decision nothing waits on the teacher: an approved attempt is the learner's to start. So `menunggu.guru.ulang` has nothing behind it. Proposal: drop it. A teacher who is also an approver sees kind C under their approver block. The teacher's two real kinds are A (`menunggu.guru.lepas`) and B (`menunggu.guru.lanjut`).
+
+## 2 · Authority: one read, the act's own predicates
+
+`menunggu_saya()` is SECURITY DEFINER and stable, keyed on the caller (`auth.uid()`). It takes no person parameter and returns one row per kind with n > 0: `(jenis, n, tertua timestamptz, lingkup)`.
+- **Each kind is counted with the same predicate that authorises its act:** `boleh_putuskan_percobaan`, the management scope minus own referrals, `koreksi_penegas` minus own proposals, CAN_MANAGE_SITTINGS over the place for A and B, and `boleh_atas_sesi` for F. So a count can never exceed what the person may act on, and a person never sees a count for a kind they don't own.
+- **Counts only:** no names, no reasons, no ids. `tertua` orders the rows (Daisy: the longest wait first) and is never shown.
+- **The working-context school** filters it, as Pim-A does today.
+- **One registry row** in `client_rpc_registry`, which `preflight:rpc` checks.
+- The page links go to the existing queues, which keep their own authorisation.
+
+Why one function and not per-page counts: C-4 recurred three times because each page counted its own subset. A static test pins that every «Menunggu Anda» block and every `menunggu.kosong` draws from `menunggu_saya()` alone. A sweep fails on any other empty-line condition near those keys.
+
+**Fix carried with it:** Pim-A's count stops including the reader's own open integrity referral (kind D). The function's predicate excludes it, and the page's list keeps showing it as «waiting for others».
+
+## 3 · Where it is drawn (each surface shows the kinds acted on there; the empty line only when all of them are 0)
+
+| Surface | Kinds | Replaces |
+|---|---|---|
+| /mengajar, above «Layak dikerjakan lebih dulu» (L-45) | A, B; and C, D, E, F if the person also owns them (one block per person, Daisy §1) | `mengajar.layak.kosong` retired. The suggestion card stays below and never stands in for the block |
+| /pimpinan Bagian A (L-58) | C, D, E, F | the separate kesempatan line and `pimpinan.menunggu.*` count all kinds |
+| Studio home, and the /studio/tinjau empty line (L-69) | E, F, G, H, I | Studio's empty line counts E and F too |
+| Konfigurasi «Yang menunggu» | unchanged (J–M); no false claim today | out of AR-D, noted for AR-H |
+
+**Kinds A and B are reached where they are already acted on.** The «Menunggu Anda» row links to the class's «Siapa» panel, where the learner's row already says «ditahan» or «minta lanjut» with its act. The row needs one thing the panel lacks: a way to land on the right class and assessment when there are several, by linking to the oldest one. Daisy words the two rows.
+
+## 4 · R-2 (/mengajar and /mengajar/[kelas])
+
+- **Today:** /mengajar lists a running assessment two or three times. It appears in the class row's meta line, again under «berjalan» with a bare date, and a third time in the f1 note. /mengajar/[kelas] lists it once, also with a bare date.
+- **Proposal:** each running assessment is listed once, in the «berjalan» list. Its dates use Daisy's `mengajar.berjalan.dibuka`, `.ditutup` and `.tanpa_tutup`. The class row's meta line keeps the count only. The f1 note («Lihat murid yang belum mengumpulkan») becomes that row's action, not a separate mention.
+- A Uji Cepat's title already carries its opening time. The listing then takes no second «dibuka».
+
+## 5 · L-83 (the package head)
+
+`studio.state.explain.ACTION_REQUIRED` names the step (Daisy §5). The plan's line also asks for «counts waiting AI drafts, with L-143». Daisy's words don't carry a count, so I propose the step name only in AR-D. The draft count rides with L-143. **Bob to confirm.**
+
+## 6 · Red first (static where it proves the point; db for the counts; journey for the surfaces)
+
+- **db (each case rolled back):** for each kind, the owner's count is 1 and a non-owner's is 0 (the proposer, the requester, the referrer and the learner included). An unrelated school's item counts 0. Plants: the own-referral exclusion removed; the proposer exclusion removed.
+- **static:** every block and empty line reads `menunggu_saya` only; `mengajar.layak.kosong` is gone; R-2's single listing with labelled dates (rendered).
+- **journey (the audit builder):** a continue request, a retake request and a correction each appear in their owner's block, and the empty line is absent while any waits (plan §3). R-2 at 1280, 390 and 320.
+
+## 7 · Questions
+
+1. **Sharon:**
+   - Is the authority/confidentiality shape right: a caller-keyed definer function, counts only, each kind on its act's predicate?
+   - Should kind F be in AR-D? It is the same C-4 fault, outside the four findings.
+   - Is anything about kind A's count (held because of a suspension) more than a teacher may know? The per-learner panel already shows «ditahan».
+2. **Daisy:**
+   - Dropping `menunggu.guru.ulang`.
+   - Words for kind F's row, and for kind B's row and its «Siapa» action.
+   - «berjalan» as R-2's one listing.
+3. **Bob:** L-83's draft count (§5); F's scope; Konfigurasi left as is.
+
+## 8 · Decided (2 Dec)
+
+**Bob (06:38Z), placements:**
+1. **The teacher's «retake requests»: dropped.** The model has no teacher decision there: the teacher requests and the approver decides. «Menunggu Anda» lists the decisions the reader owns, so a teacher's own pending request is not one. This is recorded as the correction of a plan error, not a scope change. If Daisy wants a teacher to see the status of their own requests, that is a separate line, not part of the count.
+2. **Integrity observations (kind F): IN AR-D,** for whoever owns the review (CAN_REVIEW_INTEGRITY). This is C-4's authority, every decision a person owns. It is a count only: no learner, no reason, nothing for anyone without the capability. Had Sharon found it could not be done cleanly within AR-D's size, it would have moved to AR-E, named.
+3. **L-83:** the step's name goes in AR-D, in Daisy's words. The count of waiting AI drafts goes with L-143 in AR-E. Both batches' records name it.
+4. **Konfigurasi's «Yang menunggu»** has no empty line, so it makes no false claim. It goes to AR-H.
+
+**Sharon (06:36Z and 06:39Z, ARD-PREREVIEW-CONDITIONS.md on her branch): APPROVED in shape, with D-1 to D-6.**
+- (a) Yes to the shape. (b) F is in, counted on `boleh_atas_sesi(CAN_REVIEW_INTEGRITY)` only, never with a reason (L-134). (c) A may be counted, but not while the learner is suspended (D-3).
+- **D-1:** A and B count exactly the rows that `daftar_pengerjaan` and «Siapa» list for the reader, with the professional-learning exclusion and the class or place scope. Pinned: a professional sitting held in the class counts 0.
+- **D-2:** the working school is resolved server-side, never passed as a parameter. `lingkup` is only the reader's own scope. `tertua` is for ordering and is never rendered.
+- **D-3:** count only what the act would accept from this reader now: no own request, own proposal or own referral, and no suspended learner. Pinned per kind.
+- **D-4:** the columns are exactly `(jenis, n, tertua, lingkup)`, with no ids, names or reasons. Asserted.
+- **D-5:** one plant per kind that widens its predicate to role-only, each caught. Plus the professional (D-1) and suspended (D-3) cases.
+- **D-6:** ADR-0021 grants with ONE registry row (STAFF/CAPABILITY); the migration sha to Sharon; red first; a caller sweep; the Pim-A own-referral fix pinned; lint.
+- Her earlier general conditions (1–6) are met by D-1 to D-6. In particular: read the existing queue's own predicate, preferably the queue RPC itself; and professional learning is excluded from the same source rows as the queue, not just the same gate.
+
+**Daisy (06:42Z, ARD-KATA 1281d695):**
+- `menunggu.guru.ulang` dropped. The teacher's two kinds are `lepas` and `lanjut`, each linking to the oldest one's «Siapa» panel. A teacher who is also an approver sees retakes in their approver rows.
+- Kind F's row: `menunggu.integritas` «{n} catatan integritas menunggu tinjauan Anda» / «{n} integrity notes waiting for your review». It is a count and names no learner. `studio.integritas.kosong` shows only when it is 0. Whether it appears on /pimpinan is Sharon's to confirm.
+- R-2: «berjalan» is the one listing. The class row keeps the count, with «Lihat murid yang belum mengumpulkan» as its action. A Uji Cepat has no second «dibuka», but it still carries «jadwal ditutup …» or «tanpa jadwal tutup».
+
+**Open before code:** Sharon to confirm F's row on /pimpinan (Daisy's question). Code starts on ar79/ar-d from main once AR-C has merged.

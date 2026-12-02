@@ -361,3 +361,17 @@ L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), f
 6. **The PR:** none exists for ar79/ar-c (AR-A and AR-B had #36 and #40). It must be open before any dispatch, so its `mergeable_state` can be read. **Bob to say who opens it.**
 7. **Acceptance runs once:** on Bob's «settled», the PR's ci and one journeys dispatch on the exact sha, and no push while they run.
 8. **Measures** are recorded after acceptance.
+
+## 2 Dec, 06:4xZ: row 7's fourth round, Daisy's EN fix, the AR-D record
+
+- **Row 7, red and green runs 4 (the audit builder: red 05:25–05:53Z, green 05:56–06:23Z): neither counts.** The current-teacher read worked. Two harness faults:
+  - **S21k FAIL on both:** «Atur» offered no «Minta satu kesempatan lagi», and the product was right to refuse. The request needs her attempts used up (`tindakanUntuk`: percobaan_terpakai >= batas_percobaan, the same rule on main and AR-C). She had used 1 of 2 (attempt_limit 2).
+    - Fix (Sharon 06:42Z: through the product, as the real roles; no SQL write to her sittings or attempt_limit; the rule untouched): before the request, she sits the attempts she has left herself, by clicks («Mulai Uji Penguasaan», `jawab` with none right), until `percobaan_terpakai` reaches the limit. The limit, the count and her finished sittings are only read.
+    - S21l now reads the ordinals from her finished count: the open attempt is n+1 over the result of attempt n, and the teacher's «in force» is attempt n.
+  - **S22b FAIL on green only:** the line now reads «Eka Murid Belum lulus · 50% (target 60%)» (AR-C's one verdict word, ARC-KATA §1). The old check looked for «di bawah target».
+    - Fix: the exact AR-C line is asserted (Sharon: not a looser regex). On red, main's old line fails it, which is AR-C's own change showing.
+  - Code: `3be9744b`. node --check OK.
+- **Daisy's EN fix (ARC-KATA c8a39229, before the freeze):** mengajar.murid1.tujuan_arti_dihitung says «student», the glossary's EN word, not «learner». The ID is unchanged.
+  - Red: `19848d9a`, ARC-C212 with her words FAILED on the old copy.
+  - Fix: `8c97c458`. Green there: ARC-C212, every ARC-C2 test that runs without a stack, B5C-*-K01, ARC-K01 and ARC-K02.
+- **The AR-D design record** is at docs/post-4.1/ar79/ar-d/ARD-DESIGN.md: Bob's placements (06:38Z), Sharon's APPROVED in shape with D-1 to D-6, and Daisy's words. It is committed here so ar79/ar-d starts from it once AR-C merges. No AR-D code.
