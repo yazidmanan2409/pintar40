@@ -4355,6 +4355,11 @@
       "proves": "AR-C row 5, Daisy after R5-B and R5-C (22:05Z), red first, selftest/arc-c5.test.ts reads the copy table (map.kosong in her ID and EN words) and the source of /peta (src/app/belajar/[tugas]/peta/page.tsx): map.kosong drawn once, only when neither the Pemetaan Awal block (adaPetaAwal) nor the Uji Penguasaan block (adaSaranUji) draws; the lesson link stays; a plant is caught"
     },
     {
+      "id": "ARC-C5C1",
+      "runner": "static",
+      "proves": "AR-C row 5c (Daisy, ARC-KATA 1367341f), red first, selftest/arc-c5c.test.ts reads the copy table (atur.tanpa_batas_polos «Tanpa batas waktu» / «No time limit») and the source of AturPengerjaan (src/components/mengajar/AturPengerjaan.tsx): the new key drawn once, only for an open untimed sitting with no close (no tenggat); atur.tanpa_batas kept for the case with a close; a plant (the panel as at 1d8978db) is caught"
+    },
+    {
       "id": "ARC-C5B1",
       "runner": "static",
       "proves": "AR-C row 5b (C-R5-1; Sharon D5B-2), red first, selftest/arc-c5b.test.ts executes session_outcome as the learner on her own Uji Penguasaan, each case rolled back: official reads as before plus keadaan RESMI; set aside by an integrity review (sesi_disisihkan_bagi_saya, asked first) reads exactly {diagnostik:false, keadaan:TIDAK_DIHITUNG, percobaan_ke}; outside official_sessions reads exactly {diagnostik:false, keadaan:TANPA_HASIL_RESMI, percobaan_ke}; the same sitting in a school declared is_synthetic keeps its verdict (Sharon's ruling (a)); the branch sits after the Pemetaan Awal's return; plants (the set-aside question removed, a verdict key added, the is_synthetic clause dropped) are caught"
