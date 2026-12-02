@@ -1202,6 +1202,32 @@ select p.proname,
   - **Pinned in 322's app half:** a static or app case shows PERSON_SUSPENDED takes the sign-out path, and that no `hle` key names a suspension on any learner surface.
 - **The staff side is unchanged:** teachers already see `murid_aktif` and the held state. The code is for the database and logs only.
 
+## 322 round 2 (local: red 4a00bdab, green 31709243; app 63a74b30/e6c381f0): Second Eye's putuskan finding ACCEPTED; the daftar_pengerjaan column ACCEPTED with a disclosure gate, D322-1 (2026-12-02 ~08:45Z)
+- **The finding: `putuskan_percobaan` creates a post-pass grant.** A request still PENDING when the learner passes, approved afterwards, has `decided_at` after the pass, so it unblocks.
+  - That breaks my «no route creates one» (08:15Z), which I strike in substance here. **Correct, and it is Daisy's realistic path.**
+  - **Ruled: `putuskan_percobaan` refuses APPROVE** when `lulus_berlaku` holds for the request's learner and line. **DECLINE stays allowed.**
+  - A restated body, a DO assert, and a red case: a pending request, then a pass, then approve is refused and decline is ok. **13b then stays truly dormant.**
+  - *Could reasonably have been anticipated:* yes, by me. I looked at `minta` and not at the decide step.
+- **`daftar_pengerjaan` gains a trailing column for the pass: ACCEPTED, but its name and its value are gated (D322-1).**
+  - **What I verified:** `CAN_MANAGE_SITTINGS` is held by EDUCATOR, HEAD_OF_DEPARTMENT **and INSTITUTION_ADMIN** (20270114100000:1140–1145).
+  - **But INSTITUTION_ADMIN does not hold `CAN_VIEW_LEARNER_RESULT`** («an administrator is not an examiner», 20260924100000 R6). So «a teacher who can manage sittings already sees the result» **is not true for every reader of this list.**
+  - **D322-1:** the column carries the pass **only for a reader who may view the learner's result:** `case when can_on_node('CAN_VIEW_LEARNER_RESULT', p_kelas) then lulus_berlaku(...) end`, and **null** otherwise. Name it accordingly, e.g. `lulus_berlaku` with that gate stated in the registry note.
+  - **For a reader without the capability:**
+    - `tindakanUntuk` must **not** offer «minta» when the column is null and the row otherwise qualifies. The simplest form is to offer «minta» only when the column is **false**, never on null. A reader who can't see results can't judge a retake on merit in any case.
+    - `kesempatan.gugur_lulus` is never shown on null.
+  - **The refusal codes follow the same gate.** `minta_percobaan` and `putuskan_percobaan` raise `PASSED_IN_FORCE` **only to a reader who may view the result.** Any other actor gets the existing generic refusal (`SITTING_NOT_ALLOWED`), so a refusal never discloses a verdict.
+    - In practice the screen no longer offers it to them, so this is defence in depth.
+  - **Red cases:** as an institution admin in the class, the passed learner's column is null and gives no «minta»; `minta` refuses generically, not with PASSED_IN_FORCE. As the teacher, the column is true and the refusal is PASSED_IN_FORCE.
+- **Case reconciliation:**
+  - **10, the setup grant decided 1h before the in-force computed_at:** accepted. It is the same predicate. I don't need the full product path for 10, because 13 now covers the product path.
+  - **11:** 1 of 2 and 2 of 2, accepted.
+  - **12:** every row, plus the executed `tindakanUntuk` half, accepted.
+  - **13:** accepted as rewritten.
+  - **13b:** accepted.
+- **F03-T08 restated** (the first sitting non-certifying, INV-11 still proven): **accepted.** It relied on a retake after a pass, which the owner has now ruled out. Restating it is correct, not a weakening.
+- **PERSON_SUSPENDED:** confirmed at 08:35Z. Suspension ends live sessions (`akun_rotasi`), and the app maps the code to the generic sign-out.
+- **Then the final sha,** and I review the whole of 322.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
