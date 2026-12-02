@@ -95,7 +95,9 @@ export const arcL166Tests: SelfTest[] = [
         `posisi with { ulang } is ${JSON.stringify(dengan)}; expected PENGUASAAN «ulang», not finished, with a start`);
       c.expect(tanpa.langkah === "HASIL" && tanpa.selesai === true, `posisi without { ulang } moved from HASIL: ${JSON.stringify(tanpa)}`);
       const judul = siklus.statusKey(dengan), baris = siklus.barisLangkah(dengan, true);
-      c.expect(judul !== siklus.statusKey({ ...dengan, penguasaan: "siap" } as siklus.Posisi) && ada(judul), `the «ulang» step's heading is «${judul}», not its own key with copy in ID and EN`);
+      // RESTATED (Daisy, ARC-KATA: the «ulang» step reuses siklus.di.penguasaan, no new heading; ARC-L1665 pins it): the
+      // heading was required to be a key of its own; it is now the ready step's own, with copy in ID and EN
+      c.expect(judul === "siklus.di.penguasaan" && ada(judul), `the «ulang» step's heading is «${judul}», not siklus.di.penguasaan with copy in ID and EN`);
       c.expect(!!baris && ada(baris), `the «ulang» step's card line is «${baris}», not a key with copy in ID and EN`);
       return c.verdict("a within-limit attempt is offered only when the latest is finished, not passed and not set aside, no approval waits and the database says yes; posisi gives it its own step with a start; both plants are caught");
     },
@@ -106,11 +108,15 @@ export const arcL166Tests: SelfTest[] = [
       const c = new Checks();
       const baca = (f: string) => { try { return kode(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
       const lib = baca("src/lib/pengerjaan.ts");
-      c.expect(/export async function ulangDalamBatas\(/.test(lib) && /\borientation\(|assessment_orientation/.test(lib.slice(lib.indexOf("export async function ulangDalamBatas("))) && /perluCekUlang\(/.test(lib),
-        "src/lib/pengerjaan.ts has no ulangDalamBatas that asks perluCekUlang and then the database (assessment_orientation)");
+      // RESTATED (Sharon 08:08Z, L166-1 as accepted): the database's answer is may_start_assessment's own `ok`, not
+      // whether assessment_orientation answered (ARC-L1665 pins the order)
+      c.expect(/export async function ulangDalamBatas\(/.test(lib) && /may_start_assessment/.test(lib.slice(lib.indexOf("export async function ulangDalamBatas("))) && /perluCekUlang\(/.test(lib),
+        "src/lib/pengerjaan.ts has no ulangDalamBatas that asks perluCekUlang and then the database (may_start_assessment)");
       for (const f of PERMUKAAN) c.expect(/\bulangDalamBatas\(/.test(baca(f)), `${f} does not read ulangDalamBatas(`);
       const peng = baca("src/app/belajar/[tugas]/penguasaan/page.tsx");
-      c.expect(/if \(state\.post_status === "FINALIZED" && !sekaliLagi && !ulang\) redirect\(`\/belajar\/\$\{tugas\}\/hasil`\)/.test(peng) && /sesi=\{sekaliLagi \|\| ulang \? null : state\.post_session\}/.test(peng),
+      // RESTATED (Daisy 07:56Z (a), ARC-L1666): the finished-and-not-offered branch is a block now (a pass in force draws
+      // its own state before the redirect), so the guard is read without its body
+      c.expect(/if \(state\.post_status === "FINALIZED" && !sekaliLagi && !ulang\)/.test(peng) && /sesi=\{sekaliLagi \|\| ulang \? null : state\.post_session\}/.test(peng),
         "/penguasaan still redirects a finished sitting with an attempt left, or reopens the finished sitting instead of starting a new one");
       for (const f of ["src/app/belajar/[tugas]/hasil/page.tsx", "src/app/belajar/[tugas]/lanjut/page.tsx"]) {
         c.expect(/data-ulang-dalam-batas=""[\s\S]{0,400}href=\{`\/belajar\/\$\{tugas\}\/penguasaan`\}/.test(baca(f)), `${f} draws no «Mulai Uji Penguasaan» under [data-ulang-dalam-batas]`);

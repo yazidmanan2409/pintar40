@@ -1,0 +1,151 @@
+/**
+ * AR-79 · AR-C, L-166, the app side finished to Daisy's words (ARC-KATA: kesempatan_tersedia; after a pass, ux-1
+ * `1b36047c`, 07:56Z) and Sharon's L166-1 as accepted 08:08Z (ulangDalamBatas reads may_start_assessment(post).ok
+ * directly; /penguasaan names the refusal in Daisy's words).
+ *
+ *   ARC-L1665  the offer's words and its one source:
+ *              - siklus.kartu.kesempatan_tersedia, word for word in ID and EN; the provisional keys
+ *                (siklus.di.penguasaan_ulang, siklus.kartu.ulang_dalam_batas, hasil.ulang_dalam_batas) gone from the
+ *                copy table and from src;
+ *              - the «ulang» step's heading is siklus.di.penguasaan (Daisy: no new heading) and its line
+ *                kesempatan_tersedia;
+ *              - kalimatKesempatan (pure, executed) fills {n} and {batas}, and says nothing when either is unknown (a
+ *                limit of null has no «dari»; Daisy's null-limit words are pending);
+ *              - ulangDalamBatas asks may_start_assessment and decides on its `ok`, not on whether the orientation
+ *                answered (the orientation also answers a maintenance refusal); the numbers it hands back are the
+ *                orientation's, read only once the offer is decided;
+ *              - the result page (both branches), «Apa berikutnya», HasilBersertifikasi, the chapter page and the home
+ *                each draw the line through kalimatKesempatan.
+ *              Plant: a kalimatKesempatan that writes «dari null» is caught.
+ *   ARC-L1666  after a pass (Daisy's (a); the owner 07:43Z):
+ *              - siklus.di.penguasaan_sudah_lulus, its _arti and siklus.aksi.pelajaran_buka, word for word in ID and EN;
+ *              - /penguasaan, finished with nothing offered, asks may_start and on PASSED_IN_FORCE draws SudahLulus,
+ *                not a redirect; SudahLulus has the heading (focus moved to it: FokusAwal, data-fokus-awal), the
+ *                meaning, «Buka pelajaran bab ini» to the chapter and «Lihat hasil» as secondary, and no start of any
+ *                kind (no PermukaanAsesmen, no form, no siklus.aksi.penguasaan, no siklus.di.penguasaan);
+ *              - the start action maps the database's PASSED_IN_FORCE refusal (a stale «Mulai») back to the page, so
+ *                it lands on the same state, never on an error.
+ *              Plant: a SudahLulus that offers «Mulai Uji Penguasaan» is caught.
+ *   The must-nots on /hasil, the chapter page, the home and «Apa berikutnya» after a pass are ARC-L1661's executed rule
+ *   (bolehUlangDalamBatas is false at LULUS and CAPAI whatever the database says; its plant «offered after a pass»).
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { Checks, type SelfTest } from "./lib";
+import { t, type HleEvent } from "../src/lib/hle";
+import * as siklus from "../src/lib/siklus";
+
+const kode = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
+const kata = (k: string, locale: "id" | "en") => t(k as HleEvent, "learner", { locale });
+const TANPA = "(no copy)";
+const ada = (k: string) => (["id", "en"] as const).every((l) => { const w = kata(k, l); return !!w && w !== TANPA && w !== k && w !== "—"; });
+
+const PERSIS: Record<string, [string, string]> = {
+  "siklus.kartu.kesempatan_tersedia": ["Kesempatan ke-{n} dari {batas} dapat dikerjakan.", "Attempt {n} of {batas} can be taken."],
+  "siklus.di.penguasaan_sudah_lulus": ["Anda sudah lulus Uji Penguasaan bab ini", "You have passed this chapter's Mastery Check"],
+  "siklus.di.penguasaan_sudah_lulus_arti": ["Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran bab ini dan latihannya tetap terbuka untuk Anda.", "A Mastery Check you have passed isn't taken again. This chapter's lessons and their practice stay open to you."],
+  "siklus.aksi.pelajaran_buka": ["Buka pelajaran bab ini", "Open this chapter's lessons"],
+};
+const SEMENTARA = ["siklus.di.penguasaan_ulang", "siklus.kartu.ulang_dalam_batas", "hasil.ulang_dalam_batas"];
+
+type Kesempatan = { n: number | null; batas: number | null } | null | undefined;
+type FnKalimat = (teks: string, k: Kesempatan, angka?: (x: number) => string) => string | null;
+
+/** The faults of a kalimatKesempatan (empty: it holds). Exported for the plant. */
+export function salahKalimat(f: FnKalimat | undefined): string[] {
+  if (typeof f !== "function") return ["siklus.kalimatKesempatan is missing"];
+  const out: string[] = [];
+  const teks = PERSIS["siklus.kartu.kesempatan_tersedia"][0];
+  const a = f(teks, { n: 2, batas: 3 });
+  if (a !== "Kesempatan ke-2 dari 3 dapat dikerjakan.") out.push(`{n:2,batas:3} gives «${a}»`);
+  for (const k of [{ n: 2, batas: null }, { n: null, batas: 3 }, null, undefined] as Kesempatan[]) {
+    const b = f(teks, k);
+    if (b !== null) out.push(`${JSON.stringify(k) ?? "undefined"} gives «${b}», expected nothing`);
+  }
+  const c = f(teks, { n: 2, batas: 3 }, (x) => `#${x}`);
+  if (c !== "Kesempatan ke-#2 dari #3 dapat dikerjakan.") out.push(`the numbers are not written by the locale's own formatter: «${c}»`);
+  return out;
+}
+
+/** The faults of SudahLulus's source (empty: it holds). Exported for the plant. */
+export function salahSudahLulus(src: string): string[] {
+  const s = kode(src), out: string[] = [];
+  for (const k of ["siklus.di.penguasaan_sudah_lulus", "siklus.di.penguasaan_sudah_lulus_arti", "siklus.aksi.pelajaran_buka", "siklus.aksi.hasil"]) {
+    if (!s.includes(`"${k}"`)) out.push(`does not say ${k}`);
+  }
+  if (!/data-sudah-lulus=""/.test(s)) out.push("has no [data-sudah-lulus]");
+  if (!/<h1[^>]*data-fokus-awal=""[^>]*tabIndex=\{-1\}[^>]*>\s*\{s\("siklus\.di\.penguasaan_sudah_lulus"\)\}/.test(s) || !/<FokusAwal \/>/.test(s)) out.push("focus is not moved to its heading (h1 data-fokus-awal tabIndex -1, FokusAwal)");
+  if (!/className="pin-btn pin-primary" href=\{`\/belajar\/\$\{tugas\}`\}>\{s\("siklus\.aksi\.pelajaran_buka"\)\}/.test(s)) out.push("«Buka pelajaran bab ini» is not the primary action to the chapter");
+  if (!/className="pin-btn" href=\{`\/belajar\/\$\{tugas\}\/hasil`\}>\{s\("siklus\.aksi\.hasil"\)\}/.test(s)) out.push("«Lihat hasil» is not the secondary action to the result");
+  for (const [re, apa] of [[/PermukaanAsesmen/, "the assessment surface"], [/<form\b|mulaiAsesmen|formAction/, "a form"], [/"siklus\.aksi\.penguasaan"/, "«Mulai Uji Penguasaan»"], [/"siklus\.di\.penguasaan"/, "«Siap untuk Uji Penguasaan»"], [/kesempatan_tersedia|ulang_boleh|ulang_disetujui|sekali_lagi/, "an attempt line"]] as const) {
+    if (re.test(s)) out.push(`draws ${apa}`);
+  }
+  return out;
+}
+
+export const arcL166KataTests: SelfTest[] = [
+  {
+    id: "ARC-L1665",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const baca = (f: string) => { try { return kode(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
+      const [id, en] = PERSIS["siklus.kartu.kesempatan_tersedia"];
+      c.expect(kata("siklus.kartu.kesempatan_tersedia", "id") === id && kata("siklus.kartu.kesempatan_tersedia", "en") === en,
+        `siklus.kartu.kesempatan_tersedia is «${kata("siklus.kartu.kesempatan_tersedia", "id")}» / «${kata("siklus.kartu.kesempatan_tersedia", "en")}», not Daisy's words`);
+      const hle = readFileSync(join(repoRoot, "src/lib/hle.ts"), "utf8");
+      for (const k of SEMENTARA) c.expect(!hle.includes(`"${k}"`), `the provisional key ${k} is still in the copy table`);
+      // the step
+      const lessons = [{ lesson_id: "l1", furthest_position: 3, total_positions: 3 }];
+      const state = { pre_status: "FINALIZED", pre_assignment: "pa", post_status: "FINALIZED", post_session: "s1", post_assignment: "aa", post_in_force: "s1" };
+      const p = (siklus.posisi as unknown as (...a: unknown[]) => siklus.Posisi)(state, lessons, { ulang: true });
+      c.expect(siklus.statusKey(p) === "siklus.di.penguasaan", `the «ulang» step's heading is ${siklus.statusKey(p)}, not siklus.di.penguasaan (Daisy: no new heading)`);
+      c.expect(siklus.barisLangkah(p, true) === "siklus.kartu.kesempatan_tersedia", `the «ulang» step's line is ${siklus.barisLangkah(p, true)}, not kesempatan_tersedia`);
+      // the sentence
+      const fk = (siklus as unknown as Record<string, FnKalimat | undefined>).kalimatKesempatan;
+      const f = salahKalimat(fk);
+      c.expect(f.length === 0, `kalimatKesempatan: ${f.join("; ")}`);
+      c.expect(salahKalimat((teks, k) => (k ? teks.replace("{n}", String(k.n)).replace("{batas}", String(k.batas)) : null)).length > 0, "plant («dari null») passes the check");
+      // the one source
+      const lib = baca("src/lib/pengerjaan.ts");
+      const fn = lib.slice(lib.indexOf("export async function ulangDalamBatas("), lib.indexOf("export async function ulangDalamBatas(") + 1600);
+      const iMs = fn.indexOf('rpc("may_start_assessment"'), iOr = fn.indexOf('rpc("assessment_orientation"'), iBoleh = fn.indexOf("bolehUlangDalamBatas(");
+      c.expect(iMs > 0 && /\.ok === true/.test(fn) && iBoleh > iMs, "ulangDalamBatas does not decide on may_start_assessment's own `ok` (L166-1, Sharon 08:08Z)");
+      c.expect(iOr === -1 || iOr > iBoleh, "ulangDalamBatas still decides on whether the orientation answered (it answers a maintenance refusal too)");
+      c.expect(/Promise<Kesempatan \| null>/.test(fn), "ulangDalamBatas does not hand back the attempt's numbers (Kesempatan) for Daisy's line");
+      // the surfaces
+      for (const fl of ["src/app/belajar/[tugas]/hasil/page.tsx", "src/app/belajar/[tugas]/lanjut/page.tsx", "src/components/siklus/HasilBersertifikasi.tsx", "src/app/belajar/[tugas]/page.tsx", "src/app/belajar/page.tsx"]) {
+        const b = baca(fl);
+        c.expect(/kalimatKesempatan\(/.test(b) || (fl.endsWith("HasilBersertifikasi.tsx") && /kalimatUlang/.test(b)), `${fl} does not draw the attempt line through kalimatKesempatan`);
+      }
+      const hasil = baca("src/app/belajar/[tugas]/hasil/page.tsx");
+      c.expect((hasil.match(/data-ulang-dalam-batas=""/g) ?? []).length === 2 && (hasil.match(/data-kesempatan=""/g) ?? []).length === 2, "the result page's two offer blocks do not both carry the line ([data-kesempatan])");
+      const semua = ["src/app/belajar/page.tsx", "src/app/belajar/[tugas]/page.tsx", "src/app/belajar/[tugas]/hasil/page.tsx", "src/app/belajar/[tugas]/lanjut/page.tsx", "src/app/belajar/[tugas]/penguasaan/page.tsx", "src/components/siklus/HasilBersertifikasi.tsx", "src/lib/siklus.ts", "src/lib/pengerjaan.ts"];
+      for (const fl of semua) for (const k of SEMENTARA) c.expect(!baca(fl).includes(`"${k}"`), `${fl} still names ${k}`);
+      return c.verdict("Daisy's kesempatan_tersedia word for word, the provisional keys gone; the step's heading is siklus.di.penguasaan; kalimatKesempatan fills {n} and {batas} and says nothing without them (plant caught); ulangDalamBatas decides on may_start's ok; every offer draws the line");
+    },
+  },
+  {
+    id: "ARC-L1666",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const baca = (f: string) => { try { return kode(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
+      for (const [k, [id, en]] of Object.entries(PERSIS)) {
+        if (k === "siklus.kartu.kesempatan_tersedia") continue;
+        c.expect(kata(k, "id") === id && kata(k, "en") === en, `${k} is «${kata(k, "id")}» / «${kata(k, "en")}», not Daisy's words`);
+      }
+      c.expect(ada("siklus.aksi.hasil"), "siklus.aksi.hasil has no copy");
+      const komp = baca("src/components/siklus/SudahLulus.tsx");
+      const f = salahSudahLulus(komp);
+      c.expect(komp !== "" && f.length === 0, komp === "" ? "src/components/siklus/SudahLulus.tsx is missing" : `SudahLulus: ${f.join("; ")}`);
+      c.expect(salahSudahLulus(komp.replace("</section>", `<Link className="pin-btn" href={\`/belajar/\${tugas}/penguasaan\`}>{s("siklus.aksi.penguasaan")}</Link></section>`)).length > 0, "plant (a «Mulai» in SudahLulus) passes the check");
+      const peng = baca("src/app/belajar/[tugas]/penguasaan/page.tsx");
+      c.expect(/engine\.mayStart\(db, state\.post_assignment\)/.test(peng) && /\.reason === "PASSED_IN_FORCE"\)\s*\{?\s*return[\s\S]{0,200}<SudahLulus /.test(peng),
+        "/penguasaan does not ask may_start and draw SudahLulus on PASSED_IN_FORCE");
+      c.expect(!/if \(state\.post_status === "FINALIZED" && !sekaliLagi && !ulang\) redirect\(/.test(peng), "/penguasaan still redirects a finished sitting before asking whether it is a pass in force");
+      const aksi = baca("src/app/belajar/actions.ts");
+      const mulai = aksi.slice(aksi.indexOf("export async function mulaiAsesmen("), aksi.indexOf("export async function mulaiAsesmen(") + 4000);
+      c.expect(/PASSED_IN_FORCE[\s\S]{0,160}redirect\(kembali\)/.test(mulai), "the start action does not send a PASSED_IN_FORCE refusal back to the page (a stale «Mulai» would show an error)");
+      return c.verdict("Daisy's after-pass words word for word; /penguasaan draws SudahLulus on the database's PASSED_IN_FORCE with focus on its heading, the lessons first and the result second, and no start of any kind (plant caught); a stale «Mulai» lands on the same state");
+    },
+  },
+];
