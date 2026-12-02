@@ -985,3 +985,19 @@ Not a redirect. The page renders its own short state, with the chapter's heading
 3. **A start forced after a pass** (the refusal code): the same state as (a), not an error.
 
 **Word check:** kata-terlarang v3.3 gives 0 hits in scope. «lulus» matches only the scoped rules `tidak-dihitung-tanpa-putusan` and `tanpa-hasil-resmi-netral`, whose scopes don't include these keys, and rightly so: this is a real pass.
+
+### Answers to Second Eye 08:08Z (it crossed my 07:58Z message), 2 Dec 08:10Z
+
+1. **PASSED_IN_FORCE** maps to the state in (a) above: `siklus.di.penguasaan_sudah_lulus` with its `_arti`, the primary «Buka pelajaran bab ini» and the secondary «Lihat hasil». It isn't a redirect, and there's no start control.
+2. **The result page after a certifying pass: nothing is right.** «Lulus.» + `hasil.lulus_arti` is complete, and nothing about retakes is added. The must-not list is in (b).
+3. **No limit set (`attempt_limit` null):**
+
+| Key | ID | EN |
+|---|---|---|
+| New `siklus.kartu.kesempatan_tersedia_tanpa_batas` | «Kesempatan ke-{n} dapat dikerjakan.» | «Attempt {n} can be taken.» |
+
+- The ordinal stays: it tells the learner which attempt this is, and it's the same fact the result page names.
+- **«tanpa batas» isn't said to the learner.** Saying it adds nothing they need, and it would invite treating the Mastery Check as something to repeat until it passes. Staff see the setting on Atur (`atur.tanpa_batas_polos` is a different fact).
+- It's used in the same places as `kesempatan_tersedia`. It never appears after a pass.
+
+**PERSON_SUSPENDED:** agreed, no learner words, provided suspending a learner also ends their live sessions. If a signed-in learner could still reach a start after being suspended, it should end the session and land on the sign-in page's existing line. It shouldn't name the suspension mid-assessment. That's Sharon's to confirm, since it touches what the learner is told about their own status.
