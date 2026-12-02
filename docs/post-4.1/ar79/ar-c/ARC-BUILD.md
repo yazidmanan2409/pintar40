@@ -295,3 +295,20 @@ L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), f
   - Both runs go again, as the audit builder suggests: the first red proves nothing about AR-C.
 - **Daisy (04:26Z, ARC-KATA 60dbca17): rows 5, 5b and 5c PASS, words and screens, on 7fc63af7** (the audit builder's recapture, claude/audit-79-world 02b12b0a). That was her last open AR-C item before the freeze. She gives the AR-C FINAL PASS on the frozen sha once she has read its ci and journeys green herself.
   - **Carried to AR-H, not blocking:** «Ini yang sedang berjalan hari ini.» still shows above the 5b card. My reading: the withholding in ecd603b8 excludes a lead that is a new, unopened result (`!utama.hasilBaru`), and the recaptured 5b result was new, so it led by UX-40 and the intro stayed. Daisy rules that the fix belongs in one rule for every home state with nothing under way (the row 3 «sudah berakhir» card has the same line), made once in AR-H. Nothing changed here.
+
+## End of session, 2 Dec (called before the freeze, on the owner's instruction via Bob, 04:34Z)
+
+- **Head:** ar79/ar-c is this commit, a record on top of `0c91ed91`. The code head is `5122ef90` (row 7's harness fix). The product code is unchanged since `7fc63af7`. Pushed, ls-remote confirmed. **No CI dispatched.** The branch has not yet merged main; its merge base with main is `9f85c1cf`.
+- **MET:**
+  - **Rows 0 to 7, all built.**
+  - **Daisy:** every row PASS. Rows 5, 5b and 5c were the last, on 7fc63af7 (ARC-KATA 60dbca17). She gives the AR-C FINAL PASS on the frozen sha once she has read its ci and journeys green herself.
+  - **Sharon:** every row MET. Row 5b's MET carries at 7fc63af7 (R5-D, R5-E); row 5c is MET. Row 7 is MET on code, pending its red and green run outputs. Shas 319, 320 and 321 match the staging checklist; 321 is in the staging set.
+  - **The audit builder:** the full local run on 0be7d015 GREEN (plants 195/195, redcase PASS; suite 1,597 passed, 0 failed, 1 justified skip). The product code since then is the row 5b fix (static tests green here; recaptured and passed by Daisy).
+- **Next, in Bob's order:**
+  1. **Row 7 red and green, on the audit builder's stack.** Red: main 5cbf08cf plus `git diff b9591ce4 3bd09b29 -- audit/journey.mjs`. Green: 3bd09b29 or later. Outputs go to me and Sharon. The first red (04:14Z) was a harness block and is not counted; a harness fault found in these runs comes back to me as step output.
+  2. **Merge main `9927cfbf` into ar-c** (a merge commit; no rebase, no force-push). Regenerate anything generated with the repo's tooling. Re-check that 319, 320 and 321 still match.
+  3. The pre-settle checklist.
+  4. The freeze (Bob calls it). Read ci and the journeys on the frozen sha from the API, with the time read.
+  5. The walk, the merge, staging. Production stays outside the delegation and needs the owner.
+- **Carried, not blocking:** AR-H gets one rule for «Ini yang sedang berjalan hari ini.» on every home state with nothing under way (Daisy; the 5b card and row 3's «sudah berakhir» card). The intro withholding in ecd603b8 does not cover a lead that is a new, unopened result.
+- **Local state:** nothing unpushed. This container has no working stack (kong and storage-api images: 429; the two mirror hosts are refused). No run is in flight here. A scheduled reminder of mine (trig_01KPqbAcYjGn5DuuH4MtSSYk) was disabled earlier, not deleted.
