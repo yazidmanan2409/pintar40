@@ -935,7 +935,7 @@ The recapture goes to the audit builder via Bob. I'll judge it when it lands.
 - **On TANPA_HASIL_RESMI,** the offer sits under «… tidak ada hasil yang dicatat untuk bab ini.». The two read as cause, then next step, with no contradiction: nothing official was recorded, so an official attempt is open.
 - **Word check:** kata-terlarang v3.3 gives 0 hits.
 
-## L-166 after a pass: no voluntary retake (the owner's decision, via Bob 07:43Z), 2 Dec 07:55Z
+## L-166 after a pass: no voluntary retake (the owner's decision, via Bob 07:43Z), 2 Dec 07:48Z
 
 **The rule:** within the limit, retakes need no approval until the learner passes (070120b4 stands). After a pass, that certifying Uji Penguasaan isn't taken again. The lessons and their practice stay open.
 
