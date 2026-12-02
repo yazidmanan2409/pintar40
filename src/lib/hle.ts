@@ -737,6 +737,7 @@ export type HleEvent =
   | "atur.lanjut.arti"
   | "atur.lanjut.arti_tanpa_batas"
   | "atur.tanpa_batas"
+  | "atur.tanpa_batas_polos"
   | "siklus.ditutup_sisa"
   | "siklus.kartu.mulai_lagi"
   | "atur.lanjut.ok"
@@ -4827,6 +4828,8 @@ const table: Table = {
   "atur.lanjut.judul": { default: "Lanjutkan", en: "Resume" },
   "atur.lanjut.arti": { default: "Murid melanjutkan dengan sisa waktu yang tersimpan, {durasi}. Waktu tidak ditambah.", en: "The student continues with the preserved time, {durasi}. No time is added." },
   // AR-C row 4, L-119 (ARC-KATA §9): an untimed open sitting, in place of «Tambah waktu»; {tanggal} the schedule's close
+  // AR-C row 5c (Daisy, ARC-KATA 1367341f): an untimed sitting with no scheduled close; kata-terlarang v3.3: 0 hits
+  "atur.tanpa_batas_polos": { default: "Tanpa batas waktu", en: "No time limit" },
   "atur.tanpa_batas": { default: "Tanpa batas waktu · jadwal ditutup {tanggal}", en: "No time limit · the schedule closes {tanggal}" },
   "atur.lanjut.arti_tanpa_batas": { default: "Murid melanjutkan sesi ini. Sesi ini tidak memiliki batas waktu, dan tidak ada waktu yang ditambah.", en: "The student continues this sitting. It has no time limit, and no time is added." },
   "atur.lanjut.ok": { default: "Sesi {nama} dilanjutkan dengan sisa waktu yang tersimpan.", en: "{nama}'s sitting was resumed with the preserved time." },

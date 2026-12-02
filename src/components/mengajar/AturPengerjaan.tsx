@@ -111,6 +111,10 @@ export default function AturPengerjaan({ kelasId, kelasNama, penugasan, baris, i
       {baris.keadaan === "OPEN" && baris.berbatas_waktu === false && baris.tenggat ? (
         <p className="pin-sub" data-atur-tanpa-batas="">{isi(s("atur.tanpa_batas"), { tanggal: waktuSekolah(baris.tenggat, zona, locale) })}</p>
       ) : null}
+      {/* AR-C row 5c (Daisy, ARC-KATA 1367341f): with no close either, say what is true rather than nothing, in the same place */}
+      {baris.keadaan === "OPEN" && baris.berbatas_waktu === false && !baris.tenggat ? (
+        <p className="pin-sub" data-atur-tanpa-batas-polos="">{s("atur.tanpa_batas_polos")}</p>
+      ) : null}
 
       {ada.includes("akhiri") ? (
         <form action={akhiriSesiAksi} className="pin-atur-tindakan pin-atur-akhiri" data-atur-tindakan="akhiri">
