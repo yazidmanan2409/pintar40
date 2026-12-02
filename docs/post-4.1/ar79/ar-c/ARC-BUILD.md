@@ -375,3 +375,11 @@ L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), f
   - Red: `19848d9a`, ARC-C212 with her words FAILED on the old copy.
   - Fix: `8c97c458`. Green there: ARC-C212, every ARC-C2 test that runs without a stack, B5C-*-K01, ARC-K01 and ARC-K02.
 - **The AR-D design record** is at docs/post-4.1/ar79/ar-d/ARD-DESIGN.md: Bob's placements (06:38Z), Sharon's APPROVED in shape with D-1 to D-6, and Daisy's words. It is committed here so ar79/ar-d starts from it once AR-C merges. No AR-D code.
+- **The sweep Bob asked for (06:43Z): every assertion in audit/journey.mjs on a string or state AR-C changed** (rows 1–7, 5b and 5c: verdict words, «Baca lagi», retake banners, the result-in-force lines, «Atur» time lines). Method: the old words of every copy key AR-C changed or removed (hle.ts, 9f85c1cf..HEAD: hasil.target.*, siklus.target.*, hasilbelajar.capai/semua_capai/tercapai/belum_capai, hasil.ulang_berjalan, the «sisa {n} menit» lines, hasil.dikoreksi, mengajar.murid1.gerbang*, kesempatan.baris.*, sertifikat.fakta.keputusan.BELUM), plus the verdict and state words, grepped over audit/*.mjs.
+  - **S22b (line ~2583):** stale («di bawah target»). Fixed: the exact AR-C line.
+  - **S21k–S21m:** the precondition and the ordinals. Fixed (above).
+  - **S21 (~1695, «Lulus.» / «Belum lulus.»), S21d (~1832–1846: «Tidak ada lagi yang menunggu», «Belum lulus», «Selesai · Belum lulus»), S21f (~1889–1908):** already in AR-C's words. All three PASSED on the green run at 05:56Z, where only S21k and S22b failed.
+  - **Comments only:** ~1686, ~1840, ~2584. Row 7's request reason (~3808) is free text.
+  - **Outside journey.mjs:** audit/siap-jalan.mjs:182 asserts «di bawah target» is ABSENT from the dean's report cells, which is unaffected. It is not in audit-journeys.
+  - No other assertion found.
+- **Loop (Bob 06:43Z):** the audit builder runs green on the new head first, as the shakedown. Only once green passes do they run red once on main, expected to fail at S21k for the product reason and at S22b for AR-C's words.
