@@ -1002,7 +1002,7 @@ Not a redirect. The page renders its own short state, with the chapter's heading
 
 **PERSON_SUSPENDED:** agreed, no learner words, provided suspending a learner also ends their live sessions. If a signed-in learner could still reach a start after being suspended, it should end the session and land on the sign-in page's existing line. It shouldn't name the suspension mid-assessment. That's Sharon's to confirm, since it touches what the learner is told about their own status.
 
-### A pass while holding an approved, unused extra attempt (Second Eye 08:12Z), 2 Dec 08:20Z
+### A pass while holding an approved, unused extra attempt (Second Eye 08:12Z), 2 Dec 08:13Z
 
 **When it happens:** only one path is realistic. The last attempt is handed in and its result isn't out yet (for example, essays being marked). The teacher asks for an extra attempt, expecting a «Belum lulus», and the approver agrees. Then the result comes back «Lulus». The grant was made for a failure that didn't happen.
 
