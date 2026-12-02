@@ -396,3 +396,29 @@ L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), f
   - `posisi` gives HASIL after a FINALIZED sitting, so nothing offers a start either.
 - **So the second attempt within the limit has no path at all:** not for the learner (redirected), and not for the teacher (no act until the attempts are used up). The database's start rule appears to count attempts against the limit plus approved grants (`percobaan_izin_jumlah`), so it would accept the start. Only the screens close it. This is a **finding, pre-existing, not AR-C's**, and it blocks row 7's precondition through the product.
 - **No harness change:** there is no product path to follow, and Sharon's conditions rule out SQL writes. The decision goes to Bob, Sharon and Daisy (below).
+
+## L-166 in AR-C (07:30–08:35Z): the attempt left under the limit, and no voluntary retake after a pass
+
+Rulings: Sharon (A) 07:38Z with L166-1 to L166-5 and her addendum; the owner via Bob 07:43Z (ACTIVE-GOVERNANCE §5: «Once a learner has passed, voluntary retakes of that certifying assessment are no longer permitted … enforced consistently at both the database and application levels»); Sharon's 322 conditions, her 08:15Z terms (a pass ends the cycle), her round 2 at 08:27Z (D322-1); Daisy ARC-KATA a91a3c57, d0b4d026, 864b2f24; Bob 08:17Z (a pre-pass grant lapses, Daisy's (ii)).
+
+- **The app side, an attempt left under the limit is offered** (red `fa9c6063`, fix `c8b00bb3`; Daisy's words red `63a74b30`, fix `e6c381f0`; the no-limit line red `9b0460aa`, fix `bc943f3d`):
+  - `ulangDalamBatas` decides on `may_start_assessment(post).ok` (Sharon 08:08Z), never on whether the orientation answered. It hands back the orientation's attempt number and limit, for the line only.
+  - The home, the chapter page, the result page (both kinds and TANPA_HASIL_RESMI), HasilBersertifikasi and «Apa berikutnya» draw `siklus.kartu.kesempatan_tersedia` («Kesempatan ke-{n} dari {batas} dapat dikerjakan.»), or `_tanpa_batas` with a null limit, through `kalimatKesempatan`. The step's heading stays `siklus.di.penguasaan`.
+  - /penguasaan after a pass draws `SudahLulus` in Daisy's words, focus on its heading, «Buka pelajaran bab ini» then «Lihat hasil», no start of any kind. A stale «Mulai» refused PASSED_IN_FORCE returns there.
+  - Tests: ARC-L1661, L1662 (the rule and the surfaces), L1665 (the words and the one source), L1666 (after a pass). Restated with notes: ARC-C201, C302 (twice), L1661's heading, L1662's helper and guard.
+- **Migration 322, `20270128190000_no_voluntary_retake_after_a_pass`** (red `0a582156` → `463eeb24`; Sharon's terms red `4a00bdab` → `31709243`; round 2 red `0831e966` → `8cafdd1e`):
+  - `lulus_berlaku` (internal): the certifying, counted pass in force, by session_outcome's own rule on `hasil_murid_id`; never the reader-dependent set-aside.
+  - `izin_belum_dipakai` (internal): the one unused-grant predicate. While a pass is in force, a grant counts only if decided after that result's computed_at. With no pass in force, a grant stays live (case 10f: the first cut bounded every grant, and A1-S05 caught it).
+  - `may_start_assessment`: PERSON_SUSPENDED first (Sharon confirmed 08:27Z; the database had let a suspended learner start), and PASSED_IN_FORCE before the limit.
+  - `minta_percobaan` and `putuskan_percobaan`: no request and no grant after a pass (the decide is Second Eye's finding, accepted 08:27Z: a request still waiting when the pass landed could otherwise be granted after it). Declining stays open. PASSED_IN_FORCE only to a reader with CAN_VIEW_LEARNER_RESULT over the class, else SITTING_NOT_ALLOWED (D322-1).
+  - `daftar_pengerjaan`: reads the one helper, and gains `lulus_berlaku`, null without CAN_VIEW_LEARNER_RESULT. Dropped and created, grants and its registry note restated.
+  - `pengerjaan_tolak`: PASSED_IN_FORCE's own message.
+  - DO asserts for each; ADR-0021 grants restated and asserted.
+  - Tests: ARC-L1663 (14 cases, 5 plants), ARC-L1664 (Sharon's 10–13b, 10f, 14, D322-1; 5 plants), ARC-L1667 (the teacher's row: «minta» only on false, Daisy's `kesempatan.gugur_lulus`).
+  - Restated, each with a note: fable03 F03-T08 (its first sitting non-certifying; Sharon accepted 08:27Z); A1-S05 (m1 answers one right: the test is a used-up limit, not a pass); A1-K02's rows (no pass, false); ARC-C102 (lulus_berlaku and izin_belum_dipakai read sesi_berlaku by design); the migration baselines 321 → 322 (UX1-BRAND-02, UX1-TUR-ORANG-01).
+- **A local database stack in this container:** `supabase start --ignore-health-check -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta,mailpit,kong,storage-api` (dockerd started detached) gives db, auth and rest. Every db selftest runs here; DR-S14 and DR-D02 need storage-api and run in CI only.
+- **The full suite with the database:**
+  - on `31709243`: 1460 passed, 5 failed. Two were environmental (DR-S14, DR-D02, storage). Three came from 322's own rule and are fixed in round 2 (A1-K01, A1-S05, ARC-C102).
+  - on `8cafdd1e`: running (below).
+- **Open before the push:** Daisy's words for `pengerjaan.galat.passed_in_force` (provisional in the copy table, marked); then the one final sha256 of 322 to Sharon (Bob 08:09Z).
+- **Row 7:** no journey change. S21k's prelude sits Eka's remaining attempts by clicks, as the product now offers; the audit builder runs it green first, then red, on the pushed head.

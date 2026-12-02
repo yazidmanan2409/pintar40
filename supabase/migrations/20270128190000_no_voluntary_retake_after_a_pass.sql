@@ -34,6 +34,22 @@
 --   * DDL, grants and daftar_pengerjaan's registry note; writes no learner data. ADR-0021: grants restated and asserted below.
 -- ---------------------------------------------------------------------------
 
+-- lulus_berlaku first: izin_belum_dipakai reads it, and a SQL function's body is checked when it is created
+create or replace function public.lulus_berlaku(p_person uuid, p_learning_assignment uuid)
+returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select coalesce((
+    select s.bersertifikasi
+       and not exists (select 1 from public.evidence_class_overrides o where o.session_id = s.id)
+       and (exists (select 1 from public.official_sessions os where os.id = s.id)
+            or (select i.is_synthetic from public.institutions i where i.id = s.institution_id))
+       and s.pass_mark is not null
+       and r.safety_gate_passed and r.mastery >= s.pass_mark
+      from public.assessment_sessions s
+      join public.assessment_results r on r.id = public.hasil_murid_id(s.id)
+     where s.id = public.sesi_berlaku(p_person, p_learning_assignment, 'POST_TEST')), false)
+$$;
+revoke all on function public.lulus_berlaku(uuid, uuid) from public, anon, authenticated, service_role;
+
 create or replace function public.izin_belum_dipakai(p_person uuid, p_assessment_assignment uuid)
 returns boolean language sql stable security definer set search_path = public, pg_temp as $$
   select exists (select 1 from public.attempt_requests g
@@ -56,21 +72,6 @@ returns boolean language sql stable security definer set search_path = public, p
                              and g.decided_at <= r.computed_at))
 $$;
 revoke all on function public.izin_belum_dipakai(uuid, uuid) from public, anon, authenticated, service_role;
-
-create or replace function public.lulus_berlaku(p_person uuid, p_learning_assignment uuid)
-returns boolean language sql stable security definer set search_path = public, pg_temp as $$
-  select coalesce((
-    select s.bersertifikasi
-       and not exists (select 1 from public.evidence_class_overrides o where o.session_id = s.id)
-       and (exists (select 1 from public.official_sessions os where os.id = s.id)
-            or (select i.is_synthetic from public.institutions i where i.id = s.institution_id))
-       and s.pass_mark is not null
-       and r.safety_gate_passed and r.mastery >= s.pass_mark
-      from public.assessment_sessions s
-      join public.assessment_results r on r.id = public.hasil_murid_id(s.id)
-     where s.id = public.sesi_berlaku(p_person, p_learning_assignment, 'POST_TEST')), false)
-$$;
-revoke all on function public.lulus_berlaku(uuid, uuid) from public, anon, authenticated, service_role;
 
 create or replace function public.percobaan_saya(p_assessment_assignment uuid)
 returns boolean language sql stable security definer set search_path = public, pg_temp as $$
