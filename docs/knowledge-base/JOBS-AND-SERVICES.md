@@ -11,7 +11,7 @@
 | `restore-drill.yml` | `41 21 1 * *` (monthly) | The recovery drill on the newest backup bundle | **Switched off** (`PINTAR_RECOVERY_DRILL`). The last scheduled run (2 Nov) was **skipped** |
 | `key-possession-check.yml` | `23 2 1 1,4,7,10 *` (quarterly) | Each custodian proves their recovery key still works | **Switched off** (`PINTAR_POSSESSION_CHECK`). No scheduled run is recorded yet |
 | `environment-facts.yml` | `17 19 * * *` (daily) | Reads what each environment actually runs; read-only | **Running:** daily runs succeed |
-| `actions-spend.yml` | `41 1 * * *` (daily) | Counts the previous day's billed Actions minutes by workflow; read-only | **Running:** daily runs succeed |
+| `actions-spend.yml` | `41 1 * * *` (daily) | Measures the previous day's Actions consumption and waste by workflow; read-only. The estimate is resource consumption, not expenditure; 600 minutes is an advisory alert, never a failure (owner, 2 Dec). Red only for waste or a chargeable runner | **Running:** daily runs succeed |
 
 **Why four are off:** they are switched on at production readiness, by the owner. The skipped runs prove that the schedule gate holds. They do **not** prove that a missing secret fails closed, and **that test runs at switch-on** (PRODUCTION-READINESS-REGISTER, PRQ-1). Until then, a backup or drill runs only by hand (`workflow_dispatch`). **An incoming engineer must not assume nightly backups are running.** **Documenting that a job exists is never confirmation that it operates** (owner, 1 Dec). These four are production-readiness conditions PR-4, PR-5, PR-6 and PR-27 in the readiness register, and stay listed there until each is switched on and its switch-on test passes.
 

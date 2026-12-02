@@ -12,7 +12,10 @@
  *          - at a wait over 15 minutes;
  *          - at a third attempt;
  *          - at one commit run twice.
- *          The cost alarm is red over the budget only.
+ *          OWNER DIRECTIVE, 2 Dec (the CI budget): the estimate is resource consumption, not a bill, and is never a hard
+ *          restriction. Over the efficiency reference it is reported, and the job stays green on cost alone. A job on a runner
+ *          that GitHub bills even for a public repository (neither standard hosted nor self-hosted) is red: no chargeable
+ *          service without the owner's approval. The report says the estimate is not the billed amount.
  *  CI-W02  audit/ci/proof-reuse.mjs and .github/workflows/ci.yml (D-119), that neither guard can make CI falsely green or
  *          falsely proven:
  *          - "the same code" is only inert documents in the unread folders (or the staging request files); a code file is never
@@ -77,10 +80,10 @@ export const ciwasteTests: SelfTest[] = [
         ({ id, name: "ci", head_sha: `sha${id}`, conclusion: "success", run_attempt: 1, jobs, ...extra });
       const nineIdle = Array.from({ length: 9 }, (_, i) => neverRan(`q${i}`, "11:00:00", "11:06:00"));
       const calm = m.judge([run(1, [ran("check", "11:00:00", "11:01:00", "11:04:00"), ...nineIdle])], { budget: 600 });
-      c.expect(!calm.wasteRed && !calm.costRed, `9 unstarted jobs and a short wait: ${JSON.stringify(calm.findings)}`);
+      c.expect(!calm.wasteRed && !calm.overReference, `9 unstarted jobs and a short wait: ${JSON.stringify(calm.findings)}`);
       const tenIdle = [...nineIdle, neverRan("q9", "11:00:00", "11:06:00")];
       const burst = m.judge([run(2, tenIdle)], { budget: 600 });
-      c.expect(burst.wasteRed && !burst.costRed && burst.total.estimate === 0 && burst.findings.some((f: string) => /10 jobs never got a runner/.test(f)),
+      c.expect(burst.wasteRed && !burst.overReference && burst.total.estimate === 0 && burst.findings.some((f: string) => /10 jobs never got a runner/.test(f)),
         `10 unstarted jobs costing nothing must still be waste: ${JSON.stringify(burst.findings)}`);
       const longWait = m.judge([run(3, [ran("red", "12:00:00", "12:16:00", "12:20:00")])], { budget: 600 });
       c.expect(longWait.wasteRed && longWait.findings.some((f: string) => /waited 16 minutes/.test(f)), `a 16-minute wait: ${JSON.stringify(longWait.findings)}`);
@@ -100,13 +103,28 @@ export const ciwasteTests: SelfTest[] = [
         `17 jobs superseded before a runner (0.6 minutes, no cost) were called waste: ${JSON.stringify(sup.findings)}`);
       c.expect(/superseded or cancelled before a runner/.test(m.report("2026-10-06", 600, sup).join("\n")),
         "the report does not say apart the jobs cancelled before a runner within 5 minutes");
+      // owner, 2 Dec: over the reference is information, never a failure on its own
       const dear = m.judge([run(9, [ran("big", "16:00:00", "16:00:00", "16:11:00")])], { budget: 10 });
-      c.expect(dear.costRed && !dear.wasteRed, `11 minutes against a budget of 10: cost ${dear.costRed}, waste ${dear.wasteRed}`);
+      c.expect(dear.overReference === true && !dear.wasteRed && !dear.chargeableRed && dear.costRed === undefined,
+        `11 minutes against a reference of 10 must be reported, not red: over ${dear.overReference}, waste ${dear.wasteRed}, chargeable ${dear.chargeableRed}, costRed ${dear.costRed}`);
+      const dearText = m.report("2026-10-05", 10, dear).join("\n");
+      c.expect(/not a bill/i.test(dearText) && /billing page/.test(dearText) && !/over budget/i.test(dearText) && !/estimated billable/.test(dearText),
+        `the report must call the estimate consumption, not billed, and not 'over budget': ${dearText}`);
+      // a paid (larger) GitHub-hosted runner is red; a standard hosted or self-hosted one is not
+      const onGroup = (group: string, labels: string[]) => ({ ...ran("x", "17:00:00", "17:00:00", "17:02:00"), runner_group_name: group, labels });
+      const paid = m.judge([run(11, [onGroup("Default Larger Runners", ["ubuntu-latest-8-cores"])])], { budget: 600 });
+      c.expect(paid.chargeableRed && paid.findings.some((f: string) => /chargeable runner/.test(f)),
+        `a larger (billed) runner must be red: ${JSON.stringify(paid.findings)}`);
+      const standard = m.judge([run(12, [onGroup("GitHub Actions", ["ubuntu-latest"])])], { budget: 600 });
+      const selfHosted = m.judge([run(13, [onGroup("Default", ["self-hosted", "indonesia", "ubuntu-24.04"])])], { budget: 600 });
+      c.expect(!standard.chargeableRed && !selfHosted.chargeableRed && !standard.wasteRed && !selfHosted.wasteRed,
+        `a standard hosted or self-hosted runner is not chargeable: ${JSON.stringify([standard.findings, selfHosted.findings])}`);
       const text = m.report("2026-10-05", 600, burst).join("\n");
-      c.expect(/compute 0 min · queue 60 min · estimated billable 0 min/.test(text) && /Never started/.test(text),
+      c.expect(/compute 0 min · queue 60 min · estimated consumption 0 min/.test(text) && /Never started/.test(text),
         `the report does not give the three numbers apart: ${text.split("\n")[0]}`);
       return c.verdict("never-started jobs are queue, not cost; runner minutes and the per-job estimate are counted apart; " +
-        "the waste alarm fires at 10 jobs that waited over 5 minutes and never started (superseded ones apart), a 16-minute wait, a third attempt and a duplicate commit, even at no cost");
+        "the waste alarm fires at 10 jobs that waited over 5 minutes and never started (superseded ones apart), a 16-minute wait, a third attempt and a duplicate commit, even at no cost; " +
+        "the estimate is consumption, not a bill, and over the reference is reported, never red (owner, 2 Dec); a chargeable runner is red");
     },
   },
   {

@@ -1,14 +1,19 @@
 # GitHub Actions spend, by workflow (D-090, D-091; whole-system efficiency audit, 2 Oct).
 #
-# READ ONLY. Once a day it counts the billed minutes of the previous UTC day's runs, by workflow (each job rounded
-# up to the whole minute, as GitHub bills), and writes the table to the run summary. It reads the Actions API with
-# the workflow's own token and writes nothing anywhere.
+# READ ONLY. Once a day it measures the previous UTC day's runs, by workflow: compute, queue, and the ESTIMATED
+# resource consumption (each job rounded up to the whole minute, the way GitHub meters hosted runners), and writes the
+# table to the run summary. It reads the Actions API with the workflow's own token and writes nothing anywhere.
 #
-# RED when the day's billed minutes exceed the budget (repository variable ACTIONS_DAILY_MINUTES_BUDGET; 600 when
-# unset), so a rise in spend is seen the next morning and not on the bill. Between 18 Sep and 2 Oct the bill went
-# from about $10 to about $100 a fortnight and nothing in the repository said so.
+# OWNER DIRECTIVES, 2 Dec 2026 (the CI budget; CI resource efficiency): the estimate is consumption, NOT expenditure
+# (Nov 2026: about USD 216 metered, USD 0 billed; standard hosted runners on this public repository are not billed).
+# The 600-minute threshold (repository variable ACTIONS_DAILY_MINUTES_BUDGET; 600 when unset) is an ADVISORY efficiency
+# alert: over it is reported, never a failure, and no necessary verification is skipped, reduced or deferred for it.
+# Actual expenditure is only on the owner's billing page and is reported there, apart from this estimate.
 #
-# The controlled red: dispatch with budget=1, and any day with a run must read as over budget.
+# RED only for: WASTE (runs starved of a runner, long waits, a third attempt, one commit run twice by one workflow) and a
+# CHARGEABLE RUNNER (one GitHub bills even for a public repository; none may be added without the owner's approval).
+#
+# The controlled check: dispatch with budget=1; any day with a run reports above the reference and stays green on that.
 
 name: actions · daily spend (D-090)
 
@@ -21,7 +26,7 @@ on:
         description: "UTC day YYYY-MM-DD (default: yesterday)"
         default: ""
       budget:
-        description: "Billed minutes a day (default: the repository variable, else 600); 1 is the controlled red"
+        description: "Advisory efficiency reference, estimated minutes a day (default: the repository variable, else 600); never a failure"
         default: ""
   push:
     branches:
@@ -40,7 +45,7 @@ concurrency:
 
 jobs:
   spend:
-    name: yesterday's billed minutes, by workflow
+    name: yesterday's consumption and waste, by workflow
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
