@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Kelas 8C · konsep</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../katalog-fitur/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); font-weight: 200 800; }
+:root {
+  --teal: #075056; --teal-2: #2F7A7A; --teal-3: #8DBDB9; --tint: #E4F0EF; --tint-2: #F1F6F5;
+  --ink: #16262A; --ink-2: #44585C; --ink-3: #7A8B8E; --rule: #D5DFDF; --paper: #FBFAF7; --card: #FFFFFF;
+  --warm: #A8551F; --warm-tint: #F7EBDD;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Plus Jakarta Sans", Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+.side { border-right: 1px solid var(--rule); padding: 30px 20px; }
+.side .merek { font-weight: 800; letter-spacing: .22em; color: var(--teal); font-size: 17px; }
+.side .konteks { margin-top: 34px; background: #F1F0EB; border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--ink-2); }
+.side .konteks b { display: block; color: var(--ink); font-size: 14px; }
+.side nav { margin-top: 8px; display: grid; gap: 4px; font-size: 15px; }
+.side nav span { padding: 10px 14px; border-radius: 10px; color: var(--ink-2); }
+.side nav .aktif { background: var(--tint); color: var(--teal); font-weight: 700; }
+main { padding: 44px 64px 72px; max-width: 1180px; }
+.kembali { color: var(--teal); font-weight: 700; font-size: 14px; }
+.remah { margin-top: 18px; font-size: 13px; color: var(--ink-3); }
+
+/* masthead */
+.kepala { margin-top: 26px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; padding-bottom: 26px; border-bottom: 2px solid var(--teal); }
+.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+h1 { margin: 12px 0 0; font-size: 46px; line-height: 1.08; letter-spacing: -.025em; font-weight: 800; max-width: 21ch; }
+h1 em { font-style: normal; color: var(--warm); }
+.lede { margin: 18px 0 0; font-size: 18px; line-height: 1.55; color: var(--ink-2); max-width: 56ch; }
+.lede b { color: var(--ink); }
+.terbit { text-align: right; font-size: 13px; color: var(--ink-2); line-height: 1.7; }
+.terbit b { display: block; color: var(--ink); font-size: 14px; }
+
+/* three figures */
+.tiga { display: grid; grid-template-columns: 1fr 1fr 1.25fr; border-bottom: 1px solid var(--rule); }
+.angka { padding: 26px 28px 26px 0; }
+.angka + .angka { padding-left: 28px; border-left: 1px solid var(--rule); }
+.angka .lab { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.angka .besar { margin-top: 6px; font-size: 44px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--teal); }
+.angka .besar small { font-size: 20px; font-weight: 700; color: var(--ink-3); letter-spacing: 0; }
+.angka p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); max-width: 30ch; }
+.baris { display: flex; align-items: center; gap: 18px; }
+
+/* sections */
+section { margin-top: 54px; }
+.no { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--teal); text-transform: uppercase; }
+h2 { margin: 6px 0 0; font-size: 28px; letter-spacing: -.02em; line-height: 1.2; font-weight: 800; }
+.intro { margin: 8px 0 0; color: var(--ink-2); max-width: 64ch; }
+.kartu { margin-top: 22px; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 30px; }
+.kunci { display: flex; gap: 26px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+.kunci span { display: inline-flex; align-items: center; gap: 8px; }
+.tautan { color: var(--teal); font-weight: 700; font-size: 14px; }
+
+/* parts */
+.dua { display: grid; grid-template-columns: 1.45fr 1fr; gap: 26px; margin-top: 22px; }
+.bagian { display: grid; gap: 20px; }
+.bag .atas { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.bag .nama { font-weight: 700; font-size: 16px; }
+.bag .nilai { font-weight: 800; font-size: 22px; letter-spacing: -.02em; color: var(--teal); }
+.bag.bawah .nilai { color: var(--warm); }
+.bag .tanda { font-size: 12px; font-weight: 800; color: var(--warm); background: var(--warm-tint); border-radius: 99px; padding: 2px 10px; margin-left: 8px; white-space: nowrap; }
+.rel { position: relative; height: 12px; margin-top: 10px; background: var(--tint-2); border-radius: 99px; }
+.rel i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--teal); }
+.bag.bawah .rel i { background: repeating-linear-gradient(135deg, var(--warm) 0 6px, #C27A45 6px 12px); }
+.rel u { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--ink); }
+.skala { position: relative; height: 18px; font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+.skala span { position: absolute; transform: translateX(-50%); }
+.kutip { background: var(--teal); color: #fff; border-radius: 16px; padding: 28px 28px 26px; display: flex; flex-direction: column; }
+.kutip .lab { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #BFE0DC; }
+.kutip .rumus { margin: 14px 0 4px; font-size: 40px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.kutip .rumus s { text-decoration-thickness: 3px; text-decoration-color: #F0B98C; }
+.kutip p { margin: 8px 0 0; font-size: 15px; color: #E3F1EF; }
+.kutip .saran { margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.25); font-size: 14px; }
+.kutip .saran b { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #BFE0DC; margin-bottom: 4px; }
+.langkah { margin-top: 18px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; background: var(--tint); border-radius: 14px; padding: 18px 22px; }
+.langkah b { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.langkah p { margin: 4px 0 0; font-size: 15px; }
+.langkah small { color: var(--ink-2); font-size: 13px; }
+.tombol { background: var(--teal); color: #fff; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 10px; white-space: nowrap; }
+
+/* questions */
+.soal { display: grid; grid-template-columns: 30px 250px 1fr 96px; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid var(--rule); }
+.soal:first-of-type { border-top: 0; }
+.soal .n { font-size: 13px; font-weight: 800; color: var(--ink-3); }
+.soal .t { font-weight: 700; font-size: 15px; }
+.soal .t small { display: block; font-weight: 500; color: var(--ink-3); font-size: 12.5px; }
+.soal .h { text-align: right; font-size: 13px; color: var(--ink-2); }
+.soal .h b { font-size: 20px; color: var(--ink); letter-spacing: -.02em; }
+.pita { display: flex; height: 34px; border-radius: 8px; overflow: hidden; gap: 2px; }
+.pita div { display: flex; align-items: center; padding: 0 9px; font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; min-width: 0; }
+.pita .k { background: var(--teal); color: #fff; }
+.pita .s { background: #E3E7E6; color: var(--ink-2); }
+.pita .s.ramai { background: var(--warm-tint); color: var(--warm); box-shadow: inset 0 0 0 2px var(--warm); }
+.kepala-soal { display: grid; grid-template-columns: 30px 250px 1fr 96px; gap: 18px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+
+/* colophon */
+.kolofon { margin-top: 54px; padding-top: 22px; border-top: 2px solid var(--teal); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 34px; font-size: 13px; color: var(--ink-2); }
+.kolofon b { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+.prinsip { margin-top: 30px; font-size: 15px; font-weight: 700; color: var(--teal); }
+svg text { font-family: "Plus Jakarta Sans", Arial, sans-serif; }
+
+.murid-atas { display:grid; grid-template-columns: 1fr 420px; gap: 44px; align-items: center; margin-top: 30px; }
+.jalan { background: var(--card); border:1px solid var(--rule); border-radius:16px; padding: 22px 26px 16px; }
+.jalan .lab, .kotak .lab { font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); }
+.delapan { display:grid; grid-template-columns: repeat(8, 1fr); gap: 12px; margin-top: 20px; }
+.kotak { border-radius: 14px; padding: 14px 14px 12px; border: 1px solid var(--rule); background: var(--card); min-height: 132px; display:flex; flex-direction:column; }
+.kotak.tepat { background: var(--teal); border-color: var(--teal); color:#fff; }
+.kotak.belum { border: 2px solid var(--warm); background: #FFFDFA; }
+.kotak .q { font-weight: 800; font-size: 17px; letter-spacing:-.01em; margin-top: 6px; }
+.kotak .j { margin-top:auto; font-size: 13px; }
+.kotak.tepat .lab { color:#BFE0DC; } .kotak.belum .j b { color: var(--warm); }
+.tiga-kolom { display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+.tp { background: var(--card); border:1px solid var(--rule); border-radius:16px; padding: 22px 24px; }
+.tp h3 { margin: 0; font-size: 18px; letter-spacing:-.01em; }
+.tp p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
+.tp .bukti { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); }
+.tp .bukti b { color: var(--warm); }
+.kuat { margin-top: 18px; background: var(--tint); border-radius: 14px; padding: 16px 22px; font-size: 15px; }
+.kuat b { color: var(--teal); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="merek">PINTAR</div>
+    <div class="konteks">Mengajar<b>SMP Harapan Bangsa</b></div>
+    <nav><span class="aktif">Mengajar</span><span>Studio</span></nav>
+  </aside>
+  <main>
+    <div class="kembali">← 8C</div>
+    <div class="remah">SMP Harapan Bangsa &nbsp;/&nbsp; 8C &nbsp;/&nbsp; Tahun ajaran 2026/2027</div>
+
+    <div class="murid-atas">
+      <div>
+        <div class="eyebrow">Catatan belajar · Operasi Bilangan Pecahan</div>
+        <h1 style="max-width:none">Citra Ayuningtyas</h1>
+        <p class="lede">Citra bergerak jauh sejak Pemetaan Awal, tetapi <b>belum sampai ke target</b>. Tiga bagian perlu dipelajari lagi; satu bagian sudah dikuasainya dengan baik.</p>
+        <p style="font-size:13px;color:var(--ink-3);margin-top:14px">Catatan satu murid, untuk mendukung belajarnya. Tidak dibandingkan dengan murid lain dan bukan peringkat.</p>
+      </div>
+      <div class="jalan">
+        <div class="lab">Dari Pemetaan Awal ke Uji Penguasaan</div>
+        <svg id="jalan" viewBox="0 0 370 190" width="100%" role="img" aria-label="Pemetaan Awal 0 persen, Uji Penguasaan 38 persen, target 60 persen"></svg>
+      </div>
+    </div>
+
+    <section style="margin-top:44px">
+      <div class="no">01 · Uji Penguasaan</div>
+      <h2>Delapan soal, satu per satu</h2>
+      <p class="intro">Kotak hijau: jawaban Citra tepat. Kotak berbingkai: belum tepat, dengan jawaban yang ia pilih.</p>
+      <div class="delapan" id="delapan"></div>
+    </section>
+
+    <section>
+      <div class="no">02 · Yang perlu dipelajari lagi</div>
+      <h2>Tiga tujuan pembelajaran belum tercapai</h2>
+      <p class="intro">Ini yang perlu dipelajari lagi, bukan penilaian atas muridnya.</p>
+      <div class="tiga-kolom">
+        <div class="tp"><h3>Mengubah pecahan menjadi persen</h3><p>Kedua soalnya belum tepat.</p><div class="bukti">Soal 1: memilih <b>25%</b> untuk 2/5 · Soal 3: memilih <b>34%</b> untuk 3/4</div></div>
+        <div class="tp"><h3>Menjumlahkan pecahan yang penyebutnya berbeda</h3><p>Kedua soalnya belum tepat.</p><div class="bukti">Soal 2: memilih <b>8/20</b> · Soal 4: memilih <b>2/6</b>, yaitu menjumlahkan pembilang dan penyebut langsung</div></div>
+        <div class="tp"><h3>Mengalikan dua pecahan</h3><p>Satu dari dua soal tepat.</p><div class="bukti">Soal 5: memilih <b>9/8</b> · Soal 6 tepat</div></div>
+      </div>
+      <div class="kuat"><b>Yang sudah kuat:</b> menyederhanakan pecahan. Kedua soalnya tepat.</div>
+      <div class="langkah">
+        <div>
+          <b>Langkah yang dapat Anda ambil</b>
+          <p>Minta Citra membaca lagi tiga bagian di atas, mulai dari «Mengubah pecahan menjadi persen».</p>
+          <small>Dasarnya: 5 dari 8 soal belum tepat, pada tiga tujuan pembelajaran. Anda yang memutuskan.</small>
+        </div>
+        <div class="tombol">Minta membaca lagi</div>
+      </div>
+    </section>
+
+    <div class="kolofon">
+      <div><b>Dasar angka</b>Hasil resmi Uji Penguasaan terakhir Citra di kelas ini: 3 dari 8 soal tepat, 38%.</div>
+      <div><b>Tentang Pemetaan Awal</b>Pemetaan Awal memakai 4 soal dan bukan ulangan. Hasilnya menunjukkan titik berangkat, bukan nilai.</div>
+      <div><b>Batas catatan ini</b>Catatan ini menunjukkan apa yang dijawab Citra, bukan sebabnya.</div>
+    </div>
+    <p class="prinsip">PINTAR menunjukkan bukti. Langkah berikutnya Anda yang memutuskan.</p>
+  </main>
+</div>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const el = (p, n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; p.appendChild(e); return e; };
+const T = "#075056", W = "#A8551F", INK = "#16262A", INK3 = "#7A8B8E", RULE = "#D5DFDF";
+{ const g = document.getElementById("jalan"); const y = (v) => 150 - v * 1.25, x1 = 70, x2 = 280;
+  for (const v of [0, 50, 100]) { el(g, "line", { x1: 40, y1: y(v), x2: 350, y2: y(v), stroke: RULE }); el(g, "text", { x: 32, y: y(v) + 4, "text-anchor": "end", "font-size": 11, fill: INK3 }, v); }
+  el(g, "line", { x1: 40, y1: y(60), x2: 350, y2: y(60), stroke: INK, "stroke-width": 2, "stroke-dasharray": "2 5", "stroke-linecap": "round" });
+  el(g, "text", { x: 350, y: y(60) - 8, "text-anchor": "end", "font-size": 12, "font-weight": 800, fill: INK }, "Target 60%");
+  el(g, "line", { x1, y1: y(0), x2, y2: y(38), stroke: W, "stroke-width": 3.5 });
+  el(g, "circle", { cx: x1, cy: y(0), r: 7, fill: "#fff", stroke: W, "stroke-width": 3 });
+  el(g, "circle", { cx: x2, cy: y(38), r: 9, fill: "#fff", stroke: W, "stroke-width": 3.5 });
+  el(g, "text", { x: x1, y: y(0) - 14, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: INK }, "0%");
+  el(g, "text", { x: x2, y: y(38) + 30, "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: W }, "38%");
+  el(g, "text", { x: x1, y: 180, "text-anchor": "middle", "font-size": 12, fill: INK3 }, "Pemetaan Awal");
+  el(g, "text", { x: x2, y: 180, "text-anchor": "middle", "font-size": 12, fill: INK3 }, "Uji Penguasaan"); }
+{ const Q = [["2/5 = …%", "25%", 0], ["2/5 + 1/4", "8/20", 0], ["3/4 = …%", "34%", 0], ["1/2 + 1/3", "2/6", 0], ["2/3 × 3/4", "9/8", 0], ["4/5 × 1/2", "2/5", 1], ["6/8 →", "3/4", 1], ["10/15 →", "2/3", 1]];
+  document.getElementById("delapan").innerHTML = Q.map(([q, j, ok], i) => `<div class="kotak ${ok ? "tepat" : "belum"}"><span class="lab">Soal ${i + 1}</span><span class="q">${q}</span><span class="j">${ok ? "Tepat" : "Belum tepat"} · <b>${j}</b></span></div>`).join(""); }
+</script>
+</body>
+</html>
