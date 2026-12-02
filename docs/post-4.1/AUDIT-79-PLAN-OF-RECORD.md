@@ -972,3 +972,20 @@ Bob paces the work. The usage allowance is shared by every session.
 - **10:37Z: the audit builder re-ordered** (my 10:19Z order put green first). Row 7 green is running on 7df58a5b, from 10:29Z to about 11:00Z; 843c1ac9 differs from it only in docs, so it counts for 843c1ac9 too. The L-166 walk on a143b3ec was stopped and is void; earlier it passed 10 of 11 checks, and the 11th was a harness read fault, fixed in e49a8c3f. Next: red (about 11:30Z), then the preflight on a143b3ec (about 12:45Z), then the walk again (about 15 min). Each starts only if it finishes before 13:45Z. Bob accepts this order.
 - **~10:55Z: owner decisions on the design language.** Pete and Daisy get a direct line. The design is refined after 4.1, as one batch. Next week, Pete reviews the complete site and writes recommendations, as a document only. Recorded in ACTIVE-GOVERNANCE §7. Nothing is sent to Pete now; he stays paused until next week.
 - **12:17Z: preflight on a143b3ec RUN GREEN** (audit builder, local, evidence eceb6f9d). B: suite 1,607 passed, 0 failed, 1 justified CI-only skip, 0 contract problems. A: plants 195/195 proved their gate; redcase PASS. **New journey sha 01709119** (S21l confirms its answer); against a143b3ec it changes only audit/journey.mjs and docs, so the product evidence holds. Row 7 green on 01709119 runs about 12:12–12:45Z, then red on main plus the journey diff, about 12:45–13:15Z. The L-166 walk does not fit before the pause and goes **first on resume**; the 10:27Z run stands meanwhile: 10 of 11 at every width, the 11th a harness fault, since fixed. So the freeze and «settled» come after resume.
+
+### End of session, 2 Dec (pause called 13:16Z, before 21:00 WIB per the owner)
+- **Why here:** the AR-C freeze cannot be green and recorded before 14:00Z, because the L-166 walk, Daisy's FINAL PASS and CI on the frozen head are still to come. This is a clean stop: all four were told to finish or stop the current step, void any run in flight, push, write their end-of-session record, and pause. The 2-hourly driver trig_01WheS53MVmTRwbKs3itPKNQ is **disabled**.
+- **Heads:** main 9927cfbf; ar79/ar-c 01709119 (product a143b3ec, plus journey and docs only since).
+- **Done today:** 322 MET in code (Sharon, a143b3ec, sha 086604ac…); preflight on a143b3ec **GREEN** (1,607 passed, 195/195 plants, redcase PASS); journey fixes 7df58a5b, 843c1ac9 and 01709119; row 7 green on 01709119, with the result in the audit builder's record.
+- **On resume, in order:**
+  1. the L-166 walk on a143b3ec;
+  2. row 7 red, if not finished today;
+  3. Sharon's row 7 verdict;
+  4. Daisy's L-166 captures and FINAL PASS;
+  5. Second Eye's pre-settle checklist;
+  6. Bob's «settled»;
+  7. Second Eye opens the PR, and CI and the journeys run once on the frozen sha;
+  8. the walk, the merge, staging 319–322 per Sharon's checklist;
+  9. the KB consolidation (F §2 fe409ddf);
+  10. AR-D code on ar79/ar-d.
+- **Owner decisions today:** the design language, recorded in ACTIVE-GOVERNANCE §7 (Pete–Daisy line; refine after 4.1; Pete's whole-site review next week, document only).
