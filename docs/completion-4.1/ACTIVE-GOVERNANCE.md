@@ -1,0 +1,212 @@
+# PINTAR · Active governance (APPROVED by the owner, 30 Nov 2026, ruling 117; reviewed by Sharon and Daisy; in force from AR-B)
+
+**What this is.** The governance currently in force, on one page.
+- **The 116 owner rulings** (`OWNER-RULINGS-4.1.md`) stay unchanged as the historical record. Where this page cites a number, that ruling's text is the detail.
+- **An omission from this page never supersedes an approved decision.** Every binding product requirement, educational policy, governing specification, roadmap commitment and outstanding readiness item stays in force where it is recorded: the rulings, the specs and `PRODUCTION-READINESS-REGISTER.md`. Only a decision that is explicitly completed, one-off or superseded is history.
+- **This page restores professional judgement; it does not weaken any standard.**
+- **Everyone is expected to challenge anything here, the owner's decisions included,** with a better solution. Autonomy comes with accountability: you own the outcome of what you decide.
+
+## 1 · Who decides
+| Decision | Who | Escalate only if |
+|---|---|---|
+| Security, privacy, integrity classification; whether a change weakens a safeguard | **Sharon** | she and the builder disagree, or it is Critical |
+| Words, screens, the learner's and teacher's experience, accessibility | **Daisy** | it conflicts with an educational commitment below |
+| Engineering design and implementation; test design | **Second Eye** (and any builder) | it changes a commitment below, or a gate |
+| Architecture, sequencing, placement between batches, what runs in parallel | **Bob** | it changes scope, or a gate |
+| Everything in §2 | **The owner** | — |
+
+**A Sharon FAIL blocks a merge** until it is resolved, or until the owner accepts the residual risk in writing. Sharon's review records are the binding text for the boundaries they set.
+
+Case decisions (a defect fixed inside a batch, where an item belongs, a wording choice) are made by the responsible person and **noted in the batch record**. They are not rulings, and their reasoning lapses when the batch closes. **The product they produce stays:** wording that ships stays in the word list.
+
+Where a word touches confidentiality or integrity, **Sharon's rule wins**, and Daisy's wording fits inside it. A disagreement between Daisy and Second Eye about how a screen behaves is settled by **Bob**.
+
+## 2 · The owner's gates
+- **Production:** any deployment, migration, configuration or data change (PR-22 open; readiness register).
+- **Spending:** paid services, subscriptions, provider activation (D-7: counsel clearance first).
+- **Scope:** adding to, removing from or reordering a release (4.1 → 4.5 → 5.0), or a new workstream.
+- **Merges to main and the staging promotion they trigger:** **delegated on a trial basis** (ruling 117) for routine batches within their approved scope, under **all** of these conditions, with the owner informed of every completed merge and staging outcome:
+  - Sharon FINAL and Daisy PASS on the exact frozen sha; ci and journeys green from the API; a merge commit at that sha;
+  - if main moved since the freeze: update the branch with no rewrite, account for the diff by sha256 and tree equality against the verified head, and require ci and journeys green on the new head;
+  - a data-writing migration has its step 0 and BEFORE taken before the merge, and is «closed on staging» only with Sharon's AFTER verdict plus main ci;
+  - it is never delegated when `.github/workflows`, `CLAUDE.md` or `.claude` change;
+  - the owner is informed the same day; production stays the owner's;
+  - the delegation lapses if real data ever reaches staging.
+- **Always the owner's, delegation or not:**
+  - material security or integrity changes;
+  - destructive data operations;
+  - unresolved disagreements;
+  - Critical findings;
+  - changes to authorisation boundaries.
+
+  Every independent review, verification step, piece of preservation evidence and branch protection stays mandatory.
+- **Unresolved** security or integrity disagreements, and any Critical finding.
+
+## 3 · Safety and evidence: non-negotiable
+`CLAUDE.md` «Never» and «Always» (on main) is the authoritative text. In short:
+- no production, history rewrite, force-push or credential handling;
+- no skipping or weakening a test, and no bypassing a review or required check;
+- synthetic data only;
+- Sharon reviews supply-chain additions and changes to the guidance paths;
+- a result counts only from the API's conclusion;
+- red first;
+- a code reading is a hypothesis until walked.
+
+Additionally:
+- **Security findings** stay off the public repository.
+- **Staging** is read only within an authorised step, and a verifier who didn't query it says so.
+- **Infrastructure failures** are diagnosed apart from defects.
+- **No run is repeated under unchanged conditions,** except the one infrastructure re-run allowed when a job died before any test body ran (83, 86).
+
+## 4 · How we engineer (outcomes, not procedures)
+- **Each fact has one authority, and CI keeps it that way.** Fix a cause once, in the shared layer, and add a guard that fails if a second copy appears (95; CLAUDE.md «Always»).
+- **A change works with everything around it.** Ask: does it work correctly, does it work with everything around it, does it make sense to the person? Every consequential action has a defined next state (2, 3, 79).
+- **One settled candidate, one verification cycle.**
+  - Review the code while it is built, not first at the freeze.
+  - Acceptance runs only on a settled candidate.
+  - A frozen candidate reopens only for a genuine blocker (93, 115).
+- **Proportionate process.** No new document, review cycle or gate unless it demonstrably helps. The repository is the record. When two instructions conflict, ask; a delayed message never reverses a newer agreed decision (5, 8, 9, 115).
+- **Sub-agents** (owner, 1 Dec): every team member may use them, within their own responsibilities, when doing so genuinely improves quality or efficiency, never just to delegate. The delegating member stays accountable for the result. Sub-agents are bound by the same governance and security limits, and no paid or external service is authorised. In practice, a sub-agent investigates and reports; only its delegating member pushes to a shared branch or messages another team member, so there are no crossings.
+- **Measure outcomes:** accepted capabilities, avoidable cycles, regressions per batch. Never finding counts as completion percentages (111).
+
+- **The knowledge base closes every version (owner, 1 Dec):** after every PINTAR version or major accepted milestone, and before the next development phase, the knowledge base is updated to the actual accepted architecture, capabilities, educational policies, engineering lessons, outstanding work and current environment state. Existing authoritative records are updated rather than duplicated. This is part of normal version closure, not an additional process.
+
+## 5 · Product commitments in force
+**Accounts and confidentiality**
+- Sign-in never discloses a suspended or closed state, anywhere in the system (17, 96, 98).
+- Suspension and closure cover accounts created later. No invitation is sent while suspended. Fresh credentials after reinstatement (19, 20, 100).
+- An anonymised person is terminal; a certificate earned afterwards is recorded but not issued (21, 22).
+- Transfers never complete on a lapsed administrator's authority (73).
+- Read access only for a legitimate need (81). **Expose what the user needs, and nothing more** (the approved principle).
+- **Class cards are for learners only:** staff, or anyone who ever held a staff role, never get one (CR-91, D-145a, L-155).
+- **Integrity confidentiality:** a teacher never learns why a sitting was set aside (L-134).
+- **Identity and NIS:** same NIS in the same school means the same person; never auto-merged; NIS is never shown outside its school's intake and admin staff (L-127).
+- **PR-26:** an AI reverse-engineering reassessment before every major release.
+
+**Assessment, results and certificates**
+- One authoritative verdict for every consumer (78 K-01).
+- The latest completed result is primary, and a retake in progress is secondary (81).
+- Retakes are allowed until passing, with no universal limit; attempt limits, where set, count across versions; a reset needs authorisation (46, 74).
+- Certifying results never show answer keys, per-question correctness or percentages to learners. Feedback is qualitative first, and no mastery is inferred from inadequate evidence (74, 74a, 74b, 91).
+- A certificate means mastery under test conditions (55). No attempt number or «Predikat» on it (59).
+- Truthfully state the original result, the recalculated result and the current validity. No CONFIRMED or BERLAKU unless the result in force passes. Public verification never implies validity under review (96, 97, 78 K-05).
+- Pass mark 1–100%, with history not silently altered; editing one field preserves the others (78).
+- Key corrections clear stale explanations, and a missing misconception link is not shown as evidence (27–29). Terminology (30, 78).
+- Accountability views never imply completeness when recording failed (24). A print belongs to the school whose evidence it shows (25). Maintenance is scoped to work; emergency containment is per person (31).
+
+**Experience** (Daisy owns these words; `TINJAUAN-ACTIVE-GOVERNANCE.md` 53c3344f)
+- **Every screen** answers one question and offers the next step.
+- **Words:** one name per concept and one word per verdict, from Daisy's word list.
+- **No false promises.** No screen promises what PINTAR doesn't do. A missing figure says what will make it appear, and is never shown as zero.
+- **Learners** are compared only with their own earlier results: no ranking, no cheering, and advice is labelled as advice.
+- **People are told what changed their situation** (an ending, a recalculation, an approved retake). Confidentiality limits how much is said, never whether they learn that something happened.
+- **Accessibility counts as working:** 320 px, keyboard, screen reader, ID and EN, reduced motion.
+- **Language:** ID first, and EN complete. Paper follows the certificate's issued language, and the chrome follows the viewer.
+- **Guidance principle (owner, 1 Dec; Pete's research assessment §9, `docs/research/RESEARCH-ASSESSMENT-VISINF-2019.md` on `claude/hopeful-turing-43hvpr` 7fa711a5):** «PINTAR guides people clearly on how to use it, step by step where that helps. On educational decisions, PINTAR may make evidence-based recommendations, each with its basis, the evidence it rests on and its limits. The educator decides, and may set any recommendation aside.» It bears on Quiet Intelligence and 5.0 planning. The Indonesian wording is Daisy's, from the draft in §9, when convenient.
+
+**AI**
+- No learner personal information reaches an external provider. The AI is for educators only, and learners never interact with the provider (37, 44).
+- It is an optional paid add-on per school. Expiry never blocks existing content. There is a platform spending ceiling (38, 39).
+- Providers are PINTAR-qualified; import from a school's own AI is free and never made harder (40–42, 85).
+- AI drafts are single-answer (88).
+
+**Platform**
+- Windows 10 is the minimum; never require one particular browser (69).
+- No response-time promise without a process behind it (90).
+
+## 6 · Scope and roadmap
+- **The authoritative roadmap (owner, 1 Dec):** `docs/roadmap/PINTAR-CONSOLIDATED-ROADMAP-4.0-TO-5.0-REV3.md`, Revision 3.3 of 16 Nov, **as amended by the approved owner decisions since 16 Nov:**
+  - the **rationalisation milestone** (ruling 54; deferred, opening after Audit 79 Part II and before substantive 4.5 work);
+  - **one continuous development sequence 4.1 → 4.5 → 5.0**, with the comprehensive walkthrough after 5.0 (ruling 71);
+  - **4.5 absorbs the complete approved scope of 4.2**, and 4.2 is retired as a delivery milestone (ruling 72);
+  - **the strategic audits:** Audit 79 (ruling 79; Part I's eight-batch sequence, rulings 99 and 111; Part II approved in principle, ruling 117) and the post-4.5 audit the owner names in his First Experience vision;
+  - PINTAR Support's direction for 4.5 (ruling 90b).
+  A proposal or unresolved decision inside it **stays a proposal or unresolved decision until the owner explicitly approves it.** The 11 Nov roadmap (`PINTAR-ROADMAP.md`, `claude/roadmap-45-50`) is **historical evidence**. The master sequence and the knowledge base point here.
+- **Sequence:** 4.1 → 4.5 → 5.0; the comprehensive walkthrough comes after 5.0 (71, 72). 4.5-bound items stay there (89).
+- **Pilot:** 10 adults first, then a classroom pilot (55, 57).
+- **Deferred:** Guest Mode (66). Rationalisation: see §7.
+- **External institutional, IP or governance changes** need the owner and legal review (71).
+- **Other projects:** the `pintar` project is not modified, and `pintar-prod` and `pintar-staging` are left untouched without the owner (66–68).
+- **Rejected tools:** claude-mem, Find Skills, third-party Agent Skills and Caveman (108).
+- **Kept for later (owner, 1 Dec; documentation only, no build, no change to the current plan):**
+  - the **first-experience instrument** (`docs/research/INSTRUMEN-PENGALAMAN-PERTAMA.md`: five questions after each journey, and independent repetition of an equivalent task without help) is kept for the walkthrough after 5.0;
+  - **first-use guidance for heads of department, deans and administrators** is approved for future design assessment only: no mandatory tours, and no interruption to current development.
+
+## 7 · Open items
+- **Production gate PR-22,** including the hosted Auth check (18, 98, 103).
+- **PR-23:** L-112 is closed on staging by AR-B (main `40eb7cce`, staging 318). Production shared-computer use waits on a promotion that takes it.
+- **IP protection,** parked until 4.1 closes (105).
+- **Audit 79:** AR-B to AR-H (99, 111). **Part II is approved in principle**, with its scope set after Part I closes.
+- **Rationalisation milestone (54):** follows Audit 79 Part II and comes before substantive 4.5 development.
+- **R-2, retention and deletion (PR-2):** including backup retention (O11), a restore resurrecting deleted data (M-2), and its extension to support records **and to the knowledge base and operational records** (owner, 1 Dec, KB-C: covered without pre-empting the policy or legal decisions). An outstanding policy and production-readiness requirement; counsel per PRQ-3.
+- **Knowledge base and continuity (owner, 1 Dec).** Keep it comprehensive in substance and simple in structure; reuse authoritative records; no new governance layer. AR-C stays the priority.
+  - **KB-A · Restricted knowledge:** a separate private GitHub repository is approved in principle. Sharon proposes:
+    - its structure;
+    - access responsibilities and confidentiality boundaries;
+    - backup and continuity;
+    - how the public index points to restricted records.
+
+    The proposal comes to the owner **before implementation**. Neither repository holds credentials or operational secrets. Sensitive material already in public history is reported separately to the owner, with Sharon's assessment. Removing a file from a branch does not undo past exposure.
+  - **KB-A approved (owner, 1 Dec ~11:50Z):** Sharon's restricted-repository proposal (`KB-A-RESTRICTED-REPOSITORY-PROPOSAL.md`, b9bb9315) is approved in principle, on these conditions:
+    - least-privilege access and independent review;
+    - no credentials or operational secrets in either repository;
+    - authorised successors can obtain the restricted knowledge without depending on any AI session;
+    - sensitive records are kept out of AI-session contexts that don't need them;
+    - historical public-exposure concerns go to the owner separately.
+  - **KB-G · Consolidating working records (owner, 1 Dec):** working records reach main daily or at milestones, through docs-only PRs. **Main holds the latest authoritative record.** Work in progress since that merge is on the working branch, clearly marked as such.
+  - **Merging daily knowledge-base consolidations (owner, 1 Dec):**
+    - **Bob may merge routine documentation-only knowledge-base consolidations** once Sharon passes the confidentiality review and CI is green.
+    - **Covers:** recording existing approved decisions, updating handovers, and preserving engineering evidence.
+    - **Does not cover:** new product decisions, policy changes, or changes to existing approval boundaries.
+    - Any change to code, workflows, `CLAUDE.md` or `.claude` stays under the existing governance.
+    - Completed consolidations are reported in normal status updates; no separate approval is needed.
+  - **The First Experience vision** is preserved in the knowledge base as product philosophy, **not** as a governance requirement.
+  - **KB-E · Public-history sweep (Sharon, `KB-E-PUBLIC-HISTORY-SWEEP.md` d81f2259); recommendations approved (owner, 1 Dec):**
+    - the owner's personal email is replaced in current records by a role-based address, through new commits. The workflow and the protected request file go through the existing authorisation;
+    - the scanner's personal-information rule is improved, under Sharon's independent review;
+    - future commits use non-personal author emails;
+    - restricted finding detail moves to the private repository once it exists;
+    - **no history rewrite is authorised.**
+
+    **The sweep's limits, as recorded:** it covered every branch, commit and text blob, deleted files included. It **did not** examine pull-request refs, forks, comments, Actions logs and artifacts, binary files, home addresses, or generic high-entropy strings. **Those sources are unexamined, not verified clean.**
+  - **Owner decisions, 1 Dec (~15:20Z):**
+    - **Scanner email rule:** approved as Sharon's narrowly scoped correction:
+      - the allow-list entry is scoped to the two functional files;
+      - GitHub's no-reply addresses are allowed;
+      - nothing broader.
+
+      The optional CI author-email check (a workflow change) is **deferred until there is demonstrated need**.
+    - **Safeguarding (KB-B):** the outline is approved. **A named safeguarding contact and an alternate are required before a school activates sensitive reporting** (the owner's recommendation, carried into the policy). It is finalised with Dr Gladys's educational input and appropriate legal advice.
+    - **The restricted repository (KB-A):** proceed as agreed.
+    - **The backup and recovery jobs** (PR-4, PR-5, PR-6 and PR-27) stay explicitly visible as production-readiness conditions. **Documenting that they exist is never confirmation that they operate.**
+  - **KB-B · Learner-safeguarding policy:** approved for preparation. Sharon leads, with Daisy's contribution and Dr Gladys's educational input. It covers:
+    - institutional responsibilities;
+    - confidentiality;
+    - sensitive reporting;
+    - human oversight;
+    - the limits of PINTAR's responsibility.
+
+    It informs PINTAR Support. It adds no unapproved functionality and does not interrupt AR-C. Any legal or external engagement stays under existing authorisation.
+  - **KB-D · Audit and verification continuity:** consolidating the synthetic world, the journeys and the evidence onto main is supported. Preserving verification means preserving the ability to reproduce it. The proposal, including any workflow change, comes for separate approval.
+  - **KB-E · Step 1a:** Sharon's confidentiality verdict, then full verification, then a request for merge authorisation. Main becomes authoritative once the consolidation is accepted. Being publicly available already does not remove the need for review before further publication.
+  - **KB-F · Sol's two assessments** come once the knowledge base is complete:
+    1. **Knowledge preservation:** architectural, educational, operational and historical knowledge.
+    2. **Continuity:** can an independent engineer, using only the knowledge base and the repository, understand PINTAR, find its current state and resume authorised work safely?
+
+    Material gaps are corrected. A collection of documents is not proof of continuity; using them successfully is.
+- **Efficiency measures:** the Agent Skills measurement runs to 10 Dec; G and H1 come after that, with Sharon's clearance (108, 109).
+- **D-7:** counsel questions and fees (85).
+- **Smaller pending items:**
+  - post-4.1 compatibility items (69);
+  - the O-5 accommodations review (59);
+  - the 90b items still awaiting approval;
+  - the K5 Vercel plan (67);
+  - the username wording (77).
+- **Delegated merge and staging: trial approved (ruling 117).** Its effectiveness is judged on engineering outcomes.
+- ~~Owner, to decide: may a batch's merge and staging promotion be delegated?~~
+  - **Proposed condition:** Sharon PASS, Daisy PASS, and green ci and journeys on the frozen candidate. The owner is informed afterwards, and production stays the owner's without exception.
+  - **Why:** staging holds only synthetic data, and a merge commit can be reverted.
+  - **Until decided,** the merge stays with the owner.
+- **«kamu» on SD learner pages:** Daisy settles its age-appropriate use, keeping appropriate formality in official records and communications (ruling 117).
+- **To reconcile:**
+  - 46 and 74 read together, which are compatible: limits apply only where set.

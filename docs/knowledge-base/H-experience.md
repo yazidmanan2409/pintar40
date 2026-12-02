@@ -1,0 +1,65 @@
+# H · Design and human experience
+
+**Owner: Daisy.** This page points to the authoritative records for words, screens, accessibility and the learner's and educator's experience. It is an index: the records it names govern, and this page rewrites none of them.
+
+**Status (1 Dec 2026):** the binding H records are listed here at their paths on `ux-1/daisy-experience`. Step 1b copies them to main at the same paths. Until that lands, read them from `ux-1/daisy-experience`.
+
+## 1 · Read first
+
+1. **[A · Product](A-product.md), «The First Experience».** It's the test every H decision answers to: would a teacher, a parent or a ten-year-old understand this screen without being told?
+2. **The binding word list:** `docs/coordination/ux/roadmap/TINJAUAN-AR79-PLAN.md` §2.
+3. **This domain's own pages:**
+   - [H-KOSAKATA](H-KOSAKATA.md): the current words in one place;
+   - [H-PRINSIP](H-PRINSIP.md): the principles, with examples;
+   - [H-PERIKSA](H-PERIKSA.md): the checklist and the review procedure.
+4. **The forbidden-word rules and their reasons:**
+   - the rules: `docs/coordination/ux/completion-4.1/kata-terlarang.json`;
+   - the reasons: `docs/coordination/ux/completion-4.1/KATA-TERLARANG-CATATAN.md`.
+
+## 2 · Authoritative records
+
+| Topic | Record | Standing |
+|---|---|---|
+| Binding ID/EN word list: concept names, verdict pairs, words never shown in the UI | `docs/coordination/ux/roadmap/TINJAUAN-AR79-PLAN.md` §2 (also §6, §7) | **binding** |
+| **The three outcomes:** «Belum lulus» (known, not met), «Belum dapat ditentukan» (cannot be decided yet), «Tidak dapat dihitung» (excluded). One outcome per text, never confused | `KATA-TERLARANG-CATATAN.md` §v3, enforced by `kata-terlarang.json` v3.2 | **binding** |
+| Forbidden words, checked by CI (`selftest/kata-terlarang.json`, an exact copy) | `docs/coordination/ux/completion-4.1/kata-terlarang.json` (the source) and `KATA-TERLARANG-CATATAN.md` (the reason for each rule) | **binding**, v3.2. Change it in the source first, then copy |
+| Shared phrases: «as of», «as issued», correction, «not concluded», refusals | `docs/coordination/ux/completion-4.1/KOSAKATA-RIWAYAT-DAN-PENOLAKAN.md` | **binding** |
+| Register: «kamu» on SD learners' own screens, «Anda» elsewhere, one register per page | `docs/coordination/ux/completion-4.1/KEPUTUSAN-KAMU-SD.md` | **binding, decided; not yet built** (AR-G, L-158) |
+| Recovery screens: one screen, one sentence, one next step | `docs/coordination/ux/completion-4.1/A3-KODE-PEMULIHAN.md` | **binding** |
+| Words per batch, written before the code. Each records what was decided and why | `completion-4.1/ARA-KATA.md`, `ARB-KATA.md`, `ARC-KATA.md`, `CI1B-KATA.md`; `roadmap/CI1-KATA.md`, `CI2-KATA.md`; D2R, Z-V2, C3W, A2 | **records**. The latest batch's record wins where they differ (e.g. ARC §1 corrects ARA's EN «Not passed» to «Not passed yet») |
+| Design system: tokens v3, colour, type, layout, motion, accessibility (WCAG 2.2 AA, 44px targets), components, journey compositions | `docs/coordination/ux/sistem-desain/` (README, `project/01–13`, `tokens.json`, `components/`) | **binding** (approved in principle 5 Oct; application ready 8 Oct). Implemented in `src/app/globals.css` and `src/app/experience.css` on main |
+| Design doctrine for builders: terminology, states, responsive, accessibility, checklist | `docs/coordination/design/PINTAR-DESIGN-SKILL-SPEC.md` (main) | **binding as doctrine**; specification only; §18 non-canonical |
+| Word skill for builders | `.claude/skills/pintar-words/SKILL.md` (main) | **current**; points to the records above |
+| The design reflection (R-1 to R-3: one chapter appears once; the 320 note) | `docs/coordination/ux/roadmap/REFLEKSI-DESAIN-2026-11.md` | **binding** (owner-approved) |
+| Journeys J1–J12 | `docs/coordination/ux/roadmap/AUDIT-79-SKRIP-PERJALANAN.md` | **current** (replaces its DRAF) |
+| The strings themselves | `src/lib/hle.ts` (main) | **implementation**. The records above govern what it may say |
+| Accessibility audit and screen-reader procedure | `audit/a11y.mjs`; `docs/completion-4.0/acceptance/SCREEN-READER-SCRIPT.md` (main) | **current** / 4.0 era |
+
+## 3 · Superseded: do not follow
+
+| Record | Superseded by |
+|---|---|
+| `docs/product/PINTAR-DESIGN-LANGUAGE.md` («PINTAR 2.0», calls itself canonical) | Superseded by the design system v3 (`docs/coordination/ux/sistem-desain/`) and its implementation in `globals.css`. Historical. |
+| `docs/coordination/ux/TERMINOLOGY-V1-FREEZE-PACKAGE.md` and its proposal, change-impact and 4.0 inventory | Superseded in part by `TINJAUAN-AR79-PLAN.md` §2 and the per-batch KATA records. Where they differ, §2 wins. Historical. |
+| `src/lib/hle.ts`, `src/app/globals.css` and `experience.css` on `ux-1/daisy-experience` | October snapshots. Read the code on main only. |
+
+## 4 · How H work is reviewed (in practice today; a short procedure page will follow)
+
+- **Words before code.** The batch's KATA record fixes the words, ID and EN, before the builder writes them. A mechanical word check (`completion-4.1/alat/periksa-kata.py` with the batch's expected strings) compares the built string table.
+- **Captures at 1280, 390 and 320** for any screen that changes the learner bar or a result page.
+- **Two readings:** against the word list, then as someone seeing PINTAR for the first time (a teacher between lessons, a parent on a phone, a ten-year-old). A second reader (a sub-agent) is allowed; the verdict stays Daisy's.
+- **Verdicts:** PASS, or open items with their words, recorded in the batch's KATA record.
+
+## 5 · Journeys and recovery
+
+| Journey | Who | Where |
+|---|---|---|
+| J1 First day (SD) · J2 One chapter, start to certificate · J3 The gate, the retake, the new result · J4 An interrupted sitting | learner | `docs/coordination/ux/roadmap/AUDIT-79-SKRIP-PERJALANAN.md` §2; the composed screens in `sistem-desain/project/` (J1–J7) |
+| J5 A teacher's week · J6 Authoring with AI drafts · J7 A key correction after results exist | teacher | the same |
+| J8 A school year set up · J9 A promotion, then a transfer · J10 Locked out · J11 Reading the school · J12 Operating PINTAR | admin, head, operator | the same |
+| Recovery: an interrupted or moved sitting, permissions, nothing to resume | learner and teacher | `docs/coordination/ux/completion-4.1/A3-KODE-PEMULIHAN.md` |
+| Time running out, held, ended, past the deadline | learner and teacher | `ARC-KATA.md` §9 and rows 3 and 4 |
+
+## 6 · Gaps (known)
+
+- **A state-by-state map** of each journey (J1–J12 against its screens and recovery), drawn from the script and the batch records. To come after AR-C.
