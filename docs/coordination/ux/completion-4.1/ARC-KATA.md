@@ -914,3 +914,23 @@ The recapture goes to the audit builder via Bob. I'll judge it when it lands.
 - **Word check:** kata-terlarang v3.3 gives 0 hits.
 
 **If (B) is ruled instead:** `hasil.ulang_boleh` stays as it is, and the teacher's new act needs its words when it's designed. Until then, the learner page is honest only if the teacher can act, so (B) can't ship without that act.
+
+## L-166 (Sharon ruled (A), 07:38Z): the surface-by-surface map (Second Eye 07:43Z), 2 Dec 07:48Z
+
+**One new key, everything else reused.** The new key is `siklus.kartu.kesempatan_tersedia`: «Kesempatan ke-{n} dari {batas} dapat dikerjakan.» / «Attempt {n} of {batas} can be taken.» ({n} is the attempt she would start, as the database counts it).
+
+| Surface | Heading | Line | Button |
+|---|---|---|---|
+| 1. Result page (certifying, in the `[data-ulang]` block after «Baca lagi») | none | `siklus.kartu.kesempatan_tersedia`, in place of `hasil.ulang_boleh` | `siklus.aksi.penguasaan` «Mulai Uji Penguasaan» |
+| 2. Home, «Langkah berikutnya» | `siklus.di.penguasaan` «Siap untuk Uji Penguasaan» (reused, with no new «lagi» heading) | `siklus.kartu.kesempatan_tersedia`, **not** `siklus.siap.arti` («Semua pelajaran sudah dibaca» can be false here) | «Mulai Uji Penguasaan» |
+| 3. Chapter page | same as the home | same | same |
+| 4. «Apa berikutnya» | none | `siklus.kartu.kesempatan_tersedia` | «Mulai Uji Penguasaan», then «Lihat bagian yang perlu dipelajari lagi» as a secondary link, with no verdict card (R3-B shape) |
+| 5. TANPA_HASIL_RESMI (`HasilTanpaPutusan`) | its heading and `_arti`, unchanged | then `siklus.kartu.kesempatan_tersedia` | «Mulai Uji Penguasaan» |
+
+**The «no result yet» state** uses rows 2–4 unchanged.
+
+**Notes:**
+- **After the last allowed attempt** (attempts used up), `hasil.ulang_boleh` stays and is true there; «minta» stays the teacher's path.
+- **TIDAK_DIHITUNG:** no offer, as Sharon ruled. `hasil.tidak_dihitung_arti` («Tanyakan langkah berikutnya kepada guru Anda.») stays true, since the teacher resolves it.
+- **On TANPA_HASIL_RESMI,** the offer sits under «… tidak ada hasil yang dicatat untuk bab ini.». The two read as cause, then next step, with no contradiction: nothing official was recorded, so an official attempt is open.
+- **Word check:** kata-terlarang v3.3 gives 0 hits.
