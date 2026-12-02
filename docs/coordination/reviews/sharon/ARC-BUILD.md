@@ -1087,6 +1087,67 @@ select p.proname,
   - **The suspended account:** `may_start_assessment` doesn't check suspension, but a suspended learner can't sign in (Auth ban). **Add a red-first case anyway:** a suspended learner gets no offer and the start refuses.
   - **Closed assignment, outside the window, withdrawn release:** already refused by `may_start_assessment` (ASSIGNMENT_*, OUTSIDE_WINDOW, RELEASE_WITHDRAWN), so gating on `.ok` covers them.
 
+## L-166 / C-R7-1, the owner's answer (07:43Z via Bob): no voluntary retake after a pass, enforced in the database. Migration 322: my conditions (2026-12-02 ~08:15Z)
+**The owner's rule:**
+- retakes within the limit without approval **until passing**;
+- **no voluntary retake after a pass**;
+- materials and practice stay available;
+- governed procedures (invalidated results, reassessment, legitimate exceptions) are unaffected;
+- enforced at the database **and** the application, never by hiding a button.
+
+**This supersedes L166-2's screen-only form:** the database now refuses, and the screens follow `may_start().ok`.
+
+**1 · What counts as «passed» (one helper, named, reader-independent)**
+- **New internal helper** `lulus_berlaku(p_person, p_learning_assignment)`: SECURITY DEFINER, `search_path` pinned, revoked from every client role and pinned in `exec_release`. It is true **only** when the Uji Penguasaan sitting in force (`sesi_berlaku(p_person, la, 'POST_TEST')`):
+  - is **certifying** (`bersertifikasi`);
+  - is **counted**, meaning the same rule as 321's RESMI branch read **independently of the reader**: no row in `evidence_class_overrides`, **and** (in `official_sessions` **or** its institution `is_synthetic`). **Never** `sesi_disisihkan_bagi_saya`, whose answer depends on who calls;
+  - **passed by its result in force:** the row `hasil_murid_id(session)` points to, which is the governed key-correction result, never the sealed original, with the same pass rule `session_outcome` uses for `lulus` (the safety gate and the mark against the sitting's `pass_mark`, including `tujuan_gerbang_terlewat`).
+- **Equality pinned:** for every RESMI certifying sitting in the db test, `lulus_berlaku` equals `(session_outcome(s) ->> 'lulus')::boolean`, read as the learner. **A divergence fails.**
+
+**2 · The refusal**
+- In `may_start_assessment`, for a POST_TEST of a learning assignment: `if lulus_berlaku(v_person, v_aa.learning_assignment_id) and not <an approved, UNUSED grant exists> then ok := false; reason := 'PASSED_IN_FORCE'`.
+- **Placed before** the `ATTEMPT_LIMIT_REACHED` check, so the true cause is named (C-12).
+- `start_assessment` raises with it, as it does for every reason (INV-27).
+- **The code: `PASSED_IN_FORCE`.**
+
+**3 · Exceptions the refusal must NOT catch (Bob's list, answered)**
+- **(a) An approved, unused retake grant:** a governed exception. Unused means the same predicate as `percobaan_saya` and `daftar_pengerjaan.izin_belum_dipakai`: APPROVED and no sitting carries its `attempt_request_id`. **One helper, not a third copy.** Note that `percobaan_izin_jumlah` counts used grants too, so it is **not** the right test here.
+- **(b) A set-aside or invalidated pass:** not counted, so `lulus_berlaku` is false, and the learner may sit within the limit. Resolving it is the teacher's or the school's (D5B-1).
+- **(c) A non-official sitting in a real school** (TANPA_HASIL_RESMI): not counted, so no block.
+- **(d) A key correction (recalculation):**
+  - pass → fail unblocks, because it reads `hasil_murid_id`;
+  - fail → pass blocks thereafter.
+- **(e) The governed reset or reassessment route:** if one exists or is added, it must create its sitting through a grant (a) or through its own authorised path. **No such route is created in 322, and none is invented here.** Anything else is the owner's.
+- **Not caught by design:**
+  - **PRE_TEST:** no verdict, unchanged;
+  - **non-certifying Uji Penguasaan:** unchanged in 322. The owner's rule names passing a certifying assessment. Whether a non-certifying «target met» also blocks is **a question for Bob to put to the owner**, and is not built.
+
+**4 · Red first (db, rolled back, as the learner) and plants**
+- **Cases:**
+  1. 1 of 2, not passed → ok;
+  2. 1 of 2, a certifying counted pass → `PASSED_IN_FORCE`, and `start_assessment` refuses;
+  3. case 2 plus an approved unused grant → ok; after that grant is used → refused again;
+  4. case 2 with the pass set aside (an override row) → ok within the limit;
+  5. a key correction flipping pass → fail → ok; fail → pass → refused;
+  6. a passed sitting in an `is_synthetic` school → refused; a non-official passed sitting in a real school → ok;
+  7. non-certifying passed → unchanged; PRE_TEST → unchanged;
+  8. a pass at 2 of 2 → the reason is `PASSED_IN_FORCE`, not `ATTEMPT_LIMIT_REACHED`;
+  9. the `lulus_berlaku` ≡ `session_outcome.lulus` equality.
+- **Plants**, each caught:
+  - the pass check removed (2 → ok);
+  - the original result read instead of `hasil_murid_id` (5 fails);
+  - `sesi_disisihkan_bagi_saya` or a raw read used instead of the override row (4 fails);
+  - `percobaan_izin_jumlah` used instead of «unused» (3's second half fails);
+  - the check placed after the limit (8 fails).
+- **App:** the screens follow `.ok`. ARC-C506-style app cases cover a pass with no offer, and the result page's line (Daisy's words) never promises a voluntary retake after a pass.
+- **The terminal DO asserts:**
+  - `may_start_assessment`'s source calls `lulus_berlaku` before the limit check;
+  - `lulus_berlaku` reads `sesi_berlaku`, `hasil_murid_id`, `evidence_class_overrides` and `official_sessions`;
+  - `lulus_berlaku` is revoked from clients;
+  - `may_start_assessment`'s grants are unchanged (authenticated and service_role).
+
+**5 · Staging:** 322 is added to ARC-STAGING-CHECKLIST.md as PENDING its sha.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
