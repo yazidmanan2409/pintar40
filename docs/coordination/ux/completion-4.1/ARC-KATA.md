@@ -1062,7 +1062,10 @@ Not a redirect. The page renders its own short state, with the chapter's heading
 
 **The queue row:**
 - Under that line, **«Setujui» isn't offered.** A button that can only fail is a dead end (H-PRINSIP §3). «Tolak» stays, with **no prefilled reason**, so the approver writes their own or leaves it blank, as the act allows.
-- The request still counts in «Menunggu Anda». A decision (decline) is still the approver's, so the count is honest.
+- **Corrected by Sharon's D-3 ruling at 08:33Z (via Bob 08:51Z): it does not count in «Menunggu Anda».** No decision the approver could take would change an outcome, so counting it would be a false «waiting».
+  - The row stays visible in the queue list, below the «Menunggu Anda» block, so the approver can tidy it with «Tolak» if they want.
+  - It doesn't stop `menunggu.kosong` from showing. The empty line and the row don't contradict each other, because the row itself says nothing is needed.
+  - If the pass is later invalidated, the request counts again on its own (derived).
 - Where `lulus_berlaku` is null (no CAN_VIEW_LEARNER_RESULT), the row is unchanged. A stale «Setujui» there gets the generic SITTING_NOT_ALLOWED words, as ruled.
 
 kata-terlarang v3.3: 0 hits in scope.
