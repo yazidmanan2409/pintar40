@@ -10,7 +10,27 @@ Branch `claude/audit-79-world`, head after 2919d361. Nothing is in flight: no ru
   - the stale probe id F01-D01 in `audit/dunia/uji-selftest-menolak.sh`;
   - the cross-surface checks as a per-batch layer.
 
-## Paused 1 Dec 2026, 22:5xZ (owner, via Bob 22:50Z): what is pending, in order
+## Paused 2 Dec 2026, 04:4xZ (owner, via Bob 04:34Z: «calling it a day before the freeze»): FIRST ON RESUME, in order
+Nothing is running; every worktree is clean (config.toml restored); the stack is READY. **Reset the local stack before any
+selftest** (`supabase db reset --local`); the world/journey data left in it is not for the self-tests.
+1. **Row 7, journey B, red then green** (Second Eye's S21k–S21m, option (a)):
+   - **red:** a worktree of main `5cbf08cf` with `git diff b9591ce4 3bd09b29 -- audit/journey.mjs` applied (applies cleanly);
+     expected FAIL or BLOCKED at S21k for the right reason (no AR-C behaviour), not a harness lookup;
+   - **green:** journey B on the AR-C head (3bd09b29 at the pause; take Bob's head on resume);
+   - run with the scratchpad's `jb.sh <worktree> <out> <sha>` (job B by hand: migrations only, no seed; Mailpit 54325/54324;
+     the workflow's synthetic constants; Chromium only, BD11 BLOCKED here for want of Firefox/WebKit, an environment reason);
+   - send the step outputs to Second Eye, Sharon (she requires them) and Bob; push once.
+   - History: run 1 (03:37–04:07Z) NOT COUNTED (harness: tugasBab() took S26's newer assignment; fixed in 3bd09b29);
+     run 2 (from ~04:24Z) VOID, stopped at the owner's pause after 71 steps.
+2. **Then the AR-C freeze walk** on the frozen sha (Bob calls it): ar-c-periksa.mjs (G3, C1, C1-guru, C1-lanjut,
+   C1-approved, C2/R-1, C5, C6-akhir, C6-waktu incl. row 5c), each shown red on its plant; local first, CI per Bob.
+3. Then the F §2 re-run from zero (gap 2), and the KB-D proposal.
+
+Done 2 Dec (for the record): AR-C checks built and shown red (8b159ec1, 559e0bdc); row 5c fixture w9-tanpa-batas-tutup;
+row 5b fixtures j3-disisihkan, j3-tanpa-resmi; preflight on 0be7d015 A and B GREEN; Daisy's recaptures acbcf76d (rows
+5/5b/5c, 0be7d015) and 02b12b0a (R5-D/R5-E, 7fc63af7; Daisy passed 5 and 5c); F §2 co-review PASS (kb-f2 fe409ddf).
+
+## ~~Paused 1 Dec 2026, 22:5xZ~~ (superseded by the order above) (owner, via Bob 22:50Z): what is pending, in order
 Nothing is running and nothing is uncommitted; every worktree's `config.toml` is restored. The local world is loaded with fixture `j3-pemetaan-campur` (main stack); reset before any self-test.
 1. **The AR-C freeze walk, the moment Bob sends the sha** (after rows 5 and 7).
    - G3 is built and shown red on 23868e95.
