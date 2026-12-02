@@ -1084,3 +1084,11 @@ kata-terlarang v3.3: 0 hits in scope.
 **Under (a) with D-3 (Bob 08:51Z):** the 08:54Z note above applies. The row stays in the queue with `kesempatan.antrean.sudah_lulus` and «Tolak» only, uncounted.
 
 **My preference is still (b).** It leaves no moot row for the approver to tidy, and the teacher's row carries the record.
+
+### Settled: (b), as built (Bob 08:58Z, Sharon round 3 at 08:39Z), 2 Dec 09:01Z
+
+- **A PENDING request lapses at the pass.** It leaves the approver's queue, and it's neither listed nor counted. Both decide actions are refused. It reverses itself if the pass is invalidated.
+- **`kesempatan.gugur_lulus_diminta` is restored** on the teacher's class row, gated by D322-1: «Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan.»
+- **`kesempatan.antrean.sudah_lulus` is retired,** and so is `kesempatan.sudah_tidak_menunggu`.
+- **A stale «Setujui» or «Tolak»** gets `pengerjaan.galat.passed_in_force` for an examiner, and SITTING_NOT_ALLOWED otherwise.
+- **The 08:49Z queue-row section and its 08:54Z D-3 note are superseded.** The two preceding sections stay only as the history of the decision.

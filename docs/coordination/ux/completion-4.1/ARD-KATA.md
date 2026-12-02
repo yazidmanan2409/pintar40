@@ -42,7 +42,7 @@
 
 - **L-58:** the count line `pimpinan.menunggu.satu` / `banyak` counts **every kind together**. The line above Bagian A no longer says «1 … menunggu persetujuan» while Bagian A says «Tidak ada keputusan yang menunggu Anda».
 - **`pimpinan.menunggu.nihil` is replaced** by `menunggu.kosong`, shown only when every kind is 0.
-- **A request whose learner has a pass in force isn't counted** (Sharon D-3, 08:33Z; see ARC-KATA, L-166). Its row stays in the queue list with `kesempatan.antrean.sudah_lulus` and «Tolak» only.
+- **A request whose learner has a pass in force lapses** (Sharon round 3, 08:39Z; see ARC-KATA, L-166). It isn't listed or counted. The teacher's class row reads `kesempatan.gugur_lulus_diminta`.
 - **`kesempatan.menunggu`** («permintaan kesempatan tambahan menunggu persetujuan») stays where it is used on its own page. In Bagian A, the row is `menunggu.pimpinan.ulang`, with «Anda».
 
 ## 4 · The second person (key corrections; L-69)
