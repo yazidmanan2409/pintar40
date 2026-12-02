@@ -1,0 +1,108 @@
+{
+  "perjalanan": "ar-d",
+  "nama": "AR-D · tanpa yang menunggu · R-2",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)"
+  ],
+  "mulai": "2026-12-02T08:06:04.313Z",
+  "langkah": [
+    {
+      "id": "D0",
+      "judul": "the teacher of 8A signs in, nothing waiting",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 3013
+    },
+    {
+      "id": "M0",
+      "judul": "the teacher's home with nothing waiting: only the empty line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-m0-mengajar"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "SMP Sintetis Cendekia / TA 2026/2027 RABU, 2 DES 2026 Selamat sore, Dimas Saputra Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. Tidak ada yang menunggu keputusan Anda hari ini. KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8A Matematika 6 murid Pemetaan Awal — Persamaan Linear Satu Variabel · 2/6 mengumpulkan Uji Penguasaan — Persamaan Linear Satu Variabel · 1/6 mengumpulkan Pemetaan Awal — Statistika Dasar · 1/6 mengumpulkan Uji Penguasaan — Statistika Dasar · 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid SEDANG BERJALAN Pemetaan Awal — Persamaan Linear Satu Variabel · 8A Senin, 31 Mei 2027 2/6 mengumpulkan Berjalan Uji Penguasaan — Persamaan Linear Satu Variabel · 8A Senin, 31 Mei 2027 1/6 "
+      },
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 2368
+    },
+    {
+      "id": "R2-beranda",
+      "judul": "R-2 on /mengajar: each running assessment named once, every date labelled",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-R2-beranda"
+      ],
+      "amatan": [],
+      "data": {
+        "rows": [
+          "Pemetaan Awal — Persamaan Linear Satu Variabel · 8A Senin, 31 Mei 2027 2/6 mengumpulkan Berjalan",
+          "Uji Penguasaan — Persamaan Linear Satu Variabel · 8A Senin, 31 Mei 2027 1/6 mengumpulkan Berjalan",
+          "Pemetaan Awal — Statistika Dasar · 8A Senin, 31 Mei 2027 1/6 mengumpulkan Berjalan",
+          "Uji Penguasaan — Statistika Dasar · 8A Senin, 31 Mei 2027 1/6 mengumpulkan Berjalan"
+        ]
+      },
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 2124
+    },
+    {
+      "id": "R2-kelas",
+      "judul": "R-2 on /mengajar/7efd695a-5c46-4663-9651-6e36252727fd: each running assessment named once, every date labelled",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-R2-kelas"
+      ],
+      "amatan": [],
+      "data": {
+        "rows": [
+          "Pemetaan Awal — Persamaan Linear Satu Variabel Senin, 31 Mei 2027 2/6 mengumpulkan Berjalan",
+          "Uji Penguasaan — Persamaan Linear Satu Variabel Senin, 31 Mei 2027 1/6 mengumpulkan Berjalan",
+          "Pemetaan Awal — Statistika Dasar Senin, 31 Mei 2027 1/6 mengumpulkan Berjalan",
+          "Uji Penguasaan — Statistika Dasar Senin, 31 Mei 2027 1/6 mengumpulkan Berjalan"
+        ]
+      },
+      "tab": 0,
+      "url": "/mengajar/7efd695a-5c46-4663-9651-6e36252727fd",
+      "ms": 2061
+    },
+    {
+      "id": "M7",
+      "judul": "L-83: Dimas's W12 draft package, its head in «Perlu tindakan», names its next step",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-m7-paket"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "Studio Perbandingan dan Skala Matematika · SMP · Kelas 8 Perlu tindakan Ada yang bisa Anda selesaikan sekarang di Studio. Lihat seperti murid Soal dalam paket ini Periksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini. 3 soal dalam 2 pelajaran Pelajaran Perbandingan senilai (2 soal) Skala pada peta (1 soal) Buka Perbandingan senilai · 2 soal Buat draf soal dengan AI Soal 1 dari 3 · Pemetaan Awal · Mudah Harga 2 pensil Rp6.000. Berapa harga 6 pensil? A A. Rp18.000 Kunci Alasan: Faktornya 3. B B. Rp12.000 Alasan: Faktornya 3, bukan 2. Pemahaman keliru: Faktor hanya pada satu besaran CDK-SENILAI C C. Rp6.000 Alasan: Harganya ikut bertambah. Pemahaman keliru: Faktor hanya pada satu besaran CDK-SENILAI D D. Rp36.000 Alasan: Faktornya 3, bukan 6. Pemahama"
+      },
+      "tab": 0,
+      "url": "/studio/paket/8ff6019a-afdd-40ef-95f5-149cd26fc129",
+      "ms": 1810
+    },
+    {
+      "id": "D9",
+      "judul": "sign out",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/",
+      "ms": 331
+    }
+  ],
+  "selesai": "2026-12-02T08:06:16.023Z",
+  "sampai_akhir": true
+}

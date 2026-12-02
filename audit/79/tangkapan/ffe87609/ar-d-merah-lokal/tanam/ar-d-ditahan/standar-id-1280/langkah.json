@@ -1,0 +1,34 @@
+{
+  "perjalanan": "ar-d-ditahan",
+  "nama": "AR-D · pengerjaan ditahan",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: pengerjaan ditahan, menunggu keputusan guru (sintetis)"
+  ],
+  "mulai": "2026-12-02T08:08:33.488Z",
+  "langkah": [
+    {
+      "id": "M5",
+      "judul": "the teacher of 8A: Galih's held sitting in «Menunggu Anda», first, and no empty line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-m5-beranda",
+        "02-m5-kelas"
+      ],
+      "amatan": [],
+      "data": {
+        "words_beranda": "SMP Sintetis Cendekia / TA 2026/2027 RABU, 2 DES 2026 Selamat sore, Dimas Saputra Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. Tidak ada yang menunggu keputusan Anda hari ini. KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8A Matematika 6 murid Pemetaan Awal — Persamaan Linear Satu Variabel · 2/6 mengumpulkan Uji Penguasaan — Persamaan Linear Satu Variabel · 1/6 mengumpulkan Pemetaan Awal — Statistika Dasar · 1/6 mengumpulkan Uji Penguasaan — Statistika Dasar · 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid SEDANG BERJALAN Pemetaan Awal — Persamaan Linear Satu Variabel · 8A Senin, 31 Mei 2027 2/6 mengumpulkan Berjalan Uji Penguasaan — Persamaan Linear Satu Variabel · 8A Senin, 31 Mei 2027 1/6 ",
+        "words_kelas": "PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Mengajar Masuk sebagai Dimas Saputra Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 7427
+    }
+  ],
+  "selesai": "2026-12-02T08:08:40.915Z",
+  "sampai_akhir": true
+}

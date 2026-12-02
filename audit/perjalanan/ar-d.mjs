@@ -16,6 +16,23 @@
 //      M3  the second person (w14.kaprodi) on Studio's home and in the queue (/studio/tinjau): «1 perbaikan kunci
 //          menunggu konfirmasi Anda»; no studio.beranda.tak_ada_tugas on the home; the queue lists the correction
 //      M4  the proposer (w14.admin) on Studio's home: nothing says a key correction waits for HER confirmation
+//      M5  a HELD sitting (fixture ard-ditahan, on a fresh world: Galih's account suspended and the suspension lifted,
+//          his open Uji Penguasaan still held, its release the teacher's decision): the teacher of 8A, on /mengajar and
+//          /mengajar/[8A], a «Menunggu Anda» block with «1 pengerjaan ditahan, menunggu keputusan Anda»
+//          (menunggu.guru.lepas), before «Layak dikerjakan lebih dulu», and no empty line
+//      MF  kind F (Bob 06:58Z: in AR-D once Sharon rules it clean; she has, Second Eye 07:02Z): an integrity observation (fixture
+//          ard-integritas: Galih's recovery on a second session, allowed by his teacher) waits for SMP Cendekia's head
+//          of department (smp.wakasek, CAN_REVIEW_INTEGRITY): on Studio's home «1 catatan integritas menunggu tinjauan
+//          Anda» (menunggu.integritas), naming no learner, on Studio's home and in /pimpinan Bagian A (the count line
+//          equal to the rows' sum there too); studio.integritas.kosong not shown on /studio/integritas; the teacher
+//          (not a reviewer) shows no such line; D-4: the learner's name, the reason and the observation's kind appear
+//          nowhere on the reviewer's home or in the /pimpinan block; D-3: a reviewer with the same capability in another
+//          school (w14.kaprodi) sees no integrity row on Studio or /pimpinan
+//      M6  the teacher who only REQUESTED a retake (j3.guru, fixture ard-menunggu) has no retake row on /mengajar: the
+//          teacher's retake kind is dropped (Bob, Sharon, Daisy). A must-not: red first by its plant (m6)
+//      M7  L-83 (Daisy §5, check 4): the teacher of 8A, author of W12's draft package, on its page: the head says
+//          «Perlu tindakan» and explains «Langkah berikutnya, «{langkah}», menunggu Anda.» with the step named; never
+//          the old «Ada yang bisa Anda selesaikan sekarang di Studio.»
 //      M0  with nothing waiting (the world as loaded), the teacher's home: no «Menunggu Anda» row, and exactly the
 //          empty line «Tidak ada yang menunggu keputusan Anda.» (menunggu.kosong: no «hari ini»)
 //   R2  R-2 (§0a): on /mengajar and /mengajar/[8A] (the world as loaded: W9's open Uji Penguasaan in 8A), each running
@@ -24,14 +41,17 @@
 // The words are read from the screen (ID, and EN where Daisy gave it), never from a CSS class alone: AR-D's markup is
 // not written yet, so the block is found by its heading's words and its rows by their own.
 //
-// RED FIRST: on a head before AR-D every assertion but M4 is red by itself. M4 says what must NOT be shown, which that
-// head already meets, so its red is a PLANT: AUDIT_AR_D_TANAM=m4 writes the second person's line into the proposer's page
-// IN THIS BROWSER ONLY, right before M4 reads it (a DOM change; no product, no database change). Never set on an
+// RED FIRST: on a head before AR-D every assertion but M4, M6, MF-antrean, MF-bukan-pemilik and MF-lain-sekolah-* is
+// red by itself. Those say what
+// must NOT be shown, which that head already meets, so their red is a PLANT: AUDIT_AR_D_TANAM=m4,m6,mf (mf: the queue's empty line, the
+// teacher's and the other school's integrity row) writes the
+// forbidden line into that reader's page IN THIS BROWSER ONLY, right before the check reads it (a DOM change; no product, no database change). Never set on an
 // evidence run.
 import { appendFileSync } from "node:fs";
 import { join } from "node:path";
 import { APP, LEBAR, dunia, jalan, keluar, lewatiTur, masukEmail, muatUlang, pilihBahasa } from "./lib.mjs";
 
+const ULANG_APAPUN = /permintaan kesempatan tambahan menunggu|requests? for an extra attempt waiting/i;
 const TANAM = new Set((process.env.AUDIT_AR_D_TANAM ?? "").split(",").map((x) => x.trim()).filter(Boolean));
 const RAPI = (t) => (t ?? "").replace(/\s+/g, " ").trim();
 const LABEL_M = ["bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)", "keadaan fiksasi: tiga keputusan menunggu pemiliknya (sintetis)"];
@@ -39,6 +59,10 @@ const JUDUL_M = /^(Menunggu Anda|Waiting for you)$/i;
 const KOSONG = /Tidak ada yang menunggu keputusan Anda|Nothing is waiting on your decision/i;
 const KOSONG_TEPAT = /(^|[.!?] |\n)(Tidak ada yang menunggu keputusan Anda\.|Nothing is waiting on your decision\.)/;
 const NIHIL_LAMA = /Tidak ada keputusan yang menunggu Anda|No decisions are waiting for you/i;
+const DITAHAN = /\b1 pengerjaan ditahan, menunggu keputusan Anda\b|\b1 held sittings? waiting for your decision\b/i;
+const INTEGRITAS = /\b1 catatan integritas menunggu tinjauan Anda\b|\b1 integrity notes? waiting for your review\b/i;
+const ALASAN_F = "Sintetis: perangkat murid diganti (dunia audit AR-D).";   // the teacher's reason in fixture ard-integritas
+const INTEGRITAS_APAPUN = /catatan integritas menunggu tinjauan Anda|integrity notes? waiting for your review/i;
 const LANJUT = /\b1 murid meminta izin melanjutkan\b|\b1 students? asking to continue\b/i;
 const ULANG_PIMPINAN = /\b1 permintaan kesempatan tambahan menunggu persetujuan Anda\b|\b1 requests? for an extra attempt waiting for your approval\b/i;
 const KOREKSI = /\b1 perbaikan kunci menunggu konfirmasi Anda\b|\b1 key corrections? waiting for your confirmation\b/i;
@@ -80,14 +104,26 @@ for (const lebar of LEBAR) {
       data("rows", r.baris.map((x) => x.teks));
       if (!r.baris.length) { P.nyatakan(id, jalur, false, { sebab: "no «Sedang berjalan» row (W9's open Uji Penguasaan in 8A expected)", judul: r.judul }); return; }
       for (const x of r.baris) {
-        const sisa = x.teks.replace(/(dibuka|opened|jadwal ditutup|the schedule closes) [^·]*/gi, "");
+        const sisa = x.teks.replace(/(dibuka|opened|jadwal ditutup|the schedule closes) [^·]*/gi, "").replace(/^(Uji Cepat|Quick Assessment) · [^·]*/i, "");
         const tanpaLabel = (sisa.match(TANGGAL) ?? [null])[0];
         const kali = r.kali[x.nama] ?? 0;
-        P.nyatakan(id, jalur, DIBUKA.test(x.teks) && DITUTUP.test(x.teks) && !tanpaLabel && kali === 1,
+        // a Uji Cepat's title holds its opening time, so it carries no second «dibuka» (Daisy 1281d695 §3)
+        const cepat = /^(Uji Cepat|Quick Assessment) · /i.test(x.nama + " · ") || /^(Uji Cepat|Quick Assessment) · /i.test(x.teks);
+        P.nyatakan(id, jalur, (cepat || DIBUKA.test(x.teks)) && DITUTUP.test(x.teks) && !tanpaLabel && kali === 1,
           { baris: x.teks, nama: x.nama, kali_di_halaman: kali, dibuka: DIBUKA.test(x.teks), ditutup: DITUTUP.test(x.teks), tanggal_tanpa_label: tanpaLabel });
       }
     });
   }
+  await j.langkah("M7", "L-83: Dimas's W12 draft package, its head in «Perlu tindakan», names its next step", async ({ foto, data }) => {
+    await buka(j, `/studio/paket/${encodeURIComponent(D["w12.paket"].kursus)}`, /Saya mengajar|I teach/); await foto("m7-paket");
+    const isi = await teks(j);
+    data("words", isi.slice(0, 900));
+    const lencana = /Perlu tindakan|Needs action/i.test(isi);
+    const jelas = (isi.match(/[^.]*(Langkah berikutnya, «[^»]+», menunggu Anda\.|The next step, «[^»]+», is waiting for you\.)/i) ?? [null])[0];
+    const lama = /Ada yang bisa Anda selesaikan sekarang di Studio|There is something you can finish now in the Studio/i.test(isi);
+    // the state itself is the precondition: a head not in «Perlu tindakan» is no evidence either way
+    P.nyatakan("M7", "/studio/paket/[W12]", lencana && !!jelas && !lama, { perlu_tindakan: lencana, langkah_disebut: jelas, kalimat_lama: lama });
+  });
   await j.langkah("D9", "sign out", async () => { await keluar(j); });
   await j.selesai();
   merahSemua += P.merah();
@@ -106,7 +142,7 @@ for (const lebar of LEBAR) {
       const b = await blok(j);
       const isi = await teks(j);
       data(`words_${nm}`, isi.slice(0, 900));
-      P.nyatakan(`M1-${nm}`, jalur, !!b && LANJUT.test(b.teks) && b.sebelumLayak !== false && !KOSONG.test(isi),
+      P.nyatakan(`M1-${nm}`, jalur, !!b && !b.n_tak_cocok && LANJUT.test(b.teks) && b.sebelumLayak !== false && !KOSONG.test(isi),
         { blok: b?.teks ?? null, sebelum_layak: b?.sebelumLayak ?? null, kosong_tampil: KOSONG.test(isi) });
     }
     await keluar(j);
@@ -121,7 +157,7 @@ for (const lebar of LEBAR) {
     const jumlah = baris.reduce((a, n) => a + n, 0);
     const h = isi.match(HITUNG);
     const n = h ? (/^(Satu|One)$/i.test(h[1]) ? 1 : Number(h[1])) : null;
-    P.nyatakan("M2", "/pimpinan", !!b && ULANG_PIMPINAN.test(b.teks) && KOREKSI.test(b.teks) && n !== null && n === jumlah
+    P.nyatakan("M2", "/pimpinan", !!b && !b.n_tak_cocok && ULANG_PIMPINAN.test(b.teks) && KOREKSI.test(b.teks) && n !== null && n === jumlah
       && !NIHIL_LAMA.test(isi) && !KOSONG.test(isi),
       { blok: b?.teks ?? null, baris_dihitung: baris, baris_jumlah: jumlah, baris_hitung: h?.[0] ?? null, nihil_tampil: NIHIL_LAMA.test(isi) || KOSONG.test(isi) });
   });
@@ -149,8 +185,98 @@ for (const lebar of LEBAR) {
     P.nyatakan("M4", "/studio (pengusul)", !KOREKSI_APAPUN.test(isi), { tanam: TANAM.has("m4"), koreksi: (isi.match(KOREKSI_APAPUN) ?? [null])[0] });
     await keluar(j);
   });
+  await j.langkah("M6", "the teacher who only requested the retake: no retake row on /mengajar", async ({ foto, data }) => {
+    await masukEmail(j, D["j3.guru"]); await lewatiTur(j);
+    await buka(j, "/mengajar", /Saya mengajar|I teach/);
+    if (TANAM.has("m6")) await j.page.evaluate(() => { const p = document.createElement("p"); p.textContent = "1 permintaan kesempatan tambahan menunggu keputusan Anda"; document.querySelector("main")?.prepend(p); });
+    await foto("m6-mengajar-peminta");
+    const isi = await teks(j);
+    data("words", isi.slice(0, 900));
+    P.nyatakan("M6", "/mengajar (peminta)", !ULANG_APAPUN.test(isi), { tanam: TANAM.has("m6"), baris: (isi.match(ULANG_APAPUN) ?? [null])[0] });
+    await keluar(j);
+  });
   await j.selesai();
   merahSemua += P.merah();
+
+  // ── a held sitting waiting for its teacher: M5
+  muatUlang("ard-ditahan");
+  j = await jalan({ perjalanan: "ar-d-ditahan", lebar, zona: "WIB", nama: "AR-D · pengerjaan ditahan",
+    label: [LABEL_M[0], "keadaan fiksasi: pengerjaan ditahan, menunggu keputusan guru (sintetis)"] });
+  P = pemeriksa(j);
+  await j.langkah("M5", "the teacher of 8A: Galih's held sitting in «Menunggu Anda», first, and no empty line", async ({ foto, data }) => {
+    await j.page.goto(`${APP}/masuk`); await pilihBahasa(j);
+    await masukEmail(j, guru); await lewatiTur(j);
+    for (const [nm, jalur] of [["beranda", "/mengajar"], ["kelas", `/mengajar/${K}`]]) {
+      await buka(j, jalur); await foto(`m5-${nm}`);
+      const b = await blok(j);
+      const isi = await teks(j);
+      data(`words_${nm}`, isi.slice(0, 900));
+      P.nyatakan(`M5-${nm}`, jalur, !!b && !b.n_tak_cocok && DITAHAN.test(b.teks) && b.sebelumLayak !== false && !KOSONG.test(isi),
+        { blok: b?.teks ?? null, sebelum_layak: b?.sebelumLayak ?? null, kosong_tampil: KOSONG.test(isi) });
+    }
+    await keluar(j);
+  });
+  await j.selesai();
+  merahSemua += P.merah();
+
+  // ── kind F (Sharon: on Studio and /pimpinan Bagian A, for CAN_REVIEW_INTEGRITY only; Second Eye 07:02Z)
+  {
+    muatUlang("ard-integritas");
+    D = dunia();
+    const peninjau = D["smp.wakasek"], galih = D["w9.murid"];
+    j = await jalan({ perjalanan: "ar-d-integritas", lebar, zona: "WIB", nama: "AR-D · catatan integritas menunggu",
+      label: [LABEL_M[0], "keadaan fiksasi: satu catatan integritas menunggu tinjauan (sintetis)"] });
+    P = pemeriksa(j);
+    await j.langkah("MF", "the reviewer: one integrity note counted, no learner named; the teacher sees none", async ({ foto, data }) => {
+      await j.page.goto(`${APP}/masuk`); await pilihBahasa(j);
+      await masukEmail(j, peninjau); await lewatiTur(j);
+      await buka(j, "/studio", /Saya memimpin bagian sekolah|I lead part of the school|Saya mengajar|I teach/); await foto("mf-studio");
+      const isi = await teks(j);
+      data("words_studio", isi.slice(0, 900));
+      const baris = (isi.match(new RegExp(`[^.]*${INTEGRITAS_APAPUN.source}[^.]*`, "i")) ?? [""])[0];
+      // D-4 (Sharon): a count only. Neither the learner, nor the sitting's reason, nor the observation's kind on the
+      // reader's home or in the block, anywhere on that page (the queue itself, /studio/integritas, is where they are read)
+      const bocor = (t) => [galih.nama, ALASAN_F, "RECONNECT", "RECOVERY", "perangkat murid"].filter((w) => w && t.includes(w));
+      P.nyatakan("MF-beranda", "/studio (peninjau)", INTEGRITAS.test(isi) && bocor(isi).length === 0,
+        { baris, bocor: bocor(isi) });
+      await buka(j, "/pimpinan", /Saya memimpin bagian sekolah|I lead part of the school/); await foto("mf-pimpinan");
+      const pm = await teks(j);
+      const bp = await blok(j);
+      data("words_pimpinan", pm.slice(0, 900));
+      const rows = bp ? bp.baris.map((x) => Number((x.match(/^(\d+) /) ?? [0, 0])[1])).filter((n) => n > 0) : [];
+      const hp = pm.match(HITUNG);
+      const np = hp ? (/^(Satu|One)$/i.test(hp[1]) ? 1 : Number(hp[1])) : null;
+      P.nyatakan("MF-pimpinan", "/pimpinan (peninjau)", !!bp && !bp.n_tak_cocok && INTEGRITAS.test(bp.teks) && bocor(bp.teks).length === 0
+        && np !== null && np === rows.reduce((a, n) => a + n, 0) && !NIHIL_LAMA.test(pm) && !KOSONG.test(pm),
+        { blok: bp?.teks ?? null, baris_dihitung: rows, baris_hitung: hp?.[0] ?? null, bocor: bp ? bocor(bp.teks) : [] });
+      await buka(j, "/studio/integritas");
+      if (TANAM.has("mf")) await j.page.evaluate(() => { const p = document.createElement("p"); p.textContent = "Tidak ada catatan yang menunggu tinjauan Anda."; document.querySelector("main")?.prepend(p); });
+      await foto("mf-integritas");
+      const q = await teks(j);
+      data("words_queue", q.slice(0, 900));
+      P.nyatakan("MF-antrean", "/studio/integritas", !/Tidak ada catatan yang menunggu tinjauan Anda|No note is waiting for your review/i.test(q), { kata: q.slice(0, 300) });
+      await keluar(j);
+      await masukEmail(j, guru); await lewatiTur(j);
+      await buka(j, "/mengajar");
+      if (TANAM.has("mf")) await j.page.evaluate(() => { const p = document.createElement("p"); p.textContent = "1 catatan integritas menunggu tinjauan Anda"; document.querySelector("main")?.prepend(p); });
+      await foto("mf-guru");
+      const g = await teks(j);
+      P.nyatakan("MF-bukan-pemilik", "/mengajar (guru)", !INTEGRITAS_APAPUN.test(g), { tanam: TANAM.has("mf"), baris: (g.match(INTEGRITAS_APAPUN) ?? [null])[0] });
+      await keluar(j);
+      // D-3: a reviewer with the same capability in ANOTHER school (the bootstrap tenant's head of department) counts 0
+      await masukEmail(j, D["w14.kaprodi"]); await lewatiTur(j);
+      for (const [nm, jalur, peran] of [["studio", "/studio", /Saya mengajar|I teach/], ["pimpinan", "/pimpinan", /Saya memimpin bagian sekolah|I lead part of the school/]]) {
+        await buka(j, jalur, peran);
+        if (TANAM.has("mf")) await j.page.evaluate(() => { const p = document.createElement("p"); p.textContent = "1 catatan integritas menunggu tinjauan Anda"; document.querySelector("main")?.prepend(p); });
+        await foto(`mf-lain-sekolah-${nm}`);
+        const l = await teks(j);
+        P.nyatakan(`MF-lain-sekolah-${nm}`, `${jalur} (peninjau sekolah lain)`, !INTEGRITAS_APAPUN.test(l), { tanam: TANAM.has("mf"), baris: (l.match(INTEGRITAS_APAPUN) ?? [null])[0] });
+      }
+      await keluar(j);
+    });
+    await j.selesai();
+    merahSemua += P.merah();
+  }
 }
 console.log(`ar-d: ${merahSemua} red assertion(s)`);
 process.exit(merahSemua ? 1 : 0);
@@ -196,15 +322,24 @@ async function blok(j) {
     const rapi = (t) => (t ?? "").replace(/\s+/g, " ").trim();
     const semua = [...document.querySelectorAll("main *")];
     const h = semua.find((e) => re.test(rapi(e.textContent)) && ![...e.children].some((c) => re.test(rapi(c.textContent))));
+    // Second Eye 07:02Z: the block will carry data-menunggu, each row data-menunggu-jenis and data-n. Read AS WELL AS the
+    // words: a hook without the heading's words, or the words outside the hook, is no block
+    // the block's hook is data-menunggu-anda (Second Eye 08:12Z; UX-37's data-menunggu={classId} on /mengajar's class
+    // rows is another thing). It counts only when it holds the heading; never on its own
     if (!h) return null;
+    const kait = [...document.querySelectorAll("main [data-menunggu-anda]")].find((e) => e.contains(h)) ?? null;
     let wadah = h.parentElement;
     while (wadah && wadah.tagName !== "MAIN" && rapi(wadah.innerText) === rapi(h.innerText)) wadah = wadah.parentElement;
+    if (kait) wadah = kait;
     const l = semua.find((e) => reL.test(rapi(e.textContent)) && ![...e.children].some((c) => reL.test(rapi(c.textContent))));
     const baris = [...wadah.querySelectorAll("a, li, p, .pin-row")].map((e) => rapi(e.innerText)).filter((t) => /^\d+ /.test(t));
+    // with the hooks, each row's data-n must say the number its words say
+    const nSalah = [...wadah.querySelectorAll("[data-menunggu-jenis]")].filter((e) => String(e.getAttribute("data-n")) !== (rapi(e.innerText).match(/^(\d+) /) ?? [0, ""])[1]).length;
     return {
       teks: rapi(wadah.innerText),
       baris: [...new Set(baris)],
       sebelumLayak: l ? !!(h.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_FOLLOWING) : null,
+      kait: !!kait, n_tak_cocok: nSalah,
     };
   }, [JUDUL_M.source, LAYAK.source]);
 }
@@ -216,7 +351,8 @@ async function berjalan(j) {
     const rapi = (t) => (t ?? "").replace(/\s+/g, " ").trim();
     const h = [...document.querySelectorAll("main h2, main h3")].find((e) => re.test(rapi(e.textContent)));
     if (!h) return { judul: null, baris: [], kali: {} };
-    const rows = [...h.parentElement.querySelectorAll(".pin-row, li")];
+    const berkait = [...h.parentElement.querySelectorAll("[data-berjalan]")];
+    const rows = berkait.length ? berkait : [...h.parentElement.querySelectorAll(".pin-row, li")];
     const baris = rows.map((r) => {
       const t = rapi(r.innerText);
       const nama = rapi(r.querySelector(".pin-title")?.innerText ?? t).split(" · ")[0];

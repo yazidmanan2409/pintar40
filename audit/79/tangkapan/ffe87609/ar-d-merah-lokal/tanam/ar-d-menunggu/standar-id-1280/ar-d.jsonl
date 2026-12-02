@@ -1,0 +1,7 @@
+{"id":"M1-beranda","titik":"/mengajar","hasil":"MERAH","blok":null,"sebelum_layak":null,"kosong_tampil":true,"waktu":"2026-12-02T08:07:17.169Z"}
+{"id":"M1-kelas","titik":"/mengajar/7efd695a-5c46-4663-9651-6e36252727fd","hasil":"MERAH","blok":null,"sebelum_layak":null,"kosong_tampil":false,"waktu":"2026-12-02T08:07:18.789Z"}
+{"id":"M2","titik":"/pimpinan","hasil":"MERAH","blok":null,"baris_dihitung":[],"baris_jumlah":0,"baris_hitung":null,"nihil_tampil":true,"waktu":"2026-12-02T08:07:23.095Z"}
+{"id":"M3-beranda","titik":"/studio","hasil":"MERAH","koreksi":null,"tak_ada_tampil":true,"waktu":"2026-12-02T08:07:25.078Z"}
+{"id":"M3-antrean","titik":"/studio/tinjau","hasil":"MERAH","koreksi":null,"tautan_ke_koreksi":1,"waktu":"2026-12-02T08:07:26.777Z"}
+{"id":"M4","titik":"/studio (pengusul)","hasil":"MERAH","tanam":true,"koreksi":"perbaikan kunci menunggu konfirmasi Anda","waktu":"2026-12-02T08:07:32.426Z"}
+{"id":"M6","titik":"/mengajar (peminta)","hasil":"MERAH","tanam":true,"baris":"permintaan kesempatan tambahan menunggu","waktu":"2026-12-02T08:07:37.934Z"}
