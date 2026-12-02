@@ -1045,3 +1045,24 @@ Not a redirect. The page renders its own short state, with the chapter's heading
 
 - **The approver's count** (`menunggu.pimpinan.ulang` and the Bagian A count line) drops the lapsed request at the same moment.
 - **If Sharon keeps the request decidable** (approve refused, decline possible): the queue row shows «Murid ini sudah lulus.» above its actions, offers «Tolak» alone with no prefilled reason, and a stale «Setujui» gets `kesempatan.sudah_tidak_menunggu`. I'd judge that as workable but weaker, because the approver is still asked to act on a moot request.
+
+### Sharon's ruling at 08:27Z on PENDING requests (via Second Eye 08:47Z), 2 Dec 08:49Z
+
+**The rule:** after a pass, approving is refused and declining stays possible. The refusal is named PASSED_IN_FORCE only to a reader with CAN_VIEW_LEARNER_RESULT; anyone else gets SITTING_NOT_ALLOWED. It supersedes my lapse recommendation (08:28Z). `kesempatan.gugur_lulus_diminta` and `kesempatan.sudah_tidak_menunggu` are **withdrawn**.
+
+| Key | ID | EN | Where |
+|---|---|---|---|
+| `pengerjaan.galat.passed_in_force` (replaces the provisional text) | «Murid ini sudah lulus Uji Penguasaan ini, jadi kesempatan tambahan tidak lagi dapat diminta atau disetujui.» | «This student has passed this Mastery Check, so an extra attempt can no longer be requested or approved.» | The refusal banner for a stale «minta» (teacher) or «Setujui» (approver) |
+| New `kesempatan.antrean.sudah_lulus` | «Murid ini sudah lulus Uji Penguasaan ini, jadi kesempatan tambahan tidak lagi diperlukan.» | «This student has passed this Mastery Check, so an extra attempt is no longer needed.» | The approver's queue row, above its actions, when `lulus_berlaku` is true |
+
+**Why these words:**
+- **«Uji Penguasaan ini», not «asesmen ini».** The rule is about the certifying Mastery Check. «asesmen» would suggest every assessment.
+- **«tidak lagi»** says it changed after the request was made. Nobody did anything wrong.
+- **«diminta atau disetujui»** covers both refusals in one sentence, and «disetujui» matches the verb of the act.
+
+**The queue row:**
+- Under that line, **«Setujui» isn't offered.** A button that can only fail is a dead end (H-PRINSIP §3). «Tolak» stays, with **no prefilled reason**, so the approver writes their own or leaves it blank, as the act allows.
+- The request still counts in «Menunggu Anda». A decision (decline) is still the approver's, so the count is honest.
+- Where `lulus_berlaku` is null (no CAN_VIEW_LEARNER_RESULT), the row is unchanged. A stale «Setujui» there gets the generic SITTING_NOT_ALLOWED words, as ruled.
+
+kata-terlarang v3.3: 0 hits in scope.
