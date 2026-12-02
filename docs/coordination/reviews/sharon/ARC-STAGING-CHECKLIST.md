@@ -1,0 +1,94 @@
+# AR-C staging promotion: the read checklist (Sharon, 2026-12-02 ~01:00Z)
+
+**For Bob, run once AR-C merges.** Everything here is read-only: counts and catalogue only, no names, no learner rows. I don't query staging; Bob runs it and reports the outputs verbatim, and I give the promotion verdict.
+- **This supersedes** ARC-BUILD.md's «ONE CURRENT SET» section, which stays there as the history.
+- **Verified at** ar79/ar-c 1d8978db, where all three shas below were recomputed.
+
+## 0 · The set, and the order it applies in
+Staging is at **318** (`20270128150000`, main's last migration). `staging.yml` applies pending migrations in filename order:
+
+| # | File | sha256 (exact) | What it does |
+|---|---|---|---|
+| 319 | `supabase/migrations/20270128160000_one_rule_for_the_result_in_force.sql` | `e4543431c00e436d29d1529a7f8cfb490b227ff6e810ccc559927c3906b7fc4b` | `sesi_berlaku` (the result in force); `my_cycle_state` gains 3 columns; `hasil_belajar_sesi_orang`; new `berlaku_murid_kelas` + its registry row; `my_cycle_state` registry note |
+| 320 | `supabase/migrations/20270128170000_the_learner_is_told_when_it_ended.sql` | `79c03aed841f62659fe75994f7172569bb64b2a1cbb1f83b458ce1a6f6f2908b` | `pengerjaan_saya` gains `closure_at`, `zona`, `berbatas_waktu`; `daftar_pengerjaan` gains `berbatas_waktu` |
+| 321 | `supabase/migrations/20270128180000_a_sitting_not_counted_says_so.sql` | `c800f2106c129abb0a9034212c47b1004483c9a28a5089ee8f6a228b9563e301` | `session_outcome` returns TIDAK_DIHITUNG / TANPA_HASIL_RESMI / RESMI |
+
+- **All three are DDL and registry metadata only. None writes learner or school data.**
+- **Before the merge:** recompute each sha at the frozen head (`git show <sha>:<file> | sha256sum`). **Any mismatch: stop, and bring it to me.**
+
+## 1 · Step 0 (BEFORE the merge; it must be 0)
+```sql
+select count(*) as legacy_expired_unscored
+  from public.assessment_sessions s
+ where s.status = 'EXPIRED' and s.closure_kind is null
+   and not exists (select 1 from public.assessment_results r where r.session_id = s.id);
+```
+**If it is not 0, stop and bring it to me** (320's closer reading, row 4).
+
+## 2 · The catalogue read (run BEFORE the merge, and again AFTER the promotion)
+```sql
+select max(version) as last_migration from supabase_migrations.schema_migrations;
+
+select p.proname,
+       has_function_privilege('authenticated', p.oid, 'execute') as auth_exec,
+       has_function_privilege('anon', p.oid, 'execute')          as anon_exec,
+       has_function_privilege('service_role', p.oid, 'execute')  as service_exec,
+       pg_get_function_result(p.oid)                              as result_cols,
+       p.prosecdef                                                as definer,
+       p.prosrc like '%sesi_berlaku%'                             as calls_in_force_helper,
+       p.prosrc like '%sesi_disisihkan_bagi_saya%'                as asks_l134,
+       p.prosrc like '%my_learning_history%'                      as reads_history,
+       p.prosrc ~ '\mclosure_(by_person_id|reason)\M'             as names_closer_or_reason,
+       p.prosrc like '%closure_at%'                               as has_closure_at,
+       p.prosrc like '%berbatas_waktu%'                           as has_berbatas_waktu,
+       p.prosrc like '%release_is_professional%'                  as excl_professional,
+       p.prosrc like '%row_in_learning_context%'                  as in_learning_context,
+       p.prosrc like '%official_sessions%'                        as reads_official,
+       p.prosrc like '%is_synthetic%'                             as reads_is_synthetic,
+       p.prosrc like '%''keadaan'', ''RESMI''%'                   as says_resmi
+  from pg_proc p
+ where p.pronamespace = 'public'::regnamespace
+   and p.proname in ('my_cycle_state','hasil_belajar_sesi_orang','sesi_berlaku','berlaku_murid_kelas',
+                     'pengerjaan_saya','daftar_pengerjaan','session_outcome')
+ order by 1;
+
+select function_name, exposure, authorization_kind, authorization_requirement, length(note) as note_len
+  from public.client_rpc_registry
+ where function_name in ('my_cycle_state','berlaku_murid_kelas','session_outcome') order by 1;
+```
+
+## 3 · Expected BEFORE (staging at 318)
+- `last_migration` = `20270128150000`; `legacy_expired_unscored` = 0.
+- **`my_cycle_state`:** auth t, anon f; six result columns; `reads_history` t.
+- **`hasil_belajar_sesi_orang`:** f/f/f (revoked from every client role).
+- **`pengerjaan_saya`:** t/f, `asks_l134` t, `names_closer_or_reason` f, `has_berbatas_waktu` f.
+- **`daftar_pengerjaan`:** t/f, `asks_l134` t, `names_closer_or_reason` f.
+- **`session_outcome`:** t/f, definer t, result `jsonb`; `asks_l134` f, `reads_official` f, `reads_is_synthetic` f, `says_resmi` f.
+- **`sesi_berlaku` and `berlaku_murid_kelas`:** absent.
+- **Registry:** the `my_cycle_state` and `session_outcome` rows only.
+- **Write down `service_exec` for every function present.**
+
+## 4 · Expected AFTER (staging at 321)
+- `last_migration` = **`20270128180000`**.
+- **`my_cycle_state`:** t/f; **nine** columns, ending `pre_in_force`, `post_in_force`, `post_percobaan_ke`; `reads_history` t; `calls_in_force_helper` t.
+- **`hasil_belajar_sesi_orang`:** f/f/f; `calls_in_force_helper` t.
+- **`sesi_berlaku`:** present; f/f/f; definer **f** (INVOKER).
+- **`berlaku_murid_kelas`:**
+  - present; t/f; definer t; `calls_in_force_helper` t; **`asks_l134` t** (C-B2); `excl_professional` t and `in_learning_context` t (C-B1);
+  - `result_cols` **exactly** `TABLE(assessment_assignment_id uuid, mode assessment_mode, session_id uuid, percobaan_ke smallint, berlaku boolean, bersertifikasi boolean, dapat_dihitung boolean)`.
+- **`pengerjaan_saya`:** t/f; `asks_l134` t; **`names_closer_or_reason` f**; `has_closure_at` t; `has_berbatas_waktu` t.
+- **`daftar_pengerjaan`:** t/f; `asks_l134` t; `result_cols` ends in `berbatas_waktu boolean`.
+- **`session_outcome`:** t/f; definer t; result `jsonb` (unchanged); **`asks_l134` t; `reads_official` t; `reads_is_synthetic` t; `says_resmi` t.**
+- **`service_exec` equals its BEFORE value for every function present in both.**
+  - If any goes f → t, or a new function shows `service_exec` t without a reason in its migration, it comes to me before closing.
+- **Registry:** `berlaku_murid_kelas` is STAFF / CAPABILITY / CAN_VIEW_LEARNER_RESULT. `my_cycle_state` and `session_outcome` have their exposure and authorisation unchanged (only `my_cycle_state`'s note length changes).
+
+## 5 · Also required, from the API, for the promotion verdict
+- AR-C's merge commit; **ci green on it, and on the frozen head before it**;
+- the journeys green on the frozen head;
+- `staging · database and sign-in` green on the merge.
+
+All read with `gh api` REST, with run ids and times.
+
+## 6 · Anything unexpected
+Stop. Change nothing. Send me the exact output. **No fix is applied to staging by hand.**
