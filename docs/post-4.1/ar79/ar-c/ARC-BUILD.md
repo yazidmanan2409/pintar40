@@ -253,3 +253,12 @@ L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), f
   3. Then F §2 with the audit builder, row 7, and the pre-settle checklist, in Bob's order.
 - **Local runs in flight:** none. r23's app stage, r24 and r25 are void (see Row 5b); r26 is superseded by r27.
 - **Local state:** nothing unpushed. /home/user/arb-build is detached at 4fd511c4 with no world loaded; the local DB was last reset by r27.
+
+## 2 Dec: resumed on the owner's instruction via Bob (00:48Z); row 5c; the recapture blocked
+
+- **Fresh container.** The scratchpad, the worktrees and the Docker images were gone. The local stack cannot start: kong:2.8.1 and supabase/storage-api:v1.72.1 got Docker Hub «429 Too Many Requests» (00:52Z, and again by digest at 01:28Z, the one retry). Their mirrors' hosts are refused by the environment's network policy: d2glxqk2uabbnd.cloudfront.net (ECR's CDN) and pkg-containers.githubusercontent.com (GHCR's blobs). **The recapture (rows 5, 5b, 5c together) waits for the owner's network decision via Bob.** No local run.
+- **F §2** amended on claude/kb-f2 (fe409ddf, the audit builder's co-review applied), for Bob's KB consolidation; nothing of it on this branch.
+- **Row 5c** (Daisy, ARC-KATA 1367341f; placed by Bob 01:28Z; found by the audit builder's C6-waktu check, fixture w9-tanpa-batas). On «Atur», an open untimed sitting with no close says atur.tanpa_batas_polos («Tanpa batas waktu» / «No time limit») in place of nothing; atur.tanpa_batas stays for the case with a close.
+  - Red: ARC-C5C1 (static; plant: the panel as at 1d8978db) FAILED.
+  - Fix: `31ab2c0d`. Green there: ARC-C5C1, ARC-C406, ARC-K01, DAISY-04-KUNCI-01, R2-KOSONG-01.
+  - No migration. Sharon reviews it with row 7. Daisy judges it in the combined recapture.
