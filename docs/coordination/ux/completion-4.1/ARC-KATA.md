@@ -1031,7 +1031,7 @@ Not a redirect. The page renders its own short state, with the chapter's heading
 - **`kesempatan.gugur_lulus` still applies:** a lapsed grant's row on the teacher's and approver's pages reads it in place of «disetujui», so the lapse is never silent to staff.
 - **A grant decided after a correction turns a pass into a not-pass** still works. That learner has no pass in force, so the ordinary «Belum lulus» path and `kesempatan_tersedia` apply.
 
-### A request still PENDING when the learner passes (Second Eye 08:26Z), 2 Dec 08:30Z
+### A request still PENDING when the learner passes (Second Eye 08:26Z), 2 Dec 08:28Z
 
 **My recommendation: the request lapses at the pass, the same way a grant does.** It leaves the approver's queue. Sharon rules.
 - **Nothing is left to decide.** Asking the approver to approve or decline a moot request is a decision that isn't one. It would also sit in «Menunggu Anda» as something waiting when nothing is (ARD-KATA's reason for being).
