@@ -189,3 +189,11 @@
   - `pengerjaan.galat.passed_in_force`;
   - (b): a pending request lapses at the pass.
 - **On the owner's request (visual review only):** class-report captures on main `9927cfbf` are in `$S/laporan-kelas/foto/`. The local stack now runs main with the audit world plus a scratch class 8C (`$S/laporan-kelas/kelas-8c.sql`, never committed).
+
+## 2 Dec 13:20Z: end of session (pause for the day; Bob, on the owner's instruction)
+
+- **A clean stop.** The freeze wasn't reached today. No step of mine is half-done, and the local app is stopped.
+- **Pending, in order:**
+  1. the L-166 captures (words settled, ARC-KATA `16e9f172`);
+  2. the AR-C FINAL PASS on the frozen sha: CI and journeys green read myself, plus `periksa-kata.py` on its `hle.ts` against `alat/arc-harapan.json`. **Add the L-166 keys to `arc-harapan.json` before running it.**
+- **For awareness** (ACTIVE-GOVERNANCE §7): the owner approved a direct line between me and Pete for the PINTAR design language. The design is refined after 4.1, and Pete reviews the whole site next week (document only). Nothing for me to do on it now.
