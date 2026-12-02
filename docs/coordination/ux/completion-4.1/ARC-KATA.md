@@ -808,7 +808,7 @@ On the learner's result page, each state below replaces the verdict banner, the 
 - `atur.tanpa_batas` («… · jadwal ditutup {tanggal}») stays for the case with a close. Neither shows «Tambah waktu».
 - **Word check:** kata-terlarang v3.3 gives 0 hits.
 
-## Rows 5, 5b, 5c recapture judged (Z-UX; `claude/audit-79-world` `acbcf76d`, code `ar79/ar-c` `0be7d015`), 2 Dec 03:55Z
+## Rows 5, 5b, 5c recapture judged (Z-UX; `claude/audit-79-world` `acbcf76d`, code `ar79/ar-c` `0be7d015`), 2 Dec 03:42Z
 
 **Row 5: PASS.**
 - **R5-A:** Dimas's «Selesai» shows its heading and «Lihat hasil» only.
