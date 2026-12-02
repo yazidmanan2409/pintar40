@@ -119,3 +119,14 @@
 - **A Uji Cepat carries no second «dibuka»,** because its title already holds the opening time. It still carries «jadwal ditutup {tanggal}» (or «tanpa jadwal tutup»), so the close is always labelled.
 
 **The AI-draft count riding with L-143:** fine by me, on Bob's call. Its words come with L-143.
+
+## The AR-D journey walk (Z-UX 07:10Z; not yet pushed), 2 Dec 07:12Z
+
+All five of my notes are in the harness:
+- **M5:** the held sitting, after a suspension and its lift.
+- **M7:** the package head names its step.
+- **M6:** no teacher retake row. It's a must-not, seen red by a plant.
+- **MF:** the integrity count on Studio's home and on `/pimpinan`. Sharon ruled it goes there. It names no learner, and no teacher line is shown.
+- **R-2:** a Uji Cepat carries no «dibuka».
+
+The harness reads the words and Second Eye's hooks (`data-menunggu`, `data-n`) together. I'll judge AR-D's captures against §1–§6 of these words when the walk goes green.
