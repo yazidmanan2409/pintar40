@@ -55,6 +55,9 @@ for (const nama of pilihan) {
         await j.page.goto(`${APP}${jalur.startsWith("@") ? jalur.slice(1) : `/belajar/${T}${jalur}`}`);
         await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(600);
         await lewatiTur(j);   // Bob 04:00Z: the first-visit tour dismissed on every page, not only after sign-in
+        // and its after-note («Tur akan muncul lagi saat Anda masuk berikutnya …») acknowledged, so nothing covers the page
+        const mengerti = j.page.getByRole("button", { name: /^(Mengerti|Got it|OK)$/i }).first();
+        if (await mengerti.isVisible().catch(() => false)) { await mengerti.click().catch(() => {}); await j.page.waitForTimeout(400); }
         await foto(id);
         data("words", RAPI(await j.page.locator("main").innerText().catch(() => "")).slice(0, 900));
       });
