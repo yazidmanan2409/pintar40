@@ -4370,6 +4370,16 @@
       "proves": "AR-C row 5b, Daisy R5-E (ARC-KATA 49477768), red first, selftest/arc-c5b-r5de.test.ts reads the copy table (hasilbelajar.belum_berlaku in Daisy's words) and the rendered KomposisiMurid: the new key leads Hasil Belajar when no chapter has a verdict and one is in a 5b state; hasilbelajar.belum_ada stays for chapters under way; a plant (Hasil Belajar as at 0be7d015) is caught"
     },
     {
+      "id": "ARC-L1661",
+      "runner": "static",
+      "proves": "AR-C, L-166 (Sharon's ruling (A), L166-1 to L166-5), red first, selftest/arc-l166.test.ts executes siklus.bolehUlangDalamBatas, perluCekUlang and posisi: a within-limit attempt is offered only when the latest is FINALIZED, not passed and not TIDAK_DIHITUNG, no approval waits and the database's own answer (assessment_orientation) is yes; posisi gives it its own PENGUASAAN «ulang» step with a start; its heading and card line have copy; two plants (offered after a pass; the database ignored) are caught"
+    },
+    {
+      "id": "ARC-L1662",
+      "runner": "static",
+      "proves": "AR-C, L-166 (L166-1, L166-4), red first, selftest/arc-l166.test.ts reads the source of the home, the chapter page, the result page, «Apa berikutnya», /penguasaan, HasilBersertifikasi, HasilTanpaPutusan, src/lib/pengerjaan.ts and pengerjaan-kontrak.ts: each surface reads ulangDalamBatas (the database's answer); /penguasaan starts a new attempt in that state; the result page and «Apa berikutnya» offer «Mulai Uji Penguasaan»; no surface reads an attempt count or limit (plant caught); «minta» stays at used-up only"
+    },
+    {
       "id": "ARC-C5C1",
       "runner": "static",
       "proves": "AR-C row 5c (Daisy, ARC-KATA 1367341f), red first, selftest/arc-c5c.test.ts reads the copy table (atur.tanpa_batas_polos «Tanpa batas waktu» / «No time limit») and the source of AturPengerjaan (src/components/mengajar/AturPengerjaan.tsx): the new key drawn once, only for an open untimed sitting with no close (no tenggat); atur.tanpa_batas kept for the case with a close; a plant (the panel as at 1d8978db) is caught"
