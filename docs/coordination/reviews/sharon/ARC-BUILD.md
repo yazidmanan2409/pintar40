@@ -1016,6 +1016,15 @@ select p.proname,
   - The harness fix must change who acts in S21k (the class's current teacher). **It must not weaken or skip that refusal.**
 - **Still required:** a counted red (main) and green (7fc63af7 or later), with step outputs. I'll judge them when they arrive.
 
+## Row 7's journey fix at 4e92139e (code 383cd813): accepted; the counted runs are still awaited (2026-12-02 ~05:30Z)
+- **`git diff 7fc63af7 4e92139e`:** only `audit/journey.mjs` and the record. **No product code and no `supabase/` change.** 319, 320 and 321 recompute unchanged.
+- **The changes:**
+  - the steps now run after S23q, before the teacher replacement;
+  - the actors are read as the class's **current** EDUCATOR and the school's current INSTITUTION_ADMIN from `role_assignments`;
+  - **every added `sql()` is a SELECT.** The independence rule still holds: the teacher requests and the admin approves.
+- **The revoked-teacher refusal path is untouched**, as required. **Accepted.**
+- **Still required:** the audit builder's counted red (main 5cbf08cf plus the journey diff) and green (4e92139e), with their step outputs.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
