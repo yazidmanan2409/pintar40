@@ -341,3 +341,23 @@ L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), f
   - **What it brings:** 63 commits and 621 files: docs, scripts/guard, CLAUDE.md, the actions-spend workflow header, audit/ci/actions-spend.mjs, selftest/ciwaste and secguard, and the manifest. **Nothing under src or supabase, so 319, 320 and 321 are unchanged.**
   - **Checks on the merge:** sensitive-scan --tree 0 findings not allowed (29 allowed by the allowlist); lint 0 errors; tsc clean; the whole suite without a stack (CI's synthetic constants set) 624 passed, 0 failed, with the db and app rows needing a stack.
   - Row 7's green may run on 4e92139e or on the merge: the journey and the product are the same in both. The frozen sha is this merge or later.
+
+## The pre-settle checklist (AUDIT-79-AR79-PLAN, AR-C pre-settle; read on head 6128b263)
+
+1. **Local evidence.**
+   - Done here: lint 0 errors; tsc clean; the static set green; the whole suite without a stack 624 passed, 0 failed.
+   - The db sweep: green on 0be7d015 (the audit builder: suite 1,597 passed, 0 failed). No migration and no SQL changed since, so it carries. **For the audit builder:** a repeat on the candidate head.
+   - **For the audit builder:** the app tests for the touched routes (/belajar, /belajar/[tugas]/lanjut, /belajar/hasil, «Atur»). The product changed since 0be7d015 (row 5b's R5-D/R5-E).
+2. **Callers of the changed routes and screens.**
+   - No API route changed, and no server action makes a self-call (src/app/belajar/actions.ts carries no fetch or origin change), so src/proxy.ts's origin check is unaffected.
+   - Walks in the workflows that read the changed screens: audit-journeys job A (crawl, studio-ujung, admin-ujung, b5-ujung, b6-cetak, b5-fokus, e1-navigasi, d1-email, rb-ujung, b8-jalan) and job B (journey.mjs). Both run in item 3.
+   - Outside the candidate gate: scripts/diagnostics/journeys.mjs, audit/c12.mjs, audit/laporan-jalan.mjs, l113/l134-layar, siap-jalan, and the staging journeys (audit/staging, audit/perf). They read /belajar or /mengajar but are not in audit-journeys. They are noted for staging.
+3. **Journeys A and B in full, locally, on the candidate head.** For the audit builder, on 6128b263 (the merge). B includes row 7's green. Red stays on main 5cbf08cf plus the steps.
+4. **Migrations:** 319, 320 and 321 are in the staging set with their shas. There is no new migration, and the merge brings none.
+5. **Reviews:**
+   - Sharon: MET on every row; row 7 waits on its counted red and green.
+   - Daisy: PASS on every row; her FINAL PASS comes on the frozen sha.
+   - Nothing is pushed after both.
+6. **The PR:** none exists for ar79/ar-c (AR-A and AR-B had #36 and #40). It must be open before any dispatch, so its `mergeable_state` can be read. **Bob to say who opens it.**
+7. **Acceptance runs once:** on Bob's «settled», the PR's ci and one journeys dispatch on the exact sha, and no push while they run.
+8. **Measures** are recorded after acceptance.
