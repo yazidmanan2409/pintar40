@@ -1337,6 +1337,13 @@ select p.proname,
 - **The Z-K01 conditions stay MET.** The tests are unchanged under `supabase/`, and Z-UX re-reads them on a143b3ec.
 - **Verdict on 322's code: MET.** **Required: ci green from the API on the final frozen head** (lint and tsc included, and DR-S14 and DR-D02, which run in CI only). The 1466/2 run is the builder's word.
 
+## Row 7 world, W18 restated for 322 (audit-79-world 52de2f41): ACCEPTED (2026-12-02 ~10:35Z)
+- **What changed:** `audit/dunia/12-w18.sql`. Lukman's first R2 sitting in 8R is now below the target (both answers wrong), so his 8Q sitting is a retake within the limit and not after a pass. Before, the world failed to load on PASSED_IN_FORCE. **This is 322 working,** not a defect in it.
+- **W18's point is unchanged.** The cases it carries are R2 withheld as «moved» (a cell of 1 in 8R) and 8R under the minimum sample (1 of 5). They count learners and sittings by class, not scores, and the current sittings stay 5 in 8P and 5 in 8Q. The old sitting's score doesn't enter a withheld mean.
+- **No guard is bypassed:** the sitting goes through `dunia.duduk` with chosen answers.
+- **The Z-K01 tests on a143b3ec:** Z-UX reports them byte-identical to d458de39, and 14d untouched. That matches my own read.
+- **Required, as before:** row 7's counted runs, preflight then journeys, as API conclusions.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
