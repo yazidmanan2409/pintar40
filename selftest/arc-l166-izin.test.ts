@@ -28,6 +28,10 @@
  *              D322-1 (Sharon 08:27Z): the school admin (CAN_MANAGE_SITTINGS without CAN_VIEW_LEARNER_RESULT) reads
  *                  lulus_berlaku null, and her request, approval or decline after a pass is refused with the
  *                  generic SITTING_NOT_ALLOWED, never PASSED_IN_FORCE; her queue leaves it out too.
+ *              10p (Sharon Q-322-1): a grant on a Pemetaan Awal assignment of the same chapter stays live while the Uji
+ *                  Penguasaan pass is in force (the bound is the Uji Penguasaan's alone); plant: the bound for every mode.
+ *              322-G1: minta_percobaan and putuskan_percobaan keep their bases' grants (authenticated, never service_role);
+ *                  plant: service_role granted.
  *              Plants, each caught: the computed_at bound removed (10); minta's pass check removed (11); daftar's own
  *              inline copy of the grant test put back (12); the decide's pass check removed (14); decline left allowed
  *              after a pass (14); the queue's pass filter removed (14).
@@ -71,6 +75,47 @@ const KOREKSI_LULUS = `insert into public.assessment_results (id, session_id, in
   insert into public.assessment_result_bases (result_id, session_id, institution_id, key_correction_id, supersedes_result_id, basis)
   select '00000000-0000-4000-8000-0000000c1664'::uuid, r.session_id, r.institution_id, gen_random_uuid(), r.supersedes_result_id, '{}'::jsonb
     from public.assessment_results r where r.id = '00000000-0000-4000-8000-0000000c1664'::uuid;`;
+
+/**
+ * Sharon Q-322-1 (09:40Z): the pass bound is the Uji Penguasaan's alone. A grant on another mode's assignment of the same
+ * chapter (here a Pemetaan Awal, built in the transaction as a copy of her own sitting, its result stamped after the
+ * grant) stays live while her Uji Penguasaan pass is in force. Answers «lulus_berlaku|izin_belum_dipakai», rolled back.
+ */
+export function jalankan10p(tanam = ""): string {
+  const P = (x: string) => `'00000000-0000-4000-8000-0000001${x}'`;
+  try {
+    const out = psql(`begin;
+${tanam}
+create temp table t_s on commit drop as select s.* from public.assessment_sessions s where s.id = ${S};
+set local session_replication_role = replica;
+insert into public.assessment_definitions select (jsonb_populate_record(d, jsonb_build_object('id', ${P("0d10f")}, 'mode', 'PRE_TEST', 'lineage_root_definition_id', ${P("0d10f")}))).*
+  from public.assessment_definitions d where d.id = (select assessment_definition_id from t_s);
+insert into public.assessment_assignments select (jsonb_populate_record(aa, jsonb_build_object('id', ${P("0a10f")}, 'assessment_definition_id', ${P("0d10f")}))).*
+  from public.assessment_assignments aa where aa.id = (select assessment_assignment_id from t_s);
+insert into public.assessment_sessions select (jsonb_populate_record(x, jsonb_build_object('id', ${P("0510f")}, 'assessment_assignment_id', ${P("0a10f")}, 'assessment_definition_id', ${P("0d10f")}, 'mode', 'PRE_TEST'))).*
+  from public.assessment_sessions x where x.id = (select id from t_s);
+insert into public.assessment_results select (jsonb_populate_record(r, jsonb_build_object('id', ${P("0e10f")}, 'session_id', ${P("0510f")}, 'computed_at', now() + interval '1 hour'))).*
+  from public.assessment_results r where r.id = ${R};
+insert into public.attempt_requests (id, institution_id, person_id, assessment_assignment_id, session_id, requested_by_person_id, reason, status, decided_by_person_id, decided_at)
+  select ${P("aa10f")}, s.institution_id, s.person_id, ${P("0a10f")}, ${P("0510f")}, ${LAIN(0)}, 'ARC-L1664 10p (uji)', 'APPROVED', ${LAIN(1)}, now() from t_s s;
+set local session_replication_role = origin;
+select 'R|' || public.lulus_berlaku((select person_id from t_s), (select learning_assignment_id from t_s)) || '|' || public.izin_belum_dipakai((select person_id from t_s), ${P("0a10f")});
+rollback;`);
+    return /^R\|(.*)$/m.exec(out)?.[1] ?? `no answer: ${out.slice(0, 160)}`;
+  } catch (e) { return `!! ${String((e as Error).message).slice(0, 220)}`; }
+}
+
+/** Sharon 322-G1: the two acts keep their base grants, authenticated only (service_role never). Answers «minta|putuskan». */
+export function bacaG1(tanam = ""): string {
+  try {
+    const out = psql(`begin;
+${tanam}
+select 'G|' || has_function_privilege('service_role', 'public.minta_percobaan(uuid,text)', 'execute') || '|' || has_function_privilege('service_role', 'public.putuskan_percobaan(uuid,boolean,text)', 'execute')
+  || '|' || has_function_privilege('authenticated', 'public.minta_percobaan(uuid,text)', 'execute') || '|' || has_function_privilege('authenticated', 'public.putuskan_percobaan(uuid,boolean,text)', 'execute');
+rollback;`);
+    return /^G\|(.*)$/m.exec(out)?.[1] ?? `no answer: ${out.slice(0, 160)}`;
+  } catch (e) { return `!! ${String((e as Error).message).slice(0, 220)}`; }
+}
 
 export type Jawab1664 = { ms: string; minta: string; daftar: string; helper: string; beda?: string; lulus?: string };
 const KAPRODI = "peraga-kaprodi@evaluasi.pintar.test";
@@ -270,6 +315,18 @@ export const arcL166IzinTests: SelfTest[] = [
         const jj = { ...j, ...Object.fromEntries(kasus.map((k) => [k, k.startsWith("a") ? jalankanAlur(k as KasusAlur, `${ubah};`) : jalankan1664(k, `${ubah};`)])) };
         c.expect(salah1664(jj).length > 0, `plant «${nama}» passes the check (it proves nothing)`);
       }
+      // Sharon Q-322-1: the bound is the Uji Penguasaan's alone
+      const p10 = jalankan10p();
+      c.expect(p10 === "true|true", `10p. a Pemetaan Awal grant decided before its own result, with the Uji Penguasaan pass in force: lulus_berlaku|izin ${p10} (expected true|true: the bound is the Uji Penguasaan's alone)`);
+      const izinDef = def("public.izin_belum_dipakai(uuid,uuid)");
+      const tanam10 = izinDef.replace(/\n\s*and d\.mode = 'POST_TEST'/, "");
+      if (c.expect(izinDef !== "" && tanam10 !== izinDef, "plant «the bound for every mode» could not be made (Q-322-1 is not applied, or the body changed)")) {
+        c.expect(jalankan10p(`${tanam10};`) !== "true|true", "plant «the bound for every mode» passes the check");
+      }
+      // Sharon 322-G1: no widening of the two acts' grants
+      const g1 = bacaG1();
+      c.expect(g1 === "false|false|true|true", `322-G1. service_role|service_role|authenticated|authenticated on minta_percobaan and putuskan_percobaan: ${g1} (expected false|false|true|true: the bases' grants)`);
+      c.expect(bacaG1("grant execute on function public.minta_percobaan(uuid, text) to service_role;") !== "false|false|true|true", "plant «service_role granted» passes the check");
       return c.verdict(`a pass ends the cycle: a grant decided before the result in force lapses, the teacher's request after a pass is refused, and the list reads the one helper (${lihat}); seven plants caught`);
     },
   },
