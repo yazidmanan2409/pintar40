@@ -911,3 +911,5 @@ Bob paces the work. The usage allowance is shared by every session.
     2. **Integrity observations are IN AR-D** for the reviewer (C-4 authority), as a count only, subject to Sharon's confidentiality ruling; otherwise they go to AR-E, named.
     3. **L-83:** the step name goes in AR-D; the AI-draft count goes with L-143 in AR-E.
     4. Konfigurasi's «Yang menunggu» goes to **AR-H**.
+- **06:42Z: row 7 round 3 is not counted** (audit builder). Red: PASS 82, FAIL 1, BLOCKED 3. Green: PASS 81, FAIL 2, BLOCKED 3. The faults: S21k (the retake precondition: Eka still has an attempt, so «minta» is correctly absent) and S22b (a stale regex on a line AR-C reworded, so it is a dependent journey that must be updated).
+  - **Bob:** Second Eye sweeps journey.mjs for every assertion on a string or state AR-C changed, and fixes them in one push. **The loop now runs green first as the shakedown, then red once.**
