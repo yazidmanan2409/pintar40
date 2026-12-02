@@ -485,12 +485,18 @@ const perluUlangMenurutPutusan = (p: Putusan | string | null | undefined) => p !
 
 /**
  * AR-C, L-166 (Daisy, ARC-KATA): THE ATTEMPT LEFT, SAID WITH ITS NUMBER. siklus.kartu.kesempatan_tersedia's {n} and
- * {batas}, written by the locale's own formatter, from the numbers the database handed back with the offer; nothing when
- * either is unknown (a limit of null has no «dari»). Pure.
+ * {batas}, written by the locale's own formatter, from the numbers the database handed back with the offer; with no
+ * limit (null), kesempatan_tersedia_tanpa_batas, the number only (Daisy 08:15Z); nothing without a number. Pure.
  */
-export function kalimatKesempatan(teks: string, k: { n: number | null; batas: number | null } | null | undefined, angka: (x: number) => string = String): string | null {
-  if (!k || k.n === null || k.batas === null) return null;
-  return teks.split("{n}").join(angka(k.n)).split("{batas}").join(angka(k.batas));
+export function kalimatKesempatan(teks: { batas: string; tanpaBatas: string }, k: { n: number | null; batas: number | null } | null | undefined, angka: (x: number) => string = String): string | null {
+  if (!k || k.n === null) return null;
+  const isi = k.batas === null ? teks.tanpaBatas : teks.batas.split("{batas}").join(angka(k.batas));
+  return isi.split("{n}").join(angka(k.n));
+}
+
+/** The two lines kalimatKesempatan chooses between, in the reader's language (the page's own copy function). */
+export function teksKesempatan(s: (k: "siklus.kartu.kesempatan_tersedia" | "siklus.kartu.kesempatan_tersedia_tanpa_batas") => string): { batas: string; tanpaBatas: string } {
+  return { batas: s("siklus.kartu.kesempatan_tersedia"), tanpaBatas: s("siklus.kartu.kesempatan_tersedia_tanpa_batas") };
 }
 
 /** AR-C, L-166: whether to ask the database (may_start_assessment) at all: only in bolehUlangDalamBatas's own state. Pure. */

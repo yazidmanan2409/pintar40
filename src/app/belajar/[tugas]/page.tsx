@@ -4,7 +4,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
-import { posisi, putusan, statusKey, artiKey, barisLangkah, kalimatKesempatan, lessonRead, tanpaPemetaan, penguasaanTerbuka, sesiTerbuka, perluCekTawaran, tanpaMulai } from "@/lib/siklus";
+import { posisi, putusan, statusKey, artiKey, barisLangkah, kalimatKesempatan, teksKesempatan, lessonRead, tanpaPemetaan, penguasaanTerbuka, sesiTerbuka, perluCekTawaran, tanpaMulai } from "@/lib/siklus";
 import { catatanBab, ulangDalamBatas } from "@/lib/pengerjaan";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -58,7 +58,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
   // with no number from the database there is no line
   const teksBaris = !baris ? null
     : baris === "siklus.kartu.sekali_lagi" ? s(baris as HleEvent).replace("{instrumen}", s("jenis.mode.POST_TEST"))
-    : baris === "siklus.kartu.kesempatan_tersedia" ? kalimatKesempatan(s(baris as HleEvent), kesempatan, (x) => format.number(x, locale))
+    : baris === "siklus.kartu.kesempatan_tersedia" ? kalimatKesempatan(teksKesempatan(s), kesempatan, (x) => format.number(x, locale))
     : s(baris as HleEvent);
 
   // The map is derived from the MAPPING session's evidence, so it exists only

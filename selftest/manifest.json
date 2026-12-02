@@ -4392,7 +4392,7 @@
     {
       "id": "ARC-L1665",
       "runner": "static",
-      "proves": "AR-C, L-166, red first, selftest/arc-l166-kata.test.ts reads the copy table, executes siklus (statusKey, barisLangkah, kalimatKesempatan) and reads src/lib/pengerjaan.ts and the learner surfaces: Daisy's siklus.kartu.kesempatan_tersedia word for word in ID and EN and the provisional keys gone; the within-limit step's heading is siklus.di.penguasaan and its line kesempatan_tersedia; kalimatKesempatan fills {n} and {batas} and says nothing without them (plant caught); ulangDalamBatas decides on may_start_assessment's own ok (Sharon 08:08Z); the result page, «Apa berikutnya», HasilBersertifikasi, the chapter page and the home draw the line through kalimatKesempatan"
+      "proves": "AR-C, L-166, red first, selftest/arc-l166-kata.test.ts reads the copy table, executes siklus (statusKey, barisLangkah, kalimatKesempatan) and reads src/lib/pengerjaan.ts and the learner surfaces: Daisy's siklus.kartu.kesempatan_tersedia word for word in ID and EN and the provisional keys gone; the within-limit step's heading is siklus.di.penguasaan and its line kesempatan_tersedia; Daisy's no-limit siklus.kartu.kesempatan_tersedia_tanpa_batas (08:15Z); kalimatKesempatan fills {n} and {batas}, says the number only with no limit, and nothing without a number (plant caught); ulangDalamBatas decides on may_start_assessment's own ok (Sharon 08:08Z); the result page, «Apa berikutnya», HasilBersertifikasi, the chapter page and the home draw the line through kalimatKesempatan"
     },
     {
       "id": "ARC-L1666",

@@ -162,7 +162,7 @@ export type HleEvent =
   | "laporan.komposisi.pita_ket" | "laporan.komposisi.saran" | "laporan.komposisi.penguatan_soal" | "laporan.komposisi.soal_wajib_belum"
   | "config.menunggu.alasan.kartu" | "config.menunggu.alasan.email" | "config.menunggu.alasan.pendataan"
   | "hasilbelajar.judul" | "hasilbelajar.cakupan" | "hasilbelajar.a" | "hasilbelajar.b" | "hasilbelajar.b_arti"
-  | "siklus.kartu.kesempatan_tersedia" | "siklus.di.penguasaan_sudah_lulus" | "siklus.di.penguasaan_sudah_lulus_arti" | "siklus.aksi.pelajaran_buka"
+  | "siklus.kartu.kesempatan_tersedia" | "siklus.kartu.kesempatan_tersedia_tanpa_batas" | "siklus.di.penguasaan_sudah_lulus" | "siklus.di.penguasaan_sudah_lulus_arti" | "siklus.aksi.pelajaran_buka"
   | "hasilbelajar.belum_ada" | "hasilbelajar.belum_berlaku" | "hasilbelajar.semua_capai" | "hasilbelajar.capai" | "hasilbelajar.belum_ditentukan" | "hasilbelajar.selesai" | "hasilbelajar.ulang" | "hasilbelajar.ulang_banyak" | "hasilbelajar.baca_lagi" | "hasilbelajar.baca_lagi_banyak" | "hasilbelajar.baca_lagi_tanda" | "hasilbelajar.berikutnya_baca_lagi"
   | "hasilbelajar.awal" | "hasilbelajar.akhir" | "hasilbelajar.target" | "hasilbelajar.berjalan"
   | "hasilbelajar.nilai" | "hasilbelajar.pelajari_lagi"
@@ -5479,6 +5479,8 @@ const table: Table = {
   // AR-C, L-166 (Daisy, ARC-KATA): an attempt left under the limit, said with its number; the step's heading stays
   // siklus.di.penguasaan (no new heading)
   "siklus.kartu.kesempatan_tersedia": { default: "Kesempatan ke-{n} dari {batas} dapat dikerjakan.", en: "Attempt {n} of {batas} can be taken." },
+  // Daisy 08:15Z (864b2f24): with no limit, the attempt's number only; «tanpa batas» is never said to the learner
+  "siklus.kartu.kesempatan_tersedia_tanpa_batas": { default: "Kesempatan ke-{n} dapat dikerjakan.", en: "Attempt {n} can be taken." },
   // AR-C, L-166 after a pass (Daisy, ux-1 1b36047c, 07:56Z (a)): /penguasaan reached after a pass says so, with no start
   "siklus.di.penguasaan_sudah_lulus": { default: "Anda sudah lulus Uji Penguasaan bab ini", en: "You have passed this chapter's Mastery Check" },
   "siklus.di.penguasaan_sudah_lulus_arti": { default: "Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran bab ini dan latihannya tetap terbuka untuk Anda.", en: "A Mastery Check you have passed isn't taken again. This chapter's lessons and their practice stay open to you." },

@@ -11,7 +11,7 @@ import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import PerTujuan from "@/components/siklus/PerTujuan";
 import { TeksBaris } from "@/components/teks/Teks";
-import { alasanBelum, bagianUlang, hasilTanpaPutusan, kalimatKesempatan, ketuntasan, hitunganSegel, putusan, sesiTerbuka } from "@/lib/siklus";
+import { alasanBelum, bagianUlang, hasilTanpaPutusan, kalimatKesempatan, teksKesempatan, ketuntasan, hitunganSegel, putusan, sesiTerbuka } from "@/lib/siklus";
 import { judulHalaman } from "@/lib/judul-halaman";
 import HasilBersertifikasi from "@/components/siklus/HasilBersertifikasi";
 import HasilTanpaPutusan from "@/components/siklus/HasilTanpaPutusan";
@@ -65,7 +65,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
   // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer
   const ulangBatas = !terbuka && !disetujui ? await ulangDalamBatas(state, { sekaliLagi: disetujui, putusan: putusan(outcome) }).catch(() => null) : null;
   // Daisy (ARC-KATA): the attempt it would be, of the limit, in the reader's numerals; no line when either is unknown
-  const kalimatUlang = kalimatKesempatan(s("siklus.kartu.kesempatan_tersedia"), ulangBatas, (x) => format.number(x, locale));
+  const kalimatUlang = kalimatKesempatan(teksKesempatan(s), ulangBatas, (x) => format.number(x, locale));
   // AR-C row 5b (C-R5-1; Sharon D5B-1): a sitting the record does not count, or with no official result, says so and
   // nothing else, before any review, certificate or verdict is asked for (the database sends none for these states)
   if (hasilTanpaPutusan(outcome)) {

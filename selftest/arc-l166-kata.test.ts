@@ -131,7 +131,7 @@ export const arcL166KataTests: SelfTest[] = [
       c.expect((hasil.match(/data-ulang-dalam-batas=""/g) ?? []).length === 2 && (hasil.match(/data-kesempatan=""/g) ?? []).length === 2, "the result page's two offer blocks do not both carry the line ([data-kesempatan])");
       const semua = ["src/app/belajar/page.tsx", "src/app/belajar/[tugas]/page.tsx", "src/app/belajar/[tugas]/hasil/page.tsx", "src/app/belajar/[tugas]/lanjut/page.tsx", "src/app/belajar/[tugas]/penguasaan/page.tsx", "src/components/siklus/HasilBersertifikasi.tsx", "src/lib/siklus.ts", "src/lib/pengerjaan.ts"];
       for (const fl of semua) for (const k of SEMENTARA) c.expect(!baca(fl).includes(`"${k}"`), `${fl} still names ${k}`);
-      return c.verdict("Daisy's kesempatan_tersedia word for word, the provisional keys gone; the step's heading is siklus.di.penguasaan; kalimatKesempatan fills {n} and {batas} and says nothing without them (plant caught); ulangDalamBatas decides on may_start's ok; every offer draws the line");
+      return c.verdict("Daisy's kesempatan_tersedia word for word, the provisional keys gone; the step's heading is siklus.di.penguasaan; kalimatKesempatan fills {n} and {batas}, says the number only with no limit, and nothing without a number (plant caught); ulangDalamBatas decides on may_start's ok; every offer draws the line");
     },
   },
   {

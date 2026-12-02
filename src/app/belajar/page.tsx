@@ -9,7 +9,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
-import { posisi, peringkat, utamaDenganTanpaPutusan, catatanTampil, kalimatKesempatan, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
+import { posisi, peringkat, utamaDenganTanpaPutusan, catatanTampil, kalimatKesempatan, teksKesempatan, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import Tur from "@/components/tur/Tur";
@@ -275,7 +275,7 @@ export default async function Belajar({
    */
   function barisKartu(k: Kandidat, cat: CatatanBab | undefined): string | null {
     if (k.posisi.penguasaan === "ulang") {
-      return kalimatKesempatan(s("siklus.kartu.kesempatan_tersedia"), kesempatan.get(k.tugas.learning_assignment_id), (x) => format.number(x, locale));
+      return kalimatKesempatan(teksKesempatan(s), kesempatan.get(k.tugas.learning_assignment_id), (x) => format.number(x, locale));
     }
     return kalimatCatatan(cat);
   }
