@@ -95,6 +95,7 @@ Additionally:
 - One authoritative verdict for every consumer (78 K-01).
 - The latest completed result is primary, and a retake in progress is secondary (81).
 - Retakes are allowed until passing, with no universal limit; attempt limits, where set, count across versions; a reset needs authorisation (46, 74).
+- **Certifying retakes (owner, 2 Dec 2026, L-166):** learners may retake a certifying assessment **within their permitted attempt limit without teacher approval, until they pass.** Once a learner has passed, **voluntary retakes of that certifying assessment are not permitted.** Learning materials and non-certifying practice remain available under normal access rules. The governed procedures for invalidated results, reassessment and legitimate exceptions are unaffected. **Enforced at the database and the application alike, not by hiding a button.**
 - Certifying results never show answer keys, per-question correctness or percentages to learners. Feedback is qualitative first, and no mastery is inferred from inadequate evidence (74, 74a, 74b, 91).
 - A certificate means mastery under test conditions (55). No attempt number or «Predikat» on it (59).
 - Truthfully state the original result, the recalculated result and the current validity. No CONFIRMED or BERLAKU unless the result in force passes. Public verification never implies validity under review (96, 97, 78 K-05).
