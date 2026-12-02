@@ -82,3 +82,6 @@
 ## Daisy's question (via Second Eye, 06:53Z): the integrity row on /pimpinan Bagian A as well as Studio? **Yes** (2026-12-02 ~07:15Z)
 - The count is per reader, from the one function, on `boleh_atas_sesi(…, CAN_REVIEW_INTEGRITY)` only. A leader without that capability gets **no row** there, so the surface is only where an owner sees it.
 - **Condition:** both surfaces read the same `menunggu_saya()` row, with no second count. That is D-1/D-4's single source. Count only, never a reason (L-134).
+
+## Inherited from AR-C 322 (~08:55Z)
+- **Kind C (extra-attempt requests)** excludes a request whose learner has a certifying pass in force (`lulus_berlaku`). Approving it is refused, so under D-3 it is not «waiting for you». It reappears if the pass is invalidated.

@@ -1228,6 +1228,22 @@ select p.proname,
 - **PERSON_SUSPENDED:** confirmed at 08:35Z. Suspension ends live sessions (`akun_rotasi`), and the app maps the code to the generic sign-out.
 - **Then the final sha,** and I review the whole of 322.
 
+## A request PENDING when the learner passes (Daisy c80373fd via Bob 08:31Z): the DERIVED lapse is ruled sufficient, with D322-1 applied to its words (2026-12-02 ~08:55Z)
+- **Derived, not a stored LAPSED state.** Approving is refused (PASSED_IN_FORCE) while `lulus_berlaku` holds, and declining stays allowed. **This is better than a stored state:**
+  - if the pass is later invalidated (a set-aside, or a correction to a fail), `lulus_berlaku` turns false and the still-PENDING request becomes decidable again, **as it should**;
+  - a stored LAPSED would have to be undone by hand.
+- **The audit trail stays whole:** the request row is unchanged (who asked, when, why), and an eventual decision is recorded as now. Nothing is rewritten.
+- **D322-1 applies to the words.** «…murid sudah lulus…» discloses a verdict.
+  - It is shown **only to a reader who may view the learner's result** (`CAN_VIEW_LEARNER_RESULT` over the class; `percobaan_antrean` already gates its result figure the same way).
+  - Anyone else reads a neutral «Permintaan ini tidak lagi menunggu keputusan.», with no reason.
+  - The refusal code follows the same gate: PASSED_IN_FORCE to an authorised reader, SITTING_NOT_ALLOWED otherwise.
+  - Daisy words the neutral form.
+- **Inherited by AR-D (recorded here and in ARD-PREREVIEW-CONDITIONS.md):** kind C (extra-attempt requests) in `menunggu_saya` excludes a request whose learner has a pass in force (`lulus_berlaku`). That is D-3 (actionable only): approving is refused, so it isn't «waiting for you».
+- **Red cases (in 322):**
+  - pending → pass → approve as the approver is refused (PASSED_IN_FORCE if they may view the result, generic otherwise);
+  - decline is ok;
+  - after a set-aside of the pass, approve is ok again.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
