@@ -986,6 +986,19 @@ select p.proname,
 - **Row 5b: MET on code, and C-R5-1 is closed on code.** The words are Daisy's. **Required at the freeze:** ci and the journeys from the API.
 - **Note:** the builder's 23:04Z message lists my «/peta D5-1 ruling» as still open. **It was ruled at 20:30Z** (the row 5 MET section): source pins plus the chapter page at runtime, with no runtime /peta case.
 
+## Rows 5c and 7, reviewed together (Bob 01:53Z): MET on code; row 7's runs are still to come (2026-12-02 ~02:10Z)
+- **Row 5c** (code b9591ce4; diff from 1d8978db: 6 files, +76, no deletions, **no migration**):
+  - `AturPengerjaan.tsx` gains one conditional line: an OPEN, untimed sitting with no close reads `atur.tanpa_batas_polos`. It uses only fields the panel already holds;
+  - `hle.ts` gains the key;
+  - ARC-C5C1 is static, with a plant (red on bf278ec2, green on 31ab2c0d).
+  - **Display only. No RPC, grant, RLS or data path is touched. MET.** The words are Daisy's.
+- **Row 7** (journey 0be7d015; b9591ce4 is its ancestor; `audit/journey.mjs` +169 plus the record):
+  - **Every act is a click as the real role:** magic-link teacher and school admin, card student. Each `sql(...)` call in the diff is a `select`: the person, sitting and assignment ids, `attempt_requests.status`, and the sitting's `status|closure_kind`. **No writes, and no service-role act on the product's behalf.**
+  - The interpolated values in those reads come from the journey's own fixture ids on the local stack. Acceptable for a read-only test harness.
+  - **The independence rule is exercised** (approver ≠ requester ≠ learner): the teacher requests and the school admin approves.
+  - **MET on code.** **Required:** the red on main 5cbf08cf, then green on 0be7d015, both on the audit builder's stack, with their outputs to me. Then CI and the journeys from the API at the freeze.
+- No change under `supabase/`. 319, 320 and 321 still match ARC-STAGING-CHECKLIST.md.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
