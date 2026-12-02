@@ -462,3 +462,18 @@ Rulings: Sharon (A) 07:38Z with L166-1 to L166-5 and her addendum; the owner via
 - The three fixes PASS: S21d (the offer, the home not «Selesai»), S21k (PENDING, then APPROVED, offered on all four surfaces, R-1 at each width), S26b (the same percentages before and after); S22b too.
 - **S21l «open attempt: no»: a harness fault, not the product.** The audit builder's reading (b), that the database refuses an answer on a granted attempt after 322, was checked first, as asked: in a rolled-back transaction (at the limit, a fail in force; the teacher requests, the approver approves, the learner starts the granted attempt and records her first answer) the answer is taken and the sitting goes IN_PROGRESS with one response (`record_answer` → `may_continue_session` and `pengerjaan_gerbang`, neither of which 322 touches). The cause is in the step: the Uji Penguasaan does not commit on a choice (ItemPlayer: «no auto-commit in the formal test — the learner confirms»), and S21l chose an option and never pressed «Simpan jawaban ini». So nothing was sent and the sitting stayed CREATED. S21l had never run before: S21k failed on every earlier round.
 - **Fix:** S21l presses «Simpan jawaban ini», waits for «Tersimpan», and then for the record (IN_PROGRESS) instead of a fixed 1.5 s. node --check OK; eslint as before.
+
+## End of session, 2 Dec (Bob 13:17Z, on the owner's instruction: pause before 21:00 WIB / 14:00Z)
+
+- **A clean stop; the freeze is not reached today.** No PR opened. No CI dispatched (that waits on «settled»).
+- **Head: `ar79/ar-c` = `01709119`** (S21l confirms its answer). Nothing local is unpushed; this record is the only commit after it.
+- **Migration 322:** `20270128190000_no_voluntary_retake_after_a_pass.sql`, sha256 `086604ace5a10736ba4b210fcf984ce70851cefeb5baa46f067c25e398b8fe95`. Sharon: MET in code at a143b3ec (10:17Z); 322-G1 and Q-322-1 closed; O-322-1 (Low) goes to the owner via Bob. Her remaining requirement: ci green from the API on the frozen head (lint, tsc, DR-S14 and DR-D02 included).
+- **The last full local run** (from empty, on 44d8e1f2, the last code change to src or 322): 1466 passed, 2 failed (DR-S14, DR-D02: storage-api, CI only). Since then only audit/journey.mjs and this record changed.
+- **Pending, in order, on resume:**
+  1. The L-166 walk (audit/perjalanan/ar-c-l166.mjs, L1–L4) on the head: first.
+  2. Row 7 green on `01709119`, then red (main plus `git diff b9591ce4 01709119 -- audit/journey.mjs`; S21d expected to fail there as the product difference). Then Sharon's row 7 verdict.
+  3. Daisy's FINAL PASS (her captures: the offers, SudahLulus, the stale «Mulai», the teacher's gugur rows, the stale «Setujui»/«minta» banner).
+  4. The audit builder's preflight on the head, if not already recorded on a143b3ec.
+  5. The pre-settle checklist, re-run on the head.
+  6. Bob's «settled»; then Second Eye opens the PR (body drafted; add 322 to its migrations list), and ci plus one journeys dispatch run on that sha, read from the API.
+- **Local environment note:** the container's dockerd stopped twice today; restart with `setsid nohup dockerd … & disown`, then `supabase start --ignore-health-check -x <list>,kong,storage-api`.
