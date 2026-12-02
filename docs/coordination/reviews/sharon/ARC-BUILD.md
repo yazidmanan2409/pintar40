@@ -1046,6 +1046,21 @@ select p.proname,
 - **The branch now carries main** (the KB PRs, #48, #50). Against main, `supabase/` differs only in 319, 320 and 321, and all three recompute unchanged at ffe87609. **The staging checklist stands.**
 - **Still required:** the audit builder's counted red and green on 330bdda2 (or later), with step outputs.
 
+## Row 7 green on ffe87609 (the audit builder, 07:33Z): not counted. S21k's prelude has hit a possible PRODUCT gap; ruled two ways (2026-12-02 ~07:45Z)
+- **The run:** PASS 82, FAIL 1, BLOCKED 3. **S22b passes on the exact line.**
+- **S21k's prelude:** Eka, with 1 of 2 attempts used, is sent to /penguasaan to sit her second attempt, and **no «Mulai» is offered.**
+  - **What I verified in code at ffe87609:** `penguasaan/page.tsx` redirects a FINALIZED Uji Penguasaan to /hasil unless `kesempatanSaya` (an approved extra attempt) is true.
+  - **And** `tindakanUntuk` (`pengerjaan-kontrak.ts:145`) offers the teacher «minta» only when `percobaan_terpakai >= batas_percobaan`.
+  - **If no other surface offers a within-limit attempt,** a learner with attempts left can neither start one nor be granted one. That is a deadlock.
+  - **Not yet established:** whether another surface offers it (the home, «Apa berikutnya», the result page), and whether the database's start (`may_start`) would accept it.
+- **Ruling 1, to unblock row 7 now:** S21k uses the other route my 07:05Z condition already allowed. **An existing fixture Uji Penguasaan with `attempt_limit` = 1,** sat and handed in by Eka through clicks, so «minta» is legitimate. No SQL write and no loosening, as before. **Row 7's purpose (the retake flow) doesn't depend on the gap.**
+- **Ruling 2, the gap is a separate finding, PROPOSED L-166, for Bob to place:**
+  - «A within-limit Uji Penguasaan attempt may have no way in».
+  - **First, the facts (Second Eye, by reading the code only):** every surface that could offer the second attempt, and `may_start`'s answer for a learner at 1 of 2.
+  - **Then the owner of the rule decides:** is a further attempt within the limit meant to be learner-started, or always teacher-requested? If the latter, `tindakanUntuk` must offer «minta» below the limit too.
+  - It is functional and integrity-adjacent: **learners may be blocked from attempts they are entitled to.** Not a disclosure. **My severity, if confirmed: Medium.**
+  - *Could reasonably have been anticipated:* yes, by the team. C-7 («actions offered only when their prerequisites hold», AR-E) is exactly this class, so AR-E may be its natural home.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
