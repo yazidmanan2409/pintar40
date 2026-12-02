@@ -944,3 +944,8 @@ Bob paces the work. The usage allowance is shared by every session.
   2. **minta_percobaan refuses PASSED_IN_FORCE at the RPC;** daftar_pengerjaan exposes it; izin_belum_dipakai is false for a lapsed grant.
   3. **A post-pass grant would unblock, but no route creates one** (dormant; any future governed route is the owner's).
   - **Net effect:** after a certifying pass nothing can start another attempt, and invalidation unblocks. Cases 10–13 added; 322 also restates minta_percobaan and daftar_pengerjaan.
+- **08:07Z: L-166 progress** (Second Eye, local, not pushed):
+  - **A local db stack works without kong and storage-api** (`supabase start -x …,kong,storage-api`): db selftests run locally despite Docker Hub. It goes into F §2.
+  - **App side:** red fa9c6063 (ARC-L1661/2), fix c8b00bb3; the suite without the db is 626/0. Daisy's words, may_start().ok directly, and the /penguasaan refusal are still to come.
+  - **Migration 322:** red 0a582156, green 463eeb24. All 14 of Sharon's cases pass and all 5 plants are caught; it applies cleanly from empty.
+  - **New, from Sharon's suspended-learner case:** the database let a suspended learner start (only Auth's ban stopped them), so 322 now refuses PERSON_SUSPENDED first. The final sha goes to Sharon for one review.
