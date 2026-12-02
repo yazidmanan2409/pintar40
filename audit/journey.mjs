@@ -4995,10 +4995,21 @@ await step("L3A", "L3 scenario A (design §3; D-132 C3, C4): Admin platform who 
 // The SQL here only reads (which sitting, which person); every act is a click.
 const AR7_NAMA = MURID[MURID.length - 1];
 const ar7Orang = () => sql(`select p.id from public.persons p join public.institutional_identities ii on ii.person_id = p.id where p.display_name='${AR7_NAMA}' and ii.institution_id='${ids.sd}' limit 1`).trim();
-const ar7Sesi = (status) => sql(`select s.id from public.assessment_sessions s where s.person_id='${ar7Orang()}' and s.learning_assignment_id='${tugasBab()}'
-    and s.mode='POST_TEST'${status ? ` and s.status='${status}'` : ""} order by s.created_at desc limit 1`).trim();
-const ar7Post = () => sql(`select aa.id from public.assessment_assignments aa join public.assessment_definitions d on d.id = aa.assessment_definition_id
-    where d.course_id='${babSatu()}' and d.mode='POST_TEST' and aa.node_id='${kelasSatuA()}' order by aa.created_at desc limit 1`).trim();
+// PINNED from her own finished sitting, never the latest assignment of the course: a later step (S26) gives Bab 1 a
+// second assignment, so «the newest» is not hers (the audit builder's red run on 5cbf08cf, 04:14Z). Read once in S21k.
+let ar7 = null;
+const ar7Sematkan = () => {
+  const r = sql(`select s.learning_assignment_id || '|' || s.assessment_assignment_id || '|' || coalesce(s.class_node_id::text, '')
+      from public.assessment_sessions s join public.assessment_definitions d on d.id = s.assessment_definition_id
+     where s.person_id='${ar7Orang()}' and d.course_id='${babSatu()}' and d.mode::text='POST_TEST' and s.status='FINALIZED'
+       and s.learning_assignment_id is not null and s.assessment_assignment_id is not null
+     order by s.created_at desc limit 1`).trim();
+  if (!r) return null;
+  const [tugas, post, kelas] = r.split("|");
+  return { tugas, post, kelas: kelas || kelasSatuA() };
+};
+const ar7Sesi = (status) => sql(`select s.id from public.assessment_sessions s where s.person_id='${ar7Orang()}' and s.learning_assignment_id='${ar7.tugas}'
+    and s.assessment_assignment_id='${ar7.post}' and s.mode='POST_TEST'${status ? ` and s.status='${status}'` : ""} order by s.created_at desc limit 1`).trim();
 let ar7Disetujui = false, ar7Terbuka = false;
 
 // R-1 (§0a): on the home, the chapter in «Langkah berikutnya» has the one primary button; in the list below, the same
@@ -5010,19 +5021,29 @@ async function ar7SatuTombol(lebar, judul) {
     await masukKartu(p, kartuKelas[MURID.length - 1]);
     await p.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
     await tutupTur(p);
-    const utama = await p.locator(".pin-lanjut a.pin-btn.pin-primary").count();
+    // the lead is her chapter (its primary button goes into the pinned assignment); the list may hold another
+    // assignment of the same course with the same title (S26), so the check is that one card of that title has no
+    // button (the one in «Langkah berikutnya»), and that no card of that title points into her assignment
+    const utama = await p.locator(`.pin-lanjut a.pin-btn.pin-primary[href^="/belajar/${ar7.tugas}/"]`).count();
+    const semuaUtama = await p.locator(".pin-lanjut a.pin-btn.pin-primary").count();
     const kartu = p.locator('[data-tur="daftar"] article.pin-tugas').filter({ has: p.locator(".pin-ttitle", { hasText: judul }) });
     const n = await kartu.count();
-    const tombolDiKartu = n ? await kartu.first().locator("a.pin-btn").count() : -1;
+    let tanpaTombol = 0, keDia = 0;
+    for (let i = 0; i < n; i++) {
+      if ((await kartu.nth(i).locator("a.pin-btn").count()) === 0) tanpaTombol++;
+      keDia += await kartu.nth(i).locator(`a.pin-btn[href^="/belajar/${ar7.tugas}/"]`).count();
+    }
     const shotPath = await shot(p, `ar7-r1-${lebar}`);
-    return { lebar, utama, n, tombolDiKartu, ok: utama === 1 && n === 1 && tombolDiKartu === 0, shotPath };
+    return { lebar, utama: semuaUtama, n, tombolDiKartu: keDia, ok: utama === 1 && semuaUtama === 1 && tanpaTombol >= 1 && keDia === 0, shotPath };
   } finally { await c.close(); }
 }
 
 await step("S21k", "AR-C row 7 · a retake approved: the teacher requests one more attempt for the student below the target from «Atur», the school admin approves it in «Kesempatan», and the student's home, result, chapter page and «Apa berikutnya» all offer «Mulai Uji Penguasaan»; R-1: the chapter in «Langkah berikutnya» has one button, at 1280, 390 and 320 (L-56, L-57, §0a)", async (rec) => {
   if (!terbitBab || kartuKelas.length < MURID.length) { rec.verdict = "BLOCKED"; return "Bab 1 or the class cards are missing (S17, S20)"; }
-  const tugas = tugasBab(), kelas = kelasSatuA(), post = ar7Post(), sesi1 = ar7Sesi("FINALIZED");
-  if (!sesi1) { rec.verdict = "BLOCKED"; return `${AR7_NAMA} has no finished Uji Penguasaan (S21)`; }
+  ar7 = ar7Sematkan();
+  if (!ar7) { rec.verdict = "BLOCKED"; return `${AR7_NAMA} has no finished Uji Penguasaan on Bab 1 (S21)`; }
+  const { tugas, kelas, post } = ar7, sesi1 = ar7Sesi("FINALIZED");
+  if (!sesi1) { rec.verdict = "BLOCKED"; return `${AR7_NAMA}'s finished sitting is not found on its own assignment ${tugas}`; }
   const notes = [];
   // 1. the teacher's request, from «Atur» on the sitting
   const tc = await ctx(); const t = await tc.newPage();
@@ -5080,7 +5101,7 @@ await step("S21k", "AR-C row 7 · a retake approved: the teacher requests one mo
   for (const lebar of [1280, 390, 320]) {
     const r = await ar7SatuTombol(lebar, judul);
     rec.shots.push(r.shotPath);
-    notes.push(`R-1 ${lebar}: ${r.utama} primary button(s) above, the chapter ${r.n} time(s) in the list with ${r.tombolDiKartu} button(s)`);
+    notes.push(`R-1 ${lebar}: ${r.utama} primary button(s) above (hers: ${r.ok ? "yes" : "check"}), the title ${r.n} time(s) in the list, ${r.tombolDiKartu} list button(s) into her assignment`);
     if (!r.ok) rec.verdict = "FAIL";
   }
   return notes.join("; ");
@@ -5088,7 +5109,7 @@ await step("S21k", "AR-C row 7 · a retake approved: the teacher requests one mo
 
 await step("S21l", "AR-C row 7 · a retake open: the student starts the approved attempt and leaves it open; her result page shows the result in force (Kesempatan ke-1) with the open attempt said above it, and her teacher's page for her shows the same result in force (C-1, L-54)", async (rec) => {
   if (!ar7Disetujui) { rec.verdict = "BLOCKED"; return "no approved retake (S21k)"; }
-  const tugas = tugasBab(), kelas = kelasSatuA();
+  const { tugas, kelas } = ar7;
   const notes = [];
   const sc = await ctx(); const s = await sc.newPage();
   try {
@@ -5126,7 +5147,7 @@ await step("S21l", "AR-C row 7 · a retake open: the student starts the approved
 
 await step("S21m", "AR-C row 7 · a sitting ended by the teacher: the teacher ends the open attempt with «Akhiri dan nilai» and a reason; the student's result page says her teacher ended it, and when (ruling 96, L-63)", async (rec) => {
   if (!ar7Terbuka) { rec.verdict = "BLOCKED"; return "no open retake (S21l)"; }
-  const tugas = tugasBab(), kelas = kelasSatuA(), post = ar7Post(), sesi2 = ar7Sesi("IN_PROGRESS");
+  const { tugas, kelas, post } = ar7, sesi2 = ar7Sesi("IN_PROGRESS");
   if (!sesi2) { rec.verdict = "BLOCKED"; return "the retake is no longer open"; }
   const notes = [];
   const tc = await ctx(); const t = await tc.newPage();
