@@ -1030,3 +1030,18 @@ Not a redirect. The page renders its own short state, with the chapter's heading
 - **A pass lapses any grant decided before it.** `minta_percobaan` refuses after a pass. **(b) holds with no exception.** My (i) note above is moot.
 - **`kesempatan.gugur_lulus` still applies:** a lapsed grant's row on the teacher's and approver's pages reads it in place of «disetujui», so the lapse is never silent to staff.
 - **A grant decided after a correction turns a pass into a not-pass** still works. That learner has no pass in force, so the ordinary «Belum lulus» path and `kesempatan_tersedia` apply.
+
+### A request still PENDING when the learner passes (Second Eye 08:26Z), 2 Dec 08:30Z
+
+**My recommendation: the request lapses at the pass, the same way a grant does.** It leaves the approver's queue. Sharon rules.
+- **Nothing is left to decide.** Asking the approver to approve or decline a moot request is a decision that isn't one. It would also sit in «Menunggu Anda» as something waiting when nothing is (ARD-KATA's reason for being).
+- **Offering only «Tolak» is worse.** A decline reads as a judgement on the teacher's request, which was reasonable when it was made. A prefilled reason makes the approver sign a decision they didn't take.
+- **The record stays honest.** The request shows as lapsed, with its reason, on the teacher's row, so nobody is left wondering.
+
+| Key | ID | EN | Where |
+|---|---|---|---|
+| New `kesempatan.gugur_lulus_diminta` | «Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan.» | «No longer needed: the student passed before this request was decided.» | The teacher's class row, in place of `atur.meta.diminta` |
+| New `kesempatan.sudah_tidak_menunggu` | «Permintaan ini tidak lagi menunggu keputusan: murid sudah lulus.» | «This request is no longer waiting for a decision: the student has passed.» | The approver's refusal when «Setujui» or «Tolak» is pressed on a stale page. `role="alert"`; the row then leaves the queue, and focus goes to the queue heading |
+
+- **The approver's count** (`menunggu.pimpinan.ulang` and the Bagian A count line) drops the lapsed request at the same moment.
+- **If Sharon keeps the request decidable** (approve refused, decline possible): the queue row shows «Murid ini sudah lulus.» above its actions, offers «Tolak» alone with no prefilled reason, and a stale «Setujui» gets `kesempatan.sudah_tidak_menunggu`. I'd judge that as workable but weaker, because the approver is still asked to act on a moot request.
