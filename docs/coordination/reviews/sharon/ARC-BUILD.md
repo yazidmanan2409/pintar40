@@ -1165,6 +1165,26 @@ select p.proname,
   - **13.** A correction fail → pass lapses an earlier grant.
 - **Staging:** 322 now also restates `minta_percobaan` and `daftar_pengerjaan`. The checklist gains both in its catalogue (`prosrc` contains `lulus_berlaku`), with `service_exec` unchanged.
 
+## 322 first build (local; sha 187742f6…, red 0a582156, green 463eeb24, not pushed): two rulings, and it must take my 08:15Z terms (2026-12-02 ~08:25Z)
+- **Crossed messages:** the build (08:08Z) predates my reconciliation ruling (08:15Z). **322 must also carry those terms before it is pushed:**
+  1. **`izin_belum_dipakai` counts a grant only if it was decided after the in-force result's `computed_at`** (the `hasil_murid_id` row). So a pre-pass grant lapses (cases 10 and 13).
+  2. **`minta_percobaan` refuses PASSED_IN_FORCE** via `lulus_berlaku` (case 11).
+  3. **`daftar_pengerjaan` is restated onto the one `izin_belum_dipakai` helper,** so a lapsed grant reads false and «minta» is not offered for a passed learner (case 12).
+     - **This answers Second Eye's question: in 322, not later.** Leaving the inline copy would be a second rule for the same fact, and it would disagree after a pass.
+- **The suspended learner: CONFIRMED, and a real finding.** The database allowed `may_start` and `start_learning_session` for a learner with an open `person_suspensions` row.
+  - The Auth ban stops sign-in, so it was not reachable from the product. **But the rule belongs in the database (defence in depth).**
+  - **`PERSON_SUSPENDED` is accepted** as the code: checked right after NO_PERSON, using the existing `orang_ditangguhkan`, and DO-asserted. **Keep it in 322.**
+  - *Could reasonably have been anticipated:* yes, by me. My AR-B suspension sweep covered sign-in and the screens, not the start predicate.
+- **Case 4s** (a pass set aside in a synthetic school, pinning the override-row read): **accepted.** It is the right way to make the plant catchable.
+- **The app side:** `ulangDalamBatas` reads `may_start_assessment(post).ok` directly, not `assessment_orientation`. **Accepted.** /penguasaan names the refusal in Daisy's words rather than a silent redirect, which is also accepted and better.
+- **On push:**
+  - the final sha;
+  - the body checked against `pg_get_functiondef` of each restated function (`may_start_assessment` 20270121210000; `minta_percobaan` 20270121210000:835; `daftar_pengerjaan` latest at 320; `percobaan_saya`);
+  - the DO asserts;
+  - cases 1–13 plus 4s and the plants;
+  - lint and tsc.
+  - Then 322 is completed in the checklist.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
