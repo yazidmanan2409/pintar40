@@ -2580,7 +2580,10 @@ await step("S22b", "the teacher asks the learner under the target to read two le
     const tanda = norm(await t.locator(`li[data-murid="${eka}"]`).innerText().catch(() => ""));
     rec.shots.push(await shot(t, "m3-ulang-pilih"));
     notes.push(`listed first: Eka ${pertama === eka}; ticked by default: ${dicentang.length === 1 && dicentang[0] === eka ? "Eka only" : JSON.stringify(dicentang.length)}; her line reads "${tanda}"`);
-    if (pertama !== eka || dicentang.length !== 1 || dicentang[0] !== eka || !/di bawah target/i.test(tanda)) rec.verdict = "FAIL";
+    // AR-C (ARC-KATA §1, one verdict word per bersertifikasi): a certifying chapter says «Belum lulus», its figure and its
+    // target; asserted exactly (Sharon 06:42Z), so neither the old «di bawah target» nor a near miss passes
+    const tandaHarap = `${MURID[MURID.length - 1]} Belum lulus · ${persen(0.5)} (target ${persen(0.6)})`;
+    if (pertama !== eka || dicentang.length !== 1 || dicentang[0] !== eka || tanda !== tandaHarap) rec.verdict = "FAIL";
     const pel = t.locator('input[name="pelajaran"]');
     const nPel = await pel.count();
     for (let i = 2; i < nPel; i++) await pel.nth(i).uncheck();
@@ -3761,9 +3764,39 @@ await step("S21k", "AR-C row 7 · a retake approved: the teacher requests one mo
   if (!ar7) { rec.verdict = "BLOCKED"; return `${AR7_NAMA} has no finished Uji Penguasaan on Bab 1 (S21)`; }
   if (!ar7.admin) { rec.verdict = "BLOCKED"; return `the school has no current school admin among the journey's cast to approve`; }
   if (!ar7.guru) { rec.verdict = "BLOCKED"; return `${AR7_NAMA}'s class ${ar7.kelas} has no current educator among the journey's teachers`; }
-  const { tugas, kelas, post } = ar7, sesi1 = ar7Sesi("FINALIZED");
-  if (!sesi1) { rec.verdict = "BLOCKED"; return `${AR7_NAMA}'s finished sitting is not found on its own assignment ${tugas}`; }
+  const { tugas, kelas, post } = ar7;
   const notes = [];
+  // 0. «Minta satu kesempatan lagi» is offered only once her attempts are used up (tindakanUntuk: percobaan_terpakai >=
+  //    batas_percobaan), the same rule on main and AR-C; the audit builder's runs at 05:25Z and 05:56Z found 1 of 2 used.
+  //    She sits the attempts she has left herself, by clicks, below the target; the record is only read (Sharon 06:42Z)
+  const batas = Number(sql(`select coalesce(d.attempt_limit, 0) from public.assessment_assignments aa
+      join public.assessment_definitions d on d.id = aa.assessment_definition_id where aa.id='${post}'`).trim() || 0);
+  const terpakai = () => Number(sql(`select public.percobaan_terpakai('${ar7Orang()}', '${post}')`).trim() || 0);
+  const selesai = () => Number(sql(`select count(*) from public.assessment_sessions where person_id='${ar7Orang()}'
+      and assessment_assignment_id='${post}' and status='FINALIZED'`).trim() || 0);
+  if (batas < 1) { rec.verdict = "BLOCKED"; return `Bab 1's Uji Penguasaan has no attempt limit, so «Minta satu kesempatan lagi» never applies`; }
+  let dipakai = terpakai();
+  const awal = dipakai;
+  if (dipakai < batas) {
+    const sc0 = await ctx(); const s0 = await sc0.newPage();
+    try {
+      await masukKartu(s0, kartuKelas[MURID.length - 1]);
+      for (let i = 0; dipakai < batas && i < 3; i++) {
+        const sebelum = selesai();
+        await s0.goto(`${APP}/belajar/${tugas}/penguasaan`, { waitUntil: "networkidle" }); await tutupTur(s0);
+        await s0.getByRole("button", { name: "Mulai Uji Penguasaan", exact: true }).click();
+        await jawab(s0, "post", 0);
+        for (let w = 0; w < 60 && selesai() <= sebelum; w++) await s0.waitForTimeout(1000);
+        dipakai = terpakai();
+      }
+      rec.shots.push(await shot(s0, "ar7-kesempatan-habis"));
+    } finally { await sc0.close(); }
+  }
+  notes.push(`attempts: ${awal} of ${batas} used, then ${dipakai} of ${batas} after her own sittings`);
+  if (dipakai < batas) { rec.verdict = "FAIL"; return `${notes.join("; ")}: her attempts could not be used up by sitting them`; }
+  ar7.keBerlaku = selesai();
+  const sesi1 = ar7Sesi("FINALIZED");
+  if (!sesi1) { rec.verdict = "BLOCKED"; return `${notes.join("; ")}; ${AR7_NAMA}'s finished sitting is not found on its own assignment ${tugas}`; }
   // 1. the teacher's request, from «Atur» on the sitting
   const tc = await ctx(); const t = await tc.newPage();
   try {
@@ -3850,7 +3883,8 @@ await step("S21l", "AR-C row 7 · a retake open: the student starts the approved
     const ke = norm(await s.locator("[data-percobaan-ke]").first().innerText().catch(() => ""));
     rec.shots.push(await shot(s, "ar7-hasil-berjalan"));
     notes.push(`learner: banner «${banner}», result «${ke}»`);
-    if (!/Kesempatan ke-2/.test(banner) || !/Kesempatan ke-1/.test(banner) || ke !== "Kesempatan ke-1") rec.verdict = "FAIL";
+    const n = ar7.keBerlaku;   // the result in force is her n-th; the open one is the (n+1)-th
+    if (!banner.includes(`Kesempatan ke-${n + 1} `) || !banner.includes(`Kesempatan ke-${n}.`) || ke !== `Kesempatan ke-${n}`) rec.verdict = "FAIL";
   } finally { await sc.close(); }
   const tc = await ctx(); const t = await tc.newPage();
   try {
@@ -3859,7 +3893,7 @@ await step("S21l", "AR-C row 7 · a retake open: the student starts the approved
     const berlaku = norm(await t.locator("[data-hasil-berlaku]").first().innerText().catch(() => ""));
     rec.shots.push(await shot(t, "ar7-guru-berlaku"));
     notes.push(`teacher: in force «${berlaku}»`);
-    if (!/Kesempatan ke-1/.test(berlaku)) rec.verdict = "FAIL";
+    if (!new RegExp(`Kesempatan ke-${ar7.keBerlaku}(?!\\d)`).test(berlaku)) rec.verdict = "FAIL";
   } finally { await tc.close(); }
   return notes.join("; ");
 });
