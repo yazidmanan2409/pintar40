@@ -889,3 +889,10 @@ Bob paces the work. The usage allowance is shared by every session.
   - **What remains before the freeze:** row 7 red and green (audit builder, on 3bd09b29), then Sharon's row 7 verdict, then the pre-settle checklist.
 - **04:30Z: the owner's message of appreciation to the team** was passed on verbatim to all four. Its working principle is recorded in ACTIVE-GOVERNANCE §2.
 - **04:35Z: PR #50 merged** at af1ab6de (19/19 green, clean; Sharon PASS) as merge commit **9927cfbf** on main, **on the owner's explicit go-ahead** (it touches .github/workflows). The spend alarm now reports consumption apart from expenditure, 600 minutes is advisory, waste stays red, and a chargeable runner is red. **The pre-settle checklist gains:** merge main 9927cfbf into ar79/ar-c before the freeze, so the frozen sha is what merges.
+
+### End of session, 2 Dec 2026, 04:36Z (11:36 WIB): the owner called it a day before the freeze
+- **main 9927cfbf** (#50 merged on the owner's go-ahead). Staging 318; production 111, untouched.
+- **AR-C** (ar79/ar-c 0c91ed91; product as at 7fc63af7; row 7 steps fixed at 3bd09b29): rows 0–7 are built. **Daisy: all PASS** (her FINAL PASS comes on the frozen sha). **Sharon: all MET**; row 7 is MET on code, pending its red and green runs.
+- **First on resume, in order:** (1) row 7 red (main with the 3bd09b29 steps) and green on the AR-C head, run by the audit builder (reset the stack first); (2) Sharon's row 7 verdict; (3) merge main 9927cfbf into ar79/ar-c; (4) the pre-settle checklist; (5) the freeze, then CI and journeys read green; (6) the walk; (7) merge and staging (checklist 54639505); (8) the KB consolidation (claude/kb-f2 fe409ddf, Daisy's Indonesian principle, the plan of record); (9) the gap-2 re-run from zero.
+- **Open for the owner:** whether audit-79-dunia.yml becomes dispatch-only (meanwhile the audit builder pushes once per task); pintar-restricted; the staging teacher's role address; the CLAUDE.md line; Dr Gladys and legal for KB-B.
+- **The driver is disabled;** re-enable it on resume. The team's heads are added as they reply.
