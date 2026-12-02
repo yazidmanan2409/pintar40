@@ -6,7 +6,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
-import { putusan, posisi, peringkat, statusKey, sesiTerbuka, habisBoleh, type Kandidat } from "@/lib/siklus";
+import { putusan, posisi, peringkat, statusKey, sesiTerbuka, habisBoleh, kalimatKesempatan, type Kandidat } from "@/lib/siklus";
 import { rendersCredential, type CertificateStatus } from "@/lib/sertifikat-kontrak";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -56,7 +56,9 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
   ]);
 
   // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer
-  const ulangBatas = !disetujui ? await ulangDalamBatas(state, { sekaliLagi: false, putusan: target }).catch(() => false) : false;
+  const ulangBatas = !disetujui ? await ulangDalamBatas(state, { sekaliLagi: false, putusan: target }).catch(() => null) : null;
+  // Daisy (ARC-KATA): «Kesempatan ke-{n} dari {batas} dapat dikerjakan.», then «Mulai», then what to read again
+  const kalimatUlang = kalimatKesempatan(s("siklus.kartu.kesempatan_tersedia"), ulangBatas, (x) => format.number(x, locale));
 
   // What else is genuinely mid-cycle, ranked the same way the home ranks it.
   const lain = await Promise.all(
@@ -108,7 +110,7 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
 
         {ulangBatas ? (
           <div className="pin-actions" data-ulang-dalam-batas="">
-            <p>{s("hasil.ulang_dalam_batas")}</p>
+            {kalimatUlang ? <p data-kesempatan="">{kalimatUlang}</p> : null}
             <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
             <Link className="pin-tautan" href={`/belajar/${tugas}/hasil#ulang`}>{s("siklus.target.lihat_ulang")}</Link>
           </div>

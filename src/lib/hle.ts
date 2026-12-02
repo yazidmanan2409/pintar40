@@ -162,7 +162,7 @@ export type HleEvent =
   | "laporan.komposisi.pita_ket" | "laporan.komposisi.saran" | "laporan.komposisi.penguatan_soal" | "laporan.komposisi.soal_wajib_belum"
   | "config.menunggu.alasan.kartu" | "config.menunggu.alasan.email" | "config.menunggu.alasan.pendataan"
   | "hasilbelajar.judul" | "hasilbelajar.cakupan" | "hasilbelajar.a" | "hasilbelajar.b" | "hasilbelajar.b_arti"
-  | "siklus.di.penguasaan_ulang" | "siklus.kartu.ulang_dalam_batas" | "hasil.ulang_dalam_batas"
+  | "siklus.kartu.kesempatan_tersedia" | "siklus.di.penguasaan_sudah_lulus" | "siklus.di.penguasaan_sudah_lulus_arti" | "siklus.aksi.pelajaran_buka"
   | "hasilbelajar.belum_ada" | "hasilbelajar.belum_berlaku" | "hasilbelajar.semua_capai" | "hasilbelajar.capai" | "hasilbelajar.belum_ditentukan" | "hasilbelajar.selesai" | "hasilbelajar.ulang" | "hasilbelajar.ulang_banyak" | "hasilbelajar.baca_lagi" | "hasilbelajar.baca_lagi_banyak" | "hasilbelajar.baca_lagi_tanda" | "hasilbelajar.berikutnya_baca_lagi"
   | "hasilbelajar.awal" | "hasilbelajar.akhir" | "hasilbelajar.target" | "hasilbelajar.berjalan"
   | "hasilbelajar.nilai" | "hasilbelajar.pelajari_lagi"
@@ -5476,10 +5476,13 @@ const table: Table = {
   "hasilbelajar.a": { default: "Hasil per bab", en: "Results by chapter" },
   "hasilbelajar.b": { default: "Bagian per bab", en: "Parts of each chapter" },
   "hasilbelajar.b_arti": { default: "Setiap kotak satu soal yang dijawab tepat pada Uji Penguasaan.", en: "Each square is one question answered right in the Mastery Check." },
-  // AR-C, L-166: an attempt left under the limit (PROVISIONAL words, to be replaced by Daisy's before the push)
-  "siklus.di.penguasaan_ulang": { default: "Uji Penguasaan dapat dikerjakan lagi", en: "You can take the Mastery Check again" },
-  "siklus.kartu.ulang_dalam_batas": { default: "Masih ada kesempatan sesuai aturan sekolah.", en: "You still have an attempt under your school's rules." },
-  "hasil.ulang_dalam_batas": { default: "Anda dapat mengerjakan Uji Penguasaan lagi sekarang.", en: "You can take the Mastery Check again now." },
+  // AR-C, L-166 (Daisy, ARC-KATA): an attempt left under the limit, said with its number; the step's heading stays
+  // siklus.di.penguasaan (no new heading)
+  "siklus.kartu.kesempatan_tersedia": { default: "Kesempatan ke-{n} dari {batas} dapat dikerjakan.", en: "Attempt {n} of {batas} can be taken." },
+  // AR-C, L-166 after a pass (Daisy, ux-1 1b36047c, 07:56Z (a)): /penguasaan reached after a pass says so, with no start
+  "siklus.di.penguasaan_sudah_lulus": { default: "Anda sudah lulus Uji Penguasaan bab ini", en: "You have passed this chapter's Mastery Check" },
+  "siklus.di.penguasaan_sudah_lulus_arti": { default: "Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran bab ini dan latihannya tetap terbuka untuk Anda.", en: "A Mastery Check you have passed isn't taken again. This chapter's lessons and their practice stay open to you." },
+  "siklus.aksi.pelajaran_buka": { default: "Buka pelajaran bab ini", en: "Open this chapter's lessons" },
   "hasilbelajar.belum_ada": { default: "Belum ada bab yang selesai. Bab yang sedang dikerjakan ada di bawah.", en: "No chapter is finished yet. The chapters under way are below." },
   // AR-C row 5b, Daisy R5-E (ARC-KATA 49477768): no chapter has a verdict and one is not counted or has no official result
   "hasilbelajar.belum_berlaku": { default: "Belum ada bab dengan hasil yang berlaku. Keterangan tiap bab ada di bawah.", en: "No chapter has a result in force yet. Each chapter's state is below." },

@@ -9,7 +9,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
-import { posisi, peringkat, utamaDenganTanpaPutusan, catatanTampil, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
+import { posisi, peringkat, utamaDenganTanpaPutusan, catatanTampil, kalimatKesempatan, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import Tur from "@/components/tur/Tur";
@@ -27,7 +27,7 @@ import { judulAsesmen } from "@/lib/judul-asesmen";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSimpulBanyak } from "@/lib/zona-sekolah";
 import { adaHasilTertutup } from "@/lib/hasil-belajar";
-import { catatanBab, ulangDalamBatas } from "@/lib/pengerjaan";
+import { catatanBab, ulangDalamBatas, type Kesempatan } from "@/lib/pengerjaan";
 import type { CatatanBab } from "@/lib/pengerjaan-kontrak";
 
 export const generateMetadata = judulHalaman("/belajar");
@@ -122,6 +122,8 @@ export default async function Belajar({
   // A1 (Daisy, Q5 and §A1·N1): what a chapter's sitting adds to its card: held, resumed, not counted, ended at its
   // deadline, or one more attempt granted. Never a reason, and nothing while a request waits or after a decline.
   const catatan = new Map<string, CatatanBab>();
+  // AR-C, L-166 (Daisy, ARC-KATA): the attempt left under the limit, numbered for the card's line
+  const kesempatan = new Map<string, Kesempatan>();
 
   // One round of reads per assignment, then the ranking. The cycle state says
   // where the learner is; the lessons say how far through the reading they
@@ -145,7 +147,9 @@ export default async function Belajar({
       const sekaliLagi = cat?.jenis === "sekali_lagi" && cat.instrumen === "POST_TEST";
       const ditawarkan = perluCekTawaran(state, { sekaliLagi }) ? (await engine.orientation(db, state.post_assignment as string).catch(() => null)) !== null : undefined;
       // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer
-      const ulang = await ulangDalamBatas(state, { sekaliLagi, putusan: capaian.get(a.learning_assignment_id) ?? null }).catch(() => false);
+      const k = await ulangDalamBatas(state, { sekaliLagi, putusan: capaian.get(a.learning_assignment_id) ?? null }).catch(() => null);
+      if (k) kesempatan.set(a.learning_assignment_id, k);
+      const ulang = k !== null;
       return {
         tugas: a,
         // Sharon 10:57Z: a timed open sitting past its deadline, not yet closed, is said as time up with no «Lanjutkan»
@@ -265,6 +269,17 @@ export default async function Belajar({
     return { href, labelKey: kunci, label: kata };
   }
 
+  /**
+   * AR-C, L-166 (Daisy, ARC-KATA): the card's line for an attempt left under the limit, «Kesempatan ke-{n} dari {batas}
+   * dapat dikerjakan.», in place of the chapter's note; otherwise the note's own sentence.
+   */
+  function barisKartu(k: Kandidat, cat: CatatanBab | undefined): string | null {
+    if (k.posisi.penguasaan === "ulang") {
+      return kalimatKesempatan(s("siklus.kartu.kesempatan_tersedia"), kesempatan.get(k.tugas.learning_assignment_id), (x) => format.number(x, locale));
+    }
+    return kalimatCatatan(cat);
+  }
+
   /** A1: the card's sentence for a chapter's note, in the learner's register («Anda», «Guru Anda»). */
   function kalimatCatatan(cat: CatatanBab | undefined): string | null {
     if (!cat) return null;
@@ -326,7 +341,7 @@ export default async function Belajar({
             ringkasan={`/belajar/${utama.tugas.learning_assignment_id}`}
             locale={locale}
             persona={persona}
-            catatan={tanpaPutusan ? null : kalimatCatatan(catatanTampil(utama.posisi, catatan.get(utama.tugas.learning_assignment_id)))}
+            catatan={tanpaPutusan ? null : barisKartu(utama, catatanTampil(utama.posisi, catatan.get(utama.tugas.learning_assignment_id)))}
             tanpaPutusan={tanpaPutusan}
           />
         ) : tugas.length > 0 && !menunggu ? (
@@ -418,7 +433,7 @@ export default async function Belajar({
                 aksi={aksi(k)}
                 diAtas={k === utama}
                 target={capaian.get(k.tugas.learning_assignment_id) ?? null}
-                catatan={kalimatCatatan(catatanTampil(k.posisi, catatan.get(k.tugas.learning_assignment_id)))}
+                catatan={barisKartu(k, catatanTampil(k.posisi, catatan.get(k.tugas.learning_assignment_id)))}
               />
             ))
           )}

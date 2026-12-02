@@ -4,7 +4,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
-import { posisi, putusan, statusKey, artiKey, barisLangkah, lessonRead, tanpaPemetaan, penguasaanTerbuka, sesiTerbuka, perluCekTawaran, tanpaMulai } from "@/lib/siklus";
+import { posisi, putusan, statusKey, artiKey, barisLangkah, kalimatKesempatan, lessonRead, tanpaPemetaan, penguasaanTerbuka, sesiTerbuka, perluCekTawaran, tanpaMulai } from "@/lib/siklus";
 import { catatanBab, ulangDalamBatas } from "@/lib/pengerjaan";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -49,11 +49,17 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
   // map, so it lists exactly what the result page lists; a failed read draws nothing rather than a different state
   const [hasilUji, petaUji] = state.post_in_force ? await Promise.all([engine.outcome(db, state.post_in_force).catch(() => null), engine.readingMap(db, state.post_in_force).catch(() => [])]) : ([null, []] as [null, never[]]);
   // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer (ulangDalamBatas)
-  const ulang = await ulangDalamBatas(state, { sekaliLagi, putusan: hasilUji ? putusan(hasilUji) : null }).catch(() => false);
-  const p = posisi(state, lessons, { sekaliLagi, ditawarkan, ulang, lewatTenggat: cat?.jenis === "lewat_tenggat" && cat.instrumen === "POST_TEST" });
+  const kesempatan = await ulangDalamBatas(state, { sekaliLagi, putusan: hasilUji ? putusan(hasilUji) : null }).catch(() => null);
+  const p = posisi(state, lessons, { sekaliLagi, ditawarkan, ulang: kesempatan !== null, lewatTenggat: cat?.jenis === "lewat_tenggat" && cat.instrumen === "POST_TEST" });
   // L-46 (ARC-KATA §7): with every lesson read, siklus.siap.arti gives the map's intro way
   const semuaDibaca = p.pelajaranTotal > 0 && p.pelajaranSelesai >= p.pelajaranTotal;
   const baris = barisLangkah(p, semuaDibaca);
+  // the line's words: the approved retake names its instrument; Daisy (ARC-KATA): the attempt left says its number, and
+  // with no number from the database there is no line
+  const teksBaris = !baris ? null
+    : baris === "siklus.kartu.sekali_lagi" ? s(baris as HleEvent).replace("{instrumen}", s("jenis.mode.POST_TEST"))
+    : baris === "siklus.kartu.kesempatan_tersedia" ? kalimatKesempatan(s(baris as HleEvent), kesempatan, (x) => format.number(x, locale))
+    : s(baris as HleEvent);
 
   // The map is derived from the MAPPING session's evidence, so it exists only
   // once that session is finalized. AR-C row 5 (C-5 cond. 1): the Pemetaan Awal block reads its own sitting only.
@@ -122,10 +128,8 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
           {artiKey(p) ? <p className="pin-sub" data-arti-langkah="">{s(artiKey(p) as HleEvent)}</p> : null}
           {/* Daisy R3-A (02dfed5f): the step's own line only; the map's intro belongs to the reading steps, and (AR-C row 5)
               speaks of the map's cards only while the Pemetaan Awal block draws them */}
-          {baris && (p.langkah === "PENGUASAAN" || adaSaranAwal) ? (
-            <p className="pin-sub" data-baris-langkah="">
-              {baris === "siklus.kartu.sekali_lagi" ? s(baris as HleEvent).replace("{instrumen}", s("jenis.mode.POST_TEST")) : s(baris as HleEvent)}
-            </p>
+          {teksBaris && (p.langkah === "PENGUASAAN" || adaSaranAwal) ? (
+            <p className="pin-sub" data-baris-langkah="">{teksBaris}</p>
           ) : null}
           {aksi ? (
             <div className="pin-actions">

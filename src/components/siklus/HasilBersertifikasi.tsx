@@ -21,7 +21,7 @@ import { bacaLagiHasil, judulSaranPenguasaan } from "@/lib/saran-bab";
  * Never «tidak lulus». No per-question row, no key, no explanation, no mastery figure per objective: the database
  * withholds them (20270124100000) and the engine refuses a result that carries one (jagaHasil). Staff views are unchanged.
  */
-export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, locale, dihitungUlang, sertifikat = null, disetujui = false, ulangDalamBatas = false, ulangBerjalan = false, diakhiriGuru = null }: {
+export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, locale, dihitungUlang, sertifikat = null, disetujui = false, ulangDalamBatas = false, kalimatUlang = null, ulangBerjalan = false, diakhiriGuru = null }: {
   outcome: Outcome; peta: readonly ReadingMapCard[]; pelajaran: readonly LessonEntry[]; tugas: string; locale: Locale;
   dihitungUlang: boolean;
   /** Daisy's §9 and her ruling on the null case (keadaanSertifikat): DISIAPKAN, the line and the link; ADA, the link
@@ -31,6 +31,8 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
   disetujui?: boolean;
   /** AR-C, L-166: an attempt left under the limit, on the database's own answer (ulangDalamBatas) */
   ulangDalamBatas?: boolean;
+  /** AR-C, L-166 (Daisy): its line, «Kesempatan ke-{n} dari {batas} dapat dikerjakan.» (kalimatKesempatan), or none */
+  kalimatUlang?: string | null;
   /** Daisy (13fd3347): a later attempt is open; its banner on the page is the only next step, so no retake line here. */
   ulangBerjalan?: boolean;
   /** AR-C row 4, ARC-KATA §6 (L-63): the teacher ended and scored this sitting, said under the decision (kalimatDiakhiriGuru) */
@@ -100,7 +102,7 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
           </div>
         ) : ulangDalamBatas ? (
           <div className="pin-actions" data-ulang-dalam-batas="">
-            <p>{s("hasil.ulang_dalam_batas")}</p>
+            {kalimatUlang ? <p data-kesempatan="">{kalimatUlang}</p> : null}
             <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
           </div>
         ) : <p data-ulang-boleh="">{s("hasil.ulang_boleh")}</p>}</section>

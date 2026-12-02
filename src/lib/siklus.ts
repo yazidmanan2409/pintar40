@@ -318,7 +318,8 @@ export function statusKey(p: Posisi): string {
         case "dikumpulkan": return "siklus.di.penguasaan_dikumpulkan";
         case "waktu_habis": return "siklus.di.penguasaan_waktu_habis";
         case "berakhir": return "siklus.di.penguasaan_berakhir";
-        case "ulang": return "siklus.di.penguasaan_ulang";
+        // AR-C, L-166 (Daisy): an attempt left under the limit is the ready step's own heading, no new one
+        case "ulang": return "siklus.di.penguasaan";
         default: return "siklus.di.penguasaan";
       }
     case "HASIL": return "siklus.di.hasil";
@@ -457,7 +458,7 @@ export function barisLangkah(p: Posisi, semuaDibaca: boolean): string | null {
   if (p.langkah === "PENGUASAAN") {
     if (p.penguasaan === "sekali_lagi") return "siklus.kartu.sekali_lagi";
     if (p.penguasaan === "siap" && semuaDibaca) return "siklus.siap.arti";
-    if (p.penguasaan === "ulang") return "siklus.kartu.ulang_dalam_batas";
+    if (p.penguasaan === "ulang") return "siklus.kartu.kesempatan_tersedia";
     return null;
   }
   // AR-C row 5, Daisy R5-A: the map's intro (and the L-46 line) belong to the reading steps only; «Selesai» (HASIL) is
@@ -473,7 +474,7 @@ export function barisLangkah(p: Posisi, semuaDibaca: boolean): string | null {
 /**
  * AR-C, L-166 (Sharon's ruling (A), 07:38Z; L166-1 to L166-3): WHETHER AN ATTEMPT LEFT UNDER THE LIMIT IS OFFERED. Only
  * when the latest Uji Penguasaan is FINALIZED, no approved attempt waits (that has its own path), the database's own
- * «on offer» answer is yes (`ditawarkan`: assessment_orientation, i.e. may_start; never a count recomputed here), and
+ * «on offer» answer is yes (`ditawarkan`: may_start_assessment's own ok; never a count recomputed here), and
  * the result in force is not a pass (L166-2) and not set aside (TIDAK_DIHITUNG: the teacher resolves it, L166-3).
  * TANPA_HASIL_RESMI, TIDAK_TENTU and no result yet follow the not-passed rule. Pure.
  */
@@ -482,7 +483,17 @@ export function bolehUlangDalamBatas(o: { postStatus: string | null | undefined;
 }
 const perluUlangMenurutPutusan = (p: Putusan | string | null | undefined) => p !== "LULUS" && p !== "CAPAI" && p !== "TIDAK_DIHITUNG";
 
-/** AR-C, L-166: whether to ask the database (assessment_orientation) at all: only in bolehUlangDalamBatas's own state. Pure. */
+/**
+ * AR-C, L-166 (Daisy, ARC-KATA): THE ATTEMPT LEFT, SAID WITH ITS NUMBER. siklus.kartu.kesempatan_tersedia's {n} and
+ * {batas}, written by the locale's own formatter, from the numbers the database handed back with the offer; nothing when
+ * either is unknown (a limit of null has no «dari»). Pure.
+ */
+export function kalimatKesempatan(teks: string, k: { n: number | null; batas: number | null } | null | undefined, angka: (x: number) => string = String): string | null {
+  if (!k || k.n === null || k.batas === null) return null;
+  return teks.split("{n}").join(angka(k.n)).split("{batas}").join(angka(k.batas));
+}
+
+/** AR-C, L-166: whether to ask the database (may_start_assessment) at all: only in bolehUlangDalamBatas's own state. Pure. */
 export function perluCekUlang(state: Pick<CycleState, "post_status" | "post_assignment">, o: { sekaliLagi?: boolean; putusan: Putusan | string | null | undefined }): boolean {
   return state.post_status === FINAL && Boolean(state.post_assignment) && !o.sekaliLagi && perluUlangMenurutPutusan(o.putusan);
 }
