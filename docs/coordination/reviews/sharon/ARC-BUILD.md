@@ -1286,6 +1286,35 @@ select p.proname,
     - (ii) the original world is **kept as a new case**, «a sealed pass, then a lower ordinary recalculation → `lulus_berlaku` true, the request lapsed, `may_start` refuses», so D14 under 322 is pinned rather than written out of the suite;
     - (iii) the audit builder, who owns Z-K01, acknowledges both restatements (-01 and -03) in writing.
 
+## 322 at d458de39: VERIFIED except one grant widening. NOT MET until it is fixed (2026-12-02 ~09:55Z)
+**How it was read:** the pushed head d458de39 was checked out, and migrations 1–321 were applied from empty to a local Postgres 16 (with the shape file and pg_cron). I took `pg_get_functiondef`, the privileges and the registry for the nine functions, applied 322, and read them again. The diffs below are BEFORE (the 321 head, the latest restatement) against AFTER.
+- **The sha: MET.** Recomputed from the pushed file: `761693dac7438376c3c34caad7d307aad23dea5b7c589957680123cbad3ca41b`. It equals the declared one.
+- **The bodies: MET.** Each restated body equals its 321-head definition **plus only the stated block**; no later restatement was lost.
+  - `may_start_assessment`: PERSON_SUSPENDED first; PASSED_IN_FORCE before the limit, unless `izin_belum_dipakai`.
+  - `percobaan_saya` and `daftar_pengerjaan`: the copied grant test is replaced by the one helper. `daftar_pengerjaan` gains a trailing `lulus_berlaku`, null unless the reader holds CAN_VIEW_LEARNER_RESULT on `p_kelas` (D322-1).
+  - `minta_percobaan`: the pass check, with the D322-1 if/else.
+  - `putuskan_percobaan`: both decisions are refused after a pass, (b). The check comes after the authorisation, the already-decided check and the reason checks, so nothing is disclosed before `boleh_putuskan_percobaan`.
+  - `percobaan_antrean`: the one filter.
+  - `pengerjaan_tolak`: one message line added.
+- **The new helpers: MET.**
+  - `lulus_berlaku` reads `sesi_berlaku`, `hasil_murid_id`, the override row and `official_sessions`, with `is_synthetic` per scope ruling (a). It never reads the reader-relative set-aside.
+  - `izin_belum_dipakai` applies the time bound only under `lulus_berlaku` (10f).
+  - Both are definer, and revoked from PUBLIC, anon, authenticated **and service_role**.
+- **The registry: MET.** Only `daftar_pengerjaan`'s note changes; its exposure and authorisation are unchanged.
+- **FINDING 322-G1 (Low): an undeclared grant widening. Not met.**
+  - `service_role` EXECUTE goes **f → t** on `minta_percobaan(uuid,text)` (322:494) and `putuskan_percobaan(uuid,boolean,text)` (322:354). It was `authenticated` only since 20270114100000:827/871 and 20270121210000:891.
+  - **No reason is given in the migration, and no caller needs it.** The callers are `src/app/mengajar/pengerjaan-aksi.ts:70` and `src/app/konfigurasi/kesempatan/actions.ts:29`, both through the user's session; nothing in `scripts/`, `audit/`, `.github/` or `src/proxy.ts`.
+  - **Impact:** small today, because both refuse with no `current_person_id()`. But it is the exact f → t that the staging checklist (§4) stops on, and ADR-0021 closes by construction.
+  - The DO asserts don't pin `service_role` for these two, which is why the tests didn't see it.
+  - **Required:** grant both to `authenticated` only, as at their bases (or a written reason in the migration, for my ruling). Add a DO assert that `service_role` lacks them, and a plant. Then a new sha.
+  - *Could reasonably have been anticipated:* yes. The grant line was rewritten beside `may_start_assessment`'s, which does carry `service_role`, and the asserts check only authenticated and anon.
+- **A question, not a finding (Q-322-1):** `izin_belum_dipakai` takes the bound's `computed_at` from the result in force for **the assignment's own mode** (`d.mode`), while `lulus_berlaku` is the POST_TEST pass.
+  - For a POST_TEST assignment (the only case `may_start` asks), these are the same sitting.
+  - For another mode's assignment, read through `percobaan_saya` or `daftar_pengerjaan`, the bound compares against that mode's result time.
+  - Please confirm this is intended, or restrict the bound to `d.mode = 'POST_TEST'`. A case either way.
+- **Lint and tsc:** not run by me (no dependencies installed here). **Required: ci green, from the API, on the final head.**
+- **Still open:** the Z-K01 acknowledgement by the audit builder (iii); CI from the API on the final head.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
