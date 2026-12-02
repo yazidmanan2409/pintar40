@@ -1828,12 +1828,18 @@ await step("S21d", "after the Uji Penguasaan's result, the student follows «Apa
     const h1 = norm(await s.locator("h1").first().innerText());
     const teks = norm(await s.locator("main").innerText().catch(() => ""));
     const baris = await s.locator(".pin-next .pin-nrow").count();
+    // AR-C L-166 (Sharon (A); Daisy's kesempatan_tersedia): at 1 of 2, not passed, the page offers her second attempt in
+    // its own block; that is a way on too (Z-UX 10:18Z: the count missed it)
+    const tawaran = await s.locator("[data-ulang-dalam-batas]").count();
+    const kalimatTawaran = norm(await s.locator("[data-ulang-dalam-batas] [data-kesempatan]").first().innerText().catch(() => ""));
     // the headings render in capitals (text-transform), so read them case-insensitively
     const habis = /Tidak ada lagi yang menunggu/i.test(teks);
     const sertifikat = /Lihat sertifikat/i.test(teks);
     rec.shots.push(await shot(s, "stu-j22-apa-berikutnya"));
     // the page offers a way on, or says honestly that nothing is waiting; it never leaves the student with neither
-    if (h1 !== "Apa berikutnya" || (baris === 0 && !habis)) rec.verdict = "FAIL";
+    if (h1 !== "Apa berikutnya" || (baris === 0 && tawaran === 0 && !habis)) rec.verdict = "FAIL";
+    // AR-C L-166: the offer says which attempt, of the limit (Daisy's words; the journey's Uji Penguasaan allows 2)
+    if (kalimatTawaran !== "Kesempatan ke-2 dari 2 dapat dikerjakan.") rec.verdict = "FAIL";
     // D-085 M3 (W4): this student is below the target (4 of 8, the school's mark 60%): never told only that all is done,
     // and her home's chapter card says the chapter is finished and the target not reached. RESTATED FOR AR-C (Daisy's
     // ARC-KATA §1): Bab 1 is a certifying chapter (S21i issues its certificate), so both say its one verdict word,
@@ -1842,11 +1848,18 @@ await step("S21d", "after the Uji Penguasaan's result, the student follows «Apa
     await s.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
     await tutupTur(s);
     const kartu = norm(await s.locator('[data-tur="daftar"] .pin-tstatus').first().innerText().catch(() => ""));
+    const rumah = norm(await s.locator("main").innerText().catch(() => ""));
     rec.shots.push(await shot(s, "m3-kartu-belum-target"));
-    if (!belumTarget || !/Selesai · Belum lulus/.test(kartu)) rec.verdict = "FAIL";
+    // RESTATED FOR AR-C L-166 (Sharon (A), Daisy ARC-KATA): with an attempt left under the limit and no pass, the chapter is
+    // not «Selesai»: it is back on its Uji Penguasaan step, whose card says the attempt on offer. So the home says
+    // «Kesempatan ke-2 dari 2 dapat dikerjakan.» and never «Selesai · Belum lulus» for it (M3/W4 still hold: she is not
+    // told all is done). Was: the card read «Selesai · Belum lulus».
+    const rumahTawar = rumah.includes("Kesempatan ke-2 dari 2 dapat dikerjakan.") && !/Selesai · Belum lulus/.test(rumah);
+    if (!belumTarget || !rumahTawar) rec.verdict = "FAIL";
     await sc.close();
-    return `${k.nama} followed «Apa berikutnya» from the result: "${h1}"; ${baris} thing(s) offered${sertifikat ? " (a certificate among them)" : ""}; ` +
-      `the honest end shown ${habis}; below target said with the way to review: ${belumTarget}; her home's card reads "${kartu}"; the page says: "${teks.slice(0, 260)}"`;
+    return `${k.nama} followed «Apa berikutnya» from the result: "${h1}"; ${baris} thing(s) offered${sertifikat ? " (a certificate among them)" : ""}, ` +
+      `the attempt left offered ${tawaran > 0} ("${kalimatTawaran}"); the honest end shown ${habis}; below target said with the way to review: ${belumTarget}; ` +
+      `her home offers the attempt and is not «Selesai»: ${rumahTawar} (first card "${kartu}"); the page says: "${teks.slice(0, 260)}"`;
   } catch (e) {
     rec.verdict = "FAIL";
     rec.shots.push(await shot(s, "stu-j22-berhenti"));
@@ -3758,6 +3771,18 @@ async function ar7SatuTombol(lebar, judul) {
   } finally { await c.close(); }
 }
 
+/** Waits (up to SLOW) until a one-value query answers `harap`; returns what it last read. Row 7's server actions. */
+async function tungguStatus(q, harap) {
+  const batas = Date.now() + SLOW;
+  let v = "";
+  while (Date.now() < batas) {
+    v = sql(q).trim();
+    if (v === harap) return v;
+    await new Promise((ok) => setTimeout(ok, 500));
+  }
+  return v;
+}
+
 await step("S21k", "AR-C row 7 · a retake approved: the teacher requests one more attempt for the student below the target from «Atur», the school admin approves it in «Kesempatan», and the student's home, result, chapter page and «Apa berikutnya» all offer «Mulai Uji Penguasaan»; R-1: the chapter in «Langkah berikutnya» has one button, at 1280, 390 and 320 (L-56, L-57, §0a)", async (rec) => {
   if (!terbitBab || kartuKelas.length < MURID.length) { rec.verdict = "BLOCKED"; return "Bab 1 or the class cards are missing (S17, S20)"; }
   ar7 = ar7Sematkan();
@@ -3808,6 +3833,8 @@ await step("S21k", "AR-C row 7 · a retake approved: the teacher requests one mo
     await f.locator("textarea[name=alasan]").fill("Perjalanan AR-C: satu kesempatan lagi untuk murid di bawah target.");
     await f.getByRole("button", { name: "Kirim permintaan" }).click();
     await t.waitForLoadState("networkidle");
+    // Z-UX 10:18Z: a server action still saving is cut off if the context closes on networkidle; wait for the record
+    await tungguStatus(`select status from public.attempt_requests where session_id='${sesi1}' order by requested_at desc limit 1`, "PENDING");
     rec.shots.push(await shot(t, "ar7-minta-terkirim"));
   } finally { await tc.close(); }
   const minta = sql(`select status from public.attempt_requests where session_id='${sesi1}' order by requested_at desc limit 1`).trim();
@@ -3823,6 +3850,8 @@ await step("S21k", "AR-C row 7 · a retake approved: the teacher requests one mo
     if (!(await baris.count())) { rec.verdict = "FAIL"; rec.shots.push(await shot(a, "ar7-antrean-tiada")); return `${notes.join("; ")}; the request is not in «Kesempatan»: ${norm(await bodyText(a)).slice(0, 300)}`; }
     await baris.first().locator('button[name="putusan"][value="setuju"]').click();
     await a.waitForLoadState("networkidle");
+    // Z-UX 10:18Z: the run at 10:02Z shot «Menyimpan…» and closed before the approval was saved; wait for it, as S23 does
+    await tungguStatus(`select status from public.attempt_requests where session_id='${sesi1}' order by requested_at desc limit 1`, "APPROVED");
     rec.shots.push(await shot(a, "ar7-disetujui"));
   } finally { await ac.close(); }
   const putus = sql(`select status from public.attempt_requests where session_id='${sesi1}' order by requested_at desc limit 1`).trim();
@@ -4101,6 +4130,16 @@ await step("S26b", "a new teacher replaces the old one mid-year: the school admi
   await baris.locator('input[type="email"]').fill(people.guru2.email);
   await baris.getByRole("button", { name: "Aktifkan dengan email", exact: true }).click();
   await baris.locator('input[type="email"]').waitFor({ state: "detached", timeout: SLOW }).catch(() => {});
+  // The class's history as its teacher reads it before the change (Z-UX 10:18Z: row 7 now adds a learner's own
+  // sittings, which moves the class's figures; what S26b proves is that Sari inherits exactly what Budi saw)
+  const budiBukti = await (async () => {
+    const c0 = await ctx(); const p0 = await c0.newPage();
+    try {
+      await magicSignIn(p0, people.guru.email);
+      await p0.goto(`${APP}/mengajar/${kelasSatuA()}/bukti`, { waitUntil: "networkidle" }); await tutupTur(p0);
+      return norm(await p0.locator("main").innerText().catch(() => ""));
+    } finally { await c0.close(); }
+  })();
   const g = await grantViaForm(a, people.guru2.name, "EDUCATOR", "Kelas 1A");
   jejak.push(`Sari: Guru at Kelas 1A ${g.ok}`);
   // revoke Budi's Guru at Kelas 1A
@@ -4130,7 +4169,11 @@ await step("S26b", "a new teacher replaces the old one mid-year: the school admi
   const bukti = norm(await sp.locator("main").innerText().catch(() => ""));
   rec.shots.push(await shot(sp, "adm-j15-sari-bukti"));
   await sc.close();
-  const pahamTeks = persen(HARAP.paham);
+  // RESTATED FOR AR-C row 7 (Z-UX 10:18Z): the figures Budi read on «Lihat bukti» before the change, every percentage in
+  // order, are exactly Sari's after it. Was: the plan's comprehension (HARAP.paham), which row 7's own sittings now move.
+  const angka = (t) => (t.match(/\d+(?:[.,]\d+)?\s?%/g) ?? []).join(" ");
+  const pahamTeks = angka(budiBukti);
+  const samaRiwayat = pahamTeks !== "" && angka(bukti) === pahamTeks;
   // Budi: refused the class he no longer teaches
   const bc = await ctx();
   const bp = await bc.newPage();
@@ -4139,10 +4182,10 @@ await step("S26b", "a new teacher replaces the old one mid-year: the school admi
   const ditolak = (await bp.locator(".pin-refusal").count()) > 0 || !(await bodyText(bp)).includes("Kelas 1A");
   rec.shots.push(await shot(bp, "adm-j15-budi"));
   await bc.close();
-  const ok = g.ok === "ok" && /Kelas 1A/.test(rumah) && roster.includes(MURID[0]) && bukti.includes(pahamTeks) && ditolak;
+  const ok = g.ok === "ok" && /Kelas 1A/.test(rumah) && roster.includes(MURID[0]) && samaRiwayat && ditolak;
   if (!ok) rec.verdict = "FAIL";
   return `${jejak.join(" | ")}; Sari's home lists Kelas 1A ${/Kelas 1A/.test(rumah)}; her roster: "${roster.slice(0, 120)}"; ` +
-    `«Lihat bukti» shows the class's comprehension ${pahamTeks} from before her: ${bukti.includes(pahamTeks)}; Budi refused Kelas 1A: ${ditolak}`;
+    `«Lihat bukti» shows Sari the figures Budi read before her (${pahamTeks.slice(0, 120)}): ${samaRiwayat}; Budi refused Kelas 1A: ${ditolak}`;
 });
 
 // ADM-J09 (J3.6): a student the school admin recorded in the Tingkat only, before the classes were settled,
