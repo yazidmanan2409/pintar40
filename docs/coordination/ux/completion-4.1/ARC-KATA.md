@@ -1025,7 +1025,7 @@ Not a redirect. The page renders its own short state, with the chapter's heading
 
 **The stale tab:** no line before it. A refused start shows the same (a) state, and focus moves to its heading. A line like «Halaman ini sudah berubah» would explain the machinery, not the learner's situation, and the heading already does that.
 
-### Settled by Sharon's 08:15Z terms (via Second Eye 08:13Z), 2 Dec 08:15Z
+### Settled by Sharon's ruling at 08:02Z (via Second Eye 08:13Z and Bob 08:17Z, who accepts the words), 2 Dec 08:15Z
 
 - **A pass lapses any grant decided before it.** `minta_percobaan` refuses after a pass. **(b) holds with no exception.** My (i) note above is moot.
 - **`kesempatan.gugur_lulus` still applies:** a lapsed grant's row on the teacher's and approver's pages reads it in place of «disetujui», so the lapse is never silent to staff.
