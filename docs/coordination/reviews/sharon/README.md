@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| PR #50, CI spend alarm corrected (owner, 2 Dec) | **PASS**; required: ci green (API); merge is the owner's (workflow file) | af1ab6de0aab4207862af04f9546c3effa611c29 | PR50-CI-SPEND-af1ab6de.md |
 | **AR-C staging read: the single checklist** (319, 320, 321 by exact sha; step 0; BEFORE/AFTER incl. session_outcome) | READY for Bob after AR-C merges | ar79/ar-c 1d8978db | ARC-STAGING-CHECKLIST.md |
 | PR #49, routine KB consolidation | **PASS** (C-R5-1 may be described publicly: not an attack path); required: ci green (API) | 65aee4cdb0a56cf7933c89656ef58e67b2a6719b | PR49-KB-CONSOLIDATION-65aee4cd.md |
 | PR #48 re-reviewed (SEC-G04 restated for CI-W02) | **PASS** (red/green re-run; CI-W02 PASS); required: ci green (API) | da03439312af52cc075c37a1ed2ea7e345219ea0 | SCANNER-EMAIL-RULE-SPEC.md |
