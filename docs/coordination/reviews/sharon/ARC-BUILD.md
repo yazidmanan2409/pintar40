@@ -1244,6 +1244,26 @@ select p.proname,
   - decline is ok;
   - after a set-aside of the pass, approve is ok again.
 
+## 322 round 3 (local: red 0831e966, green 8cafdd1e): 10f accepted; the pengerjaan_tolak restatement accepted; the PENDING-at-pass request ruled (b), a derived lapse (2026-12-02 ~09:05Z)
+- **10f, the correction to term 1: ACCEPTED, and it is the intended reading.**
+  - The time bound applies **only while `lulus_berlaku` holds**. A grant decided before a FAIL in force (a recomputation landing later) stays live.
+  - My 08:15Z wording («decided after the in-force result's `computed_at`») was the rule *for a pass*. **I didn't make that explicit, and A1-S05 rightly caught the over-broad build.**
+  - The plant (the bound without the pass) being caught is required.
+- **`pengerjaan_tolak` restated** (from 20270121220000) with PASSED_IN_FORCE's message, service_role only and DO-asserted, and the code added to `KODE_PENGERJAAN_DB`, so the A1-K01 contract holds: **accepted.**
+  - **The D322-1 branches stay explicit if/else**, so each raised code is visible to the contract.
+  - **On push I check** that its body is otherwise identical to the 20270121220000 base and that its grants are unchanged.
+- **A request PENDING when the learner passes: ruled (b), Daisy's lapse. This supersedes my 08:55Z (a).**
+  - **The reason:** it is the same rule as the lapsed grant, and no approver is asked to «decline» what nobody judged.
+  - **Still derived. No write, no new status:**
+    - `percobaan_antrean` leaves out a request whose learner has `lulus_berlaku`;
+    - `putuskan_percobaan` refuses **both** decisions after a pass (PASSED_IN_FORCE to a reader who may view the result, SITTING_NOT_ALLOWED otherwise; D322-1);
+    - the row stays PENDING in the table, and the pass's result row is the record.
+  - **Reversible by itself:** if the pass is invalidated (a set-aside, or a correction to a fail), the request reappears in the queue and becomes decidable. **A red case is required for that.**
+  - **The teacher's row** (PENDING with a pass in force) reads `kesempatan.gugur_lulus_diminta` **only for a reader who may view the result** (D322-1), and the neutral form otherwise.
+  - **AR-D kind C** drops it with the queue, as inherited.
+  - **Red cases:** approve and decline both refused after a pass; the queue leaves it out; after a set-aside it is back and decidable; the D322-1 split by reader; **a plant** (decline left allowed) is caught.
+- **Then:** Daisy's words, a fresh full run, and the final sha.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*

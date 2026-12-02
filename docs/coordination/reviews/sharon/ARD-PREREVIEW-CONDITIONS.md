@@ -85,3 +85,4 @@
 
 ## Inherited from AR-C 322 (~08:55Z)
 - **Kind C (extra-attempt requests)** excludes a request whose learner has a certifying pass in force (`lulus_berlaku`). Approving it is refused, so under D-3 it is not «waiting for you». It reappears if the pass is invalidated.
+- *(~09:05Z)* This now matches AR-C's ruling (b): a PENDING request whose learner has passed **leaves the approver's queue**, so kind C follows the queue, with no separate rule.
