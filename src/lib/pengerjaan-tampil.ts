@@ -86,7 +86,9 @@ export function metaBaris(b: BarisPengerjaan, o: { locale: Locale; zona: string 
   else if (b.percobaan_diizinkan) utama = utama ? `${utama} · ${s("atur.meta.tambahan")}` : s("atur.meta.tambahan");
   if (utama) out.push(utama);
   // the request: waiting, approved (until the granted attempt has been used and handed in), or declined with its reason
-  if (b.permintaan_status === "PENDING") out.push(s("atur.meta.diminta"));
+  // AR-C L-166 (322; Sharon round 3 (b), Daisy 08:28Z): a request still waiting when the pass landed lapsed; said in place
+  // of «diminta», to a reader who may view the result only (null otherwise, D322-1: the neutral «diminta» as before)
+  if (b.permintaan_status === "PENDING") out.push(s(b.lulus_berlaku === true ? "kesempatan.gugur_lulus_diminta" : "atur.meta.diminta"));
   else if (b.permintaan_status === "APPROVED" && (b.izin_belum_dipakai || b.percobaan_diizinkan)) {
     out.push(isi(s("atur.meta.disetujui"), { tanggal: tanggal(b.keputusan_pada, "baca", o.locale, o.zona) }));
   } else if (b.permintaan_status === "APPROVED" && b.lulus_berlaku === true) {

@@ -442,7 +442,7 @@ export type HleEvent =
   | "pengerjaan.galat.sitting_no_deadline"
   | "pengerjaan.galat.attempt_not_limited"
   | "pengerjaan.galat.attempt_sitting_open"
-  | "pengerjaan.galat.attempt_not_needed" | "pengerjaan.galat.passed_in_force" | "kesempatan.gugur_lulus"
+  | "pengerjaan.galat.attempt_not_needed" | "pengerjaan.galat.passed_in_force" | "kesempatan.gugur_lulus" | "kesempatan.gugur_lulus_diminta"
   | "pengerjaan.galat.attempt_request_open"
   | "pengerjaan.galat.attempt_decision_not_allowed"
   | "pengerjaan.galat.attempt_own_request"
@@ -4524,6 +4524,8 @@ const table: Table = {
   // AR-C L-166 (322): PROVISIONAL words, asked of Daisy 08:35Z; replaced by hers before the push
   "pengerjaan.galat.passed_in_force": { default: "Murid ini sudah lulus asesmen ini, jadi kesempatan tambahan tidak diminta atau diberikan.", en: "This student has passed this assessment, so no extra attempt is requested or granted." },
   // AR-C L-166 (322; Daisy 08:15Z, ARC-KATA 864b2f24): a grant left unused when the pass came, on the teacher's row
+  // AR-C L-166 (322; Daisy 08:28Z, ARC-KATA c80373fd; Sharon round 3 (b)): a request still waiting when the pass landed
+  "kesempatan.gugur_lulus_diminta": { default: "Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan.", en: "No longer needed: the student passed before this request was decided." },
   "kesempatan.gugur_lulus": { default: "Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.", en: "No longer needed: the student passed before using this extra attempt." },
   "pengerjaan.galat.attempt_request_open": { default: "Permintaan untuk murid dan asesmen ini sudah menunggu keputusan.", en: "A request for this learner and assessment is already waiting for a decision." },
   "pengerjaan.galat.attempt_decision_not_allowed": { default: "Anda tidak dapat memutuskan permintaan ini.", en: "You cannot decide this request." },

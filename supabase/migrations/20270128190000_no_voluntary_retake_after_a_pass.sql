@@ -27,8 +27,9 @@
 --     if it was decided after that result's computed_at (hasil_murid_id of sesi_berlaku), so a grant made at or before
 --     a pass lapses; with no pass in force a grant stays live (Bob 08:17Z: «lapses when the learner passes»); (2)
 --     minta_percobaan refuses PASSED_IN_FORCE by the same lulus_berlaku; (3) daftar_pengerjaan reads the one helper.
---   * Second Eye's finding, accepted by Sharon 08:27Z: putuskan_percobaan refuses to grant after a pass (a request that
---     waited while the pass landed), declining stays open. Sharon D322-1: daftar_pengerjaan's new lulus_berlaku, and the
+--   * Second Eye's finding (08:22Z), Sharon round 3 ruled (b), Daisy's lapse: a request still waiting when the pass
+--     landed lapses, derived (no write, no new status): percobaan_antrean leaves it out and putuskan_percobaan refuses
+--     both decisions; once the pass is set aside or corrected to a fail it is back and decidable. Sharon D322-1: daftar_pengerjaan's new lulus_berlaku, and the
 --     PASSED_IN_FORCE refusals of minta_percobaan and putuskan_percobaan, reach only a reader with
 --     CAN_VIEW_LEARNER_RESULT over the class; anyone else reads null or the generic SITTING_NOT_ALLOWED.
 --   * DDL, grants and daftar_pengerjaan's registry note; writes no learner data. ADR-0021: grants restated and asserted below.
@@ -322,19 +323,18 @@ begin
   if (not p_setuju and char_length(coalesce(v_alasan, '')) < 10) or char_length(coalesce(v_alasan, '')) > 300 then
     perform public.pengerjaan_tolak('ATTEMPT_REASON_REQUIRED');
   end if;
-  -- ADDED IN 20270128190000 (AR-C L-166; Second Eye's finding, accepted by Sharon 08:27Z): a request still waiting when
-  -- the learner's pass landed is not granted, or a grant decided after the pass would count (izin_belum_dipakai) and
-  -- reopen the retake the owner ended; declining stays open. The refusal names the pass only to a reader who may view
-  -- the result (D322-1), otherwise the generic refusal
-  if p_setuju then
-    select aa.learning_assignment_id into v_la from public.assessment_assignments aa where aa.id = r.assessment_assignment_id;
-    if v_la is not null and public.lulus_berlaku(r.person_id, v_la) then
-      if public.can_on_node('CAN_VIEW_LEARNER_RESULT',
-                            (select coalesce(x.class_node_id, x.cohort_node_id) from public.assessment_sessions x where x.id = r.session_id)) then
-        perform public.pengerjaan_tolak('PASSED_IN_FORCE');
-      else
-        perform public.pengerjaan_tolak('SITTING_NOT_ALLOWED');
-      end if;
+  -- ADDED IN 20270128190000 (AR-C L-166; Second Eye's finding 08:22Z; Sharon round 3 ruled (b), Daisy's lapse): a
+  -- request still waiting when the learner's pass landed has lapsed, so it is neither granted (a grant after the pass
+  -- would count in izin_belum_dipakai and reopen the retake the owner ended) nor declined (nothing is left to decide).
+  -- Derived, not written: once the pass is set aside or corrected to a fail, the request is decidable again. The refusal
+  -- names the pass only to a reader who may view the result (D322-1), otherwise the generic refusal
+  select aa.learning_assignment_id into v_la from public.assessment_assignments aa where aa.id = r.assessment_assignment_id;
+  if v_la is not null and public.lulus_berlaku(r.person_id, v_la) then
+    if public.can_on_node('CAN_VIEW_LEARNER_RESULT',
+                          (select coalesce(x.class_node_id, x.cohort_node_id) from public.assessment_sessions x where x.id = r.session_id)) then
+      perform public.pengerjaan_tolak('PASSED_IN_FORCE');
+    else
+      perform public.pengerjaan_tolak('SITTING_NOT_ALLOWED');
     end if;
   end if;
   if p_setuju then perform public.maintenance_jaga_sesi(r.session_id); end if;   -- A2b: a grant only
@@ -352,6 +352,48 @@ begin
 end $function$;
 revoke all on function public.putuskan_percobaan(uuid, boolean, text) from public, anon;
 grant execute on function public.putuskan_percobaan(uuid, boolean, text) to authenticated, service_role;
+
+-- percobaan_antrean: pg_get_functiondef at the base head (20270123130000), with one filter added; same signature
+CREATE OR REPLACE FUNCTION public.percobaan_antrean(p_institution uuid)
+ RETURNS TABLE(id uuid, person_id uuid, nama text, kelas_id uuid, kelas text, assessment_assignment_id uuid, judul text, mode assessment_mode, diminta_oleh uuid, nama_peminta text, diminta_pada timestamp with time zone, alasan text, percobaan_terpakai integer, batas_percobaan integer, milik_sendiri boolean, kursus text, hasil_terakhir numeric, target numeric, gerbang boolean)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare v_me uuid := public.current_person_id();
+begin
+  if v_me is null then perform public.pengerjaan_tolak('ATTEMPT_DECISION_NOT_ALLOWED'); end if;
+  return query
+    select r.id, r.person_id, p.display_name, n.id, n.name, r.assessment_assignment_id, d.title, d.mode,
+           r.requested_by_person_id, q.display_name, r.requested_at, r.reason,
+           public.percobaan_terpakai(r.person_id, r.assessment_assignment_id), d.attempt_limit::integer,
+           r.requested_by_person_id = v_me,
+           (select c.title from public.plp_releases pr join public.courses c on c.id = pr.course_id where pr.id = s.plp_release_id),
+           -- the last result and its target only for a reader who may see this learner's results (a head of department;
+           -- a school admin decides without them: 20260924100000, an administrator is not an examiner)
+           case when public.can_on_node('CAN_VIEW_LEARNER_RESULT', coalesce(s.class_node_id, s.cohort_node_id))
+                -- Z (Bob's ruling on Sharon's Z1 pre-existing item): the result in force (D11), not the newest computed_at
+                then (select ar.mastery from public.assessment_results ar where ar.id = public.hasil_terkini_id(s.id)) end,
+           case when public.can_on_node('CAN_VIEW_LEARNER_RESULT', coalesce(s.class_node_id, s.cohort_node_id)) then s.pass_mark end,
+           -- Z K-01 (Bob's Q2): that same last result's must-be-right gate, under the same condition, so a learner who
+           -- missed one is never read as reached beside a figure above the target
+           case when public.can_on_node('CAN_VIEW_LEARNER_RESULT', coalesce(s.class_node_id, s.cohort_node_id))
+                then (select ar.safety_gate_passed from public.assessment_results ar where ar.id = public.hasil_terkini_id(s.id)) end
+      from public.attempt_requests r
+      join public.assessment_sessions s on s.id = r.session_id
+      join public.persons p on p.id = r.person_id
+      join public.persons q on q.id = r.requested_by_person_id
+      join public.assessment_definitions d on d.id = s.assessment_definition_id
+      left join public.org_nodes n on n.id = coalesce(s.class_node_id, s.cohort_node_id)
+     where r.institution_id = p_institution and r.status = 'PENDING'
+       and public.boleh_putuskan_percobaan(r.session_id)
+       -- ADDED IN 20270128190000 (AR-C L-166; Sharon round 3 (b)): a request whose learner has passed since has lapsed
+       -- and leaves the queue (derived: back once the pass is set aside or corrected to a fail)
+       and not public.lulus_berlaku(r.person_id, (select aa.learning_assignment_id from public.assessment_assignments aa where aa.id = r.assessment_assignment_id))
+     order by r.requested_at, r.id;
+end $function$;
+revoke all on function public.percobaan_antrean(uuid) from public, anon;
+grant execute on function public.percobaan_antrean(uuid) to authenticated;
 
 -- daftar_pengerjaan: pg_get_functiondef at the base head (20270128170000, 320), with its inline grant test replaced by
 -- the one helper, and one trailing result column (so dropped and created, grants restated): lulus_berlaku, whether the
@@ -507,6 +549,17 @@ begin
   end if;
   if has_function_privilege('authenticated', 'public.pengerjaan_tolak(text)', 'execute') then
     raise exception 'AR-C L-166: pengerjaan_tolak became client-callable (ADR-0021)';
+  end if;
+  if position('and not public.lulus_berlaku(r.person_id' in (select prosrc from pg_proc where oid = 'public.percobaan_antrean(uuid)'::regprocedure)) = 0 then
+    raise exception 'AR-C L-166: the approver''s queue keeps a request whose learner has passed (Sharon round 3 (b))';
+  end if;
+  if position('if p_setuju then
+    select aa.learning_assignment_id' in (select prosrc from pg_proc where oid = 'public.putuskan_percobaan(uuid,boolean,text)'::regprocedure)) > 0 then
+    raise exception 'AR-C L-166: putuskan_percobaan still lets a lapsed request be declined (Sharon round 3 (b))';
+  end if;
+  if not has_function_privilege('authenticated', 'public.percobaan_antrean(uuid)', 'execute')
+     or has_function_privilege('anon', 'public.percobaan_antrean(uuid)', 'execute') then
+    raise exception 'AR-C L-166: percobaan_antrean grants changed (ADR-0021)';
   end if;
   if not has_function_privilege('authenticated', 'public.putuskan_percobaan(uuid,boolean,text)', 'execute')
      or has_function_privilege('anon', 'public.putuskan_percobaan(uuid,boolean,text)', 'execute') then
