@@ -934,3 +934,54 @@ The recapture goes to the audit builder via Bob. I'll judge it when it lands.
 - **TIDAK_DIHITUNG:** no offer, as Sharon ruled. `hasil.tidak_dihitung_arti` («Tanyakan langkah berikutnya kepada guru Anda.») stays true, since the teacher resolves it.
 - **On TANPA_HASIL_RESMI,** the offer sits under «… tidak ada hasil yang dicatat untuk bab ini.». The two read as cause, then next step, with no contradiction: nothing official was recorded, so an official attempt is open.
 - **Word check:** kata-terlarang v3.3 gives 0 hits.
+
+## L-166 after a pass: no voluntary retake (the owner's decision, via Bob 07:43Z), 2 Dec 07:55Z
+
+**The rule:** within the limit, retakes need no approval until the learner passes (070120b4 stands). After a pass, that certifying Uji Penguasaan isn't taken again. The lessons and their practice stay open.
+
+### (a) A passed learner reaches `/belajar/[tugas]/penguasaan` (direct link, bookmark, back button)
+
+Not a redirect. The page renders its own short state, with the chapter's heading as usual:
+
+| Key | ID | EN |
+|---|---|---|
+| New `siklus.di.penguasaan_sudah_lulus` (h1/h2 of the state) | «Anda sudah lulus Uji Penguasaan bab ini» | «You have passed this chapter's Mastery Check» |
+| New `siklus.di.penguasaan_sudah_lulus_arti` | «Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran bab ini dan latihannya tetap terbuka untuk Anda.» | «A Mastery Check you have passed isn't taken again. This chapter's lessons and their practice stay open to you.» |
+| New `siklus.aksi.pelajaran_buka` (primary, to the chapter page's lessons) | «Buka pelajaran bab ini» | «Open this chapter's lessons» |
+| Existing `siklus.aksi.hasil` (secondary, to `/hasil`) | «Lihat hasil» | «See the result» |
+
+- **Why these words:**
+  - The heading is the learner's own fact, in the binding verdict word «lulus». It's the first thing they need, and it's true.
+  - «tidak dikerjakan lagi» states the rule plainly, without «tidak boleh» or «ditolak». Nobody did anything wrong by opening a bookmark.
+  - It names what is still open. There's no «kapan saja», because a class or a school year can close the chapter, and PINTAR never promises what isn't true.
+  - «Buka», not «Lanjutkan»: nothing is unfinished.
+- **The database's named refusal code** (a start after a pass) maps to this same state, never to a generic error and never to a recovery code. If the start is refused from a page that showed «Mulai» (a stale tab), the page moves focus to this heading.
+- **No start control is rendered** in this state: no disabled «Mulai Uji Penguasaan» and no answer hint (H-PERIKSA §4, «a locked state»).
+- **The «kamu» form** (AR-G): «Kamu sudah lulus Uji Penguasaan bab ini» / «Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran bab ini dan latihannya tetap terbuka untukmu.»
+
+### (b) The result page and the chapter page for a passed learner: no retake, nothing implying one
+
+**What shows:**
+- **Result page:** «Lulus.» + `hasil.lulus_arti`, the figure, and «Saran dari …» if any.
+- **Chapter page:** the step «Selesai» (`siklus.di.hasil`) with «Lihat hasil» (`siklus.aksi.hasil`). The lessons stay reachable.
+
+**What must not show,** anywhere a passed learner looks (result page, chapter page, home card, «Apa berikutnya»):
+- `siklus.kartu.kesempatan_tersedia` («Kesempatan ke-{n} dari {batas} dapat dikerjakan.»);
+- `hasil.ulang_boleh`, `hasil.ulang_disetujui` and `siklus.kartu.sekali_lagi`;
+- `siklus.aksi.penguasaan` («Mulai Uji Penguasaan») and `siklus.di.penguasaan` («Siap untuk Uji Penguasaan»);
+- any «sisa kesempatan» count.
+
+**Nothing is added to the result page.** «Lulus.» with its meaning is complete. A line saying «you can't retake» would put a refusal on a pass the learner didn't ask about (H-PRINSIP §7). The rule is said only where someone actually reaches for a retake, which is (a).
+
+**The staff side, to anticipate:**
+- The teacher's «minta kesempatan tambahan» control is not offered for a passed learner.
+- No retake row ever counts a passed learner (ARD-KATA §2 and §3).
+- If an approved-but-unstarted extra attempt exists when the learner passes, it lapses silently for the learner. That case can't arise if a pass ends the cycle; Second Eye to confirm.
+
+### Checks I'll want (captures at 1280, 390 and 320)
+
+1. **The passed learner opens `/penguasaan` by URL:** the state in (a), with focus on its heading, both links, no start control and 0px overflow.
+2. **The passed learner's `/hasil` and chapter page:** none of the must-not keys above, as a must-not seen red by a plant.
+3. **A start forced after a pass** (the refusal code): the same state as (a), not an error.
+
+**Word check:** kata-terlarang v3.3 gives 0 hits in scope. «lulus» matches only the scoped rules `tidak-dihitung-tanpa-putusan` and `tanpa-hasil-resmi-netral`, whose scopes don't include these keys, and rightly so: this is a real pass.
