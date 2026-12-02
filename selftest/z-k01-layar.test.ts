@@ -342,12 +342,15 @@ rollback;`);
       // learner (ii) the other way: an approved correction makes her missed must-be-right answer right
       const duaBenar = layar(dunia({ gerbangGagal: true, koreksi: true }));
       lihat.push(`(ii→right) ${JSON.stringify(duaBenar)}`);
-      c.expect(duaBenar.murid === "TERCAPAI:null" && duaBenar.pelajari === "" && duaBenar.guru === "TERCAPAI" && duaBenar.minta === "capai" && duaBenar.antrean === "kesempatan.baris.hasil",
-        `learner (ii) after a correction made her missed answer right: ${JSON.stringify(duaBenar)} (expected reached on all four)`);
+      // RESTATED (AR-C L-166, 322; Sharon round 3 (b), Bob 08:58Z): a request still waiting when the learner's pass lands
+      // has lapsed and leaves the approver's queue (ARC-L1664 cases 14, 14s, 14g). So the fourth reader, the queue, has no
+      // row for a passed learner; the other three still read «reached». Was: the queue row read «reached» too.
+      c.expect(duaBenar.murid === "TERCAPAI:null" && duaBenar.pelajari === "" && duaBenar.guru === "TERCAPAI" && duaBenar.minta === "capai" && duaBenar.antrean === "none",
+        `learner (ii) after a correction made her missed answer right: ${JSON.stringify(duaBenar)} (expected reached on the three, and no queue row: the request lapsed at the pass)`);
       // and the untouched sitting, for contrast
       const asli = layar(dunia({}));
       lihat.push(`(untouched) ${JSON.stringify(asli)}`);
-      c.expect(asli.murid === "TERCAPAI:null" && asli.guru === "TERCAPAI" && asli.minta === "capai" && asli.antrean === "kesempatan.baris.hasil", `the untouched sitting: ${JSON.stringify(asli)} (reached on all four)`);
+      c.expect(asli.murid === "TERCAPAI:null" && asli.guru === "TERCAPAI" && asli.minta === "capai" && asli.antrean === "none", `the untouched sitting: ${JSON.stringify(asli)} (reached on the three, no queue row: RESTATED for 322, as above)`);
       return c.verdict(`the integrated check (ruling 81) through session_outcome, reading_map, learner.result and percobaan_antrean as each reader, rolled back, into the screens' rules: ${lihat.join("; ")}`);
     },
   },
