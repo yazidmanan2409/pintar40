@@ -837,3 +837,11 @@ On the learner's result page, each state below replaces the verdict banner, the 
 **Capture note:** the home captures carry the first-visit tour over the page. Please dismiss it in the recapture.
 
 **Recapture at 390 and 320**, for both 5b learners: the home (02), «Apa berikutnya» (03) and Hasil Belajar (04).
+
+## Row 5b fixes, the builder's two readings (`6fa3a9d5`), 2 Dec 04:02Z
+
+Both readings are confirmed:
+1. **Real work leads the home.** A lesson under way or a test to take still leads (W18). The 5b chapter stays in the list with its word, and `siklus.habis` isn't shown. The 5b card leads only when nothing else does.
+2. **«Ini yang sedang berjalan hari ini.» is withheld** when the 5b chapter leads, because nothing is under way. «Halo, {nama}» followed by the 5b card is honest.
+
+The recapture goes to the audit builder via Bob. I'll judge it when it lands.
