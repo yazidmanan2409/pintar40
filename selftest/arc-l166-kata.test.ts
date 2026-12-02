@@ -42,6 +42,8 @@ const ada = (k: string) => (["id", "en"] as const).every((l) => { const w = kata
 
 const PERSIS: Record<string, [string, string]> = {
   "siklus.kartu.kesempatan_tersedia": ["Kesempatan ke-{n} dari {batas} dapat dikerjakan.", "Attempt {n} of {batas} can be taken."],
+  // Daisy 08:10Z (a91a3c57) / 08:15Z (864b2f24): a limit of null says the attempt's number only, never «tanpa batas»
+  "siklus.kartu.kesempatan_tersedia_tanpa_batas": ["Kesempatan ke-{n} dapat dikerjakan.", "Attempt {n} can be taken."],
   "siklus.di.penguasaan_sudah_lulus": ["Anda sudah lulus Uji Penguasaan bab ini", "You have passed this chapter's Mastery Check"],
   "siklus.di.penguasaan_sudah_lulus_arti": ["Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran bab ini dan latihannya tetap terbuka untuk Anda.", "A Mastery Check you have passed isn't taken again. This chapter's lessons and their practice stay open to you."],
   "siklus.aksi.pelajaran_buka": ["Buka pelajaran bab ini", "Open this chapter's lessons"],
@@ -49,16 +51,22 @@ const PERSIS: Record<string, [string, string]> = {
 const SEMENTARA = ["siklus.di.penguasaan_ulang", "siklus.kartu.ulang_dalam_batas", "hasil.ulang_dalam_batas"];
 
 type Kesempatan = { n: number | null; batas: number | null } | null | undefined;
-type FnKalimat = (teks: string, k: Kesempatan, angka?: (x: number) => string) => string | null;
+type Teks = { batas: string; tanpaBatas: string };
+type FnKalimat = (teks: Teks, k: Kesempatan, angka?: (x: number) => string) => string | null;
 
 /** The faults of a kalimatKesempatan (empty: it holds). Exported for the plant. */
 export function salahKalimat(f: FnKalimat | undefined): string[] {
   if (typeof f !== "function") return ["siklus.kalimatKesempatan is missing"];
+  const asli = f;
+  f = ((...a: Parameters<FnKalimat>) => { try { return asli(...a); } catch (e) { return `threw: ${(e as Error).message}`; } }) as FnKalimat;
   const out: string[] = [];
-  const teks = PERSIS["siklus.kartu.kesempatan_tersedia"][0];
+  const teks = { batas: PERSIS["siklus.kartu.kesempatan_tersedia"][0], tanpaBatas: PERSIS["siklus.kartu.kesempatan_tersedia_tanpa_batas"][0] };
   const a = f(teks, { n: 2, batas: 3 });
   if (a !== "Kesempatan ke-2 dari 3 dapat dikerjakan.") out.push(`{n:2,batas:3} gives «${a}»`);
-  for (const k of [{ n: 2, batas: null }, { n: null, batas: 3 }, null, undefined] as Kesempatan[]) {
+  // RESTATED (Daisy 08:15Z): a limit of null now has its own line, the number only
+  const tb = f(teks, { n: 2, batas: null });
+  if (tb !== "Kesempatan ke-2 dapat dikerjakan.") out.push(`{n:2,batas:null} gives «${tb}», not the no-limit line`);
+  for (const k of [{ n: null, batas: 3 }, { n: null, batas: null }, null, undefined] as Kesempatan[]) {
     const b = f(teks, k);
     if (b !== null) out.push(`${JSON.stringify(k) ?? "undefined"} gives «${b}», expected nothing`);
   }
@@ -89,9 +97,10 @@ export const arcL166KataTests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const baca = (f: string) => { try { return kode(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
-      const [id, en] = PERSIS["siklus.kartu.kesempatan_tersedia"];
-      c.expect(kata("siklus.kartu.kesempatan_tersedia", "id") === id && kata("siklus.kartu.kesempatan_tersedia", "en") === en,
-        `siklus.kartu.kesempatan_tersedia is «${kata("siklus.kartu.kesempatan_tersedia", "id")}» / «${kata("siklus.kartu.kesempatan_tersedia", "en")}», not Daisy's words`);
+      for (const k of ["siklus.kartu.kesempatan_tersedia", "siklus.kartu.kesempatan_tersedia_tanpa_batas"]) {
+        const [id, en] = PERSIS[k];
+        c.expect(kata(k, "id") === id && kata(k, "en") === en, `${k} is «${kata(k, "id")}» / «${kata(k, "en")}», not Daisy's words`);
+      }
       const hle = readFileSync(join(repoRoot, "src/lib/hle.ts"), "utf8");
       for (const k of SEMENTARA) c.expect(!hle.includes(`"${k}"`), `the provisional key ${k} is still in the copy table`);
       // the step
@@ -104,7 +113,7 @@ export const arcL166KataTests: SelfTest[] = [
       const fk = (siklus as unknown as Record<string, FnKalimat | undefined>).kalimatKesempatan;
       const f = salahKalimat(fk);
       c.expect(f.length === 0, `kalimatKesempatan: ${f.join("; ")}`);
-      c.expect(salahKalimat((teks, k) => (k ? teks.replace("{n}", String(k.n)).replace("{batas}", String(k.batas)) : null)).length > 0, "plant («dari null») passes the check");
+      c.expect(salahKalimat((teks, k) => (k ? teks.batas.replace("{n}", String(k.n)).replace("{batas}", String(k.batas)) : null)).length > 0, "plant («dari null») passes the check");
       // the one source
       const lib = baca("src/lib/pengerjaan.ts");
       const fn = lib.slice(lib.indexOf("export async function ulangDalamBatas("), lib.indexOf("export async function ulangDalamBatas(") + 1600);
@@ -116,6 +125,7 @@ export const arcL166KataTests: SelfTest[] = [
       for (const fl of ["src/app/belajar/[tugas]/hasil/page.tsx", "src/app/belajar/[tugas]/lanjut/page.tsx", "src/components/siklus/HasilBersertifikasi.tsx", "src/app/belajar/[tugas]/page.tsx", "src/app/belajar/page.tsx"]) {
         const b = baca(fl);
         c.expect(/kalimatKesempatan\(/.test(b) || (fl.endsWith("HasilBersertifikasi.tsx") && /kalimatUlang/.test(b)), `${fl} does not draw the attempt line through kalimatKesempatan`);
+        c.expect(fl.endsWith("HasilBersertifikasi.tsx") || /teksKesempatan\(s\)|"siklus\.kartu\.kesempatan_tersedia_tanpa_batas"/.test(b), `${fl} does not hand kalimatKesempatan the no-limit line too`);
       }
       const hasil = baca("src/app/belajar/[tugas]/hasil/page.tsx");
       c.expect((hasil.match(/data-ulang-dalam-batas=""/g) ?? []).length === 2 && (hasil.match(/data-kesempatan=""/g) ?? []).length === 2, "the result page's two offer blocks do not both carry the line ([data-kesempatan])");
@@ -130,7 +140,7 @@ export const arcL166KataTests: SelfTest[] = [
       const c = new Checks();
       const baca = (f: string) => { try { return kode(readFileSync(join(repoRoot, f), "utf8")); } catch { return ""; } };
       for (const [k, [id, en]] of Object.entries(PERSIS)) {
-        if (k === "siklus.kartu.kesempatan_tersedia") continue;
+        if (k.startsWith("siklus.kartu.kesempatan_tersedia")) continue;
         c.expect(kata(k, "id") === id && kata(k, "en") === en, `${k} is «${kata(k, "id")}» / «${kata(k, "en")}», not Daisy's words`);
       }
       c.expect(ada("siklus.aksi.hasil"), "siklus.aksi.hasil has no copy");
