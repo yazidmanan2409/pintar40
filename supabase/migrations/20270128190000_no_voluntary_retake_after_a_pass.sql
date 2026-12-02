@@ -69,6 +69,8 @@ returns boolean language sql stable security definer set search_path = public, p
                             join public.assessment_results r
                               on r.id = public.hasil_murid_id(public.sesi_berlaku(p_person, aa.learning_assignment_id, d.mode))
                            where aa.id = p_assessment_assignment and aa.learning_assignment_id is not null
+                             -- Sharon Q-322-1: the Uji Penguasaan's grants alone; another mode's grant is not the pass's
+                             and d.mode = 'POST_TEST'
                              and public.lulus_berlaku(p_person, aa.learning_assignment_id)
                              and g.decided_at <= r.computed_at))
 $$;
@@ -350,8 +352,10 @@ begin
                        'from', jsonb_build_object('status', 'PENDING'), 'to', jsonb_build_object('status', v_status)));
   return jsonb_build_object('ok', true, 'id', r.id, 'status', v_status);
 end $function$;
-revoke all on function public.putuskan_percobaan(uuid, boolean, text) from public, anon;
-grant execute on function public.putuskan_percobaan(uuid, boolean, text) to authenticated, service_role;
+-- Sharon 322-G1: its base grant (20270114100000), authenticated only; service_role revoked by name, so a project's
+-- default privileges cannot leave it there
+revoke all on function public.putuskan_percobaan(uuid, boolean, text) from public, anon, service_role;
+grant execute on function public.putuskan_percobaan(uuid, boolean, text) to authenticated;
 
 -- percobaan_antrean: pg_get_functiondef at the base head (20270123130000), with one filter added; same signature
 CREATE OR REPLACE FUNCTION public.percobaan_antrean(p_institution uuid)
@@ -490,8 +494,9 @@ begin
      order by p.display_name, m.pid;
 end
 $function$;
-revoke all on function public.minta_percobaan(uuid, text) from public, anon;
-grant execute on function public.minta_percobaan(uuid, text) to authenticated, service_role;
+-- Sharon 322-G1: its base grant (20270121210000), authenticated only; service_role revoked by name, as above
+revoke all on function public.minta_percobaan(uuid, text) from public, anon, service_role;
+grant execute on function public.minta_percobaan(uuid, text) to authenticated;
 revoke all on function public.daftar_pengerjaan(uuid, uuid) from public, anon;
 grant execute on function public.daftar_pengerjaan(uuid, uuid) to authenticated, service_role;
 -- the registry's note says what the list now carries, and its gate (D322-1)
@@ -556,6 +561,13 @@ begin
   if position('if p_setuju then
     select aa.learning_assignment_id' in (select prosrc from pg_proc where oid = 'public.putuskan_percobaan(uuid,boolean,text)'::regprocedure)) > 0 then
     raise exception 'AR-C L-166: putuskan_percobaan still lets a lapsed request be declined (Sharon round 3 (b))';
+  end if;
+  if has_function_privilege('service_role', 'public.minta_percobaan(uuid,text)', 'execute')
+     or has_function_privilege('service_role', 'public.putuskan_percobaan(uuid,boolean,text)', 'execute') then
+    raise exception 'AR-C L-166: minta_percobaan or putuskan_percobaan granted to service_role (Sharon 322-G1; their bases are authenticated only)';
+  end if;
+  if position('d.mode = ''POST_TEST''' in (select prosrc from pg_proc where oid = 'public.izin_belum_dipakai(uuid,uuid)'::regprocedure)) = 0 then
+    raise exception 'AR-C L-166: the pass bound reaches another mode''s grant (Sharon Q-322-1)';
   end if;
   if not has_function_privilege('authenticated', 'public.percobaan_antrean(uuid)', 'execute')
      or has_function_privilege('anon', 'public.percobaan_antrean(uuid)', 'execute') then
