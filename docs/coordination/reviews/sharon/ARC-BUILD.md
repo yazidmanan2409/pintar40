@@ -1061,6 +1061,28 @@ select p.proname,
   - It is functional and integrity-adjacent: **learners may be blocked from attempts they are entitled to.** Not a disclosure. **My severity, if confirmed: Medium.**
   - *Could reasonably have been anticipated:* yes, by the team. C-7 («actions offered only when their prerequisites hold», AR-E) is exactly this class, so AR-E may be its natural home.
 
+## L-166 (a within-limit attempt has no way in): authority confirmed. Option (A) ruled, with conditions L166-1 to L166-5 (2026-12-02 ~07:55Z)
+- **What I verified in the database at ffe87609:** `may_start_assessment` is latest at 20270121210000:449.
+  - It refuses only when `attempts >= attempt_limit + percobaan_izin_jumlah(...)` (`ATTEMPT_LIMIT_REACHED`), counted across versions (ruling 46). A school's own ending doesn't count as an attempt.
+  - **With no approval, it allows a learner below the limit to start.** `start_assessment` asks it (INV-27).
+  - **So a learner-initiated attempt within `attempt_limit` is the intended rule.** The limit is the assessment's published, frozen rule (INV-29). Only the surfaces are missing it.
+  - Second Eye's reading is confirmed. **Pre-existing on main.**
+- **Ruled (A), in AR-C under C-2.** While the database would allow a start, the learner is offered «Mulai Uji Penguasaan», and /penguasaan doesn't redirect. **Conditions:**
+  - **L166-1 (one authority):** the offer is gated on the database's own answer, `may_start_assessment(...).ok` (or the existing start-check read). **Never** on a count recomputed in the page. The database still decides at the moment of start (INV-27).
+  - **L166-2 (no offer after a pass):** offer it only when the result in force is RESMI and **not passed**, or when there is no result yet.
+    - After a certifying pass, a further attempt could replace the result in force. Whether that is ever wanted is the owner's (rulings 46 and 74), not AR-C's. **So the screen offers nothing after a pass,** even though the database would allow it.
+    - That is **for the owner as a question; no change to the database.**
+  - **L166-3 (not for an excluded sitting):** TIDAK_DIHITUNG gives no offer, because it is the teacher's to resolve (D5B-1). TANPA_HASIL_RESMI follows the same rule as RESMI not-passed only if the database allows; **Daisy words it.**
+  - **L166-4 (the teacher side):** `tindakanUntuk`'s «minta» stays **only when the attempts are used up**. A request below the limit isn't needed and isn't added. That is a choice, not a gap.
+  - **L166-5 (red first):**
+    - learner at 1 of 2, not passed: offered, and starts through the product;
+    - at 2 of 2: not offered, and the database still refuses;
+    - after a pass: not offered;
+    - with an excluded sitting in force: not offered;
+    - **a plant** that recomputes the limit in the page instead of asking the database is caught.
+  - Then row 7's S21k can use the original route (her own second sitting, by clicks).
+- **Severity: Medium** (entitled attempts blocked). It is functional, not a disclosure.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
