@@ -1082,6 +1082,10 @@ select p.proname,
     - **a plant** that recomputes the limit in the page instead of asking the database is caught.
   - Then row 7's S21k can use the original route (her own second sitting, by clicks).
 - **Severity: Medium** (entitled attempts blocked). It is functional, not a disclosure.
+- **Addendum (~08:00Z):**
+  - Bob's **C-R7-1** is this finding; one ID, his.
+  - **The suspended account:** `may_start_assessment` doesn't check suspension, but a suspended learner can't sign in (Auth ban). **Add a red-first case anyway:** a suspended learner gets no offer and the start refuses.
+  - **Closed assignment, outside the window, withdrawn release:** already refused by `may_start_assessment` (ASSIGNMENT_*, OUTSIDE_WINDOW, RELEASE_WITHDRAWN), so gating on `.ok` covers them.
 
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
