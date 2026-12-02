@@ -456,3 +456,9 @@ Rulings: Sharon (A) 07:38Z with L166-1 to L166-5 and her addendum; the owner via
   - S24, S26, S26c–f, S27h, S27v: no attempt count or moved figure.
   - No step makes a request for a passed learner (row 7's learner is below the target).
 - node --check OK; eslint: only the pre-existing warning (line 60). Pushed `7df58a5b` at 10:19Z; this record follows it.
+
+## Row 7 green on 7df58a5b (10:30–10:59Z): PASS 83, FAIL 1 (S21l), BLOCKED 2 (S21m after it; BD11, environment)
+
+- The three fixes PASS: S21d (the offer, the home not «Selesai»), S21k (PENDING, then APPROVED, offered on all four surfaces, R-1 at each width), S26b (the same percentages before and after); S22b too.
+- **S21l «open attempt: no»: a harness fault, not the product.** The audit builder's reading (b), that the database refuses an answer on a granted attempt after 322, was checked first, as asked: in a rolled-back transaction (at the limit, a fail in force; the teacher requests, the approver approves, the learner starts the granted attempt and records her first answer) the answer is taken and the sitting goes IN_PROGRESS with one response (`record_answer` → `may_continue_session` and `pengerjaan_gerbang`, neither of which 322 touches). The cause is in the step: the Uji Penguasaan does not commit on a choice (ItemPlayer: «no auto-commit in the formal test — the learner confirms»), and S21l chose an option and never pressed «Simpan jawaban ini». So nothing was sent and the sitting stayed CREATED. S21l had never run before: S21k failed on every earlier round.
+- **Fix:** S21l presses «Simpan jawaban ini», waits for «Tersimpan», and then for the record (IN_PROGRESS) instead of a fixed 1.5 s. node --check OK; eslint as before.

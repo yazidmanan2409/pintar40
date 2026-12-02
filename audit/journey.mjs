@@ -3898,11 +3898,17 @@ await step("S21l", "AR-C row 7 · a retake open: the student starts the approved
     await s.goto(`${APP}/belajar/${tugas}/penguasaan`, { waitUntil: "networkidle" }); await tutupTur(s);
     await s.getByRole("button", { name: "Mulai Uji Penguasaan", exact: true }).click();
     await s.locator("h2.pin-stem").first().waitFor({ state: "visible", timeout: SLOW });
-    // one answer, so the teacher's scored ending (S21m) has something saved to score
+    // one answer, so the teacher's scored ending (S21m) has something saved to score. The Uji Penguasaan does not commit
+    // on a choice (§4: no auto-commit in the formal test); the learner confirms with «Simpan jawaban ini», as S21 does.
+    // Z-UX 11:06Z: the 10:52Z run chose and never confirmed, so nothing was sent and the sitting stayed CREATED.
     const op = s.locator("ul.pin-opsi button.pin-op").first();
     await op.click();
     await s.waitForFunction(() => document.querySelector("ul.pin-opsi button.pin-op")?.getAttribute("aria-pressed") === "true", null, { timeout: SLOW });
-    await s.waitForTimeout(1500);
+    await s.getByRole("button", { name: "Simpan jawaban ini", exact: true }).click();
+    await s.getByRole("button", { name: "Tersimpan", exact: true }).waitFor({ timeout: SLOW }).catch(() => {});
+    // and the record, not a fixed pause: the first saved answer moves the sitting to IN_PROGRESS
+    const sampaiBatas = Date.now() + SLOW;
+    while (!ar7Sesi("IN_PROGRESS") && Date.now() < sampaiBatas) await s.waitForTimeout(500);
     const terbuka = ar7Sesi("IN_PROGRESS");
     notes.push(`open attempt: ${terbuka ? "yes" : "no"}`);
     if (!terbuka) { rec.verdict = "FAIL"; return notes.join("; "); }
