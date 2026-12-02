@@ -1,5 +1,6 @@
 import "server-only";
 import { supabaseServer } from "@/lib/supabase/server";
+import { bolehUlangDalamBatas, perluCekUlang, type Putusan } from "@/lib/siklus";
 import { catatanDari, type BarisAntrean, type BarisPengerjaan, type CatatanBab, type PengerjaanSaya } from "@/lib/pengerjaan-kontrak";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -58,6 +59,23 @@ export async function kesempatanSaya(penugasanAsesmen: string): Promise<boolean>
   const c = (await supabaseServer()) as any;
   const { data, error } = await c.rpc("percobaan_saya", { p_assessment_assignment: penugasanAsesmen });
   return !error && data === true;
+}
+
+/**
+ * AR-C, L-166 (Sharon's ruling (A), 07:38Z): whether the learner is offered an attempt left under the limit. The
+ * database decides (L166-1): assessment_orientation answers only when may_start_assessment would accept the start;
+ * nothing here counts attempts. Asked only in bolehUlangDalamBatas's own state (perluCekUlang); a failed read offers
+ * nothing. `putusan` is the result in force's word (putusan()), `sekaliLagi` whether an approved attempt waits.
+ */
+export async function ulangDalamBatas(
+  state: { post_status: string | null; post_assignment: string | null },
+  o: { sekaliLagi: boolean; putusan: Putusan | null | undefined },
+): Promise<boolean> {
+  if (!perluCekUlang(state, o)) return false;
+  const c = (await supabaseServer()) as any;
+  const { data, error } = await c.rpc("assessment_orientation", { p_assessment_assignment: state.post_assignment });
+  const ditawarkan = !error && Array.isArray(data) && data.length > 0;
+  return bolehUlangDalamBatas({ postStatus: state.post_status, putusan: o.putusan, sekaliLagi: o.sekaliLagi, ditawarkan });
 }
 
 /**

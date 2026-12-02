@@ -27,7 +27,7 @@ import { judulAsesmen } from "@/lib/judul-asesmen";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSimpulBanyak } from "@/lib/zona-sekolah";
 import { adaHasilTertutup } from "@/lib/hasil-belajar";
-import { catatanBab } from "@/lib/pengerjaan";
+import { catatanBab, ulangDalamBatas } from "@/lib/pengerjaan";
 import type { CatatanBab } from "@/lib/pengerjaan-kontrak";
 
 export const generateMetadata = judulHalaman("/belajar");
@@ -144,10 +144,12 @@ export default async function Belajar({
       // assessment_orientation, asked only in its own state (Sharon 08:59Z)
       const sekaliLagi = cat?.jenis === "sekali_lagi" && cat.instrumen === "POST_TEST";
       const ditawarkan = perluCekTawaran(state, { sekaliLagi }) ? (await engine.orientation(db, state.post_assignment as string).catch(() => null)) !== null : undefined;
+      // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer
+      const ulang = await ulangDalamBatas(state, { sekaliLagi, putusan: capaian.get(a.learning_assignment_id) ?? null }).catch(() => false);
       return {
         tugas: a,
         // Sharon 10:57Z: a timed open sitting past its deadline, not yet closed, is said as time up with no «Lanjutkan»
-        posisi: posisi(state, lessons, { sekaliLagi, ditawarkan, lewatTenggat: cat?.jenis === "lewat_tenggat" && cat.instrumen === "POST_TEST" }),
+        posisi: posisi(state, lessons, { sekaliLagi, ditawarkan, ulang, lewatTenggat: cat?.jenis === "lewat_tenggat" && cat.instrumen === "POST_TEST" }),
         // A session already open or paused is the one obvious next action, whatever step it belongs to: the database's
         // own open set (sesiTerbuka; Sharon 08:44Z), never «not finalised»
         berjalan: Boolean((state.post_session && sesiTerbuka(state.post_status)) || (state.pre_session && sesiTerbuka(state.pre_status))),

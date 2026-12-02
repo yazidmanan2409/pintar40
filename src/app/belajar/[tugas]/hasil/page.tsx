@@ -11,12 +11,12 @@ import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import PerTujuan from "@/components/siklus/PerTujuan";
 import { TeksBaris } from "@/components/teks/Teks";
-import { alasanBelum, bagianUlang, hasilTanpaPutusan, ketuntasan, hitunganSegel, sesiTerbuka } from "@/lib/siklus";
+import { alasanBelum, bagianUlang, hasilTanpaPutusan, ketuntasan, hitunganSegel, putusan, sesiTerbuka } from "@/lib/siklus";
 import { judulHalaman } from "@/lib/judul-halaman";
 import HasilBersertifikasi from "@/components/siklus/HasilBersertifikasi";
 import HasilTanpaPutusan from "@/components/siklus/HasilTanpaPutusan";
 import { keadaanSertifikat } from "@/lib/sertifikat-kontrak";
-import { kesempatanSaya, pengerjaanSaya } from "@/lib/pengerjaan";
+import { kesempatanSaya, pengerjaanSaya, ulangDalamBatas } from "@/lib/pengerjaan";
 import { kalimatDiakhiriGuru } from "@/lib/pengerjaan-kontrak";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/hasil");
@@ -62,6 +62,8 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
   // its review is never asked for (the database refuses it too), and it is drawn by HasilBersertifikasi
   const outcome = await engine.outcome(db, state.post_in_force);
   if (!outcome) notFound();
+  // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer
+  const ulangBatas = !terbuka && !disetujui ? await ulangDalamBatas(state, { sekaliLagi: disetujui, putusan: putusan(outcome) }).catch(() => false) : false;
   // AR-C row 5b (C-R5-1; Sharon D5B-1): a sitting the record does not count, or with no official result, says so and
   // nothing else, before any review, certificate or verdict is asked for (the database sends none for these states)
   if (hasilTanpaPutusan(outcome)) {
@@ -78,8 +80,14 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
             <h1 className="pin-h1">{s("hasil.title")}</h1>
           </div>
           <HasilTanpaPutusan keadaan={outcome.keadaan} percobaanKe={outcome.percobaan_ke} locale={locale} />
+          {ulangBatas ? (
+          <div className="pin-actions" data-ulang-dalam-batas="">
+            <p>{s("hasil.ulang_dalam_batas")}</p>
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+          </div>
+          ) : null}
           <div className="pin-actions">
-            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/lanjut`}>{s("siklus.berikutnya")} →</Link>
+            <Link className={ulangBatas ? "pin-btn" : "pin-btn pin-primary"} href={`/belajar/${tugas}/lanjut`}>{s("siklus.berikutnya")} →</Link>
           </div>
           <KakiPintar />
         </main>
@@ -164,7 +172,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         ) : null}
 
         {outcome.bersertifikasi ? (
-          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} ulangBerjalan={terbuka} diakhiriGuru={diakhiriGuru} />
+          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} ulangDalamBatas={ulangBatas} ulangBerjalan={terbuka} diakhiriGuru={diakhiriGuru} />
         ) : (
           <>
         {/* The result, and what it is out of. */}
@@ -194,6 +202,11 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         {disetujui ? (
           <div className="pin-actions" data-ulang-disetujui="">
             <p>{s("hasil.ulang_disetujui")}</p>
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+          </div>
+        ) : ulangBatas ? (
+          <div className="pin-actions" data-ulang-dalam-batas="">
+            <p>{s("hasil.ulang_dalam_batas")}</p>
             <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
           </div>
         ) : null}

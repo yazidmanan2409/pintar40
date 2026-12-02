@@ -116,7 +116,9 @@ export const arcL166Tests: SelfTest[] = [
         c.expect(/data-ulang-dalam-batas=""[\s\S]{0,400}href=\{`\/belajar\/\$\{tugas\}\/penguasaan`\}/.test(baca(f)), `${f} draws no «Mulai Uji Penguasaan» under [data-ulang-dalam-batas]`);
       }
       const bc = baca("src/components/siklus/HasilBersertifikasi.tsx");
-      c.expect(/ulangDalamBatas/.test(bc) && /hasil\.ulang_boleh/.test(bc) && /!ulangDalamBatas/.test(bc), "the certifying result still says «Tanyakan kepada guru Anda kapan dapat mengulang» beside the offer, or does not take it");
+      // the offer replaces «hasil.ulang_boleh» in that state: approval, else the offer, else the line (one branch each)
+      c.expect(/\) : ulangDalamBatas \? \(\s*<div className="pin-actions" data-ulang-dalam-batas="">[\s\S]{0,300}href=\{`\/belajar\/\$\{tugas\}\/penguasaan`\}[\s\S]{0,200}\) : <p data-ulang-boleh="">\{s\("hasil\.ulang_boleh"\)\}<\/p>\}/.test(bc),
+        "the certifying result still says «Tanyakan kepada guru Anda kapan dapat mengulang» beside the offer, or does not take it");
       // L166-1: no surface recomputes the rule
       for (const f of [...PERMUKAAN, ...KOMPONEN]) {
         const b = bacaBatas(baca(f));

@@ -157,7 +157,8 @@ export const arcC3Tests: SelfTest[] = [
       for (const [nama, src] of [["the home", beranda], ["the chapter panel", panel]] as const) {
         c.expect(/perluCekTawaran\(state, \{ sekaliLagi \}\)\s*\?\s*\(await engine\.orientation\(db, state\.post_assignment as string\)\.catch\(\(\) => null\)\) !== null\s*:\s*undefined/.test(src)
           // RESTATED (Sharon 10:57Z): posisi also takes the deadline-to-close window (lewatTenggat, ARC-C309); nothing else
-          && /posisi\(state, lessons, \{ sekaliLagi, ditawarkan(, lewatTenggat: cat\?\.jenis === "lewat_tenggat" && cat\.instrumen === "POST_TEST")? \}\)/.test(src), `${nama} does not read rule 5's «on offer» from assessment_orientation, in that state only`);
+          // RESTATED (AR-C, L-166, Sharon (A) 07:38Z): and an attempt left under the limit (ulang, ARC-L1661/L1662)
+          && /posisi\(state, lessons, \{ sekaliLagi, ditawarkan(, ulang)?(, lewatTenggat: cat\?\.jenis === "lewat_tenggat" && cat\.instrumen === "POST_TEST")? \}\)/.test(src), `${nama} does not read rule 5's «on offer» from assessment_orientation, in that state only`);
       }
       c.expect(/posisi\(state, lessons, \{[^}]*sekaliLagi[^}]*\}\)/.test(beranda) && /posisi\(state, lessons, \{[^}]*sekaliLagi[^}]*\}\)/.test(panel)
         && /catatanBab\(state\)/.test(panel), "the home or the chapter panel does not give posisi the approved retake (catatanBab)");

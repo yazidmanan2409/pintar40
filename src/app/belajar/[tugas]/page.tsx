@@ -4,8 +4,8 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
-import { posisi, statusKey, artiKey, barisLangkah, lessonRead, tanpaPemetaan, penguasaanTerbuka, sesiTerbuka, perluCekTawaran, tanpaMulai } from "@/lib/siklus";
-import { catatanBab } from "@/lib/pengerjaan";
+import { posisi, putusan, statusKey, artiKey, barisLangkah, lessonRead, tanpaPemetaan, penguasaanTerbuka, sesiTerbuka, perluCekTawaran, tanpaMulai } from "@/lib/siklus";
+import { catatanBab, ulangDalamBatas } from "@/lib/pengerjaan";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import JejakSiklus from "@/components/siklus/JejakSiklus";
@@ -45,7 +45,12 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
   const sekaliLagi = cat?.jenis === "sekali_lagi" && cat.instrumen === "POST_TEST";
   // rule 5's «on offer» is assessment_orientation, asked only in its own state (Sharon 08:59Z)
   const ditawarkan = perluCekTawaran(state, { sekaliLagi }) ? (await engine.orientation(db, state.post_assignment as string).catch(() => null)) !== null : undefined;
-  const p = posisi(state, lessons, { sekaliLagi, ditawarkan, lewatTenggat: cat?.jenis === "lewat_tenggat" && cat.instrumen === "POST_TEST" });
+  // AR-C row 5 (C-5, L-59; D5-1): the Uji Penguasaan block reads the sitting in force only (C-1), its outcome and its
+  // map, so it lists exactly what the result page lists; a failed read draws nothing rather than a different state
+  const [hasilUji, petaUji] = state.post_in_force ? await Promise.all([engine.outcome(db, state.post_in_force).catch(() => null), engine.readingMap(db, state.post_in_force).catch(() => [])]) : ([null, []] as [null, never[]]);
+  // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer (ulangDalamBatas)
+  const ulang = await ulangDalamBatas(state, { sekaliLagi, putusan: hasilUji ? putusan(hasilUji) : null }).catch(() => false);
+  const p = posisi(state, lessons, { sekaliLagi, ditawarkan, ulang, lewatTenggat: cat?.jenis === "lewat_tenggat" && cat.instrumen === "POST_TEST" });
   // L-46 (ARC-KATA §7): with every lesson read, siklus.siap.arti gives the map's intro way
   const semuaDibaca = p.pelajaranTotal > 0 && p.pelajaranSelesai >= p.pelajaranTotal;
   const baris = barisLangkah(p, semuaDibaca);
@@ -53,9 +58,6 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
   // The map is derived from the MAPPING session's evidence, so it exists only
   // once that session is finalized. AR-C row 5 (C-5 cond. 1): the Pemetaan Awal block reads its own sitting only.
   const petaAwal = state.pre_in_force ? await engine.readingMap(db, state.pre_in_force) : [];
-  // AR-C row 5 (C-5, L-59; D5-1): the Uji Penguasaan block reads the sitting in force only (C-1), its outcome and its
-  // map, so it lists exactly what the result page lists; a failed read draws nothing rather than a different state
-  const [hasilUji, petaUji] = state.post_in_force ? await Promise.all([engine.outcome(db, state.post_in_force).catch(() => null), engine.readingMap(db, state.post_in_force).catch(() => [])]) : ([null, []] as [null, never[]]);
   // the section is drawn only when one of its blocks has something to say (each decides by its own pure rule)
   const adaSaranAwal = kartuPemetaan(petaAwal, hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI", hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true).length > 0;
   const adaSaranUji = bacaLagiHasil(hasilUji, petaUji, lessons).length > 0 && judulSaranPenguasaan(hasilUji?.percobaan_ke, locale) !== null;

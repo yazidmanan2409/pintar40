@@ -11,7 +11,7 @@ import { rendersCredential, type CertificateStatus } from "@/lib/sertifikat-kont
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import { judulHalaman } from "@/lib/judul-halaman";
-import { kesempatanSaya } from "@/lib/pengerjaan";
+import { kesempatanSaya, ulangDalamBatas } from "@/lib/pengerjaan";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/lanjut");
 
@@ -55,6 +55,9 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
     engine.outcome(db, state.post_in_force).then(putusan).catch(() => null),
   ]);
 
+  // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer
+  const ulangBatas = !disetujui ? await ulangDalamBatas(state, { sekaliLagi: false, putusan: target }).catch(() => false) : false;
+
   // What else is genuinely mid-cycle, ranked the same way the home ranks it.
   const lain = await Promise.all(
     semua
@@ -79,7 +82,7 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
 
   const adaSesuatu =
     // §5 (Bob 08:49Z): an approved retake waits, so «Tidak ada lagi yang menunggu» is never said under it
-    disetujui || (sertifikat && rendersCredential(sertifikat.status as CertificateStatus)) || berjalan.length > 0 || terbuka.length > 0;
+    disetujui || ulangBatas || (sertifikat && rendersCredential(sertifikat.status as CertificateStatus)) || berjalan.length > 0 || terbuka.length > 0;
 
   return (
     <>
@@ -100,6 +103,14 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
             <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
             {/* Daisy R3-B (02dfed5f): the parts to review stay one step away, as a secondary link */}
             <Link className="pin-tautan" href={`/belajar/${tugas}/hasil#ulang`} data-lihat-ulang="">{s("siklus.target.lihat_ulang")}</Link>
+          </div>
+        ) : null}
+
+        {ulangBatas ? (
+          <div className="pin-actions" data-ulang-dalam-batas="">
+            <p>{s("hasil.ulang_dalam_batas")}</p>
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+            <Link className="pin-tautan" href={`/belajar/${tugas}/hasil#ulang`}>{s("siklus.target.lihat_ulang")}</Link>
           </div>
         ) : null}
 

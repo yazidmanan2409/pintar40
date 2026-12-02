@@ -54,7 +54,7 @@ export type Posisi = {
    * (held included); dikumpulkan: handed in, its result being prepared (no start); sekali_lagi: an approved further
    * attempt waits; siap: it may be started; berakhir: begun, none in force, and no longer on offer (no start).
    */
-  penguasaan?: "berjalan" | "dikumpulkan" | "waktu_habis" | "sekali_lagi" | "siap" | "berakhir";
+  penguasaan?: "berjalan" | "dikumpulkan" | "waktu_habis" | "sekali_lagi" | "siap" | "berakhir" | "ulang";
   /** AR-C row 3, Sharon 10:57Z (Daisy's display rule): an open TIMED sitting past its deadline, not yet closed. The state
    * stays berjalan; it is said as time up («Waktu Uji Penguasaan sudah habis», its line) with no «Lanjutkan». */
   lewatTenggat?: boolean;
@@ -85,7 +85,7 @@ export function tanpaMulai(p: Posisi): boolean {
 }
 
 /** What posisi may know beyond the cycle state: an approved further attempt waits (percobaan_saya); the Uji Penguasaan is offered (the open assessments). */
-export type OpsiPosisi = { sekaliLagi?: boolean; ditawarkan?: boolean; lewatTenggat?: boolean };
+export type OpsiPosisi = { sekaliLagi?: boolean; ditawarkan?: boolean; lewatTenggat?: boolean; ulang?: boolean };
 
 /**
  * BOB-22. WHAT A SAVED POSITION MEANS: the number of pages the learner has
@@ -186,6 +186,9 @@ export function posisi(state: CycleState, lessons: readonly LessonEntry[], opsi:
   if (state.post_session && state.post_status === "EXPIRED") return uji("waktu_habis");
   // 3. an approved further attempt waits (percobaan_saya, asked only once the latest sitting has ended)
   if (opsi.sekaliLagi) return uji("sekali_lagi");
+  // 3b. AR-C, L-166 (Sharon (A), 07:38Z): the latest finished, not passed, an attempt left under the limit and the
+  //     database's own «on offer» answer yes (bolehUlangDalamBatas, decided by the caller through ulangDalamBatas)
+  if (opsi.ulang && state.post_status === FINAL) return uji("ulang");
   // 4. a sitting in force (the latest finalised): the result
   if (state.post_status === FINAL || (state as { post_in_force?: string | null }).post_in_force) {
     return { langkah: "HASIL", indeks: 4, ...base, selesai: true };
@@ -315,6 +318,7 @@ export function statusKey(p: Posisi): string {
         case "dikumpulkan": return "siklus.di.penguasaan_dikumpulkan";
         case "waktu_habis": return "siklus.di.penguasaan_waktu_habis";
         case "berakhir": return "siklus.di.penguasaan_berakhir";
+        case "ulang": return "siklus.di.penguasaan_ulang";
         default: return "siklus.di.penguasaan";
       }
     case "HASIL": return "siklus.di.hasil";
@@ -453,6 +457,7 @@ export function barisLangkah(p: Posisi, semuaDibaca: boolean): string | null {
   if (p.langkah === "PENGUASAAN") {
     if (p.penguasaan === "sekali_lagi") return "siklus.kartu.sekali_lagi";
     if (p.penguasaan === "siap" && semuaDibaca) return "siklus.siap.arti";
+    if (p.penguasaan === "ulang") return "siklus.kartu.ulang_dalam_batas";
     return null;
   }
   // AR-C row 5, Daisy R5-A: the map's intro (and the L-46 line) belong to the reading steps only; «Selesai» (HASIL) is
@@ -465,6 +470,23 @@ export function barisLangkah(p: Posisi, semuaDibaca: boolean): string | null {
  * AR-C row 3, Daisy R3-C (02dfed5f): whether the home's card says the chapter's note. In the ended state (berakhir) the
  * card says its heading and _arti only: a not-counted note there suggests something can be resumed. Pure.
  */
+/**
+ * AR-C, L-166 (Sharon's ruling (A), 07:38Z; L166-1 to L166-3): WHETHER AN ATTEMPT LEFT UNDER THE LIMIT IS OFFERED. Only
+ * when the latest Uji Penguasaan is FINALIZED, no approved attempt waits (that has its own path), the database's own
+ * «on offer» answer is yes (`ditawarkan`: assessment_orientation, i.e. may_start; never a count recomputed here), and
+ * the result in force is not a pass (L166-2) and not set aside (TIDAK_DIHITUNG: the teacher resolves it, L166-3).
+ * TANPA_HASIL_RESMI, TIDAK_TENTU and no result yet follow the not-passed rule. Pure.
+ */
+export function bolehUlangDalamBatas(o: { postStatus: string | null | undefined; putusan: Putusan | string | null | undefined; sekaliLagi?: boolean; ditawarkan?: boolean }): boolean {
+  return o.postStatus === FINAL && !o.sekaliLagi && o.ditawarkan === true && perluUlangMenurutPutusan(o.putusan);
+}
+const perluUlangMenurutPutusan = (p: Putusan | string | null | undefined) => p !== "LULUS" && p !== "CAPAI" && p !== "TIDAK_DIHITUNG";
+
+/** AR-C, L-166: whether to ask the database (assessment_orientation) at all: only in bolehUlangDalamBatas's own state. Pure. */
+export function perluCekUlang(state: Pick<CycleState, "post_status" | "post_assignment">, o: { sekaliLagi?: boolean; putusan: Putusan | string | null | undefined }): boolean {
+  return state.post_status === FINAL && Boolean(state.post_assignment) && !o.sekaliLagi && perluUlangMenurutPutusan(o.putusan);
+}
+
 export function catatanTampil<T>(p: Posisi | null | undefined, cat: T | undefined): T | undefined {
   return p?.penguasaan === "berakhir" ? undefined : cat;
 }

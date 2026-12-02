@@ -102,7 +102,9 @@ export const arcC2Tests: SelfTest[] = [
         "adaHasilTertutup does not count a result in force (a closed chapter with a retake open is missed)");
 
       // the test pages still resume the latest begun sitting (the pinned case: the test page resumes attempt 2)
-      c.expect(/sesi=\{sekaliLagi \? null : state\.post_session\}/.test(baca("src/app/belajar/[tugas]/penguasaan/page.tsx")),
+      // RESTATED (AR-C, L-166, Sharon (A) 07:38Z): a new attempt also starts for one left under the limit (ulang), so the
+      // finished sitting is resumed only when neither applies
+      c.expect(/sesi=\{sekaliLagi( \|\| ulang)? \? null : state\.post_session\}/.test(baca("src/app/belajar/[tugas]/penguasaan/page.tsx")),
         "the Uji Penguasaan page no longer resumes the latest begun sitting");
       c.expect(/sesi=\{sekaliLagi \? null : state\.pre_session\}/.test(baca("src/app/belajar/[tugas]/pemetaan/page.tsx")),
         "the Pemetaan Awal page no longer resumes the latest begun sitting");
