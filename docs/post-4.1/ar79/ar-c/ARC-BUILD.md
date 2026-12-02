@@ -420,5 +420,15 @@ Rulings: Sharon (A) 07:38Z with L166-1 to L166-5 and her addendum; the owner via
 - **The full suite with the database:**
   - on `31709243`: 1460 passed, 5 failed. Two were environmental (DR-S14, DR-D02, storage). Three came from 322's own rule and are fixed in round 2 (A1-K01, A1-S05, ARC-C102).
   - on `8cafdd1e`: running (below).
-- **Open before the push:** Daisy's words for `pengerjaan.galat.passed_in_force` (provisional in the copy table, marked); then the one final sha256 of 322 to Sharon (Bob 08:09Z).
+- ~~**Open before the push:** Daisy's words for `pengerjaan.galat.passed_in_force` (provisional in the copy table, marked); then the one final sha256 of 322 to Sharon (Bob 08:09Z).~~ Closed below.
+- **322 applied from empty failed on `8cafdd1e`** (the full run's reset): `izin_belum_dipakai`, a SQL function, read `lulus_berlaku` before it was defined, and a SQL body is checked at creation. A local apply onto the round-1 database had hidden it. Fixed by order only (`8d2df277`). Every full run since resets from empty first and runs only if the reset succeeds.
+- **Full run on `8d2df277` from empty:** 1464 passed, 4 failed. DR-S14 and DR-D02 are storage-api (CI only). ARC-C308 and ARC-C507 pinned the shapes L-166 changed (the home's barisKartu, the chapter's teksBaris): RESTATED with notes in `2b8801da`.
+- **A request still PENDING when the pass lands (round 3).** Three versions crossed: Sharon (a) 08:27Z; Sharon round 3 (b) 08:39Z, Daisy's lapse; Bob 08:51Z (a row kept, uncounted, «Tolak» only). **Bob 08:58Z, ONE answer: (b), as built;** his 08:51Z is withdrawn. Daisy 08:58Z confirms `kesempatan.gugur_lulus_diminta` and withdraws `antrean.sudah_lulus` and `sudah_tidak_menunggu`. The rule:
+  - `percobaan_antrean` (restated from 20270123130000) leaves the request out, so it is not in the queue and not in «Menunggu Anda» (AR-D kind C follows the queue);
+  - `putuskan_percobaan` refuses both approve and decline after a pass (PASSED_IN_FORCE to an examiner, else SITTING_NOT_ALLOWED);
+  - derived: back and decidable once the pass is set aside or corrected to a fail;
+  - the teacher's row reads `kesempatan.gugur_lulus_diminta` for an examiner, «diminta» on null.
+  - Red `2b8801da` (cases 14, 14s, 14g, D322-1; plants: decline left allowed, the queue filter removed), green `618489b1`.
+- **Daisy's PASSED_IN_FORCE staff sentence** (25c00209): red `34e89767`, green `f8ea4b30`. A stale «minta», «Setujui» or «Tolak» shows it to an examiner.
+- **The audit builder's L-166 walk** (`audit/perjalanan/ar-c-l166.mjs` at 0b44fc58): L1–L3 red on ffe87609 (daffb0e6), with the must-nots red by plant; L4 (the lapsed grant, through the product's acts and a governed correction) asked 08:57Z.
 - **Row 7:** no journey change. S21k's prelude sits Eka's remaining attempts by clicks, as the product now offers; the audit builder runs it green first, then red, on the pushed head.
