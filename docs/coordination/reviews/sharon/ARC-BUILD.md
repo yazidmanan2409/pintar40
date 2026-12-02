@@ -1322,6 +1322,21 @@ select p.proname,
     - (c) `selftest/arc-l166-izin.test.ts:226–228`: 14d asserts queue 0, approve and decline refused PASSED_IN_FORCE, and may_start refused PASSED_IN_FORCE. It runs in the suite (:250).
 - **Still open:** 322-G1 (a new sha); Q-322-1; ci green from the API on the final head.
 
+## 322 at a143b3ec, sha 086604ac…: MET in code. Required: ci green from the API (2026-12-02 ~10:30Z)
+- **Read the same way as before:** from empty to 321 on a local Postgres 16, the catalogue, 322 applied, the catalogue again. Only 322 changed between d458de39 and a143b3ec under `supabase/` (+16/−4).
+- **The sha: MET.** Recomputed `086604ace5a10736ba4b210fcf984ce70851cefeb5baa46f067c25e398b8fe95`, equal to the declared one. It supersedes 761693da….
+- **322-G1: MET.**
+  - `minta_percobaan` and `putuskan_percobaan` have exactly their base privileges: authenticated t, anon f, service_role f. **The grant diff from 321 to 322 is now only the two new helpers** (f/f/f, definer).
+  - The DO assert and plant were reported by Second Eye: red 29a7a5a1, green 44d8e1f2.
+  - **The cause, accepted:** under Supabase's default privileges service_role already held both, so the explicit grant looked like no change.
+  - **For staging:** if §3's BEFORE shows `service_exec` **t** for these two (the platform default), the AFTER **f** is this fix, a narrowing, and expected. Any other change still comes to me.
+- **Q-322-1: answered, MET.** It was not intended. The only body change from the previous 322 is `and d.mode = 'POST_TEST'` in `izin_belum_dipakai`'s bound, so a Pemetaan Awal grant no longer lapses at a pass.
+  - Case 10p and its plant were reported red then green.
+  - *Could reasonably have been anticipated:* yes. My 08:15Z term (1) said «the result in force» without naming the mode.
+- **Every other body is identical to the d458de39 build I verified at ~09:55Z.**
+- **The Z-K01 conditions stay MET.** The tests are unchanged under `supabase/`, and Z-UX re-reads them on a143b3ec.
+- **Verdict on 322's code: MET.** **Required: ci green from the API on the final frozen head** (lint and tsc included, and DR-S14 and DR-D02, which run in CI only). The 1466/2 run is the builder's word.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
