@@ -158,3 +158,19 @@
 - The source: `git show 7fa711a5:docs/research/RESEARCH-ASSESSMENT-VISINF-2019.md` §9, on branch `claude/hopeful-turing-43hvpr`. Pete's Indonesian draft is there.
 - The approved English (ACTIVE-GOVERNANCE §5, main): «PINTAR guides people clearly on how to use it, step by step where that helps. On educational decisions, PINTAR may make evidence-based recommendations, each with its basis, the evidence it rests on and its limits. The educator decides, and may set any recommendation aside.»
 - My job: the Indonesian wording.
+
+## Resume here: the pause before the freeze (2 Dec 04:37Z, the owner via Bob)
+
+- **AR-C:** every row's words and screens are PASS (rows 2, 3, 4, 5, 5b and 5c; row 6 words). Nothing is open from me.
+- **On resume, the only AR-C item:** the FINAL PASS on the frozen sha. Read its CI (`gh api …/commits/<sha>/check-runs`) and the journeys green myself. Check the word list once more against its `hle.ts` (`alat/periksa-kata.py` with `arc-harapan.json`).
+- **Carried to AR-H:**
+  - the figure column at 390;
+  - the Atur panel's three stacked forms;
+  - the 320 header height;
+  - the EN time separator;
+  - «Ini yang sedang berjalan hari ini.» above any home card with nothing under way (5b, berakhir, dikumpulkan, waktu habis).
+- **Done today:** the guidance principle in Indonesian (80f570d8, now in ACTIVE-GOVERNANCE §5), and Atur's «Tanpa batas waktu» (row 5c).
+- **After AR-C:**
+  - the state-by-state journey map (knowledge base);
+  - KB-B safeguarding words, with Sharon leading;
+  - AR-G (the «kamu» variant, the carried notes).
