@@ -438,3 +438,21 @@ Rulings: Sharon (A) 07:38Z with L166-1 to L166-5 and her addendum; the owner via
   - **322-G1 (Low), NOT MET → fixed:** `minta_percobaan` and `putuskan_percobaan` had been granted to service_role, where their bases (20270121210000, 20270114100000) grant authenticated only. The local database had shown service_role holding them by Supabase's default privileges, which is why it was missed. Now authenticated only, service_role revoked by name, DO-asserted, with a plant. Red `29a7a5a1`, green `44d8e1f2`. `may_start_assessment` and `daftar_pengerjaan` keep their bases' service_role (checked against 20270121210000 and 20270128170000).
   - **Q-322-1 → the bound is the Uji Penguasaan's alone:** a grant on another mode's assignment of the chapter (a Pemetaan Awal) had lapsed while the Uji Penguasaan pass was in force. Case 10p builds one in the transaction: red `true|false`, green `true|true`, plant «the bound for every mode». `izin_belum_dipakai` now requires `d.mode = 'POST_TEST'`; DO-asserted.
 - **Full run from empty on `44d8e1f2`: 1466 passed, 2 failed** (DR-S14, DR-D02: storage-api, CI only). **Migration 322 sha256 `086604ace5a10736ba4b210fcf984ce70851cefeb5baa46f067c25e398b8fe95`** (supersedes 761693da…).
+
+## Row 7 green on d458de39 (09:41–10:10Z): three harness faults against L-166, fixed in `7df58a5b`; the journey swept (Bob 10:19Z)
+
+- **The run:** PASS 80, FAIL 3 (S21d, S21k, S26b), BLOCKED 3 (S21l and S21m after S21k; BD11, no Firefox/WebKit). The audit builder diagnosed each (10:18Z); Bob ruled S21d and S26b part of AR-C (journeys L-166 changes).
+- **S21d:** «Apa berikutnya» now counts L-166's `[data-ulang-dalam-batas]` block as a way on and asserts its line exactly («Kesempatan ke-2 dari 2 dapat dikerjakan.»). RESTATED: the home says that line and never «Selesai · Belum lulus» for the chapter (1 of 2, not passed, the chapter is back on its Uji Penguasaan step). On red (main) it fails: the product difference.
+- **S21k:** `tungguStatus(query, expected)` polls the record after «Kirim permintaan» (PENDING) and «Setujui» (APPROVED), before the shot and before the context closes. The 10:02Z approval had been cut off while «Menyimpan…».
+- **S26b:** RESTATED to what it proves: Budi reads Kelas 1A's «Lihat bukti» before the change, and Sari's after it shows exactly the same percentages, in order. Was the plan's `HARAP.paham`, which row 7's own sittings now move.
+- **The sweep of audit/journey.mjs** for assertions L-166 or 322 affects (attempt counts, «Selesai» and «Tidak ada lagi yang menunggu», class and school figures, retake offers and requests, a passed learner's request). Each site, and why it stands:
+  - S21 (first sittings, «Mulai Uji Penguasaan» at ~1660): first attempts; passed on d458de39.
+  - S21f (~1902, Budi's «Tidak ada lagi yang menunggu»): passed on d458de39, which carries L-166, so nothing is on offer to him.
+  - «Minta membaca lagi» (~2566–2665): lesson reviews, not attempts; passed.
+  - The class figures `HARAP.paham` / `HARAP.naik` (~2431, ~2694): read before row 7; passed. After row 7 only S26b read them (fixed).
+  - S21l/S21m (row 7): ordinals read from her finished count; first run on L-166 code is this one. After them her limit plus the grant is used, so L-166 offers nothing.
+  - S25 (~4001): her sittings' class is «Kelas 1A» (row 7's sittings are all there, before the move); «Mengumpulkan n/m» is 1A's after she left.
+  - S27 (~4742): sittings recorded in 1A > 0.
+  - S24, S26, S26c–f, S27h, S27v: no attempt count or moved figure.
+  - No step makes a request for a passed learner (row 7's learner is below the target).
+- node --check OK; eslint: only the pre-existing warning (line 60). Pushed `7df58a5b` at 10:19Z; this record follows it.
