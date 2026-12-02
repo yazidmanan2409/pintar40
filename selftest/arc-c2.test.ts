@@ -377,7 +377,8 @@ export const arcC2Tests: SelfTest[] = [
       for (const [k, id, en] of [
         ["mengajar.murid1.tujuan_arti_dihitung",
           "Dari Uji Penguasaan murid ini di kelas ini yang dihitung: tujuan yang belum tercapai, termasuk tujuan dari soal penting yang belum tepat. Ini yang perlu dipelajari lagi, bukan penilaian atas muridnya.",
-          "From this learner's Mastery Checks in this class that count: the objectives not reached yet, including those from important questions not right yet. This is what to study again, not a judgement of the learner."],
+          // Daisy's EN correction (ARC-KATA c8a39229): the glossary's EN word is «student» (kata-terlarang AR-G learner-en)
+          "From this student's Mastery Checks in this class that count: the objectives not reached yet, including those from important questions not right yet. This is what to study again, not a judgement of the student."],
         ["mengajar.murid1.tujuan_tidak_dihitung",
           "Belum ada Uji Penguasaan yang dihitung di kelas ini, jadi belum ada tujuan yang dapat ditunjukkan.",
           "No Mastery Check in this class counts yet, so there are no objectives to show."]] as const) {
