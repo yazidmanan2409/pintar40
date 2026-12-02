@@ -94,4 +94,6 @@ Why one function and not per-page counts: C-4 recurred three times because each 
 - Kind F's row: `menunggu.integritas` «{n} catatan integritas menunggu tinjauan Anda» / «{n} integrity notes waiting for your review». It is a count and names no learner. `studio.integritas.kosong` shows only when it is 0. Whether it appears on /pimpinan is Sharon's to confirm.
 - R-2: «berjalan» is the one listing. The class row keeps the count, with «Lihat murid yang belum mengumpulkan» as its action. A Uji Cepat has no second «dibuka», but it still carries «jadwal ditutup …» or «tanpa jadwal tutup».
 
-**Open before code:** Sharon to confirm F's row on /pimpinan (Daisy's question). Code starts on ar79/ar-d from main once AR-C has merged.
+~~**Open before code:** Sharon to confirm F's row on /pimpinan (Daisy's question).~~ **Sharon (06:54Z): yes, F's row goes on /pimpinan Bagian A too.** It is counted per reader on `boleh_atas_sesi(CAN_REVIEW_INTEGRITY)` only, so a leader without the capability gets no row. **Condition:** Studio and Bagian A read the same `menunggu_saya()` row, with no second count, and never show a reason.
+
+Code starts on ar79/ar-d from main once AR-C has merged.
