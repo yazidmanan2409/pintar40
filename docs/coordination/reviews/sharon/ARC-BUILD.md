@@ -1120,7 +1120,7 @@ select p.proname,
 - **(e) The governed reset or reassessment route:** if one exists or is added, it must create its sitting through a grant (a) or through its own authorised path. **No such route is created in 322, and none is invented here.** Anything else is the owner's.
 - **Not caught by design:**
   - **PRE_TEST:** no verdict, unchanged;
-  - **non-certifying Uji Penguasaan:** unchanged in 322. The owner's rule names passing a certifying assessment. Whether a non-certifying «target met» also blocks is **a question for Bob to put to the owner**, and is not built.
+  - **non-certifying Uji Penguasaan:** unchanged in 322. The owner's rule names passing a certifying assessment. ~~Whether a non-certifying «target met» also blocks is **a question for Bob to put to the owner**, and is not built.~~ *(Answered by the owner at 07:42Z, ACTIVE-GOVERNANCE §5: non-certifying practice stays available, so it does **not** block. Pinned by case 7a.)*
 
 **4 · Red first (db, rolled back, as the learner) and plants**
 - **Cases:**
@@ -1130,7 +1130,7 @@ select p.proname,
   4. case 2 with the pass set aside (an override row) → ok within the limit;
   5. a key correction flipping pass → fail → ok; fail → pass → refused;
   6. a passed sitting in an `is_synthetic` school → refused; a non-official passed sitting in a real school → ok;
-  7. non-certifying passed → unchanged; PRE_TEST → unchanged;
+  7. ~~non-certifying passed → unchanged; PRE_TEST → unchanged;~~ *(Restated ~08:20Z, after the owner's decision of 07:42Z, ACTIVE-GOVERNANCE §5: «non-certifying practice remain[s] available». The question is answered.)* **7a.** A **non-certifying Uji Penguasaan with target met still starts** (`ok`; no PASSED_IN_FORCE): this pins the certifying-only boundary. **7b.** PRE_TEST is unchanged.
   8. a pass at 2 of 2 → the reason is `PASSED_IN_FORCE`, not `ATTEMPT_LIMIT_REACHED`;
   9. the `lulus_berlaku` ≡ `session_outcome.lulus` equality.
 - **Plants**, each caught:
