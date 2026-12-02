@@ -383,3 +383,16 @@ L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), f
   - **Outside journey.mjs:** audit/siap-jalan.mjs:182 asserts «di bawah target» is ABSENT from the dean's report cells, which is unaffected. It is not in audit-journeys.
   - No other assertion found.
 - **Loop (Bob 06:43Z):** the audit builder runs green on the new head first, as the shakedown. Only once green passes do they run red once on main, expected to fail at S21k for the product reason and at S22b for AR-C's words.
+
+## Row 7 green on ffe87609 (audit builder, 06:56–07:25Z): not clean, and a product finding under it
+
+- **The tally:** PASS 82, FAIL 1, BLOCKED 3. **S22b PASSES** with the exact AR-C line. BD11 is BLOCKED for its environment reason; S21l and S21m are BLOCKED after S21k.
+- **S21k FAIL in the new prelude:** «getByRole('button', { name: 'Mulai Uji Penguasaan' })» timed out on /penguasaan. Eka had 1 of 2 attempts used (attempt_limit 2).
+- **The cause, read in code (and the same on main, so not an AR-C change):**
+  - `src/app/belajar/[tugas]/penguasaan/page.tsx` redirects to /hasil whenever the latest sitting is FINALIZED and `percobaan_saya` is false.
+  - `percobaan_saya` is true only for an APPROVED, unused attempt_request (20270114100000).
+  - `tindakanUntuk` offers the teacher «minta» only once `percobaan_terpakai >= batas_percobaan`.
+  - The result page says only «hasil.ulang_boleh» («Tanyakan kepada guru Anda kapan dapat mengulang»).
+  - `posisi` gives HASIL after a FINALIZED sitting, so nothing offers a start either.
+- **So the second attempt within the limit has no path at all:** not for the learner (redirected), and not for the teacher (no act until the attempts are used up). The database's start rule appears to count attempts against the limit plus approved grants (`percobaan_izin_jumlah`), so it would accept the start. Only the screens close it. This is a **finding, pre-existing, not AR-C's**, and it blocks row 7's precondition through the product.
+- **No harness change:** there is no product path to follow, and Sharon's conditions rule out SQL writes. The decision goes to Bob, Sharon and Daisy (below).
