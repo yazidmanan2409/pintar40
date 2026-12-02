@@ -1001,3 +1001,26 @@ Not a redirect. The page renders its own short state, with the chapter's heading
 - It's used in the same places as `kesempatan_tersedia`. It never appears after a pass.
 
 **PERSON_SUSPENDED:** agreed, no learner words, provided suspending a learner also ends their live sessions. If a signed-in learner could still reach a start after being suspended, it should end the session and land on the sign-in page's existing line. It shouldn't name the suspension mid-assessment. That's Sharon's to confirm, since it touches what the learner is told about their own status.
+
+### A pass while holding an approved, unused extra attempt (Second Eye 08:12Z), 2 Dec 08:20Z
+
+**When it happens:** only one path is realistic. The last attempt is handed in and its result isn't out yet (for example, essays being marked). The teacher asks for an extra attempt, expecting a «Belum lulus», and the approver agrees. Then the result comes back «Lulus». The grant was made for a failure that didn't happen.
+
+**My recommendation from the experience side: (ii).** A pass lapses an unused grant, with a reason, and the approver is told. Sharon and Bob rule.
+- **The ten-year-old:** «Lulus.» followed by «Kesempatan berikutnya sudah disetujui.» reads as «you have to do it again». One screen would say two contrary things (H-PRINSIP §4).
+- **The owner's rule:** a retake after a pass would be voluntary, which is exactly what the 07:43Z decision ends.
+- **Sharon's condition is still met:** the approver's decision isn't *silently* cancelled. It lapses visibly, with a reason, and the approver is told.
+
+**Words for (ii):**
+
+| Key | ID | EN | Where |
+|---|---|---|---|
+| New `kesempatan.gugur_lulus` | «Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.» | «No longer needed: the student passed before using this extra attempt.» | The grant's row on the approver's and the teacher's pages, in place of «disetujui» |
+
+- **The learner sees nothing about it.** Their screens are exactly the passed state, (a) and (b).
+- **The approver is told on the row itself.** «Menunggu Anda» doesn't count it, because nothing waits.
+- **Sharon to confirm** that the row discloses nothing beyond what the approver already holds. It names no result figure, only that the learner passed, which the approver can already see.
+
+**If (i) is ruled instead** (the exception stays): I can't write the learner's line until one fact is fixed. If the learner takes that attempt and it comes back «Belum lulus», which result stands? Any line has to say it truthfully, and without that fact any line risks a broken promise. Until then, the interim build of (i) shows the learner only `hasil.ulang_disetujui`, never the (a) state, exactly as Second Eye proposes. I'll judge that as provisional, not PASS.
+
+**The stale tab:** no line before it. A refused start shows the same (a) state, and focus moves to its heading. A line like «Halaman ini sudah berubah» would explain the machinery, not the learner's situation, and the heading already does that.
