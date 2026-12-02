@@ -862,3 +862,22 @@ The recapture goes to the audit builder via Bob. I'll judge it when it lands.
 - **The EN of `mengajar.murid1.tujuan_arti_dihitung`** says «From this learner's Mastery Checks …». The glossary's EN word is **«student»** (TINJAUAN §2 L-21; rule `learner-en`). My error.
 - **Corrected EN:** «From this student's Mastery Checks in this class that count: the objectives not reached yet, including those from important questions not right yet. This is what to study again, not a judgement of the student.»
 - The ID is unchanged. `arc-harapan.json` gains the key.
+
+## Prepared, not sent: the possible dead end at 1 of 2 attempts (Bob 07:33Z, facts pending), 2 Dec 07:40Z
+
+**The question:** a not-passed learner with 1 of 2 attempts used may have no way to the next one. My answer depends on which fact Second Eye finds.
+
+**(a) If an attempt within the limit is the learner's to start** (no approval needed):
+- The same surfaces as an approved retake (§5) offer it: the home's top card, the chapter panel, «Apa berikutnya» and the result page.
+- **Words:**
+  - card line: `siklus.kartu.sekali_lagi` «Uji Penguasaan dapat dikerjakan sekali lagi.», which already exists and is true for the last allowed attempt. Where more than one remains, a new `siklus.kartu.kesempatan_tersedia`: «Kesempatan ke-{n} dari {batas} dapat dikerjakan.» / «Attempt {n} of {batas} can be taken.»
+  - the action: `siklus.aksi.penguasaan` «Mulai Uji Penguasaan».
+  - on the result page, in place of `hasil.ulang_boleh`, which tells the learner to ask the teacher and would then be false: `hasil.ulang_tersedia` «Kesempatan berikutnya sudah tersedia.» / «Your next attempt is available.», with «Mulai Uji Penguasaan».
+  - `siklus.habis` never shows while an attempt is available.
+
+**(b) If the school's rule means the teacher opens each retake:**
+- Then the dead end is the teacher's side. The teacher must be able to open the next attempt while one remains within the limit.
+- The learner's `hasil.ulang_boleh` («… Tanyakan kepada guru Anda kapan dapat mengulang.») is then true and stays.
+- The teacher's row shows the act in «Atur». The words follow when the act exists.
+
+**Either way:** a learner is never left with a result page that names a next step nobody can take.
