@@ -839,3 +839,14 @@ Bob paces the work. The usage allowance is shared by every session.
   - **Crossed record, to settle on resume:** Second Eye lists Sharon's /peta D5-1 ruling as still open, while Sharon reports it RULED at 20:30Z (source pins plus the chapter page at runtime). Bob tells Second Eye on resume.
 - **23:10Z: Sharon, before stopping: AR-C row 5b and R5-C are MET on code** at fc737b76; **C-R5-1 is closed on code.** **Migration 321** (20270128180000, sha256 c800f2106c129abb0a9034212c47b1004483c9a28a5089ee8f6a228b9563e301) joins the AR-C staging set (319, 320, 321): add session_outcome to the catalogue query; the expected BEFORE and AFTER values are in ARC-BUILD.md. /peta is already ruled. Sharon's branch head is the commit after 9be9226a, with a clean tree. **Row 5 now waits only on Daisy's recapture and PASS.**
 - **23:13Z: Second Eye, a record-only commit:** ar79/ar-c at **1d8978db** (code head 4fd511c4 unchanged). It records Sharon's 23:10Z verdict and corrects the /peta line, which was already ruled. **The crossed record is settled.** All four are paused; the driver is disabled until the owner resumes.
+
+### 2 Dec 2026, resumed on the owner's instruction (00:48Z, 07:48 WIB): «resume, and control the pace»
+- **Nothing moved while paused:** main 5cbf08cf; ar79/ar-c 1d8978db (code 4fd511c4); audit-79-world 80edfce2.
+- **Pace, set by Bob:** one task per person, reported when done; no full local run unless code changes; no CI dispatch until Bob calls the freeze; one KB PR at a time; a finding is fixed red first before anything new starts.
+- **Assigned now:**
+  - **Second Eye:** the row 5 recapture at 390 and 320, including row 5b's two states.
+  - **Daisy:** judge it. While she waits, the Indonesian wording of the guidance principle.
+  - **The audit builder (in parallel, independent):** finish the freeze-walk checks (C1, C1-approved, C2/R-1, C6, C5), each shown red.
+  - **Sharon:** one staging checklist for 319, 320 and 321.
+- **Then, in order:** F §2 (Second Eye with the audit builder), row 7 with Sharon's review, the pre-settle checklist, «settled», the walk, merge, and staging under §2. After that: the gap-2 re-run from zero, and the next KB consolidation.
+- The driver is re-enabled (next run 02:48Z).
