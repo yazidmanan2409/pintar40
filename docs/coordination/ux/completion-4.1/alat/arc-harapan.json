@@ -152,6 +152,10 @@
     "pengerjaan.waktu_habis_kirim": [
       "Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka.",
       "Time is up. Your answers are being sent. Keep this page open."
+    ],
+    "mengajar.murid1.tujuan_arti_dihitung": [
+      "Dari Uji Penguasaan murid ini di kelas ini yang dihitung: tujuan yang belum tercapai, termasuk tujuan dari soal penting yang belum tepat. Ini yang perlu dipelajari lagi, bukan penilaian atas muridnya.",
+      "From this student's Mastery Checks in this class that count: the objectives not reached yet, including those from important questions not right yet. This is what to study again, not a judgement of the student."
     ]
   },
   "catatan": "The split verdict keys (siklus.putusan.*) and siklus.target.lanjut_belum's two variants are checked by reading, because their key names are the builder's."

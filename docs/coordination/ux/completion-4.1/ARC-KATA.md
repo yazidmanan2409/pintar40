@@ -856,3 +856,9 @@ The recapture goes to the audit builder via Bob. I'll judge it when it lands.
 - **Carried to AR-H, not blocking:** «Ini yang sedang berjalan hari ini.» still shows above the 5b card. Agreed reading 2 isn't built.
   - The same line also sat above the «sudah berakhir» card in row 3, which I passed.
   - So the right fix is one rule for every home state with nothing under way (5b, berakhir, dikumpulkan, waktu habis), made once in AR-H, rather than one state now.
+
+## A correction to my own R2-B wording (found by kata-terlarang's AR-G rule), 2 Dec 06:40Z
+
+- **The EN of `mengajar.murid1.tujuan_arti_dihitung`** says «From this learner's Mastery Checks …». The glossary's EN word is **«student»** (TINJAUAN §2 L-21; rule `learner-en`). My error.
+- **Corrected EN:** «From this student's Mastery Checks in this class that count: the objectives not reached yet, including those from important questions not right yet. This is what to study again, not a judgement of the student.»
+- The ID is unchanged. `arc-harapan.json` gains the key.
