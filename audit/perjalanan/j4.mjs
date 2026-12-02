@@ -130,7 +130,8 @@ function orang(j, D) {
 
 const hasil = [];
 if (CABANG) process.exit(await cabang());
-if (AR_C && AR_C_SAJA === "jam") process.exit(await jamArc());
+const SAJA_C = new Set(AR_C_SAJA.split(",").filter(Boolean));
+if (AR_C && SAJA_C.size) { let m = 0; if (SAJA_C.has("jam")) m |= await jamArc(); if (SAJA_C.has("waktu")) m |= await waktuArc(); if (SAJA_C.has("akhir")) m |= await akhirArc(); process.exit(m ? 1 : 0); }
 
 for (const lebar of LEBAR) {
   muatUlang();
@@ -198,7 +199,7 @@ for (const lebar of LEBAR) {
 
   hasil.push(await j.selesai());
 }
-if (AR_C) { const m = await jamArc(); if (m) process.exit(m); }
+if (AR_C) { const m = (await jamArc()) | (await waktuArc()) | (await akhirArc()); if (m) process.exit(1); }
 process.exit(ringkas("j4", hasil));
 
 /** AR-C G3, per width on a fresh world (returns non-zero when anything is red, or the walk failed) */
@@ -244,6 +245,62 @@ async function jamArc() {
     console.log(`AR-C G3 ${lebar}: ${P.merah() ? `${P.merah()} MERAH` : "semua HIJAU"} (${join(j.out, "ar-c.jsonl")})`);
   }
   const r = ringkas("j4-arc-jam", hasilJ);
+  return merahAR ? 1 : r;
+}
+
+/** AR-C C6, the teacher's «Atur»: «Tambah waktu» on the timed sitting (the world as loaded), never on the untimed one
+ *  (fixture w9-tanpa-batas); one fresh world per width */
+async function waktuArc() {
+  let merahAR = 0; const hasilJ = [];
+  for (const lebar of LEBAR) {
+    muatUlang();
+    const D = dunia();
+    const j = await jalan({ perjalanan: "j4-arc-waktu", lebar, zona: "WIB", nama: "guru 8A",
+      label: ["keadaan fiksasi: pengerjaan tanpa batas waktu (dibuat melewati penjaga hari ini), di langkah W2"] });
+    const O = orang(j, D);
+    const P = pemeriksaC(j);
+    await j.langkah("W1", "the teacher's «Atur» for Galih's timed sitting: «Tambah waktu»", async ({ data }) => {
+      await j.page.goto(`${APP}/masuk`);
+      await pilihBahasa(j);
+      await masukEmail(j, O.guru);
+      data("AR-C C6 timed", await P.c6Waktu(O.K, O.UP, O.galih.nama, true, "W1 the timed sitting"));
+    });
+    await j.langkah("W2", "the same sitting made untimed (fixture w9-tanpa-batas): no «Tambah waktu»", async ({ data }) => {
+      fiksasi("w9-tanpa-batas");
+      data("deadline_null", j.baca(`select (authoritative_deadline is null)::text from public.assessment_sessions where id = '${D["w9.sesi"]}'`));
+      data("AR-C C6 untimed", await P.c6Waktu(O.K, O.UP, O.galih.nama, false, "W2 the untimed sitting"));
+      await keluar(j);
+    });
+    hasilJ.push(await j.selesai());
+    merahAR += P.merah();
+    console.log(`AR-C C6 waktu ${lebar}: ${P.merah() ? `${P.merah()} MERAH` : "semua HIJAU"} (${join(j.out, "ar-c.jsonl")})`);
+  }
+  const r = ringkas("j4-arc-waktu", hasilJ);
+  return merahAR ? 1 : r;
+}
+
+/** AR-C C6, the learner told how and when it ended: the teacher ends Galih's sitting scored, then his result page */
+async function akhirArc() {
+  let merahAR = 0; const hasilJ = [];
+  for (const lebar of LEBAR) {
+    muatUlang();
+    const D = dunia();
+    const j = await jalan({ perjalanan: "j4-arc-akhir", lebar, zona: "WIB", nama: "Galih · guru 8A" });
+    const O = orang(j, D);
+    const P = pemeriksaC(j);
+    await j.langkah("A1", "the teacher ends it, scored; Galih's result page says how and when", async (c) => {
+      await j.page.goto(`${APP}/masuk`);
+      await pilihBahasa(j);
+      await O.akhiri(c.rec, c.foto, c.data, /^(Dinilai|Scored)/i, /^(Akhiri dan nilai|End and score)$/i, "Waktu pelajaran habis; jawaban yang ada dinilai.");
+      await masukEmail(j, O.galih);
+      c.data("AR-C C6 ended", await P.c6Akhir(O.T, "A1 ended by the teacher, scored"));
+      await keluar(j);
+    });
+    hasilJ.push(await j.selesai());
+    merahAR += P.merah();
+    console.log(`AR-C C6 akhir ${lebar}: ${P.merah() ? `${P.merah()} MERAH` : "semua HIJAU"} (${join(j.out, "ar-c.jsonl")})`);
+  }
+  const r = ringkas("j4-arc-akhir", hasilJ);
   return merahAR ? 1 : r;
 }
 

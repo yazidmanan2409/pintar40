@@ -16,6 +16,7 @@
 //      every question right: «Lulus.», and the certificate
 // Branches (AUDIT_CABANG=1, 1280): W7 (the retake begun, then ended not counted: fiksasi w7a, w7b) and W8 (the gate
 // unreadable: fiksasi w8), each seen by the learner, the teacher and the approver.
+import { AKTIF as AR_C, pemeriksa as pemeriksaC } from "./ar-c-periksa.mjs";   // AUDIT_AR_C=1: AR-C's C1, C1-approved, C2, C5
 import { APP, dunia, jalan, lewatiTur, kerjakan, kunciBab, pilihBahasa, ringkas, masukEmail, muatUlang, keluar, BAHASA, LEBAR } from "./lib.mjs";
 
 const LABEL = ["bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)"];
@@ -100,6 +101,7 @@ function permukaan(j, D) {
 }
 
 const hasil = [];
+let merahAR = 0;
 if (CABANG) process.exit(await cabang());
 
 for (const lebar of LEBAR) {
@@ -109,6 +111,11 @@ for (const lebar of LEBAR) {
   const { page } = j;
   const P = permukaan(j, D);
   const kunci = kunciBab(D["j3.bab"].kursus);
+  const C = AR_C ? pemeriksaC(j) : null;
+  const terbuka = () => j.baca(`select coalesce(string_agg(s.id::text || '|' || (select count(distinct r.presented_item_id) from public.responses r where r.session_id = s.id), ','), '')
+    from public.assessment_sessions s join public.assessment_definitions d on d.id = s.assessment_definition_id
+    where s.person_id = '${P.sinta.person}' and d.mode = 'POST_TEST' and s.status in ('CREATED', 'IN_PROGRESS', 'PAUSED')`);
+  let terbukaL5 = "";
   const sesi = () => j.baca(`select coalesce(string_agg(s.status::text || coalesce(' ' || r.mastery || ' gate ' || coalesce(r.safety_gate_passed::text, 'null'), ''), '; ' order by s.created_at), 'none')
     from public.assessment_sessions s join public.assessment_definitions d on d.id = s.assessment_definition_id
     left join public.assessment_results r on r.session_id = s.id and r.supersedes_result_id is null
@@ -119,6 +126,13 @@ for (const lebar of LEBAR) {
     await pilihBahasa(j);
     await P.murid(foto, data, "");
     data("sittings", sesi());
+    if (C) {   // AR-C: C2 (R-1) on her home, C5 beside her certifying «Belum lulus»
+      await masukEmail(j, P.sinta);
+      await page.goto(`${APP}/belajar`);
+      data("AR-C C2", await C.c2("L1 Sinta, certifying «Belum lulus»"));
+      data("AR-C C5", await C.c5(P.T, { sertifikasi: true, lulus: false }, "L1 Sinta, certifying «Belum lulus»"));
+      await keluar(j);
+    }
   });
 
   await j.langkah("L2", "the teacher: the gate on Sinta's page, and «Minta membaca lagi»", async ({ rec, foto, data }) => {
@@ -149,12 +163,23 @@ for (const lebar of LEBAR) {
 
   await j.langkah("L5", "while the retake is open: the learner's and the teacher's lines", async ({ rec, foto, data }) => {
     await masukEmail(j, P.sinta);
+    if (C) data("AR-C C1-approved", await C.c1Disetujui(P.T, "L5 the retake approved, not begun"));
     await page.goto(`${APP}/belajar/${P.T}/penguasaan`);
     await foto("ulang-ditawarkan");
     rec.tab += await j.tekan(page.getByRole("button", { name: /^(Mulai|Start)/i }).first(), 150);
     data("answered_then_left", await kerjakan(j, kunci, rec, foto, "ulang", /^(Kumpulkan|Submit)/i, {}, 2));
     data("sittings", sesi());
     await keluar(j);
+    terbukaL5 = terbuka();
+    data("open_sitting", terbukaL5);
+    if (C) {   // AR-C C1: the result in force while the retake is open, the learner's and the teacher's
+      await masukEmail(j, P.sinta);
+      data("AR-C C1", await C.c1Berjalan(P.T, P.K, D["j3.bab"].up, P.sinta.nama, "L5 the retake open (2 answered)"));
+      await keluar(j);
+      await masukEmail(j, P.guru);
+      data("AR-C C1-guru", await C.c1Guru(P.K, P.sinta.person, P.sinta.nama, "L5 the retake open"));
+      await keluar(j);
+    }
     await P.murid(foto, data, "berjalan-");
     await P.guruLihat(rec, foto, data, "berjalan-");
   });
@@ -195,6 +220,10 @@ for (const lebar of LEBAR) {
     const sini = page.getByRole("button", { name: /Lanjutkan di sini|Continue here/i }).first();
     if (await sini.isVisible().catch(() => false)) { amati("«Lanjutkan di sini?» asked"); rec.tab += await j.tekan(sini, 60); }
     await foto("ulang-dilanjutkan");
+    if (C) {   // AR-C C1 resumed: the same open sitting, its answers kept
+      const [id, n] = (terbuka().split(",")[0] ?? "").split("|");
+      data("AR-C C1-lanjut", C.c1Lanjut(terbukaL5.split("|")[0], id, Number(n ?? 0), "L6 the retake resumed"));
+    }
     data("answered", await kerjakan(j, kunci, rec, foto, "ulang-akhir", /^(Kumpulkan|Submit)/i));
     if (!new URL(page.url()).pathname.endsWith("/hasil")) await page.goto(`${APP}/belajar/${P.T}/hasil`);
     await page.waitForLoadState("networkidle").catch(() => {});
@@ -208,6 +237,7 @@ for (const lebar of LEBAR) {
     await foto("sertifikat");
     data("certificate", j.baca(`select coalesce(string_agg(c.status::text, ','), 'none') from public.certificates c
       join public.assessment_sessions s on s.id = c.session_id where s.person_id = '${P.sinta.person}'`));
+    if (C) data("AR-C C5 after", await C.c5(P.T, { sertifikasi: true, lulus: true }, "L6 Sinta, certifying «Lulus»"));
     await keluar(j);
     await P.guruLihat(rec, foto, data, "akhir-");
     amati(`learner: ${rec.data.verdict}; certificate: ${rec.data.certificate}`);
@@ -215,8 +245,9 @@ for (const lebar of LEBAR) {
   });
 
   hasil.push(await j.selesai());
+  if (C) { merahAR += C.merah(); console.log(`AR-C ${lebar}: ${C.merah() ? `${C.merah()} MERAH` : "semua HIJAU"} (${join(j.out, "ar-c.jsonl")})`); }
 }
-process.exit(ringkas("j3", hasil));
+{ const r = ringkas("j3", hasil); process.exit(merahAR ? 1 : r); }
 
 async function cabang() {
   const hasilC = [];
