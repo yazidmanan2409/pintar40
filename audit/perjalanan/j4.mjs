@@ -256,19 +256,23 @@ async function waktuArc() {
     muatUlang();
     const D = dunia();
     const j = await jalan({ perjalanan: "j4-arc-waktu", lebar, zona: "WIB", nama: "guru 8A",
-      label: ["keadaan fiksasi: pengerjaan tanpa batas waktu (dibuat melewati penjaga hari ini), di langkah W2"] });
+      label: ["keadaan fiksasi: pengerjaan tanpa batas waktu (dibuat melewati penjaga hari ini), W2 dengan jadwal ditutup, W3 tanpa"] });
     const O = orang(j, D);
     const P = pemeriksaC(j);
     await j.langkah("W1", "the teacher's «Atur» for Galih's timed sitting: «Tambah waktu»", async ({ data }) => {
       await j.page.goto(`${APP}/masuk`);
       await pilihBahasa(j);
       await masukEmail(j, O.guru);
-      data("AR-C C6 timed", await P.c6Waktu(O.K, O.UP, O.galih.nama, true, "W1 the timed sitting"));
+      data("AR-C C6 timed", await P.c6Waktu(O.K, O.UP, O.galih.nama, "berbatas", "W1 the timed sitting"));
     });
-    await j.langkah("W2", "the same sitting made untimed (fixture w9-tanpa-batas): no «Tambah waktu»", async ({ data }) => {
+    await j.langkah("W2", "untimed with the schedule's close kept (fixture w9-tanpa-batas-tutup): atur.tanpa_batas, no «Tambah waktu»", async ({ data }) => {
+      fiksasi("w9-tanpa-batas-tutup");
+      data("AR-C C6 untimed with a close", await P.c6Waktu(O.K, O.UP, O.galih.nama, "tanpa-dengan-tutup", "W2 untimed, with a close"));
+    });
+    await j.langkah("W3", "untimed with no close (fixture w9-tanpa-batas): «Tanpa batas waktu» alone, no «Tambah waktu»", async ({ data }) => {
       fiksasi("w9-tanpa-batas");
-      data("deadline_null", j.baca(`select (authoritative_deadline is null)::text from public.assessment_sessions where id = '${D["w9.sesi"]}'`));
-      data("AR-C C6 untimed", await P.c6Waktu(O.K, O.UP, O.galih.nama, false, "W2 the untimed sitting"));
+      data("deadline_and_close_null", j.baca(`select (x.authoritative_deadline is null and a.closes_at is null)::text from public.assessment_sessions x join public.assessment_assignments a on a.id = x.assessment_assignment_id where x.id = '${D["w9.sesi"]}'`));
+      data("AR-C C6 untimed no close", await P.c6Waktu(O.K, O.UP, O.galih.nama, "tanpa-tutup", "W3 untimed, no close"));
       await keluar(j);
     });
     hasilJ.push(await j.selesai());

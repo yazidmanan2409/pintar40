@@ -22,7 +22,8 @@
 //       (map.tier.KUAT) appears; beside a certifying «Lulus» no Pemetaan Awal block at all; with neither block, map.kosong
 //   C6  «how this sitting ends» (L-47, L-118, L-119; J4): after the teacher ends it, the result page says so with a time
 //       (hasil.diakhiri_guru) and no raw minute count; the teacher's «Atur» offers «Tambah waktu» on a timed sitting and
-//       never on an untimed one (fixture w9-tanpa-batas; atur.tanpa_batas recorded, drawn only with a schedule close)
+//       never on an untimed one; row 5c (Daisy 1367341f): untimed with no close says atur.tanpa_batas_polos «Tanpa batas
+//       waktu» (fixture w9-tanpa-batas), untimed with a close atur.tanpa_batas (fixture w9-tanpa-batas-tutup)
 // The words are read from the screen (hle.ts at ar79/ar-c 1d8978db, ID and EN), never from a CSS class alone.
 //
 // THE PLANTS (each check seen red before it counts; Bob 00:48Z): AUDIT_AR_C_TANAM=c1,c1ok,c1lanjut,c2,c5,c6 (any subset) alters
@@ -204,22 +205,27 @@ export function pemeriksa(j) {
     const menit = /\b\d+\s*(menit|minutes?)\b/i.test(t);
     return nyatakan("C6-akhir", titik, kapan && !menit, { diakhiri_dengan_waktu: kapan, menit_mentah: menit, ditanam: TANAM.has("c6"), teks: t.slice(0, 300) });
   }
-  /** C6: the teacher's «Atur» for the learner; berbatas: whether the sitting is timed (the record) */
-  async function c6Waktu(K, UP, nama, berbatas, titik) {
+  /** C6: the teacher's «Atur» for the learner. jenis: "berbatas" (timed: «Tambah waktu»), "tanpa-tutup" (untimed, no
+   *  schedule close: atur.tanpa_batas_polos «Tanpa batas waktu» alone; row 5c, Daisy 1367341f) or "tanpa-dengan-tutup"
+   *  (untimed with a close: atur.tanpa_batas «Tanpa batas waktu · jadwal ditutup …»). Neither untimed case shows
+   *  «Tambah waktu». */
+  async function c6Waktu(K, UP, nama, jenis, titik) {
     await page.goto(`${APP}/mengajar/${K}/siapa?penugasan=${UP}`); await tunggu();
     const atur = page.getByRole("link", { name: new RegExp(`^(Atur|Manage)\\s*·\\s*${nama}`) }).first();
     if (await atur.count()) { await atur.click(); await tunggu(); }
+    const berbatas = jenis === "berbatas";
     // the plant: on a timed sitting «Tambah waktu» taken away; on an untimed one a «Tambah waktu» button put in
     await tanam("c6", (bt) => { const m = document.querySelector("main");
       if (bt) { for (const e of m.querySelectorAll("*")) if (/^(Tambah waktu|Add time)$/i.test(e.textContent.trim()) && e.children.length === 0) e.textContent = "Ubah"; }
       else { const b = document.createElement("button"); b.textContent = "Tambah waktu"; m.appendChild(b); } }, berbatas);
     const t = await teks();
     const tambah = await page.locator("main").getByText(/^(Tambah waktu|Add time)$/i).count();
-    const tanpa = /Tanpa batas waktu|No time limit/.test(t);
-    // untimed: never «Tambah waktu». atur.tanpa_batas is drawn only with a schedule close (baris.tenggat), so it is
-    // recorded, not required (an untimed sitting has no close: start_learning_session copies a close into the deadline)
-    const ok = berbatas ? tambah >= 1 && !tanpa : tambah === 0;
-    return nyatakan(berbatas ? "C6-waktu-berbatas" : "C6-waktu-tanpa-batas", titik, ok, { berbatas, tambah_waktu: tambah, tanpa_batas: tanpa, ditanam: TANAM.has("c6"), url: page.url() });
+    const denganTutup = /Tanpa batas waktu · jadwal ditutup|No time limit · the schedule closes/.test(t);
+    const polos = /Tanpa batas waktu|No time limit/.test(t) && !denganTutup;
+    const ok = jenis === "berbatas" ? tambah >= 1 && !denganTutup && !polos
+      : jenis === "tanpa-tutup" ? tambah === 0 && polos
+      : tambah === 0 && denganTutup;
+    return nyatakan(`C6-waktu-${jenis}`, titik, ok, { jenis, tambah_waktu: tambah, tanpa_batas_polos: polos, tanpa_batas_dengan_tutup: denganTutup, ditanam: TANAM.has("c6"), url: page.url() });
   }
 
   return { nyatakan, g3Maju, g3Mundur, c2, c1Disetujui, c1Berjalan, c1Guru, c1Lanjut, c5, c6Akhir, c6Waktu, merah: () => merah };
