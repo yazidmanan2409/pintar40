@@ -1025,6 +1025,18 @@ select p.proname,
 - **The revoked-teacher refusal path is untouched**, as required. **Accepted.**
 - **Still required:** the audit builder's counted red (main 5cbf08cf plus the journey diff) and green (4e92139e), with their step outputs.
 
+## Row 7 runs, second interim (the audit builder, 06:41Z): neither counts; two harness faults, with conditions on their fixes (2026-12-02 ~07:05Z)
+- **The runs:**
+  - red (main 5cbf08cf + the 4e92139e steps): PASS 82, FAIL 1, BLOCKED 3;
+  - green (4e92139e): PASS 81, FAIL 2, BLOCKED 3.
+  - **Neither counts.** BD11 is blocked locally for want of Firefox and WebKit.
+- **S21k (both runs):** «Minta satu kesempatan lagi» is offered only once the learner's attempts are used up. Eka has 1 of 2. That rule is the same on main and AR-C, so **the refusal is correct product behaviour, and the precondition is the harness's.**
+  - **Condition:** the fix brings Eka to the state where a retake request is legitimate **through the product, as the real roles** (a second sitting taken and handed in by clicks, or an assessment with `attempt_limit` = 1 chosen by its existing fixture).
+  - **Never by an SQL write to her sittings or to `attempt_limit`.** It must not loosen the «attempts used up» rule.
+- **S22b (green only):** AR-C rightly reworded Eka's line, from «di bawah target · 50%» to «Belum lulus · 50% (target 60%)».
+  - **Condition:** the restated check asserts the new verdict word, the 50% figure and the 60% target **exactly**, not a looser pattern.
+- **Still required:** the counted red and green on the fix sha, with step outputs.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
