@@ -318,3 +318,22 @@ L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), f
 - Order: row 7 red and green from the audit builder (anything red is fixed first); then merge main `9927cfbf` (PR #50, the CI spend alarm) into ar79/ar-c as a merge commit, keeping both sides' manifest entries if they conflict; then the pre-settle checklist; then I tell Bob it is ready for him to call the freeze. The frozen sha is that merge commit or later.
 - **Row 7, red run 3 (audit builder 04:40–05:07:54Z, main 5cbf08cf plus the steps at 3bd09b29): S21k FAIL for a harness reason, not counted;** S21l and S21m blocked after it. The tally: PASS 82, and BD11 BLOCKED for its environment reason. The pinning worked: Eka's FINALIZED POST_TEST, Kelas 1A, assessment assignment 31fa1c3a…, learning assignment 70341a73…. The cause: S26b replaces Pak Guru Budi with Bu Guru Sari in Kelas 1A (Budi's EDUCATOR row was revoked at 05:01:19, «Digantikan Bu Guru Sari»), so at the end of the journey `people.guru` is rightly refused on «Atur». That is the product working, not AR-C's absence.
   - Harness fix `fcf5db07`: at S21k the steps read the pinned class's current EDUCATOR from role_assignments (not revoked, within valid_from and valid_until), among the journey's two teachers. They sign in as that teacher for «Atur» (S21k, S21m) and the teacher's page (S21l), and the step says which one. They are BLOCKED if there is none. The school admin still approves, so the independence rule is still exercised: the requester is not the approver. node --check OK. No product code.
+- **Row 7, the full fix (Bob 05:14Z: «fix it fully, so there's no third round»).** Code `383cd813`. Sharon (05:14Z): sign in as the current teacher or move the steps; do not alter the refusal path, which is untouched.
+  1. **Resolved from the record when the steps run:** the sitting, the learning assignment, the post-test assignment and the class come from her own FINALIZED POST_TEST on Bab 1. The teacher is the class's current EDUCATOR among the journey's teachers. The approver is the school's current INSTITUTION_ADMIN among the cast. Each step is BLOCKED, with its reason, if one is missing. The step output names the teacher used.
+  2. **Placed before S24, not at the end.** Every journey B step that mutates what S21k–S21m stand on comes after this point:
+     - **S24:** revokes the head of department. That actor is not used here, so the step is harmless either way.
+     - **S25:** moves Eka from Kelas 1A to Kelas 1B, which ends her place in the class the sitting was given in. Handled by the placement; it would have broken the steps at the end.
+     - **S26:** gives Bab 1 a second learning assignment. Handled by the placement and the pinning (the cause of red run 2).
+     - **S26b:** replaces Pak Guru Budi with Bu Guru Sari in Kelas 1A. Handled by the placement and the current-educator read (the cause of red run 3).
+     - **S26c, S26d2:** placements in a Tingkat; Eka without Bab 2. Both come after, so they are harmless here.
+     - **S27:** a new school year moves Kelas 1A up. Handled by the placement.
+     - **S27h:** gives Bab 1 to Eka's new class (an Uji Cepat). Handled by the placement and the pinning.
+     - **S27v:** revokes Ani's certificate. Not this student.
+     - **Retake approvals and attempt requests:** no other step makes one, and none reads /konfigurasi/kesempatan after this point.
+  3. **What runs before, and is unchanged by these steps:** S21h, S21i and S22b read Eka (her result, no certificate, a request to read again), and all run before. Between S21d and S24 nothing changes her enrolment, her class's teacher, her school's admin or her assignments: S23d adds the dean; S23i and S23r record observations with no override; S23l, S23t and S23j are reports and audit; B1J and B2J are Budi signing in and printing.
+  4. **What runs after, and reads state these steps leave** (Eka's second sitting, now finished as TEACHER_SCORED, and one APPROVED request):
+     - **S25:** «Mengumpulkan» on 1A counts the four who remain. Her sittings' class list is still «Kelas 1A».
+     - **S27:** «sessions still recorded in 1A» is asserted only as > 0.
+     - **S26d, S26e, S27v:** read other students.
+     - None asserts her exact result or attempt count. If S21m fails and leaves her retake open, S25 moves a student with an open sitting. That is visible in S21m's own FAIL, which names it.
+  - node --check OK, and the tests that read journey.mjs pass (32 passed, 0 failed; CI1B-A01 needs the app). The guard is clean on commit.
