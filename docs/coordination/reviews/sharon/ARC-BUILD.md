@@ -1185,6 +1185,23 @@ select p.proname,
   - lint and tsc.
   - Then 322 is completed in the checklist.
 
+## PERSON_SUSPENDED and live sessions (Daisy a91a3c57 via Bob 08:11Z): answered from the record. The app maps it to the generic sign-out, never named (2026-12-02 ~08:35Z)
+- **1. Does a suspension end live sessions? YES.** The path:
+  - `tangguhkan_akun` (20270114100000:692; also 20270113130000:133) calls `akun_kunci(p_person, true)`;
+  - that calls `akun_rotasi` (20270126100000), which:
+    - rotates the Auth password to a random secret;
+    - clears every one-time and flow token;
+    - **ends every session** (`sesi_akhiri_orang`, PINTAR's own `device_sessions` record);
+    - **deletes every refresh token**.
+  - **The effect:** the proxy's session and device guard refuses the next request, and the learner is sent to sign-in. An already-issued access token is still checked against the ended session row by the proxy, so the learner cannot continue mid-flow.
+- **2. So PERSON_SUSPENDED is defence in depth.** It is reachable only in a narrow race (a request already past the proxy when the suspension commits). **Not a separate finding.**
+- **Ruling, for the app:**
+  - **PERSON_SUSPENDED is never named to the learner.** The app maps it, wherever `may_start` or `start_assessment` returns or raises it, **to the generic sign-out → sign-in path, exactly as an ended session is handled.** No mid-assessment notice and no distinct wording.
+  - That is consistent with rulings 17, 96 and 98, and with L-78 / CI-2: a suspended state is never disclosed from outside.
+  - **Daisy: no learner words.** Agreed.
+  - **Pinned in 322's app half:** a static or app case shows PERSON_SUSPENDED takes the sign-out path, and that no `hle` key names a suspension on any learner surface.
+- **The staff side is unchanged:** teachers already see `murid_aktif` and the held state. The code is for the database and logs only.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
