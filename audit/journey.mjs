@@ -4988,6 +4988,175 @@ await step("L3A", "L3 scenario A (design §3; D-132 C3, C4): Admin platform who 
   return notes.join("; ");
 });
 
+// ───────────────────────────── AR-C row 7: the journey assertions of AUDIT-79-AR79-PLAN «AR-C»
+// The last student (below the target in Bab 1, S21d) is the retake case, walked through the product's own screens:
+// her teacher requests one more attempt from «Atur», the school admin approves it in «Kesempatan», she starts it, and
+// her teacher ends it with «Akhiri dan nilai». At the end of the journey so that no earlier step reads a changed state.
+// The SQL here only reads (which sitting, which person); every act is a click.
+const AR7_NAMA = MURID[MURID.length - 1];
+const ar7Orang = () => sql(`select p.id from public.persons p join public.institutional_identities ii on ii.person_id = p.id where p.display_name='${AR7_NAMA}' and ii.institution_id='${ids.sd}' limit 1`).trim();
+const ar7Sesi = (status) => sql(`select s.id from public.assessment_sessions s where s.person_id='${ar7Orang()}' and s.learning_assignment_id='${tugasBab()}'
+    and s.mode='POST_TEST'${status ? ` and s.status='${status}'` : ""} order by s.created_at desc limit 1`).trim();
+const ar7Post = () => sql(`select aa.id from public.assessment_assignments aa join public.assessment_definitions d on d.id = aa.assessment_definition_id
+    where d.course_id='${babSatu()}' and d.mode='POST_TEST' and aa.node_id='${kelasSatuA()}' order by aa.created_at desc limit 1`).trim();
+let ar7Disetujui = false, ar7Terbuka = false;
+
+// R-1 (§0a): on the home, the chapter in «Langkah berikutnya» has the one primary button; in the list below, the same
+// chapter keeps its title and status line with no button and no trail of its own; checked at 1280, 390 and 320
+async function ar7SatuTombol(lebar, judul) {
+  const c = await browser.newContext({ viewport: { width: lebar, height: lebar >= 1000 ? 900 : 844 }, locale: "id-ID", timezoneId: "Asia/Jakarta" });
+  const p = await c.newPage();
+  try {
+    await masukKartu(p, kartuKelas[MURID.length - 1]);
+    await p.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
+    await tutupTur(p);
+    const utama = await p.locator(".pin-lanjut a.pin-btn.pin-primary").count();
+    const kartu = p.locator('[data-tur="daftar"] article.pin-tugas').filter({ has: p.locator(".pin-ttitle", { hasText: judul }) });
+    const n = await kartu.count();
+    const tombolDiKartu = n ? await kartu.first().locator("a.pin-btn").count() : -1;
+    const shotPath = await shot(p, `ar7-r1-${lebar}`);
+    return { lebar, utama, n, tombolDiKartu, ok: utama === 1 && n === 1 && tombolDiKartu === 0, shotPath };
+  } finally { await c.close(); }
+}
+
+await step("S21k", "AR-C row 7 · a retake approved: the teacher requests one more attempt for the student below the target from «Atur», the school admin approves it in «Kesempatan», and the student's home, result, chapter page and «Apa berikutnya» all offer «Mulai Uji Penguasaan»; R-1: the chapter in «Langkah berikutnya» has one button, at 1280, 390 and 320 (L-56, L-57, §0a)", async (rec) => {
+  if (!terbitBab || kartuKelas.length < MURID.length) { rec.verdict = "BLOCKED"; return "Bab 1 or the class cards are missing (S17, S20)"; }
+  const tugas = tugasBab(), kelas = kelasSatuA(), post = ar7Post(), sesi1 = ar7Sesi("FINALIZED");
+  if (!sesi1) { rec.verdict = "BLOCKED"; return `${AR7_NAMA} has no finished Uji Penguasaan (S21)`; }
+  const notes = [];
+  // 1. the teacher's request, from «Atur» on the sitting
+  const tc = await ctx(); const t = await tc.newPage();
+  try {
+    await magicSignIn(t, people.guru.email);
+    await t.goto(`${APP}/mengajar/${kelas}/siapa?penugasan=${post}&sesi=${sesi1}#atur`, { waitUntil: "networkidle" });
+    await tutupTur(t);
+    const f = t.locator('form[data-atur-tindakan="minta"]');
+    if (!(await f.count())) { rec.verdict = "FAIL"; rec.shots.push(await shot(t, "ar7-minta-tiada")); return `«Atur» offers no «Minta satu kesempatan lagi» on ${AR7_NAMA}'s finished sitting: ${norm(await bodyText(t)).slice(0, 300)}`; }
+    await f.locator("textarea[name=alasan]").fill("Perjalanan AR-C: satu kesempatan lagi untuk murid di bawah target.");
+    await f.getByRole("button", { name: "Kirim permintaan" }).click();
+    await t.waitForLoadState("networkidle");
+    rec.shots.push(await shot(t, "ar7-minta-terkirim"));
+  } finally { await tc.close(); }
+  const minta = sql(`select status from public.attempt_requests where session_id='${sesi1}' order by requested_at desc limit 1`).trim();
+  notes.push(`request: ${minta || "none"}`);
+  if (minta !== "PENDING") { rec.verdict = "FAIL"; return notes.join("; "); }
+  // 2. the school admin's approval, in «Kesempatan»
+  const ac = await ctx(); const a = await ac.newPage();
+  try {
+    await magicSignIn(a, people.sdAdmin.email);
+    await a.goto(`${APP}/konfigurasi/kesempatan`, { waitUntil: "networkidle" });
+    await tutupTur(a);
+    const baris = a.locator("li[data-permintaan]").filter({ hasText: AR7_NAMA });
+    if (!(await baris.count())) { rec.verdict = "FAIL"; rec.shots.push(await shot(a, "ar7-antrean-tiada")); return `${notes.join("; ")}; the request is not in «Kesempatan»: ${norm(await bodyText(a)).slice(0, 300)}`; }
+    await baris.first().locator('button[name="putusan"][value="setuju"]').click();
+    await a.waitForLoadState("networkidle");
+    rec.shots.push(await shot(a, "ar7-disetujui"));
+  } finally { await ac.close(); }
+  const putus = sql(`select status from public.attempt_requests where session_id='${sesi1}' order by requested_at desc limit 1`).trim();
+  notes.push(`decision: ${putus}`);
+  if (putus !== "APPROVED") { rec.verdict = "FAIL"; return notes.join("; "); }
+  ar7Disetujui = true;
+  // 3. the student: four pages offer the approved attempt
+  const sc = await ctx(); const s = await sc.newPage();
+  try {
+    await masukKartu(s, kartuKelas[MURID.length - 1]);
+    const ke = `a[href="/belajar/${tugas}/penguasaan"]`;
+    const cek = {};
+    await s.goto(`${APP}/belajar`, { waitUntil: "networkidle" }); await tutupTur(s);
+    cek.beranda = (await s.locator(`.pin-lanjut ${ke}`).count()) > 0;
+    await s.goto(`${APP}/belajar/${tugas}/hasil`, { waitUntil: "networkidle" }); await tutupTur(s);
+    cek.hasil = (await s.locator(`[data-ulang-disetujui] ${ke}`).count()) > 0;
+    rec.shots.push(await shot(s, "ar7-hasil-disetujui"));
+    await s.goto(`${APP}/belajar/${tugas}`, { waitUntil: "networkidle" }); await tutupTur(s);
+    cek.bab = (await s.locator(`main ${ke}`).count()) > 0;
+    await s.goto(`${APP}/belajar/${tugas}/lanjut`, { waitUntil: "networkidle" }); await tutupTur(s);
+    cek.lanjut = (await s.locator(`[data-ulang-disetujui] ${ke}`).count()) > 0;
+    rec.shots.push(await shot(s, "ar7-lanjut-disetujui"));
+    notes.push(`offered on: ${Object.entries(cek).map(([k, v]) => `${k} ${v}`).join(", ")}`);
+    if (!Object.values(cek).every(Boolean)) rec.verdict = "FAIL";
+  } finally { await sc.close(); }
+  // 4. R-1 at three widths
+  const judul = norm(sql(`select title from public.courses where id='${babSatu()}'`));
+  for (const lebar of [1280, 390, 320]) {
+    const r = await ar7SatuTombol(lebar, judul);
+    rec.shots.push(r.shotPath);
+    notes.push(`R-1 ${lebar}: ${r.utama} primary button(s) above, the chapter ${r.n} time(s) in the list with ${r.tombolDiKartu} button(s)`);
+    if (!r.ok) rec.verdict = "FAIL";
+  }
+  return notes.join("; ");
+});
+
+await step("S21l", "AR-C row 7 · a retake open: the student starts the approved attempt and leaves it open; her result page shows the result in force (Kesempatan ke-1) with the open attempt said above it, and her teacher's page for her shows the same result in force (C-1, L-54)", async (rec) => {
+  if (!ar7Disetujui) { rec.verdict = "BLOCKED"; return "no approved retake (S21k)"; }
+  const tugas = tugasBab(), kelas = kelasSatuA();
+  const notes = [];
+  const sc = await ctx(); const s = await sc.newPage();
+  try {
+    await masukKartu(s, kartuKelas[MURID.length - 1]);
+    await s.goto(`${APP}/belajar/${tugas}/penguasaan`, { waitUntil: "networkidle" }); await tutupTur(s);
+    await s.getByRole("button", { name: "Mulai Uji Penguasaan", exact: true }).click();
+    await s.locator("h2.pin-stem").first().waitFor({ state: "visible", timeout: SLOW });
+    // one answer, so the teacher's scored ending (S21m) has something saved to score
+    const op = s.locator("ul.pin-opsi button.pin-op").first();
+    await op.click();
+    await s.waitForFunction(() => document.querySelector("ul.pin-opsi button.pin-op")?.getAttribute("aria-pressed") === "true", null, { timeout: SLOW });
+    await s.waitForTimeout(1500);
+    const terbuka = ar7Sesi("IN_PROGRESS");
+    notes.push(`open attempt: ${terbuka ? "yes" : "no"}`);
+    if (!terbuka) { rec.verdict = "FAIL"; return notes.join("; "); }
+    ar7Terbuka = true;
+    await s.goto(`${APP}/belajar/${tugas}/hasil`, { waitUntil: "networkidle" }); await tutupTur(s);
+    const banner = norm(await s.locator("[data-ulang-berjalan]").first().innerText().catch(() => ""));
+    const ke = norm(await s.locator("[data-percobaan-ke]").first().innerText().catch(() => ""));
+    rec.shots.push(await shot(s, "ar7-hasil-berjalan"));
+    notes.push(`learner: banner «${banner}», result «${ke}»`);
+    if (!/Kesempatan ke-2/.test(banner) || !/Kesempatan ke-1/.test(banner) || ke !== "Kesempatan ke-1") rec.verdict = "FAIL";
+  } finally { await sc.close(); }
+  const tc = await ctx(); const t = await tc.newPage();
+  try {
+    await magicSignIn(t, people.guru.email);
+    await t.goto(`${APP}/mengajar/${kelas}/murid/${ar7Orang()}`, { waitUntil: "networkidle" }); await tutupTur(t);
+    const berlaku = norm(await t.locator("[data-hasil-berlaku]").first().innerText().catch(() => ""));
+    rec.shots.push(await shot(t, "ar7-guru-berlaku"));
+    notes.push(`teacher: in force «${berlaku}»`);
+    if (!/Kesempatan ke-1/.test(berlaku)) rec.verdict = "FAIL";
+  } finally { await tc.close(); }
+  return notes.join("; ");
+});
+
+await step("S21m", "AR-C row 7 · a sitting ended by the teacher: the teacher ends the open attempt with «Akhiri dan nilai» and a reason; the student's result page says her teacher ended it, and when (ruling 96, L-63)", async (rec) => {
+  if (!ar7Terbuka) { rec.verdict = "BLOCKED"; return "no open retake (S21l)"; }
+  const tugas = tugasBab(), kelas = kelasSatuA(), post = ar7Post(), sesi2 = ar7Sesi("IN_PROGRESS");
+  if (!sesi2) { rec.verdict = "BLOCKED"; return "the retake is no longer open"; }
+  const notes = [];
+  const tc = await ctx(); const t = await tc.newPage();
+  try {
+    await magicSignIn(t, people.guru.email);
+    await t.goto(`${APP}/mengajar/${kelas}/siapa?penugasan=${post}&sesi=${sesi2}#atur`, { waitUntil: "networkidle" }); await tutupTur(t);
+    const f = t.locator('form[data-atur-tindakan="akhiri"]');
+    if (!(await f.count())) { rec.verdict = "FAIL"; rec.shots.push(await shot(t, "ar7-akhiri-tiada")); return `«Atur» offers no «Akhiri» on the open retake: ${norm(await bodyText(t)).slice(0, 300)}`; }
+    await f.locator('input[name="cara"][value="SCORED"]').check();
+    await f.locator("textarea[name=alasan]").fill("Perjalanan AR-C: diakhiri guru, jawaban yang tersimpan dinilai.");
+    await f.locator('[data-cara-untuk="SCORED"] button[data-bahaya-buka]').click();
+    await f.locator('[data-cara-untuk="SCORED"] button[type="submit"]').click();
+    await t.waitForLoadState("networkidle");
+    rec.shots.push(await shot(t, "ar7-diakhiri"));
+  } finally { await tc.close(); }
+  const akhir = sql(`select status || '|' || coalesce(closure_kind::text, '-') from public.assessment_sessions where id='${sesi2}'`).trim();
+  notes.push(`the sitting: ${akhir}`);
+  if (!/^FINALIZED\|TEACHER_SCORED$/.test(akhir)) { rec.verdict = "FAIL"; return notes.join("; "); }
+  const sc = await ctx(); const s = await sc.newPage();
+  try {
+    await masukKartu(s, kartuKelas[MURID.length - 1]);
+    await s.goto(`${APP}/belajar/${tugas}/hasil`, { waitUntil: "networkidle" }); await tutupTur(s);
+    const kalimat = norm(await s.locator("[data-diakhiri-guru]").first().innerText().catch(() => ""));
+    rec.shots.push(await shot(s, "ar7-hasil-diakhiri"));
+    notes.push(`learner: «${kalimat}»`);
+    if (!/diakhiri oleh guru Anda pada .+(WIB|WITA|WIT)\./.test(kalimat)) rec.verdict = "FAIL";
+  } finally { await sc.close(); }
+  return notes.join("; ");
+});
+
 // The controlled red (EVIDENCE-MODEL §5): AUDIT_PLANT=journey adds one step
 // that fails, so a run can show once that this harness turns the job red.
 if (["journey", "both"].includes(process.env.AUDIT_PLANT)) {
