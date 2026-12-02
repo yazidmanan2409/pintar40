@@ -7,14 +7,16 @@
  *              1. 1 of 2, not passed → ok, and the start succeeds;
  *              2. 1 of 2, a certifying counted pass → PASSED_IN_FORCE, and the start refuses;
  *              3. case 2 plus an approved UNUSED grant → ok; once that grant is used → PASSED_IN_FORCE again;
- *              4. case 2 with the pass set aside (an override row) → ok within the limit;
+ *              4. case 2 with the pass set aside (an override row) → ok within the limit; 4s. the same in a school
+ *                 synthetic by declaration, where official_sessions alone would count it (pins the override row);
  *              5. a key correction pass → fail → ok; fail → pass → PASSED_IN_FORCE (the result in force, hasil_murid_id);
  *              6. a pass in a school is_synthetic by declaration → refused; a non-official pass in a real school → ok;
  *              7a. a NON-certifying Uji Penguasaan with its target met → ok (the certifying-only boundary, owner 07:42Z);
  *              7b. the Pemetaan Awal is unchanged (never PASSED_IN_FORCE);
  *              8. a pass at 1 of 1 → PASSED_IN_FORCE, not ATTEMPT_LIMIT_REACHED (asked before the limit);
  *              9. lulus_berlaku equals session_outcome's own `lulus` (read as the learner) on every RESMI case;
- *              S. a suspended learner (Sharon's addendum): no start (may_start not ok, and the start refuses).
+ *              S. a suspended learner (Sharon's addendum): no start (may_start not ok, and the start refuses). The red
+ *                 found the database allowed it; 322 refuses PERSON_SUSPENDED (orang_ditangguhkan), asked first.
  *              Plants, each caught: the pass check removed (2); the sealed original read instead of hasil_murid_id (5);
  *              the override row not read (4); a used grant counted as an exception (3, second half); the check placed
  *              after the limit (8).
@@ -40,7 +42,7 @@ const KOREKSI = (lulus: boolean) => `insert into public.assessment_results (id, 
   select '00000000-0000-4000-8000-0000000c1663'::uuid, r.session_id, r.institution_id, r.person_id, r.evidence_class, r.engine_version, r.scoring_policy_version, ${lulus ? "1.0" : "0.20"}, true, r.id, 'ARC-L1663 koreksi kunci (uji)'
     from public.assessment_results r where r.id = ${R};
   insert into public.assessment_result_bases (result_id, session_id, institution_id, key_correction_id, supersedes_result_id, basis)
-  select '00000000-0000-4000-8000-0000000c1663'::uuid, r.session_id, r.institution_id, gen_random_uuid(), r.id, '{}'::jsonb
+  select '00000000-0000-4000-8000-0000000c1663'::uuid, r.session_id, r.institution_id, gen_random_uuid(), r.supersedes_result_id, '{}'::jsonb
     from public.assessment_results r where r.id = '00000000-0000-4000-8000-0000000c1663'::uuid;`;
 
 const KASUS: Record<string, string> = {
@@ -51,6 +53,11 @@ const KASUS: Record<string, string> = {
   k4: BATAS(2) + `insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
     select s.id, s.institution_id, 'OFFICIAL', 'SYNTHETIC', 'ARC-L1663 disisihkan (uji)', ${LAIN(0)} from public.assessment_sessions s where s.id = ${S};`,
   // the original passed, a governed correction fails it; and the reverse (the original failed, the correction passes)
+  // the override row pinned where official_sessions alone would not catch it: a school synthetic by declaration
+  k4s: BATAS(2) + `update public.assessment_sessions set evidence_class = 'SYNTHETIC' where id = ${S};
+    update public.institutions set is_synthetic = true, is_official_bootstrap = false, official_evidence_purpose = null where id = (select institution_id from public.assessment_sessions where id = ${S});
+    insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
+    select s.id, s.institution_id, 'OFFICIAL', 'SYNTHETIC', 'ARC-L1663 disisihkan (uji)', ${LAIN(0)} from public.assessment_sessions s where s.id = ${S};`,
   k5a: BATAS(2) + KOREKSI(false),
   k5b: BATAS(2) + GAGAL + KOREKSI(true),
   k6a: BATAS(2) + `update public.assessment_sessions set evidence_class = 'SYNTHETIC' where id = ${S};
@@ -117,6 +124,7 @@ export function salah322(j: Record<string, Jawab | string>): string[] {
   ok("k3a", "3. a pass with an approved unused grant");
   tolak("k3b", "3. a pass once the grant is used");
   ok("k4", "4. a pass set aside (override row)");
+  ok("k4s", "4. a pass set aside in a school synthetic by declaration (the override row itself)");
   ok("k5a", "5. a pass corrected to a fail (the result in force)");
   tolak("k5b", "5. a fail corrected to a pass (the result in force)");
   tolak("k6a", "6. a pass in a school synthetic by declaration");
@@ -149,7 +157,7 @@ export const arcL166DbTests: SelfTest[] = [
       const tanaman: Array<[string, string, string, string[]]> = [
         ["the pass check removed", ms, ms.replace(/public\.lulus_berlaku\(v_person, v_aa\.learning_assignment_id\)/, "false"), ["k2"]],
         ["the sealed original read", lb, lb.replace(/public\.hasil_murid_id\(s\.id\)/, "(select r0.id from public.assessment_results r0 where r0.session_id = s.id and r0.supersedes_result_id is null)"), ["k5a"]],
-        ["the override row not read", lb, lb.replace(/and not exists \(select 1 from public\.evidence_class_overrides o where o\.session_id = s\.id\)/, ""), ["k4"]],
+        ["the override row not read", lb, lb.replace(/and not exists \(select 1 from public\.evidence_class_overrides o where o\.session_id = s\.id\)/, ""), ["k4", "k4s"]],
         ["a used grant as the exception", ms, ms.replace(/not public\.izin_belum_dipakai\(v_person, p_assessment_assignment\)/, "public.percobaan_izin_jumlah(v_person, p_assessment_assignment) = 0"), ["k3b"]],
       ];
       for (const [nama, asli, ubah, kasus] of tanaman) {
@@ -158,7 +166,7 @@ export const arcL166DbTests: SelfTest[] = [
         c.expect(salah322(jj).length > 0, `plant «${nama}» passes the check (it proves nothing)`);
       }
       // the check placed after the limit: at 1 of 1 the reason becomes ATTEMPT_LIMIT_REACHED
-      const blok = /  -- AR-C L-166[\s\S]*?PASSED_IN_FORCE'; return next; return;\n  end if;\n/.exec(ms)?.[0] ?? "";
+      const blok = /  -- AR-C L-166 \(the owner[\s\S]*?PASSED_IN_FORCE'; return next; return;\n  end if;\n/.exec(ms)?.[0] ?? "";
       const sesudah = blok ? ms.replace(blok, "").replace(/(      ok := false; reason := 'ATTEMPT_LIMIT_REACHED'; return next; return;\n    end if;\n  end if;\n)/, `$1${blok}`) : ms;
       if (c.expect(blok !== "" && sesudah !== ms, "plant «after the limit» could not be made")) {
         c.expect(salah322({ ...j, k8: jalankan("k8", `${sesudah};`) }).length > 0, "plant «the check after the limit» passes the check");
