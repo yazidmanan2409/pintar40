@@ -220,6 +220,10 @@ export const arcL166KataTests: SelfTest[] = [
       }
       c.expect(!baca(barisUji({ lulus_berlaku: false })).includes(GUGUR[0]), "a used grant with no pass in force says it lapsed");
       c.expect(!baca(barisUji({ lulus_berlaku: null })).includes(GUGUR[0]), "a reader who may not view the result is told the grant lapsed by a pass (D322-1)");
+      // Daisy 08:49Z (ARC-KATA 25c00209): the staff refusal for PASSED_IN_FORCE, word for word (replaced the provisional)
+      const pif = [t("pengerjaan.galat.passed_in_force" as HleEvent, "staff", { locale: "id" }), t("pengerjaan.galat.passed_in_force" as HleEvent, "staff", { locale: "en" })];
+      c.expect(pif[0] === "Murid ini sudah lulus Uji Penguasaan ini, jadi kesempatan tambahan tidak lagi dapat diminta atau disetujui."
+        && pif[1] === "This student has passed this Mastery Check, so an extra attempt can no longer be requested or approved.", `pengerjaan.galat.passed_in_force is «${pif[0]}» / «${pif[1]}», not Daisy's words`);
       // Sharon round 3 (b): a request waiting when the pass landed lapsed; said in place of «diminta», to an examiner only
       const gd = t("kesempatan.gugur_lulus_diminta" as HleEvent, "educator", { locale: "id" }), gdEn = t("kesempatan.gugur_lulus_diminta" as HleEvent, "educator", { locale: "en" });
       c.expect(gd === GUGUR_DIMINTA[0] && gdEn === GUGUR_DIMINTA[1], `kesempatan.gugur_lulus_diminta is «${gd}» / «${gdEn}», not Daisy's words`);
