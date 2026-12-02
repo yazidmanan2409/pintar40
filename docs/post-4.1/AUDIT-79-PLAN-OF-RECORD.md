@@ -866,3 +866,5 @@ Bob paces the work. The usage allowance is shared by every session.
   - **01:39Z: worked around without a network change.** The audit builder's stack is READY, so on Second Eye's row 5c head they do the full local run (preflight) and the recapture of rows 5, 5b and 5c for Daisy. This is evidence for Daisy, not the freeze walk. Second Eye does row 5c, then row 7, red first.
   - **The owner's network change is therefore not needed now.** It stays an option if both stacks become unavailable: two hosts in the pintar40 environment, effective in a new session.
 - **01:38Z: C6-waktu is extended to row 5c** (audit builder, 559e0bdc): W3 is red on 1d8978db as expected, and all three are red with the plant in place.
+- **01:37Z: row 5c is built** (Second Eye): red bf278ec2 (ARC-C5C1, static, with a plant), fix 31ab2c0d, no migration; ARC-C5C1 and its neighbours green, tsc clean, lint 0 errors. **ar79/ar-c is at b9591ce4.** No full run (Second Eye's stack is down).
+  - **01:41Z: the audit builder has the go:** a full local run and the recapture of rows 5, 5b and 5c on b9591ce4, for Daisy. Second Eye moves to row 7, red first.
