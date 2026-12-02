@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-D design pre-review (menunggu_saya) | **APPROVED in shape** with D-1–D-6; F in AR-D; A counted but not for a suspended learner | design draft 06:38Z | ARD-PREREVIEW-CONDITIONS.md |
 | AR-D «Waiting for you»: conditions given in advance of the design | CONDITIONS (design input; pre-review to follow) | main | ARD-PREREVIEW-CONDITIONS.md |
 | PR #50, CI spend alarm corrected (owner, 2 Dec) | **PASS**; required: ci green (API); merge is the owner's (workflow file) | af1ab6de0aab4207862af04f9546c3effa611c29 | PR50-CI-SPEND-af1ab6de.md |
 | **AR-C staging read: the single checklist** (319, 320, 321 by exact sha; step 0; BEFORE/AFTER incl. session_outcome) | READY for Bob after AR-C merges | ar79/ar-c 1d8978db | ARC-STAGING-CHECKLIST.md |

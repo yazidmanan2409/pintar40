@@ -40,3 +40,41 @@
    - lint in the local evidence.
 
 *These are design inputs, not yet verdicts. The design pre-review will check each.*
+
+## The design pre-review (Second Eye's draft, 06:38Z): APPROVED in shape, with conditions D-1 to D-6 (2026-12-02 ~07:00Z)
+**Answers to §7.1.**
+- **(a) The shape: yes.** One `menunggu_saya()`:
+  - SECURITY DEFINER, stable, keyed on `auth.uid()`, **with no person parameter**;
+  - counts only, with each kind on its act's own predicate;
+  - a kind the reader doesn't own returns **no row** (not a zero).
+  - That meets my advance conditions 1 and 2. The static pin, one source for every block and empty line, meets condition 5 and is the right cure for C-4 recurring.
+- **(b) F (integrity observations): yes, in AR-D.** It is a fourth C-4 sighting: an empty line that is false while observations wait.
+  - Counted on `boleh_atas_sesi(…, CAN_REVIEW_INTEGRITY)` only. Count only, **never a reason** (L-134).
+  - Its owners can already read the observations on /studio/integritas, so the count discloses nothing new.
+- **(c) A count of A (held sittings): allowed, with D-3.**
+  - The same reader's «Siapa» panel already says «ditahan», and `daftar_pengerjaan` already gives that reader `murid_aktif`. A count adds nothing they can't see.
+  - **But** `pengerjaan_ditahan_periksa` (20270114100000:704) **refuses while the learner's account is suspended.** So, under my condition 2, a sitting held for a suspended learner is **not** «waiting for you».
+
+**Conditions:**
+- **D-1 (the source rows): A and B count exactly the sittings that the reader's existing read lists**, `daftar_pengerjaan` and «Siapa». That includes its **professional-learning exclusion** (C-B1's lesson) and its class and place scope. Pinned: a professional sitting held in the class counts 0 for the teacher.
+- **D-2 (the institution scope):** the working-context school is resolved **server-side** (the same resolver the queues use), never a parameter.
+  - `lingkup` names only a scope the reader holds. If it is only a label, it is the reader's own node or role, never another place's name.
+  - `tertua` reaches the client only for ordering, which is acceptable, since it concerns the reader's own items. **It is not rendered.**
+- **D-3 (actionable only):**
+  - A counts held sittings the reader can resume or close **now**, so it excludes a learner whose account is suspended (`orang_ditangguhkan`), exactly as the act refuses.
+  - The same applies to every kind: if the act would refuse this reader for this item (own request, own proposal, own referral, a suspended learner), the item isn't counted.
+  - **Pinned per kind** with the exclusions named in §6, plus the suspended case for A.
+- **D-4 (disclosure):**
+  - The function returns only `(jenis, n, tertua, lingkup)`, with no ids, names or reasons. ARC-D asserts the exact column set.
+  - The links go to the existing queues, which keep their own authorisation, as designed.
+- **D-5 (the plants, adding to §6):**
+  - one plant per kind that widens its predicate to the role alone, without the act's helper. Each must be caught;
+  - plus the professional-learning case (D-1) and the suspended case (D-3).
+- **D-6 (the usual):**
+  - ADR-0021 grants and **one** `client_rpc_registry` row (STAFF, CAPABILITY);
+  - the migration sha to me;
+  - red first;
+  - the callers swept (`src`, `scripts`, `audit`, `.github`);
+  - Pim-A's own-referral fix pinned (it no longer counts the reader's own referral, and still lists it as «waiting for others»);
+  - lint in the local evidence.
+- **§4 (R-2) and §5 (L-83):** words and layout are Daisy's. I have no security point there.
