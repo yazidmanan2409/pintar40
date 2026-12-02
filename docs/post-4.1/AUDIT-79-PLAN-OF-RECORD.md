@@ -913,3 +913,5 @@ Bob paces the work. The usage allowance is shared by every session.
     4. Konfigurasi's «Yang menunggu» goes to **AR-H**.
 - **06:42Z: row 7 round 3 is not counted** (audit builder). Red: PASS 82, FAIL 1, BLOCKED 3. Green: PASS 81, FAIL 2, BLOCKED 3. The faults: S21k (the retake precondition: Eka still has an attempt, so «minta» is correctly absent) and S22b (a stale regex on a line AR-C reworded, so it is a dependent journey that must be updated).
   - **Bob:** Second Eye sweeps journey.mjs for every assertion on a string or state AR-C changed, and fixes them in one push. **The loop now runs green first as the shakedown, then red once.**
+- **06:45Z: main 9927cfbf is merged into ar79/ar-c** (b023fae3, clean; no src or supabase change; 319–321 unchanged; 624/0 without a stack). Candidate head a7d9f379. The pre-settle checklist is recorded item by item in ARC-BUILD.md.
+  - **Bob: the AR-C PR is opened by Second Eye only at «settled»,** so CI runs once on the frozen sha (a PR runs CI on every push, and the round-3 journey fix is still to come).
