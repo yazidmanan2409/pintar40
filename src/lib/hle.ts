@@ -4521,8 +4521,9 @@ const table: Table = {
   "pengerjaan.galat.attempt_not_limited": { default: "Asesmen ini tidak membatasi jumlah kesempatan, jadi tidak ada yang perlu diminta.", en: "This assessment does not limit attempts, so there is nothing to request." },
   "pengerjaan.galat.attempt_sitting_open": { default: "Murid ini masih memiliki sesi yang terbuka. Akhiri atau lanjutkan dulu sebelum meminta kesempatan lagi.", en: "This learner still has an open sitting. End or resume it before requesting another attempt." },
   "pengerjaan.galat.attempt_not_needed": { default: "Murid ini masih dapat memulai asesmen ini.", en: "This learner can still start this assessment." },
-  // AR-C L-166 (322): PROVISIONAL words, asked of Daisy 08:35Z; replaced by hers before the push
-  "pengerjaan.galat.passed_in_force": { default: "Murid ini sudah lulus asesmen ini, jadi kesempatan tambahan tidak diminta atau diberikan.", en: "This student has passed this assessment, so no extra attempt is requested or granted." },
+  // AR-C L-166 (322; Daisy 08:49Z, ARC-KATA 25c00209): the certifying Mastery Check only; «tidak lagi»: it changed after
+  // the request was made, nobody erred
+  "pengerjaan.galat.passed_in_force": { default: "Murid ini sudah lulus Uji Penguasaan ini, jadi kesempatan tambahan tidak lagi dapat diminta atau disetujui.", en: "This student has passed this Mastery Check, so an extra attempt can no longer be requested or approved." },
   // AR-C L-166 (322; Daisy 08:15Z, ARC-KATA 864b2f24): a grant left unused when the pass came, on the teacher's row
   // AR-C L-166 (322; Daisy 08:28Z, ARC-KATA c80373fd; Sharon round 3 (b)): a request still waiting when the pass landed
   "kesempatan.gugur_lulus_diminta": { default: "Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan.", en: "No longer needed: the student passed before this request was decided." },
