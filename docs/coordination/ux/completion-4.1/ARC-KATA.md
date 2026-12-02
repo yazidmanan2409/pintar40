@@ -845,3 +845,14 @@ Both readings are confirmed:
 2. **«Ini yang sedang berjalan hari ini.» is withheld** when the 5b chapter leads, because nothing is under way. «Halo, {nama}» followed by the 5b card is honest.
 
 The recapture goes to the audit builder via Bob. I'll judge it when it lands.
+
+## Row 5b PASS (Z-UX recapture `02b12b0a`, code `7fc63af7`), 2 Dec 04:28Z
+
+- **R5-D:**
+  - The home's «Langkah berikutnya» is the 5b chapter: «Tidak dapat dihitung» or «Tidak ada hasil resmi», its `_arti`, and «Lihat semua langkah». The card reads «Selesai · …».
+  - «Apa berikutnya» shows the 5b notice only. There's no «Tidak ada lagi yang menunggu» anywhere.
+- **R5-E:** Hasil Belajar reads «Belum ada bab dengan hasil yang berlaku. Keterangan tiap bab ada di bawah.», with the chapter's 5b word.
+- **Rows 5, 5b and 5c, words and screens: PASS.**
+- **Carried to AR-H, not blocking:** «Ini yang sedang berjalan hari ini.» still shows above the 5b card. Agreed reading 2 isn't built.
+  - The same line also sat above the «sudah berakhir» card in row 3, which I passed.
+  - So the right fix is one rule for every home state with nothing under way (5b, berakhir, dikumpulkan, waktu habis), made once in AR-H, rather than one state now.
