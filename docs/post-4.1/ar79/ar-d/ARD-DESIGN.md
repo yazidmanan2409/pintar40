@@ -97,3 +97,17 @@ Why one function and not per-page counts: C-4 recurred three times because each 
 ~~**Open before code:** Sharon to confirm F's row on /pimpinan (Daisy's question).~~ **Sharon (06:54Z): yes, F's row goes on /pimpinan Bagian A too.** It is counted per reader on `boleh_atas_sesi(CAN_REVIEW_INTEGRITY)` only, so a leader without the capability gets no row. **Condition:** Studio and Bagian A read the same `menunggu_saya()` row, with no second count, and never show a reason.
 
 Code starts on ar79/ar-d from main once AR-C has merged.
+
+## 9 · The journey contract (the audit builder, 06:59Z)
+
+The code is at claude/audit-79-world d50eb52e, audit/perjalanan/ar-d.mjs (fixture ard-menunggu). The red-first evidence is 27829910 (audit/79/tangkapan/4e92139e/ar-d-merah-lokal/BACA.txt): 13 of 14 checks are red at each of 1280, 390 and 320, and M4 is red by its plant. The checks read words (ARD-KATA 5de9a6f8):
+- **The block:** the element whose own text is exactly «Menunggu Anda» / «Waiting for you», and its nearest ancestor with more text. Its rows are the elements whose text begins «{n} ».
+- **On /mengajar,** the heading comes before «Layak dikerjakan lebih dulu».
+- **On /pimpinan,** «{n} keputusan menunggu Anda.» (or «Satu …») equals the sum of the rows' n.
+- **The rows checked:**
+  - «1 murid meminta izin melanjutkan»;
+  - «1 permintaan kesempatan tambahan menunggu persetujuan Anda»;
+  - «1 perbaikan kunci menunggu konfirmasi Anda», checked on /pimpinan, Studio home and /studio/tinjau.
+- **The empty line:** while anything waits, none of «Tidak ada yang menunggu keputusan Anda», «Tidak ada keputusan yang menunggu Anda» or studio.beranda.tak_ada_tugas appears. With nothing waiting, exactly «Tidak ada yang menunggu keputusan Anda.».
+- **R-2:** each row under «Sedang berjalan» / «Yang sedang berjalan di kelas ini» says «dibuka X» and either «jadwal ditutup X» or «tanpa jadwal tutup». No date stands outside those labels. The row's title appears exactly once in main, so /mengajar's class card names no running assessment, as §4 has it.
+- **Hooks (agreed):** the block carries `data-menunggu`, and each row `data-menunggu-jenis="<jenis>"` with `data-n`. The harness reads them **as well as** the words, never instead of them.
