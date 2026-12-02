@@ -1024,3 +1024,9 @@ Not a redirect. The page renders its own short state, with the chapter's heading
 **If (i) is ruled instead** (the exception stays): I can't write the learner's line until one fact is fixed. If the learner takes that attempt and it comes back «Belum lulus», which result stands? Any line has to say it truthfully, and without that fact any line risks a broken promise. Until then, the interim build of (i) shows the learner only `hasil.ulang_disetujui`, never the (a) state, exactly as Second Eye proposes. I'll judge that as provisional, not PASS.
 
 **The stale tab:** no line before it. A refused start shows the same (a) state, and focus moves to its heading. A line like «Halaman ini sudah berubah» would explain the machinery, not the learner's situation, and the heading already does that.
+
+### Settled by Sharon's 08:15Z terms (via Second Eye 08:13Z), 2 Dec 08:15Z
+
+- **A pass lapses any grant decided before it.** `minta_percobaan` refuses after a pass. **(b) holds with no exception.** My (i) note above is moot.
+- **`kesempatan.gugur_lulus` still applies:** a lapsed grant's row on the teacher's and approver's pages reads it in place of «disetujui», so the lapse is never silent to staff.
+- **A grant decided after a correction turns a pass into a not-pass** still works. That learner has no pass in force, so the ordinary «Belum lulus» path and `kesempatan_tersedia` apply.
