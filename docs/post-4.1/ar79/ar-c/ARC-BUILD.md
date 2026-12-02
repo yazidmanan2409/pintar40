@@ -312,3 +312,7 @@ L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), f
   5. The walk, the merge, staging. Production stays outside the delegation and needs the owner.
 - **Carried, not blocking:** AR-H gets one rule for «Ini yang sedang berjalan hari ini.» on every home state with nothing under way (Daisy; the 5b card and row 3's «sudah berakhir» card). The intro withholding in ecd603b8 does not cover a lead that is a new, unopened result.
 - **Local state:** nothing unpushed. This container has no working stack (kong and storage-api images: 429; the two mirror hosts are refused). No run is in flight here. A scheduled reminder of mine (trig_01KPqbAcYjGn5DuuH4MtSSYk) was disabled earlier, not deleted.
+
+## Resumed 04:35Z (the owner's instruction via Bob: disregard the 04:34Z stop; pause at the AR-C freeze)
+
+- Order: row 7 red and green from the audit builder (anything red is fixed first); then merge main `9927cfbf` (PR #50, the CI spend alarm) into ar79/ar-c as a merge commit, keeping both sides' manifest entries if they conflict; then the pre-settle checklist; then I tell Bob it is ready for him to call the freeze. The frozen sha is that merge commit or later.
