@@ -24,17 +24,17 @@
 import { Checks, type SelfTest } from "./lib";
 import { lit, psql } from "./bob26.test";
 
-const SISWA = "peraga-siswa@evaluasi.pintar.test";
-const S = `(select s.id from public.assessment_sessions s join public.accounts a on a.person_id = s.person_id
+export const SISWA = "peraga-siswa@evaluasi.pintar.test";
+export const S = `(select s.id from public.assessment_sessions s join public.accounts a on a.person_id = s.person_id
   join auth.users u on u.id = a.auth_user_id where u.email = ${lit(SISWA)} and s.status = 'FINALIZED' and s.mode = 'POST_TEST'
   order by s.finalized_at desc limit 1)`;
-const R = `public.hasil_murid_id(${S})`;
-const DEF = `(select assessment_definition_id from public.assessment_sessions where id = ${S})`;
+export const R = `public.hasil_murid_id(${S})`;
+export const DEF = `(select assessment_definition_id from public.assessment_sessions where id = ${S})`;
 /** two people other than the learner, for an independent grant (requester ≠ approver ≠ learner) */
-const LAIN = (n: number) => `(select p.id from public.persons p where p.id <> (select person_id from public.assessment_sessions where id = ${S}) order by p.id offset ${n} limit 1)`;
-const GAGAL = `update public.assessment_results set mastery = 0.20 where id = ${R};`;
-const BATAS = (n: number) => `update public.assessment_definitions set attempt_limit = ${n} where id = ${DEF};`;
-const IZIN = `insert into public.attempt_requests (id, institution_id, person_id, assessment_assignment_id, session_id, requested_by_person_id, reason, status, decided_by_person_id, decided_at)
+export const LAIN = (n: number) => `(select p.id from public.persons p where p.id <> (select person_id from public.assessment_sessions where id = ${S}) order by p.id offset ${n} limit 1)`;
+export const GAGAL = `update public.assessment_results set mastery = 0.20 where id = ${R};`;
+export const BATAS = (n: number) => `update public.assessment_definitions set attempt_limit = ${n} where id = ${DEF};`;
+export const IZIN = `insert into public.attempt_requests (id, institution_id, person_id, assessment_assignment_id, session_id, requested_by_person_id, reason, status, decided_by_person_id, decided_at)
   select '00000000-0000-4000-8000-000000001663'::uuid, s.institution_id, s.person_id, s.assessment_assignment_id, s.id, ${LAIN(0)}, 'ARC-L1663 izin (uji)', 'APPROVED', ${LAIN(1)}, now()
     from public.assessment_sessions s where s.id = ${S};`;
 const IZIN_DIPAKAI = `update public.assessment_sessions set attempt_request_id = '00000000-0000-4000-8000-000000001663' where id = ${S};`;
