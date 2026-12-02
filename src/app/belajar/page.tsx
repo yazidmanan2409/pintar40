@@ -9,7 +9,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
-import { posisi, peringkat, catatanTampil, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
+import { posisi, peringkat, utamaDenganTanpaPutusan, catatanTampil, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import Tur from "@/components/tur/Tur";
@@ -157,7 +157,8 @@ export default async function Belajar({
   // UX-40: a result the learner has not opened yet is the next step. A failed read offers nothing new rather than an error.
   const baru = await engine.newResults(db).catch(() => new Set<string>());
   for (const k of kandidat) k.hasilBaru = k.posisi.selesai && baru.has(k.tugas.learning_assignment_id);
-  const { utama, sisa } = peringkat(kandidat);
+  // AR-C row 5b, Daisy R5-D: a finished chapter not counted leads when nothing else does (never «nothing waiting» beside it)
+  const { utama, sisa, tanpaPutusan } = utamaDenganTanpaPutusan(peringkat(kandidat), (k) => capaian.get(k.tugas.learning_assignment_id));
   // Daisy (bcecb425, B3): the way to Hasil Belajar stays once every lesson has closed. Its results are read from the
   // learner's history (the closed lessons), asked only when no assigned lesson has one
   const adaHasil = capaian.size > 0
@@ -286,7 +287,8 @@ export default async function Belajar({
   // D-084 J6.13 (STU-18): WHETHER ANYTHING IS WAITING. A learner whose every chapter is finished, with no open
   // assessment, no lesson a teacher asked to be read again and no feedback still owed, is told so in so many words
   // where the next step would stand, and is not told that something is under way today.
-  const menunggu = Boolean(utama) || [...catatan.values()].some((c) => c.jenis === "sekali_lagi") || terbuka.length > 0 || berjalan.length > 0 || diminta.length > 0 || umpanBalik.some((u) => !u.sudahDijawab);
+  // (the intro «Ini yang sedang berjalan hari ini.» is not said for a chapter that leads only because it is not counted)
+  const menunggu = Boolean(utama && !(tanpaPutusan && utama.posisi.selesai && !utama.hasilBaru)) || [...catatan.values()].some((c) => c.jenis === "sekali_lagi") || terbuka.length > 0 || berjalan.length > 0 || diminta.length > 0 || umpanBalik.some((u) => !u.sudahDijawab);
 
   return (
     <>
@@ -322,7 +324,8 @@ export default async function Belajar({
             ringkasan={`/belajar/${utama.tugas.learning_assignment_id}`}
             locale={locale}
             persona={persona}
-            catatan={kalimatCatatan(catatanTampil(utama.posisi, catatan.get(utama.tugas.learning_assignment_id)))}
+            catatan={tanpaPutusan ? null : kalimatCatatan(catatanTampil(utama.posisi, catatan.get(utama.tugas.learning_assignment_id)))}
+            tanpaPutusan={tanpaPutusan}
           />
         ) : tugas.length > 0 && !menunggu ? (
           /* THE HONEST END (J6.13), on the home as on «Apa berikutnya»: the same words, standing where the next step would. */

@@ -39,7 +39,9 @@ export default function KomposisiMurid({ bab, locale, persona = "learner" }: { b
   const berAngka = terhitung.some((b) => !b.bersertifikasi);
 
   let kalimat: string;
-  if (terhitung.length === 0) kalimat = s("hasilbelajar.belum_ada");
+  // AR-C row 5b, Daisy R5-E: no chapter with a verdict and one not counted (or with no official result) is not «none
+  // finished, the rest under way»; belum_ada stays for chapters actually under way
+  if (terhitung.length === 0) kalimat = s(selesai.some((b) => b.tanpaPutusan) ? "hasilbelajar.belum_berlaku" : "hasilbelajar.belum_ada");
   // AR-C (ARC-KATA §2, L-14): «semua» only when every finished chapter has a verdict; otherwise the count is over every
   // finished chapter, and the ones that can't be decided are counted beside it, never silently inside «all»
   else if (dinilai.length > 0 && capai === dinilai.length && dinilai.length === terhitung.length) kalimat = s("hasilbelajar.semua_capai");

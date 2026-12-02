@@ -468,3 +468,36 @@ export function barisLangkah(p: Posisi, semuaDibaca: boolean): string | null {
 export function catatanTampil<T>(p: Posisi | null | undefined, cat: T | undefined): T | undefined {
   return p?.penguasaan === "berakhir" ? undefined : cat;
 }
+
+/**
+ * AR-C row 5b, Daisy R5-D (ARC-KATA 49477768): A FINISHED CHAPTER THE RECORD DOES NOT COUNT IS NOT «NOTHING WAITING».
+ * When nothing else leads the home, the first finished chapter (in the ranking's order) whose Uji Penguasaan in force is
+ * in a 5b state (hasilTanpaPutusan) leads it, so «Tidak ada lagi yang menunggu» is never said beside it (the
+ * approved-retake rule). When something does lead, the ranking is left alone (W18). A chapter that already leads (a new
+ * result) gives its state too. The panel then says the state's heading and _arti with «Lihat semua langkah». Pure.
+ */
+export function utamaDenganTanpaPutusan(
+  r: { utama: Kandidat | null; sisa: Kandidat[] },
+  putusanBab: (k: Kandidat) => Putusan | null | undefined,
+): { utama: Kandidat | null; sisa: Kandidat[]; tanpaPutusan: KeadaanTanpaPutusan | null } {
+  const keadaan = (k: Kandidat): KeadaanTanpaPutusan | null => {
+    const p = k.posisi.selesai ? putusanBab(k) : null;
+    return hasilTanpaPutusan({ keadaan: p ?? null }) ? (p as KeadaanTanpaPutusan) : null;
+  };
+  if (r.utama) return { ...r, tanpaPutusan: keadaan(r.utama) };
+  const k = r.sisa.find((x) => keadaan(x) !== null);
+  if (!k) return { ...r, tanpaPutusan: null };
+  return { utama: k, sisa: r.sisa.filter((x) => x !== k), tanpaPutusan: keadaan(k) };
+}
+
+/** AR-C row 5b, Daisy R5-D: «Tidak ada lagi yang menunggu» only when nothing waits AND this chapter is not in a 5b state. Pure. */
+export function habisBoleh(adaSesuatu: boolean, target: Putusan | null | undefined): boolean {
+  return !adaSesuatu && !hasilTanpaPutusan({ keadaan: target ?? null });
+}
+
+/** AR-C row 5b, Daisy R5-D: the lead panel's heading and line: a 5b state's own (hasil.*, its _arti), else the step's. Pure. */
+export function kataPanel(p: Posisi, tanpaPutusan: KeadaanTanpaPutusan | null | undefined): { judul: string; arti: string | null } {
+  if (tanpaPutusan === "TIDAK_DIHITUNG") return { judul: "hasil.tidak_dihitung", arti: "hasil.tidak_dihitung_arti" };
+  if (tanpaPutusan === "TANPA_HASIL_RESMI") return { judul: "hasil.tanpa_hasil_resmi", arti: "hasil.tanpa_hasil_resmi_arti" };
+  return { judul: statusKey(p), arti: artiKey(p) };
+}
