@@ -5006,7 +5006,16 @@ const ar7Sematkan = () => {
      order by s.created_at desc limit 1`).trim();
   if (!r) return null;
   const [tugas, post, kelas] = r.split("|");
-  return { tugas, post, kelas: kelas || kelasSatuA() };
+  const k = kelas || kelasSatuA();
+  // the class's CURRENT educator, among the journey's teachers: S26b replaces Pak Guru Budi with Bu Guru Sari in
+  // Kelas 1A, so by the end Budi is (rightly) refused there (the audit builder's red run 3, 05:13Z)
+  const surel = sql(`select u.email from public.role_assignments ra join public.accounts ac on ac.person_id = ra.person_id
+      join auth.users u on u.id = ac.auth_user_id
+     where ra.role = 'EDUCATOR' and ra.scope_node_id = '${k}' and ra.revoked_at is null
+       and ra.valid_from <= now() and ra.valid_until > now()
+       and u.email in ('${people.guru.email}', '${people.guru2.email}')
+     order by ra.valid_from desc limit 1`).trim();
+  return { tugas, post, kelas: k, guru: surel || null };
 };
 const ar7Sesi = (status) => sql(`select s.id from public.assessment_sessions s where s.person_id='${ar7Orang()}' and s.learning_assignment_id='${ar7.tugas}'
     and s.assessment_assignment_id='${ar7.post}' and s.mode='POST_TEST'${status ? ` and s.status='${status}'` : ""} order by s.created_at desc limit 1`).trim();
@@ -5042,13 +5051,14 @@ await step("S21k", "AR-C row 7 · a retake approved: the teacher requests one mo
   if (!terbitBab || kartuKelas.length < MURID.length) { rec.verdict = "BLOCKED"; return "Bab 1 or the class cards are missing (S17, S20)"; }
   ar7 = ar7Sematkan();
   if (!ar7) { rec.verdict = "BLOCKED"; return `${AR7_NAMA} has no finished Uji Penguasaan on Bab 1 (S21)`; }
+  if (!ar7.guru) { rec.verdict = "BLOCKED"; return `${AR7_NAMA}'s class ${ar7.kelas} has no current educator among the journey's teachers`; }
   const { tugas, kelas, post } = ar7, sesi1 = ar7Sesi("FINALIZED");
   if (!sesi1) { rec.verdict = "BLOCKED"; return `${AR7_NAMA}'s finished sitting is not found on its own assignment ${tugas}`; }
   const notes = [];
   // 1. the teacher's request, from «Atur» on the sitting
   const tc = await ctx(); const t = await tc.newPage();
   try {
-    await magicSignIn(t, people.guru.email);
+    await magicSignIn(t, ar7.guru);
     await t.goto(`${APP}/mengajar/${kelas}/siapa?penugasan=${post}&sesi=${sesi1}#atur`, { waitUntil: "networkidle" });
     await tutupTur(t);
     const f = t.locator('form[data-atur-tindakan="minta"]');
@@ -5059,7 +5069,7 @@ await step("S21k", "AR-C row 7 · a retake approved: the teacher requests one mo
     rec.shots.push(await shot(t, "ar7-minta-terkirim"));
   } finally { await tc.close(); }
   const minta = sql(`select status from public.attempt_requests where session_id='${sesi1}' order by requested_at desc limit 1`).trim();
-  notes.push(`request: ${minta || "none"}`);
+  notes.push(`teacher: ${ar7.guru}; request: ${minta || "none"}`);
   if (minta !== "PENDING") { rec.verdict = "FAIL"; return notes.join("; "); }
   // 2. the school admin's approval, in «Kesempatan»
   const ac = await ctx(); const a = await ac.newPage();
@@ -5135,7 +5145,7 @@ await step("S21l", "AR-C row 7 · a retake open: the student starts the approved
   } finally { await sc.close(); }
   const tc = await ctx(); const t = await tc.newPage();
   try {
-    await magicSignIn(t, people.guru.email);
+    await magicSignIn(t, ar7.guru);
     await t.goto(`${APP}/mengajar/${kelas}/murid/${ar7Orang()}`, { waitUntil: "networkidle" }); await tutupTur(t);
     const berlaku = norm(await t.locator("[data-hasil-berlaku]").first().innerText().catch(() => ""));
     rec.shots.push(await shot(t, "ar7-guru-berlaku"));
@@ -5152,7 +5162,7 @@ await step("S21m", "AR-C row 7 · a sitting ended by the teacher: the teacher en
   const notes = [];
   const tc = await ctx(); const t = await tc.newPage();
   try {
-    await magicSignIn(t, people.guru.email);
+    await magicSignIn(t, ar7.guru);
     await t.goto(`${APP}/mengajar/${kelas}/siapa?penugasan=${post}&sesi=${sesi2}#atur`, { waitUntil: "networkidle" }); await tutupTur(t);
     const f = t.locator('form[data-atur-tindakan="akhiri"]');
     if (!(await f.count())) { rec.verdict = "FAIL"; rec.shots.push(await shot(t, "ar7-akhiri-tiada")); return `«Atur» offers no «Akhiri» on the open retake: ${norm(await bodyText(t)).slice(0, 300)}`; }
