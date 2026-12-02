@@ -4355,6 +4355,16 @@
       "proves": "AR-C row 5, Daisy after R5-B and R5-C (22:05Z), red first, selftest/arc-c5.test.ts reads the copy table (map.kosong in her ID and EN words) and the source of /peta (src/app/belajar/[tugas]/peta/page.tsx): map.kosong drawn once, only when neither the Pemetaan Awal block (adaPetaAwal) nor the Uji Penguasaan block (adaSaranUji) draws; the lesson link stays; a plant is caught"
     },
     {
+      "id": "ARC-C5B4",
+      "runner": "static",
+      "proves": "AR-C row 5b, Daisy R5-D (ARC-KATA 49477768), red first, selftest/arc-c5b-r5de.test.ts executes utamaDenganTanpaPutusan and habisBoleh (src/lib/siklus.ts), reads the rendered PanelLanjut and the source of the home and «Apa berikutnya»: a finished chapter not counted (or with no official result) leads the home when nothing else does, with its heading, its meaning and «Lihat semua langkah» alone; siklus.habis is never drawn beside a 5b state"
+    },
+    {
+      "id": "ARC-C5B5",
+      "runner": "static",
+      "proves": "AR-C row 5b, Daisy R5-E (ARC-KATA 49477768), red first, selftest/arc-c5b-r5de.test.ts reads the copy table (hasilbelajar.belum_berlaku in Daisy's words) and the rendered KomposisiMurid: the new key leads Hasil Belajar when no chapter has a verdict and one is in a 5b state; hasilbelajar.belum_ada stays for chapters under way"
+    },
+    {
       "id": "ARC-C5C1",
       "runner": "static",
       "proves": "AR-C row 5c (Daisy, ARC-KATA 1367341f), red first, selftest/arc-c5c.test.ts reads the copy table (atur.tanpa_batas_polos «Tanpa batas waktu» / «No time limit») and the source of AturPengerjaan (src/components/mengajar/AturPengerjaan.tsx): the new key drawn once, only for an open untimed sitting with no close (no tenggat); atur.tanpa_batas kept for the case with a close; a plant (the panel as at 1d8978db) is caught"
