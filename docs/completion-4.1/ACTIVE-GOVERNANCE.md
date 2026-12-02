@@ -142,6 +142,16 @@ Additionally:
   - **first-use guidance for heads of department, deans and administrators** is approved for future design assessment only: no mandatory tours, and no interruption to current development.
 
 ## 7 · Open items
+- **PINTAR design language (owner, 2 Dec):**
+  - **Direct line between Pete and Daisy:** approved. Daisy keeps the final say on words and Pete on layout and visuals. Anything that changes which data a screen shows, or how it compares learners or results, goes to Sharon, and to Bob for placement.
+  - **When the design is refined:** after 4.1 is done, as one refinement batch. Until then, product screens keep the current look, and AR-D to AR-H build in it.
+  - **Next week:** Pete reviews the complete PINTAR site and writes his recommendations, as a document only, with no product change. He has not yet been brought back from his pause. Access to staging uses audit-world test accounts only, never real-person data or production, and any credential is entered by Yazid himself.
+  - **Points on Pete's mock-ups for that review:**
+    - the line from Pemetaan Awal to Uji Penguasaan, since they are different instruments;
+    - evaluative sentences about a learner;
+    - the class dot plot, against «tidak dibandingkan … bukan peringkat»;
+    - access to the question text and learners' chosen answers on the per-question view;
+    - restoring Bantuan, Laporkan masalah, ID/EN and Keluar.
 - **Production gate PR-22,** including the hosted Auth check (18, 98, 103).
 - **PR-23:** L-112 is closed on staging by AR-B (main `40eb7cce`, staging 318). Production shared-computer use waits on a promotion that takes it.
 - **IP protection,** parked until 4.1 closes (105).
