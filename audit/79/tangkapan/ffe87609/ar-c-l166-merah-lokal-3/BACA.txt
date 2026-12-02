@@ -1,0 +1,14 @@
+AR-C · L-166 walk, third set (ar-c-l166.mjs at 2ed7f92b: L4, the lapsed grant, added; fixture l166-izin-lewat): RED
+FIRST, local. Supersedes -2 for the walk as it now stands (that record stays).
+Product: ar79/ar-c ffe87609 (before L-166). Chromium, ID, 1280, 390 and 320.
+The fixture on this head (09:00Z, by hand, then each width's load): Sinta's retake requested (j3.guru) and approved
+(w14.kaprodi); a key correction proposed (w14.admin) and confirmed (w14.kaprodi) makes her answer the key: result in
+force mastery 1.0000, gate true; the grant unused.
+Evidence run: 09:04:25Z-09:18:03Z, exit 1, "18 red". All 24 steps REACHED. Per width (identical): 11 assertions, 6 MERAH.
+  MERAH  L1-tawaran, L1-kesempatan, L1-mulai, L2-penolakan (as -2), and:
+         L4-guru   her teacher's «Siapa» row reads «Kesempatan tambahan disetujui 2 Des 2026 Belum mengerjakan», not
+                   «Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.»
+         L4-murid  passed, yet the home, the chapter and /lanjut offer «Mulai Uji Penguasaan» (the unused grant); no
+                   section[data-sudah-lulus] on /penguasaan
+  HIJAU  L2-tawaran, L3-habis, L3-belum-habis, L3-admin, L4-admin (no row, no «minta» for the school admin)
+The five HIJAU: red by PLANT (tanam/), AUDIT_L166_TANAM=l2,l3,l4 at 1280, 09:18:03Z-09:22:42Z, exit 1, "11 red": all MERAH.

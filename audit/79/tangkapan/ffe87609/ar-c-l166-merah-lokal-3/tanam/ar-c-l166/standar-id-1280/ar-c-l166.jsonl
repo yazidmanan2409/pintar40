@@ -1,0 +1,4 @@
+{"id":"L1-tawaran","titik":"4 permukaan","hasil":"MERAH","tawaran_per_halaman":{"tidak_ada":[],"kesempatan":{"beranda":false,"hasil":false,"bab":false,"lanjut":false},"dalamBatas":0,"beranda":0,"hasil":0,"bab":0,"lanjut":0},"waktu":"2026-12-02T09:19:04.828Z"}
+{"id":"L1-kesempatan","titik":"beranda, hasil, bab","hasil":"MERAH","kesempatan":{"beranda":false,"hasil":false,"bab":false,"lanjut":false},"hasil_dalam_batas":0,"waktu":"2026-12-02T09:19:04.828Z"}
+{"id":"L1-mulai","titik":"/belajar/c03e9d73-6d46-4690-aaec-29090b0fd918/penguasaan","hasil":"MERAH","tombol":false,"sesi_sebelum":1,"sesi_sesudah":1,"alamat":"/belajar/c03e9d73-6d46-4690-aaec-29090b0fd918/hasil","waktu":"2026-12-02T09:19:06.810Z"}
+{"id":"L3-belum-habis","titik":"«Atur» Wahyu","hasil":"MERAH","atur_terbuka":false,"form_minta":1,"tanam":true,"waktu":"2026-12-02T09:19:11.883Z"}

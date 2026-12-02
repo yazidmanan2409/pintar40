@@ -1,0 +1,10 @@
+SAMPAI       ar-c-l166 1280 L1   within the limit, not passed: «Mulai Uji Penguasaan» on all four surfaces, and he starts
+SAMPAI       ar-c-l166 1280 L3a  W14's teacher: no «minta» for Wahyu (1 of 2 used)
+SAMPAI       ar-c-l166-lulus 1280 L2   passed: nothing offered, and /penguasaan says the refusal
+SAMPAI       ar-c-l166-lulus 1280 L3b  J3's teacher: «minta» for Sinta (1 of 1 used, not passed)
+SAMPAI       ar-c-l166-lulus 1280 L3c  the school admin (no CAN_VIEW_LEARNER_RESULT): no «minta» for Sinta (Sharon D322-1)
+SAMPAI       ar-c-l166-lewat 1280 L4a  her teacher on «Siapa»: «Tidak lagi diperlukan …», not «disetujui», and no «minta»
+SAMPAI       ar-c-l166-lewat 1280 L4b  the school admin: neither that line nor «minta»
+SAMPAI       ar-c-l166-lewat 1280 L4c  Sinta: the passed page on /penguasaan, nothing offered elsewhere
+ar-c-l166: 11 red assertion(s)
+plant exit 1

@@ -1,0 +1,64 @@
+{
+  "perjalanan": "ar-c-l166",
+  "nama": "AR-C L-166 · dalam batas",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: murid belum lulus, 1 dari 2 kesempatan (sintetis)"
+  ],
+  "mulai": "2026-12-02T09:18:55.415Z",
+  "langkah": [
+    {
+      "id": "L1",
+      "judul": "within the limit, not passed: «Mulai Uji Penguasaan» on all four surfaces, and he starts",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-l1-beranda",
+        "02-l1-hasil",
+        "03-l1-bab",
+        "04-l1-lanjut",
+        "05-l1-mulai"
+      ],
+      "amatan": [],
+      "data": {
+        "offers": {
+          "tidak_ada": [],
+          "kesempatan": {
+            "beranda": false,
+            "hasil": false,
+            "bab": false,
+            "lanjut": false
+          },
+          "dalamBatas": 0,
+          "beranda": 0,
+          "hasil": 0,
+          "bab": 0,
+          "lanjut": 0
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 11708
+    },
+    {
+      "id": "L3a",
+      "judul": "W14's teacher: no «minta» for Wahyu (1 of 2 used)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-l3a-atur-wahyu"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "← 9A (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 9A (dunia) / TA 2026/2027 (dunia audit) UJI PENGUASAAN — PERKALIAN BILANGAN CACAH Siapa yang sudah mengumpulkan Tiga daftar nama, diurutkan abjad. Bukan peringkat, bukan penilaian, dan tidak menyebut sebabnya — PINTAR tidak tahu sebabnya. Pemetaan Awal Uji Penguasaan MURID Semua Sudah mengumpulkan · 4 Sudah mulai, belum mengumpulkan · 0 Belum mengerjakan · 0 Siapa yang sudah mengumpulkan · 9A (dunia) Nama Keadaan Bayu Pratama Dikumpulkan 16.18 WIB Sudah mengumpulkan Citra Lestari Dikumpulkan 16.18 WIB Sudah mengumpul"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5024
+    }
+  ],
+  "selesai": "2026-12-02T09:19:12.149Z",
+  "sampai_akhir": true
+}
