@@ -48,6 +48,8 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
   - **Efficiency stays mandatory:** test locally before CI, and eliminate redundant tests, unnecessary runs, and repeats caused by preventable infrastructure failures. The objective is responsible use of resources, not merely zero expenditure.
   - **No paid runners or other chargeable services without the owner's approval.** Every security, verification, acceptance, merge and deployment gate is unchanged.
 
+- **How the team works (owner, 2 Dec 2026):** «Never sacrifice quality for speed, but equally, never introduce unnecessary complexity in the pursuit of quality.» Autonomy comes with responsibility: challenge one another constructively, find and resolve mistakes without unnecessarily involving the owner, and keep earning trust through the work. **Think independently. Work collaboratively. Act responsibly.**
+
 ## 3 · Safety and evidence: non-negotiable
 `CLAUDE.md` «Never» and «Always» (on main) is the authoritative text. In short:
 - no production, history rewrite, force-push or credential handling;
