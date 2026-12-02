@@ -269,3 +269,22 @@ L-165, carried (Bob 12:08Z; Sharon and Daisy agreed): red dfd6ccb1 (ARC-C313), f
   - **S21m**, ended by the teacher: «Akhiri dan nilai» with a reason; the sitting is FINALIZED with TEACHER_SCORED; her result page says «diakhiri oleh guru Anda pada … WIB.» (ruling 96).
   - **No static test**: each of the four assertions is about what the running product shows across surfaces and roles; the source pins for these words already exist (rows 3, 4, 6). Plan line 53 gives the cross-surface assertions to the audit builder; Bob routed the writing here and the runs to the audit builder.
   - **Red and green need a stack, both.** Red: journey B with these steps on a base without AR-C (main, the steps cherry-picked onto it), expected to FAIL on S21k (no `[data-ulang-disetujui]`) or BLOCKED where «Atur» lacks the forms. Green: journey B on this branch's head. The first run is also the steps' shakedown: a selector fault found there is fixed before the green counts. Not run here (no stack in this container).
+- **Sharon (02:00Z): row 5c MET; row 7 MET on code.** She requires row 7's red (steps on main 5cbf08cf) and green, with the outputs sent to her. Shas 319, 320 and 321 still match the staging checklist.
+- **Audit builder (03:39Z):** the recapture is at claude/audit-79-world acbcf76d. Full local run on 0be7d015 GREEN in two preflights (a container restart voided the first): plants 195/195 and redcase PASS; suite 1,597 passed, 0 failed, 1 justified skip (F01-R04).
+- **Daisy (03:44Z, ARC-KATA 49477768): rows 5 and 5c PASS; row 5b NOT YET**, on two surfaces other than the result page:
+  - **R5-D:** on the home and «Apa berikutnya», the 5b notice sat beside «Tidak ada lagi yang menunggu. Semua … sudah selesai.».
+  - **R5-E:** Hasil Belajar said «Belum ada bab yang selesai. Bab yang sedang dikerjakan ada di bawah.» over a chapter that is not under way.
+- **The fix, red first:**
+  - Red: `8445d468`, ARC-C5B4 (R5-D) and ARC-C5B5 (R5-E), both static, both FAILED on the code at 0be7d015 (utamaDenganTanpaPutusan and habisBoleh missing; the panel said «Selesai»; no hasilbelajar.belum_berlaku; Hasil Belajar led with belum_ada).
+  - Fix: `ecd603b8`.
+    - siklus.ts gets `utamaDenganTanpaPutusan`: when nothing else leads, the first finished chapter in a 5b state leads the home; when something does, the ranking is left alone (W18). It also gets `habisBoleh` and `kataPanel`.
+    - PanelLanjut, given the state, says hasil.tidak_dihitung or hasil.tanpa_hasil_resmi, then its _arti, then «Lihat semua langkah» alone, with no primary button and no chapter note.
+    - The home's honest end is drawn only in place of the panel, so never beside it. The intro «Ini yang sedang berjalan hari ini.» is not said for a chapter that leads only because it is not counted.
+    - «Apa berikutnya» draws siklus.habis only under habisBoleh, so the 5b notice is the whole page there.
+    - KomposisiMurid leads with the new key hasilbelajar.belum_berlaku (Daisy's words) when no chapter has a verdict and one is in a 5b state.
+  - **Two readings of Daisy's note, for her to confirm:**
+    1. «The home's top card is that chapter» is applied when nothing else leads (as an approved retake keeps the honest end away). A chapter with real work still leads over it.
+    2. The «hari ini» intro is withheld in that case.
+  - Green on the fix: ARC-C5B4, ARC-C5B5, ARC-C5B2, ARC-C5B3, ARC-C302, ARC-C303, ARC-C306, ARC-C308, DAISY-26-BELAJAR-01. Lint has 0 errors and tsc is clean.
+  - The whole suite without a stack (CI's synthetic constants set): 623 passed, 0 failed. The db and app rows need a stack: the audit builder's full run and the recapture, at 390 and 320, of both 5b learners on the home, «Apa berikutnya» and Hasil Belajar, with the first-visit tour dismissed.
+  - No migration and no RPC or grant change.
