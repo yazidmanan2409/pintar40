@@ -1069,3 +1069,18 @@ Not a redirect. The page renders its own short state, with the chapter's heading
 - Where `lulus_berlaku` is null (no CAN_VIEW_LEARNER_RESULT), the row is unchanged. A stale «Setujui» there gets the generic SITTING_NOT_ALLOWED words, as ruled.
 
 kata-terlarang v3.3: 0 hits in scope.
+
+### Sharon's round 3 at 08:39Z: (b), the lapse (via Second Eye 08:57Z), 2 Dec 08:58Z
+
+**Two accounts conflict.** Second Eye reports that Sharon's round 3 (ARC-BUILD.md, 08:39Z) ruled (b), superseding her 08:27Z (a). That's built and green: red 2b8801da, green 618489b1. Bob's 08:51Z message describes (a) with the D-3 count exclusion. **Bob decides which stands.** My words for each case:
+
+**Under (b), as built:**
+- A PENDING request leaves the approver's queue when the pass lands. `putuskan_percobaan` refuses both approve and decline.
+- **`kesempatan.gugur_lulus_diminta` stands (my 08:49Z withdrawal is reversed):** «Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan.» / «No longer needed: the student passed before this request was decided.» It goes on the teacher's class row in place of `atur.meta.diminta`, for an examiner. A null reader sees the neutral «diminta».
+- **A stale «Setujui» or «Tolak»** gets `pengerjaan.galat.passed_in_force`, which is true for both buttons. `kesempatan.sudah_tidak_menunggu` stays withdrawn, because one sentence is enough.
+- **`kesempatan.antrean.sudah_lulus` isn't built,** because there's no row for it. It's kept here only for the case where Bob settles on (a).
+- In ARD-KATA, kind C follows the queue: nothing is counted and nothing is shown.
+
+**Under (a) with D-3 (Bob 08:51Z):** the 08:54Z note above applies. The row stays in the queue with `kesempatan.antrean.sudah_lulus` and «Tolak» only, uncounted.
+
+**My preference is still (b).** It leaves no moot row for the approver to tidy, and the teacher's row carries the record.
