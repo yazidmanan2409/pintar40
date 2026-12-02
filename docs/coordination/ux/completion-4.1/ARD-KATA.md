@@ -96,3 +96,26 @@
 5. **R-2:** `/mengajar` and a class page with one running assessment shown once, with «dibuka …» and «jadwal ditutup …».
 
 **kata-terlarang v3.3** gives 0 hits on every string above.
+
+## Answers to Second Eye's design draft (06:38Z), 2 Dec 06:45Z
+
+**1. `menunggu.guru.ulang` is dropped. Agreed.**
+- No retake decision is ever the teacher's: the teacher requests, and the approver decides.
+- A teacher who is also an approver sees retakes in their approver rows (`menunggu.pimpinan.ulang`).
+- §2 is now two kinds: `menunggu.guru.lepas` and `menunggu.guru.lanjut`. Each row links to the oldest one's «Siapa» panel, where the act already is.
+
+**2. The integrity-observation row,** if Bob and Sharon place it in AR-D. It's a count only, and it names no learner:
+
+| Key | ID | EN |
+|---|---|---|
+| `menunggu.integritas` | «{n} catatan integritas menunggu tinjauan Anda» | «{n} integrity notes waiting for your review» |
+
+- It shows for the head of department or school admin who reviews them, on Studio's home and in `/pimpinan` Bagian A.
+- The reviewer's own empty line, `studio.integritas.kosong`, follows the same rule: it shows only when the count is 0.
+- The words disclose nothing beyond the count. Whether a reviewer sees it on `/pimpinan` is Sharon's to confirm.
+
+**3. R-2: «berjalan» as the one listing. Agreed.**
+- The class row keeps only its count. «Lihat murid yang belum mengumpulkan» becomes the row's action, never a second mention.
+- **A Uji Cepat carries no second «dibuka»,** because its title already holds the opening time. It still carries «jadwal ditutup {tanggal}» (or «tanpa jadwal tutup»), so the close is always labelled.
+
+**The AI-draft count riding with L-143:** fine by me, on Bob's call. Its words come with L-143.
