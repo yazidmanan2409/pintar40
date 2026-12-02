@@ -1,0 +1,12 @@
+== 12:12:36Z 1 config.toml (worktree only): site_url, redirect, sign-up closed, email_sent 100
+== 12:12:36Z 2 the stack with migrations only (no seed)
+institutions=1
+== 12:13:50Z 3 PINTAR's Mailpit (54325/54324)
+mailpit up
+== 12:13:50Z 4 build and start (the workflow's synthetic constants)
+curl: (7) Failed to connect to 127.0.0.1 port 3999 after 0 ms: Couldn't connect to server
+app up: /masuk 200
+== 12:13:58Z 5 journey.mjs (Chromium: the preinstalled Playwright 1.63.0, linked)
+== 12:44:06Z journey exit 1
+== 12:44:06Z restore: stop the app, restore config.toml, stack back to READY
+READY

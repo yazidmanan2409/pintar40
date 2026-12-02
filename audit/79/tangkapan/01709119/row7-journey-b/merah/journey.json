@@ -1,0 +1,924 @@
+{
+  "ids": {
+    "sd": "21a5b55b-29c7-4d08-9081-0e4f89d8baa9",
+    "sma": "536336d5-de9e-4b2f-8bf0-2c3c51541828",
+    "period": "c563455c-2487-4506-ac9b-3a71b9549965",
+    "klass": "5ff014f4-414d-4ae0-98b0-e88a790e54e4",
+    "rootJob": "d549cdc0-723e-45eb-b047-293e802bb877"
+  },
+  "steps": [
+    {
+      "id": "W0",
+      "title": "operator: first administrator, production environment, two real schools",
+      "verdict": "PASS",
+      "observed": "environment=production; schools=sd-zps:false,sma-zps:false,pintar-kanonik:false",
+      "shots": []
+    },
+    {
+      "id": "S1",
+      "title": "Gladys activates her account by the emailed code and the wizard, and lands on her home (Gate 3, BOB-26)",
+      "verdict": "PASS",
+      "observed": "landed on / after username → password → pin → nama → selesai → perangkat; email subject \"Kode aktivasi akun PINTAR Anda\"; S14 shown on the way: no",
+      "shots": [
+        "01-gladys-after-signin.png"
+      ]
+    },
+    {
+      "id": "S1b",
+      "title": "Gladys signs in again in a different browser, with her address and password",
+      "verdict": "PASS",
+      "observed": "landed on / after perangkat",
+      "shots": [
+        "02-gladys-other-browser.png"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Gladys finds her way to account activation from Konfigurasi, and reads the platform's state there: its environment and, on «Jalankan pemeriksaan», its health (J1.3, SYS-01, SYS-02)",
+      "verdict": "PASS",
+      "observed": "in «Seluruh platform»: link to /aktivasi: true; link to /studio: false (a school's or the library's); sign-out control: true; J1.3: environment production shown true; health after «Jalankan pemeriksaan»: \"Kesehatan sistem Semua pemeriksaan lolos 20 pemeriksaan skema, semuanya sesuai nilai yang diharapkan. Periksa lagi\"",
+      "shots": [
+        "03-konfigurasi-gladys.png",
+        "04-j1-3-kesehatan.png"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Gladys creates the school admin on Aktivasi by the screen: «Orang baru di luar pendataan», name and address, «Buat dan aktifkan» (J1.4, ADM-01)",
+      "verdict": "PASS",
+      "observed": "pressed «Buat dan aktifkan» on «Orang baru di luar pendataan»; the screen answered \"Bu Admin SD · Akun dibuat untuk alamat admin.sd@audit.pintar.test PINTAR tidak mengirim email ke orang ini sekarang. Beri dulu perannya di Konfigurasi. Lalu minta orang ini membuka 127.0.0.1:3999/aktifkan, dan mengetik alamat email ini. Kode aktivasi dikirim saat itu.\"; it says what comes next true; emails sent to the new admin: 0",
+      "shots": [
+        "05-aktivasi-gladys.png",
+        "06-aktivasi-orang-baru.png"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Gladys grants Admin sekolah at SD's root (Konfigurasi → Peran & akses)",
+      "verdict": "PASS",
+      "observed": "{\"ok\":\"ok\",\"detail\":null,\"url\":\"/konfigurasi/roles?bagian=roles&hasil=ok&asal=pertama&kode=ROLE_GRANTED\",\"ditanya\":true}",
+      "shots": [
+        "07-grant-admin-result.png"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "the school admin signs in",
+      "verdict": "PASS",
+      "observed": "landed on /konfigurasi",
+      "shots": [
+        "08-school-admin-landing.png"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "the school admin's Orang list on day one (can they grant staff roles?)",
+      "verdict": "PASS",
+      "observed": "people offered: 1 (—)",
+      "shots": [
+        "09-school-admin-konfigurasi.png"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "the school admin builds SD's structure on a screen (Bagian, Tingkat, Kelas)",
+      "verdict": "PASS",
+      "observed": "Bagian 1; Tingkat 1; Kelas 1; hidden levels shown: false; setup on the home: Kelas true, students false, teacher false (\"Persiapan sekolah Apa yang sudah siap di sekolah ini, dan apa yang masih perlu dikerjakan sebelum guru dan murid mulai. Sudah Kelas aktif · 1 Belum Murid yang s\"); ladder: CLASS <- COHORT <- PROGRAMME <- DEPARTMENT <- FACULTY <- INSTITUTION",
+      "shots": [
+        "10-struktur-sekolah.png"
+      ]
+    },
+    {
+      "id": "S7b",
+      "title": "Gladys (platform admin) opens Struktur sekolah: which school is chosen first?",
+      "verdict": "PASS",
+      "observed": "preselected: \"(single school)\"; offered: []",
+      "shots": []
+    },
+    {
+      "id": "S8",
+      "title": "intake with only the school's root as 'Tempat' (all a new school has)",
+      "verdict": "PASS",
+      "observed": "validate: {\"ok\":false,\"rows\":[{\"ok\":false,\"ordinal\":1,\"problems\":[\"a learner is placed in an active Kelas or Tingkat\"]},{\"ok\":false,\"ordinal\":2,\"problems\":[\"a staff row i | confirm: this import has not been validated, so there is nothing to confirm | advance: this import is DRAFT and is not provisioning | advance: this import is DRAFT and is not provisioning | advance: this import is DRAFT and is not provisioning | advance: this import is DRAFT and is not provisioning | rows refused at validation with a reason: 2/2; enrolled: 0 | rows not recorded: 2; row states: 1:PENDING,2:PENDING",
+      "shots": []
+    },
+    {
+      "id": "W1",
+      "title": "OPERATOR: build SD's tree down to a class (only when no screen built it)",
+      "verdict": "PASS",
+      "observed": "skipped: S7 built Kelas 1A on the Struktur sekolah screen, so no operator step",
+      "shots": []
+    },
+    {
+      "id": "S9",
+      "title": "intake two students into Kelas 1A",
+      "verdict": "PASS",
+      "observed": "import_validate: ok | import_confirm: ok | advance: {\"state\":\"COMPLETED\",\"total\":2,\"failed\":0,\"job_id\":\"a8fb478d-f839-4bfc-9ff1-cb749896e228\",\"completed\":2,\"remaining\":0,\"failed_now\":0,\"pilot_size\":50,\"completed_ | advance: this import is COMPLETED and is not provisioning | advance: this import is COMPLETED and is not provisioning | advance: this import is COMPLETED and is not provisioning | row states 1:PROVISIONED,2:PROVISIONED; enrolments at SD: 2",
+      "shots": []
+    },
+    {
+      "id": "S10",
+      "title": "the school admin makes a class card for one student by clicking (/aktivasi → Buat kartu kelas)",
+      "verdict": "PASS",
+      "observed": "card made by clicking on Ani's row (number 10 digits, PIN 6 digits)",
+      "shots": [
+        "11-aktivasi-admin.png",
+        "12-aktivasi-kartu-ani.png"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "the student signs in with the class card",
+      "verdict": "PASS",
+      "observed": "landed on /belajar; /belajar says: Langsung ke isi PINTAR Belajar Sertifikat ? Bantuan ID EN Akun saya Bukan akun Anda? Keluar BELAJAR Halo, Ani PEMBELAJARAN ANDA Belum ada materi yang disediakan untuk Anda. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PIN; sign-out control on /belajar: true",
+      "shots": [
+        "13-student-after-card-signin.png",
+        "14-student-belajar.png"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "the school admin adds the teacher: by name on Pendataan, an account by email on Aktivasi, Guru at Kelas 1A on Peran & akses (ADM-J06, ADM-J07)",
+      "verdict": "PASS",
+      "observed": "pasted 1 name(s); no Tempat → «Ini daftar guru atau staf» ticked → «Periksa daftar ini» → the preview → «Selesai» | Aktivasi by email: accounts for Pak Guru Budi: 1 | the school admin's grant: {\"ok\":\"ok\",\"detail\":null,\"url\":\"/konfigurasi/roles?bagian=roles&hasil=ok&kode=ROLE_GRANTED\",\"scopesOffered\":5}",
+      "shots": [
+        "15-pendataan-petakan.png",
+        "16-pendataan-pratinjau.png",
+        "17-pendataan-selesai.png",
+        "18-aktivasi-guru.png",
+        "19-grant-guru-result.png"
+      ]
+    },
+    {
+      "id": "S12b",
+      "title": "the school admin's home says the setup is done: a Kelas, its students, its teacher (ADM-J02)",
+      "verdict": "PASS",
+      "observed": "Kelas true, students true, teacher true: \"Persiapan sekolah Apa yang sudah siap di sekolah ini, dan apa yang masih perlu dikerjakan sebelum guru dan murid mulai. Sudah Kelas aktif · 1 Sudah Murid yang sudah ditempatkan di Kelas · 2 Sudah Setiap Kelas punya guru \"",
+      "shots": [
+        "20-adm-j02-persiapan.png"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "the teacher signs in and opens the class",
+      "verdict": "PASS",
+      "observed": "landed on /mengajar; sees Kelas 1A: true; sign-out control: true; siapkan says: Langsung ke isi PINTAR Ciutkan navigasi Mengajar SD Zayd Pintar Selalu Mengajar Studio ? Bantuan Laporkan masalah ID EN Masuk sebagai Pak Guru Budi Keluar ← Kelas 1A SD Zayd Pintar Selalu / Kelas 1A / 2026/2027 PILIH MATERI TINJAU YANG AKAN DITERIMA MURID SEDI; the Digital Card names «Guru» at «SD Zayd Pintar Selalu»: true",
+      "shots": [
+        "21-teacher-mengajar.png",
+        "22-teacher-siapkan.png",
+        "23-teacher-kartu-digital.png"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Gladys uploads a lesson: the Excel workbook (DAISY-06)",
+      "verdict": "PASS",
+      "observed": "school preselected: \"SD Zayd Pintar Selalu\"; offered: [\"SD Zayd Pintar Selalu\"]; check: passed; media: 2 named, all uploaded: true; saved: true; at SD: courses 0 → 1, lessons 0 → 3",
+      "shots": [
+        "24-studio-unggah.png",
+        "25-studio-unggah-periksa.png",
+        "26-studio-unggah-simpan.png"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Gladys uploads a lesson: Paket Terstruktur",
+      "verdict": "PASS",
+      "observed": "package: BOB-02 sample (workbook fixture); submit → hasil=ok detail=null; media uploaded: 2/2; confirm → hasil=ok detail=null; batch status: MATERIALISED; at SD: courses 2, lessons 6, items 10",
+      "shots": [
+        "27-studio-terstruktur-result.png",
+        "28-studio-terstruktur-confirm.png"
+      ]
+    },
+    {
+      "id": "S15b",
+      "title": "D-029, D-120 Q7, L3 C7: the canonical library is the platform admin's own place: never offered in a school's context, offered alone once she chooses Pustaka PINTAR, and nothing is sent",
+      "verdict": "PASS",
+      "observed": "in Mengelola · SD the picker offers [\"SD Zayd Pintar Selalu\"] (the library 0 time(s)); in Pustaka PINTAR [\"PINTAR Kurikulum Nasional\"]; canonical courses 0 → 0 (nothing sent)",
+      "shots": [
+        "29-studio-pustaka.png"
+      ]
+    },
+    {
+      "id": "S15c",
+      "title": "SD 5 Matematika Bab 1 (synthetic chapter, F-4) imports whole into SD",
+      "verdict": "PASS",
+      "observed": "submit → hasil=ok detail=null; after confirm: /studio/paket/104173a1-64d9-48c2-9b25-ecc50da218f8; batch status: MATERIALISED; SD courses 2 → 3, lessons 6 → 10; this course: items 18 (LATIHAN:6, POST_TEST:8, PRE_TEST:4); the package: 18 question(s), 9 misconception definition(s); SD now holds 9 of them (CR-50: a package carries its own definitions)",
+      "shots": [
+        "30-sd5-bab1-kursus.png",
+        "31-sd5-bab1-kursus-panjang.png"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "Head of department: sees reports on /pimpinan",
+      "verdict": "PASS",
+      "observed": "grant ok=ok; landed /; /pimpinan says: Langsung ke isi PINTAR Ciutkan navigasi SD Zayd Pintar Selalu Mau ke mana hari ini? Pimpinan Studio Laporkan masalah ID EN Masuk sebagai Bu Kepala Dept Keluar Kelas Rendah PIMPINAN Apa yang menunggu Anda Yang muncul di sini memerlukan wewenang, koordinasi, atau penafsiran untuk sekolah secara keseluruhan. Selebihnya ti; sign-out control: true",
+      "shots": [
+        "32-pendataan-petakan.png",
+        "33-pendataan-pratinjau.png",
+        "34-pendataan-selesai.png",
+        "35-kaprodi-pimpinan.png"
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "Studio to Terbit with two people: Bab 1 through the seven steps; the head of department reviews, reading every question, key and reason before approving, then makes and locks the release; Gladys publishes (DAISY-06, BOB-03, D-088(h), HOD-04, HOD-05, GS-09)",
+      "verdict": "PASS",
+      "observed": "start INGESTED|-; susun → STRUCTURED|-; periksa → VALIDATED|-; ajukan → IN_REVIEW|-; D-088(h) the head of department, reviewing, reads 18 of 18 questions, 72 of 72 options with their reason, 18 of 18 keys marked; setujui → APPROVED|-; W1.4: «Buat terbitan» and «Kunci terbitan» in one press → APPROVED|FROZEN; buat → APPROVED|FROZEN; kunci → done in the same press as buat (W1.4); findings on Bab 1: question quality none; student text none; CR-50/CR-82: WEAK_MISCONCEPTION_LINKAGE findings on Bab 1: 0 (must be 0: every wrong option of the chapter names one); readiness: READY | []; terbitkan → APPROVED|PUBLISHED; published: true; its tests: POST_TEST,PRE_TEST",
+      "shots": [
+        "37-terbit-susun.png",
+        "38-terbit-periksa.png",
+        "39-terbit-ajukan.png",
+        "42-terbit-soal-ditinjau.png",
+        "43-terbit-setujui.png",
+        "44-terbit-buat.png",
+        "45-terbit-terbitkan.png"
+      ]
+    },
+    {
+      "id": "S17t",
+      "title": "the head of department's review queue (Studio → «Antrean Tinjauan»): before Bab 1 is sent it says nothing waits; once sent it lists Bab 1, which opens on its package page with «Setujui isi» offered (J4.4, HOD-03)",
+      "verdict": "PASS",
+      "observed": "before Bab 1 was sent: {\"menunggu\":0,\"kosong\":true,\"terdaftar\":false}; once sent: {\"menunggu\":1,\"kosong\":false,\"terdaftar\":true,\"dibuka\":\"/studio/paket/104173a1-64d9-48c2-9b25-ecc50da218f8\",\"setujui\":true}",
+      "shots": [
+        "36-j4-4-antrean-sebelum.png",
+        "40-j4-4-antrean-diajukan.png",
+        "41-j4-4-dibuka-dari-antrean.png"
+      ]
+    },
+    {
+      "id": "S17b",
+      "title": "before the pass mark is set the teacher reads «Batas ketuntasan belum ditetapkan» and Sediakan is refused; the school admin sets Bab 1's pass mark on Konfigurasi → Batas ketuntasan (D-088(b), BOB-49, DAISY-38)",
+      "verdict": "PASS",
+      "observed": "teacher before the mark: Siapkan reads \"Batas ketuntasan belum ditetapkan. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan; sampai itu, pelajaran ini belum bisa disediakan.\"; «Sediakan» → kode=ASSIGN_PASS_MARK_MISSING, the page names the pass mark true and Konfigurasi true; learning assignments made 0; admin: Bab 1's row read \"Matematika Kelas 5 · Bab 1: Pola Bilangan · Matematika · Kelas 5 Batas ketuntasan belum ditetapkan Tetapkan · Matematika\" → «Tetapkan» 60 → the section says true, the row \"Matematika Kelas 5 · Bab 1: Pola Bilangan · Matematika · Kelas 5 Batas ketuntasan: 60% Tetapkan · Matematika Kelas 5 · Bab 1: Pola Bilangan Riwayat\"; in the database 60% set by Bu Admin SD (\"Keputusan rapat guru\"), audited 1",
+      "shots": [
+        "46-ketuntasan-belum-guru.png",
+        "47-ketuntasan-ditolak-guru.png",
+        "48-ketuntasan-ditetapkan.png"
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "the teacher assigns the published Bab 1 to Kelas 1A (Siapkan → Sediakan, BOB-04)",
+      "verdict": "PASS",
+      "observed": "Siapkan read \"Batas ketuntasan: 60%\"; sealed POST_TEST:0.60:SCHOOL,PRE_TEST:-:-; after Sediakan: /mengajar/5ff014f4-414d-4ae0-98b0-e88a790e54e4/siapkan; learning assignments 1; assessment assignments POST_TEST:OPEN,PRE_TEST:OPEN; window in Jakarta time 2026-12-02 00:00:00 .. 2027-01-01 23:59:59 (asked: today .. 2027-01-01; starts at the school's midnight: true; ends at 23:59:59 of 2027-01-01: true)",
+      "shots": [
+        "49-siapkan-pilih.png",
+        "50-siapkan-tinjau.png",
+        "51-siapkan-hasil.png"
+      ]
+    },
+    {
+      "id": "S19",
+      "title": "the student finds Bab 1 and reaches its pre-test (B4)",
+      "verdict": "PASS",
+      "observed": "/belajar offers /belajar/0a43b4ec-7b2a-427e-953e-375481de3285/pemetaan; /belajar/0a43b4ec-7b2a-427e-953e-375481de3285/pemetaan → HTTP 200; open from 2026-12-02 00:00 Jakarta; now 2026-12-02 19:50: Langsung ke isi PINTAR Belajar Sertifikat ? Bantuan ID EN Akun saya Bukan akun Anda? Keluar ← Perjalanan belajar Anda MATEMATIKA KELAS 5 · BAB 1: POLA BILANGAN Pemetaan Awal Ini bukan ujian. Jawaban A",
+      "shots": [
+        "52-murid-belajar-bab1.png",
+        "53-murid-pemetaan.png"
+      ]
+    },
+    {
+      "id": "S20",
+      "title": "the school admin records three more students in Kelas 1A on the Pendataan screen (ADM-J08), then makes the rest of the class's cards in one press, as a printable class set (M7)",
+      "verdict": "PASS",
+      "observed": "enrolled in Kelas 1A: 5; one press on «Buat kartu untuk kelas ini» made 4 card(s) for [\"Budi Murid\",\"Citra Murid\",\"Dodi Murid\",\"Eka Murid\"] (expected [\"Budi Murid\",\"Citra Murid\",\"Dodi Murid\",\"Eka Murid\"]; Ani has hers from S10); every card a 10-digit number and a 6-digit PIN: true; printed: cards true, page title false, the list false; class cards: 5 of 5 (numbers and PINs not recorded); pasted 3 name(s); Tempat «Kelas Rendah · Kelas 1 · Kelas 1A · 2026/2027» for every row → «Periksa daftar ini» → the preview → «Selesai»",
+      "shots": [
+        "54-pendataan-petakan.png",
+        "55-pendataan-pratinjau.png",
+        "56-pendataan-selesai.png",
+        "57-aktivasi-kartu-kelas.png",
+        "58-aktivasi-kartu-kelas-cetak.png"
+      ]
+    },
+    {
+      "id": "S21",
+      "title": "five students take Bab 1's pre-test and post-test to plan; student 2 changes the first post-test answer and reloads mid-test (STU-07); student 3 loses the network at the second post-test question and is told so, the answer kept and sent when it returns (J6.8); student 4 chooses the last post-test answer, does not press «Simpan jawaban ini», and hands in (W3); each result page says what was answered and whether the school's target was met (M3, W4)",
+      "verdict": "PASS",
+      "observed": "Ani Murid: pre 2/4, post 7/8; «Kumpulkan» asked first; the page says \"7 dari 8 soal dijawab tepat\" and \"Lulus.\" true (sealed 0.60, lulus true); STU-07 Budi Murid changed the first answer and reloaded: {\"bisaUbah\":true,\"lanjutKeBerikutnya\":true}; Budi Murid: pre 1/4, post 6/8; «Kumpulkan» asked first; the page says \"6 dari 8 soal dijawab tepat\" and \"Lulus.\" true (sealed 0.60, lulus true); J6.8 Citra Murid offline at question 2: {\"tanda\":\"Sedang luring. Jawaban Anda disimpan dan dikirim saat tersambung lagi.\",\"ditutup\":false,\"disebutTersimpan\":false,\"diPerangkat\":1,\"tersimpanLagi\":true,\"tandaHilang\":true}; Citra Murid: pre 0/4, post 5/8; «Kumpulkan» asked first; the page says \"5 dari 8 soal dijawab tepat\" and \"Lulus.\" true (sealed 0.60, lulus true); Dodi Murid: pre 3/4, post 8/8 (the last answer chosen, not saved); «Kumpulkan» asked first; the page says \"8 dari 8 soal dijawab tepat\" and \"Lulus.\" true (sealed 0.60, lulus true); Eka Murid: pre 2/4, post 4/8; «Kumpulkan» asked first; the page says \"4 dari 8 soal dijawab tepat\" and \"Belum lulus.\" true (sealed 0.60, lulus false) | this assignment's sessions: POST_TEST OFFICIAL FINALIZED x5, PRE_TEST OFFICIAL FINALIZED x5",
+      "shots": [
+        "60-d064-murid1-hasil.png",
+        "62-d064-murid4-hasil.png"
+      ]
+    },
+    {
+      "id": "S21b",
+      "title": "while the first student has the Uji Penguasaan open, the teacher follows «Lihat nama murid» from «Lihat bukti» and reads who handed in, who started and who has not (EDU-J23, EDU-J24)",
+      "verdict": "PASS",
+      "observed": "handed in: \"\"; started, not handed in: \"Ani MuridMulai 19.50 WIB · sisa 43449 menitAtur · Ani Murid\"; not attempted: \"Budi Murid Citra Murid Dodi Murid Eka Murid\"",
+      "shots": [
+        "59-edu23-siapa-tengah.png"
+      ]
+    },
+    {
+      "id": "S21c",
+      "title": "one computer, two students: the first reads a lesson to its second page and signs out with «Keluar»; the next signs in on the same browser and finds his own home and the lesson at its first page (STU-J16, STU-J17, STU-J18, W2)",
+      "verdict": "PASS",
+      "observed": "Ani turned the first lesson from \"Halaman 1/3\" to \"Halaman 2/3\"; «Keluar» → /; Back and refresh → /masuk (not Ani's: true); /belajar afterwards no longer Ani's: true; Budi signed in on the same browser: greeted as Budi with no Ani on the page: true; the same lesson opens for Budi at \"Halaman 1/3\" (expected \"Halaman 1/3\")",
+      "shots": [
+        "63-stu-j16-ani-halaman-2.png",
+        "64-stu-j17-budi-belajar.png",
+        "65-stu-j18-budi-pelajaran.png"
+      ]
+    },
+    {
+      "id": "S21d",
+      "title": "after the Uji Penguasaan's result, the student follows «Apa berikutnya» and reads what comes next; below target she is told so and where to review, and her chapter card says it (STU-J22, X-15-STU, M3, W4)",
+      "verdict": "FAIL",
+      "observed": "Eka Murid followed «Apa berikutnya» from the result: \"Apa berikutnya\"; 0 thing(s) offered, the attempt left offered false (\"\"); the honest end shown true; below target said with the way to review: true; her home offers the attempt and is not «Selesai»: false (first card \"Selesai · belum mencapai target\"); the page says: \"← Hasil SETELAH BAB INI Apa berikutnya Belum mencapai target. Bab ini selesai dikerjakan, tetapi targetnya belum tercapai. Lihat bagian yang perlu dipelajari lagi TIDAK ADA LAGI YANG MENUNGGU Semua yang disediakan untuk Anda sudah selesai. Materi baru, jika ad\"",
+      "shots": [
+        "66-stu-j22-apa-berikutnya.png",
+        "67-m3-kartu-belum-target.png"
+      ]
+    },
+    {
+      "id": "S21e",
+      "title": "the same student on another device: Ani signs in on a different browser and the lesson continues where she left it (STU-J19)",
+      "verdict": "PASS",
+      "observed": "on a second browser Ani's lesson opens at \"Halaman 2/3\" (left at \"Halaman 2/3\" on the shared computer; the first page is \"Halaman 1/3\")",
+      "shots": [
+        "68-stu-j19-perangkat-lain.png"
+      ]
+    },
+    {
+      "id": "S21f",
+      "title": "a student with every chapter finished and nothing else waiting: Budi's home says «Tidak ada lagi yang menunggu» and where new work will appear, never «Ini yang sedang berjalan hari ini.» (J6.13, STU-18)",
+      "verdict": "PASS",
+      "observed": "Budi Murid signed in with the class card and reached the home: the honest end reads \"TIDAK ADA LAGI YANG MENUNGGU Semua yang disediakan untuk Anda sudah selesai. Materi baru, jika ada, akan muncul di halaman Belajar.\"; the heading reads \"BELAJAR Halo, Budi\" («sedang berjalan hari ini» absent); next-step panels 0; the chapter card reads \"Selesai · target tercapai\"",
+      "shots": [
+        "69-j6-13-tidak-ada-lagi.png"
+      ]
+    },
+    {
+      "id": "S21g",
+      "title": "a student switches the screens to English with «EN» and back with «ID»; the home and the lesson's chrome change, the lesson's text does not (J6.14, STU-20)",
+      "verdict": "PASS",
+      "observed": "Citra Murid: the lesson in Indonesian reads \"Halaman 1/3\"; after «EN» the home reads \"HOME Hello, Citra NOTHING ELSE IS WAITING Everything assigned to you is finished. Anything new will appear on your Learn\", the lesson's chrome \"Page 1/3\" and its text unchanged true (\"Apa itu pola bertambah Lihat barisan 2, 5, 8, 11. Dari 2 ke 5 bertambah 3, dari \"); after «ID» \"Halaman 1/3\"",
+      "shots": [
+        "70-j6-14-beranda-en.png",
+        "71-j6-14-pelajaran-en.png"
+      ]
+    },
+    {
+      "id": "S21h",
+      "title": "a student comes back to her finished chapter from her home («Lihat hasil»): her certifying result shows her own counts and says the answers and each question's result are not shown; no per-question review, nothing internal and nobody else's (STU-16, J6.12; D2-R R-h)",
+      "verdict": "PASS",
+      "observed": "Ani Murid reached «Hasil» from her home; 0 question(s) under review and 0 answer(s) shown (a certifying result: 0 and 0); the counts «7 dari 8 soal dijawab tepat» (her Uji Penguasaan had 8); «tidak ditampilkan» said true; other learners named none; internal word none; identifier none",
+      "shots": [
+        "72-stu16-tinjau.png"
+      ]
+    },
+    {
+      "id": "S21i",
+      "title": "the certificate as students meet it: above the target it is listed and opens issued with its actions; below the target there is none, and opening the certificate page creates none (STU-17)",
+      "verdict": "PASS",
+      "observed": "Ani Murid: certificates before ISSUED; the list shows «Berlaku» and links the chapter 1 time(s); after rendering the list ISSUED; opened: issued, with its actions true; printed: the sheet alone (0 other element(s) visible), 210 mm wide; the A4 PDF has 1 page(s); CI-1b BERLAKU printed: the sheet with «Periksa keaslian», the QR and the link, one page; Eka Murid: certificates before none, after opening the certificate page twice none; the list says none true; the chapter's page shows no credential true",
+      "shots": [
+        "73-stu17-daftar.png",
+        "74-stu17-sertifikat.png",
+        "75-stu17-sertifikat-cetak.png",
+        "76-stu17-belum.png"
+      ]
+    },
+    {
+      "id": "S21j",
+      "title": "the certificate printed in each state (CI-1b, L-105): under review it prints Daisy's line ahead of the certificate with its QR and link; replaced, it prints only a notice (no name, no pass sentence, no new number) with the QR and link; «Cetak» on a page loaded before a replacement prints nothing and the page shows the current certificate with «Menggantikan …» (AR-A, Sharon 00:31Z: the print only when the re-read shows the certificate displayed; a planted defeat of that comparison prints the new credential and is caught); the chain's end prints the current credential, the replaced one opened by its own id only the notice; a planted print rule hiding the line or the notice turns each check red",
+      "verdict": "PASS",
+      "observed": "DITINJAU printed: as it must; the planted print rule is caught (the review line is not printed); DITINJAU with a planted clip: caught; DITINJAU printed in EN: as it must, the line whole; planted: «Cetak»'s certificate comparison defeated → the new credential printed, caught; «Cetak» pressed on the page loaded while valid, after the replacement: nothing printed; the page now shows the current certificate with «Menggantikan …»; the chain's end printed: the current credential, as it must; DIGANTIKAN printed (opened by its own id): as it must; the planted print rule is caught (the check link is not on the paper); the certificate is ISSUED again for the steps after",
+      "shots": [
+        "77-ci1b-ditinjau.png",
+        "78-ci1b-digantikan.png"
+      ]
+    },
+    {
+      "id": "S22",
+      "title": "the teacher reaches Lihat bukti by clicking and reads the class figures from official evidence, follows «Lihat per soal» to the questions the class found hard (M5, D-088(k)), then opens a student's record from the roster (EDU-12, X-10, EDU-J03, M4)",
+      "verdict": "PASS",
+      "observed": "clicked /mengajar → Kelas 1A → «Lihat bukti»; M5: «Lihat per soal» → /soal: handed in 5 (expected 5); 8 question(s) (expected 8), each with one key: true; right answers 30 (plan 30), hardest first: true; [\"2 dari 5 menjawab tepat\",\"3 dari 5 menjawab tepat\",\"3 dari 5 menjawab tepat\",\"4 dari 5 menjawab tepat\",\"4 dari 5 menjawab tepat\",\"4 dari 5 menjawab tepat\",\"5 dari 5 menjawab tepat\",\"5 dari 5 menjawab tepat\"]; may need help: Ani Murid, Budi Murid, Citra Murid, Eka Murid (expected Ani Murid, Budi Murid, Citra Murid, Eka Murid), 10 line(s) (plan 10); nothing reading like an integrity console: true; M4: Ani Murid's record: \"Ani Murid\"; assessments: \"PENILAIAN DI KELAS INI PEMETAAN AWAL · MATEMATIKA KELAS 5 · BAB 1: POLA BILANGAN Sudah mengumpulkan UJI PENGUASAAN · MATEMATIKA KELAS 5 · BAB 1: POLA BILANGAN Sudah mengumpulkan\"; results: \"HASIL RESMI Penguasaan yang tercatat pada tiap asesmen yang sudah dinilai. PEMETAAN AWAL · MATEMATIKA KELAS 5 · BAB 1: POLA BILANGAN 50% UJI PENGUASAAN · MATEMATIKA KELAS 5 · BAB 1: POLA BILANGAN 88% \" (expected the Uji Penguasaan at 88%; Pemetaan Awal 50% shown true); expected comprehension 75% and net gain +35 poin (from the plan); on the page: comprehension true, net gain true, mastery by part shown true; figures still absent: 0 (misconceptions need registered codes, D-063); Mengumpulkan [\"5/5\",\"5/5\"]; the figures section says: \"KESIMPULAN PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Pemahaman 75% Rata-rata penguasaan kelas pada Uji Penguasaan. Dari 5 murid · minimum 5 Topik mana yang paling menurunkan angka ini: lihat Penguasaan per bagian di bawah. Kenaikan +35 poin Rata-rata selisih penguasaan sebelum dan sesudah pembelajaran, dihitung per pasangan murid dan bab: murid yang mengerjakan dua bab memberi dua pasangan. Dari 5 murid · minimum 5 Kenaikan menunjukkan seberapa jauh kelas bergerak, bukan apakah target tercapai. Baca bersama Pemahaman dan Sebaran hasil. Penguasaan per bagian Memecahkan Masalah dengan Pola Kalian dapat memakai pola bertambah, berkurang, atau dikali untuk memecahkan masalah s\"",
+      "shots": [
+        "79-d064-guru-bukti.png",
+        "80-m5-guru-per-soal.png",
+        "81-m4-guru-murid.png"
+      ]
+    },
+    {
+      "id": "S22m",
+      "title": "the teacher reads the misunderstandings that recur in Kelas 1A on «Lihat bukti»: each one the chapter's package defines, by its label, with how often it occurred and how to help, the most frequent first, counted from the class's own wrong answers and naming no student (J4.10; CR-50: a package carries its definitions)",
+      "verdict": "PASS",
+      "observed": "the figure «»: 0 row(s) [] for 0 code(s) shared by at least 5 learners; 7 code(s) shared by fewer said withheld: true; each the package's own definition with its remediation: true; most frequent first: true; 0 on the page of 23 wrong answers carrying a code in the class; no student named: true",
+      "shots": [
+        "82-j410-guru-miskonsepsi.png"
+      ]
+    },
+    {
+      "id": "S22b",
+      "title": "the teacher asks the learner under the target to read two lessons again from «Lihat bukti»; she finds the request on her home, reads the first lesson again from its first page to its last, and the teacher sees it counted (D-085 M3, J5.12)",
+      "verdict": "FAIL",
+      "observed": "listed first: Eka true; ticked by default: Eka only; her line reads \"Eka Murid di bawah target · 50%\"; sent: true; recorded: 2 lesson(s) of 4; her home asks her to read 2 lesson(s) again; the lesson opened at \"Halaman 1/3\" and was read to \"Halaman 3/3\"; marked read again: 1; her home shows 1 read; the teacher reads \"EKA MURID 2 Des 2026 · 1 dari 2 pelajaran sudah dibaca lagi\"",
+      "shots": [
+        "83-m3-ulang-pilih.png",
+        "84-m3-ulang-terkirim.png",
+        "85-m3-ulang-beranda.png",
+        "86-m3-ulang-dibaca.png",
+        "87-m3-ulang-guru.png"
+      ]
+    },
+    {
+      "id": "S23",
+      "title": "the head of department reads Kelas 1A's figures beside the class's size on /pimpinan, opens and prints the class's report and comes back, reads their department's roster and opens a learner's record from it (HOD-09, X-10, HOD-J05, HOD-J06, HOD-J09)",
+      "verdict": "PASS",
+      "observed": "«Yang didukung bukti» says: \"BAGIAN B YANG DIDUKUNG BUKTI Angka bagian ini dihitung per kelas. Bukalah kelasnya di bagian Per kelas di bawah.\"; the department's roster lists 5 of 5 students; below the department: \"LINGKUP YANG ANDA PIMPIN Kelas 1 Kelas 1A\"; report: print offered true, prints the report without its controls true, the way back («Pimpinan» or the history-back) on /pimpinan true (HOD-J09); HOD-J06: Ani Murid's record opened from the roster: \"Ani Murid\"; placement \"PERIODE AKADEMIK 2026/2027 PENEMPATAN SEKARANG Kelas 1A\"; learning record: \"CATATAN BELAJAR Pemetaan Awal Penguasaan 50% Uji Penguasaan Penguasaan 88%\"; HOD-02 outside the department: {\"the school's root\":\"refused\",\"the other school\":\"refused\"}; Kelas 1A: \"Kelas 1A Ada angka\", size shown 5 (expected 5: HOD-J05); expected comprehension 75% and net gain +35 poin, as on «Lihat bukti»; comprehension shown true, net gain shown true; the class's figures say: \"Kelas 1A Ada angka Murid di kelas ini sekarang · 5 Pemahaman 75% Rata-rata penguasaan kelas pada Uji Penguasaan. dari 5 Kenaikan +35 poin Rata-rata selisih penguasaan sebelum dan sesudah pembelajaran, dihitung per pasangan murid dan bab: murid yang mengerjakan dua bab memberi dua pasangan. dari 5 Sebaran hasil Uji Penguasaan Hasil 5 murid yang sudah mengerjakan Mantap 2 Berkembang 2 Perlu penguatan 1 Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan bata\"",
+      "shots": [
+        "88-d064-kaprodi-pimpinan.png",
+        "89-hod-j09-laporan-cetak.png",
+        "90-d064-kaprodi-murid.png",
+        "91-hod-j06-rincian-murid.png",
+        "92-hod-02-di-luar-ditolak.png"
+      ]
+    },
+    {
+      "id": "S23d",
+      "title": "the dean: the school admin adds the dean by the screens; the dean reads the school on /pimpinan, opens «Buka ringkasan sekolah» by clicking, and is refused every place that writes (J7.3, DEA-02, DEA-03, DEA-06)",
+      "verdict": "PASS",
+      "observed": "pasted 1 name(s); no Tempat → «Ini daftar guru atau staf» ticked → «Periksa daftar ini» → the preview → «Selesai» | «Dekan» at the school's root: {\"ok\":\"ok\",\"detail\":null,\"url\":\"/konfigurasi/roles?bagian=roles&hasil=ok&kode=ROLE_GRANTED\",\"scopesOffered\":5} | signed in, landed on /pimpinan | /pimpinan \"Apa yang menunggu Anda\": SD Zayd Pintar Selalu PIMPINAN Apa yang menunggu Anda Yang muncul di sini memerlukan wewenang, koordinasi, atau penafsiran untuk sekolah secara keseluruhan. Selebihnya tidak muncul. BAGIAN A KEPUTUSAN Tidak ada keputusan yang menunggu Anda. PINTAR mengusulkan, manusia memutuskan. BAGIAN B YANG DIDUK | the school summary \"SD Zayd Pintar Selalu\": SD Zayd Pintar Selalu RINGKASAN SEKOLAH SD Zayd Pintar Selalu Angka dihitung 2 Des 2026, 19.56 WIB dari semua bukti sekolah ini, di setiap tahun ajaran, sampai saat itu. ← Pimpinan Cetak laporan Bagian A Capaian kompetensi Belum cukup data untuk menampilkan angka ini. Sekarang 5 murid; perlu 10. Angka ini muncul setelah cukup murid menyelesaikan Uji Penguasa | places that write: {\"/konfigurasi\":\"refused\",\"/aktivasi\":\"refused\",\"/studio\":\"refused\",\"/pendataan\":\"refused\"}",
+      "shots": [
+        "93-pendataan-petakan.png",
+        "94-pendataan-pratinjau.png",
+        "95-pendataan-selesai.png",
+        "96-j7-3-dekan-pimpinan.png",
+        "97-j7-3-dekan-ringkasan-sekolah.png",
+        "98-j7-3-dekan-ditolak.png"
+      ]
+    },
+    {
+      "id": "S23i",
+      "title": "the head of department reviews Kelas 1A's integrity observations in Studio → «Tinjauan Integritas»: observations, never a verdict; her review («Diteruskan ke pihak sekolah») is recorded and changes no score, and the reviewed sitting leaves her waiting list (FD-7); the student sees none of it (HOD-07, X-11)",
+      "verdict": "PASS",
+      "observed": "the page frames them as material for a human true, carries a verdict word false, names the observation true, names the student true; the review «Diteruskan ke pihak sekolah» is on the record as REFERRED_TO_INSTITUTION; the class's scores unchanged true; FD-7: after her review the sitting is still offered false; 1 other sitting(s) wait; the list says nothing waits false; Budi Murid sees it on none of /belajar, her result and /studio/integritas (which ends at /studio/integritas)",
+      "shots": [
+        "99-hod07-integritas.png",
+        "100-hod07-dicatat.png",
+        "101-x11-murid-studio.png"
+      ]
+    },
+    {
+      "id": "C12a",
+      "title": "C-12 baseline: every catalogue reading the Guru, the Kepala departemen and the Dekan take at Kelas 1A, its Bagian and the school; the protected sources; rosters and «Murid» lists; the Guru's identity; the screens",
+      "verdict": "PASS",
+      "observed": "catalogue MC-10, 17 metrics, 240 readings (35 ok), md5 1014094b43201e3431b1a8f8c5dc6542; sources {\"briefing_kelas\":5,\"academic_responses\":[61,\"84f183f42386288820d8f18f7455a03b\"],\"academic_certificates\":[4,\"107c04f0f69f887bcb6352fb9c804558\"],\"item_statistics_kelas\":[12,\"e9ee91f7374918cfbadaacbaf04e469a\"],\"question_health_kelas\":[0,\"d41d8cd98f00b204e9800998ecf8427e\"],\"official_sessions_academic\":[10,\"b92be28c848494f670eb05293fca6c61\"]}; rosters {\"kelas\":[5,\"7bfff22b51f10baa695ac4617e207f01\"],\"murid_bagian\":[5,\"8107ea3b91f76e119dae42c1747bf0ea\"],\"murid_sekolah\":[5,\"8107ea3b91f76e119dae42c1747bf0ea\"],\"konfigurasi_murid\":[5,\"fe98ea40194c09c9c2e0056cf564eff4\"]}; the Guru {\"roles\":\"51257306614054ceba857c9b59be1adf\",\"numbers\":1,\"accounts\":1,\"person_id\":\"e85678c7-b5d7-47e6-9386-a821095f5016\",\"roles_aktif\":\"EDUCATOR\",\"persons_named\":1}; «Lihat bukti» Kelas 1A: Pemahaman 75% Rata-rata penguasaan kelas pada Uji Penguasaan. Dari 5 murid · minimum 5 Topik mana yang paling menurunkan angka ini: lihat Penguasaan per bagian di bawah. | Kenaikan +35 poin Rata-rata selisih penguasaan sebelum dan sesudah pembelajaran, dihitung per pasangan murid dan bab: murid yang (Pemahaman 75% from 5, Kenaikan +35 poin from 5: true)",
+      "shots": []
+    },
+    {
+      "id": "C12b",
+      "title": "C-12 the place: the school admin makes «Pengembangan Guru» for educators → a Tingkat → two Kelas on Struktur sekolah, records and appoints the facilitator, the responsible Kepala departemen and another Guru, and enrols the Guru as «Peserta» on Konfigurasi (C1)",
+      "verdict": "PASS",
+      "observed": "made on Struktur sekolah: Pengembangan Guru:PROFESSIONAL_DEVELOPMENT, Angkatan Guru 2026:PROFESSIONAL_DEVELOPMENT, Kelas Pengembangan A:PROFESSIONAL_DEVELOPMENT, Kelas Pengembangan B:PROFESSIONAL_DEVELOPMENT; marked «Pengembangan profesi guru» 4 time(s); facilitator: pasted 1 name(s); no Tempat → «Ini daftar guru atau staf» ticked → «Periksa daftar ini» → the preview → «Selesai»; EDUCATOR at «Kelas Pengembangan A»: ok; responsible Kepala departemen: pasted 1 name(s); no Tempat → «Ini daftar guru atau staf» ticked → «Periksa daftar ini» → the preview → «Selesai»; HEAD_OF_DEPARTMENT at «Pengembangan Guru»: ok; another Guru (facilitator of the other PD Kelas): pasted 1 name(s); no Tempat → «Ini daftar guru atau staf» ticked → «Periksa daftar ini» → the preview → «Selesai»; EDUCATOR at «Kelas Pengembangan B»: ok; SMA's first administrator by «Menunjuk admin sekolah pertama»: ok; a Guru of SMA Zayd recorded and activated: pasted 1 name(s); no Tempat → «Ini daftar guru atau staf» ticked → «Periksa daftar ini» → the preview → «Selesai»; Aktivasi «Aktifkan dengan email»; a Guru of SMA Zayd: ok; Pak Guru Eko activates and lands on /mengajar; Bu Guru Rini SMA activates and lands on /mengajar; «Daftarkan sebagai peserta» → ok PD_ENROLLED, «»; the places offered [\"—\",\"Angkatan Guru 2026 (2026/2027)\",\"Angkatan Guru 2026 · Kelas Pengembangan A (2026/2027)\",\"Angkatan Guru 2026 · Kelas Pengembangan B (2026/2027)\"]; the Guru's membership in «Kelas Pengembangan A» 1; persons|accounts|numbers 15|15|12 → 15|15|12 (the enrolment made no person, account or number)",
+      "shots": [
+        "105-c12-struktur.png",
+        "106-pendataan-petakan.png",
+        "107-pendataan-pratinjau.png",
+        "108-pendataan-selesai.png",
+        "109-pendataan-petakan.png",
+        "110-pendataan-pratinjau.png",
+        "111-pendataan-selesai.png",
+        "112-pendataan-petakan.png",
+        "113-pendataan-pratinjau.png",
+        "114-pendataan-selesai.png",
+        "115-pendataan-petakan.png",
+        "116-pendataan-pratinjau.png",
+        "117-pendataan-selesai.png",
+        "118-c12-peserta.png"
+      ]
+    },
+    {
+      "id": "C12c",
+      "title": "C-12 the content: Gladys uploads the two original filler packages [UJI INTERNAL] (Konteks «Pengembangan profesi»); the PD Kepala departemen reviews, makes and locks each release, Gladys publishes; the school admin sets each pass mark; the facilitator assigns Bab 1, then Bab 2",
+      "verdict": "PASS",
+      "observed": "Bab 1: PROFESSIONAL_DEVELOPMENT INGESTED; susun → STRUCTURED|-; periksa → VALIDATED|-; ajukan → IN_REVIEW|-; D-088(h) the head of department, reviewing, reads 8 of 8 questions, 24 of 24 options with their reason, 8 of 8 keys marked; setujui → APPROVED|-; W1.4: «Buat terbitan» and «Kunci terbitan» in one press → APPROVED|FROZEN; buat → APPROVED|FROZEN; kunci → done in the same press as buat (W1.4); findings on PD Bab 1: question quality WARNING WEAK_MISCONCEPTION_LINKAGE x8; student text none; readiness: ACTION_REQUIRED | [{\"code\": \"READINESS_ITEM_WARNING\", \"count\": 4, \"lesson\": \"[UJI INTERNAL] Tujuan yang dapat diamati\", \"pattern\": \"WEAK_MISCONCEPTION_LINKAGE\", \"lesson_id\": \"3545005d-eac3-4718-9e05-e4b5bc096adc\"}, {\"code\": \"READINESS_ITEM_WARNING\", \"count\": 4, \"lesson\": \"[UJI INTERNAL] Menyusun langkah pertemuan\", \"pattern\": \"WEAK_MISCONCEPTION_LINKAGE\", \"lesson_id\": \"50442037-9696-4e81-bc41-a9db1ea2dc2e\"}]; publishing before the review: refused; the page says: Langkah menuju terbit Tujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu. Susun isi (Selesai) Periksa isi (Selesai) Ajukan untuk ditinjau (Selesai) Setujui isi (Selesai) Buat terbitan (Selesai) Kunci terbitan (Selesai) Terbitk; the school admin reviewed 1 finding(s); readiness now: READY | []; terbitkan → APPROVED|PUBLISHED; Bab 1 → APPROVED|PUBLISHED; Bab 2: PROFESSIONAL_DEVELOPMENT INGESTED; susun → STRUCTURED|-; periksa → VALIDATED|-; ajukan → IN_REVIEW|-; D-088(h) the head of department, reviewing, reads 8 of 8 questions, 24 of 24 options with their reason, 8 of 8 keys marked; setujui → APPROVED|-; W1.4: «Buat terbitan» and «Kunci terbitan» in one press → APPROVED|FROZEN; buat → APPROVED|FROZEN; kunci → done in the same press as buat (W1.4); findings on PD Bab 2: question quality WARNING WEAK_MISCONCEPTION_LINKAGE x8; student text none; readiness: ACTION_REQUIRED | [{\"code\": \"READINESS_ITEM_WARNING\", \"count\": 4, \"lesson\": \"[UJI INTERNAL] Ciri umpan balik yang berguna\", \"pattern\": \"WEAK_MISCONCEPTION_LINKAGE\", \"lesson_id\": \"612d034c-61df-46b0-967d-c4f3abe32e64\"}, {\"code\": \"READINESS_ITEM_WARNING\", \"count\": 4, \"lesson\": \"[UJI INTERNAL] Murid memakai umpan balik\", \"pattern\": \"WEAK_MISCONCEPTION_LINKAGE\", \"lesson_id\": \"1d2ae4d4-c482-4fcc-b6b6-a8e0b5d961b1\"}]; publishing before the review: refused; the page says: Langkah menuju terbit Tujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu. Susun isi (Selesai) Periksa isi (Selesai) Ajukan untuk ditinjau (Selesai) Setujui isi (Selesai) Buat terbitan (Selesai) Kunci terbitan (Selesai) Terbitk; the school admin reviewed 1 finding(s); readiness now: READY | []; terbitkan → APPROVED|PUBLISHED; Bab 2 → APPROVED|PUBLISHED; pass marks: 60,60; the PD Kelas's Siapkan offers the academic Bab 1: false; Bab 1: Siapkan read «Batas ketuntasan: 60%»; assigned true; sealed POST_TEST:0.60:SCHOOL,PRE_TEST:-:-; Bab 2: Siapkan read «Batas ketuntasan: 60%»; assigned true; sealed POST_TEST:0.60:SCHOOL,PRE_TEST:-:-",
+      "shots": [
+        "119-c12-b1-terbit-susun.png",
+        "120-c12-b1-terbit-periksa.png",
+        "121-c12-b1-terbit-ajukan.png",
+        "122-c12-b1-terbit-soal-ditinjau.png",
+        "123-c12-b1-terbit-setujui.png",
+        "124-c12-b1-terbit-buat.png",
+        "125-c12-b1-terbit-terbitkan-ditolak.png",
+        "126-c12-b1-terbit-temuan-ditinjau.png",
+        "127-c12-b1-terbit-terbitkan.png",
+        "128-c12-b2-terbit-susun.png",
+        "129-c12-b2-terbit-periksa.png",
+        "130-c12-b2-terbit-ajukan.png",
+        "131-c12-b2-terbit-soal-ditinjau.png",
+        "132-c12-b2-terbit-setujui.png",
+        "133-c12-b2-terbit-buat.png",
+        "134-c12-b2-terbit-terbitkan-ditolak.png",
+        "135-c12-b2-terbit-temuan-ditinjau.png",
+        "136-c12-b2-terbit-terbitkan.png",
+        "137-c12-siapkan-pd.png"
+      ]
+    },
+    {
+      "id": "C12d",
+      "title": "C-12 the Guru's journey: from /mengajar, «Pembelajaran Saya»; both Bab: Pemetaan Awal → every lesson → Uji Penguasaan (the network drops and returns once in Bab 1's) → Hasil; two certificates, each verified by its token",
+      "verdict": "PASS",
+      "observed": "signed in, landed /; «Pembelajaran Saya» lists both Bab with their [UJI INTERNAL] titles: true; Bab 1: pre 2/4, lessons read 2, post 4/4; the page says «4 dari 4 soal dijawab tepat», target met true; offline at question 2: {\"tanda\":\"Sedang luring. Jawaban Anda disimpan dan dikirim saat tersambung lagi.\",\"ditutup\":false,\"disebutTersimpan\":false,\"diPerangkat\":1,\"tersimpanLagi\":true,\"tandaHilang\":true}; Bab 2: pre 1/4, lessons read 2, post 3/4; the page says «3 dari 4 soal dijawab tepat», target met true; certificates issued 2 (waited 0 s after the last hand-in); Bab 1's certificate: its page shows the verification link true; verified by its token anonymously: page «Berlaku» true, API 200, the holder's name hidden true; Bab 2's certificate: its page shows the verification link true; verified by its token anonymously: page «Berlaku» true, API 200, the holder's name hidden true",
+      "shots": [
+        "138-c12-pembelajaran-saya.png",
+        "140-c12-hasil-bab1.png",
+        "141-c12-hasil-bab2.png",
+        "142-c12-sertifikat-bab1.png",
+        "143-c12-sertifikat-bab2.png"
+      ]
+    },
+    {
+      "id": "C12e",
+      "title": "C-12 P4 evidence: four FINALIZED sessions and their results, readable by the Guru; two sealed certificates, both verified; nothing rewritten; a place's and a sealed course's context cannot be changed",
+      "verdict": "PASS",
+      "observed": "sessions POST_TEST:FINALIZED:OFFICIAL,POST_TEST:FINALIZED:OFFICIAL,PRE_TEST:FINALIZED:OFFICIAL,PRE_TEST:FINALIZED:OFFICIAL; results 4, superseded 0; the Guru reads 4 sessions and 4 results; certificates 2, sealed and standing 2, held by the Guru true; verified 2/2; a change of context: kelas:REFUSED a place's learning_context is set when it is created and never changes (D-069(d)) | bagian:REFUSED a place's learning_context is set when it is created and never changes (D-069(d)) | kursus:REFUSED public.courses.learning_context is immutable once the course is frozen (INV-04)",
+      "shots": []
+    },
+    {
+      "id": "C12f",
+      "title": "C-12 P5 visibility per D-069(b), by each role's own login and on screen: the facilitator, the responsible Kepala departemen, the Dekan, the school admin, another Guru, another Kepala departemen, a student; the facilitator's «Lihat per soal» shows no individual answers",
+      "verdict": "PASS",
+      "observed": "the facilitator: {\"sesi\":4,\"progres\":4,\"hasil\":4,\"jawaban\":0,\"sinyal\":0,\"catatan\":\"FULL\"}; the responsible Kepala departemen: {\"sesi\":4,\"progres\":4,\"hasil\":4,\"jawaban\":0,\"sinyal\":0,\"catatan\":\"FULL\"}; the Dekan: {\"sesi\":4,\"progres\":4,\"hasil\":0,\"jawaban\":0,\"sinyal\":0,\"catatan\":\"FULL\"}; the school admin: {\"sesi\":4,\"progres\":0,\"hasil\":0,\"jawaban\":0,\"sinyal\":0,\"catatan\":\"COMPLETION\"}; another Guru: {\"sesi\":0,\"progres\":0,\"hasil\":0,\"jawaban\":0,\"sinyal\":0,\"catatan\":\"REFUSED:PR090:PD_RECORD_NOT_ALLOWED\"}; another Kepala departemen: {\"sesi\":0,\"progres\":0,\"hasil\":0,\"jawaban\":0,\"sinyal\":0,\"catatan\":\"REFUSED:PR090:PD_RECORD_NOT_ALLOWED\"}; a Guru of SMA Zayd: {\"sesi\":0,\"progres\":0,\"hasil\":0,\"jawaban\":0,\"sinyal\":0,\"catatan\":\"REFUSED:PR090:PD_RECORD_NOT_ALLOWED\"}; a student (Ani Murid): sessions|results|answers|integrity 0|0|0|0; the participant: sessions 4, results 4, answers 32; on screen: the facilitator true, the PD Kepala departemen true, the Dekan true (full columns); the school admin true (completion only); the facilitator's Kelas heads its list «Peserta» true, «Murid» false, and names the Guru true; another Guru at the record's address: refused true; another Kepala departemen at the record's address: refused true; a student at the record's address: refused true; the facilitator's «Lihat per soal» for Bab 2's Uji Penguasaan (/mengajar/<PD Kelas>/soal): names the participant false, refused true; it reads «PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Lihat bukti Masuk sebagai Bu Fasilitator Wulan Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD »",
+      "shots": [
+        "144-c12-catatan-fasilitator.png",
+        "145-c12-catatan-kepala.png",
+        "146-c12-catatan-dekan.png",
+        "147-c12-catatan-admin.png",
+        "148-c12-lihat-per-soal-pd.png"
+      ]
+    },
+    {
+      "id": "C12f2",
+      "title": "C-12 X5 (owner, 7 Nov): the PD Kelas's Ringkasan Kelas is a professional-learning summary — the owner's sentence, the participants alphabetical with each audience's own columns, no academic figure, score line, band or «Perlu penguatan», nothing promised; the school admin reaches it from Konfigurasi «Laporan»; another Guru and a student see no participant; at 390 px nothing spills sideways",
+      "verdict": "PASS",
+      "observed": "the facilitator: summary true, the sentence true, academic marks false, a promise or band false, names the Guru true, alphabetical true, columns [\"Peserta\",\"Sudah mulai\",\"Pemetaan Awal\",\"Pelajaran selesai\",\"Uji Penguasaan\",\"Hasil\",\"Selesai\"]; the PD Kepala departemen: summary true, the sentence true, academic marks false, a promise or band false, names the Guru true, alphabetical true, columns [\"Peserta\",\"Sudah mulai\",\"Pemetaan Awal\",\"Pelajaran selesai\",\"Uji Penguasaan\",\"Hasil\",\"Selesai\"]; the Dekan: summary true, the sentence true, academic marks false, a promise or band false, names the Guru true, alphabetical true, columns [\"Peserta\",\"Sudah mulai\",\"Pemetaan Awal\",\"Pelajaran selesai\",\"Uji Penguasaan\",\"Hasil\",\"Selesai\"]; the school admin: summary true, the sentence true, academic marks false, a promise or band false, names the Guru true, alphabetical true, columns [\"Peserta\",\"Sudah mulai\",\"Pemetaan Awal\",\"Uji Penguasaan\",\"Selesai\"]; Konfigurasi «Laporan» links the PD Kelas's summary true; another Guru at the summary's address: no participant and no academic figure true; a student at the summary's address: no participant and no academic figure true; at 390 px: page 390 px wide in 390, each table a focusable region true",
+      "shots": [
+        "149-c12-x5-fasilitator.png",
+        "150-c12-x5-kepala.png",
+        "151-c12-x5-dekan.png",
+        "152-c12-x5-admin.png",
+        "153-c12-x5-390.png"
+      ]
+    },
+    {
+      "id": "C12g",
+      "title": "C-12 P6 integrity per D-069(c): the observation is recorded; no school role sees it in Studio «Tinjauan Integritas»; referring it is refused, to the school and to the platform",
+      "verdict": "PASS",
+      "observed": "recorded: RECONNECT; the PD Kepala departemen at Tinjauan Integritas sees it false; the school admin at Tinjauan Integritas sees it false; referral asked by the PD Kepala departemen, the school admin, the facilitator and the Dekan: P0001:reviewing an integrity signal requires CAN_REVIEW_INTEGRITY over the class (or Angkatan) the sitting was given in / P0001:reviewing an integrity signal requires CAN_REVIEW_INTEGRITY over the class (or Angkatan) the sitting was given in / P0001:reviewing an integrity signal requires CAN_REVIEW_INTEGRITY over the class (or Angkatan) the sitting was given in / P0001:reviewing an integrity signal requires CAN_REVIEW_INTEGRITY over the class (or Angkatan) the sitting was given in; by the platform admin: PR090:PD_SIGNAL_NOT_REFERRED; referral rows 0",
+      "shots": []
+    },
+    {
+      "id": "C12h",
+      "title": "C-12 P7 tenancy: every new row belongs to SD Zayd; a Guru of SMA Zayd sees nothing; nothing in the canonical tenant",
+      "verdict": "PASS",
+      "observed": "rows outside SD Zayd (places|courses|sessions|certificates|enrolments|canonical tenant): 0|0|0|0|0|0; SMA Zayd's Guru reads {\"sesi\":0,\"progres\":0,\"hasil\":0,\"jawaban\":0,\"sinyal\":0,\"catatan\":\"REFUSED:PR090:PD_RECORD_NOT_ALLOWED\"} and is refused the record on screen true",
+      "shots": []
+    },
+    {
+      "id": "C12i",
+      "title": "C-12 P8 boundary: refused — an academic release into the PD Kelas, a PD release into Kelas 1A, C1 into Kelas 1A, the intake with the Guru's person id; Siapkan in Kelas 1A offers no PD release",
+      "verdict": "PASS",
+      "observed": "academic release → PD Kelas: PR050:ASSIGN_CONTEXT_MISMATCH; PD release → Kelas 1A: PR050:ASSIGN_CONTEXT_MISMATCH; C1 → Kelas 1A: PR090:PD_PLACE_NOT_FOR_EDUCATORS; the intake with the Guru's id: {\"ok\": false, \"rows\": [{\"ok\": false, \"ordinal\": 1, \"problems\": [\"this person already holds an institutional identity here\"]}], \"job_id\": \"e0cdb5df-67e1-4a79-acee-7212c56b04ec\", \"kembar\": [], \"pasangan\": [], \"row_count\": ; assignments made 0; Kelas 1A's Siapkan loaded true and offers a PD release false; the releases that may be given to Kelas 1A, asked as its teacher: AKADEMIK",
+      "shots": [
+        "154-c12-siapkan-kelas1a.png"
+      ]
+    },
+    {
+      "id": "C12j",
+      "title": "C-12 P9 marking: [UJI INTERNAL] on every title (course, module, lesson, test); the packages are absent from Pustaka PINTAR",
+      "verdict": "PASS",
+      "observed": "titles without [UJI INTERNAL]: 0 of 12; Pustaka PINTAR (/studio/kanonik) shows them false",
+      "shots": [
+        "155-c12-pustaka.png"
+      ]
+    },
+    {
+      "id": "C12k",
+      "title": "C-12 the hard gate and identity: the after snapshot is byte-identical to the baseline (every reading, every protected source, every roster and «Murid» list, the screens); the Guru is one person, still EDUCATOR, arrives on the chooser holding Mengajar and Belajar (D-132 C9), choosing Mengajar lands on its home /mengajar, and Kelas 1A opens there (P1, P2, P3)",
+      "verdict": "PASS",
+      "observed": "readings 240, md5 1014094b43201e3431b1a8f8c5dc6542 → 1014094b43201e3431b1a8f8c5dc6542; differences in the snapshot: none; on screen: identical (Pemahaman 75% Rata-rata penguasaan kelas pada Uji Penguasaan. Dari 5 murid · minimum 5 Topik mana yang paling menurunkan angka ini: lihat Penguasaan per bagian ); the Guru: display role EDUCATOR; landed on /; choosing Mengajar · SD Zayd lands on /mengajar; Kelas 1A opens from /mengajar true; one person on every row (membership|sessions|certificates|others): 1|1|1|0; persons 1 → 1, accounts 1 → 1, numbers 1 → 1, roles EDUCATOR",
+      "shots": []
+    },
+    {
+      "id": "S23r",
+      "title": "the head of department's referral of Kelas 1A's integrity observation (S23i, «Diteruskan ke pihak sekolah») is one waiting decision, and Studio no longer offers the sitting (FD-7); the dean finds it under «Keputusan» on /pimpinan, takes it («Saya yang menangani») and records «Tidak ada tindakan lanjutan» with «Catat keputusan»; the referrer sees it decided, on /pimpinan and on Tinjauan Integritas where she referred it (W2.7, CR-77); no score moves and the student sees none of it (CR-38: DEA-04, BOB-39)",
+      "verdict": "PASS",
+      "observed": "S23i's «Diteruskan ke pihak sekolah» on record for this observation: 1; S23i's «Diteruskan ke pihak sekolah» → referrals of it: [[\"AWAITING_REVIEW\",\"true\",\"Bu Kepala Dept\",\"Koneksi terputus saat Uji Penguasaan; mohon dipertimbangkan pihak sekolah.\",\"Budi Murid\"]]; raised on the record 1; FD-7: Studio still offers the referred sitting to her false (on /studio/integritas); the head of department's /pimpinan card: «Menunggu keputusanKelas 1ATinjauan integritasTentang Budi MuridSejak 2 Des 2026 · Berasal dari satu catatan integritas.Yang didukung buktiSeorang peninjau sudah melihat catatan itu dan memilih meneruskannya. Catatannya m»; CR-76: the referrer is offered 0 move(s); the card says another leader decides it true; says nobody else can false; the dean's «Keputusan» says «Bagian AKeputusanSatu keputusan menunggu Anda.Menunggu tinja»; the card names Budi Murid: true; «Saya yang menangani» → UNDER_REVIEW; «Catat keputusan» → DECIDED | true | Bu Kepala Dept | Koneksi terputus saat Uji Penguasaan; mohon dipertimbangkan pihak sekolah. | Budi Murid | NO_FURTHER_ACTION | Pak Dekan Hadi | Sudah dibicarakan dengan wali kelas; koneksi sekolah sedang diperbaiki.; the card «Sudah diputuskanKelas 1ATinjauan integritasTentang Budi MuridSejak 2 Des 2026 · Berasal dari satu catatan integritas.Yang didukung buktiSeorang peninjau sudah melihat catatan itu dan memilih meneruskannya. Catatannya men», controls left 0; advanced on the record by the dean 2 (UNDER_REVIEW:-,DECIDED:NO_FURTHER_ACTION); the head of department's card now «Sudah diputuskanKelas 1ATinjauan integritasTentang Budi MuridSejak 2 Des 2026 · Berasal dari satu catatan integritas.Yang didukung buktiSeorang peninjau sudah m»; CR-77: on Tinjauan Integritas the referred observation reads «Mengubah pilihan sangat cepat · 2 Des 2026, 19.50 WIBDiteruskan ke pihak sekolahDitinjau oleh Bu Kepala Dept, 2 Des 2026, 19.56 WIBCatatan: Koneksi terputus saat Uji Penguasaan; mohon dipertimbangkan pihak sekolah.DiteruskanDitinjau pimpinanDiputuskanKeputusan»; the class's scores unchanged true; the observation's row unchanged true; Budi Murid sees it on none of /belajar, her result and /pimpinan",
+      "shots": [
+        "159-cr38-diteruskan.png",
+        "160-cr38-dekan-antrean.png",
+        "161-cr38-dekan-diputuskan.png",
+        "162-cr77-perujuk-melihat-hasil.png",
+        "163-cr38-murid.png"
+      ]
+    },
+    {
+      "id": "S23l",
+      "title": "«Laporkan masalah»: the teacher reports a problem from /mengajar and «Laporan saya» says it was received; the school admin moves it to «Ditangani» on Konfigurasi → «Laporan masalah» with a next step, and the reporter reads it; the platform admin, who sees every school's reports, moves it to «Selesai», and the reporter reads that (CR-44: REL-13)",
+      "verdict": "PASS",
+      "observed": "«Laporkan masalah» from /mengajar → /lapor?dari=/mengajar, the form says «Halaman: Mengajar»; «Kirim laporan» → received said true, «Laporan saya» reads «Diterima» «Langkah berikutnya: Laporan ini sudah tersimpan. Admin sekolah Anda dan tim PINTAR dapat membacanya.»; in the database DITERIMA | Pak Guru Budi | EDUCATOR | SD Zayd Pintar Selalu | /mengajar | false | true, audited 1; the school admin's «Laporan masalah» lists it «Diterima» with «Pak Guru Budi · Guru · SD Zayd Pintar Selalu» true, the three answers true; «Simpan» → lapor=MOVED; in the database DITANGANI, next step set true, by the school admin true; «Laporan saya» now «Ditangani» «Langkah berikutnya: Admin sekolah sedang memeriksanya; jawaban paling lambat besok pagi.»; the platform admin's «Laporan masalah» lists it «Ditangani» of SD Zayd Pintar Selalu true; «Simpan» → lapor=MOVED; in the database SELESAI, by the platform admin true; «Laporan saya» finally «Selesai» «Langkah berikutnya: Sudah diperbaiki oleh tim PINTAR; silakan muat ulang halaman Mengajar.»; moves audited 2",
+      "shots": [
+        "164-cr44-lapor.png",
+        "165-cr44-laporan-saya.png",
+        "166-cr44-admin-ditangani.png",
+        "167-cr44-gladys-selesai.png",
+        "168-cr44-laporan-saya-selesai.png"
+      ]
+    },
+    {
+      "id": "S23t",
+      "title": "the school admin assembles the school's own class report on Konfigurasi → «Templat laporan» («Simpan templat»); the head of department's Kelas 1A summary, opened from /pimpinan before and after, changes from PINTAR's standard assembly to exactly the school's (CR-40: J3.9, ADM-17)",
+      "verdict": "PASS",
+      "observed": "before: Kelas 1A's summary shows 6 entr(ies) [\"Penguasaan per topik\",\"Pemahaman\",\"Sebaran hasil Uji Penguasaan\",\"Peserta\",\"Kenaikan\",\"Pemahaman keliru yang berulang\"], drawn from PINTAR's standard template true (its 6: class.participants:hero_stat,class.comprehension:hero_stat,class.net_gain:hero_stat,class.readiness_distribution:distribution,class.topic_mastery:bar,class.misconceptions:card_list); «Simpan templat» → hasil=ok kode=TEMPLATE_SAVED n=2; the section lists 2 → 3 template(s), the new one «Pemahaman (Diagram batang), Kenaikan (Diagram batang)» true; in the database 1 | laporan.kelas.judul | Bu Admin SD | class.comprehension:bar,class.net_gain:bar, audited 1; after: the summary shows 2 entr(ies) [\"Kenaikan\",\"Pemahaman\"] from the school's own template true (version 1, class.comprehension,class.net_gain); PINTAR's standard template unchanged true",
+      "shots": [
+        "169-cr40-ringkasan-sebelum.png",
+        "170-cr40-templat-isi.png",
+        "171-cr40-templat-disimpan.png",
+        "172-cr40-ringkasan-sesudah.png"
+      ]
+    },
+    {
+      "id": "S23j",
+      "title": "the audit reader: on Konfigurasi → «Jejak audit» the school admin reads exactly their own school's newest 50 audit rows and none of another school's; the platform admin reads the platform's newest 50, across schools (CR-39: J1.6, SYS-07)",
+      "verdict": "PASS",
+      "observed": "the school admin's «Jejak audit»: 50 row(s) (the database's newest for SD: 50 of 147), the same rows true, schools named [\"(no school)\"], rows of another school or of none 0; this block's own rows among them: management_decision.advanced, support_report.moved, report_template.saved; the platform admin's: 50 row(s) (the database's newest overall: 50 of 264), the same rows true, schools named [\"(no school)\"], rows beyond SD 22; the actions as printed: [\"Templat laporan disimpan\",\"Laporan masalah diperbarui\",\"Laporan masalah diterima\",\"Kasus pimpinan diteruskan\",\"Sertifikat diterbitkan\",\"Sertifikat disiapkan\",\"Materi disediakan untuk kelas\",\"Batas ketuntasan ditetapkan\"]; codes on screen 0",
+      "shots": [
+        "173-cr39-jejak-admin.png",
+        "174-cr39-jejak-gladys.png"
+      ]
+    },
+    {
+      "id": "B1J",
+      "title": "the school admin looks up who signed in: Pak Guru Budi's failed and successful sign-in on Konfigurasi → «Catatan masuk dan cetak», searched by his name; nothing of another school (B1, journey 4)",
+      "verdict": "PASS",
+      "observed": "the sign-in screen said «Email, username, atau password belum cocok. Periksa lagi, lalu coba sekali lagi.», then he signed in (landed /); «Catatan masuk dan cetak» searched «Pak Guru Budi»: 13 row(s) (the database's rows SD may read: 13; his rows of no SD: 0), the failure «Email, username, atau password belum cocok.», the success «Berhasil», every row his true, a network-origin column 0",
+      "shots": [
+        "175-b1-catatan-masuk.png"
+      ]
+    },
+    {
+      "id": "B2J",
+      "title": "Pak Guru Budi prints his class's Ringkasan: the paper carries «Dicetak oleh … · Ref. CTK-…»; the default footer is back once the dialog returns; the school admin finds the reference (B2, journey 4)",
+      "verdict": "PASS",
+      "observed": "the footer before «@page laporan { @bottom-left { content: \"Dicetak dari browser · tanpa nomor referensi\"; } »; at the dialog «\"Dicetak oleh Pak Guru Budi · 2 Desember 2026 pukul 20.08 WIB · Ref. CTK-DP92-WC4M\"»; after it returned (no afterprint) the default again; a browser print «\"Dicetak dari browser · 2 Desember 2026 pukul 20.08 WIB (jam perangkat) · tanpa nomor referensi\"», then the default; at the official print's beforeprint «\"Dicetak oleh Pak Guru Budi · 2 Desember 2026 pukul 20.08 WIB · Ref. CTK-DP92-WC4M\"»; the PDF carries «Ref. CTK-DP92-WC4M»; the planted break (the reference lost at beforeprint) is caught; the reader, searched for CTK-DP92-WC4M: [{\"jenis\":\"PRINT_REQUEST\",\"siapa\":\"Pak Guru Budi\",\"ref\":\"CTK-DP92-WC4M\"}]",
+      "shots": [
+        "176-b2-catatan-cetak.png"
+      ]
+    },
+    {
+      "id": "B2N",
+      "title": "the platform admin's «Catatan masuk dan cetak» with the completeness notice: at 320 px no sideways scroll and the health link inside the banner with a width; the same at 1280 px (B2, Daisy's blocker)",
+      "verdict": "PASS",
+      "observed": "320 px: the page 320 wide on a 320 screen, the link 133 px wide, inside the banner; 1280 px: the page 1280 wide on a 1280 screen, the link 133 px wide, inside the banner",
+      "shots": [
+        "177-b2-notice-320.png",
+        "178-b2-notice-1280.png"
+      ]
+    },
+    {
+      "id": "S23q",
+      "title": "the Question Bank as QN5 rules it (CR-52): the head of department opens Studio → «Bank Soal» by clicking; browse (the school's questions, no other school's), filter (a way to narrow the list), review with the answer key and reason (on the bank, or a link from a question to them), and no authoring on the bank",
+      "verdict": "PASS",
+      "observed": "browse: 40 question(s) listed, 40 of them SD's (SD holds 44; the page lists the newest 40 and every one waiting on a reviewer), 0 of another school, 0 of the PINTAR library; no paging (4 older question(s) not reachable here); filter: 1 control(s) on the bank (forms other than a question's review: 1 [\"bank,tingkat\"]; search fields 0; narrowing links 0); review: on the bank 41 key(s) and 134 option(s) with a reason are shown; 0 link(s) from a question to anywhere; each listed question shows its text, its bank and its predicted difficulty (:89-94). A chapter's package page shows every question with its key and reason (D-088(h), S17), reached from the chapter, not from the bank; no authoring: nothing on the bank writes a question; the page says a question is changed by a corrected workbook: true; QN5 met on the bank",
+      "shots": [
+        "179-cr52-bank-soal.png"
+      ]
+    },
+    {
+      "id": "S21k",
+      "title": "AR-C row 7 · a retake approved: the teacher requests one more attempt for the student below the target from «Atur», the school admin approves it in «Kesempatan», and the student's home, result, chapter page and «Apa berikutnya» all offer «Mulai Uji Penguasaan»; R-1: the chapter in «Langkah berikutnya» has one button, at 1280, 390 and 320 (L-56, L-57, §0a)",
+      "verdict": "FAIL",
+      "observed": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Mulai Uji Penguasaan', exact: true })\u001b[22m\n",
+      "shots": []
+    },
+    {
+      "id": "S21l",
+      "title": "AR-C row 7 · a retake open: the student starts the approved attempt and leaves it open; her result page shows the result in force (Kesempatan ke-1) with the open attempt said above it, and her teacher's page for her shows the same result in force (C-1, L-54)",
+      "verdict": "BLOCKED",
+      "observed": "no approved retake (S21k)",
+      "shots": []
+    },
+    {
+      "id": "S21m",
+      "title": "AR-C row 7 · a sitting ended by the teacher: the teacher ends the open attempt with «Akhiri dan nilai» and a reason; the student's result page says her teacher ended it, and when (ruling 96, L-63)",
+      "verdict": "BLOCKED",
+      "observed": "no open retake (S21l)",
+      "shots": []
+    },
+    {
+      "id": "S24",
+      "title": "the school admin revokes the head of department's role on Konfigurasi → Peran & akses; the head of department is then refused /pimpinan (ADM-J14)",
+      "verdict": "PASS",
+      "observed": "after «Lepaskan»: hasil=ok kode=ROLE_REVOKED; the row still listed false; the head of department on /pimpinan refused true: \"Langsung ke isi PINTAR Halaman ini untuk Kepala departemen dan Dekan, dalam lingkup yang mereka pimpin. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Ke halaman awal Akun saya\"",
+      "shots": [
+        "180-adm-j14-dicabut.png",
+        "181-adm-j14-kaprodi-ditolak.png"
+      ]
+    },
+    {
+      "id": "S25",
+      "title": "the school admin moves a student from Kelas 1A to a new Kelas 1B on Konfigurasi → Pindah kelas; Kelas 1A's teacher no longer counts them or stands over them, and what they did stays with Kelas 1A (M9, ADM-J13, D-088(i))",
+      "verdict": "PASS",
+      "observed": "Kelas 1A on «Pindah kelas»: \"Ani Murid Pindahkan ke kelas Kelas 1B (2026/2027) Pindahkan · Ani Murid Akhiri pendaftaran · Ani Murid Budi Murid Pindah\"; after «Pindahkan»: hasil=ok kode=LEARNER_MOVED, showing Kelas 1B with Eka Murid: true; persons named Eka Murid at SD: 1; Kelas placements: Kelas 1A:MOVED,Kelas 1B:open; sessions recorded in: Kelas 1A; 1A's roster still names Eka Murid: false; «Mengumpulkan» on 1A's Lihat bukti: [\"4/4\",\"4/4\"] (expected 4/4); D-088(i): 1A's teacher reading Eka Murid's result before the move: ok, after: not_permitted (expected not_permitted); her record under 1A refused: true",
+      "shots": [
+        "182-m9-pindah-kelas.png",
+        "183-m9-guru-bukti.png"
+      ]
+    },
+    {
+      "id": "S26",
+      "title": "the school admin corrects the structure on Struktur sekolah: deactivating a Kelas with a student in it is refused with the reason, and renaming it works (ADM-J20)",
+      "verdict": "PASS",
+      "observed": "the question: \"Nonaktifkan Kelas Kelas 1B? Setelah dinonaktifkan, tempat ini tidak bisa diaktifkan lagi dari layar ini. Namanya boleh d\"; after «Ya, nonaktifkan» with Eka placed there: the reason shown true, still active true; renamed to \"Kelas 1 Biru\", shown on the screen true",
+      "shots": [
+        "184-adm-j20-nonaktif-ditolak.png",
+        "185-adm-j20-ubah-nama.png"
+      ]
+    },
+    {
+      "id": "S26b",
+      "title": "a new teacher replaces the old one mid-year: the school admin adds Bu Guru Sari and gives her Kelas 1A, then revokes Pak Guru Budi there; Sari finds the class and its history, Budi is refused (ADM-J15)",
+      "verdict": "PASS",
+      "observed": "pasted 1 name(s); no Tempat → «Ini daftar guru atau staf» ticked → «Periksa daftar ini» → the preview → «Selesai» | Sari: Guru at Kelas 1A ok | Budi revoked: ROLE_REVOKED; Sari's home lists Kelas 1A true; her roster: \"Murid · Kelas 1A Nama Ani Murid Budi Murid Citra Murid Dodi Murid\"; «Lihat bukti» shows Sari the figures Budi read before her (75% 80% 79% 60%): true; Budi refused Kelas 1A: true",
+      "shots": [
+        "186-pendataan-petakan.png",
+        "187-pendataan-pratinjau.png",
+        "188-pendataan-selesai.png",
+        "189-adm-j15-peran.png",
+        "190-adm-j15-sari-bukti.png",
+        "191-adm-j15-budi.png"
+      ]
+    },
+    {
+      "id": "S26c",
+      "title": "a student recorded in the Tingkat only is placed in one of its Kelas on Konfigurasi → Pindah kelas (ADM-J09)",
+      "verdict": "PASS",
+      "observed": "pasted 1 name(s); Tempat «Kelas Rendah · Kelas 1 · 2026/2027» for every row → «Periksa daftar ini» → the preview → «Selesai»; recorded in Kelas 1:open; «Pindah kelas» offers «Kelas 1 (2026/2027)» under «Masih di Tingkat, belum di Kelas»; destinations offered [\"Kelas 1 Biru (2026/2027)\",\"Kelas 1A (2026/2027)\"] (only Kelas 1's own: true); after «Pindahkan»: hasil=ok kode=LEARNER_MOVED, showing Kelas 1A with Gita Murid: true; placements: Kelas 1:MOVED,Kelas 1A:open; persons named Gita Murid: 1; enrolment PENDING; Tingkat still offered to start from: false",
+      "shots": [
+        "192-pendataan-petakan.png",
+        "193-pendataan-pratinjau.png",
+        "194-pendataan-selesai.png",
+        "195-adm-j09-dari-tingkat.png",
+        "196-adm-j09-ditempatkan.png"
+      ]
+    },
+    {
+      "id": "S26d",
+      "title": "two chapters: Gita, part-way through Bab 1, finds her home continuing Bab 1 before Bab 2's Pemetaan Awal, and a sitting she has started leads (W18, D-088(d)); Bab 2 is published by the screens and given to the class as «Materi sekolah» (M6)",
+      "verdict": "PASS",
+      "observed": "Bab 2 imported: hasil=ok detail=null, course made; susun → STRUCTURED|-; periksa → VALIDATED|-; ajukan → IN_REVIEW|-; setujui → APPROVED|-; W1.4: «Buat terbitan» and «Kunci terbitan» in one press → APPROVED|FROZEN; buat → APPROVED|FROZEN; kunci → done in the same press as buat (W1.4); findings on Bab 2: question quality none; student text none; CR-50/CR-82: WEAK_MISCONCEPTION_LINKAGE findings on Bab 2: 0 (must be 0: every wrong option of the chapter names one); readiness: READY | []; terbitkan → APPROVED|PUBLISHED; Bab 2's pass mark set on Konfigurasi: 60%; her home before Bab 2 is given: «Layak dikerjakan lebih dulu Matematika Kelas 5 · Bab 2: Data Sederhana sudah diterbitkan sekolah, tetapi belum disediakan untuk Kelas 1A Sudah diterbitkan sekolah dan bisa disediak»; a way to prepare it for Kelas 1A: true; Siapkan's Bab 2 row reads «Materi sekolah»; «Sediakan» by Sari → given to Kelas 1A; Gita: card made on her row; Bab 1's Pemetaan Awal handed in (4 answered); the first lesson read to «Halaman 3/3»; her home leads with \"Matematika · Matematika Kelas 5 · Bab 1: Pola Bilangan\" → /belajar/<bab1>/pelajaran/ee11b81f-ef9c-4378-894c-f6cdbd1bfb17; chapters in order [\"Bab 1\",\"Bab 2\"], Bab 2's card → /belajar/<bab2>/pemetaan; after opening Bab 2's Pemetaan Awal (1 sitting under way) her home leads with \"Matematika · Matematika Kelas 5 · Bab 2: Data Sederhana\" → /belajar/<bab2>/pemetaan",
+      "shots": [
+        "197-bab2-terbit-susun.png",
+        "198-bab2-terbit-periksa.png",
+        "199-bab2-terbit-ajukan.png",
+        "200-bab2-terbit-setujui.png",
+        "201-bab2-terbit-buat.png",
+        "202-bab2-terbit-terbitkan.png",
+        "203-w18-siapkan-bab2.png",
+        "204-w18-rumah-lanjut-bab1.png",
+        "205-w18-rumah-sesi-berjalan.png"
+      ]
+    },
+    {
+      "id": "S26d2",
+      "title": "the ineligible learner: Eka, moved out of Kelas 1A before Bab 2 was given to it, finds no Bab 2 on her home, and its address is refused to her (X-05)",
+      "verdict": "PASS",
+      "observed": "Eka's home lists []; Bab 2 there: false; Bab 2's address refused to her: true (ended at /belajar/<bab2>)",
+      "shots": [
+        "206-x05-eka-tanpa-bab2.png",
+        "207-x05-eka-bab2-ditolak.png"
+      ]
+    },
+    {
+      "id": "S26e",
+      "title": "Uji Cepat as T2 rules it: the teacher chooses Bab 1, sees its questions, ticks three, reviews exactly those and launches; a student's paper is exactly the three; «Lihat per soal» then shows them (D-085 T2, M5)",
+      "verdict": "PASS",
+      "observed": "Bab 1 offers 18 question(s) to tick (an Uji Cepat on it may carry 18), keys shown 0; ticked 3; the review lists the ticked three: true; launched, the stored choice is the ticked three: true; Budi found it on /belajar and handed it in (3 answered); his paper is the ticked three: true; «Lihat per soal»: 3 question(s), handed in 1",
+      "shots": [
+        "208-t2-pilih-soal.png",
+        "209-t2-tinjau.png",
+        "210-t2-berjalan.png",
+        "211-t2-per-soal.png"
+      ]
+    },
+    {
+      "id": "S26f",
+      "title": "a correction by the screens: from a published course's page to the upload of its corrected workbook, with what changed and why; the correction is the next version of the same course, published as 1.1.0, and the class is offered only it (D-085 M10)",
+      "verdict": "PASS",
+      "observed": "start INGESTED|-; susun → STRUCTURED|-; periksa → VALIDATED|-; ajukan → IN_REVIEW|-; setujui → APPROVED|-; W1.4: «Buat terbitan» and «Kunci terbitan» in one press → APPROVED|FROZEN; buat → APPROVED|FROZEN; kunci → done in the same press as buat (W1.4); findings on Pecahan: question quality WARNING WEAK_MISCONCEPTION_LINKAGE x5; student text none; readiness: ACTION_REQUIRED | [{\"code\": \"READINESS_ITEM_WARNING\", \"count\": 2, \"lesson\": \"Apa itu pecahan?\", \"pattern\": \"WEAK_MISCONCEPTION_LINKAGE\", \"lesson_id\": \"5e569d1e-4bdf-4510-a6fb-af21f18b7e77\"}, {\"code\": \"READINESS_ITEM_WARNING\", \"count\": 2, \"lesson\": \"Pecahan yang senilai\", \"pattern\": \"WEAK_MISCONCEPTION_LINKAGE\", \"lesson_id\": \"0c24ae0a-05f6-40ad-ac37-c22f7f388d48\"}, {\"code\": \"READINESS_ITEM_WARNING\", \"count\": 1, \"lesson\": \"Menyederhanakan pecahan\", \"pattern\": \"WEAK_MISCONCEPTION_LINKAGE\", \"lesson_id\": \"7da3ce14-7ee9-4f63-aed2-cfb94f2a2fd6\"}]; publishing before the review: refused; the page says: Langkah menuju terbit Tujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu. Susun isi (Selesai) Periksa isi (Selesai) Ajukan untuk ditinjau (Selesai) Setujui isi (Selesai) Buat terbitan (Selesai) Kunci terbitan (Selesai) Terbitk; the school admin reviewed 1 finding(s); readiness now: READY | []; terbitkan → APPROVED|PUBLISHED; published: 1.0.0; the upload opens on the course: true (school SD Zayd Pintar Selalu); without a summary the check asks what changed and why: true; saved in the line; note \"Ringkasan pelajaran 1 diperjelas: pecahan adalah bagian dari keseluruhan yang dibagi sama besar.|Gladys\"; audited 1; lesson 1 now reads \"Pecahan menyatakan bagian dari keseluruhan yang dibagi sama besar.\"; history lists 2 version(s), with the summary: true; the old page leads to the correction: true, and no longer offers to correct it: true; susun → STRUCTURED|-; periksa → VALIDATED|-; ajukan → IN_REVIEW|-; setujui → APPROVED|-; W1.4: «Buat terbitan» and «Kunci terbitan» in one press → APPROVED|FROZEN; buat → APPROVED|FROZEN; kunci → done in the same press as buat (W1.4); findings on Pecahan (perbaikan): question quality WARNING WEAK_MISCONCEPTION_LINKAGE x5; student text none; readiness: ACTION_REQUIRED | [{\"code\": \"READINESS_ITEM_WARNING\", \"count\": 2, \"lesson\": \"Apa itu pecahan?\", \"pattern\": \"WEAK_MISCONCEPTION_LINKAGE\", \"lesson_id\": \"bd8ebafe-6108-4858-8cf8-adae4f302bef\"}, {\"code\": \"READINESS_ITEM_WARNING\", \"count\": 2, \"lesson\": \"Pecahan yang senilai\", \"pattern\": \"WEAK_MISCONCEPTION_LINKAGE\", \"lesson_id\": \"3189cd16-203a-4491-b39f-60e4e9aab04d\"}, {\"code\": \"READINESS_ITEM_WARNING\", \"count\": 1, \"lesson\": \"Menyederhanakan pecahan\", \"pattern\": \"WEAK_MISCONCEPTION_LINKAGE\", \"lesson_id\": \"c0dab310-d929-4f86-b809-51e3df2a8565\"}]; publishing before the review: refused; the page says: Langkah menuju terbit Tujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu. Susun isi (Selesai) Periksa isi (Selesai) Ajukan untuk ditinjau (Selesai) Setujui isi (Selesai) Buat terbitan (Selesai) Kunci terbitan (Selesai) Terbitk; the school admin reviewed 1 finding(s); readiness now: READY | []; terbitkan → APPROVED|PUBLISHED; released 1.1.0 superseding 1.0.0; «Siapkan materi» offers «Pecahan untuk Kelas 4» 1 time(s), the correction: true",
+      "shots": [
+        "212-m10-asal-terbit-susun.png",
+        "213-m10-asal-terbit-periksa.png",
+        "214-m10-asal-terbit-ajukan.png",
+        "215-m10-asal-terbit-setujui.png",
+        "216-m10-asal-terbit-buat.png",
+        "217-m10-asal-terbit-terbitkan-ditolak.png",
+        "218-m10-asal-terbit-temuan-ditinjau.png",
+        "219-m10-asal-terbit-terbitkan.png",
+        "220-m10-perbaiki.png",
+        "221-m10-tanpa-ringkasan.png",
+        "222-m10-tersimpan.png",
+        "223-m10-riwayat.png",
+        "224-m10-baru-terbit-susun.png",
+        "225-m10-baru-terbit-periksa.png",
+        "226-m10-baru-terbit-ajukan.png",
+        "227-m10-baru-terbit-setujui.png",
+        "228-m10-baru-terbit-buat.png",
+        "229-m10-baru-terbit-terbitkan-ditolak.png",
+        "230-m10-baru-terbit-temuan-ditinjau.png",
+        "231-m10-baru-terbit-terbitkan.png",
+        "232-m10-siapkan.png"
+      ]
+    },
+    {
+      "id": "S27",
+      "title": "a new school year: the school admin makes next year's Tingkat and Kelas, then moves Kelas 1A up into it on «Kenaikan kelas dan kelulusan»: every learner decided, the outcome reviewed, one confirmation; the whole class moves, one not yet signed in too, and the screen names each learner's outcome (ADM-J19)",
+      "verdict": "PASS",
+      "observed": "pasted 1 name(s); Tempat «Kelas Rendah · Kelas 1 · Kelas 1A · 2026/2027» for every row → «Periksa daftar ini» → the preview → «Selesai»; next year 2027/2028: Tingkat «Kelas 2» and Kelas 2A made on the screen; Kelas 1A had 6 (Ani Murid,Budi Murid,Citra Murid,Dodi Murid,Fajar Murid,Gita Murid); 6 learner(s) listed for a decision; the review said \"Langkah 3 dari 3 · Tinjau lalu konfirmasi Kelas 1A · Tingkat 1 · 2026/27 Belum ada yang berubah. Inilah hasil untuk setiap murid ke tahun ajaran 2027/28. 6 naik\"; after «Konfirmasi kenaikan kelas»: langkah=selesai kode=-; the outcome page says \"✓Selesai. 6 murid diproses pada 2 Des 2026, 20.14 WIB. Inilah hasil untuk setiap murid. Diperiksa dari data PINTAR: semua sesuai. 6 naik ke Kelas 2A · 2027/28 Ani Murid Budi Murid Citra Murid Dodi Mur\"; every learner named: true; left in 1A: 0; in 2A: Ani Murid:ACTIVE,Budi Murid:ACTIVE,Citra Murid:ACTIVE,Dodi Murid:ACTIVE,Fajar Murid:PENDING,Gita Murid:ACTIVE; Fajar (not yet signed in) carried over: true; sessions still recorded in 1A: 13",
+      "shots": [
+        "233-pendataan-petakan.png",
+        "234-pendataan-pratinjau.png",
+        "235-pendataan-selesai.png",
+        "236-adm-j19-keputusan.png",
+        "237-adm-j19-tinjau.png",
+        "238-adm-j19-hasil.png"
+      ]
+    },
+    {
+      "id": "S27h",
+      "title": "a head of department assigns and runs an Uji Cepat within their department: Mengajar offers exactly its Kelas; the head gives Bab 1 to Eka's Kelas and launches three of its questions there, and she finds it; a class outside it is refused (HOD-08)",
+      "verdict": "PASS",
+      "observed": "the platform administrator gives Bu Kepala Dept Kepala departemen at Kelas Rendah again: ok; Mengajar offers 3 Kelas, exactly the department's true; Bab 1 given to Eka's Kelas on Siapkan by Bu Kepala Dept; launched for Eka's Kelas by Bu Kepala Dept; no class outside the school exists to ask (the refusal outside a scope is S24's and S26b's); Eka Murid finds it on /belajar true",
+      "shots": [
+        "239-hod08-mengajar.png",
+        "240-hod08-berjalan.png",
+        "241-hod08-murid.png"
+      ]
+    },
+    {
+      "id": "S27v",
+      "title": "the school revokes a learner's certificate: the learner's list and certificate page say so, and so does its public link (W2.5, STU-17)",
+      "verdict": "PASS",
+      "observed": "revoked on screen: REVOKED; her list links that certificate: true; the learner's list says «Dicabut»: true; her certificate page shows the revoked banner: true; CI-1b DICABUT printed: only the notice, with the QR and the link, one page; the planted print rule is caught; its public link says «Dicabut oleh penerbit»: true",
+      "shots": [
+        "242-s27v-dicabut-admin.png",
+        "243-s27v-daftar-murid.png",
+        "244-s27v-sertifikat-murid.png",
+        "245-s27v-verifikasi.png"
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "PUB-04: a random certificate token answers the closed not-found, anonymously",
+      "verdict": "PASS",
+      "observed": "API 404 {\"found\":false} | page: Langsung ke isi PINTAR Pemeriksaan sertifikat ID EN PEMERIKSAAN Verifikasi Sertifikat Hasil pemeriksaan untuk tautan yang Anda buka. STATUS Sertifikat dengan ta",
+      "shots": [
+        "246-verifikasi-random-token.png"
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "PUB-02: a stranger cannot sign themselves up",
+      "verdict": "PASS",
+      "observed": "HTTP 422 {\"code\":422,\"error_code\":\"signup_disabled\",\"msg\":\"Signups not allowed for this instance\"}",
+      "shots": []
+    },
+    {
+      "id": "P3",
+      "title": "U-LOC: an unknown page shows PINTAR's own localized page, not a framework default",
+      "verdict": "PASS",
+      "observed": "HTTP 200 | framework default page: false | text: Langsung ke isi PINTAR ID EN Selamat datang di PINTAR Masuk dengan email atau username, dan password Anda. Email atau us | GET /masuk/kartu ends at /masuk (HTTP 200)",
+      "shots": [
+        "247-unknown-page.png"
+      ]
+    },
+    {
+      "id": "BD11",
+      "title": "BD-11: on a personal and on a shared computer, in Chromium, Firefox and WebKit, the school admin signs out with «Keluar» from deep in Konfigurasi and presses Back twice: no page of the ended session comes back, and no context is left on it; the teacher then signs in on the screen Back left and lands on their own home in their own context, never the admin's page, and presses Back: nothing of the admin's session shows (CR-90, J2.9; L3, D-132(e))",
+      "verdict": "BLOCKED",
+      "observed": "chromium/PERSONAL: teacher's home /belajar; back 1 → /masuk; back 2 → /masuk; the admin's open or context-holding sessions after «Keluar»: 0; signed in from /masuk; the teacher's own context BELAJAR:-; next person, back 1 → /masuk; next person, back 2 → /masuk; next person, back 3 → blank | chromium/SHARED: teacher's home /belajar; back 1 → /masuk; back 2 → /masuk; the admin's open or context-holding sessions after «Keluar»: 0; signed in from /masuk; the teacher's own context BELAJAR:-; next person, back 1 → /masuk; next person, back 2 → /masuk; next person, back 3 → blank | firefox: cannot start (browserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1543/firefox/firefox) | webkit: cannot start (browserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2359/pw_run.sh)",
+      "shots": []
+    },
+    {
+      "id": "L3D",
+      "title": "L3 (design §4; D-132 C4, C9): each door, for each person this world holds, lands where the door × person table says; with no door one purpose · place is selected and several are asked, never ranked",
+      "verdict": "PASS",
+      "observed": "learner (card), «Saya mau belajar» → /belajar; learner (card), «Saya mengajar» → /?untuk=MENGAJAR&alasan=tidak_dipegang [BELAJAR]; learner (card), «Saya mengelola sekolah» → /?untuk=MENGELOLA&alasan=tidak_dipegang [BELAJAR]; learner (card), no door → /belajar; teacher, «Saya mau belajar» → /belajar; teacher, «Saya mengajar» → /mengajar; teacher, «Saya mengelola sekolah» → /?untuk=MENGELOLA&alasan=tidak_dipegang [MENGAJAR:SD]; teacher, no door → /mengajar; head of department, «Saya mengajar» → /mengajar; head of department, «Saya mengelola sekolah» → /pimpinan; head of department, no door → / [MENGAJAR:SD MENGELOLA:SD]; Admin platform, «Saya mau belajar» → /belajar; Admin platform, «Saya mengajar» → /?untuk=MENGAJAR&alasan=tidak_dipegang [MENGELOLA:PLATFORM MENGELOLA:PUSTAKA MENGELOLA:SD MENGELOLA:SMA]; Admin platform, «Saya mengelola sekolah» → /?untuk=MENGELOLA [MENGELOLA:PLATFORM MENGELOLA:PUSTAKA MENGELOLA:SD MENGELOLA:SMA]; Admin platform, no door → / [MENGELOLA:PLATFORM MENGELOLA:PUSTAKA MENGELOLA:SD MENGELOLA:SMA]; Bu Admin SD made Guru of Kelas 1 Biru: ok; teacher + Admin sekolah, «Saya mengajar» → /mengajar; teacher + Admin sekolah, «Saya mengelola sekolah» → /konfigurasi; teacher + Admin sekolah, no door → / [MENGAJAR:SD MENGELOLA:SD] (a learner who is also Admin sekolah is not in this world: F22-P01 holds that row)",
+      "shots": []
+    },
+    {
+      "id": "L3A",
+      "title": "L3 scenario A (design §3; D-132 C3, C4): Admin platform who teaches in SD and SMA works as Mengajar · SMA on a laptop, kept through Akun saya and back, while her phone is Mengelola · SD and then «Seluruh platform»; neither session moves the other, and another context's page goes through the chooser",
+      "verdict": "PASS",
+      "observed": "«Orang baru» Bu Admin SMA: true (in C12c); Admin sekolah of SMA: ok (in C12c); SETUP (operator): her institutional IDs at SD and SMA: true; Guru in SD by SD's admin: granted; in SMA by SMA's admin: granted; laptop: signed in → / [MENGAJAR:SD MENGAJAR:SMA MENGELOLA:PLATFORM MENGELOLA:PUSTAKA MENGELOLA:SD MENGELOLA:SMA]; chose Mengajar · SMA → /mengajar, the shell names «SMA Zayd Pintar Selalu»; phone: «Saya mengelola sekolah» → /?untuk=MENGELOLA; chose Mengelola · SD → /konfigurasi, «SD Zayd Pintar Selalu»; laptop on Akun saya: «SMA Zayd Pintar Selalu»; back on Mengajar: «SMA Zayd Pintar Selalu»; phone chose «Seluruh platform» → /konfigurasi; the laptop reloaded reads «SMA Zayd Pintar Selalu»; laptop asks /konfigurasi → /?untuk=MENGELOLA&alasan=lain&lanjut=%2Fkonfigurasi [MENGELOLA:PLATFORM MENGELOLA:SD MENGELOLA:SMA]; Gladys's open sessions: MENGELOLA:sma-zps,-:-,MENGELOLA:PLATFORM,MENGELOLA:PLATFORM,BELAJAR:-,-:-,-:-,-:-,MENGAJAR:sma-zps,MENGELOLA:PLATFORM; §4 «Saya mengajar» → /?untuk=MENGAJAR [MENGAJAR:SD MENGAJAR:SMA]",
+      "shots": [
+        "248-l3a-laptop-pemilih.png",
+        "249-l3a-phone.png"
+      ]
+    }
+  ]
+}
