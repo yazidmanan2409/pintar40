@@ -30,7 +30,9 @@
  *              by Bob 08:17Z): daftar_pengerjaan carries lulus_berlaku (BarisPengerjaan); tindakanUntuk offers no «minta»
  *              when it holds, at any count; metaBaris says «Tidak lagi diperlukan: murid sudah lulus sebelum memakai
  *              kesempatan tambahan ini.» in place of «disetujui» for an APPROVED grant left unused when the pass came, and
- *              «disetujui» as before for a grant that is live or that the shown sitting used. Executed on rows; the
+ *              «disetujui» as before for a grant that is live or that the shown sitting used; a request still waiting when
+ *              the pass landed reads «Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan.» in
+ *              place of «diminta» (Sharon round 3 (b); Daisy c80373fd), and «diminta» as before to a reader with null. Executed on rows; the
  *              copy word for word in ID and EN. Sharon D322-1: the column is null for a reader without
  *              CAN_VIEW_LEARNER_RESULT; «minta» only when it is false, gugur_lulus never on null. Plant: a tindakanUntuk
  *              that ignores lulus_berlaku is caught.
@@ -58,6 +60,8 @@ const PERSIS: Record<string, [string, string]> = {
   "siklus.di.penguasaan_sudah_lulus_arti": ["Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran bab ini dan latihannya tetap terbuka untuk Anda.", "A Mastery Check you have passed isn't taken again. This chapter's lessons and their practice stay open to you."],
   "siklus.aksi.pelajaran_buka": ["Buka pelajaran bab ini", "Open this chapter's lessons"],
 };
+// Daisy 08:28Z (c80373fd), Sharon round 3 (b): a request still waiting when the pass landed lapses; the teacher's row says so
+const GUGUR_DIMINTA: [string, string] = ["Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan.", "No longer needed: the student passed before this request was decided."];
 const GUGUR: [string, string] = ["Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.", "No longer needed: the student passed before using this extra attempt."];
 
 /** A teacher's row of a finished sitting at 1 of 1 with the latest request APPROVED (the fields the two helpers read). */
@@ -216,6 +220,15 @@ export const arcL166KataTests: SelfTest[] = [
       }
       c.expect(!baca(barisUji({ lulus_berlaku: false })).includes(GUGUR[0]), "a used grant with no pass in force says it lapsed");
       c.expect(!baca(barisUji({ lulus_berlaku: null })).includes(GUGUR[0]), "a reader who may not view the result is told the grant lapsed by a pass (D322-1)");
+      // Sharon round 3 (b): a request waiting when the pass landed lapsed; said in place of «diminta», to an examiner only
+      const gd = t("kesempatan.gugur_lulus_diminta" as HleEvent, "educator", { locale: "id" }), gdEn = t("kesempatan.gugur_lulus_diminta" as HleEvent, "educator", { locale: "en" });
+      c.expect(gd === GUGUR_DIMINTA[0] && gdEn === GUGUR_DIMINTA[1], `kesempatan.gugur_lulus_diminta is «${gd}» / «${gdEn}», not Daisy's words`);
+      const diminta = t("atur.meta.diminta" as HleEvent, "educator", { locale: "id" });
+      const tunggu = (lulus: boolean | null) => baca(barisUji({ permintaan_status: "PENDING", keputusan_pada: null, lulus_berlaku: lulus }));
+      c.expect(tunggu(true).includes(GUGUR_DIMINTA[0]) && !tunggu(true).includes(diminta), `a request lapsed by a pass reads «${tunggu(true)}», not «${GUGUR_DIMINTA[0]}» in place of «${diminta}»`);
+      for (const l of [false, null]) {
+        c.expect(tunggu(l).includes(diminta) && !tunggu(l).includes(GUGUR_DIMINTA[0]), `a waiting request with lulus_berlaku ${l} reads «${tunggu(l)}», not «${diminta}» as before (D322-1: null is the neutral form)`);
+      }
       return c.verdict("no «minta» after a pass at any count (plant caught); a grant lapsed by a pass reads Daisy's gugur_lulus in place of «disetujui»; a live or used grant reads as before");
     },
   },

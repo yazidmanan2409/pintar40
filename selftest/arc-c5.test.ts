@@ -230,7 +230,9 @@ export const arcC5Tests: SelfTest[] = [
       let src = "";
       try { src = kode(readFileSync(join(repoRoot, BAB), "utf8")); } catch { /* reported */ }
       if (!c.expect(src.length > 0, `${BAB} is missing`)) return c.verdict("");
-      const syarat = /\{baris && \(([^)]*)\) \? \(/.exec(src)?.[1] ?? "";
+      // RESTATED (AR-C L-166, Daisy's kesempatan_tersedia): the line's words are computed once (teksBaris: the approved
+      // retake's instrument, the attempt left with its number) and drawn under the same condition
+      const syarat = /\{(?:baris|teksBaris) && \(([^)]*)\) \? \(/.exec(src)?.[1] ?? "";
       c.expect(/p\.langkah === "PENGUASAAN" \|\| adaSaranAwal$/.test(syarat.trim()),
         `the step card's map line is drawn on «${syarat}», not only while the Pemetaan Awal block draws cards (adaSaranAwal)`);
       // RESTATED (row 5b): the same «beside» flag as BlokPemetaan's, now asking the state (~~`hasilUji?.bersertifikasi === true`~~)

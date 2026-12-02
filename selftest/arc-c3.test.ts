@@ -369,7 +369,9 @@ export const arcC3Tests: SelfTest[] = [
         c.expect(tampil(null, cat) === cat, "the note is withheld with no position");
       }
       const home = readFileSync(new URL("../src/app/belajar/page.tsx", import.meta.url), "utf8");
-      const n = (home.match(/kalimatCatatan\(catatanTampil\(/g) ?? []).length;
+      // RESTATED (AR-C L-166, Daisy's kesempatan_tersedia): the card's line now goes through barisKartu, which says the
+      // attempt left on the «ulang» step and otherwise kalimatCatatan; each card still asks catatanTampil first
+      const n = (home.match(/(?:kalimatCatatan\(|barisKartu\(\w+, )catatanTampil\(/g) ?? []).length;
       c.expect(n === 2, `R3-C: ${n} of the home's two cards ask catatanTampil before saying the note`);
       return c.verdict("the ended state says its heading and _arti only: catatanTampil withholds the note there, and both of the home's cards ask it");
     },

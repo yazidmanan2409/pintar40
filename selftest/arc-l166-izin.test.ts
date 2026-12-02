@@ -19,13 +19,16 @@
  *                  governed key correction makes the result in force a pass → PASSED_IN_FORCE (the earlier grant lapses);
  *              13b. a grant row inserted by the setup, decided after the in-force pass (no product route makes one) → ok
  *                  (the dormant clause: a future governed route needs no may_start change);
- *              14. (Second Eye's finding 08:22Z, for Sharon's ruling) a request still PENDING when the pass lands: the
- *                  approver's APPROVE is refused PASSED_IN_FORCE, a DECLINE with its reason is still taken.
+ *              14. (Second Eye's finding 08:22Z; Sharon round 3 ruled (b), Daisy's lapse) a request still PENDING when
+ *                  the pass lands lapses, derived (no write, no new status): the approver's queue leaves it out, and
+ *                  both APPROVE and DECLINE are refused PASSED_IN_FORCE; 14s and 14g: once the pass is set aside, or
+ *                  corrected to a fail, it is back in the queue and decidable.
  *              D322-1 (Sharon 08:27Z): the school admin (CAN_MANAGE_SITTINGS without CAN_VIEW_LEARNER_RESULT) reads
- *                  lulus_berlaku null, and her request or approval after a pass is refused with the generic
- *                  SITTING_NOT_ALLOWED, never PASSED_IN_FORCE; her decline is taken.
+ *                  lulus_berlaku null, and her request, approval or decline after a pass is refused with the
+ *                  generic SITTING_NOT_ALLOWED, never PASSED_IN_FORCE; her queue leaves it out too.
  *              Plants, each caught: the computed_at bound removed (10); minta's pass check removed (11); daftar's own
- *              inline copy of the grant test put back (12); the decide's pass check removed (14).
+ *              inline copy of the grant test put back (12); the decide's pass check removed (14); decline left allowed
+ *              after a pass (14); the queue's pass filter removed (14).
  */
 import { Checks, type SelfTest } from "./lib";
 import { lit, psql } from "./bob26.test";
@@ -54,6 +57,12 @@ const KASUS: Record<string, string> = {
 /** who reads the list and asks for the attempt (the teacher unless named) */
 const STAF: Record<string, string> = { m11adm: ADMIN };
 /** Sharon's 13: the corrected pass, as a governed key correction (the same insert ARC-L1663's case 5b uses) */
+const KOREKSI_GAGAL = `insert into public.assessment_results (id, session_id, institution_id, person_id, evidence_class, engine_version, scoring_policy_version, mastery, safety_gate_passed, supersedes_result_id, recomputation_reason)
+  select '00000000-0000-4000-8000-0000000d1664'::uuid, r.session_id, r.institution_id, r.person_id, r.evidence_class, r.engine_version, r.scoring_policy_version, 0.20, true, r.id, 'ARC-L1664 koreksi ke belum lulus (uji)'
+    from public.assessment_results r where r.id = ${R};
+  insert into public.assessment_result_bases (result_id, session_id, institution_id, key_correction_id, supersedes_result_id, basis)
+  select '00000000-0000-4000-8000-0000000d1664'::uuid, r.session_id, r.institution_id, gen_random_uuid(), r.supersedes_result_id, '{}'::jsonb
+    from public.assessment_results r where r.id = '00000000-0000-4000-8000-0000000d1664'::uuid;`;
 const KOREKSI_LULUS = `insert into public.assessment_results (id, session_id, institution_id, person_id, evidence_class, engine_version, scoring_policy_version, mastery, safety_gate_passed, supersedes_result_id, recomputation_reason)
   select '00000000-0000-4000-8000-0000000c1664'::uuid, r.session_id, r.institution_id, r.person_id, r.evidence_class, r.engine_version, r.scoring_policy_version, 1.0, true, r.id, 'ARC-L1664 koreksi kunci (uji)'
     from public.assessment_results r where r.id = ${R};
@@ -64,16 +73,23 @@ const KOREKSI_LULUS = `insert into public.assessment_results (id, session_id, in
 export type Jawab1664 = { ms: string; minta: string; daftar: string; helper: string; beda?: string; lulus?: string };
 const KAPRODI = "peraga-kaprodi@evaluasi.pintar.test";
 
-export type Alur = { ms: string; setuju: string; tolak: string };
+export type Alur = { ms: string; setuju: string; tolak: string; antre?: string };
+type KasusAlur = "a13" | "a14" | "a14adm" | "a14s" | "a14g";
 /**
  * Sharon's 13 and the finding's 14, by the product's own acts in turn, rolled back: a fail in force at 1 of 1; the
  * teacher requests (minta_percobaan); for 13 the approver approves, then a governed correction makes it a pass; for 14
  * the pass lands while the request waits, then the approver tries to approve and (in a savepoint) to decline.
  */
-export function jalankanAlur(kasus: "a13" | "a14" | "a14adm", tanam = ""): Alur | string {
+export function jalankanAlur(kasus: KasusAlur, tanam = ""): Alur | string {
   const penyetuju = kasus === "a14adm" ? ADMIN : KAPRODI;
   const lulus13 = KOREKSI_LULUS;
-  const lulus14 = `update public.assessment_results set mastery = 1.0 where id = ${R};`;
+  // Sharon round 3 (b): the pass lands while the request waits; for 14s it is then set aside (an override row), for 14g a
+  // governed correction makes it a fail. The lapse is derived, so it must reverse itself in both
+  const sesudah = kasus === "a14s"
+    ? `insert into public.evidence_class_overrides (session_id, institution_id, from_class, to_class, reason, decided_by_person_id)
+    select s.id, s.institution_id, 'OFFICIAL', 'SYNTHETIC', 'ARC-L1664 disisihkan setelah lulus (uji)', ${LAIN(0)} from public.assessment_sessions s where s.id = ${S};`
+    : kasus === "a14g" ? KOREKSI_GAGAL : "";
+  const lulus14 = `update public.assessment_results set mastery = 1.0 where id = ${R};` + sesudah;
   try {
     const out = psql(`begin;
 ${tanam}
@@ -98,19 +114,22 @@ set local session_replication_role = replica;
 ${lulus14}
 set local session_replication_role = origin;
 select selftest.as_user(${lit(penyetuju)});
-do $x$ declare v_d text; v_s text; begin
-  begin
-    v_s := public.putuskan_percobaan((select id from t_m), true, null)->>'status';
-    raise exception using errcode = 'P0099', message = 'undo';   -- an approval is undone, so the decline is asked too
-  exception when sqlstate 'P0099' then null;
-    when others then get stacked diagnostics v_d = pg_exception_detail; v_s := 'tolak:' || coalesce(nullif(v_d, ''), sqlerrm);
-  end;
-  insert into t_hasil values ('setuju', v_s);
-  begin
-    insert into t_hasil select 'tolak', public.putuskan_percobaan((select id from t_m), false, 'ARC-L1664 murid sudah lulus (uji)')->>'status';
-  exception when others then get stacked diagnostics v_d = pg_exception_detail;
-    insert into t_hasil values ('tolak', 'tolak:' || coalesce(nullif(v_d, ''), sqlerrm));
-  end;
+-- the approver's own queue: is the request there to decide?
+insert into t_hasil select 'antre', count(*)::text from public.percobaan_antrean((select s.institution_id from public.assessment_sessions s where s.id = (select s from t_l))) a
+  where a.id = (select id from t_m);
+do $x$ declare v_k text; v_s text; v_x text; begin
+  -- each decision in its own savepoint and undone, so both are asked of the same waiting request; the answer is kept
+  -- in a variable (a savepoint's rollback undoes rows, not variables) and recorded after
+  foreach v_k in array array['setuju', 'tolak'] loop
+    v_s := null;
+    begin
+      v_s := public.putuskan_percobaan((select id from t_m), v_k = 'setuju', 'ARC-L1664 murid sudah lulus (uji)')->>'status';
+      raise exception using errcode = 'P0099', message = 'undo';
+    exception when sqlstate 'P0099' then null;
+      when others then get stacked diagnostics v_x = pg_exception_detail; v_s := 'tolak:' || coalesce(nullif(v_x, ''), sqlerrm);
+    end;
+    insert into t_hasil values (v_k, v_s);
+  end loop;
 end $x$;`}
 select selftest.as_user(${lit(SISWA)});
 insert into t_hasil select 'ms', (select e.ok::text || ':' || e.reason from public.may_start_assessment((select aa from t_l)) e);
@@ -119,7 +138,7 @@ rollback;`);
     const m = /^H\|(.*)$/m.exec(out);
     if (!m) return `no answer: ${out.slice(0, 200)}`;
     const o = Object.fromEntries(m[1].split("|").map((x) => [x.slice(0, x.indexOf("=")), x.slice(x.indexOf("=") + 1)]));
-    return { ms: o.ms ?? "", setuju: o.setuju ?? "", tolak: o.tolak ?? "" };
+    return { ms: o.ms ?? "", setuju: o.setuju ?? "", tolak: o.tolak ?? "", antre: o.antre ?? "" };
   } catch (e) { return `!! ${String((e as Error).message).slice(0, 260)}`; }
 }
 
@@ -190,14 +209,22 @@ export function salah1664(j: Record<string, Jawab1664 | Alur | string>): string[
     if (g(k).lulus !== harap) f.push(`12. ${k}: daftar_pengerjaan's lulus_berlaku is ${g(k).lulus} (expected ${harap})`);
   }
   if (a("a13").setuju !== "APPROVED" || a("a13").ms !== "false:PASSED_IN_FORCE") f.push(`13. a grant by the product's path, then a correction to a pass: approve ${a("a13").setuju}, may_start ${a("a13").ms} (expected APPROVED, then false:PASSED_IN_FORCE)`);
+  // Sharon round 3, ruled (b) (Daisy's lapse): a request waiting when the pass landed lapses, derived, and reverses itself
+  if (a("a14").antre !== "0") f.push(`14. the approver's queue still holds a request whose learner has passed (${a("a14").antre})`);
   if (a("a14").setuju !== "tolak:PASSED_IN_FORCE") f.push(`14. approving a request that waited while the pass landed: ${a("a14").setuju} (expected tolak:PASSED_IN_FORCE)`);
-  if (a("a14").tolak !== "DECLINED") f.push(`14. declining that request: ${a("a14").tolak} (expected DECLINED)`);
+  if (a("a14").tolak !== "tolak:PASSED_IN_FORCE") f.push(`14. declining that request: ${a("a14").tolak} (expected tolak:PASSED_IN_FORCE: it lapsed, nothing to decide)`);
   if (a("a14").ms !== "false:PASSED_IN_FORCE") f.push(`14. may_start after it: ${a("a14").ms} (expected false:PASSED_IN_FORCE)`);
+  for (const [k, apa] of [["a14s", "the pass set aside"], ["a14g", "the pass corrected to a fail"]] as const) {
+    if (a(k).antre !== "1" || a(k).setuju !== "APPROVED" || a(k).tolak !== "DECLINED") {
+      f.push(`14. with ${apa} the request does not return and stay decidable: queue ${a(k).antre}, approve ${a(k).setuju}, decline ${a(k).tolak} (expected 1, APPROVED, DECLINED)`);
+    }
+  }
   // Sharon D322-1: a reader who may not view the result is never told the verdict, by a column or a refusal
   if (g("m11adm").lulus !== "null") f.push(`D322-1. the school admin reads lulus_berlaku ${g("m11adm").lulus} (expected null: no CAN_VIEW_LEARNER_RESULT)`);
   if (g("m11adm").minta !== "tolak:SITTING_NOT_ALLOWED") f.push(`D322-1. the school admin's request after a pass: ${g("m11adm").minta} (expected the generic tolak:SITTING_NOT_ALLOWED)`);
   if (a("a14adm").setuju !== "tolak:SITTING_NOT_ALLOWED") f.push(`D322-1. the school admin approving after a pass: ${a("a14adm").setuju} (expected the generic tolak:SITTING_NOT_ALLOWED)`);
-  if (a("a14adm").tolak !== "DECLINED") f.push(`D322-1. the school admin declining it: ${a("a14adm").tolak} (expected DECLINED)`);
+  if (a("a14adm").tolak !== "tolak:SITTING_NOT_ALLOWED") f.push(`D322-1. the school admin declining it: ${a("a14adm").tolak} (expected the generic tolak:SITTING_NOT_ALLOWED)`);
+  if (a("a14adm").antre !== "0") f.push(`D322-1. the school admin's queue still holds it (${a("a14adm").antre})`);
   return f;
 }
 
@@ -207,7 +234,7 @@ export const arcL166IzinTests: SelfTest[] = [
     requires: ["db"],
     run: async () => {
       const c = new Checks();
-      const j: Record<string, Jawab1664 | Alur | string> = { ...Object.fromEntries(Object.keys(KASUS).map((k) => [k, jalankan1664(k)])), a13: jalankanAlur("a13"), a14: jalankanAlur("a14"), a14adm: jalankanAlur("a14adm") };
+      const j: Record<string, Jawab1664 | Alur | string> = { ...Object.fromEntries(Object.keys(KASUS).map((k) => [k, jalankan1664(k)])), a13: jalankanAlur("a13"), a14: jalankanAlur("a14"), a14adm: jalankanAlur("a14adm"), a14s: jalankanAlur("a14s"), a14g: jalankanAlur("a14g") };
       const f = salah1664(j);
       c.expect(f.length === 0, f.join("; "));
       const lihat = Object.entries(j).map(([k, v]) => `${k} ${typeof v === "string" ? v.slice(0, 40) : Object.values(v).join("/")}`).join("; ");
@@ -221,13 +248,16 @@ export const arcL166IzinTests: SelfTest[] = [
         ["daftar's own inline grant test", daftar, daftar.replace(/public\.izin_belum_dipakai\(m\.pid, aa\.id\)/,
           "exists (select 1 from public.attempt_requests g where g.person_id = m.pid and g.assessment_assignment_id in (select public.percobaan_penugasan_segaris(aa.id)) and g.status = 'APPROVED' and not exists (select 1 from public.assessment_sessions x where x.attempt_request_id = g.id))"), ["k10"]],
       ];
+      const antre = def("public.percobaan_antrean(uuid)");
       tanaman.push(["the decide's pass check removed", putus, putus.replace(/public\.lulus_berlaku\(r\.person_id, v_la\)/, "false"), ["a14"]]);
+      tanaman.push(["decline left allowed after a pass", putus, putus.replace(/if v_la is not null and public\.lulus_berlaku\(r\.person_id, v_la\) then/, "if p_setuju and v_la is not null and public.lulus_berlaku(r.person_id, v_la) then"), ["a14"]]);
+      tanaman.push(["the queue keeps a lapsed request", antre, antre.replace(/and not public\.lulus_berlaku\([^\n]*\)/, ""), ["a14"]]);
       for (const [nama, asli, ubah, kasus] of tanaman) {
         if (!c.expect(asli.length > 0 && ubah !== asli, `plant «${nama}» could not be made (322's terms are not applied, or the body changed)`)) continue;
-        const jj = { ...j, ...Object.fromEntries(kasus.map((k) => [k, k.startsWith("a") ? jalankanAlur(k as "a13" | "a14" | "a14adm", `${ubah};`) : jalankan1664(k, `${ubah};`)])) };
+        const jj = { ...j, ...Object.fromEntries(kasus.map((k) => [k, k.startsWith("a") ? jalankanAlur(k as KasusAlur, `${ubah};`) : jalankan1664(k, `${ubah};`)])) };
         c.expect(salah1664(jj).length > 0, `plant «${nama}» passes the check (it proves nothing)`);
       }
-      return c.verdict(`a pass ends the cycle: a grant decided before the result in force lapses, the teacher's request after a pass is refused, and the list reads the one helper (${lihat}); five plants caught`);
+      return c.verdict(`a pass ends the cycle: a grant decided before the result in force lapses, the teacher's request after a pass is refused, and the list reads the one helper (${lihat}); seven plants caught`);
     },
   },
 ];
