@@ -6,6 +6,7 @@
 |---|---|
 | [PINTAR-REPORT-STUDIO-4.5-6.0.md](PINTAR-REPORT-STUDIO-4.5-6.0.md) (Rev 3.0) | 4.5 standard reports and reusable blocks; 5.0 Report Studio and template sharing; 6.0 intelligent composition |
 | [PINTAR-KARYA-5.0-6.0.md](PINTAR-KARYA-5.0-6.0.md) (Rev 7, public version) | 5.0 create, share and discover; 5.5 rewards and commerce; 6.0 contextual discovery |
+| [PINTAR-CONTINUITY.md](PINTAR-CONTINUITY.md) (5 Dec) | 4.5 A continuation and progress; 4.5 B handover; reuse in 5.0; safeguards in 5.5; 6.0 assistance |
 
 **Public version.** The Karya document's partner discussions and illustrative price points are withheld here (owner, 5 Dec, option a). The full text stays outside this repository until the restricted repository exists.
 
