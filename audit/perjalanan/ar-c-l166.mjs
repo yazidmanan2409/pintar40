@@ -13,6 +13,8 @@
 //       Sinta (j3.murid_resmi, J3's chapter, limit 1, 1 used, «Belum lulus»; her teacher j3.guru)
 //   L1-kesempatan  the attempt line [data-kesempatan] «Kesempatan ke-2 dari 2 dapat dikerjakan.» on the home, /hasil and
 //       the chapter, and on /hasil «Mulai Uji Penguasaan» under [data-ulang-dalam-batas] (Second Eye 08:38Z)
+//   L1-lanjut-satu  F1 (Daisy 6 Dec 23:05Z): on /lanjut within the limit [data-ulang-dalam-batas] is present and no
+//       [data-target="belum"] card («Belum lulus. Bab ini sudah selesai dikerjakan.») shows under it; plant f1 adds one
 //   L2's refusal as built: section[data-sudah-lulus], h1 «Anda sudah lulus Uji Penguasaan bab ini» holding the focus,
 //       «Buka pelajaran bab ini» to the chapter, «Lihat hasil» to /hasil, no form and no start control
 //   L4  the lapsed grant (fixture l166-izin-lewat: Sinta's retake approved, then a confirmed key correction makes her
@@ -70,7 +72,7 @@ const MULAI_RUN = new Date().toISOString();
 const OUT_RUN = process.env.AUDIT_OUT ?? "audit-out/perjalanan";
 const AKAR_RUN = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 let GERBANG;
-try { GERBANG = gerbang({ appDir: AKAR_RUN, appUrl: APP, out: OUT_RUN, migrasi: false }); }
+try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); }
 catch (e) { console.error(e.message); process.exit(3); }
 // the world's load resets the database to this product's migrations: each load is checked right after (INFRA (migrations))
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
@@ -94,6 +96,8 @@ for (const lebar of LEBAR) {
     for (const [k, v] of Object.entries(n.kata)) data(`words_${k}`, v);
     P.nyatakan("L1-tawaran", "4 permukaan", ["beranda", "hasil", "bab", "lanjut"].every((k) => n[k] >= 1), { tawaran_per_halaman: n });
     // the line that says which attempt it is: on /hasil under [data-ulang-dalam-batas], the chapter's step line, the home's card
+    P.nyatakan("L1-lanjut-satu", "/lanjut dalam batas", n.lanjutTawaran >= 1 && n.lanjutBelum === 0,
+      { tawaran_dalam_batas: n.lanjutTawaran, kartu_belum: n.lanjutBelum, tanam: TANAM.has("f1") });
     P.nyatakan("L1-kesempatan", "beranda, hasil, bab", ["beranda", "hasil", "bab"].every((k) => n.kesempatan[k]) && n.dalamBatas === 1,
       { kesempatan: n.kesempatan, hasil_dalam_batas: n.dalamBatas });
     const sebelum = Number(baca(`select count(*) from public.assessment_sessions where person_id = '${wahyu.person}' and assessment_assignment_id = '${W.up}'`));
@@ -339,6 +343,13 @@ async function tawaran(j, T, foto, awalan) {
     n.kesempatan[nama] = baris.map(RAPI).some((x) => KESEMPATAN.test(x))
       || ((nama === "beranda" || nama === "bab") && KESEMPATAN_KATA.test(await teks(j)));
     if (nama === "hasil") n.dalamBatas = await j.page.locator("main [data-ulang-dalam-batas] a, main [data-ulang-dalam-batas] button").filter({ hasText: MULAI }).count();
+    // F1 (Daisy 6 Dec 23:05Z): on /lanjut, within the limit, no amber «Belum lulus. Bab ini sudah selesai dikerjakan.» card
+    // under the offer. Its plant (f1) adds that card in this browser only, so the check can be seen red
+    if (nama === "lanjut") {
+      if (awalan === "l1" && TANAM.has("f1")) await j.page.evaluate(() => { const d = document.createElement("div"); d.setAttribute("data-target", "belum"); d.textContent = "Belum lulus. Bab ini sudah selesai dikerjakan."; document.querySelector("main")?.appendChild(d); });
+      n.lanjutTawaran = await j.page.locator("main [data-ulang-dalam-batas]").count();
+      n.lanjutBelum = await j.page.locator('main [data-target="belum"]').count();
+    }
   }
   return n;
 }

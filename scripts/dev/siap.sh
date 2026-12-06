@@ -11,14 +11,22 @@
 #   INFRA registry the registry refused the pull (rate limit, 429), after retries with backoff
 #   INFRA stack    the stack would not start, or the database, Auth or Mailpit did not become healthy
 #   INFRA port     the app port (default 3999) is held, by something that is not a leaked app server
+#   INFRA migrations  (SIAP_APP_DIR set) the local database's latest applied migration is not the product's latest file
+#   INFRA app      (--app) the app answering on the port is not the product under test: its process does not run from
+#                  SIAP_APP_DIR, or that build is not stamped SIAP_SHA (.next/AUDIT_SHA, written by
+#                  audit/perjalanan/bangun-app.sh), or the worktree is not at SIAP_SHA, or the build is newer than its stamp
+#   INFRA output   (SIAP_KELUAR set) the evidence folder cannot be made or written
 #
 #   scripts/dev/siap.sh                 the full gate, recovering what it can (restart the runtime, pull images,
 #                                       start the stack and Mailpit, stop a leaked app server)
 #   scripts/dev/siap.sh --tanpa-pulih   check only: report the first cause, change nothing
+#   scripts/dev/siap.sh --app           a walk's gate (Bob 6 Dec 22:57Z): the app on the port is EXPECTED and must be the
+#                                       product under test (never stopped); with --tanpa-pulih, nothing is changed.
+#                                       The walks (audit/perjalanan/gerbang.mjs) call it themselves before a step runs
 #   scripts/dev/siap.sh --denyut        the heartbeat during a run: disk, runtime, database. Never recovers
 #                                       (a run whose machine failed under it is VOID, not repaired mid-way)
 #
-# Order: disk, runtime, images, stack, port. Each line it prints is `siap: <check> <ok|pulih|…>`; the last line is
+# Order: disk, runtime, images, stack, migrations (if SIAP_APP_DIR), port (or app with --app), output (if SIAP_KELUAR). Each line it prints is `siap: <check> <ok|pulih|…>`; the last line is
 # READY or INFRA. It never prints a key, a token or `supabase status` output.
 #
 # Scope (N-3): a single-user sandbox (the builder's or a session container). A leaked app server is stopped only when
@@ -32,10 +40,12 @@ set -uo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MODE=full
+APP_DIHARAP=0
 for a in "$@"; do
   case "$a" in
     --tanpa-pulih) MODE=check ;;
     --denyut) MODE=heartbeat ;;
+    --app) APP_DIHARAP=1 ;;
     -h|--help) sed -n '2,30p' "$0"; exit 0 ;;
     *) echo "siap: unknown argument $a" >&2; exit 2 ;;
   esac
@@ -272,6 +282,39 @@ cek_port() {
   say "port $PORT pulih (leaked server stopped)"
 }
 
+
+# ---- the walk's gate: migrations, the app under test, the evidence folder (Bob 6 Dec 22:57Z; the owner: automated) -----
+cek_migrasi() { # SIAP_APP_DIR: the product's worktree
+  [ -n "${SIAP_APP_DIR:-}" ] || return 0
+  local berkas db
+  berkas="$(ls "$SIAP_APP_DIR/supabase/migrations" 2>/dev/null | grep -E '^[0-9]+_.*\.sql$' | sort | tail -1 | cut -d_ -f1)"
+  db="$(timeout 10 psql "$DB_URL" -Atqc 'select max(version) from supabase_migrations.schema_migrations' 2>/dev/null)"
+  [ -n "$berkas" ] && [ "$db" = "$berkas" ] \
+    || infra migrations "the database's latest applied migration is ${db:-unreadable}, the product's latest file is ${berkas:-none} ($SIAP_APP_DIR)"
+  say "migrations ok ($db)"
+}
+cek_app() { # --app: SIAP_APP_DIR, SIAP_SHA
+  local pids p cwd cap head
+  [ -n "${SIAP_APP_DIR:-}" ] && [[ "${SIAP_SHA:-}" =~ ^[0-9a-f]{40}$ ]] || infra app "--app needs SIAP_APP_DIR and SIAP_SHA (the full sha under test)"
+  pids="$(listeners)"
+  [ -n "$pids" ] || infra app "nothing is listening on port $PORT"
+  p="$(echo "$pids" | head -1)"
+  cwd="$(readlink "/proc/$p/cwd" 2>/dev/null)"
+  [ "$cwd" = "$SIAP_APP_DIR" ] || infra app "the process on port $PORT (pid $p) runs from ${cwd:-an unreadable folder}, not $SIAP_APP_DIR"
+  cap="$(cat "$SIAP_APP_DIR/.next/AUDIT_SHA" 2>/dev/null)"
+  [ "$cap" = "$SIAP_SHA" ] || infra app "the build in $SIAP_APP_DIR is stamped ${cap:-with nothing} (.next/AUDIT_SHA), not $SIAP_SHA: build it with audit/perjalanan/bangun-app.sh"
+  head="$(git -C "$SIAP_APP_DIR" rev-parse HEAD 2>/dev/null)"
+  [ "$head" = "$SIAP_SHA" ] || infra app "$SIAP_APP_DIR is checked out at ${head:-nothing}, not $SIAP_SHA"
+  [ "$SIAP_APP_DIR/.next/BUILD_ID" -nt "$SIAP_APP_DIR/.next/AUDIT_SHA" ] && infra app "the build is newer than its stamp: rebuild with audit/perjalanan/bangun-app.sh"
+  say "app ok (pid $p from $SIAP_APP_DIR, stamped ${SIAP_SHA:0:12})"
+}
+cek_keluar() { # SIAP_KELUAR: the evidence folder
+  [ -n "${SIAP_KELUAR:-}" ] || return 0
+  mkdir -p "$SIAP_KELUAR" 2>/dev/null && touch "$SIAP_KELUAR/.siap-$$" 2>/dev/null && rm -f "$SIAP_KELUAR/.siap-$$" \
+    || infra output "the evidence folder $SIAP_KELUAR cannot be made or written"
+  say "output ok ($SIAP_KELUAR)"
+}
+
 [ "$MODE" = heartbeat ] || { tapis_berkas "$LOGDIR"/*.log; cek_mulai_ulang; }
 if [ "$MODE" = heartbeat ]; then
   cek_disk; cek_runtime
@@ -280,5 +323,9 @@ if [ "$MODE" = heartbeat ]; then
   echo READY
   exit 0
 fi
-cek_disk; cek_runtime; cek_images; cek_stack; cek_port
+if [ "$APP_DIHARAP" = 1 ]; then
+  cek_disk; cek_runtime; cek_images; cek_stack; cek_migrasi; cek_app; cek_keluar
+else
+  cek_disk; cek_runtime; cek_images; cek_stack; cek_migrasi; cek_port; cek_keluar
+fi
 echo READY

@@ -86,7 +86,7 @@ const MULAI_RUN = new Date().toISOString();
 const OUT_RUN = process.env.AUDIT_OUT ?? "audit-out/perjalanan";
 const AKAR_RUN = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 let GERBANG;
-try { GERBANG = gerbang({ appDir: AKAR_RUN, appUrl: APP, out: OUT_RUN, migrasi: false }); }
+try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); }
 catch (e) { console.error(e.message); process.exit(3); }
 // the world's load resets the database to this product's migrations: each load is checked right after (INFRA (migrations))
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };

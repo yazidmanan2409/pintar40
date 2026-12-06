@@ -43,7 +43,7 @@ export function tulisPaket({ out, nama, mulai, gerbang = null, jsonl, infra = nu
   const teks = [
     `EVIDENCE PACKAGE · ${nama}`,
     `Run validity: ${sah}`,
-    `Product commit: ${gerbang?.sha ?? process.env.AUDIT_SHA ?? "(not named)"}${gerbang ? ` (gate passed: migration ${gerbang.migrasi}, app pid ${gerbang.pid} from ${gerbang.appDir})` : ""}`,
+    `Product commit: ${gerbang?.sha ?? process.env.AUDIT_SHA ?? "(not named)"}${gerbang ? ` (siap.sh --app READY: ${(gerbang.siap ?? []).join("; ")}; last migration after load ${gerbang.migrasi ?? "-"})` : ""}`,
     `Script commit: ${process.env.AUDIT_SCRIPT_SHA ?? "(not named: set AUDIT_SCRIPT_SHA to the audit tooling commit the walk ran from)"}`,
     `Run: ${mulai} to ${new Date().toISOString()}. Chromium, ${process.env.AUDIT_BAHASA === "en" ? "EN" : "ID"}.`,
     `Viewports: ${[...lebar].sort((a, b) => b - a).map((w) => VIEWPORT[w] ?? `${w}x?`).join(", ") || "(none)"}`,
