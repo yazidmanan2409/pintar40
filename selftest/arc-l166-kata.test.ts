@@ -36,6 +36,16 @@
  *              copy word for word in ID and EN. Sharon D322-1: the column is null for a reader without
  *              CAN_VIEW_LEARNER_RESULT; «minta» only when it is false, gugur_lulus never on null. Plant: a tindakanUntuk
  *              that ignores lulus_berlaku is caught.
+ *   ARC-L1668  the stale screens (Daisy 22:36Z (b) and (c)): the teacher's «Atur» page still offering «Minta satu kesempatan
+ *              lagi», or the queue still offering «Setujui»/«Tolak», when the learner has passed since. The database
+ *              refuses (ARC-L1663, ARC-L1664: PR170, DETAIL PASSED_IN_FORCE); this reads what the screen then says: the
+ *              code read as PASSED_IN_FORCE (not the generic SITTING_FAILED), carried through the redirect (kode / k_kode),
+ *              read back by the page and drawn as Daisy's sentence (pengerjaan.galat.passed_in_force, staff register): in
+ *              the panel's «minta» form, or, once «minta» is no longer offered, in the panel's own line; in the queue on
+ *              the request's own row, or, when the lapsed request is no longer listed, in the line above the list.
+ *              Executed on the contract's functions, read on the sources of the two actions, the panel, the queue and
+ *              the three pages. Plants: a contract that reads PASSED_IN_FORCE as SITTING_FAILED; a queue that says
+ *              nothing for a request no longer listed; a panel that says nothing once «minta» is gone.
  *   The must-nots on /hasil, the chapter page, the home and «Apa berikutnya» after a pass are ARC-L1661's executed rule
  *   (bolehUlangDalamBatas is false at LULUS and CAPAI whatever the database says; its plant «offered after a pass»).
  */
@@ -44,7 +54,7 @@ import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
 import { t, type HleEvent } from "../src/lib/hle";
 import * as siklus from "../src/lib/siklus";
-import { tindakanUntuk, type BarisPengerjaan } from "../src/lib/pengerjaan-kontrak";
+import { tindakanUntuk, kodePengerjaanDariGalat, kodePengerjaanDari, kunciKodePengerjaan, type BarisPengerjaan } from "../src/lib/pengerjaan-kontrak";
 import { metaBaris } from "../src/lib/pengerjaan-tampil";
 
 const kode = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
@@ -63,6 +73,35 @@ const PERSIS: Record<string, [string, string]> = {
 // Daisy 08:28Z (c80373fd), Sharon round 3 (b): a request still waiting when the pass landed lapses; the teacher's row says so
 const GUGUR_DIMINTA: [string, string] = ["Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan.", "No longer needed: the student passed before this request was decided."];
 const GUGUR: [string, string] = ["Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.", "No longer needed: the student passed before using this extra attempt."];
+
+type ModKontrak = { dariGalat: typeof kodePengerjaanDariGalat; dari: typeof kodePengerjaanDari; kunci: typeof kunciKodePengerjaan };
+type SumberTolak = { aksiAtur: string; aksiPutus: string; panel: string; antrean: string; halamanSiapa: string; halamanKonfigurasi: string; halamanPimpinan: string };
+/** The faults of the chain that carries a PASSED_IN_FORCE refusal to the teacher's two screens (empty: it holds). Exported for the plants. */
+export function salahTolakLulus(m: ModKontrak, src: SumberTolak): string[] {
+  const out: string[] = [];
+  if (m.dariGalat({ code: "PR170", details: "PASSED_IN_FORCE" }) !== "PASSED_IN_FORCE") out.push("the refusal PR170 / PASSED_IN_FORCE is not read as PASSED_IN_FORCE (it would say the generic failure)");
+  if (m.dari("PASSED_IN_FORCE") !== "PASSED_IN_FORCE") out.push("a page told PASSED_IN_FORCE by its address does not read it back");
+  const key = m.kunci("PASSED_IN_FORCE");
+  if (key !== "pengerjaan.galat.passed_in_force") out.push(`the code's sentence is ${key}, not pengerjaan.galat.passed_in_force`);
+  if (t(key as HleEvent, "staff", { locale: "id" }) === t(m.kunci("SITTING_FAILED"), "staff", { locale: "id" })) out.push("the sentence is the generic failure's");
+  const aksiAtur = kode(src.aksiAtur), aksiPutus = kode(src.aksiPutus), panel = kode(src.panel), antrean = kode(src.antrean);
+  // «minta»: the action's refusal goes through tolak, which carries the code to the page
+  if (!/mintaKesempatanAksi[\s\S]{0,260}if \(error\) await tolak\(db, t, "minta", error\)/.test(aksiAtur)) out.push("mintaKesempatanAksi does not send its refusal through tolak(…, \"minta\")");
+  if (!/const kode = kodePengerjaanDariGalat\(error\)/.test(aksiAtur) || !/tindakan, kode, \.\.\.isian/.test(aksiAtur)) out.push("tolak does not carry the refusal's code to the page");
+  if (!/kode=\{kodePengerjaanDari\(sp\.kode\)\}[^>]*tindakan=\{sp\.tindakan/.test(kode(src.halamanSiapa))) out.push("the class page does not hand the panel the code and the act");
+  if (!/\(kode && tindakan === untuk \? <BarisHasil nada="gagal">\{pesan\(kode\)\}/.test(panel) || !/\{galat\("minta"\)\}/.test(panel)) out.push("the «minta» form does not say the refusal");
+  if (!/\{kode && !\(ada as string\[\]\)\.includes\(tindakan \?\? ""\) \? <BarisHasil nada="gagal">\{pesan\(kode\)\}/.test(panel)) out.push("the panel says nothing once «minta» is no longer offered (the page re-drawn after a pass)");
+  if (!/: s\(kunciKodePengerjaan\(k\)\)/.test(panel)) out.push("the panel does not say the code through kunciKodePengerjaan");
+  // «Setujui» / «Tolak»: the decision's refusal goes to the queue as k_kode, which the queue reads back
+  if (!/const kode = kodePengerjaanDariGalat\(error\)/.test(aksiPutus) || !/k_kode: kode, untuk: id/.test(aksiPutus)) out.push("putuskanKesempatanAksi does not carry the refusal's code to the queue (k_kode)");
+  if (!/kodePengerjaanDari\(kodeMentah\)/.test(antrean)) out.push("the queue does not read the code back");
+  if (!/\{kode && untuk === r\.id \? <BarisHasil nada="gagal">\{s\(kunciKodePengerjaan\(kode\)\)\}/.test(antrean)) out.push("the queue does not say the refusal on the request's own row");
+  if (!/\{kode && !urut\.some\(\(r\) => r\.id === untuk\) \? <BarisHasil nada="gagal">\{s\(kunciKodePengerjaan\(kode\)\)\}/.test(antrean)) out.push("the queue says nothing for a lapsed request that is no longer listed (the case after a pass)");
+  for (const [apa, h] of [["/konfigurasi/kesempatan", src.halamanKonfigurasi], ["/pimpinan", src.halamanPimpinan]] as const) {
+    if (!/kode=\{sp\.k_kode\}\s+untuk=\{sp\.untuk\}/.test(kode(h))) out.push(`${apa} does not hand the queue the refusal's code and its request`);
+  }
+  return out;
+}
 
 /** A teacher's row of a finished sitting at 1 of 1 with the latest request APPROVED (the fields the two helpers read). */
 export function barisUji(o: Partial<BarisPengerjaan> & { lulus_berlaku?: boolean | null }): BarisPengerjaan {
@@ -234,6 +273,26 @@ export const arcL166KataTests: SelfTest[] = [
         c.expect(tunggu(l).includes(diminta) && !tunggu(l).includes(GUGUR_DIMINTA[0]), `a waiting request with lulus_berlaku ${l} reads «${tunggu(l)}», not «${diminta}» as before (D322-1: null is the neutral form)`);
       }
       return c.verdict("no «minta» after a pass at any count (plant caught); a grant lapsed by a pass reads Daisy's gugur_lulus in place of «disetujui»; a live or used grant reads as before");
+    },
+  },
+  {
+    id: "ARC-L1668",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const lees = (p: string) => readFileSync(join(repoRoot, p), "utf8");
+      const m: ModKontrak = { dariGalat: kodePengerjaanDariGalat, dari: kodePengerjaanDari, kunci: kunciKodePengerjaan };
+      const src: SumberTolak = {
+        aksiAtur: lees("src/app/mengajar/pengerjaan-aksi.ts"), aksiPutus: lees("src/app/konfigurasi/kesempatan/actions.ts"),
+        panel: lees("src/components/mengajar/AturPengerjaan.tsx"), antrean: lees("src/components/kesempatan/DaftarAntrean.tsx"),
+        halamanSiapa: lees("src/app/mengajar/[kelas]/siapa/page.tsx"), halamanKonfigurasi: lees("src/app/konfigurasi/kesempatan/page.tsx"), halamanPimpinan: lees("src/app/pimpinan/page.tsx"),
+      };
+      const f = salahTolakLulus(m, src);
+      c.expect(f.length === 0, `the PASSED_IN_FORCE refusal chain: ${f.join("; ")}`);
+      // plants: each break is caught
+      c.expect(salahTolakLulus({ ...m, dariGalat: () => "SITTING_FAILED" }, src).length > 0, "plant (PASSED_IN_FORCE read as the generic failure) passes the check");
+      c.expect(salahTolakLulus(m, { ...src, antrean: src.antrean.replace("{kode && !urut.some((r) => r.id === untuk) ?", "{false ?") }).length > 0, "plant (the queue says nothing for a request no longer listed) passes the check");
+      c.expect(salahTolakLulus(m, { ...src, panel: src.panel.replace('{kode && !(ada as string[]).includes(tindakan ?? "") ?', "{false ?") }).length > 0, "plant (the panel says nothing once «minta» is gone) passes the check");
+      return c.verdict("a PASSED_IN_FORCE refusal of «minta» or of «Setujui»/«Tolak» reaches the screen as Daisy's sentence: read as its own code, carried through the redirect, drawn in the form or on the row and, for a request no longer listed or a «minta» no longer offered, in the line above (three plants caught)");
     },
   },
 ];

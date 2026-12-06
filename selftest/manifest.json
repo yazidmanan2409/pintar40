@@ -4405,6 +4405,11 @@
       "proves": "AR-C, L-166 after a pass, the teacher's row (Sharon's case 12, app half; Daisy's kesempatan.gugur_lulus, accepted by Bob 08:17Z), red first, selftest/arc-l166-kata.test.ts executes tindakanUntuk and metaBaris on rows: BarisPengerjaan carries daftar_pengerjaan's lulus_berlaku; no «minta» after a pass at any count, «minta» as before with no pass (plant caught); an APPROVED grant left unused when the pass came reads «Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.» in place of «disetujui»; a live or used grant reads as before"
     },
     {
+      "id": "ARC-L1668",
+      "runner": "static",
+      "proves": "AR-C, L-166 after a pass, the stale screens (Daisy 22:36Z (b) the teacher's «Minta satu kesempatan lagi», (c) the queue's «Setujui»/«Tolak»), selftest/arc-l166-kata.test.ts executes the contract (PR170 / PASSED_IN_FORCE read as its own code, read back from the address, the sentence pengerjaan.galat.passed_in_force and not the generic failure's) and reads the two actions, the Atur panel, the queue and the three pages: the code is carried through the redirect (kode, k_kode) and drawn in the «minta» form or the panel's own line once «minta» is gone, and in the queue on the request's own row or, for a lapsed request no longer listed, in the line above the list (three plants caught)"
+    },
+    {
       "id": "ARC-C5C1",
       "runner": "static",
       "proves": "AR-C row 5c (Daisy, ARC-KATA 1367341f), red first, selftest/arc-c5c.test.ts reads the copy table (atur.tanpa_batas_polos «Tanpa batas waktu» / «No time limit») and the source of AturPengerjaan (src/components/mengajar/AturPengerjaan.tsx): the new key drawn once, only for an open untimed sitting with no close (no tenggat); atur.tanpa_batas kept for the case with a close; a plant (the panel as at 1d8978db) is caught"

@@ -477,3 +477,10 @@ Rulings: Sharon (A) 07:38Z with L166-1 to L166-5 and her addendum; the owner via
   5. The pre-settle checklist, re-run on the head.
   6. Bob's «settled»; then Second Eye opens the PR (body drafted; add 322 to its migrations list), and ci plus one journeys dispatch run on that sha, read from the API.
 - **Local environment note:** the container's dockerd stopped twice today; restart with `setsid nohup dockerd … & disown`, then `supabase start --ignore-health-check -x <list>,kong,storage-api`.
+
+## 6 Dec, 22:5xZ: Daisy's stale-screen cases (b) and (c) (Bob 22:39Z)
+
+- Daisy asked whether three cases are covered: (a) the forced start after a pass; (b) the stale «Minta satu kesempatan lagi»; (c) the stale «Setujui»/«Tolak».
+  - (a): ARC-L1666 (`/penguasaan` on PASSED_IN_FORCE draws SudahLulus; the start action sends the refusal back to that page). Covered.
+  - (b), (c): the database's refusals were proven (ARC-L1663 case 11, ARC-L1664 cases 11b and 14); what the screen then says was not pinned for PASSED_IN_FORCE (A1-K01 only checks that every code has a sentence). Not covered, so ARC-L1668 was added.
+- **ARC-L1668** (selftest/arc-l166-kata.test.ts, static): executes the contract (PR170 / PASSED_IN_FORCE read as its own code, read back from the address, key pengerjaan.galat.passed_in_force, not the generic failure's sentence) and reads the two actions, the Atur panel, the queue and the three pages. The code is carried through the redirect (kode, k_kode) and drawn in the «minta» form or in the panel's own line once «minta» is gone, and in the queue on the request's own row or, for a lapsed request no longer listed, in the line above the list. Three plants caught. No product code changed.
