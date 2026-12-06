@@ -6,7 +6,8 @@
 | Sources | Revision 3.3 (16 Nov) with the amendments approved since (rulings 54, 66–68, 71, 72, 79, 90b, 99, 111, 117 and the post-4.5 audit; `ACTIVE-GOVERNANCE.md` §6). `PLANNING-AUDIT-4.2-4.5-5.0.md` (item identifiers). `MASTER-SEQUENCE-4.1-TO-5.0.md`. The Audit 79 ledger (rows bound to 4.5). The three direction proposals in `docs/roadmap/direction/` (Report Studio Rev 3.0; PINTAR Karya Rev 7, public version; PINTAR Continuity). The owner's design-language decisions (2 Dec). |
 | What changes | The release sequence, the version sections for 4.5, 5.0 and the beyond-5.0 horizon, the new 4.8, 5.5 and 6.0 sections, the disposition table, the decisions table and Appendix A's version column. |
 | What does not change | 4.0 and 4.1 (approved scope, THE PLAN and its rulings); the shared records, rules and time; the release acceptance principles; the post-4.1 rationalisation standard; the lasting principles of ruling 79 (master sequence §2c). These carry over from 3.3 word for word. |
-| Not decided here | Every **[decision]** below stays open until the owner rules. Nothing proposed here becomes approved by being written down. |
+| Draft history | **Draft 1** (6 Dec): Bob's proposal. **Draft 2** (6 Dec): it incorporates the owner's and Sol's directions on D34-1 to D34-14 and their refinements: educator safeguards (§2.2), interim educator reviews (§2.1), 4.8's two streams (§3.8), long-lead work (§4.1), the audit emphasis (§2.1) and the estimate's standing (§6). **Those directions shape the proposal; they are not implementation authorisation or final approval of Revision 3.4.** |
+| Not decided here | Revision 3.4 as a whole stays a proposal until the owner's final approval. Nothing proposed here becomes approved by being written down. |
 | Kept out | Commercially sensitive partner and pricing material is not in this repository. |
 
 **Legend.**
@@ -92,21 +93,47 @@ Every milestone closes with:
 - independent review (Sharon for security and integrity, Daisy for words and journeys, Second Eye's evidence);
 - human journey verification at 1280, 390 and 320 px, by keyboard and with a screen reader;
 - accepted evidence of completion;
-- an updated knowledge base and handover record.
+- an updated knowledge base and **continuity record** (handover, state of every open item, what the next milestone inherits);
+- the status of the production-readiness register and the long-lead items (§4.1), so production readiness advances with development.
 
-| Gate | Kind | What it proves | Why not more, or less |
+| Gate | Emphasis (owner, 6 Dec) | What it proves | Why not more, or less |
 |---|---|---|---|
 | **4.5 OF gate** (inside 4.5) | Engineering | The former 4.2 items are built and reviewed, their journeys pass, cross-feature regressions are green | Unchanged from the master sequence §2a; dependent intelligence is accepted only after it |
-| **4.5 close** | Release | Measurement reproduced against append-only evidence (RD-4 first); insufficient-evidence outcomes proven; traceability from evidence to the teacher's explanation; standard reports agree with the registry; history reconstruction | As in 3.3's definition of done, plus the registry and report agreement |
-| **Post-4.5 audit** | **Focused audit**, not comprehensive | That the foundation 4.8 and 5.0 build on holds: one interpretation per fact across reports; permissions and history; behaviour at scale and under correction; cross-surface consistency (ruling 79's dimensions, limited to the 4.5 surfaces and their consumers) | Audit 79 Part II is the comprehensive one before 4.5. Repeating it in full here would duplicate it. A focused audit, before creation and sharing are built on top, catches the expensive weaknesses early. This places the owner's agreed post-4.5 audit **before 4.8 starts** |
-| **4.8 close** | Release + **human-experience review** | Each platform capability proven where it is reused (at least two consumers each); Continuity's security boundaries (Sharon); the design language applied consistently (Daisy and Pete); creation journeys walked by real-like users on synthetic data | 4.8 changes how PINTAR feels, so its gate includes an experience review, not only tests. It is **not** a public launch |
-| **5.0 integration verification** | **Comprehensive**, once | The complete platform across all journeys, roles and devices; resilience, migration, restore, performance; the integrated journeys A–J plus Karya's and Continuity's | The one comprehensive verification before the public experience; it replaces any separate "pre-5.0 audit" |
-| **Production readiness** | Owner gate | PR-22 and the production-readiness register; R-2 policy; counsel items; separate owner authorisation | Unchanged rule: production is always a separate decision |
-| **Comprehensive walkthrough** | Human acceptance | Dr Gladys and educators experience the complete PINTAR (ruling 71) | Unchanged |
+| **4.5 closure** | **Technical, educational and evidence integrity** | Measurement reproduced against append-only evidence (RD-4 first); insufficient-evidence outcomes proven; traceability from evidence to the teacher's explanation; standard reports agree with the registry; history reconstruction; **the 4.5 educator protections (§2.2) in force** | As in 3.3's definition of done, plus the registry, report agreement and protections |
+| **Interim educator review 1** (end of 4.5) | Educational usefulness | Educators judge: is the evidence understood correctly, is Quiet Intelligence useful, are the standard reports clear | Focused, controlled, synthetic data; **separately authorised**; not a launch |
+| **Post-4.5 focused audit** | **Resilience of the newly established foundations** | It examines **specifically the capabilities that did not exist during Audit 79**, and their interactions with what did: the operational foundation, measurement and Question Intelligence, the registry and standard reports, explainable history, positions and teaching levels, Exam Mode against A3; one interpretation per fact; permissions and history; behaviour at scale and under correction; cross-surface consistency (ruling 79's dimensions on these surfaces only) | Audit 79 Part II is the comprehensive one before 4.5. Re-auditing what it already covered would duplicate it. Auditing the new foundations before creation and sharing are built on them catches the expensive weaknesses early. It runs **before 4.8 starts** |
+| **4.8 closure** | **Human experience, creation, continuity and shared platform capabilities** | Each platform capability proven where it is reused (at least two consumers each); Continuity's security boundaries (Sharon); the design language applied consistently (Daisy and Pete); creation journeys walked on synthetic data | 4.8 changes how PINTAR feels, so its gate includes an experience review, not only tests. It is **not** a public launch |
+| **Interim educator review 2** (end of 4.8) | Human experience | Educators try the design language, Continuity, Content Studio and Report Studio | Focused, controlled, synthetic data; **separately authorised**; not a launch |
+| **5.0 closure** | **Comprehensive integration, production readiness and First Experience** | The complete platform across all journeys, roles and devices; resilience, migration, restore, performance; the integrated journeys A–J plus Karya's and Continuity's; the production-readiness register closed for the owner's decision | The one comprehensive verification before the public experience; it replaces any separate "pre-5.0 audit" |
+| **Production authorisation** | Owner gate | PR-22 and the production-readiness register; R-2 enforced; counsel items; separate owner authorisation | Unchanged rule: production is always a separate decision |
+| **Comprehensive walkthrough** | First Experience | Dr Gladys and educators experience the complete PINTAR (ruling 71) | Unchanged and preserved |
 
-**Net:** two comprehensive checks in total (Audit 79 Part II and the 5.0 integration verification), one focused audit after 4.5, and an experience review at 4.8. No extra comprehensive audit is added because 4.8 now exists.
+**Net:**
+- Two comprehensive checks: Audit 79 Part II and the 5.0 closure.
+- One focused audit, after 4.5, on what is new.
+- An experience review at 4.8.
+- Two focused educator reviews before the walkthrough.
 
-**[decision D34-11]** confirms this placement of the post-4.5 audit.
+No extra comprehensive audit is added because 4.8 exists. New capabilities and their interactions are still each assessed once.
+
+**Interim reviews (D34-14):** each needs its own authorisation, uses synthetic data where appropriate, and feeds findings into the next milestone's planning. The first may take the role of decision D-C (one interim educator review). Using real data in a review would require retention controls in force first (§4.1).
+
+### 2.2 Educator safeguards by milestone (D34-5)
+
+**The rule.** No educator intelligence or evaluation capability becomes operational without its required educational, privacy and institutional protections. Moving formal evaluation to 5.0 defers only what formal evaluation itself needs. It never defers a protection that an earlier capability already needs.
+
+| Protection (from 4.5-07 and 3.3) | First needed by | Milestone |
+|---|---|---|
+| **P1 · Layered access and access audit** for any evidence about an educator's classes read by someone other than that educator (heads of department, school leaders) | Standard reports above class level (department and school summaries); Quiet Intelligence read by leaders | **4.5** |
+| **P2 · No automatic ranking or comparison of named educators**, enforced in the registry's block eligibility, not just hidden on screen | Standard reports; Question Intelligence (question quality must not become an author ranking) | **4.5**, and it binds Report Studio in 4.8 |
+| **P3 · Developmental and formal records kept separate**: 4.5 outputs cannot feed a formal judgement | Every 4.5 intelligence output | **4.5** (formal use is impossible until evaluation exists, and stays governed after) |
+| **P4 · Educator visibility**: an educator can see what aggregate views about their classes show to others | Department and school reports | **4.5** |
+| **P5 · Private, constructive review feedback**, with no public grade of a creator | Review in the contribution foundation | **4.8** |
+| **P6 · Template eligibility**: a Report Studio template cannot compose a block its reader may not see, nor compare named educators | Report Studio | **4.8** |
+| **P7 · Correction and response rights; sealing; readership; retention of evaluation records** | Formal evaluation (4.5-06) | With evaluation: **4.5 if R-1 is decided in time, otherwise 5.0** |
+| **P8 · The Shared Growth Compact** (visibility, non-penalisation, private developmental work) | Educator Growth | **5.0** |
+
+If a protection cannot be ready at its milestone, the capability that needs it waits, not the protection.
 
 ---
 
@@ -152,12 +179,13 @@ Identifiers are kept (`PLANNING-AUDIT-4.2-4.5-5.0.md`). Only versions move.
 | **Governed information registry** (one metric catalogue linking blocks to canonical services) | **New proposal** (Report Studio §8.1) | **4.5** | The single source of truth that Quiet Intelligence, standard reports, Report Studio (4.8) and Karya templates (5.0) all read. Reuses D-060's metric catalogue; **no new reporting engine** | D-060 catalogue; 4.5-04 | Each block's metric has a versioned definition, population, denominator and mandatory caveats |
 | **Standard reports from reusable information blocks** | **New proposal** (Report Studio §5) | **4.5, as the delivery form of reporting already in scope** (Quiet Intelligence, past reports, history). **No builder in 4.5** | Avoids a second report family list; the blocks are 4.8's composition parts | Registry; 4.5-05; 4.5-08; the design grammar (§4, D34-12) | Standard and block outputs agree with the registry; print; accessible equivalents |
 | 4.5-08 explainable history (snapshots, as-of, versioned templates) | Approved | 4.5 | Also gives Report Studio its issued and corrected report versions | 4.2-05; 4.2-04; R-2 | Reproduces what was issued, and labels it |
-| 4.5-06 formal educator evaluation; 4.5-07 educator protections | Approved direction, 4.5 | **[decision D34-5]: 4.5 only if R-1 is decided at 4.5 planning; otherwise 5.0, with Educator Growth** | R-1 is a long-lead policy and must not hold 4.5 open. Protections are shared with the Growth Compact, so 5.0 is their natural partner | R-1; R-2; 4.2-02 | As in 3.3 (seal, inspection, response) |
+| 4.5-06 formal educator evaluation | Approved direction, 4.5 | **D34-5 (owner, 6 Dec): 4.5 if R-1 is decided at the 4.5 planning gate; otherwise 5.0, with Educator Growth** | R-1 is a long-lead policy and must not hold 4.5 open | R-1; R-2; 4.2-02; P7 | As in 3.3 (seal, inspection, response) |
+| 4.5-07 educator protections | Approved direction, 4.5 | **Split by need (§2.2):** P1–P4 in **4.5**, P5–P6 in **4.8**, P7 with evaluation, P8 in **5.0** | A protection moves only with the capability that needs it; it is never deferred because evaluation moves | 4.2-02; the registry | Each protection proven at the milestone that first needs it |
 | Studio and Library foundations: curriculum and objective identity; content versioning | Partly built (C1w lineage); 4.5-03 | **4.5, limited to identity and versioning already in scope** | The creation grammar itself is 4.8 | 4.5-03 | Every content item carries a stable objective identity and version |
 | 4.5-11 WhatsApp sign-in | Approved, 4.5 (carried) | **Moves → 4.8 [D34-4]** | Not "Understand". It reviews well with Continuity's session and sign-in boundaries (one Sharon review); it needs a provider and cost decision | Provider; cost; card and PIN rules | Governed sign-in and recovery; no change to the card-and-PIN rule unless approved |
 | 4.5-12 adaptive unusual-access checks (staff) | Approved, 4.5 (carried) | **Moves → 4.8 [D34-4]** | Same reason | B1 events | Approved signals; challenge and recovery |
 | 4.5-OF-SUP PINTAR Support (ruling 90b) | Approved, 4.5 | **Moves → 4.8 [D34-2]** | Large and independent of intelligence. It shares notification and «Yang menunggu» surfaces with Continuity and the design language. It must be complete before real users at 5.0, and 4.8 gives that. 4.1's «Laporkan masalah» stays meanwhile | SUP-O1 to O3; R-2 | As in the 4.5-OF-SUP specification framework |
-| Guest Exploration Mode (G0–G5; rulings 66–68) | Approved direction, 4.5 (paused until 4.1 is accepted) | **Moves → 5.0 [D34-3]** | Its "one demonstration truth" and honest capability representation need the complete product. Built earlier, it would show and then rebuild an incomplete PINTAR | 5.0 scope; the isolation model | As in its plan |
+| Guest Exploration Mode (G0–G5; rulings 66–68) | Approved direction, 4.5 (paused until 4.1 is accepted) | **Moves → 5.0 [D34-3]** | Its "one demonstration truth" and honest capability representation need the complete product. Built earlier, it would show and then rebuild an incomplete PINTAR | 5.0 scope; the isolation model, **assessed earlier, as design only, at the 4.8 planning gate** (D34-3) so that 4.8's data and session work does not foreclose it | As in its plan |
 | Quiet Intelligence usefulness evaluation | Proposed in 3.3 | 4.5, unchanged (walkthroughs and voluntary feedback; no tracking) | — | — | — |
 
 ### 3.3 4.8 Create and Connect (new milestone)
@@ -175,7 +203,7 @@ Identifiers are kept (`PLANNING-AUDIT-4.2-4.5-5.0.md`). Only versions move.
 | Report templates shared **within the institution** | New proposal (Report Studio §7, institution scope) | **4.8** | The data-free template representation is proven inside one school before Karya | Registry; Sharon's sanitisation review | No data, identifiers or real previews in a template |
 | **Contribution foundation inside one school:** draft, version, review, publish, withdraw lifecycle; ownership and licensing model; own-stage-and-below level rule; a reviewer role | New proposal (Karya 5.0 A) | **4.8** | The lifecycle Karya needs, proven within one school, before anything crosses institutions | Teaching levels (4.5); creation grammar; licensing decision | Level rule enforced at authoring and publication; review is human-accountable |
 | 5.0-04 governed journey shapes and server-enforced progression | Approved direction, 5.0 | **Moves → 4.8 [D34-6]** | A structural platform capability with no dependency on 4.5 measurement. Interventions (5.0) consume it | Server enforcement; A1 | Governed shapes; progression enforced on the server |
-| Retention enforcement | Unassigned; R-2 before production data | **4.8 [D34-13]**, once R-2 is decided (by 4.5 planning) | Must be in place before real data at 5.0; R-2 now also covers support records, the knowledge base and contributed content | R-2 | Approved disposition with traceable outcomes |
+| Retention enforcement | Unassigned; R-2 before production data | **4.8 [D34-13]**, once R-2 is decided (by 4.5 planning). **Overriding condition:** retention controls are implemented and verified **before any use of real data that needs them**, whatever the release number | Must be in place before real data; R-2 now also covers support records, the knowledge base and contributed content | R-2 | Approved disposition with traceable outcomes |
 | 4.5-OF-SUP; 4.5-11; 4.5-12 | See §3.2 | 4.8 | See §3.2 | — | — |
 
 ### 3.4 5.0 Act and Contribute
@@ -189,7 +217,7 @@ Identifiers are kept (`PLANNING-AUDIT-4.2-4.5-5.0.md`). Only versions move.
 | Educator student materials; educator-to-educator professional resources | New proposal | 5.0 (authoring from 4.8) | — | Teaching levels and specialisations | Within verified role and level |
 | Student-created quizzes | New proposal | **5.0, within the institution first**, then controlled wider publication **[D34-8]** | Safeguarding, legal and Dr Gladys's input have the longest lead; start them at 4.8 planning | Safeguarding policy; age rules; reviewer capacity pilot | Non-certifying; private participation counts; no identities exposed |
 | Evidence-informed learning discovery (students); simple creator opportunities | New proposal | 5.0, **same-school evidence and catalogue coverage only** | **Cross-institution aggregation of confidential evidence is a different dependency** (institution model, privacy and sufficiency rules) and stays out until separately approved | 4.5-03; 4.5-04; sufficiency rules | No learner labelled; the basis is shown |
-| Share & Learn (4.5-S; unverified source) | Reported direction, unreconciled | **Absorbed into Karya [D34-10]**, preserving its intent: links and sharing of learning with governed audience, expiry and revocation | Avoids two sharing concepts. Its unresolved points (audience, consent, expiry) become Karya requirements | M-03 | — |
+| Share & Learn (4.5-S; unverified source) | Reported direction, unreconciled | **Absorbed into Karya [D34-10]**, after Bob **verifies the original intent** from its source (M-03) at the 5.0 planning gate, preserving that intent: links and sharing of learning with governed audience, expiry and revocation | Avoids two sharing concepts. Its unresolved points (audience, consent, expiry) become Karya requirements | M-03 | — |
 | Guest Exploration Mode | See §3.2 | 5.0 | — | — | — |
 | Whole-platform integration; production readiness; comprehensive walkthrough | Approved (rulings 71, 72) | 5.0 | — | All | §2.1 |
 | Commercial readiness (boundaries only: identity, ownership, licences, entitlement seams) | New proposal | 5.0, **readiness, not activation** | — | — | Works fully with commerce off |
@@ -221,7 +249,7 @@ Identifiers are kept (`PLANNING-AUDIT-4.2-4.5-5.0.md`). Only versions move.
 | **Report Intelligence and composable dashboards** | Replaced by Quiet Intelligence; "general dashboard assembly excluded" | **Reworded [D34-9]:** "General dashboard assembly, unrestricted query, user-defined computed metrics and ungoverned joins remain **excluded**. A **curated Report Studio** composes only governed information blocks from the registry (proposed 4.8 and 5.0)." | The exclusion's purpose is kept; the curated studio is a new proposal, not a loophole |
 | Learning System Composer and student-created activities | Deferred beyond 5.0 | **Deferred beyond 5.0, unchanged.** Student-created **quizzes** (one simple approved format, non-certifying, reviewed) are a **narrower new proposal** for 5.0 **[D34-8]** | Avoids silently overriding the deferral |
 | "General workflow composer" and user-assembled dashboards (5.0 exclusions) | Excluded | Excluded, unchanged | Block authoring is not a workflow composer |
-| Continuous PINTAR | Unassigned, historically excluded | **Proposed: absorbed into PINTAR Continuity [D34-10]**, if the owner confirms the intent was the same | Its intent was never defined |
+| Continuous PINTAR | Unassigned, historically excluded | **To be considered for consolidation into PINTAR Continuity [D34-10]**, only after its original intent is verified at the 4.8 planning gate | Its intent was never defined; until verified it stays unassigned |
 | QR continuity; outward Context Passport and Context QR | Unassigned; outward items deferred beyond 5.0 | Unchanged. Continuity's own-device handover code (4.8 B) is **internal** and carries context only | Distinct purposes and permissions kept |
 | Parent portal | Unassigned | Unchanged | — |
 | Broader institution model (the 4.5-or-5.0 marker) | Unassigned | Unchanged, **now explicitly not a prerequisite for Karya content sharing**; it remains a prerequisite for cross-institution evidence aggregation and reports | Per the owner's 5 Dec distinction |
@@ -231,6 +259,28 @@ Identifiers are kept (`PLANNING-AUDIT-4.2-4.5-5.0.md`). Only versions move.
 | The eight "later than 4.2" items | Later, exact versions open | Unchanged. **"Schools adapting platform content"** touches Karya and Studio: flag it for the 4.8 planning gate | — |
 | Beyond-5.0 research horizon (calibrated banks, cross-school research and others) | Research | Unchanged | — |
 | First-experience instrument | Kept for the walkthrough after 5.0 | Unchanged | — |
+
+### 3.8 Organising 4.8: two complementary streams (owner's suggestion, 6 Dec)
+
+| Stream | Content |
+|---|---|
+| **A · Human Experience & Continuity** | Product-wide design refinement; Continuity A (and B if earned); device-appropriate experiences; operational guidance (first-use guidance if approved); PINTAR Support; WhatsApp and adaptive staff checks; retention enforcement |
+| **B · Creation & Contribution** | The common creation grammar; educational building blocks; dynamic preview; Content Studio; Report Studio composition and institution templates; the governed contribution and publication foundation; governed learning journeys |
+
+**Shared contracts first** (agreed and frozen at the 4.8 planning gate, before either stream builds on them):
+1. the design grammar's components and tokens;
+2. the saved-state contract: draft, version, the one saved/unsaved indicator, conflict detection;
+3. the database-owned «may do / why not» read for creating, publishing and sharing;
+4. the registry's block interface (from 4.5);
+5. the content lifecycle states (from C1w, extended).
+
+**Genuine dependencies between the streams:**
+- B uses A's design components and the saved-state contract.
+- A's Continuity consumes B's drafts and compositions.
+
+Beyond the contracts, the streams are independent, so they can run in parallel.
+
+**Builder capacity.** Two streams can run with one builder only in sequence. A second builder helps materially **only once the contracts are frozen**, and only if review capacity keeps pace. Sharon's and Daisy's reviews, not building, are the more likely bottleneck, so reviews are staggered by stream. Recommendation: decide at the 4.8 planning gate from the measured pace of 4.5. Do not assume that more parallelism means more productivity.
 
 ---
 
@@ -257,14 +307,23 @@ Identifiers are kept (`PLANNING-AUDIT-4.2-4.5-5.0.md`). Only versions move.
  Safeguarding policy for minors (start at 4.8 planning) ─► student quizzes (5.0) ─► student rewards (5.5)
 ```
 
-**The long-lead, non-engineering dependencies (start early):**
-- **R-2**, retention: legal; needed before production data.
-- **R-1**, evaluation policy.
-- **R-4**, staggered interventions: ethics.
-- **R-5**, the competency anchor.
-- **Safeguarding and age rules** for student contributions.
-- **Licensing and ownership terms** for contributed content.
-- **5.5:** legal, financial and partner agreements.
+### 4.1 Long-lead decisions and assessments (owner, 6 Dec: prepared early so they never become avoidable engineering blockers)
+
+| Item | Decided by | Needed before | Prepared by (Bob drafts the options; specialists assess) |
+|---|---|---|---|
+| **R-2 retention and deletion** (now also support records, the knowledge base, contributed content) | Owner, with counsel | **Any use of real data that needs it**, whatever the release; enforcement in 4.8 | Options drafted during the post-4.1 window; decided by the 4.5 planning gate |
+| **Learner safeguarding** (student contributions, ages, guardians, identity exposure) | Owner, Dr Gladys, counsel | Student quizzes (5.0) | Assessment opened at the 4.8 planning gate |
+| **R-5 competency identity**, and the measurement approach | Owner, educational input | 4.5-02/03 | Investigation in the post-4.1 window; decided at the 4.5 planning gate |
+| **R-1 educator evaluation** | Owner, institutions, counsel | 4.5-06 (and so D34-5) | Options by the 4.5 planning gate |
+| **R-4 intervention ethics** (staggered starts, necessary assistance) | Owner, ethics review | 5.0-02 | Opened at the 4.8 planning gate |
+| **Content ownership and licensing** | Owner, counsel | The 4.8 contribution foundation | Options by the 4.8 planning gate |
+| **Student-created content publication** (school first, then wider) | Owner, Dr Gladys | 5.0 | With safeguarding |
+| **Reviewer eligibility and quality assurance** (distributed reviewers, calibration, conflicts of interest) | Owner, educational input | The 4.8 reviewer role; Karya (5.0) | Model drafted at the 4.8 planning gate |
+| **Commercial and rewards feasibility** | Owner, counsel, finance, partners | 5.5 activation | Feasibility only; no engagement |
+
+**Production readiness advances with development.** The production-readiness register (PR-22 and the rest) is reported at every gate in §2.1, with a target milestone for each open item. Nothing is left to be discovered at 5.0.
+
+**Authority.** Preparing options is planning work. **No legal engagement, spending or external provider activation** is authorised by this list. Each needs the owner.
 
 ---
 
@@ -303,6 +362,16 @@ The baseline is the master sequence §4 (23 Nov).
 | 5.5 | Commercial capabilities | Legal, financial and partner readiness | Not estimated; driven by agreements |
 | 6.0 | Research-led | Evidence of need | Not estimated |
 
+**The estimate's standing (owner, 6 Dec):** an initial planning indication, **not a delivery commitment**. Each milestone is re-estimated when its planning gate opens, from:
+- the reusable capabilities actually found;
+- the measured development and verification pace;
+- independent-work opportunities;
+- policy and specialist dependencies;
+- review capacity;
+- operational readiness.
+
+**Readiness determines the release, not the calendar.**
+
 **Honest total.** From the rationalisation milestone's close to an internally verified 5.0 is roughly **8–12 months**, against about 5½–9½ months under 3.3. Most of the increase is the new scope (Report Studio, Karya, Continuity), not the extra milestone. Each milestone is smaller and checkable on its own, and each has fewer cross-dependencies than the old 5.0 would have had. The estimate is re-made at each planning gate from the measured pace.
 
 ---
@@ -311,28 +380,50 @@ The baseline is the master sequence §4 (23 Nov).
 
 **Material risks:**
 1. **Scope creep into 4.5** through "foundations". Mitigation: a foundation is accepted only with its named later consumer; no builder, catalogue or handover in 4.5.
-2. **No real use before 5.0** (D-C, Review P's top risk). It grows as the timeline grows. **Recommendation:** one focused interim educator review, at the latest at the 4.8 gate on the refined experience, if not earlier.
+2. **No real use before 5.0** (D-C, Review P's top risk). **Addressed by D34-14:** focused interim educator reviews at the end of 4.5 and the end of 4.8 (§2.1).
 3. **Policy lead times** (R-1, R-2, R-4, R-5, safeguarding, licensing). They now set the critical path more than engineering does.
-4. **A single builder** (Second Eye) across broad milestones. Consider whether the 4.8 platform capabilities can run as two streams, as Z did.
-5. **Production readiness bunched at 5.0.** PR-22, R-2 and the register must be on track by 4.8, not discovered at 5.0.
+4. **A single builder** (Second Eye) across broad milestones. **Addressed by §3.8:** 4.8's two streams with shared contracts first; capacity decided from measured pace.
+5. **Production readiness bunched at 5.0.** **Addressed by §4.1:** the register is reported at every gate.
+6. **Educator protections slipping with evaluation.** **Addressed by §2.2:** each protection sits with the first capability that needs it.
 
-**Decisions for the owner (proposed IDs):**
+**Decisions D34-1 to D34-14, with the owner's directions (6 Dec).** These are directions for this proposal, not implementation authorisation or final approval:
 
-| ID | Decision | Bob recommends |
-|---|---|---|
-| D34-1 | Approve the 4.5 / 4.8 / 5.0 themes and this redistribution | Approve, subject to the decisions below |
-| D34-2 | PINTAR Support from 4.5 to 4.8 (changes ruling 90b's placement) | Move |
-| D34-3 | Guest Mode from 4.5 to 5.0 | Move |
-| D34-4 | WhatsApp sign-in and adaptive staff checks from 4.5 to 4.8 | Move |
-| D34-5 | Formal evaluation and protections: 4.5 only if R-1 is decided at 4.5 planning, otherwise 5.0 | Adopt the condition |
-| D34-6 | Governed journeys (5.0-04) to 4.8 | Move |
-| D34-7 | Continuity B (handover codes) conditional on 4.8 A's evidence | Adopt |
-| D34-8 | Student-created quizzes as a narrow 5.0 proposal, separate from the deferred "student-created activities" | Adopt; start safeguarding work at 4.8 planning |
-| D34-9 | The reworded dashboard exclusion (§3.7) | Adopt |
-| D34-10 | Share & Learn into Karya; Continuous PINTAR into Continuity | Adopt; confirm their intent |
-| D34-11 | The gate structure, with a focused post-4.5 audit before 4.8 | Adopt |
-| D34-12 | The design grammar defined in the post-4.1 window (Pete's review, then the document), applied to 4.5's new surfaces, then product-wide in 4.8 | Adopt |
-| D34-13 | R-2 decided by 4.5 planning; retention enforcement in 4.8 | Adopt |
-| D34-14 | The interim educator review (D-C) timing | At the latest at the 4.8 gate |
+| ID | Decision | Owner's direction (6 Dec) | Where incorporated |
+|---|---|---|---|
+| D34-1 | The 4.5 / 4.8 / 5.0 redistribution | Supported | Throughout |
+| D34-2 | PINTAR Support to 4.8 | Move | §3.2, §3.8 Stream A |
+| D34-3 | Guest Mode to 5.0 | Move; consider its isolation requirements earlier | §3.2 (assessed at the 4.8 planning gate) |
+| D34-4 | WhatsApp sign-in and adaptive staff checks to 4.8 | Move, subject to their existing prerequisites | §3.2 |
+| D34-5 | Conditional placement of formal evaluation | Accepted, with safeguards preserved | §2.2, §3.2 |
+| D34-6 | Governed learning journeys to 4.8 | Move | §3.3, §3.8 Stream B |
+| D34-7 | Deliberate handover conditional on evidence after Continuity A | Adopted | §3.3 |
+| D34-8 | Student-created quizzes, a bounded 5.0 capability | Supported, subject to safeguarding and educational approval | §3.4, §4.1 |
+| D34-9 | The revised dashboard exclusion | Accepted | §3.7 |
+| D34-10 | Share & Learn into Karya; Continuous PINTAR into Continuity | Consolidate Share & Learn; consider Continuous PINTAR; both after verifying original intent | §3.4, §3.7 |
+| D34-11 | The audit and acceptance structure | Supported, with the refinements in §2.1 | §2.1 |
+| D34-12 | The common design grammar defined early, after Pete's review | Define early; apply progressively | §3.3 |
+| D34-13 | Early R-2 and retention enforcement | Supported, with the real-data condition | §3.3, §4.1 |
+| D34-14 | Interim educator reviews | End of 4.5 and end of 4.8, focused, separately authorised; the walkthrough preserved at 5.0 | §2.1 |
 
-**When planning opens:** Sharon, Second Eye, Daisy, Pete and Sol review this structure and are invited to challenge it before the owner decides. Their views are attached, not merged silently.
+**Independent team review (at the appropriate planning gate).** Sharon, Daisy, Pete, Second Eye and Sol each challenge this roadmap independently, from their own perspective. They are asked for:
+- overlooked dependencies;
+- opportunities for reuse;
+- unnecessary complexity;
+- better sequencing;
+- educational, architectural and human-experience risks.
+
+Their views are attached to this proposal, not merged silently. Agreement is not the aim; the best sequence is. Revision 3.4 then returns to the owner for final approval. **Revision 3.3 stays authoritative until then.**
+
+**Boundaries carried from the Karya, Report Studio and Continuity proposals, binding on every milestone:**
+- one authoritative interpretation of each educational fact;
+- one governed information registry;
+- a shared creation grammar with distinct educational and permission requirements;
+- beautiful information by default;
+- dynamic preview wherever practical;
+- frictionless continuity without weakened security;
+- human educational judgement;
+- no commercial bias in learning recommendations;
+- no unnecessary behavioural tracking;
+- no speculative infrastructure.
+
+Cross-institution sharing of reviewed resources and data-free templates stays distinct from cross-institution disclosure or aggregation of confidential evidence, with no dependency created between them.
