@@ -1,0 +1,4 @@
+{"id":"L1-tawaran","titik":"4 permukaan","hasil":"HIJAU","tawaran_per_halaman":{"tidak_ada":[],"kesempatan":{"beranda":true,"hasil":true,"bab":true,"lanjut":true},"dalamBatas":1,"beranda":1,"hasil":1,"bab":1,"lanjut":1},"waktu":"2026-12-06T22:16:52.539Z"}
+{"id":"L1-kesempatan","titik":"beranda, hasil, bab","hasil":"HIJAU","kesempatan":{"beranda":true,"hasil":true,"bab":true,"lanjut":true},"hasil_dalam_batas":1,"waktu":"2026-12-06T22:16:52.539Z"}
+{"id":"L1-mulai","titik":"/belajar/959dcdf1-8fe3-4148-9038-b521d17647b4/penguasaan","hasil":"HIJAU","tombol":true,"sesi_sebelum":1,"sesi_sesudah":2,"alamat":"/belajar/959dcdf1-8fe3-4148-9038-b521d17647b4/penguasaan","waktu":"2026-12-06T22:16:55.854Z"}
+{"id":"L3-belum-habis","titik":"«Atur» Wahyu","hasil":"HIJAU","atur_terbuka":true,"form_minta":0,"tanam":false,"waktu":"2026-12-06T22:17:01.562Z"}
