@@ -48,7 +48,11 @@
 // forbidden line into that reader's page IN THIS BROWSER ONLY, right before the check reads it (a DOM change; no product, no database change). Never set on an
 // evidence run.
 import { appendFileSync } from "node:fs";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { join } from "node:path";
+import { gerbang, periksaMigrasi } from "./gerbang.mjs";
+import { tulisPaket } from "./paket.mjs";
 import { APP, LEBAR, dunia, jalan, keluar, lewatiTur, masukEmail, muatUlang, pilihBahasa } from "./lib.mjs";
 
 const ULANG_APAPUN = /permintaan kesempatan tambahan menunggu|requests? for an extra attempt waiting/i;
@@ -76,11 +80,21 @@ const DITUTUP = /(jadwal ditutup|the schedule closes) \S|tanpa jadwal tutup|no s
 const BULAN = "(Jan|Feb|Mar|Apr|Mei|May|Jun|Jul|Agu|Aug|Sep|Okt|Oct|Nov|Des|Dec)[a-z]*";
 const TANGGAL = new RegExp(`\\b\\d{1,2} ${BULAN}\\b|\\b${BULAN} \\d{1,2}\\b|\\b\\d{1,2}[.:]\\d{2}\\b|\\b(Hari ini|Today|Besok|Tomorrow)\\b`, "i");
 
+
+// the walk's gate (gerbang.mjs) and its evidence package (paket.mjs): Bob 6 Dec 22:57Z
+const MULAI_RUN = new Date().toISOString();
+const OUT_RUN = process.env.AUDIT_OUT ?? "audit-out/perjalanan";
+const AKAR_RUN = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+let GERBANG;
+try { GERBANG = gerbang({ appDir: AKAR_RUN, appUrl: APP, out: OUT_RUN, migrasi: false }); }
+catch (e) { console.error(e.message); process.exit(3); }
+// the world's load resets the database to this product's migrations: each load is checked right after (INFRA (migrations))
+const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
 let merahSemua = 0;
 
 for (const lebar of LEBAR) {
   // ── the world as loaded: M0 and R2
-  muatUlang();
+  muat();
   let D = dunia();
   const guru = D["smp.guru8a"], K = D["smp.kelas8a"];
   let j = await jalan({ perjalanan: "ar-d", lebar, zona: "WIB", nama: "AR-D · tanpa yang menunggu · R-2", label: [LABEL_M[0]] });
@@ -129,7 +143,7 @@ for (const lebar of LEBAR) {
   merahSemua += P.merah();
 
   // ── three decisions waiting, each for its owner: M1–M4
-  muatUlang("ard-menunggu");
+  muat("ard-menunggu");
   D = dunia();
   const kaprodi = D["w14.kaprodi"], admin = D["w14.admin"];
   j = await jalan({ perjalanan: "ar-d-menunggu", lebar, zona: "WIB", nama: "AR-D · tiga keputusan menunggu", label: LABEL_M });
@@ -199,7 +213,7 @@ for (const lebar of LEBAR) {
   merahSemua += P.merah();
 
   // ── a held sitting waiting for its teacher: M5
-  muatUlang("ard-ditahan");
+  muat("ard-ditahan");
   j = await jalan({ perjalanan: "ar-d-ditahan", lebar, zona: "WIB", nama: "AR-D · pengerjaan ditahan",
     label: [LABEL_M[0], "keadaan fiksasi: pengerjaan ditahan, menunggu keputusan guru (sintetis)"] });
   P = pemeriksa(j);
@@ -221,7 +235,7 @@ for (const lebar of LEBAR) {
 
   // ── kind F (Sharon: on Studio and /pimpinan Bagian A, for CAN_REVIEW_INTEGRITY only; Second Eye 07:02Z)
   {
-    muatUlang("ard-integritas");
+    muat("ard-integritas");
     D = dunia();
     const peninjau = D["smp.wakasek"], galih = D["w9.murid"];
     j = await jalan({ perjalanan: "ar-d-integritas", lebar, zona: "WIB", nama: "AR-D · catatan integritas menunggu",
@@ -279,6 +293,7 @@ for (const lebar of LEBAR) {
   }
 }
 console.log(`ar-d: ${merahSemua} red assertion(s)`);
+console.log(`AR-D walk: ${tulisPaket({ out: OUT_RUN, nama: "AR-D walk", mulai: MULAI_RUN, gerbang: GERBANG, jsonl: "ar-d.jsonl" })}`);
 process.exit(merahSemua ? 1 : 0);
 
 function pemeriksa(j) {

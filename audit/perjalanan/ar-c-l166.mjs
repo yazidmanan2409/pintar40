@@ -20,6 +20,13 @@
 //       memakai kesempatan tambahan ini.», not «disetujui», with no «minta»; the school admin sees neither; Sinta gets
 //       the passed page on /penguasaan and no offer anywhere. Plant l4: the old «disetujui» in the teacher's row, a
 //       «minta» form on the admin's page (the learner's part is red by itself on a head before L-166)
+//   L5  a stale «Atur» (Bob 6 Dec 22:57Z; Daisy's case): her teacher's panel open with «minta» offered, the learner passes
+//       meanwhile (fixture l166-lulus, a confirmed key correction), «Kirim permintaan» pressed: the exact sentence
+//       pengerjaan.galat.passed_in_force, no request recorded, and the panel's state after recorded
+//   L6  a stale queue (the same): a pending request in the approver's (w14.kaprodi) queue on /pimpinan, the learner passes
+//       meanwhile, «Setujui» pressed; once more with «Tolak»: the exact sentence (on the row, or in the line above the
+//       list for a request no longer listed), and the request neither APPROVED nor DECLINED
+//   AUDIT_L166_SAJA=l1,l2,l4,l5,l6 runs only those parts
 //   L3-admin  the school admin (no CAN_VIEW_LEARNER_RESULT) sees no «minta» for Sinta (Sharon D322-1); a must-not, its
 //       red by the l3 plant
 // The words are read from the screen with their hooks.
@@ -29,11 +36,22 @@
 // to each of Ratih's four surfaces; l3 adds a «minta» form to Wahyu's «Atur» and removes Sinta's, in THIS BROWSER
 // ONLY, right before L3 reads it. Never set on an evidence run.
 import { appendFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { join } from "node:path";
+import { gerbang, periksaMigrasi } from "./gerbang.mjs";
+import { tulisPaket } from "./paket.mjs";
 import { APP, LEBAR, baca, dunia, jalan, keluar, lewatiTur, masukEmail, muatUlang, pilihBahasa } from "./lib.mjs";
 
 const RAPI = (t) => (t ?? "").replace(/\s+/g, " ").trim();
 const MULAI = /^(Mulai Uji Penguasaan|Start the Mastery Check)$/i;
+/** AUDIT_L166_SAJA=l5,l6: only those parts (the stale-page cases), e.g. their red first on a head before L-166 */
+const SAJA = new Set((process.env.AUDIT_L166_SAJA ?? "").split(",").map((x) => x.trim()).filter(Boolean));
+const ikut = (b) => SAJA.size === 0 || SAJA.has(b);
+const fiksasi = (f) => execFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "dunia", "muat.sh"), ["--fiksasi", f], { stdio: "pipe" });
+// L5/L6 (Bob 6 Dec 22:57Z, Daisy's stale-page cases): the exact pengerjaan.galat.passed_in_force sentence
+const LULUS_TOLAK = /Murid ini sudah lulus Uji Penguasaan ini, jadi kesempatan tambahan tidak lagi dapat diminta atau disetujui\.|This student has passed this Mastery Check, so an extra attempt can no longer be requested or approved\./;
 const TANAM = new Set((process.env.AUDIT_L166_TANAM ?? "").split(",").map((x) => x.trim()).filter(Boolean));
 const SUDAH_LULUS = /^(Anda sudah lulus Uji Penguasaan bab ini|You have passed this chapter's Mastery Check)\.?$/i;
 // L1's offer line (Second Eye 08:38Z): [data-kesempatan] «Kesempatan ke-{n} dari {batas} dapat dikerjakan.»
@@ -46,16 +64,28 @@ const SESUDAH_LULUS_TIDAK = /Mulai Uji Penguasaan|Siap untuk Uji Penguasaan|Kese
 const KESEMPATAN_KATA = /Kesempatan ke-2 dari 2 dapat dikerjakan\.|Attempt 2 of 2 can be taken\./;
 const TIDAK_ADA = /Halaman ini tidak ada|This page does not exist/i;
 const LABEL = ["bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)"];
+
+// the walk's gate (gerbang.mjs) and its evidence package (paket.mjs): Bob 6 Dec 22:57Z
+const MULAI_RUN = new Date().toISOString();
+const OUT_RUN = process.env.AUDIT_OUT ?? "audit-out/perjalanan";
+const AKAR_RUN = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+let GERBANG;
+try { GERBANG = gerbang({ appDir: AKAR_RUN, appUrl: APP, out: OUT_RUN, migrasi: false }); }
+catch (e) { console.error(e.message); process.exit(3); }
+// the world's load resets the database to this product's migrations: each load is checked right after (INFRA (migrations))
+const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
 let merahSemua = 0;
 
 for (const lebar of LEBAR) {
+  let D, j, P;
+  if (ikut("l1")) {
   // ── L1 and L3 (absent): Wahyu, within the limit
-  muatUlang("l166-dalam-batas");
-  let D = dunia();
+  muat("l166-dalam-batas");
+  D = dunia();
   const wahyu = D["l166.murid"], W = D["w14.bab"], guru14 = D["w14.guru"], K9 = D["boot.kelas9a"];
-  let j = await jalan({ perjalanan: "ar-c-l166", lebar, zona: "WIB", nama: "AR-C L-166 · dalam batas",
+  j = await jalan({ perjalanan: "ar-c-l166", lebar, zona: "WIB", nama: "AR-C L-166 · dalam batas",
     label: [...LABEL, "keadaan fiksasi: murid belum lulus, 1 dari 2 kesempatan (sintetis)"] });
-  let P = pemeriksa(j);
+  P = pemeriksa(j);
   await j.langkah("L1", "within the limit, not passed: «Mulai Uji Penguasaan» on all four surfaces, and he starts", async ({ foto, data }) => {
     await j.page.goto(`${APP}/masuk`); await pilihBahasa(j);
     await masukEmail(j, wahyu); await lewatiTur(j);
@@ -89,8 +119,10 @@ for (const lebar of LEBAR) {
   await j.selesai();
   merahSemua += P.merah();
 
+  }
+  if (ikut("l2")) {
   // ── L2 and L3 (present): the world as loaded
-  muatUlang();
+  muat();
   D = dunia();
   const W2 = D["w14.bab"];   // the reload gives new ids: never the first load's
   const ratih = D["w14.murid_terbit"], sinta = D["j3.murid_resmi"], J3 = D["j3.bab"], guruJ3 = D["j3.guru"], KJ3 = D["j3.kelas"];
@@ -142,8 +174,10 @@ for (const lebar of LEBAR) {
   await j.selesai();
   merahSemua += P.merah();
 
+  }
+  if (ikut("l4")) {
   // ── L4: the lapsed grant (fixture l166-izin-lewat; Second Eye 09:01Z, Sharon's case 13)
-  muatUlang("l166-izin-lewat");
+  muat("l166-izin-lewat");
   D = dunia();
   const sinta4 = D["j3.murid_resmi"], J34 = D["j3.bab"], guru4 = D["j3.guru"], K4 = D["j3.kelas"];
   j = await jalan({ perjalanan: "ar-c-l166-lewat", lebar, zona: "WIB", nama: "AR-C L-166 · izin tak terpakai",
@@ -182,8 +216,88 @@ for (const lebar of LEBAR) {
   });
   await j.selesai();
   merahSemua += P.merah();
+  }
+
+  // ── L5: the teacher's «Atur» left open with «minta» offered; the learner passes meanwhile; then «minta» is pressed
+  if (ikut("l5")) {
+    muat();
+    const D5 = dunia();
+    const sinta5 = D5["j3.murid_resmi"], J35 = D5["j3.bab"], guru5 = D5["j3.guru"], K5 = D5["j3.kelas"];
+    j = await jalan({ perjalanan: "ar-c-l166-basi-atur", lebar, zona: "WIB", nama: "AR-C L-166 · L5 «Atur» basi",
+      label: [...LABEL, "keadaan fiksasi: murid lulus (koreksi kunci) saat «Atur» guru terbuka (sintetis)"] });
+    P = pemeriksa(j);
+    await j.langkah("L5", "her teacher's «Atur» open with «minta»; she passes meanwhile; «minta» pressed: the passed-in-force sentence", async ({ foto, data }) => {
+      await j.page.goto(`${APP}/masuk`); await pilihBahasa(j);
+      await masukEmail(j, guru5); await lewatiTur(j);
+      const r = await atur(j, K5, J35.up, sinta5.nama, null);
+      await foto("l5-atur-sebelum");
+      const f = j.page.locator('form[data-atur-tindakan="minta"]').first();
+      const ada = await f.count();
+      const sebelum = Number(baca(`select count(*) from public.attempt_requests where person_id = '${sinta5.person}'`));
+      fiksasi("l166-lulus");
+      let kata = "", sesudahForm = null;
+      if (ada) {
+        await f.locator("textarea[name=alasan]").fill("Perjalanan L-166 L5: satu kesempatan lagi (halaman basi).");
+        await f.getByRole("button", { name: /^(Kirim permintaan|Send the request)$/ }).click();
+        await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1200);
+        kata = await teks(j);
+        sesudahForm = await j.page.locator('form[data-atur-tindakan="minta"]').count();
+      }
+      await foto("l5-atur-sesudah");
+      const sesudah = Number(baca(`select count(*) from public.attempt_requests where person_id = '${sinta5.person}'`));
+      data("words_after", kata.slice(0, 900));
+      P.nyatakan("L5-atur", "«Atur» Sinta (guru), halaman basi", r.terbuka && ada === 1 && LULUS_TOLAK.test(kata) && sesudah === sebelum,
+        { atur_terbuka: r.terbuka, minta_sebelum: ada, kalimat: (kata.match(LULUS_TOLAK) ?? [null])[0], form_minta_sesudah: sesudahForm,
+          permintaan_sebelum: sebelum, permintaan_sesudah: sesudah });
+      await keluar(j);
+    });
+    await j.selesai();
+    merahSemua += P.merah();
+  }
+
+  // ── L6: the approver's queue left open with a pending request; the learner passes meanwhile; then «Setujui» / «Tolak»
+  if (ikut("l6")) for (const putusan of ["setuju", "tolak"]) {
+    muat("l166-minta-tunggu");
+    const D6 = dunia();
+    const req = D6["l166.permintaan_tunggu"], penyetuju = D6["w14.kaprodi"];
+    j = await jalan({ perjalanan: `ar-c-l166-basi-antrean-${putusan}`, lebar, zona: "WIB", nama: `AR-C L-166 · L6 antrean basi (${putusan})`,
+      label: [...LABEL, "keadaan fiksasi: permintaan menunggu; murid lulus (koreksi kunci) saat antrean terbuka (sintetis)"] });
+    P = pemeriksa(j);
+    await j.langkah(`L6-${putusan}`, `the approver's queue open; she passes meanwhile; «${putusan === "setuju" ? "Setujui" : "Tolak"}» pressed: the passed-in-force sentence`, async ({ foto, data }) => {
+      await j.page.goto(`${APP}/masuk`); await pilihBahasa(j);
+      await masukEmail(j, penyetuju); await lewatiTur(j);
+      await buka(j, "/pimpinan?kesempatan=buka");
+      const pilihPeran = j.page.locator("button, a", { hasText: /Saya memimpin bagian sekolah|I lead part of the school/ }).first();
+      if (/Mau ke mana hari ini|Where would you like to go today/i.test(await teks(j)) && await pilihPeran.count()) {
+        await pilihPeran.click(); await j.page.waitForURL((u) => u.pathname !== "/", { timeout: 20000 }).catch(() => {});
+        await buka(j, "/pimpinan?kesempatan=buka");
+      }
+      const baris = j.page.locator(`li[data-permintaan="${req}"]`).first();
+      const ada = await baris.count();
+      const tombol = ada ? await baris.locator(`button[name="putusan"][value="${putusan}"]`).count() : 0;
+      await foto(`l6-${putusan}-sebelum`);
+      fiksasi("l166-lulus");
+      let kata = "", diBaris = false;
+      if (tombol) {
+        if (putusan === "tolak") await baris.locator("textarea[name=alasan]").fill("Perjalanan L-166 L6: ditolak dari halaman basi.");
+        await baris.locator(`button[name="putusan"][value="${putusan}"]`).click();
+        await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1200);
+        kata = await teks(j);
+        diBaris = LULUS_TOLAK.test(RAPI(await j.page.locator(`li[data-permintaan="${req}"]`).first().innerText().catch(() => "")));
+      }
+      await foto(`l6-${putusan}-sesudah`);
+      const status = baca(`select status::text from public.attempt_requests where id = '${req}'`);
+      data("words_after", kata.slice(0, 900));
+      P.nyatakan(`L6-${putusan}`, "antrean kesempatan (penyetuju), halaman basi", ada === 1 && tombol === 1 && LULUS_TOLAK.test(kata) && !/APPROVED|DECLINED|REJECTED/.test(status),
+        { baris_ada: ada, tombol, kalimat: (kata.match(LULUS_TOLAK) ?? [null])[0], di_baris: diBaris, status_permintaan: status });
+      await keluar(j);
+    });
+    await j.selesai();
+    merahSemua += P.merah();
+  }
 }
 console.log(`ar-c-l166: ${merahSemua} red assertion(s)`);
+console.log(`AR-C L-166 walk: ${tulisPaket({ out: OUT_RUN, nama: "AR-C L-166 walk", mulai: MULAI_RUN, gerbang: GERBANG, jsonl: "ar-c-l166.jsonl" })}`);
 process.exit(merahSemua ? 1 : 0);
 
 function pemeriksa(j) {
