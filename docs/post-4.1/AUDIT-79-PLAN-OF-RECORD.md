@@ -1016,3 +1016,4 @@ Bob paces the work. The usage allowance is shared by every session.
   2. CI trigger rules that tell evidence-only changes from executable verification-script changes, without letting consequential test changes skip verification; this joins the pending audit-79-dunia dispatch-only recommendation;
   3. the forbidden-phrase design lesson: must-nots read a defined region (7ef1bc56), not the whole page;
   4. verification overhead must grow slower than the platform through 4.5, 4.8 and 5.0.
+- **~22:58Z, owner: the enlarged verification checklist must not become a cumbersome governance process; automate it wherever practical.** Passed to Z-UX: the three preflight checks go inside siap.sh (the one READY or INFRA line), and the evidence package comes from a shared harness helper that writes BACA.txt itself. Anything that can't be automated cheaply comes back to Bob, not into a written rule.
