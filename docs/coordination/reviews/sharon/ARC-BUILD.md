@@ -1373,6 +1373,14 @@ select p.proname,
 - **Red first:** recorded on ffe87609 (eec5fdc1): 6 of 11 red by themselves, 5 by plant. **One note:** L1-kesempatan's read was changed after that red (e49a8c3f), so its red was by the earlier, stricter read. The same sentence is asserted by S21d, which is red on main, so nothing is unguarded. **Accepted.**
 - **Not counted (a local run).** Same requirement as above: the API journeys on the frozen head, BD11 included, plus ci green. **Row 7's counted verdict is still pending those.**
 
+## Product change after my reading: ar79/ar-c 1cc17a7a (Daisy F1; ARC-L1669): presentation only, CONFIRMED (2026-12-06 ~23:45Z)
+- **`git diff 404d176f 1cc17a7a -- src supabase scripts .github src/proxy.ts package.json` is one hunk:** `src/app/belajar/[tugas]/lanjut/page.tsx`, the guard `!disetujui && (target …)` becomes `!disetujui && !ulangBatas && (target …)`. **Nothing under supabase, scripts, .github or src/proxy.ts, and no dependency change.**
+- **Presentation only:** `ulangBatas` is the value the page already computes from `ulangDalamBatas` (the database's own `may_start_assessment` answer) at line 59. Nothing is read, granted or refused differently.
+- **It fails safe:** `ulangBatas` is null when the retake is approved, or when the call errors (`.catch(() => null)`). The verdict card then shows as before, so an error shows more and never less.
+- **The tests restated** (arc-c3 ARC-C307; journey S21d's `belumTarget`) pin the new behaviour, and S21d is stronger: the offer present, no `[data-target="belum"]`, no «Belum lulus», one review link inside the offer block.
+- **Consequence for evidence:** S21d changed, so **the frozen head moves to 1cc17a7a, and S21d's green on 01709119 no longer covers it.** The counted journeys and ci must be from the API on 1cc17a7a. The earlier local evidence stays the builder's word.
+- **322 MET at 086604ac is unaffected** (no supabase change).
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
