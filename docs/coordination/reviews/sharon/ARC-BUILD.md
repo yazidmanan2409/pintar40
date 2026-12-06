@@ -1344,6 +1344,25 @@ select p.proname,
 - **The Z-K01 tests on a143b3ec:** Z-UX reports them byte-identical to d458de39, and 14d untouched. That matches my own read.
 - **Required, as before:** row 7's counted runs, preflight then journeys, as API conclusions.
 
+## Row 7: the audit builder's journey B evidence (audit-79-world 743cd536) read; the code verdict, with what still has to be counted (2026-12-06 ~22:30Z)
+**What I read:** `audit/79/tangkapan/01709119/row7-journey-b/` (BACA.txt, both logs, both journey.json, the red patch), and `git diff a143b3ec 01709119`.
+- **The product is unchanged since the 322 head I verified.** a143b3ec to 01709119 (and to 404d176f) touches only `audit/journey.mjs` and the ARC-BUILD record. So 322 MET at 086604ac stands for the frozen code.
+- **GREEN, 85 pass, 0 fail, 1 blocked (BD11, environment).** S21k, S21l, S21m, S21d, S22b and S26b all PASS. BD11 is blocked for want of Firefox and WebKit (Chromium's two halves pass). **A blocked step is not a pass.**
+- **RED on main 5cbf08cf plus the same journey diff: 80 / 3 / 3.** Each FAIL is main lacking the change, for the product reason the log names:
+  - S21d: the home card reads «Selesai · belum mencapai target» and no second attempt is offered;
+  - S22b: main says «di bawah target · 50%», AR-C says «Belum lulus · 50% (target 60%)»;
+  - S21k: «Mulai Uji Penguasaan» is not offered on main.
+  S21l and S21m are BLOCKED from S21k, so they are not red on their own. **The red is valid for S21d, S22b and S21k.**
+- **The journey.mjs changes since a143b3ec (read line by line):**
+  - **S21d is stronger:** it asserts the exact sentence «Kesempatan ke-2 dari 2 dapat dikerjakan.» and a home that is not «Selesai · Belum lulus».
+  - **S21k:** it waits for the record (PENDING, then APPROVED). Waits only.
+  - **S21l:** it confirms its answer with «Simpan jawaban ini» and waits for IN_PROGRESS, as S21 does. The step's assertions are unchanged.
+  - **S26b is restated:** it was «the class figure equals the plan's comprehension (HARAP.paham)» and is now «Sari reads exactly the percentages Budi read before the change» (non-empty). It tests the same inheritance. **It no longer asserts an absolute figure,** but S22 still asserts the plan's figures independently, so nothing is left unguarded. **Accepted.**
+- **Not counted, by my rule:** this is a local run, so it is the builder's word. The seven earlier runs they list as not counted (two precondition runs, 06:56Z, 09:38Z VOID, 09:41Z, 10:29Z) stay out.
+- **Verdict:** **row 7's code and its steps: ACCEPTED.** The counts become row 7's counted green only when the journeys workflow shows them **from the API on the frozen head**. BD11 must be green there too (Firefox and WebKit run in CI). **I don't count a BLOCKED BD11.**
+- **Open for row 7:** the L-166 walk (the audit builder, running); the API journeys on the frozen head; CI green on the same head.
+- *Could reasonably have been anticipated:* the S21d and S22b expectations were restated for L-166, which I should have asked for in my 08:15Z terms. The old steps could only pass on a world 322 now refuses.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
