@@ -39,6 +39,8 @@ const SUDAH_LULUS = /^(Anda sudah lulus Uji Penguasaan bab ini|You have passed t
 // L1's offer line (Second Eye 08:38Z): [data-kesempatan] «Kesempatan ke-{n} dari {batas} dapat dikerjakan.»
 const KESEMPATAN = /^(Kesempatan ke-2 dari 2 dapat dikerjakan\.|Attempt 2 of 2 can be taken\.)$/i;
 const LEWAT = /Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini\.|No longer needed: the student passed before using this extra attempt\./i;
+// what a passed learner must never be shown (Daisy 6 Dec 22:30Z): an offer to sit it, its readiness, an attempt line, «once more»
+const SESUDAH_LULUS_TIDAK = /Mulai Uji Penguasaan|Siap untuk Uji Penguasaan|Kesempatan ke-\d+|Sekali lagi|sekali lagi/;
 const KESEMPATAN_KATA = /Kesempatan ke-2 dari 2 dapat dikerjakan\.|Attempt 2 of 2 can be taken\./;
 const TIDAK_ADA = /Halaman ini tidak ada|This page does not exist/i;
 const LABEL = ["bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)"];
@@ -56,7 +58,8 @@ for (const lebar of LEBAR) {
     await j.page.goto(`${APP}/masuk`); await pilihBahasa(j);
     await masukEmail(j, wahyu); await lewatiTur(j);
     const n = await tawaran(j, W.tugas, foto, "l1");
-    data("offers", n);
+    data("offers", { ...n, kata: undefined });
+    for (const [k, v] of Object.entries(n.kata)) data(`words_${k}`, v);
     P.nyatakan("L1-tawaran", "4 permukaan", ["beranda", "hasil", "bab", "lanjut"].every((k) => n[k] >= 1), { tawaran_per_halaman: n });
     // the line that says which attempt it is: on /hasil under [data-ulang-dalam-batas], the chapter's step line, the home's card
     P.nyatakan("L1-kesempatan", "beranda, hasil, bab", ["beranda", "hasil", "bab"].every((k) => n.kesempatan[k]) && n.dalamBatas === 1,
@@ -95,9 +98,11 @@ for (const lebar of LEBAR) {
     await j.page.goto(`${APP}/masuk`); await pilihBahasa(j);
     await masukEmail(j, ratih); await lewatiTur(j);
     const n = await tawaran(j, W2.tugas, foto, "l2");
-    data("offers", n);
+    data("offers", { ...n, kata: undefined });
     // a page that is not there offers nothing too: each surface must be the chapter's own page, not «tidak ada»
-    P.nyatakan("L2-tawaran", "4 permukaan", ["beranda", "hasil", "bab", "lanjut"].every((k) => n[k] === 0) && n.tidak_ada.length === 0, { tawaran_per_halaman: n });
+    for (const [k, v] of Object.entries(n.kata)) data(`words_${k}`, v);
+    P.nyatakan("L2-tawaran", "4 permukaan", ["beranda", "hasil", "bab", "lanjut"].every((k) => n[k] === 0) && n.tidak_ada.length === 0 && n.larangan.length === 0,
+      { tawaran_per_halaman: { ...n, kata: undefined }, larangan: n.larangan });
     await buka(j, `/belajar/${W2.tugas}/penguasaan`); await foto("l2-penguasaan");
     const alamat = new URL(j.page.url()).pathname;
     const tombol = await j.page.locator("main a, main button").filter({ hasText: MULAI }).count();
@@ -167,9 +172,10 @@ for (const lebar of LEBAR) {
     const alamat = new URL(j.page.url()).pathname;
     const sec = await j.page.locator("main section[data-sudah-lulus]").count();
     const tombol = await j.page.locator("main a, main button").filter({ hasText: MULAI }).count();
-    data("offers", n);
-    P.nyatakan("L4-murid", `/belajar/${J34.tugas}`, ["beranda", "hasil", "bab", "lanjut"].every((k) => n[k] === 0) && n.tidak_ada.length === 0
-      && alamat.endsWith("/penguasaan") && sec === 1 && tombol === 0, { tawaran_per_halaman: n, alamat, bagian: sec, tombol_mulai: tombol });
+    data("offers", { ...n, kata: undefined });
+    for (const [k, v] of Object.entries(n.kata)) data(`words_${k}`, v);
+    P.nyatakan("L4-murid", `/belajar/${J34.tugas}`, ["beranda", "hasil", "bab", "lanjut"].every((k) => n[k] === 0) && n.tidak_ada.length === 0 && n.larangan.length === 0
+      && alamat.endsWith("/penguasaan") && sec === 1 && tombol === 0, { tawaran_per_halaman: { ...n, kata: undefined }, larangan: n.larangan, alamat, bagian: sec, tombol_mulai: tombol });
     await keluar(j);
   });
   await j.selesai();
@@ -199,13 +205,18 @@ async function buka(j, jalur) {
 }
 /** how many «Mulai Uji Penguasaan» each of the four surfaces offers (as AR-C's C1-disetujui reads them) */
 async function tawaran(j, T, foto, awalan) {
-  const n = { tidak_ada: [], kesempatan: {}, dalamBatas: 0 };
+  const n = { tidak_ada: [], kesempatan: {}, dalamBatas: 0, kata: {}, larangan: [] };
   for (const [nama, url] of [["beranda", "/belajar"], ["hasil", `/belajar/${T}/hasil`], ["bab", `/belajar/${T}`], ["lanjut", `/belajar/${T}/lanjut`]]) {
     await buka(j, url);
     if (awalan === "l2" && TANAM.has("l2")) await j.page.evaluate(() => { const b = document.createElement("button"); b.textContent = "Mulai Uji Penguasaan"; document.querySelector("main")?.appendChild(b); });
     await foto(`${awalan}-${nama}`);
     n[nama] = await j.page.locator("main a, main button").filter({ hasText: MULAI }).count();
-    if (TIDAK_ADA.test(await teks(j))) n.tidak_ada.push(nama);
+    const kata = await teks(j);
+    n.kata[nama] = kata.slice(0, 900);   // the page's visible words, recorded with the step (Daisy 6 Dec 22:30Z)
+    if (TIDAK_ADA.test(kata)) n.tidak_ada.push(nama);
+    // after a pass, the must-nots read on the page itself, not only counted
+    const larangan = kata.match(SESUDAH_LULUS_TIDAK);
+    if (larangan) n.larangan.push(`${nama}: «${larangan[0]}»`);
     // /hasil and /lanjut carry the line as [data-kesempatan]; the home's card line and the chapter's step line carry it as
     // words only (Second Eye 08:38Z), so there it is read from the page's text
     const baris = await j.page.locator("main [data-kesempatan]").allInnerTexts().catch(() => []);
