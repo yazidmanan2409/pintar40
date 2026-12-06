@@ -46,6 +46,11 @@
  *              Executed on the contract's functions, read on the sources of the two actions, the panel, the queue and
  *              the three pages. Plants: a contract that reads PASSED_IN_FORCE as SITTING_FAILED; a queue that says
  *              nothing for a request no longer listed; a panel that says nothing once «minta» is gone.
+ *   ARC-L1669  «Apa berikutnya» within the limit (Daisy 23:15Z F1, ARC-KATA row 4): while a retake is on offer
+ *              ([data-ulang-dalam-batas]) the page carries no verdict card ([data-target="belum"]): «Bab ini sudah selesai
+ *              dikerjakan.» is false then, and a second «Lihat bagian yang perlu dipelajari lagi» sat under the offer's own.
+ *              The card's guard excludes both a granted retake (disetujui) and one on offer (ulangBatas); the result page keeps
+ *              its card. Read on the page's source. Plant: the guard before the fix (!disetujui only) is caught.
  *   The must-nots on /hasil, the chapter page, the home and «Apa berikutnya» after a pass are ARC-L1661's executed rule
  *   (bolehUlangDalamBatas is false at LULUS and CAPAI whatever the database says; its plant «offered after a pass»).
  */
@@ -100,6 +105,20 @@ export function salahTolakLulus(m: ModKontrak, src: SumberTolak): string[] {
   for (const [apa, h] of [["/konfigurasi/kesempatan", src.halamanKonfigurasi], ["/pimpinan", src.halamanPimpinan]] as const) {
     if (!/kode=\{sp\.k_kode\}\s+untuk=\{sp\.untuk\}/.test(kode(h))) out.push(`${apa} does not hand the queue the refusal's code and its request`);
   }
+  return out;
+}
+
+/** The faults of /lanjut's verdict card guard (empty: it holds). Exported for the plant. */
+export function salahKartuLanjut(src: string): string[] {
+  const s = kode(src), out: string[] = [];
+  const i = s.indexOf('data-target="belum"');
+  if (i < 0) return ["the verdict card ([data-target=\"belum\"]) is gone from /lanjut (it must stay when no retake is on offer)"];
+  // the guard: the last «{ … ? (» opening before the card's element
+  const sebelum = s.slice(0, i), j = sebelum.lastIndexOf("{");
+  const guard = sebelum.slice(j, sebelum.lastIndexOf("?"));
+  if (!/!disetujui\b/.test(guard)) out.push("the verdict card is not guarded by !disetujui (a granted retake)");
+  if (!/!ulangBatas\b/.test(guard)) out.push("the verdict card is not guarded by !ulangBatas: it shows beside a retake on offer, saying «sudah selesai» while «Mulai Uji Penguasaan» is offered");
+  if (!/target === "BELUM" \|\| target === "BELUM_CAPAI"/.test(guard)) out.push("the verdict card is no longer for BELUM and BELUM_CAPAI");
   return out;
 }
 
@@ -293,6 +312,18 @@ export const arcL166KataTests: SelfTest[] = [
       c.expect(salahTolakLulus(m, { ...src, antrean: src.antrean.replace("{kode && !urut.some((r) => r.id === untuk) ?", "{false ?") }).length > 0, "plant (the queue says nothing for a request no longer listed) passes the check");
       c.expect(salahTolakLulus(m, { ...src, panel: src.panel.replace('{kode && !(ada as string[]).includes(tindakan ?? "") ?', "{false ?") }).length > 0, "plant (the panel says nothing once «minta» is gone) passes the check");
       return c.verdict("a PASSED_IN_FORCE refusal of «minta» or of «Setujui»/«Tolak» reaches the screen as Daisy's sentence: read as its own code, carried through the redirect, drawn in the form or on the row and, for a request no longer listed or a «minta» no longer offered, in the line above (three plants caught)");
+    },
+  },
+  {
+    id: "ARC-L1669",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const lanjut = readFileSync(join(repoRoot, "src/app/belajar/[tugas]/lanjut/page.tsx"), "utf8");
+      const f = salahKartuLanjut(lanjut);
+      c.expect(f.length === 0, `/lanjut's verdict card: ${f.join("; ")}`);
+      const lama = lanjut.replace("{!disetujui && !ulangBatas && (target", "{!disetujui && (target");
+      c.expect(lama !== lanjut && salahKartuLanjut(lama).length > 0, "plant (the card guarded by !disetujui only, as before) passes the check");
+      return c.verdict("«Apa berikutnya» draws no verdict card while a retake is on offer or granted, and keeps it otherwise (plant caught)");
     },
   },
 ];
