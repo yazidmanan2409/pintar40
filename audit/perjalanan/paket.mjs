@@ -20,7 +20,7 @@ function jalanKaki(dir, hasil = []) {
  * `jsonl` the assertion file name each walk writes (e.g. "ar-c-l166.jsonl"), `infra` an infrastructure cause if the
  * run stopped for one. Returns the validity.
  */
-export function tulisPaket({ out, nama, mulai, gerbang = null, jsonl, infra = null }) {
+export function tulisPaket({ out, nama, mulai, selesai = null, gerbang = null, jsonl, infra = null }) {
   const semua = existsSync(out) ? jalanKaki(out) : [];
   const langkah = semua.filter((p) => p.endsWith("langkah.json"));
   const layar = semua.filter((p) => p.endsWith(".png"));
@@ -45,7 +45,7 @@ export function tulisPaket({ out, nama, mulai, gerbang = null, jsonl, infra = nu
     `Run validity: ${sah}`,
     `Product commit: ${gerbang?.sha ?? process.env.AUDIT_SHA ?? "(not named)"}${gerbang ? ` (siap.sh --app READY: ${(gerbang.siap ?? []).join("; ")}; last migration after load ${gerbang.migrasi ?? "-"})` : ""}`,
     `Script commit: ${process.env.AUDIT_SCRIPT_SHA ?? "(not named: set AUDIT_SCRIPT_SHA to the audit tooling commit the walk ran from)"}`,
-    `Run: ${mulai} to ${new Date().toISOString()}. Chromium, ${process.env.AUDIT_BAHASA === "en" ? "EN" : "ID"}.`,
+    `Run: ${mulai} to ${selesai ?? new Date().toISOString()}. Chromium, ${process.env.AUDIT_BAHASA === "en" ? "EN" : "ID"}.`,
     `Viewports: ${[...lebar].sort((a, b) => b - a).map((w) => VIEWPORT[w] ?? `${w}x?`).join(", ") || "(none)"}`,
     `Steps: ${sampai} REACHED, ${berhenti} STOPPED. Assertions: ${hijau} HIJAU, ${merah} MERAH (${putusan.length} file(s) ${jsonl}).`,
     `Visible text: ${kata} words_* record(s) in langkah.json. Screens: ${layar.length} PNG(s).`,

@@ -1,0 +1,45 @@
+EVIDENCE PACKAGE · AR-C L-166 walk, L5/L6 RED FIRST on ffe87609
+Run validity: FAILED (9 assertion(s) MERAH)
+Product commit: ffe87609ab85a77adaf1cdd2f8e011cdcd7dd7f7
+Script commit: 524ca7a2 (L5/L6 as committed there; run from the working copy before the gate and the package were wired in)
+Run: 2026-12-06T23:06:28Z to 2026-12-06T23:18:44Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Steps: 9 REACHED, 0 STOPPED. Assertions: 0 HIJAU, 9 MERAH (9 file(s) ar-c-l166.jsonl).
+Visible text: 9 words_* record(s) in langkah.json. Screens: 18 PNG(s).
+Files:
+  ar-c-l166-basi-antrean-setuju/standar-id-1280/ar-c-l166.jsonl
+  ar-c-l166-basi-antrean-setuju/standar-id-320/ar-c-l166.jsonl
+  ar-c-l166-basi-antrean-setuju/standar-id-390/ar-c-l166.jsonl
+  ar-c-l166-basi-antrean-tolak/standar-id-1280/ar-c-l166.jsonl
+  ar-c-l166-basi-antrean-tolak/standar-id-320/ar-c-l166.jsonl
+  ar-c-l166-basi-antrean-tolak/standar-id-390/ar-c-l166.jsonl
+  ar-c-l166-basi-atur/standar-id-1280/ar-c-l166.jsonl
+  ar-c-l166-basi-atur/standar-id-320/ar-c-l166.jsonl
+  ar-c-l166-basi-atur/standar-id-390/ar-c-l166.jsonl
+  ar-c-l166-basi-antrean-setuju/standar-id-1280/langkah.json
+  ar-c-l166-basi-antrean-setuju/standar-id-320/langkah.json
+  ar-c-l166-basi-antrean-setuju/standar-id-390/langkah.json
+  ar-c-l166-basi-antrean-tolak/standar-id-1280/langkah.json
+  ar-c-l166-basi-antrean-tolak/standar-id-320/langkah.json
+  ar-c-l166-basi-antrean-tolak/standar-id-390/langkah.json
+  ar-c-l166-basi-atur/standar-id-1280/langkah.json
+  ar-c-l166-basi-atur/standar-id-320/langkah.json
+  ar-c-l166-basi-atur/standar-id-390/langkah.json
+  ar-c-l166-basi-antrean-setuju/standar-id-1280/01-l6-setuju-sebelum.png
+  ar-c-l166-basi-antrean-setuju/standar-id-1280/02-l6-setuju-sesudah.png
+  ar-c-l166-basi-antrean-setuju/standar-id-320/01-l6-setuju-sebelum.png
+  ar-c-l166-basi-antrean-setuju/standar-id-320/02-l6-setuju-sesudah.png
+  ar-c-l166-basi-antrean-setuju/standar-id-390/01-l6-setuju-sebelum.png
+  ar-c-l166-basi-antrean-setuju/standar-id-390/02-l6-setuju-sesudah.png
+  ar-c-l166-basi-antrean-tolak/standar-id-1280/01-l6-tolak-sebelum.png
+  ar-c-l166-basi-antrean-tolak/standar-id-1280/02-l6-tolak-sesudah.png
+  ar-c-l166-basi-antrean-tolak/standar-id-320/01-l6-tolak-sebelum.png
+  ar-c-l166-basi-antrean-tolak/standar-id-320/02-l6-tolak-sesudah.png
+  ar-c-l166-basi-antrean-tolak/standar-id-390/01-l6-tolak-sebelum.png
+  ar-c-l166-basi-antrean-tolak/standar-id-390/02-l6-tolak-sesudah.png
+  ar-c-l166-basi-atur/standar-id-1280/01-l5-atur-sebelum.png
+  ar-c-l166-basi-atur/standar-id-1280/02-l5-atur-sesudah.png
+  ar-c-l166-basi-atur/standar-id-320/01-l5-atur-sebelum.png
+  ar-c-l166-basi-atur/standar-id-320/02-l5-atur-sesudah.png
+  ar-c-l166-basi-atur/standar-id-390/01-l5-atur-sebelum.png
+  ar-c-l166-basi-atur/standar-id-390/02-l5-atur-sesudah.png

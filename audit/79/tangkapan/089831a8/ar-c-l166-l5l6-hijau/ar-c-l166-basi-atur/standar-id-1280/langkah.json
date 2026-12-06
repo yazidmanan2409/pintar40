@@ -1,0 +1,33 @@
+{
+  "perjalanan": "ar-c-l166-basi-atur",
+  "nama": "AR-C L-166 · L5 «Atur» basi",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: murid lulus (koreksi kunci) saat «Atur» guru terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-06T23:21:15.484Z",
+  "langkah": [
+    {
+      "id": "L5",
+      "judul": "her teacher's «Atur» open with «minta»; she passes meanwhile; «minta» pressed: the passed-in-force sentence",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-l5-atur-sebelum",
+        "02-l5-atur-sesudah"
+      ],
+      "amatan": [],
+      "data": {
+        "words_after": "← 8K (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8K (dunia) / TA 2026/2027 (dunia audit) UJI PENGUASAAN — PERSAMAAN LINEAR SATU VARIABEL Siapa yang sudah mengumpulkan Tiga daftar nama, diurutkan abjad. Bukan peringkat, bukan penilaian, dan tidak menyebut sebabnya — PINTAR tidak tahu sebabnya. Pemetaan Awal Uji Penguasaan MURID Semua Sudah mengumpulkan · 1 Sudah mulai, belum mengumpulkan · 0 Belum mengerjakan · 0 Siapa yang sudah mengumpulkan · 8K (dunia) Nama Keadaan Sinta Maharani Dikumpulkan 06.21 WIB Sudah mengumpulkan Menampilkan 1–1 dari 1 murid Sebelumnya Halaman 1 dari 1 Berikutnya ATUR · SINTA MAHARANI Murid ini sudah lulus Uji Penguasaan ini, jadi kesempatan tambahan tidak lagi dapat diminta atau disetujui. Tidak ada tindakan untuk sesi ini sekarang. Tutup tanpa mengubah Angka di atas adalah hitungan, bukan penilaian. Yang belum mengumpulkan mungkin "
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 8305
+    }
+  ],
+  "selesai": "2026-12-06T23:21:23.790Z",
+  "sampai_akhir": true
+}

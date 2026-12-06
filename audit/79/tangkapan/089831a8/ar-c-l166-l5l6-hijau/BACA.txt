@@ -1,0 +1,45 @@
+EVIDENCE PACKAGE · AR-C L-166 walk
+Run validity: ACCEPTED
+Product commit: 089831a89574dbb591c8a16a29394ffa6def1225 (gate passed: migration 20270128190000, app pid 13722 from /tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/wt-5c)
+Script commit: 524ca7a2df2a680699e2742d709455cbe7eebb61
+Run: 2026-12-06T23:20:21.747Z to 2026-12-06T23:32:39.025Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Steps: 9 REACHED, 0 STOPPED. Assertions: 9 HIJAU, 0 MERAH (9 file(s) ar-c-l166.jsonl).
+Visible text: 9 words_* record(s) in langkah.json. Screens: 18 PNG(s).
+Files:
+  ar-c-l166-basi-antrean-setuju/standar-id-1280/ar-c-l166.jsonl
+  ar-c-l166-basi-antrean-setuju/standar-id-320/ar-c-l166.jsonl
+  ar-c-l166-basi-antrean-setuju/standar-id-390/ar-c-l166.jsonl
+  ar-c-l166-basi-antrean-tolak/standar-id-1280/ar-c-l166.jsonl
+  ar-c-l166-basi-antrean-tolak/standar-id-320/ar-c-l166.jsonl
+  ar-c-l166-basi-antrean-tolak/standar-id-390/ar-c-l166.jsonl
+  ar-c-l166-basi-atur/standar-id-1280/ar-c-l166.jsonl
+  ar-c-l166-basi-atur/standar-id-320/ar-c-l166.jsonl
+  ar-c-l166-basi-atur/standar-id-390/ar-c-l166.jsonl
+  ar-c-l166-basi-antrean-setuju/standar-id-1280/langkah.json
+  ar-c-l166-basi-antrean-setuju/standar-id-320/langkah.json
+  ar-c-l166-basi-antrean-setuju/standar-id-390/langkah.json
+  ar-c-l166-basi-antrean-tolak/standar-id-1280/langkah.json
+  ar-c-l166-basi-antrean-tolak/standar-id-320/langkah.json
+  ar-c-l166-basi-antrean-tolak/standar-id-390/langkah.json
+  ar-c-l166-basi-atur/standar-id-1280/langkah.json
+  ar-c-l166-basi-atur/standar-id-320/langkah.json
+  ar-c-l166-basi-atur/standar-id-390/langkah.json
+  ar-c-l166-basi-antrean-setuju/standar-id-1280/01-l6-setuju-sebelum.png
+  ar-c-l166-basi-antrean-setuju/standar-id-1280/02-l6-setuju-sesudah.png
+  ar-c-l166-basi-antrean-setuju/standar-id-320/01-l6-setuju-sebelum.png
+  ar-c-l166-basi-antrean-setuju/standar-id-320/02-l6-setuju-sesudah.png
+  ar-c-l166-basi-antrean-setuju/standar-id-390/01-l6-setuju-sebelum.png
+  ar-c-l166-basi-antrean-setuju/standar-id-390/02-l6-setuju-sesudah.png
+  ar-c-l166-basi-antrean-tolak/standar-id-1280/01-l6-tolak-sebelum.png
+  ar-c-l166-basi-antrean-tolak/standar-id-1280/02-l6-tolak-sesudah.png
+  ar-c-l166-basi-antrean-tolak/standar-id-320/01-l6-tolak-sebelum.png
+  ar-c-l166-basi-antrean-tolak/standar-id-320/02-l6-tolak-sesudah.png
+  ar-c-l166-basi-antrean-tolak/standar-id-390/01-l6-tolak-sebelum.png
+  ar-c-l166-basi-antrean-tolak/standar-id-390/02-l6-tolak-sesudah.png
+  ar-c-l166-basi-atur/standar-id-1280/01-l5-atur-sebelum.png
+  ar-c-l166-basi-atur/standar-id-1280/02-l5-atur-sesudah.png
+  ar-c-l166-basi-atur/standar-id-320/01-l5-atur-sebelum.png
+  ar-c-l166-basi-atur/standar-id-320/02-l5-atur-sesudah.png
+  ar-c-l166-basi-atur/standar-id-390/01-l5-atur-sebelum.png
+  ar-c-l166-basi-atur/standar-id-390/02-l5-atur-sesudah.png

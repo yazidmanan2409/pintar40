@@ -1,0 +1,17 @@
+EVIDENCE PACKAGE · AR-C L-166 walk
+Run validity: FAILED (1 assertion(s) MERAH)
+Product commit: 089831a89574dbb591c8a16a29394ffa6def1225 (siap.sh --app READY: siap: disk ok (43.6G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: migrations ok (20270128190000); siap: app ok (pid 13722 from /tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/wt-5c, stamped 089831a89574); siap: output ok (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/l1-0898-tanam); READY; last migration after load 20270128190000)
+Script commit: c7d087370df3f1d360dbfda6208f11fbe813fd81
+Run: 2026-12-06T23:37:56.913Z to 2026-12-06T23:39:16.310Z. Chromium, ID.
+Viewports: 1280x900
+Steps: 2 REACHED, 0 STOPPED. Assertions: 4 HIJAU, 1 MERAH (1 file(s) ar-c-l166.jsonl).
+Visible text: 5 words_* record(s) in langkah.json. Screens: 6 PNG(s).
+Files:
+  ar-c-l166/standar-id-1280/ar-c-l166.jsonl
+  ar-c-l166/standar-id-1280/langkah.json
+  ar-c-l166/standar-id-1280/01-l1-beranda.png
+  ar-c-l166/standar-id-1280/02-l1-hasil.png
+  ar-c-l166/standar-id-1280/03-l1-bab.png
+  ar-c-l166/standar-id-1280/04-l1-lanjut.png
+  ar-c-l166/standar-id-1280/05-l1-mulai.png
+  ar-c-l166/standar-id-1280/06-l3a-atur-wahyu.png
