@@ -1,0 +1,84 @@
+{
+  "perjalanan": "ar-c-l166-lulus",
+  "nama": "AR-C L-166 · lulus · habis",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)"
+  ],
+  "mulai": "2026-12-06T22:48:16.366Z",
+  "langkah": [
+    {
+      "id": "L2",
+      "judul": "passed: nothing offered, and /penguasaan says the refusal",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-l2-beranda",
+        "02-l2-hasil",
+        "03-l2-bab",
+        "04-l2-lanjut",
+        "05-l2-penguasaan"
+      ],
+      "amatan": [],
+      "data": {
+        "offers": {
+          "tidak_ada": [],
+          "kesempatan": {
+            "beranda": false,
+            "hasil": false,
+            "bab": false,
+            "lanjut": false
+          },
+          "dalamBatas": 0,
+          "larangan": [],
+          "beranda": 0,
+          "hasil": 0,
+          "bab": 0,
+          "lanjut": 0
+        },
+        "words_beranda": "BELAJAR Halo, Ratih Ini yang sedang berjalan hari ini. LANGKAH BERIKUTNYA Matematika · Perkalian Bilangan Cacah Selesai Pemetaan Awal Peta Bacaan Personal Pelajaran Uji Penguasaan Hasil Lihat hasil Lihat semua langkah PEMBELAJARAN ANDA MATEMATIKA · KELAS 9 Perkalian Bilangan Cacah Selesai · Lulus HASIL BELAJAR Semua bab yang sudah Anda kerjakan dalam satu halaman, dengan bagian yang perlu dipelajari lagi. Lihat hasil belajar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_hasil": "← Perjalanan belajar Anda MATEMATIKA · PERKALIAN BILANGAN CACAH Hasil Lulus. Hasil Uji Penguasaan ini memenuhi kriteria kelulusan bab ini. 6 dari 6 soal dijawab tepat · Kesempatan ke-1 Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan. Apa berikutnya → Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_bab": "← Belajar MATEMATIKA · KELAS 9 Perkalian Bilangan Cacah Lima langkah. Pemetaan Awal Peta Bacaan Personal Pelajaran Uji Penguasaan Hasil LANGKAH ANDA SEKARANG Selesai Lihat hasil PELAJARAN PERKALIAN BILANGAN CACAH Perkalian Mulai Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_lanjut": "← Hasil SETELAH BAB INI Apa berikutnya TIDAK ADA LAGI YANG MENUNGGU Semua yang disediakan untuk Anda sudah selesai. Materi baru, jika ada, akan muncul di halaman Belajar. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words": "← Perjalanan belajar Anda MATEMATIKA · KELAS 9 · PERKALIAN BILANGAN CACAH Anda sudah lulus Uji Penguasaan bab ini Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran bab ini dan latihannya tetap terbuka untuk Anda. Buka pelajaran bab ini Lihat hasil Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 12102
+    },
+    {
+      "id": "L3b",
+      "judul": "J3's teacher: «minta» for Sinta (1 of 1 used, not passed)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-l3b-atur-sinta"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "← 8K (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8K (dunia) / TA 2026/2027 (dunia audit) UJI PENGUASAAN — PERSAMAAN LINEAR SATU VARIABEL Siapa yang sudah mengumpulkan Tiga daftar nama, diurutkan abjad. Bukan peringkat, bukan penilaian, dan tidak menyebut sebabnya — PINTAR tidak tahu sebabnya. Pemetaan Awal Uji Penguasaan MURID Semua Sudah mengumpulkan · 1 Sudah mulai, belum mengumpulkan · 0 Belum mengerjakan · 0 Siapa yang sudah mengumpulkan · 8K (dunia) Nama Keadaan Sinta Maharani Dikumpulkan 05.48 WIB Atur · Sinta Maharani Sudah mengumpulkan Menampilkan 1–1 dari "
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6204
+    },
+    {
+      "id": "L3c",
+      "judul": "the school admin (no CAN_VIEW_LEARNER_RESULT): no «minta» for Sinta (Sharon D322-1)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-l3c-atur-sinta-admin"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Mengajar Masuk sebagai Yohana Simanjuntak Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5221
+    }
+  ],
+  "selesai": "2026-12-06T22:48:39.893Z",
+  "sampai_akhir": true
+}
