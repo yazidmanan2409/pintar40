@@ -1363,6 +1363,16 @@ select p.proname,
 - **Open for row 7:** the L-166 walk (the audit builder, running); the API journeys on the frozen head; CI green on the same head.
 - *Could reasonably have been anticipated:* the S21d and S22b expectations were restated for L-166, which I should have asked for in my 08:15Z terms. The old steps could only pass on a world 322 now refuses.
 
+## Row 7: the L-166 walk (audit-79-world 8832b7dd) read (2026-12-06 ~22:40Z)
+- **What it shows:** GREEN locally on 404d176f (product a143b3ec), Chromium, ID, at 1280, 390 and 320. 24 steps reached, 11 assertions per width, all green, exit 0.
+  - L1: within the limit, the offer is on the home, result, chapter and /lanjut with «Kesempatan ke-2 dari 2 dapat dikerjakan.», and «Mulai» opens a new sitting.
+  - L2: after a pass, nothing is offered, and /penguasaan shows «Anda sudah lulus…» with no form.
+  - L3: «minta» only at used-up, never for the school admin (D322-1).
+  - L4: the lapsed grant. Her teacher reads «Tidak lagi diperlukan…»; the admin sees neither that line nor «minta»; she gets the passed page.
+- **It exercises my 322 conditions through the screens:** the pass refuses a start, the lapse, and D322-1 (no verdict to a reader without CAN_VIEW_LEARNER_RESULT). L3-admin and L4-admin are the two I most wanted.
+- **Red first:** recorded on ffe87609 (eec5fdc1): 6 of 11 red by themselves, 5 by plant. **One note:** L1-kesempatan's read was changed after that red (e49a8c3f), so its red was by the earlier, stricter read. The same sentence is asserted by S21d, which is red on main, so nothing is unguarded. **Accepted.**
+- **Not counted (a local run).** Same requirement as above: the API journeys on the frozen head, BD11 included, plus ci green. **Row 7's counted verdict is still pending those.**
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
