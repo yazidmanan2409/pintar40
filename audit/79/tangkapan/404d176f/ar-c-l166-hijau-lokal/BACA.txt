@@ -12,3 +12,4 @@ Run 22:06:39Z-22:20:04Z, exit 0, "ar-c-l166: 0 red assertion(s)". All 24 steps R
 Red first: audit/79/tangkapan/ffe87609/ar-c-l166-merah-lokal-3 (eec5fdc1), 6 of 11 red by themselves, 5 by plant.
 L1-kesempatan's read was fixed after that (e49a8c3f: the home's and chapter's line read by its words, no hook there);
 its red on ffe87609 is by the earlier, stricter read (no such line existed there).
+Screens (added at Daisy's 22:30Z request): every capture of the same run, 22:06Z-22:20Z, under each walk's standar-id-<width>/ (01-l1-beranda … 07-l4c-penguasaan, and the teacher's and admin's l3a/l3b/l3c/l4a/l4b).
