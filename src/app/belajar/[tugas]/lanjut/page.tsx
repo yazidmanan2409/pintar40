@@ -117,8 +117,9 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
         ) : null}
 
         {/* M3 (W4): a learner below the target is never told only that everything is done */}
-        {/* Daisy R3-B: while a retake is approved «sudah selesai» is false, so the verdict card stays on the result page only */}
-        {!disetujui && (target === "BELUM" || target === "BELUM_CAPAI") ? (
+        {/* Daisy R3-B: while a retake is approved «sudah selesai» is false, so the verdict card stays on the result page only;
+            Daisy 23:15Z F1: the same while a retake is on offer within the limit (ulangBatas), where the offer block says the rest */}
+        {!disetujui && !ulangBatas && (target === "BELUM" || target === "BELUM_CAPAI") ? (
           <div className="pin-banner pin-attention pin-target" role="status" data-target="belum">
             <Ikon nama="triangle-alert" />
             {/* Daisy (6109798e): the verdict word says which; the sentence after it is the same for both kinds */}

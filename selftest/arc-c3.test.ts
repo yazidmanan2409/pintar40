@@ -343,7 +343,9 @@ export const arcC3Tests: SelfTest[] = [
     run: async () => {
       const c = new Checks();
       const src = readFileSync(new URL("../src/app/belajar/[tugas]/lanjut/page.tsx", import.meta.url), "utf8");
-      c.expect(/\{!disetujui && \(target === "BELUM" \|\| target === "BELUM_CAPAI"\) \?/.test(src),
+      // RESTATED (L-166, Daisy 23:15Z F1): the guard also excludes a retake on offer (!ulangBatas); the rule here, no card while a
+      // retake is approved, is unchanged and ARC-L1669 pins the whole guard
+      c.expect(/\{!disetujui && !ulangBatas && \(target === "BELUM" \|\| target === "BELUM_CAPAI"\) \?/.test(src),
         "R3-B: the verdict card («Belum lulus. Bab ini sudah selesai dikerjakan.») is drawn while a retake is approved");
       const blok = src.slice(src.indexOf("data-ulang-disetujui"), src.indexOf("data-ulang-disetujui") + 700);
       const iMulai = blok.indexOf('s("siklus.aksi.penguasaan")'), iLihat = blok.indexOf('s("siklus.target.lihat_ulang")');

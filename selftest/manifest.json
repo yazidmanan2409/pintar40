@@ -4412,7 +4412,7 @@
     {
       "id": "ARC-L1669",
       "runner": "static",
-      "proves": "AR-C, L-166, «Apa berikutnya» within the limit (Daisy 23:15Z F1; ARC-KATA row 4), red first, selftest/arc-l166-kata.test.ts reads src/app/belajar/[tugas]/lanjut/page.tsx: the verdict card ([data-target=\"belum\"], «Bab ini sudah selesai dikerjakan.») is guarded by !disetujui and !ulangBatas, so it is absent while a retake is on offer or granted, and kept for BELUM and BELUM_CAPAI otherwise (plant: the old guard is caught)"
+      "proves": "AR-C, L-166, «Apa berikutnya» within the limit (Daisy 23:15Z F1; ARC-KATA row 4), red first, selftest/arc-l166-kata.test.ts reads the source of «Apa berikutnya» (src/app/belajar/[tugas]/lanjut/page.tsx): the verdict card ([data-target=\"belum\"], «Bab ini sudah selesai dikerjakan.») is guarded by !disetujui and !ulangBatas, so it is absent while a retake is on offer or granted, and kept for BELUM and BELUM_CAPAI otherwise (plant: the old guard is caught)"
     },
     {
       "id": "ARC-C5C1",

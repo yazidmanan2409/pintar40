@@ -1844,7 +1844,12 @@ await step("S21d", "after the Uji Penguasaan's result, the student follows «Apa
     // and her home's chapter card says the chapter is finished and the target not reached. RESTATED FOR AR-C (Daisy's
     // ARC-KATA §1): Bab 1 is a certifying chapter (S21i issues its certificate), so both say its one verdict word,
     // «Belum lulus», not the non-certifying «Belum mencapai target»
-    const belumTarget = /Belum lulus/.test(teks) && (await s.locator('a[href$="/hasil#ulang"]').count()) > 0;
+    // RESTATED AGAIN (L-166, Daisy 23:15Z F1, ARC-KATA row 4): while the attempt is on offer «Apa berikutnya» carries NO verdict card
+    // («Belum lulus. Bab ini sudah selesai dikerjakan.» is false then, and a second «Lihat bagian…» sat under the offer's own).
+    // She is still never told all is done: the offer is there, the review link is the offer block's own, and the verdict
+    // stays on the result page and the home. Was: /Belum lulus/ on this page.
+    const belumTarget = tawaran > 0 && (await s.locator('[data-target="belum"]').count()) === 0 && !/Belum lulus|sudah selesai dikerjakan/i.test(teks)
+      && (await s.locator('[data-ulang-dalam-batas] a[href$="/hasil#ulang"]').count()) === 1 && (await s.locator('a[href$="/hasil#ulang"]').count()) === 1;
     await s.goto(`${APP}/belajar`, { waitUntil: "networkidle" });
     await tutupTur(s);
     const kartu = norm(await s.locator('[data-tur="daftar"] .pin-tstatus').first().innerText().catch(() => ""));
@@ -1858,7 +1863,7 @@ await step("S21d", "after the Uji Penguasaan's result, the student follows «Apa
     if (!belumTarget || !rumahTawar) rec.verdict = "FAIL";
     await sc.close();
     return `${k.nama} followed «Apa berikutnya» from the result: "${h1}"; ${baris} thing(s) offered${sertifikat ? " (a certificate among them)" : ""}, ` +
-      `the attempt left offered ${tawaran > 0} ("${kalimatTawaran}"); the honest end shown ${habis}; below target said with the way to review: ${belumTarget}; ` +
+      `the attempt left offered ${tawaran > 0} ("${kalimatTawaran}"); the honest end shown ${habis}; no verdict card beside the offer, one way to review: ${belumTarget}; ` +
       `her home offers the attempt and is not «Selesai»: ${rumahTawar} (first card "${kartu}"); the page says: "${teks.slice(0, 260)}"`;
   } catch (e) {
     rec.verdict = "FAIL";
