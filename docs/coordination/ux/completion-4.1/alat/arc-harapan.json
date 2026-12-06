@@ -1,5 +1,5 @@
 {
-  "sumber": "ARC-KATA.md (7df0b1ce) + kata-terlarang v2; exact strings expected in hle.ts once each row lands",
+  "sumber": "ARC-KATA.md (7df0b1ce, L-166 keys from 16e9f172) + kata-terlarang v2; exact strings expected in hle.ts once each row lands",
   "kunci": {
     "hasil.dikoreksi": [
       "Hasil ini dihitung ulang karena penilaian soal diperbaiki. Hasil asli tetap tersimpan.",
@@ -156,6 +156,38 @@
     "mengajar.murid1.tujuan_arti_dihitung": [
       "Dari Uji Penguasaan murid ini di kelas ini yang dihitung: tujuan yang belum tercapai, termasuk tujuan dari soal penting yang belum tepat. Ini yang perlu dipelajari lagi, bukan penilaian atas muridnya.",
       "From this student's Mastery Checks in this class that count: the objectives not reached yet, including those from important questions not right yet. This is what to study again, not a judgement of the student."
+    ],
+    "siklus.kartu.kesempatan_tersedia": [
+      "Kesempatan ke-{n} dari {batas} dapat dikerjakan.",
+      "Attempt {n} of {batas} can be taken."
+    ],
+    "siklus.kartu.kesempatan_tersedia_tanpa_batas": [
+      "Kesempatan ke-{n} dapat dikerjakan.",
+      "Attempt {n} can be taken."
+    ],
+    "siklus.di.penguasaan_sudah_lulus": [
+      "Anda sudah lulus Uji Penguasaan bab ini",
+      "You have passed this chapter's Mastery Check"
+    ],
+    "siklus.di.penguasaan_sudah_lulus_arti": [
+      "Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran bab ini dan latihannya tetap terbuka untuk Anda.",
+      "A Mastery Check you have passed isn't taken again. This chapter's lessons and their practice stay open to you."
+    ],
+    "siklus.aksi.pelajaran_buka": [
+      "Buka pelajaran bab ini",
+      "Open this chapter's lessons"
+    ],
+    "kesempatan.gugur_lulus": [
+      "Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.",
+      "No longer needed: the student passed before using this extra attempt."
+    ],
+    "kesempatan.gugur_lulus_diminta": [
+      "Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan.",
+      "No longer needed: the student passed before this request was decided."
+    ],
+    "pengerjaan.galat.passed_in_force": [
+      "Murid ini sudah lulus Uji Penguasaan ini, jadi kesempatan tambahan tidak lagi dapat diminta atau disetujui.",
+      "This student has passed this Mastery Check, so an extra attempt can no longer be requested or approved."
     ]
   },
   "catatan": "The split verdict keys (siklus.putusan.*) and siklus.target.lanjut_belum's two variants are checked by reading, because their key names are the builder's."
