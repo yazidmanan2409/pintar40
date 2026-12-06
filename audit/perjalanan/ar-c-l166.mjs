@@ -40,7 +40,9 @@ const SUDAH_LULUS = /^(Anda sudah lulus Uji Penguasaan bab ini|You have passed t
 const KESEMPATAN = /^(Kesempatan ke-2 dari 2 dapat dikerjakan\.|Attempt 2 of 2 can be taken\.)$/i;
 const LEWAT = /Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini\.|No longer needed: the student passed before using this extra attempt\./i;
 // what a passed learner must never be shown (Daisy 6 Dec 22:30Z): an offer to sit it, its readiness, an attempt line, «once more»
-const SESUDAH_LULUS_TIDAK = /Mulai Uji Penguasaan|Siap untuk Uji Penguasaan|Kesempatan ke-\d+|Sekali lagi|sekali lagi/;
+// «Kesempatan ke-…» is the OFFER line («Kesempatan ke-{n} dari {batas} dapat dikerjakan.» / «… dapat dikerjakan.»), never the
+// result's own label «Kesempatan ke-1», which says which attempt the result in force came from
+const SESUDAH_LULUS_TIDAK = /Mulai Uji Penguasaan|Siap untuk Uji Penguasaan|Kesempatan ke-\d+ (dari \d+ )?dapat dikerjakan|Sekali lagi|sekali lagi/;
 const KESEMPATAN_KATA = /Kesempatan ke-2 dari 2 dapat dikerjakan\.|Attempt 2 of 2 can be taken\./;
 const TIDAK_ADA = /Halaman ini tidak ada|This page does not exist/i;
 const LABEL = ["bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)"];
