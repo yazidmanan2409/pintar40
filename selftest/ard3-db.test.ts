@@ -12,6 +12,10 @@
  *   ARD3-D06  a forged ad-hoc POST_TEST definition reaches no chapter cell (all three); plant: the predicate removed
  *   ARD3-D08  the follower kenaikan_awal_akhir answers nothing unless the reader's own Kenaikan is ok, so a mixed class gets no
  *             before→after pair; plant: the gate taken out is seen by the same read
+ *   ARD3-D09  Z-UX's three cases at once: a class with one mixed chapter and one clean chapter has its class-level figure
+ *             withheld (not recomputed from the clean chapter) while the clean chapter's own row keeps its figure; a class
+ *             across two chapters each on its own single test is byte-identical to the unrestated functions;
+ *             plants: the class guard taken out, the row guard taken out
  *   ARD3-D07  grants: none of the three is executable by any client role, PUBLIC included
  */
 import { Checks, type SelfTest } from "./lib";
@@ -201,6 +205,62 @@ select 'R|' || pg_temp.kls(:'k', '${KENAIKAN}')::text;`;
       c.expect(ada(def), "kenaikan_awal_akhir no longer answers nothing unless the reader's own Kenaikan is «ok»");
       c.expect(!ada(def.replace(gerbang, "'ok'")), "the plant (the gate taken out) is not seen by the same read: it proves nothing");
       return c.verdict("kenaikan_awal_akhir is gated on the reader's own Kenaikan, which a mixed class no longer has (D05); the plant is seen");
+    },
+  },
+  {
+    id: "ARD3-D09",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      // a second chapter (a release of its own), and learners placed in it
+      const DUA_BAB = `${D2}
+insert into w values ('r2', pg_temp.salin('plp_releases', (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c)), jsonb_build_object('version_label', '9.9.9')));
+create function pg_temp.murid_bab(p_kelas uuid, p_def uuid, p_n int, p_rilis uuid) returns void language plpgsql as $f$
+declare v uuid; begin
+  for i in 1..p_n loop
+    v := pg_temp.murid(p_kelas, p_def, ${T}::timestamptz, array['X'], 0.6);
+    set local session_replication_role = replica;
+    update public.assessment_sessions set plp_release_id = p_rilis where id = v;
+    set local session_replication_role = origin;
+  end loop; end $f$;`;
+      const campur = `${DUA_BAB}
+select pg_temp.kelas('K1') as k \\gset
+select pg_temp.murid_bab(:'k', pg_temp.d('d1'), 3, (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c)));
+select pg_temp.murid_bab(:'k', pg_temp.d('d2'), 2, (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c)));
+select pg_temp.murid_bab(:'k', pg_temp.d('d1'), 5, pg_temp.d('r2'));
+select 'R|' || jsonb_build_object('bab', pg_temp.kls(:'k', '${BAB}'), 'pem', pg_temp.kls(:'k', '${PEMAHAMAN}'), 'r2', pg_temp.d('r2'))::text;`;
+      const cek = (v: Record<string, unknown>): string | null => {
+        const rows = ((v.bab as { value?: Record<string, unknown>[] })?.value ?? []);
+        const bersih = rows.find((r) => r.plp_release_id === v.r2);
+        const campurRow = rows.find((r) => r.plp_release_id !== v.r2);
+        if (rows.length !== 2 || !bersih || !campurRow) return `not two chapter rows: ${j(rows)}`;
+        if (typeof bersih.mean_mastery !== "number" || "withheld" in bersih) return `the clean chapter lost its figure or says withheld: ${j(bersih)}`;
+        if (campurRow.mean_mastery !== null || campurRow.withheld !== "definitions") return `the mixed chapter is not withheld: ${j(campurRow)}`;
+        const pem = v.pem as Record<string, unknown>;
+        if (pem.value !== null || ADA(pem, "withheld.reason") !== "definitions" || ADA(pem, "withheld.chapters") !== 1) return `the class figure is not withheld (or is recomputed from the clean chapter): ${j(pem)}`;
+        return null;
+      };
+      const asli = dunia(campur);
+      if (!asli.ok) c.expect(false, `the world failed: ${asli.err}`);
+      else {
+        c.expect(cek(asli.v) === null, `${cek(asli.v)}`);
+        for (const plant of [P.pemahamanRata, P.babRata] as [string, string, string][]) {
+          const t = dunia(campur, [plant]);
+          c.expect(!t.ok || cek(t.v) !== null, `the plant «${plant[1]}» passes the check: it proves nothing`);
+        }
+      }
+      // a class across two chapters, each on its own single test: exactly the unrestated functions
+      const bersih2 = dunia(`${lama(BAB)}\n${lama(PEMAHAMAN)}\n${DUA_BAB}
+select pg_temp.kelas('K1') as k \\gset
+select pg_temp.murid_bab(:'k', pg_temp.d('d1'), 5, (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c)));
+select pg_temp.murid_bab(:'k', pg_temp.d('d2'), 5, pg_temp.d('r2'));
+select 'R|' || jsonb_build_object('bab', pg_temp.kls(:'k', '${BAB}'), 'bab0', pg_temp.kls(:'k', '${BAB}_lama'), 'pem', pg_temp.kls(:'k', '${PEMAHAMAN}'), 'pem0', pg_temp.kls(:'k', '${PEMAHAMAN}_lama'))::text;`);
+      if (!bersih2.ok) c.expect(false, `the clean world failed: ${bersih2.err}`);
+      else {
+        c.expect(j(bersih2.v.bab) === j(bersih2.v.bab0), `chapter_mastery over two single-test chapters differs from the unrestated: ${j(bersih2.v.bab)} vs ${j(bersih2.v.bab0)}`);
+        c.expect(j(bersih2.v.pem) === j(bersih2.v.pem0) && typeof (bersih2.v.pem as Record<string, unknown>).value === "number", `Pemahaman over two single-test chapters differs from the unrestated or is withheld: ${j(bersih2.v.pem)}`);
+      }
+      return c.verdict("a mixed chapter withholds the class figure while the clean chapter keeps its row; two single-test chapters are byte-identical; both plants are seen");
     },
   },
 ];

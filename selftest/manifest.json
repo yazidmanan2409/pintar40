@@ -8854,6 +8854,12 @@
       "runner": "static",
       "requires": ["db"],
       "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, kenaikan_awal_akhir: the before-and-after pair answers nothing unless the reader's own Kenaikan is ok, so a mixed class gets no pair; plant: the gate taken out"
+    },
+    {
+      "id": "ARD3-D09",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, a class with one mixed chapter and one clean chapter: the class figure is withheld, the clean chapter row keeps its figure; two single-test chapters are byte-identical to the unrestated functions; plants: the class guard and the row guard taken out"
     }
   ]
 }
