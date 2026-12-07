@@ -1458,3 +1458,22 @@ Full pace resumes on the owner's morning.
 - **Owed:** Daisy's D3 fact questions to Second Eye remain unanswered after AR-D. They are with the new Second Eye.
 - **Messaging lessons** (update_trigger limits; check the id against the name) are added to the handover README.
 - The session is re-archived.
+
+### 7 Dec 09:13Z: Preflight and service-role SETTLED; PRs opened; staging BEFORE
+
+- **Daisy §2 PASS** at 09:09Z, presentation only, on the exact heads (read with ls-remote at 09:05Z):
+  - ar79/preflight 78631a90: 4 files, tooling only;
+  - ar79/service-role 4175056f: grants-only migration 20270130100000 plus 5 test and manifest files; the service client never calls the three functions.
+- **Settled:**
+  - PR #54 (preflight @78631a90): ci 47787526825, journeys 47787572759.
+  - PR #55 (service-role @4175056f): ci 47787530549, journeys 47787577409.
+  - Journeys were dispatched by Bob with the exact 40-character sha.
+- **Sharon FINAL** requested for both shas.
+- **Step 0 and BEFORE** on staging keijhmdtsgrfvnvocfvk at 09:12:59Z, read-only:
+  - 323 applied, latest 20270129100000, so 20270130100000 is not yet applied.
+  - my_cycle_state, session_outcome and daftar_pengerjaan each have the ACL {postgres, service_role, authenticated}=X:
+    - authenticated true;
+    - service_role true;
+    - anon false;
+    - PUBLIC false (read with aclexplode).
+- **Expected AFTER:** service_role false, the rest unchanged. Neither PR touches .github, CLAUDE.md or .claude, so §2 delegation applies.
