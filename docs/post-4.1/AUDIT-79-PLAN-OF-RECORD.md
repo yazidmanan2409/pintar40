@@ -1272,3 +1272,28 @@ Until 4.1 closes, only non-code preparation:
 - the grammar (Pete and Daisy);
 - the «Never» lines (Sharon);
 - a «Built from» component inventory with a list of guarantees (Second Eye, between batches, read only).
+
+### 7 Dec 06:57Z: AR-D SETTLED on ee51e051
+
+**Frozen head:** ee51e0510643fcd6f964078d7638889ddf9dd503 on ar79/ar-d.
+
+Pre-settle checklist:
+- base = main 2fb7a377;
+- protected paths untouched;
+- migration 20270129100000, sha256 ea211a4f…, unchanged;
+- 39 lines over 608d9389 (CSS, a test and a build note);
+- staging BEFORE read at 05:18:42Z (322).
+
+Verdicts:
+- **Sharon:** MET in code (f53050e8 on 8bd4ca79, 608d9389 read 04:13Z). The delta to ee51e051 is CSS only. Her remaining requirement: ci green on the frozen head, read by her from the API.
+- **Z-UX:** ACCEPTED, 150/0, three widths, remote head SAME at start and end (79e2c10e).
+- **Daisy:** presentation ACCEPTED on ee51e051 (06:55Z).
+
+Route: Bob's acceptance of the two-step route held, by measurement (66751509).
+
+Carried to AR-H:
+- the duplicated held-row wording;
+- the tour notice at 320 and 1280;
+- the greeting heading's focus ring.
+
+Next: PR, ci once and journeys once on ee51e051 → Sharon reads ci → delegated merge (§2) → staging AFTER → owner informed.
