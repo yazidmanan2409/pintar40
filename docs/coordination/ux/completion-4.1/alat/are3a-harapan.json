@@ -1,5 +1,5 @@
 {
-  "sumber": "ARE3A-KATA.md (7 Dec 2026): E3a word batch (3 new keys) plus KC1 (3 new keys); 5 existing lines pinned unchanged",
+  "sumber": "ARE3A-KATA.md (7 Dec 2026): E3a word batch (3 new keys) plus KC1 (3 new keys and one reworded: config.koreksi_kunci.pemberitahuan drops «satu soal»); 5 existing lines pinned unchanged",
   "kunci": {
     "studio.terbitan.kode.release_move_started": [
       "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru.",
@@ -44,6 +44,10 @@
     "studio.kunci.selesai.kelas_mulai.banyak": [
       "{n} penugasan kelas sudah dimulai, jadi muridnya menyelesaikannya dengan kunci yang lama.",
       "{n} class assignments had already started, so their students finish them on the existing key."
+    ],
+    "config.koreksi_kunci.pemberitahuan": [
+      "Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.",
+      "The marking in {paket} was corrected on {tanggal}. {a} results at this school were recalculated; {c} certificates are under review."
     ]
   }
 }
