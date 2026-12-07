@@ -30,9 +30,7 @@
 //          school (w14.kaprodi) sees no integrity row on Studio or /pimpinan
 //      M6  the teacher who only REQUESTED a retake (j3.guru, fixture ard-menunggu) has no retake row on /mengajar: the
 //          teacher's retake kind is dropped (Bob, Sharon, Daisy). A must-not: red first by its plant (m6)
-//      M7  AR-E's, CARRIED RED (Bob 7 Dec 02:00Z: L-83 belongs to AR-E by a settled placement). It is still walked here,
-//          but written to <out>/ar-e.jsonl, never ar-d.jsonl: AR-D's verdict, exit code and package exclude it, and
-//          AR-E's green run reads it. L-83 (Daisy §5, check 4): the teacher of 8A, author of W12's draft package, on its page: the head says
+//      M7  L-83 (Daisy §5, check 4): the teacher of 8A, author of W12's draft package, on its page: the head says
 //          «Perlu tindakan» and explains «Langkah berikutnya, «{langkah}», menunggu Anda.» with the step named; never
 //          the old «Ada yang bisa Anda selesaikan sekarang di Studio.»
 //      M0  with nothing waiting (the world as loaded), the teacher's home: no «Menunggu Anda» row, and exactly the
@@ -141,7 +139,7 @@ for (const lebar of LEBAR) {
     const jelas = (isi.match(/[^.]*(Langkah berikutnya, «[^»]+», menunggu Anda\.|The next step, «[^»]+», is waiting for you\.)/i) ?? [null])[0];
     const lama = /Ada yang bisa Anda selesaikan sekarang di Studio|There is something you can finish now in the Studio/i.test(isi);
     // the state itself is the precondition: a head not in «Perlu tindakan» is no evidence either way
-    P.nyatakanLajur("AR-E", "M7", "/studio/paket/[W12]", lencana && !!jelas && !lama, { perlu_tindakan: lencana, langkah_disebut: jelas, kalimat_lama: lama });
+    P.nyatakan("M7", "/studio/paket/[W12]", lencana && !!jelas && !lama, { perlu_tindakan: lencana, langkah_disebut: jelas, kalimat_lama: lama });
   });
   await j.langkah("D9", "sign out", async () => { await keluar(j); });
   await j.selesai();
@@ -309,12 +307,6 @@ function pemeriksa(j) {
     nyatakan(id, titik, ok, rincian) {
       if (!ok) merah++;
       appendFileSync(berkas, JSON.stringify({ id, titik, hasil: ok ? "HIJAU" : "MERAH", ...rincian, waktu: new Date().toISOString() }) + "\n");
-      return ok;
-    },
-    // an assertion another track owns (Bob 02:00Z): its own file, not counted in AR-D's verdict
-    nyatakanLajur(lajur, id, titik, ok, rincian) {
-      appendFileSync(join(j.out, `${lajur.toLowerCase()}.jsonl`), JSON.stringify({ id, lajur, titik, hasil: ok ? "HIJAU" : "MERAH", ...rincian, waktu: new Date().toISOString() }) + "\n");
-      console.log(`  ${id} belongs to ${lajur} (carried; not counted in AR-D): ${ok ? "HIJAU" : "MERAH"}`);
       return ok;
     },
     merah: () => merah,
