@@ -2123,3 +2123,17 @@ Full pace resumes on the owner's morning.
   - A Sharon FAIL, a Critical finding or an unresolved disagreement stops that batch until morning.
   - The pace stays measured: no run is repeated under unchanged conditions. The driver fires every 2 hours.
   - The owner gets one morning report: merges, staging outcomes, the AR-D2 rework counts against AR-D, and the decisions waiting for him.
+
+### 7 Dec 17:40Z: Owner's overnight clarification: AR-D3's bounds; the morning report
+
+- **Owner's words:**
+  - «Proceed overnight as planned, maintaining an economical pace.»
+  - «You may correct additional manifestations of the same confirmed root cause within the approved AR-D3 scope. Anything requiring a new calculation rule, architectural change or expanded product scope must wait for my approval.»
+  - «Continue through AR-E to AR-H as planned. Maintain existing acceptance requirements. Knowledge-base work remains paused.»
+  - «One consolidated report in the morning: completed work, verified outcomes, outstanding issues and decisions requiring my attention.»
+- **This supersedes Bob's 17:35Z reading where they differ.** An AR-D3 sweep YES joins AR-D3 only when all three hold:
+  1. it has the SAME confirmed root cause: a figure aggregating sittings across more than one test definition;
+  2. the fix is AR-D2's existing rule (count distinct definitions; suppression first; withhold with Daisy's words);
+  3. it needs no new calculation rule, no architectural change and no product-scope expansion.
+  Sharon confirms each case meets the bounds. Anything else is recorded and waits for the owner.
+- **Pace:** economical. No run is repeated under unchanged conditions. The driver fires every 2 h.
