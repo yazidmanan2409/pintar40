@@ -1787,3 +1787,14 @@ Full pace resumes on the owner's morning.
 - **Standing: PROPOSAL** (owner-endorsed in principle), with a condition: «continues to demonstrate better results».
   - Bob reports AR-D2's four rework counts against AR-D's at close.
   - If the result holds, Bob proposes the rule for ACTIVE-GOVERNANCE §4 and the batch checklist: a builder pushes a candidate only after a full local preflight passes; the last line is quoted with the head.
+
+### 7 Dec 11:46Z: The service-account correction is CLOSED ON STAGING (#55)
+
+- **Sharon's staging verdict** (d044beb7), read by her from the API:
+  - main ci 47805072913 on 735eb057: success, 19/19 jobs, including HSR-01..03;
+  - staging 47805073262: success;
+  - the merge tree equals the frozen head 2e5e46c0.
+- **Bob's BEFORE (10:56Z) and AFTER (10:58Z)** match the migration's own assert: all three learner reads are executable by authenticated alone.
+- **Production:** untouched at 111; it is the owner's.
+- **Knowledge base (closure condition):** PR #56 carries her sweep record (blob 7827fe9b) and E §6 «Closed on staging» (blob 332437aa), with HANDOVER refreshed.
+- **Closure:** the milestone closes when #56 merges.
