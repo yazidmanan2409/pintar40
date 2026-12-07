@@ -8658,6 +8658,36 @@
       "id": "PFL-04",
       "runner": "static",
       "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: no local stack (a siap.sh that says INFRA): every [db] row is NOT RUN, the stack-free row still runs and passes, and the run is VOID, exit 3, never `preflight: PASS (not run: …)` with exit 0"
+    },
+    {
+      "id": "SIP-01",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: every running stack container is on the lock's digest for its repository (one carrying a registry host in its image name still judged by its digest): «digests ok», exit 0, a line each"
+    },
+    {
+      "id": "SIP-02",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: a container carrying another digest than the lock's (a retag of foreign bytes) is FOREIGN: INFRA image, exit 3, named; the others stay ok"
+    },
+    {
+      "id": "SIP-03",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: an unpinned container, one whose repository is not in images.lock (supabase/mailpit:v1.30.2, which a start path that does not exclude Mailpit runs), makes C3 red: FOREIGN with its reason, INFRA image, exit 3, named"
+    },
+    {
+      "id": "SIP-04",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: C2: dipin refuses every pull reference that is not <repo>@sha256:<64 hex> (a tag, a short or non-hex digest) with exit 3, and accepts one that is, with or without a registry host"
+    },
+    {
+      "id": "SIP-05",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: a stack with no container is INFRA stack, never ok; and the gate runs the digest check after the stack check and before the port check"
+    },
+    {
+      "id": "SIP-06",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: 4 plants, each caught: an off-lock container not collected, a foreign digest taken as ok, the pin guard turned off, the flow without the digest check"
     }
   ]
 }
