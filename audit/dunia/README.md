@@ -62,6 +62,35 @@ artifact.
 | W18 · **in the dev/CI bootstrap tenant**, its own subject (IPA), Angkatan «Kelas 8 (dunia W18)», classes 8P, 8Q, 8R, ten learners, a Kepala sekolah (DEAN at the school's root: the report's figures need it). «Sistem Pencernaan»: three objectives shown, at 90 %, 70 % and 40 % (one in each band). «Gaya dan Gerak»: withheld **«moved»** (Lukman sat it in 8R, was moved to 8Q by `move_learner_to_class`, and sat it again). «Cahaya»: withheld **for too few learners** (3). 8R reads **1 of 5** in «Kesiapan bukti». The same report also shows W14's 9A (Matematika, 3 learners, withheld; «belum cukup») and the seed's own class 5B. Page: `/dekan/ringkasan?simpul=<boot.sekolah>`. Captures labelled «bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)» | `12-w18.sql` | built (checked at load: the domains as `metric_evaluate` reads them, as the Kepala; 8R through `kesiapan_kelas_per_mapel`; the page seen drawing it) |
 | J2/J3 · their own copy of W3's chapter **in the bootstrap tenant** (Bob, 24 Nov), Angkatan «Kelas 8 (dunia J2/J3)»: 8J with Hana Wirawan, nothing sat (J2 walks it to the certificate and the public check); 8K, the attempt limit 1, with Sinta Maharani at 83 % and the must-be-right question missed (J3). The head of department Made Wirawan reviews and decides retakes. Captures labelled «bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)». W3–W6 at Cendekia stay for the other journeys | `13-j2-j3.sql` | built (checked at load: OFFICIAL; Sinta's gate failed; Hana untouched) |
 
+## The AR-C and AR-D fixtures (7 Dec; recorded by Z-UX at reconciliation)
+
+Applied with `muat.sh --fiksasi <name>` to the loaded world, never part of the shared world. Each file's header is the authority for
+its steps; this table only says what each makes and the order it needs. Labels: **OBSERVATION** = read from the files and the walks.
+
+| Fixture | What it makes | Order and use |
+|---|---|---|
+| `l166-dalam-batas` | Wahyu Saputra (9A, W14's chapter, limit 2): «Belum lulus», 1 of 2 used, nothing pending | AR-C L1 |
+| `l166-izin-lewat` | Sinta's retake approved and unused, then she passes through a confirmed key correction | AR-C L4 |
+| `l166-minta-tunggu` | Sinta's retake request left pending for the approver | AR-C L6 |
+| `l166-lulus` | Sinta passes (key correction) | applied MID-WALK, while a teacher's «Atur» or the approver's queue is already open (L5, L6) |
+| `ard-menunggu` | three decisions wait: Galih's continue request (8A's teacher), Sinta's retake request (the approver), a key correction (the second person) | fresh world |
+| `ard-ditahan` | Galih's open Uji Penguasaan held by a suspension that was lifted; its release is the teacher's | fresh world, NOT after `ard-menunggu` (the same sitting) |
+| `ard-ditahan-tutup` | as `ard-ditahan`, and the assignment's window then closed: a state reached in the product only by waiting, so written past the guards inside one transaction (`session_replication_role = replica` for two updates, as the builder's own D07 test does); then the product's closer runs and skips the held sitting | fresh world |
+| `ard-dua-asesmen` | Hana's Pemetaan Awal sitting held as well, so 8A's teacher has a waiting decision in TWO assessments | after `ard-menunggu` |
+| `ard-integritas` | Galih continues on a second session: one undecided integrity observation for `smp.wakasek` | fresh world |
+| `ard-keputusan` | `smp.wakasek` refers that observation to management (`refer_integrity_signal`): one «keputusan» row for `smp.kepala` | after `ard-integritas` |
+
+- **OBSERVATION (measured 7 Dec 06:10Z with `management_scope_over_node` on the loaded world):** `smp.kepala` and `smp.wakasek` hold management
+  scope over 8A; `smp.admin`, both teachers, every `w14.*` and the two Admin PINTAR do not. So the «keputusan» row is read by `smp.kepala`
+  (the referrer's own count excludes it, CR-76), while the retake «ulang» row is read by `w14.kaprodi`, in another school: no one
+  reader sees both on one page.
+- **OBSERVATION:** the shared world already has FOUR running assessments in 8A (the Pemetaan Awal and the Uji Penguasaan of
+  «Persamaan Linear Satu Variabel», and of «Statistika Dasar»), six learners. A «several running assessments» case needs no fixture.
+- **OBSERVATION:** the world has no management decision of its own; `ard-keputusan` is the only way to give a reader a «keputusan» row.
+- **OBSERVATION:** every id changes at every load (`dunia.json` is rewritten), so a walk reads it again after each load.
+- **OBSERVATION:** a fixture state written past a guard names the trigger it disables and fails unless it is enabled again, so a renamed
+  trigger breaks the fixture loudly, not silently.
+
 ## The bootstrap tenant (W14, W18)
 
 - **Only new rows.** The world adds its own year, structure, staff and learners to `pintar-bootstrap-official`, and
