@@ -35,11 +35,11 @@ section { margin-top: 34px; } section h2 { font-size: 20px; font-weight: 800; le
 /* matrix */
 .matriks { margin-top: 16px; padding: 18px 20px 14px; }
 .m { display: grid; grid-template-columns: 300px repeat(6, 1fr); gap: 4px; align-items: stretch; }
-.m .h { font-size: 12px; font-weight: 700; color: var(--ink-2); text-align: center; padding: 6px 0 8px; } .m .h small { display: block; font-weight: 500; color: var(--ink-3); font-size: 11px; }
+.m .h { font-size: 12px; font-weight: 700; color: var(--ink-2); text-align: center; padding: 6px 0 8px; } .m .h small { display: block; font-weight: 500; color: var(--ink-3); font-size: 12px; }
 .m .tp { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; padding-right: 12px; }
 .m .sel { height: 42px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
-.sel.mantap { background: var(--teal); color: #fff; } .sel.kembang { background: var(--teal-3); color: var(--ink); } .sel.perlu { background: #fff; color: var(--warm); box-shadow: inset 0 0 0 2px var(--warm); }
-.m .sel i { display: block; font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: .02em; margin-top: -2px; }
+.sel.mantap { background: var(--teal); color: #fff; } .sel.kembang { background: var(--teal-2); color: #fff; } .sel.perlu { background: #fff; color: var(--warm); box-shadow: inset 0 0 0 2px var(--warm); }
+.m .sel i { display: block; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .02em; margin-top: -2px; }
 .m .sel.perlu { line-height: 1.1; align-content: center; }
 .sel.lain { background: #EEEDE8; color: var(--ink-3); font-weight: 600; font-size: 12px; }
 .lingkup { display: flex; gap: 12px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); } .lingkup b { color: var(--ink); }
@@ -50,7 +50,7 @@ section { margin-top: 34px; } section h2 { font-size: 20px; font-weight: 800; le
 .rel-kanan .label { margin-bottom: 8px; }
 .ang { padding: 14px 0; border-bottom: 1px solid var(--rule); } .ang h3 { font-size: 14px; font-weight: 700; } .ang b { font-size: 26px; font-weight: 800; color: var(--teal); letter-spacing: -.02em; } .ang b span { font-size: 13px; color: var(--ink-3); font-weight: 600; } .ang .belum b { font-size: 13px; color: var(--ink); letter-spacing: 0; }
 .ang small { display: block; color: var(--ink-2); font-size: 12.5px; }
-.kolofon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 2px solid var(--teal); padding-top: 16px; margin-top: 34px; font-size: 12.5px; color: var(--ink-2); } .kolofon b { display: block; color: var(--teal); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+.kolofon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 2px solid var(--teal); padding-top: 16px; margin-top: 34px; font-size: 12.5px; color: var(--ink-2); } .kolofon b { display: block; color: var(--teal); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
 .catatan-kolom { display: grid; gap: 20px; padding-top: 6px; } .catatan-kolom .catatan { max-width: none; }
 .badan { display: grid; grid-template-columns: 1fr 360px; gap: 44px; }
 .rel-kanan { padding-top: 34px; }
@@ -112,15 +112,15 @@ section { margin-top: 34px; } section h2 { font-size: 20px; font-weight: 800; le
                   <span></span>
                   <div class="h">8A<small>26 murid</small></div><div class="h">8B<small>24 murid</small></div><div class="h">8C<small>belum cukup</small></div><div class="h">8D<small>27 murid</small></div><div class="h">8E<small>22 murid</small></div><div class="h">8F<small>versi 1.1</small></div>
                   <span class="tp">Menyusun persamaan dari soal cerita</span>
-                  <div class="sel perlu">46%<i>di bawah</i></div><div class="sel perlu">52%<i>di bawah</i></div><div class="sel belum">belum</div><div class="sel kembang">64%</div><div class="sel perlu">55%<i>di bawah</i></div><div class="sel lain">lain</div>
+                  <div class="sel perlu">46%<i>di bawah</i></div><div class="sel perlu">52%<i>di bawah</i></div><div class="sel belum">belum</div><div class="sel kembang">64%</div><div class="sel perlu">55%<i>di bawah</i></div><div class="sel lain">versi lain</div>
                   <div class="sep"></div>
                   <span class="tp">Menyelesaikan persamaan linear</span>
-                  <div class="sel kembang">68%</div><div class="sel kembang">74%</div><div class="sel belum">belum</div><div class="sel mantap">83%</div><div class="sel kembang">70%</div><div class="sel lain">lain</div>
+                  <div class="sel kembang">68%</div><div class="sel kembang">74%</div><div class="sel belum">belum</div><div class="sel mantap">83%</div><div class="sel kembang">70%</div><div class="sel lain">versi lain</div>
                   <div class="sep"></div>
                   <span class="tp">Mengenali persamaan linear</span>
-                  <div class="sel mantap">88%</div><div class="sel mantap">91%</div><div class="sel belum">belum</div><div class="sel mantap">94%</div><div class="sel mantap">85%</div><div class="sel lain">lain</div>
+                  <div class="sel mantap">88%</div><div class="sel mantap">91%</div><div class="sel belum">belum</div><div class="sel mantap">94%</div><div class="sel mantap">85%</div><div class="sel lain">versi lain</div>
                 </div>
-                <div class="leg"><span><i style="box-shadow:inset 0 0 0 2px var(--warm)"></i>di bawah target 60%</span><span><i style="background:var(--teal-3)"></i>60–79%</span><span><i style="background:var(--teal)"></i>80% ke atas</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--teal-3);background:repeating-linear-gradient(135deg,transparent 0 4px,rgba(141,189,185,.3) 4px 5px)"></i>belum dapat disimpulkan</span><span><i style="background:#EEEDE8"></i>versi uji lain: tidak dibandingkan</span><span style="margin-left:auto">Pilih bab: <span class="tautan">Persamaan Linear ▾</span></span></div>
+                <div class="leg"><span><i style="box-shadow:inset 0 0 0 2px var(--warm)"></i>di bawah target 60%</span><span><i style="background:var(--teal-2)"></i>60–79%</span><span><i style="background:var(--teal)"></i>80% ke atas</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--teal-3);background:repeating-linear-gradient(135deg,transparent 0 4px,rgba(141,189,185,.3) 4px 5px)"></i>belum dapat disimpulkan</span><span><i style="background:#EEEDE8"></i>diuji dengan versi lain: tidak dibandingkan</span><span style="margin-left:auto">Pilih bab: <span class="tautan">Persamaan Linear ▾</span></span></div>
               </div>
             </section>
 
@@ -153,10 +153,10 @@ section { margin-top: 34px; } section h2 { font-size: 20px; font-weight: 800; le
       <p class="catatan"><span class="nomor">2</span><b>Satu halaman, bukan tiga.</b> Beranda pimpinan, halaman sekolah dan Ringkasan Sekolah hari ini menampilkan angka yang sama dalam tiga susunan.</p>
       <p class="catatan"><span class="nomor">3</span><b>Peta tujuan per kelas.</b> Matriks kelas × tujuan sudah ada sebagai tabel teks. Di sini setiap sel berwarna menurut pita, dengan angkanya tertulis, dan «belum» memakai bentuk yang sama dengan halaman guru. Tidak dijumlahkan antarkelas.</p>
       <p class="catatan"><span class="nomor">4</span><b>Tanpa nama dan tanpa titik per murid.</b> Sesuai rekomendasi Sharon: strip titik tidak pernah tampil di halaman pimpinan.</p>
-      <p class="catatan"><span class="nomor">5</span><b>«Menunggu Anda» hanya berisi keputusan nyata.</b> Bila kosong, kotaknya tidak tampil dan kalimat utama naik.</p>
+      <p class="catatan"><span class="nomor">5</span><b>«Menunggu Anda» hanya berisi keputusan nyata,</b> satu baris per jenis. Bila pembacaan berhasil dan kosong, satu baris kecil: «Tidak ada yang menunggu keputusan Anda.» Ruang kosong tidak bisa membedakan «tidak ada» dari «gagal dibaca».</p>
       <p class="catatan"><span class="nomor">6</span><b>Kalimat utama hanya tentang kelas yang buktinya cukup.</b> «Di 3 dari 7 itu», bukan kesimpulan untuk seluruh sekolah, dan dasarnya menyebut bahwa 5 kelas lain tidak disimpulkan.</p>
       <p class="catatan"><span class="nomor">7</span><b>Belum cukup bukti ≠ di luar lingkup.</b> Keduanya dibedakan dalam logika, tidak dalam gambar. «Belum cukup» tampil dan disebut. Kelas di luar lingkup tidak tampil sama sekali, tanpa celah dan tanpa «n tersembunyi», agar pembaca tidak tahu kelas itu ada. Yang tampil: «Lingkup Anda: 12 kelas», jadi pembaca tahu apa yang dihitung.</p>
-      <p class="catatan"><span class="nomor">8</span><b>Hanya yang benar-benar sebanding, berdampingan.</b> Satu baris hanya memuat kelas dengan Uji Penguasaan yang sama dan bukti yang cukup. Kelas dengan versi uji lain ditandai «lain», tidak diberi angka. Kelas selalu urut nama: peta ini tidak boleh menjadi peringkat guru.</p>
+      <p class="catatan"><span class="nomor">8</span><b>Hanya yang benar-benar sebanding, berdampingan.</b> Satu baris hanya memuat kelas dengan Uji Penguasaan yang sama dan bukti yang cukup. Kelas dalam lingkup Anda yang diuji dengan versi lain ditandai dengan kata, tanpa angka, tanpa arah, tanpa nilai dari versi itu (Sharon). Apakah peta hari ini menggambar angka lintas versi belum dicek; bila ya, menyembunyikannya adalah keputusan desain untuk Daisy dan pemilik. Kelas selalu urut nama: peta ini tidak boleh menjadi peringkat guru.</p>
       <p class="catatan"><span class="nomor">9</span><b>Disetujui Sharon sebagai perubahan bentuk</b> dari kisi topik yang sudah ada, dengan syaratnya: angka sel hanya nilai kelas itu, «di bawah target» dikatakan dengan kata, tanpa baris atau kolom gabungan, tanpa turun ke murid, dan pemilih bab tidak pernah menggabungkan bab. Syarat «sebanding» yang tepat masih untuk Sharon, Daisy dan Second Eye.</p>
     </div>
   </div>

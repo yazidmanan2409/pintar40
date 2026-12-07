@@ -18,8 +18,9 @@ body { width: 1840px; }
 .remah { display: flex; gap: 10px; font-size: 12.5px; color: var(--ink-3); align-items: center; }
 .remah .tab { margin-left: auto; display: flex; gap: 4px; } .remah .tab span { padding: 5px 12px; border-radius: 999px; font-weight: 700; color: var(--ink-2); } .remah .tab .aktif { background: var(--teal); color: #fff; }
 .kepala { display: grid; grid-template-columns: 1fr 330px; gap: 44px; margin-top: 18px; align-items: start; }
-.kalimat { font-size: 40px; max-width: 19ch; margin-top: 8px; }
+.kalimat { font-size: 34px; max-width: 24ch; margin-top: 8px; }
 .kepala .dasar { margin-top: 14px; }
+.menunggu { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px 6px; margin-bottom: 12px; } .menunggu a { display: flex; justify-content: space-between; padding: 10px 0; font-weight: 700; font-size: 14px; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; } .menunggu a span { text-decoration: none; }
 .dulu { background: var(--teal); color: #fff; border-radius: 16px; padding: 20px 22px; }
 .dulu .label { color: #BFE0DC; } .dulu h3 { font-size: 18px; font-weight: 800; margin: 6px 0 6px; line-height: 1.25; letter-spacing: -.01em; }
 .dulu p { font-size: 13px; color: #D8ECE9; } .dulu .tombol { margin-top: 14px; display: flex; gap: 8px; }
@@ -31,15 +32,15 @@ section { margin-bottom: 30px; } section h2 { font-size: 20px; font-weight: 800;
 .tp { display: grid; grid-template-columns: 250px 1fr 54px; gap: 16px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--rule); } .tp:last-child { border: 0; }
 .tp b { font-size: 14px; font-weight: 600; } .tp .n { font-weight: 800; font-size: 18px; text-align: right; color: var(--teal); } .tp.rendah .n { color: var(--warm); }
 .rel { position: relative; height: 12px; border-radius: 6px; background: var(--tint-2); } .rel i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--teal); }
-.tp.rendah .rel i { background: repeating-linear-gradient(135deg, var(--warm) 0 5px, #C98652 5px 8px); }
+.tp.rendah .rel i { background: repeating-linear-gradient(135deg, var(--warm) 0 5px, #B98F3D 5px 8px); }
 .rel::after { content: ""; position: absolute; left: 60%; top: -5px; bottom: -5px; width: 2px; background: var(--ink); }
-.skala { display: grid; grid-template-columns: 250px 1fr 54px; gap: 16px; font-size: 11px; color: var(--ink-3); padding-bottom: 6px; } .skala div { position: relative; height: 14px; } .skala div span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .skala .t { color: var(--ink); font-weight: 700; }
+.skala { display: grid; grid-template-columns: 250px 1fr 54px; gap: 16px; font-size: 12px; color: var(--ink-3); padding-bottom: 6px; } .skala div { position: relative; height: 14px; } .skala div span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .skala .t { color: var(--ink); font-weight: 700; }
 .rel-kanan h3 { font-size: 14px; font-weight: 700; } .rel-kanan .item { padding: 14px 0; border-bottom: 1px solid var(--rule); }
 .rel-kanan .item small { display: block; color: var(--ink-3); font-size: 12px; margin-top: 2px; }
 .orang { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 9px; width: 196px; } .orang .titik { width: 9px; height: 9px; }
 .hit { display: flex; justify-content: space-between; align-items: baseline; } .hit b { font-size: 18px; font-weight: 800; color: var(--teal); } .hit b span { font-size: 12px; color: var(--ink-3); font-weight: 600; }
 .aksi { display: grid; gap: 2px; margin-top: 8px; } .aksi a { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--rule); font-weight: 600; font-size: 14px; } .aksi a span { color: var(--ink-3); }
-.kolofon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 2px solid var(--teal); padding-top: 16px; font-size: 12.5px; color: var(--ink-2); } .kolofon b { display: block; color: var(--teal); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+.kolofon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 2px solid var(--teal); padding-top: 16px; font-size: 12.5px; color: var(--ink-2); } .kolofon b { display: block; color: var(--teal); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
 .catatan-kolom { display: grid; gap: 20px; padding-top: 6px; } .catatan-kolom .catatan { max-width: none; }
 .legenda { display: flex; gap: 18px; font-size: 12px; color: var(--ink-2); margin-top: 4px; align-items: center; } .legenda span { display: flex; gap: 6px; align-items: center; }
 </style>
@@ -66,14 +67,20 @@ section { margin-bottom: 30px; } section h2 { font-size: 20px; font-weight: 800;
         <div class="kepala">
           <div>
             <div class="label teal">8A · Matematika · Persamaan Linear Satu Variabel</div>
-            <h1 class="kalimat">19 dari 26 murid mencapai target. <em>Soal cerita</em> belum.</h1>
+            <h1 class="kalimat">19 dari 26 murid yang mengumpulkan mencapai target. Bagian «Soal cerita» masih di bawah target.</h1>
             <div class="dasar"><span><b>Dasar:</b> Uji Penguasaan · 26 dari 28 murid mengumpulkan · dihitung Senin, 7 Des 2026, 09.05 WIB</span></div>
           </div>
+          <div>
+          <div class="menunggu">
+            <div class="label">Menunggu Anda</div>
+            <a>1 permintaan izin pengerjaan ulang · 8A<span>→</span></a>
+          </div>
           <div class="dulu">
-            <div class="label">Layak dikerjakan lebih dulu</div>
+            <div class="label">Layak dikerjakan lebih dulu <span class="usulan">usulan perilaku · belum diputuskan</span></div>
             <h3>Minta murid di pita «Perlu penguatan» membaca lagi «Menyusun persamaan dari soal cerita»</h3>
             <p>Dasarnya: 7 murid berada di pita itu, dan bagian ini yang paling rendah di kelas. Anda yang memutuskan.</p>
-            <div class="tombol"><span class="btn kecil">Lihat «Perlu penguatan»</span><span class="btn kecil sekunder">Lewati</span></div>
+            <div class="tombol"><span class="btn kecil">Lihat «Perlu penguatan»</span></div>
+          </div>
           </div>
         </div>
 
@@ -85,7 +92,8 @@ section { margin-bottom: 30px; } section h2 { font-size: 20px; font-weight: 800;
               <p>Satu titik, satu murid, tanpa nama. Ini sebaran kelas, bukan peringkat. Garis hitam adalah target sekolah.</p>
               <div class="kartu gambar">
                 <svg id="sebar" viewBox="0 0 760 196" width="100%" role="img" aria-label="Tujuh murid di bawah target 60 persen, sembilan belas murid mencapai target"></svg>
-                <div class="legenda"><span><i class="titik hangat"></i>Perlu penguatan · 7</span><span><i class="titik muda"></i>Berkembang · 10</span><span><i class="titik"></i>Mantap · 9</span><span style="margin-left:auto"><i class="titik kosong"></i><i class="titik kosong"></i> 2 murid belum mengumpulkan</span></div>
+                <div class="legenda"><span><i class="titik penguatan"></i>Perlu penguatan · 7</span><span><i class="titik berkembang"></i>Berkembang · 10</span><span><i class="titik"></i>Mantap · 9</span><span style="margin-left:auto"><i class="titik kosong"></i><i class="titik kosong"></i> 2 murid belum mengumpulkan</span></div>
+                <p style="margin-top:8px"><span class="tabel-link">Lihat sebagai tabel</span></p>
               </div>
             </section>
 
@@ -94,13 +102,13 @@ section { margin-bottom: 30px; } section h2 { font-size: 20px; font-weight: 800;
               <h2>Bagian mana yang perlu dibahas lagi</h2>
               <div class="kartu tujuan">
                 <div class="skala"><span></span><div><span style="left:0">0</span><span class="t" style="left:60%">target 60</span><span style="left:100%">100</span></div><span></span></div>
-                <div class="tp rendah"><b>Menyusun persamaan dari soal cerita</b><div class="rel"><i style="width:46%"></i></div><span class="n">46%</span></div>
+                <div class="tp rendah"><b>Menyusun persamaan dari soal cerita <span style="color:var(--warm);font-weight:700">· di bawah target</span></b><div class="rel"><i style="width:46%"></i></div><span class="n">46%</span></div>
                 <div class="tp"><b>Menyelesaikan persamaan linear satu variabel</b><div class="rel"><i style="width:68%"></i></div><span class="n">68%</span></div>
                 <div class="tp"><b>Mengenali persamaan linear satu variabel</b><div class="rel"><i style="width:88%"></i></div><span class="n">88%</span></div>
               </div>
               <div class="belum" style="margin-top:12px">
                 <span class="ukur"><i class="titik"></i><i class="titik"></i><i class="titik"></i><i class="titik kosong"></i><i class="titik kosong"></i></span>
-                <p><b>Pemahaman keliru yang berulang: belum cukup bukti.</b> Baru 3 murid memilih jawaban keliru yang sama; PINTAR menyimpulkan setelah 5.</p>
+                <p><b>Pemahaman keliru yang berulang: belum dapat disimpulkan.</b> 3 dari 5 murid yang diperlukan.</p>
               </div>
             </section>
 
@@ -115,15 +123,15 @@ section { margin-bottom: 30px; } section h2 { font-size: 20px; font-weight: 800;
             <div class="label">Sedang berjalan</div>
             <div class="item">
               <div class="hit"><h3>Uji Penguasaan</h3><b>26<span> / 28</span></b></div>
-              <small>Persamaan Linear · ditutup Sabtu, 12 Des</small>
+              <small>Persamaan Linear · jadwal ditutup Sabtu, 12 Des</small>
               <div class="orang" id="o1"></div>
               <a class="tautan" style="font-size:13px;display:inline-block;margin-top:8px">Lihat 2 murid yang belum</a>
             </div>
             <div class="item">
               <div class="hit"><h3>Pemetaan Awal</h3><b>3<span> / 28</span></b></div>
-              <small>Statistika Dasar · ditutup Sabtu, 19 Des</small>
+              <small>Statistika Dasar · dibuka 1 Des · jadwal ditutup Sabtu, 19 Des</small>
               <div class="orang" id="o2"></div>
-              <div class="belum" style="margin-top:10px;padding:10px 12px"><p><b>Belum cukup untuk menyimpulkan.</b> 3 dari 5 murid yang diperlukan.</p></div>
+              <div class="belum" style="margin-top:10px;padding:10px 12px"><p><b>Belum dapat disimpulkan.</b> 3 dari 5 murid yang diperlukan.</p></div>
             </div>
             <div class="label" style="margin-top:22px">Yang bisa dilakukan</div>
             <div class="aksi"><a>Siapkan materi<span>→</span></a><a>Uji Cepat<span>→</span></a><a>Daftar murid · 28<span>→</span></a><a>Soal demi soal<span>→</span></a><a>Cetak ringkasan kelas<span>→</span></a></div>
@@ -134,7 +142,7 @@ section { margin-bottom: 30px; } section h2 { font-size: 20px; font-weight: 800;
 
     <div class="catatan-kolom">
       <p class="catatan"><span class="nomor">1</span><b>Kalimat utama ditulis dari data.</b> Guru mendapat temuannya sebelum angka apa pun. Pola ini sudah ada di Ringkasan Kelas; di sini menjadi pembuka setiap halaman bukti.</p>
-      <p class="catatan"><span class="nomor">2</span><b>Satu saran, dengan dasarnya.</b> Kartu «Layak dikerjakan lebih dulu» sudah ada untuk guru baru. Di sini ia selalu di tempat yang sama, menyebut dasarnya, dan bisa dilewati.</p>
+      <p class="catatan"><span class="nomor">2</span><b>Yang menunggu dulu, lalu satu saran.</b> «Menunggu Anda» paling atas, satu baris per jenis, setiap baris satu tautan. Di bawahnya «Layak dikerjakan lebih dulu», digambar hanya bila ada saran, tidak pernah kosong. Saran dari bukti (membaca lagi) adalah jenis saran baru; Daisy menggolongkannya bersama Second Eye dan Sharon.</p>
       <p class="catatan"><span class="nomor">3</span><b>Satu titik, satu murid.</b> Titik yang sama dipakai untuk sebaran, untuk «siapa sudah mengumpulkan», dan untuk mengukur bukti. Hanya posisi dan warna pita: tanpa nama, angka, atau keterangan per titik. Hanya digambar bila jumlah minimum kelas terpenuhi, dan tidak pernah di halaman pimpinan. Mengikuti strip yang sudah ada di Ringkasan Kelas.</p>
       <p class="catatan"><span class="nomor">4</span><b>Garis target yang sama di mana-mana.</b> Setiap batang dan setiap sebaran memakai skala 0–100 dan satu garis hitam.</p>
       <p class="catatan"><span class="nomor">5</span><b>«Belum cukup bukti» punya satu bentuk.</b> Garis putus-putus, titik yang terisi sampai ambang, satu kalimat. Hari ini keadaan ini lima kartu berukuran penuh.</p>
@@ -146,17 +154,17 @@ section { margin-bottom: 30px; } section h2 { font-size: 20px; font-weight: 800;
 <script>
 const NS = "http://www.w3.org/2000/svg";
 const el = (p, n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; p.appendChild(e); return e; };
-{ const g = document.getElementById("sebar"); const L = 30, R = 740, B = 150, x = (v) => L + (R - L) * v / 100;
-  el(g, "rect", { x: L, y: 18, width: x(60) - L, height: B - 18, fill: "#F7EBDD", opacity: .55, rx: 6 });
-  for (const v of [0, 20, 40, 60, 80, 100]) { el(g, "text", { x: x(v), y: B + 22, "text-anchor": "middle", "font-size": 11, fill: "#7A8B8E" }, v + "%"); }
-  el(g, "line", { x1: L, y1: B, x2: R, y2: B, stroke: "#D5DFDF", "stroke-width": 1.5 });
-  el(g, "line", { x1: x(60), y1: 8, x2: x(60), y2: B + 6, stroke: "#16262A", "stroke-width": 2 });
-  el(g, "text", { x: x(60) + 8, y: 18, "font-size": 12, "font-weight": 800, fill: "#16262A" }, "Target sekolah 60%");
+{ const g = document.getElementById("sebar"); const defs = el(g, "defs", {}); const pt = el(defs, "pattern", { id: g.id + "-arsir", width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }); el(pt, "rect", { width: 4, height: 4, fill: "#fff" }); el(pt, "rect", { width: 2, height: 4, fill: "#487A6F" }); const L = 30, R = 740, B = 150, x = (v) => L + (R - L) * v / 100;
+  el(g, "rect", { x: L, y: 18, width: x(60) - L, height: B - 18, fill: "#F3F1EC", opacity: .55, rx: 6 });
+  for (const v of [0, 20, 40, 60, 80, 100]) { el(g, "text", { x: x(v), y: B + 22, "text-anchor": "middle", "font-size": 12, fill: "#5F6A73" }, v + "%"); }
+  el(g, "line", { x1: L, y1: B, x2: R, y2: B, stroke: "#DCDEDF", "stroke-width": 1.5 });
+  el(g, "line", { x1: x(60), y1: 8, x2: x(60), y2: B + 6, stroke: "#1F2A33", "stroke-width": 2 });
+  el(g, "text", { x: x(60) + 8, y: 18, "font-size": 12, "font-weight": 800, fill: "#1F2A33" }, "Target sekolah 60%");
   const d = { 37.5: 2, 50: 5, 62.5: 4, 75: 6, 87.5: 5, 100: 4 };
   for (const [v, n] of Object.entries(d)) for (let i = 0; i < n; i++) { const cx = x(+v) - 14 + (i % 2) * 28 - (+v === 100 ? 14 : 0), cy = B - 16 - Math.floor(i / 2) * 26; const low = +v < 60, mid = +v < 80;
-    el(g, "circle", { cx, cy, r: 10, fill: low ? "#fff" : mid ? "#8DBDB9" : "#075056", stroke: low ? "#A8551F" : "none", "stroke-width": 2.5 }); }
-  el(g, "text", { x: L + 10, y: 40, "font-size": 26, "font-weight": 800, fill: "#A8551F" }, "7"); el(g, "text", { x: L + 32, y: 40, "font-size": 12, "font-weight": 700, fill: "#A8551F" }, "di bawah target");
-  el(g, "text", { x: R, y: 40, "font-size": 26, "font-weight": 800, fill: "#075056", "text-anchor": "end" }, "19"); el(g, "text", { x: R - 36, y: 40, "font-size": 12, "font-weight": 700, fill: "#075056", "text-anchor": "end" }, "mencapai target"); }
+    el(g, "circle", { cx, cy, r: 10, fill: low ? "#86B3A9" : mid ? `url(#${g.id}-arsir)` : "#245F55", stroke: low || mid ? "#487A6F" : "none", "stroke-width": 2.5 }); }
+  el(g, "text", { x: L + 10, y: 40, "font-size": 26, "font-weight": 800, fill: "#487A6F" }, "7"); el(g, "text", { x: L + 32, y: 40, "font-size": 12, "font-weight": 700, fill: "#487A6F" }, "di bawah target");
+  el(g, "text", { x: R, y: 40, "font-size": 26, "font-weight": 800, fill: "#245F55", "text-anchor": "end" }, "19"); el(g, "text", { x: R - 36, y: 40, "font-size": 12, "font-weight": 700, fill: "#245F55", "text-anchor": "end" }, "mencapai target"); }
 const orang = (id, n, t) => { document.getElementById(id).innerHTML = Array.from({ length: t }, (_, i) => `<i class="titik ${i < n ? "" : "kosong"}"></i>`).join(""); };
 orang("o1", 26, 28); orang("o2", 3, 28);
 </script>

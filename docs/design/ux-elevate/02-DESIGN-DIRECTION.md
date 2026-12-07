@@ -1,7 +1,7 @@
 # PINTAR · Elevating the Human Experience
 ## 2 · Proposed design language · 3 · Concepts · 4 · What to do first
 
-**Status:** second draft, 7 December 2026, revised after Daisy's review and Sharon's recommendations (passed on by Bob). Recommendations and visual concepts only. No product code, database or deployment was touched. Every name and number in the images is invented.
+**Status:** third draft, 7 December 2026: six boards, revised after Daisy's review of the second draft (TINJAUAN-PETE-D2), Sharon's recommendations, and the owner's reviews of concepts 04 and 06. Recommendations only; none of this is implementation approval. Recommendations and visual concepts only. No product code, database or deployment was touched. Every name and number in the images is invented.
 
 **Read with:** `01-INDEPENDENT-ASSESSMENT.md` (what I found). The images are in `konsep/`, with their HTML sources beside them.
 
@@ -69,7 +69,10 @@ The owner's observation: the same few pieces recur across every board, and they 
 | **Partisipasi** (participation dots) | Who has submitted, as one dot per learner | One dot is always one learner; never named in the dots | Above which class size a thin bar replaces dots |
 | **Sebaran kelas** (class spread) | The class's spread on the result scale | Position and band colour only; no order as a list; only above the class minimum; never on a leader's page; «bukan peringkat» (Sharon) | — |
 | **Peta tujuan** (objective map) | Objectives across classes, each class's own figure | Approved by Sharon as a change of form of the existing grid: cell = that class's own figure, minimum 5; below it the one «belum» shape, never estimated; number beside colour and «di bawah target» in words; no school-wide row or column figure; classes in name order; no names, dots or drill to a learner; the chapter selector never combines chapters | The exact test of "comparable": same test version, same window, minimum per cell |
-| **Kartu keputusan** (decision card) | One suggestion, its basis, and that the person decides | One per screen, always skippable; names only from an existing list | — |
+| **Kartu keputusan** (decision card) | One action, its basis, and who decides | Three named kinds: «Menunggu Anda» (responsibility, first), «Layak dikerjakan lebih dulu» (recommendation, only when there is one, never empty), «Giliran Anda» (workflow turn; states the real eligibility, e.g. content check and open findings, never a count of questions opened). Names only from an existing list | Whether evidence-based suggestions (e.g. «membaca lagi») and a «Lewati» action are new behaviour: Daisy with Second Eye and Sharon |
+| **Kriteria** | Each condition of a decision and its status | The product's words: «Persentase memenuhi target», «Soal penting dijawab tepat», «Soal penting belum tepat» | — |
+| **Kesiapan entitas** | A unit's operational readiness (a class has learners, a teacher) | Grey and dashed for «belum», never amber | — |
+| **Anotasi diagnostik** | The author's intended misconception for an option | Stated as the author's interpretation, never as a learner finding; learner misconceptions need qualifying evidence | — |
 | **Belum dapat disimpulkan** | How close the evidence is, and what is missing | One state instead of a card per figure; one dot per learner up to the threshold. Inside it, each withheld figure is named compactly by class and topic: what it is, how far, what will make it appear (Sharon). A figure the reader may not see never appears in it. On a leader's page a tiny class shows «belum cukup» without its number | — |
 | **Dasar dan batas** (basis line and limits) | What a claim rests on, and what it cannot say | One line under each finding; limits once, at the foot | — |
 
@@ -97,11 +100,34 @@ The owner's point (7 December): the lasting deliverable is not the mock-ups but 
 - **The path is one component in three places,** with 5, 3 and 7 steps, vertical and horizontal.
 - **The evidence blocks belong to teachers and leaders.** The learner sees only the result and the squares, which matches ruling 74b (no mastery claim per objective to the learner).
 
-**Where the grammar does not yet hold: for Daisy and me to settle**
-1. **A filled square means two things.** On the learner's result, a filled square is a question answered correctly. In Studio, it is a question the reviewer has opened. Same shape, different meaning of fill. Either Studio's squares need their own state vocabulary (outline only, with a mark for "has a note"), or Studio uses a different shape.
-2. **Three one-off pieces.** The two pass conditions on the learner's result, the class tiles on the admin's path, and the misconception label in Studio. Each should become a named block or be removed.
-3. **The warm colour does two jobs.** In evidence it means "below target". In Studio it marks a reviewer's note, and on the admin board a class with no learners. The language sheet says warm is only for "needs attention". These last two may fit that rule, but it should be decided, not drifted into.
-4. **Wording of the blocks' own labels.** «Belum dapat disimpulkan» against «Belum cukup untuk menyimpulkan», «Layak dikerjakan lebih dulu», «Giliran Anda», «Menunggu Anda»: three names for the decision card in three places. One name, or one per role, is Daisy's call.
+**The four gaps, and how they are now resolved (owner's proposal, 7 December; for Daisy and me to refine)**
+1. **Object and state.** The square is always a question; its treatment is its state. Learner result: answered correctly (filled) or not (outline), as a count only. Studio: a question (outline) or one with a reviewer's note (info blue). The "opened by the reviewer" state is removed: PINTAR should not start tracking it for a picture, and opening a question is not reviewing it.
+2. **The three one-offs stay, as specialised blocks** with a shared meaning, not forced into every role: *Kriteria* (pass conditions and their status), *Kesiapan entitas* (a class or other unit's readiness, e.g. the admin's class tiles), *Anotasi diagnostik* (the author's intended misconception per option, never a claim about learners).
+3. **Colour has semantic roles,** using the product's tokens: primary teal for action and a confirmed positive state; the three band teals for the bands, always named; pale teal for supporting areas; amber (#8A5F00) only for a condition that needs attention, today «di bawah target», always with its words; grey for neutral, inactive or unavailable; info blue for notes. Every colour is backed by text or shape. The reviewer's note and the empty class no longer use amber.
+4. **The decision card keeps three names,** because they mean different things: «Layak dikerjakan lebih dulu» is a recommendation that may be declined; «Menunggu Anda» is an outstanding responsibility; «Giliran Anda» is the person's turn in a governed workflow. One component, three languages and behaviours. On teacher pages «Menunggu Anda» comes first, then the recommendation, drawn only when there is one (Daisy).
+
+## After Daisy's review of the second draft (7 December)
+
+| Daisy | Change |
+|---|---|
+| A1 An empty slot cannot tell «nothing waits» from «the read failed» | One small line, «Tidak ada yang menunggu keputusan Anda.», only after a successful empty read. |
+| A2 Draw «Menunggu Anda» on teacher pages, first | Added on concepts 02 and 03, one row per kind, each a link. The row shown is illustrative; the real kinds are AR-D's. |
+| A3 Second names list on the print | «Belum mengumpulkan» is now a count on paper. |
+| A4 «Target sekolah tercapai» echoes a retired phrase | The product's words are used. |
+| A5 «boleh dibaca sekilas» is a mastery claim | Removed; the product's sentence is used. |
+| A6 Wording | «Belum dapat disimpulkan.» + «3 dari 5 murid yang diperlukan.»; «belum cukup bukti» is a design name only. The evidence-based suggestion is marked «usulan perilaku · belum diputuskan» and «Lewati» is removed. |
+| A7 Retake offer | Now only «Kesempatan ke-2 dari 3 dapat dikerjakan.» and «Mulai». |
+| Headline and dates | «19 dari 26 murid yang mengumpulkan mencapai target. Bagian «Soal cerita» masih di bawah target.»; «dibuka», «jadwal ditutup». |
+| Tokens and accessibility | The product's tokens throughout: primary #245F55 (#075056 only for the wordmark), ink-3 #5F6A73, the three band teals with ring, hatch and fill as the shape cue, amber only for «di bawah target». Text at least 12px, targets at least 44px. The name menu is drawn open once. Charts carry a text equivalent («Lihat sebagai tabel»). |
+| Still to draw | The used-up not-passed result is added as screen 5 of concept 01 (its wording is my proposal, for Daisy). 320px and English are not yet drawn. |
+
+## After the owner's review of concept 06 (7 December)
+
+| Owner's point | Change |
+|---|---|
+| Opening ten of twelve questions beside «Setujui isi» implies opening is reviewing | The count is removed. The card states the real state (content check done, no open findings, the reviewer's own notes) and that the button follows AR-E's eligibility rules. Opened, examined, validated and approved are different events. |
+| Misconception labels are the author's interpretation | Stated on the board: the label is the author's intended diagnosis, not evidence that learners hold it. |
+| Do not add tracking for a picture | The "opened" state is removed from Studio. |
 
 ## After the owner's review of concept 04 (7 December)
 
