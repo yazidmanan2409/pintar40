@@ -3,18 +3,16 @@
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
 ## Says, Words, Reads aloud as
-*(Daisy, BLOK-DAISY.md c1cc2d4b on lane-daisy, copied verbatim)*
+*(Daisy, BLOK-DAISY.md c1cc2d4b on lane-daisy, copied verbatim; leader's-grid row from 2bafd817. «selesai {tanggal}» and «Tes A · versi n» come from ARD2-KATA.md v2.)*
 
 **Says:** «There is not enough yet to say, and here is how far it is.»
 
 | Level | Words (existing) | Key |
 |---|---|---|
 | A figure | **«Belum dapat disimpulkan.»** + «{n} dari {perlu} murid yang diperlukan.» The lead «Belum cukup data untuk menampilkan angka ini.» exists | `laporan.metrik.belum_cukup_data` |
-| A class (leader's grid) | «**Belum dapat dibaca**» (new, AR-G); a class on another test version: «**versi lain**» (new), with «diuji dengan versi lain: tidak dibandingkan» (Sharon's words) | new (AR-G) |
+| A class (leader's grid) | «**Belum dapat dibaca**» (new, AR-G) for a header; a cell at or above the minimum that stands on more than one test: «**Lebih dari satu tes**» with no figure, and the reason once under the grid: «Sel «Lebih dari satu tes» tidak menampilkan angka: kelas itu mengerjakan lebih dari satu tes pada topik ini, dan angkanya tidak digabung.» (EN «More than one test» / «A cell marked «More than one test» shows no figure: that class sat more than one test on this topic, and the figures are not combined.»). A cell below the minimum stays the dash. «versi lain» and «diuji dengan versi lain: tidak dibandingkan» are retired. | new (AR-G) |
 | A class report | «Belum cukup bukti untuk menyimpulkan apa pun tentang {kelas}.» exists today | `laporan.komposisi.tertahan` |
 
-
-*Superseded since Daisy wrote this row: «versi lain» is retired by option A (AR-D2). A cell whose figure would mix tests reads «Lebih dari satu tes»; a class on a different test or version reads «Tes A · versi n · selesai {tanggal}» with the row line (Daisy, ARD2-KATA; Sharon, Never 4–5c below).*
 - **Sharon's rulings (1edea684), leader's page:** a tiny class shows «Belum dapat dibaca» with **no number**; «x dari y yang diperlukan» only where x is the whole of the reader's scope and already at or above the minimum, never for a class below it. On an **educator's own class** today's «Sekarang {n} murid; perlu {m}.» and «3 dari 5 murid yang diperlukan» stay. No dots on any leader page: participation there is a sentence and a thin bar with a threshold mark, counts only.
 - **A correction of mine:** in D2 I wrote that «belum cukup bukti» never appears on a screen. It does, on the class report (`laporan.komposisi.tertahan`). The rule that holds: **a figure says «Belum dapat disimpulkan»; a class may keep today's «Belum cukup bukti…»** until the owner decides one phrase for both (AR-G).
 - **Words:** one state instead of a card per figure; the numbers («3 dari 5») always in words as well as dots. Never an estimate, never a percent for a withheld figure.
