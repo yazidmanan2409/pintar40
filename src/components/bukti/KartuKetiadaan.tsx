@@ -134,7 +134,7 @@ export default function KartuKetiadaan({
     return (
       <div className="pin-metric" data-banyak-tes="">
         {entry.label_key ? <span className="pin-ml">{labelMetrik(entry, persona, locale)}</span> : null}
-        {tanpaKalimat ? null : <span className="pin-abs">{s("laporan.kelas.banyak_tes")}</span>}
+        {tanpaKalimat ? null : <span className="pin-abs">{s(entry.metric_id?.startsWith("institution.") ? "laporan.sekolah.banyak_tes" : "laporan.kelas.banyak_tes")}</span>}
       </div>
     );
   }

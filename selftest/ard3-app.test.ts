@@ -75,7 +75,9 @@ export const ard3AppTests: SelfTest[] = [
       const c = new Checks();
       const skrip = (path: string) => `${H} const K = ${muat(path)};
 process.stdout.write(JSON.stringify(JSON.parse(process.env.E).map((e, i) => renderToStaticMarkup(h(K, { entry: e, locale: 'id', tanpaKalimat: i === 3 })))));`;
-      const E = [pemahaman({ reason: "definitions", chapters: 1 }), kenaikan({ reason: "definitions", chapters: 2 }), pemahaman({ reason: "subgroup", needed: 5, chapters: 2 }), pemahaman({ reason: "definitions", chapters: 1 })];
+      const sekolahNaik = { ...kenaikan({ reason: "definitions", chapters: 1 }), metric_id: "institution.net_gain", label_key: "metrik.kenaikan_institusi.label" };
+      const belumCukup = { ...kenaikan({ reason: "subgroup", needed: 5 }), withheld: undefined, statement_key: "laporan.metrik.belum_cukup_data", have: 4, needed: 5 };
+      const E = [pemahaman({ reason: "definitions", chapters: 1 }), kenaikan({ reason: "definitions", chapters: 2 }), pemahaman({ reason: "subgroup", needed: 5, chapters: 2 }), pemahaman({ reason: "definitions", chapters: 1 }), sekolahNaik, belumCukup];
       const cek = (out: string): string | null => {
         let x: string[] = [];
         try { x = JSON.parse(out).map(teks); } catch { return `unreadable: ${out.slice(0, 200)}`; }
@@ -83,6 +85,9 @@ process.stdout.write(JSON.stringify(JSON.parse(process.env.E).map((e, i) => rend
           if (!x[i].includes(KELAS_ID)) return `card ${i} does not say Daisy's class line: «${x[i]}»`;
           if (/kurang dari|Sudah \d+ murid|Sekarang \d+|dikerjakan sedikit murid|Dari \d+ murid/.test(x[i])) return `card ${i} reads as a small part or a count: «${x[i]}»`;
         }
+        // the words follow the REASON, not the status: a school figure says the school line, a genuinely short class says its old words
+        if (!x[4].includes("Ada bab di sekolah ini") || x[4].includes("Ada bab di kelas ini")) return `a withheld school figure on the card does not say the SCHOOL line: «${x[4]}»`;
+        if (x[5].includes("Lebih dari satu tes") || !x[5].includes("4 murid") || !x[5].includes("perlu 5")) return `a class genuinely below the minimum lost its old words or says «more than one test»: «${x[5]}»`;
         if (x[3].includes("Lebih dari satu tes")) return `with tanpaKalimat the card still draws the line: «${x[3]}»`;
         if (!x[3].includes("Pemahaman")) return `with tanpaKalimat the card lost its label: «${x[3]}»`;
         return x[2].includes("Sudah 5 murid mengerjakan Uji Penguasaan; ada bab yang baru dikerjakan kurang dari 5 murid.") && !x[2].includes("Lebih dari satu tes")
@@ -90,12 +95,15 @@ process.stdout.write(JSON.stringify(JSON.parse(process.env.E).map((e, i) => rend
       };
       const r = render(ctx.repoRoot, skrip(SINI(KARTU)), { E: j(E) });
       if (c.expect(r.ok, `the card could not be rendered: ${r.err}`)) c.expect(cek(r.out) === null, `${cek(r.out)}`);
-      const t = tanaman(ctx.repoRoot, KARTU, [['entry.withheld?.reason === "definitions") {\n    return (', 'false) {\n    return (']]);
-      if (typeof t === "string") c.expect(false, t);
-      else {
+      for (const [nama, ganti] of [
+        ["the card's branch removed", ['entry.withheld?.reason === "definitions") {\n    return (', 'false) {\n    return (']],
+        ["the school line chosen by the class key", ['entry.metric_id?.startsWith("institution.") ? "laporan.sekolah.banyak_tes" : ', '']],
+      ] as const) {
+        const t = tanaman(ctx.repoRoot, KARTU, [[ganti[0], ganti[1]]]);
+        if (typeof t === "string") { c.expect(false, t); continue; }
         try {
           const p = render(ctx.repoRoot, skrip(`"${t.path}"`), { E: j(E) });
-          c.expect(!p.ok || cek(p.out) !== null, `the plant (the card's branch removed) passes the check: it proves nothing`);
+          c.expect(!p.ok || cek(p.out) !== null, `the plant (${nama}) passes the check: it proves nothing`);
         } finally { t.buang(); }
       }
       return c.verdict("a figure withheld for more than one test says so, counts no learners; the subgroup card is unchanged; the plant is seen");
@@ -166,6 +174,13 @@ process.stdout.write(renderToStaticMarkup(h(K, { ...p, entries: E, awalAkhir: { 
       };
       const r = render(ctx.repoRoot, skrip(SINI(KELAS)), { E: j(E) });
       if (c.expect(r.ok, `the class report could not be rendered: ${r.err}`)) c.expect(cek(r.out) === null, `${cek(r.out)}`);
+      // (b) a class genuinely below the minimum keeps its old words, never «more than one test»
+      const kurang = { ...dasar, status: "below_minimum", withheld: undefined, statement_key: "laporan.metrik.belum_cukup_data", have: 4, needed: 5 };
+      const rk = render(ctx.repoRoot, skrip(SINI(KELAS)), { E: j([pita, { ...kurang, metric_id: "class.comprehension" }, { ...kurang, metric_id: "class.net_gain", label_key: "metrik.kenaikan.label" }]) });
+      if (c.expect(rk.ok, `the class report (below the minimum) could not be rendered: ${rk.err}`)) {
+        const tk = teks(rk.out);
+        c.expect(!tk.includes("Lebih dari satu tes") && tk.includes("Belum cukup data") && tk.includes("4 murid"), `a class below the minimum lost its old words or says «more than one test»: «${tk.slice(0, 400)}»`);
+      }
       const t = tanaman(ctx.repoRoot, KELAS, [['e.withheld?.reason === "definitions" ? (', 'false ? (']]);
       if (typeof t === "string") c.expect(false, t);
       else {
