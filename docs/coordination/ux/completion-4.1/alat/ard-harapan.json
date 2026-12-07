@@ -48,6 +48,10 @@
     "mengajar.berjalan.tanpa_tutup": [
       "tanpa jadwal tutup",
       "no scheduled close"
+    ],
+    "mengajar.berjalan.menunggu": [
+      "{n} menunggu keputusan Anda",
+      "{n} waiting for your decision"
     ]
   }
 }
