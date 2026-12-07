@@ -2365,3 +2365,10 @@ Full pace resumes on the owner's morning.
 - **G3a–c run alone:** no other unit open while a G3 unit is built.
 - **E5 and E6** need no migration if the guard exists, so they may be built beside a migration unit; freezing stays one at a time.
 - **Words:** Daisy supplies the keys of a whole unit before its build starts, E2 and E3 first.
+
+### 7 Dec, 19:16Z · Triage probe set; AR-D3 red-first shown
+
+- **8V provenance (Z-UX):** both definitions and the sittings came through the product; the second assignment on 8V (and 8W) was a direct SQL insert in the fixture. On its own this shows the state is reachable, not that a product path reaches it.
+- **Sharon's probe (local stack only, product calls only, after the AR-D3 walk):** P1 re-assign after a new version; P2 withdraw then re-assign; P3 release move; P4 key correction creating a new release; P5 a new version approved mid-cycle.
+- **Her rule:** a mixed cell reached by product calls only = DEFECT; only by direct SQL or a role that cannot call = LATENT, with the reason; none reachable = NOT A DEFECT for this cause. Until then the six stay «not yet classified». AR-D3 is unaffected.
+- **AR-D3 red-first (Second Eye, local 4d0b74aa, recorded in `docs/post-4.1/ar79/ar-d3/ARD3-BUILD.md`):** red on main and green with the migration: D01, D02, D04, D05, D06, D09, D10, D11, D12. D12 is the direct call of `kenaikan_awal_akhir`: on main a mixed class gives its teacher one row with net_gain 'ok'. Guards green on both: D03, D07, D08, M01. Open before freeze: Sharon's «words follow the reason».
