@@ -7,6 +7,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 ## What holds now (newest first)
 
 | Work | Verdict | Commit | File |
+| AR-D2 review opened at 0325db9b (design only, +149 in ARD2-DESIGN.md; §7 build notes match my close; pintar answered by owner 261ebac5) | Nothing to build-review yet; no finding; conditions unchanged | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
 |---|---|---|---|
 | AR-D staging (merge 49399e9d; staging run 47779213052 success; Bob's AFTER counts) | Correctly applied on staging; 319-S1 closed; required: main ci 47779213040 green | (this commit) | ARD-BUILD.md |
 | AR-D FINAL on bd91d359 (ci 47770446589 success incl. verdict; journeys 47773454594 success; both read from the API) | FINAL: MET in code, green on the frozen head | (this commit) | ARD-BUILD.md |

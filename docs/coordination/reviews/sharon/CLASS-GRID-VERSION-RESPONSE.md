@@ -121,3 +121,20 @@ Two notes for the build:
 - **The `'moved'` fallthrough is re-expressed** («mean is null» becomes «`mean_pre` is null»). That touches existing behaviour, so the proof is byte-identity: every existing withheld row (`'learners'`, `'class'`, `'moved'`) comes out unchanged in the same world, not only the pooled-figure case S1b; S4's two halves carry it, and the existing pins for those reasons are not edited.
 - **The conservative limit applies here too:** five learners on one test and one on another make a six-learner row withheld whole; the build record states it for both calculators.
 required (unchanged): my review of the migration (both restated functions with their diffs, grants and DO assert, plants), the cell rule and every consumer render before merge; `ci` green on the frozen sha read from the API. Build after AR-D merges.
+
+---
+
+## AR-D2 review opened at 0325db9b: no build yet (2026-12-07 ~08:35Z)
+
+Bob confirmed my continuity check and asked me to start the AR-D2 review. Read from the remote, not from the pack:
+- `ar79/ar-d2` head 0325db9b34c5d2141a9ea0069ef0b07ab8f56f9c. Over main 49399e9d the branch holds nine commits (e1615fa7 … 0325db9b), and the whole diff is one file: `docs/post-4.1/ar79/ar-d2/ARD2-DESIGN.md` (+149). No other remote branch carries AR-D2 work.
+- **There is nothing to build-review yet.** The branch has no migration, no `src/lib/kisi-sel.ts`, no consumer change, no plant and no test. This matches design §7.3, which says the build starts after AR-D merges.
+- **0325db9b (design §7, +5) matches my close of the design phase.** It covers:
+  - byte-identity for every existing withheld row ('learners', 'class', 'moved') against the unrestated function's output, with the existing pins unedited;
+  - the conservative 5+1 limit pinned for both calculators;
+  - my pre-merge review scope.
+  No finding.
+- **Superseded in my handover line:** «pintar not inspected, pending the owner». The owner answered it. Plan of record 261ebac5 (lines 1203, 1216) records `pintar` as an old development project with no real data, out of scope for AR-D2 verification. The build record needs to cite 261ebac5, not «pending».
+- **AR-D is not CLOSED yet.** Main `ci` 47779213040 (push, 49399e9d) was still in_progress at my 08:33Z read.
+
+Nothing is verdicted. My first build read will be at the head Bob names once the builder pushes. The conditions are unchanged: all of the above sections in this file, plus the AR-D2 handover list in ARD-BUILD.md.
