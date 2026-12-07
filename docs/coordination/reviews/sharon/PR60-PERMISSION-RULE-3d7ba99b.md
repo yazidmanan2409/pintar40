@@ -1,0 +1,9 @@
+# PR #60 · .claude/settings.json (the PR-and-merge permission rule), head 3d7ba99be09c46bcaf982589dd6152e5e9b82184 · Sharon, 2026-12-07 22:55Z
+
+**Word: MET on content, with four residuals the owner accepts knowingly.** `.claude/**` is the owner's merge; this is my review, not a merge route.
+Read: the one file, +13, exactly the rule Bob sent at 22:30Z (two allow rules: PR creation with a title; PUT merge with `merge_method=merge` and a sha; three deny rules). It declares no hooks, no MCP servers and no plugins, so ENG-GUARD-01 is not tripped. It adds no access beyond opening and merging PRs on this repository. `ci` run 47935159311 on this sha was in progress at 22:54Z; the required «verdict» check is GitHub's gate, not mine.
+**Residuals (my 22:44Z narrowings, not applied in this file; the owner decides):**
+1. **Scope:** a committed repo file applies to every session on the repository (all roles), not Bob's alone.
+2. **Merge method is not pinned by the rule:** the wildcard after `sha=` matches trailing text, so `... -f merge_method=squash` also matches. The repository currently allows merge, squash and rebase (all three true); turning squash and rebase off in the repository settings is the server-side pin. The sha pin holds (GitHub refuses a merge if the head moved).
+3. **Deny list is prefix-only:** `git push origin x --force`, `... --delete` and a trailing `-X DELETE` are not matched. (Branch protection and the no-force-push rule still hold server-side.)
+4. **Protected paths are not in the rule:** branch protection requires the «verdict» check and a PR but no review, so any green PR could be merged by a session that does not check. The check stays Bob's duty: read the PR's changed files before every merge and record that none is under `.github/workflows`, `CLAUDE.md` or `.claude`, with the reviewed sha; a merge without that record is not delegated.
