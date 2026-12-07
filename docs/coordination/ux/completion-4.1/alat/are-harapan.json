@@ -1,0 +1,21 @@
+{
+  "sumber": "ARE-KATA.md ARE-K01 (7 Dec 2026): exact strings expected in hle.ts once AR-E's first item lands",
+  "kunci": {
+    "siklus.habis.belum_judul": [
+      "Uji Penguasaan ini belum dapat dikerjakan lagi",
+      "This Mastery Check can't be taken again yet"
+    ],
+    "siklus.habis.belum_isi": [
+      "Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.",
+      "Ask your teacher whether an extra attempt can be requested."
+    ],
+    "hasil.ulang_boleh": [
+      "Uji Penguasaan ini belum dapat dikerjakan lagi. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.",
+      "This Mastery Check can't be taken again yet. Ask your teacher whether an extra attempt can be requested."
+    ],
+    "siklus.di.hasil": [
+      "Selesai",
+      "Finished"
+    ]
+  }
+}
