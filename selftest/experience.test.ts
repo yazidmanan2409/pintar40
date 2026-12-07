@@ -2319,7 +2319,9 @@ export const experienceTests: SelfTest[] = [
       // change in the migration (menunggu_saya returns counts; the words are in hle.ts, ARD-A01)
       // MOVED TO 324, the service-account correction (20270130100000): no brand or copy change in the migration (three
       // grants revoked from service_role; no words)
-      c.expect(migrations.length === 324, `${migrations.length} migrations; the frozen baseline has 324`);
+      // MOVED TO 325, AR-D2: a class figure says which test and when it was earned (20270130110000): no brand or copy
+      // change in the migration (two calculators restated; the words are in hle.ts, ARD2-A07)
+      c.expect(migrations.length === 325, `${migrations.length} migrations; the frozen baseline has 325`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -4276,7 +4278,8 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 322, AR-C L-166's 20270128190000 is not a tour RPC (RESTATED, AR-C).
       // MOVED TO 323, AR-D's 20270129100000 is not a tour RPC (RESTATED, AR-D).
       // MOVED TO 324, the service-account correction's 20270130100000 is not a tour RPC (RESTATED).
-      c.expect(migs.length === 324, `${migs.length} migrations; the baseline has 324`);
+      // MOVED TO 325, AR-D2's 20270130110000 is not a tour RPC (RESTATED, AR-D2).
+      c.expect(migs.length === 325, `${migs.length} migrations; the baseline has 325`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";

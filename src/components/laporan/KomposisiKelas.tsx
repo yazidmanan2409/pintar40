@@ -5,6 +5,7 @@ import { kalimatJumlah, labelMetrik, PopulasiKelas, type Envelope } from "@/comp
 import { kunciMuncul } from "@/components/bukti/muncul";
 import NilaiLaporan from "@/components/bukti/NilaiLaporan";
 import { daftarKata, JudulBagian } from "@/components/laporan/tata";
+import { angkaBoleh, banyakTes } from "@/lib/kisi-sel";
 
 /**
  * CONTOH LAPORAN 2-guru / 2b (Daisy, «DESIGN DIRECTION APPROVED», 7 Nov): THE CLASS REPORT AS ONE COMPOSITION.
@@ -29,7 +30,7 @@ import { daftarKata, JudulBagian } from "@/components/laporan/tata";
  * A figure not shown keeps its place with the existing sentences (P14, 2b): what it is, how far it is from appearing,
  * and what will make it appear. A metric the reader may not see carries no label (the refusal discloses nothing).
  */
-type Baris = { objective_id?: string | null; code?: string; competency?: string; title?: string | null; mean_score?: number | null; learners?: number; needed?: number | null };
+type Baris = { objective_id?: string | null; code?: string; competency?: string; title?: string | null; mean_score?: number | null; learners?: number; needed?: number | null; withheld?: string | null };
 /** V2 (owner, 9 Nov; Daisy): a topic by its short title where its lesson names exactly one objective (MC-9), else by the statement. */
 /** F4 (Daisy, VI-4 / C1): the summary shows at most eight recurring misconceptions; «Lihat bukti» keeps every one. */
 export const KELIRU_MAKS = 8;
@@ -65,7 +66,8 @@ export function pilahEntri(entries: readonly Envelope[]): { per: Map<string, Env
 /** The topics below the target, in the evaluator's own order; none without a target. */
 export function diBawahTarget(baris: readonly Baris[], target: number | null): Baris[] {
   if (target === null) return [];
-  return baris.filter((b) => typeof b.mean_score === "number" && b.mean_score < target);
+  // AR-D2: only a figure the evaluator SHOWS (a number, nothing withheld) can be below a target
+  return baris.filter((b) => { const v = angkaBoleh(b); return v !== null && v < target; });
 }
 
 /**
@@ -169,7 +171,9 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
   let kalimat: string | null = null;
   // D13 (owner, 9 Nov): the denominator is the topics that have a figure; a topic whose figure is withheld or not yet
   // available is counted apart and named as such, and never folded into «below target» or «reached the target».
-  const berangka = baris.filter((b) => typeof b.mean_score === "number");
+  // AR-D2: a topic withheld for more than one test has no figure either; it is counted with the withheld ones, whose
+  // tail («… belum dapat ditampilkan, jadi belum diketahui apakah sudah mencapai target») stays true of it (Daisy)
+  const berangka = baris.filter((b) => angkaBoleh(b) !== null);
   const topikTertahan = baris.length - berangka.length;
   const sebagian = topikTertahan > 0 ? "_sebagian" : "";
   const ekor = topikTertahan > 0
@@ -274,6 +278,25 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                 </div>
                 <ul className="pin-lk-baris">
                   {baris.map((b, i) => {
+                    // AR-D2 (Daisy, ARD2-KATA): more than one test stands behind the topic: its own sentence, never
+                    // «{n} dari {m} yang diperlukan» (it is not short of learners) and never the dash
+                    if (banyakTes(b)) {
+                      return (
+                        <li key={b.objective_id ?? b.code ?? i} data-tertahan="" data-banyak-tes="">
+                          <span className="pin-lk-nama">{namaTopik(b)}{b.title ? <small className="pin-lk-pernyataan">{b.competency}</small> : null}</span>
+                          <span className="pin-lk-nilai">{s("laporan.bab.beberapa_tes")}</span>
+                        </li>
+                      );
+                    }
+                    // a withholding word this page does not know: no figure and no minimum sentence
+                    if (angkaBoleh(b) === null && b.withheld != null) {
+                      return (
+                        <li key={b.objective_id ?? b.code ?? i} data-tertahan="" data-ditahan="">
+                          <span className="pin-lk-nama">{namaTopik(b)}{b.title ? <small className="pin-lk-pernyataan">{b.competency}</small> : null}</span>
+                          <span className="pin-lk-nilai">—</span>
+                        </li>
+                      );
+                    }
                     // D6: a topic whose own learners are under the minimum has no mean: said, never drawn as 0
                     if (typeof b.mean_score !== "number") {
                       return (
@@ -303,7 +326,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                 </ul>
               </div>
               {target !== null ? <p className="pin-lk-arti">{s("laporan.komposisi.target_arti").replace("{p}", persen(target))}</p> : null}
-              {target !== null && baris.some((b) => typeof b.mean_score === "number" && b.mean_score < target)
+              {target !== null && baris.some((b) => { const v = angkaBoleh(b); return v !== null && v < target; })
                 ? <p className="pin-lk-arti" data-lk-ket-bawah="">{s("laporan.komposisi.bawah_ket")}</p> : null}
             </div>
           ) : topik.status === "ok" ? null : tiada(topik)}

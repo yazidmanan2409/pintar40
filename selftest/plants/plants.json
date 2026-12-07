@@ -1063,7 +1063,7 @@
       "name": "bob37-3",
       "gate": "db-bob37-gates",
       "expect_red": "F06-P23",
-      "expect_detail": "the class's per-topic mastery is [{\"code\": \"BOB37-A\", \"title\": null, \"needed\": 5, \"learners\": 5, \"competency\": \"BOB37-A\", \"mean_score\": 0.5000"
+      "expect_detail": "the class's per-topic mastery shows BOB37-A at 0.5000"
     },
     {
       "name": "bob25-1",
