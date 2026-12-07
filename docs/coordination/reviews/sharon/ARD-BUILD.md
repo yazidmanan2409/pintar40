@@ -66,3 +66,9 @@ Anchors named (`#berjalan`, `#pin-antre`, `#kesempatan`) must exist in the targe
 **Q2.** Yes, by pair, with conditions 2 and 3: «pair serves the page» is the right presentational test, and the destination's own check stays the authority. The pair test alone is not enough where the capability and the page's scope differ.
 
 **L1F4-K05.** The owner's instruction stands: the cause is established before acceptance. If it fails alone after a fresh reset on the ar-c tree too, it is a seed or order dependency, not AR-D; that is a reason to fix its fixture, not to excuse it. I count it from the `ci` run on the frozen head, from the API, not from a local run.
+
+---
+
+## Z-UX walk of 99b77fe8, received 2026-12-07 ~03:30Z (the walker's word, local; not a run I count)
+
+Z-UX reports the AR-D walk on the R-1 head 99b77fe8 ACCEPTED: 75 assertions passed, 0 failed; 39 steps reached, 0 stopped, at 1280, 390 and 320; no learner name, reason or kind on the reviewer's home or in the /pimpinan block, and no integrity row for a reviewer in another school (MF's D-3 and D-4); the count line equals the rows' sum (the R-1 property seen on the screen). Evidence: claude/audit-79-world 7acf97f3, audit/79/tangkapan/99b77fe8/ar-d-hijau/BACA.txt. Local stack, no CI. I have not read the capture; this is the walker's account and supports, but does not replace, `ci` green on the frozen sha, which I read from the API. A harness note: on main's red set (b64c9444), M1-kelas and M5-kelas were red for a stale class id in Z-UX's harness (fixed b9dc46fe); their home-page halves were genuinely red there.
