@@ -1112,3 +1112,16 @@ Bob paces the work. The usage allowance is shared by every session.
   - Daisy's final (B): a words gap, AR-G candidate, low priority, Sharon owns the words.
   - The per-assessment «{n} menunggu keputusan Anda» marker is in AR-D only if it reuses the list's existing read, with no new function or migration.
   - Pete's new behaviours (the evidence-derived suggestion and «Lewati») are 4.5 candidates.
+
+### 7 Dec 03:25Z: Owner endorses Daisy's refinements; Bob settles the design grammar's product questions
+
+- The owner endorsed Daisy's stricter definition of an information block and «Langkah berikutnya». The owner asked Bob to settle the outstanding product questions, and Pete and Daisy to finish the grammar together.
+- Settled, and sent to Pete and Daisy:
+  1. **Warm colour:** one named token, meaning only «di bawah target». Contrast at least 4.5:1 as text and 3:1 as a mark. Built with the 4.5 blocks, not in 4.1.
+  2. **The admin's decisions:** activation and transfer sit in «Menunggu Anda» like every other role's. If menunggu_saya lacks them (Second Eye checks after AR-D), AR-E builds them beside L-38 and L-152.
+  3. **No new information blue.**
+- **The grammar:** one page per block, five blocks first.
+  - Says, Words and Reads aloud as: Daisy.
+  - Looks like: Pete.
+  - Never: Sharon.
+  - Built from: Second Eye, marked «belum ada» where the block would need new behaviour.
