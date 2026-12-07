@@ -71,7 +71,7 @@
 | One unmet: «Satu dari dua syarat belum terpenuhi.»; both: «Dua syarat belum terpenuhi.» | Pete's, kept (true; fits `hasil.target.belum_gerbang`) |
 | Result: «Lulus.» / «Belum lulus.» | `hasil.lulus`, `siklus.putusan.*` |
 
-- **Words:** one phrase per fact; no mention of how many questions, never which. «Target tercapai» is retired by D2R.
+- **Words:** one phrase per fact. A certifying sitting discloses **counts only, never which question** («5 dari 6 soal dijawab tepat»); the must-be-right gate is **yes or no, never how many required questions were missed** (Sharon, 949b0d20). «Target tercapai» is retired by D2R.
 - **Reads aloud as:** each condition is a line with its state in words («terpenuhi», «belum terpenuhi»); the **unmet condition's explanation is open by default**; a folded explanation has a visible button («Apa artinya?»), ≥44 px, with `aria-expanded`.
 
 ## Carried for AR-G (Sharon's condition)
