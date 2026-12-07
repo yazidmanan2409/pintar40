@@ -8928,6 +8928,12 @@
       "id": "SIP-06",
       "runner": "static",
       "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: 4 plants, each caught: an off-lock container not collected, a foreign digest taken as ok, the pin guard turned off, the flow without the digest check"
+    },
+    {
+      "id": "ARD3-D12",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon's ruling of 18:36Z), red first, selftest/ard3-db.test.ts over a rolled-back world, kenaikan_awal_akhir called DIRECTLY as the class's own teacher: zero rows for a mixed-test class, one row for a single-test class, the withheld class.net_gain reads below_minimum; plant: the gate on the reader's own Kenaikan taken out"
     }
   ]
 }

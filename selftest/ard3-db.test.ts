@@ -23,6 +23,9 @@
  *             sitting that is not OFFICIAL? One seeded answer is given a misconception in a rolled-back world; the figure is read
  *             while the sitting is OFFICIAL (it counts it: the control) and again after it is marked PREVIEW (it does not). The
  *             test pins what was observed, so a later change in either direction is seen and the sweep is updated
+ *   ARD3-D12  Sharon's 18:36Z condition: kenaikan_awal_akhir called DIRECTLY, as the class's own teacher, answers ZERO rows for a mixed-test
+ *             class and one row for a single-test class; the withheld class.net_gain's status is not 'ok'; plant: the function's
+ *             gate on the reader's own Kenaikan taken out
  *   ARD3-D07  grants: none of the three is executable by any client role, PUBLIC included
  */
 import { Checks, type SelfTest } from "./lib";
@@ -342,6 +345,35 @@ select 'R|' || jsonb_build_object('officially', (select v from antara), 'preview
       c.expect(patterns(r.v.officially) === 1, `the control failed: with the sitting OFFICIAL the figure does not see the planted misconception: ${j(r.v.officially)}`);
       c.expect(patterns(r.v.preview) === 0 && ADA(r.v.preview as Record<string, unknown>, "sample") === 0, `OBSERVATION CHANGED: after the sitting is marked PREVIEW the figure reads ${j(r.v.preview)}, no longer nothing: it counts a non-official sitting, so it goes to Sharon and the owner; update ARD3-SWEEP.md`);
       return c.verdict("OBSERVED: class.misconceptions does not count the answers of a sitting marked PREVIEW (the only change between the two reads is its evidence class)");
+    },
+  },
+  {
+    id: "ARD3-D12",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const dunia4 = (kelasIsi: string, tanam?: [string, string, string][]) => dunia(`${D2}\n${PRA}
+select (select cls_a from c) as k, (select edu_u from c) as eu, (select inst from c) as i \\gset
+${kelasIsi}
+select selftest.as_user_uid(:'eu');
+select 'R|' || jsonb_build_object('rows', (select count(*) from public.kenaikan_awal_akhir(:'k')),
+  'status', public.metric_evaluate('class.net_gain', :'k', :'i') ->> 'status')::text;`, tanam);
+      const campur = `select pg_temp.pra(:'k', pg_temp.d('d1'), 3, pg_temp.d('d1'));\nselect pg_temp.pra(:'k', pg_temp.d('d1'), 3, pg_temp.d('d2'));`;
+      const satu = `select pg_temp.pra(:'k', pg_temp.d('d1'), 6, pg_temp.d('d1'));`;
+      const sat = dunia4(satu);
+      if (!sat.ok) c.expect(false, `the single-test world failed: ${sat.err}`);
+      else c.expect(sat.v.rows === 1 && sat.v.status === "ok", `the control: a single-test class must give the teacher one row and an ok Kenaikan: ${j(sat.v)}`);
+      const cek = (v: Record<string, unknown>) => v.rows === 0 && v.status !== "ok" ? null : `the pair is answered (rows ${v.rows}) or Kenaikan reads ${j(v.status)}: ${j(v)}`;
+      const mix = dunia4(campur);
+      if (!mix.ok) c.expect(false, `the mixed world failed: ${mix.err}`);
+      else {
+        c.expect(cek(mix.v) === null, `${cek(mix.v)}`);
+        c.expect(mix.v.status === "below_minimum", `a withheld class.net_gain does not read below_minimum: ${j(mix.v.status)}`);
+      }
+      // the plant: the gate on the reader's own Kenaikan taken out; the same world must now answer the pair
+      const t = dunia4(campur, [["kenaikan_awal_akhir", "IF (v_ok IS DISTINCT FROM 'ok'::text)", "IF false"]]);
+      c.expect(!t.ok || cek(t.v) !== null, `the plant (the gate taken out) passes the check: ${t.ok ? j(t.v) : t.err}`);
+      return c.verdict("called directly as the class's teacher, kenaikan_awal_akhir answers no row for a mixed-test class (status below_minimum) and one row for a single-test class; the plant is seen");
     },
   },
 ];
