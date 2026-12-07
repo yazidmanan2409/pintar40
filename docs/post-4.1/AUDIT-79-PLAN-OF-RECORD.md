@@ -2137,3 +2137,20 @@ Full pace resumes on the owner's morning.
   3. it needs no new calculation rule, no architectural change and no product-scope expansion.
   Sharon confirms each case meets the bounds. Anything else is recorded and waits for the owner.
 - **Pace:** economical. No run is repeated under unchanged conditions. The driver fires every 2 h.
+
+### 7 Dec 17:46Z: AR-D3 words (Daisy) and the predicate ruling (Bob)
+
+- **Daisy's words** (lane-daisy a995d03a; ARD3-KATA.md and alat/ard3-harapan.json, 3 keys).
+  - **Deviation from the owner's quoted line, accepted** (her call as words owner, and more accurate). The class figure is the mean over all the class's Mastery Checks across chapters, so the class-level line reads «Ada bab di kelas ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.» The owner's line stays for a single chapter's row.
+  - The before→after line «Rata-rata kelas 100,0% → 83,3%» shows the same pooled figure and is withheld with it. «Kenaikan» needs no word of its own.
+- **Predicate (Bob, architecture, within the owner's 17:40Z bounds):**
+  - A chapter is «mixed» when more than one test definition stands behind that one chapter's figure for the class: AR-D2's rule, per chapter.
+  - A class-level figure is withheld when any chapter behind it is mixed.
+  - **A figure averaging DIFFERENT chapters, each on a single test, is NOT the confirmed root cause, and stays.** Withholding it would change «Pemahaman» for nearly every multi-chapter class: a new calculation rule. **Open question for the owner**, recorded in ARD3-SWEEP.md.
+- **Surfaces IN (same figure, same predicate), subject to Sharon's confirmation of the bounds:**
+  - /bukti;
+  - the class report;
+  - the before→after line;
+  - the /pimpinan grid's «Kenaikan» row;
+  - class.chapter_mastery rows where one chapter is mixed.
+- **To be rated in the sweep:** institution.net_gain and institution.safety_gate_pass_rate (Daisy: they pool sittings across tests). They join only if all three bounds hold.
