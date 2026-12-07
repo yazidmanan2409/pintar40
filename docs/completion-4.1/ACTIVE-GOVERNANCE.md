@@ -156,6 +156,7 @@ Additionally:
 - **PR-23:** L-112 is closed on staging by AR-B (main `40eb7cce`, staging 318). Production shared-computer use waits on a promotion that takes it.
 - **IP protection,** parked until 4.1 closes (105).
 - **Audit 79:** AR-B to AR-H (99, 111). **Part II is approved in principle**, with its scope set after Part I closes.
+- **Session renewal (owner, 7 Dec):** at each completed batch, sessions are renewed from handover packs (docs/coordination/handover/). **Knowledge reconciliation (RECONCILIATION.md) is a mandatory prerequisite for every session retirement, Bob's included**, followed by the new session's three-point continuity check.
 - **Rationalisation milestone (54):** follows Audit 79 Part II and comes before substantive 4.5 development.
   - **First priority within it (owner, 7 Dec):** «Design once. Build once. Verify once. Reuse everywhere.» The design grammar and a shared component architecture come first, immediately after 4.1 and before any 4.5 build, as a priority rather than a backlog item.
   - The aim is that fundamental behaviours are guaranteed once by shared components, each tested once: anchor landing, focus visibility, tap targets and wrapping, and block presentation. The evidence is plan of record dea50629.

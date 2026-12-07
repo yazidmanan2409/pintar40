@@ -2,6 +2,8 @@
 
 **Rule (owner, 7 Dec):** a handover transfers responsibility, not conversation history. At each completed AR batch, each role restarts in a fresh session from its pack.
 
+**Knowledge reconciliation (mandatory, owner 7 Dec):** before any session is retired, it reconciles its accumulated knowledge against the permanent records as set out in [RECONCILIATION.md](RECONCILIATION.md), and Bob checks its report. This applies to every role, Bob included.
+
 **Continuity check (brief and practical) before the predecessor is retired.** The new session answers three questions from the repository, citing paths and shas:
 1. **Sources:** where are the authoritative governance sources? It opens ACTIVE-GOVERNANCE.md and the plan of record on `claude/bob-41-master-plan` and quotes the §2 merge conditions' heading.
 2. **Task:** what is its exact current task, branch and commit? It reads the remote head with `git ls-remote` rather than trusting the pack's sha.
