@@ -1,0 +1,7 @@
+{"id":"M1-beranda","titik":"/mengajar","hasil":"HIJAU","blok":"MENUNGGU ANDA 1 murid meminta izin melanjutkan","sebelum_layak":null,"kosong_tampil":false,"waktu":"2026-12-07T02:56:06.260Z"}
+{"id":"M1-kelas","titik":"/mengajar/3f69ad48-2542-474c-9782-3ce47cfc031f","hasil":"HIJAU","blok":"MENUNGGU ANDA 1 murid meminta izin melanjutkan","sebelum_layak":null,"kosong_tampil":false,"waktu":"2026-12-07T02:56:08.136Z"}
+{"id":"M2","titik":"/pimpinan","hasil":"HIJAU","blok":"Menunggu Anda 1 perbaikan kunci menunggu konfirmasi Anda 1 permintaan kesempatan tambahan menunggu persetujuan Anda","baris_dihitung":[1,1],"baris_jumlah":2,"baris_hitung":"2 keputusan menunggu Anda","nihil_tampil":false,"waktu":"2026-12-07T02:56:12.169Z"}
+{"id":"M3-beranda","titik":"/studio","hasil":"HIJAU","koreksi":"perbaikan kunci menunggu konfirmasi Anda","tak_ada_tampil":false,"waktu":"2026-12-07T02:56:14.053Z"}
+{"id":"M3-antrean","titik":"/studio/tinjau","hasil":"HIJAU","koreksi":"perbaikan kunci menunggu konfirmasi Anda","tautan_ke_koreksi":1,"waktu":"2026-12-07T02:56:15.731Z"}
+{"id":"M4","titik":"/studio (pengusul)","hasil":"HIJAU","tanam":false,"koreksi":null,"waktu":"2026-12-07T02:56:20.537Z"}
+{"id":"M6","titik":"/mengajar (peminta)","hasil":"HIJAU","tanam":false,"baris":null,"waktu":"2026-12-07T02:56:25.652Z"}
