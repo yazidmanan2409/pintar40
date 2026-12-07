@@ -47,4 +47,6 @@ Word check: `alat/are-harapan.json` (4 keys). `kata-terlarang` has 0 hits in sco
 
 ## Candidate, not a fix (B): the «Sertifikat» tab after a pass on non-official evidence
 
+**Placement (Bob, 7 Dec 03:02Z):** accepted as classified on the code evidence; goes to the **AR-G candidate list**, low priority, **not AR-E**. Sharon owns the words (they state an evidence status). It only arises in demo or synthetic schools. Pete withdrew the finding; the DB check was dropped.
+
 Pete's observation (7 Dec 02:52Z): a learner who passes where the evidence is not official (synthetic school, demo) sees the result page say nothing about a certificate (my D2-R null case, as ruled), and the always-present «Sertifikat» tab say «Belum ada sertifikat untuk Anda di sini.» (`sertifikat.daftar.kosong`), with no way to know why. There is no card-versus-email rule in the code (`certificate_eligibility`: certifying mode, OFFICIAL evidence, pass mark, safety gate). Only a demo or synthetic school reaches this; a real school's official pass gets a certificate row at once. **Candidate only; Bob decides placement; Sharon, because the words state an evidence status.** If wanted, the line would say what is true without a reason that blames anything: «Hasil di sini tidak menerbitkan sertifikat.» / «Results here don't issue certificates.»
