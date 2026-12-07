@@ -48,3 +48,30 @@
 
 - The grid key's «Tanda — berarti data belum cukup.» and the new withheld cell are two different words on purpose (not enough data / enough, but not one test). If the owner prefers one state, say so.
 - If a time threshold for «sat far apart» is later wanted, it is the owner's choice and a new line; not in 4.1.
+
+## Decision and proposed keys (Daisy, answering the builder's 04:15Z question, after reading ARD2-DESIGN e238922b)
+
+**Word: «selesai», source `finalized_at` (option a).** One date, the day the figure was earned; no second column. The build's test pins the source and the school's local day (Asia/Jakarta). If the source ever changes to `submitted_at`, the word changes to «dikerjakan» in the same commit.
+**Mixed cell, other readers (design §2, §2a).** A mixed cell must not read as a small one. In every reader that draws a row or a cell, the reason is the word, never «{n} dari {m} yang diperlukan» and never the dash.
+
+| Proposed key (builder may rename) | ID | EN |
+|---|---|---|
+| `kisi.tes.banyak` | Lebih dari satu tes | More than one test |
+| `kisi.tes.banyak_alasan` | Sel «Lebih dari satu tes» tidak menampilkan angka: kelas itu mengerjakan lebih dari satu tes pada topik ini, dan angkanya tidak digabung. | A cell marked «More than one test» shows no figure: that class sat more than one test on this topic, and the figures are not combined. |
+| `kisi.tanggal.selesai` | selesai {tanggal} | finished {date} |
+| `kisi.tanggal.selesai_rentang` | selesai {dari} – {sampai} | finished {from} – {to} |
+| `kisi.tes.label` | Tes {huruf} · versi {n} | Test {letter} · version {n} |
+| `kisi.tes.catatan` | Kelas di baris ini mengerjakan tes yang berbeda, jadi angkanya tidak dibandingkan. Huruf tes hanya berlaku di baris ini. | The classes in this row sat different tests, so their figures are not compared. A test letter applies only in this row. |
+| `kisi.topik.belum_ditentukan` | Topik belum dapat ditentukan | Topic cannot be determined yet |
+| `kisi.topik.belum_ditentukan_dasar` | Hasil ini tidak digabung dengan topik lain. | These results are not combined with any other topic. |
+| `laporan.bab.beberapa_tes` (teacher's class report, in place of `laporan.bab.belum` for a mixed row) | Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. | More than one test. This topic was tested with more than one test, so the figures are not combined. |
+
+- **The class report's tail and lead stay as they are.** «{k} topik lainnya belum dapat ditampilkan, jadi belum diketahui apakah sudah mencapai target.» (`laporan.komposisi.topik_tertahan.*`) is true for a mixed topic too: it cannot be shown and the target is not known. No new tail word. The builder re-reads the denominators (`berangka`, `topikTertahan`) as the design says; a mixed topic is withheld, never a zero.
+- **Date format:** the product's own formatter, never a hand-written month. Same-day cell: `kisi.tanggal.selesai`; span: `…_rentang`; year on both ends only across a school-year boundary (the formatter decides).
+- **School figure (`KomposisiSekolah`), only if the owner includes `calc_institution_competency_outcomes` (design §2a, item 7).** Same pattern as `laporan.sekolah.ranah_tertahan.*`; proposed words, not drawn until the owner says:
+  - `…ranah_tertahan.uji.satu`: «1 tujuan pembelajaran lain belum ditampilkan karena diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.» / «1 more learning objective is not shown because it was tested with more than one test, so the figures are not combined.»
+  - `…ranah_tertahan.uji.banyak`: «{n} tujuan pembelajaran lain belum ditampilkan karena masing-masing diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.» / «{n} more learning objectives are not shown because each was tested with more than one test, so the figures are not combined.»
+  - `…ranah_tertahan_semua.uji.satu` / `.banyak`: «1 di antaranya diuji dengan lebih dari satu tes.» / «{n} di antaranya masing-masing diuji dengan lebih dari satu tes.» (EN «1 of them was tested with more than one test.» / «{n} of them were each tested with more than one test.»)
+  - Precedence as the design has it: «learners» first, then class/moved, then this reason; a small cell never discloses «more than one».
+- **Column-header target line:** not needed. The design says it is met vacuously where the page holds no per-class target; I write no line.
+- **`metrik.topik.arti` stays as is** (design §1.4): «Rata-rata penguasaan kelas pada tiap topik.» promises nothing about all tests. I agree with no change.
