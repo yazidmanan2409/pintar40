@@ -200,3 +200,16 @@ The evidence page drops a part whose `withheld` is a word it does not know: it i
    - Then my staging verdict. Production stays the owner's.
 
 **My own miss, recorded.** In the #55 build read (4175056f) I did not check the migration-count pins in experience.test.ts (UX1-BRAND-02, UX1-TUR-ORANG-01). The builder caught it: 022ebac7 moves them to 324, and runs 47787530549 and 47787577409 were cancelled. Could reasonably have been anticipated: yes. Every AR so far has moved that count. From now on I check it on every migration change.
+
+---
+
+## AR-D2 delta b666f199 → 68ed3453 (2026-12-07 ~10:15Z)
+
+Commit 68ed3453aa7a5ea90d4f007997baef9d44b93ebf has one parent, b666f199, so nothing was rewritten. It changes 3 files (+6 −4); I read the diff itself.
+- **`hle.ts`** adds the key `mengajar.bukti.bagian_banyak_tes`, in ID and EN: «{nama}: Lebih dari satu tes. Bagian ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.» It is words only, with no figure and no count. `{nama}` is the objective's title or statement, the same name the page already draws; it is not a learner and not a code.
+- **The evidence page** uses this key in place of `laporan.bab.beberapa_tes`. Nothing else on the page moves: no read, no filter, no grant.
+- **ARD2-A06** now requires the new key and the **absence** of the old one on the page. ARD2-A07 adds the key to the set that must carry both ID and EN. Both assertions were added; none was removed or relaxed.
+- **No change** in `supabase/` or `src/lib/kisi-sel.ts`, and no change to any other reader.
+- Daisy's word check, by her account: 15 of 15 keys the same, 0 forbidden words (lane-daisy 8e7e484b).
+
+No finding, and my verdict is unchanged: MET in code. The conditions before my FINAL stand. The next head brings main in and moves the migration-count pin; I read that increment when it is pushed.
