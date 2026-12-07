@@ -236,7 +236,9 @@ export const d2rTests: SelfTest[] = [
       // the summary and its print: the review is not asked for a certifying result, its words follow
       c.expect(/bersertifikasi\s*\?\s*Promise\.resolve\([^)]*\)\s*:\s*engine\.review\(/.test(lib.replace(/\s+/g, " ")), "Hasil Belajar asks for the review of a certifying result");
       const kmp = tanpaKomentar(baca(ctx.repoRoot, "src/components/laporan/KomposisiMurid.tsx"));
-      c.expect(/b\.bersertifikasi/.test(kmp) && /"hasil\.lulus"|hasil\.belum_lulus/.test(kmp), "Hasil Belajar's row does not say «Lulus» / «Belum lulus» for a certifying result");
+      // RESTATED (AR-C row 2, Daisy's R2-C, 7569a010): the word first at the count's weight, siklus.putusan.LULUS / BELUM
+      // (~~hasil.lulus / hasil.belum_lulus in a small line under the count~~)
+      c.expect(/b\.bersertifikasi/.test(kmp) && /siklus\.putusan\.\$\{b\.bersertifikasi \? \(kurang \? "BELUM" : "LULUS"\)/.test(kmp), "Hasil Belajar's row does not say «Lulus» / «Belum lulus» for a certifying result");
       return c.verdict("the chapter result page draws a certifying result through HasilBersertifikasi and never asks for its review; the component draws Daisy's order and none of the review's words, marks or per-objective figures; Hasil Belajar and its print ask no review for it and say Lulus / Belum lulus");
     },
   },
@@ -414,7 +416,8 @@ export const d2rTests: SelfTest[] = [
       const out = anak.stdout;
       const tautan = /<a[^>]*href="\/belajar\/t1\/sertifikat"[^>]*>([^<]*)<\/a>/.exec(out);
       c.expect(tautan !== null && tautan[1] === id("siklus.lihat_sertifikat"), "a certifying «Lulus» row does not link to its certificate with «siklus.lihat_sertifikat»");
-      const iL = out.indexOf(`>${id("hasil.lulus")}</small>`);
+      // RESTATED (Daisy's R2-C): «Lulus · {b} dari {t} soal», the word first in the row's figure
+      const iL = out.indexOf(`>${id("siklus.putusan.LULUS")} · `);
       c.expect(iL >= 0 && tautan !== null && out.indexOf(tautan[0]) > iL && out.indexOf(tautan[0]) < out.indexOf("</li>", iL), "the row's certificate link is not after its «Lulus»");
       c.expect(tautan !== null && /\bpin-noprint\b/.test(tautan[0]), "the row's certificate link is printed (N-22: it must carry pin-noprint)");
       // Daisy's ruling on the null case: the row has the link (alone) when a certificate exists or is being prepared, and
@@ -550,7 +553,8 @@ export const d2rTests: SelfTest[] = [
       const bS = baris(r.out, "IPA · Bab 2"), bN = baris(r.out, "IPA · Bab 4");
       c.expect(bS !== "" && !/\d\s?%/.test(teksHtml(bS)) && !/(width|left):\s?\d/.test(bS) && !/pin-lk-isi|pin-lk-titik|pin-lk-target/.test(bS),
         `a certifying row shows a mastery figure, its bar or its marks: «${teksHtml(bS)}»`);
-      c.expect(teksHtml(bS).includes(id("hasilbelajar.nilai").replace("{b}", "5").replace("{t}", "8")) && teksHtml(bS).includes(id("hasil.belum_lulus")),
+      // RESTATED (Daisy's R2-C): «Belum lulus · 5 dari 8 soal»
+      c.expect(teksHtml(bS).includes(id("hasilbelajar.nilai").replace("{b}", "5").replace("{t}", "8")) && teksHtml(bS).includes(`${id("siklus.putusan.BELUM")} · `),
         "a certifying row lost its verdict or its «{b} dari {t} soal»");
       c.expect(/pin-lk-isi/.test(bN) && /\d\s?%/.test(teksHtml(bN)), "a non-certifying row lost its figures (only certifying rows change)");
       const arti = id("siklus.delta_arti");

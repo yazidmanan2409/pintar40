@@ -109,7 +109,7 @@ export default async function SertifikatTugas({ params, searchParams }: {
   // certificates answers «not found», as every page of this assignment does
   const mine = await tugasSaya(db, tugas, { jugaMilik: async () => (await lama()) !== null });
   const state = mine ? await engine.cycleState(db, tugas).catch(() => null) : null;
-  const sessionId = state?.post_session ?? (await lama());
+  const sessionId = state?.post_in_force ?? (await lama());
 
   // No session, no certificate, and no way to tell the two apart from here:
   // the same refusal as an assignment that is not this learner's (P7).

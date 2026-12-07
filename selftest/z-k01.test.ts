@@ -68,7 +68,12 @@ insert into public.assessment_result_bases (result_id, session_id, institution_i
 select (select baru from t_r), t.id, t.institution_id, gen_random_uuid(), (select asli from t_r),
        jsonb_build_object('soal', jsonb_build_object((select item_id from t_w)::text, jsonb_build_object('kunci', jsonb_build_array((select salah from t_w))))), now() + interval '1 minute'
   from t_s t;` : ""}
-${m.dulu ? `insert into public.assessment_results select (jsonb_populate_record(r, jsonb_build_object('id', gen_random_uuid(), 'supersedes_result_id', r.id,
+${m.dulu ? `-- RESTATED (AR-C L-166, 322; Sharon round 3, Bob 08:58Z): a request whose learner has a certifying pass in force
+-- (hasil_murid_id, the learner's own result: here the sealed original, since a recalculation is not a governed
+-- correction) has lapsed and leaves the queue. D11's point is the queue's FIGURE (the chain end), so the original is
+-- made a non-pass (0.3 < 0.6) and the request stays in the queue to be read. Was: the seeded original, a pass.
+update public.assessment_results set mastery = 0.3 where session_id = (select id from t_s) and supersedes_result_id is null;
+insert into public.assessment_results select (jsonb_populate_record(r, jsonb_build_object('id', gen_random_uuid(), 'supersedes_result_id', r.id,
   'recomputation_reason', 'Z-K01-01: a recalculation stamped before its original (D11)', 'mastery', 0.1, 'safety_gate_passed', true,
   'computed_at', r.computed_at - interval '1 day'))).*
   from public.assessment_results r where r.session_id = (select id from t_s) and r.supersedes_result_id is null;` : ""}

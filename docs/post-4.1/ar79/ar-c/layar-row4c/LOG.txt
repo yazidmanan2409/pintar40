@@ -1,0 +1,25 @@
+r4-hasil-diakhiri-guru-1280	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/hasil	overflow 0px	Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+r4-hasil-diakhiri-guru-390	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/hasil	overflow 0px	Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+r4-hasil-diakhiri-guru-320	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/hasil	overflow 0px	Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.
+r4-mulai-ditutup-1280	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	
+r4-mulai-ditutup-390	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	
+r4-mulai-ditutup-320	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	
+r4-mulai-tidak-dihitung-1280	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	Guru Anda mengakhiri asesmen ini. Asesmen ini tidak dihitung dan tidak memakai kesempatan Anda. Jawaban yang sudah tersimpan tetap ada.Anda dapat memulai lagi selama jadwalnya masih terbuka.
+r4-mulai-tidak-dihitung-390	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	Guru Anda mengakhiri asesmen ini. Asesmen ini tidak dihitung dan tidak memakai kesempatan Anda. Jawaban yang sudah tersimpan tetap ada.Anda dapat memulai lagi selama jadwalnya masih terbuka.
+r4-mulai-tidak-dihitung-320	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	Guru Anda mengakhiri asesmen ini. Asesmen ini tidak dihitung dan tidak memakai kesempatan Anda. Jawaban yang sudah tersimpan tetap ada.Anda dapat memulai lagi selama jadwalnya masih terbuka.
+r4-pemain-sisa-1280	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	
+r4-pemain-sisa-390	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	
+r4-pemain-sisa-320	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	
+r4-atur-berbatas-1280	/mengajar/5641f732-a49a-4b95-a80b-f792b400a9f3/siapa	overflow 0px	
+r4-atur-berbatas-390	/mengajar/5641f732-a49a-4b95-a80b-f792b400a9f3/siapa	overflow 0px	
+r4-atur-berbatas-320	/mengajar/5641f732-a49a-4b95-a80b-f792b400a9f3/siapa	overflow 0px	
+r4-atur-tanpa-batas-1280	/mengajar/5641f732-a49a-4b95-a80b-f792b400a9f3/siapa	overflow 0px	
+r4-atur-tanpa-batas-390	/mengajar/5641f732-a49a-4b95-a80b-f792b400a9f3/siapa	overflow 0px	
+r4-atur-tanpa-batas-320	/mengajar/5641f732-a49a-4b95-a80b-f792b400a9f3/siapa	overflow 0px	
+r4-pemain-sisa-lima-1280	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai.
+r4-pemain-sisa-lima-390	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai.
+r4-pemain-sisa-lima-320	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai.
+r4-pemain-ditahan-1280	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	
+r4-pemain-ditahan-390	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	
+r4-pemain-ditahan-320	/belajar/fdf2f5d2-b395-4cff-88d4-386aaaa7ee62/penguasaan	overflow 0px	
+fixtures: s1 35598f62-1b30-4257-a38f-64d58bb567ab s2 42246b36-09d1-42e7-b4a9-02ecbf3a8b21 s3 38ddb822-1692-496a-aebe-26e94fe9d563 t fdf2f5d2-b395-4cff-88d4-386aaaa7ee62 aa a416b87e-bf6e-425c-8268-45f93c5072fc

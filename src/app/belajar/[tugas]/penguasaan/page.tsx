@@ -6,11 +6,13 @@ import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
 import PermukaanAsesmen from "../../_components/PermukaanAsesmen";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
+import SudahLulus from "@/components/siklus/SudahLulus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import { peranSaya } from "@/lib/tur-negara";
 import { personaPembelajaran } from "@/lib/pembelajaran";
 import { judulHalaman } from "@/lib/judul-halaman";
-import { kesempatanSaya } from "@/lib/pengerjaan";
+import { kesempatanSaya, ulangDalamBatas } from "@/lib/pengerjaan";
+import { putusan } from "@/lib/siklus";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/penguasaan");
 
@@ -52,12 +54,24 @@ export default async function Penguasaan({ params }: { params: Promise<{ tugas: 
   // A1 (O41-16): once an independent approval has granted one more attempt, the finished sitting no longer closes the
   // way in: the orientation is offered again (the database decides the start, as always)
   const sekaliLagi = state.post_status === "FINALIZED" ? await kesempatanSaya(state.post_assignment) : false;
-  if (state.post_status === "FINALIZED" && !sekaliLagi) redirect(`/belajar/${tugas}/hasil`);
+  // AR-C, L-166 (Sharon (A)): an attempt left under the limit is offered too, on the database's own answer
+  const ulang = state.post_status === "FINALIZED" && !sekaliLagi && state.post_in_force
+    ? await ulangDalamBatas(state, { sekaliLagi, putusan: putusan(await engine.outcome(db, state.post_in_force).catch(() => null)) }).then((k) => k !== null).catch(() => false)
+    : false;
+  if (state.post_status === "FINALIZED" && !sekaliLagi && !ulang) {
+    // AR-C, L-166 after a pass (the owner 07:43Z; Daisy 07:56Z (a)): the database's own refusal by name, said on this
+    // page in her words, never a silent redirect. Anything else finished with nothing offered goes to its result.
+    const boleh = await engine.mayStart(db, state.post_assignment).catch(() => null);
+    if (boleh?.reason === "PASSED_IN_FORCE") {
+      return <SudahLulus tugas={tugas} eyebrow={namaBab(mine.subject, mine.title, mine.grade_label)} locale={locale} />;
+    }
+    redirect(`/belajar/${tugas}/hasil`);
+  }
 
   return (
     <PermukaanAsesmen
       penugasan={state.post_assignment}
-      sesi={sekaliLagi ? null : state.post_session}
+      sesi={sekaliLagi || ulang ? null : state.post_session}
       locale={locale}
       eyebrow={namaBab(mine.subject, mine.title, mine.grade_label)}
       kembali={{ href: `/belajar/${tugas}`, key: "cycle.title" }}

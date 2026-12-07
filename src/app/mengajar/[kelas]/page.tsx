@@ -21,6 +21,7 @@ import { alamatCatatan } from "@/lib/pengembangan-kontrak";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolah } from "@/lib/zona-sekolah";
+import { judulAsesmen } from "@/lib/judul-asesmen";
 import { supabaseServer } from "@/lib/supabase/server";
 import Ikon from "@/components/Ikon";
 
@@ -191,7 +192,7 @@ export default async function Kelas({
             <div className="pin-list">
               {buka.map((b) => (
                 <div key={b.id} className="pin-row">
-                  <span className="pin-title">{b.judul}</span>
+                  <span className="pin-title">{judulAsesmen(b, locale, zona)}</span>
                   <span className="pin-rowmeta">
                     {b.ditutup ? <span>{tanggal(b.ditutup, "hari", locale, zona)}</span> : null}
                     <span>

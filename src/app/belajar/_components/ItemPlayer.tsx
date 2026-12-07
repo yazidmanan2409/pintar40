@@ -35,7 +35,7 @@ import { TeksBaris } from "@/components/teks/Teks";
 import { belumDisimpan, sameAnswer, soalAwal, type Answer, type Entry } from "@/lib/kumpulkan";
 import { ALAMAT_PERIKSA, dijawabDiHalaman, jedaAwal, jedaBantuan, periksaSaatLuring } from "@/lib/bantuan-terjadwal";
 import AlasanNonaktif from "@/components/AlasanNonaktif";
-import { KUNCI_AKHIR_PEMAIN, akhirDariGalat, akhirDariKeadaan, type AkhirPemain, type PengerjaanSaya } from "@/lib/pengerjaan-kontrak";
+import { KUNCI_AKHIR_PEMAIN, akhirDariGalat, akhirDariKeadaan, kalimatSisaJadwal, kunciLewat, perluSisaLima, selisihJam, type AkhirPemain, type PengerjaanSaya } from "@/lib/pengerjaan-kontrak";
 
 export type ItemPlayerProps = {
   sessionId: string;
@@ -57,6 +57,12 @@ export type ItemPlayerProps = {
   /** The assessment's hesitation window in seconds, from the server (session_state); null: it offers no help. */
   assistanceWindow: number | null;
   finishHref: string;
+  /** AR-C row 3, Sharon 10:57Z (2): the route's own server read of pengerjaan_saya, and whether that read already finds the
+   * sitting past its deadline, so a player opened directly in the window is locked from its first paint */
+  lewatAwal?: boolean;
+  keadaanAwal?: PengerjaanSaya | null;
+  /** Sharon C-R3-G3: the route's request time, the first server now the player's clock is judged against */
+  kiniServer?: number;
   /** J6.14 (STU-20): the reader's language for the player's own words; questions and options are never translated. */
   locale: Locale;
   actions: {
@@ -77,7 +83,7 @@ export type ItemPlayerProps = {
     finishSession: (sessionId: string, manifest: Record<string, number>) =>
       Promise<{ ok: true; resultId: string } | { ok: false; code: string | null; detail: string | null }>;
     /** A1 (A1-R1): how the sitting stands now, as the database tells its learner (pengerjaan_saya); never a reason. */
-    keadaanSesi?: (sessionId: string) => Promise<{ ok: true; keadaan: PengerjaanSaya } | { ok: false }>;
+    keadaanSesi?: (sessionId: string) => Promise<{ ok: true; keadaan: PengerjaanSaya; sekarang?: number } | { ok: false }>;
   };
 };
 
@@ -218,17 +224,39 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   // take focus. The first answer only records the deadline, so nothing is announced for time added before the page opened.
   const tenggat = useRef<string | null | undefined>(undefined);
   const [tambahan, setTambahan] = useState<number | null>(null);
+  // AR-C row 4 (ARC-KATA §9, L-47): the deadline and the hold as the database last told them, the time left drawn from
+  // them, and the one five-minute notice (never on a held sitting, never twice)
+  const [jamSesi, setJamSesi] = useState<Pick<PengerjaanSaya, "tenggat" | "ditahan" | "berbatas_waktu"> | null>(
+    () => props.keadaanAwal ? { tenggat: props.keadaanAwal.tenggat, ditahan: props.keadaanAwal.ditahan, berbatas_waktu: props.keadaanAwal.berbatas_waktu } : null);
+  const [sisaJadwal, setSisaJadwal] = useState<string | null>(null);
+  const [sisaLima, setSisaLima] = useState(false);
+  const limaSudah = useRef(false);
+  // Daisy R4-B (fad449d8): a held sitting accepts no answer, hand-in or pause (PR170 SITTING_FROZEN,
+  // pengerjaan_gerbang 20270121220000:139, Sharon 07:14Z), so it must not look answerable: one lock for an ended or a held sitting; the next read that finds it resumed unlocks it
+  const ditahan = jamSesi?.ditahan === true;
+  // Sharon C-R3-G1 (10:46Z): from the server's deadline (tenggat, with restored stop time) the sitting takes no new answer
+  // here: nothing is answerable and no time left is said; what was answered before it and is still queued still sends
+  // (the outbox below is not gated by this). The closer's ending, read by the same polling, then takes over.
+  // Sharon C-R3-G3 (11:23Z): the lock is the deadline it was taken at (kunciLewat), judged on the SERVER's clock: device
+  // time plus selisih (from the route's request time, then every keadaanSesi read); only a moved deadline lifts it
+  const [kunci, setKunci] = useState<string | null>(props.lewatAwal === true ? (props.keadaanAwal?.tenggat ?? null) : null);
+  const selisih = useRef(0);
+  const lewat = kunci !== null && !!jamSesi?.tenggat && !ditahan && !diakhiri && !lain;
   const periksaKeadaan = useCallback(async () => {
     if (!actions.keadaanSesi) return;
     let r: Awaited<ReturnType<NonNullable<typeof actions.keadaanSesi>>>;
+    const t0 = Date.now();
     try { r = await actions.keadaanSesi(sessionId); } catch { return; }
+    const t1 = Date.now();
     if (!r.ok) return;
+    if (typeof r.sekarang === "number") selisih.current = selisihJam(r.sekarang, t0, t1);
     const a = akhirDariKeadaan(r.keadaan);
     if (a) { akhiri(a); return; }
     if (r.keadaan.di_sesi_ini === false) { setLain(true); return; }
     const baru = r.keadaan.tenggat, lama = tenggat.current;
     if (lama && baru && Date.parse(baru) > Date.parse(lama)) setTambahan(Math.round((Date.parse(baru) - Date.parse(lama)) / 60_000));
     tenggat.current = baru;
+    setJamSesi({ tenggat: baru, ditahan: r.keadaan.ditahan, berbatas_waktu: r.keadaan.berbatas_waktu });
   }, [actions, akhiri, sessionId]);
   useEffect(() => {
     if (diakhiri || lain) return;
@@ -553,6 +581,32 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     return () => window.clearInterval(timer);
   }, [formal, paused, props.startedAt]);
 
+  // AR-C row 4 (ARC-KATA §9): with a deadline the clock says the time left (rounded down) in place of the elapsed time,
+  // and at five minutes one quiet notice; the server still owns the deadline, this is display
+  useEffect(() => {
+    if (diakhiri || lain || !jamSesi?.tenggat || jamSesi.ditahan) return;
+    const tick = () => {
+      setSisaJadwal(kalimatSisaJadwal(jamSesi.tenggat, Date.now() + selisih.current, props.locale));
+      if (perluSisaLima(jamSesi, Date.now() + selisih.current, limaSudah.current)) { limaSudah.current = true; setSisaLima(true); }
+    };
+    tick();
+    const timer = window.setInterval(tick, 1000);
+    return () => window.clearInterval(timer);
+  }, [diakhiri, lain, jamSesi, props.locale]);
+
+  // Sharon C-R3-G3: the first server now is the route's request time (a mount effect: the device clock is read here, not in render)
+  useEffect(() => {
+    if (typeof props.kiniServer === "number") { const t = Date.now(); selisih.current = selisihJam(props.kiniServer, t, t); }
+  }, [props.kiniServer]);
+  // Sharon C-R3-G1, G3: the past-deadline lock, on the same second as the clock; the server's tenggat, the server's time
+  useEffect(() => {
+    if (diakhiri || lain || !jamSesi?.tenggat || jamSesi.ditahan) return;
+    const tick = () => setKunci((lama) => kunciLewat(lama, jamSesi, Date.now() + selisih.current));
+    tick();
+    const timer = window.setInterval(tick, 1000);
+    return () => window.clearInterval(timer);
+  }, [diakhiri, lain, jamSesi]);
+
   const answerOf = (entry: PaperEntry): Answer | undefined =>
     draft[entry.presentedItemId] ?? accepted[entry.presentedItemId];
 
@@ -590,6 +644,8 @@ export default function ItemPlayer(props: ItemPlayerProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!current || diakhiri) return;
+      if (ditahan) return;
+      if (lewat) return;
       const target = e.target as HTMLElement | null;
       if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
       // Daisy (bcecb425, A1; WCAG 2.1.1): Enter belongs to the control that has focus (an answer, «Selesaikan», a
@@ -606,7 +662,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [choose, current, diakhiri, go, index]);
+  }, [choose, current, diakhiri, ditahan, go, index, lewat]);
 
   if (!current) return null;
   // A3 (Daisy §1, §4 (c), §5): the old session's neutral panel, in place of the question area. Not an error colour and
@@ -627,6 +683,8 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       ? (chosen as { posisi: number[] }).posisi.includes(posisi)
       : (chosen as { posisi: number } | undefined)?.posisi === posisi;
   const committed = sameAnswer(accepted[current.presentedItemId], chosen ?? { posisi: -1 });
+  // L-165: the disabled-answer hint follows the item type («Pilih semua …» is never told «Pilih satu»)
+  const banyak = current.item.item_type === "MCQ_MULTI";
   const jumlahDijawab = paper.filter((p) => accepted[p.presentedItemId]).length;
 
   const itemId = current.presentedItemId;
@@ -648,7 +706,28 @@ export default function ItemPlayer(props: ItemPlayerProps) {
     <div className="pin-player">
       {/* ---------------------------------------------------------- chrome */}
       <div className="pin-soalbar">
-        {formal ? (
+        {/* Daisy (a533ba7a): a held sitting shows its held state, never a running count */}
+        {formal && jamSesi?.ditahan ? (
+          <span className="pin-time" aria-live="off" data-sisa-ditahan="">
+            {kata("siklus.kartu.ditahan")} <Link className="pin-tautan" href="/belajar" data-ditahan-kembali="">{kata("tolak.kembali")}</Link>
+          </span>
+        ) : lewat && !diakhiri ? (
+          // Daisy c9c4d17f: while answers made before the deadline are still sending, that alone (no link); then the
+          // time-up line with «Kembali ke Belajar» (Daisy R3-D), as a held sitting does
+          pending > 0 ? (
+            <span className="pin-time" role="status" data-tenggat-lewat="kirim">{kata("pengerjaan.waktu_habis_kirim")}</span>
+          ) : (
+          <span className="pin-time" role="status" data-tenggat-lewat="">
+            {kata("pengerjaan.waktu_habis")} <Link className="pin-tautan" href="/belajar" data-tenggat-lewat-kembali="">{kata("tolak.kembali")}</Link>
+          </span>
+          )
+        ) : formal && sisaJadwal ? (
+          // Daisy R4-A: the five-minute notice directly under the time left, on its own quiet line
+          <span className="pin-jam">
+            <span className="pin-time" aria-live="off" data-sisa-jadwal="">{sisaJadwal}</span>
+            {sisaLima && !diakhiri ? <p className="pin-meta" role="status" data-sisa-lima="">{kata("pengerjaan.sisa_lima")}</p> : null}
+          </span>
+        ) : formal ? (
           <span className="pin-time" aria-live="off">
             {kata("posttest.elapsed")} {String(Math.floor(elapsed / 60)).padStart(2, "0")}:
             {String(elapsed % 60).padStart(2, "0")}
@@ -664,11 +743,12 @@ export default function ItemPlayer(props: ItemPlayerProps) {
             ))}
           </span>
         )}
+        {/* Daisy R3-E (c1d2907e): the offline note has its own full-width row under the status line, never beside the buttons */}
+        {!online ? <p className="pin-luring pin-baris-penuh" role="status" data-luring="">{kata("sync.offline")}</p> : null}
         <span className="pin-sbchrome">
-          {!online && <span className="pin-luring">{kata("sync.offline")}</span>}
           {online && pending > 0 && <span className="pin-meta">{kata("sync.pending")}</span>}
           {formal && allowsPause && (
-            <button disabled={diakhiri}
+            <button disabled={diakhiri || ditahan || lewat}
               type="button"
               onClick={async () => {
                 // the server decides; the screen follows what it said
@@ -685,7 +765,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
             </button>
           )}
           {formal && (
-            <button disabled={diakhiri} type="button" onClick={() => setNavOpen((o) => !o)}
+            <button disabled={diakhiri || ditahan || lewat} type="button" onClick={() => setNavOpen((o) => !o)}
               className="pin-btn">
               {kata("posttest.navigator")}
             </button>
@@ -697,7 +777,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         <ol className="pin-daftar">
           {paper.map((p, i) => (
             <li key={p.presentedItemId}>
-              <button disabled={diakhiri} type="button" onClick={() => go(i)}
+              <button disabled={diakhiri || ditahan || lewat} type="button" onClick={() => go(i)}
                 className={`pin-num-btn${accepted[p.presentedItemId] ? " pin-ans" : ""}${flagged[p.presentedItemId] ? " pin-flag" : ""}${i === index ? " pin-at" : ""}`}
                 aria-label={`${i + 1} — ${accepted[p.presentedItemId] ? kata("posttest.answered") : kata("posttest.unanswered")}`}>
                 {i + 1}
@@ -723,7 +803,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
             <ul className="pin-opsi">
               {current.item.opsi.map((o) => (
                 <li key={o.posisi}>
-                  <button disabled={diakhiri}
+                  <button disabled={diakhiri || ditahan || lewat}
                     type="button"
                     onClick={() => choose(o.posisi)}
                     aria-pressed={selected(o.posisi)}
@@ -744,14 +824,14 @@ export default function ItemPlayer(props: ItemPlayerProps) {
               <div className="pin-actions">
                 <button
                   type="button"
-                  disabled={diakhiri || !chosen || committed}
+                  disabled={diakhiri || ditahan || lewat || !chosen || committed}
                   aria-describedby={!chosen && !committed ? "jawab-alasan" : undefined}
                   onClick={() => chosen && void send(current, chosen)}
                   className="pin-btn pin-primary"
                 >
                   {committed ? kata("posttest.confirmed") : kata("posttest.confirm")}
                 </button>
-                <button disabled={diakhiri}
+                <button disabled={diakhiri || ditahan || lewat}
                   type="button"
                   onClick={() => setFlagged((f) => ({ ...f, [current.presentedItemId]: !f[current.presentedItemId] }))}
                   className="pin-btn"
@@ -760,8 +840,8 @@ export default function ItemPlayer(props: ItemPlayerProps) {
                 </button>
               </div>
             )}
-            {/* E3 #4: the answer button, disabled before a choice, says why */}
-            {formal && !chosen && !committed ? <AlasanNonaktif id="jawab-alasan">{kata("alasan.nonaktif.jawab")}</AlasanNonaktif> : null}
+            {/* E3 #4: the answer button, disabled before a choice, says why; a locked player asks for nothing (Daisy R4-F) */}
+            {formal && !chosen && !committed && !diakhiri && !ditahan && !lewat ? (banyak ? <AlasanNonaktif id="jawab-alasan">{kata("pengerjaan.pilih_dulu_banyak")}</AlasanNonaktif> : <AlasanNonaktif id="jawab-alasan">{kata("alasan.nonaktif.jawab")}</AlasanNonaktif>) : null}
             {/* W3.10 (J4Murid): after a saved answer, how many are answered, in words («Sudah dijawab: 7 dari 10.») */}
             {formal && (
               <p className="pin-meta" role="status" data-dijawab="">
@@ -785,12 +865,12 @@ export default function ItemPlayer(props: ItemPlayerProps) {
               ))}
               <div className="pin-actions">
                 {state.nextLevel !== null && (
-                  <button disabled={diakhiri} type="button" onClick={() => void openLevel(state.nextLevel as number)}
+                  <button disabled={diakhiri || ditahan || lewat} type="button" onClick={() => void openLevel(state.nextLevel as number)}
                     className="pin-btn">
                     {opened.length === 0 ? kata(stageKey(stage)) : kata("assist.more")}
                   </button>
                 )}
-                <button disabled={diakhiri} type="button"
+                <button disabled={diakhiri || ditahan || lewat} type="button"
                   onClick={() => { ditutup.current.add(itemId); void actions.dismissAssistance(itemId); setAssist(null); }}
                   className="pin-btn pin-quiet">
                   {kata("assist.close")}
@@ -818,30 +898,30 @@ export default function ItemPlayer(props: ItemPlayerProps) {
         <div className="pin-pending" role="group" aria-labelledby="kumpulkan-tanya">
           <p id="kumpulkan-tanya">{kata("posttest.submit_confirm")}</p>
           <div className="pin-actions">
-            <button type="button" onClick={() => void finish()} disabled={diakhiri || finishing}
+            <button type="button" onClick={() => void finish()} disabled={diakhiri || ditahan || lewat || finishing}
               className="pin-btn pin-primary">
               {kata("posttest.submit")}
             </button>
             {/* the button that asked is gone: focus lands on the safe answer, so the question is read out */}
-            <button disabled={diakhiri} type="button" onClick={() => { balikKumpulkan.current = true; setAsking(false); }} className="pin-btn" autoFocus>
+            <button disabled={diakhiri || ditahan || lewat} type="button" onClick={() => { balikKumpulkan.current = true; setAsking(false); }} className="pin-btn" autoFocus>
               {kata("komitmen.kembali")}
             </button>
           </div>
         </div>
       )}
       <nav className="pin-actions pin-between">
-        <button type="button" onClick={() => go(index - 1)} disabled={diakhiri || index === 0}
+        <button type="button" onClick={() => go(index - 1)} disabled={diakhiri || ditahan || lewat || index === 0}
           className="pin-btn">
           {kata(formal ? "pretest.back" : "pretest.back")}
         </button>
         {index < paper.length - 1 ? (
-          <button disabled={diakhiri} type="button" onClick={() => go(index + 1)}
+          <button disabled={diakhiri || ditahan || lewat} type="button" onClick={() => go(index + 1)}
             className="pin-btn pin-primary">
             {kata("pretest.next")}
           </button>
         ) : formal ? (
           !asking && (
-            <button disabled={diakhiri} ref={kumpulkan} type="button" onClick={() => { setNotice(null); setAsking(true); }}
+            <button disabled={diakhiri || ditahan || lewat} ref={kumpulkan} type="button" onClick={() => { setNotice(null); setAsking(true); }}
               className="pin-btn pin-primary">
               {kata("posttest.submit")}
             </button>
@@ -850,7 +930,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
           <button
             type="button"
             onClick={() => void finish()}
-            disabled={diakhiri || finishing}
+            disabled={diakhiri || ditahan || lewat || finishing}
             className="pin-btn pin-primary"
           >
             {kata("pretest.finish")}

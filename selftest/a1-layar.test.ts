@@ -482,7 +482,8 @@ rollback;
         ["atur.minta.sertifikat", "educator", "Karena Uji Penguasaan dapat menghasilkan sertifikat, kesempatan ini perlu disetujui orang lain."],
         ["atur.minta.tombol", "educator", "Kirim permintaan"],
         ["atur.minta.ok", "educator", "Permintaan dikirim, menunggu persetujuan."],
-        ["atur.lanjut.arti", "educator", "Murid melanjutkan dengan sisa waktu yang tersimpan, {n} menit. Waktu tidak ditambah."],
+        // RESTATED (AR-C row 4, Daisy's §9, 1c53d5a3): time left in human units, {durasi} from format.sisa
+        ["atur.lanjut.arti", "educator", "Murid melanjutkan dengan sisa waktu yang tersimpan, {durasi}. Waktu tidak ditambah."],
         ["jadwal.buka", "educator", "Ubah jadwal"],
         ["jadwal.catatan", "educator", "Murid yang sedang mengerjakan tetap memakai batas waktunya sendiri."],
         ["pengerjaan.galat.sitting_already_ended", "educator", "Sesi ini sudah berakhir sebelum perubahan Anda disimpan. Tidak ada yang diubah."],
@@ -498,7 +499,7 @@ rollback;
         ["sync.waktu_ditambah", "learner", "Waktu Anda ditambah {n} menit."],
         ["sync.waktu_habis", "learner", "Waktu habis. Jawaban yang sudah tersimpan sudah dinilai."],
         ["siklus.kartu.ditahan", "learner", "Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya."],
-        ["sync.lanjut_sisa", "learner", "Lanjutkan · sisa {n} menit"],
+        ["sync.lanjut_sisa", "learner", "Lanjutkan · sisa {durasi}"],
         ["siklus.kartu.tidak_dihitung", "learner", "Asesmen ini tidak dihitung dan tidak memakai kesempatan Anda. Jawaban yang sudah tersimpan tetap ada."],
         ["siklus.kartu.sekali_lagi", "learner", "{instrumen} dapat dikerjakan sekali lagi."],
       ];
@@ -528,13 +529,19 @@ rollback;
         person_id: "p", nama: "Murid", sesi_id: "s", jumlah_sesi: 1, keadaan: "OPEN", status: "IN_PROGRESS", mulai: "2026-11-12T02:05:00Z", tenggat: "2026-11-12T03:00:00Z",
         sisa_detik: 725, diperpanjang: 0, ditahan_sejak: null, sisa_ditahan_detik: null, murid_aktif: true, berakhir_pada: null, dihitung: true, percobaan_terpakai: 1,
         batas_percobaan: 1, percobaan_diizinkan: false, izin_belum_dipakai: false, permintaan_id: null, permintaan_status: null, permintaan_pada: null, permintaan_alasan: null,
-        permintaan_oleh_saya: null, keputusan_pada: null, keputusan_alasan: null, ...x,
+        permintaan_oleh_saya: null, keputusan_pada: null, keputusan_alasan: null,
+        // AR-C row 4 (L-119, Sharon's Q2.2): the open sitting here is TIMED; extra time keys on berbatas_waktu, never on tenggat
+        // RESTATED (AR-C L-166, 322; Sharon D322-1): the list now says whether a pass is in force, and «minta» is offered
+        // only on false; these rows are a learner with no pass, read by her teacher (ARC-L1667 pins true and null)
+        berbatas_waktu: true, lulus_berlaku: false, ...x,
       });
       const sama = (x: Partial<BarisPengerjaan>, harap: string[], apa: string) =>
         c.expect(JSON.stringify(tindakanUntuk(b(x))) === JSON.stringify(harap), `${apa}: offered ${JSON.stringify(tindakanUntuk(b(x)))}; expected ${JSON.stringify(harap)}`);
       sama({}, ["waktu", "akhiri"], "an open sitting");
       sama({ tenggat: null, sisa_detik: null }, ["akhiri"], "an open sitting with no deadline");
       sama({ diperpanjang: 3 }, ["akhiri"], "an open sitting extended three times");
+      // AR-C row 4 (L-119): an untimed open sitting has a tenggat (the schedule's close) and is still offered no extra time
+      sama({ berbatas_waktu: false }, ["akhiri"], "an untimed open sitting (a tenggat from the schedule's close)");
       sama({ keadaan: "NOT_STARTED", sesi_id: null, status: null }, [], "a learner who has not started");
       sama({ keadaan: "FROZEN", murid_aktif: false }, [], "a held sitting while the account is suspended");
       sama({ keadaan: "FROZEN", murid_aktif: true }, ["lanjut", "tutup"], "a held sitting once the learner is reinstated");
@@ -1005,8 +1012,10 @@ rollback;
         c.expect(k6.length > 0 && !/sekali lagi|ditolak|belum perlu/i.test(kata(k6)) && reasonFree(k6), `after a decline the card reads: ${kata(k6).slice(0, 300)}`);
         sebagaiEmail(GURU.identitas, `select public.minta_percobaan(${lit(s2)}, 'uji A1: diminta sekali lagi')`);
         sebagaiEmail(KADEP.identitas, `select public.putuskan_percobaan(${lit(menunggu())}, true, null)`);
+        // restated for AR-C row 3 (Daisy, ARC-KATA «Row 3 questions», 49c0c4b2): an approval offers its instrument's own
+        // action, «Mulai Pemetaan Awal», never a bare «Mulai»
         const k7 = await kartu();
-        c.expect(k7.length > 0 && k7.every((k) => teks(k).includes("Pemetaan Awal dapat dikerjakan sekali lagi.") && new RegExp(`href="/belajar/${d.la}/pemetaan"[^>]*>Mulai<`).test(k.replace(/<!-- -->/g, ""))) && reasonFree(k7),
+        c.expect(k7.length > 0 && k7.every((k) => teks(k).includes("Pemetaan Awal dapat dikerjakan sekali lagi.") && new RegExp(`href="/belajar/${d.la}/pemetaan"[^>]*>Mulai Pemetaan Awal<`).test(k.replace(/<!-- -->/g, ""))) && reasonFree(k7),
           `after an approval the card reads: ${kata(k7).slice(0, 300)}`);
         const hs = await (await murid.halaman(`/belajar/${d.la}/pemetaan`)).text();
         c.expect(rapi(hs).includes('name="penugasan"'), "the granted attempt's orientation is not offered at the instrument's address (it leads to the map of the finished sitting)");

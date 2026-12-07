@@ -1,0 +1,96 @@
+{
+  "perjalanan": "row5-hana-lulus",
+  "nama": "AR-C row 5 · hana-lulus",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "AR-C row 5 · hana-lulus"
+  ],
+  "mulai": "2026-12-01T20:26:59.617Z",
+  "langkah": [
+    {
+      "id": "R1",
+      "judul": "sign in",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/belajar",
+      "ms": 2129
+    },
+    {
+      "id": "R2",
+      "judul": "bab",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-bab"
+      ],
+      "amatan": [],
+      "data": {
+        "saran_penguasaan": false,
+        "saran_pemetaan": false,
+        "sudah_kuat": false,
+        "baca_kode": [],
+        "eyebrow": []
+      },
+      "tab": 0,
+      "url": "/belajar/dd73b1b7-f730-40ab-91d3-42cc67f219cf",
+      "ms": 1139
+    },
+    {
+      "id": "R3",
+      "judul": "peta",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-peta"
+      ],
+      "amatan": [],
+      "data": {
+        "saran_penguasaan": false,
+        "saran_pemetaan": false,
+        "sudah_kuat": false,
+        "baca_kode": [],
+        "eyebrow": []
+      },
+      "tab": 0,
+      "url": "/belajar/dd73b1b7-f730-40ab-91d3-42cc67f219cf/peta",
+      "ms": 1109
+    },
+    {
+      "id": "R4",
+      "judul": "hasil",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-hasil"
+      ],
+      "amatan": [],
+      "data": {
+        "saran_penguasaan": false,
+        "saran_pemetaan": false,
+        "sudah_kuat": false,
+        "baca_kode": [],
+        "eyebrow": []
+      },
+      "tab": 0,
+      "url": "/belajar/dd73b1b7-f730-40ab-91d3-42cc67f219cf/hasil",
+      "ms": 1151
+    },
+    {
+      "id": "R5",
+      "judul": "sign out",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/",
+      "ms": 229
+    }
+  ],
+  "selesai": "2026-12-01T20:27:05.374Z",
+  "sampai_akhir": true
+}

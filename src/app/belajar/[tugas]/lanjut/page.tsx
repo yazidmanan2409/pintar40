@@ -6,11 +6,12 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
-import { ketuntasan, posisi, peringkat, statusKey, type Kandidat } from "@/lib/siklus";
+import { putusan, posisi, peringkat, statusKey, sesiTerbuka, habisBoleh, kalimatKesempatan, teksKesempatan, type Kandidat } from "@/lib/siklus";
 import { rendersCredential, type CertificateStatus } from "@/lib/sertifikat-kontrak";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { kesempatanSaya, ulangDalamBatas } from "@/lib/pengerjaan";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/lanjut");
 
@@ -43,13 +44,21 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
   const mine = await tugasSaya(db, tugas, { daftar: semua });
 
   const state = await engine.cycleState(db, tugas);
-  if (!state.post_session || state.post_status !== "FINALIZED") notFound();
+  if (!state.post_in_force) notFound();
+  // ARC-KATA §5 (L-56, L-57): an approved further attempt that waits is offered here too (percobaan_saya)
+  const disetujui = state.post_assignment && state.post_session === state.post_in_force ? await kesempatanSaya(state.post_assignment).catch(() => false) : false;
 
-  // The certificate for the session just finished, if one exists yet; and (D-085 M3) whether its target was met.
+  // The certificate for the session just finished, if one exists yet; and (D-085 M3) whether its target was met, in the
+  // one verdict word its bersertifikasi takes (AR-C, ARC-KATA §1).
   const [sertifikat, target] = await Promise.all([
-    engine.myCertificate(db, state.post_session),
-    engine.outcome(db, state.post_session).then(ketuntasan).catch(() => null),
+    engine.myCertificate(db, state.post_in_force),
+    engine.outcome(db, state.post_in_force).then(putusan).catch(() => null),
   ]);
+
+  // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer
+  const ulangBatas = !disetujui ? await ulangDalamBatas(state, { sekaliLagi: false, putusan: target }).catch(() => null) : null;
+  // Daisy (ARC-KATA): «Kesempatan ke-{n} dari {batas} dapat dikerjakan.», then «Mulai», then what to read again
+  const kalimatUlang = kalimatKesempatan(teksKesempatan(s), ulangBatas, (x) => format.number(x, locale));
 
   // What else is genuinely mid-cycle, ranked the same way the home ranks it.
   const lain = await Promise.all(
@@ -63,10 +72,8 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
         return {
           tugas: a,
           posisi: posisi(st, ls),
-          berjalan: Boolean(
-            (st.post_session && st.post_status !== "FINALIZED") ||
-              (st.pre_session && st.pre_status !== "FINALIZED"),
-          ),
+          // the database's own open set (sesiTerbuka; Sharon 08:44Z), never «not finalised»
+          berjalan: Boolean((st.post_session && sesiTerbuka(st.post_status)) || (st.pre_session && sesiTerbuka(st.pre_status))),
         };
       }),
   );
@@ -76,7 +83,8 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
   const terbuka = await engine.openAssessments(db);
 
   const adaSesuatu =
-    (sertifikat && rendersCredential(sertifikat.status as CertificateStatus)) || berjalan.length > 0 || terbuka.length > 0;
+    // §5 (Bob 08:49Z): an approved retake waits, so «Tidak ada lagi yang menunggu» is never said under it
+    disetujui || ulangBatas || (sertifikat && rendersCredential(sertifikat.status as CertificateStatus)) || berjalan.length > 0 || terbuka.length > 0;
 
   return (
     <>
@@ -91,12 +99,41 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
           {adaSesuatu ? <p className="pin-intro">{s("siklus.terbuka_kini")}</p> : null}
         </div>
 
+        {disetujui ? (
+          <div className="pin-actions" data-ulang-disetujui="">
+            <p>{s("hasil.ulang_disetujui")}</p>
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+            {/* Daisy R3-B (02dfed5f): the parts to review stay one step away, as a secondary link */}
+            <Link className="pin-tautan" href={`/belajar/${tugas}/hasil#ulang`} data-lihat-ulang="">{s("siklus.target.lihat_ulang")}</Link>
+          </div>
+        ) : null}
+
+        {ulangBatas ? (
+          <div className="pin-actions" data-ulang-dalam-batas="">
+            {kalimatUlang ? <p data-kesempatan="">{kalimatUlang}</p> : null}
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+            <Link className="pin-tautan" href={`/belajar/${tugas}/hasil#ulang`}>{s("siklus.target.lihat_ulang")}</Link>
+          </div>
+        ) : null}
+
         {/* M3 (W4): a learner below the target is never told only that everything is done */}
-        {target === "BELUM" ? (
+        {/* Daisy R3-B: while a retake is approved «sudah selesai» is false, so the verdict card stays on the result page only;
+            Daisy 23:15Z F1: the same while a retake is on offer within the limit (ulangBatas), where the offer block says the rest */}
+        {!disetujui && !ulangBatas && (target === "BELUM" || target === "BELUM_CAPAI") ? (
           <div className="pin-banner pin-attention pin-target" role="status" data-target="belum">
             <Ikon nama="triangle-alert" />
-            <p><strong>{s("hasil.target.belum")}</strong> {s("siklus.target.lanjut_belum")}</p>
+            {/* Daisy (6109798e): the verdict word says which; the sentence after it is the same for both kinds */}
+            <p><strong>{s(target === "BELUM" ? "hasil.belum_lulus" : "hasil.target.belum")}</strong> {s("siklus.target.lanjut_belum")}</p>
             <p><Link href={`/belajar/${tugas}/hasil#ulang`}>{s("siklus.target.lihat_ulang")}</Link></p>
+          </div>
+        ) : null}
+
+        {/* AR-C row 5b (C-R5-1; Sharon D5B-1, Daisy's words): a sitting the record does not count says so, neutrally, and
+            never «Belum lulus»; putusan() gives the state, never a verdict */}
+        {target === "TIDAK_DIHITUNG" || target === "TANPA_HASIL_RESMI" ? (
+          <div className="pin-banner pin-target" role="status" data-keadaan={target}>
+            <Ikon nama="info" />
+            <p><strong>{s(`siklus.putusan.${target}`)}</strong> {s(target === "TIDAK_DIHITUNG" ? "hasil.tidak_dihitung_arti" : "hasil.tanpa_hasil_resmi_arti")}</p>
           </div>
         ) : null}
 
@@ -145,15 +182,16 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
               </div>
             ))}
           </div>
-        ) : (
-          /* THE HONEST END. This state is designed, not an empty page. */
+        ) : habisBoleh(adaSesuatu, target) ? (
+          /* THE HONEST END. This state is designed, not an empty page. AR-C row 5b, Daisy R5-D: never beside a sitting
+             the record does not count; its notice above is the whole page then */
           <section className="pin-sec">
             <h2>{s("siklus.habis.judul")}</h2>
             <div className="pin-tugas">
               <span className="pin-tstatus">{s("siklus.habis.isi")}</span>
             </div>
           </section>
-        )}
+        ) : null}
 
         <KakiPintar />
       </main>

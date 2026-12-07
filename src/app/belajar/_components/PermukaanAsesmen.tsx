@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { menitTersisa } from "@/lib/pengerjaan-tampil";
-import { t, type HleEvent, type Locale } from "@/lib/hle";
+import { detikTersisa } from "@/lib/pengerjaan-tampil";
+import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import { supabaseServer } from "@/lib/supabase/server";
 import * as engine from "@/lib/assessment-engine";
 import * as actions from "../actions";
@@ -17,8 +17,9 @@ import { zonaSimpulBanyak } from "@/lib/zona-sekolah";
 import ItemPlayer from "./ItemPlayer";
 import LanjutkanDiSini from "./LanjutkanDiSini";
 import BarisLanjut from "./BarisLanjut";
-import { pengerjaanSaya } from "@/lib/pengerjaan";
+import { kiniPermintaan, pengerjaanSaya } from "@/lib/pengerjaan";
 import { arahTolakMulai } from "@/lib/pemeliharaan-kontrak";
+import { lewatTenggat } from "@/lib/pengerjaan-kontrak";
 
 /**
  * ONE ASSESSMENT EXPERIENCE, THREE WAYS IN.
@@ -121,7 +122,7 @@ export default async function PermukaanAsesmen({
   // ---------------------------------------------------------- D. orientation
   if (!sesi) {
     // W2.16 (DAISY-35 item 2): a refusal here speaks to the reader's own context (the roles are read once per request)
-    const [orientasi, persona, zona] = await Promise.all([
+    const [orientasi, persona, zona, kini] = await Promise.all([
       engine.orientation(db, penugasan),
       peranSaya().then(personaPembelajaran),
       // the owner's ruling (10 Nov): the assessment's school's clock; the orientation names no school, so the class the
@@ -132,6 +133,8 @@ export default async function PermukaanAsesmen({
           return (await zonaSimpulBanyak(db, [node]))(node);
         })
         .catch(() => "Asia/Jakarta"),
+      // AR-C row 4 (Sharon's Q2.1): the request's instant, for «still open» and the time left
+      kiniPermintaan(),
     ]);
     if (!orientasi) {
       return <HalamanPenolakan locale={locale} persona={persona} backHref={kembali.href} backKey={kembali.key}
@@ -163,6 +166,8 @@ export default async function PermukaanAsesmen({
             orientasi={orientasi}
             locale={locale}
             zona={zona}
+            tidakDihitung={tidakDihitung}
+            kini={kini}
             mode={mode}
             eyebrow={eyebrow}
             judul={nama}
@@ -196,6 +201,8 @@ export default async function PermukaanAsesmen({
     engine.answersSoFar(db, sesi),
     engine.sessionState(db, sesi),
   ]);
+  // Sharon 10:57Z (2): the request's own time, read as the rest of this page reads it, for the player's first-paint lock
+  const kiniPemain = await kiniPermintaan();
 
   const accepted: Record<string, { posisi: number } | { posisi: number[] }> = {};
   const seqs: Record<string, number> = {};
@@ -214,7 +221,7 @@ export default async function PermukaanAsesmen({
         {keadaan?.dilepas_henti ? (
           <p className="pin-mm" role="status" data-dilepas-henti="">
             {keadaan.tenggat
-              ? s("pengerjaan.dilepas_henti").replace("{n}", String(menitTersisa(keadaan.tenggat)))
+              ? s("pengerjaan.dilepas_henti").replace("{durasi}", format.sisa(detikTersisa(keadaan.tenggat), locale))
               : s("pengerjaan.dilepas_henti_tanpa")}
           </p>
         ) : null}
@@ -232,6 +239,9 @@ export default async function PermukaanAsesmen({
           startedAt={session?.started_at ?? null}
           assistanceWindow={session?.hesitation_window_seconds ?? null}
           finishHref={selesaiHref}
+          lewatAwal={lewatTenggat(keadaan, kiniPemain)}
+          keadaanAwal={keadaan}
+          kiniServer={kiniPemain}
           locale={locale}
           actions={actions}
         />

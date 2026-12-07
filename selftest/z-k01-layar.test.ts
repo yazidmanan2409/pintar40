@@ -44,18 +44,25 @@ export const KATA_Z3A: Array<[string, string, string]> = [
   ["hasil.target.belum_gerbang",
     "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada guru Anda langkah berikutnya.",
     "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your teacher about the next step."],
-  ["mengajar.murid1.gerbang", "belum mencapai target: soal penting belum tepat · target {p}", "target not reached: an important question is not right yet · target {p}"],
-  ["mengajar.murid1.gerbang_tak_diketahui", "belum dapat disimpulkan apakah target tercapai · target {p}", "whether the target is reached cannot be concluded yet · target {p}"],
+  // RESTATED (AR-C, Daisy's ARC-KATA §1, 7df0b1ce): one verdict word per bersertifikasi; «tercapai» as a verdict is retired
+  // RESTATED (AR-C row 2, Daisy's fix 2, ARC-KATA «Row 2 fix 2» 0761b26e): the verdict word moves to mengajar.baris.putusan;
+  // these become the reason on its own line (~~«Belum lulus · soal penting belum tepat (target {p})»~~,
+  // ~~«Belum dapat ditentukan (target {p})»~~)
+  ["mengajar.murid1.gerbang", "Soal penting belum tepat.", "An important question is not right yet."],
+  ["mengajar.murid1.gerbang_tak_diketahui", "Data soal penting tidak dapat dibaca sekarang.", "The important-question data can't be read right now."],
   ["mengajar.murid1.gerbang_tak_diketahui_arti", "Data soal penting untuk hasil ini tidak dapat dibaca sekarang. Muat ulang halaman ini nanti.",
     "The important-question data for this result cannot be read right now. Reload this page later."],
   ["mengajar.ulang.gerbang", "Persentase sudah memenuhi target, tetapi ada soal penting yang belum tepat.", "The percentage meets the target, but an important question is not right yet."],
-  ["mengajar.ulang.tak_diketahui", "Belum dapat disimpulkan apakah target tercapai.", "Whether the target is reached cannot be concluded yet."],
-  ["kesempatan.baris.hasil_gerbang", "hasil terakhir {hasil}, target {target} belum tercapai: soal penting belum tepat",
-    "last result {hasil}, target {target} not reached: an important question is not right yet"],
-  ["kesempatan.baris.hasil_tak_diketahui", "hasil terakhir {hasil}, target {target}: belum dapat disimpulkan apakah tercapai",
-    "last result {hasil}, target {target}: whether it is reached cannot be concluded yet"],
-  ["hasil.ulang_berjalan", "Uji Penguasaan ulang sedang berlangsung. Hasil yang tampil adalah hasil uji sebelumnya.",
-    "A Mastery Check retake is in progress. The result shown is from the earlier check."],
+  // RESTATED (AR-C, Daisy's ARC-KATA §1, 7df0b1ce): one verdict word per bersertifikasi; «tercapai» as a verdict is retired
+  ["mengajar.ulang.tak_diketahui", "Hasilnya belum dapat ditentukan.", "The result can't be decided yet."],
+  ["kesempatan.baris.hasil_gerbang", "hasil terakhir {hasil} (target {target}): Belum lulus · soal penting belum tepat",
+    "last result {hasil} (target {target}): Not passed yet · an important question is not right yet"],
+  ["kesempatan.baris.hasil_tak_diketahui", "hasil terakhir {hasil} (target {target}): belum dapat ditentukan",
+    "last result {hasil} (target {target}): can't be decided yet"],
+  // RESTATED (AR-C row 2, Daisy's «Row 2» ece87871): the summary and the teacher's row have no ordinals, so they say the
+  // short sentence; the numbered hasil.ulang_berjalan is the result page's (ARC-C203)
+  ["hasil.ulang_berjalan_ringkas", "Kesempatan berikutnya sedang berjalan. Hasil yang tampil dari kesempatan sebelumnya.",
+    "The next attempt is in progress. The result shown is from the previous attempt."],
   // Sharon's C2 nit (Daisy accepted, via Bob 13:22Z): the teacher's objectives when the gate failed on a question with no objective
   ["mengajar.murid1.gerbang_tanpa_tujuan",
     "Soal penting yang belum tepat tidak terhubung ke tujuan pembelajaran mana pun, jadi tidak ada tujuan yang dapat ditunjukkan di sini. Lihat soalnya bersama murid.",
@@ -133,8 +140,11 @@ export const zK01LayarTests: SelfTest[] = [
         for (const [x, mau] of kasus) c.expect(vonisHasil(x) === mau, `vonisHasil(${JSON.stringify(x)}) = ${vonisHasil(x)} (expected ${mau})`);
       }
       const murid1 = baca("src", "app", "mengajar", "[kelas]", "murid", "[orang]", "page.tsx");
-      c.expect(/v === "GERBANG" \? s\("mengajar\.murid1\.gerbang"\)/.test(murid1) && /v === "TAK_DIKETAHUI" \? s\("mengajar\.murid1\.gerbang_tak_diketahui"\)/.test(murid1),
-        "the teacher's page does not say mengajar.murid1.gerbang / gerbang_tak_diketahui");
+      // RESTATED (Daisy's fix 2): the verdict by pengajar.putusanBaris (vonisHasil's, in the sitting's family); a missed gate's
+      // reason on its own line; an unreadable gate's _arti alone (its reason line left out, Daisy)
+      c.expect(/ajar\.putusanBaris\(h\)/.test(murid1) && /alasan === "GERBANG" \? <small[^>]*>\{s\("mengajar\.murid1\.gerbang"\)/.test(murid1)
+        && /alasan === "TAK_DIKETAHUI" \? <small[^>]*>\{s\("mengajar\.murid1\.gerbang_tak_diketahui_arti"\)/.test(murid1),
+        "the teacher's page does not say mengajar.murid1.gerbang / gerbang_tak_diketahui_arti");
       // Daisy's Z3-A verdict (29a4e841): in each row, figure → verdict tag → the gate-unknown _arti line, directly under
       // its tag (b) → hasil.ulang_berjalan (C-2) → «Minta membaca lagi»
       const dd = /<dd className="pin-num">[\s\S]*?<\/dd>/.exec(murid1)?.[0] ?? "";
@@ -142,7 +152,7 @@ export const zK01LayarTests: SelfTest[] = [
       c.expect(di("data-target=") >= 0 && di("data-target=") < di("data-gerbang-tak-diketahui") && di("data-gerbang-tak-diketahui") < di("data-ulang-berjalan")
         && di("data-ulang-berjalan") < di("pin-ulang-tautan"),
         "the teacher's row is not in Daisy's order: figure → verdict tag → gerbang_tak_diketahui_arti (under its tag) → hasil.ulang_berjalan → «Minta membaca lagi»");
-      c.expect(/v === "TAK_DIKETAHUI"[\s\S]{0,160}mengajar\.murid1\.gerbang_tak_diketahui_arti/.test(dd) && !/<\/dl>[\s\S]{0,400}gerbang_tak_diketahui_arti/.test(murid1),
+      c.expect(/alasan === "TAK_DIKETAHUI"[\s\S]{0,160}mengajar\.murid1\.gerbang_tak_diketahui_arti/.test(dd) && !/<\/dl>[\s\S]{0,400}gerbang_tak_diketahui_arti/.test(murid1),
         "the gate-unknown _arti line is not in its row, under its tag (or is still under the table)");
       c.expect(/\["DI_BAWAH", "GERBANG", "TAK_DIKETAHUI"\]\.includes\(ajar\.vonisHasil\(h\)/.test(murid1), "«Minta membaca lagi» is not offered for every verdict that is not reached");
       c.expect(/gerbang: typeof v\.safety_gate_passed === "boolean" \? v\.safety_gate_passed : null/.test(baca("src", "lib", "pengajar.ts")), "the teacher's read does not keep the gate, or reads a non-boolean as known");
@@ -209,9 +219,9 @@ export const zK01LayarTests: SelfTest[] = [
         try { x = JSON.parse(r.out); } catch { /* reported below */ }
         for (const [i, locale] of (["id", "en"] as const).entries()) {
           const baris = [...(x[i] ?? "").matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((mm) => mm[1]);
-          const ber = t("hasil.ulang_berjalan" as never, "learner", { locale }), dh = t("hasil.dihitung_ulang" as never, "learner", { locale });
+          const ber = t("hasil.ulang_berjalan_ringkas" as never, "learner", { locale }), dh = t("hasil.dihitung_ulang" as never, "learner", { locale });
           const satu = baris.find((b) => b.includes("Bab 1")) ?? "", dua = baris.find((b) => b.includes("Bab 2")) ?? "", tiga = baris.find((b) => b.includes("Bab 3")) ?? "";
-          c.expect(satu.includes("data-ulang-berjalan") && satu.includes(ber.replace(/'/g, "&#x27;")), `(${locale}) the chapter with a retake open does not say hasil.ulang_berjalan`);
+          c.expect(satu.includes("data-ulang-berjalan") && satu.includes(ber.replace(/'/g, "&#x27;")), `(${locale}) the chapter with a retake open does not say hasil.ulang_berjalan_ringkas`);
           c.expect(dua.includes("data-dihitung-ulang") && !dua.includes("data-ulang-berjalan"), `(${locale}) the recalculated chapter does not carry the D14 marker alone (${dh.slice(0, 30)}…)`);
           c.expect(!tiga.includes("data-ulang-berjalan") && !tiga.includes("data-dihitung-ulang"), `(${locale}) an ordinary chapter carries a V2 or D14 line`);
           const empat = baris.find((b) => b.includes("Bab 4")) ?? "", lima = baris.find((b) => b.includes("Bab 5")) ?? "";
@@ -223,7 +233,7 @@ export const zK01LayarTests: SelfTest[] = [
       }
       c.expect(/\.\.\.\(alasanBelum\(outcome\) === "GERBANG" \? \{ gerbang: true \} : \{\}\)/.test(baca("src", "lib", "hasil-belajar.ts")), "the summary does not mark the gate case (alasanBelum)");
       c.expect(/\.\.\.\(t\.ulang_berjalan === true \? \{ ulangBerjalan: true \} : \{\}\)/.test(baca("src", "lib", "hasil-belajar.ts")), "the summary does not take ulang_berjalan from hasil_belajar_sesi_saya");
-      c.expect(/h\.ulangBerjalan \? <small className="pin-meta" data-ulang-berjalan="">\{s\("hasil\.ulang_berjalan"\)\}/.test(murid1), "the teacher's page does not say hasil.ulang_berjalan beside a finished result with a retake open");
+      c.expect(/h\.ulangBerjalan \? <small className="pin-meta" data-ulang-berjalan="">\{s\("hasil\.ulang_berjalan_ringkas"\)\}/.test(murid1), "the teacher's page does not say hasil.ulang_berjalan_ringkas beside a finished result with a retake open");
 
       // (f) the words, exactly
       for (const [k, id, en] of KATA_Z3A) {
@@ -332,12 +342,15 @@ rollback;`);
       // learner (ii) the other way: an approved correction makes her missed must-be-right answer right
       const duaBenar = layar(dunia({ gerbangGagal: true, koreksi: true }));
       lihat.push(`(ii→right) ${JSON.stringify(duaBenar)}`);
-      c.expect(duaBenar.murid === "TERCAPAI:null" && duaBenar.pelajari === "" && duaBenar.guru === "TERCAPAI" && duaBenar.minta === "capai" && duaBenar.antrean === "kesempatan.baris.hasil",
-        `learner (ii) after a correction made her missed answer right: ${JSON.stringify(duaBenar)} (expected reached on all four)`);
+      // RESTATED (AR-C L-166, 322; Sharon round 3 (b), Bob 08:58Z): a request still waiting when the learner's pass lands
+      // has lapsed and leaves the approver's queue (ARC-L1664 cases 14, 14s, 14g). So the fourth reader, the queue, has no
+      // row for a passed learner; the other three still read «reached». Was: the queue row read «reached» too.
+      c.expect(duaBenar.murid === "TERCAPAI:null" && duaBenar.pelajari === "" && duaBenar.guru === "TERCAPAI" && duaBenar.minta === "capai" && duaBenar.antrean === "none",
+        `learner (ii) after a correction made her missed answer right: ${JSON.stringify(duaBenar)} (expected reached on the three, and no queue row: the request lapsed at the pass)`);
       // and the untouched sitting, for contrast
       const asli = layar(dunia({}));
       lihat.push(`(untouched) ${JSON.stringify(asli)}`);
-      c.expect(asli.murid === "TERCAPAI:null" && asli.guru === "TERCAPAI" && asli.minta === "capai" && asli.antrean === "kesempatan.baris.hasil", `the untouched sitting: ${JSON.stringify(asli)} (reached on all four)`);
+      c.expect(asli.murid === "TERCAPAI:null" && asli.guru === "TERCAPAI" && asli.minta === "capai" && asli.antrean === "none", `the untouched sitting: ${JSON.stringify(asli)} (reached on the three, no queue row: RESTATED for 322, as above)`);
       return c.verdict(`the integrated check (ruling 81) through session_outcome, reading_map, learner.result and percobaan_antrean as each reader, rolled back, into the screens' rules: ${lihat.join("; ")}`);
     },
   },

@@ -17,11 +17,12 @@ import AturPengerjaan from "@/components/mengajar/AturPengerjaan";
 import { daftarPengerjaan, instrumenSaudara } from "@/lib/pengerjaan";
 import { kodePengerjaanDari, tindakanUntuk, type BarisPengerjaan } from "@/lib/pengerjaan-kontrak";
 import TandaTautan from "@/components/TandaTautan";
-import { isi, lencanaA1, metaBaris, waktuSekolah } from "@/lib/pengerjaan-tampil";
+import { isi, kelompokA1, metaBaris, waktuSekolah } from "@/lib/pengerjaan-tampil";
 import { jam, kataZona } from "@/lib/tanggal";
 import type { BarisKoleksi } from "@/components/koleksi/Koleksi";
 import { supabaseServer } from "@/lib/supabase/server";
 import { zonaSekolah } from "@/lib/zona-sekolah";
+import { judulAsesmen } from "@/lib/judul-asesmen";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/siapa");
 
@@ -142,20 +143,15 @@ export default async function Siapa({
   ]);
   const petaA1 = new Map<string, BarisPengerjaan>((a1 ?? []).map((b) => [b.person_id, b]));
   // W3.5: one row per learner, in the state the database's sessions give them; alphabetical (susunKoleksi), paged
-  const jumlah = { sudah: sudah.length, sedang: sedang.length, belum: belum.length };
+  // A1 and AR-C L-163: each row's group and Badge from its latest sitting (kelompokA1): open, the learner is working
+  // on it; a granted attempt not yet started, «belum» again; otherwise the three lists' own state
   const semuaMurid = [
-    ...sudah.map((m) => ({ ...m, kelompok: "sudah" as const, keadaan: lencanaA1(petaA1.get(m.id)) ?? ("sudah" as const) })),
-    ...sedang.map((m) => ({ ...m, kelompok: "sedang" as const, keadaan: lencanaA1(petaA1.get(m.id)) ?? ("sedang" as const) })),
-    ...belum.map((m) => ({ ...m, kelompok: "belum" as const, keadaan: lencanaA1(petaA1.get(m.id)) ?? ("belum" as const) })),
+    ...sudah.map((m) => ({ ...m, ...kelompokA1("sudah", petaA1.get(m.id)) })),
+    ...sedang.map((m) => ({ ...m, ...kelompokA1("sedang", petaA1.get(m.id)) })),
+    ...belum.map((m) => ({ ...m, ...kelompokA1("belum", petaA1.get(m.id)) })),
   ];
-  // A1 (Daisy, missing state 2b): a learner granted one more attempt and not yet started on it is «belum» again
-  for (const m of semuaMurid) {
-    if (petaA1.get(m.id)?.izin_belum_dipakai && m.kelompok !== "belum") {
-      jumlah[m.kelompok] -= 1;
-      jumlah.belum += 1;
-      Object.assign(m, { kelompok: "belum", keadaan: "belum" });
-    }
-  }
+  const jumlah = { sudah: 0, sedang: 0, belum: 0 };
+  for (const m of semuaMurid) jumlah[m.kelompok] += 1;
   const cari = kueriDiminta(sp.cari);
   const saring = saringDiminta(sp.saring, URUTAN_KEADAAN, sp.saring_tadi);
   const halaman = susunKoleksi(semuaMurid, {
@@ -163,7 +159,7 @@ export default async function Siapa({
   });
   // A1: the instrument's name, the one panel that is open, and the result line of the act just taken
   const modeIni = saudara.find((x) => x.id === tugasId)?.mode ?? ini.mode;
-  const namaInstrumen = modeIni === "PRE_TEST" || modeIni === "POST_TEST" ? s(`jenis.mode.${modeIni}` as HleEvent) : ini.judul;
+  const namaInstrumen = modeIni === "PRE_TEST" || modeIni === "POST_TEST" ? s(`jenis.mode.${modeIni}` as HleEvent) : judulAsesmen(ini, locale, zona);
   const dasar = `/mengajar/${id}/siapa?penugasan=${tugasId}`;
   const dipilih = a1 && sp.sesi ? a1.find((b) => b.sesi_id === sp.sesi) ?? null : null;
   const untuk = a1 && sp.untuk ? a1.find((b) => b.sesi_id === sp.untuk) ?? null : null;
@@ -184,7 +180,7 @@ export default async function Siapa({
           locale={locale}
         />
         <div className="pin-head">
-          <p className="pin-eyebrow">{ini.judul}</p>
+          <p className="pin-eyebrow">{judulAsesmen(ini, locale, zona)}</p>
           <h1 className="pin-h1">{s("mengajar.siapa.judul")}</h1>
           <p className="pin-intro">{s("mengajar.siapa.catatan")}</p>
         </div>

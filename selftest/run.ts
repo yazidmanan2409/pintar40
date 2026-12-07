@@ -16,6 +16,7 @@
  *   app    selftest/app.test.ts (production-mode `next start`, plus the
  *          Supabase project's HTTP surface when reachable)
  */
+import { pilihSuiteDb } from "./suite-db";
 import { createHash } from "node:crypto";
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { tolakanLingkungan } from "./basis-lokal";
@@ -163,7 +164,8 @@ const DB_RUNNERS = [
   { file: "fable19.sql", fn: "selftest.run_fable19()", done: "F19-DONE", emits: ["F19-"] },
   { file: "fable20.sql", fn: "selftest.run_fable20()", done: "F20-DONE", emits: ["F20-"] },
   { file: "fable21.sql", fn: "selftest.run_fable21()", done: "F21-DONE", emits: ["F21-"] },
-  { file: "fable22.sql", fn: "selftest.run_fable22()", done: "F22-DONE", emits: ["F22-"] },
+  // AR-C T-F22-K06: F22-K06 reads fable05t1's persona (qac-guru-a); a targeted run runs fable05t1 first
+  { file: "fable22.sql", fn: "selftest.run_fable22()", done: "F22-DONE", emits: ["F22-"], needs: ["fable05t1_quick_canonical.sql"] },
   { file: "fable23.sql", fn: "selftest.run_fable23()", done: "F23-DONE", emits: ["F23-"] },
   { file: "fable24.sql", fn: "selftest.run_fable24()", done: "F24-DONE", emits: ["F24-"] },
   { file: "fable25.sql", fn: "selftest.run_fable25()", done: "F25-DONE", emits: ["F25-"] },
@@ -209,8 +211,8 @@ const DB_RUNNERS = [
  * silently skipped by every targeted run.
  */
 function pickedDbRunners(): typeof DB_RUNNERS[number][] {
-  if (!only) return [...DB_RUNNERS];
-  return DB_RUNNERS.filter((r) => only.some((id) => r.emits.some((p) => id.startsWith(p))));
+  // AR-C T-F22-K06: the suites that own the ids asked for, and the suites they need, in file order
+  return pilihSuiteDb(DB_RUNNERS, only ?? null);
 }
 
 async function runDb(dbUrl: string): Promise<Outcome[]> {

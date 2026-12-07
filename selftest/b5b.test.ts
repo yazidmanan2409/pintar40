@@ -229,7 +229,8 @@ export const b5bTests: SelfTest[] = [
         && beranda.indexOf("k.hasilBaru =") < beranda.indexOf("peringkat(kandidat)"), "the home does not ask which results are new before ranking");
       c.expect(/siklus\.habis\.judul/.test(beranda), "the home lost its «all done» state");
       const hasil = kode(baca(ctx.repoRoot, "src/app/belajar/[tugas]/hasil/page.tsx"));
-      c.expect(/await engine\.noteResultSeen\(db, state\.post_session\)/.test(hasil), "opening a result does not clear it from the next action");
+      // RESTATED (AR-C row 2, C-1, Sharon's condition: the result is read from the sitting IN FORCE, never the latest begun one)
+      c.expect(/await engine\.noteResultSeen\(db, state\.post_in_force\)/.test(hasil), "opening a result does not clear it from the next action");
       const mesin = kode(baca(ctx.repoRoot, "src/lib/assessment-engine/index.ts"));
       c.expect(/call\(db, "my_new_results"\)/.test(mesin) && /call\(db, "note_result_seen", \{ p_session: sessionId \}\)/.test(mesin),
         "the engine does not reach the two result-view functions");

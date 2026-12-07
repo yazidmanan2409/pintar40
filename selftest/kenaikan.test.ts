@@ -518,6 +518,15 @@ export const kenaikanAppTests: SelfTest[] = [
            where la0.institution_id = v_i and d.mode = 'POST_TEST' order by la0.created_at limit 1;
           if v_r is null then raise exception 'Alpha teaches no lesson with a Cek penguasaan'; end if;
           set local session_replication_role = replica;
+          -- AR-C (found by the local app run on 74cf1858, 04:51Z): another suite's world may have WITHDRAWN that lesson
+          -- from Alpha (fable05t1's qac_reset withdraws every canonical grant), and a withdrawn lesson is rightly no longer
+          -- offered, so «offered again in the working list» could not hold. The world is made as this test assumes it: a
+          -- lesson PINTAR shares with Alpha is shared again (one ACTIVE grant, setup only, past the triggers); Alpha's own
+          -- lesson needs none. The checks below are unchanged.
+          insert into public.release_distributions (plp_release_id, institution_id, status, authorized_by_person_id, reason)
+          select v_r, v_i, 'ACTIVE', v_g, 'PENUGASAN-A01 fixture'
+           where not exists (select 1 from public.plp_releases r0 where r0.id = v_r and r0.institution_id = v_i)
+             and not exists (select 1 from public.release_distributions rd where rd.plp_release_id = v_r and rd.institution_id = v_i and rd.status = 'ACTIVE');
           insert into public.learning_assignments (institution_id, plp_release_id, course_id, node_id, academic_period_id, status, assigned_at)
           select v_i, r.id, r.course_id, v_k, v_per, 'ACTIVE', now() from public.plp_releases r where r.id = v_r returning id into v_la;
           insert into public.assessment_assignments (institution_id, assessment_definition_id, learning_assignment_id, node_id, academic_period_id, opens_at, status, assigned_at)

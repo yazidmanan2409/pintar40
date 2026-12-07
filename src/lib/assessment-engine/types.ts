@@ -86,7 +86,13 @@ export type Outcome = {
   /** D2-R (R-h, 74b; Sharon §7.2): on a certifying result, the server's codes to read again (below the mark, and the gate's) */
   tujuan_ulang?: string[];
   /** D2-R (R-f): the attempt ordinal, fixed when the sitting started; null with no assignment */
-  percobaan_ke?: number | null;
+  readonly percobaan_ke?: number | null;
+  /**
+   * AR-C row 5b (C-R5-1; Sharon D5B-2): what the record makes of this Uji Penguasaan. RESMI: the result above, as before.
+   * TIDAK_DIHITUNG (set aside by an integrity review, L-134) and TANPA_HASIL_RESMI (not an official sitting) carry only
+   * diagnostik, keadaan and percobaan_ke: no verdict, mark, figure or list. Absent on a Pemetaan Awal.
+   */
+  readonly keadaan?: "RESMI" | "TIDAK_DIHITUNG" | "TANPA_HASIL_RESMI";
 };
 
 export type ReadingMapCard = {

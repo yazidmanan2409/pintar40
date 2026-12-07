@@ -301,7 +301,8 @@ export const d78Tests: SelfTest[] = [
       const hasil = kode(baca(ctx.repoRoot, "src/app/belajar/[tugas]/hasil/page.tsx"));
       // RESTATED, C1w (O41-21, Daisy C1-B1): a sitting a governed key correction recalculated shows the corrected result as
       // its own, marked so (outcome.dikoreksi, before this branch); every other recalculated sitting keeps D14's notice
-      c.expect(/engine\.sesiDihitungUlang\(db, state\.post_session\)/.test(hasil)
+      // RESTATED (AR-C row 2, C-1, Sharon's condition: the result is read from the sitting IN FORCE, never the latest begun one)
+      c.expect(/engine\.sesiDihitungUlang\(db, state\.post_in_force\)/.test(hasil)
         && /\{outcome\.dikoreksi \? \([\s\S]*?\) : dihitungUlang \? <p className="pin-meta" data-dihitung-ulang="">\{s\("hasil\.dihitung_ulang"\)\}<\/p> : null\}/.test(hasil),
         "the learner's chapter result does not say their sitting was recalculated");
       // restated to Daisy's B3 (e8a5efb9): the notice claims only what IS sealed: the mastery, the count and the certificate
@@ -370,7 +371,10 @@ export const d78Tests: SelfTest[] = [
         && /<h2>\{s\("hasil\.review"\)\}<\/h2>\s*\{kunciBerbeda \? \(\s*<p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">/.test(hasil),
         "the per-question review does not say, beside itself, that it uses the corrected key where it differs from the sealed count");
       const peta = kode(baca(ctx.repoRoot, "src/app/belajar/[tugas]/peta/page.tsx"));
-      c.expect(/engine\.sesiDihitungUlang\(db, state\.pre_session\)/.test(peta) && /\{dihitungUlang \? <p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">\{s\("map\.kunci_terkini"\)\}<\/p> : null\}\s*<PetaBacaan/.test(peta),
+      // RESTATED (AR-C row 2, C-1, Sharon's condition: the result is read from the sitting IN FORCE, never the latest begun one)
+      // RESTATED (AR-C row 5, C-5: the Pemetaan Awal's map is drawn through BlokPemetaan, next to the Uji Penguasaan's block;
+      // ~~directly before <PetaBacaan~~): the note still sits directly beside the Pemetaan Awal's map, and only while it is drawn
+      c.expect(/engine\.sesiDihitungUlang\(db, state\.pre_in_force\)/.test(peta) && /\{dihitungUlang && adaPetaAwal \? <p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">\{s\("map\.kunci_terkini"\)\}<\/p> : null\}\s*<BlokPemetaan kartu=\{petaAwal\}/.test(peta),
         "the reading map of a recalculated sitting does not say it uses the corrected key");
       const hle2 = baca(ctx.repoRoot, "src/lib/hle.ts");
       const baris = (k: string) => (hle2.split("\n").find((l) => l.startsWith(`  "${k}": `)) ?? "");
@@ -434,7 +438,10 @@ export const d78Tests: SelfTest[] = [
         c.expect(en.includes("Reports use the latest result (70%)") && !en.includes("Reason recorded"), `the English note, or a blank reason drawn: «${en}»`);
       }
       const hal = kode(baca(ctx.repoRoot, "src/app/mengajar/[kelas]/murid/[orang]/page.tsx"));
-      c.expect(/\{h\.penguasaan === null \? "—" : format\.percent\(h\.penguasaan, locale\)\}\s*\{h\.dihitungUlang \? <CatatanHitungUlang baru=\{h\.penguasaan\} asli=\{h\.asli\} alasan=\{h\.alasan\}/.test(hal),
+      // RESTATED (AR-C row 2, Daisy's fix 2): the figure is now the verdict line («Lulus · 70% (target 60%)», or the figure
+      // alone where no verdict is known); the note still comes directly under it
+      c.expect(/const nilai = h\.penguasaan === null \? "—" : format\.percent\(h\.penguasaan, locale\);/.test(hal)
+        && /\) : nilai\}\s*(?:\{\/\*[^*]*\*\/\}\s*)?\{h\.dihitungUlang \? <CatatanHitungUlang baru=\{h\.penguasaan\} asli=\{h\.asli\} alasan=\{h\.alasan\}/.test(hal),
         "the teacher's learner page does not place the recalculation note directly under the figure");
       // the owner's Kenaikan question: the figure is a mean over (learner, chapter) pairs, said as such, with both counts
       const naik = { status: "ok", metric_id: "class.net_gain", label_key: "metrik.kenaikan.label", meaning_key: "metrik.kenaikan.arti", value: 0.18, sample: 7, pairs: 10 };

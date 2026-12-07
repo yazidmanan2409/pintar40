@@ -2307,7 +2307,15 @@ export const experienceTests: SelfTest[] = [
       // migration (the words are in hle.ts, L134-S01)
       // MOVED TO 318, AR-B L-117: sesi_buka says why it ended (20270128150000): no brand or copy change in the migration
       // (the words are in hle.ts, L117-S01)
-      c.expect(migrations.length === 318, `${migrations.length} migrations; the frozen baseline has 318`);
+      // MOVED TO 319, AR-C row 1: one rule for the result in force (20270128160000): no brand or copy change in the
+      // migration (a helper and my_cycle_state's two appended columns; RESTATED, AR-C)
+      // MOVED TO 320, AR-C row 4: the learner is told when it ended (20270128170000): no brand or copy change in the
+      // migration (pengerjaan_saya gains berakhir_pada; the words are in hle.ts, ARC-C401)
+      // MOVED TO 321, AR-C row 5b: a sitting not counted says so (20270128180000): no brand or copy change in the migration
+      // (session_outcome gains keadaan; the words are in hle.ts, ARC-C5B2)
+      // MOVED TO 322, AR-C L-166: no voluntary retake after a pass (20270128190000): no brand or copy change in the
+      // migration (may_start_assessment, minta_percobaan and daftar_pengerjaan gain or read a pass check; no words)
+      c.expect(migrations.length === 322, `${migrations.length} migrations; the frozen baseline has 322`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -3564,7 +3572,11 @@ export const experienceTests: SelfTest[] = [
       for (const [, key, id, en] of s3) {
         c.expect(id.trim().length > 0, `${key} has an empty Indonesian telling`);
         c.expect(en.trim().length > 0, `${key} has an empty English telling`);
-        c.expect(id !== en || /^[A-Z][a-z]*$/.test(id) || id.length < 12,
+        // RESTATED (AR-C row 2): a template whose words are only placeholders around a word both languages share (Daisy's
+        // mengajar.baris.putusan «{putusan} · {nilai} (target {target})», «the same in ID and EN») is not a long string left
+        // unwritten; its words come from keys that are written in both
+        const kata = id.replace(/\{[a-z_]+\}/g, "").replace(/\s+/g, " ").trim();
+        c.expect(id !== en || /^[A-Z][a-z]*$/.test(id) || id.length < 12 || kata.length < 12,
           `${key} has the same long string in both languages — one of them was not written`);
       }
 
@@ -4254,7 +4266,11 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 316, AR-B L-151's 20270128130000 is not a tour RPC (RESTATED, AR-B).
       // MOVED TO 317, AR-B L-134's 20270128140000 is not a tour RPC (RESTATED, AR-B).
       // MOVED TO 318, AR-B L-117's 20270128150000 is not a tour RPC (RESTATED, AR-B).
-      c.expect(migs.length === 318, `${migs.length} migrations; the baseline has 318`);
+      // MOVED TO 319, AR-C row 1's 20270128160000 is not a tour RPC (RESTATED, AR-C).
+      // MOVED TO 320, AR-C row 4's 20270128170000 is not a tour RPC (RESTATED, AR-C).
+      // MOVED TO 321, AR-C row 5b's 20270128180000 is not a tour RPC (RESTATED, AR-C).
+      // MOVED TO 322, AR-C L-166's 20270128190000 is not a tour RPC (RESTATED, AR-C).
+      c.expect(migs.length === 322, `${migs.length} migrations; the baseline has 322`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";
@@ -12868,7 +12884,8 @@ export const experienceTests: SelfTest[] = [
        *    same round of reads, and draws the rows through PerTujuan only.
        */
       const hal = baca("src", "app", "belajar", "[tugas]", "hasil", "page.tsx");
-      c.expect(/Promise\.all\(\[[\s\S]*engine\.readingMap\(db, state\.post_session\)[\s\S]*?\]\)/.test(hal)
+      // RESTATED (AR-C row 2, C-1, Sharon's condition: the result is read from the sitting IN FORCE, never the latest begun one)
+      c.expect(/Promise\.all\(\[[\s\S]*engine\.readingMap\(db, state\.post_in_force\)[\s\S]*?\]\)/.test(hal)
         && /<PerTujuan perDomain=\{outcome\.per_domain\} peta=\{peta\} locale=\{locale\} \/>/.test(hal),
         "the result page does not name its rows from the learner's own reading map");
       c.expect(!/<span>\{code\}<\/span>/.test(hal) && !/per_domain \?\? \{\}\)\.map/.test(hal),

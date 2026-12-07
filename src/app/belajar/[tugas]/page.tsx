@@ -4,11 +4,13 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
-import { posisi, statusKey, lessonRead, tanpaPemetaan, penguasaanTerbuka } from "@/lib/siklus";
+import { posisi, putusan, statusKey, artiKey, barisLangkah, kalimatKesempatan, teksKesempatan, lessonRead, tanpaPemetaan, penguasaanTerbuka, sesiTerbuka, perluCekTawaran, tanpaMulai } from "@/lib/siklus";
+import { catatanBab, ulangDalamBatas } from "@/lib/pengerjaan";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import JejakSiklus from "@/components/siklus/JejakSiklus";
-import PetaBacaan from "@/components/siklus/PetaBacaan";
+import { BlokPemetaan, BlokPenguasaan } from "@/components/siklus/BlokSaran";
+import { bacaLagiHasil, judulSaranPenguasaan, kartuPemetaan } from "@/lib/saran-bab";
 import { labelTujuan } from "@/components/siklus/aksi";
 import { judulHalaman } from "@/lib/judul-halaman";
 
@@ -38,14 +40,33 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
     engine.cycleState(db, tugas),
     engine.lessons(db, tugas),
   ]);
-  const p = posisi(state, lessons);
+  // AR-C row 3 (C-2): the approved retake (catatanBab asks percobaan_saya only once the latest sitting has ended), as the home reads it
+  const cat = await catatanBab(state).catch(() => null);
+  const sekaliLagi = cat?.jenis === "sekali_lagi" && cat.instrumen === "POST_TEST";
+  // rule 5's «on offer» is assessment_orientation, asked only in its own state (Sharon 08:59Z)
+  const ditawarkan = perluCekTawaran(state, { sekaliLagi }) ? (await engine.orientation(db, state.post_assignment as string).catch(() => null)) !== null : undefined;
+  // AR-C row 5 (C-5, L-59; D5-1): the Uji Penguasaan block reads the sitting in force only (C-1), its outcome and its
+  // map, so it lists exactly what the result page lists; a failed read draws nothing rather than a different state
+  const [hasilUji, petaUji] = state.post_in_force ? await Promise.all([engine.outcome(db, state.post_in_force).catch(() => null), engine.readingMap(db, state.post_in_force).catch(() => [])]) : ([null, []] as [null, never[]]);
+  // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer (ulangDalamBatas)
+  const kesempatan = await ulangDalamBatas(state, { sekaliLagi, putusan: hasilUji ? putusan(hasilUji) : null }).catch(() => null);
+  const p = posisi(state, lessons, { sekaliLagi, ditawarkan, ulang: kesempatan !== null, lewatTenggat: cat?.jenis === "lewat_tenggat" && cat.instrumen === "POST_TEST" });
+  // L-46 (ARC-KATA §7): with every lesson read, siklus.siap.arti gives the map's intro way
+  const semuaDibaca = p.pelajaranTotal > 0 && p.pelajaranSelesai >= p.pelajaranTotal;
+  const baris = barisLangkah(p, semuaDibaca);
+  // the line's words: the approved retake names its instrument; Daisy (ARC-KATA): the attempt left says its number, and
+  // with no number from the database there is no line
+  const teksBaris = !baris ? null
+    : baris === "siklus.kartu.sekali_lagi" ? s(baris as HleEvent).replace("{instrumen}", s("jenis.mode.POST_TEST"))
+    : baris === "siklus.kartu.kesempatan_tersedia" ? kalimatKesempatan(teksKesempatan(s), kesempatan, (x) => format.number(x, locale))
+    : s(baris as HleEvent);
 
   // The map is derived from the MAPPING session's evidence, so it exists only
-  // once that session is finalized.
-  const peta =
-    state.pre_session && state.pre_status === "FINALIZED"
-      ? await engine.readingMap(db, state.pre_session)
-      : [];
+  // once that session is finalized. AR-C row 5 (C-5 cond. 1): the Pemetaan Awal block reads its own sitting only.
+  const petaAwal = state.pre_in_force ? await engine.readingMap(db, state.pre_in_force) : [];
+  // the section is drawn only when one of its blocks has something to say (each decides by its own pure rule)
+  const adaSaranAwal = kartuPemetaan(petaAwal, hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI", hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true).length > 0;
+  const adaSaranUji = bacaLagiHasil(hasilUji, petaUji, lessons).length > 0 && judulSaranPenguasaan(hasilUji?.percobaan_ke, locale) !== null;
 
   // The next unread lesson, which is what "continue" means here. The reading
   // map set the order; this follows it rather than inventing a second one.
@@ -59,7 +80,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
       case "PEMETAAN":
         return tanpaPemetaan(p) ? null : {
           href: `/belajar/${tugas}/pemetaan`,
-          labelKey: labelTujuan("PEMETAAN", { berjalan: Boolean(state.pre_session && state.pre_status !== "FINALIZED") }),
+          labelKey: labelTujuan("PEMETAAN", { berjalan: Boolean(state.pre_session && sesiTerbuka(state.pre_status)) }),
         };
       case "PETA":
       case "PELAJARAN":
@@ -69,10 +90,11 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
               labelKey: labelTujuan("PELAJARAN", { belumMembaca: p.pelajaranSelesai === 0 }),
             }
           : null;
+      // AR-C row 3 (Sharon 08:44Z): handed in (its result being prepared) or ended and no longer offered: no start
       case "PENGUASAAN":
-        return {
+        return tanpaMulai(p) ? null : {
           href: `/belajar/${tugas}/penguasaan`,
-          labelKey: labelTujuan("PENGUASAAN", { berjalan: Boolean(state.post_session && state.post_status !== "FINALIZED") }),
+          labelKey: labelTujuan("PENGUASAAN", { berjalan: p.penguasaan === "berjalan" }),
         };
       case "HASIL": return { href: `/belajar/${tugas}/hasil`, labelKey: labelTujuan("HASIL") };
     }
@@ -103,7 +125,12 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
               ? ` — ${format.number(p.pelajaranSelesai, locale)} ${s("siklus.dari")} ${format.number(p.pelajaranTotal, locale)} ${s("siklus.selesai_n")}`
               : ""}
           </h2>
-          {peta.length > 0 ? <p className="pin-sub">{s("map.intro")}</p> : null}
+          {artiKey(p) ? <p className="pin-sub" data-arti-langkah="">{s(artiKey(p) as HleEvent)}</p> : null}
+          {/* Daisy R3-A (02dfed5f): the step's own line only; the map's intro belongs to the reading steps, and (AR-C row 5)
+              speaks of the map's cards only while the Pemetaan Awal block draws them */}
+          {teksBaris && (p.langkah === "PENGUASAAN" || adaSaranAwal) ? (
+            <p className="pin-sub" data-baris-langkah="">{teksBaris}</p>
+          ) : null}
           {aksi ? (
             <div className="pin-actions">
               <Link className="pin-btn pin-primary" href={aksi.href}>
@@ -122,10 +149,13 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
           ) : null}
         </section>
 
-        {peta.length > 0 ? (
-          <section className="pin-sec">
+        {/* AR-C row 5 (C-5, L-59): two recommendation blocks, each from its own sitting and named by its source (Daisy §8);
+            beside a certifying Uji Penguasaan result the Pemetaan Awal block shows no KUAT card */}
+        {adaSaranAwal || adaSaranUji ? (
+          <section className="pin-sec" data-peta-bab="">
             <h2>{s("siklus.peta_anda")}</h2>
-            <PetaBacaan kartu={peta} locale={locale} />
+            <BlokPenguasaan outcome={hasilUji} peta={petaUji} pelajaran={lessons} tugas={tugas} locale={locale} />
+            <BlokPemetaan kartu={petaAwal} disampingSertifikasi={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI"} disampingLulus={hasilUji?.bersertifikasi === true && hasilUji?.keadaan === "RESMI" && hasilUji?.lulus === true} locale={locale} />
           </section>
         ) : null}
 

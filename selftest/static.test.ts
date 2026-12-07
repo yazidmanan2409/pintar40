@@ -85,6 +85,20 @@ import { arbL151Tests } from "./arb-l151.test";
 import { arbL151LayarTests } from "./arb-l151-layar.test";
 import { arbL142Tests } from "./arb-l142.test";
 import { arbL142LayarTests } from "./arb-l142-layar.test";
+import { arcKataTests } from "./arc-kata.test";
+import { arcTTests } from "./arc-t.test";
+import { arcC1Tests } from "./arc-c1.test";
+import { arcC4Tests } from "./arc-c4.test";
+import { arcC2Tests } from "./arc-c2.test";
+import { arcC3Tests } from "./arc-c3.test";
+import { arcC5Tests } from "./arc-c5.test";
+import { arcC5bTests } from "./arc-c5b.test";
+import { arcC5cTests } from "./arc-c5c.test";
+import { arcC5bR5deTests } from "./arc-c5b-r5de.test";
+import { arcL166Tests } from "./arc-l166.test";
+import { arcL166DbTests } from "./arc-l166-db.test";
+import { arcL166IzinTests } from "./arc-l166-izin.test";
+import { arcL166KataTests } from "./arc-l166-kata.test";
 import { arbL134Tests } from "./arb-l134.test";
 import { arbL134LayarTests } from "./arb-l134-layar.test";
 import { arbMasukTests } from "./arb-masuk.test";
@@ -2255,6 +2269,20 @@ export const staticTests: SelfTest[] = [
   ...arbL151LayarTests,
   ...arbL142Tests,
   ...arbL142LayarTests,
+  ...arcKataTests,
+  ...arcTTests,
+  ...arcC1Tests,
+  ...arcC4Tests,
+  ...arcC2Tests,
+  ...arcC3Tests,
+  ...arcC5Tests,
+  ...arcC5bTests,
+  ...arcC5cTests,
+  ...arcC5bR5deTests,
+  ...arcL166Tests,
+  ...arcL166DbTests,
+  ...arcL166IzinTests,
+  ...arcL166KataTests,
   ...arbL134Tests,
   ...arbL134LayarTests,
   ...arbMasukTests,

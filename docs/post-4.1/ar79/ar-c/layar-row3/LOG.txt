@@ -1,0 +1,51 @@
+r3-beranda-sekali-lagi-1280	/belajar	overflow 0px	
+r3-beranda-sekali-lagi-390	/belajar	overflow 0px	
+r3-beranda-sekali-lagi-320	/belajar	overflow 0px	
+r3-panel-sekali-lagi-1280	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa	overflow 0px	
+r3-panel-sekali-lagi-390	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa	overflow 0px	
+r3-panel-sekali-lagi-320	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa	overflow 0px	
+r3-lanjut-sekali-lagi-1280	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa/lanjut	overflow 0px	
+r3-lanjut-sekali-lagi-390	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa/lanjut	overflow 0px	
+r3-lanjut-sekali-lagi-320	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa/lanjut	overflow 0px	
+r3-beranda-berjalan-1280	/belajar	overflow 0px	
+r3-beranda-berjalan-390	/belajar	overflow 0px	
+r3-beranda-berjalan-320	/belajar	overflow 0px	
+r3-panel-berjalan-1280	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa	overflow 0px	
+r3-panel-berjalan-390	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa	overflow 0px	
+r3-panel-berjalan-320	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa	overflow 0px	
+r3-beranda-dikumpulkan-1280	/belajar	overflow 0px	
+r3-beranda-dikumpulkan-390	/belajar	overflow 0px	
+r3-beranda-dikumpulkan-320	/belajar	overflow 0px	
+r3-panel-dikumpulkan-1280	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa	overflow 0px	
+r3-panel-dikumpulkan-390	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa	overflow 0px	
+r3-panel-dikumpulkan-320	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa	overflow 0px	
+r3-panel-waktu-habis-1280	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa	overflow 0px	
+r3-panel-waktu-habis-390	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa	overflow 0px	
+r3-panel-waktu-habis-320	/belajar/4ed47b23-4a29-4b32-9e49-1f328baeb8aa	overflow 0px	
+world 1: t 4ed47b23-4a29-4b32-9e49-1f328baeb8aa aa 555616c5-2cd7-435b-894b-286bc07aba99 s1 09f9dca2-5058-440e-93a6-7001b72a2daf s2 76c9b057-c108-461b-965c-440699e570bf
+r3-panel-semua-dibaca-1280	/belajar/f423883a-41e3-4642-8748-fe35bb17c5b7	overflow 0px	
+r3-panel-semua-dibaca-390	/belajar/f423883a-41e3-4642-8748-fe35bb17c5b7	overflow 0px	
+r3-panel-semua-dibaca-320	/belajar/f423883a-41e3-4642-8748-fe35bb17c5b7	overflow 0px	
+world 2 not-counted sitting: TERMINATED|TEACHER_NOT_COUNTED|counted false
+r3-panel-siap-lagi-1280	/belajar/f423883a-41e3-4642-8748-fe35bb17c5b7	overflow 0px	
+r3-panel-siap-lagi-390	/belajar/f423883a-41e3-4642-8748-fe35bb17c5b7	overflow 0px	
+r3-panel-siap-lagi-320	/belajar/f423883a-41e3-4642-8748-fe35bb17c5b7	overflow 0px	
+r3-beranda-berakhir-1280	/belajar	overflow 0px	
+r3-beranda-berakhir-390	/belajar	overflow 0px	
+r3-beranda-berakhir-320	/belajar	overflow 0px	
+r3-panel-berakhir-1280	/belajar/f423883a-41e3-4642-8748-fe35bb17c5b7	overflow 0px	
+r3-panel-berakhir-390	/belajar/f423883a-41e3-4642-8748-fe35bb17c5b7	overflow 0px	
+r3-panel-berakhir-320	/belajar/f423883a-41e3-4642-8748-fe35bb17c5b7	overflow 0px	
+world 2: t f423883a-41e3-4642-8748-fe35bb17c5b7 aa f087a616-04c0-4933-86b8-1b631ae75690 s3 f7802abe-ecbe-491f-a3cf-314f98b7fb02
+world 3 home at capture: CREATED|deadline 2026-12-01 11:27:36.584759+00|now 2026-12-01 11:28:06.626807+00
+r3-beranda-lewat-tenggat-390	/belajar	overflow 0px	
+r3-beranda-lewat-tenggat-320	/belajar	overflow 0px	
+world 3 390 at capture: IN_PROGRESS|-|deadline 2026-12-01 11:27:45.29173+00|now 2026-12-01 11:28:23.237422+00
+r3-pemain-lewat-tenggat-390	/belajar/033a82e5-5fba-4918-a136-ddb214e8e8df/penguasaan	overflow 0px	Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai. Kembali ke Belajar
+r3-pemain-lewat-tenggat-simpan-390	/belajar/033a82e5-5fba-4918-a136-ddb214e8e8df/penguasaan	overflow 0px	Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai. Kembali ke Belajar
+world 3 390: status IN_PROGRESS|-
+world 3 320 at capture: IN_PROGRESS|-|deadline 2026-12-01 11:27:59.499253+00|now 2026-12-01 11:28:37.456106+00
+r3-pemain-lewat-tenggat-320	/belajar/033a82e5-5fba-4918-a136-ddb214e8e8df/penguasaan	overflow 0px	Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai. Kembali ke Belajar
+r3-pemain-lewat-tenggat-simpan-320	/belajar/033a82e5-5fba-4918-a136-ddb214e8e8df/penguasaan	overflow 0px	Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai. Kembali ke Belajar
+world 3 320: status IN_PROGRESS|-
+world 3: t 033a82e5-5fba-4918-a136-ddb214e8e8df aa 07b80e3b-c323-43f9-b669-ecb18e40cd64 s4 1f12f5d8-a211-4e48-98fe-cbbe9156cb3e

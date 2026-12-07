@@ -2,6 +2,7 @@ import Link from "next/link";
 import { t, format, type Locale } from "@/lib/hle";
 import type { Orientation } from "@/lib/assessment-engine/types";
 import { tanggal } from "@/lib/tanggal";
+import { kalimatDitutupSisa, masihTerbuka } from "@/lib/pengerjaan-kontrak";
 
 /**
  * SCREEN D — ORIENTATION BEFORE COMMITMENT.
@@ -40,6 +41,8 @@ export default function OrientasiAsesmen({
   mulai,
   kembali,
   zona,
+  tidakDihitung = false,
+  kini,
 }: {
   orientasi: Orientation;
   locale: Locale;
@@ -59,6 +62,11 @@ export default function OrientasiAsesmen({
   mulai: React.ReactNode;
   /** The way out, which is always offered. */
   kembali: { href: string; label: string };
+  /** AR-C row 4 (ARC-KATA §6): the learner's last sitting here was ended by the teacher and not counted */
+  tidakDihitung?: boolean;
+  /** AR-C row 4 (Sharon's Q2.1): the request's instant, taken by the server page, for «still open» and the time left;
+   *  without it neither is said (a static render) */
+  kini?: number;
 }) {
   const s = (k: Parameters<typeof t>[0]) => t(k, "learner", { locale });
 
@@ -67,6 +75,10 @@ export default function OrientasiAsesmen({
   const bisa: Array<Parameters<typeof t>[0]> = ["siklus.bisa.tandai"];
   if (orientasi.allows_pause) bisa.push("siklus.bisa.jeda");
   if (orientasi.hesitation_window_seconds != null) bisa.push("siklus.bisa.arah");
+
+  // AR-C row 4 (Sharon's Q2.1): «still open» and the time left are decided here, on the server, from the orientation's
+  // own closes_at (the authorised read) at the request's instant; a page served after the close says neither
+  const ditutupSisa = kini === undefined ? null : kalimatDitutupSisa(orientasi.closes_at, locale, kini);
 
   return (
     <>
@@ -82,6 +94,15 @@ export default function OrientasiAsesmen({
         {orientasi.mode === "STANDALONE" && orientasi.bersertifikasi === true ? <p className="pin-sub" data-tanpa-bantuan="umum">{s("posttest.tanpa_bantuan_umum")}</p> : null}
       </div>
 
+      {/* ARC-KATA §6: a sitting the teacher ended without counting it is said first (unchanged words); «you can start
+          again» follows only while the schedule is still open */}
+      {tidakDihitung ? (
+        <div className="pin-banner pin-info" role="status" data-tidak-dihitung="">
+          <p>{s("sync.diakhiri_guru_tidak_dihitung")}</p>
+          {kini !== undefined && masihTerbuka(orientasi.closes_at, kini) ? <p data-mulai-lagi="">{s("siklus.kartu.mulai_lagi")}</p> : null}
+        </div>
+      ) : null}
+
       <div className="pin-orient">
         {/* The facts that are true: how many questions, and when it closes.
             Rendered through the same compact fact summary the certificate and
@@ -95,7 +116,9 @@ export default function OrientasiAsesmen({
           {orientasi.closes_at ? (
             <div>
               <dt>{s("siklus.ditutup")}</dt>
-              <dd className="pin-num">{tanggal(orientasi.closes_at, "hari", locale, zona)}</dd>
+              {/* Daisy R4-C: the close said once, with its hour on the school's clock; the time left quiet under it */}
+              <dd className="pin-num">{tanggal(orientasi.closes_at, "hariJam", locale, zona)}</dd>
+              {ditutupSisa ? <dd className="pin-meta pin-num" data-ditutup-sisa="">{ditutupSisa}</dd> : null}
             </div>
           ) : null}
         </dl>

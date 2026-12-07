@@ -318,6 +318,14 @@
   letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--ink-3);
 }
 .pin-facts dd { margin: var(--space-1) 0 0; font-size: var(--type-body); font-weight: var(--weight-strong); }
+/* AR-C §4: the earlier attempts folded under the result in force, one per line inside its cell (never a second grid) */
+/* AR-C row 2, Daisy's recapture R2-A (7569a010): the earlier attempts' summary is one row, the chevron at its end. The
+   selector outranks .pin-disclosure > summary's wrap below (~~[data-kesempatan-sebelumnya] > summary~~ lost the cascade) */
+.pin-disclosure[data-kesempatan-sebelumnya] > summary { flex-wrap: nowrap; }
+/* the learner record's facts are not boxed into a third of a wide page; a result group spans the row */
+.pin-facts.pin-facts-catatan { grid-template-columns: 1fr; }
+.pin-facts > [data-kelompok-uji] { grid-column: 1 / -1; }
+.pin-facts.pin-facts-satu { grid-template-columns: 1fr; gap: var(--space-3); margin-top: var(--space-3); }
 .pin-facts dd.pin-mono { font-size: 15px; }
 
 .pin-verify {
@@ -898,6 +906,9 @@
 .pin-perhatian .pin-why { font-size: var(--t-small); line-height: var(--t-small-lh); color: var(--ink-1); }
 
 .pin-sec { margin-top: var(--space-7); }
+/* AR-C row 4, Daisy R4-D (b): the retake line on a certifying result is its own block, the same gap after as before */
+.pin-sec.pin-ulang-blok { margin-bottom: var(--space-7); }
+.pin-ulang-blok > p { margin: 0; }
 .pin-sec > h2 {
   font-size: var(--type-eyebrow); font-weight: var(--weight-strong);
   letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--ink-3);
@@ -1033,6 +1044,9 @@
 }
 .pin-soalbar .pin-sbar i { display: block; height: 100%; background: var(--pintar-primary); }
 .pin-soalbar .pin-time { font-size: var(--type-meta); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+/* AR-C row 4, Daisy R4-A: the time left, and under it on its own line the one quiet five-minute notice */
+.pin-soalbar .pin-jam { display: flex; flex-direction: column; gap: var(--space-1); }
+.pin-soalbar .pin-jam .pin-meta { margin: 0; }
 .pin-soalbar .pin-btn {
   position: relative; min-height: var(--control-sm); padding: 0 var(--space-3);
   font-size: var(--t-label); line-height: var(--t-label-lh);
@@ -1102,6 +1116,8 @@
 .pin-soalbar .pin-sbchrome { display: flex; align-items: center; gap: var(--space-3); font-size: var(--type-meta); margin-left: auto; }
 .pin-soalbar .pin-dots { display: flex; align-items: center; gap: 6px; }
 .pin-luring { color: var(--status-attention); font-weight: var(--weight-strong); }
+/* Daisy R3-E: a line in the question bar that takes the bar's whole width (its own row, never beside the buttons) */
+.pin-soalbar .pin-baris-penuh { flex: 1 1 100%; margin: 0; }
 .pin-soal { display: grid; gap: 0; }
 .pin-stimulus { white-space: pre-wrap; color: var(--ink-2); max-width: 60ch; margin: 0 0 var(--space-4); }
 /* The navigator is a wrapping row of targets, not a six-column table: 24 of
@@ -3289,6 +3305,10 @@ select:not([multiple]):not([size]) {
 .pin-disclosure > summary::marker { content: ""; }
 .pin-disclosure > summary > .pin-chevron { margin-left: auto; color: var(--ink-3); flex: none; transition: transform var(--duration-base) var(--ease-standard); }
 .pin-disclosure[open] > summary > .pin-chevron { transform: rotate(180deg); }
+/* R2-A: down when closed, up when open, never caught mid-turn where motion is reduced */
+@media (prefers-reduced-motion: reduce) {
+  .pin-disclosure > summary > .pin-chevron { transition: none; }
+}
 /* Empty state (components/EmptyState): a sentence and, where there is one, the action. */
 .pin-kosong { display: grid; gap: var(--space-3); justify-items: start; }
 .pin-kosong-kalimat { margin: 0; color: var(--ink-2); max-width: var(--measure); }
@@ -3766,6 +3786,7 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-lk-baris li, .pin-lk-skala { display: grid; grid-template-columns: minmax(0, var(--lk-kolom-nama)) minmax(0, 1fr) var(--lk-kolom-nilai); gap: var(--space-4); align-items: center; font-size: var(--t-small); line-height: var(--t-small-lh); }
 .pin-lk-nama { color: var(--ink-1); }
 .pin-lk-jalur { position: relative; height: var(--lk-jalur); }
+.pin-lk-jalur[data-tanpa-jalur]::before { content: none; }
 .pin-lk-jalur::before { content: ""; position: absolute; left: 0; right: 0; top: calc((var(--lk-jalur) - var(--border-selected)) / 2); height: var(--border-selected); background: var(--lk-alur); border-radius: var(--border-hairline); }
 .pin-lk-isi { position: absolute; left: 0; top: calc((var(--lk-jalur) - var(--lk-batang)) / 2); height: var(--lk-batang); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--lk-isi); }
 .pin-lk-baris li[data-bawah] .pin-lk-isi { background: var(--lk-bawah); }
@@ -3778,6 +3799,8 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 .pin-lk-target { position: absolute; top: calc(var(--space-1) * -1); bottom: calc(var(--space-1) * -1); width: var(--border-selected); margin-left: calc(var(--border-hairline) * -1); background: var(--ink-1); }
 .pin-lk-nilai { font-variant-numeric: tabular-nums; color: var(--ink-1); font-weight: 600; text-align: right; }
 .pin-lk-nilai small { display: block; font-weight: 400; color: var(--ink-2); }
+/* AR-C row 2, Daisy ea178675: «Lulus · 6 dari 6 soal» breaks only after «·» */
+.pin-lk-hitung { white-space: nowrap; }
 .pin-lk-bawah { color: var(--status-attention); font-weight: 600; }
 .pin-lk-skala { font-size: var(--t-eyebrow); line-height: var(--t-eyebrow-lh); color: var(--ink-3); }
 .pin-lk-skala-garis { position: relative; height: var(--t-eyebrow-lh); }

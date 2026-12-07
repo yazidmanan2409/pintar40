@@ -11,10 +11,13 @@ import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import PerTujuan from "@/components/siklus/PerTujuan";
 import { TeksBaris } from "@/components/teks/Teks";
-import { alasanBelum, bagianUlang, ketuntasan, hitunganSegel } from "@/lib/siklus";
+import { alasanBelum, bagianUlang, hasilTanpaPutusan, kalimatKesempatan, teksKesempatan, ketuntasan, hitunganSegel, putusan, sesiTerbuka } from "@/lib/siklus";
 import { judulHalaman } from "@/lib/judul-halaman";
 import HasilBersertifikasi from "@/components/siklus/HasilBersertifikasi";
+import HasilTanpaPutusan from "@/components/siklus/HasilTanpaPutusan";
 import { keadaanSertifikat } from "@/lib/sertifikat-kontrak";
+import { kesempatanSaya, pengerjaanSaya, ulangDalamBatas } from "@/lib/pengerjaan";
+import { kalimatDiakhiriGuru } from "@/lib/pengerjaan-kontrak";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/hasil");
 
@@ -46,38 +49,86 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
   // R-8 (X-2): an id that is not one of the learner's answers «not found», as every page of this assignment does
   await tugasSaya(db, tugas);
   const state = await engine.cycleState(db, tugas);
-  if (!state.post_session || state.post_status !== "FINALIZED") notFound();
+  // AR-C (C-1, L-54): the page shows the result IN FORCE (the latest finalised sitting), so it never 404s while a retake
+  // is open; the open retake's id is read by nothing here (Sharon: never outcome, map or review with it)
+  if (!state.post_in_force) notFound();
+  // a later attempt is open: this result is labelled as the earlier attempt's, with the way back to the test page
+  // (Sharon 08:44Z: the database's own open set, sesiTerbuka; a later sitting handed in or ended is not «open»)
+  const terbuka = state.post_session !== null && state.post_session !== state.post_in_force && sesiTerbuka(state.post_status);
+  // ARC-KATA §5 (L-56, L-57): an approved further attempt that waits is offered here, not described (percobaan_saya)
+  const disetujui = !terbuka && state.post_assignment ? await kesempatanSaya(state.post_assignment).catch(() => false) : false;
 
   // D2-R (R-h): the outcome first, because a certifying result (the sitting's captured purpose) discloses counts only:
   // its review is never asked for (the database refuses it too), and it is drawn by HasilBersertifikasi
-  const outcome = await engine.outcome(db, state.post_session);
+  const outcome = await engine.outcome(db, state.post_in_force);
   if (!outcome) notFound();
+  // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer
+  const ulangBatas = !terbuka && !disetujui ? await ulangDalamBatas(state, { sekaliLagi: disetujui, putusan: putusan(outcome) }).catch(() => null) : null;
+  // Daisy (ARC-KATA): the attempt it would be, of the limit, in the reader's numerals; no line when either is unknown
+  const kalimatUlang = kalimatKesempatan(teksKesempatan(s), ulangBatas, (x) => format.number(x, locale));
+  // AR-C row 5b (C-R5-1; Sharon D5B-1): a sitting the record does not count, or with no official result, says so and
+  // nothing else, before any review, certificate or verdict is asked for (the database sends none for these states)
+  if (hasilTanpaPutusan(outcome)) {
+    const bab = await engine.myLearningHistory(db).then((a) => a.find((x) => x.learning_assignment_id === tugas)).catch(() => undefined);
+    // UX-40: seen, so the home stops offering it as the next step (not evidence; a failed note changes nothing)
+    await engine.noteResultSeen(db, state.post_in_force).catch(() => false);
+    return (
+      <>
+        <CangkangPengalaman locale={locale} current="belajar" />
+        <main id="isi" tabIndex={-1} className="pin-col">
+          <Link className="pin-back" href={`/belajar/${tugas}`}>← {s("cycle.title")}</Link>
+          <div className="pin-head">
+            {bab ? <p className="pin-eyebrow">{namaBab(bab.subject, bab.title)}</p> : null}
+            <h1 className="pin-h1">{s("hasil.title")}</h1>
+          </div>
+          <HasilTanpaPutusan keadaan={outcome.keadaan} percobaanKe={outcome.percobaan_ke} locale={locale} />
+          {ulangBatas ? (
+          <div className="pin-actions" data-ulang-dalam-batas="">
+            {kalimatUlang ? <p data-kesempatan="">{kalimatUlang}</p> : null}
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+          </div>
+          ) : null}
+          <div className="pin-actions">
+            <Link className={ulangBatas ? "pin-btn" : "pin-btn pin-primary"} href={`/belajar/${tugas}/lanjut`}>{s("siklus.berikutnya")} →</Link>
+          </div>
+          <KakiPintar />
+        </main>
+      </>
+    );
+  }
   const bersertifikasi = outcome.bersertifikasi === true;
   const tanpaTinjauan: Awaited<ReturnType<typeof engine.review>> = [];
-  const [review, delta, mine, peta, pelajaran, pengembangan, dihitungUlang] = await Promise.all([
-    bersertifikasi ? Promise.resolve(tanpaTinjauan) : engine.review(db, state.post_session),
+  const [review, delta, mine, peta, pelajaran, pengembangan, dihitungUlang, keadaanSesi] = await Promise.all([
+    bersertifikasi ? Promise.resolve(tanpaTinjauan) : engine.review(db, state.post_in_force),
     engine.delta(db, tugas),
     engine.myLearningHistory(db).then((a) => a.find((x) => x.learning_assignment_id === tugas)),
     // UX-26: the objectives' names, from this learner's own session. Only
     // names hang on it, so a failed read leaves the rows on their codes
     // rather than the result unreadable.
-    engine.readingMap(db, state.post_session).catch(() => []),
+    engine.readingMap(db, state.post_in_force).catch(() => []),
     // M3: the chapter's lessons, so a part below the target links to the lesson to read again
     engine.lessons(db, tugas).catch(() => []),
     // D-195(4): an educator's own professional-learning package says who else may see this result (D-069(b),(c))
     engine.isProfessionalLearning(db, tugas),
     // D14: a sitting recalculated after it was sealed is said, neutrally; what this page shows is the sealed result
-    engine.sesiDihitungUlang(db, state.post_session).catch(() => false),
+    engine.sesiDihitungUlang(db, state.post_in_force).catch(() => false),
+    // AR-C row 4 (ARC-KATA §6, L-63): how the result in force ended and when, on its school's clock; a failed read says nothing
+    pengerjaanSaya(state.post_in_force).catch(() => null),
   ]);
+  const diakhiriGuru = kalimatDiakhiriGuru(keadaanSesi, "POST_TEST", locale);
   // Daisy's §9 and her ruling on the null case: being prepared, the line and the link; a certificate that exists, the
   // link alone; none (a pass never to be certified) or a failed read, nothing
   const sertifikat = bersertifikasi && outcome.lulus === true
-    ? keadaanSertifikat(await engine.myCertificate(db, state.post_session).catch(() => null)) : null;
+    ? keadaanSertifikat(await engine.myCertificate(db, state.post_in_force).catch(() => null)) : null;
   // UX-40: this result has now been seen, so Belajar's home stops offering it as the next step. Not evidence; a
   // failed note changes nothing on this page.
-  await engine.noteResultSeen(db, state.post_session).catch(() => false);
+  await engine.noteResultSeen(db, state.post_in_force).catch(() => false);
   // D-085 M3 (W4): finishing is not mastering. The verdict is the session's own, from the mark sealed on it (D-088(b)).
   const target = ketuntasan(outcome);
+  // ARC-KATA §3: the numbered sentence needs both ordinals, the open attempt's (319's post_percobaan_ke, never its id) and
+  // this result's; with either missing nothing is said rather than a raw {m} or {n}
+  const ulangBerjalan = state.post_session !== null && state.post_session !== state.post_in_force && sesiTerbuka(state.post_status)
+    && typeof state.post_percobaan_ke === "number" && typeof outcome.percobaan_ke === "number";
   // Z K-01: below target by the gate alone says so, and «Pelajari lagi» also takes the missed must-be-right question's
   // objectives (never shown empty: an empty list draws nothing, and belum_gerbang reads right without one; C2)
   const ulang = target === "BELUM" && !bersertifikasi ? bagianUlang(outcome.per_domain, outcome.ambang, peta, pelajaran, outcome.tujuan_gerbang_kode ?? []) : [];
@@ -114,8 +165,16 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
           <h1 className="pin-h1">{s("hasil.title")}</h1>
         </div>
 
+        {ulangBerjalan ? (
+          <div className="pin-banner pin-attention" role="status" data-ulang-berjalan="">
+            <Ikon nama="info" />
+            <p>{s("hasil.ulang_berjalan").replace("{m}", format.number(state.post_percobaan_ke, locale)).replace("{n}", format.number(outcome.percobaan_ke, locale))}</p>
+            <p><Link href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan_lanjut")}</Link></p>
+          </div>
+        ) : null}
+
         {outcome.bersertifikasi ? (
-          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} dihitungUlang={dihitungUlang} sertifikat={sertifikat} />
+          <HasilBersertifikasi outcome={outcome} peta={peta} pelajaran={pelajaran} tugas={tugas} locale={locale} dihitungUlang={dihitungUlang} sertifikat={sertifikat} disetujui={disetujui} ulangDalamBatas={ulangBatas !== null} kalimatUlang={kalimatUlang} ulangBerjalan={terbuka} diakhiriGuru={diakhiriGuru} />
         ) : (
           <>
         {/* The result, and what it is out of. */}
@@ -142,6 +201,18 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
           ) : dihitungUlang ? <p className="pin-meta" data-dihitung-ulang="">{s("hasil.dihitung_ulang")}</p> : null}
         </section>
 
+        {disetujui ? (
+          <div className="pin-actions" data-ulang-disetujui="">
+            <p>{s("hasil.ulang_disetujui")}</p>
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+          </div>
+        ) : ulangBatas ? (
+          <div className="pin-actions" data-ulang-dalam-batas="">
+            {kalimatUlang ? <p data-kesempatan="">{kalimatUlang}</p> : null}
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+          </div>
+        ) : null}
+
         {/* M3: whether the target was met, said plainly; below it, what to read again. */}
         {target === "TERCAPAI" ? (
           <div className="pin-banner pin-ok pin-target" role="status" data-target="tercapai">
@@ -157,7 +228,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
                 <p className="pin-ulang-judul">{s("hasil.target.ulang")}</p>
                 <ul className="pin-ulang">
                   {ulang.map((u) => (
-                    <li key={u.kode}>
+                    <li key={u.kode} data-baca-kode={u.kode}>
                       {u.lessonId ? (
                         <Link href={`/belajar/${tugas}/pelajaran/${u.lessonId}`}>{u.pelajaran}</Link>
                       ) : null}
@@ -171,6 +242,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
             ) : null}
           </div>
         ) : null}
+        {diakhiriGuru ? <p className="pin-meta" data-diakhiri-guru="">{diakhiriGuru}</p> : null}
 
         {/* The feedback on the safety gate, when there is one. */}
         {keadaanGerbang === "tidak_ada" ? (

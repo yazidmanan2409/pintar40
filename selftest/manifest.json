@@ -3072,7 +3072,7 @@
     {
       "id": "M3-K01",
       "runner": "static",
-      "proves": "D-085 M3, W4: completion is not mastery and the learner is told which holds. Executes ketuntasan and bagianUlang (src/lib/siklus.ts): the target reached or not from the session's own verdict (the mark sealed on it), none for a Pemetaan Awal or an unsealed result; below target the objectives under the mark, lowest first, with their lessons. Rendered output: a finished chapter card reads «Selesai · target tercapai» or «Selesai · belum mencapai target». Reads the source of the result page, «Apa berikutnya», the home and the teacher's learner record; the copy table in id and en"
+      "proves": "D-085 M3, W4: completion is not mastery and the learner is told which holds. Executes ketuntasan and bagianUlang (src/lib/siklus.ts): the target reached or not from the session's own verdict (the mark sealed on it), none for a Pemetaan Awal or an unsealed result; below target the objectives under the mark, lowest first, with their lessons. Rendered output: a finished chapter card reads «Selesai · Mencapai target» or «Selesai · Belum mencapai target». Reads the source of the result page, «Apa berikutnya», the home and the teacher's learner record; the copy table in id and en"
     },
     {
       "id": "M6-S01",
@@ -4077,6 +4077,378 @@
       "id": "SEC-G02",
       "runner": "static",
       "proves": "The repository as committed (Batch 0 B0-C; D-143): sensitive-scan --tree finds nothing not allowed; every tracked .paket.json and .xlsx is declared in scripts/guard/allowlist.json as sintetis or tanpa-kunci with a reason (since F-4 none as nyata-F4, and no real keyed file is found), and no declaration names an untracked file; every registered fingerprint carries a reason; .githooks/pre-commit is executable and scans the staged files, and npm's prepare script installs it (selftest/secguard.test.ts)."
+    },
+    {
+      "id": "SEC-G03",
+      "runner": "static",
+      "proves": "The local gate made mechanical (AR-C row 0; Bob 22:01Z, Sharon 22:14Z): .githooks/pre-commit runs scripts/guard/sensitive-scan.mjs --staged first, and its refusal stops the commit before anything else; then eslint over the staged code files only (.ts, .tsx, .js, .mjs, .cjs read from the index with --cached --diff-filter=ACMR -z and xargs -0; nothing when no code file is staged; warnings do not block); if eslint cannot run, the hook refuses with «eslint not available: run npm ci» and never passes silently. Proved on the hook as it is on disk, run in a throwaway git worktree of HEAD: a clean staged file passes; a planted explicit any is refused by eslint; a planted key-shaped value beside that lint error is refused by the scan and eslint is never reached; a staged code file with no node_modules is refused by name; with no code file staged the hook passes without eslint (selftest/secguard.test.ts). --no-verify can still skip a local hook, so ci stays the authority."
+    },
+    {
+      "id": "ARC-K01",
+      "runner": "static",
+      "proves": "AR-C, the words enforced by CI (Daisy's USUL-KATA-TERJAGA.md eedc1a3a; Bob's yes): every copy key in src/lib/hle.ts, in each language it is written in (the raw row and every rendered telling, a learner's stage override included), is checked against every rule of selftest/kata-terlarang.json (Daisy's file, v1, moved from ux-1/daisy-experience 20050901) whose key-prefix scope covers it, unless the key is on that rule's allowlist with her reason. The rules of AR-A, AR-B and AR-C fail the build; a later batch's rule reports its hits without failing. Plant: «penilaian satu soal» put back into hasil.dikoreksi is refused by satu-soal-koreksi. Every allowlisted key exists and, for an enforced rule, still matches it (selftest/arc-kata.test.ts)."
+    },
+    {
+      "id": "ARC-K02",
+      "runner": "static",
+      "proves": "AR-C, one verdict word per bersertifikasi (ARC-KATA §1; L-33, L-48, L-61, L-74) and L-14 (§2): putusan() in src/lib/siklus.ts reads the sitting's own outcome, certifying → LULUS / BELUM / TIDAK_TENTU, otherwise CAPAI / BELUM_CAPAI, none for a Pemetaan Awal, a non-certifying result with no mark, or no outcome. Rendered: the chapter card (KartuTugas) says «Selesai · Lulus», «Selesai · Belum lulus», «Selesai · Belum dapat ditentukan», «Selesai · Mencapai target», «Selesai · Belum mencapai target», or «Selesai» alone; Hasil Belajar (KomposisiMurid) says «Semua bab yang selesai sudah lulus atau mencapai target.» only when every finished chapter has a verdict, and otherwise counts («{n} dari {m} bab yang selesai sudah lulus atau mencapai target.») with «{k} bab yang selesai belum dapat ditentukan.» beside it. Read in the source: the home derives the word with putusan() from the sitting's own outcome; «Apa berikutnya» does too, and says «Belum lulus» with siklus.target.lanjut_belum_lulus on a certifying chapter (selftest/arc-kata.test.ts)."
+    },
+    {
+      "id": "ARC-C101",
+      "runner": "static",
+      "proves": "AR-C row 1, C-1 (Sharon's conditions; her approval 22:40Z), red first, selftest/arc-c1.test.ts executes my_cycle_state (migration 20270128160000) as the learner on the seeded finalised Uji Penguasaan, each case rolled back with a later sitting of the same test. The six columns keep their meaning (post_session is the latest begun sitting) and pre_in_force / post_in_force are appended (the latest finalised, Z V2's ordering). The pinned case: a retake open (IN_PROGRESS) after a finished attempt gives post_session = the retake, post_status IN_PROGRESS, post_in_force = attempt 1; paused the same; a retake ended unfinished (TERMINATED) keeps attempt 1 in force; a retake finalised later is both; with none, both are attempt 1. post_percobaan_ke, appended ninth (Sharon's ruling (a) on ARC-KATA §3's {m}), is the latest begun sitting's own ordinal: 2 with the retake open, 1 with none, null with no Uji Penguasaan sitting. pre_in_force is the learner's finalised Pemetaan Awal. Another person asking for the learner's assignment is refused (no person parameter)."
+    },
+    {
+      "id": "ARC-C102",
+      "runner": "static",
+      "proves": "AR-C row 1, C-1, the authority (Sharon's rulings (a) and (b), 22:40Z), selftest/arc-c1.test.ts: sesi_berlaku(uuid, uuid, assessment_mode) exists, is SECURITY INVOKER, returns the sitting id (uuid), and is executable by none of public, anon, authenticated and service_role; my_cycle_state returns its six columns in order with pre_in_force, post_in_force and post_percobaan_ke appended (nine), is executable by authenticated and not anon, and is declared in client_rpc_registry; the functions whose body calls sesi_berlaku are exactly berlaku_murid_kelas, hasil_belajar_sesi_orang and my_cycle_state (Sharon's §4 ruling), and a fourth caller planted in a rolled-back transaction is found by the same read; none of the three picks a sitting of its own (no ORDER BY … finalized_at … LIMIT 1, no DISTINCT ON with a finalized ordering; berlaku_murid_kelas's status = 'FINALIZED' listing filter allowed), and a LIMIT 1 choice planted into berlaku_murid_kelas is caught (Sharon, 01:29Z); neither caller restates a status = 'FINALIZED' rule of its own."
+    },
+    {
+      "id": "ARC-C103",
+      "runner": "static",
+      "proves": "AR-C row 2, §4's authority (Sharon's ruling (b), 01:02Z; L-43, L-55, L-134), red first, selftest/arc-c1.test.ts executes berlaku_murid_kelas (migration 20270128160000) beside the seeded learner's finalised Uji Penguasaan, each case rolled back: as the class's teacher, attempt 1 is in force with no retake and while a retake is open (the open sitting is not listed); a finalised retake is in force with attempt 1 earlier; that retake overridden (not counted) stays in force by id and ordinal and attempt 1 is never promoted; read by the learner herself (no non-STUDENT audience role), nothing"
+    },
+    {
+      "id": "ARC-C201",
+      "runner": "static",
+      "proves": "AR-C row 2, C-1's consumers (Sharon's C-1 conditions; Daisy's ARC-KATA §3, L-54), red first, selftest/arc-c2.test.ts reads the source of the eleven my_cycle_state consumers: CycleState carries pre_in_force and post_in_force; no result read (outcome, readingMap, review, myCertificate, sesiDihitungUlang, noteResultSeen) is given a cycle state's latest begun sitting, and a plant putting post_session back on the result page is caught; the result page and «Apa berikutnya» refuse only when there is no result in force; the map, the home's verdict, the certificate page and adaHasilTertutup read the sitting in force; the test pages still resume the latest begun sitting; the result page labels its result as the earlier attempt's (hasil.ulang_berjalan) with «Lanjutkan Uji Penguasaan» while a later attempt is open"
+    },
+    {
+      "id": "ARC-C202",
+      "runner": "static",
+      "proves": "AR-C row 2, the approved retake on the result (Daisy's ARC-KATA §5; L-56, L-57), red first, selftest/arc-c2.test.ts: hasil.ulang_disetujui and siklus.aksi.penguasaan in the copy table read Daisy's words and hasil.ulang_boleh is unchanged; HasilBersertifikasi, rendered below the mark, says «Kesempatan berikutnya sudah disetujui.» with «Mulai Uji Penguasaan» to the test page once a retake is approved and hasil.ulang_boleh before, never both; the result page's source asks percobaan_saya on the chapter's Uji Penguasaan and offers the same on a non-certifying result; «Apa berikutnya» offers it too"
+    },
+    {
+      "id": "ARC-C203",
+      "runner": "static",
+      "proves": "AR-C row 2, §3's words (Daisy's ARC-KATA §3 and «Row 2» ece87871; Sharon's ruling (a) on {m}), red first, selftest/arc-c2.test.ts: the copy table's hasil.ulang_berjalan is the numbered sentence and hasil.ulang_berjalan_ringkas reads Daisy's words; CycleState carries post_percobaan_ke; the result page's source fills {m} from it and {n} from the result in force's percobaan_ke and draws the sentence only with both; KomposisiMurid and the teacher's learner page source say hasil.ulang_berjalan_ringkas and never the numbered sentence"
+    },
+    {
+      "id": "ARC-C204",
+      "runner": "static",
+      "proves": "AR-C row 2, §4 the teacher's attempts (Daisy's ARC-KATA §4; L-43, L-55; Sharon's ruling (b), L-134), red first, selftest/arc-c2.test.ts: the copy table's mengajar.kesempatan.berlaku, mengajar.kesempatan.sebelumnya and hasil.percobaan_ke read Daisy's words; pengajar.kelompokHasil, executed on five cases, puts the sitting in force first and earlier attempts under it, keeps attempt 1 in force with a retake open, keeps an overridden sitting in force («Tidak dapat dihitung») without promoting attempt 1, groups nothing when the read failed, and leaves a result the read does not list as a plain row; the source of the teacher's record reads berlaku_murid_kelas and the page labels, folds, numbers and offers «Minta membaca lagi» on the row in force only; RESTATED (Sharon's C-RW1): «Tidak dapat dihitung» only where the database's L-134 signal (daftar_pengerjaan, per sitting) names the sitting; no row and no signal reads «no official result»"
+    },
+    {
+      "id": "ARC-C205",
+      "runner": "static",
+      "proves": "AR-C row 2, L-66 (Sharon's ruling (i), 02:35Z; her «held first» struck), selftest/arc-c2.test.ts reads the source of the chapter's certificate page: the sitting in force decides only issuance (V-6a), and the certificate held opens whenever the in-force sitting has none, through lama() (myCertificates + tugasSertifikatSaya, the list's own lookup); a plant that removes the fallback is caught"
+    },
+    {
+      "id": "ARC-C206",
+      "runner": "app",
+      "proves": "AR-C row 2, L-66 (Sharon's ruling (i), 02:35Z), selftest/arc-c2-app.test.ts, the rendered html of the running app on the bootstrap learner, attempt 1 passed and its certificate issued by its page, each case from a clean tenant written past the guards and removed: with a retake open, with attempt 2 finalised and overridden (no hint of the override), with attempt 2 finalised and not passed, and with attempt 1's own sitting overridden, the chapter's certificate page shows attempt 1's certificate (data-sertifikat-tampil), in the last case in the same under-review state as the list row; with attempt 2 finalised and passed on official evidence, attempt 2's certificate is issued on load and shown (issuance unchanged)"
+    },
+    {
+      "id": "ARC-C207",
+      "runner": "static",
+      "proves": "AR-C row 2, Daisy's row 2 captures verdict (13fd3347), red first, selftest/arc-c2.test.ts: HasilBersertifikasi rendered with a retake open draws neither hasil.ulang_boleh nor hasil.ulang_disetujui, and the result page's source passes it the open retake; KomposisiMurid rendered marks a certifying row's track tanpa-jalur and not a non-certifying one's, and experience.css draws no track for it; the «Kesempatan sebelumnya (n)» summary does not wrap its chevron"
+    },
+    {
+      "id": "ARC-C208",
+      "runner": "static",
+      "proves": "AR-C row 2, Daisy's fix 2 (ARC-KATA «Row 2 fix 2», 0761b26e) on Sharon's ruling (a), red first, selftest/arc-c2.test.ts: the teacher's row says its verdict word first through mengajar.baris.putusan and siklus.putusan.*, by the sitting's bersertifikasi (pengajar.putusanBaris driven: Lulus, Belum lulus, Belum dapat ditentukan, Mencapai target, Belum mencapai target), the reason on its own line, an unreadable gate explained once by _arti; kelompokHasil carries the read's bersertifikasi; «di bawah target» gone from the teacher's row; Daisy's answers (5ed9f64f): the kind unknown shows the figure only (mengajar.baris.angka), a Pemetaan Awal known by type; the «Minta membaca lagi» list word first by berlaku_murid_kelas's bersertifikasi; the reports' objective cells keep «di bawah target» (reads the copy table and the teacher page's source)"
+    },
+    {
+      "id": "ARC-C209",
+      "runner": "app",
+      "proves": "AR-C row 2, Sharon's ruling (a) requirement, red first, selftest/arc-c2-app.test.ts: on the running app the teacher's record of the bootstrap learner says a certifying passed sitting in force «Lulus · n% (target m%)», a missed must-be-right question «Belum lulus · …» with «Soal penting belum tepat.» on its own line, and an overridden in-force sitting «Tidak dapat dihitung» with NO verdict word; C-RW1: the same sitting on a non-official channel with no override never reads «Tidak dapat dihitung» nor a verdict line (reads the rendered html of the running app)"
+    },
+    {
+      "id": "ARC-C210",
+      "runner": "static",
+      "proves": "AR-C row 2, Daisy's recapture verdict (7569a010) R2-A and R2-C, red first, selftest/arc-c2.test.ts: the «Kesempatan sebelumnya (n)» summary's nowrap outranks .pin-disclosure > summary (ARC-C207's rule lost the cascade), its chevron does not turn where motion is reduced; the learner record's facts are not three narrow columns and a result group spans the row; KomposisiMurid rendered says «Lulus · 6 dari 6 soal» (and Belum lulus, Mencapai target, Belum mencapai target) at the count's weight"
+    },
+    {
+      "id": "ARC-C211",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-C row 2, Daisy's R2-B on Sharon's ruling (03:33Z), selftest/arc-c1.test.ts executes tujuan_belum_tercapai (migration 20270111100000 and its successors) as the class's teacher beside the seeded learner's finalised Uji Penguasaan, each case rolled back: a later attempt with every objective mastered and overridden (not counted) leaves the list exactly as attempt 1 alone gives it; planted, the same attempt counted changes it"
+    },
+    {
+      "id": "ARC-C212",
+      "runner": "static",
+      "proves": "AR-C row 2, Daisy's «R2-B settled» (4bd478dc) on Sharon's ruling, red first, selftest/arc-c2.test.ts reads the copy table and the teacher page's source and executes pengajar.sumberTujuan: the objectives' lead is mengajar.murid1.tujuan_arti_dihitung when the latest sitting does not count (L-134 or no official result) and an earlier one does, tujuan_tidak_dihitung with no list when none counts, tujuan_arti otherwise"
+    },
+    {
+      "id": "ARC-T01",
+      "runner": "static",
+      "proves": "AR-C row T-F22-K06 (Bob 03:20Z, the owner's addition), red first, selftest/arc-t.test.ts executes selftest/suite-db.ts's pilihSuiteDb (a needed suite added transitively in file order, a full run unchanged, no unneeded suite) and reads the run.ts source: fable22.sql declares it needs fable05t1_quick_canonical.sql and targeted runs pick through pilihSuiteDb, so F22-K06 finds its persona in the local app run"
+    },
+    {
+      "id": "ARC-C401",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-C row 4, L-63, Sharon's ruling (a) on Q1 (04:29Z), red first, selftest/arc-c4.test.ts executes pengerjaan_saya (migration 320) as the learner on her own teacher-ended sitting, rolled back: penutupan TEACHER_SCORED and berakhir_pada equal to closure_at, never finalized_at, and no reason or person in the answer; reads its prosrc: names neither closure_by_person_id nor closure_reason (a planted body that does is caught), still asks sesi_disisihkan_bagi_saya; grants authenticated only, none to anon or PUBLIC"
+    },
+    {
+      "id": "ARC-C402",
+      "runner": "static",
+      "proves": "AR-C row 4, §9 (Daisy's «§9 settled for row 4», 1c53d5a3), red first, selftest/arc-c4.test.ts executes src/lib/hle.ts format.sisa (time left rounded down: kurang dari 1 menit, menit, jam under 48 hours, hari; ID and EN) and format.durasi (unchanged) and reads the copy table: the time-left family (atur.meta.sisa, atur.meta.ditahan, sync.lanjut_sisa, pengerjaan.dilepas_henti, atur.lanjut.arti) says {durasi} in her words; the amounts added stay in minutes"
+    },
+    {
+      "id": "ARC-C403",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-C row 4, L-63 with L-121, red first, selftest/arc-c4.test.ts executes pengerjaan_saya (migration 320) as the learner on her own sitting with its school set to WITA, rolled back: zona is institutions.zona_waktu of the sitting's school (Asia/Makassar), so {waktu} is written on that school's clock, never a hard-coded WIB"
+    },
+    {
+      "id": "ARC-C404",
+      "runner": "static",
+      "proves": "AR-C row 4, ARC-KATA §6, red first, selftest/arc-c4.test.ts reads the copy table (hasil.diakhiri_guru in Daisy's words), executes src/lib/pengerjaan-kontrak.ts kalimatDiakhiriGuru (rendered only for a teacher-ended, scored sitting with an end time, on the school's clock, WIB with no zone; nothing for a deadline, a not-counted ending, no end time or no read) and reads the source of the result page and HasilBersertifikasi: pengerjaan_saya read on the result in force, the line drawn under the decision in both branches"
+    },
+    {
+      "id": "ARC-C405",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-C row 4, L-119, Sharon's Q2.2 (04:42Z), red first, selftest/arc-c4.test.ts executes daftar_pengerjaan (migration 320) as guru_a over a rolled-back A1 world: berbatas_waktu is false for an untimed and true for a timed open sitting (authoritative_deadline is not null); reads its prosrc (still asks sesi_disisihkan_bagi_saya) and its grants (authenticated and service_role, none to anon or PUBLIC)"
+    },
+    {
+      "id": "ARC-C406",
+      "runner": "static",
+      "proves": "AR-C row 4, L-119, ARC-KATA §9, red first, selftest/arc-c4.test.ts executes src/lib/pengerjaan-kontrak.ts tindakanUntuk («Tambah waktu» absent on an untimed open sitting, offered on a timed one, not after three extensions), reads the copy table (atur.tanpa_batas in Daisy's words) and the source of AturPengerjaan and KonfirmasiBahaya: atur.tanpa_batas in its place, the normal button style where it is offered"
+    },
+    {
+      "id": "ARC-C407",
+      "runner": "static",
+      "proves": "AR-C row 4, L-118 and ARC-KATA §6, Sharon's Q2.1 (04:42Z), red first, selftest/arc-c4.test.ts reads the copy table (siklus.ditutup_pukul, siklus.kartu.mulai_lagi in Daisy's words), executes src/lib/pengerjaan-kontrak.ts kalimatDitutupSisa (rendered with format.sisa, nothing once closed or with no close; siklus.ditutup_pukul retired) and masihTerbuka (now < closes_at), and reads the source of PermukaanAsesmen and OrientasiAsesmen: no direct assessment_assignments select; the closing line from the orientation's closes_at; after a not-counted ending sync.diakhiri_guru_tidak_dihitung then siklus.kartu.mulai_lagi while still open"
+    },
+    {
+      "id": "ARC-C408",
+      "runner": "static",
+      "proves": "AR-C row 4, L-47, ARC-KATA §9, red first, selftest/arc-c4.test.ts reads the copy table (pengerjaan.sisa_jadwal, pengerjaan.sisa_lima in Daisy's words), executes src/lib/pengerjaan-kontrak.ts kalimatSisaJadwal (time left rendered with format.sisa, nothing with no deadline) and perluSisaLima (once, at 5 minutes or less, never on a held sitting per Sharon C9, never past the deadline, never twice) and reads the source of ItemPlayer: the time left in place of the elapsed clock, the notice a quiet status line"
+    },
+    {
+      "id": "ARC-C409",
+      "runner": "static",
+      "proves": "AR-C row 4, L-121, red first, selftest/arc-c4.test.ts executes src/lib/judul-asesmen.ts judulAsesmen (an Uji Cepat rendered from its opening on the school's clock, a packaged title unchanged) and reads the source of the Mengajar home, the class page and the sittings page: no running assessment named by its stamped database title (b.judul, ini.judul), each through judulAsesmen"
+    },
+    {
+      "id": "ARC-C410",
+      "runner": "static",
+      "proves": "AR-C row 4, Daisy's «Row 4 screens judged» (fad449d8) and «Row 4 answers» (651663c9), red first, selftest/arc-c4.test.ts reads the copy table and the source of ItemPlayer, HasilBersertifikasi and experience.css: the 5-minute notice is a status line directly under «Sisa waktu»; one lock for an ended or held sitting (a held sitting accepts no answer, PR170), the whole siklus.kartu.ditahan then «Kembali ke Belajar», and no «Pilih satu jawaban dulu.» on a locked player (R4-F, 0fd0a02e); R4-D (b): the §3 order kept (D2R-H08), the retake line its own block at body size with the result's block gap before and after"
+    },
+    {
+      "id": "ARC-C111",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-C row 3, Sharon 10:57Z (1), red first, selftest/arc-c1.test.ts executes pengerjaan_saya against the migrations as the learner over a rolled-back sitting with and without authoritative_deadline (berbatas_waktu true for a timed sitting, false for an untimed one) and reads its prosrc (the key is read from authoritative_deadline)"
+    },
+    {
+      "id": "ARC-C104",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-C Sharon C-B1 and C-B2 (09:39Z; 319 amended in place), red first, selftest/arc-c1.test.ts executes berlaku_murid_kelas as the class's teacher over rolled-back cases: a professional-learning sitting is not listed (row_in_learning_context, release_is_professional); dapat_dihitung per sitting (not sesi_disisihkan_bagi_saya) for the in-force attempt overridden with a retake open and for an earlier overridden attempt"
+    },
+    {
+      "id": "ARC-C105",
+      "runner": "static",
+      "proves": "AR-C Sharon C-B2 (09:39Z), red first, selftest/arc-c1.test.ts executes src/lib/pengajar.ts kelompokHasil: each sitting's label from its own dapat_dihitung (in force or earlier overridden → «Tidak dapat dihitung»; no official result and countable → «Tanpa hasil resmi»), never from daftar_pengerjaan's latest-begun row"
+    },
+    {
+      "id": "ARC-C301",
+      "runner": "static",
+      "proves": "AR-C row 3 (C-2, Sharon's order 08:44Z), red first, selftest/arc-c3.test.ts executes src/lib/siklus.ts posisi with { sekaliLagi, ditawarkan } over the Uji Penguasaan's states: open (CREATED, IN_PROGRESS, PAUSED) is berjalan, never ≠ FINALIZED; SUBMITTED is dikumpulkan; an approved retake is sekali_lagi and not finished; a sitting in force is HASIL; begun with none in force is ready only while on offer, else ended; sesiTerbuka is the one open set; peringkat leads with an approved retake"
+    },
+    {
+      "id": "ARC-C302",
+      "runner": "static",
+      "proves": "AR-C row 3 callers (Bob 08:49Z, Daisy 49c0c4b2, Sharon 08:44Z), red first, selftest/arc-c3.test.ts reads the home, the chapter panel, «Apa berikutnya», the result page and KartuTugas and executes statusKey: sesiTerbuka is the one running rule; posisi gets the approved retake from catatanBab; no start on handed in or ended; an approval offers its instrument's own action; siklus.habis never while an approval waits; siklus.di.penguasaan_berjalan (L-64) in Daisy's words; siklus.siap.arti once every lesson is read (L-46); the card shown above keeps title and status line only (R-1)"
+    },
+    {
+      "id": "ARC-C303",
+      "runner": "static",
+      "proves": "AR-C row 3, Daisy's «Row 3: two more step states» (2536d42f), red first, selftest/arc-c3.test.ts reads the copy table (siklus.di.penguasaan_dikumpulkan, _arti, siklus.di.penguasaan_berakhir, _arti in ID and EN), executes statusKey and artiKey over handed in, ended and not offered, ended and offered, and open, and reads the chapter panel and PanelLanjut: the _arti line directly under the heading"
+    },
+    {
+      "id": "ARC-C304",
+      "runner": "static",
+      "proves": "AR-C row 3, Sharon C-R3-G1 (10:46Z), red first, selftest/arc-c3.test.ts executes kalimatSisaJadwal before, at and after a deadline (null at and after zero, never «kurang dari 1 menit») and lewatTenggat over before, at, after, held, no deadline and no state"
+    },
+    {
+      "id": "ARC-C305",
+      "runner": "static",
+      "proves": "AR-C row 3, Sharon C-R3-G1 (10:46Z), red first, selftest/arc-c3.test.ts reads ItemPlayer: every control the ended or held lock disables also carries the past-deadline lock from lewatTenggat, the keyboard is guarded by it, a data-tenggat-lewat status line stands in place of the time left, and the outbox replay is not gated by it; three plants on a copy of the source (one button unlocked, the keyboard guard removed, the replay gated) are caught"
+    },
+    {
+      "id": "ARC-C306",
+      "runner": "static",
+      "proves": "AR-C row 3, Daisy R3-A (02dfed5f), red first, selftest/arc-c3.test.ts executes barisLangkah over every Uji Penguasaan state and two reading-step states (the step's own line only: sekali_lagi, the L-46 line when ready with every lesson read, else none; map.intro only on a reading step) and reads the chapter panel (draws barisLangkah, never map.intro itself)"
+    },
+    {
+      "id": "ARC-C307",
+      "runner": "static",
+      "proves": "AR-C row 3, Daisy R3-B, red first, selftest/arc-c3.test.ts reads the source of «Apa berikutnya» (src/app/belajar/[tugas]/lanjut/page.tsx): no verdict card while a retake is approved; the approval line, «Mulai Uji Penguasaan», then «Lihat bagian yang perlu dipelajari lagi» as a secondary link to the result's parts to review"
+    },
+    {
+      "id": "ARC-C308",
+      "runner": "static",
+      "proves": "AR-C row 3, Daisy R3-C, red first, selftest/arc-c3.test.ts executes catatanTampil (the ended state withholds the chapter's note; every other state and no position keep it) and reads the home: both cards ask it"
+    },
+    {
+      "id": "ARC-C309",
+      "runner": "static",
+      "proves": "AR-C row 3, Sharon 10:57Z (Daisy's display rule within C-R3-G1), red first, selftest/arc-c3.test.ts executes catatanDari (lewat_tenggat only for an open, timed, unheld sitting past its deadline; held keeps ditahan; untimed and handed in untouched) and posisi, statusKey, artiKey and tanpaMulai in the window (berjalan, «Waktu Uji Penguasaan sudah habis», its line, no «Lanjutkan») and before it"
+    },
+    {
+      "id": "ARC-C310",
+      "runner": "static",
+      "proves": "AR-C row 3, Daisy c9c4d17f and Sharon 10:57Z (2), (3), red first, selftest/arc-c3.test.ts reads the copy table (pengerjaan.waktu_habis_kirim in Daisy's words) and ItemPlayer, PermukaanAsesmen, the home and the panel: «sedang dikirim» with no link while answers are queued past the deadline, then pengerjaan.waktu_habis with «Kembali ke Belajar»; the player locked from the route's own server read (lewatAwal, keadaanAwal); «Tersimpan» set only on the server's acknowledgement; the home and the panel pass the window to posisi"
+    },
+    {
+      "id": "ARC-C311",
+      "runner": "static",
+      "proves": "AR-C row 3, Sharon C-R3-G3 (11:23Z), red first, selftest/arc-c3.test.ts executes selisihJam and kunciLewat (a device 3 min fast is not locked before the server's deadline; 3 min slow and opened at +30 s is locked and stays locked on its own clock; only a later deadline from the server unlocks; held and untimed never lock) and reads ItemPlayer, PermukaanAsesmen and actions: the tick, the countdown and the five-minute notice use device time plus the server offset, each keadaanSesi read refreshes it, keadaanSesi returns the server's now, the route passes its request time"
+    },
+    {
+      "id": "ARC-C312",
+      "runner": "static",
+      "proves": "AR-C row 3, Daisy R3-E (c1d2907e), red first, selftest/arc-c3.test.ts reads the source of ItemPlayer and experience.css: the offline note is its own full-width row (pin-baris-penuh, role=status) directly after the clock's slot, outside the buttons' pin-sbchrome, and .pin-baris-penuh takes the bar's whole width"
+    },
+    {
+      "id": "ARC-C313",
+      "runner": "static",
+      "proves": "AR-C, L-165 (Daisy's words), red first, selftest/arc-c3.test.ts reads the copy table (pengerjaan.pilih_dulu_banyak in Daisy's words; alasan.nonaktif.jawab unchanged) and the source of ItemPlayer: the disabled-answer hint per item type, MCQ_MULTI the «at least one» key, MCQ_SINGLE the single-answer key"
+    },
+    {
+      "id": "ARC-C501",
+      "runner": "static",
+      "proves": "AR-C row 5, C-5 cond. 1 and 5(i) (Sharon 12:24Z), red first, selftest/arc-c5.test.ts reads the source of the chapter page and /peta: the Pemetaan Awal block's map is read with state.pre_in_force only and the Uji Penguasaan block's outcome and map with state.post_in_force only (BlokPemetaan, BlokPenguasaan); a plant putting post_in_force into the Pemetaan Awal read is caught by the same check"
+    },
+    {
+      "id": "ARC-C502",
+      "runner": "static",
+      "proves": "AR-C row 5, Daisy's ARC-KATA \u00a78 and Sharon Q2, red first, selftest/arc-c5.test.ts reads the copy table and executes src/lib/saran-bab.ts: rekomendasi.dari.pemetaan and rekomendasi.dari.penguasaan in Daisy's words; {n} filled from the shown sitting's outcome.percobaan_ke and nothing said without one; no page or block source hands post_percobaan_ke to a recommendation block; the result page's \u00abBaca lagi\u00bb block (HasilBersertifikasi source) carries the same eyebrow"
+    },
+    {
+      "id": "ARC-C503",
+      "runner": "static",
+      "proves": "AR-C row 5, C-5 cond. 3 and Daisy 12:27Z, red first, selftest/arc-c5.test.ts executes kartuPemetaan (src/lib/saran-bab.ts) and renders BlokPemetaan (src/components/siklus/BlokSaran.tsx): RESTATED (Sharon's R5-C (a)) beside a certifying result that passed no card and no block; beside one not passed the KUAT cards are dropped and the rest keep their order, otherwise KUAT stays; an all-KUAT block beside it is not drawn, eyebrow included; map.tingkat.arti only under a shown tier mark"
+    },
+    {
+      "id": "ARC-C504",
+      "runner": "static",
+      "proves": "AR-C row 5, C-5 cond. 4, red first, selftest/arc-c5.test.ts reads the source of BlokSaran.tsx, saran-bab.ts, the chapter page and /peta: BlokPemetaan takes only its own cards, the \u00abbeside a certifying result\u00bb flag and (R5-C) the \u00abit passed\u00bb flag, each from the same sitting's outcome (keadaan RESMI, bersertifikasi, lulus === true), BlokPenguasaan only the Uji Penguasaan sitting's own outcome and map; bacaLagiHasil reads nothing of the Pemetaan Awal; neither block's cards are computed from the other's"
+    },
+    {
+      "id": "ARC-C505",
+      "runner": "static",
+      "proves": "AR-C row 5, C-5 cond. 5(ii), red first, selftest/arc-c5.test.ts executes kartuPemetaan (src/lib/saran-bab.ts) and renders BlokPemetaan: a certifying sitting's map (BACA_LAGI rows only) fed to the Pemetaan Awal block leaves no card and draws nothing"
+    },
+    {
+      "id": "ARC-C506",
+      "runner": "app",
+      "proves": "AR-C row 5, Sharon's D5-1, red first, selftest/arc-c5-app.test.ts, the rendered html of the running app on the bootstrap learner with a not-passed certifying attempt in force, each case from a clean tenant written past the guards and removed: on official evidence, set aside (OFFICIAL → SYNTHETIC override) and on a non-official channel, the chapter page lists exactly the result page's sections to read again (data-baca-kode), in order, under «Saran dari Uji Penguasaan, Kesempatan ke-1», with no «Sudah kuat» in a Pemetaan Awal block; /peta is checked the same where the chapter has a finalised Pemetaan Awal, and otherwise must answer «Halaman ini tidak ada» (its own rule; the bootstrap chapter has none)"
+    },
+    {
+      "id": "ARC-C507",
+      "runner": "static",
+      "proves": "AR-C row 5, found on Daisy's captures (the J3 world), red first, selftest/arc-c5.test.ts reads the source of the chapter page: the step card's line about the map's cards (map.intro via barisLangkah) is drawn only while the Pemetaan Awal block draws cards (adaSaranAwal, kartuPemetaan with the same «beside» flag), never over hidden cards beside a certifying result"
+    },
+    {
+      "id": "ARC-C508",
+      "runner": "static",
+      "proves": "AR-C row 5, Daisy R5-A (21:46Z), red first, selftest/arc-c5.test.ts executes barisLangkah (src/lib/siklus.ts): the step card's map intro or L-46 line on the reading steps (PETA, PELAJARAN) only; nothing on HASIL («Selesai») or PEMETAAN"
+    },
+    {
+      "id": "ARC-C509",
+      "runner": "static",
+      "proves": "AR-C row 5, Daisy R5-B (21:46Z), red first, selftest/arc-c5.test.ts reads the source of /peta (src/app/belajar/[tugas]/peta/page.tsx): the eyebrow pretest.done and the intro map.intro are drawn once each, only while the Pemetaan Awal block draws cards (adaPetaAwal); the h1 map.title unconditionally; a plant (the header as built at 3b8d047e) is caught"
+    },
+    {
+      "id": "ARC-C510",
+      "runner": "static",
+      "proves": "AR-C row 5, Daisy after R5-B and R5-C (22:05Z), red first, selftest/arc-c5.test.ts reads the copy table (map.kosong in her ID and EN words) and the source of /peta (src/app/belajar/[tugas]/peta/page.tsx): map.kosong drawn once, only when neither the Pemetaan Awal block (adaPetaAwal) nor the Uji Penguasaan block (adaSaranUji) draws; the lesson link stays; a plant is caught"
+    },
+    {
+      "id": "ARC-C5B4",
+      "runner": "static",
+      "proves": "AR-C row 5b, Daisy R5-D (ARC-KATA 49477768), red first, selftest/arc-c5b-r5de.test.ts executes utamaDenganTanpaPutusan and habisBoleh (src/lib/siklus.ts), reads the rendered PanelLanjut and the source of the home and «Apa berikutnya»: a finished chapter not counted (or with no official result) leads the home when nothing else does, with its heading, its meaning and «Lihat semua langkah» alone; siklus.habis is never drawn beside a 5b state; plants (the rules and the panel as at 0be7d015) are caught"
+    },
+    {
+      "id": "ARC-C5B5",
+      "runner": "static",
+      "proves": "AR-C row 5b, Daisy R5-E (ARC-KATA 49477768), red first, selftest/arc-c5b-r5de.test.ts reads the copy table (hasilbelajar.belum_berlaku in Daisy's words) and the rendered KomposisiMurid: the new key leads Hasil Belajar when no chapter has a verdict and one is in a 5b state; hasilbelajar.belum_ada stays for chapters under way; a plant (Hasil Belajar as at 0be7d015) is caught"
+    },
+    {
+      "id": "ARC-L1661",
+      "runner": "static",
+      "proves": "AR-C, L-166 (Sharon's ruling (A), L166-1 to L166-5), red first, selftest/arc-l166.test.ts executes siklus.bolehUlangDalamBatas, perluCekUlang and posisi: a within-limit attempt is offered only when the latest is FINALIZED, not passed and not TIDAK_DIHITUNG, no approval waits and the database's own answer (assessment_orientation) is yes; posisi gives it its own PENGUASAAN «ulang» step with a start; its heading and card line have copy; two plants (offered after a pass; the database ignored) are caught"
+    },
+    {
+      "id": "ARC-L1662",
+      "runner": "static",
+      "proves": "AR-C, L-166 (L166-1, L166-4), red first, selftest/arc-l166.test.ts reads the source of the home, the chapter page, the result page, «Apa berikutnya», /penguasaan, HasilBersertifikasi, HasilTanpaPutusan, src/lib/pengerjaan.ts and pengerjaan-kontrak.ts: each surface reads ulangDalamBatas (the database's answer); /penguasaan starts a new attempt in that state; the result page and «Apa berikutnya» offer «Mulai Uji Penguasaan»; no surface reads an attempt count or limit (plant caught); «minta» stays at used-up only"
+    },
+    {
+      "id": "ARC-L1663",
+      "runner": "static",
+      "proves": "AR-C, L-166, migration 322 (the owner 07:43Z, ACTIVE-GOVERNANCE §5; Sharon's 322 conditions), red first, selftest/arc-l166-db.test.ts executes may_start_assessment and start_learning_session as the learner, each case rolled back: within the limit not passed starts; a certifying counted pass refuses PASSED_IN_FORCE (before the limit), except with an unused approved grant, a set-aside pass, a pass undone by a key correction, a non-official sitting in a real school or a non-certifying assessment; a synthetic-by-declaration school's pass refuses; the Pemetaan Awal is unchanged; lulus_berlaku equals session_outcome.lulus; a suspended learner does not start; five plants caught"
+    },
+    {
+      "id": "ARC-L1664",
+      "runner": "static",
+      "proves": "AR-C, L-166, migration 322, Sharon's 08:15Z terms (a pass ends the cycle), red first, selftest/arc-l166-izin.test.ts executes may_start_assessment as the learner and minta_percobaan and daftar_pengerjaan as her teacher, each case rolled back: a grant approved before the result in force was computed lapses after a pass (PASSED_IN_FORCE) while one decided after it is honoured; the teacher's request after a pass is refused PASSED_IN_FORCE and accepted with no pass in force; daftar_pengerjaan's unused-grant column equals the one helper in both; three plants caught"
+    },
+    {
+      "id": "ARC-L1665",
+      "runner": "static",
+      "proves": "AR-C, L-166, red first, selftest/arc-l166-kata.test.ts reads the copy table, executes siklus (statusKey, barisLangkah, kalimatKesempatan) and reads src/lib/pengerjaan.ts and the learner surfaces: Daisy's siklus.kartu.kesempatan_tersedia word for word in ID and EN and the provisional keys gone; the within-limit step's heading is siklus.di.penguasaan and its line kesempatan_tersedia; Daisy's no-limit siklus.kartu.kesempatan_tersedia_tanpa_batas (08:15Z); kalimatKesempatan fills {n} and {batas}, says the number only with no limit, and nothing without a number (plant caught); ulangDalamBatas decides on may_start_assessment's own ok (Sharon 08:08Z); the result page, «Apa berikutnya», HasilBersertifikasi, the chapter page and the home draw the line through kalimatKesempatan"
+    },
+    {
+      "id": "ARC-L1666",
+      "runner": "static",
+      "proves": "AR-C, L-166 after a pass (Daisy 07:56Z (a); the owner 07:43Z), red first, selftest/arc-l166-kata.test.ts reads the copy table and the source of SudahLulus, /penguasaan and the start action: Daisy's three keys word for word in ID and EN; /penguasaan asks may_start and on PASSED_IN_FORCE draws SudahLulus (heading focused, «Buka pelajaran bab ini» first, «Lihat hasil» second) instead of a redirect, with no start of any kind (plant caught); a stale «Mulai» refused PASSED_IN_FORCE returns to that page"
+    },
+    {
+      "id": "ARC-L1667",
+      "runner": "static",
+      "proves": "AR-C, L-166 after a pass, the teacher's row (Sharon's case 12, app half; Daisy's kesempatan.gugur_lulus, accepted by Bob 08:17Z), red first, selftest/arc-l166-kata.test.ts executes tindakanUntuk and metaBaris on rows: BarisPengerjaan carries daftar_pengerjaan's lulus_berlaku; no «minta» after a pass at any count, «minta» as before with no pass (plant caught); an APPROVED grant left unused when the pass came reads «Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.» in place of «disetujui»; a live or used grant reads as before"
+    },
+    {
+      "id": "ARC-L1668",
+      "runner": "static",
+      "proves": "AR-C, L-166 after a pass, the stale screens (Daisy 22:36Z (b) the teacher's «Minta satu kesempatan lagi», (c) the queue's «Setujui»/«Tolak»), selftest/arc-l166-kata.test.ts executes the contract (PR170 / PASSED_IN_FORCE read as its own code, read back from the address, the sentence pengerjaan.galat.passed_in_force and not the generic failure's) and reads the two actions, the Atur panel, the queue and the three pages: the code is carried through the redirect (kode, k_kode) and drawn in the «minta» form or the panel's own line once «minta» is gone, and in the queue on the request's own row or, for a lapsed request no longer listed, in the line above the list (three plants caught)"
+    },
+    {
+      "id": "ARC-L1669",
+      "runner": "static",
+      "proves": "AR-C, L-166, «Apa berikutnya» within the limit (Daisy 23:15Z F1; ARC-KATA row 4), red first, selftest/arc-l166-kata.test.ts reads the source of «Apa berikutnya» (src/app/belajar/[tugas]/lanjut/page.tsx): the verdict card ([data-target=\"belum\"], «Bab ini sudah selesai dikerjakan.») is guarded by !disetujui and !ulangBatas, so it is absent while a retake is on offer or granted, and kept for BELUM and BELUM_CAPAI otherwise (plant: the old guard is caught)"
+    },
+    {
+      "id": "ARC-C5C1",
+      "runner": "static",
+      "proves": "AR-C row 5c (Daisy, ARC-KATA 1367341f), red first, selftest/arc-c5c.test.ts reads the copy table (atur.tanpa_batas_polos «Tanpa batas waktu» / «No time limit») and the source of AturPengerjaan (src/components/mengajar/AturPengerjaan.tsx): the new key drawn once, only for an open untimed sitting with no close (no tenggat); atur.tanpa_batas kept for the case with a close; a plant (the panel as at 1d8978db) is caught"
+    },
+    {
+      "id": "ARC-C5B1",
+      "runner": "static",
+      "proves": "AR-C row 5b (C-R5-1; Sharon D5B-2), red first, selftest/arc-c5b.test.ts executes session_outcome as the learner on her own Uji Penguasaan, each case rolled back: official reads as before plus keadaan RESMI; set aside by an integrity review (sesi_disisihkan_bagi_saya, asked first) reads exactly {diagnostik:false, keadaan:TIDAK_DIHITUNG, percobaan_ke}; outside official_sessions reads exactly {diagnostik:false, keadaan:TANPA_HASIL_RESMI, percobaan_ke}; the same sitting in a school declared is_synthetic keeps its verdict (Sharon's ruling (a)); the branch sits after the Pemetaan Awal's return; plants (the set-aside question removed, a verdict key added, the is_synthetic clause dropped) are caught"
+    },
+    {
+      "id": "ARC-C5B2",
+      "runner": "static",
+      "proves": "AR-C row 5b (Sharon D5B-1; Daisy's words), red first, selftest/arc-c5b.test.ts reads the copy table and executes src/lib/siklus.ts and saran-bab.ts: Daisy's four hasil.* keys and two siklus.putusan.* words in ID and EN; kata-terlarang v3.3; ketuntasan null, putusan the state and bacaLagiHasil empty for both new states, a stray verdict notwithstanding; the «beside» flag on the chapter page and /peta asks bersertifikasi === true && keadaan === RESMI; a sweep of src finds no lulus === false or !x.lulus without the state beside it (plant caught)"
+    },
+    {
+      "id": "ARC-C5B3",
+      "runner": "static",
+      "proves": "AR-C row 5b (Sharon D5B-1), red first, selftest/arc-c5b.test.ts reads the source of the result page and hasil-belajar.ts, and the rendered output of HasilTanpaPutusan and KomposisiMurid: a state without a verdict is answered before any review read; the result says the heading, its meaning and «Kesempatan ke-{n}» alone (no verdict, count, list or retake line); the Hasil Belajar row says the heading with no figure; the home and «Apa berikutnya» say it through putusan()"
+    },
+    {
+      "id": "ARC-C413",
+      "runner": "static",
+      "proves": "AR-C row 4, Daisy's «Row 4 recapture judged» R4-G (0fd0a02e), red first, selftest/arc-c4.test.ts executes src/lib/pengerjaan-tampil.ts metaBaris: an open sitting from the second attempt on reads «Kesempatan ke-{n} · Mulai … · sisa …» (hasil.percobaan_ke, ID and EN), the first attempt, no ordinal and an ended sitting do not"
+    },
+    {
+      "id": "ARC-C412",
+      "runner": "static",
+      "proves": "AR-C L-163 on the page (red first), selftest/arc-c4.test.ts executes src/lib/pengerjaan-tampil.ts kelompokA1: a learner who handed in before and has a new sitting open is grouped «sedang» (its own Badge when held), a granted attempt not yet started «belum», otherwise the three lists' state; reads /mengajar/[kelas]/siapa: every row grouped through kelompokA1 and the state filter's counts counted from the rows as grouped"
+    },
+    {
+      "id": "ARC-C411",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-C L-163 (Bob 07:06Z), red first, selftest/arc-c4.test.ts executes daftar_pengerjaan (migration 320) as guru_a over a rolled-back A1 world: an approved further attempt, the next sitting ended as not counted, then a new sitting open on an ordinary attempt reads OPEN with izin_belum_dipakai false (the open sitting's own state wins); approved with no sitting open still reads izin_belum_dipakai true (the A1 «belum» rule)"
     },
     {
       "id": "API-01",

@@ -266,7 +266,8 @@ export const c1wLayarTests: SelfTest[] = [
         ["studio.kunci.selesai", "Selesai. {n} hasil dihitung ulang pada {waktu}. Hasil asli dan jawaban murid tetap tersimpan.", "staff"],
         ["mengajar.materi.dihentikan_penerbit", "Dihentikan penerbit · tidak dapat dimulai lagi; hasil tetap dihitung", "educator"],
         ["mengajar.materi.ada_perbaikan", "Ada perbaikan · terbit {tanggal}", "educator"], ["mengajar.materi.pindahkan", "Pindahkan penugasan", "educator"],
-        ["hasil.dikoreksi", "Hasil ini dihitung ulang karena penilaian satu soal diperbaiki. Hasil asli tetap tersimpan.", "learner"],
+        // RESTATED (AR-C, Daisy's ARC-KATA §12, carried from ARA-KATA §12): «satu soal» is number-neutral here too
+        ["hasil.dikoreksi", "Hasil ini dihitung ulang karena penilaian soal diperbaiki. Hasil asli tetap tersimpan.", "learner"],
         ["verifikasi.status.DITINJAU", "Sedang ditinjau", "public"],
         // RESTATED (AR-A, Daisy ARA-KATA §12 ad2d5694): «satu soal» became number-neutral, true for any number of corrections
         ["verifikasi.status.DITINJAU.arti", "Sertifikat ini benar diterbitkan oleh {sekolah}. Penilaian soal di asesmennya diperbaiki, dan sekolah penerbit sedang meninjau sertifikat ini. Sampai selesai, sertifikat ini tidak dinyatakan berlaku. Hubungi sekolah penerbit untuk keterangan.", "public"],

@@ -1,5 +1,6 @@
 import "server-only";
 import { supabaseServer } from "@/lib/supabase/server";
+import { bolehUlangDalamBatas, perluCekUlang, type Putusan } from "@/lib/siklus";
 import { catatanDari, type BarisAntrean, type BarisPengerjaan, type CatatanBab, type PengerjaanSaya } from "@/lib/pengerjaan-kontrak";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -60,6 +61,33 @@ export async function kesempatanSaya(penugasanAsesmen: string): Promise<boolean>
   return !error && data === true;
 }
 
+/** AR-C, L-166: the attempt on offer, numbered for Daisy's line (siklus.kartu.kesempatan_tersedia); null where unknown. */
+export type Kesempatan = { n: number | null; batas: number | null };
+
+/**
+ * AR-C, L-166 (Sharon's ruling (A), 07:38Z; L166-1 as accepted 08:08Z): whether the learner is offered an attempt left
+ * under the limit. The database decides: may_start_assessment's own `ok` (not whether assessment_orientation answered,
+ * which it also does on a maintenance refusal); nothing here counts or compares attempts. Asked only in
+ * bolehUlangDalamBatas's own state (perluCekUlang); a failed read offers nothing. Once offered, the attempt's number and
+ * the limit are the orientation's own figures, handed back for the line only (n is the attempt this would be). `putusan`
+ * is the result in force's word (putusan()), `sekaliLagi` whether an approved attempt waits.
+ */
+export async function ulangDalamBatas(
+  state: { post_status: string | null; post_assignment: string | null },
+  o: { sekaliLagi: boolean; putusan: Putusan | null | undefined },
+): Promise<Kesempatan | null> {
+  if (!perluCekUlang(state, o)) return null;
+  const c = (await supabaseServer()) as any;
+  const { data, error } = await c.rpc("may_start_assessment", { p_assessment_assignment: state.post_assignment });
+  const ditawarkan = !error && Array.isArray(data) && data[0]?.ok === true;
+  if (!bolehUlangDalamBatas({ postStatus: state.post_status, putusan: o.putusan, sekaliLagi: o.sekaliLagi, ditawarkan })) return null;
+  const { data: or } = await c.rpc("assessment_orientation", { p_assessment_assignment: state.post_assignment });
+  const r = Array.isArray(or) ? or[0] : null;
+  const pakai = typeof r?.attempts_used === "number" ? r.attempts_used : null;
+  const batas = typeof r?.attempt_limit === "number" ? r.attempt_limit : null;
+  return { n: pakai === null ? null : pakai + 1, batas };
+}
+
 /**
  * A chapter's A1 note for its learner: the Uji Penguasaan's latest sitting when there is one, else the Pemetaan
  * Awal's. Two small reads of the caller's own (pengerjaan_saya, percobaan_saya); a failed read says nothing.
@@ -78,4 +106,12 @@ export async function catatanBab(state: {
     status === "FINALIZED" || status === "TERMINATED" || status === "EXPIRED" ? kesempatanSaya(penugasan).catch(() => false) : Promise.resolve(false),
   ]);
   return catatanDari(post ? "POST_TEST" : "PRE_TEST", status, k, izin, Date.now());
+}
+
+/**
+ * AR-C row 4 (Sharon's Q2.1): the request's instant, read once on the server alongside the page's other reads, so
+ * «still open» (now < closes_at) and the time left are decided there and passed down, never read during a render.
+ */
+export async function kiniPermintaan(): Promise<number> {
+  return Date.now();
 }

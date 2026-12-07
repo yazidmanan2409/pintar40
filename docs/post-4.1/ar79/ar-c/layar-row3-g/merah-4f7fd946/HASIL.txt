@@ -1,0 +1,4 @@
+G1-A 390: FAIL (home says time up: false, «Lanjutkan» links: 1; time left said: true; data-tenggat-lewat: 0; enabled buttons: ["Simpan & Jeda","Daftar soal","A1/2","B3/15","C3/10","D2/10","Tandai soal ini","Berikutnya"]; option-like enabled: 4; responses 0 → 1)
+G1-A 320: FAIL (home says time up: false, «Lanjutkan» links: 1; time left said: true; data-tenggat-lewat: 0; enabled buttons: ["Simpan & Jeda","Daftar soal","A3/6","B2/4","C2/3","D1/4","Tandai soal ini","Kembali","Berikutnya"]; option-like enabled: 4; responses 1 → 2)
+G1-B 390: FAIL (queued: 1; sending line: 0, link while sending: 0; responses before online 0, after 1; then time-up line: 0, link: 0; response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 11:13:32.494776+00|asserted -)
+G1-B 320: FAIL (queued: 1; sending line: 0, link while sending: 0; responses before online 0, after 1; then time-up line: 0, link: 0; response|seq 1|LATE_SYNC|is_final true|received 2026-12-01 11:14:27.112572+00|asserted -)

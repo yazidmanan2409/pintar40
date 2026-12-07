@@ -2,7 +2,7 @@ import "server-only";
 import { namaBab } from "@/lib/nama-bab";
 import { keadaanSertifikat } from "@/lib/sertifikat-kontrak";
 import * as engine from "@/lib/assessment-engine";
-import { alasanBelum, bagianUlang, hitunganSegel, ketuntasan, type Ketuntasan } from "@/lib/siklus";
+import { alasanBelum, bagianUlang, hasilTanpaPutusan, hitunganSegel, ketuntasan, type Ketuntasan, type KeadaanTanpaPutusan } from "@/lib/siklus";
 import { namaTujuan } from "@/components/siklus/PerTujuan";
 
 /**
@@ -43,6 +43,8 @@ export type BabHasil = {
   gerbang?: boolean;
   /** D2-R (R-h): a certifying result (the sitting's captured purpose): «Lulus» / «Belum lulus», counts only, no parts */
   bersertifikasi?: boolean;
+  /** AR-C row 5b (C-R5-1): the Uji Penguasaan in force is not counted (TIDAK_DIHITUNG) or not official (TANPA_HASIL_RESMI); no figure */
+  tanpaPutusan?: KeadaanTanpaPutusan;
   /** Daisy's ruling on the null case: a certifying pass's certificate (keadaanSertifikat); the row links to it unless null */
   sertifikat?: "DISIAPKAN" | "ADA" | null;
 };
@@ -57,7 +59,7 @@ export async function adaHasilTertutup(db: engine.EngineClient, aktif: Set<strin
   for (const a of tugas) {
     if (aktif.has(a.learning_assignment_id)) continue;
     const state = await engine.cycleState(db, a.learning_assignment_id).catch(() => null);
-    if (state && ((state.post_session && state.post_status === "FINALIZED") || (state.pre_session && state.pre_status === "FINALIZED"))) return true;
+    if (state && (state.post_in_force || state.pre_in_force)) return true;
   }
   return false;
 }
@@ -87,6 +89,11 @@ export async function hasilBelajar(db: engine.EngineClient): Promise<BabHasil[]>
     if (!t.post_session) return null;
     // D2-R (R-h): the outcome first; a certifying result's review is never asked for (the database refuses it too)
     const outcome = await engine.outcome(db, t.post_session).catch(() => null);
+    // AR-C row 5b (C-R5-1; Sharon D5B-1): a sitting the record does not count says so, before any review is asked for
+    if (hasilTanpaPutusan(outcome)) {
+      return { ...berjalan, keadaan: "SELESAI", tanpaPutusan: outcome.keadaan, ...(a.status === "WITHDRAWN" ? { ditarik: true } : {}),
+               ...(t.ulang_berjalan === true ? { ulangBerjalan: true } : {}) };
+    }
     const bersertifikasi = outcome?.bersertifikasi === true;
     const tanpaTinjauan: Awaited<ReturnType<typeof engine.review>> = [];
     const [review, delta, peta, pelajaran, dihitungUlang] = await Promise.all([

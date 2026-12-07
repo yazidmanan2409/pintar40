@@ -582,6 +582,11 @@ begin
   perform selftest.as_owner();
   perform selftest.purge_cycle_evidence();
   ok := true; detail := '';
+  -- RESTATED (AR-C L-166, migration 322; the owner 2 Dec 07:43Z): a certifying pass in force now refuses a further
+  -- start (PASSED_IN_FORCE), and this test sat the same chapter twice with every answer right. INV-11 compares the two
+  -- sittings' scores and needs neither to certify (the second already does not, Sharon's condition 3), so the first is
+  -- started non-certifying too, as non-certifying practice stays open after a pass. Put back with the second's restore.
+  update public.mode_policy set certifies = false where mode = 'POST_TEST';
   perform selftest.as_user('siklus-email@synthetic.pintar.test');
   perform selftest.pre_finished(f.aa_pre);   -- W6.10: the Uji Penguasaan waits for the Pemetaan Awal
   s_post := public.start_learning_session(f.aa_post);

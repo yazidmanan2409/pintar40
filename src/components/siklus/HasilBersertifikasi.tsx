@@ -3,7 +3,8 @@ import Ikon from "@/components/Ikon";
 import { TeksBaris } from "@/components/teks/Teks";
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import type { LessonEntry, Outcome, ReadingMapCard } from "@/lib/assessment-engine/types";
-import { alasanBelum, bagianUlang, hitunganSegel, ketuntasan } from "@/lib/siklus";
+import { alasanBelum, hitunganSegel, ketuntasan } from "@/lib/siklus";
+import { bacaLagiHasil, judulSaranPenguasaan } from "@/lib/saran-bab";
 
 /**
  * D2-R (R-h, ruling 74, 74a, 74b; Daisy's D2R-KATA.md §3 and §6): A CERTIFYING RESULT, IN COUNTS ONLY.
@@ -20,19 +21,32 @@ import { alasanBelum, bagianUlang, hitunganSegel, ketuntasan } from "@/lib/siklu
  * Never «tidak lulus». No per-question row, no key, no explanation, no mastery figure per objective: the database
  * withholds them (20270124100000) and the engine refuses a result that carries one (jagaHasil). Staff views are unchanged.
  */
-export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, locale, dihitungUlang, sertifikat = null }: {
+export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, locale, dihitungUlang, sertifikat = null, disetujui = false, ulangDalamBatas = false, kalimatUlang = null, ulangBerjalan = false, diakhiriGuru = null }: {
   outcome: Outcome; peta: readonly ReadingMapCard[]; pelajaran: readonly LessonEntry[]; tugas: string; locale: Locale;
   dihitungUlang: boolean;
   /** Daisy's §9 and her ruling on the null case (keadaanSertifikat): DISIAPKAN, the line and the link; ADA, the link
    *  alone; null, nothing */
   sertifikat?: "DISIAPKAN" | "ADA" | null;
+  /** AR-C (ARC-KATA §5; L-56, L-57): an approved further attempt waits (percobaan_saya), so the retake is offered, not described. */
+  disetujui?: boolean;
+  /** AR-C, L-166: an attempt left under the limit, on the database's own answer (ulangDalamBatas) */
+  ulangDalamBatas?: boolean;
+  /** AR-C, L-166 (Daisy): its line, «Kesempatan ke-{n} dari {batas} dapat dikerjakan.» (kalimatKesempatan), or none */
+  kalimatUlang?: string | null;
+  /** Daisy (13fd3347): a later attempt is open; its banner on the page is the only next step, so no retake line here. */
+  ulangBerjalan?: boolean;
+  /** AR-C row 4, ARC-KATA §6 (L-63): the teacher ended and scored this sitting, said under the decision (kalimatDiakhiriGuru) */
+  diakhiriGuru?: string | null;
 }) {
   const s = (k: HleEvent) => t(k, "learner", { locale });
   const keputusan = ketuntasan(outcome);
   const gerbang = alasanBelum(outcome) === "GERBANG";
   // ruling 74a item 2 (the owner, via Bob 04:02Z): the sections still to learn are advice on EVERY certifying result, a
   // pass included (a pass with an objective below the mark still names it); the retake line stays on «Belum lulus»
-  const baca = keputusan ? bagianUlang(null, null, peta, pelajaran, outcome.tujuan_gerbang_kode ?? [], outcome.tujuan_ulang ?? []) : [];
+  // AR-C row 5 (D5-1): the one list the chapter page and /peta also draw for this sitting (bacaLagiHasil), never a second
+  const baca = bacaLagiHasil(outcome, peta, pelajaran);
+  // AR-C row 5, Daisy's ARC-KATA §8: the block names its source, «… Kesempatan ke-{n}» of THIS sitting (Sharon Q2)
+  const saran = judulSaranPenguasaan(outcome.percobaan_ke, locale);
   const hitungan = hitunganSegel(outcome.ringkasan, []);
 
   return (
@@ -59,14 +73,16 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
           <p data-alasan={gerbang ? "gerbang" : "di-bawah"}><strong>{s("hasil.belum_lulus")}</strong> {s(gerbang ? "hasil.target.belum_gerbang" : "hasil.belum_lulus_arti")}</p>
         </div>
       ) : null}
+      {diakhiriGuru ? <p className="pin-meta" data-diakhiri-guru="">{diakhiriGuru}</p> : null}
 
       {/* 2. What to read again: advice, never a verdict on mastery (74b). */}
       {baca.length > 0 ? (
-        <section className="pin-sec" data-baca-lagi="">
+        <section className="pin-sec" data-baca-lagi="" data-saran="penguasaan">
+          {saran ? <p className="pin-eyebrow">{saran}</p> : null}
           <p className="pin-ulang-judul">{s("hasil.baca_lagi")}</p>
           <ul className="pin-ulang">
             {baca.map((b) => (
-              <li key={b.kode}>
+              <li key={b.kode} data-baca-kode={b.kode}>
                 {b.lessonId ? <Link href={`/belajar/${tugas}/pelajaran/${b.lessonId}`}>{b.pelajaran}</Link> : null}
                 {b.lessonId ? " · " : ""}<TeksBaris teks={b.nama} />
               </li>
@@ -77,7 +93,20 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
       ) : null}
 
       {/* 3. The retake, under the school's rules. */}
-      {keputusan === "BELUM" ? <p data-ulang-boleh="">{s("hasil.ulang_boleh")}</p> : null}
+      {/* Daisy R4-D (b): its own block at body size, with the result's block gap before and after */}
+      {keputusan === "BELUM" && !ulangBerjalan ? (
+        <section className="pin-sec pin-ulang-blok" data-ulang="">{disetujui ? (
+          <div className="pin-actions" data-ulang-disetujui="">
+            <p>{s("hasil.ulang_disetujui")}</p>
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+          </div>
+        ) : ulangDalamBatas ? (
+          <div className="pin-actions" data-ulang-dalam-batas="">
+            {kalimatUlang ? <p data-kesempatan="">{kalimatUlang}</p> : null}
+            <Link className="pin-btn pin-primary" href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan")}</Link>
+          </div>
+        ) : <p data-ulang-boleh="">{s("hasil.ulang_boleh")}</p>}</section>
+      ) : null}
 
       {/* 4. The counts, secondary; the attempt this was (R-f). */}
       <p className="pin-meta pin-num" data-hitungan="">

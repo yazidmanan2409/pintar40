@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { t, format, type HleEvent, type Locale, type Persona } from "@/lib/hle";
-import { statusKey, type Posisi } from "@/lib/siklus";
+import { artiKey, kataPanel, type KeadaanTanpaPutusan, type Posisi } from "@/lib/siklus";
 import JejakSiklus from "./JejakSiklus";
 
 /**
@@ -16,11 +16,12 @@ export default function PanelLanjut({
   subjek,
   judul,
   posisi,
-  aksi,
+  aksi: aksiLangkah,
   ringkasan,
   locale,
   persona,
   catatan = null,
+  tanpaPutusan = null,
 }: {
   subjek: string;
   judul: string;
@@ -33,8 +34,13 @@ export default function PanelLanjut({
   ringkasan: string;
   locale: Locale;
   persona: Persona;
+  /** AR-C row 5b, Daisy R5-D: the chapter's Uji Penguasaan in force is not counted or not official: its heading and line, «Lihat semua langkah» alone */
+  tanpaPutusan?: KeadaanTanpaPutusan | null;
 }) {
   const s = (k: HleEvent) => t(k, persona, { locale });
+  const kata = kataPanel(posisi, tanpaPutusan);
+  // AR-C row 5b, Daisy R5-D: a chapter not counted offers no step of its own, only «Lihat semua langkah»
+  const aksi = tanpaPutusan ? null : aksiLangkah;
   return (
     <section className="pin-lanjut">
       <p className="pin-eyebrow">{s("siklus.panel.eyebrow")}</p>
@@ -42,13 +48,15 @@ export default function PanelLanjut({
         {subjek} · {judul}
       </p>
       <h2>
-        {s(statusKey(posisi) as HleEvent)}
-        {posisi.langkah === "PELAJARAN" && posisi.pelajaranTotal > 0
+        {s(kata.judul as HleEvent)}
+        {!tanpaPutusan && posisi.langkah === "PELAJARAN" && posisi.pelajaranTotal > 0
           ? ` — ${format.number(posisi.pelajaranSelesai, locale)} ${s("siklus.dari")} ${format.number(posisi.pelajaranTotal, locale)} ${s("siklus.selesai_n")}`
           : ""}
       </h2>
+      {artiKey(posisi) ? <p className="pin-sub" data-arti-langkah="">{s(artiKey(posisi) as HleEvent)}</p> : null}
+      {tanpaPutusan && kata.arti ? <p className="pin-sub" data-keadaan={tanpaPutusan}>{s(kata.arti as HleEvent)}</p> : null}
       <JejakSiklus posisi={posisi} locale={locale} />
-      {catatan ? <p data-catatan-bab="">{catatan}</p> : null}
+      {catatan && !tanpaPutusan ? <p data-catatan-bab="">{catatan}</p> : null}
       <div className="pin-actions">
         {aksi ? (
           <Link className="pin-btn pin-primary" href={aksi.href}>

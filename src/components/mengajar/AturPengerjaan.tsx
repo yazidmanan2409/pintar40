@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { t, type HleEvent, type Locale } from "@/lib/hle";
+import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import { MENIT_TAMBAHAN, kunciKodePengerjaan, menitDari, tindakanUntuk, type BarisPengerjaan, type KodePengerjaan, type Tindakan } from "@/lib/pengerjaan-kontrak";
 import { isi, waktuSekolah } from "@/lib/pengerjaan-tampil";
 import { akhiriSesiAksi, izinkanLanjutAksi, lanjutkanSesiAksi, mintaKesempatanAksi, tambahWaktuAksi, tutupDitahanAksi } from "@/app/mengajar/pengerjaan-aksi";
@@ -100,11 +100,20 @@ export default function AturPengerjaan({ kelasId, kelasNama, penugasan, baris, i
               choice; the stylesheet shows the chosen one's) */}
           {MENIT_TAMBAHAN.map((n) => (
             <div key={n} className="pin-actions" data-menit-untuk={n}>
-              <KonfirmasiBahaya id={`atur-waktu-${n}-${sesi}`} sibuk={s("tombol.menyimpan")} tombol={s("atur.waktu.judul")} ya={s("atur.waktu.judul")} batal={s("mengajar.akhiri.batal")}
+              <KonfirmasiBahaya nada="biasa" id={`atur-waktu-${n}-${sesi}`} sibuk={s("tombol.menyimpan")} tombol={s("atur.waktu.judul")} ya={s("atur.waktu.judul")} batal={s("mengajar.akhiri.batal")}
                 tanya={isi(s("atur.waktu.tanya"), { n, nama, waktu: waktuSekolah(baris.tenggat ? new Date(Date.parse(baris.tenggat) + n * 60_000).toISOString() : null, zona, locale) })} />
             </div>
           ))}
         </form>
+      ) : null}
+
+      {/* AR-C row 4, L-119 (ARC-KATA §9): an untimed open sitting offers no extra time; it says so, with the schedule's close */}
+      {baris.keadaan === "OPEN" && baris.berbatas_waktu === false && baris.tenggat ? (
+        <p className="pin-sub" data-atur-tanpa-batas="">{isi(s("atur.tanpa_batas"), { tanggal: waktuSekolah(baris.tenggat, zona, locale) })}</p>
+      ) : null}
+      {/* AR-C row 5c (Daisy, ARC-KATA 1367341f): with no close either, say what is true rather than nothing, in the same place */}
+      {baris.keadaan === "OPEN" && baris.berbatas_waktu === false && !baris.tenggat ? (
+        <p className="pin-sub" data-atur-tanpa-batas-polos="">{s("atur.tanpa_batas_polos")}</p>
       ) : null}
 
       {ada.includes("akhiri") ? (
@@ -138,7 +147,7 @@ export default function AturPengerjaan({ kelasId, kelasNama, penugasan, baris, i
           {tersembunyi}
           <h3>{s("atur.lanjut.judul")}</h3>
           {galat("lanjut")}
-          <p className="pin-sub">{sisaDitahan !== null ? isi(s("atur.lanjut.arti"), { n: sisaDitahan }) : s("atur.lanjut.arti_tanpa_batas")}</p>
+          <p className="pin-sub">{sisaDitahan !== null ? isi(s("atur.lanjut.arti"), { durasi: format.sisa(baris.sisa_ditahan_detik ?? 0, locale) }) : s("atur.lanjut.arti_tanpa_batas")}</p>
           {alasan("lanjut")}
           <div className="pin-actions"><TombolKirim className="pin-btn pin-primary" sibuk={s("tombol.menyimpan")}>{s("atur.lanjut.judul")}</TombolKirim></div>
         </form>

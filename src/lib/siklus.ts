@@ -49,9 +49,43 @@ export type Posisi = {
    * refusal page. Optional so a position built elsewhere reads as "has one".
    */
   pemetaanAda?: boolean;
+  /**
+   * AR-C row 3 (C-2, Sharon 08:44Z): at the Uji Penguasaan, which of its states this is. berjalan: a sitting is open
+   * (held included); dikumpulkan: handed in, its result being prepared (no start); sekali_lagi: an approved further
+   * attempt waits; siap: it may be started; berakhir: begun, none in force, and no longer on offer (no start).
+   */
+  penguasaan?: "berjalan" | "dikumpulkan" | "waktu_habis" | "sekali_lagi" | "siap" | "berakhir" | "ulang";
+  /** AR-C row 3, Sharon 10:57Z (Daisy's display rule): an open TIMED sitting past its deadline, not yet closed. The state
+   * stays berjalan; it is said as time up («Waktu Uji Penguasaan sudah habis», its line) with no «Lanjutkan». */
+  lewatTenggat?: boolean;
 };
 
 const FINAL = "FINALIZED";
+
+/** AR-C row 3 (Sharon 08:44Z): THE ONE «OPEN» RULE, the database's own (CREATED, IN_PROGRESS, PAUSED); a held sitting is open. */
+export const SESI_TERBUKA = ["CREATED", "IN_PROGRESS", "PAUSED"] as const;
+export function sesiTerbuka(status: string | null | undefined): boolean {
+  return (SESI_TERBUKA as readonly string[]).includes(status ?? "");
+}
+
+/**
+ * AR-C row 3 (Sharon 08:59Z): whether rule 5 needs to know if the Uji Penguasaan is offered: begun, nothing open,
+ * handed in or being scored, none in force and no approval waiting. Only then is assessment_orientation asked.
+ */
+export function perluCekTawaran(state: CycleState, opsi: OpsiPosisi = {}): boolean {
+  const st = state.post_status;
+  return Boolean(state.post_session) && !sesiTerbuka(st) && st !== "SUBMITTED" && st !== "EXPIRED" && st !== FINAL
+    && !(state as { post_in_force?: string | null }).post_in_force && !opsi.sekaliLagi;
+}
+
+/** AR-C row 3 (Sharon 08:44Z): a state with nothing to start: handed in, being scored, or ended and not offered. */
+export function tanpaMulai(p: Posisi): boolean {
+  return p.langkah === "PENGUASAAN" && (p.penguasaan === "dikumpulkan" || p.penguasaan === "waktu_habis" || p.penguasaan === "berakhir"
+    || (p.penguasaan === "berjalan" && p.lewatTenggat === true));
+}
+
+/** What posisi may know beyond the cycle state: an approved further attempt waits (percobaan_saya); the Uji Penguasaan is offered (the open assessments). */
+export type OpsiPosisi = { sekaliLagi?: boolean; ditawarkan?: boolean; lewatTenggat?: boolean; ulang?: boolean };
 
 /**
  * BOB-22. WHAT A SAVED POSITION MEANS: the number of pages the learner has
@@ -137,28 +171,38 @@ export function lessonRead(l: Pick<LessonEntry, "furthest_position" | "total_pos
  * never opened a single lesson, because the cycle is a record of what happened
  * and not a checklist somebody has to satisfy in order.
  */
-export function posisi(state: CycleState, lessons: readonly LessonEntry[]): Posisi {
+export function posisi(state: CycleState, lessons: readonly LessonEntry[], opsi: OpsiPosisi = {}): Posisi {
   const total = lessons.length;
   const read = lessons.filter(lessonRead).length;
   const base = { pelajaranSelesai: read, pelajaranTotal: total, pemetaanAda: Boolean(state.pre_assignment) };
+  const uji = (penguasaan: NonNullable<Posisi["penguasaan"]>): Posisi => ({ langkah: "PENGUASAAN", indeks: 3, ...base, selesai: false, penguasaan });
 
-  if (state.post_status === FINAL) {
+  // AR-C row 3 (C-2), Sharon's order (08:44Z), first match wins:
+  // 1. a sitting open (the database's open set; a held sitting is open), whatever came before it
+  if (state.post_session && sesiTerbuka(state.post_status)) return opsi.lewatTenggat ? { ...uji("berjalan"), lewatTenggat: true } : uji("berjalan");
+  // 2. handed in, or its time up, its result being prepared: not open, not in force, and a start would be refused.
+  //    Every EXPIRED sitting is scored in time (Sharon 08:59Z), so it reads the same, under its own heading
+  if (state.post_session && state.post_status === "SUBMITTED") return uji("dikumpulkan");
+  if (state.post_session && state.post_status === "EXPIRED") return uji("waktu_habis");
+  // 3. an approved further attempt waits (percobaan_saya, asked only once the latest sitting has ended)
+  if (opsi.sekaliLagi) return uji("sekali_lagi");
+  // 3b. AR-C, L-166 (Sharon (A), 07:38Z): the latest finished, not passed, an attempt left under the limit and the
+  //     database's own «on offer» answer yes (bolehUlangDalamBatas, decided by the caller through ulangDalamBatas)
+  if (opsi.ulang && state.post_status === FINAL) return uji("ulang");
+  // 4. a sitting in force (the latest finalised): the result
+  if (state.post_status === FINAL || (state as { post_in_force?: string | null }).post_in_force) {
     return { langkah: "HASIL", indeks: 4, ...base, selesai: true };
   }
-  // A Mastery Check that is open, paused or submitted-but-unscored is still
-  // the thing in front of the learner.
-  if (state.post_session) {
-    return { langkah: "PENGUASAAN", indeks: 3, ...base, selesai: false };
-  }
+  // 5. begun, none in force (ended not counted, or expired): ready only while it is offered (may_start_assessment's
+  //    decision, read through the open assessments); otherwise ended, with no start
+  if (state.post_session) return uji(opsi.ditawarkan === false ? "berakhir" : "siap");
   if (state.pre_status !== FINAL) {
     return { langkah: "PEMETAAN", indeks: 0, ...base, selesai: false };
   }
   // Mapping is done, so the reading map exists. Whether the learner is AT the
   // map or past it is the difference between having read nothing and having
   // read something.
-  if (total > 0 && read >= total) {
-    return { langkah: "PENGUASAAN", indeks: 3, ...base, selesai: false };
-  }
+  if (total > 0 && read >= total) return uji("siap");
   if (read > 0) {
     return { langkah: "PELAJARAN", indeks: 2, ...base, selesai: false };
   }
@@ -268,9 +312,26 @@ export function statusKey(p: Posisi): string {
     case "PEMETAAN": return "siklus.di.pemetaan";
     case "PETA": return "siklus.di.peta";
     case "PELAJARAN": return "siklus.di.pelajaran";
-    case "PENGUASAAN": return "siklus.di.penguasaan";
+    case "PENGUASAAN":
+      switch (p.penguasaan) {
+        case "berjalan": return p.lewatTenggat ? "siklus.di.penguasaan_waktu_habis" : "siklus.di.penguasaan_berjalan";
+        case "dikumpulkan": return "siklus.di.penguasaan_dikumpulkan";
+        case "waktu_habis": return "siklus.di.penguasaan_waktu_habis";
+        case "berakhir": return "siklus.di.penguasaan_berakhir";
+        // AR-C, L-166 (Daisy): an attempt left under the limit is the ready step's own heading, no new one
+        case "ulang": return "siklus.di.penguasaan";
+        default: return "siklus.di.penguasaan";
+      }
     case "HASIL": return "siklus.di.hasil";
   }
+}
+
+/** AR-C row 3 (Daisy 2536d42f): the line under a step's heading, for a state with no button to say what happens next. */
+export function artiKey(p: Posisi): string | null {
+  if (p.langkah !== "PENGUASAAN") return null;
+  if (p.penguasaan === "dikumpulkan" || p.penguasaan === "waktu_habis" || (p.penguasaan === "berjalan" && p.lewatTenggat)) return "siklus.di.penguasaan_dikumpulkan_arti";
+  if (p.penguasaan === "berakhir") return "siklus.di.penguasaan_berakhir_arti";
+  return null;
 }
 
 /**
@@ -297,9 +358,37 @@ export function hitunganSegel(
   return { benar: review.filter((r) => r.benar === true).length, total: review.length, tersegel: false };
 }
 
-export function ketuntasan(o: { diagnostik?: boolean | null; lulus?: boolean | null } | null | undefined): Ketuntasan | null {
-  if (!o || o.diagnostik !== false || typeof o.lulus !== "boolean") return null;
+/**
+ * AR-C row 5b (C-R5-1; Sharon D5B-1): a Uji Penguasaan the record does not count (TIDAK_DIHITUNG) or with no official
+ * result (TANPA_HASIL_RESMI) has no verdict, whatever else the object carries; every consumer asks this first.
+ */
+export type KeadaanTanpaPutusan = "TIDAK_DIHITUNG" | "TANPA_HASIL_RESMI";
+export function hasilTanpaPutusan(o: { keadaan?: string | null } | null | undefined): o is { keadaan: KeadaanTanpaPutusan } {
+  return o?.keadaan === "TIDAK_DIHITUNG" || o?.keadaan === "TANPA_HASIL_RESMI";
+}
+
+export function ketuntasan(o: { diagnostik?: boolean | null; lulus?: boolean | null; keadaan?: string | null } | null | undefined): Ketuntasan | null {
+  if (!o || hasilTanpaPutusan(o) || o.diagnostik !== false || typeof o.lulus !== "boolean") return null;
   return o.lulus ? "TERCAPAI" : "BELUM";
+}
+
+/**
+ * AR-C (ARC-KATA §1; L-33, L-48, L-61, L-74; C-6): ONE VERDICT WORD PER `bersertifikasi`. A certifying sitting's own
+ * outcome is «Lulus» / «Belum lulus», or «Belum dapat ditentukan» when it carries no verdict; any other finished sitting
+ * is «Mencapai target» / «Belum mencapai target», and nothing at all without a sealed mark. A Pemetaan Awal is never a
+ * verdict. The word is the key `siklus.putusan.<Putusan>`; the chapter card, Hasil Belajar and «Apa berikutnya» read it.
+ */
+export type Putusan = "LULUS" | "BELUM" | "TIDAK_TENTU" | "CAPAI" | "BELUM_CAPAI" | KeadaanTanpaPutusan;
+
+export function putusan(
+  o: { diagnostik?: boolean | null; lulus?: boolean | null; bersertifikasi?: boolean | null; keadaan?: string | null } | null | undefined,
+): Putusan | null {
+  if (!o || o.diagnostik !== false) return null;
+  // AR-C row 5b: the state, never a verdict, for a sitting the record does not count (D5B-1)
+  if (hasilTanpaPutusan(o)) return o.keadaan;
+  if (o.bersertifikasi === true) return o.lulus === true ? "LULUS" : o.lulus === false ? "BELUM" : "TIDAK_TENTU";
+  if (typeof o.lulus !== "boolean") return null;
+  return o.lulus ? "CAPAI" : "BELUM_CAPAI";
 }
 
 /** A part below the target, and the lesson to read again for it (when the reading map names one). Z K-01: or a part
@@ -356,4 +445,98 @@ export function bagianUlang(
   const lewat = [...diGerbang].filter((kode) => !sudah.has(kode)).sort((a, b) => a.localeCompare(b))
     .map((kode) => ({ kode, ...sisi(kode), penguasaan: null, gerbang: true }));
   return [...bawah, ...lewat];
+}
+
+/**
+ * AR-C row 3, Daisy R3-A (02dfed5f): THE STEP CARD'S OWN LINE. The map's intro belongs to the reading steps only; on the
+ * Uji Penguasaan step the card says its heading, its own line and its own button, nothing else: siklus.kartu.sekali_lagi
+ * for an approved retake (as on the home), siklus.siap.arti when ready with every lesson read (L-46), and otherwise no
+ * line here (berjalan, dikumpulkan, waktu_habis and berakhir say their _arti, artiKey). On a reading step, the L-46 line
+ * once every lesson is read, else map.intro. Pure; the page draws only this.
+ */
+export function barisLangkah(p: Posisi, semuaDibaca: boolean): string | null {
+  if (p.langkah === "PENGUASAAN") {
+    if (p.penguasaan === "sekali_lagi") return "siklus.kartu.sekali_lagi";
+    if (p.penguasaan === "siap" && semuaDibaca) return "siklus.siap.arti";
+    if (p.penguasaan === "ulang") return "siklus.kartu.kesempatan_tersedia";
+    return null;
+  }
+  // AR-C row 5, Daisy R5-A: the map's intro (and the L-46 line) belong to the reading steps only; «Selesai» (HASIL) is
+  // its heading and button, and before the Pemetaan Awal (PEMETAAN) there is no map to speak of
+  if (p.langkah !== "PETA" && p.langkah !== "PELAJARAN") return null;
+  return semuaDibaca ? "siklus.siap.arti" : "map.intro";
+}
+
+/**
+ * AR-C row 3, Daisy R3-C (02dfed5f): whether the home's card says the chapter's note. In the ended state (berakhir) the
+ * card says its heading and _arti only: a not-counted note there suggests something can be resumed. Pure.
+ */
+/**
+ * AR-C, L-166 (Sharon's ruling (A), 07:38Z; L166-1 to L166-3): WHETHER AN ATTEMPT LEFT UNDER THE LIMIT IS OFFERED. Only
+ * when the latest Uji Penguasaan is FINALIZED, no approved attempt waits (that has its own path), the database's own
+ * «on offer» answer is yes (`ditawarkan`: may_start_assessment's own ok; never a count recomputed here), and
+ * the result in force is not a pass (L166-2) and not set aside (TIDAK_DIHITUNG: the teacher resolves it, L166-3).
+ * TANPA_HASIL_RESMI, TIDAK_TENTU and no result yet follow the not-passed rule. Pure.
+ */
+export function bolehUlangDalamBatas(o: { postStatus: string | null | undefined; putusan: Putusan | string | null | undefined; sekaliLagi?: boolean; ditawarkan?: boolean }): boolean {
+  return o.postStatus === FINAL && !o.sekaliLagi && o.ditawarkan === true && perluUlangMenurutPutusan(o.putusan);
+}
+const perluUlangMenurutPutusan = (p: Putusan | string | null | undefined) => p !== "LULUS" && p !== "CAPAI" && p !== "TIDAK_DIHITUNG";
+
+/**
+ * AR-C, L-166 (Daisy, ARC-KATA): THE ATTEMPT LEFT, SAID WITH ITS NUMBER. siklus.kartu.kesempatan_tersedia's {n} and
+ * {batas}, written by the locale's own formatter, from the numbers the database handed back with the offer; with no
+ * limit (null), kesempatan_tersedia_tanpa_batas, the number only (Daisy 08:15Z); nothing without a number. Pure.
+ */
+export function kalimatKesempatan(teks: { batas: string; tanpaBatas: string }, k: { n: number | null; batas: number | null } | null | undefined, angka: (x: number) => string = String): string | null {
+  if (!k || k.n === null) return null;
+  const isi = k.batas === null ? teks.tanpaBatas : teks.batas.split("{batas}").join(angka(k.batas));
+  return isi.split("{n}").join(angka(k.n));
+}
+
+/** The two lines kalimatKesempatan chooses between, in the reader's language (the page's own copy function). */
+export function teksKesempatan(s: (k: "siklus.kartu.kesempatan_tersedia" | "siklus.kartu.kesempatan_tersedia_tanpa_batas") => string): { batas: string; tanpaBatas: string } {
+  return { batas: s("siklus.kartu.kesempatan_tersedia"), tanpaBatas: s("siklus.kartu.kesempatan_tersedia_tanpa_batas") };
+}
+
+/** AR-C, L-166: whether to ask the database (may_start_assessment) at all: only in bolehUlangDalamBatas's own state. Pure. */
+export function perluCekUlang(state: Pick<CycleState, "post_status" | "post_assignment">, o: { sekaliLagi?: boolean; putusan: Putusan | string | null | undefined }): boolean {
+  return state.post_status === FINAL && Boolean(state.post_assignment) && !o.sekaliLagi && perluUlangMenurutPutusan(o.putusan);
+}
+
+export function catatanTampil<T>(p: Posisi | null | undefined, cat: T | undefined): T | undefined {
+  return p?.penguasaan === "berakhir" ? undefined : cat;
+}
+
+/**
+ * AR-C row 5b, Daisy R5-D (ARC-KATA 49477768): A FINISHED CHAPTER THE RECORD DOES NOT COUNT IS NOT «NOTHING WAITING».
+ * When nothing else leads the home, the first finished chapter (in the ranking's order) whose Uji Penguasaan in force is
+ * in a 5b state (hasilTanpaPutusan) leads it, so «Tidak ada lagi yang menunggu» is never said beside it (the
+ * approved-retake rule). When something does lead, the ranking is left alone (W18). A chapter that already leads (a new
+ * result) gives its state too. The panel then says the state's heading and _arti with «Lihat semua langkah». Pure.
+ */
+export function utamaDenganTanpaPutusan(
+  r: { utama: Kandidat | null; sisa: Kandidat[] },
+  putusanBab: (k: Kandidat) => Putusan | null | undefined,
+): { utama: Kandidat | null; sisa: Kandidat[]; tanpaPutusan: KeadaanTanpaPutusan | null } {
+  const keadaan = (k: Kandidat): KeadaanTanpaPutusan | null => {
+    const p = k.posisi.selesai ? putusanBab(k) : null;
+    return hasilTanpaPutusan({ keadaan: p ?? null }) ? (p as KeadaanTanpaPutusan) : null;
+  };
+  if (r.utama) return { ...r, tanpaPutusan: keadaan(r.utama) };
+  const k = r.sisa.find((x) => keadaan(x) !== null);
+  if (!k) return { ...r, tanpaPutusan: null };
+  return { utama: k, sisa: r.sisa.filter((x) => x !== k), tanpaPutusan: keadaan(k) };
+}
+
+/** AR-C row 5b, Daisy R5-D: «Tidak ada lagi yang menunggu» only when nothing waits AND this chapter is not in a 5b state. Pure. */
+export function habisBoleh(adaSesuatu: boolean, target: Putusan | null | undefined): boolean {
+  return !adaSesuatu && !hasilTanpaPutusan({ keadaan: target ?? null });
+}
+
+/** AR-C row 5b, Daisy R5-D: the lead panel's heading and line: a 5b state's own (hasil.*, its _arti), else the step's. Pure. */
+export function kataPanel(p: Posisi, tanpaPutusan: KeadaanTanpaPutusan | null | undefined): { judul: string; arti: string | null } {
+  if (tanpaPutusan === "TIDAK_DIHITUNG") return { judul: "hasil.tidak_dihitung", arti: "hasil.tidak_dihitung_arti" };
+  if (tanpaPutusan === "TANPA_HASIL_RESMI") return { judul: "hasil.tanpa_hasil_resmi", arti: "hasil.tanpa_hasil_resmi_arti" };
+  return { judul: statusKey(p), arti: artiKey(p) };
 }

@@ -119,7 +119,8 @@ export async function keadaanSesi(sessionId: string) {
     const c = (await supabaseServer({ tulisJikaBerubah: true })) as unknown as { rpc: (f: string, a: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }> };
     const { data, error } = await c.rpc("pengerjaan_saya", { p_session: sessionId });
     if (error || !data) return { ok: false as const };
-    return { ok: true as const, keadaan: data as PengerjaanSaya };
+    // Sharon C-R3-G3: the server's now, so the player judges the deadline on the server's clock
+    return { ok: true as const, keadaan: data as PengerjaanSaya, sekarang: Date.now() };
   } catch {
     return { ok: false as const };
   }
@@ -208,6 +209,9 @@ export async function mulaiAsesmen(formData: FormData) {
       redirect(kembali);
     }
     if (galatPemeliharaan({ code: err.code ?? null, message: (e as Error).message })) redirect(HALAMAN_PEMELIHARAAN);
+    // AR-C, L-166 (Daisy 07:56Z (a)): a start refused because a pass is in force (a stale «Mulai») returns to the page,
+    // which says so in its own words (SudahLulus), never an error
+    if (/\bPASSED_IN_FORCE\b/.test(String((e as Error).message ?? ""))) redirect(kembali);
     throw e;
   }
   redirect(kembali);

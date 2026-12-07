@@ -1,6 +1,6 @@
 import { UMPAN_BALIK_TERBUKA } from "@/lib/umpanbalik-kontrak";
 import Link from "next/link";
-import { menitTersisa } from "@/lib/pengerjaan-tampil";
+import { detikTersisa } from "@/lib/pengerjaan-tampil";
 import Kosong from "@/components/Kosong";
 import { redirect } from "next/navigation";
 import Ikon from "@/components/Ikon";
@@ -9,7 +9,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
-import { posisi, peringkat, lessonRead, ketuntasan, tanpaPemetaan, type Kandidat, type Ketuntasan } from "@/lib/siklus";
+import { posisi, peringkat, utamaDenganTanpaPutusan, catatanTampil, kalimatKesempatan, teksKesempatan, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import Tur from "@/components/tur/Tur";
@@ -27,7 +27,7 @@ import { judulAsesmen } from "@/lib/judul-asesmen";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSimpulBanyak } from "@/lib/zona-sekolah";
 import { adaHasilTertutup } from "@/lib/hasil-belajar";
-import { catatanBab } from "@/lib/pengerjaan";
+import { catatanBab, ulangDalamBatas, type Kesempatan } from "@/lib/pengerjaan";
 import type { CatatanBab } from "@/lib/pengerjaan-kontrak";
 
 export const generateMetadata = judulHalaman("/belajar");
@@ -116,11 +116,14 @@ export default async function Belajar({
   // the reading map set, so «Lanjutkan pelajaran» opens that lesson rather than
   // the page a second button also opens.
   const berikutnya = new Map<string, string>();
-  // D-085 M3: a finished chapter's own verdict, so its card says whether the target was met, not only «Selesai»
-  const capaian = new Map<string, Ketuntasan | null>();
+  // D-085 M3: a finished chapter's own verdict, so its card says whether the target was met, not only «Selesai»; AR-C:
+  // in the one word its own bersertifikasi takes (putusan())
+  const capaian = new Map<string, Putusan | null>();
   // A1 (Daisy, Q5 and §A1·N1): what a chapter's sitting adds to its card: held, resumed, not counted, ended at its
   // deadline, or one more attempt granted. Never a reason, and nothing while a request waits or after a decline.
   const catatan = new Map<string, CatatanBab>();
+  // AR-C, L-166 (Daisy, ARC-KATA): the attempt left under the limit, numbered for the card's line
+  const kesempatan = new Map<string, Kesempatan>();
 
   // One round of reads per assignment, then the ranking. The cycle state says
   // where the learner is; the lessons say how far through the reading they
@@ -135,25 +138,33 @@ export default async function Belajar({
       if (belum) berikutnya.set(a.learning_assignment_id, belum.lesson_id);
       const cat = await catatanBab(state).catch(() => null);
       if (cat) catatan.set(a.learning_assignment_id, cat);
-      if (state.post_session && state.post_status === "FINALIZED") {
-        capaian.set(a.learning_assignment_id, ketuntasan(await engine.outcome(db, state.post_session).catch(() => null)));
+      if (state.post_in_force) {
+        capaian.set(a.learning_assignment_id, putusan(await engine.outcome(db, state.post_in_force).catch(() => null)));
       }
+      // AR-C row 3 (C-2): the approved retake read above (catatanBab asks percobaan_saya only once the latest sitting
+      // has ended) is the step, so it leads and siklus.habis never shows beside it; rule 5's «on offer» is
+      // assessment_orientation, asked only in its own state (Sharon 08:59Z)
+      const sekaliLagi = cat?.jenis === "sekali_lagi" && cat.instrumen === "POST_TEST";
+      const ditawarkan = perluCekTawaran(state, { sekaliLagi }) ? (await engine.orientation(db, state.post_assignment as string).catch(() => null)) !== null : undefined;
+      // AR-C, L-166 (Sharon (A)): an attempt left under the limit, offered only on the database's own answer
+      const k = await ulangDalamBatas(state, { sekaliLagi, putusan: capaian.get(a.learning_assignment_id) ?? null }).catch(() => null);
+      if (k) kesempatan.set(a.learning_assignment_id, k);
+      const ulang = k !== null;
       return {
         tugas: a,
-        posisi: posisi(state, lessons),
-        // A session already open or paused is the one obvious next action,
-        // whatever step it belongs to.
-        berjalan: Boolean(
-          (state.post_session && state.post_status !== "FINALIZED") ||
-            (state.pre_session && state.pre_status !== "FINALIZED"),
-        ),
+        // Sharon 10:57Z: a timed open sitting past its deadline, not yet closed, is said as time up with no «Lanjutkan»
+        posisi: posisi(state, lessons, { sekaliLagi, ditawarkan, ulang, lewatTenggat: cat?.jenis === "lewat_tenggat" && cat.instrumen === "POST_TEST" }),
+        // A session already open or paused is the one obvious next action, whatever step it belongs to: the database's
+        // own open set (sesiTerbuka; Sharon 08:44Z), never «not finalised»
+        berjalan: Boolean((state.post_session && sesiTerbuka(state.post_status)) || (state.pre_session && sesiTerbuka(state.pre_status))),
       };
     }),
   );
   // UX-40: a result the learner has not opened yet is the next step. A failed read offers nothing new rather than an error.
   const baru = await engine.newResults(db).catch(() => new Set<string>());
   for (const k of kandidat) k.hasilBaru = k.posisi.selesai && baru.has(k.tugas.learning_assignment_id);
-  const { utama, sisa } = peringkat(kandidat);
+  // AR-C row 5b, Daisy R5-D: a finished chapter not counted leads when nothing else does (never «nothing waiting» beside it)
+  const { utama, sisa, tanpaPutusan } = utamaDenganTanpaPutusan(peringkat(kandidat), (k) => capaian.get(k.tugas.learning_assignment_id));
   // Daisy (bcecb425, B3): the way to Hasil Belajar stays once every lesson has closed. Its results are read from the
   // learner's history (the closed lessons), asked only when no assigned lesson has one
   const adaHasil = capaian.size > 0
@@ -234,9 +245,10 @@ export default async function Belajar({
     // (the step's own name stays the button's key; the A1 state gives the words it is drawn with)
     if (cat?.jenis === "lanjut") {
       return denganKata(`/belajar/${id}/${instrumen}`, label,
-        cat.sisaMenit === null ? s("sync.lanjut_polos") : s("sync.lanjut_sisa").replace("{n}", format.number(cat.sisaMenit, locale)));
+        cat.sisaMenit === null ? s("sync.lanjut_polos") : s("sync.lanjut_sisa").replace("{durasi}", format.sisa(cat.sisaMenit * 60, locale)));
     }
-    if (cat?.jenis === "sekali_lagi") return denganKata(`/belajar/${id}/${instrumen}`, label, s("sync.mulai_lagi"));
+    // an approval offers its instrument's own action, never a bare «Mulai» (Daisy 49c0c4b2)
+    if (cat?.jenis === "sekali_lagi") return { href: `/belajar/${id}/${instrumen}`, labelKey: labelTujuan(cat.instrumen === "PRE_TEST" ? "PEMETAAN" : "PENGUASAAN") };
     if (cat?.jenis === "waktu_habis" && cat.instrumen === "POST_TEST") return denganKata(`/belajar/${id}/hasil`, label, s("sync.lihat_hasil"));
     switch (k.posisi.langkah) {
       // W2.12 (RV-7): never offer a Pemetaan Awal the chapter does not have (the offer led to a refusal page)
@@ -246,7 +258,8 @@ export default async function Belajar({
         const l = berikutnya.get(id);
         return { href: l ? `/belajar/${id}/pelajaran/${l}` : `/belajar/${id}`, labelKey: label };
       }
-      case "PENGUASAAN": return { href: `/belajar/${id}/penguasaan`, labelKey: label };
+      // AR-C row 3 (Sharon 08:44Z): handed in (its result being prepared) or ended and no longer offered: no start
+      case "PENGUASAAN": return tanpaMulai(k.posisi) ? null : { href: `/belajar/${id}/penguasaan`, labelKey: label };
       case "HASIL": return { href: `/belajar/${id}/hasil`, labelKey: label };
     }
   }
@@ -256,6 +269,17 @@ export default async function Belajar({
     return { href, labelKey: kunci, label: kata };
   }
 
+  /**
+   * AR-C, L-166 (Daisy, ARC-KATA): the card's line for an attempt left under the limit, «Kesempatan ke-{n} dari {batas}
+   * dapat dikerjakan.», in place of the chapter's note; otherwise the note's own sentence.
+   */
+  function barisKartu(k: Kandidat, cat: CatatanBab | undefined): string | null {
+    if (k.posisi.penguasaan === "ulang") {
+      return kalimatKesempatan(teksKesempatan(s), kesempatan.get(k.tugas.learning_assignment_id), (x) => format.number(x, locale));
+    }
+    return kalimatCatatan(cat);
+  }
+
   /** A1: the card's sentence for a chapter's note, in the learner's register («Anda», «Guru Anda»). */
   function kalimatCatatan(cat: CatatanBab | undefined): string | null {
     if (!cat) return null;
@@ -263,6 +287,7 @@ export default async function Belajar({
       case "ditahan": return s("siklus.kartu.ditahan");
       case "tidak_dihitung": return s("siklus.kartu.tidak_dihitung");
       case "waktu_habis": return s("sync.waktu_habis");
+      case "lewat_tenggat": return null;   // said by the step's own heading and line (Sharon 10:57Z)
       case "sekali_lagi": return s("siklus.kartu.sekali_lagi").replace("{instrumen}", s(`jenis.mode.${cat.instrumen}` as HleEvent));
       default: return null;
     }
@@ -279,7 +304,8 @@ export default async function Belajar({
   // D-084 J6.13 (STU-18): WHETHER ANYTHING IS WAITING. A learner whose every chapter is finished, with no open
   // assessment, no lesson a teacher asked to be read again and no feedback still owed, is told so in so many words
   // where the next step would stand, and is not told that something is under way today.
-  const menunggu = Boolean(utama) || terbuka.length > 0 || berjalan.length > 0 || diminta.length > 0 || umpanBalik.some((u) => !u.sudahDijawab);
+  // (the intro «Ini yang sedang berjalan hari ini.» is not said for a chapter that leads only because it is not counted)
+  const menunggu = Boolean(utama && !(tanpaPutusan && utama.posisi.selesai && !utama.hasilBaru)) || [...catatan.values()].some((c) => c.jenis === "sekali_lagi") || terbuka.length > 0 || berjalan.length > 0 || diminta.length > 0 || umpanBalik.some((u) => !u.sudahDijawab);
 
   return (
     <>
@@ -315,7 +341,8 @@ export default async function Belajar({
             ringkasan={`/belajar/${utama.tugas.learning_assignment_id}`}
             locale={locale}
             persona={persona}
-            catatan={kalimatCatatan(catatan.get(utama.tugas.learning_assignment_id))}
+            catatan={tanpaPutusan ? null : barisKartu(utama, catatanTampil(utama.posisi, catatan.get(utama.tugas.learning_assignment_id)))}
+            tanpaPutusan={tanpaPutusan}
           />
         ) : tugas.length > 0 && !menunggu ? (
           /* THE HONEST END (J6.13), on the home as on «Apa berikutnya»: the same words, standing where the next step would. */
@@ -404,8 +431,9 @@ export default async function Belajar({
                 posisi={k.posisi}
                 locale={locale}
                 aksi={aksi(k)}
+                diAtas={k === utama}
                 target={capaian.get(k.tugas.learning_assignment_id) ?? null}
-                catatan={kalimatCatatan(catatan.get(k.tugas.learning_assignment_id))}
+                catatan={barisKartu(k, catatanTampil(k.posisi, catatan.get(k.tugas.learning_assignment_id)))}
               />
             ))
           )}
@@ -450,7 +478,7 @@ export default async function Belajar({
                 <div className="pin-tfoot">
                   <span className="pin-tstatus">{format.number(a.item_count, locale)} {s("siklus.soal")} · {a.node_name}</span>
                   <Link className="pin-btn" href={`/belajar/asesmen/${a.assessment_assignment_id}`}>
-                    {s("sync.lanjut_sisa").replace("{n}", String(menitTersisa(a.tenggat)))}
+                    {s("sync.lanjut_sisa").replace("{durasi}", format.sisa(detikTersisa(a.tenggat), locale))}
                   </Link>
                 </div>
               </div>

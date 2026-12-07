@@ -138,7 +138,7 @@ export type HleEvent =
   | "laporan.metrik.belum_ada_bukti"
   | "laporan.metrik.dilindungi" | "ketiadaan.dilindungi.bab.murid" | "ketiadaan.dilindungi.bab.peserta"
   | "ketiadaan.dilindungi.kelas.murid" | "ketiadaan.dilindungi.kelas.peserta"
-  | "laporan.metrik.tidak_berlaku" | "laporan.sekolah.dasar_gerbang_tidak_berlaku" | "laporan.sekolah.dasar_gerbang_murid" | "ketiadaan.dilindungi.bab_pasangan.murid" | "ketiadaan.dilindungi.bab_pasangan.peserta" | "laporan.komposisi.awal_akhir_dilindungi" | "laporan.komposisi.keliru_tertahan" | "laporan.komposisi.keliru_belum" | "laporan.komposisi.keliru_kosong" | "mengajar.bukti.bagian_tertahan" | "hasil.safety.tidak_ada" | "pimpinan.kelas.bukti_saja" | "laporan.sekolah.ranah_tertahan_semua" | "laporan.komposisi.kenaikan_dari_pasangan" | "mengajar.murid1.dihitung_ulang" | "mengajar.murid1.dihitung_ulang_alasan" | "hasil.dihitung_ulang" | "hasil.review.kunci_terkini" | "map.kunci_terkini" | "laporan.kisi.arti_tanpa_target" | "laporan.kisi.arti_sebagian" | "laporan.kisi.kunci_sebagian"
+  | "laporan.metrik.tidak_berlaku" | "laporan.sekolah.dasar_gerbang_tidak_berlaku" | "laporan.sekolah.dasar_gerbang_murid" | "ketiadaan.dilindungi.bab_pasangan.murid" | "ketiadaan.dilindungi.bab_pasangan.peserta" | "laporan.komposisi.awal_akhir_dilindungi" | "laporan.komposisi.keliru_tertahan" | "laporan.komposisi.keliru_belum" | "laporan.komposisi.keliru_kosong" | "mengajar.bukti.bagian_tertahan" | "hasil.safety.tidak_ada" | "pimpinan.kelas.bukti_saja" | "laporan.sekolah.ranah_tertahan_semua" | "laporan.komposisi.kenaikan_dari_pasangan" | "mengajar.murid1.dihitung_ulang" | "mengajar.murid1.dihitung_ulang_alasan" | "hasil.dihitung_ulang" | "hasil.diakhiri_guru" | "hasil.review.kunci_terkini" | "map.kunci_terkini" | "laporan.kisi.arti_tanpa_target" | "laporan.kisi.arti_sebagian" | "laporan.kisi.kunci_sebagian"
   | "laporan.komposisi.topik_di_bawah_sebagian" | "laporan.komposisi.topik_di_bawah_banyak_sebagian" | "laporan.komposisi.topik_semua_sebagian" | "laporan.komposisi.topik_tertahan.satu" | "laporan.komposisi.topik_tertahan.banyak" | "laporan.komposisi.topik_tertahan_semua"
   | "laporan.kelas.judul" | "laporan.institusi.judul"
   | "laporan.kosong" | "laporan.tak_ada_angka" | "laporan.cetak" | "laporan.cetak.kaki.resmi" | "laporan.cetak.kaki.peramban" | "laporan.cetak.kaki.pendek" | "laporan.cetak.gagal" | "laporan.cetak.ditolak" | "laporan.cetak.ditolak.konteks" | "laporan.metrik.tanpa_nama" | "laporan.kelas.pd_arti"
@@ -162,9 +162,10 @@ export type HleEvent =
   | "laporan.komposisi.pita_ket" | "laporan.komposisi.saran" | "laporan.komposisi.penguatan_soal" | "laporan.komposisi.soal_wajib_belum"
   | "config.menunggu.alasan.kartu" | "config.menunggu.alasan.email" | "config.menunggu.alasan.pendataan"
   | "hasilbelajar.judul" | "hasilbelajar.cakupan" | "hasilbelajar.a" | "hasilbelajar.b" | "hasilbelajar.b_arti"
-  | "hasilbelajar.belum_ada" | "hasilbelajar.semua_capai" | "hasilbelajar.capai" | "hasilbelajar.selesai" | "hasilbelajar.ulang" | "hasilbelajar.ulang_banyak" | "hasilbelajar.baca_lagi" | "hasilbelajar.baca_lagi_banyak" | "hasilbelajar.baca_lagi_tanda" | "hasilbelajar.berikutnya_baca_lagi"
+  | "siklus.kartu.kesempatan_tersedia" | "siklus.kartu.kesempatan_tersedia_tanpa_batas" | "siklus.di.penguasaan_sudah_lulus" | "siklus.di.penguasaan_sudah_lulus_arti" | "siklus.aksi.pelajaran_buka"
+  | "hasilbelajar.belum_ada" | "hasilbelajar.belum_berlaku" | "hasilbelajar.semua_capai" | "hasilbelajar.capai" | "hasilbelajar.belum_ditentukan" | "hasilbelajar.selesai" | "hasilbelajar.ulang" | "hasilbelajar.ulang_banyak" | "hasilbelajar.baca_lagi" | "hasilbelajar.baca_lagi_banyak" | "hasilbelajar.baca_lagi_tanda" | "hasilbelajar.berikutnya_baca_lagi"
   | "hasilbelajar.awal" | "hasilbelajar.akhir" | "hasilbelajar.target" | "hasilbelajar.berjalan"
-  | "hasilbelajar.nilai" | "hasilbelajar.tercapai" | "hasilbelajar.belum_capai" | "hasilbelajar.pelajari_lagi"
+  | "hasilbelajar.nilai" | "hasilbelajar.pelajari_lagi"
   | "hasilbelajar.lanjutkan" | "hasilbelajar.berikutnya_ulang" | "hasilbelajar.buka_bab" | "hasilbelajar.sertifikat"
   | "hasilbelajar.buka" | "hasilbelajar.buka_arti" | "hasilbelajar.kosong"
   | "pengembangan.langkah" | "pengembangan.belum_mulai" | "pengembangan.urutan" | "pengembangan.urutan_hasil"
@@ -441,7 +442,7 @@ export type HleEvent =
   | "pengerjaan.galat.sitting_no_deadline"
   | "pengerjaan.galat.attempt_not_limited"
   | "pengerjaan.galat.attempt_sitting_open"
-  | "pengerjaan.galat.attempt_not_needed"
+  | "pengerjaan.galat.attempt_not_needed" | "pengerjaan.galat.passed_in_force" | "kesempatan.gugur_lulus" | "kesempatan.gugur_lulus_diminta"
   | "pengerjaan.galat.attempt_request_open"
   | "pengerjaan.galat.attempt_decision_not_allowed"
   | "pengerjaan.galat.attempt_own_request"
@@ -736,6 +737,10 @@ export type HleEvent =
   | "atur.lanjut.judul"
   | "atur.lanjut.arti"
   | "atur.lanjut.arti_tanpa_batas"
+  | "atur.tanpa_batas"
+  | "atur.tanpa_batas_polos"
+  | "siklus.ditutup_sisa"
+  | "siklus.kartu.mulai_lagi"
   | "atur.lanjut.ok"
   | "jadwal.buka"
   | "jadwal.judul"
@@ -876,7 +881,10 @@ export type HleEvent =
   | "hasil.belum_lulus_arti"
   | "hasil.baca_lagi"
   | "hasil.baca_lagi_arti"
+  /** AR-C row 5, Daisy's ARC-KATA §8 (Sharon C-5): each recommendation block names where it came from */
+  | "rekomendasi.dari.pemetaan" | "rekomendasi.dari.penguasaan"
   | "hasil.ulang_boleh"
+  | "hasil.ulang_disetujui"
   | "hasil.dijawab_tepat"
   | "hasil.tidak_ditampilkan"
   | "hasil.percobaan_ke"
@@ -1195,7 +1203,7 @@ export type HleEvent =
   | "config.struktur.untuk" | "config.struktur.untuk.murid" | "config.struktur.untuk.guru" | "config.struktur.untuk.arti" | "config.struktur.untuk_guru" | "config.struktur.peserta.satu" | "config.struktur.peserta.banyak" | "config.section.peserta" | "config.peserta.arti" | "config.peserta.orang" | "config.peserta.tempat" | "config.peserta.daftarkan" | "config.peserta.tanpa_tempat" | "config.peserta.tanpa_calon" | "config.peserta.catatan" | "galat.pd_not_allowed" | "galat.pd_place_invalid" | "galat.pd_place_not_for_educators" | "galat.pd_person_not_staff" | "galat.pd_already_enrolled" | "galat.pd_other_purpose" | "galat.pd_input_incomplete" | "galat.pd_enrolled" | "mengajar.sedia.kode.assign_context_mismatch" | "mengajar.cepat.tolak.konteks" | "mengajar.fakta.peserta" | "mengajar.peserta.judul" | "mengajar.peserta.kosong" | "mengajar.bukti.peserta" | "mengajar.siap.terdaftar_peserta" | "mengajar.siapa.kosong_peserta" | "mengajar.kelas.catatan_pengembangan" | "pengembangan.eyebrow" | "pengembangan.judul" | "pengembangan.arti" | "pengembangan.arti_terbatas" | "pengembangan.kosong" | "pengembangan.paket_kosong" | "pengembangan.kolom.paket" | "pengembangan.kolom.mulai" | "pengembangan.kolom.pelajaran" | "pengembangan.kolom.pemetaan" | "pengembangan.kolom.penguasaan" | "pengembangan.kolom.selesai" | "pengembangan.kolom.hasil" | "pengembangan.status.BELUM" | "pengembangan.status.SEDANG" | "pengembangan.status.SELESAI" | "pengembangan.ya" | "pengembangan.belum" | "pengembangan.tercapai" | "pengembangan.belum_tercapai" | "pengembangan.daftar.ACTIVE" | "pengembangan.daftar.PENDING" | "pengembangan.buka" | "pengembangan.ditolak"
   | "nav.lapor" | "lapor.eyebrow" | "lapor.judul" | "lapor.arti" | "lapor.murid" | "lapor.halaman" | "lapor.halaman.awal" | "lapor.halaman.lain" | "lapor.rujukan" | "lapor.lakukan" | "lapor.harapan" | "lapor.terjadi" | "lapor.hentikan" | "lapor.hentikan.singkat" | "lapor.tangkapan" | "lapor.tangkapan.arti" | "lapor.tangkapan.naik" | "lapor.tangkapan.siap" | "lapor.tangkapan.gagal" | "lapor.tangkapan.besar" | "lapor.kirim" | "lapor.privasi" | "lapor.diterima" | "lapor.saya.judul" | "lapor.saya.arti" | "lapor.saya.kosong" | "lapor.saya.buka" | "lapor.langkah" | "lapor.langkah.awal" | "lapor.langkah.awal_kelas" | "lapor.status.DITERIMA" | "lapor.status.DITANGANI" | "lapor.status.SELESAI" | "lapor.kode.report_not_staff" | "lapor.kode.report_input_invalid" | "lapor.kode.report_not_allowed" | "lapor.kode.report_status_invalid" | "lapor.kode.report_next_step_required" | "lapor.kode.report_failed" | "config.section.laporan_masalah" | "lapor.triase.arti" | "lapor.triase.arti_platform" | "lapor.triase.kosong" | "lapor.triase.ubah" | "lapor.triase.langkah" | "lapor.triase.simpan" | "lapor.triase.tangkapan" | "lapor.triase.ok"
   // #148 (D-094, D-100): maintenance and notices
-  | "galat.maintenance_place_kelas" | "galat.maintenance_place_sekolah" | "pemeliharaan.basi.platform" | "pemeliharaan.basi.kelas" | "pemeliharaan.basi.sekolah" | "pemeliharaan.tempat.kelas" | "pemeliharaan.tempat.sekolah" | "pemeliharaan.tempat.berlangsung" | "pemeliharaan.tempat.arti" | "pemeliharaan.tempat.pukul" | "pemeliharaan.tempat.biasa" | "pemeliharaan.pita.dalam" | "pemeliharaan.pita.menit" | "pemeliharaan.pita.pukul" | "pemeliharaan.pita.selesai_kira" | "pemeliharaan.pita.asesmen" | "pemeliharaan.pita.biasa" | "pemeliharaan.pita.murid" | "pemeliharaan.pita.asesmen_baru" | "pemeliharaan.pita.asesmen_baru_staf" | "pemeliharaan.pita.berlangsung" | "pemeliharaan.pita.berjalan" | "pemeliharaan.pita.menguasai" | "pemeliharaan.pita.pengumuman" | "pemeliharaan.judul" | "pemeliharaan.sejak" | "pemeliharaan.kira" | "pemeliharaan.kira_belum" | "pemeliharaan.pesan" | "pemeliharaan.terkumpul" | "pemeliharaan.aman" | "pemeliharaan.langkah" | "pemeliharaan.menjelang.judul" | "pemeliharaan.menjelang.arti" | "pemeliharaan.darurat.judul" | "pemeliharaan.darurat.judul_kelas" | "pemeliharaan.darurat.arti_kelas" | "pemeliharaan.darurat.kelas_lain" | "pemeliharaan.darurat.arti" | "pemeliharaan.darurat.aman" | "pemeliharaan.darurat.asesmen" | "pemeliharaan.darurat.langkah" | "pemeliharaan.kembali.judul" | "pemeliharaan.kembali.arti" | "pemeliharaan.kembali.tautan" | "pemeliharaan.kembali.ditahan" | "pengerjaan.dilepas_henti" | "pengerjaan.dilepas_henti_tanpa" | "mengajar.cepat.hasil.masih_ditahan" | "config.section.pemeliharaan" | "config.pemeliharaan.arti" | "config.pemeliharaan.cakupan" | "config.pemeliharaan.platform" | "config.pemeliharaan.mulai" | "config.pemeliharaan.selesai" | "config.pemeliharaan.periksa" | "config.pemeliharaan.tabrakan.perhatian" | "config.pemeliharaan.tabrakan.jumlah" | "config.pemeliharaan.tabrakan.terakhir" | "config.pemeliharaan.tabrakan.saran" | "config.pemeliharaan.tabrakan.nihil" | "config.pemeliharaan.pesan" | "config.pemeliharaan.alasan" | "config.pemeliharaan.umumkan" | "config.pemeliharaan.jadwalkan" | "config.pemeliharaan.daftar" | "config.pemeliharaan.kosong" | "config.pemeliharaan.keadaan.TERJADWAL" | "config.pemeliharaan.keadaan.MENJELANG" | "config.pemeliharaan.keadaan.AKTIF" | "config.pemeliharaan.keadaan.BERAKHIR" | "config.pemeliharaan.jenis.PLANNED" | "config.pemeliharaan.jenis.EMERGENCY" | "config.pemeliharaan.hingga" | "config.pemeliharaan.tanpa_akhir" | "config.pemeliharaan.mulai_sekarang" | "config.pemeliharaan.akhiri" | "config.pemeliharaan.batalkan" | "config.pemeliharaan.pengumuman" | "config.pemeliharaan.pengumuman.arti" | "config.pemeliharaan.pengumuman.pesan" | "config.pemeliharaan.pengumuman.terbit" | "config.pemeliharaan.pengumuman.sampai" | "config.pemeliharaan.pengumuman.terbitkan" | "config.pemeliharaan.pengumuman.tarik" | "config.pemeliharaan.pengumuman.ditarik" | "config.pemeliharaan.pengumuman.kosong" | "config.pemeliharaan.darurat.judul" | "config.pemeliharaan.darurat.arti" | "config.pemeliharaan.darurat.ketik" | "config.pemeliharaan.darurat.tombol" | "config.pemeliharaan.darurat.kelas" | "config.pemeliharaan.darurat.kelas_petunjuk" | "config.pemeliharaan.darurat.dampak" | "config.pemeliharaan.darurat.baris" | "config.pemeliharaan.darurat.akhiri" | "config.pemeliharaan.darurat.akhiri_tanya" | "config.pemeliharaan.darurat.hanya_admin" | "galat.maintenance_stop_ended" | "galat.maintenance_not_allowed" | "galat.maintenance_input_invalid" | "galat.maintenance_not_open" | "galat.maintenance_confirmation" | "galat.maintenance_no_new_start" | "galat.notice_input_invalid" | "galat.notice_not_open" | "galat.maintenance_active" | "galat.maintenance_node_invalid" | "galat.maintenance_stop_not_in_force" | "galat.maintenance_lift_not_done" | "galat.maintenance_emergency_lift_only" | "galat.maintenance_place" | "galat.maintenance_scheduled" | "galat.maintenance_started" | "galat.maintenance_ended" | "galat.maintenance_stopped" | "galat.notice_published" | "galat.notice_withdrawn" | "config.pemeliharaan.alasan.legenda" | "config.pemeliharaan.alasan.petunjuk" | "pemeliharaan.alasan.RUTIN" | "pemeliharaan.alasan.PEMBARUAN" | "pemeliharaan.alasan.GANGGUAN" | "pemeliharaan.alasan.JARINGAN_LISTRIK" | "pemeliharaan.alasan.LAINNYA" | "config.pemeliharaan.alasan.jelaskan" | "galat.maintenance_reason_invalid" | "pemeliharaan.alasan.baris" | "config.pemeliharaan.perpanjang" | "config.pemeliharaan.perpanjang.judul" | "config.pemeliharaan.perpanjang.sekarang" | "config.pemeliharaan.perpanjang.selesai_baru" | "config.pemeliharaan.perpanjang.simpan" | "config.pemeliharaan.perpanjang.batal" | "galat.maintenance_extended" | "galat.maintenance_extend_not_later" | "galat.maintenance_extend_reason" | "config.pemeliharaan.akhiri.tanya_kelas" | "config.pemeliharaan.akhiri.tanya_sekolah" | "config.pemeliharaan.akhiri.tanya_platform" | "config.pemeliharaan.kelas_petunjuk" | "galat.maintenance_planned_node_invalid" | "config.pemeliharaan.dijadwalkan_oleh"
+  | "galat.maintenance_place_kelas" | "galat.maintenance_place_sekolah" | "pemeliharaan.basi.platform" | "pemeliharaan.basi.kelas" | "pemeliharaan.basi.sekolah" | "pemeliharaan.tempat.kelas" | "pemeliharaan.tempat.sekolah" | "pemeliharaan.tempat.berlangsung" | "pemeliharaan.tempat.arti" | "pemeliharaan.tempat.pukul" | "pemeliharaan.tempat.biasa" | "pemeliharaan.pita.dalam" | "pemeliharaan.pita.menit" | "pemeliharaan.pita.pukul" | "pemeliharaan.pita.selesai_kira" | "pemeliharaan.pita.asesmen" | "pemeliharaan.pita.biasa" | "pemeliharaan.pita.murid" | "pemeliharaan.pita.asesmen_baru" | "pemeliharaan.pita.asesmen_baru_staf" | "pemeliharaan.pita.berlangsung" | "pemeliharaan.pita.berjalan" | "pemeliharaan.pita.menguasai" | "pemeliharaan.pita.pengumuman" | "pemeliharaan.judul" | "pemeliharaan.sejak" | "pemeliharaan.kira" | "pemeliharaan.kira_belum" | "pemeliharaan.pesan" | "pemeliharaan.terkumpul" | "pemeliharaan.aman" | "pemeliharaan.langkah" | "pemeliharaan.menjelang.judul" | "pemeliharaan.menjelang.arti" | "pemeliharaan.darurat.judul" | "pemeliharaan.darurat.judul_kelas" | "pemeliharaan.darurat.arti_kelas" | "pemeliharaan.darurat.kelas_lain" | "pemeliharaan.darurat.arti" | "pemeliharaan.darurat.aman" | "pemeliharaan.darurat.asesmen" | "pemeliharaan.darurat.langkah" | "pemeliharaan.kembali.judul" | "pemeliharaan.kembali.arti" | "pemeliharaan.kembali.tautan" | "pemeliharaan.kembali.ditahan" | "pengerjaan.dilepas_henti" | "pengerjaan.sisa_jadwal" | "pengerjaan.sisa_lima" | "pengerjaan.waktu_habis" | "pengerjaan.waktu_habis_kirim" | "pengerjaan.dilepas_henti_tanpa" | "mengajar.cepat.hasil.masih_ditahan" | "config.section.pemeliharaan" | "config.pemeliharaan.arti" | "config.pemeliharaan.cakupan" | "config.pemeliharaan.platform" | "config.pemeliharaan.mulai" | "config.pemeliharaan.selesai" | "config.pemeliharaan.periksa" | "config.pemeliharaan.tabrakan.perhatian" | "config.pemeliharaan.tabrakan.jumlah" | "config.pemeliharaan.tabrakan.terakhir" | "config.pemeliharaan.tabrakan.saran" | "config.pemeliharaan.tabrakan.nihil" | "config.pemeliharaan.pesan" | "config.pemeliharaan.alasan" | "config.pemeliharaan.umumkan" | "config.pemeliharaan.jadwalkan" | "config.pemeliharaan.daftar" | "config.pemeliharaan.kosong" | "config.pemeliharaan.keadaan.TERJADWAL" | "config.pemeliharaan.keadaan.MENJELANG" | "config.pemeliharaan.keadaan.AKTIF" | "config.pemeliharaan.keadaan.BERAKHIR" | "config.pemeliharaan.jenis.PLANNED" | "config.pemeliharaan.jenis.EMERGENCY" | "config.pemeliharaan.hingga" | "config.pemeliharaan.tanpa_akhir" | "config.pemeliharaan.mulai_sekarang" | "config.pemeliharaan.akhiri" | "config.pemeliharaan.batalkan" | "config.pemeliharaan.pengumuman" | "config.pemeliharaan.pengumuman.arti" | "config.pemeliharaan.pengumuman.pesan" | "config.pemeliharaan.pengumuman.terbit" | "config.pemeliharaan.pengumuman.sampai" | "config.pemeliharaan.pengumuman.terbitkan" | "config.pemeliharaan.pengumuman.tarik" | "config.pemeliharaan.pengumuman.ditarik" | "config.pemeliharaan.pengumuman.kosong" | "config.pemeliharaan.darurat.judul" | "config.pemeliharaan.darurat.arti" | "config.pemeliharaan.darurat.ketik" | "config.pemeliharaan.darurat.tombol" | "config.pemeliharaan.darurat.kelas" | "config.pemeliharaan.darurat.kelas_petunjuk" | "config.pemeliharaan.darurat.dampak" | "config.pemeliharaan.darurat.baris" | "config.pemeliharaan.darurat.akhiri" | "config.pemeliharaan.darurat.akhiri_tanya" | "config.pemeliharaan.darurat.hanya_admin" | "galat.maintenance_stop_ended" | "galat.maintenance_not_allowed" | "galat.maintenance_input_invalid" | "galat.maintenance_not_open" | "galat.maintenance_confirmation" | "galat.maintenance_no_new_start" | "galat.notice_input_invalid" | "galat.notice_not_open" | "galat.maintenance_active" | "galat.maintenance_node_invalid" | "galat.maintenance_stop_not_in_force" | "galat.maintenance_lift_not_done" | "galat.maintenance_emergency_lift_only" | "galat.maintenance_place" | "galat.maintenance_scheduled" | "galat.maintenance_started" | "galat.maintenance_ended" | "galat.maintenance_stopped" | "galat.notice_published" | "galat.notice_withdrawn" | "config.pemeliharaan.alasan.legenda" | "config.pemeliharaan.alasan.petunjuk" | "pemeliharaan.alasan.RUTIN" | "pemeliharaan.alasan.PEMBARUAN" | "pemeliharaan.alasan.GANGGUAN" | "pemeliharaan.alasan.JARINGAN_LISTRIK" | "pemeliharaan.alasan.LAINNYA" | "config.pemeliharaan.alasan.jelaskan" | "galat.maintenance_reason_invalid" | "pemeliharaan.alasan.baris" | "config.pemeliharaan.perpanjang" | "config.pemeliharaan.perpanjang.judul" | "config.pemeliharaan.perpanjang.sekarang" | "config.pemeliharaan.perpanjang.selesai_baru" | "config.pemeliharaan.perpanjang.simpan" | "config.pemeliharaan.perpanjang.batal" | "galat.maintenance_extended" | "galat.maintenance_extend_not_later" | "galat.maintenance_extend_reason" | "config.pemeliharaan.akhiri.tanya_kelas" | "config.pemeliharaan.akhiri.tanya_sekolah" | "config.pemeliharaan.akhiri.tanya_platform" | "config.pemeliharaan.kelas_petunjuk" | "galat.maintenance_planned_node_invalid" | "config.pemeliharaan.dijadwalkan_oleh"
   | "config.struktur.murid.satu"
   | "config.struktur.murid.banyak"
   | "config.struktur.nonaktif"
@@ -1426,6 +1434,7 @@ export type HleEvent =
   | "pretest.done"
   | "map.title"
   | "map.intro"
+  | "map.kosong"
   | "map.tier.PERLU_SEGERA"
   | "map.tier.WAJIB"
   | "map.tier.DISARANKAN"
@@ -1512,6 +1521,12 @@ export type HleEvent =
   | "siklus.di.peta"
   | "siklus.di.pelajaran"
   | "siklus.di.penguasaan"
+  | "siklus.di.penguasaan_berjalan"
+  | "siklus.di.penguasaan_dikumpulkan"
+  | "siklus.di.penguasaan_dikumpulkan_arti"
+  | "siklus.di.penguasaan_berakhir"
+  | "siklus.di.penguasaan_berakhir_arti"
+  | "siklus.di.penguasaan_waktu_habis"
   | "siklus.di.hasil"
   | "siklus.dari"
   | "siklus.selesai_n"
@@ -1536,7 +1551,12 @@ export type HleEvent =
   | "siklus.ambang_belum"
   | "mengajar.murid1.target" | "mengajar.murid1.di_bawah_target"
   | "hasil.target.tercapai" | "hasil.target.tercapai_arti" | "hasil.target.belum" | "hasil.target.belum_arti" | "hasil.target.ulang"
-  | "siklus.target.tercapai" | "siklus.target.belum" | "siklus.target.lanjut_belum" | "siklus.target.lihat_ulang"
+  | "siklus.target.lanjut_belum" | "siklus.target.lihat_ulang"
+  // AR-C (ARC-KATA §1): one verdict word per bersertifikasi, the chapter card and Hasil Belajar alike
+  | "siklus.putusan.LULUS" | "siklus.putusan.BELUM" | "siklus.putusan.TIDAK_TENTU" | "siklus.putusan.CAPAI" | "siklus.putusan.BELUM_CAPAI"
+  // AR-C row 5b (C-R5-1, Daisy): a Uji Penguasaan the record does not count, and one with no official result
+  | "siklus.putusan.TIDAK_DIHITUNG" | "siklus.putusan.TANPA_HASIL_RESMI"
+  | "hasil.tidak_dihitung" | "hasil.tidak_dihitung_arti" | "hasil.tanpa_hasil_resmi" | "hasil.tanpa_hasil_resmi_arti"
   | "siklus.tepat_dari"
   | "siklus.setelah"
   | "siklus.berikutnya"
@@ -1968,7 +1988,7 @@ export type HleEvent =
   | "studio.bank.judul"
   | "studio.bank.intro"
   | "studio.bank.kesehatan"
-  | "studio.bank.prediksi" | "studio.soal.miskonsepsi" | "alasan.nonaktif.jawab" | "alasan.nonaktif.periksa"
+  | "studio.bank.prediksi" | "studio.soal.miskonsepsi" | "alasan.nonaktif.jawab" | "pengerjaan.pilih_dulu_banyak" | "alasan.nonaktif.periksa"
   | "studio.bank.empiris"
   | "studio.bank.akui_ok"
   | "studio.bank.tindakan"
@@ -2505,6 +2525,9 @@ export type HleEvent =
   | "mengajar.murid1.tujuan_kosong"
   | "mengajar.murid1.tujuan_belum_uji" | "mengajar.murid1.tujuan_gagal"
   | "mengajar.baris.tidak_dihitung" | "mengajar.murid1.tidak_dihitung.lanjut"
+  | "mengajar.murid1.tujuan_arti_dihitung" | "mengajar.murid1.tujuan_tidak_dihitung"
+  | "mengajar.baris.putusan" | "mengajar.baris.angka" | "mengajar.baris.tanpa_hasil_resmi"
+  | "mengajar.kesempatan.berlaku" | "mengajar.kesempatan.sebelumnya"
   | "mengajar.murid.judul"
   | "mengajar.murid.sub"
   | "mengajar.murid.kosong"
@@ -3465,6 +3488,7 @@ export type HleEvent =
   | "kesempatan.baris.hasil_gerbang"
   | "kesempatan.baris.hasil_tak_diketahui"
   | "hasil.ulang_berjalan"
+  | "hasil.ulang_berjalan_ringkas"
   | "mengajar.murid1.gerbang_tanpa_tujuan"
   | "akun.tinggal.galat.account_last_school_admin"
   | "hasilbelajar.gerbang";
@@ -3647,6 +3671,8 @@ const table: Table = {
   "studio.soal.pager_label": { default: "Pelajaran dalam paket ini", en: "Lessons in this package" },
   // E3 #4 (Daisy): a disabled button says why, beside it (AlasanNonaktif); pending Dr Gladys (question pack B7, B8)
   "alasan.nonaktif.jawab": { default: "Pilih satu jawaban dulu.", en: "Choose one answer first." },
+  // L-165 (Daisy, ARC-KATA 02dfed5f): a «Pilih semua …» (MCQ_MULTI) question's hint, never «Pilih satu»
+  "pengerjaan.pilih_dulu_banyak": { default: "Pilih paling sedikit satu jawaban dulu.", en: "Choose at least one answer first." },
   "alasan.nonaktif.periksa": { default: "Pilih buku kerja dulu.", en: "Choose a workbook first." },
   // E-A1-1: an option's misconception in the reviewer's question list (the metric's own word; pending Dr Gladys)
   "studio.soal.miskonsepsi": { default: "Pemahaman keliru", en: "Misunderstanding" },
@@ -4495,6 +4521,13 @@ const table: Table = {
   "pengerjaan.galat.attempt_not_limited": { default: "Asesmen ini tidak membatasi jumlah kesempatan, jadi tidak ada yang perlu diminta.", en: "This assessment does not limit attempts, so there is nothing to request." },
   "pengerjaan.galat.attempt_sitting_open": { default: "Murid ini masih memiliki sesi yang terbuka. Akhiri atau lanjutkan dulu sebelum meminta kesempatan lagi.", en: "This learner still has an open sitting. End or resume it before requesting another attempt." },
   "pengerjaan.galat.attempt_not_needed": { default: "Murid ini masih dapat memulai asesmen ini.", en: "This learner can still start this assessment." },
+  // AR-C L-166 (322; Daisy 08:49Z, ARC-KATA 25c00209): the certifying Mastery Check only; «tidak lagi»: it changed after
+  // the request was made, nobody erred
+  "pengerjaan.galat.passed_in_force": { default: "Murid ini sudah lulus Uji Penguasaan ini, jadi kesempatan tambahan tidak lagi dapat diminta atau disetujui.", en: "This student has passed this Mastery Check, so an extra attempt can no longer be requested or approved." },
+  // AR-C L-166 (322; Daisy 08:15Z, ARC-KATA 864b2f24): a grant left unused when the pass came, on the teacher's row
+  // AR-C L-166 (322; Daisy 08:28Z, ARC-KATA c80373fd; Sharon round 3 (b)): a request still waiting when the pass landed
+  "kesempatan.gugur_lulus_diminta": { default: "Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan.", en: "No longer needed: the student passed before this request was decided." },
+  "kesempatan.gugur_lulus": { default: "Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.", en: "No longer needed: the student passed before using this extra attempt." },
   "pengerjaan.galat.attempt_request_open": { default: "Permintaan untuk murid dan asesmen ini sudah menunggu keputusan.", en: "A request for this learner and assessment is already waiting for a decision." },
   "pengerjaan.galat.attempt_decision_not_allowed": { default: "Anda tidak dapat memutuskan permintaan ini.", en: "You cannot decide this request." },
   "pengerjaan.galat.attempt_own_request": { default: "Permintaan Anda sendiri diputuskan oleh orang lain.", en: "Your own request is decided by someone else." },
@@ -4589,7 +4622,7 @@ const table: Table = {
   "verifikasi.fakta.seperti_terbit": { default: "Seperti saat diterbitkan", en: "As issued" },
   "verifikasi.fakta.ditinjau": { default: "Isi ini dapat berubah setelah sekolah penerbit selesai meninjau sertifikat ini.", en: "This may change once the issuing school finishes reviewing the certificate." },
   "verifikasi.status.DITINJAU.arti": { default: "Sertifikat ini benar diterbitkan oleh {sekolah}. Penilaian soal di asesmennya diperbaiki, dan sekolah penerbit sedang meninjau sertifikat ini. Sampai selesai, sertifikat ini tidak dinyatakan berlaku. Hubungi sekolah penerbit untuk keterangan.", en: "This certificate was genuinely issued by {sekolah}. The marking of its assessment was corrected, and the issuing school is reviewing this certificate. Until that is finished, this certificate is not declared valid. Contact the issuing school for details." },
-  "hasil.dikoreksi": { default: "Hasil ini dihitung ulang karena penilaian satu soal diperbaiki. Hasil asli tetap tersimpan.", en: "This result was recalculated because the marking of one question was corrected. The original result is kept." },
+  "hasil.dikoreksi": { default: "Hasil ini dihitung ulang karena penilaian soal diperbaiki. Hasil asli tetap tersimpan.", en: "This result was recalculated because the marking of its assessment was corrected. The original result is kept." },
   "hasil.dikoreksi.tanda": { default: "Dihitung ulang", en: "Recalculated" },
   "hasil.dikoreksi.asli": { default: "Hasil asli: {asli}", en: "Original result: {asli}" },
   "sertifikat.status.DITINJAU": { default: "Sedang ditinjau", en: "Under review" },
@@ -4761,8 +4794,9 @@ const table: Table = {
   "atur.keadaan.tidak_dihitung": { default: "Diakhiri guru · tidak dihitung", en: "Ended by teacher · not counted" },
   "atur.keadaan.waktu_habis": { default: "Waktu habis", en: "Time ran out" },
   "atur.meta.mulai": { default: "Mulai {waktu}", en: "Started {waktu}" },
-  "atur.meta.sisa": { default: "sisa {n} menit", en: "{n} min left" },
-  "atur.meta.ditahan": { default: "Ditahan · sisa {n} menit", en: "On hold · {n} min left" },
+  // AR-C row 4, §9 (Daisy 1c53d5a3): time left in human units, {durasi} from format.sisa (~~«sisa {n} menit»~~)
+  "atur.meta.sisa": { default: "sisa {durasi}", en: "{durasi} left" },
+  "atur.meta.ditahan": { default: "Ditahan · sisa {durasi}", en: "On hold · {durasi} left" },
   "atur.meta.ditahan_polos": { default: "Ditahan", en: "On hold" },
   // A2a, Daisy (THE PLAN §5.3 F item 5): the teacher's list during a stop; no «Atur»
   "atur.meta.ditahan_henti": { default: "Ditahan · dilanjutkan setelah penghentian diakhiri", en: "On hold · continues once the stop has ended" },
@@ -4800,7 +4834,11 @@ const table: Table = {
   "atur.minta.tombol": { default: "Kirim permintaan", en: "Send request" },
   "atur.minta.ok": { default: "Permintaan dikirim, menunggu persetujuan.", en: "Request sent. Waiting for approval." },
   "atur.lanjut.judul": { default: "Lanjutkan", en: "Resume" },
-  "atur.lanjut.arti": { default: "Murid melanjutkan dengan sisa waktu yang tersimpan, {n} menit. Waktu tidak ditambah.", en: "The student continues with the preserved time, {n} minutes. No time is added." },
+  "atur.lanjut.arti": { default: "Murid melanjutkan dengan sisa waktu yang tersimpan, {durasi}. Waktu tidak ditambah.", en: "The student continues with the preserved time, {durasi}. No time is added." },
+  // AR-C row 4, L-119 (ARC-KATA §9): an untimed open sitting, in place of «Tambah waktu»; {tanggal} the schedule's close
+  // AR-C row 5c (Daisy, ARC-KATA 1367341f): an untimed sitting with no scheduled close; kata-terlarang v3.3: 0 hits
+  "atur.tanpa_batas_polos": { default: "Tanpa batas waktu", en: "No time limit" },
+  "atur.tanpa_batas": { default: "Tanpa batas waktu · jadwal ditutup {tanggal}", en: "No time limit · the schedule closes {tanggal}" },
   "atur.lanjut.arti_tanpa_batas": { default: "Murid melanjutkan sesi ini. Sesi ini tidak memiliki batas waktu, dan tidak ada waktu yang ditambah.", en: "The student continues this sitting. It has no time limit, and no time is added." },
   "atur.lanjut.ok": { default: "Sesi {nama} dilanjutkan dengan sisa waktu yang tersimpan.", en: "{nama}'s sitting was resumed with the preserved time." },
   "jadwal.buka": { default: "Ubah jadwal", en: "Change schedule" },
@@ -4832,8 +4870,10 @@ const table: Table = {
   "sync.waktu_ditambah": { default: "Waktu Anda ditambah {n} menit.", en: "You were given {n} more minutes." },
   "sync.waktu_habis": { default: "Waktu habis. Jawaban yang sudah tersimpan sudah dinilai.", en: "Time ran out. The answers already saved have been scored." },
   "siklus.kartu.ditahan": { default: "Asesmen ini ditahan. Guru Anda akan memutuskan kelanjutannya.", en: "This assessment is on hold. Your teacher will decide what happens next." },
-  "sync.lanjut_sisa": { default: "Lanjutkan · sisa {n} menit", en: "Continue · {n} min left" },
+  "sync.lanjut_sisa": { default: "Lanjutkan · sisa {durasi}", en: "Continue · {durasi} left" },
   "sync.lanjut_polos": { default: "Lanjutkan", en: "Continue" },
+  // AR-C row 4, ARC-KATA §6 (L-63): after the not-counted notice on the start page, only while the schedule is still open
+  "siklus.kartu.mulai_lagi": { default: "Anda dapat memulai lagi selama jadwalnya masih terbuka.", en: "You can start again while the schedule is still open." },
   "siklus.kartu.tidak_dihitung": { default: "Asesmen ini tidak dihitung dan tidak memakai kesempatan Anda. Jawaban yang sudah tersimpan tetap ada.", en: "This assessment is not counted and does not use one of your attempts. The answers already saved are kept." },
   "siklus.kartu.sekali_lagi": { default: "{instrumen} dapat dikerjakan sekali lagi.", en: "{instrumen} can be taken once more." },
   "sync.mulai_lagi": { default: "Mulai", en: "Start" },
@@ -4949,6 +4989,11 @@ const table: Table = {
   // §6 (no evidence threshold in 4.1, Sharon): one revisit list, so «Baca lagi:» without «juga», and the advice-not-judgement note
   "hasil.baca_lagi": { default: "Baca lagi:", en: "Read again:" },
   "hasil.baca_lagi_arti": { default: "Bagian ini disarankan untuk dibaca lagi. Saran ini bukan penilaian atas penguasaan Anda pada bagian ini.", en: "These parts are suggested for reading again. This is advice, not a judgement of your mastery of them." },
+  // AR-C row 5, Daisy's ARC-KATA §8: the eyebrow of each recommendation block; {n} is the SHOWN sitting's ordinal (Sharon Q2)
+  "rekomendasi.dari.pemetaan": { default: "Saran dari Pemetaan Awal", en: "Suggested by the Initial Mapping" },
+  "rekomendasi.dari.penguasaan": { default: "Saran dari Uji Penguasaan, Kesempatan ke-{n}", en: "Suggested by the Mastery Check, Attempt {n}" },
+  // AR-C (Daisy's ARC-KATA §5; L-56, L-57): replaces hasil.ulang_boleh once a retake is approved, with siklus.aksi.penguasaan
+  "hasil.ulang_disetujui": { default: "Kesempatan berikutnya sudah disetujui.", en: "Your next attempt has been approved." },
   "hasil.ulang_boleh": { default: "Anda dapat mengerjakan Uji Penguasaan lagi sesuai aturan sekolah. Tanyakan kepada guru Anda kapan dapat mengulang.", en: "You can take the Mastery Check again under your school's rules. Ask your teacher when you can retake it." },
   "hasil.dijawab_tepat": { default: "dijawab tepat", en: "answered right" },
   "hasil.tidak_ditampilkan": { default: "Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan.", en: "In a Mastery Check, the right answers and the result of each question are not shown." },
@@ -4977,7 +5022,7 @@ const table: Table = {
   // reason, when the sitting's evidence is no longer OFFICIAL (the read gives lulus null)
   "sertifikat.fakta.dihitung_ulang_jumlah": { default: "Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang: {b_baru} dari {t_baru} soal.", en: "The marking of this assessment was later corrected, and your result was recalculated: {b_baru} of {t_baru} questions." },
   "sertifikat.fakta.keputusan.LULUS": { default: "Lulus", en: "Passed" },
-  "sertifikat.fakta.keputusan.BELUM": { default: "Belum lulus", en: "Not passed" },
+  "sertifikat.fakta.keputusan.BELUM": { default: "Belum lulus", en: "Not passed yet" },
   // owner ruling 113 (Sharon 04:31Z; Daisy ARA-KATA §19): about the result, which the original and its replacement share,
   // then the state now; true on either certificate («tetap» dropped)
   "sertifikat.fakta.dikonfirmasi": { default: "Sekolah Anda sudah meninjau hasil yang dihitung ulang. Sertifikat ini berlaku.", en: "Your school has reviewed the recalculated result. This certificate is valid." },
@@ -5438,9 +5483,22 @@ const table: Table = {
   "hasilbelajar.a": { default: "Hasil per bab", en: "Results by chapter" },
   "hasilbelajar.b": { default: "Bagian per bab", en: "Parts of each chapter" },
   "hasilbelajar.b_arti": { default: "Setiap kotak satu soal yang dijawab tepat pada Uji Penguasaan.", en: "Each square is one question answered right in the Mastery Check." },
+  // AR-C, L-166 (Daisy, ARC-KATA): an attempt left under the limit, said with its number; the step's heading stays
+  // siklus.di.penguasaan (no new heading)
+  "siklus.kartu.kesempatan_tersedia": { default: "Kesempatan ke-{n} dari {batas} dapat dikerjakan.", en: "Attempt {n} of {batas} can be taken." },
+  // Daisy 08:15Z (864b2f24): with no limit, the attempt's number only; «tanpa batas» is never said to the learner
+  "siklus.kartu.kesempatan_tersedia_tanpa_batas": { default: "Kesempatan ke-{n} dapat dikerjakan.", en: "Attempt {n} can be taken." },
+  // AR-C, L-166 after a pass (Daisy, ux-1 1b36047c, 07:56Z (a)): /penguasaan reached after a pass says so, with no start
+  "siklus.di.penguasaan_sudah_lulus": { default: "Anda sudah lulus Uji Penguasaan bab ini", en: "You have passed this chapter's Mastery Check" },
+  "siklus.di.penguasaan_sudah_lulus_arti": { default: "Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran bab ini dan latihannya tetap terbuka untuk Anda.", en: "A Mastery Check you have passed isn't taken again. This chapter's lessons and their practice stay open to you." },
+  "siklus.aksi.pelajaran_buka": { default: "Buka pelajaran bab ini", en: "Open this chapter's lessons" },
   "hasilbelajar.belum_ada": { default: "Belum ada bab yang selesai. Bab yang sedang dikerjakan ada di bawah.", en: "No chapter is finished yet. The chapters under way are below." },
-  "hasilbelajar.semua_capai": { default: "Semua bab yang selesai sudah mencapai target.", en: "Every finished chapter has reached its target." },
-  "hasilbelajar.capai": { default: "{n} dari {m} bab yang selesai sudah mencapai target.", en: "{n} of {m} finished chapters have reached their target." },
+  // AR-C row 5b, Daisy R5-E (ARC-KATA 49477768): no chapter has a verdict and one is not counted or has no official result
+  "hasilbelajar.belum_berlaku": { default: "Belum ada bab dengan hasil yang berlaku. Keterangan tiap bab ada di bawah.", en: "No chapter has a result in force yet. Each chapter's state is below." },
+  // AR-C (ARC-KATA §2, L-14): «semua» only when every finished chapter has a verdict; the undecided are counted beside it
+  "hasilbelajar.semua_capai": { default: "Semua bab yang selesai sudah lulus atau mencapai target.", en: "Every finished chapter has passed or reached its target." },
+  "hasilbelajar.capai": { default: "{n} dari {m} bab yang selesai sudah lulus atau mencapai target.", en: "{n} of {m} finished chapters have passed or reached their target." },
+  "hasilbelajar.belum_ditentukan": { default: "{k} bab yang selesai belum dapat ditentukan.", en: "{k} finished chapters can't be decided yet." },
   "hasilbelajar.selesai": { default: "{n} bab sudah selesai.", en: "{n} chapters are finished." },
   "hasilbelajar.ulang": { default: "Pelajari lagi: {daftar}.", en: "Study again: {daftar}." },
   "hasilbelajar.ulang_banyak": { default: "Ada {n} bagian untuk dipelajari lagi; semuanya ditandai «pelajari lagi» di bagian B.", en: "There are {n} parts to study again; each is marked «study again» in section B." },
@@ -5455,13 +5513,11 @@ const table: Table = {
   "hasilbelajar.target": { default: "Target bab ini", en: "This chapter's target" },
   "hasilbelajar.berjalan": { default: "Sedang dikerjakan", en: "Under way" },
   "hasilbelajar.nilai": { default: "{b} dari {t} soal", en: "{b} of {t} questions" },
-  "hasilbelajar.tercapai": { default: "target tercapai", en: "target reached" },
-  "hasilbelajar.belum_capai": { default: "belum mencapai target", en: "target not reached yet" },
   "hasilbelajar.pelajari_lagi": { default: "pelajari lagi", en: "study again" },
   "hasilbelajar.lanjutkan": { default: "Lanjutkan {judul}", en: "Continue {judul}" },
   "hasilbelajar.berikutnya_ulang": { default: "Pelajari lagi bagian yang ditandai «pelajari lagi» ({daftar}), lalu tanyakan kepada guru langkah berikutnya.", en: "Study again the parts marked «study again» ({daftar}), then ask your teacher for the next step." },
   "hasilbelajar.buka_bab": { default: "Hasil lengkap {judul}", en: "Full result of {judul}" },
-  "hasilbelajar.sertifikat": { default: "Sertifikat bab yang targetnya tercapai ada di Sertifikat.", en: "The certificates of chapters whose target you reached are in Certificates." },
+  "hasilbelajar.sertifikat": { default: "Sertifikat bab yang sudah lulus ada di Sertifikat.", en: "The certificates of the chapters you have passed are in Certificates." },
   "hasilbelajar.kosong": { default: "Belum ada bab yang Anda kerjakan. Mulai dari Belajar.", en: "You have not worked on a chapter yet. Start from Learning." },
   "hasilbelajar.buka": { default: "Lihat hasil belajar", en: "See your learning results" },
   "hasilbelajar.buka_arti": { default: "Semua bab yang sudah Anda kerjakan dalam satu halaman, dengan bagian yang perlu dipelajari lagi.", en: "Every chapter you have worked on, on one page, with the parts to study again." },
@@ -5605,7 +5661,16 @@ const table: Table = {
   // A2a, Daisy (THE PLAN item 2, TINJAUAN-THE-PLAN-r5.md): after the lift, for a person whose sitting was held
   "pemeliharaan.kembali.ditahan": { default: "Asesmen yang ditahan selama penghentian dapat dibuka lagi. Jawaban yang sudah «Tersimpan» tetap ada, dan sisa waktunya sama seperti saat dihentikan.", en: "An assessment held during the stop can be opened again. Answers that showed «Saved» are still there, and the time left is what it was when the stop began." },
   // A2a, Daisy (THE PLAN item 3): on reopening the sitting, in the player (the second form: a sitting with no time of its own)
-  "pengerjaan.dilepas_henti": { default: "Asesmen ini ditahan selama penghentian. Sisa waktu Anda: {n} menit.", en: "This assessment was held during the stop. Your time left: {n} min." },
+  // AR-C row 4, ARC-KATA §9 (L-47): in the sitting, for a sitting with a deadline, in place of the elapsed clock
+  // ({durasi} format.sisa, rounded down); and one quiet notice at five minutes, never on a held sitting (Sharon C9)
+  "pengerjaan.sisa_jadwal": { default: "Sisa waktu {durasi}", en: "Time left: {durasi}" },
+  "pengerjaan.sisa_lima": { default: "Waktu tinggal kurang dari 5 menit. Jawaban yang sudah tersimpan tetap dinilai.", en: "Less than 5 minutes left. Answers already saved are still scored." },
+  // AR-C row 3, Sharon C-R3-G1 and Daisy R3-D (02dfed5f): the player past its deadline, before the close, in the clock's
+  // slot, then «Kembali ke Belajar»; these words hold whatever the grace for late answers is
+  "pengerjaan.waktu_habis": { default: "Waktu sudah habis. Jawaban yang sudah tersimpan akan dinilai.", en: "Time is up. Answers already saved will be scored." },
+  // Daisy c9c4d17f: the same window while answers made before the deadline are still sending; no link; never «gagal» while a retry is pending
+  "pengerjaan.waktu_habis_kirim": { default: "Waktu sudah habis. Jawaban Anda sedang dikirim. Biarkan halaman ini terbuka.", en: "Time is up. Your answers are being sent. Keep this page open." },
+  "pengerjaan.dilepas_henti": { default: "Asesmen ini ditahan selama penghentian. Sisa waktu Anda: {durasi}.", en: "This assessment was held during the stop. Your time left: {durasi}." },
   "pengerjaan.dilepas_henti_tanpa": { default: "Asesmen ini ditahan selama penghentian.", en: "This assessment was held during the stop." },
   // A2a, Daisy (A2A-DITUTUP-BERJALAN.md §2): the results stage while held sittings still run past the assignment's close
   "mengajar.cepat.hasil.masih_ditahan": { default: "Pengumpulan sudah ditutup, tetapi {n} murid masih mengerjakan asesmen yang ditahan selama penghentian, sampai pukul {jam} {zona}. Nilainya masuk setelah mereka mengumpulkan.", en: "Submissions have closed, but {n} students are still working on assessments held during the stop, until {jam} {zona}. Their scores come in once they hand in." },
@@ -5969,6 +6034,8 @@ const table: Table = {
   "pretest.done": { default: "Pemetaan selesai. Peta bacaan Anda sudah siap.", en: "Mapping finished. Your reading map is ready." },
 
   "map.title": { default: "Peta Bacaan Personal", en: "Personal Reading Map" },
+  // AR-C row 5 (Daisy, after R5-B and R5-C; ARC-KATA 2562b0ba): /peta when neither recommendation block draws
+  "map.kosong": { default: "Tidak ada bagian yang disarankan untuk dibaca sekarang. Semua pelajaran tetap bisa dibuka kapan saja.", en: "Nothing is suggested for reading right now. Every lesson can still be opened at any time." },
   "map.intro": { default: "Mulailah dari kartu paling atas. Urutannya sudah disusun untuk Anda.", en: "Start from the card at the top. The order has already been arranged for you." },
   "map.tier.PERLU_SEGERA": { default: "Baca ini lebih dulu", en: "Read this first" },
   "map.tier.WAJIB": { default: "Perlu dibaca", en: "Needs reading" },
@@ -6079,6 +6146,14 @@ const table: Table = {
   "siklus.di.peta": { default: "Peta bacaan sudah siap", en: "The reading map is ready" },
   "siklus.di.pelajaran": { default: "Sedang di Pelajaran", en: "You are at Lessons" },
   "siklus.di.penguasaan": { default: "Siap untuk Uji Penguasaan", en: "Ready for the Mastery Check" },
+  // AR-C row 3, L-64 (ARC-KATA §7): a begun Uji Penguasaan is never «Siap untuk»
+  "siklus.di.penguasaan_berjalan": { default: "Uji Penguasaan sedang berjalan", en: "The Mastery Check is in progress" },
+  // AR-C row 3 (Daisy, ARC-KATA «Row 3: two more step states», 2536d42f): a short heading and a line under it; no verdict word
+  "siklus.di.penguasaan_dikumpulkan": { default: "Uji Penguasaan sudah dikumpulkan", en: "The Mastery Check is handed in" },
+  "siklus.di.penguasaan_dikumpulkan_arti": { default: "Hasilnya sedang disiapkan. Anda tidak perlu melakukan apa pun.", en: "Its result is being prepared. You don't need to do anything." },
+  "siklus.di.penguasaan_berakhir": { default: "Uji Penguasaan sudah berakhir", en: "The Mastery Check has ended" },
+  "siklus.di.penguasaan_berakhir_arti": { default: "Tanyakan langkah berikutnya kepada guru Anda.", en: "Ask your teacher what comes next." },
+  "siklus.di.penguasaan_waktu_habis": { default: "Waktu Uji Penguasaan sudah habis", en: "The Mastery Check's time is up" },
   "siklus.di.hasil": { default: "Selesai", en: "Finished" },
   "siklus.dari": { default: "dari", en: "of" },
   "siklus.selesai_n": { default: "selesai", en: "finished" },
@@ -6087,6 +6162,9 @@ const table: Table = {
   "siklus.langkah_dari": { default: "Lima langkah.", en: "Five steps." },
   "siklus.jumlah_soal": { default: "Jumlah soal", en: "Questions" },
   "siklus.ditutup": { default: "Ditutup", en: "Closes" },
+  // AR-C row 4, Daisy R4-C (fad449d8; L-118): the start page's DITUTUP card, its quiet second line while the schedule is
+  // open; {durasi} format.sisa (time left, rounded down). The separate «Ditutup pukul …» line (siklus.ditutup_pukul) is retired
+  "siklus.ditutup_sisa": { default: "Sisa {durasi}", en: "{durasi} left" },
   "siklus.soal": { default: "soal", en: "questions" },
   "siklus.lihat_peta": { default: "Lihat peta bacaan", en: "See the reading map" },
   // A LESSON, not a page. lesson.next / lesson.prev turn the pages INSIDE a
@@ -6116,17 +6194,31 @@ const table: Table = {
   // the data, the audit and the technical documents
   "hasil.review.kunci_terkini": { default: "Tanda «Sudah tepat» dan «Belum tepat» pada soal-soal di bawah mengikuti jawaban benar yang sudah diperbaiki, jadi bisa berbeda dari hasil di atas ({benar} dari {total} soal tepat).", en: "The «That is right» and «Not right yet» marks on the questions below follow the corrected answers, so they can differ from the result above ({benar} of {total} questions right)." },
   "map.kunci_terkini": { default: "Peta ini mengikuti jawaban benar yang sudah diperbaiki, jadi bisa berbeda dari hasil Pemetaan Awal Anda.", en: "This map follows the corrected answers, so it can differ from your Initial Mapping result." },
+  // AR-C row 4, ARC-KATA §6 (L-63): under the decision, when the teacher ended and scored the sitting; {waktu} on the
+  // school's own clock (pengerjaan_saya's berakhir_pada and zona), {instrumen} the sitting's kind
+  "hasil.diakhiri_guru": { default: "{instrumen} ini diakhiri oleh guru Anda pada {waktu}. Jawaban yang sudah tersimpan dinilai.", en: "Your teacher ended this {instrumen} on {waktu}. The answers already saved were scored." },
   "hasil.dihitung_ulang": { default: "Hasil ini kemudian dihitung ulang untuk laporan sekolah. Hasil di atas adalah hasil asli, dan tetap tersimpan.", en: "This result was later recalculated for the school's reports. The result above is the original, and it is kept." },
   "mengajar.murid1.dihitung_ulang": { default: "Hasil sesi ini dihitung ulang setelah disegel. Laporan memakai hasil terbaru ({baru}); hasil asli yang disegel ({asli}) tetap tersimpan dan tetap dipakai halaman hasil murid.", en: "This sitting's result was recalculated after it was sealed. Reports use the latest result ({baru}); the original sealed result ({asli}) is kept, and the student's own result page still uses it." },
   "mengajar.murid1.di_bawah_target": { default: "di bawah target", en: "below target" },
-  "hasil.target.tercapai": { default: "Target tercapai.", en: "Target reached." },
+  "hasil.target.tercapai": { default: "Mencapai target.", en: "Reached the target." },
   "hasil.target.tercapai_arti": { default: "Penguasaan bab ini memenuhi targetnya.", en: "Mastery of this chapter meets its target." },
-  "hasil.target.belum": { default: "Belum mencapai target.", en: "Target not reached yet." },
+  "hasil.target.belum": { default: "Belum mencapai target.", en: "Not yet at the target." },
   "hasil.target.belum_arti": { default: "Bab ini sudah selesai dikerjakan, tetapi penguasaannya masih di bawah target. Pelajari lagi bagian di bawah ini, lalu tanyakan kepada guru langkah berikutnya.", en: "This chapter is finished, but its mastery is still below the target. Review the parts below, then ask the teacher what comes next." },
   "hasil.target.ulang": { default: "Pelajari lagi:", en: "Review:" },
-  "siklus.target.tercapai": { default: "target tercapai", en: "target reached" },
-  "siklus.target.belum": { default: "belum mencapai target", en: "target not reached yet" },
-  "siklus.target.lanjut_belum": { default: "Bab ini selesai dikerjakan, tetapi targetnya belum tercapai.", en: "This chapter is finished, but its target has not been reached." },
+  // AR-C (ARC-KATA §1, L-33/L-48/L-61/L-74): one verdict word per bersertifikasi, read through putusan() (src/lib/siklus.ts)
+  "siklus.putusan.LULUS": { default: "Lulus", en: "Passed" },
+  "siklus.putusan.BELUM": { default: "Belum lulus", en: "Not passed yet" },
+  "siklus.putusan.TIDAK_TENTU": { default: "Belum dapat ditentukan", en: "Can't be decided yet" },
+  "siklus.putusan.CAPAI": { default: "Mencapai target", en: "Reached the target" },
+  "siklus.putusan.BELUM_CAPAI": { default: "Belum mencapai target", en: "Not yet at the target" },
+  // AR-C row 5b (C-R5-1; Daisy's words, kata-terlarang v3.3): the heading reused on the home and Hasil Belajar
+  "siklus.putusan.TIDAK_DIHITUNG": { default: "Tidak dapat dihitung", en: "Can't be counted" },
+  "siklus.putusan.TANPA_HASIL_RESMI": { default: "Tidak ada hasil resmi", en: "No official result" },
+  "hasil.tidak_dihitung": { default: "Tidak dapat dihitung", en: "Can't be counted" },
+  "hasil.tidak_dihitung_arti": { default: "Kesempatan ini tidak dihitung sebagai hasil. Tanyakan langkah berikutnya kepada guru Anda.", en: "This attempt isn't counted as a result. Ask your teacher what comes next." },
+  "hasil.tanpa_hasil_resmi": { default: "Tidak ada hasil resmi", en: "No official result" },
+  "hasil.tanpa_hasil_resmi_arti": { default: "Kesempatan ini bukan pengerjaan resmi, jadi tidak ada hasil yang dicatat untuk bab ini.", en: "This was not an official sitting, so no result is recorded for this chapter." },
+  "siklus.target.lanjut_belum": { default: "Bab ini sudah selesai dikerjakan.", en: "This chapter is finished." },
   "siklus.target.lihat_ulang": { default: "Lihat bagian yang perlu dipelajari lagi", en: "See the parts to review" },
   "siklus.tepat_dari": { default: "Terjawab tepat", en: "Answered correctly:" },
   "siklus.setelah": { default: "Setelah bab ini", en: "After this chapter" },
@@ -8048,6 +8140,21 @@ const table: Table = {
   // AR-B L-134 (Daisy's ARB-KATA): «yang dapat dihitung», so it no longer contradicts «Sudah mengumpulkan»
   "mengajar.murid1.tujuan_belum_uji": { default: "Belum ada Uji Penguasaan yang dapat dihitung dari murid ini di kelas ini.", en: "This student has no Mastery Check that can be counted in this class yet." },
   "mengajar.baris.tidak_dihitung": { default: "Tidak dapat dihitung", en: "Can't be counted" },
+  // AR-C row 2, Daisy's fix 2 (ARC-KATA «Row 2 fix 2», 0761b26e): the teacher's row, verdict word first ({putusan} from
+  // siklus.putusan.*, by the sitting's bersertifikasi, Sharon's ruling (a)); one key so the phrase stays whole
+  "mengajar.baris.putusan": { default: "{putusan} · {nilai} (target {target})", en: "{putusan} · {nilai} (target {target})" },
+  // Daisy (ARC-KATA 5ed9f64f, 2): where the sitting's kind is unknown, no verdict word, the figure only
+  "mengajar.baris.angka": { default: "{nilai} (target {target})", en: "{nilai} (target {target})" },
+  // Daisy (ARC-KATA «A sitting with no official result», be887731; Sharon's C-RW1): a sitting with no learner.result row and
+  // no L-134 signal, in the verdict line's place; it names no cause
+  "mengajar.baris.tanpa_hasil_resmi": { default: "Tidak ada hasil resmi untuk kesempatan ini.", en: "There is no official result for this attempt." },
+  // AR-C (Daisy's ARC-KATA §4; L-43, L-55): the teacher's attempts, the row in force first, earlier ones folded under it
+  "mengajar.kesempatan.berlaku": { default: "Hasil yang berlaku", en: "Result in force" },
+  "mengajar.kesempatan.sebelumnya": { default: "Kesempatan sebelumnya ({n})", en: "Earlier attempts ({n})" },
+  // AR-C row 2, Daisy's «R2-B settled» (ARC-KATA 4bd478dc; Sharon 03:33Z): the objectives come from the sittings that
+  // count; the lead says so when the latest does not count, and with nothing counted there is no list
+  "mengajar.murid1.tujuan_arti_dihitung": { default: "Dari Uji Penguasaan murid ini di kelas ini yang dihitung: tujuan yang belum tercapai, termasuk tujuan dari soal penting yang belum tepat. Ini yang perlu dipelajari lagi, bukan penilaian atas muridnya.", en: "From this student's Mastery Checks in this class that count: the objectives not reached yet, including those from important questions not right yet. This is what to study again, not a judgement of the student." },
+  "mengajar.murid1.tujuan_tidak_dihitung": { default: "Belum ada Uji Penguasaan yang dihitung di kelas ini, jadi belum ada tujuan yang dapat ditunjukkan.", en: "No Mastery Check in this class counts yet, so there are no objectives to show." },
   "mengajar.murid1.tidak_dihitung.lanjut": { default: "Bila perlu, murid dapat mengerjakan ulang Uji Penguasaan dengan persetujuan seperti biasa.", en: "If needed, the student can retake the Mastery Check with the usual approval." },
   "mengajar.murid1.tujuan_gagal": { default: "Tujuan pembelajaran yang belum tercapai belum dapat dibaca. Muat ulang halaman ini.", en: "The learning objectives not yet reached could not be read. Reload this page." },
   "mengajar.murid.judul": { default: "Murid", en: "Students" },
@@ -8318,14 +8425,18 @@ const table: Table = {
   // Z3-A: K-01 (one verdict: the gate as the reason), the gate-unknown state (Sharon's Q3), V2's retake line. Daisy's final words.
   // D2-R (Daisy's D2R-KATA.md §3): the K-01 gate line ends «belum lulus»
   "hasil.target.belum_gerbang": { default: "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada guru Anda langkah berikutnya.", en: "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your teacher about the next step." },
-  "mengajar.murid1.gerbang": { default: "belum mencapai target: soal penting belum tepat · target {p}", en: "target not reached: an important question is not right yet · target {p}" },
-  "mengajar.murid1.gerbang_tak_diketahui": { default: "belum dapat disimpulkan apakah target tercapai · target {p}", en: "whether the target is reached cannot be concluded yet · target {p}" },
+  // Daisy's fix 2: the reason, on its own line under the verdict line (~~«Belum lulus · soal penting belum tepat (target {p})»~~)
+  "mengajar.murid1.gerbang": { default: "Soal penting belum tepat.", en: "An important question is not right yet." },
+  "mengajar.murid1.gerbang_tak_diketahui": { default: "Data soal penting tidak dapat dibaca sekarang.", en: "The important-question data can't be read right now." },
   "mengajar.murid1.gerbang_tak_diketahui_arti": { default: "Data soal penting untuk hasil ini tidak dapat dibaca sekarang. Muat ulang halaman ini nanti.", en: "The important-question data for this result cannot be read right now. Reload this page later." },
   "mengajar.ulang.gerbang": { default: "Persentase sudah memenuhi target, tetapi ada soal penting yang belum tepat.", en: "The percentage meets the target, but an important question is not right yet." },
-  "mengajar.ulang.tak_diketahui": { default: "Belum dapat disimpulkan apakah target tercapai.", en: "Whether the target is reached cannot be concluded yet." },
-  "kesempatan.baris.hasil_gerbang": { default: "hasil terakhir {hasil}, target {target} belum tercapai: soal penting belum tepat", en: "last result {hasil}, target {target} not reached: an important question is not right yet" },
-  "kesempatan.baris.hasil_tak_diketahui": { default: "hasil terakhir {hasil}, target {target}: belum dapat disimpulkan apakah tercapai", en: "last result {hasil}, target {target}: whether it is reached cannot be concluded yet" },
-  "hasil.ulang_berjalan": { default: "Uji Penguasaan ulang sedang berlangsung. Hasil yang tampil adalah hasil uji sebelumnya.", en: "A Mastery Check retake is in progress. The result shown is from the earlier check." },
+  "mengajar.ulang.tak_diketahui": { default: "Hasilnya belum dapat ditentukan.", en: "The result can't be decided yet." },
+  "kesempatan.baris.hasil_gerbang": { default: "hasil terakhir {hasil} (target {target}): Belum lulus · soal penting belum tepat", en: "last result {hasil} (target {target}): Not passed yet · an important question is not right yet" },
+  "kesempatan.baris.hasil_tak_diketahui": { default: "hasil terakhir {hasil} (target {target}): belum dapat ditentukan", en: "last result {hasil} (target {target}): can't be decided yet" },
+  // AR-C (Daisy's ARC-KATA §3; L-54): the result page, with both ordinals ({m} the open attempt's, {n} the result's)
+  "hasil.ulang_berjalan": { default: "Kesempatan ke-{m} sedang berjalan. Hasil di bawah ini dari Kesempatan ke-{n}.", en: "Attempt {m} is in progress. The result below is from Attempt {n}." },
+  // AR-C (Daisy's «Row 2», ece87871): where there are no ordinals (Hasil Belajar's chapter row, the teacher's learner page)
+  "hasil.ulang_berjalan_ringkas": { default: "Kesempatan berikutnya sedang berjalan. Hasil yang tampil dari kesempatan sebelumnya.", en: "The next attempt is in progress. The result shown is from the previous attempt." },
   // Sharon's C2 nit (Daisy accepted, via Bob 13:22Z): the teacher's objectives, the gate failed on a question with no objective
   "mengajar.murid1.gerbang_tanpa_tujuan": { default: "Soal penting yang belum tepat tidak terhubung ke tujuan pembelajaran mana pun, jadi tidak ada tujuan yang dapat ditunjukkan di sini. Lihat soalnya bersama murid.", en: "The important question that is not right yet is not linked to any learning objective, so no objective can be shown here. Go over the question with the student." },
   // Z8 item 8 (Daisy e53c612e, via Bob 13:22Z): the closure refused, the last usable school administrator; names no school
@@ -8447,6 +8558,20 @@ export const format = {
     const menit = detik >= 60;
     return new Intl.NumberFormat(LOCALE_TAG[locale], { style: "unit", unit: menit ? "minute" : "second", unitDisplay: "long" })
       .format(menit ? Math.ceil(detik / 60) : Math.ceil(detik));
+  },
+  /**
+   * AR-C row 4, §9 (Daisy, ARC-KATA «§9 settled for row 4», 1c53d5a3): TIME LEFT, in human units, rounded DOWN so
+   * PINTAR never promises time that is not there: under a minute «kurang dari 1 menit» (never «0 menit»), under an hour
+   * minutes, under 48 hours hours, otherwise days. A WAIT is format.durasi (rounded up, DAISY-13), never this.
+   */
+  sisa(detik: number, locale: Locale = "id"): string {
+    const d = Math.max(0, Math.floor(Number.isFinite(detik) ? detik : 0));
+    const n = (x: number) => new Intl.NumberFormat(LOCALE_TAG[locale]).format(x);
+    if (d < 60) return locale === "en" ? "less than 1 min" : "kurang dari 1 menit";
+    if (d < 3600) return locale === "en" ? `${n(Math.floor(d / 60))} min` : `${n(Math.floor(d / 60))} menit`;
+    if (d < 48 * 3600) return locale === "en" ? `${n(Math.floor(d / 3600))} h` : `${n(Math.floor(d / 3600))} jam`;
+    const hari = Math.floor(d / 86400);
+    return locale === "en" ? (hari === 1 ? "1 day" : `${n(hari)} days`) : `${n(hari)} hari`;
   },
   // W3.3 (Batch 2): the formal form, «9 Oktober 2026», written by the one date helper (src/lib/tanggal.ts); on the
   // issuing school's clock when the caller passes its zone (the owner's ruling, 10 Nov), else WIB as before.
