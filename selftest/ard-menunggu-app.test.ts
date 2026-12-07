@@ -515,6 +515,14 @@ export const ardMenungguAppTests: SelfTest[] = [
       // and two bars below 361 px (Bob 05:27Z: nothing else changes).
       c.expect(/@media \(max-width: 1023px\) \{ #berjalan \{ scroll-margin-top: calc\(var\(--shell-bar\) \+ var\(--space-4\)\); \} \}/.test(css), "#berjalan has no phone margin (bar plus gap)");
       c.expect(/@media \(max-width: 360px\) \{ #berjalan \{ scroll-margin-top: calc\(var\(--shell-bar\) \+ var\(--shell-bar\)\); \} \}/.test(css), "#berjalan has no 320 px margin (two bars: the header wraps there and the heading landed 11 px under it)");
+      // Bob 06:06Z: /pimpinan#pin-antre (keputusan) and #kesempatan (ulang) are AR-D's own route destinations and had no scroll-margin at
+      // all, so they land under the sticky header at phone widths: the same defect as #berjalan. The same three rules for each.
+      for (const id of ["pin-antre", "kesempatan"]) {
+        const e = id.replace(/-/g, "\\-");
+        c.expect(new RegExp(`(?:^|\\})\\s*#${e}\\s*\\{[^}]*scroll-margin-top:\\s*var\\(--space-4\\)`, "m").test(css), `#${id} has no base scroll-margin-top`);
+        c.expect(new RegExp(`@media \\(max-width: 1023px\\) \\{ #${e} \\{ scroll-margin-top: calc\\(var\\(--shell-bar\\) \\+ var\\(--space-4\\)\\); \\} \\}`).test(css), `#${id} has no phone margin (bar plus gap)`);
+        c.expect(new RegExp(`@media \\(max-width: 360px\\) \\{ #${e} \\{ scroll-margin-top: calc\\(var\\(--shell-bar\\) \\+ var\\(--shell-bar\\)\\); \\} \\}`).test(css), `#${id} has no 320 px margin (two bars, the header wraps there)`);
+      }
       // Daisy 05:38Z (owner-confirmed via Bob): a «Sedang berjalan» row now carries the «Lihat murid…» action and is a link, but .pin-list
       // clips (overflow: hidden) and .pin-row had no focus rule, so the ring showed as a hairline. The ring is drawn INSIDE the row.
       c.expect(/\.pin-list\s*\{[^}]*overflow:\s*hidden/.test(css), "premise: .pin-list still clips, which is why the ring must be drawn inside the row");
