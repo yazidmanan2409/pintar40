@@ -2429,3 +2429,8 @@ Full pace resumes on the owner's morning.
 - **Key-correction rule: ADD.** A confirmed answer-key correction moves only assignments whose learners have not started; started classes finish on the old key. New unit **KC1**, after AR-D3, one root cause (no not-started check in `tegaskan_koreksi_kunci`/`koreksi_kunci_pindah`), its own red test from Z-UX's P4 chain.
 - **Cross-chapter class averages: keep as is for 4.1.** No calculation rule added; revisit after 4.1.
 - **Mailpit workflow (a9b7db0c, run 47894084834, Sharon MET): the owner authorised Bob to merge.** The merge call was refused by this session's permission check, so it stays with the owner (or a permission rule) to perform.
+
+### 7 Dec, 23:5xZ · Owner decision: KC1 scoring (corrects the 22:2xZ wording)
+
+- The 22:2xZ entry said started classes «finish on the old key». That wording was wrong. **Owner's rule:** after a confirmed answer-key correction, a class whose learners have started stays on its current test release, and every sitting, in every class, is scored with the **corrected** key (today's scoring, unchanged).
+- KC1 changes only which release a started class sits; it does not touch scoring. Daisy's KC1 lines say exactly this.
