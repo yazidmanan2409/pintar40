@@ -21,7 +21,7 @@
 ## Looks like
 *(Pete. Drawing: `blok-gambar.png`, this block at 1280 and 390.)*
 
-- **One shape.** 12px radius box, 1.5px dashed `#487A6F` border, a faint 135° hatch of pale teal, padding 14×16px. Left: the meter, one dot per learner up to the threshold (filled = counted, outline = still needed); a thin bar with a threshold mark when the threshold is above 12. Right: «Belum dapat disimpulkan.» in bold, then «n dari m murid yang diperlukan.»
+- **One shape.** 12px radius box, 1.5px dashed `--pita-berkembang` border, a faint 135° hatch of pale teal, padding 14×16px. Left: the meter, one dot per learner up to the threshold (filled = counted, outline = still needed); a thin bar with a threshold mark when the threshold is above 12. Right: «Belum dapat disimpulkan.» in bold, then «n dari m murid yang diperlukan.»
 - **Inside a cell** (objective map, leader): the same dashed hatch at cell size with the word «belum»; the column header says «belum dapat dibaca» for a class. On a leader's page: no number for a class or figure below the minimum, and no bar that would show the proportion; only «Belum dapat dibaca» / «Belum dapat disimpulkan.» (Sharon 1edea684). «n dari m» stays on an educator's own class.
 - **Several withheld figures:** one box, with a compact list by class and topic, each with its distance to the threshold; never one box per figure.
 - **Drawn on:** concepts 00, 02, 03, 04.

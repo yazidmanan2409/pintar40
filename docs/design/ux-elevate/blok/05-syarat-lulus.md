@@ -20,7 +20,7 @@
 ## Looks like
 *(Pete. Drawing: `blok-gambar.png`, this block at 1280 and 390.)*
 
-- **One row per condition.** White card, 14px radius, hairline border; a 30px circle at left: met = filled primary with a white check; not met = white circle with a 2px ink ring (`#1F2A33`, 14.6:1), no «!», no amber (amber is only «di bawah target»; on a learner's result a warning sign reads as an alarm: Daisy), with the words of the unmet condition; the card's border stays neutral. Title 15px/700 in the product's words («Persentase memenuhi target», «Soal penting dijawab tepat», «Soal penting belum tepat»); one explanatory line at 12.5px, open by default at every width (at 320px too; if ever folded, a visible «Apa artinya?» button at least 44px with `aria-expanded`).
+- **One row per condition.** White card, 14px radius, hairline border; a 30px circle at left: met = filled primary with a white check; not met = white circle with a 2px ink ring (`--ink-1`, 14.6:1), no «!», no amber (amber is only «di bawah target»; on a learner's result a warning sign reads as an alarm: Daisy), with the words of the unmet condition; the card's border stays neutral. Title 15px/700 in the product's words («Persentase memenuhi target», «Soal penting dijawab tepat», «Soal penting belum tepat»); one explanatory line at 12.5px, open by default at every width (at 320px too; if ever folded, a visible «Apa artinya?» button at least 44px with `aria-expanded`).
 - **Order on a result:** result word → «Satu dari dua syarat belum terpenuhi.» → the conditions → the tally → what can be done.
 - **Drawn on:** concepts 01, 07.
 
