@@ -190,6 +190,60 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 - **The 320 note (§0a):** the learner bar is checked at 320, not only /konfigurasi.
 - **Assertion:** 320, 390 and 1280 captures plus the screen-reader pass, per changed surface.
 
+## 2a · Execution sequence for AR-E to AR-H (Bob, 7 Dec 18:50Z; decided under the owner's delegation)
+
+**APPROVED: Bob, delegated by the owner** («You are the chief architect, so you decide the number of batches»).
+- The scope is the §2 findings, unchanged. Only the execution units change: 23 small batches in place of four large ones.
+- Each unit has one objective.
+
+**Rules for every unit:**
+1. **Impact map first:** at most 10 lines in the batch record, before any code. It lists the files, functions, callers in `.github/workflows` and `scripts/`, the journeys and the tests it touches. A unit whose map shows a second objective is split before the build.
+2. **Words before code** (Daisy), for any unit with visible text.
+3. **At most one migration per unit;** red first; plants.
+4. **A full local `npm run preflight` before the push,** with its last line quoted with the head (ACTIVE-GOVERNANCE §4).
+5. **One frozen batch in flight.** The next unit may be built in parallel, only on disjoint files, and is frozen only after the previous one merges. Main then moves only between batches, never under one.
+6. **Verification in proportion:**
+   - a unit that changes what a screen shows or offers gets Z-UX's walk on its frozen sha;
+   - a unit that only adds a test or a server rule gets tests and captures;
+   - Sharon's and Daisy's verdicts and ci and journeys stay as in §4.
+7. **A finding inside a unit that is not a blocker goes to a later unit or to the owner.** It never widens the unit.
+
+**Sequence:**
+
+| # | Unit | Objective | Findings |
+|---|---|---|---|
+| 1 | AR-D3 | (in flight, as approved) | O1, institution.net_gain, kenaikan_awal_akhir |
+| 2 | E1 | the untrue sentence, words only | ARE-K01 |
+| 3 | E2 | the validation mark: Sharon's B8 binding with the HIGH test, alone | L-124, L-143 |
+| 4 | E3 | the shared «may do / why not» read and the true-cause refusal codes, with ONE first consumer | C-12 and the authority |
+| 5 | E4a | Studio's buttons onto E3's read, with its reverse sweep | of the 9 buttons and the related L-items |
+| 6 | E4b | Mengajar's buttons, the same | " |
+| 7 | E4c | Konfigurasi's and Pimpinan's buttons, the same | " |
+| 8 | E5 | the transfer closed-source helper (a boolean only to the receiver) | L-38 |
+| 9 | E6 | the last-admin dynamic plant (the guard exists) | L-152 |
+| 10 | E7 | raising a wrong key to the admin | C-8, L-71 |
+| 11 | F1 | the shared form-error line (announced, keeps the input), with one form | L-125 |
+| 12 | F2a | Studio's forms onto F1 | of L-77 … L-150 |
+| 13 | F2b | Konfigurasi's and Pendataan's forms onto F1 | " |
+| 14 | F2c | the remaining forms onto F1 | " |
+| 15 | G1 | the isi() helper and its static ban | P-151-1 |
+| 16 | G2 | the lookup check and the hard-coded konfigurasi text | L-135, L-136, L-140 |
+| 17 | G3 | one name per concept (Daisy's list); split by Daisy into page-bounded parts if her map shows more than one page group | L-17 … L-25 and the AR-G list |
+| 18 | G4 | the verdict words | bersertifikasi |
+| 19 | G5 | the «kamu» SD variant and its guard | L-158 |
+| 20 | G6 | AR-A's carried O-1..O-3; R-3's empty sections; L-31 | — |
+| 21 | H1 | the shared layout components, fixed once | the AR-H list |
+| 22 | H2 | colour never the only signal, app-wide | L-01 |
+| 23 | H3 | the learner and teacher chrome, with the 320 checks | L-53, K-1..K-4 |
+| 24 | H4 | the carried layout items: the 8-row cap with no count (O2), the card-edge note at 1280, the 321–389 anchor band, AR-D's three | — |
+
+**Ordering reasons:**
+- **E2 (HIGH security) comes first** after the words.
+- **E3 is the shared root cause behind E4;** F1 behind F2; G1 and G2 behind G3 to G6; H1 behind H2 to H4.
+- **The 9 buttons are split by surface,** so each walk covers one area.
+
+**Not in this sequence:** the AR-D3 sweep's six beyond-O1 findings, the cross-chapter rule, and versions versus ids. Those are the owner's decisions; nothing is built from them without his word.
+
 ## 3 · Not built in AR-79, named for the closure report
 
 | Finding | Why | Where it goes |

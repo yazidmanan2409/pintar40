@@ -2249,3 +2249,13 @@ Full pace resumes on the owner's morning.
   - preserve all quality, security and acceptance requirements.
   **Do not reduce the approved scope; reduce the complexity of executing it.** Bob, Second Eye, Sharon, Daisy and Z-UX contribute. One concise revised sequence goes to the owner for approval before AR-E starts, not an elaborate planning exercise. AR-D3 continues; economical pace; KB paused.
 - **Method (Bob):** one draft decomposition was sent to all four at 18:42Z (the same findings, units of one objective each). One reply each, at most 10 lines, objections only, by about 19:45Z, without pausing AR-D3. Bob then presents one sequence to the owner. No AR-E work starts before his approval.
+
+### 7 Dec 18:50Z: AR-E to AR-H re-sequenced into 23 small batches (Bob, owner-delegated)
+
+- **Owner's words:** «You are the chief architect, so you decide the number of batches. You decide the plan forward. Inform the team of your decision, and carry out the written plan.»
+- **Decision (Bob):** AUDIT-79-AR79-PLAN.md §2a.
+  - 23 units after AR-D3: E1–E7 (with E4 split into a, b and c), F1, F2a–c, G1–G6, H1–H4.
+  - Each unit has one objective, an impact map first, words before code, at most one migration, and the full preflight before the push. One frozen batch is in flight at a time. Verification is proportionate (a walk only where a screen changes). A non-blocking finding never widens a unit.
+  - Scope is unchanged.
+- **The team's replies (due 19:45Z)** change §2a only if they show a missed dependency or a shared root cause. Any change is recorded here.
+- **Starts:** E1 follows AR-D3's merge.
