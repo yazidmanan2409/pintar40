@@ -1580,3 +1580,37 @@ Full pace resumes on the owner's morning.
     - Z-UX's fixture (mixed cell, second version) and guards;
     - freeze;
     - walk.
+
+### 7 Dec 09:58Z: Owner direction: complete the knowledge base; currency becomes permanent
+
+- **Owner's words:**
+  - «Complete the PINTAR knowledge base in parallel with ongoing development, without delaying Audit 79. Consolidate the reconciled knowledge into main, refresh the authoritative index and handover, and close the outstanding gaps.»
+  - From then on: update the affected domains at every completed milestone; record significant decisions and their rationale when made; keep approved decisions, proposals and historical records distinct; make knowledge-base currency part of the milestone closure checklist.
+  - «The responsibility continues across every future PINTAR version. PINTAR must never depend on the memory of any individual, agent or provider.»
+- **Recorded (APPROVED, owner):**
+  - ACTIVE-GOVERNANCE §4 has the new rule;
+  - §2 has a closure condition: a milestone is «closed» only when the knowledge base is current;
+  - bob.md has batch step 11.
+- **Measured gap** (main 49399e9d against this branch):
+  - the knowledge base on main was last updated 1–2 Dec;
+  - 16 docs files are newer here: governance, ledger, plan of record, the handover packs and RECONCILIATION, Rev 3.4 PROPOSED, and roadmap/direction;
+  - 14 files differ but are newer on main and stay as they are;
+  - one workflow file on this branch (rehearse-production-upgrade.yml) is excluded: workflows are the owner's.
+- **Plan (Bob):**
+  1. **Consolidation PR** (docs-only), with Sharon's confidentiality verdict (KB-E) before merge:
+     - the 16 files;
+     - Second Eye's reconciled F and DEV-SETUP lines (9480797d);
+     - Pete's docs/design/ux-elevate (proposals, labelled);
+     - refreshed README, HANDOVER, INVENTORY, and the B, G, I and J pages for AR-C and AR-D.
+  2. **Domain owners** update their pages for AR-C and AR-D:
+     - Sharon E, now;
+     - Daisy H, now;
+     - Second Eye C, D and F: an accuracy read only, after the AR-D2 freeze, so AR-D2 is not delayed.
+  3. **Owner-held records reach main through their owners:**
+     - Sharon names her public review records since PR #46;
+     - Daisy names the files from lane-daisy that are authoritative and public.
+  4. **Gaps:**
+     - gap 2: a fresh session with no prior context runs DEV-SETUP from zero after #54 merges, which tests the knowledge base itself;
+     - DEV-SETUP §9a (the release crawl by hand) comes from claude/audit-79-world;
+     - the restricted repository stays with the owner to create.
+  5. **Then** Sol's two assessments (KB-F).

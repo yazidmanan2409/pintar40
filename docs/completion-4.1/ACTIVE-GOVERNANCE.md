@@ -29,6 +29,7 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
   - Sharon FINAL and Daisy PASS on the exact frozen sha; ci and journeys green from the API; a merge commit at that sha;
   - if main moved since the freeze: update the branch with no rewrite, account for the diff by sha256 and tree equality against the verified head, and require ci and journeys green on the new head;
   - a data-writing migration has its step 0 and BEFORE taken before the merge, and is «closed on staging» only with Sharon's AFTER verdict plus main ci;
+  - a milestone is «closed» only when the knowledge base is current for it (see §4, owner 7 Dec);
   - it is never delegated when `.github/workflows`, `CLAUDE.md` or `.claude` change;
   - the owner is informed the same day; production stays the owner's;
   - the delegation lapses if real data ever reaches staging.
@@ -88,6 +89,12 @@ Additionally:
 - **Measure outcomes:** accepted capabilities, avoidable cycles, regressions per batch. Never finding counts as completion percentages (111).
 
 - **The knowledge base closes every version (owner, 1 Dec):** after every PINTAR version or major accepted milestone, and before the next development phase, the knowledge base is updated to the actual accepted architecture, capabilities, educational policies, engineering lessons, outstanding work and current environment state. Existing authoritative records are updated rather than duplicated. This is part of normal version closure, not an additional process.
+- **The knowledge base is kept current, permanently (owner, 7 Dec).** «PINTAR must never depend on the memory of any individual, agent or provider.» The responsibility continues across every future PINTAR version. It is completed in parallel with development and never delays Audit 79.
+  - **At every completed milestone** (a batch closed on staging, a version closed), the affected knowledge domains (A–J) and HANDOVER are updated, and the working records reach main by a docs-only PR. This is a **closure condition**: the milestone is not «closed» until it is done.
+  - **Significant decisions are recorded with their rationale when they are made,** not reconstructed later. The plan of record logs each one with its time, who decided and why; governance changes go to this file.
+  - **Approved decisions, proposals and historical records stay distinct.** Every item is labelled APPROVED (who, when), PROPOSAL, OBSERVATION or HISTORICAL REASONING, and every document's header states its standing (KB README §4).
+  - **Session retirement** requires knowledge reconciliation first (handover/RECONCILIATION.md).
+  - **Bob owns the currency;** each domain owner keeps their page accurate (KB README §2).
 
 ## 5 · Product commitments in force
 **Accounts and confidentiality**

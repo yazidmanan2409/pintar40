@@ -30,6 +30,7 @@ Message them by create_trigger with persistent_session_id, run_once_at 2–3 min
 8. Merge commit at the exact sha.
 9. Staging AFTER.
 10. Owner informed.
+11. Knowledge base current: affected domains and HANDOVER updated, the docs-only PR to main merged. Only then is the batch «closed».
 
 **Pace (owner, 7 Dec):** when AR-D2 closes, economical mode until 8 Dec 05:00 WIB (7 Dec 22:00Z): no new batch, driver every 4 h, only in-flight records and design notes, material escalations only.
 
