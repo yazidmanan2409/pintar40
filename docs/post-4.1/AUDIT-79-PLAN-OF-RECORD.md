@@ -1158,3 +1158,20 @@ Block pages reference token names, not hex values. A learner's unmet condition i
   Joining topics across versions waits.
 - **Options:** (A) all three in 4.1, recommended by Second Eye; (B) the row key and the withhold only, no new field; (C) defer to the pilot.
 - Waiting on the owner's decision, Sharon's view of the read-side field, and Daisy's label words.
+
+### 7 Dec 04:00Z: Owner decision: AR-D2, option A, inside 4.1
+
+The owner chose **option A**: all three corrections in 4.1, as its own bounded item **AR-D2**, after AR-D merges and before AR-E. In the owner's words: «PINTAR must be trustworthy before the pilot, not merely correct on today's staging data.» This is evidence integrity, not Pete's visual redesign.
+
+The owner's conditions:
+1. A mixed-test cell never displays a combined percentage.
+2. Different versions or assessment periods are distinguishable, with no implied comparison between them.
+3. An unidentified topic stays unidentified; it is never matched through a code.
+
+Sharon ensures the added metadata respects the existing evidence suppression and privacy rules, and reviews the field before it is built.
+
+Out of scope (4.5): the redesigned map, and joining a topic across versions.
+
+Roles: Second Eye drafts ARD2-DESIGN.md; Sharon reviews before build; Daisy writes ARD2-KATA; Z-UX walks it; the usual staging steps apply.
+
+Sequence: settle AR-D, then AR-D2, then AR-E.
