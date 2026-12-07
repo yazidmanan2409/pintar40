@@ -240,6 +240,14 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 | 23 | H3 | the learner and teacher chrome, with the 320 checks | L-53, K-1..K-4 |
 | 24 | H4 | the carried layout items: the 8-row cap with no count (O2), the card-edge note at 1280, the 321–389 anchor band, AR-D's three | — |
 
+**Sharon's bindings carried by unit** (her 18:46Z check; AR79-PLAN-PREREVIEW-627fdaee.md):
+- **E2:** B8, WHOLE: the mark stores the check run id and the revision hash; the DB refusal and the re-check on approve and publish ship together; all five red-first cases; HIGH if any path skips the re-check.
+- **E3:** A1. The true-cause codes NEVER tell a closed account from a wrong password on any sign-in or recovery path; a change that does reopens L-78. Each button's server check stays the authority; there is no UI-only «may do».
+- **E5:** A2, WHOLE: ONE helper used by both the transfer row's read and transfer_execute; a boolean only to the receiving school, never why.
+- **E6:** L-152's plant removes the lock and expects the true refusal. It stays in E6.
+- **G1:** isi() WITH its static ban (P-151-1). **G5:** the «kamu» variant WITH its guard.
+- **B9 (L-76):** AR-B's, closed. The line is on main (`lupa.pin.reset_sekolah`). E3 adds a regression check that it shows on every PIN-recovery refusal.
+
 **Ordering reasons:**
 - **E2 (HIGH security) comes first** after the words.
 - **E3 is the shared root cause behind E4;** F1 behind F2; G1 and G2 behind G3 to G6; H1 behind H2 to H4.
