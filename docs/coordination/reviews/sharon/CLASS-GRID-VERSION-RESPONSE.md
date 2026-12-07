@@ -235,3 +235,37 @@ FINAL still needs, on this frozen head (or on any later one, with its delta read
 1. Z-UX's walk naming AUDIT_SHA and AUDIT_BRANCH, with «Remote head … SAME» and «digests ok»;
 2. Daisy's §2 PASS;
 3. ci and journeys green, read by me from the API. No run existed on 63b91e6b at 12:44Z.
+
+## FINAL on 63b91e6b (2026-12-07 ~14:30Z)
+
+**Frozen head:** `ar79/ar-d2` 63b91e6b6924dd00f66ad1031b4669325d5681b4, read by me from the API: PR #58 open at this head, mergeable state clean, main still 735eb057. My delta read of this head is recorded above (no finding, count 325).
+
+**Read from the API by me:**
+- **ci 47825933587** (pull_request, attempt 1, head 63b91e6b): **success**. 19 of 19 jobs succeeded, including «selftest contract (strict, local stack)» and the verdict job. 21 of 21 check runs on the head succeeded.
+- **journeys 47825927447** (workflow_dispatch, attempt 1, head 63b91e6b): **success**, jobs A and B.
+- These are the only two runs on the head.
+
+**Read from git by me:**
+- **Z-UX's walk** (`claude/audit-79-world` 45e084dd, `audit/79/tangkapan/63b91e6b/AR-D2-WALK.md`): ACCEPTED in ID and EN at 1280, 390 and 320. Remote head SAME at start and end of both runs; siap «digests ok (6 running stack containers on the lock's digests)»; 24 of 24 steps; ID 123/0, EN 120/0; exit 0. Red first on main 735eb057: 54 of 123 red. Plants: 12 of 12. An earlier EN run was void (a harness sign-in race) and is kept. This is the walk's verdict on what it asserts.
+- **Daisy's §2** (`lane-daisy` 4ecb6d07): ACCEPTED on this sha. Words SAMA 15/15 in ID and EN; eight of her items met. Her acceptance does not cover O1.
+- The change set touches no protected path: no `.github`, no CLAUDE.md, no `.claude`. It has one migration, 20270130110000 (sha256 3a382cda…, unchanged since b666f199), four screens' components, `kisi-sel.ts`, `hle.ts` and selftests.
+
+**FINAL: AR-D2 is MET and green on the frozen head.** It is delegated under §2: Sharon FINAL, Daisy PASS, ci and journeys green from the API. It stays valid only for this exact sha. If the head moves, I read the new delta first.
+
+### My rating of the walk's observations
+- **O1 (class 8V's `/bukti` and class report draw «Pemahaman 83%» and «Kenaikan −17 poin» over two tests): NOT a blocker for AR-D2, but not closed.**
+  - *Why it does not block:* AR-D2 did not create it and does not change it. I read the diff to `/bukti/page.tsx`: it touches only the topic block (`class.topic_mastery`). The «Pemahaman» and «Kenaikan» figures come from a different metric that the diff does not touch. Main draws the same, as Z-UX's red-first run shows, and AR-D2's approved scope is the topic grid and the school list.
+  - *Why it is still serious:* it breaks the owner's rule «no combined percentage» in the same family. It is a real contradiction on one page: the new line says the figures are not combined while the figure beside it is. «Kenaikan −17 poin» is also a **trend claim across two different tests**, which can read as a class getting worse.
+  - **Required:** Bob tells the owner now, as he proposes. It must be closed before 4.1 closes, and before production promotion of any release in which a teacher can see it. The fix is to withhold the figure and the change, with the same «more than one test» line (Daisy's proposed words), unless the owner accepts it in writing as an exception. It is a small batch of its own, with a plant that turns red when a mixed-test class draws a chapter figure.
+- **O2 (the dean's `/pimpinan` shows eight rows with no count): agreed, an AR-H item.** It is older than AR-D2, it draws no figure, and `/dekan/ringkasan` counts the rest.
+- **O3 (the teacher's pages name the unidentified topic by code «KL-3»): acceptable.** It is one class page and nothing is aligned across classes. The grid, where a code would mislead, hides it. Naming stays open for AR-G.
+- **O4 (no date on `/bukti` figures in a single-test class): no change,** per the design.
+- **Daisy's layout item (a department of eight classes scrolls inside its card; the not-compared note is cut at the card edge at 1280): an AR-H item,** not mine. It hides no figure and breaks no rule, but the note must wrap.
+
+### What remains before it counts as closed
+1. Bob merges PR #58 at this exact sha (delegated under §2).
+2. S8 on staging: his read-only BEFORE just before the merge, and AFTER right after. I expect:
+   - `calc_class_topic_mastery` and `calc_institution_competency_outcomes` executable by no client role, `service_role` included, and PUBLIC FALSE;
+   - 325 migrations, the latest being 20270130110000.
+3. Main `ci` green on the merge commit, with every job run.
+4. My staging verdict. Production stays the owner's.

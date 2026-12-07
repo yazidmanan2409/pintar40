@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| FINAL AR-D2 on 63b91e6b (ci 47825933587 success 19/19 incl. selftest contract and verdict, 21/21 checks; journeys 47825927447 success A and B; Z-UX walk accepted ID 123/0, EN 120/0, SAME, digests ok; Daisy §2 accepted) | FINAL: MET, green; O1 (combined chapter figure and trend on a mixed-test class) not a blocker but must close before 4.1 closes; required after merge: S8 BEFORE and AFTER, main ci, my staging verdict | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
 | AR-D2 delta to 63b91e6b (main 735eb057 merged in; only the count pins move to 325 and the build doc wording; migration 3a382cda unchanged; Daisy's words SAMA 15/15) | No finding; MET in code. FINAL waits on Z-UX's walk, Daisy's §2 PASS, and ci and journeys green | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
 | Gap-2 items: preflight PASS on rows not run; Mailpit unpinned in the crawl's start path | Required in the scripts/dev PR: NOT RUN never PASS (red-first test); crawl start aligned to siap and CI (exclude, pinned sink) or digest-pinned with reason; C3 red on any unpinned container | (this commit) | ENV-GHCR-HOSTS.md |
 | KB-E PR #56 delta to 656dec9d (R1 ids replaced with «(id held privately)», model note deleted; R2 .pyc removed; my 27 blobs untouched) | MET on content; FINAL on green ci | (this commit) | PR56-KB-CONSOLIDATION-5b099318.md |
