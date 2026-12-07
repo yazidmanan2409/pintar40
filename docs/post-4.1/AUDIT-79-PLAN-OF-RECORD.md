@@ -1837,3 +1837,25 @@ Full pace resumes on the owner's morning.
 - **Expected AFTER:** 325 applied; class fingerprint and the 97/22/0 counts unchanged; the class element gains exactly versions, definitions, first_final, last_final, test_key and withheld; school fingerprint unchanged; both calculators' grants all false, service_role included (the migration's own assert).
 - **BEFORE** is re-read by the same method immediately before the merge, and must equal this baseline.
 - **Owner's note (12:2xZ):** the baseline and method belong in the evidence record, not a scratchpad. This entry is that record.
+
+### 7 Dec 12:30Z: Gap 2 test drive reported; DEV-SETUP corrections go to Second Eye after the AR-D2 push
+
+- **Report** (relayed by the owner): claude/kb-gap2-testdrive faf8607a adds only docs/knowledge-base/gap2/TEST-DRIVE-2026-12-07.md (blob 2f7d58be, OBSERVATION).
+  - DEV-SETUP on main f0a03fd0, run from zero: 36 rows; 28 green, 5 red, 3 not run.
+  - 15 corrections are listed as PROPOSALs for the page's owner. DEV-SETUP itself is untouched.
+  - Nothing contacted staging, production or a hosted project. No credential was handled. supabase/config.toml was restored and never committed.
+- **Answer to the knowledge-base question:** PR #56's §9a is needed. Main's §9 only points to another branch. §9a as written fails at once: its step 6 leaves out SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY and SUPABASE_DB_URL. With them exported, the crawl ran green.
+- **Top gaps:**
+  - §9a step 6, the four variables;
+  - a shallow clone silently skips preflight's forward-only and upgrade steps;
+  - §4 neither exports nor maps the stack's values, and doesn't say preflight sets its own environment;
+  - strict selftest can't pass locally, and preflight's suite accepts justified skips; a db reset is needed before a whole-manifest run;
+  - §10's counts are stale (1,536, against main's 1,634); the crawl's Mailpit image isn't in images.lock; db:golden can't run in a cloud session.
+- **Placement (Bob):**
+  - PR #56 merges as it stands on Sharon's FINAL. Changing it now would reopen her KB-E read.
+  - Second Eye amends DEV-SETUP (the 15 PROPOSALs, his call on each) in a docs-only follow-up, after the AR-D2 push, so AR-D2 is not delayed. Sharon reads its confidentiality.
+  - Pinning the Mailpit image (PROPOSAL 11) is for Sharon and Second Eye. It is not added to 4.1 scope by this entry.
+- **Slip, recorded:** commit faf8607a carries a Co-Authored-By and a Claude-Session trailer. The test drive read the 10:30Z ruling only after committing. History is not rewritten.
+  - The findings file reaches main by copying its blob into a clean docs commit. The branch itself is not merged, so the trailers never reach main.
+- **Messaging (OBSERVATION):** the test drive held a redirect to the new Bob as unverified, and its report went to the outgoing Bob's session. That was correct caution. The owner relayed the report, and the outgoing Bob makes no further moves.
+- **Knowledge base complete:** this still waits on the DEV-SETUP amendment, Second Eye's C/D/F accuracy read and the AR-D2 closure update.
