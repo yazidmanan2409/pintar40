@@ -1,0 +1,18 @@
+8K KL-1 obj=16092024 mean=0.8000 n=5 «Menghitung keliling persegi panjang.» keys=code,title,needed,learners,competency,mean_score,objective_id
+8K KL-2 obj=a695dae8 mean=0.8000 n=5 «Menghitung luas persegi panjang.» keys=code,title,needed,learners,competency,mean_score,objective_id
+8K KL-3 obj=f8351546 mean=0.9000 n=5 «Menghitung keliling persegi.» keys=code,title,needed,learners,competency,mean_score,objective_id
+8L KL-1 obj=16092024 mean=0.9000 n=5 «Menghitung keliling persegi panjang.» keys=code,title,needed,learners,competency,mean_score,objective_id
+8L KL-2 obj=a695dae8 mean=1.0000 n=5 «Menghitung luas persegi panjang.» keys=code,title,needed,learners,competency,mean_score,objective_id
+8L KL-3 obj=f8351546 mean=0.9000 n=5 «Menghitung keliling persegi.» keys=code,title,needed,learners,competency,mean_score,objective_id
+8M KL-1 obj=16092024 mean=0.7000 n=5 «Menghitung keliling persegi panjang.» keys=code,title,needed,learners,competency,mean_score,objective_id
+8M KL-2 obj=a695dae8 mean=0.7000 n=5 «Menghitung luas persegi panjang.» keys=code,title,needed,learners,competency,mean_score,objective_id
+8M KL-3 obj=f8351546 mean=0.8000 n=5 «Menghitung keliling persegi.» keys=code,title,needed,learners,competency,mean_score,objective_id
+8N KL-1 obj=16092024 mean=0.8333 n=6 «Menghitung keliling persegi panjang.» keys=code,title,needed,learners,competency,mean_score,objective_id
+8N KL-2 obj=a695dae8 mean=0.8333 n=6 «Menghitung luas persegi panjang.» keys=code,title,needed,learners,competency,mean_score,objective_id
+8N KL-3 obj=f8351546 mean=0.8333 n=6 «Menghitung keliling persegi.» keys=code,title,needed,learners,competency,mean_score,objective_id
+SCHOOL KL-3 obj=f8351546 mean=0.8571 n=21 withheld=null «Menghitung keliling persegi.»
+SCHOOL KL-2 obj=a695dae8 mean=0.8333 n=21 withheld=null «Menghitung luas persegi panjang.»
+SCHOOL KL-1 obj=16092024 mean=0.8095 n=21 withheld=null «Menghitung keliling persegi panjang.»
+SCHOOL PB-1 obj=8629cffc mean=null n=4 withheld=learners «Menentukan beda barisan aritmetika.»
+SCHOOL PB-2 obj=a5731966 mean=null n=4 withheld=learners «Menentukan suku berikutnya.»
+8P {"have": 4, "needed": 5, "status": "below_minimum", "label_key": "metrik.topik.label", "metric_id": "class.topic_mastery", "readiness": "INSUFFICIENT_EVIDENCE", "statement_key": "laporan.metrik.belum_cukup_data", "catalogue_version": "MC-10"}

@@ -19,6 +19,13 @@
 --                    "op": [[label, body, correct, rationale, misconception kode|null]] } ],
 --         "batas_percobaan": n (the Uji Penguasaan's attempt limit), "simpan": k }
 --         "tahap": "draf" (optional: stop at the draft package, as an upload leaves it)
+--         "up_lain": [ {"kunci", "dari": "up"|null, "lingkup": "kursus"|"modul", "payload": {..}} ] (optional, AR-D2: more
+--                    Uji Penguasaan definitions, made by the AUTHOR through the product's own save_assessment_definition while
+--                    the chapter is a draft: "dari": "up" with an interpretive change (e.g. attempt_limit) is the product's
+--                    next VERSION of the Uji Penguasaan; "dari": null is a new definition, course- or module-level. Each goes
+--                    through review with the chapter and is published with it; recorded under "lain".kunci)
+-- A "tujuan" entry may carry "alias" (AR-D2): the questions name it by the alias, while the objective keeps its "kode",
+-- so two lessons can hold ONE code on two objectives (the product allows it: the only uniqueness is (lesson_id, code)).
 -- It records under spec.simpan: course, release, learning assignment, both assessment assignments.
 
 do $$ begin perform set_config('app.seed_intent', 'synthetic', true); end $$;
@@ -34,7 +41,7 @@ declare
   src uuid; srcv uuid; kursus uuid; modul uuid; pel uuid[] := '{}'; l uuid; it uuid;
   t jsonb; o jsonb; tujuan jsonb := '{}'; n int := 0;
   def_pre uuid; def_post uuid; rel uuid; la uuid; aa_pre uuid; aa_post uuid;
-  k text; v_status text; v_blockers jsonb; v_n int;
+  k text; v_status text; v_blockers jsonb; v_n int; lain jsonb := '{}'; v_x uuid;
 begin
   perform dunia.jaga();
   insert into public.sources (institution_id, title, publisher, isbn, note)
@@ -62,7 +69,7 @@ begin
   for t in select * from jsonb_array_elements(spec -> 'tujuan') loop
     insert into public.learning_objectives (lesson_id, institution_id, code, statement, bloom, is_core)
     values (pel[(t ->> 'pel')::int], inst, t ->> 'kode', t ->> 'pernyataan', 'APPLY', true) returning id into l;
-    tujuan := tujuan || jsonb_build_object(t ->> 'kode', l);
+    tujuan := tujuan || jsonb_build_object(coalesce(t ->> 'alias', t ->> 'kode'), l);
   end loop;
   for t in select * from jsonb_array_elements(spec -> 'soal') loop
     insert into public.items (lesson_id, institution_id, item_type, bank_type, stem, petunjuk, arah_berpikir, objective_ids,
@@ -98,6 +105,22 @@ begin
           '{"mastery_min":0.6}'::jsonb, 25, 'ITEMS_AND_OPTIONS', true, true, 120,
           coalesce((spec ->> 'batas_percobaan')::int, 2), p_penulis) returning id into def_post;
 
+  -- AR-D2: more Uji Penguasaan definitions, by the author through the product's own function (never an insert here)
+  for t in select * from jsonb_array_elements(coalesce(spec -> 'up_lain', '[]')) loop
+    perform dunia.sebagai(spec ->> 'penulis');
+    select x.assessment_definition_id into v_x
+      from public.save_assessment_definition(
+             case when t ->> 'dari' = 'up' then def_post end,
+             case when t ->> 'dari' = 'up' then t -> 'payload'
+                  when t ->> 'lingkup' = 'modul' then (t -> 'payload') || jsonb_build_object('institution_id', inst, 'module_id', modul)
+                  else (t -> 'payload') || jsonb_build_object('institution_id', inst, 'course_id', kursus) end) x;
+    perform dunia.sebagai(null);
+    if v_x is null or v_x = def_post then
+      raise exception 'dunia.bab «%»: up_lain «%» made no new definition', spec ->> 'judul', t ->> 'kunci';
+    end if;
+    lain := lain || jsonb_build_object(t ->> 'kunci', v_x);
+  end loop;
+
   -- "tahap": "draf" stops here: the package as an upload leaves it (INGESTED, the author's to edit and submit; J6)
   if spec ->> 'tahap' = 'draf' then
     t := jsonb_build_object('kursus', kursus, 'modul', modul, 'pelajaran', to_jsonb(pel), 'tujuan', tujuan,
@@ -112,14 +135,14 @@ begin
     update public.modules set status = k::public.content_status where course_id = kursus;
     update public.lessons set status = k::public.content_status where module_id = modul;
     update public.items set status = k::public.content_status where lesson_id = any (pel);
-    update public.assessment_definitions set status = k::public.content_status where course_id = kursus;
+    update public.assessment_definitions set status = k::public.content_status where course_id = kursus or module_id = modul;
   end loop;
   perform dunia.sebagai(spec ->> 'peninjau');
   update public.courses set status = 'APPROVED', reviewed_by_person_id = p_peninjau where id = kursus;
   update public.modules set status = 'APPROVED', reviewed_by_person_id = p_peninjau where course_id = kursus;
   update public.lessons set status = 'APPROVED', reviewed_by_person_id = p_peninjau where module_id = modul;
   update public.items set status = 'APPROVED', reviewed_by_person_id = p_peninjau where lesson_id = any (pel);
-  update public.assessment_definitions set status = 'APPROVED', reviewed_by_person_id = p_peninjau where course_id = kursus;
+  update public.assessment_definitions set status = 'APPROVED', reviewed_by_person_id = p_peninjau where course_id = kursus or module_id = modul;
   perform public.validate_course_content(kursus);
   perform public.run_mcq_quality(kursus);
   perform dunia.sebagai(null);
@@ -178,7 +201,7 @@ begin
   perform dunia.sebagai(null);
 
   t := jsonb_build_object('kursus', kursus, 'rilis', rel, 'tugas', la, 'pa', aa_pre, 'up', aa_post,
-                          'def_pa', def_pre, 'def_up', def_post, 'tujuan', tujuan);
+                          'def_pa', def_pre, 'def_up', def_post, 'tujuan', tujuan, 'modul', modul, 'lain', lain);
   perform dunia.simpan(spec ->> 'simpan', t::text);
   return t;
 end $$;
