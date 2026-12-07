@@ -12,3 +12,8 @@
 | **di bawah target** | the one condition drawn warm, always with these words | an alarm for a person |
 | **dasar** | what a claim rests on | an explanation of the rule |
 | **bukan peringkat** | beside any list of names | a heading |
+| **Lebih dari satu tes** | a grid cell whose figure would mix tests; no figure; at or above the minimum only | the dash, a rating or a figure |
+| **selesai** | the day a result became final, small on every grid figure | «dikerjakan» |
+| **Saran dari Uji Penguasaan** | a learner's suggestion from a Mastery Check (existing `rekomendasi.dari.penguasaan`); named by meaning | a fourth card name |
+
+*Three rows added by Daisy, 7 December (BLOK-DAISY on lane-daisy). Where «bukan peringkat» sits under a footer column, the column's label is neutral («Urutan») and the words stay in the sentence.*
