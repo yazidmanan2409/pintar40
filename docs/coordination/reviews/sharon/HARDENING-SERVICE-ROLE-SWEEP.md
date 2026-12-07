@@ -121,3 +121,11 @@ After the merge (delegated under §2, but this is a change to an authorisation b
 Production stays the owner's.
 
 **Note carried to AR-D2:** its restated migration(s) must sort after 20270130100000, and must not re-grant service_role on any of the three. HSR-01..03 would catch that.
+
+---
+
+## Delta 4175056f → 022ebac7 (2026-12-07 ~09:55Z)
+
+PR #55's head moved to 022ebac760e53f36a69a95ec543a01c4ffad935d («the migration count moved to 324»). The delta is `selftest/experience.test.ts` only (+5 −2): the two migration-count pins move 323 → 324, with the reason in a comment. `supabase/` shows no diff, and nothing is relaxed.
+
+Runs 47787530549 (ci) and 47787577409 (journeys) on 4175056f were cancelled, and I do not count them. My FINAL is read on 022ebac7: ci 47791661023 and journeys 47792595329. Could reasonably have been anticipated: yes (my miss; see CLASS-GRID-VERSION-RESPONSE.md, AR-D2 build read).

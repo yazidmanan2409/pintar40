@@ -138,3 +138,65 @@ Bob confirmed my continuity check and asked me to start the AR-D2 review. Read f
 - **AR-D is not CLOSED yet.** Main `ci` 47779213040 (push, 49399e9d) was still in_progress at my 08:33Z read.
 
 Nothing is verdicted. My first build read will be at the head Bob names once the builder pushes. The conditions are unchanged: all of the above sections in this file, plus the AR-D2 handover list in ARD-BUILD.md.
+
+---
+
+## AR-D2 build read at b666f199 (2026-12-07 ~09:55Z)
+
+Head b666f1995e7e400be0a78374d26754f0a7102b1b on `ar79/ar-d2` (Second Eye). Main 49399e9d was merged in with no rewrite (801e2e34). Over main: 17 files, +1944 −90, nothing under `.github`, CLAUDE.md or `.claude`.
+
+The migration is `20270130110000_a_class_figure_says_which_test_and_when_it_was_earned.sql`. I recomputed its sha256: 3a382cda45c3c3f92dfad4bf92fc2a2ef8f68d4904e3be5921573176d48597c2, which matches the build record. I read the migration in full and diffed both functions myself against their latest definition. 20270111100000 is the latest restatement of either function at the base: `git grep` finds no later one.
+
+### The migration: MET
+
+- **Restated from the latest form.** My own diff of each function against 20270111100000 equals the diff in ARD2-BUILD.md, line for line.
+- **Grants.** Both functions get `revoke … from public, anon, authenticated, service_role`. A DO assert then checks that no client role holds execute, PUBLIC included (via aclexplode of coalesce(proacl, acldefault)). Both are reached only by metric_evaluate's `execute format('select public.%I…', 'calc_'||key)`. No src, scripts, audit or edge-function caller exists; the selftest/db and plant readers run as owner. `metric_evaluate` and `scoped_official_sessions` are untouched, so who reads is unchanged.
+- **Version source.** The sitting's own `assessment_definition_version` (integer, not null), read through the view, never `ad.version`. The agreement with the definition is a seeded-rows test (D09), not a migration assert. I accepted that in the design (design §1.2).
+- **Day.** `finalized_at` is timestamptz (evidence_session_root:104), so `AT TIME ZONE 'Asia/Jakarta'` gives the local wall time and `::date` the local day. The word «selesai» matches finalized_at (A07). D04 holds the 23:30Z case, with a UTC-cast plant.
+- **Ambiguous code.** `HAVING count(DISTINCT o.id) = 1` with no GROUP BY yields null for zero or for two or more objectives, never «the first». D08 and S06 each have a `limit 1` plant.
+- **Ad-hoc.** Excluded by predicate (`is_ad_hoc IS NOT TRUE`). D10 and S07 have plants.
+- **Class precedence.** One `met` test. Below the minimum, every new key and `withheld` is null with the mean. At or above it, a cell on more than one definition has `mean_score` and `test_key` null, `withheld = 'definitions'`, and only union facts (versions, count of definitions, first and last day). There is no per-version number anywhere (D06: the 3+2 split, every key pinned). D03 is the mixed 4-learner case, and its plant decides `withheld` before the minimum.
+- **School precedence.** `mean_pre` is the old suppression expression, byte for byte. `withheld` is `COALESCE(learners, class(mean_pre), moved(mean_pre), definitions)`. So a row with one definition comes out exactly as before, and 'definitions' appears only on a row that would otherwise be shown. S05 compares the whole envelope against the unrestated function in the same world, for every existing reason. S04 plants the old fallthrough on the mean. No new school key.
+- **No catalogue bump; no data written.** The sort position after 20270130100000 is right.
+
+### Pins: changed, not relaxed. MET
+
+- **F06-P23.** The existing keys stay exact. The new fixed keys are exact (versions [1], definitions 1, withheld null). `test_key` and `last_final` are tied to the world's own sittings, and BOB37-B (below the minimum) is all null. Note: BOB37-A's `first_final` is not pinned there; D04 and D06 pin the days.
+- **bob37-3.** The expected detail now starts at the new message, which carries the planted figure (0.5000). That is as specific as before.
+- **Migration-count pins** moved 323 → 324 with the reason. b5a, d078 and d088g are unchanged because they feed their own legacy-shape envelopes, not the calculator's output.
+
+### Readers: MET, with one item open
+
+- **The cell rule.** `src/lib/kisi-sel.ts` is pure. `angkaBoleh` returns a figure only when `withheld` is null. Every reader that draws a figure goes through it: KisiTopik, KomposisiKelas, NilaiLaporan and the evidence page. KomposisiSekolah has the explicit 'definitions' bucket and excludes it from «learners».
+- **test_key is never drawn.** It is used only to give letters to a row's figured cells in column order. The DOM carries the letter (`data-kisi-huruf`), never the key.
+- **Unidentified topics.** An unidentified topic is its own row, in its own class's column only. It shows no code and no statement.
+- **No learner count is drawn for a mixed cell anywhere.** This holds in the grid, the class report («Lebih dari satu tes», not «n of m needed»), NilaiLaporan (words, no «—»), and the evidence page (its own line).
+- **Every reader examined.** A `mean_score` grep over src, scripts, audit and supabase/functions finds only the four files that go through `angkaBoleh`. A06 lists every reader of either metric id, with its reason, and fails on a new one. BarisKesiapan draws only the figures the evidence page passes it, and the page now filters through `angkaBoleh`.
+- **Open:** the class evidence page is a server page and is only source-read (A06). Its rendered evidence is to be Z-UX's walk.
+
+### Not counted by me
+
+All local results: the golden PostgreSQL 16 clone, targeted runs, red-on-main. D11 reads green on main in the golden database because it lacks Supabase's default grants, so ci decides it. These results are Second Eye's word.
+
+### Observation (not a finding)
+
+The evidence page drops a part whose `withheld` is a word it does not know: it is not a figure, not the mixed line and not «fewer than {m}». Nothing is disclosed, and today the calculator emits only null or 'definitions'. If Daisy wants a line for «withheld, no reason» (her question 3), it belongs here too.
+
+### Verdict: MET in code. No finding.
+
+**Required before my FINAL:**
+1. **Merge order.**
+   - #55 (20270130100000, now at 022ebac7) merges first. Applying it after a later-stamped migration would break the one linear history.
+   - AR-D2 then merges main in with no rewrite. Its migration-count pins move to 325 with the reason, and HSR-01..03 stay green beside it.
+2. **Daisy.**
+   - `alat/periksa-kata.py` passes on the final strings (my standing condition; the build hands it to her).
+   - She answers her three word questions in the build record.
+   - She gives her §2 PASS.
+3. **Evidence page.** Z-UX's rendered walk of the class evidence page, with a mixed part and a below-minimum part, on a stack whose siap log shows «digests ok» (ENV-GHCR-HOSTS.md, a39101d3).
+4. **CI.** ci green with every job run, including the verdict job, and journeys green, on the exact frozen sha, read by me from the API.
+5. **Staging, after the merge.**
+   - Bob's read-only BEFORE and AFTER (S8): 97 rows with identical figures; the element gains its six keys; the school envelope's shape is unchanged; null-objective count 0.
+   - On both calculators: authenticated, service_role, anon and PUBLIC all false.
+   - Then my staging verdict. Production stays the owner's.
+
+**My own miss, recorded.** In the #55 build read (4175056f) I did not check the migration-count pins in experience.test.ts (UX1-BRAND-02, UX1-TUR-ORANG-01). The builder caught it: 022ebac7 moves them to 324, and runs 47787530549 and 47787577409 were cancelled. Could reasonably have been anticipated: yes. Every AR so far has moved that count. From now on I check it on every migration change.
