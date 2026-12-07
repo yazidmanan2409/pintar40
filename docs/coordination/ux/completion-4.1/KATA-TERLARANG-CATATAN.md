@@ -74,3 +74,9 @@
 ## v3.2 (1 Dec 08:55Z)
 
 - `tidak-dihitung-tanpa-putusan` now also covers `siklus.di.penguasaan_berakhir` and its `_arti`. An ended sitting that produces no result carries no verdict word.
+
+## v3.3 (1 Dec 20:55Z)
+
+- **The learner's result page** gets the two no-verdict states (row 5b, Sharon C-R5-1).
+- **`hasil.tidak_dihitung*`** joins `tidak-dihitung-tanpa-putusan`.
+- **`hasil.tanpa_hasil_resmi*`** joins `tanpa-hasil-resmi-netral`.

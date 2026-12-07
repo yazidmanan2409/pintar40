@@ -62,3 +62,20 @@ A screen can pass the first reading and fail the second; the second is just as r
 - **PASS, or open items with their words,** recorded in the batch's KATA record. Each has the sha of the capture and of the code.
 - **A screen passes only on captures of the code being accepted.** An acceptance-cycle target never suppresses a finding.
 - **A point too small to hold the pass** is carried to a named later batch, with its words. Use «later» only when it doesn't harm a first impression.
+
+## 7 · Lessons from AR-C and AR-D (7 Dec 2026)
+
+- [ ] **The acceptance names the sha it measured.** APPROVED (Daisy and Z-UX, 7 Dec):
+  - an acceptance is valid only for the sha walked, and the walk's remote head must be the same at its start and end;
+  - Z-UX's walk prints STALE when the head moved (`2486fdff`);
+  - **OBSERVATION:** an earlier M4 approval had to be withheld because its walk was on `8bd4ca79`, not on the candidate head.
+- [ ] **The word check runs on the frozen head,** and the verdict names that head (`alat/periksa-kata.py`; header of the script).
+- [ ] **The world must hold the case.** OBSERVATION (M4): a walk whose world held one assessment per class passed a card that failed with four. Ask for a world with at least two of whatever the screen counts.
+- [ ] **A focus ring is checked on a row inside a clipping container,** not only on a standalone link.
+  - OBSERVATION (`608d9389`): `.pin-list` has `overflow: hidden`, so a row's default outline was cut to a hairline.
+  - The rule built: `.pin-row:focus-visible { outline: var(--border-focus) solid var(--pintar-primary); outline-offset: -2px; }`.
+- [ ] **An anchor is checked at 320,** where the header wraps. OBSERVATION: `#berjalan` landed 11 px under an 83 px header until a ≤360 px `scroll-margin-top` was added.
+- [ ] **How to read captures.** OBSERVATION:
+  - a full-page capture shows the sticky header mid-image, which is the capture, not a defect;
+  - a very tall capture is unreadable as a thumbnail, so judge from the walk's measured numbers and say so in the verdict.
+- [ ] **A target heading shows its ring only on keyboard arrival** (`:focus-visible`), never after a click or tap. PROPOSAL accepted by Daisy; built in AR-H (C9).
