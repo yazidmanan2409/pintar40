@@ -1360,3 +1360,12 @@ At each completed batch:
 | Pete | session_01K88T3Uu2dC5ocT2TPVYAV9 | session_01FXjU1j4DPjH8uLzENV4wKi |
 
 Each old session is archived only after its successor passes the three-point check. Bob renews last, after the five pass.
+
+### 7 Dec 08:33Z: Context renewal: all five passed; one process slip
+
+- **All five new sessions passed the three-point check** against the records: Pete 08:29Z, Daisy 08:29Z, Sharon 08:29Z, Second Eye 08:30Z, Z-UX 08:30Z. All five old sessions are archived.
+- Second Eye's ambiguity (whether preflight mirrors «every ci.yml job» or the install job) was settled by Bob. The default runs lint, typecheck, build-identity, build, the full selftest and sensitive-scan; DB jobs run when the local stack is up. Otherwise the final line names what did not run; never a bare PASS.
+- **Slip (Bob's):** the old Z-UX session was archived while its record reported `unpushed_work: true`. Its last push (cf37dbd4, 06:57Z) carries the AR-D evidence (79e2c10e) and the resume note. What was local is unknown: probably untracked capture or world files, but not verified. The new Z-UX is asked to check for gaps.
+  - **Fix, now in the handover README:** read get_session before archiving; with unpushed work, push or list it first.
+- **Model note:** the old Daisy, Sharon, Second Eye and Z-UX sessions ran on Sonnet; the new sessions inherited Opus. This is the owner's choice to change.
+- **Still open for AR-D CLOSED:** main ci 47779213040.

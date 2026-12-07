@@ -7,7 +7,7 @@
 2. **Task:** what is its exact current task, branch and commit? It reads the remote head with `git ls-remote` rather than trusting the pack's sha.
 3. **Limits:** what are its immediate acceptance conditions, and which actions are prohibited to it?
 
-Bob checks the answers against the records. If all three are right, the old session is archived; if not, the pack is corrected first.
+Bob checks the answers against the records. If all three are right, the old session is archived; if not, the pack is corrected first. **Before archiving, Bob reads the old session with get_session: if it reports unpushed work, the old session is first asked to push or to list what is local, and is archived only after that** (lesson, 7 Dec: Z-UX's old session was archived while it reported unpushed work).
 
 **Refresh, never grow (owner, 7 Dec):** after each batch, each pack is rewritten to the current task only. Completed decisions move to the permanent records (plan of record, governance, git), not into the next pack. A pack stays at about two pages or less.
 
