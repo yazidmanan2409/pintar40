@@ -67,9 +67,10 @@ const PERSIS: Record<string, [string, string]> = {
 const PENSIUN = ["mengajar.layak.kosong", "pimpinan.menunggu.nihil", "menunggu.guru.ulang"];
 
 function sumber(repoRoot: string, rel: string): string { return kode(readFileSync(join(repoRoot, rel), "utf8")); }
+const LEWATI = new Set(["node_modules", ".next", ".git"]);
 function semuaBerkas(dir: string, ke: string[] = []): string[] {
   for (const n of readdirSync(dir)) {
-    if (n === "node_modules" || n === ".next" || n === ".git") continue;
+    if (LEWATI.has(n)) continue;
     const p = join(dir, n);
     if (statSync(p).isDirectory()) semuaBerkas(p, ke); else if (/\.(ts|tsx|mjs|js|yml|yaml|sql)$/.test(n)) ke.push(p);
   }
