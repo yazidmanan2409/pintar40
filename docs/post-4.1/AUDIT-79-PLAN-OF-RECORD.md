@@ -1872,3 +1872,28 @@ Full pace resumes on the owner's morning.
   3. **F37-R05 is order-dependent:** it deadlocked once without a reset and never with one. Second Eye logs it as a test-reliability item with its cause. It is not an exception, and «flake» is not a cause. DEV-SETUP advises a reset before whole-manifest runs (PROPOSAL 6).
 - **Gap 2 closes** when Second Eye's DEV-SETUP amendment is merged and a re-run of the amended steps is green.
 - **Test drive session:** it reports no unpushed work (its one commit, faf8607a, is on the remote) and is idle at «Stopping here». Its archiving was refused by the session's permission check, so it is left for the owner to archive.
+
+### 7 Dec 12:38Z: AR-D2 FROZEN at 63b91e6b; «walk» sent
+
+- **Head** (ls-remote 12:33Z and 12:38Z): ar79/ar-d2 63b91e6b6924dd00f66ad1031b4669325d5681b4. Its parents are 68ed3453 and main 735eb057: main is merged in with no rewrite. No AI line in the commit.
+- **Second Eye's full preflight on this sha** (11:08–12:32Z, real stack, siap READY). The last line is bare: «preflight: PASS», so every step ran.
+  - migrations: 325 = repository;
+  - upgrade, its first real walk: PASS (735eb057 → only 20270130110000; fable01 24/0);
+  - suite: 1661/0/0 plus 1 justified local skip;
+  - plants and redcase 11/11: PASS.
+  - Pushed only after the last line: the owner's 11:22Z candidate practice, observed.
+- **Pre-settle checklist (Bob):**
+  - base: main 735eb057 contained;
+  - protected paths: none of .github, CLAUDE.md, .claude or config.toml touched;
+  - migration: the only new one is 20270130110000, blob d53abea1 (sha256 3a382cda…), identical to b666f199, where Sharon gave MET in code;
+  - merge accounting: per file, the delta 68ed3453→63b91e6b equals main's 49399e9d→735eb057 apart from experience.test.ts (the two count pins, 324 → 325, both MOVED lines kept), ARD2-BUILD.md (the merge note) and manifest.json (context only; the added entries are main's own);
+  - staging step 0: read at 12:15Z (entry above). BEFORE is re-read just before the merge.
+- **Sent:** «walk» to Z-UX on this exact sha; Daisy's re-run of periksa-kata and ard2-harapan; Sharon's read of the last delta.
+- **Next:**
+  - Z-UX's walk with Remote head SAME and «digests ok»;
+  - Daisy's PASS;
+  - «settled»;
+  - the PR, with ci and journeys dispatched at the full sha;
+  - Sharon's FINAL;
+  - BEFORE, the merge, AFTER.
+- **Rework count, AR-D2 so far:** first freeze; 0 pushes after it.
