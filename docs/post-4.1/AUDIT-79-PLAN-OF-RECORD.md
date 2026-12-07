@@ -1695,3 +1695,17 @@ Full pace resumes on the owner's morning.
   - No file content is affected.
   - History is never rewritten, so existing trailers stay.
   - **The open question:** does the rule cover commit trailers? If it does, every session drops the trailer from now on. Until the owner rules, practice is unchanged, except that Daisy has already stopped adding it.
+
+### 7 Dec 10:30Z: Owner ruling: no AI or model identifiers in commit messages (prospective)
+
+- **Owner's words:** «From now on, omit AI/model identification trailers from PINTAR commit messages, including `Co-Authored-By: Claude`.»
+  - The reasons: consistency, simplicity, provenance (Git already records the author and committer), and historical integrity («no justification for rewriting 179 historical commits»).
+  - The limit: the rule «should not prohibit legitimate technical references to AI providers where they are necessary… to prevent unnecessary model/session identification in PINTAR's engineering records, not erase factual technical documentation».
+  - The steps: record it in governance, clarify CLAUDE.md through the protected review process, and notify all sessions. Adopt Daisy's practice team-wide at once.
+- **Done (Bob):**
+  - ACTIVE-GOVERNANCE §3;
+  - this commit is the first without the trailers;
+  - the `Claude-Session:` line is dropped too, as session identification, and PR descriptions follow the same rule;
+  - the CLAUDE.md clarification PR is prepared for Sharon's review and the owner's merge (never delegated);
+  - all six sessions, including the gap-2 test drive, are notified.
+- **PR #56:** the owner confirms it continues through normal review without delaying Audit 79. The distinction between the approved experience rules and the draft design grammar (BLOK-DAISY and docs/design/ux-elevate are PROPOSAL) stays explicit through review and merge.

@@ -63,6 +63,12 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
 
 Additionally:
 - **Security findings** stay off the public repository.
+- **No AI or model identification in commit messages (owner ruling, 7 Dec), prospective only.** CLAUDE.md's «No model or AI identifiers in the repository» covers commit messages as well as files.
+  - From 7 Dec, PINTAR commits carry no `Co-Authored-By: Claude …` or `Claude-Session:` trailer, and no model or session identification. PR descriptions follow the same rule.
+  - Existing commits stay untouched; history is never rewritten.
+  - Git's own author and committer records are the provenance.
+  - Legitimate technical references to AI providers remain allowed where necessary, for example an approved provider comparison or an integration specification.
+  - The CLAUDE.md wording is clarified through the protected process (a PR, Sharon's review, the owner's merge).
 - **Staging** is read only within an authorised step, and a verifier who didn't query it says so.
   - Bob takes the staging reads: step 0, BEFORE and AFTER.
   - Sharon never queries staging. Her staging verdict rests on Bob's recorded read plus her own API reads of the runs (rule confirmed 7 Dec).
