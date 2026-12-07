@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| KB-E PR #56 on 5b099318 (102 files, all docs/; my 27 blobs identical; L78 and drafts absent; pricing and partners withheld) | CONDITIONAL: R1 remove session, trigger and model ids added to handover/bob.md and the plan of record; R2 remove the committed .pyc | (this commit) | PR56-KB-CONSOLIDATION-5b099318.md |
 | Staging verdict #55 (merge 735eb057; staging 47805073262 success; main ci 47805072913 success 19/19 incl. selftest contract and verdict, 20/20 checks; Bob AFTER: three reads authenticated alone) | CLOSED on staging; production the owner's | (this commit) | HARDENING-SERVICE-ROLE-SWEEP.md |
 | FINAL PR #57 on e1a21727 (CLAUDE.md, no AI trailers; ci 47799400773 success 20/20 incl. selftest contract and verdict, 19/19 checks; footer accepted by owner per Bob 10:40Z) | FINAL: MET; owner's merge, never delegated | (this commit) | PR57-CLAUDE-MD-NO-AI-TRAILERS-e1a21727.md |
 | Walk guards (a) exit agrees with verdict, (b) no ACCEPTED without a confirmed head (audit-79-world e7079893) | MET; an AR-D2 walk counts only with AUDIT_SHA and AUDIT_BRANCH named, «SAME» and «digests ok» | (this commit) | ENV-GHCR-HOSTS.md |
