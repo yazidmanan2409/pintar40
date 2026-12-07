@@ -1763,3 +1763,20 @@ Full pace resumes on the owner's morning.
   - then the service-role correction is «closed on staging».
 - **Its knowledge-base update** is in PR #56 (Sharon's sweep record, E §6).
 - **AR-D2:** Second Eye now merges main in, moves the count to 325 and runs the full preflight. AR-D2's migration is the first real walk of the upgrade step.
+
+### 7 Dec 11:18Z: AR-D2: main merged locally; the upgrade step's first real walk PASSES
+
+- **Merge (Second Eye, local, not pushed):** 63b91e6b, with main 735eb057 merged in and no rewrite.
+  - The conflicts were additive: 1662 unique ids; both «MOVED TO 324» and «MOVED TO 325» are kept.
+  - No AI line in the commit message.
+- **Re-grant check:** 20270130110000 contains no GRANT, only a revoke on the two calculators from public, anon, authenticated and service_role, plus an assert.
+- **Targeted, on a 325-migration golden:** 69 passed, 0 failed.
+- **Full preflight on 63b91e6b, with a real stack (siap READY, pulls by digest):**
+  - lint, typecheck, build-identity, build, scan, baseline, forward-only: PASS;
+  - migrations: PASS, 325 = repository;
+  - **upgrade, its first real walk: PASS in 68s.**
+    - previous schema 735eb057 → db reset;
+    - migration up applied only 20270130110000;
+    - the db contract (fable01) on the upgraded database: 24/0, migrations_applied 325, tables_without_rls 0.
+  - suite, plants and redcase are running (about 113 minutes in all).
+- **Push and freeze:** the push comes only after the last line. Bob freezes after reading the head.
