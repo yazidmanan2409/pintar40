@@ -1201,3 +1201,16 @@ Sequence: settle AR-D, then AR-D2, then AR-E.
 ### 7 Dec 04:14Z: The third Supabase project
 
 The owner confirmed that `pintar` (sknixmwkynzmrgbxzrvb) is an old development project with no real data. It is out of scope for the AR-D2 verification and not inspected. AR-D2 evidence: production holds 0 results; staging has 0 unresolved objective cells; `pintar` is an old dev project with no real data, per the owner.
+
+### 7 Dec 04:15Z: Bob's acceptance of AR-D's two-step route, against the original direct-link requirement
+
+- **Requirement:** «every non-zero count provides an understandable route to the relevant decisions, where permissions allow» (the owner). Bob's earlier reading was a direct link from lepas/lanjut to the class's «Siapa».
+- **As built:** block → /mengajar#berjalan. There each row names its assessment, shows «{n} menunggu keputusan Anda», and is the link to that assessment's «Siapa».
+- **Accepted, on reasoning:** the block counts across classes and assessments. A direct link would land on one class and hide the others whenever more than one holds waiting decisions, which is a worse false calm. Two labelled steps, each naming what it holds, meet «understandable route».
+- **The acceptance is conditional on an executed check in the 608d9389 walk.** For a teacher with waiting decisions in at least two assessments:
+  1. the anchor lands with its heading visible at three widths;
+  2. the sum of the per-row markers equals the block's lepas + lanjut count;
+  3. each non-zero row opens its own «Siapa», which lists the waiting learners.
+
+  The only permitted mismatch is Sharon's recorded administrator-who-teaches limit.
+- **Third project:** the owner confirmed `pintar` is an old development project with no real data (261ebac5).
