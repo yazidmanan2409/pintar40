@@ -395,6 +395,11 @@ export const ardMenungguAppTests: SelfTest[] = [
         });
         hasil("a dean (decisions, no attempt approval, no Studio tab)", [dekan], { keputusan: "/pimpinan#pin-antre" });
         hasil("a school administrator", [admin], { ulang: "/konfigurasi/kesempatan", koreksi: "/studio/tinjau", integritas: "/studio/integritas" });
+        // Sharon 03:32Z, the mixed reader: an administrator who also teaches a class is routed to «Sedang berjalan» (the count is by
+        // authority, the list by teaching appointment; ARD-D08 pins the database side)
+        hasil("a school administrator who also teaches", [admin, guru], {
+          lepas: "/mengajar#berjalan", lanjut: "/mengajar#berjalan", ulang: "/konfigurasi/kesempatan", koreksi: "/studio/tinjau", integritas: "/studio/integritas",
+        });
         hasil("a reader whose only Studio tab is the review queue", [peninjau], { koreksi: "/studio/tinjau" });
         hasil("the platform operator (no school, so no Studio and no attempt queue)", [operator], {});
         hasil("a library's keeper (no school, no class)", [pustaka], {});
@@ -584,6 +589,95 @@ export const ardMenungguAppTests: SelfTest[] = [
       c.expect(kata("mengajar.berjalan.menunggu", "id").includes("{n} menunggu keputusan Anda") && kata("mengajar.berjalan.menunggu", "en").includes("{n} waiting for your decision"),
         `the marker's words are not Daisy's: ${kata("mengajar.berjalan.menunggu", "id")} / ${kata("mengajar.berjalan.menunggu", "en")}`);
       return c.verdict("hitungMenunggu executed over held sittings and continue requests (counted as menunggu_saya counts them), urutMenunggu keeps waiting rows first in their order; /mengajar reads each row's own list, and the marker's words are Daisy's");
+    },
+  },
+  {
+    // Daisy M1–M3 (walk b106b15a, 03:18Z): ONE shape of the block on every surface. The label is one small uppercase eyebrow
+    // whatever heading element the page needs (h2 or h3), the rows have one spacing and the block one gap after it (the class
+    // page's block touched the stat row below it); /pimpinan drops the label because its count line already says «menunggu Anda»
+    // (the section keeps its name for a screen reader); the Studio queue does not draw the block while its own list is there;
+    // and «PINTAR mengusulkan, manusia memutuskan.» stands under real decision cards only.
+    id: "ARD-A15",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const kasus = {
+        biasa: { locale: "id", persona: "staff", baris: [{ jenis: "koreksi", n: 1, tertua: null, lingkup: null }], judulSebagai: "h3" },
+        tanpa: { locale: "id", persona: "staff", baris: [{ jenis: "ulang", n: 1, tertua: null, lingkup: null }], judulSebagai: "h3", tanpaJudul: true },
+      };
+      const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",
+        "(async () => {" +
+        '  const { createElement: h } = await import("react");' +
+        '  const { renderToStaticMarkup } = await import("react-dom/server");' +
+        '  const m = await import("file://" + process.cwd() + "/src/components/menunggu/MenungguAnda.tsx");' +
+        "  const M = m.default?.default ?? m.default;" +
+        "  const k = JSON.parse(process.env.ARD_KASUS); const o = {};" +
+        "  for (const [n, p] of Object.entries(k)) o[n] = renderToStaticMarkup(h(M, p));" +
+        "  process.stdout.write(JSON.stringify(o));" +
+        "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], {
+        cwd: repoRoot, encoding: "utf8", env: { ...process.env, ARD_KASUS: JSON.stringify(kasus) },
+      });
+      let r: Record<string, string> = {};
+      try { r = JSON.parse(anak.stdout); } catch { /* reported below */ }
+      if (c.expect(anak.status === 0, `the block could not be rendered: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`)) {
+        c.expect(/<h3[^>]*class="[^"]*\bpin-menunggu-judul\b[^"]*"[^>]*>Menunggu Anda<\/h3>/.test(r.biasa),
+          `the label carries the one label class whatever the heading level (an h3 on the Studio and /pimpinan was plain text): ${r.biasa.slice(0, 200)}`);
+        c.expect(!/<h[1-6]\b/.test(r.tanpa) && !/>Menunggu Anda</.test(r.tanpa), `without the label no heading is drawn: ${r.tanpa.slice(0, 200)}`);
+        c.expect(/<section[^>]*aria-label="Menunggu Anda"/.test(r.tanpa) && !/aria-labelledby/.test(r.tanpa),
+          `the section keeps its name for a screen reader when the label is not drawn: ${r.tanpa.slice(0, 200)}`);
+        c.expect(/data-menunggu-jenis="ulang"/.test(r.tanpa) && /1 permintaan kesempatan tambahan menunggu persetujuan Anda/.test(r.tanpa), "the rows are still drawn without the label");
+      }
+      const css = kode(readFileSync(join(repoRoot, "src/app/experience.css"), "utf8"));
+      const judul = (css.match(/\.pin-menunggu-judul\s*\{[^}]*\}/) ?? [""])[0];
+      c.expect(/text-transform:\s*uppercase/.test(judul) && /font-size:\s*var\(--type-eyebrow\)/.test(judul) && /margin:\s*0 0 var\(--space-3\)/.test(judul),
+        `the label is the small uppercase eyebrow with the usual gap under it: ${judul}`);
+      const blok = (css.match(/\[data-menunggu-anda\]\s*\{[^}]*\}/) ?? [""])[0];
+      c.expect(/margin-bottom:\s*var\(--space-7\)/.test(blok), `the block has the one gap after it (the class page's block touched the stat row): ${blok}`);
+      c.expect(/\.pin-studio-halaman\s*>\s*\[data-menunggu-anda\]\s*\{[^}]*margin-bottom:\s*0/.test(css), "inside the Studio's own spaced column the block adds no second gap");
+      const pim = sumber(repoRoot, "src/app/pimpinan/page.tsx");
+      c.expect(/<MenungguAnda\b[^>]*\btanpaJudul\b/.test(pim.replace(/\s+/g, " ")), "/pimpinan draws the block without its label (the count line above already says «menunggu Anda»)");
+      c.expect(/tertib\.length\s*>\s*0\s*\?\s*\(?\s*<p className="pin-mm">\{s\("pimpinan\.memutuskan"\)\}<\/p>/.test(pim),
+        "«PINTAR mengusulkan, manusia memutuskan.» is not guarded by the decision cards being drawn (it stood under a retake request and a key correction)");
+      const tin = sumber(repoRoot, "src/app/studio/tinjau/page.tsx");
+      c.expect(!/<MenungguAnda\b/.test(tin) && !/menunggu\/MenungguAnda/.test(tin),
+        "/studio/tinjau draws the block (Daisy C6, accepted by Bob: its own list heading and card already say it; Studio home and /pimpinan keep the block)");
+      c.expect(/garisKosong\(/.test(tin) && /antre\.length\s*===\s*0/.test(tin), "/studio/tinjau still guards its empty line by the reading (no «nothing waits» over a waiting correction)");
+      // plants: what the walk saw
+      c.expect(!/tertib\.length\s*>\s*0\s*\?\s*\(?\s*<p className="pin-mm">\{s\("pimpinan\.memutuskan"\)\}<\/p>/.test('<p className="pin-mm">{s("pimpinan.memutuskan")}</p>'), "plant: the sentence drawn unguarded is not matched by the rule");
+      c.expect(!/\.pin-menunggu-judul\s*\{[^}]*uppercase/.test(".pin-sec > h2 { text-transform: uppercase; }"), "plant: a label style bound to h2 alone is not the shared label class");
+      return c.verdict("one label class for h2 and h3, the label optional with the section named, one gap after the block, /pimpinan without the label, the Studio queue without the block, and PINTAR's sentence only under decision cards");
+    },
+  },
+  {
+    // Daisy M4 (walk b106b15a): R-2 finished. The class card keeps one line for what waits and none of the running assessments'
+    // fractions («2/6 mengumpulkan» ×4, unlabeled); each is drawn once, labelled, under «Sedang berjalan». And what the
+    // line's number counts is pinned: menungguKelas names the FIRST running assessment some of the class has not submitted
+    // (the one its link opens), never a sum over assessments.
+    id: "ARD-A16",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const pg = sumber(repoRoot, "src/app/mengajar/page.tsx");
+      const a = pg.indexOf('data-tur="kelas"'), b = pg.indexOf('data-tur="berjalan"');
+      const kartu = a >= 0 && b > a ? pg.slice(a, b) : "";
+      c.expect(kartu.length > 0, "the class card's source could not be located");
+      c.expect(!/mengajar\.bukti\.kumpul/.test(kartu) && !/jalan\.map\(/.test(kartu), "the class card still draws a running assessment's «n/m mengumpulkan» (four unlabeled fractions with four running assessments)");
+      c.expect(/kataMenunggu\(/.test(kartu), "the class card keeps its one line of what waits (kataMenunggu)");
+      c.expect((pg.match(/mengajar\.bukti\.kumpul/g) ?? []).length === 1, "each running assessment's count is drawn once, under «Sedang berjalan»");
+      let m: typeof import("../src/lib/pengajar") | null = null;
+      try { m = await import("../src/lib/pengajar"); } catch { /* reported below */ }
+      if (c.expect(!!m && typeof m!.menungguKelas === "function", "src/lib/pengajar.ts exports menungguKelas")) {
+        const buka = [
+          { id: "p1", nodeId: "k1", mengumpulkan: 6 }, { id: "p2", nodeId: "k1", mengumpulkan: 2 },
+          { id: "p3", nodeId: "k1", mengumpulkan: 1 }, { id: "p4", nodeId: "k1", mengumpulkan: 5 },
+        ];
+        const f = m!.menungguKelas("k1", buka, 6, new Set(), []).filter((x) => x.key === "f1");
+        c.expect(f.length === 1, `one line for four running assessments, not one each: ${f.length}`);
+        const x = f[0] as { belum: number; href: string } | undefined;
+        c.expect(!!x && x.belum === 4 && x.href.endsWith("penugasan=p2"), `the number counts the learners who have not submitted THE FIRST assessment still short (p2: 6 - 2 = 4), which is the one the link opens: ${JSON.stringify(x)}`);
+        c.expect(!!x && x.belum !== 4 + 5 + 1, "plant: a sum over assessments is not what it counts");
+      }
+      // plant: the old card line
+      c.expect(/jalan\.map\(/.test("...jalan.map((b) => `${b.mengumpulkan}/${murid} mengumpulkan`)"), "plant: the fraction-per-assessment pattern is what the rule above catches");
+      return c.verdict("the class card keeps one line and no fractions; the line's number is the first still-short assessment's non-submitters (executed over a class with four running assessments)");
     },
   },
 ];

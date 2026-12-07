@@ -198,7 +198,7 @@ export default async function Pimpinan({
             </p>
           ) : null}
           <MenungguAnda baris={tungguAnda} locale={locale} persona="staff" jenis={JENIS_PIMPINAN}
-            judulSebagai="h3" tautan={rute(tempat)} />
+            judulSebagai="h3" tanpaJudul tautan={rute(tempat)} />
 
           {antre.length > 1 ? <p className="pin-meta">{s("pimpinan.urutan")}</p> : null}
 
@@ -221,7 +221,9 @@ export default async function Pimpinan({
             />
           ))}
 
-          <p className="pin-mm">{s("pimpinan.memutuskan")}</p>
+          {/* Daisy M2: «PINTAR proposes, a human decides» is true of a decision card PINTAR put up, and of nothing else here
+              (a retake request, a key correction and an integrity note are other people's) */}
+          {tertib.length > 0 ? <p className="pin-mm">{s("pimpinan.memutuskan")}</p> : null}
         </section>
 
         {/* ── C. WHAT THE EVIDENCE SUPPORTS ─────────────────────────────── */}

@@ -184,6 +184,43 @@ rollback;`);
   } catch (e) { return `!! ${String((e as Error).message).slice(0, 220)}`; }
 }
 
+/**
+ * Sharon (03:32Z, the mixed reader): THE COUNT IS BY AUTHORITY, THE PAGE'S LIST BY TEACHING APPOINTMENT. An administrator who also
+ * teaches class X reads a sitting held in class Y (which they do not teach): menunggu_saya counts it, daftar_pengerjaan over Y lists
+ * it for the same person, and they hold no teaching appointment on Y. The class X is made in the case (the seed has one class) and
+ * rolled back. Answers «lepas count | rows daftar_pengerjaan lists FROZEN over Y | the administrator's teaching appointments on Y».
+ * `tanam` is an optional planted function body (the plant narrows the count to the classes the reader teaches).
+ */
+function jalankanD08(tanam = ""): string {
+  try {
+    const out = psql(`begin;
+${tanam}
+create temp table t_s on commit drop as select ${S} as s;
+set local session_replication_role = replica;
+${BUKA} ${TAHAN}
+create temp table t_x on commit drop as select gen_random_uuid() as id;
+insert into public.org_nodes (id, institution_id, parent_id, kind, name, jalur, academic_period_id, is_active, learning_context)
+  select (select id from t_x), y.institution_id, y.parent_id, 'CLASS', 'ARD-D08 kelas lain (uji)', y.jalur || (select id from t_x), y.academic_period_id, true, y.learning_context
+    from public.org_nodes y where y.id = (select class_node_id from public.assessment_sessions where id = ${SESI});
+insert into public.role_assignments (person_id, role, scope_node_id, institution_id, valid_from, valid_until, granted_by)
+  select ${ORANG(ADMIN)}, 'EDUCATOR', (select id from t_x), y.institution_id, now() - interval '1 day', now() + interval '30 days', ${ORANG(ADMIN)}
+    from public.org_nodes y where y.id = (select class_node_id from public.assessment_sessions where id = ${SESI});
+set local session_replication_role = origin;
+create temp table t_hasil (v text) on commit drop;
+grant select on t_s, t_x to authenticated; grant select, insert on t_hasil to authenticated;
+select selftest.as_user(${lit(ADMIN)});
+insert into t_hasil select coalesce((select m.n from public.menunggu_saya() m where m.jenis = 'lepas'), 0) || '|' ||
+  (select count(*) from public.daftar_pengerjaan((select class_node_id from public.assessment_sessions where id = ${SESI}),
+                                                 (select assessment_assignment_id from public.assessment_sessions where id = ${SESI})) d
+    where d.keadaan = 'FROZEN' and d.murid_aktif) || '|' ||
+  (select count(*) from public.role_assignments ra where ra.person_id = public.current_person_id() and ra.role = 'EDUCATOR' and ra.revoked_at is null
+      and ra.scope_node_id = (select class_node_id from public.assessment_sessions where id = ${SESI}));
+select 'H|' || v from t_hasil;
+rollback;`);
+    return /^H\|(.*)$/m.exec(out)?.[1] ?? `no answer: ${out.slice(0, 160)}`;
+  } catch (e) { return `!! ${String((e as Error).message).slice(0, 220)}`; }
+}
+
 /** The plants (D-5): each widens one kind's predicate; the case that guards it must then fail */
 const TANAMAN: Array<{ nama: string; dari: RegExp; ke: string; kasus: string[] }> = [
   { nama: "lepas without the suspension check", dari: /\/\* ard:lepas-ditangguhkan \*\/[^\n]*\n/, ke: "", kasus: ["lepas_ditangguhkan"] },
@@ -402,6 +439,25 @@ rollback;`);
       c.expect(r === "IN_PROGRESS/true;1|1",
         `a held sitting on an assignment whose window closed: «state/held ; menunggu_saya lepas | FROZEN rows» = «${r}», expected «IN_PROGRESS/true;1|1»`);
       return c.verdict("a held sitting survives the scheduled closer past its window and is still counted and listed for its teacher");
+    },
+  },
+  {
+    // Sharon (03:32Z): the stated limit is pinned, not only named. The count is by authority; /mengajar lists by teaching appointment.
+    id: "ARD-D08",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const r = jalankanD08();
+      c.expect(r === "1|1|0", `an administrator who teaches another class: «menunggu_saya lepas | daftar_pengerjaan FROZEN rows over the held sitting's class | their teaching appointments on that class» = «${r}», expected «1|1|0»`);
+      let asli = "";
+      try { asli = psql(`select pg_get_functiondef('public.menunggu_saya()'::regprocedure)`); } catch { /* not migrated */ }
+      const tanam = asli.replace(/(\/\* ard:lepas-tempat \*\/[^\n]*)\n/,
+        "$1 and exists (select 1 from public.role_assignments ra where ra.person_id = v_me and ra.role = 'EDUCATOR' and ra.revoked_at is null and ra.scope_node_id = s.class_node_id)\n");
+      if (c.expect(asli !== "" && tanam !== asli, "the plant «a count narrowed to the classes the reader teaches» could not be made (the migration lacks its marker)")) {
+        const o = jalankanD08(`${tanam};`);
+        c.expect(o !== "1|1|0", `the plant «count narrowed to taught classes» passes the check (it proves nothing): ${o}`);
+      }
+      return c.verdict("a held sitting in a class the administrator does not teach is counted by authority (lepas 1) and listed by daftar_pengerjaan for the same person, who holds no teaching appointment on it; a count narrowed to taught classes is caught");
     },
   },
   {

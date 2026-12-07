@@ -3496,6 +3496,17 @@ select:not([multiple]):not([size]) {
 /* a list with gaps (Hierarchy), never bullets */
 .pin-daftar { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); min-width: 0; }
 .pin-daftar-rapat { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+/* AR-D (Daisy M1 to M3): «Menunggu Anda» is ONE shape wherever it stands. The label is the small uppercase eyebrow whatever heading
+   element the page needs (an h3 inside a section was plain text), the rows keep the list's spacing, and the block leaves one gap
+   after it (the class page's block touched the stat row below it). Where the page's own count line says it, the label is not drawn. */
+.pin-menunggu-judul {
+  font-size: var(--type-eyebrow); font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--ink-3);
+  margin: 0 0 var(--space-3);
+}
+[data-menunggu-anda] { margin-bottom: var(--space-7); }
+[data-menunggu-anda][data-tanpa-judul] { margin-top: var(--space-3); }
+.pin-studio-halaman > [data-menunggu-anda] { margin-bottom: 0; }
 /* AR-D, the route of «Menunggu Anda» (Daisy 02:46Z): the whole row is one link, its sentence the text, a quiet chevron at its end;
    at least 44 px tall; it wraps at 320 px rather than overflows. A row with no route is a plain list item and has none of this. */
 a.pin-menunggu-tautan {

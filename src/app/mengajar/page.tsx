@@ -204,15 +204,10 @@ export default async function BerandaPengajar({
             <div className="pin-list">
               {konteks.kelas.map((k) => {
                 const r = ringkas[k.id];
-                const jalan = buka.filter((b) => b.nodeId === k.id);
                 const meta = [
                   r?.mapel,
                   `${format.number(r?.murid ?? 0, locale)} ${format.satuan(r?.murid ?? 0, s(kataAnggota("mengajar.bukti.murid", k.jenis)), locale)}`,
-                  // AR-D (R-2): the class card keeps the count of each running assessment and not its title, which is named once, below
-                  ...jalan.map(
-                    (b) =>
-                      `${format.number(b.mengumpulkan, locale)}/${format.number(r?.murid ?? 0, locale)} ${s("mengajar.bukti.kumpul").toLowerCase()}`,
-                  ),
+                  // AR-D (R-2, Daisy M4): the class card keeps no running assessment at all: each is named, dated and counted once, below
                 ].filter(Boolean);
                 const tunggu = menunggu[k.id] ?? [];
                 return (

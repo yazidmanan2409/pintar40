@@ -8512,6 +8512,12 @@
       "proves": "AR-D (Sharon's D-1), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya and daftar_pengerjaan as the same teacher in five cases and requires the held-sitting and continue-request counts to equal the rows the teacher's «Siapa» read lists (the suspended learner and the resumed sitting count 0 in both)"
     },
     {
+      "id": "ARD-D08",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D (Sharon 03:32Z, the mixed reader), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya and daftar_pengerjaan as a school administrator who also holds a teaching appointment on another class: a sitting held in a class they do not teach is counted by authority (lepas 1) and listed FROZEN by daftar_pengerjaan for the same person, who holds no teaching appointment on that class, with a plant that narrows the count to the classes the reader teaches"
+    },
+    {
       "id": "ARD-D04",
       "runner": "static",
       "requires": ["db"],
@@ -8558,6 +8564,16 @@
       "id": "ARD-A14",
       "runner": "static",
       "proves": "AR-D (Daisy 03:00Z, the route understood), red first, selftest/ard-menunggu-app.test.ts executes hitungMenunggu over the rows daftar_pengerjaan gives (held sittings of active learners and continue requests nobody has allowed are counted, as menunggu_saya counts them; ordinary, handed-in and already-allowed ones are not) and urutMenunggu (the rows with something waiting first, each group in its own order) with a plant, reads the source of /mengajar (each row's own list is read, counted and ordered; the marker key is drawn) and checks Daisy's words for the marker in both languages"
+    },
+    {
+      "id": "ARD-A15",
+      "runner": "static",
+      "proves": "AR-D (Daisy M1 to M3, walk b106b15a), red first, selftest/ard-menunggu-app.test.ts renders the Menunggu Anda block and reads experience.css and the sources: the label is one small uppercase class whatever heading level the page needs, it can be left out while the section keeps its name for a screen reader, the block has one gap after it, /pimpinan draws it without the label, the Studio queue draws no block, and the sentence PINTAR mengusulkan stands only under real decision cards"
+    },
+    {
+      "id": "ARD-A16",
+      "runner": "static",
+      "proves": "AR-D (Daisy M4, walk b106b15a), red first, selftest/ard-menunggu-app.test.ts reads the class card of /mengajar and executes menungguKelas over a class with four running assessments: the card draws no per-assessment fraction, each count is drawn once under Sedang berjalan, and the one line counts the learners who have not submitted the first assessment still short, the one its link opens, never a sum"
     },
     {
       "id": "ARD-D07",

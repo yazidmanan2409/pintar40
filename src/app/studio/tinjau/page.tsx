@@ -4,7 +4,6 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import { t, type HleEvent } from "@/lib/hle";
 import Kosong from "@/components/Kosong";
-import MenungguAnda from "@/components/menunggu/MenungguAnda";
 import { garisKosong, menungguSaya } from "@/lib/menunggu";
 import { studioInstitutions, tabSaya, when, zonaStudio } from "../_lib";
 import { judulHalaman } from "@/lib/judul-halaman";
@@ -60,7 +59,9 @@ export default async function Tinjau() {
   return (
     <div className="pin-studio-halaman">
       <h2 className="pin-studio-h3">{s("studio.tinjau.judul")}</h2>
-      <MenungguAnda baris={tungguAnda} locale={locale} persona="staff" jenis={["koreksi"]} kosong={false} judulSebagai="h3" />
+      {/* Daisy C6 (amends ARD-KATA §4, accepted by Bob): no «Menunggu Anda» block on this page. Its own list heading and its cards
+          say what waits for this reader to confirm; Studio home and /pimpinan carry the block. The empty line below is still
+          guarded by the reading, so «nothing waits» is never said over a correction that waits elsewhere. */}
       {antre.length > 0 ? (
         <section className="pin-studio-halaman" aria-labelledby="pin-antre-kunci" data-antre-kunci={antre.length}>
           <h3 id="pin-antre-kunci" className="pin-studio-h3">{s("studio.kunci.antrean")}</h3>
