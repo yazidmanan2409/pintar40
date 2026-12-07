@@ -103,3 +103,8 @@
 **Word check on `68ed3453` (Daisy, 7 Dec 10:06Z):** `ard2-harapan.json` now holds 15 keys, adding `mengajar.bukti.bagian_banyak_tes`.
 - `periksa-kata.py` against `hle.ts` at `68ed3453` reads **SAMA 15, BEDA 0, BELUM 0**, ID and EN. `kata-terlarang` v3.3 has 0 hits.
 - One more head is announced, with main merged in and a migration-count line, and no word change. I re-run the check on the frozen head.
+
+**Word check on the head after #55: `63b91e6b` (Daisy, 7 Dec 12:37Z).**
+- `periksa-kata.py` with `ard2-harapan.json` (15 keys) against `hle.ts` at `63b91e6b6924dd00f66ad1031b4669325d5681b4` reads **SAMA 15, BEDA 0, BELUM 0**, ID and EN. `kata-terlarang` v3.3 (from that head) has 0 hits.
+- **What changed since `68ed3453`:** `hle.ts` is unchanged, and nothing under `src/` changed. The delta is main `735eb057` merged in (#54 and #55: `scripts/dev`, `package.json`, the grants migration and its tests), the migration count, and the build note.
+- **Still open:** my §2 presentation PASS is given only on Z-UX's walk of the frozen sha.
