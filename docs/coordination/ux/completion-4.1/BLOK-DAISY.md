@@ -46,6 +46,7 @@
 | A class (leader's grid) | «**Belum dapat dibaca**» (new, AR-G); a class on another test version: «**versi lain**» (new), with «diuji dengan versi lain: tidak dibandingkan» (Sharon's words) | new (AR-G) |
 | A class report | «Belum cukup bukti untuk menyimpulkan apa pun tentang {kelas}.» exists today | `laporan.komposisi.tertahan` |
 
+- **Sharon's rulings (1edea684), leader's page:** a tiny class shows «Belum dapat dibaca» with **no number**; «x dari y yang diperlukan» only where x is the whole of the reader's scope and already at or above the minimum, never for a class below it. On an **educator's own class** today's «Sekarang {n} murid; perlu {m}.» and «3 dari 5 murid yang diperlukan» stay. No dots on any leader page: participation there is a sentence and a thin bar with a threshold mark, counts only.
 - **A correction of mine:** in D2 I wrote that «belum cukup bukti» never appears on a screen. It does, on the class report (`laporan.komposisi.tertahan`). The rule that holds: **a figure says «Belum dapat disimpulkan»; a class may keep today's «Belum cukup bukti…»** until the owner decides one phrase for both (AR-G).
 - **Words:** one state instead of a card per figure; the numbers («3 dari 5») always in words as well as dots. Never an estimate, never a percent for a withheld figure.
 - **Reads aloud as:** one sentence naming what is withheld, how far, and what will make it appear («Belum dapat disimpulkan. 3 dari 5 murid yang diperlukan.»). The dashed outline is never the only cue.
@@ -56,6 +57,7 @@
 
 - **Basis line, one per finding:** names the instrument, how many, and when it was counted: «Dasar: Uji Penguasaan · 26 dari 28 murid mengumpulkan · dihitung Senin, 7 Des 2026, 09.05 WIB». The version prints **the real integer from `assessment_definitions.version`** (Sharon, fa4afb11), never «1.0.0».
 - **Limits, once, at the foot:** the existing short sentences, kept beside any list of names where they apply: «Diurutkan abjad. Bukan peringkat.» (`mengajar.cepat.hasil.rincian.arti`); «Tiga daftar nama, diurutkan abjad. Bukan peringkat, bukan penilaian, dan tidak menyebut sebabnya — PINTAR tidak tahu sebabnya.» (`mengajar.siapa.catatan`).
+- **The leader's footer sentence** is static: the same on every school page whether or not anything was suppressed, never tied to a figure or a class; keep it generic (Sharon). «Perbandingan angkatan» is allowed only as a neutral link to the existing page («perbandingan keadaan, bukan peringkat»): year order, never result order, no best/worst language, only groups in the reader's scope.
 - **Reads aloud as:** plain text under its finding, reached in reading order; limits are a real list at the foot, not an image. A date carries its label («dibuka», «jadwal ditutup»), never bare.
 
 ## 5 · Kriteria (pass conditions and their state)
@@ -71,6 +73,10 @@
 
 - **Words:** one phrase per fact; no mention of how many questions, never which. «Target tercapai» is retired by D2R.
 - **Reads aloud as:** each condition is a line with its state in words («terpenuhi», «belum terpenuhi»); the **unmet condition's explanation is open by default**; a folded explanation has a visible button («Apa artinya?»), ≥44 px, with `aria-expanded`.
+
+## Carried for AR-G (Sharon's condition)
+
+«Hasil di sini tidak menerbitkan sertifikat.» is drawn **only from the sitting's structural kind** (practice, mapping, quick), never from a review outcome, an evidence-class override or a set-aside (L-134). A sitting set aside reads exactly as today.
 
 ## Vocabulary: the register (one list for the team)
 
