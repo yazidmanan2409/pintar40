@@ -1627,3 +1627,174 @@ Full pace resumes on the owner's morning.
   - I-roadmap (Rev 3.4 and direction marked PROPOSED, «presence on main is not approval»);
   - B-governance §2a.
 - **Consolidation branch:** claude/kb-consolidation-7dec, from main 49399e9d.
+
+### 7 Dec 10:15Z: Sharon: AR-D2 MET in code; conditions before FINAL. Second Eye: one grant observation
+
+- **Sharon (09be3270):** AR-D2 at b666f199 is MET in code, with no finding. Her conditions before FINAL:
+  1. #55 merges first. A later-stamped migration is never applied before 20270130100000.
+  2. ar-d2 merges main in with no rewrite, and its count pins move to 325.
+  3. Daisy runs periksa-kata, answers her 3 word questions and gives PASS.
+  4. Z-UX renders the class evidence page on a stack whose siap log shows «digests ok».
+  5. ci and journeys are green on the frozen sha.
+  6. Bob's S8 BEFORE and AFTER: 97 rows identical; the element gains its six keys; null-objective count 0; both calculators' grants all false.
+- **Sharon on #55:** the move to 022ebac7 is accepted for her FINAL from ci 47791661023 and journeys 47792595329. She records the count pin as her miss in the build read.
+- **Second Eye (OBSERVATION, outside #55's scope, not acted on):** a further learner read in the same family as the three functions carries an explicit service_role grant. It goes to Sharon to place, in a later sweep or none. **It is not added to 4.1 scope without her rating and the owner's word.**
+- **Second Eye:** Daisy's five 04:00Z facts are answered from code, and the AR-D2 keys-landed notice is sent. This closes both items owed from the AR-D reconciliation.
+
+### 7 Dec 10:20Z: Daisy: #55 PASS on 022ebac7; AR-D2 words checked, one reword
+
+- **#55 at 022ebac7:** §2 presentation PASS (ls-remote at 09:48Z; the delta is test-only).
+- **#54:** her PASS on 78631a90 stands.
+- **AR-D2 at b666f199:**
+  - ard2-harapan gives SAMA 14/14 in ID and EN; kata-terlarang has 0 hits;
+  - Second Eye's four questions are answered (lane-daisy 36af15b3);
+  - Q1 needs a reword: on /bukti the parts are learning objectives, so a new key, mengajar.bukti.bagian_banyak_tes, replaces «Topik ini». This is within AR-D2's approved scope;
+  - her AR-D2 PASS waits for the frozen head with that key, her word check re-run on it, and Z-UX's walk of that exact sha.
+
+### 7 Dec 10:02Z: PR #54 MERGED (main f0a03fd0); #55 updated to 2e5e46c0 under §2
+
+- **#54** (preflight) merged as a merge commit at 78631a90, giving main f0a03fd02e202c365a2667683fbd30b446326b99. The §2 conditions held:
+  - Sharon FINAL MET, read by her from the API (d6817f3d): ci 47787526825 19/19 jobs, journeys 47787572759 A and B;
+  - Daisy PASS on 78631a90;
+  - no workflows, CLAUDE.md or .claude touched; no migration.
+- **#55** was updated because main moved since its freeze. update-branch, with no rewrite, gives 2e5e46c038033132747aa0cb6b9b16215c91d210 (parents 022ebac7 and f0a03fd0).
+  - `git diff 022ebac7 2e5e46c0` is byte-identical to `git diff 49399e9d f0a03fd0`.
+  - The migration 20270130100000's sha256 starts ec99ecc7373e0ab5 at 4175056f, 022ebac7 and 2e5e46c0.
+  - Runs on 2e5e46c0: ci 47795454352 and journeys 47795476149. The runs on 022ebac7 are cancelled.
+  - Sharon's FINAL is requested on 2e5e46c0. Daisy is informed (delta accounted by tree equality).
+- **Rework count, #55:** 2 head moves after the freeze (the count pin, then the main update) and 3 run cycles.
+- **Lesson (OBSERVATION):** when two frozen PRs merge one after the other, the second always needs a main update and fresh runs. Next time, freeze the second only after the first merges, or accept the extra cycle knowingly.
+- **Owner informed** in today's report.
+
+### 7 Dec 10:10Z: Owner: AR-D2 acceptance needs both kinds of evidence
+
+- **Owner's words:** «the 97 unchanged staging rows establish non-regression; the deliberately mixed-test fixtures establish that the intended correction works. Both forms of evidence matter.» Freezing after #55 is confirmed. The team proceeds in the stated sequence, with preflight and the walk guards in place.
+- **AR-D2 acceptance therefore requires both:**
+  - **Non-regression:** Bob's S8 BEFORE and AFTER on staging. The 97 rows are identical, and the grants hold.
+  - **The correction works:** Z-UX's walk on the frozen sha, over fixtures built to contain:
+    - a mixed-test cell, showing no combined percentage;
+    - a second version, shown as distinct;
+    - an unidentified topic, kept unidentified;
+    - the school level pooling classes but not tests, with suppression first.
+
+    Each is rendered on the class and school readers, including the class evidence page. Second Eye's red/green tests (ARD2-D/S/A) are the unit and component level of the same proof.
+- **Measure:** the owner will compare AR-D2's avoidable failures with AR-D's, using the four counts recorded at 09:25Z.
+
+### 7 Dec 10:22Z: KB consolidation waves 2–4 in PR #56; an open question for the owner on commit trailers
+
+- **PR #56 (claude/kb-consolidation-7dec) now holds:**
+  - **wave 2, Sharon (83bdf152):** her list at 82ea766d, blob-identical, plus E-security §6. HARDENING-SERVICE-ROLE-SWEEP follows after #55.
+  - **wave 3, Pete (d6c621e4):** docs/design/ux-elevate at d7a9366e only, PROPOSAL for after 4.1.
+  - **wave 4, Daisy (194e0ae9):** the H pages and the current word records at lane-daisy 23cc1eaa, with files copied, not history.
+- **Still to come:**
+  - Sharon's last record;
+  - Second Eye's accuracy read of C, D and F, after the AR-D2 freeze;
+  - gap 2;
+  - then Sharon's KB-E verdict on the final sha.
+- **For the owner (OBSERVATION, Daisy 10:15Z):** CLAUDE.md says «No model or AI identifiers in the repository». Commit messages across the team (179 of main's last 200) carry the session's default «Co-Authored-By: Claude …» trailer, which names a model.
+  - No file content is affected.
+  - History is never rewritten, so existing trailers stay.
+  - **The open question:** does the rule cover commit trailers? If it does, every session drops the trailer from now on. Until the owner rules, practice is unchanged, except that Daisy has already stopped adding it.
+
+### 7 Dec 10:30Z: Owner ruling: no AI or model identifiers in commit messages (prospective)
+
+- **Owner's words:** «From now on, omit AI/model identification trailers from PINTAR commit messages, including `Co-Authored-By: Claude`.»
+  - The reasons: consistency, simplicity, provenance (Git already records the author and committer), and historical integrity («no justification for rewriting 179 historical commits»).
+  - The limit: the rule «should not prohibit legitimate technical references to AI providers where they are necessary… to prevent unnecessary model/session identification in PINTAR's engineering records, not erase factual technical documentation».
+  - The steps: record it in governance, clarify CLAUDE.md through the protected review process, and notify all sessions. Adopt Daisy's practice team-wide at once.
+- **Done (Bob):**
+  - ACTIVE-GOVERNANCE §3;
+  - this commit is the first without the trailers;
+  - the `Claude-Session:` line is dropped too, as session identification, and PR descriptions follow the same rule;
+  - the CLAUDE.md clarification PR is prepared for Sharon's review and the owner's merge (never delegated);
+  - all six sessions, including the gap-2 test drive, are notified.
+- **PR #56:** the owner confirms it continues through normal review without delaying Audit 79. The distinction between the approved experience rules and the draft design grammar (BLOK-DAISY and docs/design/ux-elevate are PROPOSAL) stays explicit through review and merge.
+
+### 7 Dec 10:35Z: The first full local `npm run preflight`: PASS (Z-UX, on 78631a90)
+
+- **Run:** 09:13–10:29Z, in a detached worktree after a clean npm ci, on a stack raised by siap.sh 42e4c2c8 (C2/C3, Sharon MET a39101d3).
+- **Result:** «preflight: PASS», exit 0. All 12 steps ran and passed, with no FAIL and no INFRA:
+  - lint, typecheck, build-identity, build, scan, baseline, forward-only;
+  - migrations: the forced reset, history 323 = repository;
+  - upgrade: VACUOUS, since no migration changed;
+  - suite: 1633 passed, 0 failed, 0 skipped, 1 justified local skip;
+  - plants;
+  - redcase: 11 of 11.
+  - Heartbeat: 43 READY and 2 RESET beats, none lost.
+- **Evidence:** claude/audit-79-world 58bb9257, audit/79/preflight/78631a90.md and SUMMARY.
+- **Stated limit:** the upgrade step's real path (the previous schema, then the new migration) has not been walked yet. AR-D2's migration will be its first real walk.
+- **What it shows:** the whole ci job set reproduces locally in about 76 minutes, before ci is spent. This is the release-reliability gain the owner named.
+
+### 7 Dec 10:40Z: Owner accepts the PR-description footer as a platform limitation
+
+- **Owner's words:** «accept the automatically generated footer as a platform limitation. It is accurate tool attribution, not part of PINTAR's product or repository content. No need to spend more time on it.»
+- **Effect:**
+  - Sharon's #57 condition is met.
+  - The server-appended «_Generated by [Claude Code](https://claude.ai/code)_» line in PR descriptions is accepted. The no-AI-trailer rule still governs commit messages and repository content.
+- **Owner's interest:** AR-D2 is the first real test of preflight's database upgrade coverage and of whether preflight prevents avoidable ci failures. It is measured with the four rework counts.
+
+### 7 Dec 10:45Z: Z-UX: AR-D2 fixture loaded; red on main at the data level
+
+- **Fixture:** claude/audit-79-world dc1650f3, which supersedes audit-79-world-wip.
+- **Correction found by loading it (OBSERVATION):** the grid and the school report read official evidence only, and SMP Cendekia's sittings are synthetic, so a world there could not show the fault. The precondition rule caught it.
+  - The fixture moved to the bootstrap tenant beside W18: classes 8K–8P «(dunia)», under W14's conditions (new rows only, 99-periksa's fingerprint untouched).
+  - Preconditions now read what the grid counts: cells 8K–8N have 5–6 learners, 8P is «4 of 5», and the school's KL-1 row holds 21.
+- **Red on main 49399e9d** (audit/79/tangkapan/49399e9d/ard2-merah-data):
+  - 8N mixed: one combined mean, 0.8333;
+  - KL-3 is matched to the first objective through its code;
+  - the school rows are pooled over three definitions;
+  - no version, date, test key or reason word appears.
+  - Suppression (8P) is already right on main. As a must-not, its red needs a plant.
+- **This is the positive-fixture evidence the owner asked for** (10:10Z). It holds each corrected case, and main shows each fault.
+- **Next for Z-UX:**
+  - the screen harness (ar-d2.mjs), red first on main at three widths;
+  - the guards (exit 4, AUDIT_BRANCH);
+  - the walk only on the named frozen sha.
+
+### 7 Dec 10:58Z: PR #55 MERGED (main 735eb057); staging 324, AFTER as expected
+
+- **Merge:** a merge commit at 2e5e46c0 under §2, on Sharon's FINAL (7a4f4313: ci 47795454352 19/19, journeys 47795476149 A and B) and Daisy's PASS carried by tree equality.
+  - Staging workflow 47805073262: success.
+  - Main ci 47805072913: running.
+- **BEFORE** (10:56:06Z, read-only): 323 applied; on all three functions, authenticated and service_role true; anon and PUBLIC false.
+- **AFTER** (10:58:02Z, read-only): 324 applied, latest 20270130100000. my_cycle_state, session_outcome and daftar_pengerjaan each have the ACL {postgres, authenticated}=X: authenticated TRUE; service_role, anon and PUBLIC FALSE.
+- **Next:**
+  - Sharon's staging verdict after main ci;
+  - then the service-role correction is «closed on staging».
+- **Its knowledge-base update** is in PR #56 (Sharon's sweep record, E §6).
+- **AR-D2:** Second Eye now merges main in, moves the count to 325 and runs the full preflight. AR-D2's migration is the first real walk of the upgrade step.
+
+### 7 Dec 11:18Z: AR-D2: main merged locally; the upgrade step's first real walk PASSES
+
+- **Merge (Second Eye, local, not pushed):** 63b91e6b, with main 735eb057 merged in and no rewrite.
+  - The conflicts were additive: 1662 unique ids; both «MOVED TO 324» and «MOVED TO 325» are kept.
+  - No AI line in the commit message.
+- **Re-grant check:** 20270130110000 contains no GRANT, only a revoke on the two calculators from public, anon, authenticated and service_role, plus an assert.
+- **Targeted, on a 325-migration golden:** 69 passed, 0 failed.
+- **Full preflight on 63b91e6b, with a real stack (siap READY, pulls by digest):**
+  - lint, typecheck, build-identity, build, scan, baseline, forward-only: PASS;
+  - migrations: PASS, 325 = repository;
+  - **upgrade, its first real walk: PASS in 68s.**
+    - previous schema 735eb057 → db reset;
+    - migration up applied only 20270130110000;
+    - the db contract (fable01) on the upgraded database: 24/0, migrations_applied 325, tables_without_rls 0.
+  - suite, plants and redcase are running (about 113 minutes in all).
+- **Push and freeze:** the push comes only after the last line. Bob freezes after reading the head.
+
+### 7 Dec 11:22Z: Owner: «push only after preflight» is a candidate standard practice
+
+- **Owner's words:** «I particularly approve of Second Eye waiting for the final preflight result before pushing. Bob receives a verified candidate rather than a candidate still undergoing correction. If this approach continues to demonstrate better results, it should become standard engineering practice across future PINTAR versions.»
+- **Standing: PROPOSAL** (owner-endorsed in principle), with a condition: «continues to demonstrate better results».
+  - Bob reports AR-D2's four rework counts against AR-D's at close.
+  - If the result holds, Bob proposes the rule for ACTIVE-GOVERNANCE §4 and the batch checklist: a builder pushes a candidate only after a full local preflight passes; the last line is quoted with the head.
+
+### 7 Dec 11:46Z: The service-account correction is CLOSED ON STAGING (#55)
+
+- **Sharon's staging verdict** (d044beb7), read by her from the API:
+  - main ci 47805072913 on 735eb057: success, 19/19 jobs, including HSR-01..03;
+  - staging 47805073262: success;
+  - the merge tree equals the frozen head 2e5e46c0.
+- **Bob's BEFORE (10:56Z) and AFTER (10:58Z)** match the migration's own assert: all three learner reads are executable by authenticated alone.
+- **Production:** untouched at 111; it is the owner's.
+- **Knowledge base (closure condition):** PR #56 carries her sweep record (blob 7827fe9b) and E §6 «Closed on staging» (blob 332437aa), with HANDOVER refreshed.
+- **Closure:** the milestone closes when #56 merges.

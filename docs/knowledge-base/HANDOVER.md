@@ -1,13 +1,13 @@
 # HANDOVER · the current state of PINTAR
 
-**As of 7 Dec 2026, 10:10Z (Bob).** Refreshed at every completed milestone; that is a closure condition (ACTIVE-GOVERNANCE §2 and §4, owner 7 Dec). **If this date is old, read the latest entries of the plan of record** (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`) on the working branch `claude/bob-41-master-plan`. Until the next consolidation, they are work in progress.
+**As of 7 Dec 2026, 11:50Z (Bob).** Refreshed at every completed milestone; that is a closure condition (ACTIVE-GOVERNANCE §2 and §4, owner 7 Dec). **If this date is old, read the latest entries of the plan of record** (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`) on the working branch `claude/bob-41-master-plan`. Until the next consolidation, they are work in progress.
 
 ## 1 · Versions
 
 | | Where | State |
 |---|---|---|
-| **main** | `49399e9d` (PR #53, AR-D) | ci green. Code, migrations, CI and skills: always read main |
-| **staging** | `pintar-staging`, migration **323** (`20270129100000`) | AR-A to AR-D closed on staging. Synthetic data only |
+| **main** | `735eb057` (PR #55; before it PR #54 `f0a03fd0`, AR-D `49399e9d`) | ci green. Code, migrations, CI and skills: always read main |
+| **staging** | `pintar-staging`, migration **324** (`20270130100000`) | AR-A to AR-D and the service-account correction closed on staging. Synthetic data only |
 | **production** | `pintar-prod`, migration **111** | **Untouched.** It holds no real results (aggregate count, 7 Dec). Every promotion needs the owner's separate authorisation; gate PR-22 is open |
 
 ## 2 · Active work (Audit 79 Part I)
@@ -15,13 +15,14 @@
 - **Closed on staging since 1 Dec:**
   - **AR-C**, the result in force and the retake (main `2fb7a377`, staging 322);
   - **AR-D**, «Menunggu Anda», one count of every decision a person owns (main `49399e9d`, staging 323). The two-step route to «Siapa» was accepted by Bob on a measured condition.
-- **In flight** (delegated merges under ACTIVE-GOVERNANCE §2):
-  - **PR #54**, `npm run preflight` (frozen at `78631a90`): one command mirrors every ci.yml job locally.
-  - **PR #55**, the service-account correction (re-frozen at `022ebac7`): migration 20270130100000 revokes service_role from three learner functions.
+- **Merged 7 Dec** (delegated, ACTIVE-GOVERNANCE §2):
+  - **PR #54**, `npm run preflight`: one command mirrors every ci.yml job locally. Its first full run passed: 1633 tests, 12 of 12 steps.
+  - **PR #55**, the service-account correction: migration 20270130100000 revokes service_role from three learner functions. Closed on staging (Sharon, 11:41Z).
+- **Awaiting the owner's merge:** PR #57, the CLAUDE.md clarification that commit messages carry no AI or model identification (owner ruling, 7 Dec).
 - **AR-D2**, the /pimpinan grid integrity (owner option A, 7 Dec):
-  - built on `ar79/ar-d2` (`b666f199`), migration 20270130110000;
+  - built on `ar79/ar-d2`, migration 20270130110000. The upgrade step's first real walk passed (previous schema, then this migration; the db contract holds);
   - the rules: mixed-test cells never show a combined percentage; versions and periods are distinguishable; an unidentified topic stays unidentified; school-level figures pool across classes but never across tests; privacy suppression comes first;
-  - next: Sharon's review, Daisy's words, Z-UX's fixture and walk guards, freeze, walk, merge after #55.
+  - next: the full preflight finishes, then freeze, Z-UX's walk over the deliberately mixed fixtures, Daisy, ci and journeys, Sharon FINAL, merge, and staging S8 BEFORE and AFTER.
 - **Then:**
   - AR-E (ARE-K01 first), AR-F, AR-G, AR-H (`docs/post-4.1/AUDIT-79-AR79-PLAN.md`);
   - Audit 79 Part II;
@@ -49,7 +50,7 @@
   9. staging AFTER and Sharon's verdict;
   10. the owner informed;
   11. **the knowledge base made current.**
-- **Local evidence:** `npm run preflight` (after #54) and `scripts/dev/siap.sh`. siap.sh pulls images by the lock's digest and verifies them against the lock (C2/C3).
+- **Local evidence:** `npm run preflight` and `scripts/dev/siap.sh`. siap.sh pulls images by the lock's digest and verifies them against the lock (C2/C3).
   - Local database results from a run whose log shows «digests ok» may be cited on the pinned stack, with the log attached.
   - They never stand in for ci.
 

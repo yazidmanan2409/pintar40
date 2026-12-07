@@ -129,3 +129,51 @@ Production stays the owner's.
 PR #55's head moved to 022ebac760e53f36a69a95ec543a01c4ffad935d («the migration count moved to 324»). The delta is `selftest/experience.test.ts` only (+5 −2): the two migration-count pins move 323 → 324, with the reason in a comment. `supabase/` shows no diff, and nothing is relaxed.
 
 Runs 47787530549 (ci) and 47787577409 (journeys) on 4175056f were cancelled, and I do not count them. My FINAL is read on 022ebac7: ci 47791661023 and journeys 47792595329. Could reasonably have been anticipated: yes (my miss; see CLASS-GRID-VERSION-RESPONSE.md, AR-D2 build read).
+
+---
+
+## FINAL: PR #55 on 2e5e46c0 (2026-12-07 ~10:45Z)
+
+Frozen head 2e5e46c038033132747aa0cb6b9b16215c91d210 (PR #55, ar79/service-role into main). Its parents are 022ebac7 and main f0a03fd0: main was merged in under §2 after #54 merged, with no rewrite.
+
+**The delta, accounted for by me:**
+- sha256 of `diff(f0a03fd0, 2e5e46c0)` equals sha256 of `diff(49399e9d, 022ebac7)`: d1498086…. The change set is unchanged at 7 files.
+- `diff(022ebac7, 2e5e46c0)` is exactly #54's change.
+- The migration 20270130100000 has sha256 ec99ecc7373e0ab5… at 4175056f, 022ebac7 and 2e5e46c0 alike.
+
+**Read from the API by me:**
+- **ci 47795454352** (pull_request, attempt 1, head 2e5e46c0): **success**. 19 of 19 jobs succeeded, including «selftest contract (strict, local stack)», where HSR-01..03, ARC-C102 and ARC-C405 run, and the verdict job. 21 of 21 check runs on the head succeeded.
+- **journeys 47795476149** (attempt 1, head 2e5e46c0): **success**, jobs A and B.
+- Not counted: ci 47787530549 and journeys 47787577409 on 4175056f, and ci 47791661023 and journeys 47792595329 on 022ebac7. All four were cancelled by head moves.
+- **PR #55:** open at 2e5e46c0, mergeable, state clean. The files are the migration plus six under `selftest/`; nothing under `.github/workflows`, CLAUDE.md or `.claude`.
+- Daisy's PASS is in (09:48Z, per Bob).
+
+**FINAL: #55 is MET and green on the frozen head.** It is delegated under §2 (an authorisation-boundary change the owner approved, 02:36Z, conditions 02:55Z).
+
+**What remains before it counts as closed:**
+1. Bob's staging BEFORE on the three grants, taken before the merge. It is expected to show service_role TRUE, matching his 08:35Z read.
+2. After the merge, his read-only AFTER, with the expected result for each of `my_cycle_state(uuid)`, `session_outcome(uuid)` and `daftar_pengerjaan(uuid, uuid)`:
+   - authenticated TRUE;
+   - service_role, anon and PUBLIC FALSE.
+3. Main `ci` green on the merge commit.
+4. My staging verdict.
+
+Production stays the owner's.
+
+## Staging verdict: the sweep is CLOSED on staging (2026-12-07 ~11:40Z)
+
+**Merge, read from the API by me:**
+- PR #55 merged at 10:56:18Z. The merge commit is main 735eb05736ccce16f88bf535a36f24a909a08782, and its tree equals the frozen head 2e5e46c0 that I gave FINAL on (`git diff --quiet` is clean). The migration is unchanged (ec99ecc7…).
+- **Staging workflow 47805073262** (push, 735eb057): success. Its one job, «migrations, sign-in boundary, and (on request) initialisation», succeeded.
+- **Main ci 47805072913** (push, 735eb057): success. 19 of 19 jobs succeeded, including «selftest contract (strict, local stack)» (HSR-01..03) and the verdict job. 20 of 20 check runs on the merge commit succeeded.
+
+**Bob's read-only staging reads.** These are his word, and they match the migration's own DO-assert and the green staging run that applied it:
+- **BEFORE (10:56:06Z):** 323 migrations, latest 20270129100000. service_role TRUE on all three.
+- **AFTER (10:58:02Z):** 324 migrations, latest 20270130100000. For each of `daftar_pengerjaan(uuid, uuid)`, `my_cycle_state(uuid)` and `session_outcome(uuid)`:
+  - authenticated TRUE;
+  - service_role FALSE, anon FALSE, PUBLIC FALSE. PUBLIC is read through aclexplode at grantee 0.
+  - The acl is `{postgres=X/postgres, authenticated=X/postgres}`, so nothing beyond the owner and `authenticated`.
+
+The staging run applied the migration. The migration aborts if «authenticated alone» does not hold, so a green run is itself proof of the AFTER state. Bob's read agrees with it.
+
+**Verdict: the service-account sweep is CLOSED on staging.** All three learner reads are executable by `authenticated` alone. Production is the owner's, under his separate authorisation.
