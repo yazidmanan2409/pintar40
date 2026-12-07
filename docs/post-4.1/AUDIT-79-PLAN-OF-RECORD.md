@@ -1897,3 +1897,29 @@ Full pace resumes on the owner's morning.
   - Sharon's FINAL;
   - BEFORE, the merge, AFTER.
 - **Rework count, AR-D2 so far:** first freeze; 0 pushes after it.
+
+### 7 Dec 12:42Z: Owner direction: economical mode now; AR-D2 held at its freeze
+
+- **Owner's words:** «tell everyone to switch to economical mode now. AR-D2 is taking a lot longer than expected.»
+- **Effect (Bob), until 22:00Z (8 Dec 05:00 WIB):**
+  - no new batch and no new runs; only records of work already done, plus design notes; material escalations only; the driver every 4 h.
+  - **AR-D2 holds at its frozen sha 63b91e6b.** The 12:42Z «walk» is withdrawn before it starts. At 22:00Z the sequence resumes on that sha after a fresh ls-remote: walk, Daisy, «settled», PR with ci and journeys, Sharon FINAL, BEFORE, merge, AFTER.
+  - Held until 22:00Z: Second Eye's DEV-SETUP amendment and C/D/F read; Daisy's re-run, unless it was already done; Sharon's AR-D2 delta read.
+  - **Allowed as records of work already done:**
+    - Second Eye commits his 63b91e6b preflight SUMMARY to the evidence record;
+    - Sharon's KB-E FINAL on PR #56, if ready. ci 47816058783 is a success on 656dec9d (read 12:41Z). On her FINAL, I merge #56 at that sha.
+  - All five teammates were told at 12:44Z.
+- **Note for 22:00Z:** if #56 merges first, main moves. AR-D2 then needs main merged in again (no rewrite, delta accounted) and its PR runs once, on that new head. Otherwise the 12:38Z freeze stands.
+- **Sharon's gap-2 rulings** (20c5db1b, ENV-GHCR-HOSTS.md):
+  1. A preflight row that did not run but prints PASS is **an evidence-integrity defect in a safeguard, a required fix**, red first, in the scripts/dev PR:
+     - such a row prints NOT RUN or SKIPPED with its reason;
+     - the overall result is never PASS or exit 0 while a required row is NOT RUN;
+     - a test plants a shallow clone.
+     **Retroactive check owed by Bob:** which counted preflight runs came from a shallow clone.
+     - Second Eye's 63b91e6b run walked the upgrade for real: previous schema 735eb057, 68 s.
+     - Z-UX's 78631a90 run (10:35Z) read upgrade as VACUOUS.
+     - Its clone depth is to be confirmed with Z-UX at 22:00Z. ci, on full checkouts, stays the authority for every FINAL.
+  2. **The CLI's Mailpit image is unpinned on the crawl's start path:** a divergence from CI, which siap.sh already avoids (`-x mailpit` plus the pinned axllent/mailpit sink). It is **not acceptable as a known limit** for counted results.
+     - The fix: the crawl uses the same exclusion and the pinned sink.
+     - C3 must fail on any running container whose image is not in the lock, with a test.
+     - Both go in the scripts/dev PR. Neither is new 4.1 scope.
