@@ -7,7 +7,11 @@
     "deny": [
       "Bash(git push --force*)",
       "Bash(git push -f*)",
-      "Bash(gh api -X DELETE*)"
+      "Bash(git push*--force*)",
+      "Bash(git push*-f *)",
+      "Bash(git push*--delete*)",
+      "Bash(gh api -X DELETE*)",
+      "Bash(gh api*-X DELETE*)"
     ]
   }
 }
