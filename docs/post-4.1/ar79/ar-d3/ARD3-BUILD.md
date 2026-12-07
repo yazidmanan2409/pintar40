@@ -29,3 +29,20 @@ ARD3-D01..D11 and ARD3-M01 (selftest/ard3-db.test.ts, a rolled-back world, plant
 
 ## Evidence still to come
 The full preflight and the push of the final candidate wait for the safeguard PR (#59) to merge, then main merged in.
+
+## Red-first evidence (run 7 Dec, a clone of main's migrated schema, 325 migrations, this container's own PostgreSQL 16, no Supabase stack)
+Tests run against main's schema WITHOUT the migration, then against the schema WITH it (ard3_green): the tests of the db suite, D01-D12 and M01.
+| Test | main (before) | with the migration (after) |
+|---|---|---|
+| D01 chapter row on two tests | RED: the mixed chapter shows a mean of 1 | green |
+| D02 below the minimum says nothing new | RED (the plant text does not exist on main) | green |
+| D04 Pemahaman | RED: a mixed chapter draws a figure | green |
+| D05 Kenaikan (class) | RED: two post tests draw a gain | green |
+| D06 ad-hoc reaches no cell | RED: the ad-hoc sitting reached the chapter | green |
+| D09 mixed + clean chapter | RED: the mixed chapter is not withheld | green |
+| D10 school Kenaikan | RED: 1 pre + 2 post and 2 pre + 1 post draw a figure | green |
+| D11 the helper | RED: the helper does not exist | green |
+| D12 kenaikan_awal_akhir called directly as the class's teacher | **RED: one row is answered and class.net_gain reads 'ok' for a mixed class (the pair's means leak on main)** | green: zero rows, status 'below_minimum' |
+| D03 single-test byte-identity, D07 grants, D08 the gate's text, M01 the observation | pass on both: they are guards, not red-first | pass |
+The page tests (A01-A05) read the working tree, so their red-first is by their plants (the same component with the AR-D3 change removed), not by main.
+D08 reads the function's definition text only; the direct call is D12.
