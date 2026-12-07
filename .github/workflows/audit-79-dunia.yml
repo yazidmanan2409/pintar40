@@ -2,18 +2,13 @@
 #
 # A HARNESS run, not a gate and not a required check: it proves each journey runs from a reset to its last screen and
 # keeps the captures (screens, data reads) as an artifact for Second Eye to reproduce and Daisy to judge.
-# It runs only on this branch (claude/audit-79-world), only when the world, the captures or this file change.
+# It runs ONLY ON DEMAND (workflow_dispatch; owner, 7 Dec 2026): evidence pushes to this branch start no run, and walks
+# are dispatched deliberately when they are needed.
 # Local stack on the runner, synthetic data only: nothing here reaches staging or production, and no credential is used.
 
 name: audit-79 · synthetic world and journey captures
 
 on:
-  push:
-    branches: [claude/audit-79-world]
-    paths:
-      - audit/dunia/**
-      - audit/perjalanan/**
-      - .github/workflows/audit-79-dunia.yml
   # AR-A (Bob 22:14Z; Sharon's five checks, 22:16Z): a manual run may walk the harness of THIS branch against another
   # product: a branch or a full sha (main, or Second Eye's frozen AR-A). Empty = today's behaviour (this branch's own
   # product). The input reaches the shell only through env:, is validated before use, and is used only as checkout's ref.
