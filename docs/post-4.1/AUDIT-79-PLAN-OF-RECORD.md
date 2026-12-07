@@ -1982,3 +1982,35 @@ Full pace resumes on the owner's morning.
   - Red first: PFL-01..04 fail on main's scripts and pass with the change; F06-S04 is green.
   - Limit: the upgrade row's shallow case has no hermetic test, since it needs a stack.
   - Z-UX's part (siap.sh C2/C3, the walk guards, the crawl's Mailpit aligned, C3 red on an unpinned image) comes on a clean branch from main, merged into Second Eye's with no rewrite. One PR, opened only after AR-D2 merges.
+
+### 7 Dec 13:55Z: AR-D2: walk ACCEPTED; ci and journeys green on 63b91e6b
+
+- **Z-UX's walk: ACCEPTED** (claude/audit-79-world 45e084dd; audit/79/tangkapan/63b91e6b/AR-D2-WALK.md).
+  - ID and EN, at 1280, 390 and 320.
+  - AUDIT_SHA and AUDIT_BRANCH named; Remote head SAME at start and end (13:40:47Z → 13:50:29Z); siap «digests ok» (6 containers).
+  - 24/24 steps; ID 123/0, EN 120/0; exit 0.
+  - **Red first on main 735eb057:** 54 of 123 red. 8V's mixed cell draws «83%»; the school list pools three tests; no versions or dates; KL-3 aligns to its first objective.
+  - Plants: 12/12.
+  - The owner's four rules (10:10Z) were each seen on screen: the mixed cell with no figure; the versions told apart and dated; the unidentified topic kept unidentified; the school pooling classes, never tests, with suppression first.
+  - **Honest history:** one EN run was VOID (11 steps stopped, exit 4; a harness sign-in race, fixed in 6769cdf1). It is kept.
+- **Runs on 63b91e6b, read by Bob from the API:**
+  - ci 47825933587: success, 19/19 jobs;
+  - journeys 47825927447: success, A and B.
+- **Sharon's retroactive check, closed:**
+  - Z-UX's 78631a90 run was on a shallow clone, but it resolved its base 49399e9d and 0 migrations changed after it, so VACUOUS was true.
+  - Second Eye's four runs were evaluated for real.
+- **Observations** (Z-UX; none turned an assertion red):
+  - **O1:** /bukti's chapter «Pemahaman 83%» and «Kenaikan» for 8V mean all six learners across v1 and v2: a combined percentage over two tests, one level above the topic cell. Main draws the same; staging has no mixed class.
+    **Placement (Bob):** not an AR-D2 blocker. The approved scope is the topic grid and the school list, and a frozen candidate reopens only for a genuine blocker. It is recorded as a KNOWN CASE in the same fault family, for its own small follow-up batch before 4.1 closes. Sharon rates it, and the owner is told now, since it touches his condition 1.
+  - **O2:** /pimpinan «Capaian kompetensi» caps at 8 rows with no count; this is pre-existing. → AR-H (honest truncation).
+  - **O3, O4:** the unidentified topic named by its code on the teacher's pages; no date on /bukti single-test figures. → Daisy judges.
+- **Next:**
+  - Daisy's §2 on the walk;
+  - «settled»;
+  - Sharon's FINAL (O1 rating included);
+  - S8 BEFORE, the merge, AFTER.
+- **Rework count, AR-D2 so far:**
+  - pushes after the first freeze: 0;
+  - ci reds on the PR: 0;
+  - walks rejected as STALE or VOID: 1 VOID (a harness race, rerun on the same sha);
+  - review rounds before FINAL: pending.
