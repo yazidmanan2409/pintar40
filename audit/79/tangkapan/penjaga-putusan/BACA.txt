@@ -7,7 +7,7 @@ MERAH  STALE         verdict «STALE (the head of claude/audit-79-world is dc165
 MERAH  TANPA-CABANG  verdict «ACCEPTED» exit 0
 HIJAU  KONTROL       verdict «ACCEPTED» exit 0
 uji-putusan (audit/perjalanan/.paket-lama.mjs): 3 red of 4 (the control must stay green on both)
-exit 0
+exit 1   (the test's own exit: 3 red; corrected, the first record printed the exit of the sed filter after it)
 
 == the NEW paket.mjs (this commit)
 HIJAU  VOID          verdict «VOID (1 step(s) stopped: the capture is incomplete)» exit 4
@@ -15,6 +15,6 @@ HIJAU  STALE         verdict «STALE (the head of claude/audit-79-world is dc165
 HIJAU  TANPA-CABANG  verdict «STALE (AUDIT_SHA is set but AUDIT_BRANCH is not, so the head was not confirmed: set AUDIT_BRANCH and walk again): ask which head to walk» exit 4
 HIJAU  KONTROL       verdict «ACCEPTED» exit 0
 uji-putusan (audit/perjalanan/paket.mjs): 0 red of 4 (the control must stay green on both)
-exit 0
+exit 0   (the test's own exit; corrected likewise)
 
 LIMIT: proven on paket.mjs and kodeKeluar; the walks' tails (ar-d.mjs, ar-c-l166.mjs) were changed to exit with kodeKeluar(SAH_RUN) and checked with node --check, not walked end to end.
