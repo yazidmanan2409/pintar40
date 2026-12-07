@@ -52,6 +52,11 @@
 //   TWO Bob 04:16Z (fixtures ard-menunggu + ard-dua-asesmen): 8A's teacher with decisions waiting in TWO assessments: on
 //       /mengajar#berjalan the «Sedang berjalan» heading lands visible below the sticky header; the markers sum to the
 //       block's lepas+lanjut; two assessments are marked, each row opens its own «Siapa», and that page lists who waits
+//   K4  Daisy 04:45Z: a visible focus ring (outline or shadow) on a block row and on a count row in «Sedang berjalan», reached
+//       by keyboard (captures fokus-blok, fokus-baris), and every «Sedang berjalan» row at least 44 px tall
+//   STATED LIMIT (Bob 04:42Z): the plain-text case (a reader who holds the authority that counted a row but no page to
+//   open) has no seeded caller, so this walk does not assert it; it is covered at unit level (ARD-A10 over six readers,
+//   ARD-A12 renders a routeless row as plain text).
 //   K2  Daisy ARD-WALK M2: on /pimpinan «PINTAR mengusulkan, manusia memutuskan.» only under real decision cards, never
 //       right under the AR-D rows (none of these fixtures has a decision card, so it does not appear)
 //   R2  R-2 (§0a): on /mengajar and /mengajar/[8A] (the world as loaded: W9's open Uji Penguasaan in 8A), each running
@@ -382,6 +387,27 @@ for (const lebar of LEBAR) {
       tiap_siapa_memuat_yang_menunggu: siapa.length > 0 && siapa.every((x) => x.ke_siapa && x.nama_tampil.length > 0 && x.keadaan_menunggu) && semuaNama,
     });
     data("jangkar", JSON.stringify(jangkar)); data("siapa", JSON.stringify(siapa));
+    // Daisy 04:45Z: the visible focus ring on one block row and one count row (reached by keyboard, so :focus-visible
+    // applies), and the touch size of the running rows
+    await buka(j, "/mengajar");
+    const cincin = async (selektor, nm) => {
+      await j.page.locator(selektor).first().focus();
+      await j.page.keyboard.press("Shift+Tab"); await j.page.keyboard.press("Tab");
+      await foto(`fokus-${nm}`);
+      return j.page.evaluate((sel) => {
+        const e = document.querySelector(sel);
+        if (!e || document.activeElement !== e) return { fokus: false };
+        const c = getComputedStyle(e);
+        const garis = c.outlineStyle !== "none" && parseFloat(c.outlineWidth) > 0;
+        const bayangan = !!c.boxShadow && c.boxShadow !== "none";
+        return { fokus: true, terlihat: garis || bayangan, outline: `${c.outlineStyle} ${c.outlineWidth} ${c.outlineColor}`, bayangan: c.boxShadow.slice(0, 80), tinggi: Math.round(e.getBoundingClientRect().height) };
+      }, selektor);
+    };
+    const fBlok = await cincin("main [data-menunggu-anda] a", "blok");
+    const fHitung = await cincin("main #berjalan a.pin-row:has([data-menunggu-baris])", "baris");
+    const tinggiBaris = await j.page.$$eval("main #berjalan a.pin-row", (as) => as.map((a) => Math.round(a.getBoundingClientRect().height)));
+    P.nyatakan("K4", "/mengajar", !!fBlok.fokus && fBlok.terlihat && !!fHitung.fokus && fHitung.terlihat && tinggiBaris.length >= 4 && tinggiBaris.every((t) => t >= 44),
+      { blok: fBlok, baris_hitung: fHitung, tinggi_baris_berjalan: tinggiBaris });
     await keluar(j);
   });
   await j.selesai();
