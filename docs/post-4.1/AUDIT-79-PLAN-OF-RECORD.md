@@ -1627,3 +1627,16 @@ Full pace resumes on the owner's morning.
   - I-roadmap (Rev 3.4 and direction marked PROPOSED, «presence on main is not approval»);
   - B-governance §2a.
 - **Consolidation branch:** claude/kb-consolidation-7dec, from main 49399e9d.
+
+### 7 Dec 10:15Z: Sharon: AR-D2 MET in code; conditions before FINAL. Second Eye: one grant observation
+
+- **Sharon (09be3270):** AR-D2 at b666f199 is MET in code, with no finding. Her conditions before FINAL:
+  1. #55 merges first. A later-stamped migration is never applied before 20270130100000.
+  2. ar-d2 merges main in with no rewrite, and its count pins move to 325.
+  3. Daisy runs periksa-kata, answers her 3 word questions and gives PASS.
+  4. Z-UX renders the class evidence page on a stack whose siap log shows «digests ok».
+  5. ci and journeys are green on the frozen sha.
+  6. Bob's S8 BEFORE and AFTER: 97 rows identical; the element gains its six keys; null-objective count 0; both calculators' grants all false.
+- **Sharon on #55:** the move to 022ebac7 is accepted for her FINAL from ci 47791661023 and journeys 47792595329. She records the count pin as her miss in the build read.
+- **Second Eye (OBSERVATION, outside #55's scope, not acted on):** a further learner read in the same family as the three functions carries an explicit service_role grant. It goes to Sharon to place, in a later sweep or none. **It is not added to 4.1 scope without her rating and the owner's word.**
+- **Second Eye:** Daisy's five 04:00Z facts are answered from code, and the AR-D2 keys-landed notice is sent. This closes both items owed from the AR-D reconciliation.
