@@ -1,0 +1,226 @@
+{
+  "perjalanan": "ar-d2",
+  "nama": "AR-D2 · a figure says which test and when; a mixed one is withheld",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: kisi kelas × topik dengan dua versi, tes campuran dan kode ganda (sintetis)"
+  ],
+  "mulai": "2026-12-07T13:43:03.152Z",
+  "langkah": [
+    {
+      "id": "PRE",
+      "judul": "the world holds the cases: sittings per class, definition and version, and KL-3 on two objectives",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "per_kelas": "8S:5:1:{1} 8T:5:1:{2} 8U:5:1:{1} 8V:6:2:{1,2} 8W:4:2:{1,2}",
+        "kode_KL3_pada_tujuan": "2"
+      },
+      "tab": 0,
+      "url": "blank",
+      "ms": 116
+    },
+    {
+      "id": "G1",
+      "judul": "the head of department's grid «Penguasaan per topik» (/pimpinan): mixed, versions, unidentified, dates, small class",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-g1-pimpinan-kisi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_kisi": "Section C Mastery by topic No topic is below target in more than half the classes with a figure and a target. Each cell is that class's own «Mastery by topic» figure, against that class's target where its target can be read. Read across for a pattern; read down for one class. 8P (dunia) 5 of 5 students 8Q (dunia) 5 of 5 students 8R (dunia) 1 student so far; 5 needed. 8S (dunia) 5 of 5 students · Target 60% 8T (dunia) 5 of 5 students · Target 60% 8U (dunia) 5 of 5 students · Target 60% 8V (dunia) 6 of 6 students · Target 60% 8W (dunia) 4 students so far; 5 needed. Menjelaskan fungsi lambung. 8P (dunia) 60% finished 7 Dec 2026 8Q (dunia) 80% finished 7 Dec 2026 8R (dunia) — 8S (dunia) — 8T (dunia) — 8U (dunia) — 8V (dunia) — 8W (dunia) — Menjelaskan tempat penyerapan sari makanan. 8P (dunia) 60% finished 7 Dec 2026 8Q (dunia) 20% finished 7 Dec 2026 8R (dunia) — 8S (dunia) — 8T (dunia) — 8U (dunia) — 8V (dunia) — 8W (dunia) — Menyebutkan organ pertama pencernaan. 8P (dunia) 80% finished 7 Dec 2026 8Q (dunia) 100% finished 7 Dec 2026 8R (dunia) — 8S (dunia) — 8T (dunia) — 8U (dunia) — 8V (dunia) — 8W (dunia) — Gaya Menjelaskan pengertian dan satuan gaya. 8P (dunia) 100% finished 7 Dec 2026 8Q (dunia) 100% finished 7 Dec 2026 8R (dunia) — 8S (dunia) — 8T (dunia) — 8U (dunia) — 8V (dunia) — 8W (dunia) — Menghitung keliling persegi panjang. 8P (dunia) — 8Q (dunia) — 8R (dunia) — 8S (dunia) 80% Test A · version 1 · finished 7 Dec 2026 8T (dunia) 90% Test B · version 2 · finished 7 Dec 2026 8U (dunia) 70% Test C · version 1 · finished 7 Dec 2026 8V (dunia) More than one test More than one test. No figure. 8W (dunia) — The classes in this row sat different tests, so their figures are not compared. A test letter applies only in this row. Menghitung luas persegi panjang. 8P (dunia) — 8Q (dunia) — 8R (dunia) — 8S (dunia) 80% Test A · version 1 · finished 7 Dec 2026 8T (dunia) 100% Test B · version 2 · finished 7 Dec 2026 8U (dunia) 70% Test C · version 1 · finished 7 Dec 2026 8V (dunia) More than one test More than one test. No figure. 8W (dunia) — The classes in this row sat different tests, so their figures are not compared. A test letter applies only in this row. Topic cannot be determined yet These results are not combined with any other topic. 8S (dunia) 90% finished 7 Dec 2026 Topic cannot be determined yet These results are not combined with any other topic. 8T (dunia) 90% finished 7 Dec 2026 Topic cannot be determined yet These results are not combined with any other topic. 8U (dunia) 80% finished 7 Dec 2026 Topic cannot be determined yet These results are not combined with any other topic. 8V (dunia) More than one test More than one test. No figure. Gain 8P (dunia) — 8Q (dunia) — 8R (dunia) — 8S (dunia) -17 points 8T (dunia) -7 points 8U (dunia) -27 points 8V (dunia) -17 points 8W (dunia) — A cell marked «More than one test» shows no figure: that class sat more than one test on this topic, and the figures are not combined. The upright line in a cell: that class's target, only in classes whose target can be read; elsewhere no figure is marked as below target. An amber figure shows mastery below target. A dash means there is not enough data yet.",
+        "lebar_wadah": {
+          "clientWidth": 0,
+          "scrollWidth": 0
+        },
+        "lebar_L-pimpinan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5690
+    },
+    {
+      "id": "S1",
+      "judul": "the school (dean): «Capaian kompetensi» on /pimpinan and the school report (KomposisiSekolah)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-s1-pimpinan-sekolah",
+        "03-s1-dekan-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_sekolah_pimpinan": [
+          "Menyebutkan organ pertama pencernaan. 90% · 10 students",
+          "Menjelaskan fungsi lambung. 70% · 10 students",
+          "Menjelaskan tempat penyerapan sari makanan. 40% · 10 students",
+          "KL-3 More than one test",
+          "Menentukan beda barisan aritmetika. — · 4 students",
+          "Menentukan suku berikutnya. — · 4 students",
+          "Mengenali persamaan linear satu variabel. — · 1 students",
+          "Menghitung hasil perkalian dua bilangan satu angka. — · 3 students"
+        ],
+        "lebar_L-pimpinan-sekolah": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_sekolah_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) SCHOOL SUMMARY PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Figures calculated 7 Dec 2026, 20.43 WIB from all of this school's evidence, in every school year, up to then. ← Back to the previous page Print report Section A Competency attainment Menjelaskan tempat penyerapan sari makanan: still in the «Needs strengthening» band. 2 of 3 learning objectives are in the «Developing» or «Strong» band. Band limits: below 60% «Needs strengthening» · 60–79% «Developing» · 80% and above «Strong». Menyebutkan organ pertama pencernaan. 90% Menjelaskan fungsi lambung. 70% Menjelaskan tempat penyerapan sari makanan. 40% Needs strengthening An amber dot shows mastery in the Needs strengthening band. 7 more learning objectives are not shown because each was taken by fewer than 10 students. 1 more learning objective is not shown because a student moved class and took it again, so that student's result could be read from the school figure. 3 more learning objectives are not shown because each was tested with more than one test, so the figures are not combined. Section B Headline figures Students 39 Gain This combined figure is not shown, so that the result of a part taken by few students cannot be worked out from it. 39 students have both an Initial Mapping and a Mastery Check; at least one class has fewer than 5 such students. Required items Not enough data to show this figure yet. From Mastery Check results that hold required items, 1 student so far; 10 needed. 52 other Mastery Check results come from checks with no required item, so they are not counted, as a pass or otherwise. This figure appears once enough students have taken a Mastery Check that holds required items. Certificates issued No qualifying evidence for this figure yet. This figure appears once this school's first certificate is issued. Section C Cohort comparison Each cohort's average mastery on the same scale. A comparison of states, not a ranking. Matematika (dunia audit) · Kelas 9 (dunia audit) · TA 2026/2027 (dunia audit): not shown — fewer than 5 students. IPA (dunia audit) · Kelas 8 (dunia W18) · TA 2026/2027 (dunia audit): not shown — a class in it took a chapter with so few students that the class's result could be read from this figure. IPA (dunia audit) · Kelas 8 (dunia AR-D2) · TA 2026/2027 (dunia audit): not shown — a class in it took a chapter with so few students that the class's result could be read from this figure. Matematika (dunia audit) · Kelas 8 (dunia J2/J3) · TA 2026/2027 (dunia audit): not shown — fewer than 5 students. Section D Evidence readiness IPA: 2 of 3 classes are enough to interpret. 8R (dunia): some, not enough yet (1 of 5 students) Matematika: 4 of 9 classes are enough to interpret. 5B: none yet; 8J (dunia): none yet; 8K (dunia): some, not enough yet (1 of 5 students); 8W (dunia): some, not enough yet (4 of 5 students); 9A (dunia): some, not enough yet (3 of 5 students) Evidence that is not yet enough is not a poor result. It means PINTAR may not conclude anything yet, and the figure appears on its own once the evidence qualifies. Section E What next PINTAR shows; you decide the next step. Section D above, «Evidence readiness», names the classes whose evidence is not yet enough.",
+        "lebar_L-dekan-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 8405
+    },
+    {
+      "id": "K8V",
+      "judul": "the teacher of 8V: /mengajar/[kelas]/bukti and the class report (campur)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-k8v-bukti",
+        "05-k8v-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_K8V_bukti": "← 8V (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8V (dunia) / TA 2026/2027 (dunia audit) EVIDENCE · 8V (DUNIA) What can be concluded so far PINTAR only concludes when the official evidence is enough. Not yet enough does not mean bad — it means not yet. WHERE THINGS STAND TODAY Pemetaan Awal — Bangun Datar SUBMITTED 6 / 6 WINDOW Saturday, 5 Jun 2027 STARTED, NOT SUBMITTED YET 0 students NOT YET ATTEMPTED 0 students See the students' names · See question by question Uji Penguasaan — Bangun Datar SUBMITTED 3 / 6 WINDOW Saturday, 5 Jun 2027 STARTED, NOT SUBMITTED YET 0 students NOT YET ATTEMPTED 3 students See the students' names · See question by question · Ask to read again Uji Penguasaan — Bangun Datar SUBMITTED 3 / 6 WINDOW Saturday, 5 Jun 2027 STARTED, NOT SUBMITTED YET 0 students NOT YET ATTEMPTED 3 students See the students' names · See question by question · Ask to read again CONCLUSIONS PINTAR shows; you decide the next step. Comprehension 83% The class's average mastery on the Mastery Check. From 6 students · minimum 5 To see which topics pull this figure down, see mastery by part below. Gain -17 points The average difference in mastery before and after the lessons, counted per pair of a student and a chapter: a student who took two chapters gives two pairs. From 6 students · minimum 5 Gain shows how far the class moved, not whether the target is met. Read it with comprehension and the spread of results. Mastery by part KL-3: More than one test. This part was tested with more than one test, so the figures are not combined. Menghitung keliling persegi panjang.: More than one test. This part was tested with more than one test, so the figures are not combined. Menghitung luas persegi panjang.: More than one test. This part was tested with more than one test, so the figures are not combined. The class's average mastery on each topic. Recurring misunderstandings Not enough data to show this figure yet. Spread of Mastery Check results Strong 4 Developing 2 PINTAR's fixed bands: 80% and above, 60–79%, and below 60% or a required item not yet right. Not the school's mastery threshold, and they do not decide certificates. 6 students in this class · 6 have taken the Mastery Check · 0 have not taken it yet Who is in the Needs strengthening band: see the students' names (class summary, section E). Not shown here: item quality signals and integrity signals. Both are reviewed by the Head of department, not the teacher. The class's answers to each question are under «Lihat per soal». Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-K8V-bukti": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_K8V_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8V (dunia) / TA 2026/2027 (dunia audit) CLASS SUMMARY 8V (dunia) Figures calculated 7 Dec 2026, 20.43 WIB from all of this class's evidence up to then. ← Back to the previous page Print report Section A Mastery by topic There are results for 3 topics, but none can be shown yet. 6 of 6 students are in the «Strong» or «Developing» band; 0 need strengthening. Class Comprehension: 83%. 0% 100% KL-3 More than one test. This topic was tested with more than one test, so the figures are not combined. Menghitung keliling persegi panjang. More than one test. This topic was tested with more than one test, so the figures are not combined. Menghitung luas persegi panjang. More than one test. This topic was tested with more than one test, so the figures are not combined. Vertical line: the class target, 60%, set by the school on this class's Mastery Check. Section B Spread of Mastery Check results How many students sit in each result band, by their latest Mastery Check. 6 students in this class · 6 have taken the Mastery Check · 0 have not taken it yet Results of the 6 students who have taken it 4 2 Strong 4 students (67%) Developing 2 students (33%) 0% 100% Each dot is one student (6 students), coloured by their band, from their latest Mastery Check in this class. Upright lines: the band boundaries at 60% and 80%, and the class's target. PINTAR's fixed bands: 80% and above, 60–79%, and below 60% or a required item not yet right. Not the school's mastery threshold, and they do not decide certificates. Section C Gain The average difference in mastery before and after the lessons, counted per pair of a student and a chapter: a student who took two chapters gives two pairs. -17 points Calculated from 6 pairs of an Initial Mapping and a Mastery Check of the same chapter, from 6 students. Class average 100.0% → 83.3% The average Initial Mapping → the average Mastery Check, over the same students and chapters as the Gain. Section D Recurring misunderstandings Not enough data to show this figure yet. Section E Students who need strengthening This class's students in the «Needs strengthening» band, in alphabetical order. It lists what to study again; it is not a judgement of the student. No student of this class is in the «Needs strengthening» band now. Section F What next PINTAR shows; you decide the next step. In PINTAR: 8V (dunia) › «See evidence» holds each student's answer to each question.",
+        "lebar_L-K8V-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/edukator/ringkasan",
+      "ms": 7284
+    },
+    {
+      "id": "K8W",
+      "judul": "the teacher of 8W: /mengajar/[kelas]/bukti and the class report (kecil)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-k8w-bukti",
+        "07-k8w-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_K8W_bukti": "← 8W (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8W (dunia) / TA 2026/2027 (dunia audit) EVIDENCE · 8W (DUNIA) What can be concluded so far PINTAR only concludes when the official evidence is enough. Not yet enough does not mean bad — it means not yet. WHERE THINGS STAND TODAY Pemetaan Awal — Pola Bilangan SUBMITTED 4 / 4 WINDOW Saturday, 5 Jun 2027 STARTED, NOT SUBMITTED YET 0 students NOT YET ATTEMPTED 0 students See the students' names · See question by question Uji Penguasaan — Pola Bilangan SUBMITTED 2 / 4 WINDOW Saturday, 5 Jun 2027 STARTED, NOT SUBMITTED YET 0 students NOT YET ATTEMPTED 2 students See the students' names · See question by question · Ask to read again Uji Penguasaan — Pola Bilangan SUBMITTED 2 / 4 WINDOW Saturday, 5 Jun 2027 STARTED, NOT SUBMITTED YET 0 students NOT YET ATTEMPTED 2 students See the students' names · See question by question · Ask to read again CONCLUSIONS PINTAR shows; you decide the next step. Comprehension Not enough data to show this figure yet. 4 students have taken the Mastery Check; at least one chapter has been taken by fewer than 5. Gain Not enough data to show this figure yet. 4 students have both an Initial Mapping and a Mastery Check of the same chapter; at least one chapter has fewer than 5 such students. Mastery by topic Not enough data to show this figure yet. 4 students so far; 5 needed. This figure appears once enough students have finished the Mastery Check. Recurring misunderstandings Not enough data to show this figure yet. Spread of Mastery Check results Not enough data to show this figure yet. 4 students so far; 5 needed. This figure appears once enough students have finished the Mastery Check. Not enough data to show this figure yet. 4 students in this class · 4 have taken the Mastery Check · 0 have not taken it yet Not shown here: item quality signals and integrity signals. Both are reviewed by the Head of department, not the teacher. The class's answers to each question are under «Lihat per soal». Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-K8W-bukti": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_K8W_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8W (dunia) / TA 2026/2027 (dunia audit) CLASS SUMMARY 8W (dunia) Figures calculated 7 Dec 2026, 20.43 WIB from all of this class's evidence up to then. ← Back to the previous page Print report Section A Participants There is not yet enough evidence to conclude anything about 8W (dunia). Only 4 of 4 students have sat the Mastery Check. The class figures appear once at least 5 have. 4 students in this class · 4 have taken the Mastery Check · 0 have not taken it yet Section B Mastery by topic Not enough data to show this figure yet. 4 students so far; 5 needed. Section C Spread of Mastery Check results Not enough data to show this figure yet. 4 students so far; 5 needed. Section D Gain Not enough data to show this figure yet. 4 students have both an Initial Mapping and a Mastery Check of the same chapter; at least one chapter has fewer than 5 such students. Section E Recurring misunderstandings Not enough data to show this figure yet. Section F Other figures Comprehension Not enough data to show this figure yet. 4 students have taken the Mastery Check; at least one chapter has been taken by fewer than 5. Section G What next PINTAR shows; you decide the next step. In PINTAR: 8W (dunia) › «See evidence» holds each student's answer to each question. In PINTAR, the class figures appear by themselves once at least 5 students have sat the Mastery Check. Nothing needs doing now.",
+        "lebar_L-K8W-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/edukator/ringkasan",
+      "ms": 7874
+    },
+    {
+      "id": "K8S",
+      "judul": "the teacher of 8S: /mengajar/[kelas]/bukti and the class report (satu)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-k8s-bukti",
+        "09-k8s-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_K8S_bukti": "← 8S (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8S (dunia) / TA 2026/2027 (dunia audit) EVIDENCE · 8S (DUNIA) What can be concluded so far PINTAR only concludes when the official evidence is enough. Not yet enough does not mean bad — it means not yet. WHERE THINGS STAND TODAY Pemetaan Awal — Bangun Datar SUBMITTED 5 / 5 WINDOW Saturday, 5 Jun 2027 STARTED, NOT SUBMITTED YET 0 students NOT YET ATTEMPTED 0 students See the students' names · See question by question Uji Penguasaan — Bangun Datar SUBMITTED 5 / 5 WINDOW Saturday, 5 Jun 2027 STARTED, NOT SUBMITTED YET 0 students NOT YET ATTEMPTED 0 students See the students' names · See question by question · Ask to read again CONCLUSIONS PINTAR shows; you decide the next step. Comprehension 83% The class's average mastery on the Mastery Check. From 5 students · minimum 5 To see which topics pull this figure down, see mastery by part below. Gain -17 points The average difference in mastery before and after the lessons, counted per pair of a student and a chapter: a student who took two chapters gives two pairs. From 5 students · minimum 5 Gain shows how far the class moved, not whether the target is met. Read it with comprehension and the spread of results. Mastery by part Menghitung keliling persegi panjang. 80 Menghitung luas persegi panjang. 80 KL-3 90 The class's average mastery on each topic. Recurring misunderstandings Not enough data to show this figure yet. Spread of Mastery Check results Strong 4 Developing 1 PINTAR's fixed bands: 80% and above, 60–79%, and below 60% or a required item not yet right. Not the school's mastery threshold, and they do not decide certificates. 5 students in this class · 5 have taken the Mastery Check · 0 have not taken it yet Who is in the Needs strengthening band: see the students' names (class summary, section E). Not shown here: item quality signals and integrity signals. Both are reviewed by the Head of department, not the teacher. The class's answers to each question are under «Lihat per soal». Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-K8S-bukti": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_K8S_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8S (dunia) / TA 2026/2027 (dunia audit) CLASS SUMMARY 8S (dunia) Figures calculated 7 Dec 2026, 20.43 WIB from all of this class's evidence up to then. ← Back to the previous page Print report Section A Mastery by topic Every topic has reached the 60% target. 5 of 5 students are in the «Strong» or «Developing» band; 0 need strengthening. Class Comprehension: 83%. 0% 100% Menghitung keliling persegi panjang. 80% Menghitung luas persegi panjang. 80% KL-3 90% Vertical line: the class target, 60%, set by the school on this class's Mastery Check. Section B Spread of Mastery Check results How many students sit in each result band, by their latest Mastery Check. 5 students in this class · 5 have taken the Mastery Check · 0 have not taken it yet Results of the 5 students who have taken it 4 1 Strong 4 students (80%) Developing 1 student (20%) 0% 100% Each dot is one student (5 students), coloured by their band, from their latest Mastery Check in this class. Upright lines: the band boundaries at 60% and 80%, and the class's target. PINTAR's fixed bands: 80% and above, 60–79%, and below 60% or a required item not yet right. Not the school's mastery threshold, and they do not decide certificates. Section C Gain The average difference in mastery before and after the lessons, counted per pair of a student and a chapter: a student who took two chapters gives two pairs. -17 points Calculated from 5 pairs of an Initial Mapping and a Mastery Check of the same chapter, from 5 students. Class average 100.0% → 83.3% The average Initial Mapping → the average Mastery Check, over the same students and chapters as the Gain. Section D Recurring misunderstandings Not enough data to show this figure yet. Section E Students who need strengthening This class's students in the «Needs strengthening» band, in alphabetical order. It lists what to study again; it is not a judgement of the student. No student of this class is in the «Needs strengthening» band now. Section F What next PINTAR shows; you decide the next step. In PINTAR: 8S (dunia) › «See evidence» holds each student's answer to each question.",
+        "lebar_L-K8S-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/edukator/ringkasan",
+      "ms": 20537
+    },
+    {
+      "id": "K8T",
+      "judul": "the teacher of 8T: /mengajar/[kelas]/bukti and the class report (satu)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "10-k8t-bukti",
+        "11-k8t-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_K8T_bukti": "← 8T (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8T (dunia) / TA 2026/2027 (dunia audit) EVIDENCE · 8T (DUNIA) What can be concluded so far PINTAR only concludes when the official evidence is enough. Not yet enough does not mean bad — it means not yet. WHERE THINGS STAND TODAY Pemetaan Awal — Bangun Datar SUBMITTED 5 / 5 WINDOW Saturday, 5 Jun 2027 STARTED, NOT SUBMITTED YET 0 students NOT YET ATTEMPTED 0 students See the students' names · See question by question Uji Penguasaan — Bangun Datar SUBMITTED 5 / 5 WINDOW Saturday, 5 Jun 2027 STARTED, NOT SUBMITTED YET 0 students NOT YET ATTEMPTED 0 students See the students' names · See question by question · Ask to read again CONCLUSIONS PINTAR shows; you decide the next step. Comprehension 93% The class's average mastery on the Mastery Check. From 5 students · minimum 5 To see which topics pull this figure down, see mastery by part below. Gain -7 points The average difference in mastery before and after the lessons, counted per pair of a student and a chapter: a student who took two chapters gives two pairs. From 5 students · minimum 5 Gain shows how far the class moved, not whether the target is met. Read it with comprehension and the spread of results. Mastery by part KL-3 90 Menghitung keliling persegi panjang. 90 Menghitung luas persegi panjang. 100 The class's average mastery on each topic. Recurring misunderstandings Not enough data to show this figure yet. Spread of Mastery Check results Strong 5 PINTAR's fixed bands: 80% and above, 60–79%, and below 60% or a required item not yet right. Not the school's mastery threshold, and they do not decide certificates. 5 students in this class · 5 have taken the Mastery Check · 0 have not taken it yet Who is in the Needs strengthening band: see the students' names (class summary, section E). Not shown here: item quality signals and integrity signals. Both are reviewed by the Head of department, not the teacher. The class's answers to each question are under «Lihat per soal». Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-K8T-bukti": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_K8T_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8T (dunia) / TA 2026/2027 (dunia audit) CLASS SUMMARY 8T (dunia) Figures calculated 7 Dec 2026, 20.44 WIB from all of this class's evidence up to then. ← Back to the previous page Print report Section A Mastery by topic Every topic has reached the 60% target. 5 of 5 students are in the «Strong» or «Developing» band; 0 need strengthening. Class Comprehension: 93%. 0% 100% KL-3 90% Menghitung keliling persegi panjang. 90% Menghitung luas persegi panjang. 100% Vertical line: the class target, 60%, set by the school on this class's Mastery Check. Section B Spread of Mastery Check results How many students sit in each result band, by their latest Mastery Check. 5 students in this class · 5 have taken the Mastery Check · 0 have not taken it yet Results of the 5 students who have taken it 5 Strong 5 students (100%) 0% 100% Each dot is one student (5 students), coloured by their band, from their latest Mastery Check in this class. Upright lines: the band boundaries at 60% and 80%, and the class's target. PINTAR's fixed bands: 80% and above, 60–79%, and below 60% or a required item not yet right. Not the school's mastery threshold, and they do not decide certificates. Section C Gain The average difference in mastery before and after the lessons, counted per pair of a student and a chapter: a student who took two chapters gives two pairs. -7 points Calculated from 5 pairs of an Initial Mapping and a Mastery Check of the same chapter, from 5 students. Class average 100.0% → 93.3% The average Initial Mapping → the average Mastery Check, over the same students and chapters as the Gain. Section D Recurring misunderstandings Not enough data to show this figure yet. Section E Students who need strengthening This class's students in the «Needs strengthening» band, in alphabetical order. It lists what to study again; it is not a judgement of the student. No student of this class is in the «Needs strengthening» band now. Section F What next PINTAR shows; you decide the next step. In PINTAR: 8T (dunia) › «See evidence» holds each student's answer to each question.",
+        "lebar_L-K8T-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/edukator/ringkasan",
+      "ms": 20719
+    },
+    {
+      "id": "K8U",
+      "judul": "the teacher of 8U: /mengajar/[kelas]/bukti and the class report (satu)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-k8u-bukti",
+        "13-k8u-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_K8U_bukti": "← 8U (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8U (dunia) / TA 2026/2027 (dunia audit) EVIDENCE · 8U (DUNIA) What can be concluded so far PINTAR only concludes when the official evidence is enough. Not yet enough does not mean bad — it means not yet. WHERE THINGS STAND TODAY Pemetaan Awal — Bangun Datar SUBMITTED 5 / 5 WINDOW Saturday, 5 Jun 2027 STARTED, NOT SUBMITTED YET 0 students NOT YET ATTEMPTED 0 students See the students' names · See question by question Uji Modul — Bangun Datar SUBMITTED 5 / 5 WINDOW Saturday, 5 Jun 2027 STARTED, NOT SUBMITTED YET 0 students NOT YET ATTEMPTED 0 students See the students' names · See question by question · Ask to read again CONCLUSIONS PINTAR shows; you decide the next step. Comprehension 73% The class's average mastery on the Mastery Check. From 5 students · minimum 5 To see which topics pull this figure down, see mastery by part below. Gain -27 points The average difference in mastery before and after the lessons, counted per pair of a student and a chapter: a student who took two chapters gives two pairs. From 5 students · minimum 5 Gain shows how far the class moved, not whether the target is met. Read it with comprehension and the spread of results. Mastery by part Menghitung keliling persegi panjang. 70 Menghitung luas persegi panjang. 70 KL-3 80 The class's average mastery on each topic. Recurring misunderstandings Not enough data to show this figure yet. Spread of Mastery Check results Strong 2 Developing 2 Needs strengthening 1 PINTAR's fixed bands: 80% and above, 60–79%, and below 60% or a required item not yet right. Not the school's mastery threshold, and they do not decide certificates. 5 students in this class · 5 have taken the Mastery Check · 0 have not taken it yet Who is in the Needs strengthening band: see the students' names (class summary, section E). Not shown here: item quality signals and integrity signals. Both are reviewed by the Head of department, not the teacher. The class's answers to each question are under «Lihat per soal». Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-K8U-bukti": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_K8U_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8U (dunia) / TA 2026/2027 (dunia audit) CLASS SUMMARY 8U (dunia) Figures calculated 7 Dec 2026, 20.44 WIB from all of this class's evidence up to then. ← Back to the previous page Print report Section A Mastery by topic Every topic has reached the 60% target. 4 of 5 students are in the «Strong» or «Developing» band; 1 need strengthening. Class Comprehension: 73%. 0% 100% Menghitung keliling persegi panjang. 70% Menghitung luas persegi panjang. 70% KL-3 80% Vertical line: the class target, 60%, set by the school on this class's Mastery Check. Section B Spread of Mastery Check results How many students sit in each result band, by their latest Mastery Check. 5 students in this class · 5 have taken the Mastery Check · 0 have not taken it yet Results of the 5 students who have taken it 2 2 1 Strong 2 students (40%) Developing 2 students (40%) Needs strengthening 1 student (20%) 0% 100% Each dot is one student (5 students), coloured by their band, from their latest Mastery Check in this class. Upright lines: the band boundaries at 60% and 80%, and the class's target. PINTAR's fixed bands: 80% and above, 60–79%, and below 60% or a required item not yet right. Not the school's mastery threshold, and they do not decide certificates. Section C Gain The average difference in mastery before and after the lessons, counted per pair of a student and a chapter: a student who took two chapters gives two pairs. -27 points Calculated from 5 pairs of an Initial Mapping and a Mastery Check of the same chapter, from 5 students. Class average 100.0% → 73.3% The average Initial Mapping → the average Mastery Check, over the same students and chapters as the Gain. Section D Recurring misunderstandings Not enough data to show this figure yet. Section E Students who need strengthening This class's students in the «Needs strengthening» band, in alphabetical order. It lists what to study again; it is not a judgement of the student. Kartika Sari Study again: Menghitung keliling persegi panjang and Menghitung luas persegi panjang 3 of 6 questions right Section F What next PINTAR shows; you decide the next step. In PINTAR: 8U (dunia) › «See evidence» holds each student's answer to each question. Start with the students in section E: open a name to see their results and what to study again.",
+        "lebar_L-K8U-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/edukator/ringkasan",
+      "ms": 8139
+    }
+  ],
+  "selesai": "2026-12-07T13:44:21.918Z",
+  "sampai_akhir": true
+}

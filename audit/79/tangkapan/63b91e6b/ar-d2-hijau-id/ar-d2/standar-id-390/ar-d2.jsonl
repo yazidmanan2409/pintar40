@@ -1,0 +1,41 @@
+{"id":"PRE-sidang","titik":"database","hasil":"HIJAU","dibaca":"8S:5:1:{1} 8T:5:1:{2} 8U:5:1:{1} 8V:6:2:{1,2} 8W:4:2:{1,2}","diharap":"8S:5:1:{1} 8T:5:1:{2} 8U:5:1:{1} 8V:6:2:{1,2} 8W:4:2:{1,2}","waktu":"2026-12-07T13:47:48.403Z"}
+{"id":"PRE-kode","titik":"database","hasil":"HIJAU","tujuan_dengan_kode_KL3":"2","waktu":"2026-12-07T13:47:48.404Z"}
+{"id":"R1-campur-keliling","titik":"/pimpinan 8V","hasil":"HIJAU","sel_8V":"Lebih dari satu tesLebih dari satu tes. Tidak ada angka.","baris":"Menghitung keliling persegi panjang.","waktu":"2026-12-07T13:47:53.896Z"}
+{"id":"R1-campur-luas","titik":"/pimpinan 8V","hasil":"HIJAU","sel_8V":"Lebih dari satu tesLebih dari satu tes. Tidak ada angka.","baris":"Menghitung luas persegi panjang.","waktu":"2026-12-07T13:47:53.897Z"}
+{"id":"R1-campur-tanpa-angka-gabungan","titik":"/pimpinan 8V","hasil":"HIJAU","kolom_8V":["—","—","—","—","Lebih dari satu tesLebih dari satu tes. Tidak ada angka.","Lebih dari satu tesLebih dari satu tes. Tidak ada angka.","","","","Lebih dari satu tesLebih dari satu tes. Tidak ada angka."],"waktu":"2026-12-07T13:47:53.897Z"}
+{"id":"R2-versi-keliling","titik":"/pimpinan 8S 8T 8U","hasil":"HIJAU","letters_S_T_U":["A","B","C"],"versions_S_T_U":["1","2","1"],"waktu":"2026-12-07T13:47:53.897Z"}
+{"id":"R2-urutan-kolom-keliling","titik":"/pimpinan","hasil":"HIJAU","letters_in_column_order":["A","B","C"],"figures":["80%","90%","70%"],"waktu":"2026-12-07T13:47:53.897Z"}
+{"id":"R2-versi-luas","titik":"/pimpinan 8S 8T 8U","hasil":"HIJAU","letters_S_T_U":["A","B","C"],"versions_S_T_U":["1","2","1"],"waktu":"2026-12-07T13:47:53.897Z"}
+{"id":"R2-urutan-kolom-luas","titik":"/pimpinan","hasil":"HIJAU","letters_in_column_order":["A","B","C"],"figures":["80%","100%","70%"],"waktu":"2026-12-07T13:47:53.897Z"}
+{"id":"R2-catatan","titik":"/pimpinan","hasil":"HIJAU","baris_catatan":2,"teks":"Kelas di baris ini mengerjakan tes yang berbeda, jadi angkanya tidak dibandingkan. Huruf tes hanya berlaku di baris ini.","waktu":"2026-12-07T13:47:53.897Z"}
+{"id":"R2-tanpa-peringkat","titik":"/pimpinan","hasil":"HIJAU","kata_peringkat":null,"kontrol_urut":0,"kolom":["8P (dunia)","8Q (dunia)","8R (dunia)","8S (dunia)","8T (dunia)","8U (dunia)","8V (dunia)","8W (dunia)"],"waktu":"2026-12-07T13:47:53.897Z"}
+{"id":"R2-tanggal","titik":"/pimpinan","hasil":"HIJAU","angka":17,"tanpa_tanggal":[],"hari_lokal_di_database":"07/2026","waktu":"2026-12-07T13:47:53.953Z"}
+{"id":"R3-tak-tentu-baris","titik":"/pimpinan","hasil":"HIJAU","baris_tak_tentu":4,"judul":"Topik belum dapat ditentukanHasil ini tidak digabung dengan topik lain.","waktu":"2026-12-07T13:47:53.954Z"}
+{"id":"R3-tanpa-kode","titik":"/pimpinan","hasil":"HIJAU","kode_atau_pernyataan":null,"waktu":"2026-12-07T13:47:53.954Z"}
+{"id":"R3-satu-kelas-per-baris","titik":"/pimpinan","hasil":"HIJAU","sel_terisi_per_baris":[1,1,1,1],"kolom":["8S (dunia)","8T (dunia)","8U (dunia)","8V (dunia)"],"waktu":"2026-12-07T13:47:53.954Z"}
+{"id":"R3-campur-tetap-campur","titik":"/pimpinan 8V","hasil":"HIJAU","sel_8V":["","","","Lebih dari satu tesLebih dari satu tes. Tidak ada angka."],"waktu":"2026-12-07T13:47:53.954Z"}
+{"id":"MIN-grid-8W","titik":"/pimpinan 8W","hasil":"HIJAU","kolom_8W":"8W (dunia)Sekarang 4 murid; perlu 5.","sel":["—","—","—","—","—","—","","","",""],"waktu":"2026-12-07T13:47:53.954Z"}
+{"id":"L-pimpinan","titik":"/pimpinan","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-07T13:47:53.958Z"}
+{"id":"R4-sekolah-pimpinan-campur","titik":"/pimpinan (dean)","hasil":"HIJAU","baris_KL":["KL-3 Lebih dari satu tes"],"catatan":"the list shows its first eight rows only (NilaiLaporan, before AR-D2): rows beyond them are not drawn","waktu":"2026-12-07T13:48:01.074Z"}
+{"id":"R4-sekolah-pimpinan-presedensi","titik":"/pimpinan (dean)","hasil":"HIJAU","baris_PB":["Menentukan beda barisan aritmetika. — · 4 murid","Menentukan suku berikutnya. — · 4 murid"],"waktu":"2026-12-07T13:48:01.074Z"}
+{"id":"L-pimpinan-sekolah","titik":"/pimpinan","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-07T13:48:01.076Z"}
+{"id":"R4-sekolah-ringkasan-campur","titik":"/dekan/ringkasan","hasil":"HIJAU","kalimat":"3 tujuan pembelajaran lain belum ditampilkan karena masing-masing diuji dengan lebih dari satu tes","n":"3","waktu":"2026-12-07T13:48:02.956Z"}
+{"id":"R4-sekolah-ringkasan-tanpa-angka","titik":"/dekan/ringkasan","hasil":"HIJAU","dibaca":null,"waktu":"2026-12-07T13:48:02.956Z"}
+{"id":"R4-sekolah-presedensi-hitungan","titik":"/dekan/ringkasan","hasil":"HIJAU","kurang_dari_10_murid":"7","diharap":"7 (the 4-learner topics count there, not as «more than one test»)","waktu":"2026-12-07T13:48:02.956Z"}
+{"id":"L-dekan-ringkasan","titik":"/dekan/ringkasan","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-07T13:48:02.959Z"}
+{"id":"L-K8V-bukti","titik":"/mengajar/2d4d1451-d84c-4b57-add8-d770bcd1cdc1/bukti","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-07T13:48:09.089Z"}
+{"id":"L-K8V-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-07T13:48:10.818Z"}
+{"id":"K-bukti-K8V","titik":"/mengajar/8v/bukti","hasil":"HIJAU","kalimat_campur":3,"waktu":"2026-12-07T13:48:10.819Z"}
+{"id":"K-lap-K8V","titik":"/edukator/ringkasan 8V","hasil":"HIJAU","kalimat_campur":3,"minimum":null,"waktu":"2026-12-07T13:48:10.819Z"}
+{"id":"L-K8W-bukti","titik":"/mengajar/fdbb9dc6-9096-4e58-82e4-94d6d965afce/bukti","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-07T13:48:30.273Z"}
+{"id":"L-K8W-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-07T13:48:31.944Z"}
+{"id":"K-kecil-K8W","titik":"8W bukti + ringkasan","hasil":"HIJAU","persen_di_halaman_bukti":null,"waktu":"2026-12-07T13:48:31.944Z"}
+{"id":"L-K8S-bukti","titik":"/mengajar/5a704326-5b3f-4f65-a58e-d8994de0e8c9/bukti","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-07T13:48:38.270Z"}
+{"id":"L-K8S-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-07T13:48:39.963Z"}
+{"id":"K-satu-K8S","titik":"8s bukti + ringkasan","hasil":"HIJAU","ada_angka_keliling":true,"waktu":"2026-12-07T13:48:39.963Z"}
+{"id":"L-K8T-bukti","titik":"/mengajar/94fa9c3d-3009-4515-87e9-fe537be05c2e/bukti","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-07T13:48:59.577Z"}
+{"id":"L-K8T-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-07T13:49:01.305Z"}
+{"id":"K-satu-K8T","titik":"8t bukti + ringkasan","hasil":"HIJAU","ada_angka_keliling":true,"waktu":"2026-12-07T13:49:01.305Z"}
+{"id":"L-K8U-bukti","titik":"/mengajar/997dbe48-f25d-47f7-b8dc-76afb9f2d931/bukti","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-07T13:49:08.009Z"}
+{"id":"L-K8U-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-07T13:49:09.749Z"}
+{"id":"K-satu-K8U","titik":"8u bukti + ringkasan","hasil":"HIJAU","ada_angka_keliling":true,"waktu":"2026-12-07T13:49:09.749Z"}

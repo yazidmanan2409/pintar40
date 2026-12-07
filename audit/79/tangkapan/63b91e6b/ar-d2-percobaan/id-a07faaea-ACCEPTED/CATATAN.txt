@@ -1,0 +1,1 @@
+First Indonesian run, script a07faaea: ACCEPTED (123 HIJAU, 0 MERAH, head SAME). Superseded by the run on 6769cdf1 so both languages cite one script commit; kept.

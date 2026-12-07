@@ -1,0 +1,56 @@
+EVIDENCE PACKAGE · AR-D2 walk
+Run validity: ACCEPTED
+Product commit: 63b91e6b6924dd00f66ad1031b4669325d5681b4 (siap.sh --app READY: siap: disk ok (48.6G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270130110000); siap: app ok (pid 23668 from /home/user/ard2, stamped 63b91e6b6924); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/hijau-id); READY; last migration after load 20270130110000)
+Script commit: a07faaeaecac926ea7cca1e3a5452e74513e25ac
+Run: 2026-12-07T13:32:27.982Z to 2026-12-07T13:35:52.068Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/ar-d2: 63b91e6b6924dd00f66ad1031b4669325d5681b4 at the start (2026-12-07T13:32:29.267Z), 63b91e6b6924dd00f66ad1031b4669325d5681b4 at the end (2026-12-07T13:35:51.530Z); asked 63b91e6b6924dd00f66ad1031b4669325d5681b4: SAME
+Steps: 24 REACHED, 0 STOPPED. Assertions: 123 HIJAU, 0 MERAH (3 file(s) ar-d2.jsonl).
+Visible text: 39 words_* record(s) in langkah.json. Screens: 39 PNG(s).
+Stated limit: every sitting is finished at load time, so every date is the load day: the school's local day at a midnight crossing is asserted at unit level only (ARD2 test 2c), here the day is checked against the database's local day; one school only (the bootstrap tenant); the cell rule's exact numbers (letters, versions, dates) are asserted for the three single-test classes 8S, 8T, 8U and the mixed 8V, the 4-learner 8W; the dean's /pimpinan list draws its first eight rows (NilaiLaporan, before AR-D2): KL-1 and KL-2 fall beyond them here, so the school rule is asserted on the rows drawn there and, for all three mixed objectives, on /dekan/ringkasan; the class report's 'Pemahaman' (class.chapter_mastery, per chapter release) is not a topic cell and is outside AR-D2's design; it is recorded in words_K8V_bukti, not asserted; the DOM plants (AUDIT_AR_D2_TANAM) prove each check goes red; they are never part of an evidence run; Daisy judges the words and the layout from the PNGs and the words_* records, against ARD2-KATA; this walk measures sideways scroll only (L-*)
+Files:
+  ar-d2/standar-id-1280/ar-d2.jsonl
+  ar-d2/standar-id-320/ar-d2.jsonl
+  ar-d2/standar-id-390/ar-d2.jsonl
+  ar-d2/standar-id-1280/langkah.json
+  ar-d2/standar-id-320/langkah.json
+  ar-d2/standar-id-390/langkah.json
+  ar-d2/standar-id-1280/01-g1-pimpinan-kisi.png
+  ar-d2/standar-id-1280/02-s1-pimpinan-sekolah.png
+  ar-d2/standar-id-1280/03-s1-dekan-ringkasan.png
+  ar-d2/standar-id-1280/04-k8v-bukti.png
+  ar-d2/standar-id-1280/05-k8v-ringkasan.png
+  ar-d2/standar-id-1280/06-k8w-bukti.png
+  ar-d2/standar-id-1280/07-k8w-ringkasan.png
+  ar-d2/standar-id-1280/08-k8s-bukti.png
+  ar-d2/standar-id-1280/09-k8s-ringkasan.png
+  ar-d2/standar-id-1280/10-k8t-bukti.png
+  ar-d2/standar-id-1280/11-k8t-ringkasan.png
+  ar-d2/standar-id-1280/12-k8u-bukti.png
+  ar-d2/standar-id-1280/13-k8u-ringkasan.png
+  ar-d2/standar-id-320/01-g1-pimpinan-kisi.png
+  ar-d2/standar-id-320/02-s1-pimpinan-sekolah.png
+  ar-d2/standar-id-320/03-s1-dekan-ringkasan.png
+  ar-d2/standar-id-320/04-k8v-bukti.png
+  ar-d2/standar-id-320/05-k8v-ringkasan.png
+  ar-d2/standar-id-320/06-k8w-bukti.png
+  ar-d2/standar-id-320/07-k8w-ringkasan.png
+  ar-d2/standar-id-320/08-k8s-bukti.png
+  ar-d2/standar-id-320/09-k8s-ringkasan.png
+  ar-d2/standar-id-320/10-k8t-bukti.png
+  ar-d2/standar-id-320/11-k8t-ringkasan.png
+  ar-d2/standar-id-320/12-k8u-bukti.png
+  ar-d2/standar-id-320/13-k8u-ringkasan.png
+  ar-d2/standar-id-390/01-g1-pimpinan-kisi.png
+  ar-d2/standar-id-390/02-s1-pimpinan-sekolah.png
+  ar-d2/standar-id-390/03-s1-dekan-ringkasan.png
+  ar-d2/standar-id-390/04-k8v-bukti.png
+  ar-d2/standar-id-390/05-k8v-ringkasan.png
+  ar-d2/standar-id-390/06-k8w-bukti.png
+  ar-d2/standar-id-390/07-k8w-ringkasan.png
+  ar-d2/standar-id-390/08-k8s-bukti.png
+  ar-d2/standar-id-390/09-k8s-ringkasan.png
+  ar-d2/standar-id-390/10-k8t-bukti.png
+  ar-d2/standar-id-390/11-k8t-ringkasan.png
+  ar-d2/standar-id-390/12-k8u-bukti.png
+  ar-d2/standar-id-390/13-k8u-ringkasan.png

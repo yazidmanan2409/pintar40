@@ -1,0 +1,1 @@
+First English run, script a07faaea: VOID, 11 steps stopped (3 at the sign-in field, 8 unrun). The harness's fault (the landing page's navigation raced the goto to /masuk), fixed in 6769cdf1; not a product finding. Kept.
