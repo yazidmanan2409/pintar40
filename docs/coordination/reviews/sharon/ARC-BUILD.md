@@ -1394,6 +1394,26 @@ select p.proname,
 - **L5 and L6 were not re-run on 1cc17a7a.** That's accepted: the product diff from 089831a8 to 1cc17a7a is the one `lanjut` guard, which doesn't touch the «Atur» or queue paths.
 - **Local, not counted.** Row 7's counted verdict still needs the API journeys (BD11 included) and ci green on 1cc17a7a.
 
+## AR-C FREEZE VERIFIED, and ROW 7 COUNTED: MET, on PR #51 head 1cc17a7a (2026-12-07 ~01:20Z)
+**Every figure below is read by me from the API (`gh api` REST), not from a report.**
+- **The head:** PR #51 is open, base main, **head `1cc17a7a1add5cbd2f7adece930242f0f5e36ca8`**, mergeable_state **clean**, 219 ahead of main and 0 behind (main 9927cfbf). It is the head the evidence was taken on, with no later push.
+- **ci (pull_request), run 47721509674: completed / success,** 00:18:25Z to 00:58:07Z, on that sha. **All 21 check runs on the commit are success** (`check-runs`: total 21, 0 not success).
+  - `install · lint · typecheck · build` (146310523325): success, completed 00:22:41Z. **Lint and tsc are green.**
+  - `selftest contract (strict, local stack)` (146316072103): success, 00:57:59Z. **The log reads «1610 passed, 0 failed, 0 skipped, 0 contract problem(s) → GREEN».** DR-S14 and DR-D02 both PASS in it.
+  - Both migration jobs (the upgrade path and the clean database plus seed), the guard, the baseline and the red-case jobs: success.
+- **Journeys, run 47721527993 (workflow_dispatch, «audit · end-to-end journeys (local stack)»): completed / success,** 00:18:35Z to 00:54:23Z, on that sha.
+  - **Job A** (146310049601), «every role's screens in the seeded world»: 90 steps PASS in its log, with no FAIL or BLOCKED.
+  - **Job B** (146310049205), «Gladys's path from an empty production-like database»: **`TALLY {"PASS":86}`**, no FAIL or BLOCKED.
+  - **BD11 PASS** in Chromium, Firefox and WebKit (job B installs all three).
+  - **Row 7's steps S21d, S21k, S21l, S21m and S26b: PASS** in the log.
+- **ROW 7: MET.** The red was recorded on main (80 / 3 / 3: S21d, S22b and S21k fail for the product reason, S21l and S21m blocked from S21k), and the green is now counted from the API with BD11 green. The L-166 walk, L1, L5 and L6 stay the builder's local evidence, which I accepted but do not count. Their steps run in the journeys above.
+- **Freeze verification, MET:**
+  - the head is the frozen head;
+  - **322 is unchanged at sha `086604ace5a10736ba4b210fcf984ce70851cefeb5baa46f067c25e398b8fe95`** (no supabase change since a143b3ec, checked on the 1cc17a7a diff);
+  - ci and the journeys are green on that sha, from the API.
+- **Remaining before staging:** (1) **my promotion verdict needs one more API reading on the merge commit:** ci green on it, and `staging · database and sign-in` green on the merge. (2) **At the frozen head, I recompute the shas of 319, 320, 321 and 322.** (3) Bob runs the checklist's step 0 and the BEFORE reads. (4) The merge is the owner's.
+- *Could reasonably have been anticipated:* nothing new in this section.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*

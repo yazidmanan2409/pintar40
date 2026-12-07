@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| **AR-C freeze and row 7 (counted)** | **MET** at the frozen head: ci success (21/21 checks, 1610 passed, 0 failed, lint and tsc green) and journeys success (A 90 PASS, B 86 PASS, BD11 PASS in three engines), from the API; 322 sha 086604ac unchanged. **Staging verdict pending** | PR #51 head 1cc17a7a | ARC-BUILD.md |
 | **End of day, 2 Dec** | 322 MET in code (sha 086604ac); row 7, the frozen-head CI and staging pending, in that order | ar79/ar-c a143b3ec | END-OF-DAY-2026-12-02.md |
 | AR-D design pre-review (menunggu_saya) | **APPROVED in shape** with D-1–D-6; F in AR-D; A counted but not for a suspended learner | design draft 06:38Z | ARD-PREREVIEW-CONDITIONS.md |
 | AR-D «Waiting for you»: conditions given in advance of the design | CONDITIONS (design input; pre-review to follow) | main | ARD-PREREVIEW-CONDITIONS.md |
