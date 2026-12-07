@@ -1261,3 +1261,14 @@ Today's AR-D evidence, each a behaviour fixed per page that a shared primitive w
    - Candidate: built into the row and link primitives.
 
 Approach for rationalisation (after 4.1, owner-gated): primitives first, each with its guarantee tested once in unit tests. Walks then check composition and data, not the same CSS on every page. Pete and Daisy's grammar supplies the visual and words layer; Second Eye's «Built from» supplies the component map.
+
+### 7 Dec 06:30Z: Owner direction: shared component foundation is the first priority after 4.1
+
+«Design once. Build once. Verify once. Reuse everywhere.» The design grammar and shared component architecture become the first priority of rationalisation, immediately after 4.1 and before any 4.5 build. In the owner's words: «a priority, not a backlog item … an investment in PINTAR's ability to scale reliably».
+
+Recorded in ACTIVE-GOVERNANCE (open items, rationalisation) and in Revision 3.4 draft as D34-15. Revision 3.4 itself remains a proposal.
+
+Until 4.1 closes, only non-code preparation:
+- the grammar (Pete and Daisy);
+- the «Never» lines (Sharon);
+- a «Built from» component inventory with a list of guarantees (Second Eye, between batches, read only).

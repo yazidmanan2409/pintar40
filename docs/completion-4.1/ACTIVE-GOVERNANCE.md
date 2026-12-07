@@ -157,6 +157,9 @@ Additionally:
 - **IP protection,** parked until 4.1 closes (105).
 - **Audit 79:** AR-B to AR-H (99, 111). **Part II is approved in principle**, with its scope set after Part I closes.
 - **Rationalisation milestone (54):** follows Audit 79 Part II and comes before substantive 4.5 development.
+  - **First priority within it (owner, 7 Dec):** «Design once. Build once. Verify once. Reuse everywhere.» The design grammar and a shared component architecture come first, immediately after 4.1 and before any 4.5 build, as a priority rather than a backlog item.
+  - The aim is that fundamental behaviours are guaranteed once by shared components, each tested once: anchor landing, focus visibility, tap targets and wrapping, and block presentation. The evidence is plan of record dea50629.
+  - Until 4.1 closes, only non-code preparation is allowed: the grammar (Pete and Daisy), the «Never» lines (Sharon), and a «Built from» component inventory (Second Eye, between batches). There is no product change in 4.1.
 - **R-2, retention and deletion (PR-2):** including backup retention (O11), a restore resurrecting deleted data (M-2), and its extension to support records **and to the knowledge base and operational records** (owner, 1 Dec, KB-C: covered without pre-empting the policy or legal decisions). An outstanding policy and production-readiness requirement; counsel per PRQ-3.
 - **Knowledge base and continuity (owner, 1 Dec).** Keep it comprehensive in substance and simple in structure; reuse authoritative records; no new governance layer. AR-C stays the priority.
   - **KB-A · Restricted knowledge:** a separate private GitHub repository is approved in principle. Sharon proposes:
