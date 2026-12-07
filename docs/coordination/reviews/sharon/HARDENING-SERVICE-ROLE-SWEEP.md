@@ -129,3 +129,33 @@ Production stays the owner's.
 PR #55's head moved to 022ebac760e53f36a69a95ec543a01c4ffad935d («the migration count moved to 324»). The delta is `selftest/experience.test.ts` only (+5 −2): the two migration-count pins move 323 → 324, with the reason in a comment. `supabase/` shows no diff, and nothing is relaxed.
 
 Runs 47787530549 (ci) and 47787577409 (journeys) on 4175056f were cancelled, and I do not count them. My FINAL is read on 022ebac7: ci 47791661023 and journeys 47792595329. Could reasonably have been anticipated: yes (my miss; see CLASS-GRID-VERSION-RESPONSE.md, AR-D2 build read).
+
+---
+
+## FINAL: PR #55 on 2e5e46c0 (2026-12-07 ~10:45Z)
+
+Frozen head 2e5e46c038033132747aa0cb6b9b16215c91d210 (PR #55, ar79/service-role into main). Its parents are 022ebac7 and main f0a03fd0: main was merged in under §2 after #54 merged, with no rewrite.
+
+**The delta, accounted for by me:**
+- sha256 of `diff(f0a03fd0, 2e5e46c0)` equals sha256 of `diff(49399e9d, 022ebac7)`: d1498086…. The change set is unchanged at 7 files.
+- `diff(022ebac7, 2e5e46c0)` is exactly #54's change.
+- The migration 20270130100000 has sha256 ec99ecc7373e0ab5… at 4175056f, 022ebac7 and 2e5e46c0 alike.
+
+**Read from the API by me:**
+- **ci 47795454352** (pull_request, attempt 1, head 2e5e46c0): **success**. 19 of 19 jobs succeeded, including «selftest contract (strict, local stack)», where HSR-01..03, ARC-C102 and ARC-C405 run, and the verdict job. 21 of 21 check runs on the head succeeded.
+- **journeys 47795476149** (attempt 1, head 2e5e46c0): **success**, jobs A and B.
+- Not counted: ci 47787530549 and journeys 47787577409 on 4175056f, and ci 47791661023 and journeys 47792595329 on 022ebac7. All four were cancelled by head moves.
+- **PR #55:** open at 2e5e46c0, mergeable, state clean. The files are the migration plus six under `selftest/`; nothing under `.github/workflows`, CLAUDE.md or `.claude`.
+- Daisy's PASS is in (09:48Z, per Bob).
+
+**FINAL: #55 is MET and green on the frozen head.** It is delegated under §2 (an authorisation-boundary change the owner approved, 02:36Z, conditions 02:55Z).
+
+**What remains before it counts as closed:**
+1. Bob's staging BEFORE on the three grants, taken before the merge. It is expected to show service_role TRUE, matching his 08:35Z read.
+2. After the merge, his read-only AFTER, with the expected result for each of `my_cycle_state(uuid)`, `session_outcome(uuid)` and `daftar_pengerjaan(uuid, uuid)`:
+   - authenticated TRUE;
+   - service_role, anon and PUBLIC FALSE.
+3. Main `ci` green on the merge commit.
+4. My staging verdict.
+
+Production stays the owner's.
