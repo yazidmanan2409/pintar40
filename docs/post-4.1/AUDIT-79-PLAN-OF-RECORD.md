@@ -1046,3 +1046,21 @@ Bob paces the work. The usage allowance is shared by every session.
 - **service_exec recorded for the AFTER comparison:** daftar t, hasil f, may_start t, minta t, my_cycle t, pengerjaan_saya t, percobaan_antrean f, putuskan t, session_outcome t.
 - **01:18Z: Daisy FINAL PASS on PR #51 at 1cc17a7a** (read from the API herself: ci and journeys success, 21/21 check runs; journey logs with no FAIL or BLOCKED; words 47 SAMA; layout met in full). Nothing open on AR-C. Carried: AR-D the /pimpinan table at 1280; seven AR-H items in LANJUT-DAISY (ux-1 1cc57af7). **Every §2 merge condition is now met** (Sharon FINAL, Daisy PASS, ci and journeys green, step 0 and BEFORE, no workflows, CLAUDE.md or .claude). Bob waits for Z-UX's freeze walk to finish (J3 24/0 and J4 18/0 already passed; L1–L6 running) before merging.
 - **01:37Z: AR-C MERGED: PR #51 → main 2fb7a377** (merge commit at the frozen sha 1cc17a7a; main had not moved from 9927cfbf). Merged by Bob under the delegated trial (ruling 117), every §2 condition met. **Z-UX's freeze walk ACCEPTED, no product red** (689f70bc): J3 24/0, J4 18/0, L1–L6 45/0, 78 PNGs; the siap gate READY each part; one VOID start for Docker at 00:31:43Z, recovered in about 10 s. **Next:** ci on the merge commit and `staging · database and sign-in` from the API, then Bob's AFTER read, then Sharon's staging verdict. AR-D starts on ar79/ar-d from the merge.
+
+### AR-C staging AFTER (Bob, 7 Dec ~01:45Z; staging keijhmdtsgrfvnvocfvk, read-only, counts and catalogue only)
+- `staging · database and sign-in` run **47730090780 success** on 2fb7a377 (Sharon read 319→322 applied in order). **last_migration 20270128190000; 322 migrations.** ci 47730090777 on the merge commit was still in progress.
+- **Matches Sharon's §4:**
+  - **may_start_assessment:** t/f/service t (unchanged); PASSED_IN_FORCE and lulus_berlaku present.
+  - **lulus_berlaku:** present; f/f/f; definer t. **izin_belum_dipakai:** present; f/f/f; definer t.
+  - **minta_percobaan:** t/f/**service f**; **putuskan_percobaan:** t/f/**service f**. The expected 322-G1 t → f.
+  - **percobaan_antrean:** t/f/service f (unchanged). All four of these call lulus_berlaku, as does daftar_pengerjaan.
+  - **my_cycle_state:** t/f/service t; 9 columns ending pre_in_force, post_in_force, post_percobaan_ke; reads_history t; calls_in_force_helper t.
+  - **hasil_belajar_sesi_orang:** f/f/f; calls_in_force_helper t. **sesi_berlaku:** present; f/f/f; definer f.
+  - **berlaku_murid_kelas:** t/f; definer t; calls_in_force t; asks_l134 t; excl_professional t; in_learning_context t; result_cols exact.
+  - **pengerjaan_saya:** t/f/service t; asks_l134 t; names f; has_closure_at t; has_berbatas_waktu t.
+  - **session_outcome:** t/f/service t; definer t; jsonb; asks_l134, reads_official, reads_is_synthetic and says_resmi all t.
+  - **Registry:** berlaku_murid_kelas STAFF/CAPABILITY/CAN_VIEW_LEARNER_RESULT (note 642); my_cycle_state LEARNER, only its note changed (33 → 327); session_outcome unchanged (40).
+- **Brought to Sharon, per §4 («a new function shows service_exec t without a reason»):**
+  1. **berlaku_murid_kelas service_exec t.** Migration 319 lines 218–219 revoke from public and anon only, so service_role keeps Supabase's default execute. No reason is stated in the migration.
+  2. *(a note)* daftar_pengerjaan's result now ends `…, berbatas_waktu boolean, lulus_berlaku boolean`: 322 added lulus_berlaku after 321's berbatas_waktu. Its `prosrc like '%berbatas_waktu%'` reads f although the column exists. Shown for her reading.
+- No fix applied; nothing changed on staging.
