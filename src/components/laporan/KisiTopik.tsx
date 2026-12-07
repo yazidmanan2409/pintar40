@@ -3,6 +3,7 @@ import { kalimatJumlah, type Envelope } from "@/components/bukti";
 import { nilaiMetrik } from "@/lib/nilai-metrik";
 import { persenJujur } from "@/components/laporan/KomposisiKelas";
 import { daftarKata, JudulBagian } from "@/components/laporan/tata";
+import { kalimatSelesai, susunBarisKisi, type BarisKisi, type ElemenTopik } from "@/lib/kisi-sel";
 
 /**
  * CONTOH LAPORAN 3-kadep (Daisy, «DESIGN DIRECTION APPROVED», 7 Nov): TOPICS × CLASSES, FOR A PATTERN OR ONE CLASS.
@@ -22,8 +23,12 @@ import { daftarKata, JudulBagian } from "@/components/laporan/tata";
  *
  * The lead sentence counts only: the topics below their target in more than half of the classes that have the
  * figure. Nothing is summed or averaged across classes (WP7C).
+ *
+ * AR-D2 (ARD2-DESIGN §4, src/lib/kisi-sel.ts): rows align across classes by objective_id ALONE; every figure says the
+ * day(s) it became final; a row whose figured cells differ in test or version letters them and says they are not
+ * compared; a cell behind which more than one test stands says «Lebih dari satu tes» and no figure; a topic that
+ * cannot be named is its own row in its own class's column. No ranking, no time threshold.
  */
-type Baris = { objective_id?: string | null; code?: string; competency?: string; title?: string | null; mean_score?: number | null };
 export type KolomKisi = {
   id: string; nama: string; topik: Envelope | null | undefined; target: number | null | undefined;
   /** The class's own readiness envelope's population: who is placed, who has sat. */
@@ -34,43 +39,65 @@ export type KolomKisi = {
 
 export function susunKisi(kolom: readonly KolomKisi[]) {
   const ada = kolom.filter((k) => k.topik && k.topik.status !== "not_permitted" && k.topik.status !== "unavailable");
-  const baris = new Map<string, string>();
-  // V2 (Daisy's N3): a short title never stands alone; the objective's statement goes under it
-  const pernyataan = new Map<string, string>();
-  const nilai = new Map<string, Map<string, number>>();
-  for (const k of ada) {
-    if (k.topik?.status !== "ok" || !Array.isArray(k.topik.value)) continue;
-    const isi = new Map<string, number>();
-    for (const b of k.topik.value as Baris[]) {
-      const kunci = b.objective_id ?? b.code ?? b.competency ?? "";
-      if (!kunci || typeof b.mean_score !== "number") continue;
-      // V2: the short title where it names the objective unambiguously (MC-9), else the statement
-      if (!baris.has(kunci)) baris.set(kunci, (b.title && b.title.trim() !== "" ? b.title : b.competency) ?? kunci);
-      if (!pernyataan.has(kunci) && b.title && b.title.trim() !== "" && b.competency && b.competency.trim() !== b.title.trim()) {
-        pernyataan.set(kunci, b.competency);
-      }
-      isi.set(kunci, b.mean_score);
-    }
-    nilai.set(k.id, isi);
-  }
+  const terbaca = ada.filter((k) => k.topik?.status === "ok" && Array.isArray(k.topik.value));
+  const rows: BarisKisi[] = susunBarisKisi(terbaca.map((k) => ({ id: k.id, elemen: k.topik!.value as ElemenTopik[] })));
+  // each class's figures by row: only a FIGURED cell is a value (a withheld or dash cell is never a number)
+  const nilai = new Map<string, Map<string, number>>(terbaca.map((k) => [k.id, new Map<string, number>()]));
+  for (const r of rows) for (const [id, sel] of r.sel) if (sel.jenis === "angka") nilai.get(id)?.set(r.kunci, sel.nilai);
+  const baris: Array<[string, string]> = rows.map((r) => [r.kunci, r.nama ?? ""]);
+  const pernyataan = new Map(rows.filter((r) => r.pernyataan).map((r) => [r.kunci, r.pernyataan as string]));
   const berangka = ada.filter((k) => nilai.has(k.id));
-  // a pattern: below its own target in more than half of the classes that have the figure and a target
-  const pola = [...baris.entries()].filter(([kunci]) => {
-    const ukur = berangka.filter((k) => typeof k.target === "number" && nilai.get(k.id)!.has(kunci));
-    const bawah = ukur.filter((k) => nilai.get(k.id)!.get(kunci)! < (k.target as number));
+  // a pattern: below its own target in more than half of the classes that have the figure and a target (an
+  // unidentified row lives in one class, so it is never a pattern)
+  const pola = rows.filter((r) => r.nama !== null).filter((r) => {
+    const ukur = berangka.filter((k) => typeof k.target === "number" && nilai.get(k.id)!.has(r.kunci));
+    const bawah = ukur.filter((k) => nilai.get(k.id)!.get(r.kunci)! < (k.target as number));
     return ukur.length >= 2 && bawah.length * 2 > ukur.length;
-  }).map(([, nama]) => nama);
+  }).map((r) => r.nama as string);
   // Reporting Quality Gate (9 Nov): the lead sentence may say «no topic is below target» only where it could have found
   // one: at least two classes with the figure AND a target this reader can read. A Dekan reads no class's target
   // (assessment_assignments is the authors' and assigners' read), and was told «Tidak ada topik yang di bawah target»
   // over cells that were below it.
   const bertarget = berangka.filter((k) => typeof k.target === "number").length;
-  return { kolom: ada, baris: [...baris.entries()], pernyataan, nilai, pola, berangka: berangka.length, bertarget };
+  const adaBanyakTes = rows.some((r) => [...r.sel.values()].some((x) => x.jenis === "banyak_tes"));
+  return { kolom: ada, rows, baris, pernyataan, nilai, pola, berangka: berangka.length, bertarget, adaBanyakTes };
+}
+
+/** One cell's content, the same in the table and in the stacked phone layout. */
+function IsiSel({ r, k, locale, s }: { r: BarisKisi; k: KolomKisi; locale: Locale; s: (k: string) => string }) {
+  const sel = r.sel.get(k.id);
+  if (!sel || sel.jenis === "kosong") return <>—</>;
+  // AR-D2: more than one test behind the cell, at or above the minimum: words only, no figure, no label, no dash
+  if (sel.jenis === "banyak_tes") return <span data-kisi-banyak-tes=""><span aria-hidden="true">{s("kisi.tes.banyak")}</span><span className="pin-sr">{s("kisi.tes.banyak_sr")}</span></span>;
+  // a withholding word this page does not know: never a figure
+  if (sel.jenis === "ditahan") return <span data-kisi-ditahan="">—</span>;
+  const tg = typeof k.target === "number" ? k.target : null;
+  const bawah = tg !== null && sel.nilai < tg;
+  const label = sel.label ? s("kisi.tes.label").replace("{huruf}", sel.label.huruf).replace("{n}", sel.label.versi ?? "—") : null;
+  const selesai = kalimatSelesai(sel.dari, sel.sampai, locale, (x) => s(x));
+  const keterangan = [label, selesai].filter(Boolean).join(" · ");
+  return (
+    <span className="pin-lk-sel" data-bawah={bawah ? "" : undefined}>
+      <b>{persenJujur(sel.nilai, locale, [tg])}</b>
+      <span className="pin-lk-mini" aria-hidden="true">
+        <i style={{ width: `${Math.max(0, Math.min(1, sel.nilai)) * 100}%` }} />
+        {tg !== null ? <u style={{ left: `${tg * 100}%` }} /> : null}
+      </span>
+      {bawah ? <span className="pin-sr">{` ${s("mengajar.murid1.di_bawah_target")}`}</span> : null}
+      {keterangan ? <small data-kisi-keterangan="" data-kisi-huruf={sel.label?.huruf}>{keterangan}</small> : null}
+    </span>
+  );
+}
+
+/** A row's name: its topic, or, for a topic that cannot be named, the words and their basis (never its code). */
+function NamaBaris({ r, s }: { r: BarisKisi; s: (k: string) => string }) {
+  if (r.nama === null) return <>{s("kisi.topik.belum_ditentukan")}<span className="pin-lk-pernyataan" data-kisi-tak-tentu="">{s("kisi.topik.belum_ditentukan_dasar")}</span></>;
+  return <>{r.nama}{r.pernyataan ? <span className="pin-lk-pernyataan">{r.pernyataan}</span> : null}</>;
 }
 
 export default function KisiTopik({ kolom, locale, huruf = "A" }: { kolom: readonly KolomKisi[]; locale: Locale; huruf?: string }) {
   const s = (k: string) => t(k as HleEvent, "staff", { locale });
-  const { kolom: ada, baris, pernyataan, nilai, pola, berangka, bertarget } = susunKisi(kolom);
+  const { kolom: ada, rows, nilai, pola, berangka, bertarget, adaBanyakTes } = susunKisi(kolom);
   // N4 (Daisy): the meaning line and the key say only what is drawn: every class's target, some classes', or none
   const targetSemua = bertarget > 0 && bertarget === berangka;
   const artiKunci = bertarget === 0 ? "laporan.kisi.arti_tanpa_target" : targetSemua ? "laporan.kisi.arti" : "laporan.kisi.arti_sebagian";
@@ -115,29 +142,19 @@ export default function KisiTopik({ kolom, locale, huruf = "A" }: { kolom: reado
                 </tr>
               </thead>
               <tbody>
-                {baris.map(([kunci, nama]) => (
-                  <tr key={kunci}>
-                    <th scope="row">{nama}{pernyataan.get(kunci) ? <span className="pin-lk-pernyataan">{pernyataan.get(kunci)}</span> : null}</th>
+                {rows.map((r) => [
+                  <tr key={r.kunci} data-kisi-tak-tentu={r.hanyaKelas ? "" : undefined}>
+                    <th scope="row"><NamaBaris r={r} s={s} /></th>
                     {ada.map((k) => {
-                      const v = nilai.get(k.id)?.get(kunci);
-                      if (v === undefined) return <td key={k.id} className="pin-lk-sel-kosong">—</td>;
-                      const tg = typeof k.target === "number" ? k.target : null;
-                      const bawah = tg !== null && v < tg;
-                      return (
-                        <td key={k.id}>
-                          <span className="pin-lk-sel" data-bawah={bawah ? "" : undefined}>
-                            <b>{persenJujur(v, locale, [tg])}</b>
-                            <span className="pin-lk-mini" aria-hidden="true">
-                              <i style={{ width: `${Math.max(0, Math.min(1, v)) * 100}%` }} />
-                              {tg !== null ? <u style={{ left: `${tg * 100}%` }} /> : null}
-                            </span>
-                            {bawah ? <span className="pin-sr">{` ${s("mengajar.murid1.di_bawah_target")}`}</span> : null}
-                          </span>
-                        </td>
-                      );
+                      // an unidentified topic is drawn in its own class's column only: nothing at all elsewhere
+                      if (r.hanyaKelas && r.hanyaKelas !== k.id) return <td key={k.id} data-kisi-bukan-kelas="" />;
+                      const sel = r.sel.get(k.id);
+                      return <td key={k.id} className={!sel || sel.jenis === "kosong" ? "pin-lk-sel-kosong" : undefined}><IsiSel r={r} k={k} locale={locale} s={s} /></td>;
                     })}
-                  </tr>
-                ))}
+                  </tr>,
+                  // AR-D2: once, directly after a row whose figures differ in test or version, in reading order
+                  r.catatan ? <tr key={`${r.kunci}-catatan`} data-kisi-catatan=""><td colSpan={ada.length + 1} className="pin-lk-arti">{s("kisi.tes.catatan")}</td></tr> : null,
+                ])}
               </tbody>
               {adaKenaikan ? (
                 <tfoot>
@@ -178,33 +195,21 @@ export default function KisiTopik({ kolom, locale, huruf = "A" }: { kolom: reado
               })}
             </dl>
             <ul className="pin-lk-kisi-topik">
-              {baris.map(([kunci, nama]) => (
-                <li key={kunci}>
-                  <p className="pin-lk-kisi-nama">{nama}{pernyataan.get(kunci) ? <span className="pin-lk-pernyataan">{pernyataan.get(kunci)}</span> : null}</p>
+              {rows.map((r) => (
+                <li key={r.kunci} data-kisi-tak-tentu={r.hanyaKelas ? "" : undefined}>
+                  <p className="pin-lk-kisi-nama"><NamaBaris r={r} s={s} /></p>
                   <dl>
-                    {ada.map((k) => {
-                      const v = nilai.get(k.id)?.get(kunci);
-                      const tg = typeof k.target === "number" ? k.target : null;
-                      const bawah = v !== undefined && tg !== null && v < tg;
+                    {ada.filter((k) => !r.hanyaKelas || r.hanyaKelas === k.id).map((k) => {
+                      const sel = r.sel.get(k.id);
                       return (
                         <div key={k.id}>
                           <dt>{k.nama}</dt>
-                          <dd className={v === undefined ? "pin-lk-sel-kosong" : undefined}>
-                            {v === undefined ? "—" : (
-                              <span className="pin-lk-sel" data-bawah={bawah ? "" : undefined}>
-                                <b>{persenJujur(v, locale, [tg])}</b>
-                                <span className="pin-lk-mini" aria-hidden="true">
-                                  <i style={{ width: `${Math.max(0, Math.min(1, v)) * 100}%` }} />
-                                  {tg !== null ? <u style={{ left: `${tg * 100}%` }} /> : null}
-                                </span>
-                                {bawah ? <span className="pin-sr">{` ${s("mengajar.murid1.di_bawah_target")}`}</span> : null}
-                              </span>
-                            )}
-                          </dd>
+                          <dd className={!sel || sel.jenis === "kosong" ? "pin-lk-sel-kosong" : undefined}><IsiSel r={r} k={k} locale={locale} s={s} /></dd>
                         </div>
                       );
                     })}
                   </dl>
+                  {r.catatan ? <p className="pin-lk-arti" data-kisi-catatan="">{s("kisi.tes.catatan")}</p> : null}
                 </li>
               ))}
               {adaKenaikan ? (
@@ -225,6 +230,8 @@ export default function KisiTopik({ kolom, locale, huruf = "A" }: { kolom: reado
               ) : null}
             </ul>
           </div>
+          {/* AR-D2 (Daisy 1b): once under the grid, only when a «Lebih dari satu tes» cell is drawn */}
+          {adaBanyakTes ? <p className="pin-lk-arti" data-kisi-banyak-alasan="">{s("kisi.tes.banyak_alasan")}</p> : null}
           {/* F3 (Daisy, 9 Nov): the key explains the target line and amber only where a target is drawn */}
           <p className="pin-lk-arti" data-kisi-kunci={kunciKunci}>{s(kunciKunci)}</p>
         </div>

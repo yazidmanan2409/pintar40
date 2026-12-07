@@ -28,7 +28,7 @@ import { persenJujur } from "@/components/laporan/KomposisiKelas";
  * `generate_report`, re-authorized for this reader; a figure not shown keeps its place with how far it is and what
  * makes it appear (P14); a refused figure carries no label.
  */
-type Domain = { objective_id?: string | null; code?: string; competency?: string; title?: string | null; mean_score?: number | null; learners?: number; needed?: number | null; withheld?: "learners" | "class" | "moved" | null };
+type Domain = { objective_id?: string | null; code?: string; competency?: string; title?: string | null; mean_score?: number | null; learners?: number; needed?: number | null; withheld?: "learners" | "class" | "moved" | "definitions" | null };
 type Angkatan = { cohort_node_id?: string | null; recorded?: boolean; learners?: number; needed?: number | null; mean_mastery?: number | null; withheld?: "learners" | "class" | "moved" | null };
 /** V2: a competency by its short title where it names the objective unambiguously (MC-9), else its statement. */
 const namaDomain = (d: Domain) => (d.title && d.title.trim() !== "" ? d.title : d.competency ?? "—");
@@ -117,14 +117,16 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
   // A5 (owner, 9 Nov): each withheld objective is counted under the reason its own row gives
   const minimumDomain = Number(domain.find((d) => typeof d.needed === "number")?.needed ?? 0);
   // Sharon (e8a5efb9): a third reason, a learner who moved class and re-sat; anything else unnamed counts as too few
-  const tertahanKarena = (alasan: "learners" | "class" | "moved") => domain.filter((d) => typeof d.mean_score !== "number"
-    && (alasan === "learners" ? d.withheld !== "class" && d.withheld !== "moved" : d.withheld === alasan)).length;
+  // AR-D2 (Sharon's catch, 04:16Z): 'definitions' (more than one test) is counted EXPLICITLY under its own reason, never in
+  // the «too few» bucket; the calculator decides it last ('learners', then 'class'/'moved', then 'definitions')
+  const tertahanKarena = (alasan: "learners" | "class" | "moved" | "definitions") => domain.filter((d) => typeof d.mean_score !== "number"
+    && (alasan === "learners" ? d.withheld !== "class" && d.withheld !== "moved" && d.withheld !== "definitions" : d.withheld === alasan)).length;
   // when none is shown, the reasons are «of them», never «other» objectives
   const tidakAdaTampil = !domain.some((d) => typeof d.mean_score === "number");
-  const alasanTertahan = (["learners", "class", "moved"] as const).flatMap((alasan) => {
+  const alasanTertahan = (["learners", "class", "moved", "definitions"] as const).flatMap((alasan) => {
     const n = tertahanKarena(alasan);
     if (n === 0) return [];
-    const kunci = `laporan.sekolah.ranah_tertahan${tidakAdaTampil ? "_semua" : ""}.${alasan === "class" ? "kelas" : alasan === "moved" ? "pindah" : "murid"}.${n === 1 ? "satu" : "banyak"}`;
+    const kunci = `laporan.sekolah.ranah_tertahan${tidakAdaTampil ? "_semua" : ""}.${alasan === "class" ? "kelas" : alasan === "moved" ? "pindah" : alasan === "definitions" ? "uji" : "murid"}.${n === 1 ? "satu" : "banyak"}`;
     return [s(kunci).replace("{n}", format.number(n, locale)).replace("{m}", format.number(minimumDomain, locale))];
   });
   const urut = [...domain].filter((d) => typeof d.mean_score === "number").sort((a, b) => Number(b.mean_score) - Number(a.mean_score));

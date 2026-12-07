@@ -13,6 +13,7 @@ import { judulHalaman } from "@/lib/judul-halaman";
 import { zonaSekolah } from "@/lib/zona-sekolah";
 import { supabaseServer } from "@/lib/supabase/server";
 import { labelMetrik } from "@/components/bukti/label";
+import { angkaBoleh, banyakTes } from "@/lib/kisi-sel";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/bukti");
 
@@ -107,12 +108,14 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
 
   // D-088(g), MC-4: one row per objective, named by its statement (what was learned), never by a code that two
   // chapters share; the evaluator's own order (lowest mastery first) is kept
-  type Bagian = { objective_id: string | null; code: string; competency: string; title?: string | null; mean_score: number | null; learners: number; needed?: number | null };
+  type Bagian = { objective_id: string | null; code: string; competency: string; title?: string | null; mean_score: number | null; learners: number; needed?: number | null; withheld?: string | null };
   const semuaBagian: Bagian[] =
     topik && topik.status === "ok" && Array.isArray(topik.value) ? (topik.value as Bagian[]) : [];
   // D6: a part whose own learners are under the minimum has no mean; it is counted and said, never drawn as 0
-  const bagian = semuaBagian.filter((b) => typeof b.mean_score === "number");
-  const bagianTertahan = semuaBagian.filter((b) => typeof b.mean_score !== "number");
+  const bagian = semuaBagian.filter((b) => angkaBoleh(b) !== null);
+  // AR-D2: a part withheld because more than one test stands behind it is not «fewer than {m} students»: its own line
+  const bagianBanyakTes = semuaBagian.filter((b) => banyakTes(b));
+  const bagianTertahan = semuaBagian.filter((b) => angkaBoleh(b) === null && b.withheld == null);
 
   type Keliru = { code: string; label: string; remediation: string | null; occurrences: number };
   // owner approval (9 Nov): patterns seen in fewer learners than the class minimum are no class pattern; said, never counted
@@ -178,7 +181,7 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
               number per domain; sorting them is reading what it returned, and
               naming one "worth repeating" would be a threshold no contract
               carries. The catalogue's own meaning sentence does the telling. */}
-          {topik && topik.status === "ok" && bagian.length > 0 ? (
+          {topik && topik.status === "ok" && (bagian.length > 0 || bagianBanyakTes.length > 0) ? (
             <div className="pin-metric">
               <span className="pin-ml">{s("mengajar.bukti.bagian")}</span>
               <div className="pin-readiness">
@@ -193,6 +196,11 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
                   />
                 ))}
               </div>
+              {bagianBanyakTes.map((b) => (
+                <span key={b.objective_id ?? b.code} className="pin-ms" data-bagian-banyak-tes="">
+                  {s("mengajar.bukti.bagian_banyak_tes").replace("{nama}", b.title && b.title.trim() !== "" ? b.title : b.competency)}
+                </span>
+              ))}
               {bagianTertahan.length > 0 && typeof bagianTertahan[0].needed === "number" ? (
                 <span className="pin-ms" data-bagian-tertahan="">{s("mengajar.bukti.bagian_tertahan")
                   .replace("{n}", format.number(bagianTertahan.length, locale)).replace("{m}", format.number(Number(bagianTertahan[0].needed), locale))}</span>
