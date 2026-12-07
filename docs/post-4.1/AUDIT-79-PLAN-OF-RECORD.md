@@ -1297,3 +1297,35 @@ Carried to AR-H:
 - the greeting heading's focus ring.
 
 Next: PR, ci once and journeys once on ee51e051 → Sharon reads ci → delegated merge (§2) → staging AFTER → owner informed.
+
+### 7 Dec 07:20Z: Owner direction: scheduled context renewal at each completed AR batch
+
+**Diagnosis (owner):** long sessions degrade («context rot»).
+
+**Symptoms today:**
+- a superseded commit was walked;
+- an existing CI gate was missed;
+- instructions arrived out of order;
+- requirements had to be rediscovered;
+- small tasks needed repeated corrections.
+
+Bob shows it too: the M7 placement, the colour-token decisions, «the class's Siapa». Part of the cause is coordination and tooling rather than context length.
+
+**The rule:** preserve accumulated knowledge, not accumulated conversation. Git and the plan of record are the durable truth.
+
+**First renewal:** after AR-D closes (merged, staging AFTER read, Sharon's staging verdict) and before AR-D2's build.
+
+At each completed batch:
+1. **Handover pack** by Bob, one per role, docs/coordination/handover/<role>.md, at most about two pages:
+   - role and authority;
+   - the governing rules (pointers into ACTIVE-GOVERNANCE, not copies);
+   - the standing constraints;
+   - the current task, with exact shas;
+   - evidence pointers;
+   - direct lines;
+   - known traps.
+2. **Fresh session per role**, started from its pack. The old session is archived only after the new one confirms its first task back correctly. This includes Bob.
+3. **Executable safeguards** in place of memory:
+   - the STALE guard (done);
+   - one local pre-push command that mirrors every ci.yml job, including selftest:build-identity (Second Eye);
+   - every instruction names its sha.
