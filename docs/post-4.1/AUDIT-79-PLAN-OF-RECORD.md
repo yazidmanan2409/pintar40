@@ -2381,3 +2381,18 @@ Full pace resumes on the owner's morning.
 - **For the owner, not built:** whether a key correction should refuse to move an assignment whose sittings have started. That is a new rule.
 - **Main ci 47892753619** on d6f754e4: success. **Mailpit re-run 47894084834:** success on a9b7db0c; Sharon MET; the merge is the owner's.
 - **E2:** the role `authenticated` holds table-level UPDATE on `courses`, status included, so the re-check must hold at the trigger every path passes; first red test is a direct UPDATE as an author. E2's staging BEFORE read is pending the owner's approval tonight, so E2 cannot merge before morning.
+
+### 7 Dec, 19:56Z · Sharon's labels for the six figures (record 31bc5628)
+
+| Figure | Label |
+|---|---|
+| Class comprehension and net gain (O1) | DEFECT (P4, product calls alone); fixed in AR-D3 |
+| Topic mastery | NOT A DEFECT |
+| Readiness distribution and followers | NOT A DEFECT on this evidence; v1/v4 comparability is the owner's versions-vs-ids question |
+| Cohort comparison | LATENT (P4 reaches it; not readable in the probe world); cross-chapter pooling is the owner's rule |
+| «Soal wajib» pass rate | LATENT on the definitions cause; sittings-not-learners count is a separate owner item |
+| Misconceptions | NOT A DEFECT on the definitions question; PRE_TEST and QUICK pooling is an owner item |
+| Item figures | LATENT; one read pending (do v1 and v4 items share ids after a key correction) |
+
+- **AR-D3 detection key (binding):** the mixed cell is keyed by (class, course/chapter), not (class, release), for every restated figure and the helper. Red-first test from the P4 chain; plant: key by release; control: one release unchanged.
+- **L-38:** already a departure on main (the receiving school can be shown a reason). Low severity; E5, kept whole, words chosen by the caller's side.
