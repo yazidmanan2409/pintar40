@@ -2414,3 +2414,12 @@ Full pace resumes on the owner's morning.
 - Bob resolves implementation issues within the approved scope and coordinates the team directly. Security, integrity and verification requirements are unchanged; no new process. Knowledge-base work stays paused. Sol is consulted for independent judgement when needed.
 - **Escalate only:** production changes, expenditure, material scope changes. **Report only:** completed batches, material blockers, decisions needing the owner.
 - Pending for the owner, unchanged: the Mailpit workflow merge; the staging SQL reads (approval); the key-correction rule; the cross-chapter and versions questions; PR #57; production.
+
+### 7 Dec, 22:1xZ · AR-D3 staging BEFORE (Bob, read-only, owner present to approve)
+
+- Staging keijhmdtsgrfvnvocfvk: 325 applied, latest 20270130110000. Cells: the distinct (class, institution) pairs with a finalized POST_TEST; boundary bound per call with `set_config('pintar.metric_boundary_node', <node>, true)`; catalogue 'MC-9'.
+- 22 classes, 22 institutions. Withheld (null value): class net gain 0, class comprehension 0, school net gain 0.
+- Figure fingerprints (md5 over node + value + sample [+ pairs], ordered by node): chapter `9278f096f3278bba55021d2ba0319642`, comprehension `bf5c1ad95ff4852d86beadcc7de033d3`, class net gain `572840ff521d333401a1db7c0ef6a079`, school net gain `099afd2307ef88f9bb4828a96f7a3825`.
+- Whole-envelope fingerprints: chapter `6aaf2c835114950aeb23ab2feea5b0d2`, comprehension `e854109060e4abd88a44a2dcdb54284e`, class net gain `7cd1837e10a8c30d2e6acd461975af7c`, school net gain `a6be54292f03534be7edbf11333fb4f6`.
+- Grants on the four calculators: anon false, authenticated false, service_role true.
+- **Expected AFTER:** 326 applied; the four figure fingerprints unchanged and 0 withheld (staging holds no mixed cell); grants all false, service_role included. If staging is unchanged at merge time (applied still 325, same latest), this read stands as the BEFORE.
