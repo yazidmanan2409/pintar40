@@ -176,7 +176,7 @@ The language sheet now carries Daisy's register of one meaning per element («Sa
 | Concept 04 grid | Option A, as decided by the owner for 4.1 (Bob) | Every cell carries «selesai …». A mixed row reads «Tes A · versi n» with Daisy's row note. «Lebih dari satu tes» marks a withheld cell; «—» marks a cell below the minimum. There is no class-wide date range in the column headers and no «sebanding». |
 | «Menunggu Anda» rows | As built: ink text, underlined, quiet chevron (Bob) | Redrawn this way on 02, 03, 04, 05, 07 and the block sheet. A different form would be a 4.5 «usulan». |
 | Leader footer: «tercatat» | Keep it; the sentence is true (Sharon) | Restored under «Tanpa nama», with «dan tercatat». |
-| Leader footer: «Yang tidak tampil» | Replace it; the line is false for approvers (Sharon) | Replaced with «Peta ini tidak menampilkan nama atau hasil satu murid.*» Daisy words the final line. |
+| Leader footer: «Yang tidak tampil» | Replace it; the line is false for approvers (Sharon) | Replaced with Daisy's line «Peta ini tidak menampilkan nama atau hasil satu murid.» (EN «This map shows no student's name or individual result.»). The «tercatat» sentence shows only to readers who can open a learner: heads of department and deans. |
 | Learner card label | Use the existing key | «Saran dari Uji Penguasaan» and «Baca lagi:» appear on concept 01, screens 3–4. |
 
 ## What changed after review
