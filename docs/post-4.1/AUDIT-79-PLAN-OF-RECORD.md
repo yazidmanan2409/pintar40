@@ -2014,3 +2014,16 @@ Full pace resumes on the owner's morning.
   - ci reds on the PR: 0;
   - walks rejected as STALE or VOID: 1 VOID (a harness race, rerun on the same sha);
   - review rounds before FINAL: pending.
+
+### 7 Dec 14:08Z: Placement of the scripts/dev safeguard work (Bob): walk guards and the journeys Mailpit
+
+- **Evidence:** Second Eye's 63b91e6b preflight record is now on claude/audit-79-world at 1f219770 (cherry-pick -x of 1c53cd9b, no rewrite).
+- **A: the walk guards stay on claude/audit-79-world** (Sharon MET, 98691993).
+  - paket.mjs, gerbang.mjs and audit/perjalanan/ do not exist on main. Landing them is the open «land audit/ on main» scope question, and the owner said no further scope in 4.1.
+  - The delegable scripts/dev PR holds: siap.sh C2/C3 ported onto main's siap.sh; the C3 test (an unpinned container makes C3 red); the README; and Second Eye's preflight NOT RUN fix (ar79/preflight-not-run).
+  - It opens only after AR-D2 merges.
+- **B: the journeys crawl's Mailpit is a workflow change, so it is the OWNER's merge** (§2: never delegated when .github/workflows changes).
+  - Found by Z-UX: audit-journeys.yml:96 (the crawl job) starts the stack without «-x …,mailpit», so the CLI's unpinned supabase/mailpit:v1.30.2 runs beside the pinned sink. That workflow's results are counted at every merge, so Sharon's ruling applies (20c5db1b: not acceptable as a known limit).
+  - Built on its own branch (claude/z-ux-journeys-mailpit), minimal: audit-journeys.yml only. diagnose-journeys.yml is deliberately left out: a diagnostic, not counted.
+  - Sharon reviews it, then it goes to the owner after AR-D2 merges.
+  - Until then, journeys results remain acceptable as before: ci is the authority, and the divergence is now named.
