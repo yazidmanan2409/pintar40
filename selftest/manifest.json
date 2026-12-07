@@ -8620,6 +8620,114 @@
       "id": "ARD-A08",
       "runner": "static",
       "proves": "AR-D (Daisy 23:53Z, Penguasaan per topik at 1280), red first, selftest/ard-menunggu-app.test.ts reads the source of experience.css: the topic grid's table has its own screen style, width 100%, collapsed borders and cell padding, outside any print-only block and not bound to the record's data-pd-paket, so adjacent cells no longer run together; a stylesheet without them is caught"
+    },
+    {
+      "id": "ARD2-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: a mixed cell at the minimum: union facts only, mean, test_key null, withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD2-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: one definition: below the minimum every new key is null; at it, set, test_key = the definition"
+    },
+    {
+      "id": "ARD2-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: PRECEDENCE: a 4-learner cell on two definitions says nothing new; plant: withheld decided before the minimum"
+    },
+    {
+      "id": "ARD2-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: the LOCAL day (Asia/Jakarta): 23:30Z is the next day, 03:00Z the same; plant: a UTC cast"
+    },
+    {
+      "id": "ARD2-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: the conservative limit, both calculators: 5 on one test plus 1 on another is withheld whole"
+    },
+    {
+      "id": "ARD2-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: a 5-learner cell split 3 + 2: every key and value pinned, no per-version number"
+    },
+    {
+      "id": "ARD2-D07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: one definition above the minimum: every existing key byte-identical to the unrestated function's output"
+    },
+    {
+      "id": "ARD2-D08",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: an ambiguous code (two objectives, one code) is unidentified; plant: «the first» (limit 1) again"
+    },
+    {
+      "id": "ARD2-D09",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: the shape: exactly 13 keys; test_key equal on one definition, different on two both «version 1» sharing an objective, null wherever the mean is; the seeded sittings' recorded version equals the definition's"
+    },
+    {
+      "id": "ARD2-D10",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: a forged ad-hoc POST_TEST definition reaches no cell; plant: the predicate removed"
+    },
+    {
+      "id": "ARD2-D11",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: grants: no client role, PUBLIC included, may execute either calculator"
+    },
+    {
+      "id": "ARD2-S01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S1/S1b: three classes on ONE test pool exactly as the unrestated function; plant: withholding by class count"
+    },
+    {
+      "id": "ARD2-S02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S2/S1b: two and three classes on TWO tests are withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD2-S03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S3/S3b: a small mixed row says only 'learners', with no new key; plant: 'definitions' decided first"
+    },
+    {
+      "id": "ARD2-S04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S4: a small class cell is 'class'; a mover is 'moved', never 'definitions'; a pure mixed row is never 'moved'; plant: the old fallthrough on the mean"
+    },
+    {
+      "id": "ARD2-S05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: §7.1: every existing withheld row ('learners', 'class', 'moved') and every shown row is byte-identical to the unrestated function's output, the whole envelope"
+    },
+    {
+      "id": "ARD2-S06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S5: an ambiguous code is unidentified, keyed by code; plant: limit 1"
+    },
+    {
+      "id": "ARD2-S07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S6: a forged ad-hoc POST_TEST definition reaches no row; plant: the predicate removed"
     }
   ]
 }

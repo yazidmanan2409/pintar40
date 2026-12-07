@@ -101,6 +101,7 @@ import { arcL166IzinTests } from "./arc-l166-izin.test";
 import { arcL166KataTests } from "./arc-l166-kata.test";
 import { ardMenungguDbTests } from "./ard-menunggu-db.test";
 import { ardMenungguAppTests } from "./ard-menunggu-app.test";
+import { ard2DbTests } from "./ard2-db.test";
 import { arbL134Tests } from "./arb-l134.test";
 import { arbL134LayarTests } from "./arb-l134-layar.test";
 import { arbMasukTests } from "./arb-masuk.test";
@@ -2287,6 +2288,7 @@ export const staticTests: SelfTest[] = [
   ...arcL166KataTests,
   ...ardMenungguDbTests,
   ...ardMenungguAppTests,
+  ...ard2DbTests,
   ...arbL134Tests,
   ...arbL134LayarTests,
   ...arbMasukTests,

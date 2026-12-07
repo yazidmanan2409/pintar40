@@ -6437,11 +6437,24 @@ begin
       -- the session's chapter, so each keeps its code as its name and is never merged or dropped
       -- RESTATED TO OWNER DECISION 6 (9 Nov, MC-9): each row meets its own minimum. BOB37-A (5 learners) keeps the
       -- recorded mastery averaged (0.55, never benar/total); BOB37-B (4 learners) gives its count and no mean
-      elsif (v -> 'value') is distinct from '[{"objective_id": null, "code": "BOB37-A", "competency": "BOB37-A", "title": null, "mean_score": 0.5500, "needed": 5, "learners": 5},
-                                              {"objective_id": null, "code": "BOB37-B", "competency": "BOB37-B", "title": null, "mean_score": null, "needed": 5, "learners": 4}]'::jsonb
-            or (v ->> 'sample')::int is distinct from 5 then
-        bad := bad || array[format('the class''s per-topic mastery is %s over %s, expected BOB37-A 0.55 over 5 and BOB37-B withheld at 4 (minimum 5), one row each',
-                                   v -> 'value', v -> 'sample')];
+      -- RESTATED TO AR-D2 (20270130110000): each element also says which test and when (versions, definitions,
+      -- first_final, last_final, test_key, withheld). The existing keys are byte-identical; the new keys are pinned
+      -- exactly where they are fixed (versions [1], definitions 1, withheld null), and test_key and the two days are
+      -- tied to this world's own sittings. BOB37-B, below the minimum, carries every new key null (nothing revealed).
+      elsif (select jsonb_agg(e - array['first_final', 'last_final', 'test_key'] order by e ->> 'code') from jsonb_array_elements(v -> 'value') e)
+              is distinct from '[{"objective_id": null, "code": "BOB37-A", "competency": "BOB37-A", "title": null, "mean_score": 0.5500, "needed": 5, "learners": 5, "versions": [1], "definitions": 1, "withheld": null},
+                                 {"objective_id": null, "code": "BOB37-B", "competency": "BOB37-B", "title": null, "mean_score": null, "needed": 5, "learners": 4, "versions": null, "definitions": null, "withheld": null}]'::jsonb
+            or (v ->> 'sample')::int is distinct from 5
+            or (select e ->> 'test_key' from jsonb_array_elements(v -> 'value') e where e ->> 'code' = 'BOB37-A')
+                 is distinct from (select min(s.assessment_definition_id::text) from public.assessment_sessions s
+                                    where s.class_node_id = v_cls and s.mode = 'POST_TEST' and s.status = 'FINALIZED')
+            or (select e ->> 'last_final' from jsonb_array_elements(v -> 'value') e where e ->> 'code' = 'BOB37-A')
+                 is distinct from (select max((s.finalized_at at time zone 'Asia/Jakarta')::date)::text from public.assessment_sessions s
+                                    where s.class_node_id = v_cls and s.mode = 'POST_TEST' and s.status = 'FINALIZED')
+            or (select e -> 'first_final' = 'null'::jsonb and e -> 'last_final' = 'null'::jsonb and e -> 'test_key' = 'null'::jsonb
+                  from jsonb_array_elements(v -> 'value') e where e ->> 'code' = 'BOB37-B') is not true then
+        bad := bad || array[format('the class''s per-topic mastery shows BOB37-A at %s (expected 0.5500 over 5: one test, version 1, its own test_key and local day; BOB37-B withheld at 4, minimum 5, every AR-D2 key null): %s over %s',
+                                   (select e -> 'mean_score' from jsonb_array_elements(v -> 'value') e where e ->> 'code' = 'BOB37-A'), v -> 'value', v -> 'sample')];
       end if;
 
       -- the school's competency outcomes, from its calculator inside the school's boundary
