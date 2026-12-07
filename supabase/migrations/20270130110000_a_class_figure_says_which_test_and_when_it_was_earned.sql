@@ -30,6 +30,10 @@
 --     'definitions'. The 'moved' fallthrough reads mean_pre, so a row withheld only for a mixed reason is never 'moved'.
 --     Pooling ACROSS CLASSES on one test is unchanged (the calculator's purpose).
 --
+-- CATALOGUE: unchanged (D-060(c)): no metric definition, minimum or catalogue label changes; class.topic_mastery's
+-- element gains keys inside `value` (each pinned), institution.competency_outcomes gains none, and no catalogue is bumped
+-- (ARD2-DESIGN §3a, Sharon 04:23Z checklist (6)).
+--
 -- Who reads is unchanged: metric_evaluate, its authorisation and scoped_official_sessions are not touched. Grants: both
 -- calculators are reached only through metric_evaluate; execute is revoked from every client role, service_role included
 -- (322-G1, 319-S1), and asserted below.
