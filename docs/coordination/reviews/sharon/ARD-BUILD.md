@@ -37,3 +37,13 @@ Could reasonably have been anticipated: yes. My D-3 asked that each surface's nu
 ## What I will read when the fix and CI arrive
 
 New head and the migration blob's sha256 (unchanged unless the migration moves); the changed lines of `pimpinan/page.tsx` and its test, red first on c95ab6f0; the `ci` and staging runs from the API, conclusions only. Merge and staging are not mine.
+
+---
+
+## R-1 fix read at 99b77fe8 (2026-12-07 ~02:45Z): MET IN CODE; ci green required
+
+Head 99b77fe8a5f196e75c7a0e4c51ce349c9bd7c8b1, one commit on c95ab6f0 (4 files: pimpinan/page.tsx, menunggu.ts, ARD-A09, manifest). The migration blob is unchanged: sha256 recomputed ea211a4fa97a63bede6d16b49dbe302b4eb5e29651e5e16035dbb1f460144daa. No database change.
+- `JENIS_PIMPINAN` (ulang, keputusan, koreksi, integritas) is exported from src/lib/menunggu.ts; the three `jumlah(...)` calls on /pimpinan and the block's `jenis` all take it, so the headline is the sum of the lines drawn. R-1 closed in code.
+- ARD-A09 runs `jumlah` over six kinds and requires the sum of the four (a held sitting and a continue request left out), and reads the page source for no bare `jumlah(tungguAnda)` and the block on the same list. The earlier pin at the app test (the headline uses the reading's sum) still matches. Its red-first run on c95ab6f0 is the builder's word; I did not run it.
+- My observations (no plant on the `koreksi_pemilik(proposer)` clause or on `r.person_id <> v_me`; the A2A comment naming one table) stay observations: adding them needs new markers in the migration and so a new sha, and the body is correct. Not required.
+- Required: `ci` green on the frozen head, read by me from the API, conclusions only. There is no run yet by the builder's account, and none on 99b77fe8 until Bob says «settled»; the builder opens the PR and runs once on the frozen sha, then sends me the sha and the run. I count nothing as run before that. Merge and staging are not mine.

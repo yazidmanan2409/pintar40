@@ -8,7 +8,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
-| AR-D build (menunggu_saya) at c95ab6f0 | MET in code; R-1 required (/pimpinan headline sum); CI not yet run | (this commit) | ARD-BUILD.md |
+| AR-D build at 99b77fe8 (R-1 fixed; migration sha unchanged) | MET in code; required: ci green on the frozen head | (this commit) | ARD-BUILD.md |
+| AR-D build (menunggu_saya) at c95ab6f0 | ~~MET in code; R-1 required (/pimpinan headline sum); CI not yet run~~ superseded below | (this commit) | ARD-BUILD.md |
 | Service-account grants on three older functions (assessment for the owner) | Low, hardening, optional | (this commit) | HARDENING-SERVICE-ROLE-SWEEP.md |
 | **AR-C staging promotion** | **MET**: merge 2fb7a377, ci success (19/19), staging run success (319–322 applied), AFTER matches §4; 319-S1 (Low) follows in AR-D. Production is the owner's | main 2fb7a377 | ARC-STAGING-CHECKLIST.md §8–10 |
 | **AR-C freeze and row 7 (counted)** | **MET** at the frozen head: ci success (21/21 checks, 1610 passed, 0 failed, lint and tsc green) and journeys success (A 90 PASS, B 86 PASS, BD11 PASS in three engines), from the API; 322 sha 086604ac unchanged. **Staging verdict pending** | PR #51 head 1cc17a7a | ARC-BUILD.md |
