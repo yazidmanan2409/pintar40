@@ -42,8 +42,15 @@
 //       surface that draws it (teacher home and class page, Studio home); on /pimpinan no label (K1-pimpinan: the count line
 //       says it) and a gap before the next line; on the Studio queue no block at all (K1-antrean; Daisy C6)
 //   K3  Daisy ARD-WALK M3: on the class page the block leaves the same space before what follows as on the home
-//   T-* the owner's route links (Bob 03:09Z): every non-zero row on each surface is a link that opens for its caller; lepas
-//       and lanjut open the class's «Siapa» (/mengajar/<class>/siapa) with no other id; no URL carries a learner's id
+//   T-* the owner's route links (Bob 03:09Z; targets as the builder agreed them with Daisy, 03:30Z): every non-zero row is a
+//       link to its kind's target with no id in its URL, at least 44 px, opening for its caller with its anchor; lepas and
+//       lanjut → /mengajar#berjalan, whose first row is marked and opens that assessment's «Siapa» (see rute())
+//   MT  a held sitting on an assignment whose window has CLOSED (fixture ard-ditahan-tutup; Bob 03:49Z, Sharon 02:55Z Q1): the
+//       teacher's «Menunggu Anda» counts it (lepas 1), «Sedang berjalan» lists the closed assignment with the held pill and its
+//       marker «1 menunggu keputusan Anda», first, and the count and the markers agree (TB-MT); the row's link opens (T-MT)
+//   TB-* the count and «Sedang berjalan» agree: the markers (data-menunggu-baris) sum to the block's lepas+lanjut, marked rows first
+//   K2  Daisy ARD-WALK M2: on /pimpinan «PINTAR mengusulkan, manusia memutuskan.» only under real decision cards, never
+//       right under the AR-D rows (none of these fixtures has a decision card, so it does not appear)
 //   R2  R-2 (§0a): on /mengajar and /mengajar/[8A] (the world as loaded: W9's open Uji Penguasaan in 8A), each running
 //       assessment is named ONCE on the page, and every date on its «Sedang berjalan» row carries a label («dibuka …»,
 //       and «jadwal ditutup …» or «tanpa jadwal tutup»): no bare date.
@@ -82,7 +89,8 @@ const KOREKSI = /\b1 perbaikan kunci menunggu konfirmasi Anda\b|\b1 key correcti
 const KOREKSI_APAPUN = /perbaikan kunci menunggu konfirmasi Anda|key corrections? waiting for your confirmation/i;
 const TAK_ADA_STUDIO = /Tidak ada yang menunggu tindakan Anda di Studio|Nothing in the Studio is waiting for you/i;
 const LAYAK = /^(Layak dikerjakan lebih dulu|Worth doing first)$/i;
-const UUID_G = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+const SIAPA = /^\/mengajar\/[0-9a-f-]{36}\/siapa\?penugasan=[0-9a-f-]{36}$/;
+const MENGUSULKAN = /PINTAR mengusulkan, manusia memutuskan|PINTAR proposes, people decide/i;
 const BELUM_TERSEDIA = /Halaman ini belum tersedia untuk akun Anda|not available for your account/i;
 const HITUNG = /\b(\d+|Satu|One) (keputusan menunggu Anda|decisions? (are|is) waiting for you)/i;
 const BERJALAN = /^(Sedang berjalan|Currently open|Yang sedang berjalan di kelas ini|Open in this class right now)$/i;
@@ -156,8 +164,9 @@ for (const lebar of LEBAR) {
     const pecahan = kartu ? (kartu.match(/\d+\s*\/\s*\d+/g) ?? []) : null;
     const garis = kartu ? (kartu.match(/— \d+ (murid|learners?)/gi) ?? []).length : 0;
     data("words_kartu", kartu);
-    P.nyatakan("R2-kartu", "/mengajar", di8A >= 3 && kartu !== null && pecahan.length === 0 && garis <= 1,
-      { berjalan_di_8A: di8A, kartu, pecahan, garis_hitung: garis, ...(di8A < 3 ? { sebab: "fewer than three running assessments in 8A: the world cannot show the fault" } : {}) });
+    const pecahanBaris = r.baris.filter((x) => /· 8A\b/.test(x.teks)).map((x) => (x.teks.match(/\d+\s*\/\s*\d+/g) ?? []).length);
+    P.nyatakan("R2-kartu", "/mengajar", di8A >= 3 && kartu !== null && pecahan.length === 0 && garis <= 1 && pecahanBaris.every((n) => n === 1),
+      { berjalan_di_8A: di8A, kartu, pecahan, garis_hitung: garis, pecahan_per_baris_berjalan: pecahanBaris, ...(di8A < 3 ? { sebab: "fewer than three running assessments in 8A: the world cannot show the fault" } : {}) });
   });
   await j.langkah("M7", "L-83: Dimas's W12 draft package, its head in «Perlu tindakan», names its next step", async ({ foto, data }) => {
     await buka(j, `/studio/paket/${encodeURIComponent(D["w12.paket"].kursus)}`, /Saya mengajar|I teach/); await foto("m7-paket");
@@ -190,7 +199,8 @@ for (const lebar of LEBAR) {
       P.nyatakan(`M1-${nm}`, jalur, !!b && !b.n_tak_cocok && LANJUT.test(b.teks) && b.sebelumLayak !== false && !KOSONG.test(isi),
         { blok: b?.teks ?? null, sebelum_layak: b?.sebelumLayak ?? null, kosong_tampil: KOSONG.test(isi) });
       const g = await bentuk(j); BENTUK[`M1-${nm}`] = g;
-      await rute(j, P, `T-M1-${nm}`, jalur, g, K, muridDari(D));
+      if (nm === "beranda") nyatakanTanda(P, "TB-M1", "/mengajar", g, await tandaBerjalan(j));
+      await rute(j, P, `T-M1-${nm}`, jalur, g);
     }
     await keluar(j);
   });
@@ -212,7 +222,10 @@ for (const lebar of LEBAR) {
     const g = await bentuk(j);
     P.nyatakan("K1-pimpinan", "/pimpinan", g.ada && g.label === null && g.baris.length > 0 && (g.jarak_sesudah === null || g.jarak_sesudah >= 16),
       { label: g.label ?? null, jarak_sesudah: g.jarak_sesudah ?? null, sesudah: g.sesudah ?? null });
-    await rute(j, P, "T-M2", "/pimpinan", g, K, muridDari(D));
+    // Daisy M2: «PINTAR mengusulkan, manusia memutuskan.» only under real decision cards; there are none here
+    P.nyatakan("K2-pimpinan", "/pimpinan", !MENGUSULKAN.test(g.sesudah ?? "") && (g.baris.some((x) => x.jenis === "keputusan") || !MENGUSULKAN.test(isi)),
+      { sesudah: g.sesudah ?? null, kalimat_tampil: MENGUSULKAN.test(isi) });
+    await rute(j, P, "T-M2", "/pimpinan", g);
   });
   await j.langkah("M3", "the second person on Studio's home and in the queue", async ({ foto, data }) => {
     await buka(j, "/studio", /Saya mengajar|I teach/); await foto("m3-studio");
@@ -221,7 +234,7 @@ for (const lebar of LEBAR) {
     P.nyatakan("M3-beranda", "/studio", KOREKSI.test(isi) && !TAK_ADA_STUDIO.test(isi),
       { koreksi: (isi.match(KOREKSI_APAPUN) ?? [null])[0], tak_ada_tampil: TAK_ADA_STUDIO.test(isi) });
     BENTUK["M3-studio"] = await bentuk(j);
-    await rute(j, P, "T-M3-beranda", "/studio", BENTUK["M3-studio"], K, muridDari(D));
+    await rute(j, P, "T-M3-beranda", "/studio", BENTUK["M3-studio"]);
     await buka(j, "/studio/tinjau", /Saya mengajar|I teach/); await foto("m3-antrean");
     const q = await teks(j);
     data("words_queue", q.slice(0, 900));
@@ -273,8 +286,33 @@ for (const lebar of LEBAR) {
       P.nyatakan(`M5-${nm}`, jalur, !!b && !b.n_tak_cocok && DITAHAN.test(b.teks) && b.sebelumLayak !== false && !KOSONG.test(isi),
         { blok: b?.teks ?? null, sebelum_layak: b?.sebelumLayak ?? null, kosong_tampil: KOSONG.test(isi) });
       const g = await bentuk(j); BENTUK[`M5-${nm}`] = g;
-      await rute(j, P, `T-M5-${nm}`, jalur, g, K, muridDari(D));
+      if (nm === "beranda") nyatakanTanda(P, "TB-M5", "/mengajar", g, await tandaBerjalan(j));
+      await rute(j, P, `T-M5-${nm}`, jalur, g);
     }
+    await keluar(j);
+  });
+  await j.selesai();
+  merahSemua += P.merah();
+
+  // ── a held sitting on an assignment whose window has CLOSED (Bob 03:49Z; the builder 03:30Z; Sharon 02:55Z Q1): the count
+  //    and «Sedang berjalan» agree. The closed assignment is listed there with the held pill and its marker, first, and the
+  //    count's link reaches it. Fixture ard-ditahan-tutup, on a fresh world
+  muat("ard-ditahan-tutup");
+  segar();
+  j = await jalan({ perjalanan: "ar-d-ditahan-tutup", lebar, zona: "WIB", nama: "AR-D · pengerjaan ditahan, jendela tertutup",
+    label: [LABEL_M[0], "keadaan fiksasi: pengerjaan ditahan pada penugasan yang jendelanya sudah tertutup (sintetis)"] });
+  P = pemeriksa(j);
+  await j.langkah("MT", "the teacher of 8A: Galih's held sitting on a closed assignment, counted and listed under «Sedang berjalan»", async ({ foto, data }) => {
+    await j.page.goto(`${APP}/masuk`); await pilihBahasa(j);
+    await masukEmail(j, guru); await lewatiTur(j);
+    await buka(j, "/mengajar"); await foto("mt-beranda");
+    const g = await bentuk(j);
+    const tb = await tandaBerjalan(j);
+    data("words", (await teks(j)).slice(0, 900));
+    const ditahan = (tb ?? []).filter((x) => x.ditahan && x.n > 0);
+    nyatakanTanda(P, "TB-MT", "/mengajar", g, tb, { baris_ditahan_bertanda: ditahan.length === 1, lepas_dihitung: (g.baris ?? []).some((x) => x.jenis === "lepas" && x.n === 1) });
+    await j.page.goto(`${APP}/mengajar#berjalan`); await foto("mt-berjalan");
+    await rute(j, P, "T-MT", "/mengajar", g);
     await keluar(j);
   });
   await j.selesai();
@@ -301,7 +339,7 @@ for (const lebar of LEBAR) {
       P.nyatakan("MF-beranda", "/studio (peninjau)", INTEGRITAS.test(isi) && bocor(isi).length === 0,
         { baris, bocor: bocor(isi) });
       BENTUK["MF-studio"] = await bentuk(j);
-      await rute(j, P, "T-MF-beranda", "/studio (peninjau)", BENTUK["MF-studio"], K, muridDari(D));
+      await rute(j, P, "T-MF-beranda", "/studio (peninjau)", BENTUK["MF-studio"]);
       await buka(j, "/pimpinan", /Saya memimpin bagian sekolah|I lead part of the school/); await foto("mf-pimpinan");
       const pm = await teks(j);
       const bp = await blok(j);
@@ -313,7 +351,9 @@ for (const lebar of LEBAR) {
         && np !== null && np === rows.reduce((a, n) => a + n, 0) && !NIHIL_LAMA.test(pm) && !KOSONG.test(pm),
         { blok: bp?.teks ?? null, baris_dihitung: rows, baris_hitung: hp?.[0] ?? null, bocor: bp ? bocor(bp.teks) : [] });
       const gp = await bentuk(j);
-      await rute(j, P, "T-MF-pimpinan", "/pimpinan (peninjau)", gp, K, muridDari(D));
+      P.nyatakan("K2-pimpinan-mf", "/pimpinan (peninjau)", !MENGUSULKAN.test(gp.sesudah ?? "") && ((gp.baris ?? []).some((x) => x.jenis === "keputusan") || !MENGUSULKAN.test(pm)),
+        { sesudah: gp.sesudah ?? null, kalimat_tampil: MENGUSULKAN.test(pm) });
+      await rute(j, P, "T-MF-pimpinan", "/pimpinan (peninjau)", gp);
       await buka(j, "/studio/integritas");
       if (TANAM.has("mf")) await j.page.evaluate(() => { const p = document.createElement("p"); p.textContent = "Tidak ada catatan yang menunggu tinjauan Anda."; document.querySelector("main")?.prepend(p); });
       await foto("mf-integritas");
@@ -442,37 +482,75 @@ async function bentuk(j) {
       label: cs ? { teks: rapi(h.textContent), fontSize: cs.fontSize, textTransform: cs.textTransform, letterSpacing: cs.letterSpacing, fontWeight: cs.fontWeight } : null,
       jarak_sesudah: sesudah ? Math.round(sesudah.getBoundingClientRect().top - b.getBoundingClientRect().bottom) : null,
       sesudah: sesudah ? rapi(sesudah.innerText).slice(0, 60) : null,
-      baris: [...b.querySelectorAll("[data-menunggu-jenis]")].map((e) => ({ jenis: e.getAttribute("data-menunggu-jenis"), n: Number(e.getAttribute("data-n")), href: e.querySelector("a")?.getAttribute("href") ?? null, teks: rapi(e.innerText) })),
+      baris: [...b.querySelectorAll("[data-menunggu-jenis]")].map((e) => ({ jenis: e.getAttribute("data-menunggu-jenis"), n: Number(e.getAttribute("data-n")), href: e.querySelector("a")?.getAttribute("href") ?? null, tinggi: Math.round((e.querySelector("a") ?? e).getBoundingClientRect().height), teks: rapi(e.innerText) })),
     };
   }, JUDUL_M.source);
 }
 
 /**
- * THE ROUTES (Bob 03:09Z, the owner's route links): every non-zero row on a surface opens its target. lepas/lanjut open the
- * class's «Siapa» (/mengajar/<class>/siapa) and carry no other id; no row's URL carries a learner's id; the target opens
- * for this caller (no error status, not «Halaman ini belum tersedia»). Every caller here can open its targets, so every
- * row must be a link; the plain-text case (a caller who cannot open the target) needs its own fixture.
+ * THE ROUTES (Bob 03:09Z; the targets as the builder agreed them with Daisy, 03:30Z): every non-zero row on a surface is a link
+ * to its kind's target, with NO id in its URL, at least 44 px tall, and the target opens for this caller (status under 400,
+ * not «Halaman ini belum tersedia») with its anchor on the page:
+ *   lepas, lanjut → /mengajar#berjalan, where the rows that hold them come first, each marked and opening that assessment's
+ *                   «Siapa» (/mengajar/<class>/siapa?penugasan=<assignment>): the class's «Siapa» in two steps
+ *   ulang → /pimpinan?kesempatan=buka#kesempatan (or the configuration queue); keputusan → /pimpinan#pin-antre;
+ *   koreksi → /studio/tinjau; integritas → /studio/integritas (only for a reader with that Studio tab).
+ * Every caller in these fixtures can open its targets, so every row must be a link.
  */
-async function rute(j, P, id, jalur, g, kelas, murid) {
+const TUJUAN = {
+  lepas: /^\/mengajar#berjalan$/, lanjut: /^\/mengajar#berjalan$/,
+  ulang: /^\/pimpinan\?kesempatan=buka#kesempatan$|^\/konfigurasi\/kesempatan/, keputusan: /^\/pimpinan#pin-antre$/,
+  koreksi: /^\/studio\/tinjau$/, integritas: /^\/studio\/integritas$/,
+};
+const ADA_ID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+async function rute(j, P, id, jalur, g) {
   if (!g?.ada) { P.nyatakan(id, jalur, false, { sebab: "no «Menunggu Anda» block on the page" }); return; }
   const hasil = [];
   for (const b of g.baris.filter((x) => x.n > 0)) {
-    const r = { jenis: b.jenis, n: b.n, href: b.href };
+    const r = { jenis: b.jenis, n: b.n, href: b.href, tinggi: b.tinggi };
     if (!b.href) { r.salah = "plain text, not a link (this caller can open the target)"; hasil.push(r); continue; }
-    const uu = b.href.match(UUID_G) ?? [];
-    r.id_murid = uu.filter((u) => murid.has(u));
-    if (r.id_murid.length) r.salah = "a learner's id in the URL";
-    else if (["lepas", "lanjut"].includes(b.jenis) && !(new RegExp(`^/mengajar/${kelas}/siapa(?:[?#]|$)`).test(b.href) && uu.every((u) => u === kelas)))
-      r.salah = "lepas/lanjut must open the class's «Siapa» with no other id";
+    if (ADA_ID.test(b.href)) r.salah = "an id in the URL";
+    else if (!(TUJUAN[b.jenis] ?? /^$/).test(b.href)) r.salah = `not this kind's target (${TUJUAN[b.jenis] ?? "no target known"})`;
+    else if ((b.tinggi ?? 0) < 44) r.salah = "the row is under 44 px";
     const res = await j.page.goto(`${APP}${b.href}`).catch(() => null);
     const isi = await teks(j);
     r.status = res?.status() ?? null;
+    const jangkar = b.href.includes("#") ? b.href.split("#")[1] : null;
+    r.jangkar_ada = jangkar ? (await j.page.locator(`[id="${jangkar}"]`).count()) > 0 : null;
     if (!r.salah && ((r.status ?? 0) >= 400 || BELUM_TERSEDIA.test(isi))) r.salah = "the target does not open for this caller";
+    else if (!r.salah && r.jangkar_ada === false) r.salah = `no #${jangkar} on the target`;
+    if (!r.salah && ["lepas", "lanjut"].includes(b.jenis)) {
+      const tb = await tandaBerjalan(j);
+      r.baris_pertama = tb?.[0] ?? null;
+      if (!(tb?.[0]?.n > 0 && SIAPA.test(tb[0].href ?? ""))) r.salah = "the first «Sedang berjalan» row is not marked, or does not open its «Siapa»";
+    }
     hasil.push(r);
   }
   P.nyatakan(id, jalur, hasil.length > 0 && hasil.every((r) => !r.salah), { baris: hasil });
 }
-function muridDari(D) { return new Set(Object.entries(D).filter(([k]) => /murid/.test(k)).flatMap(([, v]) => JSON.stringify(v).match(UUID_G) ?? [])); }
+
+/** «Sedang berjalan» on /mengajar (#berjalan): each row's marker n (data-menunggu-baris), link and held pill. */
+async function tandaBerjalan(j) {
+  return j.page.evaluate(() => {
+    const sec = document.querySelector("main #berjalan");
+    if (!sec) return null;
+    const rapi = (t) => (t ?? "").replace(/\s+/g, " ").trim();
+    return [...sec.querySelectorAll("a.pin-row")].map((a) => {
+      const m = a.querySelector("[data-menunggu-baris]");
+      return { teks: rapi(a.innerText), n: m ? Number(m.getAttribute("data-menunggu-baris")) : 0, href: a.getAttribute("href"), ditahan: !!a.querySelector(".pin-attention") };
+    });
+  });
+}
+/** The count and «Sedang berjalan» agree (Bob 03:32Z): the markers sum to the block's lepas+lanjut, the marked rows come first. */
+function nyatakanTanda(P, id, jalur, g, tb, lagi = {}) {
+  const hitung = (g?.baris ?? []).filter((x) => ["lepas", "lanjut"].includes(x.jenis)).reduce((a, x) => a + x.n, 0);
+  const tanda = (tb ?? []).reduce((a, x) => a + x.n, 0);
+  const pertamaKosong = (tb ?? []).findIndex((x) => !x.n);
+  const urut = pertamaKosong === -1 || (tb ?? []).slice(pertamaKosong).every((x) => !x.n);
+  const syarat = Object.values(lagi).every(Boolean);
+  P.nyatakan(id, jalur, tb !== null && hitung > 0 && hitung === tanda && urut && syarat,
+    { hitung_blok: hitung, jumlah_tanda: tanda, yang_ditandai_lebih_dulu: urut, ...lagi, baris: (tb ?? []).map((x) => `${x.n}|${x.ditahan ? "ditahan" : "-"}|${x.teks.slice(0, 90)}`) });
+}
 
 /** The «Sedang berjalan» rows, and how many times each row's assessment is named anywhere in main. */
 async function berjalan(j) {
