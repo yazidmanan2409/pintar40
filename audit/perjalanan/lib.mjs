@@ -13,6 +13,8 @@
 //                        "jaringan-lambat" a throttled network (Chromium's DevTools emulation: 400 kbit/s, 400 ms)
 //                        "gerak-dikurangi" prefers-reduced-motion: reduce
 //                      These are HOOKS: the pass is switched on and recorded; judging it is theirs.
+import { gerbang, periksaMigrasi } from "./gerbang.mjs";
+import { tulisPaket } from "./paket.mjs";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -266,6 +268,25 @@ export function muatUlang(...fiksasi) {
   };
   jalankan([]);
   for (const f of fiksasi) jalankan(["--fiksasi", f]);
+  // the walk's gate (scripts/dev/siap.sh --app): after each load the database must carry the product's latest migration
+  if (process.env.AUDIT_SHA) {
+    try { periksaMigrasi(AKAR); } catch (e) { console.error(e.message); process.exit(3); }
+  }
+}
+
+/**
+ * The gate and the evidence package for a walk, in one call at its start (Bob 6 Dec 22:57Z / 23:00Z: automated, never a
+ * manual step). Runs `siap.sh --tanpa-pulih --app` (exit 3 on INFRA, no step run) and, when the process exits, writes
+ * <AUDIT_OUT>/BACA.txt with the product and script commits, viewports, steps, assertions, visible text, screens and the
+ * run's validity. Needs AUDIT_SHA (the product commit under test).
+ */
+export function paketOtomatis(nama, jsonl) {
+  const out = process.env.AUDIT_OUT ?? "audit-out/perjalanan";
+  const mulai = new Date().toISOString();
+  let g;
+  try { g = gerbang({ appDir: AKAR, out }); } catch (e) { console.error(e.message); process.exit(3); }
+  process.on("exit", () => { try { console.log(`${nama}: ${tulisPaket({ out, nama, mulai, gerbang: g, jsonl })}`); } catch (e) { console.error(`paket: ${e.message}`); } });
+  return g;
 }
 
 /** Choose an option of a select by keyboard focus (Tab) and its visible label (exact, or the first that includes it). */

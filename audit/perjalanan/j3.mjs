@@ -17,7 +17,8 @@
 // Branches (AUDIT_CABANG=1, 1280): W7 (the retake begun, then ended not counted: fiksasi w7a, w7b) and W8 (the gate
 // unreadable: fiksasi w8), each seen by the learner, the teacher and the approver.
 import { AKTIF as AR_C, pemeriksa as pemeriksaC } from "./ar-c-periksa.mjs";   // AUDIT_AR_C=1: AR-C's C1, C1-approved, C2, C5
-import { APP, dunia, jalan, lewatiTur, kerjakan, kunciBab, pilihBahasa, ringkas, masukEmail, muatUlang, keluar, BAHASA, LEBAR } from "./lib.mjs";
+import { paketOtomatis, APP, dunia, jalan, lewatiTur, kerjakan, kunciBab, pilihBahasa, ringkas, masukEmail, muatUlang, keluar, BAHASA, LEBAR } from "./lib.mjs";
+if (process.env.AUDIT_SHA) paketOtomatis("J3 with AR-C (freeze walk)", "ar-c.jsonl");   // the gate and the evidence package (Bob 6 Dec)
 
 const LABEL = ["bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)"];
 const CABANG = process.env.AUDIT_CABANG === "1";

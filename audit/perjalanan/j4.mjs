@@ -18,7 +18,8 @@
 //   server's clock»: L1 and L2 again (allowed to continue), then w9-tenggat (G3-i, device +10 min) and w9-lewat-tenggat
 //   (G3-ii, device −10 min). AUDIT_AR_C_SAJA=jam runs that block alone (a partial J4).
 import { AKTIF as AR_C, SAJA as AR_C_SAJA, pemeriksa as pemeriksaC } from "./ar-c-periksa.mjs";
-import { APP, dunia, jalan, lewatiTur, kerjakan, kunciBab, pilihBahasa, ringkas, masukEmail, muatUlang, keluar, BAHASA, LEBAR } from "./lib.mjs";
+import { paketOtomatis, APP, dunia, jalan, lewatiTur, kerjakan, kunciBab, pilihBahasa, ringkas, masukEmail, muatUlang, keluar, BAHASA, LEBAR } from "./lib.mjs";
+if (process.env.AUDIT_SHA) paketOtomatis("J4 with AR-C (freeze walk)", "ar-c.jsonl");   // the gate and the evidence package (Bob 6 Dec)
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
