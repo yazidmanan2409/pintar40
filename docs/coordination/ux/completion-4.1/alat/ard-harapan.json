@@ -1,0 +1,53 @@
+{
+  "sumber": "ARD-KATA.md (§1–§6 and the 06:45Z answers: menunggu.guru.ulang dropped, menunggu.integritas added); exact strings expected in hle.ts once AR-D lands",
+  "kunci": {
+    "menunggu.judul": [
+      "Menunggu Anda",
+      "Waiting for you"
+    ],
+    "menunggu.kosong": [
+      "Tidak ada yang menunggu keputusan Anda.",
+      "Nothing is waiting on your decision."
+    ],
+    "menunggu.guru.lepas": [
+      "{n} pengerjaan ditahan, menunggu keputusan Anda",
+      "{n} held sittings waiting for your decision"
+    ],
+    "menunggu.guru.lanjut": [
+      "{n} murid meminta izin melanjutkan",
+      "{n} students asking to continue"
+    ],
+    "menunggu.pimpinan.keputusan": [
+      "{n} keputusan pimpinan menunggu Anda",
+      "{n} management decisions waiting for you"
+    ],
+    "menunggu.pimpinan.ulang": [
+      "{n} permintaan kesempatan tambahan menunggu persetujuan Anda",
+      "{n} requests for an extra attempt waiting for your approval"
+    ],
+    "menunggu.koreksi": [
+      "{n} perbaikan kunci menunggu konfirmasi Anda",
+      "{n} key corrections waiting for your confirmation"
+    ],
+    "menunggu.integritas": [
+      "{n} catatan integritas menunggu tinjauan Anda",
+      "{n} integrity notes waiting for your review"
+    ],
+    "studio.state.explain.ACTION_REQUIRED": [
+      "Langkah berikutnya, «{langkah}», menunggu Anda.",
+      "The next step, «{langkah}», is waiting for you."
+    ],
+    "mengajar.berjalan.dibuka": [
+      "dibuka {tanggal}",
+      "opened {tanggal}"
+    ],
+    "mengajar.berjalan.ditutup": [
+      "jadwal ditutup {tanggal}",
+      "the schedule closes {tanggal}"
+    ],
+    "mengajar.berjalan.tanpa_tutup": [
+      "tanpa jadwal tutup",
+      "no scheduled close"
+    ]
+  }
+}
