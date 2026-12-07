@@ -4101,7 +4101,7 @@
     {
       "id": "ARC-C102",
       "runner": "static",
-      "proves": "AR-C row 1, C-1, the authority (Sharon's rulings (a) and (b), 22:40Z), selftest/arc-c1.test.ts: sesi_berlaku(uuid, uuid, assessment_mode) exists, is SECURITY INVOKER, returns the sitting id (uuid), and is executable by none of public, anon, authenticated and service_role; my_cycle_state returns its six columns in order with pre_in_force, post_in_force and post_percobaan_ke appended (nine), is executable by authenticated and not anon, and is declared in client_rpc_registry; the functions whose body calls sesi_berlaku are exactly berlaku_murid_kelas, hasil_belajar_sesi_orang and my_cycle_state (Sharon's §4 ruling), and a fourth caller planted in a rolled-back transaction is found by the same read; none of the three picks a sitting of its own (no ORDER BY … finalized_at … LIMIT 1, no DISTINCT ON with a finalized ordering; berlaku_murid_kelas's status = 'FINALIZED' listing filter allowed), and a LIMIT 1 choice planted into berlaku_murid_kelas is caught (Sharon, 01:29Z); neither caller restates a status = 'FINALIZED' rule of its own."
+      "proves": "AR-C row 1, C-1, the authority (Sharon's rulings (a) and (b), 22:40Z), selftest/arc-c1.test.ts: sesi_berlaku(uuid, uuid, assessment_mode) exists, is SECURITY INVOKER, returns the sitting id (uuid), and is executable by none of public, anon, authenticated and service_role; my_cycle_state returns its six columns in order with pre_in_force, post_in_force and post_percobaan_ke appended (nine), is executable by authenticated and by neither service_role (revoked by 20270130100000) nor anon, and is declared in client_rpc_registry; the functions whose body calls sesi_berlaku are exactly berlaku_murid_kelas, hasil_belajar_sesi_orang and my_cycle_state (Sharon's §4 ruling), and a fourth caller planted in a rolled-back transaction is found by the same read; none of the three picks a sitting of its own (no ORDER BY … finalized_at … LIMIT 1, no DISTINCT ON with a finalized ordering; berlaku_murid_kelas's status = 'FINALIZED' listing filter allowed), and a LIMIT 1 choice planted into berlaku_murid_kelas is caught (Sharon, 01:29Z); neither caller restates a status = 'FINALIZED' rule of its own."
     },
     {
       "id": "ARC-C103",
@@ -4200,7 +4200,7 @@
       "id": "ARC-C405",
       "runner": "static",
       "requires": ["db"],
-      "proves": "AR-C row 4, L-119, Sharon's Q2.2 (04:42Z), red first, selftest/arc-c4.test.ts executes daftar_pengerjaan (migration 320) as guru_a over a rolled-back A1 world: berbatas_waktu is false for an untimed and true for a timed open sitting (authoritative_deadline is not null); reads its prosrc (still asks sesi_disisihkan_bagi_saya) and its grants (authenticated and service_role, none to anon or PUBLIC)"
+      "proves": "AR-C row 4, L-119, Sharon's Q2.2 (04:42Z), red first, selftest/arc-c4.test.ts executes daftar_pengerjaan (migration 320) as guru_a over a rolled-back A1 world: berbatas_waktu is false for an untimed and true for a timed open sitting (authoritative_deadline is not null); reads its prosrc (still asks sesi_disisihkan_bagi_saya) and its grants (authenticated alone: exactly true|false|false|false for authenticated|service_role|anon|PUBLIC, service_role revoked by 20270130100000)"
     },
     {
       "id": "ARC-C406",
@@ -8620,6 +8620,24 @@
       "id": "ARD-A08",
       "runner": "static",
       "proves": "AR-D (Daisy 23:53Z, Penguasaan per topik at 1280), red first, selftest/ard-menunggu-app.test.ts reads the source of experience.css: the topic grid's table has its own screen style, width 100%, collapsed borders and cell padding, outside any print-only block and not bound to the record's data-pd-paket, so adjacent cells no longer run together; a stylesheet without them is caught"
+    },
+    {
+      "id": "HSR-01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "The service-account correction (Sharon, HARDENING-SERVICE-ROLE-SWEEP.md, Low; migration 20270130100000), red first, selftest/service-role-grants.test.ts reads the catalogue: my_cycle_state(uuid) is executable by authenticated alone (authenticated|service_role|anon|PUBLIC exactly true|false|false|false, PUBLIC through aclexplode(coalesce(proacl, acldefault(...)))), so the service_role execute that came back when 20270128160000 recreated it is gone; execute re-granted to service_role in a rolled-back transaction is seen by the same read, and the grant is back after the rollback"
+    },
+    {
+      "id": "HSR-02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "The service-account correction (Sharon, HARDENING-SERVICE-ROLE-SWEEP.md, Low; migration 20270130100000), red first, selftest/service-role-grants.test.ts reads the catalogue: session_outcome(uuid) is executable by authenticated alone (authenticated|service_role|anon|PUBLIC exactly true|false|false|false, PUBLIC through aclexplode(coalesce(proacl, acldefault(...)))), the first pin on its grants (20270128180000 granted service_role); execute re-granted to service_role in a rolled-back transaction is seen by the same read, and the grant is back after the rollback"
+    },
+    {
+      "id": "HSR-03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "The service-account correction (Sharon, HARDENING-SERVICE-ROLE-SWEEP.md, Low; migration 20270130100000), red first, selftest/service-role-grants.test.ts reads the catalogue: daftar_pengerjaan(uuid, uuid) is executable by authenticated alone (authenticated|service_role|anon|PUBLIC exactly true|false|false|false, PUBLIC through aclexplode(coalesce(proacl, acldefault(...)))), so the service_role grant from 20270128190000 is gone; execute re-granted to service_role in a rolled-back transaction is seen by the same read, and the grant is back after the rollback"
     },
     {
       "id": "ARD2-D01",

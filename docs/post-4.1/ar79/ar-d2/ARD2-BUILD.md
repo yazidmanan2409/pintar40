@@ -1,6 +1,6 @@
 # AR-D2 · build record (Second Eye)
 
-Status: BUILT, NOT SETTLED. Branch `ar79/ar-d2`; main 49399e9d merged in with no rewrite (801e2e34). Design: ARD2-DESIGN.md (this folder). Words: Daisy's ARD2-KATA.md v2 (lane-daisy). No PR until Bob's «settled».
+Status: BUILT, NOT SETTLED. Branch `ar79/ar-d2`; main merged in with no rewrite: 49399e9d (801e2e34), then 735eb057 (#54, #55). Design: ARD2-DESIGN.md (this folder). Words: Daisy's ARD2-KATA.md v2 (lane-daisy). No PR until Bob's «settled».
 
 ## Evidence: what it is, and what it is not
 
@@ -10,7 +10,7 @@ Status: BUILT, NOT SETTLED. Branch `ar79/ar-d2`; main 49399e9d merged in with no
 
 ## The migration: 20270130110000_a_class_figure_says_which_test_and_when_it_was_earned.sql
 
-sha256 `3a382cda45c3c3f92dfad4bf92fc2a2ef8f68d4904e3be5921573176d48597c2`. It restates both calculators from their latest definition (20270111100000, lines 658–713 and 716–800). Both are executable by no client role, service_role included: `revoke` plus a DO assert. It writes no data. `metric_evaluate` and `scoped_official_sessions` are not touched. It sorts after the service-account correction (20270130100000, `ar79/service-role`), which is not on main yet; the two touch different functions.
+sha256 `3a382cda45c3c3f92dfad4bf92fc2a2ef8f68d4904e3be5921573176d48597c2`. It restates both calculators from their latest definition (20270111100000, lines 658–713 and 716–800). Both are executable by no client role, service_role included: `revoke` plus a DO assert. It writes no data. `metric_evaluate` and `scoped_official_sessions` are not touched. It sorts after the service-account correction (20270130100000, merged as #55, main 735eb057); the two touch different functions, and this migration re-grants nothing.
 
 ### Diff: calc_class_topic_mastery (for Sharon)
 
@@ -214,7 +214,7 @@ sha256 `3a382cda45c3c3f92dfad4bf92fc2a2ef8f68d4904e3be5921573176d48597c2`. It re
 | ARD2-A06 | every reader of either envelope examined | FAIL | a new reader fails |
 | ARD2-A07 | word and source agree («selesai» ↔ finalized_at); every key ID + EN | FAIL | n/a |
 
-Pins restated, none relaxed: `selftest/db/fable06.sql` F06-P23 (the new keys pinned exactly; `test_key` and the day are tied to the world's own sittings). `selftest/plants/plants.json` bob37-3: its detail now reads «shows BOB37-A at 0.5000», because jsonb's key order moved the mean past the truncation. The bob37 gate proves 3 of 3. b5a, d078 and d088g needed no change: they pass, since no school key was added and the class envelopes they feed are the legacy shape, which the rule tolerates.
+Pins restated, none relaxed: `selftest/db/fable06.sql` F06-P23 (the new keys pinned exactly; `test_key` and the day are tied to the world's own sittings). `selftest/experience.test.ts`: the two migration counts move to 325 (324 is #55's), each with its MOVED TO line. `selftest/plants/plants.json` bob37-3: its detail now reads «shows BOB37-A at 0.5000», because jsonb's key order moved the mean past the truncation. The bob37 gate proves 3 of 3. b5a, d078 and d088g needed no change: they pass, since no school key was added and the class envelopes they feed are the legacy shape, which the rule tolerates.
 
 ## Readers (design §2)
 
