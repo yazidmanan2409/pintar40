@@ -2356,3 +2356,12 @@ Full pace resumes on the owner's morning.
 - **Effect on acceptance: none.** A step that needs approval (for example a staging read) is not skipped and not replaced. The batch waits at that step.
 - **Bob's ruling on order:** if AR-D3 is ready except for its staging BEFORE read, it is held, not merged. A batch that changes no data or permission and needs no staging read (E1 first) may then freeze, pass and merge ahead of it. AR-D3 then merges main in, and Sharon and Daisy re-check that merge-only delta on the new frozen sha before its merge.
 - Pending approvals are listed in the morning report.
+
+### 7 Dec, 19:07Z · Build mechanics from Second Eye, adopted (no scope change)
+
+- **Overlap rule:** two units may be built at the same time only if neither adds a migration, a `src/lib/hle.ts` key or a `selftest/manifest.json` row. Those shared files (with `selftest/static.test.ts` and the migration-count pins in `selftest/experience.test.ts`) conflict otherwise. A unit with a migration starts after the previous merge.
+- **E4b and E4c** are built only after E4a has merged and its reverse sweep has run.
+- **G1 moves before F1**, so the forms are written once on the new fill-in helper. Order: … E7, G1, F1, F2a–c, G2 … (G1 keeps its guard in the same batch).
+- **G3a–c run alone:** no other unit open while a G3 unit is built.
+- **E5 and E6** need no migration if the guard exists, so they may be built beside a migration unit; freezing stays one at a time.
+- **Words:** Daisy supplies the keys of a whole unit before its build starts, E2 and E3 first.
