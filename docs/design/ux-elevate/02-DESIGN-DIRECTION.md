@@ -57,6 +57,31 @@ The learner's question screen is deliberately not redrawn. It is the best screen
 
 Items 1, 2 and 3 are small and would change how PINTAR feels more than anything else.
 
+## 5 · PINTAR information blocks
+
+The owner's observation: the same few pieces recur across every board, and they could become the reusable building blocks of the standard reports and, later, Report Studio. Each block has a visual meaning (Daisy, Pete), an educational meaning (Daisy), a disclosure meaning (Sharon) and a data meaning (Second Eye). None of these is mine to settle alone; this table is the starting list.
+
+| Block | What it says | Rules already known | Open, to settle together |
+|---|---|---|---|
+| **Kesiapan bukti** (evidence readiness bar) | How much can be read yet: enough, some, none | Classes outside the reader's scope are not part of the bar; they are a separate line with a different shape | Thresholds per level (class, objective, school) |
+| **Batang tujuan** (learning-objective bar) | One objective, 0–100, with the black target line | Always the same scale; below target uses outline and hatching, not colour alone | Whether a per-objective figure is ever shown to a learner (74b says no mastery claim) |
+| **Partisipasi** (participation dots) | Who has submitted, as one dot per learner | One dot is always one learner; never named in the dots | Above which class size a thin bar replaces dots |
+| **Sebaran kelas** (class spread) | The class's spread on the result scale | Position and band colour only; no order as a list; only above the class minimum; never on a leader's page; «bukan peringkat» (Sharon) | — |
+| **Peta tujuan** (objective map) | Objectives across classes, each class's own figure | Classes in name order, never by result; never summed across classes; only comparable cells side by side | The exact test of "comparable": same test version, same window, minimum per cell |
+| **Kartu keputusan** (decision card) | One suggestion, its basis, and that the person decides | One per screen, always skippable; names only from an existing list | — |
+| **Belum dapat disimpulkan** | How close the evidence is, and what is missing | One state instead of a card per figure; one dot per learner up to the threshold | Whether each withheld figure is named inside it (Sharon) |
+| **Dasar dan batas** (basis line and limits) | What a claim rests on, and what it cannot say | One line under each finding; limits once, at the foot | — |
+
+## After the owner's review of concept 04 (7 December)
+
+| Owner's point | Change |
+|---|---|
+| The headline implied a school-wide conclusion | Now «7 dari 12 kelas sudah bisa dibaca. Di 3 dari 7 itu, soal cerita di bawah target.», and the basis line says no conclusion is drawn about the other 5 classes. |
+| Insufficient evidence is not insufficient permission | Classes outside the leader's scope are removed from the readiness bar and shown as a separate grey line that says where scope is set. |
+| Side by side creates an impression of comparability | Each row compares only classes with the same Uji Penguasaan version and enough evidence; a class on another version shows «lain», with no figure. The exact test of comparability is listed for Sharon, Daisy and Second Eye. |
+| The map must not rank teachers | Classes always in name order, stated on the page and added to the language sheet's "never". |
+| Five dots for ten results broke the grammar | Now ten dots for ten learners. The language sheet adds the rule: one dot is always one learner; above a threshold of 12, a thin bar with a threshold mark. |
+
 ## What changed after review
 
 | Point | What the reviewers said | What I changed |
