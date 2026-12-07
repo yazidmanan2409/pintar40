@@ -159,3 +159,21 @@ Frozen head 2e5e46c038033132747aa0cb6b9b16215c91d210 (PR #55, ar79/service-role 
 4. My staging verdict.
 
 Production stays the owner's.
+
+## Staging verdict: the sweep is CLOSED on staging (2026-12-07 ~11:40Z)
+
+**Merge, read from the API by me:**
+- PR #55 merged at 10:56:18Z. The merge commit is main 735eb05736ccce16f88bf535a36f24a909a08782, and its tree equals the frozen head 2e5e46c0 that I gave FINAL on (`git diff --quiet` is clean). The migration is unchanged (ec99ecc7…).
+- **Staging workflow 47805073262** (push, 735eb057): success. Its one job, «migrations, sign-in boundary, and (on request) initialisation», succeeded.
+- **Main ci 47805072913** (push, 735eb057): success. 19 of 19 jobs succeeded, including «selftest contract (strict, local stack)» (HSR-01..03) and the verdict job. 20 of 20 check runs on the merge commit succeeded.
+
+**Bob's read-only staging reads.** These are his word, and they match the migration's own DO-assert and the green staging run that applied it:
+- **BEFORE (10:56:06Z):** 323 migrations, latest 20270129100000. service_role TRUE on all three.
+- **AFTER (10:58:02Z):** 324 migrations, latest 20270130100000. For each of `daftar_pengerjaan(uuid, uuid)`, `my_cycle_state(uuid)` and `session_outcome(uuid)`:
+  - authenticated TRUE;
+  - service_role FALSE, anon FALSE, PUBLIC FALSE. PUBLIC is read through aclexplode at grantee 0.
+  - The acl is `{postgres=X/postgres, authenticated=X/postgres}`, so nothing beyond the owner and `authenticated`.
+
+The staging run applied the migration. The migration aborts if «authenticated alone» does not hold, so a green run is itself proof of the AFTER state. Bob's read agrees with it.
+
+**Verdict: the service-account sweep is CLOSED on staging.** All three learner reads are executable by `authenticated` alone. Production is the owner's, under his separate authorisation.
