@@ -1,0 +1,39 @@
+{"id":"PRE-sidang","titik":"database","hasil":"HIJAU","dibaca":"8S:5:1:{1} 8T:5:1:{2} 8U:5:1:{1} 8V:6:2:{1,2} 8W:4:2:{1,2}","diharap":"8S:5:1:{1} 8T:5:1:{2} 8U:5:1:{1} 8V:6:2:{1,2} 8W:4:2:{1,2}","waktu":"2026-12-07T18:13:07.899Z"}
+{"id":"PRE-bab","titik":"database","hasil":"HIJAU","dibaca":"8X/Bangun Datar:6:2:{1,2} 8X/Pola Bilangan:6:1:{1} 8Y/Bangun Datar:5:1:{1} 8Y/Pola Bilangan:5:1:{1}","diharap":"8X/Bangun Datar:6:2:{1,2} 8X/Pola Bilangan:6:1:{1} 8Y/Bangun Datar:5:1:{1} 8Y/Pola Bilangan:5:1:{1}","waktu":"2026-12-07T18:13:07.969Z"}
+{"id":"L-K8V-bukti","titik":"/mengajar/e97b4980-4a8b-4ed5-863f-4e363fb57996/bukti","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:13:15.280Z"}
+{"id":"L-K8V-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:13:17.650Z"}
+{"id":"D3-V-bukti-pemahaman","titik":"/mengajar/8v/bukti","hasil":"MERAH","dibaca":"Comprehension 83%","waktu":"2026-12-07T18:13:17.650Z"}
+{"id":"D3-V-bukti-kenaikan","titik":"/mengajar/8v/bukti","hasil":"MERAH","dibaca":"Gain -17 points","waktu":"2026-12-07T18:13:17.650Z"}
+{"id":"D3-V-lap-pemahaman","titik":"/edukator/ringkasan 8V","hasil":"MERAH","dibaca":"Class Comprehension: 83%","waktu":"2026-12-07T18:13:17.650Z"}
+{"id":"D3-V-lap-kenaikan","titik":"/edukator/ringkasan 8V","hasil":"MERAH","poin":"-17 points","pasangan":"100.0% → 83.3%","waktu":"2026-12-07T18:13:17.651Z"}
+{"id":"D3-topik-V","titik":"8V bukti + ringkasan","hasil":"HIJAU","bukti":3,"ringkasan":3,"waktu":"2026-12-07T18:13:17.651Z"}
+{"id":"L-K8S-bukti","titik":"/mengajar/44c169b5-9787-4ca7-b586-a9c641e5d8cf/bukti","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:13:38.591Z"}
+{"id":"L-K8S-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:13:40.871Z"}
+{"id":"D3-K8S-bukti","titik":"/mengajar/8s/bukti","hasil":"HIJAU","pemahaman":"Comprehension 83%","kenaikan":"Gain -17 points","diharap":{"pem":"83","ken":"-17"},"waktu":"2026-12-07T18:13:40.872Z"}
+{"id":"D3-K8S-lap","titik":"/edukator/ringkasan 8s","hasil":"HIJAU","pemahaman_kelas":"83","kenaikan_diharap":"-17","pasangan":"100.0% → 83.3%","waktu":"2026-12-07T18:13:40.872Z"}
+{"id":"L-K8T-bukti","titik":"/mengajar/80814901-c554-4a40-b215-6754163e14c0/bukti","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:14:01.778Z"}
+{"id":"L-K8T-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:14:04.062Z"}
+{"id":"D3-K8T-bukti","titik":"/mengajar/8t/bukti","hasil":"HIJAU","pemahaman":"Comprehension 93%","kenaikan":"Gain -7 points","diharap":{"pem":"93","ken":"-7"},"waktu":"2026-12-07T18:14:04.062Z"}
+{"id":"D3-K8T-lap","titik":"/edukator/ringkasan 8t","hasil":"HIJAU","pemahaman_kelas":"93","kenaikan_diharap":"-7","pasangan":"100.0% → 93.3%","waktu":"2026-12-07T18:14:04.062Z"}
+{"id":"L-K8U-bukti","titik":"/mengajar/418be672-485e-4924-80f9-847440830545/bukti","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:14:11.768Z"}
+{"id":"L-K8U-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:14:14.064Z"}
+{"id":"D3-K8U-bukti","titik":"/mengajar/8u/bukti","hasil":"HIJAU","pemahaman":"Comprehension 73%","kenaikan":"Gain -27 points","diharap":{"pem":"73","ken":"-27"},"waktu":"2026-12-07T18:14:14.064Z"}
+{"id":"D3-K8U-lap","titik":"/edukator/ringkasan 8u","hasil":"HIJAU","pemahaman_kelas":"73","kenaikan_diharap":"-27","pasangan":"100.0% → 73.3%","waktu":"2026-12-07T18:14:14.064Z"}
+{"id":"L-K8W-bukti","titik":"/mengajar/24066307-90e0-40f1-b531-4176043e0430/bukti","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:14:34.367Z"}
+{"id":"L-K8W-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:14:36.410Z"}
+{"id":"D3-W-bukti","titik":"/mengajar/8w/bukti","hasil":"HIJAU","pemahaman":null,"kenaikan":null,"waktu":"2026-12-07T18:14:36.410Z"}
+{"id":"D3-W-lap","titik":"/edukator/ringkasan 8W","hasil":"HIJAU","kalimat":null,"waktu":"2026-12-07T18:14:36.410Z"}
+{"id":"L-K8X-bukti","titik":"/mengajar/cfaace47-5d14-4829-bb64-ca5bd0647462/bukti","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:14:43.831Z"}
+{"id":"L-K8X-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:14:46.129Z"}
+{"id":"D3-X-bukti-pemahaman","titik":"/mengajar/8x/bukti","hasil":"MERAH","dibaca":"Comprehension 90%","waktu":"2026-12-07T18:14:46.129Z"}
+{"id":"D3-X-bukti-kenaikan","titik":"/mengajar/8x/bukti","hasil":"MERAH","dibaca":"Gain -10 points","waktu":"2026-12-07T18:14:46.129Z"}
+{"id":"D3-X-lap-pemahaman","titik":"/edukator/ringkasan 8X","hasil":"MERAH","dibaca":"Class Comprehension: 90%","waktu":"2026-12-07T18:14:46.129Z"}
+{"id":"D3-X-lap-kenaikan","titik":"/edukator/ringkasan 8X","hasil":"MERAH","poin":"-10 points","pasangan":"100.0% → 90.3%","waktu":"2026-12-07T18:14:46.129Z"}
+{"id":"D3-X-bab-campur-ditahan","titik":"/edukator/ringkasan 8X","hasil":"MERAH","baris_bab_A":"Bangun Datar 92% · 6","waktu":"2026-12-07T18:14:46.129Z"}
+{"id":"D3-X-bab-bersih-tetap","titik":"/edukator/ringkasan 8X","hasil":"HIJAU","baris_bab_B":"Pola Bilangan 89% · 6","diharap":"Pola Bilangan 89% · 6","waktu":"2026-12-07T18:14:46.129Z"}
+{"id":"D3-topik-X","titik":"/mengajar/8x/bukti","hasil":"HIJAU","campur":3,"waktu":"2026-12-07T18:14:46.129Z"}
+{"id":"L-K8Y-bukti","titik":"/mengajar/b42cb57a-02a2-4422-8797-bcbca43bad66/bukti","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:15:06.749Z"}
+{"id":"L-K8Y-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:15:09.063Z"}
+{"id":"D3-Y-bukti","titik":"/mengajar/8y/bukti","hasil":"HIJAU","pemahaman":"Comprehension 90%","kenaikan":"Gain -10 points","waktu":"2026-12-07T18:15:09.063Z"}
+{"id":"D3-Y-lap","titik":"/edukator/ringkasan 8Y","hasil":"HIJAU","pemahaman_kelas":"90","pasangan":"100.0% → 90.0%","waktu":"2026-12-07T18:15:09.063Z"}
+{"id":"D3-Y-bab-tetap","titik":"/edukator/ringkasan 8Y","hasil":"HIJAU","bab_A":"Bangun Datar 93% · 5","bab_B":"Pola Bilangan 87% · 5","waktu":"2026-12-07T18:15:09.063Z"}

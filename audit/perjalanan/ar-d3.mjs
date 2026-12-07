@@ -10,6 +10,9 @@
 //   D3-S/T/U the single-test classes' chapter figures are UNCHANGED (the must-not-change case; green on main and must stay green):
 //            8S 83% / -17 poin, 8T 93% / -7 poin, 8U 73% / -27 poin, with «Dari 5 murid · minimum 5», on /bukti AND the report. The
 //            baseline is main 18e238b9 (tree-identical to 63b91e6b, whose AR-D2 walk recorded these figures); a correct AR-D3 must not move them.
+//   D3-X-*   8X (chapter A MIXED 3+3, chapter B single-test; Bob 17:46Z, Sharon 17:51Z): the class-level Pemahaman, Kenaikan and pair are WITHHELD (not recomputed from
+//            chapter B); chapter A's per-chapter row is withheld, chapter B's row KEEPS «Pola Bilangan 89% · 6» (red on main: 90%, -10 poin, 100,0% → 90,3%, «Bangun Datar 92% · 6»)
+//   D3-Y-*   8Y (two chapters, each on ONE test): the cross-chapter Pemahaman 90% / Kenaikan -10 and its chapter rows 93% / 87% stay as on main (owner's open question; AR-D3 does not change it)
 //   D3-W-*   8W (4 learners, below the minimum): still no chapter figure and its existing sentence unchanged (must-not-change)
 //   D3-topik the AR-D2 topic words stay: three «Lebih dari satu tes» sentences on 8V's /bukti, three on its report (must-not-change)
 //   L-*      no page scrolls sideways (measured)
@@ -17,7 +20,7 @@
 // and what must not move.
 //   AUDIT_AR_D3_TANAM=<keys>  DOM plants (this browser only; never on an evidence run) turn each check red on a correct build:
 //     vp (Pemahaman 83% written into 8V's /bukti) · vk (Kenaikan -17 poin into 8V's /bukti) · vl (the report's figure, pair and «poin» into 8V's report)
-//     sp (8S's Pemahaman figure removed from /bukti) · sk (8S's Kenaikan figure removed from its report) · w (a Pemahaman figure into 8W's /bukti)
+//     xl (8X's report: figure, pair and chapter A's row) · xp (8X's /bukti figures) · xb (8X's chapter B figure removed) · yp (8Y's Pemahaman removed) · yb (8Y's chapter figure removed) · sp (8S's Pemahaman figure removed from /bukti) · sk (8S's Kenaikan figure removed from its report) · w (a Pemahaman figure into 8W's /bukti)
 //   AUDIT_AR_D3_SAJA=<step ids>   AUDIT_AR_D3_TANPA_MUAT=1 (a plant run only)
 import { appendFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -30,7 +33,7 @@ const EN = BAHASA === "en";
 const TANAM = new Set((process.env.AUDIT_AR_D3_TANAM ?? "").split(",").map((x) => x.trim()).filter(Boolean));
 const SAJA = new Set((process.env.AUDIT_AR_D3_SAJA ?? "").split(",").map((x) => x.trim()).filter(Boolean));
 const RAPI = (t) => (t ?? "").replace(/\s+/g, " ").trim();
-const LABEL = ["bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)", "keadaan fiksasi AR-D2: kelas 8S-8W, satu tes, campuran dan di bawah minimum (sintetis)"];
+const LABEL = ["bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)", "keadaan fiksasi AR-D2 dan AR-D3: kelas 8S-8Y, satu tes, campuran, bab campuran + bab bersih, dua bab satu tes (sintetis)"];
 
 // the words of the product under walk (hle.ts metrik.* and laporan.*), by language
 const W = EN ? {
@@ -58,9 +61,10 @@ const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi
 let merahSemua = 0;
 const perlu = (id) => SAJA.size === 0 || SAJA.has(id);
 
-if (!process.env.AUDIT_AR_D3_TANPA_MUAT) muat("ard2-kisi");
+if (!process.env.AUDIT_AR_D3_TANPA_MUAT) muat("ard2-kisi", "ard3-kisi");
 const D = dunia();
-const KELAS = (k) => D[`ard2.kelas${k}`];
+const AWAL = (k) => (k === "8x" || k === "8y" ? "ard3" : "ard2");
+const KELAS = (k) => D[`${AWAL(k)}.kelas${k}`];
 
 for (const lebar of LEBAR) {
   const j = await jalan({ perjalanan: "ar-d3", lebar, zona: "WIB", nama: "AR-D3 · a mixed-test class shows no chapter Pemahaman or Kenaikan", label: LABEL });
@@ -76,12 +80,22 @@ for (const lebar of LEBAR) {
     const harap = "8S:5:1:{1} 8T:5:1:{2} 8U:5:1:{1} 8V:6:2:{1,2} 8W:4:2:{1,2}";
     data("per_kelas", per);
     P.nyatakan("PRE-sidang", "database", per === harap, { dibaca: per, diharap: harap });
+    const bab = baca(`select string_agg(x.kelas || '/' || x.bab || ':' || x.n || ':' || x.defs || ':' || x.vers::text, ' ' order by x.kelas, x.bab) from (
+        select replace(o.name, ' (dunia)', '') as kelas, c.title as bab, count(distinct s.person_id) as n, count(distinct s.assessment_definition_id) as defs,
+               array_agg(distinct s.assessment_definition_version order by s.assessment_definition_version) as vers
+          from public.assessment_sessions s join public.org_nodes o on o.id = s.class_node_id
+          join public.assessment_assignments x on x.id = s.assessment_assignment_id
+          join public.learning_assignments la on la.id = x.learning_assignment_id join public.courses c on c.id = la.course_id
+         where s.mode = 'POST_TEST' and s.finalized_at is not null and o.name in ('8X (dunia)', '8Y (dunia)') group by o.name, c.title) x`);
+    const harap3 = "8X/Bangun Datar:6:2:{1,2} 8X/Pola Bilangan:6:1:{1} 8Y/Bangun Datar:5:1:{1} 8Y/Pola Bilangan:5:1:{1}";
+    data("per_kelas_bab", bab);
+    P.nyatakan("PRE-bab", "database", bab === harap3, { dibaca: bab, diharap: harap3 });
   });
 
-  for (const [id, kelas, jenis] of [["K8V", "8v", "campur"], ["K8S", "8s", "satu"], ["K8T", "8t", "satu"], ["K8U", "8u", "satu"], ["K8W", "8w", "kecil"]]) {
+  for (const [id, kelas, jenis] of [["K8V", "8v", "campur"], ["K8S", "8s", "satu"], ["K8T", "8t", "satu"], ["K8U", "8u", "satu"], ["K8W", "8w", "kecil"], ["K8X", "8x", "campurbab"], ["K8Y", "8y", "dua"]]) {
     if (!perlu(id)) continue;
     await j.langkah(id, `the teacher of ${kelas.toUpperCase()}: /mengajar/[kelas]/bukti and the class report (${jenis})`, async ({ foto, data }) => {
-      await masuk(j, `ard2.guru${kelas}`);
+      await masuk(j, `${AWAL(kelas)}.guru${kelas}`);
       await buka(j, `/mengajar/${KELAS(kelas)}/bukti`, "main h2"); await foto(`${id.toLowerCase()}-bukti`);
       await tanam(j, "bukti", kelas);
       const bukti = RAPI(await j.page.locator("main").first().innerText());
@@ -108,6 +122,28 @@ for (const lebar of LEBAR) {
           { pemahaman: pem?.[0] ?? null, kenaikan: ken?.[0] ?? null, diharap: d });
         P.nyatakan(`D3-${id}-lap`, `/edukator/ringkasan ${kelas}`, lapPem === d.pem && lap.includes(`${d.ken} `) && W.pasang.test(lap),
           { pemahaman_kelas: lapPem ?? null, kenaikan_diharap: d.ken, pasangan: (lap.match(W.pasang) ?? [null])[0] });
+      } else if (jenis === "campurbab") {
+        // 8X: chapter A mixed (3 on v1 + 3 on v2), chapter B single-test. Ruling (Bob 17:46Z, Sharon 17:51Z): the class-level figures are
+        // WITHHELD, never recomputed from the clean chapter; chapter B's row KEEPS its figure, chapter A's is withheld.
+        const barisA = lap.match(/Bangun Datar\s+(\d+)\s?%\s*·\s*(\d+)/), barisB = lap.match(/Pola Bilangan\s+(\d+)\s?%\s*·\s*(\d+)/);
+        P.nyatakan("D3-X-bukti-pemahaman", "/mengajar/8x/bukti", !pem, { dibaca: pem?.[0] ?? null });
+        P.nyatakan("D3-X-bukti-kenaikan", "/mengajar/8x/bukti", !ken, { dibaca: ken?.[0] ?? null });
+        P.nyatakan("D3-X-lap-pemahaman", "/edukator/ringkasan 8X", !W.lapPem.test(lap), { dibaca: (lap.match(W.lapPem) ?? [null])[0] });
+        P.nyatakan("D3-X-lap-kenaikan", "/edukator/ringkasan 8X", !W.poin.test(lap) && !W.pasang.test(lap),
+          { poin: (lap.match(W.poin) ?? [null])[0], pasangan: (lap.match(W.pasang) ?? [null])[0] });
+        P.nyatakan("D3-X-bab-campur-ditahan", "/edukator/ringkasan 8X", !barisA, { baris_bab_A: barisA?.[0] ?? null });
+        P.nyatakan("D3-X-bab-bersih-tetap", "/edukator/ringkasan 8X", barisB?.[1] === "89" && barisB?.[2] === "6", { baris_bab_B: barisB?.[0] ?? null, diharap: "Pola Bilangan 89% · 6" });
+        P.nyatakan("D3-topik-X", "/mengajar/8x/bukti", /Menentukan beda barisan aritmetika\.\s*67/.test(bukti) && /Menentukan suku berikutnya\.\s*100/.test(bukti)
+          && bukti.split(W.campurBukti).length - 1 === 3, { campur: bukti.split(W.campurBukti).length - 1 });
+      } else if (jenis === "dua") {
+        // 8Y: two chapters, each on ONE test: the cross-chapter figure stays exactly as on main (whether it should be withheld is the owner's open question)
+        const barisA = lap.match(/Bangun Datar\s+(\d+)\s?%\s*·\s*(\d+)/), barisB = lap.match(/Pola Bilangan\s+(\d+)\s?%\s*·\s*(\d+)/);
+        const lapPem = (lap.match(/(?:Pemahaman kelas|Class (?:comprehension|understanding)):\s*(\d+)/i) ?? [])[1];
+        P.nyatakan("D3-Y-bukti", "/mengajar/8y/bukti", pem?.[1] === "90" && NEG(ken?.[1]) === "-10" && W.min.test(bukti), { pemahaman: pem?.[0] ?? null, kenaikan: ken?.[0] ?? null });
+        P.nyatakan("D3-Y-lap", "/edukator/ringkasan 8Y", lapPem === "90" && lap.includes("-10 ") && /100[.,]0\s?%\s*(→|->)\s*90[.,]0\s?%/.test(lap),
+          { pemahaman_kelas: lapPem ?? null, pasangan: (lap.match(W.pasang) ?? [null])[0] });
+        P.nyatakan("D3-Y-bab-tetap", "/edukator/ringkasan 8Y", barisA?.[1] === "93" && barisA?.[2] === "5" && barisB?.[1] === "87" && barisB?.[2] === "5",
+          { bab_A: barisA?.[0] ?? null, bab_B: barisB?.[0] ?? null });
       } else {
         P.nyatakan("D3-W-bukti", "/mengajar/8w/bukti", !pem && !ken, { pemahaman: pem?.[0] ?? null, kenaikan: ken?.[0] ?? null });
         P.nyatakan("D3-W-lap", "/edukator/ringkasan 8W", !W.lapPem.test(lap) && !W.pasang.test(lap) && (EN || lap.includes("Belum cukup bukti untuk menyimpulkan apa pun tentang 8W (dunia).")),
@@ -124,7 +160,7 @@ console.log(`ar-d3: ${merahSemua} red assertion(s)`);
 const SAH_RUN = tulisPaket({ out: OUT_RUN, nama: "AR-D3 walk", mulai: MULAI_RUN, gerbang: GERBANG, jsonl: "ar-d3.jsonl",
   batas: [
     "one school, the bootstrap tenant, AR-D2's fixture unchanged; 8V is the positive case, 8S/8T/8U the must-not-change cases, 8W the below-minimum case",
-    "8V is mixed in its ONLY chapter; a class with one mixed chapter and one single-test chapter is not in the world, so what AR-D3 shows for it is not asserted (a design question for Second Eye/Daisy)",
+    "fixture ard3-kisi (on top of ard2-kisi): 8X has one mixed and one single-test chapter, 8Y two single-test chapters; 8V is mixed in its only chapter",
     "what the page says INSTEAD of the withheld figures is Daisy's judgment from the PNGs and words_*; this walk asserts only the absence of the figures and the unchanged cases",
     "the must-not-change figures are pinned to main 18e238b9 (tree-identical to 63b91e6b); an English run reads the product's English labels and was not red-first on its own words beyond what the ID run shows",
     "the DOM plants (AUDIT_AR_D3_TANAM) prove each check can go red on a correct build; they are never part of an evidence run",
@@ -192,6 +228,11 @@ async function tanam(j, layar, kelas) {
     if (k8 === "8v" && l === "lap" && k.has("vl")) m.insertAdjacentHTML("beforeend", "<p>Pemahaman kelas: 83%. Class comprehension: 83%. -17 poin. 100,0% → 83,3%</p>");
     if (k8 === "8s" && l === "bukti" && k.has("sp")) ganti(/\b83\s?%/, "—");
     if (k8 === "8s" && l === "lap" && k.has("sk")) ganti(/-17\b/, "—");
+    if (k8 === "8x" && l === "lap" && k.has("xl")) m.insertAdjacentHTML("beforeend", "<p>Pemahaman kelas: 90%. -10 poin. 100,0% → 90,3%. Bangun Datar 92% · 6 murid</p>");
+    if (k8 === "8x" && l === "bukti" && k.has("xp")) m.insertAdjacentHTML("beforeend", "<p>Pemahaman 90% Kenaikan -10 poin</p>");
+    if (k8 === "8x" && l === "lap" && k.has("xb")) ganti(/89\s?%/, "—");
+    if (k8 === "8y" && l === "bukti" && k.has("yp")) ganti(/\b90\s?%/, "—");
+    if (k8 === "8y" && l === "lap" && k.has("yb")) ganti(/93\s?%/, "—");
     if (k8 === "8w" && l === "bukti" && k.has("w")) m.insertAdjacentHTML("beforeend", "<p>Pemahaman 83% Comprehension 83%</p>");
   }, [[...TANAM], layar, kelas]);
 }
