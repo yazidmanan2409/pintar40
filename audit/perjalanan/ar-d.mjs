@@ -93,6 +93,8 @@ const KOREKSI_APAPUN = /perbaikan kunci menunggu konfirmasi Anda|key corrections
 const TAK_ADA_STUDIO = /Tidak ada yang menunggu tindakan Anda di Studio|Nothing in the Studio is waiting for you/i;
 const LAYAK = /^(Layak dikerjakan lebih dulu|Worth doing first)$/i;
 const BELUM_AKSI = /Lihat murid yang belum mengumpulkan|See (the )?learners who have not submitted/gi;
+// the waiting states on «Siapa»: a held sitting «Ditahan · menunggu keputusan Anda», a continue request «minta lanjut setelah masuk lagi»
+const MENUNGGU_SIAPA = /menunggu keputusan Anda|minta lanjut|waiting for your decision|asks? to continue/i;
 const SIAPA = /^\/mengajar\/[0-9a-f-]{36}\/siapa\?penugasan=[0-9a-f-]{36}$/;
 const MENGUSULKAN = /PINTAR mengusulkan, manusia memutuskan|PINTAR proposes, people decide/i;
 const TUJUAN = {
@@ -365,8 +367,10 @@ for (const lebar of LEBAR) {
     const siapa = [];
     for (const x of bertanda) {
       await j.page.goto(`${APP}${x.href}`);
+      // the list renders after load: wait for a name, then read (a read at load saw an empty list)
+      await j.page.locator("main").getByText(new RegExp(nama.join("|"))).first().waitFor({ timeout: 8000 }).catch(() => {});
       const isi = await teks(j);
-      siapa.push({ href: x.href, nama_tampil: nama.filter((n) => isi.includes(n)), ke_siapa: SIAPA.test(x.href ?? "") });
+      siapa.push({ href: x.href, nama_tampil: nama.filter((n) => isi.includes(n)), keadaan_menunggu: MENUNGGU_SIAPA.test(isi), ke_siapa: SIAPA.test(x.href ?? "") });
     }
     if (bertanda[0]) { await j.page.goto(`${APP}${bertanda[0].href}`); await foto("two-siapa"); }
     const semuaNama = nama.every((n) => siapa.some((x) => x.nama_tampil.includes(n)));
@@ -375,7 +379,7 @@ for (const lebar of LEBAR) {
     nyatakanTanda(P, "TWO", "/mengajar#berjalan", g, tb, {
       dua_asesmen_bertanda: bertanda.length >= 2 && penugasan.size >= 2,
       judul_terlihat_di_bawah_header: terlihat,
-      tiap_siapa_memuat_yang_menunggu: siapa.length > 0 && siapa.every((x) => x.ke_siapa && x.nama_tampil.length > 0) && semuaNama,
+      tiap_siapa_memuat_yang_menunggu: siapa.length > 0 && siapa.every((x) => x.ke_siapa && x.nama_tampil.length > 0 && x.keadaan_menunggu) && semuaNama,
     });
     data("jangkar", JSON.stringify(jangkar)); data("siapa", JSON.stringify(siapa));
     await keluar(j);
