@@ -43,3 +43,13 @@ From Daisy, one batch: the offered-state «why not» line for #4's two codes (or
 
 ## Later units this map fixes the cuts for
 E3b = the PIN-recovery check (L-76 line on every PIN-recovery refusal; a regression check, `lupa.pin.reset_sekolah`). E4b splits as #1/#2, #3, #8, #9. E4c = #7. #5 and #6 go to E5 with the helper and the receiver's boolean.
+
+## Sharon's seven findings (22:55Z, relayed by Bob 23:02Z) and Bob's ordering ruling
+Ordering: **KC1 first.** KC1 creates the ONE «assignment has started» predicate, used by `koreksi_kunci_pindah` and `move_learning_assignment_release`. E3a's rule function for #4 then CALLS that same predicate (no second copy). E3a builds after KC1.
+1. Ordering as above (one predicate, three callers: the move, the correction, the read).
+2. **No existence oracle:** the read authorises first, with the action's own capability. An unauthorised caller gets the same empty answer for a missing release and a forbidden one. Tests: an outsider, another school's admin, anon.
+3. **Codes only,** never counts or names.
+4. **Grants:** the client RPC to `authenticated` only; revoked by name from PUBLIC, anon, service_role; DO assert with `aclexplode`; `search_path` pinned; no dynamic SQL; `client_rpc_registry` updated; the action keeps its own authorisation and its PR060 SQLSTATE/DETAIL unchanged.
+5. **Stale offered state:** a learner starts after the page loads; the press refuses with the SAME code and the page shows its word. Red test, plus a plant where the read and the action disagree.
+6. **E4c:** reuse the result-in-force authority (CI-1's helper, `my_cycle_state` / `session_outcome`); the rule exists (20270125100000).
+7. **E4b3:** the error state is distinct from the empty state (`mengajar.cepat.soal.gagal`).
