@@ -1197,3 +1197,7 @@ Sequence: settle AR-D, then AR-D2, then AR-E.
 - **Four plants:** a 4-learner cell; a 3+2 split across two definitions; a single-definition cell; a shape check that fails on a per-version count.
 - **An ambiguous code** (two objectives sharing a code inside one definition's scope) resolves to unidentified, with a plant.
 - **Bob's read-only count on staging** at 04:02:32Z: across 158 definitions with an objective scope, 0 such duplicate pairs, 0 definitions affected, 0 ever sat. Production holds no results, so it was not queried.
+
+### 7 Dec 04:14Z: The third Supabase project
+
+The owner confirmed that `pintar` (sknixmwkynzmrgbxzrvb) is an old development project with no real data. It is out of scope for the AR-D2 verification and not inspected. AR-D2 evidence: production holds 0 results; staging has 0 unresolved objective cells; `pintar` is an old dev project with no real data, per the owner.
