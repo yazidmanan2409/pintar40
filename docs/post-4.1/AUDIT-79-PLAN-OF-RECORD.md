@@ -1438,3 +1438,23 @@ Full pace resumes on the owner's morning.
   - **Owed:** Daisy's five fact questions (04:00Z), listed in the ARD-BUILD addendum, and a notice to Daisy when the AR-D2 keys land in hle.ts. Both go to the new Second Eye.
 - **Restricted:** nothing new.
 - The session is re-archived.
+
+### 7 Dec 09:12Z: Knowledge reconciliation: Daisy (original session) reported
+
+- **Scope:** her memory is the compaction summary plus the 7 Dec segment; earlier items were checked against the records, not recalled.
+- **Recovered** (lane-daisy 9ea4094c, 5886770f, 1b1259e0; checked):
+  - the AR-D closing record in ARD-WALK-DAISY.md: M4 final, the ee51e051 acceptance, the anchor and focus-ring lessons, and how to read captures;
+  - periksa-kata usage, in its docstring;
+  - the outcome of TINJAUAN-PETE-D5.
+- **Not recovered:** the exact words and dates of the owner's standing directions to her; the reason /studio/integritas was left as built; pre-compaction chat.
+- **Owner's standing directions to Daisy, as she paraphrases them** (HISTORICAL REASONING; exact wording and date not recoverable, 7 Dec at the latest):
+  - work better, not just faster; anticipate;
+  - judge every capture twice: once against the word list, once as a first-time user (a teacher, a parent on a phone, a ten-year-old);
+  - remove as readily as add;
+  - «Show what can be understood visually. Explain what genuinely needs explanation.» (verbatim).
+- **Stale documents found:**
+  - handover/DAISY-RESUME.md (8 Oct) and the other older HANDOFF and RESUME files are now marked historical in the handover README;
+  - LANJUT-DAISY.md on lane-daisy goes to the new Daisy to mark superseded.
+- **Owed:** Daisy's D3 fact questions to Second Eye remain unanswered after AR-D. They are with the new Second Eye.
+- **Messaging lessons** (update_trigger limits; check the id against the name) are added to the handover README.
+- The session is re-archived.
