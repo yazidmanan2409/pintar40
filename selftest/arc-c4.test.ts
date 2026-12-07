@@ -219,7 +219,7 @@ rollback;`);
         || has_function_privilege('service_role', 'public.daftar_pengerjaan(uuid, uuid)', 'execute')::text || '|'
         || has_function_privilege('anon', 'public.daftar_pengerjaan(uuid, uuid)', 'execute')::text || '|'
         || exists (select 1 from aclexplode((select proacl from pg_proc where oid = 'public.daftar_pengerjaan(uuid, uuid)'::regprocedure)) x where x.grantee = 0)::text`);
-      c.expect(hak === "true|true|false|false", `daftar_pengerjaan's grants (authenticated|service_role|anon|PUBLIC): ${hak}`);
+      c.expect(hak === "true|false|false|false", `daftar_pengerjaan's grants (authenticated|service_role|anon|PUBLIC): ${hak} (expected true|false|false|false: authenticated alone, 20270130100000)`);
       return c.verdict(`daftar_pengerjaan over a rolled-back A1 world: untimed and timed open sittings read ${m?.berbatas}; asks the L-134 helper; grants ${hak}`);
     },
   },
