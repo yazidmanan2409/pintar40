@@ -2066,3 +2066,12 @@ Full pace resumes on the owner's morning.
   - both calculators: anon false, authenticated false, service_role TRUE, PUBLIC 0.
 - **Merge:** a merge commit at 63b91e6b, giving main 18e238b9304fc32696cfcd19f32901eb9bbe3ab1 (parents 735eb057 and 63b91e6b). The merge tree equals the frozen head's tree. Main ci 47877080267 and staging 47877080291 are running.
 - **Owner:** O1 was put to him at 14:28Z with Bob's recommendation (AR-D3, an immediate small batch before AR-E). His answer is pending, and Sharon's rating is now added.
+- **Staging workflow 47877080291: success.**
+- **AFTER** (17:19:29Z, read-only, same method):
+  - 325 applied, latest 20270130110000;
+  - class: 22 classes, 97 rows, null-objective 0, fingerprint **b2fa09a9ac1d7c37f1d80b34fb0f76c5, unchanged**;
+  - the element gains exactly versions, definitions, first_final, last_final, test_key and withheld (13 keys); 0 rows withheld (none mixed);
+  - school: 22 institutions, 97 rows, fingerprint **6f45a4a52de917c577a79b112def30ac, byte-identical**; keys unchanged;
+  - both calculators: anon, authenticated and **service_role FALSE**, PUBLIC 0.
+  - **Every expected value holds** (Sharon's condition 6; ARD2-BUILD «Staging (S8)»).
+- **Next:** main ci 47877080267 (in progress at 17:20Z); then Sharon's staging verdict, giving «closed on staging». The KB step is deferred by the owner's pause (12:44Z, 13:00Z).
