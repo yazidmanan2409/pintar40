@@ -1650,3 +1650,18 @@ Full pace resumes on the owner's morning.
   - Second Eye's four questions are answered (lane-daisy 36af15b3);
   - Q1 needs a reword: on /bukti the parts are learning objectives, so a new key, mengajar.bukti.bagian_banyak_tes, replaces «Topik ini». This is within AR-D2's approved scope;
   - her AR-D2 PASS waits for the frozen head with that key, her word check re-run on it, and Z-UX's walk of that exact sha.
+
+### 7 Dec 10:02Z: PR #54 MERGED (main f0a03fd0); #55 updated to 2e5e46c0 under §2
+
+- **#54** (preflight) merged as a merge commit at 78631a90, giving main f0a03fd02e202c365a2667683fbd30b446326b99. The §2 conditions held:
+  - Sharon FINAL MET, read by her from the API (d6817f3d): ci 47787526825 19/19 jobs, journeys 47787572759 A and B;
+  - Daisy PASS on 78631a90;
+  - no workflows, CLAUDE.md or .claude touched; no migration.
+- **#55** was updated because main moved since its freeze. update-branch, with no rewrite, gives 2e5e46c038033132747aa0cb6b9b16215c91d210 (parents 022ebac7 and f0a03fd0).
+  - `git diff 022ebac7 2e5e46c0` is byte-identical to `git diff 49399e9d f0a03fd0`.
+  - The migration 20270130100000's sha256 starts ec99ecc7373e0ab5 at 4175056f, 022ebac7 and 2e5e46c0.
+  - Runs on 2e5e46c0: ci 47795454352 and journeys 47795476149. The runs on 022ebac7 are cancelled.
+  - Sharon's FINAL is requested on 2e5e46c0. Daisy is informed (delta accounted by tree equality).
+- **Rework count, #55:** 2 head moves after the freeze (the count pin, then the main update) and 3 run cycles.
+- **Lesson (OBSERVATION):** when two frozen PRs merge one after the other, the second always needs a main update and fresh runs. Next time, freeze the second only after the first merges, or accept the extra cycle knowingly.
+- **Owner informed** in today's report.
