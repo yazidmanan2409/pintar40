@@ -10,18 +10,18 @@ Cell = the person's latest POST_TEST result per (person, chapter = plp_release_i
 | 2 | class.comprehension (Pemahaman) | M0111:583-617 | one mean over every chapter's cells | **YES (O1)** |
 | 3 | class.net_gain (Kenaikan) | M0111:924-965 | mean(post-pre) over (person, chapter) pairs; pre and post are different definitions by construction, so the rule is one pre and one post definition per chapter | **YES (O1)** |
 | 4 | kenaikan_awal_akhir (before → after) | M0111:1160-1221 | same pairs as 3 | YES, follows 3 |
-| 5 | institution.net_gain | M0111:972-1019 | same pairing, school | YES, same family, school level |
+| 5 | institution.net_gain | M0111:972-1019 | same pairing, school | YES, same family, school level. **BUILT** (Sharon's review of 8e48ef37): the same pairs and the same helper net_gain_cell_mixed, per chapter across the school's classes |
 | 6 | institution.cohort_comparison | M0111:809-883 | mean per cohort, pooled over every chapter and class | YES, different cell (cohort) |
 | 7 | class.readiness_distribution (bands) | M0111:1025-1072 | counts learners by band of their latest POST in the class, any chapter, any test | YES, different cell (class) |
 | 8 | sebaran_murid_kelas (dots) | M0111:1225-1283 | same reading as 7 | YES, follows 7 |
 | 9 | murid_perlu_penguatan (named list) | M0111:1285-1372 | per-learner list by the same band | UNSURE (a list, not a mean; a test settles it) |
 | 10 | institution.safety_gate_pass_rate | M0111:890-915 | passed sittings / sittings, school-wide, over all POST sittings | YES, different cell (school); also counts sittings, not learners |
-| 11 | class.misconceptions | M0111:1124-1151 over view M0123:293-340 | learners per misconception code over every response in the class, no mode or definition filter | YES, different cell; may include non-official sittings (not verified) |
+| 11 | class.misconceptions | M0111:1124-1151 over view M0123:293-340 | learners per misconception code over every response in the class, no mode or definition filter | YES (mixes definitions), different cell, not built. **Non-official sittings: SETTLED by test ARD3-M01: NOT counted** (one answer given a misconception; counted while OFFICIAL, not once only its evidence class is PREVIEW). The mechanism that excludes it is not identified; the view itself has no evidence filter |
 | 12-14 | item correctness, distractor uptake, position effect | M0923:451-485 over view M0123:258-281 | per item, pooled over every sitting that presented it | YES only if one item can sit in two definitions (not verified); no minimum seen |
 | 15 | class.topic_mastery | M0130:50-123 | per (class, objective) | ALREADY WITHHELD (AR-D2) |
 | 16 | institution.competency_outcomes | M0130:125-216 | per (school, objective) | ALREADY WITHHELD (AR-D2) |
 | 17-20 | learner_result; class and institution participants; verified_credentials | M0111:1458-1481; M0923:280-291, 412-422, 439-449 | one learner's sittings; counts of people or certificates | NO |
-| 21-25 | tujuan_belum_tercapai; teacher_question_evidence; kesiapan_kelas_per_mapel; generate_report; kenaikan_rencana/hasil/tetapkan | M0123 and others | per-learner list; one assignment (one definition); counts people; no maths; promotion of people | NO (not read line by line: management_learner_detail, professional_learning_record, evaluation_hub, judged per-learner) |
+| 21-25 | tujuan_belum_tercapai; teacher_question_evidence (**settled NO**: its sittings are those of ONE assignment, and a sitting is created from its assignment's definition, M0111:140-243; a second creation path was not searched for); kesiapan_kelas_per_mapel; generate_report; kenaikan_rencana/hasil/tetapkan | M0123 and others | per-learner list; one assignment (one definition); counts people; no maths; promotion of people | NO (not read line by line: management_learner_detail, professional_learning_record, evaluation_hub, judged per-learner) |
 | T1 | Uji Cepat class average | src/lib/hasil-ujicepat.ts:87 via pengajar.ts:1752-1784 | one assignment, so one definition | NO |
 | T2 | KomposisiMurid «n of m chapters» | KomposisiMurid.tsx:27-28 | one learner | NO |
 | T3 | topic counts and sorted lows | KomposisiKelas.tsx, KomposisiSekolah.tsx | rows of 15 and 16 | ALREADY WITHHELD (inherits) |
