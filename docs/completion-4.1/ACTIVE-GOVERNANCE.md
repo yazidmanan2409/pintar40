@@ -29,6 +29,7 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
   - Sharon FINAL and Daisy PASS on the exact frozen sha; ci and journeys green from the API; a merge commit at that sha;
   - if main moved since the freeze: update the branch with no rewrite, account for the diff by sha256 and tree equality against the verified head, and require ci and journeys green on the new head;
   - a data-writing migration has its step 0 and BEFORE taken before the merge, and is «closed on staging» only with Sharon's AFTER verdict plus main ci;
+  - a milestone is «closed» only when the knowledge base is current for it (see §4, owner 7 Dec);
   - it is never delegated when `.github/workflows`, `CLAUDE.md` or `.claude` change;
   - the owner is informed the same day; production stays the owner's;
   - the delegation lapses if real data ever reaches staging.
@@ -41,6 +42,14 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
 
   Every independent review, verification step, piece of preservation evidence and branch protection stays mandatory.
 - **Unresolved** security or integrity disagreements, and any Critical finding.
+
+- **CI resources (owner, 2 Dec 2026, two directives).** November's GitHub Actions were USD 216.39 metered and **USD 0.00 billed**; the Actions budget is USD 10.
+  - **The 600-minute threshold is an advisory efficiency alert, never a hard restriction.** No necessary verification is skipped, reduced or deferred to stay within it.
+  - **Report actual expenditure apart from estimated consumption.** Distinguish necessary consumption from avoidable waste. Monitoring continues as an engineering efficiency metric.
+  - **Efficiency stays mandatory:** test locally before CI, and eliminate redundant tests, unnecessary runs, and repeats caused by preventable infrastructure failures. The objective is responsible use of resources, not merely zero expenditure.
+  - **No paid runners or other chargeable services without the owner's approval.** Every security, verification, acceptance, merge and deployment gate is unchanged.
+
+- **How the team works (owner, 2 Dec 2026):** «Never sacrifice quality for speed, but equally, never introduce unnecessary complexity in the pursuit of quality.» Autonomy comes with responsibility: challenge one another constructively, find and resolve mistakes without unnecessarily involving the owner, and keep earning trust through the work. **Think independently. Work collaboratively. Act responsibly.**
 
 ## 3 · Safety and evidence: non-negotiable
 `CLAUDE.md` «Never» and «Always» (on main) is the authoritative text. In short:
@@ -55,6 +64,16 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
 Additionally:
 - **Security findings** stay off the public repository.
 - **Staging** is read only within an authorised step, and a verifier who didn't query it says so.
+  - Bob takes the staging reads: step 0, BEFORE and AFTER.
+  - Sharon never queries staging. Her staging verdict rests on Bob's recorded read plus her own API reads of the runs (rule confirmed 7 Dec).
+- **Acceptance belongs to the exact version released** (owner, 7 Dec).
+  - A walk, review or run on any other sha is not acceptance, however small the delta.
+  - Walks print STALE when the head moved. Ruled 7 Dec 09:16Z: they exit 4 on VOID or STALE, and they refuse ACCEPTED without AUDIT_BRANCH.
+- **The independent walk stays independent** (owner, 7 Dec). Z-UX's job «is not to help Second Eye get a green result».
+- **Message latency is the larger operational weakness** (owner, 7 Dec): a sleeping session reads a message 20–40 min late, sometimes after the message's own correction. It is to be addressed on its own.
+- **Verification mechanics** (OBSERVATION, Bob 7 Dec):
+  - Journeys are dispatched on the batch branch with `inputs[ref]` set to the full 40-character sha. Quote the field in zsh.
+  - Function grants are read with has_function_privilege per role, and PUBLIC with `aclexplode(...) where grantee = 0`. A text match on `=X/` also matches named roles.
 - **Infrastructure failures** are diagnosed apart from defects.
 - **No run is repeated under unchanged conditions,** except the one infrastructure re-run allowed when a job died before any test body ran (83, 86).
 
@@ -70,6 +89,14 @@ Additionally:
 - **Measure outcomes:** accepted capabilities, avoidable cycles, regressions per batch. Never finding counts as completion percentages (111).
 
 - **The knowledge base closes every version (owner, 1 Dec):** after every PINTAR version or major accepted milestone, and before the next development phase, the knowledge base is updated to the actual accepted architecture, capabilities, educational policies, engineering lessons, outstanding work and current environment state. Existing authoritative records are updated rather than duplicated. This is part of normal version closure, not an additional process.
+- **The knowledge base is kept current, permanently (owner, 7 Dec).** «PINTAR must never depend on the memory of any individual, agent or provider.» The responsibility continues across every future PINTAR version. It is completed in parallel with development and never delays Audit 79.
+  - **At every completed milestone** (a batch closed on staging, a version closed), the affected knowledge domains (A–J) and HANDOVER are updated, and the working records reach main by a docs-only PR. This is a **closure condition**: the milestone is not «closed» until it is done.
+  - **Significant decisions are recorded with their rationale when they are made,** not reconstructed later. The plan of record logs each one with its time, who decided and why; governance changes go to this file.
+  - **Approved decisions, proposals and historical records stay distinct.** Every item is labelled APPROVED (who, when), PROPOSAL, OBSERVATION or HISTORICAL REASONING, and every document's header states its standing (KB README §4).
+  - **Session retirement** requires knowledge reconciliation first (handover/RECONCILIATION.md).
+  - **Bob owns the currency;** each domain owner keeps their page accurate (KB README §2).
+  - **Two distinctions (owner, 7 Dec):** completing the public knowledge base **does not authorise publishing restricted material** (Sharon reviews confidentiality before each consolidation). Updating the roadmap record **does not approve Revision 3.4**, which stays a proposal until the owner explicitly approves it.
+  - **When Bob declares the knowledge base complete, the owner assesses it independently** for continuity, completeness and accuracy.
 
 ## 5 · Product commitments in force
 **Accounts and confidentiality**
@@ -87,6 +114,7 @@ Additionally:
 - One authoritative verdict for every consumer (78 K-01).
 - The latest completed result is primary, and a retake in progress is secondary (81).
 - Retakes are allowed until passing, with no universal limit; attempt limits, where set, count across versions; a reset needs authorisation (46, 74).
+- **Certifying retakes (owner, 2 Dec 2026, L-166):** learners may retake a certifying assessment **within their permitted attempt limit without teacher approval, until they pass.** Once a learner has passed, **voluntary retakes of that certifying assessment are not permitted.** Learning materials and non-certifying practice remain available under normal access rules. The governed procedures for invalidated results, reassessment and legitimate exceptions are unaffected. **Enforced at the database and the application alike, not by hiding a button.**
 - Certifying results never show answer keys, per-question correctness or percentages to learners. Feedback is qualitative first, and no mastery is inferred from inadequate evidence (74, 74a, 74b, 91).
 - A certificate means mastery under test conditions (55). No attempt number or «Predikat» on it (59).
 - Truthfully state the original result, the recalculated result and the current validity. No CONFIRMED or BERLAKU unless the result in force passes. Public verification never implies validity under review (96, 97, 78 K-05).
@@ -102,7 +130,7 @@ Additionally:
 - **People are told what changed their situation** (an ending, a recalculation, an approved retake). Confidentiality limits how much is said, never whether they learn that something happened.
 - **Accessibility counts as working:** 320 px, keyboard, screen reader, ID and EN, reduced motion.
 - **Language:** ID first, and EN complete. Paper follows the certificate's issued language, and the chrome follows the viewer.
-- **Guidance principle (owner, 1 Dec; Pete's research assessment §9, `docs/research/RESEARCH-ASSESSMENT-VISINF-2019.md` on `claude/hopeful-turing-43hvpr` 7fa711a5):** «PINTAR guides people clearly on how to use it, step by step where that helps. On educational decisions, PINTAR may make evidence-based recommendations, each with its basis, the evidence it rests on and its limits. The educator decides, and may set any recommendation aside.» It bears on Quiet Intelligence and 5.0 planning. The Indonesian wording is Daisy's, from the draft in §9, when convenient.
+- **Guidance principle (owner, 1 Dec; Pete's research assessment §9, `docs/research/RESEARCH-ASSESSMENT-VISINF-2019.md` on `claude/hopeful-turing-43hvpr` 7fa711a5):** «PINTAR guides people clearly on how to use it, step by step where that helps. On educational decisions, PINTAR may make evidence-based recommendations, each with its basis, the evidence it rests on and its limits. The educator decides, and may set any recommendation aside.» It bears on Quiet Intelligence and 5.0 planning. **In Indonesian (Daisy, 2 Dec, `PRINSIP-BIMBINGAN-ID.md` on `ux-1/daisy-experience` 80f570d8):** «PINTAR memandu orang memakainya dengan jelas, langkah demi langkah bila itu membantu. Untuk keputusan pendidikan, PINTAR boleh memberi rekomendasi berbasis bukti, masing-masing disertai alasannya, bukti yang menjadi pijakannya, dan batasnya. Keputusan tetap di tangan pendidik, yang boleh mengesampingkan rekomendasi mana pun.» «Pendidik» and «rekomendasi» are governance words. On screen they stay «guru», and a recommendation is introduced as «Saran dari …».
 
 **AI**
 - No learner personal information reaches an external provider. The AI is for educators only, and learners never interact with the provider (37, 44).
@@ -133,11 +161,26 @@ Additionally:
   - **first-use guidance for heads of department, deans and administrators** is approved for future design assessment only: no mandatory tours, and no interruption to current development.
 
 ## 7 · Open items
+- **PINTAR design language (owner, 2 Dec):**
+  - **Direct line between Pete and Daisy:** approved. Daisy keeps the final say on words and Pete on layout and visuals. Anything that changes which data a screen shows, or how it compares learners or results, goes to Sharon, and to Bob for placement.
+  - **When the design is refined:** after 4.1 is done, as one refinement batch. Until then, product screens keep the current look, and AR-D to AR-H build in it.
+  - **Next week:** Pete reviews the complete PINTAR site and writes his recommendations, as a document only, with no product change. He has not yet been brought back from his pause. Access to staging uses audit-world test accounts only, never real-person data or production, and any credential is entered by Yazid himself.
+  - **Points on Pete's mock-ups for that review:**
+    - the line from Pemetaan Awal to Uji Penguasaan, since they are different instruments;
+    - evaluative sentences about a learner;
+    - the class dot plot, against «tidak dibandingkan … bukan peringkat»;
+    - access to the question text and learners' chosen answers on the per-question view;
+    - restoring Bantuan, Laporkan masalah, ID/EN and Keluar.
 - **Production gate PR-22,** including the hosted Auth check (18, 98, 103).
 - **PR-23:** L-112 is closed on staging by AR-B (main `40eb7cce`, staging 318). Production shared-computer use waits on a promotion that takes it.
 - **IP protection,** parked until 4.1 closes (105).
 - **Audit 79:** AR-B to AR-H (99, 111). **Part II is approved in principle**, with its scope set after Part I closes.
+- **Session renewal (owner, 7 Dec):** at each completed batch, sessions are renewed from handover packs (docs/coordination/handover/). **Knowledge reconciliation (RECONCILIATION.md) is a mandatory prerequisite for every session retirement, Bob's included**, followed by the new session's three-point continuity check.
 - **Rationalisation milestone (54):** follows Audit 79 Part II and comes before substantive 4.5 development.
+  - **First priority within it (owner, 7 Dec):** «Design once. Build once. Verify once. Reuse everywhere.» The design grammar and a shared component architecture come first, immediately after 4.1 and before any 4.5 build, as a priority rather than a backlog item.
+  - The aim is that fundamental behaviours are guaranteed once by shared components, each tested once: anchor landing, focus visibility, tap targets and wrapping, and block presentation. The evidence is plan of record dea50629.
+  - Each guarantee is verified once, at its proper level (unit, component or browser), and named with that level in the inventory. The shared foundation is rationalisation's **first deliverable**, not something introduced gradually during 4.5. **From 4.5 onward, every new screen inherits these guarantees by default** (owner, 7 Dec).
+  - Until 4.1 closes, only non-code preparation is allowed: the grammar (Pete and Daisy), the «Never» lines (Sharon), and a «Built from» component inventory (Second Eye, between batches). There is no product change in 4.1.
 - **R-2, retention and deletion (PR-2):** including backup retention (O11), a restore resurrecting deleted data (M-2), and its extension to support records **and to the knowledge base and operational records** (owner, 1 Dec, KB-C: covered without pre-empting the policy or legal decisions). An outstanding policy and production-readiness requirement; counsel per PRQ-3.
 - **Knowledge base and continuity (owner, 1 Dec).** Keep it comprehensive in substance and simple in structure; reuse authoritative records; no new governance layer. AR-C stays the priority.
   - **KB-A · Restricted knowledge:** a separate private GitHub repository is approved in principle. Sharon proposes:

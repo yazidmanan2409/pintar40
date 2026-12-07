@@ -20,6 +20,14 @@
   - **Daisy (words and screens):** her PASS is required for anything a person sees.
 - **Bob (Chief Architect):** sequences the work, settles placements, sends «settled» when a batch is ready for acceptance, and keeps this record.
 
+## 2a · Continuity rules (owner, 7 Dec)
+
+- **Knowledge-base currency closes every milestone** (ACTIVE-GOVERNANCE §2 and §4). Decisions are recorded with their rationale when made; approved, proposed and historical items stay labelled and distinct.
+- **Sessions are renewed at each completed batch,** with role packs in `docs/coordination/handover/` and the three-point continuity check. A handover transfers responsibility; it does not reproduce conversation history.
+- **No session retires before knowledge reconciliation** (`handover/RECONCILIATION.md`).
+- **Acceptance belongs to the exact version released.**
+- **Restricted material is never published by completing the public knowledge base.**
+
 ## 3 · Historical decision registers (read for history, not for current rules)
 
 | Register | Standing |
