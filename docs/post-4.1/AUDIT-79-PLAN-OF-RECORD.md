@@ -1555,3 +1555,28 @@ Full pace resumes on the owner's morning.
   - review rounds before FINAL.
   The comparison is reported when AR-D2 closes. No new tooling is built for it.
 - **Scope:** the siap.sh and walk-guard PR is already-approved work, not an addition. Nothing else enters 4.1.
+
+### 7 Dec 09:44Z: #55 re-frozen at 022ebac7; AR-D2 BUILT at b666f199
+
+- **#55 head moved:**
+  - Second Eye pushed 022ebac7 at 09:36Z, test-only: experience.test.ts moves two count expects from 323 to 324. The migration is unchanged.
+  - On the old head, ci 47787530549 was cancelled by the push, which suggests 4175056f would have gone red on the count. I cancelled journeys 47787577409.
+  - The new runs are ci 47791661023 and journeys 47792595329, on 022ebac7.
+  - Daisy's re-read and Sharon's FINAL are requested on 022ebac7 (AR-D bd91d359 precedent).
+- **Rule given to Second Eye:** announce before pushing to a frozen head. Bob re-freezes, re-dispatches and asks for re-reads.
+- **Rework count, #55:** 1 push after freeze.
+- **Lesson (OBSERVATION):** the freeze checklist should run the baseline-count tests against main plus every PR merging ahead of it.
+- **AR-D2 BUILT** (not settled) at ar79/ar-d2 b666f199, with main merged in (801e2e34):
+  - Migration 20270130110000 sorts after 20270130100000, revokes from every client role including service_role, and asserts it.
+  - Tests:
+    - ARD2-D01..D11 and S01..S07 (db);
+    - A01..A07 (renders);
+    - red on main for 16/18 db and 6/7 app tests.
+  - Readers rendered: KisiTopik, KomposisiKelas, KomposisiSekolah and NilaiLaporan. The class evidence page is source-read only, so Z-UX renders it.
+  - **Order conflict:** AR-D2 merges after #55, then moves the count to 325.
+  - **Next:**
+    - Sharon's review;
+    - Daisy's 4 word questions and her five facts;
+    - Z-UX's fixture (mixed cell, second version) and guards;
+    - freeze;
+    - walk.
