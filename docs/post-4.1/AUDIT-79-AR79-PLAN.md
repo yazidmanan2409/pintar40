@@ -259,6 +259,37 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 
 **Not in this sequence:** the AR-D3 sweep's six beyond-O1 findings, the cross-chapter rule, and versions versus ids. Those are the owner's decisions; nothing is built from them without his word.
 
+
+### 2b · One root cause per batch (owner, 7 Dec 21:55Z; applied progressively)
+
+The 24 units are not a target. Each batch carries **one root cause, one rectification, one closure**, sized to what the team has shown it can close without rework (AR-A to AR-D3), not to what it could do in theory. The approved scope is unchanged; only the cut changes.
+
+**The rule, applied at each unit's impact map (no separate planning pass):**
+1. The impact map names the root cause in one line. If it names two, the unit splits before any code; each part gets its own id (E2a, E2b …).
+2. One rectification: at most one migration, one shared function or one set of keys for one surface.
+3. Verification is not duplicated: a batch's walk runs its own steps and the plant for its own fault; earlier steps run only as the existing regression set, not re-walked by hand. Tests that already cover a guard are cited, not rewritten.
+4. Sharon's «kept whole» bindings stay whole: a security rule is never split across batches. Where a binding and this rule meet, the binding sets the minimum size.
+
+**Re-cut of the next units (the rest are cut at their own impact map):**
+
+| Unit | One root cause | Was |
+|---|---|---|
+| AR-D3 | figures pooling two tests in one chapter (in flight, not re-cut) | AR-D3 |
+| E1 | one untrue sentence at the used-up, not-passed end | E1 (already one cause) |
+| E2a | the database does not enforce the content check at mark, approve and publish (Sharon's five cases, kept whole) | E2 |
+| E2b | an author can clear or downgrade their own quality finding | E2 |
+| E3a | no shared «may do / why not» read; one first user | E3 |
+| E3b | the PIN-recovery line on every PIN-recovery refusal (a check) | E3 |
+| E4a | Studio «Pindahkan» (button #4) | E4a |
+| E4b1 | assign_release (buttons #1, #2: one RPC) | E4b |
+| E4b2 | quick-test pass mark (#3) | E4b |
+| E4b3 | Uji Cepat with no chapter, and the error read as «empty» (#8) | E4b |
+| E4b4 | «Siap» and the f4 card (#9) | E4b |
+| E4c | certificate review with no result-in-force rule (#7; L-67) | E4c |
+| E5 | transfer: one helper, the receiver learns only whether (#5, #6, L-38; kept whole) | E4c + E5 |
+
+E2b runs only if E2a's first red test shows the finding columns are open; if Sharon reads them as part of her E2 binding, they stay in E2a. F, G and H units are cut the same way when their maps are written.
+
 ## 3 · Not built in AR-79, named for the closure report
 
 | Finding | Why | Where it goes |
