@@ -35,6 +35,7 @@ No other educational product I know makes "we cannot conclude this yet" a visibl
 |---|---|---|
 | `PINTAR-01-murid-ponsel.png` | A learner on a phone: sign-in with the class card first; home as one labelled path with one button; the result when passed; the result when not passed. | Card sign-in as the last link; three header rows; the chapter shown twice; five unlabelled dots; a seven-step tour; a result page whose largest element is the word «Hasil». |
 | `PINTAR-02-guru-kelas.png` | One class page for a teacher on desktop: headline, one suggestion with its basis, where the class stands, which objectives need another look, what is running, what can be done. | Three pages («8A», «Lihat bukti», «Langkah berikutnya»), five equal buttons, a 560px column, policy sentences as openers. |
+| `PINTAR-04-pimpinan.png` | The head of school's first page: one sentence, the decisions waiting, «Kesiapan bukti» as the opening picture, and objectives per class as a coloured map. No names and no per-learner dots. | Three overlapping pages (leader home, school page, Ringkasan Sekolah) built from cards of sentences; the class × objective table as text. |
 | `PINTAR-03-guru-ponsel-cetak.png` | The same evidence on a phone (two screens) and on one composed A4 page with room to write. | A 3,600px phone page; a three-page printout that is the screen reflowed. |
 
 The learner's question screen is deliberately not redrawn. It is the best screen in the product.
@@ -80,5 +81,6 @@ Items 1, 2 and 3 are small and would change how PINTAR feels more than anything 
 
 ## Not yet done
 
-- Leaders, administrators, Studio and the certificate are assessed in part 1 but not redrawn. I would draw the head of school's first page next («Kesiapan bukti» as the opening picture, with no dot strip and no names), if this direction is approved.
+- The school administrator's first page and Studio are assessed in part 1 but not redrawn. The certificate stays as it is.
+- Concept 04 (head of school) asks Sharon one question: may the class × objective map for a chosen chapter appear at school level with today's thresholds.
 - Widths below 390px and English were not drawn.
