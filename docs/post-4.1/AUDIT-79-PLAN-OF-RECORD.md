@@ -2075,3 +2075,23 @@ Full pace resumes on the owner's morning.
   - both calculators: anon, authenticated and **service_role FALSE**, PUBLIC 0.
   - **Every expected value holds** (Sharon's condition 6; ARD2-BUILD «Staging (S8)»).
 - **Next:** main ci 47877080267 (in progress at 17:20Z); then Sharon's staging verdict, giving «closed on staging». The KB step is deferred by the owner's pause (12:44Z, 13:00Z).
+
+### 7 Dec 17:25Z: Owner approves AR-D3 (the chapter figure across tests) before AR-E
+
+- **Owner's words**, answering «shall I start AR-D3 for the chapter figure (O1) before AR-E?»: «Yes please». **APPROVED (owner):** one small batch, added to 4.1 scope, placed before AR-E.
+- **AR-D3 scope** (O1; Sharon's required fix, ac15ae77): on /bukti and the class report, a class whose chapter figure stands on more than one test definition shows no «Pemahaman» percentage and no «Kenaikan» change.
+  - It shows Daisy's line instead: «Lebih dari satu tes. Bab ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.»
+  - The decision is made where the figure is computed, once, by the same rule as AR-D2: count distinct definitions, with suppression first. It is never made per page.
+  - A plant goes red when a mixed-test class draws a chapter figure.
+  - Red first. Single-test classes are byte-identical.
+  - Staging S8: the chapter figures are unchanged where no class is mixed.
+  - Nothing beyond O1.
+- **Sequence (Bob):**
+  1. **The safeguard PR goes first, now.** ar79/preflight-not-run (8ed9ff42) takes main 18e238b9 in with no rewrite, then: PR; ci; Sharon's FINAL on that sha; merge. It is already built and touches only scripts/dev and selftest.
+  2. **AR-D3 is built in parallel** from main 18e238b9. It freezes only after the safeguard PR merges, with main merged in, so main never moves under a frozen batch (the #54/#55 lesson).
+  3. Then the usual cycle: Sharon MET, Daisy's words, Z-UX's walk (8V is already in the fixture), «settled», PR with ci and journeys, Sharon FINAL, S8, merge.
+  4. **AR-E** follows AR-D3.
+- **Unchanged:**
+  - knowledge-base work stays paused;
+  - the journeys Mailpit branch (claude/z-ux-journeys-mailpit a9b7db0c) waits for Sharon's review and the owner's merge;
+  - AR-D2 waits for main ci and Sharon's staging verdict.
