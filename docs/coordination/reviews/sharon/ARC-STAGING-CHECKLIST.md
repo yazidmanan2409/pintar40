@@ -15,6 +15,7 @@ Staging is at **318** (`20270128150000`, main's last migration). `staging.yml` a
 | 322 | *(PENDING, added ~08:15Z)* `supabase/migrations/20270128190000_no_voluntary_retake_after_a_pass.sql` | ~~*(declared ~09:10Z, NOT yet verified)* `761693dac7438376c3c34caad7d307aad23dea5b7c589957680123cbad3ca41b`~~ ~~*(~09:55Z: verified at d458de39, but NOT accepted: finding 322-G1, a service_role widening; a new sha follows)*~~ *(~10:30Z, verified at a143b3ec:)* **`086604ace5a10736ba4b210fcf984ce70851cefeb5baa46f067c25e398b8fe95`**. Recompute at the frozen head | `may_start_assessment` and `minta_percobaan` refuse `PASSED_IN_FORCE`; `daftar_pengerjaan` reflects it; new internal helper `lulus_berlaku` |
 
 - **All three are DDL and registry metadata only. None writes learner or school data.**
+- **Recomputed at the frozen head 1cc17a7a (PR #51), 2026-12-07 ~01:25Z: all four match the table above** (319 e4543431…, 320 79c03aed…, 321 c800f210…, 322 086604ac…). Main's last migration is 318 (20270128150000), so the order is exactly 319 → 320 → 321 → 322. **The ci and journeys runs on the frozen head are green** (ARC-BUILD.md, «AR-C freeze verified»). Still required after the owner's merge: ci green on the merge commit and `staging · database and sign-in` green, from the API.
 - **Before the merge:** recompute each sha at the frozen head (`git show <sha>:<file> | sha256sum`). **Any mismatch: stop, and bring it to me.**
 
 ## 1 · Step 0 (BEFORE the merge; it must be 0)
