@@ -1,0 +1,40 @@
+# AR-D3 sweep review: completeness and the owner's three bounds (Sharon, 2026-12-07 ~18:10Z)
+
+**Read:** `ARD3-SWEEP.md` on `ar79/ar-d3` at 8e48ef376bffd7f0f33aacc045424c755b3623e0 (docs only, on main 18e238b9). Like the sweep, my reading is **code, not tests**: every rating below is a hypothesis until a test settles it.
+**The owner's bounds (17:40Z).** A sweep YES joins AR-D3 only when all three hold: (1) the same confirmed root cause, a figure aggregating sittings across more than one test definition; (2) the fix is AR-D2's existing rule; (3) no new calculation rule, architectural change or scope expansion. Anything else is recorded for the owner.
+
+## 1. Completeness
+- **Calculators: complete.** I listed every `calc_*` function in `supabase/migrations` (latest definition of each): 17 real calculators, all in the sweep. Class: chapter_mastery (1), comprehension (2), net_gain (3), readiness_distribution (7), misconceptions (11), participants (17-20), topic_mastery (15). Institution: net_gain (5), cohort_comparison (6), safety_gate_pass_rate (10), competency_outcomes (16), participants, verified_credentials (17-20). Item: correctness_rate, distractor_uptake, position_effect (12-14). Plus learner_result (17-20). The four `calc_probe_*` are test probes and are rightly absent.
+- **Other functions that aggregate results:** I scanned for any other function that averages, sums or counts results. Beyond the sweep's rows I found `evaluate_session` and `evaluate_session_kunci` (one sitting: NO) and the question-health views (they are the item and misconception views behind rows 11-14). Nothing is missing.
+- **`src/`: complete.** I scanned `src/` for means and rates over results. Nothing aggregates across test definitions beyond the sweep's rows: `pengajar.ts` (the before→after pairing, row 4), `hasil-ujicepat.ts` (T1), `siklus.ts`, `evaluation.ts` and `konfigurasi/page.tsx` compute no cross-test figure.
+- **Two real gaps in the sweep itself:**
+  - **Rows 21-25 were «not read line by line».** I read three. `kesiapan_kelas_per_mapel` counts distinct learners per class and subject (a count of people, no mean): NO. `tujuan_belum_tercapai` is a per-learner list and reads each sitting's own definition: NO. `teacher_question_evidence` counts «answered / correct / presented» per item over the sittings it selects: **the sweep says «one assignment (one definition)», and I could not confirm that from the function.** Treat that row as UNSURE until a test shows what it selects. The management_learner_* and promotion functions I did not read.
+  - **Row 11 (misconceptions) may include non-official sittings (not verified).** If it does, that is a separate integrity defect, not a pooling one: practice sittings would count in a class pattern shown to a teacher. It needs its own test now, whatever the owner decides about pooling.
+
+## 2. The three bounds, item by item
+
+| Item | Bound 1 same root cause | Bound 2 AR-D2's existing rule | Bound 3 no new rule or scope | Rating |
+|---|---|---|---|---|
+| 1 class.chapter_mastery, 2 comprehension, 3 net_gain, 4 before→after | yes | yes (per chapter; a class figure is withheld when any chapter behind it is mixed) | yes, provided it is decided once where it is computed | **JOIN (O1)** |
+| 5 institution.net_gain | yes: the same (person, chapter) pairs | yes: the same per-side rule | yes: the same helper, school level | **JOIN** |
+| 6 institution.cohort_comparison | literally yes | **no**: it pools over every chapter and every class; AR-D2 defined no cohort cell | **fails**: a new cell, and a new surface | **OWNER** |
+| 7, 8, T4, 9 readiness bands and the named list | doubtful: each learner is counted once from their own single latest result; nothing is averaged | **fails**: there is no chapter cell to apply the rule to | **fails**: «whose latest, in which chapter» is a new rule | **OWNER** |
+| 10 institution.safety_gate_pass_rate | literally yes | **fails**: a school-wide rate has no chapter cell | **fails**: a new rule; and it counts sittings, not learners (a retake counts twice), a second defect | **OWNER** |
+| 11 class.misconceptions | doubtful: a count per code, not a pooled percentage | **fails** | **fails** | **OWNER**, and test the non-official question at once |
+| 12-14 item figures, row 22 | unverified | **fails**: no cell | **fails** | **OWNER**, after a test shows (a) whether one item can sit in two definitions and (b) which screens, if any, show these figures to a teacher or learner. If none do, say so, and the owner has little to decide |
+
+**Net gain, «one pre + one post» (Bob's question 3): within the bounds,** as the necessary reading of AR-D2's rule for a figure that is a difference of two sides. Conditions:
+- the rule is applied to each side separately, within the chapter cell: one PRE definition and one POST definition. A cell with one PRE and two POST is withheld; one and one is shown;
+- AR-D2's order is kept: below the minimum first, then the definitions rule;
+- the same helper serves class net_gain, before→after and institution net_gain, so the answer cannot differ between surfaces;
+- tests: a cell with 1 PRE and 1 POST still shows; 1 PRE and 2 POST withholds; 2 PRE and 1 POST withholds.
+
+**«Versions vs definition ids»:** I agree it stays as AR-D2 has it. Counting versions would be a new rule, so it goes to the owner.
+
+## 3. What the owner must be told, by name
+1. The cross-chapter mean (rows 2 and 6 when each chapter has one test) aggregates different tests into one percentage. It stays outside AR-D3 on bound 3, not bound 1. The owner decides the general rule (my 17:51Z message).
+2. Rows 6, 7-9, 10, 11 and 12-14, each with the reason in the table.
+3. The non-official-sitting question in row 11, as a possible integrity defect.
+4. The sweep's rule gap (d): ad-hoc sittings are excluded only by mode, outside the topic calculators. A test should pin that.
+
+**Verdict on the sweep: COMPLETE for calculators and `src/`, with the two gaps above. AR-D3 may build items 1-5.** Second Eye's design read goes through my usual conditions (red first, a plant red when a mixed-test class draws a chapter figure, the figure and its change both withheld in Daisy's words).
