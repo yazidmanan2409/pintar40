@@ -103,6 +103,7 @@ import { ardMenungguDbTests } from "./ard-menunggu-db.test";
 import { ardMenungguAppTests } from "./ard-menunggu-app.test";
 import { serviceRoleGrantTests } from "./service-role-grants.test";
 import { arbL134Tests } from "./arb-l134.test";
+import { siapDigestTests } from "./siap-digest.test";
 import { arbL134LayarTests } from "./arb-l134-layar.test";
 import { arbMasukTests } from "./arb-masuk.test";
 import { arbL99Tests } from "./arb-l99.test";
@@ -2290,6 +2291,7 @@ export const staticTests: SelfTest[] = [
   ...ardMenungguAppTests,
   ...serviceRoleGrantTests,
   ...arbL134Tests,
+  ...siapDigestTests,
   ...arbL134LayarTests,
   ...arbMasukTests,
   ...arbL99Tests,
