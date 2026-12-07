@@ -8492,6 +8492,24 @@
       "runner": "db",
       "proves": "R-1, r1.sql: after the class moves up into the next school year (kenaikan_tetapkan), the old class's open sitting is TERMINATED and start, resume, answer and submit are each refused.",
       "skip_justification": "needs a reachable Postgres with the migrations and the synthetic seed applied (CI local stack via SUPABASE_DB_URL)"
+    },
+    {
+      "id": "ARD-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D, «Menunggu Anda» (C-4; Sharon's D-1 to D-6), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya as each reader against the migrations, each case rolled back, on the human_evaluation seed: a held sitting, a continue request, an extra-attempt request, a management decision, a key correction and an integrity observation each count 1 for the person who owns the decision and 0 for everyone else (the requester, the proposer, the referrer, the learner, another school's teacher), and 0 when the act would refuse (a suspended learner, a professional sitting, a pass in force, a permission already given, a decided case); ten plants of the migration's predicates are caught"
+    },
+    {
+      "id": "ARD-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D (Sharon's D-2, D-4, D-6), red first, selftest/ard-menunggu-db.test.ts reads the catalogue: menunggu_saya returns exactly (jenis, n, tertua, lingkup), takes no parameter, is SECURITY DEFINER and STABLE, is executable by authenticated only, has exactly one STAFF client_rpc_registry row, and its lingkup names only the reader's own school"
+    },
+    {
+      "id": "ARD-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D (Sharon's D-1), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya and daftar_pengerjaan as the same teacher in five cases and requires the held-sitting and continue-request counts to equal the rows the teacher's «Siapa» read lists (the suspended learner and the resumed sitting count 0 in both)"
     }
   ]
 }
