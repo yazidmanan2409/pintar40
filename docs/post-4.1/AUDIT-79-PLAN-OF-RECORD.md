@@ -2105,3 +2105,21 @@ Full pace resumes on the owner's morning.
   - Any YES beyond O1 goes to the owner before AR-D3 widens. Nothing is added silently.
   - Purpose: close the whole family in AR-D3, not in an AR-D4.
 - **Sequence:** the safeguard PR; AR-D3 (sweep, build, freeze after the safeguard merge); AR-E (ARE-K01 first); AR-F; AR-G; AR-H. The items already placed in AR-H stay there: O2 (the 8-row cap with no count) and the 1280 note cut at the card edge.
+
+### 7 Dec 17:35Z: Owner: «you and team do whatever is necessary to bring us home» (overnight)
+
+- **Owner's words:** «I am going to sleep, you and team do whatever is necessary to bring us home.»
+- **Bob's reading, stated so the owner can check it in the morning:**
+  - The team continues 4.1 through the planned sequence: #59 (safeguards), AR-D3, AR-E, AR-F, AR-G, AR-H.
+  - Each batch merges only under ACTIVE-GOVERNANCE §2, with every condition: Sharon FINAL and Daisy PASS on the exact frozen sha; ci and journeys green from the API; a merge commit at that sha; staging BEFORE and AFTER; Sharon's staging verdict.
+  - **Nothing here widens Bob's authority.** Still the owner's, queued for the morning:
+    - production;
+    - spending;
+    - the journeys Mailpit workflow change (claude/z-ux-journeys-mailpit), which goes to him after Sharon's read;
+    - CLAUDE.md and PR #57;
+    - lifting the KB pause;
+    - any new scope.
+  - **AR-D3 sweep findings:** a YES that is the same fault (a percentage, mean or change combining more than one test definition) enforces the owner's existing rule of 4 Dec 04:19Z, so it joins AR-D3 when Sharon rates it, with the rationale recorded here. Anything outside that family waits for the owner.
+  - A Sharon FAIL, a Critical finding or an unresolved disagreement stops that batch until morning.
+  - The pace stays measured: no run is repeated under unchanged conditions. The driver fires every 2 hours.
+  - The owner gets one morning report: merges, staging outcomes, the AR-D2 rework counts against AR-D, and the decisions waiting for him.
