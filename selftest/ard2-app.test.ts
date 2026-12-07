@@ -293,7 +293,7 @@ process.stdout.write(JSON.stringify(["id", "en"].map((locale) => renderToStaticM
       const baru = ada.filter((p) => !(p in DIPERIKSA));
       c.expect(baru.length === 0, `a reader of the envelope not examined for AR-D2: ${baru.join(", ")}`);
       const hal = baca(ctx.repoRoot, "src/app/mengajar/[kelas]/bukti/page.tsx");
-      c.expect(/const bagian = semuaBagian\.filter\(\(b\) => angkaBoleh\(b\) !== null\);/.test(hal) && /bagianBanyakTes\.map/.test(hal) && /laporan\.bab\.beberapa_tes/.test(hal)
+      c.expect(/const bagian = semuaBagian\.filter\(\(b\) => angkaBoleh\(b\) !== null\);/.test(hal) && /bagianBanyakTes\.map/.test(hal) && /mengajar\.bukti\.bagian_banyak_tes/.test(hal) && !/laporan\.bab\.beberapa_tes/.test(hal)
         && /const bagianTertahan = semuaBagian\.filter\(\(b\) => angkaBoleh\(b\) === null && b\.withheld == null\);/.test(hal),
         "the evidence page does not take its figures through angkaBoleh, or counts a mixed part as too few");
       return c.verdict(`${ada.length} files name the envelopes, each examined: ${ada.join(", ")}`);
@@ -311,7 +311,7 @@ process.stdout.write(JSON.stringify(["id", "en"].map((locale) => renderToStaticM
       const hle = baca(ctx.repoRoot, "src/lib/hle.ts");
       c.expect(/"kisi\.tanggal\.selesai": \{ default: "selesai \{tanggal\}", en: "finished \{tanggal\}" \}/.test(hle), "the date word is not «selesai» / «finished»");
       const kunci = ["kisi.tes.banyak", "kisi.tes.banyak_alasan", "kisi.tes.banyak_sr", "kisi.tanggal.selesai", "kisi.tanggal.selesai_rentang", "kisi.tes.label", "kisi.tes.catatan",
-        "kisi.topik.belum_ditentukan", "kisi.topik.belum_ditentukan_dasar", "laporan.bab.beberapa_tes", "laporan.sekolah.ranah_tertahan.uji.satu",
+        "kisi.topik.belum_ditentukan", "kisi.topik.belum_ditentukan_dasar", "laporan.bab.beberapa_tes", "mengajar.bukti.bagian_banyak_tes", "laporan.sekolah.ranah_tertahan.uji.satu",
         "laporan.sekolah.ranah_tertahan.uji.banyak", "laporan.sekolah.ranah_tertahan_semua.uji.satu", "laporan.sekolah.ranah_tertahan_semua.uji.banyak"];
       const tanpa = kunci.filter((k) => !new RegExp(`"${k.replace(/\./g, "\\.")}": \\{ default: "[^"]+", en: "[^"]+" \\}`).test(hle));
       c.expect(tanpa.length === 0, `AR-D2 keys without both an ID and an EN string: ${tanpa.join(", ")}`);

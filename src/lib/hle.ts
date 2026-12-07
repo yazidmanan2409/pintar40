@@ -142,7 +142,7 @@ export type HleEvent =
   | "laporan.komposisi.topik_di_bawah_sebagian" | "laporan.komposisi.topik_di_bawah_banyak_sebagian" | "laporan.komposisi.topik_semua_sebagian" | "laporan.komposisi.topik_tertahan.satu" | "laporan.komposisi.topik_tertahan.banyak" | "laporan.komposisi.topik_tertahan_semua"
   // AR-D2 (Daisy, ARD2-KATA.md v2, accepted by Sharon 04:18Z): a figure says which test and when, and a mixed one is withheld
   | "kisi.tes.banyak" | "kisi.tes.banyak_alasan" | "kisi.tes.banyak_sr" | "kisi.tanggal.selesai" | "kisi.tanggal.selesai_rentang"
-  | "kisi.tes.label" | "kisi.tes.catatan" | "kisi.topik.belum_ditentukan" | "kisi.topik.belum_ditentukan_dasar" | "laporan.bab.beberapa_tes"
+  | "kisi.tes.label" | "kisi.tes.catatan" | "kisi.topik.belum_ditentukan" | "kisi.topik.belum_ditentukan_dasar" | "laporan.bab.beberapa_tes" | "mengajar.bukti.bagian_banyak_tes"
   | "laporan.sekolah.ranah_tertahan.uji.satu" | "laporan.sekolah.ranah_tertahan.uji.banyak"
   | "laporan.sekolah.ranah_tertahan_semua.uji.satu" | "laporan.sekolah.ranah_tertahan_semua.uji.banyak"
   | "laporan.kelas.judul" | "laporan.institusi.judul"
@@ -3955,6 +3955,8 @@ const table: Table = {
   "kisi.topik.belum_ditentukan": { default: "Topik belum dapat ditentukan", en: "Topic cannot be determined yet" },
   "kisi.topik.belum_ditentukan_dasar": { default: "Hasil ini tidak digabung dengan topik lain.", en: "These results are not combined with any other topic." },
   "laporan.bab.beberapa_tes": { default: "Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "More than one test. This topic was tested with more than one test, so the figures are not combined." },
+  // Daisy (lane-daisy 36af15b3): the evidence page's parts are learning objectives, so a part is never called a topic
+  "mengajar.bukti.bagian_banyak_tes": { default: "{nama}: Lebih dari satu tes. Bagian ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "{nama}: More than one test. This part was tested with more than one test, so the figures are not combined." },
   "laporan.sekolah.ranah_tertahan.uji.satu": { default: "1 tujuan pembelajaran lain belum ditampilkan karena diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "1 more learning objective is not shown because it was tested with more than one test, so the figures are not combined." },
   "laporan.sekolah.ranah_tertahan.uji.banyak": { default: "{n} tujuan pembelajaran lain belum ditampilkan karena masing-masing diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "{n} more learning objectives are not shown because each was tested with more than one test, so the figures are not combined." },
   "laporan.sekolah.ranah_tertahan_semua.uji.satu": { default: "1 di antaranya diuji dengan lebih dari satu tes.", en: "1 of them was tested with more than one test." },

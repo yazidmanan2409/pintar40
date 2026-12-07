@@ -198,7 +198,7 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
               </div>
               {bagianBanyakTes.map((b) => (
                 <span key={b.objective_id ?? b.code} className="pin-ms" data-bagian-banyak-tes="">
-                  {`${b.title && b.title.trim() !== "" ? b.title : b.competency}: ${s("laporan.bab.beberapa_tes")}`}
+                  {s("mengajar.bukti.bagian_banyak_tes").replace("{nama}", b.title && b.title.trim() !== "" ? b.title : b.competency)}
                 </span>
               ))}
               {bagianTertahan.length > 0 && typeof bagianTertahan[0].needed === "number" ? (
