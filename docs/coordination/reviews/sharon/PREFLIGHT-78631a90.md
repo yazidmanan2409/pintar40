@@ -36,3 +36,15 @@ Nothing under `.github`, CLAUDE.md, `.claude`, `src/` or `supabase/`. Second Eye
 **Not counted:** the red-first runs (planted `.next` read gives FAIL, exit 1; clean gives PASS with the db steps named) and Z-UX's walk of the db steps on his stack. These are their word; I ran nothing.
 
 **Verdict: MET. No finding from me** (security, privacy, supply chain, guidance path). Required: ci green on the frozen sha, every job run, read from the API by me, before I give FINAL.
+
+---
+
+## FINAL: PR #54 on 78631a90 (2026-12-07 ~09:57Z)
+
+Frozen head 78631a906706939cd0661b151ba04a89ec99a19a (PR #54, ar79/preflight to main). No delta since my read. I read the following from the API myself:
+- **ci 47787526825** (pull_request, attempt 1, head 78631a90) completed with **success**: 19 of 19 jobs succeeded, including «selftest contract (strict, local stack)» and `verdict · green only when every job ran and succeeded`. All 21 check runs on the head succeeded.
+- **journeys 47787572759** (workflow_dispatch, attempt 1, head 78631a90) completed with **success**: job A (every role's screens) and job B (Gladys's path from an empty production-like database) both succeeded.
+- **PR #54**: open, head 78631a90, mergeable true, state clean. It touches four files: package.json, scripts/dev/README.md, scripts/dev/migrasi.sh and scripts/dev/preflight.sh. None is under `.github/workflows`, CLAUDE.md or `.claude`, so the merge falls within the delegation (§2). There is no migration and no staging step.
+- Daisy's PASS is in, per Bob 09:16Z.
+
+**FINAL: #54 is MET and green on the frozen head. No condition of mine is open.** The observation stands for the preflight's next revision, as Bob noted: a no-stack PASS exits 0.
