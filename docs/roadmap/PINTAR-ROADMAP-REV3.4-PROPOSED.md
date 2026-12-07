@@ -404,7 +404,7 @@ The baseline is the master sequence §4 (23 Nov).
 | D34-12 | The common design grammar defined early, after Pete's review | Define early; apply progressively | §3.3 |
 | D34-13 | Early R-2 and retention enforcement | Supported, with the real-data condition | §3.3, §4.1 |
 | D34-14 | Interim educator reviews | End of 4.5 and end of 4.8, focused, separately authorised; the walkthrough preserved at 5.0 | §2.1 |
-| D34-15 (owner, 7 Dec) | Shared component foundation | «Design once. Build once. Verify once. Reuse everywhere.» The design grammar and shared components are the first priority of rationalisation, immediately after 4.1 and before any 4.5 build. Every later release builds on them. | §3.3 |
+| D34-15 (owner, 7 Dec) | Shared component foundation | «Design once. Build once. Verify once. Reuse everywhere.» The design grammar and shared components are the first priority of rationalisation, immediately after 4.1 and before any 4.5 build. Every later release builds on them. Each guarantee is verified once at its proper level (unit, component or browser); from 4.5, every new screen inherits them by default. | §3.3 |
 
 **Independent team review (at the appropriate planning gate).** Sharon, Daisy, Pete, Second Eye and Sol each challenge this roadmap independently, from their own perspective. They are asked for:
 - overlooked dependencies;
