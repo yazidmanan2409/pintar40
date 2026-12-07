@@ -1923,3 +1923,4 @@ Full pace resumes on the owner's morning.
      - The fix: the crawl uses the same exclusion and the pinned sink.
      - C3 must fail on any running container whose image is not in the lock, with a test.
      - Both go in the scripts/dev PR. Neither is new 4.1 scope.
+- **Daisy (12:38Z, before the hold):** words on 63b91e6b read SAMA 15, BEDA 0, BELUM 0 in ID and EN; kata-terlarang v3.3 has 0 hits. hle.ts and src/ are unchanged since 68ed3453. Recorded on lane-daisy 54e132bf (ARD2-KATA.md). Her §2 PASS waits only on Z-UX's walk of this sha, with the head the same at start and end.
