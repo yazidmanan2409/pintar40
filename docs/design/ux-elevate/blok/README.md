@@ -22,10 +22,12 @@ Every block guarantees:
 2. **Wraps at 320 with no horizontal overflow.** `[browser]` This is checked at 320, 390, 768 and 1280.
 3. **Every interactive part is at least 44 × 44 px.** `[component]`
 4. **The focus ring is always whole.** `[component + browser]` It is visible with `:focus-visible` and never clipped by a card, list or scroll container: the ring is inset, or the container does not clip.
-5. **Anchors land below the sticky header** `[browser]` at every width. The header height comes from the shell, and focus moves to the target heading.
+5. **Anchors land below the sticky header** `[browser]` at every width. The header height comes from the shell, and focus moves to the target heading. The ring shows only on keyboard arrival (`:focus-visible`), never after a mouse click or tap. This is where the AR-H greeting-heading ring gets fixed, once.
 6. **Text is at least 12 px.** `[component]` Contrast is at least 4.5:1 on the block's own fills, using product tokens only.
 7. **Meaning is never colour, shape or outline alone.** `[component]` There is always a sentence, and it is what is read aloud.
 8. **Visible in forced-colours and in print.** `[browser]`
-9. **Nothing records what a reader opens.** `[unit]` The component sends no tracking.
+9. **The component sends no tracking or analytics of its own.** `[unit]` Anything that is recorded belongs to the page's route, not to a block. Opening one learner's record is recorded on purpose (audit log), and only Sharon's static sentence says so. *(Wording by Daisy; with Sharon for confirmation.)*
+10. **Reading order is the order a person reads the block.** `[component]` The sentence comes first. A figure is read with its unit, then its label («73 persen. Tes A, versi 2, selesai 3 Agu – 12 Nov 2026»). A line that belongs to a row is the next thing read after that row; it is never a tooltip and never announced as an alert. Only a real failure is announced as an alert. *(Daisy)*
+11. **Decorative marks are hidden from assistive technology** `[component]` and never repeat the sentence: the chevron, dots, bars and threshold marks. A group of dots or a bar has one name, the summary sentence, not one announcement per dot. *(Daisy)*
 
 Each block page lists only what its block adds.
