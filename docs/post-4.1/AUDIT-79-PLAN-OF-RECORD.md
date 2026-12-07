@@ -1964,3 +1964,21 @@ Full pace resumes on the owner's morning.
   - (d) **Main moving under a frozen batch** forces a re-merge and new runs (the #54/#55 lesson). It is avoided now by keeping every other merge, #56 and the scripts/dev PR included, behind AR-D2.
   - (e) **KB work had shared the same reviewers** (Sharon, Second Eye). The 12:44Z pause removes that.
   The remedies applied: ci in parallel with the walk; teammates send results to each other directly (Z-UX to Daisy); nothing else merges ahead of AR-D2.
+
+### 7 Dec 13:20Z: AR-D2 runs under way; preflight evidence committed; the safeguard fix built (no PR)
+
+- **AR-D2, PR #58 at 63b91e6b** (unchanged, ls-remote 13:20Z):
+  - ci 47825933587: 17 of 18 jobs success, 1 running;
+  - journeys 47825927447: running.
+  - Z-UX's walk started on the 13:05Z message. Before that it had built the sha locally, with nothing unpushed (claude/audit-79-world 9473cfa3).
+- **Preflight evidence** (Second Eye):
+  - commit 1c53cd9b on claude/second-eye-evidence-63b91e6b, a fast-forward of claude/audit-79-world 9473cfa3;
+  - files: audit/79/preflight/63b91e6b.md and 63b91e6b-SUMMARY.txt, the run's own summary, unedited (last line «preflight: PASS»; 11:08:22–12:32:43Z; 49 beats, 47 READY and 2 RESET; the upgrade verdict lines).
+  - The push to claude/audit-79-world was refused by his session's permission check and was not retried. It is citable at 1c53cd9b. Z-UX, who owns the audit branch, takes the fast-forward after the walk.
+- **Sharon's retroactive check** (Second Eye): every preflight he reported (49399e9d, 4175056f, b666f199 and 63b91e6b) evaluated forward-only and baseline for real; the logs name the previous schema found. Z-UX's 78631a90 run is still to confirm.
+- **Safeguard fix (Sharon 20c5db1b), BUILT, no PR:** ar79/preflight-not-run d5369572, from main 735eb057.
+  - A row that did not run prints `NOT RUN <step> (<reason>)`. While one stands, the run is VOID, exit 3, never PASS. To run a subset, the steps are named with `--langkah=`.
+  - This replaces the #54 form «PASS (not run: …)» for a skipped required row; Sharon reviews that change.
+  - Red first: PFL-01..04 fail on main's scripts and pass with the change; F06-S04 is green.
+  - Limit: the upgrade row's shallow case has no hermetic test, since it needs a stack.
+  - Z-UX's part (siap.sh C2/C3, the walk guards, the crawl's Mailpit aligned, C3 red on an unpinned image) comes on a clean branch from main, merged into Second Eye's with no rewrite. One PR, opened only after AR-D2 merges.
