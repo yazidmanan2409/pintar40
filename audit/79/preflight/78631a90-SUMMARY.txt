@@ -1,0 +1,38 @@
+commit 78631a906706939cd0661b151ba04a89ec99a19a
+started 2026-12-07T09:12:23Z
+steps lint,typecheck,build-identity,build,scan,baseline,forward-only,migrations,upgrade,suite,plants,redcase
+heartbeat every 120s
+WARN   size  keep the session active for the whole run (wait on it within the turn: an idle session may be suspended or reclaimed, L-5), or use CI, the full run's stable route (L-3: push, or dispatch ci.yml). The run is estimated at 113 min, but this machine stayed up a median 22 min over its last 1 boot(s) (the trace). Starting anyway.
+== bersih: bersih: 0 removed, 0; 0 kept
+== siap: READY
+== lint
+PASS   lint  rc=0 (74s)
+== typecheck
+PASS   typecheck  rc=0 (33s)
+== build-identity
+PASS   build-identity  rc=0 (2s)
+== build
+PASS   build  rc=0 (44s)
+== scan
+PASS   scan  rc=0 (2s)
+== baseline
+PASS   baseline  rc=0 (2s)
+== forward-only
+PASS   forward-only  rc=0 (3s)
+== migrations
+forced reset: done (supabase db reset --local)
+PASS   migrations  rc=0 (2s)
+== upgrade
+PASS   upgrade  rc=0 (2s)
+== suite
+forced reset: done (supabase db reset --local)
+PASS   suite  rc=0 (1174s)  1633 passed, 0 failed, 0 skipped, 1 justified skips accepted (local only), 0 contract problem(s) → GREEN
+rows: 1634 classed; 0 FAIL, 0 INFRA (ROWS.txt; the machine healthy through the step)
+== plants
+forced reset: done (supabase db reset --local)
+PASS   plants  rc=0 (358s)
+== redcase
+PASS   redcase  rc=0 (2756s)
+finished 2026-12-07T10:29:19Z
+RUN GREEN
+preflight: PASS
