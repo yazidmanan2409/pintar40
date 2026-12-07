@@ -30,6 +30,8 @@
  *             by the head of department) moves the class to a NEW release of the same chapter; the finished sittings stay on the first. The
  *             class's Pemahaman and Kenaikan are withheld 'definitions' (the chapter is its lineage, counted across releases); a class
  *             without the correction is unchanged; plants: the lineage taken out of each figure
+ *   ARD3-D14  the lineage key (Sharon's condition a): a course with no supersedes is its own root; two corrections in a row (R1 → R2 → R3) reach the
+ *             root and the chapter is mixed; a cyclic chain ends (never loops); plant: the depth of the walk cut to one step
  *   ARD3-D07  grants: none of the three is executable by any client role, PUBLIC included
  */
 import { Checks, type SelfTest } from "./lib";
@@ -427,6 +429,46 @@ select 'R|' || jsonb_build_object('pem', pg_temp.kls(:'k', '${PEMAHAMAN}'), 'ken
       else c.expect(typeof (sans.v.pem as Record<string, unknown>).value === "number" && typeof (sans.v.ken as Record<string, unknown>).value === "number",
         `a class with no correction must still draw both figures: ${j(sans.v)}`);
       return c.verdict("after a key correction by product calls the class sits on two releases and two tests of one chapter: Pemahaman and Kenaikan are withheld 'definitions'; with no correction both are drawn; both plants are seen");
+    },
+  },
+  {
+    id: "ARD3-D14",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const kapan = (plant: boolean) => `${PRA}
+select (select cls_a from c) as k \\gset
+select (select pr.course_id from public.plp_releases pr where pr.id = (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c))) as c1 \\gset
+insert into w values ('c2', pg_temp.salin('courses', :'c1'::uuid, jsonb_build_object('title', 'Bab ARD3 koreksi satu', 'supersedes_course_id', :'c1'::uuid)));
+insert into w values ('c3', pg_temp.salin('courses', :'c1'::uuid, jsonb_build_object('title', 'Bab ARD3 koreksi dua', 'supersedes_course_id', (select v from w where k = 'c2'))));
+insert into w values ('c4', pg_temp.salin('courses', :'c1'::uuid, jsonb_build_object('title', 'Bab ARD3 siklus a')));
+insert into w values ('c5', pg_temp.salin('courses', :'c1'::uuid, jsonb_build_object('title', 'Bab ARD3 siklus b', 'supersedes_course_id', (select v from w where k = 'c4'))));
+set local session_replication_role = replica;
+update public.courses set supersedes_course_id = (select v from w where k = 'c5') where id = (select v from w where k = 'c4');
+set local session_replication_role = origin;
+insert into w values ('r3', pg_temp.salin('plp_releases', (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c)), jsonb_build_object('version_label', '9.9.8', 'course_id', (select v from w where k = 'c3'))));
+${plant ? `do $p$ declare o text; n text; begin
+  o := pg_get_functiondef('public.course_lineage_root(uuid)'::regprocedure); n := replace(o, 'up.depth < 64', 'up.depth < 1');
+  if n = o then raise exception 'PLANT_MISSED in course_lineage_root'; end if; execute n; end $p$;` : ""}
+select pg_temp.pra(:'k', pg_temp.d('d1'), 5, pg_temp.d('d1'));
+select pg_temp.pra(:'k', pg_temp.d('d1'), 5, pg_temp.d('d2'), pg_temp.d('r3'));
+set local statement_timeout = 5000;
+select 'R|' || jsonb_build_object('own', (public.course_lineage_root(:'c1'::uuid) = :'c1'::uuid),
+  'cadena', (public.course_lineage_root((select v from w where k = 'c3')) = :'c1'::uuid),
+  'siklus', (select count(*) >= 0 from (select public.course_lineage_root((select v from w where k = 'c4'))) q),
+  'pem', pg_temp.kls(:'k', '${PEMAHAMAN}'))::text;`;
+      const cek = (v: Record<string, unknown>): string | null => {
+        if (v.own !== true) return "a course with no supersedes is not its own root";
+        if (v.cadena !== true) return "two corrections in a row do not reach the root";
+        const pem = v.pem as Record<string, unknown>;
+        return pem.value === null && ADA(pem, "withheld.reason") === "definitions" ? null : `R1 on one test and R3 (two corrections later) on another is drawn as one figure: ${j(pem)}`;
+      };
+      const w = dunia(`insert into w values ('d2', pg_temp.definisi(2, 'AR-D3 test dua lineage', false, false));\n${kapan(false)}`);
+      if (!w.ok) c.expect(false, `the world failed (a cyclic chain must end, never loop): ${w.err}`);
+      else c.expect(cek(w.v) === null && w.v.siklus === true, `${cek(w.v)}`);
+      const t = dunia(`insert into w values ('d2', pg_temp.definisi(2, 'AR-D3 test dua lineage', false, false));\n${kapan(true)}`);
+      c.expect(!t.ok || cek(t.v) !== null, `the plant (the walk cut to one step) passes the check: it proves nothing: ${t.ok ? j(t.v) : t.err}`);
+      return c.verdict("a course with no supersedes is its own root; R1 → R2 → R3 reaches the root and the chapter is mixed; a cyclic chain ends; the plant is seen");
     },
   },
 ];

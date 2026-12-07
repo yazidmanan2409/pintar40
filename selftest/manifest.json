@@ -8950,6 +8950,12 @@
       "runner": "static",
       "requires": ["db"],
       "proves": "AR-D3 (migration 20270130120000, Z-UX's product-only path of 19:51Z), red first, selftest/ard3-db.test.ts over a rolled-back world, by product calls (ajukan_koreksi_kunci then tegaskan_koreksi_kunci): the corrected release is a new release of the same chapter, so the class's Pemahaman and Kenaikan are withheld definitions across the two releases; a class with no correction is unchanged; plants: the lineage taken out of each figure"
+    },
+    {
+      "id": "ARD3-D14",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon's condition a), red first, selftest/ard3-db.test.ts over a rolled-back world, the lineage key (course_lineage_root): a course with no supersedes is its own root; two corrections in a row reach the root and the chapter is mixed; a cyclic chain ends and never loops; plant: the depth of the walk cut"
     }
   ]
 }
