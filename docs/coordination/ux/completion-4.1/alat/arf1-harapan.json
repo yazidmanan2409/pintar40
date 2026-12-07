@@ -1,0 +1,21 @@
+{
+  "sumber": "ARF1-KATA.md (7 Dec 2026): the shared form-error lines",
+  "kunci": {
+    "form.galat.kosong": [
+      "{medan} masih kosong.",
+      "{field} is still empty."
+    ],
+    "form.galat.rentang": [
+      "{medan} harus antara {min} dan {maks}.",
+      "{field} must be between {min} and {max}."
+    ],
+    "form.galat.ringkasan.satu": [
+      "1 isian perlu diperbaiki. Yang sudah Anda isi tetap ada.",
+      "1 field needs attention. What you entered is still there."
+    ],
+    "form.galat.ringkasan.banyak": [
+      "{n} isian perlu diperbaiki. Yang sudah Anda isi tetap ada.",
+      "{n} fields need attention. What you entered is still there."
+    ]
+  }
+}

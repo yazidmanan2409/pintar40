@@ -1,0 +1,13 @@
+{
+  "sumber": "ARE4A-KATA.md (7 Dec 2026): E4a adds no new text; both refusal lines already exist on main and are pinned unchanged",
+  "kunci": {
+    "studio.terbitan.kode.release_move_started": [
+      "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru.",
+      "This assignment cannot be moved: a student has already started it. To use another release, make a new assignment."
+    ],
+    "studio.terbitan.kode.release_move_no_cycle_definition": [
+      "Terbitan tujuan belum punya Pemetaan Awal dan Uji Penguasaan, jadi penugasan tidak bisa dipindahkan ke sana. Pilih terbitan lain.",
+      "The target release has no Initial Mapping and Mastery Check yet, so the assignment cannot be moved there. Choose another release."
+    ]
+  }
+}
