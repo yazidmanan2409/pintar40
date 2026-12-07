@@ -1,0 +1,14 @@
+# Items carried to AR-G / AR-H (Daisy), kept in one place
+
+Updated 7 Dec 2026. Each item says where it lands and what words it needs. «Words first» items come to me before their unit builds.
+
+| # | Item | Lands in | Words / decision |
+|---|---|---|---|
+| 1 | **Two rows, same chapter title, after an answer-key correction** (Sharon, AR-D3 read 20:16Z): one row per release, each on its own test, nothing tells them apart | G3b (page group: class report) or H, whichever changes that page | PROPOSED label, to confirm on the screen: «{judul bab} · terbitan {n}», n counted from the oldest release of that class. Reason: the row stands on its own test, and «terbitan» is the word Studio and Mengajar already use for the release. If the rows also differ by test letter (AR-D2), «Tes A · versi n» stays beside it; the two labels are separate facts. The line «angkanya tidak digabung» (AR-D3) stays consistent: two rows, two figures, none pooled. |
+| 2 | Register «gurumu» (SD) | G5/G6 | my register decision, with the pages it touches |
+| 3 | Sertifikat-tab candidate (B), with O-3's naming | G6 | words first |
+| 4 | Held-row duplicate wording; the 8-row cap note (O2) | H4 | words first |
+| 5 | Tour notice clipping at 320/1280; greeting heading focus ring | H3/H4 | layout, no new words unless the notice is shortened |
+| 6 | 1280 inner-scroll and cut note | H4 | layout |
+| 7 | Receiver's boolean line for a closed transfer source (L-38) | E5 | words first; the existing `galat.transfer_source_closed` must never be drawn to the receiving school |
+| 8 | Missing cause lines: QUICK_PASS_MARK_MISSING (button 3), Uji Cepat with no chapter, teacher side (button 8), «Siap»/f4 rule (button 9) | E4b | words first, once E3's map confirms the conditions |
