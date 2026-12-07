@@ -12,7 +12,7 @@ body { width: 1500px; }
 .lebar { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-bottom: 8px; display: block; }
 .m-card { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px 4px; }
 .m-card a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.m-card a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; border-top: 1px solid var(--rule); font-weight: 700; font-size: 14.5px; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; } .m-card a span { color: var(--ink-3); text-decoration: none; }
+.m-card a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; border-top: 1px solid var(--rule); font-weight: 600; font-size: 14.5px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } .m-card a span { color: var(--ink-3); text-decoration: none; }
 .t-card { background: var(--teal); color: #fff; border-radius: 14px; padding: 18px 20px; margin-top: 12px; } .t-card .label { color: #BFE0DC; } .t-card h3 { font-size: 17px; font-weight: 800; margin: 5px 0; line-height: 1.25; } .t-card p { font-size: 13px; color: #D8ECE9; } .t-card .btn { background: #fff; color: var(--teal); margin-top: 12px; }
 .kosong-line { font-size: 15px; color: var(--ink-2); margin-top: 12px; }
 .tally { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-2); } .tally .d { display: flex; gap: 4px; }
@@ -56,8 +56,11 @@ body { width: 1500px; }
       <div class="partisipasi" id="p1"></div>
       <p style="font-size:12.5px;color:var(--ink-2);margin-top:6px">26 dari 28 sudah mengumpulkan.</p>
     </div>
-    <div><span class="lebar">390 · hasil murid</span>
+    <div><span class="lebar">390 · hasil murid dan partisipasi</span>
       <div class="tally"><span class="d"><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal kosong"></i></span>5 dari 6 soal dijawab tepat.</div>
+      <div class="hit" style="margin-top:22px"><span>Uji Penguasaan · guru, 390</span><b>26<span> / 28</span></b></div>
+      <div class="bar" style="height:8px;margin-top:10px"><i style="width:92.9%"></i><u style="left:17.9%"></u></div>
+      <p style="font-size:12.5px;color:var(--ink-2);margin-top:8px">26 dari 28 sudah mengumpulkan. Di ponsel, lebih dari 12 titik menjadi batang. Garis tegak = 5 murid, jumlah minimum sebelum angka kelas tampil.</p>
       <p style="font-size:12.5px;color:var(--ink-2);margin-top:8px">Kotak hanya hiasan; kalimatnya yang dibacakan. Tidak pernah menunjukkan soal yang mana.</p>
     </div>
   </div>
@@ -74,16 +77,16 @@ body { width: 1500px; }
   </div>
 
   <div class="row">
-    <div><div class="label teal">04</div><h2>Dasar dan batas</h2><p class="s">Satu baris dasar di bawah setiap temuan. Batas sekali, di kaki. «Bukan peringkat» tetap di samping setiap daftar nama.</p></div>
+    <div><div class="label teal">04</div><h2>Dasar dan batas</h2><p class="s">Satu baris dasar di bawah setiap temuan, dengan «dihitung» dan tahun. Batas sekali, di kaki; «Diurutkan abjad. Bukan peringkat.» memakai kalimat produk. * = belum punya kunci: <b>baru (AR-G)</b>, termasuk kalimat temuan. Baris «Yang tidak tampil» menunggu Sharon.</p></div>
     <div><span class="lebar">1280</span>
       <div class="finding">19 dari 26 murid yang mengumpulkan mencapai target.</div>
       <div class="dasar" style="margin-top:10px"><span><b>Dasar:</b> Uji Penguasaan versi 3 · 26 dari 28 murid mengumpulkan · dihitung Senin, 7 Des 2026, 09.05 WIB</span></div>
-      <div class="kaki"><div><b>Dasar angka</b>Hasil resmi terakhir tiap murid di kelas ini.</div><div><b>Bukan peringkat</b>Daftar nama selalu abjad.</div><div><b>Yang tidak tampil</b>Sinyal mutu soal dan integritas.</div></div>
+      <div class="kaki"><div><b>Dasar angka*</b>Hasil resmi terakhir tiap murid di kelas ini.*</div><div><b>Bukan peringkat*</b>Diurutkan abjad. Bukan peringkat.</div><div></div></div>
     </div>
     <div><span class="lebar">390</span>
       <div class="finding" style="font-size:21px">19 dari 26 murid yang mengumpulkan mencapai target.</div>
-      <div class="dasar" style="margin-top:10px"><span><b>Dasar:</b> Uji Penguasaan versi 3 · 26 dari 28 · 7 Des, 09.05</span></div>
-      <div class="kaki s"><div><b>Dasar angka</b>Hasil resmi terakhir tiap murid.</div><div><b>Bukan peringkat</b>Daftar nama selalu abjad.</div></div>
+      <div class="dasar" style="margin-top:10px"><span><b>Dasar:</b> Uji Penguasaan versi 3 · 26 dari 28 · dihitung 7 Des 2026, 09.05</span></div>
+      <div class="kaki s"><div><b>Dasar angka*</b>Hasil resmi terakhir tiap murid.*</div><div><b>Bukan peringkat*</b>Diurutkan abjad. Bukan peringkat.</div></div>
     </div>
   </div>
 
