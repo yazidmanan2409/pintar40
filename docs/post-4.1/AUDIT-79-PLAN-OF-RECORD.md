@@ -2186,3 +2186,24 @@ Full pace resumes on the owner's morning.
   - After AR-D3 the product shows a cross-chapter mean when each chapter has one test, and withholds it when a chapter is mixed. That is consistent with the confirmed root cause, but not with the general rule.
   - **The owner decides the general rule.**
 - **Next:** Sharon rates every sweep YES (8e48ef37) against all three bounds, with file and line, and checks completeness.
+
+### 7 Dec 18:02Z: **AR-D2 CLOSED ON STAGING**; the four rework counts against AR-D
+
+- **Sharon's staging verdict** (17:59Z):
+  - main 18e238b9: ci 47877080267 success, 19/19 jobs, including the selftest contract and verdict;
+  - staging workflow 47877080291: success;
+  - Bob's BEFORE (17:17:48Z) and AFTER (17:19:29Z) hold every expected value.
+  - **CLOSED ON STAGING.** O1 stays open until AR-D3. Production is untouched at 111. The KB step is deferred by the owner's pause.
+- **The four rework counts** (owner, 09:25Z; from the record and the API):
+
+  | Count | AR-D | AR-D2 |
+  |---|---|---|
+  | Pushes after the first freeze | **1** (frozen ee51e051, merged bd91d359) | **0** (frozen and merged at 63b91e6b) |
+  | ci reds on the PR | **1** (47768009872 failure on ee51e051: a gate missed locally) | **0** (47825933587 success, first run) |
+  | Walks rejected (STALE or VOID) | **1** (a superseded commit walked, which led to the STALE guard) | **1 VOID** (a harness sign-in race, exit 4, rerun on the same sha; not a product fault) |
+  | Required-fix review rounds before FINAL | **1** (Sharon R-1, the headline/list mismatch) | **0** from Sharon (MET in code, delta read with no finding). Daisy: 1 word reword before the freeze |
+
+- **Reading (Bob):** AR-D2 reached a merge with no push after the freeze and no red ci, on the first run cycle. The two safeguards the owner named did the work:
+  - **preflight**, pushed only after its last line, including the upgrade step's first real walk;
+  - **the walk guards** (exit 4 on VOID/STALE): the one VOID was caught by the guard and rerun on the same sha, not mistaken for acceptance.
+- **Recommendation (PROPOSAL, from the owner's 11:22Z condition):** «push only after a full local preflight passes; the last line quoted with the head» becomes standard practice in ACTIVE-GOVERNANCE §4 and the batch checklist. The edit waits for the owner's word: governance text is his.
