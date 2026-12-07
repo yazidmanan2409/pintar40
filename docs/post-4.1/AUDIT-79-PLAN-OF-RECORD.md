@@ -1534,3 +1534,9 @@ Full pace resumes on the owner's morning.
 - **Slip, 09:14Z:** a trigger with a placeholder prompt, addressed to new Pete's id instead of Second Eye's, was deleted before it fired (09:20Z), and resent correctly (trig_012XZ19RPr47YkzzwFwVeLPu). The lesson is already in the README («check the id against the name») and is now in bob.md's traps.
 - **Not recovered:** the detail of earlier windows exists only in compaction summaries. Their outcomes were recorded at the time, and nothing further can be reconstructed.
 - **Discussions:** every teammate exchange this window ended in a record cited above. None is left unrecorded.
+
+### 7 Dec 09:17Z: Sharon: siap.sh C2/C3 MET
+
+- **Verdict:** claude/audit-79-world 42e4c2c8 meets C2 (lock-digest pulls with a same-digest ghcr fallback, failing closed) and C3 (each running container checked against the lock). Recorded at a39101d3.
+- **What it permits:** local db results whose siap log shows «digests ok» may be cited as evidence on the pinned stack, with the log attached. They never stand in for ci (§3).
+- **Placement (Bob):** the change reaches main in its own scripts/dev PR, after #54 merges, since both touch scripts/dev. Sharon reviews it then. It joins the walk-guard changes (exit 4, AUDIT_BRANCH) in one PR if they are ready together.
