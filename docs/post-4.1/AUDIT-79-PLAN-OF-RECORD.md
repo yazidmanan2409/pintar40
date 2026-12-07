@@ -2237,3 +2237,15 @@ Full pace resumes on the owner's morning.
   - Still open: Daisy's two keys (the metric line; the school-level line), and Sharon's ruling on kenaikan_awal_akhir.
   - Then: main merged in, the full preflight, push.
 - **Mailpit journeys run 47881453625:** not stalled. Gladys's walk normally takes about 32 min, and this one began at 18:11Z. Treated as stalled only after 18:55Z.
+
+### 7 Dec 18:45Z: Owner directive: reassess AR-E to AR-H into smaller batches
+
+- **Owner's words (summary):** «I would rather have 100 smaller batches with zero avoidable failures than 10 large batches with 100 failures.» The principles:
+  - smaller, clearly bounded batches, one coherent objective each;
+  - understand the full impact before implementation;
+  - resolve shared root causes once;
+  - complete local verification before submission;
+  - minimise dependencies and rework;
+  - preserve all quality, security and acceptance requirements.
+  **Do not reduce the approved scope; reduce the complexity of executing it.** Bob, Second Eye, Sharon, Daisy and Z-UX contribute. One concise revised sequence goes to the owner for approval before AR-E starts, not an elaborate planning exercise. AR-D3 continues; economical pace; KB paused.
+- **Method (Bob):** one draft decomposition was sent to all four at 18:42Z (the same findings, units of one objective each). One reply each, at most 10 lines, objections only, by about 19:45Z, without pausing AR-D3. Bob then presents one sequence to the owner. No AR-E work starts before his approval.
