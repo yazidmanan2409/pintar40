@@ -1,0 +1,17 @@
+{
+  "sumber": "ARD3-KATA.md (7 Dec 2026): exact strings expected in hle.ts once AR-D3 is built; kisi.tes.banyak and kisi.tes.banyak_sr are reused from AR-D2 unchanged",
+  "kunci": {
+    "laporan.kelas.banyak_tes": [
+      "Lebih dari satu tes. Ada bab di kelas ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.",
+      "More than one test. A chapter in this class was tested with more than one test, so the figures are not combined."
+    ],
+    "laporan.bab.banyak_tes": [
+      "Lebih dari satu tes. Bab ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.",
+      "More than one test. This chapter was tested with more than one test, so the figures are not combined."
+    ],
+    "kisi.kenaikan.banyak_alasan": [
+      "Kenaikan kelas yang mengerjakan lebih dari satu tes tidak ditampilkan, karena angkanya tidak digabung.",
+      "A class that sat more than one test has no Gain shown, because the figures are not combined."
+    ]
+  }
+}
