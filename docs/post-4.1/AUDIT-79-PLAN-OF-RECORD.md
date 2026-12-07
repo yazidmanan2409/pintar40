@@ -2174,3 +2174,15 @@ Full pace resumes on the owner's morning.
   - Gap (a), counting versions rather than definition ids: AR-D2's behaviour is kept. Counting versions would be a new calculation rule → **owner**.
   - **Beyond O1:** not built. Sharon rates each item against the owner's three bounds. Confirmed items join AR-D3; the rest go to the owner's morning report.
 - **Messaging (OBSERVATION):** Second Eye's send tool was refused tonight, so his messages are relayed through Bob.
+
+### 7 Dec 17:53Z: Sharon confirms the AR-D3 predicate; the cross-chapter mean goes to the owner BY NAME
+
+- **CONFIRMED (Sharon, 17:51Z):**
+  - «mixed» = more than one test definition behind one chapter's figure for the class (bounds 1 and 2);
+  - withholding a class-level figure when any chapter behind it is mixed, provided the code decides it once where the figure is computed and the surfaces only read it.
+- **FOR THE OWNER, by name, in the morning report's decisions** (not a buried limit):
+  - A mean across DIFFERENT chapters, each on a single test, also aggregates sittings across more than one test definition. It is excluded from AR-D3 by bound 3 (withholding it would be a new calculation rule), not by bound 1.
+  - It is the same fault family, and the owner's own rule («pooling different tests into one percentage is prohibited», 4 Dec) may reach it.
+  - After AR-D3 the product shows a cross-chapter mean when each chapter has one test, and withholds it when a chapter is mixed. That is consistent with the confirmed root cause, but not with the general rule.
+  - **The owner decides the general rule.**
+- **Next:** Sharon rates every sweep YES (8e48ef37) against all three bounds, with file and line, and checks completeness.
