@@ -1185,3 +1185,15 @@ Sequence: settle AR-D, then AR-D2, then AR-E.
 - Staging (keijhmdtsgrfvnvocfvk): Second Eye's read-only count at 03:57Z found 0 unresolved objective_id cells, over 110 official results.
 - A third project, `pintar` (sknixmwkynzmrgbxzrvb), was not inspected: it is not covered by the owner's exception. Its role is to be confirmed with the owner.
 - No further changes to AR-D2 scope.
+
+### 7 Dec 04:03Z: AR-D2: Sharon's addendum 69a30ca7 accepted; duplicate-code count
+
+- **Condition 1 tightened.** The calculator withholds any cell spanning more than one definition: mean_score null, with the existing `withheld` reason, and the version and date facts for the whole cell kept. So no surface shows a combined percentage: the teacher's report, the composition components, the class evidence page or the readiness row. The teacher's changed figure is named in the migration comment.
+- **Privacy rules for the new metadata:**
+  - all keys null below the minimum;
+  - a withheld cell carries no per-version counts, dates or means;
+  - dates are day precision and cover the whole cell;
+  - the page draws no class-wide total.
+- **Four plants:** a 4-learner cell; a 3+2 split across two definitions; a single-definition cell; a shape check that fails on a per-version count.
+- **An ambiguous code** (two objectives sharing a code inside one definition's scope) resolves to unidentified, with a plant.
+- **Bob's read-only count on staging** at 04:02:32Z: across 158 definitions with an objective scope, 0 such duplicate pairs, 0 definitions affected, 0 ever sat. Production holds no results, so it was not queried.
