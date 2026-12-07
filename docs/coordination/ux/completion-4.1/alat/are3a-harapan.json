@@ -34,16 +34,16 @@
       "This result, recalculated, no longer meets the passing criteria, so its certificate cannot be confirmed as valid. The decision left is «Revoke»."
     ],
     "studio.kunci.konfirmasi.kelas_mulai": [
-      "Murid di kelas yang sudah mulai mengerjakan tes ini menyelesaikannya dengan kunci yang lama. Hanya kelas yang belum mulai yang berpindah ke terbitan yang diperbaiki.",
-      "Students in classes that have already started this test finish it on the existing key. Only classes that have not started move to the corrected release."
+      "Kelas yang muridnya sudah mulai mengerjakan tes ini tetap mengerjakan tes yang sama, dan hasilnya tetap dinilai dengan kunci yang diperbaiki. Hanya kelas yang belum mulai yang berpindah ke terbitan yang diperbaiki.",
+      "Classes whose students have already started this test keep working on the same test, and their results are still marked with the corrected key. Only classes that have not started move to the corrected release."
     ],
     "studio.kunci.selesai.kelas_mulai.satu": [
-      "1 penugasan kelas sudah dimulai, jadi muridnya menyelesaikannya dengan kunci yang lama.",
-      "1 class assignment had already started, so its students finish it on the existing key."
+      "1 penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.",
+      "1 class assignment had already started, so it stays on the same test; its results are still marked with the corrected key."
     ],
     "studio.kunci.selesai.kelas_mulai.banyak": [
-      "{n} penugasan kelas sudah dimulai, jadi muridnya menyelesaikannya dengan kunci yang lama.",
-      "{n} class assignments had already started, so their students finish them on the existing key."
+      "{n} penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.",
+      "{n} class assignments had already started, so they stay on the same test; their results are still marked with the corrected key."
     ],
     "config.koreksi_kunci.pemberitahuan": [
       "Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.",
