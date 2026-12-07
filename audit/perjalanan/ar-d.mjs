@@ -98,7 +98,10 @@ for (const lebar of LEBAR) {
   // ── the world as loaded: M0 and R2
   muat();
   let D = dunia();
-  const guru = D["smp.guru8a"], K = D["smp.kelas8a"];
+  // every world load makes new ids: guru and K are read again after each load (a stale K opened a class the teacher
+  // no longer has, «Halaman ini belum tersedia», and turned M1-kelas and M5-kelas red for the harness's reason)
+  let guru = D["smp.guru8a"], K = D["smp.kelas8a"];
+  const segar = () => { D = dunia(); guru = D["smp.guru8a"]; K = D["smp.kelas8a"]; };
   let j = await jalan({ perjalanan: "ar-d", lebar, zona: "WIB", nama: "AR-D · tanpa yang menunggu · R-2", label: [LABEL_M[0]] });
   let P = pemeriksa(j);
   await j.langkah("D0", "the teacher of 8A signs in, nothing waiting", async () => {
@@ -146,7 +149,7 @@ for (const lebar of LEBAR) {
 
   // ── three decisions waiting, each for its owner: M1–M4
   muat("ard-menunggu");
-  D = dunia();
+  segar();
   const kaprodi = D["w14.kaprodi"], admin = D["w14.admin"];
   j = await jalan({ perjalanan: "ar-d-menunggu", lebar, zona: "WIB", nama: "AR-D · tiga keputusan menunggu", label: LABEL_M });
   P = pemeriksa(j);
@@ -216,6 +219,7 @@ for (const lebar of LEBAR) {
 
   // ── a held sitting waiting for its teacher: M5
   muat("ard-ditahan");
+  segar();
   j = await jalan({ perjalanan: "ar-d-ditahan", lebar, zona: "WIB", nama: "AR-D · pengerjaan ditahan",
     label: [LABEL_M[0], "keadaan fiksasi: pengerjaan ditahan, menunggu keputusan guru (sintetis)"] });
   P = pemeriksa(j);
@@ -238,7 +242,7 @@ for (const lebar of LEBAR) {
   // ── kind F (Sharon: on Studio and /pimpinan Bagian A, for CAN_REVIEW_INTEGRITY only; Second Eye 07:02Z)
   {
     muat("ard-integritas");
-    D = dunia();
+    segar();
     const peninjau = D["smp.wakasek"], galih = D["w9.murid"];
     j = await jalan({ perjalanan: "ar-d-integritas", lebar, zona: "WIB", nama: "AR-D · catatan integritas menunggu",
       label: [LABEL_M[0], "keadaan fiksasi: satu catatan integritas menunggu tinjauan (sintetis)"] });
