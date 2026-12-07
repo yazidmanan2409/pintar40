@@ -101,3 +101,7 @@ A piece is a named block only if it has one meaning, appears on more than one bo
 ---
 
 **Not yet in this draft:** what a page draws on a failed read (Second Eye); the English glossary as a list; the phone bottom bar is «usulan, belum ada».
+
+---
+
+**Settled on 7 December (Bob):** one cautionary colour, the existing `--status-attention`, meaning «di bawah target» in the information blocks; a reviewer's note uses the existing `--status-info` with «Catatan» and a corner mark; no new colour. The admin's decisions are «Menunggu Anda» rows. Daisy's grammar rules are the working rules. Still open, not ours: what a page draws on a failed read (Second Eye); one phrase for a class not yet readable (AR-G).
