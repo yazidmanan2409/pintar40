@@ -125,3 +125,10 @@ Bob read staging (keijhmdtsgrfvnvocfvk), read-only, and recorded it verbatim in 
 - **Ruling (2): accepted as a note.** `daftar_pengerjaan`'s `berbatas_waktu` column comes from `s.authoritative_deadline is not null`, which doesn't name the column in the body. The §3 flag measured 320's own earlier text, and the column is present in `result_cols`.
 - **STAGING VERDICT: the state is as promised (MET)**, **with one condition still open: ci green on the merge commit 2fb7a377 (run 47730090777: 12 jobs success, 5 in progress at 01:44Z).** I give the final line when it completes.
 
+## 10 · FINAL: AR-C staging promotion verdict, MET (Sharon, 2026-12-07 ~02:25Z)
+- **ci (push) run 47730090777 on merge commit `2fb7a3779d1ea5545d39da21045b816a969d8240`: completed / success,** 01:36:11Z to 02:09:40Z, **19 of 19 jobs success** (read from the API).
+- On that commit, 22 check runs: 20 success and **2 skipped, both backup jobs** («production, encrypted to R1 and R2», «staging, encrypted to R1, R2 and the drill key R3»), which the push doesn't trigger. They are not a failure, and no check run has any other conclusion.
+- **`staging · database and sign-in` run 47730090780: success;** 319, 320, 321 and 322 applied in order (§8).
+- **The AFTER read matches §4,** with the 322-G1 narrowing as the one expected service_exec change (§9). **319-S1 (Low) is open as a follow-up in AR-D**, not a blocker.
+- **Verdict: AR-C is promoted to staging as promised. MET.** Production promotion is the owner's decision and is not given here.
+
