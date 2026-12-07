@@ -197,3 +197,10 @@
   1. the L-166 captures (words settled, ARC-KATA `16e9f172`);
   2. the AR-C FINAL PASS on the frozen sha: CI and journeys green read myself, plus `periksa-kata.py` on its `hle.ts` against `alat/arc-harapan.json`. **Add the L-166 keys to `arc-harapan.json` before running it.**
 - **For awareness** (ACTIVE-GOVERNANCE §7): the owner approved a direct line between me and Pete for the PINTAR design language. The design is refined after 4.1, and Pete reviews the whole site next week (document only). Nothing for me to do on it now.
+
+## AR-C FINAL PASS, 7 Dec 01:2xZ (PR #51, frozen head 1cc17a7a)
+
+- **CI, read from the API:** ci run 47721509674 and the one journeys run 47721527993 both completed success on 1cc17a7a; 21 of 21 check runs success; every ci job success; PR mergeable, state clean. Journeys logs: no FAIL, no BLOCKED; S21d (restated: offer present, no verdict card, one review link), S21k, S21l, S21m, S22b, S26b, BD11 all PASS.
+- **Words:** src/lib/hle.ts at 1cc17a7a, `periksa-kata.py` with `arc-harapan.json` (47 keys, the eight L-166 keys included): 47 SAMA, 0 BEDA, 0 BELUM.
+- **Layout:** L-166 met in full (passed-learner state, offers, lapsed rows, L5, L6, F1 closed on bae47513 at 1280/390/320). L5/L6 evidence from 089831a8 stands: the only product change since is the /lanjut guard (Bob, Sharon 00:01Z).
+- **Carried, not in this PR:** AR-D: /pimpinan «C Penguasaan per topik» table at 1280. AR-H: «Lulus ·» break at 390, three stacked forms on Atur, 320 header height, the 320 switch on the teacher's page, EN time separator, the «Ini yang sedang berjalan hari ini.» intro above no-action home cards, the refusal banner's red style, «Murid ini» unnamed on the approver's page.
