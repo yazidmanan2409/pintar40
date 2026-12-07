@@ -55,7 +55,7 @@ Pete: S3 (390 drawing), S5 (which green or ink), L1 + L2 + L3 (redraw the grid r
 
 ---
 
-## 6 · Outcome, as of the 7 Dec reconciliation (about 09:30Z)
+## 6 · Outcome, as of the 7 Dec reconciliation (about 09:05Z)
 
 Added so this review's results are not only in messages and on Pete's branch (`claude/hopeful-turing-43hvpr`, docs/design/ux-elevate). Each line is what I was told or saw; commits are Pete's.
 

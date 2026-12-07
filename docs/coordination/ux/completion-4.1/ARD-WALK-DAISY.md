@@ -50,7 +50,7 @@ Per my note to the builder (02:57Z): chevron drawn but not announced; whole row 
 
 ---
 
-# Addendum: how AR-D was closed (7 Dec 2026, written at the reconciliation, about 09:30Z)
+# Addendum: how AR-D was closed (7 Dec 2026, written at the reconciliation, about 09:05Z)
 
 **What this adds.** The note above stops at the 03:30Z judgement of `c95ab6f0`. Everything after it was decided in messages to Bob, Second Eye and Z-UX and is recorded only in their records. This is Daisy's side of it, in order. Nothing here changes a word.
 
