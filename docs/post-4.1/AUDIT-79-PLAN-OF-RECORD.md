@@ -2095,3 +2095,13 @@ Full pace resumes on the owner's morning.
   - knowledge-base work stays paused;
   - the journeys Mailpit branch (claude/z-ux-journeys-mailpit a9b7db0c) waits for Sharon's review and the owner's merge;
   - AR-D2 waits for main ci and Sharon's staging verdict.
+
+### 7 Dec 17:30Z: AR-D3 gains a fault-family sweep; the sequence runs on to AR-H
+
+- **Owner's question:** «Will there be an AR-D4 and/or AR-D5?» **Bob:** none is planned (next: AR-E, AR-F, AR-G, AR-H). The risk is the AR-D3 pattern: AR-D2's design checked the topic grid and the school list, and the walk found the chapter figure one level up.
+- **Owner's words:** «Do what is required to walk towards AR-H.» **APPROVED (owner):** AR-D3 step 0 is a read-only SWEEP before the build.
+  - Every figure for a teacher, dean or school leader that aggregates learners' results (every calculator, every metric_evaluate reader, every figure computed in src/) is classified YES / NO / ALREADY WITHHELD: can it combine more than one test definition into one figure? File and line for each.
+  - Recorded as ARD3-SWEEP.md on ar79/ar-d3; Sharon checks it for completeness.
+  - Any YES beyond O1 goes to the owner before AR-D3 widens. Nothing is added silently.
+  - Purpose: close the whole family in AR-D3, not in an AR-D4.
+- **Sequence:** the safeguard PR; AR-D3 (sweep, build, freeze after the safeguard merge); AR-E (ARE-K01 first); AR-F; AR-G; AR-H. The items already placed in AR-H stay there: O2 (the 8-row cap with no count) and the 1280 note cut at the card edge.
