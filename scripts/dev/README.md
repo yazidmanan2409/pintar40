@@ -95,8 +95,16 @@ scripts/dev/siap.sh                 # READY, or one named cause: INFRA disk|runt
 scripts/dev/siap.sh --tanpa-pulih   # the same checks, changing nothing
 scripts/dev/bersih.sh               # dry run: what the harness left in $TMPDIR, and what it keeps and why
 scripts/dev/bersih.sh --hapus       # remove it (never docs/, z-evidence/, the checkout, or a name no harness file creates)
-scripts/dev/preflight.sh            # lint, typecheck, build-identity, suite, plants, red-case: GREEN, RED or VOID
+npm run preflight                   # scripts/dev/preflight.sh: every ci.yml job, locally, in ci's order
 ```
+
+**Before every push: `npm run preflight`.** It mirrors ci.yml: lint, typecheck, build-identity and the build (the
+`check` job, with its build env), the sensitive scan, baseline parity and the forward-only migration check, then, on
+a local stack, the clean-database migration history, the upgrade path, the selftest suite, the plants and the red
+cases. Its last line is the answer: `preflight: PASS`, `preflight: FAIL (<steps>)` or `preflight: VOID (<cause>)`.
+When siap cannot bring the stack up, the steps that need none still run and the database steps are named, never
+passed: `preflight: PASS (not run: migrations, upgrade, suite, plants, redcase: no local stack: <cause>)`. CI stays
+the authority; this catches in minutes what CI would catch in an hour.
 
 - `siap.sh` recovers what it can: it restarts containerd and dockerd, pulls a missing image **by the digest in
   `images.lock`** with backoff, starts the stack and the Mailpit sink, and stops a leaked app server on :3999.
