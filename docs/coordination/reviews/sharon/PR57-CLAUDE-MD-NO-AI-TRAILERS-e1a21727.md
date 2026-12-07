@@ -39,3 +39,14 @@ I accept his account. The line names the tool, not a model or a session. It sits
 **My condition is restated:** before merge, the owner either deletes the line in GitHub's web editor (his own edit is not re-appended), or accepts it in writing as a platform limitation of this session. Either satisfies me. The choice is his, because the ruling is his.
 
 ci 47799400773 on e1a21727 was still running at 10:34Z (13 of 17 jobs succeeded, 4 running). My FINAL still needs it green with every job run.
+
+## FINAL (2026-12-07 ~11:09Z)
+
+**Read from the API at ~11:08Z:**
+- **ci 47799400773** (pull_request, e1a217273372350cedb55f73fbd1678cf22d2013): completed, success. All 20 jobs ran and succeeded, including «selftest contract (strict, local stack)» and «verdict · green only when every job ran and succeeded».
+- **Check runs on the head:** 19, all success, all from github-actions. This is the only workflow run on the head. The journeys workflow did not trigger, which is expected for a CLAUDE.md-only change.
+- **PR #57:** open, not merged, head still e1a21727. It still changes one file, `CLAUDE.md` (blob 872ac7c3), the same single-line change I reviewed.
+- **Footer:** Bob relayed at 10:40Z that the owner accepts the platform-appended line as a platform limitation of this session. That meets my condition, and I record it as Bob's relay of the owner's decision.
+- **Base:** f0a03fd0. Main is now 735eb057 (#55 merged), which touched no file this PR changes. No conflict is possible.
+
+**Verdict: FINAL, MET.** It is green on e1a21727. The merge is the owner's alone: CLAUDE.md is a protected path, and the merge is never delegated.
