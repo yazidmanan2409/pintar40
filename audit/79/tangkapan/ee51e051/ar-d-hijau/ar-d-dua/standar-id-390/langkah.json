@@ -1,0 +1,37 @@
+{
+  "perjalanan": "ar-d-dua",
+  "nama": "AR-D · keputusan menunggu di dua asesmen",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: keputusan menunggu guru di dua asesmen (sintetis)"
+  ],
+  "mulai": "2026-12-07T06:36:28.181Z",
+  "langkah": [
+    {
+      "id": "TWO",
+      "judul": "8A's teacher, decisions waiting in two assessments: the anchor, the markers and each row's «Siapa»",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-two-berjalan",
+        "02-two-siapa",
+        "03-fokus-blok",
+        "04-fokus-baris"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "Pemetaan Awal — Persamaan Linear Satu Variabel · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 2/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid 1 menunggu keputusan Anda Berjalan | Uji Penguasaan — Persamaan Linear Satu Variabel · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid 1 menunggu keputusan Anda Berjalan | Pemetaan Awal — Statistika Dasar · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan | Uji Penguasaan — Statistika Dasar · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan",
+        "jangkar": "{\"id\":\"berjalan\",\"judul\":\"Sedang berjalan\",\"atas_judul\":72,\"bawah_judul\":90,\"bawah_header\":57,\"tinggi_layar\":844,\"terlihat\":true}",
+        "siapa": "[{\"href\":\"/mengajar/36fe1d00-3817-4ea6-8cbd-1cfdf8234c11/siapa?penugasan=0a4158de-ac82-488c-8e3d-07303fce08b0\",\"nama_tampil\":[\"Galih Pratama\",\"Hana Wirawan\"],\"keadaan_menunggu\":true,\"ke_siapa\":true},{\"href\":\"/mengajar/36fe1d00-3817-4ea6-8cbd-1cfdf8234c11/siapa?penugasan=d870b807-cb71-40d4-a1be-f2263df0b465\",\"nama_tampil\":[\"Galih Pratama\",\"Hana Wirawan\"],\"keadaan_menunggu\":true,\"ke_siapa\":true}]"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 28324
+    }
+  ],
+  "selesai": "2026-12-07T06:36:56.505Z",
+  "sampai_akhir": true
+}

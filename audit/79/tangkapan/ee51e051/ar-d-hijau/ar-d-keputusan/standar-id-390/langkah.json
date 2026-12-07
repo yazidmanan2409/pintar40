@@ -1,0 +1,33 @@
+{
+  "perjalanan": "ar-d-keputusan",
+  "nama": "AR-D · keputusan manajemen menunggu kepala sekolah",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: satu keputusan manajemen menunggu kepala sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-07T06:39:11.278Z",
+  "langkah": [
+    {
+      "id": "KP",
+      "judul": "the head of school: one management decision waits, its row opens /pimpinan#pin-antre below the sticky header",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-kp-pimpinan",
+        "02-anc-pin-antre"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "SMP Sintetis Cendekia PIMPINAN Apa yang menunggu Anda Yang muncul di sini memerlukan wewenang, koordinasi, atau penafsiran untuk sekolah secara keseluruhan. Selebihnya tidak muncul. BAGIAN A KEPUTUSAN Satu keputusan menunggu Anda. 1 keputusan pimpinan menunggu Anda Menunggu tinjauan 8A Tinjauan integritas Tentang Galih Pratama Sejak 7 Des 2026 · Berasal dari satu catatan integritas. YANG DIDUKUNG BUKTI Seorang peninjau sudah melihat catatan itu dan memilih meneruskannya. Catatannya menyebut satu hal yang teramati, dan tidak lebih. YANG BELUM DIKETAHUI Apa yang sebenarnya terjadi. Catatan ini bahan pertimbangan manusia, bukan kesimpulan tentang seorang murid. LANGKAH YANG MUNGKIN Menentukan siapa yang menanganinya, atau menutupnya dengan catatan. Sintetis: dirujuk ke pimpinan sekolah (dunia audit AR-D). Keputusan Anda Saya yang menangani HASIL Pendampingan disiapkan Diteruskan ke pihak se"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5389
+    }
+  ],
+  "selesai": "2026-12-07T06:39:16.667Z",
+  "sampai_akhir": true
+}
