@@ -1,6 +1,13 @@
 # Handover packs (context renewal)
 
-**Rule (owner, 7 Dec):** preserve accumulated knowledge, not accumulated conversation. At each completed AR batch, each role restarts in a fresh session from its pack. The old session is archived only after the new one states its first task back correctly.
+**Rule (owner, 7 Dec):** a handover transfers responsibility, not conversation history. At each completed AR batch, each role restarts in a fresh session from its pack.
+
+**Continuity check (brief and practical) before the predecessor is retired.** The new session answers three questions from the repository, citing paths and shas:
+1. **Sources:** where are the authoritative governance sources? It opens ACTIVE-GOVERNANCE.md and the plan of record on `claude/bob-41-master-plan` and quotes the §2 merge conditions' heading.
+2. **Task:** what is its exact current task, branch and commit? It reads the remote head with `git ls-remote` rather than trusting the pack's sha.
+3. **Limits:** what are its immediate acceptance conditions, and which actions are prohibited to it?
+
+Bob checks the answers against the records. If all three are right, the old session is archived; if not, the pack is corrected first.
 
 **Refresh, never grow (owner, 7 Dec):** after each batch, each pack is rewritten to the current task only. Completed decisions move to the permanent records (plan of record, governance, git), not into the next pack. A pack stays at about two pages or less.
 
