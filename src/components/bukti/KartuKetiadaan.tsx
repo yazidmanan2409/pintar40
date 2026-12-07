@@ -62,6 +62,7 @@ export function kalimatJumlah(entry: Envelope, locale: Locale = "id", persona: "
   }
   // owner decision 7 (Daisy's N2): a figure WITHHELD to protect a smaller part is not «not enough students»: its
   // learners did sit, and the sentence says so, with the minimum the small part did not reach
+  if (entry.withheld?.reason === "definitions") return null;
   if (entry.withheld?.reason === "subgroup") {
     return kalimatDilindungi(entry, jenis, locale, persona);
   }
@@ -119,7 +120,10 @@ export default function KartuKetiadaan({
   const variant = variantOf(entry);
   // The envelope's own statement key wins when it carries one: the evaluator
   // knows more about why this particular figure is missing than a variant map.
-  const base = s(entry.statement_key ?? STATEMENT[variant]);
+  // AR-D3: a figure withheld because the chapter was sat on more than one test says that, not «a small part» (the
+  // evaluator's statement for every withheld figure), and counts no learners
+  const banyakTes = entry.withheld?.reason === "definitions";
+  const base = s(banyakTes ? "laporan.metrik.beberapa_tes" : entry.statement_key ?? STATEMENT[variant]);
   const muncul = kunciMuncul(entry);
   const jumlah = kalimatJumlah(entry, locale, persona, jenis);
 

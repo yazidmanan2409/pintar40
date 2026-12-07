@@ -8781,6 +8781,63 @@
       "id": "ARD2-A07",
       "runner": "static",
       "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): word and source agree: the day is finalized_at's, the word «selesai»; every AR-D2 key has ID and EN"
+    },
+    {
+      "id": "ARD3-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_class_chapter_mastery: a chapter at the minimum on two tests shows no mean and says withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD3-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_class_chapter_mastery: PRECEDENCE: a chapter below the minimum on two tests says nothing new; plant: 'definitions' decided before the minimum"
+    },
+    {
+      "id": "ARD3-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, the three calculators on one test: byte-identical to the unrestated functions, net gain shown"
+    },
+    {
+      "id": "ARD3-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_class_comprehension: one mixed chapter withholds the whole figure as 'definitions' with the chapter count; below the minimum it is still 'subgroup'; plant: averages anyway"
+    },
+    {
+      "id": "ARD3-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_class_net_gain: one pre and one post test show; two post tests or two pre tests are withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD3-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, a forged ad-hoc POST_TEST definition reaches no chapter cell (all three); plant: the predicate removed"
+    },
+    {
+      "id": "ARD3-D07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, grants: none of the three calculators is executable by authenticated, service_role, anon or PUBLIC"
+    },
+    {
+      "id": "ARD3-A01",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-app.test.ts, the rendered output (or, for the key, the source file): the evidence card: a figure withheld for more than one test (Pemahaman, Kenaikan) says so and counts no learners; a subgroup figure is unchanged; plant: the branch removed"
+    },
+    {
+      "id": "ARD3-A02",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-app.test.ts, the rendered output (or, for the key, the source file): the teacher's class report (KomposisiKelas): a mixed chapter row reads «Lebih dari satu tes», never a count or a dash; plant: the branch removed"
+    },
+    {
+      "id": "ARD3-A03",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-app.test.ts, the rendered output (or, for the key, the source file): word and source agree: the new key has Indonesian and English text, in AR-D2's words"
     }
   ]
 }

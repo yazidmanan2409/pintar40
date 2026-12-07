@@ -163,7 +163,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
   const sebaran = pita?.status === "ok" && pita.value && typeof pita.value === "object"
     ? urutkanPita(Object.entries(pita.value as Record<string, number>)).filter(([k]) => PITA[k]) : [];
   const dinilai = sebaran.reduce((a, [, c]) => a + Number(c), 0);
-  type Bab = { plp_release_id?: string; chapter?: string; learners?: number; needed?: number; mean_mastery?: number | string | null };
+  type Bab = { plp_release_id?: string; chapter?: string; learners?: number; needed?: number; mean_mastery?: number | string | null; withheld?: string };
   const babBab: Bab[] = perBab?.status === "ok" && Array.isArray(perBab.value) ? (perBab.value as Bab[]) : [];
   const hitung = (p: string) => Number(sebaran.find(([k]) => PITA[k] === p)?.[1] ?? 0);
 
@@ -382,7 +382,9 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                     <li key={b.plp_release_id ?? b.chapter} data-bawah={bawah ? "" : undefined}>
                       <span className="pin-lk-nama">{b.chapter}</span>
                       <span className="pin-lk-nilai">
-                        {v === null
+                        {b.withheld === "definitions"
+                          ? s("kisi.tes.banyak")
+                          : v === null
                           ? s("laporan.bab.belum").replace("{n}", format.number(Number(b.learners ?? 0), locale)).replace("{m}", format.number(Number(b.needed ?? 0), locale))
                           // A6 (owner, 9 Nov): «below target» belongs to the figure, so a screen reader hears it beside the
                           // percentage, never after the learners («6 murid di bawah target» reads as six learners below it)

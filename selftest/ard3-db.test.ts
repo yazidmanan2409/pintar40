@@ -1,0 +1,189 @@
+/**
+ * AR-D3 · a chapter figure never combines the results of more than one test (Sharon O1; migration 20270130120000), red
+ * first. The worlds are AR-D2's (a rolled-back transaction, learners copied from the seeded sitting); every plant is a
+ * text replacement in the function as the catalogue deparses it and must make the same check fail.
+ *
+ *   ARD3-D01  chapter_mastery: a cell at the minimum on two tests is withheld 'definitions' and shows no mean; plant: averages anyway
+ *   ARD3-D02  chapter_mastery: PRECEDENCE: a cell below the minimum on two tests says only what it said before (no new key)
+ *   ARD3-D03  one test: chapter_mastery, comprehension and net_gain are byte-identical to the unrestated functions
+ *   ARD3-D04  comprehension: one mixed chapter withholds the whole figure, 'definitions' with the chapter count; a
+ *             cell below the minimum is still 'subgroup'; plant: averages anyway
+ *   ARD3-D05  net_gain: one pre and one post test per chapter shows; two post tests, or two pre tests, withhold; plant: averages anyway
+ *   ARD3-D06  a forged ad-hoc POST_TEST definition reaches no chapter cell (all three); plant: the predicate removed
+ *   ARD3-D07  grants: none of the three is executable by any client role, PUBLIC included
+ */
+import { Checks, type SelfTest } from "./lib";
+import { dunia, lama, denganTanaman, j } from "./ard2-db.test";
+
+const BAB = "calc_class_chapter_mastery";
+const PEMAHAMAN = "calc_class_comprehension";
+const KENAIKAN = "calc_class_net_gain";
+const T = "'2026-11-02 03:00:00+00'";
+const ADA = (v: Record<string, unknown>, jalur: string): unknown => jalur.split(".").reduce<unknown>((a, k) => (a as Record<string, unknown> | null)?.[k], v);
+
+/** The one chapter row of the world's class, whatever its other rows. */
+const baris = (env: unknown): Record<string, unknown> | undefined => ((env as { value?: Record<string, unknown>[] })?.value ?? [])[0];
+
+// The helper the worlds add: a learner's earlier PRE_TEST on another definition, lower than the post
+const PRA = `
+create function pg_temp.pra(p_kelas uuid, p_def uuid, p_n int, p_post uuid) returns void language plpgsql as $f$
+declare v uuid; s uuid; begin
+  for i in 1..p_n loop
+    v := pg_temp.murid(p_kelas, p_post, ${T}::timestamptz, array['X'], 0.7);
+    s := pg_temp.salin('assessment_sessions', v, jsonb_build_object('mode', 'PRE_TEST', 'assessment_definition_id', p_def,
+           'assessment_definition_version', (select version from public.assessment_definitions where id = p_def),
+           'started_at', ${T}::timestamptz - interval '30 days', 'submitted_at', ${T}::timestamptz - interval '30 days' + interval '1 hour',
+           'finalized_at', ${T}::timestamptz - interval '30 days' + interval '1 hour', 'created_at', ${T}::timestamptz - interval '30 days'));
+    perform pg_temp.salin('assessment_results', (select r.id from public.assessment_results r where r.session_id = v limit 1),
+           jsonb_build_object('session_id', s, 'mastery', 0.2, 'computed_at', ${T}::timestamptz - interval '30 days' + interval '1 hour'));
+  end loop;
+end $f$;
+`;
+const KELAS_BARU = `select pg_temp.kelas('K1') as k \\gset`;
+const D2 = `insert into w values ('d2', pg_temp.definisi(2, 'AR-D3 test dua', false, false));`;
+
+const P = {
+  babRata: [BAB, "AND (x.definitions = 1))))", "AND true)))"],
+  babDulu: [BAB, "AND (x.definitions > 1))), '{}'::jsonb)", "OR (x.definitions > 1))), '{}'::jsonb)"],
+  pemahamanRata: [PEMAHAMAN, "FROM mixed) = 0", "FROM mixed) >= 0"],
+  kenaikanRata: [KENAIKAN, "FROM mixed) = 0", "FROM mixed) >= 0"],
+  adHoc: [PEMAHAMAN, "WHERE (adx.id = s.assessment_definition_id)) IS NOT TRUE))", "WHERE (adx.id = s.assessment_definition_id)) IS NOT TRUE OR true))"],
+  adHocBab: [BAB, "WHERE (adx.id = s.assessment_definition_id)) IS NOT TRUE))", "WHERE (adx.id = s.assessment_definition_id)) IS NOT TRUE OR true))"],
+  adHocKenaikan: [KENAIKAN, "WHERE (adx.id = s.assessment_definition_id)) IS NOT TRUE))", "WHERE (adx.id = s.assessment_definition_id)) IS NOT TRUE OR true))"],
+} satisfies Record<string, [string, string, string]>;
+
+export const ard3DbTests: SelfTest[] = [
+  {
+    id: "ARD3-D01",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const body = `${D2}\n${KELAS_BARU}
+select pg_temp.murid_n(:'k', pg_temp.d('d1'), ${T}, 3, array['X'], 0.6);
+select pg_temp.murid_n(:'k', pg_temp.d('d2'), ${T}, 2, array['X'], 0.6);
+select 'R|' || pg_temp.kls(:'k', '${BAB}')::text;`;
+      denganTanaman(c, "ARD3-D01 a 5-learner chapter on two tests", body, P.babRata, (v) => {
+        const b = baris(v);
+        if (!b) return `no chapter row: ${j(v)}`;
+        if (b.mean_mastery !== null) return `a mixed chapter shows a mean: ${j(b)}`;
+        if (b.withheld !== "definitions") return `withheld is ${j(b.withheld)}, not 'definitions': ${j(b)}`;
+        return b.learners === 5 ? null : `learners ${b.learners}, not 5`;
+      });
+      return c.verdict("a chapter at the minimum on two tests shows no mean and says 'definitions'; the plant that averages anyway is seen");
+    },
+  },
+  {
+    id: "ARD3-D02",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const body = `${D2}\n${KELAS_BARU}
+select pg_temp.murid_n(:'k', pg_temp.d('d1'), ${T}, 2, array['X'], 0.6);
+select pg_temp.murid_n(:'k', pg_temp.d('d2'), ${T}, 2, array['X'], 0.6);
+select 'R|' || pg_temp.kls(:'k', '${BAB}')::text;`;
+      denganTanaman(c, "ARD3-D02 a 4-learner chapter on two tests", body, P.babDulu, (v) => {
+        const b = baris(v);
+        if (!b) return `no chapter row: ${j(v)}`;
+        if (b.mean_mastery !== null) return `a 4-learner chapter shows a mean: ${j(b)}`;
+        return "withheld" in b ? `a chapter below the minimum says ${j(b.withheld)} (it must say nothing new)` : null;
+      });
+      return c.verdict("below the minimum nothing new is said; the plant that decides 'definitions' first is seen");
+    },
+  },
+  {
+    id: "ARD3-D03",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const r = dunia(`${lama(BAB)}\n${lama(PEMAHAMAN)}\n${lama(KENAIKAN)}\n${PRA}\n${KELAS_BARU}
+select pg_temp.pra(:'k', pg_temp.d('d1'), 5, pg_temp.d('d1'));
+select 'R|' || jsonb_build_object(
+  'bab', pg_temp.kls(:'k', '${BAB}'), 'bab0', pg_temp.kls(:'k', '${BAB}_lama'),
+  'pem', pg_temp.kls(:'k', '${PEMAHAMAN}'), 'pem0', pg_temp.kls(:'k', '${PEMAHAMAN}_lama'),
+  'ken', pg_temp.kls(:'k', '${KENAIKAN}'), 'ken0', pg_temp.kls(:'k', '${KENAIKAN}_lama'))::text;`);
+      if (!r.ok) { c.expect(false, `the world failed: ${r.err}`); return c.verdict("-"); }
+      for (const [a, b, n] of [["bab", "bab0", "chapter_mastery"], ["pem", "pem0", "comprehension"], ["ken", "ken0", "net_gain"]] as const) {
+        c.expect(j(r.v[a]) === j(r.v[b]), `${n} on one test is not byte-identical: ${j(r.v[a])} vs ${j(r.v[b])}`);
+      }
+      c.expect(ADA(r.v, "ken.value") !== null, `the net gain on one pre and one post test is not shown: ${j(r.v.ken)}`);
+      return c.verdict("on one pre test and one post test all three figures equal the unrestated functions, net gain shown");
+    },
+  },
+  {
+    id: "ARD3-D04",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const mixed = `${D2}\n${KELAS_BARU}
+select pg_temp.murid_n(:'k', pg_temp.d('d1'), ${T}, 3, array['X'], 0.6);
+select pg_temp.murid_n(:'k', pg_temp.d('d2'), ${T}, 2, array['X'], 0.6);
+select 'R|' || pg_temp.kls(:'k', '${PEMAHAMAN}')::text;`;
+      denganTanaman(c, "ARD3-D04 Pemahaman over a mixed chapter", mixed, P.pemahamanRata, (v) => {
+        if (v.value !== null) return `a mixed chapter draws a figure: ${j(v)}`;
+        const w = v.withheld as Record<string, unknown> | undefined;
+        return w?.reason === "definitions" && w.chapters === 1 && v.sample === 5 ? null : `withheld/sample wrong: ${j(v)}`;
+      });
+      const small = dunia(`${D2}\n${KELAS_BARU}
+select pg_temp.murid_n(:'k', pg_temp.d('d1'), ${T}, 2, array['X'], 0.6);
+select pg_temp.murid_n(:'k', pg_temp.d('d2'), ${T}, 2, array['X'], 0.6);
+select 'R|' || pg_temp.kls(:'k', '${PEMAHAMAN}')::text;`);
+      c.expect(small.ok && ADA(small.v, "withheld.reason") === "subgroup", `a 4-learner mixed chapter must still say 'subgroup': ${j(small)}`);
+      return c.verdict("a mixed chapter withholds the whole Pemahaman as 'definitions'; below the minimum it is still 'subgroup'");
+    },
+  },
+  {
+    id: "ARD3-D05",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const mundur = (pra: string, pasca: string) => `${D2}\ninsert into w values ('d3', pg_temp.definisi(3, 'AR-D3 test tiga', false, false));\n${PRA}\n${KELAS_BARU}
+select pg_temp.pra(:'k', pg_temp.d('${pra}'), 3, pg_temp.d('${pasca}'));
+select pg_temp.pra(:'k', pg_temp.d('${pra === "d1" ? "d1" : "d3"}'), 2, pg_temp.d('${pasca === "d1" ? "d1" : "d2"}'));
+select 'R|' || pg_temp.kls(:'k', '${KENAIKAN}')::text;`;
+      const satu = dunia(mundur("d1", "d1"));
+      c.expect(satu.ok && typeof satu.v.value === "number", `one pre and one post test must show: ${j(satu)}`);
+      denganTanaman(c, "ARD3-D05 two post tests", mundur("d1", "d1").replace(`pg_temp.d('d1'), 2, pg_temp.d('d1')`, `pg_temp.d('d1'), 2, pg_temp.d('d2')`), P.kenaikanRata, (v) =>
+        v.value === null && ADA(v, "withheld.reason") === "definitions" ? null : `two post tests draw a gain: ${j(v)}`);
+      const dua = dunia(mundur("d1", "d1").replace(`pg_temp.d('d1'), 2, pg_temp.d('d1')`, `pg_temp.d('d3'), 2, pg_temp.d('d1')`));
+      c.expect(dua.ok && dua.v.value === null && ADA(dua.v, "withheld.reason") === "definitions", `two pre tests draw a gain: ${j(dua)}`);
+      return c.verdict("one pre and one post test show; two post tests or two pre tests are withheld 'definitions'; the plant is seen");
+    },
+  },
+  {
+    id: "ARD3-D06",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const body = `insert into w values ('adhoc', pg_temp.definisi(2, 'AR-D3 ad hoc', false, true));\n${KELAS_BARU}
+select pg_temp.murid_n(:'k', pg_temp.d('d1'), ${T}, 5, array['X'], 0.6);
+select pg_temp.murid_n(:'k', pg_temp.d('adhoc'), ${T}, 3, array['X'], 0.6);
+select 'R|' || jsonb_build_object('bab', pg_temp.kls(:'k', '${BAB}'), 'pem', pg_temp.kls(:'k', '${PEMAHAMAN}'))::text;`;
+      denganTanaman(c, "ARD3-D06 chapter_mastery with ad hoc", body, P.adHocBab, (v) => {
+        const b = baris(v.bab);
+        return b && b.learners === 5 && typeof b.mean_mastery === "number" && !("withheld" in b) ? null : `an ad-hoc sitting reached the chapter: ${j(v.bab)}`;
+      });
+      denganTanaman(c, "ARD3-D06 comprehension with ad hoc", body, P.adHoc, (v) =>
+        v.pem && (v.pem as Record<string, unknown>).sample === 5 && typeof (v.pem as Record<string, unknown>).value === "number" ? null : `an ad-hoc sitting reached Pemahaman: ${j(v.pem)}`);
+      const kn = `insert into w values ('adhoc', pg_temp.definisi(2, 'AR-D3 ad hoc', false, true));\n${PRA}\n${KELAS_BARU}
+select pg_temp.pra(:'k', pg_temp.d('d1'), 5, pg_temp.d('adhoc'));
+select 'R|' || pg_temp.kls(:'k', '${KENAIKAN}')::text;`;
+      denganTanaman(c, "ARD3-D06 net_gain with ad hoc posts", kn, P.adHocKenaikan, (v) =>
+        v.value === null && ADA(v, "sample") === 0 ? null : `an ad-hoc post sitting reached Kenaikan: ${j(v)}`);
+      return c.verdict("a forged ad-hoc POST_TEST reaches no chapter cell (all three); the plants that remove the predicate are seen");
+    },
+  },
+  {
+    id: "ARD3-D07",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const r = dunia(`select 'R|' || jsonb_build_object('hak', (select jsonb_agg(f || ':' || has_function_privilege('authenticated', 'public.' || f || '(uuid, uuid, text)', 'execute')::text
+   || has_function_privilege('service_role', 'public.' || f || '(uuid, uuid, text)', 'execute')::text || has_function_privilege('anon', 'public.' || f || '(uuid, uuid, text)', 'execute')::text
+   || exists (select 1 from pg_proc p, aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) x where p.oid = ('public.' || f || '(uuid, uuid, text)')::regprocedure and x.grantee = 0 and x.privilege_type = 'EXECUTE')::text)
+   from unnest(array['${BAB}', '${PEMAHAMAN}', '${KENAIKAN}']) f))::text;`);
+      if (!r.ok) { c.expect(false, `the world failed: ${r.err}`); return c.verdict("-"); }
+      for (const h of r.v.hak as string[]) c.expect(/:falsefalsefalsefalse$/.test(h), `a client role can execute: ${h}`);
+      return c.verdict("none of the three calculators is executable by authenticated, service_role, anon or PUBLIC");
+    },
+  },
+];
