@@ -177,6 +177,7 @@ The language sheet now carries Daisy's register of one meaning per element («Sa
 | «Menunggu Anda» rows | As built: ink text, underlined, quiet chevron (Bob) | Redrawn this way on 02, 03, 04, 05, 07 and the block sheet. A different form would be a 4.5 «usulan». |
 | Leader footer: «tercatat» | Keep it; the sentence is true (Sharon) | Restored under «Tanpa nama», with «dan tercatat». |
 | Leader footer: «Yang tidak tampil» | Replace it; the line is false for approvers (Sharon) | Replaced with Daisy's line «Peta ini tidak menampilkan nama atau hasil satu murid.» (EN «This map shows no student's name or individual result.»). The «tercatat» sentence shows only to readers who can open a learner: heads of department and deans. |
+| Teacher footer: «Yang tidak tampil» | Remove it: it is not true for every reader, and the teacher acts on held sittings (Sharon) | Removed from concept 02. A «not shown» line returns only as a static statement about what the page draws, worded by Daisy. |
 | Learner card label | Use the existing key | «Saran dari Uji Penguasaan» and «Baca lagi:» appear on concept 01, screens 3–4. |
 
 ## What changed after review
