@@ -269,3 +269,8 @@ FINAL still needs, on this frozen head (or on any later one, with its delta read
    - 325 migrations, the latest being 20270130110000.
 3. Main `ci` green on the merge commit, with every job run.
 4. My staging verdict. Production stays the owner's.
+
+## S8 staging verdict, 2026-12-07 (read 17:58Z)
+**AR-D2 CLOSED on staging.** Main 18e238b9304fc32696cfcd19f32901eb9bbe3ab1 (tree equal to the reviewed 63b91e6b, checked with git diff). ci run 47877080267 concluded `success` per the API at 17:57:32Z: 19 of 19 jobs, including «selftest contract (strict, local stack)» and «verdict · green only when every job ran and succeeded». Staging workflow 47877080291 concluded `success`.
+Staging before and after are the runner's word (Bob's reading, matched to the migration's own assertion and the green staging run): BEFORE 17:17:48Z migrations 324, latest 20270130100000, class and school fingerprints recorded, both calculators anon F / authenticated F / service_role T / PUBLIC 0. AFTER 17:19:29Z migrations 325, latest 20270130110000, class fingerprint unchanged with the new keys (13 keys incl. versions, definitions, first_final, last_final, test_key, withheld), 0 withheld rows, school byte-identical, both calculators anon F / authenticated F / service_role F / PUBLIC 0.
+**Open:** O1 (combined chapter figure over two tests in one class) stays open until AR-D3 merges. It must close before 4.1 closes and before any production release that shows teachers this screen. Production remains the owner's.
