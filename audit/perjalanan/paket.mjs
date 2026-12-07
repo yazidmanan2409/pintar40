@@ -4,6 +4,7 @@
 // (ACCEPTED, FAILED or VOID, with the reason). Nobody should have to ask for missing evidence afterwards.
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { kepalaRemote } from "./gerbang.mjs";
 
 const VIEWPORT = { 1280: "1280x900", 390: "390x844", 320: "320x640" };   // as lib.mjs opens them
 
@@ -39,8 +40,18 @@ export function tulisPaket({ out, nama, mulai, selesai = null, gerbang = null, j
   for (const f of putusan) for (const baris of readFileSync(f, "utf8").split("\n").filter(Boolean)) {
     if (JSON.parse(baris).hasil === "HIJAU") hijau++; else merah++;
   }
-  const sah = infra ? `VOID (${infra})` : berhenti > 0 ? `VOID (${berhenti} step(s) stopped: the capture is incomplete)`
+  // the remote head before and after the walk (Bob 05:35Z): a head that is not the sha asked for, or that moved during the
+  // walk, makes an otherwise ACCEPTED verdict STALE: the walk's result belongs to a head that is no longer the branch's
+  const awal = gerbang?.kepalaAwal ?? null, akhir = awal ? kepalaRemote(gerbang?.appDir ?? ".") : null;
+  const diminta = (process.env.AUDIT_SHA ?? "").trim();
+  const alasanBasi = !awal ? null
+    : !awal.sha ? `the remote head of ${awal.cabang} could not be read at the start (${awal.galat ?? "?"})`
+    : !akhir?.sha ? `the remote head of ${awal.cabang} could not be read at the end (${akhir?.galat ?? "?"})`
+    : awal.sha !== diminta ? `the head of ${awal.cabang} is ${awal.sha.slice(0, 8)}, not the ${diminta.slice(0, 8)} asked for`
+    : akhir.sha !== awal.sha ? `the head of ${awal.cabang} moved during the walk, ${awal.sha.slice(0, 8)} to ${akhir.sha.slice(0, 8)}` : null;
+  const sah0 = infra ? `VOID (${infra})` : berhenti > 0 ? `VOID (${berhenti} step(s) stopped: the capture is incomplete)`
     : merah > 0 ? `FAILED (${merah} assertion(s) MERAH)` : hijau > 0 ? "ACCEPTED" : "VOID (no assertion recorded)";
+  const sah = sah0 === "ACCEPTED" && alasanBasi ? `STALE (${alasanBasi}): ask which head to walk` : sah0;
   const teks = [
     `EVIDENCE PACKAGE · ${nama}`,
     `Run validity: ${sah}`,
@@ -48,7 +59,8 @@ export function tulisPaket({ out, nama, mulai, selesai = null, gerbang = null, j
     `Script commit: ${process.env.AUDIT_SCRIPT_SHA ?? "(not named: set AUDIT_SCRIPT_SHA to the audit tooling commit the walk ran from)"}`,
     `Run: ${mulai} to ${selesai ?? new Date().toISOString()}. Chromium, ${process.env.AUDIT_BAHASA === "en" ? "EN" : "ID"}.`,
     `Viewports: ${[...lebar].sort((a, b) => b - a).map((w) => VIEWPORT[w] ?? `${w}x?`).join(", ") || "(none)"}`,
-    `Steps: ${sampai} REACHED, ${berhenti} STOPPED. Assertions: ${hijau} HIJAU, ${merah} MERAH (${putusan.length} file(s) ${jsonl}).`,
+    `Remote head: ${awal ? `${awal.cabang}: ${awal.sha ?? "unreadable"} at the start (${awal.waktu}), ${akhir?.sha ?? "unreadable"} at the end (${akhir?.waktu}); asked ${diminta || "(not named)"}: ${alasanBasi ? "STALE" : "SAME"}` : "not checked (AUDIT_BRANCH not set)"}`,
+        `Steps: ${sampai} REACHED, ${berhenti} STOPPED. Assertions: ${hijau} HIJAU, ${merah} MERAH (${putusan.length} file(s) ${jsonl}).`,
     `Visible text: ${kata} words_* record(s) in langkah.json. Screens: ${layar.length} PNG(s).`,
     ...(batas ? [`Stated limit: ${batas}`] : []),
     "Files:",

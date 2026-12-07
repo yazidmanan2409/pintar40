@@ -23,11 +23,26 @@ function siap(appDir, args, env) {
   }
 }
 
+/**
+ * The remote branch's head, read with git ls-remote (Bob 7 Dec 05:35Z, against walking a head that a newer one has replaced).
+ * AUDIT_BRANCH names the branch under test; unset, nothing is checked and null is returned. A read that fails is recorded
+ * with sha null (the verdict is then STALE: a head that cannot be read cannot be confirmed).
+ */
+export function kepalaRemote(appDir) {
+  const cabang = (process.env.AUDIT_BRANCH ?? "").trim();
+  if (!cabang) return null;
+  const waktu = new Date().toISOString();
+  try {
+    const o = execFileSync("git", ["-C", appDir, "ls-remote", "origin", `refs/heads/${cabang}`], { encoding: "utf8", timeout: 30000, stdio: ["ignore", "pipe", "pipe"] }).trim();
+    return { cabang, sha: o.split(/\s+/)[0] || null, waktu, ...(o ? {} : { galat: "the branch is not on the remote" }) };
+  } catch (e) { return { cabang, sha: null, waktu, galat: String(e.message).split("\n")[0].slice(0, 120) }; }
+}
+
 /** Before a step runs. Returns what it read; throws Error("INFRA <cause>: …") otherwise. */
 export function gerbang({ appDir, out }) {
   const sha = (process.env.AUDIT_SHA ?? "").trim();
   const keluaran = siap(appDir, ["--tanpa-pulih", "--app"], { SIAP_APP_DIR: appDir, SIAP_SHA: sha, SIAP_KELUAR: out });
-  return { sha, migrasi: null, appDir, siap: keluaran.trim().split("\n").filter((l) => /ok|READY/.test(l)) };
+  return { sha, migrasi: null, appDir, kepalaAwal: kepalaRemote(appDir), siap: keluaran.trim().split("\n").filter((l) => /ok|READY/.test(l)) };
 }
 
 /** After each world load: INFRA migrations unless the database carries the product's latest migration. */
