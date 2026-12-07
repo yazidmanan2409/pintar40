@@ -114,6 +114,7 @@ finish() {
   [ -n "$NOSTACK" ] && notrun="${NOSTACK//,/, }: no local stack: $STACK_WHY"
   [ -s "$PREFLIGHT_BELUM" ] && notrun="${notrun:+$notrun; }$(paste -sd';' "$PREFLIGHT_BELUM" | sed 's/;/; /g')"
   [ -n "$notrun" ] && line="$line (not run: $notrun)"
+  [ "$STEPS" != "$ALL" ] && line="$line (only the steps asked: ${STEPS//,/, })"
   echo "preflight: $line" >> "$SUM"
   echo "evidence: $OUT"
   echo "preflight: $line"
