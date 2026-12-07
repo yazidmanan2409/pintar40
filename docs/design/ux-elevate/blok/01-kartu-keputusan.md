@@ -32,7 +32,17 @@
 - **Drawn on:** concepts 02, 03, 04, 05, 06, 07.
 
 ## Never
-*(Sharon)*
+*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*
+
+Daisy's nevers confirmed: a waiting decision before any suggestion; «PINTAR mengusulkan, manusia memutuskan» never under «Menunggu Anda» rows; the empty line only after a successful empty read.
+Never:
+1. **A name, reason, kind of case or id** in a row's sentence or its link: a row is a count and a place (D-4). The link is a fixed path or anchor: no learner, session, school or person in the path or query.
+2. **A count larger than what the reader may act on**, or a row that links to a page which lists none of what it counts (AR-D routing, e2ae9b98). A row with no serving page is text.
+3. **«Nothing waits» over a failed read**, and never the empty line on a surface that has other waiting things of its own.
+4. **A suggestion drawn from one learner's result** by name; an evidence-derived suggestion states counts and the topic only, on the section-E gate (c7acb6e1).
+5. **A stored dismissal** («Lewati»): none in the first release; stored only on the owner's decision, per teacher, no reason, never a metric (c7acb6e1).
+6. **A record of what a reviewer opens** («sudah Anda buka»): not wanted; needs my ruling and the owner's.
+7. **The same block on a leader's page drawing the teacher's kinds** (held sitting, continue request) in its headline: the headline sums exactly the kinds the block draws (R-1).
 
 ## Built from
-*(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour)*
+*(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour. Open: comes after AR-D merges and AR-D2 is built.)*

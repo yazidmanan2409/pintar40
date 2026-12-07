@@ -26,7 +26,17 @@
 - **Drawn on:** concepts 01, 07.
 
 ## Never
-*(Sharon)*
+*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*
+
+Daisy's nevers confirmed: «Target tercapai» retired; no mention of which question; the unmet explanation open by default.
+Corrected: «no mention of how many questions» is too broad beside block 2's «5 dari 6 soal dijawab tepat». The rule is: **a certifying sitting discloses counts only, never which question; and the must-be-right gate is a yes/no (never how many required questions were missed).** Please say it that way.
+Never:
+1. **Which question** was missed, in any state, on any screen.
+2. **How many required questions were missed:** the gate is met or not met.
+3. **A learner's pass or fail to a reader without CAN_VIEW_LEARNER_RESULT** (a school admin manages sittings but is not an examiner; D322-1). Such a reader sees the generic refusal or nothing.
+4. **A reason for a result that was set aside, corrected or recomputed** shown to the learner or a teacher; the sitting says it is not counted, never why.
+5. **«Lulus» or «Belum lulus» from a non-certifying sitting** (practice, mapping, quick), and the line «Hasil di sini tidak menerbitkan sertifikat» only from the sitting's structural kind, never from a review outcome or override.
+6. **A criterion state for a class or a school that implies a learner's status** (leaders see counts of conditions, not a learner's).
 
 ## Built from
-*(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour)*
+*(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour. Open: comes after AR-D merges and AR-D2 is built.)*

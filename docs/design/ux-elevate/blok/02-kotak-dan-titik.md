@@ -15,7 +15,7 @@
 
 - **Rule:** *a number inside a square = one question; no number = a tally.* One dot is always one learner; above the threshold (12) a thin bar with its threshold mark replaces dots. Never dots on a leader's page.
 - **Colour:** fill is reserved for «answered correctly» (the learner's result) and for «has submitted» (the dot). It carries no judgement of a person.
-- **Never:** Sharon's line (position and band only, class minimum, never named) comes via her.
+- **Never:** see Sharon's section below (position and band only, class minimum, never named, never on a leader's page).
 
 ## Looks like
 *(Pete. Drawing: `blok-gambar.png`, this block at 1280 and 390.)*
@@ -27,7 +27,15 @@
 - **Drawn on:** concepts 01, 02, 03, 06, 07.
 
 ## Never
-*(Sharon)*
+*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*
+
+Daisy's nevers confirmed: dots never on a leader's page; fill from the left; a dot never named.
+Never:
+1. **A square position that maps to a question** on a tally (certifying sittings disclose counts only). A numbered square for one question is the Studio's own content view, never a learner's result.
+2. **A dot that can be tied to a name:** not in alphabetical order, not in the order of any list beside it, with no title, tooltip, hover, data attribute or accessible name (position and band colour only; class minimum; educator over the class only).
+3. **Dots on any leader's page,** and never a dot strip from a read other than the one that returns no person.
+4. **A colour that carries judgement of a person;** a band colour is a band, with its words.
+5. **A dot or square for a class below its minimum.**
 
 ## Built from
-*(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour)*
+*(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour. Open: comes after AR-D merges and AR-D2 is built.)*

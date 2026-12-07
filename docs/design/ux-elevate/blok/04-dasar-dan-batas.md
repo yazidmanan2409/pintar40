@@ -21,7 +21,16 @@
 - **Drawn on:** every concept.
 
 ## Never
-*(Sharon)*
+*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*
+
+Daisy's nevers confirmed: the version prints the real integer (assessment_definitions.version), never «1.0.0»; no bare date; the limits beside any list of names.
+Never:
+1. **A basis that counts uncounted evidence or says why anything was excluded.** The population is the official counted results in force; a set-aside, correction or review is never named in the basis (L-134).
+2. **A learner, a name or a small count that points at a person** in a basis or a limit.
+3. **An explanation of the suppression rule per figure,** or the statement that a particular figure was withheld to protect a particular class.
+4. **A claim of a cause** (PINTAR does not know why): «bukan penilaian, tidak menyebut sebabnya» stays where names stand.
+5. **A date without its label, or a time that is the device's** where the server's was the record.
+6. **A comparison drawn as a ranking** («Perbandingan angkatan» is a neutral link to the existing page, year order, never best/worst).
 
 ## Built from
-*(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour)*
+*(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour. Open: comes after AR-D merges and AR-D2 is built.)*

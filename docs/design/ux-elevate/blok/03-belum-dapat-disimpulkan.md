@@ -27,7 +27,16 @@
 - **Drawn on:** concepts 00, 02, 03, 04.
 
 ## Never
-*(Sharon)*
+*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*
+
+Daisy's nevers confirmed: no estimate, no percent for a withheld figure; the numbers also in words. Daisy's table of levels is consistent with 1edea684 and COMPARABLE-CELLS-RULE.md.
+Never:
+1. **A value, estimate, range, direction or band** for a withheld figure, and never a zero or «tidak ada» in its place.
+2. **A number below the class minimum on a leader's page.** The educator's own class may keep «3 dari 5» as today.
+3. **A not-permitted figure in this state.** A figure the reader may not see is absent, with no gap, no count of what is hidden, no greyed column, no named out-of-scope class. This state is only for figures the reader may see and that lack evidence.
+4. **«versi lain» with a figure or a value from the other version.** It is a state of a class inside the reader's scope; it never disguises not-permitted.
+5. **A cell mixing sittings of two versions,** or two classes on different versions presented as comparable.
+6. **The reason for a suppression pointed at a figure or class:** the leader's footer sentence stays static.
 
 ## Built from
-*(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour)*
+*(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour. Open: comes after AR-D merges and AR-D2 is built.)*
