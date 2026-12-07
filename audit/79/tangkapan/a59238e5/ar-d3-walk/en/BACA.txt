@@ -1,0 +1,65 @@
+EVIDENCE PACKAGE · AR-D3 walk
+Run validity: ACCEPTED
+Product commit: a59238e59e82d25a861522673b10382a6e890eba (siap.sh --app READY: siap: disk ok (47.7G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270130120000); siap: app ok (pid 5026 from /home/user/ard2, stamped a59238e59e82); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/w-en); READY; last migration after load 20270130120000)
+Script commit: c04a1ed7c6ed6c3a8cd2842c31bf64c69d664817
+Run: 2026-12-07T22:49:59.354Z to 2026-12-07T22:56:28.909Z. Chromium, EN.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/ar-d3: a59238e59e82d25a861522673b10382a6e890eba at the start (2026-12-07T22:50:00.802Z), a59238e59e82d25a861522673b10382a6e890eba at the end (2026-12-07T22:56:28.455Z); asked a59238e59e82d25a861522673b10382a6e890eba: SAME
+Steps: 27 REACHED, 0 STOPPED. Assertions: 156 HIJAU, 0 MERAH (3 file(s) ar-d3.jsonl).
+Visible text: 48 words_* record(s) in langkah.json. Screens: 48 PNG(s).
+Stated limit: one school, the bootstrap tenant, AR-D2's fixture unchanged; 8V is the positive case, 8S/8T/8U the must-not-change cases, 8W the below-minimum case; fixture ard3-kisi (on top of ard2-kisi): 8X has one mixed and one single-test chapter, 8Y two single-test chapters; 8V is mixed in its only chapter; what the page says INSTEAD of the withheld figures is Daisy's judgment from the PNGs and words_*; this walk asserts only the absence of the figures and the unchanged cases; the must-not-change figures are pinned to main 18e238b9 (tree-identical to 63b91e6b); an English run reads the product's English labels and was not red-first on its own words beyond what the ID run shows; the DOM plants (AUDIT_AR_D3_TANAM) prove each check can go red on a correct build; they are never part of an evidence run
+Files:
+  ar-d3/standar-en-1280/ar-d3.jsonl
+  ar-d3/standar-en-320/ar-d3.jsonl
+  ar-d3/standar-en-390/ar-d3.jsonl
+  ar-d3/standar-en-1280/langkah.json
+  ar-d3/standar-en-320/langkah.json
+  ar-d3/standar-en-390/langkah.json
+  ar-d3/standar-en-1280/01-k8v-bukti.png
+  ar-d3/standar-en-1280/02-k8v-ringkasan.png
+  ar-d3/standar-en-1280/03-k8s-bukti.png
+  ar-d3/standar-en-1280/04-k8s-ringkasan.png
+  ar-d3/standar-en-1280/05-k8t-bukti.png
+  ar-d3/standar-en-1280/06-k8t-ringkasan.png
+  ar-d3/standar-en-1280/07-k8u-bukti.png
+  ar-d3/standar-en-1280/08-k8u-ringkasan.png
+  ar-d3/standar-en-1280/09-k8w-bukti.png
+  ar-d3/standar-en-1280/10-k8w-ringkasan.png
+  ar-d3/standar-en-1280/11-k8x-bukti.png
+  ar-d3/standar-en-1280/12-k8x-ringkasan.png
+  ar-d3/standar-en-1280/13-k8y-bukti.png
+  ar-d3/standar-en-1280/14-k8y-ringkasan.png
+  ar-d3/standar-en-1280/15-k8z-bukti.png
+  ar-d3/standar-en-1280/16-k8z-ringkasan.png
+  ar-d3/standar-en-320/01-k8v-bukti.png
+  ar-d3/standar-en-320/02-k8v-ringkasan.png
+  ar-d3/standar-en-320/03-k8s-bukti.png
+  ar-d3/standar-en-320/04-k8s-ringkasan.png
+  ar-d3/standar-en-320/05-k8t-bukti.png
+  ar-d3/standar-en-320/06-k8t-ringkasan.png
+  ar-d3/standar-en-320/07-k8u-bukti.png
+  ar-d3/standar-en-320/08-k8u-ringkasan.png
+  ar-d3/standar-en-320/09-k8w-bukti.png
+  ar-d3/standar-en-320/10-k8w-ringkasan.png
+  ar-d3/standar-en-320/11-k8x-bukti.png
+  ar-d3/standar-en-320/12-k8x-ringkasan.png
+  ar-d3/standar-en-320/13-k8y-bukti.png
+  ar-d3/standar-en-320/14-k8y-ringkasan.png
+  ar-d3/standar-en-320/15-k8z-bukti.png
+  ar-d3/standar-en-320/16-k8z-ringkasan.png
+  ar-d3/standar-en-390/01-k8v-bukti.png
+  ar-d3/standar-en-390/02-k8v-ringkasan.png
+  ar-d3/standar-en-390/03-k8s-bukti.png
+  ar-d3/standar-en-390/04-k8s-ringkasan.png
+  ar-d3/standar-en-390/05-k8t-bukti.png
+  ar-d3/standar-en-390/06-k8t-ringkasan.png
+  ar-d3/standar-en-390/07-k8u-bukti.png
+  ar-d3/standar-en-390/08-k8u-ringkasan.png
+  ar-d3/standar-en-390/09-k8w-bukti.png
+  ar-d3/standar-en-390/10-k8w-ringkasan.png
+  ar-d3/standar-en-390/11-k8x-bukti.png
+  ar-d3/standar-en-390/12-k8x-ringkasan.png
+  ar-d3/standar-en-390/13-k8y-bukti.png
+  ar-d3/standar-en-390/14-k8y-ringkasan.png
+  ar-d3/standar-en-390/15-k8z-bukti.png
+  ar-d3/standar-en-390/16-k8z-ringkasan.png

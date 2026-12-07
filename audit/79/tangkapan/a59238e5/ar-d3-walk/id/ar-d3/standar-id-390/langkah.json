@@ -1,0 +1,248 @@
+{
+  "perjalanan": "ar-d3",
+  "nama": "AR-D3 · a mixed-test class shows no chapter Pemahaman or Kenaikan",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi AR-D2 dan AR-D3: kelas 8S-8Y, satu tes, campuran, bab campuran + bab bersih, dua bab satu tes (sintetis)"
+  ],
+  "mulai": "2026-12-07T22:44:53.355Z",
+  "langkah": [
+    {
+      "id": "PRE",
+      "judul": "the world holds the cases: sittings per class, definition and version",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "per_kelas": "8S:5:1:{1} 8T:5:1:{2} 8U:5:1:{1} 8V:6:2:{1,2} 8W:4:2:{1,2}",
+        "per_kelas_bab": "8X/Bangun Datar:6:2:{1,2} 8X/Pola Bilangan:6:1:{1} 8Y/Bangun Datar:5:1:{1} 8Y/Pola Bilangan:5:1:{1}",
+        "rilis_8Z": "R1:5:{1} R2:6:{2}"
+      },
+      "tab": 0,
+      "url": "blank",
+      "ms": 152
+    },
+    {
+      "id": "K8V",
+      "judul": "the teacher of 8V: /mengajar/[kelas]/bukti and the class report (campur)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-k8v-bukti",
+        "02-k8v-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_K8V_bukti": "← 8V (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8V (dunia) / TA 2026/2027 (dunia audit) BUKTI · 8V (DUNIA) Apa yang sudah bisa disimpulkan PINTAR hanya menyimpulkan bila bukti resminya cukup. Belum cukup bukan berarti buruk — artinya belum. KEADAAN HARI INI Pemetaan Awal — Bangun Datar MENGUMPULKAN 6 / 6 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal Uji Penguasaan — Bangun Datar MENGUMPULKAN 3 / 6 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 3 murid Lihat nama murid · Lihat per soal · Minta membaca lagi Uji Penguasaan — Bangun Datar MENGUMPULKAN 3 / 6 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 3 murid Lihat nama murid · Lihat per soal · Minta membaca lagi KESIMPULAN PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Pemahaman Kenaikan Lebih dari satu tes. Ada bab di kelas ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Penguasaan per bagian KL-3: Lebih dari satu tes. Bagian ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Menghitung keliling persegi panjang.: Lebih dari satu tes. Bagian ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Menghitung luas persegi panjang.: Lebih dari satu tes. Bagian ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Rata-rata penguasaan kelas pada tiap topik. Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Sebaran hasil Uji Penguasaan Mantap 4 Berkembang 2 Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. 6 murid di kelas ini · 6 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Siapa saja yang ada di pita «Perlu penguatan»: lihat nama murid (Ringkasan Kelas, bagian E). Yang tidak tampil di sini: sinyal mutu soal dan sinyal integritas. Keduanya ditinjau Kepala departemen, bukan guru. Jawaban kelas untuk setiap soal ada di «Lihat per soal». Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-K8V-bukti": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_K8V_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8V (dunia) / TA 2026/2027 (dunia audit) RINGKASAN KELAS 8V (dunia) Angka dihitung 8 Des 2026, 05.44 WIB dari semua bukti kelas ini sampai saat itu. ← Kembali ke halaman sebelumnya Cetak laporan Bagian A Penguasaan per topik Sudah ada hasil untuk 3 topik, tetapi belum ada yang dapat ditampilkan. 6 dari 6 murid sudah berada di pita «Mantap» atau «Berkembang»; 0 murid perlu penguatan. 0% 100% KL-3 Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Menghitung keliling persegi panjang. Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Menghitung luas persegi panjang. Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Garis tegak: target kelas, 60%, yang ditetapkan sekolah pada Uji Penguasaan kelas ini. Bagian B Sebaran hasil Uji Penguasaan Banyaknya murid pada tiap pita hasil, menurut Uji Penguasaan terakhir mereka. 6 murid di kelas ini · 6 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Hasil 6 murid yang sudah mengerjakan 4 2 Mantap 4 murid (67%) Berkembang 2 murid (33%) 0% 100% Setiap titik satu murid (6 murid), diwarnai menurut pitanya, menurut Uji Penguasaan terakhirnya di kelas ini. Garis tegak: batas pita 60% dan 80%, dan target kelas. Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. Bagian C Kenaikan Lebih dari satu tes. Ada bab di kelas ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Bagian D Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Bagian E Murid yang perlu penguatan Murid kelas ini di pita «Perlu penguatan», menurut abjad. Ini daftar bagian yang perlu dipelajari lagi, bukan penilaian atas muridnya. Saat ini tidak ada murid kelas ini di pita «Perlu penguatan». Bagian F Angka lain Pemahaman Lebih dari satu tes. Ada bab di kelas ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Bagian G Apa berikutnya PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Di PINTAR: 8V (dunia) › «Lihat bukti» memuat jawaban setiap murid per soal.",
+        "lebar_L-K8V-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/edukator/ringkasan",
+      "ms": 7355
+    },
+    {
+      "id": "K8S",
+      "judul": "the teacher of 8S: /mengajar/[kelas]/bukti and the class report (satu)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-k8s-bukti",
+        "04-k8s-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_K8S_bukti": "← 8S (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8S (dunia) / TA 2026/2027 (dunia audit) BUKTI · 8S (DUNIA) Apa yang sudah bisa disimpulkan PINTAR hanya menyimpulkan bila bukti resminya cukup. Belum cukup bukan berarti buruk — artinya belum. KEADAAN HARI INI Pemetaan Awal — Bangun Datar MENGUMPULKAN 5 / 5 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal Uji Penguasaan — Bangun Datar MENGUMPULKAN 5 / 5 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal · Minta membaca lagi KESIMPULAN PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Pemahaman 83% Rata-rata penguasaan kelas pada Uji Penguasaan. Dari 5 murid · minimum 5 Topik mana yang paling menurunkan angka ini: lihat Penguasaan per bagian di bawah. Kenaikan -17 poin Rata-rata selisih penguasaan sebelum dan sesudah pembelajaran, dihitung per pasangan murid dan bab: murid yang mengerjakan dua bab memberi dua pasangan. Dari 5 murid · minimum 5 Kenaikan menunjukkan seberapa jauh kelas bergerak, bukan apakah target tercapai. Baca bersama Pemahaman dan Sebaran hasil. Penguasaan per bagian Menghitung keliling persegi panjang. 80 Menghitung luas persegi panjang. 80 KL-3 90 Rata-rata penguasaan kelas pada tiap topik. Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Sebaran hasil Uji Penguasaan Mantap 4 Berkembang 1 Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. 5 murid di kelas ini · 5 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Siapa saja yang ada di pita «Perlu penguatan»: lihat nama murid (Ringkasan Kelas, bagian E). Yang tidak tampil di sini: sinyal mutu soal dan sinyal integritas. Keduanya ditinjau Kepala departemen, bukan guru. Jawaban kelas untuk setiap soal ada di «Lihat per soal». Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-K8S-bukti": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_K8S_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8S (dunia) / TA 2026/2027 (dunia audit) RINGKASAN KELAS 8S (dunia) Angka dihitung 8 Des 2026, 05.45 WIB dari semua bukti kelas ini sampai saat itu. ← Kembali ke halaman sebelumnya Cetak laporan Bagian A Penguasaan per topik Semua topik sudah mencapai target 60%. 5 dari 5 murid sudah berada di pita «Mantap» atau «Berkembang»; 0 murid perlu penguatan. Pemahaman kelas: 83%. 0% 100% Menghitung keliling persegi panjang. 80% Menghitung luas persegi panjang. 80% KL-3 90% Garis tegak: target kelas, 60%, yang ditetapkan sekolah pada Uji Penguasaan kelas ini. Bagian B Sebaran hasil Uji Penguasaan Banyaknya murid pada tiap pita hasil, menurut Uji Penguasaan terakhir mereka. 5 murid di kelas ini · 5 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Hasil 5 murid yang sudah mengerjakan 4 1 Mantap 4 murid (80%) Berkembang 1 murid (20%) 0% 100% Setiap titik satu murid (5 murid), diwarnai menurut pitanya, menurut Uji Penguasaan terakhirnya di kelas ini. Garis tegak: batas pita 60% dan 80%, dan target kelas. Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. Bagian C Kenaikan Rata-rata selisih penguasaan sebelum dan sesudah pembelajaran, dihitung per pasangan murid dan bab: murid yang mengerjakan dua bab memberi dua pasangan. -17 poin Dihitung dari 5 pasangan Pemetaan Awal dan Uji Penguasaan bab yang sama, milik 5 murid. Rata-rata kelas 100,0% → 83,3% Rata-rata Pemetaan Awal → rata-rata Uji Penguasaan, dari murid dan bab yang sama dengan Kenaikan. Bagian D Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Bagian E Murid yang perlu penguatan Murid kelas ini di pita «Perlu penguatan», menurut abjad. Ini daftar bagian yang perlu dipelajari lagi, bukan penilaian atas muridnya. Saat ini tidak ada murid kelas ini di pita «Perlu penguatan». Bagian F Apa berikutnya PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Di PINTAR: 8S (dunia) › «Lihat bukti» memuat jawaban setiap murid per soal.",
+        "lebar_L-K8S-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/edukator/ringkasan",
+      "ms": 8531
+    },
+    {
+      "id": "K8T",
+      "judul": "the teacher of 8T: /mengajar/[kelas]/bukti and the class report (satu)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-k8t-bukti",
+        "06-k8t-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_K8T_bukti": "← 8T (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8T (dunia) / TA 2026/2027 (dunia audit) BUKTI · 8T (DUNIA) Apa yang sudah bisa disimpulkan PINTAR hanya menyimpulkan bila bukti resminya cukup. Belum cukup bukan berarti buruk — artinya belum. KEADAAN HARI INI Pemetaan Awal — Bangun Datar MENGUMPULKAN 5 / 5 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal Uji Penguasaan — Bangun Datar MENGUMPULKAN 5 / 5 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal · Minta membaca lagi KESIMPULAN PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Pemahaman 93% Rata-rata penguasaan kelas pada Uji Penguasaan. Dari 5 murid · minimum 5 Topik mana yang paling menurunkan angka ini: lihat Penguasaan per bagian di bawah. Kenaikan -7 poin Rata-rata selisih penguasaan sebelum dan sesudah pembelajaran, dihitung per pasangan murid dan bab: murid yang mengerjakan dua bab memberi dua pasangan. Dari 5 murid · minimum 5 Kenaikan menunjukkan seberapa jauh kelas bergerak, bukan apakah target tercapai. Baca bersama Pemahaman dan Sebaran hasil. Penguasaan per bagian KL-3 90 Menghitung keliling persegi panjang. 90 Menghitung luas persegi panjang. 100 Rata-rata penguasaan kelas pada tiap topik. Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Sebaran hasil Uji Penguasaan Mantap 5 Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. 5 murid di kelas ini · 5 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Siapa saja yang ada di pita «Perlu penguatan»: lihat nama murid (Ringkasan Kelas, bagian E). Yang tidak tampil di sini: sinyal mutu soal dan sinyal integritas. Keduanya ditinjau Kepala departemen, bukan guru. Jawaban kelas untuk setiap soal ada di «Lihat per soal». Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-K8T-bukti": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_K8T_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8T (dunia) / TA 2026/2027 (dunia audit) RINGKASAN KELAS 8T (dunia) Angka dihitung 8 Des 2026, 05.45 WIB dari semua bukti kelas ini sampai saat itu. ← Kembali ke halaman sebelumnya Cetak laporan Bagian A Penguasaan per topik Semua topik sudah mencapai target 60%. 5 dari 5 murid sudah berada di pita «Mantap» atau «Berkembang»; 0 murid perlu penguatan. Pemahaman kelas: 93%. 0% 100% KL-3 90% Menghitung keliling persegi panjang. 90% Menghitung luas persegi panjang. 100% Garis tegak: target kelas, 60%, yang ditetapkan sekolah pada Uji Penguasaan kelas ini. Bagian B Sebaran hasil Uji Penguasaan Banyaknya murid pada tiap pita hasil, menurut Uji Penguasaan terakhir mereka. 5 murid di kelas ini · 5 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Hasil 5 murid yang sudah mengerjakan 5 Mantap 5 murid (100%) 0% 100% Setiap titik satu murid (5 murid), diwarnai menurut pitanya, menurut Uji Penguasaan terakhirnya di kelas ini. Garis tegak: batas pita 60% dan 80%, dan target kelas. Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. Bagian C Kenaikan Rata-rata selisih penguasaan sebelum dan sesudah pembelajaran, dihitung per pasangan murid dan bab: murid yang mengerjakan dua bab memberi dua pasangan. -7 poin Dihitung dari 5 pasangan Pemetaan Awal dan Uji Penguasaan bab yang sama, milik 5 murid. Rata-rata kelas 100,0% → 93,3% Rata-rata Pemetaan Awal → rata-rata Uji Penguasaan, dari murid dan bab yang sama dengan Kenaikan. Bagian D Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Bagian E Murid yang perlu penguatan Murid kelas ini di pita «Perlu penguatan», menurut abjad. Ini daftar bagian yang perlu dipelajari lagi, bukan penilaian atas muridnya. Saat ini tidak ada murid kelas ini di pita «Perlu penguatan». Bagian F Apa berikutnya PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Di PINTAR: 8T (dunia) › «Lihat bukti» memuat jawaban setiap murid per soal.",
+        "lebar_L-K8T-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/edukator/ringkasan",
+      "ms": 8536
+    },
+    {
+      "id": "K8U",
+      "judul": "the teacher of 8U: /mengajar/[kelas]/bukti and the class report (satu)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-k8u-bukti",
+        "08-k8u-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_K8U_bukti": "← 8U (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8U (dunia) / TA 2026/2027 (dunia audit) BUKTI · 8U (DUNIA) Apa yang sudah bisa disimpulkan PINTAR hanya menyimpulkan bila bukti resminya cukup. Belum cukup bukan berarti buruk — artinya belum. KEADAAN HARI INI Pemetaan Awal — Bangun Datar MENGUMPULKAN 5 / 5 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal Uji Modul — Bangun Datar MENGUMPULKAN 5 / 5 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal · Minta membaca lagi KESIMPULAN PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Pemahaman 73% Rata-rata penguasaan kelas pada Uji Penguasaan. Dari 5 murid · minimum 5 Topik mana yang paling menurunkan angka ini: lihat Penguasaan per bagian di bawah. Kenaikan -27 poin Rata-rata selisih penguasaan sebelum dan sesudah pembelajaran, dihitung per pasangan murid dan bab: murid yang mengerjakan dua bab memberi dua pasangan. Dari 5 murid · minimum 5 Kenaikan menunjukkan seberapa jauh kelas bergerak, bukan apakah target tercapai. Baca bersama Pemahaman dan Sebaran hasil. Penguasaan per bagian Menghitung keliling persegi panjang. 70 Menghitung luas persegi panjang. 70 KL-3 80 Rata-rata penguasaan kelas pada tiap topik. Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Sebaran hasil Uji Penguasaan Mantap 2 Berkembang 2 Perlu penguatan 1 Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. 5 murid di kelas ini · 5 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Siapa saja yang ada di pita «Perlu penguatan»: lihat nama murid (Ringkasan Kelas, bagian E). Yang tidak tampil di sini: sinyal mutu soal dan sinyal integritas. Keduanya ditinjau Kepala departemen, bukan guru. Jawaban kelas untuk setiap soal ada di «Lihat per soal». Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-K8U-bukti": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_K8U_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8U (dunia) / TA 2026/2027 (dunia audit) RINGKASAN KELAS 8U (dunia) Angka dihitung 8 Des 2026, 05.45 WIB dari semua bukti kelas ini sampai saat itu. ← Kembali ke halaman sebelumnya Cetak laporan Bagian A Penguasaan per topik Semua topik sudah mencapai target 60%. 4 dari 5 murid sudah berada di pita «Mantap» atau «Berkembang»; 1 murid perlu penguatan. Pemahaman kelas: 73%. 0% 100% Menghitung keliling persegi panjang. 70% Menghitung luas persegi panjang. 70% KL-3 80% Garis tegak: target kelas, 60%, yang ditetapkan sekolah pada Uji Penguasaan kelas ini. Bagian B Sebaran hasil Uji Penguasaan Banyaknya murid pada tiap pita hasil, menurut Uji Penguasaan terakhir mereka. 5 murid di kelas ini · 5 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Hasil 5 murid yang sudah mengerjakan 2 2 1 Mantap 2 murid (40%) Berkembang 2 murid (40%) Perlu penguatan 1 murid (20%) 0% 100% Setiap titik satu murid (5 murid), diwarnai menurut pitanya, menurut Uji Penguasaan terakhirnya di kelas ini. Garis tegak: batas pita 60% dan 80%, dan target kelas. Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. Bagian C Kenaikan Rata-rata selisih penguasaan sebelum dan sesudah pembelajaran, dihitung per pasangan murid dan bab: murid yang mengerjakan dua bab memberi dua pasangan. -27 poin Dihitung dari 5 pasangan Pemetaan Awal dan Uji Penguasaan bab yang sama, milik 5 murid. Rata-rata kelas 100,0% → 73,3% Rata-rata Pemetaan Awal → rata-rata Uji Penguasaan, dari murid dan bab yang sama dengan Kenaikan. Bagian D Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Bagian E Murid yang perlu penguatan Murid kelas ini di pita «Perlu penguatan», menurut abjad. Ini daftar bagian yang perlu dipelajari lagi, bukan penilaian atas muridnya. Kartika Sari Pelajari lagi: Menghitung keliling persegi panjang dan Menghitung luas persegi panjang 3 dari 6 soal tepat Bagian F Apa berikutnya PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Di PINTAR: 8U (dunia) › «Lihat bukti» memuat jawaban setiap murid per soal. Mulai dari murid di bagian E: buka namanya untuk melihat hasil dan bagian yang perlu dipelajari lagi.",
+        "lebar_L-K8U-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/edukator/ringkasan",
+      "ms": 8534
+    },
+    {
+      "id": "K8W",
+      "judul": "the teacher of 8W: /mengajar/[kelas]/bukti and the class report (kecil)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-k8w-bukti",
+        "10-k8w-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_K8W_bukti": "← 8W (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8W (dunia) / TA 2026/2027 (dunia audit) BUKTI · 8W (DUNIA) Apa yang sudah bisa disimpulkan PINTAR hanya menyimpulkan bila bukti resminya cukup. Belum cukup bukan berarti buruk — artinya belum. KEADAAN HARI INI Pemetaan Awal — Pola Bilangan MENGUMPULKAN 4 / 4 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal Uji Penguasaan — Pola Bilangan MENGUMPULKAN 2 / 4 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 2 murid Lihat nama murid · Lihat per soal · Minta membaca lagi Uji Penguasaan — Pola Bilangan MENGUMPULKAN 2 / 4 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 2 murid Lihat nama murid · Lihat per soal · Minta membaca lagi KESIMPULAN PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Pemahaman Belum cukup data untuk menampilkan angka ini. Sudah 4 murid mengerjakan Uji Penguasaan; ada bab yang baru dikerjakan kurang dari 5 murid. Kenaikan Belum cukup data untuk menampilkan angka ini. Sudah 4 murid punya Pemetaan Awal dan Uji Penguasaan bab yang sama; ada bab yang baru punya kurang dari 5 murid seperti itu. Penguasaan per topik Belum cukup data untuk menampilkan angka ini. Sekarang 4 murid; perlu 5. Angka ini muncul setelah cukup murid menyelesaikan Uji Penguasaan. Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Sebaran hasil Uji Penguasaan Belum cukup data untuk menampilkan angka ini. Sekarang 4 murid; perlu 5. Angka ini muncul setelah cukup murid menyelesaikan Uji Penguasaan. Belum cukup data untuk menampilkan angka ini. 4 murid di kelas ini · 4 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Yang tidak tampil di sini: sinyal mutu soal dan sinyal integritas. Keduanya ditinjau Kepala departemen, bukan guru. Jawaban kelas untuk setiap soal ada di «Lihat per soal». Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-K8W-bukti": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_K8W_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8W (dunia) / TA 2026/2027 (dunia audit) RINGKASAN KELAS 8W (dunia) Angka dihitung 8 Des 2026, 05.45 WIB dari semua bukti kelas ini sampai saat itu. ← Kembali ke halaman sebelumnya Cetak laporan Bagian A Peserta Belum cukup bukti untuk menyimpulkan apa pun tentang 8W (dunia). Baru 4 dari 4 murid mengerjakan Uji Penguasaan. Angka kelas muncul setelah paling sedikit 5 murid mengerjakannya. 4 murid di kelas ini · 4 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Bagian B Penguasaan per topik Belum cukup data untuk menampilkan angka ini. Sekarang 4 murid; perlu 5. Bagian C Sebaran hasil Uji Penguasaan Belum cukup data untuk menampilkan angka ini. Sekarang 4 murid; perlu 5. Bagian D Kenaikan Belum cukup data untuk menampilkan angka ini. Sudah 4 murid punya Pemetaan Awal dan Uji Penguasaan bab yang sama; ada bab yang baru punya kurang dari 5 murid seperti itu. Bagian E Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Bagian F Angka lain Pemahaman Belum cukup data untuk menampilkan angka ini. Sudah 4 murid mengerjakan Uji Penguasaan; ada bab yang baru dikerjakan kurang dari 5 murid. Bagian G Apa berikutnya PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Di PINTAR: 8W (dunia) › «Lihat bukti» memuat jawaban setiap murid per soal. Di PINTAR, angka kelas muncul sendiri setelah paling sedikit 5 murid mengerjakan Uji Penguasaan. Tidak ada yang perlu dilakukan sekarang.",
+        "lebar_L-K8W-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/edukator/ringkasan",
+      "ms": 8276
+    },
+    {
+      "id": "K8X",
+      "judul": "the teacher of 8X: /mengajar/[kelas]/bukti and the class report (campurbab)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "11-k8x-bukti",
+        "12-k8x-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_K8X_bukti": "← 8X (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8X (dunia) / TA 2026/2027 (dunia audit) BUKTI · 8X (DUNIA) Apa yang sudah bisa disimpulkan PINTAR hanya menyimpulkan bila bukti resminya cukup. Belum cukup bukan berarti buruk — artinya belum. KEADAAN HARI INI Pemetaan Awal — Bangun Datar MENGUMPULKAN 6 / 6 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal Pemetaan Awal — Pola Bilangan MENGUMPULKAN 6 / 6 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal Uji Penguasaan — Bangun Datar MENGUMPULKAN 3 / 6 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 3 murid Lihat nama murid · Lihat per soal · Minta membaca lagi Uji Penguasaan — Bangun Datar MENGUMPULKAN 3 / 6 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 3 murid Lihat nama murid · Lihat per soal · Minta membaca lagi Uji Penguasaan — Pola Bilangan MENGUMPULKAN 6 / 6 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal · Minta membaca lagi KESIMPULAN PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Pemahaman Kenaikan Lebih dari satu tes. Ada bab di kelas ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Penguasaan per bagian Menentukan beda barisan aritmetika. 67 Menentukan suku berikutnya. 100 KL-3: Lebih dari satu tes. Bagian ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Menghitung keliling persegi panjang.: Lebih dari satu tes. Bagian ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Menghitung luas persegi panjang.: Lebih dari satu tes. Bagian ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Rata-rata penguasaan kelas pada tiap topik. Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Sebaran hasil Uji Penguasaan Mantap 4 Berkembang 2 Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. 6 murid di kelas ini · 6 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Siapa saja yang ada di pita «Perlu penguatan»: lihat nama murid (Ringkasan Kelas, bagian E). Yang tidak tampil di sini: sinyal mutu soal dan sinyal integritas. Keduanya ditinjau Kepala departemen, bukan guru. Jawaban kelas untuk setiap soal ada di «Lihat per soal». Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-K8X-bukti": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_K8X_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8X (dunia) / TA 2026/2027 (dunia audit) RINGKASAN KELAS 8X (dunia) Angka dihitung 8 Des 2026, 05.45 WIB dari semua bukti kelas ini sampai saat itu. ← Kembali ke halaman sebelumnya Cetak laporan Bagian A Penguasaan per topik Ke-2 topik yang punya angka sudah mencapai target 60%. 3 topik lainnya belum dapat ditampilkan, jadi belum diketahui apakah sudah mencapai target. 6 dari 6 murid sudah berada di pita «Mantap» atau «Berkembang»; 0 murid perlu penguatan. 0% 100% Menentukan beda barisan aritmetika. 67% Menentukan suku berikutnya. 100% KL-3 Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Menghitung keliling persegi panjang. Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Menghitung luas persegi panjang. Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Garis tegak: target kelas, 60%, yang ditetapkan sekolah pada Uji Penguasaan kelas ini. Bagian B Sebaran hasil Uji Penguasaan Banyaknya murid pada tiap pita hasil, menurut Uji Penguasaan terakhir mereka. 6 murid di kelas ini · 6 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Hasil 6 murid yang sudah mengerjakan 4 2 Mantap 4 murid (67%) Berkembang 2 murid (33%) 0% 100% Setiap titik satu murid (6 murid), diwarnai menurut pitanya, menurut Uji Penguasaan terakhirnya di kelas ini. Garis tegak: batas pita 60% dan 80%, dan target kelas. Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. Pita di atas memakai Uji Penguasaan terakhir setiap murid, dari bab mana pun. Setiap bab, terpisah: Bangun Datar Lebih dari satu tes. Bab ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Pola Bilangan 89% · 6 murid Bagian C Kenaikan Lebih dari satu tes. Ada bab di kelas ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Bagian D Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Bagian E Murid yang perlu penguatan Murid kelas ini di pita «Perlu penguatan», menurut abjad. Ini daftar bagian yang perlu dipelajari lagi, bukan penilaian atas muridnya. Saat ini tidak ada murid kelas ini di pita «Perlu penguatan». Bagian F Angka lain Pemahaman Lebih dari satu tes. Ada bab di kelas ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Bagian G Apa berikutnya PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Di PINTAR: 8X (dunia) › «Lihat bukti» memuat jawaban setiap murid per soal.",
+        "lebar_L-K8X-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/edukator/ringkasan",
+      "ms": 21549
+    },
+    {
+      "id": "K8Y",
+      "judul": "the teacher of 8Y: /mengajar/[kelas]/bukti and the class report (dua)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "13-k8y-bukti",
+        "14-k8y-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_K8Y_bukti": "← 8Y (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8Y (dunia) / TA 2026/2027 (dunia audit) BUKTI · 8Y (DUNIA) Apa yang sudah bisa disimpulkan PINTAR hanya menyimpulkan bila bukti resminya cukup. Belum cukup bukan berarti buruk — artinya belum. KEADAAN HARI INI Pemetaan Awal — Bangun Datar MENGUMPULKAN 5 / 5 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal Pemetaan Awal — Pola Bilangan MENGUMPULKAN 5 / 5 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal Uji Penguasaan — Bangun Datar MENGUMPULKAN 5 / 5 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal · Minta membaca lagi Uji Penguasaan — Pola Bilangan MENGUMPULKAN 5 / 5 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal · Minta membaca lagi KESIMPULAN PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Pemahaman 90% Rata-rata penguasaan kelas pada Uji Penguasaan. Dari 5 murid · minimum 5 Topik mana yang paling menurunkan angka ini: lihat Penguasaan per bagian di bawah. Kenaikan -10 poin Rata-rata selisih penguasaan sebelum dan sesudah pembelajaran, dihitung per pasangan murid dan bab: murid yang mengerjakan dua bab memberi dua pasangan. Dari 5 murid · minimum 5 Kenaikan menunjukkan seberapa jauh kelas bergerak, bukan apakah target tercapai. Baca bersama Pemahaman dan Sebaran hasil. Penguasaan per bagian Menentukan beda barisan aritmetika. 60 Menghitung keliling persegi panjang. 90 Menghitung luas persegi panjang. 90 KL-3 100 Menentukan suku berikutnya. 100 Rata-rata penguasaan kelas pada tiap topik. Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Sebaran hasil Uji Penguasaan Mantap 3 Berkembang 2 Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. 5 murid di kelas ini · 5 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Siapa saja yang ada di pita «Perlu penguatan»: lihat nama murid (Ringkasan Kelas, bagian E). Yang tidak tampil di sini: sinyal mutu soal dan sinyal integritas. Keduanya ditinjau Kepala departemen, bukan guru. Jawaban kelas untuk setiap soal ada di «Lihat per soal». Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-K8Y-bukti": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_K8Y_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8Y (dunia) / TA 2026/2027 (dunia audit) RINGKASAN KELAS 8Y (dunia) Angka dihitung 8 Des 2026, 05.46 WIB dari semua bukti kelas ini sampai saat itu. ← Kembali ke halaman sebelumnya Cetak laporan Bagian A Penguasaan per topik Semua topik sudah mencapai target 60%. 5 dari 5 murid sudah berada di pita «Mantap» atau «Berkembang»; 0 murid perlu penguatan. Pemahaman kelas: 90%. 0% 100% Menentukan beda barisan aritmetika. 60% Menghitung keliling persegi panjang. 90% Menghitung luas persegi panjang. 90% KL-3 100% Menentukan suku berikutnya. 100% Garis tegak: target kelas, 60%, yang ditetapkan sekolah pada Uji Penguasaan kelas ini. Bagian B Sebaran hasil Uji Penguasaan Banyaknya murid pada tiap pita hasil, menurut Uji Penguasaan terakhir mereka. 5 murid di kelas ini · 5 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Hasil 5 murid yang sudah mengerjakan 3 2 Mantap 3 murid (60%) Berkembang 2 murid (40%) 0% 100% Setiap titik satu murid (5 murid), diwarnai menurut pitanya, menurut Uji Penguasaan terakhirnya di kelas ini. Garis tegak: batas pita 60% dan 80%, dan target kelas. Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. Pita di atas memakai Uji Penguasaan terakhir setiap murid, dari bab mana pun. Setiap bab, terpisah: Bangun Datar 93% · 5 murid Pola Bilangan 87% · 5 murid Bagian C Kenaikan Rata-rata selisih penguasaan sebelum dan sesudah pembelajaran, dihitung per pasangan murid dan bab: murid yang mengerjakan dua bab memberi dua pasangan. -10 poin Dihitung dari 10 pasangan Pemetaan Awal dan Uji Penguasaan bab yang sama, milik 5 murid. Rata-rata kelas 100,0% → 90,0% Rata-rata Pemetaan Awal → rata-rata Uji Penguasaan, dari murid dan bab yang sama dengan Kenaikan. Bagian D Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Bagian E Murid yang perlu penguatan Murid kelas ini di pita «Perlu penguatan», menurut abjad. Ini daftar bagian yang perlu dipelajari lagi, bukan penilaian atas muridnya. Saat ini tidak ada murid kelas ini di pita «Perlu penguatan». Bagian F Apa berikutnya PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Di PINTAR: 8Y (dunia) › «Lihat bukti» memuat jawaban setiap murid per soal.",
+        "lebar_L-K8Y-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/edukator/ringkasan",
+      "ms": 9110
+    },
+    {
+      "id": "K8Z",
+      "judul": "the teacher of 8Z: /mengajar/[kelas]/bukti and the class report (duarilis)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "15-k8z-bukti",
+        "16-k8z-ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_K8Z_bukti": "← 8Z (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8Z (dunia) / TA 2026/2027 (dunia audit) BUKTI · 8Z (DUNIA) Apa yang sudah bisa disimpulkan PINTAR hanya menyimpulkan bila bukti resminya cukup. Belum cukup bukan berarti buruk — artinya belum. KEADAAN HARI INI Pemetaan Awal — Pola Bilangan Lanjutan MENGUMPULKAN 11 / 11 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal Uji Penguasaan — Pola Bilangan Lanjutan MENGUMPULKAN 11 / 11 JENDELA Minggu, 6 Jun 2027 SUDAH MULAI, BELUM MENGUMPULKAN 0 murid BELUM MENGERJAKAN 0 murid Lihat nama murid · Lihat per soal · Minta membaca lagi KESIMPULAN PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Pemahaman Kenaikan Lebih dari satu tes. Ada bab di kelas ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Penguasaan per bagian Menentukan beda barisan aritmetika. 0 Menentukan beda barisan aritmetika. 100 Menentukan suku berikutnya. 100 Menentukan suku berikutnya. 100 Rata-rata penguasaan kelas pada tiap topik. Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Sebaran hasil Uji Penguasaan Mantap 6 Berkembang 5 Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. 11 murid di kelas ini · 11 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Siapa saja yang ada di pita «Perlu penguatan»: lihat nama murid (Ringkasan Kelas, bagian E). Yang tidak tampil di sini: sinyal mutu soal dan sinyal integritas. Keduanya ditinjau Kepala departemen, bukan guru. Jawaban kelas untuk setiap soal ada di «Lihat per soal». Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-K8Z-bukti": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        },
+        "words_K8Z_ringkasan": "PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 8Z (dunia) / TA 2026/2027 (dunia audit) RINGKASAN KELAS 8Z (dunia) Angka dihitung 8 Des 2026, 05.46 WIB dari semua bukti kelas ini sampai saat itu. ← Kembali ke halaman sebelumnya Cetak laporan Bagian A Penguasaan per topik 1 dari 4 topik masih di bawah target: Menentukan beda barisan aritmetika. 11 dari 11 murid sudah berada di pita «Mantap» atau «Berkembang»; 0 murid perlu penguatan. 0% 100% Menentukan beda barisan aritmetika. 0% di bawah target Menentukan beda barisan aritmetika. 100% Menentukan suku berikutnya. 100% Menentukan suku berikutnya. 100% Garis tegak: target kelas, 60%, yang ditetapkan sekolah pada Uji Penguasaan kelas ini. Angka berwarna jingga menunjukkan penguasaan di bawah target. Bagian B Sebaran hasil Uji Penguasaan Banyaknya murid pada tiap pita hasil, menurut Uji Penguasaan terakhir mereka. 11 murid di kelas ini · 11 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan Hasil 11 murid yang sudah mengerjakan 6 5 Mantap 6 murid (55%) Berkembang 5 murid (45%) 0% 100% Setiap titik satu murid (11 murid), diwarnai menurut pitanya, menurut Uji Penguasaan terakhirnya di kelas ini. Garis tegak: batas pita 60% dan 80%, dan target kelas. Pita tetap PINTAR: 80% ke atas, 60–79%, dan di bawah 60% atau soal wajib belum tepat. Bukan batas ketuntasan sekolah dan tidak menentukan sertifikat. Pita di atas memakai Uji Penguasaan terakhir setiap murid, dari bab mana pun. Setiap bab, terpisah: Pola Bilangan Lanjutan 100% · 6 murid Pola Bilangan Lanjutan 67% · 5 murid Bagian C Kenaikan Lebih dari satu tes. Ada bab di kelas ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Bagian D Pemahaman keliru yang berulang Belum cukup data untuk menampilkan angka ini. Bagian E Murid yang perlu penguatan Murid kelas ini di pita «Perlu penguatan», menurut abjad. Ini daftar bagian yang perlu dipelajari lagi, bukan penilaian atas muridnya. Saat ini tidak ada murid kelas ini di pita «Perlu penguatan». Bagian F Angka lain Pemahaman Lebih dari satu tes. Ada bab di kelas ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung. Bagian G Apa berikutnya PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan. Di PINTAR: 8Z (dunia) › «Lihat bukti» memuat jawaban setiap murid per soal.",
+        "lebar_L-K8Z-ringkasan": {
+          "viewport": 390,
+          "dokumen": 390,
+          "tubuh": 390
+        }
+      },
+      "tab": 0,
+      "url": "/edukator/ringkasan",
+      "ms": 8895
+    }
+  ],
+  "selesai": "2026-12-07T22:46:14.294Z",
+  "sampai_akhir": true
+}
