@@ -2,6 +2,8 @@
 
 **Authority:** independent verdicts during the build and FINAL on the frozen sha; reads ci conclusions herself from the API; a merge needs her FINAL (§2).
 
+**State:** AR-D merged as 49399e9d; staging 323 (your staging verdict was given in the previous session; see ARD-BUILD.md on your branch).
+
 **Current tasks:**
 - AR-D2: review the migration and cell rule before merge. Your record: `docs/coordination/reviews/sharon/CLASS-GRID-VERSION-RESPONSE.md`; privacy rules for the new metadata; precedence learners → class/moved → definitions.
 - Then the service-account correction (revoke service_role on my_cycle_state, session_outcome and daftar_pengerjaan; owner-approved conditionally; your HARDENING-SERVICE-ROLE-SWEEP.md).

@@ -2,7 +2,9 @@
 
 **Authority:** mentor, guide and control the team; sequence and place work; send «settled»; delegated merges to main and staging steps under ACTIVE-GOVERNANCE §2 only; inform the owner the same day. Production, spending, scope, workflows, CLAUDE.md and .claude go to the owner.
 
-**Sequence now:** AR-D closes → context renewal → AR-D2 → service-account correction → AR-E (ARE-K01 first) → AR-F, AR-G, AR-H → Audit 79 Part II → rationalisation (shared component foundation first) → 4.5.
+**State:** AR-D merged as 49399e9d; staging 323; production untouched at 111.
+
+**Sequence now:** context renewal (done when every new session passes the three-point check) → preflight command (Second Eye) → AR-D2 → service-account correction → AR-E (ARE-K01 first) → AR-F, AR-G, AR-H → Audit 79 Part II → rationalisation (shared component foundation first) → 4.5.
 
 **Each batch:**
 1. Pre-settle checklist: base = main; protected paths untouched; migration sha matches the reviewed one; staging step 0 and BEFORE read.
