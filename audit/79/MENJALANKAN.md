@@ -72,7 +72,7 @@ The rules every acceptance walk keeps are in the Z-UX handover pack; this is the
    L-166 walk 25, J3 9, J4 18. **Wait in the foreground, in loops under 10 minutes:** a run left in the background while no turn is
    running is lost when the machine restarts (twice before 7 Dec: 25 Nov and 2 Dec) and is then VOID.
 9. Read `BACA.txt` in the output folder: `Run validity` is ACCEPTED, FAILED, VOID or STALE, with the `Remote head` line, the gate's reading,
-   the stated limits and the file list. **Do not read the exit code** (§8).
+   the stated limits and the file list. The exit code now agrees with it (0 ACCEPTED, 1 FAILED, 4 VOID/STALE; §8).
 10. Keep the evidence under `audit/79/tangkapan/<first 8 of the sha>/<name>/`. Keep rehearsals and VOID attempts too, named as such, never
     deleted. Red first: any new check is run on the previous head or on main and that run is kept (`...-merah`). Push once per finished task.
 
@@ -93,13 +93,14 @@ The rules every acceptance walk keeps are in the Z-UX handover pack; this is the
   a few minutes ahead.
 
 ## 8. Known weaknesses and limits of the walks (OBSERVATION unless marked; none is a product weakness)
-- **The exit code is not the verdict.** `ar-d.mjs` and `ar-c-l166.mjs` end with `process.exit(red ? 1 : 0)` and the gate with exit 3, but a
-  run whose steps stopped with no red assertion (verdict VOID), or a STALE one, exits 0. Checked 7 Dec: a package written for a stopped
-  step with no red assertion reads VOID (run), and the exit expression (read in the code, not walked) is 0 whenever no assertion is red. **PROPOSAL:** exit 4 for VOID and STALE, so a script cannot mistake them for
-  ACCEPTED; a change to the walks' tail, Bob's to rule.
-- **The stale-head guard only runs when `AUDIT_BRANCH` is set.** Unset, `BACA.txt` says «not checked» and an ACCEPTED can still print.
-  An unreadable remote prints STALE, so a network fault stops an acceptance. **PROPOSAL:** refuse ACCEPTED when `AUDIT_SHA` is set and
-  `AUDIT_BRANCH` is not.
+- **The exit code is the verdict** (LANDED, Bob's ruling (a), 7 Dec 09:17Z). Walks exit with `kodeKeluar()` from paket.mjs: 0 ACCEPTED,
+  1 FAILED, 4 VOID or STALE; the gate keeps 3 (INFRA). Before, a VOID or STALE run exited 0.
+- **No ACCEPTED without a confirmed head** (LANDED, ruling (b)). With `AUDIT_SHA` set and `AUDIT_BRANCH` unset, an otherwise ACCEPTED run
+  reads STALE («AUDIT_SHA is set but AUDIT_BRANCH is not …») and exits 4. An unreadable remote still prints STALE, so a network fault
+  stops an acceptance (by design).
+  Proof: `node audit/perjalanan/uji-putusan.mjs [paket.mjs]`, which writes synthetic packages for VOID, STALE (a real branch whose
+  head is not the sha asked for), no-branch, and a control (the real head, confirmed: ACCEPTED, exit 0). Red on the old paket.mjs (3 of
+  4 red, the control green), green on the new one. Record: audit/79/tangkapan/penjaga-putusan/BACA.txt.
 - **The anchor checks measure three widths** (1280, 390, 320), and the product's scroll-margin rules are two bars at or under 360 px and
   one bar plus a gap up to 1023 px, not derived from the real header height (the builder's note on ee51e051, 7 Dec 06:21Z). A header
   that wraps at another width, 321 to 389 px for instance, is not measured.

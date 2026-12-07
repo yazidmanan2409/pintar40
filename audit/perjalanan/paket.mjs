@@ -51,7 +51,10 @@ export function tulisPaket({ out, nama, mulai, selesai = null, gerbang = null, j
     : akhir.sha !== awal.sha ? `the head of ${awal.cabang} moved during the walk, ${awal.sha.slice(0, 8)} to ${akhir.sha.slice(0, 8)}` : null;
   const sah0 = infra ? `VOID (${infra})` : berhenti > 0 ? `VOID (${berhenti} step(s) stopped: the capture is incomplete)`
     : merah > 0 ? `FAILED (${merah} assertion(s) MERAH)` : hijau > 0 ? "ACCEPTED" : "VOID (no assertion recorded)";
-  const sah = sah0 === "ACCEPTED" && alasanBasi ? `STALE (${alasanBasi}): ask which head to walk` : sah0;
+  // Bob 7 Dec 09:17Z, ruling (b): a walk of a NAMED sha with no branch to confirm it against is never ACCEPTED
+  const tanpaCabang = !awal && diminta !== "" && (process.env.AUDIT_BRANCH ?? "").trim() === ""
+    ? "AUDIT_SHA is set but AUDIT_BRANCH is not, so the head was not confirmed: set AUDIT_BRANCH and walk again" : null;
+  const sah = sah0 === "ACCEPTED" && (alasanBasi || tanpaCabang) ? `STALE (${alasanBasi ?? tanpaCabang}): ask which head to walk` : sah0;
   const teks = [
     `EVIDENCE PACKAGE · ${nama}`,
     `Run validity: ${sah}`,
@@ -69,4 +72,14 @@ export function tulisPaket({ out, nama, mulai, selesai = null, gerbang = null, j
   ].join("\n");
   writeFileSync(join(out, "BACA.txt"), teks);
   return sah;
+}
+
+/**
+ * The walk's exit code, from its printed verdict (Bob 7 Dec 09:17Z, ruling (a)): 0 ACCEPTED, 1 FAILED, 4 VOID or STALE
+ * (3 stays the gate's INFRA). So a script reading the exit code cannot mistake a void or stale run for an accepted one.
+ */
+export function kodeKeluar(sah) {
+  if (sah === "ACCEPTED") return 0;
+  if (/^FAILED\b/.test(sah)) return 1;
+  return 4;
 }

@@ -43,7 +43,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { gerbang, periksaMigrasi } from "./gerbang.mjs";
-import { tulisPaket } from "./paket.mjs";
+import { tulisPaket, kodeKeluar } from "./paket.mjs";
 import { APP, LEBAR, baca, dunia, jalan, keluar, lewatiTur, masukEmail, muatUlang, pilihBahasa } from "./lib.mjs";
 
 const RAPI = (t) => (t ?? "").replace(/\s+/g, " ").trim();
@@ -301,8 +301,9 @@ for (const lebar of LEBAR) {
   }
 }
 console.log(`ar-c-l166: ${merahSemua} red assertion(s)`);
-console.log(`AR-C L-166 walk: ${tulisPaket({ out: OUT_RUN, nama: "AR-C L-166 walk", mulai: MULAI_RUN, gerbang: GERBANG, jsonl: "ar-c-l166.jsonl" })}`);
-process.exit(merahSemua ? 1 : 0);
+const SAH_RUN = tulisPaket({ out: OUT_RUN, nama: "AR-C L-166 walk", mulai: MULAI_RUN, gerbang: GERBANG, jsonl: "ar-c-l166.jsonl" });
+console.log(`AR-C L-166 walk: ${SAH_RUN}`);
+process.exit(kodeKeluar(SAH_RUN));   // the exit agrees with the printed verdict (ruling (a))
 
 function pemeriksa(j) {
   const berkas = join(j.out, "ar-c-l166.jsonl");

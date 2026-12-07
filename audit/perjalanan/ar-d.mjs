@@ -86,7 +86,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { gerbang, periksaMigrasi } from "./gerbang.mjs";
-import { tulisPaket } from "./paket.mjs";
+import { tulisPaket, kodeKeluar } from "./paket.mjs";
 import { APP, LEBAR, dunia, jalan, keluar, lewatiTur, masukEmail, muatUlang, pilihBahasa } from "./lib.mjs";
 
 const ULANG_APAPUN = /permintaan kesempatan tambahan menunggu|requests? for an extra attempt waiting/i;
@@ -526,9 +526,10 @@ for (const lebar of LEBAR) {
   merahSemua += P.merah();
 }
 console.log(`ar-d: ${merahSemua} red assertion(s)`);
-console.log(`AR-D walk: ${tulisPaket({ out: OUT_RUN, nama: "AR-D walk", mulai: MULAI_RUN, gerbang: GERBANG, jsonl: "ar-d.jsonl",
-  batas: "the plain-text case (a reader who holds the authority that counted a row but no page to open) has no seeded caller and is not asserted here; it is covered at unit level by ARD-A10 (six readers) and ARD-A12 (a routeless row renders as plain text). Accepted by Bob, 7 Dec 04:42Z and 05:27Z. Not measured either: the chevron's announcement to a screen reader." })}`);
-process.exit(merahSemua ? 1 : 0);
+const SAH_RUN = tulisPaket({ out: OUT_RUN, nama: "AR-D walk", mulai: MULAI_RUN, gerbang: GERBANG, jsonl: "ar-d.jsonl",
+  batas: "the plain-text case (a reader who holds the authority that counted a row but no page to open) has no seeded caller and is not asserted here; it is covered at unit level by ARD-A10 (six readers) and ARD-A12 (a routeless row renders as plain text). Accepted by Bob, 7 Dec 04:42Z and 05:27Z. Not measured either: the chevron's announcement to a screen reader." });
+console.log(`AR-D walk: ${SAH_RUN}`);
+process.exit(kodeKeluar(SAH_RUN));   // the exit agrees with the printed verdict (ruling (a))
 
 function pemeriksa(j) {
   const berkas = join(j.out, "ar-d.jsonl");
