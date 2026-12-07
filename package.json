@@ -18,6 +18,7 @@
     "db:clone": "bash scripts/dev/golden-db.sh clone",
     "db:status": "bash scripts/dev/golden-db.sh status",
     "plants": "node scripts/dev/plants.mjs",
+    "preflight": "bash scripts/dev/preflight.sh",
     "preflight:rpc": "node scripts/dev/reachability.mjs",
     "contoh:buku-kerja": "tsx scripts/contoh-buku-kerja.mts",
     "guard:scan": "node scripts/guard/sensitive-scan.mjs --tree",
