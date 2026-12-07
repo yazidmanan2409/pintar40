@@ -1,15 +1,26 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
 # PRE-FLIGHT: the full local run before CI, with the machine kept apart from the code (ruling 83, P-2, P-4, P-5).
+# `npm run preflight` runs it: one command that mirrors ci.yml's jobs locally, in ci's order (Bob, 7 Dec).
 #
-#   scripts/dev/preflight.sh [--langkah=lint,typecheck,build-identity,suite,plants,redcase] [--keluar=DIR]
+#   scripts/dev/preflight.sh [--langkah=STEP,...] [--keluar=DIR]
 #                            [--tanpa-reset] [--ukur] [-- <arguments for selftest/run.ts, e.g. --only=F07-*>]
 #
 # --ukur prints only the size check (L-2) and runs nothing.
 #
+# The steps (default: all, in this order), each with the ci.yml job it mirrors:
+#   lint, typecheck, build-identity, build   «install · lint · typecheck · build» (check), its build env included
+#   scan                                     «guard · no sensitive values anywhere in the tree»
+#   baseline                                 «baseline · frozen documents are what they say they are»
+#   forward-only                             migrations-upgrade-path's «Forward-only» (scripts/dev/migrasi.sh --maju)
+#   migrations   [db]                        «migrations · clean database + seed»: a forced reset, then the history
+#   upgrade      [db]                        «migrations · previous schema → HEAD» (scripts/dev/migrasi.sh --naik)
+#   suite        [db]                        «selftest contract (strict, local stack)»
+#   plants, redcase  [db]                    «red case · …»: the plants and the injected defects
+#
 # In order:
-#   1. bersih.sh --hapus, then siap.sh. Nothing runs until siap prints READY; if it prints INFRA, the run is VOID
-#      before minute one (disk, runtime, image, registry, stack or port, named).
+#   1. bersih.sh --hapus, then siap.sh. The [db] steps run only once siap prints READY. If it prints INFRA, there is
+#      no local stack: the other steps still run (as in ci, they need none), and every [db] step is NOT RUN, named.
 #   2. Each step in turn. The suite and the plants are each preceded by a FORCED `supabase db reset --local`, so a db
 #      suite never runs on a world another run has used (I-2). `--tanpa-reset` skips it, for replaying I-2 only: those
 #      steps carry an INFRA (world) row, and under S-1 such a run is never GREEN (RED if a row fails, else VOID), its FAIL rows not attributed to the code until a reset run reproduces them.
@@ -31,12 +42,17 @@
 # Output (kept, never cleaned): DIR (default $HOME/pintar-preflight/<commit>-<UTC time>): SUMMARY.txt, ROWS.txt (the
 # suite's rows with their class), HEARTBEAT.txt, and one log per step. The local stack's keys are redacted from them.
 # Exit: 0 GREEN, 1 RED, 3 VOID.
+#
+# The LAST LINE is the one answer: `preflight: PASS`, `preflight: FAIL (<steps>)` or `preflight: VOID (<cause>)`, with
+# `(not run: <names>: <why>)` beside it whenever a step, or part of one, did not run. Never a bare PASS over something
+# that did not run: `preflight: PASS (not run: migrations, upgrade, suite, plants, redcase: no local stack: ...)`.
 # ---------------------------------------------------------------------------
 set -uo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO"
-ALL="lint,typecheck,build-identity,suite,plants,redcase"
+ALL="lint,typecheck,build-identity,build,scan,baseline,forward-only,migrations,upgrade,suite,plants,redcase"
+DB_STEPS=" migrations upgrade suite plants redcase "
 STEPS="$ALL"; OUT=""; RESET=1; UKUR=0; SUITE_ARGS=()
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -45,7 +61,7 @@ while [ $# -gt 0 ]; do
     --tanpa-reset) RESET=0 ;;
     --ukur) UKUR=1 ;;
     --) shift; SUITE_ARGS=("$@"); break ;;
-    -h|--help) sed -n '2,30p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,48p' "$0"; exit 0 ;;
     *) echo "preflight: unknown argument $1" >&2; exit 2 ;;
   esac
   shift
@@ -73,7 +89,8 @@ redact() { # no kept file holds a key: the stack's own values, and every key sha
   done
 }
 row() { echo "$1" | tee -a "$SUM"; }
-VOID=0; FAILED=0
+VOID=0; FAILED=0; STACK=1; STACK_WHY=""; NOSTACK=""; FAILS=""
+export PREFLIGHT_BELUM="$OUT/.belum"; : > "$PREFLIGHT_BELUM"   # a step that could not run part of itself names it here
 
 finish() {
   local verdict code
@@ -88,7 +105,19 @@ finish() {
   [ "$verdict" = VOID ] && echo "VOID, not a result: an INFRA row above says what the machine did, and no row failed. Fix that and repeat the run on the same commit." >> "$SUM"
   rm -f "$JEJAK_DIR/berjalan"
   redact
-  echo "preflight: RUN $verdict ($OUT)"
+  local line notrun=""
+  case "$verdict" in
+    GREEN) line=PASS ;;
+    RED) line="FAIL (${FAILS# })" ;;
+    *) line="VOID ($(grep -m1 -E '^INFRA ' "$SUM" | sed -E 's/^INFRA +//' | cut -c1-160))" ;;
+  esac
+  [ -n "$NOSTACK" ] && notrun="${NOSTACK//,/, }: no local stack: $STACK_WHY"
+  [ -s "$PREFLIGHT_BELUM" ] && notrun="${notrun:+$notrun; }$(paste -sd';' "$PREFLIGHT_BELUM" | sed 's/;/; /g')"
+  [ -n "$notrun" ] && line="$line (not run: $notrun)"
+  [ "$STEPS" != "$ALL" ] && line="$line (only the steps asked: ${STEPS//,/, })"
+  echo "preflight: $line" >> "$SUM"
+  echo "evidence: $OUT"
+  echo "preflight: $line"
   exit "$code"
 }
 
@@ -141,12 +170,12 @@ grep -E 'ended by a REBOOT|restarted since the last check' "$OUT/siap.log" | sed
 echo "$OUT" > "$JEJAK_DIR/berjalan"
 row "== siap: $GATE"
 if [ "$GATE" != READY ]; then
-  row "INFRA  siap  ${GATE#INFRA }"
-  VOID=1; finish
+  STACK=0; STACK_WHY="${GATE#INFRA }"
+  row "== no local stack ($STACK_WHY): the steps that need none run; the [db] steps are NOT RUN, named in the last line"
 fi
 
 # The stack's address and keys for the app; the values are never printed.
-eval "$(npx --no-install supabase status -o env 2>/dev/null | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY|DB_URL|PUBLISHABLE_KEY|SECRET_KEY)=' | sed 's/^/SB_/')"
+[ "$STACK" = 1 ] && eval "$(npx --no-install supabase status -o env 2>/dev/null | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY|DB_URL|PUBLISHABLE_KEY|SECRET_KEY)=' | sed 's/^/SB_/')"
 export NEXT_PUBLIC_SUPABASE_URL="${SB_API_URL:-}" NEXT_PUBLIC_SUPABASE_ANON_KEY="${SB_ANON_KEY:-${SB_PUBLISHABLE_KEY:-}}"
 export SUPABASE_SERVICE_ROLE_KEY="${SB_SERVICE_ROLE_KEY:-${SB_SECRET_KEY:-}}" SUPABASE_DB_URL="${SB_DB_URL:-}" DB_URL="${SB_DB_URL:-}"
 # Synthetic, CI's own values (ci.yml, «Build against the local stack and run the whole manifest»): not secrets.
@@ -154,7 +183,9 @@ export NEXT_PUBLIC_APP_URL=http://127.0.0.1:3999 SELFTEST_APP_PORT=3999 PINTAR_B
 export CARD_PEPPER=synthetic-card-pepper-fable01-32plus CARD_EMAIL_DOMAIN=cards.synthetic.pintar.test
 export CERT_SECRET_KEY_V1=synthetic-certificate-key-fable04-32plus
 export PINTAR_SMTP_HOST=127.0.0.1 PINTAR_SMTP_PORT=54325 PINTAR_SMTP_USER=noreply@pintarselalu.test PINTAR_SMTP_PASSWORD=sink-accepts-any
-[ -n "$SUPABASE_DB_URL" ] || { row "INFRA  siap  stack: supabase status gave no database URL"; VOID=1; finish; }
+if [ "$STACK" = 1 ] && [ -z "$SUPABASE_DB_URL" ]; then
+  STACK=0; STACK_WHY="supabase status gave no database URL"; row "== no local stack ($STACK_WHY): the [db] steps are NOT RUN"
+fi
 
 # ---- 2. the steps, each under the heartbeat --------------------------------------------------------------------
 cmd_for() {
@@ -162,6 +193,22 @@ cmd_for() {
     lint) echo "npm run --silent lint" ;;
     typecheck) echo "npm run --silent typecheck" ;;
     build-identity) echo "npm run --silent selftest:build-identity" ;;
+    # ci.yml check's «Production build»: its placeholder public env, and none of the stack's values
+    build) echo "env -u SUPABASE_SERVICE_ROLE_KEY -u SUPABASE_DB_URL -u DB_URL -u CARD_PEPPER -u CARD_EMAIL_DOMAIN" \
+      "-u CERT_SECRET_KEY_V1 -u PINTAR_SMTP_HOST -u PINTAR_SMTP_PORT -u PINTAR_SMTP_USER -u PINTAR_SMTP_PASSWORD" \
+      "NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 NEXT_PUBLIC_SUPABASE_ANON_KEY=ci-placeholder" \
+      "NEXT_PUBLIC_APP_URL=http://127.0.0.1:3999 PINTAR_BUILD_SHA=$SHA npm run --silent build" ;;
+    scan) echo "node scripts/guard/sensitive-scan.mjs --tree" ;;
+    # ci checks out the full history for it; a shallow clone cannot evaluate its assertions 4 and 5: named, not passed
+    baseline) cat <<'C'
+node scripts/baseline-parity.mjs > "$PREFLIGHT_BELUM.baseline" 2>&1; rc=$?; cat "$PREFLIGHT_BELUM.baseline"
+grep -q 'not evaluated' "$PREFLIGHT_BELUM.baseline" && echo "baseline 4-5 (no previous manifest: a shallow clone)" >> "$PREFLIGHT_BELUM"
+rm -f "$PREFLIGHT_BELUM.baseline"; exit $rc
+C
+      ;;
+    forward-only) echo "bash scripts/dev/migrasi.sh --maju" ;;
+    migrations) echo "bash scripts/dev/migrasi.sh --riwayat" ;;
+    upgrade) echo "bash scripts/dev/migrasi.sh --naik" ;;
     suite) printf 'npx --no-install tsx selftest/run.ts --accept-justified-skips'; printf ' %q' "${SUITE_ARGS[@]}" ;;
     plants) echo "node scripts/dev/plants.mjs run --db-url=$SUPABASE_DB_URL" ;;
     redcase) echo "node scripts/dev/redcase-local.mjs --db-url=$SUPABASE_DB_URL" ;;
@@ -178,6 +225,9 @@ cmd_for() {
 
 heartbeat() { # [the step's process group] prints the cause and returns 1 when the machine is lost
   local r pg="${1:-}" now sejak
+  # No local stack: siap's heartbeat would report only the stack it lacks, and the steps that run need none. A machine
+  # signal in their own log (disk, runtime, registry) is still classed INFRA by kelas.sh.
+  if [ "$STACK" = 0 ]; then echo "$(date -u +%TZ) not watched: no local stack" >> "$HB"; return 0; fi
   r="$(bash scripts/dev/siap.sh --denyut 2>&1 | tail -1)"; now=$(date +%s)
   if [ "$r" = READY ]; then rm -f "$RESET_JEJAK"; echo "$(date -u +%TZ) $r" >> "$HB"; return 0; fi
   # H-1: the database not answering WHILE THE STEP ITSELF RESETS IT (a `supabase db reset` in the step's own process
@@ -204,7 +254,7 @@ run_step() { # <name>
   local name="$1" cmd log="$OUT/$1.log" pid rc lost="" t0 next
   cmd="$(cmd_for "$name")" || { row "== $name: unknown step"; FAILED=1; return; }
   echo "== $name" >> "$SUM"
-  if [ "$RESET" = 1 ] && { [ "$name" = suite ] || [ "$name" = plants ]; }; then
+  if [ "$RESET" = 1 ] && { [ "$name" = suite ] || [ "$name" = plants ] || [ "$name" = migrations ]; }; then
     if ! timeout 900 npx --no-install supabase db reset --local > "$OUT/$name-reset.log" 2>&1; then
       local hb k sehat=1
       hb="$(heartbeat)" || sehat=0
@@ -265,7 +315,7 @@ run_step() { # <name>
   else
     k="$(kelas_teks "$log" 1)"
     if [ "${k%% *}" = INFRA ]; then row "INFRA  $name  rc=$rc: ${k#INFRA }"; VOID=1
-    else row "FAIL   $name  rc=$rc: $(grep -E '→ RED$|^FAILED|failed|Error' "$log" | tail -1 | cut -c1-200) ${k#FAIL}"; FAILED=1; fi
+    else row "FAIL   $name  rc=$rc: $({ grep -m1 -E '^not ok' "$log" || grep -E '→ RED$|^FAILED|failed|Error' "$log" | tail -1; } | cut -c1-200) ${k#FAIL}"; FAILED=1; fi
   fi
 }
 
@@ -273,6 +323,9 @@ run_step() { # <name>
 IFS=, read -r -a LIST <<< "$STEPS"
 for s in "${LIST[@]}"; do
   if [ "$VOID" = 1 ]; then row "NOT RUN $s  (an INFRA row above: the machine is not to be trusted for the rest)"; continue; fi
+  if [ "$STACK" = 0 ] && [[ "$DB_STEPS" == *" $s "* ]]; then row "NOT RUN $s  (no local stack: $STACK_WHY)"; NOSTACK="$NOSTACK,$s"; continue; fi
   run_step "$s"
+  grep -qE "^FAIL +$s " "$SUM" && FAILS="$FAILS $s"
 done
+NOSTACK="${NOSTACK#,}"
 finish
