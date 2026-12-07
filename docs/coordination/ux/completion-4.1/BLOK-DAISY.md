@@ -43,7 +43,7 @@
 | Level | Words (existing) | Key |
 |---|---|---|
 | A figure | **«Belum dapat disimpulkan.»** + «{n} dari {perlu} murid yang diperlukan.» The lead «Belum cukup data untuk menampilkan angka ini.» exists | `laporan.metrik.belum_cukup_data` |
-| A class (leader's grid) | «**Belum dapat dibaca**» (new, AR-G); a class on another test version: «**versi lain**» (new), with «diuji dengan versi lain: tidak dibandingkan» (Sharon's words) | new (AR-G) |
+| A class (leader's grid) | «**Belum dapat dibaca**» (new, AR-G); a cell at or above the minimum that stands on more than one test: «**Lebih dari satu tes**» with no figure, and the reason once under the grid (`kisi.tes.banyak`, `kisi.tes.banyak_alasan`; ARD2-KATA v2, Sharon-accepted, option A). A cell below the minimum stays the dash. «versi lain» and «diuji dengan versi lain: tidak dibandingkan» are retired | new (AR-D2) |
 | A class report | «Belum cukup bukti untuk menyimpulkan apa pun tentang {kelas}.» exists today | `laporan.komposisi.tertahan` |
 
 - **Sharon's rulings (1edea684), leader's page:** a tiny class shows «Belum dapat dibaca» with **no number**; «x dari y yang diperlukan» only where x is the whole of the reader's scope and already at or above the minimum, never for a class below it. On an **educator's own class** today's «Sekarang {n} murid; perlu {m}.» and «3 dari 5 murid yang diperlukan» stay. No dots on any leader page: participation there is a sentence and a thin bar with a threshold mark, counts only.
