@@ -1102,3 +1102,13 @@ Bob paces the work. The usage allowance is shared by every session.
   - Fix: words only, no policy change. Placed as **AR-E item one (ARE-K01)**, not AR-D (near freeze, scope held) and not AR-G (an untrue sentence, not polish). Daisy writes ARE-KATA; red first on w6.
 - **(B) Card-account learner passes and sees no certificate.** The code has no card-versus-email rule. Daisy's reading is non-official evidence in the audit world, a designed silence. Second Eye confirms it from the database (read only). Pete must not show any reason that blames the card login.
 - **Pete's second draft** is at 8b4a080b. He does not want names of everyone below target, so nothing goes to the owner on that. Daisy reviews it after the AR-D captures.
+
+### 7 Dec 03:06Z: Sharon's comparable-cells rule; a possible 4.1 gap
+
+- Sharon's record is 3e9a091f (COMPARABLE-CELLS-RULE.md), six rules: same chapter; same assessment version, otherwise «diuji dengan versi lain» with no figure and no averaging; minimum per cell; same kind of result; per-class target in the column header; the basis shown rather than equalised.
+- **Gap on main:** the /pimpinan class × objective grid checks neither assessment version nor dates, so it may place figures from different versions side by side.
+- After AR-D, Second Eye establishes whether versions can change mid-term in 4.1 and whether objectives keep their identity across versions. Daisy and Bob then bring the owner a proposal: fix in AR-E or AR-F, or defer to 4.5. Any read-side field (version and dates only) needs Sharon's review first.
+- Also settled this window:
+  - Daisy's final (B): a words gap, AR-G candidate, low priority, Sharon owns the words.
+  - The per-assessment «{n} menunggu keputusan Anda» marker is in AR-D only if it reuses the list's existing read, with no new function or migration.
+  - Pete's new behaviours (the evidence-derived suggestion and «Lewati») are 4.5 candidates.
