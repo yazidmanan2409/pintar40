@@ -152,6 +152,38 @@ rollback;`);
   } catch (e) { return `!! ${String((e as Error).message).slice(0, 220)}`; }
 }
 
+/**
+ * Sharon (02:55Z, Q1): A HELD SITTING OUTLIVES ITS WINDOW. The scheduled closer skips a frozen sitting
+ * (pengerjaan_tutup_terjadwal), so a sitting held by a lifted suspension is still held, and still the teacher's to decide,
+ * after the assignment's window has closed. Answers «the sitting's state / still held ; menunggu_saya lepas | the rows
+ * daftar_pengerjaan lists FROZEN for the same teacher over that closed assignment».
+ */
+function jalankanD07(): string {
+  try {
+    const out = psql(`begin;
+create temp table t_s on commit drop as select ${S} as s;
+set local session_replication_role = replica;
+${BUKA} ${TAHAN}
+update public.assessment_assignments aa set status = 'CLOSED', closes_at = now() - interval '10 minutes'
+  where aa.id = (select assessment_assignment_id from public.assessment_sessions where id = ${SESI});
+update public.assessment_sessions set authoritative_deadline = now() - interval '5 minutes' where id = ${SESI};
+set local session_replication_role = origin;
+create temp table t_hasil (i int, v text) on commit drop;
+grant select on t_s to authenticated; grant select, insert on t_hasil to authenticated;
+select public.pengerjaan_tutup_terjadwal(5000);
+insert into t_hasil select 0, (select s.status::text || '/' || (s.frozen_at is not null and s.unfrozen_at is null)::text
+  from public.assessment_sessions s where s.id = ${SESI});
+select selftest.as_user(${lit(GURU)});
+insert into t_hasil select 1, coalesce((select m.n from public.menunggu_saya() m where m.jenis = 'lepas'), 0) || '|' ||
+  (select count(*) from public.daftar_pengerjaan((select class_node_id from public.assessment_sessions where id = ${SESI}),
+                                                 (select assessment_assignment_id from public.assessment_sessions where id = ${SESI})) d
+    where d.keadaan = 'FROZEN' and d.murid_aktif);
+select 'H|' || string_agg(v, ';' order by i) from t_hasil;
+rollback;`);
+    return /^H\|(.*)$/m.exec(out)?.[1] ?? `no answer: ${out.slice(0, 160)}`;
+  } catch (e) { return `!! ${String((e as Error).message).slice(0, 220)}`; }
+}
+
 /** The plants (D-5): each widens one kind's predicate; the case that guards it must then fail */
 const TANAMAN: Array<{ nama: string; dari: RegExp; ke: string; kasus: string[] }> = [
   { nama: "lepas without the suspension check", dari: /\/\* ard:lepas-ditangguhkan \*\/[^\n]*\n/, ke: "", kasus: ["lepas_ditangguhkan"] },
@@ -356,6 +388,20 @@ rollback;`);
       }
       c.expect(/CAN_MANAGE_SITTINGS/.test(catatan) && /CAN_REVIEW_INTEGRITY/.test(catatan), "2b: the registry note does not name the two capabilities");
       return c.verdict("each count equals the underlying screen's own read (the retake queue, the decision queue, the correction queue, the integrity queue), the professional sitting counts 0 in both; the body asks pengerjaan_tenggat_efektif and koreksi_penegas and holds no deadline arithmetic; the registry note names each kind's own predicate");
+    },
+  },
+  {
+    // Sharon (02:55Z, Q1): a count with no route is the fault. A sitting held by a lifted suspension is not closed by the
+    // scheduler, so it can outlive its window; the teacher's count still holds it, and daftar_pengerjaan (the list «Siapa»
+    // draws) still lists it over the closed assignment. The page must therefore reach that list (ARD-A13).
+    id: "ARD-D07",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const r = jalankanD07();
+      c.expect(r === "IN_PROGRESS/true;1|1",
+        `a held sitting on an assignment whose window closed: «state/held ; menunggu_saya lepas | FROZEN rows» = «${r}», expected «IN_PROGRESS/true;1|1»`);
+      return c.verdict("a held sitting survives the scheduled closer past its window and is still counted and listed for its teacher");
     },
   },
   {

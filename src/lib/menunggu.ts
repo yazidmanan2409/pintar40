@@ -1,4 +1,7 @@
 import { format, type HleEvent, type Locale } from "@/lib/hle";
+import { melayani, type Pasangan } from "@/lib/konteks";
+import { ALAMAT_ANTREAN } from "@/lib/pengerjaan-kontrak";
+import { KEMAMPUAN_STUDIO, tabStudio, type TabStudio } from "@/lib/studio-tab";
 
 /**
  * AR-D (C-4; L-45, L-58, L-69): «MENUNGGU ANDA», ONE READING FOR EVERY SURFACE.
@@ -90,4 +93,67 @@ export function garisKosong(baris: BarisMenunggu[] | null, jenis?: readonly Jeni
 /** One row's sentence: the kind's words with the count in them, singular in English («1 student»). */
 export function kalimat(b: Pick<BarisMenunggu, "jenis" | "n"> & Partial<BarisMenunggu>, s: (k: HleEvent) => string, locale: Locale): string {
   return format.tunggal(s(KUNCI[b.jenis]).split("{n}").join(format.number(b.n, locale)), locale);
+}
+
+/**
+ * THE ROUTE (the owner, 02:36Z; Sharon 02:55Z): every count that is not zero gives the reader a way to the decisions it counts,
+ * where their permissions allow, and never an id (D-4: the reading carries none, so neither does an address).
+ *
+ * `tempat` is every purpose · place pair the reader holds (tempatSaya). EACH KIND IS ROUTED BY ITS OWN TARGET'S RULE, never
+ * because the reader holds some pair: the pair that takes the reader there must serve that page (melayani: the rule the shell
+ * offers a surface by) AND carry what the act needs where that page lists it. A kind with no such pair has no route, and its
+ * row stays plain text. There is no fallback to a page that lists no decision (Studio's home draws a count, not the corrections
+ * or the observations it counts).
+ *
+ * A route is only a way there: the page it reaches decides again, from the reader's grants, what it shows (D-127 §1; nothing
+ * here widens anything), and it lists the working school's rows while the count spans every school the reader holds, so no
+ * sentence of the block promises a list.
+ *
+ *   lepas, lanjut   /mengajar#berjalan      a Mengajar pair that carries CAN_MANAGE_SITTINGS (a teacher, a head's teaching
+ *                                           pair): «Sedang berjalan», where each assessment opens its «Siapa» list, and a
+ *                                           held sitting whose window has closed is listed too (berjalanTertahan)
+ *   ulang           /pimpinan?kesempatan=buka#kesempatan   a Pimpinan pair with CAN_REVIEW_INTEGRITY (the approver, who is never
+ *                                           the platform operator: boleh_putuskan_percobaan); else the school administrator's
+ *                                           /konfigurasi/kesempatan (a school's pair, CAN_REVIEW_INTEGRITY)
+ *   keputusan       /pimpinan#pin-antre     a Pimpinan pair: Kepala departemen or Dekan are exactly management_learner_roles
+ *   koreksi         /studio/tinjau          a Studio pair that has the review tab (the confirmer holds CAN_REVIEW or CAN_PUBLISH)
+ *   integritas      /studio/integritas      a Studio pair that has the integrity tab (CAN_REVIEW_INTEGRITY)
+ */
+export function rute(tempat: readonly Pasangan[]): Partial<Record<Jenis, string>> {
+  const ada = (jalur: string, syarat: (p: Pasangan) => boolean = () => true) => tempat.some((p) => melayani(p, jalur) && syarat(p));
+  const punya = (k: string) => (p: Pasangan) => p.kemampuan.includes(k);
+  const tabStudioAda = (tab: TabStudio) => ada("/studio", (p) =>
+    tabStudio(new Set(p.kemampuan.filter((k) => (KEMAMPUAN_STUDIO as readonly string[]).includes(k))), p.peran).includes(tab));
+  const r: Partial<Record<Jenis, string>> = {};
+  if (ada("/mengajar", punya("CAN_MANAGE_SITTINGS"))) {
+    r.lepas = "/mengajar#berjalan";
+    r.lanjut = "/mengajar#berjalan";
+  }
+  // the approver is never the platform operator, and a Dekan carries no integrity review
+  const penyetuju = (p: Pasangan) => punya("CAN_REVIEW_INTEGRITY")(p) && !p.peran.includes("SYSTEM_ADMIN");
+  if (ada("/pimpinan", penyetuju)) r.ulang = `${ALAMAT_ANTREAN.pimpinan}#kesempatan`;
+  else if (ada("/konfigurasi", (p) => p.tempat !== null && !p.platform && p.peran.includes("INSTITUTION_ADMIN") && penyetuju(p))) r.ulang = ALAMAT_ANTREAN.konfigurasi;
+  if (ada("/pimpinan")) r.keputusan = "/pimpinan#pin-antre";
+  if (tabStudioAda("tinjau")) r.koreksi = "/studio/tinjau";
+  if (tabStudioAda("integritas")) r.integritas = "/studio/integritas";
+  return r;
+}
+
+/**
+ * AR-D (Daisy, 03:00Z): WHAT WAITS ON ONE RUNNING ASSESSMENT, for its row in «Sedang berjalan». From the rows of the list «Siapa»
+ * draws for that assessment (daftar_pengerjaan, the one authority): the held sittings of learners still in the class plus the
+ * continue requests nobody has allowed yet, the same two readings menunggu_saya counts (ARD-D03). A number only: no learner, no id.
+ * A list the database did not give is nothing here, never an error drawn on the row.
+ */
+export function hitungMenunggu(
+  baris: ReadonlyArray<{ keadaan: string; murid_aktif: boolean; lanjut_diminta_pada?: string | null; izin_berlaku_sampai?: string | null }> | null,
+): number {
+  return (baris ?? []).filter((r) =>
+    (r.keadaan === "FROZEN" && r.murid_aktif)
+    || (r.keadaan === "OPEN" && Boolean(r.lanjut_diminta_pada) && !r.izin_berlaku_sampai)).length;
+}
+
+/** The rows with something waiting first, each group in its own order (a stable partition, never a sort by the count). */
+export function urutMenunggu<T>(baris: readonly T[], n: (x: T) => number): T[] {
+  return [...baris.filter((x) => n(x) > 0), ...baris.filter((x) => n(x) <= 0)];
 }

@@ -13,7 +13,8 @@ import { kalimat, untuk, type BarisMenunggu, type Jenis } from "@/lib/menunggu";
  *    nothing of these kinds. A reading that failed (`baris` null) draws nothing at all, so «nothing waits» is never said
  *    over an error. A surface that has its own other things waiting (the Studio's buckets) passes `kosong={false}` and says
  *    its own line itself, from the same reading (garisKosong).
- *  - `tautan` is where a kind is acted on, only where the surface knows the reader may go there; a row without one is text.
+ *  - `tautan` is where a kind is acted on (rute(), from the places the reader holds), only where one of them serves the page;
+ *    a row without one is text, with no link look.
  */
 export default function MenungguAnda({
   baris, locale, persona = "educator", jenis, kosong = true, tautan, judulSebagai = "h2",
@@ -43,7 +44,9 @@ export default function MenungguAnda({
           const ke = tautan?.[b.jenis];
           return (
             <li key={b.jenis} data-menunggu-jenis={b.jenis} data-n={b.n}>
-              {ke ? <Link className="pin-tautan" href={ke}>{kata}</Link> : kata}
+              {/* the whole row is the one link, its own sentence the text, a chevron drawn at its end by the stylesheet; a row
+                  with no route is the sentence alone, with none of that (Daisy, 02:46Z) */}
+              {ke ? <Link className="pin-menunggu-tautan" href={ke}><span className="pin-menunggu-kata">{kata}</span></Link> : kata}
             </li>
           );
         })}

@@ -3496,6 +3496,22 @@ select:not([multiple]):not([size]) {
 /* a list with gaps (Hierarchy), never bullets */
 .pin-daftar { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); min-width: 0; }
 .pin-daftar-rapat { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+/* AR-D, the route of «Menunggu Anda» (Daisy 02:46Z): the whole row is one link, its sentence the text, a quiet chevron at its end;
+   at least 44 px tall; it wraps at 320 px rather than overflows. A row with no route is a plain list item and has none of this. */
+a.pin-menunggu-tautan {
+  display: flex; align-items: center; justify-content: space-between; column-gap: var(--space-3);
+  min-height: 44px; min-width: 0; padding: var(--space-2) var(--space-3);
+  overflow-wrap: anywhere; color: var(--ink-1); text-decoration: none;
+  border: 1px solid var(--line); border-radius: var(--radius-1);
+}
+/* the glyph has an empty alternative text, so it is not read out; the sentence is underlined so the row is not a link by colour alone */
+a.pin-menunggu-tautan::after { content: "›" / ""; flex: none; color: var(--ink-3); font-weight: var(--weight-strong); }
+.pin-menunggu-kata { text-decoration: underline; }
+/* the anchor lands with the heading clear of the sticky header */
+#berjalan { scroll-margin-top: var(--space-4); }
+@media (max-width: 1023px) { #berjalan { scroll-margin-top: calc(var(--shell-bar) + var(--space-4)); } }
+a.pin-menunggu-tautan:hover { background: var(--surface-0); border-color: var(--line-strong); text-decoration: none; }
+a.pin-menunggu-tautan:focus-visible { outline: var(--border-focus) solid var(--pintar-primary); outline-offset: 2px; }
 .pin-daftar-titik { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); }
 /* Text field: the label above, the help under the label, then the control (components/TextField) */
 .pin-bidang { display: grid; gap: var(--space-1); min-width: 0; align-content: start; }

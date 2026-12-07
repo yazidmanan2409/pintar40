@@ -2497,6 +2497,7 @@ export type HleEvent =
   | "mengajar.berjalan.judul"
   | "mengajar.berjalan.kelas"
   | "mengajar.berjalan.kosong"
+  | "mengajar.berjalan.menunggu"
   | "mengajar.melihat"
   | "mengajar.kelas.intro"
   | "mengajar.pindah"
@@ -8099,7 +8100,7 @@ const table: Table = {
   "menunggu.kosong": { default: "Tidak ada yang menunggu keputusan Anda.", en: "Nothing is waiting on your decision." },
   "menunggu.guru.lepas": { default: "{n} pengerjaan ditahan, menunggu keputusan Anda", en: "{n} held sittings waiting for your decision" },
   "menunggu.guru.lanjut": { default: "{n} murid meminta izin melanjutkan", en: "{n} students asking to continue" },
-  "menunggu.pimpinan.keputusan": { default: "{n} keputusan pimpinan menunggu Anda", en: "{n} leadership decisions waiting for you" },
+  "menunggu.pimpinan.keputusan": { default: "{n} keputusan pimpinan menunggu Anda", en: "{n} management decisions waiting for you" },
   "menunggu.pimpinan.ulang": { default: "{n} permintaan kesempatan tambahan menunggu persetujuan Anda", en: "{n} requests for an extra attempt waiting for your approval" },
   "menunggu.koreksi": { default: "{n} perbaikan kunci menunggu konfirmasi Anda", en: "{n} key corrections waiting for your confirmation" },
   "menunggu.integritas": { default: "{n} catatan integritas menunggu tinjauan Anda", en: "{n} integrity notes waiting for your review" },
@@ -8120,6 +8121,7 @@ const table: Table = {
   "mengajar.berjalan.judul": { default: "Sedang berjalan", en: "Currently open" },
   "mengajar.berjalan.kelas": { default: "Yang sedang berjalan di kelas ini", en: "Open in this class right now" },
   "mengajar.berjalan.kosong": { default: "Tidak ada yang sedang berjalan.", en: "Nothing is open right now." },
+  "mengajar.berjalan.menunggu": { default: "{n} menunggu keputusan Anda", en: "{n} waiting for your decision" },
   "mengajar.melihat": { default: "Anda sedang melihat", en: "You are viewing" },
   "mengajar.kelas.intro": { default: "Kelas ini tampil karena sekolah menugaskan Anda ke lingkup yang mencakupnya. Daftar murid berasal dari pendaftaran sekolah, bukan dari PINTAR.", en: "This class appears because the school assigned you to a scope that contains it. The student list comes from the school's enrolment, not from PINTAR." },
   "mengajar.pindah": { default: "Pindah kelas", en: "Switch class" },

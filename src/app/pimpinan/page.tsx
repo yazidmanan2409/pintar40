@@ -2,7 +2,8 @@ import PeranSayaBerakhir from "@/components/peran/PeranSayaBerakhir";
 import DaftarAntrean from "@/components/kesempatan/DaftarAntrean";
 import FokusPanel from "@/components/FokusPanel";
 import MenungguAnda from "@/components/menunggu/MenungguAnda";
-import { JENIS_PIMPINAN, jumlah, menungguSaya } from "@/lib/menunggu";
+import { JENIS_PIMPINAN, jumlah, menungguSaya, rute } from "@/lib/menunggu";
+import { tempatSaya } from "@/lib/konteks-server";
 import Link from "next/link";
 import KisiTopik, { susunKisi, type KolomKisi } from "@/components/laporan/KisiTopik";
 import { JudulBagian } from "@/components/laporan/tata";
@@ -95,7 +96,7 @@ export default async function Pimpinan({
   // classes, each class of the branch answers for itself (BOB-06's
   // buktiPerKelas), never summed; standing at a class, buktiPimpinan asks it.
   const diKelas = dipilih.kind === "CLASS";
-  const [keputusan, bukti, perKelas, catatanPd, tungguAnda] = await Promise.all([
+  const [keputusan, bukti, perKelas, catatanPd, tungguAnda, tempat] = await Promise.all([
     pim.keputusanSaya(),
     pim.buktiPimpinan(dipilih.id, dipilih.institusi),
     diKelas ? Promise.resolve([] as pim.BuktiKelas[]) : pim.buktiPerKelas(dipilih.id).catch(() => [] as pim.BuktiKelas[]),
@@ -103,6 +104,7 @@ export default async function Pimpinan({
     tempatCatatan(),
     // AR-D (L-58): everything that waits for this reader to decide, from the one reading every surface draws
     menungguSaya(),
+    tempatSaya(),
   ]);
 
   const tertib = urutan(keputusan);
@@ -196,7 +198,7 @@ export default async function Pimpinan({
             </p>
           ) : null}
           <MenungguAnda baris={tungguAnda} locale={locale} persona="staff" jenis={JENIS_PIMPINAN}
-            judulSebagai="h3" tautan={{ ulang: "/pimpinan?kesempatan=buka#kesempatan" }} />
+            judulSebagai="h3" tautan={rute(tempat)} />
 
           {antre.length > 1 ? <p className="pin-meta">{s("pimpinan.urutan")}</p> : null}
 

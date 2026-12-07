@@ -31,6 +31,12 @@
  *            table had no screen style of its own, only the record's ([data-pd-paket]) and print's. The screen table now has
  *            width, collapsed borders and cell padding, outside any media query for print and not bound to the record.
  *            Plant: the same CSS with the screen rule removed.
+ *   ARD-A10  the route (owner, 02:36Z): rute() executed over a teacher, a head, both, an administrator, a library's keeper and nobody; a
+ *            link only where a held place serves the page, every address a fixed path (D-4: no id, no person, no session).
+ *   ARD-A11  /mengajar, /mengajar/[kelas] and /pimpinan take the block's links from rute() over tempatSaya(); /mengajar's
+ *            «Sedang berjalan» is the anchor the held-sitting and continue rows lead to.
+ *   ARD-A12  the route's look (Daisy 02:46Z): one link whose text is the sentence, a chevron, a 44 px target, a focus ring; a row
+ *            without a route is plain text with none of it.
  *   ARD-A05  Pim-A, executed: the count of «keputusan menunggu» is not the reader's own open integrity referral
  *            (CR-76: the referrer waits), and is any other open decision. Plant: the old predicate.
  */
@@ -49,7 +55,7 @@ const PERSIS: Record<string, [string, string]> = {
   "menunggu.kosong": ["Tidak ada yang menunggu keputusan Anda.", "Nothing is waiting on your decision."],
   "menunggu.guru.lepas": ["{n} pengerjaan ditahan, menunggu keputusan Anda", "{n} held sittings waiting for your decision"],
   "menunggu.guru.lanjut": ["{n} murid meminta izin melanjutkan", "{n} students asking to continue"],
-  "menunggu.pimpinan.keputusan": ["{n} keputusan pimpinan menunggu Anda", "{n} leadership decisions waiting for you"],
+  "menunggu.pimpinan.keputusan": ["{n} keputusan pimpinan menunggu Anda", "{n} management decisions waiting for you"],
   "menunggu.pimpinan.ulang": ["{n} permintaan kesempatan tambahan menunggu persetujuan Anda", "{n} requests for an extra attempt waiting for your approval"],
   "menunggu.koreksi": ["{n} perbaikan kunci menunggu konfirmasi Anda", "{n} key corrections waiting for your confirmation"],
   "menunggu.integritas": ["{n} catatan integritas menunggu tinjauan Anda", "{n} integrity notes waiting for your review"],
@@ -337,6 +343,247 @@ export const ardMenungguAppTests: SelfTest[] = [
       c.expect((src.match(/jumlah\(tungguAnda, JENIS_PIMPINAN\)/g) ?? []).length >= 1, "/pimpinan's headline does not sum JENIS_PIMPINAN");
       c.expect(/<MenungguAnda\b[^>]*jenis=\{JENIS_PIMPINAN\}/.test(src), "/pimpinan's block does not draw JENIS_PIMPINAN");
       return c.verdict("the /pimpinan headline and its block read one list of kinds: a held sitting or a continue request never raises the headline above the lines drawn");
+    },
+  },
+  {
+    // The owner's route requirement (02:36Z, relayed by Bob): every non-zero count gives an understandable route to the
+    // decisions where permissions allow, with no id in it (D-4). One pure function, executed over synthetic pairs.
+    id: "ARD-A10",
+    run: async () => {
+      const c = new Checks();
+      const m = await muat();
+      const rute = (m as Record<string, unknown> | null)?.rute as ((tempat: unknown[]) => Record<string, string | undefined>) | undefined;
+      if (!c.expect(typeof rute === "function", "src/lib/menunggu.ts exports rute(tempat): where each kind is acted on, from the places the reader holds")) {
+        return c.verdict("");
+      }
+      const pasang = (tujuan: string, peran: string[], kemampuan: string[] = [], jenis = "INSTITUTION", platform = false) =>
+        ({ tujuan, tempat: platform ? null : "tempat-1", platform, nama: "SD Contoh", jenis, peran, kemampuan });
+      // the capabilities each role really carries (role_capabilities), so a pair is what the database would give
+      const KEPALA = ["CAN_DRAFT", "CAN_REVIEW", "CAN_FREEZE_RELEASE", "CAN_ASSIGN_LEARNING", "CAN_QUICK_ASSESSMENT", "CAN_REVIEW_QUESTION_HEALTH",
+        "CAN_REVIEW_INTEGRITY", "CAN_VIEW_LEARNER_ROSTER", "CAN_VIEW_LEARNER_RESULT", "CAN_MANAGE_SITTINGS"];
+      const ADMIN = ["CAN_DRAFT", "CAN_REVIEW", "CAN_FREEZE_RELEASE", "CAN_PUBLISH", "CAN_ASSIGN_LEARNING", "CAN_QUICK_ASSESSMENT",
+        "CAN_REVIEW_QUESTION_HEALTH", "CAN_REVIEW_INTEGRITY", "CAN_VIEW_LEARNER_ROSTER", "CAN_PROVISION_PEOPLE", "CAN_MANAGE_SITTINGS"];
+      const guru = pasang("MENGAJAR", ["EDUCATOR"], ["CAN_DRAFT", "CAN_ASSIGN_LEARNING", "CAN_QUICK_ASSESSMENT", "CAN_VIEW_LEARNER_ROSTER", "CAN_MANAGE_SITTINGS"]);
+      const guruTanpaKelola = pasang("MENGAJAR", ["EDUCATOR"], ["CAN_DRAFT", "CAN_ASSIGN_LEARNING"]);
+      const kepala = pasang("MENGELOLA", ["HEAD_OF_DEPARTMENT"], KEPALA);
+      const dekan = pasang("MENGELOLA", ["DEAN"], ["CAN_VIEW_LEARNER_ROSTER"]);
+      const admin = pasang("MENGELOLA", ["INSTITUTION_ADMIN"], ADMIN);
+      const peninjau = pasang("MENGELOLA", ["INSTITUTION_ADMIN"], ["CAN_REVIEW"]); // Studio's review queue and nothing else
+      const operator = pasang("MENGELOLA", ["SYSTEM_ADMIN"], ADMIN, "INSTITUTION", true); // «Seluruh platform»: no school
+      const pustaka = pasang("MENGELOLA", ["LIBRARIAN"], ["CAN_DRAFT"], "PLATFORM_CANONICAL");
+      const PIM = "/pimpinan?kesempatan=buka#kesempatan";
+      const cek = (f: (t: unknown[]) => Record<string, string | undefined>): string[] => {
+        const masalah: string[] = [];
+        const hasil = (nama: string, t: unknown[], mau: Record<string, string | undefined>) => {
+          const r = f(t);
+          for (const k of ["lepas", "lanjut", "ulang", "keputusan", "koreksi", "integritas"]) {
+            if ((r[k] ?? null) !== (mau[k] ?? null)) masalah.push(`${nama}: ${k} routes to ${JSON.stringify(r[k] ?? null)}, expected ${JSON.stringify(mau[k] ?? null)}`);
+          }
+          for (const [k, v] of Object.entries(r)) {
+            if (v && !/^\/[a-z/]+(\?kesempatan=buka)?(#[a-z-]+)?$/.test(v)) masalah.push(`${nama}: ${k} routes to «${v}», which is not a fixed path (D-4: no id, no person, no session)`);
+          }
+        };
+        // Sharon 02:55Z (2): each kind is routed by ITS OWN target's rule (the capability the act needs and the page that
+        // lists it), never «any pair serves the page», and never a Studio fallback to a home that lists no decision
+        hasil("a reader who holds no place", [], {});
+        hasil("a teacher", [guru], { lepas: "/mengajar#berjalan", lanjut: "/mengajar#berjalan" });
+        hasil("a teacher whose pair carries no sitting management", [guruTanpaKelola], {});
+        hasil("a head of department", [kepala], { ulang: PIM, keputusan: "/pimpinan#pin-antre", koreksi: "/studio/tinjau", integritas: "/studio/integritas" });
+        hasil("a head with a teaching pair too", [guru, kepala], {
+          lepas: "/mengajar#berjalan", lanjut: "/mengajar#berjalan", ulang: PIM, keputusan: "/pimpinan#pin-antre",
+          koreksi: "/studio/tinjau", integritas: "/studio/integritas",
+        });
+        hasil("a dean (decisions, no attempt approval, no Studio tab)", [dekan], { keputusan: "/pimpinan#pin-antre" });
+        hasil("a school administrator", [admin], { ulang: "/konfigurasi/kesempatan", koreksi: "/studio/tinjau", integritas: "/studio/integritas" });
+        hasil("a reader whose only Studio tab is the review queue", [peninjau], { koreksi: "/studio/tinjau" });
+        hasil("the platform operator (no school, so no Studio and no attempt queue)", [operator], {});
+        hasil("a library's keeper (no school, no class)", [pustaka], {});
+        return masalah;
+      };
+      for (const x of cek(rute!)) c.expect(false, x);
+      // Plant: a route that links every kind to its page whatever the reader holds (a link where permissions do not allow)
+      const tanpaSyarat = () => ({
+        lepas: "/mengajar#berjalan", lanjut: "/mengajar#berjalan", ulang: PIM,
+        keputusan: "/pimpinan#pin-antre", koreksi: "/studio/tinjau", integritas: "/studio/integritas",
+      });
+      c.expect(cek(tanpaSyarat).length > 0, "plant: a route that links every kind whatever the reader holds is not caught");
+      // Plant: a route that carries an id
+      const denganId = (t: unknown[]) => ({ ...rute!(t), lepas: rute!(t).lepas ? "/mengajar/6f1c2d3e-0000-4000-8000-000000000000/siapa" : undefined });
+      c.expect(cek(denganId).length > 0, "plant: a route that names a class or a person in its address is not caught");
+      // Plant (Sharon 02:55Z, 3rd): a kind's link pointed at a page that does not list it: the correction to Studio's home, which
+      // draws a count and no decision, for a reader whose Studio has no review tab
+      const keHalamanYangTakMendaftar = (t: unknown[]) => {
+        const r = rute!(t);
+        return (t as Array<{ tempat: string | null }>).some((p) => p.tempat) && !r.koreksi ? { ...r, koreksi: "/studio" } : r;
+      };
+      c.expect(cek(keHalamanYangTakMendaftar).length > 0, "plant: a link to a page that does not list the kind is not caught");
+      // Plant: «any pair serves the page» (the first build): a head who has no teaching pair is sent to /mengajar
+      const apaSajaPasangan = (t: unknown[]) => ({ ...rute!(t), ...((t as unknown[]).length > 0 ? { lepas: "/mengajar#berjalan" } : {}) });
+      c.expect(cek(apaSajaPasangan).length > 0, "plant: a kind linked because the reader holds some pair, not the pair its target needs, is not caught");
+      return c.verdict("rute executed over a teacher, a head, both, an administrator, a library's keeper and nobody: a link only where a held place serves the page; every address a fixed path");
+    },
+  },
+  {
+    id: "ARD-A11",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const mengajar = sumber(repoRoot, "src/app/mengajar/page.tsx");
+      const kelas = sumber(repoRoot, "src/app/mengajar/[kelas]/page.tsx");
+      const pimpinan = sumber(repoRoot, "src/app/pimpinan/page.tsx");
+      for (const [nama, src] of [["/mengajar", mengajar], ["/mengajar/[kelas]", kelas], ["/pimpinan", pimpinan]] as const) {
+        c.expect(/\btempatSaya\(\)/.test(src), `${nama} does not read the places the reader holds (tempatSaya)`);
+        c.expect(/<MenungguAnda\b[^>]*tautan=\{rute\(/.test(src), `${nama}: the block's links do not come from rute(...)`);
+        c.expect(!/tautan=\{\{/.test(src), `${nama}: a hand-written link table stands beside rute`);
+      }
+      // where a teacher lands: the list of running assessments is an anchor, and every row of it opens its «Siapa»
+      c.expect(/id="berjalan"/.test(mengajar), "/mengajar: the «Sedang berjalan» section has no id=\"berjalan\", so the held-sitting and continue rows lead nowhere");
+      // the block itself never builds an address out of a row (the reading carries no id; D-4)
+      const blok = sumber(repoRoot, "src/components/menunggu/MenungguAnda.tsx");
+      c.expect(!/href=\{[^}]*\b(b\.|baris)/.test(blok.replace(/href=\{ke\}/g, "")), "the block builds an address from a row of the reading");
+      // Sharon 02:55Z (4): every anchor a route names exists in the markup of the page it reaches
+      const pimpinanSumber = sumber(repoRoot, "src/app/pimpinan/page.tsx");
+      c.expect(/judulBagian\("pin-antre"/.test(pimpinanSumber) && /<JudulBagian\b[^>]*\bid=\{id\}/.test(pimpinanSumber),
+        "#pin-antre: /pimpinan's «Keputusan» heading no longer carries the id the route names");
+      const jdl = sumber(repoRoot, "src/components/laporan/tata.tsx");
+      c.expect(/\bid=\{id\}/.test(jdl), "#pin-antre: JudulBagian does not render the id it is given");
+      const antrean = sumber(repoRoot, "src/components/kesempatan/DaftarAntrean.tsx");
+      c.expect(/<section\s+id="kesempatan"/.test(antrean), "#kesempatan: the approver's queue has no id=\"kesempatan\"");
+      // Sharon 02:55Z (3): the count spans every school the reader holds and a page lists its own, so no sentence of the block
+      // may promise a list («below», «here», «all»), in either language
+      const hle = readFileSync(join(repoRoot, "src/lib/hle.ts"), "utf8");
+      for (const baris of hle.split("\n").filter((l) => /^\s*"menunggu\.(guru|pimpinan|koreksi|integritas)/.test(l))) {
+        c.expect(!/\b(di bawah|di sini|semua|daftar|below|here|all|list)\b/i.test(baris.replace(/^\s*"[^"]+":/, "")),
+          `a sentence of the block promises a list the page may not draw: ${baris.trim().slice(0, 120)}`);
+      }
+      // the per-school page's empty line stays the reading's: no page keeps a second «nothing waits» of its own
+      c.expect(!/menunggu\.kosong/.test(mengajar.replace(/<MenungguAnda[^>]*>/g, "")), "/mengajar draws a second empty line beside the reading's");
+      return c.verdict("the three pages take every link of the block from rute() over the places the reader holds; «Sedang berjalan» is the anchor; #pin-antre and #kesempatan exist in their targets; no sentence promises a list; the block builds no address from a row");
+    },
+  },
+  {
+    // Daisy (02:46Z), the route's look: the row's own sentence is the one link, a quiet chevron ends it, a row that cannot be
+    // opened is plain text with none of that, the whole row is at least 44 px tall, and the focus ring shows.
+    id: "ARD-A12",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const kasus = {
+        tertaut: { locale: "id", persona: "educator", baris: [
+          { jenis: "lanjut", n: 2, tertua: null, lingkup: null }, { jenis: "ulang", n: 1, tertua: null, lingkup: null },
+        ], tautan: { lanjut: "/mengajar#berjalan" } },
+      };
+      const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",
+        "(async () => {" +
+        '  const { createElement: h } = await import("react");' +
+        '  const { renderToStaticMarkup } = await import("react-dom/server");' +
+        '  const m = await import("file://" + process.cwd() + "/src/components/menunggu/MenungguAnda.tsx");' +
+        "  const M = m.default?.default ?? m.default;" +
+        "  const k = JSON.parse(process.env.ARD_KASUS); const o = {};" +
+        "  for (const [n, p] of Object.entries(k)) o[n] = renderToStaticMarkup(h(M, p));" +
+        "  process.stdout.write(JSON.stringify(o));" +
+        "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], {
+        cwd: repoRoot, encoding: "utf8", env: { ...process.env, ARD_KASUS: JSON.stringify(kasus) },
+      });
+      let r: Record<string, string> = {};
+      try { r = JSON.parse(anak.stdout); } catch { /* reported below */ }
+      if (c.expect(anak.status === 0, `the block could not be rendered: ${(anak.stderr || "").split("\n").slice(0, 3).join(" ")}`)) {
+        const li = (jenis: string) => (r.tertaut.match(new RegExp(`<li[^>]*data-menunggu-jenis="${jenis}"[^>]*>[\\s\\S]*?</li>`)) ?? [""])[0];
+        const lanjut = li("lanjut"), ulang = li("ulang");
+        c.expect(/^<li[^>]*><a [^>]*href="\/mengajar#berjalan"[^>]*><span class="pin-menunggu-kata">2 murid meminta izin melanjutkan<\/span><\/a><\/li>$/.test(lanjut),
+          `a row with a route is one link whose text is the row's sentence and nothing else: ${lanjut}`);
+        c.expect((lanjut.match(/<a\b/g) ?? []).length === 1, "a row is one link, not a sentence and a second link");
+        c.expect(/class="[^"]*\bpin-menunggu-tautan\b/.test(lanjut), "the linked row carries the class that draws the chevron and the 44 px target");
+        c.expect(!/<a\b/.test(ulang) && !/pin-menunggu-tautan/.test(ulang) && ulang.includes("1 permintaan kesempatan tambahan menunggu persetujuan Anda"),
+          `a row that cannot be opened is plain text with no link look: ${ulang}`);
+        c.expect(!/>Buka<|siklus\.buka/i.test(r.tertaut), "no bare «Buka» stands in for the sentence");
+      }
+      const css = kode(readFileSync(join(repoRoot, "src/app/experience.css"), "utf8"));
+      const aturan = (css.match(/(?:^|\})\s*a\.pin-menunggu-tautan\s*\{[^}]*\}/m) ?? [""])[0];
+      c.expect(/min-height:\s*44px/.test(aturan), "the linked row is at least 44 px tall (a.pin-menunggu-tautan)");
+      c.expect(/a\.pin-menunggu-tautan::after\s*\{[^}]*content:\s*["'][›>]/.test(css), "the chevron is drawn at the end of the row (a.pin-menunggu-tautan::after)");
+      // Daisy 02:59Z/03:00Z: the glyph is not read out (empty alternative text), the sentence is underlined so the row is not a link
+      // by colour alone (WCAG 1.4.1), and the anchor leaves the heading clear of the sticky header
+      c.expect(/a\.pin-menunggu-tautan::after\s*\{[^}]*content:\s*["']›["']\s*\/\s*["']["']/.test(css), "the chevron has no alternative text (content: \"›\" / \"\"), so a screen reader announces it");
+      c.expect(/\.pin-menunggu-kata\s*\{[^}]*text-decoration:\s*underline/.test(css), "the linked sentence is not underlined: a link by colour alone");
+      c.expect(/#berjalan\s*\{[^}]*scroll-margin-top/.test(css), "#berjalan has no scroll-margin-top: the heading lands under the sticky header");
+      c.expect(/a\.pin-menunggu-tautan:focus-visible\s*\{[^}]*outline/.test(css), "the focus ring shows on the linked row (a.pin-menunggu-tautan:focus-visible)");
+      c.expect(/a\.pin-menunggu-tautan\s*\{[^}]*overflow-wrap:\s*anywhere/.test(css) || /a\.pin-menunggu-tautan\s*\{[^}]*min-width:\s*0/.test(css), "the linked row wraps rather than overflows at 320 px");
+      // plant: a chevron drawn by a second element beside the sentence would make two things to tab to or read
+      c.expect(!/<svg|<img/.test(r.tertaut ?? ""), "plant: a drawn icon inside the row");
+      return c.verdict("the linked row rendered: one link, the sentence as its text, a chevron and a 44 px target in the stylesheet, a visible focus ring; a row with no route is plain text");
+    },
+  },
+  {
+    // Sharon (02:55Z, Q1 option b): a sitting held by a lifted suspension outlives its window (ARD-D07), so the teacher's count
+    // can hold one whose assignment is no longer «sedang berjalan». The page lists such an assignment, with its «Siapa».
+    id: "ARD-A13",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      let mod: Record<string, unknown> | null = null;
+      try { mod = (await import("../src/lib/pengajar")) as unknown as Record<string, unknown>; } catch { mod = null; }
+      type Tugas = { id: string; node_id: string; status: string; opens_at: string | null; closes_at: string | null; definition: null };
+      type Sesi = { assessment_assignment_id: string; person_id: string; status: string };
+      const pilih = mod?.pilihTertahan as ((b: Tugas[], s: Sesi[], sekarang: number, a?: Map<string, Set<string>>) => Array<{ id: string; keadaan: string }>) | undefined;
+      if (!c.expect(typeof pilih === "function", "src/lib/pengajar.ts exports pilihTertahan: the closed assignments that still hold an unfinished sitting")) return c.verdict("");
+      const T = Date.parse("2027-01-20T10:00:00Z");
+      const lalu = "2027-01-20T08:00:00Z", depan = "2027-01-20T12:00:00Z", nanti = "2027-01-21T08:00:00Z";
+      const t = (id: string, status: string, buka: string | null, tutup: string | null): Tugas => ({ id, node_id: "k1", status, opens_at: buka, closes_at: tutup, definition: null });
+      const baris = [t("tutup", "CLOSED", lalu, lalu), t("lewat", "OPEN", lalu, lalu), t("jalan", "OPEN", lalu, depan), t("selesai", "CLOSED", lalu, lalu),
+        t("pindah", "CLOSED", lalu, lalu), t("belum", "OPEN", nanti, null), t("kosong", "CLOSED", lalu, lalu)];
+      const sesi: Sesi[] = [
+        { assessment_assignment_id: "tutup", person_id: "a", status: "IN_PROGRESS" }, { assessment_assignment_id: "lewat", person_id: "a", status: "PAUSED" },
+        { assessment_assignment_id: "jalan", person_id: "a", status: "IN_PROGRESS" }, { assessment_assignment_id: "selesai", person_id: "a", status: "SUBMITTED" },
+        { assessment_assignment_id: "pindah", person_id: "z", status: "IN_PROGRESS" }, { assessment_assignment_id: "belum", person_id: "a", status: "CREATED" },
+      ];
+      const anggota = new Map([["k1", new Set(["a"])]]);
+      const ids = (f: typeof pilih) => f!(baris, sesi, T, anggota).map((x) => x.id).sort().join(",");
+      c.expect(ids(pilih) === "lewat,tutup", `pilihTertahan lists «${ids(pilih)}», expected «lewat,tutup» (closed or past its window, still holding an unfinished sitting of a learner now in the class)`);
+      c.expect(pilih!(baris, sesi, T, anggota).every((x) => x.keadaan === "CLOSED"), "a held row is not in its effective state CLOSED");
+      // Plant: every closed assignment is listed, with or without a held sitting
+      const semuaTutup = (b: Tugas[]) => b.filter((x) => x.status === "CLOSED" || (x.closes_at !== null && Date.parse(x.closes_at) <= T)).map((x) => ({ id: x.id, keadaan: "CLOSED" }));
+      c.expect(semuaTutup(baris).map((x) => x.id).sort().join(",") !== "lewat,tutup", "plant: listing every closed assignment is not caught");
+      // the page: the held rows join «Sedang berjalan», each opens its «Siapa» list and wears the existing held wording
+      const mengajar = sumber(repoRoot, "src/app/mengajar/page.tsx");
+      c.expect(/\bberjalanTertahan\(/.test(mengajar), "/mengajar does not read the closed assignments that hold a sitting (berjalanTertahan)");
+      c.expect(/atur\.meta\.ditahan_menunggu/.test(mengajar), "/mengajar does not mark a held row with the existing wording (atur.meta.ditahan_menunggu)");
+      c.expect(/tertahan\.map\(/.test(mengajar) && /siapa\?penugasan=\$\{/.test(mengajar), "/mengajar does not draw each held assignment as a row that opens its «Siapa» list");
+      const pj = sumber(repoRoot, "src/lib/pengajar.ts");
+      c.expect(/daftarPengerjaan\(/.test(pj.slice(pj.indexOf("export async function berjalanTertahan") >= 0 ? pj.indexOf("export async function berjalanTertahan") : 0))
+        && /FROZEN/.test(pj), "berjalanTertahan does not confirm a held sitting from daftar_pengerjaan (the one authority)");
+      return c.verdict("pilihTertahan executed (closed and past-window assignments with an unfinished sitting, nobody else) with a plant; /mengajar draws each as a «Siapa» row in «Sedang berjalan» with the held wording");
+    },
+  },
+  {
+    // Daisy (03:00Z): the route is understood, not only present. Each «Sedang berjalan» row says «{n} menunggu keputusan Anda» when
+    // that assessment holds a held sitting or a continue request nobody has allowed, from the list's own read (daftar_pengerjaan,
+    // the same read «Siapa» draws), and those rows come first. No learner and no id in the markup; menunggu_saya is untouched.
+    id: "ARD-A14",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = (await muat()) as Record<string, unknown> | null;
+      type B = { keadaan: string; murid_aktif: boolean; lanjut_diminta_pada: string | null; izin_berlaku_sampai: string | null };
+      const hitung = m?.hitungMenunggu as ((b: B[] | null) => number) | undefined;
+      const urut = m?.urutMenunggu as (<T>(x: T[], n: (y: T) => number) => T[]) | undefined;
+      if (!c.expect(typeof hitung === "function" && typeof urut === "function", "src/lib/menunggu.ts exports hitungMenunggu and urutMenunggu")) return c.verdict("");
+      const r = (keadaan: string, aktif: boolean, minta: string | null, izin: string | null): B => ({ keadaan, murid_aktif: aktif, lanjut_diminta_pada: minta, izin_berlaku_sampai: izin });
+      const T = "2027-01-20T09:00:00Z";
+      c.expect(hitung!([r("FROZEN", true, null, null), r("FROZEN", true, null, null)]) === 2, "two held sittings of learners in the class are not 2");
+      c.expect(hitung!([r("FROZEN", false, null, null)]) === 0, "a held sitting of a learner no longer active counts (menunggu_saya does not)");
+      c.expect(hitung!([r("OPEN", true, T, null)]) === 1, "a continue request nobody has allowed is not 1");
+      c.expect(hitung!([r("OPEN", true, T, "2027-01-20T10:00:00Z")]) === 0, "a continue request already allowed still counts");
+      c.expect(hitung!([r("OPEN", true, null, null), r("HANDED_IN", true, null, null)]) === 0, "an ordinary sitting counts");
+      c.expect(hitung!(null) === 0 && hitung!([]) === 0, "a list the database did not give, or an empty one, is not 0");
+      c.expect(hitung!([r("FROZEN", true, null, null), r("OPEN", true, T, null)]) === 2, "a held sitting and a continue request on one assessment do not sum to 2");
+      const rows = [{ i: "a", n: 0 }, { i: "b", n: 2 }, { i: "c", n: 0 }, { i: "d", n: 1 }];
+      c.expect(urut!(rows, (x) => x.n).map((x) => x.i).join("") === "bdac", "rows with something waiting do not come first in their own order (b d a c)");
+      // plant: ordering by count descending would put d before... a stable «waiting first» keeps b before d
+      c.expect(urut!(rows, (x) => x.n).map((x) => x.i).join("") !== "dbac", "plant: ordering by the count itself is not caught");
+      const pg = sumber(repoRoot, "src/app/mengajar/page.tsx");
+      c.expect(/hitungMenunggu\(/.test(pg) && /\bdaftarPengerjaan\(/.test(pg) && /urutMenunggu\(/.test(pg),
+        "/mengajar does not read each row's own list (daftarPengerjaan), count it (hitungMenunggu) and put the waiting rows first (urutMenunggu)");
+      c.expect(/mengajar\.berjalan\.menunggu/.test(pg), "/mengajar does not draw mengajar.berjalan.menunggu on a row");
+      c.expect(kata("mengajar.berjalan.menunggu", "id").includes("{n} menunggu keputusan Anda") && kata("mengajar.berjalan.menunggu", "en").includes("{n} waiting for your decision"),
+        `the marker's words are not Daisy's: ${kata("mengajar.berjalan.menunggu", "id")} / ${kata("mengajar.berjalan.menunggu", "en")}`);
+      return c.verdict("hitungMenunggu executed over held sittings and continue requests (counted as menunggu_saya counts them), urutMenunggu keeps waiting rows first in their order; /mengajar reads each row's own list, and the marker's words are Daisy's");
     },
   },
 ];

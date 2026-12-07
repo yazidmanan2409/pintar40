@@ -776,8 +776,17 @@ export async function berjalan(
   keadaan: string[] = ["OPEN"],
 ): Promise<Berjalan[]> {
   if (nodeIds.length === 0) return [];
-  const c = await db();
   const tersimpan = keadaan.includes("CLOSED") ? [...new Set([...keadaan, "OPEN"])] : keadaan;
+  const { buka, sesi, anggota } = await bacaTugas(nodeIds, tersimpan);
+  if (buka.length === 0) return [];
+  return pilihBerjalan(buka, sesi, keadaan, Date.now(), anggota);
+}
+
+/** The assignments of the nodes in the stored states, their sessions, and each class's roster now (the reads `berjalan` makes). */
+async function bacaTugas(nodeIds: string[], tersimpan: string[]): Promise<{
+  buka: BarisTugasAsesmen[]; sesi: BarisSesiAsesmen[]; anggota: Map<string, Set<string>> | undefined;
+}> {
+  const c = await db();
   const { data } = await c
     .from("assessment_assignments")
     .select("id, node_id, status, opens_at, closes_at, definition:assessment_definitions(title, mode, item_count, is_ad_hoc)")
@@ -785,7 +794,7 @@ export async function berjalan(
     .in("status", tersimpan);
 
   const buka = rows<BarisTugasAsesmen>(data);
-  if (buka.length === 0) return [];
+  if (buka.length === 0) return { buka, sesi: [], anggota: undefined };
 
   const [{ data: sesi }, roster] = await Promise.all([
     c
@@ -808,8 +817,47 @@ export async function berjalan(
       anggota.get(r.node_id)!.add(r.enrollment.person_id);
     }
   }
+  return { buka, sesi: rows<BarisSesiAsesmen>(sesi), anggota };
+}
 
-  return pilihBerjalan(buka, rows<BarisSesiAsesmen>(sesi), keadaan, Date.now(), anggota);
+/**
+ * AR-D (Sharon 02:55Z, Q1 option b): A HELD SITTING OUTLIVES ITS WINDOW. The scheduled closer skips a frozen sitting, so a
+ * sitting held by a lifted suspension is still the teacher's to resume or end after its assignment's window closed, and the
+ * teacher's count (menunggu_saya, «lepas») still holds it. «Sedang berjalan» lists the running assessments only, so a count
+ * with no route would stand there. THESE are the closed assignments (CLOSED, or OPEN past their window) that still hold an
+ * unfinished sitting of a learner now in the class: the closer ends every other unfinished sitting of a closed window, so what
+ * is left is the held ones. Pure over the rows already read; berjalanTertahan confirms each against the one authority.
+ */
+export function pilihTertahan(
+  baris: readonly BarisTugasAsesmen[],
+  sesi: readonly BarisSesiAsesmen[],
+  sekarang: number,
+  anggota?: ReadonlyMap<string, ReadonlySet<string>>,
+): Berjalan[] {
+  const belumSelesai = new Set<string>();
+  const simpulTugas = new Map(baris.map((b) => [b.id, b.node_id]));
+  for (const x of sesi) {
+    if (!["CREATED", "IN_PROGRESS", "PAUSED"].includes(x.status)) continue;
+    if (anggota && !anggota.get(simpulTugas.get(x.assessment_assignment_id) ?? "")?.has(x.person_id)) continue;
+    belumSelesai.add(x.assessment_assignment_id);
+  }
+  return pilihBerjalan(baris.filter((b) => belumSelesai.has(b.id)), sesi, ["CLOSED"], sekarang, anggota);
+}
+
+/**
+ * The closed assignments of these classes that still hold a sitting held by a lifted suspension (see pilihTertahan), each
+ * confirmed from daftar_pengerjaan (the one authority the «Siapa» list draws: FROZEN and the learner still active). Few: only a
+ * closed window that kept an unfinished sitting is asked.
+ */
+export async function berjalanTertahan(nodeIds: string[]): Promise<Berjalan[]> {
+  if (nodeIds.length === 0) return [];
+  const { buka, sesi, anggota } = await bacaTugas(nodeIds, ["OPEN", "CLOSED"]);
+  const calon = pilihTertahan(buka, sesi, Date.now(), anggota);
+  const sah = await Promise.all(calon.map(async (b) => {
+    const daftar = await daftarPengerjaan(b.nodeId, b.id);
+    return (daftar ?? []).some((r) => r.keadaan === "FROZEN" && r.murid_aktif) ? b : null;
+  }));
+  return sah.filter((b): b is Berjalan => b !== null);
 }
 
 /** CONTOH LAPORAN (approved 7 Nov): the class's one sealed Uji Penguasaan mark (src/lib/target-kelas.ts). */
