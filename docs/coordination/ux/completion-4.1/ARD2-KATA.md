@@ -108,3 +108,48 @@
 - `periksa-kata.py` with `ard2-harapan.json` (15 keys) against `hle.ts` at `63b91e6b6924dd00f66ad1031b4669325d5681b4` reads **SAMA 15, BEDA 0, BELUM 0**, ID and EN. `kata-terlarang` v3.3 (from that head) has 0 hits.
 - **What changed since `68ed3453`:** `hle.ts` is unchanged, and nothing under `src/` changed. The delta is main `735eb057` merged in (#54 and #55: `scripts/dev`, `package.json`, the grants migration and its tests), the migration count, and the build note.
 - **Still open:** my §2 presentation PASS is given only on Z-UX's walk of the frozen sha.
+
+## §2 presentation verdict on `63b91e6b` (Daisy, 7 Dec 2026, about 14:20Z)
+
+**ACCEPTED, presentation (words and screens), on `ar79/ar-d2` `63b91e6b6924dd00f66ad1031b4669325d5681b4` only.**
+
+**What I judged:** Z-UX's walk `45e084dd`, under `audit/79/tangkapan/63b91e6b/`.
+- **Validity:** the remote head was the same at the start and end of both runs. ID: 123 green, 0 red. EN: 120 green, 0 red.
+- **Evidence:**
+  - the `words_*` records in both languages;
+  - the PNGs of the grid at 1280, 390 and 320, and the red-first grid on main for comparison;
+  - the other pages from their `words_*` records, not their PNGs.
+- **Words:** `ard2-harapan.json` against `hle.ts` at this head, SAMA 15 of 15 in ID and EN.
+- **Banned words:**
+  - the EN run has 0 hits on every rendered page;
+  - the ID run has 18 hits, none on text this batch added;
+  - 12 are «target tercapai» in `metrik.kenaikan.arti`, outside that rule's key scope;
+  - 6 are the label «Peserta», which that rule retires in AR-G.
+- **Tokens:** none new. The batch's src delta touches no CSS file.
+
+**Against my list (all met):**
+1. A mixed cell says «Lebih dari satu tes», with no figure, no dash, no letter and no date. Its reading-aloud text «Lebih dari satu tes. Tidak ada angka.» is present.
+2. Below-minimum cells stay «—», and 8W reveals nothing. A dash adds no letter or date.
+3. A day sits under every figure: «selesai 7 Des 2026» / «finished 7 Dec 2026».
+4. «Tes A · versi 1», «Tes B · versi 2» and «Tes C · versi 1» follow the column order, so the two «versi 1» are told apart. The not-compared note is drawn once, after the row, and only in a row with different tests. Single-test rows get a date only.
+5. The unidentified topic is «Topik belum dapat ditentukan» with its basis line, one row per class in that class's column only, and no code in the grid.
+6. The school tail reads «3 tujuan pembelajaran lain belum ditampilkan karena masing-masing diuji dengan lebih dari satu tes …»; the precedence holds, with 7 below the minimum counted first.
+7. `/bukti` says «Bagian ini diuji …» and the class report «Topik ini diuji …», each for its own kind of row.
+8. At 390 and 320 the grid stacks per topic and reads cleanly, and no page scrolls sideways. Amber is not used.
+
+**Carried, none blocking AR-D2:**
+- **AR-H, named (OBSERVATION; layout, Pete's):** at 1280 a department with eight classes scrolls inside its card.
+  - On main's red-first capture the same columns are out of view, so this is not new.
+  - But in the new capture 8U, 8V and 8W are out of the default view, and the not-compared note is cut at the card edge in its second sentence, «Huruf tes hany…».
+  - I judged the mixed cell from the 390 and 320 captures and the words record, **not from a 1280 capture**.
+  - **Proposal:** the note wraps to the visible width, and the scrolling region shows it scrolls.
+- **O2 (the dean's `/pimpinan` list shows eight rows and no count):** this predates AR-D2. It reads true on its own, and `/dekan/ringkasan` counts the rest. Carried to AR-H, for Bob to place.
+- **O3 (the teacher's pages name the unidentified topic by its own name, «KL-3»):** accepted. On one class page, nothing is aligned across classes, and the teacher knows the objective by that name. The grid is where a code would mislead, and it hides it. **Naming is open for AR-G** (one fact, one name).
+- **O4 (no date or letter on `/bukti` figures in a single-test class):** no change. My kata puts dates and letters on the grid's figures only.
+
+**Not mine to rule; escalated to Bob and Sharon (O1):**
+- Class 8V's `/bukti` and class report draw «Pemahaman 83%» and «Kenaikan -17 poin», a mean over latest Mastery Checks on **two tests**, on the same page that says «jadi angkanya tidak digabung».
+- The screen contradicts itself (H-PRINSIP §4), and a words fix cannot make a combined figure uncombined.
+- Whether the owner's «pooling different tests into one percentage is prohibited» reaches this chapter-level figure is the owner's, through Bob and Sharon.
+- **PROPOSAL, only if they withhold it:** «Lebih dari satu tes. Bab ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.»
+- This acceptance does **not** cover O1.
