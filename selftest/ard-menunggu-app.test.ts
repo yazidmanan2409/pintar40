@@ -510,6 +510,15 @@ export const ardMenungguAppTests: SelfTest[] = [
       c.expect(/a\.pin-menunggu-tautan::after\s*\{[^}]*content:\s*["']›["']\s*\/\s*["']["']/.test(css), "the chevron has no alternative text (content: \"›\" / \"\"), so a screen reader announces it");
       c.expect(/\.pin-menunggu-kata\s*\{[^}]*text-decoration:\s*underline/.test(css), "the linked sentence is not underlined: a link by colour alone");
       c.expect(/#berjalan\s*\{[^}]*scroll-margin-top/.test(css), "#berjalan has no scroll-margin-top: the heading lands under the sticky header");
+      // Z-UX 05:26Z (red on 608d9389): at 320 px the sticky header wraps to two lines and is taller than the one-line margin, so the
+      // heading landed 11 px under it. Every anchor a menunggu row leads to carries the same three rules as .pin-koleksi: a base margin,
+      // the bar plus a gap below 1024 px, and two bars below 361 px. /pimpinan#pin-antre and #kesempatan had none at all.
+      for (const id of ["berjalan", "pin-antre", "kesempatan"]) {
+        const e = (id.replace(/[-]/g, "\\-"));
+        c.expect(new RegExp(`(?:^|\\})\\s*#${e}\\s*\\{[^}]*scroll-margin-top:\\s*var\\(--space-4\\)`, "m").test(css), `#${id} has no base scroll-margin-top`);
+        c.expect(new RegExp(`@media \\(max-width: 1023px\\) \\{ #${e} \\{ scroll-margin-top: calc\\(var\\(--shell-bar\\) \\+ var\\(--space-4\\)\\); \\} \\}`).test(css), `#${id} has no phone margin (bar plus gap)`);
+        c.expect(new RegExp(`@media \\(max-width: 360px\\) \\{ #${e} \\{ scroll-margin-top: calc\\(var\\(--shell-bar\\) \\+ var\\(--shell-bar\\)\\); \\} \\}`).test(css), `#${id} has no 320 px margin (two bars, the header wraps there)`);
+      }
       c.expect(/a\.pin-menunggu-tautan:focus-visible\s*\{[^}]*outline/.test(css), "the focus ring shows on the linked row (a.pin-menunggu-tautan:focus-visible)");
       c.expect(/a\.pin-menunggu-tautan\s*\{[^}]*overflow-wrap:\s*anywhere/.test(css) || /a\.pin-menunggu-tautan\s*\{[^}]*min-width:\s*0/.test(css), "the linked row wraps rather than overflows at 320 px");
       // plant: a chevron drawn by a second element beside the sentence would make two things to tab to or read
