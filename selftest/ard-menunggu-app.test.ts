@@ -515,6 +515,11 @@ export const ardMenungguAppTests: SelfTest[] = [
       // and two bars below 361 px (Bob 05:27Z: nothing else changes).
       c.expect(/@media \(max-width: 1023px\) \{ #berjalan \{ scroll-margin-top: calc\(var\(--shell-bar\) \+ var\(--space-4\)\); \} \}/.test(css), "#berjalan has no phone margin (bar plus gap)");
       c.expect(/@media \(max-width: 360px\) \{ #berjalan \{ scroll-margin-top: calc\(var\(--shell-bar\) \+ var\(--shell-bar\)\); \} \}/.test(css), "#berjalan has no 320 px margin (two bars: the header wraps there and the heading landed 11 px under it)");
+      // Daisy 05:38Z (owner-confirmed via Bob): a «Sedang berjalan» row now carries the «Lihat murid…» action and is a link, but .pin-list
+      // clips (overflow: hidden) and .pin-row had no focus rule, so the ring showed as a hairline. The ring is drawn INSIDE the row.
+      c.expect(/\.pin-list\s*\{[^}]*overflow:\s*hidden/.test(css), "premise: .pin-list still clips, which is why the ring must be drawn inside the row");
+      c.expect(/\.pin-row:focus-visible\s*\{[^}]*outline:\s*var\(--border-focus\)\s+solid\s+var\(--pintar-primary\)[^}]*outline-offset:\s*-2px/.test(css),
+        ".pin-row has no focus-visible rule drawn inside the row (outline-offset -2px): the ring is clipped to a hairline by .pin-list");
       c.expect(/a\.pin-menunggu-tautan:focus-visible\s*\{[^}]*outline/.test(css), "the focus ring shows on the linked row (a.pin-menunggu-tautan:focus-visible)");
       c.expect(/a\.pin-menunggu-tautan\s*\{[^}]*overflow-wrap:\s*anywhere/.test(css) || /a\.pin-menunggu-tautan\s*\{[^}]*min-width:\s*0/.test(css), "the linked row wraps rather than overflows at 320 px");
       // plant: a chevron drawn by a second element beside the sentence would make two things to tab to or read
