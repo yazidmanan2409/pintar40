@@ -1125,3 +1125,11 @@ Bob paces the work. The usage allowance is shared by every session.
   - Looks like: Pete.
   - Never: Sharon.
   - Built from: Second Eye, marked «belum ada» where the block would need new behaviour.
+
+### 7 Dec 03:33Z: Correction to the 03:25Z colour decisions
+
+Daisy found, and Bob checked on main (globals.css lines 137 and 148), that both colours already exist:
+- **Warm:** `--status-attention` #8A5F00. No new token. The decision is only its meaning inside the information blocks, «di bawah target»; existing uses are untouched and nothing is built.
+- **Information blue:** `--status-info` #3D5A80. A Studio reviewer's note may use it, with «Catatan» and a corner mark. «No information blue» is withdrawn; no new colour at all.
+
+Block pages reference token names, not hex values. A learner's unmet condition is drawn as a neutral ring with words, not in amber.
