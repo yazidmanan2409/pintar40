@@ -2349,3 +2349,10 @@ Full pace resumes on the owner's morning.
 - **Open:** how fixture class 8V got two definitions (a direct insert, or a product path). Z-UX is asked. If it is a product path, the case is a DEFECT by the owner's definition.
 - **AR-D3's build is unaffected:** it proceeds as approved, and Sharon's rows 1–5 JOIN stand.
 - **Lesson (Bob):** I relayed a builder's premise as fact before the security review. A premise that classifies risk goes to Sharon first, labelled as a hypothesis.
+
+### 7 Dec, 19:06Z · Owner unavailable tonight for approval prompts
+
+- **Owner:** an operation that needs his approval is left pending; the team proceeds with the next independent task and does not wait.
+- **Effect on acceptance: none.** A step that needs approval (for example a staging read) is not skipped and not replaced. The batch waits at that step.
+- **Bob's ruling on order:** if AR-D3 is ready except for its staging BEFORE read, it is held, not merged. A batch that changes no data or permission and needs no staging read (E1 first) may then freeze, pass and merge ahead of it. AR-D3 then merges main in, and Sharon and Daisy re-check that merge-only delta on the new frozen sha before its merge.
+- Pending approvals are listed in the morning report.
