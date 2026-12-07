@@ -120,3 +120,7 @@ Neither item is new 4.1 scope. Both go into the scripts/dev PR, which I review o
 **Verdict: the diff is MET.**
 
 **Not yet shown by a run.** No workflow run and no PR exists on this sha. A workflow change is proven only by running it, and results count only from the API. **Required before the owner merges:** one `audit-journeys` run dispatched on this exact sha (the workflow file at that ref), with job A's crawl green and the mail screens that need the sink («Lupa password», J2.18) still reaching it. I read that run from the API and then say so. If the head moves, I read the new delta.
+
+## Mailpit branch journeys run 47881453625 (a9b7db0c), read 18:42Z
+**Conclusion: `cancelled`** (job B cancelled 18:40:09Z during «Walk Gladys's path», which began 18:11:21Z, about 29 min in; job A success 18:14:31Z). A cancelled run is no evidence: **no word on the branch yet; a run to its conclusion on this exact sha is still required.** I do not know who or what cancelled it: the workflow's concurrency group is per ref with cancel-in-progress, and no newer journeys run was listed at 18:42Z.
+**Correction to my 18:15Z message:** I called job B «stalled» from its start time alone. Bob read the step times and showed the walk normally takes about 32 min. My call was premature; I should have read the steps first.
