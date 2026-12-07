@@ -7,7 +7,9 @@
 #
 #   INFRA disk     free space below the minimum (SIAP_DISK_MIN_GB, default 10) on the checkout or the temp folder
 #   INFRA runtime  the container runtime (dockerd/containerd) is dead and did not come back
-#   INFRA image    an image in scripts/dev/images.lock is missing or has another digest, and could not be pulled
+#   INFRA image    an image in scripts/dev/images.lock is missing or has another digest, and could not be pulled; or a
+#                  pull reference is not pinned by digest (Sharon C2); or a running stack container's image carries no
+#                  digest of the lock for its repository (Sharon C3)
 #   INFRA registry the registry refused the pull (rate limit, 429), after retries with backoff
 #   INFRA stack    the stack would not start, or the database, Auth or Mailpit did not become healthy
 #   INFRA port     the app port (default 3999) is held, by something that is not a leaked app server
@@ -26,7 +28,7 @@
 #   scripts/dev/siap.sh --denyut        the heartbeat during a run: disk, runtime, database. Never recovers
 #                                       (a run whose machine failed under it is VOID, not repaired mid-way)
 #
-# Order: disk, runtime, images, stack, migrations (if SIAP_APP_DIR), port (or app with --app), output (if SIAP_KELUAR). Each line it prints is `siap: <check> <ok|pulih|…>`; the last line is
+# Order: disk, runtime, images, stack, digests of what runs, migrations (if SIAP_APP_DIR), port (or app with --app), output (if SIAP_KELUAR). Each line it prints is `siap: <check> <ok|pulih|…>`; the last line is
 # READY or INFRA. It never prints a key, a token or `supabase status` output.
 #
 # Scope (N-3): a single-user sandbox (the builder's or a session container). A leaked app server is stopped only when
@@ -35,6 +37,14 @@
 # Environment: SIAP_DISK_MIN_GB, SIAP_PORT (3999), SIAP_DB_URL (the local stack's), SIAP_LOG_DIR (where dockerd's log
 # goes; default $TMPDIR/pintar-siap-log), SIAP_PULL_TRIES (4), SIAP_PULL_WAIT (5: seconds, tripled per retry),
 # SIAP_HEALTH_WAIT (120 s).
+# Pulls (Sharon ENV-GHCR-HOSTS C2, ea54e6c6): every pull siap makes is <registry/><repo>@<the lock's digest>, never a
+# tag; one that is not is refused (INFRA image). Docker Hub first; after a registry refusal, the same digest from
+# ghcr.io/<repo>. A digest ghcr does not serve fails closed (INFRA image); there is no tag fallback anywhere.
+# What runs (C3): after the stack is healthy, each running stack container (supabase_*, mailpit) is checked: its image
+# must carry the lock's digest for its repository (registry host ignored), one line each (`siap: digest <name> ok …`).
+# PLANTS, for the red-first proof only, never on an evidence run: SIAP_TANAM=tag makes the first pull a tag reference
+# (it must be refused); SIAP_TANAM=asing makes the lock's digest for the first checked container a foreign one (it
+# must be flagged).
 # Incidents (Bob 7 Dec 01:08Z): finding the runtime or the stack down writes $SIAP_LOG_DIR/kejadian-<UTC>-<what>.txt
 # before anything is recovered (see «incident capture» below).
 # ---------------------------------------------------------------------------
@@ -254,12 +264,27 @@ cek_runtime() {
 punya_digest() { # <ref> <digest>: the local image carries that repository digest
   docker image inspect "$1" --format '{{range .RepoDigests}}{{println .}}{{end}}' 2>/dev/null | grep -q "@$2\$"
 }
-tarik() { # <ref> <digest>: pull by digest with backoff, then tag; prints the cause on failure
-  local ref="$1" dg="$2" repo="${1%:*}" n=1 w="$WAIT0" out
+REGISTRY_REFUSED='toomanyrequests|429 Too Many Requests|rate limit|Data limit exceeded|failed to pull docker image from all registries|request blocked: no rule allows host|agent proxy: no rule or network setting allows this host'
+dipin() { # <ref>: in the PARENT shell, refuses (INFRA image, exit 3) a pull not pinned by a sha256 digest (C2)
+  [[ "$1" =~ @sha256:[0-9a-f]{64}$ ]] || infra image "refused a pull not pinned by digest: $1 (only <repo>@sha256:<64 hex> is pulled)"
+}
+tarik_satu() { timeout 600 docker pull -q "$1" 2>&1; }   # call only after dipin
+tarik() { # <ref> <digest>: pull by digest (Docker Hub, then ghcr.io) with backoff, then tag; prints the cause on failure
+  local ref="$1" dg="$2" repo="${1%:*}" n=1 w="$WAIT0" out src
+  local hub="$repo@$dg" gh="ghcr.io/$repo@$dg"
+  [ "${SIAP_TANAM:-}" = tag ] && { say "PLANT tag: a tag-only pull of $ref"; hub="$ref"; }
   while :; do
-    out="$(timeout 600 docker pull -q "$repo@$dg" 2>&1)" && { docker tag "$repo@$dg" "$ref" >/dev/null 2>&1; return 0; }
-    if echo "$out" | grep -qiE 'toomanyrequests|429 Too Many Requests|rate limit|Data limit exceeded|failed to pull docker image from all registries|request blocked: no rule allows host|agent proxy: no rule or network setting allows this host'; then kind=registry; else kind=image; fi
+    dipin "$hub"; src="$hub"; out="$(tarik_satu "$hub")"
+    if [ $? -ne 0 ] && echo "$out" | grep -qiE "$REGISTRY_REFUSED"; then
+      say "image $ref: Docker Hub refused ($(echo "$out" | tail -1 | cut -c1-160)); trying $gh"
+      dipin "$gh"; src="$gh"; out="$(tarik_satu "$gh")"
+    fi
+    if docker image inspect "$src" >/dev/null 2>&1 && punya_digest "$src" "$dg"; then
+      docker tag "$src" "$ref" >/dev/null 2>&1; say "image $ref pulled from ${src%%@*}@${dg:0:19}…"; return 0
+    fi
+    if echo "$out" | grep -qiE "$REGISTRY_REFUSED"; then kind=registry; else kind=image; fi
     say "image $ref: pull $n/$TRIES failed ($kind: $(echo "$out" | tail -1 | cut -c1-300))"
+    # a digest the registry does not serve («manifest unknown», «not found») fails closed: no tag is ever tried
     [ "$n" -ge "$TRIES" ] && { echo "$kind" > "$LOGDIR/pull-cause"; return 1; }
     sleep "$w"; w=$((w * 3)); n=$((n + 1))
   done
@@ -322,6 +347,32 @@ cek_stack() {
     auth_ok || infra stack "Auth did not become healthy within ${HEALTH_WAIT} s"
     infra stack "Mailpit did not become healthy within ${HEALTH_WAIT} s"; }
   say "stack pulih (database, Auth, Mailpit healthy)"
+}
+
+# ---- what runs (Sharon C3) ------------------------------------------------------------------------------------
+cek_digest_jalan() {
+  local name img ids repo dg n=0 bad="" tanam="${SIAP_TANAM:-}"
+  while read -r name img; do
+    [ -n "$name" ] || continue
+    repo="${img%%@*}"; repo="${repo%:*}"
+    case "${repo%%/*}" in *.*) repo="${repo#*/}" ;; esac       # registry host ignored (ghcr.io, public.ecr.aws, docker.io)
+    dg="$(awk -v r="$repo" '$1 ~ /^#/ {next} { x = $1; sub(/:[^:\/]*$/, "", x); if (x == r) { print $2; exit } }' "$LOCK")"
+    if [ "$tanam" = asing ] && [ -n "$dg" ]; then
+      say "PLANT asing: the lock's digest for $name taken as a foreign one"; dg="sha256:$(printf '0%.0s' $(seq 64))"; tanam=""
+    fi
+    ids="$(docker image inspect "$(docker inspect -f '{{.Image}}' "$name")" --format '{{range .RepoDigests}}{{println .}}{{end}}' 2>/dev/null)"
+    if [ -z "$dg" ]; then
+      say "digest $name FOREIGN ($img: its repository $repo is not in images.lock)"; bad="$bad $name"
+    elif echo "$ids" | grep -q "@$dg\$"; then
+      say "digest $name ok ($repo@${dg:0:19}…)"
+    else
+      say "digest $name FOREIGN ($img carries $(echo "$ids" | sed -n 's/.*@//p' | head -1 | cut -c1-19)…, the lock pins ${dg:0:19}…)"; bad="$bad $name"
+    fi
+    n=$((n + 1))
+  done < <(docker ps --format '{{.Names}} {{.Image}}' | grep -E '^(supabase_[A-Za-z0-9_-]+|mailpit) ')
+  [ "$n" -gt 0 ] || infra stack "no running stack container to check"
+  [ -z "$bad" ] || infra image "running stack container(s) not on the lock's digests:$bad"
+  say "digests ok ($n running stack containers on the lock's digests)"
 }
 
 # ---- port -------------------------------------------------------------------------------------------------------
@@ -395,8 +446,8 @@ if [ "$MODE" = heartbeat ]; then
   exit 0
 fi
 if [ "$APP_DIHARAP" = 1 ]; then
-  cek_disk; cek_runtime; cek_images; cek_stack; cek_migrasi; cek_app; cek_keluar
+  cek_disk; cek_runtime; cek_images; cek_stack; cek_digest_jalan; cek_migrasi; cek_app; cek_keluar
 else
-  cek_disk; cek_runtime; cek_images; cek_stack; cek_migrasi; cek_port; cek_keluar
+  cek_disk; cek_runtime; cek_images; cek_stack; cek_digest_jalan; cek_migrasi; cek_port; cek_keluar
 fi
 echo READY
