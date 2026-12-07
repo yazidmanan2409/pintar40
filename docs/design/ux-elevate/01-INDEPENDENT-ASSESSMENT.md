@@ -35,7 +35,7 @@ PINTAR is honest, careful and calm, and it says so in sentences. Almost nothing 
 
 **2 · The product explains itself more than it shows.** Nearly every page opens with a sentence defending a policy: «PINTAR tidak menandai kelas sebagai milik seseorang…», «Bukan peringkat, bukan penilaian, dan tidak menyebut sebabnya…», «Menyediakan materi tidak sama dengan menerbitkannya…». Each is true and well meant. Together they make the page read as a disclaimer, and they push the content down.
 
-**3 · Absence of evidence is shown at full size, many times.** A class with one result shows five cards that each say «Belum ada bukti yang memenuhi syarat untuk angka ini». The printable class report runs seven lettered sections that are nearly all empty. PINTAR's most distinctive trait, declining to conclude too early, appears as repetition instead of as one designed, recognisable state.
+**3 · Absence of evidence is shown at full size, many times.** On the build I walked, a class with one result shows five cards that each say «Belum ada bukti yang memenuhi syarat untuk angka ini». The printable class report runs seven lettered sections that are nearly all empty. PINTAR's most distinctive trait, declining to conclude too early, appears as repetition instead of as one designed, recognisable state.
 
 **4 · The same thing appears in several places, drawn differently.**
 - A learner's chapter appears twice on the home page, and the reading map is repeated on the chapter page.
@@ -55,7 +55,7 @@ PINTAR is honest, careful and calm, and it says so in sentences. Almost nothing 
 
 *What I saw, exactly:* Sinta Maharani, class 8B at SMP Sintetis Cendekia, «Persamaan Linear Satu Variabel», «Kesempatan ke-1», 5 of 6 with the must-be-right question missed. Her school's limit is one attempt, so she had none left: this is the product's honest end state, not a fault. I did not walk a learner who still had attempts; Daisy confirms that such a learner sees the offer («Kesempatan ke-n dari {batas} dapat dikerjakan», «Mulai»). The open question is one of words and feeling, which Daisy owns: «Selesai» beside «Belum lulus» reads as finished, at the moment the learner most needs to know what happens next.
 
-**10 · Small frictions.** The mastery test needs three actions per question (choose, «Simpan jawaban ini», «Berikutnya») where the first assessment needs one; «Sisa waktu 179 hari» is shown as a timer; the sign-in page puts four paragraphs of exceptions under the button and offers the class card, the youngest users' door, last and smallest; every class row in the structure editor carries a red «Nonaktifkan».
+**10 · Small frictions.** The mastery test needs three actions per question (choose, «Simpan jawaban ini», «Berikutnya») where the first assessment needs one; the sign-in page puts four paragraphs of exceptions under the button and offers the class card, the youngest users' door, last and smallest; every class row in the structure editor carries a red «Nonaktifkan».
 
 ### What I think this adds up to
 
@@ -69,3 +69,17 @@ The foundations are right and should not be disturbed: the evidence rules, the r
 - let the result, the certificate and the first screen be the most carefully made moments.
 
 Part 2 sets out the proposed design language. Part 3 shows it.
+
+---
+
+### Corrections after review (7 December)
+
+I wrote the assessment above before speaking with anyone, and I have left it as written apart from the items below.
+
+| Item | Correction | From |
+|---|---|---|
+| The learner who did not pass (point 9) | Rewritten above: the attempt limit had been used, so it is the honest end state, and a learner with attempts left sees an offer. | Daisy |
+| «Sisa waktu 179 hari» | Removed. It is the test world's long window, not a product fault. | Daisy |
+| Repeated «belum cukup bukti» (point 3) | The single-lead design already exists (4.0 C1). What I saw is the build I walked; my proposal is the same idea, drawn. | Daisy |
+| «Anda» to a grade 4 child (point 8) | Already decided: «kamu» for primary learners, not yet built. | Daisy |
+| The plum band on the certificate | Deliberate. It is a ceremony colour that follows the course and stays separate from the teal interface. | Daisy |

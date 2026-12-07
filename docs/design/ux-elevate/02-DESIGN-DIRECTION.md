@@ -1,7 +1,7 @@
 # PINTAR · Elevating the Human Experience
 ## 2 · Proposed design language · 3 · Concepts · 4 · What to do first
 
-**Status:** first draft, 7 December 2026. Recommendations and visual concepts only. No product code, database or deployment was touched. Every name and number in the images is invented.
+**Status:** second draft, 7 December 2026, revised after Daisy's review and Sharon's recommendations (passed on by Bob). Recommendations and visual concepts only. No product code, database or deployment was touched. Every name and number in the images is invented.
 
 **Read with:** `01-INDEPENDENT-ASSESSMENT.md` (what I found). The images are in `konsep/`, with their HTML sources beside them.
 
@@ -55,23 +55,30 @@ The learner's question screen is deliberately not redrawn. It is the best screen
 
 Items 1, 2 and 3 are small and would change how PINTAR feels more than anything else.
 
-## Open points, for the people who own them
+## What changed after review
 
-I have drawn conservative positions and decided none of these.
-
-| Point | Where it shows | For |
+| Point | What the reviewers said | What I changed |
 |---|---|---|
-| The class dot strip (one unnamed dot per learner) against «tidak dibandingkan, bukan peringkat». It follows the strip already in Ringkasan Kelas. | Concepts 02, 03 | Sharon, through Bob |
-| A learner who has not passed and has no attempt left sees «Selesai» and «Tidak ada lagi yang menunggu». This is the honest end state (the school's limit was used), so the question is wording. I drew «Kesempatan mengulang diatur guru sesuai aturan sekolah». A learner with attempts left already sees an offer and «Mulai», which my concept should also show. | Concept 01, screen 4 | Daisy (wording) |
-| Names on the printed class page follow today's access rule for «Murid yang perlu penguatan». | Concept 03 | Sharon, through Bob |
-| Per-question views are not redrawn; any future drawing shows only what that role sees today. | Not drawn | Sharon, through Bob |
-| «Anda» for primary learners; the plum band on the certificate; one result vocabulary. | Wording throughout | Daisy |
-| A card-account learner who passes finds no certificate and no reason. I drew a reason; whether it is true as worded needs checking. | Concept 01, screen 3 | Bob, Daisy |
+| Names on a printed class page | Only the «Murid yang perlu penguatan» list may carry names, only for the class's own teacher, and only on a recorded print with the printer's name, a reference and a line that the sheet is the teacher's own. "Below target" is a count. No names on a leader's print. (Sharon) | Concept 03 redrawn to exactly this. The plain browser print stays as it is today and carries no names. |
+| The unnamed dot strip | Consistent with «bukan peringkat» if each dot is position and band colour only, never ordered as a list, drawn only where the class minimum is met, never on a leader's page, and described as the spread of the class. (Sharon) | Wording and notes changed on concepts 02 and 03 and the language sheet. |
+| The suggestion card | It named "7 learners below target", a wider group than today's named list. | Now refers to the «Perlu penguatan» band and opens that existing list. |
+| A learner who has not passed | A retake within the limit is already offered with «Mulai»; no retake button after a pass. (Daisy) | Concept 01, screen 4 now shows «Kesempatan ke-2 dari 3 dapat dikerjakan» and «Mulai» directly under the reading step. |
+| Voice for primary learners | «kamu», already decided, one register per page. (Daisy) | The primary learner's screens use «kamu». |
+| Policy sentences | «Bukan peringkat… PINTAR tidak tahu sebabnya» must stay beside any list of names, short. The class-assignment sentence can move. The publishing fact belongs beside its control. (Daisy) | Language sheet and concepts say this instead of "move them all to the foot". |
+| Result words | «Lulus» / «Belum lulus» only; «Selesai · Lulus» / «Selesai · Belum lulus» on the chapter card. (Daisy) | Used as given. |
+| Certificate | The plum band is deliberate and separate from the interface. (Daisy) | Added to "never" on the language sheet. I no longer propose redrawing the certificate's colour. |
+
+## Still open
+
+| Point | For |
+|---|---|
+| Whether each withheld figure must be named individually inside the single «belum cukup bukti» state. Daisy's view: one compact list inside the one state. | Sharon, through Bob |
+| A card-account learner who passes finds no certificate and no reason. I drew a reason; whether it is true as worded needs checking. | Bob, Daisy |
+| Daisy will judge the concepts for wording and accessibility first, then layout. | Daisy |
 
 **On my 2 December mock-ups:** the Pemetaan Awal to Uji Penguasaan line and the «+34 poin» are withdrawn; the two assessments use different questions and must not be joined. Evaluative sentences about one learner are withdrawn. Bantuan, Laporkan masalah, ID/EN and Keluar are present in every frame here.
 
 ## Not yet done
 
-- Daisy's review of the assessment and these concepts is requested and pending. This draft will be revised after it.
-- Leaders, administrators, Studio and the certificate are assessed in part 1 but not redrawn. I would draw the head of school's first page («Kesiapan bukti» as the opening picture) and the certificate next, if this direction is approved.
+- Leaders, administrators, Studio and the certificate are assessed in part 1 but not redrawn. I would draw the head of school's first page next («Kesiapan bukti» as the opening picture, with no dot strip and no names), if this direction is approved.
 - Widths below 390px and English were not drawn.
