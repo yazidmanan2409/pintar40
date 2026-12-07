@@ -2423,3 +2423,9 @@ Full pace resumes on the owner's morning.
 - Whole-envelope fingerprints: chapter `6aaf2c835114950aeb23ab2feea5b0d2`, comprehension `e854109060e4abd88a44a2dcdb54284e`, class net gain `7cd1837e10a8c30d2e6acd461975af7c`, school net gain `a6be54292f03534be7edbf11333fb4f6`.
 - Grants on the four calculators: anon false, authenticated false, service_role true.
 - **Expected AFTER:** 326 applied; the four figure fingerprints unchanged and 0 withheld (staging holds no mixed cell); grants all false, service_role included. If staging is unchanged at merge time (applied still 325, same latest), this read stands as the BEFORE.
+
+### 7 Dec, 22:2xZ · Owner decisions
+
+- **Key-correction rule: ADD.** A confirmed answer-key correction moves only assignments whose learners have not started; started classes finish on the old key. New unit **KC1**, after AR-D3, one root cause (no not-started check in `tegaskan_koreksi_kunci`/`koreksi_kunci_pindah`), its own red test from Z-UX's P4 chain.
+- **Cross-chapter class averages: keep as is for 4.1.** No calculation rule added; revisit after 4.1.
+- **Mailpit workflow (a9b7db0c, run 47894084834, Sharon MET): the owner authorised Bob to merge.** The merge call was refused by this session's permission check, so it stays with the owner (or a permission rule) to perform.
