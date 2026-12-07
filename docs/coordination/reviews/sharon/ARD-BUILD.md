@@ -1,0 +1,39 @@
+# AR-D build review: «Menunggu Anda» (menunggu_saya)
+
+Sharon, 2026-12-07 ~02:50Z. Read-only. Head reviewed: ar79/ar-d c95ab6f0cb4c852cd67c58e1bde2f188ad62ca20 (base main 2fb7a377). Conditions: ARD-PREREVIEW-CONDITIONS.md (D-1..D-6, (a)–(d)).
+Migration 20270129100000_waiting_for_you_is_one_count_of_every_decision_a_person_owns.sql, 161 lines, sha256 recomputed from the pushed blob: ea211a4fa97a63bede6d16b49dbe302b4eb5e29651e5e16035dbb1f460144daa (matches the builder's).
+
+## Verdict: MET IN CODE, with one required fix (R-1) and CI not yet run
+
+Required: ci green on the head after R-1. There is no PR and no run on c95ab6f0 (API: 0 workflow runs, 0 check runs), so I count nothing as run. The builder's local figures (1481 passed, 3 failed; tsc clean; eslint 0 errors) are the builder's word, in local evidence only. Of the 3 failures, DR-S14 and DR-D02 need storage; L1F4-K05 is the builder's local fixture. CI on a fresh database decides all three; I will read it from the API.
+
+## Each kind against the predicate that authorises its act (read from the restated definitions, not from the comments)
+
+| Kind | Act and its guard | Body | Read |
+|---|---|---|---|
+| lepas | `pengerjaan_ditahan_periksa`; daftar_pengerjaan FROZEN with `murid_aktif`, professional excluded | frozen, not suspended learner, not professional, `boleh_atas_sesi(..., CAN_MANAGE_SITTINGS)`, latest sitting per learner, assessment and place | equal, same ordering key as daftar_pengerjaan's lateral |
+| lanjut | `izinkan_lanjut`: boleh_atas_sesi CAN_MANAGE_SITTINGS, mode POST_TEST, open | open, POST_TEST, requested, not frozen, not protected, not past its shifted deadline, no permission in force, not professional | equal to daftar_pengerjaan OPEN with a request and no permission |
+| ulang | `putuskan_percobaan`: boleh_putuskan_percobaan, never requester or learner, refused after a pass | PENDING, same helper, both exclusions, `lulus_berlaku` left out | equal to percobaan_antrean minus the caller's own rows, which the screen shows but the caller cannot decide |
+| keputusan | `advance_management_decision`: management_scope_over_node; CR-76 referrer excluded | state not DECIDED, same helper, own integrity referral left out | equal |
+| koreksi | `tegaskan_koreksi_kunci`: koreksi_penegas, not own proposal, proposer still allowed | all three | equal |
+| integritas | `record_integrity_review`: boleh_atas_sesi CAN_REVIEW_INTEGRITY; professional only for the platform admin | same helper and the same professional rule, undecided | equal to integrity_signals_awaiting_review, without its 200-row cap (the count is the more truthful) |
+
+Conditions: (a) `lingkup` is the school's name only when everything counted is in one school, and every row counted is on the caller's own authority; every source table's institution_id is not null, so the one-school test cannot be fooled by a missing school. The app never draws `lingkup` or `tertua`. MET. (b) registry: one STAFF row, its note names each kind's predicate. MET. (c) counts only (no name, reason, id), columns jenis/n/tertua/lingkup, no parameter. MET. (d) kind C excludes `lulus_berlaku`, with a case and a plant. MET.
+Grants: revoked from public, anon, authenticated and service_role, granted to authenticated, asserted in the DO block. 319-S1: `berlaku_murid_kelas` revoked from service_role, granted to authenticated, asserted; its callers (src/lib/pengajar.ts) use the signed-in client. The three older functions are untouched, as agreed. The working context is not read (D-127, fable22.sql:463 unchanged). The app reads through `supabaseServer`, never the service client, and a failed reading draws nothing rather than «nothing waits».
+Classes: A2A-T for «counts continue requests through pengerjaan_tenggat_efektif» and PEMBACA_STAF for the pending-correction count are correct; I confirm both. One small gap in the comment: it names key_corrections only, while the body also reads attempt_requests, management_decisions and integrity_signals; it returns counts only in every case. Not blocking.
+
+## R-1 (required): the /pimpinan headline sums kinds the block does not draw
+
+`src/app/pimpinan/page.tsx`: the headline counts `jumlah(tungguAnda)` over every kind, but the block beside it is drawn for `["ulang", "keputusan", "koreksi", "integritas"]` only. A head of department holds CAN_MANAGE_SITTINGS (20270114100000:1141), so a held sitting or a continue request in their classes adds to the headline («3 decisions waiting») while the list shows two lines. The count then says more than the page lets them act on. Counts only, no leak, but it is the very fault AR-D exists to remove (a number and a list that disagree).
+Fix: pass the same four kinds to `jumlah(...)` (or draw all six on that page, with links). The test at ard-menunggu-app: `jumlah\(\s*tungguAnda` pins only that the sum is used; make it pin the kinds too, red first, and keep the sum-over-every-kind unit case.
+Could reasonably have been anticipated: yes. My D-3 asked that each surface's number equal the lines it draws; the headline was the one place with a free choice of kinds.
+
+## Observations (not blocking)
+
+- O-ARD-1: no plant on the `koreksi_pemilik(proposer)` clause (a lapsed proposer's correction is not countable) or on `r.person_id <> v_me` in ulang. Both are correct in the body; a plant each would keep them so.
+- O-ARD-2: `keputusan-tempat` is guarded by the all-schools plant in ARD-D05 rather than a D01 plant; I read D05 and it covers it.
+- Sweep of the three older functions stays separate (HARDENING-SERVICE-ROLE-SWEEP.md).
+
+## What I will read when the fix and CI arrive
+
+New head and the migration blob's sha256 (unchanged unless the migration moves); the changed lines of `pimpinan/page.tsx` and its test, red first on c95ab6f0; the `ci` and staging runs from the API, conclusions only. Merge and staging are not mine.
