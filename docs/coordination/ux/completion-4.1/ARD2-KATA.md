@@ -1,6 +1,6 @@
 # AR-D2: words for the /pimpinan class × topic grid, option A (Daisy, 7 Dec 2026; revised after Sharon's review)
 
-**Status:** v2, for the builder and Bob. v1 (3aa750d9) was reviewed by Sharon (`docs/coordination/reviews/sharon/CLASS-GRID-VERSION-RESPONSE.md`, 6a0f985a): accepted with five changes, all taken below. AR-D acceptance stays first.
+**Status:** v2, ACCEPTED by Sharon (04:18Z), for the builder and Bob. v1 (3aa750d9) was reviewed by Sharon (`docs/coordination/reviews/sharon/CLASS-GRID-VERSION-RESPONSE.md`, 6a0f985a): accepted with five changes, all taken below. AR-D acceptance stays first.
 **Source of the facts:** the AR-D builder's read-only finding (03:57Z) and Sharon's response. Nothing here asks for behaviour beyond option A and her five changes.
 **Rule for every line:** one fact, one phrase; the grid already says what a cell is (`laporan.kisi.arti`). Every line below is **new (AR-D2)**: no existing key says it; each needs an ID and an EN string, and `alat/periksa-kata.py` runs on the final strings in both languages before they ship (I write `ard2-harapan.json` once the builder names the keys).
 
@@ -27,7 +27,7 @@
 ## Precedence (Sharon 5): what may and may not show
 
 - A cell **below the minimum is the existing dash**, whether or not more than one test stands behind it. «Lebih dari satu tes» is drawn **only at or above the minimum**: otherwise a cell of one to four learners would reveal that they sat different tests.
-- **A dash cell contributes nothing** to the row: no letter, no version, no date, and it is **not counted** when deciding whether the row has «more than one test or version». Otherwise line 4 would appear because of a cell the reader may not see into. (Whether a withheld «Lebih dari satu tes» cell counts toward line 4 is Sharon's and Second Eye's call; the words work either way.)
+- **A dash cell contributes nothing** to the row: no letter, no version, no date, and it is **not counted** when deciding whether the row has «more than one test or version». Otherwise line 4 would appear because of a cell the reader may not see into. **A withheld «Lebih dari satu tes» cell does not count either (Sharon, 04:18Z):** line 4 and the letters speak only of the row's figured cells (those that carry a test key). Three classes, two figured on one test and one withheld: no row line, no letters.
 - No class-wide date, version or test total anywhere.
 
 ## Reads aloud as
