@@ -1540,3 +1540,18 @@ Full pace resumes on the owner's morning.
 - **Verdict:** claude/audit-79-world 42e4c2c8 meets C2 (lock-digest pulls with a same-digest ghcr fallback, failing closed) and C3 (each running container checked against the lock). Recorded at a39101d3.
 - **What it permits:** local db results whose siap log shows «digests ok» may be cited as evidence on the pinned stack, with the log attached. They never stand in for ci (§3).
 - **Placement (Bob):** the change reaches main in its own scripts/dev PR, after #54 merges, since both touch scripts/dev. Sharon reviews it then. It joins the walk-guard changes (exit 4, AUDIT_BRANCH) in one PR if they are ready together.
+
+### 7 Dec 09:25Z: Owner direction: safeguards first, then AR-D2; no further scope
+
+- **Owner's words:** «Bob is right to complete PRs #54 and #55 before renewing himself. Once these safeguards are merged, we can proceed with AR-D2 and assess whether they materially reduce rework. No further scope additions. Let's return the team's attention to completing 4.1.»
+- **The owner names three gains:**
+  - knowledge continuity;
+  - release reliability: preflight catches failures before ci;
+  - evidence integrity: acceptance on the exact version and the pinned database.
+- **How rework is assessed** (Bob): AR-D2 is compared against AR-D on the same four counts, taken from the record and the API:
+  - pushes after the first freeze;
+  - ci reds on the PR;
+  - walks rejected as STALE or VOID;
+  - review rounds before FINAL.
+  The comparison is reported when AR-D2 closes. No new tooling is built for it.
+- **Scope:** the siap.sh and walk-guard PR is already-approved work, not an addition. Nothing else enters 4.1.
