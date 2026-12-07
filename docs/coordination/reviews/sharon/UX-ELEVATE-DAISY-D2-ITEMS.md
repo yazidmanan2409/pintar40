@@ -24,3 +24,11 @@ Not drawn yet, so no verdict. Rules to draw by, so Pete does not have to redraw:
 1. The page is seen before sign-in, by anyone. No label or text may vary with an identifier typed, tell whether an account exists, is closed or is pending, or count anything. The existing texts, which I reviewed for that, keep their full wording one tap away; a shorter label may only point to them, never restate a status as a fact about the reader.
 2. Labels name the situation the person is in («Lupa kata sandi atau PIN», «Akun saya belum aktif», «Akun saya ditutup»), not a state of any account; each opens its own text, and what that text may say is what it says today.
 3. I review the drawn page and the three labels against the existing texts before they are settled; a changed word in a text that touches confidentiality comes to me.
+
+---
+
+## Read at 1cd5e0a6 (Pete's applied version), 2026-12-07 ~03:25Z
+- **(a)** The count on the print, names only in section E on the recorded print: as ruled. MET.
+- **(b)** Tag «usulan, belum ada», basis line with count and population, version, date, the rule that makes it appear and «Anda yang memutuskan», no «Lewati»: as ruled. One correction: «Uji Penguasaan versi 1.0.0» invents a format; the version a sitting is taken on is `assessment_definitions.version`, an integer. The line must print the real value, not a semantic version. MET with that correction.
+- **(c)** Concept 01 screen 1: three static situation rows («Lupa … atau PIN», «Akun saya belum aktif», «Akun saya ditutup»), each opening its existing text unchanged, nothing varying with a typed identifier or showing an account's state. Permissions and confidentiality: MET. Wording: the product's own word is «password» («Lupa password?», masuk.dibuka_kembali_baru), so the label should read «Lupa password atau PIN»; Daisy's call, not mine. The drawn rows are only the labels; the texts behind them are unchanged and I review any changed word before it is settled.
+- **Comparable cells:** headers state how many sat and the span of the sittings; the shared target stated once and moved into each header if targets differ; the new read-side field named for my review before it is built. Consistent with COMPARABLE-CELLS-RULE.md.
