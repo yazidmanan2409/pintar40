@@ -1665,3 +1665,17 @@ Full pace resumes on the owner's morning.
 - **Rework count, #55:** 2 head moves after the freeze (the count pin, then the main update) and 3 run cycles.
 - **Lesson (OBSERVATION):** when two frozen PRs merge one after the other, the second always needs a main update and fresh runs. Next time, freeze the second only after the first merges, or accept the extra cycle knowingly.
 - **Owner informed** in today's report.
+
+### 7 Dec 10:10Z: Owner: AR-D2 acceptance needs both kinds of evidence
+
+- **Owner's words:** «the 97 unchanged staging rows establish non-regression; the deliberately mixed-test fixtures establish that the intended correction works. Both forms of evidence matter.» Freezing after #55 is confirmed. The team proceeds in the stated sequence, with preflight and the walk guards in place.
+- **AR-D2 acceptance therefore requires both:**
+  - **Non-regression:** Bob's S8 BEFORE and AFTER on staging. The 97 rows are identical, and the grants hold.
+  - **The correction works:** Z-UX's walk on the frozen sha, over fixtures built to contain:
+    - a mixed-test cell, showing no combined percentage;
+    - a second version, shown as distinct;
+    - an unidentified topic, kept unidentified;
+    - the school level pooling classes but not tests, with suppression first.
+
+    Each is rendered on the class and school readers, including the class evidence page. Second Eye's red/green tests (ARD2-D/S/A) are the unit and component level of the same proof.
+- **Measure:** the owner will compare AR-D2's avoidable failures with AR-D's, using the four counts recorded at 09:25Z.
