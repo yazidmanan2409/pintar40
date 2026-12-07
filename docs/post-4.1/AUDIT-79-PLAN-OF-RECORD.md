@@ -1226,3 +1226,14 @@ Safeguards agreed by the owner:
 - ambiguous topic codes never establish equivalence.
 
 In the owner's words, this is «the completion of AR-D2's existing purpose, not a scope expansion into 4.5». It is subject to Sharon's review. Daisy adds a line for KomposisiSekolah, with an executed render. The build starts after AR-D merges.
+
+### 7 Dec 05:19Z: AR-D pre-settle checks done ahead of the walk (608d9389)
+
+- Base = main 2fb7a377. Protected paths (.github, CLAUDE.md, .claude, supabase/config.toml) untouched. 31 files.
+- One migration, 20270129100000, sha256 ea211a4f… as reviewed. Its only data write is one client_rpc_registry row.
+- **Staging BEFORE** (read only, 05:18:42Z):
+  - at 322, latest 20270128190000;
+  - menunggu_saya function absent; registry row absent;
+  - berlaku_murid_kelas execute: service_role true (319-S1, revoked by this migration), authenticated true.
+- Step 0: no closure backfill in this migration; not applicable.
+- Remaining before «settled»: Z-UX's full re-walk of 608d9389, then Daisy's acceptance of M4 on screen.
