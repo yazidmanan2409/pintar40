@@ -142,3 +142,8 @@ Z-UX walks it (a world with a mixed cell and a second version is needed in the f
 3. `metrik.topik.arti` stays as is (section 1.4).
 4. CONFIRMED as «0 today» (staging 0, production no results). The third project `pintar` is an old dev project with no real data (owner, plan of record 261ebac5), so it needs no inspection; the null-objective path is tested by plants regardless.
 7. DECIDED by the owner 04:19Z (via Bob): `calc_institution_competency_outcomes` is INCLUDED in AR-D2's migration, by the rule in section 3a; Sharon's catch (`KomposisiSekolah` bucket) is in. Subject to Sharon's review of that rule and its plants.
+
+## 7. Build notes carried from Sharon's close of the design phase (04:28Z)
+1. The school calculator's `'moved'` fallthrough is re-expressed («mean is null» → «mean_pre is null»), which touches existing behaviour. The build proves BYTE-IDENTITY for EVERY existing withheld row (`'learners'`, `'class'`, `'moved'`) in the same world, compared with the unrestated function's output, not only for the pooled-figure case. The existing pins for those rows are not edited.
+2. The conservative limit is recorded for BOTH calculators: 5 learners on one test plus 1 on another is `n` 6 and the whole row is withheld (a stand-alone figure for the larger part would expose the stray learner). A test pins it for each, with a comment saying why.
+3. Before merge Sharon reviews: both restated functions with their diffs, grants, the DO assert, the plants, the cell rule and every consumer render; `ci` green on the frozen sha from the API. The build starts after AR-D merges.
