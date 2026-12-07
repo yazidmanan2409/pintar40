@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| Mailpit journeys branch a9b7db0c: run 47894084834 success on the exact sha | MET; the owner's merge (protected path) | (this commit) | ENV-GHCR-HOSTS.md |
 | PR #59 FINAL at a290c8df (ci 47879250865, journeys 47879244544, Daisy §2 9a47873b) | FINAL; delegated merge under §2 | (this commit) | PR59-PREFLIGHT-NOT-RUN-a290c8df.md |
 | PR #59 evidence at a290c8df (ci 47879250865, journeys 47879244544, 21/21 checks) | Green from the API; FINAL waits only for Daisy §2 record to be readable | (this commit) | PR59-PREFLIGHT-NOT-RUN-a290c8df.md |
 | AR-D2 staging verdict S8 (main 18e238b9, ci 47877080267 19/19) | CLOSED on staging; O1 open until AR-D3 | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
