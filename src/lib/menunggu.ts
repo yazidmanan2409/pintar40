@@ -17,6 +17,12 @@ import { format, type HleEvent, type Locale } from "@/lib/hle";
  */
 export const JENIS = ["lepas", "lanjut", "ulang", "keputusan", "koreksi", "integritas"] as const;
 export type Jenis = (typeof JENIS)[number];
+/**
+ * The kinds the /pimpinan page draws (Bagian A and B). Its headline and its block both take THIS list, so the count above the
+ * lines is the sum of the lines (Sharon's R-1): a head of department also holds a held sitting or a continue request, which
+ * are the teacher's rows on /mengajar and are not drawn here, so they must not be in the headline either.
+ */
+export const JENIS_PIMPINAN = ["ulang", "keputusan", "koreksi", "integritas"] as const satisfies readonly Jenis[];
 export type BarisMenunggu = { jenis: Jenis; n: number; tertua: string | null; lingkup: string | null };
 
 /** The sentence of each kind (Daisy, ARD-KATA); `{n}` stands for the count. */

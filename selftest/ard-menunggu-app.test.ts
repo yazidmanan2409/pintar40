@@ -315,4 +315,28 @@ export const ardMenungguAppTests: SelfTest[] = [
       return c.verdict("the topic grid has its own screen style: width, collapsed borders and cell padding");
     },
   },
+  {
+    // Sharon's R-1 on c95ab6f0: the /pimpinan headline summed every kind while the block beside it draws four, so a held sitting
+    // (a head of department holds CAN_MANAGE_SITTINGS) raised the headline above the lines shown. One list of kinds serves both.
+    id: "ARD-A09",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      let m: Record<string, unknown> | null = null;
+      try { m = (await import("../src/lib/menunggu")) as Record<string, unknown>; } catch { /* reported below */ }
+      const kinds = m?.JENIS_PIMPINAN as readonly string[] | undefined;
+      const jumlah = m?.jumlah as ((b: unknown, j?: readonly string[]) => number) | undefined;
+      if (c.expect(Array.isArray(kinds) && typeof jumlah === "function", "src/lib/menunggu.ts exports JENIS_PIMPINAN, the kinds /pimpinan draws")) {
+        c.expect(JSON.stringify([...kinds!].sort()) === JSON.stringify(["integritas", "keputusan", "koreksi", "ulang"]), `the kinds /pimpinan draws: ${JSON.stringify(kinds)}`);
+        const baris = ["lepas", "lanjut", "ulang", "keputusan", "koreksi", "integritas"].map((jenis, i) => ({ jenis, n: i + 1, tertua: null, lingkup: null }));
+        // a held sitting (1) and a continue request (2) wait for this head of department too: the headline leaves them out
+        c.expect(jumlah!(baris, kinds) === 3 + 4 + 5 + 6, `the headline sums the drawn kinds only: ${jumlah!(baris, kinds)} (every kind would be ${jumlah!(baris)})`);
+      }
+      const src = sumber(repoRoot, "src/app/pimpinan/page.tsx");
+      const bare = (src.match(/jumlah\(tungguAnda\)/g) ?? []).length;
+      c.expect(bare === 0, `/pimpinan sums every kind in ${bare} place(s): the headline and the block must read the same kinds`);
+      c.expect((src.match(/jumlah\(tungguAnda, JENIS_PIMPINAN\)/g) ?? []).length >= 1, "/pimpinan's headline does not sum JENIS_PIMPINAN");
+      c.expect(/<MenungguAnda\b[^>]*jenis=\{JENIS_PIMPINAN\}/.test(src), "/pimpinan's block does not draw JENIS_PIMPINAN");
+      return c.verdict("the /pimpinan headline and its block read one list of kinds: a held sitting or a continue request never raises the headline above the lines drawn");
+    },
+  },
 ];

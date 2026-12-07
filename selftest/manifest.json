@@ -8530,6 +8530,11 @@
       "proves": "AR-D (Sharon 02:16Z, conditions of 2b to 2d), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya and each screen's own read as the same head of department (the retake queue, the decision queue, the correction queue, the integrity queue), equal in six cases with the professional sitting 0 in both, and reads the function's body from the catalogue: it asks pengerjaan_tenggat_efektif and koreksi_penegas with no deadline arithmetic of its own, and the registry note names each kind's predicate"
     },
     {
+      "id": "ARD-A09",
+      "runner": "static",
+      "proves": "AR-D (Sharon R-1 on c95ab6f0), red first, selftest/ard-menunggu-app.test.ts executes jumlah over the kinds /pimpinan draws (a held sitting and a continue request no longer raise the headline) and reads the source of the /pimpinan page: the headline and the block both take JENIS_PIMPINAN and no bare sum of every kind is left"
+    },
+    {
       "id": "ARD-A01",
       "runner": "static",
       "proves": "AR-D (ARD-KATA 5de9a6f8, 1281d695, 16e9f172), red first, selftest/ard-menunggu-app.test.ts: Daisy's words word for word in ID and EN (Menunggu Anda / Waiting for you, the one empty line Tidak ada yang menunggu keputusan Anda., each kind's sentence, the L-83 sentence Langkah berikutnya menunggu Anda, and dibuka / jadwal ditutup / tanpa jadwal tutup), and the retired keys (mengajar.layak.kosong, pimpinan.menunggu.nihil) gone from the table and every source"

@@ -2,7 +2,7 @@ import PeranSayaBerakhir from "@/components/peran/PeranSayaBerakhir";
 import DaftarAntrean from "@/components/kesempatan/DaftarAntrean";
 import FokusPanel from "@/components/FokusPanel";
 import MenungguAnda from "@/components/menunggu/MenungguAnda";
-import { jumlah, menungguSaya } from "@/lib/menunggu";
+import { JENIS_PIMPINAN, jumlah, menungguSaya } from "@/lib/menunggu";
 import Link from "next/link";
 import KisiTopik, { susunKisi, type KolomKisi } from "@/components/laporan/KisiTopik";
 import { JudulBagian } from "@/components/laporan/tata";
@@ -187,15 +187,15 @@ export default async function Pimpinan({
           {/* AR-D (L-58): ONE count and ONE list. The count is every kind of decision this reader owns (the reading's sum:
               decisions, requests for another attempt, key corrections, integrity notes); the rows say which; and when none
               waits, the one empty line (menunggu.kosong), never a second one of this page's own. */}
-          {jumlah(tungguAnda) === 1 ? (
+          {jumlah(tungguAnda, JENIS_PIMPINAN) === 1 ? (
             <p className="pin-lede">{s("pimpinan.menunggu.satu")}</p>
-          ) : jumlah(tungguAnda) > 1 ? (
+          ) : jumlah(tungguAnda, JENIS_PIMPINAN) > 1 ? (
             <p className="pin-lede">
-              <span className="pin-num">{format.number(jumlah(tungguAnda), locale)}</span>{" "}
+              <span className="pin-num">{format.number(jumlah(tungguAnda, JENIS_PIMPINAN), locale)}</span>{" "}
               {s("pimpinan.menunggu.banyak")}
             </p>
           ) : null}
-          <MenungguAnda baris={tungguAnda} locale={locale} persona="staff" jenis={["ulang", "keputusan", "koreksi", "integritas"]}
+          <MenungguAnda baris={tungguAnda} locale={locale} persona="staff" jenis={JENIS_PIMPINAN}
             judulSebagai="h3" tautan={{ ulang: "/pimpinan?kesempatan=buka#kesempatan" }} />
 
           {antre.length > 1 ? <p className="pin-meta">{s("pimpinan.urutan")}</p> : null}
