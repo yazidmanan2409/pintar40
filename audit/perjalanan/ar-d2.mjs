@@ -269,10 +269,21 @@ function pemeriksa(j) {
 }
 
 async function masuk(j, kunci) {
-  await j.page.goto(`${APP}/masuk`).catch(() => {});   // a redirect in flight after the last sign-out may abort this navigation
-  await j.page.waitForLoadState("networkidle").catch(() => {});
-  await pilihBahasa(j);
+  await keMasuk(j);
+  await pilihBahasa(j);   // EN: the toggle can navigate (the landing page re-renders), so the form is made sure of again after it
+  await keMasuk(j);
   await masukEmail(j, D[kunci]); await lewatiTur(j);
+}
+
+/** The sign-in page with its form visible. After a sign-out the browser sits on the landing page, whose own client-side navigation can
+ *  abort a goto to /masuk (net::ERR_ABORTED) or leave it at «/»: try again, a few times, before the step reads anything. */
+async function keMasuk(j) {
+  for (let i = 0; i < 5; i++) {
+    if (new URL(j.page.url()).pathname.startsWith("/masuk") && await j.page.locator("#identitas").isVisible().catch(() => false)) return;
+    await j.page.goto(`${APP}/masuk`, { waitUntil: "domcontentloaded" }).catch(() => {});
+    await j.page.waitForLoadState("networkidle").catch(() => {});
+    await j.page.waitForTimeout(800);
+  }
 }
 
 /** Go to a page and wait until what the step reads is drawn (the streamed page's loading fallback gone, the selector present). */
