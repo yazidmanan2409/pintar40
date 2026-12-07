@@ -16,6 +16,13 @@
  *             withheld (not recomputed from the clean chapter) while the clean chapter's own row keeps its figure; a class
  *             across two chapters each on its own single test is byte-identical to the unrestated functions;
  *             plants: the class guard taken out, the row guard taken out
+ *   ARD3-D10  the school's Kenaikan, same pairs and same helper: 1 pre + 1 post across classes shows and equals the unrestated
+ *             function; 1 pre + 2 post and 2 pre + 1 post withhold 'definitions'; plant: averages anyway
+ *   ARD3-D11  the one helper: 1+1 is not mixed, 1+2 and 2+1 are, nobody counted is not; no client role may execute it
+ *   ARD3-M01  OBSERVATION (Sharon's integrity question, read-only, not an AR-D3 change): does class.misconceptions count the answers of a
+ *             sitting that is not OFFICIAL? One seeded answer is given a misconception in a rolled-back world; the figure is read
+ *             while the sitting is OFFICIAL (it counts it: the control) and again after it is marked PREVIEW (it does not). The
+ *             test pins what was observed, so a later change in either direction is seen and the sweep is updated
  *   ARD3-D07  grants: none of the three is executable by any client role, PUBLIC included
  */
 import { Checks, type SelfTest } from "./lib";
@@ -24,6 +31,7 @@ import { dunia, lama, denganTanaman, j } from "./ard2-db.test";
 const BAB = "calc_class_chapter_mastery";
 const PEMAHAMAN = "calc_class_comprehension";
 const KENAIKAN = "calc_class_net_gain";
+const SEKOLAH = "calc_institution_net_gain";
 const T = "'2026-11-02 03:00:00+00'";
 const ADA = (v: Record<string, unknown>, jalur: string): unknown => jalur.split(".").reduce<unknown>((a, k) => (a as Record<string, unknown> | null)?.[k], v);
 
@@ -186,10 +194,10 @@ select 'R|' || pg_temp.kls(:'k', '${KENAIKAN}')::text;`;
       const r = dunia(`select 'R|' || jsonb_build_object('hak', (select jsonb_agg(f || ':' || has_function_privilege('authenticated', 'public.' || f || '(uuid, uuid, text)', 'execute')::text
    || has_function_privilege('service_role', 'public.' || f || '(uuid, uuid, text)', 'execute')::text || has_function_privilege('anon', 'public.' || f || '(uuid, uuid, text)', 'execute')::text
    || exists (select 1 from pg_proc p, aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) x where p.oid = ('public.' || f || '(uuid, uuid, text)')::regprocedure and x.grantee = 0 and x.privilege_type = 'EXECUTE')::text)
-   from unnest(array['${BAB}', '${PEMAHAMAN}', '${KENAIKAN}']) f))::text;`);
+   from unnest(array['${BAB}', '${PEMAHAMAN}', '${KENAIKAN}', '${SEKOLAH}']) f))::text;`);
       if (!r.ok) { c.expect(false, `the world failed: ${r.err}`); return c.verdict("-"); }
       for (const h of r.v.hak as string[]) c.expect(/:falsefalsefalsefalse$/.test(h), `a client role can execute: ${h}`);
-      return c.verdict("none of the three calculators is executable by authenticated, service_role, anon or PUBLIC");
+      return c.verdict("none of the four calculators is executable by authenticated, service_role, anon or PUBLIC");
     },
   },
   {
@@ -261,6 +269,79 @@ select 'R|' || jsonb_build_object('bab', pg_temp.kls(:'k', '${BAB}'), 'bab0', pg
         c.expect(j(bersih2.v.pem) === j(bersih2.v.pem0) && typeof (bersih2.v.pem as Record<string, unknown>).value === "number", `Pemahaman over two single-test chapters differs from the unrestated or is withheld: ${j(bersih2.v.pem)}`);
       }
       return c.verdict("a mixed chapter withholds the class figure while the clean chapter keeps its row; two single-test chapters are byte-identical; both plants are seen");
+    },
+  },
+  {
+    id: "ARD3-D10",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      
+      // the school's figure over this world's learners alone is not separable from the seeded sittings, so each world is
+      // read against its own baseline, the same world with every sitting on one pre and one post test
+      const dunia3 = (pra1: [string, string], pra2: [string, string], tanam?: [string, string, string][]) => dunia(`${lama(SEKOLAH)}\n${D2}
+insert into w values ('d3', pg_temp.definisi(3, 'AR-D3 test tiga', false, false));\n${PRA}
+select pg_temp.kelas('K1') as k1 \\gset
+select pg_temp.kelas('K2') as k2 \\gset
+select pg_temp.pra(:'k1', pg_temp.d('${pra1[0]}'), 5, pg_temp.d('${pra1[1]}'));
+select pg_temp.pra(:'k2', pg_temp.d('${pra2[0]}'), 5, pg_temp.d('${pra2[1]}'));
+select 'R|' || jsonb_build_object('x', pg_temp.kls((select inst from c), '${SEKOLAH}'), 'x0', pg_temp.kls((select inst from c), '${SEKOLAH}_lama'))::text;`, tanam);
+      const satu = dunia3(["d1", "d1"], ["d1", "d1"]);
+      if (!satu.ok) c.expect(false, `the world failed: ${satu.err}`);
+      else {
+        c.expect(j(satu.v.x) === j(satu.v.x0), `1 pre + 1 post differs from the unrestated function: ${j(satu.v.x)} vs ${j(satu.v.x0)}`);
+        c.expect(typeof (satu.v.x as Record<string, unknown>).value === "number", `1 pre + 1 post across classes does not show: ${j(satu.v.x)}`);
+      }
+      for (const [nama, a, b] of [["1 pre + 2 post", ["d1", "d1"], ["d1", "d2"]], ["2 pre + 1 post", ["d1", "d1"], ["d3", "d1"]]] as const) {
+        const w = dunia3([...a], [...b]);
+        const cek = (v: Record<string, unknown>) => { const x = v.x as Record<string, unknown>; return x.value === null && ADA(x, "withheld.reason") === "definitions" ? null : `${nama} draws a figure: ${j(x)}`; };
+        if (!w.ok) { c.expect(false, `${nama}: the world failed: ${w.err}`); continue; }
+        c.expect(cek(w.v) === null, `${cek(w.v)}`);
+        const t = dunia3([...a], [...b], [[SEKOLAH, "FROM mixed) = 0", "FROM mixed) >= 0"]]);
+        c.expect(!t.ok || cek(t.v) !== null, `${nama}: the plant passes the check: it proves nothing`);
+      }
+      return c.verdict("the school's Kenaikan: 1 pre + 1 post shows and equals the unrestated function; 1 + 2 and 2 + 1 are withheld; the plant is seen");
+    },
+  },
+  {
+    id: "ARD3-D11",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const r = dunia(`select 'R|' || jsonb_build_object(
+  'h', (select jsonb_agg(public.net_gain_cell_mixed(a, b) order by a, b) from (values (1,1),(1,2),(2,1),(0,0),(0,1),(1,0)) v(a, b)),
+  'hak', has_function_privilege('authenticated', 'public.net_gain_cell_mixed(bigint, bigint)', 'execute')::text || has_function_privilege('service_role', 'public.net_gain_cell_mixed(bigint, bigint)', 'execute')::text || has_function_privilege('anon', 'public.net_gain_cell_mixed(bigint, bigint)', 'execute')::text)::text;`);
+      if (!r.ok) { c.expect(false, `the world failed: ${r.err}`); return c.verdict("-"); }
+      c.expect(j(r.v.h) === j([false, false, false, false, true, true]), `the helper's table is wrong: ${j(r.v.h)}`);
+      c.expect(r.v.hak === "falsefalsefalse", `a client role can execute the helper: ${j(r.v.hak)}`);
+      return c.verdict("the helper says 1+1 shows, 1+2 and 2+1 are mixed; no client role may execute it");
+    },
+  },
+  {
+    id: "ARD3-M01",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const r = dunia(`create temp table m on commit drop as
+  select r.id as resp, s.id as sesi, s.class_node_id as kelas, p.item_id from public.academic_responses r
+    join public.assessment_sessions s on s.id = r.session_id join public.presented_items p on p.id = r.presented_item_id
+   where s.evidence_class = 'OFFICIAL' order by r.id limit 1;
+set local session_replication_role = replica;
+insert into public.misconception_taxonomy (code, institution_id, label, description, remediation) values ('ARD3-MC', (select inst from c), 'ARD3', 'ARD3', 'ARD3');
+update public.item_options o set is_correct = false, misconception_code = 'ARD3-MC'
+ where o.item_id = (select item_id from m) and o.label = any(public.pilihan_dipilih((select value from public.academic_responses where id = (select resp from m))));
+set local session_replication_role = origin;
+create temp table antara (v jsonb) on commit drop;
+insert into antara select pg_temp.kls((select kelas from m), 'calc_class_misconceptions');
+set local session_replication_role = replica;
+update public.assessment_sessions set evidence_class = 'PREVIEW' where id = (select sesi from m);
+set local session_replication_role = origin;
+select 'R|' || jsonb_build_object('officially', (select v from antara), 'preview', pg_temp.kls((select kelas from m), 'calc_class_misconceptions'))::text;`);
+      if (!r.ok) { c.expect(false, `the world failed: ${r.err}`); return c.verdict("-"); }
+      const patterns = (e: unknown) => Number(ADA(e as Record<string, unknown>, "withheld.count") ?? 0);
+      c.expect(patterns(r.v.officially) === 1, `the control failed: with the sitting OFFICIAL the figure does not see the planted misconception: ${j(r.v.officially)}`);
+      c.expect(patterns(r.v.preview) === 0 && ADA(r.v.preview as Record<string, unknown>, "sample") === 0, `OBSERVATION CHANGED: after the sitting is marked PREVIEW the figure reads ${j(r.v.preview)}, no longer nothing: it counts a non-official sitting, so it goes to Sharon and the owner; update ARD3-SWEEP.md`);
+      return c.verdict("OBSERVED: class.misconceptions does not count the answers of a sitting marked PREVIEW (the only change between the two reads is its evidence class)");
     },
   },
 ];

@@ -8860,6 +8860,24 @@
       "runner": "static",
       "requires": ["db"],
       "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, a class with one mixed chapter and one clean chapter: the class figure is withheld, the clean chapter row keeps its figure; two single-test chapters are byte-identical to the unrestated functions; plants: the class guard and the row guard taken out"
+    },
+    {
+      "id": "ARD3-D10",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1 and her sweep review), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_institution_net_gain: 1 pre + 1 post across classes shows and equals the unrestated function; 1 pre + 2 post and 2 pre + 1 post are withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD3-D11",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1 and her sweep review), red first, selftest/ard3-db.test.ts over a rolled-back world, the one helper net_gain_cell_mixed: 1+1 is not mixed, 1+2 and 2+1 are; no client role may execute it"
+    },
+    {
+      "id": "ARD3-M01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 sweep (Sharon's integrity question), selftest/ard3-db.test.ts over a rolled-back world, class.misconceptions: an OBSERVATION pinned, whether the figure counts the answers of a sitting that is not OFFICIAL (read-only; not an AR-D3 change)"
     }
   ]
 }
