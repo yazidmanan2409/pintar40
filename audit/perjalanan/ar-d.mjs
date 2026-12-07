@@ -472,7 +472,7 @@ async function rute(j, P, id, jalur, g, kelas, murid) {
   }
   P.nyatakan(id, jalur, hasil.length > 0 && hasil.every((r) => !r.salah), { baris: hasil });
 }
-const muridDari = (D) => new Set(Object.entries(D).filter(([k]) => /murid/.test(k)).flatMap(([, v]) => JSON.stringify(v).match(UUID_G) ?? []));
+function muridDari(D) { return new Set(Object.entries(D).filter(([k]) => /murid/.test(k)).flatMap(([, v]) => JSON.stringify(v).match(UUID_G) ?? [])); }
 
 /** The «Sedang berjalan» rows, and how many times each row's assessment is named anywhere in main. */
 async function berjalan(j) {
