@@ -1614,3 +1614,16 @@ Full pace resumes on the owner's morning.
      - DEV-SETUP §9a (the release crawl by hand) comes from claude/audit-79-world;
      - the restricted repository stays with the owner to create.
   5. **Then** Sol's two assessments (KB-F).
+
+### 7 Dec 10:12Z: Owner: two distinctions; the owner assesses the knowledge base
+
+- **Owner's words:**
+  - «Consolidating the relevant document changes onto a clean branch from main is the right way forward.»
+  - Two distinctions: «Completing the public knowledge base does not authorise publishing restricted material» and «Updating the roadmap record does not constitute approval of Revision 3.4».
+  - «Let the domain owners work in parallel, with Sharon reviewing confidentiality before consolidation. Once Bob declares the knowledge base complete, I'll independently assess it for continuity, completeness and accuracy.»
+- **Recorded in:**
+  - ACTIVE-GOVERNANCE §4;
+  - KB README §4 («Two distinctions») and §5;
+  - I-roadmap (Rev 3.4 and direction marked PROPOSED, «presence on main is not approval»);
+  - B-governance §2a.
+- **Consolidation branch:** claude/kb-consolidation-7dec, from main 49399e9d.

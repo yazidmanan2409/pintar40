@@ -95,6 +95,8 @@ Additionally:
   - **Approved decisions, proposals and historical records stay distinct.** Every item is labelled APPROVED (who, when), PROPOSAL, OBSERVATION or HISTORICAL REASONING, and every document's header states its standing (KB README §4).
   - **Session retirement** requires knowledge reconciliation first (handover/RECONCILIATION.md).
   - **Bob owns the currency;** each domain owner keeps their page accurate (KB README §2).
+  - **Two distinctions (owner, 7 Dec):** completing the public knowledge base **does not authorise publishing restricted material** (Sharon reviews confidentiality before each consolidation). Updating the roadmap record **does not approve Revision 3.4**, which stays a proposal until the owner explicitly approves it.
+  - **When Bob declares the knowledge base complete, the owner assesses it independently** for continuity, completeness and accuracy.
 
 ## 5 · Product commitments in force
 **Accounts and confidentiality**
