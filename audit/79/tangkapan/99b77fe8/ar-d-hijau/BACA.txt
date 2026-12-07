@@ -1,0 +1,90 @@
+EVIDENCE PACKAGE · AR-D walk
+Run validity: ACCEPTED
+Product commit: 99b77fe8a5f196e75c7a0e4c51ce349c9bd7c8b1 (siap.sh --app READY: siap: disk ok (43.3G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: migrations ok (20270129100000); siap: app ok (pid 2639 from /tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/wt-a7d, stamped 99b77fe8a5f1); siap: output ok (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/ard-99b/out); READY; last migration after load 20270129100000)
+Script commit: ba46a1545d03fde62dacb3b5dbfbd56023972b94
+Run: 2026-12-07T03:06:02.395Z to 2026-12-07T03:19:36.078Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Steps: 39 REACHED, 0 STOPPED. Assertions: 75 HIJAU, 0 MERAH (12 file(s) ar-d.jsonl).
+Visible text: 42 words_* record(s) in langkah.json. Screens: 57 PNG(s).
+Files:
+  ar-d/standar-id-1280/ar-d.jsonl
+  ar-d/standar-id-320/ar-d.jsonl
+  ar-d/standar-id-390/ar-d.jsonl
+  ar-d-ditahan/standar-id-1280/ar-d.jsonl
+  ar-d-ditahan/standar-id-320/ar-d.jsonl
+  ar-d-ditahan/standar-id-390/ar-d.jsonl
+  ar-d-integritas/standar-id-1280/ar-d.jsonl
+  ar-d-integritas/standar-id-320/ar-d.jsonl
+  ar-d-integritas/standar-id-390/ar-d.jsonl
+  ar-d-menunggu/standar-id-1280/ar-d.jsonl
+  ar-d-menunggu/standar-id-320/ar-d.jsonl
+  ar-d-menunggu/standar-id-390/ar-d.jsonl
+  ar-d/standar-id-1280/langkah.json
+  ar-d/standar-id-320/langkah.json
+  ar-d/standar-id-390/langkah.json
+  ar-d-ditahan/standar-id-1280/langkah.json
+  ar-d-ditahan/standar-id-320/langkah.json
+  ar-d-ditahan/standar-id-390/langkah.json
+  ar-d-integritas/standar-id-1280/langkah.json
+  ar-d-integritas/standar-id-320/langkah.json
+  ar-d-integritas/standar-id-390/langkah.json
+  ar-d-menunggu/standar-id-1280/langkah.json
+  ar-d-menunggu/standar-id-320/langkah.json
+  ar-d-menunggu/standar-id-390/langkah.json
+  ar-d/standar-id-1280/01-m0-mengajar.png
+  ar-d/standar-id-1280/02-R2-beranda.png
+  ar-d/standar-id-1280/03-R2-kelas.png
+  ar-d/standar-id-1280/04-m7-paket.png
+  ar-d/standar-id-320/01-m0-mengajar.png
+  ar-d/standar-id-320/02-R2-beranda.png
+  ar-d/standar-id-320/03-R2-kelas.png
+  ar-d/standar-id-320/04-m7-paket.png
+  ar-d/standar-id-390/01-m0-mengajar.png
+  ar-d/standar-id-390/02-R2-beranda.png
+  ar-d/standar-id-390/03-R2-kelas.png
+  ar-d/standar-id-390/04-m7-paket.png
+  ar-d-ditahan/standar-id-1280/01-m5-beranda.png
+  ar-d-ditahan/standar-id-1280/02-m5-kelas.png
+  ar-d-ditahan/standar-id-320/01-m5-beranda.png
+  ar-d-ditahan/standar-id-320/02-m5-kelas.png
+  ar-d-ditahan/standar-id-390/01-m5-beranda.png
+  ar-d-ditahan/standar-id-390/02-m5-kelas.png
+  ar-d-integritas/standar-id-1280/01-mf-studio.png
+  ar-d-integritas/standar-id-1280/02-mf-pimpinan.png
+  ar-d-integritas/standar-id-1280/03-mf-integritas.png
+  ar-d-integritas/standar-id-1280/04-mf-guru.png
+  ar-d-integritas/standar-id-1280/05-mf-lain-sekolah-studio.png
+  ar-d-integritas/standar-id-1280/06-mf-lain-sekolah-pimpinan.png
+  ar-d-integritas/standar-id-320/01-mf-studio.png
+  ar-d-integritas/standar-id-320/02-mf-pimpinan.png
+  ar-d-integritas/standar-id-320/03-mf-integritas.png
+  ar-d-integritas/standar-id-320/04-mf-guru.png
+  ar-d-integritas/standar-id-320/05-mf-lain-sekolah-studio.png
+  ar-d-integritas/standar-id-320/06-mf-lain-sekolah-pimpinan.png
+  ar-d-integritas/standar-id-390/01-mf-studio.png
+  ar-d-integritas/standar-id-390/02-mf-pimpinan.png
+  ar-d-integritas/standar-id-390/03-mf-integritas.png
+  ar-d-integritas/standar-id-390/04-mf-guru.png
+  ar-d-integritas/standar-id-390/05-mf-lain-sekolah-studio.png
+  ar-d-integritas/standar-id-390/06-mf-lain-sekolah-pimpinan.png
+  ar-d-menunggu/standar-id-1280/01-m1-beranda.png
+  ar-d-menunggu/standar-id-1280/02-m1-kelas.png
+  ar-d-menunggu/standar-id-1280/03-m2-pimpinan.png
+  ar-d-menunggu/standar-id-1280/04-m3-studio.png
+  ar-d-menunggu/standar-id-1280/05-m3-antrean.png
+  ar-d-menunggu/standar-id-1280/06-m4-studio-pengusul.png
+  ar-d-menunggu/standar-id-1280/07-m6-mengajar-peminta.png
+  ar-d-menunggu/standar-id-320/01-m1-beranda.png
+  ar-d-menunggu/standar-id-320/02-m1-kelas.png
+  ar-d-menunggu/standar-id-320/03-m2-pimpinan.png
+  ar-d-menunggu/standar-id-320/04-m3-studio.png
+  ar-d-menunggu/standar-id-320/05-m3-antrean.png
+  ar-d-menunggu/standar-id-320/06-m4-studio-pengusul.png
+  ar-d-menunggu/standar-id-320/07-m6-mengajar-peminta.png
+  ar-d-menunggu/standar-id-390/01-m1-beranda.png
+  ar-d-menunggu/standar-id-390/02-m1-kelas.png
+  ar-d-menunggu/standar-id-390/03-m2-pimpinan.png
+  ar-d-menunggu/standar-id-390/04-m3-studio.png
+  ar-d-menunggu/standar-id-390/05-m3-antrean.png
+  ar-d-menunggu/standar-id-390/06-m4-studio-pengusul.png
+  ar-d-menunggu/standar-id-390/07-m6-mengajar-peminta.png

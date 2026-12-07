@@ -1,0 +1,82 @@
+SAMPAI       j7 1280 L1   the school admin proposes the correction: «Kunci jawaban keliru?», the three steps, «Kirim untuk konfirmasi»
+SAMPAI       j7 1280 L2   the head of department: what tells him a correction waits, then «Konfirmasi perbaikan»
+SAMPAI       j7 1280 L3   after the recalculation: the three learners, the printed copies, the public checks
+SAMPAI       j7 1280 A1a  AR-A A1 after the recalculation (both under review): every surface states the issuer's validity
+SAMPAI       j7 1280 L4   the admin's «Sedang ditinjau»: Ratih «Konfirmasi berlaku»; Citra «Cabut» through its confirmation
+SAMPAI       j7 1280 L5   «Cabut» completed: Citra's certificate page, her printed copy, the public check
+SAMPAI       j7 1280 A1b  AR-A A1 after the decisions (Ratih confirmed valid, Citra revoked)
+SAMPAI       j7 1280 L6   the reissue: Admin PINTAR corrects Ratih's name; the school admin issues the replacement; what Ratih and the verifier see
+SAMPAI       j7 1280 A2   AR-A A1 after the reissue, and A2: «Lihat sertifikat» opens the new certificate
+AR-A 1280: semua HIJAU (/home/runner/work/pintar40/pintar40/audit-out/perjalanan/j7/standar-id-1280/ar-a.jsonl)
+SAMPAI       j7 390 L1   the school admin proposes the correction: «Kunci jawaban keliru?», the three steps, «Kirim untuk konfirmasi»
+SAMPAI       j7 390 L2   the head of department: what tells him a correction waits, then «Konfirmasi perbaikan»
+SAMPAI       j7 390 L3   after the recalculation: the three learners, the printed copies, the public checks
+SAMPAI       j7 390 A1a  AR-A A1 after the recalculation (both under review): every surface states the issuer's validity
+SAMPAI       j7 390 L4   the admin's «Sedang ditinjau»: Ratih «Konfirmasi berlaku»; Citra «Cabut» through its confirmation
+SAMPAI       j7 390 L5   «Cabut» completed: Citra's certificate page, her printed copy, the public check
+SAMPAI       j7 390 A1b  AR-A A1 after the decisions (Ratih confirmed valid, Citra revoked)
+SAMPAI       j7 390 L6   the reissue: Admin PINTAR corrects Ratih's name; the school admin issues the replacement; what Ratih and the verifier see
+SAMPAI       j7 390 A2   AR-A A1 after the reissue, and A2: «Lihat sertifikat» opens the new certificate
+AR-A 390: semua HIJAU (/home/runner/work/pintar40/pintar40/audit-out/perjalanan/j7/standar-id-390/ar-a.jsonl)
+SAMPAI       j7 320 L1   the school admin proposes the correction: «Kunci jawaban keliru?», the three steps, «Kirim untuk konfirmasi»
+SAMPAI       j7 320 L2   the head of department: what tells him a correction waits, then «Konfirmasi perbaikan»
+SAMPAI       j7 320 L3   after the recalculation: the three learners, the printed copies, the public checks
+SAMPAI       j7 320 A1a  AR-A A1 after the recalculation (both under review): every surface states the issuer's validity
+SAMPAI       j7 320 L4   the admin's «Sedang ditinjau»: Ratih «Konfirmasi berlaku»; Citra «Cabut» through its confirmation
+SAMPAI       j7 320 L5   «Cabut» completed: Citra's certificate page, her printed copy, the public check
+SAMPAI       j7 320 A1b  AR-A A1 after the decisions (Ratih confirmed valid, Citra revoked)
+SAMPAI       j7 320 L6   the reissue: Admin PINTAR corrects Ratih's name; the school admin issues the replacement; what Ratih and the verifier see
+SAMPAI       j7 320 A2   AR-A A1 after the reissue, and A2: «Lihat sertifikat» opens the new certificate
+AR-A 320: semua HIJAU (/home/runner/work/pintar40/pintar40/audit-out/perjalanan/j7/standar-id-320/ar-a.jsonl)
+SAMPAI AKHIR  standar/id/1280  Yohana · Made · Ratih · Bayu · Citra · Admin PINTAR  [bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)]  L1:SAMPAI L2:SAMPAI L3:SAMPAI A1a:SAMPAI L4:SAMPAI L5:SAMPAI A1b:SAMPAI L6:SAMPAI A2:SAMPAI
+SAMPAI AKHIR  standar/id/390  Yohana · Made · Ratih · Bayu · Citra · Admin PINTAR  [bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)]  L1:SAMPAI L2:SAMPAI L3:SAMPAI A1a:SAMPAI L4:SAMPAI L5:SAMPAI A1b:SAMPAI L6:SAMPAI A2:SAMPAI
+SAMPAI AKHIR  standar/id/320  Yohana · Made · Ratih · Bayu · Citra · Admin PINTAR  [bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)]  L1:SAMPAI L2:SAMPAI L3:SAMPAI A1a:SAMPAI L4:SAMPAI L5:SAMPAI A1b:SAMPAI L6:SAMPAI A2:SAMPAI
+j7: every walk reached its last screen
+SAMPAI       j7 1280 L1   the school admin proposes the correction: «Kunci jawaban keliru?», the three steps, «Kirim untuk konfirmasi»
+SAMPAI       j7 1280 L2   the head of department: what tells him a correction waits, then «Konfirmasi perbaikan»
+SAMPAI       j7 1280 L3   after the recalculation: the three learners, the printed copies, the public checks
+SAMPAI       j7 1280 A1a  AR-A A1 after the recalculation (both under review): every surface states the issuer's validity
+SAMPAI       j7 1280 L4   the admin's «Sedang ditinjau»: Ratih «Konfirmasi berlaku»; Citra «Cabut» through its confirmation
+SAMPAI       j7 1280 L5   «Cabut» completed: Citra's certificate page, her printed copy, the public check
+SAMPAI       j7 1280 A1b  AR-A A1 after the decisions (Ratih confirmed valid, Citra revoked)
+SAMPAI       j7 1280 L6   the reissue: Admin PINTAR corrects Ratih's name; the school admin issues the replacement; what Ratih and the verifier see
+SAMPAI       j7 1280 A2   AR-A A1 after the reissue, and A2: «Lihat sertifikat» opens the new certificate
+AR-A 1280: semua HIJAU (/home/runner/work/pintar40/pintar40/audit-out/perjalanan/j7/standar-en-1280/ar-a.jsonl)
+SAMPAI AKHIR  standar/en/1280  Yohana · Made · Ratih · Bayu · Citra · Admin PINTAR  [bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)]  L1:SAMPAI L2:SAMPAI L3:SAMPAI A1a:SAMPAI L4:SAMPAI L5:SAMPAI A1b:SAMPAI L6:SAMPAI A2:SAMPAI
+j7: every walk reached its last screen
+SAMPAI       j7 1280 L1   the school admin proposes the correction: «Kunci jawaban keliru?», the three steps, «Kirim untuk konfirmasi»
+SAMPAI       j7 1280 L2   the head of department: what tells him a correction waits, then «Konfirmasi perbaikan»
+SAMPAI       j7 1280 L3   after the recalculation: the three learners, the printed copies, the public checks
+SAMPAI       j7 1280 A1a  AR-A A1 after the recalculation (both under review): every surface states the issuer's validity
+SAMPAI       j7 1280 L4   the admin's «Sedang ditinjau»: Ratih «Konfirmasi berlaku»; Citra «Cabut» through its confirmation
+SAMPAI       j7 1280 L5   «Cabut» completed: Citra's certificate page, her printed copy, the public check
+SAMPAI       j7 1280 A1b  AR-A A1 after the decisions (Ratih confirmed valid, Citra revoked)
+SAMPAI       j7 1280 L6   the reissue: Admin PINTAR corrects Ratih's name; the school admin issues the replacement; what Ratih and the verifier see
+SAMPAI       j7 1280 A2   AR-A A1 after the reissue, and A2: «Lihat sertifikat» opens the new certificate
+AR-A 1280: semua HIJAU (/home/runner/work/pintar40/pintar40/audit-out/perjalanan/j7/pembaca-layar-id-1280/ar-a.jsonl)
+SAMPAI AKHIR  pembaca-layar/id/1280  Yohana · Made · Ratih · Bayu · Citra · Admin PINTAR  [bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)]  L1:SAMPAI L2:SAMPAI L3:SAMPAI A1a:SAMPAI L4:SAMPAI L5:SAMPAI A1b:SAMPAI L6:SAMPAI A2:SAMPAI
+j7: every walk reached its last screen
+SAMPAI       j7 1280 L1   the school admin proposes the correction: «Kunci jawaban keliru?», the three steps, «Kirim untuk konfirmasi»
+SAMPAI       j7 1280 L2   the head of department: what tells him a correction waits, then «Konfirmasi perbaikan»
+SAMPAI       j7 1280 L3   after the recalculation: the three learners, the printed copies, the public checks
+SAMPAI       j7 1280 A1a  AR-A A1 after the recalculation (both under review): every surface states the issuer's validity
+SAMPAI       j7 1280 L4   the admin's «Sedang ditinjau»: Ratih «Konfirmasi berlaku»; Citra «Cabut» through its confirmation
+SAMPAI       j7 1280 L5   «Cabut» completed: Citra's certificate page, her printed copy, the public check
+SAMPAI       j7 1280 A1b  AR-A A1 after the decisions (Ratih confirmed valid, Citra revoked)
+SAMPAI       j7 1280 L6   the reissue: Admin PINTAR corrects Ratih's name; the school admin issues the replacement; what Ratih and the verifier see
+SAMPAI       j7 1280 A2   AR-A A1 after the reissue, and A2: «Lihat sertifikat» opens the new certificate
+AR-A 1280: semua HIJAU (/home/runner/work/pintar40/pintar40/audit-out/perjalanan/j7/gerak-dikurangi-id-1280/ar-a.jsonl)
+SAMPAI AKHIR  gerak-dikurangi/id/1280  Yohana · Made · Ratih · Bayu · Citra · Admin PINTAR  [bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)]  L1:SAMPAI L2:SAMPAI L3:SAMPAI A1a:SAMPAI L4:SAMPAI L5:SAMPAI A1b:SAMPAI L6:SAMPAI A2:SAMPAI
+j7: every walk reached its last screen
+SAMPAI       j7 1280 L1   the school admin proposes the correction: «Kunci jawaban keliru?», the three steps, «Kirim untuk konfirmasi»
+SAMPAI       j7 1280 L2   the head of department: what tells him a correction waits, then «Konfirmasi perbaikan»
+SAMPAI       j7 1280 L3   after the recalculation: the three learners, the printed copies, the public checks
+SAMPAI       j7 1280 A1a  AR-A A1 after the recalculation (both under review): every surface states the issuer's validity
+SAMPAI       j7 1280 L4   the admin's «Sedang ditinjau»: Ratih «Konfirmasi berlaku»; Citra «Cabut» through its confirmation
+SAMPAI       j7 1280 L5   «Cabut» completed: Citra's certificate page, her printed copy, the public check
+SAMPAI       j7 1280 A1b  AR-A A1 after the decisions (Ratih confirmed valid, Citra revoked)
+SAMPAI       j7 1280 L6   the reissue: Admin PINTAR corrects Ratih's name; the school admin issues the replacement; what Ratih and the verifier see
+SAMPAI       j7 1280 A2   AR-A A1 after the reissue, and A2: «Lihat sertifikat» opens the new certificate
+AR-A 1280: semua HIJAU (/home/runner/work/pintar40/pintar40/audit-out/perjalanan/j7/jaringan-lambat-id-1280/ar-a.jsonl)
+SAMPAI AKHIR  jaringan-lambat/id/1280  Yohana · Made · Ratih · Bayu · Citra · Admin PINTAR  [bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)]  L1:SAMPAI L2:SAMPAI L3:SAMPAI A1a:SAMPAI L4:SAMPAI L5:SAMPAI A1b:SAMPAI L6:SAMPAI A2:SAMPAI
+j7: every walk reached its last screen

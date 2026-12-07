@@ -1,0 +1,4 @@
+AR-A cross-surface checks (A1, A2) on the AR-B FINAL head ar79/ar-b 24242f6b4b1cf8b6b6d5bde31e4fe1328262e287 (Bob 20:57Z, PR #40). Local: a worktree of that sha, built, the world loaded on its schema; harness c7294925; J7 walk 1280 ID.
+1-dengan-tanaman (AUDIT_AR_A_TANAM=1, once; the revoked 597WKRF9/00001 public JSON altered in the test browser only): A1 MERAH berbeda {publik_api: BERLAKU}; A1-publik-tanpa-hitung-ulang MERAH api_menyebut [skor_dihitung_ulang]; every other assertion green (A2 4/4). Exit 1.
+2-tanpa-tanaman: all 21 green (A1 6, A1-daftar 5, A1-publik-tanpa-hitung-ulang 6, A2 4). Exit 0.
+CI on this sha: run 46512302766 (dispatch).

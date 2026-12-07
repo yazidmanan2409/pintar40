@@ -1,0 +1,36 @@
+EVIDENCE PACKAGE · AR-D walk
+Run validity: FAILED (18 assertion(s) MERAH)
+Product commit: 2fb7a3779d1ea5545d39da21045b816a969d8240 (siap.sh --app READY: siap: disk ok (43.4G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: migrations ok (20270128190000); siap: app ok (pid 3663 from /tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/wt-7red, stamped 2fb7a3779d1e); siap: output ok (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/ard-m7/out); READY; last migration after load 20270128190000)
+Script commit: b64c9444b47d7651f5f9a3f416321596f4ced7c8 plus the M7 placement (uncommitted)
+Run: 2026-12-07T02:02:41.244Z to 2026-12-07T02:07:15.718Z. Chromium, ID.
+Viewports: 1280x900
+Steps: 13 REACHED, 0 STOPPED. Assertions: 6 HIJAU, 18 MERAH (4 file(s) ar-d.jsonl).
+Visible text: 14 words_* record(s) in langkah.json. Screens: 19 PNG(s).
+Files:
+  ar-d/standar-id-1280/ar-d.jsonl
+  ar-d-ditahan/standar-id-1280/ar-d.jsonl
+  ar-d-integritas/standar-id-1280/ar-d.jsonl
+  ar-d-menunggu/standar-id-1280/ar-d.jsonl
+  ar-d/standar-id-1280/langkah.json
+  ar-d-ditahan/standar-id-1280/langkah.json
+  ar-d-integritas/standar-id-1280/langkah.json
+  ar-d-menunggu/standar-id-1280/langkah.json
+  ar-d/standar-id-1280/01-m0-mengajar.png
+  ar-d/standar-id-1280/02-R2-beranda.png
+  ar-d/standar-id-1280/03-R2-kelas.png
+  ar-d/standar-id-1280/04-m7-paket.png
+  ar-d-ditahan/standar-id-1280/01-m5-beranda.png
+  ar-d-ditahan/standar-id-1280/02-m5-kelas.png
+  ar-d-integritas/standar-id-1280/01-mf-studio.png
+  ar-d-integritas/standar-id-1280/02-mf-pimpinan.png
+  ar-d-integritas/standar-id-1280/03-mf-integritas.png
+  ar-d-integritas/standar-id-1280/04-mf-guru.png
+  ar-d-integritas/standar-id-1280/05-mf-lain-sekolah-studio.png
+  ar-d-integritas/standar-id-1280/06-mf-lain-sekolah-pimpinan.png
+  ar-d-menunggu/standar-id-1280/01-m1-beranda.png
+  ar-d-menunggu/standar-id-1280/02-m1-kelas.png
+  ar-d-menunggu/standar-id-1280/03-m2-pimpinan.png
+  ar-d-menunggu/standar-id-1280/04-m3-studio.png
+  ar-d-menunggu/standar-id-1280/05-m3-antrean.png
+  ar-d-menunggu/standar-id-1280/06-m4-studio-pengusul.png
+  ar-d-menunggu/standar-id-1280/07-m6-mengajar-peminta.png

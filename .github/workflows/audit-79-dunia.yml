@@ -1,0 +1,290 @@
+# Ruling 79's audit, track 3c (ruling 89): the shared synthetic world and the journey captures, on CI.
+#
+# A HARNESS run, not a gate and not a required check: it proves each journey runs from a reset to its last screen and
+# keeps the captures (screens, data reads) as an artifact for Second Eye to reproduce and Daisy to judge.
+# It runs ONLY ON DEMAND (workflow_dispatch; owner, 7 Dec 2026): evidence pushes to this branch start no run, and walks
+# are dispatched deliberately when they are needed.
+# Local stack on the runner, synthetic data only: nothing here reaches staging or production, and no credential is used.
+
+name: audit-79 · synthetic world and journey captures
+
+on:
+  # AR-A (Bob 22:14Z; Sharon's five checks, 22:16Z): a manual run may walk the harness of THIS branch against another
+  # product: a branch or a full sha (main, or Second Eye's frozen AR-A). Empty = today's behaviour (this branch's own
+  # product). The input reaches the shell only through env:, is validated before use, and is used only as checkout's ref.
+  workflow_dispatch:
+    inputs:
+      sasaran:
+        description: "the product to walk: a branch name or a 40-hex sha (empty: this branch's own)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audit-79-dunia-${{ github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  APP_PORT: "3999"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  perjalanan:
+    name: the world, then each journey from a reset to its last screen
+    # Playwright has no browser build for ubuntu 26.04 (audit-journeys.yml, B0-A); pinned as there.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # Sharon V2: no token on disk while any product's code runs
+      - name: The target product, validated (a manual run with «sasaran» only)
+        if: ${{ inputs.sasaran != '' }}
+        env:
+          SASARAN: ${{ inputs.sasaran }}
+        run: |
+          set -euo pipefail
+          if [[ "$SASARAN" =~ ^[0-9a-f]{40}$ ]]; then exit 0; fi
+          # Sharon V1: no ref outside this repo's branches (refs/pull/<n>/head would install and build fork code);
+          # refs/heads/<branch> is allowed, any other refs/ is refused
+          if [[ "$SASARAN" == refs/* && "$SASARAN" != refs/heads/* ]]; then
+            echo "sasaran: only this repository's branches (refs/heads/...) or a 40-hex sha; $SASARAN is refused" >&2
+            exit 1
+          fi
+          if [[ "$SASARAN" == *pull/* ]]; then echo "sasaran: a pull ref is refused" >&2; exit 1; fi
+          if [[ "$SASARAN" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$ ]] && [[ "$SASARAN" != *..* ]] && [[ "$SASARAN" != */ ]] \
+             && [[ "$SASARAN" != *.lock ]] && [[ "$SASARAN" != *//* ]]; then exit 0; fi
+          echo "sasaran is neither a 40-hex sha nor a branch name" >&2
+          exit 1
+      - name: Check out the target product (no credentials kept)
+        if: ${{ inputs.sasaran != '' }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sasaran }}
+          path: sasaran
+          persist-credentials: false
+      - name: The target's product replaces this branch's; this branch's harness (audit/) and workflows stay
+        if: ${{ inputs.sasaran != '' }}
+        run: |
+          set -euo pipefail
+          rsync -a --delete --exclude '/.git' --exclude '/.github' --exclude '/audit' --exclude '/sasaran' sasaran/ ./
+          rm -rf sasaran
+          git -C . status --short | head -20 || true
+      - name: The world loader refuses every database but the local stack's (Sharon's guard)
+        run: audit/dunia/uji-penjaga.sh
+      - name: Keep the stack's host ports out of the ephemeral range
+        run: sudo sysctl -q -w net.ipv4.ip_local_reserved_ports=54320-54329
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the app's dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Start the local stack (CI's set) and the Mailpit sink
+        run: |
+          set -euo pipefail
+          npx --no-install supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta,mailpit
+          docker run -d --name mailpit -p 127.0.0.1:54325:1025 -p 127.0.0.1:54324:8025 axllent/mailpit:v1.31.3 \
+            --enable-chaos --smtp-auth-accept-any --smtp-auth-allow-insecure --disable-version-check
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:54324/api/v1/info >/dev/null && break; sleep 1; done
+          npx --no-install supabase status -o env > "$RUNNER_TEMP/stack.env"
+          val() { grep -E "^$1=" "$RUNNER_TEMP/stack.env" | head -1 | cut -d= -f2- | tr -d '"'; }
+          svc="$(val SERVICE_ROLE_KEY)"; [ -n "$svc" ] || svc="$(val SECRET_KEY)"
+          anon="$(val ANON_KEY)"; [ -n "$anon" ] || anon="$(val PUBLISHABLE_KEY)"
+          echo "::add-mask::$svc"
+          { echo "SUPABASE_URL=$(val API_URL)"; echo "SUPABASE_ANON_KEY=$anon"; echo "SUPABASE_SERVICE_ROLE_KEY=$svc"; echo "SUPABASE_DB_URL=$(val DB_URL)"; } >> "$GITHUB_ENV"
+      - name: Build and start the app in production mode
+        run: |
+          set -euo pipefail
+          # synthetic values, CI's own (ci.yml): not secrets
+          export NEXT_PUBLIC_SUPABASE_URL="$SUPABASE_URL" NEXT_PUBLIC_SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
+          export NEXT_PUBLIC_APP_URL="http://127.0.0.1:${APP_PORT}" PINTAR_BUILD_SHA="$GITHUB_SHA"
+          export CARD_PEPPER=synthetic-card-pepper-fable01-32plus CARD_EMAIL_DOMAIN=cards.synthetic.pintar.test
+          export CERT_SECRET_KEY_V1=synthetic-certificate-key-fable04-32plus
+          # J6 (W12): C3w-1's local stand-in answers only under this harness flag (src/lib/ai/pilih-penyedia.ts); no real provider
+          export PINTAR_AI_STUB_HARNESS=1
+          export PINTAR_SMTP_HOST=127.0.0.1 PINTAR_SMTP_PORT=54325 PINTAR_SMTP_USER=noreply@pintarselalu.test PINTAR_SMTP_PASSWORD=sink-accepts-any
+          npm run build > "$RUNNER_TEMP/build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/build.log"; exit 1; }
+          nohup npx next start -p "$APP_PORT" -H 127.0.0.1 > "$RUNNER_TEMP/app.log" 2>&1 &
+          for i in $(seq 1 60); do curl -fsS -o /dev/null "http://127.0.0.1:${APP_PORT}/masuk" && break; sleep 2; done
+          curl -fsS -o /dev/null -w 'app up: /masuk %{http_code}\n' "http://127.0.0.1:${APP_PORT}/masuk"
+      - name: Install the harness's browser
+        working-directory: audit
+        # Chromium alone first: the runner image already has its system libraries, and --with-deps goes through apt,
+        # whose mirror held runs 3 and 4 for minutes. The apt route stays as the fallback.
+        timeout-minutes: 10
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install chromium || npx playwright install --with-deps chromium
+      # Each journey: the reset and the world (audit/dunia/muat.sh), then its walks. J1 first (ruling 89: «send the head
+      # when the first journey runs end to end on CI»); the others join here as their states land.
+      - name: J1 · the world from a reset, then the standard walk (1280, 390, 320; ID; keyboard)
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+        run: |
+          set -euo pipefail
+          audit/dunia/muat.sh
+          audit/dunia/uji-selftest-menolak.sh   # Sharon: the selftests refuse a world-loaded database
+          node audit/perjalanan/j1.mjs
+      - name: J1 · the walk in EN (1280)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+          AUDIT_BAHASA: en
+          AUDIT_LEBAR: "1280"
+        run: node audit/perjalanan/j1.mjs
+      - name: J1 · the branches (1280, ID; a wrong card PIN to the wait, a mistyped number, the tour reopened, out and in)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+          AUDIT_CABANG: "1"
+        run: node audit/perjalanan/j1.mjs
+      - name: W14 · the certificates, through the product's own route (each holder signs in; POST /api/certificates/issue)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          CERT_SECRET_KEY_V1: synthetic-certificate-key-fable04-32plus   # CI's synthetic key (as the app's): the signatures are checked against it
+        run: node audit/dunia/terbitkan.mjs
+      # J2 changes the world (a whole certifying cycle): it loads the world afresh before each walk itself
+      - name: J2 · one chapter, start to certificate (1280, 390, 320; EN at 1280; the screen-reader, reduced-motion and throttled passes)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+        run: |
+          set -euo pipefail
+          node audit/perjalanan/j2.mjs
+          AUDIT_BAHASA=en AUDIT_LEBAR=1280 node audit/perjalanan/j2.mjs
+          for L in pembaca-layar gerak-dikurangi jaringan-lambat; do AUDIT_LALUAN=$L AUDIT_LEBAR=1280 node audit/perjalanan/j2.mjs; done
+          AUDIT_CABANG=1 node audit/perjalanan/j2.mjs
+      # J3 changes the world (a retake requested, approved, resumed and finished): it loads the world afresh per walk
+      - name: J3 · the gate, the retake, the new result (1280, 390, 320; EN; the three passes; the W7/W8 branches)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+        run: |
+          set -euo pipefail
+          node audit/perjalanan/j3.mjs
+          AUDIT_BAHASA=en AUDIT_LEBAR=1280 node audit/perjalanan/j3.mjs
+          for L in pembaca-layar gerak-dikurangi jaringan-lambat; do AUDIT_LALUAN=$L AUDIT_LEBAR=1280 node audit/perjalanan/j3.mjs; done
+          AUDIT_CABANG=1 node audit/perjalanan/j3.mjs
+      # J4 changes the world (a sitting resumed, ended, timed out; a maintenance window): it loads the world afresh per walk
+      - name: J4 · away from a sitting and back (1280, 390, 320; EN; the three passes; not counted, time out, maintenance)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+        run: |
+          set -euo pipefail
+          node audit/perjalanan/j4.mjs
+          AUDIT_BAHASA=en AUDIT_LEBAR=1280 node audit/perjalanan/j4.mjs
+          for L in pembaca-layar gerak-dikurangi jaringan-lambat; do AUDIT_LALUAN=$L AUDIT_LEBAR=1280 node audit/perjalanan/j4.mjs; done
+          AUDIT_CABANG=1 node audit/perjalanan/j4.mjs
+      # J7 changes the world (a key corrected, certificates reviewed, revoked and reissued): it loads the world afresh
+      # per walk and issues W14's certificates through the product each time (terbitkan.mjs, CI's synthetic key)
+      - name: J7 · a key correction after results exist (1280, 390, 320; EN; the three passes)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+          CERT_SECRET_KEY_V1: synthetic-certificate-key-fable04-32plus   # CI's synthetic key (as the app's)
+          # AR-A's assertions (A1, A2) ride J7 on a manual run against a target product; a push run is unchanged
+          AUDIT_AR_A: ${{ inputs.sasaran != '' && '1' || '' }}
+        run: |
+          set -euo pipefail
+          node audit/perjalanan/j7.mjs
+          AUDIT_BAHASA=en AUDIT_LEBAR=1280 node audit/perjalanan/j7.mjs
+          for L in pembaca-layar gerak-dikurangi jaringan-lambat; do AUDIT_LALUAN=$L AUDIT_LEBAR=1280 node audit/perjalanan/j7.mjs; done
+      # J5 changes the world (a chapter given, an Uji Cepat run through an emergency stop, a schedule, added time)
+      - name: J5 · a teacher's week (1280, 390, 320; EN; the three passes)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+        run: |
+          set -euo pipefail
+          node audit/perjalanan/j5.mjs
+          AUDIT_BAHASA=en AUDIT_LEBAR=1280 node audit/perjalanan/j5.mjs
+          for L in pembaca-layar gerak-dikurangi jaringan-lambat; do AUDIT_LALUAN=$L AUDIT_LEBAR=1280 node audit/perjalanan/j5.mjs; done
+      # J6 changes the world (AI drafts, refusals, the package checked, submitted and approved); the app runs with
+      # PINTAR_AI_STUB_HARNESS=1 (the local stand-in, never a real provider); the ceiling is set and reset by fixture
+      - name: J6 · authoring with AI drafts (1280, 390, 320; EN; the three passes)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+        run: |
+          set -euo pipefail
+          node audit/perjalanan/j6.mjs
+          AUDIT_BAHASA=en AUDIT_LEBAR=1280 node audit/perjalanan/j6.mjs
+          for L in pembaca-layar gerak-dikurangi jaringan-lambat; do AUDIT_LALUAN=$L AUDIT_LEBAR=1280 node audit/perjalanan/j6.mjs; done
+      # J8 sets a school year up from W15's empty school (fixtures w15-paket, and w15-staf after its L1)
+      - name: J8 · a school year set up (1280, 390, 320; EN; the three passes)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+        run: |
+          set -euo pipefail
+          node audit/perjalanan/j8.mjs
+          AUDIT_BAHASA=en AUDIT_LEBAR=1280 node audit/perjalanan/j8.mjs
+          for L in pembaca-layar gerak-dikurangi jaringan-lambat; do AUDIT_LALUAN=$L AUDIT_LEBAR=1280 node audit/perjalanan/j8.mjs; done
+      # J10 changes the world (set-up done, passwords recovered, sessions locked): it loads the world afresh per walk;
+      # the email path reads its code from the Mailpit sink started above; L5 waits the real 5-minute lock
+      - name: J10 · locked out (1280, 390, 320; EN; the three passes; the tour-open branch)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+        run: |
+          set -euo pipefail
+          node audit/perjalanan/j10.mjs
+          AUDIT_BAHASA=en AUDIT_LEBAR=1280 node audit/perjalanan/j10.mjs
+          for L in pembaca-layar gerak-dikurangi jaringan-lambat; do AUDIT_LALUAN=$L AUDIT_LEBAR=1280 node audit/perjalanan/j10.mjs; done
+          AUDIT_CABANG=1 node audit/perjalanan/j10.mjs
+      # J11 reads the school (W18): read-only, so on a world loaded once
+      - name: J11 · reading the school (1280, 390, 320; then EN at 1280)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+        run: |
+          set -euo pipefail
+          node audit/perjalanan/j11.mjs
+          AUDIT_BAHASA=en AUDIT_LEBAR=1280 node audit/perjalanan/j11.mjs
+      # J9 changes the world (a promotion, a transfer): it loads the world afresh before each walk itself
+      - name: J9 · a promotion, then a transfer across it (1280, 390, 320; then EN at 1280)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+        run: |
+          set -euo pipefail
+          node audit/perjalanan/j9.mjs
+          AUDIT_BAHASA=en AUDIT_LEBAR=1280 node audit/perjalanan/j9.mjs
+      # J12 changes the world (maintenance, a stop, roles): it loads the world afresh before each walk itself
+      - name: J12 · operating PINTAR (1280, 390, 320; then EN at 1280)
+        if: success() || failure()
+        env:
+          APP_URL: http://127.0.0.1:3999
+          AUDIT_OUT: ${{ github.workspace }}/audit-out/perjalanan
+        run: |
+          set -euo pipefail
+          node audit/perjalanan/j12.mjs
+          AUDIT_BAHASA=en AUDIT_LEBAR=1280 node audit/perjalanan/j12.mjs
+      - name: Keep the captures
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-79-perjalanan-${{ github.sha }}
+          path: audit-out/perjalanan
+          retention-days: 30
+      - name: The app's log, when a walk stopped
+        if: failure()
+        run: tail -80 "$RUNNER_TEMP/app.log" || true

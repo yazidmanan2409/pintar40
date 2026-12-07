@@ -1,0 +1,59 @@
+SAMPAI       j4 1280 L1   Galih returns: the open test needs his teacher's permission
+SAMPAI       j4 1280 L2   the teacher allows it
+SAMPAI       j4 1280 L3   Galih resumes; the network is lost while he answers one more, then returns :: before IN_PROGRESS answered 2 · offline IN_PROGRESS answered 2 · back online IN_PROGRESS answered 3
+SAMPAI       j4 1280 L4   the teacher ends it, scored; then both views
+SAMPAI       j4 390 L1   Galih returns: the open test needs his teacher's permission
+SAMPAI       j4 390 L2   the teacher allows it
+SAMPAI       j4 390 L3   Galih resumes; the network is lost while he answers one more, then returns :: before IN_PROGRESS answered 2 · offline IN_PROGRESS answered 2 · back online IN_PROGRESS answered 3
+SAMPAI       j4 390 L4   the teacher ends it, scored; then both views
+SAMPAI       j4 320 L1   Galih returns: the open test needs his teacher's permission
+SAMPAI       j4 320 L2   the teacher allows it
+SAMPAI       j4 320 L3   Galih resumes; the network is lost while he answers one more, then returns :: before IN_PROGRESS answered 2 · offline IN_PROGRESS answered 2 · back online IN_PROGRESS answered 3
+SAMPAI       j4 320 L4   the teacher ends it, scored; then both views
+SAMPAI       j4-arc-jam 1280 G3a  Galih asks to continue; his teacher allows it
+SAMPAI       j4-arc-jam 1280 G3b  deadline in 75 s; the device's clock 10 minutes ahead: no lock
+SAMPAI       j4-arc-jam 1280 G3c  deadline 30 s ago, not yet closed; the device's clock 10 minutes behind: locked
+AR-C G3 1280: semua HIJAU (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j4/j4-arc-jam/standar-id-1280/ar-c.jsonl)
+SAMPAI       j4-arc-jam 390 G3a  Galih asks to continue; his teacher allows it
+SAMPAI       j4-arc-jam 390 G3b  deadline in 75 s; the device's clock 10 minutes ahead: no lock
+SAMPAI       j4-arc-jam 390 G3c  deadline 30 s ago, not yet closed; the device's clock 10 minutes behind: locked
+AR-C G3 390: semua HIJAU (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j4/j4-arc-jam/standar-id-390/ar-c.jsonl)
+SAMPAI       j4-arc-jam 320 G3a  Galih asks to continue; his teacher allows it
+SAMPAI       j4-arc-jam 320 G3b  deadline in 75 s; the device's clock 10 minutes ahead: no lock
+SAMPAI       j4-arc-jam 320 G3c  deadline 30 s ago, not yet closed; the device's clock 10 minutes behind: locked
+AR-C G3 320: semua HIJAU (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j4/j4-arc-jam/standar-id-320/ar-c.jsonl)
+SAMPAI AKHIR  standar/id/1280  Galih · guru 8A  [keadaan fiksasi: tenggat satu pengerjaan dimajukan, lalu sudah lewat dan belum ditutup (dibuat melewati penjaga hari ini); jam perangkat digeser di halaman uji ini saja (±10 menit)]  G3a:SAMPAI G3b:SAMPAI G3c:SAMPAI
+SAMPAI AKHIR  standar/id/390  Galih · guru 8A  [keadaan fiksasi: tenggat satu pengerjaan dimajukan, lalu sudah lewat dan belum ditutup (dibuat melewati penjaga hari ini); jam perangkat digeser di halaman uji ini saja (±10 menit)]  G3a:SAMPAI G3b:SAMPAI G3c:SAMPAI
+SAMPAI AKHIR  standar/id/320  Galih · guru 8A  [keadaan fiksasi: tenggat satu pengerjaan dimajukan, lalu sudah lewat dan belum ditutup (dibuat melewati penjaga hari ini); jam perangkat digeser di halaman uji ini saja (±10 menit)]  G3a:SAMPAI G3b:SAMPAI G3c:SAMPAI
+j4-arc-jam: every walk reached its last screen
+SAMPAI       j4-arc-waktu 1280 W1   the teacher's «Atur» for Galih's timed sitting: «Tambah waktu»
+SAMPAI       j4-arc-waktu 1280 W2   untimed with the schedule's close kept (fixture w9-tanpa-batas-tutup): atur.tanpa_batas, no «Tambah waktu»
+SAMPAI       j4-arc-waktu 1280 W3   untimed with no close (fixture w9-tanpa-batas): «Tanpa batas waktu» alone, no «Tambah waktu»
+AR-C C6 waktu 1280: semua HIJAU (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j4/j4-arc-waktu/standar-id-1280/ar-c.jsonl)
+SAMPAI       j4-arc-waktu 390 W1   the teacher's «Atur» for Galih's timed sitting: «Tambah waktu»
+SAMPAI       j4-arc-waktu 390 W2   untimed with the schedule's close kept (fixture w9-tanpa-batas-tutup): atur.tanpa_batas, no «Tambah waktu»
+SAMPAI       j4-arc-waktu 390 W3   untimed with no close (fixture w9-tanpa-batas): «Tanpa batas waktu» alone, no «Tambah waktu»
+AR-C C6 waktu 390: semua HIJAU (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j4/j4-arc-waktu/standar-id-390/ar-c.jsonl)
+SAMPAI       j4-arc-waktu 320 W1   the teacher's «Atur» for Galih's timed sitting: «Tambah waktu»
+SAMPAI       j4-arc-waktu 320 W2   untimed with the schedule's close kept (fixture w9-tanpa-batas-tutup): atur.tanpa_batas, no «Tambah waktu»
+SAMPAI       j4-arc-waktu 320 W3   untimed with no close (fixture w9-tanpa-batas): «Tanpa batas waktu» alone, no «Tambah waktu»
+AR-C C6 waktu 320: semua HIJAU (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j4/j4-arc-waktu/standar-id-320/ar-c.jsonl)
+SAMPAI AKHIR  standar/id/1280  guru 8A  [keadaan fiksasi: pengerjaan tanpa batas waktu (dibuat melewati penjaga hari ini), W2 dengan jadwal ditutup, W3 tanpa]  W1:SAMPAI W2:SAMPAI W3:SAMPAI
+SAMPAI AKHIR  standar/id/390  guru 8A  [keadaan fiksasi: pengerjaan tanpa batas waktu (dibuat melewati penjaga hari ini), W2 dengan jadwal ditutup, W3 tanpa]  W1:SAMPAI W2:SAMPAI W3:SAMPAI
+SAMPAI AKHIR  standar/id/320  guru 8A  [keadaan fiksasi: pengerjaan tanpa batas waktu (dibuat melewati penjaga hari ini), W2 dengan jadwal ditutup, W3 tanpa]  W1:SAMPAI W2:SAMPAI W3:SAMPAI
+j4-arc-waktu: every walk reached its last screen
+SAMPAI       j4-arc-akhir 1280 A1   the teacher ends it, scored; Galih's result page says how and when
+AR-C C6 akhir 1280: semua HIJAU (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j4/j4-arc-akhir/standar-id-1280/ar-c.jsonl)
+SAMPAI       j4-arc-akhir 390 A1   the teacher ends it, scored; Galih's result page says how and when
+AR-C C6 akhir 390: semua HIJAU (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j4/j4-arc-akhir/standar-id-390/ar-c.jsonl)
+SAMPAI       j4-arc-akhir 320 A1   the teacher ends it, scored; Galih's result page says how and when
+AR-C C6 akhir 320: semua HIJAU (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j4/j4-arc-akhir/standar-id-320/ar-c.jsonl)
+SAMPAI AKHIR  standar/id/1280  Galih · guru 8A  A1:SAMPAI
+SAMPAI AKHIR  standar/id/390  Galih · guru 8A  A1:SAMPAI
+SAMPAI AKHIR  standar/id/320  Galih · guru 8A  A1:SAMPAI
+j4-arc-akhir: every walk reached its last screen
+SAMPAI AKHIR  standar/id/1280  Galih · guru 8A  L1:SAMPAI L2:SAMPAI L3:SAMPAI L4:SAMPAI
+SAMPAI AKHIR  standar/id/390  Galih · guru 8A  L1:SAMPAI L2:SAMPAI L3:SAMPAI L4:SAMPAI
+SAMPAI AKHIR  standar/id/320  Galih · guru 8A  L1:SAMPAI L2:SAMPAI L3:SAMPAI L4:SAMPAI
+j4: every walk reached its last screen
+J4 with AR-C (freeze walk): ACCEPTED

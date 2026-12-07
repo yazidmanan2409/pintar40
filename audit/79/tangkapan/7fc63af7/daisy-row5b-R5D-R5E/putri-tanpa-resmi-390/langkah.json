@@ -1,0 +1,83 @@
+{
+  "perjalanan": "arc-daisy-putri-tanpa-resmi",
+  "nama": "AR-C · putri-tanpa-resmi",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "keadaan fiksasi: pengerjaan pratinjau, bukan bukti resmi (sintetis)"
+  ],
+  "mulai": "2026-12-02T04:16:48.661Z",
+  "langkah": [
+    {
+      "id": "D0",
+      "judul": "sign in",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/belajar",
+      "ms": 2404
+    },
+    {
+      "id": "02-beranda",
+      "judul": "02-beranda",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-02-beranda"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "BELAJAR Halo, Putri Ini yang sedang berjalan hari ini. LANGKAH BERIKUTNYA Matematika · Persamaan Linear Satu Variabel Tidak ada hasil resmi Kesempatan ini bukan pengerjaan resmi, jadi tidak ada hasil yang dicatat untuk bab ini. Pemetaan Awal Peta Bacaan Personal Pelajaran Uji Penguasaan Hasil Lihat semua langkah PEMBELAJARAN ANDA MATEMATIKA · KELAS 8 Persamaan Linear Satu Variabel Selesai · Tidak ada hasil resmi HASIL BELAJAR Semua bab yang sudah Anda kerjakan dalam satu halaman, dengan bagian yang perlu dipelajari lagi. Lihat hasil belajar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/belajar",
+      "ms": 1829
+    },
+    {
+      "id": "03-lanjut",
+      "judul": "03-lanjut",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-03-lanjut"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "← Hasil SETELAH BAB INI Apa berikutnya Tidak ada hasil resmi Kesempatan ini bukan pengerjaan resmi, jadi tidak ada hasil yang dicatat untuk bab ini. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/belajar/c9ece958-f4a2-4c39-ae27-bccc730be213/lanjut",
+      "ms": 1695
+    },
+    {
+      "id": "04-hasil-belajar",
+      "judul": "04-hasil-belajar",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-04-hasil-belajar"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "Hasil belajar Semua bab yang sudah Anda kerjakan, sampai 2 Des 2026, 11.16 WIB. Hanya hasil Anda sendiri. ← Belajar Cetak laporan Bagian A Hasil per bab Belum ada bab dengan hasil yang berlaku. Keterangan tiap bab ada di bawah. Matematika · Persamaan Linear Satu Variabel Tidak ada hasil resmi Bagian B Apa berikutnya Hasil lengkap Matematika · Persamaan Linear Satu Variabel"
+      },
+      "tab": 0,
+      "url": "/belajar/hasil",
+      "ms": 1739
+    },
+    {
+      "id": "D9",
+      "judul": "sign out",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/",
+      "ms": 258
+    }
+  ],
+  "selesai": "2026-12-02T04:16:56.588Z",
+  "sampai_akhir": true
+}

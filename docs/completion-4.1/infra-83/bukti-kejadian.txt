@@ -1,0 +1,507 @@
+# bukti-kejadian · 2026-12-07T01:37:03Z · commit 689f70bc
+
+## plant 1: only the stack's database container stops (the runtime stays up)
+
+$ docker stop -t 5 supabase_db_pintar40
+supabase_db_pintar40
+[rc=0]
+
+## the check-only gate still names INFRA stack, unchanged
+
+$ scripts/dev/siap.sh --tanpa-pulih
+siap: trace: same boot as the last check (uptime 4412s)
+siap: disk ok (43.5G free, minimum 10G)
+siap: runtime ok
+siap: images ok (6 present, all pinned by digest)
+siap: incident captured: /tmp/pintar-siap-log/kejadian-20261207T013705Z-stack.txt
+INFRA stack: the database does not answer on 54322
+[rc=3]
+
+$ periksa stack
+file: /tmp/pintar-siap-log/kejadian-20261207T013705Z-stack.txt
+INCIDENT · stack found down · 2026-12-07T01:37:05Z · mode=check run=-
+
+== runtime
+docker answers: yes
+dockerd running:  3564 Mon Dec  7 01:36:14 2026       00:51 dockerd
+containerd running:  3599 Mon Dec  7 01:36:14 2026       00:51 containerd
+on disk: /var/run/docker.sock (2026-12-07 01:36:14.116695660 +0000)
+on disk: /var/run/docker/containerd/containerd.sock (2026-12-07 01:36:14.152946701 +0000)
+on disk: /var/run/docker.pid (2026-12-07 01:36:14.116695660 +0000)
+
+== containers
+mailpit	running	Up 22 seconds (healthy)
+supabase_storage_pintar40	running	Up 34 seconds (healthy)
+supabase_rest_pintar40	running	Up 34 seconds
+supabase_auth_pintar40	running	Up 34 seconds (healthy)
+supabase_kong_pintar40	running	Up 34 seconds (healthy)
+supabase_db_pintar40	exited	Exited (0) 1 second ago
+/supabase_storage_pintar40 state=running exit=0 oom_killed=false restarts=0 started=2026-12-07T01:36:31.095033647Z finished=0001-01-01T00:00:00Z error=
+/supabase_rest_pintar40 state=running exit=0 oom_killed=false restarts=0 started=2026-12-07T01:36:30.840205979Z finished=0001-01-01T00:00:00Z error=
+/supabase_auth_pintar40 state=running exit=0 oom_killed=false restarts=0 started=2026-12-07T01:36:30.621632942Z finished=0001-01-01T00:00:00Z error=
+/supabase_kong_pintar40 state=running exit=0 oom_killed=false restarts=0 started=2026-12-07T01:36:30.33810801Z finished=0001-01-01T00:00:00Z error=
+/supabase_db_pintar40 state=exited exit=0 oom_killed=false restarts=0 started=2026-12-07T01:36:19.500036156Z finished=2026-12-07T01:37:04.258301974Z error=
+
+== dockerd log (last 60 lines)
+-- /tmp/pintar-siap-log/dockerd.log (modified 2026-12-07 01:37:04.736949708 +0000)
+time="2026-12-07T01:36:14.252044739Z" level=info msg="shim disconnected" id=3c8ca97193189bfab6989ffb8285db6168830c4190487ce0a55a8d9e8508c9e3 namespace=moby
+time="2026-12-07T01:36:14.252066450Z" level=info msg="cleaning up after shim disconnected" id=3c8ca97193189bfab6989ffb8285db6168830c4190487ce0a55a8d9e8508c9e3 namespace=moby
+time="2026-12-07T01:36:14.252070073Z" level=info msg="cleaning up dead shim" id=3c8ca97193189bfab6989ffb8285db6168830c4190487ce0a55a8d9e8508c9e3 namespace=moby
+time="2026-12-07T01:36:14.264768629Z" level=info msg="received task-delete event from containerd" container=a6d12684675f63cd466e76221e8d13ac85f7e72cdfcd22d28744a044b3063eaa module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:36:14.264873106Z" level=info msg="shim disconnected" id=a6d12684675f63cd466e76221e8d13ac85f7e72cdfcd22d28744a044b3063eaa namespace=moby
+time="2026-12-07T01:36:14.264898034Z" level=info msg="cleaning up after shim disconnected" id=a6d12684675f63cd466e76221e8d13ac85f7e72cdfcd22d28744a044b3063eaa namespace=moby
+time="2026-12-07T01:36:14.264902911Z" level=info msg="cleaning up dead shim" id=a6d12684675f63cd466e76221e8d13ac85f7e72cdfcd22d28744a044b3063eaa namespace=moby
+time="2026-12-07T01:36:14.272133266Z" level=info msg="received task-delete event from containerd" container=f002fe6c15bcc3484c693496a9bf895cf9af7db706a157b0772e807397bcab22 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:36:14.273143220Z" level=info msg="shim disconnected" id=f002fe6c15bcc3484c693496a9bf895cf9af7db706a157b0772e807397bcab22 namespace=moby
+time="2026-12-07T01:36:14.273159436Z" level=info msg="cleaning up after shim disconnected" id=f002fe6c15bcc3484c693496a9bf895cf9af7db706a157b0772e807397bcab22 namespace=moby
+time="2026-12-07T01:36:14.273162748Z" level=info msg="cleaning up dead shim" id=f002fe6c15bcc3484c693496a9bf895cf9af7db706a157b0772e807397bcab22 namespace=moby
+time="2026-12-07T01:36:14.528222975Z" level=info msg="shim disconnected" id=4e283276b0d44051a2552881528043d02da6837f341403913f9b61b90b48741c namespace=moby
+time="2026-12-07T01:36:14.528250980Z" level=info msg="cleaning up after shim disconnected" id=4e283276b0d44051a2552881528043d02da6837f341403913f9b61b90b48741c namespace=moby
+time="2026-12-07T01:36:14.528254718Z" level=info msg="cleaning up dead shim" id=4e283276b0d44051a2552881528043d02da6837f341403913f9b61b90b48741c namespace=moby
+time="2026-12-07T01:36:14.528471018Z" level=info msg="received task-delete event from containerd" container=4e283276b0d44051a2552881528043d02da6837f341403913f9b61b90b48741c module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:36:16.245825329Z" level=info msg="received task-delete event from containerd" container=e914cdb7927e163695eb4127b946e0517563d635a1ba07071d3f0ade2d6b5bbb module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:36:16.245999442Z" level=info msg="shim disconnected" id=e914cdb7927e163695eb4127b946e0517563d635a1ba07071d3f0ade2d6b5bbb namespace=moby
+time="2026-12-07T01:36:16.246048371Z" level=info msg="cleaning up after shim disconnected" id=e914cdb7927e163695eb4127b946e0517563d635a1ba07071d3f0ade2d6b5bbb namespace=moby
+time="2026-12-07T01:36:16.246055913Z" level=info msg="cleaning up dead shim" id=e914cdb7927e163695eb4127b946e0517563d635a1ba07071d3f0ade2d6b5bbb namespace=moby
+time="2026-12-07T01:36:16.293272998Z" level=info msg="Deleting nftables IPv4 rules" error="running nft: /dev/stdin:1:17-30: Error: Could not process rule: No such file or directory\ndelete table ip docker-bridges\n                ^^^^^^^^^^^^^^\n exit status 1"
+time="2026-12-07T01:36:16.310180892Z" level=info msg="Deleting nftables IPv6 rules" error="running nft: /dev/stdin:1:18-31: Error: Could not process rule: No such file or directory\ndelete table ip6 docker-bridges\n                 ^^^^^^^^^^^^^^\n exit status 1"
+time="2026-12-07T01:36:16.887827216Z" level=info msg="failed to read ipv6 net.ipv6.conf.<bridge>.accept_ra" bridge=docker0 syspath=/proc/sys/net/ipv6/conf/docker0/accept_ra
+time="2026-12-07T01:36:16.992426122Z" level=info msg="Removing stale sandbox" cid=f002fe6c15bc isRestore=false sid=c119be2048a9
+time="2026-12-07T01:36:17.077223762Z" level=info msg="Removing stale sandbox" cid=5a215319ea61 isRestore=false sid=fee5df4f2a8f
+time="2026-12-07T01:36:17.104021508Z" level=info msg="Removing stale sandbox" cid=4e283276b0d4 isRestore=false sid=173e4c1c50c3
+time="2026-12-07T01:36:17.280710202Z" level=info msg="Removing stale sandbox" cid=a6d12684675f isRestore=false sid=2281a02c1510
+time="2026-12-07T01:36:17.351898077Z" level=info msg="Removing stale sandbox" cid=3c8ca9719318 isRestore=false sid=3221f50b3657
+time="2026-12-07T01:36:17.375935909Z" level=info msg="Removing stale sandbox" cid=e914cdb7927e isRestore=false sid=85ef27c2f2c6
+time="2026-12-07T01:36:17.555681836Z" level=info msg="failed to read ipv6 net.ipv6.conf.<bridge>.accept_ra" bridge=docker0 syspath=/proc/sys/net/ipv6/conf/docker0/accept_ra
+time="2026-12-07T01:36:17.587483627Z" level=warning msg="error locating sandbox id fee5df4f2a8f09b78938be90600b557e60cb82a945ca999a5386d15c9ad9f576: sandbox fee5df4f2a8f09b78938be90600b557e60cb82a945ca999a5386d15c9ad9f576 not found"
+time="2026-12-07T01:36:17.587542827Z" level=warning msg="error locating sandbox id 3221f50b365721a5b3dfcb4b02e3efacfccc153a05c22bd1163acbfe622cd391: sandbox 3221f50b365721a5b3dfcb4b02e3efacfccc153a05c22bd1163acbfe622cd391 not found"
+time="2026-12-07T01:36:17.587554115Z" level=warning msg="error locating sandbox id c119be2048a9d1c99e492e28c8fdb8e362cb2ec59b6f87f5002737ed0897dd4a: sandbox c119be2048a9d1c99e492e28c8fdb8e362cb2ec59b6f87f5002737ed0897dd4a not found"
+time="2026-12-07T01:36:17.587563803Z" level=warning msg="error locating sandbox id 85ef27c2f2c63f4cf1179221e22d9916f9a167afeed3b3fa9e2652c2cdd6c496: sandbox 85ef27c2f2c63f4cf1179221e22d9916f9a167afeed3b3fa9e2652c2cdd6c496 not found"
+time="2026-12-07T01:36:17.587573668Z" level=warning msg="error locating sandbox id 2281a02c15104a9cc843a53347fad7ce99946add679fa4df872c00687ce1147f: sandbox 2281a02c15104a9cc843a53347fad7ce99946add679fa4df872c00687ce1147f not found"
+time="2026-12-07T01:36:17.587583270Z" level=warning msg="error locating sandbox id 173e4c1c50c3d1737492bf5142f1cd312d93d9859ee0f84badfdfbfeb41ea1ec: sandbox 173e4c1c50c3d1737492bf5142f1cd312d93d9859ee0f84badfdfbfeb41ea1ec not found"
+time="2026-12-07T01:36:17.587907223Z" level=info msg="Loading containers: done."
+time="2026-12-07T01:36:17.596684035Z" level=warning msg="WARNING: Support for cgroup v1 is deprecated and planned to be removed by no later than May 2029 (https://github.com/moby/moby/issues/51111)"
+time="2026-12-07T01:36:17.596713295Z" level=info msg="Docker daemon" commit=06db173 containerd-snapshotter=true storage-driver=overlayfs version=29.10.0
+time="2026-12-07T01:36:17.596757559Z" level=info msg="Initializing buildkit"
+time="2026-12-07T01:36:17.810609674Z" level=info msg="Completed buildkit initialization"
+time="2026-12-07T01:36:17.813892363Z" level=info msg="Daemon has completed initialization"
+time="2026-12-07T01:36:17.813938493Z" level=info msg="API listen on /var/run/docker.sock"
+time="2026-12-07T01:36:19.324174269Z" level=info msg="failed to read ipv6 net.ipv6.conf.<bridge>.accept_ra" bridge=br-965671471eda syspath=/proc/sys/net/ipv6/conf/br-965671471eda/accept_ra
+time="2026-12-07T01:36:19.507450634Z" level=info msg="connecting to shim e5be75283ffa5b2bc9ef1926e0d8c78fc4cad5f6b1e56623dfdaf74216f3c3d5" address="unix:///run/containerd/s/42daef84dde952b9bb3aa88798c3bd24943ea8e1ec0f6d42780873473be890eb" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:36:19.607182914Z" level=info msg="sbJoin: gwep4 ''->'dbad93f8a0a1', gwep6 ''->''" eid=dbad93f8a0a1 ep=supabase_db_pintar40 net=supabase_network_pintar40 nid=965671471eda
+time="2026-12-07T01:36:30.345088358Z" level=info msg="connecting to shim c3982b773dd7f01869fec54e98f2b4dbd578a6eed1524e176d41f73c50d1648e" address="unix:///run/containerd/s/9377a23202934a960598d07e90bb9fbcc7ea1052cadc78bee8981f3b6e96b328" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:36:30.466541646Z" level=info msg="sbJoin: gwep4 ''->'1030f40e1df1', gwep6 ''->''" eid=1030f40e1df1 ep=supabase_kong_pintar40 net=supabase_network_pintar40 nid=965671471eda
+time="2026-12-07T01:36:30.631019543Z" level=info msg="connecting to shim ca0d17d8aa97ead7f3fc22344995c5a33fcdd2144f8e6443f1ed1cb4b9d7812e" address="unix:///run/containerd/s/0e48344e8ff7918d4b7ebf0d5264e2700994afd7f7fd792269f20fbb7d5806da" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:36:30.733544266Z" level=info msg="sbJoin: gwep4 ''->'ecbf9bbd4813', gwep6 ''->''" eid=ecbf9bbd4813 ep=supabase_auth_pintar40 net=supabase_network_pintar40 nid=965671471eda
+time="2026-12-07T01:36:30.848470871Z" level=info msg="connecting to shim b900823ba1f137fcce78dc67a65911036d88c483d79b9d28c645f1b4c08c87a6" address="unix:///run/containerd/s/d8cde9fc7137e86a36e7ff2f0baab7ca0f167752be38da716254e295d1a5511d" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:36:30.945995119Z" level=info msg="sbJoin: gwep4 ''->'ffc46d7830ab', gwep6 ''->''" eid=ffc46d7830ab ep=supabase_rest_pintar40 net=supabase_network_pintar40 nid=965671471eda
+time="2026-12-07T01:36:31.102704825Z" level=info msg="connecting to shim 96bf807e00e5507eaf06d6b762423185854db2c7634e692e8d10b4e277f2495c" address="unix:///run/containerd/s/c4f58d9bf7503d47fe85a4bf8388e9e71fb62ecf5f02e158b493decae9700363" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:36:31.202976873Z" level=info msg="sbJoin: gwep4 ''->'017499a98f59', gwep6 ''->''" eid=017499a98f59 ep=supabase_storage_pintar40 net=supabase_network_pintar40 nid=965671471eda
+time="2026-12-07T01:36:42.385753253Z" level=info msg="connecting to shim 76aedef7dcbf3905353759cea1575ea791a9b46cf65cd79d73fd142496093430" address="unix:///run/containerd/s/798f9aa5f661146599ef2bbc22fae2e154f69162c7a37d4d67136a9b390c16aa" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:36:42.463547476Z" level=info msg="sbJoin: gwep4 ''->'de98cfdbf833', gwep6 ''->''" eid=de98cfdbf833 ep=mailpit net=bridge nid=5fed41971ceb
+time="2026-12-07T01:37:04.206627068Z" level=info msg="stopping restart-manager" container=e5be75283ffa5b2bc9ef1926e0d8c78fc4cad5f6b1e56623dfdaf74216f3c3d5
+time="2026-12-07T01:37:04.268354071Z" level=info msg="received task-delete event from containerd" container=e5be75283ffa5b2bc9ef1926e0d8c78fc4cad5f6b1e56623dfdaf74216f3c3d5 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:37:04.268410501Z" level=info msg="shim disconnected" id=e5be75283ffa5b2bc9ef1926e0d8c78fc4cad5f6b1e56623dfdaf74216f3c3d5 namespace=moby
+time="2026-12-07T01:37:04.268435912Z" level=info msg="cleaning up after shim disconnected" id=e5be75283ffa5b2bc9ef1926e0d8c78fc4cad5f6b1e56623dfdaf74216f3c3d5 namespace=moby
+time="2026-12-07T01:37:04.268440044Z" level=info msg="cleaning up dead shim" id=e5be75283ffa5b2bc9ef1926e0d8c78fc4cad5f6b1e56623dfdaf74216f3c3d5 namespace=moby
+
+== memory, swap, disk
+MemTotal:       16473424 kB
+MemAvailable:   15355164 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda        252G   26G   44G  37% /
+/dev/vda        252G   26G   44G  37% /
+machine: boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4413 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15712989184 disk_free=46746320896
+
+== boot and clock
+this boot: 31e7c115-6826-4c88-8fd8-67993f1ba9a2, began 2026-12-07T00:23:32Z, uptime 4413 s
+the trace's previous check: 2026-12-07T01:36:42Z, boot 31e7c115-6826-4c88-8fd8-67993f1ba9a2, uptime 4390 s (result READY)
+same boot: wall clock advanced 23 s, uptime 23 s since that check; clock jump 0 s
+kernel log (oom, kill, clock, suspend, docker):
+[Mon Dec  7 01:34:37 2026] docker0: port 1(vetha39d143) entered disabled state
+[Mon Dec  7 01:34:37 2026] docker0: port 1(vetha39d143) entered disabled state
+[Mon Dec  7 01:35:03 2026] docker0: port 1(veth5c7c004) entered blocking state
+[Mon Dec  7 01:35:03 2026] docker0: port 1(veth5c7c004) entered disabled state
+[Mon Dec  7 01:35:03 2026] docker0: port 1(veth5c7c004) entered blocking state
+[Mon Dec  7 01:35:03 2026] docker0: port 1(veth5c7c004) entered forwarding state
+[Mon Dec  7 01:36:17 2026] docker0: port 1(veth5c7c004) entered disabled state
+[Mon Dec  7 01:36:17 2026] docker0: port 1(veth5c7c004) entered disabled state
+[Mon Dec  7 01:36:42 2026] docker0: port 1(veth439a9d2) entered blocking state
+[Mon Dec  7 01:36:42 2026] docker0: port 1(veth439a9d2) entered disabled state
+[Mon Dec  7 01:36:42 2026] docker0: port 1(veth439a9d2) entered blocking state
+[Mon Dec  7 01:36:42 2026] docker0: port 1(veth439a9d2) entered forwarding state
+
+== processes touching docker
+ 3564 Mon Dec  7 01:36:14 2026       00:51 dockerd
+ 3599 Mon Dec  7 01:36:14 2026       00:51 /usr/bin/containerd --config /var/run/docker/containerd/containerd.toml
+ 4606 Mon Dec  7 01:36:19 2026       00:45 [containerd-shim] <defunct>
+ 4863 Mon Dec  7 01:36:30 2026       00:35 /usr/bin/containerd-shim-runc-v2 -namespace moby -id c3982b773dd7f01869fec54e98f2b4dbd578a6eed1524e176d41f73c50d1648e -address /var/run/docker/containerd/containerd.sock
+ 4912 Mon Dec  7 01:36:30 2026       00:34 /usr/bin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 54321 -container-ip 172.18.0.3 -container-port 8000 -use-listen-fd
+ 5206 Mon Dec  7 01:36:30 2026       00:34 /usr/bin/containerd-shim-runc-v2 -namespace moby -id ca0d17d8aa97ead7f3fc22344995c5a33fcdd2144f8e6443f1ed1cb4b9d7812e -address /var/run/docker/containerd/containerd.sock
+ 5845 Mon Dec  7 01:36:30 2026       00:34 /usr/bin/containerd-shim-runc-v2 -namespace moby -id b900823ba1f137fcce78dc67a65911036d88c483d79b9d28c645f1b4c08c87a6 -address /var/run/docker/containerd/containerd.sock
+ 6247 Mon Dec  7 01:36:31 2026       00:34 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 96bf807e00e5507eaf06d6b762423185854db2c7634e692e8d10b4e277f2495c -address /var/run/docker/containerd/containerd.sock
+ 6708 Mon Dec  7 01:36:42 2026       00:23 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 76aedef7dcbf3905353759cea1575ea791a9b46cf65cd79d73fd142496093430 -address /var/run/docker/containerd/containerd.sock
+ 6759 Mon Dec  7 01:36:42 2026       00:22 /usr/bin/docker-proxy -proto tcp -host-ip 127.0.0.1 -host-port 54325 -container-ip 172.17.0.2 -container-port 1025 -use-listen-fd
+ 6765 Mon Dec  7 01:36:42 2026       00:22 /usr/bin/docker-proxy -proto tcp -host-ip 127.0.0.1 -host-port 54324 -container-ip 172.17.0.2 -container-port 8025 -use-listen-fd
+docker.sock holders:
+/run/docker.sock:    root       3564 F.... dockerd
+
+== the trace's last lines (/root/pintar-preflight/jejak-mesin.log)
+2026-12-07T01:34:31Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4259 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15533060096 disk_free=46748553216 mode=full run=- result="READY"
+2026-12-07T01:35:03Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4291 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15605223424 disk_free=46752796672 mode=full run=- result="READY"
+2026-12-07T01:35:44Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4332 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15692734464 disk_free=46746324992 mode=check run=- result="INFRA stack: the database does not answer on 54322"
+2026-12-07T01:36:10Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4358 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15556706304 disk_free=46748565504 mode=full run=- result="READY"
+2026-12-07T01:36:42Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4390 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15628562432 disk_free=46752567296 mode=full run=- result="READY"
+HIJAU: stack incident captured before recovery, every section present, no key
+[rc=0]
+
+## the full gate recovers it, READY
+
+$ scripts/dev/siap.sh
+siap: trace: same boot as the last check (uptime 4413s)
+siap: disk ok (43.5G free, minimum 10G)
+siap: runtime ok
+siap: images ok (6 present, all pinned by digest)
+siap: incident captured: /tmp/pintar-siap-log/kejadian-20261207T013706Z-stack.txt
+siap: stack not running: supabase start
+siap: stack pulih (database, Auth, Mailpit healthy)
+siap: port 3999 ok (free)
+READY
+[rc=0]
+
+## plant 2: kill the runtime (dockerd and containerd), as a container restart leaves it
+
+$ pkill -9 -x dockerd
+[rc=0]
+
+## the full gate captures the incident first, then restarts the runtime and the stack, READY
+
+$ scripts/dev/siap.sh
+siap: trace: same boot as the last check (uptime 4442s)
+siap: disk ok (43.5G free, minimum 10G)
+siap: incident captured: /tmp/pintar-siap-log/kejadian-20261207T013735Z-runtime.txt
+siap: runtime dead: restarting containerd and dockerd
+siap: runtime: removed the stale socket /var/run/docker.sock (nothing behind it, left by a previous boot or a killed daemon)
+siap: runtime: removed the stale socket /var/run/docker/containerd/containerd.sock (nothing behind it, left by a previous boot or a killed daemon)
+siap: runtime: removed the stale socket /var/run/docker/containerd/containerd.sock.ttrpc (nothing behind it, left by a previous boot or a killed daemon)
+siap: runtime: removed the stale pid file /var/run/docker.pid
+siap: runtime: removed the stale pid file /var/run/docker/containerd/containerd.pid
+siap: runtime pulih (restarted; containerd and dockerd answer)
+siap: images ok (6 present, all pinned by digest)
+siap: stack not running: supabase start
+siap: Mailpit not answering: (re)starting the sink as CI does
+siap: stack pulih (database, Auth, Mailpit healthy)
+siap: port 3999 ok (free)
+READY
+[rc=0]
+
+$ periksa runtime
+file: /tmp/pintar-siap-log/kejadian-20261207T013735Z-runtime.txt
+INCIDENT · runtime found down · 2026-12-07T01:37:35Z · mode=full run=-
+
+== runtime
+docker answers: no
+dockerd: NOT running
+containerd: NOT running
+on disk: /var/run/docker.sock (2026-12-07 01:36:14.116695660 +0000)
+on disk: /var/run/docker/containerd/containerd.sock (2026-12-07 01:36:14.152946701 +0000)
+on disk: /var/run/docker.pid (2026-12-07 01:36:14.116695660 +0000)
+
+== containers
+the runtime does not answer: container states and exit codes are not readable (see the dockerd log below)
+
+== dockerd log (last 60 lines)
+-- /tmp/pintar-siap-log/dockerd.log (modified 2026-12-07 01:37:34.912951501 +0000)
+time="2026-12-07T01:36:14.252044739Z" level=info msg="shim disconnected" id=3c8ca97193189bfab6989ffb8285db6168830c4190487ce0a55a8d9e8508c9e3 namespace=moby
+time="2026-12-07T01:36:14.252066450Z" level=info msg="cleaning up after shim disconnected" id=3c8ca97193189bfab6989ffb8285db6168830c4190487ce0a55a8d9e8508c9e3 namespace=moby
+time="2026-12-07T01:36:14.252070073Z" level=info msg="cleaning up dead shim" id=3c8ca97193189bfab6989ffb8285db6168830c4190487ce0a55a8d9e8508c9e3 namespace=moby
+time="2026-12-07T01:36:14.264768629Z" level=info msg="received task-delete event from containerd" container=a6d12684675f63cd466e76221e8d13ac85f7e72cdfcd22d28744a044b3063eaa module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:36:14.264873106Z" level=info msg="shim disconnected" id=a6d12684675f63cd466e76221e8d13ac85f7e72cdfcd22d28744a044b3063eaa namespace=moby
+time="2026-12-07T01:36:14.264898034Z" level=info msg="cleaning up after shim disconnected" id=a6d12684675f63cd466e76221e8d13ac85f7e72cdfcd22d28744a044b3063eaa namespace=moby
+time="2026-12-07T01:36:14.264902911Z" level=info msg="cleaning up dead shim" id=a6d12684675f63cd466e76221e8d13ac85f7e72cdfcd22d28744a044b3063eaa namespace=moby
+time="2026-12-07T01:36:14.272133266Z" level=info msg="received task-delete event from containerd" container=f002fe6c15bcc3484c693496a9bf895cf9af7db706a157b0772e807397bcab22 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:36:14.273143220Z" level=info msg="shim disconnected" id=f002fe6c15bcc3484c693496a9bf895cf9af7db706a157b0772e807397bcab22 namespace=moby
+time="2026-12-07T01:36:14.273159436Z" level=info msg="cleaning up after shim disconnected" id=f002fe6c15bcc3484c693496a9bf895cf9af7db706a157b0772e807397bcab22 namespace=moby
+time="2026-12-07T01:36:14.273162748Z" level=info msg="cleaning up dead shim" id=f002fe6c15bcc3484c693496a9bf895cf9af7db706a157b0772e807397bcab22 namespace=moby
+time="2026-12-07T01:36:14.528222975Z" level=info msg="shim disconnected" id=4e283276b0d44051a2552881528043d02da6837f341403913f9b61b90b48741c namespace=moby
+time="2026-12-07T01:36:14.528250980Z" level=info msg="cleaning up after shim disconnected" id=4e283276b0d44051a2552881528043d02da6837f341403913f9b61b90b48741c namespace=moby
+time="2026-12-07T01:36:14.528254718Z" level=info msg="cleaning up dead shim" id=4e283276b0d44051a2552881528043d02da6837f341403913f9b61b90b48741c namespace=moby
+time="2026-12-07T01:36:14.528471018Z" level=info msg="received task-delete event from containerd" container=4e283276b0d44051a2552881528043d02da6837f341403913f9b61b90b48741c module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:36:16.245825329Z" level=info msg="received task-delete event from containerd" container=e914cdb7927e163695eb4127b946e0517563d635a1ba07071d3f0ade2d6b5bbb module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:36:16.245999442Z" level=info msg="shim disconnected" id=e914cdb7927e163695eb4127b946e0517563d635a1ba07071d3f0ade2d6b5bbb namespace=moby
+time="2026-12-07T01:36:16.246048371Z" level=info msg="cleaning up after shim disconnected" id=e914cdb7927e163695eb4127b946e0517563d635a1ba07071d3f0ade2d6b5bbb namespace=moby
+time="2026-12-07T01:36:16.246055913Z" level=info msg="cleaning up dead shim" id=e914cdb7927e163695eb4127b946e0517563d635a1ba07071d3f0ade2d6b5bbb namespace=moby
+time="2026-12-07T01:36:16.293272998Z" level=info msg="Deleting nftables IPv4 rules" error="running nft: /dev/stdin:1:17-30: Error: Could not process rule: No such file or directory\ndelete table ip docker-bridges\n                ^^^^^^^^^^^^^^\n exit status 1"
+time="2026-12-07T01:36:16.310180892Z" level=info msg="Deleting nftables IPv6 rules" error="running nft: /dev/stdin:1:18-31: Error: Could not process rule: No such file or directory\ndelete table ip6 docker-bridges\n                 ^^^^^^^^^^^^^^\n exit status 1"
+time="2026-12-07T01:36:16.887827216Z" level=info msg="failed to read ipv6 net.ipv6.conf.<bridge>.accept_ra" bridge=docker0 syspath=/proc/sys/net/ipv6/conf/docker0/accept_ra
+time="2026-12-07T01:36:16.992426122Z" level=info msg="Removing stale sandbox" cid=f002fe6c15bc isRestore=false sid=c119be2048a9
+time="2026-12-07T01:36:17.077223762Z" level=info msg="Removing stale sandbox" cid=5a215319ea61 isRestore=false sid=fee5df4f2a8f
+time="2026-12-07T01:36:17.104021508Z" level=info msg="Removing stale sandbox" cid=4e283276b0d4 isRestore=false sid=173e4c1c50c3
+time="2026-12-07T01:36:17.280710202Z" level=info msg="Removing stale sandbox" cid=a6d12684675f isRestore=false sid=2281a02c1510
+time="2026-12-07T01:36:17.351898077Z" level=info msg="Removing stale sandbox" cid=3c8ca9719318 isRestore=false sid=3221f50b3657
+time="2026-12-07T01:36:17.375935909Z" level=info msg="Removing stale sandbox" cid=e914cdb7927e isRestore=false sid=85ef27c2f2c6
+time="2026-12-07T01:36:17.555681836Z" level=info msg="failed to read ipv6 net.ipv6.conf.<bridge>.accept_ra" bridge=docker0 syspath=/proc/sys/net/ipv6/conf/docker0/accept_ra
+time="2026-12-07T01:36:17.587483627Z" level=warning msg="error locating sandbox id fee5df4f2a8f09b78938be90600b557e60cb82a945ca999a5386d15c9ad9f576: sandbox fee5df4f2a8f09b78938be90600b557e60cb82a945ca999a5386d15c9ad9f576 not found"
+time="2026-12-07T01:36:17.587542827Z" level=warning msg="error locating sandbox id 3221f50b365721a5b3dfcb4b02e3efacfccc153a05c22bd1163acbfe622cd391: sandbox 3221f50b365721a5b3dfcb4b02e3efacfccc153a05c22bd1163acbfe622cd391 not found"
+time="2026-12-07T01:36:17.587554115Z" level=warning msg="error locating sandbox id c119be2048a9d1c99e492e28c8fdb8e362cb2ec59b6f87f5002737ed0897dd4a: sandbox c119be2048a9d1c99e492e28c8fdb8e362cb2ec59b6f87f5002737ed0897dd4a not found"
+time="2026-12-07T01:36:17.587563803Z" level=warning msg="error locating sandbox id 85ef27c2f2c63f4cf1179221e22d9916f9a167afeed3b3fa9e2652c2cdd6c496: sandbox 85ef27c2f2c63f4cf1179221e22d9916f9a167afeed3b3fa9e2652c2cdd6c496 not found"
+time="2026-12-07T01:36:17.587573668Z" level=warning msg="error locating sandbox id 2281a02c15104a9cc843a53347fad7ce99946add679fa4df872c00687ce1147f: sandbox 2281a02c15104a9cc843a53347fad7ce99946add679fa4df872c00687ce1147f not found"
+time="2026-12-07T01:36:17.587583270Z" level=warning msg="error locating sandbox id 173e4c1c50c3d1737492bf5142f1cd312d93d9859ee0f84badfdfbfeb41ea1ec: sandbox 173e4c1c50c3d1737492bf5142f1cd312d93d9859ee0f84badfdfbfeb41ea1ec not found"
+time="2026-12-07T01:36:17.587907223Z" level=info msg="Loading containers: done."
+time="2026-12-07T01:36:17.596684035Z" level=warning msg="WARNING: Support for cgroup v1 is deprecated and planned to be removed by no later than May 2029 (https://github.com/moby/moby/issues/51111)"
+time="2026-12-07T01:36:17.596713295Z" level=info msg="Docker daemon" commit=06db173 containerd-snapshotter=true storage-driver=overlayfs version=29.10.0
+time="2026-12-07T01:36:17.596757559Z" level=info msg="Initializing buildkit"
+time="2026-12-07T01:36:17.810609674Z" level=info msg="Completed buildkit initialization"
+time="2026-12-07T01:36:17.813892363Z" level=info msg="Daemon has completed initialization"
+time="2026-12-07T01:36:17.813938493Z" level=info msg="API listen on /var/run/docker.sock"
+time="2026-12-07T01:36:19.324174269Z" level=info msg="failed to read ipv6 net.ipv6.conf.<bridge>.accept_ra" bridge=br-965671471eda syspath=/proc/sys/net/ipv6/conf/br-965671471eda/accept_ra
+time="2026-12-07T01:36:19.507450634Z" level=info msg="connecting to shim e5be75283ffa5b2bc9ef1926e0d8c78fc4cad5f6b1e56623dfdaf74216f3c3d5" address="unix:///run/containerd/s/42daef84dde952b9bb3aa88798c3bd24943ea8e1ec0f6d42780873473be890eb" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:36:19.607182914Z" level=info msg="sbJoin: gwep4 ''->'dbad93f8a0a1', gwep6 ''->''" eid=dbad93f8a0a1 ep=supabase_db_pintar40 net=supabase_network_pintar40 nid=965671471eda
+time="2026-12-07T01:36:30.345088358Z" level=info msg="connecting to shim c3982b773dd7f01869fec54e98f2b4dbd578a6eed1524e176d41f73c50d1648e" address="unix:///run/containerd/s/9377a23202934a960598d07e90bb9fbcc7ea1052cadc78bee8981f3b6e96b328" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:36:30.466541646Z" level=info msg="sbJoin: gwep4 ''->'1030f40e1df1', gwep6 ''->''" eid=1030f40e1df1 ep=supabase_kong_pintar40 net=supabase_network_pintar40 nid=965671471eda
+time="2026-12-07T01:36:30.631019543Z" level=info msg="connecting to shim ca0d17d8aa97ead7f3fc22344995c5a33fcdd2144f8e6443f1ed1cb4b9d7812e" address="unix:///run/containerd/s/0e48344e8ff7918d4b7ebf0d5264e2700994afd7f7fd792269f20fbb7d5806da" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:36:30.733544266Z" level=info msg="sbJoin: gwep4 ''->'ecbf9bbd4813', gwep6 ''->''" eid=ecbf9bbd4813 ep=supabase_auth_pintar40 net=supabase_network_pintar40 nid=965671471eda
+time="2026-12-07T01:36:30.848470871Z" level=info msg="connecting to shim b900823ba1f137fcce78dc67a65911036d88c483d79b9d28c645f1b4c08c87a6" address="unix:///run/containerd/s/d8cde9fc7137e86a36e7ff2f0baab7ca0f167752be38da716254e295d1a5511d" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:36:30.945995119Z" level=info msg="sbJoin: gwep4 ''->'ffc46d7830ab', gwep6 ''->''" eid=ffc46d7830ab ep=supabase_rest_pintar40 net=supabase_network_pintar40 nid=965671471eda
+time="2026-12-07T01:36:31.102704825Z" level=info msg="connecting to shim 96bf807e00e5507eaf06d6b762423185854db2c7634e692e8d10b4e277f2495c" address="unix:///run/containerd/s/c4f58d9bf7503d47fe85a4bf8388e9e71fb62ecf5f02e158b493decae9700363" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:36:31.202976873Z" level=info msg="sbJoin: gwep4 ''->'017499a98f59', gwep6 ''->''" eid=017499a98f59 ep=supabase_storage_pintar40 net=supabase_network_pintar40 nid=965671471eda
+time="2026-12-07T01:36:42.385753253Z" level=info msg="connecting to shim 76aedef7dcbf3905353759cea1575ea791a9b46cf65cd79d73fd142496093430" address="unix:///run/containerd/s/798f9aa5f661146599ef2bbc22fae2e154f69162c7a37d4d67136a9b390c16aa" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:36:42.463547476Z" level=info msg="sbJoin: gwep4 ''->'de98cfdbf833', gwep6 ''->''" eid=de98cfdbf833 ep=mailpit net=bridge nid=5fed41971ceb
+time="2026-12-07T01:37:04.206627068Z" level=info msg="stopping restart-manager" container=e5be75283ffa5b2bc9ef1926e0d8c78fc4cad5f6b1e56623dfdaf74216f3c3d5
+time="2026-12-07T01:37:04.268354071Z" level=info msg="received task-delete event from containerd" container=e5be75283ffa5b2bc9ef1926e0d8c78fc4cad5f6b1e56623dfdaf74216f3c3d5 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:37:04.268410501Z" level=info msg="shim disconnected" id=e5be75283ffa5b2bc9ef1926e0d8c78fc4cad5f6b1e56623dfdaf74216f3c3d5 namespace=moby
+time="2026-12-07T01:37:04.268435912Z" level=info msg="cleaning up after shim disconnected" id=e5be75283ffa5b2bc9ef1926e0d8c78fc4cad5f6b1e56623dfdaf74216f3c3d5 namespace=moby
+time="2026-12-07T01:37:04.268440044Z" level=info msg="cleaning up dead shim" id=e5be75283ffa5b2bc9ef1926e0d8c78fc4cad5f6b1e56623dfdaf74216f3c3d5 namespace=moby
+
+== memory, swap, disk
+MemTotal:       16473424 kB
+MemAvailable:   15343548 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda        252G   26G   44G  37% /
+/dev/vda        252G   26G   44G  37% /
+machine: boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4443 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15712096256 disk_free=46752460800
+
+== boot and clock
+this boot: 31e7c115-6826-4c88-8fd8-67993f1ba9a2, began 2026-12-07T00:23:32Z, uptime 4443 s
+the trace's previous check: 2026-12-07T01:37:31Z, boot 31e7c115-6826-4c88-8fd8-67993f1ba9a2, uptime 4439 s (result READY)
+same boot: wall clock advanced 4 s, uptime 4 s since that check; clock jump 0 s
+kernel log (oom, kill, clock, suspend, docker):
+[Mon Dec  7 01:34:37 2026] docker0: port 1(vetha39d143) entered disabled state
+[Mon Dec  7 01:34:37 2026] docker0: port 1(vetha39d143) entered disabled state
+[Mon Dec  7 01:35:03 2026] docker0: port 1(veth5c7c004) entered blocking state
+[Mon Dec  7 01:35:03 2026] docker0: port 1(veth5c7c004) entered disabled state
+[Mon Dec  7 01:35:03 2026] docker0: port 1(veth5c7c004) entered blocking state
+[Mon Dec  7 01:35:03 2026] docker0: port 1(veth5c7c004) entered forwarding state
+[Mon Dec  7 01:36:17 2026] docker0: port 1(veth5c7c004) entered disabled state
+[Mon Dec  7 01:36:17 2026] docker0: port 1(veth5c7c004) entered disabled state
+[Mon Dec  7 01:36:42 2026] docker0: port 1(veth439a9d2) entered blocking state
+[Mon Dec  7 01:36:42 2026] docker0: port 1(veth439a9d2) entered disabled state
+[Mon Dec  7 01:36:42 2026] docker0: port 1(veth439a9d2) entered blocking state
+[Mon Dec  7 01:36:42 2026] docker0: port 1(veth439a9d2) entered forwarding state
+
+== processes touching docker
+ 6708 Mon Dec  7 01:36:42 2026       00:52 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 76aedef7dcbf3905353759cea1575ea791a9b46cf65cd79d73fd142496093430 -address /var/run/docker/containerd/containerd.sock
+ 8222 Mon Dec  7 01:37:08 2026       00:26 /usr/bin/containerd-shim-runc-v2 -namespace moby -id ba8bd48248c6bb9b7cd65895f9f9e9fb1c749805099ecfaa15fc013761d2ce85 -address /var/run/docker/containerd/containerd.sock
+ 8503 Mon Dec  7 01:37:19 2026       00:15 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 6edb71e77ed6bc81aca0ae851d292cd1e48e1fbb07856190cf90ff74c4a9fec1 -address /var/run/docker/containerd/containerd.sock
+ 8912 Mon Dec  7 01:37:19 2026       00:15 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 6bb001f6213a1ac765c444e82175a77192bda1ab749ebe3493212fbf3c99fce3 -address /var/run/docker/containerd/containerd.sock
+ 9534 Mon Dec  7 01:37:19 2026       00:15 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 0435fb073bb2036be8ce00d504796848b33b484f26b69a77dcb561fe4feeb4cd -address /var/run/docker/containerd/containerd.sock
+ 9883 Mon Dec  7 01:37:20 2026       00:15 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 8d15e99c0cd6808b81e21030d933051ea8186e4a59eff00aa9438761b2c75b24 -address /var/run/docker/containerd/containerd.sock
+10002 Mon Dec  7 01:37:21 2026       00:13 postgres: main: supabase_storage_admin postgres 172.18.0.6(52744) idle
+docker.sock holders:
+
+== the trace's last lines (/root/pintar-preflight/jejak-mesin.log)
+2026-12-07T01:35:44Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4332 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15692734464 disk_free=46746324992 mode=check run=- result="INFRA stack: the database does not answer on 54322"
+2026-12-07T01:36:10Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4358 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15556706304 disk_free=46748565504 mode=full run=- result="READY"
+2026-12-07T01:36:42Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4390 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15628562432 disk_free=46752567296 mode=full run=- result="READY"
+2026-12-07T01:37:05Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4413 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15722217472 disk_free=46746300416 mode=check run=- result="INFRA stack: the database does not answer on 54322"
+2026-12-07T01:37:31Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4439 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15593865216 disk_free=46748381184 mode=full run=- result="READY"
+HIJAU: runtime incident captured before recovery, every section present, no key
+[rc=0]
+
+$ bash -c find '/tmp/pintar-siap-log' -maxdepth 1 -name 'kejadian-*-stack.txt' -newer '/tmp/pintar-siap-log/.tanda' | wc -l | sed 's/^/stack captures after the runtime one (expected 0): /'
+stack captures after the runtime one (expected 0): 0
+[rc=0]
+
+## plant 3: a restart since the last check (a planted boot id, as the reboot proof does), with the database stopped
+
+$ docker stop -t 5 supabase_db_pintar40
+supabase_db_pintar40
+[rc=0]
+
+$ scripts/dev/siap.sh --tanpa-pulih
+siap: the machine restarted since the last check: a REBOOT at 2026-12-07T00:23:32Z, after uptime 4470s (the previous boot's last beat: 2026-12-07T01:38:02Z, oom_kill=0) (no run was in progress)
+siap: disk ok (43.5G free, minimum 10G)
+siap: runtime ok
+siap: images ok (6 present, all pinned by digest)
+siap: incident captured: /tmp/pintar-siap-log/kejadian-20261207T013804Z-stack.txt
+INFRA stack: the database does not answer on 54322
+[rc=3]
+
+$ periksa stack
+file: /tmp/pintar-siap-log/kejadian-20261207T013804Z-stack.txt
+INCIDENT · stack found down · 2026-12-07T01:38:04Z · mode=check run=-
+
+== runtime
+docker answers: yes
+dockerd running: 10579 Mon Dec  7 01:37:35 2026       00:29 dockerd
+containerd running: 10612 Mon Dec  7 01:37:35 2026       00:29 containerd
+on disk: /var/run/docker.sock (2026-12-07 01:37:35.364348335 +0000)
+on disk: /var/run/docker/containerd/containerd.sock (2026-12-07 01:37:35.408951531 +0000)
+on disk: /var/run/docker.pid (2026-12-07 01:37:35.364348335 +0000)
+
+== containers
+mailpit	running	Up 2 seconds (healthy)
+supabase_storage_pintar40	running	Up 13 seconds (healthy)
+supabase_rest_pintar40	running	Up 13 seconds
+supabase_auth_pintar40	running	Up 14 seconds (healthy)
+supabase_kong_pintar40	running	Up 14 seconds (healthy)
+supabase_db_pintar40	exited	Exited (0) 1 second ago
+/supabase_storage_pintar40 state=running exit=0 oom_killed=false restarts=0 started=2026-12-07T01:37:50.894363374Z finished=0001-01-01T00:00:00Z error=
+/supabase_rest_pintar40 state=running exit=0 oom_killed=false restarts=0 started=2026-12-07T01:37:50.624758172Z finished=0001-01-01T00:00:00Z error=
+/supabase_auth_pintar40 state=running exit=0 oom_killed=false restarts=0 started=2026-12-07T01:37:50.412434184Z finished=0001-01-01T00:00:00Z error=
+/supabase_kong_pintar40 state=running exit=0 oom_killed=false restarts=0 started=2026-12-07T01:37:50.195231903Z finished=0001-01-01T00:00:00Z error=
+/supabase_db_pintar40 state=exited exit=0 oom_killed=false restarts=0 started=2026-12-07T01:37:39.372434942Z finished=2026-12-07T01:38:03.586790716Z error=
+
+== dockerd log (last 60 lines)
+-- /tmp/pintar-siap-log/dockerd.log (modified 2026-12-07 01:38:04.068953235 +0000)
+time="2026-12-07T01:37:35.546332478Z" level=info msg="cleaning up after shim disconnected" id=0435fb073bb2036be8ce00d504796848b33b484f26b69a77dcb561fe4feeb4cd namespace=moby
+time="2026-12-07T01:37:35.546336673Z" level=info msg="cleaning up dead shim" id=0435fb073bb2036be8ce00d504796848b33b484f26b69a77dcb561fe4feeb4cd namespace=moby
+time="2026-12-07T01:37:35.546409382Z" level=info msg="received task-delete event from containerd" container=0435fb073bb2036be8ce00d504796848b33b484f26b69a77dcb561fe4feeb4cd module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:37:35.568124461Z" level=info msg="received task-delete event from containerd" container=6edb71e77ed6bc81aca0ae851d292cd1e48e1fbb07856190cf90ff74c4a9fec1 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:37:35.568787864Z" level=info msg="shim disconnected" id=6edb71e77ed6bc81aca0ae851d292cd1e48e1fbb07856190cf90ff74c4a9fec1 namespace=moby
+time="2026-12-07T01:37:35.568805689Z" level=info msg="cleaning up after shim disconnected" id=6edb71e77ed6bc81aca0ae851d292cd1e48e1fbb07856190cf90ff74c4a9fec1 namespace=moby
+time="2026-12-07T01:37:35.568810402Z" level=info msg="cleaning up dead shim" id=6edb71e77ed6bc81aca0ae851d292cd1e48e1fbb07856190cf90ff74c4a9fec1 namespace=moby
+time="2026-12-07T01:37:35.573993276Z" level=info msg="received task-delete event from containerd" container=8d15e99c0cd6808b81e21030d933051ea8186e4a59eff00aa9438761b2c75b24 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:37:35.574601647Z" level=info msg="shim disconnected" id=8d15e99c0cd6808b81e21030d933051ea8186e4a59eff00aa9438761b2c75b24 namespace=moby
+time="2026-12-07T01:37:35.574628847Z" level=info msg="cleaning up after shim disconnected" id=8d15e99c0cd6808b81e21030d933051ea8186e4a59eff00aa9438761b2c75b24 namespace=moby
+time="2026-12-07T01:37:35.574634529Z" level=info msg="cleaning up dead shim" id=8d15e99c0cd6808b81e21030d933051ea8186e4a59eff00aa9438761b2c75b24 namespace=moby
+time="2026-12-07T01:37:35.584974381Z" level=info msg="shim disconnected" id=ba8bd48248c6bb9b7cd65895f9f9e9fb1c749805099ecfaa15fc013761d2ce85 namespace=moby
+time="2026-12-07T01:37:35.585181946Z" level=info msg="cleaning up after shim disconnected" id=ba8bd48248c6bb9b7cd65895f9f9e9fb1c749805099ecfaa15fc013761d2ce85 namespace=moby
+time="2026-12-07T01:37:35.585196077Z" level=info msg="cleaning up dead shim" id=ba8bd48248c6bb9b7cd65895f9f9e9fb1c749805099ecfaa15fc013761d2ce85 namespace=moby
+time="2026-12-07T01:37:35.585662840Z" level=info msg="received task-delete event from containerd" container=ba8bd48248c6bb9b7cd65895f9f9e9fb1c749805099ecfaa15fc013761d2ce85 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:37:35.821736950Z" level=info msg="received task-delete event from containerd" container=76aedef7dcbf3905353759cea1575ea791a9b46cf65cd79d73fd142496093430 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-07T01:37:35.822116234Z" level=info msg="shim disconnected" id=76aedef7dcbf3905353759cea1575ea791a9b46cf65cd79d73fd142496093430 namespace=moby
+time="2026-12-07T01:37:35.822150302Z" level=info msg="cleaning up after shim disconnected" id=76aedef7dcbf3905353759cea1575ea791a9b46cf65cd79d73fd142496093430 namespace=moby
+time="2026-12-07T01:37:35.822157322Z" level=info msg="cleaning up dead shim" id=76aedef7dcbf3905353759cea1575ea791a9b46cf65cd79d73fd142496093430 namespace=moby
+time="2026-12-07T01:37:35.874214444Z" level=info msg="Deleting nftables IPv4 rules" error="running nft: /dev/stdin:1:17-30: Error: Could not process rule: No such file or directory\ndelete table ip docker-bridges\n                ^^^^^^^^^^^^^^\n exit status 1"
+time="2026-12-07T01:37:35.894742395Z" level=info msg="Deleting nftables IPv6 rules" error="running nft: /dev/stdin:1:18-31: Error: Could not process rule: No such file or directory\ndelete table ip6 docker-bridges\n                 ^^^^^^^^^^^^^^\n exit status 1"
+time="2026-12-07T01:37:36.517016180Z" level=info msg="failed to read ipv6 net.ipv6.conf.<bridge>.accept_ra" bridge=docker0 syspath=/proc/sys/net/ipv6/conf/docker0/accept_ra
+time="2026-12-07T01:37:36.611574295Z" level=info msg="Removing stale sandbox" cid=ba8bd48248c6 isRestore=false sid=571d37d348ff
+time="2026-12-07T01:37:36.704902261Z" level=info msg="Removing stale sandbox" cid=0435fb073bb2 isRestore=false sid=815dc9cbe845
+time="2026-12-07T01:37:36.728290297Z" level=info msg="Removing stale sandbox" cid=8d15e99c0cd6 isRestore=false sid=834369b82031
+time="2026-12-07T01:37:36.756112768Z" level=info msg="Removing stale sandbox" cid=6edb71e77ed6 isRestore=false sid=ecf885f83332
+time="2026-12-07T01:37:36.844123033Z" level=info msg="Removing stale sandbox" cid=6bb001f6213a isRestore=false sid=f5d36ce2c92d
+time="2026-12-07T01:37:36.867977774Z" level=info msg="Removing stale sandbox" cid=76aedef7dcbf isRestore=false sid=324e5faae6d7
+time="2026-12-07T01:37:37.147260920Z" level=info msg="failed to read ipv6 net.ipv6.conf.<bridge>.accept_ra" bridge=docker0 syspath=/proc/sys/net/ipv6/conf/docker0/accept_ra
+time="2026-12-07T01:37:37.182410926Z" level=warning msg="error locating sandbox id f5d36ce2c92d40019c887615b684e150820adab72cc2e81b25a0c22694167a31: sandbox f5d36ce2c92d40019c887615b684e150820adab72cc2e81b25a0c22694167a31 not found"
+time="2026-12-07T01:37:37.182445198Z" level=warning msg="error locating sandbox id 815dc9cbe845360616fdf42576155dee5bce93eb2371f0bdaa2a5da5a414bf21: sandbox 815dc9cbe845360616fdf42576155dee5bce93eb2371f0bdaa2a5da5a414bf21 not found"
+time="2026-12-07T01:37:37.182459682Z" level=warning msg="error locating sandbox id 324e5faae6d7434b82be3d380c587529e365b0afab9ef8306eef22b7d49b8d22: sandbox 324e5faae6d7434b82be3d380c587529e365b0afab9ef8306eef22b7d49b8d22 not found"
+time="2026-12-07T01:37:37.182470386Z" level=warning msg="error locating sandbox id ecf885f83332bf1ac1013b94923a2137eae38f64649ca09427c0eec97f59db72: sandbox ecf885f83332bf1ac1013b94923a2137eae38f64649ca09427c0eec97f59db72 not found"
+time="2026-12-07T01:37:37.182481509Z" level=warning msg="error locating sandbox id 834369b82031e0a51d420ff318227c276a0593953ed4a4af2bd3094d46d72e50: sandbox 834369b82031e0a51d420ff318227c276a0593953ed4a4af2bd3094d46d72e50 not found"
+time="2026-12-07T01:37:37.182492506Z" level=warning msg="error locating sandbox id 571d37d348ff35a2d7aee4e45bef0a2291f1b4772181942b7d8234c66d744bf5: sandbox 571d37d348ff35a2d7aee4e45bef0a2291f1b4772181942b7d8234c66d744bf5 not found"
+time="2026-12-07T01:37:37.182788435Z" level=info msg="Loading containers: done."
+time="2026-12-07T01:37:37.190289448Z" level=warning msg="WARNING: Support for cgroup v1 is deprecated and planned to be removed by no later than May 2029 (https://github.com/moby/moby/issues/51111)"
+time="2026-12-07T01:37:37.190322720Z" level=info msg="Docker daemon" commit=06db173 containerd-snapshotter=true storage-driver=overlayfs version=29.10.0
+time="2026-12-07T01:37:37.190363395Z" level=info msg="Initializing buildkit"
+time="2026-12-07T01:37:37.439287969Z" level=info msg="Completed buildkit initialization"
+time="2026-12-07T01:37:37.444039374Z" level=info msg="Daemon has completed initialization"
+time="2026-12-07T01:37:37.444089040Z" level=info msg="API listen on /var/run/docker.sock"
+time="2026-12-07T01:37:39.175280390Z" level=info msg="failed to read ipv6 net.ipv6.conf.<bridge>.accept_ra" bridge=br-601043d2363f syspath=/proc/sys/net/ipv6/conf/br-601043d2363f/accept_ra
+time="2026-12-07T01:37:39.380212225Z" level=info msg="connecting to shim 8cab96f7fbd6c9459f606fe8d83e957bdd842cfbfbaf86e5374b6a969f507d6b" address="unix:///run/containerd/s/acf73bb9c87724d9492cff1b625d2bf44cdb4c1a3fb7a4e1e29b9de8b0e4fdc6" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:37:39.491983317Z" level=info msg="sbJoin: gwep4 ''->'c2b79dc26c59', gwep6 ''->''" eid=c2b79dc26c59 ep=supabase_db_pintar40 net=supabase_network_pintar40 nid=601043d2363f
+time="2026-12-07T01:37:50.202526049Z" level=info msg="connecting to shim b912d0f6df59af7604bff34a131f8105dc11311e655a4fdad68852b42b3f00ef" address="unix:///run/containerd/s/31d24c41ac4615e5da9ea3fc4229b963aa38eb58edc83a076e05867346cfcb7f" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:37:50.286292250Z" level=info msg="sbJoin: gwep4 ''->'a440b668bd3f', gwep6 ''->''" eid=a440b668bd3f ep=supabase_kong_pintar40 net=supabase_network_pintar40 nid=601043d2363f
+time="2026-12-07T01:37:50.421948564Z" level=info msg="connecting to shim a9e751867df5b487ee06a774fa875a9d9e7322048e705c686d693e4b14708154" address="unix:///run/containerd/s/02698b3c0122d4d03032e8c05de4bd4584fa77feb0dac28e146c5425a620be56" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:37:50.511786084Z" level=info msg="sbJoin: gwep4 ''->'a936197a149d', gwep6 ''->''" eid=a936197a149d ep=supabase_auth_pintar40 net=supabase_network_pintar40 nid=601043d2363f
+time="2026-12-07T01:37:50.637661603Z" level=info msg="connecting to shim f98d3ee1d986a3111e03f330831a8347d8612aace7b3c4ac601880709bffde90" address="unix:///run/containerd/s/e031398bd551c219080bc9534e7372dbca0fc22c2f0d6566f78b44b99afe3109" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:37:50.729837335Z" level=info msg="sbJoin: gwep4 ''->'af2912196a9f', gwep6 ''->''" eid=af2912196a9f ep=supabase_rest_pintar40 net=supabase_network_pintar40 nid=601043d2363f
+time="2026-12-07T01:37:50.902835071Z" level=info msg="connecting to shim 9319581d7628ff90fcc38532364b3fda72c7b62ceab23296cb16ea9a27a86fe7" address="unix:///run/containerd/s/dfba14a527372ef59d2ad68f1b942d0d4f3ee02e6661cc38cf3e1560f7563c02" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:37:50.999276760Z" level=info msg="sbJoin: gwep4 ''->'cd7e25f55fc7', gwep6 ''->''" eid=cd7e25f55fc7 ep=supabase_storage_pintar40 net=supabase_network_pintar40 nid=601043d2363f
+time="2026-12-07T01:38:02.214587321Z" level=info msg="connecting to shim 383c855512183b3c0468ea10f95c86d93425d3d7347ca613614d459f5c0aeb3e" address="unix:///run/containerd/s/7ba7e053b183eb65c3b806b20577d7d33b5f6b515fc8308296222d466adee66e" namespace=moby protocol=ttrpc version=3
+time="2026-12-07T01:38:02.284325969Z" level=info msg="sbJoin: gwep4 ''->'cc1e634f3510', gwep6 ''->''" eid=cc1e634f3510 ep=mailpit net=bridge nid=d69c58e081e0
+time="2026-12-07T01:38:03.528148150Z" level=info msg="stopping restart-manager" container=8cab96f7fbd6c9459f606fe8d83e957bdd842cfbfbaf86e5374b6a969f507d6b
+time="2026-12-07T01:38:03.598825265Z" level=info msg="shim disconnected" id=8cab96f7fbd6c9459f606fe8d83e957bdd842cfbfbaf86e5374b6a969f507d6b namespace=moby
+time="2026-12-07T01:38:03.598857938Z" level=info msg="cleaning up after shim disconnected" id=8cab96f7fbd6c9459f606fe8d83e957bdd842cfbfbaf86e5374b6a969f507d6b namespace=moby
+time="2026-12-07T01:38:03.598862935Z" level=info msg="cleaning up dead shim" id=8cab96f7fbd6c9459f606fe8d83e957bdd842cfbfbaf86e5374b6a969f507d6b namespace=moby
+time="2026-12-07T01:38:03.599110785Z" level=info msg="received task-delete event from containerd" container=8cab96f7fbd6c9459f606fe8d83e957bdd842cfbfbaf86e5374b6a969f507d6b module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+
+== memory, swap, disk
+MemTotal:       16473424 kB
+MemAvailable:   15334572 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda        252G   26G   44G  37% /
+/dev/vda        252G   26G   44G  37% /
+machine: boot=00000000-0000-4000-8000-00000000beef uptime=4472 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15702446080 disk_free=46746161152
+
+== boot and clock
+this boot: 00000000-0000-4000-8000-00000000beef, began 2026-12-07T00:23:32Z, uptime 4472 s
+the trace's previous check: 2026-12-07T01:38:02Z, boot 31e7c115-6826-4c88-8fd8-67993f1ba9a2, uptime 4470 s (result READY)
+REBOOT since the previous check: a new boot began 2026-12-07T00:23:32Z, -4470 s after that check;
+  the previous boot ran at least 4470 s (it began about 2026-12-07T00:23:32Z)
+kernel log (oom, kill, clock, suspend, docker):
+[Mon Dec  7 01:34:37 2026] docker0: port 1(vetha39d143) entered disabled state
+[Mon Dec  7 01:34:37 2026] docker0: port 1(vetha39d143) entered disabled state
+[Mon Dec  7 01:35:03 2026] docker0: port 1(veth5c7c004) entered blocking state
+[Mon Dec  7 01:35:03 2026] docker0: port 1(veth5c7c004) entered disabled state
+[Mon Dec  7 01:35:03 2026] docker0: port 1(veth5c7c004) entered blocking state
+[Mon Dec  7 01:35:03 2026] docker0: port 1(veth5c7c004) entered forwarding state
+[Mon Dec  7 01:36:17 2026] docker0: port 1(veth5c7c004) entered disabled state
+[Mon Dec  7 01:36:17 2026] docker0: port 1(veth5c7c004) entered disabled state
+[Mon Dec  7 01:36:42 2026] docker0: port 1(veth439a9d2) entered blocking state
+[Mon Dec  7 01:36:42 2026] docker0: port 1(veth439a9d2) entered disabled state
+[Mon Dec  7 01:36:42 2026] docker0: port 1(veth439a9d2) entered blocking state
+[Mon Dec  7 01:36:42 2026] docker0: port 1(veth439a9d2) entered forwarding state
+[Mon Dec  7 01:37:36 2026] docker0: port 1(veth439a9d2) entered disabled state
+[Mon Dec  7 01:37:36 2026] docker0: port 1(veth439a9d2) entered disabled state
+[Mon Dec  7 01:38:02 2026] docker0: port 1(vethdbb909e) entered blocking state
+[Mon Dec  7 01:38:02 2026] docker0: port 1(vethdbb909e) entered disabled state
+[Mon Dec  7 01:38:02 2026] docker0: port 1(vethdbb909e) entered blocking state
+[Mon Dec  7 01:38:02 2026] docker0: port 1(vethdbb909e) entered forwarding state
+
+== processes touching docker
+10579 Mon Dec  7 01:37:35 2026       00:29 dockerd
+10612 Mon Dec  7 01:37:35 2026       00:29 /usr/bin/containerd --config /var/run/docker/containerd/containerd.toml
+11626 Mon Dec  7 01:37:39 2026       00:25 [containerd-shim] <defunct>
+11886 Mon Dec  7 01:37:50 2026       00:14 /usr/bin/containerd-shim-runc-v2 -namespace moby -id b912d0f6df59af7604bff34a131f8105dc11311e655a4fdad68852b42b3f00ef -address /var/run/docker/containerd/containerd.sock
+11935 Mon Dec  7 01:37:50 2026       00:14 /usr/bin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 54321 -container-ip 172.18.0.3 -container-port 8000 -use-listen-fd
+12285 Mon Dec  7 01:37:50 2026       00:14 /usr/bin/containerd-shim-runc-v2 -namespace moby -id a9e751867df5b487ee06a774fa875a9d9e7322048e705c686d693e4b14708154 -address /var/run/docker/containerd/containerd.sock
+12921 Mon Dec  7 01:37:50 2026       00:14 /usr/bin/containerd-shim-runc-v2 -namespace moby -id f98d3ee1d986a3111e03f330831a8347d8612aace7b3c4ac601880709bffde90 -address /var/run/docker/containerd/containerd.sock
+13269 Mon Dec  7 01:37:50 2026       00:13 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 9319581d7628ff90fcc38532364b3fda72c7b62ceab23296cb16ea9a27a86fe7 -address /var/run/docker/containerd/containerd.sock
+13726 Mon Dec  7 01:38:02 2026       00:02 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 383c855512183b3c0468ea10f95c86d93425d3d7347ca613614d459f5c0aeb3e -address /var/run/docker/containerd/containerd.sock
+13777 Mon Dec  7 01:38:02 2026       00:02 /usr/bin/docker-proxy -proto tcp -host-ip 127.0.0.1 -host-port 54325 -container-ip 172.17.0.2 -container-port 1025 -use-listen-fd
+13784 Mon Dec  7 01:38:02 2026       00:02 /usr/bin/docker-proxy -proto tcp -host-ip 127.0.0.1 -host-port 54324 -container-ip 172.17.0.2 -container-port 8025 -use-listen-fd
+docker.sock holders:
+/run/docker.sock:    root      10579 F.... dockerd
+
+== the trace's last lines (/root/pintar-preflight/jejak-mesin.log)
+2026-12-07T01:36:10Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4358 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15556706304 disk_free=46748565504 mode=full run=- result="READY"
+2026-12-07T01:36:42Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4390 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15628562432 disk_free=46752567296 mode=full run=- result="READY"
+2026-12-07T01:37:05Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4413 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15722217472 disk_free=46746300416 mode=check run=- result="INFRA stack: the database does not answer on 54322"
+2026-12-07T01:37:31Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4439 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15593865216 disk_free=46748381184 mode=full run=- result="READY"
+2026-12-07T01:38:02Z boot=31e7c115-6826-4c88-8fd8-67993f1ba9a2 uptime=4470 oom_kill=0 cg_oom_kill=0 mem_peak=3204677632 mem_failcnt=0 mem_avail=15604412416 disk_free=46752415744 mode=full run=- result="READY"
+HIJAU: stack incident captured before recovery, every section present, no key
+[rc=0]
+
+$ bash -c grep -A1 'REBOOT since the previous check' "$(find '/tmp/pintar-siap-log' -maxdepth 1 -name 'kejadian-*-stack.txt' -newer '/tmp/pintar-siap-log/.tanda' | sort | tail -1)" && echo 'HIJAU: the restart is named in the incident' || echo 'MERAH: the restart is not named'
+REBOOT since the previous check: a new boot began 2026-12-07T00:23:32Z, -4470 s after that check;
+  the previous boot ran at least 4470 s (it began about 2026-12-07T00:23:32Z)
+HIJAU: the restart is named in the incident
+[rc=0]
+
+$ scripts/dev/siap.sh
+siap: the machine restarted since the last check: a REBOOT at 2026-12-07T00:23:32Z, after uptime 4472s (the previous boot's last beat: 2026-12-07T01:38:04Z, oom_kill=0) (no run was in progress)
+siap: disk ok (43.5G free, minimum 10G)
+siap: runtime ok
+siap: images ok (6 present, all pinned by digest)
+siap: incident captured: /tmp/pintar-siap-log/kejadian-20261207T013805Z-stack.txt
+siap: stack not running: supabase start
+siap: stack pulih (database, Auth, Mailpit healthy)
+siap: port 3999 ok (free)
+READY
+[rc=0]

@@ -1,0 +1,34 @@
+{
+  "perjalanan": "ar-d-ditahan",
+  "nama": "AR-D · pengerjaan ditahan",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: pengerjaan ditahan, menunggu keputusan guru (sintetis)"
+  ],
+  "mulai": "2026-12-07T04:45:13.497Z",
+  "langkah": [
+    {
+      "id": "M5",
+      "judul": "the teacher of 8A: Galih's held sitting in «Menunggu Anda», first, and no empty line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-m5-beranda",
+        "02-m5-kelas"
+      ],
+      "amatan": [],
+      "data": {
+        "words_beranda": "SMP Sintetis Cendekia / TA 2026/2027 SENIN, 7 DES 2026 Selamat siang, Dimas Saputra Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. MENUNGGU ANDA 1 pengerjaan ditahan, menunggu keputusan Anda KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8A Matematika 6 murid SEDANG BERJALAN Uji Penguasaan — Persamaan Linear Satu Variabel · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid 1 menunggu keputusan Anda Berjalan Pemetaan Awal — Persamaan Linear Satu Variabel · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 2/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid Berjalan Pemetaan Awal — Statistika Dasar · 8A dibuka Minggu",
+        "words_kelas": "← Mengajar SMP Sintetis Cendekia / 8A / TA 2026/2027 ANDA SEDANG MELIHAT 8A Kelas ini tampil karena sekolah menugaskan Anda ke lingkup yang mencakupnya. Daftar murid berasal dari pendaftaran sekolah, bukan dari PINTAR. MENUNGGU ANDA 1 pengerjaan ditahan, menunggu keputusan Anda MATA PELAJARAN Matematika MURID TERDAFTAR 6 MATERI TERSEDIA 2 Siapkan materi Uji Cepat Lihat bukti Ringkasan Kelas Langkah berikutnya YANG SEDANG BERJALAN DI KELAS INI Pemetaan Awal — Persamaan Linear Satu Variabel dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 2/6 mengumpulkan Berjalan Uji Penguasaan — Persamaan Linear Satu Variabel dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 1/6 mengumpulkan Berjalan Pemetaan Awal — Statistika Dasar dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 1/6 mengumpulkan Berjalan Uji Penguasaan — Statistika Dasar dibuka Minggu, 6 Des 2026 jadwal dit"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 8068
+    }
+  ],
+  "selesai": "2026-12-07T04:45:21.565Z",
+  "sampai_akhir": true
+}

@@ -1,0 +1,99 @@
+{
+  "perjalanan": "arc-daisy-sinta-disisihkan",
+  "nama": "AR-C · sinta-disisihkan",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: pengerjaan disisihkan oleh tinjauan integritas (sintetis)"
+  ],
+  "mulai": "2026-12-02T03:31:20.307Z",
+  "langkah": [
+    {
+      "id": "D0",
+      "judul": "sign in",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/belajar",
+      "ms": 2447
+    },
+    {
+      "id": "01-hasil",
+      "judul": "01-hasil",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-01-hasil"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "← Perjalanan belajar Anda MATEMATIKA · PERSAMAAN LINEAR SATU VARIABEL Hasil Tidak dapat dihitung Kesempatan ini tidak dihitung sebagai hasil. Tanyakan langkah berikutnya kepada guru Anda. Kesempatan ke-1 Apa berikutnya → Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/belajar/0fbe1ca8-8417-4884-94c5-00402d33c24a/hasil",
+      "ms": 1746
+    },
+    {
+      "id": "02-beranda",
+      "judul": "02-beranda",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-02-beranda"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "BELAJAR Halo, Sinta TIDAK ADA LAGI YANG MENUNGGU Semua yang disediakan untuk Anda sudah selesai. Materi baru, jika ada, akan muncul di halaman Belajar. PEMBELAJARAN ANDA MATEMATIKA · KELAS 8 Persamaan Linear Satu Variabel Pemetaan Awal Peta Bacaan Personal Pelajaran Uji Penguasaan Hasil Selesai · Tidak dapat dihitung Lihat hasil HASIL BELAJAR Semua bab yang sudah Anda kerjakan dalam satu halaman, dengan bagian yang perlu dipelajari lagi. Lihat hasil belajar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/belajar",
+      "ms": 1779
+    },
+    {
+      "id": "03-lanjut",
+      "judul": "03-lanjut",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-03-lanjut"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "← Hasil SETELAH BAB INI Apa berikutnya Tidak dapat dihitung Kesempatan ini tidak dihitung sebagai hasil. Tanyakan langkah berikutnya kepada guru Anda. TIDAK ADA LAGI YANG MENUNGGU Semua yang disediakan untuk Anda sudah selesai. Materi baru, jika ada, akan muncul di halaman Belajar. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/belajar/0fbe1ca8-8417-4884-94c5-00402d33c24a/lanjut",
+      "ms": 1739
+    },
+    {
+      "id": "04-hasil-belajar",
+      "judul": "04-hasil-belajar",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-04-hasil-belajar"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "Hasil belajar Semua bab yang sudah Anda kerjakan, sampai 2 Des 2026, 10.31 WIB. Hanya hasil Anda sendiri. ← Belajar Cetak laporan Bagian A Hasil per bab Belum ada bab yang selesai. Bab yang sedang dikerjakan ada di bawah. Matematika · Persamaan Linear Satu Variabel Tidak dapat dihitung Bagian B Apa berikutnya Hasil lengkap Matematika · Persamaan Linear Satu Variabel"
+      },
+      "tab": 0,
+      "url": "/belajar/hasil",
+      "ms": 1721
+    },
+    {
+      "id": "D9",
+      "judul": "sign out",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/",
+      "ms": 278
+    }
+  ],
+  "selesai": "2026-12-02T03:31:30.018Z",
+  "sampai_akhir": true
+}

@@ -68,7 +68,33 @@ export function rendersCredential(status: CertificateStatus): boolean {
   return status !== "ELIGIBLE";
 }
 
+/**
+ * D2-R (Daisy §9, Sharon's delta note, Daisy's ruling on the null case): what a certifying pass says of its certificate.
+ * DISIAPKAN, a row in ELIGIBLE: «Sertifikat Anda sedang disiapkan.» and the link. ADA, a certificate that exists
+ * (ISSUED, REVOKED, SUPERSEDED; the certificate page explains each): the link alone. null, no row (a pass that will never
+ * be certified, INV-20) or a failed read: nothing, since a link to a certificate that can never exist is a broken promise.
+ */
+export function keadaanSertifikat(row: { status: CertificateStatus | string } | null | undefined): "DISIAPKAN" | "ADA" | null {
+  if (!row) return null;
+  return row.status === "ELIGIBLE" ? "DISIAPKAN" : "ADA";
+}
+
 /** Only an ISSUED certificate is a credential to present. */
 export function rendersVerification(status: CertificateStatus): boolean {
   return status === "ISSUED";
+}
+
+/**
+ * CI-1b, Sharon P1 (CI-1B-PREREVIEW-8126759c): THE LEARNER'S REVIEW READ HAS THREE STATES, and the print never fails
+ * open. `sertifikat_saya_ditinjau` answers a boolean; only `true` is YA and only `false` is TIDAK. An error, a
+ * rejected read (null here), a null or anything that is not a boolean is TIDAK_TAHU: the page cannot say the
+ * certificate is clear of review, so its print carries the review line (whose words, «Pindai kode QR untuk keadaannya
+ * saat ini», stay true either way) rather than a clean sheet.
+ */
+export type KeadaanTinjauan = "YA" | "TIDAK" | "TIDAK_TAHU";
+export function tinjauanDariBacaan(r: { data: unknown; error: unknown } | null): KeadaanTinjauan {
+  if (!r || r.error) return "TIDAK_TAHU";
+  if (r.data === true) return "YA";
+  if (r.data === false) return "TIDAK";
+  return "TIDAK_TAHU";
 }

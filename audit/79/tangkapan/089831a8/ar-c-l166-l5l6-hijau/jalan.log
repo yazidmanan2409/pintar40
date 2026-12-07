@@ -1,0 +1,12 @@
+SAMPAI       ar-c-l166-basi-atur 1280 L5   her teacher's «Atur» open with «minta»; she passes meanwhile; «minta» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-antrean-setuju 1280 L6-setuju the approver's queue open; she passes meanwhile; «Setujui» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-antrean-tolak 1280 L6-tolak the approver's queue open; she passes meanwhile; «Tolak» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-atur 390 L5   her teacher's «Atur» open with «minta»; she passes meanwhile; «minta» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-antrean-setuju 390 L6-setuju the approver's queue open; she passes meanwhile; «Setujui» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-antrean-tolak 390 L6-tolak the approver's queue open; she passes meanwhile; «Tolak» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-atur 320 L5   her teacher's «Atur» open with «minta»; she passes meanwhile; «minta» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-antrean-setuju 320 L6-setuju the approver's queue open; she passes meanwhile; «Setujui» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-antrean-tolak 320 L6-tolak the approver's queue open; she passes meanwhile; «Tolak» pressed: the passed-in-force sentence
+ar-c-l166: 0 red assertion(s)
+AR-C L-166 walk: ACCEPTED
+exit 0

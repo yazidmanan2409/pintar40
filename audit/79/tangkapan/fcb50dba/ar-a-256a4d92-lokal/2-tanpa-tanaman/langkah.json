@@ -1,0 +1,321 @@
+{
+  "perjalanan": "j7",
+  "nama": "Yohana · Made · Ratih · Bayu · Citra · Admin PINTAR",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)"
+  ],
+  "mulai": "2026-11-30T00:04:42.884Z",
+  "langkah": [
+    {
+      "id": "L1",
+      "judul": "the school admin proposes the correction: «Kunci jawaban keliru?», the three steps, «Kirim untuk konfirmasi»",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-studio-paket",
+        "02-langkah-1",
+        "03-langkah-2",
+        "04-langkah-3",
+        "05-terkirim"
+      ],
+      "amatan": [],
+      "data": {
+        "step2_impact": "Studio Perkalian Bilangan Cacah Matematika · SMP · Kelas 9 Terbit Paket ini sudah terbit. Guru dapat menyediakannya untuk kelas mereka. Lihat seperti murid Soal dalam paket ini Periksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini. 7 soal dalam 1 pelajaran Pelajaran Perkalian (7 soal) Buka Perkalian · 7 soal Soal 1 dari 7 · Pemetaan Awal · Mudah Berapakah 3 × 4? A A. 12 Kunci Alasan: 4 + 4 + 4 = 12. B B. 7 Alasan: Itu 3 + 4. Pemahaman keliru: Dijumlahkan, bukan dikalikan X9W-TAMBAH C C. 16 Alasan: Itu 4 × 4. Pemahaman keliru: Fakta perkalian tertukar X9W-HAFAL D D. 9 Alasan: Itu 3 × 3. Pemahaman keliru: Fakta perkalian tertukar X9W-HAFAL Kunci jawaban keliru? · Soal 1 dari 7 Riwayat soal (1 versi) Catatan peninjau (0) Soal 2 dari 7 · Uji Penguasaan · Mudah Berapakah 5 × 7? A A. 35 Kunci Alasan: Lima kali tujuh. B B. 12 Alasan: Itu 5 + 7. Pemahaman keliru: Dijumlahkan, bukan dikalikan X9W-TAMBAH C C. 30 Alasan: Itu 5 × 6. Pemahaman keliru: Fakta perkalian tertukar X9W-HAFAL D D. 40 Alasan: Itu 5 × 8. Pemahaman keliru: Fakta perkalian tertukar ",
+        "words": "✓Perbaikan terkirim untuk dikonfirmasi orang kedua.",
+        "correction": "PENDING A→B"
+      },
+      "tab": 16,
+      "url": "/",
+      "ms": 9487
+    },
+    {
+      "id": "L2",
+      "judul": "the head of department: what tells him a correction waits, then «Konfirmasi perbaikan»",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-kaprodi-masuk",
+        "07-kaprodi-studio",
+        "08-kaprodi-pimpinan",
+        "09-kaprodi-antrean",
+        "10-kaprodi-koreksi",
+        "11-kaprodi-konfirmasi-dialog",
+        "12-kaprodi-selesai"
+      ],
+      "amatan": [],
+      "data": {
+        "approver_studio": "Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Bank Soal Tinjauan Integritas Tidak ada yang menunggu tindakan Anda di Studio. Paket Pembelajaran Perkalian Bilangan Cacah Matematika · Kelas 9 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Sistem Pencernaan IPA · Kelas 8 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Gaya dan Gerak IPA · Kelas 8 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Cahaya IPA · Kelas 8 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Persamaan Linear Satu Variabel Matematika · Kelas 8 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Pengu",
+        "approver_pimpinan": "Matematika (dunia audit) PIMPINAN Apa yang menunggu Anda Yang muncul di sini memerlukan wewenang, koordinasi, atau penafsiran untuk sekolah secara keseluruhan. Selebihnya tidak muncul. BAGIAN A KEPUTUSAN Tidak ada keputusan yang menunggu Anda. PINTAR mengusulkan, manusia memutuskan. BAGIAN B YANG DIDUKUNG BUKTI Angka bagian ini dihitung per kelas. Bukalah kelasnya di bagian Per kelas di bawah. Bagian C Penguasaan per topik Setiap sel adalah angka «Penguasaan per topik» kelas itu sendiri. Baca mendatar untuk melihat pola; baca menurun untuk melihat satu kelas. Topik 8J (dunia) Sekarang 0 murid; perlu 5. 8K (dunia) Sekarang 1 murid; perlu 5. 9A (dunia) Sekarang 3 murid; perlu 5. Belum ada targ",
+        "approver_antrean": "Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Bank Soal Tinjauan Integritas Antrean Tinjauan Perbaikan kunci menunggu konfirmasi Perbaikan kunci jawaban Soal di Perkalian Bilangan Cacah · kunci A → B · diusulkan Yohana Simanjuntak, 30 Nov 2026, 07.04 WIB Tidak ada yang menunggu tinjauan Anda.",
+        "correction_page": "Antrean Tinjauan Perbaikan kunci jawaban Perkalian Bilangan Cacah Pertanyaan Berapakah 7 × 8? A. 54 B. 56 C. 15 D. 63 KUNCI SEKARANG A KUNCI YANG DIUSULKAN B ALASAN 7 × 8 = 56; kuncinya tertulis 54 (pilihan A). DIUSULKAN OLEH Yohana Simanjuntak · 30 Nov 2026, 07.04 WIB Yang terdampak Soal ini ada di 3 sesi yang sudah selesai, di 1 sekolah. Bila kunci diperbaiki: 3 hasil berubah · 1 keputusan target berubah · 2 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan. Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Kelas Murid Hasil Target Sertifikat 9A (dunia) Bayu Pratama 83% → 100% tercapai — 9A (dunia) Citra Lestari 67% → 50% tercapai → belum tercapai akan ditinjau 9A (dunia) Ratih Kusuma 100% → 83% tercapai ak",
+        "dialog": "Konfirmasi perbaikan Hasil 3 sesi dihitung ulang. Hasil asli tetap tersimpan. Batal Konfirmasi perbaikan",
+        "done": "Antrean Tinjauan Perbaikan kunci jawaban Perkalian Bilangan Cacah Pertanyaan Berapakah 7 × 8? A. 54 B. 56 C. 15 D. 63 KUNCI SEKARANG A KUNCI YANG DIUSULKAN B ALASAN 7 × 8 = 56; kuncinya tertulis 54 (pilihan A). DIUSULKAN OLEH Yohana Simanjuntak · 30 Nov 2026, 07.04 WIB Yang terdampak Soal ini ada di 3 sesi yang sudah selesai, di 1 sekolah. Bila kunci diperbaiki: 3 hasil berubah · 1 keputusan target berubah · 2 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan. Pilihan A a",
+        "correction": "CONFIRMED A→B",
+        "result_Ratih": "100% (asli) → 83% (dihitung ulang)",
+        "result_Bayu": "83% (asli) → 100% (dihitung ulang)",
+        "result_Citra": "67% (asli) → 50% (dihitung ulang)"
+      },
+      "tab": 39,
+      "url": "/",
+      "ms": 8351
+    },
+    {
+      "id": "L3",
+      "judul": "after the recalculation: the three learners, the printed copies, the public checks",
+      "hasil": "SAMPAI",
+      "layar": [
+        "13-ratih-hasil",
+        "14-ratih-sertifikat",
+        "15-ratih-sertifikat-cetak",
+        "16-bayu-hasil",
+        "17-citra-hasil",
+        "18-citra-sertifikat",
+        "19-citra-sertifikat-cetak",
+        "20-publik-ratih",
+        "21-publik-citra"
+      ],
+      "amatan": [],
+      "data": {
+        "ratih-result_page": "← Perjalanan belajar Anda MATEMATIKA · PERKALIAN BILANGAN CACAH Hasil Lulus. Hasil Uji Penguasaan ini memenuhi kriteria kelulusan bab ini. Lihat sertifikat 5 dari 6 soal dijawab tepat · Kesempatan ke-1 Dihitung ulang Hasil ini dihitung ulang karena penilaian satu soal diperbaiki. Hasil asli tetap tersimpan. Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan. Apa berikutnya → Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "ratih-certificate_page": "← Semua sertifikat Sedang ditinjau Sekolah Anda sedang meninjau sertifikat ini karena penilaian soal di asesmennya diperbaiki. Sertifikat tetap tersimpan. Selama ditinjau, pemeriksaan sertifikat menyebutnya sedang ditinjau. Diterbitkan atas hasil 6 dari 6 soal · Lulus. Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang: 5 dari 6 soal · Lulus. PINTAR Bootstrap (OFFICIAL evidence — development and CI only) SERTIFIKAT Ratih Kusuma Telah dinyatakan memenuhi kriteria kelulusan yang ditetapkan berdasarkan hasil asesmen pada Materi Pembelajaran: Matematika · Perkalian Bilangan Cacah. TANGGAL TERBIT 30 November 2026 NOMOR SERTIFIKAT J6MBF39X/00001 Periksa keaslian Pindai kode ini atau buka tautannya. Halaman itu menunjukkan apakah sertifikat ini benar diterbitkan dan bagaimana keadaannya sekarang. http://127.0.0.1:3999/verifikasi/DkUh-7K0po6iNFY7ao4Pcs-uxLuRqMXlBth3",
+        "ratih-printed_copy": "Sedang ditinjau: sekolah penerbit sedang meninjau sertifikat ini. Pindai kode QR untuk keadaannya saat ini. Dicetak 30 November 2026. SERTIFIKAT PINTAR Ratih Kusuma Telah dinyatakan memenuhi kriteria kelulusan yang ditetapkan berdasarkan hasil asesmen pada Materi Pembelajaran: Matematika · Perkalian Bilangan Cacah. TANGGAL TERBIT 30 November 2026 NOMOR SERTIFIKAT J6MBF39X/00001 DITERBITKAN OLEH PINTAR Bootstrap (OFFICIAL evidence — development and CI only) PERIKSA KEASLIAN Pindai kode ini atau buka tautannya. Halaman itu menunjukkan apakah sertifikat ini benar diterbitkan dan bagaimana keadaannya sekarang. http://127.0.0.1:3999/verifikasi/DkUh-7K0po6iNFY7ao4Pcs-uxLuRqMXlBth3DhshmNI",
+        "bayu-result_page": "← Perjalanan belajar Anda MATEMATIKA · PERKALIAN BILANGAN CACAH Hasil Lulus. Hasil Uji Penguasaan ini memenuhi kriteria kelulusan bab ini. 6 dari 6 soal dijawab tepat · Kesempatan ke-1 Dihitung ulang Hasil ini dihitung ulang karena penilaian satu soal diperbaiki. Hasil asli tetap tersimpan. Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan. Apa berikutnya → Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "citra-result_page": "← Perjalanan belajar Anda MATEMATIKA · PERKALIAN BILANGAN CACAH Hasil Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini. Baca lagi: Perkalian · Menghitung hasil perkalian dua bilangan satu angka. Bagian ini disarankan untuk dibaca lagi. Saran ini bukan penilaian atas penguasaan Anda pada bagian ini. Anda dapat mengerjakan Uji Penguasaan lagi sesuai aturan sekolah. Tanyakan kepada guru Anda kapan dapat mengulang. 3 dari 6 soal dijawab tepat · Kesempatan ke-1 Dihitung ulang Hasil ini dihitung ulang karena penilaian satu soal diperbaiki. Hasil asli tetap tersimpan. Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan. Apa berikutnya → Dr. d",
+        "citra-certificate_page": "← Semua sertifikat Sedang ditinjau Sekolah Anda sedang meninjau sertifikat ini karena penilaian soal di asesmennya diperbaiki. Sertifikat tetap tersimpan. Selama ditinjau, pemeriksaan sertifikat menyebutnya sedang ditinjau. Diterbitkan atas hasil 4 dari 6 soal · Lulus. Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang: 3 dari 6 soal · Belum lulus. PINTAR Bootstrap (OFFICIAL evidence — development and CI only) SERTIFIKAT Citra Lestari Telah dinyatakan memenuhi kriteria kelulusan yang ditetapkan berdasarkan hasil asesmen pada Materi Pembelajaran: Matematika · Perkalian Bilangan Cacah. TANGGAL TERBIT 30 November 2026 NOMOR SERTIFIKAT CTRXXPYR/00001 Periksa keaslian Pindai kode ini atau buka tautannya. Halaman itu menunjukkan apakah sertifikat ini benar diterbitkan dan bagaimana keadaannya sekarang. http://127.0.0.1:3999/verifikasi/Y_Tgk1HHRwPfCiRZJQfnL5rpinZfH",
+        "citra-printed_copy": "Sedang ditinjau: sekolah penerbit sedang meninjau sertifikat ini. Pindai kode QR untuk keadaannya saat ini. Dicetak 30 November 2026. SERTIFIKAT PINTAR Citra Lestari Telah dinyatakan memenuhi kriteria kelulusan yang ditetapkan berdasarkan hasil asesmen pada Materi Pembelajaran: Matematika · Perkalian Bilangan Cacah. TANGGAL TERBIT 30 November 2026 NOMOR SERTIFIKAT CTRXXPYR/00001 DITERBITKAN OLEH PINTAR Bootstrap (OFFICIAL evidence — development and CI only) PERIKSA KEASLIAN Pindai kode ini atau buka tautannya. Halaman itu menunjukkan apakah sertifikat ini benar diterbitkan dan bagaimana keadaannya sekarang. http://127.0.0.1:3999/verifikasi/Y_Tgk1HHRwPfCiRZJQfnL5rpinZfHPQ34xMW9te4vPI",
+        "public_ratih": "PEMERIKSAAN Verifikasi Sertifikat Hasil pemeriksaan untuk tautan yang Anda buka. STATUS Sedang ditinjau Sertifikat ini benar diterbitkan oleh PINTAR Bootstrap (OFFICIAL evidence — development and CI only). Penilaian soal di asesmennya diperbaiki, dan sekolah penerbit sedang meninjau sertifikat ini. Sampai selesai, sertifikat ini tidak dinyatakan berlaku. Hubungi sekolah penerbit untuk keterangan. Seperti saat diterbitkan Isi ini dapat berubah setelah sekolah penerbit selesai meninjau sertifikat ini. HASIL Lulus DITERBITKAN OLEH PINTAR Bootstrap (OFFICIAL evidence — development and CI only) TAN",
+        "public_citra": "PEMERIKSAAN Verifikasi Sertifikat Hasil pemeriksaan untuk tautan yang Anda buka. STATUS Sedang ditinjau Sertifikat ini benar diterbitkan oleh PINTAR Bootstrap (OFFICIAL evidence — development and CI only). Penilaian soal di asesmennya diperbaiki, dan sekolah penerbit sedang meninjau sertifikat ini. Sampai selesai, sertifikat ini tidak dinyatakan berlaku. Hubungi sekolah penerbit untuk keterangan. Seperti saat diterbitkan Isi ini dapat berubah setelah sekolah penerbit selesai meninjau sertifikat ini. HASIL Lulus DITERBITKAN OLEH PINTAR Bootstrap (OFFICIAL evidence — development and CI only) TAN",
+        "certificate_Ratih": "J6MBF39X/00001 ISSUED review OPEN",
+        "certificate_Citra": "CTRXXPYR/00001 ISSUED review OPEN"
+      },
+      "tab": 0,
+      "url": "/verifikasi/Y_Tgk1HHRwPfCiRZJQfnL5rpinZfHPQ34xMW9te4vPI",
+      "ms": 16492
+    },
+    {
+      "id": "A1a",
+      "judul": "AR-A A1 after the recalculation (both under review): every surface states the issuer's validity",
+      "hasil": "SAMPAI",
+      "layar": [
+        "22-ar-a-setelah-hitung-ulang-admin",
+        "23-ar-a-setelah-hitung-ulang-ratih",
+        "24-ar-a-setelah-hitung-ulang-citra"
+      ],
+      "amatan": [],
+      "data": {
+        "surfaces": {
+          "sertifikat": {
+            "J6MBF39X/00001": {
+              "orang": "Ratih Kusuma",
+              "harap": "DITINJAU",
+              "token": "DkUh-7K0po6iNFY7ao4Pcs-uxLuRqMXlBth3DhshmNI",
+              "admin": "DITINJAU",
+              "pemegang_halaman": "DITINJAU",
+              "publik_halaman": "DITINJAU",
+              "publik_api": "DITINJAU"
+            },
+            "CTRXXPYR/00001": {
+              "orang": "Citra Lestari",
+              "harap": "DITINJAU",
+              "token": "Y_Tgk1HHRwPfCiRZJQfnL5rpinZfHPQ34xMW9te4vPI",
+              "admin": "DITINJAU",
+              "pemegang_halaman": "DITINJAU",
+              "publik_halaman": "DITINJAU",
+              "publik_api": "DITINJAU"
+            }
+          },
+          "daftar": {
+            "Ratih Kusuma": [
+              "DITINJAU"
+            ],
+            "Citra Lestari": [
+              "DITINJAU"
+            ]
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/verifikasi/Y_Tgk1HHRwPfCiRZJQfnL5rpinZfHPQ34xMW9te4vPI",
+      "ms": 20502
+    },
+    {
+      "id": "L4",
+      "judul": "the admin's «Sedang ditinjau»: Ratih «Konfirmasi berlaku»; Citra «Cabut» through its confirmation",
+      "hasil": "SAMPAI",
+      "layar": [
+        "25-admin-ditinjau",
+        "26-admin-ratih-dikonfirmasi",
+        "27-admin-citra-cabut-tanya",
+        "28-admin-citra-dicabut"
+      ],
+      "amatan": [],
+      "data": {
+        "review_section": "SEDANG DITINJAU (2) Penilaian soal diperbaiki, jadi hasil sertifikat-sertifikat ini dihitung ulang. Selama ditinjau, pemeriksaan sertifikat menyebutnya sedang ditinjau. Ratih Kusuma · Perkalian Bilangan Cacah · hasil dihitung ulang 100% → 83%, target 60% · sejak 30 Nov 2026 J6MBF39X/00001 Alasan keputusan 10 sampai 300 karakter. Dicatat di log audit. Konfirmasi berlaku · J6MBF39X/00001 Cabut Citra Lestari · Perkalian Bilangan Cacah · hasil dihitung ulang 67% → 50%, target 60% · sejak 30 Nov 2026 CTRXXPYR/00001 Alasan keputusan 10 sampai 300 karakter. Dicatat di log audit. Konfirmasi berlaku · CTRXXPYR/00001 Cabut",
+        "after_confirm": "✓Sertifikat J6MBF39X/00001 (Ratih Kusuma) dikonfirmasi berlaku. |",
+        "revoke_question": "Cabut sertifikat CTRXXPYR/00001? Pemeriksaan sertifikat lalu menyebutnya dicabut. Cabut Batal",
+        "after_revoke": "✓Sertifikat CTRXXPYR/00001 (Citra Lestari) dicabut.",
+        "certificate_Ratih": "J6MBF39X/00001 ISSUED review CONFIRMED",
+        "certificate_Citra": "CTRXXPYR/00001 REVOKED review REVOKED"
+      },
+      "tab": 20,
+      "url": "/",
+      "ms": 6589
+    },
+    {
+      "id": "L5",
+      "judul": "«Cabut» completed: Citra's certificate page, her printed copy, the public check",
+      "hasil": "SAMPAI",
+      "layar": [
+        "29-citra-dicabut-hasil",
+        "30-citra-dicabut-sertifikat",
+        "31-citra-dicabut-sertifikat-cetak",
+        "32-publik-citra-dicabut"
+      ],
+      "amatan": [],
+      "data": {
+        "citra-dicabut-result_page": "← Perjalanan belajar Anda MATEMATIKA · PERKALIAN BILANGAN CACAH Hasil Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini. Baca lagi: Perkalian · Menghitung hasil perkalian dua bilangan satu angka. Bagian ini disarankan untuk dibaca lagi. Saran ini bukan penilaian atas penguasaan Anda pada bagian ini. Anda dapat mengerjakan Uji Penguasaan lagi sesuai aturan sekolah. Tanyakan kepada guru Anda kapan dapat mengulang. 3 dari 6 soal dijawab tepat · Kesempatan ke-1 Dihitung ulang Hasil ini dihitung ulang karena penilaian satu soal diperbaiki. Hasil asli tetap tersimpan. Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan. Apa berikutnya → Dr. d",
+        "citra-dicabut-certificate_page": "← Semua sertifikat Diterbitkan atas hasil 4 dari 6 soal · Lulus. Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang: 3 dari 6 soal · Belum lulus. Sertifikat ini sudah dicabut oleh penerbitnya Sertifikat yang dicabut tidak bisa dipakai lagi sebagai bukti. Riwayatnya tetap tersimpan, dan halaman pemeriksaan akan menyatakan bahwa sertifikat ini dicabut. Ada pertanyaan? Hubungi bagian layanan sekolah Anda. PINTAR Bootstrap (OFFICIAL evidence — development and CI only) SERTIFIKAT Citra Lestari Telah dinyatakan memenuhi kriteria kelulusan yang ditetapkan berdasarkan hasil asesmen pada Materi Pembelajaran: Matematika · Perkalian Bilangan Cacah. TANGGAL TERBIT 30 November 2026 NOMOR SERTIFIKAT CTRXXPYR/00001 PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "citra-dicabut-printed_copy": "Dicabut oleh penerbit Sertifikat CTRXXPYR/00001 diterbitkan oleh PINTAR Bootstrap (OFFICIAL evidence — development and CI only) pada 30 November 2026, lalu dicabut pada 30 November 2026. Sertifikat ini tidak lagi berlaku dan tidak dapat dipakai sebagai bukti. Lembar ini bukan sertifikat. Periksa keadaannya: pindai kode ini atau buka http://127.0.0.1:3999/verifikasi/Y_Tgk1HHRwPfCiRZJQfnL5rpinZfHPQ34xMW9te4vPI. Dicetak 30 November 2026.",
+        "public_citra-dicabut": "PEMERIKSAAN Verifikasi Sertifikat Hasil pemeriksaan untuk tautan yang Anda buka. STATUS Dicabut oleh penerbit Sertifikat ini pernah diterbitkan, lalu dicabut. Sertifikat ini tidak lagi berlaku. Seperti saat diterbitkan HASIL Lulus DITERBITKAN OLEH PINTAR Bootstrap (OFFICIAL evidence — development and CI only) TANGGAL TERBIT 30 Nov 2026 Halaman ini memastikan sertifikat yang Anda pegang benar diterbitkan. Nama pemegang tertera pada sertifikatnya. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/verifikasi/Y_Tgk1HHRwPfCiRZJQfnL5rpinZfHPQ34xMW9te4vPI",
+      "ms": 5629
+    },
+    {
+      "id": "A1b",
+      "judul": "AR-A A1 after the decisions (Ratih confirmed valid, Citra revoked)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "33-ar-a-setelah-keputusan-admin",
+        "34-ar-a-setelah-keputusan-ratih",
+        "35-ar-a-setelah-keputusan-citra"
+      ],
+      "amatan": [],
+      "data": {
+        "surfaces": {
+          "sertifikat": {
+            "J6MBF39X/00001": {
+              "orang": "Ratih Kusuma",
+              "harap": "BERLAKU",
+              "token": "DkUh-7K0po6iNFY7ao4Pcs-uxLuRqMXlBth3DhshmNI",
+              "admin": "BERLAKU",
+              "pemegang_halaman": "BERLAKU",
+              "pemegang_halaman_tersirat": true,
+              "publik_halaman": "BERLAKU",
+              "publik_api": "BERLAKU"
+            },
+            "CTRXXPYR/00001": {
+              "orang": "Citra Lestari",
+              "harap": "DICABUT",
+              "token": "Y_Tgk1HHRwPfCiRZJQfnL5rpinZfHPQ34xMW9te4vPI",
+              "admin": "DICABUT",
+              "pemegang_halaman": "DICABUT",
+              "publik_halaman": "DICABUT",
+              "publik_api": "DICABUT"
+            }
+          },
+          "daftar": {
+            "Ratih Kusuma": [
+              "BERLAKU"
+            ],
+            "Citra Lestari": [
+              "DICABUT"
+            ]
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/verifikasi/Y_Tgk1HHRwPfCiRZJQfnL5rpinZfHPQ34xMW9te4vPI",
+      "ms": 20403
+    },
+    {
+      "id": "L6",
+      "judul": "the reissue: Admin PINTAR corrects Ratih's name; the school admin issues the replacement; what Ratih and the verifier see",
+      "hasil": "SAMPAI",
+      "layar": [
+        "36-platform-orang",
+        "37-platform-nama-dikoreksi",
+        "38-admin-daftar",
+        "39-admin-terbit-ulang",
+        "40-admin-terbit-ulang-selesai",
+        "41-ratih-pengganti-hasil",
+        "42-ratih-pengganti-sertifikat",
+        "43-ratih-pengganti-sertifikat-cetak",
+        "44-publik-ratih-lama",
+        "45-publik-ratih-pengganti"
+      ],
+      "amatan": [],
+      "data": {
+        "door": "(chosen)",
+        "name_now": "Ratih Kusumawati",
+        "reissue_panel": "Terbitkan ulang Sertifikat pengganti diterbitkan dengan nama, sekolah dan paket yang tercatat sekarang, dengan hasil yang sama dan nomor baru. Sertifikat ini tetap tersimpan, dan pemeriksaannya akan menyebut bahwa ia sudah digantikan. Data Tertulis di sertifikat Tercatat sekarang Perbandingan Pemegang Ratih Kusuma Ratih Kusumawati berbeda Sekolah PINTAR Bootstrap (OFFICIAL evidence — development and CI only) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Paket Perkalian Bilangan Cacah Perkalian Bilangan Cacah Hasil Tetap seperti di sertifikat ini. Penerbitan ulang tidak menghitung ulang hasil. Hasilnya sudah dihitung ulang (100% → 83%); sertifikat ini dikonfirmasi berlaku. sama Alasan penerbitan ulang 10 sampai 300 karakter. Tercatat bersama sertifikat pengganti dan di jejak audit sekolah. Alasan ini tidak ditampilkan di halaman pemeriksaan. Terbitkan sertifikat pengganti",
+        "after_reissue": "← Konfigurasi KONFIGURASI Sertifikat sekolah Sertifikat yang sudah diterbitkan sekolah Anda. Sertifikat yang keliru diterbitkan dapat dicabut di sini; pemeriksaan keasliannya lalu menyatakannya dicabut. Sertifikat sekolah Pemegang Nomor sertifikat Materi Pembelajaran Diterbitkan Keadaan Tindakan Ratih Kusumawati J6MBF39X/00002 Perkalian Bilangan Cacah 30 Nov 2026 Berlaku Cabut Citra Lestari CTRXXPYR/00001 Perkalian Bilangan Cacah 30 Nov 2026 Dicabut — Ratih Kusumawati J6MBF39X/00001 Perkalian Bi",
+        "certificate_Ratih": "J6MBF39X/00001 SUPERSEDED review CONFIRMED; J6MBF39X/00002 ISSUED",
+        "ratih-pengganti-result_page": "← Perjalanan belajar Anda MATEMATIKA · PERKALIAN BILANGAN CACAH Hasil Lulus. Hasil Uji Penguasaan ini memenuhi kriteria kelulusan bab ini. Lihat sertifikat 5 dari 6 soal dijawab tepat · Kesempatan ke-1 Dihitung ulang Hasil ini dihitung ulang karena penilaian satu soal diperbaiki. Hasil asli tetap tersimpan. Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan. Apa berikutnya → Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "ratih-pengganti-certificate_page": "← Semua sertifikat Diterbitkan atas hasil 6 dari 6 soal · Lulus. Penilaian soal di asesmen ini kemudian diperbaiki, dan hasil Anda dihitung ulang: 5 dari 6 soal · Lulus. Sekolah Anda sudah meninjaunya: sertifikat ini tetap berlaku. PINTAR Bootstrap (OFFICIAL evidence — development and CI only) SERTIFIKAT Ratih Kusumawati Telah dinyatakan memenuhi kriteria kelulusan yang ditetapkan berdasarkan hasil asesmen pada Materi Pembelajaran: Matematika · Perkalian Bilangan Cacah. TANGGAL TERBIT 30 November 2026 NOMOR SERTIFIKAT J6MBF39X/00002 Periksa keaslian Pindai kode ini atau buka tautannya. Halaman itu menunjukkan apakah sertifikat ini benar diterbitkan dan bagaimana keadaannya sekarang. http://127.0.0.1:3999/verifikasi/9VEPF6cYUW5znB26PDJ7Tj1Hb1w8fSnP_HbFA3lIbd4 Menggantikan sertifikat J6MBF39X/00001. Cetak atau simpan PDF Salin tautan pemeriksaan Buka halaman pemeriksaan Sertifikat · A4 Ser",
+        "ratih-pengganti-printed_copy": "SERTIFIKAT PINTAR Ratih Kusumawati Telah dinyatakan memenuhi kriteria kelulusan yang ditetapkan berdasarkan hasil asesmen pada Materi Pembelajaran: Matematika · Perkalian Bilangan Cacah. TANGGAL TERBIT 30 November 2026 NOMOR SERTIFIKAT J6MBF39X/00002 DITERBITKAN OLEH PINTAR Bootstrap (OFFICIAL evidence — development and CI only) PERIKSA KEASLIAN Pindai kode ini atau buka tautannya. Halaman itu menunjukkan apakah sertifikat ini benar diterbitkan dan bagaimana keadaannya sekarang. http://127.0.0.1:3999/verifikasi/9VEPF6cYUW5znB26PDJ7Tj1Hb1w8fSnP_HbFA3lIbd4",
+        "public_ratih-lama": "PEMERIKSAAN Verifikasi Sertifikat Hasil pemeriksaan untuk tautan yang Anda buka. STATUS Digantikan sertifikat yang lebih baru Penerbit telah menerbitkan sertifikat pengganti. Mintalah sertifikat yang baru kepada pemegangnya. HASIL Lulus DITERBITKAN OLEH PINTAR Bootstrap (OFFICIAL evidence — development and CI only) TANGGAL TERBIT 30 Nov 2026 Halaman ini memastikan sertifikat yang Anda pegang benar diterbitkan. Nama pemegang tertera pada sertifikatnya. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "public_ratih-pengganti": "PEMERIKSAAN Verifikasi Sertifikat Hasil pemeriksaan untuk tautan yang Anda buka. STATUS Berlaku Sertifikat ini benar diterbitkan dan masih berlaku. HASIL Lulus DITERBITKAN OLEH PINTAR Bootstrap (OFFICIAL evidence — development and CI only) TANGGAL TERBIT 30 Nov 2026 Halaman ini memastikan sertifikat yang Anda pegang benar diterbitkan. Nama pemegang tertera pada sertifikatnya. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 39,
+      "url": "/verifikasi/9VEPF6cYUW5znB26PDJ7Tj1Hb1w8fSnP_HbFA3lIbd4",
+      "ms": 48876
+    },
+    {
+      "id": "A2",
+      "judul": "AR-A A1 after the reissue, and A2: «Lihat sertifikat» opens the new certificate",
+      "hasil": "SAMPAI",
+      "layar": [
+        "46-ar-a-setelah-terbit-ulang-admin",
+        "47-ar-a-setelah-terbit-ulang-ratih",
+        "48-ar-a-a2-hasil",
+        "49-ar-a-a2-daftar",
+        "50-ar-a-a2-menggantikan-ke-lama",
+        "51-ar-a-a2-digantikan-buka-baru"
+      ],
+      "amatan": [],
+      "data": {
+        "surfaces": {
+          "sertifikat": {
+            "J6MBF39X/00001": {
+              "orang": "Ratih Kusuma",
+              "harap": "DIGANTIKAN",
+              "token": "DkUh-7K0po6iNFY7ao4Pcs-uxLuRqMXlBth3DhshmNI",
+              "admin": "DIGANTIKAN",
+              "publik_halaman": "DIGANTIKAN",
+              "publik_api": "DIGANTIKAN"
+            },
+            "J6MBF39X/00002": {
+              "orang": "Ratih Kusuma",
+              "harap": "BERLAKU",
+              "token": "9VEPF6cYUW5znB26PDJ7Tj1Hb1w8fSnP_HbFA3lIbd4",
+              "admin": "BERLAKU",
+              "pemegang_halaman": "BERLAKU",
+              "pemegang_halaman_tersirat": true,
+              "publik_halaman": "BERLAKU",
+              "publik_api": "BERLAKU"
+            }
+          },
+          "daftar": {
+            "Ratih Kusuma": [
+              "BERLAKU",
+              "DIGANTIKAN"
+            ]
+          }
+        },
+        "numbers": {
+          "lama": "J6MBF39X/00001",
+          "baru": "J6MBF39X/00002"
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 27437
+    }
+  ],
+  "selesai": "2026-11-30T00:07:26.653Z",
+  "sampai_akhir": true
+}

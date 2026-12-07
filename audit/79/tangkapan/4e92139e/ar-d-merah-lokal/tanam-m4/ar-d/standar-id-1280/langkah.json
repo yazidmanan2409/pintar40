@@ -1,0 +1,93 @@
+{
+  "perjalanan": "ar-d",
+  "nama": "AR-D · tanpa yang menunggu · R-2",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)"
+  ],
+  "mulai": "2026-12-02T06:49:46.378Z",
+  "langkah": [
+    {
+      "id": "D0",
+      "judul": "the teacher of 8A signs in, nothing waiting",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 2839
+    },
+    {
+      "id": "M0",
+      "judul": "the teacher's home with nothing waiting: only the empty line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-m0-mengajar"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "SMP Sintetis Cendekia / TA 2026/2027 RABU, 2 DES 2026 Selamat siang, Dimas Saputra Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. Tidak ada yang menunggu keputusan Anda hari ini. KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8A Matematika 6 murid Pemetaan Awal — Persamaan Linear Satu Variabel · 2/6 mengumpulkan Uji Penguasaan — Persamaan Linear Satu Variabel · 1/6 mengumpulkan Pemetaan Awal — Statistika Dasar · 1/6 mengumpulkan Uji Penguasaan — Statistika Dasar · 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid SEDANG BERJALAN Pemetaan Awal — Persamaan Linear Satu Variabel · 8A Senin, 31 Mei 2027 2/6 mengumpulkan Berjalan Uji Penguasaan — Persamaan Linear Satu Variabel · 8A Senin, 31 Mei 2027 1/6"
+      },
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 2320
+    },
+    {
+      "id": "R2-beranda",
+      "judul": "R-2 on /mengajar: each running assessment named once, every date labelled",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-R2-beranda"
+      ],
+      "amatan": [],
+      "data": {
+        "rows": [
+          "Pemetaan Awal — Persamaan Linear Satu Variabel · 8A Senin, 31 Mei 2027 2/6 mengumpulkan Berjalan",
+          "Uji Penguasaan — Persamaan Linear Satu Variabel · 8A Senin, 31 Mei 2027 1/6 mengumpulkan Berjalan",
+          "Pemetaan Awal — Statistika Dasar · 8A Senin, 31 Mei 2027 1/6 mengumpulkan Berjalan",
+          "Uji Penguasaan — Statistika Dasar · 8A Senin, 31 Mei 2027 1/6 mengumpulkan Berjalan"
+        ]
+      },
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 2000
+    },
+    {
+      "id": "R2-kelas",
+      "judul": "R-2 on /mengajar/d5e23267-653e-4d19-a99d-bff52f4cd09f: each running assessment named once, every date labelled",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-R2-kelas"
+      ],
+      "amatan": [],
+      "data": {
+        "rows": [
+          "Pemetaan Awal — Persamaan Linear Satu Variabel Senin, 31 Mei 2027 2/6 mengumpulkan Berjalan",
+          "Uji Penguasaan — Persamaan Linear Satu Variabel Senin, 31 Mei 2027 1/6 mengumpulkan Berjalan",
+          "Pemetaan Awal — Statistika Dasar Senin, 31 Mei 2027 1/6 mengumpulkan Berjalan",
+          "Uji Penguasaan — Statistika Dasar Senin, 31 Mei 2027 1/6 mengumpulkan Berjalan"
+        ]
+      },
+      "tab": 0,
+      "url": "/mengajar/d5e23267-653e-4d19-a99d-bff52f4cd09f",
+      "ms": 1961
+    },
+    {
+      "id": "D9",
+      "judul": "sign out",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/",
+      "ms": 308
+    }
+  ],
+  "selesai": "2026-12-02T06:49:55.806Z",
+  "sampai_akhir": true
+}

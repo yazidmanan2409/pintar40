@@ -1,0 +1,19 @@
+AR-D journey assertions, second set (audit/perjalanan/ar-d.mjs with M5, M6, M7, MF, the hooks; fixtures ard-menunggu,
+ard-ditahan, ard-integritas): RED FIRST, local. Supersedes the first set's evidence (4e92139e/ar-d-merah-lokal) for
+the walk as it now stands; that record stays.
+Product: ar79/ar-c ffe87609 (before AR-D), built from its worktree; the harness and the world copied in; the stack
+reset by muat.sh for each state, at each width. Chromium, ID, 1280, 390 and 320.
+Evidence run: 07:51:06Z-08:05:10Z, exit 1, "ar-d: 57 red assertion(s)". All 39 steps REACHED.
+Per width (identical at 1280, 390, 320): 25 assertions, 19 MERAH, 6 HIJAU.
+  MERAH (red by themselves): M0; M1-beranda, M1-kelas; M2; M3-beranda, M3-antrean; M5-beranda, M5-kelas (Galih's held
+    sitting: no block, the empty line shown on the home); M7 (the head in «Perlu tindakan» still says «Ada yang bisa
+    Anda selesaikan sekarang di Studio.», no step named); MF-beranda, MF-pimpinan (no integrity count for the
+    reviewer); R2-beranda x4, R2-kelas x4.
+  HIJAU (must-nots this head already meets): M4 (proposer), M6 (the requesting teacher has no retake row), MF-antrean
+    (the queue does not say it is empty), MF-bukan-pemilik (the teacher), MF-lain-sekolah-studio and -pimpinan (a
+    reviewer in another school).
+Their red is a PLANT (tanam/): AUDIT_AR_D_TANAM=m4,m6,mf at 1280, 08:05:10Z-08:09:54Z, exit 1, "25 red": each of the
+six MERAH with tanam true (the forbidden line written into that reader's page in that browser only).
+Harness note: the product already uses data-menunggu={classId} on /mengajar's class rows (UX-37), so the block's hook
+counts only when it holds the «Menunggu Anda» heading (Second Eye 08:12Z: the block hook is data-menunggu-anda; the harness reads that name).
+The evidence ran with the selector [data-menunggu] restricted to an element holding the heading; the committed harness reads [data-menunggu-anda]. Neither matches anything on ffe87609 (no «Menunggu Anda» heading exists there), so the verdicts are the same.

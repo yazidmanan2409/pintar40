@@ -1,0 +1,11 @@
+SAMPAI       ar-d 1280 D0   the teacher of 8A signs in, nothing waiting
+SAMPAI       ar-d 1280 M0   the teacher's home with nothing waiting: only the empty line
+SAMPAI       ar-d 1280 R2-beranda R-2 on /mengajar: each running assessment named once, every date labelled
+SAMPAI       ar-d 1280 R2-kelas R-2 on /mengajar/d5e23267-653e-4d19-a99d-bff52f4cd09f: each running assessment named once, every date labelled
+SAMPAI       ar-d 1280 D9   sign out
+SAMPAI       ar-d-menunggu 1280 M1   the teacher of 8A: Galih's continue request in «Menunggu Anda», first, and no empty line
+SAMPAI       ar-d-menunggu 1280 M2   the approver on /pimpinan: the retake request and the key correction, counted together
+SAMPAI       ar-d-menunggu 1280 M3   the second person on Studio's home and in the queue
+SAMPAI       ar-d-menunggu 1280 M4   the proposer: nothing waits for her own confirmation
+ar-d: 15 red assertion(s)
+plant exit 1

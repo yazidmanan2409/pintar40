@@ -1,0 +1,13 @@
+AR-C · L-166 walk, second set (audit/perjalanan/ar-c-l166.mjs at 0b44fc58: the built refusal and the attempt line
+pinned to Second Eye's 08:38Z description; L3-admin added, Sharon D322-1): RED FIRST, local. Supersedes ar-c-l166-merah-lokal
+(that record stays).
+Product: ar79/ar-c ffe87609 (before the L-166 change). Chromium, ID, 1280, 390 and 320.
+An earlier attempt at 08:40:12Z is VOID: the stack was down, the app never started, nothing ran.
+Evidence run: 08:40:58Z-08:49:36Z, exit 1, "12 red". All 15 steps REACHED. Per width (identical): 8 assertions,
+4 MERAH, 4 HIJAU.
+  MERAH  L1-tawaran (0 offers on the four surfaces), L1-kesempatan (no [data-kesempatan] «Kesempatan ke-2 dari 2 dapat
+         dikerjakan.» anywhere; no [data-ulang-dalam-batas] on /hasil), L1-mulai (redirected to /hasil, no sitting),
+         L2-penolakan (Ratih redirected to /hasil: no section[data-sudah-lulus], no h1, no links)
+  HIJAU  L2-tawaran, L3-habis (Sinta's «minta»), L3-belum-habis (none for Wahyu), L3-admin (the school admin: no «Atur»
+         opened, no «minta»)
+The four HIJAU: red by PLANT (tanam/), AUDIT_L166_TANAM=l2,l3 at 1280, 08:49:36Z-08:52:31Z, exit 1, "8 red": all MERAH.

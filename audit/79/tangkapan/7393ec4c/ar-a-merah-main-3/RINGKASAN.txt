@@ -1,0 +1,2 @@
+AR-A on main a72203d8, third run: A2 fitted to L-106's decided routes (ar79/ar-a 459f64f3, Bob 23:02Z). J7 walk 1280 ID.
+A1 17/17 green. A2 4/4 red: pintu-hasil and pintu-daftar land on /belajar/{T}/sertifikat showing the replaced …/00001; pintu-menggantikan-ke-lama has no link (no «Menggantikan sertifikat» on main); pintu-digantikan-buka-baru goes to /verifikasi/{token}, not ?sertifikat={new id}.

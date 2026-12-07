@@ -1,0 +1,4 @@
+AR-A on ar79/ar-a 5c7f2f5d5e9c61689d57b1bda133877cdc8a6343 (Bob 04:00Z: ci + journeys success, Sharon FINAL PASS; R1 and R2 in). Local: a worktree of that sha, built, the world loaded on its schema; harness fcb50dba; J7 walk 1280 ID.
+1-dengan-tanaman (AUDIT_AR_A_TANAM=1, once; the revoked YK4PXDAZ/00001 public JSON altered in the test browser only): A1 MERAH berbeda {publik_api: BERLAKU}; A1-publik-tanpa-hitung-ulang MERAH api_menyebut [skor_dihitung_ulang]; every other assertion green (A2 4/4). Exit 1.
+2-tanpa-tanaman: all 21 green (A1 6, A1-daftar 5, A1-publik-tanpa-hitung-ulang 6, A2 4). Exit 0.
+State words (R2): the confirmed certificate's holder page carries the three facts and «Sekolah Anda sudah meninjaunya: sertifikat ini tetap berlaku.»; A1 reads it BERLAKU by the implied reading (no state banner; the harness word list matches «Berlaku», not the lower-case «tetap berlaku»). The replacement (…/00002) page also carries that confirmed line.

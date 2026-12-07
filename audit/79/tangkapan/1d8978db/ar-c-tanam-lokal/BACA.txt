@@ -1,0 +1,20 @@
+AR-C freeze-walk checks: each seen RED against its plant before it counts (Bob 00:48Z). RED-FIRST PROOFS OF THE
+ASSERTIONS and calibration on a MOVING head, NOT a verification (ruling 115): the freeze walk is on Bob's sha.
+
+Product: ar79/ar-c 1d8978db (worktree, this branch's audit/ copied in, built with the stack up, world loaded from the
+worktree). 1280, ID, local only, 2 Dec 2026. Module audit/perjalanan/ar-c-periksa.mjs; J3 (C1, C1-approved, C2, C5)
+and J4's blocks «waktu» and «akhir» (C6). G3 was shown red on 23868e95 (../../23868e95/ar-c-g3-merah-lokal/).
+
+Calibration, no plant (that each check reads the right surface; not evidence of the product):
+  j3-kal2.txt  01:05-01:08Z  J3 «semua HIJAU» (C2 x2, C5 x2, C1-disetujui, C1, C1-guru, C1-lanjut)
+  c6-kal2.txt  01:15-01:18Z  J4 waktu and akhir «semua HIJAU» (C6-akhir, C6-waktu-berbatas, C6-waktu-tanpa-batas)
+Plants (AUDIT_AR_C_TANAM, a DOM change in the test browser only; c1lanjut substitutes the resumed sitting's id):
+  j3-tanam.txt + j3-tanam-ar-c.jsonl  01:09-01:12Z  TANAM=c1,c1ok,c1lanjut,c2,c5: 7 MERAH, every planted check red:
+      C5 (L1), C2 (L5), C1-disetujui, C1, C1-guru, C1-lanjut, C5 (L6). C2 at L1 stays green, recorded «R-1 does not
+      apply»: Sinta has no next step there, so no «Langkah berikutnya» card exists for the plant to change.
+  c6-tanam.txt  01:12-01:15Z  TANAM=c6: 3 MERAH: C6-akhir, C6-waktu-berbatas (Tambah waktu removed), C6-waktu-tanpa-batas
+      (Tambah waktu added). Its .jsonl was overwritten by the c6-kal2 re-run; the log line is the record.
+Corrections made during calibration (both the harness's, not the product's):
+  C1-guru first read the «Siapa» monitor (who is sitting now); it now reads the teacher's learner page (row 2's result in
+  force). C6 untimed first also required atur.tanpa_batas, which the product draws only with a schedule close; an untimed
+  sitting has none (start_learning_session copies a close into the deadline), so the line is recorded, not required.

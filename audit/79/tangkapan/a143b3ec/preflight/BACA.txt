@@ -1,0 +1,10 @@
+Preflight on ar79/ar-c a143b3ec (the L-166 head with 322-G1; Bob 10:14Z: the database changed, so the preflight is on
+this sha), local, scripts/dev/preflight.sh in two runs (as on 0be7d015), a fresh detached worktree, each step after a
+forced `supabase db reset --local`.
+  B  lint, typecheck, build-identity, suite   11:01:01Z-11:22Z   RUN GREEN
+     suite: 1607 passed, 0 failed, 0 skipped, 1 justified skip (F01-R04, CI-only), 0 contract problems
+  A  plants, redcase                         11:22:11Z-12:12:22Z  RUN GREEN
+     plants 195/195 proved their gate; redcase PASS
+Every heartbeat READY (HEARTBEAT.txt). bersih.sh refuses a checkout under /tmp (harmless, as before).
+Earlier preflights today are VOID and not counted: a7d9f379 (stopped 06:55Z, after lint/typecheck/build-identity) and
+ffe87609 (stopped 07:46Z, early in the suite), both superseded heads.

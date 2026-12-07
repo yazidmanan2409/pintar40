@@ -1,0 +1,46 @@
+{
+  "perjalanan": "arc-daisy-atur-5c",
+  "nama": "AR-C row 5c · guru 8A",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "keadaan fiksasi: pengerjaan tanpa batas waktu (dibuat melewati penjaga hari ini); W2 dengan jadwal ditutup, W3 tanpa"
+  ],
+  "mulai": "2026-12-02T03:34:21.622Z",
+  "langkah": [
+    {
+      "id": "W2",
+      "judul": "untimed, the schedule's close kept",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-atur-w2"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "← 8A SMP Sintetis Cendekia / 8A / TA 2026/2027 UJI PENGUASAAN — PERSAMAAN LINEAR SATU VARIABEL Siapa yang sudah mengumpulkan Tiga daftar nama, diurutkan abjad. Bukan peringkat, bukan penilaian, dan tidak menyebut sebabnya — PINTAR tidak tahu sebabnya. Pemetaan Awal Uji Penguasaan MURID Semua Sudah mengumpulkan · 1 Sudah mulai, belum mengumpulkan · 1 Belum mengerjakan · 4 Galih Pratama Mulai 10.34 WIB · sisa 179 hari Keadaan Sudah mulai, belum mengumpulkan Atur · Galih Pratama Hana Wirawan Keadaan Belum mengerjakan Intan Permatasari Keadaan Belum mengerjakan Joko Susilo Keadaan Belum mengerjakan Rizky Ramadhan Dikumpulkan 10.34 WIB Keadaan Sudah mengumpulkan Atur · Rizky Ramadhan Wulan Sari Keadaan Belum mengerjakan Menampilkan 1–6 dari 6 murid Sebelumnya 1 / 1 Berikutnya ATUR · GALIH PRATAMA Tanpa batas waktu · jadwal ditutup 31 Mei 2027, 10.34 WIB Akhiri sesi Bagaimana sesi ini diakhiri"
+      },
+      "tab": 0,
+      "url": "/mengajar/c208180a-b762-44b6-869e-e52d8ce6772b/siapa",
+      "ms": 4795
+    },
+    {
+      "id": "W3",
+      "judul": "untimed, no close",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-atur-w3"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "← 8A SMP Sintetis Cendekia / 8A / TA 2026/2027 UJI PENGUASAAN — PERSAMAAN LINEAR SATU VARIABEL Siapa yang sudah mengumpulkan Tiga daftar nama, diurutkan abjad. Bukan peringkat, bukan penilaian, dan tidak menyebut sebabnya — PINTAR tidak tahu sebabnya. Pemetaan Awal Uji Penguasaan MURID Semua Sudah mengumpulkan · 1 Sudah mulai, belum mengumpulkan · 1 Belum mengerjakan · 4 Galih Pratama Mulai 10.34 WIB Keadaan Sudah mulai, belum mengumpulkan Atur · Galih Pratama Hana Wirawan Keadaan Belum mengerjakan Intan Permatasari Keadaan Belum mengerjakan Joko Susilo Keadaan Belum mengerjakan Rizky Ramadhan Dikumpulkan 10.34 WIB Keadaan Sudah mengumpulkan Atur · Rizky Ramadhan Wulan Sari Keadaan Belum mengerjakan Menampilkan 1–6 dari 6 murid Sebelumnya 1 / 1 Berikutnya ATUR · GALIH PRATAMA Tanpa batas waktu Akhiri sesi Bagaimana sesi ini diakhiri? Dinilai: murid sudah selesai, tetapi belum mengumpulka"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 2589
+    }
+  ],
+  "selesai": "2026-12-02T03:34:29.006Z",
+  "sampai_akhir": true
+}

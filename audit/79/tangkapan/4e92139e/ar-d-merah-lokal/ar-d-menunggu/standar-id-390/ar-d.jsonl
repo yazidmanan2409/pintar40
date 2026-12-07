@@ -1,0 +1,6 @@
+{"id":"M1-beranda","titik":"/mengajar","hasil":"MERAH","blok":null,"sebelum_layak":null,"kosong_tampil":true,"waktu":"2026-12-02T06:46:31.519Z"}
+{"id":"M1-kelas","titik":"/mengajar/6c72ceab-3453-4215-9b44-b293913199f8","hasil":"MERAH","blok":null,"sebelum_layak":null,"kosong_tampil":false,"waktu":"2026-12-02T06:46:33.089Z"}
+{"id":"M2","titik":"/pimpinan","hasil":"MERAH","blok":null,"baris_dihitung":[],"baris_jumlah":0,"baris_hitung":null,"nihil_tampil":true,"waktu":"2026-12-02T06:46:36.949Z"}
+{"id":"M3-beranda","titik":"/studio","hasil":"MERAH","koreksi":null,"tak_ada_tampil":true,"waktu":"2026-12-02T06:46:38.740Z"}
+{"id":"M3-antrean","titik":"/studio/tinjau","hasil":"MERAH","koreksi":null,"tautan_ke_koreksi":1,"waktu":"2026-12-02T06:46:40.103Z"}
+{"id":"M4","titik":"/studio (pengusul)","hasil":"HIJAU","tanam":false,"koreksi":null,"waktu":"2026-12-02T06:46:44.589Z"}

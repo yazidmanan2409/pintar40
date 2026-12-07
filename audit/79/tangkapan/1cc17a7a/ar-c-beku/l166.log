@@ -1,0 +1,35 @@
+SAMPAI       ar-c-l166 1280 L1   within the limit, not passed: «Mulai Uji Penguasaan» on all four surfaces, and he starts
+SAMPAI       ar-c-l166 1280 L3a  W14's teacher: no «minta» for Wahyu (1 of 2 used)
+SAMPAI       ar-c-l166-lulus 1280 L2   passed: nothing offered, and /penguasaan says the refusal
+SAMPAI       ar-c-l166-lulus 1280 L3b  J3's teacher: «minta» for Sinta (1 of 1 used, not passed)
+SAMPAI       ar-c-l166-lulus 1280 L3c  the school admin (no CAN_VIEW_LEARNER_RESULT): no «minta» for Sinta (Sharon D322-1)
+SAMPAI       ar-c-l166-lewat 1280 L4a  her teacher on «Siapa»: «Tidak lagi diperlukan …», not «disetujui», and no «minta»
+SAMPAI       ar-c-l166-lewat 1280 L4b  the school admin: neither that line nor «minta»
+SAMPAI       ar-c-l166-lewat 1280 L4c  Sinta: the passed page on /penguasaan, nothing offered elsewhere
+SAMPAI       ar-c-l166-basi-atur 1280 L5   her teacher's «Atur» open with «minta»; she passes meanwhile; «minta» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-antrean-setuju 1280 L6-setuju the approver's queue open; she passes meanwhile; «Setujui» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-antrean-tolak 1280 L6-tolak the approver's queue open; she passes meanwhile; «Tolak» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166 390 L1   within the limit, not passed: «Mulai Uji Penguasaan» on all four surfaces, and he starts
+SAMPAI       ar-c-l166 390 L3a  W14's teacher: no «minta» for Wahyu (1 of 2 used)
+SAMPAI       ar-c-l166-lulus 390 L2   passed: nothing offered, and /penguasaan says the refusal
+SAMPAI       ar-c-l166-lulus 390 L3b  J3's teacher: «minta» for Sinta (1 of 1 used, not passed)
+SAMPAI       ar-c-l166-lulus 390 L3c  the school admin (no CAN_VIEW_LEARNER_RESULT): no «minta» for Sinta (Sharon D322-1)
+SAMPAI       ar-c-l166-lewat 390 L4a  her teacher on «Siapa»: «Tidak lagi diperlukan …», not «disetujui», and no «minta»
+SAMPAI       ar-c-l166-lewat 390 L4b  the school admin: neither that line nor «minta»
+SAMPAI       ar-c-l166-lewat 390 L4c  Sinta: the passed page on /penguasaan, nothing offered elsewhere
+SAMPAI       ar-c-l166-basi-atur 390 L5   her teacher's «Atur» open with «minta»; she passes meanwhile; «minta» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-antrean-setuju 390 L6-setuju the approver's queue open; she passes meanwhile; «Setujui» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-antrean-tolak 390 L6-tolak the approver's queue open; she passes meanwhile; «Tolak» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166 320 L1   within the limit, not passed: «Mulai Uji Penguasaan» on all four surfaces, and he starts
+SAMPAI       ar-c-l166 320 L3a  W14's teacher: no «minta» for Wahyu (1 of 2 used)
+SAMPAI       ar-c-l166-lulus 320 L2   passed: nothing offered, and /penguasaan says the refusal
+SAMPAI       ar-c-l166-lulus 320 L3b  J3's teacher: «minta» for Sinta (1 of 1 used, not passed)
+SAMPAI       ar-c-l166-lulus 320 L3c  the school admin (no CAN_VIEW_LEARNER_RESULT): no «minta» for Sinta (Sharon D322-1)
+SAMPAI       ar-c-l166-lewat 320 L4a  her teacher on «Siapa»: «Tidak lagi diperlukan …», not «disetujui», and no «minta»
+SAMPAI       ar-c-l166-lewat 320 L4b  the school admin: neither that line nor «minta»
+SAMPAI       ar-c-l166-lewat 320 L4c  Sinta: the passed page on /penguasaan, nothing offered elsewhere
+SAMPAI       ar-c-l166-basi-atur 320 L5   her teacher's «Atur» open with «minta»; she passes meanwhile; «minta» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-antrean-setuju 320 L6-setuju the approver's queue open; she passes meanwhile; «Setujui» pressed: the passed-in-force sentence
+SAMPAI       ar-c-l166-basi-antrean-tolak 320 L6-tolak the approver's queue open; she passes meanwhile; «Tolak» pressed: the passed-in-force sentence
+ar-c-l166: 0 red assertion(s)
+AR-C L-166 walk: ACCEPTED

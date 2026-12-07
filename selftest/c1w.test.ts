@@ -45,6 +45,7 @@ import {
 
 const MIGRASI_A = "supabase/migrations/20270115100000_a_question_is_written_in_the_app_and_revised_in_its_line.sql";
 const MIGRASI_B = "supabase/migrations/20270115110000_a_wrong_key_is_corrected_by_two_people_and_kept_on_the_record.sql";
+const MIGRASI_CI1 = "supabase/migrations/20270125100000_a_now_failing_result_is_never_confirmed_or_read_valid.sql";
 const ALASAN = "uji C1w: kunci jawaban soal ini keliru";
 
 function db(): string {
@@ -427,10 +428,13 @@ export const c1wTests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const baca = (f: string) => { try { return readFileSync(join(repoRoot, f), "utf8"); } catch { return ""; } };
-      const a = baca(MIGRASI_A), b = baca(MIGRASI_B);
-      if (!c.expect(a.length > 0 && b.length > 0, `${MIGRASI_A} or ${MIGRASI_B} does not exist`)) return c.verdict("");
+      // RESTATED (CI-1, ruling 97): koreksi_tolak is last defined by CI-1's migration, which adds
+      // CERT_REVIEW_RESULT_NO_LONGER_PASSES; its codes are read from there first, and the codes raised from all three
+      const a = baca(MIGRASI_A), b0 = baca(MIGRASI_B), ci1 = baca(MIGRASI_CI1);
+      if (!c.expect(a.length > 0 && b0.length > 0 && ci1.length > 0, `${MIGRASI_A}, ${MIGRASI_B} or ${MIGRASI_CI1} does not exist`)) return c.verdict("");
+      const b = ci1 + "\n" + b0;
       const periksa = (sql: string, raiser: string, db: readonly string[], semua: readonly string[], kunci: (k: string) => string, gagal: string, err: string) => {
-        const blok = new RegExp(`create or replace function public\\.${raiser}[\\s\\S]*?end \\$\\$;`).exec(sql)?.[0] ?? "";
+        const blok = new RegExp(`create or replace function public\\.${raiser}[\\s\\S]*?end \\$(?:function)?\\$;?`, "i").exec(sql)?.[0] ?? "";
         const kode = [...blok.matchAll(/when '([A-Z_]+)'/g)].map((x) => x[1]);
         c.expect(kode.length >= 10, `${raiser} names ${kode.length} code(s)`);
         const dipakai = new Set([...(a + b).matchAll(new RegExp(`${raiser}\\('([A-Z_]+)'\\)`, "g"))].map((x) => x[1]));
@@ -894,7 +898,10 @@ export const c1wTests: SelfTest[] = [
         langkah("murid", "m1", `select (x ->> 'penguasaan') || '|' || (x ->> 'dikoreksi') || '|' || (x -> 'koreksi' ->> 'penguasaan_asli') || '|' || (x -> 'koreksi' ->> 'alasan')
              from public.session_outcome(${G("s1")}) x`),
         langkah("murid_saya", "m1", `select (x ->> 'dikoreksi') || '|' || (x -> 'asli' ->> 'penguasaan') || '|' || (x -> 'terkini' ->> 'penguasaan') from public.hasil_koreksi_saya(${G("s1")}) x`),
-        langkah("murid_ulasan", "m1", `select count(*) filter (where y.benar) || '/' || count(*) from public.session_review(${G("s1_post")}) y`),
+        // RESTATED (D2-R, ruling 74): a certifying sitting's learner reads counts only, so the unaffected sitting is read by
+        // its sealed counts, and its review is refused by name
+        langkah("murid_ulasan", "m1", `select (o -> 'ringkasan' ->> 'correct') || '/' || (o -> 'ringkasan' ->> 'item_total') from public.session_outcome(${G("s1_post")}) o`),
+        langkah("murid_ulasan_tolak", "m1", `select count(*) from public.session_review(${G("s1_post")}) y`),
         // Z V2 (Sharon's condition: the key-correction path end to end): Hasil Belajar's summary names the corrected
         // sitting as the result in force, SELESAI, with no retake line
         langkah("murid_ringkasan", "m1", `select h.keadaan || '|' || coalesce((h.pre_session = ${G("s1")})::text, 'null') || '|' || coalesce((h.post_session = ${G("s1_post")})::text, 'null') || '|' || h.ulang_berjalan
@@ -1026,7 +1033,8 @@ export const c1wTests: SelfTest[] = [
       harap("jadwal_cek", "ok:2|1|0.6667|FINALIZED,DEADLINE|true", "the abandoned sitting open at confirmation (ended by its deadline, scored, recalculated under the correction)");
       harap("murid", `ok:0.6667|true|1.0000|${ALASAN}`, "the learner's result page (the corrected result as current, marked corrected, why, the original)");
       harap("murid_saya", "ok:true|1.0000|0.6667", "the learner's own reading of the correction");
-      harap("murid_ulasan", "ok:2/2", "the learner's review of an unaffected sitting");
+      harap("murid_ulasan", "ok:2/2", "the learner's own counts of an unaffected sitting");
+      harap("murid_ulasan_tolak", "PR081:RESULT_COUNTS_ONLY", "the learner's review of a certifying sitting (D2-R: counts only)");
       harap("murid_ringkasan", "ok:SELESAI|true|true|false", "the learner's Hasil Belajar summary after the correction (Z V2: the corrected pre-test and the Uji Penguasaan in force, SELESAI, no retake line)");
       harap("biasa2", "ok:true", "an ordinary recalculation of another sitting");
       harap("murid_biasa", "ok:true|1.0000", "a learner whose sitting was recalculated ordinarily (D14: no correction said, the sealed result read)");
@@ -1081,7 +1089,9 @@ export const c1wTests: SelfTest[] = [
       const sertifikat = `(select x.id from public.certificates x where x.session_id = ${G("bs")} order by x.issued_at desc limit 1)`;
       const verifikasi = `select v.validity || '|' || coalesce(v.pass::text, '-') from public.verify_certificate((select x.verification_token from public.certificates x where x.id = ${G("cert")})) v`;
       const sidikSert = `(select md5(c.canonical_payload::text || coalesce(c.signature, '') || c.certificate_number || c.verification_token || c.status::text) from public.certificates c where c.id = ${G("cert")})`;
-      const presented = (n: number) => `(select p.item_id from public.presented_items p where p.session_id = ${G("bs")} order by p.position offset ${n} limit 1)`;
+      // RESTATED (CI-1, ruling 97): with S-1 the confirmation needs the corrected result to still pass, so the corrected question is
+      // the first presented one that is not safety-critical (the paper's order varies; a safety-critical one fails the gate)
+      const bukanGerbang = `(select p.item_id from public.presented_items p join public.items i on i.id = p.item_id where p.session_id = ${G("bs")} and not i.is_safety_critical order by p.position limit 1)`;
       const tidakDisajikan = `(select i.id from public.items i join public.lessons l on l.id = i.lesson_id join public.modules m on m.id = l.module_id
            join public.assessment_sessions s on s.id = ${G("bs")} join public.plp_releases r on r.id = s.plp_release_id
           where m.course_id = r.course_id and i.bank_type = 'TEST' and i.item_type = 'MCQ_SINGLE'
@@ -1107,13 +1117,13 @@ export const c1wTests: SelfTest[] = [
         langkah("tak_kena", "bkadep", `select (x ->> 'dihitung_ulang') || '|' || (x ->> 'tinjauan_sertifikat') from public.tegaskan_koreksi_kunci(${G("k0")}) x`),
         langkah("tak_kena_cek", null, verifikasi),
         // the result changes: under review from that moment, nothing of the certificate changed
-        ajukanB("k1", presented(0)),
+        ajukanB("k1", bukanGerbang),
         langkah("dampak", "bkadep", `select (x ->> 'sertifikat_ditinjau') || '|' || (x ->> 'hasil_berubah') || '|' || (x ? 'sertifikat_baru_layak') from public.koreksi_kunci_dampak(${G("k1")}) x`),
         langkah("kena", "bkadep", `select (x ->> 'dihitung_ulang') || '|' || (x ->> 'tinjauan_sertifikat') from public.tegaskan_koreksi_kunci(${G("k1")}) x`),
         langkah("ditinjau", null, `select (${verifikasi}) || '|' || (select c.status::text from public.certificates c where c.id = ${G("cert")}) || '|' || (${sidikSert} = ${S("sidik")})`),
         langkah("ditinjau_anon", null, `select v.validity || '|' || (v::text !~ 'KOREKSI|kunci|0\\.8') from public.verify_certificate((select x.verification_token from public.certificates x where x.id = ${G("cert")})) v`),
         `perform selftest.as_user('boot-siswa@bootstrap.pintar.test');
-         v := v || jsonb_build_object('murid', (select concat_ws('|', x ->> 'dikoreksi', x ->> 'sertifikat_ditinjau', public.sertifikat_saya_ditinjau(${G("bs")})::text) from public.hasil_koreksi_saya(${G("bs")}) x));
+         v := v || jsonb_build_object('murid', (select concat_ws('|', x ->> 'dikoreksi', coalesce(x ->> 'sertifikat_ditinjau', 'tanpa'), public.sertifikat_saya_ditinjau(${G("bs")})::text) from public.hasil_koreksi_saya(${G("bs")}) x));
          perform selftest.as_owner();`,
         langkah("antrean", "badmin", `select jsonb_array_length(x) || '|' || (x -> 0 ->> 'sertifikat' = ${S("cert")}) || '|' || (x -> 0 ->> 'boleh_putuskan') from public.tinjauan_sertifikat_antrean(${G("boot")}) x`),
         langkah("pemberitahuan", "badmin", `select jsonb_array_length(x) || '|' || (x -> 0 ->> 'jumlah_sesi') || '|' || (x -> 0 ->> 'tinjauan_menunggu') || '|' || (x -> 0 ->> 'selesai') from public.pemberitahuan_koreksi_kunci(${G("boot")}) x`),
@@ -1127,7 +1137,10 @@ export const c1wTests: SelfTest[] = [
         langkah("putus_cek", null, `select (${verifikasi}) || '|' || (${sidikSert} = ${S("sidik")}) || '|' || (select v.decision || ',' || (v.decided_by_person_id = ${G("p_badmin")}) from public.certificate_reviews v where v.id = ${G("rv1")})`),
         langkah("putus_lagi", "badmin", `select public.putuskan_tinjauan_sertifikat(${G("rv1")}, 'REVOKED', 'Berubah pikiran setelah keputusan.') ->> 'ok'`),
         // a decided certificate affected again: a new review
-        ajukanB("k2", presented(1)),
+        // RESTATED (CI-1 delta, Bob 16:02Z): k2 is the lowest-position presented question other than k1's. With k1 the first
+        // question that is not safety-critical, presented(1) was k1's own question whenever the paper put a safety-critical one
+        // first, and the second correction was then refused as unchanged (ci 45424228769)
+        ajukanB("k2", `(select p.item_id from public.presented_items p where p.session_id = ${G("bs")} and p.item_id <> ${G("it_k1")} order by p.position limit 1)`),
         lakukan("bkadep", `select public.tegaskan_koreksi_kunci(${G("k2")})`),
         langkah("lagi", null, `select (${verifikasi}) || '|' || (select count(*) from public.certificate_reviews v where v.certificate_id = ${G("cert")}) || '|' || (select count(*) from public.certificate_reviews v where v.certificate_id = ${G("cert")} and v.decision is null)`),
         // precedence: superseded, then revoked, over under review
@@ -1169,7 +1182,9 @@ export const c1wTests: SelfTest[] = [
       harap("cabut", "ok:REVOKED", "the school closing that review as revoked");
       harap("cabut_cek", "ok:DICABUT|true|Dicabut langsung oleh sekolah penerbit.|REVOKED|1", "the revoked certificate (its first revocation stands; the review closed; one revocation audited)");
       c.expect(!(m.riwayat ?? "ok").startsWith("ok"), `rewriting a decided review: ${m.riwayat}`);
-      harap("murid", "true|true|true", "the learner's own reading (corrected; certificate under review)");
+      // RESTATED (D2-R, Sharon §7.2): on a certifying sitting hasil_koreksi_saya says only that the result changed and the new
+      // count, so the review flag is not in it; the learner reads it from sertifikat_saya_ditinjau, as the certificate pages do
+      harap("murid", "true|tanpa|true", "the learner's own reading (corrected; no review flag in the counts-only correction; certificate under review by its own read)");
       return c.verdict("an issued certificate whose sitting a correction does not reach verifies as before; once its supporting result changes it verifies "
         + "DITINJAU from that moment (no reason, no score), its status, payload, signature, number and token unchanged, in the issuing school's queue and "
         + "notice; a head of department and a platform admin cannot decide; the school confirms (BERLAKU again) or revokes through revoke_certificate "
@@ -1189,6 +1204,9 @@ export const c1wTests: SelfTest[] = [
       const c = new Checks();
       const sertifikat = `(select x.id from public.certificates x where x.session_id = ${G("bs")} order by x.issued_at desc limit 1)`;
       const presented = (n: number) => `(select p.item_id from public.presented_items p where p.session_id = ${G("bs")} order by p.position offset ${n} limit 1)`;
+      // RESTATED (CI-1, ruling 97): with S-1 the confirmation needs the corrected result to still pass, so the corrected question is
+      // the first presented one that is not safety-critical (the paper's order varies; a safety-critical one fails the gate)
+      const bukanGerbang = `(select p.item_id from public.presented_items p join public.items i on i.id = p.item_id where p.session_id = ${G("bs")} and not i.is_safety_critical order by p.position limit 1)`;
       const kunciLain = (it: string) => `(select o.label from public.item_options o where o.item_id = ${it} and not o.is_correct order by o.label limit 1)`;
       const putus = (k: string, siapa: string) =>
         langkah(k, siapa, `select public.putuskan_tinjauan_sertifikat(${G("rv")}, 'CONFIRMED', 'Hasil pengembangan profesi tetap di atas batas.') ->> 'status'`);
@@ -1199,7 +1217,7 @@ export const c1wTests: SelfTest[] = [
         `perform selftest.as_owner(); perform public.certificate_prepare(${G("bs")}, 1::smallint);`,
         `perform set_config('c1.cert', ${sertifikat}::text, true); perform public.certificate_seal(${G("cert")}, 1::smallint, repeat('a', 64));`,
         `perform selftest.as_owner();
-         perform set_config('c1.it_k1', (${presented(0)})::text, true);
+         perform set_config('c1.it_k1', (${bukanGerbang})::text, true);
          perform set_config('c1.kunci_k1', ${kunciLain(G("it_k1"))}, true);
          perform selftest.as_user_uid(${G("u_badmin")});
          perform set_config('c1.k1', public.ajukan_koreksi_kunci(${G("it_k1")}, array[${S("kunci_k1")}], '${ALASAN}') ->> 'koreksi', true);

@@ -1,0 +1,39 @@
+{
+  "perjalanan": "ar-d-integritas",
+  "nama": "AR-D · catatan integritas menunggu",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: satu catatan integritas menunggu tinjauan (sintetis)"
+  ],
+  "mulai": "2026-12-07T01:54:43.069Z",
+  "langkah": [
+    {
+      "id": "MF",
+      "judul": "the reviewer: one integrity note counted, no learner named; the teacher sees none",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-mf-studio",
+        "02-mf-pimpinan",
+        "03-mf-integritas",
+        "04-mf-guru",
+        "05-mf-lain-sekolah-studio",
+        "06-mf-lain-sekolah-pimpinan"
+      ],
+      "amatan": [],
+      "data": {
+        "words_studio": "Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Bank Soal Tinjauan Integritas SMP Sintetis Cendekia Draf yang belum diajukan 1 Paket Pembelajaran Persamaan Linear Satu Variabel Matematika · Kelas 8 · SMP Sintetis Cendekia Terbit Statistika Dasar Matematika · Kelas 8 · SMP Sintetis Cendekia Terbit Perbandingan dan Skala Matematika · Kelas 8 · SMP Sintetis Cendekia Sekarang: Susun isi",
+        "words_pimpinan": "Matematika PIMPINAN Apa yang menunggu Anda Yang muncul di sini memerlukan wewenang, koordinasi, atau penafsiran untuk sekolah secara keseluruhan. Selebihnya tidak muncul. BAGIAN A KEPUTUSAN Tidak ada keputusan yang menunggu Anda. PINTAR mengusulkan, manusia memutuskan. BAGIAN B YANG DIDUKUNG BUKTI Belum ada angka yang bisa ditampilkan untuk lingkup ini. Bagian C Penguasaan per topik Setiap sel adalah angka «Penguasaan per topik» kelas itu sendiri. Baca mendatar untuk melihat pola; baca menurun untuk melihat satu kelas. 8A Sekarang 0 murid; perlu 5. 8B Sekarang 0 murid; perlu 5. 8C Sekarang 0 murid; perlu 5. Belum ada target kelas yang dapat dibaca di sini, jadi tabel ini tidak menandai angka di bawah target. Tanda — berarti data belum cukup. BAGIAN D PER KELAS Angka kelas dihitung untuk tiap kelas sendiri dan tidak dijumlahkan antarkelas. Buka satu kelas untuk melihat angkanya, atau apa ",
+        "words_queue": "Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Bank Soal Tinjauan Integritas Tinjauan Integritas Catatan ini bahan pertimbangan manusia, bukan kesimpulan tentang murid. Menunggu tinjauan Galih Pratama Q25H QXQD 8A · Uji Penguasaan — Persamaan Linear Satu Variabel Menunggu tinjauan Terputus lalu tersambung lagi · 7 Des 2026, 08.54 WIB Tindak lanjut Tidak ada yang perlu ditindaklanjuti Sudah dibicarakan dengan murid Diteruskan ke pihak sekolah Catatan (opsional) Apa yang Anda lihat atau lakukan. Dicatat bersama tinjauannya. Catat tinjauan Sudah ditinjau Belum ada catatan yang sudah ditinjau."
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 17046
+    }
+  ],
+  "selesai": "2026-12-07T01:55:00.115Z",
+  "sampai_akhir": true
+}

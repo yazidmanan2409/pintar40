@@ -1,0 +1,4 @@
+J7 full set on 5c7f2f5d, local, AUDIT_AR_A=1 (stopped on Bob's 04:31Z message; 5c7f2f5d superseded by 3ed0df69).
+Harness fcb50dba: 1280 ID, 1280 EN and pembaca-layar all 21 green; gerak-dikurangi stopped by me at A2 (A1a, A1b green); jaringan-lambat not walked.
+390 and 320 (harness fcb50dba): A1 MERAH after the decisions on the ADMIN surface only (TIDAK_TERBACA), and L6 stopped («could not reach it by Tab»): a HARNESS gap, not a product disagreement. At a narrow screen the admin list is cards (AR-A, L-107), not table rows; A1 read only tr/[role=row], and J7 L6 pressed the table's link (a[data-cabut-sertifikat]), hidden there; the card shows its own «Cabut» (a[data-cabut-sertifikat-tumpuk]). Fixed (the next harness commit): the innermost visible row or card holding the number and a state word; L6 presses whichever link is visible.
+390 re-walked with the fix (standar-id-390 here): all 21 green, the walk to its last screen.

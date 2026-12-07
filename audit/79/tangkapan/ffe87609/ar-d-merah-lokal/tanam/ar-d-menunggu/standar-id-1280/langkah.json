@@ -1,0 +1,96 @@
+{
+  "perjalanan": "ar-d-menunggu",
+  "nama": "AR-D · tiga keputusan menunggu",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: tiga keputusan menunggu pemiliknya (sintetis)"
+  ],
+  "mulai": "2026-12-02T08:07:12.133Z",
+  "langkah": [
+    {
+      "id": "M1",
+      "judul": "the teacher of 8A: Galih's continue request in «Menunggu Anda», first, and no empty line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-m1-beranda",
+        "02-m1-kelas"
+      ],
+      "amatan": [],
+      "data": {
+        "words_beranda": "SMP Sintetis Cendekia / TA 2026/2027 RABU, 2 DES 2026 Selamat sore, Dimas Saputra Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. Tidak ada yang menunggu keputusan Anda hari ini. KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8A Matematika 6 murid Pemetaan Awal — Persamaan Linear Satu Variabel · 2/6 mengumpulkan Uji Penguasaan — Persamaan Linear Satu Variabel · 1/6 mengumpulkan Pemetaan Awal — Statistika Dasar · 1/6 mengumpulkan Uji Penguasaan — Statistika Dasar · 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid SEDANG BERJALAN Pemetaan Awal — Persamaan Linear Satu Variabel · 8A Senin, 31 Mei 2027 2/6 mengumpulkan Berjalan Uji Penguasaan — Persamaan Linear Satu Variabel · 8A Senin, 31 Mei 2027 1/6 ",
+        "words_kelas": "PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Mengajar Masuk sebagai Dimas Saputra Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6930
+    },
+    {
+      "id": "M2",
+      "judul": "the approver on /pimpinan: the retake request and the key correction, counted together",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-m2-pimpinan"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "Matematika (dunia audit) PIMPINAN Apa yang menunggu Anda Yang muncul di sini memerlukan wewenang, koordinasi, atau penafsiran untuk sekolah secara keseluruhan. Selebihnya tidak muncul. 1 permintaan kesempatan tambahan menunggu persetujuan BAGIAN A KEPUTUSAN Tidak ada keputusan yang menunggu Anda. PINTAR mengusulkan, manusia memutuskan. BAGIAN B YANG DIDUKUNG BUKTI Angka bagian ini dihitung per kelas. Bukalah kelasnya di bagian Per kelas di bawah. Bagian C Penguasaan per topik Setiap sel adalah angka «Penguasaan per topik» kelas itu sendiri. Baca mendatar untuk melihat pola; baca menurun untuk melihat satu kelas. Topik 8J (dunia) Sekarang 0 murid; perlu 5. 8K (dunia) Sekarang 1 murid; perlu 5. 9A (dunia) Sekarang 3 murid; perlu 5. Belum ada target kelas yang dapat dibaca di sini, jadi tabel ini tidak menandai angka di bawah target. Tanda — berarti data belum cukup. BAGIAN D PER KELAS Angka kelas dihitung untuk tiap kelas sendiri dan tidak dijumlahkan antarkelas. Buka satu kelas untuk melihat angkanya, atau apa yang membuatnya muncul. 8J (dunia) Belum ada angka 8K (dunia) Sudah ada yang mengerjakan; angkanya belum dapat ditampilkan 9A (dunia) Sudah ada yang mengerjakan; angkanya belu"
+      },
+      "tab": 0,
+      "url": "/pimpinan",
+      "ms": 4032
+    },
+    {
+      "id": "M3",
+      "judul": "the second person on Studio's home and in the queue",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-m3-studio",
+        "05-m3-antrean"
+      ],
+      "amatan": [],
+      "data": {
+        "words_studio": "Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Bank Soal Tinjauan Integritas Tidak ada yang menunggu tindakan Anda di Studio. Paket Pembelajaran Perkalian Bilangan Cacah Matematika · Kelas 9 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Sistem Pencernaan IPA · Kelas 8 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Gaya dan Gerak IPA · Kelas 8 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Cahaya IPA · Kelas 8 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Persamaan Linear Satu Variabel Matematika · Kelas 8 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Pengukuran Matematika · Kelas 5 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit",
+        "words_queue": "Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Bank Soal Tinjauan Integritas Antrean Tinjauan Perbaikan kunci menunggu konfirmasi Perbaikan kunci jawaban Soal di Perkalian Bilangan Cacah · kunci A → B · diusulkan Yohana Simanjuntak, 2 Des 2026, 15.07 WIB Tidak ada yang menunggu tinjauan Anda."
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 3989
+    },
+    {
+      "id": "M4",
+      "judul": "the proposer: nothing waits for her own confirmation",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-m4-studio-pengusul"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "1 perbaikan kunci menunggu konfirmasi Anda Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Aturan Asesmen Bank Soal Tinjauan Integritas Tidak ada yang menunggu tindakan Anda di Studio. Paket Pembelajaran Perkalian Bilangan Cacah Matematika · Kelas 9 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Sistem Pencernaan IPA · Kelas 8 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Gaya dan Gerak IPA · Kelas 8 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Cahaya IPA · Kelas 8 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Persamaan Linear Satu Variabel Matematika · Kelas 8 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit Pengukuran Matematika · Kelas 5 · PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Terbit"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5653
+    },
+    {
+      "id": "M6",
+      "judul": "the teacher who only requested the retake: no retake row on /mengajar",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-m6-mengajar-peminta"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "1 permintaan kesempatan tambahan menunggu keputusan Anda PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / TA 2026/2027 (dunia audit) RABU, 2 DES 2026 Selamat sore, Bambang Sutrisno Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. Tidak ada yang menunggu keputusan Anda hari ini. KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8K (dunia) Matematika 1 murid Pemetaan Awal — Persamaan Linear Satu Variabel · 1/1 mengumpulkan Uji Penguasaan — Persamaan Linear Satu Variabel · 1/1 mengumpulkan Siapkan materi berikutnya untuk kelas ini SEDANG BERJALAN Pemetaan Awal — Persamaan Linear Satu Variabel · 8K (dunia) Senin, 31 Mei 2027 1/1 mengumpulkan Berjalan Uji Penguasaan — Persamaan Linear Satu Variabel · 8K ("
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5491
+    }
+  ],
+  "selesai": "2026-12-02T08:07:38.228Z",
+  "sampai_akhir": true
+}

@@ -1,0 +1,19 @@
+AR-C row 7, journey B («production-posture», audit/journey.mjs) by hand, local (scratchpad jb.sh, replaying the job:
+config.toml edited in the worktree only and restored; stack with migrations only; PINTAR's Mailpit; the workflow's
+synthetic constants; Chromium only: the preinstalled Playwright, so BD11 is BLOCKED for want of Firefox and WebKit).
+GREEN on ar79/ar-c 01709119 (journey.mjs as at 843c1ac9 plus S21l's answer confirmation), journey 12:13:58Z-12:44:06Z:
+  TALLY PASS 85, FAIL 0, BLOCKED 1 (BD11, environment). S21k PASS (her two attempts used by her own sittings; the
+  teacher's request PENDING, the approver's decision APPROVED; offered on the home, result, chapter and /lanjut; R-1 one
+  primary button at 1280, 390, 320); S21l PASS (her open third attempt: «Kesempatan ke-3 sedang berjalan. Hasil di bawah
+  ini dari Kesempatan ke-2.», the teacher's result in force Kesempatan ke-2); S21m PASS (FINALIZED|TEACHER_SCORED,
+  «diakhiri oleh guru Anda pada 2 Des 2026, 19.36 WIB»); S21d, S22b, S26b PASS.
+RED on main 5cbf08cf + `git diff b9591ce4 01709119 -- audit/journey.mjs` (merah/langkah-*.patch; applied three-way, one
+conflict at S21d's home-card check resolved to AR-C's step), journey 12:46:24Z-13:16:58Z:
+  TALLY PASS 80, FAIL 3, BLOCKED 3. Each FAIL is main lacking the change:
+  S21d  no within-limit offer on «Apa berikutnya» (the honest end shown); the home card «Selesai · belum mencapai target»
+  S22b  main's line «Eka Murid di bawah target · 50%» (AR-C: «Belum lulus · 50% (target 60%)»)
+  S21k  locator.click timeout on «Mulai Uji Penguasaan»: main offers no way to her second attempt within the limit (L-166)
+  S21l, S21m BLOCKED from S21k; BD11 BLOCKED (environment).
+Runs today NOT counted (each recorded in this session's reports): 05:25Z and 05:56Z (S21k precondition), 06:56Z on
+ffe87609 (L-166 found), 09:38Z (VOID, Docker down), 09:41Z on d458de39 (three harness faults), 10:29Z on 7df58a5b
+(S21l did not confirm its answer).

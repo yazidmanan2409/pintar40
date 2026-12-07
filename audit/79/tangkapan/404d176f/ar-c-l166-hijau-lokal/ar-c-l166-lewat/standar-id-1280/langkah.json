@@ -1,0 +1,79 @@
+{
+  "perjalanan": "ar-c-l166-lewat",
+  "nama": "AR-C L-166 · izin tak terpakai",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: kesempatan tambahan disetujui, murid lulus sebelum memakainya (sintetis)"
+  ],
+  "mulai": "2026-12-06T22:10:27.403Z",
+  "langkah": [
+    {
+      "id": "L4a",
+      "judul": "her teacher on «Siapa»: «Tidak lagi diperlukan …», not «disetujui», and no «minta»",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-l4a-siapa-guru"
+      ],
+      "amatan": [],
+      "data": {
+        "row": "Sinta Maharani Dikumpulkan 05.10 WIB Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini. Sudah mengumpulkan"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5750
+    },
+    {
+      "id": "L4b",
+      "judul": "the school admin: neither that line nor «minta»",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-l4b-siapa-admin"
+      ],
+      "amatan": [],
+      "data": {
+        "row": ""
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 35493
+    },
+    {
+      "id": "L4c",
+      "judul": "Sinta: the passed page on /penguasaan, nothing offered elsewhere",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-l4-beranda",
+        "04-l4-hasil",
+        "05-l4-bab",
+        "06-l4-lanjut",
+        "07-l4c-penguasaan"
+      ],
+      "amatan": [],
+      "data": {
+        "offers": {
+          "tidak_ada": [],
+          "kesempatan": {
+            "beranda": false,
+            "hasil": false,
+            "bab": false,
+            "lanjut": false
+          },
+          "dalamBatas": 0,
+          "beranda": 0,
+          "hasil": 0,
+          "bab": 0,
+          "lanjut": 0
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 12462
+    }
+  ],
+  "selesai": "2026-12-06T22:11:21.108Z",
+  "sampai_akhir": true
+}

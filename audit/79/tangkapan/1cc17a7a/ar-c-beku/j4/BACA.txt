@@ -1,0 +1,105 @@
+EVIDENCE PACKAGE · J4 with AR-C (freeze walk)
+Run validity: ACCEPTED
+Product commit: 1cc17a7a1add5cbd2f7adece930242f0f5e36ca8 (siap.sh --app READY: siap: disk ok (43.6G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: migrations ok (20270128190000); siap: app ok (pid 4521 from /tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/wt-5c, stamped 1cc17a7a1add); siap: output ok (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j4); READY; last migration after load -)
+Script commit: 67ca1fa91d11ff96a3be42d043522f545e2c3af7
+Run: 2026-12-07T00:42:25.116Z to 2026-12-07T01:00:42.240Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Steps: 33 REACHED, 0 STOPPED. Assertions: 18 HIJAU, 0 MERAH (9 file(s) ar-c.jsonl).
+Visible text: 3 words_* record(s) in langkah.json. Screens: 75 PNG(s).
+Files:
+  j4-arc-akhir/standar-id-1280/ar-c.jsonl
+  j4-arc-akhir/standar-id-320/ar-c.jsonl
+  j4-arc-akhir/standar-id-390/ar-c.jsonl
+  j4-arc-jam/standar-id-1280/ar-c.jsonl
+  j4-arc-jam/standar-id-320/ar-c.jsonl
+  j4-arc-jam/standar-id-390/ar-c.jsonl
+  j4-arc-waktu/standar-id-1280/ar-c.jsonl
+  j4-arc-waktu/standar-id-320/ar-c.jsonl
+  j4-arc-waktu/standar-id-390/ar-c.jsonl
+  j4/standar-id-1280/langkah.json
+  j4/standar-id-320/langkah.json
+  j4/standar-id-390/langkah.json
+  j4-arc-akhir/standar-id-1280/langkah.json
+  j4-arc-akhir/standar-id-320/langkah.json
+  j4-arc-akhir/standar-id-390/langkah.json
+  j4-arc-jam/standar-id-1280/langkah.json
+  j4-arc-jam/standar-id-320/langkah.json
+  j4-arc-jam/standar-id-390/langkah.json
+  j4-arc-waktu/standar-id-1280/langkah.json
+  j4-arc-waktu/standar-id-320/langkah.json
+  j4-arc-waktu/standar-id-390/langkah.json
+  j4/standar-id-1280/01-galih-perlu-izin.png
+  j4/standar-id-1280/02-guru-mengajar-menunggu.png
+  j4/standar-id-1280/03-guru-siapa-permintaan.png
+  j4/standar-id-1280/04-guru-diizinkan.png
+  j4/standar-id-1280/05-galih-dilanjutkan.png
+  j4/standar-id-1280/06-luring-soal-1.png
+  j4/standar-id-1280/07-galih-luring.png
+  j4/standar-id-1280/08-galih-tersambung.png
+  j4/standar-id-1280/09-guru-akhiri-pilih.png
+  j4/standar-id-1280/10-guru-akhiri-tanya.png
+  j4/standar-id-1280/11-guru-diakhiri.png
+  j4/standar-id-1280/12-akhir-galih-belajar.png
+  j4/standar-id-1280/13-akhir-galih-uji.png
+  j4/standar-id-1280/14-akhir-galih-hasil.png
+  j4/standar-id-1280/15-akhir-guru-mengajar.png
+  j4/standar-id-1280/16-akhir-guru-siapa.png
+  j4/standar-id-1280/17-akhir-guru-atur.png
+  j4/standar-id-320/01-galih-perlu-izin.png
+  j4/standar-id-320/02-guru-mengajar-menunggu.png
+  j4/standar-id-320/03-guru-siapa-permintaan.png
+  j4/standar-id-320/04-guru-diizinkan.png
+  j4/standar-id-320/05-galih-dilanjutkan.png
+  j4/standar-id-320/06-luring-soal-1.png
+  j4/standar-id-320/07-galih-luring.png
+  j4/standar-id-320/08-galih-tersambung.png
+  j4/standar-id-320/09-guru-akhiri-pilih.png
+  j4/standar-id-320/10-guru-akhiri-tanya.png
+  j4/standar-id-320/11-guru-diakhiri.png
+  j4/standar-id-320/12-akhir-galih-belajar.png
+  j4/standar-id-320/13-akhir-galih-uji.png
+  j4/standar-id-320/14-akhir-galih-hasil.png
+  j4/standar-id-320/15-akhir-guru-mengajar.png
+  j4/standar-id-320/16-akhir-guru-siapa.png
+  j4/standar-id-320/17-akhir-guru-atur.png
+  j4/standar-id-390/01-galih-perlu-izin.png
+  j4/standar-id-390/02-guru-mengajar-menunggu.png
+  j4/standar-id-390/03-guru-siapa-permintaan.png
+  j4/standar-id-390/04-guru-diizinkan.png
+  j4/standar-id-390/05-galih-dilanjutkan.png
+  j4/standar-id-390/06-luring-soal-1.png
+  j4/standar-id-390/07-galih-luring.png
+  j4/standar-id-390/08-galih-tersambung.png
+  j4/standar-id-390/09-guru-akhiri-pilih.png
+  j4/standar-id-390/10-guru-akhiri-tanya.png
+  j4/standar-id-390/11-guru-diakhiri.png
+  j4/standar-id-390/12-akhir-galih-belajar.png
+  j4/standar-id-390/13-akhir-galih-uji.png
+  j4/standar-id-390/14-akhir-galih-hasil.png
+  j4/standar-id-390/15-akhir-guru-mengajar.png
+  j4/standar-id-390/16-akhir-guru-siapa.png
+  j4/standar-id-390/17-akhir-guru-atur.png
+  j4-arc-akhir/standar-id-1280/01-guru-akhiri-pilih.png
+  j4-arc-akhir/standar-id-1280/02-guru-akhiri-tanya.png
+  j4-arc-akhir/standar-id-1280/03-guru-diakhiri.png
+  j4-arc-akhir/standar-id-320/01-guru-akhiri-pilih.png
+  j4-arc-akhir/standar-id-320/02-guru-akhiri-tanya.png
+  j4-arc-akhir/standar-id-320/03-guru-diakhiri.png
+  j4-arc-akhir/standar-id-390/01-guru-akhiri-pilih.png
+  j4-arc-akhir/standar-id-390/02-guru-akhiri-tanya.png
+  j4-arc-akhir/standar-id-390/03-guru-diakhiri.png
+  j4-arc-jam/standar-id-1280/01-guru-mengajar-menunggu.png
+  j4-arc-jam/standar-id-1280/02-guru-siapa-permintaan.png
+  j4-arc-jam/standar-id-1280/03-guru-diizinkan.png
+  j4-arc-jam/standar-id-1280/screens/arc-g3-maju.png
+  j4-arc-jam/standar-id-1280/screens/arc-g3-mundur.png
+  j4-arc-jam/standar-id-320/01-guru-mengajar-menunggu.png
+  j4-arc-jam/standar-id-320/02-guru-siapa-permintaan.png
+  j4-arc-jam/standar-id-320/03-guru-diizinkan.png
+  j4-arc-jam/standar-id-320/screens/arc-g3-maju.png
+  j4-arc-jam/standar-id-320/screens/arc-g3-mundur.png
+  j4-arc-jam/standar-id-390/01-guru-mengajar-menunggu.png
+  j4-arc-jam/standar-id-390/02-guru-siapa-permintaan.png
+  j4-arc-jam/standar-id-390/03-guru-diizinkan.png
+  j4-arc-jam/standar-id-390/screens/arc-g3-maju.png
+  j4-arc-jam/standar-id-390/screens/arc-g3-mundur.png

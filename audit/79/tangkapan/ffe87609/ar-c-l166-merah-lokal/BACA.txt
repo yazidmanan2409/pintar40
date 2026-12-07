@@ -1,0 +1,18 @@
+AR-C · L-166 walk assertions (audit/perjalanan/ar-c-l166.mjs, fixture l166-dalam-batas): RED FIRST, local. The owner's
+ruling (07:43Z via Bob): retakes within the limit without approval until passing; no voluntary retake after a pass.
+Product: ar79/ar-c ffe87609 (before the L-166 change), built from its worktree; the world reloaded per state and width.
+Chromium, ID, 1280, 390 and 320.
+Evidence run: 08:15:21Z-08:22:16Z, exit 1, "ar-c-l166: 9 red assertion(s)". All 12 steps REACHED.
+Per width (identical): 6 assertions, 3 MERAH, 3 HIJAU.
+  L1-tawaran   MERAH  Wahyu (W14, limit 2, 1 used, «Belum lulus»): 0 «Mulai Uji Penguasaan» on /belajar, /hasil, the
+                      chapter and /lanjut
+  L1-mulai     MERAH  /penguasaan redirects him to /hasil; no button; still 1 sitting
+  L2-penolakan MERAH  Ratih (passed, 1 of 2): /penguasaan silently redirects to /hasil instead of saying the refusal
+  L2-tawaran   HIJAU  nothing offered to Ratih (each surface her chapter's own page, none «tidak ada»)
+  L3-habis     HIJAU  j3.guru's «Atur» for Sinta (1 of 1, not passed) has the «minta» form
+  L3-belum-habis HIJAU no «minta» for Wahyu (1 of 2); his row offers no «Atur» at all
+The three HIJAU hold on this head already; their red is a PLANT (tanam/): AUDIT_L166_TANAM=l2,l3 at 1280,
+08:22:16Z-08:24:35Z, exit 1, "6 red": every assertion MERAH (a start button written into Ratih's four pages; a «minta»
+form added to Wahyu's page and removed from Sinta's, in that browser only).
+L2-penolakan reads the address, the absent button and that the page is not «tidak ada»; the refusal's own words are
+pinned when Daisy gives them.

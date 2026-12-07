@@ -1,0 +1,5 @@
+{"id":"M5-beranda","titik":"/mengajar","hasil":"HIJAU","blok":"MENUNGGU ANDA 1 pengerjaan ditahan, menunggu keputusan Anda","sebelum_layak":null,"kosong_tampil":false,"waktu":"2026-12-07T04:34:21.388Z"}
+{"id":"TB-M5","titik":"/mengajar","hasil":"MERAH","hitung_blok":1,"jumlah_tanda":0,"yang_ditandai_lebih_dulu":true,"baris":[],"waktu":"2026-12-07T04:34:21.392Z"}
+{"id":"T-M5-beranda","titik":"/mengajar","hasil":"MERAH","baris":[{"jenis":"lepas","n":1,"href":null,"tinggi":24,"salah":"plain text, not a link (this caller can open the target)"}],"waktu":"2026-12-07T04:34:21.392Z"}
+{"id":"M5-kelas","titik":"/mengajar/57e6f20a-db06-43e3-8b87-2d4b9022cb93","hasil":"HIJAU","blok":"MENUNGGU ANDA 1 pengerjaan ditahan, menunggu keputusan Anda","sebelum_layak":null,"kosong_tampil":false,"waktu":"2026-12-07T04:34:23.514Z"}
+{"id":"T-M5-kelas","titik":"/mengajar/57e6f20a-db06-43e3-8b87-2d4b9022cb93","hasil":"MERAH","baris":[{"jenis":"lepas","n":1,"href":null,"tinggi":24,"salah":"plain text, not a link (this caller can open the target)"}],"waktu":"2026-12-07T04:34:23.517Z"}

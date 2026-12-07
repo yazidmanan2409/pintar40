@@ -1,0 +1,5 @@
+AR-A A1 seen red (Bob 22:29Z), on main a72203d8, J7 walk 1280 ID.
+1-dengan-tanaman (AUDIT_AR_A_TANAM=1): after the decisions, the public JSON of the revoked EWJE8X2Y/00001 is altered in the test browser only (Playwright route; no product or database change): validity BERLAKU and a skor_dihitung_ulang field.
+  A1 MERAH on that certificate, berbeda {publik_api: BERLAKU} (admin, holder page and public page DICABUT, as the record); A1-publik-tanpa-hitung-ulang MERAH, api_menyebut [skor_dihitung_ulang]. Every other A1 green.
+2-tanpa-tanaman: the same walk unplanted: A1 17/17 green (A1 6, A1-daftar 5, A1-publik-tanpa-hitung-ulang 6). A2 3/3 red in both runs (L-106).
+The holder page read as BERLAKU when no banner (tersirat) fails whenever a review, revoked or replaced banner shows: that banner is read as its own state, which then differs from the record.

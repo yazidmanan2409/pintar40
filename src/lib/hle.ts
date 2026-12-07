@@ -162,7 +162,7 @@ export type HleEvent =
   | "laporan.komposisi.pita_ket" | "laporan.komposisi.saran" | "laporan.komposisi.penguatan_soal" | "laporan.komposisi.soal_wajib_belum"
   | "config.menunggu.alasan.kartu" | "config.menunggu.alasan.email" | "config.menunggu.alasan.pendataan"
   | "hasilbelajar.judul" | "hasilbelajar.cakupan" | "hasilbelajar.a" | "hasilbelajar.b" | "hasilbelajar.b_arti"
-  | "hasilbelajar.belum_ada" | "hasilbelajar.semua_capai" | "hasilbelajar.capai" | "hasilbelajar.selesai" | "hasilbelajar.ulang" | "hasilbelajar.ulang_banyak"
+  | "hasilbelajar.belum_ada" | "hasilbelajar.semua_capai" | "hasilbelajar.capai" | "hasilbelajar.selesai" | "hasilbelajar.ulang" | "hasilbelajar.ulang_banyak" | "hasilbelajar.baca_lagi" | "hasilbelajar.baca_lagi_banyak" | "hasilbelajar.baca_lagi_tanda" | "hasilbelajar.berikutnya_baca_lagi"
   | "hasilbelajar.awal" | "hasilbelajar.akhir" | "hasilbelajar.target" | "hasilbelajar.berjalan"
   | "hasilbelajar.nilai" | "hasilbelajar.tercapai" | "hasilbelajar.belum_capai" | "hasilbelajar.pelajari_lagi"
   | "hasilbelajar.lanjutkan" | "hasilbelajar.berikutnya_ulang" | "hasilbelajar.buka_bab" | "hasilbelajar.sertifikat"
@@ -524,6 +524,7 @@ export type HleEvent =
   | "studio.koreksi.galat.cert_review_decided"
   | "studio.koreksi.galat.cert_review_decision_invalid"
   | "studio.koreksi.galat.cert_review_reason_required"
+  | "studio.koreksi.galat.cert_review_result_no_longer_passes"
   | "studio.koreksi.galat.correction_failed"
   | "verifikasi.status.DITINJAU"
   | "verifikasi.status.DITINJAU.arti"
@@ -866,6 +867,19 @@ export type HleEvent =
   | "sertifikat.penerbit"
   | "sertifikat.berkas"
   | "sertifikat.predikat"
+  | "siklus.siap.saran"
+  | "posttest.tanpa_bantuan"
+  | "posttest.tanpa_bantuan_umum"
+  | "hasil.lulus"
+  | "hasil.lulus_arti"
+  | "hasil.belum_lulus"
+  | "hasil.belum_lulus_arti"
+  | "hasil.baca_lagi"
+  | "hasil.baca_lagi_arti"
+  | "hasil.ulang_boleh"
+  | "hasil.dijawab_tepat"
+  | "hasil.tidak_ditampilkan"
+  | "hasil.percobaan_ke"
   | "sertifikat.tanggal"
   | "sertifikat.periksa.judul"
   | "sertifikat.periksa.arti"
@@ -884,6 +898,15 @@ export type HleEvent =
   | "sertifikat.digantikan.buka"
   | "sertifikat.cetak.eyebrow"
   | "sertifikat.cetak.judul"
+  | "cetak.DICABUT.judul"
+  | "cetak.DICABUT.isi"
+  | "cetak.DIGANTIKAN.judul"
+  | "cetak.DIGANTIKAN.isi"
+  | "cetak.DIGANTIKAN.isi_tanpa_tanggal"
+  | "cetak.bukan_sertifikat"
+  | "cetak.periksa"
+  | "cetak.tanggal_cetak"
+  | "cetak.DITINJAU.baris"
   | "sertifikat.cetak.arti"
   | "nav.belajar"
   | "nav.sertifikat"
@@ -3035,6 +3058,7 @@ export type HleEvent =
   | "aktivasi.ulang.tidak_ketemu"
   | "aktivasi.ulang.akhiran"
   | "aktivasi.ulang.pilih"
+  | "aktivasi.kartu_ulang.tidak_dapat_dipakai"
   | "aktivasi.ulang.alasan"
   | "aktivasi.ulang.hilang"
   | "aktivasi.ulang.rusak"
@@ -3259,6 +3283,12 @@ export type HleEvent =
   | "auth.ke_password"
   | "auth.tutup_tanya"
   | "auth.tutup_go"
+  | "masuk.dibuka_kembali_baru"
+  | "masuk.f6"
+  | "masuk.f6_murid"
+  | "akun.dibuka.kredensial_staf"
+  | "akun.dibuka.kredensial_murid"
+  | "akun.dibuka.kredensial_murid_tautan"
   | "buka_kembali.judul"
   | "buka_kembali.arti"
   | "buka_kembali.identitas"
@@ -3391,7 +3421,10 @@ export type HleEvent =
   | "mengajar.ulang.tak_diketahui"
   | "kesempatan.baris.hasil_gerbang"
   | "kesempatan.baris.hasil_tak_diketahui"
-  | "hasil.ulang_berjalan";
+  | "hasil.ulang_berjalan"
+  | "mengajar.murid1.gerbang_tanpa_tujuan"
+  | "akun.tinggal.galat.account_last_school_admin"
+  | "hasilbelajar.gerbang";
 
 /**
  * One key's telling, in both languages.
@@ -4145,7 +4178,8 @@ const table: Table = {
   "verifikasi.judul": { default: "Verifikasi Sertifikat", en: "Certificate Verification" },
   "verifikasi.status": { default: "Status", en: "Status" },
   "verifikasi.hasil": { default: "Hasil", en: "Result" },
-  "verifikasi.lulus": { default: "Memenuhi capaian", en: "Achieved" },
+  // D2-R §6.3a (Daisy): agrees with «kriteria kelulusan» on the certificate and the result
+  "verifikasi.lulus": { default: "Lulus", en: "Passed" },
   "verifikasi.belum_lulus": { default: "Belum memenuhi capaian", en: "Not yet achieved" },
   "verifikasi.predikat": { default: "Predikat", en: "Grade" },
   "verifikasi.institusi": { default: "Diterbitkan oleh", en: "Issued by" },
@@ -4178,7 +4212,8 @@ const table: Table = {
   "sertifikat.kelola.kolom.pemegang": { default: "Pemegang", en: "Holder" },
   "sertifikat.kelola.kolom.nomor": { default: "Nomor sertifikat", en: "Certificate number" },
   "sertifikat.kelola.kolom.sekolah": { default: "Sekolah", en: "School" },
-  "sertifikat.kelola.kolom.kursus": { default: "Paket Pembelajaran", en: "Learning Package" },
+  // D2-R rev. 4: one name for one concept, R-b's «Materi Pembelajaran» (reverses Z7's C-3)
+  "sertifikat.kelola.kolom.kursus": { default: "Materi Pembelajaran", en: "Learning Material" },
   "sertifikat.kelola.kolom.terbit": { default: "Diterbitkan", en: "Issued" },
   "sertifikat.kelola.kolom.keadaan": { default: "Keadaan", en: "State" },
   "sertifikat.kelola.kolom.tindakan": { default: "Tindakan", en: "Action" },
@@ -4475,6 +4510,8 @@ const table: Table = {
   "studio.koreksi.galat.cert_review_decided": { default: "Peninjauan sertifikat ini sudah diputuskan.", en: "This certificate review has already been decided." },
   "studio.koreksi.galat.cert_review_decision_invalid": { default: "Pilih salah satu: tetap berlaku atau cabut.", en: "Choose one: keep it valid or revoke it." },
   "studio.koreksi.galat.cert_review_reason_required": { default: "Tuliskan alasan keputusan, 10 sampai 300 karakter.", en: "Write the reason for the decision, 10 to 300 characters." },
+  // CI-1 S-1 (ruling 97): Daisy's words (CI1-KATA.md, fb6c0958)
+  "studio.koreksi.galat.cert_review_result_no_longer_passes": { default: "Sertifikat ini tidak dapat dikonfirmasi berlaku: hasilnya setelah dihitung ulang tidak lagi memenuhi kriteria kelulusan. Keputusan yang tersisa adalah «Cabut». Tidak ada yang diubah.", en: "This certificate can't be confirmed as valid: its recalculated result no longer meets the passing criteria. The decision left is «Revoke». Nothing was changed." },
   "studio.koreksi.galat.correction_failed": { default: "Koreksi belum tersimpan. Coba lagi.", en: "The correction was not saved. Try again." },
   // C1w on the screens (Daisy, TINJAUAN-A1-C1W: Q5, Q6, §C1·N1, §C1·N2, C1-B1, C1-B2, C1-R1..R5)
   "verifikasi.status.DITINJAU": { default: "Sedang ditinjau", en: "Under review" },
@@ -4824,11 +4861,29 @@ const table: Table = {
   "sertifikat.status.ISSUED": { default: "Berlaku", en: "Valid" },
   "sertifikat.status.REVOKED": { default: "Dicabut", en: "Revoked" },
   "sertifikat.status.SUPERSEDED": { default: "Digantikan", en: "Replaced" },
-  "sertifikat.jenis": { default: "Sertifikat Penguasaan", en: "Certificate of Mastery" },
-  "sertifikat.diberikan": { default: "telah menuntaskan", en: "has met the mastery standard in" },
+  // D2-R R-a (Daisy's D2R-KATA.md §1): the certificate's name, without «Penguasaan»
+  "sertifikat.jenis": { default: "Sertifikat", en: "Certificate" },
+  // D2-R R-b (Daisy's final wording, ruling 59; «Materi Pembelajaran», rev. 4): one sentence, the course in its place
+  "sertifikat.diberikan": { default: "Telah dinyatakan memenuhi kriteria kelulusan yang ditetapkan berdasarkan hasil asesmen pada Materi Pembelajaran: {kursus}.", en: "Has been declared to meet the passing criteria set on the basis of assessment results in the Learning Material: {kursus}." },
   "sertifikat.penerbit": { default: "Diterbitkan oleh", en: "Issued by" },
-  "sertifikat.berkas": { default: "Sertifikat Penguasaan · {kursus}", en: "Certificate of Mastery · {kursus}" },
+  "sertifikat.berkas": { default: "Sertifikat · {kursus}", en: "Certificate · {kursus}" },
   "sertifikat.predikat": { default: "Predikat", en: "Grade" },
+  // D2-R (Daisy's D2R-KATA.md, ux-1 dc275f6a): R-g's advisory line, the pre-start «no help» line, and R-h's result words
+  "siklus.siap.saran": { default: "Uji Penguasaan sudah dapat dikerjakan. Sebaiknya baca semua pelajaran lebih dulu.", en: "You can take the Mastery Check now. It is best to read every lesson first." },
+  "posttest.tanpa_bantuan": { default: "Selama Uji Penguasaan, petunjuk, contoh, dan arah berpikir tidak tersedia.", en: "During the Mastery Check, hints, examples and thinking prompts are not available." },
+  "posttest.tanpa_bantuan_umum": { default: "Selama asesmen ini, petunjuk, contoh, dan arah berpikir tidak tersedia.", en: "During this assessment, hints, examples and thinking prompts are not available." },
+  "hasil.lulus": { default: "Lulus.", en: "Passed." },
+  "hasil.lulus_arti": { default: "Hasil Uji Penguasaan ini memenuhi kriteria kelulusan bab ini.", en: "This Mastery Check result meets this chapter's passing criteria." },
+  "hasil.belum_lulus": { default: "Belum lulus.", en: "Not passed yet." },
+  "hasil.belum_lulus_arti": { default: "Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini.", en: "This Mastery Check result does not meet this chapter's passing criteria yet." },
+  // §6 (no evidence threshold in 4.1, Sharon): one revisit list, so «Baca lagi:» without «juga», and the advice-not-judgement note
+  "hasil.baca_lagi": { default: "Baca lagi:", en: "Read again:" },
+  "hasil.baca_lagi_arti": { default: "Bagian ini disarankan untuk dibaca lagi. Saran ini bukan penilaian atas penguasaan Anda pada bagian ini.", en: "These parts are suggested for reading again. This is advice, not a judgement of your mastery of them." },
+  "hasil.ulang_boleh": { default: "Anda dapat mengerjakan Uji Penguasaan lagi sesuai aturan sekolah. Tanyakan kepada guru Anda kapan dapat mengulang.", en: "You can take the Mastery Check again under your school's rules. Ask your teacher when you can retake it." },
+  "hasil.dijawab_tepat": { default: "dijawab tepat", en: "answered right" },
+  "hasil.tidak_ditampilkan": { default: "Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan.", en: "In a Mastery Check, the right answers and the result of each question are not shown." },
+  // D2-R R-f: PROVISIONAL, for Daisy (no string of record yet): the attempt ordinal on the learner's result
+  "hasil.percobaan_ke": { default: "Kesempatan ke-{n}", en: "Attempt {n}" },
   "sertifikat.tanggal": { default: "Tanggal terbit", en: "Issue date" },
   "sertifikat.periksa.judul": { default: "Periksa keaslian", en: "Check it is genuine" },
   "sertifikat.periksa.arti": { default: "Pindai kode ini atau buka tautannya. Halaman itu memastikan sertifikat ini benar diterbitkan dan masih berlaku.", en: "Scan this code or open the link. That page confirms this certificate was genuinely issued and is still valid." },
@@ -4848,6 +4903,21 @@ const table: Table = {
   "sertifikat.cetak.eyebrow": { default: "Pratinjau cetak", en: "Print preview" },
   "sertifikat.cetak.judul": { default: "Sertifikat · A4", en: "Certificate · A4" },
   "sertifikat.cetak.arti": { default: "Satu lembar A4 tegak. Komposisinya tetap pada setiap lebar layar; yang berubah hanya skalanya.", en: "One portrait A4 sheet. The composition is fixed at every screen width; only the scale changes." },
+  // CI-1b (L-105; Daisy, CI1B-KATA.md @cfc65eb6): what a printed copy says when the certificate is not plainly valid.
+  // DICABUT and DIGANTIKAN print a notice in place of the certificate, its headings the public check's own terms
+  // (verifikasi.status.*); DITINJAU prints one line above it. Dates in the certificate's own form («24 November 2026»).
+  "cetak.DICABUT.judul": { default: "Dicabut oleh penerbit", en: "Revoked by the issuer" },
+  "cetak.DICABUT.isi": { default: "Sertifikat {nomor} diterbitkan oleh {sekolah} pada {tanggal_terbit}, lalu dicabut pada {tanggal_cabut}. Sertifikat ini tidak lagi berlaku dan tidak dapat dipakai sebagai bukti.", en: "Certificate {nomor} was issued by {sekolah} on {tanggal_terbit} and revoked on {tanggal_cabut}. It is no longer valid and cannot be used as evidence." },
+  "cetak.DIGANTIKAN.judul": { default: "Digantikan sertifikat yang lebih baru", en: "Replaced by a newer certificate" },
+  "cetak.DIGANTIKAN.isi": { default: "Sertifikat {nomor} diterbitkan oleh {sekolah} pada {tanggal_terbit}, lalu digantikan pada {tanggal_ganti}. Sertifikat ini tidak lagi dipakai. Mintalah sertifikat yang baru kepada pemegangnya.", en: "Certificate {nomor} was issued by {sekolah} on {tanggal_terbit} and replaced on {tanggal_ganti}. It is no longer in use. Ask the holder for the new certificate." },
+  // Daisy §2: no stored replacement date drops «, lalu digantikan pada {tanggal_ganti}» («and replaced on …» in EN);
+  // both lines confirmed in full by Daisy (CI1B-KATA.md @098539b2)
+  "cetak.DIGANTIKAN.isi_tanpa_tanggal": { default: "Sertifikat {nomor} diterbitkan oleh {sekolah} pada {tanggal_terbit}. Sertifikat ini tidak lagi dipakai. Mintalah sertifikat yang baru kepada pemegangnya.", en: "Certificate {nomor} was issued by {sekolah} on {tanggal_terbit}. It is no longer in use. Ask the holder for the new certificate." },
+  "cetak.bukan_sertifikat": { default: "Lembar ini bukan sertifikat.", en: "This page is not a certificate." },
+  "cetak.periksa": { default: "Periksa keadaannya: pindai kode ini atau buka {alamat}.", en: "Check its status: scan this code or open {alamat}." },
+  "cetak.tanggal_cetak": { default: "Dicetak {tanggal_cetak}.", en: "Printed {tanggal_cetak}." },
+  // the label before the first colon is set in bold (BarisDitinjauCetak)
+  "cetak.DITINJAU.baris": { default: "Sedang ditinjau: sekolah penerbit sedang meninjau sertifikat ini. Pindai kode QR untuk keadaannya saat ini. Dicetak {tanggal_cetak}.", en: "Under review: the issuing school is reviewing this certificate. Scan the QR code for its current status. Printed {tanggal_cetak}." },
   "nav.belajar": { default: "Belajar", en: "Learning" },
   "nav.sertifikat": { default: "Sertifikat", en: "Certificates" },
   "nav.akun": { default: "Akun", en: "Account" },
@@ -5281,6 +5351,12 @@ const table: Table = {
   "hasilbelajar.selesai": { default: "{n} bab sudah selesai.", en: "{n} chapters are finished." },
   "hasilbelajar.ulang": { default: "Pelajari lagi: {daftar}.", en: "Study again: {daftar}." },
   "hasilbelajar.ulang_banyak": { default: "Ada {n} bagian untuk dipelajari lagi; semuanya ditandai «pelajari lagi» di bagian B.", en: "There are {n} parts to study again; each is marked «study again» in section B." },
+  // Daisy's D2R-KATA §11: a certifying row, passed or not, advises reading again in «baca lagi»'s own words
+  "hasilbelajar.baca_lagi": { default: "Disarankan dibaca lagi: {daftar}.", en: "Suggested for reading again: {daftar}." },
+  "hasilbelajar.baca_lagi_banyak": { default: "Ada {n} bagian yang disarankan untuk dibaca lagi; semuanya ditandai «baca lagi» di bagian B.", en: "{n} parts are suggested for reading again; each is marked «read again» in section B." },
+  "hasilbelajar.baca_lagi_tanda": { default: "baca lagi", en: "read again" },
+  // Daisy's §12: the C line on a certifying «Belum lulus» row quotes the mark its section B shows
+  "hasilbelajar.berikutnya_baca_lagi": { default: "Baca lagi bagian yang ditandai «baca lagi» ({daftar}), lalu tanyakan kepada guru langkah berikutnya.", en: "Read again the parts marked «read again» ({daftar}), then ask your teacher for the next step." },
   "hasilbelajar.awal": { default: "Pemetaan Awal", en: "Initial Mapping" },
   "hasilbelajar.akhir": { default: "Uji Penguasaan", en: "Mastery Check" },
   "hasilbelajar.target": { default: "Target bab ini", en: "This chapter's target" },
@@ -5357,8 +5433,9 @@ const table: Table = {
   "lapor.saya.kosong": { default: "Anda belum pernah mengirim laporan.", en: "You have not sent a report yet." },
   "lapor.saya.buka": { default: "Laporan saya", en: "My reports" },
   "lapor.langkah": { default: "Langkah berikutnya:", en: "Next step:" },
-  "lapor.langkah.awal": { default: "Admin sekolah atau tim PINTAR akan melihatnya dalam satu hari sekolah.", en: "Your school admin or the PINTAR team will look at it within one school day." },
-  "lapor.langkah.awal_kelas": { default: "Karena menghentikan kelas, laporan ini dijawab pada hari sekolah yang sama.", en: "Because it is stopping a class, this report is answered the same school day." },
+  // ruling 90 (Daisy D2R-KATA §10): no response within a set period is promised until a monitored process can keep it
+  "lapor.langkah.awal": { default: "Laporan ini sudah tersimpan. Admin sekolah Anda dan tim PINTAR dapat membacanya.", en: "This report is saved. Your school admin and the PINTAR team can read it." },
+  "lapor.langkah.awal_kelas": { default: "Laporan ini ditandai menghentikan kelas. Admin sekolah Anda dan tim PINTAR melihat tanda itu, dan laporan ini tampil lebih dulu di antara laporan yang belum ditangani.", en: "This report is marked as stopping a class. Your school admin and the PINTAR team see that mark, and it is listed first among reports not yet handled." },
   "lapor.status.DITERIMA": { default: "Diterima", en: "Received" },
   "lapor.status.DITANGANI": { default: "Ditangani", en: "Being handled" },
   "lapor.status.SELESAI": { default: "Selesai", en: "Resolved" },
@@ -6850,6 +6927,9 @@ const table: Table = {
   "aktivasi.ulang.tidak_ketemu": { default: "Tidak ada nama yang cocok.", en: "No name matches." },
   "aktivasi.ulang.akhiran": { default: "Kartu berakhiran", en: "Card ending in" },
   "aktivasi.ulang.pilih": { default: "Terbitkan kartu baru", en: "Issue a new card" },
+  // CI-2 (Daisy CI2-KATA §6, d87ef205; Bob, principle 3, C-7; Sharon V-1): for a locked learner this ONE NEUTRAL line,
+  // the same for a suspension and a closure, takes the place of the button and the card. It supersedes §5's two lines
+  "aktivasi.kartu_ulang.tidak_dapat_dipakai": { default: "Kartu dan PIN baru untuk {nama} belum dapat dibuat sekarang, karena akunnya sedang tidak dapat dipakai. Tanyakan kepada admin sekolah Anda; admin sekolah dapat menanyakannya kepada Admin PINTAR.", en: "A new card and PIN can't be made for {nama} right now, because the account can't be used at the moment. Ask your school admin; a school admin can ask Admin PINTAR." },
   "aktivasi.ulang.alasan": { default: "Mengapa?", en: "Why?" },
   "aktivasi.ulang.hilang": { default: "Kartunya hilang", en: "The card is lost" },
   "aktivasi.ulang.rusak": { default: "Kartunya rusak", en: "The card is damaged" },
@@ -7081,6 +7161,16 @@ const table: Table = {
   // owner ruling 2 (9 Nov): a closed account asks to be reopened, signed out; an Admin PINTAR decides after verifying identity
   "auth.tutup_tanya": { default: "Akun Anda sudah ditutup?", en: "Has your account been closed?" },
   "auth.tutup_go": { default: "Minta dibuka kembali", en: "Ask for it to be reopened" },
+  // CI-2 (ruling 98, OD-1 ruling 100; Daisy, CI2-KATA.md f15f33e2). §3 and F-6 are static lines of the sign-in, card and
+  // recovery views, under the refusal and never as its text (Sharon §7, binding): their presence cannot vary by account.
+  // F-6's EN and the re-issue link's words: Daisy confirmed (CI2-KATA.md 35cc08eb), «Forgot your password?» being auth.pw_lupa's own label
+  "masuk.dibuka_kembali_baru": { default: "Akun yang baru dibuka kembali memakai password atau PIN baru. Staf: buat password baru lewat «Lupa password?». Murid: minta PIN baru kepada sekolah.", en: "An account that was just reopened uses a new password or PIN. Staff: make a new password with «Forgot your password?». Learners: ask your school for a new PIN." },
+  "masuk.f6": { default: "Bila akun Anda ditutup atau ditangguhkan, Anda dapat meminta dibuka kembali.", en: "If your account was closed or suspended, you can ask for it to be reopened." },
+  "masuk.f6_murid": { default: "Bila akun Anda ditutup atau ditangguhkan, tanyakan kepada admin sekolah Anda.", en: "If your account was closed or suspended, ask your school admin." },
+  // §1 and §2: the decider's confirmation, before the person's first attempt
+  "akun.dibuka.kredensial_staf": { default: "✓ Akun {nama} dapat dipakai lagi. Password lamanya tidak berlaku lagi. Beri tahu {nama}: buat password baru lewat «Lupa password?» di halaman masuk, dengan email akun ini.", en: "✓ {nama}'s account can be used again. The old password no longer works. Tell {nama}: make a new password with «Forgot your password?» on the sign-in page, using this account's email." },
+  "akun.dibuka.kredensial_murid": { default: "✓ {nama} dapat masuk lagi setelah mendapat PIN baru. PIN dan kartu lamanya tidak berlaku lagi. Buat PIN baru di Aktivasi akun, lalu berikan kepada {nama} sendiri.", en: "✓ {nama} can sign in again once they have a new PIN. The old PIN and card no longer work. Make a new PIN in Account activation, then give it to {nama} in person." },
+  "akun.dibuka.kredensial_murid_tautan": { default: "Buat PIN baru untuk {nama}", en: "Make a new PIN for {nama}" },
   "buka_kembali.judul": { default: "Minta akun dibuka kembali", en: "Ask for your account to be reopened" },
   "buka_kembali.arti": { default: "Akun yang sudah ditutup tidak dibuka dengan sendirinya. Admin PINTAR membaca permintaan ini, memastikan bahwa Anda pemilik akun itu, lalu memutuskan. Catatan Anda tetap tersimpan selama akun tertutup.", en: "A closed account is never reopened by itself. An Admin PINTAR reads this request, makes sure you are the account's owner, then decides. Your records stay kept while the account is closed." },
   "buka_kembali.identitas": { default: "Email atau username", en: "Email or username" },
@@ -8107,7 +8197,8 @@ const table: Table = {
   // final words (Bob 11:02Z): the next step names who acts, the sending school, which alone can request again.
   "galat.transfer_source_closed": { default: "Pendaftaran murid ini di sekolah asalnya sudah ditutup setelah permintaan pindah ini dibuat, misalnya karena kenaikan kelas. Perpindahan tidak dijalankan, dan tidak ada yang berubah. Sekolah asal perlu mengajukan perpindahan baru dari pendaftaran murid yang berlaku sekarang.", en: "This student's enrolment at the sending school closed after this transfer was requested, for example at the year-end promotion. The transfer was not carried out, and nothing changed. The sending school needs to request a new transfer from the student's current enrolment." },
   // Z3-A: K-01 (one verdict: the gate as the reason), the gate-unknown state (Sharon's Q3), V2's retake line. Daisy's final words.
-  "hasil.target.belum_gerbang": { default: "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu target bab ini belum tercapai. Tanyakan kepada guru Anda langkah berikutnya.", en: "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this chapter's target is not reached yet. Ask your teacher about the next step." },
+  // D2-R (Daisy's D2R-KATA.md §3): the K-01 gate line ends «belum lulus»
+  "hasil.target.belum_gerbang": { default: "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada guru Anda langkah berikutnya.", en: "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your teacher about the next step." },
   "mengajar.murid1.gerbang": { default: "belum mencapai target: soal penting belum tepat · target {p}", en: "target not reached: an important question is not right yet · target {p}" },
   "mengajar.murid1.gerbang_tak_diketahui": { default: "belum dapat disimpulkan apakah target tercapai · target {p}", en: "whether the target is reached cannot be concluded yet · target {p}" },
   "mengajar.murid1.gerbang_tak_diketahui_arti": { default: "Data soal penting untuk hasil ini tidak dapat dibaca sekarang. Muat ulang halaman ini nanti.", en: "The important-question data for this result cannot be read right now. Reload this page later." },
@@ -8116,6 +8207,12 @@ const table: Table = {
   "kesempatan.baris.hasil_gerbang": { default: "hasil terakhir {hasil}, target {target} belum tercapai: soal penting belum tepat", en: "last result {hasil}, target {target} not reached: an important question is not right yet" },
   "kesempatan.baris.hasil_tak_diketahui": { default: "hasil terakhir {hasil}, target {target}: belum dapat disimpulkan apakah tercapai", en: "last result {hasil}, target {target}: whether it is reached cannot be concluded yet" },
   "hasil.ulang_berjalan": { default: "Uji Penguasaan ulang sedang berlangsung. Hasil yang tampil adalah hasil uji sebelumnya.", en: "A Mastery Check retake is in progress. The result shown is from the earlier check." },
+  // Sharon's C2 nit (Daisy accepted, via Bob 13:22Z): the teacher's objectives, the gate failed on a question with no objective
+  "mengajar.murid1.gerbang_tanpa_tujuan": { default: "Soal penting yang belum tepat tidak terhubung ke tujuan pembelajaran mana pun, jadi tidak ada tujuan yang dapat ditunjukkan di sini. Lihat soalnya bersama murid.", en: "The important question that is not right yet is not linked to any learning objective, so no objective can be shown here. Go over the question with the student." },
+  // Z8 item 8 (Daisy e53c612e, via Bob 13:22Z): the closure refused, the last usable school administrator; names no school
+  "akun.tinggal.galat.account_last_school_admin": { default: "Permintaan ini tidak diajukan: Anda satu-satunya Admin sekolah yang masih aktif di sekolah Anda, jadi akun Anda belum dapat ditutup. Tunjuk Admin sekolah lain lebih dulu di Peran & akses, lalu ajukan lagi. Bila tidak ada orang lain, hubungi Admin PINTAR.", en: "This request was not made: you are the only active school administrator at your school, so your account cannot be closed yet. Appoint another school administrator in Roles & access first, then ask again. If there is no one else, contact an Admin PINTAR." },
+  // Daisy's Z3-A verdict C-1 (29a4e841): the summary's gate case says why the target is not reached
+  "hasilbelajar.gerbang": { default: "Ada soal penting yang belum tepat, jadi Uji Penguasaan bab ini belum lulus.", en: "An important question is not right yet, so this chapter's Mastery Check is not passed yet." },
 };
 
 /** Words that must never appear on a learner-facing surface (doc 12 "complexity leaking"). */

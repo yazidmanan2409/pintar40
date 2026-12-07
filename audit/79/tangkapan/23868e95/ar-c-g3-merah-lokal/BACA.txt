@@ -1,0 +1,14 @@
+AR-C · G3 (Sharon C-R3-G3, the deadline lock on the server's clock): RED-FIRST PROOF OF THE ASSERTION, NOT A VERIFICATION
+(ruling 115; Bob 12:07Z: once, locally, a partial J4 on 23868e95, the head before the fix 45aaa17e, so the freeze walk
+is green-only).
+
+Product: ar79/ar-c 23868e95 (a worktree, this branch's audit/ copied in; built with the stack up; world loaded from the
+worktree, so its migrations). Run: AUDIT_AR_C=1 AUDIT_AR_C_SAJA=jam AUDIT_LEBAR=1280 node audit/perjalanan/j4.mjs,
+1 Dec 2026 12:12–12:14Z. Exit 1: «AR-C G3 1280: 2 MERAH». Fixtures w9-tenggat then w9-lewat-tenggat (labelled); the
+device's clock moved in the test page only.
+
+G3-i  MERAH as expected: server 73 s before the deadline, device +10 min → the player LOCKED («Waktu sudah habis»,
+      [data-tenggat-lewat], 0 enabled controls): the pre-fix tick judges on the device's clock alone.
+G3-ii MERAH as expected: server 30 s past the deadline, sitting IN_PROGRESS, device −10 min → NOT locked («Sisa waktu
+      9 menit», 9 enabled controls; arc-g3-mundur.png): the pre-fix tick overwrites the first-paint lock.
+The green side is read only at the freeze sha.

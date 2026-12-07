@@ -1,0 +1,21 @@
+AR-D journey assertions (audit/perjalanan/ar-d.mjs, fixture ard-menunggu; harness at d50eb52e): RED FIRST, local.
+Product: ar79/ar-c 4e92139e (before AR-D), built from its worktree; the harness and the world copied in; the stack
+reset by muat.sh for each state, at each width. Chromium, ID, widths 1280, 390 and 320.
+Evidence run: 06:42:25Z-06:51:09Z, exit 1, "ar-d: 42 red assertion(s)". All 27 steps REACHED (none stopped).
+Per width (identical at 1280, 390, 320): 14 assertions, 13 MERAH, 1 HIJAU:
+  M0          MERAH  nothing waits: the line is "Tidak ada yang menunggu keputusan Anda hari ini." (not menunggu.kosong)
+  M1-beranda  MERAH  Galih's continue request waits; no «Menunggu Anda» block, and the empty line is shown
+  M1-kelas    MERAH  no «Menunggu Anda» block on /mengajar/[8A]
+  M2          MERAH  /pimpinan: no block, no count line, and «Tidak ada keputusan yang menunggu Anda» is shown
+                     while a retake request and a key correction wait for this person
+  M3-beranda  MERAH  Studio's home says «Tidak ada yang menunggu tindakan Anda di Studio» while a correction waits
+  M3-antrean  MERAH  the queue links the correction (1 link) but has no «1 perbaikan kunci menunggu konfirmasi Anda»
+  M4          HIJAU  the proposer sees no such line: a "must not" that this head already meets
+  R2-beranda  MERAH  x4  each running assessment named twice on /mengajar (class card and «Sedang berjalan»);
+                     its date bare («Senin, 31 Mei 2027»), with no «dibuka» and no «jadwal ditutup»
+  R2-kelas    MERAH  x4  on /mengajar/[8A] named once, but its date bare, with no labels
+M4's red is a plant (tanam-m4/): AUDIT_AR_D_TANAM=m4 at 1280, 06:51Z, exit 1. The line is written into the proposer's
+page in that browser only; M4 MERAH ("perbaikan kunci menunggu konfirmasi Anda" found). The rest of that run repeats the
+evidence run and is not evidence.
+Held sittings (Daisy §8 check 1, menunggu.guru.lepas) are NOT in this fixture: Bob's list (06:25Z) names three kinds;
+a held sitting needs a suspension and its lift, to be added if Daisy asks for it in the walk.

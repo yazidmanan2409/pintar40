@@ -1,0 +1,3 @@
+AR-A assertions on main a72203d8, second run (J7 walk 1280 ID, AUDIT_AR_A=1), with Second Eye's request (the public check states no recalculated result) and A2's third door.
+A1 green 17/17: A1 6, A1-daftar 5, A1-publik-tanpa-hitung-ulang 6.
+A2 red 3/3 (L-106): «Lihat sertifikat» and the list row open the replaced …/00001; «Buka sertifikat yang baru» goes to /verifikasi/{token}, not the holder's own page.

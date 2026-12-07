@@ -187,6 +187,10 @@ const DB_RUNNERS = [
   { file: "b2.sql", fn: "selftest.run_b2()", done: "B2-DONE", emits: ["B2-D"] },
   // L1-F2 and L1-R2 (owner, 12 Nov): a suspension covers the accounts made after it; no permit survives a lock
   { file: "l1f2.sql", fn: "selftest.run_l1f2()", done: "L1F2-DONE", emits: ["L1F2-S", "L1R2-S"] },
+  // D2-R (ruling 89): a certifying sitting offers no help and discloses counts only; the public read drops the band
+  { file: "fable39.sql", fn: "selftest.run_fable39()", done: "F39-DONE", emits: ["D2R-D01", "D2R-D02", "D2R-D03", "D2R-D04", "D2R-D06", "D2R-D07", "D2R-D08", "D2R-D09", "D2R-D10", "D2R-H01", "D2R-H02", "D2R-H03", "D2R-H04", "D2R-H05", "D2R-H07", "D2R-H12", "D2R-H14", "D2R-H16", "D2R-H20", "D2R-C01", "D2R-C04", "D2R-E01", "D2R-F01"] },
+  // R-1 (Z-READINESS; 4.1 closure): a departed learner cannot start, resume, answer or submit by address; reuses fable39's helpers
+  { file: "r1.sql", fn: "selftest.run_r1()", done: "R1-DONE", emits: ["R1-K01", "R1-K02", "R1-K03"] },
 ] as const;
 
 /**
@@ -1628,8 +1632,27 @@ async function runTests(tests: SelfTest[], runner: string, ctx: Context, facilit
 }
 
 // ---------------------------------------------------------------- main
+/**
+ * NOT ON A WORLD-LOADED DATABASE (Sharon, 24 Nov; ruling 79's audit world). The audit world (audit/dunia/muat.sh)
+ * writes past today's guards for its legacy and fixture states and holds rows no selftest expects, and it marks the
+ * database it loaded (dunia.penanda). The selftests refuse to start there, before any suite, with exit 3. Reset the
+ * database (`supabase db reset --local`) and run again. Proven by audit/dunia/uji-selftest-menolak.sh.
+ */
+function refuseWorldLoadedDatabase(dbUrl: string | undefined): boolean {
+  if (!dbUrl || !hasPsql()) return false;
+  const r = spawnSync("psql", ["-XqAt", "-c", "select count(*) from pg_catalog.pg_tables where schemaname = 'dunia' and tablename = 'penanda'", dbUrl], { encoding: "utf8" });
+  if (r.status === 0 && Number(r.stdout.trim()) > 0) {
+    log("REFUSED: this database holds the ruling 79 audit world (dunia.penanda). The selftests run on a reset database only:");
+    log("  supabase db reset --local, then run the selftests again.");
+    exitAfterFlush(3);
+    return true;
+  }
+  return false;
+}
+
 async function main() {
   loadDotEnvLocal();
+  if (refuseWorldLoadedDatabase(process.env.SUPABASE_DB_URL)) return;
   log(`PINTAR selftest — ${manifest.contract} v${manifest.version} (${manifest.phase}); ${manifest.tests.length} manifest ids`);
   if (only) {
     log(

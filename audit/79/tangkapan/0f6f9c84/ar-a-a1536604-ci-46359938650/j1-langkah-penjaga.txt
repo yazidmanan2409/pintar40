@@ -1,0 +1,7 @@
+dunia: loaded 15 part(s); facts: 133 → audit/dunia/dunia.json
+FAIL  selftest was not refused (exit 1). Its output:
+facilities: db, app, mailsink, ci
+[db] (no suite selected)
+CONTRACT    FAIL    --only pattern "F01-D01" names no manifest id
+CONTRACT --only pattern "F01-D01" names no manifest id
+##[error]Process completed with exit code 1.

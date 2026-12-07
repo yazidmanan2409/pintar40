@@ -1,0 +1,4 @@
+AR-C C6 waktu 1280: semua HIJAU (audit-out/perjalanan/j4-arc-waktu/standar-id-1280/ar-c.jsonl)
+SAMPAI AKHIR  standar/id/1280  guru 8A  [keadaan fiksasi: pengerjaan tanpa batas waktu (dibuat melewati penjaga hari ini), di langkah W2]  W1:SAMPAI W2:SAMPAI
+AR-C C6 akhir 1280: semua HIJAU (audit-out/perjalanan/j4-arc-akhir/standar-id-1280/ar-c.jsonl)
+SAMPAI AKHIR  standar/id/1280  Galih · guru 8A  A1:SAMPAI

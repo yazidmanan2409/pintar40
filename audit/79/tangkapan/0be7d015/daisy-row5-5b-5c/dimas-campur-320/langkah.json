@@ -1,0 +1,69 @@
+{
+  "perjalanan": "arc-daisy-dimas-campur",
+  "nama": "AR-C · dimas-campur",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: murid tambahan dengan Pemetaan Awal campuran (sintetis)"
+  ],
+  "mulai": "2026-12-02T03:25:51.919Z",
+  "langkah": [
+    {
+      "id": "D0",
+      "judul": "sign in",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/belajar",
+      "ms": 2535
+    },
+    {
+      "id": "01-bab",
+      "judul": "01-bab",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-01-bab"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "← Belajar MATEMATIKA · KELAS 8 Persamaan Linear Satu Variabel Lima langkah. Pemetaan Awal Peta Bacaan Personal Pelajaran Uji Penguasaan Hasil LANGKAH ANDA SEKARANG Selesai Lihat hasil PELAJARAN PERSAMAAN LINEAR SATU VARIABEL Kalimat Terbuka dan Persamaan Mulai PERSAMAAN LINEAR SATU VARIABEL Menyelesaikan Persamaan Mulai PERSAMAAN LINEAR SATU VARIABEL Persamaan dalam Soal Cerita Mulai Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/belajar/5f7c26e0-5118-447c-a0e5-16d00bf1f46a",
+      "ms": 1767
+    },
+    {
+      "id": "02-peta",
+      "judul": "02-peta",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-02-peta"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "← Perjalanan belajar Anda Peta Bacaan Personal Tidak ada bagian yang disarankan untuk dibaca sekarang. Semua pelajaran tetap bisa dibuka kapan saja. Buka pelajarannya Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/belajar/5f7c26e0-5118-447c-a0e5-16d00bf1f46a/peta",
+      "ms": 1745
+    },
+    {
+      "id": "D9",
+      "judul": "sign out",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/",
+      "ms": 361
+    }
+  ],
+  "selesai": "2026-12-02T03:25:58.327Z",
+  "sampai_akhir": true
+}

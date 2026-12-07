@@ -1,0 +1,96 @@
+EVIDENCE PACKAGE · J3 with AR-C (freeze walk)
+Run validity: ACCEPTED
+Product commit: 1cc17a7a1add5cbd2f7adece930242f0f5e36ca8 (siap.sh --app READY: siap: disk ok (43.6G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: migrations ok (20270128190000); siap: app ok (pid 4521 from /tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/wt-5c, stamped 1cc17a7a1add); siap: output ok (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j3); READY; last migration after load -)
+Script commit: 67ca1fa91d11ff96a3be42d043522f545e2c3af7
+Run: 2026-12-07T00:33:32.040Z to 2026-12-07T00:42:24.926Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Steps: 18 REACHED, 0 STOPPED. Assertions: 24 HIJAU, 0 MERAH (3 file(s) ar-c.jsonl).
+Visible text: 3 words_* record(s) in langkah.json. Screens: 81 PNG(s).
+Files:
+  j3/standar-id-1280/ar-c.jsonl
+  j3/standar-id-320/ar-c.jsonl
+  j3/standar-id-390/ar-c.jsonl
+  j3/standar-id-1280/langkah.json
+  j3/standar-id-320/langkah.json
+  j3/standar-id-390/langkah.json
+  j3/standar-id-1280/01-murid-hasil.png
+  j3/standar-id-1280/02-murid-belajar.png
+  j3/standar-id-1280/03-guru-murid.png
+  j3/standar-id-1280/04-guru-minta-membaca.png
+  j3/standar-id-1280/05-guru-minta-membaca-daftar.png
+  j3/standar-id-1280/06-guru-atur.png
+  j3/standar-id-1280/07-guru-diminta.png
+  j3/standar-id-1280/08-kaprodi-pimpinan-menunggu.png
+  j3/standar-id-1280/09-kaprodi.png
+  j3/standar-id-1280/10-kaprodi-setuju.png
+  j3/standar-id-1280/11-ulang-ditawarkan.png
+  j3/standar-id-1280/12-ulang-soal-1.png
+  j3/standar-id-1280/13-berjalan-murid-hasil.png
+  j3/standar-id-1280/14-berjalan-murid-belajar.png
+  j3/standar-id-1280/15-berjalan-guru-murid.png
+  j3/standar-id-1280/16-berjalan-guru-minta-membaca.png
+  j3/standar-id-1280/17-berjalan-guru-minta-membaca-daftar.png
+  j3/standar-id-1280/18-ulang-perlu-izin.png
+  j3/standar-id-1280/19-guru-izinkan.png
+  j3/standar-id-1280/20-guru-diizinkan.png
+  j3/standar-id-1280/21-ulang-dilanjutkan.png
+  j3/standar-id-1280/22-ulang-akhir-soal-1.png
+  j3/standar-id-1280/23-ulang-akhir-soal-terakhir.png
+  j3/standar-id-1280/24-ulang-akhir-konfirmasi.png
+  j3/standar-id-1280/25-hasil-baru.png
+  j3/standar-id-1280/26-sertifikat.png
+  j3/standar-id-1280/27-akhir-guru-murid.png
+  j3/standar-id-320/01-murid-hasil.png
+  j3/standar-id-320/02-murid-belajar.png
+  j3/standar-id-320/03-guru-murid.png
+  j3/standar-id-320/04-guru-minta-membaca.png
+  j3/standar-id-320/05-guru-minta-membaca-daftar.png
+  j3/standar-id-320/06-guru-atur.png
+  j3/standar-id-320/07-guru-diminta.png
+  j3/standar-id-320/08-kaprodi-pimpinan-menunggu.png
+  j3/standar-id-320/09-kaprodi.png
+  j3/standar-id-320/10-kaprodi-setuju.png
+  j3/standar-id-320/11-ulang-ditawarkan.png
+  j3/standar-id-320/12-ulang-soal-1.png
+  j3/standar-id-320/13-berjalan-murid-hasil.png
+  j3/standar-id-320/14-berjalan-murid-belajar.png
+  j3/standar-id-320/15-berjalan-guru-murid.png
+  j3/standar-id-320/16-berjalan-guru-minta-membaca.png
+  j3/standar-id-320/17-berjalan-guru-minta-membaca-daftar.png
+  j3/standar-id-320/18-ulang-perlu-izin.png
+  j3/standar-id-320/19-guru-izinkan.png
+  j3/standar-id-320/20-guru-diizinkan.png
+  j3/standar-id-320/21-ulang-dilanjutkan.png
+  j3/standar-id-320/22-ulang-akhir-soal-1.png
+  j3/standar-id-320/23-ulang-akhir-soal-terakhir.png
+  j3/standar-id-320/24-ulang-akhir-konfirmasi.png
+  j3/standar-id-320/25-hasil-baru.png
+  j3/standar-id-320/26-sertifikat.png
+  j3/standar-id-320/27-akhir-guru-murid.png
+  j3/standar-id-390/01-murid-hasil.png
+  j3/standar-id-390/02-murid-belajar.png
+  j3/standar-id-390/03-guru-murid.png
+  j3/standar-id-390/04-guru-minta-membaca.png
+  j3/standar-id-390/05-guru-minta-membaca-daftar.png
+  j3/standar-id-390/06-guru-atur.png
+  j3/standar-id-390/07-guru-diminta.png
+  j3/standar-id-390/08-kaprodi-pimpinan-menunggu.png
+  j3/standar-id-390/09-kaprodi.png
+  j3/standar-id-390/10-kaprodi-setuju.png
+  j3/standar-id-390/11-ulang-ditawarkan.png
+  j3/standar-id-390/12-ulang-soal-1.png
+  j3/standar-id-390/13-berjalan-murid-hasil.png
+  j3/standar-id-390/14-berjalan-murid-belajar.png
+  j3/standar-id-390/15-berjalan-guru-murid.png
+  j3/standar-id-390/16-berjalan-guru-minta-membaca.png
+  j3/standar-id-390/17-berjalan-guru-minta-membaca-daftar.png
+  j3/standar-id-390/18-ulang-perlu-izin.png
+  j3/standar-id-390/19-guru-izinkan.png
+  j3/standar-id-390/20-guru-diizinkan.png
+  j3/standar-id-390/21-ulang-dilanjutkan.png
+  j3/standar-id-390/22-ulang-akhir-soal-1.png
+  j3/standar-id-390/23-ulang-akhir-soal-terakhir.png
+  j3/standar-id-390/24-ulang-akhir-konfirmasi.png
+  j3/standar-id-390/25-hasil-baru.png
+  j3/standar-id-390/26-sertifikat.png
+  j3/standar-id-390/27-akhir-guru-murid.png

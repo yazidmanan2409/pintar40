@@ -1,0 +1,76 @@
+{
+  "perjalanan": "ar-c-l166",
+  "nama": "AR-C L-166 · dalam batas",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: murid belum lulus, 1 dari 2 kesempatan (sintetis)"
+  ],
+  "mulai": "2026-12-06T23:36:21.166Z",
+  "langkah": [
+    {
+      "id": "L1",
+      "judul": "within the limit, not passed: «Mulai Uji Penguasaan» on all four surfaces, and he starts",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-l1-beranda",
+        "02-l1-hasil",
+        "03-l1-bab",
+        "04-l1-lanjut",
+        "05-l1-mulai"
+      ],
+      "amatan": [],
+      "data": {
+        "offers": {
+          "tidak_ada": [],
+          "kesempatan": {
+            "beranda": true,
+            "hasil": true,
+            "bab": true,
+            "lanjut": true
+          },
+          "dalamBatas": 1,
+          "larangan": [
+            "beranda: «Siap untuk Uji Penguasaan»",
+            "hasil: «Kesempatan ke-2 dari 2 dapat dikerjakan»",
+            "bab: «Siap untuk Uji Penguasaan»",
+            "lanjut: «Kesempatan ke-2 dari 2 dapat dikerjakan»"
+          ],
+          "beranda": 1,
+          "hasil": 1,
+          "bab": 1,
+          "lanjut": 1,
+          "lanjutTawaran": 1,
+          "lanjutBelum": 1
+        },
+        "words_beranda": "BELAJAR Halo, Wahyu Ini yang sedang berjalan hari ini. LANGKAH BERIKUTNYA Matematika · Perkalian Bilangan Cacah Siap untuk Uji Penguasaan Pemetaan Awal Peta Bacaan Personal Pelajaran Uji Penguasaan Hasil Kesempatan ke-2 dari 2 dapat dikerjakan. Mulai Uji Penguasaan Lihat semua langkah PEMBELAJARAN ANDA MATEMATIKA · KELAS 9 Perkalian Bilangan Cacah Siap untuk Uji Penguasaan HASIL BELAJAR Semua bab yang sudah Anda kerjakan dalam satu halaman, dengan bagian yang perlu dipelajari lagi. Lihat hasil belajar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_hasil": "← Perjalanan belajar Anda MATEMATIKA · PERKALIAN BILANGAN CACAH Hasil Belum lulus. Hasil Uji Penguasaan ini belum memenuhi kriteria kelulusan bab ini. SARAN DARI UJI PENGUASAAN, KESEMPATAN KE-1 Baca lagi: Perkalian · Menghitung hasil perkalian dua bilangan satu angka. Bagian ini disarankan untuk dibaca lagi. Saran ini bukan penilaian atas penguasaan Anda pada bagian ini. Kesempatan ke-2 dari 2 dapat dikerjakan. Mulai Uji Penguasaan 0 dari 6 soal dijawab tepat · Kesempatan ke-1 Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan. Apa berikutnya → Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_bab": "← Belajar MATEMATIKA · KELAS 9 Perkalian Bilangan Cacah Lima langkah. Pemetaan Awal Peta Bacaan Personal Pelajaran Uji Penguasaan Hasil LANGKAH ANDA SEKARANG Siap untuk Uji Penguasaan Kesempatan ke-2 dari 2 dapat dikerjakan. Mulai Uji Penguasaan PETA BACAAN ANDA SARAN DARI UJI PENGUASAAN, KESEMPATAN KE-1 Baca lagi: Perkalian · Menghitung hasil perkalian dua bilangan satu angka. Bagian ini disarankan untuk dibaca lagi. Saran ini bukan penilaian atas penguasaan Anda pada bagian ini. PELAJARAN PERKALIAN BILANGAN CACAH Perkalian Mulai Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_lanjut": "← Hasil SETELAH BAB INI Apa berikutnya Yang terbuka untuk Anda sekarang. Kesempatan ke-2 dari 2 dapat dikerjakan. Mulai Uji Penguasaan Lihat bagian yang perlu dipelajari lagi Belum lulus. Bab ini sudah selesai dikerjakan. Lihat bagian yang perlu dipelajari lagi Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 14143
+    },
+    {
+      "id": "L3a",
+      "judul": "W14's teacher: no «minta» for Wahyu (1 of 2 used)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-l3a-atur-wahyu"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "← 9A (dunia) PINTAR Bootstrap (OFFICIAL evidence — development and CI only) / 9A (dunia) / TA 2026/2027 (dunia audit) UJI PENGUASAAN — PERKALIAN BILANGAN CACAH Siapa yang sudah mengumpulkan Tiga daftar nama, diurutkan abjad. Bukan peringkat, bukan penilaian, dan tidak menyebut sebabnya — PINTAR tidak tahu sebabnya. Pemetaan Awal Uji Penguasaan MURID Semua Sudah mengumpulkan · 3 Sudah mulai, belum mengumpulkan · 1 Belum mengerjakan · 0 Bayu Pratama Dikumpulkan 06.36 WIB Keadaan Sudah mengumpulkan Citra Lestari Dikumpulkan 06.36 WIB Keadaan Sudah mengumpulkan Ratih Kusuma Dikumpulkan 06.36 WIB K"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5787
+    }
+  ],
+  "selesai": "2026-12-06T23:36:41.097Z",
+  "sampai_akhir": true
+}

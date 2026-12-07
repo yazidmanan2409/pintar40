@@ -1,0 +1,4 @@
+AR-A FROZEN at ar79/ar-a a1536604b86977b951fd281a6215aa8bd0153af9 (Bob 05:29Z: ci 46355163171 success, journeys 46355166406 success, Sharon FINAL PASS). Local: a worktree of that sha, built, the world loaded on its schema; harness 0f6f9c84; J7 walk 1280 ID.
+1-dengan-tanaman (AUDIT_AR_A_TANAM=1, once; the revoked PF9FEYQY/00001 public JSON altered in the test browser only): A1 MERAH berbeda {publik_api: BERLAKU} (admin, holder page, public page DICABUT as the record); A1-publik-tanpa-hitung-ulang MERAH api_menyebut [skor_dihitung_ulang]; every other assertion green (A2 4/4). Exit 1.
+2-tanpa-tanaman: all 21 green (A1 6, A1-daftar 5, A1-publik-tanpa-hitung-ulang 6, A2 4). Exit 0.
+CI: run 46359938650 (dispatch, sasaran = that sha, harness 0f6f9c84): 1280/390/320, EN, the three passes.

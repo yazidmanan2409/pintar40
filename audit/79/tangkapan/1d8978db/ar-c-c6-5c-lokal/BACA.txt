@@ -1,0 +1,10 @@
+AR-C row 5c (Daisy ARC-KATA 1367341f; Bob 01:28Z): C6-waktu extended. On ar79/ar-c 1d8978db (a moving head; red-first
+proof, NOT a verification, ruling 115), J4 block «waktu», 1280, local, 2 Dec 2026.
+  W1 timed (the world as loaded)                         «Tambah waktu» offered, no untimed line
+  W2 untimed WITH a close (fixture w9-tanpa-batas-tutup) atur.tanpa_batas «Tanpa batas waktu · jadwal ditutup …», no «Tambah waktu»
+  W3 untimed, NO close (fixture w9-tanpa-batas)          atur.tanpa_batas_polos «Tanpa batas waktu» alone, no «Tambah waktu»
+No plant, 01:31-01:32Z (tanpa-tanam-ar-c.jsonl): W1 HIJAU, W2 HIJAU, W3 MERAH: the head draws no line for an untimed
+  sitting with no close (row 5c not built yet): the expected red, from the product.
+Plant c6, 01:32-01:34Z (tanam-ar-c.jsonl): W1, W2 and W3 all MERAH (W1 «Tambah waktu» taken away; W2 and W3 one put in).
+(The machine had restarted at about 01:30Z; siap.sh brought it back to READY and the app was restarted from the same
+build before these runs.)

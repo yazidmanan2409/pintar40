@@ -1,0 +1,56 @@
+{
+  "perjalanan": "j4-arc-waktu",
+  "nama": "guru 8A",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "keadaan fiksasi: pengerjaan tanpa batas waktu (dibuat melewati penjaga hari ini), W2 dengan jadwal ditutup, W3 tanpa"
+  ],
+  "mulai": "2026-12-07T00:55:52.078Z",
+  "langkah": [
+    {
+      "id": "W1",
+      "judul": "the teacher's «Atur» for Galih's timed sitting: «Tambah waktu»",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "AR-C C6 timed": true
+      },
+      "tab": 0,
+      "url": "/mengajar/27204251-6f76-483c-98b0-cce3a0411e55/siapa",
+      "ms": 4825
+    },
+    {
+      "id": "W2",
+      "judul": "untimed with the schedule's close kept (fixture w9-tanpa-batas-tutup): atur.tanpa_batas, no «Tambah waktu»",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "AR-C C6 untimed with a close": true
+      },
+      "tab": 0,
+      "url": "/mengajar/27204251-6f76-483c-98b0-cce3a0411e55/siapa",
+      "ms": 2477
+    },
+    {
+      "id": "W3",
+      "judul": "untimed with no close (fixture w9-tanpa-batas): «Tanpa batas waktu» alone, no «Tambah waktu»",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "deadline_and_close_null": "true",
+        "AR-C C6 untimed no close": true
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 2893
+    }
+  ],
+  "selesai": "2026-12-07T00:56:02.273Z",
+  "sampai_akhir": true
+}
