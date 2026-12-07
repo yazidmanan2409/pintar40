@@ -1,0 +1,14 @@
+{"id":"L-K8V-bukti","titik":"/mengajar/5cb4a35d-fdeb-4bca-8f5f-29c8ff060213/bukti","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T19:30:01.366Z"}
+{"id":"L-K8V-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T19:30:03.389Z"}
+{"id":"D3-V-bukti-pemahaman","titik":"/mengajar/8v/bukti","hasil":"MERAH","dibaca":"Pemahaman 83%","waktu":"2026-12-07T19:30:03.389Z"}
+{"id":"D3-V-bukti-kenaikan","titik":"/mengajar/8v/bukti","hasil":"MERAH","dibaca":"Kenaikan -17 poin","waktu":"2026-12-07T19:30:03.389Z"}
+{"id":"D3-V-lap-pemahaman","titik":"/edukator/ringkasan 8V","hasil":"MERAH","dibaca":"Pemahaman kelas: 83%","waktu":"2026-12-07T19:30:03.389Z"}
+{"id":"D3-V-lap-kenaikan","titik":"/edukator/ringkasan 8V","hasil":"MERAH","poin":"-17 poin","pasangan":"100,0% → 83,3%","waktu":"2026-12-07T19:30:03.389Z"}
+{"id":"D3-V-kata-banyak-tes","titik":"8V bukti + ringkasan","hasil":"MERAH","bukti":3,"ringkasan":3,"harap":">= 4 on each (3 topic sentences + the chapter-level line)","waktu":"2026-12-07T19:30:03.389Z"}
+{"id":"D3-V-tanpa-kata-kurang-murid","titik":"8V bukti + ringkasan","hasil":"MERAH","bukti":"Sudah 6 murid mengerjakan","ringkasan":null,"waktu":"2026-12-07T19:30:03.389Z"}
+{"id":"D3-topik-V","titik":"8V bukti + ringkasan","hasil":"HIJAU","bukti":3,"ringkasan":3,"waktu":"2026-12-07T19:30:03.389Z"}
+{"id":"L-K8W-bukti","titik":"/mengajar/bef84998-4664-4102-a3e5-50913234962e/bukti","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T19:30:22.711Z"}
+{"id":"L-K8W-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T19:30:24.699Z"}
+{"id":"D3-W-kata-lama-tetap","titik":"8W bukti + ringkasan","hasil":"MERAH","kata_lama":false,"banyak_tes_bukti":0,"banyak_tes_ringkasan":0,"waktu":"2026-12-07T19:30:24.700Z"}
+{"id":"D3-W-bukti","titik":"/mengajar/8w/bukti","hasil":"HIJAU","pemahaman":null,"kenaikan":null,"waktu":"2026-12-07T19:30:24.700Z"}
+{"id":"D3-W-lap","titik":"/edukator/ringkasan 8W","hasil":"HIJAU","kalimat":"Belum cukup bukti untuk menyimpulkan apa pun tentang 8W (dunia).","waktu":"2026-12-07T19:30:24.700Z"}

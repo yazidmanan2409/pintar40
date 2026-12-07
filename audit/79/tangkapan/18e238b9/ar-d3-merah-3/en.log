@@ -1,0 +1,10 @@
+SAMPAI       ar-d3 1280 PRE  the world holds the cases: sittings per class, definition and version
+SAMPAI       ar-d3 1280 K8V  the teacher of 8V: /mengajar/[kelas]/bukti and the class report (campur)
+SAMPAI       ar-d3 1280 K8S  the teacher of 8S: /mengajar/[kelas]/bukti and the class report (satu)
+SAMPAI       ar-d3 1280 K8T  the teacher of 8T: /mengajar/[kelas]/bukti and the class report (satu)
+SAMPAI       ar-d3 1280 K8U  the teacher of 8U: /mengajar/[kelas]/bukti and the class report (satu)
+SAMPAI       ar-d3 1280 K8W  the teacher of 8W: /mengajar/[kelas]/bukti and the class report (kecil)
+SAMPAI       ar-d3 1280 K8X  the teacher of 8X: /mengajar/[kelas]/bukti and the class report (campurbab)
+SAMPAI       ar-d3 1280 K8Y  the teacher of 8Y: /mengajar/[kelas]/bukti and the class report (dua)
+ar-d3: 11 red assertion(s)
+AR-D3 walk: FAILED (11 assertion(s) MERAH)
