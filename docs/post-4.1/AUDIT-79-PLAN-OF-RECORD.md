@@ -1750,3 +1750,16 @@ Full pace resumes on the owner's morning.
   - the screen harness (ar-d2.mjs), red first on main at three widths;
   - the guards (exit 4, AUDIT_BRANCH);
   - the walk only on the named frozen sha.
+
+### 7 Dec 10:58Z: PR #55 MERGED (main 735eb057); staging 324, AFTER as expected
+
+- **Merge:** a merge commit at 2e5e46c0 under §2, on Sharon's FINAL (7a4f4313: ci 47795454352 19/19, journeys 47795476149 A and B) and Daisy's PASS carried by tree equality.
+  - Staging workflow 47805073262: success.
+  - Main ci 47805072913: running.
+- **BEFORE** (10:56:06Z, read-only): 323 applied; on all three functions, authenticated and service_role true; anon and PUBLIC false.
+- **AFTER** (10:58:02Z, read-only): 324 applied, latest 20270130100000. my_cycle_state, session_outcome and daftar_pengerjaan each have the ACL {postgres, authenticated}=X: authenticated TRUE; service_role, anon and PUBLIC FALSE.
+- **Next:**
+  - Sharon's staging verdict after main ci;
+  - then the service-role correction is «closed on staging».
+- **Its knowledge-base update** is in PR #56 (Sharon's sweep record, E §6).
+- **AR-D2:** Second Eye now merges main in, moves the count to 325 and runs the full preflight. AR-D2's migration is the first real walk of the upgrade step.
