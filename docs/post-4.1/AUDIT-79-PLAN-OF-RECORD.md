@@ -2396,3 +2396,9 @@ Full pace resumes on the owner's morning.
 
 - **AR-D3 detection key (binding):** the mixed cell is keyed by (class, course/chapter), not (class, release), for every restated figure and the helper. Red-first test from the P4 chain; plant: key by release; control: one release unchanged.
 - **L-38:** already a departure on main (the receiving school can be shown a reason). Low severity; E5, kept whole, words chosen by the caller's side.
+
+### 7 Dec, 20:21Z · AR-D3 design accepted by Sharon; preflight and container restarts
+
+- **Sharon 20:16Z:** the lineage key is her (class, chapter) key; per-release minimum and per-release rows stay. Freeze conditions: (a) lineage depth (two corrections in a row; no loop on a broken or cyclic chain; any added helper revoked by name); (b) recorded here: **one definition on two releases of one lineage is not reachable by product calls today** (a release move is refused once a sitting exists; a key correction creates a new definition), so the per-release minimum cannot be undone by subtraction; (c) two same-titled rows after a correction carry no telling-apart label: Daisy's AR-G/AR-H list, not AR-D3.
+- **Risk:** Second Eye's container restarts at a median of 72 minutes; the full preflight takes about 113. A restart at 20:13Z killed the run on c7205887.
+- **Bob's ruling (for the owner):** §4 stays; no push before the preflight passes. «Full» means every step passes on the identical head; if the script can run steps in segments, complete coverage on one sha with each segment's last line quoted counts. The owner may prefer another route in the morning.
