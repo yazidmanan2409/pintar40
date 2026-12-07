@@ -1,0 +1,69 @@
+# bukti-kejadian · 2026-12-07T01:33:56Z · commit 689f70bc
+
+## plant 1: only the stack's database container stops (the runtime stays up)
+
+$ docker stop -t 5 supabase_db_pintar40
+supabase_db_pintar40
+[rc=0]
+
+## the check-only gate still names INFRA stack, unchanged
+
+$ scripts/dev/siap.sh --tanpa-pulih
+siap: trace: same boot as the last check (uptime 4226s)
+siap: disk ok (43.5G free, minimum 10G)
+siap: runtime ok
+siap: images ok (6 present, all pinned by digest)
+INFRA stack: the database does not answer on 54322
+[rc=3]
+
+$ periksa stack
+MERAH: no kejadian-*-stack.txt written in /tmp/pintar-siap-log
+[rc=1]
+
+## the full gate recovers it, READY
+
+$ scripts/dev/siap.sh
+siap: trace: same boot as the last check (uptime 4227s)
+siap: disk ok (43.5G free, minimum 10G)
+siap: runtime ok
+siap: images ok (6 present, all pinned by digest)
+siap: stack not running: supabase start
+siap: stack pulih (database, Auth, Mailpit healthy)
+siap: port 3999 held by a leaked app server (pid 4521, started Mon Dec  7 00:33:28 2026): stopping it
+siap: port 3999 pulih (leaked server stopped)
+READY
+[rc=0]
+
+## plant 2: kill the runtime (dockerd and containerd), as a container restart leaves it
+
+$ pkill -9 -x dockerd
+[rc=0]
+
+## the full gate captures the incident first, then restarts the runtime and the stack, READY
+
+$ scripts/dev/siap.sh
+siap: trace: same boot as the last check (uptime 4262s)
+siap: disk ok (43.5G free, minimum 10G)
+siap: runtime dead: restarting containerd and dockerd
+siap: runtime: removed the stale socket /var/run/docker.sock (nothing behind it, left by a previous boot or a killed daemon)
+siap: runtime: removed the stale socket /var/run/docker/containerd/containerd.sock (nothing behind it, left by a previous boot or a killed daemon)
+siap: runtime: removed the stale socket /var/run/docker/containerd/containerd.sock.ttrpc (nothing behind it, left by a previous boot or a killed daemon)
+siap: runtime: removed the stale pid file /var/run/docker.pid
+siap: runtime: removed the stale pid file /var/run/docker/containerd/containerd.pid
+siap: runtime pulih (restarted; containerd and dockerd answer)
+siap: images ok (6 present, all pinned by digest)
+siap: stack not running: supabase start
+siap: Mailpit not answering: (re)starting the sink as CI does
+siap: stack pulih (database, Auth, Mailpit healthy)
+siap: port 3999 ok (free)
+READY
+[rc=0]
+
+$ periksa runtime
+MERAH: no kejadian-*-runtime.txt written in /tmp/pintar-siap-log
+[rc=1]
+
+$ bash -c ls '/tmp/pintar-siap-log' | grep -c -- '-stack.txt$' ; find '/tmp/pintar-siap-log' -maxdepth 1 -name 'kejadian-*-stack.txt' -newer '/tmp/pintar-siap-log/.tanda' | wc -l | sed 's/^/stack captures after the runtime one (expected 0): /'
+0
+stack captures after the runtime one (expected 0): 0
+[rc=0]

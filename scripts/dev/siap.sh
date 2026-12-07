@@ -35,6 +35,8 @@
 # Environment: SIAP_DISK_MIN_GB, SIAP_PORT (3999), SIAP_DB_URL (the local stack's), SIAP_LOG_DIR (where dockerd's log
 # goes; default $TMPDIR/pintar-siap-log), SIAP_PULL_TRIES (4), SIAP_PULL_WAIT (5: seconds, tripled per retry),
 # SIAP_HEALTH_WAIT (120 s).
+# Incidents (Bob 7 Dec 01:08Z): finding the runtime or the stack down writes $SIAP_LOG_DIR/kejadian-<UTC>-<what>.txt
+# before anything is recovered (see «incident capture» below).
 # ---------------------------------------------------------------------------
 set -uo pipefail
 
@@ -122,6 +124,73 @@ cek_mulai_ulang() { # the previous boot: did a run end by a restart?
   fi
 }
 
+# ---- incident capture (Bob 7 Dec 01:08Z: the root cause of Docker stopping between runs, before any fix) -----------
+# Whenever the gate or the heartbeat finds the runtime or the stack down, it writes ONE timestamped file,
+# $LOGDIR/kejadian-<UTC>-<runtime|stack>.txt, BEFORE it recovers anything, in every mode. It changes nothing and does
+# not change READY/INFRA. Only the first finding of a gate is captured (a stack found down after the runtime was
+# restarted is the restart's doing, not a second incident). The file goes through tapis: no key, no token, and no
+# `supabase status` output is read for it.
+KEJADIAN=""
+kejadian() { # <runtime|stack>
+  [ -z "$KEJADIAN" ] || return 0
+  mkdir -p "$LOGDIR" 2>/dev/null || return 0
+  KEJADIAN="$LOGDIR/kejadian-$(date -u +%Y%m%dT%H%M%SZ)-$1.txt"
+  local hidup=no last now b0 b1 u0 u1 t0 btime p
+  timeout 5 docker info >/dev/null 2>&1 && hidup=yes
+  last="$(tail -1 "$JEJAK" 2>/dev/null)"; now="$(mesin)"
+  {
+    echo "INCIDENT · $1 found down · $(date -u +%FT%TZ) · mode=$MODE run=${SIAP_RUN:--}"
+    echo; echo "== runtime"
+    echo "docker answers: $hidup"
+    for p in dockerd containerd; do
+      if pgrep -x "$p" >/dev/null; then ps -o pid=,lstart=,etime=,comm= -p "$(pgrep -d, -x "$p")" | sed "s/^/$p running: /"
+      else echo "$p: NOT running"; fi
+    done
+    for p in /var/run/docker.sock /var/run/docker/containerd/containerd.sock /run/containerd/containerd.sock /var/run/docker.pid; do
+      [ -e "$p" ] && echo "on disk: $p ($(stat -c '%y' "$p" 2>/dev/null))"
+    done
+    echo; echo "== containers"
+    if [ "$hidup" = yes ]; then
+      docker ps -a --format '{{.Names}}\t{{.State}}\t{{.Status}}' 2>&1
+      docker ps -aq --filter name=supabase_ | xargs -r docker inspect -f \
+        '{{.Name}} state={{.State.Status}} exit={{.State.ExitCode}} oom_killed={{.State.OOMKilled}} restarts={{.RestartCount}} started={{.State.StartedAt}} finished={{.State.FinishedAt}} error={{.State.Error}}' 2>&1
+    else
+      echo "the runtime does not answer: container states and exit codes are not readable (see the dockerd log below)"
+    fi
+    echo; echo "== dockerd log (last 60 lines)"
+    for p in "$LOGDIR/dockerd.log" /var/log/docker.log /var/log/dockerd.log; do
+      [ -f "$p" ] && { echo "-- $p (modified $(stat -c '%y' "$p"))"; tail -60 "$p"; }
+    done
+    echo; echo "== memory, swap, disk"
+    grep -E '^(MemTotal|MemAvailable|SwapTotal|SwapFree):' /proc/meminfo
+    df -h "$REPO" "$TMP" 2>/dev/null
+    echo "machine: $now"
+    echo; echo "== boot and clock"
+    btime="$(awk '$1=="btime"{print $2}' /proc/stat)"
+    echo "this boot: $(medan boot "$now"), began $(date -u -d "@$btime" +%FT%TZ), uptime $(medan uptime "$now") s"
+    if [ -n "$last" ]; then
+      b0="$(medan boot "$last")"; u0="$(medan uptime "$last")"; t0="${last%% *}"; b1="$(medan boot "$now")"; u1="$(medan uptime "$now")"
+      echo "the trace's previous check: $t0, boot $b0, uptime ${u0} s (result $(sed -nE 's/.*result="([^"]*)".*/\1/p' <<< "$last"))"
+      if [ "$b0" != "$b1" ]; then
+        echo "REBOOT since the previous check: a new boot began $(date -u -d "@$btime" +%FT%TZ), $(( btime - $(date -u -d "$t0" +%s) )) s after that check;"
+        echo "  the previous boot ran at least ${u0} s (it began about $(date -u -d "@$(( $(date -u -d "$t0" +%s) - u0 ))" +%FT%TZ))"
+      else
+        local dw du; dw=$(( $(date +%s) - $(date -u -d "$t0" +%s) )); du=$(( u1 - u0 ))
+        echo "same boot: wall clock advanced ${dw} s, uptime ${du} s since that check; clock jump $(( dw - du )) s"
+        [ $(( dw - du )) -gt 60 ] && echo "  CLOCK JUMP over 60 s: the machine was paused or suspended, or its clock was stepped"
+      fi
+    fi
+    echo "kernel log (oom, kill, clock, suspend, docker):"
+    { dmesg -T 2>/dev/null || echo "(dmesg not readable)"; } | grep -iE 'oom|killed|clock|suspend|resum|docker|containerd|not readable' | tail -20
+    echo; echo "== processes touching docker"
+    ps -eo pid=,lstart=,etime=,args= | grep -E 'docker|containerd|supabase' | grep -v -e grep -e 'siap.sh' | cut -c1-220
+    command -v fuser >/dev/null && { echo "docker.sock holders:"; fuser -v /var/run/docker.sock 2>&1 | tail -n +2; }
+    echo; echo "== the trace's last lines ($JEJAK)"
+    tail -5 "$JEJAK" 2>/dev/null
+  } 2>&1 | tapis > "$KEJADIAN"
+  say "incident captured: $KEJADIAN"
+}
+
 gib() { awk -v b="$1" 'BEGIN { printf "%.1fG", b / 1073741824 }'; }
 # ---- disk -------------------------------------------------------------------------------------------------------
 cek_disk() {
@@ -166,6 +235,7 @@ bersihkan_soket() {
 }
 cek_runtime() {
   if runtime_hidup; then say "runtime ok"; return; fi
+  kejadian runtime
   [ "$MODE" = full ] || infra runtime "docker does not answer (dockerd or containerd is dead)"
   say "runtime dead: restarting containerd and dockerd"
   mkdir -p "$LOGDIR"
@@ -224,6 +294,7 @@ tunggu_sehat() {
 }
 cek_stack() {
   if db_ok && auth_ok && mail_ok; then say "stack ok (database, Auth, Mailpit)"; return; fi
+  kejadian stack
   if [ "$MODE" != full ]; then
     db_ok || infra stack "the database does not answer on 54322"
     auth_ok || infra stack "Auth is not healthy (:54321/auth/v1/health)"
@@ -318,7 +389,7 @@ cek_keluar() { # SIAP_KELUAR: the evidence folder
 [ "$MODE" = heartbeat ] || { tapis_berkas "$LOGDIR"/*.log; cek_mulai_ulang; }
 if [ "$MODE" = heartbeat ]; then
   cek_disk; cek_runtime
-  db_ok || infra stack "the database does not answer on 54322"
+  db_ok || { kejadian stack; infra stack "the database does not answer on 54322"; }
   say "heartbeat ok"
   echo READY
   exit 0

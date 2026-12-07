@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Ruling 83: the planted failures, one per improvement, each recorded red first (see BUKTI.md).
 #
-#   bash docs/completion-4.1/infra-83/bukti.sh <proof>     proof: image registry clean disk dockerd port midrun midrun2 usedb defect reboot ukuran s1-baris s1-start s2 nits soket registri reboot-asli
+#   bash docs/completion-4.1/infra-83/bukti.sh <proof>     proof: image registry clean disk dockerd port midrun midrun2 usedb defect reboot ukuran s1-baris s1-start s2 nits soket registri reboot-asli kejadian
 #
 # Each proof writes docs/completion-4.1/infra-83/bukti-<proof>.txt: the commands, their output, and what was checked.
 # Run in the builder's own container only: the proofs kill the runtime, fill the disk and stop servers.
@@ -98,6 +98,42 @@ dockerd)
   step scripts/dev/siap.sh --tanpa-pulih
   note "GREEN: the full gate restarts containerd and dockerd, waits for the stack's health, READY, with no person"
   t0=$(date +%s); step scripts/dev/siap.sh; echo "elapsed $(( $(date +%s) - t0 ))s"
+  ;;
+kejadian)
+  # Bob 7 Dec 01:08Z: siap.sh writes one incident file under $SIAP_LOG_DIR whenever it finds the runtime or the stack
+  # down, BEFORE it recovers anything; READY/INFRA unchanged; no key, token or `supabase status` output in it.
+  LD="${SIAP_LOG_DIR:-${TMPDIR:-/tmp}/pintar-siap-log}"; mkdir -p "$LD"
+  periksa() { # <what>: the newest incident file since the mark, with its sections and no key
+    local f; f="$(find "$LD" -maxdepth 1 -name "kejadian-*-$1.txt" -newer "$LD/.tanda" | sort | tail -1)"
+    [ -n "$f" ] || { echo "MERAH: no kejadian-*-$1.txt written in $LD"; return 1; }
+    echo "file: $f"; cat "$f"
+    local s; for s in "== runtime" "== containers" "== dockerd log" "== memory, swap, disk" "== boot and clock" "== processes touching docker"; do
+      grep -qF "$s" "$f" || { echo "MERAH: section «$s» missing"; return 1; }; done
+    grep -qE 'eyJ[A-Za-z0-9_-]{8,}\.|sb_secret_|sb_publishable_|super-secret-jwt' "$f" && { echo "MERAH: a key in the file"; return 1; }
+    echo "HIJAU: $1 incident captured before recovery, every section present, no key"
+  }
+  note "plant 1: only the stack's database container stops (the runtime stays up)"
+  touch "$LD/.tanda"; sleep 1
+  step docker stop -t 5 "$(docker ps --format '{{.Names}}' | grep -m1 '^supabase_db_')"
+  note "the check-only gate still names INFRA stack, unchanged"
+  step scripts/dev/siap.sh --tanpa-pulih
+  step periksa stack
+  note "the full gate recovers it, READY"
+  step scripts/dev/siap.sh
+  note "plant 2: kill the runtime (dockerd and containerd), as a container restart leaves it"
+  touch "$LD/.tanda"; sleep 1
+  step pkill -9 -x dockerd; pkill -9 -x containerd; sleep 2
+  note "the full gate captures the incident first, then restarts the runtime and the stack, READY"
+  step scripts/dev/siap.sh
+  step periksa runtime
+  step bash -c "find '$LD' -maxdepth 1 -name 'kejadian-*-stack.txt' -newer '$LD/.tanda' | wc -l | sed 's/^/stack captures after the runtime one (expected 0): /'"
+  note "plant 3: a restart since the last check (a planted boot id, as the reboot proof does), with the database stopped. Only the id is planted, so the gap it prints is negative (the real boot began before the last check); a real restart gives the idle gap"
+  touch "$LD/.tanda"; sleep 1; BF="$(mktemp)"; echo "00000000-0000-4000-8000-00000000beef" > "$BF"
+  step docker stop -t 5 "$(docker ps --format '{{.Names}}' | grep -m1 '^supabase_db_')"
+  SIAP_BOOT_FILE="$BF" step scripts/dev/siap.sh --tanpa-pulih
+  step periksa stack
+  step bash -c "grep -A1 'REBOOT since the previous check' \"\$(find '$LD' -maxdepth 1 -name 'kejadian-*-stack.txt' -newer '$LD/.tanda' | sort | tail -1)\" && echo 'HIJAU: the restart is named in the incident' || echo 'MERAH: the restart is not named'"
+  rm -f "$BF"; step scripts/dev/siap.sh
   ;;
 port)
   note "plant: a stale production server left on :3999 (the checkout's existing build, started and abandoned)"
