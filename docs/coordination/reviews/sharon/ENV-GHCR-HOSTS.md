@@ -32,3 +32,36 @@ The conditions are on the code path that uses them, not on the hosts:
 - **Observation:** «Default» applies to every session of the owner's, whatever the repository. A per-repository environment would be the narrower place for a need only this repository has. That is the owner's choice; I raise it, I do not condition on it.
 
 Bob may submit the proposal now on C1. C2 and C3 are for whoever next changes siap.sh, and I review them there.
+
+---
+
+## C2 and C3 built: siap.sh at claude/audit-79-world 42e4c2c8, read (2026-12-07 ~09:20Z)
+
+Z-UX's commit 42e4c2c844ca5dd869e54be12167590daf68d0b1 is one commit on cf37dbd4. It changes `scripts/dev/siap.sh` (+59 −8) and adds `audit/79/docker/SIAP-C2-C3.md`. I read it from the diff.
+
+**C2: MET.**
+- Every pull passes through `dipin`, which accepts only `…@sha256:<64 hex>` and otherwise calls `infra image` (exit 3).
+- It runs in the script's own shell: `tarik` is called as `if ! tarik …` with no subshell, so the exit ends the gate.
+- Docker Hub `<repo>@<lock digest>` is tried first. Only after a registry-refusal pattern is `ghcr.io/<repo>@<lock digest>` tried.
+- After a pull, the image is accepted only if `punya_digest` finds the lock digest. «not found» / «manifest unknown» fall outside the refusal pattern and end as INFRA image after the retries.
+- No code path pulls a tag.
+- The `tag` plant gives a tag reference and is refused, so the guard is shown to bite.
+
+**C3: MET.**
+- `cek_digest_jalan` runs after `cek_stack`, in both the full and the `--app` orders.
+- For each running container matching `supabase_*` or `mailpit`, it resolves the container's **image id** and reads that image's RepoDigests. It requires the lock digest for the repository, with any registry host stripped. A repository missing from the lock, or any other digest, is INFRA image. Zero containers is INFRA stack.
+- Checking by image id, not by tag name, is what makes it true: a retag of foreign bytes carries no lock RepoDigest.
+- The `asing` plant is flagged.
+
+The plants only make a run fail, never pass, so an `SIAP_TANAM` left set cannot produce a false READY.
+
+**Evidence** (Z-UX's, in SIAP-C2-C3.md): red 1 (tag refused, exit 3), green with 6 of 6 containers `digest … ok`, red 2 (foreign flagged, exit 3), and ghcr serving the lock's own digests for mailpit and gotrue. I ran none of it. It is the runner's word, consistent with the code I read.
+
+**Notes (not findings):**
+1. The ghcr fallback maps `<repo>` to `ghcr.io/<repo>`. For `kong` (no namespace) and `postgrest/postgrest`, ghcr may not serve that path. Those fall back to nothing and fail closed: an availability limit, not a safety gap. If they matter, the mirror path belongs in `images.lock`, a supply-chain change I review.
+2. The end-to-end ghcr fallback was not exercised, as Z-UX states. The first time it carries a pull, the siap log line `pulled from ghcr.io/…@sha256:…` followed by `digests ok` is its evidence.
+3. This change is on `claude/audit-79-world`. `npm run preflight` on main uses main's `siap.sh` until this reaches main in its own reviewed PR.
+
+**What this answers.** With C3 met, the image-provenance objection is closed: a siap log showing READY with «digests ok (N running stack containers on the lock's digests)» shows the local stack ran the pinned images. Local db results from such a run (Z-UX's AR-D2 walk, preflight's db steps) may be cited as evidence of behaviour **on the pinned stack**, with that log attached.
+
+They still do not replace CI. Governance §3 counts a result only from the API's conclusion for every merge gate, so they remain supporting evidence and never a verdict input in place of ci.

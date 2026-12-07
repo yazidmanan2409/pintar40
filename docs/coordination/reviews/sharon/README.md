@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| siap.sh C2/C3 on claude/audit-79-world 42e4c2c8 (dipin refuses tag pulls; ghcr by lock digest only; running containers checked by image id against the lock; two plants) | MET; local db results with a «digests ok» log may be cited as evidence on the pinned stack, never in place of ci | (this commit) | ENV-GHCR-HOSTS.md |
 | Environment proposal: add ghcr.io and pkg-containers.githubusercontent.com to «Default» (owner 08:57Z) | MET with conditions: C1 as proposed; C2 ghcr pulls by lock digest only, fail closed; C3 running containers checked against the lock | (this commit) | ENV-GHCR-HOSTS.md |
 | Preflight ar79/preflight 78631a90 (npm run preflight; no-stack mode names db steps; build env = ci placeholders; migrasi.sh temp worktree) | MET; no finding (one observation: exit 0 on a no-stack PASS); required: ci green on frozen sha | (this commit) | PREFLIGHT-78631a90.md |
 | Service-account correction built: ar79/service-role 4175056f (migration 20270130100000, DO assert, ARC-C102/C405 pins, HSR-01..03 with plants) | MET in code; no finding; my_cycle_state reading corrected (drop+create, default privileges); required: PR, ci + journeys green on frozen sha | (this commit) | HARDENING-SERVICE-ROLE-SWEEP.md |
