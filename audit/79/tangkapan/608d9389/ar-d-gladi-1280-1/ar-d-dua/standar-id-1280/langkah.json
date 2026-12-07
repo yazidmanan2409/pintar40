@@ -1,0 +1,35 @@
+{
+  "perjalanan": "ar-d-dua",
+  "nama": "AR-D · keputusan menunggu di dua asesmen",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: keputusan menunggu guru di dua asesmen (sintetis)"
+  ],
+  "mulai": "2026-12-07T04:47:14.143Z",
+  "langkah": [
+    {
+      "id": "TWO",
+      "judul": "8A's teacher, decisions waiting in two assessments: the anchor, the markers and each row's «Siapa»",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-two-berjalan",
+        "02-two-siapa"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "Pemetaan Awal — Persamaan Linear Satu Variabel · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 2/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid 1 menunggu keputusan Anda Berjalan | Uji Penguasaan — Persamaan Linear Satu Variabel · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid 1 menunggu keputusan Anda Berjalan | Pemetaan Awal — Statistika Dasar · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan | Uji Penguasaan — Statistika Dasar · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan",
+        "jangkar": "{\"atas_judul\":121,\"bawah_judul\":139,\"bawah_header\":0,\"tinggi_layar\":900}",
+        "siapa": "[{\"href\":\"/mengajar/7c4a295c-40ef-4a03-9e71-6aad4c9a12b0/siapa?penugasan=683d5e72-0885-43e7-8b59-cb8b90a1e32c\",\"nama_tampil\":[],\"ke_siapa\":true},{\"href\":\"/mengajar/7c4a295c-40ef-4a03-9e71-6aad4c9a12b0/siapa?penugasan=69567039-e94a-44f5-b798-4980dbd95415\",\"nama_tampil\":[],\"ke_siapa\":true}]"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 10090
+    }
+  ],
+  "selesai": "2026-12-07T04:47:24.233Z",
+  "sampai_akhir": true
+}

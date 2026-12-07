@@ -1,0 +1,35 @@
+{
+  "perjalanan": "ar-d-dua",
+  "nama": "AR-D · keputusan menunggu di dua asesmen",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: keputusan menunggu guru di dua asesmen (sintetis)"
+  ],
+  "mulai": "2026-12-07T05:21:04.472Z",
+  "langkah": [
+    {
+      "id": "TWO",
+      "judul": "8A's teacher, decisions waiting in two assessments: the anchor, the markers and each row's «Siapa»",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-two-berjalan",
+        "02-two-siapa"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "Pemetaan Awal — Persamaan Linear Satu Variabel · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 2/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid 1 menunggu keputusan Anda Berjalan | Uji Penguasaan — Persamaan Linear Satu Variabel · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid 1 menunggu keputusan Anda Berjalan | Pemetaan Awal — Statistika Dasar · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan | Uji Penguasaan — Statistika Dasar · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan",
+        "jangkar": "{\"atas_judul\":72,\"bawah_judul\":90,\"bawah_header\":83,\"tinggi_layar\":640}",
+        "siapa": "[{\"href\":\"/mengajar/9945ba9c-6b97-4567-b8df-596fa7daa8d2/siapa?penugasan=1c725212-b87f-4792-889f-f9f9936594b0\",\"nama_tampil\":[\"Galih Pratama\",\"Hana Wirawan\"],\"keadaan_menunggu\":true,\"ke_siapa\":true},{\"href\":\"/mengajar/9945ba9c-6b97-4567-b8df-596fa7daa8d2/siapa?penugasan=4ec4d752-98a6-4782-9a17-48e144fcc46d\",\"nama_tampil\":[\"Galih Pratama\",\"Hana Wirawan\"],\"keadaan_menunggu\":true,\"ke_siapa\":true}]"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 24674
+    }
+  ],
+  "selesai": "2026-12-07T05:21:29.146Z",
+  "sampai_akhir": true
+}

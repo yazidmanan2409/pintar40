@@ -1,0 +1,33 @@
+{
+  "perjalanan": "ar-d-ditahan-tutup",
+  "nama": "AR-D · pengerjaan ditahan, jendela tertutup",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: pengerjaan ditahan pada penugasan yang jendelanya sudah tertutup (sintetis)"
+  ],
+  "mulai": "2026-12-07T05:20:01.958Z",
+  "langkah": [
+    {
+      "id": "MT",
+      "judul": "the teacher of 8A: Galih's held sitting on a closed assignment, counted and listed under «Sedang berjalan»",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-mt-beranda",
+        "02-mt-berjalan"
+      ],
+      "amatan": [],
+      "data": {
+        "words": "SMP Sintetis Cendekia / TA 2026/2027 SENIN, 7 DES 2026 Selamat siang, Dimas Saputra Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. MENUNGGU ANDA 1 pengerjaan ditahan, menunggu keputusan Anda KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8A Matematika 6 murid SEDANG BERJALAN Uji Penguasaan — Persamaan Linear Satu Variabel · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Senin, 7 Des 2026 1 menunggu keputusan Anda Ditahan · menunggu keputusan Anda Pemetaan Awal — Persamaan Linear Satu Variabel · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 Jun 2027 2/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid Berjalan Pemetaan Awal — Statistika Dasar · 8A dibuka Minggu, 6 Des 2026 jadwal ditutup Sabtu, 5 J"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5039
+    }
+  ],
+  "selesai": "2026-12-07T05:20:06.997Z",
+  "sampai_akhir": true
+}

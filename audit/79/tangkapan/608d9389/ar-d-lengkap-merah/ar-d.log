@@ -1,0 +1,50 @@
+SAMPAI       ar-d 1280 D0   the teacher of 8A signs in, nothing waiting
+SAMPAI       ar-d 1280 M0   the teacher's home with nothing waiting: only the empty line
+SAMPAI       ar-d 1280 R2-beranda R-2 on /mengajar: each running assessment named once, every date labelled
+SAMPAI       ar-d 1280 R2-kelas R-2 on /mengajar/2c668d49-8b78-4032-b597-fd8bd7bc8a1c: each running assessment named once, every date labelled
+SAMPAI       ar-d 1280 R2-kartu R-2 on the class card and its rows: no fraction or action on the card; each row its own action
+SAMPAI       ar-d 1280 M7   L-83: Dimas's W12 draft package, its head in «Perlu tindakan», names its next step
+SAMPAI       ar-d 1280 D9   sign out
+SAMPAI       ar-d-menunggu 1280 M1   the teacher of 8A: Galih's continue request in «Menunggu Anda», first, and no empty line
+SAMPAI       ar-d-menunggu 1280 M2   the approver on /pimpinan: the retake request and the key correction, counted together
+SAMPAI       ar-d-menunggu 1280 M3   the second person on Studio's home and in the queue
+SAMPAI       ar-d-menunggu 1280 M4   the proposer: nothing waits for her own confirmation
+SAMPAI       ar-d-menunggu 1280 M6   the teacher who only requested the retake: no retake row on /mengajar
+SAMPAI       ar-d-ditahan 1280 M5   the teacher of 8A: Galih's held sitting in «Menunggu Anda», first, and no empty line
+SAMPAI       ar-d-ditahan-tutup 1280 MT   the teacher of 8A: Galih's held sitting on a closed assignment, counted and listed under «Sedang berjalan»
+SAMPAI       ar-d-dua 1280 TWO  8A's teacher, decisions waiting in two assessments: the anchor, the markers and each row's «Siapa»
+SAMPAI       ar-d-integritas 1280 MF   the reviewer: one integrity note counted, no learner named; the teacher sees none
+SAMPAI       ar-d 390 D0   the teacher of 8A signs in, nothing waiting
+SAMPAI       ar-d 390 M0   the teacher's home with nothing waiting: only the empty line
+SAMPAI       ar-d 390 R2-beranda R-2 on /mengajar: each running assessment named once, every date labelled
+SAMPAI       ar-d 390 R2-kelas R-2 on /mengajar/346dd0b5-50d8-4ae6-bd90-666a4243036a: each running assessment named once, every date labelled
+SAMPAI       ar-d 390 R2-kartu R-2 on the class card and its rows: no fraction or action on the card; each row its own action
+SAMPAI       ar-d 390 M7   L-83: Dimas's W12 draft package, its head in «Perlu tindakan», names its next step
+SAMPAI       ar-d 390 D9   sign out
+SAMPAI       ar-d-menunggu 390 M1   the teacher of 8A: Galih's continue request in «Menunggu Anda», first, and no empty line
+SAMPAI       ar-d-menunggu 390 M2   the approver on /pimpinan: the retake request and the key correction, counted together
+SAMPAI       ar-d-menunggu 390 M3   the second person on Studio's home and in the queue
+SAMPAI       ar-d-menunggu 390 M4   the proposer: nothing waits for her own confirmation
+SAMPAI       ar-d-menunggu 390 M6   the teacher who only requested the retake: no retake row on /mengajar
+SAMPAI       ar-d-ditahan 390 M5   the teacher of 8A: Galih's held sitting in «Menunggu Anda», first, and no empty line
+SAMPAI       ar-d-ditahan-tutup 390 MT   the teacher of 8A: Galih's held sitting on a closed assignment, counted and listed under «Sedang berjalan»
+SAMPAI       ar-d-dua 390 TWO  8A's teacher, decisions waiting in two assessments: the anchor, the markers and each row's «Siapa»
+SAMPAI       ar-d-integritas 390 MF   the reviewer: one integrity note counted, no learner named; the teacher sees none
+SAMPAI       ar-d 320 D0   the teacher of 8A signs in, nothing waiting
+SAMPAI       ar-d 320 M0   the teacher's home with nothing waiting: only the empty line
+SAMPAI       ar-d 320 R2-beranda R-2 on /mengajar: each running assessment named once, every date labelled
+SAMPAI       ar-d 320 R2-kelas R-2 on /mengajar/2d8e8231-f2a7-43a3-b014-fbcf840b5375: each running assessment named once, every date labelled
+SAMPAI       ar-d 320 R2-kartu R-2 on the class card and its rows: no fraction or action on the card; each row its own action
+SAMPAI       ar-d 320 M7   L-83: Dimas's W12 draft package, its head in «Perlu tindakan», names its next step
+SAMPAI       ar-d 320 D9   sign out
+SAMPAI       ar-d-menunggu 320 M1   the teacher of 8A: Galih's continue request in «Menunggu Anda», first, and no empty line
+SAMPAI       ar-d-menunggu 320 M2   the approver on /pimpinan: the retake request and the key correction, counted together
+SAMPAI       ar-d-menunggu 320 M3   the second person on Studio's home and in the queue
+SAMPAI       ar-d-menunggu 320 M4   the proposer: nothing waits for her own confirmation
+SAMPAI       ar-d-menunggu 320 M6   the teacher who only requested the retake: no retake row on /mengajar
+SAMPAI       ar-d-ditahan 320 M5   the teacher of 8A: Galih's held sitting in «Menunggu Anda», first, and no empty line
+SAMPAI       ar-d-ditahan-tutup 320 MT   the teacher of 8A: Galih's held sitting on a closed assignment, counted and listed under «Sedang berjalan»
+SAMPAI       ar-d-dua 320 TWO  8A's teacher, decisions waiting in two assessments: the anchor, the markers and each row's «Siapa»
+SAMPAI       ar-d-integritas 320 MF   the reviewer: one integrity note counted, no learner named; the teacher sees none
+ar-d: 1 red assertion(s)
+AR-D walk: FAILED (1 assertion(s) MERAH)
