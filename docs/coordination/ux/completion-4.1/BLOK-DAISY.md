@@ -32,7 +32,7 @@
 | **Square with a number** | One question (Studio), with its own state | The state is a word as well as a mark («ada catatan Anda») | Each square is a control named «Soal 3, ada catatan Anda»; ≥44 px |
 | **Dot** | One learner (a teacher's view) | «26 dari 28 sudah mengumpulkan» | The row's sentence is the name; the dots are decorative; never named |
 
-- **Rule:** *a number inside a square = one question; no number = a tally.* One dot is always one learner; above the threshold (12) a thin bar with its threshold mark replaces dots. Never dots on a leader's page.
+- **Rule:** *a number inside a square = one question; no number = a tally.* One dot is always one learner; on a phone, above 12 dots in a row a thin bar with its threshold mark replaces them (at 1280 the dots stay, as Pete's sheet draws them). Never dots on a leader's page.
 - **Colour:** fill is reserved for «answered correctly» (the learner's result) and for «has submitted» (the dot). It carries no judgement of a person.
 - **Never:** Sharon's line (position and band only, class minimum, never named) comes via her.
 

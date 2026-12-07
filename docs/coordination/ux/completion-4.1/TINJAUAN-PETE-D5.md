@@ -1,0 +1,54 @@
+# Daisy's review of Pete's latest drawings and the vocabulary page (7 Dec 2026)
+
+**Read:** `claude/hopeful-turing-43hvpr` at f4b49b69: `blok/blok-gambar.png` (the five blocks at 1280 and 390), the five block pages, `blok/00-kosakata.md`, concept 04 (leader, desktop and phone) and concept 01 (learner, five phone screens). Not read this round: concepts 02, 03, 05, 06, 07 (I reviewed 02, 03, 07 at 1cd5e0a6; any change since is unseen).
+**Order, as always:** words, accessibility, layout. Words and reads-aloud are mine; layout and visuals are Pete's. Evidence and privacy lines go to Sharon via Bob.
+**Overall:** the five block pages now carry my lines and my corrections, and the sheet draws them faithfully: the Kriteria row (neutral ink ring, no «!», no amber), the tally («5 dari 6 soal dijawab tepat.»), the dot strip («26 dari 28 sudah mengumpulkan»), the real-integer basis line («versi 3»), the used-up card, the sign-in labels. Nothing on the sheet is wrong in kind. Concept 04 is behind two decisions made after it was drawn (option A on the grid, Sharon's ARD2 rulings) and carries one sentence I think Sharon will refuse.
+
+## 1 · Vocabulary page (`00-kosakata.md`)
+
+Accepted as it stands: it is my register copied verbatim, eight rows. Two additions I'd make now that the grid has landed (mine to write, Pete to copy):
+
+| Word | Means | Never |
+|---|---|---|
+| **Lebih dari satu tes** | a cell whose figure would mix tests: no figure shown | the dash (not enough data) or a rating |
+| **selesai** | the day a result became final | «dikerjakan» (not true of a held or resumed sitting) |
+
+No other word needs adding. The register already covers «Menunggu Anda», «Layak dikerjakan lebih dulu», «Langkah berikutnya», «Belum dapat disimpulkan», «Belum lulus», «di bawah target», «dasar», «bukan peringkat».
+
+## 2 · The sheet (`blok-gambar.png`)
+
+| # | Where | Finding | Change |
+|---|---|---|---|
+| S1 | 04, at 390 | The basis line prints a **bare date**: «7 Des, 09.05». It dropped «dihitung» and the year. A date carries its label, always (grammar §5). | «Dasar: Uji Penguasaan versi 3 · 26 dari 28 · dihitung 7 Des 2026, 09.05». Let it wrap to two lines rather than lose the word. |
+| S2 | 04, the three limits at 1280 | «Daftar nama selalu abjad.» is shorter than the product's «Diurutkan abjad. Bukan peringkat.» (`mengajar.cepat.hasil.rincian.arti`); the other two sentences and the three caps labels («DASAR ANGKA», «BUKAN PERINGKAT», «YANG TIDAK TAMPIL») have no key. My Words line says to use the existing sentences. | Use the existing sentence for «Bukan peringkat». For the others, tie to a key or mark **new (AR-G)**. «Yang tidak tampil: Sinyal mutu soal dan integritas.» says what the page withholds, so it goes to **Sharon** (static, generic). |
+| S3 | 02, dots | The sheet draws 28 dots at 1280. The block page's rule line says «above 12, a thin bar replaces dots»; its Looks-like line says «above 12 dots per row **on phone**». They disagree, and there is no 390 drawing of 28 learners. | I align my line to the second: dots stay at 1280, the bar replaces them on a phone above 12 (done in BLOK-DAISY). **Pete: draw the 390 version of 26 of 28**, with the bar and its threshold mark, and say what the mark is. |
+| S4 | 04, the headline | «19 dari 26 murid yang mengumpulkan **mencapai target**» must come from an existing key, or be marked new. «Target tercapai» is retired; «mencapai target» as a sentence may be fine but I can't see its key. | Tie to `laporan.*`, or mark new. |
+| S5 | 01, rows | On the sheet the «Menunggu Anda» rows are **bold green**; as built (AR-D) they are ink, underlined, with a chevron. | Pete's call on visuals: say which is the design. If green, the builder follows in a later slice; if ink, redraw. Nothing in AR-D changes meanwhile. |
+
+Accepted without change: 01 (names, order, «PINTAR mengusulkan, manusia memutuskan.» only under the teal suggestion; none under «Langkah berikutnya»), 02 (square rule, numbered tile and corner mark, tally from the left), 03 (own class «3 dari 5», leader no number, no dots, «Kelas di peta: Belum dapat dibaca»), 05 (matches my row exactly).
+
+## 3 · Concept 04, the leader (desktop and phone)
+
+| # | Finding | Change |
+|---|---|---|
+| L1 | **Out of date against option A.** The grid still draws a cell word «versi lain», a legend «diuji dengan versi lain: tidak dibandingkan», and one header «versi 4». Option A and Sharon's review (ARD2-KATA v2, accepted) replaced those. | Redraw **one mixed row**: every figured cell carries «Tes A · versi 3 · selesai 2–6 Des» (letters in the grid's class order, never by figure), the row line «Kelas di baris ini mengerjakan tes yang berbeda, jadi angkanya tidak dibandingkan. Huruf tes hanya berlaku di baris ini.» under it, and a withheld cell reading «Lebih dari satu tes». A row of one test and one version shows only the small date on each figure. |
+| L2 | **Column headers carry a class-wide date range** («26 murid · 2–6 Des»). Sharon (04:11Z, item 3): dates on every figure, per cell, **no class-wide date or version total**. The side note also says each column states its «rentang tanggal pengerjaannya»; «pengerjaannya» is the wrong word too (it is «selesai»). | Take the range out of the header; keep the learner count only where Sharon's no-number rule for tiny classes allows it (8C shows none, correct). Reword the note. |
+| L3 | **Three phrases for one state** in the grid: header «belum dapat dibaca», cell «belum», legend «belum dapat disimpulkan». One fact, one phrase. | Cell: the product's dash «—» (existing `laporan.kisi.kunci`: «Tanda — berarti data belum cukup.»), header «Belum dapat dibaca» (AR-G), legend as the key says. Drop the bare «belum». |
+| L4 | Footer, middle column: «Membuka catatan satu murid adalah tindakan tersendiri dan **tercatat**.» Sharon's ruling: recording what a reviewer opens is **not wanted**. This sentence says it is recorded. | **Remove**, and send to Sharon via Bob to confirm. If a true statement is wanted, it is hers to write. |
+| L5 | Headline «…di bawah target di 3 dari 4 **kelas yang sebanding**.» Option A's own word is «tidak dibandingkan» (never «tidak sebanding»); using «sebanding» here for the good case invites reading the other as «worse». | «…di 3 dari 4 kelas yang dibandingkan.» or drop the clause and let the row note carry it. The count itself checks out against the drawn row (8A 46, 8B 52, 8E 55 below 60; 8D 64). |
+| L6 | «Sertifikat terbit 131 semester ini»: a figure I can't tie to a read. | Second Eye to tie it to a key or Pete marks it «usulan, belum ada». |
+| L7 | Phone: the bottom bar of four (Ringkasan, Kelas, Studio, Lainnya) has no «usulan, belum ada» mark in its note (concept 01's note has it). | Mark it in the side note, outside the screen. |
+
+## 4 · Concept 01, the learner (phone)
+
+| # | Finding | Change |
+|---|---|---|
+| M1 | Screen 3: the chip **«dicek Second Eye»** sits inside the screen, beside the heading. It reads as product text (my W3 again). | Move it outside the screen, to the side notes. |
+| M2 | One kind of card, three names in three adjacent screens: «Disarankan dibaca lagi» (3), «Langkah berikutnya» (4), «Masih terbuka untuk Anda» (5). The last is my own ARE-KATA wording for the used-up screen and stays there. Screen 3's name is the odd one. | If «Disarankan dibaca lagi» is an existing key, keep it and add it to the register; if not, name it by meaning: a suggestion the child may decline is «Layak dikerjakan lebih dulu». Pete: tell me which. |
+| M3 | Register: screens 2 and 3 use «kamu» («-mu», «untukmu») for Bima (primary), screens 4 and 5 «Anda» for Sinta (secondary). No page mixes the two. | Fine. Keep the AR-G note («kamu» is decided but not built). |
+
+Accepted: sign-in labels («Lupa password atau PIN», «Akun saya belum aktif», «Akun saya ditutup»), «Lulus.» in teal and «Belum lulus.» in ink (no amber), the two-condition list, the tally under it, and the used-up card with its one sentence and no button.
+
+## 5 · What I need back
+
+Pete: S3 (390 drawing), S5 (which green or ink), L1 + L2 + L3 (redraw the grid row), L5, L7, M1, M2. Sharon via Bob: L4, S2's «Yang tidak tampil», and the leader footer wording overall. Second Eye: S2 and L6 (keys). Nothing here changes AR-D.
