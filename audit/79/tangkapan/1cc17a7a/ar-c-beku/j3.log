@@ -1,0 +1,26 @@
+SAMPAI       j3 1280 L1   the learner: «Belum lulus.», the gate's reason, «Pelajari lagi»
+SAMPAI       j3 1280 L2   the teacher: the gate on Sinta's page, and «Minta membaca lagi»
+SAMPAI       j3 1280 L3   the teacher requests a retake
+SAMPAI       j3 1280 L4   the approver: the request's row, then «Setujui»
+SAMPAI       j3 1280 L5   while the retake is open: the learner's and the teacher's lines
+SAMPAI       j3 1280 L6   the retake resumed: the teacher's permission (signed in again), then finished: «Lulus.», and the certificate :: learner: Lulus.; certificate: ISSUED
+AR-C 1280: semua HIJAU (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j3/j3/standar-id-1280/ar-c.jsonl)
+SAMPAI       j3 390 L1   the learner: «Belum lulus.», the gate's reason, «Pelajari lagi»
+SAMPAI       j3 390 L2   the teacher: the gate on Sinta's page, and «Minta membaca lagi»
+SAMPAI       j3 390 L3   the teacher requests a retake
+SAMPAI       j3 390 L4   the approver: the request's row, then «Setujui»
+SAMPAI       j3 390 L5   while the retake is open: the learner's and the teacher's lines
+SAMPAI       j3 390 L6   the retake resumed: the teacher's permission (signed in again), then finished: «Lulus.», and the certificate :: learner: Lulus.; certificate: ISSUED
+AR-C 390: semua HIJAU (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j3/j3/standar-id-390/ar-c.jsonl)
+SAMPAI       j3 320 L1   the learner: «Belum lulus.», the gate's reason, «Pelajari lagi»
+SAMPAI       j3 320 L2   the teacher: the gate on Sinta's page, and «Minta membaca lagi»
+SAMPAI       j3 320 L3   the teacher requests a retake
+SAMPAI       j3 320 L4   the approver: the request's row, then «Setujui»
+SAMPAI       j3 320 L5   while the retake is open: the learner's and the teacher's lines
+SAMPAI       j3 320 L6   the retake resumed: the teacher's permission (signed in again), then finished: «Lulus.», and the certificate :: learner: Lulus.; certificate: ISSUED
+AR-C 320: semua HIJAU (/tmp/claude-0/-home-user-pintar40/143cb1cf-ae31-5d1e-a43a-66a94f04443e/scratchpad/beku/j3/j3/standar-id-320/ar-c.jsonl)
+SAMPAI AKHIR  standar/id/1280  Sinta · Bambang · Made  [bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)]  L1:SAMPAI L2:SAMPAI L3:SAMPAI L4:SAMPAI L5:SAMPAI L6:SAMPAI
+SAMPAI AKHIR  standar/id/390  Sinta · Bambang · Made  [bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)]  L1:SAMPAI L2:SAMPAI L3:SAMPAI L4:SAMPAI L5:SAMPAI L6:SAMPAI
+SAMPAI AKHIR  standar/id/320  Sinta · Bambang · Made  [bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)]  L1:SAMPAI L2:SAMPAI L3:SAMPAI L4:SAMPAI L5:SAMPAI L6:SAMPAI
+j3: every walk reached its last screen
+J3 with AR-C (freeze walk): ACCEPTED

@@ -1,0 +1,34 @@
+{
+  "perjalanan": "j4-arc-akhir",
+  "nama": "Galih · guru 8A",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [],
+  "mulai": "2026-12-07T00:58:27.803Z",
+  "langkah": [
+    {
+      "id": "A1",
+      "judul": "the teacher ends it, scored; Galih's result page says how and when",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-guru-akhiri-pilih",
+        "02-guru-akhiri-tanya",
+        "03-guru-diakhiri"
+      ],
+      "amatan": [],
+      "data": {
+        "end_question": "(no dialog)",
+        "end_words": "✓Sesi Galih Pratama diakhiri. Jawaban yang ada dinilai.",
+        "sittings_after_end": "FINALIZED answered 2 result 0.3333",
+        "AR-C C6 ended": true
+      },
+      "tab": 44,
+      "url": "/",
+      "ms": 41220
+    }
+  ],
+  "selesai": "2026-12-07T00:59:09.023Z",
+  "sampai_akhir": true
+}

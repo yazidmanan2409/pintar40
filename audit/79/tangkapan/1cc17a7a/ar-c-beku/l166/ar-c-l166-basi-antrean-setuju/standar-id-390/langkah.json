@@ -1,0 +1,33 @@
+{
+  "perjalanan": "ar-c-l166-basi-antrean-setuju",
+  "nama": "AR-C L-166 · L6 antrean basi (setuju)",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: permintaan menunggu; murid lulus (koreksi kunci) saat antrean terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-07T01:15:03.437Z",
+  "langkah": [
+    {
+      "id": "L6-setuju",
+      "judul": "the approver's queue open; she passes meanwhile; «Setujui» pressed: the passed-in-force sentence",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-l6-setuju-sebelum",
+        "02-l6-setuju-sesudah"
+      ],
+      "amatan": [],
+      "data": {
+        "words_after": "Matematika (dunia audit) PIMPINAN Apa yang menunggu Anda Yang muncul di sini memerlukan wewenang, koordinasi, atau penafsiran untuk sekolah secara keseluruhan. Selebihnya tidak muncul. Murid ini sudah lulus Uji Penguasaan ini, jadi kesempatan tambahan tidak lagi dapat diminta atau disetujui. PERMINTAAN KESEMPATAN TAMBAHAN Guru meminta satu kesempatan lagi untuk murid yang kesempatannya sudah habis. Keputusan Anda tercatat di jejak audit sekolah. Tidak ada permintaan yang menunggu. BAGIAN A KEPUTUSAN Tidak ada keputusan yang menunggu Anda. PINTAR mengusulkan, manusia memutuskan. BAGIAN B YANG DIDUKUNG BUKTI Angka bagian ini dihitung per kelas. Bukalah kelasnya di bagian Per kelas di bawah. Bagian C Penguasaan per topik Setiap sel adalah angka «Penguasaan per topik» kelas itu sendiri. Baca mendatar untuk melihat pola; baca menurun untuk melihat satu kelas. 8J (dunia) Sekarang 0 murid; perl"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 35768
+    }
+  ],
+  "selesai": "2026-12-07T01:15:39.205Z",
+  "sampai_akhir": true
+}

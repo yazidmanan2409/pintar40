@@ -1,0 +1,5 @@
+j4-arc-jam · 2026-12-07T00:52:51.527Z
+SAMPAI AKHIR  standar/id/1280  Galih · guru 8A  [keadaan fiksasi: tenggat satu pengerjaan dimajukan, lalu sudah lewat dan belum ditutup (dibuat melewati penjaga hari ini); jam perangkat digeser di halaman uji ini saja (±10 menit)]  G3a:SAMPAI G3b:SAMPAI G3c:SAMPAI
+SAMPAI AKHIR  standar/id/390  Galih · guru 8A  [keadaan fiksasi: tenggat satu pengerjaan dimajukan, lalu sudah lewat dan belum ditutup (dibuat melewati penjaga hari ini); jam perangkat digeser di halaman uji ini saja (±10 menit)]  G3a:SAMPAI G3b:SAMPAI G3c:SAMPAI
+SAMPAI AKHIR  standar/id/320  Galih · guru 8A  [keadaan fiksasi: tenggat satu pengerjaan dimajukan, lalu sudah lewat dan belum ditutup (dibuat melewati penjaga hari ini); jam perangkat digeser di halaman uji ini saja (±10 menit)]  G3a:SAMPAI G3b:SAMPAI G3c:SAMPAI
+EVERY WALK REACHED ITS LAST SCREEN

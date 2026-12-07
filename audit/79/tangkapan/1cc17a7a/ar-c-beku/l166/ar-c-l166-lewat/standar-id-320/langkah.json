@@ -1,0 +1,86 @@
+{
+  "perjalanan": "ar-c-l166-lewat",
+  "nama": "AR-C L-166 · izin tak terpakai",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi: kesempatan tambahan disetujui, murid lulus sebelum memakainya (sintetis)"
+  ],
+  "mulai": "2026-12-07T01:20:25.093Z",
+  "langkah": [
+    {
+      "id": "L4a",
+      "judul": "her teacher on «Siapa»: «Tidak lagi diperlukan …», not «disetujui», and no «minta»",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-l4a-siapa-guru"
+      ],
+      "amatan": [],
+      "data": {
+        "row": "Sinta MaharaniDikumpulkan 08.20 WIBTidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.Sudah mengumpulkan"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4631
+    },
+    {
+      "id": "L4b",
+      "judul": "the school admin: neither that line nor «minta»",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-l4b-siapa-admin"
+      ],
+      "amatan": [],
+      "data": {
+        "row": ""
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 34419
+    },
+    {
+      "id": "L4c",
+      "judul": "Sinta: the passed page on /penguasaan, nothing offered elsewhere",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-l4-beranda",
+        "04-l4-hasil",
+        "05-l4-bab",
+        "06-l4-lanjut",
+        "07-l4c-penguasaan"
+      ],
+      "amatan": [],
+      "data": {
+        "offers": {
+          "tidak_ada": [],
+          "kesempatan": {
+            "beranda": false,
+            "hasil": false,
+            "bab": false,
+            "lanjut": false
+          },
+          "dalamBatas": 0,
+          "larangan": [],
+          "beranda": 0,
+          "hasil": 0,
+          "bab": 0,
+          "lanjut": 0,
+          "lanjutTawaran": 0,
+          "lanjutBelum": 0
+        },
+        "words_beranda": "BELAJAR Halo, Sinta Ini yang sedang berjalan hari ini. LANGKAH BERIKUTNYA Matematika · Persamaan Linear Satu Variabel Selesai Pemetaan Awal Peta Bacaan Personal Pelajaran Uji Penguasaan Hasil Lihat hasil Lihat semua langkah PEMBELAJARAN ANDA MATEMATIKA · KELAS 8 Persamaan Linear Satu Variabel Selesai · Lulus HASIL BELAJAR Semua bab yang sudah Anda kerjakan dalam satu halaman, dengan bagian yang perlu dipelajari lagi. Lihat hasil belajar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_hasil": "← Perjalanan belajar Anda MATEMATIKA · PERSAMAAN LINEAR SATU VARIABEL Hasil Lulus. Hasil Uji Penguasaan ini memenuhi kriteria kelulusan bab ini. 6 dari 6 soal dijawab tepat · Kesempatan ke-1 Dihitung ulang Hasil ini dihitung ulang karena penilaian soal diperbaiki. Hasil asli tetap tersimpan. Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan. Apa berikutnya → Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_bab": "← Belajar MATEMATIKA · KELAS 8 Persamaan Linear Satu Variabel Lima langkah. Pemetaan Awal Peta Bacaan Personal Pelajaran Uji Penguasaan Hasil LANGKAH ANDA SEKARANG Selesai Lihat hasil PELAJARAN PERSAMAAN LINEAR SATU VARIABEL Kalimat Terbuka dan Persamaan Mulai PERSAMAAN LINEAR SATU VARIABEL Menyelesaikan Persamaan Mulai PERSAMAAN LINEAR SATU VARIABEL Persamaan dalam Soal Cerita Mulai Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_lanjut": "← Hasil SETELAH BAB INI Apa berikutnya TIDAK ADA LAGI YANG MENUNGGU Semua yang disediakan untuk Anda sudah selesai. Materi baru, jika ada, akan muncul di halaman Belajar. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 11850
+    }
+  ],
+  "selesai": "2026-12-07T01:21:15.993Z",
+  "sampai_akhir": true
+}
