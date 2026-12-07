@@ -1214,3 +1214,15 @@ The owner confirmed that `pintar` (sknixmwkynzmrgbxzrvb) is an old development p
 
   The only permitted mismatch is Sharon's recorded administrator-who-teaches limit.
 - **Third project:** the owner confirmed `pintar` is an old development project with no real data (261ebac5).
+
+### 7 Dec 04:19Z: Owner decision: school-level figures included in AR-D2
+
+The owner decided that **calc_institution_competency_outcomes is included in AR-D2**: the same evidence-integrity rule at class and school level, in the one migration.
+
+Safeguards agreed by the owner:
+- pooling across classes remains legitimate;
+- pooling different tests into one percentage is prohibited;
+- privacy suppression takes precedence over every other disclosure;
+- ambiguous topic codes never establish equivalence.
+
+In the owner's words, this is «the completion of AR-D2's existing purpose, not a scope expansion into 4.5». It is subject to Sharon's review. Daisy adds a line for KomposisiSekolah, with an executed render. The build starts after AR-D merges.
