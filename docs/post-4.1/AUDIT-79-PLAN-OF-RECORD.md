@@ -1709,3 +1709,18 @@ Full pace resumes on the owner's morning.
   - the CLAUDE.md clarification PR is prepared for Sharon's review and the owner's merge (never delegated);
   - all six sessions, including the gap-2 test drive, are notified.
 - **PR #56:** the owner confirms it continues through normal review without delaying Audit 79. The distinction between the approved experience rules and the draft design grammar (BLOK-DAISY and docs/design/ux-elevate are PROPOSAL) stays explicit through review and merge.
+
+### 7 Dec 10:35Z: The first full local `npm run preflight`: PASS (Z-UX, on 78631a90)
+
+- **Run:** 09:13–10:29Z, in a detached worktree after a clean npm ci, on a stack raised by siap.sh 42e4c2c8 (C2/C3, Sharon MET a39101d3).
+- **Result:** «preflight: PASS», exit 0. All 12 steps ran and passed, with no FAIL and no INFRA:
+  - lint, typecheck, build-identity, build, scan, baseline, forward-only;
+  - migrations: the forced reset, history 323 = repository;
+  - upgrade: VACUOUS, since no migration changed;
+  - suite: 1633 passed, 0 failed, 0 skipped, 1 justified local skip;
+  - plants;
+  - redcase: 11 of 11.
+  - Heartbeat: 43 READY and 2 RESET beats, none lost.
+- **Evidence:** claude/audit-79-world 58bb9257, audit/79/preflight/78631a90.md and SUMMARY.
+- **Stated limit:** the upgrade step's real path (the previous schema, then the new migration) has not been walked yet. AR-D2's migration will be its first real walk.
+- **What it shows:** the whole ci job set reproduces locally in about 76 minutes, before ci is spent. This is the release-reliability gain the owner named.
