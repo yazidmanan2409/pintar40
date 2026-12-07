@@ -1389,6 +1389,11 @@ select p.proname,
 - **D322-1 on this screen:** the approver in the capture is the head of school (DEAN), who holds CAN_VIEW_LEARNER_RESULT (20260924100000:153), so the pass sentence is correct for them. **These cases don't show the generic refusal for a reader without that capability.** That case is covered by ARC-L1664 (D322-1) and the walk's L3-admin and L4-admin, so there's no gap.
 - **Status:** accepted as evidence, **local, not counted.** Row 7's counted verdict still needs the API journeys on 1cc17a7a (BD11 included) and ci green.
 
+## Row 7: L1 on the current head (audit-79-world bae47513) read (2026-12-07 ~00:10Z)
+- **GREEN locally on 1cc17a7a, 15/15 at 1280, 390 and 320.** The app was stamped 1cc17a7a inside the run's own gate. **F1 is fixed on screen:** no amber verdict card under the in-limit offer on /lanjut, and its plant still turns the check red.
+- **L5 and L6 were not re-run on 1cc17a7a.** That's accepted: the product diff from 089831a8 to 1cc17a7a is the one `lanjut` guard, which doesn't touch the «Atur» or queue paths.
+- **Local, not counted.** Row 7's counted verdict still needs the API journeys (BD11 included) and ci green on 1cc17a7a.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
