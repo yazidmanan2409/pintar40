@@ -203,8 +203,8 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 4. **A full local `npm run preflight` before the push,** with its last line quoted with the head (ACTIVE-GOVERNANCE §4).
 5. **One frozen batch in flight.** The next unit may be built in parallel, only on disjoint files, and is frozen only after the previous one merges. Main then moves only between batches, never under one.
 6. **Verification in proportion** (revised 19:00Z with Z-UX's input on walk cost):
-   - **Walked:** units that change what a person reads or does on a screen: E2, E4a–c, E5, E6, E7, F1–F2c, H1–H4. Each walked unit is a step, with its own id and plant, in ONE walk script per AR. The batch's walk runs only its own steps; the rest stay as regression.
-   - **Tests plus captures** (Daisy reads the PNGs and the words_* records): E1, E3 and G1–G6.
+   - **Walked:** units that change what a person reads or does on a screen: E2 (the validation mark's approval screen), E3, E4a–c, E5, E6, E7, F1–F2c, H1–H4. Each walked unit is a step, with its own id and plant, in ONE walk script per AR. The batch's walk runs only its own steps; the rest stay as regression.
+   - **Tests plus captures** (Daisy reads the PNGs and the words_* records): E1 and G1–G6.
    - **Fixtures:** one shared «roles and surfaces» world (ar-e-kisi: an admin, a last admin, a transfer pair, a wrong-key case), built once before E4a and reused by F and H. A step that changes data (E6, E7) runs last, on a fresh load.
    - **Acceptance is unchanged:** each walked batch gets ID and EN at 1280, 390 and 320 for its OWN steps, on its frozen sha. A rehearsal (one language, one width) is never a verdict.
    - **Capacity:** one walk at a time; about 4 walked batches a day.
