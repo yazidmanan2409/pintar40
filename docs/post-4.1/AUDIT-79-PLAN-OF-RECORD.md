@@ -1086,3 +1086,4 @@ Bob paces the work. The usage allowance is shared by every session.
   - **Workflow PR:** proceed. Bob opened **PR #52** (https://github.com/yazidmanan2409/pintar40/pull/52, base claude/audit-79-world, head 39f55912, the push trigger removed; YAML triggers = [workflow_dispatch]). Sharon reviews; the owner gives the merge word.
   - **Hardening:** supported as a separate, focused correction if Sharon establishes the access is unnecessary and its removal preserves legitimate functionality; right after AR-D merges.
   - **Pete's learner-state finding:** investigate promptly (with Daisy).
+- **02:38Z: Sharon: AR-D R-1 fixed at 99b77fe8** (migration sha unchanged, ea211a4f…). **MET in code**; the only condition left is ci green on the frozen sha. Still to land before «settled»: the owner's route links (Sharon checks the routing on her direct line), L1F4-K05's root cause, Z-UX's green walk and Daisy's captures.
