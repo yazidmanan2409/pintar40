@@ -107,8 +107,11 @@ export default function KartuKetiadaan({
   locale = "id",
   persona = "educator",
   jenis = "LEARNER",
+  tanpaKalimat = false,
 }: {
   entry: Envelope;
+  /** AR-D3: leave the «more than one test» line to the page (drawn once under a pair of figures). */
+  tanpaKalimat?: boolean;
   /** Optional: what to do while the figure is absent. */
   action?: string;
   locale?: Locale;
@@ -120,12 +123,21 @@ export default function KartuKetiadaan({
   const variant = variantOf(entry);
   // The envelope's own statement key wins when it carries one: the evaluator
   // knows more about why this particular figure is missing than a variant map.
-  // AR-D3: a figure withheld because the chapter was sat on more than one test says that, not «a small part» (the
-  // evaluator's statement for every withheld figure), and counts no learners
-  const banyakTes = entry.withheld?.reason === "definitions";
-  const base = s(banyakTes ? "laporan.metrik.beberapa_tes" : entry.statement_key ?? STATEMENT[variant]);
+  const base = s(entry.statement_key ?? STATEMENT[variant]);
   const muncul = kunciMuncul(entry);
   const jumlah = kalimatJumlah(entry, locale, persona, jenis);
+
+  // AR-D3: a figure withheld because a chapter stands on more than one test draws its label and that one line, and
+  // nothing else about the figure (never «a part taken by few», never a count); `tanpaKalimat` leaves the line to the
+  // page, which draws it once under a pair of tiles
+  if (entry.withheld?.reason === "definitions") {
+    return (
+      <div className="pin-metric" data-banyak-tes="">
+        {entry.label_key ? <span className="pin-ml">{labelMetrik(entry, persona, locale)}</span> : null}
+        {tanpaKalimat ? null : <span className="pin-abs">{s("laporan.kelas.banyak_tes")}</span>}
+      </div>
+    );
+  }
 
   return (
     <div className="pin-metric">

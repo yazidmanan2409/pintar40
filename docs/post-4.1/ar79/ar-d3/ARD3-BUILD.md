@@ -10,19 +10,22 @@ Branch ar79/ar-d3, from main 18e238b9. Migration 20270130120000. Bounds: the own
 | calc_class_net_gain (Kenaikan) | a pair is always a pre and a post definition, so the rule is one pre and one post definition per chapter cell; withheld whole, same reason as Pemahaman |
 | all three | restated from the latest definitions (20270111100000); ad-hoc sittings (is_ad_hoc) reach no cell; revoked from public, anon, authenticated and service_role, with a DO assert (aclexplode for PUBLIC) |
 | metric_evaluate | not restated: it already passes any withheld object through as «dilindungi» |
-| KartuKetiadaan | a 'definitions' withheld figure says «Lebih dari satu tes…» (key laporan.metrik.beberapa_tes), counts no learners |
-| KomposisiKelas | a mixed chapter row reads «Lebih dari satu tes» (AR-D2's own key kisi.tes.banyak) |
+| KartuKetiadaan, KomposisiKelas (tiada), /bukti | a 'definitions' withheld Pemahaman or Kenaikan draws its label and Daisy's class line (laporan.kelas.banyak_tes) and nothing else about the figure; on /bukti the line is drawn once under the pair |
+| KomposisiKelas chapter row | a mixed chapter reads Daisy's laporan.bab.banyak_tes |
+| KisiTopik (/pimpinan grid) | a mixed class's Kenaikan cell reads kisi.tes.banyak (+ kisi.tes.banyak_sr); the row says why once, kisi.kenaikan.banyak_alasan |
+| kenaikan_awal_akhir | not changed: it already answers nothing unless the reader's own Kenaikan is ok (M0111:1167-1170), which a mixed class no longer has (ARD3-D08) |
 
 CATALOGUE: unchanged (D-060(c)). Sample is unchanged (people who sat).
 
 ## Tests (red first; red on main, green with the migration)
-ARD3-D01..D07 (selftest/ard3-db.test.ts, a rolled-back world, plants as text replacements in the deparsed function), ARD3-A01..A03 (selftest/ard3-app.test.ts, rendered). On main 18e238b9 D01, D02, D04, D05, D06 fail on the behaviour (a mixed chapter shows a mean of 1; Pemahaman and Kenaikan draw a figure; an ad-hoc sitting joins the chapter); D03 (single test byte-identical) and D07 (grants) pass there too, as guards. The migration-count pins in experience.test.ts move to 326.
+ARD3-D01..D08 (selftest/ard3-db.test.ts, a rolled-back world, plants as text replacements in the deparsed function), ARD3-A01..A05 (selftest/ard3-app.test.ts, rendered). On main 18e238b9 D01, D02, D04, D05, D06 fail on the behaviour (a mixed chapter shows a mean of 1; Pemahaman and Kenaikan draw a figure; an ad-hoc sitting joins the chapter); D03 (single test byte-identical) and D07 (grants) pass there too, as guards. The migration-count pins in experience.test.ts move to 326.
 
 ## Open, for Sharon and the owner
-1. **Words are provisional.** laporan.metrik.beberapa_tes has my wording in AR-D2's words; Daisy owns it. I could not reach her directly.
-2. **kenaikan_awal_akhir** (the before → after pair behind Kenaikan, 20270103100000/M0111:1160-1221) is a client RPC that returns means over the same pairs and has no definitions check of its own. The page draws it only when Kenaikan is ok, so no page shows it for a mixed class; the RPC itself, called directly, still returns the means. Same root cause, AR-D2's rule, but it is a different function: I have NOT changed it. Sharon to say whether it joins AR-D3.
-3. institution.net_gain (the same pairing at school level) is the same family and is not changed either (sweep row 5).
+1. Words are Daisy's (lane-daisy a995d03a, ARD3-KATA.md, ard3-harapan.json, 3 keys), exact (ARD3-A03). Her fact questions: (1) the predicate fires only when MORE THAN ONE definition stands behind one chapter's figure; a class that sat one test per chapter, however many chapters, is unchanged (ARD3-D03 pins it byte-identical). (2) A per-chapter row can be mixed (ARD3-D01), so laporan.bab.banyak_tes stays. (3) The grid's Kenaikan row is in (ARD3-A05).
+2. institution.net_gain (the same pairing at school level) and institution.safety_gate_pass_rate are NOT changed: they join only if Sharon confirms the owner's bounds. Not built.
+3. Cross-chapter question for the owner (recorded in ARD3-SWEEP.md): Pemahaman pools every chapter, each on its own single test; it is unchanged.
 4. Staging S8 expectation: chapter figures, Pemahaman and Kenaikan are unchanged, because staging has no chapter on more than one POST_TEST definition (not verified for pre definitions; the AFTER read will show it).
+5. /bukti is a server page: the once-under-the-pair line is in its source and for Z-UX's walk; the cards it draws are tested (ARD3-A01).
 
 ## Evidence still to come
 The full preflight and the push of the final candidate wait for the safeguard PR (#59) to merge, then main merged in.

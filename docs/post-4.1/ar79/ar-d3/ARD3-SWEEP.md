@@ -33,3 +33,9 @@ Cell = the person's latest POST_TEST result per (person, chapter = plp_release_i
 2. **Beyond O1, YES:** 6 (cohort), 7-8 and T4 (readiness bands), 10 (Soal wajib), 11 (misconceptions); 12-14 and 9 are unconfirmed.
 3. **Rule gaps the owner should know:** (a) the AR-D2 guard counts definition ids, not versions; a cell with one id and two recorded versions is shown. (b) Net gain cannot use «one definition per cell»: it needs one pre and one post definition. (c) Rows 2 and 6 pool across chapters, so «one definition» would withhold every multi-chapter class; they need a rule of their own (withhold when any contributing chapter cell is mixed). (d) Ad-hoc is excluded by predicate only in 15-16; elsewhere only by mode.
 4. **Not verified:** whether staging holds any chapter with more than one POST_TEST definition (AR-D2 found none for objectives); whether item and misconception views include non-official sittings; whether the item figures have a minimum.
+
+## Bob's rulings (17:46-17:54Z) and what is built
+- Predicate: a chapter is mixed when more than one definition stands behind that one chapter's figure for the class. Class-level Pemahaman and Kenaikan (and the before→after line) are withheld when any chapter behind them is mixed. Built: rows 1-3, with row 4 following through its own gate (checked, not changed), the grid Kenaikan row and the chapter row.
+- **OPEN QUESTION FOR THE OWNER (not built):** withholding Pemahaman or the cohort figure for every class that averages DIFFERENT chapters, each on its own single test, would change what «Pemahaman» means for nearly every multi-chapter class: a new calculation rule.
+- **OPEN QUESTION FOR THE OWNER (not built):** counting recorded versions, not only definition ids, as mixed (gap a).
+- Not built, awaiting Sharon's bounds check: rows 5 (institution.net_gain) and 10 (institution.safety_gate_pass_rate). Not built, recorded for the owner: 6-9, 11-14.

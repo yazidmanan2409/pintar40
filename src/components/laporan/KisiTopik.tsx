@@ -103,7 +103,14 @@ export default function KisiTopik({ kolom, locale, huruf = "A" }: { kolom: reado
   const artiKunci = bertarget === 0 ? "laporan.kisi.arti_tanpa_target" : targetSemua ? "laporan.kisi.arti" : "laporan.kisi.arti_sebagian";
   const kunciKunci = bertarget === 0 ? "laporan.kisi.tanpa_target" : targetSemua ? "laporan.kisi.kunci" : "laporan.kisi.kunci_sebagian";
   if (ada.length === 0) return null;
-  const adaKenaikan = ada.some((k) => k.kenaikan?.status === "ok");
+  // AR-D3: a class whose Kenaikan stands on more than one test says «Lebih dari satu tes» in its cell, and the row says why once
+  const banyakKenaikan = (k: (typeof ada)[number]) => k.kenaikan?.withheld?.reason === "definitions";
+  const adaBanyakKenaikan = ada.some(banyakKenaikan);
+  const adaKenaikan = ada.some((k) => k.kenaikan?.status === "ok" || banyakKenaikan(k));
+  const selKenaikan = (k: (typeof ada)[number]) => banyakKenaikan(k)
+    ? <span data-kisi-banyak-tes=""><span aria-hidden="true">{s("kisi.tes.banyak")}</span><span className="pin-sr">{s("kisi.tes.banyak_sr")}</span></span>
+    : k.kenaikan?.status === "ok" && Number.isFinite(Number(k.kenaikan.value))
+      ? <b>{nilaiMetrik("class.net_gain", Number(k.kenaikan.value), locale)}</b> : "—";
   return (
     // #15: more classes than an A4 portrait page holds legibly print on a landscape page
     <section className="pin-lk pin-lk-kisi" aria-labelledby="pin-kisi" data-lk="kisi" data-kisi-lebar={ada.length > 6 ? "" : undefined}>
@@ -161,12 +168,12 @@ export default function KisiTopik({ kolom, locale, huruf = "A" }: { kolom: reado
                   <tr data-kisi-kenaikan="">
                     <th scope="row">{s("metrik.kenaikan.label")}</th>
                     {ada.map((k) => (
-                      <td key={k.id} className={k.kenaikan?.status === "ok" ? undefined : "pin-lk-sel-kosong"}>
-                        {k.kenaikan?.status === "ok" && Number.isFinite(Number(k.kenaikan.value))
-                          ? <b>{nilaiMetrik("class.net_gain", Number(k.kenaikan.value), locale)}</b> : "—"}
+                      <td key={k.id} className={k.kenaikan?.status === "ok" || banyakKenaikan(k) ? undefined : "pin-lk-sel-kosong"}>
+                        {selKenaikan(k)}
                       </td>
                     ))}
                   </tr>
+                  {adaBanyakKenaikan ? <tr data-kisi-kenaikan-catatan=""><td colSpan={ada.length + 1} className="pin-lk-arti">{s("kisi.kenaikan.banyak_alasan")}</td></tr> : null}
                 </tfoot>
               ) : null}
             </table>
@@ -219,13 +226,13 @@ export default function KisiTopik({ kolom, locale, huruf = "A" }: { kolom: reado
                     {ada.map((k) => (
                       <div key={k.id}>
                         <dt>{k.nama}</dt>
-                        <dd className={k.kenaikan?.status === "ok" ? undefined : "pin-lk-sel-kosong"}>
-                          {k.kenaikan?.status === "ok" && Number.isFinite(Number(k.kenaikan.value))
-                            ? <b>{nilaiMetrik("class.net_gain", Number(k.kenaikan.value), locale)}</b> : "—"}
+                        <dd className={k.kenaikan?.status === "ok" || banyakKenaikan(k) ? undefined : "pin-lk-sel-kosong"}>
+                          {selKenaikan(k)}
                         </dd>
                       </div>
                     ))}
                   </dl>
+                  {adaBanyakKenaikan ? <p className="pin-lk-arti" data-kisi-kenaikan-catatan="">{s("kisi.kenaikan.banyak_alasan")}</p> : null}
                 </li>
               ) : null}
             </ul>

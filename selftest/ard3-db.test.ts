@@ -10,6 +10,8 @@
  *             cell below the minimum is still 'subgroup'; plant: averages anyway
  *   ARD3-D05  net_gain: one pre and one post test per chapter shows; two post tests, or two pre tests, withhold; plant: averages anyway
  *   ARD3-D06  a forged ad-hoc POST_TEST definition reaches no chapter cell (all three); plant: the predicate removed
+ *   ARD3-D08  the follower kenaikan_awal_akhir answers nothing unless the reader's own Kenaikan is ok, so a mixed class gets no
+ *             before→after pair; plant: the gate taken out is seen by the same read
  *   ARD3-D07  grants: none of the three is executable by any client role, PUBLIC included
  */
 import { Checks, type SelfTest } from "./lib";
@@ -184,6 +186,21 @@ select 'R|' || pg_temp.kls(:'k', '${KENAIKAN}')::text;`;
       if (!r.ok) { c.expect(false, `the world failed: ${r.err}`); return c.verdict("-"); }
       for (const h of r.v.hak as string[]) c.expect(/:falsefalsefalsefalse$/.test(h), `a client role can execute: ${h}`);
       return c.verdict("none of the three calculators is executable by authenticated, service_role, anon or PUBLIC");
+    },
+  },
+  {
+    id: "ARD3-D08",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const gerbang = "metric_evaluate('class.net_gain', p_class, v_inst) ->> 'status'";
+      const r = dunia(`select 'R|' || jsonb_build_object('def', pg_get_functiondef('public.kenaikan_awal_akhir(uuid)'::regprocedure))::text;`);
+      if (!r.ok) { c.expect(false, `the world failed: ${r.err}`); return c.verdict("-"); }
+      const def = String(r.v.def);
+      const ada = (d: string) => d.includes(gerbang) && /is distinct from 'ok' then\s+return;/.test(d);
+      c.expect(ada(def), "kenaikan_awal_akhir no longer answers nothing unless the reader's own Kenaikan is «ok»");
+      c.expect(!ada(def.replace(gerbang, "'ok'")), "the plant (the gate taken out) is not seen by the same read: it proves nothing");
+      return c.verdict("kenaikan_awal_akhir is gated on the reader's own Kenaikan, which a mixed class no longer has (D05); the plant is seen");
     },
   },
 ];

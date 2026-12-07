@@ -85,7 +85,8 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
 
   function angka(e: ajar.Amplop | undefined, metric: string, nilai: (v: number) => string) {
     if (!e) return null;
-    if (e.status !== "ok") return <KartuKetiadaan key={metric} entry={e} locale={locale} />;
+    // AR-D3: the «more than one test» line is drawn once under the pair, not under each tile
+    if (e.status !== "ok") return <KartuKetiadaan key={metric} entry={e} locale={locale} tanpaKalimat />;
     const v = typeof e.value === "number" ? e.value : Number(e.value);
     if (!Number.isFinite(v)) return <KartuKetiadaan key={metric} entry={{ ...e, status: "unavailable" }} locale={locale} />;
     return (
@@ -176,6 +177,7 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
             {angka(paham, "class.comprehension", (v) => nilaiMetrik("class.comprehension", v, locale))}
             {angka(naik, "class.net_gain", (v) => nilaiMetrik("class.net_gain", v, locale))}
           </div>
+          {[paham, naik].some((e) => e?.withheld?.reason === "definitions") ? <p className="pin-ms" data-banyak-tes="">{s("laporan.kelas.banyak_tes")}</p> : null}
 
           {/* Mastery by part: an ORDER, not a verdict. The evaluator returns a
               number per domain; sorting them is reading what it returned, and

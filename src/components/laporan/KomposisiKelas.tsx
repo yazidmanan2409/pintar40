@@ -145,7 +145,10 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
   const leadJauh = typeof pop?.assessed === "number" && typeof pop?.placed === "number" && typeof perlu === "number";
 
   // the absence in a figure's place: what it is, how far, what makes it appear (P14; 2b) — one line when the lead says the rest
-  const tiada = (e: Envelope) => semuaTertahan ? (
+  // AR-D3: a figure withheld because a chapter stands on more than one test draws that one line and nothing else about it
+  const tiada = (e: Envelope) => e.withheld?.reason === "definitions" ? (
+    <p className="pin-lk-arti" data-lk-tiada="" data-banyak-tes="">{s("laporan.kelas.banyak_tes")}</p>
+  ) : semuaTertahan ? (
     <p className="pin-lk-arti" data-lk-tiada="">{[s(e.statement_key ?? "laporan.metrik.tidak_dikenal"), kalimatJumlah(e, locale, untuk, jenis),
       leadJauh || !kunciMuncul(e) ? null : s(kunciMuncul(e)!, untuk, locale)].filter(Boolean).join(" ")}</p>
   ) : (
@@ -383,7 +386,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                       <span className="pin-lk-nama">{b.chapter}</span>
                       <span className="pin-lk-nilai">
                         {b.withheld === "definitions"
-                          ? s("kisi.tes.banyak")
+                          ? s("laporan.bab.banyak_tes")
                           : v === null
                           ? s("laporan.bab.belum").replace("{n}", format.number(Number(b.learners ?? 0), locale)).replace("{m}", format.number(Number(b.needed ?? 0), locale))
                           // A6 (owner, 9 Nov): «below target» belongs to the figure, so a screen reader hears it beside the
