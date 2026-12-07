@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-D FINAL on bd91d359 (ci 47770446589 success incl. verdict; journeys 47773454594 success; both read from the API) | FINAL: MET in code, green on the frozen head | (this commit) | ARD-BUILD.md |
 | AR-D settled head ee51e051 (delta from 608d9389: CSS scroll-margin and focus ring, one test, build note; migration sha unchanged) | MET in code; required: ci green on ee51e051 | (this commit) | ARD-BUILD.md |
 | Block «Never» lines updated for option A (block 3 items 4–5 superseded, 5b, 5c; block 4 items 7–8) | Updated; old lines struck, not deleted | (this commit) | BLOCKS-NEVER-LINES.md |
 | Concept 04 leader footer: L4 («tercatat») and S2 («Yang tidak tampil») | L4: sentence is TRUE (audit of learner_detail.opened), KEEP with four conditions; S2: not as drawn, generic rule + proposed meaning | (this commit) | LEADER-FOOTER-RULINGS.md |

@@ -140,3 +140,17 @@ Head ee51e0510643fcd6f964078d7638889ddf9dd503 on ar79/ar-d, asked by Bob (06:56Z
   **Withdrawn (Bob 07:00Z, checked by me at ee51e051):** `FokusPanel` (src/components/FokusPanel.tsx) renders nothing; its `id` prop is the element it focuses via `document.getElementById`, so `DaftarAntrean`'s `<section id="kesempatan">` is the only element with that id. No duplicate; my reading of `page.tsx:156` as a second id was wrong. Nothing to tidy; verdict unchanged.
 
 Verdict unchanged: MET in code. Required: `ci` green on ee51e051, every job ran and succeeded, read from the API by me from the run ids Bob sends; L1F4-K05 and BOB26-K01 count only from that run. The builder's, Z-UX's and Second Eye's local results are their word. My FINAL comes after that read.
+
+---
+
+## FINAL: AR-D on bd91d359 (2026-12-07 ~08:20Z)
+
+Frozen head bd91d359ace6eda553fbd1d5d8bfc75f22fa6cca (PR #53, ar79/ar-d to main; parent ee51e051). Delta from ee51e051: `selftest/ard-menunggu-app.test.ts` only, +2 −1 (a `LEWATI` Set in place of an inline directory-name test, after run 47768009872 on ee51e051 failed «install · lint · typecheck · build» on build-identity.check.ts). No diff in `src/`, `supabase/`, `.github`, `scripts`, `audit`; migration blob sha256 ea211a4fa97a63be… unchanged since 8bd4ca79.
+
+Read from the API by me (REST), not from anyone's word:
+- **ci 47770446589** (event pull_request, attempt 1, head bd91d359): completed, **success**. All 19 jobs completed and succeeded, including baseline, proof, guard, install · lint · typecheck · build, both migrations jobs, the thirteen red cases (static and db), «selftest contract (strict, local stack)» and `verdict · green only when every job ran and succeeded`. 21 of 21 check runs on the head concluded success. L1F4-K05 and BOB26-K01 count from this run only; both sit in the db red-case jobs above, which succeeded.
+- **journeys 47773454594** (workflow_dispatch, plant none, attempt 1, head bd91d359): completed, **success**; jobs A (every role's screens in the seeded world) and B (Gladys's path from an empty production-like database) both success.
+- Not counted: ci 47768009872 (failure) and journeys 47768080435, both on ee51e051.
+- PR #53 at read: open, head bd91d359, mergeable true, mergeable_state clean. Files touched include none under `.github/workflows`, CLAUDE.md or `.claude`, so the merge is within the delegation.
+
+**FINAL: AR-D is MET in code and green on the frozen head. No condition of mine is open on AR-D.** What stays outside this verdict: production promotion of the migration (owner decision, as for every migration), and the known limit written in ARD-BUILD.md (count by authority, list by teaching appointment, pinned by ARD-D08). Next on my side after merge: AR-D2 build review and the service-account correction (HARDENING-SERVICE-ROLE-SWEEP.md).
