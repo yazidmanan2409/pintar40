@@ -1,0 +1,16 @@
+{"id":"R1-campur-keliling","titik":"/pimpinan 8V","hasil":"HIJAU","sel_8V":"Lebih dari satu tes Lebih dari satu tes. Tidak ada angka.","baris":"Menghitung keliling persegi panjang.","waktu":"2026-12-07T13:30:32.015Z"}
+{"id":"R1-campur-luas","titik":"/pimpinan 8V","hasil":"HIJAU","sel_8V":"Lebih dari satu tes Lebih dari satu tes. Tidak ada angka.","baris":"Menghitung luas persegi panjang.","waktu":"2026-12-07T13:30:32.016Z"}
+{"id":"R1-campur-tanpa-angka-gabungan","titik":"/pimpinan 8V","hasil":"HIJAU","kolom_8V":["—","—","—","—","Lebih dari satu tes Lebih dari satu tes. Tidak ada angka.","Lebih dari satu tes Lebih dari satu tes. Tidak ada angka.","","","","Lebih dari satu tes Lebih dari satu tes. Tidak ada angka."],"waktu":"2026-12-07T13:30:32.016Z"}
+{"id":"R2-versi-keliling","titik":"/pimpinan 8S 8T 8U","hasil":"HIJAU","letters_S_T_U":["A","B","C"],"versions_S_T_U":["1","2","1"],"waktu":"2026-12-07T13:30:32.016Z"}
+{"id":"R2-urutan-kolom-keliling","titik":"/pimpinan","hasil":"HIJAU","letters_in_column_order":["A","B","C"],"figures":["80%","90%","70%"],"waktu":"2026-12-07T13:30:32.016Z"}
+{"id":"R2-versi-luas","titik":"/pimpinan 8S 8T 8U","hasil":"HIJAU","letters_S_T_U":["A","B","C"],"versions_S_T_U":["1","2","1"],"waktu":"2026-12-07T13:30:32.016Z"}
+{"id":"R2-urutan-kolom-luas","titik":"/pimpinan","hasil":"HIJAU","letters_in_column_order":["A","B","C"],"figures":["80%","100%","70%"],"waktu":"2026-12-07T13:30:32.016Z"}
+{"id":"R2-catatan","titik":"/pimpinan","hasil":"MERAH","baris_catatan":0,"teks":null,"waktu":"2026-12-07T13:30:32.016Z"}
+{"id":"R2-tanpa-peringkat","titik":"/pimpinan","hasil":"HIJAU","kata_peringkat":null,"kontrol_urut":0,"kolom":["8P (dunia)","8Q (dunia)","8R (dunia)","8S (dunia)","8T (dunia)","8U (dunia)","8V (dunia)","8W (dunia)"],"waktu":"2026-12-07T13:30:32.016Z"}
+{"id":"R2-tanggal","titik":"/pimpinan","hasil":"HIJAU","angka":17,"tanpa_tanggal":[],"hari_lokal_di_database":"07/2026","waktu":"2026-12-07T13:30:32.073Z"}
+{"id":"R3-tak-tentu-baris","titik":"/pimpinan","hasil":"HIJAU","baris_tak_tentu":4,"judul":"Topik belum dapat ditentukan Hasil ini tidak digabung dengan topik lain.","waktu":"2026-12-07T13:30:32.073Z"}
+{"id":"R3-tanpa-kode","titik":"/pimpinan","hasil":"HIJAU","kode_atau_pernyataan":null,"waktu":"2026-12-07T13:30:32.073Z"}
+{"id":"R3-satu-kelas-per-baris","titik":"/pimpinan","hasil":"HIJAU","sel_terisi_per_baris":[1,1,1,1],"kolom":["8S (dunia)","8T (dunia)","8U (dunia)","8V (dunia)"],"waktu":"2026-12-07T13:30:32.073Z"}
+{"id":"R3-campur-tetap-campur","titik":"/pimpinan 8V","hasil":"HIJAU","sel_8V":["","","","Lebih dari satu tes Lebih dari satu tes. Tidak ada angka."],"waktu":"2026-12-07T13:30:32.073Z"}
+{"id":"MIN-grid-8W","titik":"/pimpinan 8W","hasil":"HIJAU","kolom_8W":"8W (dunia) Sekarang 4 murid; perlu 5.","sel":["—","—","—","—","—","—","","","",""],"waktu":"2026-12-07T13:30:32.073Z"}
+{"id":"L-pimpinan","titik":"/pimpinan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T13:30:32.076Z"}

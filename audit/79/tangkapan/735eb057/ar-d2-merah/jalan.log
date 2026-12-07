@@ -1,0 +1,27 @@
+SAMPAI       ar-d2 1280 PRE  the world holds the cases: sittings per class, definition and version, and KL-3 on two objectives
+SAMPAI       ar-d2 1280 G1   the head of department's grid «Penguasaan per topik» (/pimpinan): mixed, versions, unidentified, dates, small class
+SAMPAI       ar-d2 1280 S1   the school (dean): «Capaian kompetensi» on /pimpinan and the school report (KomposisiSekolah)
+SAMPAI       ar-d2 1280 K8V  the teacher of 8V: /mengajar/[kelas]/bukti and the class report (campur)
+SAMPAI       ar-d2 1280 K8W  the teacher of 8W: /mengajar/[kelas]/bukti and the class report (kecil)
+SAMPAI       ar-d2 1280 K8S  the teacher of 8S: /mengajar/[kelas]/bukti and the class report (satu)
+SAMPAI       ar-d2 1280 K8T  the teacher of 8T: /mengajar/[kelas]/bukti and the class report (satu)
+SAMPAI       ar-d2 1280 K8U  the teacher of 8U: /mengajar/[kelas]/bukti and the class report (satu)
+SAMPAI       ar-d2 390 PRE  the world holds the cases: sittings per class, definition and version, and KL-3 on two objectives
+SAMPAI       ar-d2 390 G1   the head of department's grid «Penguasaan per topik» (/pimpinan): mixed, versions, unidentified, dates, small class
+SAMPAI       ar-d2 390 S1   the school (dean): «Capaian kompetensi» on /pimpinan and the school report (KomposisiSekolah)
+SAMPAI       ar-d2 390 K8V  the teacher of 8V: /mengajar/[kelas]/bukti and the class report (campur)
+SAMPAI       ar-d2 390 K8W  the teacher of 8W: /mengajar/[kelas]/bukti and the class report (kecil)
+SAMPAI       ar-d2 390 K8S  the teacher of 8S: /mengajar/[kelas]/bukti and the class report (satu)
+SAMPAI       ar-d2 390 K8T  the teacher of 8T: /mengajar/[kelas]/bukti and the class report (satu)
+SAMPAI       ar-d2 390 K8U  the teacher of 8U: /mengajar/[kelas]/bukti and the class report (satu)
+SAMPAI       ar-d2 320 PRE  the world holds the cases: sittings per class, definition and version, and KL-3 on two objectives
+SAMPAI       ar-d2 320 G1   the head of department's grid «Penguasaan per topik» (/pimpinan): mixed, versions, unidentified, dates, small class
+SAMPAI       ar-d2 320 S1   the school (dean): «Capaian kompetensi» on /pimpinan and the school report (KomposisiSekolah)
+SAMPAI       ar-d2 320 K8V  the teacher of 8V: /mengajar/[kelas]/bukti and the class report (campur)
+SAMPAI       ar-d2 320 K8W  the teacher of 8W: /mengajar/[kelas]/bukti and the class report (kecil)
+SAMPAI       ar-d2 320 K8S  the teacher of 8S: /mengajar/[kelas]/bukti and the class report (satu)
+SAMPAI       ar-d2 320 K8T  the teacher of 8T: /mengajar/[kelas]/bukti and the class report (satu)
+SAMPAI       ar-d2 320 K8U  the teacher of 8U: /mengajar/[kelas]/bukti and the class report (satu)
+ar-d2: 54 red assertion(s)
+AR-D2 walk: FAILED (54 assertion(s) MERAH)
+EXIT 1

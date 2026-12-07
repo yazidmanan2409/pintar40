@@ -1,0 +1,7 @@
+{"id":"R4-sekolah-pimpinan-campur","titik":"/pimpinan (dean)","hasil":"HIJAU","baris_KL":["KL-3 Lebih dari satu tes"],"catatan":"the list shows its first eight rows only (NilaiLaporan, before AR-D2): rows beyond them are not drawn","waktu":"2026-12-07T13:31:15.304Z"}
+{"id":"R4-sekolah-pimpinan-presedensi","titik":"/pimpinan (dean)","hasil":"MERAH","baris_PB":["Menentukan beda barisan aritmetika. — · 4 murid Lebih dari satu tes / More than one test","Menentukan suku berikutnya. — · 4 murid"],"waktu":"2026-12-07T13:31:15.304Z"}
+{"id":"L-pimpinan-sekolah","titik":"/pimpinan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T13:31:15.306Z"}
+{"id":"R4-sekolah-ringkasan-campur","titik":"/dekan/ringkasan","hasil":"HIJAU","kalimat":"3 tujuan pembelajaran lain belum ditampilkan karena masing-masing diuji dengan lebih dari satu tes","n":"3","waktu":"2026-12-07T13:31:17.250Z"}
+{"id":"R4-sekolah-ringkasan-tanpa-angka","titik":"/dekan/ringkasan","hasil":"HIJAU","dibaca":null,"waktu":"2026-12-07T13:31:17.250Z"}
+{"id":"R4-sekolah-presedensi-hitungan","titik":"/dekan/ringkasan","hasil":"HIJAU","kurang_dari_10_murid":"7","diharap":"7 (the 4-learner topics count there, not as «more than one test»)","waktu":"2026-12-07T13:31:17.250Z"}
+{"id":"L-dekan-ringkasan","titik":"/dekan/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T13:31:17.252Z"}

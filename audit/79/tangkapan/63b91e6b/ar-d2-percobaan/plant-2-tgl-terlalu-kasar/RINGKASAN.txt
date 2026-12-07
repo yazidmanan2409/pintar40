@@ -1,0 +1,14 @@
+PLANT r1: red = [R1-campur-keliling R1-campur-tanpa-angka-gabungan R2-tanggal], expected [R1-campur-keliling R1-campur-tanpa-angka-gabungan]  <<< MISMATCH
+PLANT tgl: red = [R2-tanggal R2-urutan-kolom-keliling R2-versi-keliling], expected [R2-tanggal]  <<< MISMATCH
+PLANT versi: red = [R2-urutan-kolom-keliling R2-versi-keliling], expected [R2-versi-keliling]  <<< MISMATCH
+PLANT urut: red = [R2-urutan-kolom-keliling] as expected
+PLANT rank: red = [R2-tanpa-peringkat] as expected
+PLANT cat: red = [R2-catatan] as expected
+PLANT tak: red = [R3-satu-kelas-per-baris R3-tanpa-kode] as expected
+PLANT min: red = [K-kecil-K8W MIN-grid-8W] as expected
+PLANT sekolah: red = [R4-sekolah-pimpinan-campur R4-sekolah-ringkasan-tanpa-angka] as expected
+PLANT pres: red = [R4-sekolah-pimpinan-presedensi] as expected
+PLANT bukti: red = [K-bukti-K8V] as expected
+PLANT lap: red = [K-lap-K8V] as expected
+plants: 9 as expected, 3 mismatched (of 12)
+DONE 1

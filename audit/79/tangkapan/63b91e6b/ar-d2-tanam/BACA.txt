@@ -1,0 +1,8 @@
+AR-D2 walk · the PLANTS, on the frozen head ar79/ar-d2 63b91e6b (Z-UX, 7 Dec 2026, 13:2xZ-13:31Z). Not an acceptance run.
+Each run: audit/perjalanan/uji-tanam-ar-d2.sh, 1280, ID, world and fixture ard2-kisi already loaded from the head's 325 migrations
+(AUDIT_AR_D2_TANPA_MUAT), the plant writing the forbidden thing into the page IN THE TEST BROWSER ONLY (a DOM change; no product, no
+database change), only the step that reads it. RINGKASAN.txt: 12 of 12 plants turn exactly their own checks red.
+Declared cascades (the same fault read by a second check, never silent): r1 also turns R2-tanggal red (a figure planted in the mixed
+cell is also a figure with no date); versi also turns R2-urutan-kolom-keliling red (two cells with one letter break the A-B-C order).
+Two earlier attempts are kept in ../ar-d2-percobaan: attempt 1 and 2 stopped (a JavaScript Set does not cross into the browser: the
+harness's fault, VOID), attempt 3 had imprecise plants (tgl removed the label with the date); neither is evidence of a rule.

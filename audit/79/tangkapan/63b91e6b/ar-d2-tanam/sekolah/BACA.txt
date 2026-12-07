@@ -1,0 +1,15 @@
+EVIDENCE PACKAGE · AR-D2 walk
+Run validity: FAILED (2 assertion(s) MERAH)
+Product commit: 63b91e6b6924dd00f66ad1031b4669325d5681b4 (siap.sh --app READY: siap: disk ok (48.6G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270130110000); siap: app ok (pid 23668 from /home/user/ard2, stamped 63b91e6b6924); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/tanam/sekolah); READY; last migration after load -)
+Script commit: 9473cfa37a7a523f33e8cd80ab116a0596c3ab8e
+Run: 2026-12-07T13:30:56.515Z to 2026-12-07T13:31:07.054Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: ar79/ar-d2: 63b91e6b6924dd00f66ad1031b4669325d5681b4 at the start (2026-12-07T13:30:57.718Z), 63b91e6b6924dd00f66ad1031b4669325d5681b4 at the end (2026-12-07T13:31:06.783Z); asked 63b91e6b6924dd00f66ad1031b4669325d5681b4: SAME
+Steps: 1 REACHED, 0 STOPPED. Assertions: 5 HIJAU, 2 MERAH (1 file(s) ar-d2.jsonl).
+Visible text: 2 words_* record(s) in langkah.json. Screens: 2 PNG(s).
+Stated limit: every sitting is finished at load time, so every date is the load day: the school's local day at a midnight crossing is asserted at unit level only (ARD2 test 2c), here the day is checked against the database's local day; one school only (the bootstrap tenant); the cell rule's exact numbers (letters, versions, dates) are asserted for the three single-test classes 8S, 8T, 8U and the mixed 8V, the 4-learner 8W; the dean's /pimpinan list draws its first eight rows (NilaiLaporan, before AR-D2): KL-1 and KL-2 fall beyond them here, so the school rule is asserted on the rows drawn there and, for all three mixed objectives, on /dekan/ringkasan; the class report's 'Pemahaman' (class.chapter_mastery, per chapter release) is not a topic cell and is outside AR-D2's design; it is recorded in words_K8V_bukti, not asserted; the DOM plants (AUDIT_AR_D2_TANAM) prove each check goes red; they are never part of an evidence run; Daisy judges the words and the layout from the PNGs and the words_* records, against ARD2-KATA; this walk measures sideways scroll only (L-*)
+Files:
+  ar-d2/standar-id-1280/ar-d2.jsonl
+  ar-d2/standar-id-1280/langkah.json
+  ar-d2/standar-id-1280/01-s1-pimpinan-sekolah.png
+  ar-d2/standar-id-1280/02-s1-dekan-ringkasan.png
