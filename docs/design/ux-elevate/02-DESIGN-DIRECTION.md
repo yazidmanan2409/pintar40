@@ -63,13 +63,13 @@ The owner's observation: the same few pieces recur across every board, and they 
 
 | Block | What it says | Rules already known | Open, to settle together |
 |---|---|---|---|
-| **Kesiapan bukti** (evidence readiness bar) | How much can be read yet: enough, some, none | Classes outside the reader's scope are not part of the bar; they are a separate line with a different shape | Thresholds per level (class, objective, school) |
+| **Kesiapan bukti** (evidence readiness bar) | How much can be read yet: enough, some, none | Counts only the reader's own scope, stated as «Lingkup Anda: n kelas». A class the reader may not see is absent without a word: no gap, no «n hidden» (Sharon) | Thresholds per level (class, objective, school) |
 | **Batang tujuan** (learning-objective bar) | One objective, 0–100, with the black target line | Always the same scale; below target uses outline and hatching, not colour alone | Whether a per-objective figure is ever shown to a learner (74b says no mastery claim) |
 | **Partisipasi** (participation dots) | Who has submitted, as one dot per learner | One dot is always one learner; never named in the dots | Above which class size a thin bar replaces dots |
 | **Sebaran kelas** (class spread) | The class's spread on the result scale | Position and band colour only; no order as a list; only above the class minimum; never on a leader's page; «bukan peringkat» (Sharon) | — |
-| **Peta tujuan** (objective map) | Objectives across classes, each class's own figure | Classes in name order, never by result; never summed across classes; only comparable cells side by side | The exact test of "comparable": same test version, same window, minimum per cell |
+| **Peta tujuan** (objective map) | Objectives across classes, each class's own figure | Approved by Sharon as a change of form of the existing grid: cell = that class's own figure, minimum 5; below it the one «belum» shape, never estimated; number beside colour and «di bawah target» in words; no school-wide row or column figure; classes in name order; no names, dots or drill to a learner; the chapter selector never combines chapters | The exact test of "comparable": same test version, same window, minimum per cell |
 | **Kartu keputusan** (decision card) | One suggestion, its basis, and that the person decides | One per screen, always skippable; names only from an existing list | — |
-| **Belum dapat disimpulkan** | How close the evidence is, and what is missing | One state instead of a card per figure; one dot per learner up to the threshold | Whether each withheld figure is named inside it (Sharon) |
+| **Belum dapat disimpulkan** | How close the evidence is, and what is missing | One state instead of a card per figure; one dot per learner up to the threshold. Inside it, each withheld figure is named compactly by class and topic: what it is, how far, what will make it appear (Sharon). A figure the reader may not see never appears in it. On a leader's page a tiny class shows «belum cukup» without its number | — |
 | **Dasar dan batas** (basis line and limits) | What a claim rests on, and what it cannot say | One line under each finding; limits once, at the foot | — |
 
 ## After the owner's review of concept 04 (7 December)
@@ -77,7 +77,7 @@ The owner's observation: the same few pieces recur across every board, and they 
 | Owner's point | Change |
 |---|---|
 | The headline implied a school-wide conclusion | Now «7 dari 12 kelas sudah bisa dibaca. Di 3 dari 7 itu, soal cerita di bawah target.», and the basis line says no conclusion is drawn about the other 5 classes. |
-| Insufficient evidence is not insufficient permission | Classes outside the leader's scope are removed from the readiness bar and shown as a separate grey line that says where scope is set. |
+| Insufficient evidence is not insufficient permission | The two are kept apart in the logic. On screen, «belum cukup» is shown and named; a class outside the reader's scope is absent without a word, so the page does not reveal that it exists (Sharon). I first drew a grey "outside your scope" line and removed it on her advice. The page states its scope positively instead: «Lingkup Anda: 12 kelas». |
 | Side by side creates an impression of comparability | Each row compares only classes with the same Uji Penguasaan version and enough evidence; a class on another version shows «lain», with no figure. The exact test of comparability is listed for Sharon, Daisy and Second Eye. |
 | The map must not rank teachers | Classes always in name order, stated on the page and added to the language sheet's "never". |
 | Five dots for ten results broke the grammar | Now ten dots for ten learners. The language sheet adds the rule: one dot is always one learner; above a threshold of 12, a thin bar with a threshold mark. |
@@ -100,7 +100,6 @@ The owner's observation: the same few pieces recur across every board, and they 
 
 | Point | For |
 |---|---|
-| Whether each withheld figure must be named individually inside the single «belum cukup bukti» state. Daisy's view: one compact list inside the one state. | Sharon, through Bob |
 | Daisy will judge the concepts for wording and accessibility first, then layout. | Daisy |
 
 **On my 2 December mock-ups:** the Pemetaan Awal to Uji Penguasaan line and the «+34 poin» are withdrawn; the two assessments use different questions and must not be joined. Evaluative sentences about one learner are withdrawn. Bantuan, Laporkan masalah, ID/EN and Keluar are present in every frame here.

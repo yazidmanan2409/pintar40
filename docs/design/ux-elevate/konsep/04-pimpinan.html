@@ -39,6 +39,8 @@ section { margin-top: 34px; } section h2 { font-size: 20px; font-weight: 800; le
 .m .tp { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; padding-right: 12px; }
 .m .sel { height: 42px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
 .sel.mantap { background: var(--teal); color: #fff; } .sel.kembang { background: var(--teal-3); color: var(--ink); } .sel.perlu { background: #fff; color: var(--warm); box-shadow: inset 0 0 0 2px var(--warm); }
+.m .sel i { display: block; font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: .02em; margin-top: -2px; }
+.m .sel.perlu { line-height: 1.1; align-content: center; }
 .sel.lain { background: #EEEDE8; color: var(--ink-3); font-weight: 600; font-size: 12px; }
 .lingkup { display: flex; gap: 12px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); } .lingkup b { color: var(--ink); }
 .kunci { flex: none; width: 34px; height: 22px; border-radius: 6px; background: #EEEDE8; position: relative; } .kunci::after { content: ""; position: absolute; left: 13px; top: 6px; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
@@ -70,11 +72,11 @@ section { margin-top: 34px; } section h2 { font-size: 20px; font-weight: 800; le
         <div class="kaki"><a>Bantuan</a><a>Laporkan masalah</a><a>ID · EN</a><a>Bambang Hartono ▾</a><a>Keluar</a></div>
       </aside>
       <main class="utama">
-        <div class="remah">SMP Tunas Karya / TA 2026/2027 / Semester 1</div>
+        <div class="remah">SMP Tunas Karya / TA 2026/2027 / Semester 1 · <b style="color:var(--ink-2)">Lingkup Anda: 12 kelas</b></div>
         <div class="kepala">
           <div>
             <div class="label teal">Ringkasan sekolah</div>
-            <h1 class="kalimat">7 dari 12 kelas sudah bisa dibaca. Di 3 dari 7 itu, <em>soal cerita</em> di bawah target.</h1>
+            <h1 class="kalimat">7 dari 12 kelas Anda sudah bisa dibaca. Di 3 dari 7 itu, <em>soal cerita</em> di bawah target.</h1>
             <div class="dasar"><span><b>Dasar:</b> hanya 7 kelas yang buktinya cukup · Uji Penguasaan versi yang sama · dihitung Senin, 7 Des 2026, 09.05 WIB. Tidak ada kesimpulan tentang 5 kelas lainnya.</span></div>
           </div>
           <div class="menunggu">
@@ -90,7 +92,7 @@ section { margin-top: 34px; } section h2 { font-size: 20px; font-weight: 800; le
             <section>
               <div class="label">Kesiapan bukti</div>
               <h2>Kelas mana yang angkanya sudah boleh ditafsirkan</h2>
-              <p>Sebuah kelas dibaca setelah cukup murid mengerjakan Uji Penguasaan. Kelas yang belum cukup bukan kelas yang buruk; artinya belum. Kelas di luar lingkup Anda tidak dihitung di sini sama sekali.</p>
+              <p>Sebuah kelas dibaca setelah cukup murid mengerjakan Uji Penguasaan. Kelas yang belum cukup bukan kelas yang buruk; artinya belum. Hanya kelas dalam lingkup Anda yang dihitung.</p>
               <div class="kartu siap">
                 <div class="siap-bar"><div class="cukup" style="flex:7">7 kelas</div><div class="ada" style="flex:3">3</div><div class="kosong" style="flex:2">2</div></div>
                 <div class="siap-leg">
@@ -98,7 +100,6 @@ section { margin-top: 34px; } section h2 { font-size: 20px; font-weight: 800; le
                   <span><i style="background:var(--teal-3)"></i><b>Sudah ada, belum cukup</b><br>3 kelas · 8C, 9A, 9D</span>
                   <span><i style="box-shadow:inset 0 0 0 1.5px var(--teal-3)"></i><b>Belum ada bukti</b><br>2 kelas · 7E, 9B</span>
                 </div>
-                <div class="lingkup"><span class="kunci"></span><span><b>3 kelas di luar lingkup Anda</b> · 7A, 7B, 7C. Bukan soal bukti: lingkup Anda ditetapkan sekolah di «Peran &amp; akses». Kelas ini tidak masuk batang di atas.</span></div>
               </div>
             </section>
 
@@ -109,9 +110,9 @@ section { margin-top: 34px; } section h2 { font-size: 20px; font-weight: 800; le
               <div class="kartu matriks">
                 <div class="m">
                   <span></span>
-                  <div class="h">8A<small>26 murid</small></div><div class="h">8B<small>24 murid</small></div><div class="h">8C<small>3 dari 5</small></div><div class="h">8D<small>27 murid</small></div><div class="h">8E<small>22 murid</small></div><div class="h">8F<small>versi 1.1</small></div>
+                  <div class="h">8A<small>26 murid</small></div><div class="h">8B<small>24 murid</small></div><div class="h">8C<small>belum cukup</small></div><div class="h">8D<small>27 murid</small></div><div class="h">8E<small>22 murid</small></div><div class="h">8F<small>versi 1.1</small></div>
                   <span class="tp">Menyusun persamaan dari soal cerita</span>
-                  <div class="sel perlu">46%</div><div class="sel perlu">52%</div><div class="sel belum">belum</div><div class="sel kembang">64%</div><div class="sel perlu">55%</div><div class="sel lain">lain</div>
+                  <div class="sel perlu">46%<i>di bawah</i></div><div class="sel perlu">52%<i>di bawah</i></div><div class="sel belum">belum</div><div class="sel kembang">64%</div><div class="sel perlu">55%<i>di bawah</i></div><div class="sel lain">lain</div>
                   <div class="sep"></div>
                   <span class="tp">Menyelesaikan persamaan linear</span>
                   <div class="sel kembang">68%</div><div class="sel kembang">74%</div><div class="sel belum">belum</div><div class="sel mantap">83%</div><div class="sel kembang">70%</div><div class="sel lain">lain</div>
@@ -154,9 +155,9 @@ section { margin-top: 34px; } section h2 { font-size: 20px; font-weight: 800; le
       <p class="catatan"><span class="nomor">4</span><b>Tanpa nama dan tanpa titik per murid.</b> Sesuai rekomendasi Sharon: strip titik tidak pernah tampil di halaman pimpinan.</p>
       <p class="catatan"><span class="nomor">5</span><b>«Menunggu Anda» hanya berisi keputusan nyata.</b> Bila kosong, kotaknya tidak tampil dan kalimat utama naik.</p>
       <p class="catatan"><span class="nomor">6</span><b>Kalimat utama hanya tentang kelas yang buktinya cukup.</b> «Di 3 dari 7 itu», bukan kesimpulan untuk seluruh sekolah, dan dasarnya menyebut bahwa 5 kelas lain tidak disimpulkan.</p>
-      <p class="catatan"><span class="nomor">7</span><b>Belum cukup bukti ≠ di luar lingkup.</b> Kelas tanpa izin tidak masuk batang kesiapan; ia satu baris terpisah dengan bentuk lain (abu-abu, tanpa arsir) dan menyebut di mana lingkup diatur.</p>
+      <p class="catatan"><span class="nomor">7</span><b>Belum cukup bukti ≠ di luar lingkup.</b> Keduanya dibedakan dalam logika, tidak dalam gambar. «Belum cukup» tampil dan disebut. Kelas di luar lingkup tidak tampil sama sekali, tanpa celah dan tanpa «n tersembunyi», agar pembaca tidak tahu kelas itu ada. Yang tampil: «Lingkup Anda: 12 kelas», jadi pembaca tahu apa yang dihitung.</p>
       <p class="catatan"><span class="nomor">8</span><b>Hanya yang benar-benar sebanding, berdampingan.</b> Satu baris hanya memuat kelas dengan Uji Penguasaan yang sama dan bukti yang cukup. Kelas dengan versi uji lain ditandai «lain», tidak diberi angka. Kelas selalu urut nama: peta ini tidak boleh menjadi peringkat guru.</p>
-      <p class="catatan"><span class="nomor">9</span><b>Perlu ditinjau bersama</b> Sharon, Daisy dan Second Eye: syarat «sebanding» yang tepat (versi uji, jendela waktu, jumlah minimum per sel) sebelum peta ini dipakai.</p>
+      <p class="catatan"><span class="nomor">9</span><b>Disetujui Sharon sebagai perubahan bentuk</b> dari kisi topik yang sudah ada, dengan syaratnya: angka sel hanya nilai kelas itu, «di bawah target» dikatakan dengan kata, tanpa baris atau kolom gabungan, tanpa turun ke murid, dan pemilih bab tidak pernah menggabungkan bab. Syarat «sebanding» yang tepat masih untuk Sharon, Daisy dan Second Eye.</p>
     </div>
   </div>
 </div>
