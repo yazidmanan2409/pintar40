@@ -18,6 +18,8 @@
 9. Staging AFTER.
 10. Owner informed.
 
+**Pace (owner, 7 Dec):** when AR-D2 closes, economical mode until 8 Dec 05:00 WIB (7 Dec 22:00Z): no new batch, driver every 4 h, only in-flight records and design notes, material escalations only.
+
 **Driver:** trigger trig_01WheS53MVmTRwbKs3itPKNQ every two hours.
 
 **Logs:** plan of record and ACTIVE-GOVERNANCE on `claude/bob-41-master-plan`; doc commits add [skip ci].

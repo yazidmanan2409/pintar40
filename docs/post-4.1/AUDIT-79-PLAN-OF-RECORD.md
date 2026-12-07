@@ -1369,3 +1369,15 @@ Each old session is archived only after its successor passes the three-point che
   - **Fix, now in the handover README:** read get_session before archiving; with unpushed work, push or list it first.
 - **Model note:** the old Daisy, Sharon, Second Eye and Z-UX sessions ran on Sonnet; the new sessions inherited Opus. This is the owner's choice to change.
 - **Still open for AR-D CLOSED:** main ci 47779213040.
+
+### 7 Dec 08:40Z: Owner direction: economical pace after AR-D2 closes
+
+Once AR-D2 is closed (merged, staging AFTER read, Sharon's staging verdict), the team switches to **economical mode until tomorrow morning** (8 Dec, 05:00 WIB = 7 Dec 22:00Z).
+
+In economical mode:
+- no new batch starts;
+- the driver moves to every four hours;
+- sessions only finish in-flight records and design/grammar notes, with no walks or ci runs;
+- escalation is for material matters only.
+
+Full pace resumes on the owner's morning.
