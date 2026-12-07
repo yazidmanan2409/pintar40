@@ -1,0 +1,32 @@
+SAMPAI       ar-d 1280 D0   the teacher of 8A signs in, nothing waiting
+SAMPAI       ar-d 1280 M0   the teacher's home with nothing waiting: only the empty line
+SAMPAI       ar-d 1280 R2-beranda R-2 on /mengajar: each running assessment named once, every date labelled
+SAMPAI       ar-d 1280 R2-kelas R-2 on /mengajar/038e224e-1177-4ffe-a98c-5eaeeb47d87d: each running assessment named once, every date labelled
+SAMPAI       ar-d 1280 R2-kartu R-2 on the class card: no per-assessment fraction, only its count line
+SAMPAI       ar-d 1280 M7   L-83: Dimas's W12 draft package, its head in «Perlu tindakan», names its next step
+SAMPAI       ar-d 1280 D9   sign out
+BERHENTI     ar-d-menunggu 1280 M1   the teacher of 8A: Galih's continue request in «Menunggu Anda», first, and no empty line :: Cannot access 'muridDari' before initialization
+BERHENTI     ar-d-ditahan 1280 M5   the teacher of 8A: Galih's held sitting in «Menunggu Anda», first, and no empty line :: Cannot access 'muridDari' before initialization
+BERHENTI     ar-d-integritas 1280 MF   the reviewer: one integrity note counted, no learner named; the teacher sees none :: Cannot access 'muridDari' before initialization
+SAMPAI       ar-d 390 D0   the teacher of 8A signs in, nothing waiting
+SAMPAI       ar-d 390 M0   the teacher's home with nothing waiting: only the empty line
+SAMPAI       ar-d 390 R2-beranda R-2 on /mengajar: each running assessment named once, every date labelled
+SAMPAI       ar-d 390 R2-kelas R-2 on /mengajar/1b19c6c2-5065-4b56-aa84-a3ba8426e8d7: each running assessment named once, every date labelled
+SAMPAI       ar-d 390 R2-kartu R-2 on the class card: no per-assessment fraction, only its count line
+SAMPAI       ar-d 390 M7   L-83: Dimas's W12 draft package, its head in «Perlu tindakan», names its next step
+SAMPAI       ar-d 390 D9   sign out
+BERHENTI     ar-d-menunggu 390 M1   the teacher of 8A: Galih's continue request in «Menunggu Anda», first, and no empty line :: Cannot access 'muridDari' before initialization
+BERHENTI     ar-d-ditahan 390 M5   the teacher of 8A: Galih's held sitting in «Menunggu Anda», first, and no empty line :: Cannot access 'muridDari' before initialization
+BERHENTI     ar-d-integritas 390 MF   the reviewer: one integrity note counted, no learner named; the teacher sees none :: Cannot access 'muridDari' before initialization
+SAMPAI       ar-d 320 D0   the teacher of 8A signs in, nothing waiting
+SAMPAI       ar-d 320 M0   the teacher's home with nothing waiting: only the empty line
+SAMPAI       ar-d 320 R2-beranda R-2 on /mengajar: each running assessment named once, every date labelled
+SAMPAI       ar-d 320 R2-kelas R-2 on /mengajar/9e750a02-e6d5-4609-8f7a-a1fe761d971c: each running assessment named once, every date labelled
+SAMPAI       ar-d 320 R2-kartu R-2 on the class card: no per-assessment fraction, only its count line
+SAMPAI       ar-d 320 M7   L-83: Dimas's W12 draft package, its head in «Perlu tindakan», names its next step
+SAMPAI       ar-d 320 D9   sign out
+BERHENTI     ar-d-menunggu 320 M1   the teacher of 8A: Galih's continue request in «Menunggu Anda», first, and no empty line :: Cannot access 'muridDari' before initialization
+BERHENTI     ar-d-ditahan 320 M5   the teacher of 8A: Galih's held sitting in «Menunggu Anda», first, and no empty line :: Cannot access 'muridDari' before initialization
+BERHENTI     ar-d-integritas 320 MF   the reviewer: one integrity note counted, no learner named; the teacher sees none :: Cannot access 'muridDari' before initialization
+ar-d: 3 red assertion(s)
+AR-D walk: VOID (21 step(s) stopped: the capture is incomplete)
