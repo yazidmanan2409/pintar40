@@ -81,8 +81,11 @@ export const w16Tests: SelfTest[] = [
         "the class page decides its material's status by itself");
       const beranda = baca("src", "app", "mengajar", "page.tsx");
       c.expect(/const baru = satu \? null : await ajar\.kelasTanpaMateri\(konteks\.kelas\);/.test(beranda)
-          && /\) : baru \? \([\s\S]*?href=\{`\/mengajar\/\$\{baru\.kelasId\}\/siapkan`\}[\s\S]*?\) : \([\s\S]*?"mengajar\.layak\.kosong"/.test(beranda),
-        "the home still says nothing is waiting before asking whether a class has no material, or does not send it to «Siapkan materi»");
+          && /\) : baru \? \([\s\S]*?href=\{`\/mengajar\/\$\{baru\.kelasId\}\/siapkan`\}[\s\S]*?\) : null\}/.test(beranda)
+          && !/mengajar\.layak\.kosong/.test(beranda),
+        // RESTATED, AR-D (L-45): the home no longer says «nothing is waiting» beside the suggestion (that line was false while
+        // a request waited); it asks whether a class has no material, sends it to «Siapkan materi», and otherwise draws nothing
+        "the home still has its own «nothing waits» line, or does not ask whether a class has no material and send it to «Siapkan materi»");
 
       return c.verdict(
         "executed: an assessment opening tomorrow is not «Berjalan» today and is not counted on «Lihat bukti», while one " +

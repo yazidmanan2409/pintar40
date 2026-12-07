@@ -236,9 +236,13 @@ export function langkahBerikut(keadaan: KeadaanKeputusan): readonly KeadaanKeput
   }
 }
 
-/** Is a human still owed something here? The home's headline counts these. */
-export function menunggu(k: Pick<Keputusan, "keadaan">): boolean {
-  return k.keadaan !== "DECIDED";
+/**
+ * Is a human still owed something here, and is that human THE READER? Not decided, and not the reader's own open integrity
+ * referral (CR-76, AR-D's Pim-A: the referrer waits, so it is not a decision waiting for them; `menunggu_saya()` leaves it
+ * out for the same reason, and the card keeps saying «waiting for another leader»).
+ */
+export function menunggu(k: Pick<Keputusan, "keadaan" | "keluarga" | "olehSaya">): boolean {
+  return k.keadaan !== "DECIDED" && !menungguOrangLain(k);
 }
 
 /**

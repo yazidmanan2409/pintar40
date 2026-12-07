@@ -22,8 +22,12 @@ import { judulHalaman } from "@/lib/judul-halaman";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolah } from "@/lib/zona-sekolah";
 import { judulAsesmen } from "@/lib/judul-asesmen";
+import { labelTanggal } from "@/lib/berjalan-tampil";
 import { supabaseServer } from "@/lib/supabase/server";
 import Ikon from "@/components/Ikon";
+import MenungguAnda from "@/components/menunggu/MenungguAnda";
+import { menungguSaya, rute } from "@/lib/menunggu";
+import { tempatSaya } from "@/lib/konteks-server";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]");
 
@@ -75,13 +79,16 @@ export default async function Kelas({
     );
   }
 
-  const [fakta, tugas, buka, terbit, riwayat, zona] = await Promise.all([
+  const [fakta, tugas, buka, terbit, riwayat, zona, tungguAnda, tempat] = await Promise.all([
     ajar.faktaKelas(id),
     ajar.penugasan(id),
     ajar.berjalan([id]),
     ajar.terbitan(ctx.ini.institusi, id),
     ajar.riwayatPenugasan(id),
     supabaseServer().then((c) => zonaSekolah(c, ctx.ini.institusi)),
+    // AR-D (C-4): what waits for this reader to decide, the one reading every surface draws
+    menungguSaya(),
+    tempatSaya(),
   ]);
   // W3.5 (Daisy, J2Kelas): the roster searched and paged (alphabetical, 50 a page, the total kept)
   const rosterHalaman = susunKoleksi(fakta.murid, { nama: (m) => m.nama, kueri: kueriDiminta(sp.cari), halaman: halamanKoleksi(sp.hal), ukuran: 50 });
@@ -126,6 +133,9 @@ export default async function Kelas({
         </div>
 
         <PemilihKelas kelas={ctx.konteks.kelas} terpilih={id} locale={locale} />
+
+        {/* AR-D (L-45): what waits for this reader to decide, wherever it is; nothing → the one empty line */}
+        <MenungguAnda baris={tungguAnda} locale={locale} persona="educator" tautan={rute(tempat)} />
 
         <dl className="pin-facts">
           <div>
@@ -194,7 +204,8 @@ export default async function Kelas({
                 <div key={b.id} className="pin-row">
                   <span className="pin-title">{judulAsesmen(b, locale, zona)}</span>
                   <span className="pin-rowmeta">
-                    {b.ditutup ? <span>{tanggal(b.ditutup, "hari", locale, zona)}</span> : null}
+                    {/* AR-D (R-2): every date with its label, none bare */}
+                    {labelTanggal(b, s, locale, zona).map((x) => <span key={x}>{x}</span>)}
                     <span>
                       {format.number(b.mengumpulkan, locale)}/
                       {format.number(fakta.murid.length, locale)}{" "}

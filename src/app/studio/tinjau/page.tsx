@@ -4,6 +4,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import { t, type HleEvent } from "@/lib/hle";
 import Kosong from "@/components/Kosong";
+import { garisKosong, menungguSaya } from "@/lib/menunggu";
 import { studioInstitutions, tabSaya, when, zonaStudio } from "../_lib";
 import { judulHalaman } from "@/lib/judul-halaman";
 
@@ -29,7 +30,7 @@ export default async function Tinjau() {
   const s = (k: HleEvent) => t(k, "staff", { locale });
   const byId = new Map(institutions.map((i) => [i.id, i.name]));
 
-  const [{ data: me }, { data: courses }] = await Promise.all([
+  const [{ data: me }, { data: courses }, tungguAnda] = await Promise.all([
     supabase.rpc("current_person_id"),
     supabase.from("courses")
       .select("id, title, subject, grade_label, institution_id, author_person_id, created_at")
@@ -37,6 +38,8 @@ export default async function Tinjau() {
       // L3 (FD-4): read for the working context's place alone, not every school's queue
       .in("institution_id", institutions.map((i) => i.id))
       .order("created_at", { ascending: true }),
+    // AR-D (L-69): what waits for this reader beyond the packages in review, the one reading every surface draws
+    menungguSaya(),
   ]);
 
   const rows = (courses ?? []).filter((c) =>
@@ -56,6 +59,9 @@ export default async function Tinjau() {
   return (
     <div className="pin-studio-halaman">
       <h2 className="pin-studio-h3">{s("studio.tinjau.judul")}</h2>
+      {/* Daisy C6 (amends ARD-KATA §4, accepted by Bob): no «Menunggu Anda» block on this page. Its own list heading and its cards
+          say what waits for this reader to confirm; Studio home and /pimpinan carry the block. The empty line below is still
+          guarded by the reading, so «nothing waits» is never said over a correction that waits elsewhere. */}
       {antre.length > 0 ? (
         <section className="pin-studio-halaman" aria-labelledby="pin-antre-kunci" data-antre-kunci={antre.length}>
           <h3 id="pin-antre-kunci" className="pin-studio-h3">{s("studio.kunci.antrean")}</h3>
@@ -74,7 +80,9 @@ export default async function Tinjau() {
         </section>
       ) : null}
       {rows.length === 0 ? (
-        <Kosong jenis="belum" kalimat={s("studio.tinjau.kosong")} />
+        // AR-D (L-69): «nothing is waiting on your review» is said only while no correction waits, in the list above or in
+        // the reading: it was said under a waiting correction
+        antre.length === 0 && garisKosong(tungguAnda, ["koreksi"]) ? <Kosong jenis="belum" kalimat={s("studio.tinjau.kosong")} /> : null
       ) : (
         <div className="pin-list">
           {rows.map((c) => (

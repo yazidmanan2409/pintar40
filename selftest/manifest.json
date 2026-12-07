@@ -8492,6 +8492,134 @@
       "runner": "db",
       "proves": "R-1, r1.sql: after the class moves up into the next school year (kenaikan_tetapkan), the old class's open sitting is TERMINATED and start, resume, answer and submit are each refused.",
       "skip_justification": "needs a reachable Postgres with the migrations and the synthetic seed applied (CI local stack via SUPABASE_DB_URL)"
+    },
+    {
+      "id": "ARD-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D, «Menunggu Anda» (C-4; Sharon's D-1 to D-6), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya as each reader against the migrations, each case rolled back, on the human_evaluation seed: a held sitting, a continue request, an extra-attempt request, a management decision, a key correction and an integrity observation each count 1 for the person who owns the decision and 0 for everyone else (the requester, the proposer, the referrer, the learner, another school's teacher), and 0 when the act would refuse (a suspended learner, a professional sitting, a pass in force, a permission already given, a decided case); ten plants of the migration's predicates are caught"
+    },
+    {
+      "id": "ARD-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D (Sharon's D-2, D-4, D-6), red first, selftest/ard-menunggu-db.test.ts reads the catalogue: menunggu_saya returns exactly (jenis, n, tertua, lingkup), takes no parameter, is SECURITY DEFINER and STABLE, is executable by authenticated only, has exactly one STAFF client_rpc_registry row, and its lingkup names only the reader's own school"
+    },
+    {
+      "id": "ARD-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D (Sharon's D-1), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya and daftar_pengerjaan as the same teacher in five cases and requires the held-sitting and continue-request counts to equal the rows the teacher's «Siapa» read lists (the suspended learner and the resumed sitting count 0 in both)"
+    },
+    {
+      "id": "ARD-D08",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D (Sharon 03:32Z, the mixed reader), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya and daftar_pengerjaan as a school administrator who also holds a teaching appointment on another class: a sitting held in a class they do not teach is counted by authority (lepas 1) and listed FROZEN by daftar_pengerjaan for the same person, who holds no teaching appointment on that class, with a plant that narrows the count to the classes the reader teaches"
+    },
+    {
+      "id": "ARD-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D (Sharon's 319-S1, Low), red first, selftest/ard-menunggu-db.test.ts reads the catalogue: berlaku_murid_kelas is executable by authenticated alone, so service_role holds no execute (migration 319 revoked public and anon only and left Supabase's default), and anon holds none either"
+    },
+    {
+      "id": "ARD-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D (Sharon 02:16Z, condition of 2a), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya as a head of department with a decision waiting in two schools: a school where the caller holds no authority counts nothing, two live assignments count both with no single school named, a revoked or an expired assignment counts nothing from its school, and a plant that counts across all schools is caught; the migration's schema is read from the catalogue"
+    },
+    {
+      "id": "ARD-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D (Sharon 02:16Z, conditions of 2b to 2d), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya and each screen's own read as the same head of department (the retake queue, the decision queue, the correction queue, the integrity queue), equal in six cases with the professional sitting 0 in both, and reads the function's body from the catalogue: it asks pengerjaan_tenggat_efektif and koreksi_penegas with no deadline arithmetic of its own, and the registry note names each kind's predicate"
+    },
+    {
+      "id": "ARD-A09",
+      "runner": "static",
+      "proves": "AR-D (Sharon R-1 on c95ab6f0), red first, selftest/ard-menunggu-app.test.ts executes jumlah over the kinds /pimpinan draws (a held sitting and a continue request no longer raise the headline) and reads the source of the /pimpinan page: the headline and the block both take JENIS_PIMPINAN and no bare sum of every kind is left"
+    },
+    {
+      "id": "ARD-A10",
+      "runner": "static",
+      "proves": "AR-D (owner's route requirement, 02:36Z; Sharon 02:55Z conditions 1 and 2), red first, selftest/ard-menunggu-app.test.ts executes rute over a teacher, a teacher whose pair carries no sitting management, a head of department, a head with a teaching pair, a dean, a school administrator, a reader whose only Studio tab is the review queue, the platform operator, a library's keeper and nobody: each kind is routed by its own target's rule (the capability the act needs and the page that lists it), never because the reader holds some pair, and never to a Studio home that lists no decision; every address is a fixed path (no id, no person, no session; D-4); four plants (a link whatever the reader holds, an address that names a class, a link to a page that does not list the kind, a link because some pair is held) are caught"
+    },
+    {
+      "id": "ARD-A11",
+      "runner": "static",
+      "proves": "AR-D (owner's route requirement, 02:36Z; Sharon 02:55Z conditions 3 and 4), red first, selftest/ard-menunggu-app.test.ts reads the source of /mengajar, /mengajar/[kelas] and /pimpinan: each reads the places the reader holds and takes every link of the block from rute(), none keeps a hand-written link table, every anchor a route names (#berjalan, #pin-antre, #kesempatan) exists in the markup of its target, no sentence of the block promises a list (the count spans every school the reader holds, a page lists its own), the per-school empty line is the reading's, and the block builds no address from a row of the reading"
+    },
+    {
+      "id": "ARD-A12",
+      "runner": "static",
+      "proves": "AR-D (Daisy 02:46Z, the route's look), red first, selftest/ard-menunggu-app.test.ts renders the block with one linked and one unlinked row and reads the stylesheet: a row with a route is one link whose text is the row's sentence, a row without one is plain text with no link look, and the stylesheet gives the linked row a 44 px target, a chevron at its end, a focus ring and wrapping at 320 px"
+    },
+    {
+      "id": "ARD-A13",
+      "runner": "static",
+      "proves": "AR-D (Sharon 02:55Z, Q1 option b), red first, selftest/ard-menunggu-app.test.ts executes pilihTertahan over assignments and sittings (a closed assignment and an open one past its window that still hold an unfinished sitting are listed; a running one, a closed one with only handed-in sittings, one whose only sitting belongs to a learner who moved away, and one not yet open are not) with a plant that lists every closed assignment, and reads the source of /mengajar: the held rows join «Sedang berjalan», each opens its «Siapa» list and wears the existing held wording"
+    },
+    {
+      "id": "ARD-A14",
+      "runner": "static",
+      "proves": "AR-D (Daisy 03:00Z, the route understood), red first, selftest/ard-menunggu-app.test.ts executes hitungMenunggu over the rows daftar_pengerjaan gives (held sittings of active learners and continue requests nobody has allowed are counted, as menunggu_saya counts them; ordinary, handed-in and already-allowed ones are not) and urutMenunggu (the rows with something waiting first, each group in its own order) with a plant, reads the source of /mengajar (each row's own list is read, counted and ordered; the marker key is drawn) and checks Daisy's words for the marker in both languages"
+    },
+    {
+      "id": "ARD-A15",
+      "runner": "static",
+      "proves": "AR-D (Daisy M1 to M3, walk b106b15a), red first, selftest/ard-menunggu-app.test.ts renders the Menunggu Anda block and reads experience.css and the sources: the label is one small uppercase class whatever heading level the page needs, it can be left out while the section keeps its name for a screen reader, the block has one gap after it, /pimpinan draws it without the label, the Studio queue draws no block, and the sentence PINTAR mengusulkan stands only under real decision cards"
+    },
+    {
+      "id": "ARD-A16",
+      "runner": "static",
+      "proves": "AR-D (Daisy M4, walk b106b15a), red first, selftest/ard-menunggu-app.test.ts reads the class card of /mengajar and executes menungguKelas over a class with four running assessments: the card draws no per-assessment fraction, each count is drawn once under Sedang berjalan, and the one line counts the learners who have not submitted the first assessment still short, the one its link opens, never a sum"
+    },
+    {
+      "id": "ARD-D07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D (Sharon 02:55Z, Q1), red first, selftest/ard-menunggu-db.test.ts executes the scheduled closer over an assignment whose window has closed while its sitting is held by a lifted suspension: the sitting is left unfinished and held, menunggu_saya still counts it as lepas, and daftar_pengerjaan still lists it FROZEN for its teacher over the closed assignment"
+    },
+    {
+      "id": "ARD-A01",
+      "runner": "static",
+      "proves": "AR-D (ARD-KATA 5de9a6f8, 1281d695, 16e9f172), red first, selftest/ard-menunggu-app.test.ts: Daisy's words word for word in ID and EN (Menunggu Anda / Waiting for you, the one empty line Tidak ada yang menunggu keputusan Anda., each kind's sentence, the L-83 sentence Langkah berikutnya menunggu Anda, and dibuka / jadwal ditutup / tanpa jadwal tutup), and the retired keys (mengajar.layak.kosong, pimpinan.menunggu.nihil) gone from the table and every source"
+    },
+    {
+      "id": "ARD-A02",
+      "runner": "static",
+      "proves": "AR-D, red first, selftest/ard-menunggu-app.test.ts executes src/lib/menunggu.ts: the reading is parsed defensively (an unknown kind, a zero and a non-number are dropped), each sentence fills the count and counts its English noun (1 student, 1 key correction, 1 integrity note), the empty line is claimed only for a reading that arrived and held nothing (a failed reading never says nothing waits), kinds are filtered per surface and summed"
+    },
+    {
+      "id": "ARD-A03",
+      "runner": "static",
+      "proves": "AR-D, red first, selftest/ard-menunggu-app.test.ts renders the Menunggu Anda block and reads its rendered output: the heading element is exactly Menunggu Anda, hooks data-menunggu-anda, data-menunggu-jenis and data-n with the n the words say, the oldest-wait and the school label never drawn, an empty reading draws no block and exactly the empty line, a failed reading draws nothing"
+    },
+    {
+      "id": "ARD-A04",
+      "runner": "static",
+      "proves": "AR-D, red first, selftest/ard-menunggu-app.test.ts reads the sources of /mengajar, /mengajar/[kelas], /pimpinan, Studio home, /studio/tinjau and /studio/integritas: each asks the one reading, the block stands before Layak dikerjakan lebih dulu, every empty line is guarded by that reading (no page decides its own), /pimpinan counts the reading's sum, and no file but the library asks menunggu_saya"
+    },
+    {
+      "id": "ARD-A05",
+      "runner": "static",
+      "proves": "AR-D (Pim-A), red first, selftest/ard-menunggu-app.test.ts executes menunggu() of pimpinan-kontrak: the reader's own open integrity referral is not a decision waiting for them (CR-76, the referrer waits), any other open decision is, a decided one is not"
+    },
+    {
+      "id": "ARD-A06",
+      "runner": "static",
+      "proves": "AR-D (R-2, Daisy's ARD-KATA), red first, selftest/ard-menunggu-app.test.ts executes labelTanggal and reads the sources of /mengajar and /mengajar/[kelas]: a running assessment's dates are labelled (dibuka, jadwal ditutup, tanpa jadwal tutup; a Uji Cepat has no dibuka since its title holds its opening), no closing date stands bare, and the assessment's title is drawn once on each page"
+    },
+    {
+      "id": "ARD-A07",
+      "runner": "static",
+      "proves": "AR-D (L-83, Daisy ARD-KATA §5), red first, selftest/ard-menunggu-app.test.ts reads the package page's source: the head in Perlu tindakan says Langkah berikutnya menunggu Anda with the current step named from the steps' own title, the old sentence Ada yang bisa Anda selesaikan sekarang di Studio is gone, and a head with no step to name never shows an unfilled placeholder"
+    },
+    {
+      "id": "ARD-A08",
+      "runner": "static",
+      "proves": "AR-D (Daisy 23:53Z, Penguasaan per topik at 1280), red first, selftest/ard-menunggu-app.test.ts reads the source of experience.css: the topic grid's table has its own screen style, width 100%, collapsed borders and cell padding, outside any print-only block and not bound to the record's data-pd-paket, so adjacent cells no longer run together; a stylesheet without them is caught"
     }
   ]
 }

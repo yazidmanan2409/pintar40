@@ -14,10 +14,15 @@ import { bolehTampilOtomatis, turPengajarBerlaku, TUR_PENGAJAR } from "@/lib/tur
 import { keadaanTur, peranSaya } from "@/lib/tur-negara";
 import { kataAnggota } from "@/lib/mengajar";
 import { kataMenunggu } from "@/components/mengajar/menunggu";
+import MenungguAnda from "@/components/menunggu/MenungguAnda";
+import { belumMengumpulkan, hitungMenunggu, menungguSaya, rute, urutMenunggu } from "@/lib/menunggu";
+import { daftarPengerjaan } from "@/lib/pengerjaan";
+import { tempatSaya } from "@/lib/konteks-server";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolahBanyak } from "@/lib/zona-sekolah";
 import { judulAsesmen } from "@/lib/judul-asesmen";
+import { labelTanggal } from "@/lib/berjalan-tampil";
 import { supabaseServer } from "@/lib/supabase/server";
 
 export const generateMetadata = judulHalaman("/mengajar");
@@ -65,11 +70,17 @@ export default async function BerandaPengajar({
   const s = (k: HleEvent) => t(k, "educator", { locale });
 
   const konteks = await ajar.konteks();
-  const [aku, ringkas, satu, buka] = await Promise.all([
+  // AR-D (C-4): what waits for THIS reader to decide, from the one reading every surface draws (menunggu_saya)
+  const [aku, ringkas, satu, buka, tungguAnda, tempat, tertahan] = await Promise.all([
     ajar.saya(),
     ajar.ringkasKelas(konteks.kelas.map((k) => k.id)),
     ajar.satuHal(konteks.kelas),
     ajar.berjalan(konteks.kelas.map((k) => k.id)),
+    menungguSaya(),
+    tempatSaya(),
+    // AR-D (Sharon 02:55Z, Q1): a sitting held by a lifted suspension outlives its window, so the assignments that hold one
+    // are listed beside the running ones, each opening its «Siapa» where the teacher resumes or ends it
+    ajar.berjalanTertahan(konteks.kelas.map((k) => k.id)),
   ]);
 
   // UX-37: what waits in each class, as /langkah decides it (menungguKelas), batched over the classes; asked now,
@@ -82,7 +93,14 @@ export default async function BerandaPengajar({
   const zonaDari = await zonaSekolahBanyak(await supabaseServer(), [konteks.institusi?.id, ...konteks.kelas.map((k) => k.institusi)]);
   const zona = zonaDari(konteks.institusi?.id);
   const sekarang = ajar.waktu(zona);
+  // AR-D (Daisy 03:00Z): what waits on each running assessment, from the list «Siapa» draws for it (a number only), and those
+  // rows first. The count above stays the one reading's (menunggu_saya); this only says WHICH row to open.
+  const baruBerjalan = [...buka.map((b) => ({ b, ditahan: false })), ...tertahan.map((b) => ({ b, ditahan: true }))];
+  const menungguBaris = new Map(await Promise.all(baruBerjalan.map(async ({ b }) =>
+    [b.id, hitungMenunggu(await daftarPengerjaan(b.nodeId, b.id))] as const)));
+  const berjalanUrut = urutMenunggu(baruBerjalan, ({ b }) => menungguBaris.get(b.id) ?? 0);
   const nama = new Map(konteks.kelas.map((k) => [k.id, k.nama]));
+  const jenisKelas = new Map(konteks.kelas.map((k) => [k.id, k.jenis]));
   const sekolahKelas = new Map(konteks.kelas.map((k) => [k.id, k.institusi]));
 
   // ───────────────────────────────────────────────── the first-login tour (UX-1)
@@ -138,6 +156,10 @@ export default async function BerandaPengajar({
             worth doing, and the line that says there is not. §J-1 — the
             spotlight goes to the area where the thing will appear, and nothing
             is ever invented to give the tour something to point at. */}
+        {/* AR-D (L-45): what waits for this reader to decide, and when nothing does, the one line that says so; before the
+            suggestion, which never stands in for it */}
+        <MenungguAnda baris={tungguAnda} locale={locale} persona="educator" tautan={rute(tempat)} />
+
         {satu ? (
           <div className="pin-lanjut" data-tur="layak">
             <p className="pin-where">{s("mengajar.layak.eyebrow")}</p>
@@ -172,9 +194,7 @@ export default async function BerandaPengajar({
               </Link>
             </div>
           </div>
-        ) : (
-          <div data-tur="layak"><Kosong jenis="belum" kalimat={s("mengajar.layak.kosong")} /></div>
-        )}
+        ) : null}
 
         <div className="pin-sec" data-tur="kelas">
           <h2>{s("mengajar.kelas.judul")}</h2>
@@ -185,16 +205,14 @@ export default async function BerandaPengajar({
             <div className="pin-list">
               {konteks.kelas.map((k) => {
                 const r = ringkas[k.id];
-                const jalan = buka.filter((b) => b.nodeId === k.id);
                 const meta = [
                   r?.mapel,
                   `${format.number(r?.murid ?? 0, locale)} ${format.satuan(r?.murid ?? 0, s(kataAnggota("mengajar.bukti.murid", k.jenis)), locale)}`,
-                  ...jalan.map(
-                    (b) =>
-                      `${judulAsesmen(b, locale, zonaDari(k.institusi))} · ${format.number(b.mengumpulkan, locale)}/${format.number(r?.murid ?? 0, locale)} ${s("mengajar.bukti.kumpul").toLowerCase()}`,
-                  ),
+                  // AR-D (R-2, Daisy M4): the class card keeps no running assessment at all: each is named, dated and counted once, below
                 ].filter(Boolean);
-                const tunggu = menunggu[k.id] ?? [];
+                // AR-D (Daisy 03:51Z, M4): «Lihat murid yang belum mengumpulkan» (f1) is the action of each running row below, never
+                // a second mention here; the class card keeps the other act that waits on the class (material it may be given)
+                const tunggu = (menunggu[k.id] ?? []).filter((m) => m.key !== "f1");
                 return (
                   <Link key={k.id} className="pin-row" href={`/mengajar/${k.id}`}>
                     <span className="pin-title">{k.nama}</span>
@@ -218,27 +236,46 @@ export default async function BerandaPengajar({
           )}
         </div>
 
-        <div className="pin-sec" data-tur="berjalan">
+        <div className="pin-sec" data-tur="berjalan" id="berjalan">
           <h2>{s("mengajar.berjalan.judul")}</h2>
-          {buka.length === 0 ? (
+          {buka.length === 0 && tertahan.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("mengajar.berjalan.kosong")} />
           ) : (
             <div className="pin-list">
-              {buka.map((b) => (
+              {/* AR-D (Q1): the running assessments, then the closed ones that still hold a sitting a lifted suspension held,
+                  the same row with the held wording «Siapa» uses */}
+              {berjalanUrut.map(({ b, ditahan }) => (
                 // UX-37: a running assessment opens who has submitted it, as «Lihat bukti» and /langkah lead there
                 <Link key={b.id} className="pin-row" href={`/mengajar/${b.nodeId}/siapa?penugasan=${b.id}`}>
                   <span className="pin-title">
                     {judulAsesmen(b, locale, zonaDari(sekolahKelas.get(b.nodeId)))} · {nama.get(b.nodeId) ?? ""}
                   </span>
                   <span className="pin-rowmeta">
-                    {b.ditutup ? <span>{tanggal(b.ditutup, "hari", locale, zonaDari(sekolahKelas.get(b.nodeId)))}</span> : null}
-                    <span>
-                      {format.number(b.mengumpulkan, locale)}/
-                      {format.number(ringkas[b.nodeId]?.murid ?? 0, locale)}{" "}
-                      {s("mengajar.bukti.kumpul").toLowerCase()}
-                    </span>
+                    {/* R-2: every date with its label, none bare */}
+                    {labelTanggal(b, s, locale, zonaDari(sekolahKelas.get(b.nodeId))).map((x) => <span key={x}>{x}</span>)}
+                    {ditahan ? null : (
+                      <span>
+                        {format.number(b.mengumpulkan, locale)}/
+                        {format.number(ringkas[b.nodeId]?.murid ?? 0, locale)}{" "}
+                        {s("mengajar.bukti.kumpul").toLowerCase()}
+                      </span>
+                    )}
+                    {ditahan || belumMengumpulkan(b, ringkas[b.nodeId]?.murid ?? 0) === 0 ? null : (
+                      // the row is already the link to this assessment's «Siapa»: the act is said on it, with its own number
+                      <span data-belum-baris={belumMengumpulkan(b, ringkas[b.nodeId]?.murid ?? 0)}>
+                        {kataMenunggu({ key: "f1", belum: belumMengumpulkan(b, ringkas[b.nodeId]?.murid ?? 0), href: "" }, s, locale,
+                          kataAnggota("mengajar.bukti.murid", jenisKelas.get(b.nodeId) ?? "LEARNER")).judul}
+                      </span>
+                    )}
+                    {(menungguBaris.get(b.id) ?? 0) > 0 ? (
+                      <span data-menunggu-baris={menungguBaris.get(b.id)}>
+                        {format.tunggal(s("mengajar.berjalan.menunggu").split("{n}").join(format.number(menungguBaris.get(b.id) ?? 0, locale)), locale)}
+                      </span>
+                    ) : null}
                   </span>
-                  <span className="pin-pill pin-neutral">{s("mengajar.status.berjalan")}</span>
+                  {ditahan
+                    ? <span className="pin-pill pin-attention">{s("atur.meta.ditahan_menunggu")}</span>
+                    : <span className="pin-pill pin-neutral">{s("mengajar.status.berjalan")}</span>}
                 </Link>
               ))}
             </div>

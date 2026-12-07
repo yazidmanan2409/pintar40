@@ -1,7 +1,9 @@
 import PeranSayaBerakhir from "@/components/peran/PeranSayaBerakhir";
 import DaftarAntrean from "@/components/kesempatan/DaftarAntrean";
 import FokusPanel from "@/components/FokusPanel";
-import { jumlahKesempatanMenunggu } from "@/lib/pengerjaan";
+import MenungguAnda from "@/components/menunggu/MenungguAnda";
+import { JENIS_PIMPINAN, jumlah, menungguSaya, rute } from "@/lib/menunggu";
+import { tempatSaya } from "@/lib/konteks-server";
 import Link from "next/link";
 import KisiTopik, { susunKisi, type KolomKisi } from "@/components/laporan/KisiTopik";
 import { JudulBagian } from "@/components/laporan/tata";
@@ -94,15 +96,17 @@ export default async function Pimpinan({
   // classes, each class of the branch answers for itself (BOB-06's
   // buktiPerKelas), never summed; standing at a class, buktiPimpinan asks it.
   const diKelas = dipilih.kind === "CLASS";
-  const [keputusan, bukti, perKelas, catatanPd] = await Promise.all([
+  const [keputusan, bukti, perKelas, catatanPd, tungguAnda, tempat] = await Promise.all([
     pim.keputusanSaya(),
     pim.buktiPimpinan(dipilih.id, dipilih.institusi),
     diKelas ? Promise.resolve([] as pim.BuktiKelas[]) : pim.buktiPerKelas(dipilih.id).catch(() => [] as pim.BuktiKelas[]),
     // DAISY-34 (D-070(a)): the professional-learning records this reader may open; links only, never a figure
     tempatCatatan(),
+    // AR-D (L-58): everything that waits for this reader to decide, from the one reading every surface draws
+    menungguSaya(),
+    tempatSaya(),
   ]);
 
-  const nKesempatan = await jumlahKesempatanMenunggu(dipilih.institusi);
   const tertib = urutan(keputusan);
   // the owner's ruling (10 Nov): each decision's dates on its own school's clock
   const zonaDari = await zonaSekolahBanyak(await supabaseServer(), tertib.map((k) => k.institusi));
@@ -146,12 +150,6 @@ export default async function Pimpinan({
         </div>
         {/* B0: the reader's own role ending within seven days (nothing when none) */}
         <PeranSayaBerakhir locale={locale} />
-        {/* A1 (O41-16): requests for another attempt this reader may decide, the same line a school admin reads on Konfigurasi */}
-        {nKesempatan > 0 ? (
-          <p className="pin-noprint" data-menunggu-jenis="kesempatan">
-            <Link className="pin-tautan" href="/pimpinan?kesempatan=buka#kesempatan"><span className="pin-num">{format.number(nKesempatan, locale)}</span> {s("kesempatan.menunggu")}</Link>
-          </p>
-        ) : null}
         {/* the queue itself, on this home, once the line is followed (and after each decision taken from it) */}
         {sp.kesempatan === "buka" ? (
           <>
@@ -188,18 +186,19 @@ export default async function Pimpinan({
         <section className="pin-sec" aria-labelledby="pin-antre">
           {judulBagian("pin-antre", s("pimpinan.menunggu.judul"))}
 
-          {/* A TRUTHFUL NOTHING. An empty queue reads as a finished sentence,
-              not as an empty container apologising for itself. */}
-          {antre.length === 0 ? (
-            <p className="pin-empty">{s("pimpinan.menunggu.nihil")}</p>
-          ) : antre.length === 1 ? (
+          {/* AR-D (L-58): ONE count and ONE list. The count is every kind of decision this reader owns (the reading's sum:
+              decisions, requests for another attempt, key corrections, integrity notes); the rows say which; and when none
+              waits, the one empty line (menunggu.kosong), never a second one of this page's own. */}
+          {jumlah(tungguAnda, JENIS_PIMPINAN) === 1 ? (
             <p className="pin-lede">{s("pimpinan.menunggu.satu")}</p>
-          ) : (
+          ) : jumlah(tungguAnda, JENIS_PIMPINAN) > 1 ? (
             <p className="pin-lede">
-              <span className="pin-num">{format.number(antre.length, locale)}</span>{" "}
+              <span className="pin-num">{format.number(jumlah(tungguAnda, JENIS_PIMPINAN), locale)}</span>{" "}
               {s("pimpinan.menunggu.banyak")}
             </p>
-          )}
+          ) : null}
+          <MenungguAnda baris={tungguAnda} locale={locale} persona="staff" jenis={JENIS_PIMPINAN}
+            judulSebagai="h3" tanpaJudul tautan={rute(tempat)} />
 
           {antre.length > 1 ? <p className="pin-meta">{s("pimpinan.urutan")}</p> : null}
 
@@ -222,7 +221,9 @@ export default async function Pimpinan({
             />
           ))}
 
-          <p className="pin-mm">{s("pimpinan.memutuskan")}</p>
+          {/* Daisy M2: «PINTAR proposes, a human decides» is true of a decision card PINTAR put up, and of nothing else here
+              (a retake request, a key correction and an integrity note are other people's) */}
+          {tertib.length > 0 ? <p className="pin-mm">{s("pimpinan.memutuskan")}</p> : null}
         </section>
 
         {/* ── C. WHAT THE EVIDENCE SUPPORTS ─────────────────────────────── */}

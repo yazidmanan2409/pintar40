@@ -233,11 +233,17 @@ begin
     update public.persons set anonymized_at = now(), display_name = pintar_id where id = (select s.person_id from public.assessment_sessions s where s.id = v_sesi);
     v_t := selftest.l1f4_kode(format('select * from public.certificate_prepare(%L, 1::smallint)', v_sesi));
     if v_t <> 'OK' then v_probs := selftest.f11_note(v_probs, 'L1F4-K05', 'the certificate already issued is not returned as before: ' || v_t); end if;
-    select s.id into v_sesi from public.assessment_sessions s
-     where s.mode = 'POST_TEST' and s.status = 'FINALIZED' and s.class_node_id is not null and s.id <> v_sesi
-       and not exists (select 1 from public.certificates c where c.session_id = s.id)
-       and exists (select 1 from public.official_sessions o where o.id = s.id)   -- official, so nothing else refuses it
-     order by s.finalized_at desc limit 1;
+    -- AR-D (owner, 7 Dec: no normalised permanent red): the second sitting is made HERE, not found. The clean seed holds one finished
+    -- Uji Penguasaan and it is the first's; a second official, uncertified one existed only while earlier suites of the same run
+    -- had left theirs, so this case was red alone and on a database those suites had cleared, and green only in full order.
+    v := selftest.f13_kunci_dunia(2, 1);
+    v_post := (v ->> 'post')::uuid;
+    select i2.id into v_y from public.items i2 join public.lessons l on l.id = i2.lesson_id join public.modules m2 on m2.id = l.module_id
+     where m2.course_id = (v ->> 'course')::uuid and i2.stem like 'Pertanyaan akhir nomor 1%';
+    v_sesi := selftest.f13_kunci_duduk((v -> 'sesi' ->> 'u1')::uuid, v_post, v_y, 'B');
+    if not exists (select 1 from public.official_sessions o where o.id = v_sesi) then
+      raise exception 'L1F4-K05: the second sitting made here is not official (it would be refused for another reason)';
+    end if;
     update public.persons set anonymized_at = now(), display_name = pintar_id where id = (select s.person_id from public.assessment_sessions s where s.id = v_sesi);
     v_t := selftest.l1f4_kode(format('select * from public.certificate_prepare(%L, 1::smallint)', v_sesi));
     if v_t not like 'P0001:not eligible: the holder''s personal data was deleted%' or exists (select 1 from public.certificates c where c.session_id = v_sesi) then

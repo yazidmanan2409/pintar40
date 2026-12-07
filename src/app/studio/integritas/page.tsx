@@ -2,6 +2,8 @@ import { redirect } from "next/navigation";
 import { enumLabel, format } from "@/lib/hle";
 import { currentLocale } from "@/lib/locale";
 import Kosong from "@/components/Kosong";
+import MenungguAnda from "@/components/menunggu/MenungguAnda";
+import { garisKosong, menungguSaya } from "@/lib/menunggu";
 import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { button, card, field, kataStudio, label, outcomeLine, studioInstitutions, when, tabSaya, zonaStudio } from "../_lib";
@@ -56,11 +58,13 @@ export default async function Integritas({ searchParams }: { searchParams: Searc
   const pemilik = (await currentViewer())?.personId ?? "";
   const ditolak = (bagian: string) => sp.hasil === "gagal" && sp.bagian === bagian;
   const halTinjau = halamanDiminta(sp.hal_tinjau);
-  const [{ data: signals }, { data: tercatat }, { data: lain }] = await Promise.all([
+  const [{ data: signals }, { data: tercatat }, { data: lain }, tungguAnda] = await Promise.all([
     supabase.rpc("integrity_signals_awaiting_review"),
     supabase.rpc("integrity_reviews_recorded", { p_hal: halTinjau }),
     // owner, 9 Nov (SI-D01): oversight of other departments is a count only; their cases stay with their reviewers
     supabase.rpc("integrity_signals_waiting_elsewhere"),
+    // AR-D (L-69): the one reading of what waits for this reader; this page's empty line is claimed from it
+    menungguSaya(),
   ]);
   // L3 (D-127 Q2): the working context's school only (studioInstitutions is narrowed to it)
   const sekolah = new Set((await studioInstitutions()).map((i) => i.id));
@@ -137,7 +141,10 @@ export default async function Integritas({ searchParams }: { searchParams: Searc
         <h3 id="integritas-menunggu" className="pin-studio-h3">{s("studio.integritas.menunggu.judul")}</h3>
         {bySession.size === 0 ? (
           // W3.2 (Empty state, «not yet»): nothing is waiting, which is good news; there is no action to offer
-          <Kosong jenis="belum" kalimat={s("studio.integritas.kosong")} />
+          garisKosong(tungguAnda, ["integritas"])
+            ? <Kosong jenis="belum" kalimat={s("studio.integritas.kosong")} />
+            // the reading says some wait, in a part of the school this page's working context leaves out: a count, never «empty»
+            : <MenungguAnda baris={tungguAnda} locale={locale} persona="staff" jenis={["integritas"]} kosong={false} judulSebagai="h3" />
         ) : (
           <ul className="pin-daftar">
             {[...bySession.entries()].map(([session, group]) => (

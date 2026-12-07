@@ -123,8 +123,8 @@ export const b5cTests: SelfTest[] = [
         "«Yang bisa Anda lakukan sekarang» decides its waiting acts by itself rather than through menungguKelas");
       const beranda = kode(baca(ctx.repoRoot, "src/app/mengajar/page.tsx"));
       c.expect(/ajar\.menungguBeranda\(konteks\.kelas, buka, ringkas\)/.test(beranda)
-        && /const tunggu = menunggu\[k\.id\] \?\? \[\];[\s\S]*?<Link key=\{k\.id\} className="pin-row" href=\{`\/mengajar\/\$\{k\.id\}`\}>[\s\S]*?tunggu\.map\(\(m\) => \([\s\S]*?kataMenunggu\(m, s, locale, kataAnggota\("mengajar\.bukti\.murid", k\.jenis\)\)\.judul/.test(beranda),
-        "the home does not show each class's waiting work in its row");
+        && /const tunggu = \(menunggu\[k\.id\] \?\? \[\]\)\.filter\(\(m\) => m\.key !== "f1"\);[\s\S]*?<Link key=\{k\.id\} className="pin-row" href=\{`\/mengajar\/\$\{k\.id\}`\}>[\s\S]*?tunggu\.map\(\(m\) => \([\s\S]*?kataMenunggu\(m, s, locale, kataAnggota\("mengajar\.bukti\.murid", k\.jenis\)\)\.judul/.test(beranda),
+        "the home does not show each class's waiting work in its row (AR-D M4: the f1 act is each running row's, not the card's)");
       c.expect(/buka\.map\(\(b\) => \([\s\S]*?<Link key=\{b\.id\} className="pin-row" href=\{`\/mengajar\/\$\{b\.nodeId\}\/siapa\?penugasan=\$\{b\.id\}`\}>/.test(beranda)
         && !/<div key=\{b\.id\} className="pin-row">/.test(beranda), "a «Sedang berjalan» row does not open");
       const ajar = kode(baca(ctx.repoRoot, "src/lib/pengajar.ts"));

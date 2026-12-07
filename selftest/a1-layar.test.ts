@@ -888,7 +888,8 @@ rollback;
         if (!c.expect(typeof kadep0 !== "string", String(kadep0))) return c.verdict("");
         const kadep = kadep0 as Komputer;
         const hp = await (await kadep.halaman("/pimpinan")).text();
-        const garisP = /<p[^>]*data-menunggu-jenis="kesempatan"[\s\S]*?<\/p>/.exec(rapi(hp))?.[0] ?? "";
+        // AR-D: the line is one row of «Menunggu Anda» (kind ulang), the same sentence and the same link
+        const garisP = /<li[^>]*data-menunggu-jenis="ulang"[\s\S]*?<\/li>/.exec(rapi(hp))?.[0] ?? "";
         c.expect(/href="\/pimpinan\?kesempatan=buka#kesempatan"/.test(garisP) && /\d+ permintaan kesempatan tambahan menunggu persetujuan/.test(teks(garisP)), `the head of department's home does not carry the line: ${teks(garisP)}`);
         const hq = await (await kadep.halaman("/pimpinan?kesempatan=buka")).text();
         const milik = butir(hq, r1), lain = butir(hq, r2);

@@ -82,13 +82,16 @@ export const bob40Tests: SelfTest[] = [
       // 8. preserved: the card, its link to step 2 of Siapkan, and the quiet line
       const hal = tanpaKomentar(readFileSync(join(ctx.repoRoot, "src", "app", "mengajar", "page.tsx"), "utf8"));
       c.expect(/href=\{`\/mengajar\/\$\{satu\.kelasId\}\/siapkan\?terbitan=\$\{satu\.terbitanId\}`\}/.test(hal), "the suggestion no longer links to step 2 of Siapkan for its class");
-      c.expect(/s\("mengajar\.layak\.kosong"\)/.test(hal), "the quiet line no longer shows when nothing qualifies");
+      // RESTATED, AR-D (L-45): with nothing that fits, the suggestion draws nothing; the one line that says nothing waits is
+      // the «Menunggu Anda» block's, drawn from menunggu_saya, never a line of the suggestion's own (it was false while a request waited)
+      c.expect(/\) : null\}/.test(hal) && !/mengajar\.layak\.kosong/.test(hal) && /<MenungguAnda\b/.test(hal),
+        "with nothing that qualifies the home draws a line of its own again, or no longer draws the Menunggu Anda block");
 
       return c.verdict(
         "pilihSatuHal, executed: a Grade 5 class holding Matematika SD 5 is offered the next release of that course first (a " +
           "continuation), then the next course of the same subject, stage and grade in its lineage, and never an SMA 10, an SD 1 or " +
           "another subject's course; with nothing of its kind left, or with no assignment at all, nothing is suggested; satuHal reads " +
-          "subject, stage and grade_label and chooses through it; the card's link to step 2 of Siapkan and the quiet line are unchanged",
+          "subject, stage and grade_label and chooses through it; the card's link to step 2 of Siapkan is unchanged, and nothing qualifying draws no line of its own (the Menunggu Anda block speaks)",
       );
     },
   },

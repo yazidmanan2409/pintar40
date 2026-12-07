@@ -184,7 +184,7 @@ export type HleEvent =
   // learner's screen would be the system telling a child to wait.
   | "pimpinan.eyebrow" | "pimpinan.judul" | "pimpinan.batas" | "pimpinan.urutan"
   | "pimpinan.memutuskan" | "pimpinan.ditolak" | "laporan.ditolak" | "config.persiapan.murid.tanpa_kelas" | "laporan.sekolah.perhatian_banyak" | "laporan.sekolah.ranah_tertahan_semua.murid.satu" | "laporan.sekolah.ranah_tertahan_semua.murid.banyak" | "laporan.sekolah.ranah_tertahan_semua.kelas.satu" | "laporan.sekolah.ranah_tertahan_semua.kelas.banyak" | "laporan.sekolah.ranah_tertahan.murid.satu" | "laporan.sekolah.ranah_tertahan.murid.banyak" | "laporan.sekolah.ranah_tertahan.kelas.satu" | "laporan.sekolah.ranah_tertahan.kelas.banyak" | "laporan.sekolah.angkatan_belum.pindah" | "laporan.sekolah.ranah_tertahan.pindah.satu" | "laporan.sekolah.ranah_tertahan.pindah.banyak" | "laporan.sekolah.ranah_tertahan_semua.pindah.satu" | "laporan.sekolah.ranah_tertahan_semua.pindah.banyak" | "laporan.sekolah.angkatan_belum.murid" | "laporan.sekolah.angkatan_belum.kelas" | "laporan.sekolah.angkatan_tak_tercatat" | "laporan.bab.dasar" | "laporan.bab.belum" | "laporan.bab.murid" | "metrik.bab.label" | "metrik.bab.arti"
-  | "pimpinan.menunggu.nihil" | "pimpinan.menunggu.satu" | "pimpinan.menunggu.banyak"
+  | "pimpinan.menunggu.satu" | "pimpinan.menunggu.banyak"
   | "pimpinan.menunggu.judul" | "pimpinan.perlu_diketahui" | "pimpinan.perlu_diketahui.sub"
   | "pimpinan.lingkup.judul" | "pimpinan.lingkup.pilih" | "pimpinan.lingkup.kosong"
   | "pimpinan.lingkup.semua" | "pimpinan.buka.simpul"
@@ -2480,7 +2480,11 @@ export type HleEvent =
   | "mengajar.sapa.malam"
   | "mengajar.beranda.intro"
   | "mengajar.layak.eyebrow"
-  | "mengajar.layak.kosong"
+  | "menunggu.judul" | "menunggu.kosong"
+  | "menunggu.guru.lepas" | "menunggu.guru.lanjut"
+  | "menunggu.pimpinan.keputusan" | "menunggu.pimpinan.ulang"
+  | "menunggu.koreksi" | "menunggu.integritas"
+  | "mengajar.berjalan.dibuka" | "mengajar.berjalan.ditutup" | "mengajar.berjalan.tanpa_tutup"
   | "mengajar.layak.kelas_baru"
   | "mengajar.layak.sebab"
   | "mengajar.layak.terbit"
@@ -2493,6 +2497,7 @@ export type HleEvent =
   | "mengajar.berjalan.judul"
   | "mengajar.berjalan.kelas"
   | "mengajar.berjalan.kosong"
+  | "mengajar.berjalan.menunggu"
   | "mengajar.melihat"
   | "mengajar.kelas.intro"
   | "mengajar.pindah"
@@ -3974,7 +3979,6 @@ const table: Table = {
 
   // A TRUTHFUL NOTHING. An empty queue is a real and good answer, not a failure
   // and not an empty container explaining that it is empty.
-  "pimpinan.menunggu.nihil": { default: "Tidak ada keputusan yang menunggu Anda.", en: "No decisions are waiting for you." },
   "pimpinan.menunggu.satu": { default: "Satu keputusan menunggu Anda.", en: "One decision is waiting for you." },
   "pimpinan.menunggu.banyak": { default: "keputusan menunggu Anda.", en: "decisions are waiting for you." },
   "pimpinan.menunggu.judul": { default: "Keputusan", en: "Decisions" },
@@ -6476,7 +6480,7 @@ const table: Table = {
   "studio.state.ACTION_REQUIRED": { default: "Perlu tindakan", en: "Needs action" },
   "studio.state.BLOCKED": { default: "Tertahan", en: "Held" },
   "studio.state.explain.READY": { default: "Paket ini siap diterbitkan.", en: "This package is ready to publish." },
-  "studio.state.explain.ACTION_REQUIRED": { default: "Ada yang bisa Anda selesaikan sekarang di Studio.", en: "There is something you can finish now in the Studio." },
+  "studio.state.explain.ACTION_REQUIRED": { default: "Langkah berikutnya, «{langkah}», menunggu Anda.", en: "The next step, «{langkah}», is waiting for you." },
   "studio.state.MENUNGGU": { default: "Menunggu orang lain", en: "Waiting on someone else" },
   "studio.state.explain.MENUNGGU": { default: "Langkah berikutnya, «{langkah}», diambil oleh {siapa}. PINTAR tidak mengirim pemberitahuan: beri tahu mereka bahwa paket ini menunggu.", en: "The next step, «{langkah}», is taken by {siapa}. PINTAR sends no notification: let them know this package is waiting." },
   "studio.state.explain.BLOCKED": { default: "Ada yang harus diperbaiki pada isinya sebelum paket ini bisa lanjut.", en: "Something in the content must be fixed before this package can go further." },
@@ -8090,7 +8094,20 @@ const table: Table = {
   "mengajar.sapa.malam": { default: "Selamat malam", en: "Good evening" },
   "mengajar.beranda.intro": { default: "Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda.", en: "The one thing most worth doing first, then the classes in your teaching scope." },
   "mengajar.layak.eyebrow": { default: "Layak dikerjakan lebih dulu", en: "Worth doing first" },
-  "mengajar.layak.kosong": { default: "Tidak ada yang menunggu keputusan Anda hari ini.", en: "Nothing is waiting on your decision today." },
+  // AR-D (C-4; ARD-KATA 5de9a6f8, 1281d695, 16e9f172): one block, «Menunggu Anda», on every surface that owns a decision, and
+  // ONE empty line for them all. The count stands in {n}; English singularises through format.tunggal.
+  "menunggu.judul": { default: "Menunggu Anda", en: "Waiting for you" },
+  "menunggu.kosong": { default: "Tidak ada yang menunggu keputusan Anda.", en: "Nothing is waiting on your decision." },
+  "menunggu.guru.lepas": { default: "{n} pengerjaan ditahan, menunggu keputusan Anda", en: "{n} held sittings waiting for your decision" },
+  "menunggu.guru.lanjut": { default: "{n} murid meminta izin melanjutkan", en: "{n} students asking to continue" },
+  "menunggu.pimpinan.keputusan": { default: "{n} keputusan pimpinan menunggu Anda", en: "{n} management decisions waiting for you" },
+  "menunggu.pimpinan.ulang": { default: "{n} permintaan kesempatan tambahan menunggu persetujuan Anda", en: "{n} requests for an extra attempt waiting for your approval" },
+  "menunggu.koreksi": { default: "{n} perbaikan kunci menunggu konfirmasi Anda", en: "{n} key corrections waiting for your confirmation" },
+  "menunggu.integritas": { default: "{n} catatan integritas menunggu tinjauan Anda", en: "{n} integrity notes waiting for your review" },
+  // R-2: every date of a running assessment carries its label (no bare date)
+  "mengajar.berjalan.dibuka": { default: "dibuka {tanggal}", en: "opened {tanggal}" },
+  "mengajar.berjalan.ditutup": { default: "jadwal ditutup {tanggal}", en: "the schedule closes {tanggal}" },
+  "mengajar.berjalan.tanpa_tutup": { default: "tanpa jadwal tutup", en: "no scheduled close" },
   // W16: a class with no material at all while the school has published some (no course is proposed: BOB-40)
   "mengajar.layak.kelas_baru": { default: "Materi yang diterbitkan sekolah belum disediakan untuk", en: "The school's published material is not yet available to" },
   "mengajar.layak.sebab": { default: "Sudah diterbitkan sekolah dan bisa disediakan kapan pun Anda siap.", en: "Published by the school and can be made available whenever you are ready." },
@@ -8104,6 +8121,7 @@ const table: Table = {
   "mengajar.berjalan.judul": { default: "Sedang berjalan", en: "Currently open" },
   "mengajar.berjalan.kelas": { default: "Yang sedang berjalan di kelas ini", en: "Open in this class right now" },
   "mengajar.berjalan.kosong": { default: "Tidak ada yang sedang berjalan.", en: "Nothing is open right now." },
+  "mengajar.berjalan.menunggu": { default: "{n} menunggu keputusan Anda", en: "{n} waiting for your decision" },
   "mengajar.melihat": { default: "Anda sedang melihat", en: "You are viewing" },
   "mengajar.kelas.intro": { default: "Kelas ini tampil karena sekolah menugaskan Anda ke lingkup yang mencakupnya. Daftar murid berasal dari pendaftaran sekolah, bukan dari PINTAR.", en: "This class appears because the school assigned you to a scope that contains it. The student list comes from the school's enrolment, not from PINTAR." },
   "mengajar.pindah": { default: "Pindah kelas", en: "Switch class" },
@@ -8533,7 +8551,7 @@ export const format = {
    */
   tunggal(teks: string, locale: Locale = "id"): string {
     if (locale !== "en") return teks;
-    return teks.replace(/(^|[^\d.,])1 (student|learner|participant|topic|pair|sitting|objective|learning objective)s\b/g, "$11 $2");
+    return teks.replace(/(^|[^\d.,])1 ((?:(?:key|integrity|held|leadership) )?(?:student|learner|participant|topic|pair|sitting|objective|learning objective|request|correction|note|decision))s\b/g, "$11 $2");
   },
   /** A4: the noun beside a count, singular in English when the count is one («1 learner»); Indonesian unchanged. */
   satuan(count: number, kata: string, locale: Locale = "id"): string {
@@ -8648,7 +8666,8 @@ export function batasHari(hari: string, ujung: "awal" | "akhir", zona: string = 
  */
 // `audit.`: the Jejak Audit's words for an action, an area and a table (D-140, DG-11), read on Konfigurasi only, by the
 // administrators who may read the log; never addressed to a learner or to the public.
-const STAFF_ONLY_PREFIXES = ["studio.", "config.", "pimpinan.", "pendataan.", "audit."] as const;
+// AR-D: «Menunggu Anda» (menunggu.) is read by teachers and leaders only, never by a learner or the public
+const STAFF_ONLY_PREFIXES = ["studio.", "config.", "pimpinan.", "pendataan.", "audit.", "menunggu."] as const;
 
 export function isStaffOnly(event: HleEvent): boolean {
   return STAFF_ONLY_PREFIXES.some((p) => event.startsWith(p));

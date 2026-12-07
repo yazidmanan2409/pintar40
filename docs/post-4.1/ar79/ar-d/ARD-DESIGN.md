@@ -111,3 +111,46 @@ The code is at claude/audit-79-world d50eb52e, audit/perjalanan/ar-d.mjs (fixtur
 - **The empty line:** while anything waits, none of «Tidak ada yang menunggu keputusan Anda», «Tidak ada keputusan yang menunggu Anda» or studio.beranda.tak_ada_tugas appears. With nothing waiting, exactly «Tidak ada yang menunggu keputusan Anda.».
 - **R-2:** each row under «Sedang berjalan» / «Yang sedang berjalan di kelas ini» says «dibuka X» and either «jadwal ditutup X» or «tanpa jadwal tutup». No date stands outside those labels. The row's title appears exactly once in main, so /mengajar's class card names no running assessment, as §4 has it.
 - **Hooks (agreed):** the block carries `data-menunggu`, and each row `data-menunggu-jenis="<jenis>"` with `data-n`. The harness reads them **as well as** the words, never instead of them.
+
+## 10 · As built (7 Dec), and what differs from the design
+
+**Hook name.** The contract above says `data-menunggu`; the audit builder's code reads `data-menunggu-anda` on the block (and `data-menunggu-jenis`, `data-n` on the rows). Built as the code reads it. ~~`data-menunggu`~~
+
+**One reading, one caller.** `menunggu_saya()` (migration 20270129100000) is the only reader; `src/lib/menunggu.ts` is its only caller, and ARD-A04 sweeps `src` for a second. A reading that failed is `null`, never an empty list, and the empty line is claimed only for a successful empty reading (`garisKosong`). A person is not told «nothing waits» because the database was unreachable.
+
+**Kind C (`ulang`) leaves out requests from passed learners (L-166, owner decision).** A learner who passed has no voluntary retake, so a request that has lapsed under 322 is not waiting for anyone. It is counted on `not lulus_berlaku(person, learning assignment)`, with a plant (`ard:ulang-lulus`). The requester and the learner are never counted for their own request (`ard:ulang-peminta`).
+
+**One deviation from D-2, flagged to Sharon.** `selftest/db/fable22.sql:463` pins that no function other than `konteks_*` and `sesi_akhiri_inti` reads the working context (D-127: the working context narrows presentation and never authority). So the count spans every school where the caller holds the authority, and `lingkup` is that school's name when every counted row is in one school, otherwise null. It is not drawn: the page's own working school is the context the person stands in. The narrower and safer scope is the caller's own authority.
+
+**Registry.** One row, `STAFF`. It declares no single capability (each kind has its own), so its authorisation kind is null.
+
+**No class link for `lepas` / `lanjut`.** The reading carries counts only (D-4: no ids), so there is no class to link to. The rows on /mengajar are not links; the teacher finds the learner in the class's «Siapa» panel, which is already on the page. Kind C links to the approver's queue.
+
+**Daisy's column finding (/pimpinan «C Penguasaan per topik», 1280).** The table `.pin-lk-kisi-tabel` had a style for the record and for print, none for the screen, so the columns ran into each other at 1280. Fixed in `experience.css` with the screen rules (width, collapsed borders, cell padding, header rule). ARD-A08 reads the screen rules with the print blocks stripped.
+
+**English wording to confirm (Daisy).** `menunggu.pimpinan.keputusan` in English, «{n} leadership decisions waiting for you», is provisional wording of the build, not from ARD-KATA.
+
+**Retired.** `mengajar.layak.kosong` and `pimpinan.menunggu.nihil` (the two false empty lines), and the separate retake line on /pimpinan: the count is now one row of the block.
+
+**Not in AR-D.** Konfigurasi's «Yang menunggu» and the rule of Daisy's about it go to AR-H; the count of waiting AI drafts goes with L-143 to AR-E.
+
+**Sharon, 02:16Z (a to d accepted, each with a red case).**
+- **319-S1:** the revoke and its assertion only, in AR-D's migration. The older functions (`daftar_pengerjaan`, `my_cycle_state`, `session_outcome`) are existing grants and are not touched here: a separate security decision for the owner, which Sharon writes up. The `arc-c4:222` pin stays.
+- **a. Working context accepted;** her D-2 wording is superseded on that point. Red cases (ARD-D05): authority in one school counts only that school; two live assignments count both with no single school named; a revoked or an expired assignment counts nothing from its school; a plant that counts across all schools is caught (`/* ard:keputusan-tempat */`).
+- **b. Registry, one STAFF row with kind null:** accepted because the note names each kind's own predicate (`boleh_atas_sesi` with CAN_MANAGE_SITTINGS or CAN_REVIEW_INTEGRITY, `boleh_putuskan_percobaan`, `management_scope_over_node`, `koreksi_penegas`) and ARD-D06 pins each count to the screen's own read: retake queue, decision queue, correction queue, integrity queue, professional exclusion included (ARD-D03 does lepas and lanjut against `daftar_pengerjaan`).
+- **c. A2A-T01 class T:** the body asks `pengerjaan_tenggat_efektif` and holds no deadline arithmetic (ARD-D06 reads the body: no interval, no deadline column).
+- **d. D2R-H18:** the correction count calls `koreksi_penegas` itself (ARD-D06), and only counts are returned (ARD-D02).
+
+
+### 10.x · The route (owner, 02:36Z; Daisy 02:46Z, 02:59Z, 03:00Z; Sharon 02:55Z)
+
+Every non-zero count is a way to its decisions, where permissions allow, and carries no id (D-4). `menunggu_saya` and the migration are unchanged.
+
+- **One function, `rute(tempat)`** in `src/lib/menunggu.ts`, over every purpose · place pair the reader holds (`tempatSaya()`). **Each kind is routed by its own target's rule** (Sharon: never «any pair serves the page», never a Studio home that lists no decision): a pair that serves the page (`melayani`) AND carries what the act needs there. The target page decides again from the reader's grants, so a route widens nothing. A kind with no such pair is plain text.
+- **Targets:** `lepas`, `lanjut` → `/mengajar#berjalan` (a Mengajar pair with `CAN_MANAGE_SITTINGS`); `ulang` → `/pimpinan?kesempatan=buka#kesempatan` (a Pimpinan pair with `CAN_REVIEW_INTEGRITY`, never the platform operator), else `/konfigurasi/kesempatan` (a school administrator's school pair with it; the queue is drawn on `/pimpinan` only with `?kesempatan=buka`, so the anchor alone would land on nothing); `keputusan` → `/pimpinan#pin-antre` (a Pimpinan pair: Kepala departemen or Dekan are exactly `management_learner_roles`); `koreksi` → `/studio/tinjau` and `integritas` → `/studio/integritas`, only where a Studio pair has that tab (no `/studio` fallback).
+- **Look (Daisy):** the row's own sentence is the one link and is underlined (not colour alone, WCAG 1.4.1); a chevron ends it, drawn with an empty alternative text so it is not read; at least 44 px tall; focus ring; wraps at 320; `#berjalan` carries a scroll margin under the sticky header. A row with no route is plain text with none of that.
+- **The marker (Daisy 03:00Z):** each row of «Sedang berjalan» reads its own list (`daftar_pengerjaan`, the same read «Siapa» draws) and says `mengajar.berjalan.menunggu` («{n} menunggu keputusan Anda» / «{n} waiting for your decision»), n = held sittings of learners still in the class + continue requests nobody has allowed, nothing on a row with 0; those rows come first (`hitungMenunggu`, `urutMenunggu`). A number only; no learner, no id. `menunggu_saya` stays counts-only.
+- **A held sitting outlives its window (Sharon Q1, option b):** the scheduled closer skips a frozen sitting, so it can be held on an assignment whose window has closed (ARD-D07, executed). The teacher can still decide it (`lanjutkan_pengerjaan` has no window check; ending a held sitting needs it released first). `berjalanTertahan` lists the closed assignments that still hold an unfinished sitting, each confirmed from `daftar_pengerjaan` (FROZEN and the learner still active), in «Sedang berjalan» with its own labelled date and the existing `atur.meta.ditahan_menunggu`.
+- **Stated limit (for Sharon):** the count is on authority; `/mengajar` lists the working school's classes of the reader's teaching appointments. A reader with authority beyond that (an administrator who also teaches, or authority in several schools) can be counted more than the page lists. No sentence promises a list (pinned), the per-school empty line is the reading's, and the count was not narrowed (it would break D-1).
+- **EN:** `menunggu.pimpinan.keputusan` is «{n} management decisions waiting for you».
+- **Tests, red first:** ARD-A10 (`rute` over ten readers, four plants), ARD-A11 (pages take every link from `rute()`; the three anchors exist; no sentence promises a list), ARD-A12 (rendered look and stylesheet), ARD-A13 (`pilihTertahan` executed, plant), ARD-A14 (`hitungMenunggu`, `urutMenunggu`, the words), ARD-D07 (DB: a held sitting survives the closer past its window and is still counted and listed). ARD-D07 and the three anchor/words pins in ARD-A11 describe facts already true, so they pass on the previous build.
