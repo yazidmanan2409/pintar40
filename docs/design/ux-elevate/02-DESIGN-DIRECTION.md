@@ -62,7 +62,7 @@ I have drawn conservative positions and decided none of these.
 | Point | Where it shows | For |
 |---|---|---|
 | The class dot strip (one unnamed dot per learner) against «tidak dibandingkan, bukan peringkat». It follows the strip already in Ringkasan Kelas. | Concepts 02, 03 | Sharon, through Bob |
-| What a learner who has not passed may be told about retaking. I drew «Kesempatan mengulang diatur guru sesuai aturan sekolah». | Concept 01, screen 4 | Rule owners, through Bob |
+| A learner who has not passed and has no attempt left sees «Selesai» and «Tidak ada lagi yang menunggu». This is the honest end state (the school's limit was used), so the question is wording. I drew «Kesempatan mengulang diatur guru sesuai aturan sekolah». A learner with attempts left already sees an offer and «Mulai», which my concept should also show. | Concept 01, screen 4 | Daisy (wording) |
 | Names on the printed class page follow today's access rule for «Murid yang perlu penguatan». | Concept 03 | Sharon, through Bob |
 | Per-question views are not redrawn; any future drawing shows only what that role sees today. | Not drawn | Sharon, through Bob |
 | «Anda» for primary learners; the plum band on the certificate; one result vocabulary. | Wording throughout | Daisy |

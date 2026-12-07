@@ -51,7 +51,9 @@ PINTAR is honest, careful and calm, and it says so in sentences. Almost nothing 
 
 **8 · The first experience is a manual.** Every role's first screen is covered by a seven-step tour. For a grade 4 child it speaks as «Anda». Skipping it does not stop it returning on the next visit unless a box is ticked.
 
-**9 · The learner who does not pass reaches a dead end.** After «Belum lulus», «Apa berikutnya» says «Bab ini sudah selesai dikerjakan» and «Tidak ada lagi yang menunggu», and the home card is titled «Selesai». The next step is «Tanyakan kepada guru Anda». *(This touches the retake rule, so it is flagged for the people who own that rule; I recommend only how the page should feel once the rule is settled.)*
+**9 · When a learner has not passed and no attempt is left, the page reads as "done".** After «Belum lulus», «Apa berikutnya» says «Bab ini sudah selesai dikerjakan» and «Tidak ada lagi yang menunggu», and the home card is titled «Selesai». The result page says «Tanyakan kepada guru Anda kapan dapat mengulang».
+
+*What I saw, exactly:* Sinta Maharani, class 8B at SMP Sintetis Cendekia, «Persamaan Linear Satu Variabel», «Kesempatan ke-1», 5 of 6 with the must-be-right question missed. Her school's limit is one attempt, so she had none left: this is the product's honest end state, not a fault. I did not walk a learner who still had attempts; Daisy confirms that such a learner sees the offer («Kesempatan ke-n dari {batas} dapat dikerjakan», «Mulai»). The open question is one of words and feeling, which Daisy owns: «Selesai» beside «Belum lulus» reads as finished, at the moment the learner most needs to know what happens next.
 
 **10 · Small frictions.** The mastery test needs three actions per question (choose, «Simpan jawaban ini», «Berikutnya») where the first assessment needs one; «Sisa waktu 179 hari» is shown as a timer; the sign-in page puts four paragraphs of exceptions under the button and offers the class card, the youngest users' door, last and smallest; every class row in the structure editor carries a red «Nonaktifkan».
 
