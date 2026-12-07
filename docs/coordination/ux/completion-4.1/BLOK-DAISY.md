@@ -92,3 +92,6 @@
 | **di bawah target** | the one condition drawn warm, always with these words | an alarm for a person |
 | **dasar** | what a claim rests on | an explanation of the rule |
 | **bukan peringkat** | beside any list of names | a heading |
+| **Lebih dari satu tes** | a grid cell whose figure would mix tests: no figure shown (at or above the minimum only) | the dash (not enough data), a rating, or a figure |
+| **selesai** | the day a result became final (`finalized_at`), shown small on every grid figure | «dikerjakan» (untrue of a held or resumed sitting) |
+| **Saran dari Uji Penguasaan** | a learner's suggestion drawn from a Mastery Check (existing `rekomendasi.dari.penguasaan`; «Baca lagi:» is `hasil.baca_lagi`) | a duty; named by meaning, not a fourth card name |
