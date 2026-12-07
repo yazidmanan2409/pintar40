@@ -1,0 +1,77 @@
+# PINTAR · Elevating the Human Experience
+## 2 · Proposed design language · 3 · Concepts · 4 · What to do first
+
+**Status:** first draft, 7 December 2026. Recommendations and visual concepts only. No product code, database or deployment was touched. Every name and number in the images is invented.
+
+**Read with:** `01-INDEPENDENT-ASSESSMENT.md` (what I found). The images are in `konsep/`, with their HTML sources beside them.
+
+---
+
+## 2 · The design language, in five rules
+
+Sheet: `konsep/PINTAR-00-bahasa-desain.png`
+
+PINTAR's colour, typeface and calm stay exactly as they are. The proposal changes emphasis and form.
+
+| # | Rule | What it means on a screen |
+|---|---|---|
+| 1 | **Satu layar, satu hal** (one screen, one thing) | Each screen opens with what the person came for, set largest. Everything else is smaller or one tap away. |
+| 2 | **Tunjukkan, lalu katakan sekali** (show it, then say it once) | What can be drawn is drawn. Each fact has one home. |
+| 3 | **Bukti punya bentuk** (evidence has a shape) | A dot is a learner, a square is a question, a bar is a learning objective, a black line is the target. «Belum cukup bukti» has one shape too. |
+| 4 | **Setiap klaim membawa dasarnya** (every claim carries its basis) | One line under each finding: from what, from how many learners, as of when. Limits are stated once, at the foot. |
+| 5 | **Bentuk mengikuti keadaan** (form follows the situation) | Phone for "what now". Desktop for understanding. Paper for discussing and keeping. Same evidence, same meaning. |
+
+**What would make a PINTAR screen recognisable without the wordmark:**
+- a sentence written from the data as the headline;
+- the dot, the square, the bar and the black target line, used the same way everywhere;
+- the dashed «belum cukup bukti» state, which shows how close the evidence is instead of hiding it;
+- the basis line under every claim.
+
+No other educational product I know makes "we cannot conclude this yet" a visible, designed part of its identity. PINTAR already believes it. This makes it seen.
+
+## 3 · The concepts
+
+| Image | What it shows | What it replaces today |
+|---|---|---|
+| `PINTAR-01-murid-ponsel.png` | A learner on a phone: sign-in with the class card first; home as one labelled path with one button; the result when passed; the result when not passed. | Card sign-in as the last link; three header rows; the chapter shown twice; five unlabelled dots; a seven-step tour; a result page whose largest element is the word «Hasil». |
+| `PINTAR-02-guru-kelas.png` | One class page for a teacher on desktop: headline, one suggestion with its basis, where the class stands, which objectives need another look, what is running, what can be done. | Three pages («8A», «Lihat bukti», «Langkah berikutnya»), five equal buttons, a 560px column, policy sentences as openers. |
+| `PINTAR-03-guru-ponsel-cetak.png` | The same evidence on a phone (two screens) and on one composed A4 page with room to write. | A 3,600px phone page; a three-page printout that is the screen reflowed. |
+
+The learner's question screen is deliberately not redrawn. It is the best screen in the product.
+
+## 4 · What would help users most, in order
+
+| Order | Refinement | Who gains | Size of change |
+|---|---|---|---|
+| 1 | **The result moment** (passed and not passed), including saying plainly what comes next | Every learner, at the moment that matters most | One page |
+| 2 | **One designed «belum cukup bukti» state** in place of repeated empty cards | Teachers and leaders, on most evidence pages today | One component, many pages |
+| 3 | **Headline sentence and basis line on every evidence page**; policy explanations moved to the foot | Teachers, leaders | Pattern, applied page by page |
+| 4 | **One class page** in place of three, using the full width | Teachers, daily | One page; the largest single piece |
+| 5 | **Phone layouts designed for the phone** (learner header, teacher "today" view) | Learners on phones, teachers between lessons | Per page |
+| 6 | **Sign-in with the class card first; exceptions behind one door** | The youngest learners, on day one | One page |
+| 7 | **The tour replaced by screens that explain themselves**, with the tour kept in Bantuan | Everyone, on first use | Small |
+| 8 | **One printed page per report**, composed for paper | Teachers, leaders, meetings | Per report |
+| 9 | **One layout grammar** across Mengajar, Studio, Konfigurasi and Pimpinan | Staff with more than one role | Gradual |
+
+Items 1, 2 and 3 are small and would change how PINTAR feels more than anything else.
+
+## Open points, for the people who own them
+
+I have drawn conservative positions and decided none of these.
+
+| Point | Where it shows | For |
+|---|---|---|
+| The class dot strip (one unnamed dot per learner) against «tidak dibandingkan, bukan peringkat». It follows the strip already in Ringkasan Kelas. | Concepts 02, 03 | Sharon, through Bob |
+| What a learner who has not passed may be told about retaking. I drew «Kesempatan mengulang diatur guru sesuai aturan sekolah». | Concept 01, screen 4 | Rule owners, through Bob |
+| Names on the printed class page follow today's access rule for «Murid yang perlu penguatan». | Concept 03 | Sharon, through Bob |
+| Per-question views are not redrawn; any future drawing shows only what that role sees today. | Not drawn | Sharon, through Bob |
+| «Anda» for primary learners; the plum band on the certificate; one result vocabulary. | Wording throughout | Daisy |
+| A card-account learner who passes finds no certificate and no reason. I drew a reason; whether it is true as worded needs checking. | Concept 01, screen 3 | Bob, Daisy |
+
+**On my 2 December mock-ups:** the Pemetaan Awal to Uji Penguasaan line and the «+34 poin» are withdrawn; the two assessments use different questions and must not be joined. Evaluative sentences about one learner are withdrawn. Bantuan, Laporkan masalah, ID/EN and Keluar are present in every frame here.
+
+## Not yet done
+
+- Daisy's review of the assessment and these concepts is requested and pending. This draft will be revised after it.
+- Leaders, administrators, Studio and the certificate are assessed in part 1 but not redrawn. I would draw the head of school's first page («Kesiapan bukti» as the opening picture) and the certificate next, if this direction is approved.
+- Widths below 390px and English were not drawn.

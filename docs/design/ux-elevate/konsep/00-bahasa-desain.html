@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bahasa desain PINTAR · usulan</title>
+<link rel="stylesheet" href="pintar.css">
+<style>
+body { width: 1840px; }
+.lima { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.lima div { border-top: 2px solid var(--ink); padding-top: 14px; }
+.lima .no { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+.lima h3 { font-size: 21px; font-weight: 800; letter-spacing: -.015em; line-height: 1.15; margin: 6px 0 8px; }
+.lima p { font-size: 14px; color: var(--ink-2); }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px; margin-top: 44px; }
+.sp { background: #fff; border: 1px solid var(--rule); border-radius: 18px; padding: 24px 26px; }
+.sp > .label { margin-bottom: 14px; }
+.c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c3 { grid-column: span 3; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; }
+.huruf > div { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--rule); } .huruf > div:last-child { border: 0; }
+.huruf > .label { display: block; border: 0; padding: 0 0 6px; }
+.huruf small { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+.warna { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .warna div { font-size: 12px; color: var(--ink-2); } .warna i { display: block; height: 54px; border-radius: 10px; margin-bottom: 6px; border: 1px solid rgba(0,0,0,.06); } .warna b { display: block; color: var(--ink); font-size: 13px; }
+.bentuk { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; } .bentuk > div { display: grid; gap: 8px; align-content: start; } .bentuk b { font-size: 14px; } .bentuk small { font-size: 12.5px; color: var(--ink-2); }
+.deret { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.rel { position: relative; height: 12px; border-radius: 6px; background: var(--tint-2); width: 100%; } .rel i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--teal); } .rel.rendah i { background: repeating-linear-gradient(135deg, var(--warm) 0 5px, #C98652 5px 8px); } .rel::after { content: ""; position: absolute; left: 60%; top: -5px; bottom: -5px; width: 2px; background: var(--ink); }
+.jalur-mini { display: flex; align-items: center; } .jalur-mini i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--rule); background: #fff; } .jalur-mini i.l { background: var(--teal); border-color: var(--teal); } .jalur-mini i.k { border-color: var(--teal); box-shadow: 0 0 0 4px var(--tint); } .jalur-mini u { width: 38px; height: 2px; background: var(--rule); } .jalur-mini u.l { background: var(--teal); }
+.sebelum { display: grid; grid-template-columns: 1fr 34px 1fr; gap: 12px; align-items: center; }
+.lama { display: grid; gap: 6px; } .lama div { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; font-size: 11px; color: var(--ink-3); background: var(--paper); } .lama b { display: block; color: var(--ink-2); font-size: 11.5px; }
+.panah { font-size: 22px; color: var(--teal); text-align: center; font-weight: 800; }
+.suara { display: grid; gap: 14px; } .suara div { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; font-size: 13.5px; } .suara s { color: var(--ink-3); text-decoration: none; border-left: 2px solid var(--rule); padding-left: 12px; } .suara span { border-left: 2px solid var(--teal); padding-left: 12px; color: var(--ink); font-weight: 600; }
+.suara .kop { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); } .suara .kop * { border: 0; padding: 0; color: inherit; font-weight: inherit; }
+.tidak { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 28px; font-size: 14px; } .tidak span::before { content: "—"; color: var(--warm); font-weight: 800; margin-right: 10px; }
+.dulu { background: var(--teal); color: #fff; border-radius: 16px; padding: 18px 20px; } .dulu .label { color: #BFE0DC; } .dulu h3 { font-size: 17px; font-weight: 800; margin: 5px 0 5px; line-height: 1.25; } .dulu p { font-size: 13px; color: #D8ECE9; } .dulu .btn { background: #fff; color: var(--teal); margin-top: 12px; }
+.medium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; } .medium h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; } .medium p { font-size: 13.5px; color: var(--ink-2); } .medium .label { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="papan">
+  <header>
+    <div><div class="label teal">Usulan · bahasa desain PINTAR</div><h1>Lima aturan, satu keluarga bentuk</h1></div>
+    <p>Warna, huruf dan ketenangan PINTAR dipertahankan. Yang diusulkan adalah penekanan dan bentuk: apa yang dibuat besar, apa yang digambar, dan bagaimana «belum cukup bukti» terlihat. Tujuannya: layar PINTAR dikenali tanpa melihat namanya.</p>
+  </header>
+
+  <div class="lima">
+    <div><span class="no">01</span><h3>Satu layar, satu hal</h3><p>Setiap layar dimulai dari hal yang paling dicari orang itu, dan hal itu dibuat paling besar. Sisanya lebih kecil atau satu ketukan jauhnya.</p></div>
+    <div><span class="no">02</span><h3>Tunjukkan, lalu katakan sekali</h3><p>Yang bisa digambar, digambar. Setiap fakta punya satu tempat. Kalimat menjelaskan gambar; kalimat tidak menggantikannya.</p></div>
+    <div><span class="no">03</span><h3>Bukti punya bentuk</h3><p>Titik untuk murid, kotak untuk soal, batang untuk tujuan pembelajaran, garis hitam untuk target. «Belum cukup» juga punya bentuk.</p></div>
+    <div><span class="no">04</span><h3>Setiap klaim membawa dasarnya</h3><p>Di bawah setiap temuan ada satu baris: berdasarkan apa, dari berapa murid, sampai kapan. Batasnya disebut sekali, di kaki halaman.</p></div>
+    <div><span class="no">05</span><h3>Bentuk mengikuti keadaan</h3><p>Ponsel untuk «apa sekarang». Desktop untuk memahami. Kertas untuk dibahas dan disimpan. Bukti dan maknanya sama.</p></div>
+  </div>
+
+  <div class="grid">
+    <div class="sp c5 huruf">
+      <div class="label">Huruf · Plus Jakarta Sans, lima ukuran</div>
+      <div><small>40 / 800</small><span class="kalimat" style="font-size:40px">19 dari 26 murid mencapai target.</span></div>
+      <div><small>56 / 800</small><span style="font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--teal)">Lulus.</span></div>
+      <div><small>20 / 800</small><span style="font-size:20px;font-weight:800">Bagian mana yang perlu dibahas lagi</span></div>
+      <div><small>15 / 400</small><span>Satu titik, satu murid. Garis hitam adalah target sekolah.</span></div>
+      <div><small>11 / 700 caps</small><span class="label">Layak dikerjakan lebih dulu</span></div>
+      <div><small>angka sejajar</small><span style="font-weight:800;font-size:18px;color:var(--teal)">26 / 28 &nbsp; 46% &nbsp; 68% &nbsp; 88%</span></div>
+    </div>
+
+    <div class="sp c3">
+      <div class="label">Warna · tetap, dengan peran</div>
+      <div class="warna">
+        <div><i style="background:var(--teal)"></i><b>Teal</b>tindakan, tercapai</div>
+        <div><i style="background:var(--teal-3)"></i><b>Teal muda</b>berkembang</div>
+        <div><i style="background:var(--tint)"></i><b>Tint</b>tempat bertindak</div>
+        <div><i style="background:var(--ink)"></i><b>Tinta</b>teks, garis target</div>
+        <div><i style="background:var(--paper)"></i><b>Kertas</b>latar</div>
+        <div><i style="background:var(--warm)"></i><b>Hangat</b>hanya «perlu perhatian»</div>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-2);margin-top:14px">Tidak ada merah untuk murid. Warna hangat selalu ditemani bentuk (lingkaran kosong, arsir), sehingga terbaca tanpa warna.</p>
+    </div>
+
+    <div class="sp c4">
+      <div class="label">Kosakata bentuk</div>
+      <div class="bentuk">
+        <div><div class="deret"><i class="titik"></i><i class="titik"></i><i class="titik muda"></i><i class="titik muda"></i><i class="titik hangat"></i><i class="titik kosong"></i></div><b>Titik = satu murid</b><small>Terisi, muda, di bawah target, belum mengumpulkan. Tanpa nama.</small></div>
+        <div><div class="deret"><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal kosong"></i></div><b>Kotak = satu soal</b><small>Hanya jumlah. Tidak pernah menunjukkan soal yang mana.</small></div>
+        <div><div class="rel rendah"><i style="width:46%"></i></div><div class="rel"><i style="width:81%"></i></div><b>Batang = satu tujuan</b><small>Selalu 0–100, selalu dengan garis target.</small></div>
+        <div><div class="jalur-mini"><i class="l"></i><u class="l"></u><i class="k"></i><u></u><i></i><u></u><i></i></div><b>Jalur = langkah</b><small>Satu komponen untuk lima langkah murid dan tujuh tahap terbit di Studio.</small></div>
+      </div>
+    </div>
+
+    <div class="sp c7">
+      <div class="label">«Belum cukup bukti» · satu keadaan yang dirancang</div>
+      <div class="sebelum">
+        <div class="lama">
+          <div><b>Pemahaman</b>Belum ada bukti yang memenuhi syarat untuk angka ini. Sekarang 0 murid; perlu 5.</div>
+          <div><b>Kenaikan</b>Belum ada bukti yang memenuhi syarat untuk angka ini. Sekarang 0 murid; perlu 5.</div>
+          <div><b>Penguasaan per topik</b>Belum ada bukti yang memenuhi syarat untuk angka ini.</div>
+          <div><b>Sebaran hasil</b>Belum ada bukti yang memenuhi syarat untuk angka ini.</div>
+        </div>
+        <div class="panah">→</div>
+        <div>
+          <div class="belum"><span class="ukur"><i class="titik"></i><i class="titik"></i><i class="titik"></i><i class="titik kosong"></i><i class="titik kosong"></i></span><p><b>Belum cukup untuk menyimpulkan.</b> 3 dari 5 murid yang diperlukan sudah mengerjakan Uji Penguasaan. Angka kelas muncul sendiri setelah itu.</p></div>
+          <p style="font-size:13px;color:var(--ink-2);margin-top:12px">Garis putus-putus, arsir tipis, titik yang terisi menuju ambang, satu kalimat. Keadaan yang sama untuk kelas, tujuan pembelajaran, dan sekolah. Inilah ciri PINTAR yang paling khas: menolak menyimpulkan terlalu dini, dan menunjukkan seberapa dekat.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sp c5">
+      <div class="label">Saran dan dasarnya</div>
+      <div class="dulu"><div class="label">Layak dikerjakan lebih dulu</div><h3>Minta 7 murid membaca lagi «Menyusun persamaan dari soal cerita»</h3><p>Dasarnya: 7 murid berada di bawah target sekolah. Anda yang memutuskan.</p><span class="btn kecil">Lihat 7 murid</span></div>
+      <div class="dasar" style="margin-top:16px"><span><b>Dasar:</b> Uji Penguasaan · 26 dari 28 murid · dihitung 7 Des 2026, 09.05 WIB</span></div>
+      <p style="font-size:13px;color:var(--ink-2);margin-top:10px">Satu saran per layar, selalu di tempat yang sama, selalu dengan dasarnya, selalu bisa dilewati. PINTAR mengusulkan; manusia memutuskan.</p>
+    </div>
+
+    <div class="sp c7">
+      <div class="label">Suara · halaman dibuka dengan temuan, bukan dengan kebijakan</div>
+      <div class="suara">
+        <div class="kop"><s>Sekarang, di awal halaman</s><span>Usulan</span></div>
+        <div><s>«Kelas ini tampil karena sekolah menugaskan Anda ke lingkup yang mencakupnya. Daftar murid berasal dari pendaftaran sekolah, bukan dari PINTAR.»</s><span>«19 dari 26 murid mencapai target. Soal cerita belum.» Asal daftar kelas pindah ke kaki halaman.</span></div>
+        <div><s>«Tiga daftar nama, diurutkan abjad. Bukan peringkat, bukan penilaian, dan tidak menyebut sebabnya — PINTAR tidak tahu sebabnya.»</s><span>«2 murid belum mengumpulkan. Ditutup Sabtu.» «Bukan peringkat» disebut sekali, di kaki.</span></div>
+        <div><s>«Tidak ada yang menunggu keputusan Anda hari ini.» dalam kotak berbingkai, sebagai hal paling menonjol.</s><span>Bila tidak ada yang menunggu, tempat itu kosong dan kelasnya naik ke atas.</span></div>
+      </div>
+    </div>
+
+    <div class="sp c5">
+      <div class="label">Yang tidak pernah</div>
+      <div class="tidak">
+        <span>animasi berkedip</span><span>tepuk tangan, konfeti, lencana</span>
+        <span>peringkat atau urutan murid</span><span>merah untuk murid</span>
+        <span>grafik sebagai hiasan</span><span>angka tanpa dasar dan target</span>
+        <span>kalimat evaluatif tentang seorang murid</span><span>garis yang menyambung dua asesmen berbeda</span>
+        <span>fitur baru demi sebuah desain</span><span>tur yang menutupi layar pertama</span>
+      </div>
+    </div>
+
+    <div class="sp" style="grid-column: span 12">
+      <div class="label">Tiga medium, tiga keadaan manusia</div>
+      <div class="medium">
+        <div><div class="label teal">Ponsel · sekarang</div><h3>«Apa yang menunggu saya?»</h3><p>Satu kalimat, satu tindakan, daftar pendek. Navigasi di bawah, dalam jangkauan ibu jari. Akun dan bahasa di balik menu nama. Tidak ada tabel.</p></div>
+        <div><div class="label teal">Desktop · memahami</div><h3>«Apa yang terjadi di kelas ini?»</h3><p>Kalimat utama, gambar, lalu rincian. Dua kolom: bukti di kiri, yang sedang berjalan dan tindakan di kanan. Lebar layar dipakai.</p></div>
+        <div><div class="label teal">Kertas · membahas dan menyimpan</div><h3>«Apa yang kita bawa ke rapat?»</h3><p>Satu halaman A4 yang disusun, terbaca hitam-putih, dengan ruang menulis. Dasar, batas, waktu cetak dan «tanpa nomor referensi» di kaki.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
