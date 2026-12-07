@@ -104,3 +104,16 @@ Q1 (b), held sitting on a closed assignment: `pilihTertahan` is pure and tested 
 - Could reasonably have been anticipated: yes. A count by authority over a page listed by teaching appointment is the same shape as the earlier «a pair that serves the page does not list the item» point (condition 2); the builder met it and reported it instead of hiding it, which is the right course.
 
 **Required (written as a condition):** required: `ci` green on the frozen head, every job ran and succeeded (ruleset 26345615 verdict job), read from the API by me after Bob says «settled». L1F4-K05: the builder's account is an order dependence fixed in selftest/db/l1f4.sql; I count it only from `ci` on the frozen head, not from the local run.
+
+---
+
+## Pin received and Daisy's M1–M4, read at 8bd4ca79 (2026-12-07 ~03:55Z)
+
+Head 8bd4ca79c94014fdb7d0aca64de4d31bc5fb3182 (9 files, +213 −13 over 44c91b49). No supabase change; the migration blob sha256 recomputed ea211a4fa97a63be… (unchanged). The builder's local runs (1491 passed, 2 failed for storage; 24 ARD cases green) are their word, not a run I count.
+
+- **My pin (mixed reader): met.** ARD-D08 (DB) answers `1|1|0`: menunggu_saya lepas = 1, daftar_pengerjaan over the other class lists it FROZEN for the same person, zero teaching appointments on it. The plant rewrites the real function at its `/* ard:lepas-tempat */` marker (present at line 54 of the migration) to narrow the count to taught classes and requires the answer to change; the case fails if the marker goes missing, so the plant cannot pass by doing nothing. ARD-A10 adds the administrator who also teaches (routed to /mengajar#berjalan, /konfigurasi/kesempatan, both Studio tabs). The limit is written in the builder's ARD-BUILD.md. Met.
+- **M1–M3 (presentation, src only).** One shape for the block (eyebrow label, spacing, one gap); `tanpaJudul` drops the visible label on /pimpinan and keeps the section named by `aria-label`; the «PINTAR proposes, a human decides» line on /pimpinan is drawn only when decision cards exist (it was true of nothing else on that page). No data, read or grant touched. No finding.
+- **M4 (class card).** The running-assessment lines leave the class card; each assessment is named and counted once below. Presentation only.
+- **C6 (Daisy, accepted by Bob): /studio/tinjau no longer draws the block.** The page still calls `menungguSaya()` and keeps its empty line guarded by `garisKosong(tungguAnda, ["koreksi"])`, so «nothing waits» is never said over a correction waiting elsewhere (my earlier condition on the empty line holds). The route to /studio/tinjau still comes from Studio home and /pimpinan. No finding.
+
+Verdict unchanged: MET in code. Required: `ci` green on the frozen head, every job ran and succeeded, read from the API by me after Bob's «settled»; L1F4-K05 counts only from that run.
