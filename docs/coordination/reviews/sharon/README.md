@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| «Comparable» cells on the class × objective map: the rule | Design rule; envelope needs the version and dates (Second Eye to confirm) | (this commit) | COMPARABLE-CELLS-RULE.md |
 | Pete's UX-elevate draft d461517d: names on a printed class page; class dot strip | Recommendations: names = section E as is, below-target names need an owner decision; strip consistent with conditions | (this commit) | UX-ELEVATE-NAMES-AND-DOT-STRIP.md |
 | PR 52, audit-79-dunia on demand only (39f55912) | MET (owner's three conditions); required: the build job green | (this commit) | PR52-AUDIT79-ON-DEMAND.md |
 | Service-account sweep, owner's conditions (addendum) | Conditions met from the repository; correction must carry the two test pins | (this commit) | HARDENING-SERVICE-ROLE-SWEEP.md |
