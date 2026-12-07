@@ -1780,3 +1780,10 @@ Full pace resumes on the owner's morning.
     - the db contract (fable01) on the upgraded database: 24/0, migrations_applied 325, tables_without_rls 0.
   - suite, plants and redcase are running (about 113 minutes in all).
 - **Push and freeze:** the push comes only after the last line. Bob freezes after reading the head.
+
+### 7 Dec 11:22Z: Owner: «push only after preflight» is a candidate standard practice
+
+- **Owner's words:** «I particularly approve of Second Eye waiting for the final preflight result before pushing. Bob receives a verified candidate rather than a candidate still undergoing correction. If this approach continues to demonstrate better results, it should become standard engineering practice across future PINTAR versions.»
+- **Standing: PROPOSAL** (owner-endorsed in principle), with a condition: «continues to demonstrate better results».
+  - Bob reports AR-D2's four rework counts against AR-D's at close.
+  - If the result holds, Bob proposes the rule for ACTIVE-GOVERNANCE §4 and the batch checklist: a builder pushes a candidate only after a full local preflight passes; the last line is quoted with the head.
