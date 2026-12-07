@@ -108,3 +108,8 @@ Bob read staging (keijhmdtsgrfvnvocfvk), read-only, and recorded it verbatim in 
 - **AFTER, to read once staging promotes:** use §2's query (it now lists putuskan_percobaan, percobaan_antrean and izin_belum_dipakai) and compare with §4. **Stop on anything else, and apply no fix by hand.**
 - **My staging verdict needs, from the API:** the merge commit sha; ci green on it; `staging · database and sign-in` green on the merge.
 
+## 8 · The merge, from the API (Sharon, 2026-12-07 ~01:50Z)
+- **PR #51 merged** at 01:35:59Z by the owner's account, **merge commit `2fb7a3779d1ea5545d39da21045b816a969d8240`** on main (Bob reports it was merged under the delegated trial, ruling 117). The PR changed 368 files and **none under `.github/`, `CLAUDE.md` or `.claude/`** (all four pages of the file list read), so the owner-only merge rule doesn't apply.
+- **`staging · database and sign-in` run 47730090780 on that sha: completed / success** (01:36:11Z to 01:37:14Z). Its log shows **319, 320, 321 and 322 applied in that order,** then «applied on staging: 322 (last 20270128190000); in the repository: 322».
+- **ci run 47730090777 on the merge commit: in progress at 01:50Z.** My staging verdict still needs it green, and Bob's AFTER read.
+
