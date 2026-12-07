@@ -2334,3 +2334,18 @@ Full pace resumes on the owner's morning.
   - Made explicit so no scope drops: G6 gains the Sertifikat-tab candidate (B) with O-3's naming, and the «gurumu» register; H4 names AR-D's three (the tour notice clipping, the focus ring, the held-row duplicate).
   - Her words-before-code inputs per unit are noted: the true-cause codes from E3's map; the nine buttons' «why not» lines from those codes; the three messages for E5 to E7.
 - **AR-D3 keys** (Daisy, lane-daisy 7b70ff77): laporan.kelas.banyak_tes, laporan.bab.banyak_tes, kisi.kenaikan.banyak_alasan and laporan.sekolah.banyak_tes.
+
+### 7 Dec 19:20Z: CORRECTION: AR-D3's case is NOT shown latent; the triage is not yet classified
+
+- **Sharon (18:57Z):** the premise «assign_release is the only writer of a sitting's definition» is FALSE.
+  - release_cycle_definition is also called by the release-move path (20261022100000:166) and the key-correction path (20270115110000:864), both with p_to_release.
+  - It resolves «newest version first» at call time (20261010100000:448–455).
+  - Product paths can therefore put two definitions in one chapter, and my group-by-release read did not match the figures' cell.
+- **Bob: «AR-D3's case is LATENT» (19:15Z entry) is WITHDRAWN.** The six are «not yet classified» until the premise is settled. Each may stay NOT A DEFECT only for its own reason (Sharon), for example bands using each learner's one latest result, or misconceptions being official-only.
+- **Redone staging read** (read-only). The cell on main is (class, plp_release_id), titled by course:
+  - POST_TEST: 67 (class, release) cells, 0 mixed; 67 (class, course) cells, 0 mixed, 0 with more than one release;
+  - PRE_TEST: 65 cells, 0 / 0 / 0.
+  - **Staging data holds no case.** That does not show that no product path can create one.
+- **Open:** how fixture class 8V got two definitions (a direct insert, or a product path). Z-UX is asked. If it is a product path, the case is a DEFECT by the owner's definition.
+- **AR-D3's build is unaffected:** it proceeds as approved, and Sharon's rows 1–5 JOIN stand.
+- **Lesson (Bob):** I relayed a builder's premise as fact before the security review. A premise that classifies risk goes to Sharon first, labelled as a hypothesis.
