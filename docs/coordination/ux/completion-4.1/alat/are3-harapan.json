@@ -1,0 +1,21 @@
+{
+  "sumber": "ARE3-KATA.md (7 Dec 2026): E3 shared lines that do not depend on the per-button table; the cause lines themselves are the existing keys",
+  "kunci": {
+    "kemampuan.alasan.label": [
+      "Mengapa belum bisa",
+      "Why not yet"
+    ],
+    "kemampuan.memeriksa": [
+      "Memeriksa apakah ini bisa dilakukan…",
+      "Checking whether this can be done…"
+    ],
+    "kemampuan.gagal": [
+      "PINTAR belum bisa memeriksa apakah ini dapat dilakukan. Muat ulang halaman, lalu coba lagi.",
+      "PINTAR could not check whether this can be done. Reload the page and try again."
+    ],
+    "kemampuan.berubah": [
+      "Keadaan berubah sejak halaman ini dimuat, jadi tindakan ini ditolak. Tidak ada yang berubah.",
+      "Things changed since this page loaded, so this action was refused. Nothing was changed."
+    ]
+  }
+}

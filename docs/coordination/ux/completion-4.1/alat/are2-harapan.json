@@ -1,0 +1,45 @@
+{
+  "sumber": "ARE2-KATA.md (7 Dec 2026): E2 validation mark under Sharon's B8 binding; content_check_errors already exists and is reused unchanged for an open finding at the mark",
+  "kunci": {
+    "studio.konten.kode.content_check_not_run": [
+      "Pemeriksaan isi belum dijalankan pada isi paket yang sekarang, jadi paket belum dapat ditandai lolos. Jalankan «Periksa isi sekarang» di bagian Temuan, lalu tandai lolos pemeriksaan.",
+      "The content check has not been run on the package as it is now, so it cannot be marked as passed. Run «Check the content now» in the Findings section, then mark the check as passed."
+    ],
+    "studio.konten.kode.content_pending_draft": [
+      "Masih ada soal yang berupa draf dari AI. Terima atau hapus setiap draf itu, lalu tandai lagi.",
+      "Some questions are still AI drafts. Accept or delete each one, then mark again."
+    ],
+    "studio.konten.kode.content_mark_stale": [
+      "Isi paket berubah sesudah ditandai lolos, jadi tandanya tidak berlaku lagi dan isi belum dapat disetujui. Minta penyusun memeriksa dan menandai lolos lagi.",
+      "The package changed after it was marked as passed, so the mark no longer holds and the content cannot be approved yet. Ask the author to check it and mark it as passed again."
+    ],
+    "studio.konten.kode.content_approve_check_errors": [
+      "Pemeriksaan isi dijalankan lagi saat Anda menyetujui dan menemukan hal yang wajib diperbaiki, jadi isi belum dapat disetujui. Penyusun perlu memperbaikinya (lihat Temuan), lalu menandai lolos lagi.",
+      "The content check was run again when you approved and found things that must be fixed, so the content cannot be approved yet. The author needs to fix them (see Findings), then mark the check as passed again."
+    ],
+    "studio.konten.kode.content_seal_check_errors": [
+      "Pemeriksaan isi dijalankan lagi saat terbitan dikunci dan menemukan hal yang wajib diperbaiki, jadi terbitan belum dapat dikunci. Lihat Temuan.",
+      "The content check was run again when the release was locked and found things that must be fixed, so the release cannot be locked yet. See Findings."
+    ],
+    "studio.konten.kode.content_publish_check_errors": [
+      "Pemeriksaan isi dijalankan lagi sebelum terbit dan menemukan hal yang wajib diperbaiki, jadi paket belum dapat diterbitkan. Lihat Temuan.",
+      "The content check was run again before publishing and found things that must be fixed, so the package cannot be published yet. See Findings."
+    ],
+    "studio.langkah.periksa.keadaan.berlaku": [
+      "Lolos pemeriksaan pada isi paket yang sekarang.",
+      "Passed the check on the package as it is now."
+    ],
+    "studio.langkah.periksa.keadaan.basi": [
+      "Tanda lolos tidak berlaku lagi: isi berubah sesudah diperiksa. Periksa dan tandai lagi.",
+      "The pass mark no longer holds: the content changed after it was checked. Check it and mark it again."
+    ],
+    "studio.langkah.periksa.keadaan.belum": [
+      "Belum diperiksa pada isi paket yang sekarang.",
+      "Not checked on the package as it is now."
+    ],
+    "studio.langkah.setujui.pemeriksaan": [
+      "PINTAR menjalankan pemeriksaan isi sekali lagi saat Anda menyetujui. Tanda lolos dari penyusun tidak menggantikannya.",
+      "PINTAR runs the content check once more when you approve. The author's pass mark does not replace it."
+    ]
+  }
+}
