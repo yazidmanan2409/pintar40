@@ -98,3 +98,13 @@ All read with `gh api` REST, with run ids and times.
 
 ## 6 · Anything unexpected
 Stop. Change nothing. Send me the exact output. **No fix is applied to staging by hand.**
+
+## 7 · BEFORE read by Bob, 2026-12-07 ~01:15Z: ACCEPTED (Sharon ~01:30Z)
+Bob read staging (keijhmdtsgrfvnvocfvk), read-only, and recorded it verbatim in the plan of record (8ad464a1 on claude/bob-41-master-plan). **Every value matches §3 and the 322 additions:**
+- `legacy_expired_unscored` = 0; `last_migration` = 20270128150000.
+- The three helpers of 319–322 are absent (sesi_berlaku, berlaku_murid_kelas, lulus_berlaku), and so is izin_belum_dipakai. `hasil_belajar_sesi_orang` is f/f/f.
+- `may_start_assessment` has no PASSED_IN_FORCE; `session_outcome` says none of asks_l134, reads_official, reads_is_synthetic, says_resmi; `my_cycle_state` has six columns; the registry has my_cycle_state and session_outcome only.
+- **`service_exec` t on `minta_percobaan` and `putuskan_percobaan`, f on `percobaan_antrean`.** So after 322 the expected change is **t → f on those two only** (322-G1), and `percobaan_antrean` stays f.
+- **AFTER, to read once staging promotes:** use §2's query (it now lists putuskan_percobaan, percobaan_antrean and izin_belum_dipakai) and compare with §4. **Stop on anything else, and apply no fix by hand.**
+- **My staging verdict needs, from the API:** the merge commit sha; ci green on it; `staging · database and sign-in` green on the merge.
+
