@@ -1,5 +1,33 @@
 # Z-UX builder · resume note
 
+## Paused 7 Dec 2026, ~07:00Z: FIRST ON RESUME (supersedes the older sections below; those are history)
+Branch `claude/audit-79-world`, head after 79e2c10e. Nothing is running or in flight; `audit/dunia/dunia.json` stays uncommitted.
+**Pushes under audit/dunia/** or audit/perjalanan/** no longer start a CI run**: audit-79-dunia is on demand only (PR #52, owner's word,
+Sharon MET). Dispatch a CI walk only when genuinely needed.
+Settled tonight (all with Bob; evidence under `audit/79/tangkapan/<sha>/`):
+- **AR-C**: freeze walk on 1cc17a7a ACCEPTED (J3 24/0, J4 18/0, L-166 L1-L6 45/0; 689f70bc); merged to main 2fb7a377, closed on staging.
+- **AR-D**: SETTLED on ar79/ar-d **ee51e051**, my walk **79e2c10e** (150/0, three widths, head SAME at start and end).
+  Red set on main 2fb7a377 (b64c9444). Harness `audit/perjalanan/ar-d.mjs` (the manifest is in its header): M0-M7, R2, R2-kartu,
+  K1-K4, T-*/TB-*, TWO (decisions in two assessments), MT (held sitting on a closed assignment), ANC (three anchors), MF, KP.
+  Fixtures added: ard-ditahan-tutup, ard-dua-asesmen, ard-keputusan. Stated limit in BACA.txt: the plain-text row case is unit-level
+  (ARD-A10, ARD-A12); the chevron's announcement is not measured (Daisy judges from the PNGs).
+- **Docker**: the whole machine restarts when the session is idle (23 of 23 boots, none during a turn); keep the automatic recovery,
+  no keep-alive (owner). `scripts/dev/siap.sh` captures an incident file BEFORE recovering (`kejadian-*` under $SIAP_LOG_DIR);
+  findings in `audit/79/docker/TEMUAN-docker-berhenti.md`. Expect the stack down after any idle gap: run `scripts/dev/siap.sh`.
+- **The stale-head guard** (Bob 05:35Z): set `AUDIT_BRANCH=<branch>` on every acceptance walk; the walk reads `git ls-remote` at the start and
+  end and prints STALE instead of ACCEPTED if the head is not the sha asked for, moved, or cannot be read. Ask Bob which head to walk then.
+How a walk is run (the runner scripts lived in my scratchpad, so rebuild them): worktree of the product at the sha (never edit it);
+`audit/perjalanan/bangun-app.sh <worktree>` (stamps `.next/AUDIT_SHA`); copy audit/dunia and audit/perjalanan into it, remove
+dunia.json, symlink playwright into audit/node_modules; start the app on :3999 from that worktree; export `AUDIT_SIAP`, `AUDIT_SHA`
+(full), `AUDIT_BRANCH`, `AUDIT_SCRIPT_SHA`; run `node audit/perjalanan/ar-d.mjs` with `AUDIT_OUT=...`; `AUDIT_LEBAR=320` for one width.
+World loads take their migrations from the worktree, so load from the product's worktree, not the main checkout.
+**Next:** AR-D2's walk once it is built after AR-D merges (Bob). Red first on the main it starts from, then green with the evidence
+package. Report to Bob, Sharon and Daisy; a product red goes to them at once. Wait for the sha: messages reach a sleeping session late.
+Lessons of the night: read ids again after every world load; declare constants above the walk loop; a world that cannot show the fault
+cannot prove the fix (R2-kartu's four running assessments were already in the world: the check never read the card).
+
+## History
+
 ## Current state (1 Dec 2026, 11:2xZ)
 Branch `claude/audit-79-world`, head after 2919d361. Nothing is in flight: no run, no uncommitted work. `audit/dunia/dunia.json` stays uncommitted.
 - **AR-A** (A1/A2 cross-surface assertions, `audit/perjalanan/ar-a-periksa.mjs`, inside J7 with `AUDIT_AR_A=1`): accepted on candidate a1536604. Evidence is under `audit/79/tangkapan/0f6f9c84/ar-a-a1536604-*`.
