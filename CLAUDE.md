@@ -15,7 +15,7 @@ Sharon's records are under `docs/coordination/reviews/sharon/` on `claude/gracio
 - **Merges and staging:** routine batches are delegated on a trial basis (ruling 117) under ACTIVE-GOVERNANCE §2's conditions, verbatim; everything else, and every change to `.github/workflows`, `CLAUDE.md` or `.claude`, is the owner's. **No staging write outside an authorised step.**
 - **Protections:** no bypassing branch protection, required checks or an independent review. No history rewrite and no force-push. Never commit `supabase/config.toml`.
 - **Tests:** never skip, disable or quarantine a test or plant to get green.
-- **Data:** no real-person data, keys or credentials in commits, logs, tests or reports. Synthetic fixtures only. No model or AI identifiers in the repository.
+- **Data:** no real-person data, keys or credentials in commits, logs, tests or reports. Synthetic fixtures only. No model or AI identifiers in the repository, including commit messages: no `Co-Authored-By` or session trailers naming an AI or model (owner ruling, 7 Dec; prospective, history is never rewritten). Necessary technical references to an AI provider (an approved comparison or integration spec) are allowed.
 - **Credentials:** the owner enters every credential personally. Never ask for one, handle one or log one.
 - **Supply chain:** no new dependency, plugin, hook, MCP server or external service without Sharon's review. Nothing that sends PINTAR source code or data to a third party. No paid spend or subscription without the owner.
 - **The guidance itself:** changes to `CLAUDE.md`, `.claude/**`, `.githooks/**`, `scripts/guard/**` or `.github/workflows/**` need Sharon's review.
