@@ -2,20 +2,23 @@
 
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
-## Says
-*(Daisy)*
+## Says, Words, Reads aloud as
+*(Daisy, BLOK-DAISY.md 93dd709e on lane-daisy, copied verbatim)*
+
+**Says:** «What this rests on, and what it cannot say.»
+
+- **Basis line, one per finding:** names the instrument, how many, and when it was counted: «Dasar: Uji Penguasaan · 26 dari 28 murid mengumpulkan · dihitung Senin, 7 Des 2026, 09.05 WIB». The version prints **the real integer from `assessment_definitions.version`** (Sharon, fa4afb11), never «1.0.0».
+- **Limits, once, at the foot:** the existing short sentences, kept beside any list of names where they apply: «Diurutkan abjad. Bukan peringkat.» (`mengajar.cepat.hasil.rincian.arti`); «Tiga daftar nama, diurutkan abjad. Bukan peringkat, bukan penilaian, dan tidak menyebut sebabnya — PINTAR tidak tahu sebabnya.» (`mengajar.siapa.catatan`).
+- **The leader's footer sentence** is static: the same on every school page whether or not anything was suppressed, never tied to a figure or a class; keep it generic (Sharon). «Perbandingan angkatan» is allowed only as a neutral link to the existing page («perbandingan keadaan, bukan peringkat»): year order, never result order, no best/worst language, only groups in the reader's scope.
+- **Reads aloud as:** plain text under its finding, reached in reading order; limits are a real list at the foot, not an image. A date carries its label («dibuka», «jadwal ditutup»), never bare.
 
 ## Looks like
+*(Pete. Drawing: `blok-gambar.png`, this block at 1280 and 390.)*
+
 - **Basis line.** Directly under the finding it supports: a 14px dash in `--ink-3`, then «Dasar:» in bold and the source, count and time at 13px `--ink-2`, on one line where it fits («Uji Penguasaan · 26 dari 28 murid mengumpulkan · dihitung Senin, 7 Des 2026, 09.05 WIB»).
 - **Limits.** Once per page, at the foot: a 2px primary rule, then three columns (desktop) or a stack (phone) of a caps label in primary and two lines of 12.5px text: what the figures rest on, what is not shown, and what the page cannot say.
 - **Never** a paragraph of limits at the top of a page.
 - **Drawn on:** every concept.
-
-## Words
-*(Daisy: each tied to an existing key in hle.ts, or marked «new, AR-G»; ID and EN)*
-
-## Reads aloud as
-*(Daisy: accessible name, focus order, target size)*
 
 ## Never
 *(Sharon)*
