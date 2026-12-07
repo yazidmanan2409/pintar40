@@ -1385,3 +1385,14 @@ Full pace resumes on the owner's morning.
 - **08:53Z, infra block after renewal:** the fresh containers have no cached images. Docker Hub returns 429, public.ecr.aws reports its data limit exceeded, and the proxy refuses ghcr's blob host (pkg-containers.githubusercontent.com). There is no local stack, so the preflight db walk and the AR-D2 fixture and walk are blocked.
   - Z-UX retries every 30 minutes.
   - The owner has been asked whether to allow ghcr.io and pkg-containers.githubusercontent.com.
+
+### 7 Dec 09:01Z: **AR-D CLOSED ON STAGING**
+
+- **Main ci 47779213040** on merge 49399e9d: **success**, 19/19 jobs, read from the API by Bob and by Sharon (her record: 852a59c3).
+- **Closed:**
+  - main 49399e9d;
+  - staging 323 (20270129100000);
+  - Sharon's FINAL and staging verdict;
+  - 319-S1 closed.
+- **Production:** untouched; promotion of the migration is the owner's decision.
+- **Bob's own renewal:** follows his knowledge reconciliation (owner, 08:59Z), after the five originals' reconciliation reports.
