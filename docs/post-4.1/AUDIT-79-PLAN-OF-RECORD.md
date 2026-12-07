@@ -2372,3 +2372,12 @@ Full pace resumes on the owner's morning.
 - **Sharon's probe (local stack only, product calls only, after the AR-D3 walk):** P1 re-assign after a new version; P2 withdraw then re-assign; P3 release move; P4 key correction creating a new release; P5 a new version approved mid-cycle.
 - **Her rule:** a mixed cell reached by product calls only = DEFECT; only by direct SQL or a role that cannot call = LATENT, with the reason; none reachable = NOT A DEFECT for this cause. Until then the six stay «not yet classified». AR-D3 is unaffected.
 - **AR-D3 red-first (Second Eye, local 4d0b74aa, recorded in `docs/post-4.1/ar79/ar-d3/ARD3-BUILD.md`):** red on main and green with the migration: D01, D02, D04, D05, D06, D09, D10, D11, D12. D12 is the direct call of `kenaikan_awal_akhir`: on main a mixed class gives its teacher one row with net_gain 'ok'. Guards green on both: D03, D07, D08, M01. Open before freeze: Sharon's «words follow the reason».
+
+### 7 Dec, 19:51Z · Product path found (P4); AR-D3 extended within its scope
+
+- **Z-UX's probe** (local stack, product calls only, rolled back; `claude/audit-79-world` e52892eb, `audit/79/ard3-sweep/`): P1 refused, P2 has no path, P3 refused once a sitting exists. **P4 reaches the fault by product calls only:** a key correction (`ajukan_koreksi_kunci`, then `tegaskan_koreksi_kunci`) moves every active assignment to a new release with no not-started check. Finished sittings stay on the old definition, later ones sit the new. On main, one class then shows one pooled comprehension figure and one pooled net-gain figure across the two definitions. P5 is part of P4.
+- **Classification:** by Sharon's rule this is a DEFECT; her labels for the six figures follow.
+- **Bob's ruling:** same confirmed root cause (a cell pooling two definitions), so inside AR-D3's approved scope. Second Eye confirms the detection spans releases and adds a red-first test from the P4 chain before freeze; the preflight restarts.
+- **For the owner, not built:** whether a key correction should refuse to move an assignment whose sittings have started. That is a new rule.
+- **Main ci 47892753619** on d6f754e4: success. **Mailpit re-run 47894084834:** success on a9b7db0c; Sharon MET; the merge is the owner's.
+- **E2:** the role `authenticated` holds table-level UPDATE on `courses`, status included, so the re-check must hold at the trigger every path passes; first red test is a direct UPDATE as an author. E2's staging BEFORE read is pending the owner's approval tonight, so E2 cannot merge before morning.
