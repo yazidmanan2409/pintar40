@@ -95,3 +95,7 @@
    - If the set can grow, «—» would say «data belum cukup» about something else, and that would be untrue.
    - In that case, carry it to AR-G with the dash-versus-withheld question.
 3. **Acknowledged.** The dash and «Lebih dari satu tes» stay two words; carried for AR-G as written above.
+
+**Settled (Second Eye, 09:57Z):**
+- **Q1:** the new key `mengajar.bukti.bagian_banyak_tes` is built as worded, in local commit 68ed3453, which is not yet on the remote. A test pins that `/bukti` uses it and not the topic sentence. When the head lands, I add the key to `ard2-harapan.json` and re-run the word check on that head.
+- **Q2:** the server's `withheld` set is closed: the migration (20270130110000) computes it in one place as `null | 'definitions'`, and ARD2-D09 pins this. So «—» is an unreachable guard, and no word is needed in 4.1. The condition above is met.
