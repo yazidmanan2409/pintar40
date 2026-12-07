@@ -1,6 +1,6 @@
 -- AR-D3 · a chapter figure never combines the results of more than one test (Sharon O1, CLASS-GRID-VERSION-RESPONSE.md; the
 -- owner's bounds of 17:40Z). The same rule as AR-D2 (20270130110000), at the chapter: count the distinct definitions behind a
--- cell (a CHAPTER is its lineage, course_lineage_root of the release's course, so the definitions are counted across every release of it: a
+-- cell (a CHAPTER is its lineage, courses.supersedes_course_id walked inline, so the definitions are counted across every release of it: a
 -- key correction builds a new release of the same chapter, tegaskan_koreksi_kunci); the below-minimum suppression is decided first and is unchanged; a cell that clears the minimum and stands on more
 -- than one definition is WITHHELD, never averaged; sittings of an ad-hoc definition (is_ad_hoc) reach no cell.
 --   * calc_class_chapter_mastery: a chapter row at or above the minimum with more than one definition has mean_mastery null and
@@ -15,18 +15,6 @@
 -- Grants: revoked from public, anon, authenticated and service_role (ADR-0021: a calculator is executable by no client role),
 -- asserted below with PUBLIC read through aclexplode.
 -- CATALOGUE: unchanged (D-060(c)): no metric definition, minimum or label changes; a mixed cell was never disclosed by design.
-
--- ONE helper decides when a chapter's before → after figure stands on more than one test: a chapter is mixed when more than
--- one PRE definition or more than one POST definition stands behind it (1 pre + 1 post shows; 1 + 2 and 2 + 1 withhold). The
--- class Kenaikan, its before → after pair (which answers nothing unless the class's own Kenaikan is ok) and the school's
--- Kenaikan all read it; no surface decides it again. Executable by no client role.
-CREATE OR REPLACE FUNCTION public.net_gain_cell_mixed(p_pre_definitions bigint, p_post_definitions bigint)
- RETURNS boolean
- LANGUAGE sql
- IMMUTABLE
- SET search_path TO 'public', 'pg_temp'
-AS $$ SELECT (COALESCE(p_pre_definitions, 0) > 1) OR (COALESCE(p_post_definitions, 0) > 1) $$;
-revoke all on function public.net_gain_cell_mixed(bigint, bigint) from public, anon, authenticated, service_role;
 
 CREATE OR REPLACE FUNCTION public.calc_class_chapter_mastery(p_node uuid, p_institution uuid, p_catalogue text)
  RETURNS jsonb
@@ -74,7 +62,7 @@ CREATE OR REPLACE FUNCTION public.calc_class_comprehension(p_node uuid, p_instit
  STABLE
  SET search_path TO 'public', 'pg_temp'
 BEGIN ATOMIC
- WITH eff AS (
+ WITH RECURSIVE eff AS (
           SELECT DISTINCT ON (r.session_id) r.session_id, s.person_id, s.plp_release_id, s.assessment_definition_id, s.finalized_at, s.created_at, r.mastery
             FROM (scoped_official_results r
               JOIN scoped_official_sessions s ON ((s.id = r.session_id)))
@@ -97,11 +85,22 @@ BEGIN ATOMIC
           SELECT 1 AS y
             FROM cell_minimum m
            WHERE ((m.k IS NOT NULL) AND (NOT (EXISTS ( SELECT 1 FROM cells x WHERE (x.n < m.k)))))
+         ), lineage_up AS (
+          -- a CHAPTER is its lineage (courses.supersedes_course_id): a key correction builds a new release of the same chapter, so the
+          -- distinct definitions are counted across every release of it. Written inline: a calculator may call no helper function
+          -- (assert_metric_closure), and the walk is bounded so a cyclic chain ends
+          SELECT pr.course_id AS start_id, pr.course_id AS course_id, cc.supersedes_course_id AS parent_id, 0 AS depth
+            FROM plp_releases pr JOIN courses cc ON (cc.id = pr.course_id)
+           WHERE (pr.id IN ( SELECT cur.plp_release_id FROM cur))
+          UNION ALL
+          SELECT u.start_id, c2.id, c2.supersedes_course_id, (u.depth + 1)
+            FROM courses c2 JOIN lineage_up u ON (c2.id = u.parent_id)
+           WHERE (u.depth < 64)
+         ), lineage AS (
+          SELECT DISTINCT ON (u.start_id) u.start_id, u.course_id AS root_id FROM lineage_up u WHERE (u.parent_id IS NULL) ORDER BY u.start_id, u.depth DESC
          ), chapter_cells AS (
-          -- a CHAPTER is its lineage: a key correction makes a new release of the same chapter (course_lineage_root), so the
-          -- distinct definitions are counted across every release of it, never within one release
-          SELECT public.course_lineage_root(( SELECT pr.course_id FROM plp_releases pr WHERE (pr.id = c.plp_release_id))) AS chapter, count(DISTINCT c.def) AS definitions
-            FROM cur c GROUP BY 1
+          SELECT l.root_id AS chapter, count(DISTINCT c.def) AS definitions
+            FROM cur c JOIN plp_releases pr ON (pr.id = c.plp_release_id) LEFT JOIN lineage l ON (l.start_id = pr.course_id) GROUP BY 1
          ), mixed AS (
           SELECT count(*) AS chapters FROM chapter_cells x WHERE (x.definitions > 1)
          )
@@ -120,7 +119,7 @@ CREATE OR REPLACE FUNCTION public.calc_class_net_gain(p_node uuid, p_institution
  STABLE
  SET search_path TO 'public', 'pg_temp'
 BEGIN ATOMIC
- WITH eff AS (
+ WITH RECURSIVE eff AS (
           SELECT DISTINCT ON (r.session_id) r.session_id, s.person_id, s.plp_release_id, s.assessment_definition_id, s.mode, s.finalized_at, s.created_at, r.mastery
             FROM (scoped_official_sessions s
               JOIN scoped_official_results r ON ((r.session_id = s.id)))
@@ -150,13 +149,24 @@ BEGIN ATOMIC
           SELECT p.plp_release_id, count(DISTINCT p.person_id) AS n FROM pairs p GROUP BY p.plp_release_id
          ), disclosable AS (
           SELECT 1 AS y FROM cell_minimum m WHERE ((m.k IS NOT NULL) AND (NOT (EXISTS ( SELECT 1 FROM cells c WHERE (c.n < m.k)))))
+         ), lineage_up AS (
+          -- a CHAPTER is its lineage (courses.supersedes_course_id): a key correction builds a new release of the same chapter, so the
+          -- distinct definitions are counted across every release of it. Written inline: a calculator may call no helper function
+          -- (assert_metric_closure), and the walk is bounded so a cyclic chain ends
+          SELECT pr.course_id AS start_id, pr.course_id AS course_id, cc.supersedes_course_id AS parent_id, 0 AS depth
+            FROM plp_releases pr JOIN courses cc ON (cc.id = pr.course_id)
+           WHERE (pr.id IN ( SELECT pairs.plp_release_id FROM pairs))
+          UNION ALL
+          SELECT u.start_id, c2.id, c2.supersedes_course_id, (u.depth + 1)
+            FROM courses c2 JOIN lineage_up u ON (c2.id = u.parent_id)
+           WHERE (u.depth < 64)
+         ), lineage AS (
+          SELECT DISTINCT ON (u.start_id) u.start_id, u.course_id AS root_id FROM lineage_up u WHERE (u.parent_id IS NULL) ORDER BY u.start_id, u.depth DESC
          ), chapter_cells AS (
-          -- the chapter is its lineage (course_lineage_root): the pre and post definitions are counted across every release of it
-          SELECT public.course_lineage_root(( SELECT pr.course_id FROM plp_releases pr WHERE (pr.id = p.plp_release_id))) AS chapter,
-                 count(DISTINCT p.pre_def) AS pre_definitions, count(DISTINCT p.post_def) AS post_definitions
-            FROM pairs p GROUP BY 1
+          SELECT l.root_id AS chapter, count(DISTINCT p.pre_def) AS pre_definitions, count(DISTINCT p.post_def) AS post_definitions
+            FROM pairs p JOIN plp_releases pr ON (pr.id = p.plp_release_id) LEFT JOIN lineage l ON (l.start_id = pr.course_id) GROUP BY 1
          ), mixed AS (
-          SELECT count(*) AS chapters FROM chapter_cells c WHERE net_gain_cell_mixed(c.pre_definitions, c.post_definitions)
+          SELECT count(*) AS chapters FROM chapter_cells c WHERE ((c.pre_definitions > 1) OR (c.post_definitions > 1))
          )
   SELECT (jsonb_build_object(
            'value', ( SELECT round(avg(p.gain), 4) FROM pairs p WHERE (EXISTS ( SELECT 1 FROM disclosable) AND (( SELECT chapters FROM mixed) = 0))),
@@ -173,7 +183,7 @@ CREATE OR REPLACE FUNCTION public.calc_institution_net_gain(p_node uuid, p_insti
  STABLE
  SET search_path TO 'public', 'pg_temp'
 BEGIN ATOMIC
- WITH eff AS (
+ WITH RECURSIVE eff AS (
           SELECT DISTINCT ON (r.session_id) r.session_id, s.person_id, s.plp_release_id, s.class_node_id, s.assessment_definition_id, s.mode, s.finalized_at, s.created_at, r.mastery
             FROM (scoped_official_sessions s
               JOIN scoped_official_results r ON ((r.session_id = s.id)))
@@ -208,11 +218,24 @@ BEGIN ATOMIC
           SELECT 1 AS y
             FROM cell_minimum m
            WHERE ((m.k IS NOT NULL) AND (NOT (EXISTS ( SELECT 1 FROM cells c WHERE (c.n < m.k)))))
+         ), lineage_up AS (
+          -- a CHAPTER is its lineage (courses.supersedes_course_id): a key correction builds a new release of the same chapter, so the
+          -- distinct definitions are counted across every release of it. Written inline: a calculator may call no helper function
+          -- (assert_metric_closure), and the walk is bounded so a cyclic chain ends
+          SELECT pr.course_id AS start_id, pr.course_id AS course_id, cc.supersedes_course_id AS parent_id, 0 AS depth
+            FROM plp_releases pr JOIN courses cc ON (cc.id = pr.course_id)
+           WHERE (pr.id IN ( SELECT pairs.plp_release_id FROM pairs))
+          UNION ALL
+          SELECT u.start_id, c2.id, c2.supersedes_course_id, (u.depth + 1)
+            FROM courses c2 JOIN lineage_up u ON (c2.id = u.parent_id)
+           WHERE (u.depth < 64)
+         ), lineage AS (
+          SELECT DISTINCT ON (u.start_id) u.start_id, u.course_id AS root_id FROM lineage_up u WHERE (u.parent_id IS NULL) ORDER BY u.start_id, u.depth DESC
          ), chapters AS (
-          SELECT public.course_lineage_root(( SELECT pr.course_id FROM plp_releases pr WHERE (pr.id = p.plp_release_id))) AS chapter,
-                 count(DISTINCT p.pre_def) AS pre_definitions, count(DISTINCT p.post_def) AS post_definitions FROM pairs p GROUP BY 1
+          SELECT l.root_id AS chapter, count(DISTINCT p.pre_def) AS pre_definitions, count(DISTINCT p.post_def) AS post_definitions
+            FROM pairs p JOIN plp_releases pr ON (pr.id = p.plp_release_id) LEFT JOIN lineage l ON (l.start_id = pr.course_id) GROUP BY 1
          ), mixed AS (
-          SELECT count(*) AS chapters FROM chapters x WHERE net_gain_cell_mixed(x.pre_definitions, x.post_definitions)
+          SELECT count(*) AS chapters FROM chapters x WHERE ((x.pre_definitions > 1) OR (x.post_definitions > 1))
          )
   SELECT (jsonb_build_object(
            'value', ( SELECT round(avg(p.gain), 4) FROM pairs p WHERE (EXISTS ( SELECT 1 FROM disclosable) AND (( SELECT chapters FROM mixed) = 0))),
@@ -230,8 +253,11 @@ revoke all on function public.calc_institution_net_gain(uuid, uuid, text) from p
 
 do $$
 declare
-  f text;
+  f text; v_ok boolean; v_detail text;
 begin
+  -- a calculator reads through no helper function and only declared relations (the lineage walk is inline)
+  select m.ok, m.detail into v_ok, v_detail from public.assert_metric_closure() m;
+  if not v_ok then raise exception 'AR-D3: the metric closure does not hold: %', v_detail; end if;
   foreach f in array array['public.calc_class_chapter_mastery(uuid, uuid, text)', 'public.calc_class_comprehension(uuid, uuid, text)', 'public.calc_class_net_gain(uuid, uuid, text)', 'public.calc_institution_net_gain(uuid, uuid, text)'] loop
     if has_function_privilege('authenticated', f, 'execute') or has_function_privilege('service_role', f, 'execute') or has_function_privilege('anon', f, 'execute') then
       raise exception 'AR-D3: a client role can execute %', f;

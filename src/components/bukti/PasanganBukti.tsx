@@ -18,7 +18,7 @@ export default function PasanganBukti({ paham, naik, minimum, locale = "id" }: {
   locale?: Locale;
 }) {
   const s = (k: string) => t(k as HleEvent, "educator", { locale });
-  function angka(e: Envelope | null | undefined, metric: string) {
+  function angka(e: Envelope | null | undefined, metric: string, nilai: (v: number) => string) {
     if (!e) return null;
     if (e.status !== "ok") return <KartuKetiadaan key={metric} entry={e} locale={locale} tanpaKalimat />;
     const v = typeof e.value === "number" ? e.value : Number(e.value);
@@ -27,7 +27,7 @@ export default function PasanganBukti({ paham, naik, minimum, locale = "id" }: {
       <AngkaBerdiri
         key={metric}
         entry={{ ...e, needed: e.needed ?? minimum[metric] } as Envelope}
-        value={nilaiMetrik(metric, v, locale)}
+        value={nilai(v)}
         action={actionText(e as never, locale)}
         locale={locale}
       />
@@ -36,8 +36,8 @@ export default function PasanganBukti({ paham, naik, minimum, locale = "id" }: {
   return (
     <>
       <div className="pin-grid2">
-        {angka(paham, "class.comprehension")}
-        {angka(naik, "class.net_gain")}
+        {angka(paham, "class.comprehension", (v) => nilaiMetrik("class.comprehension", v, locale))}
+        {angka(naik, "class.net_gain", (v) => nilaiMetrik("class.net_gain", v, locale))}
       </div>
       {[paham, naik].some((e) => e?.withheld?.reason === "definitions") ? <p className="pin-ms" data-banyak-tes="">{s("laporan.kelas.banyak_tes")}</p> : null}
     </>

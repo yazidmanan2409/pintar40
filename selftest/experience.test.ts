@@ -3367,8 +3367,10 @@ export const experienceTests: SelfTest[] = [
 
       // 4. INSUFFICIENT EVIDENCE IS A FIRST-CLASS STATE, and no zero stands in
       //    for an unknown. A value renders only on `ok`, and only when finite.
+      // AR-D3: the page's Pemahaman/Kenaikan pair moved into PasanganBukti (so a test can render it); the screen is both files
       const bukti = code(readFileSync(
-        join(repoRoot, "src", "app", "mengajar", "[kelas]", "bukti", "page.tsx"), "utf8"));
+        join(repoRoot, "src", "app", "mengajar", "[kelas]", "bukti", "page.tsx"), "utf8"))
+        + "\n" + code(readFileSync(join(repoRoot, "src", "components", "bukti", "PasanganBukti.tsx"), "utf8"));
       c.expect(/KartuKetiadaan/.test(bukti), "the evidence screen has no absence card");
       c.expect(/e\.status !== "ok"/.test(bukti), "the evidence screen renders a value without checking the status");
       c.expect(/Number\.isFinite\(v\)/.test(bukti), "a non-finite value would render as a figure");

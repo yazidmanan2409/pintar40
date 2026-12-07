@@ -18,7 +18,7 @@
  *             plants: the class guard taken out, the row guard taken out
  *   ARD3-D10  the school's Kenaikan, same pairs and same helper: 1 pre + 1 post across classes shows and equals the unrestated
  *             function; 1 pre + 2 post and 2 pre + 1 post withhold 'definitions'; plant: averages anyway
- *   ARD3-D11  the one helper: 1+1 is not mixed, 1+2 and 2+1 are, nobody counted is not; no client role may execute it
+ *   ARD3-D11  the closure (F06-P08): the restated calculators read through no helper function and only declared relations; plant: a helper called
  *   ARD3-M01  OBSERVATION (Sharon's integrity question, read-only, not an AR-D3 change): does class.misconceptions count the answers of a
  *             sitting that is not OFFICIAL? One seeded answer is given a misconception in a rolled-back world; the figure is read
  *             while the sitting is OFFICIAL (it counts it: the control) and again after it is marked PREVIEW (it does not). The
@@ -324,13 +324,15 @@ select 'R|' || jsonb_build_object('x', pg_temp.kls((select inst from c), '${SEKO
     requires: ["db"],
     run: async () => {
       const c = new Checks();
-      const r = dunia(`select 'R|' || jsonb_build_object(
-  'h', (select jsonb_agg(public.net_gain_cell_mixed(a, b) order by a, b) from (values (1,1),(1,2),(2,1),(0,0),(0,1),(1,0)) v(a, b)),
-  'hak', has_function_privilege('authenticated', 'public.net_gain_cell_mixed(bigint, bigint)', 'execute')::text || has_function_privilege('service_role', 'public.net_gain_cell_mixed(bigint, bigint)', 'execute')::text || has_function_privilege('anon', 'public.net_gain_cell_mixed(bigint, bigint)', 'execute')::text)::text;`);
-      if (!r.ok) { c.expect(false, `the world failed: ${r.err}`); return c.verdict("-"); }
-      c.expect(j(r.v.h) === j([false, false, false, false, true, true]), `the helper's table is wrong: ${j(r.v.h)}`);
-      c.expect(r.v.hak === "falsefalsefalse", `a client role can execute the helper: ${j(r.v.hak)}`);
-      return c.verdict("the helper says 1+1 shows, 1+2 and 2+1 are mixed; no client role may execute it");
+      // a calculator may call no helper function (assert_metric_closure, F06-P08): the lineage walk and the mixed rule are inline
+      const lees = `select 'R|' || (select jsonb_build_object('ok', m.ok, 'detail', m.detail) from public.assert_metric_closure() m)::text;`;
+      const base = dunia(lees);
+      c.expect(base.ok && base.v.ok === true, `the closure does not hold on the migrated schema: ${base.ok ? j(base.v) : base.err}`);
+      for (const fn of [PEMAHAMAN, KENAIKAN, SEKOLAH]) {
+        const t = dunia(lees, [[fn, "u.depth < 64", "u.depth < 64 AND public.course_lineage_root(u.course_id) IS NOT NULL"]]);
+        c.expect(t.ok && t.v.ok === false && /undeclared helper/.test(String(t.v.detail)), `the plant (${fn} calling a helper function) is not refused by the closure: ${t.ok ? j(t.v).slice(0, 200) : t.err}`);
+      }
+      return c.verdict("the closure holds for the restated calculators (no helper function, only declared relations); a helper call planted in each is refused");
     },
   },
   {
@@ -420,8 +422,8 @@ select 'R|' || jsonb_build_object('pem', pg_temp.kls(:'k', '${PEMAHAMAN}'), 'ken
       else {
         c.expect(cek(w.v) === null, `${cek(w.v)}`);
         for (const [fn, nama] of [[PEMAHAMAN, "Pemahaman"], [KENAIKAN, "Kenaikan"]] as const) {
-          const t = dunia(kapan(true), [[fn, "course_lineage_root(", "coalesce("]]);
-          c.expect(!t.ok || cek(t.v) !== null, `the plant (${nama} counted per release, not per chapter lineage) passes the check: it proves nothing: ${t.ok ? j(t.v) : t.err}`);
+          const t = dunia(kapan(true), [[fn, "u.depth < 64", "u.depth < 0"]]);
+          c.expect(!t.ok || cek(t.v) !== null, `the plant (${nama}: the lineage walk cut, so a corrected release is another chapter) passes the check: it proves nothing: ${t.ok ? j(t.v) : t.err}`);
         }
       }
       const sans = dunia(kapan(false));
@@ -436,39 +438,41 @@ select 'R|' || jsonb_build_object('pem', pg_temp.kls(:'k', '${PEMAHAMAN}'), 'ken
     requires: ["db"],
     run: async () => {
       const c = new Checks();
-      const kapan = (plant: boolean) => `${PRA}
+      const mundur = (isi: string) => `${PRA}
 select (select cls_a from c) as k \\gset
 select (select pr.course_id from public.plp_releases pr where pr.id = (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c))) as c1 \\gset
-insert into w values ('c2', pg_temp.salin('courses', :'c1'::uuid, jsonb_build_object('title', 'Bab ARD3 koreksi satu', 'supersedes_course_id', :'c1'::uuid)));
+insert into w values ('d2', pg_temp.definisi(2, 'AR-D3 test dua lineage', false, false));
+${isi}
+select 'R|' || pg_temp.kls(:'k', '${PEMAHAMAN}')::text;`;
+      const rantai = mundur(`insert into w values ('c2', pg_temp.salin('courses', :'c1'::uuid, jsonb_build_object('title', 'Bab ARD3 koreksi satu', 'supersedes_course_id', :'c1'::uuid)));
 insert into w values ('c3', pg_temp.salin('courses', :'c1'::uuid, jsonb_build_object('title', 'Bab ARD3 koreksi dua', 'supersedes_course_id', (select v from w where k = 'c2'))));
-insert into w values ('c4', pg_temp.salin('courses', :'c1'::uuid, jsonb_build_object('title', 'Bab ARD3 siklus a')));
+insert into w values ('r3', pg_temp.salin('plp_releases', (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c)), jsonb_build_object('version_label', '9.9.8', 'course_id', (select v from w where k = 'c3'))));
+select pg_temp.pra(:'k', pg_temp.d('d1'), 5, pg_temp.d('d1'));
+select pg_temp.pra(:'k', pg_temp.d('d1'), 5, pg_temp.d('d2'), pg_temp.d('r3'));`);
+      const siklus = mundur(`insert into w values ('c4', pg_temp.salin('courses', :'c1'::uuid, jsonb_build_object('title', 'Bab ARD3 siklus a')));
 insert into w values ('c5', pg_temp.salin('courses', :'c1'::uuid, jsonb_build_object('title', 'Bab ARD3 siklus b', 'supersedes_course_id', (select v from w where k = 'c4'))));
 set local session_replication_role = replica;
 update public.courses set supersedes_course_id = (select v from w where k = 'c5') where id = (select v from w where k = 'c4');
 set local session_replication_role = origin;
-insert into w values ('r3', pg_temp.salin('plp_releases', (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c)), jsonb_build_object('version_label', '9.9.8', 'course_id', (select v from w where k = 'c3'))));
-${plant ? `do $p$ declare o text; n text; begin
-  o := pg_get_functiondef('public.course_lineage_root(uuid)'::regprocedure); n := replace(o, 'up.depth < 64', 'up.depth < 1');
-  if n = o then raise exception 'PLANT_MISSED in course_lineage_root'; end if; execute n; end $p$;` : ""}
+insert into w values ('r4', pg_temp.salin('plp_releases', (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c)), jsonb_build_object('version_label', '9.9.7', 'course_id', (select v from w where k = 'c4'))));
+insert into w values ('r5', pg_temp.salin('plp_releases', (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c)), jsonb_build_object('version_label', '9.9.6', 'course_id', (select v from w where k = 'c5'))));
+set local statement_timeout = 8000;
 select pg_temp.pra(:'k', pg_temp.d('d1'), 5, pg_temp.d('d1'));
-select pg_temp.pra(:'k', pg_temp.d('d1'), 5, pg_temp.d('d2'), pg_temp.d('r3'));
-set local statement_timeout = 5000;
-select 'R|' || jsonb_build_object('own', (public.course_lineage_root(:'c1'::uuid) = :'c1'::uuid),
-  'cadena', (public.course_lineage_root((select v from w where k = 'c3')) = :'c1'::uuid),
-  'siklus', (select count(*) >= 0 from (select public.course_lineage_root((select v from w where k = 'c4'))) q),
-  'pem', pg_temp.kls(:'k', '${PEMAHAMAN}'))::text;`;
-      const cek = (v: Record<string, unknown>): string | null => {
-        if (v.own !== true) return "a course with no supersedes is not its own root";
-        if (v.cadena !== true) return "two corrections in a row do not reach the root";
-        const pem = v.pem as Record<string, unknown>;
-        return pem.value === null && ADA(pem, "withheld.reason") === "definitions" ? null : `R1 on one test and R3 (two corrections later) on another is drawn as one figure: ${j(pem)}`;
-      };
-      const w = dunia(`insert into w values ('d2', pg_temp.definisi(2, 'AR-D3 test dua lineage', false, false));\n${kapan(false)}`);
-      if (!w.ok) c.expect(false, `the world failed (a cyclic chain must end, never loop): ${w.err}`);
-      else c.expect(cek(w.v) === null && w.v.siklus === true, `${cek(w.v)}`);
-      const t = dunia(`insert into w values ('d2', pg_temp.definisi(2, 'AR-D3 test dua lineage', false, false));\n${kapan(true)}`);
+select pg_temp.pra(:'k', pg_temp.d('d1'), 5, pg_temp.d('d1'), pg_temp.d('r4'));
+select pg_temp.pra(:'k', pg_temp.d('d1'), 5, pg_temp.d('d2'), pg_temp.d('r5'));`);
+      const cek = (v: Record<string, unknown>): string | null =>
+        v.value === null && ADA(v, "withheld.reason") === "definitions" ? null : `drawn as one figure over two tests of one chapter: ${j(v)}`;
+      // (1) two corrections in a row: R1 (the original) and R3 (supersedes R2's course, which supersedes the original's) are ONE chapter
+      const w = dunia(rantai);
+      if (!w.ok) c.expect(false, `the chain world failed: ${w.err}`);
+      else c.expect(cek(w.v) === null, `R1 -> R2 -> R3: ${cek(w.v)}`);
+      const t = dunia(rantai, [[PEMAHAMAN, "u.depth < 64", "u.depth < 1"]]);
       c.expect(!t.ok || cek(t.v) !== null, `the plant (the walk cut to one step) passes the check: it proves nothing: ${t.ok ? j(t.v) : t.err}`);
-      return c.verdict("a course with no supersedes is its own root; R1 → R2 → R3 reaches the root and the chapter is mixed; a cyclic chain ends; the plant is seen");
+      // (2) a cyclic chain ends (a statement timeout would fail the world) and, with no root, is withheld rather than drawn
+      const y = dunia(siklus);
+      if (!y.ok) c.expect(false, `the cyclic chain did not end or failed: ${y.err}`);
+      else c.expect(cek(y.v) === null, `a cyclic chain: ${cek(y.v)}`);
+      return c.verdict("two corrections in a row reach the root and the chapter is mixed; a cyclic chain ends and is withheld; the plant is seen");
     },
   },
 ];
