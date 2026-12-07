@@ -1410,3 +1410,13 @@ Full pace resumes on the owner's morning.
   - **OPEN owner decision:** may leaders distinguish «nobody has sat» from «too few»? It goes to Sharon before it is drawn.
   - **PROPOSAL:** scripts/dev/README.md to point to Sharon's reading method. A future tooling PR, not now.
 - The session is re-archived.
+
+### 7 Dec 09:05Z: Environment change applied: ghcr hosts allowed (owner-approved, Sharon MET)
+
+- **Change:** «Default» environment allowed hosts += `ghcr.io`, `pkg-containers.githubusercontent.com`. The network stays limited; nothing else changed. Owner 08:57Z; approved through the update_environment prompt.
+- **Sharon MET** with conditions (ea54e6c6, ENV-GHCR-HOSTS.md). These apply to the next siap.sh change, which Sharon reviews:
+  - **C2:** any ghcr pull is by the lock's digest, never by tag. A missing digest fails closed as INFRA. Any images.lock change is a supply-chain review.
+  - **C3:** after `supabase start`, verify each running container's image against the lock (one log line per container), or show once that the CLI uses siap's pinned images.
+
+  Until C3, local db results (preflight, Z-UX walks) remain the runner's word; ci is the authority.
+- **Observation (Sharon):** a per-repository environment would be the narrower home for this change. That choice is the owner's.
