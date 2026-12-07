@@ -2408,3 +2408,9 @@ Full pace resumes on the owner's morning.
 - **Root cause:** the full local preflight takes ~113 min; a builder's container is reclaimed when idle (median life 72 min). Two runs died. Relaunching is the same method and was stopped.
 - **New method (same checks, stable machine; `preflight.sh` mirrors `ci.yml`):** locally only the non-db steps (lint, typecheck, build-identity, build, scan, baseline, forward-only), last line quoted; then push to the lane branch (a lane push starts no CI and opens no PR); Bob dispatches `ci.yml` on the branch and reads the run: head_sha equals the candidate and every job passes. Only then freeze and PR.
 - Quality unchanged: every ci job on the exact sha, no skips; no workflow changed. This replaces the db half of §4's local preflight for all later units.
+
+### 7 Dec, 22:05Z · Owner hands completion of 4.1 to Bob
+
+- Bob resolves implementation issues within the approved scope and coordinates the team directly. Security, integrity and verification requirements are unchanged; no new process. Knowledge-base work stays paused. Sol is consulted for independent judgement when needed.
+- **Escalate only:** production changes, expenditure, material scope changes. **Report only:** completed batches, material blockers, decisions needing the owner.
+- Pending for the owner, unchanged: the Mailpit workflow merge; the staging SQL reads (approval); the key-correction rule; the cross-chapter and versions questions; PR #57; production.
