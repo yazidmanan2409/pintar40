@@ -86,3 +86,12 @@
 ## Inherited from AR-C 322 (~08:55Z)
 - **Kind C (extra-attempt requests)** excludes a request whose learner has a certifying pass in force (`lulus_berlaku`). Approving it is refused, so under D-3 it is not «waiting for you». It reappears if the pass is invalidated.
 - *(~09:05Z)* This now matches AR-C's ruling (b): a PENDING request whose learner has passed **leaves the approver's queue**, so kind C follows the queue, with no separate rule.
+
+## Answers to the AR-D builder, 2026-12-07 ~02:25Z (via Bob; the builder's questions at 02:15Z; migration sha f6857788… at that time, nothing pushed)
+- **319-S1:** the revoke and DO assertion on `berlaku_murid_kelas` (a narrowing; ARD-D04 red-first) are **required and accepted.** **No sweep of `daftar_pengerjaan`, `my_cycle_state` or `session_outcome` in AR-D:** those are existing grants, and changing them is a separate security decision (the owner's). No service-role caller of any of the four exists in `.github`, `scripts`, `audit` or `src/proxy.ts`. The arc-c4:222 pin stays. **A separate optional hardening item** for the owner (each one's fail-closed without a person to be shown first) is on my list, not in AR-D.
+- **(a) Working context:** **accepted.** D-127 forbids reading it, so `menunggu_saya` counts across the schools where the caller holds authority. **This supersedes my D-2 «the working school».** Conditions, each with a red case: each school's count applies that school's own authority predicate; an expired or revoked assignment counts nothing; `lingkup` names a school only where the caller holds authority; a plant counting across all schools is caught.
+- **(b) Registry:** one STAFF row with authorisation kind null: **accepted if** the note names each kind's predicate and a test pins each count to the underlying screen's predicate (D-1, professional exclusion included).
+- **(c) A2A-T01 class T:** **accepted if** the body has no deadline arithmetic of its own and asks `pengerjaan_tenggat_efektif`. To check on the body.
+- **(d) D2R-H18 PEMBACA_STAF:** **accepted if** the count reuses `koreksi_penegas`'s own predicate, so a proposer never counts their own correction, and only a number is returned.
+- **Review when pushed:** the sha recomputed; the body against these conditions; grants and registry; the red and green; lint and tsc; ci from the API.
+
