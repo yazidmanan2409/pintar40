@@ -1679,3 +1679,19 @@ Full pace resumes on the owner's morning.
 
     Each is rendered on the class and school readers, including the class evidence page. Second Eye's red/green tests (ARD2-D/S/A) are the unit and component level of the same proof.
 - **Measure:** the owner will compare AR-D2's avoidable failures with AR-D's, using the four counts recorded at 09:25Z.
+
+### 7 Dec 10:22Z: KB consolidation waves 2–4 in PR #56; an open question for the owner on commit trailers
+
+- **PR #56 (claude/kb-consolidation-7dec) now holds:**
+  - **wave 2, Sharon (83bdf152):** her list at 82ea766d, blob-identical, plus E-security §6. HARDENING-SERVICE-ROLE-SWEEP follows after #55.
+  - **wave 3, Pete (d6c621e4):** docs/design/ux-elevate at d7a9366e only, PROPOSAL for after 4.1.
+  - **wave 4, Daisy (194e0ae9):** the H pages and the current word records at lane-daisy 23cc1eaa, with files copied, not history.
+- **Still to come:**
+  - Sharon's last record;
+  - Second Eye's accuracy read of C, D and F, after the AR-D2 freeze;
+  - gap 2;
+  - then Sharon's KB-E verdict on the final sha.
+- **For the owner (OBSERVATION, Daisy 10:15Z):** CLAUDE.md says «No model or AI identifiers in the repository». Commit messages across the team (179 of main's last 200) carry the session's default «Co-Authored-By: Claude …» trailer, which names a model.
+  - No file content is affected.
+  - History is never rewritten, so existing trailers stay.
+  - **The open question:** does the rule cover commit trailers? If it does, every session drops the trailer from now on. Until the owner rules, practice is unchanged, except that Daisy has already stopped adding it.
