@@ -57,6 +57,10 @@
 //   STATED LIMIT (Bob 04:42Z): the plain-text case (a reader who holds the authority that counted a row but no page to
 //   open) has no seeded caller, so this walk does not assert it; it is covered at unit level (ARD-A10 over six readers,
 //   ARD-A12 renders a routeless row as plain text).
+//   ANC the three anchors AR-D links to (Bob 05:27Z, 06:06Z): /mengajar#berjalan (ANC-berjalan, in TWO's part),
+//       /pimpinan?kesempatan=buka#kesempatan (ANC-kesempatan, the approver) and /pimpinan#pin-antre (ANC-pin-antre, the head
+//       of school, part KP with fixtures ard-integritas + ard-keputusan): the heading starts at or below the bottom of the
+//       sticky bar and ends inside the viewport, at every width; precondition: the reader's count for that kind is non-zero
 //   K2  Daisy ARD-WALK M2: on /pimpinan «PINTAR mengusulkan, manusia memutuskan.» only under real decision cards, never
 //       right under the AR-D rows (none of these fixtures has a decision card, so it does not appear)
 //   R2  R-2 (§0a): on /mengajar and /mengajar/[8A] (the world as loaded: W9's open Uji Penguasaan in 8A), each running
@@ -251,6 +255,14 @@ for (const lebar of LEBAR) {
     P.nyatakan("K2-pimpinan", "/pimpinan", !MENGUSULKAN.test(g.sesudah ?? "") && (g.baris.some((x) => x.jenis === "keputusan") || !MENGUSULKAN.test(isi)),
       { sesudah: g.sesudah ?? null, kalimat_tampil: MENGUSULKAN.test(isi) });
     await rute(j, P, "T-M2", "/pimpinan", g);
+    // ANC: where the ulang row's link lands (/pimpinan?kesempatan=buka#kesempatan); precondition: the approver's ulang count is non-zero
+    const ulangBaris = (g.baris ?? []).find((x) => x.jenis === "ulang" && x.n > 0);
+    if (!ulangBaris?.href) P.nyatakan("ANC-kesempatan", "/pimpinan", false, { sebab: "precondition: the approver reads no ulang row with a link" });
+    else {
+      await j.page.goto(`${APP}${ulangBaris.href}`);
+      const a = await jangkarDi(j, "kesempatan"); await foto("anc-kesempatan");
+      P.nyatakan("ANC-kesempatan", ulangBaris.href, !!a?.terlihat, { ulang_n: ulangBaris.n, jangkar: a });
+    }
   });
   await j.langkah("M3", "the second person on Studio's home and in the queue", async ({ foto, data }) => {
     await buka(j, "/studio", /Saya mengajar|I teach/); await foto("m3-studio");
@@ -356,17 +368,10 @@ for (const lebar of LEBAR) {
     await buka(j, `/mengajar/${K}`);
     await buka(j, "/mengajar"); const g = await bentuk(j);
     await j.page.goto(`${APP}/mengajar#berjalan`); await j.page.waitForTimeout(400); await foto("two-berjalan");
-    const jangkar = await j.page.evaluate(() => {
-      const h = document.querySelector("main #berjalan h2");
-      if (!h) return null;
-      const lekat = [...document.querySelectorAll("body *")].filter((e) => { const c = getComputedStyle(e); return (c.position === "sticky" || c.position === "fixed") && e.getBoundingClientRect().top <= 1 && e.getBoundingClientRect().height < 200 && e.getBoundingClientRect().height > 0; });
-      const bawahLekat = Math.max(0, ...lekat.map((e) => e.getBoundingClientRect().bottom));
-      const r = h.getBoundingClientRect();
-      return { atas_judul: Math.round(r.top), bawah_judul: Math.round(r.bottom), bawah_header: Math.round(bawahLekat), tinggi_layar: window.innerHeight };
-    });
+    const jangkar = await jangkarDi(j, "berjalan");
     const tb = (await tandaBerjalan(j)) ?? [];
     const bertanda = tb.filter((x) => x.n > 0);
-    const terlihat = !!jangkar && jangkar.atas_judul >= jangkar.bawah_header && jangkar.bawah_judul <= jangkar.tinggi_layar;
+    const terlihat = !!jangkar?.terlihat;
     // each marked row opens its own assessment's «Siapa», and that page lists a learner who waits
     const nama = [D["w9.murid"]?.nama, D["j2.murid"]?.nama].filter(Boolean);
     const siapa = [];
@@ -387,6 +392,7 @@ for (const lebar of LEBAR) {
       tiap_siapa_memuat_yang_menunggu: siapa.length > 0 && siapa.every((x) => x.ke_siapa && x.nama_tampil.length > 0 && x.keadaan_menunggu) && semuaNama,
     });
     data("jangkar", JSON.stringify(jangkar)); data("siapa", JSON.stringify(siapa));
+    P.nyatakan("ANC-berjalan", "/mengajar#berjalan", !!jangkar?.terlihat && g.baris.some((x) => ["lepas", "lanjut"].includes(x.jenis) && x.n > 0), { jangkar });
     // Daisy 04:45Z: the visible focus ring on one block row and one count row (reached by keyboard, so :focus-visible
     // applies), and the touch size of the running rows
     await buka(j, "/mengajar");
@@ -486,6 +492,32 @@ for (const lebar of LEBAR) {
     await j.selesai();
     merahSemua += P.merah();
   }
+
+  // ── the head of school's «keputusan» row and its anchor (#pin-antre) (Bob 06:06Z). Fixtures ard-integritas + ard-keputusan:
+  //    the reviewer refers the integrity observation to management; the head of school reads one decision
+  muat("ard-integritas", "ard-keputusan");
+  segar();
+  j = await jalan({ perjalanan: "ar-d-keputusan", lebar, zona: "WIB", nama: "AR-D · keputusan manajemen menunggu kepala sekolah",
+    label: [LABEL_M[0], "keadaan fiksasi: satu keputusan manajemen menunggu kepala sekolah (sintetis)"] });
+  P = pemeriksa(j);
+  await j.langkah("KP", "the head of school: one management decision waits, its row opens /pimpinan#pin-antre below the sticky header", async ({ foto, data }) => {
+    await j.page.goto(`${APP}/masuk`); await pilihBahasa(j);
+    await masukEmail(j, D["smp.kepala"]); await lewatiTur(j);
+    await buka(j, "/pimpinan", /Saya memimpin bagian sekolah|I lead part of the school/); await foto("kp-pimpinan");
+    const g = await bentuk(j);
+    data("words", (await teks(j)).slice(0, 900));
+    const baris = (g.baris ?? []).find((x) => x.jenis === "keputusan" && x.n > 0);
+    await rute(j, P, "T-KP", "/pimpinan", g);
+    if (!baris?.href) P.nyatakan("ANC-pin-antre", "/pimpinan", false, { sebab: "precondition: the head of school reads no keputusan row with a link", baris: g.baris ?? null });
+    else {
+      await j.page.goto(`${APP}${baris.href}`);
+      const a = await jangkarDi(j, "pin-antre"); await foto("anc-pin-antre");
+      P.nyatakan("ANC-pin-antre", baris.href, !!a?.terlihat, { keputusan_n: baris.n, jangkar: a });
+    }
+    await keluar(j);
+  });
+  await j.selesai();
+  merahSemua += P.merah();
 }
 console.log(`ar-d: ${merahSemua} red assertion(s)`);
 console.log(`AR-D walk: ${tulisPaket({ out: OUT_RUN, nama: "AR-D walk", mulai: MULAI_RUN, gerbang: GERBANG, jsonl: "ar-d.jsonl",
@@ -615,6 +647,29 @@ async function rute(j, P, id, jalur, g) {
     hasil.push(r);
   }
   P.nyatakan(id, jalur, hasil.length > 0 && hasil.every((r) => !r.salah), { baris: hasil });
+}
+
+/**
+ * Where an anchor lands (Bob 05:27Z, 06:06Z: all three anchors AR-D links to). The page is on the target already; the element
+ * with this id, or the heading in it, must start at or below the bottom of the sticky or fixed bar at the top (whatever its
+ * height at this width) and end inside the viewport. `terlihat` is that verdict.
+ */
+async function jangkarDi(j, id) {
+  await j.page.waitForTimeout(600);
+  return j.page.evaluate((id) => {
+    const e = document.getElementById(id);
+    if (!e) return null;
+    const h = /^H[1-6]$/.test(e.tagName) ? e : e.querySelector("h1, h2, h3");
+    if (!h) return { id, tanpa_judul: true, terlihat: false };
+    const lekat = [...document.querySelectorAll("body *")].filter((x) => {
+      const c = getComputedStyle(x), r = x.getBoundingClientRect();
+      return (c.position === "sticky" || c.position === "fixed") && r.top <= 1 && r.height > 0 && r.height < 200;
+    });
+    const bawahHeader = Math.round(Math.max(0, ...lekat.map((x) => x.getBoundingClientRect().bottom)));
+    const r = h.getBoundingClientRect();
+    return { id, judul: h.textContent.replace(/\s+/g, " ").trim().slice(0, 50), atas_judul: Math.round(r.top), bawah_judul: Math.round(r.bottom), bawah_header: bawahHeader, tinggi_layar: window.innerHeight,
+      terlihat: r.top >= bawahHeader && r.bottom <= window.innerHeight };
+  }, id);
 }
 
 /** «Sedang berjalan» on /mengajar (#berjalan): each row's marker n (data-menunggu-baris), link and held pill. */
