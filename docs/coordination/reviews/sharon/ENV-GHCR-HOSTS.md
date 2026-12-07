@@ -65,3 +65,17 @@ The plants only make a run fail, never pass, so an `SIAP_TANAM` left set cannot 
 **What this answers.** With C3 met, the image-provenance objection is closed: a siap log showing READY with «digests ok (N running stack containers on the lock's digests)» shows the local stack ran the pinned images. Local db results from such a run (Z-UX's AR-D2 walk, preflight's db steps) may be cited as evidence of behaviour **on the pinned stack**, with that log attached.
 
 They still do not replace CI. Governance §3 counts a result only from the API's conclusion for every merge gate, so they remain supporting evidence and never a verdict input in place of ci.
+
+---
+
+## Walk guards (a) and (b): claude/audit-79-world 3e414bad and e7079893 (2026-12-07 ~10:50Z)
+
+I read the diff of `audit/perjalanan/paket.mjs`, `ar-d.mjs`, `ar-c-l166.mjs` and the new `uji-putusan.mjs`. The head is e70798934d54e4624bfd977371a5b275b94ae08b.
+
+- **(a) MET: the exit code agrees with the printed verdict.** `kodeKeluar` returns 0 only for exactly «ACCEPTED» and 1 for «FAILED…». Everything else returns 4, including VOID, STALE and any verdict not foreseen, so an unknown verdict fails closed. Both walks now exit with the verdict they print, not with `red ? 1 : 0`, so a VOID run with no red assertion no longer exits 0. The gate's 3 (INFRA) is unchanged.
+- **(b) MET: no ACCEPTED without a confirmed head.** When `AUDIT_SHA` is set, `AUDIT_BRANCH` is empty and no start head was read, an otherwise ACCEPTED verdict becomes STALE. The existing stale-head reasons are untouched and take precedence.
+- **Red first:** the four synthetic cases in `uji-putusan.mjs` (no product, database or browser) are red on the old module and green on the new. The record is Z-UX's (BACA.txt); I ran nothing. The walks' tails were only syntax-checked, as Z-UX states, so the first AR-D2 walk is their first real exit.
+- **Fixture scan.** The new `audit/dunia/fiksasi/ard2-kisi.sql` holds only `*.dunia.pintar.test` addresses and says «25 synthetic» learners. That is synthetic by construction, in the bootstrap tenant, with new rows only.
+- **Note, not a finding:** a walk run with neither `AUDIT_SHA` nor `AUDIT_BRANCH` can still be ACCEPTED, and its package says «Product commit: (not named)». Such a run cannot be counted against a frozen sha. **For my AR-D2 FINAL, the walk must name both `AUDIT_SHA` (the frozen head) and `AUDIT_BRANCH`**, its package must show «Remote head … SAME», and its siap log must show «digests ok».
+
+**Verdict: MET.** These guards, siap.sh C2/C3 and this tooling reach main through Bob's one scripts/dev PR, which I review on its own sha. `scripts/dev` is not a guidance path, but `audit/` tooling that decides evidence gets the same read.
