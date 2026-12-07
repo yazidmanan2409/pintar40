@@ -6,8 +6,8 @@
 
 | Where | Change | Why |
 |---|---|---|
-| §1 Colour | **Remove «info blue for notes».** A note = pale teal + the word «Catatan» + a corner mark. | Owner and Bob: no new info-blue; the product has no such token. |
-| §1 Amber | Replace «*(open: one named product token, Bob)*» with: **one named warm token, #8A5F00 (5.65:1 on white, 4.81:1 on its tint; ≥3:1 as a mark), for «di bawah target» only, built with the 4.5 information blocks.** | Bob decided (7 Dec). |
+| §1 Colour: info | **CORRECTED (my earlier advice was wrong).** The product already has `--status-info: #3D5A80` and `--status-info-soft: #E7EDF5` (globals.css:148; used by pills, banners, `.pin-kesiapan`, `.pin-kp.pin-info`): 7.06:1 on white, 6.0:1 on the soft tint. A reviewer's note (Studio) may use **that existing token** with the word «Catatan» and a corner mark; no new colour. Info means «information», which a note is. | I had told Pete and Bob «the product has no info token»; it does. Withdrawn. |
+| §1 Amber | The warm token **already exists: `--status-attention: #8A5F00`** (soft `#F7EED8`), globals.css:137; 5.65:1 on white. The decision is therefore its **meaning**, not a new token: reserved in the grammar for «di bawah target» (and the existing attention uses stay as they are). | Bob's «one named token» is met by naming the existing one. |
 | §2 Outline square | «Outline square: **not answered correctly, counted. A tally, never which question.**» | «one question, counted» reads as a per-question state. |
 | §2 Numbered tile | Add: «a number inside a square = one question; no number = a tally.» | My rule, accepted. |
 | §3 Syarat lulus / Pemahaman keliru | Add the note: these are block names for the team; on screen the words are «Persentase memenuhi target», «Soal penting dijawab tepat», «tafsiran penulis soal». | A block name never appears on a screen. |
