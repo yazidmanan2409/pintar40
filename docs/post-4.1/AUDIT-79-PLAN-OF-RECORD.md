@@ -1939,3 +1939,28 @@ Full pace resumes on the owner's morning.
   - Second Eye's AR-D2 preflight SUMMARY (evidence);
   - the scripts/dev safeguard PR under Sharon's 20c5db1b rulings.
 - **Consequence, stated for the owner:** ACTIVE-GOVERNANCE §2 and §4 make knowledge-base currency a closure condition. While the pause holds, a batch can reach «closed on staging» but not «closed». AR-D2 will be reported as «closed on staging, KB update deferred by the owner's pause» until the pause is lifted. This direction is the owner's, and it suspends that condition. The governance text is not edited.
+
+### 7 Dec 13:00Z: Owner instruction: 4.1 development resumes; economical pace; KB paused; AR-D2 resumes now
+
+- **Owner's words:**
+  1. Resume PINTAR 4.1 development.
+  2. Maintain an economical pace until he instructs otherwise.
+  3. Pause all knowledge-base work until further notice; preserve all completed work.
+  4. Complete and close AR-D2, then proceed to the next batch as planned.
+  5. Maintain all established security, verification and acceptance requirements.
+  «The priority is completing PINTAR 4.1. Do not allow knowledge-base activities to compete with or delay development.»
+- **This supersedes** the 12:42Z hold until 22:00Z. The 12:44Z KB pause stands (open question to the owner: whether «closed» is reached without the KB step while it holds).
+- **AR-D2 resumed at 13:01Z:**
+  - Sharon's 12:45Z read of the 63b91e6b delta: NO FINDING, still MET in code (d58b800e).
+  - Daisy's words: SAMA 15 (54e132bf). Her §2 waits on the walk.
+  - **PR #58** opened at 63b91e6b. ci 47825933587 (pull_request) and journeys 47825927447 (dispatched with inputs[ref] = the full sha) are running.
+  - «walk» was re-sent to Z-UX.
+  - **Sequencing call (Bob):** ci and journeys run in parallel with the walk, not after «settled». Every review except the walk was in, and preflight had reproduced ci on this sha. This saves about 50 min of serial waiting. If the walk finds a fault, one ci cycle is lost, knowingly. Acceptance is unchanged: Sharon's FINAL still needs the walk, Daisy's §2, and ci and journeys green on this exact sha.
+- **Second Eye:** builds the required preflight NOT RUN fix (Sharon 20c5db1b) red first on its own branch from main. Its PR opens only after AR-D2 merges, so main does not move under AR-D2. AR-E starts after AR-D2 closes.
+- **What else slows AR-D2 (Bob, OBSERVATION, for the owner):**
+  - (a) **Serial gates over high-latency messaging.** Each hop between sessions costs 5–40 min. The walk, Daisy's §2 and Sharon's FINAL are chained, and each waits for the previous one's message.
+  - (b) **The walk is the longest single step** (render at three widths, in two languages, on a pinned stack). Everything after it waits on it.
+  - (c) **Holds and reversals:** the 12:42Z hold stopped the walk before it began.
+  - (d) **Main moving under a frozen batch** forces a re-merge and new runs (the #54/#55 lesson). It is avoided now by keeping every other merge, #56 and the scripts/dev PR included, behind AR-D2.
+  - (e) **KB work had shared the same reviewers** (Sharon, Second Eye). The 12:44Z pause removes that.
+  The remedies applied: ci in parallel with the walk; teammates send results to each other directly (Z-UX to Daisy); nothing else merges ahead of AR-D2.
