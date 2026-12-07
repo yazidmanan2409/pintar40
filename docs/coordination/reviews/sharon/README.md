@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-D2 delta to 63b91e6b (main 735eb057 merged in; only the count pins move to 325 and the build doc wording; migration 3a382cda unchanged; Daisy's words SAMA 15/15) | No finding; MET in code. FINAL waits on Z-UX's walk, Daisy's §2 PASS, and ci and journeys green | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
 | Gap-2 items: preflight PASS on rows not run; Mailpit unpinned in the crawl's start path | Required in the scripts/dev PR: NOT RUN never PASS (red-first test); crawl start aligned to siap and CI (exclude, pinned sink) or digest-pinned with reason; C3 red on any unpinned container | (this commit) | ENV-GHCR-HOSTS.md |
 | KB-E PR #56 delta to 656dec9d (R1 ids replaced with «(id held privately)», model note deleted; R2 .pyc removed; my 27 blobs untouched) | MET on content; FINAL on green ci | (this commit) | PR56-KB-CONSOLIDATION-5b099318.md |
 | KB-E PR #56 on 5b099318 (102 files, all docs/; my 27 blobs identical; L78 and drafts absent; pricing and partners withheld) | CONDITIONAL: R1 remove session, trigger and model ids added to handover/bob.md and the plan of record; R2 remove the committed .pyc | (this commit) | PR56-KB-CONSOLIDATION-5b099318.md |

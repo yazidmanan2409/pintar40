@@ -213,3 +213,25 @@ Commit 68ed3453aa7a5ea90d4f007997baef9d44b93ebf has one parent, b666f199, so not
 - Daisy's word check, by her account: 15 of 15 keys the same, 0 forbidden words (lane-daisy 8e7e484b).
 
 No finding, and my verdict is unchanged: MET in code. The conditions before my FINAL stand. The next head brings main in and moves the migration-count pin; I read that increment when it is pushed.
+
+## Delta to 63b91e6b: main 735eb057 merged in, migration count 325 (2026-12-07 ~12:45Z)
+
+**Head:** `ar79/ar-d2` 63b91e6b6924dd00f66ad1031b4669325d5681b4. Its parents are 68ed3453 and main 735eb057 (#54 and #55): main was merged in, with no rewrite.
+
+**The delta, accounted for by me:**
+- **The change set is unchanged except for the expected lines.** I compared `diff(49399e9d, 68ed3453)` with `diff(735eb057, 63b91e6b)`. They have the same 17 files with the same line counts. With index lines ignored, they differ only in:
+  - three sentences of ARD2-BUILD.md, which now name #55 as merged;
+  - the two migration-count pins in `selftest/experience.test.ts`, UX1-BRAND-02 and UX1-TUR-ORANG-01, which move 324 → **325**. Each carries its MOVED TO line, and #55's own «MOVED TO 324» lines are kept.
+- **The migration count on the head is 325.** The last two migrations are 20270130100000 (#55) and then 20270130110000 (AR-D2), in timestamp order.
+- **No other migration-count pin** exists in selftest, src or scripts (`git grep`). This is my standing check since my miss on #55.
+- **The AR-D2 migration is unchanged:** sha256 3a382cda….
+- **`src/lib/hle.ts` is unchanged** since 68ed3453.
+
+**Daisy, condition (1):** periksa-kata over the final strings on 63b91e6b shows SAMA 15, BEDA 0 and BELUM 0, in both ID and EN, with 0 kata-terlarang hits. This is her word, recorded on `lane-daisy` 54e132bf (I checked that the commit exists). Her §2 PASS still waits on Z-UX's walk.
+
+**Verdict on the delta: no finding. AR-D2 stays MET in code on 63b91e6b.**
+
+FINAL still needs, on this frozen head (or on any later one, with its delta read again):
+1. Z-UX's walk naming AUDIT_SHA and AUDIT_BRANCH, with «Remote head … SAME» and «digests ok»;
+2. Daisy's §2 PASS;
+3. ci and journeys green, read by me from the API. No run existed on 63b91e6b at 12:44Z.
