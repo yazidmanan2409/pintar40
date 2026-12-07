@@ -1396,3 +1396,17 @@ Full pace resumes on the owner's morning.
   - 319-S1 closed.
 - **Production:** untouched; promotion of the migration is the owner's decision.
 - **Bob's own renewal:** follows his knowledge reconciliation (owner, 08:59Z), after the five originals' reconciliation reports.
+
+### 7 Dec 09:05Z: Knowledge reconciliation: Sharon (original session) reported
+
+- **Already preserved:** nearly everything, in about 300 indexed records under docs/coordination/reviews/sharon/.
+- **Recovered** (ac768c03, checked):
+  - her reading method for results, as an OBSERVATION in her README;
+  - the guarantee-9 outcome with Pete, a direct discussion that had no record.
+- **Not recovered:** her memory before the last compaction is summary-level only; earlier unrecorded chat wording is not claimed.
+- **Items for Bob's records:**
+  - **Standing rule, CONFIRMED by Bob:** Sharon does not query staging. Staging counts are Bob's word, and her verdict pairs the API run, Bob's counts and the migration's own DO assert. Bob's 08:24Z «read staging yourself» was an error.
+  - **Restricted store `pintar-restricted`:** still not created (owner's, already open in governance).
+  - **OPEN owner decision:** may leaders distinguish «nobody has sat» from «too few»? It goes to Sharon before it is drawn.
+  - **PROPOSAL:** scripts/dev/README.md to point to Sharon's reading method. A future tooling PR, not now.
+- The session is re-archived.
