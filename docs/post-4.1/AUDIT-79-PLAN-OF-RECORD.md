@@ -2224,3 +2224,16 @@ Full pace resumes on the owner's morning.
   - **NOT A DEFECT:** the figure is correct as defined.
   Second Eye supplies the evidence (cheap: tests or code paths, no fixes), Sharon confirms each classification, and the owner gets one table in the morning. No build follows from the triage without his decision.
 - **Sequence:** AR-D3 first. The triage runs only while AR-D3 waits on runs and reviews, never ahead of it.
+
+### 7 Dec 18:38Z: PR #59 (safeguards) MERGED (main d6f754e4); misconceptions settled; AR-D3 local
+
+- **#59 merged** under §2: a merge commit at a290c8df gives main d6f754e4f7fe74e3b6fa44d610d7b30fef2f9eb5, tree-equal to a290c8df.
+  - Sharon FINAL MET (18:34Z; PR59-PREFLIGHT-NOT-RUN-a290c8df.md): ci 47879250865 and journeys 47879244544 success, 21/21 checks; Daisy §2 PASS (lane-daisy 9a47873b).
+  - No migration, so staging is unchanged. Main ci on d6f754e4 is to be read.
+  - **Sharon's two gap-2 rulings are now on main:** a step that did not run never reads PASS (the run is VOID, exit 3); and C3 is red on an unpinned container.
+  - Carried for the owner: reconcile the audit branch's siap.sh before that branch reaches main.
+- **Misconceptions** (the owner's question): ARD3-M01, read-only, finds that class.misconceptions does NOT count a non-official sitting. The sitting was counted while OFFICIAL, and not once its evidence class was set to PREVIEW. The excluding mechanism is not yet named; Sharon decides whether that is needed. teacher_question_evidence: NO by the code.
+- **AR-D3**, local 84b8a307, not pushed: O1 plus institution.net_gain on one helper (net_gain_cell_mixed); 16/16 local.
+  - Still open: Daisy's two keys (the metric line; the school-level line), and Sharon's ruling on kenaikan_awal_akhir.
+  - Then: main merged in, the full preflight, push.
+- **Mailpit journeys run 47881453625:** not stalled. Gladys's walk normally takes about 32 min, and this one began at 18:11Z. Treated as stalled only after 18:55Z.
