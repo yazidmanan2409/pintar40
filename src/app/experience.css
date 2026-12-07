@@ -3521,15 +3521,8 @@ a.pin-menunggu-tautan::after { content: "›" / ""; flex: none; color: var(--ink
 /* the anchor lands with the heading clear of the sticky header */
 #berjalan { scroll-margin-top: var(--space-4); }
 @media (max-width: 1023px) { #berjalan { scroll-margin-top: calc(var(--shell-bar) + var(--space-4)); } }
-/* Z-UX 05:26Z: the header wraps to two lines at 320 px, so the anchor there clears two bars (as .pin-koleksi does); the other
-   anchors a menunggu row leads to (/pimpinan#pin-antre, #kesempatan) carry the same three rules */
+/* Z-UX 05:26Z: the header wraps to two lines at 320 px, so the anchor there clears two bars, as .pin-koleksi does */
 @media (max-width: 360px) { #berjalan { scroll-margin-top: calc(var(--shell-bar) + var(--shell-bar)); } }
-#pin-antre { scroll-margin-top: var(--space-4); }
-@media (max-width: 1023px) { #pin-antre { scroll-margin-top: calc(var(--shell-bar) + var(--space-4)); } }
-@media (max-width: 360px) { #pin-antre { scroll-margin-top: calc(var(--shell-bar) + var(--shell-bar)); } }
-#kesempatan { scroll-margin-top: var(--space-4); }
-@media (max-width: 1023px) { #kesempatan { scroll-margin-top: calc(var(--shell-bar) + var(--space-4)); } }
-@media (max-width: 360px) { #kesempatan { scroll-margin-top: calc(var(--shell-bar) + var(--shell-bar)); } }
 a.pin-menunggu-tautan:hover { background: var(--surface-0); border-color: var(--line-strong); text-decoration: none; }
 a.pin-menunggu-tautan:focus-visible { outline: var(--border-focus) solid var(--pintar-primary); outline-offset: 2px; }
 .pin-daftar-titik { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); }
