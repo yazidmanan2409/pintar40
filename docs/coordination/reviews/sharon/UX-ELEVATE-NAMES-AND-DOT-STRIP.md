@@ -52,3 +52,15 @@ Conditions for the map:
 Yes, compactly. The standing rule (P14, 2b) is that a figure not shown keeps its place and says what it is, how far it is from appearing and what will make it appear. One compact list inside the one state meets it: figure (and class), how far (n of needed), what makes it appear. Two limits:
 - **A refusal is not an absence of evidence.** A figure the reader is not permitted to see must not appear in that list or fold into «belum cukup bukti»: it would reveal that it exists and promise that it will appear. Not-permitted stays out without a word; only the figures the reader may see and that lack evidence are listed. The design needs two states in its logic even if the screen shows one.
 - **Class and topic only.** Naming the gap by class and topic is fine; never by learner, teacher or a count small enough to point at one person.
+
+---
+
+## Addendum, 2026-12-07 ~03:25Z: Pete's applied version (4cff6023) and the «lain» cell
+
+Pete applied the conditions in full and withdrew his grey line «3 kelas di luar lingkup Anda · 7A, 7B, 7C»: right, naming classes outside the reader's scope disclosed their existence and names. Scope now reads the reader's own («7 dari 12 kelas Anda», «Lingkup Anda: 12 kelas»). The tiny class's header reads «belum cukup» without a number.
+**The «lain» cell** (a class that sat a different version of the chapter's Uji Penguasaan, shown with no figure). A permissions view only: acceptable, as a third state for a class that is inside the reader's scope. Conditions:
+1. It is a state of a visible class, never a disguise for «not permitted»: not-permitted stays absent without a word; «lain» is drawn only for classes the reader may see.
+2. It says what it is in words («diuji dengan versi lain», not the bare «lain»), so it is not read as a result or a grade.
+3. No figure and no direction (no arrow, no colour toward the band): the figure is withheld, not softened.
+4. It must not be a way to bring a figure the reader may not see back in: it carries no value from the other version.
+Not mine: whether versions are comparable is a metric question (and whether the grid today draws the cross-version figure, which I did not verify). If today it does, hiding it changes what the leader sees and belongs with Daisy and the owner as a design decision, not a permissions one.
