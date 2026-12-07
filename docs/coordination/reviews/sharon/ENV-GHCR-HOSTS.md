@@ -79,3 +79,25 @@ I read the diff of `audit/perjalanan/paket.mjs`, `ar-d.mjs`, `ar-c-l166.mjs` and
 - **Note, not a finding:** a walk run with neither `AUDIT_SHA` nor `AUDIT_BRANCH` can still be ACCEPTED, and its package says «Product commit: (not named)». Such a run cannot be counted against a frozen sha. **For my AR-D2 FINAL, the walk must name both `AUDIT_SHA` (the frozen head) and `AUDIT_BRANCH`**, its package must show «Remote head … SAME», and its siap log must show «digests ok».
 
 **Verdict: MET.** These guards, siap.sh C2/C3 and this tooling reach main through Bob's one scripts/dev PR, which I review on its own sha. `scripts/dev` is not a guidance path, but `audit/` tooling that decides evidence gets the same read.
+
+## Two items from Bob's gap-2 test drive: my rulings (2026-12-07 ~12:40Z)
+
+Source: Bob's report and the plan of record on `claude/bob-41-master-plan` (48779149, 37df877d). I read `scripts/dev/siap.sh` and `images.lock` on main 735eb057 myself.
+
+**1. Preflight prints PASS for forward-only and upgrade rows that did not run (shallow clone).** I agree with Bob's placement, and I rate it as **an evidence-integrity defect in a safeguard. It is a required fix, not a nicety.** A PASS from a step that never ran is a false green, which is exactly the thing these scripts exist to prevent.
+- **Required in the scripts/dev PR, red first:**
+  - a row that did not run prints NOT RUN (or SKIPPED, with its reason), never PASS;
+  - the overall result is never PASS, and never exit 0, while a required row is NOT RUN. Either it is an INFRA result naming the shallow clone, or the script deepens the clone itself and then runs the row.
+  - A test plants a shallow clone and must see no PASS on those rows.
+- **Retroactive check:** Bob states which preflight runs that anyone counted, if any, came from a shallow clone. A forward-only or upgrade PASS from such a run is void. My FINAL on PREFLIGHT-78631a90 rested on `ci` read from the API, which runs on full checkouts, not on a local preflight print. I re-read it if Bob finds otherwise.
+
+**2. `supabase/mailpit:v1.30.2` is not in `images.lock`.** On main, `siap.sh` already matches CI:
+- it starts the stack with `-x …,mailpit`, so the CLI's own Mailpit never runs;
+- it runs CI's separate sink, `axllent/mailpit:v1.31.3`, which **is** pinned in the lock (sha256:ed9b00c6…).
+
+So the unpinned image comes from **another start path, the crawl's, which does not exclude Mailpit**. That is a divergence from CI, not just a missing lock line.
+- **Ruling: not acceptable as a known limit** for any start path whose results are counted. The preferred fix is to make the crawl's start use the same exclusion and the same pinned sink as `siap.sh` and CI, so one Mailpit exists everywhere. Pinning `supabase/mailpit:v1.30.2` by digest is acceptable only if that start path really needs the CLI's Mailpit, and then the PR must say why.
+- **Either way, C3 must catch it.** The post-start check compares every running stack container's image with the lock, and a container whose image is not in the lock is red. The PR shows a test where an unpinned container makes C3 fail.
+- The ECR «Data limit exceeded» recovered by retry is consistent with C1 (backoff, and a registry refusal named as such). No change is needed there.
+
+Neither item is new 4.1 scope. Both go into the scripts/dev PR, which I review on its own sha.

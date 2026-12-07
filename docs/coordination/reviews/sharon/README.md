@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| Gap-2 items: preflight PASS on rows not run; Mailpit unpinned in the crawl's start path | Required in the scripts/dev PR: NOT RUN never PASS (red-first test); crawl start aligned to siap and CI (exclude, pinned sink) or digest-pinned with reason; C3 red on any unpinned container | (this commit) | ENV-GHCR-HOSTS.md |
 | KB-E PR #56 delta to 656dec9d (R1 ids replaced with «(id held privately)», model note deleted; R2 .pyc removed; my 27 blobs untouched) | MET on content; FINAL on green ci | (this commit) | PR56-KB-CONSOLIDATION-5b099318.md |
 | KB-E PR #56 on 5b099318 (102 files, all docs/; my 27 blobs identical; L78 and drafts absent; pricing and partners withheld) | CONDITIONAL: R1 remove session, trigger and model ids added to handover/bob.md and the plan of record; R2 remove the committed .pyc | (this commit) | PR56-KB-CONSOLIDATION-5b099318.md |
 | Staging verdict #55 (merge 735eb057; staging 47805073262 success; main ci 47805072913 success 19/19 incl. selftest contract and verdict, 20/20 checks; Bob AFTER: three reads authenticated alone) | CLOSED on staging; production the owner's | (this commit) | HARDENING-SERVICE-ROLE-SWEEP.md |
