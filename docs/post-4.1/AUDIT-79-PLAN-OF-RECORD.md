@@ -2154,3 +2154,23 @@ Full pace resumes on the owner's morning.
   - the /pimpinan grid's «Kenaikan» row;
   - class.chapter_mastery rows where one chapter is mixed.
 - **To be rated in the sweep:** institution.net_gain and institution.safety_gate_pass_rate (Daisy: they pool sittings across tests). They join only if all three bounds hold.
+
+### 7 Dec 17:52Z: AR-D3 sweep (Second Eye, ar79/ar-d3 8e48ef37) and Bob's rulings under the owner's bounds
+
+- **Sweep** (code reading; hypotheses until tests settle them):
+  - **YES inside O1:** class.chapter_mastery, class.comprehension, class.net_gain (with kenaikan_awal_akhir); institution.net_gain follows.
+  - **YES beyond O1:**
+    - institution.cohort_comparison;
+    - class.readiness_distribution (with sebaran_murid_kelas and the band totals);
+    - institution.safety_gate_pass_rate (it also counts sittings, not learners);
+    - class.misconceptions;
+    - the item figures, if one item can sit in two definitions (unverified);
+    - murid_perlu_penguatan: UNSURE.
+  - **Already withheld:** topic_mastery, competency_outcomes. **NO:** participants, credentials, learner_result, the Uji Cepat average.
+- **Rulings (Bob):**
+  - **Build O1 now:** chapter_mastery, comprehension and net_gain, with their followers.
+  - Gap (c): a class-level figure is withheld when any contributing chapter is mixed (the 17:46Z ruling).
+  - Gap (b): net gain's «one PRE and one POST definition per cell» is IN. It is the necessary reading of AR-D2's rule for the owner-approved «Kenaikan» fix, without which the fix cannot exist.
+  - Gap (a), counting versions rather than definition ids: AR-D2's behaviour is kept. Counting versions would be a new calculation rule → **owner**.
+  - **Beyond O1:** not built. Sharon rates each item against the owner's three bounds. Confirmed items join AR-D3; the rest go to the owner's morning report.
+- **Messaging (OBSERVATION):** Second Eye's send tool was refused tonight, so his messages are relayed through Bob.
