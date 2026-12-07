@@ -125,3 +125,17 @@ Verdict unchanged: MET in code. Required: `ci` green on the frozen head, every j
 Head 608d938970e5dc3a45dd4c0e921b55d77ec25f1c on ar79/ar-d (5 files, +58 −22 over 8bd4ca79). No supabase diff; the migration blob sha256 recomputed ea211a4fa97a63be… (unchanged). The change moves «Lihat murid yang belum mengumpulkan» from the class card to each «Sedang berjalan» row with that row's own count: `belumMengumpulkan(b, murid) = max(0, murid − mengumpulkan)`, the same two numbers the row's «n/m mengumpulkan» already draws, so it adds no new read and no new disclosure (a number, no learner, no id); zero draws no action. The class card filters the `f1` act out; B5C-BERANDA-K01's regex was replaced by a stricter one that pins the filtered card (the old pin is not relaxed). `menunggu_saya` is untouched. No finding.
 
 Verdict: MET in code. Required: `ci` green on the frozen head, every job ran and succeeded, read by me from the API after Bob's «settled». The builder's local run (1491 passed, 3 failed: two need storage, BOB26-K01 needs CARD_PEPPER set and was green alone with the CI-only value) is their word; I count none of it, and BOB26-K01 counts only from `ci`.
+
+---
+
+## Settled head ee51e051: delta from 608d9389 read (2026-12-07 ~07:05Z)
+
+Head ee51e0510643fcd6f964078d7638889ddf9dd503 on ar79/ar-d, asked by Bob (06:56Z): does anything in the delta from 608d9389 change my verdict? Read from the diff itself (3 files, +39 −0; four commits ba2deeed, 22b002ea, b1c5f8d6, ee51e051).
+
+- **`supabase/`: no diff.** The menunggu_saya migration blob sha256 recomputed at both heads: ea211a4fa97a63be… (unchanged). No grant, read, function or route string moved.
+- **`src/lib`, `src/proxy.ts`, `.github`, `scripts`, `audit`: no diff.** Nothing under my permission, privacy or evidence checks is touched; `src/lib/menunggu.ts` (the fixed route paths) is unchanged.
+- **`src/app/experience.css` (+11):** `scroll-margin-top` for `#berjalan` (≤360 px), `#pin-antre` and `#kesempatan` (base, <1024 px, ≤360 px), and `.pin-row:focus-visible` drawn inside the row (outline-offset −2px). Styling only: no content, no data, no disclosure. The anchors are the same fixed destinations the routes already use (`#pin-antre` exists at pimpinan/page.tsx:186; `#kesempatan` at DaftarAntrean.tsx:51).
+- **`selftest/ard-menunggu-app.test.ts` (+18):** pins the rules above and the premise that `.pin-list` still clips. Adds assertions only; none removed or relaxed.
+- **Note, not a finding:** `id="kesempatan"` is also passed to `FokusPanel` on /pimpinan (page.tsx:156). If both render on one page the id is not unique. That predates this delta, the margin rule applies to either, and no route text changes; it belongs to Daisy/Bob if they want it tidied. Could reasonably have been anticipated: yes, a long-standing pattern.
+
+Verdict unchanged: MET in code. Required: `ci` green on ee51e051, every job ran and succeeded, read from the API by me from the run ids Bob sends; L1F4-K05 and BOB26-K01 count only from that run. The builder's, Z-UX's and Second Eye's local results are their word. My FINAL comes after that read.
