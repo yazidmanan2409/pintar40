@@ -26,6 +26,15 @@
 - **Several withheld figures:** one box, with a compact list by class and topic, each with its distance to the threshold; never one box per figure.
 - **Drawn on:** concepts 00, 02, 03, 04.
 
+## Guarantees
+*(Pete, owner direction 7 December: built and verified once in the component, never re-checked page by page. Shared guarantees in README apply too. Design only; nothing is built in 4.1.)*
+
+- **Nothing to leak.** A withheld figure is a state that holds no value, so no percent, estimate or band can be passed into it. On a leader's route, the variant below the minimum carries no «n dari m».
+- **Grid cell states are distinct values.** The dash (below the minimum) and «Lebih dari satu tes» are two values with two words. A cell's label cannot be overridden by the page.
+- **One box for several figures.** The component takes a list and draws one box, never one box per figure.
+- **Not colour or outline alone.** The sentence is always present. The dashed border stays visible in forced-colours and in print.
+- **320.** The meter and the sentence stack, with no horizontal overflow.
+
 ## Never
 *(Sharon, BLOCKS-NEVER-LINES.md 8d7e472a, updated for option A and the footer rulings, copied verbatim)*
 
