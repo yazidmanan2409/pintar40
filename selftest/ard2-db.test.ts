@@ -370,6 +370,9 @@ select 'R|' || jsonb_build_object('a', pg_temp.kls(:'k'), 'b', pg_temp.kls(:'k2'
       const semua = [...(r.v.a as { value: El[] }).value, ...(r.v.b as { value: El[] }).value];
       const bentuk = semua.filter((e) => kunci(e) !== KUNCI_KELAS.join(","));
       c.expect(bentuk.length === 0, `every element holds exactly ${KUNCI_KELAS.join(",")}; these do not: ${j(bentuk.map(kunci))}`);
+      // test 11: withheld is the enumerated set null | 'definitions'; a third value fails
+      const asing = semua.filter((e) => e.withheld !== null && e.withheld !== "definitions");
+      c.expect(asing.length === 0, `withheld outside null | 'definitions': ${j(asing.map((e) => e.withheld))}`);
       const bocor = semua.filter((e) => e.mean_score === null && e.test_key !== null);
       c.expect(bocor.length === 0, `test_key must be null wherever the mean is: ${j(bocor)}`);
       const a1 = el(r.v.a, "ARD2-T1"), a2 = el(r.v.a, "ARD2-T2"), b1 = el(r.v.b, "ARD2-T1");

@@ -8728,6 +8728,41 @@
       "runner": "static",
       "requires": ["db"],
       "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S6: a forged ad-hoc POST_TEST definition reaches no row; plant: the predicate removed"
+    },
+    {
+      "id": "ARD2-A01",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, executed: the cell rule (src/lib/kisi-sel.ts): letters in column order; a mixed cell words only; an unidentified topic its own row in its own column; the note only on a difference of test or version among FIGURED cells, never on a withheld cell and never on time; an unknown withholding word never a figure"
+    },
+    {
+      "id": "ARD2-A02",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, executed: the /pimpinan grid (KisiTopik) rendered: «Lebih dari satu tes», «Tes A · versi 1 · selesai …», the row note, the reason line, the unidentified row without its code, the date under every figure"
+    },
+    {
+      "id": "ARD2-A03",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, executed: the teacher's class report (KomposisiKelas): a mixed topic reads Daisy's sentence, never «{n} dari {m}» nor the dash; the lead's denominators and tail stay true; plant: the unchanged row"
+    },
+    {
+      "id": "ARD2-A04",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, executed: NilaiLaporan, both envelopes: a mixed row says «Lebih dari satu tes», never «—» nor a figure"
+    },
+    {
+      "id": "ARD2-A05",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, executed: S7: KomposisiSekolah counts a mixed objective under its own reason, never «kurang dari {m} murid»; plant: the unchanged count"
+    },
+    {
+      "id": "ARD2-A06",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, executed: the readers: every file that names either envelope is one examined here (a new one fails)"
+    },
+    {
+      "id": "ARD2-A07",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, executed: word and source agree: the day is finalized_at's, the word «selesai»; every AR-D2 key has ID and EN"
     }
   ]
 }
