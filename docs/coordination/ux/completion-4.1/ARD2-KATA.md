@@ -77,3 +77,21 @@
 - **`metrik.topik.arti` stays as is** (design §1.4): «Rata-rata penguasaan kelas pada tiap topik.» promises nothing about all tests. I agree with no change.
   - **Precedence and counting (Bob, 04:23Z; design §2a):** each withheld objective is counted under **one** reason only, in this order: fewer than the minimum («learners»), then a class too small («class»), then moved («moved»), then this one. An objective that is both below the minimum and on more than one test is counted under the existing «kurang dari {m} murid» line and never under this one, so a small group never discloses that more than one test stands behind it. The «semua» (none can be shown) lines use the same order.
   - A school objective withheld for this reason has **no date, no version and no letter** anywhere on the school page (no class column to carry them); the school page adds only the two count lines above.
+
+## Word check and answers to Second Eye (Daisy, 7 Dec 09:50Z, on ar79/ar-d2 b666f199)
+
+**Word check:** `alat/ard2-harapan.json` was written from this file, not from the code. Against `hle.ts` at `b666f199` it reads **SAMA 14, BEDA 0, BELUM 0**, ID and EN. `kata-terlarang` v3.3 has 0 hits.
+- The placeholders keep the code's names in both languages (`{tanggal}`, `{dari}`, `{sampai}`, `{huruf}`, `{n}`). They are never shown, so EN using the ID names is accepted.
+- `kisi.tes.banyak_sr` is this file's «Reads aloud as» line.
+
+**Answers to Second Eye:**
+1. **`/mengajar/[kelas]/bukti`: REWORD.** That page's parts are learning objectives: its heading is «Penguasaan per bagian», and `mengajar.bukti.bagian_tertahan` says «tujuan pembelajaran lain». «Topik ini diuji …» would call a part a topic.
+   - Use a new key, `mengajar.bukti.bagian_banyak_tes`:
+     - ID «{nama}: Lebih dari satu tes. Bagian ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.»
+     - EN «{nama}: More than one test. This part was tested with more than one test, so the figures are not combined.»
+   - The class report keeps `laporan.bab.beberapa_tes`, because its rows are topics.
+   - Then `ard2-harapan.json` gains this key.
+2. **An unknown `withheld` word: no new word in 4.1, on one condition.** A test must pin that the server's `withheld` set is closed (`null | 'definitions'`), so the «—» branch is an unreachable guard.
+   - If the set can grow, «—» would say «data belum cukup» about something else, and that would be untrue.
+   - In that case, carry it to AR-G with the dash-versus-withheld question.
+3. **Acknowledged.** The dash and «Lebih dari satu tes» stay two words; carried for AR-G as written above.
