@@ -1330,3 +1330,20 @@ At each completed batch:
    - one local pre-push command that mirrors every ci.yml job, including selftest:build-identity (Second Eye);
    - every instruction names its sha.
 - **Owner (07:21Z):** Bob starts the new sessions after AR-D closes.
+
+### 7 Dec 08:22Z: AR-D MERGED and on staging
+
+- **Merge:** PR #53 merged at 08:18Z by Bob (delegated, §2), merge commit **49399e9d** at bd91d359.
+- **Gates read from the API on bd91d359:**
+  - Sharon FINAL MET (f3fcb63a);
+  - ci 47770446589 success, 19/19 jobs;
+  - journeys 47773454594 success (A and B);
+  - no workflow, CLAUDE.md or .claude files in the PR.
+- **Staging run 47779213052:** success.
+- **Staging AFTER** (read only, 08:22:26Z):
+  - **323** migrations, latest 20270129100000;
+  - menunggu_saya present, SECURITY DEFINER, authenticated execute true, anon false;
+  - registry row present;
+  - berlaku_murid_kelas service_role execute **false** (319-S1 closed), authenticated true.
+- **Pending:** Sharon's staging verdict; main ci 47779213040 on the merge commit.
+- **Production:** untouched; its promotion is the owner's.
