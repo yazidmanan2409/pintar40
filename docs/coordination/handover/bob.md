@@ -9,11 +9,11 @@
 - **AR-D2:** ar79/ar-d2, being built by Second Eye. Then Z-UX's guards (exit 4, AUDIT_BRANCH), then its walk.
 
 **Team (current sessions):**
-- Second Eye session_01FXjU1jBHXu7WVxuTX7wcbe;
-- Sharon session_01FXjU1jy5bH7uXRY9aLVBPL;
-- Daisy session_01FXjU1mnNyF3odDwqEbP2gu;
-- Z-UX session_01FXjU1kWXxGUCkA94x611ap;
-- Pete session_01FXjU1j4DPjH8uLzENV4wKi.
+- Second Eye (id held privately);
+- Sharon (id held privately);
+- Daisy (id held privately);
+- Z-UX (id held privately);
+- Pete (id held privately).
 
 Message them by create_trigger with persistent_session_id, run_once_at 2–3 min ahead.
 
@@ -34,7 +34,7 @@ Message them by create_trigger with persistent_session_id, run_once_at 2–3 min
 
 **Pace (owner, 7 Dec):** when AR-D2 closes, economical mode until 8 Dec 05:00 WIB (7 Dec 22:00Z): no new batch, driver every 4 h, only in-flight records and design notes, material escalations only.
 
-**Driver:** trigger trig_01WheS53MVmTRwbKs3itPKNQ every two hours.
+**Driver:** trigger (id held privately) every two hours.
 
 **Logs:** plan of record and ACTIVE-GOVERNANCE on `claude/bob-41-master-plan`; doc commits add [skip ci].
 

@@ -974,7 +974,7 @@ Bob paces the work. The usage allowance is shared by every session.
 - **12:17Z: preflight on a143b3ec RUN GREEN** (audit builder, local, evidence eceb6f9d). B: suite 1,607 passed, 0 failed, 1 justified CI-only skip, 0 contract problems. A: plants 195/195 proved their gate; redcase PASS. **New journey sha 01709119** (S21l confirms its answer); against a143b3ec it changes only audit/journey.mjs and docs, so the product evidence holds. Row 7 green on 01709119 runs about 12:12–12:45Z, then red on main plus the journey diff, about 12:45–13:15Z. The L-166 walk does not fit before the pause and goes **first on resume**; the 10:27Z run stands meanwhile: 10 of 11 at every width, the 11th a harness fault, since fixed. So the freeze and «settled» come after resume.
 
 ### End of session, 2 Dec (pause called 13:16Z, before 21:00 WIB per the owner)
-- **Why here:** the AR-C freeze cannot be green and recorded before 14:00Z, because the L-166 walk, Daisy's FINAL PASS and CI on the frozen head are still to come. This is a clean stop: all four were told to finish or stop the current step, void any run in flight, push, write their end-of-session record, and pause. The 2-hourly driver trig_01WheS53MVmTRwbKs3itPKNQ is **disabled**.
+- **Why here:** the AR-C freeze cannot be green and recorded before 14:00Z, because the L-166 walk, Daisy's FINAL PASS and CI on the frozen head are still to come. This is a clean stop: all four were told to finish or stop the current step, void any run in flight, push, write their end-of-session record, and pause. The 2-hourly driver (id held privately) is **disabled**.
 - **Heads:** main 9927cfbf; ar79/ar-c 01709119 (product a143b3ec, plus journey and docs only since).
 - **Done today:** 322 MET in code (Sharon, a143b3ec, sha 086604ac…); preflight on a143b3ec **GREEN** (1,607 passed, 195/195 plants, redcase PASS); journey fixes 7df58a5b, 843c1ac9 and 01709119; row 7 green on 01709119, with the result in the audit builder's record.
 - **On resume, in order:**
@@ -996,9 +996,9 @@ Bob paces the work. The usage allowance is shared by every session.
 - **5 Dec: owner direction, PINTAR Continuity** (with Sol). Stored as a proposal in docs/roadmap/direction/PINTAR-CONTINUITY.md, with Bob's preliminary notes for the 4.5 gate. It absorbs D-125's ordinary handoff; O41-9 is unchanged. No 4.1 change, no implementation, no spend. Development stays paused.
 - **6 Dec: owner direction, 4.1 → 4.5 → 4.8 → 5.0** (with 5.5 and 6.0). Bob prepared **Revision 3.4 (PROPOSED)** at docs/roadmap/PINTAR-ROADMAP-REV3.4-PROPOSED.md: the gates, the capability redistribution, the dependency map, reuse, complexity, risks and decisions D34-1 to D34-14. It is for owner approval; Revision 3.3 stays authoritative until then. The team reviews it when planning opens. Development stays paused.
 - **6 Dec: owner and Sol directions on D34-1 to D34-14** are incorporated into Revision 3.4 (PROPOSED), draft 2: educator safeguards by milestone, interim educator reviews at the end of 4.5 and 4.8, 4.8's two streams, long-lead decisions, the gate emphasis and the estimate's standing. No separate governance document. Revision 3.3 stays authoritative. Development stays paused.
-- **6 Dec ~08:35Z, owner: the team resumes Monday 7 Dec, 05:00 WIB (6 Dec 22:00Z), at full speed;** Bob mentors, guides and controls. A wake-up at 22:00Z (trig_01BuE2eUWpS73naMdojAVEqF) carries the resume order: the L-166 walk, Sharon's row 7 verdict, Daisy's captures and FINAL PASS, the pre-settle checklist, «settled», the PR and CI once, the merge, staging 319–322, then AR-D. The driver is re-enabled at resume. Pete stays paused until the owner names his day.
+- **6 Dec ~08:35Z, owner: the team resumes Monday 7 Dec, 05:00 WIB (6 Dec 22:00Z), at full speed;** Bob mentors, guides and controls. A wake-up at 22:00Z ((id held privately)) carries the resume order: the L-166 walk, Sharon's row 7 verdict, Daisy's captures and FINAL PASS, the pre-settle checklist, «settled», the PR and CI once, the merge, staging 319–322, then AR-D. The driver is re-enabled at resume. Pete stays paused until the owner names his day.
 - **6 Dec: owner's advance brief to Pete** («PINTAR — Elevating the Human Experience»): an independent whole-platform UX exploration with creative concepts for desktop, mobile and print; independent first, then with Daisy; recommendations only, synthetic data only, no product change; **Pete starts only on the owner's explicit instruction (next week)**. Pete acknowledged and listed his needs (accounts per role, a school that is neither sekolah-demo-pintar nor a persona school, the build to review, the real-person footer kept out of captures). Bob adds his brief at resume.
-- **6 Dec ~08:40Z, owner: «pete may start at 9 am tomorrow»** (7 Dec 09:00 WIB = 02:00Z). Bob's start message to Pete is scheduled (trig_01Cxyuhzd9abCjGRHS2dri1v): his own local copy with Ruling 79's audit world (synthetic schools, never the bootstrap tenant, sekolah-demo-pintar or the persona school); main if AR-C has merged, else the ar79/ar-c head; the footer hidden in his captures only; the five points; flags to Sharon or Daisy through Bob; his own branch claude/pete-ux-elevate, [skip ci]; no CI, no product change. Daisy is told at the 05:00 resume.
+- **6 Dec ~08:40Z, owner: «pete may start at 9 am tomorrow»** (7 Dec 09:00 WIB = 02:00Z). Bob's start message to Pete is scheduled ((id held privately)): his own local copy with Ruling 79's audit world (synthetic schools, never the bootstrap tenant, sekolah-demo-pintar or the persona school); main if AR-C has merged, else the ar79/ar-c head; the footer hidden in his captures only; the five points; flags to Sharon or Daisy through Bob; his own branch claude/pete-ux-elevate, [skip ci]; no CI, no product change. Daisy is told at the 05:00 resume.
 
 ### Resumed, 7 Dec 05:00 WIB (6 Dec 22:01Z), full speed
 - Heads verified: main 9927cfbf; ar79/ar-c 404d176f (code 01709119, product a143b3ec); claude/audit-79-world 64e66a0c; staging 318.
@@ -1353,11 +1353,11 @@ At each completed batch:
 
 | Role | Old session | New session |
 |---|---|---|
-| Second Eye | session_01LhA2NxHQmzZtsAheG5XsiM | session_01FXjU1jBHXu7WVxuTX7wcbe |
-| Sharon | session_01FXjU1jq6P4RReLrmN1JjPE | session_01FXjU1jy5bH7uXRY9aLVBPL |
-| Daisy | session_01UxkYcf2jY6359Fv5SA8RY2 | session_01FXjU1mnNyF3odDwqEbP2gu |
-| Z-UX | session_01FXjU1mft4BFWiDHFccgN5x | session_01FXjU1kWXxGUCkA94x611ap |
-| Pete | session_01K88T3Uu2dC5ocT2TPVYAV9 | session_01FXjU1j4DPjH8uLzENV4wKi |
+| Second Eye | (id held privately) | (id held privately) |
+| Sharon | (id held privately) | (id held privately) |
+| Daisy | (id held privately) | (id held privately) |
+| Z-UX | (id held privately) | (id held privately) |
+| Pete | (id held privately) | (id held privately) |
 
 Each old session is archived only after its successor passes the three-point check. Bob renews last, after the five pass.
 
@@ -1367,7 +1367,6 @@ Each old session is archived only after its successor passes the three-point che
 - Second Eye's ambiguity (whether preflight mirrors «every ci.yml job» or the install job) was settled by Bob. The default runs lint, typecheck, build-identity, build, the full selftest and sensitive-scan; DB jobs run when the local stack is up. Otherwise the final line names what did not run; never a bare PASS.
 - **Slip (Bob's):** the old Z-UX session was archived while its record reported `unpushed_work: true`. Its last push (cf37dbd4, 06:57Z) carries the AR-D evidence (79e2c10e) and the resume note. What was local is unknown: probably untracked capture or world files, but not verified. The new Z-UX is asked to check for gaps.
   - **Fix, now in the handover README:** read get_session before archiving; with unpushed work, push or list it first.
-- **Model note:** the old Daisy, Sharon, Second Eye and Z-UX sessions ran on Sonnet; the new sessions inherited Opus. This is the owner's choice to change.
 - **Still open for AR-D CLOSED:** main ci 47779213040.
 
 ### 7 Dec 08:40Z: Owner direction: economical pace after AR-D2 closes
@@ -1531,7 +1530,7 @@ Full pace resumes on the owner's morning.
   - Bob takes the staging reads and Sharon never queries staging (APPROVED, rule confirmed);
   - the journeys dispatch and ACL-reading mechanics (OBSERVATION).
 - **Refreshed** bob.md (state, team ids, traps). Refreshed, not grown.
-- **Slip, 09:14Z:** a trigger with a placeholder prompt, addressed to new Pete's id instead of Second Eye's, was deleted before it fired (09:20Z), and resent correctly (trig_012XZ19RPr47YkzzwFwVeLPu). The lesson is already in the README («check the id against the name») and is now in bob.md's traps.
+- **Slip, 09:14Z:** a trigger with a placeholder prompt, addressed to new Pete's id instead of Second Eye's, was deleted before it fired (09:20Z), and resent correctly ((id held privately)). The lesson is already in the README («check the id against the name») and is now in bob.md's traps.
 - **Not recovered:** the detail of earlier windows exists only in compaction summaries. Their outcomes were recorded at the time, and nothing further can be reconstructed.
 - **Discussions:** every teammate exchange this window ended in a record cited above. None is left unrecorded.
 
