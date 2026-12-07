@@ -8,6 +8,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| PR 52, audit-79-dunia on demand only (39f55912) | MET (owner's three conditions); required: the build job green | (this commit) | PR52-AUDIT79-ON-DEMAND.md |
+| Service-account sweep, owner's conditions (addendum) | Conditions met from the repository; correction must carry the two test pins | (this commit) | HARDENING-SERVICE-ROLE-SWEEP.md |
 | AR-D build at 99b77fe8 (R-1 fixed; migration sha unchanged) | MET in code; required: ci green on the frozen head | (this commit) | ARD-BUILD.md |
 | AR-D build (menunggu_saya) at c95ab6f0 | ~~MET in code; R-1 required (/pimpinan headline sum); CI not yet run~~ superseded below | (this commit) | ARD-BUILD.md |
 | Service-account grants on three older functions (assessment for the owner) | Low, hardening, optional | (this commit) | HARDENING-SERVICE-ROLE-SWEEP.md |
