@@ -2287,3 +2287,15 @@ Full pace resumes on the owner's morning.
 
 - **Direct lines:** Sharon, Daisy and Z-UX send results straight to each other and to Second Eye, with Bob copied. Second Eye's send tool is refused, so his outgoing messages go through Bob. Every message names its sha.
 - **One complete message instead of several corrections.** No run is repeated under unchanged conditions.
+
+### 7 Dec 19:00Z: §2a rule 6 revised with Z-UX's walk-cost input
+
+- **Z-UX (18:46Z):** walk cost is setup (the frozen-sha build, the world load and the gate, about 6 min), not steps (about 1 min each).
+- **Adopted:**
+  - one walk script per AR, with a step per unit and SAJA-filtered runs;
+  - one shared «roles and surfaces» world (ar-e-kisi), built before E4a and reused by F and H;
+  - data-changing steps last, on a fresh load;
+  - his walked / not-walked classification: E5 and E6 are walked; E3 and G1–G6 get tests plus captures;
+  - capacity: about 4 walked batches a day.
+- **Not adopted:** «ID at 1280 only for earlier batches». A rehearsal is not acceptance. Each walked batch still gets ID and EN at three widths for its own steps (the cost is small once setup is paid).
+- **Note:** Z-UX's «E2 before E4» refers to the draft numbering (E2 = the shared read). In §2a the shared read is E3, which already comes before E4.
