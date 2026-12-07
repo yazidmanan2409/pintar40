@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api repos/yazidmanan2409/pintar40/pulls -f title=*)",
+      "Bash(gh api -X PUT repos/yazidmanan2409/pintar40/pulls/*/merge -f merge_method=merge -f sha=*)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(gh api -X DELETE*)"
+    ]
+  }
+}
