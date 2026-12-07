@@ -24,7 +24,7 @@
 | `kisi.kenaikan.banyak_alasan` | Kenaikan kelas yang mengerjakan lebih dari satu tes tidak ditampilkan, karena angkanya tidak digabung. | A class that sat more than one test has no Gain shown, because the figures are not combined. | one note under the grid's «Kenaikan» row, drawn only when a cell of that row shows the word |
 
 - **The grid's cell** uses the existing `kisi.tes.banyak` («Lebih dari satu tes») and its reading-aloud line `kisi.tes.banyak_sr`. No new cell key.
-- **Why the class line says «Ada bab di kelas ini», not «Bab ini»:** I approved «Bab ini …» on the 1:30 reading that the figure is one chapter. The database says otherwise: `calc_class_comprehension` is the mean over **all** the class's Mastery Checks, across chapters. «Bab ini» would misname it. «Ada bab di kelas ini yang diuji dengan lebih dari satu tes» is true for one chapter and for several. The owner's own words stay for a single chapter's row (`laporan.bab.banyak_tes`).
+- **Why the class line says «Ada bab di kelas ini», not «Bab ini»:** I approved «Bab ini …» on the reading that the figure is one chapter. The database says otherwise: `calc_class_comprehension` is the mean over **all** the class's Mastery Checks, across chapters. «Bab ini» would misname it. «Ada bab di kelas ini yang diuji dengan lebih dari satu tes» is true for one chapter and for several. The owner's own words stay for a single chapter's row (`laporan.bab.banyak_tes`).
 - **«Kenaikan» needs no word of its own beyond this.** Its reason is the same fact. The sentence is the same, and the label «Kenaikan» above it says which figure is withheld.
 
 ## What the page draws when a figure is withheld
