@@ -37,3 +37,43 @@ What the correction must carry (red first):
 2. Two existing tests pin the present state and must change with it, or the suite fails for the right reason: selftest/arc-c4.test.ts:222 expects `true|true|false|false` for daftar_pengerjaan (authenticated|service_role|anon|PUBLIC) and must expect `true|false|false|false`; selftest/arc-c1.test.ts's header says service_role may execute my_cycle_state and its check must follow. Search the selftest for the other two functions' grant pins before the migration is written.
 3. A plant per function (a re-grant to service_role is caught), the registry rows unchanged, and the older restatements' grants read at the base head, not from this note.
 4. Timing as the owner says: right after AR-D merges, as its own change with its own sha; I review it then.
+
+---
+
+## Review prepared for the correction, read at main 49399e9d (2026-12-07 ~08:45Z)
+
+Bob set the order at 08:37Z: the preflight PR, then this correction (Second Eye builds), then AR-D2. Nothing is pushed yet. This section is the read I hold ready, taken from the base head, not from my earlier note. Bob's live read of staging (read-only, 08:35:41Z; his word, I query nothing) shows service_role execute TRUE, authenticated TRUE and anon FALSE on all three functions.
+
+**The latest grants at the base head, and why service_role still holds execute:**
+
+| Function | Latest restatement | What it does | Effect |
+|---|---|---|---|
+| `my_cycle_state(uuid)` | 20270128160000:147–148 | `revoke all … from public, anon; grant … to authenticated` | Leaves the 20260913094000:47 grant to service_role in place. A revoke that does not name service_role never removes it. |
+| `session_outcome(uuid)` | 20270128180000:91–92 | grants `authenticated, service_role` | Its DO assert (lines 118–121) **requires** service_role execute. |
+| `daftar_pengerjaan(uuid, uuid)` | 20270128190000:500–501 | grants `authenticated, service_role` | Its DO assert (lines 580–584) checks authenticated and anon only. |
+
+**No service_role caller exists at the base head.**
+- `src/lib/assessment-engine/index.ts` calls `my_cycle_state` and `session_outcome` through the injected user client. Its header says the service client is used only under `src/app/api/`, and that directory has no reference to any of the three functions.
+- `scripts/diagnostics/journeys.mjs:648` and `audit/perf/l1.mjs:243` call with a user token.
+- `supabase/functions` has no reference.
+- Nothing under `scripts/recovery` or `audit/staging` names them.
+So the revoke breaks no caller.
+
+**What I will require of the pushed change:**
+1. One migration, timestamped after the latest file at the base head. It runs `revoke execute … from service_role` on each function by full signature, keeps `authenticated` and leaves `anon` and PUBLIC without execute. It is DDL only and writes no data.
+2. A DO assert per function: authenticated true; service_role, anon and PUBLIC false (PUBLIC read via `aclexplode(coalesce(proacl, acldefault('f', proowner)))`, grantee 0). A failed assert raises, so the migration fails.
+3. **The function bodies are not restated** (`create or replace` is not needed; grants only). If the builder restates one anyway, it is restated from the latest definition, with the diff shown to me.
+4. The old DO assert in 20270128180000 stays as it is. Migrations apply in order, so it passes when it runs and the new migration revokes after it. It is history and must not be edited. No later migration at the base head restates any of the three.
+5. **Pins changed, not relaxed:**
+   - `selftest/arc-c4.test.ts:222` expects exactly `true|false|false|false`.
+   - The `selftest/arc-c1.test.ts` header (line 24) and ARC-C102's `siklusTipe` check add service_role false for `my_cycle_state`.
+   - The manifest «proves» text for ARC-C102 and for arc-c4 (manifest.json ~4104 and ~4203) says what the test now proves.
+   - A new pin for `session_outcome`. Today nothing in selftest pins its grants except the old migration's assert.
+6. **A plant per function** in a rolled-back transaction: re-grant execute to service_role, then require the check to fail. Each plant must fail for the right reason, so the check cannot pass by asserting nothing.
+7. The `client_rpc_registry` rows (`my_cycle_state` and `session_outcome` as LEARNER, plus `daftar_pengerjaan`'s row) are unchanged.
+8. Merge conditions:
+   - ci and journeys green on the frozen sha, read by me from the API.
+   - On staging, after the merge: Bob's read-only AFTER on the three grants and my staging verdict.
+   - Production promotion stays the owner's decision.
+
+**Classification:** Low (no caller; least privilege). This is still a change to an authorisation boundary. The owner approved it conditionally (addendum 02:55Z), so the merge follows that approval and §2, and nothing beyond these three functions is in scope.
