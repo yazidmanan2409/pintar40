@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| Information blocks 1-5, «Never» lines | Written; Daisy's nevers confirmed, one corrected (block 5 counts vs gate) | (this commit) | BLOCKS-NEVER-LINES.md |
 | Daisy's D3 items 1-7 | Answered: no dots on any leader page; no number for a tiny class; footer static; cohort link only to existing page; no «opened» recording; AR-G sentence by structural kind only | (this commit) | UX-ELEVATE-DAISY-D3-ANSWERS.md |
 | Daisy's D2 review items (a) names on print, (b) basis line and «Lewati», (c) sign-in texts | (a) count; (b) conditions, no-storage first; (c) rules to draw by | (this commit) | UX-ELEVATE-DAISY-D2-ITEMS.md |
 | «Comparable» cells on the class × objective map: the rule | Design rule; envelope needs the version and dates (Second Eye to confirm) | (this commit) | COMPARABLE-CELLS-RULE.md |
