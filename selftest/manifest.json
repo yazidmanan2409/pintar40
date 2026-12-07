@@ -8638,6 +8638,26 @@
       "runner": "static",
       "requires": ["db"],
       "proves": "The service-account correction (Sharon, HARDENING-SERVICE-ROLE-SWEEP.md, Low; migration 20270130100000), red first, selftest/service-role-grants.test.ts reads the catalogue: daftar_pengerjaan(uuid, uuid) is executable by authenticated alone (authenticated|service_role|anon|PUBLIC exactly true|false|false|false, PUBLIC through aclexplode(coalesce(proacl, acldefault(...)))), so the service_role grant from 20270128190000 is gone; execute re-granted to service_role in a rolled-back transaction is seen by the same read, and the grant is back after the rollback"
+    },
+    {
+      "id": "PFL-01",
+      "runner": "static",
+      "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: a fixture repository, cloned shallow and cloned full: the shallow clone gives «NOT RUN forward-only», `preflight: VOID (… not run: forward-only …)`, exit 3 and no PASS row; the full clone still passes"
+    },
+    {
+      "id": "PFL-02",
+      "runner": "static",
+      "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: plants, each in the same fixture, each must turn PFL-01's shallow check red: the NOT RUN exit code turned into a pass; the verdict that ignores a row that did not run; a NOT RUN row printed as PASS"
+    },
+    {
+      "id": "PFL-03",
+      "runner": "static",
+      "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: this repository, cloned shallow (depth 1): baseline assertions 4 and 5 cannot be evaluated, so the baseline row is NOT RUN and the run is VOID (the real baseline-parity.mjs over a real shallow clone)"
+    },
+    {
+      "id": "PFL-04",
+      "runner": "static",
+      "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: no local stack (a siap.sh that says INFRA): every [db] row is NOT RUN, the stack-free row still runs and passes, and the run is VOID, exit 3, never `preflight: PASS (not run: …)` with exit 0"
     }
   ]
 }

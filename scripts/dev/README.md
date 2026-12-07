@@ -102,8 +102,15 @@ npm run preflight                   # scripts/dev/preflight.sh: every ci.yml job
 `check` job, with its build env), the sensitive scan, baseline parity and the forward-only migration check, then, on
 a local stack, the clean-database migration history, the upgrade path, the selftest suite, the plants and the red
 cases. Its last line is the answer: `preflight: PASS`, `preflight: FAIL (<steps>)` or `preflight: VOID (<cause>)`.
-When siap cannot bring the stack up, the steps that need none still run and the database steps are named, never
-passed: `preflight: PASS (not run: migrations, upgrade, suite, plants, redcase: no local stack: <cause>)`. CI stays
+**A row that did not run is never a PASS, and the run is never PASS or exit 0 while one stands** (Sharon,
+ENV-GHCR-HOSTS.md): it prints `NOT RUN <step> (<reason>)`, the run is VOID (exit 3), and the last line names it, for
+example `preflight: VOID (not run: forward-only: the clone is shallow and the previous schema is not in it …)` or
+`preflight: VOID (not run: migrations, upgrade, suite, plants, redcase: no local stack: <cause>)`. Three things make a
+row NOT RUN: no local stack (every [db] row), a clone with no previous schema (the forward-only and upgrade rows; fix
+with `git fetch --unshallow` or `git fetch origin main`), and a clone with no previous baseline manifest (baseline
+assertions 4 and 5; the same fix). To run only the rows that can run where you are, name them:
+`npm run preflight -- --langkah=lint,typecheck,scan`; the last line then ends `(only the steps asked: …)`, so a partial
+run cannot be mistaken for the full one. With no [db] step named, the stack is not started. CI stays
 the authority; this catches in minutes what CI would catch in an hour.
 
 - `siap.sh` recovers what it can: it restarts containerd and dockerd, pulls a missing image **by the digest in
