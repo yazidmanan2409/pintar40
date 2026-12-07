@@ -18,9 +18,10 @@ function jalanKaki(dir, hasil = []) {
 /**
  * Writes <out>/BACA.txt for the run. `nama` names the walk, `mulai` its start (ISO), `gerbang` the gate's reading,
  * `jsonl` the assertion file name each walk writes (e.g. "ar-c-l166.jsonl"), `infra` an infrastructure cause if the
+ * run stopped for one, `batas` what the walk deliberately does not assert (printed as «Stated limit»). Old line follows:
  * run stopped for one. Returns the validity.
  */
-export function tulisPaket({ out, nama, mulai, selesai = null, gerbang = null, jsonl, infra = null }) {
+export function tulisPaket({ out, nama, mulai, selesai = null, gerbang = null, jsonl, infra = null, batas = null }) {
   const semua = existsSync(out) ? jalanKaki(out) : [];
   const langkah = semua.filter((p) => p.endsWith("langkah.json"));
   const layar = semua.filter((p) => p.endsWith(".png"));
@@ -49,6 +50,7 @@ export function tulisPaket({ out, nama, mulai, selesai = null, gerbang = null, j
     `Viewports: ${[...lebar].sort((a, b) => b - a).map((w) => VIEWPORT[w] ?? `${w}x?`).join(", ") || "(none)"}`,
     `Steps: ${sampai} REACHED, ${berhenti} STOPPED. Assertions: ${hijau} HIJAU, ${merah} MERAH (${putusan.length} file(s) ${jsonl}).`,
     `Visible text: ${kata} words_* record(s) in langkah.json. Screens: ${layar.length} PNG(s).`,
+    ...(batas ? [`Stated limit: ${batas}`] : []),
     "Files:",
     ...[...putusan, ...langkah, ...layar].map((p) => `  ${relative(out, p)}`),
     "",
