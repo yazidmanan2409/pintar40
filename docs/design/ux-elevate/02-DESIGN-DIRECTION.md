@@ -66,6 +66,7 @@ Items 1, 2 and 3 are small and would change how PINTAR feels more than anything 
 | Voice for primary learners | «kamu», already decided, one register per page. (Daisy) | The primary learner's screens use «kamu». |
 | Policy sentences | «Bukan peringkat… PINTAR tidak tahu sebabnya» must stay beside any list of names, short. The class-assignment sentence can move. The publishing fact belongs beside its control. (Daisy) | Language sheet and concepts say this instead of "move them all to the foot". |
 | Result words | «Lulus» / «Belum lulus» only; «Selesai · Lulus» / «Selesai · Belum lulus» on the chapter card. (Daisy) | Used as given. |
+| No certificate after a pass | The reason I drew (the class card) was a guess and is untrue: eligibility does not depend on how a learner signs in. (Daisy) | Removed. The passed screen shows «Sertifikatmu sedang disiapkan.», and nothing where no certificate can exist. |
 | Certificate | The plum band is deliberate and separate from the interface. (Daisy) | Added to "never" on the language sheet. I no longer propose redrawing the certificate's colour. |
 
 ## Still open
@@ -73,7 +74,6 @@ Items 1, 2 and 3 are small and would change how PINTAR feels more than anything 
 | Point | For |
 |---|---|
 | Whether each withheld figure must be named individually inside the single «belum cukup bukti» state. Daisy's view: one compact list inside the one state. | Sharon, through Bob |
-| A card-account learner who passes finds no certificate and no reason. I drew a reason; whether it is true as worded needs checking. | Bob, Daisy |
 | Daisy will judge the concepts for wording and accessibility first, then layout. | Daisy |
 
 **On my 2 December mock-ups:** the Pemetaan Awal to Uji Penguasaan line and the «+34 poin» are withdrawn; the two assessments use different questions and must not be joined. Evaluative sentences about one learner are withdrawn. Bantuan, Laporkan masalah, ID/EN and Keluar are present in every frame here.

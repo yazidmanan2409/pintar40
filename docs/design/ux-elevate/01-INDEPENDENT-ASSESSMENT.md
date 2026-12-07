@@ -47,7 +47,7 @@ PINTAR is honest, careful and calm, and it says so in sentences. Almost nothing 
 
 **6 · A phone gets the desktop page, stacked.** The teacher's evidence page is about 3,600px tall at 390px, with each label and each number on its own row. The learner's phone header takes three rows (about 160px) before any content. Print is also the screen reflowed: three A4 pages, two of them mostly empty.
 
-**7 · The peak moments are the flattest.** The learner's result, the reason the journey exists, is a heading «Hasil», a small coloured notice and three lines of small grey text. «2 dari 3 soal dijawab tepat» sits in the footnote. A learner who passes on a class card finds «Belum ada sertifikat» with no reason given.
+**7 · The peak moments are the flattest.** The learner's result, the reason the journey exists, is a heading «Hasil», a small coloured notice and three lines of small grey text. «2 dari 3 soal dijawab tepat» sits in the footnote.
 
 **8 · The first experience is a manual.** Every role's first screen is covered by a seven-step tour. For a grade 4 child it speaks as «Anda». Skipping it does not stop it returning on the next visit unless a box is ticked.
 
@@ -82,4 +82,5 @@ I wrote the assessment above before speaking with anyone, and I have left it as 
 | «Sisa waktu 179 hari» | Removed. It is the test world's long window, not a product fault. | Daisy |
 | Repeated «belum cukup bukti» (point 3) | The single-lead design already exists (4.0 C1). What I saw is the build I walked; my proposal is the same idea, drawn. | Daisy |
 | «Anda» to a grade 4 child (point 8) | Already decided: «kamu» for primary learners, not yet built. | Daisy |
+| A learner who passed and saw no certificate | Withdrawn. I had guessed the class card was the reason; nothing in PINTAR depends on card or email sign-in. The test school's evidence is synthetic, which can never earn a certificate, and the result page rightly said nothing about one. | Daisy |
 | The plum band on the certificate | Deliberate. It is a ceremony colour that follows the course and stays separate from the teal interface. | Daisy |
