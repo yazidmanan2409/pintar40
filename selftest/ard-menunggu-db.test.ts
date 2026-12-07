@@ -240,6 +240,125 @@ rollback;`;
     },
   },
   {
+    // Sharon (02:16Z, 2a): the count spans the schools where the caller holds authority, and ONLY those. Each school's count
+    // applies that school's own authority predicate; a revoked or an expired assignment counts nothing; lingkup names a
+    // school only where the caller holds authority; a plant that counts across all schools is caught.
+    id: "ARD-D05",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const SD = "SD Cendekia Nusantara (sekolah peragaan)";
+      // a decision waiting in another school (Alpha), in a node of Alpha, raised by Alpha's teacher
+      const ALPHA = `(select ra.institution_id from public.role_assignments ra where ra.person_id = ${ORANG(GURU_LAIN)} and ra.role = 'EDUCATOR' and ra.revoked_at is null limit 1)`;
+      const NODE = `(select ra.scope_node_id from public.role_assignments ra where ra.person_id = ${ORANG(GURU_LAIN)} and ra.role = 'EDUCATOR' and ra.revoked_at is null limit 1)`;
+      const DI_ALPHA = `insert into public.management_decisions (family, institution_id, scope_node_id, subject_person_id, source_table, source_id, state, raised_by_person_id)
+        select 'LEARNING_INTERVENTION', ${ALPHA}, ${NODE}, ${ORANG(GURU_LAIN)}, 'integrity_signals', gen_random_uuid(), 'AWAITING_REVIEW', ${ORANG(GURU_LAIN)};`;
+      const PERAN_ALPHA = (akhir: string) => `insert into public.role_assignments (person_id, role, scope_node_id, institution_id, valid_from, valid_until, revoked_at, granted_by)
+        select ${ORANG(KAPRODI)}, 'HEAD_OF_DEPARTMENT', ${NODE}, ${ALPHA}, now() - interval '30 days', ${akhir === "kedaluwarsa" ? "now() - interval '1 day'" : "now() + interval '30 days'"},
+               ${akhir === "dicabut" ? "now()" : "null"}, ${ORANG(ADMIN)};`;
+      const SD_SATU = KEPUTUSAN("LEARNING_INTERVENTION", GURU);
+      const KASUS5: Record<string, [string, string]> = {
+        // authority in the first school only: the other school's decision is not counted, and the label is the first school
+        sekolah_lain_tanpa_wewenang: [SD_SATU + DI_ALPHA, `keputusan=1@${SD}`],
+        // authority in both schools, each by its own assignment: both counted, and no single school is named
+        dua_sekolah_berwenang: [SD_SATU + DI_ALPHA + PERAN_ALPHA("aktif"), "keputusan=2@-"],
+        // the assignment in the other school was revoked, or has expired: nothing from that school
+        peran_dicabut: [SD_SATU + DI_ALPHA + PERAN_ALPHA("dicabut"), `keputusan=1@${SD}`],
+        peran_kedaluwarsa: [SD_SATU + DI_ALPHA + PERAN_ALPHA("kedaluwarsa"), `keputusan=1@${SD}`],
+      };
+      const conS = (nama: string, tanam = "") => {
+        const [sql] = KASUS5[nama];
+        try {
+          const out = psql(`begin;
+${tanam}
+create temp table t_s on commit drop as select ${S} as s;
+set local session_replication_role = replica;
+${sql}
+set local session_replication_role = origin;
+create temp table t_hasil (v text) on commit drop;
+grant select on t_s to authenticated; grant select, insert on t_hasil to authenticated;
+select selftest.as_user(${lit(KAPRODI)});
+insert into t_hasil select coalesce((select string_agg(m.jenis || '=' || m.n || '@' || coalesce(m.lingkup, '-'), ',' order by m.jenis) from public.menunggu_saya() m where m.jenis = 'keputusan'), '');
+select 'H|' || v from t_hasil;
+rollback;`);
+          return /^H\|(.*)$/m.exec(out)?.[1] ?? `no answer: ${out.slice(0, 160)}`;
+        } catch (e) { return `!! ${String((e as Error).message).slice(0, 220)}`; }
+      };
+      for (const nama of Object.keys(KASUS5)) {
+        const o = conS(nama);
+        c.expect(o === KASUS5[nama][1], `2a «${nama}»: the head of department reads «${o}», expected «${KASUS5[nama][1]}»`);
+      }
+      // the plant: the school's own authority predicate removed, so every school's decision counts
+      let asli = "";
+      try { asli = psql(`select pg_get_functiondef('public.menunggu_saya()'::regprocedure)`); } catch { /* not migrated */ }
+      const tanam = asli.replace(/\/\* ard:keputusan-tempat \*\/[^\n]*\n/, "");
+      if (c.expect(asli !== "" && tanam !== asli, "the plant «keputusan counted across all schools» could not be made (the migration lacks its marker)")) {
+        const o = conS("sekolah_lain_tanpa_wewenang", `${tanam};`);
+        c.expect(o !== KASUS5.sekolah_lain_tanpa_wewenang[1], `the plant «keputusan counted across all schools» passes the check (it proves nothing): ${o}`);
+      }
+      return c.verdict("menunggu_saya counts a school only where the caller holds authority: the other school's decision is not counted; both schools by two live assignments, with no single school named; a revoked or an expired assignment counts nothing; a plant that counts across all schools is caught");
+    },
+  },
+  {
+    // Sharon (02:16Z, 2b): each count is pinned to the underlying screen's own read: the same source rows, the professional
+    // exclusion included. Answers «menunggu|screen» as the head of department, in each case rolled back.
+    id: "ARD-D06",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const SD = `(select institution_id from public.assessment_sessions where id = ${SESI})`;
+      const AKU = `(select current_person_id())`;
+      // [case name, setup, kind, the screen's own count of the same rows, the count expected on both]
+      const KASUS6: Array<[string, string, string, string, string]> = [
+        ["ulang", GAGAL + ULANG(GURU), "ulang",
+          `(select count(*) from public.percobaan_antrean(${SD}) q where q.diminta_oleh is distinct from ${AKU})`, "1"],
+        ["ulang_sendiri", GAGAL + ULANG(KAPRODI), "ulang",
+          `(select count(*) from public.percobaan_antrean(${SD}) q where q.diminta_oleh is distinct from ${AKU})`, "0"],
+        ["keputusan", KEPUTUSAN("LEARNING_INTERVENTION", GURU) + KEPUTUSAN("INTEGRITY_REFERRAL", KAPRODI), "keputusan",
+          `(select count(*) from public.management_decisions d where d.state <> 'DECIDED' and not (d.family = 'INTEGRITY_REFERRAL' and d.raised_by_person_id = ${AKU}))`, "1"],
+        ["koreksi", KOREKSI(ADMIN), "koreksi",
+          `(select count(*) from jsonb_array_elements(public.koreksi_kunci_antrean(${SD})) k where not (k->>'milik_sendiri')::boolean)`, "1"],
+        ["integritas", INTEGRITAS, "integritas",
+          `(select count(*) from public.integrity_signals_awaiting_review())`, "1"],
+        ["integritas_profesional", INTEGRITAS + PROFESIONAL, "integritas",
+          `(select count(*) from public.integrity_signals_awaiting_review())`, "0"],
+      ];
+      for (const [nama, sql, jenis, layar, harap] of KASUS6) {
+        let o: string;
+        try {
+          const out = psql(`begin;
+create temp table t_s on commit drop as select ${S} as s;
+set local session_replication_role = replica;
+${sql}
+set local session_replication_role = origin;
+create temp table t_hasil (v text) on commit drop;
+grant select on t_s to authenticated; grant select, insert on t_hasil to authenticated;
+select selftest.as_user(${lit(KAPRODI)});
+insert into t_hasil select coalesce((select m.n from public.menunggu_saya() m where m.jenis = '${jenis}'), 0) || '|' || ${layar};
+select 'H|' || v from t_hasil;
+rollback;`);
+          o = /^H\|(.*)$/m.exec(out)?.[1] ?? `no answer: ${out.slice(0, 160)}`;
+        } catch (e) { o = `!! ${String((e as Error).message).slice(0, 220)}`; }
+        c.expect(o === `${harap}|${harap}`, `2b «${nama}»: menunggu_saya ${jenis} | the screen's own rows = ${o}, expected ${harap}|${harap}`);
+      }
+      // the body asks, it does not restate (Sharon 2c, 2d): the deadline through pengerjaan_tenggat_efektif and no arithmetic of
+      // its own; the correction through koreksi_penegas; the registry note names each kind's own predicate
+      let isi = "", catatan = "";
+      try {
+        isi = psql(`select prosrc from pg_proc where oid = 'public.menunggu_saya()'::regprocedure`).replace(/--[^\n]*/g, " ").replace(/\/\*[\s\S]*?\*\//g, " ");
+        catatan = psql(`select note from public.client_rpc_registry where function_name = 'menunggu_saya'`);
+      } catch { /* not migrated: the cases above say so */ }
+      c.expect(/pengerjaan_tenggat_efektif\(/.test(isi), "2c: the body does not ask pengerjaan_tenggat_efektif for a sitting's deadline");
+      c.expect(!/\binterval\b|closes_at|closure_deadline|authoritative_deadline|late_sync/i.test(isi), "2c: the body holds deadline arithmetic of its own (an interval, or a deadline column)");
+      c.expect(/koreksi_penegas\(v_me/.test(isi), "2d: the correction count does not reuse koreksi_penegas's own predicate");
+      for (const fn of ["boleh_atas_sesi", "boleh_putuskan_percobaan", "management_scope_over_node", "koreksi_penegas"]) {
+        c.expect(catatan.includes(fn), `2b: the registry note does not name ${fn}`);
+      }
+      c.expect(/CAN_MANAGE_SITTINGS/.test(catatan) && /CAN_REVIEW_INTEGRITY/.test(catatan), "2b: the registry note does not name the two capabilities");
+      return c.verdict("each count equals the underlying screen's own read (the retake queue, the decision queue, the correction queue, the integrity queue), the professional sitting counts 0 in both; the body asks pengerjaan_tenggat_efektif and koreksi_penegas and holds no deadline arithmetic; the registry note names each kind's own predicate");
+    },
+  },
+  {
     // Sharon's 319-S1 (Low): migration 319 revoked berlaku_murid_kelas from public and anon only, so Supabase's default
     // execute for service_role stayed. It fails closed, but the rule is explicit lockdown (ADR-0021): a client function
     // is executable by authenticated alone. Red on main 2fb7a377, where service_role still holds it.

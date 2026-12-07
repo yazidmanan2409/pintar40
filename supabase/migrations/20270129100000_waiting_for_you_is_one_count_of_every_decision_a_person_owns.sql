@@ -94,7 +94,8 @@ begin
     -- keputusan: a management decision still waiting, except the integrity case the caller referred (CR-76)
     select 'keputusan', m.raised_at, m.institution_id
       from public.management_decisions m
-     where m.state <> 'DECIDED' and public.management_scope_over_node(m.scope_node_id)
+     where m.state <> 'DECIDED'
+       /* ard:keputusan-tempat */ and public.management_scope_over_node(m.scope_node_id)
        /* ard:keputusan-rujukan */
        and not (m.family = 'INTEGRITY_REFERRAL' and m.raised_by_person_id = v_me)
        /* ard:/keputusan-rujukan */
@@ -130,8 +131,9 @@ grant execute on function public.menunggu_saya() to authenticated;
 insert into public.client_rpc_registry (function_name, exposure, note) values
   ('menunggu_saya', 'STAFF',
    'AR-D (C-4): what waits for the caller to decide, one row per kind (lepas, lanjut, ulang, keputusan, koreksi, integritas): '
-   'jenis, n, tertua, lingkup; counts only. Each kind on its act''s own predicate (CAN_MANAGE_SITTINGS over the place, '
-   'boleh_putuskan_percobaan, management_scope_over_node, koreksi_penegas, CAN_REVIEW_INTEGRITY over the place); never the '
+   'jenis, n, tertua, lingkup; counts only. Each kind on its act''s own predicate: boleh_atas_sesi with CAN_MANAGE_SITTINGS '
+   '(lepas, lanjut) or CAN_REVIEW_INTEGRITY (integritas), boleh_putuskan_percobaan (ulang), management_scope_over_node '
+   '(keputusan), koreksi_penegas (koreksi); never the '
    'caller''s own request, proposal or referral. A stable read: it declares no single capability, since each kind has its own.')
 on conflict (function_name) do update set exposure = excluded.exposure, note = excluded.note;
 

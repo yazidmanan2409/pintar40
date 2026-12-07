@@ -8518,6 +8518,18 @@
       "proves": "AR-D (Sharon's 319-S1, Low), red first, selftest/ard-menunggu-db.test.ts reads the catalogue: berlaku_murid_kelas is executable by authenticated alone, so service_role holds no execute (migration 319 revoked public and anon only and left Supabase's default), and anon holds none either"
     },
     {
+      "id": "ARD-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D (Sharon 02:16Z, condition of 2a), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya as a head of department with a decision waiting in two schools: a school where the caller holds no authority counts nothing, two live assignments count both with no single school named, a revoked or an expired assignment counts nothing from its school, and a plant that counts across all schools is caught; the migration's schema is read from the catalogue"
+    },
+    {
+      "id": "ARD-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D (Sharon 02:16Z, conditions of 2b to 2d), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya and each screen's own read as the same head of department (the retake queue, the decision queue, the correction queue, the integrity queue), equal in six cases with the professional sitting 0 in both, and reads the function's body from the catalogue: it asks pengerjaan_tenggat_efektif and koreksi_penegas with no deadline arithmetic of its own, and the registry note names each kind's predicate"
+    },
+    {
       "id": "ARD-A01",
       "runner": "static",
       "proves": "AR-D (ARD-KATA 5de9a6f8, 1281d695, 16e9f172), red first, selftest/ard-menunggu-app.test.ts: Daisy's words word for word in ID and EN (Menunggu Anda / Waiting for you, the one empty line Tidak ada yang menunggu keputusan Anda., each kind's sentence, the L-83 sentence Langkah berikutnya menunggu Anda, and dibuka / jadwal ditutup / tanpa jadwal tutup), and the retired keys (mengajar.layak.kosong, pimpinan.menunggu.nihil) gone from the table and every source"

@@ -133,3 +133,11 @@ The code is at claude/audit-79-world d50eb52e, audit/perjalanan/ar-d.mjs (fixtur
 **Retired.** `mengajar.layak.kosong` and `pimpinan.menunggu.nihil` (the two false empty lines), and the separate retake line on /pimpinan: the count is now one row of the block.
 
 **Not in AR-D.** Konfigurasi's «Yang menunggu» and the rule of Daisy's about it go to AR-H; the count of waiting AI drafts goes with L-143 to AR-E.
+
+**Sharon, 02:16Z (a to d accepted, each with a red case).**
+- **319-S1:** the revoke and its assertion only, in AR-D's migration. The older functions (`daftar_pengerjaan`, `my_cycle_state`, `session_outcome`) are existing grants and are not touched here: a separate security decision for the owner, which Sharon writes up. The `arc-c4:222` pin stays.
+- **a. Working context accepted;** her D-2 wording is superseded on that point. Red cases (ARD-D05): authority in one school counts only that school; two live assignments count both with no single school named; a revoked or an expired assignment counts nothing from its school; a plant that counts across all schools is caught (`/* ard:keputusan-tempat */`).
+- **b. Registry, one STAFF row with kind null:** accepted because the note names each kind's own predicate (`boleh_atas_sesi` with CAN_MANAGE_SITTINGS or CAN_REVIEW_INTEGRITY, `boleh_putuskan_percobaan`, `management_scope_over_node`, `koreksi_penegas`) and ARD-D06 pins each count to the screen's own read: retake queue, decision queue, correction queue, integrity queue, professional exclusion included (ARD-D03 does lepas and lanjut against `daftar_pengerjaan`).
+- **c. A2A-T01 class T:** the body asks `pengerjaan_tenggat_efektif` and holds no deadline arithmetic (ARD-D06 reads the body: no interval, no deadline column).
+- **d. D2R-H18:** the correction count calls `koreksi_penegas` itself (ARD-D06), and only counts are returned (ARD-D02).
+
