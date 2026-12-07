@@ -2045,3 +2045,24 @@ Full pace resumes on the owner's morning.
   - O3: accepted; naming open for AR-G.
   - O4: no change.
 - **AR-D2 status:** walk, Daisy, ci (19/19) and journeys (A and B) are all on 63b91e6b. Sharon's FINAL (with her O1 rating) and the owner's O1 decision are pending.
+
+### 7 Dec 17:18Z: AR-D2 MERGED (main 18e238b9) under §2
+
+- **Sharon FINAL MET** (14:32Z; CLASS-GRID-VERSION-RESPONSE.md at ac15ae77), on 63b91e6b only, read by her from the API:
+  - ci 47825933587: success, 19/19 jobs (21/21 checks);
+  - journeys 47825927447: success, A and B;
+  - the walk (45e084dd) and Daisy's §2 (4ecb6d07);
+  - no protected path; one migration (sha 3a382cda).
+- **Her ratings:**
+  - **O1:** NOT an AR-D2 blocker. AR-D2 neither created nor changed it; the /bukti diff touches only the topic block. **Serious and not closed:** «Pemahaman 83%» is a combined percentage over two tests, and «Kenaikan −17 poin» is a trend claim across two tests. Required:
+    - tell the owner now;
+    - close it before 4.1 closes, and before any production promotion where a teacher can see it, unless the owner accepts an exception in writing;
+    - the fix withholds the figure and the change, in Daisy's words, with a plant that goes red when a mixed-test class draws a chapter figure.
+  - **O2:** AR-H. **O3:** acceptable. **O4:** no change. **Daisy's 1280 layout item:** AR-H.
+- **BEFORE** (17:17:48Z, read-only): identical to step 0 (12:15Z).
+  - 324 applied, latest 20270130100000;
+  - class: 22 classes, 97 rows, null-objective 0, the seven keys, fingerprint b2fa09a9ac1d7c37f1d80b34fb0f76c5;
+  - school: 22 institutions, 97 rows, fingerprint 6f45a4a52de917c577a79b112def30ac;
+  - both calculators: anon false, authenticated false, service_role TRUE, PUBLIC 0.
+- **Merge:** a merge commit at 63b91e6b, giving main 18e238b9304fc32696cfcd19f32901eb9bbe3ab1 (parents 735eb057 and 63b91e6b). The merge tree equals the frozen head's tree. Main ci 47877080267 and staging 47877080291 are running.
+- **Owner:** O1 was put to him at 14:28Z with Bob's recommendation (AR-D3, an immediate small batch before AR-E). His answer is pending, and Sharon's rating is now added.
