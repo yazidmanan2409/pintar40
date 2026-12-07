@@ -1,5 +1,5 @@
 {
-  "sumber": "ARE3A-KATA.md (7 Dec 2026): E3a word batch; 3 new keys, 5 existing lines pinned unchanged",
+  "sumber": "ARE3A-KATA.md (7 Dec 2026): E3a word batch (3 new keys) plus KC1 (3 new keys); 5 existing lines pinned unchanged",
   "kunci": {
     "studio.terbitan.kode.release_move_started": [
       "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru.",
@@ -32,6 +32,18 @@
     "studio.koreksi.sertifikat.tidak_lulus": [
       "Hasil ini, setelah dihitung ulang, tidak lagi memenuhi kriteria kelulusan, jadi sertifikatnya tidak dapat dikonfirmasi berlaku. Keputusan yang tersisa adalah «Cabut».",
       "This result, recalculated, no longer meets the passing criteria, so its certificate cannot be confirmed as valid. The decision left is «Revoke»."
+    ],
+    "studio.kunci.konfirmasi.kelas_mulai": [
+      "Murid di kelas yang sudah mulai mengerjakan tes ini menyelesaikannya dengan kunci yang lama. Hanya kelas yang belum mulai yang berpindah ke terbitan yang diperbaiki.",
+      "Students in classes that have already started this test finish it on the existing key. Only classes that have not started move to the corrected release."
+    ],
+    "studio.kunci.selesai.kelas_mulai.satu": [
+      "1 penugasan kelas sudah dimulai, jadi muridnya menyelesaikannya dengan kunci yang lama.",
+      "1 class assignment had already started, so its students finish it on the existing key."
+    ],
+    "studio.kunci.selesai.kelas_mulai.banyak": [
+      "{n} penugasan kelas sudah dimulai, jadi muridnya menyelesaikannya dengan kunci yang lama.",
+      "{n} class assignments had already started, so their students finish them on the existing key."
     ]
   }
 }

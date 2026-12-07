@@ -17,3 +17,15 @@ The two existing lines already read correctly before pressing (they say «tidak 
 2. For #8 the three states are different and must look different: chapter empty (existing line + `.jalan`), questions empty for a chosen chapter (`mengajar.cepat.tolak.bank` wording family, unchanged), read failed (`soal.gagal`).
 3. No count, no jargon, no code in any line. kata-terlarang v3.3: no rule in scope for the new keys.
 4. #9 («Siap» and the f4 card) is not worded here: it depends on whether the database enforces the chapter-line rule (E4b4's map); it comes to me then.
+
+## KC1: classes already started finish on the existing key (owner's rule, via Bob 22:48Z)
+Facts: `KC1-IMPACT.md` on `ar79/e3a` (`900d437e`) §3, §7, §8. A confirmed correction now SKIPS (never refuses) an assignment that has any session; the Studio preview and result already count «moved» and «left in place». Words, for the head of department who confirms:
+
+| Key | ID | EN | Where |
+|---|---|---|---|
+| `studio.kunci.konfirmasi.kelas_mulai` | Murid di kelas yang sudah mulai mengerjakan tes ini menyelesaikannya dengan kunci yang lama. Hanya kelas yang belum mulai yang berpindah ke terbitan yang diperbaiki. | Students in classes that have already started this test finish it on the existing key. Only classes that have not started move to the corrected release. | the confirmation step (beside `studio.kunci.konfirmasi.tanya`), no count, so it can be read before confirming |
+| `studio.kunci.selesai.kelas_mulai.satu` | 1 penugasan kelas sudah dimulai, jadi muridnya menyelesaikannya dengan kunci yang lama. | 1 class assignment had already started, so its students finish it on the existing key. | the result («Selesai. …»), when the screen's «left in place» count is 1 |
+| `studio.kunci.selesai.kelas_mulai.banyak` | {n} penugasan kelas sudah dimulai, jadi muridnya menyelesaikannya dengan kunci yang lama. | {n} class assignments had already started, so their students finish them on the existing key. | the same, count above 1; not drawn when the count is 0 |
+
+Rules: (1) no time promise, no «sebentar lagi», no date; (2) the count is the number of assignments skipped (the unit the migration counts), so the word is «penugasan kelas», not «murid»; if the screen's «left in place» figure counts learners instead, tell me and the line changes to «murid»; (3) the line speaks of those who FINISH on the existing key, so it stays true whichever way item 5 of KC1 (recalculating finished sittings) is decided; (4) not drawn at all when nothing was left in place.
+**Flag (my call, not this unit's):** the school notice `config.koreksi_kunci.pemberitahuan` still says «satu soal», a retired phrase (ARA-KATA §12 gives the neutral clause). It goes on my carry list for G3b; it does not block KC1.

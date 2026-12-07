@@ -12,3 +12,4 @@ Updated 7 Dec 2026. Each item says where it lands and what words it needs. «Wor
 | 6 | 1280 inner-scroll and cut note | H4 | layout |
 | 7 | Receiver's boolean line for a closed transfer source (L-38) | E5 | words first; the existing `galat.transfer_source_closed` must never be drawn to the receiving school |
 | 8 | Missing cause lines: QUICK_PASS_MARK_MISSING (button 3), Uji Cepat with no chapter, teacher side (button 8), «Siap»/f4 rule (button 9) | E4b | words first, once E3's map confirms the conditions |
+| 9 | `config.koreksi_kunci.pemberitahuan` still says «satu soal» (retired); use the neutral clause of ARA-KATA §12 | G3b | words first; not blocking KC1 |
