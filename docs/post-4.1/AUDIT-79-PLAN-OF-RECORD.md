@@ -1640,3 +1640,13 @@ Full pace resumes on the owner's morning.
 - **Sharon on #55:** the move to 022ebac7 is accepted for her FINAL from ci 47791661023 and journeys 47792595329. She records the count pin as her miss in the build read.
 - **Second Eye (OBSERVATION, outside #55's scope, not acted on):** a further learner read in the same family as the three functions carries an explicit service_role grant. It goes to Sharon to place, in a later sweep or none. **It is not added to 4.1 scope without her rating and the owner's word.**
 - **Second Eye:** Daisy's five 04:00Z facts are answered from code, and the AR-D2 keys-landed notice is sent. This closes both items owed from the AR-D reconciliation.
+
+### 7 Dec 10:20Z: Daisy: #55 PASS on 022ebac7; AR-D2 words checked, one reword
+
+- **#55 at 022ebac7:** §2 presentation PASS (ls-remote at 09:48Z; the delta is test-only).
+- **#54:** her PASS on 78631a90 stands.
+- **AR-D2 at b666f199:**
+  - ard2-harapan gives SAMA 14/14 in ID and EN; kata-terlarang has 0 hits;
+  - Second Eye's four questions are answered (lane-daisy 36af15b3);
+  - Q1 needs a reword: on /bukti the parts are learning objectives, so a new key, mengajar.bukti.bagian_banyak_tes, replaces «Topik ini». This is within AR-D2's approved scope;
+  - her AR-D2 PASS waits for the frozen head with that key, her word check re-run on it, and Z-UX's walk of that exact sha.
