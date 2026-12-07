@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| /pimpinan class × objective grid: version-test finding (design answer: additive keys inside value elements, null below minimum, no catalogue bump, «never join» instead of dropping the fallback; option A amended) | Design answered; nothing built; required: my review of migration and grid rule before build, ci green on the frozen sha | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
 | ~~AR-D routing build at 44c91b49 (rute per kind; held sittings on closed windows; mixed-reader limit accepted, count not narrowed)~~ superseded below | ~~MET in code; small pin asked (mixed reader)~~ | 9129c71f | ARD-BUILD.md |
 | AR-D build at 8bd4ca79 (pin ARD-D08 met; Daisy M1–M4 and C6 presentation only; migration sha unchanged) | MET in code; required: ci green on the frozen head | (this commit) | ARD-BUILD.md |
 | Information blocks 1-5, «Never» lines | Written; Daisy's nevers confirmed, one corrected (block 5 counts vs gate) | (this commit) | BLOCKS-NEVER-LINES.md |
