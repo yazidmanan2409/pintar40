@@ -1,0 +1,21 @@
+SAMPAI       ar-d 1280 D0   the teacher of 8A signs in, nothing waiting
+SAMPAI       ar-d 1280 M0   the teacher's home with nothing waiting: only the empty line
+SAMPAI       ar-d 1280 R2-beranda R-2 on /mengajar: each running assessment named once, every date labelled
+SAMPAI       ar-d 1280 R2-kelas R-2 on /mengajar/e87729b5-1936-44fc-883a-502367aa604b: each running assessment named once, every date labelled
+SAMPAI       ar-d 1280 R2-kartu R-2 on the class card: no per-assessment fraction, only its count line
+SAMPAI       ar-d 1280 M7   L-83: Dimas's W12 draft package, its head in «Perlu tindakan», names its next step
+SAMPAI       ar-d 1280 D9   sign out
+BERHENTI     ar-d-menunggu 1280 M1   the teacher of 8A: Galih's continue request in «Menunggu Anda», first, and no empty line :: Cannot access 'ADA_ID' before initialization
+BERHENTI     ar-d-ditahan 1280 M5   the teacher of 8A: Galih's held sitting in «Menunggu Anda», first, and no empty line :: Cannot access 'ADA_ID' before initialization
+BERHENTI     ar-d-ditahan-tutup 1280 MT   the teacher of 8A: Galih's held sitting on a closed assignment, counted and listed under «Sedang berjalan» :: Cannot access 'ADA_ID' before initialization
+BERHENTI     ar-d-integritas 1280 MF   the reviewer: one integrity note counted, no learner named; the teacher sees none :: Cannot access 'ADA_ID' before initialization
+SAMPAI       ar-d 390 D0   the teacher of 8A signs in, nothing waiting
+SAMPAI       ar-d 390 M0   the teacher's home with nothing waiting: only the empty line
+SAMPAI       ar-d 390 R2-beranda R-2 on /mengajar: each running assessment named once, every date labelled
+SAMPAI       ar-d 390 R2-kelas R-2 on /mengajar/59021380-aae5-4088-b781-8598988cf824: each running assessment named once, every date labelled
+SAMPAI       ar-d 390 R2-kartu R-2 on the class card: no per-assessment fraction, only its count line
+SAMPAI       ar-d 390 M7   L-83: Dimas's W12 draft package, its head in «Perlu tindakan», names its next step
+SAMPAI       ar-d 390 D9   sign out
+BERHENTI     ar-d-menunggu 390 M1   the teacher of 8A: Galih's continue request in «Menunggu Anda», first, and no empty line :: Cannot access 'ADA_ID' before initialization
+BERHENTI     ar-d-ditahan 390 M5   the teacher of 8A: Galih's held sitting in «Menunggu Anda», first, and no empty line :: Cannot access 'ADA_ID' before initialization
+BERHENTI     ar-d-ditahan-tutup 390 MT   the teacher of 8A: Galih's held sitting on a closed assignment, counted and listed under «Sedang berjalan» :: Cannot access 'ADA_ID' before initialization
