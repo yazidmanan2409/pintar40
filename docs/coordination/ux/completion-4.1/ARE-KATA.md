@@ -24,7 +24,7 @@ The two sentences are always true when no attempt is on offer (the limit is used
 | **Reworded** `hasil.ulang_boleh` (same state, same two sentences) | Uji Penguasaan ini belum dapat dikerjakan lagi. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan. | This Mastery Check can't be taken again yet. Ask your teacher whether an extra attempt can be requested. |
 | The home card and the verdict (no new key) | `siklus.di.hasil` + « · » + `siklus.putusan.{BELUM \| LULUS \| CAPAI \| BELUM_CAPAI}`, exactly as `KartuTugas` already composes it | «Selesai · Belum lulus» / «Finished · Not passed yet» |
 
-**EN check:** «Mastery Check» is the site's own (`jenis.mode.POST_TEST`); «Not passed yet» is `siklus.putusan.BELUM`; «extra attempt» matches the retake wording elsewhere (`hasil.ulang_boleh` EN).
+**EN check:** «Mastery Check» is the site's own (`jenis.mode.POST_TEST`); «Not passed yet» is `siklus.putusan.BELUM`; «kesempatan tambahan» / «extra attempt» is the site's own word for a teacher-granted attempt (`atur.meta.tambahan`, `pengerjaan.galat.passed_in_force`, `kesempatan.gugur_lulus`). (Corrected 7 Dec 08:45Z: the old `hasil.ulang_boleh` EN says «retake», not «extra attempt».)
 
 ## ARE-K01 · Conditions
 
@@ -44,6 +44,22 @@ On w6 Sinta Maharani (limit 1, one used), at 1280, 390, 320, ID and EN:
 - Must-nots, red by a plant: a passed learner on `/lanjut` still sees «Tidak ada lagi yang menunggu» only when nothing else waits; a learner within the limit sees the offer («Kesempatan ke-n dari {batas} dapat dikerjakan», «Mulai») and none of the new lines.
 
 Word check: `alat/are-harapan.json` (4 keys). `kata-terlarang` has 0 hits in scope on every string above.
+
+## ARE-K01 · Re-read on main 49399e9d (7 Dec 08:45Z, after AR-D merged)
+
+Nothing in the words changes. What I read:
+- **Word check, red-first as expected:** `periksa-kata.py` on main's `hle.ts` with `alat/are-harapan.json`: SAMA 1 (`siklus.di.hasil`), BEDA 1 (`hasil.ulang_boleh`, today's words), BELUM 2 (the two new keys). Green means SAMA 4.
+- **Banned words:** 0 hits for the 4 keys, ID and EN, against `selftest/kata-terlarang.json` v3.3 (20 rules).
+- **The code paths the conditions name are unchanged on main:**
+  - `/lanjut`: `habisBoleh(adaSesuatu, target)` draws `siklus.habis.*`; `ulangBatas` and `disetujui` are their own blocks.
+  - result page: `HasilBersertifikasi` draws `hasil.ulang_boleh` only when `keputusan === "BELUM"`, with no retake running, none approved and none on offer.
+  - home: `PanelLanjut` heading is `kataPanel` → `siklus.di.hasil`, with no verdict, while `KartuTugas` adds « · » + `siklus.putusan.{target}`. The build passes the chapter's `capaian` to the panel. No new key.
+- **What the walk will see on `/lanjut` for w6** (for the builder, so nothing is doubled):
+  - the existing M3 banner stays as it is: «Belum lulus. Bab ini sudah selesai dikerjakan.» + «Lihat bagian yang perlu dipelajari lagi»;
+  - below it, the new heading and line replace «Tidak ada lagi yang menunggu».
+  - The two do not contradict: the chapter is finished; the Uji Penguasaan cannot be taken again yet.
+- **Coverage gap, for the build's tests:** the `BELUM_CAPAI` arm of condition 1 (non-certifying, below target, no offer) has no learner on the walk. It needs a unit test on the `/lanjut` branch, or a named synthetic learner.
+- **Observation, not ARE-K01; Bob places it:** on the home for w6, `menunggu` is true because the finished chapter still leads, so the intro reads «Ini yang sedang berjalan hari ini.» above a card that says «Selesai · Belum lulus». The walk should look at whether that intro is true there.
 
 ## Candidate, not a fix (B): the «Sertifikat» tab after a pass on non-official evidence
 
