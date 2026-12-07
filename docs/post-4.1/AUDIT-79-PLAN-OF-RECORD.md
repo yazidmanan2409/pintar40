@@ -1420,3 +1420,21 @@ Full pace resumes on the owner's morning.
 
   Until C3, local db results (preflight, Z-UX walks) remain the runner's word; ci is the authority.
 - **Observation (Sharon):** a per-repository environment would be the narrower home for this change. That choice is the owner's.
+
+### 7 Dec 09:10Z: Knowledge reconciliation: Second Eye (original session) reported
+
+- **Scope:** his transcript holds only the post-compaction segment; September to AR-D survives as a summary only.
+- **Recovered** (9480797d on claude/second-eye-reconcile, checked: 3 files, +20, additions only), all OBSERVATION or HISTORICAL REASONING:
+  - local-run traps in KB DEV-SETUP §7: the CARD_PEPPER and SUPABASE_DB_URL constants; storage-only tests; L1F4-K09 and L1F4-R01 order dependence; one runner at a time; a killed run can print «done»; a dead Postgres after idle; build-identity outside run.ts;
+  - CI and gh facts in KB F §1.11;
+  - the AR-D head move and the open items in the ARD-BUILD addendum.
+  - The branch reaches main with the next documentation PR.
+- **Not recovered:** detail before the compaction beyond what ARC-BUILD and this record hold.
+- **Items for Bob:**
+  - ARE-K01 is recorded here (02:52Z) and ARE-K01b (09:02Z, Daisy 3a5be18e) is now noted.
+  - **The AR-E list so far:** ARE-K01, ARE-K01b, C-8, C-12, L-38, L-152, the may-do/why-not reads, B8, the AI-draft count, and the admin's «Menunggu Anda» kinds if menunggu_saya lacks them.
+  - **Standing rule:** Sharon's FINAL reads exactly the ci and journeys runs on the frozen head; runs on an earlier sha count for nothing.
+  - Coordination mechanics are now in the handover README «Messaging».
+  - **Owed:** Daisy's five fact questions (04:00Z), listed in the ARD-BUILD addendum, and a notice to Daisy when the AR-D2 keys land in hle.ts. Both go to the new Second Eye.
+- **Restricted:** nothing new.
+- The session is re-archived.
