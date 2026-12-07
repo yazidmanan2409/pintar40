@@ -1348,3 +1348,15 @@ At each completed batch:
 - **Pending:** Sharon's staging verdict; main ci 47779213040 on the merge commit.
 - **Production:** untouched; its promotion is the owner's.
 - **08:24Z:** Sharon's AR-D STAGING VERDICT: correctly applied; 319-S1 closed on staging. Main ci 47779213040 on 49399e9d is still running and is required green before AR-D is recorded CLOSED. Context renewal begins (owner: «renew the team once Sharon confirms»).
+
+### 7 Dec 08:26Z: Context renewal: new sessions started (awaiting their continuity checks)
+
+| Role | Old session | New session |
+|---|---|---|
+| Second Eye | session_01LhA2NxHQmzZtsAheG5XsiM | session_01FXjU1jBHXu7WVxuTX7wcbe |
+| Sharon | session_01FXjU1jq6P4RReLrmN1JjPE | session_01FXjU1jy5bH7uXRY9aLVBPL |
+| Daisy | session_01UxkYcf2jY6359Fv5SA8RY2 | session_01FXjU1mnNyF3odDwqEbP2gu |
+| Z-UX | session_01FXjU1mft4BFWiDHFccgN5x | session_01FXjU1kWXxGUCkA94x611ap |
+| Pete | session_01K88T3Uu2dC5ocT2TPVYAV9 | session_01FXjU1j4DPjH8uLzENV4wKi |
+
+Each old session is archived only after its successor passes the three-point check. Bob renews last, after the five pass.
