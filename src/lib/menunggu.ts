@@ -157,3 +157,12 @@ export function hitungMenunggu(
 export function urutMenunggu<T>(baris: readonly T[], n: (x: T) => number): T[] {
   return [...baris.filter((x) => n(x) > 0), ...baris.filter((x) => n(x) <= 0)];
 }
+
+/**
+ * AR-D (Daisy 03:51Z, M4): WHO HAS NOT SUBMITTED ONE RUNNING ASSESSMENT, for the action on its «Sedang berjalan» row
+ * («Lihat murid yang belum mengumpulkan — {n} murid»). The row's own count: the class's roster less the learners who submitted
+ * THIS assessment, the same two numbers the row's «n/m mengumpulkan» draws, never a figure across assessments. 0 draws no action.
+ */
+export function belumMengumpulkan(b: { mengumpulkan: number }, murid: number): number {
+  return Math.max(0, murid - b.mengumpulkan);
+}

@@ -648,36 +648,45 @@ export const ardMenungguAppTests: SelfTest[] = [
     },
   },
   {
-    // Daisy M4 (walk b106b15a): R-2 finished. The class card keeps one line for what waits and none of the running assessments'
-    // fractions («2/6 mengumpulkan» ×4, unlabeled); each is drawn once, labelled, under «Sedang berjalan». And what the
-    // line's number counts is pinned: menungguKelas names the FIRST running assessment some of the class has not submitted
-    // (the one its link opens), never a sum over assessments.
+    // Daisy M4 (walk b106b15a; her final word 03:51Z, accepted by Bob 03:55Z): R-2 finished. The class card keeps NO running assessment
+    // and no «Lihat murid yang belum mengumpulkan» line at all; that line is the ACTION OF EACH «Sedang berjalan» ROW, with that
+    // row's own {n} (the learners who have not submitted THAT assessment) and the row's own link to its «Siapa». A row with
+    // nobody left draws none. No count across assessments anywhere. The same existing words, moved; no new read.
     id: "ARD-A16",
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const pg = sumber(repoRoot, "src/app/mengajar/page.tsx");
       const a = pg.indexOf('data-tur="kelas"'), b = pg.indexOf('data-tur="berjalan"');
       const kartu = a >= 0 && b > a ? pg.slice(a, b) : "";
-      c.expect(kartu.length > 0, "the class card's source could not be located");
-      c.expect(!/mengajar\.bukti\.kumpul/.test(kartu) && !/jalan\.map\(/.test(kartu), "the class card still draws a running assessment's «n/m mengumpulkan» (four unlabeled fractions with four running assessments)");
-      c.expect(/kataMenunggu\(/.test(kartu), "the class card keeps its one line of what waits (kataMenunggu)");
+      const baris = b > a ? pg.slice(b) : "";
+      c.expect(kartu.length > 0 && baris.length > 0, "the class card's and the running list's source could not be located");
+      c.expect(!/mengajar\.bukti\.kumpul/.test(kartu) && !/jalan\.map\(/.test(kartu), "the class card still draws a running assessment's «n/m mengumpulkan»");
+      c.expect(/key\s*!==\s*"f1"/.test(kartu), "the class card still draws the «Lihat murid yang belum mengumpulkan» line (f1): it belongs to each running row, never twice");
+      c.expect(/belumMengumpulkan\(/.test(baris) && /kataMenunggu\(/.test(baris) && /key:\s*"f1"/.test(baris),
+        "each «Sedang berjalan» row does not carry «Lihat murid yang belum mengumpulkan — {n} murid» (the existing words of f1, from the row's own count)");
       c.expect((pg.match(/mengajar\.bukti\.kumpul/g) ?? []).length === 1, "each running assessment's count is drawn once, under «Sedang berjalan»");
+      const mm = (await muat()) as Record<string, unknown> | null;
+      const belum = mm?.belumMengumpulkan as ((b: { mengumpulkan: number }, murid: number) => number) | undefined;
+      if (c.expect(typeof belum === "function", "src/lib/menunggu.ts exports belumMengumpulkan")) {
+        // a class of 6 with four running assessments: each row's n is its own, none is a sum, and a finished one draws nothing
+        const n = [6, 2, 1, 5].map((k) => belum!({ mengumpulkan: k }, 6));
+        c.expect(n.join(",") === "0,4,5,1", `each row's number is its own (6 learners; submitted 6,2,1,5 -> 0,4,5,1): ${n.join(",")}`);
+        c.expect(n.reduce((x, y) => x + y, 0) !== n[1], "plant: a number across assessments is not what a row says");
+        c.expect(belum!({ mengumpulkan: 9 }, 6) === 0, "more submissions than the roster is never negative");
+      }
+      // the words are the existing f1 string, not new copy
+      c.expect(kata("mengajar.langkah.f1", "id") === "Lihat murid yang belum mengumpulkan", `the action's words changed: ${kata("mengajar.langkah.f1", "id")}`);
+      // /langkah keeps asking menungguKelas (its own page of acts); the home no longer draws its f1 on the card
       let m: typeof import("../src/lib/pengajar") | null = null;
       try { m = await import("../src/lib/pengajar"); } catch { /* reported below */ }
       if (c.expect(!!m && typeof m!.menungguKelas === "function", "src/lib/pengajar.ts exports menungguKelas")) {
-        const buka = [
-          { id: "p1", nodeId: "k1", mengumpulkan: 6 }, { id: "p2", nodeId: "k1", mengumpulkan: 2 },
-          { id: "p3", nodeId: "k1", mengumpulkan: 1 }, { id: "p4", nodeId: "k1", mengumpulkan: 5 },
-        ];
-        const f = m!.menungguKelas("k1", buka, 6, new Set(), []).filter((x) => x.key === "f1");
-        c.expect(f.length === 1, `one line for four running assessments, not one each: ${f.length}`);
-        const x = f[0] as { belum: number; href: string } | undefined;
-        c.expect(!!x && x.belum === 4 && x.href.endsWith("penugasan=p2"), `the number counts the learners who have not submitted THE FIRST assessment still short (p2: 6 - 2 = 4), which is the one the link opens: ${JSON.stringify(x)}`);
-        c.expect(!!x && x.belum !== 4 + 5 + 1, "plant: a sum over assessments is not what it counts");
+        const buka = [{ id: "p1", nodeId: "k1", mengumpulkan: 6 }, { id: "p2", nodeId: "k1", mengumpulkan: 2 }];
+        c.expect(m!.menungguKelas("k1", buka, 6, new Set(), []).some((x) => x.key === "f1"), "/langkah lost its own f1 act");
       }
-      // plant: the old card line
+      // plants: what the walk saw
       c.expect(/jalan\.map\(/.test("...jalan.map((b) => `${b.mengumpulkan}/${murid} mengumpulkan`)"), "plant: the fraction-per-assessment pattern is what the rule above catches");
-      return c.verdict("the class card keeps one line and no fractions; the line's number is the first still-short assessment's non-submitters (executed over a class with four running assessments)");
+      c.expect(!/key\s*!==\s*"f1"/.test("const tunggu = menunggu[k.id] ?? [];"), "plant: a card that keeps every kind is not the filtered one");
+      return c.verdict("the class card draws no «belum mengumpulkan» line; each running row carries it with its own number (executed over a class of 6 with four running assessments)");
     },
   },
 ];

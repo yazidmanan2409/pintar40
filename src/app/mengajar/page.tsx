@@ -15,7 +15,7 @@ import { keadaanTur, peranSaya } from "@/lib/tur-negara";
 import { kataAnggota } from "@/lib/mengajar";
 import { kataMenunggu } from "@/components/mengajar/menunggu";
 import MenungguAnda from "@/components/menunggu/MenungguAnda";
-import { hitungMenunggu, menungguSaya, rute, urutMenunggu } from "@/lib/menunggu";
+import { belumMengumpulkan, hitungMenunggu, menungguSaya, rute, urutMenunggu } from "@/lib/menunggu";
 import { daftarPengerjaan } from "@/lib/pengerjaan";
 import { tempatSaya } from "@/lib/konteks-server";
 import { judulHalaman } from "@/lib/judul-halaman";
@@ -100,6 +100,7 @@ export default async function BerandaPengajar({
     [b.id, hitungMenunggu(await daftarPengerjaan(b.nodeId, b.id))] as const)));
   const berjalanUrut = urutMenunggu(baruBerjalan, ({ b }) => menungguBaris.get(b.id) ?? 0);
   const nama = new Map(konteks.kelas.map((k) => [k.id, k.nama]));
+  const jenisKelas = new Map(konteks.kelas.map((k) => [k.id, k.jenis]));
   const sekolahKelas = new Map(konteks.kelas.map((k) => [k.id, k.institusi]));
 
   // ───────────────────────────────────────────────── the first-login tour (UX-1)
@@ -209,7 +210,9 @@ export default async function BerandaPengajar({
                   `${format.number(r?.murid ?? 0, locale)} ${format.satuan(r?.murid ?? 0, s(kataAnggota("mengajar.bukti.murid", k.jenis)), locale)}`,
                   // AR-D (R-2, Daisy M4): the class card keeps no running assessment at all: each is named, dated and counted once, below
                 ].filter(Boolean);
-                const tunggu = menunggu[k.id] ?? [];
+                // AR-D (Daisy 03:51Z, M4): «Lihat murid yang belum mengumpulkan» (f1) is the action of each running row below, never
+                // a second mention here; the class card keeps the other act that waits on the class (material it may be given)
+                const tunggu = (menunggu[k.id] ?? []).filter((m) => m.key !== "f1");
                 return (
                   <Link key={k.id} className="pin-row" href={`/mengajar/${k.id}`}>
                     <span className="pin-title">{k.nama}</span>
@@ -255,6 +258,13 @@ export default async function BerandaPengajar({
                         {format.number(b.mengumpulkan, locale)}/
                         {format.number(ringkas[b.nodeId]?.murid ?? 0, locale)}{" "}
                         {s("mengajar.bukti.kumpul").toLowerCase()}
+                      </span>
+                    )}
+                    {ditahan || belumMengumpulkan(b, ringkas[b.nodeId]?.murid ?? 0) === 0 ? null : (
+                      // the row is already the link to this assessment's «Siapa»: the act is said on it, with its own number
+                      <span data-belum-baris={belumMengumpulkan(b, ringkas[b.nodeId]?.murid ?? 0)}>
+                        {kataMenunggu({ key: "f1", belum: belumMengumpulkan(b, ringkas[b.nodeId]?.murid ?? 0), href: "" }, s, locale,
+                          kataAnggota("mengajar.bukti.murid", jenisKelas.get(b.nodeId) ?? "LEARNER")).judul}
                       </span>
                     )}
                     {(menungguBaris.get(b.id) ?? 0) > 0 ? (
