@@ -1347,3 +1347,4 @@ At each completed batch:
   - berlaku_murid_kelas service_role execute **false** (319-S1 closed), authenticated true.
 - **Pending:** Sharon's staging verdict; main ci 47779213040 on the merge commit.
 - **Production:** untouched; its promotion is the owner's.
+- **08:24Z:** Sharon's AR-D STAGING VERDICT: correctly applied; 319-S1 closed on staging. Main ci 47779213040 on 49399e9d is still running and is required green before AR-D is recorded CLOSED. Context renewal begins (owner: «renew the team once Sharon confirms»).
