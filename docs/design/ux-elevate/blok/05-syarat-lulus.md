@@ -3,18 +3,18 @@
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
 ## Says, Words, Reads aloud as
-*(Daisy, BLOK-DAISY.md 93dd709e on lane-daisy, copied verbatim)*
+*(Daisy, BLOK-DAISY.md c1cc2d4b on lane-daisy, copied verbatim)*
 
 **Says:** «These are the conditions, and which are met.»
 
 | Words (existing) | Key |
 |---|---|
 | «Persentase memenuhi target» / «Soal penting dijawab tepat» | `hasil.target.*`, `mengajar.murid1.gerbang` |
-| Unmet: «Soal penting belum tepat.» | `mengajar.murid1.gerbang` |
+| Row = title (same words met or not) + state word «Terpenuhi.» / «Belum terpenuhi.» + for an unmet condition only, its explanation «Ada soal penting yang belum dijawab dengan tepat.» (open by default; yes or no, never how many) | `hasil.target.belum_gerbang`, `mengajar.murid1.gerbang` |
 | One unmet: «Satu dari dua syarat belum terpenuhi.»; both: «Dua syarat belum terpenuhi.» | Pete's, kept (true; fits `hasil.target.belum_gerbang`) |
 | Result: «Lulus.» / «Belum lulus.» | `hasil.lulus`, `siklus.putusan.*` |
 
-- **Words:** one phrase per fact; no mention of how many questions, never which. «Target tercapai» is retired by D2R.
+- **Words:** one phrase per fact. A certifying sitting discloses **counts only, never which question** («5 dari 6 soal dijawab tepat»); the must-be-right gate is **yes or no, never how many required questions were missed** (Sharon, 949b0d20). «Target tercapai» is retired by D2R.
 - **Reads aloud as:** each condition is a line with its state in words («terpenuhi», «belum terpenuhi»); the **unmet condition's explanation is open by default**; a folded explanation has a visible button («Apa artinya?»), ≥44 px, with `aria-expanded`.
 
 ## Looks like

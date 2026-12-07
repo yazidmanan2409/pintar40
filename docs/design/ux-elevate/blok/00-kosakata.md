@@ -1,6 +1,6 @@
 # Kosakata · the register
 
-*(Daisy, BLOK-DAISY.md 93dd709e, copied verbatim; the language sheet in `../konsep/` draws it)*
+*(Daisy, BLOK-DAISY.md c1cc2d4b, copied verbatim)*
 
 | Word | Means | Never |
 |---|---|---|

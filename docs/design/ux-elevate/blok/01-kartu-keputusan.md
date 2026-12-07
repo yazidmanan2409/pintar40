@@ -3,7 +3,7 @@
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
 ## Says, Words, Reads aloud as
-*(Daisy, BLOK-DAISY.md 93dd709e on lane-daisy, copied verbatim)*
+*(Daisy, BLOK-DAISY.md c1cc2d4b on lane-daisy, copied verbatim)*
 
 **Says:** «This is for you to do or decide, and why.» One action, its basis, and who decides.
 
