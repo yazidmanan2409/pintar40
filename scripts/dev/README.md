@@ -114,4 +114,24 @@ scripts/dev/preflight.sh            # lint, typecheck, build-identity, suite, pl
   run is kept under `$HOME/pintar-preflight/`, with the machine trace `jejak-mesin.log`.
 - `tapis.sh` strips keys from anything the gate writes. `preflight.sh --ukur` estimates a run against the machine's
   measured uptime, and warns when it won't fit.
+- **`siap.sh --app` is the walks' gate** (**APPROVED**, the owner via Bob, 6 Dec 22:57Z and 23:00Z: close three gaps, and automate them
+  inside siap.sh, never as a checklist). With `SIAP_APP_DIR` (the product's worktree), `SIAP_SHA` (the full 40-hex commit under test)
+  and optionally `SIAP_KELUAR` (the evidence folder) it adds three named causes to the one READY or INFRA line: `INFRA migrations` (the
+  database's newest applied migration is not the product's newest file), `INFRA app` (the process on :3999 does not run from
+  `SIAP_APP_DIR`, or that build's `.next/AUDIT_SHA` stamp is not `SIAP_SHA`, or the worktree's HEAD is not, or the build is newer than its
+  stamp) and `INFRA output` (the evidence folder cannot be made or written). The app is EXPECTED on the port and is never stopped.
+  The walks call it themselves (`audit/perjalanan/gerbang.mjs`): before the first step, and again after every world load; INFRA ends the
+  walk with exit 3 and no step run. `audit/perjalanan/bangun-app.sh` builds and stamps; it needs the stack up first.
+- **An incident file is written before anything is recovered** (**APPROVED**, the owner via Bob, 7 Dec 01:08Z: find the root cause before
+  any fix). Whenever any mode of `siap.sh` (the heartbeat too) finds the runtime or the stack down, it writes
+  `$SIAP_LOG_DIR/kejadian-<UTC>-<runtime|stack>.txt` first: dockerd and containerd running or not and the sockets left behind, the
+  containers' states and exit codes, the tail of dockerd's log, memory, swap and disk, this boot against the previous check (a restart and
+  its idle gap, or a clock jump on the same boot), the kernel log's oom, kill, clock and suspend lines, and the processes touching docker.
+  Only the first finding of a gate is captured; it goes through `tapis.sh`; READY and INFRA are unchanged. Its proof is
+  `bukti.sh kejadian` (`docs/completion-4.1/infra-83/bukti-kejadian-merah.txt`, then `bukti-kejadian.txt`).
+  The files live in the container's `$TMPDIR`, so copy one out before the session ends if it is to be kept.
+- **OBSERVATION (23 of 23 boots on the machine trace, 23 Nov to 7 Dec; `audit/79/docker/TEMUAN-docker-berhenti.md`):** in the cloud sandbox the
+  WHOLE machine restarts while the session sits idle, and nothing starts dockerd afterwards. Expect the stack down at every wake and run
+  `scripts/dev/siap.sh` (full mode) before any run. The owner's direction: keep this automatic recovery, no keep-alive, no PINTAR change.
+  A build started within seconds of the recovery can still fail with `INFRA (stack): no API_URL/ANON_KEY`; run it again.
 - A CLI upgrade that changes an image tag updates `images.lock` in the same commit.

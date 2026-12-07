@@ -37,11 +37,17 @@
 //          empty line «Tidak ada yang menunggu keputusan Anda.» (menunggu.kosong: no «hari ini»)
 //   R2-kartu  R-2 on the class card (Daisy ARD-WALK M4; Bob 7 Dec 03:20Z): with three or more running assessments in 8A (the
 //       world as loaded; fewer is red, a world that cannot show the fault), the 8A card on /mengajar shows no per-assessment
-//       fraction («2/6 …») and at most one count line («… — {n} murid»)
+//       fraction («2/6 …») and NO «… — {n} murid» line at all. FINAL SHAPE (Daisy 7 Dec 03:58Z, **APPROVED**, built in 608d9389): each
+//       running row in «Sedang berjalan» carries its one fraction and, when learners are short of it, exactly one «Lihat murid yang belum
+//       mengumpulkan — {n} murid» whose n is that row's OWN count (the roster less those who submitted THAT assessment), the row opening
+//       its «Siapa»; a row with none short, and a closed-window held row, draw none
 //   K1  Daisy ARD-WALK M1 (Bob 03:20Z): ONE «Menunggu Anda» shape: its label the same size, case, spacing and weight on every
 //       surface that draws it (teacher home and class page, Studio home); on /pimpinan no label (K1-pimpinan: the count line
 //       says it) and a gap before the next line; on the Studio queue no block at all (K1-antrean; Daisy C6)
 //   K3  Daisy ARD-WALK M3: on the class page the block leaves the same space before what follows as on the home
+//       THRESHOLDS (**APPROVED**, Daisy 7 Dec 03:58Z, «fine, keep»): 16 px from the label to the next line (K1-pimpinan), and 24 px or
+//       more after the block on the class page, within 16 px of the home's (K3). M2 (K2) is drawn or not by KIND (a decision card of kind
+//       «keputusan»), never by position (Daisy, same message)
 //   T-* the owner's route links (Bob 03:09Z; targets as the builder agreed them with Daisy, 03:30Z): every non-zero row is a
 //       link to its kind's target with no id in its URL, at least 44 px, opening for its caller with its anchor; lepas and
 //       lanjut → /mengajar#berjalan, whose first row is marked and opens that assessment's «Siapa» (see rute())
