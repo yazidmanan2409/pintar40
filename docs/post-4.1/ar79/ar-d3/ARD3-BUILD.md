@@ -45,5 +45,21 @@ Tests run against main's schema WITHOUT the migration, then against the schema W
 | D11 the helper | RED: the helper does not exist | green |
 | D12 kenaikan_awal_akhir called directly as the class's teacher | **RED: one row is answered and class.net_gain reads 'ok' for a mixed class (the pair's means leak on main)** | green: zero rows, status 'below_minimum' |
 | D03 single-test byte-identity, D07 grants, D08 the gate's text, M01 the observation | pass on both: they are guards, not red-first | pass |
-The page tests (A01-A05) read the working tree, so their red-first is by their plants (the same component with the AR-D3 change removed), not by main.
+The page tests (A01-A06) read the working tree. Run against main d6f754e4's SOURCE (src/ taken from main, the tests unchanged), ALL SIX ARE RED: a mixed class reads «Angka gabungan ini tidak ditampilkan agar hasil bagian yang dikerjakan sedikit murid … Sekarang 5 murid; perlu 5.» (the too-few-learners words, the wrong cause), the mixed chapter row reads «Belum cukup data: 6 murid; perlu 5.», the grid shows «+12 poin» for a mixed class, the school report says «Sekarang 12 murid; perlu 5.»; and the keys are absent. They are green with the change, and each also has a plant.
 D08 reads the function's definition text only; the direct call is D12.
+
+## The readers of class.net_gain's and institution.net_gain's status (Sharon, 19:07Z item 2c): the words follow the REASON, not the status
+Every reader below was read in the source; a reader that switched on status alone would have told a teacher the wrong cause. «Handling» is what it does when withheld.reason = 'definitions'.
+| Reader | Handling |
+|---|---|
+| KartuKetiadaan (the evidence card; used by /bukti, the /pimpinan pages, the class and school reports) | the 'definitions' branch FIRST: label and one line (class key, or the school key when metric_id starts with «institution.»), nothing else; `tanpaKalimat` lets /bukti draw the line once under its pair (A01) |
+| kalimatJumlah (the «Sekarang n murid; perlu m» line) and muncul.ts (the «it appears when…» line) | 'definitions' returns no sentence; muncul already returns none for a withheld figure (A01) |
+| KomposisiKelas, `tiada()` (the class report's Kenaikan section, «Angka lain», A's lead) | 'definitions' first: the class line only; A's lead drops the Pemahaman clause because it needs an ok figure; the before→after lines need an ok Kenaikan (A04) |
+| KomposisiKelas, chapter rows | the row's own key (A02) |
+| KomposisiSekolah, `tiada()` | 'definitions' first: the school line only (A06) |
+| KisiTopik (the /pimpinan grid's Kenaikan row) | the cell says «Lebih dari satu tes», the row says why once (A05) |
+| /bukti page (`angka()`) | a non-ok figure goes to KartuKetiadaan with `tanpaKalimat`; the once-under-the-pair line is drawn by the page. A server page: not rendered by the selftest, for Z-UX's walk |
+| /pimpinan and /pimpinan/[simpul] | ok figures go to AngkaTerkelola; every non-ok figure goes to KartuKetiadaan (handled above) |
+| src/lib/pimpinan.ts, src/lib/pengajar.ts, src/app/pimpinan/page.tsx | only list metric ids and pass the envelope through; no switch on status |
+| laporan/cetak/actions.ts (print) | generates through the report template (generate_report); no TypeScript figure of its own |
+A class genuinely below the minimum keeps its old words in all of them (A01 and A04 assert «Belum cukup data … 4 murid; perlu 5»).
