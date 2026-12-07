@@ -8944,6 +8944,12 @@
       "id": "ARD3-A07",
       "runner": "static",
       "proves": "AR-D3 (migration 20270130120000, Sharon's ruling of 19:07Z), red first, selftest/ard3-app.test.ts, the rendered output: /bukti's pair (PasanganBukti): a mixed-test class draws its labels and the one class line, no figure and no too-few words; a class below the minimum keeps its old words; one-test figures are as today; plant: the line removed"
+    },
+    {
+      "id": "ARD3-D13",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Z-UX's product-only path of 19:51Z), red first, selftest/ard3-db.test.ts over a rolled-back world, by product calls (ajukan_koreksi_kunci then tegaskan_koreksi_kunci): the corrected release is a new release of the same chapter, so the class's Pemahaman and Kenaikan are withheld definitions across the two releases; a class with no correction is unchanged; plants: the lineage taken out of each figure"
     }
   ]
 }

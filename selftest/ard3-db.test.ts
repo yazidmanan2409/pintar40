@@ -26,6 +26,10 @@
  *   ARD3-D12  Sharon's 18:36Z condition: kenaikan_awal_akhir called DIRECTLY, as the class's own teacher, answers ZERO rows for a mixed-test
  *             class and one row for a single-test class; the withheld class.net_gain's status is not 'ok'; plant: the function's
  *             gate on the reader's own Kenaikan taken out
+ *   ARD3-D13  Z-UX's product-only path (19:51Z), by product calls: a key correction (ajukan_koreksi_kunci by the school admin, tegaskan_koreksi_kunci
+ *             by the head of department) moves the class to a NEW release of the same chapter; the finished sittings stay on the first. The
+ *             class's Pemahaman and Kenaikan are withheld 'definitions' (the chapter is its lineage, counted across releases); a class
+ *             without the correction is unchanged; plants: the lineage taken out of each figure
  *   ARD3-D07  grants: none of the three is executable by any client role, PUBLIC included
  */
 import { Checks, type SelfTest } from "./lib";
@@ -43,7 +47,7 @@ const baris = (env: unknown): Record<string, unknown> | undefined => ((env as { 
 
 // The helper the worlds add: a learner's earlier PRE_TEST on another definition, lower than the post
 const PRA = `
-create function pg_temp.pra(p_kelas uuid, p_def uuid, p_n int, p_post uuid) returns void language plpgsql as $f$
+create function pg_temp.pra(p_kelas uuid, p_def uuid, p_n int, p_post uuid, p_rilis uuid default null) returns void language plpgsql as $f$
 declare v uuid; s uuid; begin
   for i in 1..p_n loop
     v := pg_temp.murid(p_kelas, p_post, ${T}::timestamptz, array['X'], 0.7);
@@ -53,6 +57,11 @@ declare v uuid; s uuid; begin
            'finalized_at', ${T}::timestamptz - interval '30 days' + interval '1 hour', 'created_at', ${T}::timestamptz - interval '30 days'));
     perform pg_temp.salin('assessment_results', (select r.id from public.assessment_results r where r.session_id = v limit 1),
            jsonb_build_object('session_id', s, 'mastery', 0.2, 'computed_at', ${T}::timestamptz - interval '30 days' + interval '1 hour'));
+    if p_rilis is not null then
+      set local session_replication_role = replica;
+      update public.assessment_sessions set plp_release_id = p_rilis where id in (v, s);
+      set local session_replication_role = origin;
+    end if;
   end loop;
 end $f$;
 `;
@@ -225,7 +234,9 @@ select 'R|' || pg_temp.kls(:'k', '${KENAIKAN}')::text;`;
       const c = new Checks();
       // a second chapter (a release of its own), and learners placed in it
       const DUA_BAB = `${D2}
-insert into w values ('r2', pg_temp.salin('plp_releases', (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c)), jsonb_build_object('version_label', '9.9.9')));
+-- a SECOND CHAPTER is a course of its own (its own lineage): a release copied inside the same course would be the same chapter
+insert into w values ('c2', pg_temp.salin('courses', (select pr.course_id from public.plp_releases pr where pr.id = (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c))), jsonb_build_object('title', 'Bab kedua AR-D3', 'supersedes_course_id', null)));
+insert into w values ('r2', pg_temp.salin('plp_releases', (select s.plp_release_id from public.assessment_sessions s where s.id = (select sess_a from c)), jsonb_build_object('version_label', '9.9.9', 'course_id', (select v from w where k = 'c2'))));
 create function pg_temp.murid_bab(p_kelas uuid, p_def uuid, p_n int, p_rilis uuid) returns void language plpgsql as $f$
 declare v uuid; begin
   for i in 1..p_n loop
@@ -374,6 +385,48 @@ select 'R|' || jsonb_build_object('rows', (select count(*) from public.kenaikan_
       const t = dunia4(campur, [["kenaikan_awal_akhir", "IF (v_ok IS DISTINCT FROM 'ok'::text)", "IF false"]]);
       c.expect(!t.ok || cek(t.v) !== null, `the plant (the gate taken out) passes the check: ${t.ok ? j(t.v) : t.err}`);
       return c.verdict("called directly as the class's teacher, kenaikan_awal_akhir answers no row for a mixed-test class (status below_minimum) and one row for a single-test class; the plant is seen");
+    },
+  },
+  {
+    id: "ARD3-D13",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const kapan = (koreksi: boolean) => `${PRA}
+select (select cls_a from c) as k, (select adm_u from c) as au, (select hod_u from c) as hu \\gset
+select pg_temp.pra(:'k', pg_temp.d('d1'), 5, pg_temp.d('d1'));
+${koreksi ? `select p.item_id as item from public.presented_items p join public.assessment_sessions s on s.id = p.session_id where s.institution_id = (select inst from c) limit 1 \\gset
+select o.label as kb from public.item_options o where o.item_id = :'item' and not o.is_correct order by o.label limit 1 \\gset
+select selftest.as_user_uid(:'au');
+select (public.ajukan_koreksi_kunci(:'item'::uuid, array[:'kb'], 'ARD3 key correction by product calls') ->> 'koreksi') as kor \\gset
+select selftest.as_user_uid(:'hu');
+select (public.tegaskan_koreksi_kunci(:'kor'::uuid) ->> 'terbitan_koreksi') as r2 \\gset
+select selftest.as_owner();
+select (select id from public.release_cycle_definition(:'r2'::uuid, 'POST_TEST')) as dp2 \\gset
+select pg_temp.pra(:'k', pg_temp.d('d1'), 5, :'dp2'::uuid, :'r2'::uuid);` : ""}
+select 'R|' || jsonb_build_object('pem', pg_temp.kls(:'k', '${PEMAHAMAN}'), 'ken', pg_temp.kls(:'k', '${KENAIKAN}'),
+  'rilis', (select count(distinct plp_release_id) from public.assessment_sessions where class_node_id = :'k'),
+  'defs', (select count(distinct assessment_definition_id) from public.assessment_sessions where class_node_id = :'k' and mode = 'POST_TEST' and finalized_at is not null))::text;`;
+      const cek = (v: Record<string, unknown>): string | null => {
+        const pem = v.pem as Record<string, unknown>, ken = v.ken as Record<string, unknown>;
+        if (Number(v.rilis) < 2 || Number(v.defs) < 2) return `the chain did not put the class on two releases and two tests: ${j(v)}`;
+        if (pem.value !== null || ADA(pem, "withheld.reason") !== "definitions") return `Pemahaman is drawn over the old and the corrected release: ${j(pem)}`;
+        return ken.value === null && ADA(ken, "withheld.reason") === "definitions" ? null : `Kenaikan is drawn over the old and the corrected release: ${j(ken)}`;
+      };
+      const w = dunia(kapan(true));
+      if (!w.ok) c.expect(false, `the product chain failed: ${w.err}`);
+      else {
+        c.expect(cek(w.v) === null, `${cek(w.v)}`);
+        for (const [fn, nama] of [[PEMAHAMAN, "Pemahaman"], [KENAIKAN, "Kenaikan"]] as const) {
+          const t = dunia(kapan(true), [[fn, "course_lineage_root(", "coalesce("]]);
+          c.expect(!t.ok || cek(t.v) !== null, `the plant (${nama} counted per release, not per chapter lineage) passes the check: it proves nothing: ${t.ok ? j(t.v) : t.err}`);
+        }
+      }
+      const sans = dunia(kapan(false));
+      if (!sans.ok) c.expect(false, `the control world failed: ${sans.err}`);
+      else c.expect(typeof (sans.v.pem as Record<string, unknown>).value === "number" && typeof (sans.v.ken as Record<string, unknown>).value === "number",
+        `a class with no correction must still draw both figures: ${j(sans.v)}`);
+      return c.verdict("after a key correction by product calls the class sits on two releases and two tests of one chapter: Pemahaman and Kenaikan are withheld 'definitions'; with no correction both are drawn; both plants are seen");
     },
   },
 ];

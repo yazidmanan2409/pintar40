@@ -1,6 +1,7 @@
 -- AR-D3 · a chapter figure never combines the results of more than one test (Sharon O1, CLASS-GRID-VERSION-RESPONSE.md; the
 -- owner's bounds of 17:40Z). The same rule as AR-D2 (20270130110000), at the chapter: count the distinct definitions behind a
--- cell; the below-minimum suppression is decided first and is unchanged; a cell that clears the minimum and stands on more
+-- cell (a CHAPTER is its lineage, course_lineage_root of the release's course, so the definitions are counted across every release of it: a
+-- key correction builds a new release of the same chapter, tegaskan_koreksi_kunci); the below-minimum suppression is decided first and is unchanged; a cell that clears the minimum and stands on more
 -- than one definition is WITHHELD, never averaged; sittings of an ad-hoc definition (is_ad_hoc) reach no cell.
 --   * calc_class_chapter_mastery: a chapter row at or above the minimum with more than one definition has mean_mastery null and
 --     withheld 'definitions'. A row on one definition has no new key: byte-identical to before.
@@ -89,15 +90,20 @@ BEGIN ATOMIC
             FROM metric_definitions d
            WHERE ((d.catalogue_version = calc_class_comprehension.p_catalogue) AND (d.metric_id = 'class.chapter_mastery'::text))
          ), cells AS (
-          SELECT c.plp_release_id, count(DISTINCT c.person_id) AS n, count(DISTINCT c.def) AS definitions
+          SELECT c.plp_release_id, count(DISTINCT c.person_id) AS n
             FROM cur c
            GROUP BY c.plp_release_id
          ), disclosable AS (
           SELECT 1 AS y
             FROM cell_minimum m
            WHERE ((m.k IS NOT NULL) AND (NOT (EXISTS ( SELECT 1 FROM cells x WHERE (x.n < m.k)))))
+         ), chapter_cells AS (
+          -- a CHAPTER is its lineage: a key correction makes a new release of the same chapter (course_lineage_root), so the
+          -- distinct definitions are counted across every release of it, never within one release
+          SELECT public.course_lineage_root(( SELECT pr.course_id FROM plp_releases pr WHERE (pr.id = c.plp_release_id))) AS chapter, count(DISTINCT c.def) AS definitions
+            FROM cur c GROUP BY 1
          ), mixed AS (
-          SELECT count(*) AS chapters FROM cells x WHERE (x.definitions > 1)
+          SELECT count(*) AS chapters FROM chapter_cells x WHERE (x.definitions > 1)
          )
   SELECT (jsonb_build_object(
            'value', ( SELECT round(avg(c.mastery), 4) FROM cur c WHERE (EXISTS ( SELECT 1 FROM disclosable) AND (( SELECT chapters FROM mixed) = 0))),
@@ -141,11 +147,16 @@ BEGIN ATOMIC
             FROM metric_definitions d
            WHERE ((d.catalogue_version = calc_class_net_gain.p_catalogue) AND (d.metric_id = 'class.chapter_mastery'::text))
          ), cells AS (
-          SELECT p.plp_release_id, count(DISTINCT p.person_id) AS n, count(DISTINCT p.pre_def) AS pre_definitions, count(DISTINCT p.post_def) AS post_definitions FROM pairs p GROUP BY p.plp_release_id
+          SELECT p.plp_release_id, count(DISTINCT p.person_id) AS n FROM pairs p GROUP BY p.plp_release_id
          ), disclosable AS (
           SELECT 1 AS y FROM cell_minimum m WHERE ((m.k IS NOT NULL) AND (NOT (EXISTS ( SELECT 1 FROM cells c WHERE (c.n < m.k)))))
+         ), chapter_cells AS (
+          -- the chapter is its lineage (course_lineage_root): the pre and post definitions are counted across every release of it
+          SELECT public.course_lineage_root(( SELECT pr.course_id FROM plp_releases pr WHERE (pr.id = p.plp_release_id))) AS chapter,
+                 count(DISTINCT p.pre_def) AS pre_definitions, count(DISTINCT p.post_def) AS post_definitions
+            FROM pairs p GROUP BY 1
          ), mixed AS (
-          SELECT count(*) AS chapters FROM cells c WHERE net_gain_cell_mixed(c.pre_definitions, c.post_definitions)
+          SELECT count(*) AS chapters FROM chapter_cells c WHERE net_gain_cell_mixed(c.pre_definitions, c.post_definitions)
          )
   SELECT (jsonb_build_object(
            'value', ( SELECT round(avg(p.gain), 4) FROM pairs p WHERE (EXISTS ( SELECT 1 FROM disclosable) AND (( SELECT chapters FROM mixed) = 0))),
@@ -198,7 +209,8 @@ BEGIN ATOMIC
             FROM cell_minimum m
            WHERE ((m.k IS NOT NULL) AND (NOT (EXISTS ( SELECT 1 FROM cells c WHERE (c.n < m.k)))))
          ), chapters AS (
-          SELECT p.plp_release_id, count(DISTINCT p.pre_def) AS pre_definitions, count(DISTINCT p.post_def) AS post_definitions FROM pairs p GROUP BY p.plp_release_id
+          SELECT public.course_lineage_root(( SELECT pr.course_id FROM plp_releases pr WHERE (pr.id = p.plp_release_id))) AS chapter,
+                 count(DISTINCT p.pre_def) AS pre_definitions, count(DISTINCT p.post_def) AS post_definitions FROM pairs p GROUP BY 1
          ), mixed AS (
           SELECT count(*) AS chapters FROM chapters x WHERE net_gain_cell_mixed(x.pre_definitions, x.post_definitions)
          )
