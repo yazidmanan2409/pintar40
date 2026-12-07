@@ -1,20 +1,21 @@
-AR-D2 · red at the DATA level on main 49399e9d (the AR-D merge), before any walk. Z-UX, 7 Dec 2026 ~11:2xZ.
+AR-D2 · red at the DATA level on main 49399e9d (the AR-D merge), before any walk. Z-UX, 7 Dec 2026 (first ~10:3xZ; re-read 11:1xZ after the classes were renamed 8S-8W: the bootstrap tenant already
+holds «8K (dunia)» (J3) and «8P (dunia)» (W18). The figures are unchanged).
 
 World: audit/dunia as of this commit, loaded from a worktree of main 49399e9d (muat.sh, every migration of that tree),
 then fixture ard2-kisi (muat.sh --fiksasi ard2-kisi). Its in-fixture preconditions held, including what the grid counts.
-Read: metric_evaluate as the head of school (w18.dekan), class.topic_mastery for 8K-8P and
+Read: metric_evaluate as the head of school (w18.dekan), class.topic_mastery for 8S-8W and
 institution.competency_outcomes for the school, in a rolled-back transaction. Output: keluaran.txt.
 
 What it shows on main (each is one of AR-D2's faults, so each later check has its red):
-- 8N (3 learners on v1 and 3 on v2): KL-1, KL-2 and KL-3 each show ONE combined mean (0.8333) over two definitions
+- 8V (3 learners on v1 and 3 on v2): KL-1, KL-2 and KL-3 each show ONE combined mean (0.8333) over two definitions
   (owner's condition 1).
 - KL-3 (one code on two objectives: «keliling persegi» in lesson 1, «luas segitiga» in lesson 2): resolved to the
   FIRST objective in every class (statement «Menghitung keliling persegi.»), and aligned across classes (condition 3).
 - The school's KL-1, KL-2 and KL-3 rows: a pooled mean over THREE definitions (v1, v2, the module test), n 21,
   withheld null (school rule, design §3a).
-- No element carries a version, a date, a test key or a reason word: 8K (v1), 8L (v2) and 8M (the module «versi 1»)
+- No element carries a version, a date, a test key or a reason word: 8S (v1), 8T (v2) and 8U (the module «versi 1»)
   sit side by side, unlabelled.
-- 8P (2 + 2 on two definitions, below the minimum): «4 of 5», no cells; the school's PB rows withheld «learners».
+- 8W (2 + 2 on two definitions, below the minimum): «4 of 5», no cells; the school's PB rows withheld «learners».
   These are ALREADY right on main; in the walk they are must-nots, and their red needs a plant.
 
 LIMITS: data level only. No page was rendered and no width was walked: the harness (audit/perjalanan/ar-d2.mjs) is next.

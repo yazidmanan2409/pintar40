@@ -5,7 +5,7 @@
 -- WHERE: the dev/CI bootstrap tenant (boot.sekolah), beside W18: the grid and the school report read OFFICIAL evidence
 -- only, and only that tenant's sittings are OFFICIAL (SMP Cendekia's are SYNTHETIC, so a world there cannot show the
 -- fault). Bob's W14 conditions hold: new rows only; 99-periksa.sql's fingerprint of the seeded rows is untouched.
--- A new Angkatan «Kelas 8 (dunia AR-D2)» under W18's programme gets five classes «8K (dunia)» … «8P (dunia)», 25 synthetic
+-- A new Angkatan «Kelas 8 (dunia AR-D2)» under W18's programme gets five classes «8S (dunia)» … «8W (dunia)», 25 synthetic
 -- learners, and two chapters, each written by the
 -- author, reviewed, published and given through the product's own path (dunia.bab). Every definition beyond the first is
 -- made by the AUTHOR through the product's own save_assessment_definition while the chapter is a draft; every sitting is
@@ -16,10 +16,10 @@
 --   v1   «Uji Penguasaan — Bangun Datar» version 1 (course-level)                       → «Tes ?» versi 1
 --   v2   the same title, version 2 (the author raised its attempt limit: the product's next version)  → versi 2
 --   mod  «Uji Modul — Bangun Datar» version 1 (module-level): a SECOND «versi 1», a different test
---   8K   5 learners on v1                     → a figure (one test, one version)
---   8L   5 learners on v2                     → a figure; with 8K, a row whose figures differ in VERSION
---   8M   5 learners on mod                    → a figure; with 8K, two «versi 1» that are DIFFERENT tests (letters)
---   8N   3 learners on v1 + 3 on v2 = 6       → MIXED at or above the minimum: on main a combined percentage (the
+--   8S   5 learners on v1                     → a figure (one test, one version)
+--   8T   5 learners on v2                     → a figure; with 8S, a row whose figures differ in VERSION
+--   8U   5 learners on mod                    → a figure; with 8S, two «versi 1» that are DIFFERENT tests (letters)
+--   8V   3 learners on v1 + 3 on v2 = 6       → MIXED at or above the minimum: on main a combined percentage (the
 --                                              fault); after AR-D2 withheld, «Lebih dari satu tes»
 --   KL-3 in every class                      → on main resolved to the FIRST objective («limit 1») and aligned across
 --                                              classes (the fault); after AR-D2 an unidentified topic, its own row
@@ -27,9 +27,10 @@
 --                                              three definitions (the fault); after AR-D2 withheld 'definitions'
 -- Chapter B «Pola Bilangan» (PB-1, PB-2), v1 and v2, in its own release, so its small cell cannot hold back chapter A's
 -- school rows:
---   8P   2 learners on v1 + 2 on v2 = 4      → MIXED BELOW the minimum: a plain dash and the existing «n of m» words
+--   8W   2 learners on v1 + 2 on v2 = 4      → MIXED BELOW the minimum: a plain dash and the existing «n of m» words
 --                                              only; nothing anywhere says «more than one test» (the precedence)
--- Teachers: ard2.guru8n (8N's class report: the mixed topic), ard2.guru8p (8P's: the small mixed topic). Author
+-- Teachers (each class evidence page /mengajar/[kelas]/bukti has its reader): ard2.guru8s, ard2.guru8t, ard2.guru8u,
+-- ard2.guru8v (8V's class report: the mixed topic), ard2.guru8w (8W's: the small mixed topic). Author
 -- w18.guru, reviewer w18.kaprodi, admin w14.admin (W18's and W14's staff).
 -- Captures labelled «keadaan fiksasi: kisi kelas x topik dengan dua versi, tes campuran dan kode ganda (sintetis)».
 -- STATED LIMITS (for BACA.txt): every sitting is finished at load time, so every date is the load day (the local-day
@@ -39,13 +40,13 @@ do $$ begin perform set_config('app.seed_intent', 'synthetic', true); end $$;
 do $$
 declare
   kls text; k uuid; i int; nama text[] := array[
-    'Agus Wicaksono','Bella Anggraini','Cahyo Nugroho','Dewi Lestari','Eko Prasetya',          -- 8K
-    'Fajar Ramadhani','Gita Permatasari','Hendra Gunawan','Indah Puspita','Joko Santoso',      -- 8L
-    'Kartika Sari','Lukman Hakim','Maya Safitri','Nanda Pratiwi','Oki Setiawan',               -- 8M
-    'Putri Handayani','Qori Amalia','Reza Firmansyah','Sari Wulandari','Taufik Hidayat','Umi Kalsum', -- 8N
-    'Vina Oktaviani','Wahyu Saputra','Yusuf Maulana','Zahra Nabila'];                         -- 8P (4) + spare
+    'Agus Wicaksono','Bella Anggraini','Cahyo Nugroho','Dewi Lestari','Eko Prasetya',          -- 8S
+    'Fajar Ramadhani','Gita Permatasari','Hendra Gunawan','Indah Puspita','Joko Santoso',      -- 8T
+    'Kartika Sari','Lukman Hakim','Maya Safitri','Nanda Pratiwi','Oki Setiawan',               -- 8U
+    'Putri Handayani','Qori Amalia','Reza Firmansyah','Sari Wulandari','Taufik Hidayat','Umi Kalsum', -- 8V
+    'Vina Oktaviani','Wahyu Saputra','Yusuf Maulana','Zahra Nabila'];                         -- 8W (4) + spare
   kelas_dari int[] := array[1,1,1,1,1, 2,2,2,2,2, 3,3,3,3,3, 4,4,4,4,4,4, 5,5,5,5];
-  kelas_nama text[] := array['8K','8L','8M','8N','8P'];
+  kelas_nama text[] := array['8S','8T','8U','8V','8W'];
   a jsonb; b jsonb; a8 jsonb; aa uuid; la uuid; m text;
   -- each learner's wrong answers on chapter A's Uji Penguasaan (so the cells differ, and a mix is not an average by luck)
   salah_a text[][] := array[
@@ -77,8 +78,11 @@ begin
     insert into public.classes (node_id, subject, status) values (k, 'Matematika', 'ACTIVE');
     perform dunia.simpan('ard2.kelas' || lower(kls), k::text);
   end loop;
-  perform dunia.staf('ard2.guru8n', 'guru8n.bootstrap-dunia@dunia.pintar.test', 'Sintetis-BootGuru8N-61!', 'Rina Kusumawati', 'EDUCATOR', dunia.ambil('ard2.kelas8n')::uuid);
-  perform dunia.staf('ard2.guru8p', 'guru8p.bootstrap-dunia@dunia.pintar.test', 'Sintetis-BootGuru8P-62!', 'Teguh Wibisono', 'EDUCATOR', dunia.ambil('ard2.kelas8p')::uuid);
+  perform dunia.staf('ard2.guru8v', 'guru8v.bootstrap-dunia@dunia.pintar.test', 'Sintetis-BootGuru8V-61!', 'Rina Kusumawati', 'EDUCATOR', dunia.ambil('ard2.kelas8v')::uuid);
+  perform dunia.staf('ard2.guru8w', 'guru8w.bootstrap-dunia@dunia.pintar.test', 'Sintetis-BootGuru8W-62!', 'Teguh Wibisono', 'EDUCATOR', dunia.ambil('ard2.kelas8w')::uuid);
+  perform dunia.staf('ard2.guru8s', 'guru8s.bootstrap-dunia@dunia.pintar.test', 'Sintetis-BootGuru8S-63!', 'Sri Rahayu', 'EDUCATOR', dunia.ambil('ard2.kelas8s')::uuid);
+  perform dunia.staf('ard2.guru8t', 'guru8t.bootstrap-dunia@dunia.pintar.test', 'Sintetis-BootGuru8T-64!', 'Bayu Aji', 'EDUCATOR', dunia.ambil('ard2.kelas8t')::uuid);
+  perform dunia.staf('ard2.guru8u', 'guru8u.bootstrap-dunia@dunia.pintar.test', 'Sintetis-BootGuru8U-65!', 'Lina Marlina', 'EDUCATOR', dunia.ambil('ard2.kelas8u')::uuid);
 
   -- the learners (synthetic names; emails on the world's own test domain)
   for i in 1 .. 25 loop
@@ -87,10 +91,10 @@ begin
                               array['ard2.ang', 'ard2.kelas' || lower(kelas_nama[kelas_dari[i]])], 'w14.admin', true);
   end loop;
 
-  -- Chapter A: written by 8A's teacher (an author of the school), reviewed by the head of department, given to 8K
+  -- Chapter A: written by W18's teacher (w18.guru), reviewed by W18's head of department, given to 8S
   a := dunia.bab($j${
  "sekolah": "boot.sekolah",
- "kelas": "ard2.kelas8k",
+ "kelas": "ard2.kelas8s",
  "ta": "boot.ta",
  "penulis": "w18.guru",
  "peninjau": "w18.kaprodi",
@@ -593,15 +597,15 @@ begin
  "simpan": "ard2.bab_a"
 }$j$::jsonb);
 
-  -- the same chapter given to 8L (on v2), 8M (on the module test) and 8N (on v1, and a second Uji Penguasaan on v2),
+  -- the same chapter given to 8T (on v2), 8U (on the module test) and 8V (on v1, and a second Uji Penguasaan on v2),
   -- by the school admin, as dunia.berikan gives a chapter
-  perform dunia.berikan(a || jsonb_build_object('def_up', a -> 'lain' ->> 'v2'), 'ard2.kelas8l', 'w14.admin', 'ard2.bab_a8l');
-  perform dunia.berikan(a || jsonb_build_object('def_up', a -> 'lain' ->> 'mod'), 'ard2.kelas8m', 'w14.admin', 'ard2.bab_a8m');
-  a8 := dunia.berikan(a, 'ard2.kelas8n', 'w14.admin', 'ard2.bab_a8n');
+  perform dunia.berikan(a || jsonb_build_object('def_up', a -> 'lain' ->> 'v2'), 'ard2.kelas8t', 'w14.admin', 'ard2.bab_a8t');
+  perform dunia.berikan(a || jsonb_build_object('def_up', a -> 'lain' ->> 'mod'), 'ard2.kelas8u', 'w14.admin', 'ard2.bab_a8u');
+  a8 := dunia.berikan(a, 'ard2.kelas8v', 'w14.admin', 'ard2.bab_a8v');
   perform dunia.sebagai('w14.admin');
   insert into public.assessment_assignments (institution_id, assessment_definition_id, learning_assignment_id, node_id,
     academic_period_id, opens_at, closes_at, assigned_by_person_id, assigned_at)
-  values (dunia.ambil('boot.sekolah')::uuid, (a -> 'lain' ->> 'v2')::uuid, (a8 ->> 'tugas')::uuid, dunia.ambil('ard2.kelas8n')::uuid,
+  values (dunia.ambil('boot.sekolah')::uuid, (a -> 'lain' ->> 'v2')::uuid, (a8 ->> 'tugas')::uuid, dunia.ambil('ard2.kelas8v')::uuid,
           dunia.ambil('boot.ta')::uuid, now() - interval '1 day', now() + interval '180 days',
           ((dunia.ambil('w14.admin'))::jsonb ->> 'person')::uuid, now())
   returning id into aa;
@@ -609,14 +613,14 @@ begin
     update public.assessment_assignments set status = m::public.assessment_assignment_status where id = aa;
   end loop;
   perform dunia.sebagai(null);
-  perform dunia.simpan('ard2.up8n_v2', aa::text);
+  perform dunia.simpan('ard2.up8v_v2', aa::text);
 
   -- the sittings: each learner sits the Pemetaan Awal first, then their class's Uji Penguasaan
   for i in 1 .. 21 loop
     m := 'ard2.m' || lpad(i::text, 2, '0');
     b := case kelas_dari[i] when 1 then a
-                            when 2 then dunia.ambil('ard2.bab_a8l')::jsonb
-                            when 3 then dunia.ambil('ard2.bab_a8m')::jsonb
+                            when 2 then dunia.ambil('ard2.bab_a8t')::jsonb
+                            when 3 then dunia.ambil('ard2.bab_a8u')::jsonb
                             else a8 end;
     perform dunia.duduk(m, (b ->> 'pa')::uuid);
     select array_agg(stem ->> x) into sal from unnest(salah_a[i:i]) x where x <> '-';
@@ -624,10 +628,10 @@ begin
     perform dunia.simpan(m || '.sesi', s::text);
   end loop;
 
-  -- Chapter B, in its own release: given to 8P, on v1 and v2 (two learners each)
+  -- Chapter B, in its own release: given to 8W, on v1 and v2 (two learners each)
   b := dunia.bab($j${
  "sekolah": "boot.sekolah",
- "kelas": "ard2.kelas8p",
+ "kelas": "ard2.kelas8w",
  "ta": "boot.ta",
  "penulis": "w18.guru",
  "peninjau": "w18.kaprodi",
@@ -882,7 +886,7 @@ begin
   perform dunia.sebagai('w14.admin');
   insert into public.assessment_assignments (institution_id, assessment_definition_id, learning_assignment_id, node_id,
     academic_period_id, opens_at, closes_at, assigned_by_person_id, assigned_at)
-  values (dunia.ambil('boot.sekolah')::uuid, (b -> 'lain' ->> 'v2')::uuid, (b ->> 'tugas')::uuid, dunia.ambil('ard2.kelas8p')::uuid,
+  values (dunia.ambil('boot.sekolah')::uuid, (b -> 'lain' ->> 'v2')::uuid, (b ->> 'tugas')::uuid, dunia.ambil('ard2.kelas8w')::uuid,
           dunia.ambil('boot.ta')::uuid, now() - interval '1 day', now() + interval '180 days',
           ((dunia.ambil('w14.admin'))::jsonb ->> 'person')::uuid, now())
   returning id into aa;
@@ -890,7 +894,7 @@ begin
     update public.assessment_assignments set status = m::public.assessment_assignment_status where id = aa;
   end loop;
   perform dunia.sebagai(null);
-  perform dunia.simpan('ard2.up8p_v2', aa::text);
+  perform dunia.simpan('ard2.up8w_v2', aa::text);
   for i in 22 .. 25 loop
     m := 'ard2.m' || lpad(i::text, 2, '0');
     perform dunia.duduk(m, (b ->> 'pa')::uuid);
@@ -900,7 +904,7 @@ begin
   end loop;
 
   -- THE PRECONDITIONS, against what the product recorded (a world that cannot show the fault fails here)
-  declare want text := '8K:5:1:{1} 8L:5:1:{2} 8M:5:1:{1} 8N:6:2:{1,2} 8P:4:2:{1,2}'; got text;
+  declare want text := '8S:5:1:{1} 8T:5:1:{2} 8U:5:1:{1} 8V:6:2:{1,2} 8W:4:2:{1,2}'; got text;
   begin
     select string_agg(x.kelas || ':' || x.n || ':' || x.defs || ':' || x.vers::text, ' ' order by x.kelas) into got
       from (select replace(o.name, ' (dunia)', '') as kelas, count(distinct s.person_id) as n, count(distinct s.assessment_definition_id) as defs,
@@ -921,19 +925,19 @@ begin
     raise exception 'ARD2-kisi: precondition: chapter A does not hold three Uji Penguasaan definitions';
   end if;
   -- what the GRID counts (metric_evaluate as the head of school; keys that exist before and after AR-D2): each class's
-  -- KL-1 cell holds the learners stated, 8P reads 4 (below the class minimum, no cells), KL-3 reaches every chapter-A class, and the school's KL-1
+  -- KL-1 cell holds the learners stated, 8W reads 4 (below the class minimum, no cells), KL-3 reaches every chapter-A class, and the school's KL-1
   -- row holds all 21 (so on a head before AR-D2 it shows a pooled figure over three definitions)
-  declare d jsonb; want text := '8K:5 8L:5 8M:5 8N:6 8P:have4'; got text := ''; kls text; c text;
+  declare d jsonb; want text := '8S:5 8T:5 8U:5 8V:6 8W:have4'; got text := ''; kls text; c text;
   begin
     perform dunia.sebagai('w18.dekan');
-    foreach kls in array array['8K','8L','8M','8N','8P'] loop
-      c := case kls when '8P' then 'PB-1' else 'KL-1' end;
+    foreach kls in array array['8S','8T','8U','8V','8W'] loop
+      c := case kls when '8W' then 'PB-1' else 'KL-1' end;
       d := public.metric_evaluate('class.topic_mastery', dunia.ambil('ard2.kelas' || lower(kls))::uuid, dunia.ambil('boot.sekolah')::uuid);
-      -- 8P (4 learners) is below the class minimum: the envelope carries no cells, only «have» of «needed»
+      -- 8W (4 learners) is below the class minimum: the envelope carries no cells, only «have» of «needed»
       got := got || case when got = '' then '' else ' ' end || kls || ':'
              || coalesce((select e ->> 'learners' from jsonb_array_elements(d -> 'value') e where e ->> 'code' = c limit 1),
                          case when d ->> 'status' = 'below_minimum' then 'have' || (d ->> 'have') end, 'none');
-      if kls <> '8P' and not jsonb_path_exists(d, '$.value[*] ? (@.code == "KL-3")') then
+      if kls <> '8W' and not jsonb_path_exists(d, '$.value[*] ? (@.code == "KL-3")') then
         raise exception 'ARD2-kisi: precondition: KL-3 does not reach %''s grid cells', kls;
       end if;
     end loop;
@@ -946,5 +950,5 @@ begin
     end if;
     perform dunia.sebagai(null);
   end;
-  raise notice 'dunia: ARD2-kisi (8K v1, 8L v2, 8M module test, 8N mixed 3+3, 8P mixed 2+2; KL-3 on two objectives)';
+  raise notice 'dunia: ARD2-kisi (8S v1, 8T v2, 8U module test, 8V mixed 3+3, 8W mixed 2+2; KL-3 on two objectives)';
 end $$;
