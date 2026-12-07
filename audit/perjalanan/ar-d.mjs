@@ -91,6 +91,12 @@ const TAK_ADA_STUDIO = /Tidak ada yang menunggu tindakan Anda di Studio|Nothing 
 const LAYAK = /^(Layak dikerjakan lebih dulu|Worth doing first)$/i;
 const SIAPA = /^\/mengajar\/[0-9a-f-]{36}\/siapa\?penugasan=[0-9a-f-]{36}$/;
 const MENGUSULKAN = /PINTAR mengusulkan, manusia memutuskan|PINTAR proposes, people decide/i;
+const TUJUAN = {
+  lepas: /^\/mengajar#berjalan$/, lanjut: /^\/mengajar#berjalan$/,
+  ulang: /^\/pimpinan\?kesempatan=buka#kesempatan$|^\/konfigurasi\/kesempatan/, keputusan: /^\/pimpinan#pin-antre$/,
+  koreksi: /^\/studio\/tinjau$/, integritas: /^\/studio\/integritas$/,
+};
+const ADA_ID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 const BELUM_TERSEDIA = /Halaman ini belum tersedia untuk akun Anda|not available for your account/i;
 const HITUNG = /\b(\d+|Satu|One) (keputusan menunggu Anda|decisions? (are|is) waiting for you)/i;
 const BERJALAN = /^(Sedang berjalan|Currently open|Yang sedang berjalan di kelas ini|Open in this class right now)$/i;
@@ -497,12 +503,6 @@ async function bentuk(j) {
  *   koreksi → /studio/tinjau; integritas → /studio/integritas (only for a reader with that Studio tab).
  * Every caller in these fixtures can open its targets, so every row must be a link.
  */
-const TUJUAN = {
-  lepas: /^\/mengajar#berjalan$/, lanjut: /^\/mengajar#berjalan$/,
-  ulang: /^\/pimpinan\?kesempatan=buka#kesempatan$|^\/konfigurasi\/kesempatan/, keputusan: /^\/pimpinan#pin-antre$/,
-  koreksi: /^\/studio\/tinjau$/, integritas: /^\/studio\/integritas$/,
-};
-const ADA_ID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 async function rute(j, P, id, jalur, g) {
   if (!g?.ada) { P.nyatakan(id, jalur, false, { sebab: "no «Menunggu Anda» block on the page" }); return; }
   const hasil = [];
