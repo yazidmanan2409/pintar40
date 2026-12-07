@@ -2259,3 +2259,15 @@ Full pace resumes on the owner's morning.
   - Scope is unchanged.
 - **The team's replies (due 19:45Z)** change §2a only if they show a missed dependency or a shared root cause. Any change is recorded here.
 - **Starts:** E1 follows AR-D3's merge.
+
+### 7 Dec 18:46Z: Misconceptions NOT A DEFECT (named mechanism); Mailpit run: one infrastructure re-run
+
+- **Misconceptions** (Sharon, f2d55857): **NOT A DEFECT**, by a named mechanism.
+  - The chain: calc_class_misconceptions reads scoped_service_cohort_misconceptions, which reads service_cohort_misconceptions, which joins academic_responses, which reads official_responses. official_responses filters effective_evidence_class = 'OFFICIAL'.
+  - ARD3-M01 is kept as the plant. The same mechanism makes the item figures official-only; whether one item can sit in two definitions remains unverified.
+  - teacher_question_evidence: NOT A DEFECT, by code reading only; no second creation path was searched.
+- **Mailpit journeys 47881453625: cancelled by job B's 60-minute timeout.**
+  - «Install the browser» took 28 min, against 47–50 s on today's other runs; the walk was cut off at 29 of its usual ~32 min.
+  - Job A (the crawl, which carries the change): success.
+  - **One infrastructure re-run** on the same sha: 47894084834. It is not counted as a defect.
+- **Main ci on d6f754e4** (#59's merge): 47892753619, running.
