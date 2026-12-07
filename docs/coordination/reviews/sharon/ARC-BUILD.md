@@ -1414,6 +1414,11 @@ select p.proname,
 - **Remaining before staging:** (1) **my promotion verdict needs one more API reading on the merge commit:** ci green on it, and `staging · database and sign-in` green on the merge. (2) **At the frozen head, I recompute the shas of 319, 320, 321 and 322.** (3) Bob runs the checklist's step 0 and the BEFORE reads. (4) The merge is the owner's.
 - *Could reasonably have been anticipated:* nothing new in this section.
 
+## Freeze walk on 1cc17a7a (audit-79-world 689f70bc) read (2026-12-07 ~01:40Z)
+- **Z-UX's report:** J3 with AR-C, 24 assertions green; J4 with AR-C, 18 green; L-166 L1 to L6, 45 green, **now including L5 and L6 on 1cc17a7a** (stale «Atur»; stale queue, setuju and tolak: the exact passed-in-force sentence, no request added, no decision recorded). Each part's gate read READY on the stamped 1cc17a7a build with migration 20270128190000. A first attempt at 00:31:43Z is VOID (Docker down before any step), and is not counted.
+- **Status:** a local run, so the builder's word. I accept it as **supplementary evidence only.** It closes my earlier gap that L5 and L6 ran on 089831a8: they are now also seen on the frozen head.
+- **My counted freeze verification stands on the API runs (ci 47721509674, journeys 47721527993),** unchanged. No product red.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
