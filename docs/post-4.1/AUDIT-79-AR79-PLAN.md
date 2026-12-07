@@ -288,7 +288,7 @@ The 24 units are not a target. Each batch carries **one root cause, one rectific
 | E4c | certificate review with no result-in-force rule (#7; L-67) | E4c |
 | E5 | transfer: one helper, the receiver learns only whether (#5, #6, L-38; kept whole) | E4c + E5 |
 
-E2b runs only if E2a's first red test shows the finding columns are open; if Sharon reads them as part of her E2 binding, they stay in E2a. F, G and H units are cut the same way when their maps are written.
+E2a/E2b (Sharon 21:59Z): E2a's first red test decides. As the course's own author, clear or downgrade an ERROR finding through the data API, then call approve and publish directly. If either is accepted, the hole is inside her binding and is fixed in E2a (`enforce_finding_write`: an author cannot acknowledge or downgrade an ERROR). If both refuse because the check regenerates its findings, the column grants become E2b (hardening, after E2a). Default until the test runs: E2a. The direct UPDATE of `courses.status` is E2a. F, G and H units are cut the same way when their maps are written.
 
 ## 3 · Not built in AR-79, named for the closure report
 
