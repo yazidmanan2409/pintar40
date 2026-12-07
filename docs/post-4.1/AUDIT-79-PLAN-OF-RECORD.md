@@ -1237,3 +1237,11 @@ In the owner's words, this is «the completion of AR-D2's existing purpose, not 
   - berlaku_murid_kelas execute: service_role true (319-S1, revoked by this migration), authenticated true.
 - Step 0: no closure backfill in this migration; not applicable.
 - Remaining before «settled»: Z-UX's full re-walk of 608d9389, then Daisy's acceptance of M4 on screen.
+
+### 7 Dec 05:36Z: Owner on the coordination weakness and Z-UX's independence
+
+- **Message latency** (instructions reaching a session 30–40 minutes late, because a session wakes only on a message) is named by the owner as the bigger operational weakness, to be addressed independently of AR-D.
+  - Immediate guard, asked of Z-UX at 05:34Z: each acceptance walk records the remote head before and after, and prints STALE, not ACCEPTED, if the head differs from the requested sha or moves.
+  - Wider fix: added to the rationalisation backlog. Every instruction names the exact sha it applies to; each session checks the branch head before acting on any instruction about a branch; and messages are cheaper to consolidate, sent as fewer, complete ones.
+- **Z-UX's independence is kept** (owner): his job is to establish whether the product deserves a green result, not to help the builder obtain one.
+- No scope changes.
