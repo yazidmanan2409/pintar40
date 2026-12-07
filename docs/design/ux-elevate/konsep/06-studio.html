@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Konsep · Studio · meninjau paket</title>
+<link rel="stylesheet" href="pintar.css">
+<style>
+body { width: 1840px; }
+.dua { display: grid; grid-template-columns: 1440px 1fr; gap: 36px; align-items: start; }
+.layar { border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; background: var(--paper); display: grid; grid-template-columns: 216px 1fr; box-shadow: 0 24px 48px -30px rgba(7,80,86,.35); }
+.sisi { border-right: 1px solid var(--rule); padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; }
+.sisi .merek { padding: 2px 8px 18px; }
+.sisi .konteks { background: #F0EFEA; border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--ink-2); margin-bottom: 8px; } .sisi .konteks b { display: block; color: var(--ink); font-size: 13px; }
+.sisi a { padding: 9px 12px; border-radius: 10px; font-weight: 600; font-size: 14px; color: var(--ink-2); } .sisi a.aktif { background: var(--tint); color: var(--teal); font-weight: 700; }
+.sisi .kaki { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 2px; } .sisi .kaki a { font-size: 13px; padding: 7px 12px; }
+.utama { padding: 30px 40px 36px; }
+.remah { font-size: 12.5px; color: var(--ink-3); }
+.kepala { display: grid; grid-template-columns: 1fr 340px; gap: 44px; margin-top: 18px; align-items: start; }
+.kalimat { font-size: 38px; max-width: 22ch; margin-top: 8px; }
+/* 7-stage path, horizontal: same component as the learner path */
+.jalur7 { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 26px; }
+.jalur7 div { position: relative; padding-top: 34px; font-size: 12.5px; color: var(--ink-3); font-weight: 600; padding-right: 8px; }
+.jalur7 div::before { content: ""; position: absolute; top: 12px; left: 0; right: 0; height: 2px; background: var(--rule); }
+.jalur7 div.l::before { background: var(--teal); }
+.jalur7 div i { position: absolute; top: 2px; left: 0; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--rule); background: var(--paper); z-index: 1; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; color: var(--ink-3); }
+.jalur7 div.l i { background: var(--teal); border-color: var(--teal); color: #fff; } .jalur7 div.l { color: var(--ink-2); }
+.jalur7 div.k i { border-color: var(--teal); color: var(--teal); box-shadow: 0 0 0 5px var(--tint); } .jalur7 div.k { color: var(--ink); font-weight: 800; }
+.jalur7 div small { display: block; font-weight: 500; color: var(--ink-3); font-size: 11.5px; }
+.giliran { background: var(--teal); color: #fff; border-radius: 16px; padding: 18px 20px; } .giliran .label { color: #BFE0DC; } .giliran h3 { font-size: 17px; font-weight: 800; margin: 5px 0 5px; line-height: 1.25; } .giliran p { font-size: 13px; color: #D8ECE9; } .giliran .tombol { display: flex; gap: 8px; margin-top: 12px; } .giliran .btn { background: #fff; color: var(--teal); } .giliran .btn.sekunder { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+.badan { display: grid; grid-template-columns: 250px 1fr; gap: 28px; margin-top: 30px; }
+.daftar .label { margin-bottom: 8px; }
+.pel { margin-bottom: 14px; } .pel b { display: block; font-size: 13px; margin-bottom: 6px; }
+.soal-k { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.soal-k span { height: 30px; border-radius: 7px; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: #fff; border: 1px solid var(--rule); color: var(--ink-2); }
+.soal-k span.s { background: var(--teal); color: #fff; border-color: var(--teal); } .soal-k span.c { box-shadow: 0 0 0 2px var(--warm) inset; color: var(--warm); border-color: transparent; } .soal-k span.kini { background: #fff; color: var(--warm); box-shadow: 0 0 0 2px var(--warm) inset, 0 0 0 4px var(--tint); }
+.leg { font-size: 11.5px; color: var(--ink-2); display: grid; gap: 4px; margin-top: 8px; } .leg span { display: flex; gap: 6px; align-items: center; } .leg i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.soal { padding: 22px 24px; }
+.soal .atas-s { display: flex; justify-content: space-between; align-items: center; } .soal .atas-s .label { font-size: 10.5px; }
+.soal h2 { font-size: 21px; font-weight: 800; letter-spacing: -.01em; margin: 10px 0 16px; }
+.opsi { display: grid; grid-template-columns: 34px 1fr 1fr; gap: 14px; align-items: start; padding: 12px 0; border-top: 1px solid var(--rule); }
+.opsi .h { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; border: 1.5px solid var(--rule); color: var(--ink-2); }
+.opsi.kunci .h { background: var(--teal); color: #fff; border-color: var(--teal); }
+.opsi .t b { font-size: 16px; display: block; } .opsi .t small { color: var(--ink-2); font-size: 12.5px; }
+.opsi .pk { font-size: 12.5px; color: var(--ink-2); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: var(--warm-tint); color: var(--warm); font-weight: 700; font-size: 11.5px; } .chip.k { background: var(--tint); color: var(--teal); }
+.cat { margin-top: 6px; display: flex; gap: 6px; align-items: flex-start; font-size: 12.5px; } .cat b { color: var(--ink); } .cat .ct { background: #FFFDFA; border: 1px solid var(--warm-tint); border-radius: 10px; padding: 8px 10px; color: var(--ink-2); }
+.tulis { color: var(--teal); font-weight: 700; font-size: 12.5px; }
+.cakupan { margin-top: 18px; padding: 16px 18px; }
+.cak { display: grid; grid-template-columns: 220px 1fr 40px; gap: 12px; align-items: center; padding: 7px 0; font-size: 13px; }
+.cak .dt { display: flex; gap: 4px; } .cak .dt i { width: 12px; height: 12px; border-radius: 3px; background: var(--teal); } .cak .dt i.o { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.catatan-kolom { display: grid; gap: 20px; padding-top: 6px; } .catatan-kolom .catatan { max-width: none; }
+.kolofon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 2px solid var(--teal); padding-top: 16px; margin-top: 26px; font-size: 12.5px; color: var(--ink-2); } .kolofon b { display: block; color: var(--teal); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="papan">
+  <header>
+    <div><div class="label teal">Konsep 06 · Studio · peninjau · desktop</div><h1>Kecerdasan PINTAR, terlihat di tempat ia dibuat</h1></div>
+    <p>Halaman paket di Studio sudah paling «cerdas» di PINTAR: setiap pilihan jawaban membawa alasannya dan pemahaman keliru yang ditandainya. Konsep ini tidak menambah apa pun. Ia memakai cangkang dan komponen yang sama dengan Mengajar, dan menaruh giliran peninjau di depan. Data rekaan.</p>
+  </header>
+
+  <div class="dua">
+    <div class="layar">
+      <aside class="sisi">
+        <div class="merek">PINTAR</div>
+        <div class="konteks">Studio<b>SMP Tunas Karya</b></div>
+        <a>Pimpinan</a><a class="aktif">Studio</a>
+        <div class="kaki"><a>Bantuan</a><a>Laporkan masalah</a><a>ID · EN</a><a>Lestari Handayani ▾</a><a>Keluar</a></div>
+      </aside>
+      <main class="utama">
+        <div class="remah">← Antrean tinjauan / Matematika · SMP · Kelas 8</div>
+        <div class="kepala">
+          <div>
+            <div class="label teal">Paket · menunggu tinjauan Anda</div>
+            <h1 class="kalimat">Persamaan Linear Satu Variabel</h1>
+            <div class="dasar" style="margin-top:12px"><span><b>Disusun</b> Dimas Saputra · diajukan Senin, 7 Des 2026, 08.40 WIB · 12 soal dalam 3 pelajaran · versi 1.0.0</span></div>
+          </div>
+          <div class="giliran">
+            <div class="label">Giliran Anda</div>
+            <h3>Setujui isi, atau kembalikan dengan catatan</h3>
+            <p>Anda peninjau kedua, bukan penyusun paket. 10 dari 12 soal sudah Anda buka; 1 soal punya catatan Anda.</p>
+            <div class="tombol"><span class="btn kecil">Setujui isi</span><span class="btn kecil sekunder">Kembalikan</span></div>
+          </div>
+        </div>
+
+        <div class="jalur7">
+          <div class="l"><i>✓</i>Susun isi</div>
+          <div class="l"><i>✓</i>Periksa isi</div>
+          <div class="l"><i>✓</i>Ajukan untuk ditinjau</div>
+          <div class="k"><i>4</i>Setujui isi<small>peninjau</small></div>
+          <div><i>5</i>Buat terbitan<small>admin sekolah</small></div>
+          <div><i>6</i>Kunci terbitan</div>
+          <div><i>7</i>Terbitkan</div>
+        </div>
+
+        <div class="badan">
+          <div class="daftar">
+            <div class="label">Soal</div>
+            <div class="pel"><b>Kalimat Terbuka dan Persamaan</b><div class="soal-k"><span class="s">1</span><span class="kini">2</span><span class="s">3</span><span class="s">4</span></div></div>
+            <div class="pel"><b>Menyelesaikan Persamaan</b><div class="soal-k"><span class="s">5</span><span class="s">6</span><span class="s">7</span><span class="s">8</span><span class="s">9</span></div></div>
+            <div class="pel"><b>Persamaan dalam Soal Cerita</b><div class="soal-k"><span class="s">10</span><span>11</span><span>12</span></div></div>
+            <div class="leg"><span><i style="background:var(--teal)"></i>sudah Anda buka</span><span><i style="box-shadow:inset 0 0 0 2px var(--warm)"></i>ada catatan Anda</span><span><i style="border:1px solid var(--rule);background:#fff"></i>belum dibuka</span></div>
+            <div class="kartu cakupan" style="padding:14px 14px">
+              <div class="label" style="margin-bottom:6px">Soal per tujuan</div>
+              <div style="font-size:12.5px;display:grid;gap:8px">
+                <div><b style="display:block">Mengenali persamaan</b><span class="cak" style="display:flex;gap:4px;padding:3px 0"><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i></span></div>
+                <div><b style="display:block">Menyelesaikan persamaan</b><span style="display:flex;gap:4px;padding:3px 0"><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i></span></div>
+                <div><b style="display:block">Soal cerita</b><span style="display:flex;gap:4px;padding:3px 0"><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="kartu soal">
+              <div class="atas-s"><span class="label">Soal 2 dari 12 · Uji Penguasaan · mudah · Mengenali persamaan</span><span class="tautan" style="font-size:12.5px">Lihat seperti murid</span></div>
+              <h2>Pada persamaan 3x − 2 = 10, manakah variabelnya?</h2>
+              <div class="opsi"><span class="h">A</span><span class="t"><b>3</b><small>Alasan: itu koefisien.</small></span><span class="pk"><span class="chip">Variabel dianggap angka tetap · CDK-VAR</span></span></div>
+              <div class="opsi kunci"><span class="h">B</span><span class="t"><b>x</b><small>Alasan: huruf yang mewakili bilangan yang dicari.</small></span><span class="pk"><span class="chip k">Kunci</span></span></div>
+              <div class="opsi"><span class="h">C</span><span class="t"><b>10</b><small>Alasan: itu konstanta.</small></span><span class="pk"><span class="chip">Variabel dianggap angka tetap · CDK-VAR</span>
+                <div class="cat"><span class="ct"><b>Catatan Anda:</b> C dan D menandai pemahaman keliru yang sama dengan A. Apakah 10 lebih tepat sebagai «hasil dianggap variabel»?</span></div></span></div>
+              <div class="opsi"><span class="h">D</span><span class="t"><b>−2</b><small>Alasan: itu konstanta.</small></span><span class="pk"><span class="chip">Variabel dianggap angka tetap · CDK-VAR</span><div style="margin-top:6px"><span class="tulis">+ Tulis catatan</span></div></span></div>
+              <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:12.5px;color:var(--ink-2)"><span>Riwayat soal · 1 versi</span><span><span class="btn kecil sekunder">← Soal 1</span> <span class="btn kecil">Soal 3 →</span></span></div>
+            </div>
+            <div class="kolofon">
+              <div><b>Hanya untuk Studio</b>Kunci dan alasan hanya terlihat oleh staf Studio sekolah ini. Murid tidak pernah melihatnya.</div>
+              <div><b>Catatan peninjau</b>Tentang cara berpikir murid, tanpa nama atau data murid. Tidak mengubah soal atau nilai.</div>
+              <div><b>Siapa mengambil langkah</b>Tombol hanya muncul untuk orang yang boleh mengambil langkah itu.</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="catatan-kolom">
+      <p class="catatan"><span class="nomor">1</span><b>Cangkang yang sama dengan Mengajar.</b> Hari ini Studio punya tata letak sendiri (tab, lebar penuh, tanpa remah). Di sini: sisi kiri, remah, label, judul, baris dasar, kartu giliran. Pindah peran tidak terasa pindah produk.</p>
+      <p class="catatan"><span class="nomor">2</span><b>Tujuh langkah menuju terbit, sebagai jalur.</b> Komponen yang sama dengan lima langkah murid dan tiga langkah persiapan sekolah. Langkah ini dan siapa yang mengambilnya diambil dari halaman yang sekarang.</p>
+      <p class="catatan"><span class="nomor">3</span><b>Kartu giliran = kartu keputusan.</b> «Giliran Anda» adalah blok yang sama dengan «Layak dikerjakan lebih dulu» dan «Menunggu Anda»: satu tindakan, dasarnya, dan bahwa manusia yang memutuskan.</p>
+      <p class="catatan"><span class="nomor">4</span><b>Pemahaman keliru terlihat sebagai label, bukan baris teks abu-abu.</b> Peninjau langsung melihat bila tiga pilihan menandai hal yang sama, dan di situlah pertanyaan tinjauan yang baik muncul.</p>
+      <p class="catatan"><span class="nomor">5</span><b>Kotak = satu soal, juga di sini.</b> Daftar soal dan «soal per tujuan» memakai kotak yang sama dengan hasil murid, sehingga peninjau melihat tujuan yang tipis soalnya.</p>
+      <p class="catatan"><span class="nomor">6</span><b>Perlu dicek:</b> «sudah Anda buka» per soal mungkin belum dicatat PINTAR hari ini. Bila tidak, kotak hanya menunjukkan «ada catatan». Tidak ada fitur baru demi gambar ini.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

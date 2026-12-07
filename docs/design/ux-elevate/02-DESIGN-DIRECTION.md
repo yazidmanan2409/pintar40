@@ -37,6 +37,7 @@ No other educational product I know makes "we cannot conclude this yet" a visibl
 | `PINTAR-02-guru-kelas.png` | One class page for a teacher on desktop: headline, one suggestion with its basis, where the class stands, which objectives need another look, what is running, what can be done. | Three pages («8A», «Lihat bukti», «Langkah berikutnya»), five equal buttons, a 560px column, policy sentences as openers. |
 | `PINTAR-04-pimpinan.png` | The head of school's first page: one sentence, the decisions waiting, «Kesiapan bukti» as the opening picture, and objectives per class as a coloured map. No names and no per-learner dots. | Three overlapping pages (leader home, school page, Ringkasan Sekolah) built from cards of sentences; the class × objective table as text. |
 | `PINTAR-05-admin-sekolah.png` | A new school's administrator: the existing «Persiapan sekolah» checklist as the first page, drawn as a numbered path with the current step opened (which classes are done, which are not) and one next step. The settings index becomes the six most used, each with what is waiting. | The checklist sitting on top of a 17-link settings index; six side menus; «Sistem & Konfigurasi» inside «Konfigurasi». |
+| `PINTAR-06-studio.png` | A reviewer in Studio: the same shell as Mengajar, the seven steps to publication as the shared path, «Giliran Anda» as the decision card, misconceptions shown as labels on each option. Nothing added to what the page holds today. | Studio's own layout (tabs, full width, no breadcrumb); the steps as a wrapped row of dots; misconceptions as grey lines of text. |
 | `PINTAR-03-guru-ponsel-cetak.png` | The same evidence on a phone (two screens) and on one composed A4 page with room to write. | A 3,600px phone page; a three-page printout that is the screen reflowed. |
 
 The learner's question screen is deliberately not redrawn. It is the best screen in the product.
@@ -72,6 +73,36 @@ The owner's observation: the same few pieces recur across every board, and they 
 | **Belum dapat disimpulkan** | How close the evidence is, and what is missing | One state instead of a card per figure; one dot per learner up to the threshold. Inside it, each withheld figure is named compactly by class and topic: what it is, how far, what will make it appear (Sharon). A figure the reader may not see never appears in it. On a leader's page a tiny class shows «belum cukup» without its number | — |
 | **Dasar dan batas** (basis line and limits) | What a claim rests on, and what it cannot say | One line under each finding; limits once, at the foot | — |
 
+## 6 · Does the grammar hold? A check across the six boards
+
+The owner's point (7 December): the lasting deliverable is not the mock-ups but the grammar that lets PINTAR grow without losing its identity, its educational integrity or its simplicity. So the test is whether six different experiences can be built from the same few pieces, and where they cannot.
+
+| Block | 01 Learner | 02 Teacher | 03 Phone and paper | 04 Leader | 05 Admin | 06 Studio |
+|---|---|---|---|---|---|---|
+| Shell (side or top bar, breadcrumb, label, title, basis line, foot) | ● phone | ● | ● | ● | ● | ● |
+| Headline written from the data | · | ● | ● | ● | ● | · |
+| Kartu keputusan (one action, its basis, the person decides) | · | ● | ● | ● «Menunggu Anda» | ● «Langkah berikutnya» | ● «Giliran Anda» |
+| Jalur (path of steps) | ● 5 steps | · | · | · | ● 3 steps | ● 7 steps |
+| Kotak (one square = one question) | ● result | · | · | · | · | ● list, per objective |
+| Partisipasi (one dot = one learner) | · | ● | ● | · | · | · |
+| Sebaran kelas | · | ● | ● | never | · | · |
+| Batang tujuan (0–100, black target line) | · | ● | ● | · | · | · |
+| Peta tujuan | · | · | · | ● | · | · |
+| Kesiapan bukti | · | · | · | ● | · | · |
+| Belum dapat disimpulkan | · | ● | ● | ● | · | · |
+| Dasar dan batas | ● | ● | ● | ● | ● | ● |
+
+**What the check shows**
+- **The shell, the decision card and the basis line appear on all six boards.** Those three carry most of the identity, and they need no data.
+- **The path is one component in three places,** with 5, 3 and 7 steps, vertical and horizontal.
+- **The evidence blocks belong to teachers and leaders.** The learner sees only the result and the squares, which matches ruling 74b (no mastery claim per objective to the learner).
+
+**Where the grammar does not yet hold: for Daisy and me to settle**
+1. **A filled square means two things.** On the learner's result, a filled square is a question answered correctly. In Studio, it is a question the reviewer has opened. Same shape, different meaning of fill. Either Studio's squares need their own state vocabulary (outline only, with a mark for "has a note"), or Studio uses a different shape.
+2. **Three one-off pieces.** The two pass conditions on the learner's result, the class tiles on the admin's path, and the misconception label in Studio. Each should become a named block or be removed.
+3. **The warm colour does two jobs.** In evidence it means "below target". In Studio it marks a reviewer's note, and on the admin board a class with no learners. The language sheet says warm is only for "needs attention". These last two may fit that rule, but it should be decided, not drifted into.
+4. **Wording of the blocks' own labels.** «Belum dapat disimpulkan» against «Belum cukup untuk menyimpulkan», «Layak dikerjakan lebih dulu», «Giliran Anda», «Menunggu Anda»: three names for the decision card in three places. One name, or one per role, is Daisy's call.
+
 ## After the owner's review of concept 04 (7 December)
 
 | Owner's point | Change |
@@ -106,6 +137,6 @@ The owner's observation: the same few pieces recur across every board, and they 
 
 ## Not yet done
 
-- Studio is assessed in part 1 but not redrawn. The certificate stays as it is.
+- No further boards are planned. The certificate stays as it is. The next work is refining the grammar with Daisy (§6).
 - Concept 04 (head of school) asks Sharon one question: may the class × objective map for a chosen chapter appear at school level with today's thresholds.
 - Widths below 390px and English were not drawn.
