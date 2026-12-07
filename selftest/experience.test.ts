@@ -2315,7 +2315,9 @@ export const experienceTests: SelfTest[] = [
       // (session_outcome gains keadaan; the words are in hle.ts, ARC-C5B2)
       // MOVED TO 322, AR-C L-166: no voluntary retake after a pass (20270128190000): no brand or copy change in the
       // migration (may_start_assessment, minta_percobaan and daftar_pengerjaan gain or read a pass check; no words)
-      c.expect(migrations.length === 322, `${migrations.length} migrations; the frozen baseline has 322`);
+      // MOVED TO 323, AR-D: waiting for you is one count of every decision a person owns (20270129100000): no brand or copy
+      // change in the migration (menunggu_saya returns counts; the words are in hle.ts, ARD-A01)
+      c.expect(migrations.length === 323, `${migrations.length} migrations; the frozen baseline has 323`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -4270,7 +4272,8 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 320, AR-C row 4's 20270128170000 is not a tour RPC (RESTATED, AR-C).
       // MOVED TO 321, AR-C row 5b's 20270128180000 is not a tour RPC (RESTATED, AR-C).
       // MOVED TO 322, AR-C L-166's 20270128190000 is not a tour RPC (RESTATED, AR-C).
-      c.expect(migs.length === 322, `${migs.length} migrations; the baseline has 322`);
+      // MOVED TO 323, AR-D's 20270129100000 is not a tour RPC (RESTATED, AR-D).
+      c.expect(migs.length === 323, `${migs.length} migrations; the baseline has 323`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";
@@ -13339,7 +13342,8 @@ export const experienceTests: SelfTest[] = [
       const c = new Checks();
       const baca = (...p: string[]) => code(readFileSync(join(repoRoot, ...p), "utf8"));
       const beranda = baca("src", "app", "studio", "page.tsx");
-      const kosongTugas = /rows\.length === 0 \? \(\s*<p className=\{card\}>\{s\("([\w.]+)"\)\}<\/p>/.exec(beranda)?.[1];
+      // RESTATED, AR-D (L-69): the line is said only when no correction or integrity observation waits for the reader either
+      const kosongTugas = /rows\.length === 0 \? \(\s*garisKosong\(tungguAnda, \["koreksi", "integritas"\]\) \? <p className=\{card\}>\{s\("([\w.]+)"\)\}<\/p>/.exec(beranda)?.[1];
       c.expect(kosongTugas === "studio.beranda.tak_ada_tugas", `Studio's home says «${kosongTugas ? t(kosongTugas as never, "staff") : "?"}» when no task waits, above its list of packages`);
       // RESTATED FOR W1.7 (Batch 3): the empty list is Batch 2's Empty state (Kosong, Daisy components/EmptyState), with the
       // same sentence; narrowed to a count's list, it also gives the way back to every package
@@ -13347,7 +13351,8 @@ export const experienceTests: SelfTest[] = [
       const paket = baca("src", "app", "studio", "paket", "[course]", "page.tsx");
       c.expect(/const terbitSiap = state\?\.surface_state === "READY" && terakhir\?\.status === "PUBLISHED";/.test(paket)
         && /terbitSiap \? s\("studio\.langkah\.terbit\.judul"\) : s\(`studio\.state\.\$\{state\.surface_state\}`/.test(paket)
-        && /terbitSiap \? s\("studio\.state\.explain\.TERBIT"\) : s\(`studio\.state\.explain\.\$\{state\.surface_state\}`/.test(paket),
+        // RESTATED, AR-D (L-83): in «Perlu tindakan» the head names the step between the published case and the rest
+        && /terbitSiap \? s\("studio\.state\.explain\.TERBIT"\)[\s\S]*?: s\(`studio\.state\.explain\.\$\{state\.surface_state\}`/.test(paket),
         "a published package with nothing to fix still reads «Siap · Paket ini siap diterbitkan»");
       for (const [k, harap] of [["studio.beranda.tak_ada_tugas", "Tidak ada yang menunggu tindakan Anda di Studio."] /* restored (owner decision 3): studio_home counts every step (20270110100000), so the approved line is true again */, ["studio.state.explain.TERBIT", "Paket ini sudah terbit. Guru dapat menyediakannya untuk kelas mereka."], ["studio.langkah.terbit.judul", "Terbit"]] as const) {
         c.expect(t(k as never, "staff") === harap && t(k as never, "staff", { locale: "en" }) !== harap, `the copy table's ${k} is not «${harap}» with its English`);

@@ -94,7 +94,7 @@ export const KASUS: Record<string, Kasus> = {
 function jalankan(nama: string, tanam = ""): Record<string, string> | string {
   const k = KASUS[nama];
   try {
-    const baca = k.baca.map(([p, _], i) => `select selftest.as_user(${lit(p)});
+    const baca = k.baca.map(([p], i) => `select selftest.as_user(${lit(p)});
 insert into t_hasil select ${i}, coalesce((select string_agg(m.jenis || '=' || m.n, ',' order by m.jenis) from public.menunggu_saya() m), '');`).join("\n");
     const out = psql(`begin;
 ${tanam}
@@ -237,6 +237,22 @@ rollback;`;
         c.expect(r === harap, `D-1: «${nama}»: menunggu_saya ${jenis} | daftar_pengerjaan rows = ${r}, expected ${harap}`);
       }
       return c.verdict("lepas and lanjut equal the rows daftar_pengerjaan lists the same teacher, in five cases");
+    },
+  },
+  {
+    // Sharon's 319-S1 (Low): migration 319 revoked berlaku_murid_kelas from public and anon only, so Supabase's default
+    // execute for service_role stayed. It fails closed, but the rule is explicit lockdown (ADR-0021): a client function
+    // is executable by authenticated alone. Red on main 2fb7a377, where service_role still holds it.
+    id: "ARD-D04",
+    requires: ["db"],
+    run: async () => {
+      const c = new Checks();
+      const fn = "public.berlaku_murid_kelas(uuid, uuid)";
+      const h = (rol: string) => { try { return psql(`select has_function_privilege('${rol}', '${fn}', 'execute')::text`); } catch (e) { return `!! ${(e as Error).message}`; } };
+      c.expect(h("service_role") === "false", `319-S1: service_role can execute berlaku_murid_kelas (${h("service_role")}); only authenticated may`);
+      c.expect(h("authenticated") === "true", `the teacher's read is still executable by authenticated (${h("authenticated")})`);
+      c.expect(h("anon") === "false", `anon can execute berlaku_murid_kelas (${h("anon")})`);
+      return c.verdict("berlaku_murid_kelas is executable by authenticated alone: service_role, anon and PUBLIC hold nothing (319-S1)");
     },
   },
 ];

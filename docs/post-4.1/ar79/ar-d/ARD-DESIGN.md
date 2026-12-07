@@ -111,3 +111,25 @@ The code is at claude/audit-79-world d50eb52e, audit/perjalanan/ar-d.mjs (fixtur
 - **The empty line:** while anything waits, none of «Tidak ada yang menunggu keputusan Anda», «Tidak ada keputusan yang menunggu Anda» or studio.beranda.tak_ada_tugas appears. With nothing waiting, exactly «Tidak ada yang menunggu keputusan Anda.».
 - **R-2:** each row under «Sedang berjalan» / «Yang sedang berjalan di kelas ini» says «dibuka X» and either «jadwal ditutup X» or «tanpa jadwal tutup». No date stands outside those labels. The row's title appears exactly once in main, so /mengajar's class card names no running assessment, as §4 has it.
 - **Hooks (agreed):** the block carries `data-menunggu`, and each row `data-menunggu-jenis="<jenis>"` with `data-n`. The harness reads them **as well as** the words, never instead of them.
+
+## 10 · As built (7 Dec), and what differs from the design
+
+**Hook name.** The contract above says `data-menunggu`; the audit builder's code reads `data-menunggu-anda` on the block (and `data-menunggu-jenis`, `data-n` on the rows). Built as the code reads it. ~~`data-menunggu`~~
+
+**One reading, one caller.** `menunggu_saya()` (migration 20270129100000) is the only reader; `src/lib/menunggu.ts` is its only caller, and ARD-A04 sweeps `src` for a second. A reading that failed is `null`, never an empty list, and the empty line is claimed only for a successful empty reading (`garisKosong`). A person is not told «nothing waits» because the database was unreachable.
+
+**Kind C (`ulang`) leaves out requests from passed learners (L-166, owner decision).** A learner who passed has no voluntary retake, so a request that has lapsed under 322 is not waiting for anyone. It is counted on `not lulus_berlaku(person, learning assignment)`, with a plant (`ard:ulang-lulus`). The requester and the learner are never counted for their own request (`ard:ulang-peminta`).
+
+**One deviation from D-2, flagged to Sharon.** `selftest/db/fable22.sql:463` pins that no function other than `konteks_*` and `sesi_akhiri_inti` reads the working context (D-127: the working context narrows presentation and never authority). So the count spans every school where the caller holds the authority, and `lingkup` is that school's name when every counted row is in one school, otherwise null. It is not drawn: the page's own working school is the context the person stands in. The narrower and safer scope is the caller's own authority.
+
+**Registry.** One row, `STAFF`. It declares no single capability (each kind has its own), so its authorisation kind is null.
+
+**No class link for `lepas` / `lanjut`.** The reading carries counts only (D-4: no ids), so there is no class to link to. The rows on /mengajar are not links; the teacher finds the learner in the class's «Siapa» panel, which is already on the page. Kind C links to the approver's queue.
+
+**Daisy's column finding (/pimpinan «C Penguasaan per topik», 1280).** The table `.pin-lk-kisi-tabel` had a style for the record and for print, none for the screen, so the columns ran into each other at 1280. Fixed in `experience.css` with the screen rules (width, collapsed borders, cell padding, header rule). ARD-A08 reads the screen rules with the print blocks stripped.
+
+**English wording to confirm (Daisy).** `menunggu.pimpinan.keputusan` in English, «{n} leadership decisions waiting for you», is provisional wording of the build, not from ARD-KATA.
+
+**Retired.** `mengajar.layak.kosong` and `pimpinan.menunggu.nihil` (the two false empty lines), and the separate retake line on /pimpinan: the count is now one row of the block.
+
+**Not in AR-D.** Konfigurasi's «Yang menunggu» and the rule of Daisy's about it go to AR-H; the count of waiting AI drafts goes with L-143 to AR-E.

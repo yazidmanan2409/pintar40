@@ -388,7 +388,12 @@ export default async function Paket({ params, searchParams }: { params: Params; 
           {menunggu
             ? s("studio.state.explain.MENUNGGU").replace("{langkah}", s(kunciSalinan(menunggu.kunci, "judul")))
                 .replace("{siapa}", namaPeran(menunggu.peran) + (menunggu.orangKedua ? `, ${s("studio.langkah.bukan_penyusun")}` : ""))
-            : state ? (terbitSiap ? s("studio.state.explain.TERBIT") : s(`studio.state.explain.${state.surface_state}` as never)) : ""}
+            : state ? (terbitSiap ? s("studio.state.explain.TERBIT")
+              // AR-D (L-83, Daisy §5): in «Perlu tindakan» the head names the next step, the one the steps below show as
+              // current (langkahKini); with no step to name it says nothing rather than an unfilled placeholder
+              : state.surface_state === "ACTION_REQUIRED"
+                ? (langkahKini ? s("studio.state.explain.ACTION_REQUIRED").split("{langkah}").join(s(kunciSalinan(langkahKini.kunci, "judul"))) : "")
+                : s(`studio.state.explain.${state.surface_state}` as never)) : ""}
         </p>
 
         {/* what is left to finish is said to the one who can finish it; a reader waiting on another reads the steps.

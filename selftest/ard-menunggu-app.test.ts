@@ -19,6 +19,18 @@
  *            integritas and every bucket are nothing; /studio/tinjau's never beside a waiting correction; /studio/integritas's
  *            only when no observation waits); no file but the library asks menunggu_saya.
  *            Plant: a page that decides its empty line from its own list.
+ *   ARD-A06  R-2, executed and read on the sources: a running assessment's dates carry their labels («dibuka …», «jadwal
+ *            ditutup …» or «tanpa jadwal tutup»; a Uji Cepat has no «dibuka»: its title holds its opening), and the title
+ *            of a running assessment stands once on /mengajar and once on /mengajar/[kelas] (the class card keeps the count
+ *            only). Plant: a row with a bare closing date.
+ *   ARD-A07  L-83 (Daisy §5): the package head, in «Perlu tindakan», names the next step: «Langkah berikutnya, «{langkah}», menunggu
+ *            Anda.», the step the steps below it show as current (langkahKini), never the old «Ada yang bisa Anda selesaikan
+ *            sekarang di Studio.»; a head with no step to name says nothing rather than an unfilled «{langkah}».
+ *   ARD-A08  /pimpinan «C Penguasaan per topik» at 1280 (Daisy 23:53Z): the grid's cells ran together (the header «Topik 8J (dunia)
+ *            8K (dunia) 9A (dunia)» on one line, «Sekarang 0 murid; perlu 5.Sekarang 1 murid; perlu 5.» with no gap) because the
+ *            table had no screen style of its own, only the record's ([data-pd-paket]) and print's. The screen table now has
+ *            width, collapsed borders and cell padding, outside any media query for print and not bound to the record.
+ *            Plant: the same CSS with the screen rule removed.
  *   ARD-A05  Pim-A, executed: the count of «keputusan menunggu» is not the reader's own open integrity referral
  *            (CR-76: the referrer waits), and is any other open decision. Plant: the old predicate.
  */
@@ -31,7 +43,6 @@ import { menunggu as menungguPim, type Keputusan } from "../src/lib/pimpinan-kon
 
 const kode = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
 const kata = (k: string, locale: "id" | "en", persona: "learner" | "educator" | "staff" = "educator") => t(k as HleEvent, persona, { locale });
-const TANPA = "(no copy)";
 
 const PERSIS: Record<string, [string, string]> = {
   "menunggu.judul": ["Menunggu Anda", "Waiting for you"],
@@ -219,6 +230,89 @@ export const ardMenungguAppTests: SelfTest[] = [
       c.expect(menungguPim({ ...dasar, keluarga: "LEARNING_INTERVENTION", olehSaya: true } as Keputusan) === true, "a learning decision the reader raised still waits for them (only the integrity referral is the referrer's to wait on)");
       c.expect(menungguPim({ ...dasar, keadaan: "DECIDED" } as Keputusan) === false, "a decided one waits for nobody");
       return c.verdict("Pim-A: the count of waiting decisions leaves out the reader's own open integrity referral");
+    },
+  },
+  {
+    id: "ARD-A06",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      let m: typeof import("../src/lib/berjalan-tampil") | null = null;
+      try { m = await import("../src/lib/berjalan-tampil"); } catch { /* reported below */ }
+      if (!c.expect(!!m, "src/lib/berjalan-tampil.ts exists")) return c.verdict("");
+      const sI = (k: string) => kata(k, "id"), sE = (k: string) => kata(k, "en");
+      const buka = "2026-12-07T01:00:00Z", tutup = "2026-12-09T07:00:00Z";
+      const a = m!.labelTanggal({ mode: "POST_TEST", dibuka: buka, ditutup: tutup }, sI, "id", null);
+      c.expect(a.length === 2 && /^dibuka \S/.test(a[0]) && /^jadwal ditutup \S/.test(a[1]), `a mastery check: «dibuka …», «jadwal ditutup …»: ${JSON.stringify(a)}`);
+      const b = m!.labelTanggal({ mode: "POST_TEST", dibuka: buka, ditutup: null }, sI, "id", null);
+      c.expect(b.length === 2 && b[1] === "tanpa jadwal tutup", `no closing time: «tanpa jadwal tutup»: ${JSON.stringify(b)}`);
+      const q = m!.labelTanggal({ mode: "QUICK", dibuka: buka, ditutup: tutup }, sI, "id", null);
+      c.expect(q.length === 1 && /^jadwal ditutup \S/.test(q[0]), `a Uji Cepat carries no «dibuka» (its title holds it) but its close: ${JSON.stringify(q)}`);
+      const qn = m!.labelTanggal({ mode: "QUICK", dibuka: buka, ditutup: null }, sI, "id", null);
+      c.expect(qn.length === 1 && qn[0] === "tanpa jadwal tutup", `a Uji Cepat with no close: «tanpa jadwal tutup»: ${JSON.stringify(qn)}`);
+      const n = m!.labelTanggal({ mode: "PRE_TEST", dibuka: null, ditutup: null }, sI, "id", null);
+      c.expect(n.length === 1 && n[0] === "tanpa jadwal tutup", `an unknown opening is left out, never a dash: ${JSON.stringify(n)}`);
+      const e = m!.labelTanggal({ mode: "POST_TEST", dibuka: buka, ditutup: tutup }, sE, "en", null);
+      c.expect(/^opened \S/.test(e[0]) && /^the schedule closes \S/.test(e[1]), `English: ${JSON.stringify(e)}`);
+      c.expect(a.every((x) => !/\{tanggal\}/.test(x)), "the placeholder is always filled");
+      // the sources: dates only through the helper, the title once
+      for (const [nama, rel] of [["/mengajar", "src/app/mengajar/page.tsx"], ["/mengajar/[kelas]", "src/app/mengajar/[kelas]/page.tsx"]] as const) {
+        const src = sumber(repoRoot, rel);
+        c.expect(/labelTanggal\(/.test(src), `${nama}: the running list's dates come from labelTanggal`);
+        c.expect((src.match(/judulAsesmen\(/g) ?? []).length === 1, `${nama}: a running assessment's title is drawn once (the class card keeps the count only): ${(src.match(/judulAsesmen\(/g) ?? []).length}`);
+        c.expect(!/\{b\.ditutup \? <span>\{tanggal\(b\.ditutup/.test(src), `${nama}: no bare closing date`);
+      }
+      // plant: a row that draws the closing date bare
+      c.expect(/\{b\.ditutup \? <span>\{tanggal\(b\.ditutup/.test("{b.ditutup ? <span>{tanggal(b.ditutup, \"hari\", locale)}</span> : null}"), "plant: the bare-date pattern is what the source check catches");
+      return c.verdict("R-2: labelled dates (dibuka / jadwal ditutup / tanpa jadwal tutup; a Uji Cepat has no dibuka) and a running assessment's title once on each page");
+    },
+  },
+  {
+    id: "ARD-A07",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const src = sumber(repoRoot, "src/app/studio/paket/[course]/page.tsx");
+      c.expect(/surface_state\s*===\s*"ACTION_REQUIRED"/.test(src), "the head tells ACTION_REQUIRED apart from the other states");
+      c.expect(/ACTION_REQUIRED[\s\S]{0,400}langkahKini[\s\S]{0,200}kunciSalinan\(\s*langkahKini\.kunci/.test(src), "and names the step the steps show as current (langkahKini) through its own title");
+      c.expect(/split\("\{langkah\}"\)|replace\("\{langkah\}"/.test(src.slice(src.search(/surface_state\s*===\s*"ACTION_REQUIRED"/))), "the placeholder is filled");
+      c.expect(!/Ada yang bisa Anda selesaikan sekarang di Studio|There is something you can finish now in the Studio/.test(readFileSync(join(repoRoot, "src/lib/hle.ts"), "utf8")), "the old sentence is gone from the copy table");
+      for (const k of ["studio.state.explain.READY", "studio.state.explain.BLOCKED", "studio.state.explain.TERBIT", "studio.state.explain.MENUNGGU"])
+        if (k !== "studio.state.explain.MENUNGGU") c.expect(!/\{langkah\}/.test(kata(k, "id", "staff")), `${k} carries no {langkah}`);
+      // plant: the old head, with the sentence drawn for any state alike, names no step
+      c.expect(!/ACTION_REQUIRED[\s\S]{0,400}langkahKini/.test("s(`studio.state.explain.${state.surface_state}`)"), "plant: a head that ignores the step is caught by the rule above");
+      return c.verdict("L-83: the package head in «Perlu tindakan» names the next step");
+    },
+  },
+  {
+    id: "ARD-A08",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const css = readFileSync(join(repoRoot, "src/app/experience.css"), "utf8");
+      // the screen's rules: every @media print block taken out (balanced braces), comments out
+      const layarSaja = (x: string): string => {
+        let o = "", i = 0;
+        while (i < x.length) {
+          const j = x.indexOf("@media print", i);
+          if (j < 0) { o += x.slice(i); break; }
+          o += x.slice(i, j);
+          let k = x.indexOf("{", j), d = 0;
+          for (; k < x.length; k++) { if (x[k] === "{") d++; else if (x[k] === "}" && --d === 0) { k++; break; } }
+          i = k;
+        }
+        return o.replace(/\/\*[\s\S]*?\*\//g, "");
+      };
+      const periksa = (teks: string): string[] => {
+        const f: string[] = [];
+        const l = layarSaja(teks);
+        const aturan = (sel: RegExp) => [...l.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => sel.test(m[1]) && !/\[data-pd-paket\]/.test(m[1])).map((m) => m[2]);
+        if (!aturan(/(^|,)\s*\.pin-lk-kisi-tabel\s*(,|$)/).some((b) => /width:\s*100%/.test(b) && /border-collapse:\s*collapse/.test(b))) f.push("the grid has no screen width and collapsed borders");
+        if (!aturan(/\.pin-lk-kisi-tabel\s+(th|td)\b/).some((b) => /padding:/.test(b))) f.push("its cells have no screen padding: adjacent cells touch and read as one line");
+        return f;
+      };
+      for (const m of periksa(css)) c.expect(false, m);
+      // plant: the screen rules removed, leaving the record's and print's only
+      const tanam = css.replace(/^\.pin-lk-kisi-tabel \{ width: 100%;[^\n]*\n/m, "").replace(/^\.pin-lk-kisi-tabel th, \.pin-lk-kisi-tabel td \{ padding:[^\n]*\n/m, "");
+      c.expect(periksa(tanam).length === 2 || tanam === css, `plant: a stylesheet without the screen rules is caught (${periksa(tanam).length} faults)`);
+      return c.verdict("the topic grid has its own screen style: width, collapsed borders and cell padding");
     },
   },
 ];

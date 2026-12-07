@@ -22,6 +22,7 @@ import { judulHalaman } from "@/lib/judul-halaman";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolah } from "@/lib/zona-sekolah";
 import { judulAsesmen } from "@/lib/judul-asesmen";
+import { labelTanggal } from "@/lib/berjalan-tampil";
 import { supabaseServer } from "@/lib/supabase/server";
 import Ikon from "@/components/Ikon";
 import MenungguAnda from "@/components/menunggu/MenungguAnda";
@@ -201,7 +202,8 @@ export default async function Kelas({
                 <div key={b.id} className="pin-row">
                   <span className="pin-title">{judulAsesmen(b, locale, zona)}</span>
                   <span className="pin-rowmeta">
-                    {b.ditutup ? <span>{tanggal(b.ditutup, "hari", locale, zona)}</span> : null}
+                    {/* AR-D (R-2): every date with its label, none bare */}
+                    {labelTanggal(b, s, locale, zona).map((x) => <span key={x}>{x}</span>)}
                     <span>
                       {format.number(b.mengumpulkan, locale)}/
                       {format.number(fakta.murid.length, locale)}{" "}

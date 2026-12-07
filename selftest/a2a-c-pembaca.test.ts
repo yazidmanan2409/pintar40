@@ -69,6 +69,9 @@ export const PEMBACA_DB: Record<string, Kelas> = {
   pengerjaan_tandai_darurat: H("the marking: an EXPIRED sitting is protected only inside its grace at T_stop (D6.3/B3)"),
   open_assessment_session: T("writes the initial deadline of a new sitting; nothing is shifted yet"),
   tutup_pengerjaan_ditahan: T("records the held time left (frozen_remaining_seconds) in its audit row; decides nothing on it"),
+  // AR-D (Sharon to confirm): counts a continue request only while its sitting is still in time, and asks that of
+  // pengerjaan_tenggat_efektif, the one shifted function; it keeps no deadline of its own and returns counts only
+  menunggu_saya: T("counts the continue requests whose sitting is still in time, through pengerjaan_tenggat_efektif (the shifted deadline); no deadline of its own, counts only"),
   assessment_orientation: T(JENDELA),
   my_open_assessments: T(JENDELA),
   // A2a (Daisy, DITUTUP §2 and §3): the assignment's own closes_at, to know it has closed; a sitting's time only

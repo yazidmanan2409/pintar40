@@ -135,6 +135,12 @@ insert into public.client_rpc_registry (function_name, exposure, note) values
    'caller''s own request, proposal or referral. A stable read: it declares no single capability, since each kind has its own.')
 on conflict (function_name) do update set exposure = excluded.exposure, note = excluded.note;
 
+-- 319-S1 (Sharon, Low): migration 319 revoked berlaku_murid_kelas from public and anon only, so Supabase's default
+-- execute for service_role stayed. It fails closed (the function reads the caller's own authority), but the rule is
+-- explicit lockdown, as 322 did for minta_percobaan and putuskan_percobaan: authenticated alone.
+revoke all on function public.berlaku_murid_kelas(uuid, uuid) from public, anon, service_role;
+grant execute on function public.berlaku_murid_kelas(uuid, uuid) to authenticated;
+
 do $$
 begin
   if (select count(*) from public.client_rpc_registry where function_name = 'menunggu_saya') <> 1 then
@@ -144,5 +150,10 @@ begin
      or has_function_privilege('service_role', 'public.menunggu_saya()', 'execute')
      or not has_function_privilege('authenticated', 'public.menunggu_saya()', 'execute') then
     raise exception 'AR-D: menunggu_saya is not executable by authenticated alone';
+  end if;
+  if has_function_privilege('anon', 'public.berlaku_murid_kelas(uuid, uuid)', 'execute')
+     or has_function_privilege('service_role', 'public.berlaku_murid_kelas(uuid, uuid)', 'execute')
+     or not has_function_privilege('authenticated', 'public.berlaku_murid_kelas(uuid, uuid)', 'execute') then
+    raise exception 'AR-D 319-S1: berlaku_murid_kelas is not executable by authenticated alone';
   end if;
 end $$;

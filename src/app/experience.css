@@ -3876,6 +3876,12 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
   .pin-lk-kisi-nama .pin-lk-pernyataan { display: block; font-weight: 400; }
 }
 @media print { .pin-lk-kisi-tumpuk { display: none !important; } .pin-lk-kisi-wadah { display: block !important; } }
+/* AR-D (Daisy 23:53Z): the grid had no style of its own on screen, only the record's and print's, so at 1280 the columns ran together
+   («Topik 8J 8K 9A», «Sekarang 0 murid; perlu 5.Sekarang 1 murid; perlu 5.»). The screen table has width, collapsed borders and
+   cell padding; print and the record override these below, as before. */
+.pin-lk-kisi-tabel { width: 100%; border-collapse: collapse; font-size: var(--t-small); line-height: var(--t-small-lh); }
+.pin-lk-kisi-tabel th, .pin-lk-kisi-tabel td { padding: var(--space-3); border-bottom: var(--border-hairline) solid var(--line); }
+.pin-lk-kisi-tabel thead th { border-bottom-color: var(--line-strong); }
 .pin-lk-kisi-tabel thead th { color: var(--ink-2); font-weight: 600; vertical-align: bottom; text-align: left; }
 .pin-lk-kisi-tabel thead th small { display: block; font-weight: 400; color: var(--ink-3); }
 .pin-lk-kisi-tabel tbody th { font-weight: 400; color: var(--ink-1); text-align: left; }

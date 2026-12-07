@@ -105,7 +105,6 @@ export const retroTests: SelfTest[] = [
         "src/components/bukti/KeadaanHariIni.tsx": "imported outside Next by its tests (W8-K01): no next/link, so not Kosong",
         "src/components/pendataan/BacaDanPetakan.tsx": "a field's status line («pin-meta» or «pin-empty» by layout), not an empty list",
         "src/app/pendataan/page.tsx#pendataan.kode.belum": "a status: «Sekolah ini belum punya kode.»",
-        "src/app/pimpinan/page.tsx#pimpinan.menunggu.nihil": "«nothing waits»: honest absence, none of Kosong's three kinds",
       };
       let ditemukan = 0;
       for (const f of [...tsx(join(repoRoot, "src", "app")), ...tsx(join(repoRoot, "src", "components"))]) {
@@ -128,6 +127,7 @@ export const retroTests: SelfTest[] = [
         "src/components/bukti/KeadaanHariIni.tsx#mengajar.bukti.kosong": "imported outside Next by its tests (W8-K01)",
         "src/components/koleksi/Koleksi.tsx#koleksi.kosong.kueri": "inside the Collection's own empty state: what was searched",
         "src/components/PemilihLingkup.tsx#lingkup.kosong": "a selector's status where its options would be, not a page's empty",
+        "src/components/menunggu/MenungguAnda.tsx#menunggu.kosong": "AR-D: the one «nothing waits for you» line, drawn only from a reading that arrived and held nothing; honest absence, none of Kosong's three kinds (no list, no filter, no first step to offer)",
       };
       let sebaris = 0;
       for (const f of [...tsx(join(repoRoot, "src", "app")), ...tsx(join(repoRoot, "src", "components"))]) {

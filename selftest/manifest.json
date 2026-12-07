@@ -8512,6 +8512,12 @@
       "proves": "AR-D (Sharon's D-1), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya and daftar_pengerjaan as the same teacher in five cases and requires the held-sitting and continue-request counts to equal the rows the teacher's «Siapa» read lists (the suspended learner and the resumed sitting count 0 in both)"
     },
     {
+      "id": "ARD-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D (Sharon's 319-S1, Low), red first, selftest/ard-menunggu-db.test.ts reads the catalogue: berlaku_murid_kelas is executable by authenticated alone, so service_role holds no execute (migration 319 revoked public and anon only and left Supabase's default), and anon holds none either"
+    },
+    {
       "id": "ARD-A01",
       "runner": "static",
       "proves": "AR-D (ARD-KATA 5de9a6f8, 1281d695, 16e9f172), red first, selftest/ard-menunggu-app.test.ts: Daisy's words word for word in ID and EN (Menunggu Anda / Waiting for you, the one empty line Tidak ada yang menunggu keputusan Anda., each kind's sentence, the L-83 sentence Langkah berikutnya menunggu Anda, and dibuka / jadwal ditutup / tanpa jadwal tutup), and the retired keys (mengajar.layak.kosong, pimpinan.menunggu.nihil) gone from the table and every source"
@@ -8524,7 +8530,7 @@
     {
       "id": "ARD-A03",
       "runner": "static",
-      "proves": "AR-D, red first, selftest/ard-menunggu-app.test.ts renders the Menunggu Anda block: the heading element is exactly Menunggu Anda, hooks data-menunggu-anda, data-menunggu-jenis and data-n with the n the words say, the oldest-wait and the school label never drawn, an empty reading draws no block and exactly the empty line, a failed reading draws nothing"
+      "proves": "AR-D, red first, selftest/ard-menunggu-app.test.ts renders the Menunggu Anda block and reads its rendered output: the heading element is exactly Menunggu Anda, hooks data-menunggu-anda, data-menunggu-jenis and data-n with the n the words say, the oldest-wait and the school label never drawn, an empty reading draws no block and exactly the empty line, a failed reading draws nothing"
     },
     {
       "id": "ARD-A04",
@@ -8535,6 +8541,21 @@
       "id": "ARD-A05",
       "runner": "static",
       "proves": "AR-D (Pim-A), red first, selftest/ard-menunggu-app.test.ts executes menunggu() of pimpinan-kontrak: the reader's own open integrity referral is not a decision waiting for them (CR-76, the referrer waits), any other open decision is, a decided one is not"
+    },
+    {
+      "id": "ARD-A06",
+      "runner": "static",
+      "proves": "AR-D (R-2, Daisy's ARD-KATA), red first, selftest/ard-menunggu-app.test.ts executes labelTanggal and reads the sources of /mengajar and /mengajar/[kelas]: a running assessment's dates are labelled (dibuka, jadwal ditutup, tanpa jadwal tutup; a Uji Cepat has no dibuka since its title holds its opening), no closing date stands bare, and the assessment's title is drawn once on each page"
+    },
+    {
+      "id": "ARD-A07",
+      "runner": "static",
+      "proves": "AR-D (L-83, Daisy ARD-KATA §5), red first, selftest/ard-menunggu-app.test.ts reads the package page's source: the head in Perlu tindakan says Langkah berikutnya menunggu Anda with the current step named from the steps' own title, the old sentence Ada yang bisa Anda selesaikan sekarang di Studio is gone, and a head with no step to name never shows an unfilled placeholder"
+    },
+    {
+      "id": "ARD-A08",
+      "runner": "static",
+      "proves": "AR-D (Daisy 23:53Z, Penguasaan per topik at 1280), red first, selftest/ard-menunggu-app.test.ts reads the source of experience.css: the topic grid's table has its own screen style, width 100%, collapsed borders and cell padding, outside any print-only block and not bound to the record's data-pd-paket, so adjacent cells no longer run together; a stylesheet without them is caught"
     }
   ]
 }

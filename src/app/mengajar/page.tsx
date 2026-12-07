@@ -20,6 +20,7 @@ import { judulHalaman } from "@/lib/judul-halaman";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolahBanyak } from "@/lib/zona-sekolah";
 import { judulAsesmen } from "@/lib/judul-asesmen";
+import { labelTanggal } from "@/lib/berjalan-tampil";
 import { supabaseServer } from "@/lib/supabase/server";
 
 export const generateMetadata = judulHalaman("/mengajar");
@@ -195,9 +196,10 @@ export default async function BerandaPengajar({
                 const meta = [
                   r?.mapel,
                   `${format.number(r?.murid ?? 0, locale)} ${format.satuan(r?.murid ?? 0, s(kataAnggota("mengajar.bukti.murid", k.jenis)), locale)}`,
+                  // AR-D (R-2): the class card keeps the count of each running assessment and not its title, which is named once, below
                   ...jalan.map(
                     (b) =>
-                      `${judulAsesmen(b, locale, zonaDari(k.institusi))} · ${format.number(b.mengumpulkan, locale)}/${format.number(r?.murid ?? 0, locale)} ${s("mengajar.bukti.kumpul").toLowerCase()}`,
+                      `${format.number(b.mengumpulkan, locale)}/${format.number(r?.murid ?? 0, locale)} ${s("mengajar.bukti.kumpul").toLowerCase()}`,
                   ),
                 ].filter(Boolean);
                 const tunggu = menunggu[k.id] ?? [];
@@ -237,7 +239,8 @@ export default async function BerandaPengajar({
                     {judulAsesmen(b, locale, zonaDari(sekolahKelas.get(b.nodeId)))} · {nama.get(b.nodeId) ?? ""}
                   </span>
                   <span className="pin-rowmeta">
-                    {b.ditutup ? <span>{tanggal(b.ditutup, "hari", locale, zonaDari(sekolahKelas.get(b.nodeId)))}</span> : null}
+                    {/* R-2: every date with its label, none bare */}
+                    {labelTanggal(b, s, locale, zonaDari(sekolahKelas.get(b.nodeId))).map((x) => <span key={x}>{x}</span>)}
                     <span>
                       {format.number(b.mengumpulkan, locale)}/
                       {format.number(ringkas[b.nodeId]?.murid ?? 0, locale)}{" "}
