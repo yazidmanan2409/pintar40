@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| PR #59 on a290c8df (the preflight never prints PASS for a row not run, exit 3 VOID; C2 pin and C3 unpinned container red; 8 files under scripts/dev and selftest) | Content MET on both of my requirements; FINAL waits on ci 47879250865, journeys 47879244544 and Daisy §2 | (this commit) | PR59-PREFLIGHT-NOT-RUN-a290c8df.md |
 | Journeys workflow: the crawl job uses the one pinned Mailpit sink (z-ux-journeys-mailpit a9b7db0c; audit-journeys.yml only) | Diff MET; required before the owner merges: an audit-journeys run on this exact sha, read from the API | (this commit) | ENV-GHCR-HOSTS.md |
 | FINAL AR-D2 on 63b91e6b (ci 47825933587 success 19/19 incl. selftest contract and verdict, 21/21 checks; journeys 47825927447 success A and B; Z-UX walk accepted ID 123/0, EN 120/0, SAME, digests ok; Daisy §2 accepted) | FINAL: MET, green; O1 (combined chapter figure and trend on a mixed-test class) not a blocker but must close before 4.1 closes; required after merge: S8 BEFORE and AFTER, main ci, my staging verdict | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
 | AR-D2 delta to 63b91e6b (main 735eb057 merged in; only the count pins move to 325 and the build doc wording; migration 3a382cda unchanged; Daisy's words SAMA 15/15) | No finding; MET in code. FINAL waits on Z-UX's walk, Daisy's §2 PASS, and ci and journeys green | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
