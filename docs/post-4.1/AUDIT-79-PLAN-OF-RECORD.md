@@ -1028,3 +1028,19 @@ Bob paces the work. The usage allowance is shared by every session.
 - **01:00Z: CI and journeys GREEN on the frozen sha 1cc17a7a** (from the API). ci 47721509674 success (verdict, contract, red cases, migrations clean and upgrade, lint, typecheck, build, guard, baseline); journeys 47721527993 success (A every role's screens; B Gladys's path), attempt 1 each. PR #51 mergeable, clean. Waiting on Sharon's counted row 7 verdict (BD11 Firefox and WebKit from the check runs), Daisy's FINAL PASS and Z-UX's freeze walk, then the merge decision.
 - **~01:05Z, owner: Docker's recurring stop between runs.** The leading hypothesis is the session environment idling or suspending the container runtime, not PINTAR. A **small read-only investigation** should find the root cause before any fix: whether dockerd or only the Supabase containers stopped; whether the host or session was suspended; memory and disk just before; container exit reasons and runtime logs; another process stopping things. AR-C is not interrupted. **Timing (Bob):** (1) after Z-UX's freeze walk ends, siap.sh captures the incident evidence automatically whenever it finds the runtime down (no manual step); (2) the read-only investigation runs after AR-C is merged and on staging, before AR-D's walks need the stack, using the evidence gathered meanwhile; (3) findings go to the rationalisation milestone; no fix before the cause is known.
 - **01:10Z, Second Eye, from the API:** ci 19 jobs all success (contract 1610 passed, 0 failed, 0 skipped; DR-S14, DR-D02, DR-S15 PASS). Journeys: A 90 PASS / 0 FAIL / 0 BLOCKED; B 86 PASS / 0 / 0; **BD11 PASS with Chromium, Firefox 141 and WebKit 26**; row 7 on the frozen sha S21k, S21l, S21m, S21d and S26b PASS. 21 check runs, all success.
+
+### AR-C staging step 0 and BEFORE (Bob, 7 Dec ~01:20Z; staging keijhmdtsgrfvnvocfvk, read-only, counts and catalogue only)
+- **Shas recomputed at the frozen head 1cc17a7a:** 319 e4543431…, 320 79c03aed…, 321 c800f210…, 322 086604ac…. **All four match Sharon's table.** Main's last migration is 318 (20270128150000), so the order is 319 → 320 → 321 → 322.
+- **Step 0:** legacy_expired_unscored = **0**. last_migration = **20270128150000**.
+- **BEFORE catalogue, against Sharon's §3: all as expected.**
+  - may_start_assessment: t/f/service t; no PASSED_IN_FORCE.
+  - lulus_berlaku, izin_belum_dipakai, sesi_berlaku and berlaku_murid_kelas: absent.
+  - my_cycle_state: t/f/service t; 6 columns; reads_history t.
+  - hasil_belajar_sesi_orang: f/f/f.
+  - pengerjaan_saya: t/f/service t; asks_l134 t; names_closer_or_reason f; has_berbatas_waktu f.
+  - daftar_pengerjaan: t/f/service t; asks_l134 t; names f; ends in percobaan_ke integer.
+  - session_outcome: t/f/service t; definer t; jsonb; asks_l134, reads_official, reads_is_synthetic and says_resmi all f.
+  - minta_percobaan: t/f/**service t**; putuskan_percobaan: t/f/**service t**. Both go t → f under 322-G1, as expected.
+  - percobaan_antrean: t/f/service f.
+  - Registry: my_cycle_state (LEARNER, note 33) and session_outcome (LEARNER, note 40) only.
+- **service_exec recorded for the AFTER comparison:** daftar t, hasil f, may_start t, minta t, my_cycle t, pengerjaan_saya t, percobaan_antrean f, putuskan t, session_outcome t.
