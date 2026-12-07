@@ -1,5 +1,7 @@
 # Kosakata · the register
 
+> **Standing (7 Dec 2026):** PROPOSAL for after 4.1 (rationalisation foundation). What is APPROVED is listed in `README.md`; everything else on this page is a proposal.
+
 *(Daisy, BLOK-DAISY.md c1cc2d4b, copied verbatim)*
 
 | Word | Means | Never |

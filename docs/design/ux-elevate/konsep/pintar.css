@@ -1,3 +1,4 @@
+/* Standing (7 Dec 2026): PROPOSAL for after 4.1. Shared styles of the concept boards; product tokens only. Not product CSS. */
 /* PINTAR design language · concept tokens (recommendation only; not product code) */
 @font-face { font-family: "PJS"; src: url("../../../katalog-fitur/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); font-weight: 200 800; font-display: block; }
 :root {

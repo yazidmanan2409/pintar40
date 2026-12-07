@@ -1,5 +1,7 @@
 # PINTAR design grammar · working draft
 
+> **Standing (7 Dec 2026):** PROPOSAL for after 4.1: the visual and words layer of the rationalisation foundation. The priority is APPROVED (owner, 7 Dec 06:30Z: the grammar and shared components come first after 4.1, before any 4.5 build); the content below is a proposal until that work opens. APPROVED within it: one page per block with Says/Words/Reads aloud as by Daisy, Looks like by Pete, Never by Sharon, Built from by Second Eye (Bob, 7 Dec 03:25Z); Daisy's definition of an information block and «Langkah berikutnya» (owner endorsement, 7 Dec 03:25Z); colour roles: `--status-attention` means only «di bawah target», `--status-info` only for a reviewer's «Catatan», no new colour (APPROVED: Bob, 7 Dec 03:25Z, corrected 03:33Z).
+
 **Status:** working draft by Pete with Daisy's edits applied (a9ecf5b7), 7 December 2026. §4–§6 are Daisy's text. It gathers what the boards, the reviews and the rulings have settled so far. Recommendations only; nothing here changes the product before the post-4.1 sequence allows it. Where a line says *(open)*, it is not settled.
 
 **Purpose:** a builder adding a new PINTAR page should be able to make it look, read and behave like PINTAR from this page alone, without redesigning anything.
@@ -29,7 +31,7 @@
 | Bar | One learning objective, 0–100, with the black target line | Another scale |
 | Path | The steps of a journey (learner 5, school setup 3, publication 7) | — |
 | Dashed outline | «belum»: a class not yet readable, a figure not yet concluded | A result |
-| Grey cell | Not compared or not available («versi lain») | A figure or a direction |
+| Grey cell | «Lebih dari satu tes»: a cell at or above the minimum whose figure would mix tests; no figure (option A, AR-D2; «versi lain» retired) | A figure or a direction |
 
 ## 3 · Information blocks
 

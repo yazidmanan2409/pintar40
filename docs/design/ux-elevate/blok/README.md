@@ -1,5 +1,7 @@
 # PINTAR information blocks
 
+> **Standing (7 Dec 2026):** PROPOSAL for after 4.1: the block pages and their guarantees are the rationalisation foundation's first deliverable. APPROVED: the priority (owner, 7 Dec 06:30Z); the page structure and owners (Bob, 7 Dec 03:25Z); every guarantee names one verification level (owner direction, 7 Dec, in Pete's handover pack); colour roles: `--status-attention` means only «di bawah target», `--status-info` only for a reviewer's «Catatan», no new colour (APPROVED: Bob, 7 Dec 03:25Z, corrected 03:33Z). The guarantees themselves are a proposal; Sharon's confirmation of guarantee 9 is a review, not an approval. `blok-gambar.png` is rendered from `blok-gambar.html`; invented data only.
+
 One page per block. Pete drafts «Looks like» and «Guarantees»; Daisy writes «Says», «Words» and «Reads aloud as»; Sharon's rules go under «Never»; Second Eye writes «Built from». Block names are for the team, never shown on a screen.
 
 First five (they appear on almost every board): 01 Kartu keputusan · 02 Kotak dan Partisipasi · 03 Belum dapat disimpulkan · 04 Dasar dan batas · 05 Syarat lulus. Daisy adds one vocabulary page. Anything that implies new behaviour goes to Second Eye and is not drawn as settled.

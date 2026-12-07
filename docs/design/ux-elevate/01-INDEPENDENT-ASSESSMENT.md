@@ -1,6 +1,8 @@
 # PINTAR · Elevating the Human Experience
 ## 1 · Independent assessment (before any collaboration)
 
+> **Standing (7 Dec 2026):** OBSERVATION. Pete's independent first reading of `main` at `2fb7a377`, before any collaboration. It approves nothing and changes nothing; what grew from it is a PROPOSAL for after 4.1 (see 02 and 03).
+
 **Status:** my own first-time reading of the product, written before I spoke with anyone about it. Recommendations only; nothing in the product was changed.
 
 **What I looked at:** `main` at `2fb7a377`, run locally against the synthetic audit world (five invented schools). I used PINTAR as a first-time learner (class card, phone), an older learner who passed and one who did not, a teacher with a running class, a teacher new to PINTAR, a school administrator of a set-up school and of an empty one, a head of school, a staff member who teaches, leads and reviews, a content author and reviewer, and the platform operator. Widths 1280 and 390, and the browser's print path. About 250 screens.

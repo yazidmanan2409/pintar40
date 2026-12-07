@@ -1,5 +1,7 @@
 # Syarat lulus (criteria and their status)
 
+> **Standing (7 Dec 2026):** PROPOSAL for after 4.1 (rationalisation foundation). What is APPROVED is listed in `README.md`; everything else on this page is a proposal.
+
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
 ## Says, Words, Reads aloud as

@@ -1,6 +1,8 @@
 # PINTAR · Elevating the Human Experience
 ## 2 · Proposed design language · 3 · Concepts · 4 · What to do first
 
+> **Standing (7 Dec 2026):** PROPOSAL for after 4.1: the design language and the eight concept boards feed the rationalisation foundation; none of it is implementation approval. APPROVED items are labelled where they appear: the owner's aim (owner, 7 Dec); one grammar after concept 06 (owner, 7 Dec); the concept 04 grid follows option A (owner, 7 Dec 04:00Z, AR-D2); colour roles: `--status-attention` means only «di bawah target», `--status-info` only for a reviewer's «Catatan», no new colour (APPROVED: Bob, 7 Dec 03:25Z, corrected 03:33Z). Everything else is a PROPOSAL for after 4.1.
+
 **Status:** third draft, 7 December 2026: six boards, revised after Daisy's review of the second draft (TINJAUAN-PETE-D2), Sharon's recommendations, and the owner's reviews of concepts 04 and 06. Recommendations only; none of this is implementation approval. Recommendations and visual concepts only. No product code, database or deployment was touched. Every name and number in the images is invented.
 
 **The owner's aim for this work** — *APPROVED (owner, review of the first draft, 7 December):* PINTAR is honest, careful and calm, but it says everything in sentences. «Tujuannya: layar PINTAR dikenali tanpa melihat namanya.» Recognition is to come from a small set of repeated shapes, each with one meaning, not from more decoration.
@@ -152,7 +154,7 @@ The language sheet now carries Daisy's register of one meaning per element («Sa
 | A6 «kunci» means answer key in PINTAR; «langkah», not «jalan» | Both fixed. |
 | A7 «sudah Anda buka» | Already removed after the owner's review. |
 | A8 «Murid tidak pernah melihatnya» must be true everywhere | Marked for Second Eye's check. |
-| Words | «dapat dibaca» for classes; «Belum dapat disimpulkan» for figures; «bukan kelas yang buruk» cut; «versi lain»; «Langkah berikutnya» in Studio; «Pemahaman keliru» once per group. |
+| Words | «dapat dibaca» for classes; «Belum dapat disimpulkan» for figures; «bukan kelas yang buruk» cut; «versi lain» (later retired: option A, AR-D2, «Lebih dari satu tes»); «Langkah berikutnya» in Studio; «Pemahaman keliru» once per group. |
 | Accessibility | Product tokens; 12px minimum; the map to be built as a real table with named cells («Lihat sebagai tabel»); a 390px leader view added (one objective at a time, one row per class, words with every value); Studio tiles 44px with a corner mark, not colour alone. |
 
 ## After the owner's review of concept 06 (7 December)

@@ -1,5 +1,7 @@
 # Belum dapat disimpulkan
 
+> **Standing (7 Dec 2026):** PROPOSAL for after 4.1 (rationalisation foundation). APPROVED here: the leader's-grid row follows option A (owner, 7 Dec 04:00Z, AR-D2; words ARD2-KATA v2, Sharon-accepted; row from BLOK-DAISY `2bafd817`). Everything else is a proposal; see `README.md`.
+
 *One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
 ## Says, Words, Reads aloud as
