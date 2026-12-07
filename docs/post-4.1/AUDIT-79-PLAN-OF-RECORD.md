@@ -1329,3 +1329,4 @@ At each completed batch:
    - the STALE guard (done);
    - one local pre-push command that mirrors every ci.yml job, including selftest:build-identity (Second Eye);
    - every instruction names its sha.
+- **Owner (07:21Z):** Bob starts the new sessions after AR-D closes.
