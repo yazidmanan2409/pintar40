@@ -8,9 +8,11 @@
  *             a 'subgroup' figure still says what it said; plant: the card's branch removed
  *   ARD3-A02  the teacher's class report: a mixed chapter row says Daisy's chapter line, never the dash-and-count of
  *             «not yet enough»; the other chapter keeps its figure; plant: the row's branch removed
- *   ARD3-A03  Daisy's three keys have exactly her Indonesian and English text (ard3-harapan.json)
+ *   ARD3-A03  Daisy's four keys have exactly her Indonesian and English text (ard3-harapan.json)
  *   ARD3-A04  the class report over withheld Pemahaman and Kenaikan: label and line, no %, no «poin», no «Dihitung dari», no
  *             before→after line, and A's lead drops the Pemahaman clause; plant: the report's branch removed
+ *   ARD3-A06  the school report: a withheld institution.net_gain draws its label and Daisy's school line («Ada bab di sekolah ini»), no count,
+ *             no pairs line; plant: the report's branch removed
  *   ARD3-A05  the /pimpinan grid: a mixed class's Kenaikan cell says «Lebih dari satu tes», the row says why once, a figure
  *             beside it is unchanged; plant: the cell's branch removed
  */
@@ -136,12 +138,13 @@ process.stdout.write(renderToStaticMarkup(h(K, { ...p, entries: [JSON.parse(proc
       const harap: Record<string, [string, string]> = {
         "laporan.kelas.banyak_tes": [KELAS_ID, "More than one test. A chapter in this class was tested with more than one test, so the figures are not combined."],
         "laporan.bab.banyak_tes": [BAB_ID, "More than one test. This chapter was tested with more than one test, so the figures are not combined."],
+        "laporan.sekolah.banyak_tes": ["Lebih dari satu tes. Ada bab di sekolah ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", "More than one test. A chapter in this school was tested with more than one test, so the figures are not combined."],
         "kisi.kenaikan.banyak_alasan": ["Kenaikan kelas yang mengerjakan lebih dari satu tes tidak ditampilkan, karena angkanya tidak digabung.", "A class that sat more than one test has no Gain shown, because the figures are not combined."],
       };
       for (const [k, [id, en]] of Object.entries(harap)) {
         c.expect(src.includes(`"${k}": { default: "${id}", en: "${en}" }`), `${k} is not Daisy's text in hle.ts`);
       }
-      return c.verdict("Daisy's three keys have exactly her Indonesian and English text");
+      return c.verdict("Daisy's four keys have exactly her Indonesian and English text");
     },
   },
   {
@@ -203,6 +206,34 @@ process.stdout.write(renderToStaticMarkup(h(K, { kolom: JSON.parse(process.env.K
         } finally { t.buang(); }
       }
       return c.verdict("a mixed class's Kenaikan cell says «Lebih dari satu tes», the row says why once, the other class keeps its figure; the plant is seen");
+    },
+  },
+  {
+    id: "ARD3-A06",
+    run: async (ctx) => {
+      const c = new Checks();
+      const SEKOLAH = "src/components/laporan/KomposisiSekolah.tsx";
+      const SEK_ID = "Lebih dari satu tes. Ada bab di sekolah ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.";
+      const skrip = (path: string) => `${H} const K = ${muat(path)};
+process.stdout.write(renderToStaticMarkup(h(K, { entries: JSON.parse(process.env.E), locale: 'id' })));`;
+      const naik = { ...dasar, metric_id: "institution.net_gain", label_key: "metrik.kenaikan_institusi.label", withheld: { reason: "definitions", chapters: 1 }, sample: 12, have: 12 };
+      const cek = (html: string): string | null => {
+        const t = teks(html);
+        if (!t.includes(SEK_ID)) return `the school line is not drawn: «${t.slice(0, 300)}»`;
+        if (t.includes("Ada bab di kelas ini")) return `the school report draws the CLASS line: «${t.slice(0, 300)}»`;
+        return /kurang dari|Sudah \d+ murid|Dihitung dari|poin/.test(t) ? `a count, pairs line or figure is still drawn: «${t.slice(0, 400)}»` : null;
+      };
+      const r = render(ctx.repoRoot, skrip(SINI(SEKOLAH)), { E: j([naik]) });
+      if (c.expect(r.ok, `the school report could not be rendered: ${r.err}`)) c.expect(cek(r.out) === null, `${cek(r.out)}`);
+      const t = tanaman(ctx.repoRoot, SEKOLAH, [['e.withheld?.reason === "definitions" ? (', 'false ? (']]);
+      if (typeof t === "string") c.expect(false, t);
+      else {
+        try {
+          const p = render(ctx.repoRoot, skrip(`"${t.path}"`), { E: j([naik]) });
+          c.expect(!p.ok || cek(p.out) !== null, `the plant (the report's branch removed) passes the check: it proves nothing`);
+        } finally { t.buang(); }
+      }
+      return c.verdict("a withheld school Kenaikan draws its label and the school line, no class wording, no count or pairs line; the plant is seen");
     },
   },
 ];

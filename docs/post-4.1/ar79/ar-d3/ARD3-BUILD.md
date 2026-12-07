@@ -12,17 +12,18 @@ Branch ar79/ar-d3, from main 18e238b9. Migration 20270130120000. Bounds: the own
 | metric_evaluate | not restated: it already passes any withheld object through as «dilindungi» |
 | KartuKetiadaan, KomposisiKelas (tiada), /bukti | a 'definitions' withheld Pemahaman or Kenaikan draws its label and Daisy's class line (laporan.kelas.banyak_tes) and nothing else about the figure; on /bukti the line is drawn once under the pair |
 | KomposisiKelas chapter row | a mixed chapter reads Daisy's laporan.bab.banyak_tes |
+| KomposisiSekolah | a withheld institution.net_gain draws its label and laporan.sekolah.banyak_tes, nothing else |
 | KisiTopik (/pimpinan grid) | a mixed class's Kenaikan cell reads kisi.tes.banyak (+ kisi.tes.banyak_sr); the row says why once, kisi.kenaikan.banyak_alasan |
 | kenaikan_awal_akhir | not changed: it already answers nothing unless the reader's own Kenaikan is ok (M0111:1167-1170), which a mixed class no longer has (ARD3-D08) |
 
 CATALOGUE: unchanged (D-060(c)). Sample is unchanged (people who sat).
 
 ## Tests (red first; red on main, green with the migration)
-ARD3-D01..D11 and ARD3-M01 (selftest/ard3-db.test.ts, a rolled-back world, plants as text replacements in the deparsed function), ARD3-A01..A05 (selftest/ard3-app.test.ts, rendered). On main 18e238b9 D01, D02, D04, D05, D06 fail on the behaviour (a mixed chapter shows a mean of 1; Pemahaman and Kenaikan draw a figure; an ad-hoc sitting joins the chapter); D03 (single test byte-identical) and D07 (grants) pass there too, as guards. The migration-count pins in experience.test.ts move to 326.
+ARD3-D01..D11 and ARD3-M01 (selftest/ard3-db.test.ts, a rolled-back world, plants as text replacements in the deparsed function), ARD3-A01..A06 (selftest/ard3-app.test.ts, rendered). On main 18e238b9 D01, D02, D04, D05, D06 fail on the behaviour (a mixed chapter shows a mean of 1; Pemahaman and Kenaikan draw a figure; an ad-hoc sitting joins the chapter); D03 (single test byte-identical) and D07 (grants) pass there too, as guards. The migration-count pins in experience.test.ts move to 326.
 
 ## Open, for Sharon and the owner
 1. Words are Daisy's (lane-daisy a995d03a, ARD3-KATA.md, ard3-harapan.json, 3 keys), exact (ARD3-A03). Her fact questions: (1) the predicate fires only when MORE THAN ONE definition stands behind one chapter's figure; a class that sat one test per chapter, however many chapters, is unchanged (ARD3-D03 pins it byte-identical). (2) A per-chapter row can be mixed (ARD3-D01), so laporan.bab.banyak_tes stays. (3) The grid's Kenaikan row is in (ARD3-A05).
-2. institution.net_gain is BUILT (Sharon's sweep review: same pairs, same rule; ONE helper net_gain_cell_mixed serves class net_gain, the before→after line (through its gate) and institution.net_gain; tests ARD3-D10, D11). Its page words are NOT done: Daisy's class line says «Ada bab di kelas ini», which misnames a school figure, so a school-level line is requested from Daisy. Until it arrives the school report draws the evaluator's «dilindungi» statement for this one withheld case, which is the wrong reason. institution.safety_gate_pass_rate and the rest are the owner's, not built.
+2. institution.net_gain is BUILT (Sharon's sweep review: same pairs, same rule; ONE helper net_gain_cell_mixed serves class net_gain, the before→after line (through its gate) and institution.net_gain; tests ARD3-D10, D11). Its page line is Daisy's school key laporan.sekolah.banyak_tes (lane-daisy 7b70ff77), drawn by the school report (ARD3-A06). institution.safety_gate_pass_rate and the rest are the owner's, not built.
 3. Cross-chapter question for the owner (recorded in ARD3-SWEEP.md): Pemahaman pools every chapter, each on its own single test; it is unchanged.
 4. Staging S8 expectation: chapter figures, Pemahaman and Kenaikan are unchanged, because staging has no chapter on more than one POST_TEST definition (not verified for pre definitions; the AFTER read will show it).
 5. /bukti is a server page: the once-under-the-pair line is in its source and for Z-UX's walk; the cards it draws are tested (ARD3-A01).

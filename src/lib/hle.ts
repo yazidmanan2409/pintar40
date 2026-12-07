@@ -142,7 +142,7 @@ export type HleEvent =
   | "laporan.komposisi.topik_di_bawah_sebagian" | "laporan.komposisi.topik_di_bawah_banyak_sebagian" | "laporan.komposisi.topik_semua_sebagian" | "laporan.komposisi.topik_tertahan.satu" | "laporan.komposisi.topik_tertahan.banyak" | "laporan.komposisi.topik_tertahan_semua"
   // AR-D2 (Daisy, ARD2-KATA.md v2, accepted by Sharon 04:18Z): a figure says which test and when, and a mixed one is withheld
   | "kisi.tes.banyak" | "kisi.tes.banyak_alasan" | "kisi.tes.banyak_sr" | "kisi.tanggal.selesai" | "kisi.tanggal.selesai_rentang"
-  | "kisi.tes.label" | "kisi.tes.catatan" | "kisi.topik.belum_ditentukan" | "kisi.topik.belum_ditentukan_dasar" | "laporan.bab.beberapa_tes" | "laporan.kelas.banyak_tes" | "laporan.bab.banyak_tes" | "kisi.kenaikan.banyak_alasan" | "mengajar.bukti.bagian_banyak_tes"
+  | "kisi.tes.label" | "kisi.tes.catatan" | "kisi.topik.belum_ditentukan" | "kisi.topik.belum_ditentukan_dasar" | "laporan.bab.beberapa_tes" | "laporan.kelas.banyak_tes" | "laporan.bab.banyak_tes" | "kisi.kenaikan.banyak_alasan" | "laporan.sekolah.banyak_tes" | "mengajar.bukti.bagian_banyak_tes"
   | "laporan.sekolah.ranah_tertahan.uji.satu" | "laporan.sekolah.ranah_tertahan.uji.banyak"
   | "laporan.sekolah.ranah_tertahan_semua.uji.satu" | "laporan.sekolah.ranah_tertahan_semua.uji.banyak"
   | "laporan.kelas.judul" | "laporan.institusi.judul"
@@ -3827,6 +3827,7 @@ const table: Table = {
   "laporan.kelas.banyak_tes": { default: "Lebih dari satu tes. Ada bab di kelas ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "More than one test. A chapter in this class was tested with more than one test, so the figures are not combined." },
   "laporan.bab.banyak_tes": { default: "Lebih dari satu tes. Bab ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "More than one test. This chapter was tested with more than one test, so the figures are not combined." },
   "kisi.kenaikan.banyak_alasan": { default: "Kenaikan kelas yang mengerjakan lebih dari satu tes tidak ditampilkan, karena angkanya tidak digabung.", en: "A class that sat more than one test has no Gain shown, because the figures are not combined." },
+  "laporan.sekolah.banyak_tes": { default: "Lebih dari satu tes. Ada bab di sekolah ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "More than one test. A chapter in this school was tested with more than one test, so the figures are not combined." },
   "laporan.metrik.dilindungi": { default: "Angka gabungan ini tidak ditampilkan agar hasil bagian yang dikerjakan sedikit murid tidak dapat dihitung darinya.", en: "This combined figure is not shown, so that the result of a part taken by few students cannot be worked out from it." },
   "laporan.metrik.tidak_berlaku": { default: "Tidak berlaku: Uji Penguasaan yang sudah dikerjakan di sini tidak memuat soal wajib, jadi tidak ada soal wajib yang perlu dijawab benar.", en: "Not applicable: the Mastery Checks taken here hold no required item, so there is no required item to answer correctly." },
   "ketiadaan.dilindungi.bab.murid": { default: "Sudah {have} murid mengerjakan Uji Penguasaan; ada bab yang baru dikerjakan kurang dari {needed} murid.", en: "{have} students have taken the Mastery Check; at least one chapter has been taken by fewer than {needed}." },
