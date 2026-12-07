@@ -1516,3 +1516,21 @@ Full pace resumes on the owner's morning.
     - green is READY with 6/6 containers on the lock's digests;
     - the ghcr fallback was not exercised end to end (stated limit).
   - Sharon is reviewing it.
+
+### 7 Dec 09:22Z: Knowledge reconciliation: Bob (this session)
+
+- **Already preserved:**
+  - this plan of record: every owner direction this window, the AR-D record, AR-D2 scope, the production evidence, the renewal and reconciliation entries;
+  - ACTIVE-GOVERNANCE: §2 delegation, rationalisation «design once», session renewal and reconciliation;
+  - Rev 3.4 D34-15;
+  - the handover README and RECONCILIATION.md.
+- **Recovered into ACTIVE-GOVERNANCE §3** (this commit):
+  - «Acceptance belongs to the exact version released» (APPROVED, owner, 7 Dec), with the 09:16Z guard rulings;
+  - the Z-UX independence line (APPROVED, owner);
+  - latency as the larger weakness (APPROVED, owner);
+  - Bob takes the staging reads and Sharon never queries staging (APPROVED, rule confirmed);
+  - the journeys dispatch and ACL-reading mechanics (OBSERVATION).
+- **Refreshed** bob.md (state, team ids, traps). Refreshed, not grown.
+- **Slip, 09:14Z:** a trigger with a placeholder prompt, addressed to new Pete's id instead of Second Eye's, was deleted before it fired (09:20Z), and resent correctly (trig_012XZ19RPr47YkzzwFwVeLPu). The lesson is already in the README («check the id against the name») and is now in bob.md's traps.
+- **Not recovered:** the detail of earlier windows exists only in compaction summaries. Their outcomes were recorded at the time, and nothing further can be reconstructed.
+- **Discussions:** every teammate exchange this window ended in a record cited above. None is left unrecorded.

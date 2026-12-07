@@ -63,6 +63,16 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
 Additionally:
 - **Security findings** stay off the public repository.
 - **Staging** is read only within an authorised step, and a verifier who didn't query it says so.
+  - Bob takes the staging reads: step 0, BEFORE and AFTER.
+  - Sharon never queries staging. Her staging verdict rests on Bob's recorded read plus her own API reads of the runs (rule confirmed 7 Dec).
+- **Acceptance belongs to the exact version released** (owner, 7 Dec).
+  - A walk, review or run on any other sha is not acceptance, however small the delta.
+  - Walks print STALE when the head moved. Ruled 7 Dec 09:16Z: they exit 4 on VOID or STALE, and they refuse ACCEPTED without AUDIT_BRANCH.
+- **The independent walk stays independent** (owner, 7 Dec). Z-UX's job «is not to help Second Eye get a green result».
+- **Message latency is the larger operational weakness** (owner, 7 Dec): a sleeping session reads a message 20–40 min late, sometimes after the message's own correction. It is to be addressed on its own.
+- **Verification mechanics** (OBSERVATION, Bob 7 Dec):
+  - Journeys are dispatched on the batch branch with `inputs[ref]` set to the full 40-character sha. Quote the field in zsh.
+  - Function grants are read with has_function_privilege per role, and PUBLIC with `aclexplode(...) where grantee = 0`. A text match on `=X/` also matches named roles.
 - **Infrastructure failures** are diagnosed apart from defects.
 - **No run is repeated under unchanged conditions,** except the one infrastructure re-run allowed when a job died before any test body ran (83, 86).
 
