@@ -22,7 +22,7 @@
  *   ARC-C102  the authority, structurally: sesi_berlaku(uuid, uuid, assessment_mode) exists, is SECURITY INVOKER
  *             (Sharon (a)), returns the sitting id (uuid), and no role among public, anon, authenticated and
  *             service_role may execute it; my_cycle_state returns the nine columns in order, is executable by
- *             authenticated and not anon, and is declared in client_rpc_registry; the functions whose body calls
+ *             authenticated and by neither service_role (20270130100000) nor anon, and is declared in client_rpc_registry; the functions whose body calls
  *             sesi_berlaku are exactly {hasil_belajar_sesi_orang, my_cycle_state} (Sharon (b)), and a third caller
  *             planted in a rolled-back transaction is found; both callers restate no FINALIZED ordering of their own.
  */
@@ -136,10 +136,11 @@ rollback;`);
       c.expect(fungsi === "false|uuid|falsefalsefalsefalse",
         `sesi_berlaku(uuid, uuid, assessment_mode) must exist, be SECURITY INVOKER, return the sitting id, and be executable by no client role or public: ${fungsi} (expected false|uuid|falsefalsefalsefalse: prosecdef|returns|anon,authenticated,service_role,public)`);
       const siklusTipe = q(`select coalesce((select pg_get_function_result(p.oid) || '|' || has_function_privilege('authenticated', p.oid, 'execute')
-          || has_function_privilege('anon', p.oid, 'execute') || '|' || exists (select 1 from public.client_rpc_registry r where r.function_name = 'my_cycle_state')
+          || has_function_privilege('service_role', p.oid, 'execute') || has_function_privilege('anon', p.oid, 'execute') || '|'
+          || exists (select 1 from public.client_rpc_registry r where r.function_name = 'my_cycle_state')
         from pg_proc p where p.oid = to_regprocedure('public.my_cycle_state(uuid)')), 'MISSING')`);
-      c.expect(siklusTipe === "TABLE(pre_assignment uuid, pre_session uuid, pre_status session_status, post_assignment uuid, post_session uuid, post_status session_status, pre_in_force uuid, post_in_force uuid, post_percobaan_ke smallint)|truefalse|true",
-        `my_cycle_state keeps its six columns in order and appends pre_in_force, post_in_force and post_percobaan_ke (nine); executable by authenticated, not anon; declared: ${siklusTipe}`);
+      c.expect(siklusTipe === "TABLE(pre_assignment uuid, pre_session uuid, pre_status session_status, post_assignment uuid, post_session uuid, post_status session_status, pre_in_force uuid, post_in_force uuid, post_percobaan_ke smallint)|truefalsefalse|true",
+        `my_cycle_state keeps its six columns in order and appends pre_in_force, post_in_force and post_percobaan_ke (nine); executable by authenticated, not service_role, not anon; declared: ${siklusTipe}`);
       const pemanggil = (tanam: boolean) => q(`begin;
 ${tanam ? "create function public.arc_c102_tanam(p uuid) returns uuid language sql stable as $f$ select public.sesi_berlaku(p, p, 'POST_TEST') $f$;" : ""}
 select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
