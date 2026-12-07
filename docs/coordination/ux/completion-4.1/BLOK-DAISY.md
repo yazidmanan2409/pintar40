@@ -67,7 +67,7 @@
 | Words (existing) | Key |
 |---|---|
 | «Persentase memenuhi target» / «Soal penting dijawab tepat» | `hasil.target.*`, `mengajar.murid1.gerbang` |
-| Unmet: «Soal penting belum tepat.» | `mengajar.murid1.gerbang` |
+| Row = title (same words met or not) + state word «Terpenuhi.» / «Belum terpenuhi.» + for an unmet condition only, its explanation «Ada soal penting yang belum dijawab dengan tepat.» (open by default; yes or no, never how many) | `hasil.target.belum_gerbang`, `mengajar.murid1.gerbang` |
 | One unmet: «Satu dari dua syarat belum terpenuhi.»; both: «Dua syarat belum terpenuhi.» | Pete's, kept (true; fits `hasil.target.belum_gerbang`) |
 | Result: «Lulus.» / «Belum lulus.» | `hasil.lulus`, `siklus.putusan.*` |
 
@@ -77,6 +77,8 @@
 ## Carried for AR-G (Sharon's condition)
 
 «Hasil di sini tidak menerbitkan sertifikat.» is drawn **only from the sitting's structural kind** (practice, mapping, quick), never from a review outcome, an evidence-class override or a set-aside (L-134). A sitting set aside reads exactly as today.
+
+- **AR-G gap (Sharon to check, it touches the gate):** no existing key tells a child what an «important question» is. Candidate, new: «Soal penting adalah soal yang harus dijawab tepat untuk lulus.» Not drawn as settled.
 
 ## Vocabulary: the register (one list for the team)
 
