@@ -47,3 +47,38 @@
 ## What I will judge when the link build lands
 
 Per my note to the builder (02:57Z): chevron drawn but not announced; whole row ≥ 44 px at 390 and 320; visible focus ring; the anchor lands with the heading in view and not under the header; no overflow at 320; plain-text rows not styled as links; the marker «{n} menunggu keputusan Anda» on «Sedang berjalan» rows if it is built; the closed-window held sitting (count and destination must agree).
+
+---
+
+# Addendum: how AR-D was closed (7 Dec 2026, written at the reconciliation, about 09:30Z)
+
+**What this adds.** The note above stops at the 03:30Z judgement of `c95ab6f0`. Everything after it was decided in messages to Bob, Second Eye and Z-UX and is recorded only in their records. This is Daisy's side of it, in order. Nothing here changes a word.
+
+## Decisions
+
+- **M4 final: APPROVED (Daisy, 7 Dec, before 04:07Z; built by the AR-D builder at `608d9389`, committed 04:07Z).** The class card keeps its name, subject and learner count: **no fractions and no «Lihat murid…» line**. Each «Sedang berjalan» row carries its own «Lihat murid yang belum mengumpulkan — {n} murid», where **{n} = that assessment's learners who have not submitted** (learners minus its submissions, never below 0); the row is the link and opens that assessment's «Siapa»; **n = 0 draws no line**; a held sitting on a closed-window assessment draws none. HISTORICAL REASONING: a count must stand beside the thing it counts. On the card, four unlabelled fractions and one «{n} murid» left a reader unable to say which assessment either belonged to; the earlier walk passed only because its world held one assessment per class.
+- **`/studio/integritas` is left as built (APPROVED, Daisy, same day).** The «Menunggu Anda» block appears there only in the case where something waits elsewhere. The reason was not written down at the time and I cannot recover it; the likeliest is C6's (the page is itself the list, so the block would say it a second time), but that is an inference, not a record.
+- **Final AR-D presentation acceptance: APPROVED (Daisy, 7 Dec, 06:55Z, to Bob; Bob recorded «settled» at 06:56Z) on `ee51e051`**, Z-UX's walk `79e2c10e`, 150 assertions green, 0 red, at 1280, 390 and 320, remote head the same at start and end. Judged by me from the captures: M4 (card and rows; row actions 4, 5, 5, 5; held closed-window row none); the focus ring on a running row at 320 (solid, all four sides, inside the row); `#berjalan` at 320 (heading clear of the wrapped header). Judged from the code, because no capture shows them: the chevron is `content: "›" / ""`, so it is not announced; a row with no route renders as plain text with none of the link styling (pinned by ARD-A12). Taken from Z-UX's measured numbers: the `/pimpinan` anchors `#pin-antre` and `#kesempatan` at all three widths (the full-page captures are too small to read). Words: `alat/ard-harapan.json` against `hle.ts`, 13 of 13 SAMA on `608d9389`; `ee51e051` changed only CSS, one test and a build note, so `hle.ts` was untouched.
+
+## Earlier acceptances in the same series
+
+- **`8bd4ca79` walk: M1, M2, M3, the row marker «{n} menunggu keputusan Anda» and the held-sitting row accepted (APPROVED, Daisy).** **M4 was not accepted from it:** that walk was on `8bd4ca79`, not on the candidate head. HISTORICAL REASONING: an acceptance is valid only for the sha it measured. Z-UX has since made the walk print STALE when the remote head differs from the sha asked for or moves during the run (`2486fdff`).
+
+## Findings on `608d9389` (OBSERVATION; both fixed in `ee51e051`)
+
+1. **The anchor at 320.** Following a «… menunggu keputusan Anda» row to `/mengajar#berjalan` landed the heading 11 px under the wrapped 83 px header. Cause: `#berjalan` had a `scroll-margin-top` below 1024 px but no ≤360 px rule, while `.pin-koleksi` had one. Z-UX measured it first; the same rule was then added for `/pimpinan#pin-antre` and `#kesempatan` on Bob's ruling.
+2. **The focus ring on a running row was clipped to a hairline.** `.pin-list` has `overflow: hidden` for its rounded border and `.pin-row` had no `:focus-visible` rule, so the default outline fell outside the clip. Older than AR-D (every `.pin-list` row), but the rows now carry the learner-list action, so it was counted as AR-D's. Rule I specified, built verbatim: `.pin-row:focus-visible { outline: var(--border-focus) solid var(--pintar-primary); outline-offset: -2px; }` (inward, as the product already does for `.pin-switch` links and the staff tabs).
+   LESSON: **a ring must be checked on a row inside a clipping container, not only on a standalone link**. The «Menunggu Anda» rows' own ring passed because they sit outside any clip. This is now a shared guarantee (Pete, `blok/README.md`, guarantee 4).
+
+## Carried (none blocked AR-D; Bob confirmed they stay for AR-H)
+
+- The held closed-window row says the same thing twice: the pill «Ditahan · menunggu keputusan Anda» and the marker «1 menunggu keputusan Anda». Keep one.
+- C1 (tour notice cut off at 1280; covers the class card at 320) and C9 (the greeting heading's focus ring on arrival). C9's fix is **PROPOSAL, accepted by me:** the shared guarantee that a target heading shows a ring only on keyboard arrival (`:focus-visible`), never after a click or tap.
+- The other C items stand as listed above.
+
+## How to read this evidence (OBSERVATION: traps met while judging)
+
+- **A full-page capture shows the sticky header in the middle of the image.** That is the capture, not a layout defect. Judge an anchor by the measured numbers in the walk's record (header bottom, heading top), and by a capture taken at the landing position, not by where the header appears in a tall image.
+- **A very tall capture (mine was about 5,000 px) is unreadable as a thumbnail.** Say so in the verdict and rely on the measured figures, as above, rather than claim to have read it.
+- **Copy other branches' captures with `git archive origin/<branch> <path> | tar -x -C <scratch>`**, never `git checkout <branch> -- <path>` inside this lane (it stages other branches' files here; I once had to unstage and delete them).
+- **The word check is run on the frozen head, and the verdict names the head** (see the header of `alat/periksa-kata.py`).
