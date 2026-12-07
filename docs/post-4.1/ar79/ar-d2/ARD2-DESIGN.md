@@ -80,6 +80,17 @@ The not-compared note under a row fires on a DIFFERENCE OF TEST (`test_key`) OR 
 A class with no cell on a row reads as a plain dash with no sentence («belum diuji» only where the facts allow it).
 Words (ARD2-KATA, Daisy owns, Sharon reviewed 6a0f985a): the date line, the version-and-letter label, the withheld-mixed line, the unmatched-topic line, the note, the column-header target line; ID and EN, a key each. WORD AND SOURCE MUST AGREE: the date I carry is `finalized_at` (the day the result became final; for a held or resumed sitting, or one ended by the scheduled closer, it can differ from the day it was sat), so the word is the one true of it («selesai»); the alternative is carrying the sitting's own day (`submitted_at`) and keeping «dikerjakan». I recommend `finalized_at` + «selesai» (no further column, and it is the date the figure was earned); Daisy decides the word; the build's test pins the source (a sitting finalised after midnight local shows the local day, not the UTC day, and a plant that casts in UTC fails).
 
+## 4a. The words, as settled (Daisy 04:21Z; her list is ARD2-KATA.md on lane-daisy at d7d571a3; keys are mine to name at the build)
+- Date word: «selesai» / «finished», because the source is `finalized_at`; the build's test pins the source and the Jakarta local day, and if the source ever becomes `submitted_at` the word becomes «dikerjakan» in the same commit. Forms: «selesai {tanggal}» and «selesai {dari} – {sampai}».
+- Mixed cell (grid): «Lebih dari satu tes» / «More than one test» plus one reason sentence. Label: «Tes {huruf} · versi {n}» / «Test {letter} · version {n}», letters in COLUMN ORDER of the grid, never figure or date order.
+- Row note (test or version difference only): «Kelas di baris ini mengerjakan tes yang berbeda, jadi angkanya tidak dibandingkan. Huruf tes hanya berlaku di baris ini.»
+- Unidentified row: «Topik belum dapat ditentukan» + «Hasil ini tidak digabung dengan topik lain.»
+- Teacher's class report row for a mixed topic (`KomposisiKelas`): «Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.» Never «{n} dari {m} yang diperlukan», never the dash. Its tail «{k} topik lainnya belum dapat ditampilkan…» is already true for a mixed topic: no new tail word.
+- No column-header target line (the page holds no per-class target; the clause of section 4 is met vacuously).
+- School-level words (`ranah_tertahan` uji.satu / uji.banyak / _semua) are written and are drawn only if the owner includes `calc_institution_competency_outcomes`.
+- `metrik.topik.arti` stays as is.
+- Daisy writes `ard2-harapan.json` and runs `periksa-kata.py` in both languages once the keys exist in `hle.ts`; that is part of the build (after AR-D merges), not of this design branch.
+
 ## 5. Tests (red first, each with a plant that fails without the change)
 
 DB (new `selftest/db/` case file, one world rolled back):
