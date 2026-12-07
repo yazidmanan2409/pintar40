@@ -45,3 +45,21 @@ On a new head that makes only those removals, I will:
 2. give FINAL once ci is green on that head, read by me from the API.
 
 Bob's delegated merge needs that FINAL.
+
+## Delta to 656dec9d: R1 and R2 MET (2026-12-07 ~12:13Z)
+
+**New head:** 656dec9d4a4848db24f2976aed490f68201e2c43. It is one commit on 5b099318, so there is no rewrite.
+
+**The delta, accounted for by me:**
+- It changes 3 files and nothing else: `handover/bob.md`, the plan of record, and the deleted `.pyc`.
+- **R1:** every removed line is an identifier that became «(id held privately)», plus the deleted «Model note» line. That covers:
+  - the five team session ids;
+  - the driver trigger id;
+  - the ten-id session table;
+  - three trigger ids.
+- A sweep of every line this PR adds against main finds **0** `session_01…`, **0** `trig_01…`, and no «Sonnet» or «Opus».
+- **R2:** the `.pyc` is gone from the tree.
+- The delta touches nothing under `reviews/sharon/` and does not touch `E-security.md`, so my 27 blobs are unchanged.
+- Every file is still under `docs/`.
+
+**Verdict on content: KB-E MET on 656dec9d.** My FINAL needs ci green on this head, read by me from the API. Run 47816058783 was in progress at 12:12Z.
