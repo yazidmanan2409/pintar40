@@ -1860,7 +1860,7 @@ Full pace resumes on the owner's morning.
 - **Messaging (OBSERVATION):** the test drive held a redirect to the new Bob as unverified, and its report went to the outgoing Bob's session. That was correct caution. The owner relayed the report, and the outgoing Bob makes no further moves.
 - **Knowledge base complete:** this still waits on the DEV-SETUP amendment, Second Eye's C/D/F accuracy read and the AR-D2 closure update.
 
-### 7 Dec 12:32Z: Gap 2, the full report: three placements; the test drive retired
+### 7 Dec 12:32Z: Gap 2, the full report: three placements; the test drive idle
 
 - **Additional facts from the full report** (relayed by the outgoing Bob, 12:26Z):
   - full preflight: «PASS (not run: forward-only; upgrade: no previous schema reachable)»; suite 1633/0/0 plus 1 justified skip; plants 195/195; redcase 11/11. With origin/main fetched, forward-only and upgrade also PASS.
@@ -1871,4 +1871,4 @@ Full pace resumes on the owner's morning.
   2. **The stack's Mailpit image (supabase/mailpit:v1.30.2) is not in images.lock.** It touches Sharon's C3 condition, so she rates it: pin it in the same scripts/dev PR, or record it as a known limit.
   3. **F37-R05 is order-dependent:** it deadlocked once without a reset and never with one. Second Eye logs it as a test-reliability item with its cause. It is not an exception, and «flake» is not a cause. DEV-SETUP advises a reset before whole-manifest runs (PROPOSAL 6).
 - **Gap 2 closes** when Second Eye's DEV-SETUP amendment is merged and a re-run of the amended steps is green.
-- **Retired:** the test drive session reported no unpushed work (its one commit, faf8607a, is on the remote) and is archived.
+- **Test drive session:** it reports no unpushed work (its one commit, faf8607a, is on the remote) and is idle at «Stopping here». Its archiving was refused by the session's permission check, so it is left for the owner to archive.
