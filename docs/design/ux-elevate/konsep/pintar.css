@@ -12,9 +12,9 @@
   --rule: #DCDEDF;          /* --line on white */
   --garis-kuat: #A9AEB2;    /* --line-strong: outlines that must reach 3:1 */
   --paper: #FBFAF7; --card: #FFFFFF;
-  --warm: #8A5F00;          /* --status-attention: below the target only, always with its words */
-  --warm-tint: #F7EED8;     /* --status-attention-soft */
-  --info: #3D5A80; --info-tint: #E7EDF5;
+  --warm: #8A5F00;          /* the ONE warm token, «di bawah target» only (Bob, 7 Dec): 5.65:1 on white */
+  --warm-tint: #F7EED8;     /* its tint */
+  --info: #487A6F; --info-tint: #E3EFEC;   /* no info-blue (Bob, 7 Dec): a note = pale teal + the word «Catatan» */
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
@@ -63,5 +63,5 @@ h1, h2, h3, p { margin: 0; }
 .kolom-ponsel { display: grid; gap: 14px; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.usulan { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--info-tint); color: var(--info); font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; vertical-align: 2px; }
+.usulan { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #EEEDE8; color: var(--ink-2); font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; vertical-align: 2px; }
 .tabel-link { font-size: 13px; color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

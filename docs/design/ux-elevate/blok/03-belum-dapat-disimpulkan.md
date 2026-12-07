@@ -1,6 +1,6 @@
 # Belum dapat disimpulkan
 
-*One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon, via Bob). Draft, 7 December 2026.*
+*One page per block. Lines: Says (Daisy) · Looks like (Pete) · Words (Daisy) · Reads aloud as (Daisy) · Never (Sharon) · Built from (Second Eye). Draft, 7 December 2026.*
 
 ## Says
 *(Daisy)*
@@ -18,4 +18,7 @@
 *(Daisy: accessible name, focus order, target size)*
 
 ## Never
-*(Sharon, via Bob)*
+*(Sharon)*
+
+## Built from
+*(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour)*

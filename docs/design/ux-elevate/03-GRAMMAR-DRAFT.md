@@ -4,7 +4,7 @@
 
 **Purpose:** a builder adding a new PINTAR page should be able to make it look, read and behave like PINTAR from this page alone, without redesigning anything.
 
-**Block pages:** `blok/`, one page per block (Says, Looks like, Words, Reads aloud as, Never), per Daisy's division of work.
+**Block pages:** `blok/`, one page per block: Says, Words, Reads aloud as (Daisy) · Looks like (Pete) · Never (Sharon) · Built from (Second Eye; «belum ada» where it needs new behaviour). Division settled by Bob, 7 December. Bob also accepted Daisy's grammar rules as the working rules.
 
 **Owners:** words, accessibility and the design grammar: Daisy. Visual form: Pete, with Daisy. Disclosure and permissions: Sharon. Data meaning: Second Eye. Product decisions: Bob, then the owner.
 
@@ -13,8 +13,8 @@
 ## 1 · Visual identity
 
 - **Type:** Plus Jakarta Sans. Five sizes: headline sentence, result word, section heading, body, label. Nothing on screen below 12px. Numbers in tabular figures.
-- **Colour:** the product's tokens only (`globals.css`, tokens v3). Primary `#245F55` for action and a confirmed positive state; the three band teals (`--pita-*`) for the bands, always named; pale teal for supporting areas; grey for neutral, inactive or unavailable; info blue for notes. `#075056` is the wordmark only.
-- **Amber** has one meaning: «di bawah target», always with those words. *(open: one named product token, Bob)*
+- **Colour:** the product's tokens only (`globals.css`, tokens v3). Primary `#245F55` for action and a confirmed positive state; the three band teals (`--pita-*`) for the bands, always named; pale teal for supporting areas; grey for neutral, inactive or unavailable; a note is pale teal plus the word «Catatan» (no info blue: Bob, 7 December). `#075056` is the wordmark only.
+- **Amber** has one meaning: «di bawah target», always with those words. **One named token** (Bob, 7 December): `--di-bawah-target: #8A5F00` (5.65:1 on white, 4.81:1 on its tint; at least 4.5:1 as text on its tint and 3:1 as a mark). Defined here; built with the 4.5 information blocks, not in 4.1.
 - **Every colour is backed by text or shape.** Bands: ring, hatch, fill. Below target: outline and hatch plus words. A note: a corner mark.
 - **Space and width:** desktop pages use the width (finding on the left, what is running and what can be done on the right). Phone: one column, 16px gutters, targets at least 44px.
 
@@ -24,7 +24,7 @@
 |---|---|---|
 | Filled square (no number) | A tally: a question answered correctly, for a learner, always filled from the left | Which question; any other state |
 | Outline square | One question, counted | — |
-| Numbered tile | A number inside = one question to navigate to (Studio); corner mark + the word «Catatan» = has your note | "Opened" |
+| Numbered tile | A number inside = one question to navigate to (Studio); a teal corner mark + the word «Catatan» = has your note | "Opened" |
 | Dot | One learner; fill, hatch, ring = the three bands; empty = not submitted | On a leader's page; named; ordered as a list; a number per dot |
 | Bar | One learning objective, 0–100, with the black target line | Another scale |
 | Path | The steps of a journey (learner 5, school setup 3, publication 7) | — |
@@ -49,7 +49,7 @@ A piece is a named block only if it has one meaning, appears on more than one bo
 
 ## 4 · Interaction grammar
 
-- **Order on a page:** «Menunggu Anda» first (decisions others put to you; white list; each row a link with a chevron), then «Layak dikerjakan lebih dulu» (PINTAR's suggestion; teal card; only when there is one) or «Langkah berikutnya» (the next step of a path; teal card).
+- **Order on a page (every role, the admin included: Bob, 7 December):** «Menunggu Anda» first (decisions others put to you; white list; each row a link with a chevron), then «Layak dikerjakan lebih dulu» (PINTAR's suggestion; teal card; only when there is one) or «Langkah berikutnya» (the next step of a path; teal card).
 - **Empty is said, once:** «Tidak ada yang menunggu keputusan Anda.» only after a successful empty read. A failed read never looks like "nothing".
 - **A button follows the real eligibility rule,** never a count of what was opened.
 - **Recovery:** every refusal says what happened and what changed (nothing, if nothing did). *(to draw with Daisy from AR-D's refusal texts)*
