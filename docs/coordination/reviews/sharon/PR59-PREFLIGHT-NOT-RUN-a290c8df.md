@@ -41,3 +41,7 @@ I read the three scripts, not only the tests.
 2. journeys 47879244544 green;
 3. Daisy's §2, which Bob has asked for in parallel (no `src`).
 As at 17:45Z ci was running (4 of 17 jobs done, none failed) and journeys was running. If the head moves, I read the delta first.
+
+## Evidence read from the API, 2026-12-07 18:14Z (FINAL not yet given)
+Head still a290c8df36a0dd949e6c8038274db7bc35269a02 (PR and ls-remote). `ci` run 47879250865 concluded `success` (updated 18:05:52Z); journeys run 47879244544 concluded `success` on head_sha a290c8df (jobs A and B success). All 21 check runs on the head are `success`, including «selftest contract (strict, local stack)» (PFL-01..04, SIP-01..06) and «verdict · green only when every job ran and succeeded».
+**Missing for FINAL:** Daisy's §2 on this head. Bob reported a PASS, but I find no record for a290c8df on `lane-daisy` (latest commit there a995d03a, ARD3-KATA; no PR #59 entry). FINAL needs her record to be readable. Once it is, FINAL follows with no further review, provided the head has not moved. Merge is delegated under §2 (no protected path).
