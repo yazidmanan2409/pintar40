@@ -1477,3 +1477,42 @@ Full pace resumes on the owner's morning.
     - anon false;
     - PUBLIC false (read with aclexplode).
 - **Expected AFTER:** service_role false, the rest unchanged. Neither PR touches .github, CLAUDE.md or .claude, so §2 delegation applies.
+
+### 7 Dec 09:16Z: Knowledge reconciliation: Pete and Z-UX (original sessions) reported; all five done
+
+- **Pete** (claude/hopeful-turing-43hvpr 5986de98; checked):
+  - Recovered into docs/design/ux-elevate:
+    - the owner's aim «layar PINTAR dikenali tanpa melihat namanya» (APPROVED);
+    - stop boards after Studio and refine one grammar with Daisy (APPROVED, owner, 7 Dec);
+    - a refreshed «Still open» table with owners;
+    - the capture method (01, OBSERVATION);
+    - copied reviewer lines carry their source commit (blok/README).
+  - Not recovered: the original dot-strip proposal, the 2 Dec mock-up detail and the exact pre-compaction wording. Outcomes are in the change logs.
+  - His messaging traps are already in the handover README.
+- **Z-UX** (claude/z-ux 8af78805, 4db501fb, 91bd5bcd, c2acc92a; checked):
+  - The branch is claude/z-ux, not a reconcile branch. That was its own push rule; accepted.
+  - Recovered:
+    - the fixtures, who reads which row, and the world's existing state (audit/dunia/README);
+    - the siap.sh --app gate and the incident files (APPROVED);
+    - MENJALANKAN.md:
+      - §5 corrected: a push starts no run;
+      - §6 the product-sha walk recipe;
+      - §7 local traps;
+      - §8 known limits;
+    - Daisy's M2 and M4 thresholds in the ar-d.mjs header (APPROVED, Daisy).
+  - Not recovered: everything before 7 Dec 00:31Z (summary only, unchecked) and the scratch walk runners (the recipe replaces them).
+- **Rulings on Z-UX's PROPOSALs** (Bob, 09:16Z, APPROVED as executable safeguards):
+  - (a) Walks exit 4 when the verdict is VOID or STALE; the exit code must agree with the verdict.
+  - (b) A walk refuses ACCEPTED when AUDIT_SHA is set and AUDIT_BRANCH is not.
+  - Both are assigned to the new Z-UX before the AR-D2 acceptance walk, red first, with Sharon reviewing.
+- **OBSERVATIONs carried:**
+  - The 321–389 px anchor band is unmeasured, and scroll-margin is not derived from the real header height. Added to AR-H with Second Eye.
+  - Message latency of 20–40 min, and instructions applied out of order. The owner has already named latency as the larger weakness; the guard covers only the wrong-head half.
+- **All five originals are reconciled and re-archived. Bob's own reconciliation follows.**
+- **Z-UX (new) 09:11Z:**
+  - siap.sh C2/C3 is pushed (claude/audit-79-world 42e4c2c8, audit/79/docker/SIAP-C2-C3.md):
+    - the tag-pull plant was refused;
+    - the foreign-digest plant exited 3;
+    - green is READY with 6/6 containers on the lock's digests;
+    - the ghcr fallback was not exercised end to end (stated limit).
+  - Sharon is reviewing it.
