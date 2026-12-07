@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-D staging (merge 49399e9d; staging run 47779213052 success; Bob's AFTER counts) | Correctly applied on staging; 319-S1 closed; required: main ci 47779213040 green | (this commit) | ARD-BUILD.md |
 | AR-D FINAL on bd91d359 (ci 47770446589 success incl. verdict; journeys 47773454594 success; both read from the API) | FINAL: MET in code, green on the frozen head | (this commit) | ARD-BUILD.md |
 | AR-D settled head ee51e051 (delta from 608d9389: CSS scroll-margin and focus ring, one test, build note; migration sha unchanged) | MET in code; required: ci green on ee51e051 | (this commit) | ARD-BUILD.md |
 | Block «Never» lines updated for option A (block 3 items 4–5 superseded, 5b, 5c; block 4 items 7–8) | Updated; old lines struck, not deleted | (this commit) | BLOCKS-NEVER-LINES.md |

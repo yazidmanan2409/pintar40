@@ -154,3 +154,18 @@ Read from the API by me (REST), not from anyone's word:
 - PR #53 at read: open, head bd91d359, mergeable true, mergeable_state clean. Files touched include none under `.github/workflows`, CLAUDE.md or `.claude`, so the merge is within the delegation.
 
 **FINAL: AR-D is MET in code and green on the frozen head. No condition of mine is open on AR-D.** What stays outside this verdict: production promotion of the migration (owner decision, as for every migration), and the known limit written in ARD-BUILD.md (count by authority, list by teaching appointment, pinned by ARD-D08). Next on my side after merge: AR-D2 build review and the service-account correction (HARDENING-SERVICE-ROLE-SWEEP.md).
+
+---
+
+## AR-D staging verdict (2026-12-07 ~08:30Z)
+
+Merged: PR #53, merge commit 49399e9d8743f4688d8e45dca38c85b64a8cda49 at bd91d359 (API: merged true, merged_at 08:18:52Z).
+
+- **From the API (mine):** staging run 47779213052 (push, head 49399e9d, «staging · database and sign-in») completed **success**; its one job «migrations, sign-in boundary, and (on request) initialisation» success. The migration carries its own DO assert (menunggu_saya registered once in client_rpc_registry and executable by authenticated alone; berlaku_murid_kelas executable by authenticated alone, not anon, not service_role), so a run that applied it and succeeded passed those asserts; a failed assert would have raised and failed the run.
+- **From Bob's read-only AFTER (his word; I do not query staging, counts only):** 323 migrations, latest 20270129100000 (matches origin/main: 323 migration files, the same last name); menunggu_saya present, SECURITY DEFINER, authenticated execute true, anon false; client_rpc_registry row present; berlaku_murid_kelas service_role execute FALSE (319-S1 closed), authenticated true. Each of these matches what lines 128–159 of the migration set and assert.
+- **Not yet in hand:** main `ci` 47779213040 (push, 49399e9d) was in progress at my read. Required: it completes success with every job run, read from the API by me or sent with its id.
+- **Not claimed:** nothing about production (owner's promotion); no behaviour of the page on staging (journeys ran on the frozen head, 47773454594).
+
+**Staging verdict: AR-D is correctly applied on staging** on the API run and Bob's counts, which agree with the migration's own grants. 319-S1 is closed on staging. Open on my side: main ci green on 49399e9d.
+
+Handover for the renewed session: AR-D2 build review (migration(s) restated from the latest definitions with diffs; revoke and DO assert on service_role/authenticated; byte-identity of existing withheld rows incl. 'moved' re-expression; plants S1–S8 and class-calc tests 1–10; cell rule `src/lib/kisi-sel.ts`; EXECUTED per-consumer renders incl. KomposisiSekolah 'definitions' bucket; existing exact-shape pins updated not relaxed; school-zone day case; `alat/periksa-kata.py` on final strings; ci green on the frozen sha from the API) and the service-account correction (HARDENING-SERVICE-ROLE-SWEEP.md: revoke service_role on my_cycle_state, session_outcome, daftar_pengerjaan; DO assert; plant; arc-c4.test.ts:222 and arc-c1 header). Records are in docs/coordination/reviews/sharon/, indexed in README.md; CLASS-GRID-VERSION-RESPONSE.md holds every AR-D2 condition.
