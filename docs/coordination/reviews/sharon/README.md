@@ -8,6 +8,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| Preflight ar79/preflight 78631a90 (npm run preflight; no-stack mode names db steps; build env = ci placeholders; migrasi.sh temp worktree) | MET; no finding (one observation: exit 0 on a no-stack PASS); required: ci green on frozen sha | (this commit) | PREFLIGHT-78631a90.md |
+| Service-account correction built: ar79/service-role 4175056f (migration 20270130100000, DO assert, ARC-C102/C405 pins, HSR-01..03 with plants) | MET in code; no finding; my_cycle_state reading corrected (drop+create, default privileges); required: PR, ci + journeys green on frozen sha | (this commit) | HARDENING-SERVICE-ROLE-SWEEP.md |
 | AR-D CLOSED (main ci 47779213040 on 49399e9d: success, 19/19 jobs incl. verdict, 20/20 check runs; read from the API) | CLOSED on my side; production stays the owner's | (this commit) | ARD-BUILD.md |
 | Service-account correction: review prepared at main 49399e9d (latest grants per function, no service_role caller, eight requirements; Bob's staging read 08:35Z) | Ready; nothing pushed to review | (this commit) | HARDENING-SERVICE-ROLE-SWEEP.md |
 | AR-D2 review opened at 0325db9b (design only, +149 in ARD2-DESIGN.md; §7 build notes match my close; pintar answered by owner 261ebac5) | Nothing to build-review yet; no finding; conditions unchanged | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |

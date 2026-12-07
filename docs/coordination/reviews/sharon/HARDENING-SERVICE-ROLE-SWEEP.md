@@ -77,3 +77,47 @@ So the revoke breaks no caller.
    - Production promotion stays the owner's decision.
 
 **Classification:** Low (no caller; least privilege). This is still a change to an authorisation boundary. The owner approved it conditionally (addendum 02:55Z), so the merge follows that approval and §2, and nothing beyond these three functions is in scope.
+
+---
+
+## Build read: ar79/service-role at 4175056f (2026-12-07 ~09:10Z)
+
+Head 4175056f296c5e5bb3ed7ac13d227af1dcc7f61e (Second Eye; one commit on main 49399e9d; 6 files, +127 −7). Nothing under `.github`, CLAUDE.md or `.claude`. Read from the diff itself.
+
+**My requirements from the prepared section, each met in code:**
+
+1. **The migration.** `20270130100000_three_learner_reads_executable_by_authenticated_alone.sql` sorts after the latest file at the base (20270129100000). It contains only:
+   - `revoke execute … from service_role, anon, public` on each function, by full signature;
+   - `grant execute … to authenticated`.
+   No body is restated, no data is written, and client_rpc_registry is untouched.
+2. **The DO assert** loops over all three functions and raises on each of four conditions: authenticated lacks execute; service_role, anon, or PUBLIC holds it. PUBLIC is read via `aclexplode(coalesce(proacl, acldefault('f', proowner)))`, grantee 0, EXECUTE.
+3. **Old migrations unedited.** 20270128180000 and its assert are untouched. The ci forward-only check enforces this.
+4. **Pins changed, not relaxed:**
+   - ARC-C405 expects exactly `true|false|false|false`.
+   - ARC-C102's `siklusTipe` adds service_role and expects `|truefalsefalse|`.
+   - The arc-c1 header and both manifest «proves» texts say what is now proven.
+5. **New pins with plants.** `selftest/service-role-grants.test.ts` adds HSR-01..03, one per function; HSR-02 is the first pin on session_outcome's grants. Each test:
+   - reads the four grants and requires exactly `true|false|false|false`;
+   - then re-grants service_role inside `begin … rollback` and requires the same read to see `true|true|false|false`, so a read that sees nothing cannot pass;
+   - then re-reads to show the rollback restored the grant.
+   The tests are registered in static.test.ts, and the manifest has HSR-01..03 with `requires: ["db"]`.
+6. **Registry unchanged.**
+
+**A correction to my own reading (prepared section, row 1).** I wrote that `my_cycle_state` kept service_role because the 20260913094000 grant was never revoked. That is wrong. 20270128160000:110 **drops** the function and creates it again, so Supabase's default privileges gave service_role execute on the new function. Second Eye's migration comment says exactly this and is correct. The fix is the same either way: an explicit revoke from service_role, with the assert and HSR-01 catching any future drop-and-create.
+
+**Not counted by me:** Second Eye's red-first run on a golden-DB clone (5 FAIL, then 5 PASS with the migration) and their preflight (7 stack-free steps PASS, db steps NOT RUN). Both are their word. The db evidence is ci on a real stack.
+
+**Verdict: MET in code. No finding.**
+
+**Required for my FINAL:**
+- A PR at the frozen sha.
+- ci green with every job run, including «selftest contract (strict, local stack)» where HSR-01..03, ARC-C102 and ARC-C405 run, and the verdict job.
+- journeys green.
+- Both read from the API by me.
+
+After the merge (delegated under §2, but this is a change to an authorisation boundary already approved by the owner, 02:36Z, conditions 02:55Z):
+- Bob's read-only staging AFTER on the three grants.
+- My staging verdict.
+Production stays the owner's.
+
+**Note carried to AR-D2:** its restated migration(s) must sort after 20270130100000, and must not re-grant service_role on any of the three. HSR-01..03 would catch that.
