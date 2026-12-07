@@ -2027,3 +2027,21 @@ Full pace resumes on the owner's morning.
   - Built on its own branch (claude/z-ux-journeys-mailpit), minimal: audit-journeys.yml only. diagnose-journeys.yml is deliberately left out: a diagnostic, not counted.
   - Sharon reviews it, then it goes to the owner after AR-D2 merges.
   - Until then, journeys results remain acceptable as before: ci is the authority, and the divergence is now named.
+
+### 7 Dec 14:28Z: AR-D2: Daisy §2 ACCEPTED on 63b91e6b; O1 rated material and put to the owner
+
+- **Daisy §2: ACCEPTED** on 63b91e6b only (lane-daisy 4ecb6d07, ARD2-KATA.md; the final ard2-harapan.json, 15 keys).
+  - Basis: Z-UX's walk 45e084dd (SAME; ID 123/0, EN 120/0); words SAMA 15/15; captures at 1280, 390 and 320, against the red-first grid on main.
+  - All eight of her points are met; no new tokens.
+  - kata-terlarang: EN 0 hits; ID 18 hits, none on text this batch added («target tercapai» in metrik.kenaikan.arti, and «Peserta», which AR-G retires).
+- **O1, material (Daisy and Z-UX):** class 8V's /bukti and class report draw «Pemahaman 83%» and «Kenaikan -17 poin», a chapter mean over two tests, on the same page that says «jadi angkanya tidak digabung». The screen contradicts itself, and no wording fixes a combined figure.
+  - Whether the owner's 4 Dec 04:19Z rule («pooling different tests into one percentage is prohibited») reaches the chapter figure is the owner's decision.
+  - Daisy's PROPOSAL if it is withheld: «Lebih dari satu tes. Bab ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.»
+  - **Facts:** main draws the same figure today. Staging has no mixed class (0 rows fed by two or more definitions), and production holds no results, so no user can see it now.
+  - **Bob's recommendation:** merge AR-D2 as frozen, since it is strictly better than main. Withhold the chapter figure in an immediate follow-up batch (AR-D3) before AR-E, using the same rule and Daisy's words. Reopening AR-D2 costs a whole cycle (a push, the walk, Daisy, the runs, Sharon), and today no reader can meet the case.
+- **Carried, non-blocking:**
+  - AR-H: at 1280, a department with eight classes scrolls inside its card, and the not-compared note is cut at the card edge (also on main). Pete's area.
+  - O2: AR-H.
+  - O3: accepted; naming open for AR-G.
+  - O4: no change.
+- **AR-D2 status:** walk, Daisy, ci (19/19) and journeys (A and B) are all on 63b91e6b. Sharon's FINAL (with her O1 rating) and the owner's O1 decision are pending.
