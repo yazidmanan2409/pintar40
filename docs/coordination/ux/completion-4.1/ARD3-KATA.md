@@ -60,3 +60,11 @@ My list is `class.comprehension`, `class.net_gain`, its before-and-after average
 ## Walk (Z-UX)
 
 On class 8V: `/bukti`, the class report (A's lead, «Angka lain», «Kenaikan»), and the `/pimpinan` grid's «Kenaikan» row, at 1280, 390 and 320, ID and EN. Unchanged: 8S, 8T and 8U (figures as today), 8W (below the minimum). **Words:** `alat/ard3-harapan.json` against `hle.ts`, three keys.
+
+## Addendum — school level (18:39Z)
+
+The school report's net gain (`institution.net_gain`) joins AR-D3 (Sharon). The class line says «Ada bab di kelas ini», which misnames the school's figure, so the school report has its own key:
+
+- `laporan.sekolah.banyak_tes` — ID «Lebih dari satu tes. Ada bab di sekolah ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.» EN «More than one test. A chapter in this school was tested with more than one test, so the figures are not combined.»
+
+Same draw rules as the class line: label and line only; no count, no pairs line, no before→after line. Below the minimum keeps its own words. kata-terlarang v3.3: 0 hits. The metric-level question (`laporan.metrik.beberapa_tes`) is answered separately: no new key; use `laporan.kelas.banyak_tes` for a class-level figure and `laporan.bab.banyak_tes` for a chapter row.

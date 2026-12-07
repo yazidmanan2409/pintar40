@@ -12,6 +12,10 @@
     "kisi.kenaikan.banyak_alasan": [
       "Kenaikan kelas yang mengerjakan lebih dari satu tes tidak ditampilkan, karena angkanya tidak digabung.",
       "A class that sat more than one test has no Gain shown, because the figures are not combined."
+    ],
+    "laporan.sekolah.banyak_tes": [
+      "Lebih dari satu tes. Ada bab di sekolah ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.",
+      "More than one test. A chapter in this school was tested with more than one test, so the figures are not combined."
     ]
   }
 }
