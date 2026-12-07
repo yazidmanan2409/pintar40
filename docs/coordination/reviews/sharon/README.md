@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| Block «Never» lines updated for option A (block 3 items 4–5 superseded, 5b, 5c; block 4 items 7–8) | Updated; old lines struck, not deleted | (this commit) | BLOCKS-NEVER-LINES.md |
 | Concept 04 leader footer: L4 («tercatat») and S2 («Yang tidak tampil») | L4: sentence is TRUE (audit of learner_detail.opened), KEEP with four conditions; S2: not as drawn, generic rule + proposed meaning | (this commit) | LEADER-FOOTER-RULINGS.md |
 | AR-D2 pre-build review of ARD2-DESIGN.md (ar79/ar-d2 07760258): design accepted, eight required changes (test identity, precedence plant, consumers executed not grepped, key names and day, school-level calculator, limits recorded) | Design ACCEPTED with required changes; nothing built; required: my review of migration and cell rule, ci green on the frozen sha | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
 | AR-D frozen candidate 608d9389 (Daisy M4 final: «belum mengumpulkan» on each running row; no migration) | MET in code; required: ci green on the frozen head | (this commit) | ARD-BUILD.md |
