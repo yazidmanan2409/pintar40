@@ -1,3 +1,5 @@
+> **SUPERSEDED (7 Dec 2026, Bob via Daisy):** historical record only; do not act on it. The current pack is `docs/coordination/handover/daisy.md` on `claude/bob-41-master-plan`.
+
 # Daisy · resumption record (pause for the long weekend, 26 Nov 2026, on the owner's instruction)
 
 > **Resume only on the owner's instruction.** Until then, Daisy does no development, no new assessments or discretionary reviews, no merges and no scope changes. Staging and production are untouched.
