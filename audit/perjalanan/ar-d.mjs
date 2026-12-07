@@ -35,6 +35,15 @@
 //          the old «Ada yang bisa Anda selesaikan sekarang di Studio.»
 //      M0  with nothing waiting (the world as loaded), the teacher's home: no «Menunggu Anda» row, and exactly the
 //          empty line «Tidak ada yang menunggu keputusan Anda.» (menunggu.kosong: no «hari ini»)
+//   R2-kartu  R-2 on the class card (Daisy ARD-WALK M4; Bob 7 Dec 03:20Z): with three or more running assessments in 8A (the
+//       world as loaded; fewer is red, a world that cannot show the fault), the 8A card on /mengajar shows no per-assessment
+//       fraction («2/6 …») and at most one count line («… — {n} murid»)
+//   K1  Daisy ARD-WALK M1 (Bob 03:20Z): ONE «Menunggu Anda» shape: its label the same size, case, spacing and weight on every
+//       surface that draws it (teacher home and class page, Studio home); on /pimpinan no label (K1-pimpinan: the count line
+//       says it) and a gap before the next line; on the Studio queue no block at all (K1-antrean; Daisy C6)
+//   K3  Daisy ARD-WALK M3: on the class page the block leaves the same space before what follows as on the home
+//   T-* the owner's route links (Bob 03:09Z): every non-zero row on each surface is a link that opens for its caller; lepas
+//       and lanjut open the class's «Siapa» (/mengajar/<class>/siapa) with no other id; no URL carries a learner's id
 //   R2  R-2 (§0a): on /mengajar and /mengajar/[8A] (the world as loaded: W9's open Uji Penguasaan in 8A), each running
 //       assessment is named ONCE on the page, and every date on its «Sedang berjalan» row carries a label («dibuka …»,
 //       and «jadwal ditutup …» or «tanpa jadwal tutup»): no bare date.
@@ -73,6 +82,8 @@ const KOREKSI = /\b1 perbaikan kunci menunggu konfirmasi Anda\b|\b1 key correcti
 const KOREKSI_APAPUN = /perbaikan kunci menunggu konfirmasi Anda|key corrections? waiting for your confirmation/i;
 const TAK_ADA_STUDIO = /Tidak ada yang menunggu tindakan Anda di Studio|Nothing in the Studio is waiting for you/i;
 const LAYAK = /^(Layak dikerjakan lebih dulu|Worth doing first)$/i;
+const UUID_G = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+const BELUM_TERSEDIA = /Halaman ini belum tersedia untuk akun Anda|not available for your account/i;
 const HITUNG = /\b(\d+|Satu|One) (keputusan menunggu Anda|decisions? (are|is) waiting for you)/i;
 const BERJALAN = /^(Sedang berjalan|Currently open|Yang sedang berjalan di kelas ini|Open in this class right now)$/i;
 const DIBUKA = /(dibuka|opened) \S/i;
@@ -99,6 +110,7 @@ for (const lebar of LEBAR) {
   // every world load makes new ids: guru and K are read again after each load (a stale K opened a class the teacher
   // no longer has, «Halaman ini belum tersedia», and turned M1-kelas and M5-kelas red for the harness's reason)
   let guru = D["smp.guru8a"], K = D["smp.kelas8a"];
+  const BENTUK = {};   // the block's shape per surface this width (Daisy M1, M3), compared after the last part
   const segar = () => { D = dunia(); guru = D["smp.guru8a"]; K = D["smp.kelas8a"]; };
   let j = await jalan({ perjalanan: "ar-d", lebar, zona: "WIB", nama: "AR-D · tanpa yang menunggu · R-2", label: [LABEL_M[0]] });
   let P = pemeriksa(j);
@@ -131,6 +143,22 @@ for (const lebar of LEBAR) {
       }
     });
   }
+  // R-2 on the class card (Daisy M4; Bob 03:20Z): the card keeps one count line and no per-assessment fraction. The world as
+  // loaded has several running assessments in 8A at once; with fewer than three it cannot show the fault, so that is red too
+  await j.langkah("R2-kartu", "R-2 on the class card: no per-assessment fraction, only its count line", async ({ foto, data }) => {
+    await buka(j, "/mengajar"); await foto("r2-kartu");
+    const kartu = await j.page.evaluate((kid) => {
+      const a = document.querySelector(`main [data-tur="kelas"] a[href$="/mengajar/${kid}"]`);
+      return a ? a.innerText.replace(/\s+/g, " ").trim() : null;
+    }, K);
+    const r = await berjalan(j);
+    const di8A = r.baris.filter((x) => /· 8A\b/.test(x.teks)).length;
+    const pecahan = kartu ? (kartu.match(/\d+\s*\/\s*\d+/g) ?? []) : null;
+    const garis = kartu ? (kartu.match(/— \d+ (murid|learners?)/gi) ?? []).length : 0;
+    data("words_kartu", kartu);
+    P.nyatakan("R2-kartu", "/mengajar", di8A >= 3 && kartu !== null && pecahan.length === 0 && garis <= 1,
+      { berjalan_di_8A: di8A, kartu, pecahan, garis_hitung: garis, ...(di8A < 3 ? { sebab: "fewer than three running assessments in 8A: the world cannot show the fault" } : {}) });
+  });
   await j.langkah("M7", "L-83: Dimas's W12 draft package, its head in «Perlu tindakan», names its next step", async ({ foto, data }) => {
     await buka(j, `/studio/paket/${encodeURIComponent(D["w12.paket"].kursus)}`, /Saya mengajar|I teach/); await foto("m7-paket");
     const isi = await teks(j);
@@ -161,6 +189,8 @@ for (const lebar of LEBAR) {
       data(`words_${nm}`, isi.slice(0, 900));
       P.nyatakan(`M1-${nm}`, jalur, !!b && !b.n_tak_cocok && LANJUT.test(b.teks) && b.sebelumLayak !== false && !KOSONG.test(isi),
         { blok: b?.teks ?? null, sebelum_layak: b?.sebelumLayak ?? null, kosong_tampil: KOSONG.test(isi) });
+      const g = await bentuk(j); BENTUK[`M1-${nm}`] = g;
+      await rute(j, P, `T-M1-${nm}`, jalur, g, K, muridDari(D));
     }
     await keluar(j);
   });
@@ -177,6 +207,12 @@ for (const lebar of LEBAR) {
     P.nyatakan("M2", "/pimpinan", !!b && !b.n_tak_cocok && ULANG_PIMPINAN.test(b.teks) && KOREKSI.test(b.teks) && n !== null && n === jumlah
       && !NIHIL_LAMA.test(isi) && !KOSONG.test(isi),
       { blok: b?.teks ?? null, baris_dihitung: baris, baris_jumlah: jumlah, baris_hitung: h?.[0] ?? null, nihil_tampil: NIHIL_LAMA.test(isi) || KOSONG.test(isi) });
+    // Daisy M1: on /pimpinan the count line already says «menunggu Anda», so the block draws no label, and the next line
+    // does not run on from its last row
+    const g = await bentuk(j);
+    P.nyatakan("K1-pimpinan", "/pimpinan", g.ada && g.label === null && g.baris.length > 0 && (g.jarak_sesudah === null || g.jarak_sesudah >= 16),
+      { label: g.label ?? null, jarak_sesudah: g.jarak_sesudah ?? null, sesudah: g.sesudah ?? null });
+    await rute(j, P, "T-M2", "/pimpinan", g, K, muridDari(D));
   });
   await j.langkah("M3", "the second person on Studio's home and in the queue", async ({ foto, data }) => {
     await buka(j, "/studio", /Saya mengajar|I teach/); await foto("m3-studio");
@@ -184,12 +220,17 @@ for (const lebar of LEBAR) {
     data("words_studio", isi.slice(0, 900));
     P.nyatakan("M3-beranda", "/studio", KOREKSI.test(isi) && !TAK_ADA_STUDIO.test(isi),
       { koreksi: (isi.match(KOREKSI_APAPUN) ?? [null])[0], tak_ada_tampil: TAK_ADA_STUDIO.test(isi) });
+    BENTUK["M3-studio"] = await bentuk(j);
+    await rute(j, P, "T-M3-beranda", "/studio", BENTUK["M3-studio"], K, muridDari(D));
     await buka(j, "/studio/tinjau", /Saya mengajar|I teach/); await foto("m3-antrean");
     const q = await teks(j);
     data("words_queue", q.slice(0, 900));
     const tautan = await j.page.locator(`main a[href*="/studio/tinjau/kunci/${D["ard.koreksi"]}"]`).count();
-    P.nyatakan("M3-antrean", "/studio/tinjau", KOREKSI.test(q) && tautan === 1,
-      { koreksi: (q.match(KOREKSI_APAPUN) ?? [null])[0], tautan_ke_koreksi: tautan });
+    // Daisy C6 (ARD-KATA §4 amended): the queue's own heading and card say it; the block is not drawn here. The queue lists
+    // the correction (its link), whatever sentence its card uses
+    P.nyatakan("M3-antrean", "/studio/tinjau", tautan === 1, { koreksi: (q.match(KOREKSI_APAPUN) ?? [null])[0], tautan_ke_koreksi: tautan });
+    const gq = await bentuk(j);
+    P.nyatakan("K1-antrean", "/studio/tinjau", !gq.ada && !(await blok(j)), { blok: gq.ada ? gq : null });
     await keluar(j);
   });
   await j.langkah("M4", "the proposer: nothing waits for her own confirmation", async ({ foto, data }) => {
@@ -231,6 +272,8 @@ for (const lebar of LEBAR) {
       data(`words_${nm}`, isi.slice(0, 900));
       P.nyatakan(`M5-${nm}`, jalur, !!b && !b.n_tak_cocok && DITAHAN.test(b.teks) && b.sebelumLayak !== false && !KOSONG.test(isi),
         { blok: b?.teks ?? null, sebelum_layak: b?.sebelumLayak ?? null, kosong_tampil: KOSONG.test(isi) });
+      const g = await bentuk(j); BENTUK[`M5-${nm}`] = g;
+      await rute(j, P, `T-M5-${nm}`, jalur, g, K, muridDari(D));
     }
     await keluar(j);
   });
@@ -257,6 +300,8 @@ for (const lebar of LEBAR) {
       const bocor = (t) => [galih.nama, ALASAN_F, "RECONNECT", "RECOVERY", "perangkat murid"].filter((w) => w && t.includes(w));
       P.nyatakan("MF-beranda", "/studio (peninjau)", INTEGRITAS.test(isi) && bocor(isi).length === 0,
         { baris, bocor: bocor(isi) });
+      BENTUK["MF-studio"] = await bentuk(j);
+      await rute(j, P, "T-MF-beranda", "/studio (peninjau)", BENTUK["MF-studio"], K, muridDari(D));
       await buka(j, "/pimpinan", /Saya memimpin bagian sekolah|I lead part of the school/); await foto("mf-pimpinan");
       const pm = await teks(j);
       const bp = await blok(j);
@@ -267,12 +312,21 @@ for (const lebar of LEBAR) {
       P.nyatakan("MF-pimpinan", "/pimpinan (peninjau)", !!bp && !bp.n_tak_cocok && INTEGRITAS.test(bp.teks) && bocor(bp.teks).length === 0
         && np !== null && np === rows.reduce((a, n) => a + n, 0) && !NIHIL_LAMA.test(pm) && !KOSONG.test(pm),
         { blok: bp?.teks ?? null, baris_dihitung: rows, baris_hitung: hp?.[0] ?? null, bocor: bp ? bocor(bp.teks) : [] });
+      const gp = await bentuk(j);
+      await rute(j, P, "T-MF-pimpinan", "/pimpinan (peninjau)", gp, K, muridDari(D));
       await buka(j, "/studio/integritas");
       if (TANAM.has("mf")) await j.page.evaluate(() => { const p = document.createElement("p"); p.textContent = "Tidak ada catatan yang menunggu tinjauan Anda."; document.querySelector("main")?.prepend(p); });
       await foto("mf-integritas");
       const q = await teks(j);
       data("words_queue", q.slice(0, 900));
       P.nyatakan("MF-antrean", "/studio/integritas", !/Tidak ada catatan yang menunggu tinjauan Anda|No note is waiting for your review/i.test(q), { kata: q.slice(0, 300) });
+      // Daisy M1: ONE shape. Every surface that draws the label draws it the same (size, case, spacing, weight)
+      const gaya = Object.entries(BENTUK).filter(([, g]) => g?.ada).map(([k, g]) => [k, g.label ? `${g.label.fontSize}|${g.label.textTransform}|${g.label.letterSpacing}|${g.label.fontWeight}` : null]);
+      P.nyatakan("K1", "one «Menunggu Anda» shape", gaya.length >= 3 && gaya.every(([, x]) => x) && new Set(gaya.map(([, x]) => x)).size === 1, { gaya: Object.fromEntries(gaya) });
+      // Daisy M3: the class page leaves the same space after the block as the home (~60 px there; ~8 px seen on the class)
+      const gb = BENTUK["M1-beranda"]?.jarak_sesudah, gk = BENTUK["M1-kelas"]?.jarak_sesudah;
+      P.nyatakan("K3", "/mengajar/[8A] spacing after the block", gb != null && gk != null && gk >= 24 && Math.abs(gk - gb) <= 16,
+        { jarak_beranda: gb ?? null, jarak_kelas: gk ?? null, sesudah_kelas: BENTUK["M1-kelas"]?.sesudah ?? null });
       await keluar(j);
       await masukEmail(j, guru); await lewatiTur(j);
       await buka(j, "/mengajar");
@@ -345,10 +399,13 @@ async function blok(j) {
     // words: a hook without the heading's words, or the words outside the hook, is no block
     // the block's hook is data-menunggu-anda (Second Eye 08:12Z; UX-37's data-menunggu={classId} on /mengajar's class
     // rows is another thing). It counts only when it holds the heading; never on its own
-    if (!h) return null;
-    const kait = [...document.querySelectorAll("main [data-menunggu-anda]")].find((e) => e.contains(h)) ?? null;
-    let wadah = h.parentElement;
-    while (wadah && wadah.tagName !== "MAIN" && rapi(wadah.innerText) === rapi(h.innerText)) wadah = wadah.parentElement;
+    // Daisy M1 (ARD-WALK-DAISY 03:30Z): /pimpinan drops the label, so there the hook alone counts, and only when it holds
+    // counted rows (li[data-menunggu-jenis]); an empty hook is no block
+    const kaitSaja = [...document.querySelectorAll("main [data-menunggu-anda]")].find((e) => e.querySelector("[data-menunggu-jenis]")) ?? null;
+    if (!h && !kaitSaja) return null;
+    const kait = h ? ([...document.querySelectorAll("main [data-menunggu-anda]")].find((e) => e.contains(h)) ?? null) : kaitSaja;
+    let wadah = h ? h.parentElement : kaitSaja;
+    while (h && wadah && wadah.tagName !== "MAIN" && rapi(wadah.innerText) === rapi(h.innerText)) wadah = wadah.parentElement;
     if (kait) wadah = kait;
     const l = semua.find((e) => reL.test(rapi(e.textContent)) && ![...e.children].some((c) => reL.test(rapi(c.textContent))));
     const baris = [...wadah.querySelectorAll("a, li, p, .pin-row")].map((e) => rapi(e.innerText)).filter((t) => /^\d+ /.test(t));
@@ -357,11 +414,65 @@ async function blok(j) {
     return {
       teks: rapi(wadah.innerText),
       baris: [...new Set(baris)],
-      sebelumLayak: l ? !!(h.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_FOLLOWING) : null,
+      sebelumLayak: l ? !!(wadah.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_FOLLOWING) : null,
       kait: !!kait, n_tak_cocok: nSalah,
     };
   }, [JUDUL_M.source, LAYAK.source]);
 }
+
+/**
+ * The block's SHAPE (Daisy M1, M3; Bob 03:20Z): its label's style, its rows (kind, n, link), and the gap between the block's
+ * bottom and the next visible thing after it. Read by the hook; `label` is null when the hook holds no «Menunggu Anda».
+ */
+async function bentuk(j) {
+  return j.page.evaluate((judul) => {
+    const re = new RegExp(judul, "i"), rapi = (t) => (t ?? "").replace(/\s+/g, " ").trim();
+    const b = document.querySelector("main [data-menunggu-anda]");
+    if (!b) return { ada: false };
+    const h = [...b.querySelectorAll("*")].find((e) => re.test(rapi(e.textContent)) && ![...e.children].some((c) => re.test(rapi(c.textContent)))) ?? null;
+    const cs = h ? getComputedStyle(h) : null;
+    let n = b, sesudah = null;
+    while (n && n.tagName !== "MAIN" && !sesudah) {
+      let x = n.nextElementSibling;
+      while (x && x.getBoundingClientRect().height === 0) x = x.nextElementSibling;
+      sesudah = x; n = n.parentElement;
+    }
+    return {
+      ada: true,
+      label: cs ? { teks: rapi(h.textContent), fontSize: cs.fontSize, textTransform: cs.textTransform, letterSpacing: cs.letterSpacing, fontWeight: cs.fontWeight } : null,
+      jarak_sesudah: sesudah ? Math.round(sesudah.getBoundingClientRect().top - b.getBoundingClientRect().bottom) : null,
+      sesudah: sesudah ? rapi(sesudah.innerText).slice(0, 60) : null,
+      baris: [...b.querySelectorAll("[data-menunggu-jenis]")].map((e) => ({ jenis: e.getAttribute("data-menunggu-jenis"), n: Number(e.getAttribute("data-n")), href: e.querySelector("a")?.getAttribute("href") ?? null, teks: rapi(e.innerText) })),
+    };
+  }, JUDUL_M.source);
+}
+
+/**
+ * THE ROUTES (Bob 03:09Z, the owner's route links): every non-zero row on a surface opens its target. lepas/lanjut open the
+ * class's «Siapa» (/mengajar/<class>/siapa) and carry no other id; no row's URL carries a learner's id; the target opens
+ * for this caller (no error status, not «Halaman ini belum tersedia»). Every caller here can open its targets, so every
+ * row must be a link; the plain-text case (a caller who cannot open the target) needs its own fixture.
+ */
+async function rute(j, P, id, jalur, g, kelas, murid) {
+  if (!g?.ada) { P.nyatakan(id, jalur, false, { sebab: "no «Menunggu Anda» block on the page" }); return; }
+  const hasil = [];
+  for (const b of g.baris.filter((x) => x.n > 0)) {
+    const r = { jenis: b.jenis, n: b.n, href: b.href };
+    if (!b.href) { r.salah = "plain text, not a link (this caller can open the target)"; hasil.push(r); continue; }
+    const uu = b.href.match(UUID_G) ?? [];
+    r.id_murid = uu.filter((u) => murid.has(u));
+    if (r.id_murid.length) r.salah = "a learner's id in the URL";
+    else if (["lepas", "lanjut"].includes(b.jenis) && !(new RegExp(`^/mengajar/${kelas}/siapa(?:[?#]|$)`).test(b.href) && uu.every((u) => u === kelas)))
+      r.salah = "lepas/lanjut must open the class's «Siapa» with no other id";
+    const res = await j.page.goto(`${APP}${b.href}`).catch(() => null);
+    const isi = await teks(j);
+    r.status = res?.status() ?? null;
+    if (!r.salah && ((r.status ?? 0) >= 400 || BELUM_TERSEDIA.test(isi))) r.salah = "the target does not open for this caller";
+    hasil.push(r);
+  }
+  P.nyatakan(id, jalur, hasil.length > 0 && hasil.every((r) => !r.salah), { baris: hasil });
+}
+const muridDari = (D) => new Set(Object.entries(D).filter(([k]) => /murid/.test(k)).flatMap(([, v]) => JSON.stringify(v).match(UUID_G) ?? []));
 
 /** The «Sedang berjalan» rows, and how many times each row's assessment is named anywhere in main. */
 async function berjalan(j) {
