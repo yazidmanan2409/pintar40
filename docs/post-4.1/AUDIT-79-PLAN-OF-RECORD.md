@@ -1924,3 +1924,18 @@ Full pace resumes on the owner's morning.
      - C3 must fail on any running container whose image is not in the lock, with a test.
      - Both go in the scripts/dev PR. Neither is new 4.1 scope.
 - **Daisy (12:38Z, before the hold):** words on 63b91e6b read SAMA 15, BEDA 0, BELUM 0 in ID and EN; kata-terlarang v3.3 has 0 hits. hle.ts and src/ are unchanged since 68ed3453. Recorded on lane-daisy 54e132bf (ARD2-KATA.md). Her §2 PASS waits only on Z-UX's walk of this sha, with the head the same at start and end.
+
+### 7 Dec 12:44Z: Owner direction: pause all knowledge-base work
+
+- **Owner's words:** «pause all knowledge base work. The work is killing the development work indirectly.»
+- **Paused until the owner lifts it:**
+  - PR #56 (not merged; open at 656dec9d, ci green; Sharon's KB-E MET on content, FINAL not given);
+  - Second Eye's DEV-SETUP amendment from the gap-2 PROPOSALs, and his C/D/F accuracy read;
+  - the declaration that the knowledge base is complete;
+  - the KB step in batch closure.
+  Sharon and Second Eye were told at 12:47Z.
+- **Not paused (development work):**
+  - AR-D2, which resumes at 22:00Z;
+  - Second Eye's AR-D2 preflight SUMMARY (evidence);
+  - the scripts/dev safeguard PR under Sharon's 20c5db1b rulings.
+- **Consequence, stated for the owner:** ACTIVE-GOVERNANCE §2 and §4 make knowledge-base currency a closure condition. While the pause holds, a batch can reach «closed on staging» but not «closed». AR-D2 will be reported as «closed on staging, KB update deferred by the owner's pause» until the pause is lifted. This direction is the owner's, and it suspends that condition. The governance text is not edited.
