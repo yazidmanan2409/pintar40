@@ -33,3 +33,22 @@ Could reasonably have been anticipated: yes; the draft already marks the questio
 
 ## What I need from the owner, if anyone wants more than today
 Only item 1.1: naming all learners below the school's target is not available today; it is a decision, with its own narrow read, red first, reviewed by me.
+
+---
+
+## Addendum, 2026-12-07 ~03:15Z: concept 04 (c06e9fcd), the class × objective map at school level; «belum cukup bukti» named or not
+
+**Q: may the class × objective map for a chapter the leader selects appear at school level under today's thresholds?**
+Yes, as a change of form. The grid already exists on /pimpinan: `KisiTopik` («topics × classes», CONTOH LAPORAN 3-kadep, approved 7 Nov). Each cell is that class's own `class.topic_mastery` envelope, re-authorized for the reader (audiences: educator, head of department, dean, school admin; class minimum 5 learners), classes only and never teachers, no student, nothing summed across classes (WP7C); a class whose figure the reader may not see is left out without a word. I have no earlier Sharon review record of that grid in my files; I take its approval from the code's own header and the same envelopes and thresholds, and I rely on that, not on a ruling of mine. A map is that table in colour.
+Conditions for the map:
+1. **The cell is the envelope's value, nothing else.** A cell below the class minimum is the one «belum cukup bukti» shape; no value is estimated or borrowed from other classes. The number is written beside the colour, and «di bawah target» is said in words, not by colour alone (G-03).
+2. **No aggregate.** No school-wide row or column figure computed from class cells, no average across classes, no ranking of classes (row order not by result). The existing lead sentence that counts topics below target in more than half the classes is a count and may stay.
+3. **Scope is the reader's own.** The class list is the classes the reader may see. «7 dari 12 kelas sudah bisa dibaca» is allowed only if 12 is the reader's own scope; a head of department must not learn how many classes the school has beyond theirs. A class the reader may not see is absent, with no gap, no «n hidden», no greyed column.
+4. **A withheld count is the envelope's own.** A header like «3 dari 5» (learners with evidence of the minimum) is acceptable only as the envelope gives it to this reader; it says how many have sat, never who. For a tiny class I would prefer «belum cukup» without the number on the leader's page; Daisy and the owner may keep the number where the teacher's own report already says it.
+5. **No names, no per-learner dots, no per-learner drill from the map**; opening one learner stays its own recorded act.
+6. **The chapter selector** changes only which chapter's cells are drawn; it adds no new read and no combination of chapters into one figure.
+
+**Q: must each withheld figure be named inside the single «belum cukup bukti» state?**
+Yes, compactly. The standing rule (P14, 2b) is that a figure not shown keeps its place and says what it is, how far it is from appearing and what will make it appear. One compact list inside the one state meets it: figure (and class), how far (n of needed), what makes it appear. Two limits:
+- **A refusal is not an absence of evidence.** A figure the reader is not permitted to see must not appear in that list or fold into «belum cukup bukti»: it would reveal that it exists and promise that it will appear. Not-permitted stays out without a word; only the figures the reader may see and that lack evidence are listed. The design needs two states in its logic even if the screen shows one.
+- **Class and topic only.** Naming the gap by class and topic is fine; never by learner, teacher or a count small enough to point at one person.
