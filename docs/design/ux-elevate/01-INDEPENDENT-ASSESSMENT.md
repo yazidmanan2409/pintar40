@@ -7,6 +7,12 @@
 
 **A limit to state first:** the classes with enough results to show real figures live in the development school, which may not be used for shared screenshots. I studied those screens but none appears in this work; the concepts use invented data.
 
+**How the walk and the captures were made** — *OBSERVATION (operational, for whoever repeats it):*
+- **Setup.** A separate worktree on `main` with `audit/dunia` taken from `claude/audit-79-world`. Run `scripts/dev/siap.sh`, then `audit/dunia/muat.sh`, then build and `next start -p 3999 -H 127.0.0.1`. The synthetic certificates are issued with the walk's `terbitkan.mjs`.
+- **What may not appear in a shared capture:** the development school, the evaluation personas, and the bootstrap tenant with its classes. The product footer names a real person, so captures hide it with `.pin-kaki{display:none!important}`.
+- **Traps.** A generic click-walker misclicked inside Uji Penguasaan, and a test resumes at the first unanswered question, so the sitting needed its own short script. Tour screenshots came out blank until the walker opened `/belajar` first.
+- **Boards.** The HTML in `konsep/` is rendered with Playwright at 2× (CSS width 1148 for board 01, 1150 for 04, 920 for the rest; `blok-gambar` 1500). The 12 px floor is checked on computed font size, not by eye. A review from the PNG read 12 px cell text as 11 px, while the same measure found real 11 px phone-tab labels.
+
 ---
 
 ### The one-sentence finding

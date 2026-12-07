@@ -3,6 +3,10 @@
 
 **Status:** third draft, 7 December 2026: six boards, revised after Daisy's review of the second draft (TINJAUAN-PETE-D2), Sharon's recommendations, and the owner's reviews of concepts 04 and 06. Recommendations only; none of this is implementation approval. Recommendations and visual concepts only. No product code, database or deployment was touched. Every name and number in the images is invented.
 
+**The owner's aim for this work** — *APPROVED (owner, review of the first draft, 7 December):* PINTAR is honest, careful and calm, but it says everything in sentences. «Tujuannya: layar PINTAR dikenali tanpa melihat namanya.» Recognition is to come from a small set of repeated shapes, each with one meaning, not from more decoration.
+
+**Why the boards stopped at Studio** — *APPROVED (owner, after concept 04, 7 December):* finish concept 06, then stop adding boards and refine one coherent grammar with Daisy. It covers visual identity, vocabulary, information blocks, interaction, language, accessibility and medium. It stays practical, not a large manual. Bob settles product questions. *HISTORICAL REASONING:* each new board was re-raising the same questions (dots, card names, colour roles) in a new place; one grammar answers them once.
+
 **Read with:** `01-INDEPENDENT-ASSESSMENT.md` (what I found). The images are in `konsep/`, with their HTML sources beside them.
 
 ---
@@ -197,14 +201,24 @@ The language sheet now carries Daisy's register of one meaning per element («Sa
 
 ## Still open
 
-| Point | For |
-|---|---|
-| Daisy will judge the concepts for wording and accessibility first, then layout. | Daisy |
+*Refreshed 7 December, 09:10 UTC. The table above it is the history.*
+
+| Point | Owner of the answer | Label |
+|---|---|---|
+| Whether «Sertifikat terbit» may appear on the leader page; removed until it has a key. | Second Eye, after AR-D merges and AR-D2 is built (Bob) | OBSERVATION |
+| Whether «Saran dari Uji Penguasaan» shows on a passed result. | Second Eye, same timing | OBSERVATION |
+| What a page draws when its read fails (the error state of every block). | Second Eye | OBSERVATION |
+| «Built from» on the five block pages, and confirmation of each guarantee's test level. | Second Eye, same timing | OBSERVATION |
+| One phrase for a class not yet readable: «Belum dapat dibaca» (leader grid) or today's «Belum cukup bukti…» (class report). | Owner, through AR-G | OBSERVATION |
+| A child-level explanation of «soal penting» on the learner's result. It is a candidate on Daisy's AR-G list, not drawn. | Daisy, AR-G | PROPOSAL |
+| Whether leaders should tell «nobody has sat» apart from «too few». Today it is one state; Sharon wants the wording before anything is drawn. | Owner, then Sharon | OBSERVATION |
+| A «not shown» line on the teacher's class page. None is drawn; one is written only if Sharon or Bob asks, and it must be a static statement about what the page draws. | Sharon / Bob, wording by Daisy | OBSERVATION |
+| The headline sentences on concepts 04 and 06 have no product key yet. | Daisy, AR-G | OBSERVATION |
 
 **On my 2 December mock-ups:** the Pemetaan Awal to Uji Penguasaan line and the «+34 poin» are withdrawn; the two assessments use different questions and must not be joined. Evaluative sentences about one learner are withdrawn. Bantuan, Laporkan masalah, ID/EN and Keluar are present in every frame here.
 
 ## Not yet done
 
 - No further boards are planned. The certificate stays as it is. The next work is refining the grammar with Daisy (§6).
-- Concept 04 (head of school) asks Sharon one question: may the class × objective map for a chosen chapter appear at school level with today's thresholds.
+- Concept 04 (head of school) asks Sharon one question: may the class × objective map for a chosen chapter appear at school level with today's thresholds. *HISTORICAL REASONING: answered.* The owner decided option A for the existing /pimpinan grid (AR-D2, in 4.1), and Sharon's comparable-cell rules apply; concept 04 is drawn to them.
 - 320px and English are drawn as concept 07 for the learner and teacher; English terms are placeholders until checked against the product's glossary.
