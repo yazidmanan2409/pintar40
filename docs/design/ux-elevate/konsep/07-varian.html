@@ -40,9 +40,9 @@ body { width: 1840px; }
 .syarat { margin-top: 20px; display: grid; gap: 10px; }
 .syarat div { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 14px; background: #fff; border: 1px solid var(--rule); }
 .syarat .tanda { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; background: var(--teal); color: #fff; }
-.syarat .belum-tanda { background: transparent; color: var(--warm); box-shadow: inset 0 0 0 2px var(--warm); }
+.syarat .belum-tanda { background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
 .syarat b { display: block; font-size: 15px; } .syarat small { font-size: 12.5px; color: var(--ink-2); }
-.syarat .perlu { border-color: var(--warm); background: #FFFDFA; }
+.syarat .perlu { border-color: var(--garis-kuat); background: #fff; }
 .baca { margin-top: 20px; }
 .baca a { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-top: 8px; padding: 14px 16px; border-radius: 14px; background: var(--tint); font-weight: 700; }
 .baca a small { display: block; font-weight: 500; color: var(--ink-2); font-size: 12.5px; }
@@ -98,7 +98,7 @@ body { width: 1840px; }
           <p style="margin-top:8px;font-size:14px;color:var(--ink-2)">Satu dari dua syarat belum terpenuhi.</p>
           <div class="syarat">
             <div><span class="tanda">✓</span><span><b>Persentase memenuhi target</b><small>Persentase penguasaan bab ini sudah memenuhi target.</small></span></div>
-            <div class="perlu"><span class="tanda belum-tanda">!</span><span><b>Soal penting belum tepat</b><small>Ada soal penting yang belum dijawab dengan tepat.</small></span></div>
+            <div class="perlu"><span class="tanda belum-tanda" aria-hidden="true"></span><span><b>Soal penting belum tepat</b><small>Ada soal penting yang belum dijawab dengan tepat.</small></span></div>
           </div>
           <div class="hitung" style="white-space:normal"><span class="deret"><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal kosong"></i></span>5 dari 6 soal dijawab tepat.</div>
           <div class="baca"><div class="label">Masih terbuka untuk Anda</div><a><span>Baca lagi: Menyelesaikan Persamaan</span><span>›</span></a></div>

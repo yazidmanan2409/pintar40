@@ -11,8 +11,9 @@ body { width: 1500px; }
 .row p.s { font-size: 13.5px; color: var(--ink-2); margin-top: 8px; }
 .lebar { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-bottom: 8px; display: block; }
 .m-card { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px 4px; }
+.m-card a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .m-card a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; border-top: 1px solid var(--rule); font-weight: 700; font-size: 14.5px; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; } .m-card a span { color: var(--ink-3); text-decoration: none; }
-.t-card { background: var(--teal); color: #fff; border-radius: 16px; padding: 18px 20px; margin-top: 12px; } .t-card .label { color: #BFE0DC; } .t-card h3 { font-size: 17px; font-weight: 800; margin: 5px 0; line-height: 1.25; } .t-card p { font-size: 13px; color: #D8ECE9; } .t-card .btn { background: #fff; color: var(--teal); margin-top: 12px; }
+.t-card { background: var(--teal); color: #fff; border-radius: 14px; padding: 18px 20px; margin-top: 12px; } .t-card .label { color: #BFE0DC; } .t-card h3 { font-size: 17px; font-weight: 800; margin: 5px 0; line-height: 1.25; } .t-card p { font-size: 13px; color: #D8ECE9; } .t-card .btn { background: #fff; color: var(--teal); margin-top: 12px; }
 .kosong-line { font-size: 15px; color: var(--ink-2); margin-top: 12px; }
 .tally { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-2); } .tally .d { display: flex; gap: 4px; }
 .tiles { display: flex; gap: 6px; } .tile { position: relative; width: 44px; height: 44px; border-radius: 7px; border: 1px solid var(--garis-kuat); background: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; } .tile.ada { background: var(--tint); } .tile.ada::after { content: ""; position: absolute; top: -1px; right: -1px; border-top: 14px solid var(--teal-2); border-left: 14px solid transparent; border-top-right-radius: 7px; } .tile.kini { border: 2px solid var(--ink); }
@@ -20,7 +21,7 @@ body { width: 1500px; }
 .hit { display: flex; justify-content: space-between; align-items: baseline; font-size: 14.5px; font-weight: 700; } .hit b { font-size: 18px; color: var(--teal); } .hit b span { font-size: 12px; color: var(--ink-3); }
 .bar { position: relative; height: 6px; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 1px var(--garis-kuat); margin-top: 8px; } .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--teal); } .bar u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
 .syarat { display: grid; gap: 10px; } .syarat div { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 14px; background: #fff; border: 1px solid var(--rule); }
-.syarat .tanda { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--teal); color: #fff; } .syarat .no { background: #fff; color: var(--warm); box-shadow: inset 0 0 0 2px var(--warm); } .syarat .perlu { border-color: var(--warm); }
+.syarat .tanda { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--teal); color: #fff; } .syarat .no { background: #fff; box-shadow: inset 0 0 0 2px var(--ink); } .syarat .perlu { border-color: var(--garis-kuat); }
 .syarat b { display: block; font-size: 15px; } .syarat small { font-size: 12.5px; color: var(--ink-2); }
 .kaki { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; border-top: 2px solid var(--teal); padding-top: 12px; font-size: 12.5px; color: var(--ink-2); margin-top: 18px; } .kaki b { display: block; color: var(--teal); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 3px; }
 .kaki.s { grid-template-columns: 1fr; gap: 10px; }
@@ -31,7 +32,7 @@ body { width: 1500px; }
 <div class="papan">
   <header>
     <div><div class="label teal">Blok informasi · gambar «Looks like»</div><h1>Lima blok pertama, di 1280 dan 390</h1></div>
-    <p>Satu baris per blok: kolom kiri desktop (1280) dan layar ponsel (390). Token produk saja; satu warna hangat #8A5F00 hanya untuk «di bawah target»; tanpa biru. Kata-kata dari baris Daisy (BLOK-DAISY.md). Data rekaan.</p>
+    <p>Satu baris per blok: kolom kiri desktop (1280) dan layar ponsel (390). Token produk saja; satu warna hangat (--status-attention #8A5F00) hanya untuk «di bawah target»; tidak dipakai di blok ini. Kata-kata dari baris Daisy (BLOK-DAISY.md). Data rekaan.</p>
   </header>
 
   <div class="row">
@@ -87,13 +88,13 @@ body { width: 1500px; }
   </div>
 
   <div class="row">
-    <div><div class="label teal">05</div><h2>Kriteria · syarat lulus</h2><p class="s">Satu baris per syarat, keadaannya dengan kata. Penjelasan syarat yang belum terpenuhi terbuka sejak awal. Hangat hanya untuk syarat yang belum terpenuhi.</p></div>
+    <div><div class="label teal">05</div><h2>Kriteria · syarat lulus</h2><p class="s">Satu baris per syarat, keadaannya dengan kata. Penjelasan syarat yang belum terpenuhi terbuka sejak awal. Syarat yang belum terpenuhi: cincin tinta netral dan kata-katanya, tanpa «!» dan tanpa warna hangat.</p></div>
     <div><span class="lebar">1280 · kolom hasil</span>
       <p style="font-size:15px;color:var(--ink-2);margin-bottom:10px">Satu dari dua syarat belum terpenuhi.</p>
-      <div class="syarat"><div><span class="tanda">✓</span><span><b>Persentase memenuhi target</b><small>Terpenuhi.</small></span></div><div class="perlu"><span class="tanda no">!</span><span><b>Soal penting belum tepat.</b><small>Belum terpenuhi. Ada soal penting yang belum dijawab dengan tepat.</small></span></div></div>
+      <div class="syarat"><div><span class="tanda">✓</span><span><b>Persentase memenuhi target</b><small>Terpenuhi.</small></span></div><div class="perlu"><span class="tanda no" aria-hidden="true"></span><span><b>Soal penting belum tepat.</b><small>Belum terpenuhi. Ada soal penting yang belum dijawab dengan tepat.</small></span></div></div>
     </div>
     <div><span class="lebar">390</span>
-      <div class="syarat"><div><span class="tanda">✓</span><span><b>Persentase memenuhi target</b><small>Terpenuhi.</small></span></div><div class="perlu"><span class="tanda no">!</span><span><b>Soal penting belum tepat.</b><small>Belum terpenuhi. Ada soal penting yang belum dijawab dengan tepat.</small></span></div></div>
+      <div class="syarat"><div><span class="tanda">✓</span><span><b>Persentase memenuhi target</b><small>Terpenuhi.</small></span></div><div class="perlu"><span class="tanda no" aria-hidden="true"></span><span><b>Soal penting belum tepat.</b><small>Belum terpenuhi. Ada soal penting yang belum dijawab dengan tepat.</small></span></div></div>
     </div>
   </div>
 </div>

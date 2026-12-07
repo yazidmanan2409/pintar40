@@ -15,7 +15,7 @@
 - **Type:** Plus Jakarta Sans. Five sizes: headline sentence, result word, section heading, body, label. Nothing on screen below 12px. Numbers in tabular figures.
 - **Colour:** the product's tokens only (`globals.css`, tokens v3). Primary `#245F55` for action and a confirmed positive state; the three band teals (`--pita-*`) for the bands, always named; pale teal for supporting areas; grey for neutral, inactive or unavailable; a reviewer's note: a corner mark plus the word «Catatan», drawn without blue as Bob settled (*open: Daisy has since noted the product already carries `--status-info` #3D5A80, 7.06:1; whether a note may use that existing token is Bob's to confirm*). `#075056` is the wordmark only.
 - **Amber** has one meaning: «di bawah target», always with those words. **One named token** (Bob, 7 December), which already exists: `--status-attention: #8A5F00` (soft `#F7EED8`; 5.65:1 on white). The decision is its meaning: in the grammar it is reserved for «di bawah target»; existing attention uses in the product stay as they are (Daisy). Built with the 4.5 information blocks, not in 4.1.
-- **Every colour is backed by text or shape.** Bands: ring, hatch, fill. Below target: outline and hatch plus words. A note: a corner mark.
+- **Every colour is backed by text or shape.** Bands: ring, hatch, fill. Below target: outline and hatch plus words. A note: a corner mark plus «Catatan». An unmet condition: a neutral ink ring and its words, never amber.
 - **Space and width:** desktop pages use the width (finding on the left, what is running and what can be done on the right). Phone: one column, 16px gutters, targets at least 44px.
 
 ## 2 · Vocabulary: one element, one meaning
