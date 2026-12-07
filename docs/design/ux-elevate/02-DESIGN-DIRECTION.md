@@ -101,11 +101,13 @@ The owner's point (7 December): the lasting deliverable is not the mock-ups but 
 - **The path is one component in three places,** with 5, 3 and 7 steps, vertical and horizontal.
 - **The evidence blocks belong to teachers and leaders.** The learner sees only the result and the squares, which matches ruling 74b (no mastery claim per objective to the learner).
 
-**The four gaps, and how they are now resolved (owner's proposal, 7 December; for Daisy and me to refine)**
-1. **Object and state.** The square is always a question; its treatment is its state. Learner result: answered correctly (filled) or not (outline), as a count only. Studio: a question (outline) or one with a reviewer's note (info blue). The "opened by the reviewer" state is removed: PINTAR should not start tracking it for a picture, and opening a question is not reviewing it.
-2. **The three one-offs stay, as specialised blocks** with a shared meaning, not forced into every role: *Kriteria* (pass conditions and their status), *Kesiapan entitas* (a class or other unit's readiness, e.g. the admin's class tiles), *Anotasi diagnostik* (the author's intended misconception per option, never a claim about learners).
-3. **Colour has semantic roles,** using the product's tokens: primary teal for action and a confirmed positive state; the three band teals for the bands, always named; pale teal for supporting areas; amber (#8A5F00) only for a condition that needs attention, today «di bawah target», always with its words; grey for neutral, inactive or unavailable; info blue for notes. Every colour is backed by text or shape. The reviewer's note and the empty class no longer use amber.
-4. **The decision card keeps three names,** because they mean different things: «Layak dikerjakan lebih dulu» is a recommendation that may be declined; «Menunggu Anda» is an outstanding responsibility; «Giliran Anda» is the person's turn in a governed workflow. One component, three languages and behaviours. On teacher pages «Menunggu Anda» comes first, then the recommendation, drawn only when there is one (Daisy).
+**The four gaps, resolved: the owner's proposal, refined by Daisy (TINJAUAN-PETE-D3, a781d1d8)**
+1. **Object and state; fill is reserved.** A filled square means "answered correctly", for learners only. Studio's question list is numbered tiles (navigation) with a blue corner mark for "has your note" (a shape, not colour alone). "Questions per objective" uses outline squares (counts). No "opened" state anywhere.
+2. **A piece becomes a named block only if** it has one meaning, appears on more than one board, and has a disclosure rule. So: the two pass conditions become **«Syarat lulus»**; the misconception label becomes **«Pemahaman keliru»**, neutral, drawn once per group («… · pilihan A, C, D»); the admin's class tiles are *not* a block but a class label plus the dashed «belum» shape. *(This differs from the owner's proposal to keep all three as blocks; Daisy's test is stricter and I have followed it. The owner may overrule.)*
+3. **Amber has one meaning: «di bawah target»,** always with its words. Not a note, not an empty class, not a person. Daisy asks that it become one named product token; that is Bob's decision.
+4. **One name per meaning, never per role.** «Menunggu Anda» (white list: decisions others have put to you, first on the page, rows are links with a chevron); «Layak dikerjakan lebih dulu» (teal card: PINTAR's suggestion, only when there is one); «Langkah berikutnya» (teal card: the next step of a path; the name AR-D built). *(The owner proposed «Giliran Anda» for the workflow turn; Daisy points out AR-D already built «Langkah berikutnya» for that meaning. The principle, one name per meaning, is the owner's; the word is Daisy's.)* Whether the admin's pending activations belong in their «Menunggu Anda» is a scope question for Bob.
+
+The language sheet now carries Daisy's register of one meaning per element («Satu elemen, satu arti»).
 
 ## After Daisy's review of the second draft (7 December)
 
@@ -133,6 +135,21 @@ The owner's point (7 December): the lasting deliverable is not the mock-ups but 
 | Used-up not-passed result | Daisy's words in ARE-KATA | «Uji Penguasaan ini belum dapat dikerjakan lagi. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.» |
 | «Menunggu Anda» rows | Chevron on link rows, plain text rows without (Daisy) | Link rows carry «›». |
 | Comparable cells | Same chapter and version; minimum per cell; official latest-per-learner results; target in the column header where targets differ; no common window, instead each column states how many sat and the span of sittings; a new read-side field for version and dates, reviewed by Sharon before it is built (Sharon, 3e9a091f) | Concept 04 column headers show count and date span; the note names the new field. |
+
+## After Daisy's review of boards 04–06 (TINJAUAN-PETE-D3)
+
+| Daisy | Change |
+|---|---|
+| A1 Ten dots for «Soal wajib» on a leader's page | Sentence and a plain thin bar. |
+| A2 «PINTAR mengusulkan, manusia memutuskan.» under «Menunggu Anda» is untrue there | Deleted. |
+| A3 «Menunggu Anda» must be AR-D's block | Each row's sentence is the link with a quiet chevron; no buttons, no submitter line; «Dua paket menunggu tinjauan» removed pending Second Eye. |
+| A4 The numbers did not reconcile | Readiness counts 12 classes (7 + 3 + 2, each bucket named); the map holds the 6 classes given this chapter: 4 comparable, 8C not yet readable, 8F on another version (one of the 7 readable). The headline speaks only of the 4 comparable classes. |
+| A5 Admin headline untrue | «Dua langkah lagi sebelum semua kelas siap.» |
+| A6 «kunci» means answer key in PINTAR; «langkah», not «jalan» | Both fixed. |
+| A7 «sudah Anda buka» | Already removed after the owner's review. |
+| A8 «Murid tidak pernah melihatnya» must be true everywhere | Marked for Second Eye's check. |
+| Words | «dapat dibaca» for classes; «Belum dapat disimpulkan» for figures; «bukan kelas yang buruk» cut; «versi lain»; «Langkah berikutnya» in Studio; «Pemahaman keliru» once per group. |
+| Accessibility | Product tokens; 12px minimum; the map to be built as a real table with named cells («Lihat sebagai tabel»); a 390px leader view added (one objective at a time, one row per class, words with every value); Studio tiles 44px with a corner mark, not colour alone. |
 
 ## After the owner's review of concept 06 (7 December)
 

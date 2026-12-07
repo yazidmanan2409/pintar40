@@ -31,6 +31,18 @@ body { width: 1840px; }
 .tidak { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 28px; font-size: 14px; } .tidak span::before { content: "—"; color: var(--warm); font-weight: 800; margin-right: 10px; }
 .dulu { background: var(--teal); color: #fff; border-radius: 16px; padding: 18px 20px; } .dulu .label { color: #BFE0DC; } .dulu h3 { font-size: 17px; font-weight: 800; margin: 5px 0 5px; line-height: 1.25; } .dulu p { font-size: 13px; color: #D8ECE9; } .dulu .btn { background: #fff; color: var(--teal); margin-top: 12px; }
 .medium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; } .medium h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; } .medium p { font-size: 13.5px; color: var(--ink-2); } .medium .label { margin-bottom: 6px; }
+.register { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 26px; }
+.register > div { display: grid; gap: 6px; align-content: start; border-top: 1px solid var(--rule); padding-top: 12px; }
+.register b { font-size: 14px; } .register small { font-size: 13px; color: var(--ink-2); }
+.contoh { display: flex; gap: 6px; align-items: center; min-height: 28px; flex-wrap: wrap; }
+.ubin { position: relative; width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--garis-kuat); display: grid; place-items: center; font-size: 12px; font-weight: 700; background: #fff; }
+.ubin.ada::after { content: ""; position: absolute; top: -1px; right: -1px; border-top: 11px solid var(--info); border-left: 11px solid transparent; border-top-right-radius: 7px; }
+.amb { color: var(--warm); font-weight: 700; font-size: 13px; border: 2px solid var(--warm); border-radius: 7px; padding: 3px 8px; }
+.putus { border: 1.5px dashed var(--teal-2); border-radius: 7px; padding: 3px 10px; font-size: 12px; color: var(--ink-2); background: repeating-linear-gradient(135deg, transparent 0 5px, rgba(134,179,169,.25) 5px 6px); }
+.abu { background: #EEEDE8; border-radius: 7px; padding: 4px 9px; font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.daftar-p { border: 1px solid var(--rule); background: #fff; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: var(--teal); }
+.kartu-t { background: var(--teal); color: #fff; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
+.syarat-c { border: 1px solid var(--rule); background: #fff; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -76,9 +88,9 @@ body { width: 1840px; }
       <div class="label">Kosakata bentuk</div>
       <div class="bentuk">
         <div><div class="deret"><i class="titik"></i><i class="titik"></i><i class="titik berkembang"></i><i class="titik berkembang"></i><i class="titik penguatan"></i><i class="titik kosong"></i></div><b>Titik = satu murid</b><small>Hanya posisi dan warna pita. Tanpa nama, tanpa angka per titik. Bukan peringkat. Pengukur ambang memakai satu titik per murid; bila ambangnya di atas 12, batang tipis dengan garis ambang.</small></div>
-        <div><div class="deret"><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal kosong"></i></div><b>Kotak = satu soal</b><small>Bentuk = bendanya, isian = keadaannya. Hasil murid: dijawab tepat (penuh) atau belum (garis), hanya jumlah. Studio: soal, atau ada catatan peninjau.</small></div>
+        <div><div class="deret"><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal kosong"></i></div><b>Kotak = satu soal</b><small>Bentuk = bendanya, isian = keadaannya. Penuh hanya «dijawab tepat», hanya bagi murid; bergaris untuk hitungan.</small></div>
         <div><div class="rel rendah"><i style="width:46%"></i></div><div class="rel"><i style="width:81%"></i></div><b>Batang = satu tujuan</b><small>Selalu 0–100, selalu dengan garis target.</small></div>
-        <div><div class="jalur-mini"><i class="l"></i><u class="l"></u><i class="k"></i><u></u><i></i><u></u><i></i></div><b>Jalur = langkah</b><small>Satu komponen untuk lima langkah murid dan tujuh tahap terbit di Studio.</small></div>
+        <div><div class="jalur-mini"><i class="l"></i><u class="l"></u><i class="k"></i><u></u><i></i><u></u><i></i></div><b>Jalur = langkah</b><small>Satu komponen: lima langkah murid, tiga langkah persiapan sekolah, tujuh langkah terbit di Studio.</small></div>
       </div>
     </div>
 
@@ -100,7 +112,7 @@ body { width: 1840px; }
     </div>
 
     <div class="sp c5">
-      <div class="label">Saran dan dasarnya</div>
+      <div class="label">«Layak dikerjakan lebih dulu» · saran dan dasarnya</div>
       <div class="dulu"><div class="label">Layak dikerjakan lebih dulu</div><h3>Materi yang diterbitkan sekolah belum disediakan untuk 8C</h3><p>Dasarnya: bab ini sudah terbit dan belum disediakan untuk kelas ini. Anda yang memutuskan.</p><span class="btn kecil">Siapkan materi</span></div>
       <div class="dasar" style="margin-top:16px"><span><b>Dasar:</b> Uji Penguasaan · 26 dari 28 murid · dihitung 7 Des 2026, 09.05 WIB</span></div>
       <p style="font-size:13px;color:var(--ink-2);margin-top:10px">«Menunggu Anda» lebih dulu, lalu satu saran per layar, digambar hanya bila ada, selalu dengan dasarnya. Contoh ini saran yang sudah ada di PINTAR hari ini. PINTAR mengusulkan; manusia memutuskan.</p>
@@ -124,6 +136,24 @@ body { width: 1840px; }
         <span>grafik sebagai hiasan</span><span>angka tanpa dasar dan target</span>
         <span>kalimat evaluatif tentang seorang murid</span><span>garis yang menyambung dua asesmen berbeda</span><span>urutan kelas menurut hasil</span><span>satu titik yang mewakili lebih dari satu murid</span>
         <span>fitur baru demi sebuah desain</span><span>«Anda» dan «kamu» dalam satu halaman</span><span>biru-teal pada sertifikat (warna upacara tetap terpisah)</span><span>tur yang menutupi layar pertama</span><span>teks di bawah 12px, target sentuh di bawah 44px</span><span>grafik tanpa padanan teks</span>
+      </div>
+    </div>
+
+    <div class="sp" style="grid-column: span 12">
+      <div class="label">Satu elemen, satu arti · register bersama Daisy</div>
+      <div class="register">
+        <div><span class="contoh"><i class="kotak-soal"></i><i class="kotak-soal kosong"></i></span><b>Kotak penuh / bergaris</b><small>Penuh = dijawab tepat, hanya bagi murid. Bergaris = satu soal dihitung. Tidak pernah menunjukkan soal yang mana.</small></div>
+        <div><span class="contoh"><span class="ubin">7</span><span class="ubin ada">2</span></span><b>Ubin bernomor</b><small>Navigasi soal (Studio). Sudut biru = ada catatan Anda. Tidak ada keadaan «sudah dibuka».</small></div>
+        <div><span class="contoh"><i class="titik"></i><i class="titik berkembang"></i><i class="titik penguatan"></i><i class="titik kosong"></i></span><b>Titik</b><small>Satu murid. Penuh, arsir, cincin = tiga pita, selalu bernama. Kosong = belum mengumpulkan. Tidak di halaman pimpinan.</small></div>
+        <div><span class="contoh"><span class="amb">46% · di bawah target</span></span><b>Amber</b><small>Satu arti saja: «di bawah target», selalu dengan kata. Bukan catatan, bukan kelas kosong, bukan orang.</small></div>
+        <div><span class="contoh"><span class="putus">belum</span></span><b>Garis putus-putus</b><small>Kelas «belum dapat dibaca»; angka «Belum dapat disimpulkan». Dengan jarak ke ambang.</small></div>
+        <div><span class="contoh"><span class="abu">versi lain</span></span><b>Abu-abu</b><small>Netral, tidak tersedia, atau tidak dibandingkan. Tanpa angka, tanpa arah.</small></div>
+        <div><span class="contoh"><span class="daftar-p">Menunggu Anda ›</span></span><b>Daftar putih «Menunggu Anda»</b><small>Keputusan yang diajukan orang lain kepada Anda. Paling atas. Baris = tautan dengan chevron.</small></div>
+        <div><span class="contoh"><span class="kartu-t">Layak dikerjakan lebih dulu</span></span><b>Kartu teal «Layak dikerjakan lebih dulu»</b><small>Saran PINTAR, dengan dasarnya. Hanya bila ada. Boleh tidak diikuti.</small></div>
+        <div><span class="contoh"><span class="kartu-t">Langkah berikutnya</span></span><b>Kartu teal «Langkah berikutnya»</b><small>Langkah berikutnya dari sebuah jalur (persiapan sekolah, terbit di Studio). Tombolnya mengikuti aturan kelayakan.</small></div>
+        <div><span class="contoh"><span class="syarat-c">✓ Persentase memenuhi target</span></span><b>«Syarat lulus»</b><small>Syarat-syarat sebuah keputusan dan keadaannya, dengan kata produk.</small></div>
+        <div><span class="contoh"><span class="abu">Pemahaman keliru: … · A, C, D</span></span><b>«Pemahaman keliru»</b><small>Tafsiran penyusun soal, sekali per kelompok, netral. Bukan temuan tentang murid.</small></div>
+        <div><span class="contoh"><span style="font-size:12px;color:var(--ink-2)">— Dasar: …</span></span><b>Baris dasar</b><small>Di bawah setiap temuan: dari apa, dari berapa murid, kapan. Batas sekali, di kaki.</small></div>
       </div>
     </div>
 

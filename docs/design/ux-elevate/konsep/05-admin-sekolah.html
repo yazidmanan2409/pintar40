@@ -35,6 +35,7 @@ body { width: 1840px; }
 .kelas-baris .ok { border-color: var(--teal-3); background: var(--tint-2); } .kelas-baris .kurang { border: 1.5px dashed var(--garis-kuat); background: #fff; } .kelas-baris .kurang span { color: var(--ink-2); font-weight: 700; }
 .isi .tombol { display: flex; gap: 8px; margin-top: 14px; }
 .kanan .label { margin-bottom: 8px; }
+.menunggu-a { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px 4px; margin-bottom: 14px; } .menunggu-a a { display: flex; justify-content: space-between; padding: 11px 0; border-top: 1px solid var(--rule); font-weight: 700; font-size: 14.5px; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; } .menunggu-a a span { color: var(--ink-3); text-decoration: none; }
 .tugas { background: var(--teal); color: #fff; border-radius: 16px; padding: 18px 20px; } .tugas .label { color: #BFE0DC; } .tugas h3 { font-size: 17px; font-weight: 800; margin: 5px 0 5px; line-height: 1.25; } .tugas p { font-size: 13px; color: #D8ECE9; } .tugas .btn { background: #fff; color: var(--teal); margin-top: 12px; }
 .cari { margin-top: 22px; height: 44px; border-radius: 12px; border: 1.5px solid var(--rule); background: #fff; display: flex; align-items: center; padding: 0 14px; color: var(--ink-3); font-size: 14px; }
 .grup { margin-top: 16px; } .grup a { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--rule); font-weight: 600; font-size: 14px; } .grup a span { color: var(--ink-3); font-weight: 500; font-size: 12.5px; }
@@ -45,8 +46,8 @@ body { width: 1840px; }
 <body>
 <div class="papan">
   <header>
-    <div><div class="label teal">Konsep 05 · Admin sekolah · desktop</div><h1>Sekolah baru, satu jalan sampai siap</h1></div>
-    <p>Daftar «Persiapan sekolah» adalah ide terbaik di halaman admin hari ini, tetapi tertimbun di atas indeks pengaturan berisi tujuh belas tautan. Di sini ia menjadi halamannya sendiri: satu jalan, satu langkah berikutnya. Pengaturan lain tetap ada, satu klik jauhnya. Data rekaan.</p>
+    <div><div class="label teal">Konsep 05 · Admin sekolah · desktop</div><h1>Sekolah baru, langkah demi langkah sampai siap</h1></div>
+    <p>Daftar «Persiapan sekolah» adalah ide terbaik di halaman admin hari ini, tetapi tertimbun di atas indeks pengaturan berisi tujuh belas tautan. Di sini ia menjadi halamannya sendiri: langkah bernomor, satu langkah berikutnya. Pengaturan lain tetap ada, satu klik jauhnya. Data rekaan.</p>
   </header>
 
   <div class="dua">
@@ -60,7 +61,7 @@ body { width: 1840px; }
       <main class="utama">
         <div class="remah">SD Tunas Harapan / TA 2026/2027</div>
         <div class="label teal" style="margin-top:18px">Persiapan sekolah</div>
-        <h1 class="kalimat">Dua langkah lagi sebelum guru dan murid bisa mulai.</h1>
+        <h1 class="kalimat">Dua langkah lagi sebelum semua kelas siap.</h1>
         <div class="dasar" style="margin-top:14px"><span><b>Keadaan:</b> diperiksa Senin, 7 Des 2026, 09.05 WIB · struktur 1 bagian, 6 tingkat, 12 kelas</span></div>
 
         <div class="badan">
@@ -80,18 +81,19 @@ body { width: 1840px; }
             <div class="lain">
               <div><b>Admin kedua</b>Sekolah ini punya satu admin sekolah. Admin kedua dapat membantu memulihkan akun bila yang satu berhalangan.</div>
               <div><b>Batas ketuntasan</b>Ditetapkan per bab sebelum bab disediakan untuk kelas.</div>
-              <div><b>Langkah ini tidak wajib berurutan</b>Jalan ini saran urutan, bukan kunci. Semua halaman tetap bisa dibuka.</div>
+              <div><b>Urutan langkah</b>Urutan ini saran. Semua halaman tetap bisa dibuka.</div>
             </div>
           </div>
 
           <div class="kanan">
+            <div class="menunggu-a"><div class="label">Menunggu Anda</div><a>12 akun menunggu aktivasi<span>›</span></a><a>1 permintaan perpindahan murid<span>›</span></a></div>
             <div class="tugas"><div class="label">Langkah berikutnya</div><h3>Tambahkan murid ke 3A dan 3B</h3><p>Dua kelas belum punya murid. Guru 3A sudah ditugaskan dan menunggu.</p><span class="btn kecil">Tambahkan murid</span></div>
                         <div class="grup">
               <div class="label" style="margin-top:26px">Sering dipakai</div>
               <a>Orang dan peran<span>48 staf</span></a>
-              <a>Aktivasi akun<span>12 menunggu</span></a>
+              <a>Aktivasi akun<span></span></a>
               <a>Pindah kelas<span></span></a>
-              <a>Perpindahan murid antarsekolah<span>1 permintaan</span></a>
+              <a>Perpindahan murid antarsekolah<span></span></a>
               <a>Batas ketuntasan<span></span></a>
               <a>Semua pengaturan<span>17</span></a>
             </div>
@@ -103,8 +105,8 @@ body { width: 1840px; }
     <div class="catatan-kolom">
       <p class="catatan"><span class="nomor">1</span><b>Halaman pertama admin adalah kesiapan sekolah.</b> Daftar «Persiapan sekolah» yang sudah ada dijadikan jalan bernomor, dengan komponen jalur yang sama seperti jalur murid.</p>
       <p class="catatan"><span class="nomor">2</span><b>Langkah yang sedang dikerjakan dibuka.</b> Tiga langkahnya sama dengan daftar yang sekarang. Bukan hanya «Belum · Murid yang sudah ditempatkan di Kelas · 0»: kelas mana yang sudah, mana yang belum, dan tombol untuk kelas berikutnya.</p>
-      <p class="catatan"><span class="nomor">3</span><b>Satu langkah berikutnya, dengan alasannya.</b> Pola yang sama dengan «Layak dikerjakan lebih dulu» pada guru.</p>
-      <p class="catatan"><span class="nomor">4</span><b>Tujuh belas tautan menjadi enam yang sering dipakai, dengan angka yang menunggu.</b> Tidak ada yang dihapus dan tidak ada fitur baru; «Semua pengaturan» tetap satu klik. Hari ini ada enam menu di samping dan tujuh belas tautan di halaman, termasuk «Sistem & Konfigurasi» di dalam «Konfigurasi».</p>
+      <p class="catatan"><span class="nomor">3</span><b>«Menunggu Anda» lalu «Langkah berikutnya».</b> Yang diajukan orang lain kepada admin (aktivasi, perpindahan) di daftar putih; langkah jalur persiapan di kartu teal. Apakah aktivasi termasuk «Menunggu Anda» admin adalah pertanyaan lingkup untuk Bob.</p>
+      <p class="catatan"><span class="nomor">4</span><b>Tujuh belas tautan menjadi enam yang sering dipakai.</b> Tidak ada yang dihapus dan tidak ada fitur baru; «Semua pengaturan» tetap satu klik. Hari ini ada enam menu di samping dan tujuh belas tautan di halaman, termasuk «Sistem & Konfigurasi» di dalam «Konfigurasi».</p>
       <p class="catatan"><span class="nomor">5</span><b>Setelah semua siap,</b> halaman ini berganti menjadi keadaan sekolah sehari-hari: yang menunggu admin (aktivasi, perpindahan, laporan masalah). Jalan persiapan tetap bisa dibuka.</p>
       <p class="catatan"><span class="nomor">6</span><b>Tombol berbahaya tidak di setiap baris.</b> Di halaman struktur hari ini setiap kelas membawa tombol merah «Nonaktifkan»; usulannya: di dalam menu baris, dengan konfirmasi yang sudah ada.</p>
     </div>
