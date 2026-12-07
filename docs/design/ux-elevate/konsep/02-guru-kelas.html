@@ -20,7 +20,7 @@ body { width: 1840px; }
 .kepala { display: grid; grid-template-columns: 1fr 330px; gap: 44px; margin-top: 18px; align-items: start; }
 .kalimat { font-size: 34px; max-width: 24ch; margin-top: 8px; }
 .kepala .dasar { margin-top: 14px; }
-.menunggu { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px 6px; margin-bottom: 12px; } .menunggu a { display: flex; justify-content: space-between; padding: 10px 0; font-weight: 700; font-size: 14px; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; } .menunggu a span { text-decoration: none; }
+.menunggu { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px 6px; margin-bottom: 12px; } .menunggu a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 8px 0; font-weight: 700; font-size: 14px; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; } .menunggu a span { text-decoration: none; }
 .dulu { background: var(--teal); color: #fff; border-radius: 16px; padding: 20px 22px; }
 .dulu .label { color: #BFE0DC; } .dulu h3 { font-size: 18px; font-weight: 800; margin: 6px 0 6px; line-height: 1.25; letter-spacing: -.01em; }
 .dulu p { font-size: 13px; color: #D8ECE9; } .dulu .tombol { margin-top: 14px; display: flex; gap: 8px; }
@@ -69,24 +69,7 @@ section { margin-bottom: 30px; } section h2 { font-size: 20px; font-weight: 800;
             <div class="label teal">8A · Matematika · Persamaan Linear Satu Variabel</div>
             <h1 class="kalimat">19 dari 26 murid yang mengumpulkan mencapai target. Bagian «Soal cerita» masih di bawah target.</h1>
             <div class="dasar"><span><b>Dasar:</b> Uji Penguasaan · 26 dari 28 murid mengumpulkan · dihitung Senin, 7 Des 2026, 09.05 WIB</span></div>
-          </div>
-          <div>
-          <div class="menunggu">
-            <div class="label">Menunggu Anda</div>
-            <a>1 permintaan izin pengerjaan ulang · 8A<span>›</span></a>
-          </div>
-          <div class="dulu">
-            <div class="label">Layak dikerjakan lebih dulu <span class="usulan">usulan, belum ada</span></div>
-            <h3>Minta murid di pita «Perlu penguatan» membaca lagi «Menyusun persamaan dari soal cerita»</h3>
-            <p>Dasarnya: 7 dari 26 murid berada di pita itu pada Uji Penguasaan versi 3, dihitung 7 Des 2026. Saran ini muncul bila ada murid di pita itu dan jumlah minimum kelas terpenuhi. Anda yang memutuskan.</p>
-            <div class="tombol"><span class="btn kecil">Lihat «Perlu penguatan»</span></div>
-          </div>
-          </div>
-        </div>
-
-        <div class="badan">
-          <div>
-            <section>
+            <section style="margin-top:26px">
               <div class="label">Sebaran kelas</div>
               <h2>Di mana kelas ini berada</h2>
               <p>Satu titik, satu murid, tanpa nama. Ini sebaran kelas, bukan peringkat. Garis hitam adalah target sekolah.</p>
@@ -96,6 +79,24 @@ section { margin-bottom: 30px; } section h2 { font-size: 20px; font-weight: 800;
                 <p style="margin-top:8px"><span class="tabel-link">Lihat sebagai tabel</span></p>
               </div>
             </section>
+          </div>
+          <div>
+          <div class="menunggu">
+            <div class="label">Menunggu Anda</div>
+            <a>2 pengerjaan ditahan, menunggu keputusan Anda<span aria-hidden="true">›</span></a><a>1 murid meminta izin melanjutkan<span aria-hidden="true">›</span></a>
+          </div>
+          <div class="dulu">
+            <div class="label">Layak dikerjakan lebih dulu</div>
+            <h3>Minta murid di pita «Perlu penguatan» membaca lagi «Menyusun persamaan dari soal cerita»</h3>
+            <p>Dasarnya: 7 dari 26 murid berada di pita itu pada Uji Penguasaan versi 3, dihitung 7 Des 2026. Saran ini muncul bila ada murid di pita itu dan jumlah minimum kelas terpenuhi. Anda yang memutuskan.</p>
+            <div class="tombol"><span class="btn kecil">Lihat «Perlu penguatan»</span></div>
+          </div>
+          </div>
+        </div>
+
+        <div class="badan">
+          <div>
+
 
             <section>
               <div class="label">Per tujuan pembelajaran</div>
@@ -123,7 +124,7 @@ section { margin-bottom: 30px; } section h2 { font-size: 20px; font-weight: 800;
             <div class="label">Sedang berjalan</div>
             <div class="item">
               <div class="hit"><h3>Uji Penguasaan</h3><b>26<span> / 28</span></b></div>
-              <small>Persamaan Linear · jadwal ditutup Sabtu, 12 Des</small>
+              <small>Persamaan Linear · dibuka 30 Nov · jadwal ditutup Sabtu, 12 Des</small>
               <div class="orang" id="o1"></div>
               <a class="tautan" style="font-size:13px;display:inline-block;margin-top:8px">Lihat 2 murid yang belum</a>
             </div>
@@ -142,7 +143,7 @@ section { margin-bottom: 30px; } section h2 { font-size: 20px; font-weight: 800;
 
     <div class="catatan-kolom">
       <p class="catatan"><span class="nomor">1</span><b>Kalimat utama ditulis dari data.</b> Guru mendapat temuannya sebelum angka apa pun. Pola ini sudah ada di Ringkasan Kelas; di sini menjadi pembuka setiap halaman bukti.</p>
-      <p class="catatan"><span class="nomor">2</span><b>Yang menunggu dulu, lalu satu saran.</b> «Menunggu Anda» paling atas, satu baris per jenis, setiap baris satu tautan. Di bawahnya «Layak dikerjakan lebih dulu», digambar hanya bila ada saran, tidak pernah kosong. Saran dari bukti (membaca lagi) adalah jenis saran baru; Daisy menggolongkannya bersama Second Eye dan Sharon.</p>
+      <p class="catatan"><span class="nomor">2</span><b>Yang menunggu dulu, lalu satu saran.</b> Baris «Menunggu Anda» memakai jenis yang dibangun AR-D untuk guru. Kartu saran di sini adalah <b>usulan, belum ada</b> (4.5). «Menunggu Anda» paling atas, satu baris per jenis, setiap baris satu tautan. Di bawahnya «Layak dikerjakan lebih dulu», digambar hanya bila ada saran, tidak pernah kosong. Saran dari bukti (membaca lagi) adalah jenis saran baru; Daisy menggolongkannya bersama Second Eye dan Sharon.</p>
       <p class="catatan"><span class="nomor">3</span><b>Satu titik, satu murid.</b> Titik yang sama dipakai untuk sebaran, untuk «siapa sudah mengumpulkan», dan untuk mengukur bukti. Hanya posisi dan warna pita: tanpa nama, angka, atau keterangan per titik. Hanya digambar bila jumlah minimum kelas terpenuhi, dan tidak pernah di halaman pimpinan. Mengikuti strip yang sudah ada di Ringkasan Kelas.</p>
       <p class="catatan"><span class="nomor">4</span><b>Garis target yang sama di mana-mana.</b> Setiap batang dan setiap sebaran memakai skala 0–100 dan satu garis hitam.</p>
       <p class="catatan"><span class="nomor">5</span><b>«Belum cukup bukti» punya satu bentuk.</b> Garis putus-putus, titik yang terisi sampai ambang, satu kalimat. Hari ini keadaan ini lima kartu berukuran penuh.</p>

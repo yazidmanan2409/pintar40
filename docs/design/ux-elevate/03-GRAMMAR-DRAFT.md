@@ -4,6 +4,8 @@
 
 **Purpose:** a builder adding a new PINTAR page should be able to make it look, read and behave like PINTAR from this page alone, without redesigning anything.
 
+**Block pages:** `blok/`, one page per block (Says, Looks like, Words, Reads aloud as, Never), per Daisy's division of work.
+
 **Owners:** words, accessibility and the design grammar: Daisy. Visual form: Pete, with Daisy. Disclosure and permissions: Sharon. Data meaning: Second Eye. Product decisions: Bob, then the owner.
 
 ---
@@ -20,9 +22,9 @@
 
 | Element | Means | Never |
 |---|---|---|
-| Filled square | A question answered correctly, for a learner, as a count | Which question; any other state |
+| Filled square (no number) | A tally: a question answered correctly, for a learner, always filled from the left | Which question; any other state |
 | Outline square | One question, counted | — |
-| Numbered tile | A question to navigate to (Studio); corner mark = has your note | "Opened" |
+| Numbered tile | A number inside = one question to navigate to (Studio); corner mark + the word «Catatan» = has your note | "Opened" |
 | Dot | One learner; fill, hatch, ring = the three bands; empty = not submitted | On a leader's page; named; ordered as a list; a number per dot |
 | Bar | One learning objective, 0–100, with the black target line | Another scale |
 | Path | The steps of a journey (learner 5, school setup 3, publication 7) | — |
@@ -31,7 +33,7 @@
 
 ## 3 · Information blocks
 
-A piece is a named block only if it has one meaning, appears on more than one board, and has a disclosure rule (Daisy, accepted by the owner).
+A piece is a named block only if it has one meaning, appears on more than one board, and has a disclosure rule (Daisy, accepted by the owner). Kriteria (Syarat lulus), Kesiapan entitas and Anotasi diagnostik (Pemahaman keliru) are named blocks (Daisy, D4). Block names are for the team, never shown on a screen.
 
 | Block | Rule summary | Source |
 |---|---|---|
