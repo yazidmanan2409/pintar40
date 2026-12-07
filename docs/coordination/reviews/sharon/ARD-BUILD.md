@@ -117,3 +117,11 @@ Head 8bd4ca79c94014fdb7d0aca64de4d31bc5fb3182 (9 files, +213 −13 over 44c91b49
 - **C6 (Daisy, accepted by Bob): /studio/tinjau no longer draws the block.** The page still calls `menungguSaya()` and keeps its empty line guarded by `garisKosong(tungguAnda, ["koreksi"])`, so «nothing waits» is never said over a correction waiting elsewhere (my earlier condition on the empty line holds). The route to /studio/tinjau still comes from Studio home and /pimpinan. No finding.
 
 Verdict unchanged: MET in code. Required: `ci` green on the frozen head, every job ran and succeeded, read from the API by me after Bob's «settled»; L1F4-K05 counts only from that run.
+
+---
+
+## Frozen candidate 608d9389: Daisy's M4 final, read (2026-12-07 ~04:45Z)
+
+Head 608d938970e5dc3a45dd4c0e921b55d77ec25f1c on ar79/ar-d (5 files, +58 −22 over 8bd4ca79). No supabase diff; the migration blob sha256 recomputed ea211a4fa97a63be… (unchanged). The change moves «Lihat murid yang belum mengumpulkan» from the class card to each «Sedang berjalan» row with that row's own count: `belumMengumpulkan(b, murid) = max(0, murid − mengumpulkan)`, the same two numbers the row's «n/m mengumpulkan» already draws, so it adds no new read and no new disclosure (a number, no learner, no id); zero draws no action. The class card filters the `f1` act out; B5C-BERANDA-K01's regex was replaced by a stricter one that pins the filtered card (the old pin is not relaxed). `menunggu_saya` is untouched. No finding.
+
+Verdict: MET in code. Required: `ci` green on the frozen head, every job ran and succeeded, read by me from the API after Bob's «settled». The builder's local run (1491 passed, 3 failed: two need storage, BOB26-K01 needs CARD_PEPPER set and was green alone with the CI-only value) is their word; I count none of it, and BOB26-K01 counts only from `ci`.

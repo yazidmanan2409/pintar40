@@ -8,6 +8,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-D2 pre-build review of ARD2-DESIGN.md (ar79/ar-d2 07760258): design accepted, eight required changes (test identity, precedence plant, consumers executed not grepped, key names and day, school-level calculator, limits recorded) | Design ACCEPTED with required changes; nothing built; required: my review of migration and cell rule, ci green on the frozen sha | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
+| AR-D frozen candidate 608d9389 (Daisy M4 final: «belum mengumpulkan» on each running row; no migration) | MET in code; required: ci green on the frozen head | (this commit) | ARD-BUILD.md |
 | /pimpinan class × objective grid: version-test finding (design answer: additive keys inside value elements, null below minimum, no catalogue bump, «never join» instead of dropping the fallback; option A amended) | Design answered; nothing built; required: my review of migration and grid rule before build, ci green on the frozen sha | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
 | ~~AR-D routing build at 44c91b49 (rute per kind; held sittings on closed windows; mixed-reader limit accepted, count not narrowed)~~ superseded below | ~~MET in code; small pin asked (mixed reader)~~ | 9129c71f | ARD-BUILD.md |
 | AR-D build at 8bd4ca79 (pin ARD-D08 met; Daisy M1–M4 and C6 presentation only; migration sha unchanged) | MET in code; required: ci green on the frozen head | (this commit) | ARD-BUILD.md |
