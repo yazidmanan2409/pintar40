@@ -8939,6 +8939,11 @@
       "id": "ARD3-A06",
       "runner": "static",
       "proves": "AR-D3 (migration 20270130120000, Sharon O1 and her sweep review), red first, selftest/ard3-app.test.ts, the rendered output: the school report: a withheld institution.net_gain draws its label and Daisy's school line, no class wording, no count or pairs line; plant: the branch removed"
+    },
+    {
+      "id": "ARD3-A07",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon's ruling of 19:07Z), red first, selftest/ard3-app.test.ts, the rendered output: /bukti's pair (PasanganBukti): a mixed-test class draws its labels and the one class line, no figure and no too-few words; a class below the minimum keeps its old words; one-test figures are as today; plant: the line removed"
     }
   ]
 }

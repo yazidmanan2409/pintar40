@@ -7,12 +7,13 @@ import { actionText, omissionText } from "../../../_intel";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
-import { AngkaBerdiri, BarisKesiapan, BarisLingkup, KartuKetiadaan, KeadaanHariIni, PopulasiKelas } from "@/components/bukti";
-import { nilaiMetrik, urutkanPita } from "@/lib/nilai-metrik";
+import { BarisKesiapan, BarisLingkup, KartuKetiadaan, KeadaanHariIni, PopulasiKelas } from "@/components/bukti";
+import { urutkanPita } from "@/lib/nilai-metrik";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { zonaSekolah } from "@/lib/zona-sekolah";
 import { supabaseServer } from "@/lib/supabase/server";
 import { labelMetrik } from "@/components/bukti/label";
+import PasanganBukti from "@/components/bukti/PasanganBukti";
 import { angkaBoleh, banyakTes } from "@/lib/kisi-sel";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/bukti");
@@ -78,27 +79,6 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
   const topik = byId.get("class.topic_mastery");
   const keliru = byId.get("class.misconceptions");
   const siap = byId.get("class.readiness_distribution");
-
-  /** The catalogue's minimum, for the `ok` envelope that does not carry one. */
-  const withMin = (e: ajar.Amplop | undefined, metric: string) =>
-    e ? ({ ...e, needed: e.needed ?? minimum[metric] } as ajar.Amplop) : undefined;
-
-  function angka(e: ajar.Amplop | undefined, metric: string, nilai: (v: number) => string) {
-    if (!e) return null;
-    // AR-D3: the «more than one test» line is drawn once under the pair, not under each tile
-    if (e.status !== "ok") return <KartuKetiadaan key={metric} entry={e} locale={locale} tanpaKalimat />;
-    const v = typeof e.value === "number" ? e.value : Number(e.value);
-    if (!Number.isFinite(v)) return <KartuKetiadaan key={metric} entry={{ ...e, status: "unavailable" }} locale={locale} />;
-    return (
-      <AngkaBerdiri
-        key={metric}
-        entry={withMin(e, metric)!}
-        value={nilai(v)}
-        action={actionText(e, locale)}
-        locale={locale}
-      />
-    );
-  }
 
   const sebaran =
     siap && siap.status === "ok" && siap.value && typeof siap.value === "object"
@@ -172,12 +152,8 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
           <h2>{s("mengajar.bukti.simpulan")}</h2>
           {/* O1 (Daisy's N1): said once for the page, as on Ringkasan Kelas and Ringkasan Sekolah, never under each figure */}
           <p className="pin-intro" data-memutuskan="">{s("laporan.anda_memutuskan")}</p>
-          <div className="pin-grid2">
-            {/* W9: the same reading as /pimpinan's, from one rule */}
-            {angka(paham, "class.comprehension", (v) => nilaiMetrik("class.comprehension", v, locale))}
-            {angka(naik, "class.net_gain", (v) => nilaiMetrik("class.net_gain", v, locale))}
-          </div>
-          {[paham, naik].some((e) => e?.withheld?.reason === "definitions") ? <p className="pin-ms" data-banyak-tes="">{s("laporan.kelas.banyak_tes")}</p> : null}
+          {/* W9: the same reading as /pimpinan's, from one rule; AR-D3: the pair is a component so a test renders it */}
+          <PasanganBukti paham={paham} naik={naik} minimum={minimum} locale={locale} />
 
           {/* Mastery by part: an ORDER, not a verdict. The evaluator returns a
               number per domain; sorting them is reading what it returned, and

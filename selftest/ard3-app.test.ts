@@ -13,6 +13,9 @@
  *             before→after line, and A's lead drops the Pemahaman clause; plant: the report's branch removed
  *   ARD3-A06  the school report: a withheld institution.net_gain draws its label and Daisy's school line («Ada bab di sekolah ini»), no count,
  *             no pairs line; plant: the report's branch removed
+ *   ARD3-A07  /bukti's pair (PasanganBukti): (a) a mixed-test class draws the labels and Daisy's class line ONCE under the pair, no figure,
+ *             no change, no «too few learners» words; (b) a class genuinely below the minimum keeps its old words; (c) one-test
+ *             figures are drawn as today; plant: the once-line removed
  *   ARD3-A05  the /pimpinan grid: a mixed class's Kenaikan cell says «Lebih dari satu tes», the row says why once, a figure
  *             beside it is unchanged; plant: the cell's branch removed
  */
@@ -249,6 +252,47 @@ process.stdout.write(renderToStaticMarkup(h(K, { entries: JSON.parse(process.env
         } finally { t.buang(); }
       }
       return c.verdict("a withheld school Kenaikan draws its label and the school line, no class wording, no count or pairs line; the plant is seen");
+    },
+  },
+  {
+    id: "ARD3-A07",
+    run: async (ctx) => {
+      const c = new Checks();
+      const PAIR = "src/components/bukti/PasanganBukti.tsx";
+      const skrip = (path: string) => `${H} const K = ${muat(path)};
+const p = JSON.parse(process.env.E);
+process.stdout.write(renderToStaticMarkup(h(K, { paham: p[0], naik: p[1], minimum: { "class.comprehension": 5, "class.net_gain": 5 }, locale: 'id' })));`;
+      const campur = [pemahaman({ reason: "definitions", chapters: 1 }), kenaikan({ reason: "definitions", chapters: 1 })];
+      const kurang = (id: string, label: string) => ({ ...dasar, metric_id: id, label_key: label, withheld: undefined, statement_key: "laporan.metrik.belum_cukup_data", have: 4, needed: 5 });
+      const tunggal = [{ status: "ok", metric_id: "class.comprehension", label_key: "metrik.pemahaman.label", value: 0.83, sample: 12 },
+        { status: "ok", metric_id: "class.net_gain", label_key: "metrik.kenaikan.label", value: 0.12, sample: 12, pairs: 12 }];
+      const cekA = (html: string): string | null => {
+        const t = teks(html);
+        if ((t.match(/Lebih dari satu tes\./g) ?? []).length !== 1) return `the class line is not drawn exactly once: «${t}»`;
+        if (!t.includes("Pemahaman") || !t.includes("Kenaikan")) return `a label was lost: «${t}»`;
+        return /%|poin|Sekarang \d+|kurang dari|sedikit murid/.test(t) ? `a figure, a count or the too-few words are drawn: «${t}»` : null;
+      };
+      const ra = render(ctx.repoRoot, skrip(SINI(PAIR)), { E: j(campur) });
+      if (c.expect(ra.ok, `the pair could not be rendered: ${ra.err}`)) c.expect(cekA(ra.out) === null, `(a) ${cekA(ra.out)}`);
+      const rb = render(ctx.repoRoot, skrip(SINI(PAIR)), { E: j([kurang("class.comprehension", "metrik.pemahaman.label"), kurang("class.net_gain", "metrik.kenaikan.label")]) });
+      if (c.expect(rb.ok, `the pair (below the minimum) could not be rendered: ${rb.err}`)) {
+        const t = teks(rb.out);
+        c.expect(!t.includes("Lebih dari satu tes") && t.includes("Belum cukup data") && t.includes("4 murid"), `(b) a class below the minimum lost its old words: «${t}»`);
+      }
+      const rc = render(ctx.repoRoot, skrip(SINI(PAIR)), { E: j(tunggal) });
+      if (c.expect(rc.ok, `the pair (one test) could not be rendered: ${rc.err}`)) {
+        const t = teks(rc.out);
+        c.expect(t.includes("83%") && /12/.test(t) && !t.includes("Lebih dari satu tes"), `(c) one-test figures are not drawn as today: «${t}»`);
+      }
+      const t = tanaman(ctx.repoRoot, PAIR, [['{[paham, naik].some((e) => e?.withheld?.reason === "definitions") ?', '{false ?']]);
+      if (typeof t === "string") c.expect(false, t);
+      else {
+        try {
+          const p = render(ctx.repoRoot, skrip(`"${t.path}"`), { E: j(campur) });
+          c.expect(!p.ok || cekA(p.out) !== null, `the plant (the once-line removed) passes the check: it proves nothing`);
+        } finally { t.buang(); }
+      }
+      return c.verdict("/bukti's pair: a mixed-test class draws its labels and the one class line, no figure and no too-few words; a class below the minimum keeps its old words; one-test figures are as today; the plant is seen");
     },
   },
 ];
