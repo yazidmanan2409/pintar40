@@ -2,13 +2,28 @@
 
 **Authority:** mentor, guide and control the team; sequence and place work; send «settled»; delegated merges to main and staging steps under ACTIVE-GOVERNANCE §2 only; inform the owner the same day. Production, spending, scope, workflows, CLAUDE.md and .claude go to the owner.
 
-**State (7 Dec 09:20Z):** main 49399e9d (AR-D); staging 323; production untouched at 111.
-- **In flight:** PR #54 preflight @78631a90 and PR #55 service-role @4175056f.
-  - Both are settled with Daisy PASS; ci and journeys are running; Sharon FINAL is requested.
-  - The #55 staging BEFORE is in the plan of record (service_role true on the three functions; AFTER expects false).
-- **AR-D2:** ar79/ar-d2, being built by Second Eye. Then Z-UX's guards (exit 4, AUDIT_BRANCH), then its walk.
+**State (7 Dec 12:10Z):** main 735eb057; staging 324; production untouched at 111.
+- **Closed on staging today:** the service-account correction (PR #55, Sharon 11:41Z). PR #54, `npm run preflight`, is merged; its first full run passed.
+- **AR-D2 (ar79/ar-d2):**
+  - Sharon MET in code; Daisy's words SAMA 15/15.
+  - Second Eye is merging main in locally (63b91e6b): the count moves to 325, and the full preflight is running. Its upgrade step passed: its first real walk.
+  - He pushes after the last line. Then:
+    1. Bob reads the head and freezes it;
+    2. Z-UX walks it (fixture claude/audit-79-world, guards MET; the package needs AUDIT_SHA and AUDIT_BRANCH, «SAME» and «digests ok»);
+    3. Daisy re-checks the words;
+    4. the PR, with ci and journeys;
+    5. Sharon FINAL (her six conditions are in the plan of record);
+    6. S8 BEFORE and AFTER (97 rows identical, six keys, null-objective count 0, both calculators' grants all false);
+    7. Sharon's staging verdict;
+    8. the knowledge base made current;
+    9. CLOSED;
+    10. report the four rework counts against AR-D; then economical mode until 22:00Z.
+- **Knowledge base:**
+  - PR #56 is at the head after Sharon's KB-E R1 and R2 fixes, awaiting her FINAL, then Bob merges it.
+  - Next: Second Eye's accuracy read of C, D and F after the AR-D2 freeze; the gap-2 test drive report (a fresh session); the AR-D2 closure update. Then Bob declares the knowledge base complete for the owner's assessment.
+- **Owner's merge:** PR #57 (CLAUDE.md, no AI identifiers in commits), Sharon FINAL.
 
-**Team (current sessions):**
+**Team (session ids are given only in the private channel: your start-up message and the driver prompt; never write them in the repository):**
 - Second Eye (id held privately);
 - Sharon (id held privately);
 - Daisy (id held privately);
@@ -34,7 +49,7 @@ Message them by create_trigger with persistent_session_id, run_once_at 2–3 min
 
 **Pace (owner, 7 Dec):** when AR-D2 closes, economical mode until 8 Dec 05:00 WIB (7 Dec 22:00Z): no new batch, driver every 4 h, only in-flight records and design notes, material escalations only.
 
-**Driver:** trigger (id held privately) every two hours.
+**Driver:** a one-shot check-in trigger, re-armed every two hours (every four in economical mode).
 
 **Logs:** plan of record and ACTIVE-GOVERNANCE on `claude/bob-41-master-plan`; doc commits add [skip ci].
 
@@ -44,3 +59,6 @@ Message them by create_trigger with persistent_session_id, run_once_at 2–3 min
 - Check a trigger's session id against the team table before sending; a mis-addressed one must be deleted before it fires.
 - Check get_session for unpushed work before archiving any session.
 - Reconcile per RECONCILIATION.md before your own retirement.
+- No AI, model, session or trigger identification in commits or repository text (owner ruling 7 Dec; Sharon KB-E R1).
+- Don't leave build artefacts behind (e.g. a .pyc from py_compile).
+- When two frozen PRs merge one after the other, the second always needs a main update and new runs.
