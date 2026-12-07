@@ -1,5 +1,5 @@
 {
-  "sumber": "ARE-KATA.md ARE-K01 (7 Dec 2026): exact strings expected in hle.ts once AR-E's first item lands",
+  "sumber": "ARE-KATA.md ARE-K01 and ARE-K01b (7 Dec 2026): exact strings expected in hle.ts once AR-E's first items land",
   "kunci": {
     "siklus.habis.belum_judul": [
       "Uji Penguasaan ini belum dapat dikerjakan lagi",
@@ -16,6 +16,10 @@
     "siklus.di.hasil": [
       "Selesai",
       "Finished"
+    ],
+    "siklus.habis.belum_beranda": [
+      "Hasil tiap bab tertulis di bawah. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.",
+      "Each chapter's result is shown below. Ask your teacher whether an extra attempt can be requested."
     ]
   }
 }

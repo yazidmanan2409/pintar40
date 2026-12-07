@@ -59,7 +59,46 @@ Nothing in the words changes. What I read:
   - below it, the new heading and line replace «Tidak ada lagi yang menunggu».
   - The two do not contradict: the chapter is finished; the Uji Penguasaan cannot be taken again yet.
 - **Coverage gap, for the build's tests:** the `BELUM_CAPAI` arm of condition 1 (non-certifying, below target, no offer) has no learner on the walk. It needs a unit test on the `/lanjut` branch, or a named synthetic learner.
-- **Observation, not ARE-K01; Bob places it:** on the home for w6, `menunggu` is true because the finished chapter still leads, so the intro reads «Ini yang sedang berjalan hari ini.» above a card that says «Selesai · Belum lulus». The walk should look at whether that intro is true there.
+- **Observation, now placed as ARE-K01b (Bob, 08:52Z):** see the next section. My first wording here (08:45Z) was imprecise. The intro shows only while the result is unopened; the false calm is the home's honest end once it is opened.
+
+## ARE-K01b · The home, same state (placed by Bob, 7 Dec 08:52Z, beside K01: same build, same walk)
+
+**What the code on main 49399e9d does for w6.** This is a finished chapter, «Belum lulus», with no offer and nothing else waiting. The home has two moments:
+
+| Moment | What leads (`peringkat`) | The home says | True? |
+|---|---|---|---|
+| (i) result not opened yet (`hasilBaru`, UX-40) | the chapter, because opening its new result is the next step | intro «Ini yang sedang berjalan hari ini.»; panel «Selesai» (K01 condition 4 makes it «Selesai · Belum lulus») | **Yes.** Something waits: the unopened result, and the panel's button opens it. The intro stays. |
+| (ii) result opened | nothing (`utama` null: a finished chapter never leads), so `menunggu` is false | the honest end «Tidak ada lagi yang menunggu» / «Semua yang disediakan untuk Anda sudah selesai. Materi baru, jika ada, akan muncul di halaman Belajar.» | **The heading is true;** nothing can be started. **The line is a false calm,** the same one K01 removes on `/lanjut`. |
+
+Pete's 02:52Z home view was moment (i). The defect is moment (ii).
+
+**The words (one new key; the heading is reused):**
+
+| Key | ID | EN |
+|---|---|---|
+| `siklus.habis.judul` (unchanged) | Tidak ada lagi yang menunggu | Nothing else is waiting |
+| **New** `siklus.habis.belum_beranda` | Hasil tiap bab tertulis di bawah. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan. | Each chapter's result is shown below. Ask your teacher whether an extra attempt can be requested. |
+
+Why these words:
+- «Hasil tiap bab tertulis di bawah» is true for both kinds of verdict. The cards below read «Selesai · Belum lulus» or «Selesai · Belum mencapai target» (`KartuTugas`).
+- The home does not name one chapter, because there may be several.
+- The second sentence is K01's own (`siklus.habis.belum_isi`), so the learner reads the same instruction on `/lanjut` and on the home.
+- There is no time promise and no promise that an attempt will be granted.
+
+**Conditions (words and condition only; no new behaviour):**
+1. On the home's honest-end branch only (`tugas.length > 0 && !menunggu`, no `utama`), the line is `siklus.habis.belum_beranda` when at least one assignment has `capaian` `BELUM` or `BELUM_CAPAI`. Otherwise it stays `siklus.habis.isi`. The heading is unchanged.
+2. An offer within the limit, or an approved retake, already makes that chapter not finished, or makes `menunggu` true. Either way it is never on this branch. Unchanged.
+3. 5b states never reach this branch: `utamaDenganTanpaPutusan` makes such a chapter lead. Unchanged.
+4. The intro rule (`siklus.hari_ini` only while `menunggu`) is unchanged. In moment (i) it is true.
+5. Register (AR-G): for SD, «gurumu». Not before AR-G.
+
+**Walk (with K01, on w6, 1280/390/320, ID and EN):**
+- Open the result, then go home: «Tidak ada lagi yang menunggu» + «Hasil tiap bab tertulis di bawah. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.» The chapter card reads «Selesai · Belum lulus». Neither «Semua yang disediakan…» nor «Ini yang sedang berjalan hari ini.» appears.
+- Must-nots, made red by a plant:
+  - A learner who has passed every chapter, with nothing waiting, still reads `siklus.habis.isi`.
+  - A learner within the limit has the chapter leading with the offer, and never this line.
+
+**Word check:** `alat/are-harapan.json` now has 5 keys. `kata-terlarang` v3.3 has 0 hits on the new line, ID and EN.
 
 ## Candidate, not a fix (B): the «Sertifikat» tab after a pass on non-official evidence
 
