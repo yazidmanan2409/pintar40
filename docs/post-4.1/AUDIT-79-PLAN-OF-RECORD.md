@@ -1859,3 +1859,16 @@ Full pace resumes on the owner's morning.
   - The findings file reaches main by copying its blob into a clean docs commit. The branch itself is not merged, so the trailers never reach main.
 - **Messaging (OBSERVATION):** the test drive held a redirect to the new Bob as unverified, and its report went to the outgoing Bob's session. That was correct caution. The owner relayed the report, and the outgoing Bob makes no further moves.
 - **Knowledge base complete:** this still waits on the DEV-SETUP amendment, Second Eye's C/D/F accuracy read and the AR-D2 closure update.
+
+### 7 Dec 12:32Z: Gap 2, the full report: three placements; the test drive retired
+
+- **Additional facts from the full report** (relayed by the outgoing Bob, 12:26Z):
+  - full preflight: «PASS (not run: forward-only; upgrade: no previous schema reachable)»; suite 1633/0/0 plus 1 justified skip; plants 195/195; redcase 11/11. With origin/main fetched, forward-only and upgrade also PASS.
+  - selftest:local RED 1632/1: F37-R05 deadlocked on an unreset database, and did not recur in 2 later full runs. Strict selftest is 1633/0 with F01-R04 skipped (it needs ci). selftest:db 187/187.
+  - Release crawl through PR #56's §9a: GREEN, 14 personas, broken 0, axe 54 clean.
+- **Placements (Bob):**
+  1. **Preflight shows PASS for a step that did not run.** On a shallow clone, the forward-only and upgrade rows read PASS, and only the last line says «not run». That is a reporting fault in a safeguard, not new scope. Fix: a step that did not run never prints PASS. Red first; it goes in the scripts/dev PR with siap.sh C2/C3 and the walk guards. Sharon reviews it. Until it lands: **read preflight's last line, never the rows** (already the AR-D2 rule).
+  2. **The stack's Mailpit image (supabase/mailpit:v1.30.2) is not in images.lock.** It touches Sharon's C3 condition, so she rates it: pin it in the same scripts/dev PR, or record it as a known limit.
+  3. **F37-R05 is order-dependent:** it deadlocked once without a reset and never with one. Second Eye logs it as a test-reliability item with its cause. It is not an exception, and «flake» is not a cause. DEV-SETUP advises a reset before whole-manifest runs (PROPOSAL 6).
+- **Gap 2 closes** when Second Eye's DEV-SETUP amendment is merged and a re-run of the amended steps is green.
+- **Retired:** the test drive session reported no unpushed work (its one commit, faf8607a, is on the remote) and is archived.
