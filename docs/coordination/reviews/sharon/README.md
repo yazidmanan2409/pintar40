@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| Service-account grants on three older functions (assessment for the owner) | Low, hardening, optional | (this commit) | HARDENING-SERVICE-ROLE-SWEEP.md |
 | **AR-C staging promotion** | **MET**: merge 2fb7a377, ci success (19/19), staging run success (319–322 applied), AFTER matches §4; 319-S1 (Low) follows in AR-D. Production is the owner's | main 2fb7a377 | ARC-STAGING-CHECKLIST.md §8–10 |
 | **AR-C freeze and row 7 (counted)** | **MET** at the frozen head: ci success (21/21 checks, 1610 passed, 0 failed, lint and tsc green) and journeys success (A 90 PASS, B 86 PASS, BD11 PASS in three engines), from the API; 322 sha 086604ac unchanged. **Staging verdict pending** | PR #51 head 1cc17a7a | ARC-BUILD.md |
 | **End of day, 2 Dec** | 322 MET in code (sha 086604ac); row 7, the frozen-head CI and staging pending, in that order | ar79/ar-c a143b3ec | END-OF-DAY-2026-12-02.md |
