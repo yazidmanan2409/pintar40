@@ -13,6 +13,8 @@
 | A class (leader's grid) | «**Belum dapat dibaca**» (new, AR-G); a class on another test version: «**versi lain**» (new), with «diuji dengan versi lain: tidak dibandingkan» (Sharon's words) | new (AR-G) |
 | A class report | «Belum cukup bukti untuk menyimpulkan apa pun tentang {kelas}.» exists today | `laporan.komposisi.tertahan` |
 
+
+*Superseded since Daisy wrote this row: «versi lain» is retired by option A (AR-D2). A cell whose figure would mix tests reads «Lebih dari satu tes»; a class on a different test or version reads «Tes A · versi n · selesai {tanggal}» with the row line (Daisy, ARD2-KATA; Sharon, Never 4–5c below).*
 - **Sharon's rulings (1edea684), leader's page:** a tiny class shows «Belum dapat dibaca» with **no number**; «x dari y yang diperlukan» only where x is the whole of the reader's scope and already at or above the minimum, never for a class below it. On an **educator's own class** today's «Sekarang {n} murid; perlu {m}.» and «3 dari 5 murid yang diperlukan» stay. No dots on any leader page: participation there is a sentence and a thin bar with a threshold mark, counts only.
 - **A correction of mine:** in D2 I wrote that «belum cukup bukti» never appears on a screen. It does, on the class report (`laporan.komposisi.tertahan`). The rule that holds: **a figure says «Belum dapat disimpulkan»; a class may keep today's «Belum cukup bukti…»** until the owner decides one phrase for both (AR-G).
 - **Words:** one state instead of a card per figure; the numbers («3 dari 5») always in words as well as dots. Never an estimate, never a percent for a withheld figure.
@@ -22,20 +24,22 @@
 *(Pete. Drawing: `blok-gambar.png`, this block at 1280 and 390.)*
 
 - **One shape.** 12px radius box, 1.5px dashed `--pita-berkembang` border, a faint 135° hatch of pale teal, padding 14×16px. Left: the meter, one dot per learner up to the threshold (filled = counted, outline = still needed); a thin bar with a threshold mark when the threshold is above 12. Right: «Belum dapat disimpulkan.» in bold, then «n dari m murid yang diperlukan.»
-- **Inside a cell** (objective map, leader): the same dashed hatch at cell size with the word «belum»; the column header says «belum dapat dibaca» for a class. On a leader's page: no number for a class or figure below the minimum, and no bar that would show the proportion; only «Belum dapat dibaca» / «Belum dapat disimpulkan.» (Sharon 1edea684). «n dari m» stays on an educator's own class.
+- **Inside a cell** (objective map, leader): a cell below the minimum is the existing dash «—», white with a thin outline, no figure and no hatch; the column header says «Belum dapat dibaca» for a class below the minimum. A cell whose figure would mix tests is a different state: neutral fill and «Lebih dari satu tes», no figure, at or above the minimum only. The two never share a word. On a leader's page: no number for a class or figure below the minimum, and no bar that would show the proportion; only «Belum dapat dibaca» / «Belum dapat disimpulkan.» (Sharon 1edea684). «n dari m» stays on an educator's own class.
 - **Several withheld figures:** one box, with a compact list by class and topic, each with its distance to the threshold; never one box per figure.
 - **Drawn on:** concepts 00, 02, 03, 04.
 
 ## Never
-*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*
+*(Sharon, BLOCKS-NEVER-LINES.md 8d7e472a, updated for option A and the footer rulings, copied verbatim)*
 
 Daisy's nevers confirmed: no estimate, no percent for a withheld figure; the numbers also in words. Daisy's table of levels is consistent with 1edea684 and COMPARABLE-CELLS-RULE.md.
 Never:
 1. **A value, estimate, range, direction or band** for a withheld figure, and never a zero or «tidak ada» in its place.
 2. **A number below the class minimum on a leader's page.** The educator's own class may keep «3 dari 5» as today.
 3. **A not-permitted figure in this state.** A figure the reader may not see is absent, with no gap, no count of what is hidden, no greyed column, no named out-of-scope class. This state is only for figures the reader may see and that lack evidence.
-4. **«versi lain» with a figure or a value from the other version.** It is a state of a class inside the reader's scope; it never disguises not-permitted.
-5. **A cell mixing sittings of two versions,** or two classes on different versions presented as comparable.
+4. ~~**«versi lain» with a figure or a value from the other version.** It is a state of a class inside the reader's scope; it never disguises not-permitted.~~ **Superseded (option A, AR-D2, 7 Dec 2026 ~05:30Z):** «versi lain» is retired. A cell whose figure would mix tests reads **«Lebih dari satu tes»**, with no figure, no percent, no count of tests or learners, no tint and no ordering; it appears only for a cell at or above the minimum (below it the cell is the existing dash, whatever stands behind it). A class on a different test or version reads «Tes A · versi n · selesai {tanggal}»; it never disguises not-permitted.
+5. ~~**A cell mixing sittings of two versions,** or two classes on different versions presented as comparable.~~ **Superseded (same):** never a cell mixing sittings of two tests (the figure is withheld once, in the calculator, on every surface); never two classes on different tests or versions presented as comparable: the row says «tidak dibandingkan», the letters (Tes A, Tes B) are the page's and apply to that row only, a date is on every figure, and **no class-wide date or version total** is drawn (a header range included).
+5b. **A time threshold or freshness verdict** («berjauhan», «usang») in 4.1: the dates are shown, never judged; a threshold is the owner's choice.
+5c. **The word for «not enough data» used for a mixed cell, or the reverse:** the dash (existing key) and «Lebih dari satu tes» are two words for two states; a withheld cell never carries a label that splits it by test.
 6. **The reason for a suppression pointed at a figure or class:** the leader's footer sentence stays static.
 
 ## Built from

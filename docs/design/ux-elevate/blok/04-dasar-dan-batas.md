@@ -21,7 +21,7 @@
 - **Drawn on:** every concept.
 
 ## Never
-*(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*
+*(Sharon, BLOCKS-NEVER-LINES.md 8d7e472a, updated for option A and the footer rulings, copied verbatim)*
 
 Daisy's nevers confirmed: the version prints the real integer (assessment_definitions.version), never «1.0.0»; no bare date; the limits beside any list of names.
 Never:
@@ -31,6 +31,8 @@ Never:
 4. **A claim of a cause** (PINTAR does not know why): «bukan penilaian, tidak menyebut sebabnya» stays where names stand.
 5. **A date without its label, or a time that is the device's** where the server's was the record.
 6. **A comparison drawn as a ranking** («Perbandingan angkatan» is a neutral link to the existing page, year order, never best/worst).
+7. **A cell's date as a header or class-wide range** (dates belong to each figure, per cell, with their label «selesai»); and **a «not shown» line that names a signal the same page counts or links** (concept 04's «Yang tidak tampil», concept 02's «ditinjau Kepala departemen» were refused: LEADER-FOOTER-RULINGS.md). A «not shown» line is static and true for every reader of that page.
+8. **The sentence «tercatat» about opening a learner's record** may appear only where the reader can open one (head of department, dean), static, and never with anything read back from the audit log (LEADER-FOOTER-RULINGS.md).
 
 ## Built from
 *(Second Eye: the existing reads and keys this block draws on; «belum ada» where it needs new behaviour. Open: comes after AR-D merges and AR-D2 is built.)*
