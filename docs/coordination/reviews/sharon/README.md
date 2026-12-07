@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| PR #59 FINAL at a290c8df (ci 47879250865, journeys 47879244544, Daisy §2 9a47873b) | FINAL; delegated merge under §2 | (this commit) | PR59-PREFLIGHT-NOT-RUN-a290c8df.md |
 | PR #59 evidence at a290c8df (ci 47879250865, journeys 47879244544, 21/21 checks) | Green from the API; FINAL waits only for Daisy §2 record to be readable | (this commit) | PR59-PREFLIGHT-NOT-RUN-a290c8df.md |
 | AR-D2 staging verdict S8 (main 18e238b9, ci 47877080267 19/19) | CLOSED on staging; O1 open until AR-D3 | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
 | AR-D3 sweep ARD3-SWEEP.md at 8e48ef37: completeness and the owner's three bounds | Complete for calculators and src/ (two gaps: rows 21-25 not fully read, row 11 non-official sittings unverified); JOIN rows 1-5 (incl. institution.net_gain; «one pre + one post» within bounds); OWNER rows 6, 7-9, 10, 11, 12-14 | (this commit) | ARD3-SWEEP-REVIEW-8e48ef37.md |
