@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| Journeys workflow: the crawl job uses the one pinned Mailpit sink (z-ux-journeys-mailpit a9b7db0c; audit-journeys.yml only) | Diff MET; required before the owner merges: an audit-journeys run on this exact sha, read from the API | (this commit) | ENV-GHCR-HOSTS.md |
 | FINAL AR-D2 on 63b91e6b (ci 47825933587 success 19/19 incl. selftest contract and verdict, 21/21 checks; journeys 47825927447 success A and B; Z-UX walk accepted ID 123/0, EN 120/0, SAME, digests ok; Daisy §2 accepted) | FINAL: MET, green; O1 (combined chapter figure and trend on a mixed-test class) not a blocker but must close before 4.1 closes; required after merge: S8 BEFORE and AFTER, main ci, my staging verdict | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
 | AR-D2 delta to 63b91e6b (main 735eb057 merged in; only the count pins move to 325 and the build doc wording; migration 3a382cda unchanged; Daisy's words SAMA 15/15) | No finding; MET in code. FINAL waits on Z-UX's walk, Daisy's §2 PASS, and ci and journeys green | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
 | Gap-2 items: preflight PASS on rows not run; Mailpit unpinned in the crawl's start path | Required in the scripts/dev PR: NOT RUN never PASS (red-first test); crawl start aligned to siap and CI (exclude, pinned sink) or digest-pinned with reason; C3 red on any unpinned container | (this commit) | ENV-GHCR-HOSTS.md |

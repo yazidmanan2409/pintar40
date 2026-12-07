@@ -101,3 +101,22 @@ So the unpinned image comes from **another start path, the crawl's, which does n
 - The ECR «Data limit exceeded» recovered by retry is consistent with C1 (backoff, and a registry refusal named as such). No change is needed there.
 
 Neither item is new 4.1 scope. Both go into the scripts/dev PR, which I review on its own sha.
+
+## Journeys workflow: the crawl job uses the one pinned Mailpit sink (2026-12-07 ~17:35Z)
+
+**Read:** `claude/z-ux-journeys-mailpit` a9b7db0c6f2954e3266cdab8e75cf4a32b7b9210, one commit on main 735eb057. It changes one file, `.github/workflows/audit-journeys.yml` (+8 −7). That is a protected path, so the **merge is the owner's**.
+
+**What it does** (this closes the second gap-2 item I ruled on at 20c5db1b: the crawl's stack start did not exclude the CLI's Mailpit):
+- The crawl job's `supabase start` now excludes `mailpit`, as job B in the same file, `.github/actions/local-stack`, `restore-drill.yml`, `restore-rehearsal.yml`, ci and `scripts/dev/siap.sh` already do.
+- Its own sink becomes the same one as ci's: container `mailpit`, ports SMTP 54325 and API 54324, both on loopback, image `axllent/mailpit:v1.31.3`. The old second sink (`pintar-mailpit`, ports 54335 and 54334) is gone, with every use of it: `git grep` finds no stale port or name on the branch. SMTP host and port, and the health check, move to match.
+- So the unpinned `supabase/mailpit:v1.30.2` no longer starts in this job, and the one Mailpit everywhere is the lock's digest-pinned image's tag (`v1.31.3`).
+
+**What I checked:**
+- Nothing else changes: not `on:`, permissions, secrets, tokens, `uses:` references or any other job. The SMTP password is the synthetic constant that was already there.
+- The workflow names the image by tag, as `ci.yml` does. The digest pin lives in `scripts/dev/images.lock` for the local stack. That is consistent and not a new gap.
+- It omits `--enable-chaos`, which ci uses for its own send-failure test. The crawl does not test sends refused, and job B does the same. Not required.
+- The two sink starts, in separate jobs on separate runners, cannot clash on the shared name and ports.
+
+**Verdict: the diff is MET.**
+
+**Not yet shown by a run.** No workflow run and no PR exists on this sha. A workflow change is proven only by running it, and results count only from the API. **Required before the owner merges:** one `audit-journeys` run dispatched on this exact sha (the workflow file at that ref), with job A's crawl green and the mail screens that need the sink («Lupa password», J2.18) still reaching it. I read that run from the API and then say so. If the head moves, I read the new delta.
