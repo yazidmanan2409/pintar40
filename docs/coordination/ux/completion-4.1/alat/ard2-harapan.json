@@ -56,6 +56,10 @@
     "laporan.sekolah.ranah_tertahan_semua.uji.banyak": [
       "{n} di antaranya masing-masing diuji dengan lebih dari satu tes.",
       "{n} of them were each tested with more than one test."
+    ],
+    "mengajar.bukti.bagian_banyak_tes": [
+      "{nama}: Lebih dari satu tes. Bagian ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.",
+      "{nama}: More than one test. This part was tested with more than one test, so the figures are not combined."
     ]
   }
 }

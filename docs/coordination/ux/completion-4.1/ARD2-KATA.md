@@ -99,3 +99,7 @@
 **Settled (Second Eye, 09:57Z):**
 - **Q1:** the new key `mengajar.bukti.bagian_banyak_tes` is built as worded, in local commit 68ed3453, which is not yet on the remote. A test pins that `/bukti` uses it and not the topic sentence. When the head lands, I add the key to `ard2-harapan.json` and re-run the word check on that head.
 - **Q2:** the server's `withheld` set is closed: the migration (20270130110000) computes it in one place as `null | 'definitions'`, and ARD2-D09 pins this. So «—» is an unreachable guard, and no word is needed in 4.1. The condition above is met.
+
+**Word check on `68ed3453` (Daisy, 7 Dec 10:06Z):** `ard2-harapan.json` now holds 15 keys, adding `mengajar.bukti.bagian_banyak_tes`.
+- `periksa-kata.py` against `hle.ts` at `68ed3453` reads **SAMA 15, BEDA 0, BELUM 0**, ID and EN. `kata-terlarang` v3.3 has 0 hits.
+- One more head is announced, with main merged in and a migration-count line, and no word change. I re-run the check on the frozen head.
