@@ -8510,6 +8510,31 @@
       "runner": "static",
       "requires": ["db"],
       "proves": "AR-D (Sharon's D-1), red first, selftest/ard-menunggu-db.test.ts executes menunggu_saya and daftar_pengerjaan as the same teacher in five cases and requires the held-sitting and continue-request counts to equal the rows the teacher's «Siapa» read lists (the suspended learner and the resumed sitting count 0 in both)"
+    },
+    {
+      "id": "ARD-A01",
+      "runner": "static",
+      "proves": "AR-D (ARD-KATA 5de9a6f8, 1281d695, 16e9f172), red first, selftest/ard-menunggu-app.test.ts: Daisy's words word for word in ID and EN (Menunggu Anda / Waiting for you, the one empty line Tidak ada yang menunggu keputusan Anda., each kind's sentence, the L-83 sentence Langkah berikutnya menunggu Anda, and dibuka / jadwal ditutup / tanpa jadwal tutup), and the retired keys (mengajar.layak.kosong, pimpinan.menunggu.nihil) gone from the table and every source"
+    },
+    {
+      "id": "ARD-A02",
+      "runner": "static",
+      "proves": "AR-D, red first, selftest/ard-menunggu-app.test.ts executes src/lib/menunggu.ts: the reading is parsed defensively (an unknown kind, a zero and a non-number are dropped), each sentence fills the count and counts its English noun (1 student, 1 key correction, 1 integrity note), the empty line is claimed only for a reading that arrived and held nothing (a failed reading never says nothing waits), kinds are filtered per surface and summed"
+    },
+    {
+      "id": "ARD-A03",
+      "runner": "static",
+      "proves": "AR-D, red first, selftest/ard-menunggu-app.test.ts renders the Menunggu Anda block: the heading element is exactly Menunggu Anda, hooks data-menunggu-anda, data-menunggu-jenis and data-n with the n the words say, the oldest-wait and the school label never drawn, an empty reading draws no block and exactly the empty line, a failed reading draws nothing"
+    },
+    {
+      "id": "ARD-A04",
+      "runner": "static",
+      "proves": "AR-D, red first, selftest/ard-menunggu-app.test.ts reads the sources of /mengajar, /mengajar/[kelas], /pimpinan, Studio home, /studio/tinjau and /studio/integritas: each asks the one reading, the block stands before Layak dikerjakan lebih dulu, every empty line is guarded by that reading (no page decides its own), /pimpinan counts the reading's sum, and no file but the library asks menunggu_saya"
+    },
+    {
+      "id": "ARD-A05",
+      "runner": "static",
+      "proves": "AR-D (Pim-A), red first, selftest/ard-menunggu-app.test.ts executes menunggu() of pimpinan-kontrak: the reader's own open integrity referral is not a decision waiting for them (CR-76, the referrer waits), any other open decision is, a decided one is not"
     }
   ]
 }

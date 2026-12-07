@@ -14,6 +14,8 @@ import { bolehTampilOtomatis, turPengajarBerlaku, TUR_PENGAJAR } from "@/lib/tur
 import { keadaanTur, peranSaya } from "@/lib/tur-negara";
 import { kataAnggota } from "@/lib/mengajar";
 import { kataMenunggu } from "@/components/mengajar/menunggu";
+import MenungguAnda from "@/components/menunggu/MenungguAnda";
+import { menungguSaya } from "@/lib/menunggu";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolahBanyak } from "@/lib/zona-sekolah";
@@ -65,11 +67,13 @@ export default async function BerandaPengajar({
   const s = (k: HleEvent) => t(k, "educator", { locale });
 
   const konteks = await ajar.konteks();
-  const [aku, ringkas, satu, buka] = await Promise.all([
+  // AR-D (C-4): what waits for THIS reader to decide, from the one reading every surface draws (menunggu_saya)
+  const [aku, ringkas, satu, buka, tungguAnda] = await Promise.all([
     ajar.saya(),
     ajar.ringkasKelas(konteks.kelas.map((k) => k.id)),
     ajar.satuHal(konteks.kelas),
     ajar.berjalan(konteks.kelas.map((k) => k.id)),
+    menungguSaya(),
   ]);
 
   // UX-37: what waits in each class, as /langkah decides it (menungguKelas), batched over the classes; asked now,
@@ -138,6 +142,10 @@ export default async function BerandaPengajar({
             worth doing, and the line that says there is not. §J-1 — the
             spotlight goes to the area where the thing will appear, and nothing
             is ever invented to give the tour something to point at. */}
+        {/* AR-D (L-45): what waits for this reader to decide, and when nothing does, the one line that says so; before the
+            suggestion, which never stands in for it */}
+        <MenungguAnda baris={tungguAnda} locale={locale} persona="educator" />
+
         {satu ? (
           <div className="pin-lanjut" data-tur="layak">
             <p className="pin-where">{s("mengajar.layak.eyebrow")}</p>
@@ -172,9 +180,7 @@ export default async function BerandaPengajar({
               </Link>
             </div>
           </div>
-        ) : (
-          <div data-tur="layak"><Kosong jenis="belum" kalimat={s("mengajar.layak.kosong")} /></div>
-        )}
+        ) : null}
 
         <div className="pin-sec" data-tur="kelas">
           <h2>{s("mengajar.kelas.judul")}</h2>

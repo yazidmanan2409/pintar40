@@ -8,6 +8,8 @@ import HasilDi from "@/components/HasilDi";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { LANGKAH, bolehMengambil, posisiPaket, kunciSalinan } from "@/components/studio/langkah";
 import Kosong from "@/components/Kosong";
+import MenungguAnda from "@/components/menunggu/MenungguAnda";
+import { garisKosong, menungguSaya } from "@/lib/menunggu";
 import BarisHasil from "@/components/BarisHasil";
 import Ikon from "@/components/Ikon";
 import TandaTautan from "@/components/TandaTautan";
@@ -36,7 +38,9 @@ export default async function StudioBeranda({ searchParams }: { searchParams: Pr
   const sp = await searchParams;
   const daftar = (DAFTAR as readonly string[]).includes(sp.daftar ?? "") ? sp.daftar as Daftar : null;
   const supabase = await supabaseServer();
-  const [institutions, locale, tab, { data: saya }] = await Promise.all([studioInstitutions(), currentLocale(), tabSaya(), supabase.rpc("current_person_id")]);
+  // AR-D (L-69): what waits for this reader beyond the buckets (a key correction to confirm, an integrity observation to
+  // review), from the one reading every surface draws
+  const [institutions, locale, tab, { data: saya }, tungguAnda] = await Promise.all([studioInstitutions(), currentLocale(), tabSaya(), supabase.rpc("current_person_id"), menungguSaya()]);
   const s = (k: HleEvent) => t(k, "staff", { locale });
   const byId = new Map(institutions.map((i) => [i.id, i.name]));
 
@@ -124,9 +128,12 @@ export default async function StudioBeranda({ searchParams }: { searchParams: Pr
       {/* E-K4: an action that arrived without its package (a broken or stale form) comes back here, and is answered
           here rather than nowhere */}
       <HasilDi q={sp} bagian={["paket", "temuan", "koreksi"]} kalimat={kalimatHasil(sp, s, { ok: "studio.hasil.ok", gagal: "studio.hasil.gagal" })} />
-      {/* RV-10 (D-140): no task waiting is not «no package»; the packages are listed below */}
+      <MenungguAnda baris={tungguAnda} locale={locale} persona="staff" jenis={["koreksi", "integritas"]} kosong={false}
+        tautan={{ koreksi: tab.includes("tinjau") ? "/studio/tinjau" : undefined, integritas: tab.includes("integritas") ? "/studio/integritas" : undefined }} />
+      {/* RV-10 (D-140): no task waiting is not «no package»; the packages are listed below. AR-D (L-69): and it is said only
+          when the corrections and integrity observations that wait for this reader are none as well (the one reading) */}
       {rows.length === 0 ? (
-        <p className={card}>{s("studio.beranda.tak_ada_tugas")}</p>
+        garisKosong(tungguAnda, ["koreksi", "integritas"]) ? <p className={card}>{s("studio.beranda.tak_ada_tugas")}</p> : null
       ) : (
         <section className="pin-studio-hitungan">
           {rows.map((r) => {
