@@ -1797,3 +1797,16 @@ Full pace resumes on the owner's morning.
 - **Production:** untouched at 111; it is the owner's.
 - **Knowledge base (closure condition):** PR #56 carries her sweep record (blob 7827fe9b) and E §6 «Closed on staging» (blob 332437aa), with HANDOVER refreshed.
 - **Closure:** the milestone closes when #56 merges.
+
+### 7 Dec 12:12Z: Bob renewed
+
+- **Timing:** as the owner directed, once #54 and #55 had closed and after this session's knowledge reconciliation (8dfd2444).
+- **Pack:** bob.md refreshed to 12:10Z (1f704438). It holds no ids.
+- **Continuity check:** the new Bob passed all three points:
+  - sources and heads read at 12:07Z;
+  - the exact task (AR-D2 freeze to closure, PR #56, gap 2, the knowledge-base declaration);
+  - the acceptance conditions and prohibited actions, in its own words.
+- **The driver** moved to the new Bob (first firing 14:05Z); the old driver is disabled.
+- **The team** is told to report to the new Bob. The ids are in the private channel only.
+- **No unpushed work:** every commit of this session is on the remote. An idle helper worktree from 17 Nov shows stale differences only.
+- **This session stops here.**
