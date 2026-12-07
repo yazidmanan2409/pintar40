@@ -1810,3 +1810,30 @@ Full pace resumes on the owner's morning.
 - **The team** is told to report to the new Bob. The ids are in the private channel only.
 - **No unpushed work:** every commit of this session is on the remote. An idle helper worktree from 17 Nov shows stale differences only.
 - **This session stops here.**
+
+### 7 Dec 12:15Z: AR-D2 S8 step 0 on staging; the baseline fingerprints and the method (Bob)
+
+- **Step 0** (keijhmdtsgrfvnvocfvk, read-only transaction, about 12:15Z): 324 applied, latest 20270130100000. AR-D2's 20270130110000 is not applied.
+- **Reviewed migration:** 20270130110000 is blob d53abea1 at both b666f199 (Sharon's MET in code) and 68ed3453; sha256 3a382cda45c3c3f9…, the value in ARD2-BUILD.
+- **Method (counts and fingerprints only; no row content leaves staging):**
+  - Candidates: the distinct (class_node_id, institution_id) pairs in official_sessions with mode POST_TEST and finalized_at set.
+  - The scoped views read nothing unbound, so each call binds the metric boundary first, transaction-local: `set_config('pintar.metric_boundary_node', <node>, true)`.
+  - Class: `calc_class_topic_mastery(class, institution, 'MC-9')`, the boundary bound to the class.
+  - School: `calc_institution_competency_outcomes(institution, institution, 'MC-9')`, the boundary bound to the institution root.
+  - Class fingerprint: md5 over, per class (ordered by node), each element's objective (or code), mean_score and learners (ordered). It deliberately leaves out the six new keys, so BEFORE and AFTER compare the figures themselves.
+  - School fingerprint: md5 over the whole envelope per institution (ordered). The school envelope gains no key, so it must be byte-identical.
+  - Grants: has_function_privilege per role on both calculators; PUBLIC via aclexplode with grantee = 0.
+- **Baseline (step 0):**
+
+  | Read | Value |
+  |---|---|
+  | class: classes, rows, null-objective | 22, **97**, 0 |
+  | class element keys | code, competency, learners, mean_score, needed, objective_id, title |
+  | class fingerprint | `b2fa09a9ac1d7c37f1d80b34fb0f76c5` |
+  | school: institutions, rows; top keys; element keys | 22, 97; sample, value; the class seven plus withheld |
+  | school fingerprint | `6f45a4a52de917c577a79b112def30ac` |
+  | grants, both calculators | anon false, authenticated false, **service_role true**, PUBLIC 0 |
+
+- **Expected AFTER:** 325 applied; class fingerprint and the 97/22/0 counts unchanged; the class element gains exactly versions, definitions, first_final, last_final, test_key and withheld; school fingerprint unchanged; both calculators' grants all false, service_role included (the migration's own assert).
+- **BEFORE** is re-read by the same method immediately before the merge, and must equal this baseline.
+- **Owner's note (12:2xZ):** the baseline and method belong in the evidence record, not a scratchpad. This entry is that record.
