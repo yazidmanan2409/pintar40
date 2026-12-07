@@ -1245,3 +1245,19 @@ In the owner's words, this is «the completion of AR-D2's existing purpose, not 
   - Wider fix: added to the rationalisation backlog. Every instruction names the exact sha it applies to; each session checks the branch head before acting on any instruction about a branch; and messages are cheaper to consolidate, sent as fewer, complete ones.
 - **Z-UX's independence is kept** (owner): his job is to establish whether the product deserves a green result, not to help the builder obtain one.
 - No scope changes.
+
+### 7 Dec 06:24Z: Owner observation: verification cost comes from missing shared guarantees (input to rationalisation and the design grammar)
+
+The owner observed that small changes take considerable verification because fundamental behaviours are not yet guaranteed by shared components. The design grammar and the post-4.1 rationalisation should address this systematically, for development speed, accessibility, maintainability and verification efficiency, not only visual consistency.
+
+Today's AR-D evidence, each a behaviour fixed per page that a shared primitive would guarantee once:
+1. **Anchor landing:** scroll-margin was set id by id (#berjalan, #pin-antre, #kesempatan, .pin-koleksi, #audit), with the ≤360 px case missed twice.
+   - Candidate: one rule for every in-page anchor target, derived from the shell header, tested once.
+2. **Focus visibility:** the default outline was clipped by `.pin-list { overflow: hidden }`, with per-component focus rules (`.pin-row`, `a.pin-menunggu-tautan`, :1255, :3153).
+   - Candidate: one focus-visible standard that survives clipping containers, as a grammar token with a single test.
+3. **Block presentation:** «Menunggu Anda» drifted between surfaces (M1).
+   - Candidate: grammar blocks as single components; each block page's «Built from» line names the component.
+4. **Tap target and wrapping:** the 44 px rule and the 320 px no-overflow rule are re-checked per surface.
+   - Candidate: built into the row and link primitives.
+
+Approach for rationalisation (after 4.1, owner-gated): primitives first, each with its guarantee tested once in unit tests. Walks then check composition and data, not the same CSS on every page. Pete and Daisy's grammar supplies the visual and words layer; Second Eye's «Built from» supplies the component map.
