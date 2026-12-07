@@ -10,15 +10,22 @@ Drawings: the concept boards in `../konsep/` show each block at 1280 and 390; ea
 
 Owner direction, 7 December: the grammar and one shared set of components come first after 4.1, before any 4.5 build. Each block is built once as a component. The component guarantees the behaviours below, and each guarantee has one test in the component. A page that uses the block does not re-verify them. The examples come from AR-D: the anchor at 320 was missed twice, and the focus ring was clipped by `.pin-list`.
 
+Each guarantee names the one level where it is verified (owner, 7 December):
+- `[unit]`: pure logic, for example words from `hle.ts`, or a row that renders as plain text when it has no route.
+- `[component]`: a rendered component, for example the focus-ring rule, 44 px, role and accessible name.
+- `[browser]`: layout that needs a real page, for example an anchor landing below the sticky header at 320, 390 and 1280, or no overflow at 320.
+
+From 4.5, every new screen inherits these guarantees by default. The shared foundation is the first deliverable of the rationalisation work. Second Eye confirms each level when he writes «Built from», after AR-D and AR-D2.
+
 Every block guarantees:
-1. **Words from `hle.ts` keys only.** There are no string literals in the component. A string with no key is marked «baru (AR-G)» until it has one.
-2. **Wraps at 320 with no horizontal overflow.** This is checked at 320, 390, 768 and 1280.
-3. **Every interactive part is at least 44 × 44 px.**
-4. **The focus ring is always whole.** It is visible with `:focus-visible` and never clipped by a card, list or scroll container: the ring is inset, or the container does not clip.
-5. **Anchors land below the sticky header** at every width. The header height comes from the shell, and focus moves to the target heading.
-6. **Text is at least 12 px.** Contrast is at least 4.5:1 on the block's own fills, using product tokens only.
-7. **Meaning is never colour, shape or outline alone.** There is always a sentence, and it is what is read aloud.
-8. **Visible in forced-colours and in print.**
-9. **Nothing records what a reader opens.** The component sends no tracking.
+1. **Words from `hle.ts` keys only.** `[unit]` There are no string literals in the component. A string with no key is marked «baru (AR-G)» until it has one.
+2. **Wraps at 320 with no horizontal overflow.** `[browser]` This is checked at 320, 390, 768 and 1280.
+3. **Every interactive part is at least 44 × 44 px.** `[component]`
+4. **The focus ring is always whole.** `[component + browser]` It is visible with `:focus-visible` and never clipped by a card, list or scroll container: the ring is inset, or the container does not clip.
+5. **Anchors land below the sticky header** `[browser]` at every width. The header height comes from the shell, and focus moves to the target heading.
+6. **Text is at least 12 px.** `[component]` Contrast is at least 4.5:1 on the block's own fills, using product tokens only.
+7. **Meaning is never colour, shape or outline alone.** `[component]` There is always a sentence, and it is what is read aloud.
+8. **Visible in forced-colours and in print.** `[browser]`
+9. **Nothing records what a reader opens.** `[unit]` The component sends no tracking.
 
 Each block page lists only what its block adds.

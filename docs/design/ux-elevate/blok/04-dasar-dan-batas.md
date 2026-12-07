@@ -21,13 +21,13 @@
 - **Drawn on:** every concept.
 
 ## Guarantees
-*(Pete, owner direction 7 December: built and verified once in the component, never re-checked page by page. Shared guarantees in README apply too. Design only; nothing is built in 4.1.)*
+*(Pete, owner direction 7 December: built and verified once in the component, never re-checked page by page. Shared guarantees in README apply too. Each line names its level: `[unit]`, `[component]` or `[browser]`. Design only; nothing is built in 4.1.)*
 
-- **Basis line is formatted once.** It always carries «dihitung», the date with the year, and the time from the server record, shown in the school's time zone. A page passes the data, not the text.
-- **Dates live on figures.** Grid headers have no slot for a date. Each figure carries its own «selesai {tanggal}».
-- **Footer is static.** It renders once per page from fixed keys. There is no slot for a reason per figure, a count of what is hidden, or a signal the page counts. The «tercatat» sentence renders only for a reader who can open one learner.
-- **Print.** The basis line and the footer print exactly as on screen.
-- **320.** The footer columns stack, with no horizontal overflow.
+- **Basis line is formatted once.** `[unit]` It always carries «dihitung», the date with the year, and the time from the server record, shown in the school's time zone. A page passes the data, not the text.
+- **Dates live on figures.** `[unit]` Grid headers have no slot for a date. Each figure carries its own «selesai {tanggal}».
+- **Footer is static.** `[unit]` It renders once per page from fixed keys. There is no slot for a reason per figure, a count of what is hidden, or a signal the page counts. The «tercatat» sentence renders only for a reader who can open one learner.
+- **Print.** `[browser]` The basis line and the footer print exactly as on screen.
+- **320.** `[browser]` The footer columns stack, with no horizontal overflow.
 
 ## Never
 *(Sharon, BLOCKS-NEVER-LINES.md 8d7e472a, updated for option A and the footer rulings, copied verbatim)*

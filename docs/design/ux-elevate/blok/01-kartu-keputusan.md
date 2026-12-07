@@ -32,13 +32,14 @@
 - **Drawn on:** concepts 02, 03, 04, 05, 06, 07.
 
 ## Guarantees
-*(Pete, owner direction 7 December: built and verified once in the component, never re-checked page by page. Shared guarantees in README apply too. Design only; nothing is built in 4.1.)*
+*(Pete, owner direction 7 December: built and verified once in the component, never re-checked page by page. Shared guarantees in README apply too. Each line names its level: `[unit]`, `[component]` or `[browser]`. Design only; nothing is built in 4.1.)*
 
-- **Row = one link, one target.** The whole row is the link, at least 44 px tall at every width. The count and the place sit in the link text. The chevron is decoration, hidden from screen readers.
-- **Anchor landing.** A row that points to a section on the same page lands with the section heading fully below the sticky header, at 320, 390, 768 and 1280, and focus moves to that heading. The header height comes from the shell, not from each page. (AR-D: the anchor at 320 was missed twice.)
-- **Focus ring always whole.** Inside a card, list or scroll container, the ring is drawn inset or the container does not clip it. (AR-D: the ring was clipped by `.pin-list`.)
-- **Order and empty state.** «Menunggu Anda» comes before any suggestion card. The empty line «Tidak ada yang menunggu…» renders only after a read that succeeded. A failed read renders the error state.
-- **One card name per meaning.** The card's label comes from one of three values («Menunggu Anda», «Layak dikerjakan lebih dulu», «Langkah berikutnya»). A page cannot pass in its own label.
+- **Row = one link, one target.** `[component]` The whole row is the link, at least 44 px tall at every width. The count and the place sit in the link text. The chevron is decoration, hidden from screen readers.
+- **No route, no link.** `[unit]` A row whose count has no page serving it renders as plain text, not a link (Sharon, Never 2).
+- **Anchor landing.** `[browser]` A row that points to a section on the same page lands with the section heading fully below the sticky header, at 320, 390, 768 and 1280, and focus moves to that heading. The header height comes from the shell, not from each page. (AR-D: the anchor at 320 was missed twice.)
+- **Focus ring always whole.** `[component + browser]` Inside a card, list or scroll container, the ring is drawn inset or the container does not clip it. (AR-D: the ring was clipped by `.pin-list`.)
+- **Order and empty state.** `[unit]` «Menunggu Anda» comes before any suggestion card. The empty line «Tidak ada yang menunggu…» renders only after a read that succeeded. A failed read renders the error state.
+- **One card name per meaning.** `[unit]` The card's label comes from one of three values («Menunggu Anda», «Layak dikerjakan lebih dulu», «Langkah berikutnya»). A page cannot pass in its own label.
 
 ## Never
 *(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*

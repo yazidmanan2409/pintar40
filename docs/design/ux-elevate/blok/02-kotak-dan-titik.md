@@ -27,13 +27,13 @@
 - **Drawn on:** concepts 01, 02, 03, 06, 07.
 
 ## Guarantees
-*(Pete, owner direction 7 December: built and verified once in the component, never re-checked page by page. Shared guarantees in README apply too. Design only; nothing is built in 4.1.)*
+*(Pete, owner direction 7 December: built and verified once in the component, never re-checked page by page. Shared guarantees in README apply too. Each line names its level: `[unit]`, `[component]` or `[browser]`. Design only; nothing is built in 4.1.)*
 
-- **Numbered square (Studio).** It is a button at least 44 × 44 px. The current one carries `aria-current`. The focus ring is not clipped by the row that scrolls.
-- **Tally and dots carry no meaning alone.** Squares and dots are hidden from screen readers. The sentence beside them («5 dari 6 soal dijawab tepat.», «26 dari 28 sudah mengumpulkan.») is always rendered and is what is read aloud.
-- **No name can reach a dot.** The component takes counts and bands only, so it has nowhere to receive a name, id, title, tooltip or data attribute. Fill runs from the left, never in the order of a list beside it.
-- **Dots or bar.** Above 12 at phone width the dots become a bar, and the threshold mark is explained in text. The dot variant refuses to render on a leader's route.
-- **320.** The squares wrap and the strip never scrolls sideways.
+- **Numbered square (Studio).** `[component]` It is a button at least 44 × 44 px. The current one carries `aria-current`. The focus ring is not clipped by the row that scrolls.
+- **Tally and dots carry no meaning alone.** `[component]` Squares and dots are hidden from screen readers. The sentence beside them («5 dari 6 soal dijawab tepat.», «26 dari 28 sudah mengumpulkan.») is always rendered and is what is read aloud.
+- **No name can reach a dot.** `[unit]` The component takes counts and bands only, so it has nowhere to receive a name, id, title, tooltip or data attribute. Fill runs from the left, never in the order of a list beside it.
+- **Dots or bar.** `[unit]` Above 12 at phone width the dots become a bar, and the threshold mark is explained in text. The dot variant refuses to render on a leader's route.
+- **320.** `[browser]` The squares wrap and the strip never scrolls sideways.
 
 ## Never
 *(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*

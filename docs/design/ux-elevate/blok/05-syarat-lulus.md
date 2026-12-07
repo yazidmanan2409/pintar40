@@ -26,13 +26,13 @@
 - **Drawn on:** concepts 01, 07.
 
 ## Guarantees
-*(Pete, owner direction 7 December: built and verified once in the component, never re-checked page by page. Shared guarantees in README apply too. Design only; nothing is built in 4.1.)*
+*(Pete, owner direction 7 December: built and verified once in the component, never re-checked page by page. Shared guarantees in README apply too. Each line names its level: `[unit]`, `[component]` or `[browser]`. Design only; nothing is built in 4.1.)*
 
-- **Title does not change.** The same title shows whether the condition is met or not. The state is the word «Terpenuhi.» / «Belum terpenuhi.». The mark is hidden from screen readers, and the text carries the meaning.
-- **Unmet explanation open by default.** It is plain text, not a closed disclosure.
-- **The gate is yes/no.** The component receives a boolean for the must-be-right condition, so it has nowhere to receive a count of missed questions or which question.
-- **Neutral when unmet.** The unmet mark is an ink ring, with no amber and no «!», and stays visible in forced-colours.
-- **320.** The rows wrap, and each row is at least 44 px if it is ever made interactive.
+- **Title does not change.** `[unit]` The same title shows whether the condition is met or not. The state is the word «Terpenuhi.» / «Belum terpenuhi.». The mark is hidden from screen readers, and the text carries the meaning.
+- **Unmet explanation open by default.** `[component]` It is plain text, not a closed disclosure.
+- **The gate is yes/no.** `[unit]` The component receives a boolean for the must-be-right condition, so it has nowhere to receive a count of missed questions or which question.
+- **Neutral when unmet.** `[component + browser]` The unmet mark is an ink ring, with no amber and no «!», and stays visible in forced-colours.
+- **320.** `[browser]` The rows wrap, and each row is at least 44 px if it is ever made interactive.
 
 ## Never
 *(Sharon, BLOCKS-NEVER-LINES.md 949b0d20, copied verbatim)*
