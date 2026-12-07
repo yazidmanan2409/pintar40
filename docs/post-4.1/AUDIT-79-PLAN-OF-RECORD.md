@@ -2271,3 +2271,19 @@ Full pace resumes on the owner's morning.
   - Job A (the crawl, which carries the change): success.
   - **One infrastructure re-run** on the same sha: 47894084834. It is not counted as a defect.
 - **Main ci on d6f754e4** (#59's merge): 47892753619, running.
+
+### 7 Dec 18:50Z: How the team works through the 23 units: a pipeline, one unit ahead (Bob)
+
+- **Owner's words:** «get the team to work together and efficiently towards 4.1».
+- **Pipeline:** each role prepares the NEXT unit while the current one is built, verified or merged. Nobody waits for a message to start preparing.
+
+  | Role | Now | One unit ahead |
+  |---|---|---|
+  | Second Eye | build or freeze the current unit | the next unit's impact map (at most 10 lines) |
+  | Daisy | the current unit's words and verdict | words for the next unit with visible text (a queue two units deep) |
+  | Sharon | review the current frozen sha | read the next unit's impact map and design as it is built (no first look at the freeze) |
+  | Z-UX | walk the current frozen sha | the next walked unit's harness, red first on main |
+  | Bob | freeze, merge, staging BEFORE and AFTER | the next unit's pre-settle checklist |
+
+- **Direct lines:** Sharon, Daisy and Z-UX send results straight to each other and to Second Eye, with Bob copied. Second Eye's send tool is refused, so his outgoing messages go through Bob. Every message names its sha.
+- **One complete message instead of several corrections.** No run is repeated under unchanged conditions.
