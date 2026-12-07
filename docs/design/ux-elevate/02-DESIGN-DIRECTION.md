@@ -169,6 +169,16 @@ The language sheet now carries Daisy's register of one meaning per element («Sa
 | The map must not rank teachers | Classes always in name order, stated on the page and added to the language sheet's "never". |
 | Five dots for ten results broke the grammar | Now ten dots for ten learners. The language sheet adds the rule: one dot is always one learner; above a threshold of 12, a thin bar with a threshold mark. |
 
+## After Daisy's D5 review, Bob's decisions and Sharon's footer rulings (7 December)
+
+| Point | Decision | Change |
+|---|---|---|
+| Concept 04 grid | Option A, as decided by the owner for 4.1 (Bob) | Every cell carries «selesai …». A mixed row reads «Tes A · versi n» with Daisy's row note. «Lebih dari satu tes» marks a withheld cell; «—» marks a cell below the minimum. There is no class-wide date range in the column headers and no «sebanding». |
+| «Menunggu Anda» rows | As built: ink text, underlined, quiet chevron (Bob) | Redrawn this way on 02, 03, 04, 05, 07 and the block sheet. A different form would be a 4.5 «usulan». |
+| Leader footer: «tercatat» | Keep it; the sentence is true (Sharon) | Restored under «Tanpa nama», with «dan tercatat». |
+| Leader footer: «Yang tidak tampil» | Replace it; the line is false for approvers (Sharon) | Replaced with «Peta ini tidak menampilkan nama atau hasil satu murid.*» Daisy words the final line. |
+| Learner card label | Use the existing key | «Saran dari Uji Penguasaan» and «Baca lagi:» appear on concept 01, screens 3–4. |
+
 ## What changed after review
 
 | Point | What the reviewers said | What I changed |
