@@ -1141,3 +1141,20 @@ Block pages reference token names, not hex values. A learner's unmet condition i
 - Second Eye's read-only finding comes immediately after the AR-D push: versions per cell, objective identity across versions, mixed cells, and the case on staging as counts only. It also gives the smallest correction. Copied to Sharon (minimum behaviour from her rule 3e9a091f) and Daisy (label words). No build until the owner decides.
 - **Design:** the existing information blue is acceptable («avoiding unnecessary new colours, not prohibiting an established semantic colour»). Pete and Daisy continue; nothing expands 4.1.
 - No additional decisions until the findings are established.
+
+### 7 Dec 03:57Z: Finding on the /pimpinan grid (Second Eye, read only)
+
+- **Two versions in one row:** today the grid cannot show this, but only by accident. A revision copies objectives with new ids, so the revised topic lands in its own row. Neither the grid nor calc_class_topic_mastery knows a version or a date; nothing enforces it.
+- **Real paths to a dishonest cell, none guarded:**
+  - (a) two published definitions of one course (course-level and module-level) covering the same objective share a row, and can share one class's cell, averaged;
+  - (b) the code fallback when objective_id is null. Codes are not global: 5 on staging span more than one objective;
+  - (c) the same definition sat in different terms reads as comparable, because no date is shown.
+- **Staging today:** none of these cases. 110 official results, 22 classes, 0 rows reached by 2 or more classes. The pilot is where the risk begins.
+- **Smallest correction:**
+  1. a read-side field per cell: the versions counted, the number of distinct definitions, and the earliest and latest finalised dates. Sharon reviews it before any build;
+  2. withhold a cell that mixes definitions; label cells with their version and dates where they differ, and show no ordering across them;
+  3. the row key is objective_id only.
+
+  Joining topics across versions waits.
+- **Options:** (A) all three in 4.1, recommended by Second Eye; (B) the row key and the withhold only, no new field; (C) defer to the pilot.
+- Waiting on the owner's decision, Sharon's view of the read-side field, and Daisy's label words.
