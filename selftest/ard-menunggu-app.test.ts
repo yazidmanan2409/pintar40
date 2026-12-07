@@ -67,9 +67,10 @@ const PERSIS: Record<string, [string, string]> = {
 const PENSIUN = ["mengajar.layak.kosong", "pimpinan.menunggu.nihil", "menunggu.guru.ulang"];
 
 function sumber(repoRoot: string, rel: string): string { return kode(readFileSync(join(repoRoot, rel), "utf8")); }
+const LEWATI = new Set(["node_modules", ".next", ".git"]);
 function semuaBerkas(dir: string, ke: string[] = []): string[] {
   for (const n of readdirSync(dir)) {
-    if (n === "node_modules" || n === ".next" || n === ".git") continue;
+    if (LEWATI.has(n)) continue;
     const p = join(dir, n);
     if (statSync(p).isDirectory()) semuaBerkas(p, ke); else if (/\.(ts|tsx|mjs|js|yml|yaml|sql)$/.test(n)) ke.push(p);
   }
@@ -510,6 +511,24 @@ export const ardMenungguAppTests: SelfTest[] = [
       c.expect(/a\.pin-menunggu-tautan::after\s*\{[^}]*content:\s*["']›["']\s*\/\s*["']["']/.test(css), "the chevron has no alternative text (content: \"›\" / \"\"), so a screen reader announces it");
       c.expect(/\.pin-menunggu-kata\s*\{[^}]*text-decoration:\s*underline/.test(css), "the linked sentence is not underlined: a link by colour alone");
       c.expect(/#berjalan\s*\{[^}]*scroll-margin-top/.test(css), "#berjalan has no scroll-margin-top: the heading lands under the sticky header");
+      // Z-UX 05:26Z (red on 608d9389): at 320 px the sticky header wraps to two lines and is taller than the one-line margin, so the
+      // heading landed 11 px under it. #berjalan carries the same pair of rules as .pin-koleksi: the bar plus a gap below 1024 px
+      // and two bars below 361 px (Bob 05:27Z: nothing else changes).
+      c.expect(/@media \(max-width: 1023px\) \{ #berjalan \{ scroll-margin-top: calc\(var\(--shell-bar\) \+ var\(--space-4\)\); \} \}/.test(css), "#berjalan has no phone margin (bar plus gap)");
+      c.expect(/@media \(max-width: 360px\) \{ #berjalan \{ scroll-margin-top: calc\(var\(--shell-bar\) \+ var\(--shell-bar\)\); \} \}/.test(css), "#berjalan has no 320 px margin (two bars: the header wraps there and the heading landed 11 px under it)");
+      // Bob 06:06Z: /pimpinan#pin-antre (keputusan) and #kesempatan (ulang) are AR-D's own route destinations and had no scroll-margin at
+      // all, so they land under the sticky header at phone widths: the same defect as #berjalan. The same three rules for each.
+      for (const id of ["pin-antre", "kesempatan"]) {
+        const e = id.replace(/-/g, "\\-");
+        c.expect(new RegExp(`(?:^|\\})\\s*#${e}\\s*\\{[^}]*scroll-margin-top:\\s*var\\(--space-4\\)`, "m").test(css), `#${id} has no base scroll-margin-top`);
+        c.expect(new RegExp(`@media \\(max-width: 1023px\\) \\{ #${e} \\{ scroll-margin-top: calc\\(var\\(--shell-bar\\) \\+ var\\(--space-4\\)\\); \\} \\}`).test(css), `#${id} has no phone margin (bar plus gap)`);
+        c.expect(new RegExp(`@media \\(max-width: 360px\\) \\{ #${e} \\{ scroll-margin-top: calc\\(var\\(--shell-bar\\) \\+ var\\(--shell-bar\\)\\); \\} \\}`).test(css), `#${id} has no 320 px margin (two bars, the header wraps there)`);
+      }
+      // Daisy 05:38Z (owner-confirmed via Bob): a «Sedang berjalan» row now carries the «Lihat murid…» action and is a link, but .pin-list
+      // clips (overflow: hidden) and .pin-row had no focus rule, so the ring showed as a hairline. The ring is drawn INSIDE the row.
+      c.expect(/\.pin-list\s*\{[^}]*overflow:\s*hidden/.test(css), "premise: .pin-list still clips, which is why the ring must be drawn inside the row");
+      c.expect(/\.pin-row:focus-visible\s*\{[^}]*outline:\s*var\(--border-focus\)\s+solid\s+var\(--pintar-primary\)[^}]*outline-offset:\s*-2px/.test(css),
+        ".pin-row has no focus-visible rule drawn inside the row (outline-offset -2px): the ring is clipped to a hairline by .pin-list");
       c.expect(/a\.pin-menunggu-tautan:focus-visible\s*\{[^}]*outline/.test(css), "the focus ring shows on the linked row (a.pin-menunggu-tautan:focus-visible)");
       c.expect(/a\.pin-menunggu-tautan\s*\{[^}]*overflow-wrap:\s*anywhere/.test(css) || /a\.pin-menunggu-tautan\s*\{[^}]*min-width:\s*0/.test(css), "the linked row wraps rather than overflows at 320 px");
       // plant: a chevron drawn by a second element beside the sentence would make two things to tab to or read
