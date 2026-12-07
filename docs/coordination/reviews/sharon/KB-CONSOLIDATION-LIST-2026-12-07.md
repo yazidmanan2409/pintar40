@@ -4,7 +4,7 @@ Bob asked for this list (09:59Z) under the owner's direction that the knowledge 
 
 The named sha is the commit that adds this file. Copy **each blob as it stands at that sha**. Copy nothing else.
 
-## A · New records: copy to main at the same path (25)
+## A · New records: copy to main at the same path (23)
 
 These carry no finding mechanism, no secret location and no commercial terms. I scanned each for project refs, keys, emails, prices and partners. The one project ref found (staging, in ARC-STAGING-CHECKLIST) is already public on main in three files.
 - ARC-STAGING-CHECKLIST.md

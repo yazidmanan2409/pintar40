@@ -8,7 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
-| KB consolidation 7 Dec: my public list (25 new, 2 changed, redacted README, E-security §6); L-78 and drafts stay off | Public list at this commit; KB-E verdict to follow on the PR sha | (this commit) | KB-CONSOLIDATION-LIST-2026-12-07.md |
+| KB consolidation 7 Dec: my public list (23 new, 2 changed, redacted README, E-security §6); L-78 and drafts stay off | Public list at this commit; KB-E verdict to follow on the PR sha | (this commit) | KB-CONSOLIDATION-LIST-2026-12-07.md |
 | FINAL PR #54 on 78631a90 (ci 47787526825 success 19/19 incl. verdict, 21/21 checks; journeys 47787572759 success A+B; PR clean; no guarded paths) | FINAL: MET, green on the frozen head | (this commit) | PREFLIGHT-78631a90.md |
 | AR-D2 build ar79/ar-d2 b666f199 (migration 20270130110000 sha 3a382cda…; both calculators restated from 20270111100000; cell rule; readers; plants) | MET in code; no finding; required: #55 first then main merged in (count 325), periksa-kata + Daisy PASS, Z-UX rendered walk of the evidence page, ci + journeys green on frozen sha, staging S8 | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
 | PR #55 delta 4175056f → 022ebac7 (migration-count pins 323 → 324; my miss recorded) | No change to verdict; FINAL to be read on 022ebac7 (ci 47791661023, journeys 47792595329) | (this commit) | HARDENING-SERVICE-ROLE-SWEEP.md |
