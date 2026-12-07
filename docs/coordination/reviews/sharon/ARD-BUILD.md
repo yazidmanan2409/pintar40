@@ -169,3 +169,15 @@ Merged: PR #53, merge commit 49399e9d8743f4688d8e45dca38c85b64a8cda49 at bd91d35
 **Staging verdict: AR-D is correctly applied on staging** on the API run and Bob's counts, which agree with the migration's own grants. 319-S1 is closed on staging. Open on my side: main ci green on 49399e9d.
 
 Handover for the renewed session: AR-D2 build review (migration(s) restated from the latest definitions with diffs; revoke and DO assert on service_role/authenticated; byte-identity of existing withheld rows incl. 'moved' re-expression; plants S1–S8 and class-calc tests 1–10; cell rule `src/lib/kisi-sel.ts`; EXECUTED per-consumer renders incl. KomposisiSekolah 'definitions' bucket; existing exact-shape pins updated not relaxed; school-zone day case; `alat/periksa-kata.py` on final strings; ci green on the frozen sha from the API) and the service-account correction (HARDENING-SERVICE-ROLE-SWEEP.md: revoke service_role on my_cycle_state, session_outcome, daftar_pengerjaan; DO assert; plant; arc-c4.test.ts:222 and arc-c1 header). Records are in docs/coordination/reviews/sharon/, indexed in README.md; CLASS-GRID-VERSION-RESPONSE.md holds every AR-D2 condition.
+
+---
+
+## AR-D CLOSED (2026-12-07 ~08:58Z)
+
+Main `ci` 47779213040 (push, head 49399e9d8743f4688d8e45dca38c85b64a8cda49, attempt 1), read from the API by me: completed **success**.
+- All 19 jobs completed and succeeded, including:
+  - «selftest contract (strict, local stack)» (finished 08:53:50Z);
+  - `verdict · green only when every job ran and succeeded` (finished 08:53:56Z).
+- 20 of 20 check runs on 49399e9d concluded success.
+
+This was the one item open in my staging verdict. With the FINAL on bd91d359, merge 49399e9d, staging run 47779213052, Bob's read-only AFTER, and now main ci green, **AR-D is CLOSED on my side.** Production promotion of the migration stays the owner's.

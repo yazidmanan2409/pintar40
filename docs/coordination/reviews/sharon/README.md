@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-D CLOSED (main ci 47779213040 on 49399e9d: success, 19/19 jobs incl. verdict, 20/20 check runs; read from the API) | CLOSED on my side; production stays the owner's | (this commit) | ARD-BUILD.md |
 | Service-account correction: review prepared at main 49399e9d (latest grants per function, no service_role caller, eight requirements; Bob's staging read 08:35Z) | Ready; nothing pushed to review | (this commit) | HARDENING-SERVICE-ROLE-SWEEP.md |
 | AR-D2 review opened at 0325db9b (design only, +149 in ARD2-DESIGN.md; §7 build notes match my close; pintar answered by owner 261ebac5) | Nothing to build-review yet; no finding; conditions unchanged | (this commit) | CLASS-GRID-VERSION-RESPONSE.md |
 | AR-D staging (merge 49399e9d; staging run 47779213052 success; Bob's AFTER counts) | Correctly applied on staging; 319-S1 closed; required: main ci 47779213040 green | (this commit) | ARD-BUILD.md |
