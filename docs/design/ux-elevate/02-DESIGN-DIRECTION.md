@@ -38,6 +38,7 @@ No other educational product I know makes "we cannot conclude this yet" a visibl
 | `PINTAR-04-pimpinan.png` | The head of school's first page: one sentence, the decisions waiting, «Kesiapan bukti» as the opening picture, and objectives per class as a coloured map. No names and no per-learner dots. | Three overlapping pages (leader home, school page, Ringkasan Sekolah) built from cards of sentences; the class × objective table as text. |
 | `PINTAR-05-admin-sekolah.png` | A new school's administrator: the existing «Persiapan sekolah» checklist as the first page, drawn as a numbered path with the current step opened (which classes are done, which are not) and one next step. The settings index becomes the six most used, each with what is waiting. | The checklist sitting on top of a 17-link settings index; six side menus; «Sistem & Konfigurasi» inside «Konfigurasi». |
 | `PINTAR-06-studio.png` | A reviewer in Studio: the same shell as Mengajar, the seven steps to publication as the shared path, «Giliran Anda» as the decision card, misconceptions shown as labels on each option. Nothing added to what the page holds today. | Studio's own layout (tabs, full width, no breadcrumb); the steps as a wrapped row of dots; misconceptions as grey lines of text. |
+| `PINTAR-07-varian.png` | Variants, not a new experience: the learner's home and used-up result at 320px, and a learner result and the teacher's "today" in English at 390px. | Asked for by Daisy. |
 | `PINTAR-03-guru-ponsel-cetak.png` | The same evidence on a phone (two screens) and on one composed A4 page with room to write. | A 3,600px phone page; a three-page printout that is the screen reflowed. |
 
 The learner's question screen is deliberately not redrawn. It is the best screen in the product.
@@ -119,7 +120,19 @@ The owner's point (7 December): the lasting deliverable is not the mock-ups but 
 | A7 Retake offer | Now only «Kesempatan ke-2 dari 3 dapat dikerjakan.» and «Mulai». |
 | Headline and dates | «19 dari 26 murid yang mengumpulkan mencapai target. Bagian «Soal cerita» masih di bawah target.»; «dibuka», «jadwal ditutup». |
 | Tokens and accessibility | The product's tokens throughout: primary #245F55 (#075056 only for the wordmark), ink-3 #5F6A73, the three band teals with ring, hatch and fill as the shape cue, amber only for «di bawah target». Text at least 12px, targets at least 44px. The name menu is drawn open once. Charts carry a text equivalent («Lihat sebagai tabel»). |
-| Still to draw | The used-up not-passed result is added as screen 5 of concept 01 (its wording is my proposal, for Daisy). 320px and English are not yet drawn. |
+| Still to draw | The used-up not-passed result is screen 5 of concept 01, now in Daisy's ARE-KATA words. 320px and English are concept 07. |
+
+## After Sharon's rulings and Bob's classification of Daisy's review (7 December)
+
+| Item | Ruling or classification | Change |
+|---|---|---|
+| «Belum mengumpulkan» on the print | A count; only section E carries names, only on the recorded print (Sharon) | Done. |
+| The evidence-derived suggestion and «Lewati» | New behaviour, a 4.5 candidate (Bob). Its basis line must carry the count and population, the test and its version, the date, the rule that made it appear and that the teacher decides; no cause, prediction or name; same gate as section E; never on a leader's page. «Lewati» for the visit only would be approvable now; a stored dismissal is the owner's decision (Sharon) | Tagged «usulan, belum ada»; basis line rewritten to Sharon's rule; «Lewati» not drawn. |
+| «Disarankan dibaca lagi» on a passed result | A fact Second Eye checks after AR-D (Bob) | Tagged on concept 01, not drawn as settled. |
+| Sign-in exceptions | Labels name the person's situation, each opens its existing full text unchanged, nothing varies with a typed identifier; Sharon reviews the labels (Sharon) | Concept 01 screen 1: «Lupa kata sandi atau PIN», «Akun saya belum aktif», «Akun saya ditutup». |
+| Used-up not-passed result | Daisy's words in ARE-KATA | «Uji Penguasaan ini belum dapat dikerjakan lagi. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.» |
+| «Menunggu Anda» rows | Chevron on link rows, plain text rows without (Daisy) | Link rows carry «›». |
+| Comparable cells | Same chapter and version; minimum per cell; official latest-per-learner results; target in the column header where targets differ; no common window, instead each column states how many sat and the span of sittings; a new read-side field for version and dates, reviewed by Sharon before it is built (Sharon, 3e9a091f) | Concept 04 column headers show count and date span; the note names the new field. |
 
 ## After the owner's review of concept 06 (7 December)
 
@@ -165,4 +178,4 @@ The owner's point (7 December): the lasting deliverable is not the mock-ups but 
 
 - No further boards are planned. The certificate stays as it is. The next work is refining the grammar with Daisy (§6).
 - Concept 04 (head of school) asks Sharon one question: may the class × objective map for a chosen chapter appear at school level with today's thresholds.
-- Widths below 390px and English were not drawn.
+- 320px and English are drawn as concept 07 for the learner and teacher; English terms are placeholders until checked against the product's glossary.
