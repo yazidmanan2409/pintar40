@@ -2207,3 +2207,20 @@ Full pace resumes on the owner's morning.
   - **preflight**, pushed only after its last line, including the upgrade step's first real walk;
   - **the walk guards** (exit 4 on VOID/STALE): the one VOID was caught by the guard and rerun on the same sha, not mistaken for acceptance.
 - **Recommendation (PROPOSAL, from the owner's 11:22Z condition):** «push only after a full local preflight passes; the last line quoted with the head» becomes standard practice in ACTIVE-GOVERNANCE §4 and the batch checklist. The edit waits for the owner's word: governance text is his.
+
+### 7 Dec 18:10Z: Owner on AR-D3 and the six findings; preflight becomes standard practice
+
+- **Owner's words (summary):** the rework figures show a measurable improvement over AR-D, but he reserves judgement on whether it is sustainable. AR-D3 concerns him more: six further calculation areas plus a possible integrity issue is «exactly the pattern you anticipated». His directions:
+  - complete AR-D3 within its approved boundaries;
+  - establish whether the misconceptions figure actually counts unofficial sittings;
+  - do not turn the six findings into six batches automatically;
+  - approve full local preflight as standard practice, without an elaborate governance exercise;
+  - keep KB work paused.
+  - «Before deciding what to do with the six additional findings, I want to know which are actual defects and which merely represent potential concerns. Finding a potential problem does not automatically justify another development batch. We need to finish 4.1, not continually redefine it.»
+- **Done:** one line in ACTIVE-GOVERNANCE §4 (APPROVED, owner): a builder pushes a candidate only after a full local preflight passes, quoting its last line with the head. No other governance change.
+- **Triage of the six (Bob), evidence before any decision.** Each finding gets exactly one classification:
+  - **DEFECT:** a reachable path today, under current product rules, draws a wrong or misleading figure; shown by a red test or a walk;
+  - **LATENT:** the code permits it, but no path the product offers today reaches it; shown by the reason;
+  - **NOT A DEFECT:** the figure is correct as defined.
+  Second Eye supplies the evidence (cheap: tests or code paths, no fixes), Sharon confirms each classification, and the owner gets one table in the morning. No build follows from the triage without his decision.
+- **Sequence:** AR-D3 first. The triage runs only while AR-D3 waits on runs and reviews, never ahead of it.

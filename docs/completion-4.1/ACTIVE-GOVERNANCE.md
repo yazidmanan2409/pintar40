@@ -90,6 +90,7 @@ Additionally:
   - Review the code while it is built, not first at the freeze.
   - Acceptance runs only on a settled candidate.
   - A frozen candidate reopens only for a genuine blocker (93, 115).
+  - **A builder pushes a candidate only after a full local `npm run preflight` passes, and quotes its last line with the head** (APPROVED, owner, 7 Dec, after AR-D2's rework counts).
 - **Proportionate process.** No new document, review cycle or gate unless it demonstrably helps. The repository is the record. When two instructions conflict, ask; a delayed message never reverses a newer agreed decision (5, 8, 9, 115).
 - **Sub-agents** (owner, 1 Dec): every team member may use them, within their own responsibilities, when doing so genuinely improves quality or efficiency, never just to delegate. The delegating member stays accountable for the result. Sub-agents are bound by the same governance and security limits, and no paid or external service is authorised. In practice, a sub-agent investigates and reports; only its delegating member pushes to a shared branch or messages another team member, so there are no crossings.
 - **Measure outcomes:** accepted capabilities, avoidable cycles, regressions per batch. Never finding counts as completion percentages (111).
