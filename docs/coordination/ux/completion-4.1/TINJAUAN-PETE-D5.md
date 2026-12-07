@@ -52,3 +52,15 @@ Accepted: sign-in labels («Lupa password atau PIN», «Akun saya belum aktif»,
 ## 5 · What I need back
 
 Pete: S3 (390 drawing), S5 (which green or ink), L1 + L2 + L3 (redraw the grid row), L5, L7, M1, M2. Sharon: answered (L4 kept under her conditions, S2 replaced by my line above); she reads the final footer before it ships. Second Eye: S2 and L6 (keys). Nothing here changes AR-D.
+
+---
+
+## 6 · Outcome, as of the 7 Dec reconciliation (about 09:30Z)
+
+Added so this review's results are not only in messages and on Pete's branch (`claude/hopeful-turing-43hvpr`, docs/design/ux-elevate). Each line is what I was told or saw; commits are Pete's.
+
+- **Text sizes and the «bukan peringkat» label: applied (`48676448`).** Grid cell text raised to 13 px (it measured 12), phone bottom-bar labels from 11 px to 12 px on concepts 01, 03, 04 and 07. The footer column is labelled «Urutan», never «Bukan peringkat» as a heading; the sentence carries the words: «Kelas diurutkan menurut nama. Bukan peringkat.» (concept 04), «Diurutkan abjad. Bukan peringkat.» (block sheet), and concept 02 likewise. My three register rows («Lebih dari satu tes», «selesai», «Saran dari Uji Penguasaan») are in `blok/00-kosakata.md`.
+- **Concept 02's «Yang tidak tampil» line: removed (`a1283a49`), on Sharon's ruling** that it is not true for every reader and the teacher acts on held sittings. I agree. A «not shown» line returns only as a static sentence about what the page draws, worded by me. The empty footer cell it left was then removed (`f2ceb8b8`): two columns, no stray border, rule full width at 1280.
+- **Sharon's «Never» lines are in `blok/01–05` word for word (`efbd90ba`); her updated lines for blocks 03 and 04 follow option A (`89491f1c`).** Block 03's old Words row («versi lain», «diuji dengan versi lain: tidak dibandingkan») was kept by Pete as written, with a dated note that it is superseded; **my replacement row is `BLOK-DAISY.md` at `2bafd817`, and Pete swaps it in** (open until he confirms).
+- **Shared guarantees, `blok/README.md` (`8566f362`, levels `9189f712`, my review applied `1c873f0f`).** Guarantee 9 reworded from «nothing records what a reader opens» (false: opening one learner's record is recorded on purpose) to «the component sends no tracking or analytics of its own», with one line that any recording belongs to the route, not the block. **Sharon confirmed it matches her rulings (7 Dec, 07:02Z, her message to me), asking Pete to name the static «tercatat» sentence instead of naming her, and never to write a line saying «nothing is recorded».** Guarantees 10 (reading order: sentence first; a figure read with unit then label; a row's own line read next, never a tooltip or an alert) and 11 (decorative marks hidden from assistive technology; a group of dots or a bar has one name) are mine, `[component]`; guarantee 5 now says the ring shows only on keyboard arrival (`:focus-visible`).
+- **Still open after this review:** Sharon reads the final leader footer before it ships; Second Eye answers S2 and L6 (keys) and ties the keys for the headline, «Sertifikat terbit» and the footer sentences; blocks beyond the first five are not started.
