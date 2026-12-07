@@ -196,6 +196,8 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 - The scope is the §2 findings, unchanged. Only the execution units change: 23 small batches in place of four large ones.
 - Each unit has one objective.
 
+**APPROVED (owner, 19:10Z):** the revised plan is approved. The 24 batches are not a fixed limit: any batch is split further if its impact map shows excessive complexity, because reliable execution comes before a small batch count. A batch that meets every engineering and staging acceptance requirement is CLOSED; the paused KB work does not prevent closure.
+
 **Rules for every unit:**
 1. **Impact map first:** at most 10 lines in the batch record, before any code. It lists the files, functions, callers in `.github/workflows` and `scripts/`, the journeys and the tests it touches. A unit whose map shows a second objective is split before the build.
 2. **Words before code** (Daisy), for any unit with visible text.

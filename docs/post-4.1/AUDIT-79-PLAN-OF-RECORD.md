@@ -2300,3 +2300,13 @@ Full pace resumes on the owner's morning.
 - **Not adopted:** «ID at 1280 only for earlier batches». A rehearsal is not acceptance. Each walked batch still gets ID and EN at three widths for its own steps (the cost is small once setup is paid).
 - **Note:** Z-UX's «E2 before E4» refers to the draft numbering (E2 = the shared read). In §2a the shared read is E3, which already comes before E4.
 - **Correction (Bob, 19:02Z):** I first copied Z-UX's walked list in his DRAFT numbering. In the final §2a, BOTH E2 (the validation mark; HIGH; its approval screen) and E3 (the shared read) are WALKED. Tests plus captures cover E1 and G1–G6 only. The plan is fixed, and Z-UX is told.
+
+### 7 Dec 19:10Z: Owner approves the revised execution plan; closure without the KB step
+
+- **Owner's words (summary):**
+  - the revised plan is approved;
+  - the 24 batches are not a fixed limit: split any batch further if its impact analysis shows excessive complexity, prioritising reliable execution over a small batch count;
+  - **a batch that satisfies all engineering and staging acceptance requirements is CLOSED, and the paused KB work must not prevent closure;**
+  - economical pace and the existing quality requirements are maintained;
+  - no further planning: proceed.
+- **Effect:** **AR-D2 is CLOSED** (it was closed on staging at 18:02Z; the KB step no longer blocks). The same applies to #55's service-account correction (closed on staging 11:46Z) and to every batch from now on. The ACTIVE-GOVERNANCE §2/§4 KB closure condition is suspended by this owner direction while the KB pause holds; the text is unchanged.
