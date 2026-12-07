@@ -2,6 +2,8 @@
 
 **Rule (owner, 7 Dec):** preserve accumulated knowledge, not accumulated conversation. At each completed AR batch, each role restarts in a fresh session from its pack. The old session is archived only after the new one states its first task back correctly.
 
+**Refresh, never grow (owner, 7 Dec):** after each batch, each pack is rewritten to the current task only. Completed decisions move to the permanent records (plan of record, governance, git), not into the next pack. A pack stays at about two pages or less.
+
 **Durable truth (read these, do not rely on memory):**
 - `docs/completion-4.1/ACTIVE-GOVERNANCE.md` (claude/bob-41-master-plan): authority, the §2 delegated-merge conditions, open items.
 - `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md` (same branch): every decision and its evidence, newest last.
