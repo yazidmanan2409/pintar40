@@ -1,0 +1,74 @@
+{
+  "perjalanan": "ar-e1",
+  "nama": "AR-E E1 · the used-up not-passed end tells the truth",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC di sekolah dunia (sintetis)",
+    "keadaan dunia: Sinta Maharani (w6) belum lulus, batas 1, 1 terpakai; murid lulus; murid dalam batas (sintetis)"
+  ],
+  "mulai": "2026-12-07T18:59:22.734Z",
+  "langkah": [
+    {
+      "id": "E1S",
+      "judul": "Sinta (w6, Belum lulus, 1 of 1 used): the home, /lanjut, the result, the home again",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e1s-beranda-sebelum",
+        "02-e1s-lanjut",
+        "03-e1s-hasil",
+        "04-e1s-beranda-sesudah"
+      ],
+      "amatan": [],
+      "data": {
+        "words_beranda_sebelum": "HOME Hello, Sinta Here is what is under way for you today. YOUR NEXT STEP Matematika · Persamaan Linear Satu Variabel Finished Initial Mapping Personal Reading Map Lesson Mastery Check Result See the result See all the steps YOUR LEARNING MATEMATIKA · KELAS 8 Persamaan Linear Satu Variabel Finished · Not passed yet LEARNING RESULTS Every chapter you have worked on, on one page, with the parts to study again. See your learning results Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_lanjut": "← Result AFTER THIS CHAPTER What next Not passed yet. This chapter is finished. See the parts to review NOTHING ELSE IS WAITING Everything assigned to you is finished. Anything new will appear on your Learning page. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-E1S-lanjut": {
+          "viewport": 1280,
+          "dokumen": 1280,
+          "tubuh": 1280
+        },
+        "words_hasil": "← Your learning journey MATEMATIKA · PERSAMAAN LINEAR SATU VARIABEL Result Not passed yet. Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your teacher about the next step. SUGGESTED BY THE MASTERY CHECK, ATTEMPT 1 Read again: Menyelesaikan Persamaan · Menyelesaikan persamaan linear satu variabel. These parts are suggested for reading again. This is advice, not a judgement of your mastery of them. You can take the Mastery Check again under your school's rules. Ask your teacher when you can retake it. 5 of 6 questions answered right · Attempt 1 In a Mastery Check, the right answers and the result of each question are not shown. What next → Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-E1S-hasil": {
+          "viewport": 1280,
+          "dokumen": 1280,
+          "tubuh": 1280
+        },
+        "words_beranda_sesudah": "HOME Hello, Sinta NOTHING ELSE IS WAITING Everything assigned to you is finished. Anything new will appear on your Learning page. YOUR LEARNING MATEMATIKA · KELAS 8 Persamaan Linear Satu Variabel Initial Mapping Personal Reading Map Lesson Mastery Check Result Finished · Not passed yet See the result LEARNING RESULTS Every chapter you have worked on, on one page, with the parts to study again. See your learning results Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "lebar_L-E1S-beranda": {
+          "viewport": 1280,
+          "dokumen": 1280,
+          "tubuh": 1280
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 11400
+    },
+    {
+      "id": "E1L",
+      "judul": "must-nots: a passed learner and a learner within the limit never see the new lines",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-e1l-lulus-lanjut",
+        "06-e1l-batas-lanjut"
+      ],
+      "amatan": [],
+      "data": {
+        "words_lulus_beranda": "HOME Hello, Bayu Here is what is under way for you today. YOUR NEXT STEP Matematika · Perkalian Bilangan Cacah Finished Initial Mapping Personal Reading Map Lesson Mastery Check Result See the result See all the steps YOUR LEARNING MATEMATIKA · KELAS 9 Perkalian Bilangan Cacah Finished · Passed LEARNING RESULTS Every chapter you have worked on, on one page, with the parts to study again. See your learning results Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_lulus_lanjut": "← Result AFTER THIS CHAPTER What next NOTHING ELSE IS WAITING Everything assigned to you is finished. Anything new will appear on your Learning page. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_lulus_hasil": "← Your learning journey MATEMATIKA · PERKALIAN BILANGAN CACAH Result Passed. This Mastery Check result meets this chapter's passing criteria. 5 of 6 questions answered right · Attempt 1 In a Mastery Check, the right answers and the result of each question are not shown. What next → Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_batas_beranda": "HOME Hello, Wahyu Here is what is under way for you today. YOUR NEXT STEP Matematika · Perkalian Bilangan Cacah Ready for the Mastery Check Initial Mapping Personal Reading Map Lesson Mastery Check Result Attempt 2 of 2 can be taken. Start the Mastery Check See all the steps YOUR LEARNING MATEMATIKA · KELAS 9 Perkalian Bilangan Cacah Ready for the Mastery Check LEARNING RESULTS Every chapter you have worked on, on one page, with the parts to study again. See your learning results Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_batas_lanjut": "← Result AFTER THIS CHAPTER What next What is open to you now. Attempt 2 of 2 can be taken. Start the Mastery Check See the parts to review Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_batas_hasil": "← Your learning journey MATEMATIKA · PERKALIAN BILANGAN CACAH Result Not passed yet. This Mastery Check result does not meet this chapter's passing criteria yet. SUGGESTED BY THE MASTERY CHECK, ATTEMPT 1 Read again: Perkalian · Menghitung hasil perkalian dua bilangan satu angka. These parts are suggested for reading again. This is advice, not a judgement of your mastery of them. Attempt 2 of 2 can be taken. Start the Mastery Check 0 of 6 questions answered right · Attempt 1 In a Mastery Check, the right answers and the result of each question are not shown. What next → Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 18544
+    }
+  ],
+  "selesai": "2026-12-07T18:59:52.679Z",
+  "sampai_akhir": true
+}

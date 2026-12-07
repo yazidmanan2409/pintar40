@@ -1,0 +1,9 @@
+{"id":"E1-kartu","titik":"/belajar sebelum hasil dibuka","hasil":"MERAH","kartu_selesai_belum_lulus":1,"diharap":">= 2 (top card and chapter card)","waktu":"2026-12-07T18:57:49.600Z"}
+{"id":"E1-lanjut","titik":"/belajar/76fed9e6-295b-4d41-8005-42d0339e384e/lanjut","hasil":"MERAH","judul":false,"isi":false,"heading_lama":true,"kalimat_lama":true,"waktu":"2026-12-07T18:57:51.276Z"}
+{"id":"L-E1S-lanjut","titik":"/belajar/76fed9e6-295b-4d41-8005-42d0339e384e/lanjut","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:57:51.279Z"}
+{"id":"E1-hasil","titik":"/belajar/76fed9e6-295b-4d41-8005-42d0339e384e/hasil","hasil":"MERAH","kalimat_baru":false,"kalimat_lama":true,"waktu":"2026-12-07T18:57:53.291Z"}
+{"id":"L-E1S-hasil","titik":"/belajar/76fed9e6-295b-4d41-8005-42d0339e384e/hasil","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:57:53.293Z"}
+{"id":"E1b-beranda","titik":"/belajar sesudah hasil dibuka","hasil":"MERAH","heading":true,"kalimat_baru":false,"kalimat_lama":true,"intro_lama":false,"waktu":"2026-12-07T18:57:55.189Z"}
+{"id":"L-E1S-beranda","titik":"/belajar","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-07T18:57:55.191Z"}
+{"id":"E1-tidak-lulus","titik":"murid lulus: /belajar, /lanjut, /hasil","hasil":"HIJAU","ditemukan":[],"waktu":"2026-12-07T18:58:05.190Z"}
+{"id":"E1-tidak-dalam-batas","titik":"murid dalam batas: /belajar, /lanjut, /hasil","hasil":"HIJAU","ditemukan":[],"tawaran_di_lanjut":true,"waktu":"2026-12-07T18:58:14.493Z"}
