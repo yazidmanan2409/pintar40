@@ -1133,3 +1133,11 @@ Daisy found, and Bob checked on main (globals.css lines 137 and 148), that both 
 - **Information blue:** `--status-info` #3D5A80. A Studio reviewer's note may use it, with «Catatan» and a corner mark. «No information blue» is withdrawn; no new colour at all.
 
 Block pages reference token names, not hex values. A learner's unmet condition is drawn as a neutral ring with words, not in amber.
+
+### 7 Dec 03:44Z: Owner direction on the /pimpinan grid and the design
+
+- AR-D remains **open**; its presentation acceptance is still outstanding.
+- **The /pimpinan class × objective grid is an evidence integrity question, not a design one.** If it places non-comparable results side by side without qualification, the owner is inclined to correct it within 4.1. The redesigned map waits for 4.5.
+- Second Eye's read-only finding comes immediately after the AR-D push: versions per cell, objective identity across versions, mixed cells, and the case on staging as counts only. It also gives the smallest correction. Copied to Sharon (minimum behaviour from her rule 3e9a091f) and Daisy (label words). No build until the owner decides.
+- **Design:** the existing information blue is acceptable («avoiding unnecessary new colours, not prohibiting an established semantic colour»). Pete and Daisy continue; nothing expands 4.1.
+- No additional decisions until the findings are established.
