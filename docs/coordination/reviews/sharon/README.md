@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| AR-D3 FINAL on a59238e5 (ci 47933471169 19/19, journeys 47933476157, Daisy §2, Z-UX walk, ad-hoc staging 0/0) | FINAL; delegated merge under §2; staging S8 to follow | (this commit) | ARD3-FINAL-REVIEW-a59238e5.md |
 | PR #60 permission rule .claude/settings.json at 3d7ba99b | MET on content with four residuals (scope, merge-method pin, deny prefixes, protected-path duty); owner's merge | (this commit) | PR60-PERMISSION-RULE-3d7ba99b.md |
 | AR-D3 frozen sha a59238e5 (O1, institution net gain, lineage key) | Content MET; FINAL pending ci, journeys on this sha, Daisy §2, ad-hoc staging count | (this commit) | ARD3-FINAL-REVIEW-a59238e5.md |
 | Mailpit journeys branch a9b7db0c: run 47894084834 success on the exact sha | MET; the owner's merge (protected path) | (this commit) | ENV-GHCR-HOSTS.md |
