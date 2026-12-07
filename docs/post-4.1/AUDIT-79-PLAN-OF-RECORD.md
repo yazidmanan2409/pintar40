@@ -1381,3 +1381,7 @@ In economical mode:
 - escalation is for material matters only.
 
 Full pace resumes on the owner's morning.
+- **08:53Z, Z-UX:** checked against cf37dbd4, nothing from the predecessor is missing: harness, fixtures and every evidence package with its BACA.txt are on the remote. Only the scratchpad runner wrappers were local, and they are not evidence. The archive slip lost nothing.
+- **08:53Z, infra block after renewal:** the fresh containers have no cached images. Docker Hub returns 429, public.ecr.aws reports its data limit exceeded, and the proxy refuses ghcr's blob host (pkg-containers.githubusercontent.com). There is no local stack, so the preflight db walk and the AR-D2 fixture and walk are blocked.
+  - Z-UX retries every 30 minutes.
+  - The owner has been asked whether to allow ghcr.io and pkg-containers.githubusercontent.com.
