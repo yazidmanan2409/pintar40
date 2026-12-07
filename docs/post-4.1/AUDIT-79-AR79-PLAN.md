@@ -233,14 +233,16 @@ Migration numbers: 312 onwards, after CI-1b takes its own. Builder: Second Eye. 
 | 14 | F2c | the remaining forms onto F1 | " |
 | 15 | G1 | the isi() helper and its static ban | P-151-1 |
 | 16 | G2 | the lookup check and the hard-coded konfigurasi text | L-135, L-136, L-140 |
-| 17 | G3 | one name per concept (Daisy's list); split by Daisy into page-bounded parts if her map shows more than one page group | L-17 … L-25 and the AR-G list |
+| 17 | G3a | one name per concept: roles and people (Daisy's list, decided ONCE in one words record before G1; each rename lands in the batch that already changes that page, so a page changes once) | L-17 … L-25 and the AR-G list |
+| 17b | G3b | one name per concept: the test, verdict and certificate words | " |
+| 17c | G3c | one name per concept: the rest, on pages no other batch touches | " |
 | 18 | G4 | the verdict words | bersertifikasi |
 | 19 | G5 | the «kamu» SD variant and its guard | L-158 |
-| 20 | G6 | AR-A's carried O-1..O-3; R-3's empty sections; L-31 | — |
+| 20 | G6 | AR-A's carried O-1..O-3 (with the Sertifikat-tab candidate (B) and O-3's naming); R-3's empty sections; L-31; the register «gurumu» | — |
 | 21 | H1 | the shared layout components, fixed once | the AR-H list |
 | 22 | H2 | colour never the only signal, app-wide | L-01 |
 | 23 | H3 | the learner and teacher chrome, with the 320 checks | L-53, K-1..K-4 |
-| 24 | H4 | the carried layout items: the 8-row cap with no count (O2), the card-edge note at 1280, the 321–389 anchor band, AR-D's three | — |
+| 24 | H4 | the carried layout items: the 8-row cap with no count (O2), the card-edge note at 1280, the 321–389 anchor band, and AR-D's three (the tour notice clipping at 320/1280, the greeting heading's focus ring, the held-row duplicate wording). The held-row line and the 8-row note are words, so they go to Daisy first | — |
 
 **Sharon's bindings carried by unit** (her 18:46Z check; AR79-PLAN-PREREVIEW-627fdaee.md):
 - **E2:** B8, WHOLE: the mark stores the check run id and the revision hash; the DB refusal and the re-check on approve and publish ship together; all five red-first cases; HIGH if any path skips the re-check.

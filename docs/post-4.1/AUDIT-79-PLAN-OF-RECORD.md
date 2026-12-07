@@ -2310,3 +2310,27 @@ Full pace resumes on the owner's morning.
   - economical pace and the existing quality requirements are maintained;
   - no further planning: proceed.
 - **Effect:** **AR-D2 is CLOSED** (it was closed on staging at 18:02Z; the KB step no longer blocks). The same applies to #55's service-account correction (closed on staging 11:46Z) and to every batch from now on. The ACTIVE-GOVERNANCE §2/§4 KB closure condition is suspended by this owner direction while the KB pause holds; the text is unchanged.
+
+### 7 Dec 19:15Z: AR-D3 is a preventive guard; the triage of the six; Daisy's G3 split
+
+- **Second Eye's premise (code reading):** under today's rules a chapter's POST_TEST sittings stand on ONE definition.
+  - assign_release, the only writer of POST_TEST assignments, takes release_cycle_definition(..., 'POST_TEST') with limit 1.
+  - The definition set is frozen at sealing (enforce_taught_content_immutable), and a key correction makes a NEW release.
+- **Bob's staging read** (read-only, 19:13Z): `assessment_sessions`, POST_TEST, grouped by release with more than one distinct definition: **0 releases, 0 sessions.** Production holds no results.
+  - **AR-D3's case is therefore LATENT today,** reachable only by a direct write (platform admin, service_role or pre-guard data), and AR-D3 is a preventive guard, as AR-D2 was. It proceeds as approved: the owner approved O1's fix, and the cost is already spent.
+- **Triage of the six (Second Eye; Sharon to confirm each class):**
+  - cohort_comparison: **LATENT** (the same shape as Pemahaman; its approved meaning averages across chapters);
+  - readiness_distribution and its followers, safety_gate_pass_rate, misconceptions, the item figures and murid_perlu_penguatan: **NOT A DEFECT** on the definitions question, since each counts by its approved unit;
+  - **none is a DEFECT.**
+- **Flagged for the owner (not defects found, not built):**
+  - misconceptions also pools PRE_TEST and QUICK answers;
+  - item correctness counts responses, not students;
+  - the position effect gives a min/max range against a singular label;
+  - cohort comparison and Pemahaman weight learners by their chapter count;
+  - a key correction makes two release rows with the same title;
+  - the other calculators have no is_ad_hoc predicate.
+- **Daisy's input to §2a, applied:**
+  - G3 is split into G3a (roles and people), G3b (the test, verdict and certificate words) and G3c (the rest). The word list is decided ONCE before G1, and each rename lands in the batch that already changes that page.
+  - Made explicit so no scope drops: G6 gains the Sertifikat-tab candidate (B) with O-3's naming, and the «gurumu» register; H4 names AR-D's three (the tour notice clipping, the focus ring, the held-row duplicate).
+  - Her words-before-code inputs per unit are noted: the true-cause codes from E3's map; the nine buttons' «why not» lines from those codes; the three messages for E5 to E7.
+- **AR-D3 keys** (Daisy, lane-daisy 7b70ff77): laporan.kelas.banyak_tes, laporan.bab.banyak_tes, kisi.kenaikan.banyak_alasan and laporan.sekolah.banyak_tes.
