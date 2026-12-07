@@ -1175,3 +1175,13 @@ Out of scope (4.5): the redesigned map, and joining a topic across versions.
 Roles: Second Eye drafts ARD2-DESIGN.md; Sharon reviews before build; Daisy writes ARD2-KATA; Z-UX walks it; the usual staging steps apply.
 
 Sequence: settle AR-D, then AR-D2, then AR-E.
+
+### 7 Dec 04:01Z: AR-D2 evidence: production holds no results (owner's verification exception)
+
+- The owner authorised a single count-only, read-only check, as a verification exception and not wider permission. It ran on production (`pintar-production`, trtlvibiybwixfumjrrx), read only, no changes.
+  - 04:00:54Z: the results tables and calc_class_topic_mastery exist.
+  - 04:01:03Z: `assessment_results` has **0 rows**; `official_sessions` has **0 rows**.
+- Production contains no results, so per the owner's instruction the unidentified-topic count was **skipped**. No learner records, identifiers or sitting details were read.
+- Staging (keijhmdtsgrfvnvocfvk): Second Eye's read-only count at 03:57Z found 0 unresolved objective_id cells, over 110 official results.
+- A third project, `pintar` (sknixmwkynzmrgbxzrvb), was not inspected: it is not covered by the owner's exception. Its role is to be confirmed with the owner.
+- No further changes to AR-D2 scope.
