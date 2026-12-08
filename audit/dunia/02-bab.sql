@@ -163,6 +163,14 @@ begin
   perform dunia.sebagai(spec ->> 'admin');
   update public.plp_releases set status = 'PUBLISHED' where id = rel;
 
+  -- "tanpa_kelas" (the two-school world): a canonical chapter, published and given to no class; the schools it is
+  -- distributed to set their own pass mark and assign it through the product's assign_release
+  if coalesce((spec ->> 'tanpa_kelas')::boolean, false) then
+    perform dunia.sebagai(null);
+    t := jsonb_build_object('kursus', kursus, 'rilis', rel, 'def_pa', def_pre, 'def_up', def_post, 'tujuan', tujuan, 'modul', modul, 'lain', lain);
+    perform dunia.simpan(spec ->> 'simpan', t::text);
+    return t;
+  end if;
   -- the school's pass mark (W4 gives a chapter before one exists: "batas" null), then the class is given the chapter
   if spec ->> 'batas' is not null then
     perform public.set_school_pass_mark(inst, kursus, (spec ->> 'batas')::int, coalesce(spec ->> 'batas_alasan', 'Batas ketuntasan sekolah (dunia audit)'));
