@@ -1,0 +1,41 @@
+EVIDENCE PACKAGE · AR-E E3b check
+Run validity: FAILED (12 assertion(s) MERAH)
+Product commit: f08ab50a5d7cc1c51bd72de469a4efb6b7db5bfd (siap.sh --app READY: siap: disk ok (47.4G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131110000); siap: app ok (pid 27714 from /home/user/ard2, stamped f08ab50a5d7c); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/e4a-id); READY; last migration after load 20270131110000)
+Script commit: 9cf1f88397a2d197b4b59c93d7f6a3323ca3698d
+Run: 2026-12-08T23:00:09.551Z to 2026-12-08T23:03:21.978Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/e4a: f08ab50a5d7cc1c51bd72de469a4efb6b7db5bfd at the start (2026-12-08T23:00:10.575Z), f08ab50a5d7cc1c51bd72de469a4efb6b7db5bfd at the end (2026-12-08T23:03:21.567Z); asked f08ab50a5d7cc1c51bd72de469a4efb6b7db5bfd: SAME
+Steps: 24 REACHED, 0 STOPPED. Assertions: 27 HIJAU, 12 MERAH (3 file(s) ar-e3b.jsonl).
+Visible text: 24 words_* record(s) in langkah.json. Screens: 24 PNG(s).
+Stated limit: a NOT-STARTED class on an older release cannot arise after KC1 (the correction moves it), so each admin's own row judged is the STARTED 8A (disabled, RELEASE_MOVE_STARTED); the enabled move is not in the world; a school's 8B sits on the newest release: whether it is drawn as a row is recorded (form_pindah), not judged; the head of department lands on the purpose chooser and presses its first pair (KC2 probe): the must-not is read on the page itself
+Files:
+  ar-e3b/standar-id-1280/ar-e3b.jsonl
+  ar-e3b/standar-id-320/ar-e3b.jsonl
+  ar-e3b/standar-id-390/ar-e3b.jsonl
+  ar-e3b/standar-id-1280/langkah.json
+  ar-e3b/standar-id-320/langkah.json
+  ar-e3b/standar-id-390/langkah.json
+  ar-e3b/standar-id-1280/01-e3b-ds-a-admin-asal.png
+  ar-e3b/standar-id-1280/02-e3b-ds-a-admin-koreksi.png
+  ar-e3b/standar-id-1280/03-e3b-ds-b-admin-asal.png
+  ar-e3b/standar-id-1280/04-e3b-ds-b-admin-koreksi.png
+  ar-e3b/standar-id-1280/05-e3b-ds-a-kaprodi-asal.png
+  ar-e3b/standar-id-1280/06-e3b-ds-a-kaprodi-koreksi.png
+  ar-e3b/standar-id-1280/07-e3b-ds-b-murid1-asal.png
+  ar-e3b/standar-id-1280/08-e3b-ds-b-murid1-koreksi.png
+  ar-e3b/standar-id-320/01-e3b-ds-a-admin-asal.png
+  ar-e3b/standar-id-320/02-e3b-ds-a-admin-koreksi.png
+  ar-e3b/standar-id-320/03-e3b-ds-b-admin-asal.png
+  ar-e3b/standar-id-320/04-e3b-ds-b-admin-koreksi.png
+  ar-e3b/standar-id-320/05-e3b-ds-a-kaprodi-asal.png
+  ar-e3b/standar-id-320/06-e3b-ds-a-kaprodi-koreksi.png
+  ar-e3b/standar-id-320/07-e3b-ds-b-murid1-asal.png
+  ar-e3b/standar-id-320/08-e3b-ds-b-murid1-koreksi.png
+  ar-e3b/standar-id-390/01-e3b-ds-a-admin-asal.png
+  ar-e3b/standar-id-390/02-e3b-ds-a-admin-koreksi.png
+  ar-e3b/standar-id-390/03-e3b-ds-b-admin-asal.png
+  ar-e3b/standar-id-390/04-e3b-ds-b-admin-koreksi.png
+  ar-e3b/standar-id-390/05-e3b-ds-a-kaprodi-asal.png
+  ar-e3b/standar-id-390/06-e3b-ds-a-kaprodi-koreksi.png
+  ar-e3b/standar-id-390/07-e3b-ds-b-murid1-asal.png
+  ar-e3b/standar-id-390/08-e3b-ds-b-murid1-koreksi.png

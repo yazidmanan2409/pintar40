@@ -1,0 +1,13 @@
+{"id":"PRE-E3b","titik":"database","hasil":"HIJAU","kelas_8A_di_R1_dan_8B_di_R2":"2/2","waktu":"2026-12-08T23:02:40.068Z"}
+{"id":"E3B-a-bagian-asal","titik":"/studio/paket (asal)","hasil":"MERAH","form_sendiri_8A":{"ada":false,"kode":null},"waktu":"2026-12-08T23:02:44.755Z"}
+{"id":"E3B-a-tidak-lain-asal","titik":"/studio/paket (asal)","hasil":"HIJAU","form_sekolah_lain":0,"nama_sekolah_lain":[],"waktu":"2026-12-08T23:02:44.755Z"}
+{"id":"E3B-a-bagian-koreksi","titik":"/studio/paket (koreksi)","hasil":"MERAH","form_sendiri_8A":{"ada":false,"kode":null},"waktu":"2026-12-08T23:02:49.624Z"}
+{"id":"E3B-a-tidak-lain-koreksi","titik":"/studio/paket (koreksi)","hasil":"HIJAU","form_sekolah_lain":0,"nama_sekolah_lain":[],"waktu":"2026-12-08T23:02:49.624Z"}
+{"id":"E3B-b-bagian-asal","titik":"/studio/paket (asal)","hasil":"MERAH","form_sendiri_8A":{"ada":false,"kode":null},"waktu":"2026-12-08T23:02:54.772Z"}
+{"id":"E3B-b-tidak-lain-asal","titik":"/studio/paket (asal)","hasil":"HIJAU","form_sekolah_lain":0,"nama_sekolah_lain":[],"waktu":"2026-12-08T23:02:54.772Z"}
+{"id":"E3B-b-bagian-koreksi","titik":"/studio/paket (koreksi)","hasil":"MERAH","form_sendiri_8A":{"ada":false,"kode":null},"waktu":"2026-12-08T23:02:59.572Z"}
+{"id":"E3B-b-tidak-lain-koreksi","titik":"/studio/paket (koreksi)","hasil":"HIJAU","form_sekolah_lain":0,"nama_sekolah_lain":[],"waktu":"2026-12-08T23:02:59.572Z"}
+{"id":"E3B-ds.a.kaprodi-tanpa-form-asal","titik":"/studio/paket (asal)","hasil":"HIJAU","form_pindah":0,"url_akhir":"/studio/paket/7e94e440-7080-4195-9f91-a87371f580cc","waktu":"2026-12-08T23:03:05.656Z"}
+{"id":"E3B-ds.a.kaprodi-tanpa-form-koreksi","titik":"/studio/paket (koreksi)","hasil":"HIJAU","form_pindah":0,"url_akhir":"/studio/paket/97252968-0506-45d7-8815-27d3b1d51ee3","waktu":"2026-12-08T23:03:11.555Z"}
+{"id":"E3B-ds.b.murid1-tanpa-form-asal","titik":"/studio/paket (asal)","hasil":"HIJAU","form_pindah":0,"url_akhir":"/studio/paket/7e94e440-7080-4195-9f91-a87371f580cc","waktu":"2026-12-08T23:03:16.636Z"}
+{"id":"E3B-ds.b.murid1-tanpa-form-koreksi","titik":"/studio/paket (koreksi)","hasil":"HIJAU","form_pindah":0,"url_akhir":"/studio/paket/97252968-0506-45d7-8815-27d3b1d51ee3","waktu":"2026-12-08T23:03:21.272Z"}

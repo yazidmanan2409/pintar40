@@ -1,0 +1,204 @@
+{
+  "perjalanan": "ar-e3b",
+  "nama": "AR-E E3b · «Koreksi» on distributed content, each school its own",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-08T23:01:57.226Z",
+  "langkah": [
+    {
+      "id": "E3B-ds.a.admin-asal",
+      "judul": "ds.a.admin opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e3b-ds-a-admin-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/7e94e440-7080-4195-9f91-a87371f580cc",
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Studio Masuk sebagai Rudi Hartanto Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "form_pindah": 0,
+        "form_sendiri_8A": {
+          "ada": false,
+          "kode": null
+        },
+        "form_sekolah_lain": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5421
+    },
+    {
+      "id": "E3B-ds.a.admin-koreksi",
+      "judul": "ds.a.admin opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-e3b-ds-a-admin-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/97252968-0506-45d7-8815-27d3b1d51ee3",
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Studio Masuk sebagai Rudi Hartanto Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "form_pindah": 0,
+        "form_sendiri_8A": {
+          "ada": false,
+          "kode": null
+        },
+        "form_sekolah_lain": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5142
+    },
+    {
+      "id": "E3B-ds.b.admin-asal",
+      "judul": "ds.b.admin opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e3b-ds-b-admin-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/7e94e440-7080-4195-9f91-a87371f580cc",
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Studio Masuk sebagai Sri Wahyuni Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "form_pindah": 0,
+        "form_sendiri_8A": {
+          "ada": false,
+          "kode": null
+        },
+        "form_sekolah_lain": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5372
+    },
+    {
+      "id": "E3B-ds.b.admin-koreksi",
+      "judul": "ds.b.admin opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e3b-ds-b-admin-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/97252968-0506-45d7-8815-27d3b1d51ee3",
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Studio Masuk sebagai Sri Wahyuni Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "form_pindah": 0,
+        "form_sendiri_8A": {
+          "ada": false,
+          "kode": null
+        },
+        "form_sekolah_lain": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5089
+    },
+    {
+      "id": "E3B-ds.a.kaprodi-asal",
+      "judul": "ds.a.kaprodi opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-e3b-ds-a-kaprodi-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_pemilih": "/?lanjut=%2Fstudio%2Fpaket%2F7e94e440-7080-4195-9f91-a87371f580cc",
+        "pasangan_ditekan": "MENGAJAR:ea28471e-16b9-4d3e-b53f-3e76ebb7fa05",
+        "url_akhir": "/studio/paket/7e94e440-7080-4195-9f91-a87371f580cc",
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Studio Masuk sebagai Yusuf Maulana Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "form_pindah": 0,
+        "form_sendiri_8A": {
+          "ada": false,
+          "kode": null
+        },
+        "form_sekolah_lain": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6080
+    },
+    {
+      "id": "E3B-ds.a.kaprodi-koreksi",
+      "judul": "ds.a.kaprodi opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-e3b-ds-a-kaprodi-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_pemilih": "/?lanjut=%2Fstudio%2Fpaket%2F97252968-0506-45d7-8815-27d3b1d51ee3",
+        "pasangan_ditekan": "MENGAJAR:ea28471e-16b9-4d3e-b53f-3e76ebb7fa05",
+        "url_akhir": "/studio/paket/97252968-0506-45d7-8815-27d3b1d51ee3",
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Studio Masuk sebagai Yusuf Maulana Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "form_pindah": 0,
+        "form_sendiri_8A": {
+          "ada": false,
+          "kode": null
+        },
+        "form_sekolah_lain": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5741
+    },
+    {
+      "id": "E3B-ds.b.murid1-asal",
+      "judul": "ds.b.murid1 opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-e3b-ds-b-murid1-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/7e94e440-7080-4195-9f91-a87371f580cc",
+        "words_halaman": "Langsung ke isi PINTAR Anda tidak memiliki akses ke Studio. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Ke halaman awal Akun saya Bukan akun Anda? Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "form_pindah": 0,
+        "form_sendiri_8A": {
+          "ada": false,
+          "kode": null
+        },
+        "form_sekolah_lain": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5148
+    },
+    {
+      "id": "E3B-ds.b.murid1-koreksi",
+      "judul": "ds.b.murid1 opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-e3b-ds-b-murid1-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/97252968-0506-45d7-8815-27d3b1d51ee3",
+        "words_halaman": "Langsung ke isi PINTAR Anda tidak memiliki akses ke Studio. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Ke halaman awal Akun saya Bukan akun Anda? Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "form_pindah": 0,
+        "form_sendiri_8A": {
+          "ada": false,
+          "kode": null
+        },
+        "form_sekolah_lain": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4658
+    }
+  ],
+  "selesai": "2026-12-08T23:02:39.927Z",
+  "sampai_akhir": true
+}
