@@ -2646,3 +2646,24 @@ Full pace resumes on the owner's morning.
 - **No migration,** so no staging step and no S8. E1 closes with main ci on 3ab0e56d.
 - **Observations, not conditions:** E1-kartu has no plant of its own; BELUM_CAPAI is covered by the pure function only.
 - **Next:** T1, which needs main 3ab0e56d merged in before it freezes.
+
+### 8 Dec 13:02Z: T1 MERGED (#66, main d6bd0f8b); E1 closed; day close
+
+- **E1 CLOSED:** main ci on 3ab0e56d is all green.
+- **T1 merge:** a merge commit pinned to 83a20cba under §2, with head and base unmoved and only the 5 selftest files changed against main 3ab0e56d.
+- **T1 acceptance:**
+  - Sharon FINAL (T1-FINAL-83a20cba): content met; codes distinct by construction; T1-D01 forces one seed, red on the old shape, plant seen.
+  - ci 48052773390 succeeded on attempt 2. Attempt 1 died at stack start (runner port 54322 in use) before any test body ran; this was the one permitted rerun. The selftest contract shows T1-D01 and L1F4-K01..K08 PASS.
+  - Journeys 48053046741 green on RELEASE_SHA 83a20cba.
+- **No migration,** so no staging step. T1 closes with main ci on d6bd0f8b.
+- **Day close (owner):**
+  - Sharon, Daisy, Z-UX and Pete have paused with work pushed and no scheduled actions pending.
+  - Second Eye works overnight on the owner's direction: own ar79/* branches only, full preflight before any push, PRs allowed, no freeze or merge, no staging or production change. Report about 06:30Z.
+  - Sessions are saved, not renewed.
+- **Tomorrow's starting point:**
+  1. Read Second Eye's report, and check each branch's base.
+  2. E2a: Sharon rules on the changed fixtures one by one; then freeze, staging BEFORE and AFTER.
+  3. E3b: check-only, E3B-D01, Z-UX walk.
+  4. E4a: the Koreksi distributed gate; the head-of-department must-not with the page reached.
+  5. E4b1 to 4 (merged in order where stacked), E4c, E5.
+  - KC2 stays withdrawn. PR #57 waits for the owner's merge, updated once beforehand.
