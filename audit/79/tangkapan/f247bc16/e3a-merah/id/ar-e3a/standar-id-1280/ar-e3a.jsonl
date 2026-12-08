@@ -1,0 +1,4 @@
+{"id":"PRE-E3a-mulai-di-rilis-lama","titik":"database","hasil":"HIJAU","kelas_8K1_mulai_dan_di_rilis_asal":"t","catatan":"false on a build without KC1: the world cannot show E3a's fault until KC1 has merged","waktu":"2026-12-08T04:37:44.855Z"}
+{"id":"E3A-form-ada","titik":"/studio/paket","hasil":"HIJAU","bentuk":{"ada":true,"tombol":"Pindahkan","nonaktif":false,"opsi":["—","8 Des 2026, 11.37 WIB"],"teks":"8K1 (dunia) · sekarang di terbitan 8 Des 2026, 11.37 WIBTerbitan tujuan—8 Des 2026, 11.37 WIBAlasan pemindahanPindahkan"},"waktu":"2026-12-08T04:37:46.737Z"}
+{"id":"E3A-keadaan-ditawarkan","titik":"/studio/paket: 8K1 started","hasil":"MERAH","tombol_nonaktif":false,"garis_alasan":false,"waktu":"2026-12-08T04:37:46.737Z"}
+{"id":"E3A-sepakat","titik":"/studio/paket: state vs press","hasil":"MERAH","keadaan":"ditawarkan","ditekan":"ditekan","ditolak_saat_tekan":true,"waktu":"2026-12-08T04:37:47.604Z"}

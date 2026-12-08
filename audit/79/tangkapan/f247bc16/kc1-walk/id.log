@@ -1,0 +1,11 @@
+SAMPAI       ar-kc1 1280 K1P  the placement after the correction: where each class's assignment sits, and on which release each class sat
+SAMPAI       ar-kc1 1280 K1A  the teacher of 8K1: /mengajar/[kelas]/bukti and the class report
+SAMPAI       ar-kc1 1280 K1B  the teacher of 8K2: /mengajar/[kelas]/bukti and the class report
+SAMPAI       ar-kc1 390 K1P  the placement after the correction: where each class's assignment sits, and on which release each class sat
+SAMPAI       ar-kc1 390 K1A  the teacher of 8K1: /mengajar/[kelas]/bukti and the class report
+SAMPAI       ar-kc1 390 K1B  the teacher of 8K2: /mengajar/[kelas]/bukti and the class report
+SAMPAI       ar-kc1 320 K1P  the placement after the correction: where each class's assignment sits, and on which release each class sat
+SAMPAI       ar-kc1 320 K1A  the teacher of 8K1: /mengajar/[kelas]/bukti and the class report
+SAMPAI       ar-kc1 320 K1B  the teacher of 8K2: /mengajar/[kelas]/bukti and the class report
+ar-kc1: 2 red assertion(s)
+KC1 walk: FAILED (2 assertion(s) MERAH)

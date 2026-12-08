@@ -1,0 +1,15 @@
+EVIDENCE PACKAGE · AR-E E3a walk
+Run validity: FAILED (2 assertion(s) MERAH)
+Product commit: f247bc16168f26ce6215f3225e7ea0761672e311 (siap.sh --app READY: siap: disk ok (47.6G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131100000); siap: app ok (pid 4303 from /home/user/ard2, stamped f247bc16168f); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/e3b-en); READY; last migration after load 20270131100000)
+Script commit: 46979fdfd0bdf6c580d0ffc7fa33e090d93bae40
+Run: 2026-12-08T04:37:48.645Z to 2026-12-08T04:38:48.213Z. Chromium, EN.
+Viewports: 1280x900
+Remote head: ar79/kc1-c: f247bc16168f26ce6215f3225e7ea0761672e311 at the start (2026-12-08T04:37:49.602Z), f247bc16168f26ce6215f3225e7ea0761672e311 at the end (2026-12-08T04:38:47.951Z); asked f247bc16168f26ce6215f3225e7ea0761672e311: SAME
+Steps: 1 REACHED, 0 STOPPED. Assertions: 2 HIJAU, 2 MERAH (1 file(s) ar-e3a.jsonl).
+Visible text: 1 words_* record(s) in langkah.json. Screens: 2 PNG(s).
+Stated limit: one first user only (button #4); the movable-assignment case (a not-started assignment on an older release) cannot arise through the product after KC1, so it is not in the world; the RELEASE_MOVE_NO_CYCLE_DEFINITION case needs a target release without cycle definitions: not in the world; the world is ard2-kisi + kc1-kisi; the state E3a needs (a started class left on the original release) is produced by KC1, not by a fixture: on a build without KC1 the precondition PRE-E3a fails and the step stops (INFRA-like red); the stale offered state (a learner starts after the page loads) is a test of Second Eye, not walked here
+Files:
+  ar-e3a/standar-en-1280/ar-e3a.jsonl
+  ar-e3a/standar-en-1280/langkah.json
+  ar-e3a/standar-en-1280/01-e3a-paket.png
+  ar-e3a/standar-en-1280/02-e3a-sesudah.png

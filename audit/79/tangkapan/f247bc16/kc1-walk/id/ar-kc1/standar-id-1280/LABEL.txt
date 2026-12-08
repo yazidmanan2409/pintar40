@@ -1,0 +1,2 @@
+bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)
+keadaan fiksasi KC1: koreksi kunci setelah kelas 8K1 mulai, 8K2 belum (sintetis)

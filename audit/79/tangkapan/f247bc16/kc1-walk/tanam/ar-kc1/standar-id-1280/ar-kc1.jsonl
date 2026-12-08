@@ -1,0 +1,11 @@
+{"id":"K1-started-stays","titik":"database: 8K1's assignment","hasil":"HIJAU","assignment_on":"ffa53408-fec5-42f7-8a29-3d448e36d38a","original":"ffa53408-fec5-42f7-8a29-3d448e36d38a","correction":"2cddb00d-2edd-4ec2-a233-6f282f7dbfc0","waktu":"2026-12-08T04:23:41.257Z"}
+{"id":"K1-notstarted-moves","titik":"database: 8K2's assignment","hasil":"MERAH","assignment_on":"ffa53408-fec5-42f7-8a29-3d448e36d38a","correction":"2cddb00d-2edd-4ec2-a233-6f282f7dbfc0","waktu":"2026-12-08T04:23:41.257Z"}
+{"id":"K1-sesi-started","titik":"database: 8K1's sittings","hasil":"HIJAU","dibaca":"6:ffa53408-fec5-42f7-8a29-3d448e36d38a","diharap":"6 learners, only ffa53408-fec5-42f7-8a29-3d448e36d38a","waktu":"2026-12-08T04:23:41.257Z"}
+{"id":"K1-sesi-notstarted","titik":"database: 8K2's sittings","hasil":"HIJAU","dibaca":"6:2cddb00d-2edd-4ec2-a233-6f282f7dbfc0","diharap":"6 learners, only 2cddb00d-2edd-4ec2-a233-6f282f7dbfc0","waktu":"2026-12-08T04:23:41.257Z"}
+{"id":"K1-skor","titik":"database: 8K1's results","hasil":"HIJAU","sittings_recalculated":"6","waktu":"2026-12-08T04:23:41.257Z"}
+{"id":"L-K1A-bukti","titik":"/mengajar/a8807aed-cf17-456c-8567-04d37ea6a663/bukti","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-08T04:23:46.938Z"}
+{"id":"L-K1A-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-08T04:23:48.827Z"}
+{"id":"K1-layar-8k1","titik":"8k1 bukti + ringkasan","hasil":"MERAH","pemahaman":"Pemahaman 67%","lap":"Pemahaman kelas: 67%","banyak_bukti":1,"banyak_lap":0,"kurang":null,"waktu":"2026-12-08T04:23:48.827Z"}
+{"id":"L-K1B-bukti","titik":"/mengajar/e42e3df2-9742-410d-9c74-f1113dbb566e/bukti","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-08T04:24:07.186Z"}
+{"id":"L-K1B-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-08T04:24:09.129Z"}
+{"id":"K1-layar-8k2","titik":"8k2 bukti + ringkasan","hasil":"MERAH","pemahaman":null,"lap":"Pemahaman kelas: 100%","banyak_bukti":0,"banyak_lap":0,"kurang":null,"waktu":"2026-12-08T04:24:09.129Z"}
