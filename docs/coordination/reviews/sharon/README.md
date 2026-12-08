@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| KC1 frozen sha f247bc16 (PR #63): a started class stays on its test | Content MET; FINAL pending ci 47983012892, journeys sha line, Daisy §2, Z-UX walk | (this commit) | KC1-REVIEW-f247bc16.md |
 | AR-D3 S8 staging verdict (main 5d0e2fb1, ci 47960660614 20/20, staging 47960660638 attempt 2) | AR-D3 CLOSED on staging; O1 open on production until the owner releases | (this commit) | ARD3-FINAL-REVIEW-a59238e5.md |
 | AR-D3 FINAL on a59238e5 (ci 47933471169 19/19, journeys 47933476157, Daisy §2, Z-UX walk, ad-hoc staging 0/0) | FINAL; delegated merge under §2; staging S8 to follow | (this commit) | ARD3-FINAL-REVIEW-a59238e5.md |
 | PR #60 permission rule .claude/settings.json at 3d7ba99b | MET on content with four residuals (scope, merge-method pin, deny prefixes, protected-path duty); owner's merge | (this commit) | PR60-PERMISSION-RULE-3d7ba99b.md |
