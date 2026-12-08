@@ -641,20 +641,24 @@ export type SoalPilihan = {
   peran: string | null;
 };
 
-/** The chapter's questions an Uji Cepat for this class may carry (quick_assessment_choices), in lesson order. */
-export async function soalUjiCepat(kelasId: string, babId: string): Promise<SoalPilihan[]> {
+/**
+ * The chapter's questions an Uji Cepat for this class may carry (quick_assessment_choices), in lesson order. A read that
+ * failed is `gagal`, never an empty list: «this chapter has no questions» and «the list could not be loaded» are different.
+ */
+export async function soalUjiCepat(kelasId: string, babId: string): Promise<{ soal: SoalPilihan[]; gagal: boolean }> {
   const c = await db();
   const { data, error } = await c.rpc("quick_assessment_choices", { p_node: kelasId, p_module: babId });
-  if (error) return [];
+  if (error) return { soal: [], gagal: true };
   type Baris = {
     item_id: string; lesson_ordinal: number; lesson_title: string; topic: string | null; stem: string; stimulus: string | null;
     options: Array<{ label: string; body: string }> | null; band: string; parallel_group: string | null; cycle_role: string | null;
   };
-  return rows<Baris>(data).map((b) => ({
+  const soal = rows<Baris>(data).map((b) => ({
     id: b.item_id, pelajaran: b.lesson_ordinal, judulPelajaran: b.lesson_title, topik: b.topic, tanya: b.stem,
     stimulus: b.stimulus, opsi: Array.isArray(b.options) ? b.options : [], tingkat: b.band, kelompok: b.parallel_group,
     peran: b.cycle_role,
   }));
+  return { soal, gagal: false };
 }
 
 /**

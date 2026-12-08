@@ -9052,6 +9052,11 @@
       "proves": "E3a, selftest/e3a-app.test.ts over the source of the Studio package page: it asks release_move_readiness for each assignment and target, draws the refusal's existing words for the move's two codes, disables what the move would refuse, and the action does not use the read"
     },
     {
+      "id": "E4B3-A01",
+      "runner": "static",
+      "proves": "E4b3 (button #8), red first, selftest/e4b3-app.test.ts over the copy table (src/lib/hle.ts), the source of soalUjiCepat (src/lib/pengajar.ts) and the Uji Cepat page: Daisy's two keys have exactly her text; a database error is reported as a failed read and never as an empty list; the page draws three different states (no chapter with its way on, a chapter with no questions, a list that could not be loaded); both plants are seen"
+    },
+    {
       "id": "T1-D01",
       "runner": "static",
       "requires": ["db"],
