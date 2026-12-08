@@ -2521,3 +2521,16 @@ Full pace resumes on the owner's morning.
   - Red test first.
 - **E3b (the Studio package screen):** the «Koreksi» gate (page.tsx:343) asks CAN_ASSIGN_LEARNING in the course owner's tenant, so on distributed content no school is offered the move the database allows. It predates E3a; red test first; the two-school world is its walk.
 - **Order:** E1 → E2a → KC2 → E3b → E4b series.
+
+### 8 Dec 08:12Z: Main ci red on a test-world collision; one re-run; T1 placed
+
+- **Main ci 48010647616 on 6671ab42 failed** in the strict selftest: only L1F4-K01..K08 failed, with «duplicate key … institutions_namespace_unique». Every E3a and KC1 case passed. The merge tree equals 76d905a9, which passed on PR ci 48004705358.
+- **Cause** (Sharon; confirmed by Bob reading selftest/db/l1f4.sql lines 98–101):
+  - both schools get their namespace in ONE update;
+  - md5 hex filtered to ^[A-Z]{3}$ leaves only A–F (216 values);
+  - not exists reads the pre-statement snapshot, so both rows can pick the same value, about once in 200 runs.
+  - It is a test-world fault, older than E3a.
+- **Action:**
+  - one re-run of the failed jobs (Bob, 08:12Z), with the cause named and the fix scheduled; Sharon accepts that for S8;
+  - **T1** (test-only, after E1 and before E2a): two statements, the full A–Z alphabet, a red-first plant that forces a collision, and a sweep of selftest/ for the same pattern.
+- **Order:** E1 → T1 → E2a → KC2 → E3b → E4b series.
