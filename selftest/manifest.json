@@ -8996,6 +8996,41 @@
       "runner": "static",
       "proves": "KC1, selftest/kc1-app.test.ts over the source of /konfigurasi: the school notice draws the classes line only above 0 with the school's own class names, keeps a notice for a school with skipped classes and no recalculated result, and draws the recalculation line only when it had results recalculated"
     },
+    {
+      "id": "E3A-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E3a (migration 20270131110000), red first, selftest/e3a-db.test.ts over a rolled-back C1W schema world by product calls: release_move_readiness says the same code as move_learning_assignment_release in every state (started, no approved definition in the target, clean)"
+    },
+    {
+      "id": "E3A-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E3a (migration 20270131110000), selftest/e3a-db.test.ts over a rolled-back schema world: an outsider, a learner, a missing assignment and a missing release get the same empty list from release_move_readiness, and the answer is codes only"
+    },
+    {
+      "id": "E3A-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E3a (migration 20270131110000), selftest/e3a-db.test.ts over the schema's grants and registry: the read is granted to authenticated alone and registered, the rule reaches no client role, both pin search_path and use no dynamic SQL"
+    },
+    {
+      "id": "E3A-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E3a (migration 20270131110000), selftest/e3a-db.test.ts over a rolled-back schema world: after a learner starts the press is refused with RELEASE_MOVE_STARTED and the read now says the same code"
+    },
+    {
+      "id": "E3A-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E3a (migration 20270131110000), selftest/e3a-db.test.ts over a rolled-back schema world: a read that ignores a started class disagrees with the press and a move that does not ask the rule accepts a started class, both seen"
+    },
+    {
+      "id": "E3A-A01",
+      "runner": "static",
+      "proves": "E3a, selftest/e3a-app.test.ts over the source of the Studio package page: it asks release_move_readiness for each assignment and target, draws the refusal's existing words for the move's two codes, disables what the move would refuse, and the action does not use the read"
+    },
 
     {
       "id": "ARD3-D13",
