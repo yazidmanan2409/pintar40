@@ -50,3 +50,8 @@ ci 47799400773 on e1a21727 was still running at 10:34Z (13 of 17 jobs succeeded,
 - **Base:** f0a03fd0. Main is now 735eb057 (#55 merged), which touched no file this PR changes. No conflict is possible.
 
 **Verdict: FINAL, MET.** It is green on e1a21727. The merge is the owner's alone: CLAUDE.md is a protected path, and the merge is never delegated.
+
+## Re-confirmation on 18e9d44f · 2026-12-08 10:27Z
+- Update-branch merge 18e9d44f (parents e1a21727 and main 6671ab42), no rewrite. `git diff e1a21727 18e9d44f` is byte-identical to `git diff f0a03fd0 6671ab42` (the merge base to main): main's own changes only. CLAUDE.md is blob 872ac7c3 at both heads, the text I passed. Against main the PR still changes one CLAUDE.md line only.
+- ci 48030400841 on 18e9d44f: `completed / success`, 19/19 jobs, read 10:26Z. PR head and main unmoved at the read.
+- **FINAL re-confirmed on 18e9d44f.** It remains the owner's merge, never delegated. A head or base move lapses this.
