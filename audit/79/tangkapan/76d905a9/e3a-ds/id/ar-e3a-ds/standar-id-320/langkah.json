@@ -1,0 +1,282 @@
+{
+  "perjalanan": "ar-e3a-ds",
+  "nama": "AR-E E3a (5): no oracle across schools",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-08T07:47:13.986Z",
+  "langkah": [
+    {
+      "id": "DS-kanon.admin-asal",
+      "judul": "kanon.admin opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-ds-kanon-admin-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/949a950d-770e-40be-a4a1-94934c477a07",
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu Studio Barisan Bilangan Kanon Matematika · SMP · Kelas 8 Paket ini sudah diperbaiki. Buka perbaikannya; materi baru untuk kelas memakai perbaikan itu → Siap Paket ini siap diterbitkan. Lihat seperti murid Soal dalam paket ini Periksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini. 5 soal dalam 1 pelajaran Pelajaran Barisan Aritmetika Awal (5 soal) Buka Barisan Aritmetika Awal · 5 soal Soal 1 dari 5 · Pemetaan Awal · Mudah Suku berikutnya dari 2, 4, 6 adalah? A A. 7 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDD B B. 10 Alasan: Ditambah empat. Pemahaman keliru: Beda salah dihitung CDK-BEDD C C. 12 Alasan: Dikali dua. Pemahaman keliru: Beda salah dihitung CDK-BEDD D D. 8 Kunci Alasan: 6 + 2. Riwayat soal (2 versi) Catatan peninjau (0) Soal 2 dari 5 · Pemetaan Awal · Mudah Beda barisan 1, 3, 5, 7 adalah? A A. 1 Alasan: Itu suku pertama. Pemahaman keliru: Beda salah dihitung CDK-BEDD B B. 3 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDD C C. 2 Kunci Alasan: 3 − 1. D D. 4 Alasan: Dua beda. Pemahaman keliru: Beda salah dihitung CDK-BEDD Riwayat soal (2 versi) Catatan peninjau (0) Soal 3 dari 5 · Uji Penguasaan · Sedang Suku berikutnya dari 7, 11, 15 adalah? A A. 16 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDD B B. 22 Alasan: Ditambah tujuh. Pemahaman keliru: Beda salah dihitung CDK-BEDD C C. 19 Kunci Alasan: 15 + 4. D D. 30 Alasan: Dikali dua. Pemahaman keliru: Beda salah dihitung CDK-BEDD Riwayat soal (2 versi) Catatan peninjau (0) Soal 4 dari 5 · Uji Penguasaan · Mudah Suku berikutnya dari 4, 9, 14 adalah? A A. 18 Alasan: Ditambah empat. Pemahaman keliru: Beda salah dihitung CDK-BEDD B B. 19 Kunci Alasan: 14 + 5. C C. 24 Alasan: Ditambah sepuluh. Pemahaman keliru: Beda salah dihitung CDK-BEDD D D. 15 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDD Riwayat soal (2 versi) Catatan peninjau (0) Soal 5 dari 5 · Uji Penguasaan · Mudah Beda barisan 2, 5, 8, 11 adalah? A A. 3 Kunci Alasan: 5 − 2. B B. 2 Alasan: Itu suku pertama. Pemahaman keliru: Beda salah dihitung CDK-BEDD C C. 5 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDD D D. 6 Alasan: Dua beda. Pemahaman keliru: Beda salah dihitung CDK-BEDD Riwayat soal (2 versi) Catatan peninjau (0) Langkah menuju terbit Tujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu. Susun isi (Selesai) Periksa isi (Selesai) Ajukan untuk ditinjau (Selesai) Setujui isi (Selesai) Buat terbitan (Selesai) Kunci terbitan (Selesai) Terbitkan (Selesai) Ditarik SEKARANG Ditarik Terbitan ini sudah ditarik dari peredaran. Untuk memperbaikinya, buat salinan paket di bawah. Temuan Tidak ada catatan mutu yang menunggu. Riwayat perbaikan 1.0.0 · 8 Des 2026, 14.43 WIB · halaman ini Versi pertama Disetujui · oleh Bagus Hartono 8 Des 2026, 14.43 WIB 1.1.0 · 8 Des 2026, 14.43 WIB · Buka Koreksi kunci jawaban: Sintetis: kunci soal ini dikoreksi (dunia audit, dua sekolah). 8 Des 2026, 14.43 WIB · oleh Dina Lestari Disetujui · oleh Bagus Hartono 8 Des 2026, 14.43 WIB",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5671
+    },
+    {
+      "id": "DS-kanon.admin-koreksi",
+      "judul": "kanon.admin opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-ds-kanon-admin-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/91807789-67c8-4da3-9368-08063cc703d4",
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu Studio Barisan Bilangan Kanon Matematika · SMP · Kelas 8 ← Perbaikan dari versi sebelumnya Terbit Paket ini sudah terbit. Guru dapat menyediakannya untuk kelas mereka. Lihat seperti murid Soal dalam paket ini Periksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini. 5 soal dalam 1 pelajaran Pelajaran Barisan Aritmetika Awal (5 soal) Buka Barisan Aritmetika Awal · 5 soal Soal 1 dari 5 · Pemetaan Awal · Mudah Beda barisan 1, 3, 5, 7 adalah? A A. 1 Alasan: Itu suku pertama. Pemahaman keliru: Beda salah dihitung CDK-BEDD B B. 3 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDD C C. 2 Kunci Alasan: 3 − 1. D D. 4 Alasan: Dua beda. Pemahaman keliru: Beda salah dihitung CDK-BEDD Kunci jawaban keliru? · Soal 1 dari 5 Riwayat soal (2 versi) Catatan peninjau (0) Soal 2 dari 5 · Pemetaan Awal · Mudah Suku berikutnya dari 2, 4, 6 adalah? A A. 7 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDD B B. 10 Alasan: Ditambah empat. Pemahaman keliru: Beda salah dihitung CDK-BEDD C C. 12 Alasan: Dikali dua. Pemahaman keliru: Beda salah dihitung CDK-BEDD D D. 8 Kunci Alasan: 6 + 2. Kunci jawaban keliru? · Soal 2 dari 5 Riwayat soal (2 versi) Catatan peninjau (0) Soal 3 dari 5 · Uji Penguasaan · Mudah Beda barisan 2, 5, 8, 11 adalah? A A. 3 Alasan pilihan A ditarik karena kuncinya diperbaiki. Tuliskan alasan yang baru. Pemahaman keliru: belum dikaitkan B B. 2 Kunci Alasan pilihan B ditarik karena kuncinya diperbaiki. Tuliskan alasan yang baru. C C. 5 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDD D D. 6 Alasan: Dua beda. Pemahaman keliru: Beda salah dihitung CDK-BEDD Sebagian pilihan salah belum dikaitkan dengan pemahaman keliru. Jawaban pada pilihan itu tidak masuk hitungan pemahaman keliru. Diubah oleh Bagus Hartono, 8 Des 2026, 14.43 WIB Kunci jawaban keliru? · Soal 3 dari 5 Riwayat soal (2 versi) Catatan peninjau (0) Soal 4 dari 5 · Uji Penguasaan · Mudah Suku berikutnya dari 4, 9, 14 adalah? A A. 18 Alasan: Ditambah empat. Pemahaman keliru: Beda salah dihitung CDK-BEDD B B. 19 Kunci Alasan: 14 + 5. C C. 24 Alasan: Ditambah sepuluh. Pemahaman keliru: Beda salah dihitung CDK-BEDD D D. 15 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDD Kunci jawaban keliru? · Soal 4 dari 5 Riwayat soal (2 versi) Catatan peninjau (0) Soal 5 dari 5 · Uji Penguasaan · Sedang Suku berikutnya dari 7, 11, 15 adalah? A A. 16 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDD B B. 22 Alasan: Ditambah tujuh. Pemahaman keliru: Beda salah dihitung CDK-BEDD C C. 19 Kunci Alasan: 15 + 4. D D. 30 Alasan: Dikali dua. Pemahaman keliru: Beda salah dihitung CDK-BEDD Kunci jawaban keliru? · Soal 5 dari 5 Riwayat soal (2 versi) Catatan peninjau (0) Langkah menuju terbit Tujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu. Susun isi (Selesai) Periksa isi (Selesai) Ajukan untuk ditinjau (Selesai) Setujui isi (Selesai) Buat terbitan (Selesai) Kunci terbitan (Selesai) Terbitkan (Selesai) Terbit SEKARANG Terbit Terbit sejak 8 Des 2026. Menerbitkan belum menyediakan. Murid baru melihatnya setelah guru menyediakannya untuk kelas. Alasan penarikan Tarik dari peredaran Temuan Temuan ditinjau oleh orang kedua, bukan oleh penyusun paket. Tidak ada catatan mutu yang menunggu. Riwayat perbaikan 1.0.0 · 8 Des 2026, 14.43 WIB · Buka Versi pertama Disetujui · oleh Bagus Hartono 8 Des 2026, 14.43 WIB 1.1.0 · 8 Des 2026, 14.43 WIB · halaman ini Koreksi kunci jawaban: Sintetis: kunci soal ini dikoreksi (dunia audit, dua sekolah). 8 Des 2026, 14.43 WIB · oleh Dina Lestari Disetujui · oleh Bagus Hartono 8 Des 2026, 14.43 WIB Perbaiki paket ini Perbaiki buku kerjanya, lalu unggah sebagai perbaikan paket ini. Paket asli tetap utu",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5343
+    },
+    {
+      "id": "DS-ds.a.admin-asal",
+      "judul": "ds.a.admin opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-ds-ds-a-admin-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/949a950d-770e-40be-a4a1-94934c477a07",
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Studio Masuk sebagai Rudi Hartanto Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5371
+    },
+    {
+      "id": "DS-ds.a.admin-koreksi",
+      "judul": "ds.a.admin opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-ds-ds-a-admin-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/91807789-67c8-4da3-9368-08063cc703d4",
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Studio Masuk sebagai Rudi Hartanto Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5101
+    },
+    {
+      "id": "DS-ds.a.kaprodi-asal",
+      "judul": "ds.a.kaprodi opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-ds-ds-a-kaprodi-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/",
+        "words_halaman": "Langsung ke isi PINTAR Masuk sebagai Yusuf Maulana Keluar Mau ke mana hari ini? Halo, Yusuf Maulana. Saya mengajar · SMP Sintetis Rajawali Saya memimpin bagian sekolah · SMP Sintetis Rajawali",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4673
+    },
+    {
+      "id": "DS-ds.a.kaprodi-koreksi",
+      "judul": "ds.a.kaprodi opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-ds-ds-a-kaprodi-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/",
+        "words_halaman": "Langsung ke isi PINTAR Masuk sebagai Yusuf Maulana Keluar Mau ke mana hari ini? Halo, Yusuf Maulana. Saya mengajar · SMP Sintetis Rajawali Saya memimpin bagian sekolah · SMP Sintetis Rajawali",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4811
+    },
+    {
+      "id": "DS-ds.a.murid1-asal",
+      "judul": "ds.a.murid1 opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-ds-ds-a-murid1-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/949a950d-770e-40be-a4a1-94934c477a07",
+        "words_halaman": "Langsung ke isi PINTAR Anda tidak memiliki akses ke Studio. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Ke halaman awal Akun saya Bukan akun Anda? Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 18829
+    },
+    {
+      "id": "DS-ds.a.murid1-koreksi",
+      "judul": "ds.a.murid1 opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-ds-ds-a-murid1-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/91807789-67c8-4da3-9368-08063cc703d4",
+        "words_halaman": "Langsung ke isi PINTAR Anda tidak memiliki akses ke Studio. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Ke halaman awal Akun saya Bukan akun Anda? Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4861
+    },
+    {
+      "id": "DS-ds.b.admin-asal",
+      "judul": "ds.b.admin opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-ds-ds-b-admin-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/949a950d-770e-40be-a4a1-94934c477a07",
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Studio Masuk sebagai Sri Wahyuni Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5211
+    },
+    {
+      "id": "DS-ds.b.admin-koreksi",
+      "judul": "ds.b.admin opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "10-ds-ds-b-admin-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/91807789-67c8-4da3-9368-08063cc703d4",
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Studio Masuk sebagai Sri Wahyuni Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4882
+    },
+    {
+      "id": "DS-ds.b.kaprodi-asal",
+      "judul": "ds.b.kaprodi opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "11-ds-ds-b-kaprodi-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/",
+        "words_halaman": "Langsung ke isi PINTAR Masuk sebagai Ani Kurniasih Keluar Mau ke mana hari ini? Halo, Ani Kurniasih. Saya mengajar · SMP Sintetis Merpati Saya memimpin bagian sekolah · SMP Sintetis Merpati",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4403
+    },
+    {
+      "id": "DS-ds.b.kaprodi-koreksi",
+      "judul": "ds.b.kaprodi opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-ds-ds-b-kaprodi-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/",
+        "words_halaman": "Langsung ke isi PINTAR Masuk sebagai Ani Kurniasih Keluar Mau ke mana hari ini? Halo, Ani Kurniasih. Saya mengajar · SMP Sintetis Merpati Saya memimpin bagian sekolah · SMP Sintetis Merpati",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4998
+    },
+    {
+      "id": "DS-ds.b.murid1-asal",
+      "judul": "ds.b.murid1 opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "13-ds-ds-b-murid1-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/949a950d-770e-40be-a4a1-94934c477a07",
+        "words_halaman": "Langsung ke isi PINTAR Anda tidak memiliki akses ke Studio. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Ke halaman awal Akun saya Bukan akun Anda? Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 19301
+    },
+    {
+      "id": "DS-ds.b.murid1-koreksi",
+      "judul": "ds.b.murid1 opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "14-ds-ds-b-murid1-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/91807789-67c8-4da3-9368-08063cc703d4",
+        "words_halaman": "Langsung ke isi PINTAR Anda tidak memiliki akses ke Studio. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Ke halaman awal Akun saya Bukan akun Anda? Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4981
+    }
+  ],
+  "selesai": "2026-12-08T07:48:52.471Z",
+  "sampai_akhir": true
+}

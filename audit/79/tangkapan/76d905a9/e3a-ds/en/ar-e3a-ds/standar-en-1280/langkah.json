@@ -1,0 +1,282 @@
+{
+  "perjalanan": "ar-e3a-ds",
+  "nama": "AR-E E3a (5): no oracle across schools",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-08T07:49:56.206Z",
+  "langkah": [
+    {
+      "id": "DS-kanon.admin-asal",
+      "judul": "kanon.admin opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-ds-kanon-admin-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/e1699d4f-b3ad-40bb-8ec3-bcfb0dc7ac73",
+        "words_halaman": "Skip to content PINTAR Collapse navigation PINTAR Kurikulum Nasional Studio Report a problem ID EN Signed in as Dina Lestari Sign out Home Barisan Bilangan Kanon Matematika · SMP · Kelas 8 This package has been corrected. Open the correction; new learning for classes uses it → Ready This package is ready to publish. See it as a student The questions in this package Check every question, its key and the reason for each option before approving. Only this school's Studio staff see this part; students never see the key or the reasons here. 5 questions in 1 lessons Lesson Barisan Aritmetika Awal (5 questions) Open Barisan Aritmetika Awal · 5 questions Question 1 of 5 · Initial Mapping · Easy Suku berikutnya dari 2, 4, 6 adalah? A A. 7 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDD B B. 10 Why: Ditambah empat. Misunderstanding: Beda salah dihitung CDK-BEDD C C. 12 Why: Dikali dua. Misunderstanding: Beda salah dihitung CDK-BEDD D D. 8 Key Why: 6 + 2. Question history (2 versions) Reviewer notes (0) Question 2 of 5 · Initial Mapping · Easy Beda barisan 1, 3, 5, 7 adalah? A A. 1 Why: Itu suku pertama. Misunderstanding: Beda salah dihitung CDK-BEDD B B. 3 Why: Itu suku kedua. Misunderstanding: Beda salah dihitung CDK-BEDD C C. 2 Key Why: 3 − 1. D D. 4 Why: Dua beda. Misunderstanding: Beda salah dihitung CDK-BEDD Question history (2 versions) Reviewer notes (0) Question 3 of 5 · Mastery Check · Easy Suku berikutnya dari 4, 9, 14 adalah? A A. 18 Why: Ditambah empat. Misunderstanding: Beda salah dihitung CDK-BEDD B B. 19 Key Why: 14 + 5. C C. 24 Why: Ditambah sepuluh. Misunderstanding: Beda salah dihitung CDK-BEDD D D. 15 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDD Question history (2 versions) Reviewer notes (0) Question 4 of 5 · Mastery Check · Easy Beda barisan 2, 5, 8, 11 adalah? A A. 3 Key Why: 5 − 2. B B. 2 Why: Itu suku pertama. Misunderstanding: Beda salah dihitung CDK-BEDD C C. 5 Why: Itu suku kedua. Misunderstanding: Beda salah dihitung CDK-BEDD D D. 6 Why: Dua beda. Misunderstanding: Beda salah dihitung CDK-BEDD Question history (2 versions) Reviewer notes (0) Question 5 of 5 · Mastery Check · Medium Suku berikutnya dari 7, 11, 15 adalah? A A. 16 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDD B B. 22 Why: Ditambah tujuh. Misunderstanding: Beda salah dihitung CDK-BEDD C C. 19 Key Why: 15 + 4. D D. 30 Why: Dikali dua. Misunderstanding: Beda salah dihitung CDK-BEDD Question history (2 versions) Reviewer notes (0) Steps to publication Seven steps from upload to publication, in the order PINTAR takes them. A button appears only for someone who may take that step. Put the content together (Done) Check the content (Done) Send for review (Done) Approve the content (Done) Create the release (Done) Lock the release (Done) Publish (Done) Withdrawn NOW Withdrawn This release has been withdrawn from circulation. To correct it, make a copy of the package below. Findings No quality notes are waiting. Correction history 1.0.0 · 8 Dec 2026, 14.49 WIB · this page First version Approved · by Bagus Hartono 8 Dec 2026, 14.49 WIB 1.1.0 · 8 Dec 2026, 14.49 WIB · Open Koreksi kunci jawaban: Sintetis: kunci soal ini dikoreksi (dunia audit, dua sekolah). 8 Dec 2026, 14.49 WIB · by Dina Lestari Approved · by Bagus Hartono 8 Dec 2026, 14.49 WIB",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6063
+    },
+    {
+      "id": "DS-kanon.admin-koreksi",
+      "judul": "kanon.admin opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-ds-kanon-admin-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/838ba4ba-686e-413b-8d8e-94022c85c97b",
+        "words_halaman": "Skip to content PINTAR Collapse navigation PINTAR Kurikulum Nasional Studio Report a problem ID EN Signed in as Dina Lestari Sign out Home Barisan Bilangan Kanon Matematika · SMP · Kelas 8 ← A correction of the previous version Published This package is published. Teachers can make it available to their classes. See it as a student The questions in this package Check every question, its key and the reason for each option before approving. Only this school's Studio staff see this part; students never see the key or the reasons here. 5 questions in 1 lessons Lesson Barisan Aritmetika Awal (5 questions) Open Barisan Aritmetika Awal · 5 questions Question 1 of 5 · Initial Mapping · Easy Suku berikutnya dari 2, 4, 6 adalah? A A. 7 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDD B B. 10 Why: Ditambah empat. Misunderstanding: Beda salah dihitung CDK-BEDD C C. 12 Why: Dikali dua. Misunderstanding: Beda salah dihitung CDK-BEDD D D. 8 Key Why: 6 + 2. Answer key wrong? · Question 1 of 5 Question history (2 versions) Reviewer notes (0) Question 2 of 5 · Initial Mapping · Easy Beda barisan 1, 3, 5, 7 adalah? A A. 1 Why: Itu suku pertama. Misunderstanding: Beda salah dihitung CDK-BEDD B B. 3 Why: Itu suku kedua. Misunderstanding: Beda salah dihitung CDK-BEDD C C. 2 Key Why: 3 − 1. D D. 4 Why: Dua beda. Misunderstanding: Beda salah dihitung CDK-BEDD Answer key wrong? · Question 2 of 5 Question history (2 versions) Reviewer notes (0) Question 3 of 5 · Mastery Check · Medium Suku berikutnya dari 7, 11, 15 adalah? A A. 16 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDD B B. 22 Why: Ditambah tujuh. Misunderstanding: Beda salah dihitung CDK-BEDD C C. 19 Key Why: 15 + 4. D D. 30 Why: Dikali dua. Misunderstanding: Beda salah dihitung CDK-BEDD Answer key wrong? · Question 3 of 5 Question history (2 versions) Reviewer notes (0) Question 4 of 5 · Mastery Check · Easy Beda barisan 2, 5, 8, 11 adalah? A A. 3 The explanation for option A was withdrawn when the key was corrected. Write a new one. Misunderstanding: not linked B B. 2 Key The explanation for option B was withdrawn when the key was corrected. Write a new one. C C. 5 Why: Itu suku kedua. Misunderstanding: Beda salah dihitung CDK-BEDD D D. 6 Why: Dua beda. Misunderstanding: Beda salah dihitung CDK-BEDD Some wrong options are not linked to a misunderstanding. Answers on those options are not counted among recurring misunderstandings. Changed by Bagus Hartono, 8 Dec 2026, 14.49 WIB Answer key wrong? · Question 4 of 5 Question history (2 versions) Reviewer notes (0) Question 5 of 5 · Mastery Check · Easy Suku berikutnya dari 4, 9, 14 adalah? A A. 18 Why: Ditambah empat. Misunderstanding: Beda salah dihitung CDK-BEDD B B. 19 Key Why: 14 + 5. C C. 24 Why: Ditambah sepuluh. Misunderstanding: Beda salah dihitung CDK-BEDD D D. 15 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDD Answer key wrong? · Question 5 of 5 Question history (2 versions) Reviewer notes (0) Steps to publication Seven steps from upload to publication, in the order PINTAR takes them. A button appears only for someone who may take that step. Put the content together (Done) Check the content (Done) Send for review (Done) Approve the content (Done) Create the release (Done) Lock the release (Done) Publish (Done) Published NOW Published Published since 8 Dec 2026. Publishing is not making available. Students see it only once a teacher makes it available to a class. Reason for withdrawal Withdraw from circulation Findings Findings are reviewed by a second person, not by the package's author. No quality notes are waiting. Correction history 1.0.0 · 8 Dec 2026, 14.49 WIB · Open First version Approved · by Bagus Hartono 8 Dec 2026, 14.49 WIB 1.1.0 · 8 Dec 2026, 14.49 WIB · this page Koreksi kunci jawaban: Sintetis: kunci soal ini dikoreksi (dunia audit, dua sekolah). 8 Dec 2026, 14.49 WIB · by Dina Lestari Approved · by Bagus Hartono 8 Dec 2026, 14.49 WIB Correct this package Correct th",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5678
+    },
+    {
+      "id": "DS-ds.a.admin-asal",
+      "judul": "ds.a.admin opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-ds-ds-a-admin-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/e1699d4f-b3ad-40bb-8ec3-bcfb0dc7ac73",
+        "words_halaman": "Skip to content PINTAR Collapse navigation SMP Sintetis Rajawali Configuration Intake Account activation Studio Report a problem ID EN Signed in as Rudi Hartanto Sign out PINTAR This page is not available to your account yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Home Signed in as Rudi Hartanto Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6721
+    },
+    {
+      "id": "DS-ds.a.admin-koreksi",
+      "judul": "ds.a.admin opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-ds-ds-a-admin-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/838ba4ba-686e-413b-8d8e-94022c85c97b",
+        "words_halaman": "Skip to content PINTAR Collapse navigation SMP Sintetis Rajawali Configuration Intake Account activation Studio Report a problem ID EN Signed in as Rudi Hartanto Sign out PINTAR This page is not available to your account yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Home Signed in as Rudi Hartanto Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5537
+    },
+    {
+      "id": "DS-ds.a.kaprodi-asal",
+      "judul": "ds.a.kaprodi opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-ds-ds-a-kaprodi-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/",
+        "words_halaman": "Skip to content PINTAR Signed in as Yusuf Maulana Sign out Where would you like to go today? Hello, Yusuf Maulana. I teach · SMP Sintetis Rajawali I lead part of the school · SMP Sintetis Rajawali",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4292
+    },
+    {
+      "id": "DS-ds.a.kaprodi-koreksi",
+      "judul": "ds.a.kaprodi opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-ds-ds-a-kaprodi-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/",
+        "words_halaman": "Skip to content PINTAR Signed in as Yusuf Maulana Sign out Where would you like to go today? Hello, Yusuf Maulana. I teach · SMP Sintetis Rajawali I lead part of the school · SMP Sintetis Rajawali",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4577
+    },
+    {
+      "id": "DS-ds.a.murid1-asal",
+      "judul": "ds.a.murid1 opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-ds-ds-a-murid1-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/e1699d4f-b3ad-40bb-8ec3-bcfb0dc7ac73",
+        "words_halaman": "Skip to content PINTAR This page is for content staff. Your account does not have access to the Studio yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Go to the start page My account Not your account? Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 18332
+    },
+    {
+      "id": "DS-ds.a.murid1-koreksi",
+      "judul": "ds.a.murid1 opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-ds-ds-a-murid1-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/838ba4ba-686e-413b-8d8e-94022c85c97b",
+        "words_halaman": "Skip to content PINTAR This page is for content staff. Your account does not have access to the Studio yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Go to the start page My account Not your account? Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4880
+    },
+    {
+      "id": "DS-ds.b.admin-asal",
+      "judul": "ds.b.admin opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-ds-ds-b-admin-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/e1699d4f-b3ad-40bb-8ec3-bcfb0dc7ac73",
+        "words_halaman": "Skip to content PINTAR Collapse navigation SMP Sintetis Merpati Configuration Intake Account activation Studio Report a problem ID EN Signed in as Sri Wahyuni Sign out PINTAR This page is not available to your account yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Home Signed in as Sri Wahyuni Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6343
+    },
+    {
+      "id": "DS-ds.b.admin-koreksi",
+      "judul": "ds.b.admin opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "10-ds-ds-b-admin-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/838ba4ba-686e-413b-8d8e-94022c85c97b",
+        "words_halaman": "Skip to content PINTAR Collapse navigation SMP Sintetis Merpati Configuration Intake Account activation Studio Report a problem ID EN Signed in as Sri Wahyuni Sign out PINTAR This page is not available to your account yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Home Signed in as Sri Wahyuni Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6479
+    },
+    {
+      "id": "DS-ds.b.kaprodi-asal",
+      "judul": "ds.b.kaprodi opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "11-ds-ds-b-kaprodi-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/",
+        "words_halaman": "Skip to content PINTAR Signed in as Ani Kurniasih Sign out Where would you like to go today? Hello, Ani Kurniasih. I teach · SMP Sintetis Merpati I lead part of the school · SMP Sintetis Merpati",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4680
+    },
+    {
+      "id": "DS-ds.b.kaprodi-koreksi",
+      "judul": "ds.b.kaprodi opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-ds-ds-b-kaprodi-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/",
+        "words_halaman": "Skip to content PINTAR Signed in as Ani Kurniasih Sign out Where would you like to go today? Hello, Ani Kurniasih. I teach · SMP Sintetis Merpati I lead part of the school · SMP Sintetis Merpati",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 17098
+    },
+    {
+      "id": "DS-ds.b.murid1-asal",
+      "judul": "ds.b.murid1 opens the canonical package page (asal)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "13-ds-ds-b-murid1-asal"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/e1699d4f-b3ad-40bb-8ec3-bcfb0dc7ac73",
+        "words_halaman": "Skip to content PINTAR This page is for content staff. Your account does not have access to the Studio yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Go to the start page My account Not your account? Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 18202
+    },
+    {
+      "id": "DS-ds.b.murid1-koreksi",
+      "judul": "ds.b.murid1 opens the canonical package page (koreksi)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "14-ds-ds-b-murid1-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/paket/838ba4ba-686e-413b-8d8e-94022c85c97b",
+        "words_halaman": "Skip to content PINTAR This page is for content staff. Your account does not have access to the Studio yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Go to the start page My account Not your account? Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_kesiapan": 0,
+        "form_pindah": 0,
+        "nama_sekolah_lain": []
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5059
+    }
+  ],
+  "selesai": "2026-12-08T07:51:50.190Z",
+  "sampai_akhir": true
+}

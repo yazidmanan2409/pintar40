@@ -1,0 +1,59 @@
+EVIDENCE PACKAGE · AR-E E3a (5) no-oracle walk
+Run validity: ACCEPTED
+Product commit: 76d905a9c4f2f970cd8a02c6e00c8377d92005e6 (siap.sh --app READY: siap: disk ok (47.5G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131110000); siap: app ok (pid 12860 from /home/user/ard2, stamped 76d905a9c4f2); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/e3ads-id); READY; last migration after load 20270131110000)
+Script commit: fc024dd8cb3d3db35c5c160c88659d90afbf13e3
+Run: 2026-12-08T07:42:57.823Z to 2026-12-08T07:48:52.966Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/e3a-c: 76d905a9c4f2f970cd8a02c6e00c8377d92005e6 at the start (2026-12-08T07:42:58.763Z), 76d905a9c4f2f970cd8a02c6e00c8377d92005e6 at the end (2026-12-08T07:48:52.521Z); asked 76d905a9c4f2f970cd8a02c6e00c8377d92005e6: SAME
+Steps: 42 REACHED, 0 STOPPED. Assertions: 39 HIJAU, 0 MERAH (3 file(s) ar-e3a-ds.jsonl).
+Visible text: 42 words_* record(s) in langkah.json. Screens: 42 PNG(s).
+Stated limit: content cannot pass from one school to another (release_distributions: only a PLATFORM_CANONICAL release is distributable, OD-4), so the two schools share PINTAR's canonical chapter; the «Koreksi» section is drawn only for CAN_ASSIGN_LEARNING in the course's own institution (the canonical tenant), which cannot read the schools' assignments: on distributed content no persona is offered it, so (5) is walked as must-nots; the owner's page is recorded, not judged; class names 8A/8B exist in both schools and are not judged as another school's; a head of department (kaprodi) is sent to the role chooser «/» and never reaches /studio/paket (url_akhir records it): their must-not holds without the page
+Files:
+  ar-e3a-ds/standar-id-1280/ar-e3a-ds.jsonl
+  ar-e3a-ds/standar-id-320/ar-e3a-ds.jsonl
+  ar-e3a-ds/standar-id-390/ar-e3a-ds.jsonl
+  ar-e3a-ds/standar-id-1280/langkah.json
+  ar-e3a-ds/standar-id-320/langkah.json
+  ar-e3a-ds/standar-id-390/langkah.json
+  ar-e3a-ds/standar-id-1280/01-ds-kanon-admin-asal.png
+  ar-e3a-ds/standar-id-1280/02-ds-kanon-admin-koreksi.png
+  ar-e3a-ds/standar-id-1280/03-ds-ds-a-admin-asal.png
+  ar-e3a-ds/standar-id-1280/04-ds-ds-a-admin-koreksi.png
+  ar-e3a-ds/standar-id-1280/05-ds-ds-a-kaprodi-asal.png
+  ar-e3a-ds/standar-id-1280/06-ds-ds-a-kaprodi-koreksi.png
+  ar-e3a-ds/standar-id-1280/07-ds-ds-a-murid1-asal.png
+  ar-e3a-ds/standar-id-1280/08-ds-ds-a-murid1-koreksi.png
+  ar-e3a-ds/standar-id-1280/09-ds-ds-b-admin-asal.png
+  ar-e3a-ds/standar-id-1280/10-ds-ds-b-admin-koreksi.png
+  ar-e3a-ds/standar-id-1280/11-ds-ds-b-kaprodi-asal.png
+  ar-e3a-ds/standar-id-1280/12-ds-ds-b-kaprodi-koreksi.png
+  ar-e3a-ds/standar-id-1280/13-ds-ds-b-murid1-asal.png
+  ar-e3a-ds/standar-id-1280/14-ds-ds-b-murid1-koreksi.png
+  ar-e3a-ds/standar-id-320/01-ds-kanon-admin-asal.png
+  ar-e3a-ds/standar-id-320/02-ds-kanon-admin-koreksi.png
+  ar-e3a-ds/standar-id-320/03-ds-ds-a-admin-asal.png
+  ar-e3a-ds/standar-id-320/04-ds-ds-a-admin-koreksi.png
+  ar-e3a-ds/standar-id-320/05-ds-ds-a-kaprodi-asal.png
+  ar-e3a-ds/standar-id-320/06-ds-ds-a-kaprodi-koreksi.png
+  ar-e3a-ds/standar-id-320/07-ds-ds-a-murid1-asal.png
+  ar-e3a-ds/standar-id-320/08-ds-ds-a-murid1-koreksi.png
+  ar-e3a-ds/standar-id-320/09-ds-ds-b-admin-asal.png
+  ar-e3a-ds/standar-id-320/10-ds-ds-b-admin-koreksi.png
+  ar-e3a-ds/standar-id-320/11-ds-ds-b-kaprodi-asal.png
+  ar-e3a-ds/standar-id-320/12-ds-ds-b-kaprodi-koreksi.png
+  ar-e3a-ds/standar-id-320/13-ds-ds-b-murid1-asal.png
+  ar-e3a-ds/standar-id-320/14-ds-ds-b-murid1-koreksi.png
+  ar-e3a-ds/standar-id-390/01-ds-kanon-admin-asal.png
+  ar-e3a-ds/standar-id-390/02-ds-kanon-admin-koreksi.png
+  ar-e3a-ds/standar-id-390/03-ds-ds-a-admin-asal.png
+  ar-e3a-ds/standar-id-390/04-ds-ds-a-admin-koreksi.png
+  ar-e3a-ds/standar-id-390/05-ds-ds-a-kaprodi-asal.png
+  ar-e3a-ds/standar-id-390/06-ds-ds-a-kaprodi-koreksi.png
+  ar-e3a-ds/standar-id-390/07-ds-ds-a-murid1-asal.png
+  ar-e3a-ds/standar-id-390/08-ds-ds-a-murid1-koreksi.png
+  ar-e3a-ds/standar-id-390/09-ds-ds-b-admin-asal.png
+  ar-e3a-ds/standar-id-390/10-ds-ds-b-admin-koreksi.png
+  ar-e3a-ds/standar-id-390/11-ds-ds-b-kaprodi-asal.png
+  ar-e3a-ds/standar-id-390/12-ds-ds-b-kaprodi-koreksi.png
+  ar-e3a-ds/standar-id-390/13-ds-ds-b-murid1-asal.png
+  ar-e3a-ds/standar-id-390/14-ds-ds-b-murid1-koreksi.png
