@@ -1,0 +1,17 @@
+EVIDENCE PACKAGE · KC1 walk
+Run validity: FAILED (3 assertion(s) MERAH)
+Product commit: 130766d5d51a03f8864ef5e542a0bc60326ffdd2 (siap.sh --app READY: siap: disk ok (47.7G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270130110000); siap: app ok (pid 4879 from /home/user/ard2, stamped 130766d5d51a); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/kc-id); READY; last migration after load 20270130110000)
+Script commit: 7b6a46d339461c94ba82395a2674af9a7b729737
+Run: 2026-12-08T00:39:52.995Z to 2026-12-08T00:41:09.977Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: main: 130766d5d51a03f8864ef5e542a0bc60326ffdd2 at the start (2026-12-08T00:39:54.020Z), 130766d5d51a03f8864ef5e542a0bc60326ffdd2 at the end (2026-12-08T00:41:09.548Z); asked 130766d5d51a03f8864ef5e542a0bc60326ffdd2: SAME
+Steps: 3 REACHED, 0 STOPPED. Assertions: 8 HIJAU, 3 MERAH (1 file(s) ar-kc1.jsonl).
+Visible text: 4 words_* record(s) in langkah.json. Screens: 4 PNG(s).
+Stated limit: one school (the bootstrap tenant); fixture kc1-kisi on top of ard2-kisi; one correction, two classes (one started, one not); placement is read from the database (assignment release, sittings per release): the screens show no release; the screen checks assert one chapter figure and no mixed or too-few words; scoring is asserted as «recalculated under the corrected key» (a superseding result exists), not recomputed independently; KC1 does not touch scoring; a class started only in part (some learners, not all) is not in the world: KC1's definition of «started» is the assignment's, read from Second Eye's change; the placement plant (ns) swaps the value read; the screen plants (bl, fg) are DOM changes in this browser; none belongs to an evidence run
+Files:
+  ar-kc1/standar-id-1280/ar-kc1.jsonl
+  ar-kc1/standar-id-1280/langkah.json
+  ar-kc1/standar-id-1280/01-k1a-bukti.png
+  ar-kc1/standar-id-1280/02-k1a-ringkasan.png
+  ar-kc1/standar-id-1280/03-k1b-bukti.png
+  ar-kc1/standar-id-1280/04-k1b-ringkasan.png

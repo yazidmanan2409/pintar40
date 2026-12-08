@@ -1,0 +1,11 @@
+{"id":"K1-started-stays","titik":"database: 8K1's assignment","hasil":"MERAH","assignment_on":"6bf331ad-a799-49cb-8d88-46417c4a495d","original":"eed0fbf5-67c1-44c0-b524-e15d1ed40f66","correction":"6bf331ad-a799-49cb-8d88-46417c4a495d","waktu":"2026-12-08T00:40:53.469Z"}
+{"id":"K1-notstarted-moves","titik":"database: 8K2's assignment","hasil":"HIJAU","assignment_on":"6bf331ad-a799-49cb-8d88-46417c4a495d","correction":"6bf331ad-a799-49cb-8d88-46417c4a495d","waktu":"2026-12-08T00:40:53.470Z"}
+{"id":"K1-sesi-started","titik":"database: 8K1's sittings","hasil":"MERAH","dibaca":"6:6bf331ad-a799-49cb-8d88-46417c4a495d,eed0fbf5-67c1-44c0-b524-e15d1ed40f66","diharap":"6 learners, only eed0fbf5-67c1-44c0-b524-e15d1ed40f66","waktu":"2026-12-08T00:40:53.470Z"}
+{"id":"K1-sesi-notstarted","titik":"database: 8K2's sittings","hasil":"HIJAU","dibaca":"6:6bf331ad-a799-49cb-8d88-46417c4a495d","diharap":"6 learners, only 6bf331ad-a799-49cb-8d88-46417c4a495d","waktu":"2026-12-08T00:40:53.470Z"}
+{"id":"K1-skor","titik":"database: 8K1's results","hasil":"HIJAU","sittings_recalculated":"5","waktu":"2026-12-08T00:40:53.470Z"}
+{"id":"L-K1A-bukti","titik":"/mengajar/b906a337-4df8-4e18-b9a9-45840004e4e6/bukti","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-08T00:40:59.520Z"}
+{"id":"L-K1A-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-08T00:41:01.384Z"}
+{"id":"K1-layar-8k1","titik":"8k1 bukti + ringkasan","hasil":"MERAH","pemahaman":null,"lap":null,"banyak_bukti":0,"banyak_lap":0,"kurang":"Sudah 6 murid mengerjakan","waktu":"2026-12-08T00:41:01.384Z"}
+{"id":"L-K1B-bukti","titik":"/mengajar/54f9adcc-f654-48a1-bc09-b2fadb79851e/bukti","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-08T00:41:07.670Z"}
+{"id":"L-K1B-ringkasan","titik":"/edukator/ringkasan","hasil":"HIJAU","viewport":1280,"dokumen":1280,"tubuh":1280,"waktu":"2026-12-08T00:41:09.457Z"}
+{"id":"K1-layar-8k2","titik":"8k2 bukti + ringkasan","hasil":"HIJAU","pemahaman":"Pemahaman 100%","lap":"Pemahaman kelas: 100%","banyak_bukti":0,"banyak_lap":0,"kurang":null,"waktu":"2026-12-08T00:41:09.457Z"}
