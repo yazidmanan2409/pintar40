@@ -2511,3 +2511,13 @@ Full pace resumes on the owner's morning.
 
 - **Daisy:** the refusal words are right as an offered-state line. The line is visible and sits next to its control, but it is not tied to the control for a screen reader: no id, no aria-describedby, and a disabled control is not focusable. She did not hold E3a.
 - **Placement (Bob):** one shared helper. The cause line gets an id, the control gets aria-describedby, and a control that must stay keyboard-reachable uses aria-disabled. It is built once in E4b1, with a component test and a plant, reused in E4b2–E4b4 and E4c, and retrofitted to E3a's «Koreksi» row in the same batch (same root cause).
+
+### 8 Dec 08:04Z: E3a item (5) accepted; two defects placed (KC2, E3b)
+
+- **Sharon:** Z-UX's two-school no-oracle walk on 76d905a9 is ACCEPTED (a7105ec1). E3a owes nothing more apart from her S8 after main ci.
+- **KC2 (new small batch, after E2a; one root cause; fail-closed, not security):** a department-scoped head of department lands on «/» and never reaches /studio/tinjau/kunci/[koreksi], although the database grants CAN_REVIEW.
+  - The suspected cause: konteks.ts melayani('/studio') builds p.kemampuan without department-scoped roles.
+  - Cost: a school whose only second person is a head of department can never confirm a key correction.
+  - Red test first.
+- **E3b (the Studio package screen):** the «Koreksi» gate (page.tsx:343) asks CAN_ASSIGN_LEARNING in the course owner's tenant, so on distributed content no school is offered the move the database allows. It predates E3a; red test first; the two-school world is its walk.
+- **Order:** E1 → E2a → KC2 → E3b → E4b series.
