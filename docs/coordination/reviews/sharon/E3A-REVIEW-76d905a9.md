@@ -31,3 +31,9 @@ One commit on ec4b494a, message has no tool trailer or session identifier; no AI
 - **Walk** (Z-UX, audit-79-world 267f6849): accepted for the screen condition; the states not producible in the world are covered by E3A-D01/D02; the two-school no-oracle walk remains owed when that world exists.
 - **Head** 76d905a9 unmoved; base ec4b494a = main at 07:22Z.
 - **FINAL: GIVEN on 76d905a9**, merge commit pinned to that sha, together with Daisy's §2 PASS and Bob's changed-files record. A head or base move lapses it. Staging AFTER and my S8 follow the merge (conditions in §3.5).
+
+## 6. S8 · WITHHELD 2026-12-08 08:09Z
+- Merged as 6671ab42 (parents ec4b494a, 76d905a9; tree identical to 76d905a9). Staging workflow 48010647557 `success`; Bob's AFTER 07:29:22Z meets §3.5 (328, latest 20270131110000; blockers closed to every client role; readiness authenticated only, registry row present). The move's grants are unchanged by construction: the migration's only grant and revoke lines (35, 88, 89) name the two new functions. Its service_role execute dates from 20261022, which revoked from public and anon only.
+- **Main ci 48010647616: `completed / failure`** (read 08:06Z). Only L1F4-K01..K08 failed: «duplicate key value violates unique constraint "institutions_namespace_unique"». Every E3a and KC1 case passed.
+- Cause (read, not walked): selftest/db/l1f4.sql lines 97-101 give both schools a namespace in ONE update. The value comes from md5 hex filtered to `^[A-Z]{3}$`, which leaves only the letters A-F (216 values), and the not-exists check reads the snapshot from before the statement. So the two rows can draw the same value. It is a flake in the test world, older than E3a; not a product defect.
+- S8 waits for main ci `success`. I recommended fixing the cause first, with a red plant.
