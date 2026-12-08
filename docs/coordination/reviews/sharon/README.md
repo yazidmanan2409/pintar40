@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| T1 #66 frozen 83a20cba (school codes distinct by construction; test-only) | **FINAL 13:00Z** (ci 48052773390 attempt 2 success 19/19, T1-D01 and L1F4 PASS; attempt 1 runner port clash; journeys 48053046741 on 83a20cba); no S8 | (this commit) | T1-FINAL-83a20cba.md |
 | E1 #65 frozen 9b3491a3 (the not-passed end says what is true; words only) | **FINAL 10:51Z** (ci 48035675210 success 19/19, journeys 48036170876 on 9b3491a3, Z-UX walk 27/27); no migration, no S8 | (this commit) | E1-FINAL-9b3491a3.md |
 | PR #57 re-confirmation on 18e9d44f (update-branch, merge-only delta = main) | FINAL re-confirmed 10:27Z (ci 48030400841 success 19/19); owner's merge | (this commit) | PR57-CLAUDE-MD-NO-AI-TRAILERS-e1a21727.md |
 | E3a frozen sha 76d905a9 (the release move says why not before it is pressed) | **FINAL 07:23Z** (ci 48004705358 success, journeys 48002082496 on 76d905a9, walk accepted); with Daisy §2; **S8 CLOSED ON STAGING 08:38Z** (main ci attempt 2 success; T1 fixes the L1F4 flake) | (this commit) | E3A-REVIEW-76d905a9.md |
