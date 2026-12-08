@@ -1,0 +1,20 @@
+SAMPAI       ar-kc1-kata 1280 C1   the CONFIRMATION step: a pending correction proposed by the second admin, read by the confirming admin (two started classes)
+SAMPAI       ar-kc1-kata 1280 C2   the result with ONE skipped assignment (8K1), 5 results recalculated
+SAMPAI       ar-kc1-kata 1280 C3   the result with SEVERAL skipped assignments (8M1, 8M2, 8M3), 1 recalculated, 1 class moved
+SAMPAI       ar-kc1-kata 1280 C3b  the result with SEVERAL skipped and NO result recalculated (8O1, 8O2)
+SAMPAI       ar-kc1-kata 1280 C5   the result with NONE skipped (nobody started): the line absent
+SAMPAI       ar-kc1-kata 1280 C4   the school notice on /konfigurasi as the school admin (all notices of the one school: with recalculated results, with only skipped classes, with none skipped)
+SAMPAI       ar-kc1-kata 390 C1   the CONFIRMATION step: a pending correction proposed by the second admin, read by the confirming admin (two started classes)
+SAMPAI       ar-kc1-kata 390 C2   the result with ONE skipped assignment (8K1), 5 results recalculated
+SAMPAI       ar-kc1-kata 390 C3   the result with SEVERAL skipped assignments (8M1, 8M2, 8M3), 1 recalculated, 1 class moved
+SAMPAI       ar-kc1-kata 390 C3b  the result with SEVERAL skipped and NO result recalculated (8O1, 8O2)
+SAMPAI       ar-kc1-kata 390 C5   the result with NONE skipped (nobody started): the line absent
+SAMPAI       ar-kc1-kata 390 C4   the school notice on /konfigurasi as the school admin (all notices of the one school: with recalculated results, with only skipped classes, with none skipped)
+SAMPAI       ar-kc1-kata 320 C1   the CONFIRMATION step: a pending correction proposed by the second admin, read by the confirming admin (two started classes)
+SAMPAI       ar-kc1-kata 320 C2   the result with ONE skipped assignment (8K1), 5 results recalculated
+SAMPAI       ar-kc1-kata 320 C3   the result with SEVERAL skipped assignments (8M1, 8M2, 8M3), 1 recalculated, 1 class moved
+SAMPAI       ar-kc1-kata 320 C3b  the result with SEVERAL skipped and NO result recalculated (8O1, 8O2)
+SAMPAI       ar-kc1-kata 320 C5   the result with NONE skipped (nobody started): the line absent
+SAMPAI       ar-kc1-kata 320 C4   the school notice on /konfigurasi as the school admin (all notices of the one school: with recalculated results, with only skipped classes, with none skipped)
+ar-kc1-kata: 0 red assertion(s)
+KC1 captures: ACCEPTED

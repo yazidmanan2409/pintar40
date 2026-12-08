@@ -1,0 +1,14 @@
+{"id":"C1-halaman","titik":"/studio/tinjau/kunci/a2bb3bb0-ba91-4a6a-9482-48e3c77245b9","hasil":"HIJAU","panjang":1126,"waktu":"2026-12-08T05:23:33.702Z"}
+{"id":"C1-tombol-konfirmasi","titik":"/studio/tinjau/kunci/a2bb3bb0-ba91-4a6a-9482-48e3c77245b9","hasil":"HIJAU","tombol_ada":true,"waktu":"2026-12-08T05:23:33.704Z"}
+{"id":"C1-kalimat-kelas-mulai","titik":"dialog konfirmasi","hasil":"HIJAU","dialog":"Konfirmasi perbaikan Hasil 1 sesi dihitung ulang. Hasil asli tetap tersimpan. Kelas yang muridnya sudah mulai mengerjakan tes ini tetap mengerjakan tes yang sama, dan hasilnya tetap dinilai dengan kunci yang diperbaiki. Hanya kelas yang belum mulai yang berpindah ke terbitan yang diperbaiki. Batal Konfirmasi perbaikan","waktu":"2026-12-08T05:23:34.599Z"}
+{"id":"L-C1","titik":"/studio/tinjau/kunci/a2bb3bb0-ba91-4a6a-9482-48e3c77245b9","hasil":"HIJAU","viewport":320,"dokumen":320,"tubuh":320,"waktu":"2026-12-08T05:23:34.607Z"}
+{"id":"C2-halaman","titik":"/studio/tinjau/kunci/32bef45c-7516-4644-9f53-fa4310a4e0a3","hasil":"HIJAU","panjang":1059,"waktu":"2026-12-08T05:23:39.079Z"}
+{"id":"L-C2","titik":"/studio/tinjau/kunci/32bef45c-7516-4644-9f53-fa4310a4e0a3","hasil":"HIJAU","viewport":320,"dokumen":320,"tubuh":320,"waktu":"2026-12-08T05:23:39.081Z"}
+{"id":"C3-halaman","titik":"/studio/tinjau/kunci/6516a914-36ef-44ff-9301-71ded8496448","hasil":"HIJAU","panjang":1085,"waktu":"2026-12-08T05:23:43.276Z"}
+{"id":"L-C3","titik":"/studio/tinjau/kunci/6516a914-36ef-44ff-9301-71ded8496448","hasil":"HIJAU","viewport":320,"dokumen":320,"tubuh":320,"waktu":"2026-12-08T05:23:43.277Z"}
+{"id":"C3b-halaman","titik":"/studio/tinjau/kunci/6ed6c0cd-cce1-450c-8cc8-92301a915a98","hasil":"HIJAU","panjang":978,"waktu":"2026-12-08T05:23:47.493Z"}
+{"id":"L-C3b","titik":"/studio/tinjau/kunci/6ed6c0cd-cce1-450c-8cc8-92301a915a98","hasil":"HIJAU","viewport":320,"dokumen":320,"tubuh":320,"waktu":"2026-12-08T05:23:47.494Z"}
+{"id":"C5-halaman","titik":"/studio/tinjau/kunci/7cde4253-ac6b-4564-b861-8c3975dcf1b9","hasil":"HIJAU","panjang":853,"waktu":"2026-12-08T05:23:51.876Z"}
+{"id":"L-C5","titik":"/studio/tinjau/kunci/7cde4253-ac6b-4564-b861-8c3975dcf1b9","hasil":"HIJAU","viewport":320,"dokumen":320,"tubuh":320,"waktu":"2026-12-08T05:23:51.878Z"}
+{"id":"C4-pemberitahuan-ada","titik":"/konfigurasi","hasil":"HIJAU","kalimat":"e — development and CI only) Yang menunggu Penilaian soal di Deret Bilangan Dua diperbaiki pada 8 Des 2026. Tidak ada hasil di sekolah ini yang perlu dihitung ulang. Kelas yang tetap memakai tes yang sama: 8O1 (dunia), 8O2 (dunia). Hasilnya tetap dinilai dengan kunci yang diperbaiki. Penilaian soal ","waktu":"2026-12-08T05:23:56.302Z"}
+{"id":"L-C4","titik":"/konfigurasi","hasil":"HIJAU","viewport":320,"dokumen":320,"tubuh":320,"waktu":"2026-12-08T05:23:56.303Z"}

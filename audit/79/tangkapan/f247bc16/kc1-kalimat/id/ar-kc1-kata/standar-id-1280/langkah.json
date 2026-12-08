@@ -1,0 +1,140 @@
+{
+  "perjalanan": "ar-kc1-kata",
+  "nama": "KC1 · the correction's words: preview, result (one and several skipped), school notice",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi KC1/KC2 (sintetis)"
+  ],
+  "mulai": "2026-12-08T05:22:27.350Z",
+  "langkah": [
+    {
+      "id": "C1",
+      "judul": "the CONFIRMATION step: a pending correction proposed by the second admin, read by the confirming admin (two started classes)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-c1-koreksi",
+        "02-c1-dialog-konfirmasi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C1": "Antrean Tinjauan Perbaikan kunci jawaban Deret Bilangan Satu Pertanyaan Beda barisan 2, 5, 8, 11 adalah? A. 3 B. 2 C. 5 D. 6 KUNCI SEKARANG A KUNCI YANG DIUSULKAN B ALASAN Sintetis: kunci soal ini dikoreksi (dunia audit KC1, menunggu penegasan, dua kelas sudah mulai). DIUSULKAN OLEH Rizal Hakim · 8 Des 2026, 12.21 WIB Yang terdampak Soal ini ada di 1 sesi yang sudah selesai, di 1 sekolah. Bila kunci diperbaiki: 1 hasil berubah · 0 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan. Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Kelas Murid Hasil Target Sertifikat 8N1 (dunia) Sari Dewanti 100% → 67% tercapai — Konfirmasi perbaikan Menunggu konfirmasi orang kedua · diusulkan 8 Des 2026, 12.21 WIB Konfirmasi perbaikan Alasan menolak 10 sampai 300 karakter. Dicatat dan ditunjukkan kepada pengusulnya. Tolak",
+        "words_C1_dialog": "Konfirmasi perbaikan Hasil 1 sesi dihitung ulang. Hasil asli tetap tersimpan. Kelas yang muridnya sudah mulai mengerjakan tes ini tetap mengerjakan tes yang sama, dan hasilnya tetap dinilai dengan kunci yang diperbaiki. Hanya kelas yang belum mulai yang berpindah ke terbitan yang diperbaiki. Batal Konfirmasi perbaikan",
+        "lebar_L-C1": {
+          "viewport": 1280,
+          "dokumen": 1280,
+          "tubuh": 1280
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6547
+    },
+    {
+      "id": "C2",
+      "judul": "the result with ONE skipped assignment (8K1), 5 results recalculated",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-c2-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C2": "Antrean Tinjauan Perbaikan kunci jawaban Barisan Bilangan Awal Pertanyaan Beda barisan 2, 5, 8, 11 adalah? A. 3 B. 2 C. 5 D. 6 KUNCI SEKARANG A KUNCI YANG DIUSULKAN B ALASAN Sintetis: kunci soal ini dikoreksi (dunia audit KC1). DIUSULKAN OLEH Yohana Simanjuntak · 8 Des 2026, 12.21 WIB Yang terdampak Soal ini ada di 5 sesi yang sudah selesai, di 1 sekolah. Bila kunci diperbaiki: 4 hasil berubah · 0 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan. Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Konfirmasi perbaikan Selesai. 5 hasil dihitung ulang pada 8 Des 2026, 12.21 WIB. Hasil asli dan jawaban murid tetap tersimpan. 1 penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.",
+        "lebar_L-C2": {
+          "viewport": 1280,
+          "dokumen": 1280,
+          "tubuh": 1280
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5147
+    },
+    {
+      "id": "C3",
+      "judul": "the result with SEVERAL skipped assignments (8M1, 8M2, 8M3), 1 recalculated, 1 class moved",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-c3-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C3": "Antrean Tinjauan Perbaikan kunci jawaban Barisan Bilangan Lanjut Pertanyaan Beda barisan 2, 5, 8, 11 adalah? A. 3 B. 2 C. 5 D. 6 KUNCI SEKARANG A KUNCI YANG DIUSULKAN B ALASAN Sintetis: kunci soal ini dikoreksi (dunia audit KC1, tiga kelas sudah mulai). DIUSULKAN OLEH Yohana Simanjuntak · 8 Des 2026, 12.21 WIB Yang terdampak Soal ini ada di 1 sesi yang sudah selesai, di 1 sekolah. Bila kunci diperbaiki: 1 hasil berubah · 0 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan. Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Konfirmasi perbaikan Selesai. 1 hasil dihitung ulang pada 8 Des 2026, 12.21 WIB. Hasil asli dan jawaban murid tetap tersimpan. 3 penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.",
+        "lebar_L-C3": {
+          "viewport": 1280,
+          "dokumen": 1280,
+          "tubuh": 1280
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4938
+    },
+    {
+      "id": "C3b",
+      "judul": "the result with SEVERAL skipped and NO result recalculated (8O1, 8O2)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-c3b-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C3b": "Antrean Tinjauan Perbaikan kunci jawaban Deret Bilangan Dua Pertanyaan Beda barisan 2, 5, 8, 11 adalah? A. 3 B. 2 C. 5 D. 6 KUNCI SEKARANG A KUNCI YANG DIUSULKAN B ALASAN Sintetis: kunci soal ini dikoreksi (dunia audit KC1, tidak ada hasil, dua kelas sudah mulai). DIUSULKAN OLEH Rizal Hakim · 8 Des 2026, 12.21 WIB Yang terdampak Tidak ada sesi selesai yang memakai soal ini. Perbaikan berlaku untuk pengerjaan berikutnya. Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Konfirmasi perbaikan Selesai. 0 hasil dihitung ulang pada 8 Des 2026, 12.21 WIB. Hasil asli dan jawaban murid tetap tersimpan. 2 penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.",
+        "lebar_L-C3b": {
+          "viewport": 1280,
+          "dokumen": 1280,
+          "tubuh": 1280
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5113
+    },
+    {
+      "id": "C5",
+      "judul": "the result with NONE skipped (nobody started): the line absent",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-c5-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C5": "Antrean Tinjauan Perbaikan kunci jawaban Deret Bilangan Tiga Pertanyaan Beda barisan 2, 5, 8, 11 adalah? A. 3 B. 2 C. 5 D. 6 KUNCI SEKARANG A KUNCI YANG DIUSULKAN B ALASAN Sintetis: kunci soal ini dikoreksi (dunia audit KC1, tidak ada kelas yang sudah mulai). DIUSULKAN OLEH Rizal Hakim · 8 Des 2026, 12.21 WIB Yang terdampak Tidak ada sesi selesai yang memakai soal ini. Perbaikan berlaku untuk pengerjaan berikutnya. Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Konfirmasi perbaikan Selesai. 0 hasil dihitung ulang pada 8 Des 2026, 12.21 WIB. Hasil asli dan jawaban murid tetap tersimpan.",
+        "lebar_L-C5": {
+          "viewport": 1280,
+          "dokumen": 1280,
+          "tubuh": 1280
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5538
+    },
+    {
+      "id": "C4",
+      "judul": "the school notice on /konfigurasi as the school admin (all notices of the one school: with recalculated results, with only skipped classes, with none skipped)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-c4-konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C4": "Konfigurasi Sekolah: PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Yang menunggu Penilaian soal di Deret Bilangan Dua diperbaiki pada 8 Des 2026. Tidak ada hasil di sekolah ini yang perlu dihitung ulang. Kelas yang tetap memakai tes yang sama: 8O1 (dunia), 8O2 (dunia). Hasilnya tetap dinilai dengan kunci yang diperbaiki. Penilaian soal di Barisan Bilangan Lanjut diperbaiki pada 8 Des 2026. 1 hasil di sekolah ini dihitung ulang; 0 sertifikat sedang ditinjau. Kelas yang tetap memakai tes yang sama: 8M1 (dunia), 8M2 (dunia), 8M3 (dunia). Hasilnya tetap dinilai dengan kunci yang diperbaiki. Penilaian soal di Barisan Bilangan Awal diperbaiki pada 8 Des 2026. 5 hasil di sekolah ini dihitung ulang; 0 sertifikat sedang ditinjau. Kelas yang tetap memakai tes yang sama: 8K1 (dunia). Hasilnya tetap dinilai dengan kunci yang diperbaiki. Persiapan sekolah Apa yang sudah siap di sekolah ini, dan apa yang masih perlu dikerjakan sebelum guru dan murid mulai. Sudah Kelas aktif · 23 Sudah Murid yang sudah ditempatkan di Kelas · 60 Belum Setiap Kelas punya guru Kelas yang belum punya guru: 8M1 (dunia) (TA 2026/2027 (dunia audit)), 8M2 (dunia) (TA 2026/2027 (dunia audit)), 8M3 (dunia) (TA 2026/2027 (dunia audit)), 8M4 (dunia) (TA 2026/2027 (dunia audit)), 8N1 (dunia) (TA 2026/2027 (dunia audit)), 8N2 (dunia) (TA 2026/2027 (dunia audit)), 8O1 (dunia) (TA 2026/2027 (dunia audit)), 8O2 (dunia) (TA 2026/2027 (dunia audit)), 8P1 (dunia) (TA 2026/2027 (dunia audit)) Beri peran Guru untuk Kelas itu di Peran & akses. Sekolah dan tahun ajaran Struktur sekolah Batas ketuntasan Kenaikan kelas dan kelulusan Sistem & Konfigurasi Murid Pindah kelas Perpindahan murid Staf dan akses Peran & akses Peserta pengembangan profesi Jejak audit Catatan masuk dan cetak Laporan dan templat Laporan Templat laporan Dukungan Laporan masalah Pemeliharaan dan pengumuman",
+        "kalimat_pemberitahuan": "Konfigurasi Sekolah: PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Yang menunggu Penilaian soal di Deret Bilangan Dua diperbaiki pada 8 Des 2026. Tidak ada hasil di sekolah ini yang perlu dihitung ulang. Kelas yang tetap memakai tes yang sama: 8O1 (dunia), 8O2 (dunia). Hasilnya tetap dinilai dengan kunci yang diperbaiki. Penilaian soal di Barisan Bilangan Lanjut diperbaiki pada 8 Des 2026. 1 hasil di sekolah ini dihitung ulang; 0 sertifikat sedang ditinjau. Kelas yang tetap memakai tes yang sama: 8M1 (dunia), 8M2 (dunia), 8M3 (dunia). Hasilnya tetap dinilai dengan kunci yang diperbaiki. Penilaian soal di Barisan Bilangan Awal diperbaiki pada 8 Des 2026. 5 hasil di sekolah ini dihitung ulang; 0 sertifikat sedang ditinjau. Kelas yang tetap memakai tes yang sama: 8K1 (dunia). Hasilnya tetap dinilai dengan kunc",
+        "lebar_L-C4": {
+          "viewport": 1280,
+          "dokumen": 1280,
+          "tubuh": 1280
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6148
+    }
+  ],
+  "selesai": "2026-12-08T05:23:00.783Z",
+  "sampai_akhir": true
+}

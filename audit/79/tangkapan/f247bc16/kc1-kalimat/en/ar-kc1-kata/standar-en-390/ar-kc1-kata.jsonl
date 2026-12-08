@@ -1,0 +1,14 @@
+{"id":"C1-halaman","titik":"/studio/tinjau/kunci/a2bb3bb0-ba91-4a6a-9482-48e3c77245b9","hasil":"HIJAU","panjang":1170,"waktu":"2026-12-08T05:32:47.464Z"}
+{"id":"C1-tombol-konfirmasi","titik":"/studio/tinjau/kunci/a2bb3bb0-ba91-4a6a-9482-48e3c77245b9","hasil":"HIJAU","tombol_ada":true,"waktu":"2026-12-08T05:32:47.467Z"}
+{"id":"C1-kalimat-kelas-mulai","titik":"dialog konfirmasi","hasil":"HIJAU","dialog":"Confirm the correction The results of 1 sittings are recalculated. The original results are kept. Classes whose students have already started this test keep working on the same test, and their results are still marked with the corrected key. Only classes that have not started move to the corrected release. Cancel Confirm the correction","waktu":"2026-12-08T05:32:48.359Z"}
+{"id":"L-C1","titik":"/studio/tinjau/kunci/a2bb3bb0-ba91-4a6a-9482-48e3c77245b9","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-08T05:32:48.367Z"}
+{"id":"C2-halaman","titik":"/studio/tinjau/kunci/32bef45c-7516-4644-9f53-fa4310a4e0a3","hasil":"HIJAU","panjang":1089,"waktu":"2026-12-08T05:32:52.879Z"}
+{"id":"L-C2","titik":"/studio/tinjau/kunci/32bef45c-7516-4644-9f53-fa4310a4e0a3","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-08T05:32:52.881Z"}
+{"id":"C3-halaman","titik":"/studio/tinjau/kunci/6516a914-36ef-44ff-9301-71ded8496448","hasil":"HIJAU","panjang":1119,"waktu":"2026-12-08T05:32:57.477Z"}
+{"id":"L-C3","titik":"/studio/tinjau/kunci/6516a914-36ef-44ff-9301-71ded8496448","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-08T05:32:57.479Z"}
+{"id":"C3b-halaman","titik":"/studio/tinjau/kunci/6ed6c0cd-cce1-450c-8cc8-92301a915a98","hasil":"HIJAU","panjang":996,"waktu":"2026-12-08T05:33:02.026Z"}
+{"id":"L-C3b","titik":"/studio/tinjau/kunci/6ed6c0cd-cce1-450c-8cc8-92301a915a98","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-08T05:33:02.027Z"}
+{"id":"C5-halaman","titik":"/studio/tinjau/kunci/7cde4253-ac6b-4564-b861-8c3975dcf1b9","hasil":"HIJAU","panjang":864,"waktu":"2026-12-08T05:33:06.773Z"}
+{"id":"L-C5","titik":"/studio/tinjau/kunci/7cde4253-ac6b-4564-b861-8c3975dcf1b9","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-08T05:33:06.775Z"}
+{"id":"C4-pemberitahuan-ada","titik":"/konfigurasi","hasil":"HIJAU","kalimat":" — development and CI only) Yang menunggu The marking in Deret Bilangan Dua was corrected on 8 Dec 2026. No result at this school needed recalculating. The classes that stay on the same test: 8O1 (dunia), 8O2 (dunia). Their results are still marked with the corrected key. The marking in Barisan Bila","waktu":"2026-12-08T05:33:11.631Z"}
+{"id":"L-C4","titik":"/konfigurasi","hasil":"HIJAU","viewport":390,"dokumen":390,"tubuh":390,"waktu":"2026-12-08T05:33:11.635Z"}
