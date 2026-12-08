@@ -2534,3 +2534,11 @@ Full pace resumes on the owner's morning.
   - one re-run of the failed jobs (Bob, 08:12Z), with the cause named and the fix scheduled; Sharon accepts that for S8;
   - **T1** (test-only, after E1 and before E2a): two statements, the full A–Z alphabet, a red-first plant that forces a collision, and a sweep of selftest/ for the same pattern.
 - **Order:** E1 → T1 → E2a → KC2 → E3b → E4b series.
+
+### 8 Dec 08:16Z: Owner on T1: guarantee distinct codes; the test forces the clash
+
+- **Owner:** a larger alphabet makes collisions rarer, but the fix must GUARANTEE distinct school codes. The regression test must force both schools to request the same code, so it proves the collision is handled.
+- **T1's acceptance conditions:**
+  1. sequential assignment that excludes the first school's code, or distinct by construction;
+  2. a forced-same-code test, red on the current l1f4.sql and green with the fix.
+- **Sequence confirmed:** T1 after E1, so main does not move under E1. E3a's closure waits on the approved re-run and Sharon's verdict.
