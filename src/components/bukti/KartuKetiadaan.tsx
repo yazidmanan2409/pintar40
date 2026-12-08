@@ -62,6 +62,7 @@ export function kalimatJumlah(entry: Envelope, locale: Locale = "id", persona: "
   }
   // owner decision 7 (Daisy's N2): a figure WITHHELD to protect a smaller part is not «not enough students»: its
   // learners did sit, and the sentence says so, with the minimum the small part did not reach
+  if (entry.withheld?.reason === "definitions") return null;
   if (entry.withheld?.reason === "subgroup") {
     return kalimatDilindungi(entry, jenis, locale, persona);
   }
@@ -106,8 +107,11 @@ export default function KartuKetiadaan({
   locale = "id",
   persona = "educator",
   jenis = "LEARNER",
+  tanpaKalimat = false,
 }: {
   entry: Envelope;
+  /** AR-D3: leave the «more than one test» line to the page (drawn once under a pair of figures). */
+  tanpaKalimat?: boolean;
   /** Optional: what to do while the figure is absent. */
   action?: string;
   locale?: Locale;
@@ -122,6 +126,18 @@ export default function KartuKetiadaan({
   const base = s(entry.statement_key ?? STATEMENT[variant]);
   const muncul = kunciMuncul(entry);
   const jumlah = kalimatJumlah(entry, locale, persona, jenis);
+
+  // AR-D3: a figure withheld because a chapter stands on more than one test draws its label and that one line, and
+  // nothing else about the figure (never «a part taken by few», never a count); `tanpaKalimat` leaves the line to the
+  // page, which draws it once under a pair of tiles
+  if (entry.withheld?.reason === "definitions") {
+    return (
+      <div className="pin-metric" data-banyak-tes="">
+        {entry.label_key ? <span className="pin-ml">{labelMetrik(entry, persona, locale)}</span> : null}
+        {tanpaKalimat ? null : <span className="pin-abs">{s(entry.metric_id?.startsWith("institution.") ? "laporan.sekolah.banyak_tes" : "laporan.kelas.banyak_tes")}</span>}
+      </div>
+    );
+  }
 
   return (
     <div className="pin-metric">

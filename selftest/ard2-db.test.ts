@@ -51,7 +51,7 @@ const KUNCI_KELAS = ["objective_id", "code", "competency", "title", "mean_score"
 const KUNCI_SEKOLAH = ["objective_id", "code", "competency", "title", "mean_score", "needed", "learners", "withheld"].sort();
 
 /** The world's helpers, created inside the transaction (pg_temp), so the rollback takes them too. */
-const DUNIA = `
+export const DUNIA = `
 create temp table c on commit drop as select * from selftest.wp2_school();
 create temp table w (k text primary key, v uuid) on commit drop;
 insert into w select 'd1', s.assessment_definition_id from public.assessment_sessions s where s.id = (select sess_a from c);
@@ -133,7 +133,7 @@ declare o text; s text; begin
 `;
 
 /** The unrestated function (20270111100000), created under another name inside the transaction, for byte-identity. */
-function lama(fn: string): string {
+export function lama(fn: string): string {
   const src = readFileSync(join(__dirname, "..", "supabase", "migrations", "20270111100000_a_chapter_written_in_studio_names_its_topics.sql"), "utf8");
   const awal = src.indexOf(`CREATE OR REPLACE FUNCTION public.${fn}(`);
   const akhir = src.indexOf("\nEND;", awal);
@@ -143,7 +143,7 @@ function lama(fn: string): string {
 
 type Hasil = { ok: true; v: Record<string, unknown> } | { ok: false; err: string };
 /** One world: the body builds it and ends with `select 'R|' || <jsonb>::text;`. Always rolled back. */
-function dunia(body: string, tanam?: [string, string, string][]): Hasil {
+export function dunia(body: string, tanam?: [string, string, string][]): Hasil {
   const plants = (tanam ?? []).map(([fn, a, b]) => `select pg_temp.tanam('${fn}', $a$${a}$a$, $b$${b}$b$);`).join("\n");
   try {
     const out = skrip(`begin;\n${DUNIA}\n${plants}\n${body}\nrollback;`);
@@ -159,7 +159,7 @@ type El = Record<string, unknown>;
 const el = (env: unknown, code: string): El | undefined =>
   ((env as { value?: El[] })?.value ?? []).find((e) => e.code === code);
 const kunci = (e: El | undefined) => (e ? Object.keys(e).sort().join(",") : "none");
-const j = (x: unknown) => JSON.stringify(x);
+export const j = (x: unknown) => JSON.stringify(x);
 const BARU = ["versions", "definitions", "first_final", "last_final", "test_key", "withheld"];
 const tanpaBaru = (e: El | undefined) => e && Object.fromEntries(Object.entries(e).filter(([k]) => !BARU.includes(k)));
 
@@ -184,7 +184,7 @@ const H5 = "'2026-11-05 03:00:00+00'";
 const MALAM = "'2026-11-02 23:30:00+00'"; // 06:30 in Jakarta, 3 November
 
 /** A world, then the same world with a plant: the check must pass on the first and fail on the second. */
-function denganTanaman(c: Checks, nama: string, body: string, plant: [string, string, string], cek: (v: Record<string, unknown>) => string | null) {
+export function denganTanaman(c: Checks, nama: string, body: string, plant: [string, string, string], cek: (v: Record<string, unknown>) => string | null) {
   const asli = dunia(body);
   if (!asli.ok) { c.expect(false, `${nama}: the world failed: ${asli.err}`); return; }
   const salah = cek(asli.v);

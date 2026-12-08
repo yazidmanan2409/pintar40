@@ -74,7 +74,10 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
   let n = 0;
   const huruf = () => HURUF[n++] ?? "";
 
-  const tiada = (e: Envelope) => (
+  // AR-D3: a school figure withheld because a chapter stands on more than one test draws that one line and nothing else about it
+  const tiada = (e: Envelope) => e.withheld?.reason === "definitions" ? (
+    <p className="pin-lk-arti" data-banyak-tes="">{s("laporan.sekolah.banyak_tes")}</p>
+  ) : (
     <>
       <p className="pin-lk-arti">{s(e.statement_key ?? "laporan.metrik.tidak_dikenal")}</p>
       {kalimatJumlah(e, locale, untuk) ? <p className="pin-lk-arti">{kalimatJumlah(e, locale, untuk)}</p> : null}

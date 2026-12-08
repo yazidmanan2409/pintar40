@@ -104,6 +104,8 @@ import { ardMenungguAppTests } from "./ard-menunggu-app.test";
 import { serviceRoleGrantTests } from "./service-role-grants.test";
 import { ard2DbTests } from "./ard2-db.test";
 import { ard2AppTests } from "./ard2-app.test";
+import { ard3DbTests } from "./ard3-db.test";
+import { ard3AppTests } from "./ard3-app.test";
 import { arbL134Tests } from "./arb-l134.test";
 import { preflightNotRunTests } from "./preflight-not-run.test";
 import { siapDigestTests } from "./siap-digest.test";
@@ -2295,6 +2297,8 @@ export const staticTests: SelfTest[] = [
   ...serviceRoleGrantTests,
   ...ard2DbTests,
   ...ard2AppTests,
+  ...ard3DbTests,
+  ...ard3AppTests,
   ...arbL134Tests,
   ...preflightNotRunTests,
   ...siapDigestTests,
