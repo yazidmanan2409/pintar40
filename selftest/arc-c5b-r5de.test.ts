@@ -123,8 +123,9 @@ export const arcC5bR5deTests: SelfTest[] = [
         "the home does not lead through utamaDenganTanpaPutusan(peringkat(kandidat), …) and hand its state to PanelLanjut");
       c.expect(/\) : tugas\.length > 0 && !menunggu \? \(/.test(beranda), "the home's honest end is no longer drawn only in place of the panel");
       const lanjut = kode(readFileSync(join(repoRoot, "src/app/belajar/[tugas]/lanjut/page.tsx"), "utf8"));
-      const jHabis = lanjut.indexOf('s("siklus.habis.judul")');
-      c.expect(jHabis > 0 && /habisBoleh\(adaSesuatu, target\) \? \(/.test(lanjut.slice(0, jHabis)) && (lanjut.match(/siklus\.habis\.judul/g) ?? []).length === 1,
+      // RESTATED (E1, ARE-K01): the heading is drawn through kataHabis(target) (the old words for every verdict but «not passed»)
+      const jHabis = lanjut.indexOf('s(kataHabis(target).judul as HleEvent)');
+      c.expect(jHabis > 0 && /habisBoleh\(adaSesuatu, target\) \? \(/.test(lanjut.slice(0, jHabis)) && (lanjut.match(/kataHabis\(target\)\.judul/g) ?? []).length === 1,
         "«Apa berikutnya» does not draw its honest end only under habisBoleh(adaSesuatu, target)");
       return c.verdict("a finished chapter not counted leads the home in its own words when nothing else does, with «Lihat semua langkah» alone; «Tidak ada lagi yang menunggu» is never said beside it, on the home or on «Apa berikutnya»");
     },
