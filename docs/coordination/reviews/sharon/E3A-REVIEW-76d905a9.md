@@ -1,6 +1,6 @@
 # E3a · the shared «may do / why not» read, first user Studio «Koreksi»: review of the frozen sha 76d905a9c4f2f970cd8a02c6e00c8377d92005e6 (ar79/e3a-c, one commit on main ec4b494a) · Sharon, 2026-12-08 06:55Z
 
-**Status: CONTENT MET, FINAL NOT YET GIVEN.** The PR is not yet open (a permission refusal on Bob's side, with the owner), so there is no pull_request ci to read; conditions in §3. Nothing here is quoted as a result until the API concludes.
+**Status: FINAL GIVEN 07:23Z on 76d905a9** (see §5). ~~CONTENT MET, FINAL NOT YET GIVEN.~~
 
 ## 1. Provenance and scope
 One commit on ec4b494a, message has no tool trailer or session identifier; no AI identifier in any added line; 10 files (one migration, the Studio package page, tests, plants, manifest, pins), no protected path.
@@ -24,3 +24,10 @@ One commit on ec4b494a, message has no tool trailer or session identifier; no AI
 ## 4. Observations, not conditions
 - **Calls per render:** the page asks the read once per (assignment × other published release) in one `Promise.all`; fine at today's sizes, worth a note for a school with many classes and releases.
 - **`[]` is not «may move»:** the read lists only the two actionable refusals; the move can still refuse for other reasons (policy, status), and the page draws the button as before for `[]`; the press stays the authority, as designed.
+
+## 5. FINAL · 2026-12-08 07:23Z
+- **ci** 48004705358 (pull_request, head 76d905a9): `completed / success`, all 19 jobs success incl. the strict selftest contract and verdict; read 07:22Z.
+- **Journeys** 48002082496: both jobs success; the job logs show `RELEASE_SHA: 76d905a9…` and `git -C app checkout --quiet --detach "$RELEASE_SHA"` in each (read by me 07:11Z). Its API head_sha ec4b494a is the dispatching branch, not the audited version; no journeys run on main ec4b494a exists (the earlier label was a mislabel; KC1's own run is 47983009462 on f247bc16).
+- **Walk** (Z-UX, audit-79-world 267f6849): accepted for the screen condition; the states not producible in the world are covered by E3A-D01/D02; the two-school no-oracle walk remains owed when that world exists.
+- **Head** 76d905a9 unmoved; base ec4b494a = main at 07:22Z.
+- **FINAL: GIVEN on 76d905a9**, merge commit pinned to that sha, together with Daisy's §2 PASS and Bob's changed-files record. A head or base move lapses it. Staging AFTER and my S8 follow the merge (conditions in §3.5).

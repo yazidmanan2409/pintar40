@@ -8,7 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
-| E3a frozen sha 76d905a9 (the release move says why not before it is pressed) | Content MET; FINAL pending PR ci, journeys sha line, Z-UX walk, Daisy §2, staging | (this commit) | E3A-REVIEW-76d905a9.md |
+| E3a frozen sha 76d905a9 (the release move says why not before it is pressed) | **FINAL 07:23Z** (ci 48004705358 success, journeys 48002082496 on 76d905a9, walk accepted); with Daisy §2; S8 after staging | (this commit) | E3A-REVIEW-76d905a9.md |
 | KC1 S8 staging verdict (main ec4b494a, ci 47998185467 success, staging 47998185439 success) | KC1 CLOSED on staging; production the owner's (no data written) | (this commit) | KC1-REVIEW-f247bc16.md |
 | KC1 FINAL on f247bc16 (PR #63; ci 47983012892 19/19, journeys 47983009462, Z-UX walk and sentence captures, Daisy §2 PASS) | FINAL; delegated merge under §2; staging AFTER and S8 to follow | (this commit) | KC1-REVIEW-f247bc16.md |
 | KC1 frozen sha f247bc16 (PR #63): a started class stays on its test | Content MET; FINAL pending ci 47983012892, journeys sha line, Daisy §2, Z-UX walk | (this commit) | KC1-REVIEW-f247bc16.md |
