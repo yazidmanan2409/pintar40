@@ -2481,3 +2481,13 @@ Full pace resumes on the owner's morning.
   - release_move_blockers closed to every client role;
   - release_move_readiness: authenticated true; anon, service_role and PUBLIC false.
 - **Merge waits for:** Sharon's FINAL (after the strict selftest job of ci 48004705358), Z-UX's walk and Daisy's §2.
+
+### 8 Dec 07:25Z: Owner: no click needed for database access; normal pace restored
+
+- **Owner:** the session's database tool no longer needs the owner's per-query approval. Normal pace is restored: economical mode ends, and the driver stays at 2 h.
+- **Unchanged (Bob):** this removes a click, not a rule.
+  - Bob's staging reads stay read-only and within an authorised step (step 0, BEFORE, AFTER).
+  - Staging changes only through the staging workflow from main.
+  - No write by tool to any project.
+  - Production stays the owner's, read or write, apart from an exception he grants.
+- **Effect:** the E2a staging BEFORE no longer waits on the owner.
