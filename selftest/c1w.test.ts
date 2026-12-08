@@ -1129,7 +1129,10 @@ export const c1wTests: SelfTest[] = [
          v := v || jsonb_build_object('murid', (select concat_ws('|', x ->> 'dikoreksi', coalesce(x ->> 'sertifikat_ditinjau', 'tanpa'), public.sertifikat_saya_ditinjau(${G("bs")})::text) from public.hasil_koreksi_saya(${G("bs")}) x));
          perform selftest.as_owner();`,
         langkah("antrean", "badmin", `select jsonb_array_length(x) || '|' || (x -> 0 ->> 'sertifikat' = ${S("cert")}) || '|' || (x -> 0 ->> 'boleh_putuskan') from public.tinjauan_sertifikat_antrean(${G("boot")}) x`),
-        langkah("pemberitahuan", "badmin", `select jsonb_array_length(x) || '|' || (x -> 0 ->> 'jumlah_sesi') || '|' || (x -> 0 ->> 'tinjauan_menunggu') || '|' || (x -> 0 ->> 'selesai') from public.pemberitahuan_koreksi_kunci(${G("boot")}) x`),
+        // RESTATED (KC1): the school has two notices now, the correction that recalculated its sitting and a later one that only left
+        // its started class on its test (a skips-only notice, jumlah_sesi 0); the first is read by its own sitting
+        langkah("pemberitahuan", "badmin", `select jsonb_array_length(x) || '|' || (e ->> 'jumlah_sesi') || '|' || (e ->> 'tinjauan_menunggu') || '|' || (e ->> 'selesai')
+             from public.pemberitahuan_koreksi_kunci(${G("boot")}) x, lateral jsonb_array_elements(x) e where (e ->> 'jumlah_sesi')::int > 0`),
         // who decides
         `perform set_config('c1.rv1', (select v.id::text from public.certificate_reviews v where v.certificate_id = ${G("cert")} and v.decision is null), true);`,
         langkah("putus_kadep", "bkadep", `select public.putuskan_tinjauan_sertifikat(${G("rv1")}, 'CONFIRMED', 'Hasilnya tetap di atas batas.') ->> 'ok'`),
@@ -1170,7 +1173,7 @@ export const c1wTests: SelfTest[] = [
       harap("ditinjau", "ok:DITINJAU|true|ISSUED|true", "the certificate under review (its status, payload, signature, number and token unchanged)");
       harap("ditinjau_anon", "ok:DITINJAU|true", "the public answer while under review (no reason, no score)");
       harap("antrean", "ok:1|true|true", "the issuing school's queue «Sedang ditinjau»");
-      harap("pemberitahuan", "ok:1|1|1|false", "the issuing school's notice (its own sitting and review, one waiting)");
+      harap("pemberitahuan", "ok:2|1|1|false", "the issuing school's notice (its own sitting and review, one waiting; and KC1's skips-only notice of the later correction, which left its started class on its test)");
       harap("putus_kadep", "PR190:CERT_REVIEW_NOT_ALLOWED", "a head of department (no CAN_PUBLISH) deciding");
       harap("putus_sys", "PR190:CERT_REVIEW_NOT_ALLOWED", "a platform admin deciding a school's certificate");
       harap("putus_alasan", "PR190:CERT_REVIEW_REASON_REQUIRED", "a decision without a reason");
