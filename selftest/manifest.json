@@ -8946,6 +8946,47 @@
       "proves": "AR-D3 (migration 20270130120000, Sharon's ruling of 19:07Z), red first, selftest/ard3-app.test.ts, the rendered output: /bukti's pair (PasanganBukti): a mixed-test class draws its labels and the one class line, no figure and no too-few words; a class below the minimum keeps its old words; one-test figures are as today; plant: the line removed"
     },
     {
+      "id": "KC1-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "KC1 (migration 20270131100000), red first, selftest/kc1-db.test.ts over a rolled-back C1W schema world by product calls: after a confirmed key correction the class that had started stays on its release, its definitions and its record, and the class that had not started moves; the plant that takes the started check out of koreksi_kunci_pindah is seen"
+    },
+    {
+      "id": "KC1-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "KC1 (migration 20270131100000), selftest/kc1-db.test.ts over the schema: a skipped assignment is never silent, the outcome, the audit log row and the returned result carry the count and the list (assignment, class, STARTED) for the corrected content's own school; the plant that does not write the list is seen"
+    },
+    {
+      "id": "KC1-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "KC1 (migration 20270131100000), selftest/kc1-db.test.ts over the schema and its prosrc: the release move still refuses a started assignment with the same SQLSTATE, detail and text, now by the one assignment_has_started predicate; the plant that stops the move reading it is seen"
+    },
+    {
+      "id": "KC1-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "KC1 (migration 20270131100000), selftest/kc1-db.test.ts over a rolled-back schema world: scoring is unchanged, the corrected key marks every sitting, in the skipped class (open at the correction, started after) and in the moved class (started after)"
+    },
+    {
+      "id": "KC1-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "KC1 (migration 20270131100000), selftest/kc1-db.test.ts over the schema's grants: assignment_has_started and koreksi_kunci_pindah reach no client role (anon, authenticated, service_role, PUBLIC)"
+    },
+    {
+      "id": "KC1-A01",
+      "runner": "static",
+      "proves": "KC1, selftest/kc1-app.test.ts over the copy table (src/lib/hle.ts): Daisy's three KC1 lines and the reworded school notice have exactly her Indonesian and English text, and the retired phrase is gone"
+    },
+    {
+      "id": "KC1-A02",
+      "runner": "static",
+      "proves": "KC1, selftest/kc1-app.test.ts over the source of the correction page: the confirmation line before the button, the result line only above 0, satu or banyak by the count"
+    },
+
+    {
       "id": "ARD3-D13",
       "runner": "static",
       "requires": ["db"],
