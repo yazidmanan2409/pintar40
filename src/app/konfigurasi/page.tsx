@@ -658,8 +658,9 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
   // C1w (O41-18, Daisy §C1·N2): a governed key correction that recalculated this school's results, in-app only (the email
   // of C1-R5 is not built); the line stays until the school has decided every certificate under review, and links to
   // «Sedang ditinjau». pemberitahuan_koreksi_kunci refuses anyone but the school's CAN_PUBLISH or CAN_REVIEW
+  // KC1: the school's OWN classes that had started and stayed on their test (names; never another school's)
   type Pemberitahuan = { pemberitahuan: string; paket: string | null; pada: string; jumlah_sesi: number; tinjauan_menunggu: number; selesai: boolean;
-    tinjauan_sertifikat: string[] };
+    tinjauan_sertifikat: string[]; jumlah_dilewati: number; kelas_dilewati: string[] };
   const pemberitahuan: Pemberitahuan[] = satuSekolah
     ? await supabase.rpc("pemberitahuan_koreksi_kunci", { p_institution: satuSekolah })
         .then(({ data, error }) => (error ? [] : ((data ?? []) as Pemberitahuan[]).filter((n) => !n.selesai || n.tinjauan_sertifikat.length === 0)))
@@ -673,10 +674,17 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
     { k: "kesempatan", href: "/konfigurasi/kesempatan", kunci: "kesempatan.menunggu" as HleEvent, n: nKesempatan },
     ...pemberitahuan.map((n) => ({
       k: `koreksi_kunci-${n.pemberitahuan}`, href: n.tinjauan_menunggu > 0 ? "/konfigurasi/sertifikat#ditinjau" : "",
-      kunci: "config.koreksi_kunci.pemberitahuan" as HleEvent, n: n.jumlah_sesi,
-      teks: t("config.koreksi_kunci.pemberitahuan", "staff", { locale }).replace("{paket}", n.paket ?? "—")
-        .replace("{tanggal}", tanggal(n.pada, "baca", locale, zonaPemberitahuan)).replace("{a}", format.number(n.jumlah_sesi, locale))
-        .replace("{c}", format.number(n.tinjauan_menunggu, locale)),
+      kunci: "config.koreksi_kunci.pemberitahuan" as HleEvent, n: n.jumlah_sesi + n.jumlah_dilewati,
+      // Daisy (dbaa2113): the base sentence when this school had results recalculated or certificates under review; INSTEAD of it
+      // «no result needed recalculating» when both are 0 (a school with only started classes); the classes line follows, only above 0
+      teks: [
+        (n.jumlah_sesi > 0 || n.tinjauan_menunggu > 0
+          ? t("config.koreksi_kunci.pemberitahuan", "staff", { locale }).replace("{a}", format.number(n.jumlah_sesi, locale)).replace("{c}", format.number(n.tinjauan_menunggu, locale))
+          : t("config.koreksi_kunci.pemberitahuan.tanpa_hasil", "staff", { locale }))
+          .replace("{paket}", n.paket ?? "—").replace("{tanggal}", tanggal(n.pada, "baca", locale, zonaPemberitahuan)),
+        n.jumlah_dilewati > 0 ? t(n.jumlah_dilewati === 1 ? "config.koreksi_kunci.pemberitahuan.kelas_tetap.satu" : "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak",
+          "staff", { locale }).replace("{kelas}", n.kelas_dilewati.join(", ")) : "",
+      ].filter(Boolean).join(" "),
     })),
   ].filter((m) => m.n > 0);
   const kelasAktif = struktur?.ok ? struktur.rows.filter((r) => r.level === "KELAS" && r.is_active) : [];

@@ -7,12 +7,14 @@ import { actionText, omissionText } from "../../../_intel";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import HalamanPenolakan from "@/components/HalamanPenolakan";
-import { AngkaBerdiri, BarisKesiapan, BarisLingkup, KartuKetiadaan, KeadaanHariIni, PopulasiKelas } from "@/components/bukti";
-import { nilaiMetrik, urutkanPita } from "@/lib/nilai-metrik";
+import { BarisKesiapan, BarisLingkup, KartuKetiadaan, KeadaanHariIni, PopulasiKelas } from "@/components/bukti";
+import { urutkanPita } from "@/lib/nilai-metrik";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { zonaSekolah } from "@/lib/zona-sekolah";
 import { supabaseServer } from "@/lib/supabase/server";
 import { labelMetrik } from "@/components/bukti/label";
+import PasanganBukti from "@/components/bukti/PasanganBukti";
+import { angkaBoleh, banyakTes } from "@/lib/kisi-sel";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/bukti");
 
@@ -78,26 +80,6 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
   const keliru = byId.get("class.misconceptions");
   const siap = byId.get("class.readiness_distribution");
 
-  /** The catalogue's minimum, for the `ok` envelope that does not carry one. */
-  const withMin = (e: ajar.Amplop | undefined, metric: string) =>
-    e ? ({ ...e, needed: e.needed ?? minimum[metric] } as ajar.Amplop) : undefined;
-
-  function angka(e: ajar.Amplop | undefined, metric: string, nilai: (v: number) => string) {
-    if (!e) return null;
-    if (e.status !== "ok") return <KartuKetiadaan key={metric} entry={e} locale={locale} />;
-    const v = typeof e.value === "number" ? e.value : Number(e.value);
-    if (!Number.isFinite(v)) return <KartuKetiadaan key={metric} entry={{ ...e, status: "unavailable" }} locale={locale} />;
-    return (
-      <AngkaBerdiri
-        key={metric}
-        entry={withMin(e, metric)!}
-        value={nilai(v)}
-        action={actionText(e, locale)}
-        locale={locale}
-      />
-    );
-  }
-
   const sebaran =
     siap && siap.status === "ok" && siap.value && typeof siap.value === "object"
       ? urutkanPita(Object.entries(siap.value as Record<string, number>)) // D-095: band order, not key order
@@ -107,12 +89,14 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
 
   // D-088(g), MC-4: one row per objective, named by its statement (what was learned), never by a code that two
   // chapters share; the evaluator's own order (lowest mastery first) is kept
-  type Bagian = { objective_id: string | null; code: string; competency: string; title?: string | null; mean_score: number | null; learners: number; needed?: number | null };
+  type Bagian = { objective_id: string | null; code: string; competency: string; title?: string | null; mean_score: number | null; learners: number; needed?: number | null; withheld?: string | null };
   const semuaBagian: Bagian[] =
     topik && topik.status === "ok" && Array.isArray(topik.value) ? (topik.value as Bagian[]) : [];
   // D6: a part whose own learners are under the minimum has no mean; it is counted and said, never drawn as 0
-  const bagian = semuaBagian.filter((b) => typeof b.mean_score === "number");
-  const bagianTertahan = semuaBagian.filter((b) => typeof b.mean_score !== "number");
+  const bagian = semuaBagian.filter((b) => angkaBoleh(b) !== null);
+  // AR-D2: a part withheld because more than one test stands behind it is not «fewer than {m} students»: its own line
+  const bagianBanyakTes = semuaBagian.filter((b) => banyakTes(b));
+  const bagianTertahan = semuaBagian.filter((b) => angkaBoleh(b) === null && b.withheld == null);
 
   type Keliru = { code: string; label: string; remediation: string | null; occurrences: number };
   // owner approval (9 Nov): patterns seen in fewer learners than the class minimum are no class pattern; said, never counted
@@ -168,17 +152,14 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
           <h2>{s("mengajar.bukti.simpulan")}</h2>
           {/* O1 (Daisy's N1): said once for the page, as on Ringkasan Kelas and Ringkasan Sekolah, never under each figure */}
           <p className="pin-intro" data-memutuskan="">{s("laporan.anda_memutuskan")}</p>
-          <div className="pin-grid2">
-            {/* W9: the same reading as /pimpinan's, from one rule */}
-            {angka(paham, "class.comprehension", (v) => nilaiMetrik("class.comprehension", v, locale))}
-            {angka(naik, "class.net_gain", (v) => nilaiMetrik("class.net_gain", v, locale))}
-          </div>
+          {/* W9: the same reading as /pimpinan's, from one rule; AR-D3: the pair is a component so a test renders it */}
+          <PasanganBukti paham={paham} naik={naik} minimum={minimum} locale={locale} />
 
           {/* Mastery by part: an ORDER, not a verdict. The evaluator returns a
               number per domain; sorting them is reading what it returned, and
               naming one "worth repeating" would be a threshold no contract
               carries. The catalogue's own meaning sentence does the telling. */}
-          {topik && topik.status === "ok" && bagian.length > 0 ? (
+          {topik && topik.status === "ok" && (bagian.length > 0 || bagianBanyakTes.length > 0) ? (
             <div className="pin-metric">
               <span className="pin-ml">{s("mengajar.bukti.bagian")}</span>
               <div className="pin-readiness">
@@ -193,6 +174,11 @@ export default async function Bukti({ params }: { params: Promise<{ kelas: strin
                   />
                 ))}
               </div>
+              {bagianBanyakTes.map((b) => (
+                <span key={b.objective_id ?? b.code} className="pin-ms" data-bagian-banyak-tes="">
+                  {s("mengajar.bukti.bagian_banyak_tes").replace("{nama}", b.title && b.title.trim() !== "" ? b.title : b.competency)}
+                </span>
+              ))}
               {bagianTertahan.length > 0 && typeof bagianTertahan[0].needed === "number" ? (
                 <span className="pin-ms" data-bagian-tertahan="">{s("mengajar.bukti.bagian_tertahan")
                   .replace("{n}", format.number(bagianTertahan.length, locale)).replace("{m}", format.number(Number(bagianTertahan[0].needed), locale))}</span>

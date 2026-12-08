@@ -101,7 +101,18 @@ import { arcL166IzinTests } from "./arc-l166-izin.test";
 import { arcL166KataTests } from "./arc-l166-kata.test";
 import { ardMenungguDbTests } from "./ard-menunggu-db.test";
 import { ardMenungguAppTests } from "./ard-menunggu-app.test";
+import { serviceRoleGrantTests } from "./service-role-grants.test";
+import { ard2DbTests } from "./ard2-db.test";
+import { ard2AppTests } from "./ard2-app.test";
+import { ard3DbTests } from "./ard3-db.test";
+import { ard3AppTests } from "./ard3-app.test";
+import { kc1DbTests } from "./kc1-db.test";
+import { kc1AppTests } from "./kc1-app.test";
+import { e3aDbTests } from "./e3a-db.test";
+import { e3aAppTests } from "./e3a-app.test";
 import { arbL134Tests } from "./arb-l134.test";
+import { preflightNotRunTests } from "./preflight-not-run.test";
+import { siapDigestTests } from "./siap-digest.test";
 import { arbL134LayarTests } from "./arb-l134-layar.test";
 import { arbMasukTests } from "./arb-masuk.test";
 import { arbL99Tests } from "./arb-l99.test";
@@ -2287,7 +2298,18 @@ export const staticTests: SelfTest[] = [
   ...arcL166KataTests,
   ...ardMenungguDbTests,
   ...ardMenungguAppTests,
+  ...serviceRoleGrantTests,
+  ...ard2DbTests,
+  ...ard2AppTests,
+  ...ard3DbTests,
+  ...ard3AppTests,
+  ...kc1DbTests,
+  ...kc1AppTests,
+  ...e3aDbTests,
+  ...e3aAppTests,
   ...arbL134Tests,
+  ...preflightNotRunTests,
+  ...siapDigestTests,
   ...arbL134LayarTests,
   ...arbMasukTests,
   ...arbL99Tests,
