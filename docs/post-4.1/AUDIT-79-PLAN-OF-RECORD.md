@@ -2586,3 +2586,13 @@ Full pace resumes on the owner's morning.
 - **Sharon:** on main, the PIN-recovery refusals meet the designed rule (L-78/CI-2), and every refusal already carries the reset line (L-76; L76-S01 pins it). E3b needs no product change.
 - **E3b's build is one regression test,** red-first with a plant, pinning the existing account-state property on the recovery path. The details are in Sharon's private record.
 - **For FINAL:** Z-UX's walk (ID and EN, 1280/390/320) with the line under all 8 refusals; ci and journeys on the frozen sha. No migration, so no staging step.
+
+### 8 Dec 09:41Z: PR #57 brought up to date for the owner's merge
+
+- **The owner asked Bob** to update #57, obtain Sharon's re-confirmation and the checks, and notify him. He merges it himself.
+- **update-branch, with no rewrite:** the new head is 18e9d44f (e1a21727 plus main 6671ab42).
+  - The delta from Sharon's signed head e1a21727 equals main's own changes since f0a03fd0.
+  - CLAUDE.md is unchanged (blob 872ac7c3).
+  - Against main, the PR is still the one-line change.
+  - Main does not move.
+- **Waiting on:** ci 48030400841, then Sharon's re-confirmation, then notice to the owner.
