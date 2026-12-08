@@ -1,6 +1,6 @@
 -- Ruling 79's audit world, fixture KC3-kisi (KC1 sentences for Daisy, Sharon 04:58Z / Bob 04:58Z): applied AFTER ard2-kisi, kc1-kisi and kc2-kisi. Product calls only for every correction.
 -- A SECOND school admin (kc3.admin2, the same role as w14.admin) so a correction can be proposed by one and CONFIRMED by the other, which is what shows the confirmation step with its button.
---   chapter «Deret Bilangan Satu» (8N1, 8N2: each has one learner who sat the Pemetaan Awal only = STARTED, no Uji Penguasaan): a correction proposed by admin2 and LEFT PENDING → the confirmation step
+--   chapter «Deret Bilangan Satu» (8N1, 8N2: 8N1's learner sat both tests, 8N2's only the Pemetaan Awal: both STARTED): a correction proposed by admin2 and LEFT PENDING → the confirmation step
 --   chapter «Deret Bilangan Dua»   (8O1, 8O2: the same shape): a correction proposed by admin2, confirmed by w14.admin → ZERO results to recalculate and TWO skipped classes: the school notice with ONLY skipped classes, the result with several
 --   chapter «Deret Bilangan Tiga»  (8P1: nobody has started): a correction confirmed the same way → the result with NO skipped assignment (the line absent)
 do $$ begin perform set_config('app.seed_intent', 'synthetic', true); end $$;
@@ -270,7 +270,7 @@ begin
  "simpan": "kc3.bab_f"
 }$j$::jsonb);
   perform dunia.berikan(c, 'kc3.kelas8n2', 'w14.admin', 'kc3.bab_f8n2');
-  perform dunia.duduk('kc3.n1', (c ->> 'pa')::uuid);
+  perform dunia.duduk('kc3.n1', (c ->> 'pa')::uuid); perform dunia.duduk('kc3.n1', (c ->> 'up')::uuid);   -- 8N1 has a finished Uji Penguasaan (the confirmation says how many results it recalculates); 8N2 only the Pemetaan Awal
   perform dunia.duduk('kc3.n2', (dunia.ambil('kc3.bab_f8n2')::jsonb ->> 'pa')::uuid);
   select i.id into item from public.items i join public.lessons l on l.id = i.lesson_id join public.modules mo on mo.id = l.module_id where mo.course_id = (c ->> 'kursus')::uuid and i.stem = 'Beda barisan 2, 5, 8, 11 adalah?' limit 1;
   select o.label into kb from public.item_options o where o.item_id = item and not o.is_correct order by o.label limit 1;

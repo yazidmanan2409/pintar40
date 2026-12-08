@@ -36,6 +36,18 @@ for (const lebar of LEBAR) {
       await buka(j, `/studio/tinjau/kunci/${kor}`, "main h1, main h2"); await foto(`${id.toLowerCase()}-koreksi`);
       const t = RAPI(await j.page.locator("main").first().innerText()); data(`words_${id}`, t.slice(0, 7000));
       P.nyatakan(`${id}-halaman`, `/studio/tinjau/kunci/${kor}`, t.length > 200 && /dikoreksi|corrected|kunci|key/i.test(t), { panjang: t.length });
+      if (id === "C1") {   // the confirmation step is a dialog behind the «Konfirmasi perbaikan» button: open it (never press «Ya»), read it, capture it
+        const tombol = j.page.locator("form[data-kunci-tegaskan] button").first();
+        const ada = (await tombol.count()) > 0;
+        P.nyatakan("C1-tombol-konfirmasi", `/studio/tinjau/kunci/${kor}`, ada, { tombol_ada: ada });
+        if (ada) {
+          await tombol.click(); await j.page.waitForTimeout(800);
+          const dialog = RAPI(await j.page.locator("[role=dialog], dialog[open]").first().innerText().catch(() => ""));
+          data("words_C1_dialog", dialog); await foto("c1-dialog-konfirmasi");
+          P.nyatakan("C1-kalimat-kelas-mulai", "dialog konfirmasi", /sudah mulai|already started/i.test(dialog), { dialog: dialog.slice(0, 500) });
+          await j.page.keyboard.press("Escape").catch(() => {});
+        }
+      }
       await ukurLebar(j, P, `L-${id}`, data);
       await keluar(j);
     });
