@@ -37,3 +37,9 @@ One commit on ec4b494a, message has no tool trailer or session identifier; no AI
 - **Main ci 48010647616: `completed / failure`** (read 08:06Z). Only L1F4-K01..K08 failed: «duplicate key value violates unique constraint "institutions_namespace_unique"». Every E3a and KC1 case passed.
 - Cause (read, not walked): selftest/db/l1f4.sql lines 97-101 give both schools a namespace in ONE update. The value comes from md5 hex filtered to `^[A-Z]{3}$`, which leaves only the letters A-F (216 values), and the not-exists check reads the snapshot from before the statement. So the two rows can draw the same value. It is a flake in the test world, older than E3a; not a product defect.
 - S8 waits for main ci `success`. I recommended fixing the cause first, with a red plant.
+
+## 7. S8 · E3a CLOSED ON STAGING · 2026-12-08 08:38Z
+- Main ci 48010647616 on 6671ab42, **attempt 2** (failed jobs re-run once by Bob at 08:12Z): `completed / success`, 19/19 jobs, read at 08:37Z; L1F4-K01..K08 PASS in selftest job 147309274037. Main is still 6671ab42.
+- The re-run counts as evidence only for that draw. I accept it for S8 because the cause is named (§6) and its fix is scheduled as **T1**, a test-only batch: distinct school codes guaranteed by construction, a red-first plant forcing both rows onto one code, and a sweep of selftest/ for the same pattern.
+- Staging workflow 48010647557 `success`; Bob's AFTER 07:29:22Z meets §3.5.
+- **S8: E3a CLOSED ON STAGING.** Production stays the owner's.
