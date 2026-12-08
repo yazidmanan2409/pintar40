@@ -95,10 +95,9 @@ begin
     select o.id into v_root_b from public.org_nodes o where o.institution_id = v_b and o.kind = 'INSTITUTION';
     if v_b is null or v_root_b is null then raise exception 'no second school in the fixture'; end if;
     -- each school reserves a namespace of its own here, as AUTH-A01 does (the seeded schools carry none), so it can number
-    update public.institutions i set namespace = (select x from generate_series(1, 500) g,
-                                                   lateral (select upper(substr(md5(v_tag || i.id::text || g), 1, 3)) x) q
-                                                  where x ~ '^[A-Z]{3}$' and not exists (select 1 from public.institutions t where upper(t.namespace) = q.x) limit 1)
-     where i.id in (v_a, v_b) and i.namespace is null;
+    -- one school at a time (T1): B's code is chosen after A's is written, so the two cannot be one code
+    perform selftest.kode_sekolah(v_a, v_tag || v_a::text);
+    perform selftest.kode_sekolah(v_b, v_tag || v_b::text);
     u_sys := selftest.f11_user('l1f4-sys-' || v_tag || '@local.invalid', 'SYSTEM_ADMIN', v_root_a);
     u_adm_a := selftest.f11_user('l1f4-adm-a-' || v_tag || '@local.invalid', 'INSTITUTION_ADMIN', v_root_a);
     u_adm_b := selftest.f11_user('l1f4-adm-b-' || v_tag || '@local.invalid', 'INSTITUTION_ADMIN', v_root_b);
