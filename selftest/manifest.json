@@ -8991,6 +8991,11 @@
       "runner": "static",
       "proves": "KC1, selftest/kc1-app.test.ts over the source of the correction page: the confirmation line before the button, the result line only above 0, satu or banyak by the count"
     },
+    {
+      "id": "KC1-A03",
+      "runner": "static",
+      "proves": "KC1, selftest/kc1-app.test.ts over the source of /konfigurasi: the school notice draws the classes line only above 0 with the school's own class names, keeps a notice for a school with skipped classes and no recalculated result, and draws the recalculation line only when it had results recalculated"
+    },
 
     {
       "id": "ARD3-D13",

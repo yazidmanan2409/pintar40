@@ -696,6 +696,8 @@ export type HleEvent =
   | "config.tinjau_sertifikat.ok_cabut"
   | "config.tinjau_sertifikat.dikonfirmasi"
   | "config.koreksi_kunci.pemberitahuan"
+  | "config.koreksi_kunci.pemberitahuan.kelas_tetap.satu"
+  | "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak"
   | "config.koreksi_kunci.buka"
   | "config.koreksi_kunci.audit"
   | "atur.instrumen"
@@ -2159,6 +2161,7 @@ export type HleEvent =
   | "audit.aksi.INTEGRITY_SIGNAL_REVIEWED"
   | "audit.aksi.LEARNING_ASSIGNED"
   | "audit.aksi.LEARNING_RELEASE_MOVED"
+  | "audit.aksi.LEARNING_RELEASE_LEFT"
   | "audit.aksi.QUESTION_HEALTH_REVIEWED"
   | "audit.aksi.RELEASE_CREATED"
   | "audit.aksi.RELEASE_DISTRIBUTION_GRANTED"
@@ -4820,6 +4823,8 @@ const table: Table = {
   "config.tinjau_sertifikat.ok_cabut": { default: "Sertifikat {nomor} ({nama}) dicabut.", en: "Certificate {nomor} ({nama}) is revoked." },
   "config.tinjau_sertifikat.dikonfirmasi": { default: "Dikonfirmasi setelah dihitung ulang · {alasan}", en: "Confirmed after recalculation · {alasan}" },
   "config.koreksi_kunci.pemberitahuan": { default: "Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", en: "The marking in {paket} was corrected on {tanggal}. {a} results at this school were recalculated; {c} certificates are under review." },
+  "config.koreksi_kunci.pemberitahuan.kelas_tetap.satu": { default: "Kelas yang tetap memakai tes yang sama: {kelas}. Hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "The class that stays on the same test: {kelas}. Its results are still marked with the corrected key." },
+  "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak": { default: "Kelas yang tetap memakai tes yang sama: {kelas}. Hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "The classes that stay on the same test: {kelas}. Their results are still marked with the corrected key." },
   "config.koreksi_kunci.buka": { default: "Buka «Sedang ditinjau»", en: "Open «Under review»" },
   "config.koreksi_kunci.audit": { default: "Lihat catatan audit", en: "See the audit record" },
   // A1 on the screens: the teacher's list and act panel, the schedule, the approver's queue, the learner's notices, the audit labels
@@ -7718,6 +7723,7 @@ const table: Table = {
   "audit.aksi.INTEGRITY_SIGNAL_REVIEWED": { default: "Tanda integritas ditinjau", en: "Integrity signal reviewed" },
   "audit.aksi.LEARNING_ASSIGNED": { default: "Materi disediakan untuk kelas", en: "Content made available to a class" },
   "audit.aksi.LEARNING_RELEASE_MOVED": { default: "Kelas dipindah ke terbitan materi lain", en: "Class moved to another content release" },
+  "audit.aksi.LEARNING_RELEASE_LEFT": { default: "Kelas tetap memakai tes yang sama setelah kunci jawaban diperbaiki", en: "Class stayed on the same test after an answer-key correction" },
   "audit.aksi.QUESTION_HEALTH_REVIEWED": { default: "Kesehatan soal ditinjau", en: "Question health reviewed" },
   "audit.aksi.RELEASE_CREATED": { default: "Terbitan materi dibuat", en: "Content release created" },
   "audit.aksi.RELEASE_DISTRIBUTION_GRANTED": { default: "Terbitan materi dibagikan ke sekolah", en: "Content release shared with a school" },

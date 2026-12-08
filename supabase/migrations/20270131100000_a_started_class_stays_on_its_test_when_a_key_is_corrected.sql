@@ -24,7 +24,8 @@
 --       corrected content's OWN school; the assignments of OTHER schools are ONE TOTAL in that jsonb (no per-school count, no school,
 --       no class: the same shape for one other school or ten). Each school still learns its OWN skips (Sharon, 8 Dec): its notice row
 --       (key_correction_notices.assignment_ids_dilewati, institution-scoped, append-only) and its own audit row
---       (key_correction.school_notified, carrying that school's institution_id) name them; pemberitahuan_koreksi_kunci returns the
+--       (key_correction.school_notified, and one LEARNING_RELEASE_LEFT row per skipped assignment, each carrying that school's
+--       institution_id and the reason STARTED) name them; pemberitahuan_koreksi_kunci returns the
 --       names of that school's own skipped classes to that school's own administrator only.
 --
 -- No data is written. Forward-only. Every function created or restated is revoked from the client roles by name and asserted.
@@ -119,6 +120,8 @@ $n$      if public.koreksi_kunci_pindah(la.id, v_rel, p_correction) is null then
         v_lewat_n := v_lewat_n + 1;
         select x.institution_id into v_ai from public.learning_assignments x where x.id = la.id;
         v_lewat_sekolah := jsonb_set(v_lewat_sekolah, array[v_ai::text], coalesce(v_lewat_sekolah -> v_ai::text, '[]'::jsonb) || to_jsonb(la.id));
+        perform public.audit_write('LEARNING_RELEASE_LEFT', 'learning_assignments', la.id::text, v_ai,
+          jsonb_build_object('by_key_correction', k.id, 'reason', 'STARTED', 'class', (select x.node_id from public.learning_assignments x where x.id = la.id)));
         if exists (select 1 from public.learning_assignments x where x.id = la.id and x.institution_id = k.institution_id) then
           v_lewat := v_lewat || jsonb_build_object('penugasan', la.id, 'alasan', 'STARTED',
                        'kelas', (select x.node_id from public.learning_assignments x where x.id = la.id));

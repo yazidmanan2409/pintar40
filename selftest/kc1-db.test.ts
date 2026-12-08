@@ -114,6 +114,10 @@ function dunia(tanaman: Tanam[]): string[] {
     langkah("audit_lain", "kadep", `select count(*) from public.audit_log l where l.institution_id in (${G("lain_inst")}, ${G("boot")})`),
     langkah("audit_b", null, `select count(*) || '|' || coalesce(max((l.summary ->> 'assignments_skipped')::int), -1) from public.audit_log l
          where l.action = 'key_correction.school_notified' and l.institution_id = ${G("lain_inst")} and l.target_id = ${G("k1")}::text`),
+    langkah("izin_kiri", null, `select (select count(*) from public.audit_log l where l.action = 'LEARNING_RELEASE_LEFT' and l.institution_id = ${G("lain_inst")} and l.target_id = ${S("kb_la")})
+         || '|' || (select count(*) from public.audit_log l where l.action = 'LEARNING_RELEASE_LEFT' and l.institution_id = ${G("boot")} and l.target_id = ${S("kc_la")})
+         || '|' || (select count(*) from public.audit_log l where l.action = 'LEARNING_RELEASE_LEFT' and l.institution_id = ${G("inst")} and l.target_id = ${S("p1_la")})
+         || '|' || (select count(*) from public.audit_log l where l.action = 'LEARNING_RELEASE_LEFT' and l.target_id in (${S("kb_la")}, ${S("kc_la")}) and l.institution_id = ${G("inst")})`),
     langkah("catatan_b", null, `select cardinality(n.assignment_ids_dilewati) || '|' || (n.assignment_ids_dilewati = array[${G("kb_la")}])
          from public.key_correction_notices n where n.key_correction_id = ${G("k1")} and n.institution_id = ${G("lain_inst")}`),
     // D03: the move's refusal, by the same predicate
@@ -158,6 +162,7 @@ export const kc1DbTests: SelfTest[] = [
       c.expect(m.kadep_baca_lain === "PR190:CORRECTION_NOT_ALLOWED", `the confirmer reading B's notice is refused: ${m.kadep_baca_lain}`);
       c.expect(/^(ok:0|42501:)/.test(m.audit_lain ?? ""), `a direct read of B's and C's audit rows as the confirmer returns none: ${m.audit_lain}`);
       c.expect(m.audit_b === "ok:1|1", `school B's own audit row carries B's institution and its one skipped class: ${m.audit_b}`);
+      c.expect(m.izin_kiri === "ok:1|1|1|0", `one LEARNING_RELEASE_LEFT audit row per skipped assignment, each under its own school's institution and none under another's: ${m.izin_kiri}`);
       c.expect(m.catatan_b === "ok:1|true", `school B's notice row keeps B's skipped assignment, nobody else's: ${m.catatan_b}`);
       const p = lari(c, repoRoot, "p_semua", [P_DAFTAR_SEMUA]);
       if (p) c.expect(p.fuga !== "ok:false|false|false|false|false|false", `the plant (every school's list returned to the confirmer) passes the check: it proves nothing: ${p.fuga}`);
