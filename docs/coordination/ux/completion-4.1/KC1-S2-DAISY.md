@@ -31,3 +31,11 @@ Remote head `ar79/kc1-c` SAME (`f247bc16`) at 05:10Z.
 ## Carried, not KC1's (DAFTAR-BAWA-GH.md items 14, 15)
 - **EN number agreement in existing keys:** «1 results at this school were recalculated», «1 results recalculated», «1 results change», «at 1 schools», «in 1 finished sittings». The ID is fine; the EN keys have no singular form (G3c, an EN pass).
 - **/konfigurasi box heading «Yang menunggu» is Indonesian on the English page** and differs from the register «Menunggu Anda»: hard-coded text (G2).
+
+## FINAL, 8 Dec ~05:55Z: Z-UX's sentence captures (`claude/audit-79-world` `3700d64c`, `audit/79/tangkapan/f247bc16/kc1-kalimat/`, ID and EN, 1280/390/320; dialog PNG at 320 viewed in ID and EN)
+Remote head `ar79/kc1-c` SAME (`f247bc16`) at 05:50Z. The owed capture arrived and the rest is now seen too:
+- **The confirmation dialog (opened as the second admin, never confirmed):** at 320 the dialog holds «Hasil 1 sesi dihitung ulang. Hasil asli tetap tersimpan. Kelas yang muridnya sudah mulai … Hanya kelas yang belum mulai yang berpindah ke terbitan yang diperbaiki.» in one block, both buttons («Konfirmasi perbaikan», «Batal»; «Confirm the correction», «Cancel») fully visible below it, nothing clipped, ID and EN. PASS.
+- **Result:** one skipped (C2), several (C3: 3 skipped; C3b: 2 skipped, 0 recalculated), none (C5: the line is absent). Exact. PASS.
+- **School notice:** with results (C4a), and with ONLY skipped classes (C4b: «Tidak ada hasil di sekolah ini yang perlu dihitung ulang. Kelas yang tetap memakai tes yang sama: 8O1 (dunia), 8O2 (dunia). …»), ID and EN exact; a correction with nobody started gives no notice. PASS.
+- **Cleared on Bob's ruling:** a second school's notice and the confirming school's total-only line (one school in the world; KD1-D06).
+**§2 verdict, final: PASS** on `f247bc16168f26ce6215f3225e7ea0761672e311` (words and presentation). The EN number agreement at 1 and the Indonesian «Yang menunggu» heading are carried (DAFTAR-BAWA-GH.md 14, 15); the 3px scroll stays AR-H.
