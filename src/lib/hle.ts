@@ -698,6 +698,7 @@ export type HleEvent =
   | "config.koreksi_kunci.pemberitahuan"
   | "config.koreksi_kunci.pemberitahuan.kelas_tetap.satu"
   | "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak"
+  | "config.koreksi_kunci.pemberitahuan.tanpa_hasil"
   | "config.koreksi_kunci.buka"
   | "config.koreksi_kunci.audit"
   | "atur.instrumen"
@@ -4825,6 +4826,7 @@ const table: Table = {
   "config.koreksi_kunci.pemberitahuan": { default: "Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", en: "The marking in {paket} was corrected on {tanggal}. {a} results at this school were recalculated; {c} certificates are under review." },
   "config.koreksi_kunci.pemberitahuan.kelas_tetap.satu": { default: "Kelas yang tetap memakai tes yang sama: {kelas}. Hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "The class that stays on the same test: {kelas}. Its results are still marked with the corrected key." },
   "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak": { default: "Kelas yang tetap memakai tes yang sama: {kelas}. Hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "The classes that stay on the same test: {kelas}. Their results are still marked with the corrected key." },
+  "config.koreksi_kunci.pemberitahuan.tanpa_hasil": { default: "Penilaian soal di {paket} diperbaiki pada {tanggal}. Tidak ada hasil di sekolah ini yang perlu dihitung ulang.", en: "The marking in {paket} was corrected on {tanggal}. No result at this school needed recalculating." },
   "config.koreksi_kunci.buka": { default: "Buka «Sedang ditinjau»", en: "Open «Under review»" },
   "config.koreksi_kunci.audit": { default: "Lihat catatan audit", en: "See the audit record" },
   // A1 on the screens: the teacher's list and act panel, the schedule, the approver's queue, the learner's notices, the audit labels

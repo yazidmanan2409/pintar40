@@ -675,11 +675,13 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
     ...pemberitahuan.map((n) => ({
       k: `koreksi_kunci-${n.pemberitahuan}`, href: n.tinjauan_menunggu > 0 ? "/konfigurasi/sertifikat#ditinjau" : "",
       kunci: "config.koreksi_kunci.pemberitahuan" as HleEvent, n: n.jumlah_sesi + n.jumlah_dilewati,
-      // the recalculation line only when this school had results recalculated; the classes line only when it has started classes
+      // Daisy (dbaa2113): the base sentence when this school had results recalculated or certificates under review; INSTEAD of it
+      // «no result needed recalculating» when both are 0 (a school with only started classes); the classes line follows, only above 0
       teks: [
-        n.jumlah_sesi > 0 ? t("config.koreksi_kunci.pemberitahuan", "staff", { locale }).replace("{paket}", n.paket ?? "—")
-          .replace("{tanggal}", tanggal(n.pada, "baca", locale, zonaPemberitahuan)).replace("{a}", format.number(n.jumlah_sesi, locale))
-          .replace("{c}", format.number(n.tinjauan_menunggu, locale)) : "",
+        (n.jumlah_sesi > 0 || n.tinjauan_menunggu > 0
+          ? t("config.koreksi_kunci.pemberitahuan", "staff", { locale }).replace("{a}", format.number(n.jumlah_sesi, locale)).replace("{c}", format.number(n.tinjauan_menunggu, locale))
+          : t("config.koreksi_kunci.pemberitahuan.tanpa_hasil", "staff", { locale }))
+          .replace("{paket}", n.paket ?? "—").replace("{tanggal}", tanggal(n.pada, "baca", locale, zonaPemberitahuan)),
         n.jumlah_dilewati > 0 ? t(n.jumlah_dilewati === 1 ? "config.koreksi_kunci.pemberitahuan.kelas_tetap.satu" : "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak",
           "staff", { locale }).replace("{kelas}", n.kelas_dilewati.join(", ")) : "",
       ].filter(Boolean).join(" "),
