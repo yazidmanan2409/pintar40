@@ -1,0 +1,7 @@
+{"id":"PRE-KC2-menunggu","titik":"database","hasil":"HIJAU","status":"PENDING","waktu":"2026-12-08T09:48:09.459Z"}
+{"id":"PRE-KC2-kepala","titik":"database: koreksi_penegas","hasil":"HIJAU","boleh_menegaskan":{"w14.kaprodi":true,"w18.kaprodi":true},"waktu":"2026-12-08T09:48:09.459Z"}
+{"id":"KC2-kontrol-admin","titik":"/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f","hasil":"HIJAU","url_akhir":"/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f","kendali_tegaskan":3,"waktu":"2026-12-08T09:48:14.914Z"}
+{"id":"KC2-w14.kaprodi-sampai","titik":"/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f","hasil":"HIJAU","url_akhir":"/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f","kendali_tegaskan":3,"waktu":"2026-12-08T09:48:20.908Z"}
+{"id":"KC2-w18.kaprodi-sampai","titik":"/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f","hasil":"HIJAU","url_akhir":"/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f","kendali_tegaskan":3,"waktu":"2026-12-08T09:48:26.935Z"}
+{"id":"KC2-guru-tidak","titik":"/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f","hasil":"HIJAU","url_akhir":"/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f","kendali_tegaskan":0,"waktu":"2026-12-08T09:48:32.282Z"}
+{"id":"KC2-murid-tidak","titik":"/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f","hasil":"HIJAU","url_akhir":"/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f","kendali_tegaskan":0,"waktu":"2026-12-08T09:48:37.249Z"}

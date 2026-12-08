@@ -1,0 +1,18 @@
+EVIDENCE PACKAGE · AR-KC2 check
+Run validity: ACCEPTED
+Product commit: 6671ab42b203f29f67c015c11eacb4c125e37371 (siap.sh --app READY: siap: disk ok (47.4G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131110000); siap: app ok (pid 3581 from /home/user/ard2, stamped 6671ab42b203); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/kc2-m2); READY; last migration after load -)
+Script commit: 8451236e745d91d925be3dc79804332e24781718
+Run: 2026-12-08T09:48:07.866Z to 2026-12-08T09:48:37.969Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: main: 6671ab42b203f29f67c015c11eacb4c125e37371 at the start (2026-12-08T09:48:08.962Z), 6671ab42b203f29f67c015c11eacb4c125e37371 at the end (2026-12-08T09:48:37.553Z); asked 6671ab42b203f29f67c015c11eacb4c125e37371: SAME
+Steps: 5 REACHED, 0 STOPPED. Assertions: 7 HIJAU, 0 MERAH (1 file(s) ar-kc2.jsonl).
+Visible text: 5 words_* record(s) in langkah.json. Screens: 5 PNG(s).
+Stated limit: the heads judged are those the product's own rule (koreksi_penegas) admits for the correction's school; a head it does not admit is recorded in PRE-KC2-kepala and not walked (the precondition fails only when no head is admitted); «can confirm» is read as the confirm control on the page; pressing it is not walked here (it would decide the world's one pending correction)
+Files:
+  ar-kc2/standar-id-1280/ar-kc2.jsonl
+  ar-kc2/standar-id-1280/langkah.json
+  ar-kc2/standar-id-1280/01-kc2-w14-admin.png
+  ar-kc2/standar-id-1280/02-kc2-w14-kaprodi.png
+  ar-kc2/standar-id-1280/03-kc2-w18-kaprodi.png
+  ar-kc2/standar-id-1280/04-kc2-w18-guru.png
+  ar-kc2/standar-id-1280/05-kc2-kc3-n1.png

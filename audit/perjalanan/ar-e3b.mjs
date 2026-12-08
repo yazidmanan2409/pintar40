@@ -49,6 +49,12 @@ for (const lebar of LEBAR) {
       await j.page.goto(`${APP}/studio/paket/${kursus}`); await j.page.waitForLoadState("networkidle").catch(() => {});
       await j.page.waitForFunction(() => !/Memuat halaman|Loading the page/i.test(document.body.innerText), null, { timeout: 30000 }).catch(() => {});
       await j.page.waitForTimeout(600);
+      // the purpose chooser (C4): a person with more than one pair presses one (the first), «?lanjut=» keeps the page (KC2 probe, 8 Dec)
+      const pemilih = j.page.locator("[data-pemilih=konteks] button[data-konteks]");
+      if (new URL(j.page.url()).pathname === "/" && await pemilih.count() > 0) {
+        data("url_pemilih", j.page.url().replace(APP, "")); data("pasangan_ditekan", await pemilih.first().getAttribute("data-konteks"));
+        await pemilih.first().click(); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1500);
+      }
       const s = p.slice(3, 4), L = SEKOLAH[lain(s)], admin = p.endsWith(".admin");
       if (TANAM.has("bocor")) await j.page.evaluate((id) => { const f = document.createElement("form"); f.id = `koreksi-${id}`; (document.querySelector("main") ?? document.body).appendChild(f); }, admin ? L.la8a : SEKOLAH[s].la8a);
       const teks = RAPI(await j.page.locator("body").innerText());
@@ -73,7 +79,7 @@ console.log(`ar-e3b: ${merahSemua} red assertion(s)`);
 const SAH_RUN = tulisPaket({ out: OUT_RUN, nama: "AR-E E3b check", mulai: MULAI_RUN, gerbang: GERBANG, jsonl: "ar-e3b.jsonl", batas: [
   "a NOT-STARTED class on an older release cannot arise after KC1 (the correction moves it), so each admin's own row judged is the STARTED 8A (disabled, RELEASE_MOVE_STARTED); the enabled move is not in the world",
   "a school's 8B sits on the newest release: whether it is drawn as a row is recorded (form_pindah), not judged",
-  "the head of department lands on the role chooser «/» (KC2); its must-not holds without the page",
+  "the head of department lands on the purpose chooser and presses its first pair (KC2 probe): the must-not is read on the page itself",
 ].join("; ") });
 console.log(`E3b check: ${SAH_RUN}`);
 process.exit(kodeKeluar(SAH_RUN));

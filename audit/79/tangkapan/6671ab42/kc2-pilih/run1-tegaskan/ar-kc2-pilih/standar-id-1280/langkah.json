@@ -1,0 +1,109 @@
+{
+  "perjalanan": "ar-kc2-pilih",
+  "nama": "AR-KC2 probe · the head of department through the chooser",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi KC1/KC3: satu koreksi menunggu (sintetis)"
+  ],
+  "mulai": "2026-12-08T09:44:33.197Z",
+  "langkah": [
+    {
+      "id": "KC2P-w14.kaprodi",
+      "judul": "w14.kaprodi: the landing URL, then each pair on the chooser",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-kc2p-w14-kaprodi-pemilih",
+        "02-kc2p-w14-kaprodi-0",
+        "03-kc2p-w14-kaprodi-sesudah-tegaskan",
+        "04-kc2p-w14-kaprodi-1"
+      ],
+      "amatan": [],
+      "data": {
+        "url_mendarat": "/?lanjut=%2Fstudio%2Ftinjau%2Fkunci%2Fc9de2f7e-763c-479f-a906-1879a4f4a56a",
+        "pasangan": [
+          {
+            "kunci": "MENGAJAR:ab3ede7f-d44b-436a-89e2-42c2e38b1b83",
+            "teks": "Saya mengajar · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          },
+          {
+            "kunci": "MENGELOLA:ab3ede7f-d44b-436a-89e2-42c2e38b1b83",
+            "teks": "Saya memimpin bagian sekolah · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          }
+        ],
+        "pasangan_0": {
+          "pasangan": {
+            "kunci": "MENGAJAR:ab3ede7f-d44b-436a-89e2-42c2e38b1b83",
+            "teks": "Saya mengajar · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          },
+          "url_sesudah": "/studio/tinjau/kunci/c9de2f7e-763c-479f-a906-1879a4f4a56a",
+          "kendali": 1,
+          "aktif": true
+        },
+        "tegaskan_status": "CONFIRMED",
+        "pasangan_1": {
+          "pasangan": {
+            "kunci": "MENGELOLA:ab3ede7f-d44b-436a-89e2-42c2e38b1b83",
+            "teks": "Saya memimpin bagian sekolah · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          },
+          "url_sesudah": "/studio/tinjau/kunci/c9de2f7e-763c-479f-a906-1879a4f4a56a",
+          "kendali": 0,
+          "aktif": false
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 20496
+    },
+    {
+      "id": "KC2P-w18.kaprodi",
+      "judul": "w18.kaprodi: the landing URL, then each pair on the chooser",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-kc2p-w18-kaprodi-pemilih",
+        "06-kc2p-w18-kaprodi-0",
+        "07-kc2p-w18-kaprodi-1"
+      ],
+      "amatan": [],
+      "data": {
+        "url_mendarat": "/?lanjut=%2Fstudio%2Ftinjau%2Fkunci%2Fc9de2f7e-763c-479f-a906-1879a4f4a56a",
+        "pasangan": [
+          {
+            "kunci": "MENGAJAR:ab3ede7f-d44b-436a-89e2-42c2e38b1b83",
+            "teks": "Saya mengajar · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          },
+          {
+            "kunci": "MENGELOLA:ab3ede7f-d44b-436a-89e2-42c2e38b1b83",
+            "teks": "Saya memimpin bagian sekolah · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          }
+        ],
+        "pasangan_0": {
+          "pasangan": {
+            "kunci": "MENGAJAR:ab3ede7f-d44b-436a-89e2-42c2e38b1b83",
+            "teks": "Saya mengajar · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          },
+          "url_sesudah": "/studio/tinjau/kunci/c9de2f7e-763c-479f-a906-1879a4f4a56a",
+          "kendali": 0,
+          "aktif": false
+        },
+        "pasangan_1": {
+          "pasangan": {
+            "kunci": "MENGELOLA:ab3ede7f-d44b-436a-89e2-42c2e38b1b83",
+            "teks": "Saya memimpin bagian sekolah · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          },
+          "url_sesudah": "/studio/tinjau/kunci/c9de2f7e-763c-479f-a906-1879a4f4a56a",
+          "kendali": 0,
+          "aktif": false
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 16241
+    }
+  ],
+  "selesai": "2026-12-08T09:45:09.936Z",
+  "sampai_akhir": true
+}

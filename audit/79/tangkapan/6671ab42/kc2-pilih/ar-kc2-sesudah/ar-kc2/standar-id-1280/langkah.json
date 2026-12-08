@@ -1,0 +1,106 @@
+{
+  "perjalanan": "ar-kc2",
+  "nama": "AR-KC2 · a head of department reaches the key-correction confirm",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi KC1/KC3: satu koreksi menunggu (sintetis)"
+  ],
+  "mulai": "2026-12-08T09:48:09.420Z",
+  "langkah": [
+    {
+      "id": "KC2-w14.admin",
+      "judul": "w14.admin opens /studio/tinjau/kunci/{pending correction}",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-kc2-w14-admin"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f",
+        "kendali_tegaskan": 3,
+        "words_halaman": "Langsung ke isi PINTAR Ciutkan navigasi PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Konfigurasi Pendataan Aktivasi akun Studio Laporkan masalah ID EN Masuk sebagai Yohana Simanjuntak Keluar Antrean Tinjauan Perbaikan kunci jawaban Deret Bilangan Satu Pertanyaan Beda barisan 2, 5, 8, 11 adalah? A. 3 B. 2 C. 5 D. 6 KUNCI SEKARANG A KUNCI YANG DIUSULKAN B ALASAN Sintetis: kunci soal ini dikoreksi (dunia audit KC1, menunggu penegasan, dua kelas sudah mulai). DIUSULKAN OLEH Rizal Hakim · 8 Des 2026, 16.47 WIB Yang terdampak Soal ini ada di 1 sesi yang sudah selesai, di 1 sekolah. Bila kunci diperbaiki: 1 hasil berubah · 0 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan. Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Kelas Murid Hasil Target Sertifikat 8N1 (dunia) Sari Dewanti 100% → 67% tercapai — Konfirmasi perbaikan Menunggu konfirmasi orang kedua · diusulkan 8 Des 2026, 16.47 WIB Konfirmasi perbaikan Alasan menolak 10 sampai 300 karakter. Dicatat dan ditunjukkan kepada pengusulnya. Tolak"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5718
+    },
+    {
+      "id": "KC2-w14.kaprodi",
+      "judul": "w14.kaprodi opens /studio/tinjau/kunci/{pending correction}",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-kc2-w14-kaprodi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_pemilih": "/?lanjut=%2Fstudio%2Ftinjau%2Fkunci%2Fdf7fdf8d-c38e-4d9d-ac5d-ce39b089691f",
+        "pasangan_ditekan": "MENGAJAR:e2a0fe02-e780-49c6-a7c7-513887b7baca",
+        "url_akhir": "/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f",
+        "kendali_tegaskan": 3,
+        "words_halaman": "Langsung ke isi PINTAR Ciutkan navigasi Mengajar PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Mau ke mana hari ini? Mengajar Studio Laporkan masalah ID EN Masuk sebagai Made Wirawan Keluar Antrean Tinjauan Perbaikan kunci jawaban Deret Bilangan Satu Pertanyaan Beda barisan 2, 5, 8, 11 adalah? A. 3 B. 2 C. 5 D. 6 KUNCI SEKARANG A KUNCI YANG DIUSULKAN B ALASAN Sintetis: kunci soal ini dikoreksi (dunia audit KC1, menunggu penegasan, dua kelas sudah mulai). DIUSULKAN OLEH Rizal Hakim · 8 Des 2026, 16.47 WIB Yang terdampak Soal ini ada di 1 sesi yang sudah selesai, di 1 sekolah. Bila kunci diperbaiki: 1 hasil berubah · 0 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan. Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Kelas Murid Hasil Target Sertifikat 8N1 (dunia) Sari Dewanti 100% → 67% tercapai — Konfirmasi perbaikan Menunggu konfirmasi orang kedua · diusulkan 8 Des 2026, 16.47 WIB Konfirmasi perbaikan Alasan menolak 10 sampai 300 karakter. Dicatat dan ditunjukkan kepada pengusulnya. Tolak"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5998
+    },
+    {
+      "id": "KC2-w18.kaprodi",
+      "judul": "w18.kaprodi opens /studio/tinjau/kunci/{pending correction}",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-kc2-w18-kaprodi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_pemilih": "/?lanjut=%2Fstudio%2Ftinjau%2Fkunci%2Fdf7fdf8d-c38e-4d9d-ac5d-ce39b089691f",
+        "pasangan_ditekan": "MENGAJAR:e2a0fe02-e780-49c6-a7c7-513887b7baca",
+        "url_akhir": "/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f",
+        "kendali_tegaskan": 3,
+        "words_halaman": "Langsung ke isi PINTAR Ciutkan navigasi Mengajar PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Mau ke mana hari ini? Mengajar Studio Laporkan masalah ID EN Masuk sebagai Sigit Prasetyo Keluar Antrean Tinjauan Perbaikan kunci jawaban Deret Bilangan Satu Pertanyaan Beda barisan 2, 5, 8, 11 adalah? A. 3 B. 2 C. 5 D. 6 KUNCI SEKARANG A KUNCI YANG DIUSULKAN B ALASAN Sintetis: kunci soal ini dikoreksi (dunia audit KC1, menunggu penegasan, dua kelas sudah mulai). DIUSULKAN OLEH Rizal Hakim · 8 Des 2026, 16.47 WIB Yang terdampak Soal ini ada di 1 sesi yang sudah selesai, di 1 sekolah. Bila kunci diperbaiki: 1 hasil berubah · 0 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan. Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Kelas Murid Hasil Target Sertifikat 8N1 (dunia) Sari Dewanti 100% → 67% tercapai — Konfirmasi perbaikan Menunggu konfirmasi orang kedua · diusulkan 8 Des 2026, 16.47 WIB Konfirmasi perbaikan Alasan menolak 10 sampai 300 karakter. Dicatat dan ditunjukkan kepada pengusulnya. Tolak"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6005
+    },
+    {
+      "id": "KC2-w18.guru",
+      "judul": "w18.guru opens /studio/tinjau/kunci/{pending correction}",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-kc2-w18-guru"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f",
+        "kendali_tegaskan": 0,
+        "words_halaman": "Langsung ke isi PINTAR Ciutkan navigasi Mengajar PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Mengajar Studio Laporkan masalah ID EN Masuk sebagai Ani Susilowati Keluar PINTAR Koreksi ini tidak dapat dibuka. Mungkin sudah tidak ada, atau bukan untuk Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Antrean Tinjauan Masuk sebagai Ani Susilowati Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5367
+    },
+    {
+      "id": "KC2-kc3.n1",
+      "judul": "kc3.n1 opens /studio/tinjau/kunci/{pending correction}",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-kc2-kc3-n1"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/tinjau/kunci/df7fdf8d-c38e-4d9d-ac5d-ce39b089691f",
+        "kendali_tegaskan": 0,
+        "words_halaman": "Langsung ke isi PINTAR Anda tidak memiliki akses ke Studio. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Ke halaman awal Akun saya Bukan akun Anda? Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4955
+    }
+  ],
+  "selesai": "2026-12-08T09:48:37.502Z",
+  "sampai_akhir": true
+}

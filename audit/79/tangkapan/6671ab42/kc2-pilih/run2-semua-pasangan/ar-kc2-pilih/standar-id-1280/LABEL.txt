@@ -1,0 +1,2 @@
+bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)
+keadaan fiksasi KC1/KC3: satu koreksi menunggu (sintetis)

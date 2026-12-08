@@ -1,5 +1,6 @@
 // AR-KC2 (Bob 08:09Z): a department-scoped head of department reaches the key-correction confirm, /studio/tinjau/kunci/[koreksi], and can confirm
-// (the confirm control form[data-kunci-tegaskan] is on the page). Red first on main: they land on the role chooser «/». Like AR-D2's this JUDGES
+// (the confirm control form[data-kunci-tegaskan] is on the page). A head holds two pairs: they land on the purpose chooser «/?lanjut=…» and
+// press one (the first), as a person would; probe ar-kc2-pilih.mjs showed both pairs lead to the control (09:5xZ). Like AR-D2's this JUDGES
 // (ar-kc2.jsonl). World: ard2-kisi + kc1-kisi + kc2-kisi + kc3-kisi (kc3.koreksi_menunggu: proposed by kc3.admin2, PENDING).
 //   node audit/perjalanan/ar-kc2.mjs   (AUDIT_BAHASA=en for EN; AUDIT_KC2_TANPA_MUAT=1 when the world is loaded)
 // Assertions: PRE-KC2-kepala (database: the product's own rule, koreksi_penegas, lets at least one head confirm in the correction's school;
@@ -39,6 +40,12 @@ for (const lebar of LEBAR) {
       await j.page.goto(`${APP}/studio/tinjau/kunci/${KOREKSI}`); await j.page.waitForLoadState("networkidle").catch(() => {});
       await j.page.waitForFunction(() => !/Memuat halaman|Loading the page/i.test(document.body.innerText), null, { timeout: 30000 }).catch(() => {});
       await j.page.waitForTimeout(600);
+      // the purpose chooser (C4): a person with more than one pair is asked which; «?lanjut=» keeps the page. The first pair is pressed, as a person would.
+      const pemilih = j.page.locator("[data-pemilih=konteks] button[data-konteks]");
+      if (new URL(j.page.url()).pathname === "/" && await pemilih.count() > 0) {
+        data("url_pemilih", j.page.url().replace(APP, "")); data("pasangan_ditekan", await pemilih.first().getAttribute("data-konteks"));
+        await pemilih.first().click(); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1500);
+      }
       if (TANAM.has("sampai") && (peran === "guru" || peran === "murid")) await j.page.evaluate(() => { const f = document.createElement("form"); f.setAttribute("data-kunci-tegaskan", ""); const b = document.createElement("button"); b.textContent = "Tegaskan"; f.appendChild(b); (document.querySelector("main") ?? document.body).appendChild(f); });
       const jalur = new URL(j.page.url()).pathname;
       const kendali = await j.page.locator("form[data-kunci-tegaskan] button").count();
