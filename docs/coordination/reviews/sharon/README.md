@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| E3b #68 frozen 34dbbf1c (PIN recovery: a suspended or closed person's right PIN reads as a wrong one; test-only) | **FINAL 23:48Z** (ci 48098984853 success 19/19, journeys 48183473739 on 34dbbf1c, Z-UX 24/24); no migration, no S8 | (this commit) | E3B-FINAL-34dbbf1c.md |
 | E4a receiver read: DESIGN RULING (what a receiving school may read of the owner's canonical line) | Narrow definer read `release_move_options` on E3a's pattern; NO policy widening; NO opening of the owner's package page; one candidate rule; pre-build review mine | (this commit) | E4A-RECEIVER-READ-DESIGN-RULING.md |
 | E2a #67 (0d6dc4e4, not frozen): the changed fixtures ruled; Q1, Q2, Q3, Q4 and the E4b3 exception ruled | Fixtures A, B, C (one condition), D and the seeds ACCEPTED; Q3, Q4 accepted; Q1 yes on E3a's pattern; Q2 in principle yes; FINAL waits on the frozen sha | (this commit) | E2A-FIXTURES-AND-RULINGS-0d6dc4e4.md |
 | E3b #68 34dbbf1c (PIN recovery check) and E4a #69 f08ab50a («Koreksi» gate on distributed content; Q5 ruled) | Content MET both; FINAL pending journeys (both) and Z-UX walk (E4a); no migration, no S8 | (this commit) | E3B-E4A-REVIEW-34dbbf1c-f08ab50a.md |
