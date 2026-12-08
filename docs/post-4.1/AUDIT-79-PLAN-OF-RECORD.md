@@ -2635,3 +2635,14 @@ Full pace resumes on the owner's morning.
   - Daisy §2 PASS (periksa-kata SAMA 5);
   - Sharon's content read: no finding.
   - Merge waits on ci 48035675210 and journeys 48036170876, then Sharon's FINAL.
+
+### 8 Dec 10:55Z: E1 MERGED (#65, main 3ab0e56d)
+
+- **Merge:** a merge commit at 9b3491a3 under §2, with head and base unmoved.
+- **Acceptance:**
+  - Sharon FINAL (c7f3d4bf): ci 48035675210 19/19; journeys 48036170876 on RELEASE_SHA 9b3491a3;
+  - Daisy §2 PASS (periksa-kata SAMA 5);
+  - Z-UX's walk ACCEPTED (27/27 per language).
+- **No migration,** so no staging step and no S8. E1 closes with main ci on 3ab0e56d.
+- **Observations, not conditions:** E1-kartu has no plant of its own; BELUM_CAPAI is covered by the pure function only.
+- **Next:** T1, which needs main 3ab0e56d merged in before it freezes.
