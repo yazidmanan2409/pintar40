@@ -1,6 +1,6 @@
 // KC1 · the CAPTURES for Daisy's words (Bob 8 Dec 04:18Z): the correction's preview/confirmation, its result with ONE skipped assignment and with SEVERAL, and the school notice, ID and EN at 1280/390/320.
 // Capture-only: the assertions are that each page loaded with its correction on it, plus no sideways scroll. Daisy judges the words from the PNGs and words_*.
-//   node audit/perjalanan/ar-kc1-kata.mjs     world: ard2-kisi + kc1-kisi + kc2-kisi (kc2: three started classes skipped, one moved; one correction left pending)
+//   node audit/perjalanan/ar-kc1-kata.mjs     world: ard2-kisi + kc1-kisi + kc2-kisi + kc3-kisi (kc3: a second admin; one pending, one confirmed with only skipped classes, one with none skipped)
 import { appendFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,25 +17,30 @@ try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); }
 catch (e) { console.error(e.message); process.exit(3); }
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
 let merahSemua = 0;
-if (!process.env.AUDIT_KC1K_TANPA_MUAT) muat("ard2-kisi", "kc1-kisi", "kc2-kisi");
+if (!process.env.AUDIT_KC1K_TANPA_MUAT) muat("ard2-kisi", "kc1-kisi", "kc2-kisi", "kc3-kisi");
 const D = dunia();
 const SATU = baca(`select id from public.key_corrections where reason like '%dunia audit KC1)%' and status = 'CONFIRMED' and reason not like '%tiga kelas%' order by decided_at limit 1`);
-const BANYAK = String(D["kc2.koreksi_banyak"]).replace(/"/g, ""), MENUNGGU = String(D["kc2.koreksi_menunggu"]).replace(/"/g, "");
+const BANYAK = String(D["kc2.koreksi_banyak"]).replace(/"/g, "");
 for (const lebar of LEBAR) {
   const j = await jalan({ perjalanan: "ar-kc1-kata", lebar, zona: "WIB", nama: "KC1 · the correction's words: preview, result (one and several skipped), school notice", label: ["bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)", "keadaan fiksasi KC1/KC2 (sintetis)"] });
   const P = pemeriksa(j);
-  for (const [id, kor, ket, siapa] of [["C1", MENUNGGU, "the PENDING correction (read by the school admin who proposed it; the second person who confirms cannot open Studio in this world)", "w14.admin"], ["C2", SATU, "the confirmed correction with ONE skipped assignment (8K1)", "w14.admin"], ["C3", BANYAK, "the confirmed correction with SEVERAL skipped assignments (8M1, 8M2, 8M3)", "w14.admin"]]) {
+  for (const [id, kor, ket, siapa] of [
+    ["C1", String(D["kc3.koreksi_menunggu"]).replace(/"/g, ""), "the CONFIRMATION step: a pending correction proposed by the second admin, read by the confirming admin (two started classes)", "w14.admin"],
+    ["C2", SATU, "the result with ONE skipped assignment (8K1), 5 results recalculated", "w14.admin"],
+    ["C3", BANYAK, "the result with SEVERAL skipped assignments (8M1, 8M2, 8M3), 1 recalculated, 1 class moved", "w14.admin"],
+    ["C3b", String(D["kc3.koreksi_hanya_dilewati"]).replace(/"/g, ""), "the result with SEVERAL skipped and NO result recalculated (8O1, 8O2)", "w14.admin"],
+    ["C5", String(D["kc3.koreksi_tanpa_dilewati"]).replace(/"/g, ""), "the result with NONE skipped (nobody started): the line absent", "w14.admin"]]) {
     if (process.env.AUDIT_KC1K_SAJA && !process.env.AUDIT_KC1K_SAJA.split(",").includes(id)) continue;
     await j.langkah(id, ket, async ({ foto, data }) => {
       await masuk(j, process.env.AUDIT_KC1K_SIAPA ?? siapa);
       await buka(j, `/studio/tinjau/kunci/${kor}`, "main h1, main h2"); await foto(`${id.toLowerCase()}-koreksi`);
-      const t = RAPI(await j.page.locator("main").first().innerText()); data(`words_${id}`, t.slice(0, 6000));
+      const t = RAPI(await j.page.locator("main").first().innerText()); data(`words_${id}`, t.slice(0, 7000));
       P.nyatakan(`${id}-halaman`, `/studio/tinjau/kunci/${kor}`, t.length > 200 && /dikoreksi|corrected|kunci|key/i.test(t), { panjang: t.length });
       await ukurLebar(j, P, `L-${id}`, data);
       await keluar(j);
     });
   }
-  await j.langkah("C4", "the school notice on /konfigurasi as the school admin (the school with results; one school in this world)", async ({ foto, data }) => {
+  await j.langkah("C4", "the school notice on /konfigurasi as the school admin (all notices of the one school: with recalculated results, with only skipped classes, with none skipped)", async ({ foto, data }) => {
     await masuk(j, "w14.admin");
     await buka(j, "/konfigurasi", "main h1, main h2"); await foto("c4-konfigurasi");
     const t = RAPI(await j.page.locator("main").first().innerText()); data("words_C4", t.slice(0, 8000));
