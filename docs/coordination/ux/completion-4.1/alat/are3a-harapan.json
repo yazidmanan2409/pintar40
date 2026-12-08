@@ -60,6 +60,10 @@
     "audit.aksi.LEARNING_RELEASE_LEFT": [
       "Kelas tetap memakai tes yang sama setelah kunci jawaban diperbaiki",
       "Class stayed on the same test after an answer-key correction"
+    ],
+    "config.koreksi_kunci.pemberitahuan.tanpa_hasil": [
+      "Penilaian soal di {paket} diperbaiki pada {tanggal}. Tidak ada hasil di sekolah ini yang perlu dihitung ulang.",
+      "The marking in {paket} was corrected on {tanggal}. No result at this school needed recalculating."
     ]
   }
 }
