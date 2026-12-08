@@ -1,0 +1,19 @@
+EVIDENCE PACKAGE · AR-E E1 walk
+Run validity: FAILED (3 assertion(s) MERAH)
+Product commit: 9b3491a37ca9cc5e38fa332ab5a855cc42331267 (siap.sh --app READY: siap: disk ok (47.4G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131110000); siap: app ok (pid 3946 from /home/user/ard2, stamped 9b3491a37ca9); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/e1t-lama); READY; last migration after load 20270131110000)
+Script commit: f474210d4da3c4a0d1ae0e0ffe6a7a16114d3a39
+Run: 2026-12-08T10:22:02.466Z to 2026-12-08T10:23:24.440Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: ar79/e1-b: 9b3491a37ca9cc5e38fa332ab5a855cc42331267 at the start (2026-12-08T10:22:03.683Z), 9b3491a37ca9cc5e38fa332ab5a855cc42331267 at the end (2026-12-08T10:23:23.912Z); asked 9b3491a37ca9cc5e38fa332ab5a855cc42331267: SAME
+Steps: 2 REACHED, 0 STOPPED. Assertions: 6 HIJAU, 3 MERAH (1 file(s) ar-e1.jsonl).
+Visible text: 10 words_* record(s) in langkah.json. Screens: 6 PNG(s).
+Stated limit: the words are asserted as whole strings from alat/are-harapan.json (Daisy's ARE-KATA); Daisy judges register and layout from the PNGs and the words_* records; the BELUM_CAPAI arm of condition 1 (non-certifying, below target, no offer) has no learner in the world: not walked (Daisy's coverage gap; a unit test or a named learner); the SD register («gurumu») is AR-G's and is not asserted; the world is the audit world with fixture l166-dalam-batas, reloaded at each width; Sinta's evidence here is SYNTHETIC (words only are under walk); the DOM plants (AUDIT_AR_E1_TANAM) prove each check can go red; they are never part of an evidence run
+Files:
+  ar-e1/standar-id-1280/ar-e1.jsonl
+  ar-e1/standar-id-1280/langkah.json
+  ar-e1/standar-id-1280/01-e1s-beranda-sebelum.png
+  ar-e1/standar-id-1280/02-e1s-lanjut.png
+  ar-e1/standar-id-1280/03-e1s-hasil.png
+  ar-e1/standar-id-1280/04-e1s-beranda-sesudah.png
+  ar-e1/standar-id-1280/05-e1l-lulus-lanjut.png
+  ar-e1/standar-id-1280/06-e1l-batas-lanjut.png

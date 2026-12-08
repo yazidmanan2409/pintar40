@@ -1,0 +1,9 @@
+{"id":"E1-kartu","titik":"/belajar sebelum hasil dibuka","hasil":"HIJAU","kartu_selesai_belum_lulus":2,"diharap":">= 2 (top card and chapter card)","waktu":"2026-12-08T10:21:29.088Z"}
+{"id":"E1-lanjut","titik":"/belajar/edb15de0-dc85-46ed-ad5d-fb40ca246804/lanjut","hasil":"HIJAU","judul":true,"isi":true,"heading_lama":false,"kalimat_lama":false,"waktu":"2026-12-08T10:21:30.699Z"}
+{"id":"L-E1S-lanjut","titik":"/belajar/edb15de0-dc85-46ed-ad5d-fb40ca246804/lanjut","hasil":"HIJAU","viewport":320,"dokumen":320,"tubuh":320,"waktu":"2026-12-08T10:21:30.700Z"}
+{"id":"E1-hasil","titik":"/belajar/edb15de0-dc85-46ed-ad5d-fb40ca246804/hasil","hasil":"HIJAU","kalimat_baru":true,"kalimat_lama":false,"waktu":"2026-12-08T10:21:32.322Z"}
+{"id":"L-E1S-hasil","titik":"/belajar/edb15de0-dc85-46ed-ad5d-fb40ca246804/hasil","hasil":"HIJAU","viewport":320,"dokumen":320,"tubuh":320,"waktu":"2026-12-08T10:21:32.324Z"}
+{"id":"E1b-beranda","titik":"/belajar sesudah hasil dibuka","hasil":"HIJAU","heading":true,"kalimat_baru":true,"kalimat_lama":false,"intro_lama":false,"waktu":"2026-12-08T10:21:33.988Z"}
+{"id":"L-E1S-beranda","titik":"/belajar","hasil":"HIJAU","viewport":320,"dokumen":320,"tubuh":320,"waktu":"2026-12-08T10:21:33.989Z"}
+{"id":"E1-tidak-lulus","titik":"murid lulus: /belajar, /lanjut, /hasil","hasil":"HIJAU","ditemukan":[],"waktu":"2026-12-08T10:21:42.264Z"}
+{"id":"E1-tidak-dalam-batas","titik":"murid dalam batas: /belajar, /lanjut, /hasil","hasil":"HIJAU","ditemukan":[],"tawaran_di_lanjut":true,"waktu":"2026-12-08T10:21:50.600Z"}
