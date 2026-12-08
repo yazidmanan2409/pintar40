@@ -2556,3 +2556,13 @@ Full pace resumes on the owner's morning.
   - KC2: 2 red, must-nots green.
   - E3b: 4 red, 8 must-nots green.
   - After KC1 no not-started class remains on an older release, so E3b judges each admin's own started row.
+
+### 8 Dec 08:32Z: Owner: the day-close conditions; save sessions, don't renew
+
+- **Before calling it a day:**
+  - E1, T1, E2a, KC2 and E3b are each formally accepted on staging;
+  - each member saves their session state (everything pushed; heads reported);
+  - no unattended scheduled action stays active overnight;
+  - tomorrow's starting point is clearly recorded.
+- **Sessions are saved, not renewed** («After today's experience with the two Bobs, I would preserve the team's existing operational context wherever possible»).
+- **Tomorrow:** everyone resumes under the earlier Bob and goes straight into E4. «No lengthy morning synchronisation, no fresh planning exercise and no unnecessary repetition.»
