@@ -666,6 +666,7 @@ export type HleEvent =
   | "studio.kunci.pengaju"
   | "studio.kunci.konfirmasi"
   | "studio.kunci.konfirmasi.tanya"
+  | "studio.kunci.konfirmasi.kelas_mulai"
   | "studio.kunci.konfirmasi.ya"
   | "studio.kunci.tolak"
   | "studio.kunci.tolak.alasan"
@@ -673,6 +674,8 @@ export type HleEvent =
   | "studio.kunci.ditolak"
   | "studio.kunci.orang_kedua"
   | "studio.kunci.selesai"
+  | "studio.kunci.selesai.kelas_mulai.satu"
+  | "studio.kunci.selesai.kelas_mulai.banyak"
   | "studio.kunci.terkirim"
   | "studio.kunci.tolak.ok"
   | "studio.kunci.halaman"
@@ -693,6 +696,9 @@ export type HleEvent =
   | "config.tinjau_sertifikat.ok_cabut"
   | "config.tinjau_sertifikat.dikonfirmasi"
   | "config.koreksi_kunci.pemberitahuan"
+  | "config.koreksi_kunci.pemberitahuan.kelas_tetap.satu"
+  | "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak"
+  | "config.koreksi_kunci.pemberitahuan.tanpa_hasil"
   | "config.koreksi_kunci.buka"
   | "config.koreksi_kunci.audit"
   | "atur.instrumen"
@@ -2156,6 +2162,7 @@ export type HleEvent =
   | "audit.aksi.INTEGRITY_SIGNAL_REVIEWED"
   | "audit.aksi.LEARNING_ASSIGNED"
   | "audit.aksi.LEARNING_RELEASE_MOVED"
+  | "audit.aksi.LEARNING_RELEASE_LEFT"
   | "audit.aksi.QUESTION_HEALTH_REVIEWED"
   | "audit.aksi.RELEASE_CREATED"
   | "audit.aksi.RELEASE_DISTRIBUTION_GRANTED"
@@ -4787,6 +4794,7 @@ const table: Table = {
   "studio.kunci.pengaju": { default: "Diusulkan oleh", en: "Proposed by" },
   "studio.kunci.konfirmasi": { default: "Konfirmasi perbaikan", en: "Confirm the correction" },
   "studio.kunci.konfirmasi.tanya": { default: "Hasil {n} sesi dihitung ulang. Hasil asli tetap tersimpan.", en: "The results of {n} sittings are recalculated. The original results are kept." },
+  "studio.kunci.konfirmasi.kelas_mulai": { default: "Kelas yang muridnya sudah mulai mengerjakan tes ini tetap mengerjakan tes yang sama, dan hasilnya tetap dinilai dengan kunci yang diperbaiki. Hanya kelas yang belum mulai yang berpindah ke terbitan yang diperbaiki.", en: "Classes whose students have already started this test keep working on the same test, and their results are still marked with the corrected key. Only classes that have not started move to the corrected release." },
   "studio.kunci.konfirmasi.ya": { default: "Konfirmasi perbaikan", en: "Confirm the correction" },
   "studio.kunci.tolak": { default: "Tolak", en: "Decline" },
   "studio.kunci.tolak.alasan": { default: "Alasan menolak", en: "Reason for declining" },
@@ -4794,6 +4802,8 @@ const table: Table = {
   "studio.kunci.ditolak": { default: "Perbaikan ini ditolak oleh {nama}: {alasan}", en: "This correction was declined by {nama}: {alasan}" },
   "studio.kunci.orang_kedua": { default: "Anda yang mengusulkan perbaikan ini. Orang kedua yang mengonfirmasinya.", en: "You proposed this correction. A second person confirms it." },
   "studio.kunci.selesai": { default: "Selesai. {n} hasil dihitung ulang pada {waktu}. Hasil asli dan jawaban murid tetap tersimpan.", en: "Done. {n} results recalculated at {waktu}. The original results and the students' answers are kept." },
+  "studio.kunci.selesai.kelas_mulai.satu": { default: "1 penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "1 class assignment had already started, so it stays on the same test; its results are still marked with the corrected key." },
+  "studio.kunci.selesai.kelas_mulai.banyak": { default: "{n} penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "{n} class assignments had already started, so they stay on the same test; their results are still marked with the corrected key." },
   "studio.kunci.terkirim": { default: "Perbaikan terkirim untuk dikonfirmasi orang kedua.", en: "The correction was sent for a second person to confirm." },
   "studio.kunci.tolak.ok": { default: "Perbaikan ditolak. Pengusulnya melihat alasan Anda.", en: "The correction was declined. Its proposer sees your reason." },
   "studio.kunci.halaman": { default: "Perbaikan kunci jawaban", en: "Answer-key correction" },
@@ -4813,7 +4823,10 @@ const table: Table = {
   "config.tinjau_sertifikat.ok_konfirmasi": { default: "Sertifikat {nomor} ({nama}) dikonfirmasi berlaku.", en: "Certificate {nomor} ({nama}) is confirmed valid." },
   "config.tinjau_sertifikat.ok_cabut": { default: "Sertifikat {nomor} ({nama}) dicabut.", en: "Certificate {nomor} ({nama}) is revoked." },
   "config.tinjau_sertifikat.dikonfirmasi": { default: "Dikonfirmasi setelah dihitung ulang · {alasan}", en: "Confirmed after recalculation · {alasan}" },
-  "config.koreksi_kunci.pemberitahuan": { default: "Penilaian satu soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", en: "The marking of one question in {paket} was corrected on {tanggal}. {a} results at this school were recalculated; {c} certificates are under review." },
+  "config.koreksi_kunci.pemberitahuan": { default: "Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", en: "The marking in {paket} was corrected on {tanggal}. {a} results at this school were recalculated; {c} certificates are under review." },
+  "config.koreksi_kunci.pemberitahuan.kelas_tetap.satu": { default: "Kelas yang tetap memakai tes yang sama: {kelas}. Hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "The class that stays on the same test: {kelas}. Its results are still marked with the corrected key." },
+  "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak": { default: "Kelas yang tetap memakai tes yang sama: {kelas}. Hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "The classes that stay on the same test: {kelas}. Their results are still marked with the corrected key." },
+  "config.koreksi_kunci.pemberitahuan.tanpa_hasil": { default: "Penilaian soal di {paket} diperbaiki pada {tanggal}. Tidak ada hasil di sekolah ini yang perlu dihitung ulang.", en: "The marking in {paket} was corrected on {tanggal}. No result at this school needed recalculating." },
   "config.koreksi_kunci.buka": { default: "Buka «Sedang ditinjau»", en: "Open «Under review»" },
   "config.koreksi_kunci.audit": { default: "Lihat catatan audit", en: "See the audit record" },
   // A1 on the screens: the teacher's list and act panel, the schedule, the approver's queue, the learner's notices, the audit labels
@@ -7712,6 +7725,7 @@ const table: Table = {
   "audit.aksi.INTEGRITY_SIGNAL_REVIEWED": { default: "Tanda integritas ditinjau", en: "Integrity signal reviewed" },
   "audit.aksi.LEARNING_ASSIGNED": { default: "Materi disediakan untuk kelas", en: "Content made available to a class" },
   "audit.aksi.LEARNING_RELEASE_MOVED": { default: "Kelas dipindah ke terbitan materi lain", en: "Class moved to another content release" },
+  "audit.aksi.LEARNING_RELEASE_LEFT": { default: "Kelas tetap memakai tes yang sama setelah kunci jawaban diperbaiki", en: "Class stayed on the same test after an answer-key correction" },
   "audit.aksi.QUESTION_HEALTH_REVIEWED": { default: "Kesehatan soal ditinjau", en: "Question health reviewed" },
   "audit.aksi.RELEASE_CREATED": { default: "Terbitan materi dibuat", en: "Content release created" },
   "audit.aksi.RELEASE_DISTRIBUTION_GRANTED": { default: "Terbitan materi dibagikan ke sekolah", en: "Content release shared with a school" },

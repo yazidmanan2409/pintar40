@@ -106,6 +106,8 @@ import { ard2DbTests } from "./ard2-db.test";
 import { ard2AppTests } from "./ard2-app.test";
 import { ard3DbTests } from "./ard3-db.test";
 import { ard3AppTests } from "./ard3-app.test";
+import { kc1DbTests } from "./kc1-db.test";
+import { kc1AppTests } from "./kc1-app.test";
 import { arbL134Tests } from "./arb-l134.test";
 import { preflightNotRunTests } from "./preflight-not-run.test";
 import { siapDigestTests } from "./siap-digest.test";
@@ -2299,6 +2301,8 @@ export const staticTests: SelfTest[] = [
   ...ard2AppTests,
   ...ard3DbTests,
   ...ard3AppTests,
+  ...kc1DbTests,
+  ...kc1AppTests,
   ...arbL134Tests,
   ...preflightNotRunTests,
   ...siapDigestTests,
