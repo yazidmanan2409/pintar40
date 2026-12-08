@@ -2466,3 +2466,18 @@ Full pace resumes on the owner's morning.
   - E3a #64 frozen at 76d905a9: journeys 48002082496 audited RELEASE_SHA 76d905a9 (checked in the log); ci 48004705358 running;
   - E1 built locally (ar79/e1-b, not pushed);
   - E2a next, with Sharon's red tests first.
+
+### 8 Dec 07:16Z: E3a #64: journeys confirmed on 76d905a9; changed files; staging BEFORE
+
+- **Journeys 48002082496 audited 76d905a9.** It was dispatched from main with inputs.ref = 76d905a9. The workflow checks out that sha and fails unless HEAD equals it. Job A logs «auditing 76d905a9…»; jobs A and B both succeeded. The «main ec4b494a journeys» label was a mislabel; no re-dispatch.
+- **Changed files (76d905a9 vs main ec4b494a; ahead 1, behind 0):**
+  - one migration, 20270131110000;
+  - one page, src/app/studio/paket/[course]/page.tsx;
+  - selftest files: e3a-app, e3a-db, experience, kc1-db, manifest, static, and plants bob35-3 and bob35-4.
+  - No .github, CLAUDE.md, .claude or config.toml.
+- **Staging BEFORE** (read-only, 07:15:49Z): 327 applied, latest 20270131100000; release_move_blockers and release_move_readiness absent.
+- **Expected AFTER:**
+  - 328, latest 20270131110000;
+  - release_move_blockers closed to every client role;
+  - release_move_readiness: authenticated true; anon, service_role and PUBLIC false.
+- **Merge waits for:** Sharon's FINAL (after the strict selftest job of ci 48004705358), Z-UX's walk and Daisy's §2.
