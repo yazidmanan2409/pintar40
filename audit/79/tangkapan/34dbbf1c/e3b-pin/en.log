@@ -1,0 +1,8 @@
+SAMPAI       ar-e3b-pin 1280 E3B-A phase A: format refusals, wrong PINs, the lock, the address limit
+SAMPAI       ar-e3b-pin 1280 E3B-B phase B: suspended, not yet activated, the time running out
+SAMPAI       ar-e3b-pin 390 E3B-A phase A: format refusals, wrong PINs, the lock, the address limit
+SAMPAI       ar-e3b-pin 390 E3B-B phase B: suspended, not yet activated, the time running out
+SAMPAI       ar-e3b-pin 320 E3B-A phase A: format refusals, wrong PINs, the lock, the address limit
+SAMPAI       ar-e3b-pin 320 E3B-B phase B: suspended, not yet activated, the time running out
+ar-e3b-pin: 0 red assertion(s)
+E3b check: ACCEPTED

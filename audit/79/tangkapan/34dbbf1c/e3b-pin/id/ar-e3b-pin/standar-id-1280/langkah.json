@@ -1,0 +1,91 @@
+{
+  "perjalanan": "ar-e3b-pin",
+  "nama": "AR-E E3b · every PIN-recovery refusal carries the school-reset line",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC di sekolah dunia (sintetis)",
+    "keadaan fiksasi: kunci PIN dimajukan sampai ditangguhkan; Wulan belum selesai (sintetis)"
+  ],
+  "mulai": "2026-12-08T22:50:31.525Z",
+  "langkah": [
+    {
+      "id": "E3B-A",
+      "judul": "phase A: format refusals, wrong PINs, the lock, the address limit",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e3b-id_tidak_sah",
+        "02-e3b-pin_kosong",
+        "03-e3b-pin_tidak_cocok",
+        "04-e3b-pin_terkunci",
+        "05-e3b-pin_tunggu"
+      ],
+      "amatan": [],
+      "data": {
+        "words_ID_TIDAK_SAH": {
+          "tolak": "Periksa PINTAR ID: 8 huruf dan angka, seperti A14C D7ST.",
+          "garis_sesudah": "Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.",
+          "garis_ada": true
+        },
+        "words_PIN_KOSONG": {
+          "tolak": "Ketik PIN Anda: 4 angka.",
+          "garis_sesudah": "Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.",
+          "garis_ada": true
+        },
+        "words_PIN_TIDAK_COCOK": {
+          "tolak": "PINTAR ID atau PIN tidak cocok. Periksa keduanya, lalu coba lagi.",
+          "garis_sesudah": "Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.",
+          "garis_ada": true
+        },
+        "words_PIN_TERKUNCI": {
+          "tolak": "Pemulihan dengan PIN untuk PINTAR ID ini ditutup sementara setelah beberapa PIN tidak cocok. Anda tetap bisa memulihkan akun lewat email. Tunggu 60 menit, lalu coba lagi.",
+          "garis_sesudah": "Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.",
+          "garis_ada": true
+        },
+        "words_PIN_TUNGGU": {
+          "tolak": "Terlalu banyak percobaan dari jaringan ini. Tunggu 29 detik, lalu coba lagi.",
+          "garis_sesudah": "Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.",
+          "garis_ada": true
+        }
+      },
+      "tab": 0,
+      "url": "/masuk/lupa",
+      "ms": 14072
+    },
+    {
+      "id": "E3B-B",
+      "judul": "phase B: suspended, not yet activated, the time running out",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-e3b-pin_ditangguhkan",
+        "07-e3b-akun_belum_aktif",
+        "08-e3b-pemulihan_berakhir"
+      ],
+      "amatan": [],
+      "data": {
+        "words_PIN_DITANGGUHKAN": {
+          "tolak": "Pemulihan dengan PIN untuk PINTAR ID ini dihentikan setelah terlalu banyak PIN tidak cocok. Pulihkan akun lewat email, lalu buat PIN baru di Akun saya.",
+          "garis_sesudah": "Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.",
+          "garis_ada": true
+        },
+        "words_AKUN_BELUM_AKTIF": {
+          "tolak": "Akun ini belum selesai diaktifkan. Aktifkan akun PINTAR Anda lebih dulu.",
+          "garis_sesudah": "Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.",
+          "garis_ada": true
+        },
+        "words_PEMULIHAN_BERAKHIR": {
+          "tolak": "Waktu untuk membuat password baru sudah habis. Ketik lagi PINTAR ID dan PIN Anda.",
+          "garis_sesudah": "Bila PIN Anda baru diatur ulang oleh sekolah, pulihkan lewat email atau tanyakan kepada admin sekolah.",
+          "garis_ada": true
+        }
+      },
+      "tab": 0,
+      "url": "/masuk/lupa",
+      "ms": 21231
+    }
+  ],
+  "selesai": "2026-12-08T22:53:11.468Z",
+  "sampai_akhir": true
+}
