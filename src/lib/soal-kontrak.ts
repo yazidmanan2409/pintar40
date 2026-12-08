@@ -114,6 +114,8 @@ export function kunciKodeKoreksi(kode: KodeKoreksi): HleEvent {
 export type DampakKoreksi = {
   sesi_selesai: number; sekolah: number; hasil_berubah: number; putusan_target_berubah: number;
   sertifikat_ditinjau: number; sertifikat_baru_layak: number; sesi_terbuka: number;
+  /** KC1: assignments of classes that had already started: they stay on their test (the corrected key still marks them) */
+  penugasan_dilewati?: number;
   daftar?: Array<{ sesi: string; nama: string | null; nama_tempat: string | null; mode: string; sebelum: number | null;
     sesudah: number | null; berubah: boolean; lulus_sebelum: boolean | null; lulus_sesudah: boolean | null; sertifikat_ditinjau: boolean;
     /** L1-F4 (§3b Option A): newly earned for a person whose personal data was deleted: earned, not issued */
