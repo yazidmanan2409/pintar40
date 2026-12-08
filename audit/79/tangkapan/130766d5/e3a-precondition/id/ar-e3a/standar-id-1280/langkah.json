@@ -1,0 +1,30 @@
+{
+  "perjalanan": "ar-e3a",
+  "nama": "AR-E E3a · Studio Pindahkan: state and press agree",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)"
+  ],
+  "mulai": "2026-12-08T00:50:57.358Z",
+  "langkah": [
+    {
+      "id": "E3A",
+      "judul": "Studio «Pindahkan» for a STARTED assignment (8K1): is the offered state the same as the press-time answer?",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "kursus_terbit": "a8c765fb-515f-4b67-bb76-f47aa601e517",
+        "assignment_8K1": "774feb76-e11f-411f-9341-406185dafe28"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4321
+    }
+  ],
+  "selesai": "2026-12-08T00:51:01.680Z",
+  "sampai_akhir": true
+}
