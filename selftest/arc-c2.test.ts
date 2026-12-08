@@ -129,7 +129,9 @@ export const arcC2Tests: SelfTest[] = [
         `hasil.ulang_disetujui reads «${disetujui.default}» / «${disetujui.en}»; Daisy's §5: «Kesempatan berikutnya sudah disetujui.» / «Your next attempt has been approved.»`);
       const mulai = kata("siklus.aksi.penguasaan");
       c.expect(mulai.default === "Mulai Uji Penguasaan" && mulai.en === "Start the Mastery Check", `siklus.aksi.penguasaan reads «${mulai.default}» / «${mulai.en}»`);
-      c.expect((kata("hasil.ulang_boleh").default ?? "").startsWith("Anda dapat mengerjakan Uji Penguasaan lagi"), "hasil.ulang_boleh changed (§5: unchanged before any approval)");
+      // RESTATED (E1, ARE-K01, Daisy 7 Dec): hasil.ulang_boleh is reworded («belum dapat dikerjakan lagi», no «dapat mengerjakan … lagi»); its
+      // CONDITION is still §5's: drawn only with nothing on offer and no approval (checked below)
+      c.expect((kata("hasil.ulang_boleh").default ?? "").startsWith("Uji Penguasaan ini belum dapat dikerjakan lagi"), "hasil.ulang_boleh is not Daisy's reworded line (E1)");
 
       // the certifying result, rendered, below the mark: approved and not approved
       const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",

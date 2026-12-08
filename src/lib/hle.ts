@@ -1574,6 +1574,9 @@ export type HleEvent =
   | "siklus.terbuka_kini"
   | "siklus.habis.judul"
   | "siklus.habis.isi"
+  | "siklus.habis.belum_judul"
+  | "siklus.habis.belum_isi"
+  | "siklus.habis.belum_beranda"
   | "siklus.lihat_sertifikat"
   | "sync.offline"
   | "sync.pending"
@@ -5037,7 +5040,7 @@ const table: Table = {
   "rekomendasi.dari.penguasaan": { default: "Saran dari Uji Penguasaan, Kesempatan ke-{n}", en: "Suggested by the Mastery Check, Attempt {n}" },
   // AR-C (Daisy's ARC-KATA §5; L-56, L-57): replaces hasil.ulang_boleh once a retake is approved, with siklus.aksi.penguasaan
   "hasil.ulang_disetujui": { default: "Kesempatan berikutnya sudah disetujui.", en: "Your next attempt has been approved." },
-  "hasil.ulang_boleh": { default: "Anda dapat mengerjakan Uji Penguasaan lagi sesuai aturan sekolah. Tanyakan kepada guru Anda kapan dapat mengulang.", en: "You can take the Mastery Check again under your school's rules. Ask your teacher when you can retake it." },
+  "hasil.ulang_boleh": { default: "Uji Penguasaan ini belum dapat dikerjakan lagi. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.", en: "This Mastery Check can't be taken again yet. Ask your teacher whether an extra attempt can be requested." },
   "hasil.dijawab_tepat": { default: "dijawab tepat", en: "answered right" },
   "hasil.tidak_ditampilkan": { default: "Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan.", en: "In a Mastery Check, the right answers and the result of each question are not shown." },
   // D2-R R-f: PROVISIONAL, for Daisy (no string of record yet): the attempt ordinal on the learner's result
@@ -6270,6 +6273,9 @@ const table: Table = {
   "siklus.habis.judul": { default: "Tidak ada lagi yang menunggu", en: "Nothing else is waiting" },
   // DAISY-25 (D-019): PINTAR sends a learner no notification and cannot know whether more is coming, so the line says where new work would appear, and nothing more
   "siklus.habis.isi": { default: "Semua yang disediakan untuk Anda sudah selesai. Materi baru, jika ada, akan muncul di halaman Belajar.", en: "Everything assigned to you is finished. Anything new will appear on your Learning page." },
+  "siklus.habis.belum_judul": { default: "Uji Penguasaan ini belum dapat dikerjakan lagi", en: "This Mastery Check can't be taken again yet" },
+  "siklus.habis.belum_isi": { default: "Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.", en: "Ask your teacher whether an extra attempt can be requested." },
+  "siklus.habis.belum_beranda": { default: "Hasil tiap bab tertulis di bawah. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.", en: "Each chapter's result is shown below. Ask your teacher whether an extra attempt can be requested." },
   "siklus.lihat_sertifikat": { default: "Lihat sertifikat", en: "See the certificate" },
 
   "sync.offline": { default: "Sedang luring. Jawaban Anda disimpan dan dikirim saat tersambung lagi.", en: "You are offline. Your answers are saved and sent once you are back on." },
