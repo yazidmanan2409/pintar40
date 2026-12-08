@@ -9052,6 +9052,17 @@
       "proves": "E3a, selftest/e3a-app.test.ts over the source of the Studio package page: it asks release_move_readiness for each assignment and target, draws the refusal's existing words for the move's two codes, disables what the move would refuse, and the action does not use the read"
     },
     {
+      "id": "E4C-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4c (migration 20270131130000), red first, selftest/e4c-db.test.ts executes against the database over CI-1's world, rolled back: the review queue row carries lulus from the refusal's own rule (sertifikat_hasil_lulus), so a result below the mark reads false and its confirmation is refused PR190 CERT_REVIEW_RESULT_NO_LONGER_PASSES, a passing result reads true and confirms, an outsider is refused as before; the plants (a read that always says true, always false) are caught"
+    },
+    {
+      "id": "E4C-A01",
+      "runner": "static",
+      "proves": "E4c, red first, selftest/e4c-app.test.ts over the copy table (src/lib/hle.ts) and the source of the certificate review page: Daisy's sentence is in the copy table as she wrote it; the page draws it for a result the database says no longer passes, disables only «Konfirmasi berlaku» and names the sentence from it, and leaves «Cabut» and an unanswered row as they were; the three plants are each seen"
+    },
+    {
       "id": "T1-D01",
       "runner": "static",
       "requires": ["db"],
