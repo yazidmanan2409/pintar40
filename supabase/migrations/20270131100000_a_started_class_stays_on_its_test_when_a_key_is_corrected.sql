@@ -126,7 +126,7 @@ $n$      if public.koreksi_kunci_pindah(la.id, v_rel, p_correction) is null then
 end $kc1$;
 
 -- the grants, asserted by name: an internal helper and the restated functions reach no client role
-do $kc1$
+do $$
 declare f text;
 begin
   foreach f in array array['public.assignment_has_started(uuid)', 'public.koreksi_kunci_pindah(uuid,uuid,uuid)'] loop
@@ -145,4 +145,4 @@ begin
   if not has_function_privilege('authenticated', 'public.tegaskan_koreksi_kunci(uuid)', 'execute') then
     raise exception 'KC1: tegaskan_koreksi_kunci lost its grant to authenticated';
   end if;
-end $kc1$;
+end $$;

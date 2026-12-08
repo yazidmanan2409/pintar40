@@ -846,11 +846,12 @@ export const c1wTests: SelfTest[] = [
         // lineage design, 478c8750): a learner who sat revision 1 is refused on revision 2 once the limit is reached.
         // m1 sat the Pemetaan Awal (s1, limit 1) on the revision k1 replaced. On the moved assignment itself m1 is already
         // refused, by the same-assignment clause of the count; the fresh attempt comes through ANOTHER assignment of the
-        // corrected revision (a second class, or a reassignment), here the harness's copy of the moved assignment (new id,
-        // same learning assignment, now on revision 2). Before the lineage count: allowed. After it: refused.
+        // corrected revision (a second class, or a reassignment), here the harness's copy of the assignment pointed at the corrected
+        // revision's own Pemetaan Awal (new id, same learning assignment). RESTATED (KC1): the class had started, so the correction no
+        // longer moves its assignment; the copy is made to name revision 2 directly. Before the lineage count: allowed. After it: refused.
         langkah("a3_revisi_m1", "m1", `select string_agg(x.ok || ',' || x.reason, '') from public.may_start_assessment(${G("p1_pre")}) x`),
         `perform set_config('c1.p1_pre_v2', gen_random_uuid()::text, true);`,
-        paksa(`insert into public.assessment_assignments select (jsonb_populate_record(a, jsonb_build_object('id', current_setting('c1.p1_pre_v2')))).* from public.assessment_assignments a where a.id = current_setting('c1.p1_pre')::uuid`),
+        paksa(`insert into public.assessment_assignments select (jsonb_populate_record(a, jsonb_build_object('id', current_setting('c1.p1_pre_v2'), 'assessment_definition_id', (select d.id from public.release_cycle_definition((select k.corrected_release_id from public.key_corrections k where k.id = current_setting('c1.k1')::uuid), 'PRE_TEST') d)))).* from public.assessment_assignments a where a.id = current_setting('c1.p1_pre')::uuid`),
         langkah("a3_revisi_v2", null, `select (select d.version from public.assessment_assignments a join public.assessment_definitions d on d.id = a.assessment_definition_id where a.id = ${G("p1_pre_v2")})
              || '|' || ((select assessment_definition_id from public.assessment_assignments where id = ${G("p1_pre_v2")})
                         <> (select assessment_definition_id from public.assessment_sessions where id = ${G("s1")}))`),
@@ -886,6 +887,7 @@ export const c1wTests: SelfTest[] = [
         langkah("baru", null, `select (s.plp_release_id = k.corrected_release_id) || '|' || (select count(*) from public.presented_items p where p.session_id = s.id and p.item_id = k.corrected_item_id)
              || '|' || (select r.mastery from public.assessment_results r where r.session_id = s.id and r.supersedes_result_id is null) || '|' || (select count(*) from public.assessment_results r where r.session_id = s.id)
              from public.assessment_sessions s, public.key_corrections k where s.id = ${G("s4")} and k.id = ${G("k1")}`),
+        langkah("baru_kini", null, hasilRingkas("s4")),
         // the sitting open at confirmation: recalculated when it finishes
         langkah("terbuka", "m3", `select public.finish_my_session(${G("s3")}) is not null`),
         langkah("terbuka_cek", null, `select (${hasilRingkas("s3")}) || '|' || (select b.key_correction_id = ${G("k1")} from public.assessment_result_bases b where b.session_id = ${G("s3")})`),
@@ -1009,7 +1011,7 @@ export const c1wTests: SelfTest[] = [
       harap("tegas_sys", "PR190:CORRECTION_CONFIRM_NOT_ALLOWED", "a platform admin confirming a correction of a school's content");
       harap("tegas_guru", "PR190:CORRECTION_CONFIRM_NOT_ALLOWED", "a teacher confirming");
       harap("tegas_lain", "PR190:CORRECTION_CONFIRM_NOT_ALLOWED", "another school's administrator confirming");
-      harap("tegas", "ok:true|3|3|2|1|1.1.0", "the head of department confirming through CAN_REVIEW (recalculated, changed as counted, one open, the assignment moved, the corrected release)");
+      harap("tegas", "ok:true|3|3|2|0|1.1.0", "the head of department confirming through CAN_REVIEW (recalculated, changed as counted, one open, NO assignment moved: the class had started, KC1; the corrected release)");
       harap("tegas_lagi", "PR190:CORRECTION_ALREADY_DECIDED", "a second confirmation");
       // A3, ruling 46: attempts count across published versions of one assessment
       harap("a3_revisi_m1", "ok:false,ATTEMPT_LIMIT_REACHED", "A3, ruling 46: m1, who sat revision 1 (limit 1), on the moved assignment (now revision 2)");
@@ -1025,8 +1027,9 @@ export const c1wTests: SelfTest[] = [
       c.expect(/^PR011:this sitting has already been recalculated once/.test(m.d11 ?? ""), `a second ordinary recalculation (D11, PR011): ${m.d11}`);
       c.expect(/^PR011:this sitting has already been recalculated once/.test(m.d11_kunci ?? ""), `an ordinary recalculation of a key-corrected sitting (D11, PR011): ${m.d11_kunci}`);
       c.expect(/requires SYSTEM_ADMIN/.test(m.d11_kepala ?? ""), `a school admin on recompute_result (still the platform's): ${m.d11_kepala}`);
-      harap("terbit", "ok:SUPERSEDED|true|PUBLISHED|true|1|true", "the corrected release (published, replacing the faulty one, authored by the proposer and reviewed by the confirmer) and the assignment's move");
-      harap("baru", "ok:true|1|1.0000|1", "a new sitting after confirmation (on the corrected release, with the corrected question, scored by the corrected key)");
+      harap("terbit", "ok:SUPERSEDED|true|PUBLISHED|false|0|true", "the corrected release (published, replacing the faulty one, authored by the proposer and reviewed by the confirmer) and the started class's assignment, which STAYS on its release with no move record (KC1)");
+      harap("baru", "ok:false|0|1.0000|2", "RESTATED (KC1): a new sitting after confirmation in a class that had started sits the SAME release and the old question; its sealed result is 1.0000 by that question's own key and the governed recalculation follows at once (2 results)");
+      harap("baru_kini", "ok:2|1|0.6667", "that sitting's result in force: scored by the CORRECTED key (KC1 changes which test a started class sits, never which key marks it)");
       harap("terbuka", "ok:true", "the sitting open at confirmation, handed in");
       harap("terbuka_cek", "ok:2|1|0.6667|true", "that sitting's results (its sealed result and the governed recalculation, at once)");
       harap("jadwal", "ok:true", "the A1 deadline job");
