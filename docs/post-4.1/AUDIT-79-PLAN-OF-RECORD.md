@@ -2542,3 +2542,17 @@ Full pace resumes on the owner's morning.
   1. sequential assignment that excludes the first school's code, or distinct by construction;
   2. a forced-same-code test, red on the current l1f4.sql and green with the fix.
 - **Sequence confirmed:** T1 after E1, so main does not move under E1. E3a's closure waits on the approved re-run and Sharon's verdict.
+
+### 8 Dec 08:26Z: Owner: today ends at E3b closed; resume tomorrow with E4
+
+- **Owner:** «once E3b closed, we'll call it a day. The team saves their session, and we'll resume tomorrow with E4.»
+- **Today:** E1 → T1 → E2a → KC2 → E3b, each to closure.
+- **At E3b closed:**
+  - Bob sends «stop»;
+  - each member pushes everything and reports their branch heads and what is in flight;
+  - Bob confirms no unpushed work anywhere and disables his driver;
+  - tomorrow starts with E4.
+- **KC2 and E3b screen checks** are red-first on main 6671ab42 (claude/audit-79-world 28e668bb):
+  - KC2: 2 red, must-nots green.
+  - E3b: 4 red, 8 must-nots green.
+  - After KC1 no not-started class remains on an older release, so E3b judges each admin's own started row.
