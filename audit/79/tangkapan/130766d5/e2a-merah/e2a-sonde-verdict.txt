@@ -1,0 +1,10 @@
+MERAH E2A-1-tanda-tanpa-pemeriksaan (must be refused): B1 mark with no check run (langkah_konten VALIDATED as the author): ACCEPTED
+MERAH E2A-2-tanda-dengan-ERROR (must be refused): B2 mark with an open ERROR (direct langkah_konten): ACCEPTED
+MERAH E2A-3-data-api-status (must be refused or change nothing): B3 data API: update courses set status = VALIDATED as the author: 1 row(s) changed; status now VALIDATED
+MERAH E2A-4-tanda-setelah-hapus (must be refused): B4c mark after clearing: ACCEPTED, status VALIDATED
+MERAH E2A-5-setujui-dengan-ERROR (must be refused (the HIGH test, approve)): B5 approve with an open ERROR (direct langkah_konten as the reviewer): ACCEPTED, status APPROVED
+HIJAU E2A-6-penulis-tak-bisa-hapus (must not change): B4a data API: the author acknowledges own coaching ERROR findings: 0 row(s) changed; open now: coaching:1
+HIJAU E2A-7-penulis-tak-bisa-turun (must not change): B4b data API: the author downgrades own ERROR to WARNING: 0 row(s) changed; open ERROR now: coaching:1
+HIJAU E2A-8-bekukan-ditolak-ERROR (must not change): B6b freeze_release with an open ERROR: ACCEPTED, returned {"ok": false, "code": "RELEASE_NOT_READY", "release": "833e6681-a22f-4898-b9ac-34f956c04613", "blockers": [{"code": "RE
+HIJAU E2A-9-terbitkan-ditolak (must not change): B6c publish_release with an open ERROR: REFUSED PR040 | the release is not at the step this action takes
+e2a-sonde: 5 red

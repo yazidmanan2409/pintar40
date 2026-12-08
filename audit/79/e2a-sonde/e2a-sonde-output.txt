@@ -1,0 +1,14 @@
+E2A start: the package is INGESTED, open ERROR findings before any check: none
+B1 mark with no check run (langkah_konten VALIDATED as the author): ACCEPTED
+B2 open ERROR findings after the author runs the checks: coaching:1
+B2 mark with an open ERROR (direct langkah_konten): ACCEPTED
+B3 data API: update courses set status = VALIDATED as the author: 1 row(s) changed; status now VALIDATED
+B4a data API: the author acknowledges own coaching ERROR findings: 0 row(s) changed; open now: coaching:1
+B4b data API: the author downgrades own ERROR to WARNING: 0 row(s) changed; open ERROR now: coaching:1
+B4c mark after clearing: ACCEPTED, status VALIDATED
+B5 open ERROR findings at IN_REVIEW: coaching:1
+B5 approve with an open ERROR (direct langkah_konten as the reviewer): ACCEPTED, status APPROVED
+B6 open ERROR findings at APPROVED: coaching:1
+B6a create_release: {"ok": true, "status": "INGESTED", "release": "2faea4cb-f1b4-42ae-b62c-3502213c7039", "version_label": "1.0.0"}
+B6b freeze_release with an open ERROR: ACCEPTED, returned {"ok": false, "code": "RELEASE_NOT_READY", "release": "2faea4cb-f1b4-42ae-b62c-3502213c7039", "blockers": [{"code": "READINESS_TEXT_ERROR", "count": 1, "lesson": "Barisan Geometri Awal", "lesson_id": "c7c05885-dd84-4037-b98c-6b9f487af294"}], "readiness": "BLOCKED"}, release now APPROVED
+B6c publish_release with an open ERROR: REFUSED PR040 | the release is not at the step this action takes
