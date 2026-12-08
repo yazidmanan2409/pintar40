@@ -9,7 +9,7 @@ import LangkahTerbit from "@/components/studio/LangkahTerbit";
 import { LANGKAH, bolehMengambil, kunciSalinan, posisiPaket } from "@/components/studio/langkah";
 import { enumLabel, format, t, type HleEvent } from "@/lib/hle";
 import { KODE_HAMBATAN, kalimatHambatan, type Hambatan } from "@/lib/terbitan-kontrak";
-import { bacaHasil, kalimatHasil, rujukan } from "@/lib/galat-kontrak";
+import { bacaHasil, kalimatHasil, kunciKode, rujukan, KODE_PINDAH } from "@/lib/galat-kontrak";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolah } from "@/lib/zona-sekolah";
 import { button, can, card, field, label, studioInstitutions } from "../../_lib";
@@ -347,6 +347,17 @@ export default async function Paket({ params, searchParams }: { params: Params; 
     ? await supabase.from("org_nodes").select("id, name").in("id", kelasIds)
     : { data: [] as Array<{ id: string; name: string }> };
   const namaKelas = new Map(((kelasRows ?? []) as Array<{ id: string; name: string }>).map((k) => [k.id, k.name]));
+  // E3a: the move's OWN refusal codes, asked of the database before the button is drawn (release_move_readiness); the database still
+  // decides when the button is pressed, and a refusal then is the same code, shown by name. A read that fails or says nothing
+  // draws the button as before.
+  const pindahKode = new Map<string, string[]>();
+  if (bolehPindah) {
+    await Promise.all((assignments ?? []).flatMap((a) => published.filter((r) => r.id !== a.plp_release_id).map(async (r) => {
+      const { data, error } = await supabase.rpc("release_move_readiness", { p_assignment: a.id as string, p_to_release: r.id as string });
+      const kode = error || !Array.isArray(data) ? [] : (data as unknown[]).filter((k): k is string => typeof k === "string" && (KODE_PINDAH as readonly string[]).includes(k));
+      pindahKode.set(`${a.id}|${r.id}`, kode);
+    })));
+  }
   const sekarangDi = (rilis: string) => (rilisGaris ?? []).find((r) => r.id === rilis)?.published_at as string | null | undefined;
 
   return (
@@ -751,7 +762,14 @@ export default async function Paket({ params, searchParams }: { params: Params; 
           <h2 className="pin-studio-h3">{s("studio.paket.pindah.judul")}</h2>
           {/* E-K4: a move is answered in its assignment's block; here only when it names none on this page */}
           <HasilDi q={sp} bagian="koreksi" kalimat={banner} barisDiHalaman={(assignments ?? []).map((a) => a.id as string)} />
-          {(assignments ?? []).map((a) => (
+          {(assignments ?? []).map((a) => {
+            const tujuanA = published.filter((r) => r.id !== a.plp_release_id);
+            const kodeDi = (r: { id: unknown }) => pindahKode.get(`${a.id}|${r.id}`) ?? [];
+            // a started class cannot move to any release; a release with no cycle definition is refused as a target
+            const sudahMulai = tujuanA.some((r) => kodeDi(r).includes("RELEASE_MOVE_STARTED"));
+            const tanpaSiklus = tujuanA.some((r) => kodeDi(r).includes("RELEASE_MOVE_NO_CYCLE_DEFINITION"));
+            const semuaTertutup = tujuanA.length > 0 && tujuanA.every((r) => kodeDi(r).length > 0);
+            return (
             <div key={a.id}>
             <form action={moveReleaseAction} id={`koreksi-${a.id}`} className="pin-baris-aksi">
               <input type="hidden" name="course" value={courseId} />
@@ -764,10 +782,10 @@ export default async function Paket({ params, searchParams }: { params: Params; 
               </p>
               <label className={label}>
                 <span>{s("studio.paket.pindah.tujuan")}</span>
-                <select className={field} name="release" defaultValue="">
+                <select className={field} name="release" defaultValue="" disabled={sudahMulai}>
                   <option value="" disabled>—</option>
-                  {published.filter((r) => r.id !== a.plp_release_id).map((r) => (
-                    <option key={r.id} value={r.id}>{when(r.published_at)}</option>
+                  {tujuanA.map((r) => (
+                    <option key={r.id} value={r.id} disabled={kodeDi(r).length > 0}>{when(r.published_at)}</option>
                   ))}
                 </select>
               </label>
@@ -775,12 +793,16 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                 <span>{s("studio.paket.koreksi_alasan")}</span>
                 <input className={field} name="alasan" required />
               </label>
-              <TombolKirim className={button} sibuk={s("tombol.menyimpan")}>{s("studio.paket.pindah.tombol")}</TombolKirim>
+              <TombolKirim className={button} sibuk={s("tombol.menyimpan")} disabled={sudahMulai || semuaTertutup}>{s("studio.paket.pindah.tombol")}</TombolKirim>
             </form>
+            {/* E3a: the offered state says why, by the move's own code (the words the refusal uses) */}
+            {sudahMulai ? <p className="pin-ket" data-pindah-kode="RELEASE_MOVE_STARTED">{s(kunciKode("RELEASE_MOVE_STARTED"))}</p>
+              : tanpaSiklus ? <p className="pin-ket" data-pindah-kode="RELEASE_MOVE_NO_CYCLE_DEFINITION">{s(kunciKode("RELEASE_MOVE_NO_CYCLE_DEFINITION"))}</p> : null}
             <SimpanIsian form={`koreksi-${a.id}`} ditolak={ditolak("koreksi")} pemilik={pemilik} />
             <HasilDi q={sp} bagian="koreksi" baris={a.id as string} kalimat={banner} />
             </div>
-          ))}
+            );
+          })}
         </section>
       ) : null}
     </div>
