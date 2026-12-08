@@ -1,0 +1,29 @@
+EVIDENCE PACKAGE · KC1 captures
+Run validity: ACCEPTED
+Product commit: f247bc16168f26ce6215f3225e7ea0761672e311 (siap.sh --app READY: siap: disk ok (47.6G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131100000); siap: app ok (pid 23231 from /home/user/ard2, stamped f247bc16168f); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/kk-en); READY; last migration after load -)
+Script commit: 37d3f234a37acea638e6af6593604a15b193a1b7
+Run: 2026-12-08T04:54:25.158Z to 2026-12-08T04:55:29.586Z. Chromium, EN.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/kc1-c: f247bc16168f26ce6215f3225e7ea0761672e311 at the start (2026-12-08T04:54:26.098Z), f247bc16168f26ce6215f3225e7ea0761672e311 at the end (2026-12-08T04:55:29.155Z); asked f247bc16168f26ce6215f3225e7ea0761672e311: SAME
+Steps: 12 REACHED, 0 STOPPED. Assertions: 24 HIJAU, 0 MERAH (3 file(s) ar-kc1-kata.jsonl).
+Visible text: 12 words_* record(s) in langkah.json. Screens: 12 PNG(s).
+Stated limit: capture-only for Daisy's words; the assertions are that each page loaded with its correction on it and does not scroll sideways; one school only: the school notice for a school with ONLY skipped classes, and the confirming school's total-only notice with no other school's class names, are NOT captured (the world has no content distributed to a second school)
+Files:
+  ar-kc1-kata/standar-en-1280/ar-kc1-kata.jsonl
+  ar-kc1-kata/standar-en-320/ar-kc1-kata.jsonl
+  ar-kc1-kata/standar-en-390/ar-kc1-kata.jsonl
+  ar-kc1-kata/standar-en-1280/langkah.json
+  ar-kc1-kata/standar-en-320/langkah.json
+  ar-kc1-kata/standar-en-390/langkah.json
+  ar-kc1-kata/standar-en-1280/01-c1-koreksi.png
+  ar-kc1-kata/standar-en-1280/02-c2-koreksi.png
+  ar-kc1-kata/standar-en-1280/03-c3-koreksi.png
+  ar-kc1-kata/standar-en-1280/04-c4-konfigurasi.png
+  ar-kc1-kata/standar-en-320/01-c1-koreksi.png
+  ar-kc1-kata/standar-en-320/02-c2-koreksi.png
+  ar-kc1-kata/standar-en-320/03-c3-koreksi.png
+  ar-kc1-kata/standar-en-320/04-c4-konfigurasi.png
+  ar-kc1-kata/standar-en-390/01-c1-koreksi.png
+  ar-kc1-kata/standar-en-390/02-c2-koreksi.png
+  ar-kc1-kata/standar-en-390/03-c3-koreksi.png
+  ar-kc1-kata/standar-en-390/04-c4-konfigurasi.png

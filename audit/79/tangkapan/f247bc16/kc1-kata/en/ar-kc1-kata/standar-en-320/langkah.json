@@ -1,0 +1,98 @@
+{
+  "perjalanan": "ar-kc1-kata",
+  "nama": "KC1 · the correction's words: preview, result (one and several skipped), school notice",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi KC1/KC2 (sintetis)"
+  ],
+  "mulai": "2026-12-08T04:55:10.166Z",
+  "langkah": [
+    {
+      "id": "C1",
+      "judul": "the PENDING correction (read by the school admin who proposed it; the second person who confirms cannot open Studio in this world)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-c1-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C1": "Review queue Answer-key correction Barisan Bilangan Awal Question Suku berikutnya dari 4, 9, 14 adalah? A. 18 B. 19 C. 24 D. 15 CURRENT KEY B PROPOSED KEY A REASON Sintetis: kunci soal ini dikoreksi (dunia audit KC1, menunggu penegasan). PROPOSED BY Yohana Simanjuntak · 8 Dec 2026, 11.42 WIB Who is affected This question is in 12 finished sittings, at 1 schools. If the key is corrected: 12 results change · 6 target decisions change · 0 certificates will be reviewed by their schools · 0 new certificates can be issued. Option A will lose its explanation and linked misunderstanding, because whether it is right has changed. The key is corrected now; the explanation is written afterwards. Option B will lose its explanation and linked misunderstanding, because whether it is right has changed. The key is corrected now; the explanation is written afterwards. Class Student Result Target Certificate 8K1 (dunia) Anton Wijaya 67% → 33% met → not met — 8K1 (dunia) Bella Safitri 67% → 33% met → not met — 8K1 (dunia) Candra Putra 67% → 33% met → not met — 8K1 (dunia) Dewi Anggun 67% → 33% met → not met — 8K1 (dunia) Eka Prasetyo 67% → 33% met → not met — 8K1 (dunia) Fitri Handayani 67% → 33% met → not met — 8K2 (dunia) Gunawan Saputra 100% → 67% met — 8K2 (dunia) Hesti Rahayu 100% → 67% met — 8K2 (dunia) Indra Kusuma 100% → 67% met — 8K2 (dunia) Jeni Amalia 100% → 67% met — 8K2 (dunia) Kiki Permana 100% → 67% met — 8K2 (dunia) Lia Octaviani 100% → 67% met — Confirm the correction You proposed this correction. A second person confirms it.",
+        "lebar_L-C1": {
+          "viewport": 320,
+          "dokumen": 320,
+          "tubuh": 320
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5484
+    },
+    {
+      "id": "C2",
+      "judul": "the confirmed correction with ONE skipped assignment (8K1)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-c2-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C2": "Review queue Answer-key correction Barisan Bilangan Awal Question Beda barisan 2, 5, 8, 11 adalah? A. 3 B. 2 C. 5 D. 6 CURRENT KEY A PROPOSED KEY B REASON Sintetis: kunci soal ini dikoreksi (dunia audit KC1). PROPOSED BY Yohana Simanjuntak · 8 Dec 2026, 11.42 WIB Who is affected This question is in 5 finished sittings, at 1 schools. If the key is corrected: 3 results change · 0 target decisions change · 0 certificates will be reviewed by their schools · 0 new certificates can be issued. Option A will lose its explanation and linked misunderstanding, because whether it is right has changed. The key is corrected now; the explanation is written afterwards. Option B will lose its explanation and linked misunderstanding, because whether it is right has changed. The key is corrected now; the explanation is written afterwards. Confirm the correction Done. 5 results recalculated at 8 Dec 2026, 11.42 WIB. The original results and the students' answers are kept. 1 class assignment had already started, so it stays on the same test; its results are still marked with the corrected key.",
+        "lebar_L-C2": {
+          "viewport": 320,
+          "dokumen": 320,
+          "tubuh": 320
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4473
+    },
+    {
+      "id": "C3",
+      "judul": "the confirmed correction with SEVERAL skipped assignments (8M1, 8M2, 8M3)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-c3-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C3": "Review queue Answer-key correction Barisan Bilangan Lanjut Question Beda barisan 2, 5, 8, 11 adalah? A. 3 B. 2 C. 5 D. 6 CURRENT KEY A PROPOSED KEY B REASON Sintetis: kunci soal ini dikoreksi (dunia audit KC1, tiga kelas sudah mulai). PROPOSED BY Yohana Simanjuntak · 8 Dec 2026, 11.42 WIB Who is affected This question is in 1 finished sittings, at 1 schools. If the key is corrected: 1 results change · 0 target decisions change · 0 certificates will be reviewed by their schools · 0 new certificates can be issued. Option A will lose its explanation and linked misunderstanding, because whether it is right has changed. The key is corrected now; the explanation is written afterwards. Option B will lose its explanation and linked misunderstanding, because whether it is right has changed. The key is corrected now; the explanation is written afterwards. Confirm the correction Done. 1 results recalculated at 8 Dec 2026, 11.42 WIB. The original results and the students' answers are kept. 3 class assignments had already started, so they stay on the same test; their results are still marked with the corrected key.",
+        "lebar_L-C3": {
+          "viewport": 320,
+          "dokumen": 320,
+          "tubuh": 320
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4525
+    },
+    {
+      "id": "C4",
+      "judul": "the school notice on /konfigurasi as the school admin (the school with results; one school in this world)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-c4-konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C4": "Configuration School: PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Yang menunggu The marking in Barisan Bilangan Lanjut was corrected on 8 Dec 2026. 1 results at this school were recalculated; 0 certificates are under review. The classes that stay on the same test: 8M1 (dunia), 8M2 (dunia), 8M3 (dunia). Their results are still marked with the corrected key. The marking in Barisan Bilangan Awal was corrected on 8 Dec 2026. 5 results at this school were recalculated; 0 certificates are under review. The class that stays on the same test: 8K1 (dunia). Its results are still marked with the corrected key. School setup What is ready at this school, and what still needs doing before teachers and students begin. Done Active classes · 18 Done Students placed in a class · 56 Not yet Every class has a teacher Classes without a teacher yet: 8M1 (dunia) (TA 2026/2027 (dunia audit)), 8M2 (dunia) (TA 2026/2027 (dunia audit)), 8M3 (dunia) (TA 2026/2027 (dunia audit)), 8M4 (dunia) (TA 2026/2027 (dunia audit)) Give the Guru role for that class under Roles & access. School and school year Struktur sekolah Batas ketuntasan Kenaikan kelas dan kelulusan Sistem & Konfigurasi Students Pindah kelas Perpindahan murid Staff and access Peran & akses Peserta pengembangan profesi Jejak audit Catatan masuk dan cetak Reports and templates Laporan Report templates Support Laporan masalah Pemeliharaan dan pengumuman",
+        "kalimat_pemberitahuan": "Configuration School: PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Yang menunggu The marking in Barisan Bilangan Lanjut was corrected on 8 Dec 2026. 1 results at this school were recalculated; 0 certificates are under review. The classes that stay on the same test: 8M1 (dunia), 8M2 (dunia), 8M3 (dunia). Their results are still marked with the corrected key. The marking in Barisan Bilangan Awal was corrected on 8 Dec 2026. 5 results at this school were recalculated; 0 certificates are under review. The class that stays on the same test: 8K1 (dunia). Its results are still marked with the corrected key. School setup What is ready at this school, and what still needs doing before teachers and students begin. Done Active classes · 18 Done Students placed in a class · 56 Not yet Every class has a teacher Classes withou",
+        "lebar_L-C4": {
+          "viewport": 320,
+          "dokumen": 320,
+          "tubuh": 320
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4471
+    }
+  ],
+  "selesai": "2026-12-08T04:55:29.119Z",
+  "sampai_akhir": true
+}

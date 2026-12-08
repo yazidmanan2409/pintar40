@@ -1,0 +1,98 @@
+{
+  "perjalanan": "ar-kc1-kata",
+  "nama": "KC1 · the correction's words: preview, result (one and several skipped), school notice",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi KC1/KC2 (sintetis)"
+  ],
+  "mulai": "2026-12-08T04:47:15.082Z",
+  "langkah": [
+    {
+      "id": "C1",
+      "judul": "the PENDING correction (read by the school admin who proposed it; the second person who confirms cannot open Studio in this world)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-c1-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C1": "Antrean Tinjauan Perbaikan kunci jawaban Barisan Bilangan Awal Pertanyaan Suku berikutnya dari 4, 9, 14 adalah? A. 18 B. 19 C. 24 D. 15 KUNCI SEKARANG B KUNCI YANG DIUSULKAN A ALASAN Sintetis: kunci soal ini dikoreksi (dunia audit KC1, menunggu penegasan). DIUSULKAN OLEH Yohana Simanjuntak · 8 Des 2026, 11.42 WIB Yang terdampak Soal ini ada di 12 sesi yang sudah selesai, di 1 sekolah. Bila kunci diperbaiki: 12 hasil berubah · 6 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan. Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Kelas Murid Hasil Target Sertifikat 8K1 (dunia) Anton Wijaya 67% → 33% tercapai → belum tercapai — 8K1 (dunia) Bella Safitri 67% → 33% tercapai → belum tercapai — 8K1 (dunia) Candra Putra 67% → 33% tercapai → belum tercapai — 8K1 (dunia) Dewi Anggun 67% → 33% tercapai → belum tercapai — 8K1 (dunia) Eka Prasetyo 67% → 33% tercapai → belum tercapai — 8K1 (dunia) Fitri Handayani 67% → 33% tercapai → belum tercapai — 8K2 (dunia) Gunawan Saputra 100% → 67% tercapai — 8K2 (dunia) Hesti Rahayu 100% → 67% tercapai — 8K2 (dunia) Indra Kusuma 100% → 67% tercapai — 8K2 (dunia) Jeni Amalia 100% → 67% tercapai — 8K2 (dunia) Kiki Permana 100% → 67% tercapai — 8K2 (dunia) Lia Octaviani 100% → 67% tercapai — Konfirmasi perbaikan Anda yang mengusulkan perbaikan ini. Orang kedua yang mengonfirmasinya.",
+        "lebar_L-C1": {
+          "viewport": 1280,
+          "dokumen": 1280,
+          "tubuh": 1280
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5629
+    },
+    {
+      "id": "C2",
+      "judul": "the confirmed correction with ONE skipped assignment (8K1)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-c2-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C2": "Antrean Tinjauan Perbaikan kunci jawaban Barisan Bilangan Awal Pertanyaan Beda barisan 2, 5, 8, 11 adalah? A. 3 B. 2 C. 5 D. 6 KUNCI SEKARANG A KUNCI YANG DIUSULKAN B ALASAN Sintetis: kunci soal ini dikoreksi (dunia audit KC1). DIUSULKAN OLEH Yohana Simanjuntak · 8 Des 2026, 11.42 WIB Yang terdampak Soal ini ada di 5 sesi yang sudah selesai, di 1 sekolah. Bila kunci diperbaiki: 3 hasil berubah · 0 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan. Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Konfirmasi perbaikan Selesai. 5 hasil dihitung ulang pada 8 Des 2026, 11.42 WIB. Hasil asli dan jawaban murid tetap tersimpan. 1 penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.",
+        "lebar_L-C2": {
+          "viewport": 1280,
+          "dokumen": 1280,
+          "tubuh": 1280
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5056
+    },
+    {
+      "id": "C3",
+      "judul": "the confirmed correction with SEVERAL skipped assignments (8M1, 8M2, 8M3)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-c3-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C3": "Antrean Tinjauan Perbaikan kunci jawaban Barisan Bilangan Lanjut Pertanyaan Beda barisan 2, 5, 8, 11 adalah? A. 3 B. 2 C. 5 D. 6 KUNCI SEKARANG A KUNCI YANG DIUSULKAN B ALASAN Sintetis: kunci soal ini dikoreksi (dunia audit KC1, tiga kelas sudah mulai). DIUSULKAN OLEH Yohana Simanjuntak · 8 Des 2026, 11.42 WIB Yang terdampak Soal ini ada di 1 sesi yang sudah selesai, di 1 sekolah. Bila kunci diperbaiki: 1 hasil berubah · 0 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 0 sertifikat baru dapat diterbitkan. Pilihan A akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Pilihan B akan kehilangan alasan dan pemahaman keliru terkaitnya, karena benar-salahnya berubah. Kunci diperbaiki sekarang; alasannya ditulis sesudahnya. Konfirmasi perbaikan Selesai. 1 hasil dihitung ulang pada 8 Des 2026, 11.42 WIB. Hasil asli dan jawaban murid tetap tersimpan. 3 penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.",
+        "lebar_L-C3": {
+          "viewport": 1280,
+          "dokumen": 1280,
+          "tubuh": 1280
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 4980
+    },
+    {
+      "id": "C4",
+      "judul": "the school notice on /konfigurasi as the school admin (the school with results; one school in this world)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-c4-konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_C4": "Konfigurasi Sekolah: PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Yang menunggu Penilaian soal di Barisan Bilangan Lanjut diperbaiki pada 8 Des 2026. 1 hasil di sekolah ini dihitung ulang; 0 sertifikat sedang ditinjau. Kelas yang tetap memakai tes yang sama: 8M1 (dunia), 8M2 (dunia), 8M3 (dunia). Hasilnya tetap dinilai dengan kunci yang diperbaiki. Penilaian soal di Barisan Bilangan Awal diperbaiki pada 8 Des 2026. 5 hasil di sekolah ini dihitung ulang; 0 sertifikat sedang ditinjau. Kelas yang tetap memakai tes yang sama: 8K1 (dunia). Hasilnya tetap dinilai dengan kunci yang diperbaiki. Persiapan sekolah Apa yang sudah siap di sekolah ini, dan apa yang masih perlu dikerjakan sebelum guru dan murid mulai. Sudah Kelas aktif · 18 Sudah Murid yang sudah ditempatkan di Kelas · 56 Belum Setiap Kelas punya guru Kelas yang belum punya guru: 8M1 (dunia) (TA 2026/2027 (dunia audit)), 8M2 (dunia) (TA 2026/2027 (dunia audit)), 8M3 (dunia) (TA 2026/2027 (dunia audit)), 8M4 (dunia) (TA 2026/2027 (dunia audit)) Beri peran Guru untuk Kelas itu di Peran & akses. Sekolah dan tahun ajaran Struktur sekolah Batas ketuntasan Kenaikan kelas dan kelulusan Sistem & Konfigurasi Murid Pindah kelas Perpindahan murid Staf dan akses Peran & akses Peserta pengembangan profesi Jejak audit Catatan masuk dan cetak Laporan dan templat Laporan Templat laporan Dukungan Laporan masalah Pemeliharaan dan pengumuman",
+        "kalimat_pemberitahuan": "Konfigurasi Sekolah: PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Yang menunggu Penilaian soal di Barisan Bilangan Lanjut diperbaiki pada 8 Des 2026. 1 hasil di sekolah ini dihitung ulang; 0 sertifikat sedang ditinjau. Kelas yang tetap memakai tes yang sama: 8M1 (dunia), 8M2 (dunia), 8M3 (dunia). Hasilnya tetap dinilai dengan kunci yang diperbaiki. Penilaian soal di Barisan Bilangan Awal diperbaiki pada 8 Des 2026. 5 hasil di sekolah ini dihitung ulang; 0 sertifikat sedang ditinjau. Kelas yang tetap memakai tes yang sama: 8K1 (dunia). Hasilnya tetap dinilai dengan kunci yang diperbaiki. Persiapan sekolah Apa yang sudah siap di sekolah ini, dan apa yang masih perlu dikerjakan sebelum guru dan murid mulai. Sudah Kelas aktif · 18 Sudah Murid yang sudah ditempatkan di Kelas · 56 Belum Setiap Kelas punya guru Kelas ",
+        "lebar_L-C4": {
+          "viewport": 1280,
+          "dokumen": 1280,
+          "tubuh": 1280
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5643
+    }
+  ],
+  "selesai": "2026-12-08T04:47:36.390Z",
+  "sampai_akhir": true
+}

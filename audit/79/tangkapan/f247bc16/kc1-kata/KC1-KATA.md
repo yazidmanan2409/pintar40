@@ -1,0 +1,10 @@
+# KC1 captures for Daisy's words, on f247bc16168f26ce6215f3225e7ea0761672e311 (ar79/kc1-c), ID and EN at 1280/390/320
+
+Script ar-kc1-kata.mjs (capture-only; assertions: each page loaded with its correction on it, no sideways scroll; ID and EN ACCEPTED, 0 red). World: ard2-kisi + kc1-kisi + kc2-kisi.
+Read as the school admin (w14.admin) on /studio/tinjau/kunci/<correction> and /konfigurasi. PNGs and the full text (words_*) are in id/ and en/ (standar-<lang>-<width>/).
+- C1  the PENDING correction (a second question of «Barisan Bilangan Awal», proposed by the school admin): the preview «Yang terdampak … Bila kunci diperbaiki: 12 hasil berubah · 6 keputusan target berubah …» and the per-class table.
+- C2  the confirmed correction with ONE skipped assignment (8K1): «Konfirmasi perbaikan. Selesai. 5 hasil dihitung ulang … 1 penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.»
+- C3  the confirmed correction with SEVERAL skipped (8M1, 8M2, 8M3): «… 3 penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; …» (and 1 moved: 8M4)
+- C4  /konfigurasi, the school notice (school with results; one school): «Penilaian soal di Barisan Bilangan Lanjut diperbaiki pada 8 Des 2026. 1 hasil di sekolah ini dihitung ulang; 0 sertifikat sedang ditinjau. Kelas yang tetap memakai tes yang sama: 8M1 (dunia), 8M2 (dunia), 8M3 (dunia). Hasilnya tetap dinilai dengan kunci yang diperbaiki.» and the same for «Barisan Bilangan Awal» with 8K1.
+NOT CAPTURED (stated limits): (1) the confirmation sentence as the SECOND person who confirms sees it with the confirm button: the persona that confirms by function (w18.kaprodi) cannot open Studio in this world (the portal answers), and the proposer (the school admin) cannot confirm, so C1 is the proposer's preview;
+(2) the school notice for a school with ONLY skipped classes, and the confirming school's total-only notice with no other school's class names: the world has one school and no content distributed to a second.
