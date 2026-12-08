@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { t, format, type HleEvent, type Locale, type Persona } from "@/lib/hle";
-import { artiKey, kataPanel, type KeadaanTanpaPutusan, type Posisi } from "@/lib/siklus";
+import { artiKey, kataPanel, type KeadaanTanpaPutusan, type Posisi, type Putusan } from "@/lib/siklus";
 import JejakSiklus from "./JejakSiklus";
 
 /**
@@ -22,6 +22,7 @@ export default function PanelLanjut({
   persona,
   catatan = null,
   tanpaPutusan = null,
+  target = null,
 }: {
   subjek: string;
   judul: string;
@@ -36,6 +37,8 @@ export default function PanelLanjut({
   persona: Persona;
   /** AR-C row 5b, Daisy R5-D: the chapter's Uji Penguasaan in force is not counted or not official: its heading and line, «Lihat semua langkah» alone */
   tanpaPutusan?: KeadaanTanpaPutusan | null;
+  /** AR-E (E1): the chapter's verdict, said beside «Selesai» exactly as the chapter card says it */
+  target?: Putusan | null;
 }) {
   const s = (k: HleEvent) => t(k, persona, { locale });
   const kata = kataPanel(posisi, tanpaPutusan);
@@ -49,6 +52,7 @@ export default function PanelLanjut({
       </p>
       <h2>
         {s(kata.judul as HleEvent)}
+        {!tanpaPutusan && posisi.langkah === "HASIL" && target ? ` · ${s(`siklus.putusan.${target}` as HleEvent)}` : ""}
         {!tanpaPutusan && posisi.langkah === "PELAJARAN" && posisi.pelajaranTotal > 0
           ? ` — ${format.number(posisi.pelajaranSelesai, locale)} ${s("siklus.dari")} ${format.number(posisi.pelajaranTotal, locale)} ${s("siklus.selesai_n")}`
           : ""}

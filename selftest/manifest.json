@@ -8997,6 +8997,26 @@
       "proves": "KC1, selftest/kc1-app.test.ts over the source of /konfigurasi: the school notice draws the classes line only above 0 with the school's own class names, keeps a notice for a school with skipped classes and no recalculated result, and draws the recalculation line only when it had results recalculated"
     },
     {
+      "id": "ARE1-A01",
+      "runner": "static",
+      "proves": "AR-E E1 (ARE-K01), selftest/are1-app.test.ts over the copy table (src/lib/hle.ts): Daisy's five keys have exactly her Indonesian and English text, and the old retake sentence is gone"
+    },
+    {
+      "id": "ARE1-A02",
+      "runner": "static",
+      "proves": "AR-E E1, selftest/are1-app.test.ts over the executed output of src/lib/siklus.ts: the honest end says it cannot be taken again yet for BELUM and BELUM_CAPAI on /lanjut and on the home, every other verdict keeps the old words; the plant that removes the rule is seen"
+    },
+    {
+      "id": "ARE1-A03",
+      "runner": "static",
+      "proves": "AR-E E1, selftest/are1-app.test.ts over the rendered html of the lead panel: it says Selesai and the verdict for a finished chapter with a verdict, nothing for another step or a chapter not counted; the plant that removes the suffix is seen"
+    },
+    {
+      "id": "ARE1-A04",
+      "runner": "static",
+      "proves": "AR-E E1, selftest/are1-app.test.ts over the source of /lanjut and the home: the honest end is drawn through the verdict rules and the panel is handed its verdict"
+    },
+    {
       "id": "E3A-D01",
       "runner": "static",
       "requires": ["db"],
@@ -9036,6 +9056,12 @@
       "runner": "static",
       "requires": ["db"],
       "proves": "E3b (check only, L-76), selftest/e3b-db.test.ts executes against the database, rolled back, through recovery_by_pin: a suspended person and a closed person, each given their right PIN, answer exactly as a wrong PIN and an unknown PINTAR ID do (WRONG, no notice, no owner, no recovery grant, one failure on the ladder) while a live person's right PIN opens; the plant that drops recovery_attempt's suspension condition is seen"
+    },
+    {
+      "id": "T1-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "T1, red first, selftest/t1-db.test.ts executes against the database, rolled back: selftest.kode_sekolah gives two schools given ONE seed two distinct school codes A-Z, one school per call, while the old one-statement shape (l1f4.sql before T1) with that seed raises 23505 on institutions_namespace_unique; the plant that removes the helper's exclusion of codes already taken is seen"
     },
 
     {
