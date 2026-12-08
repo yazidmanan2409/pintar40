@@ -114,8 +114,9 @@ export const KATA_D2R: Array<[HleEvent, string, string]> = [
   ["hasil.baca_lagi" as HleEvent, "Baca lagi:", "Read again:"],
   ["hasil.baca_lagi_arti" as HleEvent, "Bagian ini disarankan untuk dibaca lagi. Saran ini bukan penilaian atas penguasaan Anda pada bagian ini.",
     "These parts are suggested for reading again. This is advice, not a judgement of your mastery of them."],
-  ["hasil.ulang_boleh" as HleEvent, "Anda dapat mengerjakan Uji Penguasaan lagi sesuai aturan sekolah. Tanyakan kepada guru Anda kapan dapat mengulang.",
-    "You can take the Mastery Check again under your school's rules. Ask your teacher when you can retake it."],
+  // RESTATED (E1, ARE-K01, Daisy 7 Dec): the line no longer says «you can take it again»; it says it cannot be taken again yet
+  ["hasil.ulang_boleh" as HleEvent, "Uji Penguasaan ini belum dapat dikerjakan lagi. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.",
+    "This Mastery Check can't be taken again yet. Ask your teacher whether an extra attempt can be requested."],
   ["hasil.dijawab_tepat" as HleEvent, "dijawab tepat", "answered right"],
   // Daisy's §8 (2bfbd3d7): reworded so DAISY-26 needs no exemption
   ["hasil.tidak_ditampilkan" as HleEvent, "Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan.",

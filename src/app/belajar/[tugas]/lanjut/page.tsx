@@ -6,7 +6,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
 import { tugasSaya } from "@/lib/tugas-saya";
-import { putusan, posisi, peringkat, statusKey, sesiTerbuka, habisBoleh, kalimatKesempatan, teksKesempatan, type Kandidat } from "@/lib/siklus";
+import { putusan, posisi, peringkat, statusKey, sesiTerbuka, habisBoleh, kataHabis, kalimatKesempatan, teksKesempatan, type Kandidat } from "@/lib/siklus";
 import { rendersCredential, type CertificateStatus } from "@/lib/sertifikat-kontrak";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
@@ -186,9 +186,9 @@ export default async function Lanjut({ params }: { params: Promise<{ tugas: stri
           /* THE HONEST END. This state is designed, not an empty page. AR-C row 5b, Daisy R5-D: never beside a sitting
              the record does not count; its notice above is the whole page then */
           <section className="pin-sec">
-            <h2>{s("siklus.habis.judul")}</h2>
+            <h2>{s(kataHabis(target).judul as HleEvent)}</h2>
             <div className="pin-tugas">
-              <span className="pin-tstatus">{s("siklus.habis.isi")}</span>
+              <span className="pin-tstatus">{s(kataHabis(target).isi as HleEvent)}</span>
             </div>
           </section>
         ) : null}
