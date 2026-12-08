@@ -2449,3 +2449,20 @@ Full pace resumes on the owner's morning.
 - **Merged:** 05:57Z, merge commit ec4b494a, sha-pinned to f247bc16; 15 files, no protected path; staging 326 before.
 - **Staging AFTER:** 327, latest 20270131100000; key_corrections 0, notices 0; assignment_ids_dilewati uuid[] default '{}'; assignment_has_started and koreksi_kunci_pindah false for anon, authenticated, service_role, PUBLIC 0; tegaskan and pemberitahuan grants as before. Staging workflow 47998185439 success.
 - **Method lessons applied:** the walk brief names the batch's own changed screens at freeze; checks follow run finish times, not fixed intervals.
+
+### 8 Dec 07:05Z: Owner: Bob resumes command (standing instruction)
+
+- **The earlier Bob session resumes full authority as Chief Architect.** The renewed Bob session is stood down and told to take no action; its pending E3a check, its driver and an inbound message are disabled.
+- **The owner's terms:**
+  - team assignments and standing owner authorisations remain valid;
+  - team members may open PRs for 4.1 work Bob assigns; only Bob merges routine PRs, under the existing acceptance requirements;
+  - keep everyone engaged; never use the owner as a relay between sessions;
+  - escalate only production, spending, material scope, and matters genuinely needing him;
+  - protected files, safeguards and acceptance requirements are unchanged;
+  - no new audits, handover exercises, governance or documentation exercises, or plans; the knowledge-base exercise stays paused;
+  - continue if the owner is unavailable.
+- **State at takeover:**
+  - main ec4b494a (KC1), ci success; journeys on main green;
+  - E3a #64 frozen at 76d905a9: journeys 48002082496 audited RELEASE_SHA 76d905a9 (checked in the log); ci 48004705358 running;
+  - E1 built locally (ar79/e1-b, not pushed);
+  - E2a next, with Sharon's red tests first.
