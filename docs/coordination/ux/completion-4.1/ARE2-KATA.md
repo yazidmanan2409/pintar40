@@ -10,7 +10,7 @@ The key suffix is the code lowercased, as today. **If the RPC names a code diffe
 | Mark with no completed check on the current revision | `content_check_not_run` | new |
 | Mark with an open mandatory finding | `content_check_errors` | **exists, unchanged** («…jadi paket belum ditandai lolos…») |
 | Either mark with a pending AI draft (L-143) | `content_pending_draft` | new; no count, so it fits the RPC's code without a figure |
-| Approval when the mark is stale (edit, or a draft added, after the mark) | `content_mark_stale` | new; addressed to the approver |
+| Approve, lock or publish when the mark is stale (edit, or a draft added, after the mark) | `content_mark_stale` | new; ONE neutral line for all three steps («…lalu ulangi langkah ini»), reworded 8 Dec after E2's refusal-codes map (CHECK_STALE is raised at approve, freeze and publish) |
 | Approval's own re-check finds an ERROR | `content_approve_check_errors` | new; says the check ran again |
 | Locking the release: the re-check finds an ERROR | `content_seal_check_errors` | new |
 | Publishing: the re-check finds an ERROR | `content_publish_check_errors` | new |
@@ -26,3 +26,9 @@ The key suffix is the code lowercased, as today. **If the RPC names a code diffe
 4. The existing key `galat.ai_belum_diterima` (with its count, before «Ajukan») is unchanged.
 5. kata-terlarang v3.3: no rule in scope for these keys (checked by prefix scope).
 **Walk (Z-UX):** the mark with no check; after a clean check; after an edit (stale line on the approval step, approval refused with `content_mark_stale`); with a pending draft, then after deciding it; a draft added after the mark. ID and EN at 1280, 390, 320.
+
+## Update 8 Dec, after ARE2-REFUSAL-CODES.md (`ar79/e2` 121feea0)
+- **CONTENT_CHECK_STALE is raised at approve, freeze AND publish** (reviewer and publisher), so `content_mark_stale` is now ONE neutral line for the three steps: ID «Isi paket berubah sesudah ditandai lolos, jadi tandanya tidak berlaku lagi. Minta penyusun memeriksa dan menandai lolos lagi, lalu ulangi langkah ini.» EN «The package changed after it was marked as passed, so the mark no longer holds. Ask the author to check it and mark it as passed again, then repeat this step.»
+- **CONTENT_CHECK_ERRORS is one code on four paths** (the mark, approve, freeze, publish) and the map gives it «no new text». The existing line says «… belum ditandai lolos», true only at the mark. The refusal's TEXT is chosen by the step the action was taking (the TS action knows it), not by a new code: mark → `content_check_errors` (existing); approve → `content_approve_check_errors`; freeze → `content_seal_check_errors`; publish → `content_publish_check_errors`. No new code is needed; if the action cannot tell the step, tell me and I word one neutral line instead.
+- CHECK_MISSING and CHECK_STALE stay TWO lines (Bob 19:51Z); CHECK_MISSING is raised only at the mark; DRAFT_PENDING at the mark (both marks).
+- `alat/are2-harapan.json` is updated (10 keys, BELUM 10 on main).

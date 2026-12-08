@@ -10,8 +10,8 @@
       "Some questions are still AI drafts. Accept or delete each one, then mark again."
     ],
     "studio.konten.kode.content_mark_stale": [
-      "Isi paket berubah sesudah ditandai lolos, jadi tandanya tidak berlaku lagi dan isi belum dapat disetujui. Minta penyusun memeriksa dan menandai lolos lagi.",
-      "The package changed after it was marked as passed, so the mark no longer holds and the content cannot be approved yet. Ask the author to check it and mark it as passed again."
+      "Isi paket berubah sesudah ditandai lolos, jadi tandanya tidak berlaku lagi. Minta penyusun memeriksa dan menandai lolos lagi, lalu ulangi langkah ini.",
+      "The package changed after it was marked as passed, so the mark no longer holds. Ask the author to check it and mark it as passed again, then repeat this step."
     ],
     "studio.konten.kode.content_approve_check_errors": [
       "Pemeriksaan isi dijalankan lagi saat Anda menyetujui dan menemukan hal yang wajib diperbaiki, jadi isi belum dapat disetujui. Penyusun perlu memperbaikinya (lihat Temuan), lalu menandai lolos lagi.",
