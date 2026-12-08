@@ -2596,3 +2596,15 @@ Full pace resumes on the owner's morning.
   - Against main, the PR is still the one-line change.
   - Main does not move.
 - **Waiting on:** ci 48030400841, then Sharon's re-confirmation, then notice to the owner.
+
+### 8 Dec 09:46Z: Bob's decision (owner's authority): today stops after T1 closes
+
+- **Owner:** «if… finish at E3b today is too ambitious… determine a sensible stopping point… Stop at a clean batch boundary, with no incomplete merge or staging acceptance.» The decision is delegated to Bob.
+- **Decision: today ends when E1 and T1 are closed.**
+  - E1 is words only and T1 is test only: neither has a migration or a staging step.
+  - E1's preflight ends about 10:35Z. T1's preflight then runs while E1 is walked and its ci runs. Both close well within the day.
+  - T1 also removes this morning's main-ci collision, so tomorrow starts on a reliable main.
+- **Why not E2a today:** it is HIGH security, carries a migration, needs a staging BEFORE and AFTER and Sharon's full review. Starting it late risks either an incomplete staging acceptance or rushing it.
+- **Tomorrow's starting point:** E2a → KC2 → E3b → E4 (E4a first, with the distributed «Koreksi» gate; then E4b1, with the shared cause-line helper).
+- **Allowed after T1 closes:** E2a, KC2 and E3b may be built and pushed to their branches, but nothing is frozen or merged.
+- **At stop:** everyone pushes, deletes their own scheduled actions and reports their heads. Bob disables his driver and verifies no trigger is enabled. Sessions are saved, not renewed.
