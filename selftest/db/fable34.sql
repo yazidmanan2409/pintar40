@@ -189,6 +189,8 @@ begin
     select coalesce(sum(h.count), 0) into v_ar0 from public.studio_home() h where h.bucket = 'ACTION_REQUIRED' and h.institution_id = v_inst;
     v_c := public.create_course_revision(v_src);
     perform public.langkah_konten(v_c, 'STRUCTURED');
+    -- RESTATED (E2a, 20270131120000): the database holds the content check at the mark; the author runs it first, as the screen does
+    perform public.validate_course_content(v_c); perform public.run_mcq_quality(v_c);
     perform public.langkah_konten(v_c, 'VALIDATED');
     select coalesce(sum(h.count), 0) into v_ar1 from public.studio_home() h where h.bucket = 'ACTION_REQUIRED' and h.institution_id = v_inst;
     if v_ar1 <> v_ar0 + 1 then h01 := h01 || format('a package at «Ajukan» is not the author''s draft to submit (%s → %s)', v_ar0, v_ar1); end if;

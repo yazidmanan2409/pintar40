@@ -54,6 +54,11 @@ create or replace function selftest.f12_advance(p_course uuid, p_to public.conte
 returns void language plpgsql set search_path = public, pg_temp as $$
 declare v_me uuid := public.current_person_id();
 begin
+  -- E2a (20270131120000): the database holds the content check at the mark; the author runs it first, as the screen does
+  if p_to = 'VALIDATED' then
+    perform public.validate_course_content(p_course);
+    perform public.run_mcq_quality(p_course);
+  end if;
   if p_to = 'APPROVED' then
     update public.items set status = p_to, reviewed_by_person_id = v_me
      where lesson_id in (select l.id from public.lessons l join public.modules m on m.id = l.module_id where m.course_id = p_course);
@@ -379,16 +384,28 @@ begin
     -- ═══════════════════════════════════════════════════════════════════════
     begin
       perform selftest.as_user_uid(v_guru);
+      -- RESTATED (E2a): built with an option that does not reveal itself (the mark now runs the check and would refuse it)
       v_course_x := selftest.f12_course(v_a, selftest.f12_paket('Magnet ' || v_tag,
-        'Benda manakah yang disebut magnet batang?', 'Sebuah magnet batang', 'Sepotong kayu'));
+        'Benda manakah yang disebut magnet batang?', 'Sebuah besi berani', 'Sepotong kayu'));
+      -- RESTATED (E2a, 20270131120000): an approved course whose ERROR nobody found is no longer reachable by the product's own
+      -- paths (the mark runs the check and refuses it, and the approval runs it again). The seal's own readiness check is still
+      -- proved here, as a second line: the correct option is given the stem's words as the owner, findings left unwritten, and
+      -- the head of department approves with the course's status guard off (as fable23 plants a state the guard would refuse)
+      perform selftest.as_owner();
+      update public.item_options o set body = 'Sebuah magnet batang' from public.items i, public.lessons l, public.modules m
+       where o.item_id = i.id and i.lesson_id = l.id and l.module_id = m.id and m.course_id = v_course_x and o.is_correct;
+      alter table public.courses disable trigger courses_status_guard;
       perform selftest.as_user_uid(v_kajur);
       perform selftest.f12_advance(v_course_x, 'APPROVED');
+      perform selftest.as_owner();
+      alter table public.courses enable trigger courses_status_guard;
       perform selftest.as_user_uid(v_adm);
       v := public.create_release(v_course_x);
       v_rel_x := (v ->> 'release')::uuid;
       perform selftest.as_owner();
-      select count(*) into n from public.mcq_quality_findings f where f.course_id = v_course_x;
-      if n <> 0 then v_probs := selftest.f11_note(v_probs, 'F12-N02', 'the fixture already carries findings; the test would prove nothing'); end if;
+      -- RESTATED (E2a): the check ran at the mark on the clean content, so the precondition is the finding under test: none yet
+      select count(*) into n from public.mcq_quality_findings f where f.course_id = v_course_x and f.pattern_class = 'STEM_REVEALS_ANSWER';
+      if n <> 0 then v_probs := selftest.f11_note(v_probs, 'F12-N02', 'the fixture already carries the finding; the test would prove nothing'); end if;
       perform selftest.as_user_uid(v_kajur);
       v := public.freeze_release(v_rel_x);
       perform selftest.as_owner();
