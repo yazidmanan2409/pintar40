@@ -2441,3 +2441,11 @@ Full pace resumes on the owner's morning.
 - **Staging AFTER:** 326 applied, latest 20270130120000; four figure fingerprints identical to BEFORE; withheld 0; grants on the four calculators false for anon, authenticated and service_role; PUBLIC 0. As expected.
 - **Staging workflow 47960660638:** migration and sign-in settings passed; failed only at the email-settings write (TCP timeout to the mail host), unrelated to AR-D3; one re-run requested.
 - **Sequencing lesson applied:** main's strict up-to-date rule means main must not move under a frozen batch; merges are ordered (AR-D3, then Mailpit #62, then KC1's freeze).
+
+## 8 Dec 2026, 06:18Z · KC1 merged; staging AFTER
+
+- **Frozen:** f247bc16 (ar79/kc1-c), PR #63 opened 03:59Z on main bc3c6ad3. ci 47983012892 and journeys 47983009462 (RELEASE_SHA f247bc16) success at 04:33Z.
+- **Acceptance:** security FINAL 05:54Z; words and presentation PASS (incl. confirmation dialog at 320); walk green on KC1's own assertions. Carried, not KC1's: H-ringkasan-390 (class report 3px at 390/320, pre-existing page); EN singular at n=1 and EN «Yang menunggu» heading (wording list 14, 15). Second school's notice rests on KC1-D06.
+- **Merged:** 05:57Z, merge commit ec4b494a, sha-pinned to f247bc16; 15 files, no protected path; staging 326 before.
+- **Staging AFTER:** 327, latest 20270131100000; key_corrections 0, notices 0; assignment_ids_dilewati uuid[] default '{}'; assignment_has_started and koreksi_kunci_pindah false for anon, authenticated, service_role, PUBLIC 0; tegaskan and pemberitahuan grants as before. Staging workflow 47998185439 success.
+- **Method lessons applied:** the walk brief names the batch's own changed screens at freeze; checks follow run finish times, not fixed intervals.
