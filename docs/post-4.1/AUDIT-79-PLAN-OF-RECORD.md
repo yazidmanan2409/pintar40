@@ -2608,3 +2608,10 @@ Full pace resumes on the owner's morning.
 - **Tomorrow's starting point:** E2a → KC2 → E3b → E4 (E4a first, with the distributed «Koreksi» gate; then E4b1, with the shared cause-line helper).
 - **Allowed after T1 closes:** E2a, KC2 and E3b may be built and pushed to their branches, but nothing is frozen or merged.
 - **At stop:** everyone pushes, deletes their own scheduled actions and reports their heads. Bob disables his driver and verifies no trigger is enabled. Sessions are saved, not renewed.
+
+### 8 Dec 09:52Z: KC2 WITHDRAWN: a walk gap, not a defect
+
+- **Second Eye's reading, then Z-UX's walk** (claude/audit-79-world f474210d): a head of department holds two pairs serving /studio. They land on the purpose chooser «/?lanjut=…/kunci/<id>» (designed C4). Each pair leads to the page with the confirm control enabled (4/4), and one confirm reached CONFIRMED. ar-kc2.mjs now presses a pair and is green on main.
+- **KC2 is withdrawn;** no build.
+- **Caveat carried to E4a:** in E3a item (5), the head-of-department must-not held without reaching the page, so it was vacuous for that persona. E4a's walk (with the pair-pressing fix) must show it with the page reached. Sharon is told.
+- **Lesson (OBSERVATION):** a walk must reach the page before judging a must-not on it. A chooser landing counts as «not reached», not «not shown».
