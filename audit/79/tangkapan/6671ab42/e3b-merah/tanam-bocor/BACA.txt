@@ -1,0 +1,21 @@
+EVIDENCE PACKAGE · AR-E E3b check
+Run validity: FAILED (12 assertion(s) MERAH)
+Product commit: 6671ab42b203f29f67c015c11eacb4c125e37371 (siap.sh --app READY: siap: disk ok (47.5G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131110000); siap: app ok (pid 4524 from /home/user/ard2, stamped 6671ab42b203); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/e3b-t); READY; last migration after load -)
+Script commit: f4dd88a89fa51f01889a2767a7d3266411c3c309
+Run: 2026-12-08T08:20:42.225Z to 2026-12-08T08:21:55.120Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: main: 6671ab42b203f29f67c015c11eacb4c125e37371 at the start (2026-12-08T08:20:43.586Z), 6671ab42b203f29f67c015c11eacb4c125e37371 at the end (2026-12-08T08:21:54.681Z); asked 6671ab42b203f29f67c015c11eacb4c125e37371: SAME
+Steps: 8 REACHED, 0 STOPPED. Assertions: 1 HIJAU, 12 MERAH (1 file(s) ar-e3b.jsonl).
+Visible text: 8 words_* record(s) in langkah.json. Screens: 8 PNG(s).
+Stated limit: a NOT-STARTED class on an older release cannot arise after KC1 (the correction moves it), so each admin's own row judged is the STARTED 8A (disabled, RELEASE_MOVE_STARTED); the enabled move is not in the world; a school's 8B sits on the newest release: whether it is drawn as a row is recorded (form_pindah), not judged; the head of department lands on the role chooser «/» (KC2); its must-not holds without the page
+Files:
+  ar-e3b/standar-id-1280/ar-e3b.jsonl
+  ar-e3b/standar-id-1280/langkah.json
+  ar-e3b/standar-id-1280/01-e3b-ds-a-admin-asal.png
+  ar-e3b/standar-id-1280/02-e3b-ds-a-admin-koreksi.png
+  ar-e3b/standar-id-1280/03-e3b-ds-b-admin-asal.png
+  ar-e3b/standar-id-1280/04-e3b-ds-b-admin-koreksi.png
+  ar-e3b/standar-id-1280/05-e3b-ds-a-kaprodi-asal.png
+  ar-e3b/standar-id-1280/06-e3b-ds-a-kaprodi-koreksi.png
+  ar-e3b/standar-id-1280/07-e3b-ds-b-murid1-asal.png
+  ar-e3b/standar-id-1280/08-e3b-ds-b-murid1-koreksi.png

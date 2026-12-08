@@ -1,0 +1,13 @@
+{"id":"PRE-E3b","titik":"database","hasil":"HIJAU","kelas_8A_di_R1_dan_8B_di_R2":"2/2","waktu":"2026-12-08T08:19:22.215Z"}
+{"id":"E3B-a-bagian-asal","titik":"/studio/paket (asal)","hasil":"MERAH","form_sendiri_8A":{"ada":false,"kode":null},"waktu":"2026-12-08T08:19:28.072Z"}
+{"id":"E3B-a-tidak-lain-asal","titik":"/studio/paket (asal)","hasil":"HIJAU","form_sekolah_lain":0,"nama_sekolah_lain":[],"waktu":"2026-12-08T08:19:28.072Z"}
+{"id":"E3B-a-bagian-koreksi","titik":"/studio/paket (koreksi)","hasil":"MERAH","form_sendiri_8A":{"ada":false,"kode":null},"waktu":"2026-12-08T08:19:33.942Z"}
+{"id":"E3B-a-tidak-lain-koreksi","titik":"/studio/paket (koreksi)","hasil":"HIJAU","form_sekolah_lain":0,"nama_sekolah_lain":[],"waktu":"2026-12-08T08:19:33.942Z"}
+{"id":"E3B-b-bagian-asal","titik":"/studio/paket (asal)","hasil":"MERAH","form_sendiri_8A":{"ada":false,"kode":null},"waktu":"2026-12-08T08:19:39.499Z"}
+{"id":"E3B-b-tidak-lain-asal","titik":"/studio/paket (asal)","hasil":"HIJAU","form_sekolah_lain":0,"nama_sekolah_lain":[],"waktu":"2026-12-08T08:19:39.499Z"}
+{"id":"E3B-b-bagian-koreksi","titik":"/studio/paket (koreksi)","hasil":"MERAH","form_sendiri_8A":{"ada":false,"kode":null},"waktu":"2026-12-08T08:19:44.583Z"}
+{"id":"E3B-b-tidak-lain-koreksi","titik":"/studio/paket (koreksi)","hasil":"HIJAU","form_sekolah_lain":0,"nama_sekolah_lain":[],"waktu":"2026-12-08T08:19:44.583Z"}
+{"id":"E3B-ds.a.kaprodi-tanpa-form-asal","titik":"/studio/paket (asal)","hasil":"HIJAU","form_pindah":0,"url_akhir":"/","waktu":"2026-12-08T08:19:49.423Z"}
+{"id":"E3B-ds.a.kaprodi-tanpa-form-koreksi","titik":"/studio/paket (koreksi)","hasil":"HIJAU","form_pindah":0,"url_akhir":"/","waktu":"2026-12-08T08:20:06.737Z"}
+{"id":"E3B-ds.b.murid1-tanpa-form-asal","titik":"/studio/paket (asal)","hasil":"HIJAU","form_pindah":0,"url_akhir":"/studio/paket/94439d41-3712-40ef-9a65-29f90fb1fc0d","waktu":"2026-12-08T08:20:25.031Z"}
+{"id":"E3B-ds.b.murid1-tanpa-form-koreksi","titik":"/studio/paket (koreksi)","hasil":"HIJAU","form_pindah":0,"url_akhir":"/studio/paket/404c12e3-8e23-46ec-8d82-9247ee075833","waktu":"2026-12-08T08:20:29.788Z"}
