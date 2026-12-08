@@ -2506,3 +2506,8 @@ Full pace resumes on the owner's morning.
   - move_learning_assignment_release: unchanged by construction (the migration grants and revokes only the two new functions).
 - **Next:** Sharon's S8 after main ci; E1 (main merged in, full preflight, freeze, walk); E2a's red tests.
 - **Owed to Z-UX:** the two-school no-oracle walk, when his world exists.
+
+### 8 Dec 07:32Z: Daisy on E3a's cause line; a shared rule placed in E4b1
+
+- **Daisy:** the refusal words are right as an offered-state line. The line is visible and sits next to its control, but it is not tied to the control for a screen reader: no id, no aria-describedby, and a disabled control is not focusable. She did not hold E3a.
+- **Placement (Bob):** one shared helper. The cause line gets an id, the control gets aria-describedby, and a control that must stay keyboard-reachable uses aria-disabled. It is built once in E4b1, with a component test and a plant, reused in E4b2–E4b4 and E4c, and retrofitted to E3a's «Koreksi» row in the same batch (same root cause).
