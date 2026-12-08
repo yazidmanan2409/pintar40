@@ -9031,6 +9031,12 @@
       "runner": "static",
       "proves": "E3a, selftest/e3a-app.test.ts over the source of the Studio package page: it asks release_move_readiness for each assignment and target, draws the refusal's existing words for the move's two codes, disables what the move would refuse, and the action does not use the read"
     },
+    {
+      "id": "T1-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "T1, red first, selftest/t1-db.test.ts executes against the database, rolled back: selftest.kode_sekolah gives two schools given ONE seed two distinct school codes A-Z, one school per call, while the old one-statement shape (l1f4.sql before T1) with that seed raises 23505 on institutions_namespace_unique; the plant that removes the helper's exclusion of codes already taken is seen"
+    },
 
     {
       "id": "ARD3-D13",
