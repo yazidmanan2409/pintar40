@@ -159,6 +159,8 @@ const SUMBER_SEKOLAH = {
   definisi: "assessment_definitions",
   keputusan: "management_decisions",
   siklus: "feedback_cycles",
+  // E4a: a class's assignment (a release move is its school's act, on content the school owns or holds by distribution)
+  penugasan: "learning_assignments",
 } as const;
 export type JenisSasaran = keyof typeof SUMBER_SEKOLAH;
 

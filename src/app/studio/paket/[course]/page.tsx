@@ -152,7 +152,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
   const [{ data: rilisGaris }, { data: assignments }] = await Promise.all([
     supabase.from("plp_releases").select("id, course_id, version_label, status, published_at")
       .in("course_id", garis.length > 0 ? garis : [courseId]).order("published_at", { ascending: true }),
-    supabase.from("learning_assignments").select("id, plp_release_id, status, node_id")
+    supabase.from("learning_assignments").select("id, plp_release_id, status, node_id, institution_id")
       .in("course_id", garis.length > 0 ? garis : [courseId]).eq("status", "ACTIVE"),
   ]);
   // a course this one has been corrected by: the newest of the line after it, when there is one
@@ -340,9 +340,13 @@ export default async function Paket({ params, searchParams }: { params: Params; 
   // C1w (C1-R2): a published correction REPLACES its predecessor (C1w's publish_release), which then no longer reads as
   // published, so «two published releases» stopped being the condition: an assignment may move when the line holds a
   // published release other than the one it is on
-  const bolehPindah = can(inst, "CAN_ASSIGN_LEARNING")
-    && (assignments ?? []).some((a) => published.some((r) => r.id !== a.plp_release_id));
-  const kelasIds = bolehPindah ? [...new Set((assignments ?? []).map((a) => a.node_id as string))] : [];
+  // E4a: the move is the ASSIGNMENT's school's act (the database's move asks CAN_ASSIGN_LEARNING there, on content the school owns
+  // or holds by distribution), so the page asks the same can() in each assignment's own school, never in the course owner's; an
+  // assignment of a school the reader holds no such capability in is not drawn at all (no form, no class name)
+  const pindahan = (assignments ?? []).filter((a) =>
+    can(institutions.find((i) => i.id === a.institution_id), "CAN_ASSIGN_LEARNING"));
+  const bolehPindah = pindahan.some((a) => published.some((r) => r.id !== a.plp_release_id));
+  const kelasIds = bolehPindah ? [...new Set(pindahan.map((a) => a.node_id as string))] : [];
   const { data: kelasRows } = kelasIds.length > 0
     ? await supabase.from("org_nodes").select("id, name").in("id", kelasIds)
     : { data: [] as Array<{ id: string; name: string }> };
@@ -352,7 +356,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
   // draws the button as before.
   const pindahKode = new Map<string, string[]>();
   if (bolehPindah) {
-    await Promise.all((assignments ?? []).flatMap((a) => published.filter((r) => r.id !== a.plp_release_id).map(async (r) => {
+    await Promise.all(pindahan.flatMap((a) => published.filter((r) => r.id !== a.plp_release_id).map(async (r) => {
       const { data, error } = await supabase.rpc("release_move_readiness", { p_assignment: a.id as string, p_to_release: r.id as string });
       const kode = error || !Array.isArray(data) ? [] : (data as unknown[]).filter((k): k is string => typeof k === "string" && (KODE_PINDAH as readonly string[]).includes(k));
       pindahKode.set(`${a.id}|${r.id}`, kode);
@@ -761,8 +765,8 @@ export default async function Paket({ params, searchParams }: { params: Params; 
               each form says which class it moves and where that class is now. */}
           <h2 className="pin-studio-h3">{s("studio.paket.pindah.judul")}</h2>
           {/* E-K4: a move is answered in its assignment's block; here only when it names none on this page */}
-          <HasilDi q={sp} bagian="koreksi" kalimat={banner} barisDiHalaman={(assignments ?? []).map((a) => a.id as string)} />
-          {(assignments ?? []).map((a) => {
+          <HasilDi q={sp} bagian="koreksi" kalimat={banner} barisDiHalaman={pindahan.map((a) => a.id as string)} />
+          {pindahan.map((a) => {
             const tujuanA = published.filter((r) => r.id !== a.plp_release_id);
             const kodeDi = (r: { id: unknown }) => pindahKode.get(`${a.id}|${r.id}`) ?? [];
             // a started class cannot move to any release; a release with no cycle definition is refused as a target

@@ -9031,6 +9031,11 @@
       "runner": "static",
       "proves": "E3a, selftest/e3a-app.test.ts over the source of the Studio package page: it asks release_move_readiness for each assignment and target, draws the refusal's existing words for the move's two codes, disables what the move would refuse, and the action does not use the read"
     },
+    {
+      "id": "E4A-A01",
+      "runner": "static",
+      "proves": "E4a, red first, selftest/e4a-app.test.ts over the source of the Studio package page, the move action and the shared target lookup: the page asks CAN_ASSIGN_LEARNING in each assignment's own school and draws only those assignments (no form or class name of another school), and the move's context check is aimed at the assignment's school; the plants that put back the owner-school gate and the owner-school target are each seen"
+    },
 
     {
       "id": "ARD3-D13",
