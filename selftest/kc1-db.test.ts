@@ -39,7 +39,8 @@ const PINDAH = "public.koreksi_kunci_pindah(uuid,uuid,uuid)";
 const GERAK = "public.move_learning_assignment_release(uuid,uuid,text)";
 const TEGAS = "public.tegaskan_koreksi_kunci(uuid)";
 const P_SKIP: Tanam = { fn: PINDAH, dari: "if public.assignment_has_started(p_assignment) then return null; end if;", jadi: "" };
-const P_GERAK: Tanam = { fn: GERAK, dari: "if public.assignment_has_started(p_assignment) then", jadi: "if false then" };
+// RESTATED (E3a): the move reads KC1's predicate through the one rule (release_move_blockers); the defect is the move no longer asking it
+const P_GERAK: Tanam = { fn: GERAK, dari: "if v_bk = 'RELEASE_MOVE_STARTED' then", jadi: "if false then" };
 const P_DAFTAR_SEMUA: Tanam = { fn: TEGAS, dari: "and x.institution_id = k.institution_id)", jadi: "and true)" };
 const P_DAFTAR: Tanam = { fn: TEGAS, dari: "'daftar_dilewati', v_lewat,", jadi: "'daftar_dilewati', '[]'::jsonb," };
 
@@ -210,8 +211,10 @@ export const kc1DbTests: SelfTest[] = [
       c.expect(m.gerak === "PR060:RELEASE_MOVE_STARTED", `the move of the started class is refused as before: ${m.gerak}`);
       const raise = psql(`select position($t$raise exception using errcode = 'PR060', detail = 'RELEASE_MOVE_STARTED',
       message = 'a learner has already started this assignment, so its release is not moved: a correction after a start is a new assignment (INV-24)';$t$ in prosrc) > 0
-        and position('assignment_has_started(p_assignment)' in prosrc) > 0 from pg_proc where oid = '${GERAK}'::regprocedure`).trim();
-      c.expect(raise === "t", `the refusal's SQLSTATE, detail and text are unchanged, and the move reads the shared predicate: ${raise}`);
+        and position('release_move_blockers(p_assignment, p_to_release)' in prosrc) > 0
+        and (select position('assignment_has_started(p_assignment)' in prosrc) > 0 from pg_proc where oid = 'public.release_move_blockers(uuid,uuid)'::regprocedure)
+        from pg_proc where oid = '${GERAK}'::regprocedure`).trim();
+      c.expect(raise === "t", `the refusal's SQLSTATE, detail and text are unchanged, and the move reads the shared predicate through the one rule: ${raise}`);
       const p = lari(c, repoRoot, "p_gerak", [P_GERAK]);
       if (p) c.expect(p.gerak !== "PR060:RELEASE_MOVE_STARTED", `the plant (the move no longer reads the predicate) passes the check: it proves nothing: ${p.gerak}`);
       return c.verdict("the move still refuses a started assignment with the same code and text, now by the one predicate the correction uses; the plant is seen");
