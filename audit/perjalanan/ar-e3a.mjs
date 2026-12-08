@@ -54,7 +54,7 @@ for (const lebar of LEBAR) {
       // press-time: the offered state says no, so a FORCED submit (the stale-page case: the controls enabled by hand) must be refused with the SAME word
       let paksa = null;
       const f = j.page.locator(`#koreksi-${la}`);
-      await j.page.evaluate((id) => { const f2 = document.getElementById(`koreksi-${id}`); f2?.querySelectorAll("select, button").forEach((e) => { e.disabled = false; }); }, la);
+      await j.page.evaluate((id) => { const f2 = document.getElementById(`koreksi-${id}`); f2?.querySelectorAll("select, option, button").forEach((e) => { e.disabled = false; }); }, la);
       await f.locator("select").selectOption({ index: 1 }).catch(() => {});
       await f.locator("input[name=alasan]").fill("pemeriksaan E3a (sintetis)");
       await f.locator("button").click(); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(800);
