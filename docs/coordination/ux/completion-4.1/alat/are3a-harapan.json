@@ -48,6 +48,18 @@
     "config.koreksi_kunci.pemberitahuan": [
       "Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.",
       "The marking in {paket} was corrected on {tanggal}. {a} results at this school were recalculated; {c} certificates are under review."
+    ],
+    "config.koreksi_kunci.pemberitahuan.kelas_tetap.satu": [
+      "Kelas yang tetap memakai tes yang sama: {kelas}. Hasilnya tetap dinilai dengan kunci yang diperbaiki.",
+      "The class that stays on the same test: {kelas}. Its results are still marked with the corrected key."
+    ],
+    "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak": [
+      "Kelas yang tetap memakai tes yang sama: {kelas}. Hasilnya tetap dinilai dengan kunci yang diperbaiki.",
+      "The classes that stay on the same test: {kelas}. Their results are still marked with the corrected key."
+    ],
+    "audit.aksi.LEARNING_RELEASE_LEFT": [
+      "Kelas tetap memakai tes yang sama setelah kunci jawaban diperbaiki",
+      "Class stayed on the same test after an answer-key correction"
     ]
   }
 }
