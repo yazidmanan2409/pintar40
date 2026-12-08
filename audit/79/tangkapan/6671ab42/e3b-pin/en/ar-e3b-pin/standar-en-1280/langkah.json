@@ -1,0 +1,91 @@
+{
+  "perjalanan": "ar-e3b-pin",
+  "nama": "AR-E E3b · every PIN-recovery refusal carries the school-reset line",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC di sekolah dunia (sintetis)",
+    "keadaan fiksasi: kunci PIN dimajukan sampai ditangguhkan; Wulan belum selesai (sintetis)"
+  ],
+  "mulai": "2026-12-08T08:59:17.901Z",
+  "langkah": [
+    {
+      "id": "E3B-A",
+      "judul": "phase A: format refusals, wrong PINs, the lock, the address limit",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e3b-id_tidak_sah",
+        "02-e3b-pin_kosong",
+        "03-e3b-pin_tidak_cocok",
+        "04-e3b-pin_terkunci",
+        "05-e3b-pin_tunggu"
+      ],
+      "amatan": [],
+      "data": {
+        "words_ID_TIDAK_SAH": {
+          "tolak": "Check the PINTAR ID: 8 letters and digits, like A14C D7ST.",
+          "garis_sesudah": "If your school has recently reset your PIN, recover your account by email or ask your school administrator.",
+          "garis_ada": true
+        },
+        "words_PIN_KOSONG": {
+          "tolak": "Type your PIN: 4 digits.",
+          "garis_sesudah": "If your school has recently reset your PIN, recover your account by email or ask your school administrator.",
+          "garis_ada": true
+        },
+        "words_PIN_TIDAK_COCOK": {
+          "tolak": "The PINTAR ID or the PIN doesn't match. Check both, then try again.",
+          "garis_sesudah": "If your school has recently reset your PIN, recover your account by email or ask your school administrator.",
+          "garis_ada": true
+        },
+        "words_PIN_TERKUNCI": {
+          "tolak": "Recovery with a PIN for this PINTAR ID is locked for a while after several PINs that didn't match. You can still recover your account by email. Wait 60 minutes, then try again.",
+          "garis_sesudah": "If your school has recently reset your PIN, recover your account by email or ask your school administrator.",
+          "garis_ada": true
+        },
+        "words_PIN_TUNGGU": {
+          "tolak": "Too many tries from this network. Wait 29 seconds, then try again.",
+          "garis_sesudah": "If your school has recently reset your PIN, recover your account by email or ask your school administrator.",
+          "garis_ada": true
+        }
+      },
+      "tab": 0,
+      "url": "/masuk/lupa",
+      "ms": 13952
+    },
+    {
+      "id": "E3B-B",
+      "judul": "phase B: suspended, not yet activated, the time running out",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-e3b-pin_ditangguhkan",
+        "07-e3b-akun_belum_aktif",
+        "08-e3b-pemulihan_berakhir"
+      ],
+      "amatan": [],
+      "data": {
+        "words_PIN_DITANGGUHKAN": {
+          "tolak": "Recovery with a PIN for this PINTAR ID has been stopped after too many PINs that didn't match. Recover your account by email, then make a new PIN in My account.",
+          "garis_sesudah": "If your school has recently reset your PIN, recover your account by email or ask your school administrator.",
+          "garis_ada": true
+        },
+        "words_AKUN_BELUM_AKTIF": {
+          "tolak": "This account hasn't finished activation. Activate your PINTAR account first.",
+          "garis_sesudah": "If your school has recently reset your PIN, recover your account by email or ask your school administrator.",
+          "garis_ada": true
+        },
+        "words_PEMULIHAN_BERAKHIR": {
+          "tolak": "The time to make a new password has run out. Type your PINTAR ID and PIN again.",
+          "garis_sesudah": "If your school has recently reset your PIN, recover your account by email or ask your school administrator.",
+          "garis_ada": true
+        }
+      },
+      "tab": 0,
+      "url": "/masuk/lupa",
+      "ms": 21188
+    }
+  ],
+  "selesai": "2026-12-08T09:01:42.785Z",
+  "sampai_akhir": true
+}

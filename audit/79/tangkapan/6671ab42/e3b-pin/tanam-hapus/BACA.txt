@@ -1,0 +1,21 @@
+EVIDENCE PACKAGE · AR-E E3b PIN-recovery check
+Run validity: FAILED (8 assertion(s) MERAH)
+Product commit: 6671ab42b203f29f67c015c11eacb4c125e37371 (siap.sh --app READY: siap: disk ok (47.5G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131110000); siap: app ok (pid 7007 from /home/user/ard2, stamped 6671ab42b203); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/e3bp-t); READY; last migration after load 20270131110000)
+Script commit: 28e668bb433fa365aa64d0b45512db7221112c38
+Run: 2026-12-08T08:56:40.514Z to 2026-12-08T08:59:04.696Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: main: 6671ab42b203f29f67c015c11eacb4c125e37371 at the start (2026-12-08T08:56:41.485Z), 6671ab42b203f29f67c015c11eacb4c125e37371 at the end (2026-12-08T08:59:04.259Z); asked 6671ab42b203f29f67c015c11eacb4c125e37371: SAME
+Steps: 2 REACHED, 0 STOPPED. Assertions: 0 HIJAU, 8 MERAH (1 file(s) ar-e3b-pin.jsonl).
+Visible text: 8 words_* record(s) in langkah.json. Screens: 8 PNG(s).
+Stated limit: LAYANAN_TIDAK_TERSEDIA (the service cannot be asked) and PERMINTAAN_DITOLAK (no origin) are not produced: no product-side way to force them; PIN_DITANGGUHKAN's state is made by the product's own recovery_by_pin with the lock's end moved to the past between levels (time moved forward, as w10-kunci)
+Files:
+  ar-e3b-pin/standar-id-1280/ar-e3b-pin.jsonl
+  ar-e3b-pin/standar-id-1280/langkah.json
+  ar-e3b-pin/standar-id-1280/01-e3b-id_tidak_sah.png
+  ar-e3b-pin/standar-id-1280/02-e3b-pin_kosong.png
+  ar-e3b-pin/standar-id-1280/03-e3b-pin_tidak_cocok.png
+  ar-e3b-pin/standar-id-1280/04-e3b-pin_terkunci.png
+  ar-e3b-pin/standar-id-1280/05-e3b-pin_tunggu.png
+  ar-e3b-pin/standar-id-1280/06-e3b-pin_ditangguhkan.png
+  ar-e3b-pin/standar-id-1280/07-e3b-akun_belum_aktif.png
+  ar-e3b-pin/standar-id-1280/08-e3b-pemulihan_berakhir.png
