@@ -2566,3 +2566,12 @@ Full pace resumes on the owner's morning.
   - tomorrow's starting point is clearly recorded.
 - **Sessions are saved, not renewed** («After today's experience with the two Bobs, I would preserve the team's existing operational context wherever possible»).
 - **Tomorrow:** everyone resumes under the earlier Bob and goes straight into E4. «No lengthy morning synchronisation, no fresh planning exercise and no unnecessary repetition.»
+
+### 8 Dec 08:42Z: Correction: the «Koreksi» distributed-content gate belongs to E4a, not E3b
+
+- **Bob's 08:04Z placement was wrong.** AR79 plan §2b defines:
+  - E3b = «the PIN-recovery line on every PIN-recovery refusal (a check)»;
+  - E4a = «Studio "Pindahkan" (button #4)».
+- **The gate** (page.tsx:343, CAN_ASSIGN_LEARNING asked in the course owner's tenant) is button #4's, so it joins **E4a**, tomorrow's first E4 unit. Sharon's 08:25Z E3b conditions apply to E4a unchanged. Z-UX's two-school check (28e668bb) is E4a's walk.
+- **E3b stays as planned:** a check that every PIN-recovery refusal carries lupa.pin.reset_sekolah. Daisy: no new words.
+- **Today's order:** E1 → T1 → E2a → KC2 → E3b (PIN). Tomorrow starts with E4a.
