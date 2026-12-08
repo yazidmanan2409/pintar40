@@ -2575,3 +2575,8 @@ Full pace resumes on the owner's morning.
 - **The gate** (page.tsx:343, CAN_ASSIGN_LEARNING asked in the course owner's tenant) is button #4's, so it joins **E4a**, tomorrow's first E4 unit. Sharon's 08:25Z E3b conditions apply to E4a unchanged. Z-UX's two-school check (28e668bb) is E4a's walk.
 - **E3b stays as planned:** a check that every PIN-recovery refusal carries lupa.pin.reset_sekolah. Daisy: no new words.
 - **Today's order:** E1 → T1 → E2a → KC2 → E3b (PIN). Tomorrow starts with E4a.
+
+### 8 Dec 08:40Z: E3a CLOSED ON STAGING
+
+- **Sharon's S8** (894b0171): main ci 48010647616 attempt 2 on 6671ab42 succeeded, 19/19 jobs, with L1F4-K01..K08 passing. Staging 48010647557 succeeded, and Bob's AFTER (07:29:22Z) meets her conditions.
+- **The re-run is accepted** only with the cause named and T1 scheduled: codes distinct by construction, and a forced-same-code test red on today's l1f4.sql.
