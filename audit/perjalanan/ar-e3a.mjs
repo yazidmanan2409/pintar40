@@ -1,6 +1,6 @@
 // AR-E · E3a (first user: Studio «Pindahkan», button #4; impact map ARE3A-IMPACT.md on ar79/e3a): the button's STATE and the press-time refusal AGREE.
 // move_learning_assignment_release refuses with RELEASE_MOVE_STARTED once a learner has started the assignment. Today the Studio page offers «Pindahkan» for every assignment
-// whether or not it can be moved, and says why only AFTER the press. Like AR-D2's this JUDGES (ar-e3a.jsonl; exit by verdict). World ard2-kisi + kc1-kisi; needs KC1 merged (precondition PRE-E3a). Assertions: E3A-form-ada, E3A-keadaan-ditawarkan (a started assignment's button is not offered and says why BEFORE the press), E3A-sepakat (the state and the press-time refusal agree).
+// whether or not it can be moved, and says why only AFTER the press. Like AR-D2's this JUDGES (ar-e3a.jsonl; exit by verdict). World ard2-kisi + kc1-kisi; needs KC1 merged (precondition PRE-E3a). Assertions: E3A-form-ada, E3A-keadaan-ditawarkan (a started assignment's button AND target select are disabled and the RELEASE_MOVE_STARTED word stands beside them BEFORE the press), E3A-sepakat (a forced submit is refused with the same word).
 //   node audit/perjalanan/ar-e3a.mjs
 import { appendFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -45,21 +45,22 @@ for (const lebar of LEBAR) {
     if (bentuk) {
       const KATA = EN ? /cannot be moved: a student has already started it/i : /tidak bisa dipindahkan: sudah ada murid yang mulai/i;
       const garisTeks = KATA.test(bentuk.teks);
-      // the offered state says why (before any press), and agrees with the press-time answer
-      P.nyatakan("E3A-keadaan-ditawarkan", "/studio/paket: 8K1 started", bentuk.nonaktif && garisTeks, { tombol_nonaktif: bentuk.nonaktif, garis_alasan: garisTeks });
-      // press: choose the target, give a reason, press (a disabled button cannot be pressed; the form is then submitted as is)
-      let ditekan = "nonaktif";
-      if (!bentuk.nonaktif) {
-        const f = j.page.locator(`#koreksi-${la}`);
-        await f.locator("select").selectOption({ index: 1 }).catch(() => {});
-        await f.locator("input[name=alasan]").fill("pemeriksaan E3a (sintetis)");
-        await f.locator("button").click(); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(800);
-        ditekan = "ditekan";
-      }
-      const sesudah = RAPI(await j.page.locator("main").first().innerText()); data("words_sesudah_tekan", sesudah.slice(0, 3000));
-      const ditolak = KATA.test(sesudah);
-      // agree = the button offered means the press is accepted; a button not offered means the press would be refused with the offered line's word
-      P.nyatakan("E3A-sepakat", "/studio/paket: state vs press", bentuk.nonaktif ? garisTeks : !ditolak, { keadaan: bentuk.nonaktif ? "tidak ditawarkan" : "ditawarkan", ditekan, ditolak_saat_tekan: ditolak });
+      const rinci = await j.page.evaluate((id) => { const f = document.getElementById(`koreksi-${id}`); const d = f?.parentElement; return { pilihan_nonaktif: !!f?.querySelector("select")?.disabled, kode: d?.querySelector("[data-pindah-kode]")?.getAttribute("data-pindah-kode") ?? null,
+        opsi_nonaktif: [...(f?.querySelectorAll("select option") ?? [])].map((o) => o.disabled) }; }, la);
+      data("rinci_8K1", rinci);
+      // (1) a STARTED class: the button and the target select are disabled, and the move's own refusal word stands beside them, BEFORE any press
+      P.nyatakan("E3A-keadaan-ditawarkan", "/studio/paket: 8K1 started", bentuk.nonaktif && rinci.pilihan_nonaktif && garisTeks && rinci.kode === "RELEASE_MOVE_STARTED",
+        { tombol_nonaktif: bentuk.nonaktif, pilihan_nonaktif: rinci.pilihan_nonaktif, garis_alasan: garisTeks, kode: rinci.kode });
+      // press-time: the offered state says no, so a FORCED submit (the stale-page case: the controls enabled by hand) must be refused with the SAME word
+      let paksa = null;
+      const f = j.page.locator(`#koreksi-${la}`);
+      await j.page.evaluate((id) => { const f2 = document.getElementById(`koreksi-${id}`); f2?.querySelectorAll("select, button").forEach((e) => { e.disabled = false; }); }, la);
+      await f.locator("select").selectOption({ index: 1 }).catch(() => {});
+      await f.locator("input[name=alasan]").fill("pemeriksaan E3a (sintetis)");
+      await f.locator("button").click(); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(800);
+      const sesudah = RAPI(await j.page.locator("main").first().innerText()); data("words_sesudah_tekan_paksa", sesudah.slice(0, 3000));
+      paksa = KATA.test(sesudah);
+      P.nyatakan("E3A-sepakat", "/studio/paket: offered state vs press-time refusal", garisTeks && paksa, { kata_ditawarkan: garisTeks, kata_saat_tekan: paksa });
     }
     await foto("e3a-sesudah");
     await keluar(j);
