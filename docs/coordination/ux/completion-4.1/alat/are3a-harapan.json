@@ -64,6 +64,10 @@
     "config.koreksi_kunci.pemberitahuan.tanpa_hasil": [
       "Penilaian soal di {paket} diperbaiki pada {tanggal}. Tidak ada hasil di sekolah ini yang perlu dihitung ulang.",
       "The marking in {paket} was corrected on {tanggal}. No result at this school needed recalculating."
+    ],
+    "studio.paket.pindah.tujuan_tertutup": [
+      "{tanggal} (belum bisa dipilih)",
+      "{tanggal} (not available)"
     ]
   }
 }

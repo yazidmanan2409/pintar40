@@ -9,3 +9,6 @@
 
 ## §2 verdict: **PASS** on `76d905a9c4f2f970cd8a02c6e00c8377d92005e6` (words and presentation, for what the product can show).
 Not mine: Sharon's FINAL, the no-oracle check, the merge.
+
+## Optional suffix, worded on Bob's ruling (07:22Z)
+If a greyed date could ever be ambiguous (several targets, one refused), the disabled option carries a suffix: `studio.paket.pindah.tujuan_tertutup`, ID «{tanggal} (belum bisa dipilih)», EN «{tanggal} (not available)». It is the option's own text, so a screen reader reads it with the date. My §2 PASS on `76d905a9` stands without it: the state does not arise through the product's own paths. Applying it needs a re-freeze, which is Bob's call.
