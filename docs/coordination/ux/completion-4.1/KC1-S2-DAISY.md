@@ -17,3 +17,17 @@ At 1280, 390 and 320 for each.
 ## Verdict
 **§2 PASS on what was walked** (the two class pages, ID and EN). **§2 on KC1's own sentences is OPEN**, not failed: the words check is exact and my code read matches the rules (count line not drawn at 0; class line only above 0 with the school's own names), but I do not give a presentation PASS on text I have not seen on a screen. Z-UX supplies only the three surfaces above; I answer in one line.
 **Cross-school:** not walked (one school in the world); proved by KC1-D06; my code read shows the confirming school receives only the total through `studio.kunci.selesai.kelas_mulai.*`. I accept that as Bob ruled.
+
+## Update 8 Dec ~05:20Z: Z-UX's KC1 captures (`claude/audit-79-world` `60ea29c7`, `audit/79/tangkapan/f247bc16/kc1-kata/`, ID and EN, 1280/390/320; `words_C1..C4`, PNGs; 04-c4 at 320 ID viewed)
+Remote head `ar79/kc1-c` SAME (`f247bc16`) at 05:10Z.
+- **C2 (result, one skipped assignment) and C3 (several):** «… 1 penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.» and the `{n}` form; EN «1 class assignment had already started, so it stays on the same test; its results are still marked with the corrected key.» / «3 class assignments … they stay … their results …». Exact, in the right place after «Hasil asli dan jawaban murid tetap tersimpan.», identical at 1280 and 320. PASS.
+- **C4 (school notice, /konfigurasi):** base sentence without «satu soal»; the class line after it with THAT school's own classes (one notice names 8M1, 8M2, 8M3 with `.banyak`; the other names 8K1 with `.satu`); ID and EN exact; at 320 it wraps in the card without clipping. PASS.
+- **C1 (the proposer's preview):** unchanged by KC1, as it should be (the sentence is not on the preview).
+- **Confirmation sentence:** it lives in the confirmation DIALOG (`KonfirmasiDialog` `isi`), opened by «Konfirmasi perbaikan»; the persona that confirms cannot open Studio in this world. The text is static and unconditional (the two sentences «Hasil {n} sesi dihitung ulang. Hasil asli tetap tersimpan.» + the KC1 sentence, no count), the words check is exact and my code read matches. **I accept it on the words check and the code read; I do not block on a capture.** If a later walk reaches a persona that confirms, Z-UX adds it then.
+- **School with only skipped classes («Tidak ada hasil … perlu dihitung ulang») and the confirming school's total-only notice:** not walked (one school). The key and its condition are exact in the code read; cross-school disclosure is Sharon's condition and KC1-D06 proves it. Not blocking from the words side.
+
+## §2 verdict, final: **PASS** on `f247bc16168f26ce6215f3225e7ea0761672e311` (words and presentation), with the confirmation dialog and the two-school cases accepted on the check and the code read as stated.
+
+## Carried, not KC1's (DAFTAR-BAWA-GH.md items 14, 15)
+- **EN number agreement in existing keys:** «1 results at this school were recalculated», «1 results recalculated», «1 results change», «at 1 schools», «in 1 finished sittings». The ID is fine; the EN keys have no singular form (G3c, an EN pass).
+- **/konfigurasi box heading «Yang menunggu» is Indonesian on the English page** and differs from the register «Menunggu Anda»: hard-coded text (G2).
