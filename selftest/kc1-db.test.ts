@@ -18,7 +18,7 @@
  *   KC1-D05  the helper and the restated move reach no client role; the predicate is the one RELEASE_MOVE_STARTED reads
  */
 import { Checks, type SelfTest } from "./lib";
-import { jalankan, G, langkah, lakukan, paksa, item, ajukan, simpanKoreksi, tegaskan } from "./c1w.test";
+import { jalankan, G, S, langkah, lakukan, paksa, item, ajukan, simpanKoreksi, tegaskan } from "./c1w.test";
 import { psql } from "./bob26.test";
 
 const X = item("p1", "Pertanyaan awal nomor 1");
@@ -40,6 +40,7 @@ const GERAK = "public.move_learning_assignment_release(uuid,uuid,text)";
 const TEGAS = "public.tegaskan_koreksi_kunci(uuid)";
 const P_SKIP: Tanam = { fn: PINDAH, dari: "if public.assignment_has_started(p_assignment) then return null; end if;", jadi: "" };
 const P_GERAK: Tanam = { fn: GERAK, dari: "if public.assignment_has_started(p_assignment) then", jadi: "if false then" };
+const P_DAFTAR_SEMUA: Tanam = { fn: TEGAS, dari: "and x.institution_id = k.institution_id)", jadi: "and true)" };
 const P_DAFTAR: Tanam = { fn: TEGAS, dari: "'daftar_dilewati', v_lewat,", jadi: "'daftar_dilewati', '[]'::jsonb," };
 
 function dunia(tanaman: Tanam[]): string[] {
@@ -55,10 +56,25 @@ function dunia(tanaman: Tanam[]): string[] {
     // class A has started: m1 finished the Pemetaan Awal (PRE only), m2 has one open
     `perform pg_temp.c1_murid('m1'); perform pg_temp.c1_duduk('m1', ${G("p1_pre")}, true, true, 's1');`,
     `perform pg_temp.c1_murid('m2'); perform pg_temp.c1_duduk('m2', ${G("p1_pre")}, true, false, 's2');`,
+    // THREE SCHOOLS (Sharon, 8 Dec): A (the content's owner: classes A and B above), B (the harness's other school) and C (the bootstrap
+    // school) each hold a class that has started the same release: fixtures past the guards, as the harness does for what a product
+    // path cannot reach here (a class of another school over this release)
+    ...[["kb", "lain_inst"], ["kc", "boot"]].flatMap(([n, inst]) => [
+      `perform set_config('c1.${n}_node', gen_random_uuid()::text, true); perform set_config('c1.${n}_la', gen_random_uuid()::text, true); perform set_config('c1.${n}_ses', gen_random_uuid()::text, true);`,
+      paksa(`insert into public.org_nodes (id, institution_id, parent_id, kind, name, academic_period_id)
+               select current_setting('c1.${n}_node')::uuid, current_setting('c1.${inst}')::uuid,
+                      (select o.id from public.org_nodes o where o.institution_id = current_setting('c1.${inst}')::uuid and o.kind = 'INSTITUTION'),
+                      'CLASS', 'Kelas KC1 ${n} ' || current_setting('c1.tag'), n.academic_period_id
+                 from public.org_nodes n where n.id = current_setting('c1.kelas')::uuid`),
+      paksa(`insert into public.learning_assignments select (jsonb_populate_record(a, jsonb_build_object('id', current_setting('c1.${n}_la'), 'institution_id', current_setting('c1.${inst}'),
+               'node_id', current_setting('c1.${n}_node')))).* from public.learning_assignments a where a.id = current_setting('c1.p1_la')::uuid`),
+      paksa(`insert into public.assessment_sessions select (jsonb_populate_record(s, jsonb_build_object('id', current_setting('c1.${n}_ses'), 'institution_id', current_setting('c1.${inst}'),
+               'learning_assignment_id', current_setting('c1.${n}_la'), 'class_node_id', current_setting('c1.${n}_node')))).* from public.assessment_sessions s where s.id = current_setting('c1.s1')::uuid`),
+    ]),
     `perform pg_temp.c1_murid('m6'); perform pg_temp.c1_murid('m5');`,
     paksa(`update public.memberships set node_id = current_setting('c1.kelas_b')::uuid where enrollment_id in
              (select e.id from public.enrollments e where e.person_id = current_setting('c1.p_m5')::uuid)`),
-    langkah("mulai", null, `select public.assignment_has_started(${G("p1_la")}) || '|' || public.assignment_has_started(${G("pb_la")})`),
+    langkah("mulai", null, `select public.assignment_has_started(${G("p1_la")}) || '|' || public.assignment_has_started(${G("pb_la")}) || '|' || public.assignment_has_started(${G("kb_la")}) || '|' || public.assignment_has_started(${G("kc_la")})`),
     ...tanaman.map((t) => tanam(t.fn, t.dari, t.jadi)),
     langkah("aju", "admin", `${ajukan(X, "B")} is not null`),
     simpanKoreksi("k1", X, "B"),
@@ -77,6 +93,29 @@ function dunia(tanaman: Tanam[]): string[] {
          from (select outcome o from public.key_corrections where id = ${G("k1")}) z`),
     langkah("audit", null, `select (l.summary -> 'outcome' ->> 'penugasan_dilewati') || '|' || jsonb_array_length(l.summary -> 'outcome' -> 'daftar_dilewati')
          from public.audit_log l where l.action = 'key_correction.confirmed' and l.target_id = ${G("k1")}::text`),
+    // D06: other schools' skips are ONE TOTAL for the confirmer; each school reads its own, only its own
+    langkah("fuga", null, `select (position(${S("kb_la")} in o::text) > 0) || '|' || (position(${S("kc_la")} in o::text) > 0) || '|' || (position(${S("kb_node")} in o::text) > 0)
+         || '|' || (position(${S("kc_node")} in o::text) > 0) || '|' || (position(${S("lain_inst")} in o::text) > 0) || '|' || (position(${S("boot")} in o::text) > 0)
+         from (select outcome o from public.key_corrections where id = ${G("k1")}) z`),
+    langkah("fuga_dampak", "kadep", `select (position(${S("kb_la")} in x::text) > 0) || '|' || (position(${S("kb_node")} in x::text) > 0) || '|' || (position(${S("lain_inst")} in x::text) > 0)
+         from public.koreksi_kunci_dampak(${G("k1")}) x`),
+    `v := v || jsonb_build_object('fuga_hasil', (position(current_setting('c1.kb_la') in (v ->> 'tegas')) > 0)::text || '|' || (position(current_setting('c1.kb_node') in (v ->> 'tegas')) > 0)::text
+       || '|' || (position(current_setting('c1.lain_inst') in (v ->> 'tegas')) > 0)::text || '|' || (position(current_setting('c1.kc_la') in (v ->> 'tegas')) > 0)::text);`,
+    langkah("sendiri", "admin", `select (x -> 0 ->> 'jumlah_dilewati') || '|' || ((x -> 0 -> 'kelas_dilewati' ->> 0) = (select o.name from public.org_nodes o where o.id = ${G("kelas")}))
+         from public.pemberitahuan_koreksi_kunci(${G("inst")}) x`),
+    langkah("lain", "lain", `select jsonb_array_length(x) || '|' || (x -> 0 ->> 'jumlah_dilewati') || '|' || ((x -> 0 -> 'kelas_dilewati' ->> 0) = 'Kelas KC1 kb ' || current_setting('c1.tag'))
+         || '|' || (position(${S("kc_node")} in x::text) > 0) || '|' || (position('Kelas KC1 kc' in x::text) > 0)
+         from public.pemberitahuan_koreksi_kunci(${G("lain_inst")}) x`),
+    langkah("boot", "badmin", `select jsonb_array_length(x) || '|' || (x -> 0 ->> 'jumlah_dilewati') || '|' || ((x -> 0 -> 'kelas_dilewati' ->> 0) = 'Kelas KC1 kc ' || current_setting('c1.tag'))
+         || '|' || (position('Kelas KC1 kb' in x::text) > 0)
+         from public.pemberitahuan_koreksi_kunci(${G("boot")}) x`),
+    langkah("lain_baca_boot", "lain", `select public.pemberitahuan_koreksi_kunci(${G("boot")})::text`),
+    langkah("kadep_baca_lain", "kadep", `select public.pemberitahuan_koreksi_kunci(${G("lain_inst")})::text`),
+    langkah("audit_lain", "kadep", `select count(*) from public.audit_log l where l.institution_id in (${G("lain_inst")}, ${G("boot")})`),
+    langkah("audit_b", null, `select count(*) || '|' || coalesce(max((l.summary ->> 'assignments_skipped')::int), -1) from public.audit_log l
+         where l.action = 'key_correction.school_notified' and l.institution_id = ${G("lain_inst")} and l.target_id = ${G("k1")}::text`),
+    langkah("catatan_b", null, `select cardinality(n.assignment_ids_dilewati) || '|' || (n.assignment_ids_dilewati = array[${G("kb_la")}])
+         from public.key_correction_notices n where n.key_correction_id = ${G("k1")} and n.institution_id = ${G("lain_inst")}`),
     // D03: the move's refusal, by the same predicate
     `perform set_config('c1.rel2', (select k.corrected_release_id::text from public.key_corrections k where k.id = current_setting('c1.k1')::uuid), true);`,
     langkah("gerak", "guru", `select public.move_learning_assignment_release(${G("p1_la")}, ${G("rel2")}, 'uji KC1')::text`),
@@ -103,18 +142,41 @@ function lari(c: Checks, repoRoot: string, kunci: string, tanaman: Tanam[]): Rec
 
 export const kc1DbTests: SelfTest[] = [
   {
+    id: "KC1-D06",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = lari(c, repoRoot, "dasar", []);
+      if (!m) return c.verdict("");
+      c.expect(m.fuga === "ok:false|false|false|false|false|false", `the recorded outcome names no other school's assignment, class or school: ${m.fuga}`);
+      c.expect(m.fuga_dampak === "ok:false|false|false", `the confirmer's reading of it names none either: ${m.fuga_dampak}`);
+      c.expect(m.fuga_hasil === "false|false|false|false", `the confirmation's returned result names none either: ${m.fuga_hasil}`);
+      c.expect(m.sendiri === "ok:1|true", `the content's own school's administrator reads its own skipped class by name: ${m.sendiri}`);
+      c.expect(m.lain === "ok:1|1|true|false|false", `school B's administrator reads B's own skipped class by name and nothing of C: ${m.lain}`);
+      c.expect(m.boot === "ok:1|1|true|false", `school C's administrator reads C's own skipped class by name and nothing of B: ${m.boot}`);
+      c.expect(m.lain_baca_boot === "PR190:CORRECTION_NOT_ALLOWED", `B's administrator reading C's notice is refused: ${m.lain_baca_boot}`);
+      c.expect(m.kadep_baca_lain === "PR190:CORRECTION_NOT_ALLOWED", `the confirmer reading B's notice is refused: ${m.kadep_baca_lain}`);
+      c.expect(/^(ok:0|42501:)/.test(m.audit_lain ?? ""), `a direct read of B's and C's audit rows as the confirmer returns none: ${m.audit_lain}`);
+      c.expect(m.audit_b === "ok:1|1", `school B's own audit row carries B's institution and its one skipped class: ${m.audit_b}`);
+      c.expect(m.catatan_b === "ok:1|true", `school B's notice row keeps B's skipped assignment, nobody else's: ${m.catatan_b}`);
+      const p = lari(c, repoRoot, "p_semua", [P_DAFTAR_SEMUA]);
+      if (p) c.expect(p.fuga !== "ok:false|false|false|false|false|false", `the plant (every school's list returned to the confirmer) passes the check: it proves nothing: ${p.fuga}`);
+      return c.verdict("the confirmer reads other schools' skips as one total and nothing else; each school's own administrator reads its own skipped classes by name, its own audit row carries them, and no one reads another school's; the plant that lists every school is seen");
+    },
+  },
+  {
     id: "KC1-D01",
     requires: ["db"],
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const m = lari(c, repoRoot, "dasar", []);
       if (!m) return c.verdict("");
-      c.expect(m.mulai === "ok:true|false", `the world: class A has started and class B has not: ${m.mulai}`);
+      c.expect(m.mulai === "ok:true|false|true|true", `the world: class A has started and class B has not: ${m.mulai}`);
       c.expect(m.tegas?.startsWith("ok:"), `the confirmation: ${m.tegas}`);
       c.expect(m.a === "ok:true|0|true", `the started class stays on its release, with no move record and the definition of its sittings: ${m.a}`);
       c.expect(m.b === "ok:true|1", `the class that has not started moves to the corrected release, with its move record: ${m.b}`);
       const p = lari(c, repoRoot, "p_skip", [P_SKIP]);
-      if (p) c.expect(p.a !== "ok:true|0|true", `the plant (the started check taken out of koreksi_kunci_pindah) passes the check: it proves nothing: ${p.a}`);
+      if (p) c.expect(p.a !== "ok:true|0|true" || !(p.tegas ?? "").startsWith("ok:"), `the plant (the started check taken out of koreksi_kunci_pindah) passes the check: it proves nothing: ${p.a} / ${p.tegas}`);
       return c.verdict("after a confirmed correction the class that had started stays on its release, definitions and record, and the class that had not started moves; the plant is seen");
     },
   },
@@ -125,11 +187,11 @@ export const kc1DbTests: SelfTest[] = [
       const c = new Checks();
       const m = lari(c, repoRoot, "dasar", []);
       if (!m) return c.verdict("");
-      c.expect(m.hasil === "ok:1|1|1|STARTED|true|true", `the outcome counts one moved and one skipped and lists the skipped assignment, its class and the reason: ${m.hasil}`);
-      c.expect(m.audit === "ok:1|1", `the audit row key_correction.confirmed carries the same: ${m.audit}`);
-      c.expect(/"penugasan_dilewati": 1/.test(m.tegas ?? ""), `the returned result carries the count: ${m.tegas}`);
+      c.expect(m.hasil === "ok:1|3|1|STARTED|true|true", `the outcome counts one moved and THREE skipped (A, B, C) and lists only the content\'s own school\'s: its assignment, its class and the reason: ${m.hasil}`);
+      c.expect(m.audit === "ok:3|1", `the audit row key_correction.confirmed carries the same (a total of three, one listed): ${m.audit}`);
+      c.expect(/"penugasan_dilewati": 3/.test(m.tegas ?? ""), `the returned result carries the count: ${m.tegas}`);
       const p = lari(c, repoRoot, "p_daftar", [P_DAFTAR]);
-      if (p) c.expect(p.hasil !== "ok:1|1|1|STARTED|true|true", `the plant (the list not written) passes the check: it proves nothing: ${p.hasil}`);
+      if (p) c.expect(p.hasil !== "ok:1|3|1|STARTED|true|true", `the plant (the list not written) passes the check: it proves nothing: ${p.hasil}`);
       return c.verdict("a skipped assignment is never silent: counted, listed (assignment, class, STARTED) in the outcome, the audit row and the result; the plant is seen");
     },
   },

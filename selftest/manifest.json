@@ -8976,6 +8976,12 @@
       "proves": "KC1 (migration 20270131100000), selftest/kc1-db.test.ts over the schema's grants: assignment_has_started and koreksi_kunci_pindah reach no client role (anon, authenticated, service_role, PUBLIC)"
     },
     {
+      "id": "KC1-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "KC1 (migration 20270131100000, Sharon 8 Dec), selftest/kc1-db.test.ts over a rolled-back schema world of three schools: the confirmer reads other schools' skipped classes as one total and nothing else, each school's administrator reads its own skipped classes by name from its own notice, its own audit log row carries them, and the schema refuses every other school's notice; the plant that lists every school is seen"
+    },
+    {
       "id": "KC1-A01",
       "runner": "static",
       "proves": "KC1, selftest/kc1-app.test.ts over the copy table (src/lib/hle.ts): Daisy's three KC1 lines and the reworded school notice have exactly her Indonesian and English text, and the retired phrase is gone"
