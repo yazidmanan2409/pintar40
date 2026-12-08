@@ -2319,7 +2319,11 @@ export const experienceTests: SelfTest[] = [
       // change in the migration (menunggu_saya returns counts; the words are in hle.ts, ARD-A01)
       // MOVED TO 324, the service-account correction (20270130100000): no brand or copy change in the migration (three
       // grants revoked from service_role; no words)
-      c.expect(migrations.length === 324, `${migrations.length} migrations; the frozen baseline has 324`);
+      // MOVED TO 325, AR-D2: a class figure says which test and when it was earned (20270130110000): no brand or copy
+      // change in the migration (two calculators restated; the words are in hle.ts, ARD2-A07)
+      // MOVED TO 326, AR-D3: a chapter figure never combines the results of more than one test (20270130120000): no brand
+      // or copy change in the migration (three calculators restated; the word is in hle.ts, ARD3-A03)
+      c.expect(migrations.length === 326, `${migrations.length} migrations; the frozen baseline has 326`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -3363,8 +3367,10 @@ export const experienceTests: SelfTest[] = [
 
       // 4. INSUFFICIENT EVIDENCE IS A FIRST-CLASS STATE, and no zero stands in
       //    for an unknown. A value renders only on `ok`, and only when finite.
+      // AR-D3: the page's Pemahaman/Kenaikan pair moved into PasanganBukti (so a test can render it); the screen is both files
       const bukti = code(readFileSync(
-        join(repoRoot, "src", "app", "mengajar", "[kelas]", "bukti", "page.tsx"), "utf8"));
+        join(repoRoot, "src", "app", "mengajar", "[kelas]", "bukti", "page.tsx"), "utf8"))
+        + "\n" + code(readFileSync(join(repoRoot, "src", "components", "bukti", "PasanganBukti.tsx"), "utf8"));
       c.expect(/KartuKetiadaan/.test(bukti), "the evidence screen has no absence card");
       c.expect(/e\.status !== "ok"/.test(bukti), "the evidence screen renders a value without checking the status");
       c.expect(/Number\.isFinite\(v\)/.test(bukti), "a non-finite value would render as a figure");
@@ -4276,7 +4282,9 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 322, AR-C L-166's 20270128190000 is not a tour RPC (RESTATED, AR-C).
       // MOVED TO 323, AR-D's 20270129100000 is not a tour RPC (RESTATED, AR-D).
       // MOVED TO 324, the service-account correction's 20270130100000 is not a tour RPC (RESTATED).
-      c.expect(migs.length === 324, `${migs.length} migrations; the baseline has 324`);
+      // MOVED TO 325, AR-D2's 20270130110000 is not a tour RPC (RESTATED, AR-D2).
+      // MOVED TO 326, AR-D3's 20270130120000 is not a tour RPC (RESTATED, AR-D3).
+      c.expect(migs.length === 326, `${migs.length} migrations; the baseline has 326`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";

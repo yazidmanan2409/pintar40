@@ -8638,6 +8638,324 @@
       "runner": "static",
       "requires": ["db"],
       "proves": "The service-account correction (Sharon, HARDENING-SERVICE-ROLE-SWEEP.md, Low; migration 20270130100000), red first, selftest/service-role-grants.test.ts reads the catalogue: daftar_pengerjaan(uuid, uuid) is executable by authenticated alone (authenticated|service_role|anon|PUBLIC exactly true|false|false|false, PUBLIC through aclexplode(coalesce(proacl, acldefault(...)))), so the service_role grant from 20270128190000 is gone; execute re-granted to service_role in a rolled-back transaction is seen by the same read, and the grant is back after the rollback"
+    },
+    {
+      "id": "ARD2-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: a mixed cell at the minimum: union facts only, mean, test_key null, withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD2-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: one definition: below the minimum every new key is null; at it, set, test_key = the definition"
+    },
+    {
+      "id": "ARD2-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: PRECEDENCE: a 4-learner cell on two definitions says nothing new; plant: withheld decided before the minimum"
+    },
+    {
+      "id": "ARD2-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: the LOCAL day (Asia/Jakarta): 23:30Z is the next day, 03:00Z the same; plant: a UTC cast"
+    },
+    {
+      "id": "ARD2-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: the conservative limit, both calculators: 5 on one test plus 1 on another is withheld whole"
+    },
+    {
+      "id": "ARD2-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: a 5-learner cell split 3 + 2: every key and value pinned, no per-version number"
+    },
+    {
+      "id": "ARD2-D07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: one definition above the minimum: every existing key byte-identical to the unrestated function's output"
+    },
+    {
+      "id": "ARD2-D08",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: an ambiguous code (two objectives, one code) is unidentified; plant: «the first» (limit 1) again"
+    },
+    {
+      "id": "ARD2-D09",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: the shape: exactly 13 keys; test_key equal on one definition, different on two both «version 1» sharing an objective, null wherever the mean is; the seeded sittings' recorded version equals the definition's"
+    },
+    {
+      "id": "ARD2-D10",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: a forged ad-hoc POST_TEST definition reaches no cell; plant: the predicate removed"
+    },
+    {
+      "id": "ARD2-D11",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: grants: no client role, PUBLIC included, may execute either calculator"
+    },
+    {
+      "id": "ARD2-S01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S1/S1b: three classes on ONE test pool exactly as the unrestated function; plant: withholding by class count"
+    },
+    {
+      "id": "ARD2-S02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S2/S1b: two and three classes on TWO tests are withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD2-S03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S3/S3b: a small mixed row says only 'learners', with no new key; plant: 'definitions' decided first"
+    },
+    {
+      "id": "ARD2-S04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S4: a small class cell is 'class'; a mover is 'moved', never 'definitions'; a pure mixed row is never 'moved'; plant: the old fallthrough on the mean"
+    },
+    {
+      "id": "ARD2-S05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: §7.1: every existing withheld row ('learners', 'class', 'moved') and every shown row is byte-identical to the unrestated function's output, the whole envelope"
+    },
+    {
+      "id": "ARD2-S06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S5: an ambiguous code is unidentified, keyed by code; plant: limit 1"
+    },
+    {
+      "id": "ARD2-S07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S6: a forged ad-hoc POST_TEST definition reaches no row; plant: the predicate removed"
+    },
+    {
+      "id": "ARD2-A01",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): the cell rule (src/lib/kisi-sel.ts): letters in column order; a mixed cell words only; an unidentified topic its own row in its own column; the note only on a difference of test or version among FIGURED cells, never on a withheld cell and never on time; an unknown withholding word never a figure"
+    },
+    {
+      "id": "ARD2-A02",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): the /pimpinan grid (KisiTopik) rendered: «Lebih dari satu tes», «Tes A · versi 1 · selesai …», the row note, the reason line, the unidentified row without its code, the date under every figure"
+    },
+    {
+      "id": "ARD2-A03",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): the teacher's class report (KomposisiKelas): a mixed topic reads Daisy's sentence, never «{n} dari {m}» nor the dash; the lead's denominators and tail stay true; plant: the unchanged row"
+    },
+    {
+      "id": "ARD2-A04",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): NilaiLaporan, both envelopes: a mixed row says «Lebih dari satu tes», never «—» nor a figure"
+    },
+    {
+      "id": "ARD2-A05",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): S7: KomposisiSekolah counts a mixed objective under its own reason, never «kurang dari {m} murid»; plant: the unchanged count"
+    },
+    {
+      "id": "ARD2-A06",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): the readers: every file that names either envelope is one examined here (a new one fails)"
+    },
+    {
+      "id": "ARD2-A07",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): word and source agree: the day is finalized_at's, the word «selesai»; every AR-D2 key has ID and EN"
+    },
+    {
+      "id": "ARD3-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_class_chapter_mastery: a chapter at the minimum on two tests shows no mean and says withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD3-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_class_chapter_mastery: PRECEDENCE: a chapter below the minimum on two tests says nothing new; plant: 'definitions' decided before the minimum"
+    },
+    {
+      "id": "ARD3-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, the three calculators on one test: byte-identical to the unrestated functions, net gain shown"
+    },
+    {
+      "id": "ARD3-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_class_comprehension: one mixed chapter withholds the whole figure as 'definitions' with the chapter count; below the minimum it is still 'subgroup'; plant: averages anyway"
+    },
+    {
+      "id": "ARD3-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_class_net_gain: one pre and one post test show; two post tests or two pre tests are withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD3-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, a forged ad-hoc POST_TEST definition reaches no chapter cell (all three); plant: the predicate removed"
+    },
+    {
+      "id": "ARD3-D07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, grants: none of the three calculators is executable by authenticated, service_role, anon or PUBLIC"
+    },
+    {
+      "id": "ARD3-A01",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-app.test.ts, the rendered output (or, for the key, the source file): the evidence card: a figure withheld for more than one test (Pemahaman, Kenaikan) draws its label and Daisy's class line and counts no learners; tanpaKalimat draws no line; a subgroup figure is unchanged; plant: the branch removed"
+    },
+    {
+      "id": "ARD3-A02",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-app.test.ts, the rendered output (or, for the key, the source file): the teacher's class report (KomposisiKelas): a mixed chapter row reads «Lebih dari satu tes», never a count or a dash; plant: the branch removed"
+    },
+    {
+      "id": "ARD3-A03",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-app.test.ts, the rendered output (or, for the key, the source file): word and source agree: Daisy's four keys have exactly her Indonesian and English text (ard3-harapan.json, lane-daisy 7b70ff77)"
+    },
+    {
+      "id": "ARD3-A04",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-app.test.ts, the rendered output (or, for the key, the source file): the class report over withheld Pemahaman and Kenaikan: label and the one class line, no percentage, no poin, no pairs line, no before→after line, A's lead drops the Pemahaman clause; plant: the branch removed"
+    },
+    {
+      "id": "ARD3-A05",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-app.test.ts, the rendered output (or, for the key, the source file): the /pimpinan grid: a mixed class's Kenaikan cell says «Lebih dari satu tes» and the row says why once; the other class keeps its figure; plant: the branch removed"
+    },
+    {
+      "id": "ARD3-D08",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, kenaikan_awal_akhir: the before-and-after pair answers nothing unless the reader's own Kenaikan is ok, so a mixed class gets no pair; plant: the gate taken out"
+    },
+    {
+      "id": "ARD3-D09",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, a class with one mixed chapter and one clean chapter: the class figure is withheld, the clean chapter row keeps its figure; two single-test chapters are byte-identical to the unrestated functions; plants: the class guard and the row guard taken out"
+    },
+    {
+      "id": "ARD3-D10",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1 and her sweep review), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_institution_net_gain: 1 pre + 1 post across classes shows and equals the unrestated function; 1 pre + 2 post and 2 pre + 1 post are withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD3-D11",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1 and her sweep review), red first, selftest/ard3-db.test.ts over a rolled-back world, the closure (assert_metric_closure, F06-P08): the restated calculators read through no helper function, only declared relations; plant: a helper function called from each"
+    },
+    {
+      "id": "ARD3-M01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 sweep (Sharon's integrity question), selftest/ard3-db.test.ts over a rolled-back world on the migrated schema, class.misconceptions: an OBSERVATION pinned, whether the figure counts the answers of a sitting that is not OFFICIAL (read-only; not an AR-D3 change)"
+    },
+    {
+      "id": "PFL-01",
+      "runner": "static",
+      "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: a fixture repository, cloned shallow and cloned full: the shallow clone gives «NOT RUN forward-only», `preflight: VOID (… not run: forward-only …)`, exit 3 and no PASS row; the full clone still passes"
+    },
+    {
+      "id": "PFL-02",
+      "runner": "static",
+      "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: plants, each in the same fixture, each must turn PFL-01's shallow check red: the NOT RUN exit code turned into a pass; the verdict that ignores a row that did not run; a NOT RUN row printed as PASS"
+    },
+    {
+      "id": "PFL-03",
+      "runner": "static",
+      "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: this repository, cloned shallow (depth 1): baseline assertions 4 and 5 cannot be evaluated, so the baseline row is NOT RUN and the run is VOID (the real baseline-parity.mjs over a real shallow clone)"
+    },
+    {
+      "id": "PFL-04",
+      "runner": "static",
+      "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: no local stack (a siap.sh that says INFRA): every [db] row is NOT RUN, the stack-free row still runs and passes, and the run is VOID, exit 3, never `preflight: PASS (not run: …)` with exit 0"
+    },
+    {
+      "id": "SIP-01",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: every running stack container is on the lock's digest for its repository (one carrying a registry host in its image name still judged by its digest): «digests ok», exit 0, a line each"
+    },
+    {
+      "id": "SIP-02",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: a container carrying another digest than the lock's (a retag of foreign bytes) is FOREIGN: INFRA image, exit 3, named; the others stay ok"
+    },
+    {
+      "id": "SIP-03",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: an unpinned container, one whose repository is not in images.lock (supabase/mailpit:v1.30.2, which a start path that does not exclude Mailpit runs), makes C3 red: FOREIGN with its reason, INFRA image, exit 3, named"
+    },
+    {
+      "id": "SIP-04",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: C2: dipin refuses every pull reference that is not <repo>@sha256:<64 hex> (a tag, a short or non-hex digest) with exit 3, and accepts one that is, with or without a registry host"
+    },
+    {
+      "id": "SIP-05",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: a stack with no container is INFRA stack, never ok; and the gate runs the digest check after the stack check and before the port check"
+    },
+    {
+      "id": "SIP-06",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: 4 plants, each caught: an off-lock container not collected, a foreign digest taken as ok, the pin guard turned off, the flow without the digest check"
+    },
+    {
+      "id": "ARD3-D12",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon's ruling of 18:36Z), red first, selftest/ard3-db.test.ts over a rolled-back world, kenaikan_awal_akhir called DIRECTLY as the class's own teacher: zero rows for a mixed-test class, one row for a single-test class, the withheld class.net_gain reads below_minimum; plant: the gate on the reader's own Kenaikan taken out"
+    },
+    {
+      "id": "ARD3-A06",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1 and her sweep review), red first, selftest/ard3-app.test.ts, the rendered output: the school report: a withheld institution.net_gain draws its label and Daisy's school line, no class wording, no count or pairs line; plant: the branch removed"
+    },
+    {
+      "id": "ARD3-A07",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon's ruling of 19:07Z), red first, selftest/ard3-app.test.ts, the rendered output: /bukti's pair (PasanganBukti): a mixed-test class draws its labels and the one class line, no figure and no too-few words; a class below the minimum keeps its old words; one-test figures are as today; plant: the line removed"
+    },
+    {
+      "id": "ARD3-D13",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Z-UX's product-only path of 19:51Z), red first, selftest/ard3-db.test.ts over a rolled-back world, by product calls (ajukan_koreksi_kunci then tegaskan_koreksi_kunci): the corrected release is a new release of the same chapter, so the class's Pemahaman and Kenaikan are withheld definitions across the two releases; a class with no correction is unchanged; plants: the lineage taken out of each figure"
+    },
+    {
+      "id": "ARD3-D14",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon's condition a), red first, selftest/ard3-db.test.ts over a rolled-back world, the lineage key inside the calculators: two corrections in a row reach the root and the chapter is mixed; a cyclic chain ends and is withheld; plant: the depth of the walk cut"
     }
   ]
 }

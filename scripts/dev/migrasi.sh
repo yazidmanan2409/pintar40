@@ -12,27 +12,39 @@
 #                                      the upgraded database behind, so the next db step resets it (preflight does).
 #
 # The previous schema is what ci.yml compares against: on a branch, the merge base with origin/main (what its pull
-# request is compared with); on main itself, the commit before (HEAD's first parent). With none reachable (a shallow
-# clone), the check says so by name in $PREFLIGHT_BELUM and is not run; it never passes silently.
-# Exit: 0 passed (or nothing to check, said by name), 1 failed.
+# request is compared with); on main itself, the commit before (HEAD's first parent). With none reachable, or only a
+# shallow clone's cut-off commit (which is not a previous schema), the check cannot run: it prints «NOT RUN: <reason>»
+# and exits 3, never 0 (Sharon, ENV-GHCR-HOSTS.md; preflight.sh makes the row NOT RUN and the run VOID).
+# Exit: 0 passed (or, said by name, nothing to check), 1 failed, 3 NOT RUN.
 # ---------------------------------------------------------------------------
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO"
 MODE="${1:-}"
-belum() { echo "$1" >> "${PREFLIGHT_BELUM:-/dev/null}"; echo "migrasi: NOT RUN $1"; }
+NOTRUN_RC=3
+belum() { echo "NOT RUN: $1"; exit "$NOTRUN_RC"; }
+why_no_base() {
+  if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = true ]; then
+    echo "$1: the clone is shallow and the previous schema is not in it (git fetch --unshallow, or git fetch origin main)"
+  else
+    echo "$1: no previous schema is reachable (git fetch origin main)"
+  fi
+}
 
 base_sha() {
   local mb
   mb="$(git merge-base HEAD refs/remotes/origin/main 2>/dev/null || true)"
   if [ -n "$mb" ] && [ "$mb" = "$(git rev-parse HEAD)" ]; then mb="$(git rev-parse -q --verify 'HEAD^1' 2>/dev/null || true)"; fi
-  [ -n "$mb" ] && git cat-file -e "$mb^{commit}" 2>/dev/null && echo "$mb"
+  [ -n "$mb" ] && git cat-file -e "$mb^{commit}" 2>/dev/null || return 1
+  # a shallow clone cuts its history at the commits listed in its shallow file: one of them is not a previous schema
+  if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = true ] && grep -qx "$mb" "$(git rev-parse --git-path shallow)" 2>/dev/null; then return 1; fi
+  echo "$mb"
 }
 
 case "$MODE" in
   --maju)
     BASE="$(base_sha)" || true
-    [ -n "${BASE:-}" ] || { belum "forward-only (no previous schema reachable: fetch origin/main, or unshallow)"; exit 0; }
+    [ -n "${BASE:-}" ] || belum "$(why_no_base forward-only)"
     echo "previous schema: $BASE"
     status=0; n=0
     while IFS= read -r f; do
@@ -52,7 +64,7 @@ case "$MODE" in
   --naik)
     : "${SUPABASE_DB_URL:?migrasi --naik: SUPABASE_DB_URL is not set}"
     BASE="$(base_sha)" || true
-    [ -n "${BASE:-}" ] || { belum "upgrade (no previous schema reachable: fetch origin/main, or unshallow)"; exit 0; }
+    [ -n "${BASE:-}" ] || belum "$(why_no_base upgrade)"
     if ! git ls-tree -d "$BASE" supabase/migrations | grep -q .; then echo "previous commit $BASE has no migrations directory: nothing to upgrade"; exit 0; fi
     if git diff --quiet "$BASE" HEAD -- supabase/migrations; then
       echo "no migration changed since the base ($BASE): nothing to upgrade through (as ci.yml, which then skips its stack)"; exit 0
