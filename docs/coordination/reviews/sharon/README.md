@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| E3b #68 34dbbf1c (PIN recovery check) and E4a #69 f08ab50a («Koreksi» gate on distributed content; Q5 ruled) | Content MET both; FINAL pending journeys (both) and Z-UX walk (E4a); no migration, no S8 | (this commit) | E3B-E4A-REVIEW-34dbbf1c-f08ab50a.md |
 | T1 #66 frozen 83a20cba (school codes distinct by construction; test-only) | **FINAL 13:00Z** (ci 48052773390 attempt 2 success 19/19, T1-D01 and L1F4 PASS; attempt 1 runner port clash; journeys 48053046741 on 83a20cba); no S8 | (this commit) | T1-FINAL-83a20cba.md |
 | E1 #65 frozen 9b3491a3 (the not-passed end says what is true; words only) | **FINAL 10:51Z** (ci 48035675210 success 19/19, journeys 48036170876 on 9b3491a3, Z-UX walk 27/27); no migration, no S8 | (this commit) | E1-FINAL-9b3491a3.md |
 | PR #57 re-confirmation on 18e9d44f (update-branch, merge-only delta = main) | FINAL re-confirmed 10:27Z (ci 48030400841 success 19/19); owner's merge | (this commit) | PR57-CLAUDE-MD-NO-AI-TRAILERS-e1a21727.md |
