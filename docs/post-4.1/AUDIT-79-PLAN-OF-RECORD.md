@@ -2580,3 +2580,9 @@ Full pace resumes on the owner's morning.
 
 - **Sharon's S8** (894b0171): main ci 48010647616 attempt 2 on 6671ab42 succeeded, 19/19 jobs, with L1F4-K01..K08 passing. Staging 48010647557 succeeded, and Bob's AFTER (07:29:22Z) meets her conditions.
 - **The re-run is accepted** only with the cause named and T1 scheduled: codes distinct by construction, and a forced-same-code test red on today's l1f4.sql.
+
+### 8 Dec 09:18Z: E3b is check-only (Sharon)
+
+- **Sharon:** on main, the PIN-recovery refusals meet the designed rule (L-78/CI-2), and every refusal already carries the reset line (L-76; L76-S01 pins it). E3b needs no product change.
+- **E3b's build is one regression test,** red-first with a plant, pinning the existing account-state property on the recovery path. The details are in Sharon's private record.
+- **For FINAL:** Z-UX's walk (ID and EN, 1280/390/320) with the line under all 8 refusals; ci and journeys on the frozen sha. No migration, so no staging step.
