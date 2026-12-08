@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| KC1 S8 staging verdict (main ec4b494a, ci 47998185467 success, staging 47998185439 success) | KC1 CLOSED on staging; production the owner's (no data written) | (this commit) | KC1-REVIEW-f247bc16.md |
 | KC1 FINAL on f247bc16 (PR #63; ci 47983012892 19/19, journeys 47983009462, Z-UX walk and sentence captures, Daisy §2 PASS) | FINAL; delegated merge under §2; staging AFTER and S8 to follow | (this commit) | KC1-REVIEW-f247bc16.md |
 | KC1 frozen sha f247bc16 (PR #63): a started class stays on its test | Content MET; FINAL pending ci 47983012892, journeys sha line, Daisy §2, Z-UX walk | (this commit) | KC1-REVIEW-f247bc16.md |
 | AR-D3 S8 staging verdict (main 5d0e2fb1, ci 47960660614 20/20, staging 47960660638 attempt 2) | AR-D3 CLOSED on staging; O1 open on production until the owner releases | (this commit) | ARD3-FINAL-REVIEW-a59238e5.md |
