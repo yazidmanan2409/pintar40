@@ -65,15 +65,15 @@ for (const lebar of LEBAR) {
     P.nyatakan("K1-skor", "database: 8K1's results", Number(recalc) >= 1, { sittings_recalculated: recalc });
   });
 
-  for (const [id, kelas] of [["K1A", "8k1"], ["K1B", "8k2"]]) {
+  for (const [id, kelas] of [["K1A", "8k1"], ["K1B", "8k2"]].concat(process.env.AUDIT_KC1_BANDING ? [["K1C", "8s"]] : [])) {
     if (!perlu(id)) continue;
     await j.langkah(id, `the teacher of ${kelas.toUpperCase()}: /mengajar/[kelas]/bukti and the class report`, async ({ foto, data }) => {
-      await masuk(j, `kc1.guru${kelas}`);
-      await buka(j, `/mengajar/${D[`kc1.kelas${kelas}`]}/bukti`, "main h2"); await foto(`${id.toLowerCase()}-bukti`);
+      await masuk(j, kelas === "8s" ? "ard2.guru8s" : `kc1.guru${kelas}`);
+      await buka(j, `/mengajar/${kelas === "8s" ? D["ard2.kelas8s"] : D[`kc1.kelas${kelas}`]}/bukti`, "main h2"); await foto(`${id.toLowerCase()}-bukti`);
       await tanam(j, "bukti", kelas);
       const bukti = RAPI(await j.page.locator("main").first().innerText()); data(`words_${id}_bukti`, bukti.slice(0, 3500));
       await ukurLebar(j, P, `L-${id}-bukti`, data);
-      await buka(j, `/edukator/ringkasan?kelas=${D[`kc1.kelas${kelas}`]}`, "main h2"); await foto(`${id.toLowerCase()}-ringkasan`);
+      await buka(j, `/edukator/ringkasan?kelas=${kelas === "8s" ? D["ard2.kelas8s"] : D[`kc1.kelas${kelas}`]}`, "main h2"); await foto(`${id.toLowerCase()}-ringkasan`);
       const lap = RAPI(await j.page.locator("main").first().innerText()); data(`words_${id}_ringkasan`, lap.slice(0, 3500));
       await ukurLebar(j, P, `L-${id}-ringkasan`, data);
       const pem = bukti.match(W.pem);
@@ -141,6 +141,11 @@ async function buka(j, jalur, selektor) {
 /** L-*: the page itself does not scroll sideways at this viewport. */
 async function ukurLebar(j, P, id, data) {
   const m = await j.page.evaluate(() => ({ viewport: window.innerWidth, dokumen: document.documentElement.scrollWidth, tubuh: document.body.scrollWidth }));
+  if (m.dokumen > m.viewport + 1) {   // diagnostic: which elements stick out past the viewport (kept with the measured numbers)
+    m.keluar = await j.page.evaluate(() => { const w = window.innerWidth; return [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > w + 1 && e.getBoundingClientRect().width > 0)
+      .slice(0, 8).map((e) => ({ tag: e.tagName, kelas: String(e.className).slice(0, 60), kanan: Math.round(e.getBoundingClientRect().right), teks: (e.textContent ?? "").trim().slice(0, 50) })); });
+    m.lebih = await j.page.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === "visible").slice(0, 8).map((e) => ({ tag: e.tagName, kelas: String(e.className).slice(0, 60), sw: e.scrollWidth, cw: e.clientWidth, teks: (e.textContent ?? "").trim().slice(0, 40) })));
+  }
   data(`lebar_${id}`, m);
   P.nyatakan(id, new URL(j.page.url()).pathname, m.dokumen <= m.viewport + 1, m);
 }
