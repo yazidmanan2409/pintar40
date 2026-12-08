@@ -2491,3 +2491,18 @@ Full pace resumes on the owner's morning.
   - No write by tool to any project.
   - Production stays the owner's, read or write, apart from an exception he grants.
 - **Effect:** the E2a staging BEFORE no longer waits on the owner.
+
+### 8 Dec 07:30Z: E3a MERGED (#64, main 6671ab42); staging 328, AFTER as expected
+
+- **Merge:** a merge commit at 76d905a9 under §2.
+  - Sharon FINAL (886a3fd5): ci 48004705358, 19/19; journeys 48002082496 on RELEASE_SHA 76d905a9; Z-UX's walk accepted.
+  - Daisy §2 PASS (lane-daisy 0bfb3827).
+  - Head and base unmoved at the merge.
+- **Runs:** staging 48010647557 success; main ci 48010647616 running.
+- **BEFORE:** 327, latest 20270131100000 (read at 07:15Z and 07:26Z).
+- **AFTER** (07:29Z, read-only): 328, latest 20270131110000.
+  - release_move_blockers: closed to every client role.
+  - release_move_readiness: authenticated only; registry STAFF / CAPABILITY / CAN_ASSIGN_LEARNING.
+  - move_learning_assignment_release: unchanged by construction (the migration grants and revokes only the two new functions).
+- **Next:** Sharon's S8 after main ci; E1 (main merged in, full preflight, freeze, walk); E2a's red tests.
+- **Owed to Z-UX:** the two-school no-oracle walk, when his world exists.
