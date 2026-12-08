@@ -2615,3 +2615,12 @@ Full pace resumes on the owner's morning.
 - **KC2 is withdrawn;** no build.
 - **Caveat carried to E4a:** in E3a item (5), the head-of-department must-not held without reaching the page, so it was vacuous for that persona. E4a's walk (with the pair-pressing fix) must show it with the page reached. Sharon is told.
 - **Lesson (OBSERVATION):** a walk must reach the page before judging a must-not on it. A chooser landing counts as «not reached», not «not shown».
+
+### 8 Dec 10:08Z: E1 FROZEN at 9b3491a3 (PR #65)
+
+- **Head:** ar79/e1-b 9b3491a37ca9cc5e38fa332ab5a855cc42331267, with main 6671ab42 merged in and no rewrite (ahead, behind 0). No trailers.
+- **Full local preflight:** «preflight: PASS» (10:02Z), suite 1712/0.
+- **Files:** words and app only (hle.ts, siklus.ts, /belajar/[tugas]/lanjut, /belajar, PanelLanjut) plus tests. No migration and no protected path, so no staging step.
+- **Runs:** ci 48035675210; journeys 48036170876 (inputs.ref = the full sha).
+- **Requested:** Z-UX's walk; Daisy's periksa-kata and §2; Sharon's FINAL.
+- **Next:** T1's preflight on the stack, then T1 merges after E1.
