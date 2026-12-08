@@ -2434,3 +2434,10 @@ Full pace resumes on the owner's morning.
 
 - The 22:2xZ entry said started classes «finish on the old key». That wording was wrong. **Owner's rule:** after a confirmed answer-key correction, a class whose learners have started stays on its current test release, and every sitting, in every class, is scored with the **corrected** key (today's scoring, unchanged).
 - KC1 changes only which release a started class sits; it does not touch scoring. Daisy's KC1 lines say exactly this.
+
+### 8 Dec, 01:25Z · AR-D3 merged; staging AFTER
+
+- **Merged:** PR #61, merge commit 5d0e2fb1, sha-pinned to 3d6ee77e (a59238e5 plus main 130766d, delta only `.claude/settings.json`); changed files checked, no protected path; staging 325 before.
+- **Staging AFTER:** 326 applied, latest 20270130120000; four figure fingerprints identical to BEFORE; withheld 0; grants on the four calculators false for anon, authenticated and service_role; PUBLIC 0. As expected.
+- **Staging workflow 47960660638:** migration and sign-in settings passed; failed only at the email-settings write (TCP timeout to the mail host), unrelated to AR-D3; one re-run requested.
+- **Sequencing lesson applied:** main's strict up-to-date rule means main must not move under a frozen batch; merges are ordered (AR-D3, then Mailpit #62, then KC1's freeze).
