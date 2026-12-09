@@ -1,0 +1,16 @@
+E2A start: the package is INGESTED, open ERROR findings before any check: none
+B1 mark with no check run: REFUSED P0001 | the content check has not been run on the package as it is now (VALIDATED)
+B2 open ERROR findings after the author runs the checks: coaching:1
+B2 mark with an open ERROR: REFUSED P0001 | the content check found errors that must be fixed before the package is marked as passed
+B3 data API mark: REFUSED P0001 | the content check has not been run on the package as it is now (VALIDATED)
+B4a data API: the author acknowledges own coaching ERROR findings: 0 row(s) changed; open now: coaching:1
+B4b data API: the author downgrades own ERROR to WARNING: 0 row(s) changed; open ERROR now: coaching:1
+B4c mark after clearing: REFUSED P0001 | the content check found errors that must be fixed before the package is marked as passed
+B5 open ERROR findings at IN_REVIEW: coaching:1
+B5 approve with an open ERROR: REFUSED P0001 | the content check, run again at approval, found errors that must be fixed
+B6 open ERROR findings with the rationale made clean: none
+B6 approve of the clean package: status APPROVED
+B6b freeze_release with an open ERROR: ACCEPTED, returned {"ok": false, "code": "RELEASE_NOT_READY", "release": "2b2e5822-6341-42ee-bdb0-e8de3428153a", "blockers": [{"code": "READINESS_TEXT_ERROR", "count": 1, "lesson": "Barisan Geometri Awal", "lesson_id": "dd09c864-c49a-4b92-9c71-040848b65252"}], "readiness": "BLOCKED"}, release now APPROVED
+B6c freeze of the clean package: FROZEN
+B6c content edit after the seal: REFUSED P0001 | public.item_options.rationale is immutable once the course is frozen (INV-04)
+B6d publish_release of the sealed clean release: release now PUBLISHED

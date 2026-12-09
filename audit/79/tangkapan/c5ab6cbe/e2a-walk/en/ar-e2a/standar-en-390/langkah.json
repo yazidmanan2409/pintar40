@@ -1,0 +1,100 @@
+{
+  "perjalanan": "ar-e2a",
+  "nama": "AR-E E2a · the content check at the mark and the approval, on the real pages",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi e2a-kisi (sintetis)"
+  ],
+  "mulai": "2026-12-09T02:02:34.655Z",
+  "langkah": [
+    {
+      "id": "E2A",
+      "judul": "the package page as the author and the reviewer: the check's state lines and refusals",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e2a-p1-belum",
+        "02-e2a-p2-galat",
+        "03-e2a-p3-sesudah-tekan",
+        "04-e2a-p3-berlaku",
+        "05-e2a-p4-basi",
+        "06-e2a-p4-ajukan-ditolak",
+        "07-e2a-p5-sesudah-periksa",
+        "08-e2a-p5-peninjau",
+        "09-e2a-p6-disetujui"
+      ],
+      "amatan": [],
+      "data": {
+        "status_awal": "INGESTED",
+        "tersusun_ditekan": true,
+        "baris_P1": {
+          "periksa": [
+            {
+              "k": "NONE",
+              "t": "Not checked on the package as it is now."
+            }
+          ],
+          "setujui": []
+        },
+        "words_P2": "Home Barisan Geometri Awal Matematika · SMP · Kelas 8 Held Something in the content must be fixed before this package can go further. See it as a student The questions in this package Check every question, its key and the reason for each option before approving. Only this school's Studio staff see this part; students never see the key or the reasons here. 5 questions in 1 lessons Lesson Barisan Geometri Awal (5 questions) Open Barisan Geometri Awal · 5 questions Question 1 of 5 · Initial Mapping · Easy Suku berikutnya dari 2, 4, 6 adalah? A A. 7 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 10 Why: Ditambah empat. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 12 Why: Dikali dua. Misunderstanding: Beda salah dihitung CDK-BEDE D D. 8 Key Why: 6 + 2. Edit this question · Question 1 of 5 Question 2 of 5 · Initial Mapping · Easy Beda barisan 1, 3, 5, 7 adalah? A A. 1 Why: Itu suku pertama. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 3 Why: Itu suku kedua. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 2 Key Why: 3 − 1. D D. 4 Why: Dua beda. Misunderstanding: Beda salah dihitung CDK-BEDE Edit this question · Question 2 of 5 Question 3 of 5 · Mastery Check · Medium Suku berikutnya dari 7, 11, 15 adalah? A A. 16 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 22 Why: Ditambah tujuh. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 19 Key Why: 15 + 4. D D. 30 Why: Dikali dua. Misunderstanding: Beda salah dihitung CDK-BEDE Edit this question · Question 3 of 5 Question 4 of 5 · Mastery Check · Easy Beda barisan 2, 5, 8, 11 adalah? A A. 3 Key Why: 5 − 2. B B. 2 Why: Jawaban ini salah. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 5 Why: Itu suku kedua. Misunderstanding: Beda salah dihitung CDK-BEDE D D. 6 Why: Dua beda. Misunderstanding: Beda salah dihitung CDK-BEDE Edit this question · Question 4 of 5 Question 5 of 5 · Mastery Check · Easy Suku berikutnya dari 4, 9, 14 adalah? A A. 18 Why: Ditambah empat. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 19 Key Why: 14 + 5. C C. 24 Why: Ditambah sepuluh. Misunderstanding: Beda salah dihitung CDK-BEDE D D. 15 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDE Edit this question · Question 5 of 5 Add a question Steps to publication Seven steps from upload to publication, in the order PINTAR takes them. A button appears only for someone who may take that step. Put the content together (Done) Check the content Send for review ",
+        "words_P3_sesudah_tekan": "Home Barisan Geometri Awal Matematika · SMP · Kelas 8 Needs action The next step, «Send for review», is waiting for you. See it as a student The questions in this package Check every question, its key and the reason for each option before approving. Only this school's Studio staff see this part; students never see the key or the reasons here. 5 questions in 1 lessons Lesson Barisan Geometri Awal (5 questions) Open Barisan Geometri Awal · 5 questions Question 1 of 5 · Initial Mapping · Easy Suku berikutnya dari 2, 4, 6 adalah? A A. 7 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 10 Why: Ditambah empat. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 12 Why: Dikali dua. Misunderstanding: Beda salah dihitung CDK-BEDE D D. 8 Key Why: 6 + 2. Edit this question · Question 1 of 5 Question 2 of 5 · Initial Mapping · Easy Beda barisan 1, 3, 5, 7 adalah? A A. 1 Why: Itu suku pertama. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 3 Why: Itu suku kedua. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 2 Key Why: 3 − 1. D D. 4 Why: Dua beda. Misunderstanding: Beda salah dihitung CDK-BEDE Edit this question · Question 2 of 5 Question 3 of 5 · Mastery Check · Medium Suku berikutnya dari 7, 11, 15 adalah? A A. 16 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 22 Why: Ditambah tujuh. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 19 Key Why: 15 + 4. D D. 30 Why: Dikali dua. Misunderstanding: Beda salah dihitung CDK-BEDE Edit this question · Question 3 of 5 Question 4 of 5 · Mastery Check · Easy Beda barisan 2, 5, 8, 11 adalah? A A. 3 Key Why: 5 − 2. B B. 2 Why: Bedanya 3, karena 5 dikurangi 2 sama dengan 3; 4 bukan selisih dua suku berurutan. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 5 Why: Itu suku kedua. Misunderstanding: Beda salah dihitung CDK-BEDE D D. 6 Why: Dua beda. Misunderstanding: Beda salah dihitung CDK-BEDE Edit this question · Question 4 of 5 Question 5 of 5 · Mastery Check · Easy Suku berikutnya dari 4, 9, 14 adalah? A A. 18 Why: Ditambah empat. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 19 Key Why: 14 + 5. C C. 24 Why: Ditambah sepuluh. Misunderstanding: Beda salah dihitung CDK-BEDE D D. 15 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDE Edit this question · Question 5 of 5 Add a question Steps to publication Seven steps from upload to publication, in the order PINTAR takes them. A button appears only for someone who may take that step. Put the content",
+        "baris_P3": {
+          "periksa": [
+            {
+              "k": "FRESH",
+              "t": "Passed the check on the package as it is now."
+            }
+          ],
+          "setujui": []
+        },
+        "baris_P4": {
+          "periksa": [
+            {
+              "k": "STALE",
+              "t": "The pass mark no longer holds: the content changed after it was checked. Check it and mark it again."
+            }
+          ],
+          "setujui": []
+        },
+        "words_P4": "Home Barisan Geometri Awal Matematika · SMP · Kelas 8 Needs action The next step, «Send for review», is waiting for you. See it as a student The questions in this package Check every question, its key and the reason for each option before approving. Only this school's Studio staff see this part; students never see the key or the reasons here. 5 questions in 1 lessons Lesson Barisan Geometri Awal (5 questions) Open Barisan Geometri Awal · 5 questions Question 1 of 5 · Initial Mapping · Easy Suku berikutnya dari 2, 4, 6 adalah? A A. 7 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 10 Why: Ditambah empat. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 12 Why: Dikali dua. Misunderstanding: Beda salah dihitung CDK-BEDE D D. 8 Key Why: 6 + 2. Edit this question · Question 1 of 5 Question 2 of 5 · Initial Mapping · Easy Beda barisan 1, 3, 5, 7 adalah? A A. 1 Why: Itu suku pertama. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 3 Why: Itu suku kedua. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 2 Key Why: 3 − 1. D D. 4 Why: Dua beda. Misunderstanding: Beda salah dihitung CDK-BEDE Edit this question · Question 2 of 5 Question 3 of 5 · Mastery Check · Medium Suku berikutnya dari 7, 11, 15 adalah? A A. 16 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 22 Why: Ditambah tujuh. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 19 Key Why: 15 + 4. D D. 30 Why: Dikali dua. Misunderstanding: Beda salah dihitung CDK-BEDE Edit this question · Question 3 of 5 Question 4 of 5 · Mastery Check · Easy Beda barisan 2, 5, 8, 11 adalah? A A. 3 Key Why: 5 − 2. B B. 2 Why: Bedanya 3, karena 5 dikurangi 2 sama dengan 3; angka 4 bukan selisih dua suku yang berurutan. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 5 Why: Itu suku kedua. Misunderstanding: Beda salah dihitung CDK-BEDE D D. 6 Why: Dua beda. Misunderstanding: Beda salah dihitung CDK-BEDE Edit this question · Question 4 of 5 Question 5 of 5 · Mastery Check · Easy Suku berikutnya dari 4, 9, 14 adalah? A A. 18 Why: Ditambah empat. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 19 Key Why: 14 + 5. C C. 24 Why: Ditambah sepuluh. Misunderstanding: Beda salah dihitung CDK-BEDE D D. 15 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDE Edit this question · Question 5 of 5 Add a question Steps to publication Seven steps from upload to publication, in the order PINTAR takes them. A button appears only for someone who may take that step. Put ",
+        "tombol_saat_basi": [
+          "Sign out",
+          "Open menu",
+          "Open",
+          "Send for review",
+          "Check the content now",
+          "Discard this draft"
+        ],
+        "baris_P5_sesudah_periksa": {
+          "periksa": [
+            {
+              "k": "FRESH",
+              "t": "Passed the check on the package as it is now."
+            }
+          ],
+          "setujui": []
+        },
+        "baris_P5": {
+          "periksa": [
+            {
+              "k": "FRESH",
+              "t": "Passed the check on the package as it is now."
+            }
+          ],
+          "setujui": [
+            "PINTAR runs the content check once more when you approve. The author's pass mark does not replace it."
+          ]
+        },
+        "words_P6": "Home Barisan Geometri Awal Matematika · SMP · Kelas 8 Needs action The next step, «Create the release», is waiting for you. See it as a student The questions in this package Check every question, its key and the reason for each option before approving. Only this school's Studio staff see this part; students never see the key or the reasons here. 5 questions in 1 lessons Lesson Barisan Geometri Awal (5 questions) Open Barisan Geometri Awal · 5 questions Question 1 of 5 · Initial Mapping · Easy Suku berikutnya dari 2, 4, 6 adalah? A A. 7 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 10 Why: Ditambah empat. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 12 Why: Dikali dua. Misunderstanding: Beda salah dihitung CDK-BEDE D D. 8 Key Why: 6 + 2. Question 2 of 5 · Initial Mapping · Easy Beda barisan 1, 3, 5, 7 adalah? A A. 1 Why: Itu suku pertama. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 3 Why: Itu suku kedua. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 2 Key Why: 3 − 1. D D. 4 Why: Dua beda. Misunderstanding: Beda salah dihitung CDK-BEDE Question 3 of 5 · Mastery Check · Medium Suku berikutnya dari 7, 11, 15 adalah? A A. 16 Why: Ditambah satu. Misunderstanding: Beda salah dihitung CDK-BEDE B B. 22 Why: Ditambah tujuh. Misunderstanding: Beda salah dihitung CDK-BEDE C C. 19 Key Why: 15 + 4. D D. 30 Why: Dikali dua. Misunderstanding: Beda salah dihitung CDK-BEDE Question 4 of 5 · Mastery Check · Easy Beda barisan 2, 5, 8, 11 adalah? A A"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 37718
+    }
+  ],
+  "selesai": "2026-12-09T02:03:12.373Z",
+  "sampai_akhir": true
+}

@@ -137,6 +137,11 @@ begin
     update public.items set status = k::public.content_status where lesson_id = any (pel);
     update public.assessment_definitions set status = k::public.content_status where course_id = kursus or module_id = modul;
   end loop;
+  -- E2a (20270131120000): the database holds the check at the mark and the approval, so the author's check is RUN on the package as it is
+  -- before the reviewer approves (the same two functions the screen's «Tandai lolos pemeriksaan» runs); the world follows the product's order
+  perform dunia.sebagai(spec ->> 'penulis');
+  perform public.validate_course_content(kursus);
+  perform public.run_mcq_quality(kursus);
   perform dunia.sebagai(spec ->> 'peninjau');
   update public.courses set status = 'APPROVED', reviewed_by_person_id = p_peninjau where id = kursus;
   update public.modules set status = 'APPROVED', reviewed_by_person_id = p_peninjau where course_id = kursus;

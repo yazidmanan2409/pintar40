@@ -17,5 +17,5 @@ check E2A-5-setujui-dengan-ERROR    "B5 approve with an open ERROR" "REFUSED" "m
 check E2A-6-penulis-tak-bisa-hapus  "B4a data API" "0 row\(s\) changed" "must not change"
 check E2A-7-penulis-tak-bisa-turun  "B4b data API" "0 row\(s\) changed|REFUSED" "must not change"
 check E2A-8-bekukan-ditolak-ERROR   "B6b freeze_release" "RELEASE_NOT_READY" "must not change"
-check E2A-9-terbitkan-ditolak       "B6c publish_release" "REFUSED" "must not change"
+check E2A-9-edit-setelah-segel   "B6c content edit after the seal" "REFUSED" "must be refused (publication cannot face an ERROR)"
 echo "e2a-sonde: $bad red"; [ "$bad" -eq 0 ]

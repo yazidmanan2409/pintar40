@@ -106,22 +106,41 @@ begin
     raise exception 'ROLLBACK';
   exception when others then perform dunia.sebagai(null); if sqlerrm <> 'ROLLBACK' then raise notice 'B5 approve with an open ERROR: REFUSED % | %', sqlstate, sqlerrm; end if; end;
 
-  -- B6: release, freeze and publish with an open ERROR
+  -- B6 (rewritten for the build that holds the check): the approval now refuses an open ERROR, so a release with an open ERROR can no longer be made
+  -- by approving first. The seal and the publication ask the check again; this block makes THEM face an ERROR the legitimate way: the package is made
+  -- clean (the rationale edited as the world's owner, a content edit not a guard), checked by the author, approved, released; then the rationale is put
+  -- back (a later edit of the content) and the step is asked.
+  declare ok_txt constant text := 'Bedanya 3, karena 5 dikurangi 2 sama dengan 3; 4 bukan selisih dua suku berurutan.'; item_opsi uuid;
   begin
-    perform pg_temp.naik(c, 'APPROVED');
+    select o.id into item_opsi from public.item_options o join public.items i on i.id = o.item_id join public.lessons l on l.id = i.lesson_id
+      join public.modules m on m.id = l.module_id where m.course_id = c and o.rationale = 'Jawaban ini salah.' limit 1;
+    update public.item_options set rationale = ok_txt where id = item_opsi;
+    perform pg_temp.naik(c, 'IN_REVIEW');
     perform dunia.sebagai('w18.guru'); perform public.validate_course_content(c); perform public.run_mcq_quality(c); perform dunia.sebagai(null);
-    raise notice 'B6 open ERROR findings at APPROVED: %', pg_temp.terbuka(c);
-    perform dunia.sebagai('w18.kaprodi');
-    r := to_jsonb(public.create_release(c)); perform dunia.sebagai(null);
+    raise notice 'B6 open ERROR findings with the rationale made clean: %', pg_temp.terbuka(c);
+    perform dunia.sebagai('w18.kaprodi'); perform public.langkah_konten(c, 'APPROVED'); perform dunia.sebagai(null);
+    raise notice 'B6 approve of the clean package: status %', (select status from public.courses where id = c);
+    perform dunia.sebagai('w18.kaprodi'); r := to_jsonb(public.create_release(c)); perform dunia.sebagai(null);
     rel := (r ->> 'release')::uuid;
-    raise notice 'B6a create_release: %', r;
-    -- the release brought to APPROVED as the world's builder does (owner steps, then the reviewer), only to set the starting point of freeze and publish
     update public.plp_releases set status = 'STRUCTURED' where id = rel; update public.plp_releases set status = 'VALIDATED' where id = rel; update public.plp_releases set status = 'IN_REVIEW' where id = rel;
     perform dunia.sebagai('w18.kaprodi'); update public.plp_releases set status = 'APPROVED', reviewed_by_person_id = public.current_person_id() where id = rel; perform dunia.sebagai(null);
-    begin perform dunia.sebagai('w18.kaprodi'); r := public.freeze_release(rel); perform dunia.sebagai(null); raise notice 'B6b freeze_release with an open ERROR: ACCEPTED, returned %, release now %', r, (select status from public.plp_releases where id = rel);
+    -- B6b: the rationale goes back to the ERROR text after the approval; the seal asks the check again
+    update public.item_options set rationale = 'Jawaban ini salah.' where id = item_opsi;
+    begin perform dunia.sebagai('w18.kaprodi'); r := public.freeze_release(rel); perform dunia.sebagai(null);
+      raise notice 'B6b freeze_release with an open ERROR: ACCEPTED, returned %, release now %', r, (select status from public.plp_releases where id = rel);
     exception when others then perform dunia.sebagai(null); raise notice 'B6b freeze_release with an open ERROR: REFUSED % | %', sqlstate, sqlerrm; end;
-    begin perform dunia.sebagai('w14.admin'); perform public.publish_release(rel); perform dunia.sebagai(null); raise notice 'B6c publish_release with an open ERROR: ACCEPTED, release now %', (select status from public.plp_releases where id = rel);
-    exception when others then perform dunia.sebagai(null); raise notice 'B6c publish_release with an open ERROR: REFUSED % | %', sqlstate, sqlerrm; end;
+    -- B6c: the clean package is frozen, then the content turns to the ERROR text, and the publication asks the check again
+    update public.item_options set rationale = ok_txt where id = item_opsi;
+    begin perform dunia.sebagai('w18.kaprodi'); r := public.freeze_release(rel); perform dunia.sebagai(null);
+      raise notice 'B6c freeze of the clean package: %', (select status from public.plp_releases where id = rel);
+    exception when others then perform dunia.sebagai(null); raise notice 'B6c freeze of the clean package: REFUSED % | %', sqlstate, sqlerrm; end;
+    -- B6c: after the seal the content cannot be turned into an ERROR to meet the publication with (INV-04), so publish_release never faces an open ERROR
+    begin update public.item_options set rationale = 'Jawaban ini salah.' where id = item_opsi;
+      raise notice 'B6c content edit after the seal: ACCEPTED, rationale now the ERROR text';
+    exception when others then raise notice 'B6c content edit after the seal: REFUSED % | %', sqlstate, sqlerrm; end;
+    begin perform dunia.sebagai('w14.admin'); perform public.publish_release(rel); perform dunia.sebagai(null);
+      raise notice 'B6d publish_release of the sealed clean release: release now %', (select status from public.plp_releases where id = rel);
+    exception when others then perform dunia.sebagai(null); raise notice 'B6d publish_release of the sealed clean release: REFUSED % | %', sqlstate, sqlerrm; end;
     raise exception 'ROLLBACK';
   exception when others then perform dunia.sebagai(null); if sqlerrm <> 'ROLLBACK' then raise notice 'B6 stopped % | %', sqlstate, sqlerrm; end if; end;
 end $$;
