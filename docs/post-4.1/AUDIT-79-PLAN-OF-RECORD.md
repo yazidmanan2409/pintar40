@@ -2667,3 +2667,16 @@ Full pace resumes on the owner's morning.
   4. E4a: the Koreksi distributed gate; the head-of-department must-not with the page reached.
   5. E4b1 to 4 (merged in order where stacked), E4c, E5.
   - KC2 stays withdrawn. PR #57 waits for the owner's merge, updated once beforehand.
+
+### 9 Dec 04:15Z: owner approval, E4a rebuild's one-line ci.yml change (conditional)
+
+- **Owner, verbatim:** «Please proceed. I have read the brief.»
+- **Approved, for this change only:** in `.github/workflows/ci.yml`, red-case plant 4 (F05-T14) repoints its `pg_get_functiondef` from `public.move_learning_assignment_release(uuid,uuid,text)` to `public.release_move_target_reason(uuid,uuid,uuid)`. It goes in with the E4a rebuild (PR #69).
+- **Conditions,** checked on the exact diff before merge:
+  1. Sharon confirms that the move asks the new function for the lineage verdict.
+  2. She confirms the replace string appears exactly once there, with the plant's own guard kept.
+  3. She confirms F05-T14 goes red with the same assertion text.
+  4. She confirms no stale copy of the check remains in the move.
+  5. The workflow diff is exactly that one line.
+- **Rejected:** a second copy of the check in the move, which would break «design once».
+- **Not changed:** every other protected-file rule stands. This approval covers no other workflow edit.
