@@ -32,3 +32,13 @@ The key suffix is the code lowercased, as today. **If the RPC names a code diffe
 - **CONTENT_CHECK_ERRORS is one code on four paths** (the mark, approve, freeze, publish) and the map gives it «no new text». The existing line says «… belum ditandai lolos», true only at the mark. The refusal's TEXT is chosen by the step the action was taking (the TS action knows it), not by a new code: mark → `content_check_errors` (existing); approve → `content_approve_check_errors`; freeze → `content_seal_check_errors`; publish → `content_publish_check_errors`. No new code is needed; if the action cannot tell the step, tell me and I word one neutral line instead.
 - CHECK_MISSING and CHECK_STALE stay TWO lines (Bob 19:51Z); CHECK_MISSING is raised only at the mark; DRAFT_PENDING at the mark (both marks).
 - `alat/are2-harapan.json` is updated (10 keys, BELUM 10 on main).
+
+## Wording fix after Z-UX's walk of c5ab6cbe (9 Dec)
+
+Z-UX found that while the mark is stale the page offers «Periksa isi sekarang» and «Ajukan untuk ditinjau» and no «Tandai lolos pemeriksaan» (the mark is already set; only the run has gone out of date). Three lines told the reader to mark again, a button that is not there. They now say only what is done: check again.
+
+- `studio.langkah.periksa.keadaan.basi`: «Tanda lolos tidak berlaku lagi: isi berubah sesudah diperiksa. Periksa lagi.» / «…Check it again.»
+- `studio.konten.kode.content_mark_stale`: «…Minta penyusun memeriksa isinya lagi, lalu ulangi langkah ini.» / «…Ask the author to check the content again, then repeat this step.»
+- `studio.konten.kode.content_approve_check_errors`: «…lalu memeriksa isinya lagi.» / «…then check the content again.»
+
+The text at the mark itself (`content_not_run`, existing `content_check_errors`) keeps «tandai lolos», because the mark button is there. `alat/are2-harapan.json` carries the new text (BEDA 3 on c5ab6cbe until the build takes them).
