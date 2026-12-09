@@ -424,6 +424,11 @@ begin
       perform selftest.as_owner();
       v_probs := selftest.f11_note(v_probs, 'F12-N02', 'the test could not run: ' || left(sqlerrm, 150));
     end;
+    -- Sharon's condition (E2a ruling): the guard's state does not rest on the block's own re-enable or on its rollback
+    perform selftest.as_owner();
+    if (select t.tgenabled from pg_trigger t where t.tgrelid = 'public.courses'::regclass and t.tgname = 'courses_status_guard') is distinct from 'O' then
+      v_probs := selftest.f11_note(v_probs, 'F12-N02', 'courses_status_guard is not enabled after the fixture''s exception block');
+    end if;
 
     -- ═══════════════════════════════════════════════════════════════════════
     -- F12-N03  RELEASES CHANGE ONLY THROUGH THEIR FUNCTIONS (D-041): a teacher
