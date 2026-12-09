@@ -36,6 +36,18 @@ export function salahE4a(halaman: string, aksi: string, konteks: string): string
   return salah;
 }
 
+/** The receiver's section (E4a rebuild): supplementary to the walk (audit/e4a-penerima.mjs), which is the acceptance. */
+export function salahPenerima(kanonik: string, aksi: string): string[] {
+  const salah: string[] = [];
+  if (!/supabase\.rpc\("release_move_options", \{ p_assignment: a\.id \}\)/.test(kanonik)) salah.push("Pustaka does not ask release_move_options for the school's own assignments");
+  if (!/\.eq\("status", "ACTIVE"\)\.in\("institution_id", \[\.\.\.ids\]\)/.test(kanonik)) salah.push("the assignments are not the active school's own");
+  if (!/<input type="hidden" name="dari" value="kanonik" \/>/.test(kanonik)) salah.push("the receiver's form does not say it comes from Pustaka");
+  if (!/aria-describedby=\{tertahan \? alasanId : undefined\}>\{s\("studio\.paket\.pindah\.tombol"\)\}/.test(kanonik)) salah.push("the receiver's button does not name its cause line");
+  if (!/<AlasanNonaktif id=\{alasanId\}>\{s\(kunciKode\("RELEASE_MOVE_STARTED"\)\)\}<\/AlasanNonaktif>/.test(kanonik)) salah.push("the started class's cause line is not drawn through AlasanNonaktif");
+  if (!/dariKanonik \? "\/studio\/kanonik" : `\/studio\/paket\/\$\{course\}`/.test(aksi)) salah.push("the move does not return a receiver to Pustaka");
+  return salah;
+}
+
 export const e4aAppTests: SelfTest[] = [
   {
     id: "E4A-A01",
@@ -50,10 +62,15 @@ export const e4aAppTests: SelfTest[] = [
       const tanamHalaman = halaman.replace(/const pindahan = \(assignments \?\? \[\]\)\.filter\(\(a\) =>\s*can\(institutions\.find\(\(i\) => i\.id === a\.institution_id\), "CAN_ASSIGN_LEARNING"\)\);/,
         'const pindahan = (assignments ?? []).filter(() => can(inst, "CAN_ASSIGN_LEARNING"));');
       c.expect(tanamHalaman !== halaman && salahE4a(tanamHalaman, aksi, konteks).length > 0, "the plant that puts back the owner-school gate was not seen");
+      const kanonik = baca(ctx.repoRoot, "src/app/studio/kanonik/page.tsx");
+      const g = salahPenerima(kanonik, aksi);
+      c.expect(g.length === 0, g.join("; "));
+      const tanamDesc = kanonik.replace("aria-describedby={tertahan ? alasanId : undefined}>{s(\"studio.paket.pindah.tombol\")}", ">{s(\"studio.paket.pindah.tombol\")}");
+      c.expect(tanamDesc !== kanonik && salahPenerima(tanamDesc, aksi).length > 0, "the plant that removes the receiver button's description was not seen");
       const tanamAksi = aksi.replace('sekolahDari("penugasan", assignment)', 'sekolahDari("kursus", course)');
       c.expect(tanamAksi !== aksi && salahE4a(halaman, tanamAksi, konteks).length > 0, "the plant that puts back the action's owner-school target was not seen");
       return c.verdict("the package page asks CAN_ASSIGN_LEARNING in each assignment's own school and draws only those assignments, and the move's " +
-        "context check is aimed at the assignment's school through the shared lookup; both plants are seen");
+        "context check is aimed at the assignment's school through the shared lookup, and Pustaka asks the school's own assignments' options and names the cause line from the button; the plants are seen");
     },
   },
 ];

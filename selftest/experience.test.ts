@@ -2321,11 +2321,13 @@ export const experienceTests: SelfTest[] = [
       // grants revoked from service_role; no words)
       // MOVED TO 325, AR-D2: a class figure says which test and when it was earned (20270130110000): no brand or copy
       // change in the migration (two calculators restated; the words are in hle.ts, ARD2-A07)
-      // MOVED TO 328, E3a: the release move says why not before it is pressed (20270131110000): no brand, tour or screen RPC beyond the one registered read.
+      // MOVED TO 329, E4a rebuild: a receiving school is told which releases its own class may move to (20270131140000): no brand or tour; one
+      // registered read (release_move_options), words reused (no new key).
+      // (was) MOVED TO 328, E3a: the release move says why not before it is pressed (20270131110000): no brand, tour or screen RPC beyond the one registered read.
       // (was) MOVED TO 327, KC1: a started class stays on its test when a key is corrected (20270131100000): no brand, tour or screen RPC.
       // (was) MOVED TO 326, AR-D3: a chapter figure never combines the results of more than one test (20270130120000): no brand
       // or copy change in the migration (three calculators restated; the word is in hle.ts, ARD3-A03)
-      c.expect(migrations.length === 328, `${migrations.length} migrations; the frozen baseline has 328`);
+      c.expect(migrations.length === 329, `${migrations.length} migrations; the frozen baseline has 329`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -4285,10 +4287,11 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 323, AR-D's 20270129100000 is not a tour RPC (RESTATED, AR-D).
       // MOVED TO 324, the service-account correction's 20270130100000 is not a tour RPC (RESTATED).
       // MOVED TO 325, AR-D2's 20270130110000 is not a tour RPC (RESTATED, AR-D2).
-      // MOVED TO 328, E3a's 20270131110000 is not a tour RPC (RESTATED, E3a).
+      // MOVED TO 329, the E4a rebuild's 20270131140000 is not a tour RPC (RESTATED, E4a).
+      // (was) MOVED TO 328, E3a's 20270131110000 is not a tour RPC (RESTATED, E3a).
       // (was) MOVED TO 327, KC1's 20270131100000 is not a tour RPC (RESTATED, KC1).
       // (was) MOVED TO 326, AR-D3's 20270130120000 is not a tour RPC (RESTATED, AR-D3).
-      c.expect(migs.length === 328, `${migs.length} migrations; the baseline has 328`);
+      c.expect(migs.length === 329, `${migs.length} migrations; the baseline has 329`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";

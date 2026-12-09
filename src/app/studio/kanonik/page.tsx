@@ -6,7 +6,9 @@ import { button, card, field, kataStudio, label, outcomeLine, peranStudio, studi
 import { currentLocale } from "@/lib/locale";
 import Kosong from "@/components/Kosong";
 import TandaTautan from "@/components/TandaTautan";
-import { grantDistributionAction, withdrawDistributionAction } from "../actions";
+import { grantDistributionAction, withdrawDistributionAction, moveReleaseAction } from "../actions";
+import AlasanNonaktif from "@/components/AlasanNonaktif";
+import { kunciKode, KODE_PINDAH } from "@/lib/galat-kontrak";
 import TombolKirim from "@/components/TombolKirim";
 import HasilDi from "@/components/HasilDi";
 import SimpanIsian from "@/components/SimpanIsian";
@@ -63,6 +65,30 @@ export default async function Kanonik({ searchParams }: { searchParams: Search }
     owner_institution_id: string; owner_name: string; consuming_institution_id: string;
     distribution_status: string; authorized_at: string; withdrawn_at: string | null;
   }>).filter((r) => ids.has(r.consuming_institution_id) || ids.has(r.owner_institution_id));
+
+  // E4a rebuild (Sharon's receiver-read ruling): a school that RECEIVES canonical content cannot open the owner's package page and reads none
+  // of the owner's releases, so «Koreksi» for its own classes lives here, keyed to ITS OWN active assignments on a received release. The
+  // options and the move's own codes come from the database's narrow read, release_move_options (an id, a version label, a date and codes:
+  // nothing of the owner's line); the press stays moveReleaseAction, whose context is the assignment's school
+  type Opsi = { release_id: string; version_label: string; published_at: string | null; codes: string[] };
+  const diterima = new Set(catalogue.map((r) => r.plp_release_id));
+  const { data: tugasRows } = ids.size > 0
+    ? await supabase.from("learning_assignments").select("id, plp_release_id, node_id, institution_id").eq("status", "ACTIVE").in("institution_id", [...ids])
+    : { data: [] as Array<{ id: string; plp_release_id: string; node_id: string; institution_id: string }> };
+  const tugasDiterima = ((tugasRows ?? []) as Array<{ id: string; plp_release_id: string; node_id: string; institution_id: string }>).filter((a) => diterima.has(a.plp_release_id));
+  const pilihanPindah = new Map<string, Opsi[]>();
+  await Promise.all(tugasDiterima.map(async (a) => {
+    const { data, error } = await supabase.rpc("release_move_options", { p_assignment: a.id });
+    pilihanPindah.set(a.id, error || !Array.isArray(data) ? [] : (data as Array<{ release_id: unknown; version_label: unknown; published_at: unknown; codes: unknown }>)
+      .filter((o) => typeof o.release_id === "string")
+      .map((o) => ({ release_id: o.release_id as string, version_label: String(o.version_label ?? ""), published_at: typeof o.published_at === "string" ? o.published_at : null,
+        codes: Array.isArray(o.codes) ? (o.codes as unknown[]).filter((k): k is string => typeof k === "string" && (KODE_PINDAH as readonly string[]).includes(k)) : [] })));
+  }));
+  const bisaPindah = tugasDiterima.filter((a) => (pilihanPindah.get(a.id) ?? []).length > 0);
+  const { data: kelasRows } = bisaPindah.length > 0
+    ? await supabase.from("org_nodes").select("id, name").in("id", [...new Set(bisaPindah.map((a) => a.node_id))])
+    : { data: [] as Array<{ id: string; name: string }> };
+  const namaKelas = new Map(((kelasRows ?? []) as Array<{ id: string; name: string }>).map((k) => [k.id, k.name]));
 
   const banner = outcomeLine(sp, locale);
   // the owner's ruling (10 Nov): an authorization on the clock of the school it was given to
@@ -139,6 +165,48 @@ export default async function Kanonik({ searchParams }: { searchParams: Search }
           ))}
         </ul>
       )}
+
+      {bisaPindah.length > 0 ? (
+        <section className={card} id="koreksi">
+          <h2 className="pin-studio-h3">{s("studio.paket.pindah.judul")}</h2>
+          <HasilDi q={sp} bagian="koreksi" kalimat={banner} barisDiHalaman={bisaPindah.map((a) => a.id)} />
+          {bisaPindah.map((a) => {
+            const opsi = pilihanPindah.get(a.id) ?? [];
+            const sudahMulai = opsi.some((o) => o.codes.includes("RELEASE_MOVE_STARTED"));
+            const tanpaSiklus = opsi.some((o) => o.codes.includes("RELEASE_MOVE_NO_CYCLE_DEFINITION"));
+            const semuaTertutup = opsi.every((o) => o.codes.length > 0);
+            const alasanId = `koreksi-alasan-${a.id}`;
+            const tertahan = sudahMulai || semuaTertutup;
+            return (
+              <div key={a.id}>
+                <form action={moveReleaseAction} id={`koreksi-${a.id}`} className="pin-baris-aksi" data-koreksi-penerima={a.id}>
+                  <input type="hidden" name="dari" value="kanonik" />
+                  <input type="hidden" name="assignment" value={a.id} />
+                  <p className="pin-ket">{namaKelas.get(a.node_id) ?? "—"}</p>
+                  <label className={label}>
+                    <span>{s("studio.paket.pindah.tujuan")}</span>
+                    <select className={field} name="release" defaultValue="" disabled={sudahMulai} aria-describedby={tertahan ? alasanId : undefined}>
+                      <option value="" disabled>—</option>
+                      {opsi.map((o) => (
+                        <option key={o.release_id} value={o.release_id} disabled={o.codes.length > 0}>{when(o.published_at, locale, zonaDari(a.institution_id))}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className={label}>
+                    <span>{s("studio.paket.koreksi_alasan")}</span>
+                    <input className={field} name="alasan" required />
+                  </label>
+                  <TombolKirim className={button} sibuk={s("tombol.menyimpan")} disabled={tertahan} aria-describedby={tertahan ? alasanId : undefined}>{s("studio.paket.pindah.tombol")}</TombolKirim>
+                </form>
+                {sudahMulai ? <AlasanNonaktif id={alasanId}>{s(kunciKode("RELEASE_MOVE_STARTED"))}</AlasanNonaktif>
+                  : tanpaSiklus ? <AlasanNonaktif id={alasanId}>{s(kunciKode("RELEASE_MOVE_NO_CYCLE_DEFINITION"))}</AlasanNonaktif> : null}
+                <SimpanIsian form={`koreksi-${a.id}`} ditolak={ditolak("koreksi")} pemilik={pemilik} />
+                <HasilDi q={sp} bagian="koreksi" baris={a.id} kalimat={banner} />
+              </div>
+            );
+          })}
+        </section>
+      ) : null}
 
       {mayGrant ? (
         <section className={card} id="izin">
