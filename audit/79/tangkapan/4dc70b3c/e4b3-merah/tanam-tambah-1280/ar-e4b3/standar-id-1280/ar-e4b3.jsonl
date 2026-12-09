@@ -1,0 +1,9 @@
+{"id":"E4B3-1-kosong","titik":"/mengajar/{8C}/uji-cepat","hasil":"MERAH","garis":{"kosong":true,"jalan":false,"gagal":false,"soalKosong":false},"waktu":"2026-12-09T05:56:32.280Z"}
+{"id":"L-E4B3-1","titik":"/mengajar/35df0575-bcfe-4d6b-aab7-3e3d8ab38a97/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T05:56:32.283Z"}
+{"id":"E4B3-3-sehat-ayu","titik":"/mengajar/{8A}/uji-cepat","hasil":"MERAH","soal":12,"garis":{"kosong":false,"jalan":false,"gagal":true,"soalKosong":false},"waktu":"2026-12-09T05:56:36.405Z"}
+{"id":"L-E4B3-3","titik":"/mengajar/c345a776-267b-43eb-a424-a1250de80c15/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T05:56:36.407Z"}
+{"id":"PRE-E4B3-gagal","titik":"database: quick_assessment_choices (grant revoked)","hasil":"HIJAU","ayu":"GALAT ERROR:  permission denied for function quick_assessment_choices","waktu":"2026-12-09T05:56:36.894Z"}
+{"id":"E4B3-2-gagal","titik":"/mengajar/{8A}/uji-cepat","hasil":"MERAH","garis":{"kosong":false,"jalan":false,"gagal":true,"soalKosong":true},"soal":0,"waktu":"2026-12-09T05:56:44.068Z"}
+{"id":"L-E4B3-2","titik":"/mengajar/c345a776-267b-43eb-a424-a1250de80c15/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T05:56:44.069Z"}
+{"id":"PRE-E4B3-pulih","titik":"database: quick_assessment_choices (grant restored)","hasil":"HIJAU","ayu":"OK 12","gagalOk":true,"waktu":"2026-12-09T05:56:44.419Z"}
+{"id":"E4B3-4-pulih","titik":"/mengajar/{8A}/uji-cepat","hasil":"HIJAU","soal":12,"garis":{"kosong":false,"jalan":false,"gagal":false,"soalKosong":false},"waktu":"2026-12-09T05:56:51.758Z"}
