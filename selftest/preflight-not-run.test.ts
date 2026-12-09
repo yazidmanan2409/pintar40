@@ -30,16 +30,17 @@ function git(cwd: string, ...args: string[]) {
 }
 
 /** A tiny origin with two commits; its scripts are the real ones, with the given text replacements (a plant). */
-function origin(root: string, repoRoot: string, plant?: [string, string, string], extra: Record<string, string> = {}): string {
+function origin(root: string, repoRoot: string, plant?: [string, string, string] | Array<[string, string, string]>, extra: Record<string, string> = {}): string {
   const o = join(root, "origin");
   mkdirSync(join(o, "supabase", "migrations"), { recursive: true });
   mkdirSync(join(o, "scripts", "dev"), { recursive: true });
   git(o, "init", "-q", "-b", "main");
   for (const f of SCRIPTS) {
     let src = readFileSync(join(repoRoot, "scripts", "dev", f), "utf8");
-    if (plant && plant[0] === f) {
-      if (!src.includes(plant[1])) throw new Error(`the plant could not be made in ${f}: «${plant[1].slice(0, 60)}» not found`);
-      src = src.split(plant[1]).join(plant[2]);
+    for (const pl of plant ? (Array.isArray(plant[0]) ? (plant as Array<[string, string, string]>) : [plant as [string, string, string]]) : []) {
+      if (pl[0] !== f) continue;
+      if (!src.includes(pl[1])) throw new Error(`the plant could not be made in ${f}: «${pl[1].slice(0, 60)}» not found`);
+      src = src.split(pl[1]).join(pl[2]);
     }
     writeFileSync(join(o, "scripts", "dev", f), src);
   }
@@ -105,9 +106,10 @@ export const preflightNotRunTests: SelfTest[] = [
     id: "PFL-02",
     run: async (ctx) => {
       const c = new Checks();
-      const plants: Array<[string, [string, string, string]]> = [
+      const plants: Array<[string, [string, string, string] | Array<[string, string, string]>]> = [
         ["the NOT RUN exit code turned into a pass", ["migrasi.sh", "NOTRUN_RC=3", "NOTRUN_RC=0"]],
-        ["a verdict that ignores a row that did not run", ["preflight.sh", "$(( VOID | NOTRUN ))", "$VOID"]],
+        // the resume's final guard (every requested step needs a PASS row) is a second defence against the same fault, so the plant takes it out too: each layer is shown to matter on its own in PFL-L05
+        ["a verdict that ignores a row that did not run", [["preflight.sh", "$(( VOID | NOTRUN ))", "$VOID"], ["preflight.sh", 'if [ "$verdict" = GREEN ]; then', "if false; then"]]],
         ["a NOT RUN row printed as PASS", ["preflight.sh", 'row "NOT RUN $1  ($2)"', 'row "PASS   $1  ($2)"']],
       ];
       for (const [nama, plant] of plants) {

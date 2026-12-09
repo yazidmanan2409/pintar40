@@ -4,9 +4,17 @@
 # `npm run preflight` runs it: one command that mirrors ci.yml's jobs locally, in ci's order (Bob, 7 Dec).
 #
 #   scripts/dev/preflight.sh [--langkah=STEP,...] [--keluar=DIR]
-#                            [--tanpa-reset] [--ukur] [-- <arguments for selftest/run.ts, e.g. --only=F07-*>]
+#                            [--tanpa-reset] [--tanpa-lanjut] [--ukur] [-- <arguments for selftest/run.ts, e.g. --only=F07-*>]
 #
 # --ukur prints only the size check (L-2) and runs nothing.
+#
+# RESUME (scripts/dev/lanjut.sh; Bob, 9 Dec): a run cut off by a restart is repeated on the SAME commit and resumes from the step it
+# had not finished. A step already passed on the same FINGERPRINT (the commit, the lockfile and installed node_modules, the Supabase CLI
+# version, the pinned image digests, the Node version, the suite's arguments) is not run again, and only if its marker is proven: its log is
+# kept beside it and must hash to the recorded value. Any change to an input, a missing or altered log, or a tree with uncommitted changes
+# means the step runs. Steps that depend on an earlier step's output rerun together ({build, suite}, {migrations, upgrade}). Each row says
+# RESUMED or the step's own result, and «preflight: PASS» is printed only when EVERY step has a valid pass for the current fingerprint.
+# --tanpa-lanjut turns the whole thing off (every step runs, nothing is read or written).
 #
 # The steps (default: all, in this order), each with the ci.yml job it mirrors:
 #   lint, typecheck, build-identity, build   «install · lint · typecheck · build» (check), its build env included
@@ -59,13 +67,14 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO"
 ALL="lint,typecheck,build-identity,build,scan,baseline,forward-only,migrations,upgrade,suite,plants,redcase"
 DB_STEPS=" migrations upgrade suite plants redcase "
-STEPS="$ALL"; OUT=""; RESET=1; UKUR=0; SUITE_ARGS=()
+STEPS="$ALL"; OUT=""; RESET=1; UKUR=0; LANJUT=1; SUITE_ARGS=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --langkah=*) STEPS="${1#*=}" ;;
     --keluar=*) OUT="${1#*=}" ;;
     --tanpa-reset) RESET=0 ;;
     --ukur) UKUR=1 ;;
+    --tanpa-lanjut) LANJUT=0 ;;
     --) shift; SUITE_ARGS=("$@"); break ;;
     -h|--help) sed -n '2,48p' "$0"; exit 0 ;;
     *) echo "preflight: unknown argument $1" >&2; exit 2 ;;
@@ -116,6 +125,17 @@ nr_text() { # the rows that did not run, grouped by their reason: «a, b: why; c
 finish() {
   local verdict code
   verdict="$(putusan "$FAILED" "$(( VOID | NOTRUN ))")"
+  # d) NO PATH PRINTS PASS WITH A STEP NOT VALID: every requested step has its own PASS row or a RESUMED row whose marker still proves
+  # (read once more now); anything else makes the run VOID, whatever the other checks said
+  if [ "$verdict" = GREEN ]; then
+    local st sans=""
+    for st in ${STEPS//,/ }; do
+      if grep -qE "^RESUMED +$st " "$SUM"; then
+        [ -n "$FP" ] && lanjut_sah "$LSTORE" "$FP" "$st" > /dev/null 2>&1 || sans="$sans $st"
+      elif ! grep -qE "^PASS +$st " "$SUM"; then sans="$sans $st"; fi
+    done
+    if [ -n "$sans" ]; then verdict=VOID; VOID=1; echo "INFRA  resume  no valid pass for:$sans" >> "$SUM"; fi
+  fi
   case "$verdict" in RED) code=1 ;; VOID) code=3 ;; *) code=0 ;; esac
   { echo "finished $(date -u +%FT%TZ)"; echo "RUN $verdict"; } >> "$SUM"
   if [ "$verdict" = RED ] && [ "$RESET" = 0 ]; then
@@ -180,9 +200,29 @@ fi
 # ---- 0. a run in progress is marked on disk, so a restart under it is found and named by the next gate (L-1) --------
 export SIAP_RUN="$OUT"
 
+# ---- 0c. RESUME: which steps already passed on exactly these inputs (scripts/dev/lanjut.sh) ------------------------
+source "$REPO/scripts/dev/lanjut.sh"
+LSTORE="$JEJAK_DIR/lanjut"; FP=""; declare -A BISA=(); RESUMED=()
+if [ "$LANJUT" = 1 ]; then
+  if FP="$(lanjut_sidik "$REPO" "${SUITE_ARGS[@]}" 2> "$OUT/.lanjut")"; then
+    echo "resume fingerprint ${FP:0:16}" >> "$SUM"
+    for st in ${STEPS//,/ }; do lanjut_sah "$LSTORE" "$FP" "$st" > /dev/null 2>&1 && BISA[$st]=1; done
+    for st in ${STEPS//,/ }; do   # a step resumes only if every step it depends on (that this run asks for) resumes too
+      for mate in $(lanjut_unit "$st"); do
+        [[ " ${STEPS//,/ } " == *" $mate "* ]] && [ "${BISA[$mate]:-}" != 1 ] && { unset 'BISA[$st]'; break; }
+      done
+    done
+  else
+    FP=""; echo "resume off: $(cat "$OUT/.lanjut")" >> "$SUM"
+  fi
+  rm -f "$OUT/.lanjut"
+else
+  echo "resume off (--tanpa-lanjut)" >> "$SUM"
+fi
+
 # ---- 1. cleanup and readiness ----------------------------------------------------------------------------------
 DB_WANTED=0
-for st in ${STEPS//,/ }; do [[ "$DB_STEPS" == *" $st "* ]] && DB_WANTED=1; done
+for st in ${STEPS//,/ }; do [[ "$DB_STEPS" == *" $st "* ]] && [ "${BISA[$st]:-}" != 1 ] && DB_WANTED=1; done
 if [ "$DB_WANTED" = 0 ]; then
   # no [db] step asked for: nothing here needs the stack, so it is not started (and nothing is said to have run on it)
   STACK=0; STACK_WHY="not needed"
@@ -249,6 +289,11 @@ C
       echo "for i in 1 2 3; do npx --no-install supabase db reset --local || exit 1; done" ;;
     uji-mati) [ "${PREFLIGHT_UJI:-}" = 1 ] || return 1
       echo "docker stop supabase_db_pintar40 >/dev/null; sleep $((DENYUT * 3)); docker start supabase_db_pintar40 >/dev/null; sleep 30" ;;  # the stopped step leaves the database down: start it again after
+    # the resume's own proofs (selftest/preflight-lanjut.test.ts), never in a real run: cheap steps that need no stack and say they ran
+    uji-lulus-a|uji-lulus-b|uji-lulus-c) [ "${PREFLIGHT_UJI:-}" = 1 ] || return 1
+      echo "echo $1 >> \"\${PREFLIGHT_UJI_CATATAN:?}\"; echo \"$1 ran\"" ;;
+    uji-gagal) [ "${PREFLIGHT_UJI:-}" = 1 ] || return 1
+      echo "echo uji-gagal >> \"\${PREFLIGHT_UJI_CATATAN:?}\"; echo 'uji-gagal failed'; exit 1" ;;
     *) return 1 ;;
   esac
 }
@@ -355,11 +400,28 @@ run_step() { # <name>
 }
 
 
+resume_step() { # <name>: takes the step's proven pass instead of running it; 1 when anything does not hold (the step then runs)
+  local name="$1" prow
+  prow="$(lanjut_sah "$LSTORE" "$FP" "$name")" || return 1
+  cp -f "$LSTORE/$FP/$name.log" "$OUT/$name.log" || return 1
+  if [ "$name" = suite ]; then   # the rows are read again from the kept log, so the verdict is the log's, not the marker's word
+    kelas_baris "$OUT/suite.log" 1 "$OUT"
+    [ "$N_FAIL" = 0 ] && [ "$N_INFRA" = 0 ] || return 1
+    cat "$OUT/rows.sum" >> "$SUM"
+  fi
+  echo "== $name" >> "$SUM"
+  row "RESUMED $name  (passed on this fingerprint: ${prow#PASS }; its log is kept and hashed)"
+  RESUMED+=("$name")
+}
+
 IFS=, read -r -a LIST <<< "$STEPS"
 for s in "${LIST[@]}"; do
   if [ "$VOID" = 1 ]; then row "NOT RUN $s  (an INFRA row above: the machine is not to be trusted for the rest)"; continue; fi
+  if [ "${BISA[$s]:-}" = 1 ] && resume_step "$s"; then continue; fi
   if [ "$STACK" = 0 ] && [[ "$DB_STEPS" == *" $s "* ]]; then not_run "$s" "no local stack: $STACK_WHY"; continue; fi
   run_step "$s"
   grep -qE "^FAIL +$s " "$SUM" && FAILS="$FAILS $s"
+  # a PASS on a healthy machine is recorded for the next run on the same inputs; nothing else is ever recorded
+  [ -n "$FP" ] && [ "$VOID" = 0 ] && prow="$(grep -E "^PASS +$s " "$SUM" | tail -1)" && [ -n "$prow" ] && lanjut_tulis "$LSTORE" "$FP" "$s" "$OUT/$s.log" "$prow"
 done
 finish

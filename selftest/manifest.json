@@ -8900,6 +8900,31 @@
       "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: no local stack (a siap.sh that says INFRA): every [db] row is NOT RUN, the stack-free row still runs and passes, and the run is VOID, exit 3, never `preflight: PASS (not run: …)` with exit 0"
     },
     {
+      "id": "PFL-L01",
+      "runner": "static",
+      "proves": "The preflight resumes a cut-off run and never prints PASS for a step that is not freshly valid (Bob, 9 Dec, the owner's safeguards), selftest/preflight-lanjut.test.ts executes scripts/dev/preflight.sh and lanjut.sh in a real git clone with test-only steps (no database, no docker) and counts what ran: (a) a restart with unchanged inputs resumes from the unfinished step: the passed steps are RESUMED and not run again, the unfinished step runs, the verdict is PASS, a third run runs nothing"
+    },
+    {
+      "id": "PFL-L02",
+      "runner": "static",
+      "proves": "The preflight resumes a cut-off run and never prints PASS for a step that is not freshly valid (Bob, 9 Dec, the owner's safeguards), selftest/preflight-lanjut.test.ts executes scripts/dev/preflight.sh and lanjut.sh in a real git clone with test-only steps (no database, no docker) and counts what ran: (b) a changed commit, lockfile, installed tree, image digest, CLI version or suite argument voids every marker and every step runs again; a dirty tree gets no fingerprint and reads and writes no marker"
+    },
+    {
+      "id": "PFL-L03",
+      "runner": "static",
+      "proves": "The preflight resumes a cut-off run and never prints PASS for a step that is not freshly valid (Bob, 9 Dec, the owner's safeguards), selftest/preflight-lanjut.test.ts executes scripts/dev/preflight.sh and lanjut.sh in a real git clone with test-only steps (no database, no docker) and counts what ran: (c) a missing log, a log changed by a byte, an edited, emptied, foreign-step or foreign-fingerprint marker sends exactly that step to run again, the others still resume"
+    },
+    {
+      "id": "PFL-L04",
+      "runner": "static",
+      "proves": "The preflight resumes a cut-off run and never prints PASS for a step that is not freshly valid (Bob, 9 Dec, the owner's safeguards), selftest/preflight-lanjut.test.ts executes scripts/dev/preflight.sh and lanjut.sh in a real git clone with test-only steps (no database, no docker) and counts what ran: (d) no path prints PASS with a step not freshly valid: a failed step leaves no marker and fails again, a forged marker does not make it pass, an unknown step is never a PASS, --tanpa-lanjut runs everything"
+    },
+    {
+      "id": "PFL-L05",
+      "runner": "static",
+      "proves": "The preflight resumes a cut-off run and never prints PASS for a step that is not freshly valid (Bob, 9 Dec, the owner's safeguards), selftest/preflight-lanjut.test.ts executes scripts/dev/preflight.sh and lanjut.sh in a real git clone with test-only steps (no database, no docker) and counts what ran: plants, each of which must turn a check red: a resume that ignores the log's hash, a fingerprint without the commit, a dirty tree given a fingerprint, a marker written for a failed step, the marker's own hash ignored"
+    },
+    {
       "id": "SIP-01",
       "runner": "static",
       "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: every running stack container is on the lock's digest for its repository (one carrying a registry host in its image name still judged by its digest): «digests ok», exit 0, a line each"
