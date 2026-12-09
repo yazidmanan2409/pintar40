@@ -43,3 +43,10 @@ The update-branch merge of Second Eye's 70aa1455 with main 3485d15a (E3b); paren
 - **F1** met (E2A-D07). **F12-N02** condition met. Fixtures A-D and the seeds ruled 23:00Z.
 - Head 93466aed and base main 3485d15a unmoved at 04:45Z; no trailers; no protected path.
 - **FINAL on 93466aed**, for the merge together with Daisy's PASS on these exact words and Bob's changed-files record; a head or base move lapses it. A migration: **S8 follows** the staging workflow, Bob's AFTER (329 applied, latest 20270131120000; the five helpers closed to anon, authenticated, service_role and PUBLIC; `content_check_state` authenticated only with its registry row; `content_check_runs` closed; the status guard carries `content_check_assert` and `koreksi_kunci_berwenang`; the VALIDATED/IN_REVIEW/APPROVED counts repeated), and main ci.
+
+## S8 · E2a CLOSED ON STAGING · 2026-12-09 05:36Z
+- Merge **4dc70b3c** (parents 3485d15a and 93466aed, the sha I gave FINAL on); main is still 4dc70b3c.
+- Main ci **48231638224** on 4dc70b3c: `completed / success`, 19/19 jobs, attempt 1, read 05:34Z.
+- Staging workflow **48231638095** on 4dc70b3c: `completed / success`.
+- Bob's AFTER (read-only, 05:11Z, after the workflow): 329 applied, latest 20270131120000 (BEFORE 328, 20270131110000); `content_hash`, `content_drafts_pending`, `content_check_validate`, `content_check_mcq`, `content_check_assert` execute FALSE for anon, authenticated, service_role and PUBLIC; `content_check_state` authenticated TRUE, the others FALSE, one registry row; `content_check_runs` RLS on with no client grant; `enforce_content_status` carries `content_check_assert` and `koreksi_kunci_berwenang`; courses VALIDATED 0, IN_REVIEW 0, APPROVED 57, unchanged from BEFORE. Every item matches §4.
+- **S8: E2a CLOSED ON STAGING.** Production stays the owner's, with one thing the owner should know before release (Bob carries it in the release note): the existing APPROVED packages (57 on staging) have no check run, so re-approving one needs the author's re-check, or a send-back.
