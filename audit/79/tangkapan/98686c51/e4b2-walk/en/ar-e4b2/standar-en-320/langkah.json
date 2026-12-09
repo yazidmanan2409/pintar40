@@ -1,0 +1,89 @@
+{
+  "perjalanan": "ar-e4b2",
+  "nama": "AR-E E4b2 · Uji Cepat says the missing pass mark before the button",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant SMP dunia (sintetis)",
+    "keadaan warisan W4: bab diberikan sebelum sekolah menetapkan batas (dibuat melewati penjaga hari ini)"
+  ],
+  "mulai": "2026-12-09T22:57:15.399Z",
+  "langkah": [
+    {
+      "id": "E4B2",
+      "judul": "Ayu opens the Uji Cepat page for 8A: a chapter with no pass mark, then one with a pass mark",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4b2-1-awal",
+        "02-e4b2-1-tinjau",
+        "03-e4b2-2-awal",
+        "04-e4b2-2-tinjau",
+        "05-e4b2-2-sudah-disediakan"
+      ],
+      "amatan": [],
+      "data": {
+        "awal_1": {
+          "awal": "This lesson has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark.",
+          "batas": null,
+          "tombol_sedia": {
+            "ada": false
+          },
+          "tombol_lanjut": {
+            "ada": true,
+            "nonaktif": false
+          }
+        },
+        "soal_ditawarkan_1": 3,
+        "tinjau_1": {
+          "awal": null,
+          "batas": "This lesson has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark.",
+          "tombol_sedia": {
+            "ada": true,
+            "nonaktif": true,
+            "deskripsi": "cepat-batas"
+          },
+          "tombol_lanjut": {
+            "ada": false
+          }
+        },
+        "words_tinjau_1": "← Change the questions SMP Sintetis Cendekia / 8A / TA 2026/2027 CONFIGURE REVIEW MAKE AVAILABLE QUICK ASSESSMENT · 8A What will happen Statistika Dasar · 3 items · 30 min Not yet available 1 Students in this class who are signed in see that Quick Assessment on their Learning page. 2 One attempt for each student, and the window starts the moment it is made available. 3 The result is recorded as learning evidence. A Quick Assessment does not issue a certificate. 4 A student who does not get to it is not recorded as unable — only as not yet submitted. THE QUESTIONS THE STUDENTS WILL RECEIVE 1. Rata-rata dari 3, 5, 7 dan 9 adalah? A. 24 B. 6 C. 4 D. 9 2. Rata-rata dari 2, 4 dan 6 adalah? A. 4 B. 12 C. 6 D. 3 3. Rata-rata dari 10, 20 dan 30 adalah? A. 20 B. 60 C. 30 D. 3 The moment it is made available, the window starts for every student and they can begin straight away. This lesson has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark. Make the Quick Assessment available now Change the questions Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "awal_2": {
+          "awal": null,
+          "batas": null,
+          "tombol_sedia": {
+            "ada": false
+          },
+          "tombol_lanjut": {
+            "ada": true,
+            "nonaktif": false
+          }
+        },
+        "soal_ditawarkan_2": 12,
+        "tinjau_2": {
+          "awal": null,
+          "batas": null,
+          "tombol_sedia": {
+            "ada": true,
+            "nonaktif": false,
+            "deskripsi": null
+          },
+          "tombol_lanjut": {
+            "ada": false
+          }
+        },
+        "words_tinjau_2": "← Change the questions SMP Sintetis Cendekia / 8A / TA 2026/2027 CONFIGURE REVIEW MAKE AVAILABLE QUICK ASSESSMENT · 8A What will happen Persamaan Linear Satu Variabel · 3 items · 30 min Not yet available 1 Students in this class who are signed in see that Quick Assessment on their Learning page. 2 One attempt for each student, and the window starts the moment it is made available. 3 The result is recorded as learning evidence. A Quick Assessment does not issue a certificate. 4 A student who does not get to it is not recorded as unable — only as not yet submitted. THE QUESTIONS THE STUDENTS WILL RECEIVE 1. Manakah yang merupakan persamaan linear satu variabel? A. x + 4 = 9 B. x² = 16 C. x + y = 5 D. 3 + 4 = 7 2. Latihan: manakah yang merupakan kalimat terbuka? A. 7 + 2 = 9 B. n + 2 = 9 C. 7 + 2 = 10 D. 9 = 9 3. Pada persamaan 3x − 2 = 10, manakah variabelnya? A. 3 B. x C. 10 D. −2 The moment it is made available, the window starts for every student and they can begin straight away. Make the Quick Assessment available now Change the questions Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "uji_cepat_sebelum_sesudah": [
+          "0",
+          "1"
+        ]
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 15231
+    }
+  ],
+  "selesai": "2026-12-09T22:57:30.742Z",
+  "sampai_akhir": true
+}

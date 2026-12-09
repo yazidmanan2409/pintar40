@@ -1,0 +1,10 @@
+{"id":"PRE-E4B2-guru","titik":"database","hasil":"HIJAU","peran":"EDUCATOR","batas_dibaca_sebagai_guru":{"statistika":"null","persamaan":"60"},"waktu":"2026-12-09T22:53:02.577Z"}
+{"id":"E4B2-1-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"HIJAU","garis":"Batas ketuntasan pelajaran ini belum ditetapkan, jadi pelajaran ini belum bisa disediakan untuk kelas. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan.","tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T22:53:09.538Z"}
+{"id":"L-E4B2-1-awal","titik":"/mengajar/23712152-a0df-4d8c-b798-fadd7d4cc663/uji-cepat","hasil":"HIJAU","viewport":390,"dokumen":390,"waktu":"2026-12-09T22:53:09.539Z"}
+{"id":"E4B2-1-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"HIJAU","tombol":{"ada":true,"nonaktif":true,"deskripsi":"cepat-batas"},"batas":"Batas ketuntasan pelajaran ini belum ditetapkan, jadi pelajaran ini belum bisa disediakan untuk kelas. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan.","waktu":"2026-12-09T22:53:11.452Z"}
+{"id":"L-E4B2-1-tinjau","titik":"/mengajar/23712152-a0df-4d8c-b798-fadd7d4cc663/uji-cepat","hasil":"HIJAU","viewport":390,"dokumen":390,"waktu":"2026-12-09T22:53:11.453Z"}
+{"id":"E4B2-2-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"HIJAU","awal":null,"batas":null,"tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T22:53:14.932Z"}
+{"id":"L-E4B2-2-awal","titik":"/mengajar/23712152-a0df-4d8c-b798-fadd7d4cc663/uji-cepat","hasil":"HIJAU","viewport":390,"dokumen":390,"waktu":"2026-12-09T22:53:14.933Z"}
+{"id":"E4B2-2-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"HIJAU","tombol":{"ada":true,"nonaktif":false,"deskripsi":null},"batas":null,"awal":null,"waktu":"2026-12-09T22:53:16.819Z"}
+{"id":"L-E4B2-2-tinjau","titik":"/mengajar/23712152-a0df-4d8c-b798-fadd7d4cc663/uji-cepat","hasil":"HIJAU","viewport":390,"dokumen":390,"waktu":"2026-12-09T22:53:16.820Z"}
+{"id":"E4B2-2-sedia","titik":"/mengajar/23712152-a0df-4d8c-b798-fadd7d4cc663/uji-cepat?cepat=ok","hasil":"HIJAU","sebelum":"0","sesudah":"1","waktu":"2026-12-09T22:53:17.679Z"}

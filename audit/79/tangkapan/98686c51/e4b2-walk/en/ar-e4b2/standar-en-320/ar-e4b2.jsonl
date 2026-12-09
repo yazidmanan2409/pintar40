@@ -1,0 +1,10 @@
+{"id":"PRE-E4B2-guru","titik":"database","hasil":"HIJAU","peran":"EDUCATOR","batas_dibaca_sebagai_guru":{"statistika":"null","persamaan":"60"},"waktu":"2026-12-09T22:57:15.510Z"}
+{"id":"E4B2-1-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"HIJAU","garis":"This lesson has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark.","tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T22:57:22.294Z"}
+{"id":"L-E4B2-1-awal","titik":"/mengajar/15aa517e-fb93-45cc-8577-2f4c4c9b5669/uji-cepat","hasil":"HIJAU","viewport":320,"dokumen":320,"waktu":"2026-12-09T22:57:22.296Z"}
+{"id":"E4B2-1-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"HIJAU","tombol":{"ada":true,"nonaktif":true,"deskripsi":"cepat-batas"},"batas":"This lesson has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark.","waktu":"2026-12-09T22:57:24.209Z"}
+{"id":"L-E4B2-1-tinjau","titik":"/mengajar/15aa517e-fb93-45cc-8577-2f4c4c9b5669/uji-cepat","hasil":"HIJAU","viewport":320,"dokumen":320,"waktu":"2026-12-09T22:57:24.211Z"}
+{"id":"E4B2-2-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"HIJAU","awal":null,"batas":null,"tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T22:57:27.758Z"}
+{"id":"L-E4B2-2-awal","titik":"/mengajar/15aa517e-fb93-45cc-8577-2f4c4c9b5669/uji-cepat","hasil":"HIJAU","viewport":320,"dokumen":320,"waktu":"2026-12-09T22:57:27.760Z"}
+{"id":"E4B2-2-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"HIJAU","tombol":{"ada":true,"nonaktif":false,"deskripsi":null},"batas":null,"awal":null,"waktu":"2026-12-09T22:57:29.657Z"}
+{"id":"L-E4B2-2-tinjau","titik":"/mengajar/15aa517e-fb93-45cc-8577-2f4c4c9b5669/uji-cepat","hasil":"HIJAU","viewport":320,"dokumen":320,"waktu":"2026-12-09T22:57:29.659Z"}
+{"id":"E4B2-2-sedia","titik":"/mengajar/15aa517e-fb93-45cc-8577-2f4c4c9b5669/uji-cepat?cepat=ok","hasil":"HIJAU","sebelum":"0","sesudah":"1","waktu":"2026-12-09T22:57:30.519Z"}

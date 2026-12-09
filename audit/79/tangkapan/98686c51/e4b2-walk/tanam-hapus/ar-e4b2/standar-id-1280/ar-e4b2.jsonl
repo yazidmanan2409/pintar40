@@ -1,0 +1,9 @@
+{"id":"PRE-E4B2-guru","titik":"database","hasil":"HIJAU","peran":"EDUCATOR","batas_dibaca_sebagai_guru":{"statistika":"null","persamaan":"60"},"waktu":"2026-12-09T22:58:25.164Z"}
+{"id":"E4B2-1-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"MERAH","garis":null,"tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T22:58:32.240Z"}
+{"id":"L-E4B2-1-awal","titik":"/mengajar/05d7a61b-6e90-4b93-9c15-1aadd77f49ef/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T22:58:32.242Z"}
+{"id":"E4B2-1-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"MERAH","tombol":{"ada":true,"nonaktif":false,"deskripsi":null},"batas":null,"waktu":"2026-12-09T22:58:34.334Z"}
+{"id":"L-E4B2-1-tinjau","titik":"/mengajar/05d7a61b-6e90-4b93-9c15-1aadd77f49ef/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T22:58:34.336Z"}
+{"id":"E4B2-2-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"HIJAU","awal":null,"batas":null,"tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T22:58:38.115Z"}
+{"id":"L-E4B2-2-awal","titik":"/mengajar/05d7a61b-6e90-4b93-9c15-1aadd77f49ef/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T22:58:38.116Z"}
+{"id":"E4B2-2-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"HIJAU","tombol":{"ada":true,"nonaktif":false,"deskripsi":null},"batas":null,"awal":null,"waktu":"2026-12-09T22:58:40.167Z"}
+{"id":"L-E4B2-2-tinjau","titik":"/mengajar/05d7a61b-6e90-4b93-9c15-1aadd77f49ef/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T22:58:40.168Z"}

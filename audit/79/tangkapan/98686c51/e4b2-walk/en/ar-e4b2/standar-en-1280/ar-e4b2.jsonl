@@ -1,0 +1,10 @@
+{"id":"PRE-E4B2-guru","titik":"database","hasil":"HIJAU","peran":"EDUCATOR","batas_dibaca_sebagai_guru":{"statistika":"null","persamaan":"60"},"waktu":"2026-12-09T22:55:07.907Z"}
+{"id":"E4B2-1-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"HIJAU","garis":"This lesson has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark.","tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T22:55:15.030Z"}
+{"id":"L-E4B2-1-awal","titik":"/mengajar/50f678b5-5343-46ae-bc2e-3a3880aeea8a/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T22:55:15.032Z"}
+{"id":"E4B2-1-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"HIJAU","tombol":{"ada":true,"nonaktif":true,"deskripsi":"cepat-batas"},"batas":"This lesson has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark.","waktu":"2026-12-09T22:55:17.128Z"}
+{"id":"L-E4B2-1-tinjau","titik":"/mengajar/50f678b5-5343-46ae-bc2e-3a3880aeea8a/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T22:55:17.130Z"}
+{"id":"E4B2-2-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"HIJAU","awal":null,"batas":null,"tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T22:55:20.988Z"}
+{"id":"L-E4B2-2-awal","titik":"/mengajar/50f678b5-5343-46ae-bc2e-3a3880aeea8a/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T22:55:20.990Z"}
+{"id":"E4B2-2-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"HIJAU","tombol":{"ada":true,"nonaktif":false,"deskripsi":null},"batas":null,"awal":null,"waktu":"2026-12-09T22:55:23.052Z"}
+{"id":"L-E4B2-2-tinjau","titik":"/mengajar/50f678b5-5343-46ae-bc2e-3a3880aeea8a/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T22:55:23.053Z"}
+{"id":"E4B2-2-sedia","titik":"/mengajar/50f678b5-5343-46ae-bc2e-3a3880aeea8a/uji-cepat?cepat=ok","hasil":"HIJAU","sebelum":"0","sesudah":"1","waktu":"2026-12-09T22:55:23.904Z"}

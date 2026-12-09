@@ -1,0 +1,89 @@
+{
+  "perjalanan": "ar-e4b2",
+  "nama": "AR-E E4b2 · Uji Cepat says the missing pass mark before the button",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant SMP dunia (sintetis)",
+    "keadaan warisan W4: bab diberikan sebelum sekolah menetapkan batas (dibuat melewati penjaga hari ini)"
+  ],
+  "mulai": "2026-12-09T22:53:02.467Z",
+  "langkah": [
+    {
+      "id": "E4B2",
+      "judul": "Ayu opens the Uji Cepat page for 8A: a chapter with no pass mark, then one with a pass mark",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4b2-1-awal",
+        "02-e4b2-1-tinjau",
+        "03-e4b2-2-awal",
+        "04-e4b2-2-tinjau",
+        "05-e4b2-2-sudah-disediakan"
+      ],
+      "amatan": [],
+      "data": {
+        "awal_1": {
+          "awal": "Batas ketuntasan pelajaran ini belum ditetapkan, jadi pelajaran ini belum bisa disediakan untuk kelas. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan.",
+          "batas": null,
+          "tombol_sedia": {
+            "ada": false
+          },
+          "tombol_lanjut": {
+            "ada": true,
+            "nonaktif": false
+          }
+        },
+        "soal_ditawarkan_1": 3,
+        "tinjau_1": {
+          "awal": null,
+          "batas": "Batas ketuntasan pelajaran ini belum ditetapkan, jadi pelajaran ini belum bisa disediakan untuk kelas. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan.",
+          "tombol_sedia": {
+            "ada": true,
+            "nonaktif": true,
+            "deskripsi": "cepat-batas"
+          },
+          "tombol_lanjut": {
+            "ada": false
+          }
+        },
+        "words_tinjau_1": "← Ubah pilihan soal SMP Sintetis Cendekia / 8A / TA 2026/2027 ATUR TINJAU SEDIAKAN UJI CEPAT · 8A Yang akan terjadi Statistika Dasar · 3 soal · 30 menit Belum disediakan 1 Murid kelas ini yang masuk PINTAR melihat Uji Cepat itu di halaman Belajar mereka. 2 Satu kesempatan untuk tiap murid, dan jendelanya mulai berjalan begitu disediakan. 3 Hasilnya tercatat sebagai bukti pembelajaran. Uji Cepat tidak menerbitkan sertifikat. 4 Murid yang tidak sempat mengerjakan tidak dicatat sebagai tidak mampu — tercatat belum mengumpulkan. SOAL YANG AKAN DITERIMA MURID 1. Rata-rata dari 3, 5, 7 dan 9 adalah? A. 24 B. 6 C. 4 D. 9 2. Rata-rata dari 10, 20 dan 30 adalah? A. 20 B. 60 C. 30 D. 3 3. Rata-rata dari 2, 4 dan 6 adalah? A. 4 B. 12 C. 6 D. 3 Begitu disediakan, jendela mulai berjalan untuk semua murid dan murid bisa langsung mulai mengerjakan. Batas ketuntasan pelajaran ini belum ditetapkan, jadi pelajaran ini belum bisa disediakan untuk kelas. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan. Sediakan Uji Cepat sekarang Ubah pilihan soal Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "awal_2": {
+          "awal": null,
+          "batas": null,
+          "tombol_sedia": {
+            "ada": false
+          },
+          "tombol_lanjut": {
+            "ada": true,
+            "nonaktif": false
+          }
+        },
+        "soal_ditawarkan_2": 12,
+        "tinjau_2": {
+          "awal": null,
+          "batas": null,
+          "tombol_sedia": {
+            "ada": true,
+            "nonaktif": false,
+            "deskripsi": null
+          },
+          "tombol_lanjut": {
+            "ada": false
+          }
+        },
+        "words_tinjau_2": "← Ubah pilihan soal SMP Sintetis Cendekia / 8A / TA 2026/2027 ATUR TINJAU SEDIAKAN UJI CEPAT · 8A Yang akan terjadi Persamaan Linear Satu Variabel · 3 soal · 30 menit Belum disediakan 1 Murid kelas ini yang masuk PINTAR melihat Uji Cepat itu di halaman Belajar mereka. 2 Satu kesempatan untuk tiap murid, dan jendelanya mulai berjalan begitu disediakan. 3 Hasilnya tercatat sebagai bukti pembelajaran. Uji Cepat tidak menerbitkan sertifikat. 4 Murid yang tidak sempat mengerjakan tidak dicatat sebagai tidak mampu — tercatat belum mengumpulkan. SOAL YANG AKAN DITERIMA MURID 1. Manakah yang merupakan persamaan linear satu variabel? A. x + 4 = 9 B. x² = 16 C. x + y = 5 D. 3 + 4 = 7 2. Pilih SEMUA yang merupakan persamaan linear satu variabel. A. 2p + 1 = 9 B. y − 4 = 0 C. a² + 1 = 5 D. m + n = 8 3. Pada persamaan 3x − 2 = 10, manakah variabelnya? A. 3 B. x C. 10 D. −2 Begitu disediakan, jendela mulai berjalan untuk semua murid dan murid bisa langsung mulai mengerjakan. Sediakan Uji Cepat sekarang Ubah pilihan soal Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "uji_cepat_sebelum_sesudah": [
+          "0",
+          "1"
+        ]
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 15334
+    }
+  ],
+  "selesai": "2026-12-09T22:53:17.911Z",
+  "sampai_akhir": true
+}

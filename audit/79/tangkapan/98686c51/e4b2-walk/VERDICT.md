@@ -1,0 +1,10 @@
+# E4b2 walk (button #3, Uji Cepat) — frozen 98686c51af2c496d95b2b7c34706f49efac84656 (ar79/e4b2, PR #70), ID and EN at 1280/390/320: ACCEPTED on own assertions
+
+Remote head SAME and «siap: digests ok» in both packages (Product commit 98686c51). ar-e4b2.mjs: 30 of 30 green in ID and 30 of 30 in EN. Red first on main 4dc70b3c: E4B2-1-awal and E4B2-1-tinjau.
+Reader: Ayu (w10.guru), class 8A, SMP Sintetis Cendekia. PRE-E4B2-guru green: she holds EDUCATOR roles only, and the page's own read (school_pass_mark) asked AS her answers null for «Statistika Dasar» and 60 for «Persamaan Linear Satu Variabel».
+(1) No pass mark («Statistika Dasar»): the start step carries #cepat-batas-awal with «Batas ketuntasan pelajaran ini belum ditetapkan, jadi pelajaran ini belum bisa disediakan untuk kelas. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan.»
+    (EN «This lesson has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark.»), «Lanjut ke tinjauan» ENABLED; the review step: «Sediakan Uji Cepat sekarang» DISABLED, aria-describedby="cepat-batas", and #cepat-batas carries the same words. Whole sentences equal in ID and EN.
+(2) With a pass mark («Persamaan Linear Satu Variabel»): neither line, the button enabled with no description, and pressing it makes the Uji Cepat available (0 → 1, the product's own call).
+No sideways scroll at 1280/390/320 on the start and review steps. Plant «hapus» (lines removed, button enabled in the no-mark case, 1280 ID): E4B2-1-awal and E4B2-1-tinjau turn red; the pass-mark must-nots have their own plant «tambah», proven red on main (audit/79/tangkapan/4dc70b3c/e4b2-merah/).
+Page words per width and language: words_tinjau_* and awal_*/tinjau_* in langkah.json (id/ and en/ under ar-e4b2/*/), with screenshots.
+Limits: the two cases are two chapters of ONE class and school (the pass mark is the school's per lesson), not two schools; the failing-read case (the page then offers the button as before) is not produced.

@@ -1,0 +1,10 @@
+{"id":"PRE-E4B2-guru","titik":"database","hasil":"HIJAU","peran":"EDUCATOR","batas_dibaca_sebagai_guru":{"statistika":"null","persamaan":"60"},"waktu":"2026-12-09T22:56:12.597Z"}
+{"id":"E4B2-1-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"HIJAU","garis":"This lesson has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark.","tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T22:56:19.279Z"}
+{"id":"L-E4B2-1-awal","titik":"/mengajar/b97e394b-3fe3-447c-b95e-a2ff59645da4/uji-cepat","hasil":"HIJAU","viewport":390,"dokumen":390,"waktu":"2026-12-09T22:56:19.280Z"}
+{"id":"E4B2-1-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"HIJAU","tombol":{"ada":true,"nonaktif":true,"deskripsi":"cepat-batas"},"batas":"This lesson has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark.","waktu":"2026-12-09T22:56:21.161Z"}
+{"id":"L-E4B2-1-tinjau","titik":"/mengajar/b97e394b-3fe3-447c-b95e-a2ff59645da4/uji-cepat","hasil":"HIJAU","viewport":390,"dokumen":390,"waktu":"2026-12-09T22:56:21.162Z"}
+{"id":"E4B2-2-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"HIJAU","awal":null,"batas":null,"tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T22:56:24.675Z"}
+{"id":"L-E4B2-2-awal","titik":"/mengajar/b97e394b-3fe3-447c-b95e-a2ff59645da4/uji-cepat","hasil":"HIJAU","viewport":390,"dokumen":390,"waktu":"2026-12-09T22:56:24.677Z"}
+{"id":"E4B2-2-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"HIJAU","tombol":{"ada":true,"nonaktif":false,"deskripsi":null},"batas":null,"awal":null,"waktu":"2026-12-09T22:56:26.596Z"}
+{"id":"L-E4B2-2-tinjau","titik":"/mengajar/b97e394b-3fe3-447c-b95e-a2ff59645da4/uji-cepat","hasil":"HIJAU","viewport":390,"dokumen":390,"waktu":"2026-12-09T22:56:26.598Z"}
+{"id":"E4B2-2-sedia","titik":"/mengajar/b97e394b-3fe3-447c-b95e-a2ff59645da4/uji-cepat?cepat=ok","hasil":"HIJAU","sebelum":"0","sesudah":"1","waktu":"2026-12-09T22:56:27.456Z"}
