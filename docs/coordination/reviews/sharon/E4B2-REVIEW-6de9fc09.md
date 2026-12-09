@@ -10,3 +10,11 @@
 1. The merged sha: the delta from main is E4b2's own files, accounted by Bob; ci success (every job) and journeys on that exact sha (RELEASE_SHA).
 2. Z-UX's walk of Uji Cepat, ID and EN at 1280/390/320: a school WITHOUT a pass mark for the chosen chapter: the line beside the commit button, the button disabled, the stage before shows the line; a school WITH one: no line, the button enabled and the press works; a reader that is a teacher (not an admin) sees the line.
 3. Daisy's PASS on the existing words in their new place. No migration, so no staging step and no S8.
+
+## FINAL · 2026-12-09 23:30Z · on 98686c51af2c496d95b2b7c34706f49efac84656 (PR #70, the merge of main 4dc70b3c into 6de9fc09)
+- **Delta:** exactly E4b2's 5 files vs main 4dc70b3c; the `src/` diff is **byte-identical** to the one I reviewed on 6de9fc09 (compared by me); no tool trailer or session identifier; no protected path; no migration.
+- **ci 48422881983** (pull_request, head 98686c51): attempt 1 had one job, «baseline · frozen documents», CANCELLED at 22:46Z; its log shows the job hit its 5-minute limit inside `actions/checkout` (the git fetch hung and the orphan git processes were terminated; no check body ran; its normal duration is 25-30 s), so a runner network stall before any test, not E4b2's code. Bob requested the ONE permitted re-run of the failed jobs. **Attempt 2: `completed / success`, 19/19 jobs** (baseline, the selftest contract with E4B2-A01 PASS, and verdict all success), read 23:22Z.
+- **Journeys 48423619890:** `completed / success`, both jobs; the job logs show `RELEASE_SHA: 98686c51…` and the detach checkout.
+- **Z-UX's walk** (audit-79-world d42371f0): accepted, 30/30 per language at 1280/390/320, red first on main, a TEACHER as the reader, plants seen.
+- Head 98686c51 and base main 4dc70b3c unmoved at 23:22Z.
+- **FINAL on 98686c51**, merged with Daisy's PASS on the existing words in their new place and Bob's changed-files record; a head or base move lapses it. No migration, so no S8.

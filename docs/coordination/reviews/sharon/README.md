@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| E4b2 #70 frozen 98686c51 (Uji Cepat says the missing pass mark before pressing; page-only) | **FINAL 23:30Z** (ci 48422881983 attempt 2 success 19/19 after a runner stall in checkout, journeys 48423619890 on 98686c51, Z-UX walk 30/30 per language); no migration, no S8 | (this commit) | E4B2-REVIEW-6de9fc09.md |
 | AR-F/G/H consolidation (16 units to 8), owner's efficiency question | No binding weakened; four items stay separate (auth/recovery forms L-76/L-78, O-2 certificate number field, G4 verdict words, R-3 figures); one commit and one red-first check per concern | (this commit) | ARFGH-CONSOLIDATION-VIEW.md |
 | E4a rebuild PR #69 (2395db9b), pre-freeze: content and the four ci.yml checks | Content MET with 4 conditions; ci.yml diff exactly one line; checks (a)(b)(d) confirmed, (c) waits for the red-case log; FINAL not given | (this commit) | E4A-REBUILD-REVIEW-2395db9b.md |
 | E5 (L-38 transfer), E6 (L-152 lock plant), E7 (key reports) impact maps: pre-build review | Rulings: E5 side decided in the database, boolean to the receiver, reason writers listed; E6 deterministic plant plus an ending-paths table; E7 closed reason codes, counts only across schools, no free text across tenants, anonymised-person guard | (this commit) | E5-E6-E7-MAPS-PREBUILD-REVIEW.md |
