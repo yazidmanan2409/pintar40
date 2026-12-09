@@ -2707,3 +2707,25 @@ Full pace resumes on the owner's morning.
   5. E4d: Sharon reviews the sweep map (gap 1 class_chapters; gap 2 satuHal, to be placed); Z-UX probes.
   6. E4b1 (after E4a), E4b4 (after E4b1), E5, E6, E7 (maps first).
 - **Waiting for review:** the resumable preflight branch ar79/preflight-resume 8a832e89 (full preflight PASS, no PR); Sharon reviews it for any route to a false PASS.
+
+### 9 Dec 22:20Z: AR-F/G/H restructured, 16 units to 11 (owner APPROVED)
+
+- **Owner, verbatim:** «approved, record it and carry on with AR-E».
+- **Why:** each page now changes once, with shared pieces built first. Sharon, Daisy, Second Eye and Z-UX each checked it. Every finding, binding and acceptance criterion carries over unchanged. It takes effect after AR-E.
+- **Units, merging strictly in order:**
+  1. W1: G1 + G2 (isi() WITH its static ban; the lookup check and the hard-coded konfigurasi text), plus the first whole-table words check.
+  2. F1: the shared form-error line, with one form.
+  3. H1: the shared layout components, plus H2 (the pin-pill classes are defined once in experience.css), with a per-page check that each colour has a text twin.
+  4. K1: G5 «kamu» WITH its guard, plus the «gurumu» register. If the learner's Tingkat needs a new read, Sharon reviews it first.
+  5. M1: the sign-in and recovery screens, alone; L-76 and L-78 bind their words; Sharon reviews before any change.
+  6. S1: Studio.
+  7. S2a: Konfigurasi (the 196 KB page and its subpages).
+  8. S2b: Pendataan, Pimpinan and Dekan, with R-3's before-and-after test (no figure, threshold or withheld reason moves).
+  9. S3a: Mengajar and the teacher chrome (the 320 checks).
+  10. S3b: the learner and certificate pages (O-1 to O-3).
+  11. S4: everything left, named route by route before S1 starts (including L-31).
+- **Safeguards:**
+  - **Sharon:** one commit per concern, each with its own file list and a red-first check. G4's verdict words are one commit with the D5B-1 check. O-2 (the certificate number on learner rows) is its own commit and security review. H1 never touches the no-store helper. She reviews each pass concern by concern.
+  - **Daisy:** one words record (G3a/b/c and G4) first, plus a short addendum before each pass. A whole-table check (periksa-kata plus the banned-word scan) runs at K1 and at the last pass. Forms, words and layout are recorded on the same frozen sha. A finding reopens only its own step.
+  - **Z-UX:** one walk invocation per surface and language, with all three widths inside. The runner gains resume (it skips step ids already written). Form presses go last in each width. The screen-reader pass is its own step.
+- **Migrations:** none expected. To confirm for K1 (Tingkat read) and L-31.
