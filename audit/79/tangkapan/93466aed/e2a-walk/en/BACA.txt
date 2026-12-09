@@ -1,0 +1,47 @@
+EVIDENCE PACKAGE · AR-E E2a page walk
+Run validity: ACCEPTED
+Product commit: 93466aed320a50f5f3688bb8bdf1493a4fa63cb3 (siap.sh --app READY: siap: disk ok (47.2G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131120000); siap: app ok (pid 4090 from /home/user/ard2, stamped 93466aed320a); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/e2ax-en); READY; last migration after load 20270131120000)
+Script commit: c1c7028e538f3087bd65bdc7364d8023b2b9c831
+Run: 2026-12-09T04:27:37.109Z to 2026-12-09T04:34:48.934Z. Chromium, EN.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/e2a: 93466aed320a50f5f3688bb8bdf1493a4fa63cb3 at the start (2026-12-09T04:27:37.944Z), 93466aed320a50f5f3688bb8bdf1493a4fa63cb3 at the end (2026-12-09T04:34:48.686Z); asked 93466aed320a50f5f3688bb8bdf1493a4fa63cb3: SAME
+Steps: 6 REACHED, 0 STOPPED. Assertions: 24 HIJAU, 0 MERAH (3 file(s) ar-e2a.jsonl).
+Visible text: 15 words_* record(s) in langkah.json. Screens: 30 PNG(s).
+Stated limit: the approval's refusal (CONTENT_APPROVE_CHECK_ERRORS) is reached on a page only from a state an older build left (IN_REVIEW, the check run, an ERROR open): an ERROR cannot appear with an unchanged hash, so a package marked through this build goes stale first; the seal's and publication's (…SEAL…, …PUBLISH…) cannot be reached on a page at all; the author's edits between steps are the world owner's content edits (a content edit, not a guard bypass); the mark step's three-state line is read at the mark/submit/approval steps as they are drawn
+Files:
+  ar-e2a/standar-en-1280/ar-e2a.jsonl
+  ar-e2a/standar-en-320/ar-e2a.jsonl
+  ar-e2a/standar-en-390/ar-e2a.jsonl
+  ar-e2a/standar-en-1280/langkah.json
+  ar-e2a/standar-en-320/langkah.json
+  ar-e2a/standar-en-390/langkah.json
+  ar-e2a/standar-en-1280/01-e2a-p1-belum.png
+  ar-e2a/standar-en-1280/02-e2a-p2-galat.png
+  ar-e2a/standar-en-1280/03-e2a-p3-sesudah-tekan.png
+  ar-e2a/standar-en-1280/04-e2a-p3-berlaku.png
+  ar-e2a/standar-en-1280/05-e2a-p4-basi.png
+  ar-e2a/standar-en-1280/06-e2a-p4-ajukan-ditolak.png
+  ar-e2a/standar-en-1280/07-e2a-p5-sesudah-periksa.png
+  ar-e2a/standar-en-1280/08-e2a-p5-peninjau.png
+  ar-e2a/standar-en-1280/09-e2a-p6-disetujui.png
+  ar-e2a/standar-en-1280/10-e2a-p7-setujui-ditolak.png
+  ar-e2a/standar-en-320/01-e2a-p1-belum.png
+  ar-e2a/standar-en-320/02-e2a-p2-galat.png
+  ar-e2a/standar-en-320/03-e2a-p3-sesudah-tekan.png
+  ar-e2a/standar-en-320/04-e2a-p3-berlaku.png
+  ar-e2a/standar-en-320/05-e2a-p4-basi.png
+  ar-e2a/standar-en-320/06-e2a-p4-ajukan-ditolak.png
+  ar-e2a/standar-en-320/07-e2a-p5-sesudah-periksa.png
+  ar-e2a/standar-en-320/08-e2a-p5-peninjau.png
+  ar-e2a/standar-en-320/09-e2a-p6-disetujui.png
+  ar-e2a/standar-en-320/10-e2a-p7-setujui-ditolak.png
+  ar-e2a/standar-en-390/01-e2a-p1-belum.png
+  ar-e2a/standar-en-390/02-e2a-p2-galat.png
+  ar-e2a/standar-en-390/03-e2a-p3-sesudah-tekan.png
+  ar-e2a/standar-en-390/04-e2a-p3-berlaku.png
+  ar-e2a/standar-en-390/05-e2a-p4-basi.png
+  ar-e2a/standar-en-390/06-e2a-p4-ajukan-ditolak.png
+  ar-e2a/standar-en-390/07-e2a-p5-sesudah-periksa.png
+  ar-e2a/standar-en-390/08-e2a-p5-peninjau.png
+  ar-e2a/standar-en-390/09-e2a-p6-disetujui.png
+  ar-e2a/standar-en-390/10-e2a-p7-setujui-ditolak.png

@@ -1,0 +1,8 @@
+{"id":"E2A-P1","titik":"/studio/paket/14e03a6d-893d-41e8-bc8a-70e32ce24319","hasil":"HIJAU","status":"STRUCTURED","baris":[{"k":"NONE","t":"Belum diperiksa pada isi paket yang sekarang."}],"waktu":"2026-12-09T04:13:56.257Z"}
+{"id":"E2A-P2","titik":"/studio/paket/14e03a6d-893d-41e8-bc8a-70e32ce24319","hasil":"HIJAU","ditekan":true,"kata_galat":true,"status":"STRUCTURED","waktu":"2026-12-09T04:13:58.018Z"}
+{"id":"L-E2A-halaman","titik":"/studio/paket/14e03a6d-893d-41e8-bc8a-70e32ce24319","hasil":"HIJAU","viewport":390,"dokumen":390,"waktu":"2026-12-09T04:13:58.021Z"}
+{"id":"E2A-P3","titik":"/studio/paket/14e03a6d-893d-41e8-bc8a-70e32ce24319","hasil":"HIJAU","ditekan":true,"status":"VALIDATED","baris":[{"k":"FRESH","t":"Lolos pemeriksaan pada isi paket yang sekarang."}],"waktu":"2026-12-09T04:14:03.487Z"}
+{"id":"E2A-P4","titik":"/studio/paket/14e03a6d-893d-41e8-bc8a-70e32ce24319","hasil":"HIJAU","basi":true,"ditekan":true,"kata_galat":true,"status":"VALIDATED","waktu":"2026-12-09T04:14:07.284Z"}
+{"id":"E2A-P5","titik":"/studio/paket/14e03a6d-893d-41e8-bc8a-70e32ce24319","hasil":"HIJAU","periksa_ditekan":true,"segar_lagi":true,"dikirim":"IN_REVIEW","setujui":["PINTAR menjalankan pemeriksaan isi sekali lagi saat Anda menyetujui. Tanda lolos dari penyusun tidak menggantikannya."],"baris":[{"k":"FRESH","t":"Lolos pemeriksaan pada isi paket yang sekarang."}],"waktu":"2026-12-09T04:14:19.982Z"}
+{"id":"E2A-P6","titik":"/studio/paket/14e03a6d-893d-41e8-bc8a-70e32ce24319","hasil":"HIJAU","ditekan":true,"status":"APPROVED","waktu":"2026-12-09T04:14:21.767Z"}
+{"id":"E2A-P7","titik":"/studio/paket/08ee4e9a-50e1-4fcf-9e54-0765373f8bc3","hasil":"HIJAU","ditekan":true,"kata_galat":true,"status":"IN_REVIEW","waktu":"2026-12-09T04:15:26.966Z"}

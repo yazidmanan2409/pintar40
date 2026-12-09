@@ -1,0 +1,128 @@
+{
+  "perjalanan": "ar-e2a",
+  "nama": "AR-E E2a · the content check at the mark and the approval, on the real pages",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan fiksasi e2a-kisi (sintetis)"
+  ],
+  "mulai": "2026-12-09T04:35:40.430Z",
+  "langkah": [
+    {
+      "id": "E2A",
+      "judul": "the package page as the author and the reviewer: the check's state lines and refusals",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e2a-p1-belum",
+        "02-e2a-p2-galat",
+        "03-e2a-p3-sesudah-tekan",
+        "04-e2a-p3-berlaku",
+        "05-e2a-p4-basi",
+        "06-e2a-p4-ajukan-ditolak",
+        "07-e2a-p5-sesudah-periksa",
+        "08-e2a-p5-peninjau",
+        "09-e2a-p6-disetujui"
+      ],
+      "amatan": [],
+      "data": {
+        "status_awal": "INGESTED",
+        "tersusun_ditekan": true,
+        "baris_P1": {
+          "periksa": [
+            {
+              "k": "NONE",
+              "t": ""
+            }
+          ],
+          "setujui": []
+        },
+        "words_P2": "Studio Barisan Geometri Awal Matematika · SMP · Kelas 8 Tertahan Ada yang harus diperbaiki pada isinya sebelum paket ini bisa lanjut. Lihat seperti murid Soal dalam paket ini Periksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini. 5 soal dalam 1 pelajaran Pelajaran Barisan Geometri Awal (5 soal) Buka Barisan Geometri Awal · 5 soal Soal 1 dari 5 · Pemetaan Awal · Mudah Suku berikutnya dari 2, 4, 6 adalah? A A. 7 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 10 Alasan: Ditambah empat. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 12 Alasan: Dikali dua. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 8 Kunci Alasan: 6 + 2. Ubah soal ini · Soal 1 dari 5 Soal 2 dari 5 · Pemetaan Awal · Mudah Beda barisan 1, 3, 5, 7 adalah? A A. 1 Alasan: Itu suku pertama. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 3 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 2 Kunci Alasan: 3 − 1. D D. 4 Alasan: Dua beda. Pemahaman keliru: Beda salah dihitung CDK-BEDE Ubah soal ini · Soal 2 dari 5 Soal 3 dari 5 · Uji Penguasaan · Mudah Beda barisan 2, 5, 8, 11 adalah? A A. 3 Kunci Alasan: 5 − 2. B B. 2 Alasan: Jawaban ini salah. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 5 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 6 Alasan: Dua beda. Pemahaman keliru: Beda salah dihitung CDK-BEDE Ubah soal ini · Soal 3 dari 5 Soal 4 dari 5 · Uji Penguasaan · Mudah Suku berikutnya dari 4, 9, 14 adalah? A A. 18 Alasan: Ditambah empat. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 19 Kunci Alasan: 14 + 5. C C. 24 Alasan: Ditambah sepuluh. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 15 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDE Ubah soal ini · Soal 4 dari 5 Soal 5 dari 5 · Uji Penguasaan · Sedang Suku berikutnya dari 7, 11, 15 adalah? A A. 16 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 22 Alasan: Ditambah tujuh. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 19 Kunci Alasan: 15 + 4. D D. 30 Alasan: Dikali dua. Pemahaman keliru: Beda salah dihitung CDK-BEDE Ubah soal ini · Soal 5 dari 5 Tambah soal Langkah menuju terbit Tujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu. Susun isi (Selesa",
+        "jawaban_P2": "| | Belum tersimpan. Pemeriksaan isi sudah dijalankan dan menemukan hal yang wajib diperbaiki, jadi paket belum ditandai lolos. Lihat Temuan di bawah: perbaiki yang wajib diperbaiki, lalu tandai lolos pemeriksaan lagi. | Barisan Geometri Awal",
+        "words_P3_sesudah_tekan": "Studio Barisan Geometri Awal Matematika · SMP · Kelas 8 Perlu tindakan Langkah berikutnya, «Ajukan untuk ditinjau», menunggu Anda. Lihat seperti murid Soal dalam paket ini Periksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini. 5 soal dalam 1 pelajaran Pelajaran Barisan Geometri Awal (5 soal) Buka Barisan Geometri Awal · 5 soal Soal 1 dari 5 · Pemetaan Awal · Mudah Suku berikutnya dari 2, 4, 6 adalah? A A. 7 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 10 Alasan: Ditambah empat. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 12 Alasan: Dikali dua. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 8 Kunci Alasan: 6 + 2. Ubah soal ini · Soal 1 dari 5 Soal 2 dari 5 · Pemetaan Awal · Mudah Beda barisan 1, 3, 5, 7 adalah? A A. 1 Alasan: Itu suku pertama. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 3 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 2 Kunci Alasan: 3 − 1. D D. 4 Alasan: Dua beda. Pemahaman keliru: Beda salah dihitung CDK-BEDE Ubah soal ini · Soal 2 dari 5 Soal 3 dari 5 · Uji Penguasaan · Mudah Beda barisan 2, 5, 8, 11 adalah? A A. 3 Kunci Alasan: 5 − 2. B B. 2 Alasan: Bedanya 3, karena 5 dikurangi 2 sama dengan 3; 4 bukan selisih dua suku berurutan. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 5 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 6 Alasan: Dua beda. Pemahaman keliru: Beda salah dihitung CDK-BEDE Ubah soal ini · Soal 3 dari 5 Soal 4 dari 5 · Uji Penguasaan · Mudah Suku berikutnya dari 4, 9, 14 adalah? A A. 18 Alasan: Ditambah empat. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 19 Kunci Alasan: 14 + 5. C C. 24 Alasan: Ditambah sepuluh. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 15 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDE Ubah soal ini · Soal 4 dari 5 Soal 5 dari 5 · Uji Penguasaan · Sedang Suku berikutnya dari 7, 11, 15 adalah? A A. 16 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 22 Alasan: Ditambah tujuh. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 19 Kunci Alasan: 15 + 4. D D. 30 Alasan: Dikali dua. Pemahaman keliru: Beda salah dihitung CDK-BEDE Ubah soal ini · Soal 5 dari 5 Tambah soal Langkah menuju terbit Tujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul un",
+        "baris_P3": {
+          "periksa": [
+            {
+              "k": "FRESH",
+              "t": ""
+            }
+          ],
+          "setujui": []
+        },
+        "baris_P4": {
+          "periksa": [
+            {
+              "k": "STALE",
+              "t": ""
+            }
+          ],
+          "setujui": []
+        },
+        "words_P4": "Studio Barisan Geometri Awal Matematika · SMP · Kelas 8 Perlu tindakan Langkah berikutnya, «Ajukan untuk ditinjau», menunggu Anda. Lihat seperti murid Soal dalam paket ini Periksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini. 5 soal dalam 1 pelajaran Pelajaran Barisan Geometri Awal (5 soal) Buka Barisan Geometri Awal · 5 soal Soal 1 dari 5 · Pemetaan Awal · Mudah Suku berikutnya dari 2, 4, 6 adalah? A A. 7 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 10 Alasan: Ditambah empat. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 12 Alasan: Dikali dua. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 8 Kunci Alasan: 6 + 2. Ubah soal ini · Soal 1 dari 5 Soal 2 dari 5 · Pemetaan Awal · Mudah Beda barisan 1, 3, 5, 7 adalah? A A. 1 Alasan: Itu suku pertama. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 3 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 2 Kunci Alasan: 3 − 1. D D. 4 Alasan: Dua beda. Pemahaman keliru: Beda salah dihitung CDK-BEDE Ubah soal ini · Soal 2 dari 5 Soal 3 dari 5 · Uji Penguasaan · Mudah Beda barisan 2, 5, 8, 11 adalah? A A. 3 Kunci Alasan: 5 − 2. B B. 2 Alasan: Bedanya 3, karena 5 dikurangi 2 sama dengan 3; angka 4 bukan selisih dua suku yang berurutan. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 5 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 6 Alasan: Dua beda. Pemahaman keliru: Beda salah dihitung CDK-BEDE Ubah soal ini · Soal 3 dari 5 Soal 4 dari 5 · Uji Penguasaan · Mudah Suku berikutnya dari 4, 9, 14 adalah? A A. 18 Alasan: Ditambah empat. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 19 Kunci Alasan: 14 + 5. C C. 24 Alasan: Ditambah sepuluh. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 15 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDE Ubah soal ini · Soal 4 dari 5 Soal 5 dari 5 · Uji Penguasaan · Sedang Suku berikutnya dari 7, 11, 15 adalah? A A. 16 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 22 Alasan: Ditambah tujuh. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 19 Kunci Alasan: 15 + 4. D D. 30 Alasan: Dikali dua. Pemahaman keliru: Beda salah dihitung CDK-BEDE Ubah soal ini · Soal 5 dari 5 Tambah soal Langkah menuju terbit Tujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hany",
+        "jawaban_P4": "Belum tersimpan. Isi paket berubah sesudah ditandai lolos, jadi tandanya tidak berlaku lagi. Minta penyusun memeriksa isinya lagi, lalu ulangi langkah ini. | | | Barisan Geometri Awal",
+        "baris_P4_basi": [
+          {
+            "k": "STALE",
+            "t": ""
+          }
+        ],
+        "tombol_saat_basi": [
+          "Ciutkan navigasi",
+          "ID",
+          "EN",
+          "Ani Susilowati",
+          "Keluar",
+          "Buka",
+          "Ajukan untuk ditinjau",
+          "Periksa isi sekarang",
+          "Buang draf ini"
+        ],
+        "baris_P5_sesudah_periksa": {
+          "periksa": [
+            {
+              "k": "FRESH",
+              "t": ""
+            }
+          ],
+          "setujui": []
+        },
+        "baris_P5": {
+          "periksa": [
+            {
+              "k": "FRESH",
+              "t": ""
+            }
+          ],
+          "setujui": [
+            ""
+          ]
+        },
+        "words_P6": "Studio Barisan Geometri Awal Matematika · SMP · Kelas 8 Perlu tindakan Langkah berikutnya, «Buat terbitan», menunggu Anda. Lihat seperti murid Soal dalam paket ini Periksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini. 5 soal dalam 1 pelajaran Pelajaran Barisan Geometri Awal (5 soal) Buka Barisan Geometri Awal · 5 soal Soal 1 dari 5 · Pemetaan Awal · Mudah Suku berikutnya dari 2, 4, 6 adalah? A A. 7 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 10 Alasan: Ditambah empat. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 12 Alasan: Dikali dua. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 8 Kunci Alasan: 6 + 2. Soal 2 dari 5 · Pemetaan Awal · Mudah Beda barisan 1, 3, 5, 7 adalah? A A. 1 Alasan: Itu suku pertama. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 3 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 2 Kunci Alasan: 3 − 1. D D. 4 Alasan: Dua beda. Pemahaman keliru: Beda salah dihitung CDK-BEDE Soal 3 dari 5 · Uji Penguasaan · Mudah Beda barisan 2, 5, 8, 11 adalah? A A. 3 Kunci Alasan: 5 − 2. B B. 2 Alasan: Bedanya 3, karena 5 dikurangi 2 sama dengan 3; angka 4 bukan selisih dua suku yang berurutan. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 5 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 6 Alasan: Dua beda. Pemahaman keliru"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 32787
+    },
+    {
+      "id": "E2A-7",
+      "judul": "the reviewer approves a package whose check, run again, finds an ERROR",
+      "hasil": "SAMPAI",
+      "layar": [
+        "10-e2a-p7-setujui-ditolak"
+      ],
+      "amatan": [],
+      "data": {
+        "status_awal": "IN_REVIEW",
+        "words_P7": "Studio Barisan Geometri Awal Matematika · SMP · Kelas 8 Tertahan Ada yang harus diperbaiki pada isinya sebelum paket ini bisa lanjut. Lihat seperti murid Soal dalam paket ini Periksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini. Draf ini sedang ditinjau. Soal dapat diubah lagi bila dikembalikan. 5 soal dalam 1 pelajaran Pelajaran Barisan Geometri Awal (5 soal) Buka Barisan Geometri Awal · 5 soal Soal 1 dari 5 · Pemetaan Awal · Mudah Suku berikutnya dari 2, 4, 6 adalah? A A. 7 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 10 Alasan: Ditambah empat. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 12 Alasan: Dikali dua. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 8 Kunci Alasan: 6 + 2. Soal 2 dari 5 · Pemetaan Awal · Mudah Beda barisan 1, 3, 5, 7 adalah? A A. 1 Alasan: Itu suku pertama. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 3 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 2 Kunci Alasan: 3 − 1. D D. 4 Alasan: Dua beda. Pemahaman keliru: Beda salah dihitung CDK-BEDE Soal 3 dari 5 · Uji Penguasaan · Mudah Suku berikutnya dari 4, 9, 14 adalah? A A. 18 Alasan: Ditambah empat. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 19 Kunci Alasan: 14 + 5. C C. 24 Alasan: Ditambah sepuluh. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 15 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDE Soal 4 dari 5 · Uji Penguasaan · Sedang Suku berikutnya dari 7, 11, 15 adalah? A A. 16 Alasan: Ditambah satu. Pemahaman keliru: Beda salah dihitung CDK-BEDE B B. 22 Alasan: Ditambah tujuh. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 19 Kunci Alasan: 15 + 4. D D. 30 Alasan: Dikali dua. Pemahaman keliru: Beda salah dihitung CDK-BEDE Soal 5 dari 5 · Uji Penguasaan · Mudah Beda barisan 2, 5, 8, 11 adalah? A A. 3 Kunci Alasan: 5 − 2. B B. 2 Alasan: Jawaban ini salah. Pemahaman keliru: Beda salah dihitung CDK-BEDE C C. 5 Alasan: Itu suku kedua. Pemahaman keliru: Beda salah dihitung CDK-BEDE D D. 6 Alasan: Dua beda. Pemahaman keliru: Beda salah dihitung CDK-BEDE Langkah menuju terbit Tujuh langkah dari unggahan sampai terbit, dalam urutan yang dijalankan PINTAR. Tombol hanya muncul untuk orang yang boleh mengambil langkah itu. Susun isi (Selesai) Periksa isi (Selesai) Ajukan untuk ditinjau (Selesai) Setujui isi Buat terbitan Kunci terbi",
+        "jawaban_P7": "Barisan Geometri Awal | Belum tersimpan. Pemeriksaan isi dijalankan lagi saat Anda menyetujui dan menemukan hal yang wajib diperbaiki, jadi isi belum dapat disetujui. Penyusun perlu memperbaikinya (lihat Temuan), lalu memeriksa isinya lagi. | |"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 7113
+    }
+  ],
+  "selesai": "2026-12-09T04:37:10.954Z",
+  "sampai_akhir": true
+}

@@ -1,0 +1,8 @@
+SAMPAI       ar-e2a 1280 E2A  the package page as the author and the reviewer: the check's state lines and refusals
+SAMPAI       ar-e2a 1280 E2A-7 the reviewer approves a package whose check, run again, finds an ERROR
+SAMPAI       ar-e2a 390 E2A  the package page as the author and the reviewer: the check's state lines and refusals
+SAMPAI       ar-e2a 390 E2A-7 the reviewer approves a package whose check, run again, finds an ERROR
+SAMPAI       ar-e2a 320 E2A  the package page as the author and the reviewer: the check's state lines and refusals
+SAMPAI       ar-e2a 320 E2A-7 the reviewer approves a package whose check, run again, finds an ERROR
+ar-e2a: 0 red assertion(s)
+E2a page walk: ACCEPTED

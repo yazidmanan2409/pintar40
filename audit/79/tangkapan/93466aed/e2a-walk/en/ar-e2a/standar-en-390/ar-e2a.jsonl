@@ -1,0 +1,8 @@
+{"id":"E2A-P1","titik":"/studio/paket/6eb7aae1-82ba-41a2-a0cb-8b9120a9e695","hasil":"HIJAU","status":"STRUCTURED","baris":[{"k":"NONE","t":"Not checked on the package as it is now."}],"waktu":"2026-12-09T04:31:07.425Z"}
+{"id":"E2A-P2","titik":"/studio/paket/6eb7aae1-82ba-41a2-a0cb-8b9120a9e695","hasil":"HIJAU","ditekan":true,"kata_galat":true,"status":"STRUCTURED","waktu":"2026-12-09T04:31:09.137Z"}
+{"id":"L-E2A-halaman","titik":"/studio/paket/6eb7aae1-82ba-41a2-a0cb-8b9120a9e695","hasil":"HIJAU","viewport":390,"dokumen":390,"waktu":"2026-12-09T04:31:09.139Z"}
+{"id":"E2A-P3","titik":"/studio/paket/6eb7aae1-82ba-41a2-a0cb-8b9120a9e695","hasil":"HIJAU","ditekan":true,"status":"VALIDATED","baris":[{"k":"FRESH","t":"Passed the check on the package as it is now."}],"waktu":"2026-12-09T04:31:14.327Z"}
+{"id":"E2A-P4","titik":"/studio/paket/6eb7aae1-82ba-41a2-a0cb-8b9120a9e695","hasil":"HIJAU","basi":true,"ditekan":true,"kata_galat":true,"status":"VALIDATED","waktu":"2026-12-09T04:31:17.838Z"}
+{"id":"E2A-P5","titik":"/studio/paket/6eb7aae1-82ba-41a2-a0cb-8b9120a9e695","hasil":"HIJAU","periksa_ditekan":true,"segar_lagi":true,"dikirim":"IN_REVIEW","setujui":["PINTAR runs the content check once more when you approve. The author's pass mark does not replace it."],"baris":[{"k":"FRESH","t":"Passed the check on the package as it is now."}],"waktu":"2026-12-09T04:31:29.742Z"}
+{"id":"E2A-P6","titik":"/studio/paket/6eb7aae1-82ba-41a2-a0cb-8b9120a9e695","hasil":"HIJAU","ditekan":true,"status":"APPROVED","waktu":"2026-12-09T04:31:31.422Z"}
+{"id":"E2A-P7","titik":"/studio/paket/d9470a8e-042a-4296-8bbf-3ad206c2700a","hasil":"HIJAU","ditekan":true,"kata_galat":true,"status":"IN_REVIEW","waktu":"2026-12-09T04:32:28.923Z"}

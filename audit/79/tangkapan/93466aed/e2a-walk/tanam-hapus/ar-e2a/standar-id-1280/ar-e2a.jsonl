@@ -1,0 +1,8 @@
+{"id":"E2A-P1","titik":"/studio/paket/d48b5e56-aa93-4449-aa29-2551f5814e6c","hasil":"MERAH","status":"STRUCTURED","baris":[{"k":"NONE","t":""}],"waktu":"2026-12-09T04:35:48.772Z"}
+{"id":"E2A-P2","titik":"/studio/paket/d48b5e56-aa93-4449-aa29-2551f5814e6c","hasil":"HIJAU","ditekan":true,"kata_galat":true,"status":"STRUCTURED","waktu":"2026-12-09T04:35:50.499Z"}
+{"id":"L-E2A-halaman","titik":"/studio/paket/d48b5e56-aa93-4449-aa29-2551f5814e6c","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T04:35:50.501Z"}
+{"id":"E2A-P3","titik":"/studio/paket/d48b5e56-aa93-4449-aa29-2551f5814e6c","hasil":"MERAH","ditekan":true,"status":"VALIDATED","baris":[{"k":"FRESH","t":""}],"waktu":"2026-12-09T04:35:55.677Z"}
+{"id":"E2A-P4","titik":"/studio/paket/d48b5e56-aa93-4449-aa29-2551f5814e6c","hasil":"MERAH","basi":false,"ditekan":true,"kata_galat":true,"status":"VALIDATED","waktu":"2026-12-09T04:35:59.263Z"}
+{"id":"E2A-P5","titik":"/studio/paket/d48b5e56-aa93-4449-aa29-2551f5814e6c","hasil":"MERAH","periksa_ditekan":true,"segar_lagi":true,"dikirim":"IN_REVIEW","setujui":[""],"baris":[{"k":"FRESH","t":""}],"waktu":"2026-12-09T04:36:11.242Z"}
+{"id":"E2A-P6","titik":"/studio/paket/d48b5e56-aa93-4449-aa29-2551f5814e6c","hasil":"HIJAU","ditekan":true,"status":"APPROVED","waktu":"2026-12-09T04:36:12.971Z"}
+{"id":"E2A-P7","titik":"/studio/paket/50f19021-909a-45ce-9dbc-125f50ce5d1c","hasil":"HIJAU","ditekan":true,"kata_galat":true,"status":"IN_REVIEW","waktu":"2026-12-09T04:37:10.698Z"}
