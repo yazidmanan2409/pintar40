@@ -1,0 +1,27 @@
+{
+  "perjalanan": "ar-e4d-sonde",
+  "nama": "AR-E E4d probe · what the receiving school sees of distributed content",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-09T06:30:57.507Z",
+  "langkah": [
+    {
+      "id": "E4D",
+      "judul": "the receiving school's teacher and admin, and the control teacher, on the Mengajar pages",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "url": "/",
+      "ms": 44063
+    }
+  ],
+  "selesai": "2026-12-09T06:31:41.571Z",
+  "sampai_akhir": true
+}
