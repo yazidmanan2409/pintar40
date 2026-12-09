@@ -1,0 +1,18 @@
+EVIDENCE PACKAGE · AR-E E4b2 walk
+Run validity: FAILED (2 assertion(s) MERAH)
+Product commit: 4dc70b3ca2608dbd02229ad7d06680e20f2f50f1 (siap.sh --app READY: siap: disk ok (47.1G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131120000); siap: app ok (pid 5640 from /home/user/ard2, stamped 4dc70b3ca260); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/e4b2-main-id); READY; last migration after load 20270131120000)
+Script commit: 265d5c16d679574ae6e7ab24ee45fcfd9542e1f7
+Run: 2026-12-09T05:12:54.497Z to 2026-12-09T05:14:03.427Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: main: 4dc70b3ca2608dbd02229ad7d06680e20f2f50f1 at the start (2026-12-09T05:12:55.499Z), 4dc70b3ca2608dbd02229ad7d06680e20f2f50f1 at the end (2026-12-09T05:14:03.032Z); asked 4dc70b3ca2608dbd02229ad7d06680e20f2f50f1: SAME
+Steps: 1 REACHED, 0 STOPPED. Assertions: 7 HIJAU, 2 MERAH (1 file(s) ar-e4b2.jsonl).
+Visible text: 2 words_* record(s) in langkah.json. Screens: 5 PNG(s).
+Stated limit: the two cases are two chapters of ONE class and school (Statistika Dasar has no pass mark: W4, a legacy state written past today's guard; Persamaan Linear has 60), not two schools; «a school with NO pass mark» is read as a chapter with none: the pass mark is the school's, per lesson (school_pass_mark(institution, course)); a read that fails (the page then offers the button as before) is not produced: no product-side way to force it
+Files:
+  ar-e4b2/standar-id-1280/ar-e4b2.jsonl
+  ar-e4b2/standar-id-1280/langkah.json
+  ar-e4b2/standar-id-1280/01-e4b2-1-awal.png
+  ar-e4b2/standar-id-1280/02-e4b2-1-tinjau.png
+  ar-e4b2/standar-id-1280/03-e4b2-2-awal.png
+  ar-e4b2/standar-id-1280/04-e4b2-2-tinjau.png
+  ar-e4b2/standar-id-1280/05-e4b2-2-sudah-disediakan.png

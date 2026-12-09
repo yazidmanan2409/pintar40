@@ -1,0 +1,9 @@
+{"id":"E4B2-1-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"MERAH","garis":null,"tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T05:13:53.619Z"}
+{"id":"L-E4B2-1-awal","titik":"/mengajar/78fb6339-b495-45df-8e25-112e8ee1e500/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T05:13:53.621Z"}
+{"id":"E4B2-1-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"MERAH","tombol":{"ada":true,"nonaktif":false,"deskripsi":null},"batas":null,"waktu":"2026-12-09T05:13:55.714Z"}
+{"id":"L-E4B2-1-tinjau","titik":"/mengajar/78fb6339-b495-45df-8e25-112e8ee1e500/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T05:13:55.715Z"}
+{"id":"E4B2-2-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"HIJAU","awal":null,"batas":null,"tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T05:13:59.686Z"}
+{"id":"L-E4B2-2-awal","titik":"/mengajar/78fb6339-b495-45df-8e25-112e8ee1e500/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T05:13:59.687Z"}
+{"id":"E4B2-2-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"HIJAU","tombol":{"ada":true,"nonaktif":false,"deskripsi":null},"batas":null,"awal":null,"waktu":"2026-12-09T05:14:01.849Z"}
+{"id":"L-E4B2-2-tinjau","titik":"/mengajar/78fb6339-b495-45df-8e25-112e8ee1e500/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T05:14:01.851Z"}
+{"id":"E4B2-2-sedia","titik":"/mengajar/78fb6339-b495-45df-8e25-112e8ee1e500/uji-cepat?cepat=ok","hasil":"HIJAU","sebelum":"0","sesudah":"1","waktu":"2026-12-09T05:14:02.705Z"}

@@ -1,0 +1,8 @@
+{"id":"E4B2-1-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"MERAH","garis":null,"tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T05:15:21.298Z"}
+{"id":"L-E4B2-1-awal","titik":"/mengajar/5226e43c-c8e6-4caf-856d-4bd05f74a17b/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T05:15:21.300Z"}
+{"id":"E4B2-1-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"MERAH","tombol":{"ada":true,"nonaktif":false,"deskripsi":null},"batas":null,"waktu":"2026-12-09T05:15:23.446Z"}
+{"id":"L-E4B2-1-tinjau","titik":"/mengajar/5226e43c-c8e6-4caf-856d-4bd05f74a17b/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T05:15:23.447Z"}
+{"id":"E4B2-2-awal","titik":"/mengajar/{kelas}/uji-cepat","hasil":"MERAH","awal":"Batas ketuntasan pelajaran ini belum ditetapkan, jadi pelajaran ini belum bisa disediakan untuk kelas. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan.","batas":null,"tombol_lanjut":{"ada":true,"nonaktif":false},"waktu":"2026-12-09T05:15:27.396Z"}
+{"id":"L-E4B2-2-awal","titik":"/mengajar/5226e43c-c8e6-4caf-856d-4bd05f74a17b/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T05:15:27.398Z"}
+{"id":"E4B2-2-tinjau","titik":"/mengajar/{kelas}/uji-cepat?tahap=tinjau","hasil":"MERAH","tombol":{"ada":true,"nonaktif":true,"deskripsi":"cepat-batas"},"batas":"Batas ketuntasan pelajaran ini belum ditetapkan, jadi pelajaran ini belum bisa disediakan untuk kelas. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan.","awal":null,"waktu":"2026-12-09T05:15:29.502Z"}
+{"id":"L-E4B2-2-tinjau","titik":"/mengajar/5226e43c-c8e6-4caf-856d-4bd05f74a17b/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T05:15:29.504Z"}
