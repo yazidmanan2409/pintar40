@@ -1,0 +1,7 @@
+{"id":"PRE-E4C","titik":"database: sertifikat_hasil_lulus","hasil":"HIJAU","ulasan_ratih":"93d23ef7-70f3-4e3a-ba21-3e301749a106","ulasan_citra":"f25e8c61-753f-4072-8f3d-d84ae1f97000","ratih_masih_lulus":"t","citra_masih_lulus":"f","waktu":"2026-12-09T05:48:00.459Z"}
+{"id":"E4C-1-garis","titik":"/konfigurasi/sertifikat","hasil":"MERAH","garis":null,"waktu":"2026-12-09T05:48:06.341Z"}
+{"id":"E4C-1-konfirmasi","titik":"/konfigurasi/sertifikat","hasil":"MERAH","konfirmasi":{"nonaktif":false,"deskripsi":null},"waktu":"2026-12-09T05:48:06.341Z"}
+{"id":"E4C-1-cabut","titik":"/konfigurasi/sertifikat","hasil":"HIJAU","cabut":{"nonaktif":false},"waktu":"2026-12-09T05:48:06.341Z"}
+{"id":"E4C-2-sepi","titik":"/konfigurasi/sertifikat","hasil":"HIJAU","baris":{"ada":true,"garis":null,"konfirmasi":{"nonaktif":false,"deskripsi":null},"cabut":{"nonaktif":false}},"waktu":"2026-12-09T05:48:06.341Z"}
+{"id":"L-E4C","titik":"/konfigurasi/sertifikat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-09T05:48:06.344Z"}
+{"id":"E4C-2-konfirmasi","titik":"/konfigurasi/sertifikat?tinjau=dikonfirmasi&sertifikat=ea9e50bb-73b9-43b1-9fab-c0b92b92c99c#ditinjau","hasil":"HIJAU","keputusan":"CONFIRMED","waktu":"2026-12-09T05:48:07.257Z"}

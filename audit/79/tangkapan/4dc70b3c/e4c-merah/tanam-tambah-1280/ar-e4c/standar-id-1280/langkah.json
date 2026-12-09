@@ -1,0 +1,54 @@
+{
+  "perjalanan": "ar-e4c",
+  "nama": "AR-E E4c · the certificate review says the result no longer passes before the press",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan: koreksi kunci dikonfirmasi; Ratih tetap lulus, Citra tidak (sintetis)"
+  ],
+  "mulai": "2026-12-09T05:49:16.279Z",
+  "langkah": [
+    {
+      "id": "E4C",
+      "judul": "the school admin opens «Sedang ditinjau»: Citra's result no longer passes, Ratih's still does",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4c-tinjauan"
+      ],
+      "amatan": [],
+      "data": {
+        "baris_citra": {
+          "ada": true,
+          "garis": null,
+          "konfirmasi": {
+            "nonaktif": false,
+            "deskripsi": null
+          },
+          "cabut": {
+            "nonaktif": false
+          }
+        },
+        "baris_ratih": {
+          "ada": true,
+          "garis": "Hasil ini, setelah dihitung ulang, tidak lagi memenuhi kriteria kelulusan, jadi sertifikatnya tidak dapat dikonfirmasi berlaku. Keputusan yang tersisa adalah «Cabut».",
+          "konfirmasi": {
+            "nonaktif": true,
+            "deskripsi": "tinjau-tidak-lulus-7c566594-4063-4048-a61c-104f89edf7d5"
+          },
+          "cabut": {
+            "nonaktif": false
+          }
+        },
+        "words_halaman": "← Konfigurasi KONFIGURASI Sertifikat sekolah Sertifikat yang sudah diterbitkan sekolah Anda. Sertifikat yang keliru diterbitkan dapat dicabut di sini; pemeriksaan keasliannya lalu menyatakannya dicabut. SEDANG DITINJAU (2) Penilaian soal diperbaiki, jadi hasil sertifikat-sertifikat ini dihitung ulang. Selama ditinjau, pemeriksaan sertifikat menyebutnya sedang ditinjau. Citra Lestari · Perkalian Bilangan Cacah · hasil dihitung ulang 67% → 50%, target 60% · sejak 9 Des 2026 K67T5F7C/00001 Alasan keputusan 10 sampai 300 karakter. Dicatat di log audit. Konfirmasi berlaku · K67T5F7C/00001 Cabut Hasil ini, setelah dihitung ulang, tidak lagi memenuhi kriteria kelulusan, jadi sertifikatnya tidak dapat dikonfirmasi berlaku. Keputusan yang tersisa adalah «Cabut». Ratih Kusuma · Perkalian Bilangan Cacah · hasil dihitung ulang 100% → 83%, target 60% · sejak 9 Des 2026 8RGDVQDC/00001 Alasan keputusan 10 sampai 300 karakter. Dicatat di log audit. Konfirmasi berlaku · 8RGDVQDC/00001 Cabut Sertifikat sekolah Pemegang Nomor sertifikat Materi Pembelajaran Diterbitkan Keadaan Tindakan Citra Lestari K67T5F7C/00001 Perkalian Bilangan Cacah 9 Des 2026 Sedang ditinjau Cabut Ratih Kusuma 8RGDVQDC/00001 Perkalian Bilangan Cacah 9 Des 2026 Sedang ditinjau Cabut Menampilkan 1–2 dari 2 sertifikat Sebelumnya Halaman 1 dari 1 Berikutnya Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6212
+    }
+  ],
+  "selesai": "2026-12-09T05:49:22.655Z",
+  "sampai_akhir": true
+}

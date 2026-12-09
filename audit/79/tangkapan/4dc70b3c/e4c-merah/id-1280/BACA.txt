@@ -1,0 +1,15 @@
+EVIDENCE PACKAGE · AR-E E4c walk
+Run validity: FAILED (2 assertion(s) MERAH)
+Product commit: 4dc70b3ca2608dbd02229ad7d06680e20f2f50f1 (siap.sh --app READY: siap: disk ok (47.1G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131120000); siap: app ok (pid 3794 from /home/user/ard2, stamped 4dc70b3ca260); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-e4c-main-id); READY; last migration after load 20270131120000)
+Script commit: 29ce7f1c060b0fb1887cd110d3e659dbdb53a3a1
+Run: 2026-12-09T05:47:03.645Z to 2026-12-09T05:48:08.121Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: main: 4dc70b3ca2608dbd02229ad7d06680e20f2f50f1 at the start (2026-12-09T05:47:04.720Z), 4dc70b3ca2608dbd02229ad7d06680e20f2f50f1 at the end (2026-12-09T05:48:07.709Z); asked 4dc70b3ca2608dbd02229ad7d06680e20f2f50f1: SAME
+Steps: 1 REACHED, 0 STOPPED. Assertions: 5 HIJAU, 2 MERAH (1 file(s) ar-e4c.jsonl).
+Visible text: 1 words_* record(s) in langkah.json. Screens: 2 PNG(s).
+Stated limit: the correction is made by the product's own calls as SQL (ajukan_koreksi_kunci, tegaskan_koreksi_kunci), where J7 walks it through the screens; the reviews it opens are the product's; «Cabut» is read as present and enabled; pressing it (a revocation) is not walked here (J7 L4 does); the reader is the school admin; the head of department's access to this page is not judged here
+Files:
+  ar-e4c/standar-id-1280/ar-e4c.jsonl
+  ar-e4c/standar-id-1280/langkah.json
+  ar-e4c/standar-id-1280/01-e4c-tinjauan.png
+  ar-e4c/standar-id-1280/02-e4c-ratih-dikonfirmasi.png
