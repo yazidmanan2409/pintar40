@@ -6,6 +6,7 @@
 //   E4B2-1-awal    the start step (the chapter chosen, questions shown) carries the heads-up line #cepat-batas-awal with mengajar.cepat.tolak.ketuntasan's words,
 //                  and «Lanjut ke tinjauan» is ENABLED
 //   E4B2-1-tinjau  the review step: «Sediakan Uji Cepat sekarang» is DISABLED, aria-describedby="cepat-batas", and #cepat-batas carries the same words
+// Reader: a TEACHER (Ayu holds only EDUCATOR roles: PRE-E4B2-guru), as Sharon's FINAL condition asks, for both cases.
 // (2) WITH a pass mark (Persamaan Linear Satu Variabel):
 //   E4B2-2-awal    must-not: neither #cepat-batas-awal nor #cepat-batas, «Lanjut ke tinjauan» enabled
 //   E4B2-2-tinjau  must-not: neither line, the button enabled, no aria-describedby; E4B2-2-sedia: pressing it makes the Uji Cepat available (the product's own call)
@@ -13,6 +14,7 @@
 // Plants (DOM only; never on an evidence run): hapus = the heads-up and the reason lines removed and the button enabled in case (1); tambah = the lines written and the
 // button disabled in case (2): each turns its judged lines red.
 import { appendFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gerbang, periksaMigrasi } from "./gerbang.mjs";
@@ -54,6 +56,15 @@ for (const lebar of LEBAR) {
   });
   const nCepat = () => baca(`select count(*) from public.assessment_assignments aa join public.assessment_definitions d on d.id = aa.assessment_definition_id where d.mode = 'QUICK'`);
   const lebarOk = async (id) => { const m = await page.evaluate(() => ({ viewport: window.innerWidth, dokumen: document.documentElement.scrollWidth })); P.nyatakan(id, new URL(page.url()).pathname, m.dokumen <= m.viewport + 1, m); };
+  // PRECONDITION (Sharon's FINAL condition, 05:16Z): the reader is a TEACHER and nothing more. Ayu holds only EDUCATOR roles, and the page's own read (school_pass_mark) answers her for both chapters (null, 60);
+  // so a read that fails for a teacher cannot be what this walk shows.
+  const ayu = typeof D["w10.guru"] === "string" ? JSON.parse(D["w10.guru"]) : D["w10.guru"];
+  const peran = baca(`select coalesce(string_agg(distinct ra.role::text, ','), 'none') from public.role_assignments ra where ra.person_id = '${ayu.person}'::uuid and ra.revoked_at is null`);
+  // the page's own read (school_pass_mark, SECURITY DEFINER), asked AS the teacher for each of the two chapters: it must answer, not refuse
+  const tanyaIni = (judul) => { try { return execFileSync("psql", [process.env.SUPABASE_DB_URL, "-X", "-qAt", "-v", "ON_ERROR_STOP=1", "-c",
+    `begin; set local role authenticated; select set_config('request.jwt.claims', '{"sub":"${ayu.auth}","role":"authenticated"}', true); select coalesce(public.school_pass_mark((select institution_id from public.org_nodes where id = '${K8A}'::uuid), (select c.id from public.courses c where c.title = '${judul}' limit 1))::jsonb ->> 'percent', 'null');`], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim().split("\n").pop(); } catch (e) { return "GALAT: " + String(e.stderr ?? e.message).split("\n")[0]; } };
+  const bacaIni = { statistika: tanyaIni("Statistika Dasar"), persamaan: tanyaIni("Persamaan Linear Satu Variabel") };
+  P.nyatakan("PRE-E4B2-guru", "database", peran === "EDUCATOR" && bacaIni.statistika === "null" && bacaIni.persamaan === "60", { peran, batas_dibaca_sebagai_guru: bacaIni });
   await j.langkah("E4B2", "Ayu opens the Uji Cepat page for 8A: a chapter with no pass mark, then one with a pass mark", async ({ foto, data }) => {
     for (let r = 0; r < 2; r++) { await keMasuk(j); if (r === 0) await pilihBahasa(j); }
     await masukEmail(j, D["w10.guru"]); await lewatiTur(j);
