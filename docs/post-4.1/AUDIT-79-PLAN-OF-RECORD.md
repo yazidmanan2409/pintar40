@@ -2694,3 +2694,16 @@ Full pace resumes on the owner's morning.
 - **E2b CLOSED as a check** (Sharon): held by the existing rule, pinned by E2A-D04 (nobody acknowledges or downgrades an ERROR, as teacher or as CAN_DRAFT+CAN_REVIEW admin; green on main before E2a). No build.
 - **For the owner's production release note:** existing APPROVED packages have no content-check run (57 on staging). After E2a, re-approving one needs the author's re-check or a send-back.
 - **E4a:** the owner conditionally approved the one-line ci.yml plant repoint (entry above).
+
+### 9 Dec 06:30Z: PAUSE (owner); restart point
+
+- **Clean point:** nothing is mid-merge and no staging step is in flight. Main is 4dc70b3c; staging has 329 migrations applied.
+- **Sessions:** everyone is told to push their work, delete all scheduled actions and report heads; sessions are saved, not renewed. Bob's own check-in is deleted.
+- **Restart order:**
+  1. E4b2 #70: freeze the merged head (98686c51 or its pushed successor), journeys, Z-UX walk (ready, with the teacher precondition), Daisy §2, Sharon FINAL (content met), merge.
+  2. E4c (pin 330, migration): content met; walk ready; staging BEFORE and AFTER; S8.
+  3. E4b3: content met; walk ready (simulated failure accepted with Sharon's conditions). It overlaps E4b2 on the Uji Cepat page.
+  4. E4a rebuild: PUBLISHED rule plus the owner-approved one-line ci.yml repoint (pin 331); Sharon's four checks on the diff.
+  5. E4d: Sharon reviews the sweep map (gap 1 class_chapters; gap 2 satuHal, to be placed); Z-UX probes.
+  6. E4b1 (after E4a), E4b4 (after E4b1), E5, E6, E7 (maps first).
+- **Waiting for review:** the resumable preflight branch ar79/preflight-resume 8a832e89 (full preflight PASS, no PR); Sharon reviews it for any route to a false PASS.
