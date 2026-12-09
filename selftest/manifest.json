@@ -9104,6 +9104,11 @@
       "proves": "E3a, selftest/e3a-app.test.ts over the source of the Studio package page: it asks release_move_readiness for each assignment and target, draws the refusal's existing words for the move's two codes, disables what the move would refuse, and the action does not use the read"
     },
     {
+      "id": "E4B2-A01",
+      "runner": "static",
+      "proves": "E4b2 (button #3), red first, selftest/e4b2-app.test.ts over the source of the reader (src/lib/pengajar.ts), the Uji Cepat page and the action: the page asks the database's own pass-mark read for the chosen chapter's lesson, says the existing line before the button is pressed, names it from the disabled commit button, and the action does not use the read; the plants that remove the description and leave the button enabled are each seen"
+    },
+    {
       "id": "E3B-D01",
       "runner": "static",
       "requires": ["db"],
