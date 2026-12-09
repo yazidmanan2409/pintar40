@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| E4a rebuild PR #69 (2395db9b), pre-freeze: content and the four ci.yml checks | Content MET with 4 conditions; ci.yml diff exactly one line; checks (a)(b)(d) confirmed, (c) waits for the red-case log; FINAL not given | (this commit) | E4A-REBUILD-REVIEW-2395db9b.md |
 | E5 (L-38 transfer), E6 (L-152 lock plant), E7 (key reports) impact maps: pre-build review | Rulings: E5 side decided in the database, boolean to the receiver, reason writers listed; E6 deterministic plant plus an ending-paths table; E7 closed reason codes, counts only across schools, no free text across tenants, anonymised-person guard | (this commit) | E5-E6-E7-MAPS-PREBUILD-REVIEW.md |
 | E4c (74cdfafe), E4b3 (78d0669c) content reads; E2b ruled | Content MET both, FINAL after freeze, walk, Daisy and runs; E2b held by E2A-D04, no build | (this commit) | E4C-E4B3-E2B-REVIEW.md |
 | E4b2 #70 (6de9fc09; page-only): Uji Cepat says the missing pass mark before pressing | Content MET; FINAL waits on the merged sha, ci, journeys, Z-UX walk and Daisy; no migration, no S8 | (this commit) | E4B2-REVIEW-6de9fc09.md |
