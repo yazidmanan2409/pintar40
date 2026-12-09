@@ -9,7 +9,7 @@ What the teacher needs: the cause (the content is no longer available to the sch
 If E4d's read cannot tell «never made available» from «withdrawn» (it returns only the ACTIVE ones, as ruled), the line must be true for both. E4d rewords the existing key `mengajar.cepat.bab.kosong.jalan` (the line above it, `mengajar.cepat.bab.kosong`, «Belum ada bab yang disediakan untuk kelas ini…», is true for both and stays):
 
 - ID: «Bab muncul di sini bila sudah disediakan untuk kelas ini di «Siapkan» dan isinya masih tersedia bagi sekolah Anda. Jika bab yang tadinya ada tidak muncul lagi, tanyakan kepada admin sekolah Anda.»
-- EN: «A chapter appears here when it has been made available to this class in «Siapkan» and its content is still available to your school. If a chapter that was here no longer appears, ask your school admin.»
+- EN: «A chapter appears here when it has been made available to this class in «Prepare» and its content is still available to your school. If a chapter that was here no longer appears, ask your school admin.»
 
 ## B. A second line, only if the read says «withdrawn» (a boolean on E4d's own narrow read)
 
