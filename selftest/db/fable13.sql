@@ -870,12 +870,16 @@ begin
     begin
       perform selftest.as_user('boot-guru@bootstrap.pintar.test');
       perform public.langkah_konten(v_draf, 'STRUCTURED');
+      -- RESTATED (E2a): the check is run before BOTH steps, so the explanation gate under test is the only thing that can refuse the first
+      perform public.validate_course_content(v_draf); perform public.run_mcq_quality(v_draf);
       v_t := coalesce(selftest.f13_code(format('select public.langkah_konten(%L, %L)', v_draf, 'VALIDATED')), 'went through');
       if v_t !~ '^PR040 a question whose key was corrected' then
         v_probs := selftest.f11_note(v_probs, 'F13-K22', 'stepping the copy on with A''s rationale still withdrawn answered ' || v_t
           || ' (expected refused: the explanation is owed)');
       end if;
       update public.item_options set rationale = 'Penjelasan baru untuk pilihan A.' where item_id = v_xd and label = 'A';
+      -- RESTATED (E2a, 20270131120000): the database holds the content check at the mark; the author runs it first, as the screen does
+      perform public.validate_course_content(v_draf); perform public.run_mcq_quality(v_draf);
       v_t := coalesce(selftest.f13_code(format('select public.langkah_konten(%L, %L)', v_draf, 'VALIDATED')), 'went through');
       if v_t <> 'went through' then
         v_probs := selftest.f11_note(v_probs, 'F13-K22', 'with every rationale written again the step answered ' || v_t || ' (expected it to go through)');

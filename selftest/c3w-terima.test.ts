@@ -96,17 +96,20 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
      end;`,
     langkah("t7_ok", "guru", `select (public.ai_minta_draf(${G("d1")}, ${PELAJARAN}, 'Budi membeli lima apel.', 'Membandingkan pecahan', 2, 't7-ok', true) ->> 'ok')`),
     langkah("t2_awal", "guru", `select public.langkah_konten(${G("d1")}, 'STRUCTURED')::text`),
+    // RESTATED (E2a, 20270131120000): the database holds the content check at the mark; the author runs it first, as the screen does
+    langkah("t2_valid_periksa", "guru", `select public.validate_course_content(${G("d1")}) + public.run_mcq_quality(${G("d1")}) >= 0`),
     langkah("t2_valid", "guru", `select public.langkah_konten(${G("d1")}, 'VALIDATED')::text`),
     // ---- T06 (Daisy's AI_PAKET_LOLOS_PERIKSA, C3W-1-WORDS-TAMBAHAN §4): a VALIDATED package is refused before anything is sent
     langkah("t6_minta", "guru", `select public.ai_minta_draf(${G("d1")}, ${PELAJARAN}, 'Budi membeli lima apel.', 'Membandingkan pecahan', 2, 't6-valid', true)::text`),
     langkah("t2_tolak", "guru", `select public.langkah_konten(${G("d1")}, 'IN_REVIEW')::text`),
-    // the gate's plant, undone at once: its check replaced by false in langkah_konten, the undecided submit lands
+    // the gate's plant, undone at once: its check replaced by false, the undecided submit lands. RESTATED (E2a, 20270131120000):
+    // the gate moved from langkah_konten to the status guard's one rule (content_check_assert), so a direct UPDATE meets it too
     `declare x text; d text; begin
-       d := pg_get_functiondef('public.langkah_konten(uuid,text)'::regprocedure);
-       if position('public.ai_draf_belum_diputuskan(p_course) > 0' in d) = 0 then
-         v := v || jsonb_build_object('tanam_gerbang', 'ERR:langkah_konten has no gate to plant');
+       d := pg_get_functiondef('public.content_check_assert(uuid,public.content_status,public.content_status)'::regprocedure);
+       if position('public.content_drafts_pending(p_course) > 0' in d) = 0 then
+         v := v || jsonb_build_object('tanam_gerbang', 'ERR:content_check_assert has no gate to plant');
        else
-         execute replace(d, 'public.ai_draf_belum_diputuskan(p_course) > 0', 'false');
+         execute replace(d, 'public.content_drafts_pending(p_course) > 0', 'false');
          x := pg_temp.c1(${G("u_guru")}, $p$select public.langkah_konten(current_setting('c1.d1')::uuid, 'IN_REVIEW')::text$p$);
          v := v || jsonb_build_object('tanam_gerbang', x);
        end if;
@@ -131,6 +134,8 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     langkah("t1_hapus_log", null, `delete from public.ai_penerimaan where item_id = ${G("x")} returning keputusan`),
     // ---- T02 after every generated draft is decided: the submit goes through; the author cannot approve
     // the edit and the removal sent the checked package back to be checked (draf_kembali_periksa), so it is checked again
+    // RESTATED (E2a, 20270131120000): the database holds the content check at the mark; the author runs it first, as the screen does
+    langkah("t2_valid2_periksa", "guru", `select public.validate_course_content(${G("d1")}) + public.run_mcq_quality(${G("d1")}) >= 0`),
     langkah("t2_valid2", "guru", `select public.langkah_konten(${G("d1")}, 'VALIDATED')::text`),
     langkah("t2_lolos", "guru", `select public.langkah_konten(${G("d1")}, 'IN_REVIEW')::text`),
     langkah("t2_status", null, `select status::text from public.courses where id = ${G("d1")}`),

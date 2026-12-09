@@ -347,6 +347,9 @@ export default async function Paket({ params, searchParams }: { params: Params; 
     ? await supabase.from("org_nodes").select("id, name").in("id", kelasIds)
     : { data: [] as Array<{ id: string; name: string }> };
   const namaKelas = new Map(((kelasRows ?? []) as Array<{ id: string; name: string }>).map((k) => [k.id, k.name]));
+  // E2a: whether the content check still holds on the package as it is now (the database's own read; null for a reader who may not ask)
+  const periksaKeadaan = await supabase.rpc("content_check_state", { p_course: courseId })
+    .then(({ data, error }) => (!error && (data === "FRESH" || data === "STALE" || data === "NONE") ? data : null));
   // E3a: the move's OWN refusal codes, asked of the database before the button is drawn (release_move_readiness); the database still
   // decides when the button is pressed, and a refusal then is the same code, shown by name. A read that fails or says nothing
   // draws the button as before.
@@ -653,6 +656,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
         zona={zona}
         hasilIsi={hasilIsi}
         drafAiBelum={drafAiBelum}
+        periksa={periksaKeadaan}
         kembali={kembali}
         unggahPerbaikan={unggahPerbaikan}
       />
