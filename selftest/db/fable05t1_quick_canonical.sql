@@ -257,6 +257,11 @@ begin
   foreach t in array array['STRUCTURED','VALIDATED','IN_REVIEW'] loop
     update public.lessons set status = t::public.content_status where id = v_les;
     update public.modules set status = t::public.content_status where id = v_mod;
+    if t = 'VALIDATED' then  -- E2a: the content check runs, as the package's teacher, before it is marked
+      perform selftest.as_user('qac-own-guru@synthetic.pintar.test');
+      perform public.validate_course_content(v_course); perform public.run_mcq_quality(v_course);
+      perform selftest.as_owner();
+    end if;
     update public.courses set status = t::public.content_status where id = v_course;
   end loop;
 

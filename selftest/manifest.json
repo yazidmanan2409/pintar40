@@ -9017,6 +9017,58 @@
       "proves": "AR-E E1, selftest/are1-app.test.ts over the source of /lanjut and the home: the honest end is drawn through the verdict rules and the panel is handed its verdict"
     },
     {
+      "id": "E2A-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), red first, selftest/e2a-db.test.ts over a rolled-back C1W schema world by product calls and the data API: a package is not marked without a check on its current content or with an open ERROR; the plant that takes the rule out of the status guard is seen"
+    },
+    {
+      "id": "E2A-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), selftest/e2a-db.test.ts over the schema world: the mark holds on a check of the current content, an edit after it or no run at all makes the next edge refuse, a fresh clean run is approved"
+    },
+    {
+      "id": "E2A-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), selftest/e2a-db.test.ts over the schema world: the approval and the seal run the check again and refuse an open ERROR whatever the mark says, leaving the stored findings as they were; the plant is seen"
+    },
+    {
+      "id": "E2A-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), selftest/e2a-db.test.ts over the schema world: an ERROR finding is never acknowledged or downgraded by an author, a reviewer or a person holding both capabilities"
+    },
+    {
+      "id": "E2A-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), selftest/e2a-db.test.ts over the schema's grants and a schema world: the run record and the rule's helpers are not readable, writable or callable by any client role"
+    },
+    {
+      "id": "E2A-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), selftest/e2a-db.test.ts over a rolled-back schema world and the schema's grants: the state read says NONE, FRESH or STALE for the people who work on the package and nothing to anyone else, granted to authenticated alone and registered"
+    },
+    {
+      "id": "E2A-D07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), red first, selftest/e2a-db.test.ts executes against the database over a rolled-back schema world: the status guard exempts the key-correction path only on the correction's own authority (koreksi_kunci_berwenang), so a session that sets pintar.koreksi_kunci to an arbitrary value or to a random uuid is still refused at the mark; the plant that puts the loose flag test back is seen"
+    },
+    {
+      "id": "E2A-A01",
+      "runner": "static",
+      "proves": "E2a, selftest/e2a-app.test.ts over the copy table (src/lib/hle.ts) and the contract in src/lib/galat-kontrak.ts: Daisy's nine E2 keys have exactly her text (her pending-draft key is not added: that refusal keeps AI_BELUM_DITERIMA) and each database refusal of the content check is read to its own code"
+    },
+    {
+      "id": "E2A-A02",
+      "runner": "static",
+      "proves": "E2a, selftest/e2a-app.test.ts over the source of the step list and the package page: the mark's state is drawn beside the mark, the submit and the approval, and Daisy's sentence on the approval step, from the database's own read"
+    },
+    {
       "id": "E3A-D01",
       "runner": "static",
       "requires": ["db"],
@@ -9055,6 +9107,12 @@
       "id": "E4B2-A01",
       "runner": "static",
       "proves": "E4b2 (button #3), red first, selftest/e4b2-app.test.ts over the source of the reader (src/lib/pengajar.ts), the Uji Cepat page and the action: the page asks the database's own pass-mark read for the chosen chapter's lesson, says the existing line before the button is pressed, names it from the disabled commit button, and the action does not use the read; the plants that remove the description and leave the button enabled are each seen"
+    },
+    {
+      "id": "E3B-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E3b (check only, L-76), selftest/e3b-db.test.ts executes against the database, rolled back, through recovery_by_pin: a suspended person and a closed person, each given their right PIN, answer exactly as a wrong PIN and an unknown PINTAR ID do (WRONG, no notice, no owner, no recovery grant, one failure on the ladder) while a live person's right PIN opens; the plant that drops recovery_attempt's suspension condition is seen"
     },
     {
       "id": "T1-D01",
