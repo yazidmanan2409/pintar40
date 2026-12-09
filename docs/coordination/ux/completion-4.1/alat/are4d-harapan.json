@@ -1,0 +1,9 @@
+{
+  "sumber": "ARE4D-KATA.md (9 Dec 2026): E4d empty chapter list on a withdrawn distribution, line A (true in both cases); line B (mengajar.cepat.bab.kosong.ditarik) only if the read carries the boolean",
+  "kunci": {
+    "mengajar.cepat.bab.kosong.jalan": [
+      "Bab muncul di sini bila sudah disediakan untuk kelas ini di «Siapkan» dan isinya masih tersedia bagi sekolah Anda. Jika bab yang tadinya ada tidak muncul lagi, tanyakan kepada admin sekolah Anda.",
+      "A chapter appears here when it has been made available to this class in «Siapkan» and its content is still available to your school. If a chapter that was here no longer appears, ask your school admin."
+    ]
+  }
+}
