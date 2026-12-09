@@ -8,7 +8,9 @@
 --   (1) release_move_target_reason(course, school, release): the ONE target rule, internal, no client role. NULL when the move would
 --       take this release for an assignment of this course in this school; otherwise which part fails, in the order the move
 --       checks them: UNKNOWN_RELEASE, NOT_IN_LINEAGE (the release's course is not in the assignment's course lineage), then
---       NOT_OWNED_OR_DISTRIBUTED (the school neither owns the release nor holds it by an ACTIVE release_distributions row).
+--       NOT_OWNED_OR_DISTRIBUTED (the school neither owns the release nor holds it by an ACTIVE release_distributions row), then
+--       NOT_PUBLISHED (Sharon: a class is moved only onto a PUBLISHED release; the move did not check it before, and now refuses
+--       with PR060 / RELEASE_MOVE_TARGET_NOT_PUBLISHED, a refusal the screen never offers because the read lists published releases only).
 --   (2) move_learning_assignment_release and release_move_readiness are patched in place to ASK that rule instead of holding two
 --       more copies of it. The move keeps both of its refusal messages word for word; nothing else in either changes.
 --   (3) release_move_options(assignment): the read. It AUTHORISES FIRST (a signed-in person, the assignment ACTIVE, CAN_ASSIGN_LEARNING
@@ -24,7 +26,7 @@ returns text
 language plpgsql stable security definer set search_path = public, pg_temp as $$
 declare v_target record;
 begin
-  select r.id, r.institution_id, r.course_id into v_target from public.plp_releases r where r.id = p_release;
+  select r.id, r.institution_id, r.course_id, r.status into v_target from public.plp_releases r where r.id = p_release;
   if v_target.id is null then return 'UNKNOWN_RELEASE'; end if;
   if not exists (select 1 from public.course_lineage_chain(p_course) c where c.course_id = v_target.course_id) then
     return 'NOT_IN_LINEAGE';
@@ -32,6 +34,7 @@ begin
   if not (v_target.institution_id = p_school or public.release_is_distributed_to(p_release, p_school)) then
     return 'NOT_OWNED_OR_DISTRIBUTED';
   end if;
+  if v_target.status <> 'PUBLISHED' then return 'NOT_PUBLISHED'; end if;   -- Sharon: a class is moved only onto a release that is published
   return null;
 end $$;
 revoke all on function public.release_move_target_reason(uuid, uuid, uuid) from public, anon, authenticated, service_role;
@@ -63,6 +66,10 @@ begin
   end if;$o$, $n$  if v_why = 'NOT_OWNED_OR_DISTRIBUTED' then
     raise exception
       'the target release belongs to another institution and is not canonical content distributed to this one';
+  end if;
+  if v_why = 'NOT_PUBLISHED' then
+    raise exception using errcode = 'PR060', detail = 'RELEASE_MOVE_TARGET_NOT_PUBLISHED',
+      message = 'the target release is not published';
   end if;$n$);
   if w = v then raise exception 'E4a: the move does not hold its owner check where it did'; end if;
   execute w;

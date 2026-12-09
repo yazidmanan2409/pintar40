@@ -12,6 +12,7 @@
  *            the owner's courses, releases and items (the must-not); the press agrees with the read (B moves, A is refused STARTED)
  *   E4A-D02  grants: the read to authenticated alone, the one target rule to no client role, search_path pinned, registered, no
  *            dynamic SQL; the move, the readiness and the options all ask the one rule
+ *   E4A-D01 also: a move back onto the superseded R1 is refused PR060 / RELEASE_MOVE_TARGET_NOT_PUBLISHED (Sharon's published-target rule)
  *   E4A-D03  plants: a read that skips its authorisation, and a read that widens its candidates past the school's own and
  *            distributed releases, are each seen
  */
@@ -75,6 +76,9 @@ function dunia(tanaman: { fn: string; dari: string; jadi: string }[]): string[] 
     // the press agrees with the read: B moves, A is refused with the code the read gave
     langkah("a_gerak", "admin", `select public.move_learning_assignment_release(${G("ka_la")}, ${G("rel2")}, 'uji E4A')::text`),
     langkah("b_gerak", "admin", `select (public.move_learning_assignment_release(${G("kb_la")}, ${G("rel2")}, 'uji E4A') is not null)::text`),
+    // Sharon: only a PUBLISHED release is a target. R1 is SUPERSEDED by the correction; the owner's own re-draft of a release is not published either
+    langkah("b_balik", "admin", `select public.move_learning_assignment_release(${G("kb_la")}, ${KAN("rel")}::uuid, 'uji E4A')::text`),
+    langkah("r1_status", "sys", `select r.status from public.plp_releases r where r.id = ${KAN("rel")}::uuid`),
   ];
 }
 
@@ -107,6 +111,8 @@ export const e4aDbTests: SelfTest[] = [
       c.expect(m.tak_baca === "ok:0|0|0", `the receiver still reads zero rows of the owner's courses, releases and items: ${m.tak_baca}`);
       c.expect(m.a_gerak === "PR060:RELEASE_MOVE_STARTED", `the press on A is refused with the code the read gave: ${m.a_gerak}`);
       c.expect(m.b_gerak === "ok:true", `the press on B moves it to the option the read named: ${m.b_gerak}`);
+      c.expect(m.r1_status === "ok:SUPERSEDED", `the corrected-away release R1 is SUPERSEDED, not published: ${m.r1_status}`);
+      c.expect(m.b_balik === "PR060:RELEASE_MOVE_TARGET_NOT_PUBLISHED", `the move refuses a target that is not PUBLISHED, with its own code (the read never offered it): ${m.b_balik}`);
       return c.verdict("the receiver's admin is offered its own classes' options with the move's own codes and only four fields; a third school's admin, a learner, the library's admin and a missing assignment get the same empty answer; the receiver reads zero rows of the owner's line; the press agrees with the read");
     },
   },
@@ -142,7 +148,9 @@ export const e4aDbTests: SelfTest[] = [
       c.expect(tanpaKuasa !== null && m.o_murid === "ok:[]" && tanpaKuasa.o_murid !== "ok:[]", `plant: a read that skips its authorisation was not caught (a learner got ${tanpaKuasa?.o_murid})`);
       const lebar = lari(c, repoRoot, "p_lebar", [{ fn: OPSI, dari: "and public.release_move_target_reason(a.course_id, a.institution_id, r.id) is null", jadi: "" }]);
       c.expect(lebar !== null && baris(lebar.a_opsi).length > baris(m.a_opsi).length, `plant: a read that widens its candidates past the school's own and distributed releases was not caught (${baris(lebar?.a_opsi).length} rows)`);
-      return c.verdict("a read that skips its authorisation and a read that widens its candidates past the school's own and distributed releases are each seen");
+      const bukanTerbit = lari(c, repoRoot, "p_terbit", [{ fn: "public.release_move_target_reason(uuid,uuid,uuid)", dari: "if v_target.status <> 'PUBLISHED' then return 'NOT_PUBLISHED'; end if;", jadi: "" }]);
+      c.expect(bukanTerbit !== null && m.b_balik === "PR060:RELEASE_MOVE_TARGET_NOT_PUBLISHED" && bukanTerbit.b_balik !== m.b_balik, `plant: a target rule without the published check was not caught (${bukanTerbit?.b_balik})`);
+      return c.verdict("a target rule without the published check, a read that skips its authorisation and a read that widens its candidates past the school's own and distributed releases are each seen");
     },
   },
 ];
