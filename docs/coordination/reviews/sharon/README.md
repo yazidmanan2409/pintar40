@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| E4b2 #70 (6de9fc09; page-only): Uji Cepat says the missing pass mark before pressing | Content MET; FINAL waits on the merged sha, ci, journeys, Z-UX walk and Daisy; no migration, no S8 | (this commit) | E4B2-REVIEW-6de9fc09.md |
 | E2a #67 fixed sha 93466aed (F1 met) | **FINAL 04:48Z** (ci 48224674614 success 19/19, journeys 48225511679 on 93466aed, Z-UX targeted re-walk 9/9 and 24/24 per language); migration: S8 after staging AFTER, workflow and main ci | (this commit) | E2A-REVIEW-c5ab6cbe.md |
 | E2a #67 frozen c5ab6cbe (the database holds the content check) | Migration read in full: ONE condition F1 (the key-correction exemption must ask koreksi_kunci_berwenang, not any non-empty flag); FINAL not given; F12-N02 condition met | (this commit) | E2A-REVIEW-c5ab6cbe.md |
 | E4b4 chapter-line rule: DESIGN RULING | (a) lift into the database, one rule asked by assign_release and the shared assign readiness read; screen asks it; no line root given to receivers; existing data not rewritten | (this commit) | E4B4-LINE-RULE-DESIGN-RULING.md |

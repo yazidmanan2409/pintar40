@@ -1,0 +1,12 @@
+# E4b2 #70 · Uji Cepat says the school's missing pass mark before the button is pressed: content review of 6de9fc09 (before the merge-conflict resolution) · Sharon, 2026-12-09 05:10Z
+
+**CONTENT MET; FINAL waits on the merged sha, its runs and the walk.** Page-only: no migration, no protected path; one commit on main d6bd0f8b with no tool trailer or session identifier; 5 files (the page, `pengajar.ts`, its test, manifest, static registration). The conflicts Bob names are in manifest.json and static.test.ts only; E4b2's own lines do not change.
+
+- **The read is the existing one and is not widened.** `batasKetuntasanAda` asks `school_pass_mark(p_institution, p_course)`, whose own authority is `reads_school_settings(p_institution)`: any active role of THAT school (a teacher included), a refusal (42501) for any other school. The institution is the page's own active context, never a user input, and the course is the chosen chapter's, taken from the class's own active assignments; so the page cannot ask about another school. The read returns `{percent: null}` for «not set», and an error or an empty answer is `null`, which leaves the button as it was, with the press as the authority (the action never uses the read).
+- **The words are the existing line** (`mengajar.cepat.tolak.ketuntasan`), moved earlier; no new word. It is drawn beside the commit button with its id and `aria-describedby`, and the commit button is disabled; the same line is drawn on the stage before, where «Lanjut» stays enabled and the line is information only (an observation for Daisy: that line has no `aria-describedby` to tie it to the button, which is right if the button is not disabled).
+- **The tests** (E4B2-A01) pin the reader's shape, the rpc it asks, the page's line, id and description, the disabled button, and that the action does not use the read; plants for the description removed and the button left enabled are each seen. It is a source-shape test; the behaviour is Z-UX's walk.
+
+## For FINAL
+1. The merged sha: the delta from main is E4b2's own files, accounted by Bob; ci success (every job) and journeys on that exact sha (RELEASE_SHA).
+2. Z-UX's walk of Uji Cepat, ID and EN at 1280/390/320: a school WITHOUT a pass mark for the chosen chapter: the line beside the commit button, the button disabled, the stage before shows the line; a school WITH one: no line, the button enabled and the press works; a reader that is a teacher (not an admin) sees the line.
+3. Daisy's PASS on the existing words in their new place. No migration, so no staging step and no S8.
