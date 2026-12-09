@@ -2680,3 +2680,17 @@ Full pace resumes on the owner's morning.
   5. The workflow diff is exactly that one line.
 - **Rejected:** a second copy of the check in the move, which would break «design once».
 - **Not changed:** every other protected-file rule stands. This approval covers no other workflow edit.
+
+### 9 Dec 05:36Z: E3b, E2a and E2b CLOSED
+
+- **E3b CLOSED** (#68, merge 3485d15a; main ci 19/19). Sharon FINAL on 34dbbf1c; Z-UX ACCEPTED 24/24 per language. Test-only, no staging step.
+- **E2a CLOSED ON STAGING** (#67, merge 4dc70b3c, pinned to 93466aed):
+  - Sharon FINAL and S8 (E2A-REVIEW-c5ab6cbe.md);
+  - Z-UX targeted re-walk ACCEPTED (9/9 probe, 24/24 per language);
+  - Daisy §2 PASS; ci 48224674614 and journeys 48225511679 green on the sha;
+  - staging workflow 48231638095 green; main ci 48231638224 19/19.
+  - **Staging AFTER:** 329 applied, latest 20270131120000; the five helpers closed to anon, authenticated, service_role and PUBLIC; content_check_state authenticated only, with its registry row; content_check_runs RLS on with no client grants; enforce_content_status carries content_check_assert and koreksi_kunci_berwenang; courses 0/0/57, unchanged.
+  - **Corrected under review:** F1 (the exemption asks koreksi_kunci_berwenang, not a non-empty flag); Daisy's three «check again» keys; the F12-N02 guard-restored assertion.
+- **E2b CLOSED as a check** (Sharon): held by the existing rule, pinned by E2A-D04 (nobody acknowledges or downgrades an ERROR, as teacher or as CAN_DRAFT+CAN_REVIEW admin; green on main before E2a). No build.
+- **For the owner's production release note:** existing APPROVED packages have no content-check run (57 on staging). After E2a, re-approving one needs the author's re-check or a send-back.
+- **E4a:** the owner conditionally approved the one-line ci.yml plant repoint (entry above).
