@@ -25,6 +25,8 @@ const tanam = (fn: string, dari: string, jadi: string) =>
 const GUARD = "public.enforce_content_status()";
 type Tanam = { fn: string; dari: string; jadi: string };
 const P_GUARD: Tanam = { fn: GUARD, dari: "perform public.content_check_assert(new.id, old.status, new.status);", jadi: "null;" };
+// Sharon's F1: the loose flag test put back (any non-empty pintar.koreksi_kunci exempts a change from the check)
+const P_LONGGAR: Tanam = { fn: GUARD, dari: "and not public.koreksi_kunci_berwenang('courses', to_jsonb(new)) then", jadi: "and coalesce(current_setting('pintar.koreksi_kunci', true), '') = '' then" };
 const P_ULANG: Tanam = { fn: "public.content_check_assert(uuid,public.content_status,public.content_status)", dari: "perform public.content_check_validate(p_course);", jadi: "null;" };
 
 const D = G("d1");
@@ -104,6 +106,22 @@ function dunia(tanaman: Tanam[]): string[] {
   ];
 }
 
+/** F1's world: a package at STRUCTURED, never checked; a session that sets the key-correction flag to a value no correction owns */
+function duniaF1(tanaman: Tanam[]): string[] {
+  return [
+    `perform pg_temp.c1_draf('d1');`,
+    `perform selftest.as_user_uid(current_setting('c1.u_guru')::uuid); if (select status from public.courses where id = ${D}) = 'INGESTED' then perform selftest.f12_advance(${D}, 'STRUCTURED'); end if; perform selftest.as_owner();`,
+    `${tulis(BERSIH)}`,
+    ...tanaman.map((t) => tanam(t.fn, t.dari, t.jadi)),
+    lakukan("guru", `select set_config('pintar.koreksi_kunci', 'sembarang', true)`),
+    langkah("f1_acak", "guru", `with u as (update public.courses set status = 'VALIDATED' where id = ${D} returning 1) select count(*) from u`),
+    lakukan("guru", `select set_config('pintar.koreksi_kunci', gen_random_uuid()::text, true)`),
+    langkah("f1_uuid", "guru", `with u as (update public.courses set status = 'VALIDATED' where id = ${D} returning 1) select count(*) from u`),
+    lakukan("guru", `select set_config('pintar.koreksi_kunci', '', true)`),
+    langkah("f1_status", null, `select status::text from public.courses where id = ${D}`),
+  ];
+}
+
 const memo = new Map<string, Record<string, string>>();
 function lari(c: Checks, repoRoot: string, kunci: string, tanaman: Tanam[]): Record<string, string> | null {
   const ada = memo.get(kunci);
@@ -179,6 +197,21 @@ export const e2aDbTests: SelfTest[] = [
       c.expect(m.b4_turun === "ok:0" && !/^ok:[1-9]/.test(m.b4_turun_admin ?? ""), `no one downgrades an ERROR through the data API: ${m.b4_turun} / ${m.b4_turun_admin}`);
       c.expect(m.b4_terbuka === m.b2_terbuka, `the open ERRORs are unchanged after every attempt: ${m.b2_terbuka} / ${m.b4_terbuka}`);
       return c.verdict("an ERROR is never acknowledged or downgraded, by the author, by a reviewer or by a person holding both capabilities; pinned (it was green on main)");
+    },
+  },
+  {
+    id: "E2A-D07",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = jalankan(c, repoRoot, duniaF1([]));
+      if (!m) return c.verdict("");
+      c.expect(ditolak(m.f1_acak, /^P0001:the content check has not been run/), `a session that sets the key-correction flag to an arbitrary value is still refused at the mark: ${m.f1_acak}`);
+      c.expect(ditolak(m.f1_uuid, /^P0001:the content check has not been run/), `a flag naming a random uuid no correction owns is still refused: ${m.f1_uuid}`);
+      c.expect(m.f1_status === "ok:STRUCTURED", `the package did not move: ${m.f1_status}`);
+      const p = jalankan(new Checks(), repoRoot, duniaF1([P_LONGGAR]));
+      c.expect(p !== null && /^ok:1$/.test(p.f1_acak ?? "") , `plant: the loose flag test put back must let the arbitrary flag through (it answered ${p?.f1_acak}): the plant was not seen`);
+      return c.verdict("the content check is exempted only on the key correction's own authority (koreksi_kunci_berwenang), never on a non-empty session setting: an arbitrary flag and a random uuid are each refused, and the plant that puts the loose test back is seen; the real correction path is held by the C1W key-correction tests in the same suite");
     },
   },
   {

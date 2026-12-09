@@ -29,9 +29,9 @@
 --         to PUBLISHED   the check run again; an open ERROR refuses (CONTENT_PUBLISH_CHECK_ERRORS)
 --       The course row is locked FOR UPDATE before the hash is read, inside the caller's transaction (no time-of-check/time-of-use).
 --   Marks that exist today (VALIDATED, IN_REVIEW, APPROVED) have no run: they count as stale at their next edge (the author runs the
---   check again; nothing is silently trusted). A change with no signed-in person (a migration, a seed, the database owner) and the
---   key-correction path (pintar.koreksi_kunci, whose content two people confirmed) are not the author's or reviewer's path and are
---   not asked. FROZEN and released content is not touched; the migration writes no data.
+--   check again; nothing is silently trusted). A change with no signed-in person (a migration, a seed, the database owner) is not
+--   asked, nor is the key-correction path, ONLY on the correction's own authority (koreksi_kunci_berwenang: a CONFIRMED correction
+--   decided by this person in this transaction, naming this course; whose content two people confirmed), never on a session setting. FROZEN and released content is not touched; the migration writes no data.
 --   The approval's re-run needs no new word for an acknowledged finding: an ERROR is never acknowledged (acknowledge_finding refuses
 --   it, and the finding columns are not writable by an author: the probe's B4 cases are green on main and pinned in E2A-D05).
 
@@ -223,9 +223,11 @@ begin
   if new.author_person_id is distinct from old.author_person_id then$o$, $n$    end if;
 
     -- E2a: the database holds the content check (content_check_assert), for a signed-in person's change of a course's status; a
-    -- change with no person (a migration, a seed, the owner) and the key-correction path are not asked
+    -- change with no person (a migration, a seed, the owner) is not asked. The key-correction path is exempt ONLY on the correction's own
+    -- authority (koreksi_kunci_berwenang: a CONFIRMED correction, decided by this person in this transaction, naming this course),
+    -- never because a session setting is non-empty (Sharon's F1 on c5ab6cbe)
     if tg_table_name = 'courses' and public.current_person_id() is not null
-       and coalesce(current_setting('pintar.koreksi_kunci', true), '') = '' then
+       and not public.koreksi_kunci_berwenang('courses', to_jsonb(new)) then
       perform public.content_check_assert(new.id, old.status, new.status);
     end if;
   end if;
