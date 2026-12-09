@@ -19,6 +19,14 @@ import { gerbang, periksaMigrasi } from "./gerbang.mjs";
 import { tulisPaket, kodeKeluar } from "./paket.mjs";
 import { APP, BAHASA, LEBAR, baca, dunia, jalan, keluar, lewatiTur, masukEmail, muatUlang, pilihBahasa } from "./lib.mjs";
 
+// Bob's conditions for the fault (06:03Z): LOCAL walk stack only; revoke and restore in ONE try/finally; the grants read back equal before and after; named «simulated read failure (local fault injection)».
+{
+  let u = null;
+  try { u = new URL(process.env.SUPABASE_DB_URL ?? ""); } catch { /* refused below */ }
+  if (!u || !["postgresql:", "postgres:"].includes(u.protocol) || !["127.0.0.1", "localhost"].includes(u.hostname) || u.port !== "54322" || u.pathname !== "/postgres" || u.search) {
+    console.error("ar-e4b3: REFUSED: the simulated read failure (a revoked grant) runs on the local walk stack only, never staging"); process.exit(3);
+  }
+}
 const EN = BAHASA === "en";
 const RAPI = (t) => (t ?? "").replace(/\s+/g, " ").trim();
 const TANAM = new Set((process.env.AUDIT_E4B3_TANAM ?? "").split(",").map((x) => x.trim()).filter(Boolean));
@@ -89,12 +97,14 @@ for (const lebar of LEBAR) {
   const modul = baca(`select m.id from public.modules m join public.courses c on c.id = m.course_id where c.title = 'Persamaan Linear Satu Variabel' order by m.ordinal limit 1`);
   const tanya = () => { try { return "OK " + execFileSync("psql", [process.env.SUPABASE_DB_URL, "-X", "-qAt", "-v", "ON_ERROR_STOP=1", "-c",
     `begin; set local role authenticated; select set_config('request.jwt.claims', '{"sub":"${ayu.auth}","role":"authenticated"}', true); select count(*) from public.quick_assessment_choices('${K8A}'::uuid, '${modul}'::uuid);`], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim().split("\n").pop(); } catch (e) { return "GALAT " + String(e.stderr ?? e.message).split("\n")[0].slice(0, 120); } };
+  const acl = () => sqlU(`select coalesce(proacl::text, 'null') from pg_proc where oid = '${FN}'::regprocedure`);
+  const aclSebelum = acl();
   let gagalOk = false;
   try {
     sqlU(`revoke execute on function ${FN} from authenticated`);
     const sebelum = tanya();
     P.nyatakan("PRE-E4B3-gagal", "database: quick_assessment_choices (grant revoked)", sebelum.startsWith("GALAT"), { ayu: sebelum });
-    await j.langkah("E4B3-B", "Ayu opens 8A with the questions read failing (a local fault)", async ({ foto, data }) => {
+    await j.langkah("E4B3-B", "SIMULATED READ FAILURE (local fault injection, not a product state): Ayu opens 8A with the questions read failing", async ({ foto, data }) => {
       await masuk("w10.guru");
       await buka(`/mengajar/${K8A}/uji-cepat`); await tampilkan(); await tanam(false);
       const s = await baca1(); data("words_gagal", s.teks.slice(0, 2500)); data("garis_gagal", s.g); data("soal_gagal", s.soal); await foto("e4b3-2-gagal");
@@ -106,6 +116,8 @@ for (const lebar of LEBAR) {
   } finally {
     sqlU(`grant execute on function ${FN} to authenticated`);
   }
+  const aclSesudah = acl();
+  P.nyatakan("PRE-E4B3-hak-sama", "database: proacl before and after the simulated read failure", aclSebelum === aclSesudah && /authenticated=X/.test(aclSesudah), { sebelum: aclSebelum, sesudah: aclSesudah });
   const sesudah = tanya();
   P.nyatakan("PRE-E4B3-pulih", "database: quick_assessment_choices (grant restored)", /^OK [1-9]/.test(sesudah), { ayu: sesudah, gagalOk });
   await j.langkah("E4B3-C", "the grant restored: 8A lists the questions again", async ({ foto, data }) => {
