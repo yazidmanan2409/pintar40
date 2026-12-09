@@ -9098,6 +9098,12 @@
       "proves": "E3a, selftest/e3a-app.test.ts over the source of the Studio package page: it asks release_move_readiness for each assignment and target, draws the refusal's existing words for the move's two codes, disables what the move would refuse, and the action does not use the read"
     },
     {
+      "id": "E3B-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E3b (check only, L-76), selftest/e3b-db.test.ts executes against the database, rolled back, through recovery_by_pin: a suspended person and a closed person, each given their right PIN, answer exactly as a wrong PIN and an unknown PINTAR ID do (WRONG, no notice, no owner, no recovery grant, one failure on the ladder) while a live person's right PIN opens; the plant that drops recovery_attempt's suspension condition is seen"
+    },
+    {
       "id": "T1-D01",
       "runner": "static",
       "requires": ["db"],
