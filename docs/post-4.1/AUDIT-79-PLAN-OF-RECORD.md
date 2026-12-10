@@ -2800,3 +2800,9 @@ Full pace resumes on the owner's morning.
   - RESTATED fixtures ACCEPTED, conditional on E3A-D01..D04 and F02-T20 green on this sha.
   - The per-lineage WHERE not taken is ACCEPTED. Non-blocking note: add a planted prefilter if releases reach the thousands.
   - FINAL waits on: ci, journeys, Z-UX walk, Daisy PASS.
+
+### 10 Dec 07:06Z — E4a UNFROZEN (Daisy §2(3) FAIL on 0d974233)
+- On a stale page, PR060 NOT_PUBLISHED and the two detail-less target refusals fell to ACTION_FAILED. That told the receiving school «Ada kendala di PINTAR», a fault that did not happen.
+- Fix: ONE detail code, RELEASE_MOVE_TARGET_UNAVAILABLE, for all three, drawn through Daisy's line (lane-daisy 779dd8d1); red test first. Sent to Sharon to confirm.
+- Z-UX adds a stale-page capture (withdrawn distribution, then press), ID+EN.
+- Second Eye pauses E4b and fixes E4a first. The staging BEFORE stays valid if main does not move.
