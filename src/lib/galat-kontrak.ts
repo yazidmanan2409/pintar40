@@ -41,12 +41,15 @@ export const KODE_GALAT = [
  * - RELEASE_MOVE_STARTED: a learner has already started the assignment, so a
  *   correction is a new assignment (INV-24);
  * - RELEASE_MOVE_NO_CYCLE_DEFINITION: the target release has no pre-test and
- *   post-test for the cycle to move with.
+ *   post-test for the cycle to move with;
+ * - RELEASE_MOVE_TARGET_UNAVAILABLE (E4a): the target can no longer be chosen for this class: not in the line, not owned or
+ *   distributed, or not published. ONE code for the three on purpose (no per-cause code: nothing to enumerate); its sqlstate is
+ *   the refusal's own (the two older ones keep theirs), so it is read by its DETAIL alone.
  * PR060's other refusal (SESSION_RELEASE_MISMATCH) and PR061's
  * (QUICK_RULES_FIXED) are not a reader's to act on: they stay ACTION_FAILED,
  * with a reference, whatever their message says.
  */
-export const KODE_PINDAH = ["RELEASE_MOVE_STARTED", "RELEASE_MOVE_NO_CYCLE_DEFINITION"] as const;
+export const KODE_PINDAH = ["RELEASE_MOVE_STARTED", "RELEASE_MOVE_NO_CYCLE_DEFINITION", "RELEASE_MOVE_TARGET_UNAVAILABLE"] as const;
 
 /**
  * D-085 M9: THE FOUR REFUSALS OF A CLASS MOVE, from Konfigurasi's «Pindah
@@ -362,6 +365,8 @@ export function kodeGalat(e: GalatDb): KodeGalat {
   if (state === "PR020" && e?.details === "STRUCTURE_PLACE_INACTIVE") return "ACTION_PLACE_INACTIVE";
   // DAISY-31: a release move's two refusals by their DETAIL; every other PR060
   // and PR061 is ACTION_FAILED before any message pattern can reword it
+  // E4a: the target's three refusals (not in the line, not owned or distributed, not published) carry ONE detail code, whatever their sqlstate
+  if (e?.details === "RELEASE_MOVE_TARGET_UNAVAILABLE") return "RELEASE_MOVE_TARGET_UNAVAILABLE";
   if (state === "PR060" && (KODE_PINDAH as readonly string[]).includes(e?.details ?? "")) return e!.details as KodePindah;
   if (state === "PR060" || state === "PR061") return "ACTION_FAILED";
   // D-088(b): no school pass mark for the lesson

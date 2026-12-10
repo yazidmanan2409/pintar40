@@ -584,7 +584,7 @@ export const d168Tests: SelfTest[] = [
       for (const [f, bagian, baris] of [["src/app/studio/definisi/page.tsx", "definisi-baris", "d.id"], ["src/app/studio/bank/page.tsx", "kesehatan", "i.id"],
         ["src/app/studio/integritas/page.tsx", "integritas", "g.id"], ["src/app/studio/paket/[course]/page.tsx", "koreksi", "a.id as string"]]) {
         const src = baca(f);
-        c.expect(src.includes(`<HasilDi q={sp} bagian="${bagian}" baris={${baris}} kalimat={banner} />`) && new RegExp(`<HasilDi q=\\{sp\\} bagian="${bagian}" kalimat=\\{banner\\} barisDiHalaman=`).test(src),
+        c.expect(src.includes(`<HasilDi q={sp} bagian="${bagian}" baris={${baris}} kalimat={banner} />`) && (bagian === "koreksi" /* RESTATED (E4a, OWN-2): the «Koreksi» list line is gone; E4A-A03 holds that none is drawn */ || new RegExp(`<HasilDi q=\\{sp\\} bagian="${bagian}" kalimat=\\{banner\\} barisDiHalaman=`).test(src)),
           `${f}: a row's action is not answered in its row`);
       }
       const kanonik = baca("src/app/studio/kanonik/page.tsx");

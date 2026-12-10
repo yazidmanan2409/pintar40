@@ -2321,7 +2321,9 @@ export const experienceTests: SelfTest[] = [
       // grants revoked from service_role; no words)
       // MOVED TO 325, AR-D2: a class figure says which test and when it was earned (20270130110000): no brand or copy
       // change in the migration (two calculators restated; the words are in hle.ts, ARD2-A07)
-      // MOVED TO 330, E4c: the certificate review says before it is pressed that the result no longer passes (20270131130000): no brand,
+      // MOVED TO 331, E4a rebuild: a receiving school is told which releases its own class may move to (20270131140000): no brand or tour; one
+      // registered read (release_move_options), words reused (no new key).
+      // (was) MOVED TO 330, E4c: the certificate review says before it is pressed that the result no longer passes (20270131130000): no brand,
       // tour or new RPC; one existing read gains a key (the words are in hle.ts, E4C-A01).
       // (was) MOVED TO 329, E2a: the database holds the content check at the mark and the approval (20270131120000): no brand or tour; one
       // screen read registered (content_check_state), the words are in hle.ts (E2A-A01).
@@ -2329,7 +2331,7 @@ export const experienceTests: SelfTest[] = [
       // (was) MOVED TO 327, KC1: a started class stays on its test when a key is corrected (20270131100000): no brand, tour or screen RPC.
       // (was) MOVED TO 326, AR-D3: a chapter figure never combines the results of more than one test (20270130120000): no brand
       // or copy change in the migration (three calculators restated; the word is in hle.ts, ARD3-A03)
-      c.expect(migrations.length === 330, `${migrations.length} migrations; the frozen baseline has 330`);
+      c.expect(migrations.length === 331, `${migrations.length} migrations; the frozen baseline has 331`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -4289,12 +4291,13 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 323, AR-D's 20270129100000 is not a tour RPC (RESTATED, AR-D).
       // MOVED TO 324, the service-account correction's 20270130100000 is not a tour RPC (RESTATED).
       // MOVED TO 325, AR-D2's 20270130110000 is not a tour RPC (RESTATED, AR-D2).
-      // MOVED TO 330, E4c's 20270131130000 is not a tour RPC (RESTATED, E4c).
+      // MOVED TO 331, the E4a rebuild's 20270131140000 is not a tour RPC (RESTATED, E4a).
+      // (was) MOVED TO 330, E4c's 20270131130000 is not a tour RPC (RESTATED, E4c).
       // (was) MOVED TO 329, E2a's 20270131120000 is not a tour RPC (RESTATED, E2a).
       // (was) MOVED TO 328, E3a's 20270131110000 is not a tour RPC (RESTATED, E3a).
       // (was) MOVED TO 327, KC1's 20270131100000 is not a tour RPC (RESTATED, KC1).
       // (was) MOVED TO 326, AR-D3's 20270130120000 is not a tour RPC (RESTATED, AR-D3).
-      c.expect(migs.length === 330, `${migs.length} migrations; the baseline has 330`);
+      c.expect(migs.length === 331, `${migs.length} migrations; the baseline has 331`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";

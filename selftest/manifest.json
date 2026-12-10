@@ -9125,6 +9125,39 @@
       "proves": "E4b2 (button #3), red first, selftest/e4b2-app.test.ts over the source of the reader (src/lib/pengajar.ts), the Uji Cepat page and the action: the page asks the database's own pass-mark read for the chosen chapter's lesson, says the existing line before the button is pressed, names it from the disabled commit button, and the action does not use the read; the plants that remove the description and leave the button enabled are each seen"
     },
     {
+      "id": "E4A-A01",
+      "runner": "static",
+      "proves": "E4a, red first, selftest/e4a-app.test.ts over the source of the Studio package page, the move action and the shared target lookup: the page asks CAN_ASSIGN_LEARNING in each assignment's own school and draws only those assignments (no form or class name of another school), and the move's context check is aimed at the assignment's school; the plants that put back the owner-school gate and the owner-school target are each seen"
+    },
+    {
+      "id": "E4A-A02",
+      "runner": "static",
+      "proves": "E4a (Daisy's §2(3)), red first, selftest/e4a-app.test.ts executes kodeGalat and kunciKode (src/lib/galat-kontrak.ts) over the three target refusals of the move (not in the line, not owned or distributed, not published), each carrying the one detail code RELEASE_MOVE_TARGET_UNAVAILABLE: mapped and drawn through Daisy's line, never ACTION_FAILED; another PR060 is still ACTION_FAILED; plants for the code out of KODE_PINDAH and the mapper's line out"
+    },
+    {
+      "id": "E4A-A03",
+      "runner": "static",
+      "proves": "E4a (Sharon's Addendum 2), red first, selftest/e4a-app.test.ts executes barisHasilTanpaFormulir (src/lib/koreksi-hasil.ts) and reads the source of Pustaka and the owner's package page: a press answered for a class whose last option has gone is answered by ONE rule on both pages, with the section's heading and that one line, for a row the page lists and no other (another school's row and a forged id draw nothing, heading included); the sentence is the page's own; plants for the heading rule dropped and the list check dropped"
+    },
+    {
+      "id": "E4A-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4a rebuild (migration 20270131140000), red first, selftest/e4a-db.test.ts executes against the database over CI-1-style C1W product calls in a two-school world, rolled back: the receiving school's admin is offered the options and the move's own codes for its own classes and only four fields, a third school's admin, a learner, the library's admin and a missing assignment get the same empty answer, the receiver still reads zero rows of the owner's courses, releases and items, and the press agrees with the read"
+    },
+    {
+      "id": "E4A-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4a rebuild, selftest/e4a-db.test.ts executes against the schema's grants and its function definitions: the read is granted to authenticated alone and registered with its capability, the one target rule reaches no client role, both pin their search_path and use no dynamic SQL, and the move, the readiness and the options all ask the one rule"
+    },
+    {
+      "id": "E4A-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4a rebuild, selftest/e4a-db.test.ts executes against the database over the same world with the read's definition replaced inside a rolled-back transaction: a read that skips its authorisation and a read that widens its candidates past the school's own and distributed releases are each seen"
+    },
+    {
       "id": "E3B-D01",
       "runner": "static",
       "requires": ["db"],
