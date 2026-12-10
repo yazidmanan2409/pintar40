@@ -2787,3 +2787,11 @@ Full pace resumes on the owner's morning.
 - The owner school's count is ONE per item with an open report, cleared at PROPOSED or DISMISSED. It is computed in the database authority, not on the page.
 - Tests red first: owner open items only; a receiver's count is unchanged by its own raise; a plant counting the receiver's reports is seen; an item reported by several schools counts once.
 - E4b1 through E7 now have their designs and words settled.
+
+### 10 Dec 06:47Z — E4a FROZEN at 0d974233 (#69)
+- 11 ahead, 0 behind main 4fc9c579; 14 files; migration 20270131140000 last (pin 331).
+- ci.yml is exactly the one owner-approved line; nothing else protected changes.
+- The PR body matches the code. Preflight PASS on this head: 1731/0, plants, redcase.
+- Staging BEFORE (read-only): 330 migrations, last 20270131130000, neither new function present, 80 ACTIVE assignments.
+- Journeys dispatched. Out to Sharon (FINAL, ci.yml check (c), the RESTATED fixtures, the WHERE observation not taken), Z-UX (walk) and Daisy (§2).
+- Second Eye starts E4b1+E4b4 from main in parallel.
