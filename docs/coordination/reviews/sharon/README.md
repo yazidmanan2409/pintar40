@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-10 07:12Z | E4a unfrozen | one detail code RELEASE_MOVE_TARGET_UNAVAILABLE for the three target refusals confirmed; older refusals keep sqlstate and message | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
 | 2026-12-10 06:55Z | E4a frozen 0d974233 | content MET; (c) red line read from CI; fixtures accepted; per-lineage WHERE accepted not taken; FINAL waits on ci, journeys, walk, Daisy | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
 | 2026-12-10 06:36Z | E7 waiting count | NO: a receiving school's reports do not add to the single waiting count; owner school counts once per item | [E7-REPORT-NOTE-AND-PAGE-RULING.md](E7-REPORT-NOTE-AND-PAGE-RULING.md) |
 | 2026-12-10 06:15Z | E7 note and page | optional own-school note accepted, closed reason required; page = /studio/tinjau with conditions | [E7-REPORT-NOTE-AND-PAGE-RULING.md](E7-REPORT-NOTE-AND-PAGE-RULING.md) |
