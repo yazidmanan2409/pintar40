@@ -2843,3 +2843,8 @@ Full pace resumes on the owner's morning.
 - Preflight PASS (1733/0, plants, redcase).
 - OWN-2 fixed on both pages: a crafted or foreign row id draws nothing.
 - Journeys dispatched. Out to Sharon (delta FINAL + D168-K4-1 restatement), Z-UX (both walks) and Daisy (§2).
+- 11:39Z Sharon: content MET on 90911d63.
+  - D168-K4-1 restatement ACCEPTED, not a loosening.
+  - definisi/bank/integritas do not share the OWN-2 hazard materially; leave them.
+  - CARRY-FORWARD (non-blocking, next change to the file): koreksi-hasil.ts's comment claims listed rows are capability-gated. That is true on the owner page but not on Pustaka (gated by the options read). Either say so, or filter by the same can().
+  - Journeys run 48534522851.
