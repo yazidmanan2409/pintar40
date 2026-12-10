@@ -8,6 +8,9 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-10 22:30Z | E5 checklist | E5 content checklist: one rule, side decided in the database, raw error carries no sender fact, reason column, transfer_actions | [E5-CONTENT-CHECKLIST.md](E5-CONTENT-CHECKLIST.md) |
+| 2026-12-10 22:30Z | E6 checklist | E6 content checklist: test-only; the dynamic lock plant, deterministic, the ending-paths table, what stays unchanged | [E6-CONTENT-CHECKLIST.md](E6-CONTENT-CHECKLIST.md) |
+| 2026-12-10 22:30Z | E7 checklist | E7 content checklist: who may raise, no oracle, closed reason + own-school note, owner counts only, /studio/tinjau section, waiting count, grants | [E7-CONTENT-CHECKLIST.md](E7-CONTENT-CHECKLIST.md) |
 | 2026-12-10 22:30Z | E4d checklist: erratum + satuHal checks | ERRATUM: distributed_releases() returns owner_name, dates and WITHDRAWN rows (my «four columns» held for satuHal's select only); checks 11-16 added | [E4D-CONTENT-CHECKLIST.md](E4D-CONTENT-CHECKLIST.md) |
 | 2026-12-10 22:25Z | E4d checklist | content checklist ready: the sweep map (pengajar.ts reads, soal-tinjauan, Studio pages, links into /studio), 10 conditions, stops | [E4D-CONTENT-CHECKLIST.md](E4D-CONTENT-CHECKLIST.md) |
 | 2026-12-10 22:20Z | Resumable preflight 8a832e89 | not yet MET: four routes to a bare PASS, four conditions (no markers under --tanpa-reset; .env* in the fingerprint; the last line names resumed steps; unit logic tested with real names) | [PREFLIGHT-RESUME-REVIEW-8a832e89.md](PREFLIGHT-RESUME-REVIEW-8a832e89.md) |
