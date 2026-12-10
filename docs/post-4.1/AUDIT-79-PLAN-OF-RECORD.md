@@ -2742,3 +2742,13 @@ Full pace resumes on the owner's morning.
 - No migration, so no staging step.
 - **Owner, before going away:** gave Second Eye a standing authorisation, in his own session, for plain merges of origin/main into ar79/* branches (no rewrite, no force-push, nothing pushed to main).
 - **Next:** E4c (pin 330, staging BEFORE/AFTER, S8), E4b3 (Daisy's option-A line), E4a (main merged, pin 331, the PR #69 description rewritten to the frozen code).
+
+### 10 Dec 03:20Z: E4c CLOSED ON STAGING
+
+- **E4c CLOSED ON STAGING** (#71, merge ddd7f029, pinned to 7f7d0b57).
+- **Acceptance:** Sharon FINAL and S8; Z-UX ACCEPTED, 21/21 per language; Daisy §2 PASS; ci 19/19 and journeys green on the sha.
+- **Staging:** workflow 48457063085 green; main ci 48457063088 19/19.
+- **Staging AFTER:** 330 applied, latest 20270131130000; tinjauan_sertifikat_antrean grants identical to BEFORE (authenticated and service_role TRUE; anon and PUBLIC FALSE); hasil_masih_lulus present and computed by sertifikat_hasil_lulus.
+- **Note:** the first merge call returned an empty body and did not merge. The state was checked before retrying, and the retry merged normally.
+- **Closed in AR-E so far:** E1, E2a, E2b, E3a, E3b, E4b2, E4c (and T1).
+- **Next:** E4b3, then E4a.
