@@ -18,6 +18,7 @@
 // bocor (the owner's name, title and a count written into the section, a form for the other school's 8A into an admin's page and into the head's and the
 // learner's: every must-not red).
 import { appendFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gerbang, periksaMigrasi } from "./gerbang.mjs";
@@ -124,7 +125,7 @@ for (const lebar of LEBAR) {
       const nama = [L.nama, ...L.murid].filter((n) => teksHalaman.includes(n));
       P.nyatakan(`E4A-${s}-bukan-lain`, "the section and the page", formLain === 0 && nama.length === 0, { form_sekolah_lain: formLain, nama_sekolah_lain: nama });
     });
-    if (!TANAM.size) await j.langkah(`E4A-${s}-tekan`, `school ${s}'s admin moves the not-started class 8C to the corrected release`, async ({ foto, data }) => {
+    if (!TANAM.size && s === "a") await j.langkah(`E4A-${s}-tekan`, `school ${s}'s admin moves the not-started class 8C to the corrected release`, async ({ foto, data }) => {
       await HALAMAN(p);
       const f = j.page.locator(`#koreksi-${S.la8c}`);
       if (await f.count() === 0) { await foto(`e4a-${s}-tanpa-form`); P.nyatakan(`E4A-${s}-tekan`, "press on 8C", false, { form_8C: 0, url: new URL(j.page.url()).pathname }); return; }
@@ -166,6 +167,30 @@ for (const lebar of LEBAR) {
       });
     }
   }
+  // Last, data-changing (Bob 07:08Z; Daisy's stale-page press): school b's admin loads the move form for 8C, the harness withdraws the distribution of the
+  // target release (the product's own withdraw call, by the platform admin), then the admin presses. Expected: the line that says the target can no longer be
+  // chosen (never the false «Ada kendala di PINTAR» / «PINTAR ran into a problem»), and the class stays where it was.
+  if (!TANAM.size) await j.langkah("E4A-basi", "school b's admin presses a move whose target release was withdrawn after the page loaded", async ({ foto, data }) => {
+    const B = SEKOLAH.b, p = "ds.b.admin";
+    const KATA_BASI = EN ? "This release can no longer be chosen for this class" : "Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini";
+    const KATA_PALSU = EN ? "PINTAR ran into a problem" : "Ada kendala di PINTAR";
+    await HALAMAN(p);
+    const f = j.page.locator(`#koreksi-${B.la8c}`);
+    if (await f.count() === 0) { P.nyatakan("E4A-basi", "stale press", false, { form_8C: 0 }); return; }
+    await f.locator("select").selectOption(R2);
+    await f.locator("input[name=alasan]").fill("Sintetis: tekan setelah terbitan ditarik (audit).");
+    const dist = baca(`select rd.id from public.release_distributions rd where rd.institution_id = '${D["ds.b.sekolah"]}' and rd.plp_release_id = '${R2}' and rd.status = 'ACTIVE' limit 1`);
+    data("distribusi_target", dist ? "ada" : "tidak ada");
+    if (dist) execFileSync("psql", [process.env.SUPABASE_DB_URL, "-X", "-qAt", "-v", "ON_ERROR_STOP=1", "-c",
+      `do $$ begin perform dunia.sebagai('pintar.admin1'); perform public.withdraw_release_distribution('${dist}'::uuid, 'Sintetis: ditarik setelah halaman dimuat (audit)'); perform dunia.sebagai(null); end $$`], { encoding: "utf8" });
+    await f.locator("button[type=submit], button:not([type])").first().click();
+    await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(2500);
+    const teks = RAPI(await j.page.locator("body").innerText());
+    const kini = baca(`select la.plp_release_id from public.learning_assignments la where la.id = '${B.la8c}'`);
+    data("words_halaman", teks.slice(0, 2500)); data("kalimat_basi", (teks.match(new RegExp(`${KATA_BASI}[^.]*\\.[^.]*\\.?`)) ?? [null])[0]);
+    await foto("e4a-b-basi");
+    P.nyatakan("E4A-basi", "the line after the stale press", !!dist && teks.includes(KATA_BASI) && !teks.includes(KATA_PALSU) && kini === R1, { ada_baris_basi: teks.includes(KATA_BASI), ada_baris_palsu: teks.includes(KATA_PALSU), kelas_masih_di_R1: kini === R1, distribusi_ditarik: !!dist });
+  });
   await j.selesai();
   merahSemua += P.merah();
 }
