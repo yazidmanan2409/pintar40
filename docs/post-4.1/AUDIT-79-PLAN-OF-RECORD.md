@@ -2817,3 +2817,10 @@ Full pace resumes on the owner's morning.
 - E4a merges today only if its fixed head is frozen and fully green by about 09:40Z. Otherwise it stays unmerged and we resume tomorrow, with no staging step half-done.
 - E4b is not resumed today. Every session saves (work pushed, restart note, nothing scheduled) by 09:45Z.
 - 08:14Z Owner amended: pause when E4a is DONE (merged, main ci, staging AFTER, S8), not at a fixed time; the time cut-offs are withdrawn. E4b is still not resumed today. Every session saves after E4a.
+
+### 10 Dec 08:51Z — E4a RE-FROZEN at e47a79f6 (#69)
+- 13 ahead, 0 behind main 4fc9c579; 16 files.
+- Against 0d974233, only the single-code fix changed: tests, manifest, galat-kontrak.ts, hle.ts, migration +6-6.
+- ci.yml is still the one approved line; migration 20270131140000 last.
+- Preflight PASS (1732/0). Staging BEFORE stands, since main is unmoved.
+- Journeys dispatched. Out to Sharon (FINAL), Z-UX (walk incl. stale page) and Daisy (§2).
