@@ -1,5 +1,5 @@
 {
-  "sumber": "ARE7-KATA.md (10 Dec 2026, revised under Sharon's rulings): the raise flow; reporter proposes no key and sees no content; the owner of distributed content sees counts and the four closed reasons only",
+  "sumber": "ARE7-KATA.md (10 Dec 2026, revised under Sharon's rulings): the raise flow; reporter proposes no key and sees no content; the owner of distributed content sees counts and the four closed reasons only; 10 Dec: the own school's review-queue section on /studio/tinjau (Sharon's E7 ruling)",
   "kunci": {
     "mengajar.kunci.lapor": [
       "Laporkan kunci keliru",
@@ -60,6 +60,34 @@
     "studio.kunci.laporan.jumlah.banyak": [
       "{n} laporan",
       "{n} reports"
+    ],
+    "studio.tinjau.laporan.judul": [
+      "Laporan kunci jawaban keliru",
+      "Wrong answer-key reports"
+    ],
+    "studio.tinjau.laporan.baris": [
+      "{pelapor} melaporkan satu soal. Alasan: {sebab}",
+      "{pelapor} reported a question. Reason: {sebab}"
+    ],
+    "studio.tinjau.laporan.catatan": [
+      "Catatan: {catatan}",
+      "Note: {catatan}"
+    ],
+    "studio.tinjau.laporan.buka": [
+      "Buka soal",
+      "Open the question"
+    ],
+    "studio.tinjau.laporan.arti.pemilik": [
+      "Anda yang memutuskan apakah kunci soal diperbaiki. Melapor tidak mengubah kunci.",
+      "You decide whether the question's key is corrected. A report does not change the key."
+    ],
+    "studio.tinjau.laporan.arti.penerima": [
+      "Kunci materi ini hanya dapat diperbaiki oleh pemilik materi. Laporan ini sampai kepadanya sebagai hitungan, tanpa nama dan tanpa catatan.",
+      "Only the material's owner can correct its key. This report reaches the owner as a count, with no name and no note."
+    ],
+    "studio.tinjau.laporan.kosong": [
+      "Belum ada laporan kunci jawaban.",
+      "No answer-key reports yet."
     ]
   }
 }

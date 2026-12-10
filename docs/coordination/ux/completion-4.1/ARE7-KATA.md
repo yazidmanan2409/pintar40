@@ -1,6 +1,6 @@
 # E7: words for raising a wrong key to the admin (Daisy; first 7 Dec, REVISED 10 Dec 2026 under Sharon's rulings)
 
-**For:** Second Eye (build), Bob copied. Status: words READY for the form, the report's states and the owner's counts; ONE surface still to be named (see Open). C-8 / L-71: the teacher and the Kepala departemen can raise; only the Admin sekolah decides. Words: «Admin sekolah», «Guru», «Kepala departemen» as in `config.roles.lingkup_arti`. Check: `alat/are7-harapan.json` (15 keys), BELUM 15 on main.
+**For:** Second Eye (build), Bob copied. Status: words READY for the form, the report's states and the owner's counts; ONE surface still to be named (see Open). C-8 / L-71: the teacher and the Kepala departemen can raise; only the Admin sekolah decides. Words: «Admin sekolah», «Guru», «Kepala departemen» as in `config.roles.lingkup_arti`. Check: `alat/are7-harapan.json` (22 keys), BELUM 22 on main.
 
 ## What changed from the 7 Dec proposal
 - **The reporter proposes no key and sees no content.** The form names the question only by its place in the chapter (the build's reading), never its text or options, and `…lapor.arti` says so in one line («tidak mengusulkan kunci lain»).
@@ -29,3 +29,19 @@
 **Reused unchanged:** the label «Alasan» uses `studio.kunci.alasan`; the Admin's decision uses the existing «Perbaiki kunci jawaban» steps.
 **Rules:** (1) «Laporkan kunci keliru» is the finding's own phrase (J7-5). (2) After sending, the reporter sees `terkirim` once, then `menunggu` until the Admin decides; no «dikoreksi» claim before the Admin acts. (3) Reporting never changes the key and never shows a figure. (4) Not a second correction flow.
 **Open (one):** the surface where the OWN school's Admin sees a report with its reporter and the free note (counted in AR-D's one «waiting» count): tell me the page and I word that line; nothing ships unworded. Any code the report RPC raises beyond not-allowed needs a true-cause line from me before it ships.
+
+## The own school's section on /studio/tinjau (10 Dec; Sharon's E7 ruling: the optional note is accepted, the closed reason is REQUIRED)
+
+Its own section in the admin's one review queue, working for the owner school's admin AND for a receiving school's admin. The two differ in what the admin may do, so the line under the heading differs (one key each; the build picks by who owns the material); nothing else differs. {sebab} is one of the four closed labels (`mengajar.kunci.lapor.sebab.*`), and the note line is drawn only when a note was written.
+
+| Key | ID | EN |
+|---|---|---|
+| `studio.tinjau.laporan.judul` | Laporan kunci jawaban keliru | Wrong answer-key reports |
+| `studio.tinjau.laporan.baris` | {pelapor} melaporkan satu soal. Alasan: {sebab} | {pelapor} reported a question. Reason: {sebab} |
+| `studio.tinjau.laporan.catatan` | Catatan: {catatan} | Note: {catatan} |
+| `studio.tinjau.laporan.buka` | Buka soal | Open the question |
+| `studio.tinjau.laporan.arti.pemilik` | Anda yang memutuskan apakah kunci soal diperbaiki. Melapor tidak mengubah kunci. | You decide whether the question's key is corrected. A report does not change the key. |
+| `studio.tinjau.laporan.arti.penerima` | Kunci materi ini hanya dapat diperbaiki oleh pemilik materi. Laporan ini sampai kepadanya sebagai hitungan, tanpa nama dan tanpa catatan. | Only the material's owner can correct its key. This report reaches the owner as a count, with no name and no note. |
+| `studio.tinjau.laporan.kosong` | Belum ada laporan kunci jawaban. | No answer-key reports yet. |
+
+**Rules:** (1) The receiving school's admin sees the reporter and the note (their own school's teachers) and is told plainly that the key is not theirs to correct and what reaches the owner (a count only, no name, no note). No «Buka soal» for them: the owner's question is not theirs to open. (2) The empty state says «yet», true for both. (3) **For Bob and Sharon, not words:** the receiving school's reports should NOT add to AR-D's «waiting» count, because nothing waits on that admin; only the owner school's admin has a decision to make. If you rule they count, `…arti.penerima` must then say what the admin is waiting for, and I reword.
