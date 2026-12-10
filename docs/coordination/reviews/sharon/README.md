@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-10 04:58Z | E4a head-of-department ruling | (A): the head may move a class per the capability matrix; walk condition amended | [E4A-HEAD-OF-DEPARTMENT-RULING.md](E4A-HEAD-OF-DEPARTMENT-RULING.md) |
 | 2026-12-10 04:50Z | E4b3 evidence | ci, journeys and Z-UX walk met on 8674da32; FINAL waits on Daisy only | [E4C-E4B3-E2B-REVIEW.md](E4C-E4B3-E2B-REVIEW.md) |
 | 2026-12-10 04:00Z | E4b3 freeze check | content MET on 8674da32; retro +1 line is the declared exception; FINAL waits on ci, journeys, Daisy, Z-UX | [E4C-E4B3-E2B-REVIEW.md](E4C-E4B3-E2B-REVIEW.md) |
 | 2026-12-10 03:20Z | E4c S8 | CLOSED ON STAGING at merge ddd7f029; staging workflow 48457063085 success; AFTER matches; main ci 48457063088 success 19/19 | [E4C-E4B3-E2B-REVIEW.md](E4C-E4B3-E2B-REVIEW.md) |
