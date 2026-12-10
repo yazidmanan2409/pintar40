@@ -34,7 +34,7 @@ const sql = (q) => execFileSync("psql", [process.env.SUPABASE_DB_URL, "-X", "-qA
 let D;
 let merahSemua = 0;
 for (const lebar of LEBAR) {
-  muat("dua-sekolah", "dua-sekolah-koreksi", "dua-sekolah-kelas-c", "kelas-sendiri-koreksi");
+  muat("dua-sekolah", "jeda", "dua-sekolah-koreksi", "dua-sekolah-kelas-c", "kelas-sendiri-koreksi");
   D = dunia();
   const J = (k) => (typeof D[k] === "string" && D[k].startsWith("{") ? JSON.parse(D[k]) : D[k]);
   const id = (k) => String(D[k]).replace(/"/g, "");
@@ -95,7 +95,8 @@ for (const lebar of LEBAR) {
     const kini = baca(`select plp_release_id from public.learning_assignments where id = '${LA}'`);
     data("url_penuh", j.page.url().replace(APP, "")); data("words_bagian", b.slice(0, 1500)); data("words_halaman", t.slice(0, 2500)); await foto("own-basi");
     P.nyatakan("OWN-3-garis", "the line after the stale press", b.includes(JUDUL) && b.includes(BARIS) && !t.includes(KATA_PALSU) && kini === R1, { judul_di_bagian: b.includes(JUDUL), garis_lengkap_di_bagian: b.includes(BARIS), ada_baris_palsu: t.includes(KATA_PALSU), kelas_di_R1: kini === R1 });
-    const tanpa = (x) => RAPI(x.split(BARIS).join(" ").split(JUDUL).join(" "));
+    const LEAD = EN ? "Not saved." : "Belum tersimpan."; // studio.hasil.gagal: the outcome's lead goes on a reload with its heading and line
+    const tanpa = (x) => RAPI(x.split(BARIS).join(" ").split(JUDUL).join(" ").split(LEAD).join(" "));
     const sebelum = tanpa(t);
     await j.page.goto(`${APP}${JALUR}`); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1500);
     const tm = await teksBody(), kiniMuat = baca(`select plp_release_id from public.learning_assignments where id = '${LA}'`);

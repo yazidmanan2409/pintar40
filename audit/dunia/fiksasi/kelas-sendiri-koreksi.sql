@@ -11,7 +11,6 @@ begin
   perform dunia.jaga();
   perform dunia.sebagai('w14.admin');
   kk := public.ajukan_koreksi_kunci(soal, array['B'], 'Sintetis: kunci soal ini dikoreksi (dunia audit, kelas sendiri).');
-  perform pg_sleep(61);
   perform dunia.sebagai('w14.kaprodi');
   t := public.tegaskan_koreksi_kunci((kk ->> 'koreksi')::uuid);
   perform dunia.sebagai(null);

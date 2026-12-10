@@ -41,7 +41,7 @@ const lain = (s) => (s === "a" ? "b" : "a");
 let merahSemua = 0;
 let D;
 for (const lebar of LEBAR) {
-  if (!process.env.AUDIT_E4A_TANPA_MUAT) muat("dua-sekolah", "dua-sekolah-koreksi", "dua-sekolah-kelas-c");
+  if (!process.env.AUDIT_E4A_TANPA_MUAT) muat("dua-sekolah", "jeda", "dua-sekolah-koreksi", "dua-sekolah-kelas-c");
   D = dunia();
   const J = (k) => (typeof D[k] === "string" && D[k].startsWith("{") ? JSON.parse(D[k]) : D[k]);
   const bab = J("ds.bab");
@@ -200,12 +200,14 @@ for (const lebar of LEBAR) {
     data("url_penuh", j.page.url().replace(APP, "")); data("words_halaman", teks.slice(0, 2500)); data("kalimat_basi", (teks.match(new RegExp(`${KATA_BASI}[^.]*\\.[^.]*\\.?`)) ?? [null])[0]);
     await foto("e4a-b-basi");
     // after a RELOAD (the same address without the outcome, as the person would): the line is gone and nothing else changed
-    const tanpaGaris = (t) => RAPI(t.split(BARIS_LENGKAP).join(" ").split(JUDUL).join(" "));
+    // the outcome is the lead «Belum tersimpan.» / «Not saved.» (studio.hasil.gagal), the heading and the line: all three go on a reload
+    const LEAD = EN ? "Not saved." : "Belum tersimpan.";
+    const tanpaGaris = (t) => RAPI(t.split(BARIS_LENGKAP).join(" ").split(JUDUL).join(" ").split(LEAD).join(" "));
     const sebelum = tanpaGaris(teks);
     await j.page.goto(`${APP}/studio/kanonik`); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1500);
     const teksMuat = RAPI(await j.page.locator("body").innerText());
     const kiniMuat = baca(`select la.plp_release_id from public.learning_assignments la where la.id = '${B.la8c}'`);
-    data("setelah_muat_ulang", { garis_hilang: !teksMuat.includes(KATA_BASI), sisanya_sama: tanpaGaris(teksMuat) === sebelum, kelas_di_R1: kiniMuat === R1 });
+    data("teks_sebelum_tanpa_garis", sebelum.slice(0, 1500)); data("teks_setelah_muat_ulang", tanpaGaris(teksMuat).slice(0, 1500)); data("setelah_muat_ulang", { garis_hilang: !teksMuat.includes(KATA_BASI), sisanya_sama: tanpaGaris(teksMuat) === sebelum, kelas_di_R1: kiniMuat === R1 });
     await foto("e4a-b-basi-muat-ulang");
     P.nyatakan("E4A-basi-muat-ulang", "after a reload", !teksMuat.includes(KATA_BASI) && tanpaGaris(teksMuat) === sebelum && kiniMuat === R1, { garis_hilang: !teksMuat.includes(KATA_BASI), sisanya_sama: tanpaGaris(teksMuat) === sebelum, kelas_di_R1: kiniMuat === R1 });
     P.nyatakan("E4A-basi", "the line after the stale press", !!dist && teks.includes(KATA_BASI) && garisLengkap && garisDiBagian && judulDiBagian && !teks.includes(KATA_PALSU) && kini === R1, { judul_dan_garis_di_bagian: [judulDiBagian, garisDiBagian], form_8C_tersisa: formAda, ada_baris_basi: teks.includes(KATA_BASI), ada_baris_palsu: teks.includes(KATA_PALSU), kelas_masih_di_R1: kini === R1, distribusi_ditarik: !!dist });

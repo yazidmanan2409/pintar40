@@ -19,8 +19,6 @@ begin
   select o.label into kunci_baru from public.item_options o where o.item_id = item and not o.is_correct order by o.label limit 1;
   perform dunia.sebagai('kanon.admin');
   kk := public.ajukan_koreksi_kunci(item, array[kunci_baru], 'Sintetis: kunci soal ini dikoreksi (dunia audit, dua sekolah).');
-  -- Daisy's note (10 Dec): the corrected release is stamped at least a minute after the original, so the stamps of the two read differently
-  perform pg_sleep(61);
   perform dunia.sebagai('kanon.kaprodi');
   t := public.tegaskan_koreksi_kunci((kk ->> 'koreksi')::uuid);
   perform dunia.sebagai(null);
