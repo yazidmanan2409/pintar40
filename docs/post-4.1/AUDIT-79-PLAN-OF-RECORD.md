@@ -2771,3 +2771,12 @@ Full pace resumes on the owner's morning.
   - a different class or line root is not blocked;
   - a lock-removal plant goes red;
   - the lock is taken in the single assignment-writing function.
+
+### 10 Dec 06:19Z — Daisy words ready; Sharon E7 ruling (record: E7-REPORT-NOTE-AND-PAGE-RULING.md on her branch)
+- Daisy: words for E4b1, E4b4, E5 and E7 on lane-daisy b40c8a5c (docs/coordination/ux/completion-4.1/), checked by periksa-kata.
+- E7:
+  - The closed reason (four codes) is REQUIRED, and the optional note is 0-300 characters; both are enforced by database checks.
+  - The note is stored only in the institution-scoped report row. The owner sees the item, a count and the four codes with counts, nothing more.
+  - Plants: a read leaking the note or the reporting school; a name surviving anonymisation.
+- The own-school admin page is /studio/tinjau, as its own section, fed by an authorise-first read scoped to the admin's institution. It must not read through the nine content tables, and must work for a receiving school's admin.
+- Z-UX walks it as receiving admin, owner's admin, teacher and head of department (none), ID+EN at 1280/390/320. If a receiving admin cannot reach /studio/tinjau, E7 returns to Sharon; no silent move.
