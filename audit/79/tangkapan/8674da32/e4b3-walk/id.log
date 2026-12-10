@@ -1,0 +1,11 @@
+SAMPAI       ar-e4b3 1280 E4B3-A Ayu: a class with no chapter (8C), and a healthy class (8A)
+SAMPAI       ar-e4b3 1280 E4B3-B SIMULATED READ FAILURE (local fault injection, not a product state): Ayu opens 8A with the questions read failing
+SAMPAI       ar-e4b3 1280 E4B3-C the grant restored: 8A lists the questions again
+SAMPAI       ar-e4b3 390 E4B3-A Ayu: a class with no chapter (8C), and a healthy class (8A)
+SAMPAI       ar-e4b3 390 E4B3-B SIMULATED READ FAILURE (local fault injection, not a product state): Ayu opens 8A with the questions read failing
+SAMPAI       ar-e4b3 390 E4B3-C the grant restored: 8A lists the questions again
+SAMPAI       ar-e4b3 320 E4B3-A Ayu: a class with no chapter (8C), and a healthy class (8A)
+SAMPAI       ar-e4b3 320 E4B3-B SIMULATED READ FAILURE (local fault injection, not a product state): Ayu opens 8A with the questions read failing
+SAMPAI       ar-e4b3 320 E4B3-C the grant restored: 8A lists the questions again
+ar-e4b3: 0 red assertion(s)
+E4b3 walk: ACCEPTED

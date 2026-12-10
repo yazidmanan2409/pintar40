@@ -1,0 +1,89 @@
+{
+  "perjalanan": "ar-e4b3",
+  "nama": "AR-E E4b3 · a failed list of questions is not «no questions»; the way on for a class with no chapter",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC di sekolah dunia (sintetis)",
+    "keadaan: distribusi bab kanonik ditarik dari sekolah A (sintetis)"
+  ],
+  "mulai": "2026-12-10T04:05:44.838Z",
+  "langkah": [
+    {
+      "id": "E4B3-A",
+      "judul": "Ayu: a class with no chapter (8C), and a healthy class (8A)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4b3-1-kosong",
+        "02-e4b3-3-sehat-ayu"
+      ],
+      "amatan": [],
+      "data": {
+        "words_8C": "← 8C SMP Sintetis Cendekia / 8C / TA 2026/2027 ATUR TINJAU SEDIAKAN UJI CEPAT · 8C Uji Cepat Beberapa soal untuk mengecek pemahaman hari ini. Hasilnya dinilai seperti asesmen lain dan menjadi bagian dari bukti pembelajaran kelas ini. Belum ada bab yang disediakan untuk kelas ini, jadi belum ada soal yang bisa diambil. Bab muncul di sini bila sudah disediakan untuk kelas ini di «Siapkan» dan isinya masih tersedia bagi sekolah Anda. Jika bab yang tadinya ada tidak muncul lagi, tanyakan kepada admin sekolah Anda. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_8C": {
+          "kosong": true,
+          "jalan": true,
+          "gagal": false,
+          "soalKosong": false
+        },
+        "garis_8A": {
+          "kosong": false,
+          "jalan": false,
+          "gagal": false,
+          "soalKosong": false
+        },
+        "soal_8A": 12
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 9740
+    },
+    {
+      "id": "E4B3-B",
+      "judul": "SIMULATED READ FAILURE (local fault injection, not a product state): Ayu opens 8A with the questions read failing",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e4b3-2-gagal"
+      ],
+      "amatan": [],
+      "data": {
+        "words_gagal": "← 8A SMP Sintetis Cendekia / 8A / TA 2026/2027 ATUR TINJAU SEDIAKAN UJI CEPAT · 8A Uji Cepat Beberapa soal untuk mengecek pemahaman hari ini. Hasilnya dinilai seperti asesmen lain dan menjadi bagian dari bukti pembelajaran kelas ini. BAB Persamaan Linear Satu Variabel Statistika Dasar Soal diambil dari terbitan yang sudah diterbitkan sekolah untuk bab ini. Tampilkan soal bab ini PILIH SOAL Centang soal yang ingin diberikan. Semua murid mendapat soal yang sama, dengan urutan yang diacak untuk masing-masing. Daftar soal belum bisa dimuat. Muat ulang halaman, lalu coba lagi. Antara 3 dan 20 soal. JENDELA 10 menit 15 menit 30 menit Berhitung sejak disediakan. Tiap murid mendapat satu kesempatan. UNTUK 8A (dipilih) · 6 murid terdaftar hari ini Lanjut ke tinjauan Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_gagal": {
+          "kosong": false,
+          "jalan": false,
+          "gagal": true,
+          "soalKosong": false
+        },
+        "soal_gagal": 0
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 7081
+    },
+    {
+      "id": "E4B3-C",
+      "judul": "the grant restored: 8A lists the questions again",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e4b3-4-pulih"
+      ],
+      "amatan": [],
+      "data": {
+        "garis_pulih": {
+          "kosong": false,
+          "jalan": false,
+          "gagal": false,
+          "soalKosong": false
+        },
+        "soal_pulih": 12
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 7193
+    }
+  ],
+  "selesai": "2026-12-10T04:06:09.179Z",
+  "sampai_akhir": true
+}

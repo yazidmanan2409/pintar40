@@ -1,0 +1,29 @@
+EVIDENCE PACKAGE · AR-E E4b3 walk
+Run validity: ACCEPTED
+Product commit: 8674da3217b245a42e773ce3cb9d61d0a38e9254 (siap.sh --app READY: siap: disk ok (47.0G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131130000); siap: app ok (pid 5329 from /home/user/ard2, stamped 8674da3217b2); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-e4b3-full-en); READY; last migration after load 20270131130000)
+Script commit: 1d58b1d89d5ee47bacaf5d904ad1aef7b18273df
+Run: 2026-12-10T04:07:29.576Z to 2026-12-10T04:11:43.993Z. Chromium, EN.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/e4b3: 8674da3217b245a42e773ce3cb9d61d0a38e9254 at the start (2026-12-10T04:07:30.747Z), 8674da3217b245a42e773ce3cb9d61d0a38e9254 at the end (2026-12-10T04:11:43.568Z); asked 8674da3217b245a42e773ce3cb9d61d0a38e9254: SAME
+Steps: 9 REACHED, 0 STOPPED. Assertions: 30 HIJAU, 0 MERAH (3 file(s) ar-e4b3.jsonl).
+Visible text: 6 words_* record(s) in langkah.json. Screens: 12 PNG(s).
+Stated limit: the failed read is a LOCAL FAULT INJECTION, not a product state: the questions function's execute grant is revoked from the signed-in role for one step and restored (PRE-E4B3-pulih and E4B3-4-pulih show it is); no product state gives a listed chapter a failing read; «a chapter with no questions» (the truthful empty line) is not walked: no chapter in the world has an empty question bank; the failure the page shows is the same whatever the cause of the failed read (the page only knows the read failed)
+Files:
+  ar-e4b3/standar-en-1280/ar-e4b3.jsonl
+  ar-e4b3/standar-en-320/ar-e4b3.jsonl
+  ar-e4b3/standar-en-390/ar-e4b3.jsonl
+  ar-e4b3/standar-en-1280/langkah.json
+  ar-e4b3/standar-en-320/langkah.json
+  ar-e4b3/standar-en-390/langkah.json
+  ar-e4b3/standar-en-1280/01-e4b3-1-kosong.png
+  ar-e4b3/standar-en-1280/02-e4b3-3-sehat-ayu.png
+  ar-e4b3/standar-en-1280/03-e4b3-2-gagal.png
+  ar-e4b3/standar-en-1280/04-e4b3-4-pulih.png
+  ar-e4b3/standar-en-320/01-e4b3-1-kosong.png
+  ar-e4b3/standar-en-320/02-e4b3-3-sehat-ayu.png
+  ar-e4b3/standar-en-320/03-e4b3-2-gagal.png
+  ar-e4b3/standar-en-320/04-e4b3-4-pulih.png
+  ar-e4b3/standar-en-390/01-e4b3-1-kosong.png
+  ar-e4b3/standar-en-390/02-e4b3-3-sehat-ayu.png
+  ar-e4b3/standar-en-390/03-e4b3-2-gagal.png
+  ar-e4b3/standar-en-390/04-e4b3-4-pulih.png

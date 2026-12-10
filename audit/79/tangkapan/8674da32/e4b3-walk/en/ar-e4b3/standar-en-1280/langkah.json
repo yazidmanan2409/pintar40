@@ -1,0 +1,89 @@
+{
+  "perjalanan": "ar-e4b3",
+  "nama": "AR-E E4b3 · a failed list of questions is not «no questions»; the way on for a class with no chapter",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC di sekolah dunia (sintetis)",
+    "keadaan: distribusi bab kanonik ditarik dari sekolah A (sintetis)"
+  ],
+  "mulai": "2026-12-10T04:08:29.440Z",
+  "langkah": [
+    {
+      "id": "E4B3-A",
+      "judul": "Ayu: a class with no chapter (8C), and a healthy class (8A)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4b3-1-kosong",
+        "02-e4b3-3-sehat-ayu"
+      ],
+      "amatan": [],
+      "data": {
+        "words_8C": "← 8C SMP Sintetis Cendekia / 8C / TA 2026/2027 CONFIGURE REVIEW MAKE AVAILABLE QUICK ASSESSMENT · 8C Quick Assessment A few items to check today's understanding. The result is scored like any other assessment and becomes part of this class's learning evidence. No chapter has been made available to this class yet, so there are no items to draw from. A chapter appears here when it has been made available to this class in «Prepare» and its content is still available to your school. If a chapter that was here no longer appears, ask your school admin. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_8C": {
+          "kosong": true,
+          "jalan": true,
+          "gagal": false,
+          "soalKosong": false
+        },
+        "garis_8A": {
+          "kosong": false,
+          "jalan": false,
+          "gagal": false,
+          "soalKosong": false
+        },
+        "soal_8A": 12
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 10932
+    },
+    {
+      "id": "E4B3-B",
+      "judul": "SIMULATED READ FAILURE (local fault injection, not a product state): Ayu opens 8A with the questions read failing",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e4b3-2-gagal"
+      ],
+      "amatan": [],
+      "data": {
+        "words_gagal": "← 8A SMP Sintetis Cendekia / 8A / TA 2026/2027 CONFIGURE REVIEW MAKE AVAILABLE QUICK ASSESSMENT · 8A Quick Assessment A few items to check today's understanding. The result is scored like any other assessment and becomes part of this class's learning evidence. CHAPTER Persamaan Linear Satu Variabel Statistika Dasar Items come from the release the school has published for this chapter. Show this chapter's questions CHOOSE THE QUESTIONS Tick the questions to give. Every student gets the same questions, each in their own shuffled order. The list of questions could not be loaded. Reload the page and try again. Between 3 and 20 items. WINDOW 10 min 15 min 30 min Counted from the moment it is made available. Each student gets one attempt. FOR 8A (selected) · 6 students enrolled today Continue to review Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "garis_gagal": {
+          "kosong": false,
+          "jalan": false,
+          "gagal": true,
+          "soalKosong": false
+        },
+        "soal_gagal": 0
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 8055
+    },
+    {
+      "id": "E4B3-C",
+      "judul": "the grant restored: 8A lists the questions again",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e4b3-4-pulih"
+      ],
+      "amatan": [],
+      "data": {
+        "garis_pulih": {
+          "kosong": false,
+          "jalan": false,
+          "gagal": false,
+          "soalKosong": false
+        },
+        "soal_pulih": 12
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 8381
+    }
+  ],
+  "selesai": "2026-12-10T04:08:57.149Z",
+  "sampai_akhir": true
+}

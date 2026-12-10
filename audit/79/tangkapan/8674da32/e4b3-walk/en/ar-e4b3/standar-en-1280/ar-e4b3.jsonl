@@ -1,0 +1,10 @@
+{"id":"E4B3-1-kosong","titik":"/mengajar/{8C}/uji-cepat","hasil":"HIJAU","garis":{"kosong":true,"jalan":true,"gagal":false,"soalKosong":false},"waktu":"2026-12-10T04:08:35.730Z"}
+{"id":"L-E4B3-1","titik":"/mengajar/709459ca-fed5-4f2d-bc79-ffbaca6f2ead/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-10T04:08:35.732Z"}
+{"id":"E4B3-3-sehat-ayu","titik":"/mengajar/{8A}/uji-cepat","hasil":"HIJAU","soal":12,"garis":{"kosong":false,"jalan":false,"gagal":false,"soalKosong":false},"waktu":"2026-12-10T04:08:40.003Z"}
+{"id":"L-E4B3-3","titik":"/mengajar/bceb4b8c-9e26-40d0-a85d-3a4a2594c433/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-10T04:08:40.006Z"}
+{"id":"PRE-E4B3-gagal","titik":"database: quick_assessment_choices (grant revoked)","hasil":"HIJAU","ayu":"GALAT ERROR:  permission denied for function quick_assessment_choices","waktu":"2026-12-10T04:08:40.557Z"}
+{"id":"E4B3-2-gagal","titik":"/mengajar/{8A}/uji-cepat","hasil":"HIJAU","garis":{"kosong":false,"jalan":false,"gagal":true,"soalKosong":false},"soal":0,"waktu":"2026-12-10T04:08:48.285Z"}
+{"id":"L-E4B3-2","titik":"/mengajar/bceb4b8c-9e26-40d0-a85d-3a4a2594c433/uji-cepat","hasil":"HIJAU","viewport":1280,"dokumen":1280,"waktu":"2026-12-10T04:08:48.288Z"}
+{"id":"PRE-E4B3-hak-sama","titik":"database: proacl before and after the simulated read failure","hasil":"HIJAU","sebelum":"{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}","sesudah":"{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}","waktu":"2026-12-10T04:08:48.716Z"}
+{"id":"PRE-E4B3-pulih","titik":"database: quick_assessment_choices (grant restored)","hasil":"HIJAU","ayu":"OK 12","gagalOk":true,"waktu":"2026-12-10T04:08:48.768Z"}
+{"id":"E4B3-4-pulih","titik":"/mengajar/{8A}/uji-cepat","hasil":"HIJAU","soal":12,"garis":{"kosong":false,"jalan":false,"gagal":false,"soalKosong":false},"waktu":"2026-12-10T04:08:56.783Z"}

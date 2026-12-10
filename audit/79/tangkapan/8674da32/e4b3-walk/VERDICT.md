@@ -1,0 +1,12 @@
+# E4b3 walk (Uji Cepat: a failed list is not «no questions»; the way on for a class with no chapter) — frozen 8674da3217b245a42e773ce3cb9d61d0a38e9254 (ar79/e4b3, PR #72), ID and EN at 1280/390/320: ACCEPTED on own assertions
+
+Remote head SAME and «siap: digests ok» in all packages (Product commit 8674da32). ar-e4b3.mjs: 30 of 30 green in ID and 30 of 30 in EN. Red first on main 4dc70b3c: no way-on line for the class with no chapter; with a failed read main said «Bab ini belum punya soal…» though 12 exist.
+Reader: Ayu (w10.guru), EDUCATOR only.
+(1) Class 8C, no chapter: «Belum ada bab yang disediakan untuk kelas ini, jadi belum ada soal yang bisa diambil.» AND the way-on line (Daisy's option A) «Bab muncul di sini bila sudah disediakan untuk kelas ini di «Siapkan» dan isinya masih tersedia bagi sekolah Anda. Jika bab yang tadinya ada tidak muncul lagi, tanyakan kepada admin sekolah Anda.»
+    EN «No chapter has been made available to this class yet, so there are no items to draw from.» + «A chapter appears here when it has been made available to this class in «Prepare» and its content is still available to your school. If a chapter that was here no longer appears, ask your school admin.»
+(2) Healthy class 8A (12 questions): none of the three lines.
+(3) SIMULATED READ FAILURE (local fault injection, not a product state): the list read (quick_assessment_choices) is made to refuse for Ayu by revoking execute from authenticated, restored in a single try/finally; local only (the script refuses any database but 127.0.0.1:54322). While it fails the page says «Daftar soal belum bisa dimuat. Muat ulang halaman, lalu coba lagi.» (EN «The list of questions could not be loaded. Reload the page and try again.») and NOT «Bab ini belum punya soal…».
+    PRE-E4B3-gagal green (the database itself refused Ayu), PRE-E4B3-hak-sama green (the full ACL read back before and after is equal: {postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}), PRE-E4B3-pulih and E4B3-4-pulih green (after restore the page lists the questions again). ACL read again after the walk: unchanged.
+No sideways scroll at 1280/390/320. Plant «hapus» (way-on line and failure line removed, 1280 ID): E4B3-1-kosong and E4B3-2-gagal turn red; the rest stay green.
+Words per width and language: langkah.json with screenshots.
+Limits: the failure is simulated by revoking a permission, not a natural fault; the walk proves the page's behaviour when the read is refused, not that a real fault cannot occur elsewhere.
