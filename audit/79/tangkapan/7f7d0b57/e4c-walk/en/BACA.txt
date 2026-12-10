@@ -1,0 +1,23 @@
+EVIDENCE PACKAGE · AR-E E4c walk
+Run validity: ACCEPTED
+Product commit: 7f7d0b57b18fafb0a1799b7df58599220668344d (siap.sh --app READY: siap: disk ok (47.0G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131130000); siap: app ok (pid 5127 from /home/user/ard2, stamped 7f7d0b57b18f); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-e4c-full-en); READY; last migration after load 20270131130000)
+Script commit: d42371f0a9a3a3213c4ba352a08b75d7b1adc8eb
+Run: 2026-12-10T01:42:47.926Z to 2026-12-10T01:46:08.437Z. Chromium, EN.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/e4c: 7f7d0b57b18fafb0a1799b7df58599220668344d at the start (2026-12-10T01:42:48.966Z), 7f7d0b57b18fafb0a1799b7df58599220668344d at the end (2026-12-10T01:46:08.123Z); asked 7f7d0b57b18fafb0a1799b7df58599220668344d: SAME
+Steps: 3 REACHED, 0 STOPPED. Assertions: 21 HIJAU, 0 MERAH (3 file(s) ar-e4c.jsonl).
+Visible text: 3 words_* record(s) in langkah.json. Screens: 6 PNG(s).
+Stated limit: the correction is made by the product's own calls as SQL (ajukan_koreksi_kunci, tegaskan_koreksi_kunci), where J7 walks it through the screens; the reviews it opens are the product's; «Cabut» is read as present and enabled; pressing it (a revocation) is not walked here (J7 L4 does); the reader is the school admin; the head of department's access to this page is not judged here
+Files:
+  ar-e4c/standar-en-1280/ar-e4c.jsonl
+  ar-e4c/standar-en-320/ar-e4c.jsonl
+  ar-e4c/standar-en-390/ar-e4c.jsonl
+  ar-e4c/standar-en-1280/langkah.json
+  ar-e4c/standar-en-320/langkah.json
+  ar-e4c/standar-en-390/langkah.json
+  ar-e4c/standar-en-1280/01-e4c-tinjauan.png
+  ar-e4c/standar-en-1280/02-e4c-ratih-dikonfirmasi.png
+  ar-e4c/standar-en-320/01-e4c-tinjauan.png
+  ar-e4c/standar-en-320/02-e4c-ratih-dikonfirmasi.png
+  ar-e4c/standar-en-390/01-e4c-tinjauan.png
+  ar-e4c/standar-en-390/02-e4c-ratih-dikonfirmasi.png

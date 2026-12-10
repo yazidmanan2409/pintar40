@@ -1,0 +1,7 @@
+{"id":"PRE-E4C","titik":"database: sertifikat_hasil_lulus","hasil":"HIJAU","ulasan_ratih":"cf86228b-94cc-4bab-865a-9496ecf39735","ulasan_citra":"50f8f5ad-4875-4681-90fc-5d1d0a2c3def","ratih_masih_lulus":"t","citra_masih_lulus":"f","waktu":"2026-12-10T01:41:36.465Z"}
+{"id":"E4C-1-garis","titik":"/konfigurasi/sertifikat","hasil":"HIJAU","garis":"Hasil ini, setelah dihitung ulang, tidak lagi memenuhi kriteria kelulusan, jadi sertifikatnya tidak dapat dikonfirmasi berlaku. Keputusan yang tersisa adalah «Cabut».","waktu":"2026-12-10T01:41:41.752Z"}
+{"id":"E4C-1-konfirmasi","titik":"/konfigurasi/sertifikat","hasil":"HIJAU","konfirmasi":{"nonaktif":true,"deskripsi":"tinjau-tidak-lulus-50f8f5ad-4875-4681-90fc-5d1d0a2c3def"},"waktu":"2026-12-10T01:41:41.752Z"}
+{"id":"E4C-1-cabut","titik":"/konfigurasi/sertifikat","hasil":"HIJAU","cabut":{"nonaktif":false},"waktu":"2026-12-10T01:41:41.752Z"}
+{"id":"E4C-2-sepi","titik":"/konfigurasi/sertifikat","hasil":"HIJAU","baris":{"ada":true,"garis":null,"konfirmasi":{"nonaktif":false,"deskripsi":null},"cabut":{"nonaktif":false}},"waktu":"2026-12-10T01:41:41.752Z"}
+{"id":"L-E4C","titik":"/konfigurasi/sertifikat","hasil":"HIJAU","viewport":390,"dokumen":390,"waktu":"2026-12-10T01:41:41.754Z"}
+{"id":"E4C-2-konfirmasi","titik":"/konfigurasi/sertifikat?tinjau=dikonfirmasi&sertifikat=de52951d-250e-458d-a035-73df8a0d5ded#ditinjau","hasil":"HIJAU","keputusan":"CONFIRMED","waktu":"2026-12-10T01:41:42.627Z"}

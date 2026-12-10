@@ -1,0 +1,56 @@
+{
+  "perjalanan": "ar-e4c",
+  "nama": "AR-E E4c · the certificate review says the result no longer passes before the press",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)",
+    "keadaan: koreksi kunci dikonfirmasi; Ratih tetap lulus, Citra tidak (sintetis)"
+  ],
+  "mulai": "2026-12-10T01:46:01.187Z",
+  "langkah": [
+    {
+      "id": "E4C",
+      "judul": "the school admin opens «Sedang ditinjau»: Citra's result no longer passes, Ratih's still does",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4c-tinjauan",
+        "02-e4c-ratih-dikonfirmasi"
+      ],
+      "amatan": [],
+      "data": {
+        "baris_citra": {
+          "ada": true,
+          "garis": "This result, recalculated, no longer meets the passing criteria, so its certificate cannot be confirmed as valid. The decision left is «Revoke».",
+          "konfirmasi": {
+            "nonaktif": true,
+            "deskripsi": "tinjau-tidak-lulus-4718eee6-cbd6-481e-bcec-608b2b2c01c3"
+          },
+          "cabut": {
+            "nonaktif": false
+          }
+        },
+        "baris_ratih": {
+          "ada": true,
+          "garis": null,
+          "konfirmasi": {
+            "nonaktif": false,
+            "deskripsi": null
+          },
+          "cabut": {
+            "nonaktif": false
+          }
+        },
+        "words_halaman": "← Configuration CONFIGURATION School certificates The certificates your school has issued. A certificate issued in error can be revoked here; its authenticity check then says it was revoked. UNDER REVIEW (2) The marking of questions was corrected, so these certificates' results were recalculated. While under review, the certificate check says each is under review. Citra Lestari · Perkalian Bilangan Cacah · result recalculated 67% → 50%, target 60% · since 10 Dec 2026 ASN1HQVG/00001 Reason for the decision 10 to 300 characters. Recorded in the audit log. This result, recalculated, no longer meets the passing criteria, so its certificate cannot be confirmed as valid. The decision left is «Revoke». Confirm valid · ASN1HQVG/00001 Revoke Ratih Kusuma · Perkalian Bilangan Cacah · result recalculated 100% → 83%, target 60% · since 10 Dec 2026 0DQX4X1P/00001 Reason for the decision 10 to 300 characters. Recorded in the audit log. Confirm valid · 0DQX4X1P/00001 Revoke Citra Lestari Certificate number ASN1HQVG/00001 Learning Material Perkalian Bilangan Cacah Issued 10 Dec 2026 State Under review Revoke Ratih Kusuma Certificate number 0DQX4X1P/00001 Learning Material Perkalian Bilangan Cacah Issued 10 Dec 2026 State Under review Revoke Showing 1–2 of 2 certificates Previous 1 / 1 Next Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "keputusan_ratih": "CONFIRMED"
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6684
+    }
+  ],
+  "selesai": "2026-12-10T01:46:08.081Z",
+  "sampai_akhir": true
+}
