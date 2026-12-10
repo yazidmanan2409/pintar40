@@ -72,6 +72,7 @@ export default async function Kanonik({ searchParams }: { searchParams: Search }
   // nothing of the owner's line); the press stays moveReleaseAction, whose context is the assignment's school
   type Opsi = { release_id: string; version_label: string; published_at: string | null; codes: string[] };
   const diterima = new Set(catalogue.map((r) => r.plp_release_id));
+  const terbitSekarang = new Map(catalogue.map((r) => [r.plp_release_id, r.published_at] as const));
   const { data: tugasRows } = ids.size > 0
     ? await supabase.from("learning_assignments").select("id, plp_release_id, node_id, institution_id").eq("status", "ACTIVE").in("institution_id", [...ids])
     : { data: [] as Array<{ id: string; plp_release_id: string; node_id: string; institution_id: string }> };
@@ -182,7 +183,9 @@ export default async function Kanonik({ searchParams }: { searchParams: Search }
                 <form action={moveReleaseAction} id={`koreksi-${a.id}`} className="pin-baris-aksi" data-koreksi-penerima={a.id}>
                   <input type="hidden" name="dari" value="kanonik" />
                   <input type="hidden" name="assignment" value={a.id} />
-                  <p className="pin-ket">{namaKelas.get(a.node_id) ?? "—"}</p>
+                  {/* Daisy (04:56Z): the release the class is on now, with the same date-and-time stamp as the options (a correction is often published the same day); it is the school's own distributed row, never an owner fact */}
+                  <p className="pin-ket" data-sekarang-di={a.plp_release_id}>{namaKelas.get(a.node_id) ?? "—"}
+                    {terbitSekarang.get(a.plp_release_id) ? ` · ${s("studio.paket.pindah.sekarang")} ${when(terbitSekarang.get(a.plp_release_id) ?? null, locale, zonaDari(a.institution_id))}` : ""}</p>
                   <label className={label}>
                     <span>{s("studio.paket.pindah.tujuan")}</span>
                     <select className={field} name="release" defaultValue="" disabled={sudahMulai} aria-describedby={tertahan ? alasanId : undefined}>

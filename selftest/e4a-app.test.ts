@@ -9,7 +9,9 @@
  *   E4A-A01  the page asks can(…, "CAN_ASSIGN_LEARNING") in each assignment's own school (the same can() the page uses), draws only
  *            those assignments (no form, no class name of another school), and asks release_move_readiness for those only; the
  *            action aims its context check at the assignment's school (sekolahDari("penugasan", …), one shared lookup). Plants:
- *            the owner-school gate put back, and the action's owner-school target put back, are each seen.
+ *            the owner-school gate put back, and the action's owner-school target put back, are each seen. Also (Daisy 04:56Z): the receiver's
+ *            class line says which release it is on now with the same date-and-time stamp as the options, read from the school's own
+ *            distributed row; the plant that removes it is seen.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -45,6 +47,10 @@ export function salahPenerima(kanonik: string, aksi: string): string[] {
   if (!/aria-describedby=\{tertahan \? alasanId : undefined\}>\{s\("studio\.paket\.pindah\.tombol"\)\}/.test(kanonik)) salah.push("the receiver's button does not name its cause line");
   if (!/<AlasanNonaktif id=\{alasanId\}>\{s\(kunciKode\("RELEASE_MOVE_STARTED"\)\)\}<\/AlasanNonaktif>/.test(kanonik)) salah.push("the started class's cause line is not drawn through AlasanNonaktif");
   if (!/dariKanonik \? "\/studio\/kanonik" : `\/studio\/paket\/\$\{course\}`/.test(aksi)) salah.push("the move does not return a receiver to Pustaka");
+  // Daisy (04:56Z): the «now on» line, with the same date-and-time stamp as the options, from the school's own distributed row
+  if (!/\$\{s\("studio\.paket\.pindah\.sekarang"\)\} \$\{when\(terbitSekarang\.get\(a\.plp_release_id\) \?\? null, locale, zonaDari\(a\.institution_id\)\)\}/.test(kanonik))
+    salah.push("the receiver's class line does not say which release it is on now, with the options' own date-and-time stamp");
+  if (!/const terbitSekarang = new Map\(catalogue\.map\(\(r\) => \[r\.plp_release_id, r\.published_at\]/.test(kanonik)) salah.push("the «now on» stamp is not read from the school's own distributed row");
   return salah;
 }
 
@@ -67,6 +73,8 @@ export const e4aAppTests: SelfTest[] = [
       c.expect(g.length === 0, g.join("; "));
       const tanamDesc = kanonik.replace("aria-describedby={tertahan ? alasanId : undefined}>{s(\"studio.paket.pindah.tombol\")}", ">{s(\"studio.paket.pindah.tombol\")}");
       c.expect(tanamDesc !== kanonik && salahPenerima(tanamDesc, aksi).length > 0, "the plant that removes the receiver button's description was not seen");
+      const tanamSekarang = kanonik.replace('${s("studio.paket.pindah.sekarang")} ${when(terbitSekarang.get(a.plp_release_id) ?? null, locale, zonaDari(a.institution_id))}', '');
+      c.expect(tanamSekarang !== kanonik && salahPenerima(tanamSekarang, aksi).length > 0, "the plant that removes the «now on» line was not seen");
       const tanamAksi = aksi.replace('sekolahDari("penugasan", assignment)', 'sekolahDari("kursus", course)');
       c.expect(tanamAksi !== aksi && salahE4a(halaman, tanamAksi, konteks).length > 0, "the plant that puts back the action's owner-school target was not seen");
       return c.verdict("the package page asks CAN_ASSIGN_LEARNING in each assignment's own school and draws only those assignments, and the move's " +
