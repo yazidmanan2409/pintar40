@@ -2780,3 +2780,10 @@ Full pace resumes on the owner's morning.
   - Plants: a read leaking the note or the reporting school; a name surviving anonymisation.
 - The own-school admin page is /studio/tinjau, as its own section, fed by an authorise-first read scoped to the admin's institution. It must not read through the nine content tables, and must work for a receiving school's admin.
 - Z-UX walks it as receiving admin, owner's admin, teacher and head of department (none), ID+EN at 1280/390/320. If a receiving admin cannot reach /studio/tinjau, E7 returns to Sharon; no silent move.
+
+### 10 Dec 06:39Z — E7 words complete; waiting-count ruling (Sharon, Addendum 1 to E7-REPORT-NOTE-AND-PAGE-RULING.md)
+- Daisy's E7 tinjau section is worded: lane-daisy 38c12ec6, 22 keys.
+- A receiving school's reports do NOT add to AR-D's «waiting» count.
+- The owner school's count is ONE per item with an open report, cleared at PROPOSED or DISMISSED. It is computed in the database authority, not on the page.
+- Tests red first: owner open items only; a receiver's count is unchanged by its own raise; a plant counting the receiver's reports is seen; an item reported by several schools counts once.
+- E4b1 through E7 now have their designs and words settled.
