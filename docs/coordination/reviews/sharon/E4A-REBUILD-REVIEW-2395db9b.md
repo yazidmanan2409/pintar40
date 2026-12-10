@@ -89,3 +89,9 @@ Addendum 2, point by point:
 Non-blocking observation, for the next change to that file and not a reason to re-freeze: `koreksi-hasil.ts`'s comment says the listed rows are «gated by the page's own capability check». That holds on the owner's page (`pindahan`), but on Pustaka the list is `tugasDiterima`, which is the school's own active assignments on a received release; the capability gate there is the options read. A reader without CAN_ASSIGN_LEARNING who reaches Pustaka and forges a row id they can already read would see the closed sentence, no data. Say that truthfully in the comment, or filter the list by the same `can()`.
 
 Still open for FINAL on this exact sha (a head or base move lapses it): ci 48533818779 concluded success on 90911d63 (in progress at 11:35Z), journeys with RELEASE_SHA 90911d63 in the job logs (run id to follow), the F05-T14 red line re-read from CI's own log, Z-UX's walk on both pages (the stale press, ID+EN, 1280/390/320), Daisy's PASS, staging BEFORE (330, last 20270131130000, neither function, 80 ACTIVE; main unmoved so it stands). Then Bob's merge, staging AFTER and my S8.
+
+### Runs on 90911d63 (read 12:00Z)
+- ci 48533818779 (pull_request): completed/success, 19/19, updated 11:52:11Z. F05-T14's red line re-read from CI's own log in «red case · db · tour r1 fable05 bob12 bob03» (success): `orig := pg_get_functiondef('public.release_move_target_reason(uuid,uuid,uuid)')`; F05-T14 `t` before the plant, `f` under it.
+- Journeys 48534522851: completed/success, 2/2 jobs (A 149110262561, B 149110263071), updated 11:57:20Z; both job logs show `RELEASE_SHA: 90911d638f83ab62befef5257c29e8eba455073b`.
+- PR #69 head 90911d63 and main 4fc9c579 unmoved at 12:00Z.
+- Still open for FINAL: Z-UX's walk on both pages (stale press, ID+EN, 1280/390/320) and Daisy's PASS.

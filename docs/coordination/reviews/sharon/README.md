@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-10 12:00Z | E4a runs on 90911d63 | ci 48533818779 and journeys 48534522851 success on the exact sha; FINAL waits on Z-UX walk and Daisy | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
 | 2026-12-10 11:35Z | E4a re-frozen 90911d63 | delta read: content MET; D168 restatement accepted; FINAL waits on ci, journeys, walk, Daisy | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
 | 2026-12-10 09:30Z | E4a stale-press outcome line | page-only fix accepted with conditions: both pages, only the rows the reader may see, red first with plants, nothing reviewed changes | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
 | 2026-12-10 08:58Z | E4a re-frozen e47a79f6 | content MET (Addendum a and b met in the diff); FINAL waits on ci, journeys, walk, Daisy | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
