@@ -11,7 +11,9 @@
 //   E4A-<s>-bukan-pemilik  must-not: the section (and the page) names neither the owner school nor the course title, and shows no count (digits left
 //                          after the dates and the class names are taken away); the «now on» line holds the date only (no time of day)
 //   E4A-<s>-bukan-lain     must-not: no form for the other school's assignments, no name of the other school or its learners
-//   E4A-<p>-tanpa-form     must-not: the head of department (page REACHED) and the learner see no move form
+//   E4A-<s>-stempel        Daisy's stamp rule: every option and the «now on» line carry date AND time of day
+//   E4A-<p>-sama-admin     the head of department (page REACHED; Sharon's ruling A, 05:01Z) sees 8A's form as the admin does; E4A-<p>-bukan-lain: nothing of the other school or the owner
+//   E4A-<p>-tanpa-form     must-not: the learner sees no move form
 // Plants (DOM only, never on an evidence run): AUDIT_E4A_TANAM=hapus (8A's controls enabled, its words and description removed: E4A-<s>-mulai red),
 // bocor (the owner's name, title and a count written into the section, a form for the other school's 8A into an admin's page and into the head's and the
 // learner's: every must-not red).
@@ -67,6 +69,13 @@ for (const lebar of LEBAR) {
       await j.page.goto(`${APP}/studio/kanonik`); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(800);
     }
   };
+  const kendaliForm = async (id) => j.page.evaluate((id) => {
+        const f = document.getElementById(`koreksi-${id}`); if (!f) return { ada: false };
+        const sel = f.querySelector("select"), tb = f.querySelector("button[type=submit], button:not([type])");
+        const ket = (el) => { const d = el?.getAttribute("aria-describedby"); return d ? { id: d, teks: (document.getElementById(d)?.textContent ?? "").replace(/\s+/g, " ").trim() } : null; };
+        return { ada: true, selectNonaktif: !!sel?.disabled, tombolNonaktif: !!tb?.disabled, selectKet: ket(sel), tombolKet: ket(tb),
+          opsi: [...(sel?.querySelectorAll("option") ?? [])].map((o) => ({ nilai: o.value, nonaktif: o.disabled, teks: o.textContent.replace(/\s+/g, " ").trim() })) };
+      }, id);
   for (const s of ["a", "b"]) {
     const S = SEKOLAH[s], L = SEKOLAH[lain(s)], p = `ds.${s}.admin`;
     await j.langkah(`E4A-${s}-admin`, `the admin of school ${s} opens Pustaka (/studio/kanonik): «Koreksi» for its own classes`, async ({ foto, data }) => {
@@ -85,13 +94,7 @@ for (const lebar of LEBAR) {
       const ada = await bagian.count();
       const teksBagian = ada ? RAPI(await bagian.first().innerText()) : "";
       const teksHalaman = RAPI(await j.page.locator("body").innerText());
-      const kendali = async (id) => j.page.evaluate((id) => {
-        const f = document.getElementById(`koreksi-${id}`); if (!f) return { ada: false };
-        const sel = f.querySelector("select"), tb = f.querySelector("button[type=submit], button:not([type])");
-        const ket = (el) => { const d = el?.getAttribute("aria-describedby"); return d ? { id: d, teks: (document.getElementById(d)?.textContent ?? "").replace(/\s+/g, " ").trim() } : null; };
-        return { ada: true, selectNonaktif: !!sel?.disabled, tombolNonaktif: !!tb?.disabled, selectKet: ket(sel), tombolKet: ket(tb),
-          opsi: [...(sel?.querySelectorAll("option") ?? [])].map((o) => ({ nilai: o.value, nonaktif: o.disabled, teks: o.textContent.replace(/\s+/g, " ").trim() })) };
-      }, id);
+      const kendali = kendaliForm;
       const k8a = await kendali(S.la8a), k8c = await kendali(S.la8c), k8b = await kendali(S.la8b);
       data("url", new URL(j.page.url()).pathname); data("words_bagian", teksBagian.slice(0, 3000)); data("kendali_8A", k8a); data("kendali_8C", k8c); data("form_8B_dicatat", k8b.ada);
       await foto(`e4a-${s}-pustaka`);
@@ -104,14 +107,19 @@ for (const lebar of LEBAR) {
       // must-nots on the section and the page
       const sisa = teksBagian.replace(/\b\d{1,2}\s+[A-Za-z]{3,9}\.?\s+\d{4}(,?\s+\d{1,2}[.:]\d{2}(\s+[A-Z]{2,4})?)?/g, " ").replace(/\b\d{4}-\d{2}-\d{2}\b/g, " ").replace(/\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b/g, " ").replace(/\b8[ABC]\b/g, " ");
       const angka = (sisa.match(/\d+/g) ?? []);
-      // the «now on» line (studio.paket.pindah.sekarang) gives the date only: its text, up to the next separator, has no time of day
-      const barisSekarang = (teksBagian.match(/(sekarang di terbitan|now on the release of)[^·|]*?\d{4}(,?\s+\d{1,2}[.:]\d{2})?/i) ?? [null])[0];
-      const waktu = !!barisSekarang && /\d{1,2}[.:]\d{2}/.test(barisSekarang.replace(/\d{4}/, ""));
-      data("baris_sekarang", barisSekarang);
+      // Daisy's stamp rule: the options AND the «now on» line (studio.paket.pindah.sekarang) carry date AND time of day, in the school's own zone
+      const STEMPEL = /\d{1,2}\s+[A-Za-z]{3,9}\.?\s+\d{4},?\s+\d{1,2}[.:]\d{2}/;
+      const opsiSemua = [...(k8a.opsi ?? []), ...(k8c.opsi ?? [])].filter((o) => o.nilai);
+      const opsiTanpaStempel = opsiSemua.filter((o) => !STEMPEL.test(o.teks)).map((o) => o.teks);
+      const barisSekarang = [...teksBagian.matchAll(/(?:sekarang di terbitan|now on the release of)[^]*?(?=\s(?:Terbitan tujuan|Release to move to)|$)/gi)].map((m) => RAPI(m[0]));
+      const sekarangTanpaStempel = barisSekarang.filter((b) => !STEMPEL.test(b));
+      const waktu = opsiSemua.length === 0 || opsiTanpaStempel.length > 0 || barisSekarang.length === 0 || sekarangTanpaStempel.length > 0;
+      data("baris_sekarang", barisSekarang); data("opsi_tanpa_stempel", opsiTanpaStempel);
+      P.nyatakan(`E4A-${s}-stempel`, "options and the «now on» line", !waktu, { opsi: opsiSemua.map((o) => o.teks), baris_sekarang: barisSekarang, opsi_tanpa_stempel: opsiTanpaStempel });
       const pemilikAda = [pemilikNama, kursusJudul].filter((n) => n && teksBagian.includes(n));
       const dihalaman = [pemilikNama, kursusJudul].filter((n) => n && teksHalaman.includes(n)).length; // recorded: Pustaka's own list of received chapters is not the section
-      data("angka_tersisa", angka); data("jam_di_baris_sekarang", waktu); data("nama_pemilik_ada", pemilikAda.length); data("nama_atau_judul_di_halaman_luar_bagian", dihalaman);
-      P.nyatakan(`E4A-${s}-bukan-pemilik`, "the section and the page", ada === 1 && pemilikAda.length === 0 && angka.length === 0 && !waktu, { nama_atau_judul_ada: pemilikAda.length, angka_tersisa: angka, jam_di_baris_sekarang: waktu });
+      data("angka_tersisa", angka); data("nama_pemilik_ada", pemilikAda.length); data("nama_atau_judul_di_halaman_luar_bagian", dihalaman);
+      P.nyatakan(`E4A-${s}-bukan-pemilik`, "the section and the page", ada === 1 && pemilikAda.length === 0 && angka.length === 0, { nama_atau_judul_ada: pemilikAda.length, angka_tersisa: angka });
       const formLain = await j.page.evaluate((ids) => ids.filter((id) => document.getElementById(`koreksi-${id}`)).length, [L.la8a, L.la8b, L.la8c]);
       const nama = [L.nama, ...L.murid].filter((n) => teksHalaman.includes(n));
       P.nyatakan(`E4A-${s}-bukan-lain`, "the section and the page", formLain === 0 && nama.length === 0, { form_sekolah_lain: formLain, nama_sekolah_lain: nama });
@@ -132,15 +140,28 @@ for (const lebar of LEBAR) {
     });
     await keluar(j);
     for (const [p2, nm] of [[`ds.${s}.kaprodi`, "kepala-prodi"], [`ds.${s}.murid1`, "murid"]]) {
-      await j.langkah(`E4A-${p2}`, `${p2} (${nm}) opens /studio/kanonik: no move form`, async ({ foto, data }) => {
+      await j.langkah(`E4A-${p2}`, `${p2} (${nm}) opens /studio/kanonik`, async ({ foto, data }) => {
         await HALAMAN(p2);
-        if (TANAM.has("bocor")) await j.page.evaluate((id) => { const f = document.createElement("form"); f.id = `koreksi-${id}`; (document.querySelector("main") ?? document.body).appendChild(f); }, S.la8a);
-        const form = await j.page.locator("form[id^=koreksi-]").count();
+        if (TANAM.has("bocor")) await j.page.evaluate(([id, nama, judul]) => { const sek = document.getElementById("koreksi") ?? document.querySelector("main") ?? document.body; const f = document.createElement("form"); f.id = `koreksi-${id}`; sek.appendChild(f); const t = document.createElement("p"); t.textContent = `${nama} ${judul}`; sek.appendChild(t); }, [L.la8a, L.nama, pemilikNama]);
         const url = new URL(j.page.url()).pathname;
-        data("url_akhir", url); data("form_pindah", form); data("words_halaman", RAPI(await j.page.locator("body").innerText()).slice(0, 1500));
+        const form = await j.page.locator("form[id^=koreksi-]").count();
+        const teksBagian = RAPI(await j.page.locator("#koreksi").count() ? await j.page.locator("#koreksi").first().innerText() : "");
+        const teksHalaman = RAPI(await j.page.locator("body").innerText());
+        const formLain = await j.page.evaluate((ids) => ids.filter((id) => document.getElementById(`koreksi-${id}`)).length, [L.la8a, L.la8b, L.la8c]);
+        const namaLain = [L.nama, ...L.murid].filter((n) => teksHalaman.includes(n));
+        const pemilikAda = [pemilikNama, kursusJudul].filter((n) => n && teksBagian.includes(n));
+        data("url_akhir", url); data("form_pindah", form); data("words_halaman", teksHalaman.slice(0, 1500)); data("words_bagian", teksBagian.slice(0, 3000));
         await foto(`e4a-${p2.replace(/\./g, "-")}`);
-        const sampai = nm === "kepala-prodi" ? url === "/studio/kanonik" : true;
-        P.nyatakan(`E4A-${p2}-tanpa-form`, "/studio/kanonik", form === 0 && sampai, { form_pindah: form, url_akhir: url, halaman_dicapai: sampai });
+        if (nm === "murid") P.nyatakan(`E4A-${p2}-tanpa-form`, "/studio/kanonik", form === 0, { form_pindah: form, url_akhir: url });
+        else {
+          // Sharon's ruling A (05:01Z): the head of department MAY move a class (capability matrix): the head's form for the class of its department is
+          // the admin's own (8A: disabled, named by the started line); the forms it has are the school's own; nothing of the owner or the other school
+          const k8a = await kendaliForm(S.la8a), k8c = await kendaliForm(S.la8c);
+          data("kendali_8A", k8a); data("kendali_8C_dicatat", k8c);
+          const sama = url === "/studio/kanonik" && k8a.ada && k8a.selectNonaktif && k8a.tombolNonaktif && !!k8a.selectKet && k8a.selectKet.id === k8a.tombolKet?.id && k8a.selectKet.teks === KATA_MULAI;
+          P.nyatakan(`E4A-${p2}-sama-admin`, "form 8A as the head sees it", sama, { url_akhir: url, kendali_8A: k8a });
+          P.nyatakan(`E4A-${p2}-bukan-lain`, "the section and the page", formLain === 0 && namaLain.length === 0 && pemilikAda.length === 0, { form_sekolah_lain: formLain, nama_sekolah_lain: namaLain, nama_atau_judul_pemilik_di_bagian: pemilikAda.length });
+        }
         await keluar(j);
       });
     }
