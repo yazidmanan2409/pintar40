@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-10 08:58Z | E4a re-frozen e47a79f6 | content MET (Addendum a and b met in the diff); FINAL waits on ci, journeys, walk, Daisy | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
 | 2026-12-10 08:15Z | Restart note | what is open: E4a FINAL on the new sha, then S8; E4b1/E4b4/E4d/E5/E6/E7 builds; resumable preflight | [RESTART-NOTE.md](RESTART-NOTE.md) |
 | 2026-12-10 07:12Z | E4a unfrozen | one detail code RELEASE_MOVE_TARGET_UNAVAILABLE for the three target refusals confirmed; older refusals keep sqlstate and message | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
 | 2026-12-10 06:55Z | E4a frozen 0d974233 | content MET; (c) red line read from CI; fixtures accepted; per-lineage WHERE accepted not taken; FINAL waits on ci, journeys, walk, Daisy | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
