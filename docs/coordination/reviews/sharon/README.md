@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-10 22:25Z | E4d checklist | content checklist ready: the sweep map (pengajar.ts reads, soal-tinjauan, Studio pages, links into /studio), 10 conditions, stops | [E4D-CONTENT-CHECKLIST.md](E4D-CONTENT-CHECKLIST.md) |
 | 2026-12-10 22:20Z | Resumable preflight 8a832e89 | not yet MET: four routes to a bare PASS, four conditions (no markers under --tanpa-reset; .env* in the fingerprint; the last line names resumed steps; unit logic tested with real names) | [PREFLIGHT-RESUME-REVIEW-8a832e89.md](PREFLIGHT-RESUME-REVIEW-8a832e89.md) |
 | 2026-12-10 22:20Z | E4b1+E4b4 checklist | content checklist ready for the freeze (lock = two concurrent transactions; migration 332, pins 331 to 332) | [E4B1-E4B4-CONTENT-CHECKLIST.md](E4B1-E4B4-CONTENT-CHECKLIST.md) |
 | 2026-12-10 14:31Z | E4a S8 | CLOSED ON STAGING at merge 808533ef; registry rows and move ACL read; no live BEFORE pair for the ACL, derived from git | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
