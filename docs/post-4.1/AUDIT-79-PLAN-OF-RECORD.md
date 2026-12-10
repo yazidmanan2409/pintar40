@@ -2795,3 +2795,8 @@ Full pace resumes on the owner's morning.
 - Staging BEFORE (read-only): 330 migrations, last 20270131130000, neither new function present, 80 ACTIVE assignments.
 - Journeys dispatched. Out to Sharon (FINAL, ci.yml check (c), the RESTATED fixtures, the WHERE observation not taken), Z-UX (walk) and Daisy (§2).
 - Second Eye starts E4b1+E4b4 from main in parallel.
+- 06:59Z Sharon on E4a 0d974233: content MET.
+  - ci.yml check (c) READ from CI's own log: F05-T14 is red under the plant and green without it.
+  - RESTATED fixtures ACCEPTED, conditional on E3A-D01..D04 and F02-T20 green on this sha.
+  - The per-lineage WHERE not taken is ACCEPTED. Non-blocking note: add a planted prefilter if releases reach the thousands.
+  - FINAL waits on: ci, journeys, Z-UX walk, Daisy PASS.
