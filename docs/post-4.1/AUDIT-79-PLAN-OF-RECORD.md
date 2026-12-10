@@ -2836,3 +2836,10 @@ Full pace resumes on the owner's morning.
   4. Nothing she reviewed changes; the diff vs e47a79f6 is pages and tests only.
 - Daisy agrees with the fix; her §2 needs stale-press captures including a reload check.
 - Fresh ci and journeys are needed on the new sha.
+
+### 10 Dec 11:21Z — E4a RE-FROZEN at 90911d63 (#69)
+- Delta vs e47a79f6: the two pages, src/lib/koreksi-hasil.ts (one rule), tests (e4a-app, d168 D168-K4-1 restated), manifest, walk script.
+- Migration untouched and last; ci.yml still the one line; main 4fc9c579 unmoved, so staging BEFORE stands.
+- Preflight PASS (1733/0, plants, redcase).
+- OWN-2 fixed on both pages: a crafted or foreign row id draws nothing.
+- Journeys dispatched. Out to Sharon (delta FINAL + D168-K4-1 restatement), Z-UX (both walks) and Daisy (§2).
