@@ -18,6 +18,7 @@ import {
 } from "../../actions";
 import TombolKirim from "@/components/TombolKirim";
 import HasilDi from "@/components/HasilDi";
+import { barisHasilTanpaFormulir } from "@/lib/koreksi-hasil";
 import BarisHasil from "@/components/BarisHasil";
 import Kosong from "@/components/Kosong";
 import TemuanKelompok from "@/components/studio/TemuanKelompok";
@@ -346,6 +347,9 @@ export default async function Paket({ params, searchParams }: { params: Params; 
   const pindahan = (assignments ?? []).filter((a) =>
     can(institutions.find((i) => i.id === a.institution_id), "CAN_ASSIGN_LEARNING"));
   const bolehPindah = pindahan.some((a) => published.some((r) => r.id !== a.plp_release_id));
+  // Sharon's Addendum 2 (E4a): the same cause as Pustaka's: a press answered for a class whose last option has gone leaves no form, so no
+  // section, and the answer stood nowhere. ONE rule (src/lib/koreksi-hasil.ts): the heading and that one line, for a row the page lists
+  const hasilTanpaForm = barisHasilTanpaFormulir(sp, pindahan.map((a) => a.id as string), bolehPindah ? pindahan.map((a) => a.id as string) : []);
   const kelasIds = bolehPindah ? [...new Set(pindahan.map((a) => a.node_id as string))] : [];
   const { data: kelasRows } = kelasIds.length > 0
     ? await supabase.from("org_nodes").select("id, name").in("id", kelasIds)
@@ -763,14 +767,15 @@ export default async function Paket({ params, searchParams }: { params: Params; 
         </section>
       ) : null}
 
-      {bolehPindah ? (
+      {bolehPindah || hasilTanpaForm.length > 0 ? (
         <section className={card} id="koreksi">
           {/* Polish batch 2 (UX-16): this moves an assignment that exists, and
               each form says which class it moves and where that class is now. */}
           <h2 className="pin-studio-h3">{s("studio.paket.pindah.judul")}</h2>
           {/* E-K4: a move is answered in its assignment's block; here only when it names none on this page */}
-          <HasilDi q={sp} bagian="koreksi" kalimat={banner} barisDiHalaman={pindahan.map((a) => a.id as string)} />
-          {pindahan.map((a) => {
+          <HasilDi q={sp} bagian="koreksi" kalimat={banner} barisDiHalaman={[...(bolehPindah ? pindahan.map((a) => a.id as string) : []), ...hasilTanpaForm]} />
+          {hasilTanpaForm.map((id) => <HasilDi key={id} q={sp} bagian="koreksi" baris={id} kalimat={banner} />)}
+          {bolehPindah ? pindahan.map((a) => {
             const tujuanA = published.filter((r) => r.id !== a.plp_release_id);
             const kodeDi = (r: { id: unknown }) => pindahKode.get(`${a.id}|${r.id}`) ?? [];
             // a started class cannot move to any release; a release with no cycle definition is refused as a target
@@ -810,7 +815,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
             <HasilDi q={sp} bagian="koreksi" baris={a.id as string} kalimat={banner} />
             </div>
             );
-          })}
+          }) : null}
         </section>
       ) : null}
     </div>

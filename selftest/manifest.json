@@ -9135,6 +9135,11 @@
       "proves": "E4a (Daisy's §2(3)), red first, selftest/e4a-app.test.ts executes kodeGalat and kunciKode (src/lib/galat-kontrak.ts) over the three target refusals of the move (not in the line, not owned or distributed, not published), each carrying the one detail code RELEASE_MOVE_TARGET_UNAVAILABLE: mapped and drawn through Daisy's line, never ACTION_FAILED; another PR060 is still ACTION_FAILED; plants for the code out of KODE_PINDAH and the mapper's line out"
     },
     {
+      "id": "E4A-A03",
+      "runner": "static",
+      "proves": "E4a (Sharon's Addendum 2), red first, selftest/e4a-app.test.ts executes barisHasilTanpaFormulir (src/lib/koreksi-hasil.ts) and reads the source of Pustaka and the owner's package page: a press answered for a class whose last option has gone is answered by ONE rule on both pages, with the section's heading and that one line, for a row the page lists and no other (another school's row and a forged id draw nothing, heading included); the sentence is the page's own; plants for the heading rule dropped and the list check dropped"
+    },
+    {
       "id": "E4A-D01",
       "runner": "static",
       "requires": ["db"],

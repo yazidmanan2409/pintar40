@@ -17,6 +17,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
 import { kodeGalat, kunciKode, KODE_PINDAH } from "../src/lib/galat-kontrak";
+import { barisHasilTanpaFormulir } from "../src/lib/koreksi-hasil";
 
 const ID_TUJUAN = "Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini. Muat ulang halaman untuk melihat pilihan yang ada sekarang.";
 const EN_TUJUAN = "This release can no longer be chosen for this class. Reload the page to see the choices available now.";
@@ -31,7 +32,7 @@ export function salahE4a(halaman: string, aksi: string, konteks: string): string
   if (/can\(inst, "CAN_ASSIGN_LEARNING"\)/.test(halaman)) salah.push("the page still asks CAN_ASSIGN_LEARNING in the course owner's school");
   if (!/const bolehPindah = pindahan\.some\(/.test(halaman)) salah.push("the section is not decided by the assignments the reader may move");
   if (!/await Promise\.all\(pindahan\.flatMap\(/.test(halaman)) salah.push("the readiness read is not limited to the assignments the reader may move");
-  if (!/\{pindahan\.map\(\(a\) => \{/.test(halaman) || !/barisDiHalaman=\{pindahan\.map\(/.test(halaman))
+  if (!/\{(?:bolehPindah \? )?pindahan\.map\(\(a\) => \{/.test(halaman) || !/barisDiHalaman=\{\[\.\.\.\(bolehPindah \? pindahan\.map\(/.test(halaman))
     salah.push("the section draws assignments the reader may not move (another school's form or class name)");
   const pindah = aksi.slice(aksi.indexOf("export async function moveReleaseAction"), aksi.indexOf("// ------------------------------------------------------------- distribution"));
   if (!/wajibDalamKonteks\(\{ sekolah: await sekolahDari\("penugasan", assignment\) \}, "koreksi"\)/.test(pindah))
@@ -54,11 +55,11 @@ export function salahPenerima(kanonik: string, aksi: string): string[] {
   if (!/\$\{s\("studio\.paket\.pindah\.sekarang"\)\} \$\{when\(terbitSekarang\.get\(a\.plp_release_id\) \?\? null, locale, zonaDari\(a\.institution_id\)\)\}/.test(kanonik))
     salah.push("the receiver's class line does not say which release it is on now, with the options' own date-and-time stamp");
   if (!/const terbitSekarang = new Map\(catalogue\.map\(\(r\) => \[r\.plp_release_id, r\.published_at\]/.test(kanonik)) salah.push("the «now on» stamp is not read from the school's own distributed row");
-  // Bob 09:22Z: a press answered for a row whose last option has gone is still answered: the heading and that one outcome line are drawn, with no form
-  if (!/const tugasHasil = sp\.hasil && sp\.bagian === "koreksi" && sp\.baris\s*\? tugasDiterima\.filter\(\(a\) => a\.id === sp\.baris && !bisaPindah\.some\(\(b\) => b\.id === a\.id\)\) : \[\];/.test(kanonik))
-    salah.push("an outcome for a row of the school's own with no option left is not picked up (and only for that row)");
-  if (!/\{bisaPindah\.length > 0 \|\| tugasHasil\.length > 0 \? \(\s*<section className=\{card\} id="koreksi">/.test(kanonik)) salah.push("the «Koreksi» section is not drawn for an outcome when no option is left");
-  if (!/\{tugasHasil\.map\(\(a\) => <HasilDi key=\{a\.id\} q=\{sp\} bagian="koreksi" baris=\{a\.id\} kalimat=\{banner\} \/>\)\}/.test(kanonik)) salah.push("the outcome line of a row with no option left is not drawn");
+  // Bob 09:22Z, Sharon's Addendum 2: a press answered for a row whose last option has gone is still answered (ONE rule, src/lib/koreksi-hasil.ts)
+  if (!/const hasilTanpaForm = barisHasilTanpaFormulir\(sp, tugasDiterima\.map\(\(a\) => a\.id\), bisaPindah\.map\(\(a\) => a\.id\)\);/.test(kanonik))
+    salah.push("Pustaka does not ask the one rule for an outcome whose row has no form (over the school's own listed rows only)");
+  if (!/\{bisaPindah\.length > 0 \|\| hasilTanpaForm\.length > 0 \? \(\s*<section className=\{card\} id="koreksi">/.test(kanonik)) salah.push("the «Koreksi» section is not drawn for an outcome when no option is left");
+  if (!/\{hasilTanpaForm\.map\(\(id\) => <HasilDi key=\{id\} q=\{sp\} bagian="koreksi" baris=\{id\} kalimat=\{banner\} \/>\)\}/.test(kanonik)) salah.push("the outcome line of a row with no option left is not drawn");
   return salah;
 }
 
@@ -83,7 +84,7 @@ export const e4aAppTests: SelfTest[] = [
       c.expect(tanamDesc !== kanonik && salahPenerima(tanamDesc, aksi).length > 0, "the plant that removes the receiver button's description was not seen");
       const tanamSekarang = kanonik.replace('${s("studio.paket.pindah.sekarang")} ${when(terbitSekarang.get(a.plp_release_id) ?? null, locale, zonaDari(a.institution_id))}', '');
       c.expect(tanamSekarang !== kanonik && salahPenerima(tanamSekarang, aksi).length > 0, "the plant that removes the «now on» line was not seen");
-      const tanamHasil = kanonik.replace("bisaPindah.length > 0 || tugasHasil.length > 0 ? (", "bisaPindah.length > 0 ? (");
+      const tanamHasil = kanonik.replace("bisaPindah.length > 0 || hasilTanpaForm.length > 0 ? (", "bisaPindah.length > 0 ? (");
       c.expect(tanamHasil !== kanonik && salahPenerima(tanamHasil, aksi).length > 0, "the plant that draws the section only when an option remains was not seen");
       const tanamAksi = aksi.replace('sekolahDari("penugasan", assignment)', 'sekolahDari("kursus", course)');
       c.expect(tanamAksi !== aksi && salahE4a(halaman, tanamAksi, konteks).length > 0, "the plant that puts back the action's owner-school target was not seen");
@@ -114,6 +115,44 @@ export const e4aAppTests: SelfTest[] = [
       const tanamPeta = kontrak.replace('if (e?.details === "RELEASE_MOVE_TARGET_UNAVAILABLE") return "RELEASE_MOVE_TARGET_UNAVAILABLE";', "");
       c.expect(tanamPeta !== kontrak && !/e\?\.details === "RELEASE_MOVE_TARGET_UNAVAILABLE"/.test(tanamPeta), "the plant that takes the mapper's line out was not seen");
       return c.verdict("a stale press onto a release not in the line, not owned or distributed, or not published carries one detail code that the screen maps and draws with Daisy's line, never ACTION_FAILED; another PR060 is still ACTION_FAILED; the plants are each seen");
+    },
+  },
+  {
+    id: "E4A-A03",
+    run: async (ctx) => {
+      const c = new Checks();
+      // Sharon's Addendum 2 (conditions 1-3): the stale press is answered on BOTH pages by ONE rule, for a listed row only
+      const baris = "11111111-1111-4111-8111-111111111111", lain = "22222222-2222-4222-8222-222222222222", palsu = "not-a-row";
+      const q = (b: string) => ({ hasil: "gagal", bagian: "koreksi", baris: b });
+      c.expect(JSON.stringify(barisHasilTanpaFormulir(q(baris), [baris], [])) === JSON.stringify([baris]), "a listed row with no form is answered");
+      c.expect(barisHasilTanpaFormulir(q(baris), [baris], [baris]).length === 0, "a row whose form is drawn is answered in its own block, not here");
+      c.expect(barisHasilTanpaFormulir(q(lain), [baris], []).length === 0, "a row the page does not list (another school's row) draws nothing");
+      c.expect(barisHasilTanpaFormulir(q(palsu), [baris], []).length === 0, "a forged id draws nothing");
+      c.expect(barisHasilTanpaFormulir({ hasil: "gagal", bagian: "izin-beri", baris }, [baris], []).length === 0, "another section's outcome draws nothing");
+      c.expect(barisHasilTanpaFormulir({ bagian: "koreksi", baris }, [baris], []).length === 0 && barisHasilTanpaFormulir({ hasil: "gagal", bagian: "koreksi" }, [baris], []).length === 0, "no outcome, or no row named, draws nothing");
+      const kanonik = baca(ctx.repoRoot, "src/app/studio/kanonik/page.tsx");
+      const paket = baca(ctx.repoRoot, "src/app/studio/paket/[course]/page.tsx");
+      const lib = baca(ctx.repoRoot, "src/lib/koreksi-hasil.ts");
+      const salahPaket = (src: string) => {
+        const f: string[] = [];
+        if (!/const hasilTanpaForm = barisHasilTanpaFormulir\(sp, pindahan\.map\(\(a\) => a\.id as string\), bolehPindah \? pindahan\.map\(\(a\) => a\.id as string\) : \[\]\);/.test(src)) f.push("the owner's page does not ask the one rule over the rows it lists");
+        if (!/\{bolehPindah \|\| hasilTanpaForm\.length > 0 \? \(\s*<section className=\{card\} id="koreksi">/.test(src)) f.push("the owner's «Koreksi» section is not drawn for an outcome when no option is left");
+        if (!/\{hasilTanpaForm\.map\(\(id\) => <HasilDi key=\{id\} q=\{sp\} bagian="koreksi" baris=\{id\} kalimat=\{banner\} \/>\)\}/.test(src)) f.push("the owner's outcome line of a row with no option left is not drawn");
+        return f;
+      };
+      const f = salahPaket(paket);
+      c.expect(f.length === 0, f.join("; "));
+      c.expect(/!q\.hasil \|\| q\.bagian !== "koreksi" \|\| !q\.baris/.test(lib) && /didaftar\.includes\(q\.baris\) && !digambar\.includes\(q\.baris\)/.test(lib), "the one rule is not the rule the pages are built on");
+      // the sentence is the page's own: `banner` is outcomeLine(sp, ...), and these draws pass nothing from the address
+      c.expect(/const banner = outcomeLine\(sp, locale\)/.test(kanonik) && !/sp\.baris[^;\n]*kalimat/.test(kanonik + paket), "the outcome sentence is not the page's own");
+      // plants: the heading-with-outcome rule dropped on the owner's page, a listed-rows check dropped from the rule, and a row drawn without the list
+      const tanamJudul = paket.replace("bolehPindah || hasilTanpaForm.length > 0 ? (", "bolehPindah ? (");
+      c.expect(tanamJudul !== paket && salahPaket(tanamJudul).length > 0, "the plant that drops the owner's heading-with-outcome rule was not seen");
+      const tanamDaftar = lib.replace("didaftar.includes(q.baris) && !digambar.includes(q.baris)", "!digambar.includes(q.baris)");
+      c.expect(tanamDaftar !== lib && !/didaftar\.includes\(q\.baris\)/.test(tanamDaftar), "the plant that draws a row the page does not list was not seen");
+      const fungsiPalsu = (didaftar: readonly string[], digambar: readonly string[], b: string) => (b && !digambar.includes(b) ? [b] : []);
+      c.expect(fungsiPalsu([baris], [], palsu).length === 1 && barisHasilTanpaFormulir(q(palsu), [baris], []).length === 0, "the forged-id plant is not told apart from the rule");
+      return c.verdict("a stale press is answered on both Pustaka and the owner's package page by ONE rule, for a row the page lists and no other (another school's row and a forged id draw nothing, heading included); the sentence is the page's own; the plants (the heading rule dropped, the list check dropped) are each seen");
     },
   },
 ];

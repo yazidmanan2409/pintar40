@@ -10,6 +10,8 @@
 //   E4A-D1  release_move_options, called as that admin, returns ONLY release_id, version_label, published_at and codes
 //   E4A-D2  that admin reads ZERO rows of the owner's courses, items and releases (the owner's line is not opened)
 //   E4A-W5  a STALE press whose target was withdrawn meanwhile is answered in the section with Daisy's line, the class keeping its release, though no form is left
+//   E4A-W6  the SAME cause on the owner's package page: a school's own package, the stale press answered in the section with no form left
+//   E4A-W7  a forged row id in the address draws nothing, the heading included, on both pages
 //   E4A-D3  the same read for an admin of ANOTHER school, a learner and a missing assignment is the same empty answer
 //
 // Local stack with the synthetic seed AND the harness (the selftest schema is defined by `npx tsx selftest/run.ts`), the production app on
@@ -30,6 +32,7 @@ const SLOW = 30000;
 const require = createRequire(join(process.env.APP_DIR ?? process.cwd(), "package.json"));
 const { createServerClient } = require("@supabase/ssr");
 
+const SIKLUS = { key: "siklus", tujuan: "MENGELOLA", email: "siklus-admin@synthetic.pintar.test", password: "Sintetis-SiklusAdmin-33!" };
 const ALPHA = { key: "alpha", tujuan: "MENGELOLA", email: "alpha-admin@synthetic.pintar.test", password: "Sintetis-AlphaAdmin-27!" };
 mkdirSync(OUT, { recursive: true });
 const sql = (q, input) => execFileSync("psql", [DB, "-At", "-v", "ON_ERROR_STOP=1", ...(input ? [] : ["-c", q])], { encoding: "utf8", input }).trim();
@@ -177,6 +180,55 @@ try {
     && (await bagianD.count()) === 1 && kataD.includes("sudah tidak dapat dipilih untuk kelas ini") && (await page.locator(`form[data-koreksi-penerima="${laD}"]`).count()) === 0,
     `a stale press whose target was withdrawn: back with ${urlD.search.slice(0, 60)}, the class kept its release (${tetapD}), and «Koreksi» says «${kataD.slice(0, 90)}…» with no form left`);
   await page.screenshot({ path: join(OUT, "03-basi-tanpa-pilihan.png"), fullPage: true }).catch(() => null);
+
+  // E4A-W6 (Sharon's Addendum 2, condition 1): the SAME cause on the OWNER's package page. A school's own package with a second published release; its class on the
+  // first; the second is withdrawn (SUPERSEDED) after the page was loaded; the stale press is answered in the section though the class has no option left.
+  const w6 = sql(`do $$ declare v_inst uuid; r record; v_node uuid; v_rel2 uuid; v_author uuid; begin
+      select i.id into v_inst from public.institutions i where i.slug like 'synth-siklus-%' order by i.created_at desc limit 1;
+      select * into r from selftest.f13_release(v_inst, selftest.f13_paket('E4A pemilik ' || gen_random_uuid()::text, 3, 2, false));
+      perform selftest.pass_mark(v_inst, r.course);
+      select x.author_person_id into v_author from public.plp_releases x where x.id = r.release;
+      insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id)
+        select n.institution_id, n.parent_id, 'CLASS', 'Kelas E4A P', n.academic_period_id
+          from public.org_nodes n where n.institution_id = v_inst and n.kind = 'CLASS' and n.is_active and n.academic_period_id is not null order by n.created_at limit 1 returning id into v_node;
+      perform selftest.as_user('siklus-admin@synthetic.pintar.test');
+      perform public.assign_release(r.release, v_node, now(), null);
+      perform selftest.as_owner();
+      set local session_replication_role = replica;
+      insert into public.plp_releases (institution_id, course_id, version_label, author_person_id, status, published_at)
+        values (v_inst, r.course, '2.0.0', v_author, 'PUBLISHED', now()) returning id into v_rel2;
+      set local session_replication_role = origin;
+      perform set_config('e4a.w6', r.course || '|' || r.release || '|' || v_rel2, false);
+    end $$; select current_setting('e4a.w6')`).split("\n").pop();
+  const [kursusP, relP1, relP2] = w6.split("|");
+  const laP = sql(`select la.id from public.learning_assignments la join public.org_nodes n on n.id = la.node_id where n.name = 'Kelas E4A P' and la.status = 'ACTIVE' order by la.created_at desc limit 1`);
+  const { page: pageS } = await masuk(browser, SIKLUS);
+  await pageS.goto(`${APP}/studio/paket/${kursusP}`, { waitUntil: "networkidle" });
+  const formP = pageS.locator(`form#koreksi-${laP}`);
+  const adaP = (await formP.count()) === 1;
+  if (adaP) {
+    await formP.locator("select[name=release]").selectOption(relP2);
+    await formP.locator("input[name=alasan]").fill("Perpindahan basi pemilik E4a");
+    sql(`begin; set local session_replication_role = replica;
+        update public.plp_releases set status = 'SUPERSEDED', replaced_at = now(), replaced_by_release_id = '${relP1}' where id = '${relP2}'; commit;`);
+    await formP.locator("button[type=submit]").click();
+    await pageS.waitForURL((u) => u.searchParams.has("hasil"), { timeout: SLOW }).catch(() => {});
+    await pageS.waitForLoadState("networkidle");
+  }
+  const urlP = new URL(pageS.url());
+  const bagianP = pageS.locator("#koreksi");
+  const kataP = (await bagianP.count()) ? norm(await bagianP.innerText()) : "";
+  const tetapP = sql(`select la.plp_release_id = '${relP1}' from public.learning_assignments la where la.id = '${laP}'`);
+  periksa("E4A-W6", adaP && urlP.searchParams.get("hasil") === "gagal" && urlP.searchParams.get("kode") === "RELEASE_MOVE_TARGET_UNAVAILABLE" && tetapP === "t"
+    && (await bagianP.count()) === 1 && kataP.includes("sudah tidak dapat dipilih untuk kelas ini") && (await pageS.locator(`form#koreksi-${laP}`).count()) === 0,
+    `the owner's package page, a stale press whose target was withdrawn: back with ${urlP.search.slice(0, 70)}, the class kept its release (${tetapP}), and «Koreksi» says «${kataP.slice(0, 90)}…» with no form left`);
+  await pageS.screenshot({ path: join(OUT, "04-basi-pemilik.png"), fullPage: true }).catch(() => null);
+  // a forged row id in the address draws NOTHING, the heading included
+  await pageS.goto(`${APP}/studio/paket/${kursusP}?bagian=koreksi&hasil=gagal&kode=RELEASE_MOVE_TARGET_UNAVAILABLE&baris=00000000-0000-4000-8000-000000000000`, { waitUntil: "networkidle" });
+  const palsuP = (await pageS.locator("#koreksi").count()) === 0;
+  await page.goto(`${APP}/studio/kanonik?bagian=koreksi&hasil=gagal&kode=RELEASE_MOVE_TARGET_UNAVAILABLE&baris=00000000-0000-4000-8000-000000000000`, { waitUntil: "networkidle" });
+  const palsuK = (await page.locator('#koreksi:has-text("sudah tidak dapat dipilih")').count()) === 0;
+  periksa("E4A-W7", palsuP && palsuK, `a forged row id in the address draws no heading and no line (owner's page ${palsuP}, Pustaka ${palsuK})`);
 } catch (e) {
   periksa("E4A-WALK", false, `the walk stopped: ${String(e.message ?? e).split("\n")[0].slice(0, 300)}`);
 } finally {
