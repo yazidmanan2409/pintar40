@@ -32,7 +32,7 @@ export function salahE4a(halaman: string, aksi: string, konteks: string): string
   if (/can\(inst, "CAN_ASSIGN_LEARNING"\)/.test(halaman)) salah.push("the page still asks CAN_ASSIGN_LEARNING in the course owner's school");
   if (!/const bolehPindah = pindahan\.some\(/.test(halaman)) salah.push("the section is not decided by the assignments the reader may move");
   if (!/await Promise\.all\(pindahan\.flatMap\(/.test(halaman)) salah.push("the readiness read is not limited to the assignments the reader may move");
-  if (!/\{(?:bolehPindah \? )?pindahan\.map\(\(a\) => \{/.test(halaman) || !/barisDiHalaman=\{\[\.\.\.\(bolehPindah \? pindahan\.map\(/.test(halaman))
+  if (!/\{(?:bolehPindah \? )?pindahan\.map\(\(a\) => \{/.test(halaman))
     salah.push("the section draws assignments the reader may not move (another school's form or class name)");
   const pindah = aksi.slice(aksi.indexOf("export async function moveReleaseAction"), aksi.indexOf("// ------------------------------------------------------------- distribution"));
   if (!/wajibDalamKonteks\(\{ sekolah: await sekolahDari\("penugasan", assignment\) \}, "koreksi"\)/.test(pindah))
@@ -143,6 +143,10 @@ export const e4aAppTests: SelfTest[] = [
       const f = salahPaket(paket);
       c.expect(f.length === 0, f.join("; "));
       c.expect(/!q\.hasil \|\| q\.bagian !== "koreksi" \|\| !q\.baris/.test(lib) && /didaftar\.includes\(q\.baris\) && !digambar\.includes\(q\.baris\)/.test(lib), "the one rule is not the rule the pages are built on");
+      // OWN-2 (Bob 09:52Z): a list-level «koreksi» line (no `baris`) answers ANY row id in the address, listed or not; neither page draws one
+      const listaKoreksi = (src: string) => src.split("\n").filter((l) => /<HasilDi\b[^\n]*bagian="koreksi"/.test(l) && !/<HasilDi\b[^\n]*\sbaris=/.test(l));
+      c.expect(listaKoreksi(paket).length === 0 && listaKoreksi(kanonik).length === 0, `OWN-2: a «Koreksi» line is drawn for a row id the page does not list (${listaKoreksi(paket).length} on the owner's page, ${listaKoreksi(kanonik).length} on Pustaka)`);
+      c.expect(listaKoreksi(paket.replace('{hasilTanpaForm.map(', '<HasilDi q={sp} bagian="koreksi" kalimat={banner} />\n{hasilTanpaForm.map(')).length === 1, "the plant that draws a list-level «Koreksi» line was not seen");
       // the sentence is the page's own: `banner` is outcomeLine(sp, ...), and these draws pass nothing from the address
       c.expect(/const banner = outcomeLine\(sp, locale\)/.test(kanonik) && !/sp\.baris[^;\n]*kalimat/.test(kanonik + paket), "the outcome sentence is not the page's own");
       // plants: the heading-with-outcome rule dropped on the owner's page, a listed-rows check dropped from the rule, and a row drawn without the list

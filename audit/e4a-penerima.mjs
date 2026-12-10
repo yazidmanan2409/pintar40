@@ -11,6 +11,7 @@
 //   E4A-D2  that admin reads ZERO rows of the owner's courses, items and releases (the owner's line is not opened)
 //   E4A-W5  a STALE press whose target was withdrawn meanwhile is answered in the section with Daisy's line, the class keeping its release, though no form is left
 //   E4A-W6  the SAME cause on the owner's package page: a school's own package, the stale press answered in the section with no form left
+//   E4A-W8  OWN-2: a crafted row id draws no line on the owner's page while its section IS drawn
 //   E4A-W7  a forged row id in the address draws nothing, the heading included, on both pages
 //   E4A-D3  the same read for an admin of ANOTHER school, a learner and a missing assignment is the same empty answer
 //
@@ -204,6 +205,11 @@ try {
   const laP = sql(`select la.id from public.learning_assignments la join public.org_nodes n on n.id = la.node_id where n.name = 'Kelas E4A P' and la.status = 'ACTIVE' order by la.created_at desc limit 1`);
   const { page: pageS } = await masuk(browser, SIKLUS);
   await pageS.goto(`${APP}/studio/paket/${kursusP}`, { waitUntil: "networkidle" });
+  // OWN-2: with the section DRAWN (the form is on the page), a crafted address naming a row the page does not list draws no line either
+  await pageS.goto(`${APP}/studio/paket/${kursusP}?bagian=koreksi&hasil=gagal&kode=RELEASE_MOVE_TARGET_UNAVAILABLE&baris=00000000-0000-4000-8000-000000000000`, { waitUntil: "networkidle" });
+  const kataPalsuP = (await pageS.locator("#koreksi").count()) ? norm(await pageS.locator("#koreksi").innerText()) : "";
+  const palsuBerformP = (await pageS.locator(`form#koreksi-${laP}`).count()) === 1 && !kataPalsuP.includes("sudah tidak dapat dipilih");
+  await pageS.goto(`${APP}/studio/paket/${kursusP}`, { waitUntil: "networkidle" });
   const formP = pageS.locator(`form#koreksi-${laP}`);
   const adaP = (await formP.count()) === 1;
   if (adaP) {
@@ -228,6 +234,7 @@ try {
   const palsuP = (await pageS.locator("#koreksi").count()) === 0;
   await page.goto(`${APP}/studio/kanonik?bagian=koreksi&hasil=gagal&kode=RELEASE_MOVE_TARGET_UNAVAILABLE&baris=00000000-0000-4000-8000-000000000000`, { waitUntil: "networkidle" });
   const palsuK = (await page.locator('#koreksi:has-text("sudah tidak dapat dipilih")').count()) === 0;
+  periksa("E4A-W8", palsuBerformP, `OWN-2: with the owner's «Koreksi» section drawn (its form on the page), a crafted address naming a row the page does not list draws no line`);
   periksa("E4A-W7", palsuP && palsuK, `a forged row id in the address draws no heading and no line (owner's page ${palsuP}, Pustaka ${palsuK})`);
 } catch (e) {
   periksa("E4A-WALK", false, `the walk stopped: ${String(e.message ?? e).split("\n")[0].slice(0, 300)}`);

@@ -773,7 +773,6 @@ export default async function Paket({ params, searchParams }: { params: Params; 
               each form says which class it moves and where that class is now. */}
           <h2 className="pin-studio-h3">{s("studio.paket.pindah.judul")}</h2>
           {/* E-K4: a move is answered in its assignment's block; here only when it names none on this page */}
-          <HasilDi q={sp} bagian="koreksi" kalimat={banner} barisDiHalaman={[...(bolehPindah ? pindahan.map((a) => a.id as string) : []), ...hasilTanpaForm]} />
           {hasilTanpaForm.map((id) => <HasilDi key={id} q={sp} bagian="koreksi" baris={id} kalimat={banner} />)}
           {bolehPindah ? pindahan.map((a) => {
             const tujuanA = published.filter((r) => r.id !== a.plp_release_id);

@@ -174,7 +174,6 @@ export default async function Kanonik({ searchParams }: { searchParams: Search }
       {bisaPindah.length > 0 || hasilTanpaForm.length > 0 ? (
         <section className={card} id="koreksi">
           <h2 className="pin-studio-h3">{s("studio.paket.pindah.judul")}</h2>
-          <HasilDi q={sp} bagian="koreksi" kalimat={banner} barisDiHalaman={[...bisaPindah.map((a) => a.id), ...hasilTanpaForm]} />
           {hasilTanpaForm.map((id) => <HasilDi key={id} q={sp} bagian="koreksi" baris={id} kalimat={banner} />)}
           {bisaPindah.map((a) => {
             const opsi = pilihanPindah.get(a.id) ?? [];
