@@ -116,6 +116,9 @@ for (const lebar of LEBAR) {
       const sekarangTanpaStempel = barisSekarang.filter((b) => !STEMPEL.test(b));
       const waktu = opsiSemua.length === 0 || opsiTanpaStempel.length > 0 || barisSekarang.length === 0 || sekarangTanpaStempel.length > 0;
       data("baris_sekarang", barisSekarang); data("opsi_tanpa_stempel", opsiTanpaStempel);
+      const cap = (t) => (t ?? "").match(/\d{1,2}\s+[A-Za-z]{3,9}\.?\s+\d{4},?\s+\d{1,2}[.:]\d{2}/)?.[0] ?? null;
+      data("cap_sekarang_vs_opsi", { sekarang: cap(barisSekarang[0]), opsi: cap(opsiSemua[0]?.teks) });
+      P.nyatakan(`E4A-${s}-stempel-beda`, "the now-on stamp and the option stamp", !!cap(barisSekarang[0]) && !!cap(opsiSemua[0]?.teks) && cap(barisSekarang[0]) !== cap(opsiSemua[0]?.teks), { sekarang: cap(barisSekarang[0]), opsi: cap(opsiSemua[0]?.teks) });
       P.nyatakan(`E4A-${s}-stempel`, "options and the «now on» line", !waktu, { opsi: opsiSemua.map((o) => o.teks), baris_sekarang: barisSekarang, opsi_tanpa_stempel: opsiTanpaStempel });
       const pemilikAda = [pemilikNama, kursusJudul].filter((n) => n && teksBagian.includes(n));
       const dihalaman = [pemilikNama, kursusJudul].filter((n) => n && teksHalaman.includes(n)).length; // recorded: Pustaka's own list of received chapters is not the section
@@ -173,6 +176,7 @@ for (const lebar of LEBAR) {
   if (!TANAM.size) await j.langkah("E4A-basi", "school b's admin presses a move whose target release was withdrawn after the page loaded", async ({ foto, data }) => {
     const B = SEKOLAH.b, p = "ds.b.admin";
     const KATA_BASI = EN ? "This release can no longer be chosen for this class" : "Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini";
+    const BARIS_LENGKAP = EN ? "This release can no longer be chosen for this class. Reload the page to see the choices available now." : "Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini. Muat ulang halaman untuk melihat pilihan yang ada sekarang.";
     const KATA_PALSU = EN ? "PINTAR ran into a problem" : "Ada kendala di PINTAR";
     await HALAMAN(p);
     const f = j.page.locator(`#koreksi-${B.la8c}`);
@@ -190,11 +194,21 @@ for (const lebar of LEBAR) {
     const JUDUL = EN ? "Move an assignment to another release" : "Pindahkan penugasan ke terbitan lain";
     const teksBagian = RAPI(await j.page.locator("#koreksi").count() ? await j.page.locator("#koreksi").first().innerText() : "");
     const garisDiBagian = teksBagian.includes(KATA_BASI), judulDiBagian = teksBagian.includes(JUDUL), formAda = await j.page.locator(`#koreksi-${B.la8c}`).count();
+    const garisLengkap = teksBagian.includes(BARIS_LENGKAP);
     data("bagian_judul_dan_garis", { judul: judulDiBagian, garis: garisDiBagian, form_8C: formAda });
     const kini = baca(`select la.plp_release_id from public.learning_assignments la where la.id = '${B.la8c}'`);
     data("url_penuh", j.page.url().replace(APP, "")); data("words_halaman", teks.slice(0, 2500)); data("kalimat_basi", (teks.match(new RegExp(`${KATA_BASI}[^.]*\\.[^.]*\\.?`)) ?? [null])[0]);
     await foto("e4a-b-basi");
-    P.nyatakan("E4A-basi", "the line after the stale press", !!dist && teks.includes(KATA_BASI) && garisDiBagian && judulDiBagian && !teks.includes(KATA_PALSU) && kini === R1, { judul_dan_garis_di_bagian: [judulDiBagian, garisDiBagian], form_8C_tersisa: formAda, ada_baris_basi: teks.includes(KATA_BASI), ada_baris_palsu: teks.includes(KATA_PALSU), kelas_masih_di_R1: kini === R1, distribusi_ditarik: !!dist });
+    // after a RELOAD (the same address without the outcome, as the person would): the line is gone and nothing else changed
+    const tanpaGaris = (t) => RAPI(t.split(BARIS_LENGKAP).join(" ").split(JUDUL).join(" "));
+    const sebelum = tanpaGaris(teks);
+    await j.page.goto(`${APP}/studio/kanonik`); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1500);
+    const teksMuat = RAPI(await j.page.locator("body").innerText());
+    const kiniMuat = baca(`select la.plp_release_id from public.learning_assignments la where la.id = '${B.la8c}'`);
+    data("setelah_muat_ulang", { garis_hilang: !teksMuat.includes(KATA_BASI), sisanya_sama: tanpaGaris(teksMuat) === sebelum, kelas_di_R1: kiniMuat === R1 });
+    await foto("e4a-b-basi-muat-ulang");
+    P.nyatakan("E4A-basi-muat-ulang", "after a reload", !teksMuat.includes(KATA_BASI) && tanpaGaris(teksMuat) === sebelum && kiniMuat === R1, { garis_hilang: !teksMuat.includes(KATA_BASI), sisanya_sama: tanpaGaris(teksMuat) === sebelum, kelas_di_R1: kiniMuat === R1 });
+    P.nyatakan("E4A-basi", "the line after the stale press", !!dist && teks.includes(KATA_BASI) && garisLengkap && garisDiBagian && judulDiBagian && !teks.includes(KATA_PALSU) && kini === R1, { judul_dan_garis_di_bagian: [judulDiBagian, garisDiBagian], form_8C_tersisa: formAda, ada_baris_basi: teks.includes(KATA_BASI), ada_baris_palsu: teks.includes(KATA_PALSU), kelas_masih_di_R1: kini === R1, distribusi_ditarik: !!dist });
   });
   await j.selesai();
   merahSemua += P.merah();
