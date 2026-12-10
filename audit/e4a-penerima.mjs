@@ -9,6 +9,7 @@
 //   E4A-W4  its class nobody started offers the corrected release and the admin presses «Pindahkan»: the assignment is on R2 afterwards
 //   E4A-D1  release_move_options, called as that admin, returns ONLY release_id, version_label, published_at and codes
 //   E4A-D2  that admin reads ZERO rows of the owner's courses, items and releases (the owner's line is not opened)
+//   E4A-W5  a STALE press whose target was withdrawn meanwhile is answered in the section with Daisy's line, the class keeping its release, though no form is left
 //   E4A-D3  the same read for an admin of ANOTHER school, a learner and a missing assignment is the same empty answer
 //
 // Local stack with the synthetic seed AND the harness (the selftest schema is defined by `npx tsx selftest/run.ts`), the production app on
@@ -141,6 +142,41 @@ try {
   const d3 = [opsi(la), opsi("00000000-0000-0000-0000-000000000000")].map((q) => sql("", sebagai(lainAdmin, q)).split("\n").filter((x) => x.startsWith("["))[0]);
   const d3m = sql("", sebagai(murid, opsi(la))).split("\n").filter((x) => x.startsWith("["))[0];
   periksa("E4A-D3", d3.every((x) => x === "[]") && d3m === "[]", `another school's admin, a missing assignment and a learner each get the same empty answer (${d3.join(" ")} ${d3m})`);
+
+  // E4A-W5 (Bob 09:22Z, Z-UX's walk on e47a79f6): a STALE press whose target has since been withdrawn. The class keeps its release and the press is ANSWERED in
+  // the section, though no option is left for that class any more. Last, because withdrawing R2's distribution empties every class's options.
+  const laD = sql(`do $$ declare v_node uuid; v_alpha uuid; begin
+      select la.institution_id into v_alpha from public.learning_assignments la where la.id = '${la}';
+      insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id)
+        select n.institution_id, n.id, 'CLASS', 'Kelas E4A D', n.academic_period_id from public.org_nodes n where n.id = '${kelasA}' returning id into v_node;
+      perform (select fa.la from selftest.f05_fresh_assignment('alpha-admin@synthetic.pintar.test', v_alpha, v_node, '${rel1}', '${kursus}', '${defn}') fa);
+    end $$; select la.id from public.learning_assignments la join public.org_nodes n on n.id = la.node_id where n.name = 'Kelas E4A D' and la.status = 'ACTIVE' order by la.created_at desc limit 1`).split("\n").pop();
+  await page.goto(`${APP}/studio/kanonik`, { waitUntil: "networkidle" });
+  const formD = page.locator(`form[data-koreksi-penerima="${laD}"]`);
+  const adaD = (await formD.count()) === 1;
+  if (adaD) {
+    await formD.locator("select[name=release]").selectOption(rel2);
+    await formD.locator("input[name=alasan]").fill("Perpindahan basi E4a");
+    sql(`do $$ declare v_sys uuid; v_dist uuid; begin
+        select a.auth_user_id into v_sys from public.accounts a join public.role_assignments r on r.person_id = a.person_id where r.role = 'SYSTEM_ADMIN' and r.revoked_at is null limit 1;
+        select d.id into v_dist from public.release_distributions d where d.plp_release_id = '${rel2}' and d.status = 'ACTIVE'
+           and d.institution_id = (select la.institution_id from public.learning_assignments la where la.id = '${la}');
+        perform selftest.as_user_uid(v_sys);
+        perform public.withdraw_release_distribution(v_dist, 'uji E4a W5');
+        perform selftest.as_owner();
+      end $$`);
+    await formD.locator("button[type=submit]").click();
+    await page.waitForURL((u) => u.searchParams.has("hasil"), { timeout: SLOW }).catch(() => {});
+    await page.waitForLoadState("networkidle");
+  }
+  const urlD = new URL(page.url());
+  const bagianD = page.locator("#koreksi");
+  const kataD = (await bagianD.count()) ? norm(await bagianD.innerText()) : "";
+  const tetapD = sql(`select la.plp_release_id = '${rel1}' from public.learning_assignments la where la.id = '${laD}'`);
+  periksa("E4A-W5", adaD && urlD.searchParams.get("hasil") === "gagal" && urlD.searchParams.get("kode") === "RELEASE_MOVE_TARGET_UNAVAILABLE" && tetapD === "t"
+    && (await bagianD.count()) === 1 && kataD.includes("sudah tidak dapat dipilih untuk kelas ini") && (await page.locator(`form[data-koreksi-penerima="${laD}"]`).count()) === 0,
+    `a stale press whose target was withdrawn: back with ${urlD.search.slice(0, 60)}, the class kept its release (${tetapD}), and «Koreksi» says «${kataD.slice(0, 90)}…» with no form left`);
+  await page.screenshot({ path: join(OUT, "03-basi-tanpa-pilihan.png"), fullPage: true }).catch(() => null);
 } catch (e) {
   periksa("E4A-WALK", false, `the walk stopped: ${String(e.message ?? e).split("\n")[0].slice(0, 300)}`);
 } finally {

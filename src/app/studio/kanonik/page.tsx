@@ -31,7 +31,7 @@ export const generateMetadata = judulHalaman("/studio/kanonik");
  * learners already working continue, new sessions do not open (INV-27).
  */
 
-type Search = Promise<{ hasil?: string; kode?: string; ref?: string; n?: string; masalah?: string; bagian?: string }>;
+type Search = Promise<{ hasil?: string; kode?: string; ref?: string; n?: string; masalah?: string; bagian?: string; baris?: string }>;
 
 export default async function Kanonik({ searchParams }: { searchParams: Search }) {
   // CR-87: a tab not this person's sends them to Studio's home (src/lib/studio-tab.ts); the database still decides
@@ -90,6 +90,11 @@ export default async function Kanonik({ searchParams }: { searchParams: Search }
     ? await supabase.from("org_nodes").select("id, name").in("id", [...new Set(bisaPindah.map((a) => a.node_id))])
     : { data: [] as Array<{ id: string; name: string }> };
   const namaKelas = new Map(((kelasRows ?? []) as Array<{ id: string; name: string }>).map((k) => [k.id, k.name]));
+  // Bob 09:22Z (Z-UX's walk on e47a79f6): a press answered for a class of the school's own whose last option has since gone (the target was withdrawn) is
+  // still ANSWERED. The section heading and that one outcome line are drawn for the row the address names, with no form, so a refused press is never silent;
+  // the row must be one of the school's own received, active assignments (no owner fact, no other row)
+  const tugasHasil = sp.hasil && sp.bagian === "koreksi" && sp.baris
+    ? tugasDiterima.filter((a) => a.id === sp.baris && !bisaPindah.some((b) => b.id === a.id)) : [];
 
   const banner = outcomeLine(sp, locale);
   // the owner's ruling (10 Nov): an authorization on the clock of the school it was given to
@@ -167,10 +172,11 @@ export default async function Kanonik({ searchParams }: { searchParams: Search }
         </ul>
       )}
 
-      {bisaPindah.length > 0 ? (
+      {bisaPindah.length > 0 || tugasHasil.length > 0 ? (
         <section className={card} id="koreksi">
           <h2 className="pin-studio-h3">{s("studio.paket.pindah.judul")}</h2>
-          <HasilDi q={sp} bagian="koreksi" kalimat={banner} barisDiHalaman={bisaPindah.map((a) => a.id)} />
+          <HasilDi q={sp} bagian="koreksi" kalimat={banner} barisDiHalaman={[...bisaPindah, ...tugasHasil].map((a) => a.id)} />
+          {tugasHasil.map((a) => <HasilDi key={a.id} q={sp} bagian="koreksi" baris={a.id} kalimat={banner} />)}
           {bisaPindah.map((a) => {
             const opsi = pilihanPindah.get(a.id) ?? [];
             const sudahMulai = opsi.some((o) => o.codes.includes("RELEASE_MOVE_STARTED"));

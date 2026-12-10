@@ -54,6 +54,11 @@ export function salahPenerima(kanonik: string, aksi: string): string[] {
   if (!/\$\{s\("studio\.paket\.pindah\.sekarang"\)\} \$\{when\(terbitSekarang\.get\(a\.plp_release_id\) \?\? null, locale, zonaDari\(a\.institution_id\)\)\}/.test(kanonik))
     salah.push("the receiver's class line does not say which release it is on now, with the options' own date-and-time stamp");
   if (!/const terbitSekarang = new Map\(catalogue\.map\(\(r\) => \[r\.plp_release_id, r\.published_at\]/.test(kanonik)) salah.push("the «now on» stamp is not read from the school's own distributed row");
+  // Bob 09:22Z: a press answered for a row whose last option has gone is still answered: the heading and that one outcome line are drawn, with no form
+  if (!/const tugasHasil = sp\.hasil && sp\.bagian === "koreksi" && sp\.baris\s*\? tugasDiterima\.filter\(\(a\) => a\.id === sp\.baris && !bisaPindah\.some\(\(b\) => b\.id === a\.id\)\) : \[\];/.test(kanonik))
+    salah.push("an outcome for a row of the school's own with no option left is not picked up (and only for that row)");
+  if (!/\{bisaPindah\.length > 0 \|\| tugasHasil\.length > 0 \? \(\s*<section className=\{card\} id="koreksi">/.test(kanonik)) salah.push("the «Koreksi» section is not drawn for an outcome when no option is left");
+  if (!/\{tugasHasil\.map\(\(a\) => <HasilDi key=\{a\.id\} q=\{sp\} bagian="koreksi" baris=\{a\.id\} kalimat=\{banner\} \/>\)\}/.test(kanonik)) salah.push("the outcome line of a row with no option left is not drawn");
   return salah;
 }
 
@@ -78,6 +83,8 @@ export const e4aAppTests: SelfTest[] = [
       c.expect(tanamDesc !== kanonik && salahPenerima(tanamDesc, aksi).length > 0, "the plant that removes the receiver button's description was not seen");
       const tanamSekarang = kanonik.replace('${s("studio.paket.pindah.sekarang")} ${when(terbitSekarang.get(a.plp_release_id) ?? null, locale, zonaDari(a.institution_id))}', '');
       c.expect(tanamSekarang !== kanonik && salahPenerima(tanamSekarang, aksi).length > 0, "the plant that removes the «now on» line was not seen");
+      const tanamHasil = kanonik.replace("bisaPindah.length > 0 || tugasHasil.length > 0 ? (", "bisaPindah.length > 0 ? (");
+      c.expect(tanamHasil !== kanonik && salahPenerima(tanamHasil, aksi).length > 0, "the plant that draws the section only when an option remains was not seen");
       const tanamAksi = aksi.replace('sekolahDari("penugasan", assignment)', 'sekolahDari("kursus", course)');
       c.expect(tanamAksi !== aksi && salahE4a(halaman, tanamAksi, konteks).length > 0, "the plant that puts back the action's owner-school target was not seen");
       return c.verdict("the package page asks CAN_ASSIGN_LEARNING in each assignment's own school and draws only those assignments, and the move's " +
