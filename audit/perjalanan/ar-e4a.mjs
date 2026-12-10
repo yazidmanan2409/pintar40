@@ -186,10 +186,15 @@ for (const lebar of LEBAR) {
     await f.locator("button[type=submit], button:not([type])").first().click();
     await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(2500);
     const teks = RAPI(await j.page.locator("body").innerText());
+    // Bob 09:22Z: with an outcome for a row the «Koreksi» heading and that row's line are drawn even with no form left: both inside #koreksi
+    const JUDUL = EN ? "Move an assignment to another release" : "Pindahkan penugasan ke terbitan lain";
+    const teksBagian = RAPI(await j.page.locator("#koreksi").count() ? await j.page.locator("#koreksi").first().innerText() : "");
+    const garisDiBagian = teksBagian.includes(KATA_BASI), judulDiBagian = teksBagian.includes(JUDUL), formAda = await j.page.locator(`#koreksi-${B.la8c}`).count();
+    data("bagian_judul_dan_garis", { judul: judulDiBagian, garis: garisDiBagian, form_8C: formAda });
     const kini = baca(`select la.plp_release_id from public.learning_assignments la where la.id = '${B.la8c}'`);
     data("url_penuh", j.page.url().replace(APP, "")); data("words_halaman", teks.slice(0, 2500)); data("kalimat_basi", (teks.match(new RegExp(`${KATA_BASI}[^.]*\\.[^.]*\\.?`)) ?? [null])[0]);
     await foto("e4a-b-basi");
-    P.nyatakan("E4A-basi", "the line after the stale press", !!dist && teks.includes(KATA_BASI) && !teks.includes(KATA_PALSU) && kini === R1, { ada_baris_basi: teks.includes(KATA_BASI), ada_baris_palsu: teks.includes(KATA_PALSU), kelas_masih_di_R1: kini === R1, distribusi_ditarik: !!dist });
+    P.nyatakan("E4A-basi", "the line after the stale press", !!dist && teks.includes(KATA_BASI) && garisDiBagian && judulDiBagian && !teks.includes(KATA_PALSU) && kini === R1, { judul_dan_garis_di_bagian: [judulDiBagian, garisDiBagian], form_8C_tersisa: formAda, ada_baris_basi: teks.includes(KATA_BASI), ada_baris_palsu: teks.includes(KATA_PALSU), kelas_masih_di_R1: kini === R1, distribusi_ditarik: !!dist });
   });
   await j.selesai();
   merahSemua += P.merah();
