@@ -2829,3 +2829,10 @@ Full pace resumes on the owner's morning.
 - The stale press maps correctly (RELEASE_MOVE_TARGET_UNAVAILABLE, class unmoved). But the class then has no option left, so «Koreksi» is not drawn, and the outcome line inside it shows nowhere.
 - All else green (60/63 per language; ruling A, must-nots, plants). Sharon content MET on e47a79f6; Daisy's words PASS by code read.
 - Bob's ruling: with an outcome for a row, draw the section heading and that row's outcome line even with no form left. Page only; same key; red test first.
+- 09:34Z Sharon accepts the page fix with four conditions (Addendum 2 in E4A-REBUILD-REVIEW-2395db9b.md):
+  1. The same cause is on the owner's /studio/paket/[course] page: fix both, with one way of drawing.
+  2. Draw only for an ACTIVE own-school row the page lists; a forged or foreign row id draws nothing; the sentence comes from kunciKode.
+  3. Red first on both pages, with plants for a forged row and for a dropped heading rule.
+  4. Nothing she reviewed changes; the diff vs e47a79f6 is pages and tests only.
+- Daisy agrees with the fix; her §2 needs stale-press captures including a reload check.
+- Fresh ci and journeys are needed on the new sha.
