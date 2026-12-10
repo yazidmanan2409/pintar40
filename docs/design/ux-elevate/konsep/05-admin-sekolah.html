@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Standing (7 Dec 2026): PROPOSAL for after 4.1; a visual concept, not implementation approval. Invented data only. PINTAR-05-admin-sekolah.png is rendered from this file. APPROVED items are listed in ../02-DESIGN-DIRECTION.md. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Konsep · Admin sekolah</title>
+<link rel="stylesheet" href="pintar.css">
+<style>
+body { width: 1840px; }
+.dua { display: grid; grid-template-columns: 1440px 1fr; gap: 36px; align-items: start; }
+.layar { border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; background: var(--paper); display: grid; grid-template-columns: 216px 1fr; box-shadow: 0 24px 48px -30px rgba(7,80,86,.35); }
+.sisi { border-right: 1px solid var(--rule); padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; }
+.sisi .merek { padding: 2px 8px 18px; }
+.sisi .konteks { background: #F0EFEA; border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--ink-2); margin-bottom: 8px; } .sisi .konteks b { display: block; color: var(--ink); font-size: 13px; }
+.sisi a { padding: 9px 12px; border-radius: 10px; font-weight: 600; font-size: 14px; color: var(--ink-2); } .sisi a.aktif { background: var(--tint); color: var(--teal); font-weight: 700; }
+.sisi .kaki { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 2px; } .sisi .kaki a { font-size: 13px; padding: 7px 12px; }
+.utama { padding: 30px 40px 36px; }
+.remah { font-size: 12.5px; color: var(--ink-3); }
+.kalimat { font-size: 40px; max-width: 22ch; margin-top: 8px; }
+.badan { display: grid; grid-template-columns: 1fr 340px; gap: 44px; margin-top: 26px; }
+/* readiness path */
+.jalan { position: relative; }
+.tahap { display: grid; grid-template-columns: 40px 1fr; gap: 16px; position: relative; padding-bottom: 18px; }
+.tahap::before { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--rule); }
+.tahap.akhir::before { display: none; } .tahap.sudah::before { background: var(--teal); }
+.tahap .bulat { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--rule); background: var(--paper); display: grid; place-items: center; font-weight: 800; color: var(--ink-3); z-index: 1; }
+.tahap.sudah .bulat { background: var(--teal); border-color: var(--teal); color: #fff; }
+.tahap.kini .bulat { border-color: var(--teal); color: var(--teal); box-shadow: 0 0 0 6px var(--tint); }
+.tahap h3 { font-size: 17px; font-weight: 800; padding-top: 8px; letter-spacing: -.01em; } .tahap.sudah h3 { color: var(--ink-2); font-weight: 700; }
+.tahap small { display: block; color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.tahap .isi { margin-top: 12px; background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; }
+.tahap.kini .isi { border-color: var(--teal); box-shadow: 0 0 0 3px var(--tint); }
+.hitung { display: flex; align-items: baseline; gap: 10px; } .hitung b { font-size: 28px; font-weight: 800; color: var(--teal); letter-spacing: -.02em; } .hitung span { color: var(--ink-2); font-size: 13.5px; }
+.kelas-baris { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
+.kelas-baris div { border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px; font-size: 12px; color: var(--ink-2); } .kelas-baris b { display: block; color: var(--ink); font-size: 14px; }
+.kelas-baris .ok { border-color: var(--teal-3); background: var(--tint-2); } .kelas-baris .kurang { border: 1.5px dashed var(--garis-kuat); background: #fff; } .kelas-baris .kurang span { color: var(--ink-2); font-weight: 700; }
+.isi .tombol { display: flex; gap: 8px; margin-top: 14px; }
+.kanan .label { margin-bottom: 8px; }
+.menunggu-a { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px 4px; margin-bottom: 14px; } .menunggu-a a { display: flex; justify-content: space-between; padding: 11px 0; border-top: 1px solid var(--rule); font-weight: 600; font-size: 14.5px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } .menunggu-a a span { color: var(--ink-3); text-decoration: none; }
+.tugas { background: var(--teal); color: #fff; border-radius: 14px; padding: 18px 20px; } .tugas .label { color: #BFE0DC; } .tugas h3 { font-size: 17px; font-weight: 800; margin: 5px 0 5px; line-height: 1.25; } .tugas p { font-size: 13px; color: #D8ECE9; } .tugas .btn { background: #fff; color: var(--teal); margin-top: 12px; }
+.cari { margin-top: 22px; height: 44px; border-radius: 12px; border: 1.5px solid var(--rule); background: #fff; display: flex; align-items: center; padding: 0 14px; color: var(--ink-3); font-size: 14px; }
+.grup { margin-top: 16px; } .grup a { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--rule); font-weight: 600; font-size: 14px; } .grup a span { color: var(--ink-3); font-weight: 500; font-size: 12.5px; }
+.catatan-kolom { display: grid; gap: 20px; padding-top: 6px; } .catatan-kolom .catatan { max-width: none; }
+.lain { margin-top: 30px; padding-top: 18px; border-top: 2px solid var(--teal); display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; font-size: 12.5px; color: var(--ink-2); } .lain b { display: block; color: var(--teal); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="papan">
+  <header>
+    <div><div class="label teal">Konsep 05 · Admin sekolah · desktop</div><h1>Sekolah baru, langkah demi langkah sampai siap</h1></div>
+    <p>Daftar «Persiapan sekolah» adalah ide terbaik di halaman admin hari ini, tetapi tertimbun di atas indeks pengaturan berisi tujuh belas tautan. Di sini ia menjadi halamannya sendiri: langkah bernomor, satu langkah berikutnya. Pengaturan lain tetap ada, satu klik jauhnya. Data rekaan.</p>
+  </header>
+
+  <div class="dua">
+    <div class="layar">
+      <aside class="sisi">
+        <div class="merek">PINTAR</div>
+        <div class="konteks">Admin sekolah<b>SD Tunas Harapan</b></div>
+        <a class="aktif">Persiapan</a><a>Orang</a><a>Aktivasi akun</a><a>Studio</a><a>Pengaturan</a>
+        <div class="kaki"><a>Bantuan</a><a>Laporkan masalah</a><a>ID · EN</a><a>Wahyu Nugroho ▾</a><a>Keluar</a></div>
+      </aside>
+      <main class="utama">
+        <div class="remah">SD Tunas Harapan / TA 2026/2027</div>
+        <div class="label teal" style="margin-top:18px">Persiapan sekolah</div>
+        <h1 class="kalimat">Dua langkah lagi sebelum semua kelas siap.</h1>
+        <div class="dasar" style="margin-top:14px"><span><b>Keadaan:</b> diperiksa Senin, 7 Des 2026, 09.05 WIB · struktur 1 bagian, 6 tingkat, 12 kelas</span></div>
+
+        <div class="badan">
+          <div class="jalan">
+            <div class="tahap sudah"><div class="bulat">✓</div><div><h3>Struktur sekolah</h3><small>1 bagian · 6 tingkat · 12 kelas</small></div></div>
+            <div class="tahap kini"><div class="bulat">2</div><div><h3>Murid ditempatkan di kelas</h3><small>Satu daftar per kelas. Tempel dari spreadsheet atau unggah berkas; PINTAR menunjukkan apa yang akan terjadi sebelum menyimpan.</small>
+              <div class="isi">
+                <div class="hitung"><b>286</b><span>murid sudah ditempatkan di 10 kelas</span></div>
+                <div class="kelas-baris">
+                  <div class="ok"><b>1A</b>24 murid</div><div class="ok"><b>1B</b>25 murid</div><div class="ok"><b>2A</b>23 murid</div><div class="ok"><b>2B</b>24 murid</div><div class="kurang"><b>3A</b><span>belum ada murid</span></div><div class="kurang"><b>3B</b><span>belum ada murid</span></div>
+                </div>
+                <p style="font-size:12.5px;color:var(--ink-3);margin-top:8px">Tampil 6 dari 12 kelas · <span class="tautan">semua kelas</span></p>
+                <div class="tombol"><span class="btn kecil">Tambahkan murid ke 3A</span><span class="btn kecil sekunder">Kelas lain</span></div>
+              </div></div></div>
+            <div class="tahap akhir"><div class="bulat">3</div><div><h3>Setiap kelas punya guru</h3><small>Berikan peran Guru untuk kelas itu di «Orang». 9 dari 12 kelas sudah punya guru.</small></div></div>
+
+            <div class="lain">
+              <div><b>Admin kedua</b>Sekolah ini punya satu admin sekolah. Admin kedua dapat membantu memulihkan akun bila yang satu berhalangan.</div>
+              <div><b>Batas ketuntasan</b>Ditetapkan per bab sebelum bab disediakan untuk kelas.</div>
+              <div><b>Urutan langkah</b>Urutan ini saran. Semua halaman tetap bisa dibuka.</div>
+            </div>
+          </div>
+
+          <div class="kanan">
+            <div class="menunggu-a"><div class="label">Menunggu Anda</div><a>12 akun menunggu aktivasi<span>›</span></a><a>1 permintaan perpindahan murid<span>›</span></a></div>
+            <div class="tugas"><div class="label">Langkah berikutnya</div><h3>Tambahkan murid ke 3A dan 3B</h3><p>Dua kelas belum punya murid. Guru 3A sudah ditugaskan dan menunggu.</p><span class="btn kecil">Tambahkan murid</span></div>
+                        <div class="grup">
+              <div class="label" style="margin-top:26px">Sering dipakai</div>
+              <a>Orang dan peran<span>48 staf</span></a>
+              <a>Aktivasi akun<span></span></a>
+              <a>Pindah kelas<span></span></a>
+              <a>Perpindahan murid antarsekolah<span></span></a>
+              <a>Batas ketuntasan<span></span></a>
+              <a>Semua pengaturan<span>17</span></a>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="catatan-kolom">
+      <p class="catatan"><span class="nomor">1</span><b>Halaman pertama admin adalah kesiapan sekolah.</b> Daftar «Persiapan sekolah» yang sudah ada dijadikan jalan bernomor, dengan komponen jalur yang sama seperti jalur murid.</p>
+      <p class="catatan"><span class="nomor">2</span><b>Langkah yang sedang dikerjakan dibuka.</b> Tiga langkahnya sama dengan daftar yang sekarang. Bukan hanya «Belum · Murid yang sudah ditempatkan di Kelas · 0»: kelas mana yang sudah, mana yang belum, dan tombol untuk kelas berikutnya.</p>
+      <p class="catatan"><span class="nomor">3</span><b>«Menunggu Anda» lalu «Langkah berikutnya».</b> Yang diajukan orang lain kepada admin (aktivasi, perpindahan) di daftar putih; langkah jalur persiapan di kartu teal. Apakah aktivasi termasuk «Menunggu Anda» admin adalah pertanyaan lingkup untuk Bob.</p>
+      <p class="catatan"><span class="nomor">4</span><b>Tujuh belas tautan menjadi enam yang sering dipakai.</b> Tidak ada yang dihapus dan tidak ada fitur baru; «Semua pengaturan» tetap satu klik. Hari ini ada enam menu di samping dan tujuh belas tautan di halaman, termasuk «Sistem & Konfigurasi» di dalam «Konfigurasi».</p>
+      <p class="catatan"><span class="nomor">5</span><b>Setelah semua siap,</b> halaman ini berganti menjadi keadaan sekolah sehari-hari: yang menunggu admin (aktivasi, perpindahan, laporan masalah). Jalan persiapan tetap bisa dibuka.</p>
+      <p class="catatan"><span class="nomor">6</span><b>Tombol berbahaya tidak di setiap baris.</b> Di halaman struktur hari ini setiap kelas membawa tombol merah «Nonaktifkan»; usulannya: di dalam menu baris, dengan konfirmasi yang sudah ada.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

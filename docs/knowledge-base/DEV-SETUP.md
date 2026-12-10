@@ -118,6 +118,16 @@ A faster inner loop is the golden database: `npm run db:golden`, then `db:clone`
 - **Never run the self-tests or plants on a database holding the audit world.** `scripts/dev/titik-lokal.mjs` refuses it. Run `supabase db reset --local` first.
 - **Never skip, disable or quarantine a test or plant to get green** (CLAUDE.md).
 
+**Traps found while building AR-D (7 Dec), OBSERVATION by the outgoing Second Eye session, not yet reviewed by Bob:**
+
+- **A full local run needs two constants.** `SUPABASE_DB_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres` and `CARD_PEPPER` set to CI's synthetic value (as written in `ci.yml`'s `selftest` step). Without `CARD_PEPPER`, `BOB26-K01` fails for that reason alone (it passes alone with it set).
+- **`DR-S14` and `DR-D02` need the storage service,** which the local stack in this container does not run. They are red locally and green in CI; read them as «CI only», and name them in the run's report so nobody calls the run green or red by the word alone.
+- **Order dependence on a used database.** After an earlier run, or after a killed one, `L1F4-K05`, `L1F4-K09` and `L1F4-R01` can be red on the same code that is green on a fresh database (K05's cause is in `docs/post-4.1/ar79/ar-d/ARD-BUILD.md`; K09 and R01 were seen red on a database that two killed runs had used, and green after `supabase db reset --local`: 1492 passed, only the two storage rows red). So: reset before a **decisive** full run, and treat a red on a used database as unproven until it is reproduced on a fresh one.
+- **One runner at a time, and do not edit `src/` or `selftest/` during a full run.** Two runners on one database corrupt each other's fixtures, and the runner builds and fingerprints the bundle (§5), so an edit mid-run makes the run's result about a tree that no longer exists. A full run takes about 9 to 10 minutes.
+- **A killed run can print «done».** If a wrapper writes a done marker after `pkill`, the marker is the wrapper's, not the suite's. Trust only the suite's own exit line and its count line.
+- **The database that is simply down looks like hundreds of reds.** After the container has idled, a run against a dead Postgres on 54322 fails every db row with «Is the server running on that host and accepting TCP/IP connections?» (for example `D2R-*`, `R1-*`: «fable01.sql definition failed»). That is the machine (§8), not the code: restart dockerd (`siap.sh`, or detached `setsid nohup dockerd`), wait for `pg_isready`, run again.
+- **`selftest:build-identity` is its own CI step and is not part of `selftest/run.ts`.** `ci.yml`'s install job runs it before the build; a full `run.ts` does not. `preflight.sh` runs it (F · §1.7); a hand-run list of «full suite, lint, typecheck» does not, and missed it on PR #53: `ci` run 47768009872 on `ee51e051` was red in «install · lint · typecheck · build» because a selftest file's directory walker skipped `.next` with `if (n === ".next") continue` (`build-identity.check.ts`: «no selftest file reaches .next except through compiledBundle()»). The guard exempts a walker only when it is written as `new Set([...])` (or `e.name === ".next"` / `IGNORED`; see `walkSkip` in the check), so a skip list is a `Set`: `const LEWATI = new Set(["node_modules", ".next", ".git"])`. Fixed in `bd91d359` (test file only, +2/−1). Before any push: `npm run -s selftest:build-identity`.
+
 ## 8 · When Docker or the ports misbehave
 
 | Symptom | What to do |
@@ -132,6 +142,21 @@ A faster inner loop is the golden database: `npm run db:golden`, then `db:clone`
 ## 9 · The journeys and the synthetic world
 
 These live on `claude/audit-79-world` until KB-D's move is approved. Follow **`audit/79/MENJALANKAN.md` there**, from step 1. It reuses everything above, and adds Mailpit, the build env for port 3999, `audit/dunia/muat.sh`, the J1–J12 harnesses and the A1/A2 assertions.
+
+### 9a · The release crawl (`audit/crawl.mjs`, CI's `audit-journeys.yml` job A) by hand, locally
+
+> **Standing: OBSERVATION** (the audit builder, run on main 3db85b82, 1 Dec). Carried here from `claude/audit-79-world` in the 7 Dec consolidation, which closes the «§9a notes» gap. Since 7 Dec, siap.sh pulls images by the lock's digest (C2/C3, Sharon MET a39101d3), so re-confirm steps 2–4 in the gap-2 re-run from zero.
+
+**Run here: GREEN.** Main `3db85b82`, 20:23–20:39Z, `crawl.mjs` exit 0: 14 personas in three seeded schools, every one with **broken=0**. axe: 54 screens clean, could not run on 0. Two recorded refusals, both a teacher on `/mengajar/<class>/siapa` («Halaman ini belum tersedia untuk akun Anda»); they are recorded, not judged, and the crawl stays green.
+
+The workflow's steps, and what a local machine needs that CI doesn't (each one met here):
+1. In your checkout's `supabase/config.toml` **only, never committed**: `site_url` and `additional_redirect_urls` to `http://127.0.0.1:3999`, and the first `enable_signup = true` set to `false` (the workflow's sed lines). Restore it afterwards with `git checkout supabase/config.toml`.
+2. **Locally, first remove `siap.sh`'s Mailpit** (`docker rm -f mailpit`). It holds 54324/54325, which the workflow's stack start wants for its own mail service. A CI runner has none, so it never meets this; seen here as «supabase start» failing.
+3. `supabase stop`, then `supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta` (Mailpit NOT excluded), then `supabase db reset --local`.
+4. The app's own sink: `docker run -d --name pintar-mailpit -p 127.0.0.1:54335:1025 -p 127.0.0.1:54334:8025 axllent/mailpit:v1.31.3 …` (the workflow's line).
+5. Export the build env exactly as the workflow's «Build and start the release» step does (names in §4; `PINTAR_SMTP_PORT` is **54335** here). Then `npm run build` and `npx next start -p 3999 -H 127.0.0.1`.
+6. `cd audit`, then `APP_URL=http://127.0.0.1:3999 APP_DIR=<the checkout> OUT_DIR=<somewhere> node crawl.mjs`. **CI runs `npm install` in `audit/` (playwright 1.55.0, axe-core) and `npx playwright install`.** Where a second Playwright may not be installed (a cloud session), link the preinstalled one: `mkdir -p node_modules && ln -s "$(npm root -g)/playwright" node_modules/playwright`. ES module imports don't search the global folder, so without the link it stops at `ERR_MODULE_NOT_FOUND: Cannot find package 'playwright'`. Here that ran Playwright **1.63.0, not the pinned 1.55.0**; axe-core resolves from the app's own `node_modules`.
+7. Afterwards: stop the app, `docker rm -f pintar-mailpit`, restore `config.toml`, `supabase stop`, then `scripts/dev/siap.sh` (READY again).
 
 ## 10 · What a full run checks (for reading a result)
 

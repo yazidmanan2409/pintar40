@@ -24,3 +24,17 @@
 
 ## Not in scope
 The files Daisy marks «not to copy»: the logs, the proposals, `alat/` and the old `src/` copies.
+
+## PR #45 (head 47338eabb1e9ba62725f8335a3b54d0a86126ee7): the PASS carries (2026-12-01 ~16:10Z)
+- **233 files** (232 added; `docs/knowledge-base/H-experience.md` modified). **Every one is byte-identical to a2aeb1b5**, which I checked blob by blob.
+- **The only difference from what I reviewed:** `sistem-desain/alat/` (14 build-tool files) is left out, because main's tsc fails on them. That is a subtraction, so nothing new is published.
+- **required: ci green on 47338eab, read from the API.**
+
+## PR #45 head moved to 4c084680a7582144e0ea6301fe7594225be7ed46: the PASS carries (2026-12-01 ~16:35Z)
+- **`git diff 47338eab 4c084680`:** one file, `docs/knowledge-base/H-PRINSIP.md` (+4). It is blob-identical to ux-1 a3023fa9. Those 4 lines are Daisy's three-outcomes wording, with no personal or security content.
+- **required: ci green on 4c084680, read from the API.**
+
+## PR #45 brought up to date: e2633d059ee209a22a04900dbabaa7e9d8dd8212, a main-merge only; the PASS carries (2026-12-01 ~19:10Z)
+- **Parents:** 4c084680 (my PASS) and 3db85b82 (main). The API confirms the head.
+- **Against main it differs in exactly 233 files, each blob-identical to 4c084680.** The diff from 4c084680 under `docs/coordination/ux` and `docs/knowledge-base/H-*` is empty.
+- **required: ci green on e2633d05, read from the API.**

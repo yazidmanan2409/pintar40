@@ -824,4 +824,976 @@ Bob paces the work. The usage allowance is shared by every session.
   - **preflight.sh: RUN GREEN.** Suite 1535/0, with 1 justified skip (F01-R04, which is green only in CI). Plants 195/195; redcase PASS.
   - **crawl.mjs journeys: GREEN** on the third attempt. 14 personas, broken=0; axe found 54 screens clean. The two local fixes (Mailpit ports; linking Playwright, which ran 1.63.0 rather than the pinned 1.55.0) are in §9a. Two refusals were recorded, not judged.
   - **What remains for gap 2:** the F §2 amendment (Second Eye with Z-UX), then a re-run from zero. The §9a notes ride the next consolidation.
-- **21:03Z: #48 merged** at da034393 (19/19 green, clean; Sharon PASS re-reviewed) as merge commit **8d4a0bfa** on main, under the owner's approval of the narrowly scoped scanner correction (KB-E ii). The additional workflow change stays deferred until there is demonstrated need.
+- **21:43Z: #49 merged** at 65aee4cd (19/19 green, clean; Sharon confidentiality PASS, record PR49-KB-CONSOLIDATION-65aee4cd.md; C-R5-1 kept as written, as a correctness inconsistency rather than an attack path) as merge commit **5cbf08cf** on main, under the delegation. Main now carries the accuracy read, the research decisions, the plan of record to 21:03Z, and HANDOVER.
+
+### End of session, 2 Dec 2026, 22:52Z (05:52 WIB), paused on the owner's instruction
+- **main 5cbf08cf: ci success** (#45 fe52bee1, #48 8d4a0bfa, #49 5cbf08cf merged today). Staging 318; production 111, untouched. Open PRs: only #9 (dormant).
+- **AR-C** (ar79/ar-c ee6c07b4): rows 0–6 MET on code. Row 5's captures are pushed for Daisy, and ARC-C507 was found and fixed on them (red 3c708e93, fix 5d66ba3c). **Pending:** Daisy's capture PASS; Sharon's /peta proof ruling; **row 5b (C-R5-1, Medium, required before the freeze)** next, red first, with Daisy's words; then row 7, the checklist, «settled», the walk, merge and staging.
+- **KB:** gap 2 remains: the F §2 amendment (Second Eye with the audit builder), the re-run from zero, and the DEV-SETUP §9a notes onto main. Then Sol's two assessments.
+- **Owner:** create pintar-restricted (Sharon only); the staging teacher's role address; the CLAUDE.md line; Dr Gladys and legal for KB-B; billing (the spend alarm).
+- **The team was told to pause at a clean point,** push, and record its state. Their branch heads are added here as they reply. **The two-hourly driver is disabled;** re-enable it on resume.
+- **Sharon, paused 22:54Z:** claude/gracious-lamport-0m1qjr at 9be9226a, clean; nothing restricted held locally. **The /peta proof was RULED at 20:30Z** (source pins plus the chapter page at runtime are enough; no runtime /peta case). Pending from her: row 5b's review on push, then the staging set; the R5-A to R5-C fixes; AR-C's freeze read; pintar-restricted; KB-B after AR-C.
+- **Daisy, paused 22:57Z:** ux-1/daisy-experience at c6219341; resume note in LANJUT-DAISY.md. **Correction to the state above:** row 5 at ee6c07b4 is judged **NOT YET** by Daisy (ARC-KATA 61c23098). R5-A and R5-B block; R5-C is ruled by Sharon under Daisy's rule. All three are built locally by Second Eye, pending run r25 and a push; Daisy's PASS follows the recapture at 390 and 320, including the new map.kosong line. **Row 5b's words were already sent** (ARC-KATA «Row 5b», 0d8735e1: hasil.tidak_dihitung, hasil.tanpa_hasil_resmi, each with _arti), and Second Eye reports them built as written. Pending from her: the Indonesian wording of the guidance principle; the path has been sent.
+- **The audit builder, paused 22:58Z:** claude/audit-79-world at 80edfce2, clean; config.toml restored in every worktree; nothing running. The local stack holds the audit world (fixture j3-pemetaan-campur): reset it before any selftest. Pending (LANJUT-Z-UX.md): the AR-C freeze walk on the sha (G3 built and shown red; C1, C1-approved, C2/R-1 and C6 to build; C5 a skeleton); the F §2 amendment with Second Eye; the re-run from zero for gap 2; the KB-D consolidation proposal after AR-C.
+- **Second Eye, paused 23:04Z:** ar79/ar-c at **fc737b76** (record commit; code head 4fd511c4), with nothing unpushed and no CI dispatched. **Row 5b is fully built,** red first, with its migration 20270128180000 (sha256 c800f210…) in this push. **r27 on 4fd511c4 is GREEN:** lint 0 errors, tsc clean, static 1093/0, sweep 1456/0, app 250/0 with 1 justified skip, C1W-J02 PASS. It covers row 5b, Daisy's R5-A and R5-B, Sharon's R5-C ruling (a), and map.kosong. Runs r23 (app), r24 and r25 are void; r26 is superseded. **Pending:** Sharon's checks on the 5b migration, after which it joins the staging set; Daisy's recapture at 390 and 320 and her PASS; then F §2, row 7, and the checklist.
+  - **Crossed record, to settle on resume:** Second Eye lists Sharon's /peta D5-1 ruling as still open, while Sharon reports it RULED at 20:30Z (source pins plus the chapter page at runtime). Bob tells Second Eye on resume.
+- **23:10Z: Sharon, before stopping: AR-C row 5b and R5-C are MET on code** at fc737b76; **C-R5-1 is closed on code.** **Migration 321** (20270128180000, sha256 c800f2106c129abb0a9034212c47b1004483c9a28a5089ee8f6a228b9563e301) joins the AR-C staging set (319, 320, 321): add session_outcome to the catalogue query; the expected BEFORE and AFTER values are in ARC-BUILD.md. /peta is already ruled. Sharon's branch head is the commit after 9be9226a, with a clean tree. **Row 5 now waits only on Daisy's recapture and PASS.**
+- **23:13Z: Second Eye, a record-only commit:** ar79/ar-c at **1d8978db** (code head 4fd511c4 unchanged). It records Sharon's 23:10Z verdict and corrects the /peta line, which was already ruled. **The crossed record is settled.** All four are paused; the driver is disabled until the owner resumes.
+
+### 2 Dec 2026, resumed on the owner's instruction (00:48Z, 07:48 WIB): «resume, and control the pace»
+- **Nothing moved while paused:** main 5cbf08cf; ar79/ar-c 1d8978db (code 4fd511c4); audit-79-world 80edfce2.
+- **Pace, set by Bob:** one task per person, reported when done; no full local run unless code changes; no CI dispatch until Bob calls the freeze; one KB PR at a time; a finding is fixed red first before anything new starts.
+- **Assigned now:**
+  - **Second Eye:** the row 5 recapture at 390 and 320, including row 5b's two states.
+  - **Daisy:** judge it. While she waits, the Indonesian wording of the guidance principle.
+  - **The audit builder (in parallel, independent):** finish the freeze-walk checks (C1, C1-approved, C2/R-1, C6, C5), each shown red.
+  - **Sharon:** one staging checklist for 319, 320 and 321.
+- **Then, in order:** F §2 (Second Eye with the audit builder), row 7 with Sharon's review, the pre-settle checklist, «settled», the walk, merge, and staging under §2. After that: the gap-2 re-run from zero, and the next KB consolidation.
+- The driver is re-enabled (next run 02:48Z).
+- **00:51Z: Sharon's AR-C staging checklist is ready:** docs/coordination/reviews/sharon/ARC-STAGING-CHECKLIST.md at 54639505 on claude/gracious-lamport-0m1qjr. It covers the order 318 → 319 → 320 → 321 with exact shas (recompute at the frozen head; stop on mismatch); step 0 = 0; a single BEFORE/AFTER catalogue query (session_outcome, prosrc checks, last_migration); the expected values; the API evidence needed for her verdict; and stop-and-report on anything unexpected. It supersedes ARC-BUILD.md's «ONE CURRENT SET». Sharon now waits for row 7 and the freeze.
+- **00:56Z: Daisy's Indonesian wording of the guidance principle** is recorded in ACTIVE-GOVERNANCE §5 (80f570d8; kata-terlarang v3.3, 0 hits). It rides the next consolidation. Daisy now waits for the recapture.
+- **00:58Z: the recapture is BLOCKED by infrastructure** (Second Eye). A fresh container: two pinned images (kong:2.8.1, supabase/storage-api:v1.72.1) won't pull. Docker Hub returns 429, and the mirror hosts (ECR's CloudFront CDN, GHCR's blob host) are refused by the network policy. ar79/ar-c is unchanged at 1d8978db.
+  - **Bob reorders while blocked:** Second Eye does the F §2 amendment now (documentation only, no stack), with the audit builder, on `claude/kb-f2` from main. One digest retry at about 01:30Z; if the pull succeeds, the recapture resumes as the priority.
+  - **If it fails, it goes to the owner:** allowing the two mirror hosts in the pintar40 environment, which takes effect in a new session. The Default environment is not edited for a repository need.
+- **01:12Z: the F §2 amendment is drafted** (Second Eye): claude/kb-f2 at 7f6bebbd, from main, with one file (F-dev-verification.md, §2 only). The ⚠ box is kept and struck through; the seven test-drive corrections are folded into their steps; new are step 3's image and host fact (2 Dec) and step 10's stale next-server. It is marked «Re-run of the amended steps: not yet done». It waits on the audit builder's co-review, then rides the next KB consolidation.
+- **01:21Z: the AR-C walk checks are ready** (audit builder): claude/audit-79-world 8b159ec1. Each check was red on its plant on 1d8978db, with calibration green. J3 covers C1, C1-guru, C1-lanjut, C1-approved, C2/R-1, and C5 + L-59; J4 covers C6-akhir, C6-waktu and G3. They are red-first proofs on a moving head, not a verification; the walk waits for the freeze. Next for the audit builder: co-review F §2.
+  - **Observation, sent to Daisy to rule (not a red):** the teacher's «Atur» on an untimed sitting with no close date says nothing about time, because atur.tanpa_batas is drawn only with a close date.
+- **01:24Z: the audit builder PASSes F §2, with three notes:** step 4 (golden-db.sh prints only «Connection refused», and a leftover `_building` database must be dropped by hand); step 3 (a running session *can* switch to another existing environment with the owner's approval; «never the Default» stands); step 7 (F01-R04 is the one CI-only justified skip). Second Eye folds them in on claude/kb-f2. The re-run from zero comes after the freeze walk.
+- **01:28Z: AR-C row 5c placed** (Daisy, ARC-KATA 1367341f, from the audit builder's C6-waktu observation). On the teacher's «Atur», an untimed sitting with no close shows atur.tanpa_batas_polos «Tanpa batas waktu» / «No time limit». atur.tanpa_batas stays for the case with a close, and neither shows «Tambah waktu». It is one condition and two keys, with no migration.
+  - **Order for Second Eye:** fold the F §2 notes, then one pull retry, then 5c red first, then (if the pull works) one full local run and a single recapture of rows 5, 5b and 5c, so Daisy judges once. The audit builder extends C6-waktu to assert 5c and shows it red. Sharon reviews 5c with row 7.
+- **01:26Z: F §2 is final:** claude/kb-f2 at **fe409ddf**, with the audit builder's three notes and two minor points applied (steps 3, 4, 7 and 11, and bersih.sh under /tmp). It rides the next KB consolidation. The re-run from zero (Second Eye and the audit builder) is scheduled after the AR-C freeze walk.
+- **01:30Z: the one pull retry FAILED** (Docker Hub 429 again). The pintar40 environment does not list the two mirror hosts, and Second Eye's session cannot switch environments while it runs.
+  - **01:39Z: worked around without a network change.** The audit builder's stack is READY, so on Second Eye's row 5c head they do the full local run (preflight) and the recapture of rows 5, 5b and 5c for Daisy. This is evidence for Daisy, not the freeze walk. Second Eye does row 5c, then row 7, red first.
+  - **The owner's network change is therefore not needed now.** It stays an option if both stacks become unavailable: two hosts in the pintar40 environment, effective in a new session.
+- **01:38Z: C6-waktu is extended to row 5c** (audit builder, 559e0bdc): W3 is red on 1d8978db as expected, and all three are red with the plant in place.
+- **01:37Z: row 5c is built** (Second Eye): red bf278ec2 (ARC-C5C1, static, with a plant), fix 31ab2c0d, no migration; ARC-C5C1 and its neighbours green, tsc clean, lint 0 errors. **ar79/ar-c is at b9591ce4.** No full run (Second Eye's stack is down).
+  - **01:41Z: the audit builder has the go:** a full local run and the recapture of rows 5, 5b and 5c on b9591ce4, for Daisy. Second Eye moves to row 7, red first.
+- **01:53Z: row 7 is pushed:** ar79/ar-c at **0be7d015** (audit/journey.mjs plus ARC-BUILD.md; the app is unchanged from b9591ce4). Three journey-B steps: S21k retake approved (with R-1 at 1280, 390 and 320); S21l retake open, with the result in force on both sides; S21m ended by the teacher (ruling 96). Its red and green steps both need a stack.
+  - **Routed to the audit builder on 0be7d015, in order:** (1) preflight plus the recapture for Daisy, on two new fixtures made through product paths (j3-disisihkan, j3-tanpa-resmi); (2) row 7 red (steps on main 5cbf08cf) and green, which is also the steps' shakedown. A harness failure is not counted. Sharon reviews rows 5c and 7 together. Next: the pre-settle checklist.
+- **02:00Z: Sharon:** row 5c is MET; row 7 is MET on code, pending the audit builder's red-then-green journey runs. Migrations 319–321 are unchanged at 0be7d015, and the staging checklist stands (record 4e7d6ee6). **Every AR-C row now has Sharon's verdict.** What remains before the pre-settle checklist: Daisy's capture PASS and the row 7 runs.
+- **02:19Z: the audit builder's first preflight on 0be7d015 is VOID** (the container restarted at about 02:13Z, during plants). Its suite step had read 1597/0 with 1 justified skip, but it is not counted. The re-run is split into two complete parts with their own verdicts (A: plants and redcase; B: lint, tsc, build-identity and the suite), then the recapture, then journey B red and green.
+  - **Their review of S21k–S21m (read):** each proves what it claims. Resuming the same sitting and «no raw minutes» are covered by C1-lanjut and C6-akhir.
+  - **The local journey runs on Chromium only** (no Firefox or WebKit here). The other browsers are proven by CI's journeys at the freeze.
+- **03:22Z: the owner sets the pause point:** the AR-C freeze, once CI and the journeys on the frozen sha are green and recorded (Bob's recommendation). Until then the work carries on as set: preflight A and B, the recapture and Daisy's verdict, row 7 red and green, then the pre-settle checklist and the freeze. **After the pause, on resume:** the walk on the frozen sha, merge, staging (checklist 54639505), the KB consolidation, and the gap-2 re-run. All four have been told.
+- **03:40Z: the full local run on 0be7d015 is GREEN** (audit builder, two complete preflight runs). A: plants 195/195, redcase PASS. B: lint, tsc and build-identity PASS; suite 1597/0 with 1 justified skip (F01-R04, CI-only); 0 FAIL, 0 INFRA. **The recapture for Daisy** is at claude/audit-79-world acbcf76d (audit/79/tangkapan/0be7d015/daisy-row5-5b-5c/) and has been sent to Daisy and Second Eye. Next: journey B, red on main, then green.
+- **03:44Z: Daisy on the recapture** (ARC-KATA 49477768): **row 5 PASS, row 5c PASS; row 5b NOT YET.** R5-D: the home and «Apa berikutnya» show siklus.habis («Tidak ada lagi yang menunggu…») beside a 5b state. R5-E: Hasil Belajar calls the chapter «sedang dikerjakan» (new key hasilbelajar.belum_berlaku). The result page is right for both states.
+  - **Routed:** Second Eye fixes R5-D and R5-E red first (static), with no full local run. The audit builder recaptures the three pages on the new head after journey B. The frozen sha's CI is the full run. Sharon sees the diff.
+- **03:51Z: two owner directives on CI resources** (recorded in ACTIVE-GOVERNANCE §2). Bob verified the runners (all standard GitHub-hosted Linux; perf-regional self-hosted on the owner's machine; nothing chargeable). The spend alarm is corrected in **PR #50** (claude/ci-spend-correct af1ab6de): consumption is not expenditure, 600 is advisory and never red, waste stays red, and a chargeable runner is new red. It is with Sharon for review.
+  - **Root cause of the high consumption (18 Nov – 2 Dec, 327 runs):** audit-79-dunia.yml ran 73 times, 64 on push and 57 cancelled; ci ran 113 times (29 cancelled by supersede, 10 failed); the journeys ran 48 times (20 cancelled, 10 failed). **Recommended to the owner:** make audit-79-dunia dispatch-only (a workflow change). Interim: the audit builder pushes once per finished task.
+- **03:54Z: Sharon PASSes PR #50** at af1ab6de (record PR50-CI-SPEND-af1ab6de.md). No gate is weakened; permissions, triggers and runner are unchanged. With the script reverted, CI-W01 fails. It touches .github/workflows, so **the merge is the owner's**, on green ci.
+- **03:59Z: R5-D and R5-E are fixed** (Second Eye): red 8445d468 (ARC-C5B4/5, static), fix ecd603b8 (display only), plants 7fc63af7. **ar79/ar-c is at 7fc63af7**, the freeze candidate; the whole suite without a stack reads 623/0. Routed: journey B green and the three-page recapture on 7fc63af7 (audit builder); Sharon confirms 5b's MET carries. There is no new full preflight; the frozen sha's CI is the full run.
+- **04:03Z: Sharon: row 5b's MET carries to 7fc63af7.** R5-D and R5-E are display only, migrations 319–321 recompute unchanged, and there is no RPC or grant change. Sharon now waits only for row 7's green run.
+- **04:13Z: journey B red on main is not counted, for a harness reason** (audit builder). S21k was BLOCKED because `tugasBab()` takes the chapter's newest assignment, and an earlier S26 step creates a second one; S21l and S21m blocked after it. The rest of journey B: PASS 82 (BD11 blocked: no Firefox or WebKit locally). Second Eye fixes the step; then red AND green are re-run (green on 7fc63af7 is held until then). The three-page recapture on 7fc63af7 is running.
+- **04:19Z: the row 7 step is fixed** (journey only): ar79/ar-c at **3bd09b29**, with the product identical to 7fc63af7. The steps now pin Eka's own sitting, post-test and class. The audit builder re-runs red (main) and green on 3bd09b29. Daisy confirmed both readings (04:03Z). **3bd09b29 is the freeze candidate.**
+- **04:26Z: Daisy: rows 5, 5b and 5c PASS** (words and screens, 7fc63af7; recapture 02b12b0a; ARC-KATA 60dbca17). **All of Daisy's AR-C items are clear;** her FINAL PASS comes on the frozen sha's CI and journeys. Carried to AR-H, not blocking: the home intro «Ini yang sedang berjalan hari ini.» above a no-action card (one rule for all such home states).
+  - **What remains before the freeze:** row 7 red and green (audit builder, on 3bd09b29), then Sharon's row 7 verdict, then the pre-settle checklist.
+- **04:30Z: the owner's message of appreciation to the team** was passed on verbatim to all four. Its working principle is recorded in ACTIVE-GOVERNANCE §2.
+- **04:35Z: PR #50 merged** at af1ab6de (19/19 green, clean; Sharon PASS) as merge commit **9927cfbf** on main, **on the owner's explicit go-ahead** (it touches .github/workflows). The spend alarm now reports consumption apart from expenditure, 600 minutes is advisory, waste stays red, and a chargeable runner is red. **The pre-settle checklist gains:** merge main 9927cfbf into ar79/ar-c before the freeze, so the frozen sha is what merges.
+
+### End of session, 2 Dec 2026, 04:36Z (11:36 WIB): the owner called it a day before the freeze
+- **main 9927cfbf** (#50 merged on the owner's go-ahead). Staging 318; production 111, untouched.
+- **AR-C** (ar79/ar-c 0c91ed91; product as at 7fc63af7; row 7 steps fixed at 3bd09b29): rows 0–7 are built. **Daisy: all PASS** (her FINAL PASS comes on the frozen sha). **Sharon: all MET**; row 7 is MET on code, pending its red and green runs.
+- **First on resume, in order:** (1) row 7 red (main with the 3bd09b29 steps) and green on the AR-C head, run by the audit builder (reset the stack first); (2) Sharon's row 7 verdict; (3) merge main 9927cfbf into ar79/ar-c; (4) the pre-settle checklist; (5) the freeze, then CI and journeys read green; (6) the walk; (7) merge and staging (checklist 54639505); (8) the KB consolidation (claude/kb-f2 fe409ddf, Daisy's Indonesian principle, the plan of record); (9) the gap-2 re-run from zero.
+- **Open for the owner:** whether audit-79-dunia.yml becomes dispatch-only (meanwhile the audit builder pushes once per task); pintar-restricted; the staging teacher's role address; the CLAUDE.md line; Dr Gladys and legal for KB-B.
+- **The driver is disabled;** re-enable it on resume. The team's heads are added as they reply.
+- **04:35Z: the owner: «carry on, and pause like we discussed».** The 04:34Z stop is withdrawn; the pause point stays the AR-C freeze, once CI and journeys on the frozen sha are green and recorded. All four have been told. The driver is re-enabled (next run 06:35Z). The end-of-session entry above stands as a snapshot.
+- **04:37–04:42Z: Sharon (d463d1b6), Daisy (cec6c31c) and the audit builder (d5e91122) acted on the withdrawn stop and paused cleanly.** The audit builder's row 7 red run 2 was voided after 71 steps. The carry-on was confirmed to the audit builder at 04:42Z (row 7 restarted). Sharon and Daisy have nothing to do until row 7's results and the freeze.
+- **05:13Z: row 7 red run 3: S21k failed for a harness reason, not counted** (audit builder). Journey B replaces Kelas 1A's teacher at 05:01, and S21k still signs in as the revoked teacher. The rest: PASS 82. Bob asked Second Eye to resolve the current teacher from the record and to audit every earlier mutation S21k–S21m depend on, so there is no third round. Then one red-and-green re-run.
+- **05:22Z: row 7 is fixed fully** (Second Eye): ar79/ar-c at **4e92139e** (journey code 383cd813). The steps resolve the sitting, the class's current teacher and the school admin from the record, and now run right after S23q, before every journey-B step that mutates their ground (each one is audited in ARC-BUILD.md). Downstream assertions hold. The audit builder runs one red and one green; no product change.
+- **06:23Z: the owner: «do not pause after the freeze. Proceed towards AR-D as per the approved plan.»** The pause is withdrawn.
+  - **AR-C carries on to closure:** row 7 red and green, Sharon, merge main, the checklist, «settled» and freeze, CI and journeys, the walk, merge and staging under §2, then the KB update (the milestone rule).
+  - **AR-D starts in parallel where it is independent** (plan §3 and §4: words before code). Daisy writes the AR-D words now. Second Eye drafts the design during the walk, for Sharon (authority and confidentiality of counts) and Daisy. The audit builder builds AR-D's journey assertions after the walk and the gap-2 re-run. **AR-D code starts only after AR-C merges, on ar79/ar-d from that main.**
+- **06:31Z: the AR-D words are committed** (Daisy, ARD-KATA.md, ux-1/daisy-experience 5de9a6f8; kata-terlarang v3.3, 0 hits). One «Menunggu Anda» per person over every decision kind they own (teacher: held sittings, continue and retake requests; approver: management decisions and retakes; second person: key corrections), above any suggestion. The empty line «Tidak ada yang menunggu keputusan Anda.» shows only when every kind is 0. L-83 names the step; R-2 lists each running assessment once, with «dibuka …» and «jadwal ditutup …». Daisy's AR-C FINAL PASS is ready at the freeze.
+- **06:32Z: the owner: «you may increase the pace back to normal».** The morning's one-task-at-a-time pacing is lifted, so independent work runs in parallel. Unchanged (governance): local first, acceptance runs only on a «settled» sha (ruling 115), no duplicate CI, red first, every review gate, and the efficiency directives. All four have been told.
+- **06:38Z: the AR-D design draft is with Sharon and Daisy** (Second Eye): one caller-keyed SECURITY DEFINER menunggu_saya(), counts only, each kind counted by the predicate that authorises its act; every «Menunggu Anda» block reads it alone (pinned statically). Surfaces: /mengajar, /pimpinan Bagian A, Studio. R-2: one listing per running assessment.
+  - **Bob's placements:**
+    1. A teacher's «retake requests» are **dropped** (a plan error: the teacher requests, the approver decides).
+    2. **Integrity observations are IN AR-D** for the reviewer (C-4 authority), as a count only, subject to Sharon's confidentiality ruling; otherwise they go to AR-E, named.
+    3. **L-83:** the step name goes in AR-D; the AI-draft count goes with L-143 in AR-E.
+    4. Konfigurasi's «Yang menunggu» goes to **AR-H**.
+- **06:42Z: row 7 round 3 is not counted** (audit builder). Red: PASS 82, FAIL 1, BLOCKED 3. Green: PASS 81, FAIL 2, BLOCKED 3. The faults: S21k (the retake precondition: Eka still has an attempt, so «minta» is correctly absent) and S22b (a stale regex on a line AR-C reworded, so it is a dependent journey that must be updated).
+  - **Bob:** Second Eye sweeps journey.mjs for every assertion on a string or state AR-C changed, and fixes them in one push. **The loop now runs green first as the shakedown, then red once.**
+- **06:45Z: main 9927cfbf is merged into ar79/ar-c** (b023fae3, clean; no src or supabase change; 319–321 unchanged; 624/0 without a stack). Candidate head a7d9f379. The pre-settle checklist is recorded item by item in ARC-BUILD.md.
+  - **Bob: the AR-C PR is opened by Second Eye only at «settled»,** so CI runs once on the frozen sha (a PR runs CI on every push, and the round-3 journey fix is still to come).
+- **06:53Z: ar79/ar-c is at 330bdda2** (Second Eye). Row 7, round 4: S21k's precondition is fixed (Eka uses her attempts by clicks) and S22b asserts the exact AR-C line (so it fails on red by design), both to Sharon's conditions. Daisy's EN fix («learner» → «student», red 19848d9a, fix 8c97c458) is in. **The AR-D design record** (ARD-DESIGN.md, with Bob's placements, **Sharon APPROVED in shape, D-1 to D-6**, and Daisy's words) is committed. The audit builder runs green first, then red. The PR question was answered at 06:45Z: it opens at «settled».
+- **06:56Z: ar79/ar-c is at ffe87609** (journey code 3be9744b). The round-3 fix: S21k uses up the attempts through her own sittings, S21l reads ordinals from the record, S22b asserts the exact line; the journey sweep found nothing else stale; Daisy's «student» fix is in. The PR body is drafted, to be opened at «settled». The diff against main touches .githooks/pre-commit (AR-C row 0, SEC-G03, Sharon-approved 1 Dec; not one of the paths excluded from delegation) and no workflow, CLAUDE.md, .claude or scripts/guard. 186 commits, 358 files, migrations 319–321.
+  - **Bob: no preflight re-run on ffe87609** (only journey, one statically covered EN string, a selftest file and docs changed since a7d9f379). The frozen sha's CI is the full acceptance run. The audit builder runs journey B green, then red.
+- **06:58Z: AR-D's journey assertions are built** (audit builder, claude/audit-79-world d50eb52e: audit/perjalanan/ar-d.mjs and fixture ard-menunggu.sql). The three pending decisions are created through the product's own functions. **RED first** on 4e92139e at 1280, 390 and 320: 13 of 14 red at each width (M0 «hari ini» with nothing waiting; M1 no «Menunggu Anda» on /mengajar; M2 /pimpinan says nothing waits; M3 Studio says nothing waits; R2 each running assessment named twice with a bare date). M4 (a must-not, already met) is shown red by plant.
+  - **Bob:** add held sittings (in AR-D's authority). Prepare the integrity-observation case, wired in only if Sharon rules it clean. Row 7 stays first.
+- **07:03Z: Bob's 06:56Z decision is withdrawn** (the audit builder corrected it). There is no a7d9f379 preflight to stand on: it was stopped before the suite and is VOID. The last full local run was 0be7d015, and R5-D/E's display fix and the main-merge have come in since. **So the preflight (suite, plants, redcase) and journeys A run on ffe87609, after row 7,** to test locally before CI (owner directive) and avoid a red CI cycle. Lesson: verify that the evidence you plan to rely on exists before deciding not to repeat it.
+- **07:12Z: AR-D harness additions** (audit builder; not yet pushed): M5 held sitting, M6 no retake row for the requesting teacher, M7 L-83's package head, and MF integrity observation. **Bob verified Sharon's ruling in ARD-DESIGN §8(b)** («F is in, boleh_atas_sesi(CAN_REVIEW_INTEGRITY) only, never a reason»; D-1 to D-6), so MF stays wired and asserts the D-4 shape and D-3. Row 7 green on ffe87609 is running.
+- **07:32Z: row 7 green on ffe87609 is not clean:** PASS 82, FAIL 1, BLOCKED 3. S22b now passes; S21k fails in the new prelude. A not-passed learner with 1 of 2 attempts used finds no «Mulai Uji Penguasaan» on /penguasaan (hypothesis: page.tsx:54-55 redirects a FINALIZED sitting to /hasil unless an approved extra attempt exists).
+  - **Bob: a possible PRODUCT finding** (a retake dead end, against rulings 46 and 74), not to be routed around in the harness. Second Eye establishes the intended path on main and AR-C with file:line evidence; Sharon and Daisy rule. If real, it is AR-C's, fixed red first before the freeze. The preflight on ffe87609 runs meanwhile.
+- **07:38Z: L-166 (first called C-R7-1) is CONFIRMED, a product finding and pre-existing on main** (Second Eye, from the audit builder's row 7 run). After a FINALIZED Uji Penguasaan with attempts left under the limit, no screen offers the next attempt: /penguasaan redirects to /hasil unless an approved request exists; posisi gives HASIL; the result page says only «Tanyakan kepada guru…»; and the teacher's «minta» needs the limit used up. The database's start rule would accept it.
+  - **Bob rules option (A), in AR-C (C-2):** the screens offer «Mulai Uji Penguasaan» where the database would accept the start, reading one helper with the database's predicate. That restores rulings 46 and 74 and adds no policy. **(B), a teacher-gated act, is new policy and the owner's; not done.** Sharon rules on the authority and severity, Daisy gives the words. Red first, then row 7 green and red, then the pre-settle checklist again.
+- **07:38Z: Sharon rules the finding L-166 (the ledger name; Bob called it C-R7-1): (A), in AR-C, Medium, pre-existing on main.** may_start_assessment already allows a learner below the limit to start without approval; only the screens are missing. Conditions L166-1 to L166-5 are in ARC-BUILD.md: the offer gated on the database's own start check; no offer after a pass or for an excluded sitting; «minta» stays at used-up; red first with a plant.
+  - **Owner question (information, no change now):** after a certifying PASS, the database still allows further attempts within the limit, and one could replace the result in force. Should a learner ever retake after passing? Until the owner answers, the screen does not offer it.
+- **07:41Z: one ID, L-166** («C-R7-1» is retired). Sharon (record 64472711): the offer reads may_start_assessment().ok (the same check start_assessment uses, INV-27), with a recompute plant caught; closed or out-of-window assignments are covered by .ok; no offer for TIDAK_DIHITUNG; suspended learners are covered by the Auth ban, plus a red-first case; **Medium**; no offer after a pass (current behaviour kept until the owner answers).
+- **07:41Z: Daisy agrees with (A)** («Batas kesempatan» is the learner's allowance; request and approve is for going beyond it). **The words are ready (ARC-KATA 070120b4):** siklus.kartu.kesempatan_tersedia «Kesempatan ke-{n} dari {batas} dapat dikerjakan.» with «Mulai Uji Penguasaan» on the home, chapter, result and «Apa berikutnya»; the step reads «Siap untuk Uji Penguasaan»; hasil.ulang_boleh only once the limit is used up. **L-166 is fully ruled** (Bob A; Sharon A, Medium, L166-1 to L166-5; Daisy's words). Second Eye builds, red first.
+- **07:42Z: OWNER DECISION (L-166):** retakes of a certifying assessment within the attempt limit, without teacher approval, until passing. No voluntary retake after a pass. Materials and practice stay available. Governed procedures (invalidated results, reassessment, legitimate exceptions) are unaffected. Enforced at the database and app levels. Recorded in ACTIVE-GOVERNANCE §5.
+- **07:43Z: Bob's sequence for the owner's L-166 decision** (one source of truth):
+  - **Database:** one migration (322) in AR-C. may_start_assessment, and so start_assessment, refuses with a named code when the result in force for that certifying assessment is a PASS (via AR-C's result-in-force read, so a set-aside or invalidated pass does not block). The exceptions are named by Sharon first.
+  - **Application:** offers read may_start().ok (no new logic); /penguasaan states the refusal in Daisy's words.
+  - **Order:** Sharon's exceptions and code, then red first (db cases and a plant), then the build, the migration sha to Sharon, Daisy's captures, row 7 green then red, the preflight, the checklist, and «settled». The staging set becomes 319–322. The audit builder adds the walk checks.
+- **07:47Z: Sharon's conditions for migration 322** (ARC-BUILD.md; checklist lists 322 as PENDING its sha). An internal helper lulus_berlaku(person, assignment) (definer, revoked from clients, pinned in exec_release) is true only when the sitting in force is certifying, counted (judged the same for every reader), and passed on its result in force; a test pins it ≡ session_outcome.lulus. may_start_assessment refuses **PASSED_IN_FORCE** for a POST_TEST, before the limit check, unless there is an approved unused grant. Exceptions: (a) an approved unused grant; (b) a set-aside or invalidated pass; (c) a non-official sitting in a real school; (d) key corrections follow the result; (e) resets and reassessment through their own authorised routes. Red first: 9 cases and 5 plants.
+  - **Sharon's owner question is answered by the owner's own words** («non-certifying practice remain available»): non-certifying does not block, and a pinning case is added.
+- **07:56Z: Daisy's words for after a pass** (ARC-KATA 1b36047c): /penguasaan gets its own state («Anda sudah lulus Uji Penguasaan bab ini»; lessons and practice stay open; «Buka pelajaran bab ini» / «Lihat hasil»; no start control; PASSED_IN_FORCE maps to it). No retake wording or attempts-left count anywhere for a passed learner.
+  - **A divergence, put to Sharon:** her exception (a) (an approved unused grant allows a start after a pass) vs Daisy (a pass ends the cycle). **Bob's proposed reconciliation:** a grant approved **before** the pass lapses on passing; a grant approved **after** the pass (only via a governed route) is allowed; a plant shows a pre-pass grant does not unblock; and the request RPC refuses «minta» for a passed learner.
+- **08:02Z: Sharon rules the reconciliation** (ARC-BUILD.md). Found: minta_percobaan did NOT require the attempts to be used up (only the screen did), so a passed learner could be offered «minta» and the RPC would accept it.
+  1. **A pre-pass grant lapses** (decided at or before the in-force result's computed_at, so a fail→pass correction also lapses it).
+  2. **minta_percobaan refuses PASSED_IN_FORCE at the RPC;** daftar_pengerjaan exposes it; izin_belum_dipakai is false for a lapsed grant.
+  3. **A post-pass grant would unblock, but no route creates one** (dormant; any future governed route is the owner's).
+  - **Net effect:** after a certifying pass nothing can start another attempt, and invalidation unblocks. Cases 10–13 added; 322 also restates minta_percobaan and daftar_pengerjaan.
+- **08:07Z: L-166 progress** (Second Eye, local, not pushed):
+  - **A local db stack works without kong and storage-api** (`supabase start -x …,kong,storage-api`): db selftests run locally despite Docker Hub. It goes into F §2.
+  - **App side:** red fa9c6063 (ARC-L1661/2), fix c8b00bb3; the suite without the db is 626/0. Daisy's words, may_start().ok directly, and the /penguasaan refusal are still to come.
+  - **Migration 322:** red 0a582156, green 463eeb24. All 14 of Sharon's cases pass and all 5 plants are caught; it applies cleanly from empty.
+  - **New, from Sharon's suspended-learner case:** the database let a suspended learner start (only Auth's ban stopped them), so 322 now refuses PERSON_SUSPENDED first. The final sha goes to Sharon for one review.
+- **08:10Z: Daisy answered Second Eye's L-166 questions** (a91a3c57): PASSED_IN_FORCE maps to her /penguasaan state; nothing on the result page after a pass; with no limit, «Kesempatan ke-{n} dapat dikerjakan.». **PERSON_SUSPENDED:** no learner words, provided a suspension ends live sessions; otherwise a sign-out without naming it (rulings 17, 96, 98). Sent to Sharon to rule with 322's final sha.
+- **08:15Z: Sharon on PERSON_SUSPENDED:** a suspension already ends live sessions (akun_rotasi rotates the password, clears tokens, ends every session and deletes the refresh tokens; the proxy sends the learner to sign-in). So the refusal is defence in depth for a narrow race, **not a new finding.** For the app: never named to the learner; it maps to the generic sign-out path; no learner words; pinned (rulings 17, 96, 98; L-78).
+- **08:17Z: a crossed build corrected.** Second Eye had built (i), a pre-pass grant still allowed after a pass; Daisy recommended (ii). **(ii) was already ruled** (Sharon 08:02Z): the pre-pass grant lapses. Daisy's addition is accepted: the lapse is visible on the approver's row («Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.»), and the learner sees «Lulus.» only. Second Eye aligns 322 and sends one final sha.
+- **08:29Z: the audit builder pushed 892d7794** (its CI run cancelled). Run locally on ffe87609 at three widths:
+  1. **AR-D, second set:** 25 assertions per width, 19 red by themselves (M0, M1, M2, M3, M5 held sitting, M7 L-83, MF on the home and /pimpinan, R2×8); the 6 must-nots red by plant. MF asserts D-4 (no name, reason or kind) and D-3 (another school counts 0).
+  2. **The AR-C L-166 walk:** 6 per width, 3 red by themselves (no within-limit offer on the 4 surfaces; /penguasaan redirects; a passed learner is silently redirected); the other 3 red by plant.
+  - Waiting for Second Eye's L-166 head; then row 7 green, red, and the preflight.
+- **08:31Z: a PENDING extra-attempt request when the learner passes** (gap found by Second Eye; Daisy c80373fd recommends a lapse). **Bob:** it lapses, derived with no status rewrite: approval refuses PASSED_IN_FORCE (decline stays allowed); Daisy's row and stale-button lines; and AR-D's kind C count excludes passed learners (a condition AR-D inherits). For Sharon's ruling (or a stored LAPSED state if the audit trail needs it); it goes in 322's final sha.
+- **08:33Z: Sharon: the derived lapse is sufficient,** with no stored LAPSED state (better: if the pass is invalidated, the pending request is decidable again by itself; the audit trail stays whole). **D322-1:** «…murid sudah lulus…» shows only to a reader with CAN_VIEW_LEARNER_RESULT over the class; anyone else gets the neutral «Permintaan ini tidak lagi menunggu keputusan.», and the refusal code follows (PASSED_IN_FORCE or SITTING_NOT_ALLOWED). AR-D's kind C inherits the exclusion. Red cases: pending → pass → approve refused; decline ok; after a set-aside, approve ok.
+- **08:51Z: Daisy's staff words for a request after a pass** (25c00209) are accepted, with one correction by Bob, per Sharon's D-3 (08:33Z): the request is **not** counted in «Menunggu Anda». It shows below the block with «Tolak» only, and counts again by itself if the pass is invalidated.
+- **08:58Z: a three-way crossing settled. FINAL: (b) as built** (Sharon round 3, 08:39Z; red 2b8801da, green 618489b1). After a pass, a pending request leaves the queue and the count; putuskan refuses approve and decline (PASSED_IN_FORCE or SITTING_NOT_ALLOWED, D322-1); it is derived and reverses on invalidation. The teacher's row reads gugur_lulus_diminta. **Bob's 08:51Z version (listed below the block, Tolak only) is withdrawn as unnecessary complexity.** Lesson: before settling a point, check the reviewer's latest record, not the last message received.
+- **09:10Z: owner question O-322-1 (Sharon, non-blocking).** Under D14, an ordinary recalculation leaves the learner and the certificate on the sealed original. A learner whose sealed result passed but was recalculated lower counts as passed (no retake, the request lapses), while staff reports show the lower figure. 322 follows the learner's result and the certificate. Question: should D14 govern the no-retake rule (as built), or should the retake rule follow the recalculated figure? 322's final sha (761693da…) is declared, not yet pushed.
+- **10:06Z (17:06 WIB): the owner: «find a good point to pause before 21:00 Jakarta time».** Target: the AR-C freeze with CI and journeys green and recorded; otherwise the last clean step before it. Bob calls it at 20:15 WIB (13:15Z, reminder set). Controlled pace resumes at 17:30 WIB (reminder set). All four told. O-322-1 is with the owner (Bob recommends keeping it as built).
+- **10:13Z: L-166 is pushed** (Second Eye): d458de39, then **a143b3ec** after Sharon's 322-G1 (Low: two acts widened to service_role) and Q-322-1 (a pass also lapses Pemetaan Awal grants), fixed red first (29a7a5a1 → 44d8e1f2). Full run from empty: 1466 passed; DR-S14 and DR-D02 fail (storage-api, CI-only). The new 322 sha256 086604ac… is with Sharon for re-check.
+  - **Bob: evidence on d458de39 stands for row 7 green and the L-166 and AR-D walks** (only 322's grants and the Pemetaan Awal lapse changed, which those runs do not touch). **The preflight and the Z-K01 diff check go on a143b3ec.** Red on main is unaffected.
+- **10:18Z: row 7 green on d458de39 is not clean:** PASS 80, FAIL 3, BLOCKED 3. S21k is a harness timing fault (the click was cut before saving); S21d and S26b are **dependent journeys L-166 changes** (the second attempt is now offered, and the class figure moved), so they are part of AR-C. Second Eye fixes all three plus a sweep for L-166 and 322 effects, and pushes by 11:15Z (or warns by 11:00Z). The audit builder runs the L-166 walk on a143b3ec meanwhile.
+- **10:20Z: the audit builder:** **322 caught a retake after a pass in the test world itself** (W18: Lukman passed in 8R and re-sat in 8Q). The world now refused to load with PASSED_IN_FORCE, which is correct. Fixed on the world side (52de2f41: the first sitting is now below target, so the second is a within-limit retake); the world loads and W18's checks pass. Sharon's (iii) holds on a143b3ec (Z-K01 tests byte-identical). Plan: the L-166 walk, then the preflight on a143b3ec (about 11:45Z), then row 7 green and red on Second Eye's journey-fix sha (about 12:45Z). Everything before 13:45Z. Bob agrees: the journey fix touches only journey.mjs, so the a143b3ec preflight stands for the product.
+- **10:30Z (17:30 WIB): controlled pace resumed** (the owner's instruction at 15:33 WIB): one task at a time, report when done, no full local run unless code changes, no CI until «settled», one KB PR at a time, a finding fixed red first. Gates unchanged. All four told, each with their single current task.
+- **10:30Z: the journey fix is pushed ahead of time** (Second Eye): 7df58a5b (journey only: S21d asserts L-166's offer; S21k waits for the record; S26b restated), and **843c1ac9** (the sweep recorded in ARC-BUILD.md; nothing else stale). Row 7 green runs on 843c1ac9; red on main with the journey diff applied (S21d expected to fail for the product reason). The audit world needs ≥ 52de2f41.
+- **10:32Z: Sharon, 322 at a143b3ec (sha 086604ac…) MET in code** (ARC-BUILD.md, ef8fe6fe): applied from empty, the catalogue was read, 322-G1 and Q-322-1 are fixed, and the checklist carries the new sha. The W18 restatement 52de2f41 is accepted. Still to come: row 7's verdict, and CI green on the frozen head.
+- **10:37Z: the audit builder re-ordered** (my 10:19Z order put green first). Row 7 green is running on 7df58a5b, from 10:29Z to about 11:00Z; 843c1ac9 differs from it only in docs, so it counts for 843c1ac9 too. The L-166 walk on a143b3ec was stopped and is void; earlier it passed 10 of 11 checks, and the 11th was a harness read fault, fixed in e49a8c3f. Next: red (about 11:30Z), then the preflight on a143b3ec (about 12:45Z), then the walk again (about 15 min). Each starts only if it finishes before 13:45Z. Bob accepts this order.
+- **~10:55Z: owner decisions on the design language.** Pete and Daisy get a direct line. The design is refined after 4.1, as one batch. Next week, Pete reviews the complete site and writes recommendations, as a document only. Recorded in ACTIVE-GOVERNANCE §7. Nothing is sent to Pete now; he stays paused until next week.
+- **12:17Z: preflight on a143b3ec RUN GREEN** (audit builder, local, evidence eceb6f9d). B: suite 1,607 passed, 0 failed, 1 justified CI-only skip, 0 contract problems. A: plants 195/195 proved their gate; redcase PASS. **New journey sha 01709119** (S21l confirms its answer); against a143b3ec it changes only audit/journey.mjs and docs, so the product evidence holds. Row 7 green on 01709119 runs about 12:12–12:45Z, then red on main plus the journey diff, about 12:45–13:15Z. The L-166 walk does not fit before the pause and goes **first on resume**; the 10:27Z run stands meanwhile: 10 of 11 at every width, the 11th a harness fault, since fixed. So the freeze and «settled» come after resume.
+
+### End of session, 2 Dec (pause called 13:16Z, before 21:00 WIB per the owner)
+- **Why here:** the AR-C freeze cannot be green and recorded before 14:00Z, because the L-166 walk, Daisy's FINAL PASS and CI on the frozen head are still to come. This is a clean stop: all four were told to finish or stop the current step, void any run in flight, push, write their end-of-session record, and pause. The 2-hourly driver (id held privately) is **disabled**.
+- **Heads:** main 9927cfbf; ar79/ar-c 01709119 (product a143b3ec, plus journey and docs only since).
+- **Done today:** 322 MET in code (Sharon, a143b3ec, sha 086604ac…); preflight on a143b3ec **GREEN** (1,607 passed, 195/195 plants, redcase PASS); journey fixes 7df58a5b, 843c1ac9 and 01709119; row 7 green on 01709119, with the result in the audit builder's record.
+- **On resume, in order:**
+  1. the L-166 walk on a143b3ec;
+  2. row 7 red, if not finished today;
+  3. Sharon's row 7 verdict;
+  4. Daisy's L-166 captures and FINAL PASS;
+  5. Second Eye's pre-settle checklist;
+  6. Bob's «settled»;
+  7. Second Eye opens the PR, and CI and the journeys run once on the frozen sha;
+  8. the walk, the merge, staging 319–322 per Sharon's checklist;
+  9. the KB consolidation (F §2 fe409ddf);
+  10. AR-D code on ar79/ar-d.
+- **Owner decisions today:** the design language, recorded in ACTIVE-GOVERNANCE §7 (Pete–Daisy line; refine after 4.1; Pete's whole-site review next week, document only).
+- **13:20Z: row 7 DONE** (audit builder, evidence 743cd536). **GREEN** on 01709119: 85 PASS, 0 FAIL, 1 BLOCKED (BD11: no Firefox or WebKit locally). S21k, S21l, S21m, S21d, S22b and S26b pass. **RED** on main 5cbf08cf plus the journey diff: 80 PASS, 3 FAIL, 3 BLOCKED. Each FAIL is main lacking the change: S21d, S22b, and S21k (the L-166 finding itself); S21l and S21m are blocked by S21k. For resume, row 7 red is done, so step 2 drops out; the next step after the walk is Sharon's row 7 verdict. Sharon has paused (END-OF-DAY-2026-12-02.md on claude/gracious-lamport-0m1qjr).
+- **13:22Z: ALL PAUSED.** Sharon: END-OF-DAY-2026-12-02.md on claude/gracious-lamport-0m1qjr. Second Eye: ar79/ar-c 404d176f, docs only over code head 01709119; no PR, no CI. Audit builder: LANJUT 64e66a0c, nothing running, stack READY. Daisy: ux-1 848f17f7. Driver disabled. Resume order: the L-166 walk, then Sharon's row 7 verdict, Daisy's captures and FINAL PASS, the pre-settle checklist, «settled», the PR and CI once, the merge, staging 319–322, the KB consolidation, then AR-D.
+
+- **5 Dec: owner direction, Report Studio (4.5–6.0) and PINTAR Karya (5.0–6.0).** Stored as proposals in docs/roadmap/direction/; the public version withholds partner discussions and price points (owner, option a). This is not 4.1 scope. Development **stays paused** until the owner says to resume. Bob's assessment, the draft Revision 3.4 change list and the dependency map are in the folder README. The owner decides on Revision 3.4 when planning opens after 4.1.
+- **5 Dec: owner direction, PINTAR Continuity** (with Sol). Stored as a proposal in docs/roadmap/direction/PINTAR-CONTINUITY.md, with Bob's preliminary notes for the 4.5 gate. It absorbs D-125's ordinary handoff; O41-9 is unchanged. No 4.1 change, no implementation, no spend. Development stays paused.
+- **6 Dec: owner direction, 4.1 → 4.5 → 4.8 → 5.0** (with 5.5 and 6.0). Bob prepared **Revision 3.4 (PROPOSED)** at docs/roadmap/PINTAR-ROADMAP-REV3.4-PROPOSED.md: the gates, the capability redistribution, the dependency map, reuse, complexity, risks and decisions D34-1 to D34-14. It is for owner approval; Revision 3.3 stays authoritative until then. The team reviews it when planning opens. Development stays paused.
+- **6 Dec: owner and Sol directions on D34-1 to D34-14** are incorporated into Revision 3.4 (PROPOSED), draft 2: educator safeguards by milestone, interim educator reviews at the end of 4.5 and 4.8, 4.8's two streams, long-lead decisions, the gate emphasis and the estimate's standing. No separate governance document. Revision 3.3 stays authoritative. Development stays paused.
+- **6 Dec ~08:35Z, owner: the team resumes Monday 7 Dec, 05:00 WIB (6 Dec 22:00Z), at full speed;** Bob mentors, guides and controls. A wake-up at 22:00Z ((id held privately)) carries the resume order: the L-166 walk, Sharon's row 7 verdict, Daisy's captures and FINAL PASS, the pre-settle checklist, «settled», the PR and CI once, the merge, staging 319–322, then AR-D. The driver is re-enabled at resume. Pete stays paused until the owner names his day.
+- **6 Dec: owner's advance brief to Pete** («PINTAR — Elevating the Human Experience»): an independent whole-platform UX exploration with creative concepts for desktop, mobile and print; independent first, then with Daisy; recommendations only, synthetic data only, no product change; **Pete starts only on the owner's explicit instruction (next week)**. Pete acknowledged and listed his needs (accounts per role, a school that is neither sekolah-demo-pintar nor a persona school, the build to review, the real-person footer kept out of captures). Bob adds his brief at resume.
+- **6 Dec ~08:40Z, owner: «pete may start at 9 am tomorrow»** (7 Dec 09:00 WIB = 02:00Z). Bob's start message to Pete is scheduled ((id held privately)): his own local copy with Ruling 79's audit world (synthetic schools, never the bootstrap tenant, sekolah-demo-pintar or the persona school); main if AR-C has merged, else the ar79/ar-c head; the footer hidden in his captures only; the five points; flags to Sharon or Daisy through Bob; his own branch claude/pete-ux-elevate, [skip ci]; no CI, no product change. Daisy is told at the 05:00 resume.
+
+### Resumed, 7 Dec 05:00 WIB (6 Dec 22:01Z), full speed
+- Heads verified: main 9927cfbf; ar79/ar-c 404d176f (code 01709119, product a143b3ec); claude/audit-79-world 64e66a0c; staging 318.
+- Resume messages sent to the audit builder (L-166 walk first), Sharon (row 7 verdict from 743cd536, then frozen-head CI, then staging 319–322), Daisy (L-166 captures, FINAL PASS; told of Pete's start) and Second Eye (pre-settle checklist ready, then «settled», then the PR). The driver is re-enabled for 00:05Z, with Pete added. Pete's start message fires at 02:00Z.
+- **22:04Z: Sharon accepts row 7's steps** (ARC-BUILD.md). The product is unchanged since 322 (086604ac stands for the frozen code). Green 85/0/1 and red valid. The journey changes, read line by line, are accepted, including S26b restated. Not counted yet: her final row 7 verdict needs the journeys workflow green from the API on the frozen head (BD11 in Firefox and WebKit included), the L-166 walk and ci green. She is to be told when Second Eye opens the PR.
+- **22:23Z: the L-166 walk is GREEN** on ar79/ar-c 404d176f (code 01709119), local. Harness e49a8c3f, audit/dunia 64e66a0c. 33/33 assertions at 1280, 390 and 320 (L1 within the limit, L2 passed, L3 «minta» only at used-up, L4 the lapsed grant); red first on ffe87609 (eec5fdc1); evidence 8832b7dd. The only gate left before «settled» is Daisy's FINAL PASS.
+- **22:26Z: Sharon accepts the L-166 walk** (8832b7dd; ARC-BUILD.md; local, so not counted yet). It exercises her 322 conditions through the screens, L3-admin and L4-admin included. The red-first is recorded (6/11 red on their own, 5 by plant; L1-kesempatan's read changed after its red, but S21d guards the same sentence). Her counted verdict waits for journeys and ci green from the API on the frozen head.
+- **22:36Z: Daisy passes the L-166 words** (47 SAMA, 0 BEDA, 0 BELUM; ux-1 ad4e88ce). She hasn't judged layout: the walk committed no PNGs, and she asked Z-UX for them. She asked about coverage of (a) the forced start after a pass, (b) the stale «minta» banner and (c) the stale «Setujui» banner. Bob's reading: (a) is covered by ARC-L1666; for (b) and (c) the DB refusals are proven (L1663/L1664) but the on-screen result is not. Second Eye is to answer Daisy directly and, if needed, add a source-reading selftest before the freeze.
+- **~22:55Z: owner's assessment of the morning** (verdict: product correctness encouraging; coordination and verification discipline good; verification efficiency needs improvement; AR-C not interrupted). Bob verified it against the repository:
+  - **ARC-L1668** (ar79/ar-c 089831a8: selftest and docs only, product unchanged since 404d176f) has runner **static**. It executes the contract and reads source. It does **not** show what a teacher sees. **Acted on:** Z-UX adds browser steps L5 (stale «minta») and L6 (stale «Setujui»/«Tolak») to the L-166 walk at 1280, 390 and 320, red first, before the freeze. Second Eye confirms the static reading and fixes first if L5/L6 is red for a product reason. Daisy judges L5/L6 plus the 60 PNGs (17667ab2).
+  - **The preflight gate already exists** (scripts/dev/siap.sh, ruling 83: disk, runtime, images and 429, stack health, port). **Acted on:** Z-UX closes the owner's three gaps: migrations present to the product sha; the app serving the intended commit; the evidence folder writable. Each fails as one named INFRA cause.
+  - **Evidence package by default** for every walk, generated together: product and script commits, screenshots, visible text, viewports, step results and run validity.
+- **Efficiency backlog for the rationalisation milestone** (owner, 7 Dec):
+  1. the recurring Docker or runtime instability (Z9 and 7 Dec), from Z-UX's timings;
+  2. CI trigger rules that tell evidence-only changes from executable verification-script changes, without letting consequential test changes skip verification; this joins the pending audit-79-dunia dispatch-only recommendation;
+  3. the forbidden-phrase design lesson: must-nots read a defined region (7ef1bc56), not the whole page;
+  4. verification overhead must grow slower than the platform through 4.5, 4.8 and 5.0.
+- **~22:58Z, owner: the enlarged verification checklist must not become a cumbersome governance process; automate it wherever practical.** Passed to Z-UX: the three preflight checks go inside siap.sh (the one READY or INFRA line), and the evidence package comes from a shared harness helper that writes BACA.txt itself. Anything that can't be automated cheaply comes back to Bob, not into a written rule.
+- **23:15Z: Daisy's L-166 layout verdict** on the 60 PNGs (404d176f) at 1280, 390 and 320. **MET:** the passed learner's /penguasaan and its surfaces; the within-limit line; the teacher's lapsed row; no leak to the admin. **F1, NOT MET, Medium:** on /lanjut, within the limit, the amber «Belum lulus. Bab ini sudah selesai dikerjakan.» card still shows under the offer, with the link twice. Bob verified the cause: lanjut/page.tsx:121 guards it with `!disetujui` only. Second Eye fixes it red first (`!disetujui && !ulangBatas`); Sharon to confirm presentation only. Z-UX adds the assertion to L1 and runs L1, L5 and L6 once on the new head. Two AR-H notes: the 320 teacher switch stacks, and the 320 header is tall.
+- **23:43Z, Z-UX:** **L5/L6 GREEN** on 089831a8, 9/9 at 1280, 390 and 320 (evidence package ACCEPTED, b12f4bb6), and red 9/9 on ffe87609. L5: the exact passed_in_force sentence, no request recorded, «minta» gone. L6: the sentence above the list, the request stays PENDING. **F1s L1 assertion is RED on 089831a8**, with its plant; it will run alone on the fix head. **The automation is done:** the gate is in siap.sh (c7d08737), with INFRA migrations, app and output; walks call it themselves; the shared helper audit/perjalanan/paket.mjs writes BACA.txt. **Docker** did not die during a run: it was dead between runs (22:31:38Z) and siap recovered it in about 1 min; that run was VOID before step 1.
+- **23:46Z: Sharon accepts L5/L6** (b12f4bb6; local, not counted). Her round-3 (b) is seen through the screen. **The F1 guard is confirmed** as the only product diff 089831a8→1cc17a7a, so the evidence applies unchanged. The approver in the capture holds CAN_VIEW_LEARNER_RESULT; readers without it are covered by D322-1 and L3/L4-admin. Pending for the counted verdict: journeys and ci from the API on 1cc17a7a (BD11 included). Remaining before «settled»: Z-UX L1 on 1cc17a7a, then Daisy's F1 re-judge and FINAL PASS.
+- **23:50Z: Daisy: L5/L6 MET** (b12f4bb6; words and screens at 1280, 390 and 320). The exact ARC-KATA sentence in the panel and above the list, the form gone, ruling (b) honoured. **For AR-H (Daisy carries):** the refusal banner is red error style where an informational style would be calmer; «Murid ini» is unnamed on the approver's page once listed requests leave (any naming only under CAN_VIEW_LEARNER_RESULT). **For AR-D:** at 1280 the Pimpinan home's «C Penguasaan per topik» table runs its columns together (390 and 320 are fine); Second Eye and Z-UX are told. L-166 now waits only for the F1 re-judge, then the FINAL PASS.
+- **23:59Z: L1 GREEN on 1cc17a7a** (15/15 at 1280, 390 and 320; evidence ACCEPTED bae47513). The gate passed inside siap.sh (app stamped 1cc17a7a, migration 20270128190000). F1: zero verdict cards, one review link, plant f1 red. **Docker** was down again between runs (23:51:18Z) and recovered in 9 s; no run affected. **Row 7 is not re-run locally:** S21d's new assertion checks the same /lanjut structure L1 just proved in the browser, and row 7 runs in the counted CI journeys on the frozen sha anyway. A 30-minute local repeat would duplicate that.
+- **00:05Z: Daisy: F1 CLOSED; L-166 layout MET in full** (47 SAMA on 1cc17a7a). Her FINAL PASS follows on the frozen sha (CI and journeys from the API, the word check, any on-screen change). L5/L6 deliberately not re-run (Sharon 00:01Z). **00:06Z: all pre-freeze gates are in;** Second Eye runs the pre-settle checklist on 1cc17a7a, then Bob's «settled», then the PR.
+- **00:16Z: «SETTLED» — AR-C frozen at ar79/ar-c 1cc17a7a** (Bob verified the head and protected paths: only .githooks/pre-commit, row 0, Sharon-approved; 322 sha256 086604ac…; staging set 319–322). Second Eye's pre-settle: tsc clean; eslint 0 errors; 631 passed without a stack; scan 0 not allowed; main an ancestor. He opens the PR, and CI and the journeys run once. **Then:** Sharon's counted row 7 verdict (journeys with BD11, ci) and Daisy's FINAL PASS, then the merge decision under §2.
+- **00:18Z: PR #51 open** (base main, head ar79/ar-c 1cc17a7a; 219 commits, 368 files; only protected path .githooks/pre-commit). ci run 47721509674 and the ONE journeys dispatch 47721527993 are running on the frozen sha. Bob is subscribed to PR activity.
+- **01:00Z: CI and journeys GREEN on the frozen sha 1cc17a7a** (from the API). ci 47721509674 success (verdict, contract, red cases, migrations clean and upgrade, lint, typecheck, build, guard, baseline); journeys 47721527993 success (A every role's screens; B Gladys's path), attempt 1 each. PR #51 mergeable, clean. Waiting on Sharon's counted row 7 verdict (BD11 Firefox and WebKit from the check runs), Daisy's FINAL PASS and Z-UX's freeze walk, then the merge decision.
+- **~01:05Z, owner: Docker's recurring stop between runs.** The leading hypothesis is the session environment idling or suspending the container runtime, not PINTAR. A **small read-only investigation** should find the root cause before any fix: whether dockerd or only the Supabase containers stopped; whether the host or session was suspended; memory and disk just before; container exit reasons and runtime logs; another process stopping things. AR-C is not interrupted. **Timing (Bob):** (1) after Z-UX's freeze walk ends, siap.sh captures the incident evidence automatically whenever it finds the runtime down (no manual step); (2) the read-only investigation runs after AR-C is merged and on staging, before AR-D's walks need the stack, using the evidence gathered meanwhile; (3) findings go to the rationalisation milestone; no fix before the cause is known.
+- **01:10Z, Second Eye, from the API:** ci 19 jobs all success (contract 1610 passed, 0 failed, 0 skipped; DR-S14, DR-D02, DR-S15 PASS). Journeys: A 90 PASS / 0 FAIL / 0 BLOCKED; B 86 PASS / 0 / 0; **BD11 PASS with Chromium, Firefox 141 and WebKit 26**; row 7 on the frozen sha S21k, S21l, S21m, S21d and S26b PASS. 21 check runs, all success.
+
+### AR-C staging step 0 and BEFORE (Bob, 7 Dec ~01:20Z; staging keijhmdtsgrfvnvocfvk, read-only, counts and catalogue only)
+- **Shas recomputed at the frozen head 1cc17a7a:** 319 e4543431…, 320 79c03aed…, 321 c800f210…, 322 086604ac…. **All four match Sharon's table.** Main's last migration is 318 (20270128150000), so the order is 319 → 320 → 321 → 322.
+- **Step 0:** legacy_expired_unscored = **0**. last_migration = **20270128150000**.
+- **BEFORE catalogue, against Sharon's §3: all as expected.**
+  - may_start_assessment: t/f/service t; no PASSED_IN_FORCE.
+  - lulus_berlaku, izin_belum_dipakai, sesi_berlaku and berlaku_murid_kelas: absent.
+  - my_cycle_state: t/f/service t; 6 columns; reads_history t.
+  - hasil_belajar_sesi_orang: f/f/f.
+  - pengerjaan_saya: t/f/service t; asks_l134 t; names_closer_or_reason f; has_berbatas_waktu f.
+  - daftar_pengerjaan: t/f/service t; asks_l134 t; names f; ends in percobaan_ke integer.
+  - session_outcome: t/f/service t; definer t; jsonb; asks_l134, reads_official, reads_is_synthetic and says_resmi all f.
+  - minta_percobaan: t/f/**service t**; putuskan_percobaan: t/f/**service t**. Both go t → f under 322-G1, as expected.
+  - percobaan_antrean: t/f/service f.
+  - Registry: my_cycle_state (LEARNER, note 33) and session_outcome (LEARNER, note 40) only.
+- **service_exec recorded for the AFTER comparison:** daftar t, hasil f, may_start t, minta t, my_cycle t, pengerjaan_saya t, percobaan_antrean f, putuskan t, session_outcome t.
+- **01:18Z: Daisy FINAL PASS on PR #51 at 1cc17a7a** (read from the API herself: ci and journeys success, 21/21 check runs; journey logs with no FAIL or BLOCKED; words 47 SAMA; layout met in full). Nothing open on AR-C. Carried: AR-D the /pimpinan table at 1280; seven AR-H items in LANJUT-DAISY (ux-1 1cc57af7). **Every §2 merge condition is now met** (Sharon FINAL, Daisy PASS, ci and journeys green, step 0 and BEFORE, no workflows, CLAUDE.md or .claude). Bob waits for Z-UX's freeze walk to finish (J3 24/0 and J4 18/0 already passed; L1–L6 running) before merging.
+- **01:37Z: AR-C MERGED: PR #51 → main 2fb7a377** (merge commit at the frozen sha 1cc17a7a; main had not moved from 9927cfbf). Merged by Bob under the delegated trial (ruling 117), every §2 condition met. **Z-UX's freeze walk ACCEPTED, no product red** (689f70bc): J3 24/0, J4 18/0, L1–L6 45/0, 78 PNGs; the siap gate READY each part; one VOID start for Docker at 00:31:43Z, recovered in about 10 s. **Next:** ci on the merge commit and `staging · database and sign-in` from the API, then Bob's AFTER read, then Sharon's staging verdict. AR-D starts on ar79/ar-d from the merge.
+
+### AR-C staging AFTER (Bob, 7 Dec ~01:45Z; staging keijhmdtsgrfvnvocfvk, read-only, counts and catalogue only)
+- `staging · database and sign-in` run **47730090780 success** on 2fb7a377 (Sharon read 319→322 applied in order). **last_migration 20270128190000; 322 migrations.** ci 47730090777 on the merge commit was still in progress.
+- **Matches Sharon's §4:**
+  - **may_start_assessment:** t/f/service t (unchanged); PASSED_IN_FORCE and lulus_berlaku present.
+  - **lulus_berlaku:** present; f/f/f; definer t. **izin_belum_dipakai:** present; f/f/f; definer t.
+  - **minta_percobaan:** t/f/**service f**; **putuskan_percobaan:** t/f/**service f**. The expected 322-G1 t → f.
+  - **percobaan_antrean:** t/f/service f (unchanged). All four of these call lulus_berlaku, as does daftar_pengerjaan.
+  - **my_cycle_state:** t/f/service t; 9 columns ending pre_in_force, post_in_force, post_percobaan_ke; reads_history t; calls_in_force_helper t.
+  - **hasil_belajar_sesi_orang:** f/f/f; calls_in_force_helper t. **sesi_berlaku:** present; f/f/f; definer f.
+  - **berlaku_murid_kelas:** t/f; definer t; calls_in_force t; asks_l134 t; excl_professional t; in_learning_context t; result_cols exact.
+  - **pengerjaan_saya:** t/f/service t; asks_l134 t; names f; has_closure_at t; has_berbatas_waktu t.
+  - **session_outcome:** t/f/service t; definer t; jsonb; asks_l134, reads_official, reads_is_synthetic and says_resmi all t.
+  - **Registry:** berlaku_murid_kelas STAFF/CAPABILITY/CAN_VIEW_LEARNER_RESULT (note 642); my_cycle_state LEARNER, only its note changed (33 → 327); session_outcome unchanged (40).
+- **Brought to Sharon, per §4 («a new function shows service_exec t without a reason»):**
+  1. **berlaku_murid_kelas service_exec t.** Migration 319 lines 218–219 revoke from public and anon only, so service_role keeps Supabase's default execute. No reason is stated in the migration.
+  2. *(a note)* daftar_pengerjaan's result now ends `…, berbatas_waktu boolean, lulus_berlaku boolean`: 322 added lulus_berlaku after 321's berbatas_waktu. Its `prosrc like '%berbatas_waktu%'` reads f although the column exists. Shown for her reading.
+- No fix applied; nothing changed on staging.
+- **01:42Z, Z-UX: incident capture in place** (7f20371d, claude/audit-79-world; red first). siap.sh writes kejadian-<UTC>-<runtime|stack>.txt before any recovery, in every mode, with no manual step. **A strong early lead (not yet the investigation):** each Docker death tonight coincided with a **new boot id**, so the whole sandbox machine restarted, not only dockerd. The 00:31Z boot began at 00:23:32Z, about 27 min after the last check, while idle; the trace shows 8 more boot changes on 2 Dec. This fits the owner's hypothesis that the session environment restarts the idle sandbox, which is environment behaviour, not a PINTAR defect. To be confirmed by the read-only investigation after AR-C's staging verdict.
+- **01:44Z: Sharon: staging AFTER MET for the state** (ARC-STAGING-CHECKLIST §9). Every expectation holds; service_exec unchanged except 322-G1. **Ruling 319-S1, Low, not a blocker:** berlaku_murid_kelas carries the default service_role execute. It fails closed (current_person_id null returns no rows), the same default as daftar_pengerjaan, my_cycle_state and session_outcome. **Required follow-up:** AR-D's next migration touching these revokes service_role on it and DO-asserts it; no hand fix. Note (2) accepted. Her final line waits only for ci green on 2fb7a377 (12 success, 5 running at 01:44Z).
+- **~01:50Z, owner on Docker:** the whole workspace restarts; Docker is not necessarily failing. **If the investigation confirms expected hosting behaviour: keep the existing automatic recovery; no artificial keep-alive, no extra resource use, no PINTAR change.** «Sometimes the best engineering solution is recognising that nothing needs fixing.» Recorded as the default outcome for task 31.
+- **01:58Z: the AR-D red set recorded on main 2fb7a377** (b64c9444; 57 failed / 18 passed, as a red set should; must-nots M4, M6 and the MF must-nots already hold). One placement correction to Z-UX and Second Eye: **M7 (L-83, the AI-draft count) belongs to AR-E** (placement settled earlier), so it is carried red into AR-E, not expected green in AR-D.
+- **02:11Z: Pete started** at 09:05 WIB on main 2fb7a377: local stack READY, audit world b64c9444 loaded, app on 127.0.0.1:3999. **His branch is claude/hopeful-turing-43hvpr**, not claude/pete-ux-elevate: his session may push only there; docs and images only, [skip ci]. Accepted. The independent exploration has begun; his midpoint note comes before he contacts Daisy.
+- **02:11Z, Z-UX:** M7 is now walked into ar-e.jsonl only (8601a1cf). **First incident captured automatically:** the machine rebooted at 02:00:47Z (new boot id), 365 s after the last check, while idle. dockerd's log stops with no shutdown line; no OOM. siap.sh captured it all and was READY 11 s after finding it. This supports the hypothesis of a sandbox restarted while idle. **Waste noted:** the push to claude/audit-79-world started an audit-79 run (47733458683), cancelled. The pending owner item, making audit-79-dunia dispatch-only, would remove it.
+- **02:16Z: Sharon on AR-D** (forwarded verbatim to Second Eye). 319-S1: revoke and DO-assert on berlaku_murid_kelas only; **no sweep of the three older functions in AR-D**, which is a separate optional hardening item she will write up for the owner. 2a: working context across the schools where the caller holds authority is accepted, with four red-case conditions. 2b: one STAFF registry row accepted if each kind's predicate is named and pinned. 2c: class T accepted if the body uses pengerjaan_tenggat_efektif, with no deadline arithmetic of its own. 2d: PEMBACA_STAF accepted if it reuses koreksi_penegas's predicate and returns a number only.
+- **~02:20Z, owner approves making audit-79-dunia on demand**, on conditions: only that workflow; every required acceptance check preserved; no path for unverified product or test changes to merge; a small, independently reviewed PR. Z-UX opens it (it removes only the push trigger on claude/audit-79-world); Sharon reviews; the merge comes to the owner for the word, since it touches workflows. **Also from the owner:** Docker, keep collecting with no speculative fix; AR-D, multi-school responsibility must never become cross-school access; Pete explores independently first; the service-account hardening is assessed separately, not by expanding AR-D.
+
+### AR-C CLOSED ON STAGING (7 Dec 02:19Z)
+- **Sharon: staging promotion MET** (ARC-STAGING-CHECKLIST §10). ci (push) run 47730090777 on merge commit 2fb7a377 success, 19/19 jobs (22 check runs: 20 success, 2 backup jobs skipped on push, none failed). `staging · database and sign-in` 47730090780 success, with 319–322 applied in order. Bob's AFTER read matches §4. **Staging is at 322 (20270128190000).** Production is untouched at 111 and its promotion is the owner's. Follow-up 319-S1 (Low) is in AR-D.
+- **02:24Z: Sharon's hardening write-up** (c17e8cfa, HARDENING-SERVICE-ROLE-SWEEP.md). my_cycle_state, session_outcome and daftar_pengerjaan keep service_role execute (an undeclared default); no caller found; all fail closed (auth.uid() empty). Low, hardening only. Option 1 (preferred): one small separate migration revoking them, with a DO assert and a plant, after a staging catalogue read. Option 2: declare them as exceptions. **Put to the owner** with Bob's recommendation: option 1 as a tiny PR right after AR-D merges (to avoid two migrations in flight), staging read first.
+- **02:27Z: Docker investigation DONE, read-only** (Z-UX, 64abad8c, audit/79/docker/TEMUAN-docker-berhenti.md). **The whole sandbox machine restarts**: 23 boot changes from 23 Nov to 7 Dec, every one a new kernel boot with only the disk kept; no OOM (peak 8.4/16 GB). **Every restart followed idle time, and came 2–12 s before an incoming message; none happened during a turn.** Cause: the hosting reclaims the idle workspace and boots it again on the next message, which matches the environment's own description. **Not PINTAR.** Confidence high (23/23); the threshold is medium (shortest gap 282 s). **Outcome, per the owner:** keep the automatic recovery (9–60 s), with no keep-alive, no PINTAR change and no fix. **Note for rationalisation:** a long run left in the background with no turn running can be lost, and is then reported VOID, never as a result. Task 31 closed.
+- **02:30Z: Pete's midpoint** (01-INDEPENDENT-ASSESSMENT.md, f84e6a4c on claude/hopeful-turing-43hvpr): about 250 screens across every role at 1280 and 390, plus print. **Headline:** PINTAR is honest, careful and calm, and says so in sentences; almost nothing is drawn or large; the same fact often appears in two or three places. Strengths to keep are named. **Flagged for the rule's owners:** a learner who does not pass lands on «Tidak ada lagi yang menunggu» and «Selesai». Bob routes it to Daisy, with Second Eye, to classify against L-166 and AR-C's honest end. Bootstrap-tenant classes were studied but are not captured. The line to Daisy is now open.
+- **02:33Z: AR-D built and pushed** (Second Eye): ar79/ar-d **c95ab6f0** (base 2fb7a377; 26 files), migration 20270129100000 sha256 ea211a4f…. menunggu_saya with six kinds; the «Menunggu Anda» block on seven surfaces; the empty line only on a successful empty read; kind C excludes lulus_berlaku; F as a count only; R-2; Daisy's 1280 table fix; 319-S1 revoke with DO assert; Sharon's 2a–2d. Local run 1481 passed / 3 failed: DR-S14 and DR-D02 are CI-only, and L1F4-K05 fails identically on the ar-c tree on that local DB (a fixture state). tsc and lint clean. **BOB'S CORRECTION:** my 01:58Z note that M7 belongs to AR-E was wrong. My own 06:31Z record (item 3) puts **L-83's step name in AR-D** and only the AI-draft count (with L-143) in AR-E. M7 checks the step name, so it **returns to AR-D**; Second Eye's ARD-A07 stays. Daisy is to confirm the provisional EN line for menunggu.pimpinan.keputusan and the unlinked lepas/lanjut rows.
+- **02:35Z: Sharon reviews AR-D at c95ab6f0: MET in code** (e66169e3, ARD-BUILD.md), with **one required fix, R-1**: the /pimpinan headline sums all six kinds while its block draws four, so a head of department can see a number larger than the list. Sent straight to Second Eye. The migration sha matches (ea211a4f…). Not security-sensitive. ci green after the fix is required.
+- **02:36Z, owner:**
+  - **Design:** Pete's observation is confirmed: «Show what can be understood visually. Explain what genuinely needs explanation.» Preserve precision and reduce cognitive effort.
+  - **AR-D:** every non-zero count gives an understandable route to the relevant decisions, where permissions allow. **L1F4-K05**'s cause is established before acceptance, with no normalising of permanent red tests.
+  - **Workflow PR:** proceed. Bob opened **PR #52** (https://github.com/yazidmanan2409/pintar40/pull/52, base claude/audit-79-world, head 39f55912, the push trigger removed; YAML triggers = [workflow_dispatch]). Sharon reviews; the owner gives the merge word.
+  - **Hardening:** supported as a separate, focused correction if Sharon establishes the access is unnecessary and its removal preserves legitimate functionality; right after AR-D merges.
+  - **Pete's learner-state finding:** investigate promptly (with Daisy).
+- **02:38Z: Sharon: AR-D R-1 fixed at 99b77fe8** (migration sha unchanged, ea211a4f…). **MET in code**; the only condition left is ci green on the frozen sha. Still to land before «settled»: the owner's route links (Sharon checks the routing on her direct line), L1F4-K05's root cause, Z-UX's green walk and Daisy's captures.
+- **02:39Z: Pete's first draft of the deliverables** (d461517d, docs/design/ux-elevate/ on claude/hopeful-turing-43hvpr): the assessment; 02-DESIGN-DIRECTION.md, a five-rule design language with priority order; four concept boards (design language, learner on phone, teacher class, teacher phone and print). Invented data only. **The five points honoured:** (a) the PA→UP line and «+34 poin» withdrawn; (b) evaluative learner sentences withdrawn; (c) the dot strip unnamed and unordered, listed for Sharon; (d) per-question views not redrawn; (e) the sidebar items in every frame. **For the owners, not decided:** (1) what a not-passed learner may be told about retaking (Daisy is classifying, with his earlier finding); (2) names on a printed class page (Sharon); (3) a card-account learner who passes sees no certificate and no reason (to classify: intended or defect). Daisy's review is pending. The owner has the four images in Pete's session.
+- **02:40Z: Sharon: PR #52 MET** on all three of the owner's conditions (5f9aae4f). Only that workflow changes (+2/−7); no new write permission, PR trigger or path to main. The only required check on main is ci's «verdict»; this workflow isn't it. Cost to weigh: a capture is only as fresh as its last dispatch. **Required before the owner's merge:** `install · lint · typecheck · build` green on 39f55912 (in progress at 02:42Z; proof, guard and baseline success). **Hardening:** both conditions established from the repository (no caller anywhere; signed-in use unchanged); Bob's live grant read is the check outside it. The correction must carry the arc-c4:222 and arc-c1 test updates, plus a DO assert and a plant per function. Right after AR-D merges.
+- **02:41Z, Daisy: Pete's learner-state flag, provisional classification (from code on main 2fb7a377):** (1) a within-limit defect is **ruled out**: when may_start allows, the offer shows and «Tidak ada lagi yang menunggu» is never drawn; evidence is ARC-L1666/1668/1669, L5/L6 and her FINAL PASS. So it is either **(2) the designed honest end** at used-up, a words question («Selesai» heading beside «Belum lulus»), which she owns with AR-G and will propose wording for; or **(3) the offer off for another reason** (window closed, no limit rows in his fixture), which goes to Second Eye. Final once Pete names his fixture.
+- **02:42Z: Sharon for Pete** (338c3a18, UX-ELEVATE-NAMES-AND-DOT-STRIP.md; recommendations only). (1) **Print names:** a printed class page may carry section E «Murid yang perlu penguatan» as it is today (lowest band, alphabetical, educator over the class only). Concept 03's named «7 murid di bawah target» is a **wider, new disclosure needing an owner decision**; until then show it as a count. Notes column acceptable on the recorded official print only, with a keep-or-destroy line; no named list on a head's or dean's print. (2) **The dot strip** is consistent with «bukan peringkat» if each dot is position and band colour only, never ordered alphabetically or best-to-worst, shown only when the class minimum is met, kept off leaders' pages, and worded «bukan peringkat» (not the single-learner line). Forwarded to Pete.
+- **02:44Z, Daisy, first AR-D words read** (c95ab6f0): 11 SAME, 1 BEDA. EN menunggu.pimpinan.keputusan becomes «{n} management decisions waiting for you» (sent to Second Eye). Her «plain-text rows acceptable» crossed with the owner's route rule. **Reconciled:** the rows become links to the class's «Siapa» (no learner id), with the class name when needed, and plain text that never looks like a link where the caller can't open the target. M7 in AR-D: agreed.
+- **~02:48Z: PR #52 MERGED** on the owner's word («merge once the build passes»): merge commit a2230bad on claude/audit-79-world. The build job was green on 39f55912; Sharon MET. **audit-79-dunia now runs on demand only.** Evidence pushes start no run.
+
+### 7 Dec 02:52Z: Pete's learner items classified (Daisy); ARE-K01 placed
+
+- **(A) Not-passed learner shows «Tidak ada lagi yang menunggu».** Classified as case 2, the used-up honest end. Pete's fixture is audit world w6, limit 1, one attempt used, no extra attempt requested. There is no policy defect.
+  - Daisy did find a real **words defect** (false calm). For a not-passed chapter, «Semua yang disediakan untuk Anda sudah selesai» is untrue: the result page says a teacher can still put forward an extra attempt, so the two pages contradict each other.
+  - The home top card says only «Selesai» where the chapter card says «Selesai · Belum lulus».
+  - Fix: words only, no policy change. Placed as **AR-E item one (ARE-K01)**, not AR-D (near freeze, scope held) and not AR-G (an untrue sentence, not polish). Daisy writes ARE-KATA; red first on w6.
+- **(B) Card-account learner passes and sees no certificate.** The code has no card-versus-email rule. Daisy's reading is non-official evidence in the audit world, a designed silence. Second Eye confirms it from the database (read only). Pete must not show any reason that blames the card login.
+- **Pete's second draft** is at 8b4a080b. He does not want names of everyone below target, so nothing goes to the owner on that. Daisy reviews it after the AR-D captures.
+
+### 7 Dec 03:06Z: Sharon's comparable-cells rule; a possible 4.1 gap
+
+- Sharon's record is 3e9a091f (COMPARABLE-CELLS-RULE.md), six rules: same chapter; same assessment version, otherwise «diuji dengan versi lain» with no figure and no averaging; minimum per cell; same kind of result; per-class target in the column header; the basis shown rather than equalised.
+- **Gap on main:** the /pimpinan class × objective grid checks neither assessment version nor dates, so it may place figures from different versions side by side.
+- After AR-D, Second Eye establishes whether versions can change mid-term in 4.1 and whether objectives keep their identity across versions. Daisy and Bob then bring the owner a proposal: fix in AR-E or AR-F, or defer to 4.5. Any read-side field (version and dates only) needs Sharon's review first.
+- Also settled this window:
+  - Daisy's final (B): a words gap, AR-G candidate, low priority, Sharon owns the words.
+  - The per-assessment «{n} menunggu keputusan Anda» marker is in AR-D only if it reuses the list's existing read, with no new function or migration.
+  - Pete's new behaviours (the evidence-derived suggestion and «Lewati») are 4.5 candidates.
+
+### 7 Dec 03:25Z: Owner endorses Daisy's refinements; Bob settles the design grammar's product questions
+
+- The owner endorsed Daisy's stricter definition of an information block and «Langkah berikutnya». The owner asked Bob to settle the outstanding product questions, and Pete and Daisy to finish the grammar together.
+- Settled, and sent to Pete and Daisy:
+  1. **Warm colour:** one named token, meaning only «di bawah target». Contrast at least 4.5:1 as text and 3:1 as a mark. Built with the 4.5 blocks, not in 4.1.
+  2. **The admin's decisions:** activation and transfer sit in «Menunggu Anda» like every other role's. If menunggu_saya lacks them (Second Eye checks after AR-D), AR-E builds them beside L-38 and L-152.
+  3. **No new information blue.**
+- **The grammar:** one page per block, five blocks first.
+  - Says, Words and Reads aloud as: Daisy.
+  - Looks like: Pete.
+  - Never: Sharon.
+  - Built from: Second Eye, marked «belum ada» where the block would need new behaviour.
+
+### 7 Dec 03:33Z: Correction to the 03:25Z colour decisions
+
+Daisy found, and Bob checked on main (globals.css lines 137 and 148), that both colours already exist:
+- **Warm:** `--status-attention` #8A5F00. No new token. The decision is only its meaning inside the information blocks, «di bawah target»; existing uses are untouched and nothing is built.
+- **Information blue:** `--status-info` #3D5A80. A Studio reviewer's note may use it, with «Catatan» and a corner mark. «No information blue» is withdrawn; no new colour at all.
+
+Block pages reference token names, not hex values. A learner's unmet condition is drawn as a neutral ring with words, not in amber.
+
+### 7 Dec 03:44Z: Owner direction on the /pimpinan grid and the design
+
+- AR-D remains **open**; its presentation acceptance is still outstanding.
+- **The /pimpinan class × objective grid is an evidence integrity question, not a design one.** If it places non-comparable results side by side without qualification, the owner is inclined to correct it within 4.1. The redesigned map waits for 4.5.
+- Second Eye's read-only finding comes immediately after the AR-D push: versions per cell, objective identity across versions, mixed cells, and the case on staging as counts only. It also gives the smallest correction. Copied to Sharon (minimum behaviour from her rule 3e9a091f) and Daisy (label words). No build until the owner decides.
+- **Design:** the existing information blue is acceptable («avoiding unnecessary new colours, not prohibiting an established semantic colour»). Pete and Daisy continue; nothing expands 4.1.
+- No additional decisions until the findings are established.
+
+### 7 Dec 03:57Z: Finding on the /pimpinan grid (Second Eye, read only)
+
+- **Two versions in one row:** today the grid cannot show this, but only by accident. A revision copies objectives with new ids, so the revised topic lands in its own row. Neither the grid nor calc_class_topic_mastery knows a version or a date; nothing enforces it.
+- **Real paths to a dishonest cell, none guarded:**
+  - (a) two published definitions of one course (course-level and module-level) covering the same objective share a row, and can share one class's cell, averaged;
+  - (b) the code fallback when objective_id is null. Codes are not global: 5 on staging span more than one objective;
+  - (c) the same definition sat in different terms reads as comparable, because no date is shown.
+- **Staging today:** none of these cases. 110 official results, 22 classes, 0 rows reached by 2 or more classes. The pilot is where the risk begins.
+- **Smallest correction:**
+  1. a read-side field per cell: the versions counted, the number of distinct definitions, and the earliest and latest finalised dates. Sharon reviews it before any build;
+  2. withhold a cell that mixes definitions; label cells with their version and dates where they differ, and show no ordering across them;
+  3. the row key is objective_id only.
+
+  Joining topics across versions waits.
+- **Options:** (A) all three in 4.1, recommended by Second Eye; (B) the row key and the withhold only, no new field; (C) defer to the pilot.
+- Waiting on the owner's decision, Sharon's view of the read-side field, and Daisy's label words.
+
+### 7 Dec 04:00Z: Owner decision: AR-D2, option A, inside 4.1
+
+The owner chose **option A**: all three corrections in 4.1, as its own bounded item **AR-D2**, after AR-D merges and before AR-E. In the owner's words: «PINTAR must be trustworthy before the pilot, not merely correct on today's staging data.» This is evidence integrity, not Pete's visual redesign.
+
+The owner's conditions:
+1. A mixed-test cell never displays a combined percentage.
+2. Different versions or assessment periods are distinguishable, with no implied comparison between them.
+3. An unidentified topic stays unidentified; it is never matched through a code.
+
+Sharon ensures the added metadata respects the existing evidence suppression and privacy rules, and reviews the field before it is built.
+
+Out of scope (4.5): the redesigned map, and joining a topic across versions.
+
+Roles: Second Eye drafts ARD2-DESIGN.md; Sharon reviews before build; Daisy writes ARD2-KATA; Z-UX walks it; the usual staging steps apply.
+
+Sequence: settle AR-D, then AR-D2, then AR-E.
+
+### 7 Dec 04:01Z: AR-D2 evidence: production holds no results (owner's verification exception)
+
+- The owner authorised a single count-only, read-only check, as a verification exception and not wider permission. It ran on production (`pintar-production`, trtlvibiybwixfumjrrx), read only, no changes.
+  - 04:00:54Z: the results tables and calc_class_topic_mastery exist.
+  - 04:01:03Z: `assessment_results` has **0 rows**; `official_sessions` has **0 rows**.
+- Production contains no results, so per the owner's instruction the unidentified-topic count was **skipped**. No learner records, identifiers or sitting details were read.
+- Staging (keijhmdtsgrfvnvocfvk): Second Eye's read-only count at 03:57Z found 0 unresolved objective_id cells, over 110 official results.
+- A third project, `pintar` (sknixmwkynzmrgbxzrvb), was not inspected: it is not covered by the owner's exception. Its role is to be confirmed with the owner.
+- No further changes to AR-D2 scope.
+
+### 7 Dec 04:03Z: AR-D2: Sharon's addendum 69a30ca7 accepted; duplicate-code count
+
+- **Condition 1 tightened.** The calculator withholds any cell spanning more than one definition: mean_score null, with the existing `withheld` reason, and the version and date facts for the whole cell kept. So no surface shows a combined percentage: the teacher's report, the composition components, the class evidence page or the readiness row. The teacher's changed figure is named in the migration comment.
+- **Privacy rules for the new metadata:**
+  - all keys null below the minimum;
+  - a withheld cell carries no per-version counts, dates or means;
+  - dates are day precision and cover the whole cell;
+  - the page draws no class-wide total.
+- **Four plants:** a 4-learner cell; a 3+2 split across two definitions; a single-definition cell; a shape check that fails on a per-version count.
+- **An ambiguous code** (two objectives sharing a code inside one definition's scope) resolves to unidentified, with a plant.
+- **Bob's read-only count on staging** at 04:02:32Z: across 158 definitions with an objective scope, 0 such duplicate pairs, 0 definitions affected, 0 ever sat. Production holds no results, so it was not queried.
+
+### 7 Dec 04:14Z: The third Supabase project
+
+The owner confirmed that `pintar` (sknixmwkynzmrgbxzrvb) is an old development project with no real data. It is out of scope for the AR-D2 verification and not inspected. AR-D2 evidence: production holds 0 results; staging has 0 unresolved objective cells; `pintar` is an old dev project with no real data, per the owner.
+
+### 7 Dec 04:15Z: Bob's acceptance of AR-D's two-step route, against the original direct-link requirement
+
+- **Requirement:** «every non-zero count provides an understandable route to the relevant decisions, where permissions allow» (the owner). Bob's earlier reading was a direct link from lepas/lanjut to the class's «Siapa».
+- **As built:** block → /mengajar#berjalan. There each row names its assessment, shows «{n} menunggu keputusan Anda», and is the link to that assessment's «Siapa».
+- **Accepted, on reasoning:** the block counts across classes and assessments. A direct link would land on one class and hide the others whenever more than one holds waiting decisions, which is a worse false calm. Two labelled steps, each naming what it holds, meet «understandable route».
+- **The acceptance is conditional on an executed check in the 608d9389 walk.** For a teacher with waiting decisions in at least two assessments:
+  1. the anchor lands with its heading visible at three widths;
+  2. the sum of the per-row markers equals the block's lepas + lanjut count;
+  3. each non-zero row opens its own «Siapa», which lists the waiting learners.
+
+  The only permitted mismatch is Sharon's recorded administrator-who-teaches limit.
+- **Third project:** the owner confirmed `pintar` is an old development project with no real data (261ebac5).
+
+### 7 Dec 04:19Z: Owner decision: school-level figures included in AR-D2
+
+The owner decided that **calc_institution_competency_outcomes is included in AR-D2**: the same evidence-integrity rule at class and school level, in the one migration.
+
+Safeguards agreed by the owner:
+- pooling across classes remains legitimate;
+- pooling different tests into one percentage is prohibited;
+- privacy suppression takes precedence over every other disclosure;
+- ambiguous topic codes never establish equivalence.
+
+In the owner's words, this is «the completion of AR-D2's existing purpose, not a scope expansion into 4.5». It is subject to Sharon's review. Daisy adds a line for KomposisiSekolah, with an executed render. The build starts after AR-D merges.
+
+### 7 Dec 05:19Z: AR-D pre-settle checks done ahead of the walk (608d9389)
+
+- Base = main 2fb7a377. Protected paths (.github, CLAUDE.md, .claude, supabase/config.toml) untouched. 31 files.
+- One migration, 20270129100000, sha256 ea211a4f… as reviewed. Its only data write is one client_rpc_registry row.
+- **Staging BEFORE** (read only, 05:18:42Z):
+  - at 322, latest 20270128190000;
+  - menunggu_saya function absent; registry row absent;
+  - berlaku_murid_kelas execute: service_role true (319-S1, revoked by this migration), authenticated true.
+- Step 0: no closure backfill in this migration; not applicable.
+- Remaining before «settled»: Z-UX's full re-walk of 608d9389, then Daisy's acceptance of M4 on screen.
+
+### 7 Dec 05:36Z: Owner on the coordination weakness and Z-UX's independence
+
+- **Message latency** (instructions reaching a session 30–40 minutes late, because a session wakes only on a message) is named by the owner as the bigger operational weakness, to be addressed independently of AR-D.
+  - Immediate guard, asked of Z-UX at 05:34Z: each acceptance walk records the remote head before and after, and prints STALE, not ACCEPTED, if the head differs from the requested sha or moves.
+  - Wider fix: added to the rationalisation backlog. Every instruction names the exact sha it applies to; each session checks the branch head before acting on any instruction about a branch; and messages are cheaper to consolidate, sent as fewer, complete ones.
+- **Z-UX's independence is kept** (owner): his job is to establish whether the product deserves a green result, not to help the builder obtain one.
+- No scope changes.
+
+### 7 Dec 06:24Z: Owner observation: verification cost comes from missing shared guarantees (input to rationalisation and the design grammar)
+
+The owner observed that small changes take considerable verification because fundamental behaviours are not yet guaranteed by shared components. The design grammar and the post-4.1 rationalisation should address this systematically, for development speed, accessibility, maintainability and verification efficiency, not only visual consistency.
+
+Today's AR-D evidence, each a behaviour fixed per page that a shared primitive would guarantee once:
+1. **Anchor landing:** scroll-margin was set id by id (#berjalan, #pin-antre, #kesempatan, .pin-koleksi, #audit), with the ≤360 px case missed twice.
+   - Candidate: one rule for every in-page anchor target, derived from the shell header, tested once.
+2. **Focus visibility:** the default outline was clipped by `.pin-list { overflow: hidden }`, with per-component focus rules (`.pin-row`, `a.pin-menunggu-tautan`, :1255, :3153).
+   - Candidate: one focus-visible standard that survives clipping containers, as a grammar token with a single test.
+3. **Block presentation:** «Menunggu Anda» drifted between surfaces (M1).
+   - Candidate: grammar blocks as single components; each block page's «Built from» line names the component.
+4. **Tap target and wrapping:** the 44 px rule and the 320 px no-overflow rule are re-checked per surface.
+   - Candidate: built into the row and link primitives.
+
+Approach for rationalisation (after 4.1, owner-gated): primitives first, each with its guarantee tested once in unit tests. Walks then check composition and data, not the same CSS on every page. Pete and Daisy's grammar supplies the visual and words layer; Second Eye's «Built from» supplies the component map.
+
+### 7 Dec 06:30Z: Owner direction: shared component foundation is the first priority after 4.1
+
+«Design once. Build once. Verify once. Reuse everywhere.» The design grammar and shared component architecture become the first priority of rationalisation, immediately after 4.1 and before any 4.5 build. In the owner's words: «a priority, not a backlog item … an investment in PINTAR's ability to scale reliably».
+
+Recorded in ACTIVE-GOVERNANCE (open items, rationalisation) and in Revision 3.4 draft as D34-15. Revision 3.4 itself remains a proposal.
+
+Until 4.1 closes, only non-code preparation:
+- the grammar (Pete and Daisy);
+- the «Never» lines (Sharon);
+- a «Built from» component inventory with a list of guarantees (Second Eye, between batches, read only).
+
+### 7 Dec 06:57Z: AR-D SETTLED on ee51e051
+
+**Frozen head:** ee51e0510643fcd6f964078d7638889ddf9dd503 on ar79/ar-d.
+
+Pre-settle checklist:
+- base = main 2fb7a377;
+- protected paths untouched;
+- migration 20270129100000, sha256 ea211a4f…, unchanged;
+- 39 lines over 608d9389 (CSS, a test and a build note);
+- staging BEFORE read at 05:18:42Z (322).
+
+Verdicts:
+- **Sharon:** MET in code (f53050e8 on 8bd4ca79, 608d9389 read 04:13Z). The delta to ee51e051 is CSS only. Her remaining requirement: ci green on the frozen head, read by her from the API.
+- **Z-UX:** ACCEPTED, 150/0, three widths, remote head SAME at start and end (79e2c10e).
+- **Daisy:** presentation ACCEPTED on ee51e051 (06:55Z).
+
+Route: Bob's acceptance of the two-step route held, by measurement (66751509).
+
+Carried to AR-H:
+- the duplicated held-row wording;
+- the tour notice at 320 and 1280;
+- the greeting heading's focus ring.
+
+Next: PR, ci once and journeys once on ee51e051 → Sharon reads ci → delegated merge (§2) → staging AFTER → owner informed.
+
+### 7 Dec 07:20Z: Owner direction: scheduled context renewal at each completed AR batch
+
+**Diagnosis (owner):** long sessions degrade («context rot»).
+
+**Symptoms today:**
+- a superseded commit was walked;
+- an existing CI gate was missed;
+- instructions arrived out of order;
+- requirements had to be rediscovered;
+- small tasks needed repeated corrections.
+
+Bob shows it too: the M7 placement, the colour-token decisions, «the class's Siapa». Part of the cause is coordination and tooling rather than context length.
+
+**The rule:** preserve accumulated knowledge, not accumulated conversation. Git and the plan of record are the durable truth.
+
+**First renewal:** after AR-D closes (merged, staging AFTER read, Sharon's staging verdict) and before AR-D2's build.
+
+At each completed batch:
+1. **Handover pack** by Bob, one per role, docs/coordination/handover/<role>.md, at most about two pages:
+   - role and authority;
+   - the governing rules (pointers into ACTIVE-GOVERNANCE, not copies);
+   - the standing constraints;
+   - the current task, with exact shas;
+   - evidence pointers;
+   - direct lines;
+   - known traps.
+2. **Fresh session per role**, started from its pack. The old session is archived only after the new one confirms its first task back correctly. This includes Bob.
+3. **Executable safeguards** in place of memory:
+   - the STALE guard (done);
+   - one local pre-push command that mirrors every ci.yml job, including selftest:build-identity (Second Eye);
+   - every instruction names its sha.
+- **Owner (07:21Z):** Bob starts the new sessions after AR-D closes.
+
+### 7 Dec 08:22Z: AR-D MERGED and on staging
+
+- **Merge:** PR #53 merged at 08:18Z by Bob (delegated, §2), merge commit **49399e9d** at bd91d359.
+- **Gates read from the API on bd91d359:**
+  - Sharon FINAL MET (f3fcb63a);
+  - ci 47770446589 success, 19/19 jobs;
+  - journeys 47773454594 success (A and B);
+  - no workflow, CLAUDE.md or .claude files in the PR.
+- **Staging run 47779213052:** success.
+- **Staging AFTER** (read only, 08:22:26Z):
+  - **323** migrations, latest 20270129100000;
+  - menunggu_saya present, SECURITY DEFINER, authenticated execute true, anon false;
+  - registry row present;
+  - berlaku_murid_kelas service_role execute **false** (319-S1 closed), authenticated true.
+- **Pending:** Sharon's staging verdict; main ci 47779213040 on the merge commit.
+- **Production:** untouched; its promotion is the owner's.
+- **08:24Z:** Sharon's AR-D STAGING VERDICT: correctly applied; 319-S1 closed on staging. Main ci 47779213040 on 49399e9d is still running and is required green before AR-D is recorded CLOSED. Context renewal begins (owner: «renew the team once Sharon confirms»).
+
+### 7 Dec 08:26Z: Context renewal: new sessions started (awaiting their continuity checks)
+
+| Role | Old session | New session |
+|---|---|---|
+| Second Eye | (id held privately) | (id held privately) |
+| Sharon | (id held privately) | (id held privately) |
+| Daisy | (id held privately) | (id held privately) |
+| Z-UX | (id held privately) | (id held privately) |
+| Pete | (id held privately) | (id held privately) |
+
+Each old session is archived only after its successor passes the three-point check. Bob renews last, after the five pass.
+
+### 7 Dec 08:33Z: Context renewal: all five passed; one process slip
+
+- **All five new sessions passed the three-point check** against the records: Pete 08:29Z, Daisy 08:29Z, Sharon 08:29Z, Second Eye 08:30Z, Z-UX 08:30Z. All five old sessions are archived.
+- Second Eye's ambiguity (whether preflight mirrors «every ci.yml job» or the install job) was settled by Bob. The default runs lint, typecheck, build-identity, build, the full selftest and sensitive-scan; DB jobs run when the local stack is up. Otherwise the final line names what did not run; never a bare PASS.
+- **Slip (Bob's):** the old Z-UX session was archived while its record reported `unpushed_work: true`. Its last push (cf37dbd4, 06:57Z) carries the AR-D evidence (79e2c10e) and the resume note. What was local is unknown: probably untracked capture or world files, but not verified. The new Z-UX is asked to check for gaps.
+  - **Fix, now in the handover README:** read get_session before archiving; with unpushed work, push or list it first.
+- **Still open for AR-D CLOSED:** main ci 47779213040.
+
+### 7 Dec 08:40Z: Owner direction: economical pace after AR-D2 closes
+
+Once AR-D2 is closed (merged, staging AFTER read, Sharon's staging verdict), the team switches to **economical mode until tomorrow morning** (8 Dec, 05:00 WIB = 7 Dec 22:00Z).
+
+In economical mode:
+- no new batch starts;
+- the driver moves to every four hours;
+- sessions only finish in-flight records and design/grammar notes, with no walks or ci runs;
+- escalation is for material matters only.
+
+Full pace resumes on the owner's morning.
+- **08:53Z, Z-UX:** checked against cf37dbd4, nothing from the predecessor is missing: harness, fixtures and every evidence package with its BACA.txt are on the remote. Only the scratchpad runner wrappers were local, and they are not evidence. The archive slip lost nothing.
+- **08:53Z, infra block after renewal:** the fresh containers have no cached images. Docker Hub returns 429, public.ecr.aws reports its data limit exceeded, and the proxy refuses ghcr's blob host (pkg-containers.githubusercontent.com). There is no local stack, so the preflight db walk and the AR-D2 fixture and walk are blocked.
+  - Z-UX retries every 30 minutes.
+  - The owner has been asked whether to allow ghcr.io and pkg-containers.githubusercontent.com.
+
+### 7 Dec 09:01Z: **AR-D CLOSED ON STAGING**
+
+- **Main ci 47779213040** on merge 49399e9d: **success**, 19/19 jobs, read from the API by Bob and by Sharon (her record: 852a59c3).
+- **Closed:**
+  - main 49399e9d;
+  - staging 323 (20270129100000);
+  - Sharon's FINAL and staging verdict;
+  - 319-S1 closed.
+- **Production:** untouched; promotion of the migration is the owner's decision.
+- **Bob's own renewal:** follows his knowledge reconciliation (owner, 08:59Z), after the five originals' reconciliation reports.
+
+### 7 Dec 09:05Z: Knowledge reconciliation: Sharon (original session) reported
+
+- **Already preserved:** nearly everything, in about 300 indexed records under docs/coordination/reviews/sharon/.
+- **Recovered** (ac768c03, checked):
+  - her reading method for results, as an OBSERVATION in her README;
+  - the guarantee-9 outcome with Pete, a direct discussion that had no record.
+- **Not recovered:** her memory before the last compaction is summary-level only; earlier unrecorded chat wording is not claimed.
+- **Items for Bob's records:**
+  - **Standing rule, CONFIRMED by Bob:** Sharon does not query staging. Staging counts are Bob's word, and her verdict pairs the API run, Bob's counts and the migration's own DO assert. Bob's 08:24Z «read staging yourself» was an error.
+  - **Restricted store `pintar-restricted`:** still not created (owner's, already open in governance).
+  - **OPEN owner decision:** may leaders distinguish «nobody has sat» from «too few»? It goes to Sharon before it is drawn.
+  - **PROPOSAL:** scripts/dev/README.md to point to Sharon's reading method. A future tooling PR, not now.
+- The session is re-archived.
+
+### 7 Dec 09:05Z: Environment change applied: ghcr hosts allowed (owner-approved, Sharon MET)
+
+- **Change:** «Default» environment allowed hosts += `ghcr.io`, `pkg-containers.githubusercontent.com`. The network stays limited; nothing else changed. Owner 08:57Z; approved through the update_environment prompt.
+- **Sharon MET** with conditions (ea54e6c6, ENV-GHCR-HOSTS.md). These apply to the next siap.sh change, which Sharon reviews:
+  - **C2:** any ghcr pull is by the lock's digest, never by tag. A missing digest fails closed as INFRA. Any images.lock change is a supply-chain review.
+  - **C3:** after `supabase start`, verify each running container's image against the lock (one log line per container), or show once that the CLI uses siap's pinned images.
+
+  Until C3, local db results (preflight, Z-UX walks) remain the runner's word; ci is the authority.
+- **Observation (Sharon):** a per-repository environment would be the narrower home for this change. That choice is the owner's.
+
+### 7 Dec 09:10Z: Knowledge reconciliation: Second Eye (original session) reported
+
+- **Scope:** his transcript holds only the post-compaction segment; September to AR-D survives as a summary only.
+- **Recovered** (9480797d on claude/second-eye-reconcile, checked: 3 files, +20, additions only), all OBSERVATION or HISTORICAL REASONING:
+  - local-run traps in KB DEV-SETUP §7: the CARD_PEPPER and SUPABASE_DB_URL constants; storage-only tests; L1F4-K09 and L1F4-R01 order dependence; one runner at a time; a killed run can print «done»; a dead Postgres after idle; build-identity outside run.ts;
+  - CI and gh facts in KB F §1.11;
+  - the AR-D head move and the open items in the ARD-BUILD addendum.
+  - The branch reaches main with the next documentation PR.
+- **Not recovered:** detail before the compaction beyond what ARC-BUILD and this record hold.
+- **Items for Bob:**
+  - ARE-K01 is recorded here (02:52Z) and ARE-K01b (09:02Z, Daisy 3a5be18e) is now noted.
+  - **The AR-E list so far:** ARE-K01, ARE-K01b, C-8, C-12, L-38, L-152, the may-do/why-not reads, B8, the AI-draft count, and the admin's «Menunggu Anda» kinds if menunggu_saya lacks them.
+  - **Standing rule:** Sharon's FINAL reads exactly the ci and journeys runs on the frozen head; runs on an earlier sha count for nothing.
+  - Coordination mechanics are now in the handover README «Messaging».
+  - **Owed:** Daisy's five fact questions (04:00Z), listed in the ARD-BUILD addendum, and a notice to Daisy when the AR-D2 keys land in hle.ts. Both go to the new Second Eye.
+- **Restricted:** nothing new.
+- The session is re-archived.
+
+### 7 Dec 09:12Z: Knowledge reconciliation: Daisy (original session) reported
+
+- **Scope:** her memory is the compaction summary plus the 7 Dec segment; earlier items were checked against the records, not recalled.
+- **Recovered** (lane-daisy 9ea4094c, 5886770f, 1b1259e0; checked):
+  - the AR-D closing record in ARD-WALK-DAISY.md: M4 final, the ee51e051 acceptance, the anchor and focus-ring lessons, and how to read captures;
+  - periksa-kata usage, in its docstring;
+  - the outcome of TINJAUAN-PETE-D5.
+- **Not recovered:** the exact words and dates of the owner's standing directions to her; the reason /studio/integritas was left as built; pre-compaction chat.
+- **Owner's standing directions to Daisy, as she paraphrases them** (HISTORICAL REASONING; exact wording and date not recoverable, 7 Dec at the latest):
+  - work better, not just faster; anticipate;
+  - judge every capture twice: once against the word list, once as a first-time user (a teacher, a parent on a phone, a ten-year-old);
+  - remove as readily as add;
+  - «Show what can be understood visually. Explain what genuinely needs explanation.» (verbatim).
+- **Stale documents found:**
+  - handover/DAISY-RESUME.md (8 Oct) and the other older HANDOFF and RESUME files are now marked historical in the handover README;
+  - LANJUT-DAISY.md on lane-daisy goes to the new Daisy to mark superseded.
+- **Owed:** Daisy's D3 fact questions to Second Eye remain unanswered after AR-D. They are with the new Second Eye.
+- **Messaging lessons** (update_trigger limits; check the id against the name) are added to the handover README.
+- The session is re-archived.
+
+### 7 Dec 09:13Z: Preflight and service-role SETTLED; PRs opened; staging BEFORE
+
+- **Daisy §2 PASS** at 09:09Z, presentation only, on the exact heads (read with ls-remote at 09:05Z):
+  - ar79/preflight 78631a90: 4 files, tooling only;
+  - ar79/service-role 4175056f: grants-only migration 20270130100000 plus 5 test and manifest files; the service client never calls the three functions.
+- **Settled:**
+  - PR #54 (preflight @78631a90): ci 47787526825, journeys 47787572759.
+  - PR #55 (service-role @4175056f): ci 47787530549, journeys 47787577409.
+  - Journeys were dispatched by Bob with the exact 40-character sha.
+- **Sharon FINAL** requested for both shas.
+- **Step 0 and BEFORE** on staging keijhmdtsgrfvnvocfvk at 09:12:59Z, read-only:
+  - 323 applied, latest 20270129100000, so 20270130100000 is not yet applied.
+  - my_cycle_state, session_outcome and daftar_pengerjaan each have the ACL {postgres, service_role, authenticated}=X:
+    - authenticated true;
+    - service_role true;
+    - anon false;
+    - PUBLIC false (read with aclexplode).
+- **Expected AFTER:** service_role false, the rest unchanged. Neither PR touches .github, CLAUDE.md or .claude, so §2 delegation applies.
+
+### 7 Dec 09:16Z: Knowledge reconciliation: Pete and Z-UX (original sessions) reported; all five done
+
+- **Pete** (claude/hopeful-turing-43hvpr 5986de98; checked):
+  - Recovered into docs/design/ux-elevate:
+    - the owner's aim «layar PINTAR dikenali tanpa melihat namanya» (APPROVED);
+    - stop boards after Studio and refine one grammar with Daisy (APPROVED, owner, 7 Dec);
+    - a refreshed «Still open» table with owners;
+    - the capture method (01, OBSERVATION);
+    - copied reviewer lines carry their source commit (blok/README).
+  - Not recovered: the original dot-strip proposal, the 2 Dec mock-up detail and the exact pre-compaction wording. Outcomes are in the change logs.
+  - His messaging traps are already in the handover README.
+- **Z-UX** (claude/z-ux 8af78805, 4db501fb, 91bd5bcd, c2acc92a; checked):
+  - The branch is claude/z-ux, not a reconcile branch. That was its own push rule; accepted.
+  - Recovered:
+    - the fixtures, who reads which row, and the world's existing state (audit/dunia/README);
+    - the siap.sh --app gate and the incident files (APPROVED);
+    - MENJALANKAN.md:
+      - §5 corrected: a push starts no run;
+      - §6 the product-sha walk recipe;
+      - §7 local traps;
+      - §8 known limits;
+    - Daisy's M2 and M4 thresholds in the ar-d.mjs header (APPROVED, Daisy).
+  - Not recovered: everything before 7 Dec 00:31Z (summary only, unchecked) and the scratch walk runners (the recipe replaces them).
+- **Rulings on Z-UX's PROPOSALs** (Bob, 09:16Z, APPROVED as executable safeguards):
+  - (a) Walks exit 4 when the verdict is VOID or STALE; the exit code must agree with the verdict.
+  - (b) A walk refuses ACCEPTED when AUDIT_SHA is set and AUDIT_BRANCH is not.
+  - Both are assigned to the new Z-UX before the AR-D2 acceptance walk, red first, with Sharon reviewing.
+- **OBSERVATIONs carried:**
+  - The 321–389 px anchor band is unmeasured, and scroll-margin is not derived from the real header height. Added to AR-H with Second Eye.
+  - Message latency of 20–40 min, and instructions applied out of order. The owner has already named latency as the larger weakness; the guard covers only the wrong-head half.
+- **All five originals are reconciled and re-archived. Bob's own reconciliation follows.**
+- **Z-UX (new) 09:11Z:**
+  - siap.sh C2/C3 is pushed (claude/audit-79-world 42e4c2c8, audit/79/docker/SIAP-C2-C3.md):
+    - the tag-pull plant was refused;
+    - the foreign-digest plant exited 3;
+    - green is READY with 6/6 containers on the lock's digests;
+    - the ghcr fallback was not exercised end to end (stated limit).
+  - Sharon is reviewing it.
+
+### 7 Dec 09:22Z: Knowledge reconciliation: Bob (this session)
+
+- **Already preserved:**
+  - this plan of record: every owner direction this window, the AR-D record, AR-D2 scope, the production evidence, the renewal and reconciliation entries;
+  - ACTIVE-GOVERNANCE: §2 delegation, rationalisation «design once», session renewal and reconciliation;
+  - Rev 3.4 D34-15;
+  - the handover README and RECONCILIATION.md.
+- **Recovered into ACTIVE-GOVERNANCE §3** (this commit):
+  - «Acceptance belongs to the exact version released» (APPROVED, owner, 7 Dec), with the 09:16Z guard rulings;
+  - the Z-UX independence line (APPROVED, owner);
+  - latency as the larger weakness (APPROVED, owner);
+  - Bob takes the staging reads and Sharon never queries staging (APPROVED, rule confirmed);
+  - the journeys dispatch and ACL-reading mechanics (OBSERVATION).
+- **Refreshed** bob.md (state, team ids, traps). Refreshed, not grown.
+- **Slip, 09:14Z:** a trigger with a placeholder prompt, addressed to new Pete's id instead of Second Eye's, was deleted before it fired (09:20Z), and resent correctly ((id held privately)). The lesson is already in the README («check the id against the name») and is now in bob.md's traps.
+- **Not recovered:** the detail of earlier windows exists only in compaction summaries. Their outcomes were recorded at the time, and nothing further can be reconstructed.
+- **Discussions:** every teammate exchange this window ended in a record cited above. None is left unrecorded.
+
+### 7 Dec 09:17Z: Sharon: siap.sh C2/C3 MET
+
+- **Verdict:** claude/audit-79-world 42e4c2c8 meets C2 (lock-digest pulls with a same-digest ghcr fallback, failing closed) and C3 (each running container checked against the lock). Recorded at a39101d3.
+- **What it permits:** local db results whose siap log shows «digests ok» may be cited as evidence on the pinned stack, with the log attached. They never stand in for ci (§3).
+- **Placement (Bob):** the change reaches main in its own scripts/dev PR, after #54 merges, since both touch scripts/dev. Sharon reviews it then. It joins the walk-guard changes (exit 4, AUDIT_BRANCH) in one PR if they are ready together.
+
+### 7 Dec 09:25Z: Owner direction: safeguards first, then AR-D2; no further scope
+
+- **Owner's words:** «Bob is right to complete PRs #54 and #55 before renewing himself. Once these safeguards are merged, we can proceed with AR-D2 and assess whether they materially reduce rework. No further scope additions. Let's return the team's attention to completing 4.1.»
+- **The owner names three gains:**
+  - knowledge continuity;
+  - release reliability: preflight catches failures before ci;
+  - evidence integrity: acceptance on the exact version and the pinned database.
+- **How rework is assessed** (Bob): AR-D2 is compared against AR-D on the same four counts, taken from the record and the API:
+  - pushes after the first freeze;
+  - ci reds on the PR;
+  - walks rejected as STALE or VOID;
+  - review rounds before FINAL.
+  The comparison is reported when AR-D2 closes. No new tooling is built for it.
+- **Scope:** the siap.sh and walk-guard PR is already-approved work, not an addition. Nothing else enters 4.1.
+
+### 7 Dec 09:44Z: #55 re-frozen at 022ebac7; AR-D2 BUILT at b666f199
+
+- **#55 head moved:**
+  - Second Eye pushed 022ebac7 at 09:36Z, test-only: experience.test.ts moves two count expects from 323 to 324. The migration is unchanged.
+  - On the old head, ci 47787530549 was cancelled by the push, which suggests 4175056f would have gone red on the count. I cancelled journeys 47787577409.
+  - The new runs are ci 47791661023 and journeys 47792595329, on 022ebac7.
+  - Daisy's re-read and Sharon's FINAL are requested on 022ebac7 (AR-D bd91d359 precedent).
+- **Rule given to Second Eye:** announce before pushing to a frozen head. Bob re-freezes, re-dispatches and asks for re-reads.
+- **Rework count, #55:** 1 push after freeze.
+- **Lesson (OBSERVATION):** the freeze checklist should run the baseline-count tests against main plus every PR merging ahead of it.
+- **AR-D2 BUILT** (not settled) at ar79/ar-d2 b666f199, with main merged in (801e2e34):
+  - Migration 20270130110000 sorts after 20270130100000, revokes from every client role including service_role, and asserts it.
+  - Tests:
+    - ARD2-D01..D11 and S01..S07 (db);
+    - A01..A07 (renders);
+    - red on main for 16/18 db and 6/7 app tests.
+  - Readers rendered: KisiTopik, KomposisiKelas, KomposisiSekolah and NilaiLaporan. The class evidence page is source-read only, so Z-UX renders it.
+  - **Order conflict:** AR-D2 merges after #55, then moves the count to 325.
+  - **Next:**
+    - Sharon's review;
+    - Daisy's 4 word questions and her five facts;
+    - Z-UX's fixture (mixed cell, second version) and guards;
+    - freeze;
+    - walk.
+
+### 7 Dec 09:58Z: Owner direction: complete the knowledge base; currency becomes permanent
+
+- **Owner's words:**
+  - «Complete the PINTAR knowledge base in parallel with ongoing development, without delaying Audit 79. Consolidate the reconciled knowledge into main, refresh the authoritative index and handover, and close the outstanding gaps.»
+  - From then on: update the affected domains at every completed milestone; record significant decisions and their rationale when made; keep approved decisions, proposals and historical records distinct; make knowledge-base currency part of the milestone closure checklist.
+  - «The responsibility continues across every future PINTAR version. PINTAR must never depend on the memory of any individual, agent or provider.»
+- **Recorded (APPROVED, owner):**
+  - ACTIVE-GOVERNANCE §4 has the new rule;
+  - §2 has a closure condition: a milestone is «closed» only when the knowledge base is current;
+  - bob.md has batch step 11.
+- **Measured gap** (main 49399e9d against this branch):
+  - the knowledge base on main was last updated 1–2 Dec;
+  - 16 docs files are newer here: governance, ledger, plan of record, the handover packs and RECONCILIATION, Rev 3.4 PROPOSED, and roadmap/direction;
+  - 14 files differ but are newer on main and stay as they are;
+  - one workflow file on this branch (rehearse-production-upgrade.yml) is excluded: workflows are the owner's.
+- **Plan (Bob):**
+  1. **Consolidation PR** (docs-only), with Sharon's confidentiality verdict (KB-E) before merge:
+     - the 16 files;
+     - Second Eye's reconciled F and DEV-SETUP lines (9480797d);
+     - Pete's docs/design/ux-elevate (proposals, labelled);
+     - refreshed README, HANDOVER, INVENTORY, and the B, G, I and J pages for AR-C and AR-D.
+  2. **Domain owners** update their pages for AR-C and AR-D:
+     - Sharon E, now;
+     - Daisy H, now;
+     - Second Eye C, D and F: an accuracy read only, after the AR-D2 freeze, so AR-D2 is not delayed.
+  3. **Owner-held records reach main through their owners:**
+     - Sharon names her public review records since PR #46;
+     - Daisy names the files from lane-daisy that are authoritative and public.
+  4. **Gaps:**
+     - gap 2: a fresh session with no prior context runs DEV-SETUP from zero after #54 merges, which tests the knowledge base itself;
+     - DEV-SETUP §9a (the release crawl by hand) comes from claude/audit-79-world;
+     - the restricted repository stays with the owner to create.
+  5. **Then** Sol's two assessments (KB-F).
+
+### 7 Dec 10:12Z: Owner: two distinctions; the owner assesses the knowledge base
+
+- **Owner's words:**
+  - «Consolidating the relevant document changes onto a clean branch from main is the right way forward.»
+  - Two distinctions: «Completing the public knowledge base does not authorise publishing restricted material» and «Updating the roadmap record does not constitute approval of Revision 3.4».
+  - «Let the domain owners work in parallel, with Sharon reviewing confidentiality before consolidation. Once Bob declares the knowledge base complete, I'll independently assess it for continuity, completeness and accuracy.»
+- **Recorded in:**
+  - ACTIVE-GOVERNANCE §4;
+  - KB README §4 («Two distinctions») and §5;
+  - I-roadmap (Rev 3.4 and direction marked PROPOSED, «presence on main is not approval»);
+  - B-governance §2a.
+- **Consolidation branch:** claude/kb-consolidation-7dec, from main 49399e9d.
+
+### 7 Dec 10:15Z: Sharon: AR-D2 MET in code; conditions before FINAL. Second Eye: one grant observation
+
+- **Sharon (09be3270):** AR-D2 at b666f199 is MET in code, with no finding. Her conditions before FINAL:
+  1. #55 merges first. A later-stamped migration is never applied before 20270130100000.
+  2. ar-d2 merges main in with no rewrite, and its count pins move to 325.
+  3. Daisy runs periksa-kata, answers her 3 word questions and gives PASS.
+  4. Z-UX renders the class evidence page on a stack whose siap log shows «digests ok».
+  5. ci and journeys are green on the frozen sha.
+  6. Bob's S8 BEFORE and AFTER: 97 rows identical; the element gains its six keys; null-objective count 0; both calculators' grants all false.
+- **Sharon on #55:** the move to 022ebac7 is accepted for her FINAL from ci 47791661023 and journeys 47792595329. She records the count pin as her miss in the build read.
+- **Second Eye (OBSERVATION, outside #55's scope, not acted on):** a further learner read in the same family as the three functions carries an explicit service_role grant. It goes to Sharon to place, in a later sweep or none. **It is not added to 4.1 scope without her rating and the owner's word.**
+- **Second Eye:** Daisy's five 04:00Z facts are answered from code, and the AR-D2 keys-landed notice is sent. This closes both items owed from the AR-D reconciliation.
+
+### 7 Dec 10:20Z: Daisy: #55 PASS on 022ebac7; AR-D2 words checked, one reword
+
+- **#55 at 022ebac7:** §2 presentation PASS (ls-remote at 09:48Z; the delta is test-only).
+- **#54:** her PASS on 78631a90 stands.
+- **AR-D2 at b666f199:**
+  - ard2-harapan gives SAMA 14/14 in ID and EN; kata-terlarang has 0 hits;
+  - Second Eye's four questions are answered (lane-daisy 36af15b3);
+  - Q1 needs a reword: on /bukti the parts are learning objectives, so a new key, mengajar.bukti.bagian_banyak_tes, replaces «Topik ini». This is within AR-D2's approved scope;
+  - her AR-D2 PASS waits for the frozen head with that key, her word check re-run on it, and Z-UX's walk of that exact sha.
+
+### 7 Dec 10:02Z: PR #54 MERGED (main f0a03fd0); #55 updated to 2e5e46c0 under §2
+
+- **#54** (preflight) merged as a merge commit at 78631a90, giving main f0a03fd02e202c365a2667683fbd30b446326b99. The §2 conditions held:
+  - Sharon FINAL MET, read by her from the API (d6817f3d): ci 47787526825 19/19 jobs, journeys 47787572759 A and B;
+  - Daisy PASS on 78631a90;
+  - no workflows, CLAUDE.md or .claude touched; no migration.
+- **#55** was updated because main moved since its freeze. update-branch, with no rewrite, gives 2e5e46c038033132747aa0cb6b9b16215c91d210 (parents 022ebac7 and f0a03fd0).
+  - `git diff 022ebac7 2e5e46c0` is byte-identical to `git diff 49399e9d f0a03fd0`.
+  - The migration 20270130100000's sha256 starts ec99ecc7373e0ab5 at 4175056f, 022ebac7 and 2e5e46c0.
+  - Runs on 2e5e46c0: ci 47795454352 and journeys 47795476149. The runs on 022ebac7 are cancelled.
+  - Sharon's FINAL is requested on 2e5e46c0. Daisy is informed (delta accounted by tree equality).
+- **Rework count, #55:** 2 head moves after the freeze (the count pin, then the main update) and 3 run cycles.
+- **Lesson (OBSERVATION):** when two frozen PRs merge one after the other, the second always needs a main update and fresh runs. Next time, freeze the second only after the first merges, or accept the extra cycle knowingly.
+- **Owner informed** in today's report.
+
+### 7 Dec 10:10Z: Owner: AR-D2 acceptance needs both kinds of evidence
+
+- **Owner's words:** «the 97 unchanged staging rows establish non-regression; the deliberately mixed-test fixtures establish that the intended correction works. Both forms of evidence matter.» Freezing after #55 is confirmed. The team proceeds in the stated sequence, with preflight and the walk guards in place.
+- **AR-D2 acceptance therefore requires both:**
+  - **Non-regression:** Bob's S8 BEFORE and AFTER on staging. The 97 rows are identical, and the grants hold.
+  - **The correction works:** Z-UX's walk on the frozen sha, over fixtures built to contain:
+    - a mixed-test cell, showing no combined percentage;
+    - a second version, shown as distinct;
+    - an unidentified topic, kept unidentified;
+    - the school level pooling classes but not tests, with suppression first.
+
+    Each is rendered on the class and school readers, including the class evidence page. Second Eye's red/green tests (ARD2-D/S/A) are the unit and component level of the same proof.
+- **Measure:** the owner will compare AR-D2's avoidable failures with AR-D's, using the four counts recorded at 09:25Z.
+
+### 7 Dec 10:22Z: KB consolidation waves 2–4 in PR #56; an open question for the owner on commit trailers
+
+- **PR #56 (claude/kb-consolidation-7dec) now holds:**
+  - **wave 2, Sharon (83bdf152):** her list at 82ea766d, blob-identical, plus E-security §6. HARDENING-SERVICE-ROLE-SWEEP follows after #55.
+  - **wave 3, Pete (d6c621e4):** docs/design/ux-elevate at d7a9366e only, PROPOSAL for after 4.1.
+  - **wave 4, Daisy (194e0ae9):** the H pages and the current word records at lane-daisy 23cc1eaa, with files copied, not history.
+- **Still to come:**
+  - Sharon's last record;
+  - Second Eye's accuracy read of C, D and F, after the AR-D2 freeze;
+  - gap 2;
+  - then Sharon's KB-E verdict on the final sha.
+- **For the owner (OBSERVATION, Daisy 10:15Z):** CLAUDE.md says «No model or AI identifiers in the repository». Commit messages across the team (179 of main's last 200) carry the session's default «Co-Authored-By: Claude …» trailer, which names a model.
+  - No file content is affected.
+  - History is never rewritten, so existing trailers stay.
+  - **The open question:** does the rule cover commit trailers? If it does, every session drops the trailer from now on. Until the owner rules, practice is unchanged, except that Daisy has already stopped adding it.
+
+### 7 Dec 10:30Z: Owner ruling: no AI or model identifiers in commit messages (prospective)
+
+- **Owner's words:** «From now on, omit AI/model identification trailers from PINTAR commit messages, including `Co-Authored-By: Claude`.»
+  - The reasons: consistency, simplicity, provenance (Git already records the author and committer), and historical integrity («no justification for rewriting 179 historical commits»).
+  - The limit: the rule «should not prohibit legitimate technical references to AI providers where they are necessary… to prevent unnecessary model/session identification in PINTAR's engineering records, not erase factual technical documentation».
+  - The steps: record it in governance, clarify CLAUDE.md through the protected review process, and notify all sessions. Adopt Daisy's practice team-wide at once.
+- **Done (Bob):**
+  - ACTIVE-GOVERNANCE §3;
+  - this commit is the first without the trailers;
+  - the `Claude-Session:` line is dropped too, as session identification, and PR descriptions follow the same rule;
+  - the CLAUDE.md clarification PR is prepared for Sharon's review and the owner's merge (never delegated);
+  - all six sessions, including the gap-2 test drive, are notified.
+- **PR #56:** the owner confirms it continues through normal review without delaying Audit 79. The distinction between the approved experience rules and the draft design grammar (BLOK-DAISY and docs/design/ux-elevate are PROPOSAL) stays explicit through review and merge.
+
+### 7 Dec 10:35Z: The first full local `npm run preflight`: PASS (Z-UX, on 78631a90)
+
+- **Run:** 09:13–10:29Z, in a detached worktree after a clean npm ci, on a stack raised by siap.sh 42e4c2c8 (C2/C3, Sharon MET a39101d3).
+- **Result:** «preflight: PASS», exit 0. All 12 steps ran and passed, with no FAIL and no INFRA:
+  - lint, typecheck, build-identity, build, scan, baseline, forward-only;
+  - migrations: the forced reset, history 323 = repository;
+  - upgrade: VACUOUS, since no migration changed;
+  - suite: 1633 passed, 0 failed, 0 skipped, 1 justified local skip;
+  - plants;
+  - redcase: 11 of 11.
+  - Heartbeat: 43 READY and 2 RESET beats, none lost.
+- **Evidence:** claude/audit-79-world 58bb9257, audit/79/preflight/78631a90.md and SUMMARY.
+- **Stated limit:** the upgrade step's real path (the previous schema, then the new migration) has not been walked yet. AR-D2's migration will be its first real walk.
+- **What it shows:** the whole ci job set reproduces locally in about 76 minutes, before ci is spent. This is the release-reliability gain the owner named.
+
+### 7 Dec 10:40Z: Owner accepts the PR-description footer as a platform limitation
+
+- **Owner's words:** «accept the automatically generated footer as a platform limitation. It is accurate tool attribution, not part of PINTAR's product or repository content. No need to spend more time on it.»
+- **Effect:**
+  - Sharon's #57 condition is met.
+  - The server-appended «_Generated by [Claude Code](https://claude.ai/code)_» line in PR descriptions is accepted. The no-AI-trailer rule still governs commit messages and repository content.
+- **Owner's interest:** AR-D2 is the first real test of preflight's database upgrade coverage and of whether preflight prevents avoidable ci failures. It is measured with the four rework counts.
+
+### 7 Dec 10:45Z: Z-UX: AR-D2 fixture loaded; red on main at the data level
+
+- **Fixture:** claude/audit-79-world dc1650f3, which supersedes audit-79-world-wip.
+- **Correction found by loading it (OBSERVATION):** the grid and the school report read official evidence only, and SMP Cendekia's sittings are synthetic, so a world there could not show the fault. The precondition rule caught it.
+  - The fixture moved to the bootstrap tenant beside W18: classes 8K–8P «(dunia)», under W14's conditions (new rows only, 99-periksa's fingerprint untouched).
+  - Preconditions now read what the grid counts: cells 8K–8N have 5–6 learners, 8P is «4 of 5», and the school's KL-1 row holds 21.
+- **Red on main 49399e9d** (audit/79/tangkapan/49399e9d/ard2-merah-data):
+  - 8N mixed: one combined mean, 0.8333;
+  - KL-3 is matched to the first objective through its code;
+  - the school rows are pooled over three definitions;
+  - no version, date, test key or reason word appears.
+  - Suppression (8P) is already right on main. As a must-not, its red needs a plant.
+- **This is the positive-fixture evidence the owner asked for** (10:10Z). It holds each corrected case, and main shows each fault.
+- **Next for Z-UX:**
+  - the screen harness (ar-d2.mjs), red first on main at three widths;
+  - the guards (exit 4, AUDIT_BRANCH);
+  - the walk only on the named frozen sha.
+
+### 7 Dec 10:58Z: PR #55 MERGED (main 735eb057); staging 324, AFTER as expected
+
+- **Merge:** a merge commit at 2e5e46c0 under §2, on Sharon's FINAL (7a4f4313: ci 47795454352 19/19, journeys 47795476149 A and B) and Daisy's PASS carried by tree equality.
+  - Staging workflow 47805073262: success.
+  - Main ci 47805072913: running.
+- **BEFORE** (10:56:06Z, read-only): 323 applied; on all three functions, authenticated and service_role true; anon and PUBLIC false.
+- **AFTER** (10:58:02Z, read-only): 324 applied, latest 20270130100000. my_cycle_state, session_outcome and daftar_pengerjaan each have the ACL {postgres, authenticated}=X: authenticated TRUE; service_role, anon and PUBLIC FALSE.
+- **Next:**
+  - Sharon's staging verdict after main ci;
+  - then the service-role correction is «closed on staging».
+- **Its knowledge-base update** is in PR #56 (Sharon's sweep record, E §6).
+- **AR-D2:** Second Eye now merges main in, moves the count to 325 and runs the full preflight. AR-D2's migration is the first real walk of the upgrade step.
+
+### 7 Dec 11:18Z: AR-D2: main merged locally; the upgrade step's first real walk PASSES
+
+- **Merge (Second Eye, local, not pushed):** 63b91e6b, with main 735eb057 merged in and no rewrite.
+  - The conflicts were additive: 1662 unique ids; both «MOVED TO 324» and «MOVED TO 325» are kept.
+  - No AI line in the commit message.
+- **Re-grant check:** 20270130110000 contains no GRANT, only a revoke on the two calculators from public, anon, authenticated and service_role, plus an assert.
+- **Targeted, on a 325-migration golden:** 69 passed, 0 failed.
+- **Full preflight on 63b91e6b, with a real stack (siap READY, pulls by digest):**
+  - lint, typecheck, build-identity, build, scan, baseline, forward-only: PASS;
+  - migrations: PASS, 325 = repository;
+  - **upgrade, its first real walk: PASS in 68s.**
+    - previous schema 735eb057 → db reset;
+    - migration up applied only 20270130110000;
+    - the db contract (fable01) on the upgraded database: 24/0, migrations_applied 325, tables_without_rls 0.
+  - suite, plants and redcase are running (about 113 minutes in all).
+- **Push and freeze:** the push comes only after the last line. Bob freezes after reading the head.
+
+### 7 Dec 11:22Z: Owner: «push only after preflight» is a candidate standard practice
+
+- **Owner's words:** «I particularly approve of Second Eye waiting for the final preflight result before pushing. Bob receives a verified candidate rather than a candidate still undergoing correction. If this approach continues to demonstrate better results, it should become standard engineering practice across future PINTAR versions.»
+- **Standing: PROPOSAL** (owner-endorsed in principle), with a condition: «continues to demonstrate better results».
+  - Bob reports AR-D2's four rework counts against AR-D's at close.
+  - If the result holds, Bob proposes the rule for ACTIVE-GOVERNANCE §4 and the batch checklist: a builder pushes a candidate only after a full local preflight passes; the last line is quoted with the head.
+
+### 7 Dec 11:46Z: The service-account correction is CLOSED ON STAGING (#55)
+
+- **Sharon's staging verdict** (d044beb7), read by her from the API:
+  - main ci 47805072913 on 735eb057: success, 19/19 jobs, including HSR-01..03;
+  - staging 47805073262: success;
+  - the merge tree equals the frozen head 2e5e46c0.
+- **Bob's BEFORE (10:56Z) and AFTER (10:58Z)** match the migration's own assert: all three learner reads are executable by authenticated alone.
+- **Production:** untouched at 111; it is the owner's.
+- **Knowledge base (closure condition):** PR #56 carries her sweep record (blob 7827fe9b) and E §6 «Closed on staging» (blob 332437aa), with HANDOVER refreshed.
+- **Closure:** the milestone closes when #56 merges.

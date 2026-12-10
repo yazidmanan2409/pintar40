@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- Standing (7 Dec 2026): PROPOSAL for after 4.1 (rationalisation foundation); drawings of the five blocks at 1280 and 390. Invented data only. blok-gambar.png is rendered from this file. APPROVED items are listed in README.md. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Blok informasi PINTAR · gambar</title>
+<link rel="stylesheet" href="../konsep/pintar.css">
+<style>
+body { width: 1500px; }
+.row { display: grid; grid-template-columns: 260px 600px 358px; gap: 40px; padding: 30px 0; border-top: 1px solid var(--rule); align-items: start; }
+.row h2 { font-size: 20px; font-weight: 800; letter-spacing: -.01em; margin-top: 4px; }
+.row p.s { font-size: 13.5px; color: var(--ink-2); margin-top: 8px; }
+.lebar { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-bottom: 8px; display: block; }
+.m-card { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px 4px; }
+.m-card a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.m-card a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; border-top: 1px solid var(--rule); font-weight: 600; font-size: 14.5px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } .m-card a span { color: var(--ink-3); text-decoration: none; }
+.t-card { background: var(--teal); color: #fff; border-radius: 14px; padding: 18px 20px; margin-top: 12px; } .t-card .label { color: #BFE0DC; } .t-card h3 { font-size: 17px; font-weight: 800; margin: 5px 0; line-height: 1.25; } .t-card p { font-size: 13px; color: #D8ECE9; } .t-card .btn { background: #fff; color: var(--teal); margin-top: 12px; }
+.kosong-line { font-size: 15px; color: var(--ink-2); margin-top: 12px; }
+.tally { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-2); } .tally .d { display: flex; gap: 4px; }
+.tiles { display: flex; gap: 6px; } .tile { position: relative; width: 44px; height: 44px; border-radius: 7px; border: 1px solid var(--garis-kuat); background: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; } .tile.ada { background: var(--info-tint); } .tile.ada::after { content: ""; position: absolute; top: -1px; right: -1px; border-top: 14px solid var(--info); border-left: 14px solid transparent; border-top-right-radius: 7px; } .tile.kini { border: 2px solid var(--ink); }
+.partisipasi { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; } .partisipasi .titik { width: 10px; height: 10px; }
+.hit { display: flex; justify-content: space-between; align-items: baseline; font-size: 14.5px; font-weight: 700; } .hit b { font-size: 18px; color: var(--teal); } .hit b span { font-size: 12px; color: var(--ink-3); }
+.bar { position: relative; height: 6px; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 1px var(--garis-kuat); margin-top: 8px; } .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--teal); } .bar u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+.syarat { display: grid; gap: 10px; } .syarat div { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 14px; background: #fff; border: 1px solid var(--rule); }
+.syarat .tanda { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--teal); color: #fff; } .syarat .no { background: #fff; box-shadow: inset 0 0 0 2px var(--ink); } .syarat .perlu { border-color: var(--garis-kuat); }
+.syarat b { display: block; font-size: 15px; } .syarat small { font-size: 12.5px; color: var(--ink-2); }
+.kaki { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; border-top: 2px solid var(--teal); padding-top: 12px; font-size: 12.5px; color: var(--ink-2); margin-top: 18px; } .kaki b { display: block; color: var(--teal); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 3px; }
+.kaki.s { grid-template-columns: 1fr; gap: 10px; }
+.finding { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+</style>
+</head>
+<body>
+<div class="papan">
+  <header>
+    <div><div class="label teal">Blok informasi · gambar «Looks like»</div><h1>Lima blok pertama, di 1280 dan 390</h1></div>
+    <p>Satu baris per blok: kolom kiri desktop (1280) dan layar ponsel (390). Token produk saja; --status-attention hanya untuk «di bawah target» (tidak dipakai di blok ini); --status-info untuk catatan peninjau. Kata-kata dari baris Daisy (BLOK-DAISY.md). Data rekaan.</p>
+  </header>
+
+  <div class="row">
+    <div><div class="label teal">01</div><h2>Kartu keputusan</h2><p class="s">Satu bentuk, tiga nama menurut arti. «Menunggu Anda» lebih dulu; kartu teal hanya bila ada saran atau langkah berikutnya. Kosong = satu baris, hanya setelah pembacaan berhasil.</p></div>
+    <div><span class="lebar">1280 · kolom kanan</span>
+      <div class="m-card"><div class="label">Menunggu Anda</div><a>2 pengerjaan ditahan, menunggu keputusan Anda<span aria-hidden="true">›</span></a><a>1 murid meminta izin melanjutkan<span aria-hidden="true">›</span></a></div>
+      <div class="t-card"><div class="label">Layak dikerjakan lebih dulu</div><h3>Materi yang diterbitkan sekolah belum disediakan untuk 8C</h3><p>Dasarnya: bab ini sudah terbit dan belum disediakan untuk kelas ini.<br>PINTAR mengusulkan, manusia memutuskan.</p><span class="btn kecil">Siapkan materi</span></div>
+    </div>
+    <div><span class="lebar">390 · di bawah kalimat utama · keadaan kosong</span>
+      <div class="label">Menunggu Anda</div><p class="kosong-line">Tidak ada yang menunggu keputusan Anda.</p>
+      <div class="t-card"><div class="label">Langkah berikutnya</div><h3>Tambahkan murid ke 3A dan 3B</h3><p>Dua kelas belum punya murid.</p><span class="btn kecil" style="width:100%">Tambahkan murid</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div><div class="label teal">02</div><h2>Kotak dan Partisipasi</h2><p class="s">Angka di dalam kotak = satu soal; tanpa angka = hitungan, selalu diisi dari kiri. Satu titik = satu murid. Isian penuh hanya «dijawab tepat» dan «sudah mengumpulkan».</p></div>
+    <div><span class="lebar">1280 · Studio (navigasi soal) dan guru (partisipasi)</span>
+      <div class="tiles"><span class="tile">1</span><span class="tile ada kini" aria-label="Soal 2, ada catatan Anda">2</span><span class="tile">3</span><span class="tile">4</span><span class="tile">5</span></div>
+      <p style="font-size:12.5px;color:var(--ink-2);margin-top:6px">Sudut info + nama «Soal 2, ada catatan Anda». Bingkai tebal = sedang dibuka.</p>
+      <div class="hit" style="margin-top:18px"><span>Uji Penguasaan</span><b>26<span> / 28</span></b></div>
+      <div class="partisipasi" id="p1"></div>
+      <p style="font-size:12.5px;color:var(--ink-2);margin-top:6px">26 dari 28 sudah mengumpulkan.</p>
+    </div>
+    <div><span class="lebar">390 · hasil murid dan partisipasi</span>
+      <div class="tally"><span class="d"><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal"></i><i class="kotak-soal kosong"></i></span>5 dari 6 soal dijawab tepat.</div>
+      <div class="hit" style="margin-top:22px"><span>Uji Penguasaan · guru, 390</span><b>26<span> / 28</span></b></div>
+      <div class="bar" style="height:8px;margin-top:10px"><i style="width:92.9%"></i><u style="left:17.9%"></u></div>
+      <p style="font-size:12.5px;color:var(--ink-2);margin-top:8px">26 dari 28 sudah mengumpulkan. Di ponsel, lebih dari 12 titik menjadi batang. Garis tegak = 5 murid, jumlah minimum sebelum angka kelas tampil.</p>
+      <p style="font-size:12.5px;color:var(--ink-2);margin-top:8px">Kotak hanya hiasan; kalimatnya yang dibacakan. Tidak pernah menunjukkan soal yang mana.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div><div class="label teal">03</div><h2>Belum dapat disimpulkan</h2><p class="s">Satu keadaan, bukan satu kartu per angka. Di kelas sendiri guru: berapa lagi. Di halaman pimpinan: tanpa angka di bawah ambang.</p></div>
+    <div><span class="lebar">1280 · kelas guru sendiri</span>
+      <div class="belum"><span class="ukur"><i class="titik"></i><i class="titik"></i><i class="titik"></i><i class="titik kosong"></i><i class="titik kosong"></i></span><p><b>Belum dapat disimpulkan.</b> 3 dari 5 murid yang diperlukan. Pemahaman keliru yang berulang; sebaran hasil.</p></div>
+    </div>
+    <div><span class="lebar">390 · halaman pimpinan</span>
+      <div class="belum" style="display:block"><p><b>Belum dapat disimpulkan.</b> Angka ini muncul sendiri setelah cukup murid mengerjakan Uji Penguasaan yang memuat soal penting.</p></div>
+      <p style="font-size:12.5px;color:var(--ink-2);margin-top:8px">Kelas di peta: «Belum dapat dibaca», tanpa angka.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div><div class="label teal">04</div><h2>Dasar dan batas</h2><p class="s">Satu baris dasar di bawah setiap temuan, dengan «dihitung» dan tahun. Batas sekali, di kaki; «Diurutkan abjad. Bukan peringkat.» memakai kalimat produk. * = belum punya kunci: <b>baru (AR-G)</b>, termasuk kalimat temuan. «Yang tidak tampil» diganti kalimat yang benar untuk setiap pembaca (Sharon).</p></div>
+    <div><span class="lebar">1280</span>
+      <div class="finding">19 dari 26 murid yang mengumpulkan mencapai target.</div>
+      <div class="dasar" style="margin-top:10px"><span><b>Dasar:</b> Uji Penguasaan versi 3 · 26 dari 28 murid mengumpulkan · dihitung Senin, 7 Des 2026, 09.05 WIB</span></div>
+      <div class="kaki"><div><b>Dasar angka*</b>Hasil resmi terakhir tiap murid di kelas ini.*</div><div><b>Urutan*</b>Diurutkan abjad. Bukan peringkat.</div></div>
+    </div>
+    <div><span class="lebar">390</span>
+      <div class="finding" style="font-size:21px">19 dari 26 murid yang mengumpulkan mencapai target.</div>
+      <div class="dasar" style="margin-top:10px"><span><b>Dasar:</b> Uji Penguasaan versi 3 · 26 dari 28 · dihitung 7 Des 2026, 09.05</span></div>
+      <div class="kaki s"><div><b>Dasar angka*</b>Hasil resmi terakhir tiap murid.*</div><div><b>Urutan*</b>Diurutkan abjad. Bukan peringkat.</div></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div><div class="label teal">05</div><h2>Kriteria · syarat lulus</h2><p class="s">Satu baris per syarat, keadaannya dengan kata. Penjelasan syarat yang belum terpenuhi terbuka sejak awal. Syarat yang belum terpenuhi: cincin tinta netral dan kata-katanya, tanpa «!» dan tanpa warna hangat.</p></div>
+    <div><span class="lebar">1280 · kolom hasil</span>
+      <p style="font-size:15px;color:var(--ink-2);margin-bottom:10px">Satu dari dua syarat belum terpenuhi.</p>
+      <div class="syarat"><div><span class="tanda">✓</span><span><b>Persentase memenuhi target</b><small>Terpenuhi.</small></span></div><div class="perlu"><span class="tanda no" aria-hidden="true"></span><span><b>Soal penting dijawab tepat</b><small>Belum terpenuhi. Ada soal penting yang belum dijawab dengan tepat.</small></span></div></div>
+    </div>
+    <div><span class="lebar">390</span>
+      <div class="syarat"><div><span class="tanda">✓</span><span><b>Persentase memenuhi target</b><small>Terpenuhi.</small></span></div><div class="perlu"><span class="tanda no" aria-hidden="true"></span><span><b>Soal penting dijawab tepat</b><small>Belum terpenuhi. Ada soal penting yang belum dijawab dengan tepat.</small></span></div></div>
+    </div>
+  </div>
+</div>
+<script>document.getElementById("p1").innerHTML = Array.from({ length: 28 }, (_, i) => `<i class="titik ${i < 26 ? "" : "kosong"}"></i>`).join("");</script>
+</body>
+</html>

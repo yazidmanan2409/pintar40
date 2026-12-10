@@ -1,6 +1,6 @@
 # PINTAR Knowledge Base: start here
 
-**Status: IN COMPLETION (Bob, 1 Dec 2026).** All ten domain pages exist. One gap stays open: the setup runbook (F §2) failed parts of its test-drive and is being amended. Remaining: the restricted repository (the owner), then Sol's two assessments.
+**Status: IN COMPLETION (Bob, 7 Dec 2026).** All ten domain pages exist; the 7 Dec consolidation brings the working records to main. Open: gap 2 (setup from zero, re-run by a fresh session), the domain owners' AR-C and AR-D updates, and their branch records (HANDOVER §4). Then Bob declares the knowledge base complete, and **the owner assesses it independently for continuity, completeness and accuracy** (owner, 7 Dec).
 
 ## What this is
 
@@ -78,8 +78,17 @@ A file being on main does not make it approved. Each document's own header says 
 - **Historical record:** dated `STATUS-*`, `OWNER-RETURN-*`, `POST-REVIEW-*`, the batch and promotion evidence (`batches/**`, `*-evidence/`, `rehearsal/`), and `THE-PLAN.md` with its addendum and the `PLAN-*` files, which ACTIVE-GOVERNANCE and the plan of record supersede where they differ.
 - **Proposal or assessment, not a decision:** `*-PROPOSAL.md`, `*-ASSESSMENT.md`, `E-*` and `C3*` provider work. The decision, if any, is the ruling that cites it.
 - **Not authorisation:** nothing here authorises a production deployment, migration or configuration change. That needs the owner's separate authorisation every time.
+- **Two distinctions the owner requires (7 Dec):**
+  - **Completing the public knowledge base does not authorise publishing restricted material.** Restricted items (security weaknesses, production protection items, commercial and partner details, anything Sharon restricts) stay in the restricted location (KB-A). A public page names their class only. Sharon reviews confidentiality before every consolidation reaches main.
+  - **A roadmap record on main is not an approval.** `PINTAR-ROADMAP-REV3.4-PROPOSED.md` and `docs/roadmap/direction/*` are **proposals**. Revision 3.3, with the later rulings, stays authoritative until the owner explicitly approves 3.4.
 
 ## 5 · Keeping it current
+
+**A permanent responsibility, across every future version (owner, 7 Dec): «PINTAR must never depend on the memory of any individual, agent or provider.»** Knowledge-base currency is a **milestone closure condition** (ACTIVE-GOVERNANCE §2 and §4):
+- **At every completed milestone,** the affected domains and HANDOVER are updated, and the working records reach main by a docs-only PR. Sharon reviews it for confidentiality first.
+- **Significant decisions are recorded with their rationale when they are made,** in the plan of record (decisions) or ACTIVE-GOVERNANCE (rules).
+- **Approved, proposed and historical stay distinct:** every item is labelled APPROVED (who, when), PROPOSAL, OBSERVATION or HISTORICAL REASONING.
+- **Before a session retires,** it reconciles its knowledge into these records (`docs/coordination/handover/RECONCILIATION.md`).
 
 **After every PINTAR version or major accepted milestone, and before the next development phase**, this knowledge base is brought up to date with the actual accepted architecture, capabilities, educational policies, engineering lessons, outstanding work and environment state. This is part of normal version closure, not an extra process (owner, 1 Dec; ACTIVE-GOVERNANCE §4).
 

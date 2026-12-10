@@ -85,7 +85,7 @@ The documents describe the intent. **The database and CI are the truth.** To kno
 
 ## 5 · Verdicts and restricted records
 
-- **Sharon's review index:** `docs/coordination/reviews/sharon/README.md`, on branch `claude/gracious-lamport-0m1qjr` until step 1b brings its public records to main. It holds one row per verdict (PASS, FAIL or MET), with its commit, and the open conditions with their owners. **A FAIL blocks a merge** until it is resolved or the owner accepts the risk in writing.
+- **Sharon's review index:** `docs/coordination/reviews/sharon/README.md` on main is the public copy (step 1b, PR #46, 1 Dec; refreshed at each consolidation). Work since the last consolidation is on branch `claude/gracious-lamport-0m1qjr`, marked as such. The index holds one row per verdict (PASS, FAIL, MET or FINAL), with its commit, and the open conditions with their owners. **A FAIL blocks a merge** until it is resolved or the owner accepts the risk in writing.
 - **Restricted records:**
   - Security-finding detail, exploitable configuration facts and owner-restricted assessments are kept **off this public repository**.
   - They go to a private repository, `pintar-restricted`, maintained by Sharon, with the owner as sole administrator. **It is approved in principle (KB-A) and not yet created.**
@@ -93,7 +93,29 @@ The documents describe the intent. **The database and CI are the truth.** To kno
   - **Neither repository holds credentials, passwords, keys or tokens.**
 - **The public-history sweep** (KB-E, 1 Dec) found no live credential in any branch's history. **PR refs, forks, comments, Actions logs and artifacts, binary files, home addresses and generic high-entropy strings were not examined, so they are not verified clean.**
 
-## 6 · Gaps, and who owns them
+## 6 · State at AR-D (7 Dec 2026)
+
+Each line carries its standing: **APPROVED** (who, when), **PROPOSAL** (not yet decided) or **OBSERVATION** (a reading, not a decision). Records are Sharon's unless named; «staging» means the shared synthetic staging project, never production.
+
+### Closed on staging
+- **AR-C: closed on staging.** APPROVED (Sharon's staging verdict; merge `2fb7a377`, migrations 319–322; record `ARC-STAGING-CHECKLIST.md` §8–10). Production promotion is the owner's.
+- **AR-D: CLOSED.** APPROVED (Sharon, 7 Dec ~08:58Z). FINAL on `bd91d359`, merge `49399e9d`, staging run success with 323 migrations, Bob's read-only AFTER, and main `ci` green on `49399e9d` (record `ARD-BUILD.md`). Production promotion is the owner's.
+- **`menunggu_saya()` (AR-D, «waiting for you»): executable by `authenticated` alone.** Not by `anon` or `service_role`. It is declared once in `client_rpc_registry`, and it returns counts only: no learner, no identifier. The migration (20270129100000) asserts its own grants, and a run that applies it fails if they do not hold. APPROVED (Sharon, AR-D FINAL and staging verdict).
+- **319-S1 (Low): closed on staging.** `berlaku_murid_kelas` is no longer executable by `service_role`; `authenticated` holds execute, `anon` does not. Read on staging by Bob (read-only) and matched to the migration's own assert. APPROVED (Sharon, AR-D staging verdict, 7 Dec ~08:30Z).
+- **The service-account sweep (Low): closed on staging.** Three learner reads (`my_cycle_state`, `session_outcome`, `daftar_pengerjaan`) are now executable by `authenticated` alone. `service_role` held execute from Supabase's default privileges, with no caller that needed it. Migration 20270130100000 (PR #55, merged 7 Dec 10:56Z) revokes it and asserts the result, and tests HSR-01..03 each plant a re-grant that must be caught. Read on staging by Bob (read-only) and matched to the migration's own assert. APPROVED (Sharon, FINAL and staging verdict, 7 Dec ~11:40Z). Production is the owner's. Record: `HARDENING-SERVICE-ROLE-SWEEP.md`.
+
+### In progress
+- **The rule this teaches:** a function that is dropped and created again regains Supabase's default grants. Every restatement revokes from `public, anon, authenticated, service_role` by name and asserts the result (ADR-0021; the families 322-G1, 319-S1 and this sweep).
+- **AR-D2 (a class figure says which test and when it was earned): MET in code at `b666f199`, not yet FINAL** (Sharon, 7 Dec ~09:55Z). Its two calculators are executable by no client role, `service_role` included, and are reached only through `metric_evaluate`. The new per-cell metadata is null wherever the figure is suppressed, and is never broken down per test. Record: `CLASS-GRID-VERSION-RESPONSE.md`.
+
+### Local evidence
+- **The local stack's images: pinned and checked.** `scripts/dev/siap.sh` pulls only by the digest in `scripts/dev/images.lock`, with a fallback to ghcr.io by the same digest, and fails closed. After start-up it checks every running stack container's image against the lock (conditions C2 and C3).
+  - **Standing:** MET (Sharon, 7 Dec ~09:20Z) on `claude/audit-79-world` `42e4c2c8`. It is **not on main yet**, and reaches main through its own reviewed PR.
+  - **What it allows:** a local database result whose siap log shows «digests ok» may be cited as evidence of behaviour on the pinned stack. **It never stands in for `ci`.** Every merge gate counts only the API's conclusion (governance §3).
+  - Record: `ENV-GHCR-HOSTS.md`.
+- **The cloud development environment** may reach ghcr.io and its blob host for those pulls. APPROVED for review purposes (Sharon, condition C1: those two exact hosts, no credential, network still limited). Adding them to an environment is the owner's act. OBSERVATION: that environment is shared by all the owner's sessions; one per repository would be narrower.
+
+## 7 · Gaps, and who owns them
 
 | Gap | Owner | State |
 |---|---|---|
