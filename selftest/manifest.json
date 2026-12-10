@@ -9115,6 +9115,11 @@
       "proves": "E4c, red first, selftest/e4c-app.test.ts over the copy table (src/lib/hle.ts) and the source of the certificate review page: Daisy's sentence is in the copy table as she wrote it; the page draws it for a result the database says no longer passes, disables only «Konfirmasi berlaku» and names the sentence from it, and leaves «Cabut» and an unanswered row as they were; the three plants are each seen"
     },
     {
+      "id": "E4B2-A01",
+      "runner": "static",
+      "proves": "E4b2 (button #3), red first, selftest/e4b2-app.test.ts over the source of the reader (src/lib/pengajar.ts), the Uji Cepat page and the action: the page asks the database's own pass-mark read for the chosen chapter's lesson, says the existing line before the button is pressed, names it from the disabled commit button, and the action does not use the read; the plants that remove the description and leave the button enabled are each seen"
+    },
+    {
       "id": "E3B-D01",
       "runner": "static",
       "requires": ["db"],

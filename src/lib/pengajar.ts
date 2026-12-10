@@ -641,6 +641,17 @@ export type SoalPilihan = {
   peran: string | null;
 };
 
+/**
+ * Whether the school has set the pass mark for this lesson (the database's own read, school_pass_mark; the seal trigger asks the
+ * same school_pass_mark_current). null when the read failed: the page then offers the button as before and the press decides.
+ */
+export async function batasKetuntasanAda(institusiId: string, courseId: string): Promise<boolean | null> {
+  const c = await db();
+  const { data, error } = await c.rpc("school_pass_mark", { p_institution: institusiId, p_course: courseId });
+  if (error || !data) return null;
+  return (data as { percent?: unknown }).percent != null;
+}
+
 /** The chapter's questions an Uji Cepat for this class may carry (quick_assessment_choices), in lesson order. */
 export async function soalUjiCepat(kelasId: string, babId: string): Promise<SoalPilihan[]> {
   const c = await db();
