@@ -49,3 +49,12 @@ The merged E2a carries the regression: **E2A-D04** («nobody, with both CAN_DRAF
 - ci 48467801001: completed/success, 19/19, updated 04:37:55Z. Journeys 48468187092: completed/success, 2/2, updated 04:30:36Z; both job logs show RELEASE_SHA 8674da32. PR #72 head and main (ddd7f029) unmoved at 04:41Z.
 - Z-UX walk read from git (VERDICT.md under audit/79/tangkapan/8674da32/e4b3-walk on the audit-79-world branch): remote head SAME, digests ok, 30/30 per language at 1280/390/320. Class with no chapter shows the line plus the way-on line; healthy class shows none of the three; the simulated read failure (local database only, execute revoked from authenticated, one try/finally) shows «Daftar soal belum bisa dimuat…» and not «Bab ini belum punya soal…»; the ACL read back before and after is equal ({postgres, service_role, authenticated} execute only); after the restore the list returns. Plant «hapus» turns E4B3-1-kosong and E4B3-2-gagal red. My two conditions are met.
 - Open for FINAL: Daisy's PASS on the two keys only.
+
+## E4b3 FINAL on 8674da3217b245a42e773ce3cb9d61d0a38e9254 (04:59Z)
+
+**FINAL, content and evidence.** Read at 04:59Z: PR #72 head 8674da32, base and main ddd7f029, open, 0 behind; no migration, no protected path, no trailers in the PR's commits.
+- ci 48467801001 success 19/19 (04:37:55Z); journeys 48468187092 success 2/2, job logs RELEASE_SHA 8674da32 (04:30:36Z).
+- Z-UX's walk ACCEPTED 30/30 per language, my two conditions met (read from git).
+- Daisy's §2 PASS on the two keys, head the same at start and end (relayed by Bob, 04:56Z).
+- The retro.test.ts +1 line is the declared R2-KOSONG-01 exception.
+- A head or base move lapses this FINAL. No S8 (no migration). Bob merges with a sha-pinned merge commit.
