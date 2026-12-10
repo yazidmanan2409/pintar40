@@ -2848,3 +2848,40 @@ Full pace resumes on the owner's morning.
   - definisi/bank/integritas do not share the OWN-2 hazard materially; leave them.
   - CARRY-FORWARD (non-blocking, next change to the file): koreksi-hasil.ts's comment claims listed rows are capability-gated. That is true on the owner page but not on Pustaka (gated by the options read). Either say so, or filter by the same can().
   - Journeys run 48534522851.
+
+### 10 Dec 13:29Z — E4a MERGED (#69), 808533ef
+- Evidence on 90911d63 before the merge:
+  - ci 48533818779: 19/19 success; the F05-T14 red line was `t` before the plant and `f` under it (read by Sharon).
+  - Journeys 48534522851: 2/2 success, RELEASE_SHA 90911d63 in every job log.
+  - Z-UX walk ACCEPTED on both pages, ID and EN at 1280/390/320: Pustaka 72/72, owner page 21/21. The stale press shows the whole line, never «Ada kendala di PINTAR». Forged and foreign row ids draw nothing. Plants red as intended. Evidence on claude/audit-79-world bd3d3d95.
+  - Daisy §2 PASS on 90911d63, judged from Z-UX's captures (lane-daisy f6bbb339).
+  - Sharon FINAL on 90911d63 (e5a1361f).
+- Before the merge, the only protected path in the diff was ci.yml +1-1, the approved plant-4 line (re-read).
+- Ready for review, then merged with merge_method=merge, sha-pinned on 90911d63. merged=true. Merge commit 808533ef, parents 4fc9c579 and 90911d63. Its tree ffe23b04 is identical to 90911d63's.
+- Staging workflow 48556980577: success.
+- Staging AFTER (read-only):
+  - 331 applied, latest 20270131140000.
+  - release_move_target_reason(uuid,uuid,uuid) is present, with EXECUTE for no client role.
+  - release_move_options(uuid) is present, with EXECUTE for authenticated only.
+  - Both move_learning_assignment_release and release_move_options call the one shared rule.
+  - 80 ACTIVE assignments, unchanged.
+- Main ci 48556980693:
+  - Attempt 1: red case db·bob01 bob35 wp7 bob26 failed before any test body ran. Supabase start failed twice with «failed to bind host port 0.0.0.0:54322/tcp: address already in use», so there was no database. The verdict failed with it.
+  - One re-run of the failed jobs only: the documented runner fault, on a tree identical to the green head.
+  - Attempt 2: success, 19/19.
+- Saved: Z-UX (claude/audit-79-world bd3d3d95, RESTART-NOTE-Z-UX-10DEC.md) and Daisy (lane-daisy f6bbb339).
+- Out for S8 and «saved»: Sharon. Out for WIP push and «saved»: Second Eye.
+
+### Restart point (next working day)
+- Main 808533ef. Closed so far: E1, E2a, E2b, E3a, E3b, E4a, E4b2, E4b3, E4c, T1.
+- Build order:
+  1. E4b1 + E4b4, cut fresh from main. E4b4 carries the two-concurrent-transaction lock test.
+  2. E4d: absorbs the receiver-read sweep (Ulang page, move link, satuHal, tinjau reading courses directly). Z-UX walks it with the receiving teacher and the owner's teacher.
+  3. E7: words ready on lane-daisy 38c12ec6.
+  4. E5.
+  5. E6: test-only.
+- Walks follow the build order. Z-UX's restart note lists E4d before E4b1/E4b4. That is the walk order once E4d is built, not the build order.
+- Carry-forward: the next change to src/lib/koreksi-hasil.ts corrects its comment. Listed rows are capability-gated on the owner page; on Pustaka they are gated by the options read.
+- Still open, outside this programme step:
+  - PR #57: the owner's merge.
+  - ar79/preflight-resume 8a832e89: awaiting Sharon's review.
