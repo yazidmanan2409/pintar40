@@ -2824,3 +2824,8 @@ Full pace resumes on the owner's morning.
 - ci.yml is still the one approved line; migration 20270131140000 last.
 - Preflight PASS (1732/0). Staging BEFORE stands, since main is unmoved.
 - Journeys dispatched. Out to Sharon (FINAL), Z-UX (walk incl. stale page) and Daisy (§2).
+
+### 10 Dec 09:20Z — E4a UNFROZEN again (Z-UX walk FAIL on e47a79f6, one step)
+- The stale press maps correctly (RELEASE_MOVE_TARGET_UNAVAILABLE, class unmoved). But the class then has no option left, so «Koreksi» is not drawn, and the outcome line inside it shows nowhere.
+- All else green (60/63 per language; ruling A, must-nots, plants). Sharon content MET on e47a79f6; Daisy's words PASS by code read.
+- Bob's ruling: with an outcome for a row, draw the section heading and that row's outcome line even with no form left. Page only; same key; red test first.
