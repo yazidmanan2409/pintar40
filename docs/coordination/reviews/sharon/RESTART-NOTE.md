@@ -1,0 +1,20 @@
+# Sharon: restart note (written 08:15Z, 10 Dec 2026; the team pauses before 10:00Z)
+
+Branch `claude/gracious-lamport-0m1qjr`; README.md is the index, newest row first. Every ruling and review below is pushed. No scheduled action of mine is pending.
+
+## Closed
+E3a, E1, T1, E2a, E3b, E4b2, E4c (S8 closed on staging 03:20Z), E4b3 (merge 4fc9c579, main ci 19/19; no migration, no S8).
+
+## Open, in order
+1. **E4a (PR #69), the receiver's move.** Content MET on 0d974233 (my four conditions met, ci red line F05-T14 read from CI's own log, restated fixtures F02-T20 and the E3A world accepted, per-lineage WHERE accepted not taken). UNFROZEN at 07:08Z for Daisy's stale-page fault. My ruling (E4A-REBUILD-REVIEW-2395db9b.md, Addendum 07:12Z): ONE detail code `RELEASE_MOVE_TARGET_UNAVAILABLE` for NOT_IN_LINEAGE, NOT_OWNED_OR_DISTRIBUTED and NOT_PUBLISHED, raised by the move only; the two plain refusals keep sqlstate and message word for word and gain a DETAIL only; each cause returns the same detail; the action never falls to ACTION_FAILED; a plant for a cause without a detail; Z-UX walks the stale page. Head of department MAY move a class (E4A-HEAD-OF-DEPARTMENT-RULING.md).
+   - On the new frozen sha I need: head, base and main unmoved; the ci.yml diff is the one approved line; ci concluded success; journeys with RELEASE_SHA = the sha in the job logs; Z-UX's walk (admin and head of department see the form; learner none; no owner or other-school name; stale page shows Daisy's line; ID+EN 1280/390/320); Daisy's PASS; staging BEFORE (330, last 20270131130000, neither function, 80 ACTIVE assignments). Then FINAL.
+   - After Bob's merge: staging workflow success, Bob's AFTER read (331 applied, latest 20270131140000, `release_move_options(uuid)` execute authenticated only, `release_move_target_reason` no client role, registry row STAFF/CAPABILITY/CAN_ASSIGN_LEARNING, the move and readiness ask the one rule), main ci on the merge commit, then my S8.
+2. **E4b1, E4b4, E4d, E5, E6, E7:** builds wait for freezes under my rulings (E4D-PLACEMENT-AND-E4B4-RULING.md: (a), (b), (c) join E4d as one sweep; E4b4's lock needs two concurrent transactions; E7-REPORT-NOTE-AND-PAGE-RULING.md: optional own-school note, closed reason required, page /studio/tinjau, a receiving school's reports do not add to the single waiting count; E5-E6-E7-MAPS-PREBUILD-REVIEW.md).
+3. **Resumable preflight** (`ar79/preflight-resume 8a832e89`): not yet reviewed. One question: any route to a false «preflight: PASS»? Conditions I will check: PASS only if every step has a valid marker for the current input fingerprint and the log hashes match; resumed steps are named in the PASS line; a marker is written only on exit 0; a missing or corrupt log reruns; a skipped step never counts; a resumed local PASS never replaces ci.
+
+## Owner-level items I carry
+- 57 APPROVED courses on staging have no check run: re-approval needs the author's re-check or a send-back (release note).
+- PR #56 (KB) untouched. PR #57 (CLAUDE.md, no AI trailers) FINAL on 18e9d44f is the owner's merge. Production stays the owner's.
+
+## Working rules I keep
+Quote a run only from the API's conclusion with the time read; journeys evidence is the job log RELEASE_SHA; a head or base move lapses FINAL; strict required checks, so main must not move under a frozen batch; no trailers or model identifiers in the repository; my scratch worktree is under the session scratchpad (`.../sharon`), pull with --ff-only before each edit.
