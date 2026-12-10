@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-10 06:36Z | E7 waiting count | NO: a receiving school's reports do not add to the single waiting count; owner school counts once per item | [E7-REPORT-NOTE-AND-PAGE-RULING.md](E7-REPORT-NOTE-AND-PAGE-RULING.md) |
 | 2026-12-10 06:15Z | E7 note and page | optional own-school note accepted, closed reason required; page = /studio/tinjau with conditions | [E7-REPORT-NOTE-AND-PAGE-RULING.md](E7-REPORT-NOTE-AND-PAGE-RULING.md) |
 | 2026-12-10 05:48Z | E4b3 closed | merge 4fc9c579; main ci 48476685659 success 19/19; no S8 | [E4C-E4B3-E2B-REVIEW.md](E4C-E4B3-E2B-REVIEW.md) |
 | 2026-12-10 05:50Z | E4d placement + E4b4 lock | (a),(b),(c) join E4d as one sweep; E4b4 needs two concurrent transactions | [E4D-PLACEMENT-AND-E4B4-RULING.md](E4D-PLACEMENT-AND-E4B4-RULING.md) |

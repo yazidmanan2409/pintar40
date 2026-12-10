@@ -21,3 +21,10 @@ Conditions:
 - Daisy words the section line once this page is named; nothing ships unworded, and any code the raise returns beyond not-allowed needs her true-cause line first.
 
 All my other E7 bindings (who may raise, no oracle, duplicates and caps, record class and anonymised-person guard, audit, tests, staging BEFORE and AFTER, S8) stand unchanged.
+
+## Addendum 1 (06:36Z): does a RECEIVING school's report add to AR-D's single «waiting» count? NO.
+Daisy's and Bob's lean is right, and for a reason beyond taste: AR-D's count is a promise that something waits on this admin. A receiving admin cannot decide the key (the owner does), so a report there waits on nobody in that school, and a count that can never be cleared is a false statement of the kind D5B-1 forbids.
+- The OWNER school's reports count: that admin decides. One count per item with at least one open report (not per report, school or reporter), cleared when the item's reports reach PROPOSED or DISMISSED.
+- A receiving school's reports are listed in their own section with their state (waiting for the owner, outcome when known) but add nothing to the count.
+- The rule lives where the count is computed (its one authority, in the database), not in the page, so every surface that shows the count agrees. Tests, red first: the count equals the owner-school open items only; a receiving admin's count is unchanged by a raise from its own school; a plant that counts the receiver's reports is seen; the owner's count includes a distributed item's report once however many schools raised it.
+- Daisy's `.arti.penerima` keeps saying that the owner decides and the school will see the outcome; no reword needed. «Buka soal» for the owner school's admin only is consistent with the rest of this ruling (a receiver reads no content; my E4d sweep).
