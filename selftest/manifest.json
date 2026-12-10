@@ -9130,6 +9130,11 @@
       "proves": "E4a, red first, selftest/e4a-app.test.ts over the source of the Studio package page, the move action and the shared target lookup: the page asks CAN_ASSIGN_LEARNING in each assignment's own school and draws only those assignments (no form or class name of another school), and the move's context check is aimed at the assignment's school; the plants that put back the owner-school gate and the owner-school target are each seen"
     },
     {
+      "id": "E4A-A02",
+      "runner": "static",
+      "proves": "E4a (Daisy's §2(3)), red first, selftest/e4a-app.test.ts executes kodeGalat and kunciKode (src/lib/galat-kontrak.ts) over the three target refusals of the move (not in the line, not owned or distributed, not published), each carrying the one detail code RELEASE_MOVE_TARGET_UNAVAILABLE: mapped and drawn through Daisy's line, never ACTION_FAILED; another PR060 is still ACTION_FAILED; plants for the code out of KODE_PINDAH and the mapper's line out"
+    },
+    {
       "id": "E4A-D01",
       "runner": "static",
       "requires": ["db"],

@@ -15,7 +15,7 @@
  *   E4A-D01 also: the head of department of the SAME school gets the admin's own answer (Sharon's ruling A, 05:01Z: the capability matrix
  *            holds), and the head of ANOTHER school the same empty answer as everyone else
  *   E4A-D01 also: an assignment that is not ACTIVE, a null and an id nobody holds get the same empty answer as a missing one; E4A-D02 also pins the read's signature
- *   E4A-D01 also: a move back onto the superseded R1 is refused PR060 / RELEASE_MOVE_TARGET_NOT_PUBLISHED (Sharon's published-target rule)
+ *   E4A-D01 also: a move back onto the superseded R1 is refused PR060 / RELEASE_MOVE_TARGET_UNAVAILABLE (Sharon's published-target rule)
  *   E4A-D03  plants: a read that skips its authorisation, and a read that widens its candidates past the school's own and
  *            distributed releases, are each seen
  */
@@ -86,6 +86,17 @@ function dunia(tanaman: { fn: string; dari: string; jadi: string }[]): string[] 
     // Sharon: only a PUBLISHED release is a target. R1 is SUPERSEDED by the correction; the owner's own re-draft of a release is not published either
     langkah("b_balik", "admin", `select public.move_learning_assignment_release(${G("kb_la")}, ${KAN("rel")}::uuid, 'uji E4A')::text`),
     langkah("r1_status", "sys", `select r.status from public.plp_releases r where r.id = ${KAN("rel")}::uuid`),
+    // Daisy's §2(3), Bob 07:08Z: a STALE press (the page offered what is no longer a target) is refused with ONE detail code for all three causes, so the
+    // screen can say so instead of «ACTION_FAILED». Not in the line: a second canonical package, distributed to the school, is not this class's line. Not owned
+    // or distributed: R1's distribution withdrawn (R1 stays in the line). Not published: the move back onto the superseded R1, above (b_balik).
+    `perform set_config('c1.kan2', (select to_jsonb(x)::text from selftest.canonical_package('E4A dua ' || current_setting('c1.tag')) x), true); perform selftest.as_owner();`,
+    `perform selftest.as_user('kanonik-admin@pintar.test');
+     perform public.grant_release_distribution((current_setting('c1.kan2')::jsonb ->> 'rel')::uuid, ${G("inst")}, 'E4A');
+     perform selftest.as_owner();`,
+    langkah("u_garis", "admin", `select public.move_learning_assignment_release(${G("kb_la")}, (current_setting('c1.kan2')::jsonb ->> 'rel')::uuid, 'uji E4A')::text`),
+    `perform set_config('c1.dist1', (select d.id::text from public.release_distributions d where d.plp_release_id = ${KAN("rel")}::uuid and d.institution_id = ${G("inst")} and d.status = 'ACTIVE'), true);`,
+    langkah("u_cabut", "kadmin", `select public.withdraw_release_distribution(${G("dist1")}, 'uji E4A')::text is not null`),
+    langkah("u_milik", "admin", `select public.move_learning_assignment_release(${G("kb_la")}, ${KAN("rel")}::uuid, 'uji E4A')::text`),
     // Sharon (21:50Z): the same empty answer for an assignment that exists but is NOT ACTIVE, for a null and for an id that is nobody's
     paksa(`update public.learning_assignments set status = 'ENDED' where id = current_setting('c1.kb_la')::uuid`),
     opsi("o_selesai", "admin", G("kb_la")),
@@ -125,7 +136,9 @@ export const e4aDbTests: SelfTest[] = [
       c.expect(m.a_gerak === "PR060:RELEASE_MOVE_STARTED", `the press on A is refused with the code the read gave: ${m.a_gerak}`);
       c.expect(m.b_gerak === "ok:true", `the press on B moves it to the option the read named: ${m.b_gerak}`);
       c.expect(m.r1_status === "ok:SUPERSEDED", `the corrected-away release R1 is SUPERSEDED, not published: ${m.r1_status}`);
-      c.expect(m.b_balik === "PR060:RELEASE_MOVE_TARGET_NOT_PUBLISHED", `the move refuses a target that is not PUBLISHED, with its own code (the read never offered it): ${m.b_balik}`);
+      c.expect(m.u_garis === "P0001:RELEASE_MOVE_TARGET_UNAVAILABLE", `a stale press onto a release outside the class's line carries the one detail code: ${m.u_garis}`);
+      c.expect(m.u_milik === "P0001:RELEASE_MOVE_TARGET_UNAVAILABLE", `a stale press onto a release the school no longer holds carries the one detail code: ${m.u_milik} (withdrawal: ${m.u_cabut})`);
+      c.expect(m.b_balik === "PR060:RELEASE_MOVE_TARGET_UNAVAILABLE", `the move refuses a target that is not PUBLISHED, with its own code (the read never offered it): ${m.b_balik}`);
       return c.verdict("the receiver's admin is offered its own classes' options with the move's own codes and only four fields; a third school's admin, a learner, the library's admin and a missing assignment get the same empty answer; the receiver reads zero rows of the owner's line; the press agrees with the read");
     },
   },
@@ -163,7 +176,7 @@ export const e4aDbTests: SelfTest[] = [
       const lebar = lari(c, repoRoot, "p_lebar", [{ fn: OPSI, dari: "and public.release_move_target_reason(a.course_id, a.institution_id, r.id) is null", jadi: "" }]);
       c.expect(lebar !== null && baris(lebar.a_opsi).length > baris(m.a_opsi).length, `plant: a read that widens its candidates past the school's own and distributed releases was not caught (${baris(lebar?.a_opsi).length} rows)`);
       const bukanTerbit = lari(c, repoRoot, "p_terbit", [{ fn: "public.release_move_target_reason(uuid,uuid,uuid)", dari: "if v_target.status <> 'PUBLISHED' then return 'NOT_PUBLISHED'; end if;", jadi: "" }]);
-      c.expect(bukanTerbit !== null && m.b_balik === "PR060:RELEASE_MOVE_TARGET_NOT_PUBLISHED" && bukanTerbit.b_balik !== m.b_balik, `plant: a target rule without the published check was not caught (${bukanTerbit?.b_balik})`);
+      c.expect(bukanTerbit !== null && m.b_balik === "PR060:RELEASE_MOVE_TARGET_UNAVAILABLE" && bukanTerbit.b_balik !== m.b_balik, `plant: a target rule without the published check was not caught (${bukanTerbit?.b_balik})`);
       return c.verdict("a target rule without the published check, a read that skips its authorisation and a read that widens its candidates past the school's own and distributed releases are each seen");
     },
   },

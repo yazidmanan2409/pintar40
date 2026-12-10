@@ -16,7 +16,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
+import { kodeGalat, kunciKode, KODE_PINDAH } from "../src/lib/galat-kontrak";
 
+const ID_TUJUAN = "Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini. Muat ulang halaman untuk melihat pilihan yang ada sekarang.";
+const EN_TUJUAN = "This release can no longer be chosen for this class. Reload the page to see the choices available now.";
 const baca = (root: string, p: string) => { try { return readFileSync(join(root, p), "utf8"); } catch { return ""; } };
 
 /** The rule over the three sources; each string is one way it fails. */
@@ -79,6 +82,31 @@ export const e4aAppTests: SelfTest[] = [
       c.expect(tanamAksi !== aksi && salahE4a(halaman, tanamAksi, konteks).length > 0, "the plant that puts back the action's owner-school target was not seen");
       return c.verdict("the package page asks CAN_ASSIGN_LEARNING in each assignment's own school and draws only those assignments, and the move's " +
         "context check is aimed at the assignment's school through the shared lookup, and Pustaka asks the school's own assignments' options and names the cause line from the button; the plants are seen");
+    },
+  },
+  {
+    id: "E4A-A02",
+    run: async (ctx) => {
+      const c = new Checks();
+      // Daisy's §2(3), Bob 07:08Z: a STALE press (the page offered what is no longer a target) must be told so, never «Ada kendala di PINTAR»
+      const galat = (code: string) => ({ code, details: "RELEASE_MOVE_TARGET_UNAVAILABLE", message: "the target release is not published" });
+      for (const [sebab, e] of [["not in the line (sqlstate of the old refusal)", galat("P0001")], ["not owned or distributed (sqlstate of the old refusal)", galat("P0001")], ["not published", galat("PR060")]] as const) {
+        const k = kodeGalat(e as never);
+        c.expect(k === "RELEASE_MOVE_TARGET_UNAVAILABLE", `a stale press, ${sebab}: mapped to ${k}, expected RELEASE_MOVE_TARGET_UNAVAILABLE`);
+        c.expect(kunciKode(k) === "studio.terbitan.kode.release_move_target_unavailable", `${sebab}: drawn through ${kunciKode(k)}`);
+      }
+      c.expect(kodeGalat({ code: "PR060", details: "SESSION_RELEASE_MISMATCH", message: "x" } as never) === "ACTION_FAILED", "another PR060 is still ACTION_FAILED");
+      c.expect((KODE_PINDAH as readonly string[]).includes("RELEASE_MOVE_TARGET_UNAVAILABLE"), "the code is in KODE_PINDAH");
+      const hle = baca(ctx.repoRoot, "src/lib/hle.ts");
+      const m = /"studio\.terbitan\.kode\.release_move_target_unavailable":\s*\{\s*default:\s*"((?:[^"\\]|\\.)*)",\s*en:\s*"((?:[^"\\]|\\.)*)"/.exec(hle);
+      c.expect(m !== null && JSON.parse(`"${m[1]}"`) === ID_TUJUAN && JSON.parse(`"${m[2]}"`) === EN_TUJUAN, "the line is not Daisy's text exactly");
+      // plants: the code taken out of the contract, and the mapper's line taken out, are each seen
+      const kontrak = baca(ctx.repoRoot, "src/lib/galat-kontrak.ts");
+      const tanamDaftar = kontrak.replace(', "RELEASE_MOVE_TARGET_UNAVAILABLE"] as const', '] as const');
+      c.expect(tanamDaftar !== kontrak && !/KODE_PINDAH = \[[^\]]*RELEASE_MOVE_TARGET_UNAVAILABLE/.test(tanamDaftar), "the plant that takes the code out of KODE_PINDAH was not seen");
+      const tanamPeta = kontrak.replace('if (e?.details === "RELEASE_MOVE_TARGET_UNAVAILABLE") return "RELEASE_MOVE_TARGET_UNAVAILABLE";', "");
+      c.expect(tanamPeta !== kontrak && !/e\?\.details === "RELEASE_MOVE_TARGET_UNAVAILABLE"/.test(tanamPeta), "the plant that takes the mapper's line out was not seen");
+      return c.verdict("a stale press onto a release not in the line, not owned or distributed, or not published carries one detail code that the screen maps and draws with Daisy's line, never ACTION_FAILED; another PR060 is still ACTION_FAILED; the plants are each seen");
     },
   },
 ];

@@ -10,7 +10,7 @@
 --       checks them: UNKNOWN_RELEASE, NOT_IN_LINEAGE (the release's course is not in the assignment's course lineage), then
 --       NOT_OWNED_OR_DISTRIBUTED (the school neither owns the release nor holds it by an ACTIVE release_distributions row), then
 --       NOT_PUBLISHED (Sharon: a class is moved only onto a PUBLISHED release; the move did not check it before, and now refuses
---       with PR060 / RELEASE_MOVE_TARGET_NOT_PUBLISHED, a refusal the screen never offers because the read lists published releases only).
+--       with a refusal the screen never offers because the read lists published releases only).
 --   (2) move_learning_assignment_release and release_move_readiness are patched in place to ASK that rule instead of holding two
 --       more copies of it. The move keeps both of its refusal messages word for word; nothing else in either changes.
 --   (3) release_move_options(assignment): the read. It AUTHORISES FIRST (a signed-in person, the assignment ACTIVE, CAN_ASSIGN_LEARNING
@@ -53,8 +53,8 @@ begin
   end if;$o$, $n$  -- E4a: the target rule is ONE (release_move_target_reason), asked here, by release_move_readiness and by release_move_options
   v_why := public.release_move_target_reason(a.course_id, a.institution_id, p_to_release);
   if v_why = 'NOT_IN_LINEAGE' then
-    raise exception
-      'the target release is not another release of this course or of a course in its lineage';
+    raise exception using detail = 'RELEASE_MOVE_TARGET_UNAVAILABLE',
+      message = 'the target release is not another release of this course or of a course in its lineage';
   end if;$n$);
   if w = v then raise exception 'E4a: the move does not hold its lineage check where it did'; end if;
   v := w;
@@ -64,11 +64,11 @@ begin
     raise exception
       'the target release belongs to another institution and is not canonical content distributed to this one';
   end if;$o$, $n$  if v_why = 'NOT_OWNED_OR_DISTRIBUTED' then
-    raise exception
-      'the target release belongs to another institution and is not canonical content distributed to this one';
+    raise exception using detail = 'RELEASE_MOVE_TARGET_UNAVAILABLE',
+      message = 'the target release belongs to another institution and is not canonical content distributed to this one';
   end if;
   if v_why = 'NOT_PUBLISHED' then
-    raise exception using errcode = 'PR060', detail = 'RELEASE_MOVE_TARGET_NOT_PUBLISHED',
+    raise exception using errcode = 'PR060', detail = 'RELEASE_MOVE_TARGET_UNAVAILABLE',
       message = 'the target release is not published';
   end if;$n$);
   if w = v then raise exception 'E4a: the move does not hold its owner check where it did'; end if;
