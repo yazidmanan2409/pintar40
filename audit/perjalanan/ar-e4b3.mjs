@@ -38,13 +38,13 @@ try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); } catch (e) { conso
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
 const KATA = EN ? {
   kosong: "No chapter has been made available to this class yet, so there are no items to draw from.",
-  jalan: "A chapter appears here once you have made it available to this class in «Prepare».",
+  jalan: "A chapter appears here when it has been made available to this class in «Prepare» and its content is still available to your school. If a chapter that was here no longer appears, ask your school admin.",
   gagal: "The list of questions could not be loaded. Reload the page and try again.",
   soalKosong: "This chapter has no questions that can be used for a Quick Assessment yet.",
   tampilkan: /^Show this chapter's questions/,
 } : {
   kosong: "Belum ada bab yang disediakan untuk kelas ini, jadi belum ada soal yang bisa diambil.",
-  jalan: "Bab muncul di sini setelah Anda menyediakannya untuk kelas ini di «Siapkan».",
+  jalan: "Bab muncul di sini bila sudah disediakan untuk kelas ini di «Siapkan» dan isinya masih tersedia bagi sekolah Anda. Jika bab yang tadinya ada tidak muncul lagi, tanyakan kepada admin sekolah Anda.",
   gagal: "Daftar soal belum bisa dimuat. Muat ulang halaman, lalu coba lagi.",
   soalKosong: "Bab ini belum punya soal yang bisa dipakai untuk Uji Cepat.",
   tampilkan: /^Tampilkan soal bab ini/,
