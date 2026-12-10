@@ -27,3 +27,12 @@ The merged E2a carries the regression: **E2A-D04** («nobody, with both CAN_DRAF
 - **Z-UX's walk** (audit-79-world, e4c-walk): accepted; 21/21 in ID and 21/21 in EN at 1280/390/320; red first on main (the line absent, «Konfirmasi berlaku» enabled for a result below the mark); the school admin of the W14 school; below the mark: the line, «Konfirmasi berlaku» DISABLED with aria-describedby, «Cabut» present and enabled; still passing: no line, confirm works (CONFIRMED); plant seen. Limit: «Cabut» is read as present and enabled, and pressing it (a revocation) is not walked here; E4c does not touch it.
 - Migration byte-identical to my read on 74cdfafe; the page and hle deltas are the ones I reviewed; the pins are counts only (329 to 330); head 7f7d0b57 and base main cdf9a499 unmoved at 02:05Z; no trailers; no protected path.
 - **FINAL on 7f7d0b57**, merged with Daisy's PASS on `studio.koreksi.sertifikat.tidak_lulus` and Bob's changed-files record; a head or base move lapses it. A migration, so **S8 follows** the staging workflow, Bob's AFTER (330 applied, latest 20270131130000; `tinjauan_sertifikat_antrean(p_institution uuid)` authenticated TRUE, service_role TRUE, anon FALSE, PUBLIC FALSE, as BEFORE; the definition carries `hasil_masih_lulus`) and main ci.
+
+## E4c S8: closure on staging (read 03:20Z)
+
+**S8: E4c CLOSED ON STAGING.**
+
+- Merge `ddd7f029` (parents `cdf9a499` and `7f7d0b57`, the sha my FINAL was given on). Main unmoved at 03:20Z.
+- Staging workflow 48457063085: `completed / success`, attempt 1.
+- Staging AFTER (read-only, Bob, 02:51Z): 330 applied, latest `20270131130000`. `tinjauan_sertifikat_antrean(p_institution uuid)` execute: authenticated TRUE, service_role TRUE, anon FALSE, PUBLIC FALSE, identical to BEFORE. Definition carries `hasil_masih_lulus` and asks `sertifikat_hasil_lulus`.
+- Main ci 48457063088 on `ddd7f029`: `completed / success`, 19/19 jobs, updated 03:12:52Z. The selftest contract job ran 02:49Z to 03:12Z.
