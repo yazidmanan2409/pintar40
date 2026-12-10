@@ -2932,3 +2932,29 @@ Full pace resumes on the owner's morning.
 - Ruling (Bob with Daisy; Sharon's gap 2, satuHal): YES. The Mengajar home «one thing» may suggest received content from ACTIVE distributions only, via distributed_releases(), with the existing words.
   - Z-UX walks an active case and a withdrawn case.
   - Z-UX also probes a received-release link into an owner screen, which must land on the refusal page.
+
+### 11 Dec 05:33 WIB — E4b1+E4b4 staging BEFORE (read-only, 22:32Z; main 808533ef)
+- Context:
+  - All five checklists have landed on Sharon's branch: E4b, E4d (16 points), E5, E6 and E7.
+  - Z-UX's E4b and E4d walks are red-first on main.
+  - Second Eye's E4b1+E4b4 preflight is running.
+- Read from keijhmdtsgrfvnvocfvk:
+  - Migrations: 331 applied, latest 20270131140000. ACTIVE assignments: 80.
+  - assign_readiness, assign_line_held and assign_release_blockers are not present (new in E4b).
+- Live ACLs of every existing function the WIP migration (20270131150000) references:
+
+| Function | Live ACL |
+|---|---|
+| assign_release(uuid,uuid,timestamptz,timestamptz) | {postgres, service_role, authenticated}=X, definer |
+| eligible_items_for_definition(uuid) | {postgres, service_role, authenticated}=X, invoker |
+| assign_refuse(text) | {postgres, service_role}=X, invoker |
+| course_is_exposed(uuid) | {postgres, service_role}=X, definer |
+| kursus_akar(uuid) | {postgres, service_role}=X, definer |
+| real_assessment_possible(uuid) | {postgres, service_role}=X, definer |
+| release_cycle_definition(uuid,assessment_mode) | {postgres, service_role}=X, invoker |
+| release_is_distributed_to(uuid,uuid) | {postgres, service_role}=X, definer |
+
+- Registry: assign_release is STAFF / CAPABILITY / CAN_ASSIGN_LEARNING. No rows for the three new names.
+- To repeat at freeze, against the frozen migration's actual list:
+  - Sharon's existing-data count.
+  - Any function the frozen migration adds to the list above.
