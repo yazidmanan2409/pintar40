@@ -2648,6 +2648,8 @@ export type HleEvent =
   | "mengajar.cepat.bab"
   | "mengajar.cepat.bab.arti"
   | "mengajar.cepat.bab.kosong"
+  | "mengajar.cepat.bab.kosong.jalan"
+  | "mengajar.cepat.soal.gagal"
   | "mengajar.cepat.jumlah"
   | "mengajar.cepat.jumlah.antara"
   | "mengajar.cepat.jumlah.dan"
@@ -8350,6 +8352,8 @@ const table: Table = {
   "mengajar.cepat.bab": { default: "Bab", en: "Chapter" },
   "mengajar.cepat.bab.arti": { default: "Soal diambil dari terbitan yang sudah diterbitkan sekolah untuk bab ini.", en: "Items come from the release the school has published for this chapter." },
   "mengajar.cepat.bab.kosong": { default: "Belum ada bab yang disediakan untuk kelas ini, jadi belum ada soal yang bisa diambil.", en: "No chapter has been made available to this class yet, so there are no items to draw from." },
+  "mengajar.cepat.bab.kosong.jalan": { default: "Bab muncul di sini bila sudah disediakan untuk kelas ini di «Siapkan» dan isinya masih tersedia bagi sekolah Anda. Jika bab yang tadinya ada tidak muncul lagi, tanyakan kepada admin sekolah Anda.", en: "A chapter appears here when it has been made available to this class in «Prepare» and its content is still available to your school. If a chapter that was here no longer appears, ask your school admin." },
+  "mengajar.cepat.soal.gagal": { default: "Daftar soal belum bisa dimuat. Muat ulang halaman, lalu coba lagi.", en: "The list of questions could not be loaded. Reload the page and try again." },
   "mengajar.cepat.jumlah": { default: "Jumlah soal", en: "Number of items" },
   // DAISY-26 (UX-32): the range as the teacher's choice, «Antara 3 dan 20 soal.», not the machinery behind it
   "mengajar.cepat.jumlah.antara": { default: "Antara", en: "Between" },
