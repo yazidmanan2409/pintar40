@@ -17,3 +17,13 @@
 
 **Check:** `periksa-kata` with `alat/are4a-harapan.json` is SAMA 2 on main already; it pins the two strings against drift. It is not a red-first unit: a build that rewords either string turns it BEDA.
 **Walk (Z-UX):** a started assignment and a target with no Initial Mapping or Mastery Check, each at 1280, 390, 320, ID and EN: the button disabled, the right line visible; pressing is not possible. Press-time (a stale page): the same line, named.
+
+## E4a rebuild on 0d974233: the target refusals (10 Dec)
+
+The rebuilt move refuses a target that is not published (PR060 / `RELEASE_MOVE_TARGET_NOT_PUBLISHED`), not in the line, or no longer distributed to the school. The screen never offers such a target, so a person meets the refusal only on a page that went stale (a release unpublished, or a distribution withdrawn, after the page loaded). Today all three fall to `ACTION_FAILED`: «Ada kendala di PINTAR…», which names a fault of PINTAR that did not happen. One neutral line, true for all three and naming no owner fact:
+
+| Key | ID | EN |
+|---|---|---|
+| `studio.terbitan.kode.release_move_target_unavailable` | Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini. Muat ulang halaman untuk melihat pilihan yang ada sekarang. | This release can no longer be chosen for this class. Reload the page to see the choices available now. |
+
+The three refusals need ONE detail code the screen maps (`RELEASE_MOVE_TARGET_UNAVAILABLE`, added to `KODE_PINDAH`); `NOT_PUBLISHED` alone would leave the other two on the false line. `alat/are4a-harapan.json` carries it (BELUM 1 on 0d974233).

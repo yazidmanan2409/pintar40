@@ -8,6 +8,10 @@
     "studio.terbitan.kode.release_move_no_cycle_definition": [
       "Terbitan tujuan belum punya Pemetaan Awal dan Uji Penguasaan, jadi penugasan tidak bisa dipindahkan ke sana. Pilih terbitan lain.",
       "The target release has no Initial Mapping and Mastery Check yet, so the assignment cannot be moved there. Choose another release."
+    ],
+    "studio.terbitan.kode.release_move_target_unavailable": [
+      "Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini. Muat ulang halaman untuk melihat pilihan yang ada sekarang.",
+      "This release can no longer be chosen for this class. Reload the page to see the choices available now."
     ]
   }
 }
