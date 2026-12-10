@@ -2752,3 +2752,8 @@ Full pace resumes on the owner's morning.
 - **Note:** the first merge call returned an empty body and did not merge. The state was checked before retrying, and the retry merged normally.
 - **Closed in AR-E so far:** E1, E2a, E2b, E3a, E3b, E4b2, E4c (and T1).
 - **Next:** E4b3, then E4a.
+
+### 10 Dec 05:47Z — E4b3 CLOSED; queue to E7
+- E4b3 (#72): merge commit 4fc9c579 (parents ddd7f029 + 8674da32); ci on main 19/19 green. CLOSED.
+- Owner direction: do not stop at E4a; continue through E7. Order: E4a, E4b1, E4b4, E4d, E5, E6, E7, each under full acceptance (Sharon FINAL, Daisy PASS, Z-UX walk on the frozen sha, ci + journeys green, staging BEFORE/AFTER where a migration lands).
+- Open before build: Sharon's placement of the E4d extras (Ulang refusal, dead link, satuHal); Daisy's words for E4b1, E4b4, E5, E7.
