@@ -2958,3 +2958,18 @@ Full pace resumes on the owner's morning.
 - To repeat at freeze, against the frozen migration's actual list:
   - Sharon's existing-data count.
   - Any function the frozen migration adds to the list above.
+
+### 11 Dec 06:58 WIB — E4b1+E4b4 FROZEN at e0f9c738 (#73)
+- Bob's delta read: 5 ahead and 0 behind main 808533ef; 20 files, +930/-49.
+- One migration, 20270131150000, last. Nothing under protected paths.
+- Preflight `preflight: PASS`: suite 1740/0, plants and redcase PASS.
+- Second Eye answered Sharon's checklist point by point (in #73).
+  - Restated tests for Sharon's judgement: F27-X02/X03, BOB-04 plants 3/5/8, m10/penugasan.
+- Journeys run 48677247454.
+  - The first dispatch did not register: gh printed «unexpected end of JSON input» and no run appeared.
+  - Re-sent once with -i: 204 No Content, then exactly one run. No duplicate.
+- Out in one message each:
+  - Sharon: content + FINAL; asked for the SQL of her existing-data count.
+  - Z-UX: walk, ID+EN at 1280/390/320, with plants.
+  - Daisy: word check + §2.
+- Parallel: Second Eye started E4d in a separate worktree (ar79/e4d from main) to Sharon's E4d checklist.
