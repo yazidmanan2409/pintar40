@@ -18,3 +18,7 @@ E3a, E1, T1, E2a, E3b, E4b2, E4c (S8 closed on staging 03:20Z), E4b3 (merge 4fc9
 
 ## Working rules I keep
 Quote a run only from the API's conclusion with the time read; journeys evidence is the job log RELEASE_SHA; a head or base move lapses FINAL; strict required checks, so main must not move under a frozen batch; no trailers or model identifiers in the repository; my scratch worktree is under the session scratchpad (`.../sharon`), pull with --ff-only before each edit.
+
+## Update 14:20Z (after the E4a merge)
+E4a: FINAL on 90911d63 (13:30Z); merged 808533ef at 13:29Z (parents 4fc9c579 and 90911d63); staging workflow success; main ci 19/19 on attempt 2 (attempt 1's red-case job failed on the runner's 54322 port fault before any test ran). **S8 is HELD on two read-only items**: the `client_rpc_registry` row for `release_move_options` (STAFF / CAPABILITY / CAN_ASSIGN_LEARNING) and `move_learning_assignment_release`'s execute grants equal to BEFORE. When Bob sends them matching, append «S8: E4a CLOSED ON STAGING» to E4A-REBUILD-REVIEW-2395db9b.md (section «E4a S8»), add the README row, push, tell Bob.
+Next after E4a (owner's order): E4b1, E4b4, E4d, E5, E6, E7, under my rulings; then the resumable preflight question. No scheduled action of mine is pending.

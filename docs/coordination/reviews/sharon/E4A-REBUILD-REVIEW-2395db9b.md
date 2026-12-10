@@ -107,3 +107,15 @@ Still open for FINAL on this exact sha (a head or base move lapses it): ci 48533
 - A head or base move lapses this FINAL (strict checks: main must not move before Bob's merge). Bob merges with a sha-pinned merge commit on 90911d63.
 - S8 after the merge needs: the staging workflow success, Bob's read-only AFTER (331 applied, latest 20270131140000; `release_move_options(uuid)` execute authenticated only, `release_move_target_reason` no client role, the registry row STAFF/CAPABILITY/CAN_ASSIGN_LEARNING, the move and readiness asking the one rule, `move_learning_assignment_release` execute grants unchanged from BEFORE), main ci on the merge commit, then my S8.
 - Non-blocking, recorded: the `koreksi-hasil.ts` comment about capability gating (true on the owner's page, not on Pustaka) is for the next change to that file.
+
+## E4a S8 (read 14:17Z): staging closure HELD ON TWO READS
+
+Merge `808533efe0ec7867c0cef1f3c67fdebc074bc16e` (merged=true, parents 4fc9c579 and 90911d63, the sha my FINAL was given on; tree ffe23b04 identical to 90911d63's). Main is 808533ef.
+- Staging workflow 48556980577 (staging · database and sign-in) on 808533ef: completed/success, attempt 1, 13:31:08Z.
+- Bob's read-only AFTER (13:32Z, relayed): 331 applied, latest 20270131140000; `release_move_target_reason(uuid,uuid,uuid)` present, EXECUTE false for anon, authenticated and service_role; `release_move_options(uuid)` present, EXECUTE true for authenticated only; the move and the options both call the one rule; 80 ACTIVE assignments (unchanged).
+- Main ci 48556980693 on 808533ef: attempt 2 completed/success, 19/19 (14:15:01Z). Attempt 1 failed in «red case · db · bob01 bob35 wp7 bob26» (and so the verdict): I read the job log, `supabase_db_pintar40` could not start (container networking, the documented 54322 «address already in use» runner fault) before any test body ran; the same job concluded success on the re-run of that one job on the same tree. A runner fault, not a product result.
+
+Two items on my S8 list are not in the AFTER read, so S8 is not yet CLOSED:
+1. The `client_rpc_registry` row for `release_move_options`: STAFF, CAPABILITY, CAN_ASSIGN_LEARNING.
+2. `move_learning_assignment_release(uuid,uuid,text)` execute grants identical to BEFORE (a CREATE OR REPLACE keeps its ACL, but the AFTER read should show it, as for E4c's function).
+Both are read-only. When Bob returns them matching, I write «S8: E4a CLOSED ON STAGING» here.
