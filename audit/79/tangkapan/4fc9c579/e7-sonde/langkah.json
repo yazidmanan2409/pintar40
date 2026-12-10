@@ -1,0 +1,111 @@
+{
+  "perjalanan": "ar-e7-sonde",
+  "nama": "AR-E E7 probe · who reaches /studio/tinjau",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "sonde, tidak menilai (sintetis)"
+  ],
+  "mulai": "2026-12-10T06:24:51.079Z",
+  "langkah": [
+    {
+      "id": "E7S-kanon.admin",
+      "judul": "kanon.admin opens /studio/tinjau",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e7s-kanon-admin"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "orang": "kanon.admin",
+          "url": "/studio/tinjau",
+          "teks": "Langsung ke isi PINTAR Ciutkan navigasi PINTAR Kurikulum Nasional Studio Laporkan masalah ID EN Masuk sebagai Dina Lestari Keluar Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Aturan Asesmen Bank Soal Tinjauan Integritas Antrean Tinjauan Tidak ada yang menunggu tinjauan Anda."
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6194
+    },
+    {
+      "id": "E7S-ds.a.admin",
+      "judul": "ds.a.admin opens /studio/tinjau",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-e7s-ds-a-admin"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "orang": "ds.a.admin",
+          "url": "/studio/tinjau",
+          "teks": "Langsung ke isi PINTAR Ciutkan navigasi SMP Sintetis Rajawali Konfigurasi Pendataan Aktivasi akun Studio Laporkan masalah ID EN Masuk sebagai Rudi Hartanto Keluar Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Aturan Asesmen Bank Soal Tinjauan Integritas Antrean Tinjauan Tidak ada yang menunggu tinjauan Anda."
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6649
+    },
+    {
+      "id": "E7S-ds.a.kaprodi",
+      "judul": "ds.a.kaprodi opens /studio/tinjau",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e7s-ds-a-kaprodi"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "orang": "ds.a.kaprodi",
+          "url": "/studio/tinjau",
+          "teks": "Langsung ke isi PINTAR Ciutkan navigasi Mengajar SMP Sintetis Rajawali Mau ke mana hari ini? Mengajar Studio Laporkan masalah ID EN Masuk sebagai Yusuf Maulana Keluar Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Bank Soal Tinjauan Integritas Antrean Tinjauan Tidak ada yang menunggu tinjauan Anda."
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 8351
+    },
+    {
+      "id": "E7S-ds.a.guru",
+      "judul": "ds.a.guru opens /studio/tinjau",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e7s-ds-a-guru"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "orang": "ds.a.guru",
+          "url": "/studio",
+          "teks": "Langsung ke isi PINTAR Ciutkan navigasi Mengajar SMP Sintetis Rajawali Mengajar Studio Laporkan masalah ID EN Masuk sebagai Lina Marlina Keluar Studio Studio Buat Paket Pustaka PINTAR Bank Soal SMP Sintetis Rajawali Pustaka PINTAR untuk sekolah Anda 2 Paket Pembelajaran Belum ada paket di sini."
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6373
+    },
+    {
+      "id": "E7S-ds.b.admin",
+      "judul": "ds.b.admin opens /studio/tinjau",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-e7s-ds-b-admin"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "orang": "ds.b.admin",
+          "url": "/studio/tinjau",
+          "teks": "Langsung ke isi PINTAR Ciutkan navigasi SMP Sintetis Merpati Konfigurasi Pendataan Aktivasi akun Studio Laporkan masalah ID EN Masuk sebagai Sri Wahyuni Keluar Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Aturan Asesmen Bank Soal Tinjauan Integritas Antrean Tinjauan Tidak ada yang menunggu tinjauan Anda."
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 6450
+    }
+  ],
+  "selesai": "2026-12-10T06:25:25.097Z",
+  "sampai_akhir": true
+}
