@@ -1,0 +1,20 @@
+EVIDENCE PACKAGE · AR-E E4b1+E4b4 check
+Run validity: FAILED (4 assertion(s) MERAH)
+Product commit: 808533efe0ec7867c0cef1f3c67fdebc074bc16e (siap.sh --app READY: siap: disk ok (46.9G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131140000); siap: app ok (pid 12273 from /home/user/ard2, stamped 808533efe0ec); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-e4b1-main-id); READY; last migration after load 20270131140000)
+Script commit: 38f70f09946ce4c4a3388482b5d010724d738ed6
+Run: 2026-12-10T22:08:15.306Z to 2026-12-10T22:11:51.618Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: main: 808533efe0ec7867c0cef1f3c67fdebc074bc16e at the start (2026-12-10T22:08:16.355Z), 808533efe0ec7867c0cef1f3c67fdebc074bc16e at the end (2026-12-10T22:11:51.223Z); asked 808533efe0ec7867c0cef1f3c67fdebc074bc16e: SAME
+Steps: 6 REACHED, 0 STOPPED. Assertions: 3 HIJAU, 4 MERAH (1 file(s) ar-e4b1.jsonl).
+Visible text: 3 words_* record(s) in langkah.json. Screens: 7 PNG(s).
+Stated limit: the class 8C holding the original release while a corrected release exists is ARRANGED by the world builder (one guarded update, guard enabled again): the product moves a not-started class after a key correction; the teacher presses the first pair of the purpose chooser if one appears; the owner's package page is the school's own package (W14) with its started class 9A
+Files:
+  ar-e4b1/standar-id-1280/ar-e4b1.jsonl
+  ar-e4b1/standar-id-1280/langkah.json
+  ar-e4b1/standar-id-1280/01-e4b1-siapkan-8A.png
+  ar-e4b1/standar-id-1280/02-e4b1-siapkan-8C.png
+  ar-e4b1/standar-id-1280/03-e4b1-siapkan-8A-alamat.png
+  ar-e4b1/standar-id-1280/04-e4b1-siapkan-8D.png
+  ar-e4b1/standar-id-1280/05-e4b1-siapkan-8D-alamat.png
+  ar-e4b1/standar-id-1280/06-e4b1-koreksi-9A.png
+  ar-e4b1/standar-id-1280/07-e4b1-siapkan-8D-sesudah.png
