@@ -1,0 +1,353 @@
+{
+  "perjalanan": "ar-e4a",
+  "nama": "AR-E E4a · a receiving school moves its own class from Pustaka",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-10T12:10:39.430Z",
+  "langkah": [
+    {
+      "id": "E4A-a-admin",
+      "judul": "the admin of school a opens Pustaka (/studio/kanonik): «Koreksi» for its own classes",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4a-a-pustaka"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/studio/kanonik",
+        "words_bagian": "Pindahkan penugasan ke terbitan lain 8A · sekarang di terbitan 10 Des 2026, 19.09 WIB Terbitan tujuan — 10 Des 2026, 19.10 WIB Alasan pemindahan Pindahkan Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru. 8C · sekarang di terbitan 10 Des 2026, 19.09 WIB Terbitan tujuan — 10 Des 2026, 19.10 WIB Alasan pemindahan Pindahkan",
+        "kendali_8A": {
+          "ada": true,
+          "selectNonaktif": true,
+          "tombolNonaktif": true,
+          "selectKet": {
+            "id": "koreksi-alasan-5dae5fc7-ba02-43e4-867a-a1162e517590",
+            "teks": "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru."
+          },
+          "tombolKet": {
+            "id": "koreksi-alasan-5dae5fc7-ba02-43e4-867a-a1162e517590",
+            "teks": "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru."
+          },
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "4884da65-4abd-48b1-8009-577c6bcfde4b",
+              "nonaktif": true,
+              "teks": "10 Des 2026, 19.10 WIB"
+            }
+          ]
+        },
+        "kendali_8C": {
+          "ada": true,
+          "selectNonaktif": false,
+          "tombolNonaktif": false,
+          "selectKet": null,
+          "tombolKet": null,
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "4884da65-4abd-48b1-8009-577c6bcfde4b",
+              "nonaktif": false,
+              "teks": "10 Des 2026, 19.10 WIB"
+            }
+          ]
+        },
+        "form_8B_dicatat": false,
+        "baris_sekarang": [
+          "sekarang di terbitan 10 Des 2026, 19.09 WIB",
+          "sekarang di terbitan 10 Des 2026, 19.09 WIB"
+        ],
+        "opsi_tanpa_stempel": [],
+        "cap_sekarang_vs_opsi": {
+          "sekarang": "10 Des 2026, 19.09",
+          "opsi": "10 Des 2026, 19.10"
+        },
+        "angka_tersisa": [],
+        "nama_pemilik_ada": 0,
+        "nama_atau_judul_di_halaman_luar_bagian": 2
+      },
+      "tab": 0,
+      "url": "/studio/kanonik",
+      "ms": 5634
+    },
+    {
+      "id": "E4A-a-tekan",
+      "judul": "school a's admin moves the not-started class 8C to the corrected release",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-e4a-a-setelah-pindah"
+      ],
+      "amatan": [],
+      "data": {
+        "setelah_tekan": "4884da65-4abd-48b1-8009-577c6bcfde4b|1",
+        "words_setelah": "Langsung ke isi PINTAR Studio Keluar Buka menu Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Aturan Asesmen Bank Soal Tinjauan Integritas Pustaka PINTAR Paket yang disusun PINTAR dan diizinkan untuk sekolah Anda. Bisa disediakan untuk kelas, tidak bisa disunting. Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. 10 Des 2026, 19.09 WIB Lihat seperti murid Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. 10 Des 2026, 19.10 WIB Lihat seperti murid Pindahkan penugasan ke terbitan lain ✓Tersimpan. Penugasan itu sekarang memakai terbitan ini. 8A · sekarang di terbitan 10 Des 2026, 19.09 WIB Terbitan tujuan — 10 Des 2026, 19.10 WIB Alasan pemindahan Pindahkan Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru."
+      },
+      "tab": 0,
+      "url": "/studio/kanonik",
+      "ms": 21078
+    },
+    {
+      "id": "E4A-ds.a.kaprodi",
+      "judul": "ds.a.kaprodi (kepala-prodi) opens /studio/kanonik",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e4a-ds-a-kaprodi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/kanonik",
+        "form_pindah": 1,
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Bank Soal Tinjauan Integritas Pustaka PINTAR Paket yang disusun PINTAR dan diizinkan untuk sekolah Anda. Bisa disediakan untuk kelas, tidak bisa disunting. Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. 10 Des 2026, 19.09 WIB Lihat seperti murid Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. 10 Des 2026, 19.10 WIB Lihat seperti murid Pindahkan penugasan ke terbitan lain 8A · sekarang di terbitan 10 Des 2026, 19.09 WIB Terbitan tujuan — 10 Des 2026, 19.10 WIB Alasan pemindahan Pindahkan Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru.",
+        "words_bagian": "Pindahkan penugasan ke terbitan lain 8A · sekarang di terbitan 10 Des 2026, 19.09 WIB Terbitan tujuan — 10 Des 2026, 19.10 WIB Alasan pemindahan Pindahkan Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru.",
+        "kendali_8A": {
+          "ada": true,
+          "selectNonaktif": true,
+          "tombolNonaktif": true,
+          "selectKet": {
+            "id": "koreksi-alasan-5dae5fc7-ba02-43e4-867a-a1162e517590",
+            "teks": "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru."
+          },
+          "tombolKet": {
+            "id": "koreksi-alasan-5dae5fc7-ba02-43e4-867a-a1162e517590",
+            "teks": "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru."
+          },
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "4884da65-4abd-48b1-8009-577c6bcfde4b",
+              "nonaktif": true,
+              "teks": "10 Des 2026, 19.10 WIB"
+            }
+          ]
+        },
+        "kendali_8C_dicatat": {
+          "ada": false
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 8397
+    },
+    {
+      "id": "E4A-ds.a.murid1",
+      "judul": "ds.a.murid1 (murid) opens /studio/kanonik",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e4a-ds-a-murid1"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/kanonik",
+        "form_pindah": 0,
+        "words_halaman": "Langsung ke isi PINTAR Anda tidak memiliki akses ke Studio. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Ke halaman awal Akun saya Bukan akun Anda? Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_bagian": ""
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5304
+    },
+    {
+      "id": "E4A-b-admin",
+      "judul": "the admin of school b opens Pustaka (/studio/kanonik): «Koreksi» for its own classes",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-e4a-b-pustaka"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/studio/kanonik",
+        "words_bagian": "Pindahkan penugasan ke terbitan lain 8A · sekarang di terbitan 10 Des 2026, 19.09 WIB Terbitan tujuan — 10 Des 2026, 19.10 WIB Alasan pemindahan Pindahkan Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru. 8C · sekarang di terbitan 10 Des 2026, 19.09 WIB Terbitan tujuan — 10 Des 2026, 19.10 WIB Alasan pemindahan Pindahkan",
+        "kendali_8A": {
+          "ada": true,
+          "selectNonaktif": true,
+          "tombolNonaktif": true,
+          "selectKet": {
+            "id": "koreksi-alasan-6eb9a928-52ca-4f08-a1d7-2e07c5933e63",
+            "teks": "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru."
+          },
+          "tombolKet": {
+            "id": "koreksi-alasan-6eb9a928-52ca-4f08-a1d7-2e07c5933e63",
+            "teks": "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru."
+          },
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "4884da65-4abd-48b1-8009-577c6bcfde4b",
+              "nonaktif": true,
+              "teks": "10 Des 2026, 19.10 WIB"
+            }
+          ]
+        },
+        "kendali_8C": {
+          "ada": true,
+          "selectNonaktif": false,
+          "tombolNonaktif": false,
+          "selectKet": null,
+          "tombolKet": null,
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "4884da65-4abd-48b1-8009-577c6bcfde4b",
+              "nonaktif": false,
+              "teks": "10 Des 2026, 19.10 WIB"
+            }
+          ]
+        },
+        "form_8B_dicatat": false,
+        "baris_sekarang": [
+          "sekarang di terbitan 10 Des 2026, 19.09 WIB",
+          "sekarang di terbitan 10 Des 2026, 19.09 WIB"
+        ],
+        "opsi_tanpa_stempel": [],
+        "cap_sekarang_vs_opsi": {
+          "sekarang": "10 Des 2026, 19.09",
+          "opsi": "10 Des 2026, 19.10"
+        },
+        "angka_tersisa": [],
+        "nama_pemilik_ada": 0,
+        "nama_atau_judul_di_halaman_luar_bagian": 2
+      },
+      "tab": 0,
+      "url": "/studio/kanonik",
+      "ms": 5361
+    },
+    {
+      "id": "E4A-ds.b.kaprodi",
+      "judul": "ds.b.kaprodi (kepala-prodi) opens /studio/kanonik",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-e4a-ds-b-kaprodi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/kanonik",
+        "form_pindah": 2,
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Bank Soal Tinjauan Integritas Pustaka PINTAR Paket yang disusun PINTAR dan diizinkan untuk sekolah Anda. Bisa disediakan untuk kelas, tidak bisa disunting. Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. 10 Des 2026, 19.09 WIB Lihat seperti murid Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. 10 Des 2026, 19.10 WIB Lihat seperti murid Pindahkan penugasan ke terbitan lain 8A · sekarang di terbitan 10 Des 2026, 19.09 WIB Terbitan tujuan — 10 Des 2026, 19.10 WIB Alasan pemindahan Pindahkan Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru. 8C · sekarang di terbitan 10 Des 2026, 19.09 WIB Terbitan tujuan — 10 Des 2026, 19.10 WIB Alasan pemindahan Pindahkan",
+        "words_bagian": "Pindahkan penugasan ke terbitan lain 8A · sekarang di terbitan 10 Des 2026, 19.09 WIB Terbitan tujuan — 10 Des 2026, 19.10 WIB Alasan pemindahan Pindahkan Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru. 8C · sekarang di terbitan 10 Des 2026, 19.09 WIB Terbitan tujuan — 10 Des 2026, 19.10 WIB Alasan pemindahan Pindahkan",
+        "kendali_8A": {
+          "ada": true,
+          "selectNonaktif": true,
+          "tombolNonaktif": true,
+          "selectKet": {
+            "id": "koreksi-alasan-6eb9a928-52ca-4f08-a1d7-2e07c5933e63",
+            "teks": "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru."
+          },
+          "tombolKet": {
+            "id": "koreksi-alasan-6eb9a928-52ca-4f08-a1d7-2e07c5933e63",
+            "teks": "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru."
+          },
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "4884da65-4abd-48b1-8009-577c6bcfde4b",
+              "nonaktif": true,
+              "teks": "10 Des 2026, 19.10 WIB"
+            }
+          ]
+        },
+        "kendali_8C_dicatat": {
+          "ada": true,
+          "selectNonaktif": false,
+          "tombolNonaktif": false,
+          "selectKet": null,
+          "tombolKet": null,
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "4884da65-4abd-48b1-8009-577c6bcfde4b",
+              "nonaktif": false,
+              "teks": "10 Des 2026, 19.10 WIB"
+            }
+          ]
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 8353
+    },
+    {
+      "id": "E4A-ds.b.murid1",
+      "judul": "ds.b.murid1 (murid) opens /studio/kanonik",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-e4a-ds-b-murid1"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/kanonik",
+        "form_pindah": 0,
+        "words_halaman": "Langsung ke isi PINTAR Anda tidak memiliki akses ke Studio. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Ke halaman awal Akun saya Bukan akun Anda? Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_bagian": ""
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5523
+    },
+    {
+      "id": "E4A-basi",
+      "judul": "school b's admin presses a move whose target release was withdrawn after the page loaded",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-e4a-b-basi",
+        "09-e4a-b-basi-muat-ulang"
+      ],
+      "amatan": [],
+      "data": {
+        "distribusi_target": "ada",
+        "bagian_judul_dan_garis": {
+          "judul": true,
+          "garis": true,
+          "form_8C": 0
+        },
+        "url_penuh": "/studio/kanonik?bagian=koreksi&hasil=gagal&baris=0befb998-3926-4afc-bcd0-714d03bea15e&kode=RELEASE_MOVE_TARGET_UNAVAILABLE#koreksi",
+        "words_halaman": "Langsung ke isi PINTAR Studio Keluar Buka menu Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Aturan Asesmen Bank Soal Tinjauan Integritas Pustaka PINTAR Paket yang disusun PINTAR dan diizinkan untuk sekolah Anda. Bisa disediakan untuk kelas, tidak bisa disunting. Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. 10 Des 2026, 19.09 WIB Lihat seperti murid Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. Izin untuk paket ini sudah berakhir. Murid yang sedang mengerjakan tetap bisa menyelesaikannya; pengerjaan baru tidak dibuka lagi. Lihat seperti murid Pindahkan penugasan ke terbitan lain Belum tersimpan. Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini. Muat ulang halaman untuk melihat pilihan yang ada sekarang.",
+        "kalimat_basi": "Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini. Muat ulang halaman untuk melihat pilihan yang ada sekarang.",
+        "teks_sebelum_tanpa_garis": "Langsung ke isi PINTAR Studio Keluar Buka menu Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Aturan Asesmen Bank Soal Tinjauan Integritas Pustaka PINTAR Paket yang disusun PINTAR dan diizinkan untuk sekolah Anda. Bisa disediakan untuk kelas, tidak bisa disunting. Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. 10 Des 2026, 19.09 WIB Lihat seperti murid Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. Izin untuk paket ini sudah berakhir. Murid yang sedang mengerjakan tetap bisa menyelesaikannya; pengerjaan baru tidak dibuka lagi. Lihat seperti murid",
+        "teks_setelah_muat_ulang": "Langsung ke isi PINTAR Studio Keluar Buka menu Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Aturan Asesmen Bank Soal Tinjauan Integritas Pustaka PINTAR Paket yang disusun PINTAR dan diizinkan untuk sekolah Anda. Bisa disediakan untuk kelas, tidak bisa disunting. Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. 10 Des 2026, 19.09 WIB Lihat seperti murid Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. Izin untuk paket ini sudah berakhir. Murid yang sedang mengerjakan tetap bisa menyelesaikannya; pengerjaan baru tidak dibuka lagi. Lihat seperti murid",
+        "setelah_muat_ulang": {
+          "garis_hilang": true,
+          "sisanya_sama": true,
+          "kelas_di_R1": true
+        }
+      },
+      "tab": 0,
+      "url": "/studio/kanonik",
+      "ms": 10453
+    }
+  ],
+  "selesai": "2026-12-10T12:11:50.218Z",
+  "sampai_akhir": true
+}
