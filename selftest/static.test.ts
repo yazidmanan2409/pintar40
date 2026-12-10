@@ -115,6 +115,8 @@ import { e3aDbTests } from "./e3a-db.test";
 import { e3aAppTests } from "./e3a-app.test";
 import { e4b2AppTests } from "./e4b2-app.test";
 import { e3bDbTests } from "./e3b-db.test";
+import { e4cDbTests } from "./e4c-db.test";
+import { e4cAppTests } from "./e4c-app.test";
 import { e4b3AppTests } from "./e4b3-app.test";
 import { t1DbTests } from "./t1-db.test";
 import { arbL134Tests } from "./arb-l134.test";
@@ -2319,6 +2321,8 @@ export const staticTests: SelfTest[] = [
   ...e3aAppTests,
   ...e4b2AppTests,
   ...e3bDbTests,
+  ...e4cDbTests,
+  ...e4cAppTests,
   ...e4b3AppTests,
   ...t1DbTests,
   ...arbL134Tests,

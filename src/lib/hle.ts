@@ -531,6 +531,7 @@ export type HleEvent =
   | "studio.koreksi.galat.cert_review_decision_invalid"
   | "studio.koreksi.galat.cert_review_reason_required"
   | "studio.koreksi.galat.cert_review_result_no_longer_passes"
+  | "studio.koreksi.sertifikat.tidak_lulus"
   | "studio.koreksi.galat.correction_failed"
   | "verifikasi.status.DITINJAU"
   | "verifikasi.status.DITINJAU.arti"
@@ -4666,6 +4667,7 @@ const table: Table = {
   "studio.koreksi.galat.cert_review_reason_required": { default: "Tuliskan alasan keputusan, 10 sampai 300 karakter.", en: "Write the reason for the decision, 10 to 300 characters." },
   // CI-1 S-1 (ruling 97): Daisy's words (CI1-KATA.md, fb6c0958)
   "studio.koreksi.galat.cert_review_result_no_longer_passes": { default: "Sertifikat ini tidak dapat dikonfirmasi berlaku: hasilnya setelah dihitung ulang tidak lagi memenuhi kriteria kelulusan. Keputusan yang tersisa adalah «Cabut». Tidak ada yang diubah.", en: "This certificate can't be confirmed as valid: its recalculated result no longer meets the passing criteria. The decision left is «Revoke». Nothing was changed." },
+  "studio.koreksi.sertifikat.tidak_lulus": { default: "Hasil ini, setelah dihitung ulang, tidak lagi memenuhi kriteria kelulusan, jadi sertifikatnya tidak dapat dikonfirmasi berlaku. Keputusan yang tersisa adalah «Cabut».", en: "This result, recalculated, no longer meets the passing criteria, so its certificate cannot be confirmed as valid. The decision left is «Revoke»." },
   "studio.koreksi.galat.correction_failed": { default: "Koreksi belum tersimpan. Coba lagi.", en: "The correction was not saved. Try again." },
   // C1w on the screens (Daisy, TINJAUAN-A1-C1W: Q5, Q6, §C1·N1, §C1·N2, C1-B1, C1-B2, C1-R1..R5)
   "verifikasi.status.DITINJAU": { default: "Sedang ditinjau", en: "Under review" },
