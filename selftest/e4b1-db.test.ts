@@ -30,6 +30,7 @@ import { spawn, spawnSync, type ChildProcessWithoutNullStreams } from "node:chil
 import { Checks, type SelfTest } from "./lib";
 import { jalankan, G, S, langkah, lakukan, paksa, item, ajukan, simpanKoreksi, tegaskan, db, siapkan, skenario, bersihkan } from "./c1w.test";
 import { psql } from "./bob26.test";
+import { duniaKanonik } from "./e4a-db.test";
 
 const X = item("p1", "Pertanyaan awal nomor 1");
 const lit = (x: string) => `'${x.replace(/'/g, "''")}'`;
@@ -101,6 +102,35 @@ function lari(c: Checks, repoRoot: string, kunci: string, tanaman: Tanam[]): Rec
 const kode = (s: string | undefined): string[] | null => { try { return s?.startsWith("ok:") ? (JSON.parse(s.slice(3)) as string[]) : null; } catch { return null; } };
 const sama = (a: string[] | null, b: string[]) => a !== null && a.length === b.length && a.every((x, i) => x === b[i]);
 
+
+/** Sharon's checklist 7: the receiving school's class (canonical content it cannot read, a correction distributed onward) is refused a second release of
+ * the line by the PRESS, not by the screen; and a read must not answer for a release the class's school neither owns nor holds. */
+function duniaKanonikBaca(tanaman: Tanam[]): string[] {
+  const A = G("kelas"), B = G("kelas_b");
+  return [
+    ...duniaKanonik,
+    ...tanaman.map((t) => tanam(t.fn, t.dari, t.jadi)),
+    baca("k_a", "admin", A, G("rel2")), tekan("k_a_tekan", "admin", A, G("rel2")),
+    baca("k_b", "admin", B, G("rel2")), tekan("k_b_tekan", "admin", B, G("rel2")),
+    baca("k_lain", "lain", A, G("rel2")), baca("k_murid", "m1", A, G("rel2")),
+    // a release the class's school neither owns nor holds (another school's own release): the same empty answer, never its codes
+    paksa(`insert into public.plp_releases (institution_id, course_id, version_label, author_person_id, status, published_at)
+       select i.id, r.course_id, '9.9.9', r.author_person_id, 'PUBLISHED', now()
+         from public.plp_releases r, public.institutions i
+        where r.id = ${G("rel2")} and i.id <> ${G("inst")} and i.id <> r.institution_id limit 1`),
+    `perform set_config('c1.asing', (select x.id::text from public.plp_releases x where x.version_label = '9.9.9' and x.course_id = (select r.course_id from public.plp_releases r where r.id = ${G("rel2")}) limit 1), true);`,
+    baca("k_asing", "admin", A, G("asing")),
+  ];
+}
+const memoKan = new Map<string, Record<string, string>>();
+function lariKan(c: Checks, repoRoot: string, kunci: string, tanaman: Tanam[]): Record<string, string> | null {
+  const ada = memoKan.get(kunci);
+  if (ada) return ada;
+  const m = jalankan(c, repoRoot, duniaKanonikBaca(tanaman));
+  if (m) memoKan.set(kunci, m);
+  return m;
+}
+
 export const e4b1DbTests: SelfTest[] = [
   {
     id: "E4B1-D01",
@@ -166,6 +196,24 @@ export const e4b1DbTests: SelfTest[] = [
       c.expect(terpapar !== null && sama(kode(m.e_baca), ["ASSIGN_EXPOSED_CONTENT"]) && !(kode(terpapar.e_baca) ?? []).includes("ASSIGN_EXPOSED_CONTENT"),
         `plant: the exposure rule dropped from the one rule was not seen (the read answered ${terpapar?.e_baca}, while the insert trigger still refuses the press with ${terpapar?.e_tekan})`);
       return c.verdict("the line check dropped from the one rule, a check that counts only ACTIVE, a read that skips its authorisation, and the exposure rule dropped are each seen");
+    },
+  },
+  {
+    id: "E4B1-D04",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = lariKan(c, repoRoot, "dasar", []);
+      if (!m) return c.verdict("");
+      c.expect(kode(m.k_a)?.[0] === "ASSIGN_LINE_HELD", `the receiving school's class A holds canonical R1 (started): the corrected R2 says LINE_HELD first: ${m.k_a}`);
+      c.expect(m.k_a_tekan === "PR050:ASSIGN_LINE_HELD", `...and the PRESS refuses a distributed line with the same code (the case the screen got wrong): ${m.k_a_tekan}`);
+      c.expect(kode(m.k_b)?.[0] === "ASSIGN_EXISTS" && m.k_b_tekan === "PR050:ASSIGN_EXISTS", `class B already holds R2 (moved by the correction): EXISTS, read and press: ${m.k_b} / ${m.k_b_tekan}`);
+      for (const k of ["k_lain", "k_murid", "k_asing"]) c.expect(m[k] === "ok:[]", `${k}: the same empty answer (another school's admin, a learner, a release the school neither owns nor holds): ${m[k]}`);
+      const garis = lariKan(c, repoRoot, "p_garis", [{ fn: SIAP, dari: "if public.assign_line_held(n.id, r.id) then", jadi: "if false then" }]);
+      c.expect(garis !== null && garis.k_a_tekan !== m.k_a_tekan && garis.k_a_tekan !== "ok:true", `plant: the line check dropped is not seen on the distributed line (the press answered ${garis?.k_a_tekan})`);
+      const lebar = lariKan(c, repoRoot, "p_lebar", [{ fn: BACA, dari: "or (r.institution_id <> n.institution_id and not public.release_is_distributed_to(r.id, n.institution_id))", jadi: "" }]);
+      c.expect(lebar !== null && m.k_asing === "ok:[]" && lebar.k_asing !== "ok:[]", `plant: a read that widens past the class's own school was not seen (it answered ${lebar?.k_asing} for a release the school neither owns nor holds)`);
+      return c.verdict("the receiving school's class is refused a second release of a distributed line by the press, with the read saying the same first; another school's admin, a learner and a release the school neither owns nor holds get the same empty answer; the plants (the line check dropped, a read widened past the school) are each seen");
     },
   },
   ...kunciTes(),

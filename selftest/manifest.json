@@ -8918,6 +8918,12 @@
       "proves": "E4b1 and E4b4, selftest/e4b1-db.test.ts executes against the database over the same world with a definition replaced inside a rolled-back transaction: the line check dropped, a check that counts only ACTIVE, a read that skips its authorisation, and the exposure rule dropped are each seen"
     },
     {
+      "id": "E4B1-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4b1 and E4b4, selftest/e4b1-db.test.ts executes against the database over the receiving school's world (canonical content, a correction distributed onward): the press refuses a second release of a distributed line with ASSIGN_LINE_HELD, the read says the same first, another school's admin, a learner and a release the school neither owns nor holds get the same empty answer, and the plants (the line check dropped, a read widened past the school) are each seen"
+    },
+    {
       "id": "E4B4-C01",
       "runner": "static",
       "requires": ["db"],
