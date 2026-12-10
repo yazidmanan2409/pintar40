@@ -1,0 +1,29 @@
+EVIDENCE PACKAGE · AR-E E4a owner-page check
+Run validity: ACCEPTED
+Product commit: 90911d638f83ab62befef5257c29e8eba455073b (siap.sh --app READY: siap: disk ok (46.9G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131140000); siap: app ok (pid 4881 from /home/user/ard2, stamped 90911d638f83); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-e4a-pemilik-full-en); READY; last migration after load 20270131140000)
+Script commit: e027f07eb1280757a5e048e5c91f6099a997abca
+Run: 2026-12-10T12:36:47.852Z to 2026-12-10T12:46:17.108Z. Chromium, EN.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/e4a: 90911d638f83ab62befef5257c29e8eba455073b at the start (2026-12-10T12:36:49.208Z), 90911d638f83ab62befef5257c29e8eba455073b at the end (2026-12-10T12:46:16.657Z); asked 90911d638f83ab62befef5257c29e8eba455073b: SAME
+Steps: 15 REACHED, 0 STOPPED. Assertions: 21 HIJAU, 0 MERAH (3 file(s) ar-e4a-pemilik.jsonl).
+Visible text: 9 words_* record(s) in langkah.json. Screens: 12 PNG(s).
+Stated limit: the not-started class 9Z on the original release is ARRANGED by the world builder (one guarded update, guard enabled again): after a key correction the product moves every not-started class; the target 'no longer PUBLISHED' is the harness's own hand (the release set to SUPERSEDED), the withdrawal on Pustaka is the product's own call
+Files:
+  ar-e4a-pemilik/standar-en-1280/ar-e4a-pemilik.jsonl
+  ar-e4a-pemilik/standar-en-320/ar-e4a-pemilik.jsonl
+  ar-e4a-pemilik/standar-en-390/ar-e4a-pemilik.jsonl
+  ar-e4a-pemilik/standar-en-1280/langkah.json
+  ar-e4a-pemilik/standar-en-320/langkah.json
+  ar-e4a-pemilik/standar-en-390/langkah.json
+  ar-e4a-pemilik/standar-en-1280/01-own-form.png
+  ar-e4a-pemilik/standar-en-1280/02-own-basi.png
+  ar-e4a-pemilik/standar-en-1280/03-own-basi-muat-ulang.png
+  ar-e4a-pemilik/standar-en-1280/04-rec-aneh.png
+  ar-e4a-pemilik/standar-en-320/01-own-form.png
+  ar-e4a-pemilik/standar-en-320/02-own-basi.png
+  ar-e4a-pemilik/standar-en-320/03-own-basi-muat-ulang.png
+  ar-e4a-pemilik/standar-en-320/04-rec-aneh.png
+  ar-e4a-pemilik/standar-en-390/01-own-form.png
+  ar-e4a-pemilik/standar-en-390/02-own-basi.png
+  ar-e4a-pemilik/standar-en-390/03-own-basi-muat-ulang.png
+  ar-e4a-pemilik/standar-en-390/04-rec-aneh.png

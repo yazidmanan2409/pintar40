@@ -1,0 +1,17 @@
+SAMPAI       ar-e4a-pemilik 1280 OWN-1 the owner school's admin opens its package: the move form for class 9Z
+SAMPAI       ar-e4a-pemilik 1280 OWN-2 crafted addresses on the owner's page (a row not on the page; another school's assignment): no outcome line
+SAMPAI       ar-e4a-pemilik 1280 OWN-3 the stale press on the owner's page, then a reload
+SAMPAI       ar-e4a-pemilik 1280 OWN-4 crafted addresses on the owner's page that now has no form: nothing drawn, not even the heading
+SAMPAI       ar-e4a-pemilik 1280 REC-1 a receiving school whose target was withdrawn: crafted addresses on Pustaka draw nothing, not even the heading
+SAMPAI       ar-e4a-pemilik 390 OWN-1 the owner school's admin opens its package: the move form for class 9Z
+SAMPAI       ar-e4a-pemilik 390 OWN-2 crafted addresses on the owner's page (a row not on the page; another school's assignment): no outcome line
+SAMPAI       ar-e4a-pemilik 390 OWN-3 the stale press on the owner's page, then a reload
+SAMPAI       ar-e4a-pemilik 390 OWN-4 crafted addresses on the owner's page that now has no form: nothing drawn, not even the heading
+SAMPAI       ar-e4a-pemilik 390 REC-1 a receiving school whose target was withdrawn: crafted addresses on Pustaka draw nothing, not even the heading
+SAMPAI       ar-e4a-pemilik 320 OWN-1 the owner school's admin opens its package: the move form for class 9Z
+SAMPAI       ar-e4a-pemilik 320 OWN-2 crafted addresses on the owner's page (a row not on the page; another school's assignment): no outcome line
+SAMPAI       ar-e4a-pemilik 320 OWN-3 the stale press on the owner's page, then a reload
+SAMPAI       ar-e4a-pemilik 320 OWN-4 crafted addresses on the owner's page that now has no form: nothing drawn, not even the heading
+SAMPAI       ar-e4a-pemilik 320 REC-1 a receiving school whose target was withdrawn: crafted addresses on Pustaka draw nothing, not even the heading
+ar-e4a-pemilik: 0 red assertion(s)
+E4a owner check: ACCEPTED

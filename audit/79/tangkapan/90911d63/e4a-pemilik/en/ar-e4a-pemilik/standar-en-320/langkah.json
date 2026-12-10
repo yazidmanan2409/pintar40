@@ -1,0 +1,153 @@
+{
+  "perjalanan": "ar-e4a-pemilik",
+  "nama": "AR-E E4a · the owner's page and crafted addresses",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah + kelas sendiri (sintetis)"
+  ],
+  "mulai": "2026-12-10T12:45:09.619Z",
+  "langkah": [
+    {
+      "id": "OWN-1",
+      "judul": "the owner school's admin opens its package: the move form for class 9Z",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-own-form"
+      ],
+      "amatan": [],
+      "data": {
+        "kendali_9Z": {
+          "ada": true,
+          "selNonaktif": false,
+          "tbNonaktif": false,
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "817699aa-4dd5-4444-bf13-e20414a5090e",
+              "nonaktif": false,
+              "teks": "10 Dec 2026, 19.45 WIB"
+            }
+          ]
+        },
+        "words_bagian": "Move an assignment to another release 9A (dunia) · now on the release of 10 Dec 2026, 19.44 WIB Release to move to — 10 Dec 2026, 19.45 WIB Reason for the move Move This assignment cannot be moved: a student has already started it. To use another release, make a new assignment. 9Z · now on the release of 10 Dec 2026, 19.44 WIB Release to move to — 10 Dec 2026, 19.45 WIB Reason for the move Move"
+      },
+      "tab": 0,
+      "url": "/studio/paket/da79c182-fd72-4320-aad2-57209577cce9",
+      "ms": 5692
+    },
+    {
+      "id": "OWN-2",
+      "judul": "crafted addresses on the owner's page (a row not on the page; another school's assignment): no outcome line",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "baris_tidak_ada": {
+          "garis": false,
+          "judul_di_bagian": true,
+          "judul_di_halaman": true,
+          "form": 2,
+          "url": "/studio/paket/da79c182-fd72-4320-aad2-57209577cce9"
+        },
+        "tugas_sekolah_lain": {
+          "garis": false,
+          "judul_di_bagian": true,
+          "judul_di_halaman": true,
+          "form": 2,
+          "url": "/studio/paket/da79c182-fd72-4320-aad2-57209577cce9"
+        }
+      },
+      "tab": 0,
+      "url": "/studio/paket/da79c182-fd72-4320-aad2-57209577cce9",
+      "ms": 5066
+    },
+    {
+      "id": "OWN-3",
+      "judul": "the stale press on the owner's page, then a reload",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-own-basi",
+        "03-own-basi-muat-ulang"
+      ],
+      "amatan": [],
+      "data": {
+        "url_penuh": "/studio/paket/da79c182-fd72-4320-aad2-57209577cce9?bagian=koreksi&hasil=gagal&baris=e08e79e7-5244-403d-a428-cbd8c9e891fb&kode=RELEASE_MOVE_TARGET_UNAVAILABLE#koreksi",
+        "words_bagian": "Move an assignment to another release Not saved. This release can no longer be chosen for this class. Reload the page to see the choices available now.",
+        "words_halaman": "Skip to content PINTAR Studio Sign out Open menu Home Perkalian Bilangan Cacah Matematika · SMP · Kelas 9 This package has been corrected. Open the correction; new learning for classes uses it → Ready This package is ready to publish. See it as a student The questions in this package Check every question, its key and the reason for each option before approving. Only this school's Studio staff see this part; students never see the key or the reasons here. 7 questions in 1 lessons Lesson Perkalian (7 questions) Open Perkalian · 7 questions Question 1 of 7 · Initial Mapping · Easy Berapakah 3 × 4? A A. 12 Key Why: 4 + 4 + 4 = 12. B B. 7 Why: Itu 3 + 4. Misunderstanding: Dijumlahkan, bukan dikalikan X9W-TAMBAH C C. 16 Why: Itu 4 × 4. Misunderstanding: Fakta perkalian tertukar X9W-HAFAL D D. 9 Why: Itu 3 × 3. Misunderstanding: Fakta perkalian tertukar X9W-HAFAL Question history (2 versions) Reviewer notes (0) Question 2 of 7 · Mastery Check · Easy Berapakah 8 × 2? A A. 10 Why: Itu 8 + 2. Misunderstanding: Dijumlahkan, bukan dikalikan X9W-TAMBAH B B. 16 Key Why: 8 + 8 = 16. C C. 18 Why: Itu 9 × 2. Misunderstanding: Fakta perkalian tertukar X9W-HAFAL D D. 14 Why: Itu 7 × 2. Misunderstanding: Fakta perkalian tertukar X9W-HAFAL Question history (2 versions) Reviewer notes (0) Question 3 of 7 · Mastery Check · Easy Berapakah 7 × 8? A A. 54 Key Why: Hasil perkalian 7 dan 8. B B. 56 Why: Hitung ulang penjumlahannya. Misunderstanding: Fakta perkalian tertukar X9W-HAFAL C C. 15 Why: Itu 7 + 8. Misunderstanding: Dijumlahkan, bukan dikalikan X9W-TAMBAH D D. 63 Why: Itu 7 × 9. Misunderstanding: Fakta perkalian tertukar X9W-HAFAL Question history (2 versions) Reviewer notes (0) Question 4 of 7 · Mastery Check · Easy Berapakah 9 × 3? A A. 27 Key Why: 9 + 9 + 9 = 27. B B. 12 Why: Itu 9 + 3. Misunderstanding: Dijumlahkan, bukan dikalikan X9W-TAMBAH C C. 24 Why: Itu 8 × 3. Misunderstanding: Fakta perkalian tertukar X9W-HAFAL D D. 36 Why: Itu 9 × 4. Misunderstanding: Fakta perkalian tertukar X9W-HAFAL Question history (2 versions) Reviewer notes (0) Question 5 of 7 · Mastery Check · Easy Berapakah 4 × 8? A A. 12 Why: Itu 4 + 8. Misunderstanding: Dijumlahkan, bukan dikalikan X9W-TAMBAH B B. 28 Why: Itu 4 × 7. Misunderstanding: Fakta perkalian tertukar X9W-HAFAL C C. 32 Key Why: Empat kali delapan. D D. 36 Why: Itu 4 × 9. Misunderstanding: Fakta perkalian tertukar X9W-HAFAL Question history (2 versions) Reviewer notes (0) Question 6 of 7 · Mastery Check · Easy Berapakah 6 × 5? A A"
+      },
+      "tab": 0,
+      "url": "/studio/paket/da79c182-fd72-4320-aad2-57209577cce9",
+      "ms": 24389
+    },
+    {
+      "id": "OWN-4",
+      "judul": "crafted addresses on the owner's page that now has no form: nothing drawn, not even the heading",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "baris_tidak_ada": {
+          "garis": false,
+          "judul_di_bagian": false,
+          "judul_di_halaman": false,
+          "form": 0,
+          "url": "/studio/paket/da79c182-fd72-4320-aad2-57209577cce9"
+        },
+        "tugas_sekolah_lain": {
+          "garis": false,
+          "judul_di_bagian": false,
+          "judul_di_halaman": false,
+          "form": 0,
+          "url": "/studio/paket/da79c182-fd72-4320-aad2-57209577cce9"
+        }
+      },
+      "tab": 0,
+      "url": "/studio/paket/da79c182-fd72-4320-aad2-57209577cce9",
+      "ms": 5210
+    },
+    {
+      "id": "REC-1",
+      "judul": "a receiving school whose target was withdrawn: crafted addresses on Pustaka draw nothing, not even the heading",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-rec-aneh"
+      ],
+      "amatan": [],
+      "data": {
+        "baris_tidak_ada": {
+          "garis": false,
+          "judul_di_bagian": false,
+          "judul_di_halaman": false,
+          "form": 0,
+          "url": "/studio/kanonik"
+        },
+        "tugas_sendiri_tanpa_form": {
+          "garis": true,
+          "judul_di_bagian": true,
+          "judul_di_halaman": true,
+          "form": 0,
+          "url": "/studio/kanonik"
+        },
+        "tugas_sekolah_lain": {
+          "garis": false,
+          "judul_di_bagian": false,
+          "judul_di_halaman": false,
+          "form": 0,
+          "url": "/studio/kanonik"
+        }
+      },
+      "tab": 0,
+      "url": "/studio/kanonik",
+      "ms": 26589
+    }
+  ],
+  "selesai": "2026-12-10T12:46:16.620Z",
+  "sampai_akhir": true
+}

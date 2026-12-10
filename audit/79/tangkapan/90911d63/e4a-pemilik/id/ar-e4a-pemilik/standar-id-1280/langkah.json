@@ -1,0 +1,153 @@
+{
+  "perjalanan": "ar-e4a-pemilik",
+  "nama": "AR-E E4a · the owner's page and crafted addresses",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah + kelas sendiri (sintetis)"
+  ],
+  "mulai": "2026-12-10T12:29:19.886Z",
+  "langkah": [
+    {
+      "id": "OWN-1",
+      "judul": "the owner school's admin opens its package: the move form for class 9Z",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-own-form"
+      ],
+      "amatan": [],
+      "data": {
+        "kendali_9Z": {
+          "ada": true,
+          "selNonaktif": false,
+          "tbNonaktif": false,
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "124365fa-a986-4377-848c-f5670e60b5a8",
+              "nonaktif": false,
+              "teks": "10 Des 2026, 19.29 WIB"
+            }
+          ]
+        },
+        "words_bagian": "Pindahkan penugasan ke terbitan lain 9A (dunia) · sekarang di terbitan 10 Des 2026, 19.28 WIB Terbitan tujuan — 10 Des 2026, 19.29 WIB Alasan pemindahan Pindahkan Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru. 9Z · sekarang di terbitan 10 Des 2026, 19.28 WIB Terbitan tujuan — 10 Des 2026, 19.29 WIB Alasan pemindahan Pindahkan"
+      },
+      "tab": 0,
+      "url": "/studio/paket/42146594-06f0-48dd-913b-ee2f03653f73",
+      "ms": 6820
+    },
+    {
+      "id": "OWN-2",
+      "judul": "crafted addresses on the owner's page (a row not on the page; another school's assignment): no outcome line",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "baris_tidak_ada": {
+          "garis": false,
+          "judul_di_bagian": true,
+          "judul_di_halaman": true,
+          "form": 2,
+          "url": "/studio/paket/42146594-06f0-48dd-913b-ee2f03653f73"
+        },
+        "tugas_sekolah_lain": {
+          "garis": false,
+          "judul_di_bagian": true,
+          "judul_di_halaman": true,
+          "form": 2,
+          "url": "/studio/paket/42146594-06f0-48dd-913b-ee2f03653f73"
+        }
+      },
+      "tab": 0,
+      "url": "/studio/paket/42146594-06f0-48dd-913b-ee2f03653f73",
+      "ms": 5120
+    },
+    {
+      "id": "OWN-3",
+      "judul": "the stale press on the owner's page, then a reload",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-own-basi",
+        "03-own-basi-muat-ulang"
+      ],
+      "amatan": [],
+      "data": {
+        "url_penuh": "/studio/paket/42146594-06f0-48dd-913b-ee2f03653f73?bagian=koreksi&hasil=gagal&baris=2ca162e3-b850-4a11-8b80-c02ff725bcfe&kode=RELEASE_MOVE_TARGET_UNAVAILABLE#koreksi",
+        "words_bagian": "Pindahkan penugasan ke terbitan lain Belum tersimpan. Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini. Muat ulang halaman untuk melihat pilihan yang ada sekarang.",
+        "words_halaman": "Langsung ke isi PINTAR Ciutkan navigasi PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Konfigurasi Pendataan Aktivasi akun Studio Laporkan masalah ID EN Masuk sebagai Yohana Simanjuntak Keluar Studio Perkalian Bilangan Cacah Matematika · SMP · Kelas 9 Paket ini sudah diperbaiki. Buka perbaikannya; materi baru untuk kelas memakai perbaikan itu → Siap Paket ini siap diterbitkan. Lihat seperti murid Soal dalam paket ini Periksa setiap soal, kunci jawabannya, dan alasan setiap pilihan sebelum menyetujui. Hanya staf Studio sekolah ini yang melihat bagian ini; murid tidak pernah melihat kunci atau alasannya di sini. 7 soal dalam 1 pelajaran Pelajaran Perkalian (7 soal) Buka Perkalian · 7 soal Soal 1 dari 7 · Pemetaan Awal · Mudah Berapakah 3 × 4? A A. 12 Kunci Alasan: 4 + 4 + 4 = 12. B B. 7 Alasan: Itu 3 + 4. Pemahaman keliru: Dijumlahkan, bukan dikalikan X9W-TAMBAH C C. 16 Alasan: Itu 4 × 4. Pemahaman keliru: Fakta perkalian tertukar X9W-HAFAL D D. 9 Alasan: Itu 3 × 3. Pemahaman keliru: Fakta perkalian tertukar X9W-HAFAL Riwayat soal (2 versi) Catatan peninjau (0) Soal 2 dari 7 · Uji Penguasaan · Mudah Berapakah 6 × 5? A A. 11 Alasan: Itu 6 + 5. Pemahaman keliru: Dijumlahkan, bukan dikalikan X9W-TAMBAH B B. 30 Kunci Alasan: Enam kali lima. C C. 35 Alasan: Itu 7 × 5. Pemahaman keliru: Fakta perkalian tertukar X9W-HAFAL D D. 25 Alasan: Itu 5 × 5. Pemahaman keliru: Fakta perkalian tertukar X9W-HAFAL Riwayat soal (2 versi) Catatan peninjau (0) Soal 3 dari 7 · Uji Penguasaan · Mudah Berapakah 5 × 7? A A. 35 Kunci Alasan: Lima kali tujuh. B B. 12 Alasan: Itu 5 + 7. Pemahaman keliru: Dijumlahkan, bukan dikalikan X9W-TAMBAH C C. 30 Alasan: Itu 5 × 6. Pemahaman keliru: Fakta perkalian tertukar X9W-HAFAL D D. 40 Alasan: Itu 5 × 8. Pemahaman keliru: Fakta perkalian tertukar X9W-HAFAL Riwayat soal (2 versi) Catatan peninjau (0) Soal 4 dari 7 · Uji Penguasaan · Mudah Berapakah 9 × 3? A A. 27 Kunci Alasan: 9 + 9 + 9 = 27. B B. 12 Alasan: Itu 9 + 3. Pemahaman keliru: Dijumlahkan, bukan dikalikan X9W-TAMBAH C C. 24 Alasan: Itu 8 × 3. Pemahaman keliru: Fakta perkalian tertukar X9W-HAFAL D D. 36 Alasan: Itu 9 × 4. Pemahaman keliru: Fakta perkalian tertukar X9W-HAFAL Riwayat soal (2 versi) Catatan peninjau (0) Soal 5 dari 7 · Uji Penguasaan · Mudah Berapakah 4 × 8? A A. 12 Alasan: Itu 4 + 8. Pemahaman keliru: Dijumlahkan, bukan dikalikan X9W-TAMBAH B B. 28 Alasan: Itu 4 × 7. Pemahaman keliru: Fakta perkalian tertukar X9W-HAFAL C C. 32 Kunci Alasan: Empat kali dela"
+      },
+      "tab": 0,
+      "url": "/studio/paket/42146594-06f0-48dd-913b-ee2f03653f73",
+      "ms": 25395
+    },
+    {
+      "id": "OWN-4",
+      "judul": "crafted addresses on the owner's page that now has no form: nothing drawn, not even the heading",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {
+        "baris_tidak_ada": {
+          "garis": false,
+          "judul_di_bagian": false,
+          "judul_di_halaman": false,
+          "form": 0,
+          "url": "/studio/paket/42146594-06f0-48dd-913b-ee2f03653f73"
+        },
+        "tugas_sekolah_lain": {
+          "garis": false,
+          "judul_di_bagian": false,
+          "judul_di_halaman": false,
+          "form": 0,
+          "url": "/studio/paket/42146594-06f0-48dd-913b-ee2f03653f73"
+        }
+      },
+      "tab": 0,
+      "url": "/studio/paket/42146594-06f0-48dd-913b-ee2f03653f73",
+      "ms": 5051
+    },
+    {
+      "id": "REC-1",
+      "judul": "a receiving school whose target was withdrawn: crafted addresses on Pustaka draw nothing, not even the heading",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-rec-aneh"
+      ],
+      "amatan": [],
+      "data": {
+        "baris_tidak_ada": {
+          "garis": false,
+          "judul_di_bagian": false,
+          "judul_di_halaman": false,
+          "form": 0,
+          "url": "/studio/kanonik"
+        },
+        "tugas_sendiri_tanpa_form": {
+          "garis": true,
+          "judul_di_bagian": true,
+          "judul_di_halaman": true,
+          "form": 0,
+          "url": "/studio/kanonik"
+        },
+        "tugas_sekolah_lain": {
+          "garis": false,
+          "judul_di_bagian": false,
+          "judul_di_halaman": false,
+          "form": 0,
+          "url": "/studio/kanonik"
+        }
+      },
+      "tab": 0,
+      "url": "/studio/kanonik",
+      "ms": 28325
+    }
+  ],
+  "selesai": "2026-12-10T12:30:30.651Z",
+  "sampai_akhir": true
+}
