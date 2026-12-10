@@ -36,3 +36,10 @@ The merged E2a carries the regression: **E2A-D04** («nobody, with both CAN_DRAF
 - Staging workflow 48457063085: `completed / success`, attempt 1.
 - Staging AFTER (read-only, Bob, 02:51Z): 330 applied, latest `20270131130000`. `tinjauan_sertifikat_antrean(p_institution uuid)` execute: authenticated TRUE, service_role TRUE, anon FALSE, PUBLIC FALSE, identical to BEFORE. Definition carries `hasil_masih_lulus` and asks `sertifikat_hasil_lulus`.
 - Main ci 48457063088 on `ddd7f029`: `completed / success`, 19/19 jobs, updated 03:12:52Z. The selftest contract job ran 02:49Z to 03:12Z.
+
+## E4b3 frozen at 8674da32 (read 04:00Z): content still MET, FINAL waits
+
+- Head 8674da32 on base main ddd7f029, 0 behind. 7 files, 99 insertions, 7 deletions; no migration, no protected path.
+- The retro.test.ts +1 line is exactly the declared R2-KOSONG-01 exception for `mengajar.cepat.bab.kosong.jalan` (the second line under a Kosong), the one I accepted.
+- `soalUjiCepat` is the only changed signature; its one caller (the Uji Cepat page) and the t2 source pin (`ajar.soalUjiCepat(id, pilihBab)`) both still match. A failed read now says «gagal», never an empty list.
+- Open for FINAL: ci 48467801001 and journeys 48468187092 concluded on the exact sha (journeys evidence is the job log RELEASE_SHA, since the run shows main's sha), Daisy's PASS on the two keys, Z-UX's walk with the injected read failure under my two conditions.

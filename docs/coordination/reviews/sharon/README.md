@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-10 04:00Z | E4b3 freeze check | content MET on 8674da32; retro +1 line is the declared exception; FINAL waits on ci, journeys, Daisy, Z-UX | [E4C-E4B3-E2B-REVIEW.md](E4C-E4B3-E2B-REVIEW.md) |
 | 2026-12-10 03:20Z | E4c S8 | CLOSED ON STAGING at merge ddd7f029; staging workflow 48457063085 success; AFTER matches; main ci 48457063088 success 19/19 | [E4C-E4B3-E2B-REVIEW.md](E4C-E4B3-E2B-REVIEW.md) |
 | E4c #71 frozen 7f7d0b57 (the certificate review says before pressing that the result no longer passes) | **FINAL 02:08Z** (ci 48448413904 success 19/19 with E4C-D01 and A01 PASS, journeys 48448996285 on 7f7d0b57, Z-UX 21/21 per language); migration: S8 after staging AFTER, workflow and main ci | (this commit) | E4C-E4B3-E2B-REVIEW.md |
 | E4b2 #70 frozen 98686c51 (Uji Cepat says the missing pass mark before pressing; page-only) | **FINAL 23:30Z** (ci 48422881983 attempt 2 success 19/19 after a runner stall in checkout, journeys 48423619890 on 98686c51, Z-UX walk 30/30 per language); no migration, no S8 | (this commit) | E4B2-REVIEW-6de9fc09.md |
