@@ -19,8 +19,8 @@ const baca = (root: string, p: string) => { try { return readFileSync(join(root,
 
 const KUNCI: Record<string, [string, string]> = {
   "mengajar.cepat.bab.kosong.jalan": [
-    "Bab muncul di sini setelah Anda menyediakannya untuk kelas ini di «Siapkan».",
-    "A chapter appears here once you have made it available to this class in «Prepare».",
+    "Bab muncul di sini bila sudah disediakan untuk kelas ini di «Siapkan» dan isinya masih tersedia bagi sekolah Anda. Jika bab yang tadinya ada tidak muncul lagi, tanyakan kepada admin sekolah Anda.",
+    "A chapter appears here when it has been made available to this class in «Prepare» and its content is still available to your school. If a chapter that was here no longer appears, ask your school admin.",
   ],
   "mengajar.cepat.soal.gagal": [
     "Daftar soal belum bisa dimuat. Muat ulang halaman, lalu coba lagi.",

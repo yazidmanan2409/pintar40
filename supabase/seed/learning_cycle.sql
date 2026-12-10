@@ -420,7 +420,7 @@ do $$
 declare
   inst uuid; course uuid; modul uuid; rel uuid; def_pre uuid; def_post uuid;
   la uuid; aa_pre uuid; aa_post uuid; period uuid; cls uuid;
-  p_guru uuid; p_hod uuid; p_admin uuid; u_hod uuid; u_admin uuid;
+  p_guru uuid; p_hod uuid; p_admin uuid; u_hod uuid; u_admin uuid; u_guru uuid;
   v_status text; v_blockers jsonb; v_findings int; v_mcq int; t text;
 begin
   if current_setting('app.seed_intent', true) is distinct from 'synthetic' then
@@ -431,7 +431,7 @@ begin
   select id into modul from public.modules where course_id = course and ordinal = 1;
   select id into period from public.academic_periods where institution_id = inst order by starts_on limit 1;
   select id into cls from public.org_nodes where institution_id = inst and kind='CLASS' order by created_at limit 1;
-  select a.person_id into p_guru from public.accounts a join auth.users u on u.id=a.auth_user_id
+  select a.person_id, u.id into p_guru, u_guru from public.accounts a join auth.users u on u.id=a.auth_user_id
    where u.email='siklus-guru@synthetic.pintar.test';
   select a.person_id, u.id into p_hod, u_hod from public.accounts a join auth.users u on u.id=a.auth_user_id
    where u.email='siklus-kaprodi@synthetic.pintar.test';
@@ -466,6 +466,13 @@ begin
       (select id from public.lessons where module_id = modul);
     update public.assessment_definitions set status = t::public.content_status where module_id = modul;
   end loop;
+  -- E2a: the database holds the content check; the author runs it, as the screen does, before the approval
+  perform set_config('request.jwt.claims', json_build_object('sub', u_guru, 'role','authenticated')::text, true);
+  perform set_config('request.jwt.claim.sub', u_guru::text, true);
+  perform public.validate_course_content(course);
+  perform public.run_mcq_quality(course);
+  perform set_config('request.jwt.claims', '', true);
+  perform set_config('request.jwt.claim.sub', '', true);
   -- Approve AS the Head of Department. From 0057 an approval is a capability
   -- act performed by the reviewer of record, not a field two statements can
   -- fill in on their behalf, so the fixture names its reviewer by acting as one.

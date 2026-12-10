@@ -2088,6 +2088,15 @@ export type HleEvent =
   | "studio.konten.kode.content_author_unknown"
   | "studio.konten.kode.content_reviewer_is_author"
   | "studio.konten.kode.content_check_errors" | "studio.konten.kode.content_rationale_owed"
+  | "studio.konten.kode.content_check_not_run"
+  | "studio.konten.kode.content_mark_stale"
+  | "studio.konten.kode.content_approve_check_errors"
+  | "studio.konten.kode.content_seal_check_errors"
+  | "studio.konten.kode.content_publish_check_errors"
+  | "studio.langkah.periksa.keadaan.berlaku"
+  | "studio.langkah.periksa.keadaan.basi"
+  | "studio.langkah.periksa.keadaan.belum"
+  | "studio.langkah.setujui.pemeriksaan"
   | "studio.konten.kode.content_reviewer_not_caller"
   | "studio.konten.kode.content_seal_not_allowed"
   | "studio.konten.kode.content_publish_not_allowed"
@@ -6829,6 +6838,15 @@ const table: Table = {
   "studio.konten.kode.content_check_errors": { default: "Pemeriksaan isi sudah dijalankan dan menemukan hal yang wajib diperbaiki, jadi paket belum ditandai lolos. Lihat Temuan di bawah: perbaiki yang wajib diperbaiki, lalu tandai lolos pemeriksaan lagi.", en: "The content check has run and found things that must be fixed, so the package is not marked as passed yet. See Findings below: fix what must be fixed, then mark the check as passed again." },
   // F1-R1b, engineer's draft for Daisy (§6 line 2's consequence): the step is held until the explanations are written
   "studio.konten.kode.content_rationale_owed": { default: "Kunci salah satu soal di paket ini sudah diperbaiki, tetapi alasan pilihannya belum ditulis lagi. Tuliskan alasan untuk setiap pilihan yang bertanda «Alasan pilihan … ditarik», lalu lanjutkan langkah ini.", en: "The key of a question in this package was corrected, but its options' explanations have not been written again. Write an explanation for each option marked «The explanation for option … was withdrawn», then take this step again." },
+  "studio.konten.kode.content_check_not_run": { default: "Pemeriksaan isi belum dijalankan pada isi paket yang sekarang, jadi paket belum dapat ditandai lolos. Jalankan «Periksa isi sekarang» di bagian Temuan, lalu tandai lolos pemeriksaan.", en: "The content check has not been run on the package as it is now, so it cannot be marked as passed. Run «Check the content now» in the Findings section, then mark the check as passed." },
+  "studio.konten.kode.content_mark_stale": { default: "Isi paket berubah sesudah ditandai lolos, jadi tandanya tidak berlaku lagi. Minta penyusun memeriksa isinya lagi, lalu ulangi langkah ini.", en: "The package changed after it was marked as passed, so the mark no longer holds. Ask the author to check the content again, then repeat this step." },
+  "studio.konten.kode.content_approve_check_errors": { default: "Pemeriksaan isi dijalankan lagi saat Anda menyetujui dan menemukan hal yang wajib diperbaiki, jadi isi belum dapat disetujui. Penyusun perlu memperbaikinya (lihat Temuan), lalu memeriksa isinya lagi.", en: "The content check was run again when you approved and found things that must be fixed, so the content cannot be approved yet. The author needs to fix them (see Findings), then check the content again." },
+  "studio.konten.kode.content_seal_check_errors": { default: "Pemeriksaan isi dijalankan lagi saat terbitan dikunci dan menemukan hal yang wajib diperbaiki, jadi terbitan belum dapat dikunci. Lihat Temuan.", en: "The content check was run again when the release was locked and found things that must be fixed, so the release cannot be locked yet. See Findings." },
+  "studio.konten.kode.content_publish_check_errors": { default: "Pemeriksaan isi dijalankan lagi sebelum terbit dan menemukan hal yang wajib diperbaiki, jadi paket belum dapat diterbitkan. Lihat Temuan.", en: "The content check was run again before publishing and found things that must be fixed, so the package cannot be published yet. See Findings." },
+  "studio.langkah.periksa.keadaan.berlaku": { default: "Lolos pemeriksaan pada isi paket yang sekarang.", en: "Passed the check on the package as it is now." },
+  "studio.langkah.periksa.keadaan.basi": { default: "Tanda lolos tidak berlaku lagi: isi berubah sesudah diperiksa. Periksa lagi.", en: "The pass mark no longer holds: the content changed after it was checked. Check it again." },
+  "studio.langkah.periksa.keadaan.belum": { default: "Belum diperiksa pada isi paket yang sekarang.", en: "Not checked on the package as it is now." },
+  "studio.langkah.setujui.pemeriksaan": { default: "PINTAR menjalankan pemeriksaan isi sekali lagi saat Anda menyetujui. Tanda lolos dari penyusun tidak menggantikannya.", en: "PINTAR runs the content check once more when you approve. The author's pass mark does not replace it." },
   "studio.konten.kode.content_reviewer_not_caller": { default: "Persetujuan hanya dapat dicatat atas nama Anda sendiri, bukan atas nama orang lain.", en: "An approval can only be recorded in your own name, not in someone else\u2019s." },
   "studio.konten.kode.content_seal_not_allowed": { default: "Mengunci terbitan bukan wewenang Anda di sekolah ini. Minta orang yang disebut di langkah Kunci terbitan.", en: "Locking the release is not yours to do in this school. Ask someone named at the Lock the release step." },
   "studio.konten.kode.content_publish_not_allowed": { default: "Menerbitkan bukan wewenang Anda di sekolah ini. Minta orang yang disebut di langkah Terbitkan.", en: "Publishing is not yours to do in this school. Ask someone named at the Publish step." },
@@ -8332,7 +8350,7 @@ const table: Table = {
   "mengajar.cepat.bab": { default: "Bab", en: "Chapter" },
   "mengajar.cepat.bab.arti": { default: "Soal diambil dari terbitan yang sudah diterbitkan sekolah untuk bab ini.", en: "Items come from the release the school has published for this chapter." },
   "mengajar.cepat.bab.kosong": { default: "Belum ada bab yang disediakan untuk kelas ini, jadi belum ada soal yang bisa diambil.", en: "No chapter has been made available to this class yet, so there are no items to draw from." },
-  "mengajar.cepat.bab.kosong.jalan": { default: "Bab muncul di sini setelah Anda menyediakannya untuk kelas ini di «Siapkan».", en: "A chapter appears here once you have made it available to this class in «Prepare»." },
+  "mengajar.cepat.bab.kosong.jalan": { default: "Bab muncul di sini bila sudah disediakan untuk kelas ini di «Siapkan» dan isinya masih tersedia bagi sekolah Anda. Jika bab yang tadinya ada tidak muncul lagi, tanyakan kepada admin sekolah Anda.", en: "A chapter appears here when it has been made available to this class in «Prepare» and its content is still available to your school. If a chapter that was here no longer appears, ask your school admin." },
   "mengajar.cepat.soal.gagal": { default: "Daftar soal belum bisa dimuat. Muat ulang halaman, lalu coba lagi.", en: "The list of questions could not be loaded. Reload the page and try again." },
   "mengajar.cepat.jumlah": { default: "Jumlah soal", en: "Number of items" },
   // DAISY-26 (UX-32): the range as the teacher's choice, «Antara 3 dan 20 soal.», not the machinery behind it

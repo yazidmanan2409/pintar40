@@ -202,6 +202,9 @@ export const KODE_KONTEN = [
   // Daisy F8 (8 Nov; UX-01): «Tandai lolos pemeriksaan» runs the content check first, and an ERROR it finds holds the
   // step: an ERROR is repaired, never acknowledged away (acknowledge_finding)
   "CONTENT_CHECK_ERRORS",
+  // E2a: the database holds the check at the mark, the approval, the seal and the publication (20270131120000)
+  "CONTENT_CHECK_NOT_RUN", "CONTENT_MARK_STALE",
+  "CONTENT_APPROVE_CHECK_ERRORS", "CONTENT_SEAL_CHECK_ERRORS", "CONTENT_PUBLISH_CHECK_ERRORS",
   // F1-R1b (§3 point 5): a question whose key was corrected moves on once each option has its rationale again
   "CONTENT_RATIONALE_OWED",
 ] as const;
@@ -405,6 +408,13 @@ export function kodeGalat(e: GalatDb): KodeGalat {
 const POLA_KONTEN: ReadonlyArray<readonly [RegExp, KodeKonten]> = [
   [/^content rows are created at INGESTED/, "CONTENT_CREATED_NOT_INGESTED"],
   [/^illegal content transition /, "CONTENT_TRANSITION_INVALID"],
+  // E2a (content_check_assert, 20270131120000): the database's own check at each step
+  [/^the content check has not been run on the package as it is now/, "CONTENT_CHECK_NOT_RUN"],
+  [/^the package changed after its content check/, "CONTENT_MARK_STALE"],
+  [/^the content check found errors that must be fixed/, "CONTENT_CHECK_ERRORS"],
+  [/^the content check, run again at approval, found errors/, "CONTENT_APPROVE_CHECK_ERRORS"],
+  [/^the content check, run again when the release is sealed, found errors/, "CONTENT_SEAL_CHECK_ERRORS"],
+  [/^the content check, run again before publishing, found errors/, "CONTENT_PUBLISH_CHECK_ERRORS"],
   [/^approving content requires CAN_REVIEW/, "CONTENT_REVIEW_NOT_ALLOWED"],
   [/^APPROVED requires a reviewer/, "CONTENT_REVIEWER_REQUIRED"],
   [/^APPROVED requires a known author/, "CONTENT_AUTHOR_UNKNOWN"],
