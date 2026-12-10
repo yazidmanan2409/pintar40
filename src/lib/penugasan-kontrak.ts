@@ -29,6 +29,8 @@ export const KODE_PENUGASAN_DB = [
   "ASSIGN_RELEASE_NOT_PUBLISHED",
   "ASSIGN_WINDOW_INVALID",
   "ASSIGN_EXISTS",
+  // E4b4: the class holds another release of the same line (assign_line_held, asked by assign_release_blockers)
+  "ASSIGN_LINE_HELD",
   "ASSIGN_PRE_TEST_MISSING",
   "ASSIGN_POST_TEST_MISSING",
   "ASSIGN_PRE_TEST_TOO_SHORT",

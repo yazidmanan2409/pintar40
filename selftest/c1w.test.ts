@@ -48,11 +48,11 @@ const MIGRASI_B = "supabase/migrations/20270115110000_a_wrong_key_is_corrected_b
 const MIGRASI_CI1 = "supabase/migrations/20270125100000_a_now_failing_result_is_never_confirmed_or_read_valid.sql";
 const ALASAN = "uji C1w: kunci jawaban soal ini keliru";
 
-function db(): string {
+export function db(): string {
   return process.env.SUPABASE_DB_URL!;
 }
 
-function siapkan(repoRoot: string): string | null {
+export function siapkan(repoRoot: string): string | null {
   for (const f of ["fable01.sql", "fable02.sql", "fable03.sql", "fable04.sql", "fable05.sql", "fable06.sql", "fable09.sql", "fable11.sql", "fable12.sql", "fable13.sql"]) {
     const r = spawnSync("psql", ["-v", "ON_ERROR_STOP=1", "-q", "-1", "-f", join(repoRoot, "selftest", "db", f), db()], { encoding: "utf8" });
     if (r.status !== 0) return `selftest/db/${f} could not be loaded: ${(r.stderr || "").trim().split("\n").find((l) => /ERROR/.test(l)) ?? ""}`;
@@ -77,7 +77,7 @@ const soal = (stem: string, kunci: string, n = 2, kosong = "") =>
   `pg_temp.c1_soal_json('${stem}', '${kunci}', ${n}, '${kosong}')`;
 export const item = (course: string, stem: string) => `pg_temp.c1_item(${G(course)}, '${stem}')`;
 
-function skenario(badan: string[]): string {
+export function skenario(badan: string[]): string {
   return `
 begin;
 create function pg_temp.c1(p_uid uuid, p_sql text)

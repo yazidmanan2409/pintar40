@@ -40,11 +40,15 @@ export const penugasanTests: SelfTest[] = [
       // passes through. The code is read from the guard's own source, so a renamed or removed code fails here
       const paparan = readFileSync(join(root, "supabase", "migrations", "20261228100000_exposed_questions_never_give_a_real_verdict.sql"), "utf8");
       const dariPaparan = /create or replace function public\.refuse_exposed_assignment[\s\S]*?errcode = 'PR050', detail = '(ASSIGN_[A-Z_]+)'/.exec(paparan)?.[1];
-      const semuaDb = [...dariDb, ...(dariSegel ? [dariSegel] : []), ...(dariBatas ? [dariBatas] : []), ...(dariPaparan ? [dariPaparan] : [])].sort();
+      // RESTATED FOR E4b4 (a new requirement, 20270131150000): one more, raised by assign_release through the ONE rule it asks (assign_release_blockers). The code is
+      // read from that rule's own source, so a renamed or removed code fails here; assign_refuse learns its message in the same migration
+      const garisSql = readFileSync(join(root, "supabase", "migrations", "20270131150000_a_class_is_told_why_a_release_cannot_be_made_available_before_it_is_pressed.sql"), "utf8");
+      const dariGaris = /create or replace function public\.assign_release_blockers[\s\S]*?'(ASSIGN_LINE_HELD)'::text/.exec(garisSql)?.[1];
+      const semuaDb = [...dariDb, ...(dariSegel ? [dariSegel] : []), ...(dariBatas ? [dariBatas] : []), ...(dariPaparan ? [dariPaparan] : []), ...(dariGaris ? [dariGaris] : [])].sort();
       c.expect(JSON.stringify(semuaDb) === JSON.stringify([...KODE_PENUGASAN_DB].sort()),
         `assign_refuse and the assignment's seal know ${semuaDb.join(",")} and the contract names ${KODE_PENUGASAN_DB.join(",")}`);
       const assign = /create function public\.assign_release[\s\S]*?end \$\$;/.exec(sql)?.[0] ?? "";
-      for (const k of KODE_PENUGASAN_DB.filter((x) => x !== dariSegel && x !== dariBatas && x !== dariPaparan)) {
+      for (const k of KODE_PENUGASAN_DB.filter((x) => x !== dariSegel && x !== dariBatas && x !== dariPaparan && x !== dariGaris)) {
         c.expect(assign.includes(`assign_refuse('${k}')`), `the contract names ${k} and assign_release never raises it`);
       }
       c.expect(/assign_refuse\('CYCLE_NOT_ASSIGNED'\)/.test(

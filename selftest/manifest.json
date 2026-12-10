@@ -8900,6 +8900,41 @@
       "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: no local stack (a siap.sh that says INFRA): every [db] row is NOT RUN, the stack-free row still runs and passes, and the run is VOID, exit 3, never `preflight: PASS (not run: …)` with exit 0"
     },
     {
+      "id": "E4B1-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4b1 and E4b4 (migration 20270131150000), red first, selftest/e4b1-db.test.ts executes against the database over C1W product calls, rolled back: the page's read assign_readiness says what assign_release says, state by state: a second release of the line (ASSIGN_LINE_HELD), the same release (ASSIGN_EXISTS), a release not published (the press raises the first code), a clean class, another line, an ENDED and a DRAFT assignment, an exposed lesson in a real school"
+    },
+    {
+      "id": "E4B1-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4b1 and E4b4, selftest/e4b1-db.test.ts executes against the database and the schema's grants: another school's administrator, a learner, a missing class and a missing release get the same empty answer; the read to authenticated alone and registered; the one rule and its helper reach no client role; the press asks the one rule and takes the lock, with no second copy of its checks"
+    },
+    {
+      "id": "E4B1-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4b1 and E4b4, selftest/e4b1-db.test.ts executes against the database over the same world with a definition replaced inside a rolled-back transaction: the line check dropped, a check that counts only ACTIVE, a read that skips its authorisation, and the exposure rule dropped are each seen"
+    },
+    {
+      "id": "E4B4-C01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4b4, selftest/e4b1-db.test.ts executes against the database on two real connections with a committed world removed again: the second assignment of a release of one line to one class waits (an advisory lock not granted, read in pg_locks, no sleep), is refused ASSIGN_LINE_HELD after the first commits and succeeds after it rolls back; a different line and a different class are not blocked"
+    },
+    {
+      "id": "E4B4-C02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4b4, selftest/e4b1-db.test.ts executes against the database on two real connections: the plant that removes the lock from assign_release is seen (the second connection does not wait and the class ends holding two live releases of one line), and the function is restored to its own definition"
+    },
+    {
+      "id": "E4B1-A01",
+      "runner": "static",
+      "proves": "E4b1 and E4b4, red first, selftest/e4b1-app.test.ts over the copy table (src/lib/hle.ts) and the source of the Siapkan page, the reader (src/lib/pengajar.ts) and the package page: Daisy's two lines exactly; Siapkan asks the database for each candidate and keeps no copy of the chapter's line, draws the first code through AlasanNonaktif and disables the commit button naming it; the Koreksi row draws its cause through AlasanNonaktif; plants for the description removed, the button left enabled and the page's own copy put back"
+    },
+    {
       "id": "SIP-01",
       "runner": "static",
       "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: every running stack container is on the lock's digest for its repository (one carrying a registry host in its image name still judged by its digest): «digests ok», exit 0, a line each"

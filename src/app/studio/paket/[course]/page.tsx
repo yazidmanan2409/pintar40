@@ -17,6 +17,7 @@ import {
   moveReleaseAction, runValidationAction,
 } from "../../actions";
 import TombolKirim from "@/components/TombolKirim";
+import AlasanNonaktif from "@/components/AlasanNonaktif";
 import HasilDi from "@/components/HasilDi";
 import BarisHasil from "@/components/BarisHasil";
 import Kosong from "@/components/Kosong";
@@ -786,7 +787,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
               </p>
               <label className={label}>
                 <span>{s("studio.paket.pindah.tujuan")}</span>
-                <select className={field} name="release" defaultValue="" disabled={sudahMulai}>
+                <select className={field} name="release" defaultValue="" disabled={sudahMulai} aria-describedby={sudahMulai || semuaTertutup ? `koreksi-alasan-${a.id}` : undefined}>
                   <option value="" disabled>—</option>
                   {tujuanA.map((r) => (
                     <option key={r.id} value={r.id} disabled={kodeDi(r).length > 0}>{when(r.published_at)}</option>
@@ -797,11 +798,11 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                 <span>{s("studio.paket.koreksi_alasan")}</span>
                 <input className={field} name="alasan" required />
               </label>
-              <TombolKirim className={button} sibuk={s("tombol.menyimpan")} disabled={sudahMulai || semuaTertutup}>{s("studio.paket.pindah.tombol")}</TombolKirim>
+              <TombolKirim className={button} sibuk={s("tombol.menyimpan")} disabled={sudahMulai || semuaTertutup} aria-describedby={sudahMulai || semuaTertutup ? `koreksi-alasan-${a.id}` : undefined}>{s("studio.paket.pindah.tombol")}</TombolKirim>
             </form>
-            {/* E3a: the offered state says why, by the move's own code (the words the refusal uses) */}
-            {sudahMulai ? <p className="pin-ket" data-pindah-kode="RELEASE_MOVE_STARTED">{s(kunciKode("RELEASE_MOVE_STARTED"))}</p>
-              : tanpaSiklus ? <p className="pin-ket" data-pindah-kode="RELEASE_MOVE_NO_CYCLE_DEFINITION">{s(kunciKode("RELEASE_MOVE_NO_CYCLE_DEFINITION"))}</p> : null}
+            {/* E3a, E4b1: the offered state says why, by the move's own code (the words the refusal uses), through AlasanNonaktif and named by the button and the select */}
+            {sudahMulai ? <AlasanNonaktif id={`koreksi-alasan-${a.id}`}>{s(kunciKode("RELEASE_MOVE_STARTED"))}</AlasanNonaktif>
+              : tanpaSiklus ? <AlasanNonaktif id={`koreksi-alasan-${a.id}`}>{s(kunciKode("RELEASE_MOVE_NO_CYCLE_DEFINITION"))}</AlasanNonaktif> : null}
             <SimpanIsian form={`koreksi-${a.id}`} ditolak={ditolak("koreksi")} pemilik={pemilik} />
             <HasilDi q={sp} bagian="koreksi" baris={a.id as string} kalimat={banner} />
             </div>
