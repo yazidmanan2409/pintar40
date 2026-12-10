@@ -41,3 +41,9 @@ its screens, and on its line in `RINGKASAN.txt` (Bob, 24 Nov):
 | «keadaan fiksasi (dibuat melewati penjaga hari ini)» | every walk on W8 (a gate that cannot be read) |
 | «bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)» | every walk on W14 and W18 |
 | «penyedia lokal (stand-in), bukan penyedia AI nyata» | every walk of J6 |
+
+## Resuming a walk while debugging (never evidence)
+
+`AUDIT_MULAI_DARI=<step id>` skips every step before that one; `AUDIT_LEWATI=<id,id,...>` skips the named steps. A skipped step is recorded
+TIDAK_DIJALAN, which the package counts as stopped, so a resumed run is always VOID: it cannot be taken for an ACCEPTED walk. Use it with
+`AUDIT_<WALK>_TANPA_MUAT=1` (the world already loaded) and only for steps that sign in for themselves.

@@ -31,6 +31,11 @@ export const LEBAR = (process.env.AUDIT_LEBAR ?? "1280,390,320").split(",").map(
 export const BAHASA = process.env.AUDIT_BAHASA === "en" ? "en" : "id";
 export const LALUAN = process.env.AUDIT_LALUAN ?? "standar";
 const SAMPAI = process.env.AUDIT_SAMPAI ?? null;
+// Resume while debugging a walk (never evidence): AUDIT_MULAI_DARI=<step id> skips every step before that one, AUDIT_LEWATI=<id,id,...> skips the named ones.
+// A skipped step is recorded TIDAK_DIJALAN, which the package counts as stopped, so a resumed run is always VOID: it cannot be mistaken for an ACCEPTED walk.
+// Only steps that sign in for themselves resume safely (a step that relies on the state an earlier step left must be named in the same run).
+const MULAI_DARI = process.env.AUDIT_MULAI_DARI ?? null;
+const LEWATI = new Set((process.env.AUDIT_LEWATI ?? "").split(",").map((x) => x.trim()).filter(Boolean));
 const LALUAN_SAH = ["standar", "pembaca-layar", "jaringan-lambat", "gerak-dikurangi"];
 if (!LALUAN_SAH.includes(LALUAN)) throw new Error(`AUDIT_LALUAN must be one of ${LALUAN_SAH.join(", ")}`);
 const TINGGI = { 1280: 900, 390: 844, 320: 640 };
@@ -79,6 +84,7 @@ export async function jalan({ perjalanan, lebar, zona = "WIB", nama, label = [] 
   if (label.length) writeFileSync(join(out, "LABEL.txt"), label.join("\n") + "\n");
   let n = 0;
   let berhenti = null;
+  let belumMulai = !!MULAI_DARI;   // AUDIT_MULAI_DARI: skipping until that step
   let cukup = false;   // AUDIT_SAMPAI=<step id>: a partial walk, ended after that step (a capture added to a journey)
 
   // A screen is captured once it has SETTLED: the network idle, the streamed page's loading fallback («Memuat
@@ -129,6 +135,8 @@ export async function jalan({ perjalanan, lebar, zona = "WIB", nama, label = [] 
   async function langkah(id, judul, fn) {
     const rec = { id, judul, hasil: "SAMPAI", layar: [], amatan: [], data: {}, tab: 0 };
     if (berhenti) { rec.hasil = "TIDAK_DIJALAN"; rec.amatan.push(`the walk stopped at ${berhenti}`); catatan.langkah.push(rec); return rec; }
+    if (belumMulai && id === MULAI_DARI) belumMulai = false;
+    if (belumMulai || LEWATI.has(id)) { rec.hasil = "TIDAK_DIJALAN"; rec.amatan.push(`a resumed walk: ${belumMulai ? `AUDIT_MULAI_DARI=${MULAI_DARI}` : "AUDIT_LEWATI"} (not evidence)`); catatan.langkah.push(rec); catatan.sebagian = `resumed (AUDIT_MULAI_DARI / AUDIT_LEWATI): some steps were not walked`; return rec; }
     if (cukup) { rec.hasil = "TIDAK_DIJALAN"; rec.amatan.push(`a partial walk: AUDIT_SAMPAI=${SAMPAI}`); catatan.langkah.push(rec); return rec; }
     const t0 = Date.now();
     try {
