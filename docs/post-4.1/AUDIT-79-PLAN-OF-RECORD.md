@@ -2915,3 +2915,20 @@ Full pace resumes on the owner's morning.
   - A message to a teammate is created only with its final text, never with a placeholder.
   - Its target session is copied from the team list, not retyped.
   - The created trigger's persistent_session_id and prompt are read back before moving on.
+
+### 11 Dec 05:15 WIB — Preparation in parallel
+- Main 808533ef green. All four woke at 05:00 WIB.
+- The daily spend report on main is red. It flags journeys run twice on 3485d15 (9 Dec), which is information, not a product failure. Today: one journeys dispatch per frozen sha.
+- Sharon:
+  - ar79/preflight-resume 8a832e89 is NOT YET MET, with four conditions: markers only with RESET=1; .env* in the fingerprint; the last line names resumed steps; the unit loop is tested with real names.
+  - Parked until AR-E closes. Not used for any E freeze.
+  - The E4b1+E4b4 checklist (10 points, her branch 41672a10) has gone to Second Eye, who builds to it and answers it point by point at freeze.
+- Daisy: words final for every E unit, no gap (lane-daisy f6bbb339).
+  - E4b: one new key.
+  - E4d: none.
+  - E5: one new key.
+  - E6: none.
+  - E7: 38c12ec6.
+- Ruling (Bob with Daisy; Sharon's gap 2, satuHal): YES. The Mengajar home «one thing» may suggest received content from ACTIVE distributions only, via distributed_releases(), with the existing words.
+  - Z-UX walks an active case and a withdrawn case.
+  - Z-UX also probes a received-release link into an owner screen, which must land on the refusal page.
