@@ -43,3 +43,9 @@ The merged E2a carries the regression: **E2A-D04** («nobody, with both CAN_DRAF
 - The retro.test.ts +1 line is exactly the declared R2-KOSONG-01 exception for `mengajar.cepat.bab.kosong.jalan` (the second line under a Kosong), the one I accepted.
 - `soalUjiCepat` is the only changed signature; its one caller (the Uji Cepat page) and the t2 source pin (`ajar.soalUjiCepat(id, pilihBab)`) both still match. A failed read now says «gagal», never an empty list.
 - Open for FINAL: ci 48467801001 and journeys 48468187092 concluded on the exact sha (journeys evidence is the job log RELEASE_SHA, since the run shows main's sha), Daisy's PASS on the two keys, Z-UX's walk with the injected read failure under my two conditions.
+
+### E4b3 evidence on 8674da32 (read 04:41Z and 04:50Z)
+
+- ci 48467801001: completed/success, 19/19, updated 04:37:55Z. Journeys 48468187092: completed/success, 2/2, updated 04:30:36Z; both job logs show RELEASE_SHA 8674da32. PR #72 head and main (ddd7f029) unmoved at 04:41Z.
+- Z-UX walk read from git (VERDICT.md under audit/79/tangkapan/8674da32/e4b3-walk on the audit-79-world branch): remote head SAME, digests ok, 30/30 per language at 1280/390/320. Class with no chapter shows the line plus the way-on line; healthy class shows none of the three; the simulated read failure (local database only, execute revoked from authenticated, one try/finally) shows «Daftar soal belum bisa dimuat…» and not «Bab ini belum punya soal…»; the ACL read back before and after is equal ({postgres, service_role, authenticated} execute only); after the restore the list returns. Plant «hapus» turns E4B3-1-kosong and E4B3-2-gagal red. My two conditions are met.
+- Open for FINAL: Daisy's PASS on the two keys only.
