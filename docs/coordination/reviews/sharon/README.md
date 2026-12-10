@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-10 14:31Z | E4a S8 | CLOSED ON STAGING at merge 808533ef; registry rows and move ACL read; no live BEFORE pair for the ACL, derived from git | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
 | 2026-12-10 14:20Z | E4a S8 held | merge 808533ef, staging workflow and main ci success; S8 held on two read-only items (registry row; move grants) | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
 | 2026-12-10 13:30Z | E4a FINAL | FINAL on 90911d63 (ci, journeys, F05-T14, both walks, Daisy PASS); S8 after the merge | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
 | 2026-12-10 12:00Z | E4a runs on 90911d63 | ci 48533818779 and journeys 48534522851 success on the exact sha; FINAL waits on Z-UX walk and Daisy | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |

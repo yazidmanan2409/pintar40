@@ -119,3 +119,13 @@ Two items on my S8 list are not in the AFTER read, so S8 is not yet CLOSED:
 1. The `client_rpc_registry` row for `release_move_options`: STAFF, CAPABILITY, CAN_ASSIGN_LEARNING.
 2. `move_learning_assignment_release(uuid,uuid,text)` execute grants identical to BEFORE (a CREATE OR REPLACE keeps its ACL, but the AFTER read should show it, as for E4c's function).
 Both are read-only. When Bob returns them matching, I write «S8: E4a CLOSED ON STAGING» here.
+
+### E4a S8: the two reads, and the closure (14:30Z)
+
+Bob's read-only reads on staging (select only, 14:24Z), relayed:
+1. `client_rpc_registry`: `release_move_options` = STAFF / CAPABILITY / CAN_ASSIGN_LEARNING (as the migration inserts it); `move_learning_assignment_release` = STAFF / CAPABILITY / CAN_ASSIGN_LEARNING; no row for `release_move_target_reason` (an internal rule, closed to every client role).
+2. `move_learning_assignment_release(uuid,uuid,text)`: proacl `{postgres=X/postgres, service_role=X/postgres, authenticated=X/postgres}`; EXECUTE anon false, authenticated true, service_role true; PUBLIC has no entry.
+
+Honest limit, stated as Bob stated it: his BEFORE read did not capture this function's ACL, so there is no live before/after pair. I checked the derivation in git instead: between 4fc9c579 and 808533ef the only migration added is 20270131140000, and its only mentions of the move are the in-place patch from `pg_get_functiondef` and the assertion that it asks the one rule, with no grant or revoke on it; `CREATE OR REPLACE` keeps an existing ACL; the last statements on that function before E4a (20261022100000, lines 207-208: revoke from public, anon; grant to authenticated) give exactly the ACL now read, with service_role from the platform default. I do not require a local-stack BEFORE read for S8.
+
+**S8: E4a CLOSED ON STAGING.** Merge 808533ef (parents 4fc9c579 and 90911d63); staging workflow 48556980577 success; AFTER: 331 applied, latest 20270131140000, the three functions' grants, the registry rows and the one shared rule as above, 80 ACTIVE unchanged; main ci 48556980693 attempt 2 success 19/19 (attempt 1's red-case job failed on the runner's container-networking fault before any test ran).
