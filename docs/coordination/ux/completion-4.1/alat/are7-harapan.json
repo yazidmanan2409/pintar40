@@ -1,17 +1,37 @@
 {
-  "sumber": "ARE7-KATA.md (7 Dec 2026): proposal pending E7's impact map; the reason-length refusal reuses studio.koreksi.galat.correction_reason_required unchanged",
+  "sumber": "ARE7-KATA.md (10 Dec 2026, revised under Sharon's rulings): the raise flow; reporter proposes no key and sees no content; the owner of distributed content sees counts and the four closed reasons only",
   "kunci": {
     "mengajar.kunci.lapor": [
       "Laporkan kunci keliru",
       "Report a wrong key"
     ],
     "mengajar.kunci.lapor.arti": [
-      "Admin sekolah yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini.",
-      "A school administrator decides. Reporting does not change this question's key."
+      "Admin sekolah yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain.",
+      "A school administrator decides. Reporting does not change this question's key, and you do not propose another one."
     ],
-    "mengajar.kunci.lapor.alasan_arti": [
-      "Tulis apa yang keliru, 10 sampai 300 karakter. Dibaca Admin sekolah.",
-      "Say what is wrong, 10 to 300 characters. The school administrator reads it."
+    "mengajar.kunci.lapor.sebab": [
+      "Apa yang tampak keliru?",
+      "What looks wrong?"
+    ],
+    "mengajar.kunci.lapor.sebab.salah": [
+      "Kunci tampak salah",
+      "The key looks wrong"
+    ],
+    "mengajar.kunci.lapor.sebab.dua": [
+      "Lebih dari satu pilihan tampak benar",
+      "More than one option looks right"
+    ],
+    "mengajar.kunci.lapor.sebab.tidak_ada": [
+      "Tidak ada pilihan yang tampak benar",
+      "No option looks right"
+    ],
+    "mengajar.kunci.lapor.sebab.tidak_jelas": [
+      "Soalnya tidak jelas",
+      "The question is unclear"
+    ],
+    "mengajar.kunci.lapor.catatan_arti": [
+      "Catatan untuk Admin sekolah Anda (boleh dikosongkan, paling banyak 300 karakter). Hanya sekolah Anda yang membacanya.",
+      "A note for your school administrator (optional, up to 300 characters). Only your school reads it."
     ],
     "mengajar.kunci.lapor.kirim": [
       "Kirim ke Admin sekolah",
@@ -28,6 +48,18 @@
     "mengajar.kunci.lapor.galat.tidak_berwenang": [
       "Laporan kunci hanya dapat dikirim oleh Guru atau Kepala departemen yang memakai soal ini.",
       "Only a teacher or head of department who uses this question can report its key."
+    ],
+    "studio.kunci.laporan.judul": [
+      "Laporan kunci dari sekolah yang menerima materi ini",
+      "Key reports from schools that received this material"
+    ],
+    "studio.kunci.laporan.jumlah.satu": [
+      "{n} laporan",
+      "{n} report"
+    ],
+    "studio.kunci.laporan.jumlah.banyak": [
+      "{n} laporan",
+      "{n} reports"
     ]
   }
 }

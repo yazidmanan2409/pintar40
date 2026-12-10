@@ -1,0 +1,13 @@
+{
+  "sumber": "ARE4B-KATA.md (10 Dec 2026): E4b1 reworded assign_exposed_content (EN now Initial Mapping / Mastery Check, a next step that works for owner and receiver) and E4b4's new code line",
+  "kunci": {
+    "mengajar.sedia.kode.assign_exposed_content": [
+      "Soal Pemetaan Awal dan Uji Penguasaan pelajaran ini pernah terbuka untuk umum, jadi tidak dapat dipakai sebagai asesmen di sekolah. Pilih terbitan lain yang soalnya sudah diganti; jika tidak ada, tanyakan kepada admin sekolah Anda.",
+      "This lesson's Initial Mapping and Mastery Check questions were once made public, so they cannot be used as an assessment in a school. Choose another release whose questions have been replaced; if there is none, ask your school admin."
+    ],
+    "mengajar.sedia.kode.assign_line_held": [
+      "Kelas ini sudah memakai terbitan lain dari pelajaran yang sama, jadi terbitan ini tidak dapat disediakan juga. Untuk berganti terbitan, pindahkan penugasan yang ada («Pindahkan penugasan ke terbitan lain»); kelas yang sudah dimulai murid tidak dapat dipindahkan.",
+      "This class already uses another release of the same lesson, so this release cannot be made available as well. To change release, move the existing assignment («Move an assignment to another release»); a class a student has started cannot be moved."
+    ]
+  }
+}
