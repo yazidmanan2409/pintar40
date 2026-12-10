@@ -2729,3 +2729,16 @@ Full pace resumes on the owner's morning.
   - **Daisy:** one words record (G3a/b/c and G4) first, plus a short addendum before each pass. A whole-table check (periksa-kata plus the banned-word scan) runs at K1 and at the last pass. Forms, words and layout are recorded on the same frozen sha. A finding reopens only its own step.
   - **Z-UX:** one walk invocation per surface and language, with all three widths inside. The runner gains resume (it skips step ids already written). Form presses go last in each width. The screen-reader pass is its own step.
 - **Migrations:** none expected. To confirm for K1 (Tingkat read) and L-31.
+
+### 10 Dec 00:46Z: E4b2 CLOSED
+
+- **E4b2 CLOSED** (#70, merge cdf9a499, pinned to 98686c51; main ci 19/19).
+- **Acceptance:**
+  - Sharon FINAL (E4B2-REVIEW-6de9fc09.md);
+  - Z-UX ACCEPTED, 30/30 per language, with a teacher as the reader (precondition proven);
+  - Daisy §2 PASS;
+  - journeys 48423619890 on RELEASE_SHA 98686c51.
+- **ci 48422881983:** attempt 1's «baseline» job hung inside actions/checkout and was cancelled at its 5-minute limit before any check ran. The ONE rerun passed (attempt 2, 19/19).
+- No migration, so no staging step.
+- **Owner, before going away:** gave Second Eye a standing authorisation, in his own session, for plain merges of origin/main into ar79/* branches (no rewrite, no force-push, nothing pushed to main).
+- **Next:** E4c (pin 330, staging BEFORE/AFTER, S8), E4b3 (Daisy's option-A line), E4a (main merged, pin 331, the PR #69 description rewritten to the frozen code).
