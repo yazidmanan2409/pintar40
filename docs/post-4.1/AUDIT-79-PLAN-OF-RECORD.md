@@ -2885,3 +2885,19 @@ Full pace resumes on the owner's morning.
 - Still open, outside this programme step:
   - PR #57: the owner's merge.
   - ar79/preflight-resume 8a832e89: awaiting Sharon's review.
+
+### 10 Dec 14:35Z — S8: E4a CLOSED ON STAGING; all saved; paused
+- Sharon's S8 closed at 14:34Z. She added two read-only reads at 14:24Z:
+  - client_rpc_registry: release_move_options is STAFF / CAPABILITY / CAN_ASSIGN_LEARNING; release_move_target_reason has no row.
+  - The move function's ACL is {postgres, service_role, authenticated}=X, with no PUBLIC entry.
+- Limit, recorded: the BEFORE read did not capture the move's ACL. Sharon accepted the derivation from git instead:
+  - The only migration added holds no grant or revoke on the move.
+  - CREATE OR REPLACE keeps the ACL.
+  - The last grants before E4a (20261022100000 lines 207-208) give exactly this ACL.
+- Saved:
+  - Z-UX: claude/audit-79-world bd3d3d95.
+  - Daisy: lane-daisy f6bbb339.
+  - Sharon: her branch and RESTART-NOTE.md.
+  - Second Eye: E4b WIP on ar79/e4b1 f5915b9e (cut from 4fc9c579, marked «not preflighted»); restart note on ar79/maps-e4d-e5-e7 a027f77a; ar79/preflight-resume 8a832e89 unchanged.
+- Nothing is running in any session. Every scheduled action is deleted.
+- To settle first thing at restart: Sharon's note orders E5 and E6 before E7, while the restart point above has E7 before E5. Bob rules on the order at restart.
