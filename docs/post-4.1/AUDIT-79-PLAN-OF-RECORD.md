@@ -2806,3 +2806,9 @@ Full pace resumes on the owner's morning.
 - Fix: ONE detail code, RELEASE_MOVE_TARGET_UNAVAILABLE, for all three, drawn through Daisy's line (lane-daisy 779dd8d1); red test first. Sent to Sharon to confirm.
 - Z-UX adds a stale-page capture (withdrawn distribution, then press), ID+EN.
 - Second Eye pauses E4b and fixes E4a first. The staging BEFORE stays valid if main does not move.
+- 07:16Z Sharon CONFIRMED the E4a fix (Addendum in E4A-REBUILD-REVIEW-2395db9b.md):
+  - ONE detail code, RELEASE_MOVE_TARGET_UNAVAILABLE, for the three target refusals, in the closed move-code list. PR060 stays.
+  - The two plain refusals keep sqlstate and message word for word, and gain a detail only.
+  - Red tests: same detail for all three causes, mapped never to ACTION_FAILED, plus a no-detail plant.
+  - Honest limit: raw RPC messages still differ, but this creates no new oracle (it needs CAN_ASSIGN_LEARNING and a held release id).
+  - New frozen sha, fresh ci, journeys, walk and Daisy PASS; the fixture and WHERE rulings carry over.
