@@ -2812,3 +2812,7 @@ Full pace resumes on the owner's morning.
   - Red tests: same detail for all three causes, mapped never to ACTION_FAILED, plus a no-detail plant.
   - Honest limit: raw RPC messages still differ, but this creates no new oracle (it needs CAN_ASSIGN_LEARNING and a held release id).
   - New frozen sha, fresh ci, journeys, walk and Daisy PASS; the fixture and WHERE rulings carry over.
+
+### 10 Dec 08:08Z — Owner: pause before 17:00 WIB (10:00Z); all sessions save as usual
+- E4a merges today only if its fixed head is frozen and fully green by about 09:40Z. Otherwise it stays unmerged and we resume tomorrow, with no staging step half-done.
+- E4b is not resumed today. Every session saves (work pushed, restart note, nothing scheduled) by 09:45Z.
