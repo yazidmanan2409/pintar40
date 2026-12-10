@@ -2816,3 +2816,4 @@ Full pace resumes on the owner's morning.
 ### 10 Dec 08:08Z — Owner: pause before 17:00 WIB (10:00Z); all sessions save as usual
 - E4a merges today only if its fixed head is frozen and fully green by about 09:40Z. Otherwise it stays unmerged and we resume tomorrow, with no staging step half-done.
 - E4b is not resumed today. Every session saves (work pushed, restart note, nothing scheduled) by 09:45Z.
+- 08:14Z Owner amended: pause when E4a is DONE (merged, main ci, staging AFTER, S8), not at a fixed time; the time cut-offs are withdrawn. E4b is still not resumed today. Every session saves after E4a.
