@@ -2757,3 +2757,17 @@ Full pace resumes on the owner's morning.
 - E4b3 (#72): merge commit 4fc9c579 (parents ddd7f029 + 8674da32); ci on main 19/19 green. CLOSED.
 - Owner direction: do not stop at E4a; continue through E7. Order: E4a, E4b1, E4b4, E4d, E5, E6, E7, each under full acceptance (Sharon FINAL, Daisy PASS, Z-UX walk on the frozen sha, ci + journeys green, staging BEFORE/AFTER where a migration lands).
 - Open before build: Sharon's placement of the E4d extras (Ulang refusal, dead link, satuHal); Daisy's words for E4b1, E4b4, E5, E7.
+
+### 10 Dec 05:54Z — Sharon: E4d placement and E4b4 lock test (record: E4D-PLACEMENT-AND-E4B4-RULING.md on her branch)
+- E4b3 closure confirmed independently (main ci 19/19; no migration, no S8).
+- E4d absorbs (a) the Ulang refusal, (b) the class page's move link and (c) satuHal as ONE receiver-read sweep:
+  - (a) a narrow authorise-first read, with no policy widening;
+  - (b) the link destination is decided in the database by who holds the release; a receiver goes to E4a's Pustaka form, so E4d follows E4a;
+  - (c) distributed_releases() reuse stands, with a positive control red first, a school-scoping plant, and other-school/learner empty tests.
+  - The sweep map marks every direct read of the nine content tables and every /studio link as fixed, owner-only by design, or unreachable by a receiver.
+  - Walk: receiving teacher and owner's teacher, ID+EN, 1280/390/320.
+- E4b4: two concurrent transactions are required:
+  - the waiter is seen in pg_locks (no sleeps); it is refused with the rule's code after commit and succeeds after rollback;
+  - a different class or line root is not blocked;
+  - a lock-removal plant goes red;
+  - the lock is taken in the single assignment-writing function.
