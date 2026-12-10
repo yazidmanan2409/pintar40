@@ -12,6 +12,8 @@
  *            the owner's courses, releases and items (the must-not); the press agrees with the read (B moves, A is refused STARTED)
  *   E4A-D02  grants: the read to authenticated alone, the one target rule to no client role, search_path pinned, registered, no
  *            dynamic SQL; the move, the readiness and the options all ask the one rule
+ *   E4A-D01 also: the head of department of the SAME school gets the admin's own answer (Sharon's ruling A, 05:01Z: the capability matrix
+ *            holds), and the head of ANOTHER school the same empty answer as everyone else
  *   E4A-D01 also: an assignment that is not ACTIVE, a null and an id nobody holds get the same empty answer as a missing one; E4A-D02 also pins the read's signature
  *   E4A-D01 also: a move back onto the superseded R1 is refused PR060 / RELEASE_MOVE_TARGET_NOT_PUBLISHED (Sharon's published-target rule)
  *   E4A-D03  plants: a read that skips its authorisation, and a read that widens its candidates past the school's own and
@@ -69,6 +71,10 @@ function dunia(tanaman: { fn: string; dari: string; jadi: string }[]): string[] 
     opsi("o_lain", "lain", G("ka_la")),
     opsi("o_murid", "m1", G("ka_la")),
     opsi("o_pemilik", "kadmin", G("ka_la")),
+    // Sharon's ruling (A), 05:01Z: the head of department of the SAME school holds CAN_ASSIGN_LEARNING and MAY move a class, so the read
+    // gives it the admin's own answer; the head of ANOTHER school gets the empty one
+    opsi("o_kadep", "kadep", G("ka_la")),
+    opsi("o_bkadep", "bkadep", G("ka_la")),
     opsi("o_hilang", "admin", `gen_random_uuid()`),
     // the must-not: the receiver reads ZERO rows of the owner's line
     langkah("tak_baca", "admin", `select (select count(*) from public.courses c where c.institution_id = ${KAN("canon")}::uuid)
@@ -113,7 +119,8 @@ export const e4aDbTests: SelfTest[] = [
       c.expect(m.b_sudah === "ok:[]", `after the correction class B (nobody started) is already on R2: nothing left to offer: ${m.b_sudah}`);
       const b = baris(m.b_opsi);
       c.expect(b.length === 1 && b[0].codes.length === 0 && b[0].id === a[0]?.id, `class B on R1 (legacy data): the same option with no code: ${m.b_opsi}`);
-      for (const k of ["o_lain", "o_murid", "o_pemilik", "o_hilang", "o_selesai", "o_nol", "o_nolid"]) c.expect(m[k] === "ok:[]", `${k}: the same empty answer (byte for byte): ${m[k]}`);
+      for (const k of ["o_lain", "o_murid", "o_pemilik", "o_bkadep", "o_hilang", "o_selesai", "o_nol", "o_nolid"]) c.expect(m[k] === "ok:[]", `${k}: the same empty answer (byte for byte): ${m[k]}`);
+      c.expect(m.o_kadep === m.a_opsi && baris(m.o_kadep).length === 1, `the head of department of the same school gets the admin's own answer, byte for byte (ruling A): ${m.o_kadep} vs ${m.a_opsi}`);
       c.expect(m.tak_baca === "ok:0|0|0", `the receiver still reads zero rows of the owner's courses, releases and items: ${m.tak_baca}`);
       c.expect(m.a_gerak === "PR060:RELEASE_MOVE_STARTED", `the press on A is refused with the code the read gave: ${m.a_gerak}`);
       c.expect(m.b_gerak === "ok:true", `the press on B moves it to the option the read named: ${m.b_gerak}`);
