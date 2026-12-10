@@ -195,7 +195,7 @@ export default async function UjiCepat({
     ? Number(q.menit)
     : ajar.JENDELA_MENIT[1];
   // D-085 T2: the chapter's questions, and the ones ticked (read back from the address, kept only if the chapter offers them)
-  const tersedia = pilihBab ? await ajar.soalUjiCepat(id, pilihBab) : [];
+  const { soal: tersedia, gagal: soalGagal } = pilihBab ? await ajar.soalUjiCepat(id, pilihBab) : { soal: [] as ajar.SoalPilihan[], gagal: false };
   // E4b2: the school's pass mark for the chosen chapter's lesson, asked of the database before the button is drawn (E3a's pattern);
   // the press still decides, and a read that fails leaves the button as it was
   const kursusPilih = pilihBab ? kursusBab.get(pilihBab) : undefined;
@@ -310,7 +310,10 @@ export default async function UjiCepat({
         ) : null}
 
         {bab.length === 0 ? (
-          <Kosong jenis="belum" kalimat={s("mengajar.cepat.bab.kosong")} />
+          <>
+            <Kosong jenis="belum" kalimat={s("mengajar.cepat.bab.kosong")} />
+            <p className="pin-hint">{s("mengajar.cepat.bab.kosong.jalan")}</p>
+          </>
         ) : (
           /* A GET FORM. Showing a chapter's questions and continuing to the review are navigation, not a write: the
              choices ride in the query string and the review renders them without touching a table. Two buttons
@@ -333,7 +336,9 @@ export default async function UjiCepat({
             <section className="pin-sec" aria-labelledby="pin-cepat-pilih">
               <h2 id="pin-cepat-pilih">{s("mengajar.cepat.pilih")}</h2>
               <p className="pin-sub">{s("mengajar.cepat.pilih.arti")}</p>
-              {tersedia.length === 0 ? (
+              {soalGagal ? (
+                <BarisHasil nada="gagal">{s("mengajar.cepat.soal.gagal")}</BarisHasil>
+              ) : tersedia.length === 0 ? (
                 <Kosong jenis="belum" kalimat={s("mengajar.cepat.pilih.kosong")} />
               ) : (
                 <ol className="pin-soal-kelas pin-cepat-pilih">
