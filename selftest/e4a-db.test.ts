@@ -12,6 +12,7 @@
  *            the owner's courses, releases and items (the must-not); the press agrees with the read (B moves, A is refused STARTED)
  *   E4A-D02  grants: the read to authenticated alone, the one target rule to no client role, search_path pinned, registered, no
  *            dynamic SQL; the move, the readiness and the options all ask the one rule
+ *   E4A-D01 also: an assignment that is not ACTIVE, a null and an id nobody holds get the same empty answer as a missing one; E4A-D02 also pins the read's signature
  *   E4A-D01 also: a move back onto the superseded R1 is refused PR060 / RELEASE_MOVE_TARGET_NOT_PUBLISHED (Sharon's published-target rule)
  *   E4A-D03  plants: a read that skips its authorisation, and a read that widens its candidates past the school's own and
  *            distributed releases, are each seen
@@ -79,6 +80,11 @@ function dunia(tanaman: { fn: string; dari: string; jadi: string }[]): string[] 
     // Sharon: only a PUBLISHED release is a target. R1 is SUPERSEDED by the correction; the owner's own re-draft of a release is not published either
     langkah("b_balik", "admin", `select public.move_learning_assignment_release(${G("kb_la")}, ${KAN("rel")}::uuid, 'uji E4A')::text`),
     langkah("r1_status", "sys", `select r.status from public.plp_releases r where r.id = ${KAN("rel")}::uuid`),
+    // Sharon (21:50Z): the same empty answer for an assignment that exists but is NOT ACTIVE, for a null and for an id that is nobody's
+    paksa(`update public.learning_assignments set status = 'ENDED' where id = current_setting('c1.kb_la')::uuid`),
+    opsi("o_selesai", "admin", G("kb_la")),
+    opsi("o_nol", "admin", `null::uuid`),
+    opsi("o_nolid", "admin", `'00000000-0000-0000-0000-000000000000'::uuid`),
   ];
 }
 
@@ -107,7 +113,7 @@ export const e4aDbTests: SelfTest[] = [
       c.expect(m.b_sudah === "ok:[]", `after the correction class B (nobody started) is already on R2: nothing left to offer: ${m.b_sudah}`);
       const b = baris(m.b_opsi);
       c.expect(b.length === 1 && b[0].codes.length === 0 && b[0].id === a[0]?.id, `class B on R1 (legacy data): the same option with no code: ${m.b_opsi}`);
-      for (const k of ["o_lain", "o_murid", "o_pemilik", "o_hilang"]) c.expect(m[k] === "ok:[]", `${k}: the same empty answer: ${m[k]}`);
+      for (const k of ["o_lain", "o_murid", "o_pemilik", "o_hilang", "o_selesai", "o_nol", "o_nolid"]) c.expect(m[k] === "ok:[]", `${k}: the same empty answer (byte for byte): ${m[k]}`);
       c.expect(m.tak_baca === "ok:0|0|0", `the receiver still reads zero rows of the owner's courses, releases and items: ${m.tak_baca}`);
       c.expect(m.a_gerak === "PR060:RELEASE_MOVE_STARTED", `the press on A is refused with the code the read gave: ${m.a_gerak}`);
       c.expect(m.b_gerak === "ok:true", `the press on B moves it to the option the read named: ${m.b_gerak}`);
@@ -125,6 +131,7 @@ export const e4aDbTests: SelfTest[] = [
       for (const r of ["anon", "service_role"]) c.expect(psql(`select has_function_privilege('${r}', '${OPSI}', 'execute')`).trim() === "f", `${r} must not execute the read`);
       c.expect(psql(`select has_function_privilege('authenticated', '${OPSI}', 'execute')`).trim() === "t", "authenticated executes the read");
       for (const r of ["anon", "authenticated", "service_role"]) c.expect(psql(`select has_function_privilege('${r}', '${ATURAN}', 'execute')`).trim() === "f", `${r} must not execute the target rule`);
+      c.expect(psql(`select pg_get_function_arguments('${OPSI}'::regprocedure)`).trim() === "p_assignment uuid", "the read's signature is exactly p_assignment uuid: nothing else can be asked of it");
       for (const f of [OPSI, ATURAN]) {
         c.expect(psql(`select count(*) from pg_proc p, aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) x where p.oid = '${f}'::regprocedure and x.grantee = 0`).trim() === "0", `PUBLIC must not execute ${f}`);
         c.expect(psql(`select p.prosecdef and exists (select 1 from unnest(p.proconfig) c where c like 'search_path=%') from pg_proc p where p.oid = '${f}'::regprocedure`).trim() === "t", `${f} is security definer with a pinned search_path`);

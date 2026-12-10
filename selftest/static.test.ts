@@ -109,11 +109,16 @@ import { ard3AppTests } from "./ard3-app.test";
 import { kc1DbTests } from "./kc1-db.test";
 import { kc1AppTests } from "./kc1-app.test";
 import { are1AppTests } from "./are1-app.test";
+import { e2aDbTests } from "./e2a-db.test";
+import { e2aAppTests } from "./e2a-app.test";
 import { e3aDbTests } from "./e3a-db.test";
 import { e3aAppTests } from "./e3a-app.test";
+import { e4b2AppTests } from "./e4b2-app.test";
 import { e4aAppTests } from "./e4a-app.test";
 import { e4aDbTests } from "./e4a-db.test";
 import { e3bDbTests } from "./e3b-db.test";
+import { e4cDbTests } from "./e4c-db.test";
+import { e4cAppTests } from "./e4c-app.test";
 import { t1DbTests } from "./t1-db.test";
 import { arbL134Tests } from "./arb-l134.test";
 import { preflightNotRunTests } from "./preflight-not-run.test";
@@ -2311,11 +2316,16 @@ export const staticTests: SelfTest[] = [
   ...kc1DbTests,
   ...kc1AppTests,
   ...are1AppTests,
+  ...e2aDbTests,
+  ...e2aAppTests,
   ...e3aDbTests,
   ...e3aAppTests,
+  ...e4b2AppTests,
   ...e4aAppTests,
   ...e4aDbTests,
   ...e3bDbTests,
+  ...e4cDbTests,
+  ...e4cAppTests,
   ...t1DbTests,
   ...arbL134Tests,
   ...preflightNotRunTests,
