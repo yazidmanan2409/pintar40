@@ -2901,3 +2901,17 @@ Full pace resumes on the owner's morning.
   - Second Eye: E4b WIP on ar79/e4b1 f5915b9e (cut from 4fc9c579, marked «not preflighted»); restart note on ar79/maps-e4d-e5-e7 a027f77a; ar79/preflight-resume 8a832e89 unchanged.
 - Nothing is running in any session. Every scheduled action is deleted.
 - To settle first thing at restart: Sharon's note orders E5 and E6 before E7, while the restart point above has E7 before E5. Bob rules on the order at restart.
+
+### 11 Dec 01:30 WIB — Order ruled; wake set for 05:00 WIB
+- The owner asks for the team to be woken at 05:00 WIB, with the aim of closing E.
+- Bob's ruling on the order, in numbered order, as in Sharon's restart note:
+  1. E4b1 + E4b4 (one PR, from main 808533ef).
+  2. E4d.
+  3. E5.
+  4. E6 (test-only).
+  5. E7.
+- Each piece is frozen, reviewed, walked and merged under the same delegated-merge requirements as E4a, one at a time. The next is cut from main only after the previous merge.
+- Lesson from 10 Dec (two misaddressed scheduled messages, both deleted before they fired):
+  - A message to a teammate is created only with its final text, never with a placeholder.
+  - Its target session is copied from the team list, not retyped.
+  - The created trigger's persistent_session_id and prompt are read back before moving on.
