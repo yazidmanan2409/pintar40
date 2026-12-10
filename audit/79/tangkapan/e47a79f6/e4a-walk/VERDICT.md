@@ -1,0 +1,17 @@
+# E4a walk (receiving school moves its own class from Pustaka) — frozen e47a79f61ae5fde8164832d78eb457a7da53c147 (ar79/e4a, PR #69), ID and EN at 1280/390/320: FAIL, one finding (the stale-page press)
+
+Remote head SAME and «siap: digests ok» (Product commit e47a79f6). ar-e4a.mjs: 60 of 63 assertions green and 3 red in each language, the same 3: E4A-basi at each width. Everything else is green in ID and EN at 1280/390/320.
+
+GREEN (judged on both languages, three widths; each school a and b):
+- the Pustaka section «Pindahkan penugasan ke terbitan lain» holds forms for the school's OWN 8A and 8C only (E4A-<s>-bagian);
+- 8A (a learner started): select and button DISABLED, both named (aria-describedby) by the started line «Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru.» (EN «This assignment cannot be moved: a student has already started it. To use another release, make a new assignment.») (E4A-<s>-mulai);
+- 8C (nobody started): enabled, the corrected release an enabled option; the press moves it, one move recorded (school a: E4A-a-tekan);
+- stamp rule: every option and the «now on» line carry date AND time of day (E4A-<s>-stempel);
+- must-nots in the section: no owner school name, no course title, no count (E4A-<s>-bukan-pemilik); no form, name or learner of the other school (E4A-<s>-bukan-lain, and for the head);
+- ruling A: the head of department, page reached, sees 8A's form exactly as the admin does (E4A-ds.<s>.kaprodi-sama-admin); the learner sees none (E4A-ds.<s>.murid1-tanpa-form).
+Plants (1280 ID): «hapus» turns E4A-a-mulai and E4A-b-mulai red; «bocor» turns all eight must-nots red.
+Captures for Daisy are in id/ and en/ (per width): 01/05 e4a-<s>-pustaka (section with the «now on» line and the stamped options, 8A disabled with its line, 8C enabled), 03/07 and 04/08 the head's and the learner's pages, and e4a-b-basi (the stale press); the words are in langkah.json (words_bagian, kendali_8A, kendali_8C, baris_sekarang).
+
+RED — E4A-basi (the stale-page press, last, fresh load): school b's admin loads the 8C form, the platform admin withdraws the target release's distribution (the product's own call), the admin presses. The action answers correctly: it redirects to /studio/kanonik?bagian=koreksi&hasil=gagal&baris=<assignment>&kode=RELEASE_MOVE_TARGET_UNAVAILABLE#koreksi (not ACTION_FAILED), the class stays on R1. But the page the person lands on shows NEITHER Daisy's line («Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini…») NOR any other: no outcome line is on the page at all. Reason seen in the page: once the target is withdrawn the class has no option left, so the «Koreksi» section is not drawn (bisaPindah is empty), and the outcome line (HasilDi for that row) lives inside the section, so it is drawn for nobody. The person who pressed sees the Pustaka list with no word and no form: the press seems to have done nothing. Screenshot id/…/08-e4a-b-basi.png (and the same in EN, at all widths); the URL is in basi-url-penuh/.
+What would make it green: the line shown outside the vanished section (e.g. the page banner), or the section kept for a row that carries an outcome.
+Limit (named): the not-started class 8C on the older release is ARRANGED by the world builder (one guarded update, guard enabled again): after a key correction the product moves a not-started class, so no product path leaves one behind.

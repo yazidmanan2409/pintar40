@@ -1,0 +1,112 @@
+{
+  "perjalanan": "ar-e4a",
+  "nama": "AR-E E4a · a receiving school moves its own class from Pustaka",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-10T09:15:06.478Z",
+  "langkah": [
+    {
+      "id": "E4A-a-admin",
+      "judul": "the admin of school a opens Pustaka (/studio/kanonik): «Koreksi» for its own classes",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4A-basi (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4A-a-tekan",
+      "judul": "school a's admin moves the not-started class 8C to the corrected release",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4A-basi (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4A-ds.a.kaprodi",
+      "judul": "ds.a.kaprodi (kepala-prodi) opens /studio/kanonik",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4A-basi (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4A-ds.a.murid1",
+      "judul": "ds.a.murid1 (murid) opens /studio/kanonik",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4A-basi (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4A-b-admin",
+      "judul": "the admin of school b opens Pustaka (/studio/kanonik): «Koreksi» for its own classes",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4A-basi (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4A-ds.b.kaprodi",
+      "judul": "ds.b.kaprodi (kepala-prodi) opens /studio/kanonik",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4A-basi (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4A-ds.b.murid1",
+      "judul": "ds.b.murid1 (murid) opens /studio/kanonik",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4A-basi (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4A-basi",
+      "judul": "school b's admin presses a move whose target release was withdrawn after the page loaded",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4a-b-basi"
+      ],
+      "amatan": [],
+      "data": {
+        "distribusi_target": "ada",
+        "url_penuh": "/studio/kanonik?bagian=koreksi&hasil=gagal&baris=d5dabcab-6944-4239-9759-09d7f0f780da&kode=RELEASE_MOVE_TARGET_UNAVAILABLE#koreksi",
+        "words_halaman": "Langsung ke isi PINTAR Ciutkan navigasi SMP Sintetis Merpati Konfigurasi Pendataan Aktivasi akun Studio Laporkan masalah ID EN Masuk sebagai Sri Wahyuni Keluar Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Aturan Asesmen Bank Soal Tinjauan Integritas Pustaka PINTAR Paket yang disusun PINTAR dan diizinkan untuk sekolah Anda. Bisa disediakan untuk kelas, tidak bisa disunting. Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. 10 Des 2026, 16.15 WIB Lihat seperti murid Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Hanya dapat dibaca dan disediakan untuk kelas. Izin untuk paket ini sudah berakhir. Murid yang sedang mengerjakan tetap bisa menyelesaikannya; pengerjaan baru tidak dibuka lagi. Lihat seperti murid",
+        "kalimat_basi": null
+      },
+      "tab": 0,
+      "url": "/studio/kanonik",
+      "ms": 7796
+    }
+  ],
+  "sebagian": "resumed (AUDIT_MULAI_DARI / AUDIT_LEWATI): some steps were not walked",
+  "selesai": "2026-12-10T09:15:16.886Z",
+  "sampai_akhir": true
+}

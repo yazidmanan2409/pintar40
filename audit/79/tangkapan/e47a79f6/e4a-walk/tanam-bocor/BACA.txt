@@ -1,0 +1,19 @@
+EVIDENCE PACKAGE · AR-E E4a check
+Run validity: FAILED (8 assertion(s) MERAH)
+Product commit: e47a79f61ae5fde8164832d78eb457a7da53c147 (siap.sh --app READY: siap: disk ok (47.0G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131140000); siap: app ok (pid 5197 from /home/user/ard2, stamped e47a79f61ae5); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-e4a-bocor-id); READY; last migration after load 20270131140000)
+Script commit: 7640e16bdeb425cf24785c2b861ea2595bfdd310
+Run: 2026-12-10T09:11:51.552Z to 2026-12-10T09:13:34.728Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: ar79/e4a: e47a79f61ae5fde8164832d78eb457a7da53c147 at the start (2026-12-10T09:11:52.781Z), e47a79f61ae5fde8164832d78eb457a7da53c147 at the end (2026-12-10T09:13:34.292Z); asked e47a79f61ae5fde8164832d78eb457a7da53c147: SAME
+Steps: 6 REACHED, 0 STOPPED. Assertions: 11 HIJAU, 8 MERAH (1 file(s) ar-e4a.jsonl).
+Visible text: 10 words_* record(s) in langkah.json. Screens: 6 PNG(s).
+Stated limit: the not-started class 8C on the original release is ARRANGED by the world builder (one guarded update, the guard enabled again; dunia's own check proves it): a not-started class on an older release cannot arise through the product after the key correction, which moves it; the press is the product's own move (moveReleaseAction); the owner school's name and the library title are read from the database and looked for on the page; the head of department lands on the purpose chooser and presses its first pair; the page reached is recorded
+Files:
+  ar-e4a/standar-id-1280/ar-e4a.jsonl
+  ar-e4a/standar-id-1280/langkah.json
+  ar-e4a/standar-id-1280/01-e4a-a-pustaka.png
+  ar-e4a/standar-id-1280/02-e4a-ds-a-kaprodi.png
+  ar-e4a/standar-id-1280/03-e4a-ds-a-murid1.png
+  ar-e4a/standar-id-1280/04-e4a-b-pustaka.png
+  ar-e4a/standar-id-1280/05-e4a-ds-b-kaprodi.png
+  ar-e4a/standar-id-1280/06-e4a-ds-b-murid1.png

@@ -1,0 +1,331 @@
+{
+  "perjalanan": "ar-e4a",
+  "nama": "AR-E E4a · a receiving school moves its own class from Pustaka",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-10T09:06:37.376Z",
+  "langkah": [
+    {
+      "id": "E4A-a-admin",
+      "judul": "the admin of school a opens Pustaka (/studio/kanonik): «Koreksi» for its own classes",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4a-a-pustaka"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/studio/kanonik",
+        "words_bagian": "Move an assignment to another release 8A · now on the release of 10 Dec 2026, 16.06 WIB Release to move to — 10 Dec 2026, 16.06 WIB Reason for the move Move This assignment cannot be moved: a student has already started it. To use another release, make a new assignment. 8C · now on the release of 10 Dec 2026, 16.06 WIB Release to move to — 10 Dec 2026, 16.06 WIB Reason for the move Move",
+        "kendali_8A": {
+          "ada": true,
+          "selectNonaktif": true,
+          "tombolNonaktif": true,
+          "selectKet": {
+            "id": "koreksi-alasan-3ba8388b-39eb-4135-ade6-8ed6bb7afaaa",
+            "teks": "This assignment cannot be moved: a student has already started it. To use another release, make a new assignment."
+          },
+          "tombolKet": {
+            "id": "koreksi-alasan-3ba8388b-39eb-4135-ade6-8ed6bb7afaaa",
+            "teks": "This assignment cannot be moved: a student has already started it. To use another release, make a new assignment."
+          },
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "00c1eed8-0af7-4a56-a8cf-7faeb8182478",
+              "nonaktif": true,
+              "teks": "10 Dec 2026, 16.06 WIB"
+            }
+          ]
+        },
+        "kendali_8C": {
+          "ada": true,
+          "selectNonaktif": false,
+          "tombolNonaktif": false,
+          "selectKet": null,
+          "tombolKet": null,
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "00c1eed8-0af7-4a56-a8cf-7faeb8182478",
+              "nonaktif": false,
+              "teks": "10 Dec 2026, 16.06 WIB"
+            }
+          ]
+        },
+        "form_8B_dicatat": false,
+        "baris_sekarang": [
+          "now on the release of 10 Dec 2026, 16.06 WIB",
+          "now on the release of 10 Dec 2026, 16.06 WIB"
+        ],
+        "opsi_tanpa_stempel": [],
+        "angka_tersisa": [],
+        "nama_pemilik_ada": 0,
+        "nama_atau_judul_di_halaman_luar_bagian": 2
+      },
+      "tab": 0,
+      "url": "/studio/kanonik",
+      "ms": 6073
+    },
+    {
+      "id": "E4A-a-tekan",
+      "judul": "school a's admin moves the not-started class 8C to the corrected release",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-e4a-a-setelah-pindah"
+      ],
+      "amatan": [],
+      "data": {
+        "setelah_tekan": "00c1eed8-0af7-4a56-a8cf-7faeb8182478|1",
+        "words_setelah": "Skip to content PINTAR Studio Sign out Open menu Studio Home Create a package Review queue PINTAR Library Assessment rules Item bank Integrity review PINTAR Library Packages PINTAR wrote and opened to your school. They can be made available to classes; they cannot be edited. Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Readable, and can be made available to classes only. 10 Dec 2026, 16.06 WIB See it as a student Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Readable, and can be made available to classes only. 10 Dec 2026, 16.06 WIB See it as a student Move an assignment to another release ✓Saved. That assignment now uses this release. 8A · now on the release of 10 Dec 2026, 16.06 WIB Release to move to — 10 Dec 2026, 16.06 WIB Reason for the move Move This assignment cannot be moved: a student has already started it. To use another release, make a new assignment."
+      },
+      "tab": 0,
+      "url": "/studio/kanonik",
+      "ms": 21626
+    },
+    {
+      "id": "E4A-ds.a.kaprodi",
+      "judul": "ds.a.kaprodi (kepala-prodi) opens /studio/kanonik",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e4a-ds-a-kaprodi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/kanonik",
+        "form_pindah": 1,
+        "words_halaman": "Skip to content PINTAR Studio Sign out Open menu Studio Home Create a package Review queue PINTAR Library Item bank Integrity review PINTAR Library Packages PINTAR wrote and opened to your school. They can be made available to classes; they cannot be edited. Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Readable, and can be made available to classes only. 10 Dec 2026, 16.06 WIB See it as a student Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Readable, and can be made available to classes only. 10 Dec 2026, 16.06 WIB See it as a student Move an assignment to another release 8A · now on the release of 10 Dec 2026, 16.06 WIB Release to move to — 10 Dec 2026, 16.06 WIB Reason for the move Move This assignment cannot be moved: a student has already started it. To use another release, make a new assignment.",
+        "words_bagian": "Move an assignment to another release 8A · now on the release of 10 Dec 2026, 16.06 WIB Release to move to — 10 Dec 2026, 16.06 WIB Reason for the move Move This assignment cannot be moved: a student has already started it. To use another release, make a new assignment.",
+        "kendali_8A": {
+          "ada": true,
+          "selectNonaktif": true,
+          "tombolNonaktif": true,
+          "selectKet": {
+            "id": "koreksi-alasan-3ba8388b-39eb-4135-ade6-8ed6bb7afaaa",
+            "teks": "This assignment cannot be moved: a student has already started it. To use another release, make a new assignment."
+          },
+          "tombolKet": {
+            "id": "koreksi-alasan-3ba8388b-39eb-4135-ade6-8ed6bb7afaaa",
+            "teks": "This assignment cannot be moved: a student has already started it. To use another release, make a new assignment."
+          },
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "00c1eed8-0af7-4a56-a8cf-7faeb8182478",
+              "nonaktif": true,
+              "teks": "10 Dec 2026, 16.06 WIB"
+            }
+          ]
+        },
+        "kendali_8C_dicatat": {
+          "ada": false
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 8497
+    },
+    {
+      "id": "E4A-ds.a.murid1",
+      "judul": "ds.a.murid1 (murid) opens /studio/kanonik",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e4a-ds-a-murid1"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/kanonik",
+        "form_pindah": 0,
+        "words_halaman": "Skip to content PINTAR This page is for content staff. Your account does not have access to the Studio yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Go to the start page My account Not your account? Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_bagian": ""
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5391
+    },
+    {
+      "id": "E4A-b-admin",
+      "judul": "the admin of school b opens Pustaka (/studio/kanonik): «Koreksi» for its own classes",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-e4a-b-pustaka"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/studio/kanonik",
+        "words_bagian": "Move an assignment to another release 8A · now on the release of 10 Dec 2026, 16.06 WIB Release to move to — 10 Dec 2026, 16.06 WIB Reason for the move Move This assignment cannot be moved: a student has already started it. To use another release, make a new assignment. 8C · now on the release of 10 Dec 2026, 16.06 WIB Release to move to — 10 Dec 2026, 16.06 WIB Reason for the move Move",
+        "kendali_8A": {
+          "ada": true,
+          "selectNonaktif": true,
+          "tombolNonaktif": true,
+          "selectKet": {
+            "id": "koreksi-alasan-299806c2-1b27-4daa-ae05-1ea13fbd948f",
+            "teks": "This assignment cannot be moved: a student has already started it. To use another release, make a new assignment."
+          },
+          "tombolKet": {
+            "id": "koreksi-alasan-299806c2-1b27-4daa-ae05-1ea13fbd948f",
+            "teks": "This assignment cannot be moved: a student has already started it. To use another release, make a new assignment."
+          },
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "00c1eed8-0af7-4a56-a8cf-7faeb8182478",
+              "nonaktif": true,
+              "teks": "10 Dec 2026, 16.06 WIB"
+            }
+          ]
+        },
+        "kendali_8C": {
+          "ada": true,
+          "selectNonaktif": false,
+          "tombolNonaktif": false,
+          "selectKet": null,
+          "tombolKet": null,
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "00c1eed8-0af7-4a56-a8cf-7faeb8182478",
+              "nonaktif": false,
+              "teks": "10 Dec 2026, 16.06 WIB"
+            }
+          ]
+        },
+        "form_8B_dicatat": false,
+        "baris_sekarang": [
+          "now on the release of 10 Dec 2026, 16.06 WIB",
+          "now on the release of 10 Dec 2026, 16.06 WIB"
+        ],
+        "opsi_tanpa_stempel": [],
+        "angka_tersisa": [],
+        "nama_pemilik_ada": 0,
+        "nama_atau_judul_di_halaman_luar_bagian": 2
+      },
+      "tab": 0,
+      "url": "/studio/kanonik",
+      "ms": 5840
+    },
+    {
+      "id": "E4A-ds.b.kaprodi",
+      "judul": "ds.b.kaprodi (kepala-prodi) opens /studio/kanonik",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-e4a-ds-b-kaprodi"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/kanonik",
+        "form_pindah": 2,
+        "words_halaman": "Skip to content PINTAR Studio Sign out Open menu Studio Home Create a package Review queue PINTAR Library Item bank Integrity review PINTAR Library Packages PINTAR wrote and opened to your school. They can be made available to classes; they cannot be edited. Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Readable, and can be made available to classes only. 10 Dec 2026, 16.06 WIB See it as a student Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Readable, and can be made available to classes only. 10 Dec 2026, 16.06 WIB See it as a student Move an assignment to another release 8A · now on the release of 10 Dec 2026, 16.06 WIB Release to move to — 10 Dec 2026, 16.06 WIB Reason for the move Move This assignment cannot be moved: a student has already started it. To use another release, make a new assignment. 8C · now on the release of 10 Dec 2026, 16.06 WIB Release to move to — 10 Dec 2026, 16.06 WIB Reason for the move Move",
+        "words_bagian": "Move an assignment to another release 8A · now on the release of 10 Dec 2026, 16.06 WIB Release to move to — 10 Dec 2026, 16.06 WIB Reason for the move Move This assignment cannot be moved: a student has already started it. To use another release, make a new assignment. 8C · now on the release of 10 Dec 2026, 16.06 WIB Release to move to — 10 Dec 2026, 16.06 WIB Reason for the move Move",
+        "kendali_8A": {
+          "ada": true,
+          "selectNonaktif": true,
+          "tombolNonaktif": true,
+          "selectKet": {
+            "id": "koreksi-alasan-299806c2-1b27-4daa-ae05-1ea13fbd948f",
+            "teks": "This assignment cannot be moved: a student has already started it. To use another release, make a new assignment."
+          },
+          "tombolKet": {
+            "id": "koreksi-alasan-299806c2-1b27-4daa-ae05-1ea13fbd948f",
+            "teks": "This assignment cannot be moved: a student has already started it. To use another release, make a new assignment."
+          },
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "00c1eed8-0af7-4a56-a8cf-7faeb8182478",
+              "nonaktif": true,
+              "teks": "10 Dec 2026, 16.06 WIB"
+            }
+          ]
+        },
+        "kendali_8C_dicatat": {
+          "ada": true,
+          "selectNonaktif": false,
+          "tombolNonaktif": false,
+          "selectKet": null,
+          "tombolKet": null,
+          "opsi": [
+            {
+              "nilai": "",
+              "nonaktif": true,
+              "teks": "—"
+            },
+            {
+              "nilai": "00c1eed8-0af7-4a56-a8cf-7faeb8182478",
+              "nonaktif": false,
+              "teks": "10 Dec 2026, 16.06 WIB"
+            }
+          ]
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 8468
+    },
+    {
+      "id": "E4A-ds.b.murid1",
+      "judul": "ds.b.murid1 (murid) opens /studio/kanonik",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-e4a-ds-b-murid1"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/studio/kanonik",
+        "form_pindah": 0,
+        "words_halaman": "Skip to content PINTAR This page is for content staff. Your account does not have access to the Studio yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Go to the start page My account Not your account? Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_bagian": ""
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 5597
+    },
+    {
+      "id": "E4A-basi",
+      "judul": "school b's admin presses a move whose target release was withdrawn after the page loaded",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-e4a-b-basi"
+      ],
+      "amatan": [],
+      "data": {
+        "distribusi_target": "ada",
+        "words_halaman": "Skip to content PINTAR Studio Sign out Open menu Studio Home Create a package Review queue PINTAR Library Assessment rules Item bank Integrity review PINTAR Library Packages PINTAR wrote and opened to your school. They can be made available to classes; they cannot be edited. Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Readable, and can be made available to classes only. 10 Dec 2026, 16.06 WIB See it as a student Barisan Bilangan Kanon Matematika · SMP · Kelas 8 · PINTAR Kurikulum Nasional Readable, and can be made available to classes only. The permission for this package has ended. Students already working on it can finish; no new attempt opens. See it as a student",
+        "kalimat_basi": null
+      },
+      "tab": 0,
+      "url": "/studio/kanonik",
+      "ms": 8114
+    }
+  ],
+  "selesai": "2026-12-10T09:07:47.696Z",
+  "sampai_akhir": true
+}
