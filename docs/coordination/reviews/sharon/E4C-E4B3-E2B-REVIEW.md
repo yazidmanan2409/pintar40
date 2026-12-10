@@ -58,3 +58,7 @@ The merged E2a carries the regression: **E2A-D04** («nobody, with both CAN_DRAF
 - Daisy's §2 PASS on the two keys, head the same at start and end (relayed by Bob, 04:56Z).
 - The retro.test.ts +1 line is the declared R2-KOSONG-01 exception.
 - A head or base move lapses this FINAL. No S8 (no migration). Bob merges with a sha-pinned merge commit.
+
+## E4b3 CLOSED on main (read 05:48Z)
+
+Merge `4fc9c579` (parents ddd7f029 and 8674da32, the sha of my FINAL). Main ci 48476685659: completed/success, 19/19, updated 05:41:53Z; main unmoved at 05:48Z. No migration, so no S8.

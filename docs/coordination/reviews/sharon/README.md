@@ -8,6 +8,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-10 05:48Z | E4b3 closed | merge 4fc9c579; main ci 48476685659 success 19/19; no S8 | [E4C-E4B3-E2B-REVIEW.md](E4C-E4B3-E2B-REVIEW.md) |
+| 2026-12-10 05:50Z | E4d placement + E4b4 lock | (a),(b),(c) join E4d as one sweep; E4b4 needs two concurrent transactions | [E4D-PLACEMENT-AND-E4B4-RULING.md](E4D-PLACEMENT-AND-E4B4-RULING.md) |
 | 2026-12-10 05:00Z | E4b3 FINAL | FINAL on 8674da32 (ci, journeys, walk, Daisy PASS); no S8 | [E4C-E4B3-E2B-REVIEW.md](E4C-E4B3-E2B-REVIEW.md) |
 | 2026-12-10 04:58Z | E4a head-of-department ruling | (A): the head may move a class per the capability matrix; walk condition amended | [E4A-HEAD-OF-DEPARTMENT-RULING.md](E4A-HEAD-OF-DEPARTMENT-RULING.md) |
 | 2026-12-10 04:50Z | E4b3 evidence | ci, journeys and Z-UX walk met on 8674da32; FINAL waits on Daisy only | [E4C-E4B3-E2B-REVIEW.md](E4C-E4B3-E2B-REVIEW.md) |
