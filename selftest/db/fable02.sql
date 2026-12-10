@@ -1401,6 +1401,24 @@ begin
     update public.learning_assignments set plp_release_id = v_rel4 where id = v_la;
     ok := false; detail := detail || 'a release was swapped without a recorded move; ';
   exception when others then null; end;
+  -- RESTATED (E4a, 20270131140000): a class is moved only onto a PUBLISHED release (Sharon's ruling). The target was a bare draft row;
+  -- it now climbs the ladder to PUBLISHED exactly as v_rel3 does in F02-T19, so the move under test is the one a teacher can make.
+  update public.plp_releases set status = 'STRUCTURED' where id = v_rel4;
+  update public.plp_releases set status = 'VALIDATED'  where id = v_rel4;
+  update public.plp_releases set status = 'IN_REVIEW'  where id = v_rel4;
+  perform selftest.as_user('alpha-hod@synthetic.pintar.test');
+  perform selftest.as_release_writer();
+  update public.plp_releases set status = 'APPROVED', reviewed_by_person_id = v_hod where id = v_rel4;
+  perform selftest.as_signed_in();
+  perform selftest.as_release_writer();
+  update public.plp_releases set status = 'FROZEN' where id = v_rel4;
+  perform selftest.as_signed_in();
+  perform selftest.as_owner();
+  perform selftest.as_user('alpha-admin@synthetic.pintar.test');
+  perform selftest.as_release_writer();
+  update public.plp_releases set status = 'PUBLISHED' where id = v_rel4;
+  perform selftest.as_signed_in();
+  perform selftest.as_owner();
   perform selftest.as_user('alpha-guru@synthetic.pintar.test');
   perform public.move_learning_assignment_release(v_la, v_rel4, 'koreksi materi');
   perform selftest.as_owner();

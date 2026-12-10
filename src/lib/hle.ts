@@ -1307,6 +1307,7 @@ export type HleEvent =
   | "studio.terbitan.kode.release_not_allowed"
   | "studio.terbitan.kode.release_move_started"
   | "studio.terbitan.kode.release_move_no_cycle_definition"
+  | "studio.terbitan.kode.release_move_target_unavailable"
   | "studio.terbitan.kode.release_publish_not_allowed"
   | "studio.terbitan.kode.release_school_not_allowed"
   | "studio.terbitan.kode.release_course_not_approved"
@@ -5933,6 +5934,7 @@ const table: Table = {
   // DAISY-31 (BOB-35): Studio's «Koreksi» refused, by its two causes; the second names the tests by the titles learners see
   "studio.terbitan.kode.release_move_started": { default: "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru.", en: "This assignment cannot be moved: a student has already started it. To use another release, make a new assignment." },
   "studio.terbitan.kode.release_move_no_cycle_definition": { default: "Terbitan tujuan belum punya Pemetaan Awal dan Uji Penguasaan, jadi penugasan tidak bisa dipindahkan ke sana. Pilih terbitan lain.", en: "The target release has no Initial Mapping and Mastery Check yet, so the assignment cannot be moved there. Choose another release." },
+  "studio.terbitan.kode.release_move_target_unavailable": { default: "Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini. Muat ulang halaman untuk melihat pilihan yang ada sekarang.", en: "This release can no longer be chosen for this class. Reload the page to see the choices available now." },
   "studio.terbitan.kode.release_not_allowed": { default: "Anda tidak berwenang membuat atau mengunci terbitan di sekolah ini.", en: "You are not allowed to create or lock releases in this school." },
   "studio.terbitan.kode.release_publish_not_allowed": { default: "Anda tidak berwenang menerbitkan atau menarik terbitan di sekolah ini.", en: "You are not allowed to publish or withdraw releases in this school." },
   "studio.terbitan.kode.release_school_not_allowed": { default: "Terbitan dibuat dari Paket Pembelajaran sekolah, bukan dari pustaka nasional.", en: "A release is made from a school's package, not from the national library." },

@@ -52,23 +52,34 @@ function dunia(tanaman: Tanam[]): string[] {
     langkah("tegas", "kadep", tegaskan("k1")),
     `perform set_config('c1.rel2', (select k.corrected_release_id::text from public.key_corrections k where k.id = current_setting('c1.k1')::uuid), true);`,
     `perform set_config('c1.rel1', (select k.release_id::text from public.key_corrections k where k.id = current_setting('c1.k1')::uuid), true);`,
+    // RESTATED (E4a, 20270131140000): a class is moved only onto a PUBLISHED release, so the old release R1 (superseded by the correction) is no
+    // longer a target. Class B is put back on R1, as LEGACY data could hold it (the harness's hand, never a product path), and every
+    // probe that used R1 as B's target now asks for R2, the published one. Nothing else in the steps changes.
+    paksa(`update public.assessment_assignments x set assessment_definition_id = (select d1.id from public.assessment_definitions d1
+             join public.assessment_definitions d2 on d2.mode = d1.mode where d2.id = x.assessment_definition_id
+              and (d1.course_id = (select r.course_id from public.plp_releases r where r.id = current_setting('c1.rel1')::uuid)
+                   or d1.module_id in (select m.id from public.modules m where m.course_id = (select r.course_id from public.plp_releases r where r.id = current_setting('c1.rel1')::uuid))))
+           where x.learning_assignment_id = current_setting('c1.pb_la')::uuid`),
+    paksa(`update public.learning_assignments set plp_release_id = current_setting('c1.rel1')::uuid,
+             course_id = (select r.course_id from public.plp_releases r where r.id = current_setting('c1.rel1')::uuid)
+           where id = current_setting('c1.pb_la')::uuid`),
     ...tanaman.map((t) => tanam(t.fn, t.dari, t.jadi)),
     // D01: A has started: the read and the press say the same code
     baca("a_baca", "guru", G("p1_la"), G("rel2")),
     gerak("a_gerak", "guru", G("p1_la"), G("rel2")),
     // B is clean toward R1 (the old release stays in the lineage): the read is empty
-    baca("b_baca", "guru", G("pb_la"), G("rel1")),
+    baca("b_baca", "guru", G("pb_la"), G("rel2")),
     // the target has no approved POST_TEST definition: the same code from the read and the press
     paksa(`update public.assessment_definitions d set status = 'VALIDATED' where d.mode = 'POST_TEST' and d.course_id is not null
-             and d.course_id = (select r.course_id from public.plp_releases r where r.id = current_setting('c1.rel1')::uuid)`),
+             and d.course_id = (select r.course_id from public.plp_releases r where r.id = current_setting('c1.rel2')::uuid)`),
     paksa(`update public.assessment_definitions d set status = 'VALIDATED' where d.mode = 'POST_TEST'
-             and d.module_id in (select m.id from public.modules m where m.course_id = (select r.course_id from public.plp_releases r where r.id = current_setting('c1.rel1')::uuid))`),
-    baca("b_baca_tanpa", "guru", G("pb_la"), G("rel1")),
-    gerak("b_gerak_tanpa", "guru", G("pb_la"), G("rel1")),
+             and d.module_id in (select m.id from public.modules m where m.course_id = (select r.course_id from public.plp_releases r where r.id = current_setting('c1.rel2')::uuid))`),
+    baca("b_baca_tanpa", "guru", G("pb_la"), G("rel2")),
+    gerak("b_gerak_tanpa", "guru", G("pb_la"), G("rel2")),
     paksa(`update public.assessment_definitions d set status = 'APPROVED' where d.mode = 'POST_TEST' and d.status = 'VALIDATED'
-             and (d.course_id = (select r.course_id from public.plp_releases r where r.id = current_setting('c1.rel1')::uuid)
-                  or d.module_id in (select m.id from public.modules m where m.course_id = (select r.course_id from public.plp_releases r where r.id = current_setting('c1.rel1')::uuid)))`),
-    baca("b_baca_pulih", "guru", G("pb_la"), G("rel1")),
+             and (d.course_id = (select r.course_id from public.plp_releases r where r.id = current_setting('c1.rel2')::uuid)
+                  or d.module_id in (select m.id from public.modules m where m.course_id = (select r.course_id from public.plp_releases r where r.id = current_setting('c1.rel2')::uuid)))`),
+    baca("b_baca_pulih", "guru", G("pb_la"), G("rel2")),
     // D02: no oracle, codes only
     baca("o_lain", "lain", G("p1_la"), G("rel2")),
     baca("o_murid", "m1", G("p1_la"), G("rel2")),
@@ -76,10 +87,10 @@ function dunia(tanaman: Tanam[]): string[] {
     baca("o_hilang_rilis", "guru", G("p1_la"), `gen_random_uuid()`),
     langkah("o_teks", "guru", `select bool_and(jsonb_typeof(e) = 'string') from jsonb_array_elements(public.release_move_readiness(${G("p1_la")}, ${G("rel2")})) e`),
     // D04: B is clean; a learner starts after the page asked; the press is refused with the code the read now gives
-    baca("s_sebelum", "guru", G("pb_la"), G("rel1")),
+    baca("s_sebelum", "guru", G("pb_la"), G("rel2")),
     `perform pg_temp.c1_duduk('m5', ${G("pb_pre")}, true, false, 's5');`,
-    gerak("s_gerak", "guru", G("pb_la"), G("rel1")),
-    baca("s_sesudah", "guru", G("pb_la"), G("rel1")),
+    gerak("s_gerak", "guru", G("pb_la"), G("rel2")),
+    baca("s_sesudah", "guru", G("pb_la"), G("rel2")),
   ];
 }
 
