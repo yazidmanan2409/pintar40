@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-10 06:55Z | E4a frozen 0d974233 | content MET; (c) red line read from CI; fixtures accepted; per-lineage WHERE accepted not taken; FINAL waits on ci, journeys, walk, Daisy | [E4A-REBUILD-REVIEW-2395db9b.md](E4A-REBUILD-REVIEW-2395db9b.md) |
 | 2026-12-10 06:36Z | E7 waiting count | NO: a receiving school's reports do not add to the single waiting count; owner school counts once per item | [E7-REPORT-NOTE-AND-PAGE-RULING.md](E7-REPORT-NOTE-AND-PAGE-RULING.md) |
 | 2026-12-10 06:15Z | E7 note and page | optional own-school note accepted, closed reason required; page = /studio/tinjau with conditions | [E7-REPORT-NOTE-AND-PAGE-RULING.md](E7-REPORT-NOTE-AND-PAGE-RULING.md) |
 | 2026-12-10 05:48Z | E4b3 closed | merge 4fc9c579; main ci 48476685659 success 19/19; no S8 | [E4C-E4B3-E2B-REVIEW.md](E4C-E4B3-E2B-REVIEW.md) |
