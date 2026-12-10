@@ -95,3 +95,15 @@ Still open for FINAL on this exact sha (a head or base move lapses it): ci 48533
 - Journeys 48534522851: completed/success, 2/2 jobs (A 149110262561, B 149110263071), updated 11:57:20Z; both job logs show `RELEASE_SHA: 90911d638f83ab62befef5257c29e8eba455073b`.
 - PR #69 head 90911d63 and main 4fc9c579 unmoved at 12:00Z.
 - Still open for FINAL: Z-UX's walk on both pages (stale press, ID+EN, 1280/390/320) and Daisy's PASS.
+
+## E4a FINAL on 90911d638f83ab62befef5257c29e8eba455073b (13:30Z)
+
+**FINAL, content and evidence.** Read at 13:28Z from git and the API: PR #69 head 90911d63, base and main 4fc9c579, open, mergeable clean, 0 behind; no protected path but the one approved `ci.yml` line; no trailers or identifiers.
+- Delta read (11:35Z): Addendum 2 conditions 1 to 4 met; D168-K4-1 restatement accepted; the earlier content MET and Addendum (07:12Z) carry over.
+- ci 48533818779 success 19/19 (11:52:11Z); F05-T14 `t` before the plant and `f` under it, read from CI's own log. Journeys 48534522851 success 2/2 (11:57:20Z); RELEASE_SHA 90911d63 in both job logs.
+- Z-UX's walks, read from `claude/audit-79-world` (`audit/79/tangkapan/90911d63/e4a-walk` and `e4a-pemilik`, VERDICT.md): ACCEPTED, Pustaka 72/72 per language, owner's package page and forged-row check 21/21 per language, ID+EN 1280/390/320, remote head SAME, digests ok. Ruling A held (the head of department sees the form as the admin does; the learner none); the stale press shows the heading and the whole line, never «Ada kendala di PINTAR»; forged addresses draw nothing, heading included; plants «hapus» and «bocor» turn their assertions red. Named limits: the not-started classes are arranged by the world builder with one guarded update each, and the owner page's «no longer PUBLISHED» is the harness's hand.
+- Daisy's §2 PASS on 90911d63: read from her restart note on `lane-daisy` f6bbb339 («§2 PASS given on 90911d63, words SAMA 3, both walks read from Z-UX's captures»).
+- Staging BEFORE (Bob, read-only): 330 applied, last 20270131130000, neither function present, 80 ACTIVE assignments; main unmoved, so it stands.
+- A head or base move lapses this FINAL (strict checks: main must not move before Bob's merge). Bob merges with a sha-pinned merge commit on 90911d63.
+- S8 after the merge needs: the staging workflow success, Bob's read-only AFTER (331 applied, latest 20270131140000; `release_move_options(uuid)` execute authenticated only, `release_move_target_reason` no client role, the registry row STAFF/CAPABILITY/CAN_ASSIGN_LEARNING, the move and readiness asking the one rule, `move_learning_assignment_release` execute grants unchanged from BEFORE), main ci on the merge commit, then my S8.
+- Non-blocking, recorded: the `koreksi-hasil.ts` comment about capability gating (true on the owner's page, not on Pustaka) is for the next change to that file.
