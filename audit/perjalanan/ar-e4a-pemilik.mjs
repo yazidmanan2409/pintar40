@@ -29,6 +29,7 @@ const BARIS = EN ? "This release can no longer be chosen for this class. Reload 
 const KATA_BASI = EN ? "This release can no longer be chosen for this class" : "Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini";
 const KATA_PALSU = EN ? "PINTAR ran into a problem" : "Ada kendala di PINTAR";
 const STEMPEL = /\d{1,2}\s+[A-Za-z]{3,9}\.?\s+\d{4},?\s+\d{1,2}[.:]\d{2}/;
+const TANAM = new Set((process.env.AUDIT_E4A_PEMILIK_TANAM ?? "").split(",").map((x) => x.trim()).filter(Boolean));
 const sql = (q) => execFileSync("psql", [process.env.SUPABASE_DB_URL, "-X", "-qAt", "-v", "ON_ERROR_STOP=1", "-c", q], { encoding: "utf8" }).trim();
 let D;
 let merahSemua = 0;
@@ -60,6 +61,7 @@ for (const lebar of LEBAR) {
   const alamatAneh = (jalur, baris) => `${jalur}${jalur.includes("?") ? "&" : "?"}bagian=koreksi&hasil=gagal&baris=${baris}&kode=RELEASE_MOVE_TARGET_UNAVAILABLE#koreksi`;
   const aneh = async (jalur, baris, p, bukanJudul) => {
     await j.page.goto(`${APP}${alamatAneh(jalur, baris)}`); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1200);
+    if (TANAM.has("bocor")) await j.page.evaluate(([g, h]) => { const m = document.querySelector("main") ?? document.body; const e = document.createElement("h2"); e.textContent = h; m.appendChild(e); const p = document.createElement("p"); p.textContent = g; m.appendChild(p); }, [BARIS, JUDUL]);
     const t = await teksBody(), b = await teksBagian();
     return { garis: t.includes(KATA_BASI), judul_di_bagian: b.includes(JUDUL), judul_di_halaman: t.includes(JUDUL), form: await j.page.locator("form[id^=koreksi-]").count(), url: new URL(j.page.url()).pathname };
   };
@@ -88,6 +90,7 @@ for (const lebar of LEBAR) {
     sql(`do $$ begin alter table public.plp_releases disable trigger user; update public.plp_releases set status = 'SUPERSEDED' where id = '${R2}'; alter table public.plp_releases enable trigger user; end $$`);
     await f.locator("button[type=submit], button:not([type])").first().click();
     await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(2500);
+    if (TANAM.has("hapus")) await j.page.evaluate(([g, h]) => { document.querySelectorAll("#koreksi p, #koreksi h2, #koreksi div").forEach((e) => { const t = e.textContent.trim(); if (t === g || t === h) e.remove(); }); }, [BARIS, JUDUL]);
     const t = await teksBody(), b = await teksBagian();
     const kini = baca(`select plp_release_id from public.learning_assignments where id = '${LA}'`);
     data("url_penuh", j.page.url().replace(APP, "")); data("words_bagian", b.slice(0, 1500)); data("words_halaman", t.slice(0, 2500)); await foto("own-basi");
