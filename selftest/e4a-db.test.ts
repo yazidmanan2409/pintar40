@@ -177,7 +177,11 @@ export const e4aDbTests: SelfTest[] = [
       c.expect(lebar !== null && baris(lebar.a_opsi).length > baris(m.a_opsi).length, `plant: a read that widens its candidates past the school's own and distributed releases was not caught (${baris(lebar?.a_opsi).length} rows)`);
       const bukanTerbit = lari(c, repoRoot, "p_terbit", [{ fn: "public.release_move_target_reason(uuid,uuid,uuid)", dari: "if v_target.status <> 'PUBLISHED' then return 'NOT_PUBLISHED'; end if;", jadi: "" }]);
       c.expect(bukanTerbit !== null && m.b_balik === "PR060:RELEASE_MOVE_TARGET_UNAVAILABLE" && bukanTerbit.b_balik !== m.b_balik, `plant: a target rule without the published check was not caught (${bukanTerbit?.b_balik})`);
-      return c.verdict("a target rule without the published check, a read that skips its authorisation and a read that widens its candidates past the school's own and distributed releases are each seen");
+      // Sharon's Addendum (07:19Z): a plant making one of the three causes raise WITHOUT the detail is seen (the stale press would fall to ACTION_FAILED)
+      const tanpaDetail = lari(c, repoRoot, "p_detail", [{ fn: "public.move_learning_assignment_release(uuid,uuid,text)",
+        dari: "raise exception using detail = 'RELEASE_MOVE_TARGET_UNAVAILABLE',\n      message = 'the target release belongs to another institution", jadi: "raise exception using\n      message = 'the target release belongs to another institution" }]);
+      c.expect(tanpaDetail !== null && m.u_milik === "P0001:RELEASE_MOVE_TARGET_UNAVAILABLE" && tanpaDetail.u_milik !== m.u_milik, `plant: a cause that raises without the detail was not seen (${tanpaDetail?.u_milik})`);
+      return c.verdict("a target rule without the published check, a target refusal without its detail, a read that skips its authorisation and a read that widens its candidates past the school's own and distributed releases are each seen");
     },
   },
 ];
