@@ -25,3 +25,5 @@ Asked one question per item (Bob 01:36Z): does anything contradict a key shipped
 
 16. **Transfer request form (Sharon's E5 ruling, 11 Dec):** if the form does not tell the sending school that the receiving school reads the reason, one line is owed. Not part of E5; word it when the form is next touched (the sender must know the reason is shared, before it types it).
 17. **Typed `/studio/pratinjau/<lesson>` without `?kanonik=1`** (E4d walk): the receiving admin sees «Belum ada paket di sini.» (an empty-looking owner page, no owner fact) instead of the refusal page. Its own unit; use the refusal page's existing line, no new key.
+
+18. **/konfigurasi/transfers body stays Indonesian in an English session** (E5 walk; on main too; the section follows the school's language, not the account toggle). Ruled NOT intended (Daisy, 11 Dec): a signed-in person's own screen follows their chosen language; the school's language governs what is written for others. To S2a (Konfigurasi) of F/G/H, with item 15 (the «Yang menunggu» heading). The EN words of galat.transfer_tak_dapat_dijalankan are then seen there.
