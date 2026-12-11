@@ -185,8 +185,8 @@ export default async function UjiCepat({
 
   // the chapters this class may be tested on: the modules of the material the
   // school has already made available to it, and nothing else
-  const kursus = [...new Set(tugas.filter((x) => x.status === "ACTIVE").map((x) => x.courseId))];
-  const babPerKursus = await Promise.all(kursus.map(async (c) => ({ c, b: await ajar.bab(c) })));
+  const kursus = [...new Map(tugas.filter((x) => x.status === "ACTIVE").map((x) => [x.courseId, x.releaseId] as const))];
+  const babPerKursus = await Promise.all(kursus.map(async ([c, rilis]) => ({ c, b: await ajar.bab(c, rilis) })));
   const bab = babPerKursus.flatMap(({ b }) => b);
   const kursusBab = new Map(babPerKursus.flatMap(({ c, b }) => b.map((x) => [x.id, c] as const)));
 

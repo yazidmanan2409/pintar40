@@ -29,13 +29,13 @@ const tanam = (fn: string, dari: string, jadi: string) =>
      if position(${lit(dari)} in v) = 0 then raise exception 'PLANT_MISSED in ${fn}'; end if;
      execute replace(v, ${lit(dari)}, ${lit(jadi)}); end $p$`);
 const OPSI = "public.release_move_options(uuid)";
-const KAN = (k: string) => `(current_setting('c1.kan')::jsonb ->> '${k}')`;
+export const KAN = (k: string) => `(current_setting('c1.kan')::jsonb ->> '${k}')`;
 const opsi = (k: string, siapa: string | null, la: string) =>
   langkah(k, siapa, `select coalesce(jsonb_agg(jsonb_build_object('keys', (select string_agg(key, ',' order by key) from jsonb_object_keys(to_jsonb(o)) key),
       'id', o.release_id, 'codes', o.codes) order by o.published_at), '[]'::jsonb)::text from public.release_move_options(${la}) o`);
 
-function dunia(tanaman: { fn: string; dari: string; jadi: string }[]): string[] {
-  return [
+/** The receiving school's world up to the governed correction (R2 distributed onward); E4b1's DB test reuses it for the distributed-line press. */
+export const duniaKanonik: string[] = [
     `perform set_config('c1.kan', (select to_jsonb(x)::text from selftest.canonical_package('E4A kanonik ' || current_setting('c1.tag')) x), true); perform selftest.as_owner();`,
     `perform set_config('c1.u_kadmin', (select u.id::text from auth.users u where u.email = 'kanonik-admin@pintar.test'), true);`,
     `perform selftest.as_user('kanonik-admin@pintar.test');
@@ -61,6 +61,11 @@ function dunia(tanaman: { fn: string; dari: string; jadi: string }[]): string[] 
     langkah("kan_aju", "kadmin", `select set_config('c1.kk', public.ajukan_koreksi_kunci(${G("kan_x")}, array[${S("kan_kunci")}], 'uji E4A: kunci jawaban soal ini keliru') ->> 'koreksi', true) is not null`),
     langkah("kan_tegas", "sys", `select (x ->> 'ok') from public.tegaskan_koreksi_kunci(${G("kk")}) x`),
     `perform set_config('c1.rel2', (select k.corrected_release_id::text from public.key_corrections k where k.id = ${G("kk")}), true);`,
+];
+
+function dunia(tanaman: { fn: string; dari: string; jadi: string }[]): string[] {
+  return [
+    ...duniaKanonik,
     ...tanaman.map((t) => tanam(t.fn, t.dari, t.jadi)),
     // after a governed correction a class nobody started is already moved to R2 (KC1), so it has nothing left to be offered
     opsi("b_sudah", "admin", G("kb_la")),
