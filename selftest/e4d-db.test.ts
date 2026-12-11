@@ -76,7 +76,7 @@ function dunia(tanaman: Tanam[]): string[] {
 }
 
 /** The owner's own side: the school's own package, a started class, a confirmed key correction (so the class holds a replaced release). */
-function duniaPemilik(): string[] {
+function duniaPemilik(tanaman: Tanam[] = []): string[] {
   const X = item("p1", "Pertanyaan awal nomor 1");
   return [
     `perform pg_temp.c1_paket('p1'); perform pg_temp.c1_beri('p1');`,
@@ -84,12 +84,37 @@ function duniaPemilik(): string[] {
     langkah("aju", "admin", `${ajukan(X, "B")} is not null`),
     simpanKoreksi("k1", X, "B"),
     langkah("tegas", "kadep", tegaskan("k1")),
+    ...tanaman.map((t) => tanam(t.fn, t.dari, t.jadi)),
     `perform set_config('c1.la_sendiri', (select la.id::text from public.learning_assignments la where la.node_id = ${G("kelas")} and la.plp_release_id = (select k.release_id from public.key_corrections k where k.id = ${G("k1")}) limit 1), true);`,
     keadaan("p_guru", "guru", G("la_sendiri")),
     keadaan("p_lain", "lain", G("la_sendiri")),
+    // Sharon's C1 (05:15Z): the owner's OWN class goes through the same two reads, so its own teacher must get what the owner's direct read shows,
+    // and its own learner and another school nothing
+    langkah("pd_ulang", null, `select jsonb_build_object('judul', c.title, 'pelajaran', coalesce((select jsonb_agg(jsonb_build_object('id', l.id, 'judul', l.title) order by m.ordinal, l.ordinal)
+        from public.modules m join public.lessons l on l.module_id = m.id where m.course_id = c.id), '[]'::jsonb))::text from public.courses c where c.id = ${G("p1")}`),
+    ulang("pu_guru", "guru", G("p1_post")), ulang("pu_admin", "admin", G("p1_post")), ulang("pu_murid", "m1", G("p1_post")), ulang("pu_lain", "lain", G("p1_post")),
+    ulang("pu_pra", "guru", G("p1_pre")),
+    langkah("pd_ringkas", null, `select coalesce(jsonb_agg(jsonb_build_object('penugasan', aa.id, 'judul', d.title, 'mode', d.mode::text, 'soal', d.item_count::int, 'adhoc', d.is_ad_hoc) order by aa.id), '[]'::jsonb)::text
+        from public.assessment_assignments aa join public.assessment_definitions d on d.id = aa.assessment_definition_id where aa.id in (${G("p1_pre")}, ${G("p1_post")})`),
+    langkah("pr_guru", "guru", `select coalesce(jsonb_agg(to_jsonb(r) order by r.penugasan), '[]'::jsonb)::text from public.asesmen_ringkas(array[${G("p1_pre")}, ${G("p1_post")}]) r`),
+    langkah("pr_murid", "m1", `select coalesce(jsonb_agg(to_jsonb(r)), '[]'::jsonb)::text from public.asesmen_ringkas(array[${G("p1_pre")}, ${G("p1_post")}]) r`),
+    langkah("pr_lain", "lain", `select coalesce(jsonb_agg(to_jsonb(r)), '[]'::jsonb)::text from public.asesmen_ringkas(array[${G("p1_pre")}, ${G("p1_post")}]) r`),
+    // C2: the read answers EMPTY for a whole call above 500 ids; the page therefore asks in pieces of 500
+    langkah("pr_501", "guru", `select coalesce(jsonb_agg(to_jsonb(r)), '[]'::jsonb)::text from public.asesmen_ringkas(array[${G("p1_post")}] || array(select gen_random_uuid() from generate_series(1, 500))) r`),
+    langkah("pr_500", "guru", `select coalesce(jsonb_agg(to_jsonb(r)), '[]'::jsonb)::text from public.asesmen_ringkas(array[${G("p1_post")}] || array(select gen_random_uuid() from generate_series(1, 499))) r`),
   ];
 }
 const memoPemilik: { m?: Record<string, string> } = {};
+const memoPlantPemilik = new Map<string, Record<string, string>>();
+/** the owner's own world with a definition replaced, memoised */
+function jalankanPlant(c: Checks, repoRoot: string, tanaman: Tanam[]): Record<string, string> | null {
+  const kunci = JSON.stringify(tanaman);
+  const ada = memoPlantPemilik.get(kunci);
+  if (ada) return ada;
+  const m = jalankan(c, repoRoot, duniaPemilik(tanaman));
+  if (m) memoPlantPemilik.set(kunci, m);
+  return m;
+}
 
 const memo = new Map<string, Record<string, string>>();
 function lari(c: Checks, repoRoot: string, kunci: string, tanaman: Tanam[]): Record<string, string> | null {
@@ -184,6 +209,45 @@ export const e4dDbTests: SelfTest[] = [
       c.expect(m.q_lain === "ok:0" || m.q_lain?.startsWith("4") || m.q_lain?.startsWith("P"), `another school's admin gets no question: ${m.q_lain}`);
       c.expect(m.o_setelah_cabut === "ok:0", `once the distribution is withdrawn the picker offers nothing new (INV-27: new work is refused): ${m.o_setelah_cabut}`);
       return c.verdict("Uji Cepat's chapter picker works for a receiving school's class on distributed content through the existing outline and choices reads, offers nothing to a learner or another school, and nothing new once the distribution is withdrawn");
+    },
+  },
+  {
+    id: "E4D-D06",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      memoPemilik.m ??= jalankan(c, repoRoot, duniaPemilik()) ?? undefined;
+      const p = memoPemilik.m;
+      if (!p) return c.verdict("");
+      // Sharon's C1: the owner's own class, through the same two reads
+      const dari = json(p.pd_ulang);
+      c.expect(!!dari?.judul && Array.isArray(dari?.pelajaran) && dari.pelajaran.length > 0, `the fixture: the owner's own chapter has a title and lessons: ${p.pd_ulang}`);
+      for (const k of ["pu_guru", "pu_admin"]) c.expect(JSON.stringify(json(p[k])) === JSON.stringify(dari), `${k}: the owner's own teacher and admin get the title and lessons the owner's direct read shows: ${p[k]}`);
+      for (const k of ["pu_murid", "pu_lain", "pu_pra"]) c.expect(p[k] === "ok:null", `${k}: the owner's own learner, another school and the Pemetaan Awal (not the Uji Penguasaan) get NULL: ${p[k]}`);
+      const langsung = json(p.pd_ringkas);
+      c.expect(Array.isArray(langsung) && langsung.length === 2, `the fixture: the owner's two assessments: ${p.pd_ringkas}`);
+      c.expect(JSON.stringify(json(p.pr_guru)) === JSON.stringify(langsung), `the owner's own teacher gets the title, mode, count and ad-hoc flag the owner's direct read shows: ${p.pr_guru}`);
+      c.expect(p.pr_murid === "ok:[]" && p.pr_lain === "ok:[]", `the owner's own learner and another school get no row: ${p.pr_murid} / ${p.pr_lain}`);
+      // plants
+      const kuasa = jalankanPlant(c, repoRoot, [{ fn: ULANG, dari: "or not public.can_on_node('CAN_ASSIGN_LEARNING', aa.node_id)", jadi: "" }]);
+      c.expect(kuasa !== null && p.pu_murid === "ok:null" && kuasa.pu_murid !== "ok:null", `plant: a read that skips its authorisation was not seen on the owner's own class (a learner got ${kuasa?.pu_murid})`);
+      const ringkas = jalankanPlant(c, repoRoot, [{ fn: "public.asesmen_ringkas(uuid[])", dari: "and (public.can_on_node('CAN_ASSIGN_LEARNING', aa.node_id) or public.can_on_node('CAN_VIEW_LEARNER_ROSTER', aa.node_id))", jadi: "" }]);
+      c.expect(ringkas !== null && p.pr_murid === "ok:[]" && ringkas.pr_murid !== "ok:[]", `plant: asesmen_ringkas skipping its authorisation was not seen on the owner's own class (a learner got ${ringkas?.pr_murid})`);
+      return c.verdict("the owner's own class goes through ulang_bahan and asesmen_ringkas and its own teacher and admin get exactly what the owner's direct read shows, its own learner, another school and the Pemetaan Awal get nothing; the plants that skip the authorisation are each seen on the owner's own class");
+    },
+  },
+  {
+    id: "E4D-D07",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      memoPemilik.m ??= jalankan(c, repoRoot, duniaPemilik()) ?? undefined;
+      const p = memoPemilik.m;
+      if (!p) return c.verdict("");
+      // Sharon's C2: the read itself answers EMPTY above 500 ids (its bound); the page must therefore never ask for more than 500 at once
+      c.expect(json(p.pr_500)?.length === 1, `500 ids in one call: the row is answered: ${p.pr_500}`);
+      c.expect(p.pr_501 === "ok:[]", `501 ids in one call: the whole call is answered empty (the read's bound, which is why the page asks in pieces of 500): ${p.pr_501}`);
+      return c.verdict("asesmen_ringkas answers a call of 500 ids and answers EMPTY for 501, so the page's pieces of 500 (E4D-A01) are what keep a reader with more running assessments from blank titles");
     },
   },
   {

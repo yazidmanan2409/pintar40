@@ -90,11 +90,22 @@ export const e4dAppTests: SelfTest[] = [
       const diganti = dari!([baris("r-1", "k-1", S1, "ACTIVE"), baris("r-2", "k-2", S1, "ACTIVE", { supersedes_release_id: "r-1" })], S1);
       c.expect(diganti.length === 1 && diganti[0].id === "r-2", "a replaced release was suggested beside its correction");
       c.expect(!JSON.stringify(aktif).includes("jangan tampil") && !("owner_name" in aktif[0]) && !("authorized_at" in aktif[0]), "an owner fact (name, date) reached what the page draws from");
+      // Sharon's C2: the read answers EMPTY above 500 ids, so the page asks in pieces of 500 (E4D-D07 holds the read's bound)
+      const potong = mod?.potongId as (<T>(ids: readonly T[], ukuran?: number) => T[][]) | undefined;
+      if (c.expect(typeof potong === "function", "src/lib/pengajar.ts does not export potongId")) {
+        const ids = Array.from({ length: 501 }, (_, i) => `a${i}`);
+        const p = potong!(ids);
+        c.expect(p.length === 2 && p[0].length === 500 && p[1].length === 1 && p.flat().join() === ids.join(), `501 ids are asked in pieces of 500 and 1, none lost or repeated: ${p.map((x) => x.length)}`);
+        c.expect(potong!(ids.slice(0, 500)).length === 1 && potong!([]).length === 0 && potong!(Array.from({ length: 1500 }, (_, i) => i)).every((x) => x.length <= 500), "500 ids are one piece, none is none, 1500 are three pieces of at most 500");
+      }
       // source
       const pj = baca(ctx.repoRoot, "src/lib/pengajar.ts");
       const ulang = pj.slice(pj.indexOf("export async function bahanUlang("), pj.indexOf("// each learner's latest finished attempt"));
       c.expect(/rpc\("ulang_bahan", \{ p_penugasan: aa\.id \}\)/.test(ulang) && !/from\("(courses|modules|lessons|assessment_definitions)"\)|assessment_definitions\(|distributed_release_outline/.test(ulang),
         "bahanUlang does not ask ulang_bahan alone for the chapter, or still reads a content table");
+      c.expect(/potongId\(ids\)\.map\(async \(potong\) => \{[\s\S]{0,120}rpc\("asesmen_ringkas", \{ p_penugasan: potong \}\)/.test(pj), "ringkasanAsesmen does not ask asesmen_ringkas in pieces of 500");
+      const tanamSatu = pj.replace("potongId(ids).map(async (potong) =>", "[ids].map(async (potong) =>");
+      c.expect(tanamSatu !== pj && !/potongId\(ids\)\.map\(async \(potong\) => \{[\s\S]{0,120}rpc\("asesmen_ringkas"/.test(tanamSatu), "the plant that asks for every id in one call was not seen");
       const tugasAsesmen = pj.slice(pj.indexOf("async function bacaTugas("), pj.indexOf("/**\n * AR-D (Sharon 02:55Z"));
       c.expect(/rpc\("asesmen_ringkas"/.test(pj) && !/definition:assessment_definitions\(/.test(pj) && /ringkasanAsesmen\(dasar\.map/.test(tugasAsesmen),
         "the running-assessment list does not take its definition fields from asesmen_ringkas, or still embeds the definition table");

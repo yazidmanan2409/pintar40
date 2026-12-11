@@ -823,16 +823,26 @@ export async function berjalan(
   return pilihBerjalan(buka, sesi, keadaan, Date.now(), anggota);
 }
 
-/** E4d: title, mode, question count and ad-hoc flag of each assessment assignment the caller is staff over, from the one read (asesmen_ringkas). */
+/** Sharon's C2 (05:15Z): asesmen_ringkas answers EMPTY for a whole call above 500 ids, so a reader with more running assessments than that would see blank titles with no error. The ids are asked in pieces of at most this size. */
+export const POTONGAN_RINGKAS = 500;
+export function potongId<T>(ids: readonly T[], ukuran: number = POTONGAN_RINGKAS): T[][] {
+  const keluar: T[][] = [];
+  for (let i = 0; i < ids.length; i += ukuran) keluar.push(ids.slice(i, i + ukuran));
+  return keluar;
+}
+
+/** E4d: title, mode, question count and ad-hoc flag of each assessment assignment the caller is staff over, from the one read (asesmen_ringkas), in pieces of 500. */
 export async function ringkasanAsesmen(ids: readonly string[]): Promise<Map<string, { title: string; mode: string; item_count: number; is_ad_hoc: boolean }>> {
   const out = new Map<string, { title: string; mode: string; item_count: number; is_ad_hoc: boolean }>();
   if (ids.length === 0) return out;
   const c = await db();
-  const { data, error } = await c.rpc("asesmen_ringkas", { p_penugasan: [...ids] });
-  if (error) return out;
-  for (const r of rows<{ penugasan: string; judul: string; mode: string; soal: number; adhoc: boolean }>(data)) {
-    out.set(r.penugasan, { title: r.judul, mode: r.mode, item_count: r.soal, is_ad_hoc: r.adhoc });
-  }
+  await Promise.all(potongId(ids).map(async (potong) => {
+    const { data, error } = await c.rpc("asesmen_ringkas", { p_penugasan: potong });
+    if (error) return;
+    for (const r of rows<{ penugasan: string; judul: string; mode: string; soal: number; adhoc: boolean }>(data)) {
+      out.set(r.penugasan, { title: r.judul, mode: r.mode, item_count: r.soal, is_ad_hoc: r.adhoc });
+    }
+  }));
   return out;
 }
 
