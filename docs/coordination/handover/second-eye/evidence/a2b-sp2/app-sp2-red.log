@@ -1,0 +1,47 @@
+▲ Next.js 16.4.5
+- Local:         http://localhost:3999
+- Network:       http://192.0.2.2:3999
+✓ Ready in 104ms
+✓ Running next.config.ts took 32ms
+⨯ Error: cannot start this assessment: NO_ACTIVE_MEMBERSHIP (INV-27)
+    at j (.next/server/chunks/ssr/src_lib_assessment-engine_index_ts_1w1a9chd4l5ky._.js:1:1103)
+    at async Module.x [as M] (.next/server/chunks/ssr/src_lib_assessment-engine_index_ts_1w1a9chd4l5ky._.js:1:2540)
+    at async w (.next/server/chunks/ssr/src_app_belajar_actions_ts_0z9m8w9nya39x._.js:1:1994) {
+  code: 'P0001',
+  detail: null
+}
+⨯ Error: cannot start this assessment: NO_ACTIVE_MEMBERSHIP (INV-27)
+    at j (.next/server/chunks/ssr/src_lib_assessment-engine_index_ts_1w1a9chd4l5ky._.js:1:1103)
+    at async Module.x [as M] (.next/server/chunks/ssr/src_lib_assessment-engine_index_ts_1w1a9chd4l5ky._.js:1:2540)
+    at async w (.next/server/chunks/ssr/src_app_belajar_actions_ts_0z9m8w9nya39x._.js:1:1994) {
+  code: 'P0001',
+  detail: null
+}
+⨯ Error: cannot start this assessment: NO_ACTIVE_MEMBERSHIP (INV-27)
+    at j (.next/server/chunks/ssr/src_lib_assessment-engine_index_ts_1w1a9chd4l5ky._.js:1:1103)
+    at async Module.x [as M] (.next/server/chunks/ssr/src_lib_assessment-engine_index_ts_1w1a9chd4l5ky._.js:1:2540)
+    at async w (.next/server/chunks/ssr/src_app_belajar_actions_ts_0z9m8w9nya39x._.js:1:1994) {
+  code: 'P0001',
+  detail: null
+}
+⨯ Error: cannot start this assessment: NO_ACTIVE_MEMBERSHIP (INV-27)
+    at j (.next/server/chunks/ssr/src_lib_assessment-engine_index_ts_1w1a9chd4l5ky._.js:1:1103)
+    at async Module.x [as M] (.next/server/chunks/ssr/src_lib_assessment-engine_index_ts_1w1a9chd4l5ky._.js:1:2540)
+    at async w (.next/server/chunks/ssr/src_app_belajar_actions_ts_0z9m8w9nya39x._.js:1:1994) {
+  code: 'P0001',
+  detail: null
+}
+⨯ Error: cannot start this assessment: NO_ACTIVE_MEMBERSHIP (INV-27)
+    at j (.next/server/chunks/ssr/src_lib_assessment-engine_index_ts_1w1a9chd4l5ky._.js:1:1103)
+    at async Module.x [as M] (.next/server/chunks/ssr/src_lib_assessment-engine_index_ts_1w1a9chd4l5ky._.js:1:2540)
+    at async w (.next/server/chunks/ssr/src_app_belajar_actions_ts_0z9m8w9nya39x._.js:1:1994) {
+  code: 'P0001',
+  detail: null
+}
+⨯ Error: cannot start this assessment: NO_ACTIVE_MEMBERSHIP (INV-27)
+    at j (.next/server/chunks/ssr/src_lib_assessment-engine_index_ts_1w1a9chd4l5ky._.js:1:1103)
+    at async Module.x [as M] (.next/server/chunks/ssr/src_lib_assessment-engine_index_ts_1w1a9chd4l5ky._.js:1:2540)
+    at async w (.next/server/chunks/ssr/src_app_belajar_actions_ts_0z9m8w9nya39x._.js:1:1994) {
+  code: 'P0001',
+  detail: null
+}
