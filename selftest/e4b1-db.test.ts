@@ -254,7 +254,7 @@ commit;`;
 const BATAS = 20000;
 const dengan = <T>(pj: Promise<T>, ms: number, apa: string): Promise<T> => Promise.race([pj, new Promise<T>((_, no) => setTimeout(() => no(new Error(`${apa} did not answer in ${ms} ms`)), ms))]);
 
-type Dunia = { u: string; rel1: string; rel2: string; p2: string; akar: string; course: string; kelas: string[]; };
+type Dunia = { u: string; rel1: string; rel2: string; p2: string; p2course: string; akar: string; course: string; kelas: string[]; };
 /** A committed world: the line's two releases (R1 put back to PUBLISHED by the harness's hand, as legacy data could hold it), another line, three classes. */
 function bangun(c: Checks, repoRoot: string): Dunia | null {
   const gagal = siapkan(repoRoot);
@@ -271,7 +271,7 @@ function bangun(c: Checks, repoRoot: string): Dunia | null {
     `perform set_config('c1.rel1', (select k.release_id::text from public.key_corrections k where k.id = current_setting('c1.k1')::uuid), true);`,
     `perform pg_temp.c1_paket('p2');`,
     paksa(`update public.plp_releases set status = 'PUBLISHED', replaced_at = null, replaced_by_release_id = null, withdrawn_at = null, withdrawn_by_person_id = null, withdrawal_reason = null where id = current_setting('c1.rel1')::uuid`),
-    `v := v || jsonb_build_object('u', ${S("u_guru")}, 'rel1', ${S("rel1")}, 'rel2', ${S("rel2")}, 'p2', ${S("p2_rel")}, 'course', ${S("p1")},
+    `v := v || jsonb_build_object('u', ${S("u_guru")}, 'rel1', ${S("rel1")}, 'rel2', ${S("rel2")}, 'p2', ${S("p2_rel")}, 'p2course', ${S("p2")}, 'course', ${S("p1")},
         'akar', public.kursus_akar(${G("p1")}),
         'kelas', (select jsonb_agg(n.id order by n.name) from public.org_nodes n where n.name like 'Kelas E4b4 % ' || current_setting('c1.tag')));`,
   ]).replace(/\nrollback;\n$/, "\ncommit;\n");
@@ -279,11 +279,22 @@ function bangun(c: Checks, repoRoot: string): Dunia | null {
   const l = r.stdout.split("\n").find((x) => x.startsWith("C1\t"));
   if (!c.expect(r.status === 0 && l !== undefined, `the world could not be committed: ${(r.stderr || "").split("\n").find((x) => /ERROR/.test(x))}`)) return null;
   const w = JSON.parse(l!.split("\t")[1]) as Record<string, unknown>;
-  return { u: String(w.u), rel1: String(w.rel1), rel2: String(w.rel2), p2: String(w.p2), akar: String(w.akar), course: String(w.course), kelas: w.kelas as string[] };
+  return { u: String(w.u), rel1: String(w.rel1), rel2: String(w.rel2), p2: String(w.p2), p2course: String(w.p2course), akar: String(w.akar), course: String(w.course), kelas: w.kelas as string[] };
 }
 function bersih(c: Checks, d: Dunia) {
+  // the second package (another line, assigned to a class of the world) and the world's extra classes go with the first line's package
+  const lain = spawnSync("psql", ["-v", "ON_ERROR_STOP=1", "-q", "-At", "-c", bersihkan(d.p2course), db()], { encoding: "utf8" });
+  c.expect(lain.status === 0 && lain.stdout.trim().split("\n").pop() === "0", `the second package was not removed cleanly: ${lain.stdout.trim().split("\n").pop()} ${(lain.stderr || "").split("\n").find((l) => /ERROR/.test(l)) ?? ""}`);
   const b = spawnSync("psql", ["-v", "ON_ERROR_STOP=1", "-q", "-At", "-c", bersihkan(d.course), db()], { encoding: "utf8" });
   c.expect(b.status === 0 && b.stdout.trim().split("\n").pop() === "0", `the committed world was not removed cleanly: ${b.stdout.trim().split("\n").pop()} ${(b.stderr || "").split("\n").find((l) => /ERROR/.test(l)) ?? ""}`);
+  psql(`begin; set local session_replication_role = replica; delete from public.org_nodes n where n.name like 'Kelas E4b4 %'; commit;`);
+  // nothing the world made may outlive it: a learning or assessment assignment, an open pre-test, a class or a package left in the Siklus school is read by
+  // the NEXT test that picks "the school's first open pre-test" (A2B-SP2 did, and answered 500 on CI when the leftover's random id sorted first)
+  const sisa = psql(`select (select count(*) from public.org_nodes n where n.name like 'Kelas E4b4 %')
+    + (select count(*) from public.learning_assignments la join public.org_nodes n on n.id = la.node_id where n.name like 'Kelas E4b4 %')
+    + (select count(*) from public.assessment_assignments aa join public.org_nodes n on n.id = aa.node_id where n.name like 'Kelas E4b4 %')
+    + (select count(*) from public.courses x where x.id = '${d.p2course}')`);
+  c.expect(sisa === "0", `the committed world left ${sisa} row(s) behind (classes, assignments, the second package): the next test's first open pre-test may be one of them`);
   const peran = spawnSync("psql", ["-v", "ON_ERROR_STOP=1", "-q", "-At", "-c", `
 begin; set local session_replication_role = replica;
 update public.role_assignments ra set revoked_at = now(), revoked_reason = 'selftest: E4B4 world removed'
