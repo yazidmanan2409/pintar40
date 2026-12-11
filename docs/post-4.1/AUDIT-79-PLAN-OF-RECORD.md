@@ -3102,3 +3102,29 @@ Owner direction (11 Dec):
 - **F-4 and F-5:** agreed as Sharon settled them.
 - **Language inconsistency on the transfers section:** if Daisy confirms it is unintended, the correction goes into S2a (Konfigurasi) of F/G/H.
 - This supersedes the «proposed» status of the 10:25Z entry.
+
+### 11 Dec 11:20Z: E5 MERGED at 46fc86e2; staging AFTER matches
+
+- **Inputs on 4647d18b:** Daisy §2 PASS (11:05Z), with final words on this sha:
+  - ID «Perpindahan ini tidak dapat dijalankan saat ini. Tanyakan kepada admin sekolah asal.»
+  - EN «This transfer cannot be carried out right now. Ask the sending school's admin.»
+  - Sharon FINAL at 11:10Z (record E5-REVIEW-4647d18b.md, head f1d7ab52).
+- **Merge:** #75 marked ready, then a sha-pinned merge at 11:10:38Z.
+  - Merge commit 46fc86e25bbe5454b081a0370a0e9916b9a92bc8, parents ece3bd9f + 4647d18b.
+  - merged=true. No protected paths.
+- **Staging workflow 48770621816:** success (11:11:38Z).
+- **AFTER, read-only:**
+  - 334 applied, latest 20270131170000.
+  - transfer_execute(uuid): {postgres, service_role, authenticated}=X, definer, equal to BEFORE. md5 a9a29e18 (was ebcedda9). Its definition carries transfer_source_usable, transfer_caller_is_sender and TRANSFER_NOT_EXECUTABLE.
+  - transfer_source_usable and transfer_caller_is_sender: postgres only, definer. Not executable by PUBLIC, anon, authenticated or service_role.
+  - transfer_actions: {postgres, authenticated}=X, definer. anon, service_role and PUBLIC false.
+  - Registry: transfer_actions STAFF/CAPABILITY/CAN_AUTHORIZE_TRANSFER (new). transfer_execute STAFF/CAPABILITY/CAN_AUTHORIZE_TRANSFER (unchanged).
+- **Main ci 48770621891:** running. Sharon's S8 follows its result.
+- **Daisy's ruling:** the transfers section following the school's language and not the account's is NOT intended. It is corrected in S2a, per the owner's 10:40Z direction.
+- **Carry-forwards for the owner's list (Sharon):**
+  - transfer_execute answers existence and state before its authority check;
+  - TRANSFER_PERIOD_MISSING is shown to the sender.
+- **F-1, Sharon CONFIRMED with a refinement:**
+  - The FK key-share lock is an incidental serialiser for the cross shape only. The protection by design is the guard's locks, so no escalation.
+  - E6b's F-1 plant uses the realistic shape: two third-party actors end the two administrators at once. It is red first with both school locks out, for akhiri_tugas_staf and for ubah_peran separately.
+- **E6:** the frozen sha will be bc4eb079 plus a plain merge of main after E5 (main's ruleset requires PRs to be up to date). Second Eye preflights that tree and pushes only if it matches.
