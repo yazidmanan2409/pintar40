@@ -1,0 +1,20 @@
+SAMPAI       ar-e4b1 1280 E4B1-1-8A the teacher opens Siapkan for class 8A (holds R1): the corrected release is held back, with its line
+SAMPAI       ar-e4b1 1280 E4B1-1-8C the teacher opens Siapkan for class 8C (holds R1): the corrected release is held back, with its line
+SAMPAI       ar-e4b1 1280 E4B1-2 the address names the held release for 8A: the button is disabled and names the line
+SAMPAI       ar-e4b1 1280 E4B1-3 class 8D holds nothing: the release is offered (a link, no line), the button enabled
+SAMPAI       ar-e4b1 1280 E4B1-4 the owner's package page, the started class 9A: the Koreksi row says why through the same line
+SAMPAI       ar-e4b1 1280 E4B1-5 school a's teacher gives the release to class 8D (data-changing, last)
+SAMPAI       ar-e4b1 390 E4B1-1-8A the teacher opens Siapkan for class 8A (holds R1): the corrected release is held back, with its line
+SAMPAI       ar-e4b1 390 E4B1-1-8C the teacher opens Siapkan for class 8C (holds R1): the corrected release is held back, with its line
+SAMPAI       ar-e4b1 390 E4B1-2 the address names the held release for 8A: the button is disabled and names the line
+SAMPAI       ar-e4b1 390 E4B1-3 class 8D holds nothing: the release is offered (a link, no line), the button enabled
+SAMPAI       ar-e4b1 390 E4B1-4 the owner's package page, the started class 9A: the Koreksi row says why through the same line
+SAMPAI       ar-e4b1 390 E4B1-5 school a's teacher gives the release to class 8D (data-changing, last)
+SAMPAI       ar-e4b1 320 E4B1-1-8A the teacher opens Siapkan for class 8A (holds R1): the corrected release is held back, with its line
+SAMPAI       ar-e4b1 320 E4B1-1-8C the teacher opens Siapkan for class 8C (holds R1): the corrected release is held back, with its line
+SAMPAI       ar-e4b1 320 E4B1-2 the address names the held release for 8A: the button is disabled and names the line
+SAMPAI       ar-e4b1 320 E4B1-3 class 8D holds nothing: the release is offered (a link, no line), the button enabled
+SAMPAI       ar-e4b1 320 E4B1-4 the owner's package page, the started class 9A: the Koreksi row says why through the same line
+SAMPAI       ar-e4b1 320 E4B1-5 school a's teacher gives the release to class 8D (data-changing, last)
+ar-e4b1: 0 red assertion(s)
+E4b1 check: ACCEPTED

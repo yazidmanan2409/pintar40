@@ -1,0 +1,135 @@
+{
+  "perjalanan": "ar-e4b1",
+  "nama": "AR-E E4b1+E4b4 · Siapkan says why a release cannot be made available",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah + kelas sendiri (sintetis)"
+  ],
+  "mulai": "2026-12-11T00:30:42.445Z",
+  "langkah": [
+    {
+      "id": "E4B1-1-8A",
+      "judul": "the teacher opens Siapkan for class 8A (holds R1): the corrected release is held back, with its line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4b1-siapkan-8A"
+      ],
+      "amatan": [],
+      "data": {
+        "baris": {
+          "ada_alasan": true,
+          "teks": "Kelas ini sudah memakai terbitan lain dari pelajaran yang sama, jadi terbitan ini tidak dapat disediakan juga. Untuk berganti terbitan, pindahkan penugasan yang ada («Pindahkan penugasan ke terbitan lain»); kelas yang sudah dimulai murid tidak dapat dipindahkan.",
+          "tertahan": "ASSIGN_LINE_HELD",
+          "baris_tautan": false,
+          "tautan_ke_R2": 0
+        },
+        "words_halaman": "← 8A SMP Sintetis Rajawali / 8A / TA 2026/2027 PILIH MATERI TINJAU YANG AKAN DITERIMA MURID SEDIAKAN SIAPKAN MATERI · 8A Pilih materi yang akan disediakan Barisan Bilangan Kanon Materi PINTAR Diterbitkan sekolah 11 Des 2026 Kelas ini sudah memakai terbitan lain dari pelajaran yang sama, jadi terbitan ini tidak dapat disediakan juga. Untuk berganti terbitan, pindahkan penugasan yang ada («Pindahkan penugasan ke terbitan lain»); kelas yang sudah dimulai murid tidak dapat dipindahkan. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/d10c213c-bb4c-48d4-9be0-2373d0ee7591/siapkan",
+      "ms": 5543
+    },
+    {
+      "id": "E4B1-1-8C",
+      "judul": "the teacher opens Siapkan for class 8C (holds R1): the corrected release is held back, with its line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-e4b1-siapkan-8C"
+      ],
+      "amatan": [],
+      "data": {
+        "baris": {
+          "ada_alasan": true,
+          "teks": "Kelas ini sudah memakai terbitan lain dari pelajaran yang sama, jadi terbitan ini tidak dapat disediakan juga. Untuk berganti terbitan, pindahkan penugasan yang ada («Pindahkan penugasan ke terbitan lain»); kelas yang sudah dimulai murid tidak dapat dipindahkan.",
+          "tertahan": "ASSIGN_LINE_HELD",
+          "baris_tautan": false,
+          "tautan_ke_R2": 0
+        },
+        "words_halaman": "← 8C SMP Sintetis Rajawali / 8C / TA 2026/2027 PILIH MATERI TINJAU YANG AKAN DITERIMA MURID SEDIAKAN SIAPKAN MATERI · 8C Pilih materi yang akan disediakan Barisan Bilangan Kanon Materi PINTAR Diterbitkan sekolah 11 Des 2026 Kelas ini sudah memakai terbitan lain dari pelajaran yang sama, jadi terbitan ini tidak dapat disediakan juga. Untuk berganti terbitan, pindahkan penugasan yang ada («Pindahkan penugasan ke terbitan lain»); kelas yang sudah dimulai murid tidak dapat dipindahkan. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/2bc1e487-c553-4fe1-8779-849234d4fe38/siapkan",
+      "ms": 17982
+    },
+    {
+      "id": "E4B1-2",
+      "judul": "the address names the held release for 8A: the button is disabled and names the line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e4b1-siapkan-8A-alamat"
+      ],
+      "amatan": [],
+      "data": {
+        "tombol": {
+          "ada": true,
+          "nonaktif": true,
+          "describedby": "siap-alasan-pilih",
+          "alasan": "Kelas ini sudah memakai terbitan lain dari pelajaran yang sama, jadi terbitan ini tidak dapat disediakan juga. Untuk berganti terbitan, pindahkan penugasan yang ada («Pindahkan penugasan ke terbitan lain»); kelas yang sudah dimulai murid tidak dapat dipindahkan."
+        }
+      },
+      "tab": 0,
+      "url": "/mengajar/d10c213c-bb4c-48d4-9be0-2373d0ee7591/siapkan",
+      "ms": 18138
+    },
+    {
+      "id": "E4B1-3",
+      "judul": "class 8D holds nothing: the release is offered (a link, no line), the button enabled",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e4b1-siapkan-8D",
+        "05-e4b1-siapkan-8D-alamat"
+      ],
+      "amatan": [],
+      "data": {
+        "baris": {
+          "ada_alasan": true,
+          "teks": "Kelas ini sudah memakai terbitan lain dari pelajaran yang sama, jadi terbitan ini tidak dapat disediakan juga. Untuk berganti terbitan, pindahkan penugasan yang ada («Pindahkan penugasan ke terbitan lain»); kelas yang sudah dimulai murid tidak dapat dipindahkan.",
+          "tertahan": "ASSIGN_LINE_HELD",
+          "baris_tautan": false,
+          "tautan_ke_R2": 0
+        },
+        "tombol": {
+          "ada": true,
+          "nonaktif": true,
+          "describedby": "siap-alasan-pilih",
+          "alasan": "Kelas ini sudah memakai terbitan lain dari pelajaran yang sama, jadi terbitan ini tidak dapat disediakan juga. Untuk berganti terbitan, pindahkan penugasan yang ada («Pindahkan penugasan ke terbitan lain»); kelas yang sudah dimulai murid tidak dapat dipindahkan."
+        }
+      },
+      "tab": 0,
+      "url": "/mengajar/2bd94d68-4d32-415e-9fc8-2b3189a5655d/siapkan",
+      "ms": 20015
+    },
+    {
+      "id": "E4B1-4",
+      "judul": "the owner's package page, the started class 9A: the Koreksi row says why through the same line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-e4b1-koreksi-9A"
+      ],
+      "amatan": [],
+      "data": {
+        "kendali_9A": {
+          "ada": true,
+          "selNonaktif": true,
+          "tbNonaktif": true,
+          "selKet": {
+            "id": "koreksi-alasan-794ef217-0dfe-4e80-81e7-1d660c85675f",
+            "teks": "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru."
+          },
+          "tbKet": {
+            "id": "koreksi-alasan-794ef217-0dfe-4e80-81e7-1d660c85675f",
+            "teks": "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru."
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/studio/paket/d93dcba1-f5fa-47dd-9eea-b7ffa2986b91",
+      "ms": 18649
+    }
+  ],
+  "selesai": "2026-12-11T00:32:02.819Z",
+  "sampai_akhir": true
+}

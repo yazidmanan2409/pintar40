@@ -1,0 +1,135 @@
+{
+  "perjalanan": "ar-e4b1",
+  "nama": "AR-E E4b1+E4b4 · Siapkan says why a release cannot be made available",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah + kelas sendiri (sintetis)"
+  ],
+  "mulai": "2026-12-11T00:27:16.511Z",
+  "langkah": [
+    {
+      "id": "E4B1-1-8A",
+      "judul": "the teacher opens Siapkan for class 8A (holds R1): the corrected release is held back, with its line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4b1-siapkan-8A"
+      ],
+      "amatan": [],
+      "data": {
+        "baris": {
+          "ada_alasan": false,
+          "teks": "",
+          "tertahan": null,
+          "baris_tautan": null,
+          "tautan_ke_R2": 1
+        },
+        "words_halaman": "← 8A SMP Sintetis Rajawali / 8A / TA 2026/2027 PILIH MATERI TINJAU YANG AKAN DITERIMA MURID SEDIAKAN SIAPKAN MATERI · 8A Pilih materi yang akan disediakan Barisan Bilangan Kanon Materi PINTAR Diterbitkan sekolah 11 Des 2026 x Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/ce34c195-6548-43de-8cd6-9e267e77f0e4/siapkan",
+      "ms": 5542
+    },
+    {
+      "id": "E4B1-1-8C",
+      "judul": "the teacher opens Siapkan for class 8C (holds R1): the corrected release is held back, with its line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-e4b1-siapkan-8C"
+      ],
+      "amatan": [],
+      "data": {
+        "baris": {
+          "ada_alasan": true,
+          "teks": "Kelas ini sudah memakai terbitan lain dari pelajaran yang sama, jadi terbitan ini tidak dapat disediakan juga. Untuk berganti terbitan, pindahkan penugasan yang ada («Pindahkan penugasan ke terbitan lain»); kelas yang sudah dimulai murid tidak dapat dipindahkan.",
+          "tertahan": "ASSIGN_LINE_HELD",
+          "baris_tautan": false,
+          "tautan_ke_R2": 0
+        },
+        "words_halaman": "← 8C SMP Sintetis Rajawali / 8C / TA 2026/2027 PILIH MATERI TINJAU YANG AKAN DITERIMA MURID SEDIAKAN SIAPKAN MATERI · 8C Pilih materi yang akan disediakan Barisan Bilangan Kanon Materi PINTAR Diterbitkan sekolah 11 Des 2026 Kelas ini sudah memakai terbitan lain dari pelajaran yang sama, jadi terbitan ini tidak dapat disediakan juga. Untuk berganti terbitan, pindahkan penugasan yang ada («Pindahkan penugasan ke terbitan lain»); kelas yang sudah dimulai murid tidak dapat dipindahkan. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/0b79fc85-65a7-4d8e-af8e-5b8948570d6d/siapkan",
+      "ms": 18115
+    },
+    {
+      "id": "E4B1-2",
+      "judul": "the address names the held release for 8A: the button is disabled and names the line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e4b1-siapkan-8A-alamat"
+      ],
+      "amatan": [],
+      "data": {
+        "tombol": {
+          "ada": true,
+          "nonaktif": false,
+          "describedby": null,
+          "alasan": null
+        }
+      },
+      "tab": 0,
+      "url": "/mengajar/ce34c195-6548-43de-8cd6-9e267e77f0e4/siapkan",
+      "ms": 18113
+    },
+    {
+      "id": "E4B1-3",
+      "judul": "class 8D holds nothing: the release is offered (a link, no line), the button enabled",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e4b1-siapkan-8D",
+        "05-e4b1-siapkan-8D-alamat"
+      ],
+      "amatan": [],
+      "data": {
+        "baris": {
+          "ada_alasan": false,
+          "teks": "",
+          "tertahan": null,
+          "baris_tautan": null,
+          "tautan_ke_R2": 1
+        },
+        "tombol": {
+          "ada": true,
+          "nonaktif": false,
+          "describedby": null,
+          "alasan": null
+        }
+      },
+      "tab": 0,
+      "url": "/mengajar/86bd4bf6-b999-4f7e-a260-34ef472c87cc/siapkan",
+      "ms": 20282
+    },
+    {
+      "id": "E4B1-4",
+      "judul": "the owner's package page, the started class 9A: the Koreksi row says why through the same line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-e4b1-koreksi-9A"
+      ],
+      "amatan": [],
+      "data": {
+        "kendali_9A": {
+          "ada": true,
+          "selNonaktif": true,
+          "tbNonaktif": true,
+          "selKet": {
+            "id": "koreksi-alasan-96f22bad-9a0d-4af1-9697-32eab4f9aee7",
+            "teks": "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru."
+          },
+          "tbKet": {
+            "id": "koreksi-alasan-96f22bad-9a0d-4af1-9697-32eab4f9aee7",
+            "teks": "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru."
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/studio/paket/2b80efe7-6d0d-48d0-8f08-d134ffafed35",
+      "ms": 19263
+    }
+  ],
+  "selesai": "2026-12-11T00:28:37.865Z",
+  "sampai_akhir": true
+}
