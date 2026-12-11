@@ -3,7 +3,7 @@
 // AUTHORIZED transfer that can run. World: the base world (W16: Flamboyan A, Kenari B) + fixture pindah-e5 (Qori REQUESTED, Rangga AUTHORIZED usable, Sekar AUTHORIZED with her source closed).
 // Judges (ar-e5.jsonl).   node audit/perjalanan/ar-e5.mjs   (AUDIT_BAHASA=en for EN; AUDIT_E5_TANAM=bocor plant, DOM only)
 //   E5-1  receiver (Kenari's admin): Rangga's row has the form (usable), Sekar's row shows ONLY the neutral line (data-pindah-tertahan=TRANSFER_NOT_EXECUTABLE), no form, none of the sender's cause words
-//   E5-2  sender (Flamboyan's admin): Sekar's row shows the TRUE cause (TRANSFER_SOURCE_CLOSED), no form
+//   E5-2  sender (Flamboyan's admin): Sekar's row shows the TRUE cause (TRANSFER_SOURCE_CLOSED), no form; Rangga's EXECUTABLE row shows «Jalankan» to the sender too (Bob 09:33Z: both schools)
 //   E5-3  a non-AUTHORIZED transfer (Qori, REQUESTED): no «Jalankan» form for either school
 //   E5-4  a learner, a teacher and a signed-out visitor: no transfer list
 //   E5-5  last, data-changing: the receiving admin presses on Rangga's row while the source is usable: the transfer is EXECUTED
@@ -65,7 +65,7 @@ for (const lebar of LEBAR) {
     await buka("w16a.admin");
     const tutup = await baris(T.closed), ok = await baris(T.ok);
     data("baris_tertutup", tutup); data("baris_usable", ok); await foto("e5-pengirim");
-    P.nyatakan("E5-2", "sender's list", tutup.ada && tutup.kode === "TRANSFER_SOURCE_CLOSED" && (tutup.garis ?? "").startsWith(SEBAB) && tutup.form_jalankan === 0, { tertutup: { kode: tutup.kode, awal_garis: (tutup.garis ?? "").slice(0, 80), form: tutup.form_jalankan }, usable_dicatat: { form: ok.form_jalankan } });
+    P.nyatakan("E5-2", "sender's list", tutup.ada && tutup.kode === "TRANSFER_SOURCE_CLOSED" && (tutup.garis ?? "").startsWith(SEBAB) && tutup.form_jalankan === 0 && ok.ada && ok.form_jalankan === 1 && !ok.kode, { tertutup: { kode: tutup.kode, awal_garis: (tutup.garis ?? "").slice(0, 80), form: tutup.form_jalankan }, usable_pengirim: { form: ok.form_jalankan, kode: ok.kode } });
   });
   await j.langkah("E5-3", "a transfer that is not AUTHORIZED has no «Jalankan» for either school", async ({ foto, data }) => {
     const hasil = {};
