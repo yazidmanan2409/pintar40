@@ -3186,3 +3186,14 @@ Owner direction (11 Dec):
   - ajukan_koreksi_kunci: {postgres, service_role, authenticated}=X, md5 7b98fc37, no E7 marker.
   - menunggu_saya: {postgres, authenticated}=X, md5 ffe01f37, no E7 marker.
 - **To re-read before freeze** if Second Eye's object list changes with the journey work.
+- **Addendum, 22:48Z (Sharon's condition 4): live state of the two functions E7 patches in place.**
+  - ajukan_koreksi_kunci(p_item uuid, p_kunci text[], p_alasan text): definer, search_path=public, pg_temp. {postgres, service_role, authenticated}=X; anon and PUBLIC false. Registry STAFF/CAPABILITY/CAN_PUBLISH.
+  - menunggu_saya(): definer, search_path=public, pg_temp. {postgres, authenticated}=X; anon, service_role and PUBLIC false. Registry STAFF with no authorisation kind or requirement (a stable read declaring none).
+  - AFTER must show both ACLs and both registry rows unchanged, with only the bodies changed.
+- **Sharon's build-time conditions for E7** (E7-BUILD-TIME-NOTES.md):
+  1. an HoD form on a route the HoD already reaches;
+  2. Daisy's line for REPORT_DAILY_CAP;
+  3. the owner's dismiss control (KEY_STANDS/OTHER) and the reporter's outcome (OPEN/PROPOSED/DISMISSED), unless the owner defers it in writing;
+  4. the BEFORE above;
+  5. a stated bound for kunci_laporan_saya(p_items uuid[]) (chunk or raise, with a test one over).
+  - Her rulings: SEEN struck; a re-raise after a decision opens a new report; the daily cap takes an advisory xact lock or is declared soft.
