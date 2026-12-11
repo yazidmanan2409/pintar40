@@ -3197,3 +3197,14 @@ Owner direction (11 Dec):
   4. the BEFORE above;
   5. a stated bound for kunci_laporan_saya(p_items uuid[]) (chunk or raise, with a test one over).
   - Her rulings: SEEN struck; a re-raise after a decision opens a new report; the daily cap takes an advisory xact lock or is declared soft.
+
+### 12 Dec 23:15Z: E7 round two; owner observations
+
+- **Daisy's words:** e521b38d (36 keys). One label collides with hle.ts's INTERNAL_WORDS guard (mengajar.kunci.lapor.status.label.menunggu, «Menunggu»). Daisy rewords it. The guard is not exempted or changed.
+- **HoD:** Mengajar's context already includes the HoD's classes through the teaching appointment, so the HoD uses the existing per-question form. There is no new page; Z-UX walks it.
+- **The 500 bound on kunci_laporan_saya(p_items uuid[])** comes from Sharon's condition 5 (state the bound, chunk or raise, test one over). It follows E4d's precedent (POTONGAN_RINGKAS = 500 with potongId).
+  - It is a batch size for a status read, not a limit on educators.
+  - Asked of Second Eye: the page splits with the existing potongId; the database raises above 500 (tested at 501); an errored piece never shows as «no report».
+- **Owner observations** (for the post-4.1 rationalisation; no infrastructure change today):
+  - Concurrent test runs on shared infrastructure have again made comparison evidence unreliable. This strengthens the case for isolated verification environments.
+  - Good practice noted: reusing the existing teacher page for the HoD; not weakening the word guard; re-running a contaminated comparison under clean conditions.
