@@ -2981,3 +2981,13 @@ Full pace resumes on the owner's morning.
 - Z-UX walk: PASS 21/21 ID and EN at 1280/390/320, red first on main (claude/audit-79-world 1dd2ed57).
 - Daisy word check clean on e0f9c738; §2 asked on Z-UX's captures.
 - ci pull_request 48676628613: RED. 1740 passed, 1 failed: A2B-SP2 (standalone start route only, 500 in all three maintenance cases). It has never failed on any earlier ci run read; the local preflight on the same sha passed. The failure was inside a test body, so no re-run. Second Eye was sent to root-cause it and fix it inside the PR's scope, ahead of E4d. Sharon was asked to hold FINAL; reviewers get the delta only on re-freeze.
+
+### 11 Dec 02:52Z — E4b1+E4b4 re-frozen at 01fc3c63
+
+- Root cause of A2B-SP2 (accepted by Sharon): E4b4's committed-world test left its second package, classes and open assessments in the Siklus school; A2B-SP2's standalone fixture took the first open pre-test by id, so when the leftover sorted first the start was refused NO_ACTIVE_MEMBERSHIP (unmapped) and the page answered 500. The app's own error line was captured and is on ar79/maps-e4d-e5-e7 (0b92c3df).
+- Fix: one file, selftest/e4b1-db.test.ts (+92/-15): removal by exact ids and tag; a before/after row-count snapshot of every table in public, auth and telemetry; the two pg_cron jobs held still by name while the world lives, restored in finally. The migration is unchanged, so staging BEFORE and the count stand.
+- Preflight PASS on 01fc3c63 (suite 1740/0, plants PASS, redcase PASS). Delta verified by Bob: 8 ahead of and 0 behind main 808533ef.
+- Journeys 48701309671 dispatched once (204, one run). ci is running on the push.
+- Daisy and Z-UX were asked to confirm in one line that their passes carry forward (no word or screen in the delta). Sharon has the delta; FINAL waits on ci and journeys on 01fc3c63.
+- Carry-forward for the owner's list: A2B-SP2's standalone fixture should pick a pre-test from the learner's own class (a separate change; not in AR-E).
+- Second Eye has resumed E4d from 6c0cf178.
