@@ -9166,6 +9166,40 @@
       "proves": "E4b2 (button #3), red first, selftest/e4b2-app.test.ts over the source of the reader (src/lib/pengajar.ts), the Uji Cepat page and the action: the page asks the database's own pass-mark read for the chosen chapter's lesson, says the existing line before the button is pressed, names it from the disabled commit button, and the action does not use the read; the plants that remove the description and leave the button enabled are each seen"
     },
     {
+      "id": "E5-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E5, selftest/e5-db.test.ts executes against the database over the two-school world: transfer_actions says TRANSFER_EXECUTABLE to both sides while the source is usable, and once it closes the sending school's admin and Admin platform the true cause and the receiving school's admin only TRANSFER_NOT_EXECUTABLE, one code and nothing else, and a teacher, a learner and a missing transfer the same empty answer"
+    },
+    {
+      "id": "E5-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E5, selftest/e5-db.test.ts executes against the database over the two-school world: transfer_execute tells the sending side its true cause as before and the receiving side PR040 TRANSFER_NOT_EXECUTABLE whose raw code, detail, message and hint carry none of the sender's facts, and writes nothing either way"
+    },
+    {
+      "id": "E5-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E5, selftest/e5-db.test.ts executes against the database over the two-school world with a REQUESTED transfer whose source enrolment has closed: every other door the receiving school has onto it (pindah_masuk while REQUESTED and AUTHORIZED, the transfer row, the audit rows it may read, transfer_authorize and transfer_reject raw) carries none of the sender's enrolment facts, and a pindah_masuk that did would be seen"
+    },
+    {
+      "id": "E5-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E5, selftest/e5-db.test.ts executes against the database: transfer_actions and transfer_source_usable are closed to the roles they must not reach, registered and pinned to the transfer alone, transfer_execute's grants are unchanged, and the plants (a second copy of the rule, the wrong side, the sender's reason in the answer, a raw message with the sender's fact) are each seen"
+    },
+    {
+      "id": "E5-A02",
+      "runner": "static",
+      "proves": "E5, selftest/e5-app.test.ts reads the source of every migration: the only functions that write transfers.reason, by each function's last definition, are transfer_request and transfer_minta (the sender's request reason, meant for the receiver), transfer_reject writes rejection_reason, a new writer fails until it is classified, and the plants (an unclassified insert, an unclassified update, transfer_reject writing reason again) are each seen"
+    },
+    {
+      "id": "E5-A01",
+      "runner": "static",
+      "proves": "E5, selftest/e5-app.test.ts executes kodeAntarSekolah, kunciKode and t over the two refusals and reads the source of the transfers list: the receiver's neutral words are Daisy's exactly and hold none of the sender's facts, the sender's key is unchanged, the list asks transfer_actions and chooses the key by the returned code, and the plants are each seen"
+    },
+    {
       "id": "E4D-D01",
       "runner": "static",
       "requires": ["db"],

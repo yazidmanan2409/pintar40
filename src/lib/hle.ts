@@ -3511,6 +3511,7 @@ export type HleEvent =
   | "studio.ai.jumlah_ai"
   // Z-A: stream A's new keys (Z-PARALLEL-PLAN.md: A adds only here; stream B owns every existing key)
   | "galat.transfer_source_closed"
+  | "galat.transfer_tak_dapat_dijalankan"
   // Z3-A (K-01 one verdict, the gate-unknown state, V2): Daisy's final words (SAPU-KATA-RULING-78.md, via Bob)
   | "hasil.target.belum_gerbang"
   | "mengajar.murid1.gerbang"
@@ -8514,6 +8515,8 @@ const table: Table = {
   // Z V5 (R-24): an authorised transfer whose sending-school enrolment has closed since (TRANSFER_SOURCE_CLOSED). Daisy's
   // final words (Bob 11:02Z): the next step names who acts, the sending school, which alone can request again.
   "galat.transfer_source_closed": { default: "Pendaftaran murid ini di sekolah asalnya sudah ditutup setelah permintaan pindah ini dibuat, misalnya karena kenaikan kelas. Perpindahan tidak dijalankan, dan tidak ada yang berubah. Sekolah asal perlu mengajukan perpindahan baru dari pendaftaran murid yang berlaku sekarang.", en: "This student's enrolment at the sending school closed after this transfer was requested, for example at the year-end promotion. The transfer was not carried out, and nothing changed. The sending school needs to request a new transfer from the student's current enrolment." },
+  // E5 (L-38): what the RECEIVING school is told of a transfer that cannot be carried out: that, and whom to ask, nothing of the sending school's record. Daisy's words (ARE5-KATA.md, are5-harapan.json).
+  "galat.transfer_tak_dapat_dijalankan": { default: "Perpindahan ini tidak dapat dijalankan saat ini. Tanyakan kepada admin sekolah asal.", en: "This transfer cannot be carried out right now. Ask the sending school's admin." },
   // Z3-A: K-01 (one verdict: the gate as the reason), the gate-unknown state (Sharon's Q3), V2's retake line. Daisy's final words.
   // D2-R (Daisy's D2R-KATA.md §3): the K-01 gate line ends «belum lulus»
   "hasil.target.belum_gerbang": { default: "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada guru Anda langkah berikutnya.", en: "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your teacher about the next step." },
