@@ -223,8 +223,9 @@ const duniaPlantKan = () => [
   ...duniaKanonik,
   ...[P1, P3, P5, P6].map((t) => tanam(t.fn, t.dari, t.jadi)),
   kirim("k_guru", "guru", KX, "KEY_WRONG", RAHASIA),
-  langkah("p_tolak_lain", "lain", `select public.kunci_laporan_tolak(${KX}, 'OTHER')::text`),
   masuk("p_masuk_lain", "lain"), masuk("p_masuk_kadmin", "kadmin"), menunggu("p_w_admin", "admin"), menunggu("p_w_pemilik", "kadmin"),
+  // last: the planted dismissal closes the reports the reads above need open
+  langkah("p_tolak_lain", "lain", `select public.kunci_laporan_tolak(${KX}, 'OTHER')::text`),
 ];
 const duniaPlantSendiri = () => duniaSendiri([P2, P4], [
   kirim("p_murid", "m1", X, "KEY_WRONG", CATATAN),
