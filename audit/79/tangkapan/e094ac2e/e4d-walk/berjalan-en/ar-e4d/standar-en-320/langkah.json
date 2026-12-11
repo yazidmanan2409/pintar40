@@ -1,0 +1,228 @@
+{
+  "perjalanan": "ar-e4d",
+  "nama": "AR-E E4d · what a receiving school's teacher sees of distributed content",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah + SMP + kelas sendiri (sintetis)"
+  ],
+  "mulai": "2026-12-11T07:12:59.883Z",
+  "langkah": [
+    {
+      "id": "E4D-1-penerima",
+      "judul": "Uji Cepat: the chapter picker of the penerima's teacher",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4D-7-penerima (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-1-pemilik",
+      "judul": "Uji Cepat: the chapter picker of the pemilik's teacher",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4D-7-penerima (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-2-penerima",
+      "judul": "Ulang: the penerima's teacher opens it",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4D-7-penerima (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-2-kaprodi-penerima",
+      "judul": "Ulang: the kaprodi-penerima's teacher opens it",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4D-7-penerima (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-2-admin-penerima",
+      "judul": "Ulang: the admin-penerima's teacher opens it",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4D-7-penerima (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-2-pemilik",
+      "judul": "Ulang: the pemilik's teacher opens it",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4D-7-penerima (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-2-tidak-guru-sekolah-lain",
+      "judul": "Ulang: guru-sekolah-lain gets the refusal as before",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4D-7-penerima (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-2-tidak-murid",
+      "judul": "Ulang: murid gets the refusal as before",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4D-7-penerima (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-3-penerima",
+      "judul": "the receiving teacher's class page: the move link goes to Pustaka",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4D-7-penerima (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-3-kaprodi-penerima",
+      "judul": "the kaprodi-penerima's class page: the move link, if drawn, goes to Pustaka",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4D-7-penerima (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-3-admin-penerima",
+      "judul": "the admin-penerima's class page: the move link, if drawn, goes to Pustaka",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4D-7-penerima (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-3-pemilik",
+      "judul": "the owner school's teacher's class page: the move link goes to the package page",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4D-7-penerima (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-4",
+      "judul": "the admin of the receiving school types owner addresses: the refusal page, never an empty-looking owner page",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_MULAI_DARI=E4D-7-penerima (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-7-penerima",
+      "judul": "the Mengajar home's running list for the penerima's teacher",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4d-berjalan-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "berjalan": {
+          "ada": true,
+          "baris": [
+            "Pemetaan Awal — Barisan Bilangan Kanon · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 1/1 submitted Open",
+            "Uji Penguasaan — Barisan Bilangan Kanon · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 1/1 submitted Open",
+            "Pemetaan Awal — Barisan Bilangan Kanon · 8C opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 0/0 submitted Open",
+            "Uji Penguasaan — Barisan Bilangan Kanon · 8C opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 0/0 submitted Open"
+          ],
+          "kosong": false
+        }
+      },
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 5111
+    },
+    {
+      "id": "E4D-7-pemilik",
+      "judul": "the Mengajar home's running list for the pemilik's teacher",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_LEWATI (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-6a",
+      "judul": "a teacher of two schools, both distributions active: each home suggests only what its school holds",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_LEWATI (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-5",
+      "judul": "the one thing on the Mengajar home of a school with its own chapters that receives a canonical one",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_LEWATI (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    },
+    {
+      "id": "E4D-6b",
+      "judul": "a teacher of two schools after the SMP's distribution was withdrawn: the SMP home suggests nothing; Merpati's still does; others get none",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "a resumed walk: AUDIT_LEWATI (not evidence)"
+      ],
+      "data": {},
+      "tab": 0
+    }
+  ],
+  "sebagian": "resumed (AUDIT_MULAI_DARI / AUDIT_LEWATI): some steps were not walked",
+  "selesai": "2026-12-11T07:13:05.081Z",
+  "sampai_akhir": true
+}

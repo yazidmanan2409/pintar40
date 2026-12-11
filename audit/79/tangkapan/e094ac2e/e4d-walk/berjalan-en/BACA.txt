@@ -1,0 +1,20 @@
+EVIDENCE PACKAGE · AR-E E4d check
+Run validity: VOID (51 step(s) stopped: the capture is incomplete)
+Product commit: e094ac2e6f5eef286d3996ea59b26330e3e86a1e (siap.sh --app READY: siap: disk ok (46.7G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131160000); siap: app ok (pid 4363 from /home/user/ard2, stamped e094ac2e6f5e); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-e4d-delta-en); READY; last migration after load 20270131160000)
+Script commit: 113399cc25fe751d294a70b76c7004d5f1ff6cd8
+Run: 2026-12-11T07:06:59.262Z to 2026-12-11T07:13:05.607Z. Chromium, EN.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/e4d: e094ac2e6f5eef286d3996ea59b26330e3e86a1e at the start (2026-12-11T07:07:00.387Z), e094ac2e6f5eef286d3996ea59b26330e3e86a1e at the end (2026-12-11T07:13:05.121Z); asked e094ac2e6f5eef286d3996ea59b26330e3e86a1e: SAME
+Steps: 3 REACHED, 51 STOPPED. Assertions: 6 HIJAU, 0 MERAH (3 file(s) ar-e4d.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 3 PNG(s).
+Stated limit: the class 8C holding the original release while a corrected release exists is ARRANGED by the world builder (one guarded update, guard enabled again); the case of «the one thing» is the base world's SMP, which has its own chapters and is granted the canonical corrected release; the withdrawal is the product's own call by the platform admin; the teachers press the first pair of the purpose chooser when one appears
+Files:
+  ar-e4d/standar-en-1280/ar-e4d.jsonl
+  ar-e4d/standar-en-320/ar-e4d.jsonl
+  ar-e4d/standar-en-390/ar-e4d.jsonl
+  ar-e4d/standar-en-1280/langkah.json
+  ar-e4d/standar-en-320/langkah.json
+  ar-e4d/standar-en-390/langkah.json
+  ar-e4d/standar-en-1280/01-e4d-berjalan-penerima.png
+  ar-e4d/standar-en-320/01-e4d-berjalan-penerima.png
+  ar-e4d/standar-en-390/01-e4d-berjalan-penerima.png
