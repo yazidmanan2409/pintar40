@@ -42,8 +42,14 @@ if (sql("select to_regprocedure('selftest.f05_race_fixture()') is not null") !==
   process.exit(3);
 }
 
-// ── the fixture: the canonical package distributed to alpha; class A's learner SITS the pre-test and hands it in; alpha's teacher teaches class A
-const [la, aa, , , murid] = sql(`select selftest.f05_race_fixture()`).split("|");
+// ── the fixture: the canonical package distributed to alpha; the seeded class 5A (where the learner is a member and the seeded teacher teaches) is given
+// the canonical release by alpha's admin; the learner SITS its pre-test and hands it in
+const [la, , , , murid] = sql(`select selftest.f05_race_fixture()`).split("|");
+const [, kursus, rel1, defn] = sql(`select p.canon || '|' || p.course || '|' || p.rel || '|' || p.defn from selftest.canonical_package() p`).split("|");
+const kelasA = sql(`select n.id from public.org_nodes n join public.memberships m on m.node_id = n.id and m.valid_to is null join public.enrollments e on e.id = m.enrollment_id
+  join public.accounts a on a.person_id = e.person_id where a.auth_user_id = '${murid}'::uuid and n.kind = 'CLASS' limit 1`);
+const aa = JSON.parse(sql(`select to_jsonb(fa)::text from selftest.f05_fresh_assignment('alpha-admin@synthetic.pintar.test',
+  (select la.institution_id from public.learning_assignments la where la.id = '${la}'), '${kelasA}', '${rel1}', '${kursus}', '${defn}') fa`)).aa;
 sql(`do $$ declare v_s uuid; r record; begin
   perform selftest.as_user_uid('${murid}'::uuid);
   v_s := public.start_learning_session('${aa}'::uuid);
@@ -53,8 +59,6 @@ sql(`do $$ declare v_s uuid; r record; begin
   perform public.finish_my_session(v_s);
   perform selftest.as_owner();
 end $$`);
-// the sitting's own CLASS (the assignment is the cohort's; the teacher's Mengajar lists CLASS nodes, where the seeded teacher already teaches)
-const kelasA = sql(`select s.class_node_id from public.assessment_sessions s where s.person_id = (select a.person_id from public.accounts a where a.auth_user_id = '${murid}'::uuid) and s.assessment_assignment_id = '${aa}' order by s.created_at desc limit 1`);
 sql(`do $$ declare v_sys uuid; v_hod uuid; v_ayah uuid; begin
   select a.auth_user_id into v_sys from public.accounts a join public.role_assignments r on r.person_id = a.person_id where r.role = 'SYSTEM_ADMIN' and r.revoked_at is null limit 1;
   select a.person_id into v_hod from public.accounts a join auth.users u on u.id = a.auth_user_id where lower(u.email) = 'alpha-hod@synthetic.pintar.test';
