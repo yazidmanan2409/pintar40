@@ -48,7 +48,7 @@ const [la, , , , murid] = sql(`select selftest.f05_race_fixture()`).split("|");
 const [, kursus, rel1, defn] = sql(`select p.canon || '|' || p.course || '|' || p.rel || '|' || p.defn from selftest.canonical_package() p`).split("|");
 // a new CLASS beside the cohort the fixture assigns to (the C1W harness's own way), taught by the seeded teacher
 const kelasA = sql(`insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id)
-    select n.institution_id, n.parent_id, 'CLASS', 'Kelas E7 walk', n.academic_period_id from public.org_nodes n
+    select n.institution_id, n.id, 'CLASS', 'Kelas E7 walk', n.academic_period_id from public.org_nodes n
      where n.id = (select la.node_id from public.learning_assignments la where la.id = '${la}') returning id`).split("\n")[0];
 sql(`do $$ declare v_sys uuid; v_guru uuid; begin
   select a.auth_user_id into v_sys from public.accounts a join public.role_assignments r on r.person_id = a.person_id where r.role = 'SYSTEM_ADMIN' and r.revoked_at is null limit 1;
