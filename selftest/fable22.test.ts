@@ -250,6 +250,8 @@ const AKSI_TERIKAT: Record<string, Record<string, string>> = {
   "src/app/mengajar/pengerjaan-aksi.ts": {},
   // E7 (C-8, L-71): a teacher's report of a wrong key asks the class as the working context (kelasKonteks) before kunci_laporan_kirim
   "src/app/mengajar/laporan-kunci-aksi.ts": {},
+  // E7: the owner's decider closes a question's reports: the question's school is asked as the working context before kunci_laporan_tolak
+  "src/app/studio/laporan-kunci-aksi.ts": {},
   "src/app/konfigurasi/kesempatan/actions.ts": {},
 };
 /** Every other server-action file, and why it is not context-bound. */

@@ -97,6 +97,8 @@ function dunia1(tanaman: Tanam[] = []): string[] {
     kirim("r_murid", "m1", X), kirim("r_admin", "admin", X), kirim("r_lain", "lain", X), kirim("r_bkadep", "bkadep", X), kirim("r_anon", null, X),
     kirim("r_hilang", "guru", `gen_random_uuid()`), kirim("r_belum", "guru", G("y")), kirim("r_nol", "guru", `null::uuid`),
     kirim("r_guru_lain_kelas", "gurulain", X),
+    // the reporter's state before anyone reported: eligible, the school's own material, no report
+    saya("s_guru_0", "guru", X), saya("s_murid_0", "m1", X),
     // the teacher of the class, a second teacher and the head of department are accepted
     kirim("a_guru", "guru", X, "KEY_WRONG", CATATAN),
     kirim("a_guru_lagi", "guru", X, "UNCLEAR"),
@@ -112,6 +114,9 @@ function dunia1(tanaman: Tanam[] = []): string[] {
     langkah("aju_guru", "guru", `select public.ajukan_koreksi_kunci(${X}, array['B'], 'uji E7: kunci jawaban soal ini keliru')::text`),
     langkah("aju_kadep", "kadep", `select public.ajukan_koreksi_kunci(${X}, array['B'], 'uji E7: kunci jawaban soal ini keliru')::text`),
     saya("s_guru", "guru", X), saya("s_murid", "m1", X), saya("s_anon", null, X), saya("s_lain", "lain", X),
+    // the bound: 500 questions a call are answered, 501 are refused (never answered empty, never cut)
+    langkah("s_500", "guru", `select jsonb_array_length(public.kunci_laporan_saya(array_append(array(select gen_random_uuid() from generate_series(1, 499)), ${X})))::text`),
+    langkah("s_501", "guru", `select public.kunci_laporan_saya(array_append(array(select gen_random_uuid() from generate_series(1, 500)), ${X}))::text`),
     // 2. the school's own reads and the waiting count
     sekolah("admin_baca", "admin"), sekolah("guru_baca", "guru"), sekolah("kadep_baca", "kadep"), sekolah("murid_baca", "m1"), sekolah("lain_baca", "lain"),
     sekolah("anon_baca", null), sekolah("kadmin_baca", "kadep2"),
@@ -122,6 +127,7 @@ function dunia1(tanaman: Tanam[] = []): string[] {
     langkah("aju_admin", "admin", `select public.ajukan_koreksi_kunci(${X}, array['B'], 'uji E7: kunci jawaban soal ini keliru')::text is not null`),
     langkah("status", null, hitung(`select string_agg(r.status || ':' || (r.correction_id is not null), ',') from public.key_reports r where r.item_id = ${X}`)),
     menunggu("w_admin_sesudah", "admin"), saya("s_guru_sesudah", "guru", X), sekolah("admin_sesudah", "admin"),
+    saya("s_kadep_sesudah", "kadep", X),
     langkah("audit", null, hitung(`select (select count(*) from public.audit_log l where l.action = 'key_report.raised')
         || '|' || (select count(*) from public.audit_log l where l.action = 'key_report.proposed')
         || '|' || (select count(*) from public.audit_log l where l.summary::text like '%' || ${lit(CATATAN)} || '%')`)),
@@ -156,6 +162,7 @@ function dunia1(tanaman: Tanam[] = []): string[] {
     langkah("t_lain", "lain", `select public.kunci_laporan_tolak(${X}, 'KEY_STANDS')::text`),
     langkah("t_kode", "admin", `select public.kunci_laporan_tolak(${X}, 'BOGUS')::text`),
     langkah("t_ok", "admin", `select public.kunci_laporan_tolak(${X}, 'KEY_STANDS')::text`),
+    saya("s_guru_tutup", "guru", X), sekolah("admin_tutup", "admin"), sekolah("guru_tutup_baca", "guru"),
     langkah("t_status", null, hitung(`select string_agg(r.status || ':' || coalesce(r.dismissal_code, '-'), ',' order by r.status) from public.key_reports r where r.item_id = ${X}`)),
     menunggu("t_w_admin", "admin"),
     langkah("t_audit", null, hitung(`select count(*) from public.audit_log l where l.action = 'key_report.dismissed'`)),
@@ -190,11 +197,19 @@ function dunia2(tanaman: Tanam[] = []): string[] {
         select r.id, r.institution_id, ${G("p_lain")}, 'NONE_RIGHT', ${lit(RAHASIA + "-lain")} from public.key_reports r where r.institution_id = ${G("lain_inst")} and r.item_id = ${KX}`),
     masuk("m_masuk", "kadmin"), menunggu("m_w_pemilik", "kadmin"), menunggu("m_w_admin", "admin"), menunggu("m_w_lain", "lain"),
     sekolah("m_sekolah_admin", "admin"), sekolah("m_sekolah_lain", "lain"), masuk("m_masuk_lain", "lain"),
+    langkah("t_lain", "lain", `select public.kunci_laporan_tolak(${KX}, 'OTHER')::text`),
+    langkah("t_guru", "guru", `select public.kunci_laporan_tolak(${KX}, 'OTHER')::text`),
+    langkah("t_admin", "admin", `select public.kunci_laporan_tolak(${KX}, 'OTHER')::text`),
+    saya("t_saya_0", "guru", KX),
+    langkah("t_pemilik", "kadmin", `select public.kunci_laporan_tolak(${KX}, 'OTHER')::text`),
+    saya("t_saya", "guru", KX), sekolah("t_sekolah_admin", "admin"), sekolah("t_sekolah_lain", "lain"), masuk("t_masuk", "kadmin"), menunggu("t_w_pemilik", "kadmin"),
     langkah("m_pemilik_item", null, hitung(`select count(*) from public.key_reports r where r.owner_institution_id = ${KAN("canon")}::uuid and r.status = 'OPEN'`)),
   ];
 }
 
 
+const P6: Tanam = { fn: "public.kunci_laporan_tolak(uuid,text)", dari: "if v_me is null or v_owner is null or not public.koreksi_pemilik(v_me, v_owner) then",
+  jadi: "if v_me is null or v_owner is null then" };
 const P1: Tanam = { fn: MASUK, dari: "and public.koreksi_pemilik(v_me, r.owner_institution_id)", jadi: "and true" };
 const P3: Tanam = { fn: MASUK, dari: "'tertua', g.tertua)", jadi: "'tertua', g.tertua, 'catatan', (select string_agg(w.note, ' ') from public.key_report_raises w join public.key_reports k on k.id = w.report_id where k.item_id = g.item_id))" };
 const P5: Tanam = { fn: MENUNGGU, dari: "/* e7:laporan-pemilik */ and public.koreksi_pemilik(v_me, r.owner_institution_id)",
@@ -206,8 +221,9 @@ const P4: Tanam = { fn: KIRIM, dari: "if char_length(v_catatan) > 300 then", jad
 /** The plant worlds: the planted function and the same probes as the real worlds' reads that the plant would corrupt. */
 const duniaPlantKan = () => [
   ...duniaKanonik,
-  ...[P1, P3, P5].map((t) => tanam(t.fn, t.dari, t.jadi)),
+  ...[P1, P3, P5, P6].map((t) => tanam(t.fn, t.dari, t.jadi)),
   kirim("k_guru", "guru", KX, "KEY_WRONG", RAHASIA),
+  langkah("p_tolak_lain", "lain", `select public.kunci_laporan_tolak(${KX}, 'OTHER')::text`),
   masuk("p_masuk_lain", "lain"), masuk("p_masuk_kadmin", "kadmin"), menunggu("p_w_admin", "admin"), menunggu("p_w_pemilik", "kadmin"),
 ];
 const duniaPlantSendiri = () => duniaSendiri([P2, P4], [
@@ -241,7 +257,12 @@ export const e7DbTests: SelfTest[] = [
       harap("hitung", "ok:1|3|0", "one open report, three raises, and no correction written by a raise");
       harap("aju_guru", "PR190:CORRECTION_NOT_ALLOWED", "a teacher proposing a key");
       harap("aju_kadep", "PR190:CORRECTION_NOT_ALLOWED", "a head of department proposing a key");
-      c.expect(/^ok:\[\{"item": "[0-9a-f-]{36}", "menunggu": true, "dari_saya": true\}\]$/.test(m.s_guru ?? ""), `the reporter's own state: read ${m.s_guru}`);
+      const st = (v: string | undefined) => json(v).map((r) => `${r.milik}|${r.status}|${r.kode}|${r.dari_saya}`).join(";");
+      c.expect(st(m.s_guru_0) === "true|null|null|false", `the reporter's state before any report: ${m.s_guru_0}`);
+      c.expect(st(m.s_guru) === "true|OPEN|null|true", `the reporter's own state after the raise: ${m.s_guru}`);
+      harap("s_murid_0", "ok:[]", "a learner reading the reporter's state before any report");
+      c.expect(json(m.s_500).length === undefined || m.s_500 === "ok:1", `500 questions in a call are answered (the one the reporter may report): read ${m.s_500}`);
+      harap("s_501", "PR230:REPORT_TOO_MANY", "501 questions in a call are refused, never answered empty");
       for (const k of ["s_murid", "s_anon", "s_lain"]) harap(k, "ok:[]", `the reporter's state read by a caller who may not report (${k})`);
       harap("batas", "PR230:REPORT_DAILY_CAP", "the twenty-first raise in a day");
       return c.verdict("the teacher of a class that sat the question in a finished sitting, a second teacher and the school's head of department raise a wrong key (one open report, one "
@@ -273,8 +294,10 @@ export const e7DbTests: SelfTest[] = [
       harap("aju_admin", "ok:true", "the school's admin proposing the correction");
       harap("status", "ok:PROPOSED:true", "the question's report after the proposal");
       harap("w_admin_sesudah", "ok:0", "the waiting count after the proposal (the correction waits for a second person, not for this one)");
-      harap("s_guru_sesudah", "ok:[]", "the reporter's state after the proposal: nothing waits");
-      harap("admin_sesudah", "ok:[]", "the section after the proposal");
+      const stt = (v: string | undefined) => json(v).map((r) => `${r.milik}|${r.status}|${r.kode}`).join(";");
+      harap("s_guru_sesudah", "ok:[{\"item\": " + JSON.stringify(json(m.s_guru_sesudah)[0]?.item) + ", \"kode\": null, \"milik\": true, \"status\": \"PROPOSED\", \"dari_saya\": true}]", "the reporter's state after the proposal: PROPOSED");
+      c.expect(stt(m.s_kadep_sesudah) === "true|PROPOSED|null", `the head of department reads the school's state too: ${m.s_kadep_sesudah}`);
+      c.expect(json(m.admin_sesudah).length === 3 && json(m.admin_sesudah).every((r) => r.status === "PROPOSED" && r.kode === null), `the section after the proposal lists the three raises as PROPOSED: ${m.admin_sesudah}`);
       harap("audit", "ok:3|1|0", "audit: three raises, one proposal, the note in none");
       harap("baru_sesudah", BARU, "a raise after the proposal opens a NEW report");
       harap("t_guru", REFUSED, "a teacher dismissing a report");
@@ -284,6 +307,10 @@ export const e7DbTests: SelfTest[] = [
       harap("t_status", "ok:DISMISSED:KEY_STANDS,PROPOSED:-", "the question's two reports: one PROPOSED, one DISMISSED with its code");
       harap("t_w_admin", "ok:0", "the waiting count after the dismissal");
       harap("t_audit", "ok:1", "the dismissal is audited once");
+      c.expect(stt(m.s_guru_tutup) === "true|DISMISSED|KEY_STANDS", `the reporter reads the outcome and its closed code: ${m.s_guru_tutup}`);
+      const tu = json(m.admin_tutup);
+      c.expect(tu.length === 4 && tu.filter((r) => r.status === "DISMISSED" && r.kode === "KEY_STANDS").length === 1 && tu.filter((r) => r.status === "PROPOSED").length === 3, `the section lists the proposed and the dismissed reports with their state: ${m.admin_tutup}`);
+      harap("guru_tutup_baca", "ok:[]", "a teacher reading the own-school section after the dismissal");
       return c.verdict("the school's admin reads three raises with reporter, reason, note, the question and its course (owned content); a teacher, a head of department, a learner, "
         + "another school's admin and a signed-out caller read the empty answer; the owner's counts carry nothing for its own school; the waiting "
         + "count is ONE for the question for the school's decider and 0 for everyone else; the proposal turns the report PROPOSED (with its correction) and clears the count and "
@@ -329,6 +356,16 @@ export const e7DbTests: SelfTest[] = [
       const lain = json(m.m_sekolah_lain);
       c.expect(lain.length === 1 && lain[0].catatan === RAHASIA + "-lain" && !(m.m_sekolah_lain ?? "").includes(`"${RAHASIA}"`), `the second school's section holds its own raise only: ${m.m_sekolah_lain}`);
       harap("m_masuk_lain", "ok:[]", "the second receiving school reading the owner's counts");
+      harap("t_lain", REFUSED, "another school's admin dismissing the owner's reports");
+      harap("t_guru", REFUSED, "the receiving school's teacher dismissing the owner's reports");
+      harap("t_admin", REFUSED, "the receiving school's admin dismissing the owner's reports: it cannot decide the key");
+      c.expect(json(m.t_saya_0).map((r) => `${r.milik}|${r.status}`).join(";") === "false|OPEN", `the reporter of RECEIVED material reads its report as open and not its own: ${m.t_saya_0}`);
+      harap("t_pemilik", `ok:{"ok": true, "ditutup": 2}`, "the owner's decider dismissing both schools' open reports");
+      c.expect(json(m.t_saya).map((r) => `${r.milik}|${r.status}|${r.kode}`).join(";") === "false|DISMISSED|OTHER", `the reporter of received material reads the outcome code only: ${m.t_saya}`);
+      const ta = json(m.t_sekolah_admin);
+      c.expect(ta.length === 2 && ta.every((r) => r.status === "DISMISSED" && r.kode === "OTHER"), `the receiving school's admin reads its two raises as closed: ${m.t_sekolah_admin}`);
+      harap("t_masuk", "ok:[]", "the owner's counts after the dismissal");
+      harap("t_w_pemilik", "ok:0", "the owner's waiting count after the dismissal");
       return c.verdict("for DISTRIBUTED content the owner reads one row per question: schools, raises and the four reasons with counts, nothing else (no school, no reporter, no note anywhere "
         + "in its answer, with one school and with two); the receiving school's admin reads its own reporters and notes with no question to open; each school reads only its own reports; "
         + "the owner's waiting count is 1 for the question however many schools reported it, and a receiving school's report adds nothing to its own admin's count; the owner's own "
@@ -349,7 +386,7 @@ export const e7DbTests: SelfTest[] = [
       c.expect((m.cek_sebab ?? "").startsWith("23514"), `an unknown reason inserted directly: ${(m.cek_sebab ?? "").slice(0, 80)}`);
       c.expect((m.cek_catatan ?? "").startsWith("23514"), `a 301-character note inserted directly: ${(m.cek_catatan ?? "").slice(0, 80)}`);
       harap("anon_raise", "PR040:PERSON_UNKNOWN", "a raise naming an anonymised person");
-      const a = json(m.admin_anonim);
+      const a = json(m.admin_anonim).filter((r) => r.status === "OPEN");
       c.expect(a.length === 1 && a[0].pelapor === null && a[0].catatan === CATATAN, `after the reporter is anonymised the own school still reads the note and no name: ${m.admin_anonim}`);
       harap("izin_fungsi", "ok:kunci_laporan_diajukan=falsefalsefalsefalse,kunci_laporan_garis=falsefalsefalsefalse,kunci_laporan_kirim=truefalsefalsefalse,kunci_laporan_masuk=truefalsefalsefalse,"
         + "kunci_laporan_saya=truefalsefalsefalse,kunci_laporan_sekolah=truefalsefalsefalse,kunci_laporan_tolak=truefalsefalsefalse,kunci_pelapor_sekolah=falsefalsefalsefalse,laporan_tolak=falsefalsefalsefalse",
@@ -379,11 +416,12 @@ export const e7DbTests: SelfTest[] = [
       c.expect((k.p_masuk_kadmin ?? "").includes(RAHASIA), `plant: the note carried to the owner's counts is not in its answer: ${(k.p_masuk_kadmin ?? "").slice(0, 160)}`);
       c.expect(!(m.k_masuk ?? "").includes(RAHASIA), "unplanted, the owner's counts carry the note");
       c.expect(k.p_w_admin === "ok:1" && k.p_w_pemilik === "ok:0", `plant: the receiving school's report counted for its own admin: admin ${k.p_w_admin}, owner ${k.p_w_pemilik}; expected ok:1 and ok:0 (unplanted ${m.k_w_admin}, ${m.k_w_pemilik})`);
+      c.expect(/"ok": true/.test(k.p_tolak_lain ?? ""), `plant: the owner's check taken out of the dismissal: another school's admin was answered ${k.p_tolak_lain}; expected it to succeed (unplanted ${m.t_lain})`);
       c.expect(!!o.p_murid && o.p_murid !== REFUSED && !/^PR230/.test(o.p_murid), `plant: the authorisation skipped: a learner's raise was answered ${o.p_murid}; expected anything but the refusal (unplanted ${REFUSED})`);
       c.expect(o.p_tanpa === "PR230:REPORT_NOTE_TOO_LONG", `plant: a required free note: a teacher without a note was answered ${o.p_tanpa}; expected the plant's refusal (unplanted: accepted)`);
       c.expect(m.k_guru !== undefined && /"ok": true/.test(m.k_guru), "unplanted, a teacher's raise with a note is accepted");
       return c.verdict(`each plant is seen against the changed code: the owner's check taken out of the counts (another school's admin reads ${nyata(k.p_masuk_lain)} row instead of ${nyata(m.m_masuk_lain)}), `
-        + `the note carried to the owner (the owner's answer then holds it; unplanted it does not), the receiving school's report counted for its own admin (its count ${k.p_w_admin} and the owner's ${k.p_w_pemilik} instead of ${m.k_w_admin} and ${m.k_w_pemilik}), `
+        + `the note carried to the owner (the owner's answer then holds it; unplanted it does not), the owner's check taken out of the dismissal (another school's admin dismisses: accepted instead of refused), the receiving school's report counted for its own admin (its count ${k.p_w_admin} and the owner's ${k.p_w_pemilik} instead of ${m.k_w_admin} and ${m.k_w_pemilik}), `
         + `the authorisation skipped (a learner's raise answered ${o.p_murid} instead of ${REFUSED}), a required free note (${o.p_tanpa}; unplanted accepted)`);
     },
   },

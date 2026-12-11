@@ -42,6 +42,7 @@ begin
       when 'REPORT_NOTE_TOO_LONG'    then 'the note is at most 300 characters'
       when 'REPORT_DAILY_CAP'        then 'a person reports at most 20 questions in a day'
       when 'REPORT_DISMISSAL_INVALID' then 'a dismissal is one of the closed codes'
+      when 'REPORT_TOO_MANY'         then 'the reporter''s state is read for at most 500 questions at a time'
       else 'the report could not be saved' end;
 end $$;
 revoke all on function public.laporan_tolak(text) from public, anon, authenticated, service_role;
@@ -150,6 +151,8 @@ begin
   if v_me is null or v_inst is null then perform public.laporan_tolak('REPORT_NOT_ALLOWED'); end if;
   if v_sebab not in ('KEY_WRONG', 'MANY_RIGHT', 'NONE_RIGHT', 'UNCLEAR') then perform public.laporan_tolak('REPORT_REASON_INVALID'); end if;
   if char_length(v_catatan) > 300 then perform public.laporan_tolak('REPORT_NOTE_TOO_LONG'); end if;
+  -- the daily cap is counted under the person's own lock, so two raises at once cannot both pass the twentieth
+  perform pg_advisory_xact_lock(hashtextextended('key_report_raise:' || v_me::text, 0));
   if (select count(*) from public.key_report_raises x where x.reporter_person_id = v_me and x.created_at > now() - interval '24 hours') >= 20 then
     perform public.laporan_tolak('REPORT_DAILY_CAP');
   end if;
@@ -175,18 +178,26 @@ end $$;
 revoke all on function public.kunci_laporan_kirim(uuid, text, text) from public, anon, authenticated, service_role;
 grant execute on function public.kunci_laporan_kirim(uuid, text, text) to authenticated;
 
--- the reporter's own state for the questions a page shows: only for questions the caller may report (no oracle)
+-- The reporter's own state for the questions a page shows: ONE row per question the caller may report (no oracle: nothing
+-- for any other question), saying whether the material is the reporter's school's own (`milik`) and the LATEST report of
+-- the reporter's school on it (`status` OPEN, PROPOSED or DISMISSED, with the dismissal `kode`), or no state at all. At
+-- most 500 questions a call: more is refused (REPORT_TOO_MANY), never answered empty or cut; the page asks in chunks.
 create or replace function public.kunci_laporan_saya(p_items uuid[])
 returns jsonb language plpgsql stable security definer set search_path = public, pg_temp as $$
 declare v_me uuid := public.current_person_id();
 begin
   if v_me is null then return '[]'::jsonb; end if;
+  if cardinality(coalesce(p_items, '{}')) > 500 then perform public.laporan_tolak('REPORT_TOO_MANY'); end if;
   return coalesce((
-    select jsonb_agg(jsonb_build_object('item', x.item, 'menunggu', true,
+    select jsonb_agg(jsonb_build_object('item', x.item, 'milik', i.institution_id = x.sekolah,
+             'status', r.status, 'kode', r.dismissal_code,
              'dari_saya', exists (select 1 from public.key_report_raises w where w.report_id = r.id and w.reporter_person_id = v_me)))
-      from (select distinct u as item from unnest(coalesce(p_items, '{}')) u limit 500) x
-      join public.key_reports r on r.item_id = x.item and r.status = 'OPEN'
-     where public.kunci_pelapor_sekolah(v_me, x.item) = r.institution_id), '[]'::jsonb);
+      from (select u.item, public.kunci_pelapor_sekolah(v_me, u.item) as sekolah
+              from (select distinct v as item from unnest(coalesce(p_items, '{}')) v) u) x
+      join public.items i on i.id = x.item
+      left join lateral (select k.* from public.key_reports k where k.item_id = x.item and k.institution_id = x.sekolah
+                          order by k.created_at desc, k.id desc limit 1) r on true
+     where x.sekolah is not null), '[]'::jsonb);
 end $$;
 revoke all on function public.kunci_laporan_saya(uuid[]) from public, anon, authenticated, service_role;
 grant execute on function public.kunci_laporan_saya(uuid[]) to authenticated;
@@ -207,10 +218,11 @@ begin
              'item', case when r.owner_institution_id = r.institution_id then r.item_id end,
              'course', case when r.owner_institution_id = r.institution_id then public.soal_kursus(r.item_id) end,
              'pelapor', case when p.anonymized_at is null then p.display_name end,
-             'sebab', w.reason_code, 'catatan', w.note, 'pada', w.created_at)
-           order by w.created_at, w.id)
+             'sebab', w.reason_code, 'catatan', w.note, 'pada', w.created_at,
+             'status', r.status, 'kode', r.dismissal_code)
+           order by (r.status <> 'OPEN'), w.created_at, w.id)
       from public.key_report_raises w
-      join public.key_reports r on r.id = w.report_id and r.status = 'OPEN'
+      join public.key_reports r on r.id = w.report_id and (r.status = 'OPEN' or r.decided_at > now() - interval '30 days')
       join public.persons p on p.id = w.reporter_person_id
      where public.peran_tenant_punya(v_me, 'CAN_PUBLISH', r.institution_id)), '[]'::jsonb);
 end $$;

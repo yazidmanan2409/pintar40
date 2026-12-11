@@ -86,5 +86,61 @@
  "studio.tinjau.laporan.kosong": [
   "Belum ada laporan kunci jawaban.",
   "No answer-key reports yet."
+ ],
+ "mengajar.kunci.lapor.galat.batas_harian": [
+  "Anda sudah mencapai batas laporan kunci untuk hari ini. Coba lagi besok.",
+  "You have reached today's limit of key reports. Try again tomorrow."
+ ],
+ "mengajar.kunci.lapor.status.label.menunggu": [
+  "Belum diputuskan",
+  "Not decided yet"
+ ],
+ "mengajar.kunci.lapor.status.label.diusulkan": [
+  "Perbaikan diusulkan",
+  "Correction proposed"
+ ],
+ "mengajar.kunci.lapor.status.label.ditutup": [
+  "Kunci tidak diubah",
+  "Key not changed"
+ ],
+ "mengajar.kunci.lapor.status.menunggu_pemilik": [
+  "Laporan ini sudah sampai ke pemilik materi. Belum ada keputusan.",
+  "This report has reached the material's owner. No decision yet."
+ ],
+ "mengajar.kunci.lapor.status.diusulkan": [
+  "Pemilik materi sudah mengusulkan perbaikan kunci soal ini. Perbaikan berlaku setelah dikonfirmasi orang kedua.",
+  "The owner has proposed a correction of this question's key. It takes effect once a second person confirms it."
+ ],
+ "studio.tinjau.laporan.tutup": [
+  "Tidak mengubah kunci",
+  "Leave the key unchanged"
+ ],
+ "studio.tinjau.laporan.tutup.sebab": [
+  "Pilih alasannya",
+  "Choose the reason"
+ ],
+ "studio.tinjau.laporan.tutup.selesai": [
+  "Laporan ditutup tanpa mengubah kunci. Pelapor akan melihat alasannya.",
+  "Report closed without changing the key. The reporter will see the reason."
+ ],
+ "studio.tinjau.laporan.tutup.sebab.kunci_tetap": [
+  "Kunci tetap berlaku",
+  "The key stands"
+ ],
+ "studio.tinjau.laporan.tutup.sebab.lainnya": [
+  "Alasan lain",
+  "Another reason"
+ ],
+ "mengajar.kunci.lapor.hasil.kunci_tetap": [
+  "Kunci soal ini sudah diperiksa dan tetap berlaku.",
+  "This question's key was checked and stands."
+ ],
+ "mengajar.kunci.lapor.hasil.lainnya": [
+  "Laporan ini sudah diperiksa dan kunci soal tidak diubah.",
+  "This report was reviewed and the question's key was not changed."
+ ],
+ "mengajar.kunci.lapor.arti.diterima": [
+  "Pemilik materi yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain.",
+  "The material's owner decides. Reporting does not change this question's key, and you do not propose another one."
  ]
 }

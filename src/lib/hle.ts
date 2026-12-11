@@ -648,6 +648,20 @@ export type HleEvent =
   | "studio.kunci.laporan.judul"
   | "studio.kunci.laporan.jumlah.satu"
   | "studio.kunci.laporan.jumlah.banyak"
+  | "mengajar.kunci.lapor.galat.batas_harian"
+  | "mengajar.kunci.lapor.status.label.menunggu"
+  | "mengajar.kunci.lapor.status.label.diusulkan"
+  | "mengajar.kunci.lapor.status.label.ditutup"
+  | "mengajar.kunci.lapor.status.menunggu_pemilik"
+  | "mengajar.kunci.lapor.status.diusulkan"
+  | "studio.tinjau.laporan.tutup"
+  | "studio.tinjau.laporan.tutup.sebab"
+  | "studio.tinjau.laporan.tutup.selesai"
+  | "studio.tinjau.laporan.tutup.sebab.kunci_tetap"
+  | "studio.tinjau.laporan.tutup.sebab.lainnya"
+  | "mengajar.kunci.lapor.hasil.kunci_tetap"
+  | "mengajar.kunci.lapor.hasil.lainnya"
+  | "mengajar.kunci.lapor.arti.diterima"
   | "studio.tinjau.laporan.judul"
   | "studio.tinjau.laporan.baris"
   | "studio.tinjau.laporan.catatan"
@@ -4812,6 +4826,20 @@ const table: Table = {
   "studio.kunci.laporan.judul": { default: "Laporan kunci dari sekolah yang menerima materi ini", en: "Key reports from schools that received this material" },
   "studio.kunci.laporan.jumlah.satu": { default: "{n} laporan", en: "{n} report" },
   "studio.kunci.laporan.jumlah.banyak": { default: "{n} laporan", en: "{n} reports" },
+  "mengajar.kunci.lapor.galat.batas_harian": { default: "Anda sudah mencapai batas laporan kunci untuk hari ini. Coba lagi besok.", en: "You have reached today's limit of key reports. Try again tomorrow." },
+  "mengajar.kunci.lapor.status.label.menunggu": { default: "Belum diputuskan", en: "Not decided yet" },
+  "mengajar.kunci.lapor.status.label.diusulkan": { default: "Perbaikan diusulkan", en: "Correction proposed" },
+  "mengajar.kunci.lapor.status.label.ditutup": { default: "Kunci tidak diubah", en: "Key not changed" },
+  "mengajar.kunci.lapor.status.menunggu_pemilik": { default: "Laporan ini sudah sampai ke pemilik materi. Belum ada keputusan.", en: "This report has reached the material's owner. No decision yet." },
+  "mengajar.kunci.lapor.status.diusulkan": { default: "Pemilik materi sudah mengusulkan perbaikan kunci soal ini. Perbaikan berlaku setelah dikonfirmasi orang kedua.", en: "The owner has proposed a correction of this question's key. It takes effect once a second person confirms it." },
+  "studio.tinjau.laporan.tutup": { default: "Tidak mengubah kunci", en: "Leave the key unchanged" },
+  "studio.tinjau.laporan.tutup.sebab": { default: "Pilih alasannya", en: "Choose the reason" },
+  "studio.tinjau.laporan.tutup.selesai": { default: "Laporan ditutup tanpa mengubah kunci. Pelapor akan melihat alasannya.", en: "Report closed without changing the key. The reporter will see the reason." },
+  "studio.tinjau.laporan.tutup.sebab.kunci_tetap": { default: "Kunci tetap berlaku", en: "The key stands" },
+  "studio.tinjau.laporan.tutup.sebab.lainnya": { default: "Alasan lain", en: "Another reason" },
+  "mengajar.kunci.lapor.hasil.kunci_tetap": { default: "Kunci soal ini sudah diperiksa dan tetap berlaku.", en: "This question's key was checked and stands." },
+  "mengajar.kunci.lapor.hasil.lainnya": { default: "Laporan ini sudah diperiksa dan kunci soal tidak diubah.", en: "This report was reviewed and the question's key was not changed." },
+  "mengajar.kunci.lapor.arti.diterima": { default: "Pemilik materi yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain.", en: "The material's owner decides. Reporting does not change this question's key, and you do not propose another one." },
   "studio.tinjau.laporan.judul": { default: "Laporan kunci jawaban keliru", en: "Wrong answer-key reports" },
   "studio.tinjau.laporan.baris": { default: "{pelapor} melaporkan satu soal. Alasan: {sebab}", en: "{pelapor} reported a question. Reason: {sebab}" },
   "studio.tinjau.laporan.catatan": { default: "Catatan: {catatan}", en: "Note: {catatan}" },

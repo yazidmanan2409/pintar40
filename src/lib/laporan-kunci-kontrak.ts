@@ -17,7 +17,7 @@ export const KUNCI_SEBAB: Record<Sebab, HleEvent> = {
 
 export const CATATAN_MAKS = 300;
 
-export const KODE_LAPORAN_DB = ["REPORT_NOT_ALLOWED", "REPORT_REASON_INVALID", "REPORT_NOTE_TOO_LONG", "REPORT_DAILY_CAP", "REPORT_DISMISSAL_INVALID"] as const;
+export const KODE_LAPORAN_DB = ["REPORT_NOT_ALLOWED", "REPORT_REASON_INVALID", "REPORT_NOTE_TOO_LONG", "REPORT_DAILY_CAP", "REPORT_DISMISSAL_INVALID", "REPORT_TOO_MANY"] as const;
 export type KodeLaporan = (typeof KODE_LAPORAN_DB)[number] | "REPORT_FAILED";
 
 export function kodeLaporanDariGalat(e: { code?: string | null; details?: string | null } | null | undefined): KodeLaporan {
@@ -26,13 +26,37 @@ export function kodeLaporanDariGalat(e: { code?: string | null; details?: string
 }
 
 /**
- * The sentence for a refusal, only where Daisy has worded the true cause. Any other code has NO line of its own yet
- * (REPORT_DAILY_CAP among them): the screen falls back to the generic line, which is not a true cause; Daisy's line comes first.
+ * The sentence for a refusal, only where Daisy has worded the true cause: not-allowed and the daily cap. REPORT_REASON_INVALID,
+ * REPORT_NOTE_TOO_LONG and REPORT_TOO_MANY are unreachable from the screens (a closed list of radios, a bounded note, the page asks in
+ * chunks: E7-A01 holds each), so they keep the generic line.
  */
 export const KUNCI_GALAT_LAPORAN: Partial<Record<KodeLaporan, HleEvent>> = {
   REPORT_NOT_ALLOWED: "mengajar.kunci.lapor.galat.tidak_berwenang",
+  REPORT_DAILY_CAP: "mengajar.kunci.lapor.galat.batas_harian",
 };
 
 /** the query code a redirect carries back to the page */
-export const QUERY_LAPOR = ["ok", "tidak_berwenang", "gagal"] as const;
+export const QUERY_LAPOR = ["ok", "tidak_berwenang", "batas", "gagal"] as const;
 export type QueryLapor = (typeof QUERY_LAPOR)[number];
+
+/** the state of a report as the reporter's school reads it (OPEN, PROPOSED, DISMISSED) and its label (a verdict word stands beside its state: D5B-1) */
+export type StatusLaporan = "OPEN" | "PROPOSED" | "DISMISSED";
+export const KUNCI_STATUS: Record<StatusLaporan, HleEvent> = {
+  OPEN: "mengajar.kunci.lapor.status.label.menunggu",
+  PROPOSED: "mengajar.kunci.lapor.status.label.diusulkan",
+  DISMISSED: "mengajar.kunci.lapor.status.label.ditutup",
+};
+
+/** the owner's two closed dismissal codes: the label the decider chooses by, and the outcome the reporter's school reads */
+export const TUTUP = ["KEY_STANDS", "OTHER"] as const;
+export type Tutup = (typeof TUTUP)[number];
+export const KUNCI_TUTUP_SEBAB: Record<Tutup, HleEvent> = {
+  KEY_STANDS: "studio.tinjau.laporan.tutup.sebab.kunci_tetap",
+  OTHER: "studio.tinjau.laporan.tutup.sebab.lainnya",
+};
+export const KUNCI_HASIL: Record<Tutup, HleEvent> = {
+  KEY_STANDS: "mengajar.kunci.lapor.hasil.kunci_tetap",
+  OTHER: "mengajar.kunci.lapor.hasil.lainnya",
+};
+/** the reporter's questions are asked in chunks of at most this many (kunci_laporan_saya refuses more: REPORT_TOO_MANY) */
+export const POTONGAN_SAYA = 500;

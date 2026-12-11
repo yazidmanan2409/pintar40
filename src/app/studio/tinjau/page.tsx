@@ -7,7 +7,10 @@ import Kosong from "@/components/Kosong";
 import { garisKosong, menungguSaya } from "@/lib/menunggu";
 import { studioInstitutions, tabSaya, when, zonaStudio } from "../_lib";
 import { judulHalaman } from "@/lib/judul-halaman";
-import { KUNCI_SEBAB, SEBAB, type Sebab } from "@/lib/laporan-kunci-kontrak";
+import { KUNCI_SEBAB, KUNCI_STATUS, KUNCI_TUTUP_SEBAB, SEBAB, TUTUP, type Sebab, type StatusLaporan, type Tutup } from "@/lib/laporan-kunci-kontrak";
+import BarisHasil from "@/components/BarisHasil";
+import TombolKirim from "@/components/TombolKirim";
+import { tutupLaporanKunciAksi } from "../laporan-kunci-aksi";
 
 export const generateMetadata = judulHalaman("/studio/tinjau");
 
@@ -22,7 +25,8 @@ export const generateMetadata = judulHalaman("/studio/tinjau");
  * its author with a reason (kembalikan_paket). The queue is Daisy's list (as J1Terbit draws Studio's), in the reader's
  * language (UX-25), and an empty queue is the Empty state.
  */
-export default async function Tinjau() {
+export default async function Tinjau({ searchParams }: { searchParams: Promise<{ tutup?: string; q?: string }> }) {
+  const { tutup } = await searchParams;
   // CR-87: a tab not this person's sends them to Studio's home (src/lib/studio-tab.ts); the database still decides
   if (!(await tabSaya()).includes("tinjau")) redirect("/studio");
   const supabase = await supabaseServer();
@@ -60,7 +64,8 @@ export default async function Tinjau() {
   // E7 (C-8, L-71): wrong-key reports. Only a school's administrator (CAN_PUBLISH) is shown the section; the database's two reads
   // are the authority (the empty answer for anyone else) and do not go through the content tables, so a RECEIVING school's admin
   // reads its own reporters and notes here too. The head of department, a teacher and a learner are shown nothing.
-  type Laporan = { laporan: string; angkat: string; sekolah: string; milik: boolean; item: string | null; course: string | null; pelapor: string | null; sebab: Sebab; catatan: string | null };
+  type Laporan = { laporan: string; angkat: string; sekolah: string; milik: boolean; item: string | null; course: string | null; pelapor: string | null; sebab: Sebab; catatan: string | null;
+    status: StatusLaporan; kode: Tutup | null };
   type Masuk = { item: string; course: string; paket: string | null; sekolah: number; laporan: number; sebab: Record<Sebab, number> };
   const adminSekolah = institutions.some((i) => i.capabilities.includes("CAN_PUBLISH"));
   const [laporanSekolah, laporanMasuk] = adminSekolah
@@ -96,6 +101,8 @@ export default async function Tinjau() {
       {adminSekolah ? (
         <section className="pin-studio-halaman" aria-labelledby="pin-laporan-kunci" data-laporan-kunci={laporanSekolah.length + laporanMasuk.length}>
           <h3 id="pin-laporan-kunci" className="pin-studio-h3">{s("studio.tinjau.laporan.judul")}</h3>
+          {tutup === "ok" ? <BarisHasil nada="ok">{s("studio.tinjau.laporan.tutup.selesai")}</BarisHasil> : null}
+          {tutup === "gagal" ? <BarisHasil nada="gagal">{s("galat.action_failed")}</BarisHasil> : null}
           {laporanSekolah.length === 0 && laporanMasuk.length === 0 ? (
             <Kosong jenis="belum" kalimat={s("studio.tinjau.laporan.kosong")} />
           ) : (
@@ -103,24 +110,29 @@ export default async function Tinjau() {
               {laporanSekolah.some((l) => l.milik) || laporanMasuk.length > 0 ? <p className="pin-meta">{s("studio.tinjau.laporan.arti.pemilik")}</p> : null}
               {laporanSekolah.some((l) => !l.milik) ? <p className="pin-meta">{s("studio.tinjau.laporan.arti.penerima")}</p> : null}
               <div className="pin-list">
-                {laporanSekolah.map((l) => (
-                  <div key={l.angkat} className="pin-row" data-laporan={l.milik ? "pemilik" : "penerima"}>
+                {laporanSekolah.map((l, i) => (
+                  <div key={l.angkat} className="pin-row" data-laporan={l.milik ? "pemilik" : "penerima"} data-laporan-status={l.status}>
                     <span className="pin-title">
                       {s("studio.tinjau.laporan.baris").replace("{pelapor}", l.pelapor ?? "—").replace("{sebab}", s(KUNCI_SEBAB[l.sebab]))}
                     </span>
                     <span className="pin-rowmeta">
+                      {/* D5B-1: the state is a label beside its line; a closed report says how it was closed */}
+                      <strong>{s(KUNCI_STATUS[l.status])}{l.status === "DISMISSED" && l.kode ? ` · ${s(KUNCI_TUTUP_SEBAB[l.kode])}` : ""}</strong>
                       {l.catatan ? <span>{s("studio.tinjau.laporan.catatan").replace("{catatan}", l.catatan)}</span> : null}
                       {l.milik && l.course ? <Link href={`/studio/paket/${l.course}`}>{s("studio.tinjau.laporan.buka")}</Link> : null}
+                      {l.milik && l.item && l.status === "OPEN" && laporanSekolah.findIndex((x) => x.item === l.item && x.status === "OPEN") === i
+                        ? <FormTutup item={l.item} s={s} /> : null}
                     </span>
                   </div>
                 ))}
                 {laporanMasuk.map((m) => (
-                  <div key={m.item} className="pin-row" data-laporan-masuk={m.item}>
+                  <div key={m.item} id={`laporan-${m.item}`} className="pin-row" data-laporan-masuk={m.item}>
                     <span className="pin-title">{s("studio.kunci.laporan.judul")}</span>
                     <span className="pin-rowmeta">
                       <span>{s(m.laporan === 1 ? "studio.kunci.laporan.jumlah.satu" : "studio.kunci.laporan.jumlah.banyak").replace("{n}", String(m.laporan))}</span>
                       {SEBAB.filter((k) => (m.sebab[k] ?? 0) > 0).map((k) => <span key={k}>{s(KUNCI_SEBAB[k])}: {m.sebab[k]}</span>)}
                       <Link href={`/studio/paket/${m.course}`}>{s("studio.tinjau.laporan.buka")}</Link>
+                      <FormTutup item={m.item} s={s} />
                     </span>
                   </div>
                 ))}
@@ -147,5 +159,23 @@ export default async function Tinjau() {
         </div>
       )}
     </div>
+  );
+}
+
+/** E7: the owner's decider closes a question's open reports without changing the key: a required closed reason, the one button. */
+function FormTutup({ item, s }: { item: string; s: (k: HleEvent) => string }) {
+  return (
+    <form action={tutupLaporanKunciAksi} className="pin-form" data-tutup={item}>
+      <input type="hidden" name="item" value={item} />
+      <fieldset>
+        <legend>{s("studio.tinjau.laporan.tutup.sebab")}</legend>
+        {TUTUP.map((k) => (
+          <label key={k} className="pin-check">
+            <input type="radio" name="sebab" value={k} required /> {s(KUNCI_TUTUP_SEBAB[k])}
+          </label>
+        ))}
+      </fieldset>
+      <TombolKirim sibuk={s("tombol.memproses")}>{s("studio.tinjau.laporan.tutup")}</TombolKirim>
+    </form>
   );
 }

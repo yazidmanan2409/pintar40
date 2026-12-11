@@ -29,5 +29,6 @@ export async function laporKunciAksi(fd: FormData) {
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("kunci_laporan_kirim", { p_item: item, p_sebab: sebab as Sebab, p_catatan: catatan || null });
   if (!error) kembali("ok");
-  kembali(kodeLaporanDariGalat(error) === "REPORT_NOT_ALLOWED" ? "tidak_berwenang" : "gagal");
+  const kode = kodeLaporanDariGalat(error);
+  kembali(kode === "REPORT_NOT_ALLOWED" ? "tidak_berwenang" : kode === "REPORT_DAILY_CAP" ? "batas" : "gagal");
 }
