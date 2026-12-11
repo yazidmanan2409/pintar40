@@ -2999,3 +2999,11 @@ The owner noted that the 2.5-hour E4b delay came from test-data contamination, n
 - fixtures must select their rows deterministically and within the learner's own scope (the A2B-SP2 carry-forward);
 - the selftest runner should keep the app's server log as a CI artifact, so a 500 can be diagnosed from CI alone;
 - background database jobs must not be able to write during a test that commits data.
+
+### 11 Dec 03:57Z — E4b1+E4b4 MERGED; staging AFTER matches
+
+- Sharon FINAL on 01fc3c63 (03:37Z). Daisy and Z-UX passes carried forward (delta was one test file). ci 48700728595 success 19/19 (selftest 1741/0); journeys 48701309671 success, RELEASE_SHA 01fc3c63.
+- #73 marked ready, merged sha-pinned at 03:38:08Z: merge commit 0b0f932d, parents 808533ef + 01fc3c63, merged=true. No protected paths.
+- Staging workflow 48707266281 success (03:39:06Z). AFTER, read-only at 03:57Z: 332 applied, latest 20270131150000. assign_readiness authenticated only (anon, service_role, PUBLIC false). assign_line_held and assign_release_blockers closed to all four roles. assign_release and assign_refuse ACLs equal to BEFORE; assign_release asks assign_release_blockers and takes pg_advisory_xact_lock; assign_refuse carries both new codes. Every other BEFORE ACL unchanged. Registry: assign_readiness STAFF/CAPABILITY/CAN_ASSIGN_LEARNING; assign_release unchanged. ACTIVE assignments 80, as BEFORE.
+- Sent to Sharon for S8. Main ci 48707266280 still running at 03:57Z.
+- Second Eye told to merge main into ar79/e4d and preflight; E4d's migration is 333.
