@@ -1,0 +1,17 @@
+SAMPAI       ar-e5 1280 E5-1 the receiving school's admin: the usable transfer runs, the closed one is only 'cannot be carried out'
+SAMPAI       ar-e5 1280 E5-2 the sending school's admin: the closed transfer says its true cause
+SAMPAI       ar-e5 1280 E5-3 a transfer that is not AUTHORIZED has no «Jalankan» for either school
+SAMPAI       ar-e5 1280 E5-4 a learner, a teacher and a signed-out visitor see no transfer list
+SAMPAI       ar-e5 1280 E5-5 the receiving admin presses «Jalankan» on the usable transfer (data-changing, last)
+SAMPAI       ar-e5 390 E5-1 the receiving school's admin: the usable transfer runs, the closed one is only 'cannot be carried out'
+SAMPAI       ar-e5 390 E5-2 the sending school's admin: the closed transfer says its true cause
+SAMPAI       ar-e5 390 E5-3 a transfer that is not AUTHORIZED has no «Jalankan» for either school
+SAMPAI       ar-e5 390 E5-4 a learner, a teacher and a signed-out visitor see no transfer list
+SAMPAI       ar-e5 390 E5-5 the receiving admin presses «Jalankan» on the usable transfer (data-changing, last)
+SAMPAI       ar-e5 320 E5-1 the receiving school's admin: the usable transfer runs, the closed one is only 'cannot be carried out'
+SAMPAI       ar-e5 320 E5-2 the sending school's admin: the closed transfer says its true cause
+SAMPAI       ar-e5 320 E5-3 a transfer that is not AUTHORIZED has no «Jalankan» for either school
+SAMPAI       ar-e5 320 E5-4 a learner, a teacher and a signed-out visitor see no transfer list
+SAMPAI       ar-e5 320 E5-5 the receiving admin presses «Jalankan» on the usable transfer (data-changing, last)
+ar-e5: 0 red assertion(s)
+E5 check: ACCEPTED

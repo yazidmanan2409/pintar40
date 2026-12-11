@@ -1,0 +1,6 @@
+{"id":"PRE-E5","titik":"database","hasil":"HIJAU","transfers":"REQUESTED:ACTIVE,AUTHORIZED:ACTIVE,AUTHORIZED:ENDED","waktu":"2026-12-11T09:38:10.121Z"}
+{"id":"E5-1","titik":"receiver's list","hasil":"MERAH","usable":{"form":1,"kode":null},"tertutup":{"kode":null,"garis":null,"form":1,"sebab_pengirim":false},"waktu":"2026-12-11T09:38:16.645Z"}
+{"id":"E5-2","titik":"sender's list","hasil":"MERAH","tertutup":{"kode":null,"awal_garis":"","form":1},"usable_pengirim":{"form":1,"kode":null},"waktu":"2026-12-11T09:38:23.000Z"}
+{"id":"E5-3","titik":"REQUESTED transfer","hasil":"HIJAU","baris":{"penerima":{"ada":true,"form":0,"kode":null},"pengirim":{"ada":true,"form":0,"kode":null}},"waktu":"2026-12-11T09:38:34.786Z"}
+{"id":"E5-4","titik":"no access","hasil":"HIJAU","akses":{"murid":{"url":"/konfigurasi/transfers","daftar":0,"form":0},"guru":{"url":"/konfigurasi/transfers","daftar":0,"form":0},"tanpa-masuk":{"url":"/masuk","daftar":0,"form":0}},"waktu":"2026-12-11T09:38:47.458Z"}
+{"id":"E5-5","titik":"press while usable","hasil":"HIJAU","status":"EXECUTED","waktu":"2026-12-11T09:38:55.820Z"}

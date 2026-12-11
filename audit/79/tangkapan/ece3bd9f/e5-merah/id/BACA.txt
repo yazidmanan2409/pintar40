@@ -1,0 +1,21 @@
+EVIDENCE PACKAGE · AR-E E5 check
+Run validity: FAILED (2 assertion(s) MERAH)
+Product commit: ece3bd9f540c6923618ab6f5343705a468c30f7d (siap.sh --app READY: siap: disk ok (46.7G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131160000); siap: app ok (pid 32092 from /home/user/ard2, stamped ece3bd9f540c); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-e5-emain-id); READY; last migration after load 20270131160000)
+Script commit: 916b1c4186f45d69862bf2940fe8776228055f02
+Run: 2026-12-11T09:37:14.950Z to 2026-12-11T09:38:56.525Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: main: ece3bd9f540c6923618ab6f5343705a468c30f7d at the start (2026-12-11T09:37:16.220Z), ece3bd9f540c6923618ab6f5343705a468c30f7d at the end (2026-12-11T09:38:55.876Z); asked ece3bd9f540c6923618ab6f5343705a468c30f7d: SAME
+Steps: 5 REACHED, 0 STOPPED. Assertions: 4 HIJAU, 2 MERAH (1 file(s) ar-e5.jsonl).
+Visible text: 1 words_* record(s) in langkah.json. Screens: 8 PNG(s).
+Stated limit: the transfers are requested and accepted by the product's own calls; the closing of Sekar's source enrolment at Flamboyan is the harness's hand (status ENDED), as a rollover or the learner leaving does; the receiving admin of Kenari and the sending admin of Flamboyan are each the one school's admin; a person with authority over BOTH schools is not walked
+Files:
+  ar-e5/standar-id-1280/ar-e5.jsonl
+  ar-e5/standar-id-1280/langkah.json
+  ar-e5/standar-id-1280/01-e5-penerima.png
+  ar-e5/standar-id-1280/02-e5-pengirim.png
+  ar-e5/standar-id-1280/03-e5-req-penerima.png
+  ar-e5/standar-id-1280/04-e5-req-pengirim.png
+  ar-e5/standar-id-1280/05-e5-murid.png
+  ar-e5/standar-id-1280/06-e5-guru.png
+  ar-e5/standar-id-1280/07-e5-tanpa-masuk.png
+  ar-e5/standar-id-1280/08-e5-sesudah-jalankan.png

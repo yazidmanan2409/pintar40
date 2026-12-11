@@ -1,0 +1,6 @@
+{"id":"PRE-E5","titik":"database","hasil":"HIJAU","transfers":"REQUESTED:ACTIVE,AUTHORIZED:ACTIVE,AUTHORIZED:ENDED","waktu":"2026-12-11T10:02:43.663Z"}
+{"id":"E5-1","titik":"receiver's list","hasil":"HIJAU","usable":{"form":1,"kode":null},"tertutup":{"kode":"TRANSFER_NOT_EXECUTABLE","garis":"Perpindahan ini tidak dapat dijalankan saat ini. Tanyakan kepada admin sekolah asal.","form":0,"sebab_pengirim":false,"bahasa_garis":"ID"},"waktu":"2026-12-11T10:02:48.821Z"}
+{"id":"E5-2","titik":"sender's list","hasil":"HIJAU","tertutup":{"kode":"TRANSFER_SOURCE_CLOSED","awal_garis":"Pendaftaran murid ini di sekolah asalnya sudah ditutup setelah permintaan pindah","form":0},"usable_pengirim":{"form":1,"kode":null},"waktu":"2026-12-11T10:02:54.370Z"}
+{"id":"E5-3","titik":"REQUESTED transfer","hasil":"HIJAU","baris":{"penerima":{"ada":true,"form":0,"kode":null},"pengirim":{"ada":true,"form":0,"kode":null}},"waktu":"2026-12-11T10:03:04.403Z"}
+{"id":"E5-4","titik":"no access","hasil":"HIJAU","akses":{"murid":{"url":"/konfigurasi/transfers","daftar":0,"form":0},"guru":{"url":"/konfigurasi/transfers","daftar":0,"form":0},"tanpa-masuk":{"url":"/masuk","daftar":0,"form":0}},"waktu":"2026-12-11T10:03:16.787Z"}
+{"id":"E5-5","titik":"press while usable","hasil":"HIJAU","status":"EXECUTED","waktu":"2026-12-11T10:03:24.303Z"}

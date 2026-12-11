@@ -24,8 +24,13 @@ const AKAR_RUN = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 let GERBANG;
 try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); } catch (e) { console.error(e.message); process.exit(3); }
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
-const NETRAL = EN ? "This transfer cannot be carried out right now. Ask the sending school's admin." : "Perpindahan ini tidak dapat dijalankan saat ini. Tanyakan kepada admin sekolah asal.";
-const SEBAB = EN ? "This student's enrolment at the sending school closed" : "Pendaftaran murid ini di sekolah asalnya sudah ditutup";
+// the Konfigurasi page body follows the SCHOOL's language, not the account's toggle: in an EN run its chrome is English and this section stays Indonesian (seen on 4647d18b and
+// on main; reported, not an E5 matter), so the words are accepted in either language and the language the page drew is recorded
+const NETRAL_ID = "Perpindahan ini tidak dapat dijalankan saat ini. Tanyakan kepada admin sekolah asal.", NETRAL_EN = "This transfer cannot be carried out right now. Ask the sending school's admin.";
+const SEBAB_ID = "Pendaftaran murid ini di sekolah asalnya sudah ditutup", SEBAB_EN = "This student's enrolment at the sending school closed";
+const NETRAL = [NETRAL_ID, NETRAL_EN];
+const SEBAB = [SEBAB_ID, SEBAB_EN];
+const memuat = (t, daftar) => daftar.some((x) => (t ?? "").includes(x));
 let D;
 let merahSemua = 0;
 for (const lebar of LEBAR) {
@@ -44,6 +49,11 @@ for (const lebar of LEBAR) {
     await j.page.goto(`${APP}/konfigurasi/transfers`).catch(() => {}); await j.page.waitForLoadState("networkidle").catch(() => {});
     await j.page.waitForFunction(() => !/Memuat halaman|Loading the page/i.test(document.body.innerText), null, { timeout: 30000 }).catch(() => {});
     await j.page.waitForTimeout(700);
+    // the page follows the account's own language: the walk asks for EN by the language toggle when the page came up in ID
+    if (p && EN && await j.page.evaluate(() => document.documentElement.lang !== "en")) {
+      const en = j.page.getByRole("button", { name: "EN", exact: true }).first();
+      if (await en.count()) { await en.click().catch(() => {}); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1200); }
+    }
     const pemilih = j.page.locator("[data-pemilih=konteks] button[data-konteks]");
     if (p && new URL(j.page.url()).pathname === "/" && await pemilih.count() > 0) { await pemilih.first().click(); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1500); await j.page.goto(`${APP}/konfigurasi/transfers`).catch(() => {}); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(800); }
   };
@@ -56,16 +66,16 @@ for (const lebar of LEBAR) {
   }, tid);
   await j.langkah("E5-1", "the receiving school's admin: the usable transfer runs, the closed one is only 'cannot be carried out'", async ({ foto, data }) => {
     await buka("w16b.admin");
-    if (TANAM.has("bocor")) await j.page.evaluate(([tid, sebab]) => { const li = document.getElementById(`pindah-${tid}`); if (!li) return; li.querySelectorAll("[data-pindah-tertahan]").forEach((e) => { e.textContent = sebab; e.setAttribute("data-pindah-tertahan", "TRANSFER_SOURCE_CLOSED"); }); const f = document.createElement("form"); f.innerHTML = '<input name="transfer" value="x"><button type="submit">x</button>'; li.appendChild(f); }, [T.closed, SEBAB]);
+    if (TANAM.has("bocor")) await j.page.evaluate(([tid, sebab]) => { const li = document.getElementById(`pindah-${tid}`); if (!li) return; li.querySelectorAll("[data-pindah-tertahan]").forEach((e) => { e.textContent = sebab; e.setAttribute("data-pindah-tertahan", "TRANSFER_SOURCE_CLOSED"); }); const f = document.createElement("form"); f.innerHTML = '<input name="transfer" value="x"><button type="submit">x</button>'; li.appendChild(f); }, [T.closed, SEBAB_ID]);
     const ok = await baris(T.ok), tutup = await baris(T.closed);
     data("baris_usable", ok); data("baris_tertutup", tutup); await foto("e5-penerima");
-    P.nyatakan("E5-1", "receiver's list", ok.ada && ok.form_jalankan === 1 && !ok.kode && tutup.ada && tutup.kode === "TRANSFER_NOT_EXECUTABLE" && tutup.garis === NETRAL && tutup.form_jalankan === 0 && !tutup.teks.includes(SEBAB), { usable: { form: ok.form_jalankan, kode: ok.kode }, tertutup: { kode: tutup.kode, garis: tutup.garis, form: tutup.form_jalankan, sebab_pengirim: tutup.teks.includes(SEBAB) } });
+    P.nyatakan("E5-1", "receiver's list", ok.ada && ok.form_jalankan === 1 && !ok.kode && tutup.ada && tutup.kode === "TRANSFER_NOT_EXECUTABLE" && NETRAL.includes(tutup.garis) && tutup.form_jalankan === 0 && !memuat(tutup.teks, SEBAB), { usable: { form: ok.form_jalankan, kode: ok.kode }, tertutup: { kode: tutup.kode, garis: tutup.garis, form: tutup.form_jalankan, sebab_pengirim: memuat(tutup.teks, SEBAB), bahasa_garis: NETRAL.indexOf(tutup.garis) === 0 ? "ID" : NETRAL.indexOf(tutup.garis) === 1 ? "EN" : null } });
   });
   await j.langkah("E5-2", "the sending school's admin: the closed transfer says its true cause", async ({ foto, data }) => {
     await buka("w16a.admin");
     const tutup = await baris(T.closed), ok = await baris(T.ok);
     data("baris_tertutup", tutup); data("baris_usable", ok); await foto("e5-pengirim");
-    P.nyatakan("E5-2", "sender's list", tutup.ada && tutup.kode === "TRANSFER_SOURCE_CLOSED" && (tutup.garis ?? "").startsWith(SEBAB) && tutup.form_jalankan === 0 && ok.ada && ok.form_jalankan === 1 && !ok.kode, { tertutup: { kode: tutup.kode, awal_garis: (tutup.garis ?? "").slice(0, 80), form: tutup.form_jalankan }, usable_pengirim: { form: ok.form_jalankan, kode: ok.kode } });
+    P.nyatakan("E5-2", "sender's list", tutup.ada && tutup.kode === "TRANSFER_SOURCE_CLOSED" && memuat((tutup.garis ?? "").slice(0, 90), SEBAB) && tutup.form_jalankan === 0 && ok.ada && ok.form_jalankan === 1 && !ok.kode, { tertutup: { kode: tutup.kode, awal_garis: (tutup.garis ?? "").slice(0, 80), form: tutup.form_jalankan }, usable_pengirim: { form: ok.form_jalankan, kode: ok.kode } });
   });
   await j.langkah("E5-3", "a transfer that is not AUTHORIZED has no «Jalankan» for either school", async ({ foto, data }) => {
     const hasil = {};

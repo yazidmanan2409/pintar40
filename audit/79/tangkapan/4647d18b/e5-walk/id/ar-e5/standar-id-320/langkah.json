@@ -1,0 +1,148 @@
+{
+  "perjalanan": "ar-e5",
+  "nama": "AR-E E5 · the Perpindahan list says only that a transfer cannot be carried out",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dasar W16 + pindah-e5 (sintetis)"
+  ],
+  "mulai": "2026-12-11T09:45:03.172Z",
+  "langkah": [
+    {
+      "id": "E5-1",
+      "judul": "the receiving school's admin: the usable transfer runs, the closed one is only 'cannot be carried out'",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e5-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "baris_usable": {
+          "ada": true,
+          "kode": null,
+          "garis": null,
+          "form_jalankan": 1,
+          "teks": "Rangga Saputra · — → SMP Sintetis KenariDisetujui Pindah (dunia audit E5, ok) Laksanakan · Rangga Saputra Tolak · Rangga Saputra"
+        },
+        "baris_tertutup": {
+          "ada": true,
+          "kode": "TRANSFER_NOT_EXECUTABLE",
+          "garis": "Perpindahan ini tidak dapat dijalankan saat ini. Tanyakan kepada admin sekolah asal.",
+          "form_jalankan": 0,
+          "teks": "Sekar Ayu · — → SMP Sintetis KenariDisetujui Pindah (dunia audit E5, closed) Perpindahan ini tidak dapat dijalankan saat ini. Tanyakan kepada admin sekolah asal. Tolak · Sekar Ayu"
+        }
+      },
+      "tab": 0,
+      "url": "/konfigurasi/transfers",
+      "ms": 5232
+    },
+    {
+      "id": "E5-2",
+      "judul": "the sending school's admin: the closed transfer says its true cause",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-e5-pengirim"
+      ],
+      "amatan": [],
+      "data": {
+        "baris_tertutup": {
+          "ada": true,
+          "kode": "TRANSFER_SOURCE_CLOSED",
+          "garis": "Pendaftaran murid ini di sekolah asalnya sudah ditutup setelah permintaan pindah ini dibuat, misalnya karena kenaikan kelas. Perpindahan tidak dijalankan, dan tidak ada yang berubah. Sekolah asal perlu mengajukan perpindahan baru dari pendaftaran murid yang berlaku sekarang.",
+          "form_jalankan": 0,
+          "teks": "Sekar Ayu · SMP Sintetis Flamboyan → —Disetujui Pindah (dunia audit E5, closed) Pendaftaran murid ini di sekolah asalnya sudah ditutup setelah permintaan pindah ini dibuat, misalnya karena kenaikan kelas. Perpindahan tidak dijalankan, dan tidak ada yang berubah. Sekolah asal perlu mengajukan perpindahan baru dari pendaftaran murid yang berlaku sekarang. Tolak · Sekar Ayu"
+        },
+        "baris_usable": {
+          "ada": true,
+          "kode": null,
+          "garis": null,
+          "form_jalankan": 1,
+          "teks": "Rangga Saputra · SMP Sintetis Flamboyan → —Disetujui Pindah (dunia audit E5, ok) Laksanakan · Rangga Saputra Tolak · Rangga Saputra"
+        }
+      },
+      "tab": 0,
+      "url": "/konfigurasi/transfers",
+      "ms": 5662
+    },
+    {
+      "id": "E5-3",
+      "judul": "a transfer that is not AUTHORIZED has no «Jalankan» for either school",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e5-req-penerima",
+        "04-e5-req-pengirim"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "penerima": {
+            "ada": true,
+            "form": 0,
+            "kode": null
+          },
+          "pengirim": {
+            "ada": true,
+            "form": 0,
+            "kode": null
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/konfigurasi/transfers",
+      "ms": 10118
+    },
+    {
+      "id": "E5-4",
+      "judul": "a learner, a teacher and a signed-out visitor see no transfer list",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-e5-murid",
+        "06-e5-guru",
+        "07-e5-tanpa-masuk"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "murid": {
+            "url": "/konfigurasi/transfers",
+            "daftar": 0,
+            "form": 0
+          },
+          "guru": {
+            "url": "/konfigurasi/transfers",
+            "daftar": 0,
+            "form": 0
+          },
+          "tanpa-masuk": {
+            "url": "/masuk",
+            "daftar": 0,
+            "form": 0
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/masuk",
+      "ms": 12349
+    },
+    {
+      "id": "E5-5",
+      "judul": "the receiving admin presses «Jalankan» on the usable transfer (data-changing, last)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-e5-sesudah-jalankan"
+      ],
+      "amatan": [],
+      "data": {
+        "status_sesudah": "EXECUTED",
+        "words_halaman": "← Konfigurasi Perpindahan murid Sekolah: SMP Sintetis Kenari Sekar Ayu · — → SMP Sintetis KenariDisetujui Pindah (dunia audit E5, closed) Perpindahan ini tidak dapat dijalankan saat ini. Tanyakan kepada admin sekolah asal. Tolak · Sekar Ayu Rangga Saputra · — → SMP Sintetis KenariSelesai Pindah (dunia audit E5, ok) Qori Ananda · — → SMP Sintetis KenariDiajukan Keluarga pindah ke Makassar (dunia audit W16) Tolak · Qori Ananda ✓Selesai. Perpindahan dijalankan. Menampilkan 1–3 perpindahan Sebelumnya Halaman 1 Berikutnya Permintaan pindah masuk Qori Ananda · dari SMP Sintetis Flamboyan (FLB) Keluarga pindah ke Makassar (dunia audit W16) Tahun ajaran di sekolah ini — TA 2026/2027 Program (opsional) — SMP Reguler Kelas di sekolah ini — 7A Kelas 7 — TA 2026/2027 Terima perpindahan Ajukan perpindahan ke sekolah lain Cari sekolah tujuan dengan nama lengkapnya atau kodenya. Sekolah tujuan yang menerima perpindahan dan memilih tahun ajarannya. Nama lengkap atau kode sekolah tujuan Cari sekolah"
+      },
+      "tab": 0,
+      "url": "/konfigurasi/transfers",
+      "ms": 7434
+    }
+  ],
+  "selesai": "2026-12-11T09:45:44.095Z",
+  "sampai_akhir": true
+}
