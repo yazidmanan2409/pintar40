@@ -3024,3 +3024,34 @@ The owner noted that the 2.5-hour E4b delay came from test-data contamination, n
   - distributed_releases(): {postgres, service_role, authenticated}=X, definer (unchanged by E4d; recorded for point 16).
   - Registry: keadaan_terbitan STAFF/CAPABILITY/CAN_ASSIGN_LEARNING; distributed_releases STAFF.
 - Expected AFTER: 333, latest 20270131160000; the two new functions authenticated only, with two registry rows; keadaan_terbitan's ACL identical and its source containing 'PUSTAKA'.
+
+### 11 Dec 05:15Z–06:26Z — E4d: two conditions, delta in preflight, walk findings; E5 built
+
+- Sharon on 47c9cf07 (05:15Z): content met with TWO CONDITIONS (record E4D-REVIEW-47c9cf07.md). C1: red-first tests that the owner's own class reads the same through ulang_bahan and asesmen_ringkas as through the direct read. C2: asesmen_ringkas answers empty above 500 ids; chunk by 500 in ringkasanAsesmen, with a 501-id test. Not FINAL.
+- The owner agreed: one change for both, walks continue where unaffected, migration evidence stands if the migration is unchanged, all gates on the new frozen sha.
+- Second Eye folded C1 and C2 into one delta (local f43b32b9). At 06:01Z the suite was green and plants/redcase were running. Not pushed yet; ci and journeys on 47c9cf07 are superseded once it is.
+- Z-UX walk on 47c9cf07 (ID and EN, 1280/390/320; 63 of 69 per language green). Two reds, both with Sharon for a ruling:
+  - RED 1: the receiving school's admin is refused on Ulang. ulang_bahan authorises with CAN_ASSIGN_LEARNING, what the page's act asks. Z-UX is walking the owner school's admin as a control.
+  - RED 2: a typed /studio/pratinjau/<lesson> without ?kanonik=1 shows the empty owner page instead of the refusal page. E4d's diff does not touch src/app/studio, so this was already on main. Proposed as its own carry-forward unit.
+  - Sharon's point 13: the two-school home was walked for dua.guru; each school's home suggests only its own chapters.
+- E5 (L-38 transfer) is built on ar79/e5 (8c1c7545, not pushed). Its migration 20270131170000 is last and becomes 334 after E4d. Order: E4d first. Once E4d is pushed, E5 merges it and preflights in parallel with E4d's acceptance. After E4d merges, E5 merges main and pushes only if its tree hash equals the preflighted tree; otherwise it preflights again.
+- Sharon was sent E5's design at build time, before its preflight (the first earlier review), plus checklist point 4 (the sending school's request reason is read by the receiver by design; any change is its own unit).
+
+### 11 Dec 06:40Z — Team structure assessment and owner direction
+
+The owner asked whether a sixth agent would improve throughput, noting that Second Eye carries the heaviest load and pauses the next unit whenever a unit needs corrections.
+
+Assessment, from the evidence:
+- Second Eye's work output since the 7 Dec renewals is about 1.6x Z-UX's and about 2x Sharon's. It is the heaviest, but not overwhelmingly. Daisy is lightly loaded. Pete has been dormant since 8 Dec. All sessions share one account-level usage allowance, which is close to its weekly limit.
+- Of about 8.5 hours on 11 Dec, about 4 went to rework: E4b test contamination (about 2.5h) and E4d review conditions found after freeze (about 1.5h, of which the fix itself was about 10 minutes; the rest was one preflight of about 80 minutes plus a second round of ci and journeys). Neither was caused by builder capacity; Second Eye built E5 while its preflight ran.
+- The real constraints: one serial verification lane (one local test database per builder; a preflight takes about 80 minutes, of which plants and redcase take about 45); review findings that arrive after freeze; tests that are not isolated.
+- A second builder is not recommended now. Units with migrations merge one at a time (each migration must be numbered after the last merged), so two builders cause re-merges and repeated preflights. It also doubles Sharon's review load and adds coordination and usage.
+- A dedicated verification engineer is recommended for 4.5. It needs its own machine and test database, so preflights do not queue behind building; Second Eye builds unit N+1 while the verifier proves unit N. It writes red-first tests from the approved requirements, runs preflight, plants and redcase, keeps the evidence, works the test-isolation list and prepares the staging reads. It never changes product code; failures go back to the builder. The independent sign-offs (Sharon, Daisy, Z-UX) are unchanged.
+
+Owner direction (11 Dec):
+1. No additional agents or organisational changes during 4.1; current team and responsibilities stay.
+2. Sharon's reviews move earlier: security, integrity and test-coverage concerns are raised at build time, before the expensive verification cycle, wherever possible. Final independent acceptance is unchanged.
+3. Dedicated verification engineer agreed in principle, final approval after 4.1. It must have an isolated execution environment and test database; its tests derive from approved requirements, not from the implementation.
+4. Added to the post-4.1 rationalisation list: run plants and redcase in CI as parallel jobs. No workflow changes are authorised now. The aim is less verification time with the same rigour.
+5. Pete is retained for future design work and stays dormant.
+6. No session renewals for the rest of 4.1; continuity is assessed at 4.1 close. The remaining 4.1 scope is AR-E plus the consolidated F, G and H programme.
