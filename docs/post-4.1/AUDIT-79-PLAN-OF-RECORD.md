@@ -3013,3 +3013,14 @@ The owner noted that the 2.5-hour E4b delay came from test-data contamination, n
 - Main ci 48707266280 on 0b0f932d: success, attempt 1, selftest 1741/0.
 - Sharon S8: E4b1 + E4b4 CLOSED ON STAGING (her record head e0fded17).
 - Remaining in AR-E: E4d (migration 333; review against E4D-CONTENT-CHECKLIST 1-16), E5, E6 (test-only), E7.
+
+### 11 Dec 05:00Z — E4d pushed (draft #74, 47c9cf07); staging BEFORE
+
+- ar79/e4d at 47c9cf07e27288b6701367c32fd749e8aeff5b5d, draft PR #74. Bob's delta read: 3 ahead of and 0 behind main 0b0f932d; 11 files, +717/-41; no protected paths. One migration, 20270131160000, last, after E4b's 20270131150000 (pins 333). It creates ulang_bahan(uuid) and asesmen_ringkas(uuid[]) (authenticated only, two registry rows) and patches keadaan_terbitan(uuid) in place.
+- Not frozen: the preflight red case is still running on 47c9cf07.
+- Staging BEFORE, read-only at 05:00Z:
+  - 332 applied, latest 20270131150000; ulang_bahan and asesmen_ringkas absent; no registry rows for them.
+  - keadaan_terbitan(uuid): {postgres, service_role, authenticated}=X, definer; anon false; source has no 'PUSTAKA' and no 'tempat'; md5 cd89d9e5.
+  - distributed_releases(): {postgres, service_role, authenticated}=X, definer (unchanged by E4d; recorded for point 16).
+  - Registry: keadaan_terbitan STAFF/CAPABILITY/CAN_ASSIGN_LEARNING; distributed_releases STAFF.
+- Expected AFTER: 333, latest 20270131160000; the two new functions authenticated only, with two registry rows; keadaan_terbitan's ACL identical and its source containing 'PUSTAKA'.
