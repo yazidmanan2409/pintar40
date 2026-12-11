@@ -6,6 +6,7 @@
  * «Pindahkan» link (where the move is made). Each now asks a narrow read that authorises first.
  *
  * One world by product calls (E4a's receiving school: canonical content, a correction distributed onward, two classes), rolled back.
+ * The «admin» persona of this world is the cycle school's INSTITUTION_ADMIN, who holds CAN_ASSIGN_LEARNING over its classes (the capability the Ulang act asks): the capability holder, not a school admin in general, and so not refused on Ulang.
  *
  *   E4D-D01  ulang_bahan: the receiving school's teacher and admin get the chapter's title and lessons that the owner's own read shows; a learner, another
  *            school's admin, the library's admin, a missing id and the wrong object get the same NULL; the answer holds exactly {judul, pelajaran[{id, judul}]};
