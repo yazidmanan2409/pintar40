@@ -6208,7 +6208,7 @@
     {
       "id": "E6-C01",
       "runner": "static",
-      "proves": "E6 (L-152), selftest/e6-db.test.ts, over two real connections, against supabase/migrations/20270123170000_a_school_keeps_a_usable_administrator.sql (peran_terakhir_kode): B0-C01 is green unplanted; with the school's two locks (the administrator advisory lock and the school row's lock) taken out of peran_terakhir_kode it is red three runs of three, naming revoke_role, «Akhiri tugas» and «Ubah peran» and not the platform; with the platform row's lock taken out it is red three runs of three, naming the platform and none of the school races; after each plant the function reads exactly as before and B0-C01 is green again"
+      "proves": "E6 (L-152), selftest/e6-db.test.ts, over two real connections, against supabase/migrations/20270123170000_a_school_keeps_a_usable_administrator.sql (peran_terakhir_kode): B0-C01 is green unplanted five runs of five; with the school's two locks (the administrator advisory lock and the school row's lock) taken out of peran_terakhir_kode it is red five runs of five, naming the revoke_role race and not the platform; with the platform row's lock taken out it is red five runs of five, naming the platform and not the revoke_role race; after each plant the function reads exactly as before and B0-C01 is green again five of five; the definition at the end equals the one at the start; the plant is refused against any database but the local one"
     },
     {
       "id": "B0-K01",

@@ -3,14 +3,16 @@
  * proves that the second waits and is refused, but until now nothing proved that B0-C01 would turn red if the lock
  * were taken out (B0-K01 and A3 read the source only). This test takes the lock out of peran_terakhir_kode, one
  * path at a time, runs B0-C01 itself against it, and requires the race to be lost: the second revocation accepted
- * and the seeded administrators gone. Each plant is run three times (a race that is red only now and then proves
+ * and the seeded administrators gone. Each plant is run five times (a race that is red only now and then proves
  * nothing) and the function is put back to its own definition whatever happened.
  *
  *   E6-C01  db, two real connections, committed plant restored in `finally`:
- *             0. unplanted: B0-C01 is green (otherwise a red under a plant means nothing)
- *             1. the school's locks (the administrator advisory lock AND the school row's lock) removed: the school
- *                races (revoke_role, «Akhiri tugas», «Ubah peran») are lost, three runs of three
- *             2. the platform row's lock removed: the platform race is lost, three runs of three
+ *             0. unplanted: B0-C01 is green five runs of five (otherwise a red under a plant means nothing)
+ *             1. the school's locks (the administrator advisory lock AND the school row's lock) removed: the school's
+ *                revoke_role race is lost, five runs of five. (Observed, not asserted: «Akhiri tugas» and «Ubah peran»
+ *                still wait for the first transaction and are refused with these two locks out; something else
+ *                serialises them, see the paths record.)
+ *             2. the platform row's lock removed: the platform race is lost, five runs of five
  *             3. after each plant the function reads exactly as it did before, and B0-C01 is green again.
  */
 import { spawnSync } from "node:child_process";
@@ -18,7 +20,7 @@ import { Checks, type SelfTest, type Verdict } from "./lib";
 import { b0Tests } from "./b0.test";
 
 const FN = "public.peran_terakhir_kode(uuid,boolean)";
-const ULANGAN = 3;
+const ULANGAN = 5;
 
 function db(): string {
   return process.env.SUPABASE_DB_URL!;
@@ -38,10 +40,17 @@ export const e6Tests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       if (!LOMBA) { c.expect(false, "B0-C01 is not in b0.test.ts"); return c.verdict(""); }
+      // The plant is a COMMITTED create or replace, so it runs only against the local stack (the same guard the other
+      // committed plants rely on: a throwaway database on this machine), never a remote one.
+      if (!/@(127\.0\.0\.1|localhost)[:/]/.test(db())) { c.expect(false, "the plant is committed, so it runs only against the local stack (127.0.0.1 or localhost)"); return c.verdict(""); }
       const lomba = (): Promise<Verdict> => LOMBA.run({ repoRoot } as never);
       const asli = psql(`select pg_get_functiondef('${FN}'::regprocedure)`).out;
       c.expect(asli.length > 0, "peran_terakhir_kode could not be read");
       if (!asli) return c.verdict("");
+      // a planted function left behind by an earlier crash is never taken as «the original»
+      c.expect(/kunci_admin_sekolah/.test(asli) && /institutions i where i\.id = r\.institution_id for update/.test(asli) && /platform_environment for update/.test(asli),
+        "at the start peran_terakhir_kode is already missing a lock (a plant left behind?)");
+      if (!asli.includes("for update")) return c.verdict("");
 
       const tanamPlant = (nama: string, tanpa: RegExp[]): string | null => {
         let jadi = asli;
@@ -61,15 +70,17 @@ export const e6Tests: SelfTest[] = [
       const PLATFORM_BARIS = /\n\s*if p_kunci then perform 1 from public\.platform_environment for update; end if;/;
 
       const plants: { nama: string; tanpa: RegExp[]; harusKalah: string[]; harusBerdiri: string[] }[] = [
-        { nama: "school locks out", tanpa: [SEKOLAH_ADV, SEKOLAH_BARIS], harusKalah: ["revoke_role:", "«Akhiri tugas»:", "«Ubah peran»:"], harusBerdiri: ["the platform:"] },
-        { nama: "platform lock out", tanpa: [PLATFORM_BARIS], harusKalah: ["the platform:"], harusBerdiri: ["revoke_role:", "«Akhiri tugas»:", "«Ubah peran»:"] },
+        { nama: "school locks out", tanpa: [SEKOLAH_ADV, SEKOLAH_BARIS], harusKalah: ["revoke_role:"], harusBerdiri: ["the platform:"] },
+        { nama: "platform lock out", tanpa: [PLATFORM_BARIS], harusKalah: ["the platform:"], harusBerdiri: ["revoke_role:"] },
       ];
 
       try {
-        // 0. unplanted
-        const dasar = await lomba();
-        c.expect(dasar.ok, `unplanted, B0-C01 is not green: ${dasar.detail.slice(0, 240)}`);
-        if (!dasar.ok) return c.verdict("");
+        // 0. unplanted: green every time
+        for (let i = 1; i <= ULANGAN; i++) {
+          const dasar = await lomba();
+          c.expect(dasar.ok, `unplanted, run ${i}: B0-C01 is not green: ${dasar.detail.slice(0, 240)}`);
+          if (!dasar.ok) return c.verdict("");
+        }
 
         for (const p of plants) {
           const jadi = tanamPlant(p.nama, p.tanpa);
@@ -88,13 +99,18 @@ export const e6Tests: SelfTest[] = [
             const pulih = pasang(asli);
             c.expect(pulih && psql(`select pg_get_functiondef('${FN}'::regprocedure)`).out === asli, `${p.nama}: peran_terakhir_kode was not restored to its own definition`);
           }
-          const lagi = await lomba();
-          c.expect(lagi.ok, `${p.nama}: after the plant was put back, B0-C01 is not green: ${lagi.detail.slice(0, 240)}`);
+          for (let i = 1; i <= ULANGAN; i++) {
+            const lagi = await lomba();
+            c.expect(lagi.ok, `${p.nama}: after the plant was put back, run ${i}: B0-C01 is not green: ${lagi.detail.slice(0, 240)}`);
+          }
         }
       } finally {
-        if (psql(`select pg_get_functiondef('${FN}'::regprocedure)`).out !== asli) pasang(asli);
+        if (psql(`select pg_get_functiondef('${FN}'::regprocedure)`).out !== asli) {
+          c.expect(false, "at the end peran_terakhir_kode differed from its definition at the start (it is put back now)");
+          pasang(asli);
+        }
       }
-      return c.verdict(`B0-C01 is green unplanted; with the school's two locks taken out of peran_terakhir_kode it is red ${ULANGAN} runs of ${ULANGAN}, naming revoke_role, «Akhiri tugas» and «Ubah peran» and not the platform; with the platform row's lock taken out it is red ${ULANGAN} of ${ULANGAN}, naming the platform and none of the school races; each time the function is restored exactly and B0-C01 is green again`);
+      return c.verdict(`B0-C01 is green unplanted ${ULANGAN} runs of ${ULANGAN}; with the school's two locks taken out of peran_terakhir_kode it is red ${ULANGAN} runs of ${ULANGAN}, naming the revoke_role race and not the platform; with the platform row's lock taken out it is red ${ULANGAN} of ${ULANGAN}, naming the platform and not the revoke_role race; each time the function is restored exactly and B0-C01 is green again ${ULANGAN} of ${ULANGAN}; the definition at the end equals the one at the start`);
     },
   },
 ];
