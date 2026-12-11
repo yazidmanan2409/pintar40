@@ -85,12 +85,15 @@ export const e5AppTests: SelfTest[] = [
         const f: string[] = [];
         if (!/rpc\("transfer_actions", \{ p_transfer: x\.id \}\)/.test(src)) f.push("the transfers list does not ask transfer_actions for its AUTHORIZED rows");
         if (!/tindakanPindah\.get\(x\.id\) === "TRANSFER_SOURCE_CLOSED" \? "galat\.transfer_source_closed" : "galat\.transfer_tak_dapat_dijalankan"/.test(src)) f.push("the line's key is not chosen by the code the database returned");
+        if (!/x\.status === "AUTHORIZED" && \(tindakanPindah\.get\(x\.id\) === undefined \|\| tindakanPindah\.get\(x\.id\) === "TRANSFER_EXECUTABLE"\) && \(\s*<form action=\{transferExecuteAction\}>/.test(src)) f.push("the «Jalankan» form is drawn for a transfer the database says cannot be executed");
         if (/from_institution_id\s*===\s*satuSekolah\s*\?\s*s\("galat\.transfer_source_closed"/.test(src)) f.push("the page chooses the sender's words from the row's institution");
         return f;
       };
       const f = salah(halaman);
       c.expect(f.length === 0, f.join("; "));
       c.expect(!/from\("enrollments"\)[^;]*status[^;]*from_enrollment/.test(halaman + aksi), "a page or action holds a copy of the closed-source rule");
+      const tanamForm = halaman.replace('(tindakanPindah.get(x.id) === undefined || tindakanPindah.get(x.id) === "TRANSFER_EXECUTABLE") && (', '(true) && (');
+      c.expect(tanamForm !== halaman && salah(tanamForm).length > 0, "the plant that draws «Jalankan» whatever the database says was not seen");
       // plants
       const tanamSisi = halaman.replace('tindakanPindah.get(x.id) === "TRANSFER_SOURCE_CLOSED" ? "galat.transfer_source_closed"', 'x.from_institution_id === satuSekolah ? "galat.transfer_source_closed"');
       c.expect(tanamSisi !== halaman && salah(tanamSisi).length > 0, "the plant that chooses the words by the row's institution was not seen");

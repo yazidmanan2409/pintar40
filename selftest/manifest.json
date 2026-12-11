@@ -9178,6 +9178,12 @@
       "proves": "E5, selftest/e5-db.test.ts executes against the database over the two-school world: transfer_execute tells the sending side its true cause as before and the receiving side PR040 TRANSFER_NOT_EXECUTABLE whose raw code, detail, message and hint carry none of the sender's facts, and writes nothing either way"
     },
     {
+      "id": "E5-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E5, selftest/e5-db.test.ts executes against the database over the two-school world with a REQUESTED transfer whose source enrolment has closed: every other door the receiving school has onto it (pindah_masuk while REQUESTED and AUTHORIZED, the transfer row, the audit rows it may read, transfer_authorize and transfer_reject raw) carries none of the sender's enrolment facts, and a pindah_masuk that did would be seen"
+    },
+    {
       "id": "E5-D03",
       "runner": "static",
       "requires": ["db"],

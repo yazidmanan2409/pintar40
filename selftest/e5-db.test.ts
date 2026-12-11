@@ -13,6 +13,9 @@
  *           read the same empty answer; the answer is exactly one code (no reason, date, count or name); a PENDING source is usable (the helper's rule, not a copy)
  *   E5-D02  the press: the sending side gets PR040 / TRANSFER_SOURCE_CLOSED with the message as before; the receiving side gets PR040 / TRANSFER_NOT_EXECUTABLE and
  *           its RAW message, detail and hint carry none of the sender's facts; nothing is written either way
+ *   E5-D04  (Sharon's build-time condition 1) every OTHER door through which the sender's enrolment state could reach a receiving-school caller, read RAW with the source
+ *           closed: pindah_masuk (REQUESTED and AUTHORIZED), the transfer row the receiver may read, the audit rows it may read, transfer_authorize and transfer_reject
+ *           (their raw message, detail, hint): none carries a sender fact; plant: a pindah_masuk that says so is seen
  *   E5-D03  grants (aclexplode), registry row, signature; plants: a second copy of the rule in the read that disagrees, the side taken from the wrong test, the
  *           sender's reason carried in the receiver's answer, a raw message with the sender's fact: each seen
  */
@@ -77,7 +80,50 @@ function lari(c: Checks, repoRoot: string, kunci: string, tanaman: Tanam[]): Rec
   if (m) memo.set(kunci, m);
   return m;
 }
+/** the read and the press say the same thing to each caller once the source is closed: the read's code is the press's detail */
+const sepakat = (m: Record<string, string>) => [["t_pengirim", "x_pengirim"], ["t_penerima", "x_penerima"], ["t_sys", "x_sys"]].every(([a, x]) => {
+  const kode = ((m[a] ?? "").match(/"(TRANSFER_[A-Z_]+)"/) ?? [])[1];
+  return !!kode && (m[x] ?? "").split("|")[1] === kode;
+});
 const KATA_PENGIRIM = ["source", "closed", "kenaikan", "rollover", "left", "enrol", "pendaftaran", "sekolah asal", "sending", "TRANSFER_SOURCE_CLOSED", "2026", "2027", "ENDED", "COMPLETED", ALASAN_PENGIRIM];
+
+const PINTU = ["source", "closed", "kenaikan", "rollover", "left", "ended", "completed", "TRANSFER_SOURCE_CLOSED", "end_reason", "valid_to"];
+/** the receiver's other doors, over a REQUESTED transfer whose source enrolment has closed (a neutral request reason: it crosses to the receiver by design, Sharon's point 4 ruling) */
+function duniaPintu(tanaman: Tanam[]): string[] {
+  return [
+    lakukan(null, `create function pg_temp.e5_mentah(p text) returns text language plpgsql as $f$
+      declare s text; d text; m text; h text; r text;
+      begin
+        execute p into r;
+        return 'ok:' || coalesce(r, '');
+      exception when others then
+        get stacked diagnostics s = returned_sqlstate, d = pg_exception_detail, m = message_text, h = pg_exception_hint;
+        return s || '|' || coalesce(d, '') || '|' || coalesce(m, '') || '|' || coalesce(h, '');
+      end $f$`),
+    `perform pg_temp.c1_murid('m1');`,
+    paksa(`insert into public.transfers (id, person_id, from_enrollment_id, from_institution_id, to_institution_id, requested_by_institution, status, record_classes, consent, reason, created_at)
+        select gen_random_uuid(), e.person_id, e.id, e.institution_id, ${G("lain_inst")}, e.institution_id, 'REQUESTED', '{}', '{}'::jsonb, 'Pindah ikut orang tua', now()
+          from public.enrollments e where e.person_id = ${G("p_m1")} and e.status = 'ACTIVE' limit 1`),
+    `perform set_config('c1.t', (select t.id::text from public.transfers t where t.person_id = ${G("p_m1")} order by t.created_at desc limit 1), true);`,
+    paksa(`update public.enrollments set status = 'ENDED', end_reason = 'COMPLETED', valid_to = now() where id = (select t.from_enrollment_id from public.transfers t where t.id = current_setting('c1.t')::uuid)`),
+    ...tanaman.map((t) => tanam(t.fn, t.dari, t.jadi)),
+    langkah("pb_masuk", "lain", `select coalesce(jsonb_agg(to_jsonb(r)), '[]'::jsonb)::text from public.pindah_masuk(${G("lain_inst")}) r where r.transfer_id = ${G("t")}`),
+    langkah("pb_baris", "lain", `select coalesce((select to_jsonb(x)::text from public.transfers x where x.id = ${G("t")}), 'tidak terbaca')`),
+    langkah("pb_audit", "lain", `select coalesce(string_agg(l.action || ' ' || coalesce(l.summary::text, ''), ' ; '), 'tidak terbaca') from public.audit_log l where l.target_id = ${G("t")}::text`),
+    langkah("pb_otorisasi", "lain", `select pg_temp.e5_mentah('select public.transfer_authorize(' || quote_literal(${G("t")}::text) || '::uuid, ''{}''::jsonb)::text')`),
+    langkah("pb_masuk2", "lain", `select coalesce(jsonb_agg(to_jsonb(r)), '[]'::jsonb)::text from public.pindah_masuk(${G("lain_inst")}) r where r.transfer_id = ${G("t")}`),
+    langkah("pb_tolak", "lain", `select pg_temp.e5_mentah('select public.transfer_reject(' || quote_literal(${G("t")}::text) || '::uuid, ''x'')::text')`),
+  ];
+}
+const memoPintu = new Map<string, Record<string, string>>();
+function lariPintu(c: Checks, repoRoot: string, kunci: string, tanaman: Tanam[]): Record<string, string> | null {
+  const ada = memoPintu.get(kunci);
+  if (ada) return ada;
+  const m = jalankan(c, repoRoot, duniaPintu(tanaman));
+  if (m) memoPintu.set(kunci, m);
+  return m;
+}
+const adaFakta = (teks: string | undefined) => PINTU.filter((k) => (teks ?? "").toLowerCase().includes(k.toLowerCase()));
 
 export const e5DbTests: SelfTest[] = [
   {
@@ -91,6 +137,8 @@ export const e5DbTests: SelfTest[] = [
       satu("o_pengirim", "TRANSFER_EXECUTABLE"); satu("o_penerima", "TRANSFER_EXECUTABLE"); satu("p_penerima", "TRANSFER_EXECUTABLE");
       satu("t_pengirim", "TRANSFER_SOURCE_CLOSED");
       satu("t_penerima", "TRANSFER_NOT_EXECUTABLE");
+      c.expect(!(m.t_penerima ?? "").includes("SOURCE_CLOSED"), `the receiving school is never given TRANSFER_SOURCE_CLOSED by the read: ${m.t_penerima}`);
+      c.expect(sepakat(m), "the read and the press disagree about a caller's side");
       satu("t_sys", "TRANSFER_SOURCE_CLOSED");
       for (const k of ["t_guru", "t_murid", "t_hilang", "t_tanpa"]) c.expect(m[k] === "ok:[]" || m[k]?.startsWith("ok:null"), `${k}: the same empty answer for a teacher, a learner, a missing transfer and a signed-out caller: ${m[k]}`);
       return c.verdict("the codes-only read says TRANSFER_EXECUTABLE to both sides while the source is usable (a PENDING one included), and, once it closes, the sending school's admin and Admin platform the true cause and the receiving school's admin only TRANSFER_NOT_EXECUTABLE, one code and nothing else; a teacher, a learner, a missing transfer and a signed-out caller get the same empty answer");
@@ -115,6 +163,23 @@ export const e5DbTests: SelfTest[] = [
     },
   },
   {
+    id: "E5-D04",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = lariPintu(c, repoRoot, "dasar", []);
+      if (!m) return c.verdict("");
+      c.expect((m.pb_masuk ?? "").includes("Pindah ikut orang tua"), `the fixture: the receiver reads the request in pindah_masuk (the request reason crosses by design): ${m.pb_masuk}`);
+      for (const k of ["pb_masuk", "pb_baris", "pb_audit", "pb_otorisasi", "pb_masuk2", "pb_tolak"]) {
+        const f = adaFakta(m[k]);
+        c.expect(f.length === 0 && !!m[k], `${k}: the receiver's raw answer carries the sender's fact(s) ${f.join(", ")}: ${m[k]}`);
+      }
+      const pintu = lariPintu(c, repoRoot, "p_pintu", [{ fn: "public.pindah_masuk(uuid)", dari: "t.status::text", jadi: "case when exists (select 1 from public.enrollments e where e.id = t.from_enrollment_id and e.status = 'ENDED') then 'source closed' else t.status::text end" }]);
+      c.expect(pintu !== null && adaFakta(pintu.pb_masuk).length > 0, `plant: a pindah_masuk that tells the receiver the source closed was not seen (${pintu?.pb_masuk})`);
+      return c.verdict("every other door the receiving school has onto a transfer (pindah_masuk while REQUESTED and AUTHORIZED, the transfer row, the audit rows it may read, transfer_authorize and transfer_reject raw) carries none of the sender's enrolment facts with the source closed; a pindah_masuk that did would be seen");
+    },
+  },
+  {
     id: "E5-D03",
     requires: ["db"],
     run: async ({ repoRoot }) => {
@@ -133,10 +198,12 @@ export const e5DbTests: SelfTest[] = [
       // plants
       const kopi = lari(c, repoRoot, "p_kopi", [{ fn: AKSI, dari: "if public.transfer_source_usable(t.id) then", jadi: "if exists (select 1 from public.enrollments e where e.id = t.from_enrollment_id and e.status = 'ACTIVE') then" }]);
       c.expect(kopi !== null && m.p_penerima === 'ok:["TRANSFER_EXECUTABLE"]' && kopi.p_penerima !== m.p_penerima, `plant: a second copy of the rule in the read that disagrees was not seen (a PENDING source read ${kopi?.p_penerima})`);
-      const sisi = lari(c, repoRoot, "p_sisi", [{ fn: AKSI, dari: "if public.can_on_node('CAN_AUTHORIZE_TRANSFER', t.from_institution_id) then return", jadi: "if true then return" }]);
+      const sisi = lari(c, repoRoot, "p_sisi", [{ fn: AKSI, dari: "if public.transfer_caller_is_sender(t.id) then return", jadi: "if true then return" }]);
       c.expect(sisi !== null && m.t_penerima === 'ok:["TRANSFER_NOT_EXECUTABLE"]' && sisi.t_penerima !== m.t_penerima, `plant: the receiving side told the sender's code was not seen (${sisi?.t_penerima})`);
-      const sisiTekan = lari(c, repoRoot, "p_sisi_tekan", [{ fn: JALAN, dari: "if public.can_on_node('CAN_AUTHORIZE_TRANSFER', t.from_institution_id) then", jadi: "if true then" }]);
+      const sisiTekan = lari(c, repoRoot, "p_sisi_tekan", [{ fn: JALAN, dari: "if public.transfer_caller_is_sender(t.id) then", jadi: "if true then" }]);
       c.expect(sisiTekan !== null && sisiTekan.x_penerima !== m.x_penerima && /TRANSFER_SOURCE_CLOSED/.test(sisiTekan.x_penerima ?? ""), `plant: the press choosing the side wrongly was not seen (${sisiTekan?.x_penerima})`);
+      const salinan = lari(c, repoRoot, "p_salinan", [{ fn: AKSI, dari: "if public.transfer_caller_is_sender(t.id) then return", jadi: "if public.can_on_node('CAN_AUTHORIZE_TRANSFER', t.to_institution_id) then return" }]);
+      c.expect(salinan !== null && sepakat(m) && !sepakat(salinan), `plant: a disagreeing copy of the side decision in the read was not seen (read and press agree: ${sepakat(m)} / with the plant ${salinan ? sepakat(salinan) : "?"})`);
       const alasan = lari(c, repoRoot, "p_alasan", [{ fn: AKSI, dari: "return '[\"TRANSFER_NOT_EXECUTABLE\"]'::jsonb;", jadi: "return jsonb_build_array('TRANSFER_NOT_EXECUTABLE', t.reason);" }]);
       c.expect(alasan !== null && (alasan.t_penerima ?? "").includes(ALASAN_PENGIRIM) && !(m.t_penerima ?? "").includes(ALASAN_PENGIRIM), `plant: the sender's reason carried in the receiver's answer was not seen (${alasan?.t_penerima})`);
       const mentah = lari(c, repoRoot, "p_mentah", [{ fn: JALAN, dari: "message = 'this transfer cannot be carried out';", jadi: "message = 'the learner''s enrolment at the sending school has closed';" }]);
