@@ -1,6 +1,6 @@
 # E7: words for raising a wrong key to the admin (Daisy; first 7 Dec, REVISED 10 Dec 2026 under Sharon's rulings)
 
-**For:** Second Eye (build), Bob copied. Status: words READY for the form, the report's states and the owner's counts; ONE surface still to be named (see Open). C-8 / L-71: the teacher and the Kepala departemen can raise; only the Admin sekolah decides. Words: «Admin sekolah», «Guru», «Kepala departemen» as in `config.roles.lingkup_arti`. Check: `alat/are7-harapan.json` (22 keys), BELUM 22 on main.
+**For:** Second Eye (build), Bob copied. Status: words READY for the form, the report's states and the owner's counts; ONE surface still to be named (see Open). C-8 / L-71: the teacher and the Kepala departemen can raise; only the Admin sekolah decides. Words: «Admin sekolah», «Guru», «Kepala departemen» as in `config.roles.lingkup_arti`. Check: `alat/are7-harapan.json` (37 keys), BELUM 22 (the first 22 are on lane-daisy 38c12ec6) on main.
 
 ## What changed from the 7 Dec proposal
 - **The reporter proposes no key and sees no content.** The form names the question only by its place in the chapter (the build's reading), never its text or options, and `…lapor.arti` says so in one line («tidak mengusulkan kunci lain»).
@@ -45,3 +45,31 @@ Its own section in the admin's one review queue, working for the owner school's 
 | `studio.tinjau.laporan.kosong` | Belum ada laporan kunci jawaban. | No answer-key reports yet. |
 
 **Rules:** (1) The receiving school's admin sees the reporter and the note (their own school's teachers) and is told plainly that the key is not theirs to correct and what reaches the owner (a count only, no name, no note). No «Buka soal» for them: the owner's question is not theirs to open. (2) The empty state says «yet», true for both. (3) **For Bob and Sharon, not words:** the receiving school's reports should NOT add to AR-D's «waiting» count, because nothing waits on that admin; only the owner school's admin has a decision to make. If you rule they count, `…arti.penerima` must then say what the admin is waiting for, and I reword.
+
+## Addendum (12 Dec): what E7 still needed (Bob's list a to e; Sharon's checklist items 7, 8, 12)
+
+15 more keys, ID and EN, red on main (BELUM 15), `alat/are7-harapan.json` now 37. Every state is a **word beside a line** (D5B-1): the status label (`…status.label.*`) is drawn first, the line follows. Nothing here names the owner school, a teacher or the reporter's note; nothing says «ada kendala».
+
+| Key | ID | EN |
+|---|---|---|
+| `mengajar.kunci.lapor.galat.batas_harian` | Anda sudah mencapai batas laporan kunci untuk hari ini. Coba lagi besok. | You have reached today's limit of key reports. Try again tomorrow. |
+| `mengajar.kunci.lapor.status.label.menunggu` | Menunggu keputusan | Waiting for a decision |
+| `mengajar.kunci.lapor.status.label.diusulkan` | Perbaikan diusulkan | Correction proposed |
+| `mengajar.kunci.lapor.status.label.ditutup` | Kunci tidak diubah | Key not changed |
+| `mengajar.kunci.lapor.status.menunggu_pemilik` | Laporan ini sudah sampai ke pemilik materi. Belum ada keputusan. | This report has reached the material's owner. No decision yet. |
+| `mengajar.kunci.lapor.status.diusulkan` | Pemilik materi sudah mengusulkan perbaikan kunci soal ini. Perbaikan berlaku setelah dikonfirmasi orang kedua. | The owner has proposed a correction of this question's key. It takes effect once a second person confirms it. |
+| `studio.tinjau.laporan.tutup` | Tidak mengubah kunci | Leave the key unchanged |
+| `studio.tinjau.laporan.tutup.sebab` | Pilih alasannya | Choose the reason |
+| `studio.tinjau.laporan.tutup.sebab.kunci_benar` | Kunci sudah benar | The key is correct |
+| `studio.tinjau.laporan.tutup.sebab.sudah_diperbaiki` | Sudah diperbaiki | Already corrected |
+| `studio.tinjau.laporan.tutup.sebab.tanpa_perubahan` | Tidak ada yang perlu diubah | Nothing needs changing |
+| `mengajar.kunci.lapor.hasil.kunci_benar` | Kunci soal ini sudah diperiksa dan sudah benar. | This question's key was checked and is correct. |
+| `mengajar.kunci.lapor.hasil.sudah_diperbaiki` | Kunci soal ini sudah diperbaiki sebelum laporan ini. | This question's key was corrected before this report. |
+| `mengajar.kunci.lapor.hasil.tanpa_perubahan` | Laporan ini sudah diperiksa dan kunci soal tidak diubah. | This report was reviewed and the question's key was not changed. |
+| `studio.tinjau.laporan.tutup.selesai` | Laporan ditutup tanpa mengubah kunci. Pelapor akan melihat alasannya. | Report closed without changing the key. The reporter will see the reason. |
+
+**(a) Daily cap:** a true cause and a next step; no number, because the limit may change.
+**(b) States** for the reporter and, for received material, the receiving school's admin: *waiting* (own school: the existing `mengajar.kunci.lapor.menunggu`; received material: `…status.menunggu_pemilik`, since the reporter's admin does not decide), *proposed* (says only that a correction is proposed and needs a second person; never which key) and *closed*. **SEEN is not worded**: if Sharon keeps it, it is the same label as *waiting* («Menunggu keputusan») with no new line. «Ditolak» / «dismissed» is deliberately not used: it reads as the reporter being rejected; the word is «Kunci tidak diubah».
+**(c) Closed dismissal codes** (the owner's admin chooses one, the reporter's school sees its outcome line): `kunci_benar`, `sudah_diperbaiki`, `tanpa_perubahan`. These are MY proposed meanings; **Second Eye: if the build's codes differ in number or meaning, send me the list and I re-word; map each of yours to one of the three outcome lines until then.** `tanpa_perubahan` is also the line for any code with no line of its own.
+**(d) The dismiss control** on /studio/tinjau (owner school's admin only): button `…tutup`, a required choice labelled `…tutup.sebab` with the three reasons, and the confirmation `…tutup.selesai`. Proposing a correction stays the existing «Buka soal» link into the existing flow.
+**(e) Head of department:** no new key. `…lapor.galat.tidak_berwenang` already names «Guru atau Kepala departemen», and the form, states and outcomes carry no role word, so the same keys serve both. If Sharon rules the HOD form differs, tell me what differs.
