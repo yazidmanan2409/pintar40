@@ -667,6 +667,18 @@ export async function batasKetuntasanAda(institusiId: string, courseId: string):
 }
 
 /**
+ * E4b1 and E4b4: why this release cannot be made available to this class, from the database's own rule (assign_readiness, the rule the press asks):
+ * the codes in the press's order, empty when nothing stands in the way. A read that failed is none: the page then offers the button as before and the
+ * press decides.
+ */
+export async function kesiapanSedia(kelasId: string, releaseId: string): Promise<string[]> {
+  const c = await db();
+  const { data, error } = await c.rpc("assign_readiness", { p_node: kelasId, p_release: releaseId });
+  if (error || !Array.isArray(data)) return [];
+  return (data as unknown[]).filter((k): k is string => typeof k === "string");
+}
+
+/**
  * The chapter's questions an Uji Cepat for this class may carry (quick_assessment_choices), in lesson order. A read that
  * failed is `gagal`, never an empty list: «this chapter has no questions» and «the list could not be loaded» are different.
  */
