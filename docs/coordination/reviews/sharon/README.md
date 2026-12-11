@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-11 08:41Z | E6 build-time | rulings (a) both locks plant, single removals reported not registered; (b) paths TABLE; five conditions | [E6-BUILD-TIME-NOTES.md](E6-BUILD-TIME-NOTES.md) |
 | 2026-12-11 08:27Z | E4d S8 | CLOSED ON STAGING (merge ece3bd9f, staging 48739035906 success, AFTER matches, main ci 48739036152 success 19/19) | [E4D-REVIEW-47c9cf07.md](E4D-REVIEW-47c9cf07.md) |
 | 2026-12-11 07:41Z | E4d FINAL | FINAL on e094ac2e (ci 48731811195 success 19/19, journeys 48732272905 success RELEASE_SHA e094ac2e, walk and Daisy carried, BEFORE read); S8 after the merge | [E4D-REVIEW-47c9cf07.md](E4D-REVIEW-47c9cf07.md) |
 | 2026-12-11 06:29Z | E5 build-time | four conditions and three observations before preflight; no code seen | [E5-BUILD-TIME-NOTES.md](E5-BUILD-TIME-NOTES.md) |
