@@ -1,0 +1,428 @@
+{
+  "perjalanan": "ar-e4d",
+  "nama": "AR-E E4d · what a receiving school's teacher sees of distributed content",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah + SMP + kelas sendiri (sintetis)"
+  ],
+  "mulai": "2026-12-11T06:13:27.940Z",
+  "langkah": [
+    {
+      "id": "E4D-1-penerima",
+      "judul": "Uji Cepat: the chapter picker of the penerima's teacher",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4d-uji-cepat-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "pilihan_bab": [
+          "Barisan Bilangan Kanon"
+        ],
+        "soal_terdaftar": 5,
+        "words_halaman": "← 8A SMP Sintetis Rajawali / 8A / TA 2026/2027 CONFIGURE REVIEW MAKE AVAILABLE QUICK ASSESSMENT · 8A Quick Assessment A few items to check today's understanding. The result is scored like any other assessment and becomes part of this class's learning evidence. CHAPTER Barisan Bilangan Kanon Items come from the release the school has published for this chapter. Show this chapter's questions CHOOSE THE QUESTIONS Tick the questions to give. Every student gets the same questions, each in their own shuffled order. Suku berikutnya dari 7, 11, 15 adalah? A. 16 B. 22 C. 19 D. 30 Lesson 1 · Menentukan suku berikutnya. · Medium · Also in the Mastery Check Suku berikutnya dari 4, 9, 14 adalah? A. 18 B. 19 C. 24 D. 15 Lesson 1 · Menentukan suku berikutnya. · Easy · Also in the Mastery Check Beda barisan 1, 3, 5, 7 adalah? A. 1 B. 3 C. 2 D. 4 Lesson 1 · Menentukan beda barisan aritmetika. · Easy · Also in the Initial Mapping Beda barisan 2, 5, 8, 11 adalah? A. 3 B. 2 C. 5 D. 6 Lesson 1 · Menentukan beda barisan aritmetika. · Easy · Also in the Mastery Check Suku berikutnya dari 2, 4, 6 adalah? A. 7 B. 10 C. 12 D. 8 Lesson 1 · Menentukan suku berikutnya. · Easy · Also in the Initial Mapping Between 3 and 20 items. WINDOW 10 min 15 min 30 min Counted from the moment it is made available. Each student gets one attempt. FOR 8A (selected) · 1 students enrolled today Continue to review Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/986c13c2-8e80-432b-91d1-f8083f2262e8/uji-cepat",
+      "ms": 7718
+    },
+    {
+      "id": "E4D-1-pemilik",
+      "judul": "Uji Cepat: the chapter picker of the pemilik's teacher",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-e4d-uji-cepat-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "pilihan_bab": [
+          "Persamaan Linear Satu Variabel",
+          "Statistika Dasar"
+        ],
+        "soal_terdaftar": 12,
+        "words_halaman": "← 8A SMP Sintetis Cendekia / 8A / TA 2026/2027 CONFIGURE REVIEW MAKE AVAILABLE QUICK ASSESSMENT · 8A Quick Assessment A few items to check today's understanding. The result is scored like any other assessment and becomes part of this class's learning evidence. CHAPTER Persamaan Linear Satu Variabel Statistika Dasar Items come from the release the school has published for this chapter. Show this chapter's questions CHOOSE THE QUESTIONS Tick the questions to give. Every student gets the same questions, each in their own shuffled order. Latihan: manakah yang merupakan kalimat terbuka? A. 7 + 2 = 9 B. n + 2 = 9 C. 7 + 2 = 10 D. 9 = 9 Lesson 1 · Mengenali persamaan linear satu variabel. · Easy Pilih SEMUA yang merupakan persamaan linear satu variabel. A. 2p + 1 = 9 B. y − 4 = 0 C. a² + 1 = 5 D. m + n = 8 Lesson 1 · Mengenali persamaan linear satu variabel. · Medium · Also in the Mastery Check Pada persamaan 3x − 2 = 10, manakah variabelnya? A. 3 B. x C. 10 D. −2 Lesson 1 · Mengenali persamaan linear satu variabel. · Easy · Also in the Mastery Check Manakah yang merupakan persamaan linear satu variabel? A. x + 4 = 9 B. x² = 16 C. x + y = 5 D. 3 + 4 = 7 Lesson 1 · Mengenali persamaan linear satu variabel. · Easy · Also in the Initial Mapping Berapakah x jika 2x + 3 = 11? A. 4 B. 7 C. 8 D. 14 Lesson 2 · Menyelesaikan persamaan linear satu variabel. · Medium · Also in the Mastery Check Pilih SEMUA langkah yang benar untuk menyelesaikan 4x − 8 = 12. A. Tambahkan 8 pada kedua ruas: 4x ="
+      },
+      "tab": 0,
+      "url": "/mengajar/49710490-db03-4b61-9242-9e8dfac33590/uji-cepat",
+      "ms": 8115
+    },
+    {
+      "id": "E4D-2-penerima",
+      "judul": "Ulang: the penerima's teacher opens it",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e4d-ulang-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/986c13c2-8e80-432b-91d1-f8083f2262e8/ulang?penugasan=5c5a43d6-2f0e-4ed5-aa62-ed095361c62d",
+        "words_halaman": "← Evidence SMP Sintetis Rajawali / 8A / TA 2026/2027 BARISAN BILANGAN KANON Ask to read again Choose the students who need support and the lessons they should read again. They will find the request on their home page. target 70% Students Arif Nugroho has not finished the Mastery Check Lessons to read again Barisan Aritmetika Awal The students' results do not change, and there is no new test. Ask to read again REQUESTS ALREADY SENT No requests for this chapter yet. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/986c13c2-8e80-432b-91d1-f8083f2262e8/ulang",
+      "ms": 4939
+    },
+    {
+      "id": "E4D-2-kaprodi-penerima",
+      "judul": "Ulang: the kaprodi-penerima's teacher opens it",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e4d-ulang-kaprodi-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/986c13c2-8e80-432b-91d1-f8083f2262e8/ulang?penugasan=5c5a43d6-2f0e-4ed5-aa62-ed095361c62d",
+        "words_halaman": "← Evidence SMP Sintetis Rajawali / 8A / TA 2026/2027 BARISAN BILANGAN KANON Ask to read again Choose the students who need support and the lessons they should read again. They will find the request on their home page. target 70% Students Arif Nugroho has not finished the Mastery Check Lessons to read again Barisan Aritmetika Awal The students' results do not change, and there is no new test. Ask to read again REQUESTS ALREADY SENT No requests for this chapter yet. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/986c13c2-8e80-432b-91d1-f8083f2262e8/ulang",
+      "ms": 4565
+    },
+    {
+      "id": "E4D-2-admin-penerima",
+      "judul": "Ulang: the admin-penerima's teacher opens it",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-e4d-ulang-admin-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/986c13c2-8e80-432b-91d1-f8083f2262e8/ulang?penugasan=5c5a43d6-2f0e-4ed5-aa62-ed095361c62d",
+        "words_halaman": "PINTAR This page is not available to your account yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Classes Signed in as Rudi Hartanto Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/986c13c2-8e80-432b-91d1-f8083f2262e8/ulang",
+      "ms": 5050
+    },
+    {
+      "id": "E4D-2-pemilik",
+      "judul": "Ulang: the pemilik's teacher opens it",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-e4d-ulang-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/49710490-db03-4b61-9242-9e8dfac33590/ulang?penugasan=0c7e0e87-466e-4022-9b36-22dd146a4f39",
+        "words_halaman": "← Evidence SMP Sintetis Cendekia / 8A / TA 2026/2027 PERSAMAAN LINEAR SATU VARIABEL Ask to read again Choose the students who need support and the lessons they should read again. They will find the request on their home page. target 60% Students Galih Pratama has not finished the Mastery Check Hana Wirawan has not finished the Mastery Check Intan Permatasari has not finished the Mastery Check Joko Susilo has not finished the Mastery Check Rizky Ramadhan has not finished the Mastery Check Wulan Sari has not finished the Mastery Check Lessons to read again Kalimat Terbuka dan Persamaan Menyelesaikan Persamaan Persamaan dalam Soal Cerita The students' results do not change, and there is no new test. Ask to read again REQUESTS ALREADY SENT No requests for this chapter yet. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/49710490-db03-4b61-9242-9e8dfac33590/ulang",
+      "ms": 4836
+    },
+    {
+      "id": "E4D-2-tidak-guru-sekolah-lain",
+      "judul": "Ulang: guru-sekolah-lain gets the refusal as before",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-e4d-ulang-guru-sekolah-lain"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/986c13c2-8e80-432b-91d1-f8083f2262e8/ulang?penugasan=5c5a43d6-2f0e-4ed5-aa62-ed095361c62d",
+        "words_halaman": "PINTAR This page is not available to your account yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Classes Signed in as Joko Susilo Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/986c13c2-8e80-432b-91d1-f8083f2262e8/ulang",
+      "ms": 5230
+    },
+    {
+      "id": "E4D-2-tidak-murid",
+      "judul": "Ulang: murid gets the refusal as before",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-e4d-ulang-murid"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/986c13c2-8e80-432b-91d1-f8083f2262e8/ulang?penugasan=5c5a43d6-2f0e-4ed5-aa62-ed095361c62d",
+        "words_halaman": "PINTAR This page is not available to your account yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Classes My account Not your account? Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/986c13c2-8e80-432b-91d1-f8083f2262e8/ulang",
+      "ms": 5281
+    },
+    {
+      "id": "E4D-3-penerima",
+      "judul": "the receiving teacher's class page: the move link goes to Pustaka",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-e4d-kelas-penerima",
+        "10-e4d-kelas-penerima-mendarat"
+      ],
+      "amatan": [],
+      "data": {
+        "tautan_koreksi": [
+          "/studio/kanonik#koreksi"
+        ],
+        "mendarat": {
+          "mendarat": "/studio/kanonik",
+          "refusal": false,
+          "ada_bagian": 1,
+          "form_kelas": 1
+        }
+      },
+      "tab": 0,
+      "url": "/studio/kanonik",
+      "ms": 6840
+    },
+    {
+      "id": "E4D-3-kaprodi-penerima",
+      "judul": "the kaprodi-penerima's class page: the move link, if drawn, goes to Pustaka",
+      "hasil": "SAMPAI",
+      "layar": [
+        "11-e4d-kelas-kaprodi-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "tautan_koreksi": [
+          "/studio/kanonik#koreksi"
+        ],
+        "mendarat": {
+          "mendarat": "/studio/kanonik",
+          "refusal": false,
+          "ada_bagian": 1
+        }
+      },
+      "tab": 0,
+      "url": "/studio/kanonik",
+      "ms": 6252
+    },
+    {
+      "id": "E4D-3-admin-penerima",
+      "judul": "the admin-penerima's class page: the move link, if drawn, goes to Pustaka",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-e4d-kelas-admin-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "tautan_koreksi": []
+      },
+      "tab": 0,
+      "url": "/mengajar/986c13c2-8e80-432b-91d1-f8083f2262e8",
+      "ms": 4742
+    },
+    {
+      "id": "E4D-3-pemilik",
+      "judul": "the owner school's teacher's class page: the move link goes to the package page",
+      "hasil": "SAMPAI",
+      "layar": [
+        "13-e4d-kelas-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "tautan_koreksi": [
+          "/studio/paket/97916d2b-7ea8-44f8-95fa-273463db1d50#koreksi"
+        ]
+      },
+      "tab": 0,
+      "url": "/mengajar/76d22674-c346-4df1-ac82-7181c6c03ea5",
+      "ms": 5302
+    },
+    {
+      "id": "E4D-4",
+      "judul": "the admin of the receiving school types owner addresses: the refusal page, never an empty-looking owner page",
+      "hasil": "SAMPAI",
+      "layar": [
+        "14-e4d-pemilik-paket-pemilik",
+        "15-e4d-pemilik-pratinjau-tanpa-kanonik",
+        "16-e4d-pemilik-paket-pemilik-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_paket-pemilik": "PINTAR This page is not available to your account yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Home Signed in as Rudi Hartanto Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_pratinjau-tanpa-kanonik": "Studio Home Create a package Review queue PINTAR Library Assessment rules Item bank Integrity review There is nothing here yet.",
+        "words_paket-pemilik-koreksi": "PINTAR This page is not available to your account yet. If you think this is a mistake, ask whoever looks after PINTAR at your school. Home Signed in as Rudi Hartanto Sign out Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "hasil": {
+          "paket-pemilik": {
+            "url": "/studio/paket/9e7c7da4-e904-4096-a6ec-a45ac57a43f1",
+            "refusal": true,
+            "kosong_pemilik": false
+          },
+          "pratinjau-tanpa-kanonik": {
+            "url": "/studio/pratinjau/b67026b4-196e-477b-aaac-259f901de9d6",
+            "refusal": false,
+            "kosong_pemilik": true
+          },
+          "paket-pemilik-koreksi": {
+            "url": "/studio/paket/9e7c7da4-e904-4096-a6ec-a45ac57a43f1",
+            "refusal": true,
+            "kosong_pemilik": false
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/studio/paket/9e7c7da4-e904-4096-a6ec-a45ac57a43f1",
+      "ms": 7498
+    },
+    {
+      "id": "E4D-7-penerima",
+      "judul": "the Mengajar home's running list for the penerima's teacher",
+      "hasil": "SAMPAI",
+      "layar": [
+        "17-e4d-berjalan-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "berjalan": {
+          "ada": true,
+          "baris": [
+            "Pemetaan Awal — Barisan Bilangan Kanon · 8C opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 0/0 submitted Open",
+            "Uji Penguasaan — Barisan Bilangan Kanon · 8C opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 0/0 submitted Open",
+            "Pemetaan Awal — Barisan Bilangan Kanon · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 1/1 submitted Open",
+            "Uji Penguasaan — Barisan Bilangan Kanon · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 1/1 submitted Open"
+          ],
+          "kosong": false
+        }
+      },
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 4844
+    },
+    {
+      "id": "E4D-7-pemilik",
+      "judul": "the Mengajar home's running list for the pemilik's teacher",
+      "hasil": "SAMPAI",
+      "layar": [
+        "18-e4d-berjalan-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "berjalan": {
+          "ada": true,
+          "baris": [
+            "Pemetaan Awal — Persamaan Linear Satu Variabel · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 2/6 submitted See the students who have not submitted — 4 students Open",
+            "Uji Penguasaan — Persamaan Linear Satu Variabel · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 1/6 submitted See the students who have not submitted — 5 students Open",
+            "Pemetaan Awal — Statistika Dasar · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 1/6 submitted See the students who have not submitted — 5 students Open",
+            "Uji Penguasaan — Statistika Dasar · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 1/6 submitted See the students who have not submitted — 5 students Open"
+          ],
+          "kosong": false
+        }
+      },
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 4969
+    },
+    {
+      "id": "E4D-6a",
+      "judul": "a teacher of two schools, both distributions active: each home suggests only what its school holds",
+      "hasil": "SAMPAI",
+      "layar": [
+        "19-e4d-dua-guru-merpati"
+      ],
+      "amatan": [],
+      "data": {
+        "smp": {
+          "pasangan": [
+            "I teach · SMP Sintetis Cendekia",
+            "I teach · SMP Sintetis Merpati"
+          ],
+          "dipilih": true,
+          "menyarankan_R2": true,
+          "menyarankan_bab2": false,
+          "nama_pemilik": false
+        },
+        "merpati": {
+          "pasangan": [
+            "I teach · SMP Sintetis Cendekia",
+            "I teach · SMP Sintetis Merpati"
+          ],
+          "dipilih": true,
+          "menyarankan_sesuatu": true,
+          "menyarankan_R2": true,
+          "menyarankan_bab2": false,
+          "nama_pemilik": false
+        },
+        "words_smp": "SMP Sintetis Cendekia / TA 2026/2027 FRIDAY, 11 DEC 2026 Good afternoon, Guru Dua Sekolah The one thing most worth doing first, then the classes in your teaching scope. Nothing is waiting on your decision. Worth doing first Barisan Bilangan Kanon is published by the school, but is not yet available to 8A Published by the school and can be made available whenever you are ready. Prepare Barisan Bilangan Kanon for 8A Look at 8A CLASSES IN YOUR TEACHING SCOPE Based on the school's assignments. PINTAR does not mark a class as anyone's; what appears is the classes covered by your assignment. 8A Matematika 6 students Prepare the next material for this class CURRENTLY OPEN Pemetaan Awal — Persamaan Linear Satu Variabel · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 2/6 submitted See the students who have not submitted — 4 students Open Uji Penguasaan — Persamaan Linear Satu Variabel · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 1/6 sub",
+        "words_merpati": "SMP Sintetis Merpati / TA 2026/2027 FRIDAY, 11 DEC 2026 Good afternoon, Guru Dua Sekolah The one thing most worth doing first, then the classes in your teaching scope. Nothing is waiting on your decision. Worth doing first Barisan Bilangan Kanon is published by the school, but is not yet available to 8C Published by the school and can be made available whenever you are ready. Prepare Barisan Bilangan Kanon for 8C Look at 8C CLASSES IN YOUR TEACHING SCOPE Based on the school's assignments. PINTAR does not mark a class as anyone's; what appears is the classes covered by your assignment. 8C Matematika 0 students Prepare the next material for this class CURRENTLY OPEN Pemetaan Awal — Barisan Bilangan Kanon · 8C opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 0/0 submitted Open Uji Penguasaan — Barisan Bilangan Kanon · 8C opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 0/0 submitted Open Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU "
+      },
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 17031
+    },
+    {
+      "id": "E4D-5",
+      "judul": "the one thing on the Mengajar home of a school with its own chapters that receives a canonical one",
+      "hasil": "SAMPAI",
+      "layar": [
+        "20-e4d-satu-hal-aktif",
+        "21-e4d-satu-hal-ditarik"
+      ],
+      "amatan": [],
+      "data": {
+        "aktif": {
+          "distribusi_aktif": "1",
+          "disarankan": true,
+          "tautan": [
+            "/mengajar/49710490-db03-4b61-9242-9e8dfac33590/siapkan?terbitan=2abcf13b-8051-420c-8c5d-314032602fad"
+          ]
+        },
+        "words_aktif": "SMP Sintetis Cendekia / TA 2026/2027 FRIDAY, 11 DEC 2026 Good afternoon, Ayu Lestari The one thing most worth doing first, then the classes in your teaching scope. Nothing is waiting on your decision. Worth doing first Barisan Bilangan Kanon is published by the school, but is not yet available to 8A Published by the school and can be made available whenever you are ready. Prepare Barisan Bilangan Kanon for 8A Look at 8A CLASSES IN YOUR TEACHING SCOPE Based on the school's assignments. PINTAR does not mark a class as anyone's; what appears is the classes covered by your assignment. 8A Matematika 6 students Prepare the next material for this class 8C Matematika 4 students Prepare the next material for this class CURRENTLY OPEN Pemetaan Awal — Persamaan Linear Satu Variabel · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 2/6 submitted See the students who have not submitted — 4 students Open Uji Penguasaan — Persamaan Linear Satu Variabel · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 1/6 submitted See the students who have not submitted — 5 students Open Pemetaan Awal — Statistika Dasar · 8A opened Thursday, 10 Dec 2026 the sch",
+        "ditarik": {
+          "disarankan": false,
+          "nama_pemilik": false,
+          "judul": false
+        },
+        "words_ditarik": "SMP Sintetis Cendekia / TA 2026/2027 FRIDAY, 11 DEC 2026 Good afternoon, Ayu Lestari The one thing most worth doing first, then the classes in your teaching scope. Nothing is waiting on your decision. Worth doing first The school's published material is not yet available to 8C Prepare learning Look at 8C CLASSES IN YOUR TEACHING SCOPE Based on the school's assignments. PINTAR does not mark a class as anyone's; what appears is the classes covered by your assignment. 8A Matematika 6 students 8C Matematika 4 students Prepare the next material for this class CURRENTLY OPEN Pemetaan Awal — Persamaan Linear Satu Variabel · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 2/6 submitted See the students who have not submitted — 4 students Open Uji Penguasaan — Persamaan Linear Satu Variabel · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 1/6 submitted See the students who have not submitted — 5 students Open Pemetaan Awal — Statistika Dasar · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 1/6 submitted See the students who have not submitted — 5 students Open Uji Penguasaan — Statistika Dasar · 8A opened Thursd"
+      },
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 7492
+    },
+    {
+      "id": "E4D-6b",
+      "judul": "a teacher of two schools after the SMP's distribution was withdrawn: the SMP home suggests nothing; Merpati's still does; others get none",
+      "hasil": "SAMPAI",
+      "layar": [
+        "22-e4d-dua-guru-smp",
+        "23-e4d-dua-guru-merpati"
+      ],
+      "amatan": [],
+      "data": {
+        "words_smp": "SMP Sintetis Cendekia / TA 2026/2027 FRIDAY, 11 DEC 2026 Good afternoon, Guru Dua Sekolah The one thing most worth doing first, then the classes in your teaching scope. Nothing is waiting on your decision. CLASSES IN YOUR TEACHING SCOPE Based on the school's assignments. PINTAR does not mark a class as anyone's; what appears is the classes covered by your assignment. 8A Matematika 6 students CURRENTLY OPEN Pemetaan Awal — Persamaan Linear Satu Variabel · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 2/6 submitted See the students who have not submitted — 4 students Open Uji Penguasaan — Persamaan Linear Satu Variabel · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 1/6 submitted See the students who have not submitted — 5 students Open Pemetaan Awal — Statistika Dasar · 8A opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 1/6 submitted See the students who have not submitted — 5 students Open Uji Penguasaan — S",
+        "words_merpati": "SMP Sintetis Merpati / TA 2026/2027 FRIDAY, 11 DEC 2026 Good afternoon, Guru Dua Sekolah The one thing most worth doing first, then the classes in your teaching scope. Nothing is waiting on your decision. Worth doing first Barisan Bilangan Kanon is published by the school, but is not yet available to 8C Published by the school and can be made available whenever you are ready. Prepare Barisan Bilangan Kanon for 8C Look at 8C CLASSES IN YOUR TEACHING SCOPE Based on the school's assignments. PINTAR does not mark a class as anyone's; what appears is the classes covered by your assignment. 8C Matematika 0 students Prepare the next material for this class CURRENTLY OPEN Pemetaan Awal — Barisan Bilangan Kanon · 8C opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 0/0 submitted Open Uji Penguasaan — Barisan Bilangan Kanon · 8C opened Thursday, 10 Dec 2026 the schedule closes Wednesday, 9 Jun 2027 0/0 submitted Open Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU ",
+        "hasil": {
+          "smp": {
+            "pasangan": [
+              "I teach · SMP Sintetis Cendekia",
+              "I teach · SMP Sintetis Merpati"
+            ],
+            "dipilih": true,
+            "disarankan": false,
+            "nama_pemilik": false
+          },
+          "merpati_dicatat": {
+            "pasangan": [
+              "I teach · SMP Sintetis Cendekia",
+              "I teach · SMP Sintetis Merpati"
+            ],
+            "dipilih": true,
+            "disarankan": true,
+            "nama_pemilik": false
+          },
+          "guru_sekolah_lain_dicatat": {
+            "disarankan": true,
+            "nama_pemilik": false
+          },
+          "murid": {
+            "url": "/mengajar",
+            "disarankan": false
+          },
+          "tanpa_masuk": {
+            "url": "/masuk",
+            "disarankan": false
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/masuk",
+      "ms": 29277
+    }
+  ],
+  "selesai": "2026-12-11T06:15:48.006Z",
+  "sampai_akhir": true
+}

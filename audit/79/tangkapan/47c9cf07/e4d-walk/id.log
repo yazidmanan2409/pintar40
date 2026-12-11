@@ -1,0 +1,56 @@
+SAMPAI       ar-e4d 1280 E4D-1-penerima Uji Cepat: the chapter picker of the penerima's teacher
+SAMPAI       ar-e4d 1280 E4D-1-pemilik Uji Cepat: the chapter picker of the pemilik's teacher
+SAMPAI       ar-e4d 1280 E4D-2-penerima Ulang: the penerima's teacher opens it
+SAMPAI       ar-e4d 1280 E4D-2-kaprodi-penerima Ulang: the kaprodi-penerima's teacher opens it
+SAMPAI       ar-e4d 1280 E4D-2-admin-penerima Ulang: the admin-penerima's teacher opens it
+SAMPAI       ar-e4d 1280 E4D-2-pemilik Ulang: the pemilik's teacher opens it
+SAMPAI       ar-e4d 1280 E4D-2-tidak-guru-sekolah-lain Ulang: guru-sekolah-lain gets the refusal as before
+SAMPAI       ar-e4d 1280 E4D-2-tidak-murid Ulang: murid gets the refusal as before
+SAMPAI       ar-e4d 1280 E4D-3-penerima the receiving teacher's class page: the move link goes to Pustaka
+SAMPAI       ar-e4d 1280 E4D-3-kaprodi-penerima the kaprodi-penerima's class page: the move link, if drawn, goes to Pustaka
+SAMPAI       ar-e4d 1280 E4D-3-admin-penerima the admin-penerima's class page: the move link, if drawn, goes to Pustaka
+SAMPAI       ar-e4d 1280 E4D-3-pemilik the owner school's teacher's class page: the move link goes to the package page
+SAMPAI       ar-e4d 1280 E4D-4 the admin of the receiving school types owner addresses: the refusal page, never an empty-looking owner page
+SAMPAI       ar-e4d 1280 E4D-7-penerima the Mengajar home's running list for the penerima's teacher
+SAMPAI       ar-e4d 1280 E4D-7-pemilik the Mengajar home's running list for the pemilik's teacher
+SAMPAI       ar-e4d 1280 E4D-6a a teacher of two schools, both distributions active: each home suggests only what its school holds
+SAMPAI       ar-e4d 1280 E4D-5 the one thing on the Mengajar home of a school with its own chapters that receives a canonical one
+SAMPAI       ar-e4d 1280 E4D-6b a teacher of two schools after the SMP's distribution was withdrawn: the SMP home suggests nothing; Merpati's still does; others get none
+SAMPAI       ar-e4d 390 E4D-1-penerima Uji Cepat: the chapter picker of the penerima's teacher
+SAMPAI       ar-e4d 390 E4D-1-pemilik Uji Cepat: the chapter picker of the pemilik's teacher
+SAMPAI       ar-e4d 390 E4D-2-penerima Ulang: the penerima's teacher opens it
+SAMPAI       ar-e4d 390 E4D-2-kaprodi-penerima Ulang: the kaprodi-penerima's teacher opens it
+SAMPAI       ar-e4d 390 E4D-2-admin-penerima Ulang: the admin-penerima's teacher opens it
+SAMPAI       ar-e4d 390 E4D-2-pemilik Ulang: the pemilik's teacher opens it
+SAMPAI       ar-e4d 390 E4D-2-tidak-guru-sekolah-lain Ulang: guru-sekolah-lain gets the refusal as before
+SAMPAI       ar-e4d 390 E4D-2-tidak-murid Ulang: murid gets the refusal as before
+SAMPAI       ar-e4d 390 E4D-3-penerima the receiving teacher's class page: the move link goes to Pustaka
+SAMPAI       ar-e4d 390 E4D-3-kaprodi-penerima the kaprodi-penerima's class page: the move link, if drawn, goes to Pustaka
+SAMPAI       ar-e4d 390 E4D-3-admin-penerima the admin-penerima's class page: the move link, if drawn, goes to Pustaka
+SAMPAI       ar-e4d 390 E4D-3-pemilik the owner school's teacher's class page: the move link goes to the package page
+SAMPAI       ar-e4d 390 E4D-4 the admin of the receiving school types owner addresses: the refusal page, never an empty-looking owner page
+SAMPAI       ar-e4d 390 E4D-7-penerima the Mengajar home's running list for the penerima's teacher
+SAMPAI       ar-e4d 390 E4D-7-pemilik the Mengajar home's running list for the pemilik's teacher
+SAMPAI       ar-e4d 390 E4D-6a a teacher of two schools, both distributions active: each home suggests only what its school holds
+SAMPAI       ar-e4d 390 E4D-5 the one thing on the Mengajar home of a school with its own chapters that receives a canonical one
+SAMPAI       ar-e4d 390 E4D-6b a teacher of two schools after the SMP's distribution was withdrawn: the SMP home suggests nothing; Merpati's still does; others get none
+SAMPAI       ar-e4d 320 E4D-1-penerima Uji Cepat: the chapter picker of the penerima's teacher
+SAMPAI       ar-e4d 320 E4D-1-pemilik Uji Cepat: the chapter picker of the pemilik's teacher
+SAMPAI       ar-e4d 320 E4D-2-penerima Ulang: the penerima's teacher opens it
+SAMPAI       ar-e4d 320 E4D-2-kaprodi-penerima Ulang: the kaprodi-penerima's teacher opens it
+SAMPAI       ar-e4d 320 E4D-2-admin-penerima Ulang: the admin-penerima's teacher opens it
+SAMPAI       ar-e4d 320 E4D-2-pemilik Ulang: the pemilik's teacher opens it
+SAMPAI       ar-e4d 320 E4D-2-tidak-guru-sekolah-lain Ulang: guru-sekolah-lain gets the refusal as before
+SAMPAI       ar-e4d 320 E4D-2-tidak-murid Ulang: murid gets the refusal as before
+SAMPAI       ar-e4d 320 E4D-3-penerima the receiving teacher's class page: the move link goes to Pustaka
+SAMPAI       ar-e4d 320 E4D-3-kaprodi-penerima the kaprodi-penerima's class page: the move link, if drawn, goes to Pustaka
+SAMPAI       ar-e4d 320 E4D-3-admin-penerima the admin-penerima's class page: the move link, if drawn, goes to Pustaka
+SAMPAI       ar-e4d 320 E4D-3-pemilik the owner school's teacher's class page: the move link goes to the package page
+SAMPAI       ar-e4d 320 E4D-4 the admin of the receiving school types owner addresses: the refusal page, never an empty-looking owner page
+SAMPAI       ar-e4d 320 E4D-7-penerima the Mengajar home's running list for the penerima's teacher
+SAMPAI       ar-e4d 320 E4D-7-pemilik the Mengajar home's running list for the pemilik's teacher
+SAMPAI       ar-e4d 320 E4D-6a a teacher of two schools, both distributions active: each home suggests only what its school holds
+SAMPAI       ar-e4d 320 E4D-5 the one thing on the Mengajar home of a school with its own chapters that receives a canonical one
+SAMPAI       ar-e4d 320 E4D-6b a teacher of two schools after the SMP's distribution was withdrawn: the SMP home suggests nothing; Merpati's still does; others get none
+ar-e4d: 6 red assertion(s)
+E4d check: FAILED (6 assertion(s) MERAH)
