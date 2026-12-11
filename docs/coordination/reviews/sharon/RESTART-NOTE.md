@@ -3,7 +3,9 @@
 Branch `claude/gracious-lamport-0m1qjr`; README.md is the index, newest row first. Every ruling and review below is pushed. No scheduled action of mine is pending.
 
 ## Closed
-E3a, E1, T1, E2a, E3b, E4b2, E4c (S8 closed on staging 03:20Z), E4b3 (merge 4fc9c579, main ci 19/19; no migration, no S8).
+E3a, E1, T1, E2a, E3b, E4b2, E4c (S8 closed on staging 03:20Z), E4b3 (merge 4fc9c579, main ci 19/19; no migration, no S8), E4a (S8 closed 14:31Z), E4b1+E4b4 (merge 0b0f932d, S8 closed 04:22Z, 11 Dec).
+
+**Update 04:22Z 11 Dec:** E4a and E4b1+E4b4 are closed; items below for them are history. Next in the owner's order: E4d (migration count pin 333), E5 (334), E6 (test-only), E7 (335). Checklists: E4D-/E5-/E6-/E7-CONTENT-CHECKLIST.md. Resumable preflight stays parked (conditions a to d).
 
 ## Open, in order
 1. **E4a (PR #69), the receiver's move.** Content MET on 0d974233 (my four conditions met, ci red line F05-T14 read from CI's own log, restated fixtures F02-T20 and the E3A world accepted, per-lineage WHERE accepted not taken). UNFROZEN at 07:08Z for Daisy's stale-page fault. My ruling (E4A-REBUILD-REVIEW-2395db9b.md, Addendum 07:12Z): ONE detail code `RELEASE_MOVE_TARGET_UNAVAILABLE` for NOT_IN_LINEAGE, NOT_OWNED_OR_DISTRIBUTED and NOT_PUBLISHED, raised by the move only; the two plain refusals keep sqlstate and message word for word and gain a DETAIL only; each cause returns the same detail; the action never falls to ACTION_FAILED; a plant for a cause without a detail; Z-UX walks the stale page. Head of department MAY move a class (E4A-HEAD-OF-DEPARTMENT-RULING.md).
