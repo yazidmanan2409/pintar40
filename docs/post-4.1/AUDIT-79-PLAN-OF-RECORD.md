@@ -3078,3 +3078,14 @@ Owner direction (11 Dec):
 - Main ci 48739036152 on ece3bd9f: success, attempt 1, 19/19, selftest 1750/0.
 - Sharon S8: E4d CLOSED ON STAGING (her record head f2c1135c).
 - Remaining in AR-E: E5 (migration 334; preflight running on 58c83d2d), E6 (test-only; being prepared in parallel), E7.
+
+### 11 Dec 10:25Z: Owner direction: E5 and E6 close this evening, E7 tomorrow morning; E6 findings get dispositions
+
+- **Owner:** close E5 and E6 properly this evening; E7 starts tomorrow morning. E6's proportionate acceptance is endorsed: it changes tests only, so no walk and no words review. Sharon's deferred E6 findings get explicit dispositions and resolution points, not an open-ended list.
+- **E5 at 09:56Z–10:16Z:** ci 48751529402 success (19/19, selftest 1756/0, E5-D01..D04, A01, A02 and Z-V5-01 PASS in CI's log). Journeys 48752435695 success, RELEASE_SHA 4647d18b in both job logs. Z-UX walk PASS 18/18 per language, read by Sharon from git. The only input missing for Sharon's FINAL is Daisy's PASS.
+- **E6 findings: proposed dispositions (Bob; owner to confirm):**
+  - **F-2 (Sharon CONFIRMED):** fix. A test-only unit, E6b, adds a removal plant for minta_akun's school-admin lock on two real connections. Resolution point: after E7 closes and before W1. Acceptance as E6: Sharon FINAL, ci, journeys; no walk, no words review.
+  - **F-1 remainder (what serialises akhiri_tugas_staf and ubah_peran):** investigate now, at no code cost. Second Eye records the waiting and holding statements in E6's paths record before E6's FINAL. Resolution point: if the mechanism is named, E6b plants it; if not, E6b's first step names it, then plants it.
+  - **F-3:** accept for 4.1, because recovery exists (Sharon: low to medium). Resolution point: Sharon re-rates it at 4.1 close, and the owner decides then between fixing it in the post-4.1 security work and keeping the acceptance.
+  - **Already settled by Sharon:** F-4 is accepted by design, with mitigations. F-5 is noted and not registered.
+- **Z-UX observation (the transfers section follows the school's language, not the account's):** Daisy rules whether this is intended. If it is not, it is resolved in S2a (Konfigurasi) of the F/G/H programme.
