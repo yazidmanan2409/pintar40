@@ -390,6 +390,14 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
       ? { data: [] as NonNullable<typeof transfers> }
       : await supabase.from("transfers").select(KOLOM_PINDAH).order("created_at", { ascending: false }).order("id").range(...rentang(halPindah));
   const daftarPindah = (pindahHalaman ?? []).slice(0, UKURAN);
+  // E5 (L-38): what each AUTHORIZED transfer allows THIS reader, from the database's own read (transfer_actions: codes only, the side decided there from the
+  // reader's authority): the sending side is told the true cause, the receiving side only that it cannot be carried out. The page holds no copy of the rule.
+  const tindakanPindah = new Map<string, string>();
+  await Promise.all(daftarPindah.filter((x) => x.status === "AUTHORIZED").map(async (x) => {
+    const { data, error } = await supabase.rpc("transfer_actions", { p_transfer: x.id });
+    const kode = !error && Array.isArray(data) && typeof data[0] === "string" ? data[0] : null;
+    if (kode) tindakanPindah.set(x.id, kode);
+  }));
   // W2.15 (Batch 4, F-10 / D-152(c)): in a school's context the destination is found in the directory by its exact name
   // or code (cari_sekolah_tujuan: name and code only, every search audited), and the school's incoming requests are
   // accepted into one of its own school years (pindah_masuk, transfer_terima)
@@ -1940,7 +1948,12 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                       {x.status === "REQUESTED" && x.to_academic_period_id !== null && (
                         <form action={transferAuthorizeAction}><input type="hidden" name="asal" value="baris" /><input type="hidden" name="hal_pindah" value={String(halPindah)} /><input type="hidden" name="transfer" value={x.id} /><TombolKirim className={primer} sibuk={s("tombol.memproses")}>{s("config.action.authorize")}<span className="pin-sr"> · {namaPindah.get(x.person_id) ?? namaMasuk.get(x.id) ?? TANPA_NAMA}</span></TombolKirim></form>
                       )}
-                      {x.status === "AUTHORIZED" && (
+                      {x.status === "AUTHORIZED" && tindakanPindah.get(x.id) !== undefined && tindakanPindah.get(x.id) !== "TRANSFER_EXECUTABLE" && (
+                        <p className="text-xs text-ink-3" data-pindah-tertahan={tindakanPindah.get(x.id)}>
+                          {s(tindakanPindah.get(x.id) === "TRANSFER_SOURCE_CLOSED" ? "galat.transfer_source_closed" : "galat.transfer_tak_dapat_dijalankan")}
+                        </p>
+                      )}
+                      {x.status === "AUTHORIZED" && (tindakanPindah.get(x.id) === undefined || tindakanPindah.get(x.id) === "TRANSFER_EXECUTABLE") && (
                         <form action={transferExecuteAction}><input type="hidden" name="asal" value="baris" /><input type="hidden" name="hal_pindah" value={String(halPindah)} /><input type="hidden" name="transfer" value={x.id} /><TombolKirim className={primer} sibuk={s("tombol.memproses")}>{s("config.action.execute")}<span className="pin-sr"> · {namaPindah.get(x.person_id) ?? namaMasuk.get(x.id) ?? TANPA_NAMA}</span></TombolKirim></form>
                       )}
                       {ubah !== x.id ? (
