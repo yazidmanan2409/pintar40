@@ -3128,3 +3128,9 @@ Owner direction (11 Dec):
   - The FK key-share lock is an incidental serialiser for the cross shape only. The protection by design is the guard's locks, so no escalation.
   - E6b's F-1 plant uses the realistic shape: two third-party actors end the two administrators at once. It is red first with both school locks out, for akhiri_tugas_staf and for ubah_peran separately.
 - **E6:** the frozen sha will be bc4eb079 plus a plain merge of main after E5 (main's ruleset requires PRs to be up to date). Second Eye preflights that tree and pushes only if it matches.
+
+### 11 Dec 11:56Z: E5 CLOSED ON STAGING (Sharon S8)
+
+- Main ci 48770621891 on 46fc86e2: success, attempt 1, 19/19, selftest 1756/0 (11:48:43Z).
+- Sharon S8 at 11:56Z. Main is unmoved at 46fc86e2.
+- Remaining in AR-E: E6 (test-only; frozen sha = bc4eb079 plus a plain merge of main after E5) closes this evening. E7 starts tomorrow morning, then E6b, then W1.
