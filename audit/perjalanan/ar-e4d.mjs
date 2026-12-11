@@ -32,8 +32,8 @@ const AKAR_RUN = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 let GERBANG;
 try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); } catch (e) { console.error(e.message); process.exit(3); }
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
-const REFUSAL = /belum tersedia untuk akun Anda|isn't available for your account|not available for your account/i;
-const KOSONG_PEMILIK = /Belum ada paket di sini|No packages here yet/i;
+const REFUSAL = /belum tersedia untuk akun Anda|isn't available for your account|not available for your account|not available to your account/i;
+const KOSONG_PEMILIK = /Belum ada paket di sini|There is nothing here yet|No packages here yet/i;
 const sql = (q) => execFileSync("psql", [process.env.SUPABASE_DB_URL, "-X", "-qAt", "-v", "ON_ERROR_STOP=1", "-c", q], { encoding: "utf8" }).trim();
 let D;
 let merahSemua = 0;
@@ -137,7 +137,7 @@ for (const lebar of LEBAR) {
       data(`words_${nm}`, s.teks.slice(0, 600)); await foto(`e4d-pemilik-${nm}`);
     }
     data("hasil", hasil);
-    P.nyatakan("E4D-4", "owner addresses typed as the receiving admin", Object.values(hasil).every((h) => h.refusal && !h.kosong_pemilik), { hasil });
+    P.nyatakan("E4D-4", "owner addresses typed as the receiving admin", Object.values(hasil).every((h) => h.refusal && !h.kosong_pemilik), { halaman: hasil });
   });
   // E4D-7 the home's running list (Sharon: «the home running list»): the receiving teacher's #berjalan lists the running assessment of class 8A with its title; the control's too
   for (const [p, nama, kelasNama] of [["ds.a.guru", "penerima", "8A"], ["w10.guru", "pemilik", "8A"]]) {
