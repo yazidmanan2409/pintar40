@@ -2991,3 +2991,11 @@ Full pace resumes on the owner's morning.
 - Daisy and Z-UX were asked to confirm in one line that their passes carry forward (no word or screen in the delta). Sharon has the delta; FINAL waits on ci and journeys on 01fc3c63.
 - Carry-forward for the owner's list: A2B-SP2's standalone fixture should pick a pre-test from the learner's own class (a separate change; not in AR-E).
 - Second Eye has resumed E4d from 6c0cf178.
+
+### 11 Dec 03:00Z — Owner note: test isolation (post-4.1 rationalisation, not AR-E)
+
+The owner noted that the 2.5-hour E4b delay came from test-data contamination, not from a defect in PINTAR, and that tests should be isolated, deterministic and repeatable. It goes on the post-4.1 rationalisation list. No work starts on it before AR-E closes. Items so far:
+- tests that commit data must restore the database exactly (the E4b4 before/after snapshot is the pattern);
+- fixtures must select their rows deterministically and within the learner's own scope (the A2B-SP2 carry-forward);
+- the selftest runner should keep the app's server log as a CI artifact, so a 500 can be diagnosed from CI alone;
+- background database jobs must not be able to write during a test that commits data.
