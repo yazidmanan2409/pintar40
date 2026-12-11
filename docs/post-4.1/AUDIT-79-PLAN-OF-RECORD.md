@@ -3153,3 +3153,21 @@ Owner direction (11 Dec):
      - F-1: two third-party actors end the two administrators at once, red first with both school locks out, for akhiri_tugas_staf and ubah_peran each.
   3. Then W1 (F/G/H).
   - Main is at 701b7b8d.
+
+### 12 Dec 22:40Z (05:40 WIB): E7 built on 898be464; held before freeze
+
+- **E7 started** at 22:03Z from main 701b7b8d. Second Eye built it on 898be464. Migration 20270131180000 (last) adds two report tables (RLS on, no client grant), five client functions and five helpers, and patches ajukan_koreksi_kunci and menunggu_saya in place.
+- **Sequencing slip:** the full preflight started at 22:33Z, before Sharon's build-time review. It runs to completion as a database signal. Nothing is merged with main, pushed or frozen until her conditions are folded in, and the final tree gets one fresh preflight.
+- **The human journey is incomplete against Sharon's E7 checklist** (owner's question: «and then what?»). These are E7 work, not deferrals:
+  - the reporter's school sees the outcome (items 7, 8, Addendum 1);
+  - the owner school's admin has a dismiss control on /studio/tinjau (item 7);
+  - the daily-cap refusal has a true-cause line (item 12).
+- **Asked of Sharon:**
+  - whether a head-of-department form is required (item 1 makes the HOD a raiser). Dropping it would be a deferral of an approved capability and would go to the owner;
+  - whether SEEN may be dropped;
+  - verification of both tables;
+  - the dismiss conditions.
+- **Asked of Daisy:** words for the daily cap, report states, dismissal codes and outcomes, and the dismiss control.
+- **Asked of Second Eye:**
+  - name the 8 static-gate failures and show the identical 8 on main;
+  - walk the whole journey (raise, decide, outcome) before reporting.
