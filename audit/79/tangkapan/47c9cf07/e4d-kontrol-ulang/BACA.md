@@ -1,0 +1,3 @@
+# E4d control (Bob 06:26Z): the OWNER school's admin on its own class's Ulang page, 47c9cf07, ID and EN at 1280/390/320
+smp.admin (INSTITUTION_ADMIN of SMP Sintetis Cendekia, the school's OWN chapters) opening /mengajar/<8A>/ulang?penugasan=<post-test assignment>: the REFUSAL («Halaman ini belum tersedia untuk akun Anda» / «This page is not available to your account yet») at all six widths/languages. The owner's TEACHER (w10.guru) on the same page: the page. So the admin's refusal is the same for every school: it is not specific to distributed content.
+Recorded, not judged (Sharon's ruling on whether the admin should open Ulang). Captures: id/ and en/ (e4dk-ulang-admin-pemilik, e4dk-ulang-guru-pemilik, words in langkah.json).

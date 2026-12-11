@@ -1,0 +1,23 @@
+EVIDENCE PACKAGE · AR-E E4d control check
+Run validity: ACCEPTED
+Product commit: 47c9cf07e27288b6701367c32fd749e8aeff5b5d (siap.sh --app READY: siap: disk ok (46.8G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131160000); siap: app ok (pid 4984 from /home/user/ard2, stamped 47c9cf07e272); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-e4d-kontrol-k-id); READY; last migration after load 20270131160000)
+Script commit: da9ac593d30f02baa41f925b13545f82626f6750
+Run: 2026-12-11T06:26:59.514Z to 2026-12-11T06:30:10.192Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/e4d: 47c9cf07e27288b6701367c32fd749e8aeff5b5d at the start (2026-12-11T06:27:00.613Z), 47c9cf07e27288b6701367c32fd749e8aeff5b5d at the end (2026-12-11T06:30:09.923Z); asked 47c9cf07e27288b6701367c32fd749e8aeff5b5d: SAME
+Steps: 6 REACHED, 0 STOPPED. Assertions: 6 HIJAU, 0 MERAH (3 file(s) ar-e4d-kontrol.jsonl).
+Visible text: 6 words_* record(s) in langkah.json. Screens: 6 PNG(s).
+Stated limit: the owner school's admin's answer is RECORDED (page | refusal), not judged: whether the admin may open Ulang is Sharon's ruling
+Files:
+  ar-e4d-kontrol/standar-id-1280/ar-e4d-kontrol.jsonl
+  ar-e4d-kontrol/standar-id-320/ar-e4d-kontrol.jsonl
+  ar-e4d-kontrol/standar-id-390/ar-e4d-kontrol.jsonl
+  ar-e4d-kontrol/standar-id-1280/langkah.json
+  ar-e4d-kontrol/standar-id-320/langkah.json
+  ar-e4d-kontrol/standar-id-390/langkah.json
+  ar-e4d-kontrol/standar-id-1280/01-e4dk-ulang-admin-pemilik.png
+  ar-e4d-kontrol/standar-id-1280/02-e4dk-ulang-guru-pemilik.png
+  ar-e4d-kontrol/standar-id-320/01-e4dk-ulang-admin-pemilik.png
+  ar-e4d-kontrol/standar-id-320/02-e4dk-ulang-guru-pemilik.png
+  ar-e4d-kontrol/standar-id-390/01-e4dk-ulang-admin-pemilik.png
+  ar-e4d-kontrol/standar-id-390/02-e4dk-ulang-guru-pemilik.png
