@@ -94,6 +94,9 @@ export const e5AppTests: SelfTest[] = [
       c.expect(!/from\("enrollments"\)[^;]*status[^;]*from_enrollment/.test(halaman + aksi), "a page or action holds a copy of the closed-source rule");
       const tanamForm = halaman.replace('(tindakanPindah.get(x.id) === undefined || tindakanPindah.get(x.id) === "TRANSFER_EXECUTABLE") && (', '(true) && (');
       c.expect(tanamForm !== halaman && salah(tanamForm).length > 0, "the plant that draws «Jalankan» whatever the database says was not seen");
+      // Sharon (07:38Z): «Jalankan» is drawn ONLY for an AUTHORIZED transfer, whatever the read answers (no answer never makes a finished transfer pressable)
+      const tanamStatus = halaman.replace('x.status === "AUTHORIZED" && (tindakanPindah.get(x.id) === undefined', '(tindakanPindah.get(x.id) === undefined');
+      c.expect(tanamStatus !== halaman && salah(tanamStatus).length > 0, "the plant that draws «Jalankan» for a transfer that is not AUTHORIZED was not seen");
       // plants
       const tanamSisi = halaman.replace('tindakanPindah.get(x.id) === "TRANSFER_SOURCE_CLOSED" ? "galat.transfer_source_closed"', 'x.from_institution_id === satuSekolah ? "galat.transfer_source_closed"');
       c.expect(tanamSisi !== halaman && salah(tanamSisi).length > 0, "the plant that chooses the words by the row's institution was not seen");
