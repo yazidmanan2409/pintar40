@@ -1,5 +1,5 @@
 {
-  "sumber": "ARE7-KATA.md (10 Dec 2026, revised under Sharon's rulings): the raise flow; reporter proposes no key and sees no content; the owner of distributed content sees counts and the four closed reasons only; 10 Dec: the own school's review-queue section on /studio/tinjau (Sharon's E7 ruling); 12 Dec: addendum (daily cap, report states, dismissal reasons and outcomes, the owner's dismiss control)",
+  "sumber": "ARE7-KATA.md (10 Dec 2026, revised under Sharon's rulings): the raise flow; reporter proposes no key and sees no content; the owner of distributed content sees counts and the four closed reasons only; 10 Dec: the own school's review-queue section on /studio/tinjau (Sharon's E7 ruling); 12 Dec: addendum (daily cap, report states, dismissal reasons and outcomes, the owner's dismiss control); 12 Dec revised under Sharon's E7 build-time notes: two dismissal codes (KEY_STANDS, OTHER), no SEEN, arti.diterima for received material",
   "kunci": {
     "mengajar.kunci.lapor": [
       "Laporkan kunci keliru",
@@ -121,33 +121,29 @@
       "Pilih alasannya",
       "Choose the reason"
     ],
-    "studio.tinjau.laporan.tutup.sebab.kunci_benar": [
-      "Kunci sudah benar",
-      "The key is correct"
-    ],
-    "studio.tinjau.laporan.tutup.sebab.sudah_diperbaiki": [
-      "Sudah diperbaiki",
-      "Already corrected"
-    ],
-    "studio.tinjau.laporan.tutup.sebab.tanpa_perubahan": [
-      "Tidak ada yang perlu diubah",
-      "Nothing needs changing"
-    ],
-    "mengajar.kunci.lapor.hasil.kunci_benar": [
-      "Kunci soal ini sudah diperiksa dan sudah benar.",
-      "This question's key was checked and is correct."
-    ],
-    "mengajar.kunci.lapor.hasil.sudah_diperbaiki": [
-      "Kunci soal ini sudah diperbaiki sebelum laporan ini.",
-      "This question's key was corrected before this report."
-    ],
-    "mengajar.kunci.lapor.hasil.tanpa_perubahan": [
-      "Laporan ini sudah diperiksa dan kunci soal tidak diubah.",
-      "This report was reviewed and the question's key was not changed."
-    ],
     "studio.tinjau.laporan.tutup.selesai": [
       "Laporan ditutup tanpa mengubah kunci. Pelapor akan melihat alasannya.",
       "Report closed without changing the key. The reporter will see the reason."
+    ],
+    "studio.tinjau.laporan.tutup.sebab.kunci_tetap": [
+      "Kunci tetap berlaku",
+      "The key stands"
+    ],
+    "studio.tinjau.laporan.tutup.sebab.lainnya": [
+      "Alasan lain",
+      "Another reason"
+    ],
+    "mengajar.kunci.lapor.hasil.kunci_tetap": [
+      "Kunci soal ini sudah diperiksa dan tetap berlaku.",
+      "This question's key was checked and stands."
+    ],
+    "mengajar.kunci.lapor.hasil.lainnya": [
+      "Laporan ini sudah diperiksa dan kunci soal tidak diubah.",
+      "This report was reviewed and the question's key was not changed."
+    ],
+    "mengajar.kunci.lapor.arti.diterima": [
+      "Pemilik materi yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain.",
+      "The material's owner decides. Reporting does not change this question's key, and you do not propose another one."
     ]
   }
 }

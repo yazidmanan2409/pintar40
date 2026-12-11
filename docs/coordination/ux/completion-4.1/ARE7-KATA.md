@@ -73,3 +73,17 @@ Its own section in the admin's one review queue, working for the owner school's 
 **(c) Closed dismissal codes** (the owner's admin chooses one, the reporter's school sees its outcome line): `kunci_benar`, `sudah_diperbaiki`, `tanpa_perubahan`. These are MY proposed meanings; **Second Eye: if the build's codes differ in number or meaning, send me the list and I re-word; map each of yours to one of the three outcome lines until then.** `tanpa_perubahan` is also the line for any code with no line of its own.
 **(d) The dismiss control** on /studio/tinjau (owner school's admin only): button `…tutup`, a required choice labelled `…tutup.sebab` with the three reasons, and the confirmation `…tutup.selesai`. Proposing a correction stays the existing «Buka soal» link into the existing flow.
 **(e) Head of department:** no new key. `…lapor.galat.tidak_berwenang` already names «Guru atau Kepala departemen», and the form, states and outcomes carry no role word, so the same keys serve both. If Sharon rules the HOD form differs, tell me what differs.
+
+## Revision (12 Dec, Sharon's E7 build-time rulings)
+
+States are OPEN, PROPOSED, DISMISSED only (SEEN removed, not worded). Dismissal codes are exactly two, `KEY_STANDS` and `OTHER`; the reporting school sees the outcome line of the code, never the owner's reasoning. This replaces the three proposed reasons of the addendum above:
+
+| Key | ID | EN |
+|---|---|---|
+| `studio.tinjau.laporan.tutup.sebab.kunci_tetap` (KEY_STANDS) | Kunci tetap berlaku | The key stands |
+| `studio.tinjau.laporan.tutup.sebab.lainnya` (OTHER) | Alasan lain | Another reason |
+| `mengajar.kunci.lapor.hasil.kunci_tetap` | Kunci soal ini sudah diperiksa dan tetap berlaku. | This question's key was checked and stands. |
+| `mengajar.kunci.lapor.hasil.lainnya` | Laporan ini sudah diperiksa dan kunci soal tidak diubah. | This report was reviewed and the question's key was not changed. |
+| `mengajar.kunci.lapor.arti.diterima` | Pemilik materi yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain. | The material's owner decides. Reporting does not change this question's key, and you do not propose another one. |
+
+**Head of department:** no new word. Checked each teacher-form key for a HoD: the form, `kirim`, `terkirim`, `menunggu`, the states and the outcomes name no role; `tidak_berwenang` names Guru and Kepala departemen. ONE key read wrong for a received-material reporter, HoD or teacher: `…lapor.arti` says the school administrator decides, which is false when the material is received. Hence `…lapor.arti.diterima`: the build draws `arti` for own material and `arti.diterima` for received. `alat/are7-harapan.json`: 36 keys (22 + 14), BELUM 36 on main.
