@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-11 13:24Z | E6 FINAL | FINAL on 76a9efd2 (ci 48783610530 success 19/19 with E6-C01 in CI's log, journeys 48784270249 success RELEASE_SHA 76a9efd2, selftest-only diff, manifest proves as ruled); no S8 | [E6-REVIEW-76a9efd2.md](E6-REVIEW-76a9efd2.md) |
 | 2026-12-11 11:51Z | E5 S8 | CLOSED ON STAGING (merge 46fc86e2, staging 48770621816 success, AFTER matches, main ci 48770621891 success 19/19) | [E5-REVIEW-4647d18b.md](E5-REVIEW-4647d18b.md) |
 | 2026-12-11 11:06Z | E5 FINAL | FINAL on 4647d18b (ci 48751529402 success 19/19, journeys 48752435695 success RELEASE_SHA 4647d18b, walk and Daisy PASS, BEFORE read); S8 after the merge | [E5-REVIEW-4647d18b.md](E5-REVIEW-4647d18b.md) |
 | 2026-12-11 11:05Z | E6 F-1 reading | CONFIRMED (incidental FK serialiser; realistic shape = two third-party actors, goes to E6b); F-2 to E6b; F-3 reassess at 4.1 close | [E6-BUILD-TIME-NOTES.md](E6-BUILD-TIME-NOTES.md) |
