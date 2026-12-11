@@ -61,6 +61,14 @@ sql(`do $$ declare v_sys uuid; v_guru uuid; begin
   perform public.grant_role(v_guru, 'EDUCATOR', '${kelasA}', now() + interval '30 days');
   perform selftest.as_owner();
 end $$`);
+sql(`do $$ declare v_sys uuid; v_hod uuid; v_ayah uuid; begin
+  select a.auth_user_id into v_sys from public.accounts a join public.role_assignments r on r.person_id = a.person_id where r.role = 'SYSTEM_ADMIN' and r.revoked_at is null limit 1;
+  select a.person_id into v_hod from public.accounts a join auth.users u on u.id = a.auth_user_id where lower(u.email) = 'alpha-hod@synthetic.pintar.test';
+  select n.parent_id into v_ayah from public.org_nodes n where n.id = '${kelasA}';
+  perform selftest.as_user_uid(v_sys);
+  perform public.grant_role(v_hod, 'HEAD_OF_DEPARTMENT', v_ayah, now() + interval '30 days');
+  perform selftest.as_owner();
+end $$`);
 const sekolahNama = sql(`select i.name from public.institutions i join public.learning_assignments la on la.institution_id = i.id where la.id = '${la}'`);
 const guruNama = sql(`select p.display_name from public.persons p join public.accounts a on a.person_id = p.id join auth.users u on u.id = a.auth_user_id where lower(u.email) = 'alpha-guru@synthetic.pintar.test'`);
 const SOAL = `${APP}/mengajar/${kelasA}/soal?penugasan=${aa}`;
@@ -117,6 +125,8 @@ try {
     const { page } = await masuk(browser, GURU);
     await page.goto(SOAL, { waitUntil: "networkidle" });
     const blok = page.locator("[data-lapor-kunci]").first();
+    await page.screenshot({ path: join(OUT, "02a-guru-sebelum.png"), fullPage: true }).catch(() => null);
+    if ((await blok.count()) === 0) { periksa("E7-W2", false, `the teacher's page has no report block: «${norm(await page.locator("main").innerText().catch(() => "")).slice(0, 200)}»`); throw new Error("no block"); }
     await blok.locator("input[name=sebab]").nth(1).check();
     await blok.locator("textarea[name=catatan]").fill(CATATAN);
     await blok.locator("button[type=submit]").click();
