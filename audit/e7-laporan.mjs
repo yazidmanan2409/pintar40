@@ -57,6 +57,9 @@ sql(`do $$ declare v_sys uuid; v_guru uuid; begin
   perform public.grant_role(v_guru, 'EDUCATOR', '${kelasA}', now() + interval '30 days');
   perform selftest.as_owner();
 end $$`);
+sql(`insert into public.memberships (enrollment_id, node_id, academic_period_id)
+    select e.id, '${kelasA}', e.academic_period_id from public.enrollments e join public.accounts a on a.person_id = e.person_id
+     where a.auth_user_id = '${murid}'::uuid and e.status = 'ACTIVE' limit 1`);
 const aa = JSON.parse(sql(`select to_jsonb(fa)::text from selftest.f05_fresh_assignment('alpha-admin@synthetic.pintar.test',
   (select la.institution_id from public.learning_assignments la where la.id = '${la}'), '${kelasA}', '${rel1}', '${kursus}', '${defn}') fa`)).aa;
 sql(`do $$ declare v_s uuid; r record; begin
