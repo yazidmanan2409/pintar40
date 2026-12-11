@@ -14,3 +14,10 @@ Read: Bob's summary (06:23Z), my E5-CONTENT-CHECKLIST, E5-POINT4-RULING, and the
 - With the reason ruling (E5-POINT4-RULING), point 4 is closed; I still want the writers-of-transfers.reason source check.
 
 Nothing else I can see from the design.
+
+## Addendum 07:31Z: Second Eye's E5-BUILD-READY.md (ar79/maps-e4d-e5-e7 821d64c2; ar79/e5 c1e93df2 not pushed, so no code read)
+My four conditions are answered on paper: (1) the other doors read from each latest definition and proved raw by E5-D04 with a plant; (2) read and press agree, no pressable «Jalankan» that cannot run (E5-D01, E5-A01); (3) one helper `transfer_caller_is_sender`, caller holding both is the sender's; (4) grants asserted by name; plus E5-A02 for the `transfers.reason` writers. The fail-open page on a read error (draws «Jalankan», the database then gives the neutral refusal) is acceptable: nothing is disclosed either way.
+**Build-time: nothing further that blocks.** Two small asks before the freeze, both inside tests already planned:
+1. **`transfer_actions` for a transfer that is not AUTHORIZED** (REQUESTED, EXECUTED, REJECTED, withdrawn): say what the read returns (I expect `[]` or no executable code), and E5-A01 must show the page draws «Jalankan» only for an AUTHORIZED transfer whatever the read says, so «no answer» never turns a finished transfer into a pressable form.
+2. **Red-first for the second wave.** Only the first build was seen red (the leak, D01, D02). Please show D03 and D04's own plants red once against the changed code (the plants already do this) and say so in the freeze note; I will read it on the frozen sha, not re-ask.
+FINAL on the frozen sha stays mine and needs, as before: ci success, journeys with RELEASE_SHA in the job logs, Z-UX's walks of both schools (ID+EN, 1280/390/320), Daisy's PASS, Bob's changed-files record; then S8 with the live BEFORE of `transfer_execute(uuid)`'s ACL (signature and ACL unchanged is what I will check), the helpers closed, `transfer_actions` authenticated only, registry row, 334 applied.
