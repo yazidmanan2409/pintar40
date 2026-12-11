@@ -3055,3 +3055,20 @@ Owner direction (11 Dec):
 4. Added to the post-4.1 rationalisation list: run plants and redcase in CI as parallel jobs. No workflow changes are authorised now. The aim is less verification time with the same rigour.
 5. Pete is retained for future design work and stays dormant.
 6. No session renewals for the rest of 4.1; continuity is assessed at 4.1 close. The remaining 4.1 scope is AR-E plus the consolidated F, G and H programme.
+
+### 11 Dec 07:50Z — E4d MERGED at ece3bd9f; staging AFTER matches; E5 staging BEFORE
+
+- E4d re-frozen at e094ac2e (06:56Z): the C1+C2 delta (f43b32b9) plus one comment-only line. Bob's check: 4 files since 47c9cf07 (three tests and src/lib/pengajar.ts, only ringkasanAsesmen), migration unchanged, no protected paths. Preflight PASS on f43b32b9 (suite 1749/0, plants, redcase).
+- Gates on e094ac2e: ci 48731811195 success 19/19, selftest 1750/0. Journeys 48732272905 (one dispatch) success 2/2, RELEASE_SHA e094ac2e in both job logs.
+- Daisy: §2 PASS. Z-UX: PASS by carry (the touched step re-run green at 1280/390/320, ID and EN). RED 1 (receiving admin refused on Ulang) is intended: the owner school's admin is refused identically on 47c9cf07 and on main. RED 2 (typed /studio/pratinjau) shows no owner fact and carries forward.
+- Sharon FINAL on e094ac2e at 07:45Z.
+- #74 marked ready and merged sha-pinned at 07:45:56Z. Merge commit ece3bd9f, parents 0b0f932d + e094ac2e, merged=true. Staging workflow 48739035906 success.
+- Staging AFTER, read-only at 07:49Z:
+  - 333 applied, latest 20270131160000.
+  - ulang_bahan(uuid) and asesmen_ringkas(uuid[]): {postgres, authenticated}=X, definer; anon, service_role and PUBLIC false. Registry: both STAFF/CAPABILITY/CAN_ASSIGN_LEARNING.
+  - keadaan_terbitan(uuid): ACL equal to BEFORE; source now carries 'PUSTAKA' and 'tempat'; md5 2ecb5442 (was cd89d9e5).
+  - distributed_releases(): ACL equal to BEFORE; registry STAFF.
+- Main ci 48739036152 on ece3bd9f running; Sharon S8 to follow.
+- E5 staging BEFORE (the same read): transfer_execute(uuid) {postgres, service_role, authenticated}=X, definer, md5 ebcedda9, registry STAFF/CAPABILITY/CAN_AUTHORIZE_TRANSFER. transfer_source_usable, transfer_caller_is_sender and transfer_actions absent; no registry row for transfer_actions. Migrations 333, latest 20270131160000.
+- E5: Sharon's build-time review found nothing that blocks, with two small asks inside existing tests. Second Eye restarted the preflight with them folded in. After the preflight, E5 merges main and pushes only if its tree hash equals the preflighted tree.
+- Carry-forwards for the owner's list: A2B-SP2 membership filter; distributed_releases() columns; typed /studio/pratinjau page for a receiving admin; silent blank rows when one ringkasanAsesmen piece errors (already so before E4d); transfer_execute checking existence and state before authority; TRANSFER_PERIOD_MISSING telling the sender about the receiver's year; Daisy's request-form line about who reads the reason.
