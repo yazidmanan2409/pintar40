@@ -7,6 +7,8 @@ E3a, E1, T1, E2a, E3b, E4b2, E4c (S8 closed on staging 03:20Z), E4b3 (merge 4fc9
 
 **Update 08:27Z 11 Dec: E4d closed on staging (merge ece3bd9f, 333 applied). Next: E5 (pin 334; ar79/e5 58c83d2d, unpushed; build-time notes and point 4 ruling done), E6, E7 (pin 335).**
 
+**Update 11:51Z 11 Dec: E5 closed on staging (merge 46fc86e2, 334 applied). Next: E6 (test-only; frozen sha = bc4eb079 + plain merge of main-after-E5; no S8), then E7 (pin 335; tomorrow), then E6b (test-only, owner-approved; F-1 third-party-actor shape and F-2 minta_akun plant). F-3 reassessed by me at the 4.1 close. Daisy's language ruling goes to S2a.**
+
 **Update 04:22Z 11 Dec:** E4a and E4b1+E4b4 are closed; items below for them are history. Next in the owner's order: E4d (migration count pin 333), E5 (334), E6 (test-only), E7 (335). Checklists: E4D-/E5-/E6-/E7-CONTENT-CHECKLIST.md. Resumable preflight stays parked (conditions a to d).
 
 ## Open, in order

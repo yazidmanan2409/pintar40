@@ -30,3 +30,9 @@ Read at 11:06Z: PR #75 head 4647d18b (open, not merged); main ece3bd9f.
 - **Staging BEFORE** (Bob, 07:49Z): 333 applied; `transfer_execute(uuid)` {postgres, service_role, authenticated}=X, definer, md5 ebcedda9, registry STAFF/CAPABILITY/CAN_AUTHORIZE_TRANSFER; the three new functions absent; no `transfer_actions` row.
 **FINAL: content, ci, journeys, walk, words and BEFORE all hold on 4647d18b.** A head or base move lapses it: main must stay ece3bd9f until Bob merges sha-pinned on 4647d18b (draft made ready first), verifying merged=true and the parents. S8 afterwards as listed above (staging workflow success; Bob's AFTER; main ci on the merge commit).
 Carry-forwards for the owner's list: transfer_execute's existence/state answers before its authority check; TRANSFER_PERIOD_MISSING told to the sender; the Perpindahan body's language (to S2a, Daisy's ruling).
+
+## S8: E5 CLOSED ON STAGING (11:51Z, 11 Dec 2026)
+- Merge 46fc86e25bbe5454b081a0370a0e9916b9a92bc8 at 11:10:38Z (parents ece3bd9f and 4647d18b; tree ef7f2242 equal to 4647d18b's); main still 46fc86e2 when read.
+- Staging workflow run 48770621816: success, 11:11:38Z.
+- Bob's AFTER (read-only ~11:13Z) matches my list: 334 applied, latest 20270131170000; `transfer_execute(uuid)` ACL {postgres, service_role, authenticated}=X equal to BEFORE, definer, md5 a9a29e18 (BEFORE ebcedda9), definition carries `transfer_source_usable`, `transfer_caller_is_sender` and TRANSFER_NOT_EXECUTABLE; both helpers {postgres}=X only, false for anon, authenticated, service_role, no PUBLIC; `transfer_actions(uuid)` {postgres, authenticated}=X, definer, false for anon, service_role, PUBLIC; registry: `transfer_actions` STAFF / CAPABILITY / CAN_AUTHORIZE_TRANSFER (new), `transfer_execute` unchanged.
+- Main ci run 48770621891 on 46fc86e2: completed, success, 19/19 jobs, attempt 1, updated 11:48:43Z (read 11:51Z); selftest 1756 passed, 0 failed.
