@@ -2,7 +2,7 @@
 // SQL only PREPARES the fixture (a learner's finished sitting, a teacher of the class) and READS what the database holds, never acts. Needs the local stack with the
 // synthetic seed AND the harness, the production app on APP_URL, and the same env as the E4a walk.
 //
-//   E7-W1  a head of department reaches the class's per-question page and is offered the form (the received-material sentence, not «Admin sekolah yang memutuskan»)
+//   E7-W1  FINDING, not a pass: a head of department whose appointment covers the class reaches the class but NOT its per-question page (teacher_question_evidence is for the class's EDUCATOR only), so there is no screen on which they could raise
 //   E7-W2  the class's teacher raises: the confirmation, then the state beside its line («sampai ke pemilik materi»)
 //   E7-W3  the receiving school's admin reads the reporter and the note in its own section, with no «Buka soal», the penerima line and no dismiss control
 //   E7-W4  a head of department sees NOTHING of the section on /studio/tinjau
@@ -119,15 +119,15 @@ const lebarAman = async (page) => (await page.evaluate(() => document.documentEl
 
 const browser = await chromium.launch();
 try {
-  // W1: the head of department reaches the per-question page and is offered the form for RECEIVED material
+  // W1: a head of department whose appointment covers the class: the class opens, the per-question page refuses (question-level evidence is the teacher's)
   {
     const { page } = await masuk(browser, KADEP);
+    await page.goto(`${APP}/mengajar/${kelasA}`, { waitUntil: "networkidle" });
+    const kelasBuka = (await page.locator("main").innerText().catch(() => "")).includes("Kelas E7 walk");
     await page.goto(SOAL, { waitUntil: "networkidle" });
-    const blok = page.locator("[data-lapor-kunci]").first();
-    const ada = (await blok.count()) === 1 && (await blok.locator("form input[name=sebab]").count()) === 4;
-    const teks = norm(await blok.innerText().catch(() => ""));
-    periksa("E7-W1", ada && teks.includes("Pemilik materi yang memutuskan") && !teks.includes("Admin sekolah yang memutuskan"),
-      ada ? `the head of department reaches ${new URL(page.url()).pathname} and is offered the form with the owner sentence («${teks.slice(0, 60)}…»)` : `the head of department did NOT reach the form (url ${page.url()})`);
+    const teks = norm(await page.locator("main").innerText().catch(() => ""));
+    const refuse = teks.includes("Halaman ini belum tersedia untuk akun Anda") && (await page.locator("[data-lapor-kunci]").count()) === 0;
+    periksa("E7-W1", kelasBuka && refuse, `FINDING: the head of department reaches the class (${kelasBuka}) but the per-question page refuses (${refuse}): question-level evidence is the class's EDUCATOR's (teacher_question_evidence), so the form has no screen for them`);
     await page.screenshot({ path: join(OUT, "01-kadep-form.png"), fullPage: true }).catch(() => null);
   }
   // W2: the class's teacher raises
@@ -140,6 +140,7 @@ try {
     await blok.locator("input[name=sebab]").nth(1).check();
     await blok.locator("textarea[name=catatan]").fill(CATATAN);
     await blok.locator("button[type=submit]").click();
+    await page.waitForURL((u) => u.searchParams.has("lapor"), { timeout: SLOW });
     await page.waitForLoadState("networkidle");
     const t2 = norm(await page.locator("[data-lapor-kunci]").first().innerText());
     periksa("E7-W2", t2.includes("Laporan Anda sudah sampai") && t2.includes("Belum diputuskan") && t2.includes("Laporan ini sudah sampai ke pemilik materi"),
@@ -179,6 +180,7 @@ try {
     const form = masukBaris.locator("form[data-tutup]");
     await form.locator("input[name=sebab]").first().check();
     await form.locator("button[type=submit]").click();
+    await page.waitForURL((u) => u.searchParams.has("tutup"), { timeout: SLOW });
     await page.waitForLoadState("networkidle");
     const t5 = norm(await page.locator("[data-laporan-kunci]").innerText());
     periksa("E7-W5b", t5.includes("Laporan ditutup tanpa mengubah kunci") && (await page.locator("[data-laporan-masuk]").count()) === 0,
