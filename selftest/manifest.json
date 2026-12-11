@@ -9184,6 +9184,11 @@
       "proves": "E5, selftest/e5-db.test.ts executes against the database: transfer_actions and transfer_source_usable are closed to the roles they must not reach, registered and pinned to the transfer alone, transfer_execute's grants are unchanged, and the plants (a second copy of the rule, the wrong side, the sender's reason in the answer, a raw message with the sender's fact) are each seen"
     },
     {
+      "id": "E5-A02",
+      "runner": "static",
+      "proves": "E5, selftest/e5-app.test.ts reads the source of every migration: the only functions that write transfers.reason, by each function's last definition, are transfer_request and transfer_minta (the sender's request reason, meant for the receiver), transfer_reject writes rejection_reason, a new writer fails until it is classified, and the plants (an unclassified insert, an unclassified update, transfer_reject writing reason again) are each seen"
+    },
+    {
       "id": "E5-A01",
       "runner": "static",
       "proves": "E5, selftest/e5-app.test.ts executes kodeAntarSekolah, kunciKode and t over the two refusals and reads the source of the transfers list: the receiver's neutral words are Daisy's exactly and hold none of the sender's facts, the sender's key is unchanged, the list asks transfer_actions and chooses the key by the returned code, and the plants are each seen"
