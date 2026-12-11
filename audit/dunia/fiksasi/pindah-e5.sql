@@ -19,11 +19,11 @@ begin
     perform dunia.sebagai(null);
     select id into t from public.transfers where from_enrollment_id = e and status = 'REQUESTED';
     perform dunia.sebagai('w16b.admin');
-    perform public.transfer_terima(t, dunia.ambil('w16b.ta')::uuid, dunia.ambil('w16b.prog')::uuid);
+    perform public.transfer_terima(t, dunia.ambil('w16b.ta')::uuid, dunia.ambil('w16b.prog')::uuid, dunia.ambil('w16b.kelas')::uuid);
     perform dunia.sebagai(null);
     if (select status from public.transfers where id = t) <> 'AUTHORIZED' then raise exception 'PINDAH-E5: the % transfer is not AUTHORIZED', k; end if;
     perform dunia.simpan('e5.t_' || k, t::text);
-    if k = 'closed' then update public.enrollments set status = 'ENDED' where id = e; end if;
+    if k = 'closed' then update public.enrollments set status = 'ENDED', end_reason = 'COMPLETED', valid_to = now() where id = e; end if;
   end loop;
   raise notice 'dunia: PINDAH-E5: Qori REQUESTED, Rangga AUTHORIZED and usable, Sekar AUTHORIZED with her enrolment at Flamboyan ended';
 end $$;
