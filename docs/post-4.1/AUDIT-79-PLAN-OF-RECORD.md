@@ -3007,3 +3007,9 @@ The owner noted that the 2.5-hour E4b delay came from test-data contamination, n
 - Staging workflow 48707266281 success (03:39:06Z). AFTER, read-only at 03:57Z: 332 applied, latest 20270131150000. assign_readiness authenticated only (anon, service_role, PUBLIC false). assign_line_held and assign_release_blockers closed to all four roles. assign_release and assign_refuse ACLs equal to BEFORE; assign_release asks assign_release_blockers and takes pg_advisory_xact_lock; assign_refuse carries both new codes. Every other BEFORE ACL unchanged. Registry: assign_readiness STAFF/CAPABILITY/CAN_ASSIGN_LEARNING; assign_release unchanged. ACTIVE assignments 80, as BEFORE.
 - Sent to Sharon for S8. Main ci 48707266280 still running at 03:57Z.
 - Second Eye told to merge main into ar79/e4d and preflight; E4d's migration is 333.
+
+### 11 Dec 04:26Z — E4b1+E4b4 CLOSED ON STAGING (Sharon S8)
+
+- Main ci 48707266280 on 0b0f932d: success, attempt 1, selftest 1741/0.
+- Sharon S8: E4b1 + E4b4 CLOSED ON STAGING (her record head e0fded17).
+- Remaining in AR-E: E4d (migration 333; review against E4D-CONTENT-CHECKLIST 1-16), E5, E6 (test-only), E7.
