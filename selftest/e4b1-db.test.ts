@@ -269,6 +269,26 @@ function selisih(sebelum: Map<string, number>, sesudah: Map<string, number>): st
   return keluar;
 }
 
+/**
+ * The two pg_cron jobs of the database (the sitting closer, every five minutes, and the daily accountability purge) write rows on their own clock: audit rows,
+ * results of the sittings they close. They are the only background writers of the schemas the snapshot covers (the app is idle and the suite serial), so the
+ * committed world holds them still, by name, for the seconds it lives: the jobs are switched off, a run in flight is waited out, and they are switched back on in
+ * `finally`, the test failing if they are not.
+ */
+const PENJADWAL = `select jobid from cron.job where command in ('call public.pengerjaan_tutup_berkala()', 'select public.akuntabilitas_buang_lama()') and active order by jobid`;
+function jedakanPenjadwal(c: Checks): () => void {
+  const ids = psql(PENJADWAL).split("\n").filter(Boolean);
+  for (const id of ids) psql(`select cron.alter_job(${id}, active := false)`);
+  const t0 = Date.now();
+  const jalan = () => Number(psql(`select count(*) from pg_stat_activity where pid <> pg_backend_pid() and state <> 'idle' and (query ilike '%pengerjaan_tutup_berkala%' or query ilike '%akuntabilitas_buang_lama%')`) || "0");
+  while (jalan() > 0 && Date.now() - t0 < 60000) spawnSync("sleep", ["0.2"]);
+  c.expect(jalan() === 0, "a scheduled job was still running when the committed world was about to be built");
+  return () => {
+    for (const id of ids) psql(`select cron.alter_job(${id}, active := true)`);
+    c.expect(psql(`select count(*) from cron.job where jobid in (${ids.length ? ids.join(", ") : "0"}) and not active`) === "0", "the scheduled jobs were not switched back on");
+  };
+}
+
 type Dunia = { u: string; rel1: string; rel2: string; p2: string; p2course: string; akar: string; course: string; kelas: string[]; dasar: string; tag: string; };
 /** A committed world: the line's two releases (R1 put back to PUBLISHED by the harness's hand, as legacy data could hold it), another line, three classes. */
 function bangun(c: Checks, repoRoot: string): Dunia | null {
@@ -375,6 +395,8 @@ function kunciTes(): SelfTest[] {
       requires: ["db"],
       run: async ({ repoRoot }) => {
         const c = new Checks();
+        const pulih = jedakanPenjadwal(c);
+        try {
         const sebelum = foto();
         const d = bangun(c, repoRoot);
         if (!d) return c.verdict("");
@@ -404,6 +426,7 @@ function kunciTes(): SelfTest[] {
           } finally { await s1.keluar(); await s2.keluar(); await s3.keluar(); }
         } finally { bersih(c, d, sebelum); }
         return c.verdict("over two real connections the second assignment of a release of one line to one class WAITS (an advisory lock not granted, read in pg_locks) while the first is uncommitted, is refused ASSIGN_LINE_HELD after its commit and succeeds after its rollback; a different line and a different class are not blocked");
+        } finally { pulih(); }
       },
     },
     {
@@ -411,6 +434,8 @@ function kunciTes(): SelfTest[] {
       requires: ["db"],
       run: async ({ repoRoot }) => {
         const c = new Checks();
+        const pulih = jedakanPenjadwal(c);
+        try {
         const sebelum = foto();
         const d = bangun(c, repoRoot);
         if (!d) return c.verdict("");
@@ -432,6 +457,7 @@ function kunciTes(): SelfTest[] {
           bersih(c, d, sebelum);
         }
         return c.verdict("with the lock taken out of assign_release, the second connection does not wait and the class ends holding two live releases of one line: the plant is seen, and the function is restored");
+        } finally { pulih(); }
       },
     },
   ];
