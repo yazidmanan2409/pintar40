@@ -218,6 +218,7 @@ import { b6cTests } from "./b6c.test";
 import { b6kTests } from "./b6k.test";
 import { d168Tests } from "./d168.test";
 import { b0Tests } from "./b0.test";
+import { e6Tests } from "./e6-db.test";
 import { a1Tests } from "./a1.test";
 import { a1LayarTests } from "./a1-layar.test";
 import { c1wTests } from "./c1w.test";
@@ -2436,6 +2437,7 @@ export const staticTests: SelfTest[] = [
   ...b6kTests,
   ...d168Tests,
   ...b0Tests,
+  ...e6Tests,
   ...b0LayarTests.filter((x) => x.id === "B0-K02"),
   ...a1Tests,
   ...a1LayarTests.filter((x) => ["A1-K02", "A1-S08", "A1-S09"].includes(x.id)),

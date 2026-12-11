@@ -6206,6 +6206,11 @@
       "proves": "B0 (blocker 2), selftest/b0.test.ts, over two real connections, against migration 20270113170000: two administrators revoke each other. The first holds its transaction open; the second waits on the school's row (the platform's for SYSTEM_ADMIN) and is refused as the last usable holder once the first commits, by revoke_role, «Akhiri tugas» and «Ubah peran» at a school and by revoke_role at the platform, so concurrent revocations cannot reach zero usable administrators. The refused side rolls back whatever it was answered; the seeded administrators stand afterwards"
     },
     {
+      "id": "E6-C01",
+      "runner": "static",
+      "proves": "E6 (L-152), selftest/e6-db.test.ts, over two real connections, against supabase/migrations/20270123170000_a_school_keeps_a_usable_administrator.sql (peran_terakhir_kode): B0-C01 is green unplanted; with the school's two locks (the administrator advisory lock and the school row's lock) taken out of peran_terakhir_kode it is red three runs of three, naming revoke_role, «Akhiri tugas» and «Ubah peran» and not the platform; with the platform row's lock taken out it is red three runs of three, naming the platform and none of the school races; after each plant the function reads exactly as before and B0-C01 is green again"
+    },
+    {
       "id": "B0-K01",
       "runner": "static",
       "proves": "B0, selftest/b0.test.ts, reads supabase/migrations/20270113170000_the_last_administrator_is_never_removed.sql and executes src/lib/peran-kontrak.ts with src/lib/hle.ts: every code peran_tolak raises (PR160) is a signed-in caller's, each with its sentence in Indonesian and English, the operator's, or the recorder's own; a refusal is read by its PR160 DETAIL alone; the last-holder rule is asked by role_assignments_guard, under its row lock, on the revocation, and no revoking function (revoke_role, akhiri_tugas_staf, ubah_peran, buka_kembali_akun) carries a check of its own"
