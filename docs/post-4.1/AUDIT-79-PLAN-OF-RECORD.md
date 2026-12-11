@@ -3089,3 +3089,16 @@ Owner direction (11 Dec):
   - **F-3:** accept for 4.1, because recovery exists (Sharon: low to medium). Resolution point: Sharon re-rates it at 4.1 close, and the owner decides then between fixing it in the post-4.1 security work and keeping the acceptance.
   - **Already settled by Sharon:** F-4 is accepted by design, with mitigations. F-5 is noted and not registered.
 - **Z-UX observation (the transfers section follows the school's language, not the account's):** Daisy rules whether this is intended. If it is not, it is resolved in S2a (Konfigurasi) of the F/G/H programme.
+
+### 11 Dec 10:40Z: Owner APPROVED E6b and the E6 finding dispositions
+
+- **E6b approved:** a bounded, test-only unit after E7 and before the consolidated F/G/H programme. Order from here: E5 and E6 close this evening; E7 starts tomorrow morning, then E6b, then W1.
+- **E6b stays test-only.** Any product or database change it turns out to need gets its own disposition from the owner first.
+- **F-2:** fixed in E6b. A removal plant for minta_akun's school-admin lock, verified on two real database connections, with red-first and planted-regression evidence.
+- **F-1 remainder:** the investigation completes before E6's FINAL.
+  - If the existing serialisation of akhiri_tugas_staf and ubah_peran is established, its regression test goes into E6b.
+  - If it is missing or inadequate, Bob escalates to the owner before E6 closes.
+- **F-3:** accepted provisionally for 4.1. Sharon reassesses it at 4.1 close; the owner makes the final decision.
+- **F-4 and F-5:** agreed as Sharon settled them.
+- **Language inconsistency on the transfers section:** if Daisy confirms it is unintended, the correction goes into S2a (Konfigurasi) of F/G/H.
+- This supersedes the «proposed» status of the 10:25Z entry.
