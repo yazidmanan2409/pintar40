@@ -53,14 +53,8 @@ sql(`do $$ declare v_s uuid; r record; begin
   perform public.finish_my_session(v_s);
   perform selftest.as_owner();
 end $$`);
-const kelasA = sql(`select la.node_id from public.learning_assignments la where la.id = '${la}'`);
-sql(`do $$ declare v_sys uuid; v_guru uuid; begin
-  select a.auth_user_id into v_sys from public.accounts a join public.role_assignments r on r.person_id = a.person_id where r.role = 'SYSTEM_ADMIN' and r.revoked_at is null limit 1;
-  select a.person_id into v_guru from public.accounts a join auth.users u on u.id = a.auth_user_id where lower(u.email) = 'alpha-guru@synthetic.pintar.test';
-  perform selftest.as_user_uid(v_sys);
-  perform public.grant_role(v_guru, 'EDUCATOR', '${kelasA}', now() + interval '30 days');
-  perform selftest.as_owner();
-end $$`);
+// the sitting's own CLASS (the assignment is the cohort's; the teacher's Mengajar lists CLASS nodes, where the seeded teacher already teaches)
+const kelasA = sql(`select s.class_node_id from public.assessment_sessions s where s.person_id = (select a.person_id from public.accounts a where a.auth_user_id = '${murid}'::uuid) and s.assessment_assignment_id = '${aa}' order by s.created_at desc limit 1`);
 sql(`do $$ declare v_sys uuid; v_hod uuid; v_ayah uuid; begin
   select a.auth_user_id into v_sys from public.accounts a join public.role_assignments r on r.person_id = a.person_id where r.role = 'SYSTEM_ADMIN' and r.revoked_at is null limit 1;
   select a.person_id into v_hod from public.accounts a join auth.users u on u.id = a.auth_user_id where lower(u.email) = 'alpha-hod@synthetic.pintar.test';
