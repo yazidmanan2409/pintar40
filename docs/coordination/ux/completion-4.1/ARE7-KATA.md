@@ -53,7 +53,7 @@ Its own section in the admin's one review queue, working for the owner school's 
 | Key | ID | EN |
 |---|---|---|
 | `mengajar.kunci.lapor.galat.batas_harian` | Anda sudah mencapai batas laporan kunci untuk hari ini. Coba lagi besok. | You have reached today's limit of key reports. Try again tomorrow. |
-| `mengajar.kunci.lapor.status.label.menunggu` | Menunggu keputusan | Waiting for a decision |
+| `mengajar.kunci.lapor.status.label.menunggu` | Belum diputuskan | Not decided yet |
 | `mengajar.kunci.lapor.status.label.diusulkan` | Perbaikan diusulkan | Correction proposed |
 | `mengajar.kunci.lapor.status.label.ditutup` | Kunci tidak diubah | Key not changed |
 | `mengajar.kunci.lapor.status.menunggu_pemilik` | Laporan ini sudah sampai ke pemilik materi. Belum ada keputusan. | This report has reached the material's owner. No decision yet. |
@@ -87,3 +87,7 @@ States are OPEN, PROPOSED, DISMISSED only (SEEN removed, not worded). Dismissal 
 | `mengajar.kunci.lapor.arti.diterima` | Pemilik materi yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain. | The material's owner decides. Reporting does not change this question's key, and you do not propose another one. |
 
 **Head of department:** no new word. Checked each teacher-form key for a HoD: the form, `kirim`, `terkirim`, `menunggu`, the states and the outcomes name no role; `tidak_berwenang` names Guru and Kepala departemen. ONE key read wrong for a received-material reporter, HoD or teacher: `…lapor.arti` says the school administrator decides, which is false when the material is received. Hence `…lapor.arti.diterima`: the build draws `arti` for own material and `arti.diterima` for received. `alat/are7-harapan.json`: 36 keys (22 + 14), BELUM 36 on main.
+
+## Fix (12 Dec): INTERNAL_WORDS
+
+`mengajar.kunci.lapor.status.label.menunggu` said «Menunggu keputusan»; «Menunggu» is in `INTERNAL_WORDS` and `mengajar.*` is an educator surface, so `t()` would throw. Now ID «Belum diputuskan», EN «Not decided yet». I checked all 21 non-staff-only keys of `are7-harapan.json` against the whole `INTERNAL_WORDS` list (case-sensitive, as the guard does): no other hit. The 15 `studio.*` keys are exempt by prefix. **From now on every words check of mine includes this guard.**
