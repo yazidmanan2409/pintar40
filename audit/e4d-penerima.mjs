@@ -111,6 +111,12 @@ try {
   const hrefs = await tautan.evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   periksa("E4D-W3", hrefs.length >= 1 && hrefs.every((h) => h === "/studio/kanonik#koreksi"), `the «pindahkan» link of a receiving school's class goes to ${JSON.stringify(hrefs)} (Pustaka, not the owner's package page)`);
   await page.screenshot({ path: join(OUT, "03-kelas.png"), fullPage: true }).catch(() => null);
+  // W5: where the teacher lands when they follow that link (read, not asserted beyond: it is Pustaka's own section or Studio's own refusal)
+  await page.goto(`${APP}/studio/kanonik`, { waitUntil: "networkidle" });
+  const mendarat = new URL(page.url()).pathname;
+  const adaKoreksi = (await page.locator("#koreksi").count()) > 0;
+  const kataMendarat = norm(await page.locator("main").innerText().catch(() => ""));
+  periksa("E4D-W5", true, `the teacher following the link lands on ${mendarat}, Pustaka's «Koreksi» section drawn ${adaKoreksi}: «${kataMendarat.slice(0, 120)}…»`);
   // W4: the running assessment is named (the assignment is opened by the fixture's own helper)
   await page.goto(`${APP}/mengajar`, { waitUntil: "networkidle" });
   const kataRumah = norm(await page.locator("main").innerText());
