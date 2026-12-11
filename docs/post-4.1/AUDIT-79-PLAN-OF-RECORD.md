@@ -3134,3 +3134,22 @@ Owner direction (11 Dec):
 - Main ci 48770621891 on 46fc86e2: success, attempt 1, 19/19, selftest 1756/0 (11:48:43Z).
 - Sharon S8 at 11:56Z. Main is unmoved at 46fc86e2.
 - Remaining in AR-E: E6 (test-only; frozen sha = bc4eb079 plus a plain merge of main after E5) closes this evening. E7 starts tomorrow morning, then E6b, then W1.
+
+### 11 Dec 14:10Z: E6 CLOSED; day close
+
+- **E6 FROZEN at 76a9efd2:** bc4eb079 plus plain merges of E5's 4647d18b and main 46fc86e2. Its tree c859a465 equals the preflighted tree. Preflight on d6597827: PASS, 1756/0, plants and redcase.
+  - Changed files: selftest/e6-db.test.ts +116, selftest/manifest.json +5, selftest/static.test.ts +2. Nothing else.
+- **ci 48783610530:** success 19/19, selftest 1757/0. E6-C01 PASS in CI's own log: unplanted green 5/5; school plant red 5/5 naming the revoke_role race; platform plant red 5/5 naming the platform; restored exactly each time.
+- **Journeys 48784270249** (dispatched once): success, RELEASE_SHA 76a9efd2 in both job logs.
+- **Sharon FINAL at 13:29Z** (record E6-REVIEW-76a9efd2.md). The manifest's proves match her ruling.
+- **Merged at 13:29:52Z:** sha-pinned, merge commit 701b7b8d96d7b55d8e047518564b1d317511e20e, parents 46fc86e2 + 76a9efd2, merged=true.
+- **Staging:** unchanged, 334 applied, latest 20270131170000. Test-only, so no S8 is owed.
+- **Main ci 48792587645:** success, attempt 1, 19/19, 1757/0 (14:08:33Z).
+- **Today closed (11 Dec):** E4b1, E4b4, E4d, E5, E6. AR-E is at 14 of 16 units; E7 and E6b remain.
+- **Restart point (12 Dec, morning):**
+  1. E7. Its words are on lane-daisy at 38c12ec6. Sharon's rulings are E7-REPORT-NOTE-AND-PAGE-RULING.md plus Addendum 1, and the E7 checklist. Same pattern as E5: a build-ready summary to Sharon before preflight, staging BEFORE if it has a migration, one journeys run, one message per reviewer per frozen sha.
+  2. E6b (test-only), with these two plants:
+     - F-2: minta_akun's kunci_admin_sekolah removal plant, on two real connections.
+     - F-1: two third-party actors end the two administrators at once, red first with both school locks out, for akhiri_tugas_staf and ubah_peran each.
+  3. Then W1 (F/G/H).
+  - Main is at 701b7b8d.
