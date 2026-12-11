@@ -1,0 +1,50 @@
+{
+  "perjalanan": "ar-e4d-kontrol",
+  "nama": "AR-E E4d control · the owner school's admin on its own class's Ulang page",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dasar (sintetis)"
+  ],
+  "mulai": "2026-12-11T06:38:34.888Z",
+  "langkah": [
+    {
+      "id": "E4DK-admin-pemilik",
+      "judul": "admin-pemilik opens Ulang for its own class",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4dk-ulang-admin-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/5ed880ba-4e5a-4ac0-ba6f-6b4df1d7ad0a/ulang",
+        "ulang": "refusal",
+        "words_halaman": "PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Mengajar Masuk sebagai Yohana Simatupang Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/5ed880ba-4e5a-4ac0-ba6f-6b4df1d7ad0a/ulang",
+      "ms": 4969
+    },
+    {
+      "id": "E4DK-guru-pemilik",
+      "judul": "guru-pemilik opens Ulang for its own class",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-e4dk-ulang-guru-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/5ed880ba-4e5a-4ac0-ba6f-6b4df1d7ad0a/ulang",
+        "ulang": "page",
+        "words_halaman": "← Lihat bukti SMP Sintetis Cendekia / 8A / TA 2026/2027 PERSAMAAN LINEAR SATU VARIABEL Minta membaca lagi Pilih murid yang perlu bantuan dan pelajaran yang perlu mereka baca lagi. Mereka akan menemukan permintaan ini di beranda mereka. target 60% Murid Galih Pratama belum menyelesaikan Uji Penguasaan Hana Wirawan belum menyelesaikan Uji Penguasaan Intan Permatasari belum menyelesaikan Uji Penguasaan Joko Susilo belum menyelesaikan Uji Penguasaan Rizky Ramadhan belum menyelesaikan Uji Penguasaan Wulan Sari belum menyelesaikan Uji Penguasaan Pelajaran untuk dibaca lagi Kalimat Terbuka dan Persamaan Menyelesaikan Persamaan Persamaan dalam Soal Cerita Hasil murid tidak berubah, dan tidak ada tes baru. Minta membaca lagi PERMINTAAN YANG SUDAH DIKIRIM Belum ada permintaan untuk bab ini. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/5ed880ba-4e5a-4ac0-ba6f-6b4df1d7ad0a/ulang",
+      "ms": 5538
+    }
+  ],
+  "selesai": "2026-12-11T06:38:45.396Z",
+  "sampai_akhir": true
+}

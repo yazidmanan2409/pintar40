@@ -1,0 +1,424 @@
+{
+  "perjalanan": "ar-e4d",
+  "nama": "AR-E E4d · what a receiving school's teacher sees of distributed content",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah + SMP + kelas sendiri (sintetis)"
+  ],
+  "mulai": "2026-12-11T06:43:48.479Z",
+  "langkah": [
+    {
+      "id": "E4D-1-penerima",
+      "judul": "Uji Cepat: the chapter picker of the penerima's teacher",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e4d-uji-cepat-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "pilihan_bab": [],
+        "soal_terdaftar": 0,
+        "words_halaman": "← 8A SMP Sintetis Rajawali / 8A / TA 2026/2027 ATUR TINJAU SEDIAKAN UJI CEPAT · 8A Uji Cepat Beberapa soal untuk mengecek pemahaman hari ini. Hasilnya dinilai seperti asesmen lain dan menjadi bagian dari bukti pembelajaran kelas ini. Belum ada bab yang disediakan untuk kelas ini, jadi belum ada soal yang bisa diambil. Bab muncul di sini bila sudah disediakan untuk kelas ini di «Siapkan» dan isinya masih tersedia bagi sekolah Anda. Jika bab yang tadinya ada tidak muncul lagi, tanyakan kepada admin sekolah Anda. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/d5b8782b-65cb-4def-bdb1-e0b9bcbcda75/uji-cepat",
+      "ms": 5500
+    },
+    {
+      "id": "E4D-1-pemilik",
+      "judul": "Uji Cepat: the chapter picker of the pemilik's teacher",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-e4d-uji-cepat-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "pilihan_bab": [
+          "Persamaan Linear Satu Variabel",
+          "Statistika Dasar"
+        ],
+        "soal_terdaftar": 12,
+        "words_halaman": "← 8A SMP Sintetis Cendekia / 8A / TA 2026/2027 ATUR TINJAU SEDIAKAN UJI CEPAT · 8A Uji Cepat Beberapa soal untuk mengecek pemahaman hari ini. Hasilnya dinilai seperti asesmen lain dan menjadi bagian dari bukti pembelajaran kelas ini. BAB Persamaan Linear Satu Variabel Statistika Dasar Soal diambil dari terbitan yang sudah diterbitkan sekolah untuk bab ini. Tampilkan soal bab ini PILIH SOAL Centang soal yang ingin diberikan. Semua murid mendapat soal yang sama, dengan urutan yang diacak untuk masing-masing. Latihan: manakah yang merupakan kalimat terbuka? A. 7 + 2 = 9 B. n + 2 = 9 C. 7 + 2 = 10 D. 9 = 9 Pelajaran 1 · Mengenali persamaan linear satu variabel. · Mudah Manakah yang merupakan persamaan linear satu variabel? A. x + 4 = 9 B. x² = 16 C. x + y = 5 D. 3 + 4 = 7 Pelajaran 1 · Mengenali persamaan linear satu variabel. · Mudah · Juga di Pemetaan Awal Pada persamaan 3x − 2 = 10, manakah variabelnya? A. 3 B. x C. 10 D. −2 Pelajaran 1 · Mengenali persamaan linear satu variabel. · Mudah · Juga di Uji Penguasaan Pilih SEMUA yang merupakan persamaan linear satu variabel. A. 2p + 1 = 9 B. y − 4 = 0 C. a² + 1 = 5 D. m + n = 8 Pelajaran 1 · Mengenali persamaan linear satu variabel. · Sedang · Juga di Uji Penguasaan Berapakah x jika x + 5 = 12? A. 17 B. 7 C. 5 D. 12 Pelajaran 2 · Menyelesaikan persamaan linear satu variabel. · Mudah · Juga di Pemetaan Awal Pilih SEMUA langkah yang benar untuk menyelesaikan 4x − 8 = 12. A. Tambahkan 8 pada kedua ruas: 4x = 20 B. Bagi kedua ruas deng"
+      },
+      "tab": 0,
+      "url": "/mengajar/0af5040f-1408-4c0f-91c5-c681cda6c3c8/uji-cepat",
+      "ms": 8561
+    },
+    {
+      "id": "E4D-2-penerima",
+      "judul": "Ulang: the penerima's teacher opens it",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e4d-ulang-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/d5b8782b-65cb-4def-bdb1-e0b9bcbcda75/ulang?penugasan=764f574d-0439-462f-b2c1-81194118afef",
+        "words_halaman": "PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Lihat bukti Masuk sebagai Lina Marlina Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/d5b8782b-65cb-4def-bdb1-e0b9bcbcda75/ulang",
+      "ms": 5052
+    },
+    {
+      "id": "E4D-2-kaprodi-penerima",
+      "judul": "Ulang: the kaprodi-penerima's teacher opens it",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e4d-ulang-kaprodi-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/d5b8782b-65cb-4def-bdb1-e0b9bcbcda75/ulang?penugasan=764f574d-0439-462f-b2c1-81194118afef",
+        "words_halaman": "PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Lihat bukti Masuk sebagai Yusuf Maulana Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/d5b8782b-65cb-4def-bdb1-e0b9bcbcda75/ulang",
+      "ms": 4586
+    },
+    {
+      "id": "E4D-2-admin-penerima",
+      "judul": "Ulang: the admin-penerima's teacher opens it",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-e4d-ulang-admin-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/d5b8782b-65cb-4def-bdb1-e0b9bcbcda75/ulang?penugasan=764f574d-0439-462f-b2c1-81194118afef",
+        "words_halaman": "PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Mengajar Masuk sebagai Rudi Hartanto Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/d5b8782b-65cb-4def-bdb1-e0b9bcbcda75/ulang",
+      "ms": 5555
+    },
+    {
+      "id": "E4D-2-pemilik",
+      "judul": "Ulang: the pemilik's teacher opens it",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-e4d-ulang-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/0af5040f-1408-4c0f-91c5-c681cda6c3c8/ulang?penugasan=471665c8-5e1a-408f-9a35-bafd6f636cb1",
+        "words_halaman": "← Lihat bukti SMP Sintetis Cendekia / 8A / TA 2026/2027 PERSAMAAN LINEAR SATU VARIABEL Minta membaca lagi Pilih murid yang perlu bantuan dan pelajaran yang perlu mereka baca lagi. Mereka akan menemukan permintaan ini di beranda mereka. target 60% Murid Galih Pratama belum menyelesaikan Uji Penguasaan Hana Wirawan belum menyelesaikan Uji Penguasaan Intan Permatasari belum menyelesaikan Uji Penguasaan Joko Susilo belum menyelesaikan Uji Penguasaan Rizky Ramadhan belum menyelesaikan Uji Penguasaan Wulan Sari belum menyelesaikan Uji Penguasaan Pelajaran untuk dibaca lagi Kalimat Terbuka dan Persamaan Menyelesaikan Persamaan Persamaan dalam Soal Cerita Hasil murid tidak berubah, dan tidak ada tes baru. Minta membaca lagi PERMINTAAN YANG SUDAH DIKIRIM Belum ada permintaan untuk bab ini. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/0af5040f-1408-4c0f-91c5-c681cda6c3c8/ulang",
+      "ms": 5305
+    },
+    {
+      "id": "E4D-2-tidak-guru-sekolah-lain",
+      "judul": "Ulang: guru-sekolah-lain gets the refusal as before",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-e4d-ulang-guru-sekolah-lain"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/d5b8782b-65cb-4def-bdb1-e0b9bcbcda75/ulang?penugasan=764f574d-0439-462f-b2c1-81194118afef",
+        "words_halaman": "PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Mengajar Masuk sebagai Joko Susilo Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/d5b8782b-65cb-4def-bdb1-e0b9bcbcda75/ulang",
+      "ms": 5271
+    },
+    {
+      "id": "E4D-2-tidak-murid",
+      "judul": "Ulang: murid gets the refusal as before",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-e4d-ulang-murid"
+      ],
+      "amatan": [],
+      "data": {
+        "url_akhir": "/mengajar/d5b8782b-65cb-4def-bdb1-e0b9bcbcda75/ulang?penugasan=764f574d-0439-462f-b2c1-81194118afef",
+        "words_halaman": "PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Mengajar Akun saya Bukan akun Anda? Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar/d5b8782b-65cb-4def-bdb1-e0b9bcbcda75/ulang",
+      "ms": 5115
+    },
+    {
+      "id": "E4D-3-penerima",
+      "judul": "the receiving teacher's class page: the move link goes to Pustaka",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-e4d-kelas-penerima",
+        "10-e4d-kelas-penerima-mendarat"
+      ],
+      "amatan": [],
+      "data": {
+        "tautan_koreksi": [
+          "/studio/paket/7ec09e2a-81a1-4c82-aaad-2ad57cc252ac#koreksi"
+        ],
+        "mendarat": {
+          "mendarat": "/studio/paket/7ec09e2a-81a1-4c82-aaad-2ad57cc252ac",
+          "refusal": true,
+          "ada_bagian": 0,
+          "form_kelas": 0
+        }
+      },
+      "tab": 0,
+      "url": "/studio/paket/7ec09e2a-81a1-4c82-aaad-2ad57cc252ac",
+      "ms": 7051
+    },
+    {
+      "id": "E4D-3-kaprodi-penerima",
+      "judul": "the kaprodi-penerima's class page: the move link, if drawn, goes to Pustaka",
+      "hasil": "SAMPAI",
+      "layar": [
+        "11-e4d-kelas-kaprodi-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "tautan_koreksi": [
+          "/studio/paket/7ec09e2a-81a1-4c82-aaad-2ad57cc252ac#koreksi"
+        ],
+        "mendarat": {
+          "mendarat": "/studio/paket/7ec09e2a-81a1-4c82-aaad-2ad57cc252ac",
+          "refusal": true,
+          "ada_bagian": 0
+        }
+      },
+      "tab": 0,
+      "url": "/studio/paket/7ec09e2a-81a1-4c82-aaad-2ad57cc252ac",
+      "ms": 6234
+    },
+    {
+      "id": "E4D-3-admin-penerima",
+      "judul": "the admin-penerima's class page: the move link, if drawn, goes to Pustaka",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-e4d-kelas-admin-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "tautan_koreksi": []
+      },
+      "tab": 0,
+      "url": "/mengajar/d5b8782b-65cb-4def-bdb1-e0b9bcbcda75",
+      "ms": 5152
+    },
+    {
+      "id": "E4D-3-pemilik",
+      "judul": "the owner school's teacher's class page: the move link goes to the package page",
+      "hasil": "SAMPAI",
+      "layar": [
+        "13-e4d-kelas-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "tautan_koreksi": [
+          "/studio/paket/7f9e703e-8ed4-4f6a-9bab-09ed3538918c#koreksi"
+        ]
+      },
+      "tab": 0,
+      "url": "/mengajar/20163a47-3702-4515-8355-9f936cbe0c50",
+      "ms": 5709
+    },
+    {
+      "id": "E4D-4",
+      "judul": "the admin of the receiving school types owner addresses: the refusal page, never an empty-looking owner page",
+      "hasil": "SAMPAI",
+      "layar": [
+        "14-e4d-pemilik-paket-pemilik",
+        "15-e4d-pemilik-pratinjau-tanpa-kanonik",
+        "16-e4d-pemilik-paket-pemilik-koreksi"
+      ],
+      "amatan": [],
+      "data": {
+        "words_paket-pemilik": "PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Studio Masuk sebagai Rudi Hartanto Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "words_pratinjau-tanpa-kanonik": "Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Aturan Asesmen Bank Soal Tinjauan Integritas Belum ada paket di sini.",
+        "words_paket-pemilik-koreksi": "PINTAR Halaman ini belum tersedia untuk akun Anda. Jika ini keliru, tanyakan kepada yang mengurus PINTAR di sekolah Anda. Studio Masuk sebagai Rudi Hartanto Keluar Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "hasil": {
+          "paket-pemilik": {
+            "url": "/studio/paket/477e6a63-ce39-41bb-ba26-b99e2c0da789",
+            "refusal": true,
+            "kosong_pemilik": false
+          },
+          "pratinjau-tanpa-kanonik": {
+            "url": "/studio/pratinjau/2b5862b9-670c-488c-8003-b9d7c42f341d",
+            "refusal": false,
+            "kosong_pemilik": true
+          },
+          "paket-pemilik-koreksi": {
+            "url": "/studio/paket/477e6a63-ce39-41bb-ba26-b99e2c0da789",
+            "refusal": true,
+            "kosong_pemilik": false
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/studio/paket/477e6a63-ce39-41bb-ba26-b99e2c0da789",
+      "ms": 8623
+    },
+    {
+      "id": "E4D-7-penerima",
+      "judul": "the Mengajar home's running list for the penerima's teacher",
+      "hasil": "SAMPAI",
+      "layar": [
+        "17-e4d-berjalan-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "berjalan": {
+          "ada": true,
+          "baris": [
+            "· 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 1/1 mengumpulkan Berjalan",
+            "· 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 1/1 mengumpulkan Berjalan",
+            "· 8C dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 0/0 mengumpulkan Berjalan",
+            "· 8C dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 0/0 mengumpulkan Berjalan"
+          ],
+          "kosong": false
+        }
+      },
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 5129
+    },
+    {
+      "id": "E4D-7-pemilik",
+      "judul": "the Mengajar home's running list for the pemilik's teacher",
+      "hasil": "SAMPAI",
+      "layar": [
+        "18-e4d-berjalan-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "berjalan": {
+          "ada": true,
+          "baris": [
+            "Pemetaan Awal — Persamaan Linear Satu Variabel · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 2/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid Berjalan",
+            "Uji Penguasaan — Persamaan Linear Satu Variabel · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan",
+            "Pemetaan Awal — Statistika Dasar · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan",
+            "Uji Penguasaan — Statistika Dasar · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan"
+          ],
+          "kosong": false
+        }
+      },
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 5318
+    },
+    {
+      "id": "E4D-6a",
+      "judul": "a teacher of two schools, both distributions active: each home suggests only what its school holds",
+      "hasil": "SAMPAI",
+      "layar": [
+        "19-e4d-dua-guru-merpati"
+      ],
+      "amatan": [],
+      "data": {
+        "smp": {
+          "pasangan": [
+            "Saya mengajar · SMP Sintetis Cendekia",
+            "Saya mengajar · SMP Sintetis Merpati"
+          ],
+          "dipilih": true,
+          "menyarankan_R2": false,
+          "menyarankan_bab2": false,
+          "nama_pemilik": false
+        },
+        "merpati": {
+          "pasangan": [
+            "Saya mengajar · SMP Sintetis Cendekia",
+            "Saya mengajar · SMP Sintetis Merpati"
+          ],
+          "dipilih": true,
+          "menyarankan_sesuatu": false,
+          "menyarankan_R2": false,
+          "menyarankan_bab2": false,
+          "nama_pemilik": false
+        },
+        "words_smp": "SMP Sintetis Cendekia / TA 2026/2027 JUMAT, 11 DES 2026 Selamat siang, Guru Dua Sekolah Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. Tidak ada yang menunggu keputusan Anda. KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8A Matematika 6 murid Siapkan materi berikutnya untuk kelas ini SEDANG BERJALAN Pemetaan Awal — Persamaan Linear Satu Variabel · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 2/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid Berjalan Uji Penguasaan — Persamaan Linear Satu Variabel · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan Pemetaan Awal — Statistika Dasar · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 ",
+        "words_merpati": "SMP Sintetis Merpati / TA 2026/2027 JUMAT, 11 DES 2026 Selamat siang, Guru Dua Sekolah Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. Tidak ada yang menunggu keputusan Anda. KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8C Matematika 0 murid Siapkan materi berikutnya untuk kelas ini SEDANG BERJALAN · 8C dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 0/0 mengumpulkan Berjalan · 8C dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 0/0 mengumpulkan Berjalan Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 16981
+    },
+    {
+      "id": "E4D-5",
+      "judul": "the one thing on the Mengajar home of a school with its own chapters that receives a canonical one",
+      "hasil": "SAMPAI",
+      "layar": [
+        "20-e4d-satu-hal-aktif",
+        "21-e4d-satu-hal-ditarik"
+      ],
+      "amatan": [],
+      "data": {
+        "aktif": {
+          "distribusi_aktif": "1",
+          "disarankan": false,
+          "tautan": []
+        },
+        "words_aktif": "SMP Sintetis Cendekia / TA 2026/2027 JUMAT, 11 DES 2026 Selamat siang, Ayu Lestari Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. Tidak ada yang menunggu keputusan Anda. Layak dikerjakan lebih dulu Materi yang diterbitkan sekolah belum disediakan untuk 8C Siapkan materi Lihat 8C KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8A Matematika 6 murid Siapkan materi berikutnya untuk kelas ini 8C Matematika 4 murid Siapkan materi berikutnya untuk kelas ini SEDANG BERJALAN Pemetaan Awal — Persamaan Linear Satu Variabel · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 2/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid Berjalan Uji Penguasaan — Persamaan Linear Satu Variabel · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan Pemetaan Awal — Statistika Dasar · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan Uji Penguasaan —",
+        "ditarik": {
+          "disarankan": false,
+          "nama_pemilik": false,
+          "judul": false
+        },
+        "words_ditarik": "SMP Sintetis Cendekia / TA 2026/2027 JUMAT, 11 DES 2026 Selamat siang, Ayu Lestari Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. Tidak ada yang menunggu keputusan Anda. Layak dikerjakan lebih dulu Materi yang diterbitkan sekolah belum disediakan untuk 8C Siapkan materi Lihat 8C KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8A Matematika 6 murid 8C Matematika 4 murid Siapkan materi berikutnya untuk kelas ini SEDANG BERJALAN Pemetaan Awal — Persamaan Linear Satu Variabel · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 2/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid Berjalan Uji Penguasaan — Persamaan Linear Satu Variabel · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan Pemetaan Awal — Statistika Dasar · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan Uji Penguasaan — Statistika Dasar · 8A dibuka Kamis, 10 De"
+      },
+      "tab": 0,
+      "url": "/mengajar",
+      "ms": 8293
+    },
+    {
+      "id": "E4D-6b",
+      "judul": "a teacher of two schools after the SMP's distribution was withdrawn: the SMP home suggests nothing; Merpati's still does; others get none",
+      "hasil": "SAMPAI",
+      "layar": [
+        "22-e4d-dua-guru-smp",
+        "23-e4d-dua-guru-merpati"
+      ],
+      "amatan": [],
+      "data": {
+        "words_smp": "SMP Sintetis Cendekia / TA 2026/2027 JUMAT, 11 DES 2026 Selamat siang, Guru Dua Sekolah Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. Tidak ada yang menunggu keputusan Anda. KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8A Matematika 6 murid SEDANG BERJALAN Pemetaan Awal — Persamaan Linear Satu Variabel · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 2/6 mengumpulkan Lihat murid yang belum mengumpulkan — 4 murid Berjalan Uji Penguasaan — Persamaan Linear Satu Variabel · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan Pemetaan Awal — Statistika Dasar · 8A dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 1/6 mengumpulkan Lihat murid yang belum mengumpulkan — 5 murid Berjalan Uji Penguasaan — Statistika",
+        "words_merpati": "SMP Sintetis Merpati / TA 2026/2027 JUMAT, 11 DES 2026 Selamat siang, Guru Dua Sekolah Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda. Tidak ada yang menunggu keputusan Anda. KELAS DALAM LINGKUP MENGAJAR ANDA Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda. 8C Matematika 0 murid Siapkan materi berikutnya untuk kelas ini SEDANG BERJALAN · 8C dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 0/0 mengumpulkan Berjalan · 8C dibuka Kamis, 10 Des 2026 jadwal ditutup Rabu, 9 Jun 2027 0/0 mengumpulkan Berjalan Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "hasil": {
+          "smp": {
+            "pasangan": [
+              "Saya mengajar · SMP Sintetis Cendekia",
+              "Saya mengajar · SMP Sintetis Merpati"
+            ],
+            "dipilih": true,
+            "disarankan": false,
+            "nama_pemilik": false
+          },
+          "merpati_dicatat": {
+            "pasangan": [
+              "Saya mengajar · SMP Sintetis Cendekia",
+              "Saya mengajar · SMP Sintetis Merpati"
+            ],
+            "dipilih": true,
+            "disarankan": false,
+            "nama_pemilik": false
+          },
+          "guru_sekolah_lain_dicatat": {
+            "disarankan": false,
+            "nama_pemilik": false
+          },
+          "murid": {
+            "url": "/mengajar",
+            "disarankan": false
+          },
+          "tanpa_masuk": {
+            "url": "/masuk",
+            "disarankan": false
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/masuk",
+      "ms": 30423
+    }
+  ],
+  "selesai": "2026-12-11T06:46:12.421Z",
+  "sampai_akhir": true
+}
