@@ -8,7 +8,8 @@
 //               (w14.guru, class 9A) it goes to /studio/paket/<course>#koreksi
 //   E4D-4       from a received release into an owner screen: the admin's typed owner addresses (/studio/paket/<owner course>, /studio/pratinjau/<lesson> without ?kanonik=1)
 //               land on the refusal page, never on an empty-looking owner page («Belum ada paket di sini.»); the words are recorded (words_refusal) for Daisy
-//   E4D-6      a teacher of TWO schools (dua.guru: SMP 8B and Merpati 8D): the SMP's home, its distribution withdrawn, suggests nothing of what Merpati still holds; the other school's teacher, a learner and a signed-out visitor get none; no owner name
+//   E4D-6a/6b  a teacher of TWO schools (dua.guru: SMP 8A, which holds its own chapter, and Merpati 8C): with both distributions ACTIVE the SMP home suggests the corrected chapter and never the second chapter that only Merpati holds, Merpati's home suggests what Merpati holds; with the SMP's withdrawn the SMP home suggests nothing and Merpati's still does; the other school's teacher, a learner and a signed-out visitor get none; no owner name anywhere
+//   E4D-7      the home's running list (#berjalan) shows the class's running assessment with a title, for the receiving teacher and the owner's (control)
 //   E4D-5-<p>   «the one thing» on the Mengajar home of a school with its own chapters that receives a canonical one (w10.guru, SMP): with an ACTIVE distribution the received
 //               chapter is suggested (the existing words, the link to Siapkan ?terbitan=); LAST, data-changing: the distribution withdrawn, it is not suggested and no owner
 //               school is named
@@ -37,7 +38,7 @@ const sql = (q) => execFileSync("psql", [process.env.SUPABASE_DB_URL, "-X", "-qA
 let D;
 let merahSemua = 0;
 for (const lebar of LEBAR) {
-  muat("dua-sekolah", "jeda", "dua-sekolah-koreksi", "dua-sekolah-kelas-c", "dua-sekolah-kelas-d", "smp-terima-kanon", "guru-dua-sekolah", "kelas-sendiri-koreksi");
+  muat("dua-sekolah", "jeda", "dua-sekolah-koreksi", "dua-sekolah-kelas-c", "dua-sekolah-kelas-d", "smp-terima-kanon", "bab-kanon-kedua", "guru-dua-sekolah", "kelas-sendiri-koreksi");
   D = dunia();
   const J = (k) => (typeof D[k] === "string" && D[k].startsWith("{") ? JSON.parse(D[k]) : D[k]);
   const id = (k) => String(D[k]).replace(/"/g, "");
@@ -70,8 +71,15 @@ for (const lebar of LEBAR) {
       await buka(p, `/mengajar/${kelas}/uji-cepat`);
       if (TANAM.has("hapus")) await j.page.evaluate(() => { document.querySelectorAll("#pin-bab option").forEach((o) => o.remove()); });
       const s = await lihat();
-      data("pilihan_bab", s.opsi); data("words_halaman", s.teks.slice(0, 1500)); await foto(`e4d-uji-cepat-${nama}`);
-      P.nyatakan(`E4D-1-${nama}`, "/mengajar/{kelas}/uji-cepat", s.opsi.some((o) => o.includes(judul)) && (nama === "pemilik" || !s.teks.includes(NAMA_PEMILIK)), { pilihan_bab: s.opsi, nama_pemilik_di_halaman: s.teks.includes(NAMA_PEMILIK) });
+      // the chapter is chosen and its questions are asked for: they must be listed (Sharon: «Uji Cepat»)
+      let soal = 0;
+      const pil = j.page.locator("#pin-bab");
+      if (!TANAM.has("hapus") && await pil.count()) {
+        const nilai = await pil.evaluate((e, jd) => [...e.options].find((o) => o.textContent.includes(jd))?.value ?? null, judul);
+        if (nilai) { await pil.selectOption(nilai); await j.page.getByRole("button", { name: /^Tampilkan soal bab ini|^Show this chapter's questions/ }).first().click().catch(() => {}); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1500); soal = await j.page.locator("input[type=checkbox][name=butir]").count(); }
+      }
+      data("pilihan_bab", s.opsi); data("soal_terdaftar", soal); data("words_halaman", s.teks.slice(0, 1500)); await foto(`e4d-uji-cepat-${nama}`);
+      P.nyatakan(`E4D-1-${nama}`, "/mengajar/{kelas}/uji-cepat", s.opsi.some((o) => o.includes(judul)) && soal > 0 && (nama === "pemilik" || !s.teks.includes(NAMA_PEMILIK)), { pilihan_bab: s.opsi, soal_terdaftar: soal, nama_pemilik_di_halaman: s.teks.includes(NAMA_PEMILIK) });
     });
   }
   // E4D-2 Ulang
@@ -99,8 +107,8 @@ for (const lebar of LEBAR) {
     const s = await lihat(); const l = s.tautan.filter((h) => h && h.includes("#koreksi"));
     data("tautan_koreksi", l); await foto("e4d-kelas-penerima");
     let hasil = { mendarat: null, refusal: null };
-    if (l[0]) { await buka(null, l[0]); const t = await lihat(); hasil = { mendarat: t.url, refusal: REFUSAL.test(t.teks), ada_bagian: await j.page.locator("#koreksi").count() }; data("mendarat", hasil); await foto("e4d-kelas-penerima-mendarat"); }
-    P.nyatakan("E4D-3-penerima", "the class page's move link", l.length >= 1 && l.every((h) => h.startsWith("/studio/kanonik")) && hasil.refusal === false, { tautan_koreksi: l, mendarat: hasil });
+    if (l[0]) { await buka(null, l[0]); const t = await lihat(); hasil = { mendarat: t.url, refusal: REFUSAL.test(t.teks), ada_bagian: await j.page.locator("#koreksi").count(), form_kelas: await j.page.locator(`#koreksi-${TA.learning_assignment}`).count() }; data("mendarat", hasil); await foto("e4d-kelas-penerima-mendarat"); }
+    P.nyatakan("E4D-3-penerima", "the class page's move link", l.length >= 1 && l.every((h) => h.startsWith("/studio/kanonik")) && hasil.refusal === false && hasil.form_kelas === 1, { tautan_koreksi: l, mendarat: hasil });
   });
   for (const [p, nama] of [["ds.a.kaprodi", "kaprodi-penerima"], ["ds.a.admin", "admin-penerima"]]) {
     await j.langkah(`E4D-3-${nama}`, `the ${nama}'s class page: the move link, if drawn, goes to Pustaka`, async ({ foto, data }) => {
@@ -131,6 +139,42 @@ for (const lebar of LEBAR) {
     data("hasil", hasil);
     P.nyatakan("E4D-4", "owner addresses typed as the receiving admin", Object.values(hasil).every((h) => h.refusal && !h.kosong_pemilik), { hasil });
   });
+  // E4D-7 the home's running list (Sharon: «the home running list»): the receiving teacher's #berjalan lists the running assessment of class 8A with its title; the control's too
+  for (const [p, nama, kelasNama] of [["ds.a.guru", "penerima", "8A"], ["w10.guru", "pemilik", "8A"]]) {
+    await j.langkah(`E4D-7-${nama}`, `the Mengajar home's running list for the ${nama}'s teacher`, async ({ foto, data }) => {
+      await buka(p, "/mengajar");
+      const r = await j.page.evaluate(() => { const sek = document.getElementById("berjalan"); return { ada: !!sek, baris: [...(sek?.querySelectorAll("a.pin-row") ?? [])].map((a) => a.innerText.replace(/\s+/g, " ").trim()), kosong: !!sek?.querySelector(".pin-kosong, [data-kosong]") }; });
+      if (TANAM.has("hapus")) r.baris = [];
+      data("berjalan", r); await foto(`e4d-berjalan-${nama}`);
+      P.nyatakan(`E4D-7-${nama}`, "/mengajar #berjalan", r.ada && r.baris.some((b) => b.includes(kelasNama) && b.replace(kelasNama, "").replace(/[·\s]/g, "").length > 3), { berjalan: r });
+    });
+  }
+  // E4D-6a a teacher of TWO schools, both distributions ACTIVE (before the withdrawal below): each school's home suggests only what that school holds
+  const pilihPasangan = async (nama) => {
+    await j.page.goto(`${APP}/`).catch(() => {}); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(800);
+    const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]");
+    const n = await b.count(); const teks = [];
+    for (let i = 0; i < n; i++) teks.push(RAPI(await b.nth(i).innerText()));
+    const i = teks.findIndex((t) => t.includes(nama));
+    if (i >= 0) { await b.nth(i).click(); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1500); }
+    await j.page.goto(`${APP}/mengajar`).catch(() => {}); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1500);
+    return { pasangan: teks, dipilih: i >= 0 };
+  };
+  const RB2 = String(J("ds.bab2").rilis ?? "").replace(/"/g, "");
+  const JUDUL_BAB2 = baca(`select c.title from public.plp_releases r join public.courses c on c.id = r.course_id where r.id = '${RB2}'`);
+  const tautanRilis = (s, rid) => s.tautan.some((h) => h && h.includes(`terbitan=${rid}`));
+  await j.langkah("E4D-6a", "a teacher of two schools, both distributions active: each home suggests only what its school holds", async ({ foto, data }) => {
+    await keluar(j).catch(() => {}); await masuk(j, "dua.guru");
+    const smp = await pilihPasangan("Cendekia"); const sS = await lihat();
+    await keluar(j).catch(() => {}); await masuk(j, "dua.guru");
+    const mp = await pilihPasangan("Merpati"); const sM = await lihat();
+    const smpHasil = { ...smp, menyarankan_R2: tautanRilis(sS, R2), menyarankan_bab2: tautanRilis(sS, RB2) || sS.teks.includes(JUDUL_BAB2), nama_pemilik: sS.teks.includes(NAMA_PEMILIK) };
+    const mpHasil = { ...mp, menyarankan_sesuatu: tautanRilis(sM, R2) || tautanRilis(sM, RB2), menyarankan_R2: tautanRilis(sM, R2), menyarankan_bab2: tautanRilis(sM, RB2), nama_pemilik: sM.teks.includes(NAMA_PEMILIK) };
+    data("smp", smpHasil); data("merpati", mpHasil); data("words_smp", sS.teks.slice(0, 1000)); data("words_merpati", sM.teks.slice(0, 1000));
+    await foto("e4d-dua-guru-merpati");
+    P.nyatakan("E4D-6a-smp", "the SMP context: only the chapter the SMP holds", smp.dipilih && smpHasil.menyarankan_R2 && !smpHasil.menyarankan_bab2 && !smpHasil.nama_pemilik, { smp: smpHasil });
+    P.nyatakan("E4D-6a-merpati", "the Merpati context: a suggestion of what Merpati holds", mp.dipilih && mpHasil.menyarankan_sesuatu && !mpHasil.nama_pemilik, { merpati: mpHasil });
+  });
   // E4D-5 the one thing (LAST, data-changing)
   await j.langkah("E4D-5", "the one thing on the Mengajar home of a school with its own chapters that receives a canonical one", async ({ foto, data }) => {
     const dst = sql(`select (select count(*) from public.release_distributions where institution_id = '${id("smp.sekolah")}' and plp_release_id = '${R2}' and status = 'ACTIVE')`);
@@ -151,17 +195,7 @@ for (const lebar of LEBAR) {
 
   // E4D-6 the teacher of TWO schools (LAST: after the SMP's distribution was withdrawn above): the home in the SMP context suggests nothing of the chapter distributed to Merpati only;
   // another school's teacher, a learner and a signed-out visitor get no suggestion; no owner name and no date is drawn on any of them
-  await j.langkah("E4D-6", "a teacher of two schools: the SMP's home never suggests what only Merpati holds; others get none", async ({ foto, data }) => {
-    const pilihPasangan = async (nama) => {
-      await j.page.goto(`${APP}/`).catch(() => {}); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(800);
-      const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]");
-      const n = await b.count(); const teks = [];
-      for (let i = 0; i < n; i++) teks.push(RAPI(await b.nth(i).innerText()));
-      const i = teks.findIndex((t) => t.includes(nama));
-      if (i >= 0) { await b.nth(i).click(); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1500); }
-      await j.page.goto(`${APP}/mengajar`).catch(() => {}); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1500);
-      return { pasangan: teks, dipilih: i >= 0 };
-    };
+  await j.langkah("E4D-6b", "a teacher of two schools after the SMP's distribution was withdrawn: the SMP home suggests nothing; Merpati's still does; others get none", async ({ foto, data }) => {
     const sarankan = (s) => s.tautan.some((h) => h && h.includes(`terbitan=${R2}`)) || s.teks.includes(JUDUL_KANON);
     const hasil = {};
     await keluar(j).catch(() => {}); await masuk(j, "dua.guru");
@@ -179,8 +213,9 @@ for (const lebar of LEBAR) {
     await keluar(j).catch(() => {}); await j.page.goto(`${APP}/mengajar`).catch(() => {}); await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(1000);
     const sK = await lihat(); hasil.tanpa_masuk = { url: sK.url, disarankan: sarankan(sK) };
     data("hasil", hasil);
-    P.nyatakan("E4D-6-dua-sekolah", "the SMP context of the teacher of two schools", smp.dipilih && !hasil.smp.disarankan && !hasil.smp.nama_pemilik, { smp: hasil.smp, merpati_dicatat: hasil.merpati_dicatat });
-    P.nyatakan("E4D-6-lain", "others get no suggestion", !hasil.murid.disarankan && !hasil.tanpa_masuk.disarankan && !hasil.guru_sekolah_lain_dicatat.nama_pemilik, { murid: hasil.murid, tanpa_masuk: hasil.tanpa_masuk, guru_sekolah_lain: hasil.guru_sekolah_lain_dicatat });
+    P.nyatakan("E4D-6b-smp", "the SMP context: nothing suggested", smp.dipilih && !hasil.smp.disarankan && !hasil.smp.nama_pemilik, { smp: hasil.smp });
+    P.nyatakan("E4D-6b-merpati", "the Merpati context: still suggested", mp.dipilih && hasil.merpati_dicatat.disarankan && !hasil.merpati_dicatat.nama_pemilik, { merpati: hasil.merpati_dicatat });
+    P.nyatakan("E4D-6b-lain", "others get no suggestion", !hasil.murid.disarankan && !hasil.tanpa_masuk.disarankan && !hasil.guru_sekolah_lain_dicatat.nama_pemilik, { murid: hasil.murid, tanpa_masuk: hasil.tanpa_masuk, guru_sekolah_lain: hasil.guru_sekolah_lain_dicatat });
   });
   await j.selesai();
   merahSemua += P.merah();
