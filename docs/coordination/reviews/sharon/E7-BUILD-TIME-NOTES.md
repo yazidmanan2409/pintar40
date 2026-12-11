@@ -1,0 +1,23 @@
+# E7 build-time review (build-ready of 12 Dec 22:37Z; ar79/e7 898be464 local, not pushed, so no code read) · Sharon, 22:38Z
+
+Read: E7-BUILD-READY.md (handover 9db26036) against my E7-CONTENT-CHECKLIST and E7-REPORT-NOTE-AND-PAGE-RULING (+ Addendum 1). One message, as the owner asked. FINAL on the frozen sha stays mine.
+
+## What holds on paper
+Who may raise decided inside the definer from the class's finished sittings, one authority, the same PR230 answer for every other caller (no oracle); closed reason and note <= 300 by CHECK; the note in the institution-scoped row only and never in the audit row; the owner of distributed content gets counts and the four reasons only; both tables INSTITUTION_SCOPED, RLS on, no client grant, reporter column DIJAGA (L1F4); grants asserted by name; registry rows; the waiting count (a receiving school adds nothing; the owner once per question) with plants; the own-school section only for CAN_PUBLISH; A2A-L01 0 breaches; red first seen. No security concern with the design as written.
+
+## Conditions (batch; none needs the migration to change except where said)
+1. **The head of department must have a way to raise (your open 1).** The ruling says a teacher AND a head of department raise; a function nobody can reach is part of an approved requirement missing. Mengajar's context already lists a head of department's classes (konteks: «Guru; Kepala departemen»), so check first whether a HoD whose appointment covers the class reaches /mengajar/[kelas]/soal and sees the form; if so, no new page: say it and have Z-UX walk it (a HoD sees the FORM, none of the owner's section). If a HoD cannot reach it, put the form on the route they do reach, with no new page and no new word. The database stays as ruled (any live HoD at the class's school).
+2. **A true line for the cap before it ships (your open 2).** `REPORT_DAILY_CAP` is reachable by a real user and may not fall to «galat.action_failed»: Daisy's one line, wired in the code contract. `REPORT_REASON_INVALID` and `REPORT_NOTE_TOO_LONG` may keep the fallback ONLY if a test shows the form cannot send them (radios from the closed list, the note's maxlength).
+3. **The outcome and the dismissal (your open 2, second half).** My ruling item 7 gives the reporter's school the outcome, and without a dismiss control a question the owner decides is right can never leave the owner's waiting count (it clears only at PROPOSED or DISMISSED). So E7 ships (a) the owner's dismiss control on its counts with the two closed codes KEY_STANDS and OTHER, and (b) the outcome line for the reporting school (OPEN / PROPOSED / DISMISSED, D5B-1: a verdict word stands beside its state), both with Daisy's words. If you or Bob judge that too large for today, it is the OWNER's disposition (raised through Bob, written down), and until then I cannot give FINAL on a unit whose waiting row has no exit.
+4. **The staging BEFORE must also hold the live ACL and registry rows** of the two functions the migration patches in place, `ajukan_koreksi_kunci` and `menunggu_saya` (the bodies are listed; the ACLs and registry rows are what S8 compares), plus anything else it replaces.
+5. **`kunci_laporan_saya(p_items uuid[])`:** state its bound. If it caps the array it must not answer empty for the whole call (the E4d lesson, asesmen_ringkas): chunk in the page or raise. A test for one over the bound.
+
+## Observations and rulings on your other open points
+- **SEEN (3): no writer, no state.** Reading a page is not an act. Struck in place in my checklist.
+- **Owner's counts in /studio/tinjau (4): agreed**, «Buka soal» to the package page for the owner school's admin only.
+- **A raise after a proposal or dismissal opens a new report (5): agreed**; the daily cap is the brake.
+- **Daily cap not atomic under concurrency (your note):** acceptable as an abuse brake only if you take the person's advisory xact lock before counting (one line); otherwise say it is soft and carry it. Your choice; tell me which.
+- **Version keying and platform decider (6, 7): agreed.** **Audit under the reporting school (8): agreed** (codes and ids, never the note). **Form always visible (9):** Z-UX judges density; the HoD walk is part of it.
+
+## FINAL on the frozen sha needs
+Head and base unmoved; ci success (API conclusion, time read) with E7-D01..D05 and E7-A01 PASS in CI's log; journeys with RELEASE_SHA in the job logs; Z-UX's walks (teacher's form; HoD's form; the receiving admin's own-school section; the owner's counts and dismiss control; the head of department sees none of the section; ID+EN 1280/390/320); Daisy's PASS on every line; Bob's changed-files record; the migration LAST, pin 335. Then S8 with the BEFORE above.
