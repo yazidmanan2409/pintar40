@@ -354,7 +354,7 @@ export const e7DbTests: SelfTest[] = [
       harap("izin_fungsi", "ok:kunci_laporan_diajukan=falsefalsefalsefalse,kunci_laporan_garis=falsefalsefalsefalse,kunci_laporan_kirim=truefalsefalsefalse,kunci_laporan_masuk=truefalsefalsefalse,"
         + "kunci_laporan_saya=truefalsefalsefalse,kunci_laporan_sekolah=truefalsefalsefalse,kunci_laporan_tolak=truefalsefalsefalse,kunci_pelapor_sekolah=falsefalsefalsefalse,laporan_tolak=falsefalsefalsefalse",
         "grants: the five client functions authenticated alone (no PUBLIC, anon or service_role); the helpers nobody");
-      harap("daftar", "ok:kunci_laporan_kirim:STAFF:ROLE_SET:EDUCATOR,HEAD_OF_DEPARTMENT,kunci_laporan_masuk:STAFF:CAPABILITY:CAN_PUBLISH,kunci_laporan_saya:STAFF:ROLE_SET:EDUCATOR,HEAD_OF_DEPARTMENT,"
+      harap("daftar", "ok:kunci_laporan_kirim:STAFF:SCOPE:EDUCATOR,kunci_laporan_masuk:STAFF:CAPABILITY:CAN_PUBLISH,kunci_laporan_saya:STAFF:SCOPE:EDUCATOR,"
         + "kunci_laporan_sekolah:STAFF:CAPABILITY:CAN_PUBLISH,kunci_laporan_tolak:STAFF:CAPABILITY:CAN_PUBLISH", "the five registry rows");
       harap("argumen", "ok:kunci_laporan_diajukan(p_item uuid, p_correction uuid),kunci_laporan_garis(p_item uuid),kunci_laporan_kirim(p_item uuid, p_sebab text, p_catatan text),kunci_laporan_masuk(),"
         + "kunci_laporan_saya(p_items uuid[]),kunci_laporan_sekolah(),kunci_laporan_tolak(p_item uuid, p_kode text)", "the signatures: no school, no reporter argument");

@@ -326,12 +326,12 @@ end $$;
 insert into public.client_rpc_registry (function_name, exposure, note, authorization_kind, authorization_requirement) values
   ('kunci_laporan_kirim', 'STAFF',
    'E7 (C-8, L-71): a teacher of a class that sat the question in a finished sitting, or a head of department of that school, '
-   || 'reports a wrong key: a closed reason and an optional note (0 to 300). Authorises first (kunci_pelapor_sekolah): the same '
+   || 'reports a wrong key (an EDUCATOR role over the class, or a HEAD_OF_DEPARTMENT role at its school): a closed reason and an optional note (0 to 300). Authorises first (kunci_pelapor_sekolah): the same '
    || 'refusal for every other caller and for a question they did not meet. Proposes no key, changes no key, returns no content. PR230.',
-   'ROLE_SET', 'EDUCATOR,HEAD_OF_DEPARTMENT'),
+   'SCOPE', 'EDUCATOR'),
   ('kunci_laporan_saya', 'STAFF',
    'E7: for the questions a page shows, whether the caller''s school has an open report: only for questions the caller may report.',
-   'ROLE_SET', 'EDUCATOR,HEAD_OF_DEPARTMENT'),
+   'SCOPE', 'EDUCATOR'),
   ('kunci_laporan_sekolah', 'STAFF',
    'E7: the reports of the schools the caller administers (CAN_PUBLISH through a role in the school), as the reporting school: '
    || 'reporter, reason, note. Not through the content tables; the empty answer for everyone else.',
