@@ -110,7 +110,7 @@ export const e5DbTests: SelfTest[] = [
       c.expect(s2 === "PR040" && d2 === "TRANSFER_NOT_EXECUTABLE", `the receiving side gets PR040 / TRANSFER_NOT_EXECUTABLE: ${m.x_penerima}`);
       const mentah = `${s2 ?? ""} ${d2 ?? ""} ${p2 ?? ""} ${h2 ?? ""}`.toLowerCase();
       for (const kata of KATA_PENGIRIM) c.expect(!mentah.includes(kata.toLowerCase()), `the receiver's RAW refusal (code, detail, message, hint) carries the sender's fact «${kata}»: ${m.x_penerima}`);
-      c.expect(m.x_tulis === "AUTHORIZED|0", `nothing is written by either refusal (the transfer stays AUTHORIZED, no enrolment at the receiving school): ${m.x_tulis}`);
+      c.expect(m.x_tulis === "ok:AUTHORIZED|0", `nothing is written by either refusal (the transfer stays AUTHORIZED, no enrolment at the receiving school): ${m.x_tulis}`);
       return c.verdict("the press tells the sending side its true cause as before, and the receiving side PR040 / TRANSFER_NOT_EXECUTABLE whose raw code, detail, message and hint carry none of the sender's facts (source, closed, promotion, left, enrolment, a date, the sender's reason); nothing is written; Admin platform gets the sender's view");
     },
   },
