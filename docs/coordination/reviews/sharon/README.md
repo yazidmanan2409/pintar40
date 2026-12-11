@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-11 03:36Z | E4b1+E4b4 FINAL | FINAL on 01fc3c63 (ci 19/19, journeys, plants red, walk and Daisy carried, BEFORE count 0); S8 after the merge | [E4B1-E4B4-REVIEW-e0f9c738.md](E4B1-E4B4-REVIEW-e0f9c738.md) |
 | 2026-12-11 02:58Z | E4b1+E4b4 re-frozen 01fc3c63 | delta (one test file) read: conditions 1 to 5 met; FINAL waits only on ci and journeys on the exact sha | [E4B1-E4B4-REVIEW-e0f9c738.md](E4B1-E4B4-REVIEW-e0f9c738.md) |
 | 2026-12-11 01:05Z | A2B-SP2 root cause | accepted as cause (E4b4 test left p2 and 3 classes committed); my own review missed that; conditions: snapshot assertion, scoped removal, finally, reproduction both ways | [E4B1-E4B4-REVIEW-e0f9c738.md](E4B1-E4B4-REVIEW-e0f9c738.md) |
 | 2026-12-11 00:55Z | E4b1+E4b4 walk and Daisy on e0f9c738 | Z-UX walk read from git ACCEPTED 21/21; Daisy §2 PASS; both carry only for what the delta leaves untouched | [E4B1-E4B4-REVIEW-e0f9c738.md](E4B1-E4B4-REVIEW-e0f9c738.md) |
