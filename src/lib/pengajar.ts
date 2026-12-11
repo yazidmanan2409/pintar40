@@ -252,6 +252,8 @@ export type Terbitan = {
   pelajaran: number;
   /** D-085 M6: the school's own material, or PINTAR's standard material distributed to the school */
   asal: "SEKOLAH" | "PINTAR";
+  /** E4d: the subject, stage and grade of distributed material, from `distributed_releases` itself: the school cannot read the owner's `courses` row. */
+  kunci?: KunciKursus;
 };
 
 export type Penugasan = {
@@ -391,6 +393,7 @@ export function bisaDikoreksi<K extends { id: string; supersedes_course_id: stri
 type Distribusi = {
   plp_release_id: string; version_label: string; published_at: string | null; course_id: string; course_title: string;
   consuming_institution_id: string; distribution_status: string; supersedes_release_id: string | null;
+  subject?: string | null; stage?: string | null; grade_label?: string | null;
 };
 
 /**
@@ -414,6 +417,7 @@ export function pintarDariDistribusi(dist: readonly Distribusi[], institusi: str
       terbitPada: d.published_at,
       pelajaran: 0,
       asal: "PINTAR" as const,
+      kunci: { subject: d.subject ?? null, stage: d.stage ?? null, grade_label: d.grade_label ?? null },
     }));
 }
 
@@ -443,15 +447,18 @@ export async function riwayatPenugasan(kelas: string): Promise<Map<string, { jen
  */
 export type KeadaanTerbitanKelas = {
   keadaan: "DIGANTIKAN" | "DIHENTIKAN_PENERBIT"; sejak: string | null; penggantiTerbit: string | null; kursusKepala: string | null;
+  /** E4d: where the move is made, decided by the database from who holds the release: the owner's package page, or Pustaka for a school that holds it by distribution. */
+  tempat: "STUDIO" | "PUSTAKA" | null;
 };
 export async function keadaanTerbitanKelas(tugas: readonly Penugasan[]): Promise<Map<string, KeadaanTerbitanKelas>> {
   const c = await db();
   const out = new Map<string, KeadaanTerbitanKelas>();
   await Promise.all(tugas.filter((x) => x.status === "ACTIVE").map(async (x) => {
     const { data, error } = await c.rpc("keadaan_terbitan", { p_learning_assignment: x.id });
-    const k = (error ? null : data) as { keadaan?: string; sejak?: string | null; pengganti_terbit?: string | null; kursus_kepala?: string | null } | null;
+    const k = (error ? null : data) as { keadaan?: string; sejak?: string | null; pengganti_terbit?: string | null; kursus_kepala?: string | null; tempat?: string | null } | null;
     if (k && (k.keadaan === "DIGANTIKAN" || k.keadaan === "DIHENTIKAN_PENERBIT")) {
-      out.set(x.id, { keadaan: k.keadaan, sejak: k.sejak ?? null, penggantiTerbit: k.pengganti_terbit ?? null, kursusKepala: k.kursus_kepala ?? null });
+      out.set(x.id, { keadaan: k.keadaan, sejak: k.sejak ?? null, penggantiTerbit: k.pengganti_terbit ?? null, kursusKepala: k.kursus_kepala ?? null,
+        tempat: k.tempat === "STUDIO" || k.tempat === "PUSTAKA" ? k.tempat : null });
     }
   }));
   return out;
@@ -557,16 +564,23 @@ export async function pratinjauAkhiri(penugasanId: string): Promise<PratinjauAkh
 }
 
 /** The chapters of one course, in curriculum order. */
-export async function bab(courseId: string): Promise<Array<{ id: string; judul: string; urutan: number }>> {
+export async function bab(courseId: string, releaseId?: string): Promise<Array<{ id: string; judul: string; urutan: number }>> {
   const c = await db();
   const { data } = await c
     .from("modules")
     .select("id, title, ordinal")
     .eq("course_id", courseId)
     .order("ordinal", { ascending: true });
-  return rows<{ id: string; title: string; ordinal: number }>(data).map((m) => ({
-    id: m.id, judul: m.title, urutan: m.ordinal,
-  }));
+  const sendiri = rows<{ id: string; title: string; ordinal: number }>(data).map((m) => ({ id: m.id, judul: m.title, urutan: m.ordinal }));
+  if (sendiri.length > 0 || !releaseId) return sendiri;
+  // E4d: distributed content, whose module rows the school cannot read: the chapters come from the existing narrow read of a release's outline
+  // (it authorises first, and answers nothing once the distribution is withdrawn: Uji Cepat is new work)
+  const { data: garis } = await c.rpc("distributed_release_outline", { p_release: releaseId });
+  const lihat = new Set<string>();
+  return rows<{ module_id: string; module_ordinal: number; module_title: string }>(garis)
+    .filter((m) => (lihat.has(m.module_id) ? false : (lihat.add(m.module_id), true)))
+    .map((m) => ({ id: m.module_id, judul: m.module_title, urutan: m.module_ordinal }))
+    .sort((a, b) => a.urutan - b.urutan);
 }
 
 /** How many lessons and how many questions a release carries. */
@@ -809,6 +823,29 @@ export async function berjalan(
   return pilihBerjalan(buka, sesi, keadaan, Date.now(), anggota);
 }
 
+/** Sharon's C2 (05:15Z): asesmen_ringkas answers EMPTY for a whole call above 500 ids, so a reader with more running assessments than that would see blank titles with no error. The ids are asked in pieces of at most this size. */
+export const POTONGAN_RINGKAS = 500;
+export function potongId<T>(ids: readonly T[], ukuran: number = POTONGAN_RINGKAS): T[][] {
+  const keluar: T[][] = [];
+  for (let i = 0; i < ids.length; i += ukuran) keluar.push(ids.slice(i, i + ukuran));
+  return keluar;
+}
+
+/** E4d: title, mode, question count and ad-hoc flag of each assessment assignment the caller is staff over, from the one read (asesmen_ringkas), in pieces of 500. */
+export async function ringkasanAsesmen(ids: readonly string[]): Promise<Map<string, { title: string; mode: string; item_count: number; is_ad_hoc: boolean }>> {
+  const out = new Map<string, { title: string; mode: string; item_count: number; is_ad_hoc: boolean }>();
+  if (ids.length === 0) return out;
+  const c = await db();
+  await Promise.all(potongId(ids).map(async (potong) => {
+    const { data, error } = await c.rpc("asesmen_ringkas", { p_penugasan: potong });
+    if (error) return;
+    for (const r of rows<{ penugasan: string; judul: string; mode: string; soal: number; adhoc: boolean }>(data)) {
+      out.set(r.penugasan, { title: r.judul, mode: r.mode, item_count: r.soal, is_ad_hoc: r.adhoc });
+    }
+  }));
+  return out;
+}
+
 /** The assignments of the nodes in the stored states, their sessions, and each class's roster now (the reads `berjalan` makes). */
 async function bacaTugas(nodeIds: string[], tersimpan: string[]): Promise<{
   buka: BarisTugasAsesmen[]; sesi: BarisSesiAsesmen[]; anggota: Map<string, Set<string>> | undefined;
@@ -816,11 +853,15 @@ async function bacaTugas(nodeIds: string[], tersimpan: string[]): Promise<{
   const c = await db();
   const { data } = await c
     .from("assessment_assignments")
-    .select("id, node_id, status, opens_at, closes_at, definition:assessment_definitions(title, mode, item_count, is_ad_hoc)")
+    .select("id, node_id, status, opens_at, closes_at")
     .in("node_id", nodeIds)
     .in("status", tersimpan);
 
-  const buka = rows<BarisTugasAsesmen>(data);
+  // E4d: each assignment's title, mode, question count and ad-hoc flag from ONE read that authorises first (staff over the class): the school's own
+  // content and distributed content alike (the definition table is the owner's, so an embedded read gave a receiving school a blank title and no mode)
+  const dasar = rows<Omit<BarisTugasAsesmen, "definition">>(data);
+  const ringkas = await ringkasanAsesmen(dasar.map((b) => b.id));
+  const buka: BarisTugasAsesmen[] = dasar.map((b) => ({ ...b, definition: ringkas.get(b.id) ?? null }));
   if (buka.length === 0) return { buka, sesi: [], anggota: undefined };
 
   const [{ data: sesi }, roster] = await Promise.all([
@@ -1424,37 +1465,28 @@ export type BahanUlang = {
 export async function bahanUlang(kelasId: string, institusi: string, penugasan: string): Promise<BahanUlang | null> {
   const c = await db();
   const { data: aaRows } = await c.from("assessment_assignments")
-    .select("id, node_id, pass_mark, learning_assignment_id, definition:assessment_definitions(mode)")
+    .select("id, node_id, pass_mark, learning_assignment_id")
     .eq("id", penugasan).eq("node_id", kelasId).limit(1);
-  type BarisAa = { id: string; pass_mark: number | string | null; learning_assignment_id: string | null; definition: { mode: string } | null };
+  type BarisAa = { id: string; pass_mark: number | string | null; learning_assignment_id: string | null };
   const aa = rows<BarisAa>(aaRows)[0];
-  if (!aa || !aa.learning_assignment_id || aa.definition?.mode !== "POST_TEST") return null;
+  if (!aa || !aa.learning_assignment_id) return null;
   const { data: laRows } = await c.from("learning_assignments").select("id, course_id, plp_release_id, status").eq("id", aa.learning_assignment_id).limit(1);
   const la = rows<{ id: string; course_id: string; plp_release_id: string; status: string }>(laRows)[0];
   if (!la) return null;
 
-  const [fakta, { data: sesi }, { data: kursus }, { data: mods }, { data: minta }] = await Promise.all([
+  // E4d: the chapter's title and lessons, and that the assessment is its Uji Penguasaan, from ONE read that authorises first (CAN_ASSIGN_LEARNING over
+  // the class) for the school's own content and for distributed content alike: a receiving school reads no content table. Null is the refusal page.
+  const [fakta, { data: sesi }, { data: bahan }, { data: minta }] = await Promise.all([
     faktaKelas(kelasId),
     c.from("assessment_sessions").select("id, person_id, finalized_at").eq("assessment_assignment_id", aa.id).eq("status", "FINALIZED"),
-    c.from("courses").select("title").eq("id", la.course_id).limit(1),
-    c.from("modules").select("id, ordinal, lessons(id, ordinal, title)").eq("course_id", la.course_id),
+    c.rpc("ulang_bahan", { p_penugasan: aa.id }),
     c.from("lesson_review_requests").select("id, person_id, requested_at, items:lesson_review_items(lesson_id, read_at)")
       .eq("learning_assignment_id", la.id).order("requested_at", { ascending: false }),
   ]);
-
-  // the chapter's lessons, in order: the school's own course, or a PINTAR chapter's outline (M6)
-  type Mod = { ordinal: number; lessons: Array<{ id: string; ordinal: number; title: string }> };
-  let pelajaran = rows<Mod>(mods).sort((a, b) => a.ordinal - b.ordinal)
-    .flatMap((m) => [...(m.lessons ?? [])].sort((a, b) => a.ordinal - b.ordinal).map((l) => ({ id: l.id, judul: l.title })));
-  let judul = rows<{ title: string }>(kursus)[0]?.title ?? "";
-  if (pelajaran.length === 0) {
-    const { data: garis } = await c.rpc("distributed_release_outline", { p_release: la.plp_release_id });
-    const g = rows<{ module_ordinal: number; lesson_id: string | null; lesson_ordinal: number; lesson_title: string }>(garis)
-      .filter((x) => x.lesson_id);
-    pelajaran = g.sort((a, b) => a.module_ordinal - b.module_ordinal || a.lesson_ordinal - b.lesson_ordinal)
-      .map((x) => ({ id: x.lesson_id as string, judul: x.lesson_title }));
-    if (!judul) judul = (await terbitan(institusi)).find((t) => t.id === la.plp_release_id)?.kursus ?? "";
-  }
+  const isi = bahan as { judul?: string; pelajaran?: Array<{ id: string; judul: string }> } | null;
+  if (!isi) return null;
+  const pelajaran = isi.pelajaran ?? [];
+  const judul = isi.judul ?? "";
 
   // each learner's latest finished attempt, and the mastery the catalogue records for it
   const terakhir = new Map<string, { id: string; at: string }>();
@@ -1696,6 +1728,12 @@ export function pilihSatuHal(
   return kandidat[0];
 }
 
+/** E4d: add the subject, stage and grade a distribution brought with it for every course the school's own read did not return (never replaces one). */
+export function lengkapiKunci(kunci: Map<string, KunciKursus>, terbit: ReadonlyArray<{ courseId: string; kunci?: KunciKursus }>): Map<string, KunciKursus> {
+  for (const r of terbit) if (r.kunci && !kunci.has(r.courseId)) kunci.set(r.courseId, r.kunci);
+  return kunci;
+}
+
 export async function satuHal(kelas: KelasMengajar[]): Promise<SatuHal | null> {
   if (kelas.length === 0) return null;
   const institusi = kelas[0].institusi;
@@ -1709,7 +1747,10 @@ export async function satuHal(kelas: KelasMengajar[]): Promise<SatuHal | null> {
   const kursusIds = [...new Set([...terbit.map((r) => r.courseId), ...semua.flatMap(({ t }) => t.map((x) => x.courseId))])];
   const c = await db();
   const { data } = await c.from("courses").select("id, subject, stage, grade_label").in("id", kursusIds);
-  const kunci = new Map(rows<KunciKursus & { id: string }>(data).map((r) => [r.id, r]));
+  const kunci = new Map<string, KunciKursus>(rows<KunciKursus & { id: string }>(data).map((r) => [r.id, r]));
+  // E4d: distributed material's subject, stage and grade come with the distribution (the school cannot read the owner's course row), so a
+  // receiving school's teacher is suggested distributed material the same way as the school's own; only ACTIVE distributions are in `terbit`
+  lengkapiKunci(kunci, terbit);
 
   return pilihSatuHal(
     semua.map(({ k }) => ({ id: k.id, nama: k.nama })),

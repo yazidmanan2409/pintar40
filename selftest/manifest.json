@@ -9166,6 +9166,58 @@
       "proves": "E4b2 (button #3), red first, selftest/e4b2-app.test.ts over the source of the reader (src/lib/pengajar.ts), the Uji Cepat page and the action: the page asks the database's own pass-mark read for the chosen chapter's lesson, says the existing line before the button is pressed, names it from the disabled commit button, and the action does not use the read; the plants that remove the description and leave the button enabled are each seen"
     },
     {
+      "id": "E4D-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database over the receiving school's world: ulang_bahan gives the receiving school's teacher and admin the chapter title and lessons the owner's own read shows, nothing more, every other caller and object the same NULL, and a withdrawn distribution does not interrupt a started class"
+    },
+    {
+      "id": "E4D-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database over the receiving school's world: keadaan_terbitan tells a receiving school's class its move is made in Pustaka and hands it no owner course, the owner's class the owner's package page"
+    },
+    {
+      "id": "E4D-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database over the receiving school's world: asesmen_ringkas gives staff over the class the title, mode, count and ad-hoc flag of its assessments the owner's read shows, omits every other caller's, is closed to anon, PUBLIC and service_role and registered, and the plant that skips its authorisation is seen"
+    },
+    {
+      "id": "E4D-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database over the receiving school's world: the existing outline and choices reads give a receiving teacher the distributed chapter and its questions for Uji Cepat, give a learner and another school nothing, and nothing new once the distribution is withdrawn"
+    },
+    {
+      "id": "E4D-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database over the owner's own world: the owner's own class goes through ulang_bahan and asesmen_ringkas and its own teacher and admin get exactly what the owner's direct read shows, its own learner, another school and the Pemetaan Awal get nothing, and the plants that skip the authorisation are each seen"
+    },
+    {
+      "id": "E4D-D07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database: asesmen_ringkas answers a call of 500 ids and answers empty for 501, which is why the page asks in pieces of 500"
+    },
+    {
+      "id": "E4D-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database: ulang_bahan's grants, registry row and signature, and the plants (authorisation skipped, an owner field returned, an owner course handed to a receiver) are each seen"
+    },
+    {
+      "id": "E4D-A01",
+      "runner": "static",
+      "proves": "E4d, selftest/e4d-app.test.ts executes pintarDariDistribusi, lengkapiKunci and pilihSatuHal: a receiving teacher with an ACTIVE distribution is suggested it and is not without its carried subject, stage and grade, a withdrawn, another school's and a replaced release never are, and the source of bahanUlang, the class page's link and the home draw no owner fact"
+    },
+    {
+      "id": "E4D-S01",
+      "runner": "static",
+      "proves": "E4d, selftest/e4d-app.test.ts reads the source of src/: every direct read of the nine content tables is classified with its reason and count, no screen a receiving school reaches reads them, and a direct read added to a Mengajar file is seen"
+    },
+    {
       "id": "E4A-A01",
       "runner": "static",
       "proves": "E4a, red first, selftest/e4a-app.test.ts over the source of the Studio package page, the move action and the shared target lookup: the page asks CAN_ASSIGN_LEARNING in each assignment's own school and draws only those assignments (no form or class name of another school), and the move's context check is aimed at the assignment's school; the plants that put back the owner-school gate and the owner-school target are each seen"
