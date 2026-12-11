@@ -3072,3 +3072,9 @@ Owner direction (11 Dec):
 - E5 staging BEFORE (the same read): transfer_execute(uuid) {postgres, service_role, authenticated}=X, definer, md5 ebcedda9, registry STAFF/CAPABILITY/CAN_AUTHORIZE_TRANSFER. transfer_source_usable, transfer_caller_is_sender and transfer_actions absent; no registry row for transfer_actions. Migrations 333, latest 20270131160000.
 - E5: Sharon's build-time review found nothing that blocks, with two small asks inside existing tests. Second Eye restarted the preflight with them folded in. After the preflight, E5 merges main and pushes only if its tree hash equals the preflighted tree.
 - Carry-forwards for the owner's list: A2B-SP2 membership filter; distributed_releases() columns; typed /studio/pratinjau page for a receiving admin; silent blank rows when one ringkasanAsesmen piece errors (already so before E4d); transfer_execute checking existence and state before authority; TRANSFER_PERIOD_MISSING telling the sender about the receiver's year; Daisy's request-form line about who reads the reason.
+
+### 11 Dec 08:31Z — E4d CLOSED ON STAGING (Sharon S8)
+
+- Main ci 48739036152 on ece3bd9f: success, attempt 1, 19/19, selftest 1750/0.
+- Sharon S8: E4d CLOSED ON STAGING (her record head f2c1135c).
+- Remaining in AR-E: E5 (migration 334; preflight running on 58c83d2d), E6 (test-only; being prepared in parallel), E7.
