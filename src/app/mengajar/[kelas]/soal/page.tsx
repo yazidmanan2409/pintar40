@@ -16,6 +16,10 @@ import CatatanPeninjau from "@/components/studio/CatatanPeninjau";
 import { bacaCatatan, catatanGuru, tanggalUtuh } from "@/lib/catatan-kontrak";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolah } from "@/lib/zona-sekolah";
+import { CATATAN_MAKS, KUNCI_GALAT_LAPORAN, KUNCI_SEBAB, SEBAB } from "@/lib/laporan-kunci-kontrak";
+import { laporKunciAksi } from "../../laporan-kunci-aksi";
+import BarisHasil from "@/components/BarisHasil";
+import TombolKirim from "@/components/TombolKirim";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/soal");
 
@@ -44,10 +48,10 @@ export default async function SoalKelas({
   searchParams,
 }: {
   params: Promise<{ kelas: string }>;
-  searchParams: Promise<{ penugasan?: string }>;
+  searchParams: Promise<{ penugasan?: string; lapor?: string; q?: string }>;
 }) {
   const { kelas: id } = await params;
-  const { penugasan: tugasId } = await searchParams;
+  const { penugasan: tugasId, lapor, q: soalDilapor } = await searchParams;
   const locale = await currentLocale();
   const s = (k: HleEvent) => t(k, "educator", { locale });
   const n = (x: number) => format.number(x, locale);
@@ -76,6 +80,9 @@ export default async function SoalKelas({
   ]);
   // Daisy §8.3: one note per question and option, the newest version's
   const catatan = ce ? [] : catatanGuru(bacaCatatan(cd));
+  // E7: which of these questions the class's school has already reported (open); the database answers only for questions this reader may report
+  const { data: lapSaya } = await db.rpc("kunci_laporan_saya", { p_items: soal.map(({ soal: q }) => q.item_id) });
+  const sudahLapor = new Set(((lapSaya ?? []) as { item: string }[]).map((r) => r.item));
   const hari = (iso: string | null | undefined) => (iso ? tanggalUtuh(tanggal(iso, "baca", locale, zona)) : "—");
 
   return (
@@ -119,6 +126,34 @@ export default async function SoalKelas({
                     {s("mengajar.soal.kunci_diperbaiki").replace("{asli}", q.options.filter((o) => o.was_key).map((o) => o.label).join(", "))}
                   </p>
                 ) : null}
+                {/* E7 (C-8, L-71): report a wrong key to the school administrator. Proposes no key, shows no content beyond what is above. */}
+                <div id={`soal-${q.item_id}`} className="pin-meta" data-lapor-kunci={q.item_id}>
+                  {soalDilapor === q.item_id && lapor === "ok" ? <BarisHasil nada="ok">{s("mengajar.kunci.lapor.terkirim")}</BarisHasil> : null}
+                  {soalDilapor === q.item_id && lapor === "tidak_berwenang" ? <BarisHasil nada="gagal">{s(KUNCI_GALAT_LAPORAN.REPORT_NOT_ALLOWED!)}</BarisHasil> : null}
+                  {soalDilapor === q.item_id && lapor === "gagal" ? <BarisHasil nada="gagal">{s("galat.action_failed")}</BarisHasil> : null}
+                  {sudahLapor.has(q.item_id) ? (
+                    soalDilapor === q.item_id && lapor === "ok" ? null : <p>{s("mengajar.kunci.lapor.menunggu")}</p>
+                  ) : (
+                    <form action={laporKunciAksi} className="pin-form">
+                      <p className="pin-ml">{s("mengajar.kunci.lapor")}</p>
+                      <p>{s("mengajar.kunci.lapor.arti")}</p>
+                      <input type="hidden" name="kelas" value={id} />
+                      <input type="hidden" name="penugasan" value={tugasId} />
+                      <input type="hidden" name="item" value={q.item_id} />
+                      <fieldset>
+                        <legend>{s("mengajar.kunci.lapor.sebab")}</legend>
+                        {SEBAB.map((k, i) => (
+                          <label key={k} className="pin-check">
+                            <input type="radio" name="sebab" value={k} required defaultChecked={i === 0} /> {s(KUNCI_SEBAB[k])}
+                          </label>
+                        ))}
+                      </fieldset>
+                      <label htmlFor={`lapor-catatan-${q.item_id}`}>{s("mengajar.kunci.lapor.catatan_arti")}</label>
+                      <textarea id={`lapor-catatan-${q.item_id}`} name="catatan" className="pin-input" rows={3} maxLength={CATATAN_MAKS} />
+                      <TombolKirim sibuk={s("tombol.memproses")}>{s("mengajar.kunci.lapor.kirim")}</TombolKirim>
+                    </form>
+                  )}
+                </div>
                 {/* F1-R1b (Sharon §3a.1; Daisy §6a, refined §1c): an answer in this view landed on a wrong option not linked to a misunderstanding */}
                 {q.ada_tak_terkait ? <p className="pin-meta" data-tak-terkait="">{s("soal.tak_terkait")}</p> : null}
                 {/* C2w (Daisy §5): under the question's evidence, after the distribution it explains */}

@@ -7,6 +7,7 @@ import Kosong from "@/components/Kosong";
 import { garisKosong, menungguSaya } from "@/lib/menunggu";
 import { studioInstitutions, tabSaya, when, zonaStudio } from "../_lib";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { KUNCI_SEBAB, SEBAB, type Sebab } from "@/lib/laporan-kunci-kontrak";
 
 export const generateMetadata = judulHalaman("/studio/tinjau");
 
@@ -56,6 +57,19 @@ export default async function Tinjau() {
       return error ? [] : ((data ?? []) as Omit<Antre, "sekolah">[]).map((k) => ({ ...k, sekolah: i.id }));
     }))).flat();
 
+  // E7 (C-8, L-71): wrong-key reports. Only a school's administrator (CAN_PUBLISH) is shown the section; the database's two reads
+  // are the authority (the empty answer for anyone else) and do not go through the content tables, so a RECEIVING school's admin
+  // reads its own reporters and notes here too. The head of department, a teacher and a learner are shown nothing.
+  type Laporan = { laporan: string; angkat: string; sekolah: string; milik: boolean; item: string | null; course: string | null; pelapor: string | null; sebab: Sebab; catatan: string | null };
+  type Masuk = { item: string; course: string; paket: string | null; sekolah: number; laporan: number; sebab: Record<Sebab, number> };
+  const adminSekolah = institutions.some((i) => i.capabilities.includes("CAN_PUBLISH"));
+  const [laporanSekolah, laporanMasuk] = adminSekolah
+    ? await Promise.all([
+        supabase.rpc("kunci_laporan_sekolah").then(({ data, error }) => (error ? [] : ((data ?? []) as Laporan[]))),
+        supabase.rpc("kunci_laporan_masuk").then(({ data, error }) => (error ? [] : ((data ?? []) as Masuk[]))),
+      ])
+    : [[] as Laporan[], [] as Masuk[]];
+
   return (
     <div className="pin-studio-halaman">
       <h2 className="pin-studio-h3">{s("studio.tinjau.judul")}</h2>
@@ -77,6 +91,42 @@ export default async function Tinjau() {
               </Link>
             ))}
           </div>
+        </section>
+      ) : null}
+      {adminSekolah ? (
+        <section className="pin-studio-halaman" aria-labelledby="pin-laporan-kunci" data-laporan-kunci={laporanSekolah.length + laporanMasuk.length}>
+          <h3 id="pin-laporan-kunci" className="pin-studio-h3">{s("studio.tinjau.laporan.judul")}</h3>
+          {laporanSekolah.length === 0 && laporanMasuk.length === 0 ? (
+            <Kosong jenis="belum" kalimat={s("studio.tinjau.laporan.kosong")} />
+          ) : (
+            <>
+              {laporanSekolah.some((l) => l.milik) || laporanMasuk.length > 0 ? <p className="pin-meta">{s("studio.tinjau.laporan.arti.pemilik")}</p> : null}
+              {laporanSekolah.some((l) => !l.milik) ? <p className="pin-meta">{s("studio.tinjau.laporan.arti.penerima")}</p> : null}
+              <div className="pin-list">
+                {laporanSekolah.map((l) => (
+                  <div key={l.angkat} className="pin-row" data-laporan={l.milik ? "pemilik" : "penerima"}>
+                    <span className="pin-title">
+                      {s("studio.tinjau.laporan.baris").replace("{pelapor}", l.pelapor ?? "—").replace("{sebab}", s(KUNCI_SEBAB[l.sebab]))}
+                    </span>
+                    <span className="pin-rowmeta">
+                      {l.catatan ? <span>{s("studio.tinjau.laporan.catatan").replace("{catatan}", l.catatan)}</span> : null}
+                      {l.milik && l.course ? <Link href={`/studio/paket/${l.course}`}>{s("studio.tinjau.laporan.buka")}</Link> : null}
+                    </span>
+                  </div>
+                ))}
+                {laporanMasuk.map((m) => (
+                  <div key={m.item} className="pin-row" data-laporan-masuk={m.item}>
+                    <span className="pin-title">{s("studio.kunci.laporan.judul")}</span>
+                    <span className="pin-rowmeta">
+                      <span>{s(m.laporan === 1 ? "studio.kunci.laporan.jumlah.satu" : "studio.kunci.laporan.jumlah.banyak").replace("{n}", String(m.laporan))}</span>
+                      {SEBAB.filter((k) => (m.sebab[k] ?? 0) > 0).map((k) => <span key={k}>{s(KUNCI_SEBAB[k])}: {m.sebab[k]}</span>)}
+                      <Link href={`/studio/paket/${m.course}`}>{s("studio.tinjau.laporan.buka")}</Link>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </section>
       ) : null}
       {rows.length === 0 ? (

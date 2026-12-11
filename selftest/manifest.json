@@ -6206,6 +6206,36 @@
       "proves": "B0 (blocker 2), selftest/b0.test.ts, over two real connections, against migration 20270113170000: two administrators revoke each other. The first holds its transaction open; the second waits on the school's row (the platform's for SYSTEM_ADMIN) and is refused as the last usable holder once the first commits, by revoke_role, «Akhiri tugas» and «Ubah peran» at a school and by revoke_role at the platform, so concurrent revocations cannot reach zero usable administrators. The refused side rolls back whatever it was answered; the seeded administrators stand afterwards"
     },
     {
+      "id": "E7-D01",
+      "runner": "static",
+      "proves": "E7 (C-8, L-71), selftest/e7-db.test.ts, in the database, rolled back, against migration 20270131180000: who may raise a wrong key (kunci_pelapor_sekolah, the one authority): the class's teacher, a second teacher and the school's head of department are accepted (one open report, one raise per reporter, the repeat adds nothing); a learner, the school's admin, another school's admin and head of department, a signed-out caller, a missing question, a null one, one the class never met, a teacher of another class and a teacher whose sitting is not finished all get the same PR230 REPORT_NOT_ALLOWED; the reason, the 300-character note and the daily cap are refused in the database after the authorisation; a raise writes no correction and ajukan_koreksi_kunci still refuses a teacher and a head of department"
+    },
+    {
+      "id": "E7-D02",
+      "runner": "static",
+      "proves": "E7, selftest/e7-db.test.ts, in the database, rolled back, against migration 20270131180000: the school's own reads and the waiting count over key_reports: the school's admin reads reporter, reason, note, question and course for owned content; a teacher, a head of department, a learner, another school's admin and a signed-out caller read the empty answer; the waiting count (menunggu_saya, kind koreksi) is one per question for the owner's decider and nothing for anyone else; the owner's proposal turns the report PROPOSED and clears the count; the owner's decider dismisses an open report with a closed code (KEY_STANDS, OTHER), audited and clearing the count, and a teacher or another school's admin cannot; the raises and the proposal are audited and the note is in no audit row"
+    },
+    {
+      "id": "E7-D03",
+      "runner": "static",
+      "proves": "E7, selftest/e7-db.test.ts, in the database, rolled back, against migration 20270131180000: distributed content: the owner reads one row per question (schools, raises, the four closed reasons with counts) with no school, reporter or note anywhere in its answer, with one school and with two; the receiving school's admin reads its own reporters and notes and no question to open; each school reads only its own reports; the owner's waiting count is one however many schools reported the question and a receiving school's report adds nothing to its own admin's count"
+    },
+    {
+      "id": "E7-D04",
+      "runner": "static",
+      "proves": "E7, selftest/e7-db.test.ts, in the database, rolled back: key_reports and key_report_raises are INSTITUTION_SCOPED, under RLS with no client grant; the database refuses an unknown reason, a note of 301 characters and a raise naming an anonymised person; after a reporter is anonymised their school still reads the note and no name; the five client functions are executable by authenticated alone, the helpers by nobody, each registered once with its kind and requirement (client_rpc_registry), none taking a school or a reporter as an argument"
+    },
+    {
+      "id": "E7-D05",
+      "runner": "static",
+      "proves": "E7, selftest/e7-db.test.ts, in the database, rolled back, against migration 20270131180000, plants each seen against the changed code in kunci_laporan_masuk, kunci_laporan_kirim and menunggu_saya: the owner's check taken out of the counts (another school's admin then reads the owner's counts), the note carried to the owner's counts, a receiving school's report counted for its own admin's waiting count (and not the owner's), the authorisation skipped in the raise (a learner's raise is accepted), a required free note (a raise without a note is refused)"
+    },
+    {
+      "id": "E7-A01",
+      "runner": "static",
+      "proves": "E7 (C-8, L-71), selftest/e7-app.test.ts, which executes t() and reads the source: Daisy's 22 words (ARE7-KATA) exactly in both languages through t(); the four reasons map to the form's four labels; a refusal is read by its PR230 DETAIL only and only REPORT_NOT_ALLOWED has a sentence; src/app/mengajar/laporan-kunci-aksi.ts holds no service-role client and carries the question, a closed reason and the note only; the form on src/app/mengajar/[kelas]/soal/page.tsx is a POST with a closed reason, a note of at most 300 characters and no key or school field and says menunggu for an open report; src/app/studio/tinjau/page.tsx draws the section only for CAN_PUBLISH through kunci_laporan_sekolah and kunci_laporan_masuk, Buka soal for an owned report only, the penerima line for a receiving school; plants: the section gated on CAN_REVIEW, Buka soal for a report not owned, a key field in the form, a note read from the owner's count"
+    },
+    {
       "id": "E6-C01",
       "runner": "static",
       "proves": "E6 (L-152), selftest/e6-db.test.ts, over two real connections, against supabase/migrations/20270123170000_a_school_keeps_a_usable_administrator.sql (peran_terakhir_kode): B0-C01 is green unplanted five runs of five; with the school's two locks (the administrator advisory lock and the school row's lock) taken out of peran_terakhir_kode it is red five runs of five, naming the revoke_role race and not the platform; with the platform row's lock taken out it is red five runs of five, naming the platform and not the revoke_role race; after each plant the function reads exactly as before and B0-C01 is green again five of five; the definition at the end equals the one at the start; the plant is refused against any database but the local one"
