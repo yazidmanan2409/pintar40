@@ -26,10 +26,12 @@ export async function instrumenSaudara(penugasanAsesmen: string): Promise<Array<
   const c = (await supabaseServer()) as any;
   const { data: ini } = await c.from("assessment_assignments").select("id, learning_assignment_id").eq("id", penugasanAsesmen).maybeSingle();
   if (!ini?.learning_assignment_id) return [];
-  const { data } = await c.from("assessment_assignments")
-    .select("id, definition:assessment_definitions(mode)").eq("learning_assignment_id", ini.learning_assignment_id);
-  return ((data ?? []) as Array<{ id: string; definition: { mode: string } | null }>)
-    .map((r) => ({ id: r.id, mode: r.definition?.mode ?? "" }))
+  const { data } = await c.from("assessment_assignments").select("id").eq("learning_assignment_id", ini.learning_assignment_id);
+  // E4d: the mode from the one narrow read (the definition table is the owner's: an embedded read gave a receiving school no mode)
+  const { data: ring } = await c.rpc("asesmen_ringkas", { p_penugasan: ((data ?? []) as Array<{ id: string }>).map((r) => r.id) });
+  const mode = new Map(((ring ?? []) as Array<{ penugasan: string; mode: string }>).map((r) => [r.penugasan, r.mode]));
+  return ((data ?? []) as Array<{ id: string }>)
+    .map((r) => ({ id: r.id, mode: mode.get(r.id) ?? "" }))
     .filter((r) => r.mode === "PRE_TEST" || r.mode === "POST_TEST")
     .sort((a, b) => (a.mode === "PRE_TEST" ? 0 : 1) - (b.mode === "PRE_TEST" ? 0 : 1));
 }

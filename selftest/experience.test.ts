@@ -2321,10 +2321,12 @@ export const experienceTests: SelfTest[] = [
       // grants revoked from service_role; no words)
       // MOVED TO 325, AR-D2: a class figure says which test and when it was earned (20270130110000): no brand or copy
       // change in the migration (two calculators restated; the words are in hle.ts, ARD2-A07)
+      // MOVED TO 334, E5: the receiving school is told only that a transfer cannot be carried out (20270131170000): no brand or tour; one read registered
+      // (transfer_actions), one new key (galat.transfer_tak_dapat_dijalankan, Daisy's, E5-A01).
+      // (was) MOVED TO 333, E4d: a receiving school reads the Ulang page, the running-assessment list and the move link through narrow reads (20270131160000): no brand or tour;
+      // two registered reads (ulang_bahan, asesmen_ringkas), no new key (E4D-A01).
       // (was) MOVED TO 331, E4a rebuild: a receiving school is told which releases its own class may move to (20270131140000): no brand or tour; one
       // registered read (release_move_options), words reused (no new key).
-      // MOVED TO 333, E5: the receiving school is told only that a transfer cannot be carried out (20270131170000): no brand or tour; one read registered
-      // (transfer_actions), one new key (galat.transfer_tak_dapat_dijalankan, Daisy's, E5-A01).
       // (was) MOVED TO 332, E4b1 and E4b4: a class is told why a release cannot be made available before it is pressed, and holds one release of a line (20270131150000): no brand
       // or tour; one read registered (assign_readiness), no new key beyond Daisy's two (E4B1-A01).
       // (was) MOVED TO 330, E4c: the certificate review says before it is pressed that the result no longer passes (20270131130000): no brand,
@@ -2335,7 +2337,7 @@ export const experienceTests: SelfTest[] = [
       // (was) MOVED TO 327, KC1: a started class stays on its test when a key is corrected (20270131100000): no brand, tour or screen RPC.
       // (was) MOVED TO 326, AR-D3: a chapter figure never combines the results of more than one test (20270130120000): no brand
       // or copy change in the migration (three calculators restated; the word is in hle.ts, ARD3-A03)
-      c.expect(migrations.length === 333, `${migrations.length} migrations; the frozen baseline has 333`);
+      c.expect(migrations.length === 334, `${migrations.length} migrations; the frozen baseline has 334`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -4296,14 +4298,15 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 324, the service-account correction's 20270130100000 is not a tour RPC (RESTATED).
       // MOVED TO 325, AR-D2's 20270130110000 is not a tour RPC (RESTATED, AR-D2).
       // (was) MOVED TO 331, the E4a rebuild's 20270131140000 is not a tour RPC (RESTATED, E4a).
-      // MOVED TO 333, E5's 20270131170000 is not a tour RPC (RESTATED, E5).
+      // MOVED TO 334, E5's 20270131170000 is not a tour RPC (RESTATED, E5).
+      // (was) MOVED TO 333, E4d's 20270131160000 is not a tour RPC (RESTATED, E4d).
       // (was) MOVED TO 332, E4b1/E4b4's 20270131150000 is not a tour RPC (RESTATED, E4b).
       // (was) MOVED TO 330, E4c's 20270131130000 is not a tour RPC (RESTATED, E4c).
       // (was) MOVED TO 329, E2a's 20270131120000 is not a tour RPC (RESTATED, E2a).
       // (was) MOVED TO 328, E3a's 20270131110000 is not a tour RPC (RESTATED, E3a).
       // (was) MOVED TO 327, KC1's 20270131100000 is not a tour RPC (RESTATED, KC1).
       // (was) MOVED TO 326, AR-D3's 20270130120000 is not a tour RPC (RESTATED, AR-D3).
-      c.expect(migs.length === 333, `${migs.length} migrations; the baseline has 333`);
+      c.expect(migs.length === 334, `${migs.length} migrations; the baseline has 334`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";
