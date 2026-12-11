@@ -2973,3 +2973,11 @@ Full pace resumes on the owner's morning.
   - Z-UX: walk, ID+EN at 1280/390/320, with plants.
   - Daisy: word check + §2.
 - Parallel: Second Eye started E4d in a separate worktree (ar79/e4d from main) to Sharon's E4d checklist.
+
+### 11 Dec 00:40Z — E4b1+E4b4 at e0f9c738: one red test; freeze will move
+
+- Sharon's existing-data count on staging (read-only, 00:04Z): 0 / 0 / 0 / 0. Sent to Sharon.
+- Journeys 48677247454: success; RELEASE_SHA e0f9c738eb6b98b47cfb1bfd3e74af18ac65cc2d in its logs; the only run.
+- Z-UX walk: PASS 21/21 ID and EN at 1280/390/320, red first on main (claude/audit-79-world 1dd2ed57).
+- Daisy word check clean on e0f9c738; §2 asked on Z-UX's captures.
+- ci pull_request 48676628613: RED. 1740 passed, 1 failed: A2B-SP2 (standalone start route only, 500 in all three maintenance cases). It has never failed on any earlier ci run read; the local preflight on the same sha passed. The failure was inside a test body, so no re-run. Second Eye was sent to root-cause it and fix it inside the PR's scope, ahead of E4d. Sharon was asked to hold FINAL; reviewers get the delta only on re-freeze.
