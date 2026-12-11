@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-11 01:05Z | A2B-SP2 root cause | accepted as cause (E4b4 test left p2 and 3 classes committed); my own review missed that; conditions: snapshot assertion, scoped removal, finally, reproduction both ways | [E4B1-E4B4-REVIEW-e0f9c738.md](E4B1-E4B4-REVIEW-e0f9c738.md) |
 | 2026-12-11 00:55Z | E4b1+E4b4 walk and Daisy on e0f9c738 | Z-UX walk read from git ACCEPTED 21/21; Daisy §2 PASS; both carry only for what the delta leaves untouched | [E4B1-E4B4-REVIEW-e0f9c738.md](E4B1-E4B4-REVIEW-e0f9c738.md) |
 | 2026-12-11 00:45Z | E4b1+E4b4 runs on e0f9c738 | ci RED (A2B-SP2 standalone «Mulai» 500, not shown to be the PR's); journeys success; plants red; FINAL held, conditions for the fix | [E4B1-E4B4-REVIEW-e0f9c738.md](E4B1-E4B4-REVIEW-e0f9c738.md) |
 | 2026-12-11 00:40Z | E4b1+E4b4 frozen e0f9c738 | content MET (one pass against the checklist); restated fixtures accepted; the count SQL given; FINAL waits on ci, journeys, walk, Daisy, BEFORE count | [E4B1-E4B4-REVIEW-e0f9c738.md](E4B1-E4B4-REVIEW-e0f9c738.md) |
