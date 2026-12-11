@@ -69,7 +69,11 @@ function duniaSendiri(tanaman: Tanam[], tambah: string[] = []): string[] {
 const X = G("x");
 const memo = new Map<string, Record<string, string> | null>();
 function lari(c: Checks, repoRoot: string, kunci: string, badan: () => string[]): Record<string, string> | null {
-  if (memo.has(kunci)) return memo.get(kunci)!;
+  if (memo.has(kunci)) {
+    // a world that could not run fails EVERY test that reads it, not only the first (an empty verdict would pass)
+    if (memo.get(kunci) === null) c.expect(false, `the scenario «${kunci}» could not run (its first reader says why)`);
+    return memo.get(kunci)!;
+  }
   const m = jalankan(c, repoRoot, badan());
   memo.set(kunci, m);
   return m;
