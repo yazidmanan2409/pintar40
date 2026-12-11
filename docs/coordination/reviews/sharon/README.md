@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-11 07:41Z | E4d FINAL | FINAL on e094ac2e (ci 48731811195 success 19/19, journeys 48732272905 success RELEASE_SHA e094ac2e, walk and Daisy carried, BEFORE read); S8 after the merge | [E4D-REVIEW-47c9cf07.md](E4D-REVIEW-47c9cf07.md) |
 | 2026-12-11 06:29Z | E5 build-time | four conditions and three observations before preflight; no code seen | [E5-BUILD-TIME-NOTES.md](E5-BUILD-TIME-NOTES.md) |
 | 2026-12-11 06:23Z | E5 point 4 ruling | the request reason is meant to cross: ACCEPTABLE AS DESIGNED; point 4 closes; two asks (writers held by a test; Daisy carry-forward on the form) | [E5-POINT4-RULING.md](E5-POINT4-RULING.md) |
 | 2026-12-11 05:14Z | E4d content | MET WITH TWO CONDITIONS on 47c9cf07 (C1 own-school test on the new reads; C2 the 500-id silent blank); not FINAL | [E4D-REVIEW-47c9cf07.md](E4D-REVIEW-47c9cf07.md) |

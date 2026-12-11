@@ -39,3 +39,16 @@ Read from git: head e094ac2e6f5eef286d3996ea59b26330e3e86a1e, main 0b0f932d (5 a
 - **Carry accepted:** if one piece's call errors, its rows come back blank silently, as before C2; pre-existing, not E4d; owner's list.
 - The docstring now names the «admin» persona as the capability holder (RED 1 ruling).
 - **FINAL still needs, on e094ac2e:** ci run 48731811195 concluded success; journeys 48732272905 with RELEASE_SHA = e094ac2e in the job logs; Z-UX's RED 1 control (owner's admin on 47c9cf07 and on main 0b0f932d) and RED 2 no-owner-fact check; Daisy's PASS; Bob's changed-files record (received).
+
+## FINAL on e094ac2e6f5eef286d3996ea59b26330e3e86a1e (07:41Z, 11 Dec 2026)
+Read from the API and git at 07:40Z: PR #74 head e094ac2e, open, not merged; main 0b0f932d (5 ahead, 0 behind).
+- **ci** run 48731811195 (pull_request, head e094ac2e): completed, **success**, 19/19 jobs, updated 07:33:06Z. Selftest «1750 passed, 0 failed, 0 skipped, 0 contract problem(s) → GREEN»; E4D-D01 to D07, E4D-A01 and E4D-S01 PASS.
+- **Journeys** run 48732272905 (dispatched from main, so its head_sha shows main): completed, **success**, 2/2 jobs, updated 07:31:26Z; the job logs read RELEASE_SHA e094ac2e6f5eef286d3996ea59b26330e3e86a1e.
+- **Content:** my pass on 47c9cf07 and the delta read (C1 and C2 MET; migration unchanged; only ringkasanAsesmen changed in src).
+- **Z-UX** (read from git, claude/audit-79-world 962a5b98, audit/79/tangkapan/e094ac2e/e4d-walk/VERDICT.md): the 47c9cf07 walk carries (the delta touches only the running list's titles, re-run green ID and EN at 1280/390/320); RED 1 control on both shas (owner admin refused identically, no regression); RED 2 no owner fact; point 13 walked (two-school teacher).
+- **Daisy** §2 PASS on e094ac2e (relayed by Bob 07:10Z; no key or screen file in the delta).
+- **Bob's changed-files record** (relayed 06:58Z): 4 files, +105/-7, migration unchanged, no protected path.
+- **Staging BEFORE** (Bob, read-only 05:00Z): 332 applied, latest 20270131150000; ulang_bahan and asesmen_ringkas absent with no registry rows; keadaan_terbitan {postgres, service_role, authenticated}=X, definer, anon false, md5 cd89d9e5.
+**FINAL: content, ci, journeys, walk, words and BEFORE all hold on e094ac2e.** A head or base move (including main moving) lapses this FINAL; Bob merges sha-pinned on e094ac2e after marking the draft ready, and verifies merged=true and the parents.
+Carry-forwards for the owner's list: the typed /studio/pratinjau/<lesson> page for a receiving admin (own unit, Daisy's words); a failed piece call in ringkasanAsesmen blanks its rows silently (pre-existing); distributed_releases() columns (point 16).
+**S8 after the merge needs:** the staging workflow success; Bob's AFTER read: 333 applied, latest 20270131160000; ulang_bahan(uuid) and asesmen_ringkas(uuid[]) executable by authenticated and postgres only (false for anon, service_role, PUBLIC); both registry rows (STAFF, CAPABILITY, CAN_ASSIGN_LEARNING); keadaan_terbitan ACL equal to BEFORE, definition carries «tempat» and «PUSTAKA», md5 differs from cd89d9e5; main ci on the merge commit (a runner fault with no test body run is Bob's one re-run, read from the log); then my S8.
