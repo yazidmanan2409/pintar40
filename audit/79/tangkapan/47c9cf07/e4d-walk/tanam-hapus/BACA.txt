@@ -1,0 +1,36 @@
+EVIDENCE PACKAGE · AR-E E4d check
+Run validity: FAILED (7 assertion(s) MERAH)
+Product commit: 47c9cf07e27288b6701367c32fd749e8aeff5b5d (siap.sh --app READY: siap: disk ok (46.8G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131160000); siap: app ok (pid 4984 from /home/user/ard2, stamped 47c9cf07e272); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-e4d-hapus-id); READY; last migration after load 20270131160000)
+Script commit: 8f41d4c54470f77c259d48a49bb9ee61ed84dea8
+Run: 2026-12-11T06:15:52.469Z to 2026-12-11T06:21:46.142Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: ar79/e4d: 47c9cf07e27288b6701367c32fd749e8aeff5b5d at the start (2026-12-11T06:15:53.580Z), 47c9cf07e27288b6701367c32fd749e8aeff5b5d at the end (2026-12-11T06:21:45.731Z); asked 47c9cf07e27288b6701367c32fd749e8aeff5b5d: SAME
+Steps: 18 REACHED, 0 STOPPED. Assertions: 16 HIJAU, 7 MERAH (1 file(s) ar-e4d.jsonl).
+Visible text: 17 words_* record(s) in langkah.json. Screens: 23 PNG(s).
+Stated limit: the class 8C holding the original release while a corrected release exists is ARRANGED by the world builder (one guarded update, guard enabled again); the case of «the one thing» is the base world's SMP, which has its own chapters and is granted the canonical corrected release; the withdrawal is the product's own call by the platform admin; the teachers press the first pair of the purpose chooser when one appears
+Files:
+  ar-e4d/standar-id-1280/ar-e4d.jsonl
+  ar-e4d/standar-id-1280/langkah.json
+  ar-e4d/standar-id-1280/01-e4d-uji-cepat-penerima.png
+  ar-e4d/standar-id-1280/02-e4d-uji-cepat-pemilik.png
+  ar-e4d/standar-id-1280/03-e4d-ulang-penerima.png
+  ar-e4d/standar-id-1280/04-e4d-ulang-kaprodi-penerima.png
+  ar-e4d/standar-id-1280/05-e4d-ulang-admin-penerima.png
+  ar-e4d/standar-id-1280/06-e4d-ulang-pemilik.png
+  ar-e4d/standar-id-1280/07-e4d-ulang-guru-sekolah-lain.png
+  ar-e4d/standar-id-1280/08-e4d-ulang-murid.png
+  ar-e4d/standar-id-1280/09-e4d-kelas-penerima.png
+  ar-e4d/standar-id-1280/10-e4d-kelas-penerima-mendarat.png
+  ar-e4d/standar-id-1280/11-e4d-kelas-kaprodi-penerima.png
+  ar-e4d/standar-id-1280/12-e4d-kelas-admin-penerima.png
+  ar-e4d/standar-id-1280/13-e4d-kelas-pemilik.png
+  ar-e4d/standar-id-1280/14-e4d-pemilik-paket-pemilik.png
+  ar-e4d/standar-id-1280/15-e4d-pemilik-pratinjau-tanpa-kanonik.png
+  ar-e4d/standar-id-1280/16-e4d-pemilik-paket-pemilik-koreksi.png
+  ar-e4d/standar-id-1280/17-e4d-berjalan-penerima.png
+  ar-e4d/standar-id-1280/18-e4d-berjalan-pemilik.png
+  ar-e4d/standar-id-1280/19-e4d-dua-guru-merpati.png
+  ar-e4d/standar-id-1280/20-e4d-satu-hal-aktif.png
+  ar-e4d/standar-id-1280/21-e4d-satu-hal-ditarik.png
+  ar-e4d/standar-id-1280/22-e4d-dua-guru-smp.png
+  ar-e4d/standar-id-1280/23-e4d-dua-guru-merpati.png
