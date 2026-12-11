@@ -46,8 +46,17 @@ if (sql("select to_regprocedure('selftest.f05_race_fixture()') is not null") !==
 // the canonical release by alpha's admin; the learner SITS its pre-test and hands it in
 const [la, , , , murid] = sql(`select selftest.f05_race_fixture()`).split("|");
 const [, kursus, rel1, defn] = sql(`select p.canon || '|' || p.course || '|' || p.rel || '|' || p.defn from selftest.canonical_package() p`).split("|");
-const kelasA = sql(`select n.id from public.org_nodes n join public.memberships m on m.node_id = n.id and m.valid_to is null join public.enrollments e on e.id = m.enrollment_id
-  join public.accounts a on a.person_id = e.person_id where a.auth_user_id = '${murid}'::uuid and n.kind = 'CLASS' limit 1`);
+// a new CLASS beside the cohort the fixture assigns to (the C1W harness's own way), taught by the seeded teacher
+const kelasA = sql(`insert into public.org_nodes (institution_id, parent_id, kind, name, academic_period_id)
+    select n.institution_id, n.parent_id, 'CLASS', 'Kelas E7 walk', n.academic_period_id from public.org_nodes n
+     where n.id = (select la.node_id from public.learning_assignments la where la.id = '${la}') returning id`).split("\n")[0];
+sql(`do $$ declare v_sys uuid; v_guru uuid; begin
+  select a.auth_user_id into v_sys from public.accounts a join public.role_assignments r on r.person_id = a.person_id where r.role = 'SYSTEM_ADMIN' and r.revoked_at is null limit 1;
+  select a.person_id into v_guru from public.accounts a join auth.users u on u.id = a.auth_user_id where lower(u.email) = 'alpha-guru@synthetic.pintar.test';
+  perform selftest.as_user_uid(v_sys);
+  perform public.grant_role(v_guru, 'EDUCATOR', '${kelasA}', now() + interval '30 days');
+  perform selftest.as_owner();
+end $$`);
 const aa = JSON.parse(sql(`select to_jsonb(fa)::text from selftest.f05_fresh_assignment('alpha-admin@synthetic.pintar.test',
   (select la.institution_id from public.learning_assignments la where la.id = '${la}'), '${kelasA}', '${rel1}', '${kursus}', '${defn}') fa`)).aa;
 sql(`do $$ declare v_s uuid; r record; begin
