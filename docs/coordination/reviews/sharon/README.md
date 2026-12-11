@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-11 09:39Z | E6 build-time result | F-1..F-5 ruled (revoke_role-only school claim; minta_akun lock plant, F-3, F-1 to the owner's list); FINAL needs push, ci and the record | [E6-BUILD-TIME-NOTES.md](E6-BUILD-TIME-NOTES.md) |
 | 2026-12-11 09:19Z | E5 content | MET on 4647d18b (one pass, no conditions); words ruling: «sekolah asal» accepted; FINAL waits on ci, journeys, walks, Daisy | [E5-REVIEW-4647d18b.md](E5-REVIEW-4647d18b.md) |
 | 2026-12-11 08:41Z | E6 build-time | rulings (a) both locks plant, single removals reported not registered; (b) paths TABLE; five conditions | [E6-BUILD-TIME-NOTES.md](E6-BUILD-TIME-NOTES.md) |
 | 2026-12-11 08:27Z | E4d S8 | CLOSED ON STAGING (merge ece3bd9f, staging 48739035906 success, AFTER matches, main ci 48739036152 success 19/19) | [E4D-REVIEW-47c9cf07.md](E4D-REVIEW-47c9cf07.md) |
