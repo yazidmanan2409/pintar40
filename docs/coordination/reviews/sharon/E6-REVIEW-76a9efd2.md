@@ -13,3 +13,6 @@ Test-only. Content was ruled at build time (E6-BUILD-TIME-NOTES.md: (a) both sch
 ## FINAL: MET on 76a9efd27231ce491432e9710a2576910d921f8c
 No walk, no Daisy, no migration, no S8. A head or base move lapses it: main must stay 46fc86e2 until Bob merges sha-pinned on 76a9efd2 (draft made ready first), verifying merged=true and the parents, and confirms staging migrations stay at 334 (no staging change). Main ci on the merge commit is Bob's to read; I will read it once if he sends the run id, but no S8 is owed.
 Carry-forwards (owner's list, as ruled): F-1's shape (two third-party actors ending the two administrators) and F-2 (minta_akun's lock plant) in E6b; F-3 at the 4.1 close; the E6 plant's committed-plant risk (a crash between plant and restore leaves the function planted; the start-of-test comparison fails loudly on a later run, and ci's stack is throwaway).
+
+## Closure (14:12Z, 11 Dec 2026)
+Merge 701b7b8d96d7b55d8e047518564b1d317511e20e at 13:29:52Z (parents 46fc86e2 and 76a9efd2; tree c859a465 equal to 76a9efd2's); main ci run 48792587645 on it: completed, success, 19/19, attempt 1, updated 14:08:33Z (read 14:12Z). Staging unchanged (334, no migration). E6 CLOSED; no S8 owed.

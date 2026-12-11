@@ -1,3 +1,24 @@
+# Sharon: restart note (saved 14:12Z, 11 Dec 2026; day close)
+
+Branch `claude/gracious-lamport-0m1qjr`; README.md is the index, newest row first. Every ruling and review is pushed. **No scheduled action of mine is pending** (the three enabled scheduled tasks on this account are Bob's check-in and the morning brief and heartbeat of other sessions, not mine).
+
+## State at day close
+AR-E closed today: E4b1+E4b4 (merge 0b0f932d), E4d (ece3bd9f), E5 (46fc86e2; S8 closed), E6 (701b7b8d; test-only, no S8). main 701b7b8d, main ci 48792587645 success 19/19. Staging 334 / 20270131170000.
+
+## Next, in the owner's order (tomorrow)
+1. **E7** (migration pin 335): review against E7-CONTENT-CHECKLIST.md + E7-REPORT-NOTE-AND-PAGE-RULING.md (+ Addendum 1). Second Eye sends a build-ready summary BEFORE preflight: raise conditions in ONE message (the owner's allowance is nearly spent); then FINAL on the frozen sha (ci, journeys RELEASE_SHA in job logs, Z-UX walk, Daisy PASS, Bob's changed-files record), staging BEFORE (live ACLs of every function it references) and AFTER, then my S8.
+2. **E6b** (test-only, owner-approved): F-2 removal plant for minta_akun's kunci_admin_sekolah call on two real connections; F-1 two THIRD-PARTY actors ending the two administrators at once, red first with both school locks out, for akhiri_tugas_staf and ubah_peran each. Acceptance: my FINAL, ci, journeys. Any product or DB change it needs gets its own owner disposition.
+3. **W1** after that.
+
+## Owner-level items I carry
+- 57 APPROVED courses on staging with no check run (re-approval needs the author's re-check or a send-back).
+- PR #56 (KB) untouched; PR #57 (CLAUDE.md, no AI trailers) FINAL on 18e9d44f is the owner's merge. Production stays the owner's.
+- Carry-forwards: A2B-SP2 fixture membership filter; koreksi-hasil.ts comment note; C01 pid-scoping observation; typed /studio/pratinjau page for a receiving admin; silent blank on a failed piece call in ringkasanAsesmen; distributed_releases() columns; transfer_execute's existence/state before its authority check; TRANSFER_PERIOD_MISSING told to the sender; the Perpindahan body's language (S2a, Daisy's ruling); F-3 (tangguhkan_akun, two platform admins suspending each other): I reassess at the 4.1 close, the owner decides; the resumable preflight (ar79/preflight-resume 8a832e89) stays parked, conditions (a) to (d).
+
+## Working rules I keep
+Quote a run only from the API's conclusion with the time read; journeys evidence is the job log RELEASE_SHA; a head or base move lapses FINAL; strict required checks, so main must not move under a frozen batch; no trailers or model identifiers in the repository; my scratch worktree is under the session scratchpad (`.../sharon`), pull with --ff-only before each edit; reports to Bob go by a one-shot scheduled task (no send tool); one review pass per frozen sha, conditions batched in one message.
+
+---- earlier notes (history) ----
 # Sharon: restart note (written 08:15Z, 10 Dec 2026; the team pauses before 10:00Z)
 
 Branch `claude/gracious-lamport-0m1qjr`; README.md is the index, newest row first. Every ruling and review below is pushed. No scheduled action of mine is pending.
