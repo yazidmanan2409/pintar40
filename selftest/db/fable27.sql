@@ -206,6 +206,10 @@ begin
       if v_code is distinct from 'ASSIGN_EXPOSED_CONTENT' then
         v_probs := selftest.f27_note(v_probs, 'F27-X02', 'a renamed copy with an exposed question answered ' || coalesce(v_code, 'ok -- it was assigned'));
       end if;
+      -- RESTATED (E4b1 and E4b4, 20270131150000), precondition only: a class holds ONE release of a line, so the class's own assignment of the exposed
+      -- chapter (v_a, given above) is ENDED before its corrections are asked for; an ENDED assignment does not hold the line. Every expectation below is
+      -- unchanged: the correction is refused as exposed (not as the line held), and the regenerated one is given normally.
+      update public.learning_assignments set status = 'ENDED' where node_id = v_cls and plp_release_id = v_a.release;
       -- a «correction» of the exposed course that keeps an exposed question
       select * into v_e from selftest.f27_lesson(v_inst, v_exposed, 'Soal terpapar F27 ' || v_tag || ' tentang pecahan?', v_a.course);
       v_code := selftest.f27_assign(v_e.release, v_cls);

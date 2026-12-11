@@ -2495,7 +2495,7 @@ export type HleEvent =
   | "mengajar.sedia.kode.assign_post_test_too_short"
   | "mengajar.sedia.kode.assign_cycle_overlap"
   | "mengajar.siap.asal.pintar" | "mengajar.siap.asal.sekolah"
-  | "mengajar.sedia.kode.assign_pass_mark_missing" | "mengajar.sedia.kode.assign_exposed_content" | "mengajar.sedia.batas" | "mengajar.sedia.batas_belum"
+  | "mengajar.sedia.kode.assign_pass_mark_missing" | "mengajar.sedia.kode.assign_exposed_content" | "mengajar.sedia.kode.assign_line_held" | "mengajar.sedia.batas" | "mengajar.sedia.batas_belum"
   | "mengajar.sedia.kode.assign_input_invalid"
   | "mengajar.sedia.kode.assign_failed"
   | "cycle.pemetaan.belum_ada"
@@ -8147,8 +8147,10 @@ const table: Table = {
   "mengajar.sedia.kode.assign_pre_test_too_short": { default: "Soal Pemetaan awal di materi ini kurang dari yang diminta.", en: "This material has fewer Initial Mapping questions than it asks for." },
   "mengajar.sedia.kode.assign_post_test_too_short": { default: "Soal Cek penguasaan di materi ini kurang dari yang diminta.", en: "This material has fewer Mastery Check questions than it asks for." },
   "mengajar.sedia.kode.assign_cycle_overlap": { default: "Soal Cek penguasaan berada di kelompok paralel yang sama dengan soal Pemetaan awal, sehingga tidak bisa dipakai. Pisahkan kelompoknya di buku kerja, unggah sebagai versi berikutnya di Studio, lalu terbitkan lagi.", en: "The Mastery Check questions share a parallel group with the Initial Mapping questions, so they cannot be used. Separate the groups and publish again." },
-  // D-183 (F-4(f)): proposed words, awaiting Dr Gladys (K1 B35)
-  "mengajar.sedia.kode.assign_exposed_content": { default: "Soal Pemetaan Awal dan Cek penguasaan pelajaran ini pernah terbuka untuk umum, jadi tidak dapat dipakai sebagai asesmen di sekolah. Gunakan versi pelajaran yang soalnya sudah diganti.", en: "This lesson's Pemetaan Awal and Cek penguasaan questions were once made public, so they cannot be used as an assessment in a school. Use a version of the lesson whose questions have been replaced." },
+  // D-183 (F-4(f)); E4b1: Daisy's words (ARE4B-KATA), the next step works for the owner school and a receiving school alike
+  "mengajar.sedia.kode.assign_exposed_content": { default: "Soal Pemetaan Awal dan Uji Penguasaan pelajaran ini pernah terbuka untuk umum, jadi tidak dapat dipakai sebagai asesmen di sekolah. Pilih terbitan lain yang soalnya sudah diganti; jika tidak ada, tanyakan kepada admin sekolah Anda.", en: "This lesson's Initial Mapping and Mastery Check questions were once made public, so they cannot be used as an assessment in a school. Choose another release whose questions have been replaced; if there is none, ask your school admin." },
+  // E4b4: a class that already holds another release of the same lesson (Daisy, ARE4B-KATA)
+  "mengajar.sedia.kode.assign_line_held": { default: "Kelas ini sudah memakai terbitan lain dari pelajaran yang sama, jadi terbitan ini tidak dapat disediakan juga. Untuk berganti terbitan, pindahkan penugasan yang ada («Pindahkan penugasan ke terbitan lain»); kelas yang sudah dimulai murid tidak dapat dipindahkan.", en: "This class already uses another release of the same lesson, so this release cannot be made available as well. To change release, move the existing assignment («Move an assignment to another release»); a class a student has started cannot be moved." },
   "mengajar.sedia.kode.assign_pass_mark_missing": { default: "Batas ketuntasan pelajaran ini belum ditetapkan, jadi pelajaran ini belum bisa disediakan untuk kelas. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan.", en: "This lesson has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark." },
   "mengajar.sedia.batas": { default: "Batas ketuntasan:", en: "Pass mark:" },
   "mengajar.siap.asal.pintar": { default: "Materi PINTAR", en: "PINTAR material" },
