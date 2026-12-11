@@ -3171,3 +3171,18 @@ Owner direction (11 Dec):
 - **Asked of Second Eye:**
   - name the 8 static-gate failures and show the identical 8 on main;
   - walk the whole journey (raise, decide, outcome) before reporting.
+
+### 12 Dec 22:45Z: E7 staging BEFORE (read-only; main 701b7b8d)
+
+- **Migrations:** 334 applied, latest 20270131170000.
+- **Absent:**
+  - tables key_reports and key_report_raises;
+  - every kunci_laporan_* function, plus kunci_pelapor_sekolah, laporan_tolak and key_reports_guard;
+  - registry rows kunci_laporan_*;
+  - key_report triggers;
+  - record_class_registry and orang_lampiran rows naming key_report.
+- **Counts:** record_class_registry 69, orang_lampiran 125, client_rpc_registry 341.
+- **Bodies to preserve:**
+  - ajukan_koreksi_kunci: {postgres, service_role, authenticated}=X, md5 7b98fc37, no E7 marker.
+  - menunggu_saya: {postgres, authenticated}=X, md5 ffe01f37, no E7 marker.
+- **To re-read before freeze** if Second Eye's object list changes with the journey work.
