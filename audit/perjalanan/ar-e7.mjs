@@ -67,6 +67,7 @@ for (const lebar of LEBAR) {
   await j.langkah("E7-1", "the teacher's form on the per-question page; a raise; the state beside its label", async ({ foto, data }) => {
     await buka("ds.a.guru", SOAL);
     const k = j.page.locator("[data-lapor-kunci]").first();
+    if (await k.count() === 0) { data("url", new URL(j.page.url()).pathname); await foto("e7-guru-sin-lapor"); P.nyatakan("E7-1-form", "the teacher's per-question page", false, { elemen_lapor_kunci: 0, url: new URL(j.page.url()).pathname, teks: (await badan()).slice(0, 200) }); return; }
     ITEM = await k.getAttribute("data-lapor-kunci");
     const f = await k.evaluate((e) => { const fm = e.querySelector("form"); if (!fm) return { form: false };
       return { form: true, radios: [...fm.querySelectorAll("input[type=radio][name=sebab]")].map((r) => ({ nilai: r.value, wajib: r.required })), catatan: (() => { const t = fm.querySelector("textarea[name=catatan]"); return t ? { ada: true, wajib: t.required, maks: t.maxLength } : { ada: false }; })(), teks: fm.innerText.replace(/\s+/g, " ").trim() }; });
