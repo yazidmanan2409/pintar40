@@ -28,7 +28,7 @@ const GURU = { key: "guru", tujuan: "MENGAJAR", email: "alpha-guru@synthetic.pin
 const KADEP = { key: "kadep", tujuan: "MENGAJAR", email: "alpha-hod@synthetic.pintar.test", password: "Sintetis-AlphaHod-48!" };
 const KADEP_STUDIO = { ...KADEP, key: "kadep-studio", tujuan: "MENGELOLA" };
 const ADMIN = { key: "admin", tujuan: "MENGELOLA", email: "alpha-admin@synthetic.pintar.test", password: "Sintetis-AlphaAdmin-27!" };
-const PEMILIK = { key: "pemilik", tujuan: "MENGELOLA", pilih: "MENGELOLA:PLATFORM", email: "sysadmin@synthetic.pintar.test", password: "Sintetis-Sys-91!" };
+const PEMILIK = { key: "pemilik", tujuan: "MENGELOLA", teks: "Kurikulum Nasional", email: "sysadmin@synthetic.pintar.test", password: "Sintetis-Sys-91!" };
 const CATATAN = "Catatan jalan E7: murid kami memilih B semua";
 mkdirSync(OUT, { recursive: true });
 const sql = (q) => execFileSync("psql", [DB, "-At", "-v", "ON_ERROR_STOP=1", "-c", q], { encoding: "utf8" }).trim();
@@ -108,7 +108,8 @@ async function masuk(browser, p, lebar = 1280) {
   const pintu = page.locator('[data-pemilih="konteks"] button[data-konteks]');
   if (await pintu.count()) {
     const kunci = await pintu.evaluateAll((bs) => bs.map((b) => b.getAttribute("data-konteks")));
-    const pilih = (p.pilih && kunci.includes(p.pilih) ? p.pilih : undefined) ?? kunci.find((k) => k === p.tujuan) ?? kunci.find((k) => k.split(":")[0] === p.tujuan) ?? kunci[0];
+    const dariTeks = p.teks ? await pintu.evaluateAll((bs, t) => bs.find((b) => (b.textContent ?? "").includes(t))?.getAttribute("data-konteks") ?? null, p.teks) : null;
+    const pilih = dariTeks ?? kunci.find((k) => k === p.tujuan) ?? kunci.find((k) => k.split(":")[0] === p.tujuan) ?? kunci[0];
     await page.locator(`[data-pemilih="konteks"] button[data-konteks="${pilih}"]`).click();
     await page.waitForURL((u) => u.pathname !== "/", { timeout: SLOW }).catch(() => {});
     await page.waitForLoadState("networkidle");
