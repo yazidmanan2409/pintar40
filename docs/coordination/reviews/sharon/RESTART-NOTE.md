@@ -2,7 +2,9 @@
 
 Branch `claude/gracious-lamport-0m1qjr`; README.md is the index, newest row first. Every ruling and review is pushed. **No scheduled action of mine is pending** (the three enabled scheduled tasks on this account are Bob's check-in and the morning brief and heartbeat of other sessions, not mine).
 
-## State at day close
+**Update 03:58Z 12 Dec: E7 closed on staging (merge 42468712, 335 applied). Next: E6b (test-only; frozen sha = E6b + plain merge of main after E7; my build-time rulings of 02:55Z stand), then E7b (HoD form; my question-level data-access review BEFORE implementation), then F/G/H. AR-E is not fully closed until E7b is accepted.**
+
+## State at day close (11 Dec)
 AR-E closed today: E4b1+E4b4 (merge 0b0f932d), E4d (ece3bd9f), E5 (46fc86e2; S8 closed), E6 (701b7b8d; test-only, no S8). main 701b7b8d, main ci 48792587645 success 19/19. Staging 334 / 20270131170000.
 
 ## Next, in the owner's order (tomorrow)
