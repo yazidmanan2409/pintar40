@@ -10,6 +10,7 @@ import { judulHalaman } from "@/lib/judul-halaman";
 import { KUNCI_SEBAB, KUNCI_STATUS, KUNCI_TUTUP_SEBAB, SEBAB, TUTUP, type Sebab, type StatusLaporan, type Tutup } from "@/lib/laporan-kunci-kontrak";
 import BarisHasil from "@/components/BarisHasil";
 import TombolKirim from "@/components/TombolKirim";
+import SimpanIsian from "@/components/SimpanIsian";
 import { tutupLaporanKunciAksi } from "../laporan-kunci-aksi";
 
 export const generateMetadata = judulHalaman("/studio/tinjau");
@@ -26,7 +27,7 @@ export const generateMetadata = judulHalaman("/studio/tinjau");
  * language (UX-25), and an empty queue is the Empty state.
  */
 export default async function Tinjau({ searchParams }: { searchParams: Promise<{ tutup?: string; q?: string }> }) {
-  const { tutup } = await searchParams;
+  const { tutup, q: soalTutup } = await searchParams;
   // CR-87: a tab not this person's sends them to Studio's home (src/lib/studio-tab.ts); the database still decides
   if (!(await tabSaya()).includes("tinjau")) redirect("/studio");
   const supabase = await supabaseServer();
@@ -121,7 +122,7 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
                       {l.catatan ? <span>{s("studio.tinjau.laporan.catatan").replace("{catatan}", l.catatan)}</span> : null}
                       {l.milik && l.course ? <Link href={`/studio/paket/${l.course}`}>{s("studio.tinjau.laporan.buka")}</Link> : null}
                       {l.milik && l.item && l.status === "OPEN" && laporanSekolah.findIndex((x) => x.item === l.item && x.status === "OPEN") === i
-                        ? <FormTutup item={l.item} s={s} /> : null}
+                        ? <FormTutup item={l.item} s={s} ditolak={tutup === "gagal" && soalTutup === l.item} pemilik={me ?? ""} /> : null}
                     </span>
                   </div>
                 ))}
@@ -132,7 +133,7 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
                       <span>{s(m.laporan === 1 ? "studio.kunci.laporan.jumlah.satu" : "studio.kunci.laporan.jumlah.banyak").replace("{n}", String(m.laporan))}</span>
                       {SEBAB.filter((k) => (m.sebab[k] ?? 0) > 0).map((k) => <span key={k}>{s(KUNCI_SEBAB[k])}: {m.sebab[k]}</span>)}
                       <Link href={`/studio/paket/${m.course}`}>{s("studio.tinjau.laporan.buka")}</Link>
-                      <FormTutup item={m.item} s={s} />
+                      <FormTutup item={m.item} s={s} ditolak={tutup === "gagal" && soalTutup === m.item} pemilik={me ?? ""} />
                     </span>
                   </div>
                 ))}
@@ -163,9 +164,10 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
 }
 
 /** E7: the owner's decider closes a question's open reports without changing the key: a required closed reason, the one button. */
-function FormTutup({ item, s }: { item: string; s: (k: HleEvent) => string }) {
+function FormTutup({ item, s, ditolak, pemilik }: { item: string; s: (k: HleEvent) => string; ditolak: boolean; pemilik: string }) {
   return (
-    <form action={tutupLaporanKunciAksi} className="pin-form" data-tutup={item}>
+    <form action={tutupLaporanKunciAksi} id={`tutup-${item}`} className="pin-form" data-tutup={item}>
+      <SimpanIsian form={`tutup-${item}`} ditolak={ditolak} pemilik={pemilik} />
       <input type="hidden" name="item" value={item} />
       <fieldset>
         <legend>{s("studio.tinjau.laporan.tutup.sebab")}</legend>

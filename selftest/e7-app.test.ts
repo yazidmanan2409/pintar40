@@ -71,7 +71,7 @@ export const e7AppTests: SelfTest[] = [
       c.expect(!/from\("(key_reports|key_report_raises)"\)/.test(tinjau), "the section reads the report tables directly");
       c.expect(/l\.milik && l\.course \? <Link/.test(tinjau), "«Buka soal» is not drawn for an owned report only");
       c.expect(/l\.some\(\(l\) => !l\.milik\)|laporanSekolah\.some\(\(l\) => !l\.milik\)/.test(tinjau) && /studio\.tinjau\.laporan\.arti\.penerima/.test(tinjau), "a receiving school is not told the penerima line");
-      c.expect(/<form action=\{tutupLaporanKunciAksi\}/.test(tinjau) && /\{TUTUP\.map\(\(k\) => \(/.test(tinjau) && /type="radio" name="sebab" value=\{k\} required/.test(tinjau) && /<TombolKirim sibuk=/.test(tinjau), "the dismissal is not a form with a required closed reason and the one button");
+      c.expect(/<form action=\{tutupLaporanKunciAksi\}/.test(tinjau) && /\{TUTUP\.map\(\(k\) => \(/.test(tinjau) && /type="radio" name="sebab" value=\{k\} required/.test(tinjau) && /<TombolKirim sibuk=/.test(tinjau) && /<SimpanIsian form=\{`tutup-\$\{item\}`\} ditolak=\{/.test(tinjau), "the dismissal is not a form with a required closed reason, the one button and what was sent kept for a refusal");
       c.expect(/l\.milik && l\.item && l\.status === "OPEN"/.test(tinjau) && /<FormTutup item=\{m\.item\}/.test(tinjau), "the dismissal control is not drawn only for the owner's own open reports and its counts");
       c.expect(/KUNCI_STATUS\[l\.status\]/.test(tinjau), "the section does not say the state beside each report");
       // 5. plants
