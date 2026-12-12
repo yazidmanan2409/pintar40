@@ -221,6 +221,7 @@ import { b6kTests } from "./b6k.test";
 import { d168Tests } from "./d168.test";
 import { b0Tests } from "./b0.test";
 import { e6Tests } from "./e6-db.test";
+import { e6bTests } from "./e6b-db.test";
 import { e7DbTests } from "./e7-db.test";
 import { e7AppTests } from "./e7-app.test";
 import { a1Tests } from "./a1.test";
@@ -2444,6 +2445,7 @@ export const staticTests: SelfTest[] = [
   ...d168Tests,
   ...b0Tests,
   ...e6Tests,
+  ...e6bTests,
   ...e7DbTests,
   ...e7AppTests,
   ...b0LayarTests.filter((x) => x.id === "B0-K02"),
