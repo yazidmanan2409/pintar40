@@ -3233,3 +3233,21 @@ Owner direction (11 Dec):
 - Main ci on the merge commit: run 48923683364 success 03:56:21Z, 19/19, selftest 1763 passed 0 failed. S8 inputs sent to Sharon 03:58Z. E7 CLOSED.
 - Carry-forwards to the owner's list (Sharon): E7b (HoD form; Sharon's data-access review first), the free-note caveat, the preselected first reason.
 - Next: E6b. Second Eye merges main into ar79/e6b, tree check against the preflighted tree, push, draft PR; Sharon's E6b rulings of 02:55Z apply (paths-record sentence corrected, manifest proves, five runs per state).
+
+## 12 Dec ~05:20Z — Owner decision: how E7b is run (design first, scope boundary, triage)
+
+Approved by the owner, in substance:
+
+1. Design before code. Sharon, Daisy and Z-UX review the complete human journey concurrently before implementation begins. Existing final acceptance gates remain unchanged.
+2. A clear scope boundary, including what E7b deliberately does not cover.
+3. Triage of new findings:
+   - Within scope: corrected within E7b. No new unit is created automatically.
+   - Material security, privacy, data integrity or human-journey issue: resolved before acceptance. A separate unit only where a genuine architectural dependency makes separation necessary.
+   - Previously approved functionality: not deferred without the owner's approval.
+   - Non-blocking improvement outside scope: recorded with a named resolution point; no immediate implementation.
+4. Any proposed split needs a clear technical justification and the owner's approval.
+5. The aim is earlier discovery of foreseeable issues, efficient resolution and no unnecessary fragmentation. The design review stays concise and practical; no additional bureaucracy.
+
+Starting facts for the design: the report function merged in E7 (kunci_laporan_kirim) already accepts a raise from a HEAD_OF_DEPARTMENT of the school (E7-D01; registry row on staging). The gap is the head of department's reachable per-question surface and the question-level read behind it, within the appointment scope (the owner's condition 5; Sharon reviews it in the design).
+
+Sequence: Second Eye writes the one-page E7b design (journey, page reused, data read, words, outcome, out-of-scope list) while E6b completes; the three reviewers mark it concurrently; no E7b code before all three have marked it.
