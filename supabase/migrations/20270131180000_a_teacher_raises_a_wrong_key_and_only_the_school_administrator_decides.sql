@@ -48,6 +48,8 @@ end $$;
 revoke all on function public.laporan_tolak(text) from public, anon, authenticated, service_role;
 
 -- ═══════════════════════════════════════════════════════════ the tables
+-- created_at is the clock's own time, not the transaction's: the latest report of a school on a question is read by it, and two reports made in one
+-- transaction must still order (a proposal's and the raise after it)
 create table public.key_reports (
   id                   uuid primary key default gen_random_uuid(),
   institution_id       uuid not null references public.institutions(id),
@@ -56,7 +58,7 @@ create table public.key_reports (
   status               text not null default 'OPEN' check (status in ('OPEN', 'PROPOSED', 'DISMISSED')),
   dismissal_code       text check (dismissal_code in ('KEY_STANDS', 'OTHER')),
   correction_id        uuid references public.key_corrections(id),
-  created_at           timestamptz not null default now(),
+  created_at           timestamptz not null default clock_timestamp(),
   decided_at           timestamptz,
   constraint key_reports_dismissal check ((status = 'DISMISSED') = (dismissal_code is not null)),
   constraint key_reports_decided check ((status = 'OPEN') = (decided_at is null))
@@ -75,7 +77,7 @@ create table public.key_report_raises (
   reporter_person_id uuid not null references public.persons(id),
   reason_code        text not null check (reason_code in ('KEY_WRONG', 'MANY_RIGHT', 'NONE_RIGHT', 'UNCLEAR')),
   note               text check (note is null or char_length(note) <= 300),
-  created_at         timestamptz not null default now(),
+  created_at         timestamptz not null default clock_timestamp(),
   unique (report_id, reporter_person_id)
 );
 create index key_report_raises_pelapor on public.key_report_raises (reporter_person_id, created_at);
