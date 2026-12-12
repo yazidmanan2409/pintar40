@@ -3208,3 +3208,18 @@ Owner direction (11 Dec):
 - **Owner observations** (for the post-4.1 rationalisation; no infrastructure change today):
   - Concurrent test runs on shared infrastructure have again made comparison evidence unreliable. This strengthens the case for isolated verification environments.
   - Good practice noted: reusing the existing teacher page for the HoD; not weakening the word guard; re-running a contaminated comparison under clean conditions.
+
+### 12 Dec 01:10Z: Owner APPROVED, HoD reporting screen sequenced into E7b
+
+- **Finding (Second Eye, checked first as Sharon asked):** a HoD reaches the class page, but /mengajar/[kelas]/soal refuses them. Its data, teacher_question_evidence, is EDUCATOR-only. No per-question screen exists that a HoD can reach, and the database already allows a HoD to raise (Sharon's ruling).
+- **Owner decision, verbatim in substance:**
+  1. E7 completes with its remaining approved scope and all existing acceptance gates.
+  2. E7b is a separate, bounded unit after E6b and before F/G/H.
+  3. HoD reporting stays MANDATORY for 4.1. This is a sequencing decision, not a scope reduction.
+  4. Before building E7b, establish whether an existing page or component can be safely extended. A new page only if genuinely necessary.
+  5. Sharon reviews the question-level data access requirements before implementation. Grant only the minimum access needed, within the HoD's authorised appointment scope.
+  6. Daisy and Z-UX keep their acceptance responsibilities. The complete HoD journey is verified, including the outcome.
+  7. AR-E is NOT declared fully closed until E7b is accepted.
+  - No other scope changes are authorised.
+- **Order:** E7 (finishing), then E6b (test-only), then E7b, then W1. AR-E now has 17 units, 14 closed.
+- **E7 status:** round two at e09ead19 (local); final preflight running since 00:10Z; walk 10/10; the 8 environment failures are identical on main under clean conditions; Daisy SAMA 36.
