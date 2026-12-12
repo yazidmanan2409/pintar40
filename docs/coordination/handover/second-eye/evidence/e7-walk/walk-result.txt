@@ -1,0 +1,13 @@
+PASS E7-W1 FINDING: the head of department reaches the class (true) but the per-question page refuses (true): question-level evidence is the class's EDUCATOR's (teacher_question_evidence), so the form has no screen for them
+PASS E7-W2 the teacher raises and reads «✓Laporan Anda sudah sampai ke Admin sekolah. Kunci soal ini belum berubah. Belum diputuskan · Laporan ini sudah sampai ke pemilik materi. Belum ada keputusan.»
+PASS E7-W3 the receiving admin reads «Laporan kunci jawaban keliru Kunci materi ini hanya dapat diperbaiki oleh pemilik materi. Laporan ini sampai kepadanya sebagai hitungan, tanpa nama dan tanpa catatan. Guru Alpha (sintetis) melaporkan », no «Buka soal», no dismiss control
+PASS E7-W4 the head of department at /studio/tinjau sees no wrong-key section
+PASS E7-W5a the owner (at /studio/tinjau) reads «Laporan kunci jawaban keliru Anda yang memutuskan apakah kunci soal diperbaiki. Melapor tidak mengubah kunci. Laporan kunci dari sekolah yang menerima materi ini 1 laporan Lebih da»: a count, no note, no reporter, no school
+PASS E7-W5b the owner closes the report and reads «Laporan kunci jawaban keliru ✓Laporan ditutup tanpa mengubah kunci. Pelapor akan melihat alasannya. Belum ada laporan ku»; the count row is gone
+PASS E7-W6a the teacher reads the outcome beside its label («Kunci tidak diubah · Kunci soal ini sudah diperiksa dan tetap berlaku. Laporkan kunci keliru Pemilik materi yang memutuskan. Dengan melapor,»)
+PASS E7-W6b the receiving admin reads the closed report with its label («Laporan kunci jawaban keliru Kunci materi ini hanya dapat diperbaiki oleh pemilik materi. Laporan ini sampai kepadanya sebagai hitungan, tan»)
+PASS E7-W7-390 at 390px no horizontal scroll on the teacher's page (true) and the admin's section (true)
+PASS E7-W7-320 at 320px no horizontal scroll on the teacher's page (true) and the admin's section (true)
+10/10 passed
+
+[exited with code 0]
