@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-12 01:10Z | E7 HoD disposition | owner's written disposition: HoD form out of E7, into E7b (my data-access review before implementation); condition 1 met for E7 | [E7-BUILD-TIME-NOTES.md](E7-BUILD-TIME-NOTES.md) |
 | 2026-12-11 22:38Z | E7 build-time | five conditions in one message (HoD reachability, cap line, dismissal and outcome, BEFORE ACLs of the patched functions, array bound); SEEN struck | [E7-BUILD-TIME-NOTES.md](E7-BUILD-TIME-NOTES.md) |
 | 2026-12-11 14:12Z | E6 closure | merged 701b7b8d, main ci 48792587645 success 19/19; no S8 | [E6-REVIEW-76a9efd2.md](E6-REVIEW-76a9efd2.md) |
 | 2026-12-11 13:24Z | E6 FINAL | FINAL on 76a9efd2 (ci 48783610530 success 19/19 with E6-C01 in CI's log, journeys 48784270249 success RELEASE_SHA 76a9efd2, selftest-only diff, manifest proves as ruled); no S8 | [E6-REVIEW-76a9efd2.md](E6-REVIEW-76a9efd2.md) |
