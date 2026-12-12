@@ -1,0 +1,20 @@
+SAMPAI       ar-e7 1280 E7-1 the teacher's form on the per-question page; a raise; the state beside its label
+SAMPAI       ar-e7 1280 E7-2 the receiving school's admin: its own section with the reporter and the note, no «Buka soal», no dismiss control
+SAMPAI       ar-e7 1280 E7-3a the owner school's admin: counts only, the reason with its count, the dismiss form
+SAMPAI       ar-e7 1280 E7-5 a head of department, a learner and a signed-out visitor see none of the section
+SAMPAI       ar-e7 1280 E7-3b LAST: the owner's admin dismisses; the confirmation; the waiting count cleared
+SAMPAI       ar-e7 1280 E7-4 the teacher and the receiving admin read the outcome, never the owner's reasoning
+SAMPAI       ar-e7 390 E7-1 the teacher's form on the per-question page; a raise; the state beside its label
+SAMPAI       ar-e7 390 E7-2 the receiving school's admin: its own section with the reporter and the note, no «Buka soal», no dismiss control
+SAMPAI       ar-e7 390 E7-3a the owner school's admin: counts only, the reason with its count, the dismiss form
+SAMPAI       ar-e7 390 E7-5 a head of department, a learner and a signed-out visitor see none of the section
+SAMPAI       ar-e7 390 E7-3b LAST: the owner's admin dismisses; the confirmation; the waiting count cleared
+SAMPAI       ar-e7 390 E7-4 the teacher and the receiving admin read the outcome, never the owner's reasoning
+SAMPAI       ar-e7 320 E7-1 the teacher's form on the per-question page; a raise; the state beside its label
+SAMPAI       ar-e7 320 E7-2 the receiving school's admin: its own section with the reporter and the note, no «Buka soal», no dismiss control
+SAMPAI       ar-e7 320 E7-3a the owner school's admin: counts only, the reason with its count, the dismiss form
+SAMPAI       ar-e7 320 E7-5 a head of department, a learner and a signed-out visitor see none of the section
+SAMPAI       ar-e7 320 E7-3b LAST: the owner's admin dismisses; the confirmation; the waiting count cleared
+SAMPAI       ar-e7 320 E7-4 the teacher and the receiving admin read the outcome, never the owner's reasoning
+ar-e7: 0 red assertion(s)
+E7 check: ACCEPTED

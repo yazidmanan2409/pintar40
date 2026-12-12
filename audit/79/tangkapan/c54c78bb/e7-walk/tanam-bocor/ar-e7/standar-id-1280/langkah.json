@@ -1,0 +1,152 @@
+{
+  "perjalanan": "ar-e7",
+  "nama": "AR-E E7 · a teacher raises a wrong key; the owner's admin decides",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-12T02:44:31.807Z",
+  "langkah": [
+    {
+      "id": "E7-1",
+      "judul": "the teacher's form on the per-question page; a raise; the state beside its label",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e7-guru-form",
+        "02-e7-guru-sesudah"
+      ],
+      "amatan": [],
+      "data": {
+        "item": "091db981-b917-4556-a9e2-ac94715a2a92",
+        "form_awal": {
+          "form": true,
+          "radios": [
+            {
+              "nilai": "KEY_WRONG",
+              "wajib": true
+            },
+            {
+              "nilai": "MANY_RIGHT",
+              "wajib": true
+            },
+            {
+              "nilai": "NONE_RIGHT",
+              "wajib": true
+            },
+            {
+              "nilai": "UNCLEAR",
+              "wajib": true
+            }
+          ],
+          "catatan": {
+            "ada": true,
+            "wajib": false,
+            "maks": 300
+          },
+          "teks": "Laporkan kunci keliru Pemilik materi yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain. Apa yang tampak keliru? Kunci tampak salah Lebih dari satu pilihan tampak benar Tidak ada pilihan yang tampak benar Soalnya tidak jelas Catatan untuk Admin sekolah Anda (boleh dikosongkan, paling banyak 300 karakter). Hanya sekolah Anda yang membacanya. Kirim ke Admin sekolah"
+        },
+        "sesudah": {
+          "url": "/mengajar/4e1d1701-0289-4cf4-9918-f55609b091bf/soal?penugasan=61756317-338a-4cc4-9323-1a5fa059a9ad&lapor=ok&q=091db981-b917-4556-a9e2-ac94715a2a92#soal-091db981-b917-4556-a9e2-ac94715a2a92",
+          "status": "OPEN",
+          "form_lagi": 0,
+          "teks": "✓Laporan Anda sudah sampai ke Admin sekolah. Kunci soal ini belum berubah. Belum diputuskan · Laporan ini sudah sampai ke pemilik materi. Belum ada keputusan."
+        }
+      },
+      "tab": 0,
+      "url": "/mengajar/4e1d1701-0289-4cf4-9918-f55609b091bf/soal",
+      "ms": 8409
+    },
+    {
+      "id": "E7-2",
+      "judul": "the receiving school's admin: its own section with the reporter and the note, no «Buka soal», no dismiss control",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e7-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "bagian": "Laporan kunci jawaban keliru Kunci materi ini hanya dapat diperbaiki oleh pemilik materi. Laporan ini sampai kepadanya sebagai hitungan, tanpa nama dan tanpa catatan. Lina Marlina melaporkan satu soal. Alasan: Lebih dari satu pilihan tampak benar Belum diputuskan Catatan: Sintetis: kunci soal ini tampak keliru (audit E7). Buka soal",
+        "baris": {
+          "baris": 1,
+          "pemilik": 0,
+          "buka": 1,
+          "tutup": 1,
+          "status": "OPEN"
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 6333
+    },
+    {
+      "id": "E7-3a",
+      "judul": "the owner school's admin: counts only, the reason with its count, the dismiss form",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e7-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "bagian": "Laporan kunci jawaban keliru Anda yang memutuskan apakah kunci soal diperbaiki. Melapor tidak mengubah kunci. Laporan kunci dari sekolah yang menerima materi ini 1 laporan Lebih dari satu pilihan tampak benar: 1 Buka soal Pilih alasannya Kunci tetap berlaku Alasan lain Tidak mengubah kunci Lina Marlina · Sintetis: kunci soal ini tampak keliru (audit E7).",
+        "baris": {
+          "masuk": 1,
+          "baris_teks": "Laporan kunci dari sekolah yang menerima materi ini 1 laporan Lebih dari satu pilihan tampak benar: 1 Buka soal Pilih alasannya Kunci tetap berlaku Alasan lain Tidak mengubah kunci Lina Marlina · Sintetis: kunci soal ini tampak keliru (audit E7).",
+          "form": true,
+          "radios": [
+            {
+              "nilai": "KEY_STANDS",
+              "wajib": true
+            },
+            {
+              "nilai": "OTHER",
+              "wajib": true
+            }
+          ],
+          "tombol": "Tidak mengubah kunci",
+          "pelapor_baris": 0
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 5451
+    },
+    {
+      "id": "E7-5",
+      "judul": "a head of department, a learner and a signed-out visitor see none of the section",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-e7-kaprodi",
+        "06-e7-murid",
+        "07-e7-tanpa-masuk"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "kaprodi": {
+            "url": "/studio/tinjau",
+            "bagian": 1,
+            "baris": 0
+          },
+          "murid": {
+            "url": "/studio/tinjau",
+            "bagian": 0,
+            "baris": 0
+          },
+          "tanpa-masuk": {
+            "url": "/masuk",
+            "bagian": 0,
+            "baris": 0
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/masuk",
+      "ms": 15008
+    }
+  ],
+  "selesai": "2026-12-12T02:45:07.101Z",
+  "sampai_akhir": true
+}

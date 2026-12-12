@@ -1,0 +1,197 @@
+{
+  "perjalanan": "ar-e7",
+  "nama": "AR-E E7 · a teacher raises a wrong key; the owner's admin decides",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-12T02:35:12.733Z",
+  "langkah": [
+    {
+      "id": "E7-1",
+      "judul": "the teacher's form on the per-question page; a raise; the state beside its label",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e7-guru-form",
+        "02-e7-guru-sesudah"
+      ],
+      "amatan": [],
+      "data": {
+        "item": "1e2c7018-2bb9-4673-aa19-d9a54afa7f32",
+        "form_awal": {
+          "form": true,
+          "radios": [
+            {
+              "nilai": "KEY_WRONG",
+              "wajib": true
+            },
+            {
+              "nilai": "MANY_RIGHT",
+              "wajib": true
+            },
+            {
+              "nilai": "NONE_RIGHT",
+              "wajib": true
+            },
+            {
+              "nilai": "UNCLEAR",
+              "wajib": true
+            }
+          ],
+          "catatan": {
+            "ada": true,
+            "wajib": false,
+            "maks": 300
+          },
+          "teks": "Laporkan kunci keliru Pemilik materi yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain. Apa yang tampak keliru? Kunci tampak salah Lebih dari satu pilihan tampak benar Tidak ada pilihan yang tampak benar Soalnya tidak jelas Catatan untuk Admin sekolah Anda (boleh dikosongkan, paling banyak 300 karakter). Hanya sekolah Anda yang membacanya. Kirim ke Admin sekolah"
+        },
+        "sesudah": {
+          "url": "/mengajar/58dcafb9-1435-4dfe-96cd-82539dc1c622/soal?penugasan=d704f04e-89cd-4e0b-89e9-f8156800c88b&lapor=ok&q=1e2c7018-2bb9-4673-aa19-d9a54afa7f32#soal-1e2c7018-2bb9-4673-aa19-d9a54afa7f32",
+          "status": "OPEN",
+          "form_lagi": 0,
+          "teks": "✓Laporan Anda sudah sampai ke Admin sekolah. Kunci soal ini belum berubah. Belum diputuskan · Laporan ini sudah sampai ke pemilik materi. Belum ada keputusan."
+        }
+      },
+      "tab": 0,
+      "url": "/mengajar/58dcafb9-1435-4dfe-96cd-82539dc1c622/soal",
+      "ms": 7938
+    },
+    {
+      "id": "E7-2",
+      "judul": "the receiving school's admin: its own section with the reporter and the note, no «Buka soal», no dismiss control",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e7-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "bagian": "Laporan kunci jawaban keliru Kunci materi ini hanya dapat diperbaiki oleh pemilik materi. Laporan ini sampai kepadanya sebagai hitungan, tanpa nama dan tanpa catatan. Lina Marlina melaporkan satu soal. Alasan: Lebih dari satu pilihan tampak benar Belum diputuskan Catatan: Sintetis: kunci soal ini tampak keliru (audit E7).",
+        "baris": {
+          "baris": 1,
+          "pemilik": 0,
+          "buka": 0,
+          "tutup": 0,
+          "status": "OPEN"
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 5625
+    },
+    {
+      "id": "E7-3a",
+      "judul": "the owner school's admin: counts only, the reason with its count, the dismiss form",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e7-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "bagian": "Laporan kunci jawaban keliru Anda yang memutuskan apakah kunci soal diperbaiki. Melapor tidak mengubah kunci. Laporan kunci dari sekolah yang menerima materi ini 1 laporan Lebih dari satu pilihan tampak benar: 1 Buka soal Pilih alasannya Kunci tetap berlaku Alasan lain Tidak mengubah kunci",
+        "baris": {
+          "masuk": 1,
+          "baris_teks": "Laporan kunci dari sekolah yang menerima materi ini 1 laporan Lebih dari satu pilihan tampak benar: 1 Buka soal Pilih alasannya Kunci tetap berlaku Alasan lain Tidak mengubah kunci",
+          "form": true,
+          "radios": [
+            {
+              "nilai": "KEY_STANDS",
+              "wajib": true
+            },
+            {
+              "nilai": "OTHER",
+              "wajib": true
+            }
+          ],
+          "tombol": "Tidak mengubah kunci",
+          "pelapor_baris": 0
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 5565
+    },
+    {
+      "id": "E7-5",
+      "judul": "a head of department, a learner and a signed-out visitor see none of the section",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-e7-kaprodi",
+        "06-e7-murid",
+        "07-e7-tanpa-masuk"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "kaprodi": {
+            "url": "/studio/tinjau",
+            "bagian": 0,
+            "baris": 0
+          },
+          "murid": {
+            "url": "/studio/tinjau",
+            "bagian": 0,
+            "baris": 0
+          },
+          "tanpa-masuk": {
+            "url": "/masuk",
+            "bagian": 0,
+            "baris": 0
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/masuk",
+      "ms": 14720
+    },
+    {
+      "id": "E7-3b",
+      "judul": "LAST: the owner's admin dismisses; the confirmation; the waiting count cleared",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-e7-pemilik-sesudah"
+      ],
+      "amatan": [],
+      "data": {
+        "sesudah": {
+          "url": "/studio/tinjau?tutup=ok&q=1e2c7018-2bb9-4673-aa19-d9a54afa7f32#laporan-1e2c7018-2bb9-4673-aa19-d9a54afa7f32",
+          "masuk": 0,
+          "form": 0,
+          "n": "0",
+          "bagian": "Laporan kunci jawaban keliru ✓Laporan ditutup tanpa mengubah kunci. Pelapor akan melihat alasannya. Belum ada laporan kunci jawaban.",
+          "db": "DISMISSED:KEY_STANDS"
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 7544
+    },
+    {
+      "id": "E7-4",
+      "judul": "the teacher and the receiving admin read the outcome, never the owner's reasoning",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-e7-guru-hasil",
+        "10-e7-penerima-hasil"
+      ],
+      "amatan": [],
+      "data": {
+        "guru": {
+          "status": "DISMISSED",
+          "teks": "Kunci tidak diubah · Kunci soal ini sudah diperiksa dan tetap berlaku. Laporkan kunci keliru Pemilik materi yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain. Apa yang tampak keliru? Kunci tampak salah Lebih dari satu pilihan tampak benar Tidak ada pilihan yang tampak benar Soalnya tidak jelas Catatan untuk Admin sekolah Anda (boleh dikosongkan, paling banyak 300 karakter). Hanya sekolah Anda yang membacanya. Kirim ke Admin sekolah"
+        },
+        "penerima": {
+          "status": "DISMISSED",
+          "bagian": "Laporan kunci jawaban keliru Kunci materi ini hanya dapat diperbaiki oleh pemilik materi. Laporan ini sampai kepadanya sebagai hitungan, tanpa nama dan tanpa catatan. Lina Marlina melaporkan satu soal. Alasan: Lebih dari satu pilihan tampak benar Kunci tidak diubah · Kunci tetap berlaku Catatan: Sintetis: kunci soal ini tampak keliru (audit E7)."
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 10836
+    }
+  ],
+  "selesai": "2026-12-12T02:36:05.053Z",
+  "sampai_akhir": true
+}

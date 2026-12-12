@@ -1,0 +1,136 @@
+{
+  "perjalanan": "ar-e7",
+  "nama": "AR-E E7 · a teacher raises a wrong key; the owner's admin decides",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-12T02:48:30.382Z",
+  "langkah": [
+    {
+      "id": "E7-1",
+      "judul": "the teacher's form on the per-question page; a raise; the state beside its label",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e7-guru-sin-lapor"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/mengajar/3fa0bdba-b306-46f5-9b0d-681bf412c32c/soal"
+      },
+      "tab": 0,
+      "url": "/mengajar/3fa0bdba-b306-46f5-9b0d-681bf412c32c/soal",
+      "ms": 5971
+    },
+    {
+      "id": "E7-2",
+      "judul": "the receiving school's admin: its own section with the reporter and the note, no «Buka soal», no dismiss control",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-e7-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "bagian": "",
+        "baris": {
+          "baris": 0,
+          "pemilik": 0,
+          "buka": 0,
+          "tutup": 0,
+          "status": null
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 6465
+    },
+    {
+      "id": "E7-3a",
+      "judul": "the owner school's admin: counts only, the reason with its count, the dismiss form",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e7-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "bagian": "",
+        "baris": {
+          "masuk": 0,
+          "baris_teks": "",
+          "form": false,
+          "radios": [],
+          "tombol": "",
+          "pelapor_baris": 0
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 5721
+    },
+    {
+      "id": "E7-5",
+      "judul": "a head of department, a learner and a signed-out visitor see none of the section",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e7-kaprodi",
+        "05-e7-murid",
+        "06-e7-tanpa-masuk"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "kaprodi": {
+            "url": "/studio/tinjau",
+            "bagian": 0,
+            "baris": 0
+          },
+          "murid": {
+            "url": "/studio/tinjau",
+            "bagian": 0,
+            "baris": 0
+          },
+          "tanpa-masuk": {
+            "url": "/masuk",
+            "bagian": 0,
+            "baris": 0
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/masuk",
+      "ms": 15417
+    },
+    {
+      "id": "E7-3b",
+      "judul": "LAST: the owner's admin dismisses; the confirmation; the waiting count cleared",
+      "hasil": "BERHENTI",
+      "layar": [
+        "07-E7-3b-berhenti"
+      ],
+      "amatan": [
+        "locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-laporan-kunci] [data-tutup]').first().locator('input[type=radio][name=sebab][value=KEY_STANDS]')\u001b[22m\n"
+      ],
+      "data": {},
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "teks_layar": "Langsung ke isi PINTAR Ciutkan navigasi PINTAR Kurikulum Nasional Studio Laporkan masalah ID EN Masuk sebagai Dina Lestari Keluar Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Aturan Asesmen Bank Soal Tinjauan Integritas Antrean Tinjauan Tidak ada yang menunggu tinjauan Anda.",
+      "ms": 34863
+    },
+    {
+      "id": "E7-4",
+      "judul": "the teacher and the receiving admin read the outcome, never the owner's reasoning",
+      "hasil": "TIDAK_DIJALAN",
+      "layar": [],
+      "amatan": [
+        "the walk stopped at E7-3b"
+      ],
+      "data": {},
+      "tab": 0
+    }
+  ],
+  "selesai": "2026-12-12T02:49:38.916Z",
+  "sampai_akhir": false
+}

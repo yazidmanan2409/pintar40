@@ -1,0 +1,8 @@
+{"id":"PRE-E7","titik":"database","hasil":"HIJAU","sesi_selesai":"2","waktu":"2026-12-12T02:40:46.961Z"}
+{"id":"E7-1-form","titik":"the teacher's form","hasil":"HIJAU","form":true,"radios":4,"catatan":{"ada":true,"wajib":false,"maks":300},"arti_diterima":true,"waktu":"2026-12-12T02:40:52.230Z"}
+{"id":"E7-1-raise","titik":"after the raise","hasil":"HIJAU","status":"OPEN","terkirim":true,"label_belum":true,"form_lagi":0,"waktu":"2026-12-12T02:40:54.889Z"}
+{"id":"E7-2","titik":"receiving admin's section","hasil":"HIJAU","baris":{"baris":1,"pemilik":0,"buka":0,"tutup":0,"status":"OPEN"},"pelapor":true,"catatan":true,"label_belum":true,"waktu":"2026-12-12T02:41:00.357Z"}
+{"id":"E7-3a","titik":"owner admin's section","hasil":"HIJAU","masuk":1,"hitungan":"Key reports from schools that received this material 1 report More than one option looks right: 1 Open the question Choose the reason The key stands Another rea","nama_guru":false,"nama_sekolah":false,"catatan":false,"radios":[{"nilai":"KEY_STANDS","wajib":true},{"nilai":"OTHER","wajib":true}],"tombol":"Leave the key unchanged","waktu":"2026-12-12T02:41:05.506Z"}
+{"id":"E7-5","titik":"no section","hasil":"HIJAU","akses":{"kaprodi":{"url":"/studio/tinjau","bagian":0,"baris":0},"murid":{"url":"/studio/tinjau","bagian":0,"baris":0},"tanpa-masuk":{"url":"/masuk","bagian":0,"baris":0}},"waktu":"2026-12-12T02:41:20.078Z"}
+{"id":"E7-3b","titik":"the dismissal","hasil":"HIJAU","selesai":true,"baris_masuk":0,"form":0,"hitungan_bagian":"0","waktu":"2026-12-12T02:41:27.605Z"}
+{"id":"E7-4","titik":"the outcome","hasil":"HIJAU","guru":{"status":"DISMISSED","label":true,"hasil":true},"penerima":{"status":"DISMISSED","alasan_tetap":true},"waktu":"2026-12-12T02:41:38.388Z"}

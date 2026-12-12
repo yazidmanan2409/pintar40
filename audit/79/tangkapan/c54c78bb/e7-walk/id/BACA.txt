@@ -1,0 +1,47 @@
+EVIDENCE PACKAGE · AR-E E7 check
+Run validity: ACCEPTED
+Product commit: c54c78bb9f273d19198fffe53996666da65edd2f (siap.sh --app READY: siap: disk ok (46.7G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131180000); siap: app ok (pid 12938 from /home/user/ard2, stamped c54c78bb9f27); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-e7-full-id); READY; last migration after load 20270131180000)
+Script commit: 552c59a2c9a1c76a93817bae0335f9052adf0c9d
+Run: 2026-12-12T02:32:18.013Z to 2026-12-12T02:37:54.393Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/e7: c54c78bb9f273d19198fffe53996666da65edd2f at the start (2026-12-12T02:32:19.271Z), c54c78bb9f273d19198fffe53996666da65edd2f at the end (2026-12-12T02:37:54.034Z); asked c54c78bb9f273d19198fffe53996666da65edd2f: SAME
+Steps: 18 REACHED, 0 STOPPED. Assertions: 24 HIJAU, 0 MERAH (3 file(s) ar-e7.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 30 PNG(s).
+Stated limit: the daily-cap refusal is not walked (not reachable cheaply); a head-of-department form is not walked (E7b, the owner's disposition); the owner school is the canonical tenant (kanon.admin) of the distributed chapter; the receiving school is Rajawali (ds.a.*); the teacher raises on the question page of class 8A after a learner's finished sitting
+Files:
+  ar-e7/standar-id-1280/ar-e7.jsonl
+  ar-e7/standar-id-320/ar-e7.jsonl
+  ar-e7/standar-id-390/ar-e7.jsonl
+  ar-e7/standar-id-1280/langkah.json
+  ar-e7/standar-id-320/langkah.json
+  ar-e7/standar-id-390/langkah.json
+  ar-e7/standar-id-1280/01-e7-guru-form.png
+  ar-e7/standar-id-1280/02-e7-guru-sesudah.png
+  ar-e7/standar-id-1280/03-e7-penerima.png
+  ar-e7/standar-id-1280/04-e7-pemilik.png
+  ar-e7/standar-id-1280/05-e7-kaprodi.png
+  ar-e7/standar-id-1280/06-e7-murid.png
+  ar-e7/standar-id-1280/07-e7-tanpa-masuk.png
+  ar-e7/standar-id-1280/08-e7-pemilik-sesudah.png
+  ar-e7/standar-id-1280/09-e7-guru-hasil.png
+  ar-e7/standar-id-1280/10-e7-penerima-hasil.png
+  ar-e7/standar-id-320/01-e7-guru-form.png
+  ar-e7/standar-id-320/02-e7-guru-sesudah.png
+  ar-e7/standar-id-320/03-e7-penerima.png
+  ar-e7/standar-id-320/04-e7-pemilik.png
+  ar-e7/standar-id-320/05-e7-kaprodi.png
+  ar-e7/standar-id-320/06-e7-murid.png
+  ar-e7/standar-id-320/07-e7-tanpa-masuk.png
+  ar-e7/standar-id-320/08-e7-pemilik-sesudah.png
+  ar-e7/standar-id-320/09-e7-guru-hasil.png
+  ar-e7/standar-id-320/10-e7-penerima-hasil.png
+  ar-e7/standar-id-390/01-e7-guru-form.png
+  ar-e7/standar-id-390/02-e7-guru-sesudah.png
+  ar-e7/standar-id-390/03-e7-penerima.png
+  ar-e7/standar-id-390/04-e7-pemilik.png
+  ar-e7/standar-id-390/05-e7-kaprodi.png
+  ar-e7/standar-id-390/06-e7-murid.png
+  ar-e7/standar-id-390/07-e7-tanpa-masuk.png
+  ar-e7/standar-id-390/08-e7-pemilik-sesudah.png
+  ar-e7/standar-id-390/09-e7-guru-hasil.png
+  ar-e7/standar-id-390/10-e7-penerima-hasil.png

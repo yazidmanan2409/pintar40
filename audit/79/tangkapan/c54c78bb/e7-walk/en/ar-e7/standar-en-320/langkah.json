@@ -1,0 +1,197 @@
+{
+  "perjalanan": "ar-e7",
+  "nama": "AR-E E7 · a teacher raises a wrong key; the owner's admin decides",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-12T02:42:36.151Z",
+  "langkah": [
+    {
+      "id": "E7-1",
+      "judul": "the teacher's form on the per-question page; a raise; the state beside its label",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e7-guru-form",
+        "02-e7-guru-sesudah"
+      ],
+      "amatan": [],
+      "data": {
+        "item": "d5d9ee18-6873-46a4-bebc-a73910ad6dd8",
+        "form_awal": {
+          "form": true,
+          "radios": [
+            {
+              "nilai": "KEY_WRONG",
+              "wajib": true
+            },
+            {
+              "nilai": "MANY_RIGHT",
+              "wajib": true
+            },
+            {
+              "nilai": "NONE_RIGHT",
+              "wajib": true
+            },
+            {
+              "nilai": "UNCLEAR",
+              "wajib": true
+            }
+          ],
+          "catatan": {
+            "ada": true,
+            "wajib": false,
+            "maks": 300
+          },
+          "teks": "Report a wrong key The material's owner decides. Reporting does not change this question's key, and you do not propose another one. What looks wrong? The key looks wrong More than one option looks right No option looks right The question is unclear A note for your school administrator (optional, up to 300 characters). Only your school reads it. Send to the school administrator"
+        },
+        "sesudah": {
+          "url": "/mengajar/d495dd3b-607d-4ab4-af8d-9e97cd34b43b/soal?penugasan=58862c58-9c00-4703-953d-6cf5587d5c94&lapor=ok&q=d5d9ee18-6873-46a4-bebc-a73910ad6dd8#soal-d5d9ee18-6873-46a4-bebc-a73910ad6dd8",
+          "status": "OPEN",
+          "form_lagi": 0,
+          "teks": "✓Your report has reached the school administrator. This question's key has not changed. Not decided yet · This report has reached the material's owner. No decision yet."
+        }
+      },
+      "tab": 0,
+      "url": "/mengajar/d495dd3b-607d-4ab4-af8d-9e97cd34b43b/soal",
+      "ms": 7795
+    },
+    {
+      "id": "E7-2",
+      "judul": "the receiving school's admin: its own section with the reporter and the note, no «Buka soal», no dismiss control",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e7-penerima"
+      ],
+      "amatan": [],
+      "data": {
+        "bagian": "Wrong answer-key reports Only the material's owner can correct its key. This report reaches the owner as a count, with no name and no note. Lina Marlina reported a question. Reason: More than one option looks right Not decided yet Note: Sintetis: kunci soal ini tampak keliru (audit E7).",
+        "baris": {
+          "baris": 1,
+          "pemilik": 0,
+          "buka": 0,
+          "tutup": 0,
+          "status": "OPEN"
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 5266
+    },
+    {
+      "id": "E7-3a",
+      "judul": "the owner school's admin: counts only, the reason with its count, the dismiss form",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e7-pemilik"
+      ],
+      "amatan": [],
+      "data": {
+        "bagian": "Wrong answer-key reports You decide whether the question's key is corrected. A report does not change the key. Key reports from schools that received this material 1 report More than one option looks right: 1 Open the question Choose the reason The key stands Another reason Leave the key unchanged",
+        "baris": {
+          "masuk": 1,
+          "baris_teks": "Key reports from schools that received this material 1 report More than one option looks right: 1 Open the question Choose the reason The key stands Another reason Leave the key unchanged",
+          "form": true,
+          "radios": [
+            {
+              "nilai": "KEY_STANDS",
+              "wajib": true
+            },
+            {
+              "nilai": "OTHER",
+              "wajib": true
+            }
+          ],
+          "tombol": "Leave the key unchanged",
+          "pelapor_baris": 0
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 5234
+    },
+    {
+      "id": "E7-5",
+      "judul": "a head of department, a learner and a signed-out visitor see none of the section",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-e7-kaprodi",
+        "06-e7-murid",
+        "07-e7-tanpa-masuk"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "kaprodi": {
+            "url": "/studio/tinjau",
+            "bagian": 0,
+            "baris": 0
+          },
+          "murid": {
+            "url": "/studio/tinjau",
+            "bagian": 0,
+            "baris": 0
+          },
+          "tanpa-masuk": {
+            "url": "/masuk",
+            "bagian": 0,
+            "baris": 0
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/masuk",
+      "ms": 14837
+    },
+    {
+      "id": "E7-3b",
+      "judul": "LAST: the owner's admin dismisses; the confirmation; the waiting count cleared",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-e7-pemilik-sesudah"
+      ],
+      "amatan": [],
+      "data": {
+        "sesudah": {
+          "url": "/studio/tinjau?tutup=ok&q=d5d9ee18-6873-46a4-bebc-a73910ad6dd8#laporan-d5d9ee18-6873-46a4-bebc-a73910ad6dd8",
+          "masuk": 0,
+          "form": 0,
+          "n": "0",
+          "bagian": "Wrong answer-key reports ✓Report closed without changing the key. The reporter will see the reason. No answer-key reports yet.",
+          "db": "DISMISSED:KEY_STANDS"
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 7294
+    },
+    {
+      "id": "E7-4",
+      "judul": "the teacher and the receiving admin read the outcome, never the owner's reasoning",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-e7-guru-hasil",
+        "10-e7-penerima-hasil"
+      ],
+      "amatan": [],
+      "data": {
+        "guru": {
+          "status": "DISMISSED",
+          "teks": "Key not changed · This question's key was checked and stands. Report a wrong key The material's owner decides. Reporting does not change this question's key, and you do not propose another one. What looks wrong? The key looks wrong More than one option looks right No option looks right The question is unclear A note for your school administrator (optional, up to 300 characters). Only your school reads it. Send to the school administrator"
+        },
+        "penerima": {
+          "status": "DISMISSED",
+          "bagian": "Wrong answer-key reports Only the material's owner can correct its key. This report reaches the owner as a count, with no name and no note. Lina Marlina reported a question. Reason: More than one option looks right Key not changed · The key stands Note: Sintetis: kunci soal ini tampak keliru (audit E7)."
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 10601
+    }
+  ],
+  "selesai": "2026-12-12T02:43:27.267Z",
+  "sampai_akhir": true
+}

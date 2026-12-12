@@ -1,0 +1,20 @@
+EVIDENCE PACKAGE · AR-E E7 check
+Run validity: VOID (2 step(s) stopped: the capture is incomplete)
+Product commit: 701b7b8d96d7b55d8e047518564b1d317511e20e (siap.sh --app READY: siap: disk ok (46.7G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270131170000); siap: app ok (pid 27794 from /home/user/ard2, stamped 701b7b8d96d7); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-e7-emain2-id); READY; last migration after load 20270131170000)
+Script commit: 0e4079c3fe50f4a7f1d70128ad3cd025db33622a
+Run: 2026-12-12T02:47:31.611Z to 2026-12-12T02:49:39.338Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: main: 701b7b8d96d7b55d8e047518564b1d317511e20e at the start (2026-12-12T02:47:32.812Z), 701b7b8d96d7b55d8e047518564b1d317511e20e at the end (2026-12-12T02:49:38.965Z); asked 701b7b8d96d7b55d8e047518564b1d317511e20e: SAME
+Steps: 4 REACHED, 2 STOPPED. Assertions: 2 HIJAU, 3 MERAH (1 file(s) ar-e7.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 7 PNG(s).
+Stated limit: the daily-cap refusal is not walked (not reachable cheaply); a head-of-department form is not walked (E7b, the owner's disposition); the owner school is the canonical tenant (kanon.admin) of the distributed chapter; the receiving school is Rajawali (ds.a.*); the teacher raises on the question page of class 8A after a learner's finished sitting
+Files:
+  ar-e7/standar-id-1280/ar-e7.jsonl
+  ar-e7/standar-id-1280/langkah.json
+  ar-e7/standar-id-1280/01-e7-guru-sin-lapor.png
+  ar-e7/standar-id-1280/02-e7-penerima.png
+  ar-e7/standar-id-1280/03-e7-pemilik.png
+  ar-e7/standar-id-1280/04-e7-kaprodi.png
+  ar-e7/standar-id-1280/05-e7-murid.png
+  ar-e7/standar-id-1280/06-e7-tanpa-masuk.png
+  ar-e7/standar-id-1280/07-E7-3b-berhenti.png
