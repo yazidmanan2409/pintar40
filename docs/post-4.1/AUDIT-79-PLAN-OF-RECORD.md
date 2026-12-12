@@ -3223,3 +3223,13 @@ Owner direction (11 Dec):
   - No other scope changes are authorised.
 - **Order:** E7 (finishing), then E6b (test-only), then E7b, then W1. AR-E now has 17 units, 14 closed.
 - **E7 status:** round two at e09ead19 (local); final preflight running since 00:10Z; walk 10/10; the 8 environment failures are identical on main under clean conditions; Daisy SAMA 36.
+
+## 12 Dec 03:45Z — E7 merged; staging AFTER
+
+- Evidence on the frozen c54c78bb9f273d19198fffe53996666da65edd2f (PR #77): ci 48918286537 success 19/19, selftest 1763 passed 0 failed, E7-D01..D05 and E7-A01 PASS in CI's log; journeys 48918474068 success, RELEASE_SHA c54c78bb in both job logs; Z-UX walk PASS 24/24 per language (claude/audit-79-world 19ffec46); Daisy §2 PASS, 36 keys SAME; Sharon content MET and FINAL (E7-REVIEW-c54c78bb.md, head b4ec6aa5). Daisy's uncaptured lines are held exactly by E7-A01; Sharon asks no captures.
+- Merged 03:11:52Z, sha-pinned. Merge commit 424687120af5a794c8b90c72f9e38eaa8f496f12, parents 701b7b8d + c54c78bb. No protected paths in the diff.
+- Staging workflow 48923683387 success (03:12:56Z).
+- Staging AFTER (read-only): 335 applied, latest 20270131180000. key_reports and key_report_raises present, RLS on, ACL postgres only. record_class_registry 71, orang_lampiran 126, client_rpc_registry 346. Client functions kunci_laporan_kirim/_masuk/_saya/_sekolah/_tolak {postgres, authenticated}=X; helpers key_reports_guard, kunci_laporan_diajukan, kunci_laporan_garis, kunci_pelapor_sekolah, laporan_tolak {postgres}=X only (false for anon, authenticated, service_role; no PUBLIC entry). Five registry rows present (STAFF; kirim/saya SCOPE EDUCATOR, sekolah/masuk/tolak CAPABILITY CAN_PUBLISH). Triggers: key_reports_guard, key_report_raises_append_only, and the orang_lampiran trigger on key_report_raises. ajukan_koreksi_kunci ACL equal to BEFORE, carries kunci_laporan_diajukan, md5 c11dae26 (was 7b98fc37); menunggu_saya ACL equal to BEFORE, carries e7:laporan-pemilik, md5 f5d9e0af (was ffe01f37). Registry rows of both unchanged.
+- Main ci on the merge commit: run 48923683364, result to follow.
+- Carry-forwards to the owner's list (Sharon): E7b (HoD form; Sharon's data-access review first), the free-note caveat, the preselected first reason.
+- Next: E6b. Second Eye merges main into ar79/e6b, tree check against the preflighted tree, push, draft PR; Sharon's E6b rulings of 02:55Z apply (paths-record sentence corrected, manifest proves, five runs per state).
