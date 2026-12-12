@@ -6236,6 +6236,21 @@
       "proves": "E7 (C-8, L-71), selftest/e7-app.test.ts, which executes t() and reads the source: Daisy's 22 words (ARE7-KATA) exactly in both languages through t(); the four reasons map to the form's four labels; a refusal is read by its PR230 DETAIL only and only REPORT_NOT_ALLOWED has a sentence; src/app/mengajar/laporan-kunci-aksi.ts holds no service-role client and carries the question, a closed reason and the note only; the form on src/app/mengajar/[kelas]/soal/page.tsx is a POST with a closed reason, a note of at most 300 characters and no key or school field and says menunggu for an open report; src/app/studio/tinjau/page.tsx draws the section only for CAN_PUBLISH through kunci_laporan_sekolah and kunci_laporan_masuk, Buka soal for an owned report only, the penerima line for a receiving school; plants: the section gated on CAN_REVIEW, Buka soal for a report not owned, a key field in the form, a note read from the owner's count"
     },
     {
+      "id": "E6B-C01",
+      "runner": "static",
+      "proves": "E6b (F-2), selftest/e6b-db.test.ts, over two real connections, against supabase/migrations/20270123170000_a_school_keeps_a_usable_administrator.sql (minta_akun): two school administrators closing their own accounts at once: unplanted the second connection waits on the school's advisory lock (an ungranted lock of its backend read in pg_locks, no sleep) five runs of five; with the kunci_admin_sekolah call taken out of minta_akun it does not wait and is answered accepted while the first has not committed, five of five; minta_akun is restored exactly (definition compared at the start and the end) and waits again; nothing is committed by the race; the plant is refused against any database but the local one"
+    },
+    {
+      "id": "E6B-C02",
+      "runner": "static",
+      "proves": "E6b (F-1), selftest/e6b-db.test.ts, over two real connections, against the migrations that define akhiri_tugas_staf and peran_terakhir_kode: the guard's school locks proved for «Akhiri tugas»: the first administrator revokes the second administrator's role while the second ends the first: unplanted the loser waits and is refused ROLE_LAST_SCHOOL_ADMIN; with only akhiri_tugas_staf's own lock on the person it ends taken out the loser still waits, on the school's advisory lock, and is refused; with that lock and both school locks of peran_terakhir_kode taken out the loser does not wait and is accepted; five runs of each state, each function restored exactly (definitions compared at the start and the end), local stack only"
+    },
+    {
+      "id": "E6B-C03",
+      "runner": "static",
+      "proves": "E6b (F-1), selftest/e6b-db.test.ts, over two real connections, against the migrations that define ubah_peran and peran_terakhir_kode: the same for «Ubah peran»: unplanted the loser waits and is refused ROLE_LAST_SCHOOL_ADMIN; with only ubah_peran's own lock on the person it changes taken out the loser still waits on the school's advisory lock and is refused; with that lock and both school locks of peran_terakhir_kode taken out the loser does not wait and is accepted; five runs of each state, each function restored exactly, local stack only"
+    },
+    {
       "id": "E6-C01",
       "runner": "static",
       "proves": "E6 (L-152), selftest/e6-db.test.ts, over two real connections, against supabase/migrations/20270123170000_a_school_keeps_a_usable_administrator.sql (peran_terakhir_kode): B0-C01 is green unplanted five runs of five; with the school's two locks (the administrator advisory lock and the school row's lock) taken out of peran_terakhir_kode it is red five runs of five, naming the revoke_role race and not the platform; with the platform row's lock taken out it is red five runs of five, naming the platform and not the revoke_role race; after each plant the function reads exactly as before and B0-C01 is green again five of five; the definition at the end equals the one at the start; the plant is refused against any database but the local one"
