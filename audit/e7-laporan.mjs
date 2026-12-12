@@ -175,8 +175,9 @@ try {
     const masukBaris = bagian.locator("[data-laporan-masuk]");
     const teks = norm(await bagian.innerText().catch(() => ""));
     periksa("E7-W5a", (await masukBaris.count()) === 1 && teks.includes("1 laporan") && !teks.includes(CATATAN) && !teks.includes(guruNama) && !teks.includes(sekolahNama),
-      `the owner reads «${teks.slice(0, 180)}»: a count, no note, no reporter, no school`);
+      `the owner (at ${new URL(page.url()).pathname}) reads «${teks.slice(0, 180)}»: a count, no note, no reporter, no school`);
     await page.screenshot({ path: join(OUT, "05-pemilik-hitungan.png"), fullPage: true }).catch(() => null);
+    if ((await masukBaris.count()) === 0) throw new Error("the owner's count row is not drawn");
     const form = masukBaris.locator("form[data-tutup]");
     await form.locator("input[name=sebab]").first().check();
     await form.locator("button[type=submit]").click();
