@@ -633,6 +633,42 @@ export type HleEvent =
   | "studio.catatan.galat.note_not_current"
   | "studio.catatan.galat.note_exists"
   | "studio.kunci.keliru"
+  | "mengajar.kunci.lapor"
+  | "mengajar.kunci.lapor.arti"
+  | "mengajar.kunci.lapor.sebab"
+  | "mengajar.kunci.lapor.sebab.salah"
+  | "mengajar.kunci.lapor.sebab.dua"
+  | "mengajar.kunci.lapor.sebab.tidak_ada"
+  | "mengajar.kunci.lapor.sebab.tidak_jelas"
+  | "mengajar.kunci.lapor.catatan_arti"
+  | "mengajar.kunci.lapor.kirim"
+  | "mengajar.kunci.lapor.terkirim"
+  | "mengajar.kunci.lapor.menunggu"
+  | "mengajar.kunci.lapor.galat.tidak_berwenang"
+  | "studio.kunci.laporan.judul"
+  | "studio.kunci.laporan.jumlah.satu"
+  | "studio.kunci.laporan.jumlah.banyak"
+  | "mengajar.kunci.lapor.galat.batas_harian"
+  | "mengajar.kunci.lapor.status.label.menunggu"
+  | "mengajar.kunci.lapor.status.label.diusulkan"
+  | "mengajar.kunci.lapor.status.label.ditutup"
+  | "mengajar.kunci.lapor.status.menunggu_pemilik"
+  | "mengajar.kunci.lapor.status.diusulkan"
+  | "studio.tinjau.laporan.tutup"
+  | "studio.tinjau.laporan.tutup.sebab"
+  | "studio.tinjau.laporan.tutup.selesai"
+  | "studio.tinjau.laporan.tutup.sebab.kunci_tetap"
+  | "studio.tinjau.laporan.tutup.sebab.lainnya"
+  | "mengajar.kunci.lapor.hasil.kunci_tetap"
+  | "mengajar.kunci.lapor.hasil.lainnya"
+  | "mengajar.kunci.lapor.arti.diterima"
+  | "studio.tinjau.laporan.judul"
+  | "studio.tinjau.laporan.baris"
+  | "studio.tinjau.laporan.catatan"
+  | "studio.tinjau.laporan.buka"
+  | "studio.tinjau.laporan.arti.pemilik"
+  | "studio.tinjau.laporan.arti.penerima"
+  | "studio.tinjau.laporan.kosong"
   | "studio.kunci.judul"
   | "studio.kunci.langkah"
   | "studio.kunci.l1"
@@ -4775,6 +4811,42 @@ const table: Table = {
   "studio.catatan.galat.note_not_current": { default: "Catatan ini baru saja diganti oleh peninjau lain. Muat ulang halaman untuk membaca catatan terbarunya. Tidak ada yang disimpan.", en: "Another reviewer has just replaced this note. Reload the page to read the latest note. Nothing was saved." },
   "studio.catatan.galat.note_exists": { default: "Pilihan ini baru saja diberi catatan oleh peninjau lain. Muat ulang halaman untuk membacanya. Tidak ada yang disimpan.", en: "Another reviewer has just written a note on this option. Reload the page to read it. Nothing was saved." },
   "studio.kunci.keliru": { default: "Kunci jawaban keliru?", en: "Answer key wrong?" },
+  "mengajar.kunci.lapor": { default: "Laporkan kunci keliru", en: "Report a wrong key" },
+  "mengajar.kunci.lapor.arti": { default: "Admin sekolah yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain.", en: "A school administrator decides. Reporting does not change this question's key, and you do not propose another one." },
+  "mengajar.kunci.lapor.sebab": { default: "Apa yang tampak keliru?", en: "What looks wrong?" },
+  "mengajar.kunci.lapor.sebab.salah": { default: "Kunci tampak salah", en: "The key looks wrong" },
+  "mengajar.kunci.lapor.sebab.dua": { default: "Lebih dari satu pilihan tampak benar", en: "More than one option looks right" },
+  "mengajar.kunci.lapor.sebab.tidak_ada": { default: "Tidak ada pilihan yang tampak benar", en: "No option looks right" },
+  "mengajar.kunci.lapor.sebab.tidak_jelas": { default: "Soalnya tidak jelas", en: "The question is unclear" },
+  "mengajar.kunci.lapor.catatan_arti": { default: "Catatan untuk Admin sekolah Anda (boleh dikosongkan, paling banyak 300 karakter). Hanya sekolah Anda yang membacanya.", en: "A note for your school administrator (optional, up to 300 characters). Only your school reads it." },
+  "mengajar.kunci.lapor.kirim": { default: "Kirim ke Admin sekolah", en: "Send to the school administrator" },
+  "mengajar.kunci.lapor.terkirim": { default: "Laporan Anda sudah sampai ke Admin sekolah. Kunci soal ini belum berubah.", en: "Your report has reached the school administrator. This question's key has not changed." },
+  "mengajar.kunci.lapor.menunggu": { default: "Soal ini sudah dilaporkan. Admin sekolah belum memutuskan.", en: "This question has been reported. The school administrator has not decided yet." },
+  "mengajar.kunci.lapor.galat.tidak_berwenang": { default: "Laporan kunci hanya dapat dikirim oleh Guru atau Kepala departemen yang memakai soal ini.", en: "Only a teacher or head of department who uses this question can report its key." },
+  "studio.kunci.laporan.judul": { default: "Laporan kunci dari sekolah yang menerima materi ini", en: "Key reports from schools that received this material" },
+  "studio.kunci.laporan.jumlah.satu": { default: "{n} laporan", en: "{n} report" },
+  "studio.kunci.laporan.jumlah.banyak": { default: "{n} laporan", en: "{n} reports" },
+  "mengajar.kunci.lapor.galat.batas_harian": { default: "Anda sudah mencapai batas laporan kunci untuk hari ini. Coba lagi besok.", en: "You have reached today's limit of key reports. Try again tomorrow." },
+  "mengajar.kunci.lapor.status.label.menunggu": { default: "Belum diputuskan", en: "Not decided yet" },
+  "mengajar.kunci.lapor.status.label.diusulkan": { default: "Perbaikan diusulkan", en: "Correction proposed" },
+  "mengajar.kunci.lapor.status.label.ditutup": { default: "Kunci tidak diubah", en: "Key not changed" },
+  "mengajar.kunci.lapor.status.menunggu_pemilik": { default: "Laporan ini sudah sampai ke pemilik materi. Belum ada keputusan.", en: "This report has reached the material's owner. No decision yet." },
+  "mengajar.kunci.lapor.status.diusulkan": { default: "Pemilik materi sudah mengusulkan perbaikan kunci soal ini. Perbaikan berlaku setelah dikonfirmasi orang kedua.", en: "The owner has proposed a correction of this question's key. It takes effect once a second person confirms it." },
+  "studio.tinjau.laporan.tutup": { default: "Tidak mengubah kunci", en: "Leave the key unchanged" },
+  "studio.tinjau.laporan.tutup.sebab": { default: "Pilih alasannya", en: "Choose the reason" },
+  "studio.tinjau.laporan.tutup.selesai": { default: "Laporan ditutup tanpa mengubah kunci. Pelapor akan melihat alasannya.", en: "Report closed without changing the key. The reporter will see the reason." },
+  "studio.tinjau.laporan.tutup.sebab.kunci_tetap": { default: "Kunci tetap berlaku", en: "The key stands" },
+  "studio.tinjau.laporan.tutup.sebab.lainnya": { default: "Alasan lain", en: "Another reason" },
+  "mengajar.kunci.lapor.hasil.kunci_tetap": { default: "Kunci soal ini sudah diperiksa dan tetap berlaku.", en: "This question's key was checked and stands." },
+  "mengajar.kunci.lapor.hasil.lainnya": { default: "Laporan ini sudah diperiksa dan kunci soal tidak diubah.", en: "This report was reviewed and the question's key was not changed." },
+  "mengajar.kunci.lapor.arti.diterima": { default: "Pemilik materi yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain.", en: "The material's owner decides. Reporting does not change this question's key, and you do not propose another one." },
+  "studio.tinjau.laporan.judul": { default: "Laporan kunci jawaban keliru", en: "Wrong answer-key reports" },
+  "studio.tinjau.laporan.baris": { default: "{pelapor} melaporkan satu soal. Alasan: {sebab}", en: "{pelapor} reported a question. Reason: {sebab}" },
+  "studio.tinjau.laporan.catatan": { default: "Catatan: {catatan}", en: "Note: {catatan}" },
+  "studio.tinjau.laporan.buka": { default: "Buka soal", en: "Open the question" },
+  "studio.tinjau.laporan.arti.pemilik": { default: "Anda yang memutuskan apakah kunci soal diperbaiki. Melapor tidak mengubah kunci.", en: "You decide whether the question's key is corrected. A report does not change the key." },
+  "studio.tinjau.laporan.arti.penerima": { default: "Kunci materi ini hanya dapat diperbaiki oleh pemilik materi. Laporan ini sampai kepadanya sebagai hitungan, tanpa nama dan tanpa catatan.", en: "Only the material's owner can correct its key. This report reaches the owner as a count, with no name and no note." },
+  "studio.tinjau.laporan.kosong": { default: "Belum ada laporan kunci jawaban.", en: "No answer-key reports yet." },
   "studio.kunci.judul": { default: "Perbaiki kunci jawaban", en: "Correct the answer key" },
   "studio.kunci.langkah": { default: "Langkah {i} dari 3", en: "Step {i} of 3" },
   "studio.kunci.l1": { default: "Kunci yang benar", en: "The correct key" },

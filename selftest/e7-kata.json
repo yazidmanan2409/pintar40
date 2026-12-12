@@ -1,0 +1,146 @@
+{
+ "mengajar.kunci.lapor": [
+  "Laporkan kunci keliru",
+  "Report a wrong key"
+ ],
+ "mengajar.kunci.lapor.arti": [
+  "Admin sekolah yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain.",
+  "A school administrator decides. Reporting does not change this question's key, and you do not propose another one."
+ ],
+ "mengajar.kunci.lapor.sebab": [
+  "Apa yang tampak keliru?",
+  "What looks wrong?"
+ ],
+ "mengajar.kunci.lapor.sebab.salah": [
+  "Kunci tampak salah",
+  "The key looks wrong"
+ ],
+ "mengajar.kunci.lapor.sebab.dua": [
+  "Lebih dari satu pilihan tampak benar",
+  "More than one option looks right"
+ ],
+ "mengajar.kunci.lapor.sebab.tidak_ada": [
+  "Tidak ada pilihan yang tampak benar",
+  "No option looks right"
+ ],
+ "mengajar.kunci.lapor.sebab.tidak_jelas": [
+  "Soalnya tidak jelas",
+  "The question is unclear"
+ ],
+ "mengajar.kunci.lapor.catatan_arti": [
+  "Catatan untuk Admin sekolah Anda (boleh dikosongkan, paling banyak 300 karakter). Hanya sekolah Anda yang membacanya.",
+  "A note for your school administrator (optional, up to 300 characters). Only your school reads it."
+ ],
+ "mengajar.kunci.lapor.kirim": [
+  "Kirim ke Admin sekolah",
+  "Send to the school administrator"
+ ],
+ "mengajar.kunci.lapor.terkirim": [
+  "Laporan Anda sudah sampai ke Admin sekolah. Kunci soal ini belum berubah.",
+  "Your report has reached the school administrator. This question's key has not changed."
+ ],
+ "mengajar.kunci.lapor.menunggu": [
+  "Soal ini sudah dilaporkan. Admin sekolah belum memutuskan.",
+  "This question has been reported. The school administrator has not decided yet."
+ ],
+ "mengajar.kunci.lapor.galat.tidak_berwenang": [
+  "Laporan kunci hanya dapat dikirim oleh Guru atau Kepala departemen yang memakai soal ini.",
+  "Only a teacher or head of department who uses this question can report its key."
+ ],
+ "studio.kunci.laporan.judul": [
+  "Laporan kunci dari sekolah yang menerima materi ini",
+  "Key reports from schools that received this material"
+ ],
+ "studio.kunci.laporan.jumlah.satu": [
+  "{n} laporan",
+  "{n} report"
+ ],
+ "studio.kunci.laporan.jumlah.banyak": [
+  "{n} laporan",
+  "{n} reports"
+ ],
+ "studio.tinjau.laporan.judul": [
+  "Laporan kunci jawaban keliru",
+  "Wrong answer-key reports"
+ ],
+ "studio.tinjau.laporan.baris": [
+  "{pelapor} melaporkan satu soal. Alasan: {sebab}",
+  "{pelapor} reported a question. Reason: {sebab}"
+ ],
+ "studio.tinjau.laporan.catatan": [
+  "Catatan: {catatan}",
+  "Note: {catatan}"
+ ],
+ "studio.tinjau.laporan.buka": [
+  "Buka soal",
+  "Open the question"
+ ],
+ "studio.tinjau.laporan.arti.pemilik": [
+  "Anda yang memutuskan apakah kunci soal diperbaiki. Melapor tidak mengubah kunci.",
+  "You decide whether the question's key is corrected. A report does not change the key."
+ ],
+ "studio.tinjau.laporan.arti.penerima": [
+  "Kunci materi ini hanya dapat diperbaiki oleh pemilik materi. Laporan ini sampai kepadanya sebagai hitungan, tanpa nama dan tanpa catatan.",
+  "Only the material's owner can correct its key. This report reaches the owner as a count, with no name and no note."
+ ],
+ "studio.tinjau.laporan.kosong": [
+  "Belum ada laporan kunci jawaban.",
+  "No answer-key reports yet."
+ ],
+ "mengajar.kunci.lapor.galat.batas_harian": [
+  "Anda sudah mencapai batas laporan kunci untuk hari ini. Coba lagi besok.",
+  "You have reached today's limit of key reports. Try again tomorrow."
+ ],
+ "mengajar.kunci.lapor.status.label.menunggu": [
+  "Belum diputuskan",
+  "Not decided yet"
+ ],
+ "mengajar.kunci.lapor.status.label.diusulkan": [
+  "Perbaikan diusulkan",
+  "Correction proposed"
+ ],
+ "mengajar.kunci.lapor.status.label.ditutup": [
+  "Kunci tidak diubah",
+  "Key not changed"
+ ],
+ "mengajar.kunci.lapor.status.menunggu_pemilik": [
+  "Laporan ini sudah sampai ke pemilik materi. Belum ada keputusan.",
+  "This report has reached the material's owner. No decision yet."
+ ],
+ "mengajar.kunci.lapor.status.diusulkan": [
+  "Pemilik materi sudah mengusulkan perbaikan kunci soal ini. Perbaikan berlaku setelah dikonfirmasi orang kedua.",
+  "The owner has proposed a correction of this question's key. It takes effect once a second person confirms it."
+ ],
+ "studio.tinjau.laporan.tutup": [
+  "Tidak mengubah kunci",
+  "Leave the key unchanged"
+ ],
+ "studio.tinjau.laporan.tutup.sebab": [
+  "Pilih alasannya",
+  "Choose the reason"
+ ],
+ "studio.tinjau.laporan.tutup.selesai": [
+  "Laporan ditutup tanpa mengubah kunci. Pelapor akan melihat alasannya.",
+  "Report closed without changing the key. The reporter will see the reason."
+ ],
+ "studio.tinjau.laporan.tutup.sebab.kunci_tetap": [
+  "Kunci tetap berlaku",
+  "The key stands"
+ ],
+ "studio.tinjau.laporan.tutup.sebab.lainnya": [
+  "Alasan lain",
+  "Another reason"
+ ],
+ "mengajar.kunci.lapor.hasil.kunci_tetap": [
+  "Kunci soal ini sudah diperiksa dan tetap berlaku.",
+  "This question's key was checked and stands."
+ ],
+ "mengajar.kunci.lapor.hasil.lainnya": [
+  "Laporan ini sudah diperiksa dan kunci soal tidak diubah.",
+  "This report was reviewed and the question's key was not changed."
+ ],
+ "mengajar.kunci.lapor.arti.diterima": [
+  "Pemilik materi yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain.",
+  "The material's owner decides. Reporting does not change this question's key, and you do not propose another one."
+ ]
+}
