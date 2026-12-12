@@ -3251,3 +3251,10 @@ Approved by the owner, in substance:
 Starting facts for the design: the report function merged in E7 (kunci_laporan_kirim) already accepts a raise from a HEAD_OF_DEPARTMENT of the school (E7-D01; registry row on staging). The gap is the head of department's reachable per-question surface and the question-level read behind it, within the appointment scope (the owner's condition 5; Sharon reviews it in the design).
 
 Sequence: Second Eye writes the one-page E7b design (journey, page reused, data read, words, outcome, out-of-scope list) while E6b completes; the three reviewers mark it concurrently; no E7b code before all three have marked it.
+
+## 12 Dec 05:30Z — Owner: finish E6b today, E7b another day; restart point
+
+- Owner: complete E6b with all its gates today, then stop at a clean point; E7b another day, no rush.
+- E6b: PR #78 (draft), frozen c0ff85c4d83eecf72a187a963c2f1b887139e876, tree ba936a54 (plain merge of main 42468712); Second Eye's preflight PASS on that tree (1767/0, plants, redcase); changed files selftest/e6b-db.test.ts, manifest, static.test.ts only. Corrected paths record: ar79/maps-e4d-e5-e7 42b9d046 (§6; an administrator may not end their own assignment: STAFF_SELF). ci 48935521340 (pull_request) and journeys (dispatched once 05:25Z) running. Remaining gates: ci and journeys green with RELEASE_SHA c0ff85c4, E6B-C01..C05 PASS in CI's log, Sharon FINAL; then sha-pinned merge and main ci. No walk, Daisy or S8; staging stays 335.
+- RESTART POINT if the day ends before the merge: re-read PR #78 head (must be c0ff85c4) and main (must be 42468712); read the two runs; do NOT re-dispatch journeys if a run on c0ff85c4 exists; ask Sharon for FINAL; merge sha-pinned.
+- E7b, when it starts: Second Eye's parked draft E7B-DESIGN.md at ar79/maps-e4d-e5-e7 2f93f9c6 (sent to no one). Run per the owner's decision of 05:20Z (design first, concurrent review by Sharon, Daisy and Z-UX, scope boundary, triage).
