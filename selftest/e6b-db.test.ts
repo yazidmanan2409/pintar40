@@ -25,7 +25,8 @@ import { spawn, spawnSync, type ChildProcessWithoutNullStreams } from "node:chil
 import { join } from "node:path";
 import { Checks, type SelfTest, type Verdict } from "./lib";
 
-const EMAIL = { sys: "sysadmin@synthetic.pintar.test", admin: "alpha-admin@synthetic.pintar.test", guru: "alpha-guru@synthetic.pintar.test" } as const;
+const EMAIL = { sys: "sysadmin@synthetic.pintar.test", admin: "alpha-admin@synthetic.pintar.test", guru: "alpha-guru@synthetic.pintar.test",
+  hod: "alpha-hod@synthetic.pintar.test", dean: "alpha-dean@synthetic.pintar.test" } as const;
 const ALASAN = "uji E6b: alasan yang cukup panjang";
 const ULANGAN = 5;
 const SEKOLAH = "PR160:ROLE_LAST_SCHOOL_ADMIN";
@@ -80,8 +81,8 @@ function dunia(repoRoot: string): Dunia | string {
 }
 
 /** The second school administrator, appointed and committed by the platform admin. */
-function tunjuk(d: Dunia, sementara: string[]): string {
-  const r = psql(`begin; select selftest.as_user('${EMAIL.sys}'); select 'ID=' || public.grant_role('${d.g}', 'INSTITUTION_ADMIN', '${d.inst}', now() + interval '30 days'); commit;`);
+function tunjuk(d: Dunia, sementara: string[], orang: string = d.g): string {
+  const r = psql(`begin; select selftest.as_user('${EMAIL.sys}'); select 'ID=' || public.grant_role('${orang}', 'INSTITUTION_ADMIN', '${d.inst}', now() + interval '30 days'); commit;`);
   const ra = /ID=([0-9a-f-]{36})/.exec(r.out)?.[1] ?? "";
   if (ra) sementara.push(ra);
   return ra;
@@ -151,6 +152,8 @@ async function uji(c: Checks, repoRoot: string, tubuh: (d: Dunia, sementara: str
   return c.verdict(teks);
 }
 
+const orangDari = (email: string) => psql(`select ac.person_id from public.accounts ac join auth.users u on u.id = ac.auth_user_id where u.email = '${email}'`).out;
+
 /** Plants: text removed from a function's own definition, a line at a time; a line not found fails the plant. */
 const tanpa = (def: string, ...res: RegExp[]): string | null => {
   let jadi = def;
@@ -173,10 +176,10 @@ export const e6bTests: SelfTest[] = [
         // the second administrator is appointed once (nothing in this race ends it): it closes first and holds; the first administrator closes second;
         // nothing is committed by either
         if (!c.expect(!!tunjuk(d, sementara), "the second school administrator could not be appointed")) return "";
-        const ngerjakan = async (_nama: string) =>
+        const ngerjakan = async () =>
           balapan(d, { email: EMAIL.guru, sql: `select public.minta_akun('CLOSE', true)` }, { email: EMAIL.admin, sql: `select public.minta_akun('CLOSE', true)` }, "rollback");
         for (let i = 1; i <= ULANGAN; i++) {
-          const h = await ngerjakan(`unplanted run ${i}`);
+          const h = await ngerjakan();
           if (h) {
             c.expect(h.ket === "", `unplanted run ${i}: ${h.ket}`);
             c.expect(h.menunggu && /advisory/.test(h.jenis), `unplanted run ${i}: the second closure did not wait on the school's advisory lock (read in pg_locks: «${h.jenis}»)`);
@@ -188,7 +191,7 @@ export const e6bTests: SelfTest[] = [
         try {
           if (!c.expect(pasang(dengan!), "the plant could not be applied")) return "";
           for (let i = 1; i <= ULANGAN; i++) {
-            const h = await ngerjakan(`planted run ${i}`);
+            const h = await ngerjakan();
             if (h) {
               c.expect(h.ket === "", `planted run ${i}: ${h.ket}`);
               c.expect(!h.menunggu && h.hasil === "accepted", `planted run ${i}: with the lock taken out the second closure ${h.menunggu ? `still waited («${h.jenis}»)` : "did not wait"} and was answered ${h.hasil}; expected no wait and «accepted»`);
@@ -199,7 +202,7 @@ export const e6bTests: SelfTest[] = [
         } finally { pasang(asli[MINTA]); }
         c.expect(definisi(MINTA) === asli[MINTA], "minta_akun was not restored to its own definition after the plant");
         for (let i = 1; i <= ULANGAN; i++) {
-          const h = await ngerjakan(`restored run ${i}`);
+          const h = await ngerjakan();
           if (h) c.expect(h.menunggu && /advisory/.test(h.jenis) && h.hasil === "accepted", `restored run ${i}: the second closure did not wait on the advisory lock again («${h.jenis}», ${h.hasil})`);
         }
         return `two school administrators closing their own accounts at once: unplanted the second connection waits on the school's advisory lock (read in pg_locks, ${ULANGAN} of ${ULANGAN}); with the kunci_admin_sekolah call taken out of minta_akun it does not wait and is answered accepted while the first has not committed (${ULANGAN} of ${ULANGAN}); minta_akun is restored exactly and waits again (${ULANGAN} of ${ULANGAN}); nothing is committed by the race`;
@@ -260,6 +263,46 @@ export const e6bTests: SelfTest[] = [
         return `${p.nama}, the first administrator revoking the second administrator's role while the second ends the first (five runs of each state): unplanted the loser waits and is refused ${SEKOLAH}; `
           + `with only ${p.nama}'s own lock on the person it ends taken out the loser still waits, now on the school's advisory lock, and is refused (the guard's locks hold the path alone); with that lock and both school locks of peran_terakhir_kode taken out `
           + `the loser does not wait and is accepted (the race lost); each function is restored exactly and compared at the start and the end`;
+      });
+    },
+  })),
+  // F-1, Sharon's refinement (E6-PATHS-RECORD §6): FOUR administrators and two DISJOINT acts, so that neither the target-person lock nor the revoked_by foreign key
+  // can serialise them (different targets, different actors): only the guard's school locks can. Two connections, nothing committed by the race.
+  ...([
+    { id: "E6B-C04", nama: "«Akhiri tugas»", fn: AKHIRI, orang: KUNCI_ORANG_AKHIRI, sql: (d: Dunia, t: string) => `select public.akhiri_tugas_staf('${t}', '${d.inst}', 'RESIGNATION', '${ALASAN}', null)` },
+    { id: "E6B-C05", nama: "«Ubah peran»", fn: UBAH, orang: KUNCI_ORANG_UBAH, sql: (d: Dunia, t: string, ra: string, sidik: string) => `select public.ubah_peran('${t}', '${d.inst}', '[]'::jsonb, array['${ra}'::uuid], '${ALASAN}', '${sidik}', true, true)` },
+  ] as const).map((p): SelfTest => ({
+    id: p.id,
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      return uji(c, repoRoot, async (d, sementara, asli) => {
+        const h = orangDari(EMAIL.hod); const de = orangDari(EMAIL.dean);
+        if (!c.expect(!!h && !!de, "the two other synthetic personas could not be read")) return "";
+        const raG = tunjuk(d, sementara); const raH = tunjuk(d, sementara, h); const raD = tunjuk(d, sementara, de);
+        if (!c.expect(!!raG && !!raH && !!raD, "the three other school administrators could not be appointed")) return "";
+        const sidikG = psql(`select public.staf_sidik('${d.g}', '${d.inst}')`).out; const sidikD = psql(`select public.staf_sidik('${de}', '${d.inst}')`).out;
+        if (!c.expect(!!sidikG && !!sidikD, "the two seals could not be read")) return "";
+        // the administrator ends G and holds; H ends D at the same time: different actors and different targets
+        const lari = async (nama: string, tanamanFn: string | null, tanamanTerakhir: string | null, harap: "tunggu" | "lolos") => {
+          try {
+            if (tanamanFn !== null && !c.expect(pasang(tanamanFn), `${nama}: the plant could not be applied to ${p.nama}`)) return;
+            if (tanamanTerakhir !== null && !c.expect(pasang(tanamanTerakhir), `${nama}: the plant could not be applied to peran_terakhir_kode`)) return;
+            for (let i = 1; i <= ULANGAN; i++) {
+              const r = await balapan(d, { email: EMAIL.admin, sql: p.sql(d, d.g, raG, sidikG) }, { email: EMAIL.hod, sql: p.sql(d, de, raD, sidikD) }, "rollback");
+              c.expect(r.ket === "", `${nama}, run ${i}: ${r.ket}`);
+              if (harap === "tunggu") c.expect(r.menunggu && /advisory/.test(r.jenis) && r.hasil === "accepted", `${nama}, run ${i}: the second act ${r.menunggu ? `waited on «${r.jenis}»` : "did not wait"} and was answered ${r.hasil}; expected a wait on the school's advisory lock and «accepted» once the first rolled back`);
+              else c.expect(!r.menunggu && r.hasil === "accepted", `${nama}, run ${i}: the second act ${r.menunggu ? `waited («${r.jenis}»)` : "did not wait"} and was answered ${r.hasil}; expected no wait`);
+            }
+          } finally { for (const [fn, def] of Object.entries(asli)) if (definisi(fn) !== def) pasang(def); }
+          for (const [fn, def] of Object.entries(asli)) c.expect(definisi(fn) === def, `${nama}: ${fn} was not restored to its own definition`);
+        };
+        await lari("unplanted", null, null, "tunggu");
+        const sekolahOut = tanpa(asli[TERAKHIR], KUNCI_SEKOLAH_ADV, KUNCI_SEKOLAH_BARIS);
+        if (!c.expect(sekolahOut !== null, "the plant could not be made: a school lock was not found in peran_terakhir_kode")) return "";
+        await lari("both school locks out", null, sekolahOut, "lolos");
+        return `${p.nama}, four school administrators, two disjoint acts (one administrator ends the second while the third ends the fourth; five runs of each state): unplanted the second act waits on the school's advisory lock (read in pg_locks) and is accepted once the first rolled back; `
+          + `with both school locks of peran_terakhir_kode taken out it does not wait: nothing else serialises two acts with different actors and different targets; each function is restored exactly and compared at the start and the end; nothing is committed by the race`;
       });
     },
   })),

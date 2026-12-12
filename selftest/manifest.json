@@ -6243,12 +6243,22 @@
     {
       "id": "E6B-C02",
       "runner": "static",
-      "proves": "E6b (F-1), selftest/e6b-db.test.ts, over two real connections, against the migrations that define akhiri_tugas_staf and peran_terakhir_kode: the guard's school locks proved for «Akhiri tugas»: the first administrator revokes the second administrator's role while the second ends the first: unplanted the loser waits and is refused ROLE_LAST_SCHOOL_ADMIN; with only akhiri_tugas_staf's own lock on the person it ends taken out the loser still waits, on the school's advisory lock, and is refused; with that lock and both school locks of peran_terakhir_kode taken out the loser does not wait and is accepted; five runs of each state, each function restored exactly (definitions compared at the start and the end), local stack only"
+      "proves": "E6b (F-1), selftest/e6b-db.test.ts, over two real connections, against the migrations that define akhiri_tugas_staf and peran_terakhir_kode: the guard's school locks proved for «Akhiri tugas»: the first administrator revokes the second administrator's role while the second ends the first: unplanted the loser waits and is refused ROLE_LAST_SCHOOL_ADMIN; with only akhiri_tugas_staf's own lock on the person it ends taken out the loser still waits, on the school's advisory lock, and is refused (this state going red on a later cleanup of the school locks is by design: a change of the guard's locks must change E6b on purpose); with that lock and both school locks of peran_terakhir_kode taken out the loser does not wait and is accepted; five runs of each state, each function restored exactly (definitions compared at the start and the end), local stack only"
     },
     {
       "id": "E6B-C03",
       "runner": "static",
-      "proves": "E6b (F-1), selftest/e6b-db.test.ts, over two real connections, against the migrations that define ubah_peran and peran_terakhir_kode: the same for «Ubah peran»: unplanted the loser waits and is refused ROLE_LAST_SCHOOL_ADMIN; with only ubah_peran's own lock on the person it changes taken out the loser still waits on the school's advisory lock and is refused; with that lock and both school locks of peran_terakhir_kode taken out the loser does not wait and is accepted; five runs of each state, each function restored exactly, local stack only"
+      "proves": "E6b (F-1), selftest/e6b-db.test.ts, over two real connections, against the migrations that define ubah_peran and peran_terakhir_kode: the same for «Ubah peran»: unplanted the loser waits and is refused ROLE_LAST_SCHOOL_ADMIN; with only ubah_peran's own lock on the person it changes taken out the loser still waits on the school's advisory lock and is refused (this state going red on a later cleanup of the school locks is by design: a change of the guard's locks must change E6b on purpose); with that lock and both school locks of peran_terakhir_kode taken out the loser does not wait and is accepted; five runs of each state, each function restored exactly, local stack only"
+    },
+    {
+      "id": "E6B-C04",
+      "runner": "static",
+      "proves": "E6b (F-1, four administrators), selftest/e6b-db.test.ts, over two real connections, against the migrations that define akhiri_tugas_staf and peran_terakhir_kode: with four school administrators and two disjoint acts (one administrator ends the second while the third ends the fourth: different actors, different targets, so neither the person-row lock nor the revoked_by key-share can serialise them) the second act waits on the school's advisory lock when unplanted and is accepted once the first rolls back; with both school locks of peran_terakhir_kode taken out it does not wait; five runs of each state, each function restored exactly, local stack only, nothing committed by the race"
+    },
+    {
+      "id": "E6B-C05",
+      "runner": "static",
+      "proves": "E6b (F-1, four administrators), selftest/e6b-db.test.ts, over two real connections, against the migrations that define ubah_peran and peran_terakhir_kode: the same two disjoint acts through «Ubah peran»: unplanted the second waits on the school's advisory lock; with both school locks of peran_terakhir_kode taken out it does not wait; five runs of each state, each function restored exactly, local stack only, nothing committed by the race"
     },
     {
       "id": "E6-C01",
