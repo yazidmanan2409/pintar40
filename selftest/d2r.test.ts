@@ -54,7 +54,7 @@ function semuaBerkas(dir: string, akar = dir): string[] {
  *  (koreksi_penegas); it returns counts, never a correction, a key or an answer, and a learner's every predicate is false. */
 export const PEMBACA_STAF = [
   "fn:ajukan_koreksi_kunci", "fn:distributed_lesson_preview", "fn:koreksi_kunci_antrean", "fn:koreksi_kunci_dampak",
-  "fn:koreksi_kunci_terakhir", "fn:menunggu_saya", "fn:murid_perlu_penguatan", "fn:pemberitahuan_koreksi_kunci", "fn:pratinjau_koreksi_kunci",
+  "fn:koreksi_kunci_terakhir", "fn:kunci_soal_lingkup", "fn:menunggu_saya", "fn:murid_perlu_penguatan", "fn:pemberitahuan_koreksi_kunci", "fn:pratinjau_koreksi_kunci",
   "fn:recompute_result", "fn:riwayat_hasil_sesi", "fn:riwayat_soal", "fn:run_mcq_quality", "fn:teacher_question_evidence",
   "fn:tegaskan_koreksi_kunci", "fn:tinjauan_sertifikat_antrean", "fn:tolak_koreksi_kunci", "fn:tujuan_belum_tercapai",
 ] as const;
