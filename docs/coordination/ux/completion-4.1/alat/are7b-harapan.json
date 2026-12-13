@@ -52,6 +52,14 @@
     "pimpinan.soal.menampilkan": [
       "Menampilkan soal {dari} sampai {sampai}",
       "Showing questions {dari} to {sampai}"
+    ],
+    "pimpinan.soal.diputuskan.satu": [
+      "{n} laporan sekolah ini atas soal di sini sudah ada keputusannya.",
+      "{n} of this school's reports on questions here has a decision."
+    ],
+    "pimpinan.soal.diputuskan.banyak": [
+      "{n} laporan sekolah ini atas soal di sini sudah ada keputusannya.",
+      "{n} of this school's reports on questions here have a decision."
     ]
   }
 }
