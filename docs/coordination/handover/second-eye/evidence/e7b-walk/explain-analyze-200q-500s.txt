@@ -1,0 +1,177 @@
+n_pi: ok:102739
+kunci: ok:200
+n_item: ok:206
+n_sesi: ok:507
+rencana: ok:Result (actual time=194.684..194.714 rows=1 loops=1)
+  Buffers: shared hit=199341
+  CTE sit
+    ->  Function Scan on unnest u (actual time=0.024..0.024 rows=4 loops=1)
+  CTE halaman
+    ->  Limit (actual time=85.723..85.756 rows=201 loops=1)
+          Buffers: shared hit=103419
+          ->  Sort (actual time=85.721..85.739 rows=201 loops=1)
+                Sort Key: (CASE WHEN (ANY (i.id = (hashed SubPlan 3).col1)) THEN 0 ELSE 1 END), i.id
+                Sort Method: quicksort  Memory: 40kB
+                Buffers: shared hit=103419
+                ->  Nested Loop Semi Join (actual time=0.078..85.641 rows=218 loops=1)
+                      Buffers: shared hit=103419
+                      ->  Nested Loop (actual time=0.035..0.251 rows=226 loops=1)
+                            Buffers: shared hit=22
+                            ->  Nested Loop (actual time=0.022..0.047 rows=3 loops=1)
+                                  Join Filter: (l.module_id = m.id)
+                                  Rows Removed by Join Filter: 32
+                                  Buffers: shared hit=5
+                                  ->  Seq Scan on lessons l (actual time=0.008..0.024 rows=18 loops=1)
+                                        Buffers: shared hit=4
+                                  ->  Materialize (actual time=0.001..0.001 rows=2 loops=18)
+                                        Buffers: shared hit=1
+                                        ->  Seq Scan on modules m (actual time=0.007..0.008 rows=2 loops=1)
+                                              Filter: (course_id = ANY ('{20f2f846-dd5c-4272-8391-7da2a24f85af,90f83058-0439-4547-b3eb-f2eb2d7cabfd}'::uuid[]))
+                                              Rows Removed by Filter: 13
+                                              Buffers: shared hit=1
+                            ->  Index Scan using items_lesson_idx on items i (actual time=0.007..0.058 rows=75 loops=3)
+                                  Index Cond: (lesson_id = l.id)
+                                  Filter: (ROW(CASE WHEN (ANY (id = (hashed SubPlan 5).col1)) THEN 0 ELSE 1 END, id) > ROW('-1'::integer, '00000000-0000-0000-0000-000000000000'::uuid))
+                                  Buffers: shared hit=17
+                                  SubPlan 5
+                                    ->  Seq Scan on key_reports kr_1 (actual time=0.003..0.004 rows=0 loops=1)
+                                          Filter: (institution_id = 'd9404a0b-4fcf-46ff-82f5-8cdf3ba304c1'::uuid)
+                                          Buffers: shared hit=1
+                      ->  Hash Join (actual time=0.377..0.377 rows=1 loops=226)
+                            Hash Cond: (sit.id = p.session_id)
+                            Buffers: shared hit=103396
+                            ->  CTE Scan on sit (actual time=0.000..0.000 rows=4 loops=218)
+                            ->  Hash (actual time=0.375..0.375 rows=455 loops=226)
+                                  Buckets: 1024  Batches: 1  Memory Usage: 40kB
+                                  Buffers: shared hit=103396
+                                  ->  Bitmap Heap Scan on presented_items p (actual time=0.063..0.328 rows=455 loops=226)
+                                        Recheck Cond: (item_id = i.id)
+                                        Heap Blocks: exact=102718
+                                        Buffers: shared hit=103396
+                                        ->  Bitmap Index Scan on presented_items_item_idx (actual time=0.027..0.027 rows=455 loops=226)
+                                              Index Cond: (item_id = i.id)
+                                              Buffers: shared hit=678
+                      SubPlan 3
+                        ->  Seq Scan on key_reports kr (actual time=0.001..0.001 rows=0 loops=1)
+                              Filter: (institution_id = 'd9404a0b-4fcf-46ff-82f5-8cdf3ba304c1'::uuid)
+                              Buffers: shared hit=1
+  CTE isi_halaman
+    ->  Limit (actual time=85.726..85.780 rows=200 loops=1)
+          Buffers: shared hit=103419
+          ->  CTE Scan on halaman (actual time=85.725..85.763 rows=200 loops=1)
+                Buffers: shared hit=103419
+  CTE sit_koreksi
+    ->  Hash Join (actual time=0.036..0.039 rows=0 loops=1)
+          Hash Cond: (sit_1.id = b.session_id)
+          Buffers: shared hit=3
+          ->  CTE Scan on sit sit_1 (actual time=0.002..0.002 rows=1 loops=1)
+          ->  Hash (actual time=0.027..0.028 rows=0 loops=1)
+                Buckets: 1024  Batches: 1  Memory Usage: 8kB
+                Buffers: shared hit=3
+                ->  HashAggregate (actual time=0.026..0.027 rows=0 loops=1)
+                      Group Key: b.session_id
+                      Batches: 1  Memory Usage: 40kB
+                      Buffers: shared hit=3
+                      ->  Seq Scan on assessment_result_bases b (actual time=0.022..0.022 rows=0 loops=1)
+                            Buffers: shared hit=3
+  InitPlan 10
+    ->  Aggregate (actual time=194.499..194.512 rows=1 loops=1)
+          Buffers: shared hit=199341
+          ->  Sort (actual time=191.080..191.106 rows=200 loops=1)
+                Sort Key: h.rank, h.item_id
+                Sort Method: quicksort  Memory: 43kB
+                Buffers: shared hit=198327
+                ->  Nested Loop (actual time=178.301..191.028 rows=200 loops=1)
+                      Join Filter: (p_1.item_id = i_1.id)
+                      Buffers: shared hit=198327
+                      ->  Nested Loop Left Join (actual time=178.281..190.728 rows=200 loops=1)
+                            Join Filter: (p_2.item_id = h.item_id)
+                            Buffers: shared hit=197722
+                            ->  Nested Loop (actual time=178.224..190.592 rows=200 loops=1)
+                                  Join Filter: (h.item_id = p_1.item_id)
+                                  Rows Removed by Join Filter: 39800
+                                  Buffers: shared hit=197719
+                                  ->  GroupAggregate (actual time=178.217..186.831 rows=200 loops=1)
+                                        Group Key: p_1.item_id
+                                        Buffers: shared hit=197719
+                                        ->  Sort (actual time=178.160..181.557 rows=93703 loops=1)
+                                              Sort Key: p_1.item_id
+                                              Sort Method: quicksort  Memory: 3073kB
+                                              Buffers: shared hit=197719
+                                              ->  Nested Loop (actual time=85.939..166.659 rows=93703 loops=1)
+                                                    Buffers: shared hit=197719
+                                                    ->  HashAggregate (actual time=85.842..85.930 rows=200 loops=1)
+                                                          Group Key: isi_halaman.item_id
+                                                          Batches: 1  Memory Usage: 56kB
+                                                          Buffers: shared hit=103419
+                                                          ->  CTE Scan on isi_halaman (actual time=85.727..85.802 rows=200 loops=1)
+                                                                Buffers: shared hit=103419
+                                                    ->  Bitmap Heap Scan on presented_items p_1 (actual time=0.067..0.368 rows=469 loops=200)
+                                                          Recheck Cond: (item_id = isi_halaman.item_id)
+                                                          Filter: (session_id = ANY ('{de8d6754-ca6a-497d-8e7d-ebafa35806f7,583dba0a-0ecc-4ee5-bcfb-e2b23962e746,2740278f-f062-4729-aee1-d97eb9495669,1cd621c6-0619-49b5-af29-76e4cfda8565,bc9f3021-6e16-41fa-ab3a-41a790b3fc73,5ee806e5-c6f3-46d2-815b-5deafcf01175,4dd45d31-4a09-46ed-8d2d-b10c578acdb6,6026dade-a14c-4097-902f-4fcfbc1fa5c2,b78e8455-df69-4636-8768-bb9dc803b6ad,0ee9810a-e359-4dec-a454-bed86b1ccf91,040b495a-8c85-4b43-9a88-f24a198b6d7d,55e7fc7c-146e-4510-88a1-bb41c76c75e3,73ce1b59-7426-496a-b8b8-abdc35e8a224,05d78c6d-8983-4613-949e-5d54a09fadd1,0b821001-dd5e-4534-9b8d-316a68df29c3,40f73b38-8ddf-43ca-bcdd-eddc861d11a8,cab430e0-9ddd-4b8d-9a38-dbebda0dae92,f918484d-06e7-4703-b05e-0e164ee5c952,961b6456-768f-4ff1-8e39-76648d48745f,d7d6d656-4e5c-4916-a478-7552dadc8758,c4a64be7-99ff-4f2d-9947-e2b95e2bdf7a,80b9f172-1e4c-4e88-b7c7-e948a87e49ff,858ec845-90f8-437a-ae06-5df969158523,59d53c8f-88b1-4abf-b8cc-61455d89691f,119fb8cc-9136-4331-8cd3-4d736e8ca90f,be706f64-127a-4e4b-9857-0b3dc9d4389e,b749fef7-6797-4400-b5f3-abec9dc8e698,976d892c-b8bf-4d45-9497-8d1404872574,4656a0bc-b09b-4014-8390-e8a25079b264,c343a98e-37ca-4462-aed0-96436a8492c3,9283e4cf-a54e-415b-b768-ef64c329ebf4,76d016dc-2dbf-4762-aa9b-51774944734d,268df3b1-ed65-4d03-bd0d-b39e1ce9b2f2,d176a02e-c4e5-4902-8f9d-0ddfe0fe1448,8fe1da24-a03e-4e66-b2ff-7e0cc7524aa5,ec4a9c5f-3007-4216-a00b-e7ae282df9c2,29bd3faa-8c44-4b2d-b288-7825bf6f3ad0,e892a360-06c9-4aa4-a9ba-80c4791c682d,e580bfe8-2bd3-4452-92e0-421d0295834a,f65341d4-4191-4eee-b292-a1b86973f168,054ef317-51bf-41de-8914-f03cd510c311,1e45c087-2f70-405a-baca-0d321504d02d,f8cf340d-7caa-4135-af45-add0ba91ab60,96fb936c-7cc5-4c43-abdb-a854abf1eedb,b66b08f4-6315-4520-a6e9-82f449afcf28,f0c092f9-7346-4329-8e28-16350534859a,a23b7926-0696-4b18-9b6f-e8848bb0a394,530a34ae-77e1-4909-bd84-22f01a63673f,9d4a5095-09fe-4074-b37c-253774fb3c5d,9ab1fa83-6ffe-468b-937c-288ed08656f7,30ce6741-5906-4260-a345-1c09c32ea651,e37aeac8-7dde-4dac-9a96-2a22c7bad7d9,50099984-d735-4cb0-9ebc-7239dcbda9e1,5e88949e-4f29-43b3-91ae-133df16db589,dd7fe11a-efb1-4f20-9e8c-64ccf3c49112,8b70af5b-efb5-423f-8e5f-354271fd27d9,9900c015-74f9-4f1a-b7cd-f1cb26551c38,ad7118cd-052e-4759-a13b-8ec2c2739317,4e66e9a0-3b40-403c-b632-aad7ff190b99,146f4621-8c7c-4a11-ac22-6f764d479781,030cbf04-e3c4-4778-9cb0-816a945d341e,b4fc16e0-97d1-474d-b6e6-8bcab2b3712e,b8352916-4737-4c83-bfcf-3ea24786d33a,bae4cf94-2ce6-465a-884d-e64d3c216a60,e50a650c-aae5-441b-a72c-598df7bb7168,b061852d-f68b-4a2f-a960-4c34c77c62b9,4b27297d-ee40-4e73-9517-67dcfa2d9c8f,f791e271-d5b9-413f-9897-e2f8e066b5c0,53a4d873-ad11-44d2-8fab-95cf04abfebf,5fb9ef36-e7cf-4c94-a336-62016b9e1a99,81c87f89-823f-4632-91eb-1031611115a5,d6181775-5dbb-4b52-853d-170f6c2d6505,49e8a812-e058-4b67-a83b-ee0315647773,5d438219-0ba6-45a5-8920-6556d87dd515,3ed4842d-03b7-4d86-b251-56dfa3f2109e,056a7522-01b8-457e-bd12-38f6c7197285,7a8b1994-e911-413b-b68c-1bae1f2e6a3c,cbf174eb-6d9a-4459-a423-dfd4c0f198ca,fd449a64-524d-4add-96ca-0590ddcb9794,d14cd3cb-0000-4638-9b7f-b22474faf59c,0d024dfc-6a57-4551-a257-02b67e00d5c7,ec367daa-1d37-4131-bd6e-49352ae6118d,5f49dcb0-63dd-4a31-aa51-bce985f2d391,99c42c33-dd8c-4962-9120-0a48bca484a8,4f6f2353-3f6c-4522-bf29-e8ceaddaf2c2,9b7b799d-eb91-4497-b0aa-7cb967cbdd19,0a34a298-4397-40eb-ac08-31104327ed36,48533fc3-a712-461e-b5a9-853940ff2239,7bf016cd-ce1a-4b39-b80b-a0ba33039c90,97658a9a-5c44-412f-8d37-6abd0be8fd18,943ca639-f7a5-4b70-b007-de1e652157d1,55bd6838-1390-4b13-9db1-c276e358f502,892af41b-a97d-4173-8ad0-2e8db993c1aa,1f8a3157-efb9-496b-99cc-4b388dd44830,9d4e4cc8-ea91-45e7-ae9a-53946f8c87e1,0f3a5c00-db91-4011-9666-afc6b4027750,32ad02c8-c234-415a-9fb1-eb052c1d2610,745cfd97-233b-435b-a9bd-6921e788ee71,77041039-409f-47e5-be2a-05ad3cc3ca15,8f8901a9-7ad6-4bdf-a922-91bfeab608f7,d3844706-e5fe-43b8-a519-4da49d6ec940,c9bef09c-87bc-45cf-98ad-d39160dd018f,afa6d228-6ff0-49b5-a754-c759fc0b65e1,71867026-c04b-4b1d-943d-4b38d9adb9e8,197fa054-97ba-4dcc-b1f3-b47961c17919,d5d9ecb7-c66d-45d1-bf33-26d3350a7db5,d4a65fea-acd7-4a97-b91b-51bf860767f7,9d92afe9-a1a0-4c71-804d-366f9f8c2dd6,80376819-6466-4dad-b440-162606e5135a,cba0156e-a5ec-42cc-9366-e2811991684b,ba8b4f3b-03b4-4845-b65e-52a5e32c1786,e922ff96-8e10-46a4-b6bd-ad5c76968068,0ac409f8-78ed-43e7-bf1a-73b826503852,593916e7-0207-4a06-9308-83cdbdcfae8c,e778f8ed-cb62-4f2c-9310-18c7269617d8,7b151aee-7748-48e5-b113-0f1b4cf8ba15,7f3ea7a5-1a78-499b-97ea-08d09bb208b4,c5e8a84b-2e61-433f-84a9-88612f170876,27c3fec3-903a-4a9c-94f6-2b59ce397d12,74d309c4-077a-4480-926e-e06ae52d0a66,b05383a2-28b5-4004-944b-d3198deb4d52,d3b4b1dd-5414-4786-b188-0f570bc437cc,6e773c52-ef15-4d82-897a-ef113807d05f,bf1fad08-a81d-49e0-ac47-8e1187dffc59,ddc29b89-e6d3-4edd-b452-2b8014e616db,1b39a81f-0f57-4f62-8820-3c7755b3e510,5cddf95f-5e21-41e1-af9e-8f8333da340d,690b542b-baf2-41a9-8c80-f1fa26551497,28987491-9aa4-45d9-b0ea-f7595f36a6b9,3b47a89f-f2fd-4660-8e93-e6480ee85174,303d7bcf-cf22-40b2-b414-19114e2ad59b,bbf9f4cf-be22-4eda-ba99-995d51218865,e12504c7-2db9-4bd9-bf7f-8fa36da60fc5,ae9dd737-3850-483b-9861-5b0c7e97f2a8,d99bf99c-8596-4585-bb6d-fb74af89e37d,4ecde402-e9cf-48ee-acb4-1096bb17972a,c1b88107-689a-445b-a8ea-5b090c6f06bb,121d12ce-7356-4265-bf7e-eb7c605d3a3c,f8e2d937-9a0e-4790-98eb-6b0e9c16fc9b,04a0cf5e-a372-4b4f-8317-7b8b6595087e,c79d66a8-1330-4cae-9218-ecbde1f64f27,46b7b851-b237-4033-a49b-e6bbeccc7cdb,30657003-18eb-43c9-ae00-0be455c27720,f0fbdfce-da54-4767-8bbd-bc21d4ef4265,1d4ed5c1-6929-4c35-b717-e11fdd74cacf,6ca34c9a-56a4-4c99-b9f4-2920e66d8bf6,aa40f477-d6a0-4b32-90ba-4688376bbf34,32e5bb22-377a-4ec5-ae05-8c7adc2acad6,f58c5714-9ceb-4240-b196-63b1905d193b,23da183b-3585-4f83-9a81-6dd8f1ee497c,4db7bb1f-2364-4d43-82a4-d8e63a487d8e,769a5b26-a648-4a81-af7f-791ae0d4caaf,ca71ec85-12ca-4b3c-8df0-b91815cc3cdf,fd280932-8de6-4b27-b279-41ba5c1c3a20,51dadcad-5f43-4e14-ad90-8a64485afda4,1b560fa3-65fe-492d-abfa-f19e71bfb06b,5684212a-449f-465a-b4a4-07df1751fcfa,f6bff17e-ef2b-465f-8e05-860583939ccf,7f59775b-c633-4ccc-a3ff-1c6b0d7a47e4,a2417ec6-911a-4bce-a921-32019b71598c,745a6be2-45e9-4b67-9e48-e86ffb296142,196adaee-e8cc-4c8f-90dd-f7927fcf0813,27fe45f2-5569-4fc9-b763-bce705c0b54c,c5f51ed7-611f-4c42-bf81-9a4414ae7f4a,c9e26027-0fde-4f10-bf37-e9b18eebea39,902595be-8d72-4ba2-97a7-5945dd800be3,905eaaa7-2b5a-464f-9601-f53b7a2e6a1b,f3b9c30b-5730-4941-b3c5-cc84d6dcf491,d05ef181-8be0-4180-8bd1-810a5e23743f,ba0d83a4-e0f9-4673-b839-d76747b0b144,70d7bba1-c710-4759-850a-c75d727fbcec,b05491f4-0fff-429d-9697-54329dea8c85,fe24f4c7-2ae1-4fb1-8bf7-39f7245926c4,d8c864cc-3c9c-46a0-99f9-3284302193ca,b543154c-146c-4dfa-bed0-22070d36d283,6b821e31-d3fd-479c-8ba7-68ae58455fd7,6bb7cc14-dc9b-4ef2-a449-042b6feceaf2,a5c5b13e-a4c7-4b91-9c38-a9c7d6c97061,e7c0b703-a8e9-4ee6-9bd5-4d3e013504ab,8d96ccc5-0f8e-4040-a317-af6042dc4e5f,6b6d0679-5a40-40bc-aefa-af20180bcc90,d7a533e7-9157-4c49-ba95-77ddbad11a47,ccd4c910-bf52-477e-9c40-9ef61fcc34a0,cf0cd859-c427-4017-bb7e-5c7ea29d258c,82ca2556-5950-49d4-a945-6c7bb9269960,dcb7305e-fdee-457d-921a-ec5fdfa9fb54,02a9c53f-e983-4dc6-8687-1fa7a731c73f,58c0c4d0-22ca-4b2c-a6dd-05e83993feb2,2598e717-75fc-4003-95ae-c186ccee3007,099f8705-7973-42c6-be47-17b6ce231ff8,373570e8-917d-4e50-b1ca-8732e67a5592,2a2bf35c-0cf4-4eee-b904-a926ca25128b,c794206c-afc6-435f-b416-dedad2037985,7969f141-f20a-4eff-88d4-ef7eb5dad2f6,d6d51632-4eac-40e2-925c-06a3f720da94,2dc85f9b-843e-4dc8-82a5-43b9fff87af9,e0648763-59fa-4103-9675-6160ad67f38c,7560f17e-de52-42d3-8739-5437d073a567,265b4dd3-81f7-42c0-b970-08431904b27f,16ed68c0-9f14-4058-b64a-562730a275c3,69b6b27b-ef37-42af-85ae-b72dfb18f6bc,82564be7-99c6-4345-bbe2-c71fdc1da7f7,12254658-8ddf-4233-86a3-f8321fab5aa0,a305d11a-2c5e-4d1b-a01e-37c07a574599,56666bf1-7fa7-4708-b5a6-964cca0abc12,56f22454-ddd1-42f1-96af-57a4a0537678,0acac334-b7d9-4c90-ac05-a1645c5ee87d,b508ca58-49b1-4275-93e1-d2bf953d6807,4395f42a-551d-4672-b553-c6e024db0378,54562e91-0507-460c-bc42-bbbf031fe6e0,7dd98c72-3165-4ad7-a6e9-4736f67fa1ae,0e021692-b61e-4c54-a77d-068d4d21ce1a,f78e2fb2-4f28-40ba-8297-61bbdbbffbd1,9214ea67-d600-4f64-bc47-54294574c99b,5ca477f0-e715-46bb-8b53-2309f1a27f63,14085d68-22ba-4631-a617-a5eeba22b158,9735d781-1e49-419e-b3e9-7f1e9aa0cf09,39eb86e4-e839-480b-9e08-ddc4e13a2983,afa020ae-66dc-4393-b9f0-ced9640044e7,8ca5f4d3-1460-48ac-91a1-3319bbf0c519,1e435f05-7185-4618-bb14-a7dad594de6d,7f4dbb29-8528-4dd9-b148-50d64cc770b5,bf224279-8f73-45e3-8359-f8fb118ba453,1b9fe9cb-d125-41a9-832f-24ff18ef5d78,66104470-7470-4363-b9b9-9d76ffe2f1f4,e861951e-e5b2-4c75-9a63-f64c6dc4ef5c,9ccc2bf9-45d7-4021-8cdf-a2410e36fd4f,9670fb8e-f36b-4329-8d19-5c79dd047e35,cee1b5ba-3bb3-40f6-9936-33f0cebd7d22,e20e3eab-16e0-4861-b102-aa0a085d54f2,d4294b87-641f-40ee-9b78-d5a25ce17e1a,0cc32059-a05f-4c1d-be8f-319c3fbecedf,36d5e1f5-adf6-4295-af83-88cbe6f01ea3,5d89cf01-e63c-48cb-bc27-104c5b9fffb4,b631c585-e493-4a8f-a216-82c643777b64,14d77301-42f1-4a60-937d-991e3a94da69,9420c50e-c85b-4705-8b71-eafd22d5fb38,e7bf945a-f43e-4a0c-939c-eeff4ba2d5e5,5516b883-2dcf-4366-b6e5-e57d28d2c187,97339edb-0a3e-4f64-bf50-853c498ff73d,31c847bd-2dcb-4928-8fff-9829bcee148b,dccb4963-778d-45ac-87cc-1a5feccad4dd,801c3ff6-a682-462b-bcae-8ea9c9c9997b,fed075ec-80a7-43ff-b4f6-67a84e7c196a,b583792c-7d0c-4cab-ae24-6ee9cfecb6b5,814e19c9-58c6-4994-9f45-6a70e8c0d951,da0a2974-c941-44f3-8e0f-a73f7ecf57b2,c8aa38df-e0d0-41b7-b03e-448fe0844981,19adeb1f-5d9d-486e-8bd2-1f1ff9337ac3,7c9534e1-22e9-4012-b09f-a7c43f37dd7d,99b77b9a-695f-4869-827a-f53bf50d1978,58825665-1f98-42d6-8487-093fdc4ae55a,6f810cca-e4b5-45f3-8285-f03b89fbfed3,f63f9952-ae54-45ed-ad09-6f0d096d3cfc,4ce1dcd0-01b4-4910-a872-6e2babe8a718,8069227d-1a8c-4eb4-b48b-e866e5bb76f3,4480076d-9839-453b-8939-69f07d256e95,1809efc2-fb9f-4464-8c34-d2d250d3f6a7,3ccaa71f-3d23-4991-8e2a-2a91cd592757,d6cb4b67-4ab7-435b-9fe6-6a88ca0a1d4e,39cd68e3-b398-44a2-a995-d8cc283029a9,16137a24-0421-4c2c-a3c2-0730ebf2328e,69ca2d13-387c-4d04-9525-68f093439a61,8e20f15c-c1bc-4112-ba9b-96e7e4046586,9dc859e3-06a3-4d6c-abd6-f36d679929ae,017ee373-86ee-4302-8dcb-e0b0e34e13db,401ee879-ead9-4ba5-8180-11177ddc6db3,e7999f52-0778-452c-a415-c71f9a5694ef,b32edfa0-c21d-43f0-8b7c-8a5a3a613e86,69a45363-fd8b-4f31-b6e7-86960fbd34ba,3cb94aa1-f79c-4bb2-ad24-4ad603cfdbb2,ff8a7eb8-69f7-43dc-b99d-169e1fa12c0a,19932037-80a3-4871-ac84-919900537345,8f7600fe-cbb9-4d5c-af86-ef5353ff8bdd,848f5264-105f-496b-9bb4-41b3724013d9,a1b170a2-e32a-454a-ae2f-9d1a019f9007,f961903c-00e5-471c-8a9e-dc159c298499,5b256d94-7f6c-4381-8fba-f1b51caee78f,a9f22ebe-6bf9-4dbe-bfca-c8560d05de88,67fbadb3-0a42-4fe7-b0db-1bcc77b74705,bf2efb51-5780-4627-b3d9-cb3d2f494ac4,2fa7d526-143c-4d8f-ae91-ef161d81c178,dc929324-5af7-466b-b358-38f0db28635c,7ba641ac-af1d-4a89-b9ad-946c21d89a6d,0bb9137c-38d7-4462-8298-c37e2144a71e,1d033bf7-7aef-4c6d-a163-5e89dbdd7016,0aea7195-8118-4144-81b0-65cf79d30c54,3bde9aeb-f7da-4705-aabe-db89a2804168,fd7f9e32-7ab9-431e-a380-9d75a63cf926,233b5c89-9242-449b-8798-e83b0b5e9b2a,d51f378f-7e7e-4df1-b132-593f9860d24c,e3d3856a-3f24-4fe3-8b0d-13beaa7eb4c7,2bca7fe9-3653-4251-880b-4f536119d5a4,fd7876f8-dce7-4efd-be47-7991f4f87536,aa497d38-d9d2-4c88-82de-07b1d15859d6,513237d3-7fa6-4d8e-9f82-229e29532259,a23b22ca-c408-41d8-9b4b-3c198278c9ec,086fc6ae-8826-475b-a4fd-9ace6854fe78,083dbe2b-4a63-491a-8b63-1d6ec2734a84,2c48d0c8-0191-45fe-8a5b-15e12b24c6e2,2ad7898e-662d-4ccd-ab64-32b245f08534,9d309681-04ba-482f-8953-a367b09c8d04,c81153dd-e8c5-4a28-ad14-e9cf73293063,748d910f-3d48-427f-8d98-69eb05bf8177,9f5a9578-2627-4b3d-af6f-cbbf74cd3f6c,804491c0-d0da-4956-b29f-0f7a05881ca3,7363685c-09da-424f-bc2c-b22771f834bf,bb0d06f5-3dab-4f22-beea-58a195033334,02a939c3-ed3d-4d2c-a696-ac56e1cd5e28,0f4a842d-2b04-49a4-a242-3e30da1c9f36,9615e91c-2b9b-463c-adad-c9a5c3751441,f13a554c-2081-45bd-856d-f779e623f169,e15db583-4cc3-4194-842d-014172d033c9,812113ef-7ac3-46bc-a537-2a1a616da790,59cfad7f-5a83-4d63-916d-ee7cdf6943e2,a6bab4b3-57a2-4d05-9948-4aeeaa6ec6b8,c3d4115a-4726-473d-908d-c4a0b03e57b9,76267a46-296b-4905-9cfd-d7e0d13d19b6,94e82c2d-0acb-41a0-b92c-0eb109e8565e,34fd8182-81fe-450a-9f02-f926ceb000cf,461aa097-bf00-48d3-ab76-7e766ac7da56,0a81961c-675d-4308-b7f0-06dd7050742c,6536fb54-4638-46f6-9f7e-0a10db617456,076c83d8-361e-4ace-862f-cdf83eac04ea,e2ca4b18-15eb-47ad-92b8-c1929c4a79de,b0a926e6-2be1-4ebf-8048-5e5632224066,84930c9a-fe98-496c-bdef-aa27f5d82fb4,0969166e-e330-4d08-bff1-17d87cc4b38f,dd25d2f8-e522-4c10-8779-28c6c855d8b3,c4a86300-3da0-4994-a0d3-4fe762f277c8,94f9dfe1-8335-4222-9653-922495002977,47488b0d-272f-4c5a-b82e-f1dc9dc8db83,c7f21699-5411-44b8-9734-c12561d5d819,fd743a5e-c9d4-477d-ad09-b14483eca240,7e0492cf-9980-4a5a-a432-cb51e02ce9b8,d13eea50-f3cc-4280-a7b3-30dc25e0dc9b,cf935408-1396-45f7-b7f9-b97b554aac66,6a05f4f4-48ec-463a-be1e-e532e4f601ba,ffaf6420-6214-420d-a650-b08d81b5c29f,90a07938-3fa5-4bc5-9f1a-eb3422b40824,81e7ad94-626b-4089-a777-3202834c96b3,8d4b8ad9-6804-4823-a757-191daf454447,9839daf0-13c9-4f4e-b0f3-224591532e39,bb08c0ed-e3da-4ebb-a18f-c503511b83f1,474dd9a8-d686-4350-8d11-da446d7d73d1,32143254-dcb0-4180-b76f-31b162b56e88,56e5379b-3326-4355-a1a4-dbd75dc3e1e8,f0a312eb-887c-4650-86dc-9d62f5422be3,39193f34-e463-4f3f-8ee3-0594bcc734fa,afed87ce-33d8-4d7e-a7d1-03c942f91e49,2d118868-a1ca-4cfc-b9aa-54102aace039,5f567684-3ca1-48f8-96c6-ca07a312a696,0063cbe1-87d0-475a-9ffc-7bb44dcf06b9,96bb7522-329e-4fd9-a12a-60c21d4378cf,7c5d58de-0e96-492a-98ab-e80975e46d5d,61c528a7-6fcd-4205-9f85-1abd77a97f24,d71ed97b-e17d-4b92-a398-4ea9c9e0b121,57d6f719-546f-4cc7-90a1-20b9d7c8425d,48944c44-f71b-44f6-b7bd-85624383a353,918a9d8a-587d-415f-8765-95492ce56367,db6c9bba-c67a-4aae-b8b5-4d0210dfd7ab,4c731555-7e61-41b3-9ada-096bc7b26918,31c08cb9-ba94-4d80-96ef-78f35561b429,9fb51a79-fa95-41bf-a9cb-6c5d8d0dac1b,942e2a7d-ad1f-4f78-9d48-3d19907242f1,a3861347-ee3c-49f5-817e-0def320c0def,a00f6079-cdfd-4a01-bc6e-2f34ad189deb,782262e5-1a2b-48e6-935b-90baa6397002,a9107330-d2d4-463f-83cd-15d4c138005e,9413589e-77c3-4f0a-a922-d2fd7ec71e88,0ace5e6a-f394-4102-8105-de2830fb7c23,d97286a1-9730-4698-8c7f-fbd0afdbadeb,abcca5dd-b34d-4003-ab9f-51cbfb9e34d3,bd2107e4-65fd-4537-87f5-a15585081603,f9cb549a-ade5-48e6-962a-22fdf4b4b424,55e3ac62-0b10-4ac9-863c-c5cb260fb4a6,96e808ee-270e-4ad7-bd59-759221dd11e7,4b726cda-291b-488e-9a1c-a24288ee8ac3,b9512968-741f-44af-b96c-6a79211ebee7,067e80c9-5ab9-4633-8b20-de8e1b40c8e2,44343e52-48ba-4171-80b2-65fa074e4ccd,8074aaeb-1aae-4375-954a-3316a0d3f353,b4e31263-4ccd-4147-840d-60375b720df4,81be8abe-1d2a-4077-9c0f-bd13d890d964,4480fc04-84ba-4b3f-8c8c-ea98c109b87c,e0159113-e378-400f-985e-279a3f3588f6,3ca164e6-ad3d-418d-9e13-3cc2ee2cd567,f2cfdf46-3bbb-4cc6-bae0-edf04dc899e8,789dbd7e-4597-431d-ae3e-b36bb89d4d3b,0ec14b93-c333-4920-ba0b-1016e8910d98,032bc9c2-da77-45a3-aead-a38c5627e6b1,689f1193-8d2c-40b7-a68a-49e7ddfd8870,2060d677-e04b-4c2b-848d-12450533d874,df8b0252-9cd1-4a65-8ab5-c58f322fca12,53d33820-5891-4b9d-9326-90547047f1dd,403d74ea-0e52-461a-87f2-e72ee3eeca5b,ab08e828-eced-45cd-a861-b24a156f1685,88aac7b5-2830-406d-82e8-fd466ac1c8bb,7c126e60-93dd-4b62-91af-f8a0f6a80776,9b9d8678-3cd4-419f-bf93-6cc2ddda32ad,87d97bfe-21de-4e9b-84aa-5adb51ff10f1,4a278623-038c-44d6-9138-bb172a3a33b9,72156096-a8d4-4bfd-bd07-880afccf8253,f94b7d33-e1b5-4e38-a968-cd8af91983c8,fac0a98c-b8fe-48cb-9ea0-de9825fc0a91,ed4e094b-b44e-4828-aaf8-5a3c78eb451b,7a238c3c-8c52-4c3f-af13-629bddfb7d4b,fe2d5b2b-64c8-4f78-9b40-b6eeabc20b04,60a063e6-c2f6-4945-98e6-6fc2075f7c00,76c7a9f3-1840-496a-92ba-690d3fe847d1,6217fe6a-14bc-46ec-a9b5-7473b0ff844b,df7e1860-2761-4919-8e6c-8a7ebeb78211,bf31a8e1-5c77-486e-ae3f-bf98157bc9db,e97ee81d-6684-4a84-8fb4-908967afc4be,24f6d80f-e526-4f3d-b432-65675eb2bd6b,dd1fb60b-b98a-4c44-85a2-76a87f34d0a9,deee4c01-d4f9-474c-b75c-17f1d9b3a7d0,2e5c3b66-4622-44a7-aee5-63527a2a655e,b0766dcb-d9da-4eea-ab11-8018c6afc5d3,dcb0cfe2-3667-4558-982d-e897943ae96c,b1eb016f-d221-4aac-9af1-fba05b0bdd15,5351ee42-ba58-41fa-b00a-7583721ef997,e6beb287-f8d5-4d9b-ac85-872841a87e2c,4e9d5552-47bc-40c1-97fe-13f35e50e8fc,dd53aabc-faeb-4d25-87a5-524219e7cf04,bbf37c5d-6a5b-4597-a55a-52ceba1e8dbf,3a215f6b-f7e4-4dc2-a423-2fb7fb114202,c17eb61f-04ff-429e-b156-df55f1f0286d,d6e30a31-350c-4480-93d4-3ff5c0beede0,56324f87-77dc-4ad1-bb20-8a088bc8d2ed,c99d5f71-0764-47a7-b8bf-ffc91864966a,3b0931d5-e560-4eb9-a16b-b0636a9a8cd6,19198c0a-4419-4133-beaf-85b978d7d27e,03b0f10b-689d-4044-b43d-63fbf30edc9a,8d037e3e-29c6-4b47-89e5-6a4e8c0fb52b,2ed02395-98a1-49b3-b9e5-6356e9f4d30a,ee2440d5-61df-4050-8909-380258c6ff5b,decca229-71b4-476b-aabe-60883333ecfb,145bda74-b8dd-412b-8912-3f1b9d586806,82d0f506-cb61-4c64-92f8-9db1976d7e8e,0d6b4de2-1614-4421-8440-a02175a00acf,0b6e0bba-f760-45cf-9fcd-eca9fe1eeb77,f9209ef2-abfa-44ad-87a8-b06cdb5fb967,0cf74abc-472e-4f50-b126-51700e3ea97d,7e328b96-d8f9-40ee-b8c2-0d7f440934f4,3b5c441f-3032-4cf3-85e4-af57eb892c23,d2251c69-484a-4654-9fe2-19fe160fabf2,1d48d255-725a-4990-bdc5-f4ea9f78e300,d9120cb5-2c64-455a-b6cc-ad4bdafc6d06,4bc3e372-89bf-4186-b073-3efa1b436987,2d770430-e38a-4187-8d44-f93babffe90a,d001a337-a8c5-4711-b6a4-238431b3b130,35359623-dbda-4660-a566-d422b1fcd920,06108dca-901b-433f-be96-ad5a8d97d305,ac5368e4-2e6f-4155-bd0c-7f5713dea60b,6753dcd3-cf69-422a-93f7-3f4fd9c864c6,55cd9d95-833c-4d90-b3fd-1226e55b53f4,016d836b-8ed7-4f95-97c2-4ea2b5d77474,fb8355b7-8b70-43de-9eec-09a7e7ea1a2a,de580844-4585-4bbb-b3be-b6854499054a,48849117-b908-4500-aeee-46e1ca2a3fc0,161e7408-3c13-4c76-a9c4-1a4b6226ff48,0b1f4a22-fc9b-4037-b47e-36ba3268852f,0ea81537-dcb8-4d11-96bd-18bbd525319c,2fc9f207-d222-4d28-9ed4-e9b227ffdc8c,9817390f-6946-452e-adf0-7390ad4dbb7b,d07b8a69-7f5f-4d7d-8298-08bd8dd48e93,da293fe3-d97b-42c4-9e4a-ad2c84026218,59884aa9-18aa-4461-aa06-f494338eb2b8,687ec305-de5b-4f58-9b1a-63ceaa85c946,8eecb2f3-9f34-4d86-bdff-bf6133fbc1f7,2002eda5-7983-44be-b9b1-6b4a72cfb31e,c70a97c9-ca7b-4f50-a2c4-51fa0c5f5267,d2c87c0f-fb0d-4f17-95e3-8260bf2e19fc,68e64660-0d57-4a26-b61a-ca0625f5ae28,42b746eb-0755-47a9-8f79-97d3d9a9a6b7,1cf14cb7-5819-467f-b193-02d4ef70cff9,faf297ce-e49e-4701-80ab-eebbcf431703,c12bdc1f-2741-40b4-a632-82275ec7c4ca,52de7739-bbda-4901-8010-a6be4b60a63d,1f63f062-dabf-491d-ad75-bb4f411c8807,4b3e7af3-e162-4f44-94ed-9af327761fa2,61b9f003-b371-4d8c-bec7-940f5578afd7,e298073e-f992-4193-b253-cb40758eaaf9,214be298-9fae-4b04-b8ff-2adef012dfef,07c58f40-e85b-4449-b535-5d0779224f79,7359d679-2520-4ada-a44a-7ec7efedea56,10cddd29-4f95-49dd-b693-4b281ead7436,f7f286f4-699c-46e9-8ae4-71ed15f3e8e6,76409910-31c2-45c2-aa93-a28b69f7d262,2bd775f2-26f8-4ffe-8cb7-ebfacc016180,4a189a8c-dc3c-4ff9-97ad-9f43f7f0dd47,368bce9f-dae4-4da1-8110-1480d2be48c1,fe5d5e8d-f151-4f3c-981c-da13f9d1b303,caf0ca77-7707-49b7-bd0a-c85b86650c0d,b8779411-bd72-48fc-92d5-fa35442bc301,afa6e6a7-7449-4ca3-bfb6-8e47502fbca5,0151356e-1b44-4e91-95b4-1c8c3fb37470,4f3078d2-2132-4315-9d1f-0b417403f079,4b6667a2-f4e5-4bf4-bbaf-6f54785af580,53318da5-1531-4ca3-9b34-7f92e7d53121,f6228b56-02dc-42eb-9e87-27815d43573c,0fb0e051-8586-4626-9f83-c6e2d786deae,42515cab-6d5d-4fd6-b96f-b67c3b813a75}'::uuid[]))
+                                                          Heap Blocks: exact=93700
+                                                          Buffers: shared hit=94300
+                                                          ->  Bitmap Index Scan on presented_items_item_idx (actual time=0.029..0.029 rows=469 loops=200)
+                                                                Index Cond: (item_id = isi_halaman.item_id)
+                                                                Buffers: shared hit=600
+                                  ->  CTE Scan on isi_halaman h (actual time=0.000..0.010 rows=200 loops=200)
+                            ->  GroupAggregate (actual time=0.000..0.000 rows=0 loops=200)
+                                  Group Key: p_2.item_id
+                                  Buffers: shared hit=3
+                                  ->  Sort (actual time=0.000..0.000 rows=0 loops=200)
+                                        Sort Key: p_2.item_id
+                                        Sort Method: quicksort  Memory: 25kB
+                                        Buffers: shared hit=3
+                                        ->  Nested Loop (actual time=0.040..0.044 rows=0 loops=1)
+                                              Join Filter: (p_2.item_id = k.item_id)
+                                              Buffers: shared hit=3
+                                              ->  Hash Join (actual time=0.040..0.043 rows=0 loops=1)
+                                                    Hash Cond: (sk.id = p_2.session_id)
+                                                    Buffers: shared hit=3
+                                                    ->  CTE Scan on sit_koreksi sk (actual time=0.038..0.038 rows=0 loops=1)
+                                                          Buffers: shared hit=3
+                                                    ->  Hash (never executed)
+                                                          ->  Nested Loop (never executed)
+                                                                ->  HashAggregate (never executed)
+                                                                      Group Key: isi_halaman_1.item_id
+                                                                      ->  CTE Scan on isi_halaman isi_halaman_1 (never executed)
+                                                                ->  Bitmap Heap Scan on presented_items p_2 (never executed)
+                                                                      Recheck Cond: (item_id = isi_halaman_1.item_id)
+                                                                      ->  Bitmap Index Scan on presented_items_item_idx (never executed)
+                                                                            Index Cond: (item_id = isi_halaman_1.item_id)
+                                              ->  Function Scan on kunci_berlaku_sesi k (never executed)
+                      ->  Index Scan using items_pkey on items i_1 (actual time=0.001..0.001 rows=1 loops=200)
+                            Index Cond: (id = h.item_id)
+                            Buffers: shared hit=605
+          SubPlan 9
+            ->  Aggregate (actual time=0.005..0.005 rows=1 loops=200)
+                  Buffers: shared hit=596
+                  ->  Sort (actual time=0.002..0.002 rows=0 loops=200)
+                        Sort Key: o.label
+                        Sort Method: quicksort  Memory: 25kB
+                        Buffers: shared hit=418
+                        ->  Bitmap Heap Scan on item_options o (actual time=0.001..0.001 rows=0 loops=200)
+                              Recheck Cond: (item_id = h.item_id)
+                              Heap Blocks: exact=18
+                              Buffers: shared hit=418
+                              ->  Bitmap Index Scan on item_options_item_idx (actual time=0.001..0.001 rows=0 loops=200)
+                                    Index Cond: (item_id = h.item_id)
+                                    Buffers: shared hit=400
+  InitPlan 12
+    ->  Result (actual time=0.048..0.050 rows=1 loops=1)
+          One-Time Filter: ((InitPlan 11).col1 > 200)
+          InitPlan 11
+            ->  Aggregate (actual time=0.026..0.026 rows=1 loops=1)
+                  ->  CTE Scan on halaman halaman_1 (actual time=0.001..0.016 rows=201 loops=1)
+          ->  Limit (actual time=0.017..0.018 rows=1 loops=1)
+                ->  CTE Scan on halaman halaman_2 (actual time=0.000..0.010 rows=200 loops=1)
+Planning:
+  Buffers: shared hit=68
+Planning Time: 1.458 ms
+Execution Time: 195.156 ms
+
+ms_jur_1: ok:210.0
+ms_akar_1: ok:209.8
+ms_akar_2: ok:209.3
+ms_ringkas: ok:1.9
+{"ok":true,"detail":"x"}
