@@ -3312,3 +3312,9 @@ Owner decision, in substance:
 - The owner approved the integrated recommendation in principle, with ten refinements, for future roadmap reconciliation.
 - Recorded outside the repository as a private review page. Revision 3.3 is unchanged; no implementation is authorised.
 - E7b and F/G/H remain the immediate priorities. All acceptance gates are unchanged.
+
+### 13 Dec 23:40Z — E7b design closed; staging BEFORE addendum
+
+- E7b design final 0c54f0ef: Sharon, Daisy and Z-UX confirmed. Build-ready conditions met on paper (Sharon, 23:38Z).
+- Staging BEFORE addendum (read-only): presented_items indexes = pkey, (session_id, position), (session_id, item_id), presented_items_item_idx (item_id). Role config: authenticated statement_timeout=8s, anon 3s, service_role none.
+- Expected AFTER: client_rpc_registry 346 -> 348; indexes unchanged; role config unchanged; pin 336.
