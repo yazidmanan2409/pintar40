@@ -3265,3 +3265,29 @@ Sequence: Second Eye writes the one-page E7b design (journey, page reused, data 
 - AR-E: 16 of 17 closed (through E7 and E6b). Remaining: E7b. AR-E is not closed until E7b is accepted.
 - Day close: Sharon's records pushed with her restart note (06:09Z). Second Eye, Daisy and Z-UX told at 06:12Z to leave work pushed, clean and with a restart note. My hourly check-in is disabled.
 - RESTART POINT (next day): main e16a29c8. Start E7b per the owner's decision of 05:20Z: Second Eye sends its parked E7B-DESIGN.md (ar79/maps-e4d-e5-e7 2f93f9c6, sent to no one) to Sharon, Daisy and Z-UX together; they mark it concurrently (Sharon: question-level access, minimum, within the HoD's appointment scope; Daisy: words; Z-UX: the full journey including the outcome); no E7b code before all three marks; triage as recorded; any split only with a technical justification and the owner's approval. Then F/G/H (S2a carries the Perpindahan language fix). Carry-forwards on the owner's list unchanged (see 03:45Z and earlier entries).
+
+## 13 Dec 22:05Z (Mon 14 Dec 05:00 WIB) — Resumption
+
+Baseline verified read-only: main e16a29c8; main ci 48940085381 success 19/19, 1768/0; staging 335 applied, latest 20270131180000; plan of record 204c17cd; AR-E 16 of 17 (E7b open).
+
+Owner's resumption directive, in substance:
+- Resume from the documented restart point; do not reopen accepted work without material new evidence.
+- E7b completes AR-E: Second Eye's parked design is reviewed concurrently by Sharon, Daisy and Z-UX before any implementation. The design establishes the complete HoD journey including the outcome; reuse of existing pages and components; minimum question-level access within the authorised appointment; whether a database change is genuinely required; wording, accessibility and interaction; explicit scope boundaries and acceptance tests. Existing acceptance gates unchanged. AR-E is not closed until E7b is fully accepted.
+- Engineering discipline: discover early; parallelise what is safe; serialise only what must be; resolve review conditions before expensive preflight; prevent contamination between verification environments; reuse components and authoritative logic; verify complete human journeys. Triage as recorded on 12 Dec (05:20Z entry).
+- After AR-E closes, the consolidated F/G/H programme, applying E7b's early multidisciplinary review where appropriate.
+- Post-4.1 rationalisation list maintained (shared components and business logic, duplication, verification infrastructure reliability and isolation, resumable preflight, test discovery and registration, repeated verification cycles, earlier discovery of dependencies, performance and maintainability). Not started during 4.1 without separate authorisation.
+- Release doctrine, recorded for the roadmap (changes no approved scope, authorises no future-version work): 4.1 → engineering rationalisation → 4.5 → 4.8 → 5.0 → Beta 1 → Beta 2 → Release Candidate → Public Release; further beta or RC iterations as needed. Beta 1 only when 100% of approved 5.0 functionality is implemented and internally verified, all approved journeys complete; Beta because educational acceptance from Dr Gladys is pending (she walks the complete platform). Beta 2 addresses her findings; no limit on beta iterations. Release Candidate only after her educational acceptance; final regression, security, privacy, performance, reliability and operational readiness; generally no new functionality. Public release only on the owner's explicit final authorisation; no milestone, date or test run authorises it. The public product is PINTAR; internal versions are not branding.
+- Roadmap Revision 3.3 authoritative until the owner approves 3.4; future roadmap discussion must not distract from 4.1.
+- Team, responsibilities and sessions unchanged; no new agents, renewals or organisational changes without the owner.
+
+## 13 Dec — Randomisation findings (owner), for Sharon's and Second Eye's assessment
+
+Classification: missing verification vs defect, under the triage rules. None is classified non-blocking before Sharon's assessment.
+- F1 Question and option order unchanged on resume, including another device. Implemented: the sitting's seed is stored server-side; the paper's item order is stored at assembly; option order is recomputed from the stored seed by option_display_order; the learner page reloads server state. No explicit test found.
+- F2 Randomisation independent per learner and per sitting. One seed per sitting. No explicit test found.
+- F3 Key correction scores correctly regardless of order. Responses are stored as authored labels (position mapped server-side); the governed recalculation re-scores the original recorded responses. No test found combining option shuffling with a correction.
+- F4 Shuffle settings cannot alter an existing sitting's order. option_display_order reads the definition's shuffle policy live. Guards found: the taught-content immutability trigger (policy among its frozen columns) and INV-29 for quick assessments once any sitting cites them (tested: the change is refused). Open: (a) any sitting path before a chapter is sealed; (b) any other write path to the policy; (c) the owner asks for a regression test showing an existing sitting's question and option order unchanged after an attempted change.
+
+## 13 Dec — Review requested (no implementation)
+
+The owner requested a review-only recommendation on PINTAR Paper, Post-Assessment Mode and discussion sheets (with Sol's consolidated assessment). No implementation, repository, infrastructure or roadmap change is authorised for these capabilities. 4.1 remains the priority.
