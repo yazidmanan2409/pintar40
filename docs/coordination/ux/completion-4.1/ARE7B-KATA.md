@@ -2,7 +2,7 @@
 
 Design read: `docs/coordination/handover/second-eye/E7B-DESIGN.md` (ar79/maps-e4d-e5-e7, 059c7c48). My lane: words, accessibility, interaction.
 
-## The 12 new keys (all `pimpinan.*`, staff-only prefix, no INTERNAL_WORDS entry; `alat/are7b-harapan.json`, BELUM 12 on main)
+## The 13 new keys (the 13th, `pimpinan.soal.menampilkan`, added 13 Dec for the design's «showing 1 to N») (all `pimpinan.*`, staff-only prefix, no INTERNAL_WORDS entry; `alat/are7b-harapan.json`, BELUM 12 on main)
 | Key | ID | EN |
 |---|---|---|
 | `pimpinan.soal.bagian` | Soal yang sudah dikerjakan | Questions students have answered |
@@ -16,6 +16,7 @@ Design read: `docs/coordination/handover/second-eye/E7B-DESIGN.md` (ar79/maps-e4
 | `pimpinan.soal.dikerjakan.banyak` | Muncul di {n} lembar jawaban yang sudah dikumpulkan | Appeared in {n} answer sheets handed in |
 | `pimpinan.soal.kunci_diperbaiki` | Kunci soal ini sudah diperbaiki. | This question's key was corrected. |
 | `pimpinan.soal.berikutnya` | Soal berikutnya | Next questions |
+| `pimpinan.soal.menampilkan` | Menampilkan soal {dari} sampai {sampai} | Showing questions {dari} to {sampai} |
 | `pimpinan.soal.kembali` | Kembali ke ringkasan | Back to the summary |
 
 Everything else is E7's 36 keys, unchanged (reasons, note, submit, outcomes, cap line, errors). The question's right option is marked with the existing `mengajar.soal.kunci` («Kunci» / «Key») beside it, never by colour alone. The key-corrected line is NEW because the existing `mengajar.soal.kunci_diperbaiki` prints the ORIGINAL key ({asli}), which the design does not return and must not.

@@ -48,6 +48,10 @@
     "pimpinan.soal.kembali": [
       "Kembali ke ringkasan",
       "Back to the summary"
+    ],
+    "pimpinan.soal.menampilkan": [
+      "Menampilkan soal {dari} sampai {sampai}",
+      "Showing questions {dari} to {sampai}"
     ]
   }
 }
