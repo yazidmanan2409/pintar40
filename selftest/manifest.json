@@ -6213,7 +6213,7 @@
     {
       "id": "E7B-D01",
       "runner": "static",
-      "proves": "E7b (C-8, L-71), selftest/e7b-db.test.ts, in the database, rolled back, against migration 20270201100000: kunci_soal_lingkup, the head of department's read of the questions at or below a node: the department's head, a second head and a head over the school read; the sibling department's head, a dean, a teacher, the school's admin, a learner, another school's admin and head, a signed-out caller, a missing and a null node, a malformed cursor and a revoked appointment all get PR230 REPORT_NOT_ALLOWED; the answer, every question and every option carry exactly the listed fields (key-set equality: no learner, sitting, class, answer, option count or score); a question presented inside and outside is counted inside only and one presented only outside is absent; reported questions come first; a cursor naming a question of another school is only a position"
+      "proves": "E7b (C-8, L-71), selftest/e7b-db.test.ts, in the database, rolled back, against migration 20270201100000: kunci_soal_lingkup, the head of department's read of the questions at or below a node: the department's head, a second head and a head over the school read; the sibling department's head, a dean, a teacher, the school's admin, a learner, another school's admin and head, a signed-out caller, a missing and a null node, a malformed cursor and a revoked appointment all get PR230 REPORT_NOT_ALLOWED; the answer, every question and every option carry exactly the listed fields (key-set equality: no learner, sitting, class, answer, option count or score); a question presented inside and outside is counted inside only; one presented only outside, and one of the same course presented by no sitting in the scope, are absent (never listed with a count of 0); reported questions come first; a cursor naming a question of another school is only a position"
     },
     {
       "id": "E7B-D02",
@@ -6233,7 +6233,7 @@
     {
       "id": "E7B-D05",
       "runner": "static",
-      "proves": "E7b (C-8, L-71), selftest/e7b-db.test.ts, in the database, rolled back, against migration 20270201100000: plants each seen against the changed code: a dean admitted by the helper, the scope containment removed, a second disagreeing copy of the check in the read, a field added to the answer, an item id added to the counts, an out-of-scope sitting counted, the old school-wide raise restored"
+      "proves": "E7b (C-8, L-71), selftest/e7b-db.test.ts, in the database, rolled back, against migration 20270201100000: plants each seen against the changed code: a dean admitted by the helper, the scope containment removed, a second disagreeing copy of the check in the read, a field added to the answer, an item id added to the counts, every question of the course listed, an out-of-scope sitting counted, the old school-wide raise restored"
     },
     {
       "id": "E7B-D06",

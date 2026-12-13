@@ -59,7 +59,7 @@ revoke all on function public.kunci_pelapor_sekolah(uuid, uuid) from public, ano
 create or replace function public.kunci_soal_lingkup(p_node uuid, p_after text default null)
 returns jsonb language plpgsql stable security definer set search_path = public, pg_temp as $$
 declare v_me uuid := public.current_person_id(); v_school uuid; v_rank integer := -1; v_id uuid := '00000000-0000-0000-0000-000000000000';
-        v_out jsonb;
+        v_out jsonb; v_sit uuid[]; v_kursus uuid[];
 begin
   -- AUTHORISE FIRST (before any read): one refusal for every non-case, a malformed cursor included
   if v_me is null or not public.kunci_hod_lingkup(v_me, p_node)
@@ -69,40 +69,54 @@ begin
   if p_after is not null then v_rank := substr(p_after, 1, 1)::integer; v_id := substr(p_after, 3)::uuid; end if;
   select n.institution_id into v_school from public.org_nodes n where n.id = p_node;
 
-  with sit as materialized (          -- the finished, academic, counted sittings of the school at or below the node
-    select s.id, r.course_id
-      from public.assessment_sessions s
-      join public.org_nodes pl on pl.id = coalesce(s.class_node_id, s.cohort_node_id)
-      join public.plp_releases r on r.id = s.plp_release_id
-     where s.institution_id = v_school and s.status in ('SUBMITTED', 'FINALIZED')
-       and pl.jalur @> array[p_node]
-       and not public.session_is_professional(s.id)
-       and not public.sesi_disisihkan_bagi_saya(s.id)),
-  kand as (                           -- candidate questions: the items of the courses those sittings were sat on, after the cursor, ranked
+  -- the in-scope finished, academic, counted sittings of the school at or below the node, and the courses they were sat on: read ONCE
+  select coalesce(array_agg(s.id), '{}'), coalesce(array_agg(distinct r.course_id), '{}') into v_sit, v_kursus
+    from public.assessment_sessions s
+    join public.org_nodes pl on pl.id = coalesce(s.class_node_id, s.cohort_node_id)
+    join public.plp_releases r on r.id = s.plp_release_id
+   where s.institution_id = v_school and s.status in ('SUBMITTED', 'FINALIZED')
+     and pl.jalur @> array[p_node]
+     and not public.session_is_professional(s.id)
+     and not public.sesi_disisihkan_bagi_saya(s.id);
+  if cardinality(v_sit) = 0 then return jsonb_build_object('questions', '[]'::jsonb, 'next', null); end if;
+
+  with sit as materialized (select u.id from unnest(v_sit) u(id)),
+  kand as (                           -- candidate questions: the items of the courses those sittings were sat on, ranked
     select i.id as item_id,
            case when exists (select 1 from public.key_reports kr where kr.institution_id = v_school and kr.item_id = i.id) then 0 else 1 end as rank
       from public.items i
       join public.lessons l on l.id = i.lesson_id
       join public.modules m on m.id = l.module_id
-     where m.course_id in (select course_id from sit)),
-  halaman as (                        -- ONE PAGE, chosen before any per-question work: the first 201 that were presented in scope
+     where m.course_id = any (v_kursus)),
+  halaman as materialized (           -- ONE PAGE, chosen before any per-question work: the first 201, after the cursor, that were presented in scope.
+                                      -- Each candidate is PROBED through presented_items_item_idx, in order, until 201 are found
     select k.item_id, k.rank
       from kand k
      where (k.rank, k.item_id) > (v_rank, v_id)
        and exists (select 1 from public.presented_items p join sit on sit.id = p.session_id where p.item_id = k.item_id)
      order by k.rank, k.item_id
      limit 201),
+  isi_halaman as materialized (select h.item_id, h.rank from (select * from halaman order by rank, item_id limit 200) h),
+  hitung as (                         -- how many in-scope finished sittings presented each question of the page: ONE grouped pass over the page's questions
+    select p.item_id, count(*) as n
+      from public.presented_items p
+     where p.item_id in (select item_id from isi_halaman) and p.session_id = any (v_sit)
+     group by p.item_id),
+  sit_koreksi as materialized (       -- the sittings (rare) that carry a recorded key correction, found once
+    select sit.id from sit where exists (select 1 from public.assessment_result_bases b where b.session_id = sit.id)),
+  kunci_item as (                     -- the key in force for a question of the page, where a governed correction recorded one (as teacher_question_evidence reads it)
+    select p.item_id, (jsonb_agg(to_jsonb(k.kunci) order by k.pada desc) filter (where k.kunci is not null)) -> 0 as kunci
+      from public.presented_items p
+      join sit_koreksi sk on sk.id = p.session_id
+      cross join lateral public.kunci_berlaku_sesi(sk.id) k
+     where p.item_id in (select item_id from isi_halaman) and k.item_id = p.item_id
+     group by p.item_id),
   isi as (
-    select h.item_id, h.rank,
-           (select count(*) from public.presented_items p join sit on sit.id = p.session_id where p.item_id = h.item_id) as disajikan,
-           -- the key in force, where a governed correction recorded one (as teacher_question_evidence reads it), else null
-           nullif((select (jsonb_agg(to_jsonb(k.kunci) order by k.pada desc) filter (where k.kunci is not null)) -> 0
-                     from public.presented_items p join sit on sit.id = p.session_id
-                    cross join lateral public.kunci_berlaku_sesi(sit.id) k
-                    where p.item_id = h.item_id and k.item_id = h.item_id
-                      and exists (select 1 from public.assessment_result_bases b where b.session_id = sit.id)),
-                  to_jsonb(public.soal_kunci(h.item_id))) as kunci
-      from (select * from halaman order by rank, item_id limit 200) h)
+    select h.item_id, h.rank, hi.n as disajikan,
+           nullif(ki.kunci, to_jsonb(public.soal_kunci(h.item_id))) as kunci
+      from isi_halaman h
+      join hitung hi on hi.item_id = h.item_id
+      left join kunci_item ki on ki.item_id = h.item_id)
   select jsonb_build_object(
            'questions', coalesce((
              select jsonb_agg(jsonb_build_object(

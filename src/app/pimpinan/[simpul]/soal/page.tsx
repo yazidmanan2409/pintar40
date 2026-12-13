@@ -14,7 +14,7 @@ import { BarisLingkup } from "@/components/bukti";
 import { TeksBaris } from "@/components/teks/Teks";
 import { judulHalaman } from "@/lib/judul-halaman";
 import {
-  CATATAN_MAKS, KUNCI_GALAT_LAPORAN, KUNCI_HASIL, KUNCI_SEBAB, KUNCI_STATUS, POTONGAN_SAYA, SEBAB, type StatusLaporan, type Tutup,
+  CATATAN_MAKS, KUNCI_GALAT_LAPORAN, kodeLaporanDariGalat, KUNCI_HASIL, KUNCI_SEBAB, KUNCI_STATUS, POTONGAN_SAYA, SEBAB, type StatusLaporan, type Tutup,
 } from "@/lib/laporan-kunci-kontrak";
 import { laporKunciAksi } from "./laporan-kunci-aksi";
 
@@ -63,9 +63,22 @@ export default async function SoalSimpul({
   const mulai = Math.min(Math.max(Number.parseInt(mulaiQ ?? "1", 10) || 1, 1), 999_000);
   const db = await supabaseServer();
   const { data, error } = await db.rpc("kunci_soal_lingkup", { p_node: node.id, p_after: kursor });
-  // the same page for every refusal (a dean, a head of another department, a bad cursor): no reason is told
-  if (error) return penolakan;
-  const hal = data as { questions: Soal[]; next: string | null };
+  // the same page for every refusal (a dean, a head of another department, a bad cursor): no reason is told. Any OTHER failure (the database's own
+  // statement time limit on a very large page, a lost connection) is told as a failure with the way back, never as a refusal and never as an empty page
+  if (error && kodeLaporanDariGalat(error) === "REPORT_NOT_ALLOWED") return penolakan;
+  const hal = error ? null : (data as { questions: Soal[]; next: string | null });
+  if (!hal) {
+    return (
+      <>
+        <CangkangPengalaman locale={locale} kind="pimpinan" current="pimpinan" />
+        <main id="isi" tabIndex={-1} className="pin-col" data-soal-lingkup="">
+          <Link className="pin-back" href={`/pimpinan/${encodeURIComponent(node.id)}`}>← {s("pimpinan.soal.kembali")}</Link>
+          <BarisHasil nada="gagal">{s("galat.action_failed")}</BarisHasil>
+          <KakiPintar />
+        </main>
+      </>
+    );
+  }
   const soal = hal.questions;
 
   // the school's own state for these questions (E7): a piece whose read failed is NOT «no report»; its questions are offered no form

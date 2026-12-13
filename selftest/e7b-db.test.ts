@@ -74,6 +74,9 @@ function dunia(tanaman: Tanam[] = [], tambah: string[] = []): string[] {
     paksa(`update public.assessment_sessions set class_node_id = ${G("kelas2")} where id = ${G("s2")}`),
     // X was presented in the first department ONLY (the sibling's sitting did not meet it); Z in both
     paksa(`delete from public.presented_items where session_id = ${G("s2")} and item_id = ${X}`),
+    // W: a question of the same course that NO sitting in the scope presented (taken out of both papers): it must be ABSENT, never listed with a count of 0
+    `perform set_config('c1.w', (select p.item_id::text from public.presented_items p where p.session_id = ${G("s1")} and p.item_id not in (${X}, ${Z}) order by p.item_id limit 1), true);`,
+    paksa(`delete from public.presented_items where session_id in (${G("s1")}, ${G("s2")}) and item_id = current_setting('c1.w', true)::uuid`),
     `perform pg_temp.c1_orang('hodlain', 'HEAD_OF_DEPARTMENT', ${G("dept2")});`,
     `perform pg_temp.c1_orang('dekan', 'DEAN', ${dept});`,
     `perform pg_temp.c1_orang('hodakar', 'HEAD_OF_DEPARTMENT', (select o.id from public.org_nodes o where o.institution_id = current_setting('c1.inst')::uuid and o.kind = 'INSTITUTION'));`,
@@ -100,7 +103,7 @@ export const json = (v: string | undefined): any => {
 function probe(): string[] {
   const baca1 = (k: string, siapa: string) => baca(k, siapa, dept);
   return [
-    langkah("x", null, hitung(X)), langkah("z", null, hitung(Z)),
+    langkah("x", null, hitung(X)), langkah("z", null, hitung(Z)), langkah("w", null, hitung(`current_setting('c1.w', true)`)),
     langkah("items_s1", null, hitung(`select string_agg(p.item_id::text, ',' order by p.item_id) from public.presented_items p where p.session_id = ${G("s1")}`)),
     langkah("items_s2", null, hitung(`select string_agg(p.item_id::text, ',' order by p.item_id) from public.presented_items p where p.session_id = ${G("s2")}`)),
     // 1. the read: who may read the department's questions
@@ -138,6 +141,7 @@ function probe(): string[] {
     langkah("izin", null, hitung(`select string_agg(p.proname || '=' || has_function_privilege('authenticated', p.oid, 'execute')::text || has_function_privilege('anon', p.oid, 'execute')::text
         || has_function_privilege('service_role', p.oid, 'execute')::text || coalesce((select bool_or(a.grantee = 0) from aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a), false)::text, ',' order by p.proname)
         from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('kunci_hod_lingkup', 'kunci_soal_lingkup', 'kunci_soal_ringkas', 'kunci_pelapor_sekolah')`)),
+    langkah("batas", null, hitung(`select coalesce((select c from pg_roles r, unnest(r.rolconfig) c where r.rolname = 'authenticated' and c like 'statement_timeout=%'), 'none')`)),
     langkah("daftar", null, hitung(`select string_agg(function_name || ':' || exposure || ':' || authorization_kind || ':' || authorization_requirement, ',' order by function_name)
         from public.client_rpc_registry where function_name in ('kunci_soal_lingkup', 'kunci_soal_ringkas')`)),
     langkah("argumen", null, hitung(`select string_agg(p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')', ',' order by p.proname)
@@ -239,6 +243,11 @@ export const e7bDbTests: SelfTest[] = [
         c.expect(hitungDi(luar, id) === (s2.includes(id) ? 1 : 0), `question ${id.slice(0, 8)}: inside the sibling department the count is ${hitungDi(luar, id)}; expected ${s2.includes(id) ? 1 : 0}`);
         c.expect(hitungDi(sekolah, id) === hitungDi(dalam, id) + hitungDi(luar, id), `question ${id.slice(0, 8)}: the head over the school counts ${hitungDi(sekolah, id)}; expected the two added`);
       }
+      // a question of the same course that no sitting in the scope presented is ABSENT, never listed with a count of 0
+      const w = (m.w ?? "").replace(/^ok:/, "");
+      c.expect(w.length === 36, "the world has a question of the course that no sitting in the scope presented");
+      for (const [nama, qs] of [["the department", dalam], ["the sibling department", luar], ["the school", sekolah]] as const)
+        c.expect(!qs.some((q: any) => q.item_id === w) && qs.every((q: any) => q.presented >= 1), `${nama}: an unpresented question is listed or a question carries a count below 1 (${qs.map((q: any) => q.presented)})`);
       // the department also lists the questions of OTHER finished sittings of its classes (the seeded fixture's); it lists every one of ITS sitting's questions
       c.expect(s1.every((id) => hitungDi(dalam, id) === 1) && s2.every((id) => hitungDi(luar, id) === 1), "each department lists every question its own sitting presented");
       // reported first (X and Z), then by id; the cursor is null when everything fits
@@ -321,6 +330,7 @@ export const e7bDbTests: SelfTest[] = [
       const harap = (k: string, nilai: string, sebab: string) => c.expect(m[k] === nilai, `${sebab}: read ${m[k]}; expected ${nilai}`);
       harap("izin", "ok:kunci_hod_lingkup=falsefalsefalsefalse,kunci_pelapor_sekolah=falsefalsefalsefalse,kunci_soal_lingkup=truefalsefalsefalse,kunci_soal_ringkas=truefalsefalsefalse",
         "grants: the two client reads executable by authenticated alone (no PUBLIC, anon or service_role); the helper and kunci_pelapor_sekolah by nobody");
+      c.expect(/^ok:statement_timeout=\d+(ms|s|min)$/.test(m.batas ?? ""), `a client call has a time limit that fails closed (a pathological page is cancelled by the database, never a hang): read ${m.batas}`);
       harap("daftar", "ok:kunci_soal_lingkup:STAFF:SCOPE:HEAD_OF_DEPARTMENT,kunci_soal_ringkas:STAFF:SCOPE:HEAD_OF_DEPARTMENT", "the two registry rows");
       harap("argumen", "ok:kunci_soal_lingkup(p_node uuid, p_after text),kunci_soal_ringkas(p_node uuid)", "the signatures: a node and a cursor; no school, no person");
       harap("pin", "ok:kunci_hod_lingkup:true,kunci_pelapor_sekolah:true,kunci_soal_lingkup:true,kunci_soal_ringkas:true", "every function pins its search_path");
@@ -334,16 +344,19 @@ export const e7bDbTests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const m = satu(c, repoRoot);
-      const plants: Array<{ nama: string; tanam: Tanam }> = [
+      const plants: Array<{ nama: string; tanam: Tanam | Tanam[] }> = [
         { nama: "dean", tanam: { fn: HELPER, dari: "ra.role = 'HEAD_OF_DEPARTMENT'", jadi: "ra.role in ('HEAD_OF_DEPARTMENT', 'DEAN')" } },
         { nama: "scope", tanam: { fn: HELPER, dari: " and n.jalur @> array[ra.scope_node_id]", jadi: "" } },
         { nama: "salinan", tanam: { fn: BACA, dari: "not public.kunci_hod_lingkup(v_me, p_node)", jadi: "not exists (select 1 from public.role_assignments ra where ra.person_id = v_me and ra.role in ('HEAD_OF_DEPARTMENT', 'DEAN') and ra.revoked_at is null)" } },
         { nama: "bidang", tanam: { fn: BACA, dari: "'presented', q.disajikan)", jadi: "'presented', q.disajikan, 'sesi', (select string_agg(st.id::text, ',') from sit st))" } },
-        { nama: "luar", tanam: { fn: BACA, dari: "       and pl.jalur @> array[p_node]\n", jadi: "\n" } },
+        { nama: "luar", tanam: { fn: BACA, dari: "     and pl.jalur @> array[p_node]\n", jadi: "\n" } },
+        { nama: "sembarang", tanam: [{ fn: BACA, dari: "       and exists (select 1 from public.presented_items p join sit on sit.id = p.session_id where p.item_id = k.item_id)\n", jadi: "\n" },
+          { fn: BACA, dari: "      join hitung hi on hi.item_id = h.item_id", jadi: "      left join hitung hi on hi.item_id = h.item_id" },
+          { fn: BACA, dari: "select h.item_id, h.rank, hi.n as disajikan,", jadi: "select h.item_id, h.rank, coalesce(hi.n, 0) as disajikan," }] },
         { nama: "ringkas", tanam: { fn: RINGKAS, dari: "jsonb_build_object('dilaporkan', count(*),", jadi: "jsonb_build_object('item', min(r.item_id), 'dilaporkan', count(*)," } },
         { nama: "sekolah", tanam: { fn: PELAPOR, dari: "or public.kunci_hod_lingkup(p_person, coalesce(s.class_node_id, s.cohort_node_id))", jadi: "or exists (select 1 from public.role_assignments ra where ra.person_id = p_person and ra.role = 'HEAD_OF_DEPARTMENT' and ra.revoked_at is null and ra.institution_id = s.institution_id)" } },
       ];
-      const hasil = plants.map((p) => ({ p, w: lari(c, repoRoot, `plant-${p.nama}`, () => dunia([p.tanam], probe())) }));
+      const hasil = plants.map((p) => ({ p, w: lari(c, repoRoot, `plant-${p.nama}`, () => dunia([p.tanam].flat(), probe())) }));
       if (!m || hasil.some((h) => !h.w)) return c.verdict("");
       const W = Object.fromEntries(hasil.map((h) => [h.p.nama, h.w!]));
       // each plant is SEEN: the real answer next to the planted one
@@ -354,10 +367,12 @@ export const e7bDbTests: SelfTest[] = [
       c.expect(W.salinan.b_dekan !== REFUSED && W.salinan.k_dekan === REFUSED, `plant second copy: a dean reads (${W.salinan.b_dekan?.slice(0, 40)}) while the raise still refuses (${W.salinan.k_dekan}): the disagreement is seen`);
       const bi = json(W.bidang.b_kadep); c.expect(bi !== undefined && bentukBenar(bi) !== null, `plant field: a field added to the answer is seen by the key-set check (${bi === undefined ? W.bidang.b_kadep : bentukBenar(bi)})`);
       const lu = json(W.luar.b_kadep)?.questions ?? []; c.expect(lu.some((q: any) => q.presented === 2), `plant out-of-scope sitting: the department's count is ${lu.map((q: any) => q.presented)}; expected the 2 that shows the plant`);
+      const sem = json(W.sembarang.b_kadep)?.questions ?? [];
+      c.expect(sem.some((q: any) => q.presented < 1), `plant every question of the course: the unpresented question comes back with a count below 1 (${sem.map((q: any) => q.presented)}); unplanted none does`);
       c.expect(kunci(json(W.ringkas.r_0)) !== "dilaporkan,diputuskan", `plant counts: an item id added to the counts is seen by the key-set check (${W.ringkas.r_0})`);
       c.expect(m.k_hodlain === REFUSED && W.sekolah.k_hodlain !== REFUSED && W.sekolah.b_hodlain === REFUSED, `plant school-wide raise: the sibling department's head raises (${W.sekolah.k_hodlain}) while the read refuses: the old E7 branch is seen`);
       return c.verdict("each plant is seen against the changed code: a dean admitted by the helper (reads AND raises), the scope containment removed (the sibling department's head reads and raises), a second disagreeing copy of the check in "
-        + "the read (a dean reads, the raise refuses), a field added to the answer (the key-set check), an item id added to the counts, an out-of-scope sitting counted (presented 2 inside), the old school-wide raise restored (the sibling department's head raises)");
+        + "the read (a dean reads, the raise refuses), a field added to the answer (the key-set check), an item id added to the counts, every question of the course listed (count 0), an out-of-scope sitting counted (presented 2 inside), the old school-wide raise restored (the sibling department's head raises)");
     },
   },
 ];
