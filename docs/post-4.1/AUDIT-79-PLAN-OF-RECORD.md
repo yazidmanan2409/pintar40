@@ -3306,3 +3306,9 @@ Owner decision, in substance:
 2. No additional randomisation migration in 4.1.
 3. The optional hardening is parked for consideration with PINTAR Paper and Post-Assessment Mode. The future architectural objective is complete reproducibility of the exact administered question and answer-option mapping, not merely preservation of the shuffle setting.
 4. E7b: every specialist condition is incorporated into the revised design and each specialist confirms acceptance before implementation proceeds.
+
+### 14 Dec — Paper / Post-Assessment recommendation (review only)
+
+- The owner approved the integrated recommendation in principle, with ten refinements, for future roadmap reconciliation.
+- Recorded outside the repository as a private review page. Revision 3.3 is unchanged; no implementation is authorised.
+- E7b and F/G/H remain the immediate priorities. All acceptance gates are unchanged.
