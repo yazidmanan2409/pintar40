@@ -37,6 +37,7 @@ type Tanam = { fn: string; dari: string; jadi: string };
 const HELPER = "public.kunci_hod_lingkup(uuid,uuid)";
 const BACA = "public.kunci_soal_lingkup(uuid,text)";
 const PELAPOR = "public.kunci_pelapor_sekolah(uuid,uuid)";
+const RINGKAS = "public.kunci_soal_ringkas(uuid)";
 const REFUSED = "PR230:REPORT_NOT_ALLOWED";
 
 const dept = "current_setting('c1.dept')::uuid";
@@ -121,6 +122,10 @@ function probe(): string[] {
     // 4. reported first, the cursor
     kirim("k_z", "kadep", Z),
     baca("b_urut", "kadep", dept),
+    // a FOREIGN cursor (the id of a question of another school) is only a position: it reveals nothing about that question
+    lakukan(null, `select set_config('c1.luar', (select i.id::text from public.items i where i.institution_id <> current_setting('c1.inst')::uuid order by i.id limit 1), true)`),
+    langkah("luar_id", null, hitung(`select current_setting('c1.luar')`)),
+    langkah("b_kursor_luar", "kadep", `select public.kunci_soal_lingkup(${dept}, '1:' || current_setting('c1.luar'))::text`),
     langkah("n_halaman", null, hitung(`select count(*) from public.items i join public.lessons l on l.id = i.lesson_id join public.modules m on m.id = l.module_id where m.course_id = ${G("p1")}`)),
     // 5. the node page's counts
     ringkas("r_0", "kadep", dept), ringkas("r_hodlain", "hodlain", dept), ringkas("r_dekan", "dekan", dept), ringkas("r_guru", "guru", dept), ringkas("r_anon", null, dept),
@@ -243,6 +248,10 @@ export const e7bDbTests: SelfTest[] = [
       const pertama = urut.findIndex((q: any) => !lapor.includes(q.item_id));
       c.expect(!adaLain || urut.slice(0, pertama).every((q: any) => lapor.includes(q.item_id)) && urut.slice(pertama).every((q: any) => !lapor.includes(q.item_id)),
         `reported questions come first: ${urut.map((q: any) => q.item_id.slice(0, 4) + (lapor.includes(q.item_id) ? "*" : "")).join(" ")}`);
+      const luarId = (m.luar_id ?? "").replace(/^ok:/, "");
+      const harapLuar = urut.filter((q: any) => !lapor.includes(q.item_id) && q.item_id > luarId).map((q: any) => q.item_id);
+      const dapatLuar = (json(m.b_kursor_luar)?.questions ?? []).map((q: any) => q.item_id);
+      c.expect(luarId.length === 36 && JSON.stringify(dapatLuar) === JSON.stringify(harapLuar), `a cursor naming a question of another school is a position only: read ${dapatLuar.length} question(s) [${dapatLuar.map((x: string) => x.slice(0, 4))}], expected the ${harapLuar.length} after it [${harapLuar.map((x: string) => x.slice(0, 4))}] (cursor ${luarId.slice(0, 4)}; reported ${lapor.map((x: string) => x.slice(0, 4))}; page ${urut.map((q: any) => q.item_id.slice(0, 4))})`);
       c.expect(json(m.b_urut)?.next === null, `the cursor is null when every question fits on the page: ${json(m.b_urut)?.next}`);
       c.expect((json(m.b_sesudah)?.questions?.length ?? -1) === dalam.length, "after a decision the same questions are listed");
       return c.verdict("a head of the department, a second head and a head over the school read the questions at or below the node; a head of the sibling department, a dean, a teacher, the school's admin, a learner, another school's "
@@ -292,6 +301,8 @@ export const e7bDbTests: SelfTest[] = [
       if (!m) return c.verdict("");
       const harap = (k: string, nilai: string, sebab: string) => c.expect(m[k] === nilai, `${sebab}: read ${m[k]}; expected ${nilai}`);
       c.expect(json(m.r_0)?.dilaporkan === 2 && json(m.r_0)?.diputuskan === 0, `the department's head after two reports (X and Z): ${m.r_0}`);
+      c.expect(kunci(json(m.r_0)) === "dilaporkan,diputuskan" && kunci(json(m.r_1)) === "dilaporkan,diputuskan" && Number.isInteger(json(m.r_0)?.dilaporkan) && Number.isInteger(json(m.r_0)?.diputuskan),
+        `the counts' answer carries exactly two integers (no item, school or reporter): ${m.r_0}`);
       for (const [k, w] of [["r_hodlain", "the sibling department's head"], ["r_dekan", "a dean"], ["r_guru", "a teacher"], ["r_anon", "a signed-out caller"], ["r_hilang", "a missing node"], ["r_admin", "the school's admin"]])
         harap(k, REFUSED, `${w} reading the counts`);
       c.expect(json(m.r_1)?.dilaporkan === 2 && json(m.r_1)?.diputuskan === 1, `after the owner's decider dismisses one: ${m.r_1}`);
@@ -329,6 +340,7 @@ export const e7bDbTests: SelfTest[] = [
         { nama: "salinan", tanam: { fn: BACA, dari: "not public.kunci_hod_lingkup(v_me, p_node)", jadi: "not exists (select 1 from public.role_assignments ra where ra.person_id = v_me and ra.role in ('HEAD_OF_DEPARTMENT', 'DEAN') and ra.revoked_at is null)" } },
         { nama: "bidang", tanam: { fn: BACA, dari: "'presented', q.disajikan)", jadi: "'presented', q.disajikan, 'sesi', (select string_agg(st.id::text, ',') from sit st))" } },
         { nama: "luar", tanam: { fn: BACA, dari: "       and pl.jalur @> array[p_node]\n", jadi: "\n" } },
+        { nama: "ringkas", tanam: { fn: RINGKAS, dari: "jsonb_build_object('dilaporkan', count(*),", jadi: "jsonb_build_object('item', min(r.item_id), 'dilaporkan', count(*)," } },
         { nama: "sekolah", tanam: { fn: PELAPOR, dari: "or public.kunci_hod_lingkup(p_person, coalesce(s.class_node_id, s.cohort_node_id))", jadi: "or exists (select 1 from public.role_assignments ra where ra.person_id = p_person and ra.role = 'HEAD_OF_DEPARTMENT' and ra.revoked_at is null and ra.institution_id = s.institution_id)" } },
       ];
       const hasil = plants.map((p) => ({ p, w: lari(c, repoRoot, `plant-${p.nama}`, () => dunia([p.tanam], probe())) }));
@@ -342,9 +354,10 @@ export const e7bDbTests: SelfTest[] = [
       c.expect(W.salinan.b_dekan !== REFUSED && W.salinan.k_dekan === REFUSED, `plant second copy: a dean reads (${W.salinan.b_dekan?.slice(0, 40)}) while the raise still refuses (${W.salinan.k_dekan}): the disagreement is seen`);
       const bi = json(W.bidang.b_kadep); c.expect(bi !== undefined && bentukBenar(bi) !== null, `plant field: a field added to the answer is seen by the key-set check (${bi === undefined ? W.bidang.b_kadep : bentukBenar(bi)})`);
       const lu = json(W.luar.b_kadep)?.questions ?? []; c.expect(lu.some((q: any) => q.presented === 2), `plant out-of-scope sitting: the department's count is ${lu.map((q: any) => q.presented)}; expected the 2 that shows the plant`);
+      c.expect(kunci(json(W.ringkas.r_0)) !== "dilaporkan,diputuskan", `plant counts: an item id added to the counts is seen by the key-set check (${W.ringkas.r_0})`);
       c.expect(m.k_hodlain === REFUSED && W.sekolah.k_hodlain !== REFUSED && W.sekolah.b_hodlain === REFUSED, `plant school-wide raise: the sibling department's head raises (${W.sekolah.k_hodlain}) while the read refuses: the old E7 branch is seen`);
       return c.verdict("each plant is seen against the changed code: a dean admitted by the helper (reads AND raises), the scope containment removed (the sibling department's head reads and raises), a second disagreeing copy of the check in "
-        + "the read (a dean reads, the raise refuses), a field added to the answer (the key-set check), an out-of-scope sitting counted (presented 2 inside), the old school-wide raise restored (the sibling department's head raises)");
+        + "the read (a dean reads, the raise refuses), a field added to the answer (the key-set check), an item id added to the counts, an out-of-scope sitting counted (presented 2 inside), the old school-wide raise restored (the sibling department's head raises)");
     },
   },
 ];
