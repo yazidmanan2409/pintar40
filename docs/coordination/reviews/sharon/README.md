@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-13 22:12Z | Randomisation F1-F4 | all four missing proofs, no defect found; F4 is a guarded structural weakness (live policy read) with HIGH impact if any path existed; test-only proofs fit F/G/H; hardening needs the owner | [RANDOMISATION-ASSESSMENT.md](RANDOMISATION-ASSESSMENT.md) |
 | 2026-12-13 22:10Z | E7b design marks | section 3 ACCEPTED with six conditions (one HoD-scope helper; authorise first one refusal; exact fields; bounded work and pages; registered/closed pin 336; BEFORE/AFTER); ancestor containment answered | [E7B-DESIGN-MARKS.md](E7B-DESIGN-MARKS.md) |
 | 2026-12-12 06:04Z | E6b FINAL | FINAL on c0ff85c4 (ci 48935521340 success 19/19 with E6B-C01..C05 PASS, journeys 48936108798 success RELEASE_SHA c0ff85c4, selftest-only diff, manifest proves and paths record as ruled); no S8 | [E6B-REVIEW-c0ff85c4.md](E6B-REVIEW-c0ff85c4.md) |
 | 2026-12-12 03:58Z | E7 S8 | CLOSED ON STAGING (merge 42468712, staging 48923683387 success, AFTER matches, main ci 48923683364 success 19/19) | [E7-REVIEW-c54c78bb.md](E7-REVIEW-c54c78bb.md) |
