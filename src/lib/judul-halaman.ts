@@ -75,6 +75,7 @@ export const JUDUL_HALAMAN: Record<string, Judul> = {
   // a refused reader gets the title too, so a gated home is titled by its place, never by its own heading (UX1-PIMPINAN-AKSES-01)
   "/pimpinan": { kunci: "nav.pimpinan", untuk: "staff" },
   "/pimpinan/[simpul]": { kunci: "nav.pimpinan", untuk: "staff" },
+  "/pimpinan/[simpul]/soal": { kunci: "pimpinan.soal.judul", untuk: "staff" },
   "/pimpinan/[simpul]/murid": { kunci: "pimpinan.murid.judul", untuk: "staff" },
   "/pimpinan/[simpul]/murid/[orang]": { kunci: "nav.pimpinan", untuk: "staff" },
   "/pimpinan/[simpul]/umpan-balik": { kunci: "nav.pimpinan", untuk: "staff" },
