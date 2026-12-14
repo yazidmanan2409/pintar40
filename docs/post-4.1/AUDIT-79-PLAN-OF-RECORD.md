@@ -3683,3 +3683,19 @@ Order: AR-E's existing closure gates first.
   - scripts/w1 and the W1 docs are off the unit branch. The unit diff against 8598a1e5 is 113 files, all in src/ and selftest/.
   - S2 preflight started at 15:10Z on the frozen tree. Daisy's 15:08Z acceptance means the tree stands.
   - Sharon is to rule on G2a's exact exemption (7 findings in 5 files). The alternative is to repair those five pages now, which is S1/S2a/S4 work.
+- **14 Dec 15:32Z — Sharon's W1 rulings (reviews/sharon W1-RULINGS-074d2eb0.md):**
+  - **G2a exemption accepted as a ratchet.** It is not an allowlist. Two tightenings are required before FINAL:
+    - (a) record a finding count for each exempt file and require equality. Today that is studio/_lib 1, layout 2, Halaman 1, evaluasi 1, konfigurasi 2: 7 in all.
+    - (b) a plant for a sixth listed file and a plant for an extra finding in an exempt file.
+  - These tightenings change the tree, so S2 runs again on the new frozen commit.
+  - **Rule recorded here:** each exempt entry is removed by the acceptance of the unit that owns that page (S1, S2a or S4 as the units table assigns it). The list only shrinks. No entry is added or extended without the owner.
+  - **B5A-PIMPINAN-K01 «Peserta» → «Murid» confirmed.** Recorded here as Sharon's condition requires:
+    - ~~Terminology v1 ruling 8 («Peserta» for the count of students on leaders' pages)~~ is superseded for leaders' pages by AR-G rule L-23 («murid»).
+    - L-23 is in Daisy's approved AR-G vocabulary table (TINJAUAN-AR79-PLAN) and within the owner-approved AR-79 scope.
+  - **Still needed for W1 FINAL:**
+    - the frozen sha, with CI and journeys conclusions that show RELEASE_SHA;
+    - S2 and S3 on the same commit;
+    - Daisy's 29 words plus the 3 {jam_zona} keys;
+    - Z-UX's family walks;
+    - Sharon's review of the HAND entries and the 25 restated pins;
+    - UNEXERCISED closed: FormAktivasi, FormCabut and FormTerbitUlang each need a targeted test or a reason she accepts.
