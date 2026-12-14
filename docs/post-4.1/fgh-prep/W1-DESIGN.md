@@ -23,7 +23,7 @@ Not in W1: the «kamu» variant for SD learner screens (L-158, its own decision 
 | What | Count |
 |---|---|
 | Lines with `.replace(` / `.replaceAll(` whose first argument is a `{word}` pattern | **301 lines, 70 files** (297 / 68 on `def837d3`) |
-| The same, grouped as call chains (one sentence, several fills) | **274 sites** |
+| The same, grouped as call chains (one sentence, several fills) | **275 sites** (274 in the first extraction; the chain at `CetakKeadaan.tsx:38` was added by the reconciliation in `W1-SITE-TABLE.md`) |
 | …sentence given by a literal key `s("a.b")` | 228 (all keys found in the copy table) |
 | …sentence given by a computed key (`s(kunciX(…))`, a ternary of keys) | 32 |
 | …sentence held in a variable | 10 |

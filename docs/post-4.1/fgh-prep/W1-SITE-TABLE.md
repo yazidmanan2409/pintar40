@@ -7,8 +7,9 @@
 - **Other uses** (W1-U…): a placeholder literal outside the table that is not a `.replace` (a `split`, `indexOf`, `includes`), with the form the conversion takes.
 
 ## Counts
-- **274 fill sites**, of which 228 have a literal key; **222 are codemod** and **52 are by hand** (computed key, variable, other shape, or an L2 mismatch). **6 L2 mismatches** (listed below) are read before any conversion. **75 sites fill a person-typed word.**
-- **25 other uses** of a placeholder literal.
+- **275 fill sites**, of which 228 have a literal key; **222 are codemod** and **53 are by hand** (computed key, variable, other shape, or an L2 mismatch). **6 L2 mismatches** (listed below) are read before any conversion. **75 sites fill a person-typed word.**
+- **25 other uses** of a placeholder literal. Sites plus other uses: **300**.
+- **Reconciliation of 301 matching lines with 275 sites (script, 14 Dec, `407c5eed`):** see the next section.
 
 ## L2 mismatches: read on 14 Dec (mine; each confirmed in the code, to be confirmed again by the build)
 **None of the six is a placeholder shown unfilled.** Five are fills split across chained calls or filled by an element; one is an extractor artefact that needs a conversion decision.
@@ -309,6 +310,7 @@ Rows as extracted:
 | W1-S272 | `lib/soal-layar.ts:120` | literal | `studio.soal.riwayat.kunci` | dari,ke | no | match | codemod | dari=p.key.from.join(", ") // "—"; ke=p.key.to.join(", ") // "—" |
 | W1-S273 | `lib/soal-layar.ts:137` | literal | `studio.kunci.dampak` | k,n | no | match | codemod | n=angka(d.sesi_selesai); k=angka(d.sekolah) |
 | W1-S274 | `lib/soal-layar.ts:138` | literal | `studio.kunci.dampak.bila` | a,b,c,d | no | match | codemod | a=angka(d.hasil_berubah); b=angka(d.putusan_target_berubah); c=angka(d.sertifikat_ditinjau); d=angka(d.sertifikat_baru_layak) |
+| W1-S275 | `components/sertifikat/CetakKeadaan.tsx:38` | call-dynamic-key | – | nomor,sekolah,tanggal_terbit,tanggal_cabut or tanggal_ganti | no | key computed (`cetak.<keadaan>.isi`, or `cetak.DIGANTIKAN.isi_tanpa_tanggal`); last link's token is chosen by a conditional (lines 42; also listed as W1-U010/U011) | by hand | found by the reconciliation below: the extractor looked for a placeholder in the outermost call only |
 
 ## Other uses of a placeholder literal
 | Id | Site | Token | What it does | Form |
@@ -338,6 +340,14 @@ Rows as extracted:
 | W1-U023 | `lib/menunggu.ts:95` | `{n}` | string fill by split/join | isi (codemod) |
 | W1-U024 | `lib/siklus.ts:493` | `{batas}` | string fill by split/join | isi (codemod) |
 | W1-U025 | `lib/siklus.ts:494` | `{n}` | string fill by split/join | isi (codemod) |
+
+## Reconciliation: 301 matching lines, 275 sites
+The plan counts 301 lines (`.replace(`/`.replaceAll(` with a `{word}` as first argument) and 25 further uses, and quotes 326. This table counts **sites**, not lines, so the figures differ by construction; this is the mapping, checked by a script (AST walk of `src/`, every `.replace`/`.replaceAll` chain read as one site).
+- **301 lines → 275 sites.** A site is one chain of `.replace` calls on one sentence. 252 chains sit on one line; 17 span two lines, 6 span three, 1 spans four; so several matching lines collapse into one site. Two lines (`mengajar/[kelas]/page.tsx:307`, `kenaikan/KenaikanKelas.tsx:309`) each carry two chains, the opposite effect.
+- **No matching line is left without a row**, after one correction: the first extraction (274 sites) dropped the chain at `components/sertifikat/CetakKeadaan.tsx:38-42`, because its last link takes its token from a conditional, not a literal, and the extractor tested the outermost call only. Its three literal lines (39–41) were therefore the only matching lines without a row. It is now **W1-S275**. After this, all 301 matching lines are covered by a site, and every chain the script finds with a placeholder in any link is a row.
+- **Three chain lines are not in the 301** because the first argument is a regular expression or a ternary, not a leading `{word}` literal (`AkunPlatform.tsx:37` removes ` sejak {tanggal}`, `kenaikan.ts:89`, `CetakKeadaan.tsx:42`); they belong to sites that are in the table. A further hit in `lib/xlsx.ts:107-108` is a regular-expression quantifier (`{4}`), not a placeholder, and is not a site.
+- **Sites 275 + other uses 25 = 300.** The plan's «326 = 301 + 25» adds lines to uses; lines are not sites. The figure to carry into the plan is **275 sites + 25 other uses = 300 rows**. The earlier draft's 274 + 25 = 299 is superseded by this correction.
+- **Limit:** a fill built by concatenation or by a function other than `.replace` is not found by any of this; rule R3 of `W1-DESIGN.md` §5 is the guard for it.
 
 ## What this table does not show
 - It lists **sites**, not outputs: the per-site output comparison of `W1-DESIGN.md` §4 (L3) needs the walks and render tests and is a build step.
