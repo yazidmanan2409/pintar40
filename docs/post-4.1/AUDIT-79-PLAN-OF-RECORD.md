@@ -3791,3 +3791,6 @@ Order: AR-E's existing closure gates first.
     - 20 functions could not be reached by the canary, and are listed.
   - The build record is on ar79/f1-records at 93c62537. Sharon reviews the golden literals and the plants.
   - The form part comes next, under Z-UX's 8 and Sharon's 6 conditions. Then one S2 on the final tree.
+- **14 Dec 19:58Z — Sharon on the F1 proofs (5c1f2a7b): accepted, with the golden vector verified independently.** She reimplemented hash_bytes_extended in Python and reproduced all seven literals and the order B,D,A,C,E.
+  - **One test-only addition before FINAL:** RAND-GOLD gets a behavioural link from stored presented_items order and the drawn set to seeded_index ranks, with a plant changing each salt literal in assemble_session.
+  - **Bob's register line:** a new row, PR-28, in PRODUCTION-READINESS-REGISTER. Before a PostgreSQL major upgrade, or a restore on another architecture, RAND-GOLD runs on the target, and any difference stops the change. It rides the F1 PR as its own docs commit.
