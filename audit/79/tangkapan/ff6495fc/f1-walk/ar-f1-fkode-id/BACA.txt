@@ -1,0 +1,26 @@
+EVIDENCE PACKAGE · AR-F/G/H F1 Ubah jadwal walk
+Run validity: ACCEPTED
+Product commit: ff6495fcfde4744f79ec799bffcceab65e0f7acb (siap.sh --app READY: siap: disk ok (46.2G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 15814 from /home/user/ard2, stamped ff6495fcfde4); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-f1-fkode-id); READY; last migration after load 20270202100000)
+Script commit: 6a907a4bdfb09f98b71013b5ad66965329af3366
+Run: 2026-12-14T22:01:56.416Z to 2026-12-14T22:06:10.121Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/f1-proofs: ff6495fcfde4744f79ec799bffcceab65e0f7acb at the start (2026-12-14T22:01:57.818Z), ff6495fcfde4744f79ec799bffcceab65e0f7acb at the end (2026-12-14T22:06:09.756Z); asked ff6495fcfde4744f79ec799bffcceab65e0f7acb: SAME
+Steps: 9 REACHED, 0 STOPPED. Assertions: 9 HIJAU, 0 MERAH (3 file(s) ar-f1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 9 PNG(s).
+Stated limit: one form (Ubah jadwal) per the F1 brief; the other form families are walked when named; the screen reader is read through the browser's accessibility tree (ariaSnapshot), not a live reader
+Files:
+  ar-f1/standar-id-1280/ar-f1.jsonl
+  ar-f1/standar-id-320/ar-f1.jsonl
+  ar-f1/standar-id-390/ar-f1.jsonl
+  ar-f1/standar-id-1280/langkah.json
+  ar-f1/standar-id-320/langkah.json
+  ar-f1/standar-id-390/langkah.json
+  ar-f1/standar-id-1280/01-f1-kelas.png
+  ar-f1/standar-id-1280/02-f1-panel.png
+  ar-f1/standar-id-1280/03-f1-kode-tak-dikenal.png
+  ar-f1/standar-id-320/01-f1-kelas.png
+  ar-f1/standar-id-320/02-f1-panel.png
+  ar-f1/standar-id-320/03-f1-kode-tak-dikenal.png
+  ar-f1/standar-id-390/01-f1-kelas.png
+  ar-f1/standar-id-390/02-f1-panel.png
+  ar-f1/standar-id-390/03-f1-kode-tak-dikenal.png

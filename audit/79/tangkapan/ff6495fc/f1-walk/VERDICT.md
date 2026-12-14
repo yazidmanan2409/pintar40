@@ -1,0 +1,9 @@
+# F1 walk on «Ubah jadwal» — PR #84, frozen head ff6495fcfde4744f79ec799bffcceab65e0f7acb (base main 1c3d6829)
+
+Verdict: ACCEPTED, no findings. Keyboard only; the screen reader is read through the browser's accessibility tree (ariaSnapshot), not a live reader.
+- Frozen sha, ID and EN at 1280/390/320 (ar-f1: F1-0 .. F1-4): all green at every width. A too-short reason sent by keyboard: a role=alert line; focus on the field or the line; the field aria-invalid and aria-describedby the line; `required` kept; typed values (reason, opening time) back; the SAME refusal sent again with nothing retyped is a new line node (announced again); one line only; the line in view, no horizontal scroll; a focus ring on the focused element; typing a character clears aria-invalid and the line; a good reason ends in the success line.
+- Red first on main 1c3d6829 (ID 1280): F1-2 and F1-3 red (no line, the browser blocks the send).
+- Plants (DOM, frozen sha, ID 1280): focus taken away → F1-2, F1-3 red; typed value cleared → F1-2, F1-3 red.
+- Unknown code (Bob 21:54Z, Daisy's condition): an UNCOMMITTED worktree plant makes the action return code «ZZ_TIDAK_DIKENAL» for no field (src/app/mengajar/pengerjaan-aksi.ts line 117; reverted, tree clean of it). Result at 1280/390/320, ID and EN: the line reads «Perubahan belum tersimpan. Coba lagi.» / «The change was not saved. Try again.», sits above the first field, is role=alert, takes focus (div#jadwal-galat), one line. (This step is judged on the planted build, so it is plant evidence, not a verdict on the frozen sha's own code.)
+- «Nothing else on mengajar/[kelas] changed»: the diff 1c3d6829..ff6495fc under src/app/mengajar is page.tsx (the `kode` prop dropped from UbahJadwal, 3 lines) and pengerjaan-aksi.ts (ubahJadwalAksi only); the class page's visible words (F1-0, ID) are IDENTICAL on main and on the frozen sha.
+- Not walked: other forms (one form per the brief); a live screen reader; the EN class page on main.

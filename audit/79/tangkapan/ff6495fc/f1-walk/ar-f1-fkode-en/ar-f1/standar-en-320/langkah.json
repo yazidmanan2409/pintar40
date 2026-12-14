@@ -1,0 +1,101 @@
+{
+  "perjalanan": "ar-f1",
+  "nama": "AR-F/G/H F1 · keyboard and screen-reader walk on Ubah jadwal",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-14T22:09:35.623Z",
+  "langkah": [
+    {
+      "id": "F1-0",
+      "judul": "the class page before the panel: its words, for the before/after comparison",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-f1-kelas"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-14T22:09:43.965Z",
+      "url": "/mengajar/fa083184-1cc6-44c6-8fb7-0265feacda5a",
+      "ms": 109
+    },
+    {
+      "id": "F1-1",
+      "judul": "open the panel by keyboard",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-f1-panel"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "panel": true,
+          "baris": false,
+          "teks_baris": "",
+          "fokus_di": "form#jadwal",
+          "fokus_pada_alasan": false,
+          "fokus_pada_baris": false,
+          "fokus_dalam_panel": true,
+          "invalid": false,
+          "describedby_baris": false,
+          "wajib": true,
+          "nilai_alasan": "",
+          "nilai_mulai": "2026-12-14T05:09",
+          "baris_terlihat": false,
+          "gulir_datar": false,
+          "jumlah_baris": 0,
+          "cincin": true
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-14T22:09:44.074Z",
+      "url": "/mengajar/fa083184-1cc6-44c6-8fb7-0265feacda5a",
+      "ms": 1154
+    },
+    {
+      "id": "F1-K",
+      "judul": "an unknown refusal code: the fallback line is at the top, announced, focused",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-f1-kode-tak-dikenal"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "panel": true,
+          "baris": true,
+          "teks_baris": "The change was not saved. Try again.",
+          "fokus_di": "div#jadwal-galat",
+          "fokus_pada_alasan": false,
+          "fokus_pada_baris": true,
+          "fokus_dalam_panel": true,
+          "invalid": false,
+          "describedby_baris": false,
+          "wajib": true,
+          "nilai_alasan": "abc",
+          "nilai_mulai": "2026-12-14T05:09",
+          "baris_terlihat": true,
+          "gulir_datar": false,
+          "jumlah_baris": 1,
+          "cincin": true
+        },
+        "baris": {
+          "teks": "The change was not saved. Try again.",
+          "di_atas": true,
+          "id": "jadwal-galat"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-14T22:09:45.228Z",
+      "url": "/mengajar/fa083184-1cc6-44c6-8fb7-0265feacda5a",
+      "ms": 1187
+    }
+  ],
+  "selesai": "2026-12-14T22:09:46.415Z",
+  "sampai_akhir": true
+}

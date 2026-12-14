@@ -1,0 +1,180 @@
+{
+  "perjalanan": "ar-f1",
+  "nama": "AR-F/G/H F1 · keyboard and screen-reader walk on Ubah jadwal",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah (sintetis)"
+  ],
+  "mulai": "2026-12-14T21:58:16.875Z",
+  "langkah": [
+    {
+      "id": "F1-0",
+      "judul": "the class page before the panel: its words, for the before/after comparison",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-f1-kelas"
+      ],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-14T21:58:25.236Z",
+      "url": "/mengajar/b3b88045-6f57-41c9-8caf-f8bb44dfcdbd",
+      "ms": 94
+    },
+    {
+      "id": "F1-1",
+      "judul": "open the panel by keyboard",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-f1-panel"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "panel": true,
+          "baris": false,
+          "teks_baris": "",
+          "fokus_di": "form#jadwal",
+          "fokus_pada_alasan": false,
+          "fokus_pada_baris": false,
+          "fokus_dalam_panel": true,
+          "invalid": false,
+          "describedby_baris": false,
+          "wajib": true,
+          "nilai_alasan": "",
+          "nilai_mulai": "2026-12-14T04:58",
+          "baris_terlihat": false,
+          "gulir_datar": false,
+          "jumlah_baris": 0,
+          "cincin": true
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-14T21:58:25.330Z",
+      "url": "/mengajar/b3b88045-6f57-41c9-8caf-f8bb44dfcdbd",
+      "ms": 1124
+    },
+    {
+      "id": "F1-2",
+      "judul": "refusal 1: a reason that is too short, sent by keyboard",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-f1-tolak-1"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "panel": true,
+          "baris": true,
+          "teks_baris": "Write the reason, 10 to 300 characters.",
+          "fokus_di": "textarea#jadwal-alasan",
+          "fokus_pada_alasan": true,
+          "fokus_pada_baris": false,
+          "fokus_dalam_panel": true,
+          "invalid": true,
+          "describedby_baris": true,
+          "wajib": true,
+          "nilai_alasan": "abc",
+          "nilai_mulai": "2026-12-14T04:58",
+          "baris_terlihat": true,
+          "gulir_datar": false,
+          "jumlah_baris": 1,
+          "cincin": true
+        },
+        "aria": "- main: - link \"← Classes\": - /url: /mengajar - text: SMP Sintetis Rajawali 8A TA 2026/2027 - paragraph: You are viewing - heading \"8A\" [level=1] - paragraph: This class appears because the school assigned you to a scope that contains it. The student list comes from the school's enrolment, not from PINTAR. - paragraph: Nothing is waiting on your decision. - term: Subject - definition: Matematika - term: Enrolled students - definition: \"1\" - term: Material available - definition: \"1\" - link \"Prepare learning\": - /url: /mengajar/b3b88045-6f57-41c9-8caf-f8bb44dfcdbd/siapkan - link \"Quick Assessment\": - /url: /mengajar/b3b88045-6f57-41c9-8caf-f8bb44dfcdbd/uji-cepat - link \"See evidence\": - /url: /mengajar/b3b88045-6f57-41c9-8caf-f8bb44dfcdbd/bukti - link \"Class Summary\": - /url: /edukator/ringkasan?kelas=b3b88045-6f57-41c9-8caf-f8bb44dfcdbd&dari=kelas - link \"What next\": - /url: /mengajar/b3"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T21:58:26.454Z",
+      "url": "/mengajar/b3b88045-6f57-41c9-8caf-f8bb44dfcdbd",
+      "ms": 1168
+    },
+    {
+      "id": "F1-3",
+      "judul": "refusal 2: a reason that is too short, sent by keyboard",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-f1-tolak-2"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "panel": true,
+          "baris": true,
+          "teks_baris": "Write the reason, 10 to 300 characters.",
+          "fokus_di": "textarea#jadwal-alasan",
+          "fokus_pada_alasan": true,
+          "fokus_pada_baris": false,
+          "fokus_dalam_panel": true,
+          "invalid": true,
+          "describedby_baris": true,
+          "wajib": true,
+          "nilai_alasan": "abc",
+          "nilai_mulai": "2026-12-14T04:58",
+          "baris_terlihat": true,
+          "gulir_datar": false,
+          "jumlah_baris": 1,
+          "cincin": true
+        },
+        "aria": "- main: - link \"← Classes\": - /url: /mengajar - text: SMP Sintetis Rajawali 8A TA 2026/2027 - paragraph: You are viewing - heading \"8A\" [level=1] - paragraph: This class appears because the school assigned you to a scope that contains it. The student list comes from the school's enrolment, not from PINTAR. - paragraph: Nothing is waiting on your decision. - term: Subject - definition: Matematika - term: Enrolled students - definition: \"1\" - term: Material available - definition: \"1\" - link \"Prepare learning\": - /url: /mengajar/b3b88045-6f57-41c9-8caf-f8bb44dfcdbd/siapkan - link \"Quick Assessment\": - /url: /mengajar/b3b88045-6f57-41c9-8caf-f8bb44dfcdbd/uji-cepat - link \"See evidence\": - /url: /mengajar/b3b88045-6f57-41c9-8caf-f8bb44dfcdbd/bukti - link \"Class Summary\": - /url: /edukator/ringkasan?kelas=b3b88045-6f57-41c9-8caf-f8bb44dfcdbd&dari=kelas - link \"What next\": - /url: /mengajar/b3"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T21:58:27.622Z",
+      "url": "/mengajar/b3b88045-6f57-41c9-8caf-f8bb44dfcdbd",
+      "ms": 1117
+    },
+    {
+      "id": "F1-3b",
+      "judul": "typing in the field clears its refusal",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-f1-diketik"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "panel": true,
+          "baris": false,
+          "teks_baris": "",
+          "fokus_di": "textarea#jadwal-alasan",
+          "fokus_pada_alasan": true,
+          "fokus_pada_baris": false,
+          "fokus_dalam_panel": true,
+          "invalid": false,
+          "describedby_baris": false,
+          "wajib": true,
+          "nilai_alasan": "dabc",
+          "nilai_mulai": "2026-12-14T04:58",
+          "baris_terlihat": false,
+          "gulir_datar": false,
+          "jumlah_baris": 0,
+          "cincin": true
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-14T21:58:28.739Z",
+      "url": "/mengajar/b3b88045-6f57-41c9-8caf-f8bb44dfcdbd",
+      "ms": 584
+    },
+    {
+      "id": "F1-4",
+      "judul": "LAST: a good reason ends in the success line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-f1-berhasil"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/mengajar/b3b88045-6f57-41c9-8caf-f8bb44dfcdbd"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T21:58:29.323Z",
+      "url": "/mengajar/b3b88045-6f57-41c9-8caf-f8bb44dfcdbd",
+      "ms": 1090
+    }
+  ],
+  "selesai": "2026-12-14T21:58:30.413Z",
+  "sampai_akhir": true
+}
