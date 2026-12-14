@@ -3867,3 +3867,6 @@ Order: AR-E's existing closure gates first.
 - **14 Dec 23:18Z — PR #83 (PR-28) merged,** pinned to caa9798b. CI was 19/19 on F1's main plus the register row. Merge commit 5576e3e6.
   - Pete is told to refresh the KB branch to main and open the KB PR in this gap. It is not an F/G/H dependency.
   - Main's ci 49410322162 on F1's merge 81eaafd8 is still running, for Sharon's closure line.
+- **14 Dec 23:25Z — KB PR #85 opened** (claude/kb-update-14dec-kb e4128902, base 5576e3e6). 24 files, all under docs/knowledge-base.
+  - After Sharon's pass at f91485d8, the only changes are 7 factual lines (baseline sha, and F1 and #83 marked merged). Bob read every line: no wording of hers was touched, and there are no ids or keys.
+  - Bob is watching #85 and merges it when its CI is green, unless a unit is ready to merge first. It is not an F/G/H dependency.
