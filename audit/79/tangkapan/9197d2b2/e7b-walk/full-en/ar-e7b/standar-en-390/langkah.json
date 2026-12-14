@@ -1,0 +1,305 @@
+{
+  "perjalanan": "ar-e7b",
+  "nama": "AR-E E7b · a head of department raises a wrong key within their own department",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah + dep-kedua + bootstrap (sintetis)"
+  ],
+  "mulai": "2026-12-14T02:05:51.098Z",
+  "langkah": [
+    {
+      "id": "E7B-1",
+      "judul": "a head of department over diterima material: the journey and a raise",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e7b-diterima-simpul",
+        "02-e7b-diterima-soal",
+        "03-e7b-diterima-sesudah-raise"
+      ],
+      "amatan": [],
+      "data": {
+        "perjalanan": {
+          "p0": [
+            "I teach · SMP Sintetis Rajawali",
+            "I lead part of the school · SMP Sintetis Rajawali"
+          ],
+          "mengajar": {
+            "ditekan": true,
+            "navSebelum": 0
+          },
+          "pim": {
+            "ditekan": true,
+            "label": "I lead part of the school · SMP Sintetis Rajawali"
+          },
+          "navSesudah": 1,
+          "bagian": {
+            "ada": true,
+            "tombol": "See the questions",
+            "href": "/pimpinan/3d97eb8c-de58-4c5d-bb01-48a94c10b07b/soal",
+            "ringkas": false
+          },
+          "soal": {
+            "ada": true,
+            "h1": "Umum",
+            "kembali": true,
+            "menampilkan": "Showing questions 1 to 5",
+            "soal": [
+              "2a5925bb-fd9a-4bf6-adec-f2cbf6a1bc7d",
+              "4b0bd552-38e8-4ce2-85a8-a7b7c5d1bfd4",
+              "b2ece216-c39b-4878-b154-ed80095b5800",
+              "bc65f080-934a-4ee1-8288-3de247245948",
+              "dcfa74a5-c1e4-49b3-944b-203e2e913d81"
+            ],
+            "nama_murid": [],
+            "persen": false,
+            "berikutnya": false,
+            "kunci_ditandai": true,
+            "teks": "← Back to the summary Umum QUESTIONS STUDENTS HAVE ANSWERED Umum Questions from assessments handed in here, with the key now in force. This page shows no student names, answers or scores. Showing questions 1 to 5 Question 1 Suku berikutnya dari 2, 4, 6 adalah? Appeared in 1 answer sheet handed in A. 7 B. 10 C. 12 D. 8 · Key Report a wrong key Question 2 Suku berikutnya dari 4, 9, 14 adalah? Appeared in 1 answer sheet handed in A. 18 B. 19 · Key C. 24 D. 15 Report a wrong key Question 3 Beda barisan 2, 5, 8, 11 adalah? Appeared in 1 answer sheet handed in A. 3 B. 2 · Key C. 5 D. 6 This question's key was corrected. Report a wrong key Question 4 Suku berikutnya dari 7, 11, 15 adalah? Appeared "
+          }
+        },
+        "raise": {
+          "diajukan": true,
+          "item": "b2ece216-c39b-4878-b154-ed80095b5800",
+          "form": {
+            "form": true,
+            "radios": 4,
+            "wajib": true,
+            "catatan": {
+              "wajib": false,
+              "maks": 300
+            },
+            "formulir_lain": 1
+          },
+          "status": "OPEN",
+          "label_belum": true,
+          "url": "/pimpinan/3d97eb8c-de58-4c5d-bb01-48a94c10b07b/soal?lapor=ok&q=b2ece216-c39b-4878-b154-ed80095b5800#soal-b2ece216-c39b-4878-b154-ed80095b5800"
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/3d97eb8c-de58-4c5d-bb01-48a94c10b07b/soal",
+      "ms": 17075
+    },
+    {
+      "id": "E7B-2",
+      "judul": "a head of department over sendiri material: the journey and a raise",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e7b-sendiri-simpul",
+        "05-e7b-sendiri-soal",
+        "06-e7b-sendiri-sesudah-raise"
+      ],
+      "amatan": [],
+      "data": {
+        "perjalanan": {
+          "p0": [
+            "I teach · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)",
+            "I lead part of the school · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          ],
+          "mengajar": {
+            "ditekan": true,
+            "navSebelum": 0
+          },
+          "pim": {
+            "ditekan": true,
+            "label": "I lead part of the school · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          },
+          "navSesudah": 1,
+          "bagian": {
+            "ada": true,
+            "tombol": "See the questions",
+            "href": "/pimpinan/2057ffaa-cf0c-4eab-98ff-97b45919f149/soal",
+            "ringkas": false
+          },
+          "soal": {
+            "ada": true,
+            "h1": "Matematika (dunia audit)",
+            "kembali": true,
+            "menampilkan": "Showing questions 1 to 16",
+            "soal": [
+              "13540984-2722-4b1d-9c25-d16fa9b55cc2",
+              "2f7f0020-b555-4749-8497-322ac12a7ff1",
+              "31f577ba-3baa-429f-93fd-9840d707b652",
+              "41f42d5e-dc22-4532-aa53-69577fea9d39",
+              "43610769-9486-4868-9048-2faba7491ae4",
+              "50ea0a5f-e2b3-4c6a-8df2-360dffd4cf07",
+              "57a7950b-1951-4912-9e43-27790b39f38a",
+              "617a133f-d89f-4f15-8754-a557bc21cc10",
+              "6f583624-8e97-46eb-8710-4446082b4d56",
+              "87ac243f-85d3-4ea1-b379-3ec4cd2a2819",
+              "89c3b554-c47c-4354-b0cc-56a1aa592070",
+              "9a2635fe-8bcb-4e91-a658-500659373f91",
+              "d836f7a4-c1e6-47d2-90ab-a93c97918bad",
+              "e23898ed-da95-437b-8d10-0ed69632fa1f",
+              "e74ea306-31b7-4ef2-972a-4ac68d4cc544",
+              "faa0deb9-4a0d-4811-b32a-06af5da97150"
+            ],
+            "nama_murid": [],
+            "persen": false,
+            "berikutnya": false,
+            "kunci_ditandai": true,
+            "teks": "← Back to the summary Matematika (dunia audit) QUESTIONS STUDENTS HAVE ANSWERED Matematika (dunia audit) Questions from assessments handed in here, with the key now in force. This page shows no student names, answers or scores. Showing questions 1 to 16 Question 1 Pilih SEMUA langkah yang benar untuk menyelesaikan 4x − 8 = 12. Appeared in 1 answer sheet handed in A. Tambahkan 8 pada kedua ruas: 4x = 20 · Key B. Bagi kedua ruas dengan 4: x = 5 · Key C. Kurangi 8 dari ruas kanan saja: 4x = 4 D. Bagi ruas kiri saja dengan 4: x − 8 = 12 Report a wrong key Question 2 Berapakah 8 × 2? Appeared in 3 answer sheets handed in A. 10 B. 16 · Key C. 18 D. 14 Report a wrong key Question 3 Berapakah 6 × 5?"
+          }
+        },
+        "raise": {
+          "diajukan": true,
+          "item": "13540984-2722-4b1d-9c25-d16fa9b55cc2",
+          "form": {
+            "form": true,
+            "radios": 4,
+            "wajib": true,
+            "catatan": {
+              "wajib": false,
+              "maks": 300
+            },
+            "formulir_lain": 1
+          },
+          "status": "OPEN",
+          "label_belum": true,
+          "url": "/pimpinan/2057ffaa-cf0c-4eab-98ff-97b45919f149/soal?lapor=ok&q=13540984-2722-4b1d-9c25-d16fa9b55cc2#soal-13540984-2722-4b1d-9c25-d16fa9b55cc2"
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/2057ffaa-cf0c-4eab-98ff-97b45919f149/soal",
+      "ms": 17261
+    },
+    {
+      "id": "E7B-3",
+      "judul": "a head of ANOTHER department: own node yes, the first department's questions refused like a missing node",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-e7b-kaprodi-lain"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "node_sendiri_bagian": true,
+          "sendiri": {
+            "ada": true,
+            "soal": 0,
+            "teks": "← Back to the summary Departemen Kedua QUESTIONS STUDENTS HAVE ANSWERED Departemen Kedua Questions from assessments handed in here, with the key now in force. This page shows no student names, answers"
+          },
+          "node_lain": {
+            "ada": false,
+            "soal": 0
+          },
+          "refusal_sama_dengan_node_tidak_ada": true
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/00000000-0000-4000-8000-0000000000bb/soal",
+      "ms": 14126
+    },
+    {
+      "id": "E7B-4",
+      "judul": "a dean, a teacher, a learner and a signed-out visitor see no questions and no form",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-e7b-dekan",
+        "09-e7b-guru",
+        "10-e7b-murid",
+        "11-e7b-tanpa-masuk"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "dekan": {
+            "url": "/pimpinan/2057ffaa-cf0c-4eab-98ff-97b45919f149/soal",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          },
+          "guru": {
+            "url": "/pimpinan/3d97eb8c-de58-4c5d-bb01-48a94c10b07b/soal",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          },
+          "murid": {
+            "url": "/pimpinan/3d97eb8c-de58-4c5d-bb01-48a94c10b07b/soal",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          },
+          "tanpa-masuk": {
+            "url": "/masuk",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/masuk",
+      "ms": 28501
+    },
+    {
+      "id": "E7B-5",
+      "judul": "LAST: the owner's admin (received) and the school's admin (own) dismiss",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-e7b-pemilik-diterima",
+        "13-e7b-sekolah-sendiri"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "pemilik-diterima": {
+            "form": 1,
+            "url": "/studio/tinjau?tutup=ok&q=b2ece216-c39b-4878-b154-ed80095b5800#laporan-b2ece216-c39b-4878-b154-ed80095b5800"
+          },
+          "sekolah-sendiri": {
+            "form": 1,
+            "url": "/studio/tinjau?tutup=ok&q=13540984-2722-4b1d-9c25-d16fa9b55cc2#laporan-13540984-2722-4b1d-9c25-d16fa9b55cc2"
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 22450
+    },
+    {
+      "id": "E7B-6",
+      "judul": "the heads read the outcome: the question first, the label and the outcome line, the decided-count line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "14-e7b-hasil-diterima",
+        "15-e7b-hasil-sendiri"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "diterima": {
+            "ringkas": {
+              "ada": true,
+              "teks": "1 of this school's reports on questions here has a decision."
+            },
+            "pertama_adalah_yang_dilaporkan": true,
+            "status": "DISMISSED",
+            "label": true,
+            "garis_hasil": true,
+            "teks": "Question 1 Beda barisan 2, 5, 8, 11 adalah? Appeared in 1 answer sheet handed in A. 3 B. 2 · Key C. 5 D. 6 This question's key was corrected. Key not changed · This question's key was checked and stands. Report a wrong key"
+          },
+          "sendiri": {
+            "ringkas": {
+              "ada": true,
+              "teks": "1 of this school's reports on questions here has a decision."
+            },
+            "pertama_adalah_yang_dilaporkan": true,
+            "status": "DISMISSED",
+            "label": true,
+            "garis_hasil": true,
+            "teks": "Question 1 Pilih SEMUA langkah yang benar untuk menyelesaikan 4x − 8 = 12. Appeared in 1 answer sheet handed in A. Tambahkan 8 pada kedua ruas: 4x = 20 · Key B. Bagi kedua ruas dengan 4: x = 5 · Key C. Kurangi 8 dari ruas kanan saja: 4x = 4 D. Bagi ruas kiri saja dengan 4: x − 8 = 12 Key not changed"
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/2057ffaa-cf0c-4eab-98ff-97b45919f149/soal",
+      "ms": 21195
+    }
+  ],
+  "selesai": "2026-12-14T02:07:51.755Z",
+  "sampai_akhir": true
+}

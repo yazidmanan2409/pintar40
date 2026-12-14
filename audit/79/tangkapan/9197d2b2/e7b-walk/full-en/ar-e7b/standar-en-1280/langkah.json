@@ -1,0 +1,305 @@
+{
+  "perjalanan": "ar-e7b",
+  "nama": "AR-E E7b · a head of department raises a wrong key within their own department",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah + dep-kedua + bootstrap (sintetis)"
+  ],
+  "mulai": "2026-12-14T02:02:49.372Z",
+  "langkah": [
+    {
+      "id": "E7B-1",
+      "judul": "a head of department over diterima material: the journey and a raise",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e7b-diterima-simpul",
+        "02-e7b-diterima-soal",
+        "03-e7b-diterima-sesudah-raise"
+      ],
+      "amatan": [],
+      "data": {
+        "perjalanan": {
+          "p0": [
+            "I teach · SMP Sintetis Rajawali",
+            "I lead part of the school · SMP Sintetis Rajawali"
+          ],
+          "mengajar": {
+            "ditekan": true,
+            "navSebelum": 0
+          },
+          "pim": {
+            "ditekan": true,
+            "label": "I lead part of the school · SMP Sintetis Rajawali"
+          },
+          "navSesudah": 1,
+          "bagian": {
+            "ada": true,
+            "tombol": "See the questions",
+            "href": "/pimpinan/70e44ff8-bc69-488e-ad70-654a15cdc906/soal",
+            "ringkas": false
+          },
+          "soal": {
+            "ada": true,
+            "h1": "Umum",
+            "kembali": true,
+            "menampilkan": "Showing questions 1 to 5",
+            "soal": [
+              "3aebe99f-bc71-4b20-925d-07537e1577ca",
+              "40a3bfba-9e3e-4f06-ba6c-fd92e7112aab",
+              "66cc5b6f-d39e-4b6f-a001-36bcb59d3e9d",
+              "999a309b-32c0-4251-83d5-5d124354425c",
+              "eae1f38b-9083-4b18-ace7-e21ff97709a8"
+            ],
+            "nama_murid": [],
+            "persen": false,
+            "berikutnya": false,
+            "kunci_ditandai": true,
+            "teks": "← Back to the summary Umum QUESTIONS STUDENTS HAVE ANSWERED Umum Questions from assessments handed in here, with the key now in force. This page shows no student names, answers or scores. Showing questions 1 to 5 Question 1 Beda barisan 1, 3, 5, 7 adalah? Appeared in 1 answer sheet handed in A. 1 B. 3 C. 2 · Key D. 4 Report a wrong key Question 2 Suku berikutnya dari 4, 9, 14 adalah? Appeared in 1 answer sheet handed in A. 18 B. 19 · Key C. 24 D. 15 Report a wrong key Question 3 Suku berikutnya dari 7, 11, 15 adalah? Appeared in 1 answer sheet handed in A. 16 B. 22 C. 19 · Key D. 30 Report a wrong key Question 4 Suku berikutnya dari 2, 4, 6 adalah? Appeared in 1 answer sheet handed in A. 7 B"
+          }
+        },
+        "raise": {
+          "diajukan": true,
+          "item": "66cc5b6f-d39e-4b6f-a001-36bcb59d3e9d",
+          "form": {
+            "form": true,
+            "radios": 4,
+            "wajib": true,
+            "catatan": {
+              "wajib": false,
+              "maks": 300
+            },
+            "formulir_lain": 1
+          },
+          "status": "OPEN",
+          "label_belum": true,
+          "url": "/pimpinan/70e44ff8-bc69-488e-ad70-654a15cdc906/soal?lapor=ok&q=66cc5b6f-d39e-4b6f-a001-36bcb59d3e9d#soal-66cc5b6f-d39e-4b6f-a001-36bcb59d3e9d"
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/70e44ff8-bc69-488e-ad70-654a15cdc906/soal",
+      "ms": 17249
+    },
+    {
+      "id": "E7B-2",
+      "judul": "a head of department over sendiri material: the journey and a raise",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e7b-sendiri-simpul",
+        "05-e7b-sendiri-soal",
+        "06-e7b-sendiri-sesudah-raise"
+      ],
+      "amatan": [],
+      "data": {
+        "perjalanan": {
+          "p0": [
+            "I teach · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)",
+            "I lead part of the school · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          ],
+          "mengajar": {
+            "ditekan": true,
+            "navSebelum": 0
+          },
+          "pim": {
+            "ditekan": true,
+            "label": "I lead part of the school · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          },
+          "navSesudah": 1,
+          "bagian": {
+            "ada": true,
+            "tombol": "See the questions",
+            "href": "/pimpinan/9abce8e0-ea6e-4d61-bd54-edf984d28fea/soal",
+            "ringkas": false
+          },
+          "soal": {
+            "ada": true,
+            "h1": "Matematika (dunia audit)",
+            "kembali": true,
+            "menampilkan": "Showing questions 1 to 16",
+            "soal": [
+              "0aaff64a-15d9-4ba3-9007-b4c48d3f7e88",
+              "4a2b7d0b-8530-4aa9-8286-cf153a6a601d",
+              "528c0b18-392a-4749-a006-f82000094b63",
+              "6dd73f58-9c71-4441-bb68-b555ffbd0274",
+              "7318df62-191d-4ae2-b981-e7d603ae39ce",
+              "8ddb4e86-9c2a-4ee7-a517-7ea91c357fc3",
+              "8defbef5-2f75-4b55-af4e-a5d666c1c9a2",
+              "977867d4-b48a-40d0-843d-6d1de125afea",
+              "9a286daa-07b0-42b6-8fd7-2c98e9878175",
+              "9ea9e89a-b455-4f14-81f6-5d87ef0a8291",
+              "a868d7dd-86ce-43a5-a947-7fe5d171629b",
+              "ac63dd78-6221-4a60-ac32-704eda0b1fb5",
+              "ba594edb-0bf7-438a-a7c8-32c44652859e",
+              "be9e9a3f-77ec-4590-b054-da1906518e2c",
+              "d49b5027-9ed9-4bd3-a887-8cbdcbef6ec0",
+              "da968820-2067-4517-8edb-31cce76b0aca"
+            ],
+            "nama_murid": [],
+            "persen": false,
+            "berikutnya": false,
+            "kunci_ditandai": true,
+            "teks": "← Back to the summary Matematika (dunia audit) QUESTIONS STUDENTS HAVE ANSWERED Matematika (dunia audit) Questions from assessments handed in here, with the key now in force. This page shows no student names, answers or scores. Showing questions 1 to 16 Question 1 Berapakah x jika x + 5 = 12? Appeared in 1 answer sheet handed in A. 17 B. 7 · Key C. 5 D. 12 Report a wrong key Question 2 Pada persamaan 3x − 2 = 10, manakah variabelnya? Appeared in 1 answer sheet handed in A. 3 B. x · Key C. 10 D. −2 Report a wrong key Question 3 Berapakah x jika 2x + 3 = 11? Appeared in 1 answer sheet handed in A. 4 · Key B. 7 C. 8 D. 14 Report a wrong key Question 4 Umur Rani 3 tahun lebih tua dari Sita yang "
+          }
+        },
+        "raise": {
+          "diajukan": true,
+          "item": "0aaff64a-15d9-4ba3-9007-b4c48d3f7e88",
+          "form": {
+            "form": true,
+            "radios": 4,
+            "wajib": true,
+            "catatan": {
+              "wajib": false,
+              "maks": 300
+            },
+            "formulir_lain": 1
+          },
+          "status": "OPEN",
+          "label_belum": true,
+          "url": "/pimpinan/9abce8e0-ea6e-4d61-bd54-edf984d28fea/soal?lapor=ok&q=0aaff64a-15d9-4ba3-9007-b4c48d3f7e88#soal-0aaff64a-15d9-4ba3-9007-b4c48d3f7e88"
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/9abce8e0-ea6e-4d61-bd54-edf984d28fea/soal",
+      "ms": 17834
+    },
+    {
+      "id": "E7B-3",
+      "judul": "a head of ANOTHER department: own node yes, the first department's questions refused like a missing node",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-e7b-kaprodi-lain"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "node_sendiri_bagian": true,
+          "sendiri": {
+            "ada": true,
+            "soal": 0,
+            "teks": "← Back to the summary Departemen Kedua QUESTIONS STUDENTS HAVE ANSWERED Departemen Kedua Questions from assessments handed in here, with the key now in force. This page shows no student names, answers"
+          },
+          "node_lain": {
+            "ada": false,
+            "soal": 0
+          },
+          "refusal_sama_dengan_node_tidak_ada": true
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/00000000-0000-4000-8000-0000000000bb/soal",
+      "ms": 14814
+    },
+    {
+      "id": "E7B-4",
+      "judul": "a dean, a teacher, a learner and a signed-out visitor see no questions and no form",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-e7b-dekan",
+        "09-e7b-guru",
+        "10-e7b-murid",
+        "11-e7b-tanpa-masuk"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "dekan": {
+            "url": "/pimpinan/9abce8e0-ea6e-4d61-bd54-edf984d28fea/soal",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          },
+          "guru": {
+            "url": "/pimpinan/70e44ff8-bc69-488e-ad70-654a15cdc906/soal",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          },
+          "murid": {
+            "url": "/pimpinan/70e44ff8-bc69-488e-ad70-654a15cdc906/soal",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          },
+          "tanpa-masuk": {
+            "url": "/masuk",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/masuk",
+      "ms": 29070
+    },
+    {
+      "id": "E7B-5",
+      "judul": "LAST: the owner's admin (received) and the school's admin (own) dismiss",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-e7b-pemilik-diterima",
+        "13-e7b-sekolah-sendiri"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "pemilik-diterima": {
+            "form": 1,
+            "url": "/studio/tinjau?tutup=ok&q=66cc5b6f-d39e-4b6f-a001-36bcb59d3e9d#laporan-66cc5b6f-d39e-4b6f-a001-36bcb59d3e9d"
+          },
+          "sekolah-sendiri": {
+            "form": 1,
+            "url": "/studio/tinjau?tutup=ok&q=0aaff64a-15d9-4ba3-9007-b4c48d3f7e88#laporan-0aaff64a-15d9-4ba3-9007-b4c48d3f7e88"
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 22426
+    },
+    {
+      "id": "E7B-6",
+      "judul": "the heads read the outcome: the question first, the label and the outcome line, the decided-count line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "14-e7b-hasil-diterima",
+        "15-e7b-hasil-sendiri"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "diterima": {
+            "ringkas": {
+              "ada": true,
+              "teks": "1 of this school's reports on questions here has a decision."
+            },
+            "pertama_adalah_yang_dilaporkan": true,
+            "status": "DISMISSED",
+            "label": true,
+            "garis_hasil": true,
+            "teks": "Question 1 Suku berikutnya dari 7, 11, 15 adalah? Appeared in 1 answer sheet handed in A. 16 B. 22 C. 19 · Key D. 30 Key not changed · This question's key was checked and stands. Report a wrong key"
+          },
+          "sendiri": {
+            "ringkas": {
+              "ada": true,
+              "teks": "1 of this school's reports on questions here has a decision."
+            },
+            "pertama_adalah_yang_dilaporkan": true,
+            "status": "DISMISSED",
+            "label": true,
+            "garis_hasil": true,
+            "teks": "Question 1 Berapakah x jika x + 5 = 12? Appeared in 1 answer sheet handed in A. 17 B. 7 · Key C. 5 D. 12 Key not changed · This question's key was checked and stands. Report a wrong key"
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/9abce8e0-ea6e-4d61-bd54-edf984d28fea/soal",
+      "ms": 21602
+    }
+  ],
+  "selesai": "2026-12-14T02:04:52.411Z",
+  "sampai_akhir": true
+}

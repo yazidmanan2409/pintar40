@@ -1,0 +1,305 @@
+{
+  "perjalanan": "ar-e7b",
+  "nama": "AR-E E7b · a head of department raises a wrong key within their own department",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah + dep-kedua + bootstrap (sintetis)"
+  ],
+  "mulai": "2026-12-14T01:59:50.690Z",
+  "langkah": [
+    {
+      "id": "E7B-1",
+      "judul": "a head of department over diterima material: the journey and a raise",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e7b-diterima-simpul",
+        "02-e7b-diterima-soal",
+        "03-e7b-diterima-sesudah-raise"
+      ],
+      "amatan": [],
+      "data": {
+        "perjalanan": {
+          "p0": [
+            "Saya mengajar · SMP Sintetis Rajawali",
+            "Saya memimpin bagian sekolah · SMP Sintetis Rajawali"
+          ],
+          "mengajar": {
+            "ditekan": true,
+            "navSebelum": 0
+          },
+          "pim": {
+            "ditekan": true,
+            "label": "Saya memimpin bagian sekolah · SMP Sintetis Rajawali"
+          },
+          "navSesudah": 1,
+          "bagian": {
+            "ada": true,
+            "tombol": "Lihat soal",
+            "href": "/pimpinan/4bf9eb06-2267-497d-b72a-1a396a016835/soal",
+            "ringkas": false
+          },
+          "soal": {
+            "ada": true,
+            "h1": "Umum",
+            "kembali": true,
+            "menampilkan": "Menampilkan soal 1 sampai 5",
+            "soal": [
+              "110763a6-907e-4232-aa0e-fa0d268b6335",
+              "208f9b27-bf9f-49ff-a155-c65f8224d9f6",
+              "22f2d11d-6403-4370-85f9-531a01ab3492",
+              "51adcf99-656e-4434-993d-ab7d905899a4",
+              "55611cfb-8a82-4008-8bba-f988fbe30ba1"
+            ],
+            "nama_murid": [],
+            "persen": false,
+            "berikutnya": false,
+            "kunci_ditandai": true,
+            "teks": "← Kembali ke ringkasan Umum SOAL YANG SUDAH DIKERJAKAN Umum Soal dari asesmen yang sudah dikumpulkan di sini, dengan kunci yang berlaku sekarang. Halaman ini tidak menampilkan nama murid, jawaban murid, atau nilai. Menampilkan soal 1 sampai 5 Soal 1 Beda barisan 1, 3, 5, 7 adalah? Muncul di 1 lembar jawaban yang sudah dikumpulkan A. 1 B. 3 C. 2 · Kunci D. 4 Laporkan kunci keliru Soal 2 Beda barisan 2, 5, 8, 11 adalah? Muncul di 1 lembar jawaban yang sudah dikumpulkan A. 3 B. 2 · Kunci C. 5 D. 6 Kunci soal ini sudah diperbaiki. Laporkan kunci keliru Soal 3 Suku berikutnya dari 7, 11, 15 adalah? Muncul di 1 lembar jawaban yang sudah dikumpulkan A. 16 B. 22 C. 19 · Kunci D. 30 Laporkan kunci ke"
+          }
+        },
+        "raise": {
+          "diajukan": true,
+          "item": "22f2d11d-6403-4370-85f9-531a01ab3492",
+          "form": {
+            "form": true,
+            "radios": 4,
+            "wajib": true,
+            "catatan": {
+              "wajib": false,
+              "maks": 300
+            },
+            "formulir_lain": 1
+          },
+          "status": "OPEN",
+          "label_belum": true,
+          "url": "/pimpinan/4bf9eb06-2267-497d-b72a-1a396a016835/soal?lapor=ok&q=22f2d11d-6403-4370-85f9-531a01ab3492#soal-22f2d11d-6403-4370-85f9-531a01ab3492"
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/4bf9eb06-2267-497d-b72a-1a396a016835/soal",
+      "ms": 16748
+    },
+    {
+      "id": "E7B-2",
+      "judul": "a head of department over sendiri material: the journey and a raise",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-e7b-sendiri-simpul",
+        "05-e7b-sendiri-soal",
+        "06-e7b-sendiri-sesudah-raise"
+      ],
+      "amatan": [],
+      "data": {
+        "perjalanan": {
+          "p0": [
+            "Saya mengajar · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)",
+            "Saya memimpin bagian sekolah · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          ],
+          "mengajar": {
+            "ditekan": true,
+            "navSebelum": 0
+          },
+          "pim": {
+            "ditekan": true,
+            "label": "Saya memimpin bagian sekolah · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          },
+          "navSesudah": 1,
+          "bagian": {
+            "ada": true,
+            "tombol": "Lihat soal",
+            "href": "/pimpinan/eefa421a-dfe0-4ac0-aa50-bb34afe485c0/soal",
+            "ringkas": false
+          },
+          "soal": {
+            "ada": true,
+            "h1": "Matematika (dunia audit)",
+            "kembali": true,
+            "menampilkan": "Menampilkan soal 1 sampai 16",
+            "soal": [
+              "095d6b67-6d30-4b00-a1fb-271d08242e23",
+              "19e83eb7-9466-42ff-8d23-94267e99bb48",
+              "25e4f478-a3f4-40b8-9b9e-b8d3545c6edd",
+              "51035de5-a86b-4d08-a50c-df65f74a0d61",
+              "534bca61-049e-474a-adb0-5f74ecaf213c",
+              "634e2eaa-9f97-4378-a78a-adfdc0c389d6",
+              "75f3d236-846d-49e8-b1bd-661ed8dce6a5",
+              "9dd6b874-839b-46dd-b1b2-b75c70a2d852",
+              "afe113ca-1e30-4779-9adf-1b1a6a058468",
+              "bd384faf-d36a-42d7-947f-75db48e23706",
+              "beb9a27e-747e-460a-b470-50948768cb47",
+              "ca55ee07-078b-4ee7-8a46-2b6faf4f3842",
+              "cfc857d1-05f3-4377-8859-e6e12fa18611",
+              "d37f731e-f558-42bd-aac1-3b8f7038c733",
+              "d8ca39ae-0007-4bd9-ad05-daacd51a3f28",
+              "e79edb1d-b08d-40f7-b93c-e4821bb2b260"
+            ],
+            "nama_murid": [],
+            "persen": false,
+            "berikutnya": false,
+            "kunci_ditandai": true,
+            "teks": "← Kembali ke ringkasan Matematika (dunia audit) SOAL YANG SUDAH DIKERJAKAN Matematika (dunia audit) Soal dari asesmen yang sudah dikumpulkan di sini, dengan kunci yang berlaku sekarang. Halaman ini tidak menampilkan nama murid, jawaban murid, atau nilai. Menampilkan soal 1 sampai 16 Soal 1 Berapakah x jika 2x + 3 = 11? Muncul di 1 lembar jawaban yang sudah dikumpulkan A. 4 · Kunci B. 7 C. 8 D. 14 Laporkan kunci keliru Soal 2 Umur Rani 3 tahun lebih tua dari Sita yang berumur s tahun. Umur Rani 15 tahun. Persamaannya? Muncul di 1 lembar jawaban yang sudah dikumpulkan A. s + 3 = 15 · Kunci B. s − 3 = 15 C. 3s = 15 D. s = 15 Laporkan kunci keliru Soal 3 Berapakah x jika x + 5 = 12? Muncul di 1 "
+          }
+        },
+        "raise": {
+          "diajukan": true,
+          "item": "095d6b67-6d30-4b00-a1fb-271d08242e23",
+          "form": {
+            "form": true,
+            "radios": 4,
+            "wajib": true,
+            "catatan": {
+              "wajib": false,
+              "maks": 300
+            },
+            "formulir_lain": 1
+          },
+          "status": "OPEN",
+          "label_belum": true,
+          "url": "/pimpinan/eefa421a-dfe0-4ac0-aa50-bb34afe485c0/soal?lapor=ok&q=095d6b67-6d30-4b00-a1fb-271d08242e23#soal-095d6b67-6d30-4b00-a1fb-271d08242e23"
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/eefa421a-dfe0-4ac0-aa50-bb34afe485c0/soal",
+      "ms": 17187
+    },
+    {
+      "id": "E7B-3",
+      "judul": "a head of ANOTHER department: own node yes, the first department's questions refused like a missing node",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-e7b-kaprodi-lain"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "node_sendiri_bagian": true,
+          "sendiri": {
+            "ada": true,
+            "soal": 0,
+            "teks": "← Kembali ke ringkasan Departemen Kedua SOAL YANG SUDAH DIKERJAKAN Departemen Kedua Soal dari asesmen yang sudah dikumpulkan di sini, dengan kunci yang berlaku sekarang. Halaman ini tidak menampilkan "
+          },
+          "node_lain": {
+            "ada": false,
+            "soal": 0
+          },
+          "refusal_sama_dengan_node_tidak_ada": true
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/00000000-0000-4000-8000-0000000000bb/soal",
+      "ms": 14552
+    },
+    {
+      "id": "E7B-4",
+      "judul": "a dean, a teacher, a learner and a signed-out visitor see no questions and no form",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-e7b-dekan",
+        "09-e7b-guru",
+        "10-e7b-murid",
+        "11-e7b-tanpa-masuk"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "dekan": {
+            "url": "/pimpinan/eefa421a-dfe0-4ac0-aa50-bb34afe485c0/soal",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          },
+          "guru": {
+            "url": "/pimpinan/4bf9eb06-2267-497d-b72a-1a396a016835/soal",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          },
+          "murid": {
+            "url": "/pimpinan/4bf9eb06-2267-497d-b72a-1a396a016835/soal",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          },
+          "tanpa-masuk": {
+            "url": "/masuk",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/masuk",
+      "ms": 28322
+    },
+    {
+      "id": "E7B-5",
+      "judul": "LAST: the owner's admin (received) and the school's admin (own) dismiss",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-e7b-pemilik-diterima",
+        "13-e7b-sekolah-sendiri"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "pemilik-diterima": {
+            "form": 1,
+            "url": "/studio/tinjau?tutup=ok&q=22f2d11d-6403-4370-85f9-531a01ab3492#laporan-22f2d11d-6403-4370-85f9-531a01ab3492"
+          },
+          "sekolah-sendiri": {
+            "form": 1,
+            "url": "/studio/tinjau?tutup=ok&q=095d6b67-6d30-4b00-a1fb-271d08242e23#laporan-095d6b67-6d30-4b00-a1fb-271d08242e23"
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 21558
+    },
+    {
+      "id": "E7B-6",
+      "judul": "the heads read the outcome: the question first, the label and the outcome line, the decided-count line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "14-e7b-hasil-diterima",
+        "15-e7b-hasil-sendiri"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "diterima": {
+            "ringkas": {
+              "ada": true,
+              "teks": "1 laporan sekolah ini atas soal di sini sudah ada keputusannya."
+            },
+            "pertama_adalah_yang_dilaporkan": true,
+            "status": "DISMISSED",
+            "label": true,
+            "garis_hasil": true,
+            "teks": "Soal 1 Suku berikutnya dari 7, 11, 15 adalah? Muncul di 1 lembar jawaban yang sudah dikumpulkan A. 16 B. 22 C. 19 · Kunci D. 30 Kunci tidak diubah · Kunci soal ini sudah diperiksa dan tetap berlaku. Laporkan kunci keliru"
+          },
+          "sendiri": {
+            "ringkas": {
+              "ada": true,
+              "teks": "1 laporan sekolah ini atas soal di sini sudah ada keputusannya."
+            },
+            "pertama_adalah_yang_dilaporkan": true,
+            "status": "DISMISSED",
+            "label": true,
+            "garis_hasil": true,
+            "teks": "Soal 1 Berapakah x jika 2x + 3 = 11? Muncul di 1 lembar jawaban yang sudah dikumpulkan A. 4 · Kunci B. 7 C. 8 D. 14 Kunci tidak diubah · Kunci soal ini sudah diperiksa dan tetap berlaku. Laporkan kunci keliru"
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/eefa421a-dfe0-4ac0-aa50-bb34afe485c0/soal",
+      "ms": 20533
+    }
+  ],
+  "selesai": "2026-12-14T02:01:49.635Z",
+  "sampai_akhir": true
+}

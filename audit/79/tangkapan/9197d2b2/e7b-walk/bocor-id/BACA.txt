@@ -1,0 +1,24 @@
+EVIDENCE PACKAGE · AR-E E7b check
+Run validity: FAILED (4 assertion(s) MERAH)
+Product commit: 9197d2b2180fcab5009333f362b58ca18d151b67 (siap.sh --app READY: siap: disk ok (46.6G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270201100000); siap: app ok (pid 30553 from /home/user/ard2, stamped 9197d2b2180f); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-e7b-bocor-id); READY; last migration after load 20270201100000)
+Script commit: dc8a902c71ccb2866d6e97ac7770269c8f18f099
+Run: 2026-12-14T02:10:53.754Z to 2026-12-14T02:13:14.771Z. Chromium, ID.
+Viewports: 1280x900
+Remote head: ar79/e7b-hod: 9197d2b2180fcab5009333f362b58ca18d151b67 at the start (2026-12-14T02:10:55.188Z), 9197d2b2180fcab5009333f362b58ca18d151b67 at the end (2026-12-14T02:13:14.404Z); asked 9197d2b2180fcab5009333f362b58ca18d151b67: SAME
+Steps: 4 REACHED, 0 STOPPED. Assertions: 3 HIJAU, 4 MERAH (1 file(s) ar-e7b.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 11 PNG(s).
+Stated limit: the 200-question paging is a database test: the world holds fewer questions, so «next» is recorded absent; the daily cap is not walked; the owner's admin (received material) is the canonical tenant's kanon.admin and the school's own admin (own material) is w14.admin; the dean is the bootstrap school's w18.dekan
+Files:
+  ar-e7b/standar-id-1280/ar-e7b.jsonl
+  ar-e7b/standar-id-1280/langkah.json
+  ar-e7b/standar-id-1280/01-e7b-diterima-simpul.png
+  ar-e7b/standar-id-1280/02-e7b-diterima-soal.png
+  ar-e7b/standar-id-1280/03-e7b-diterima-sesudah-raise.png
+  ar-e7b/standar-id-1280/04-e7b-sendiri-simpul.png
+  ar-e7b/standar-id-1280/05-e7b-sendiri-soal.png
+  ar-e7b/standar-id-1280/06-e7b-sendiri-sesudah-raise.png
+  ar-e7b/standar-id-1280/07-e7b-kaprodi-lain.png
+  ar-e7b/standar-id-1280/08-e7b-dekan.png
+  ar-e7b/standar-id-1280/09-e7b-guru.png
+  ar-e7b/standar-id-1280/10-e7b-murid.png
+  ar-e7b/standar-id-1280/11-e7b-tanpa-masuk.png
