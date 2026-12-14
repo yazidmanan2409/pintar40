@@ -8,14 +8,25 @@ This is the entry point for any engineer, human or AI, taking over or joining PI
 
 PINTAR belongs to its mission. It must never depend on one person, AI or provider.
 
-## 1 · Read in this order (about 2 hours)
+## 1 · Reading paths
 
-1. **[HANDOVER.md](HANDOVER.md):** the actual current state today. Main, staging and production versions; the active batch; what's next; blockers.
-2. **[A · Product and philosophy](A-product.md):** what PINTAR is for, and why.
+**If you know nothing about PINTAR, read these four, in order (about 90 minutes):**
+1. **[00-WHAT-IS-PINTAR](00-WHAT-IS-PINTAR.md):** what PINTAR is and is not, in plain language.
+2. **[HANDOVER](HANDOVER.md):** what is true today: versions, active work, open decisions.
 3. **[B · Governance](B-governance.md):** who decides what, and what needs the owner. **Nothing here authorises production changes.**
-4. **[F · Development and verification](F-dev-verification.md):** set up, run, verify.
-5. **[J · Lessons](J-lessons.md):** mistakes already paid for. Don't repeat them.
-6. Then whichever of C, D, E, G, H and I your task touches.
+4. **[DECISIONS-AND-REASONS](DECISIONS-AND-REASONS.md):** the decisions behind the rules, with their reasons.
+
+**Then follow the goal you have:**
+
+| I need to… | Read |
+|---|---|
+| **Explain the product** to someone | [00-WHAT-IS-PINTAR](00-WHAT-IS-PINTAR.md); [A · Product](A-product.md); [D · Functional](D-functional.md); the twelve journeys (`docs/coordination/ux/roadmap/AUDIT-79-SKRIP-PERJALANAN.md`); [H · Experience](H-experience.md) for the words, accessibility and design grammar |
+| **Understand the system and why it is safe** | [ARCHITECTURE-OVERVIEW](ARCHITECTURE-OVERVIEW.md); [C · Architecture](C-architecture.md); [E · Security](E-security.md); [EDUCATIONAL-EVIDENCE-POLICY](EDUCATIONAL-EVIDENCE-POLICY.md); [DECISIONS-AND-REASONS](DECISIONS-AND-REASONS.md) |
+| **Set up an isolated environment and verify a change** | [DEV-SETUP](DEV-SETUP.md) (from an empty workspace); [F · Development](F-dev-verification.md); the skills `pintar-impact` and `pintar-verification` (`.claude/skills/`); [J · Lessons](J-lessons.md) |
+| **Trace a real user journey** | A journey in `AUDIT-79-SKRIP-PERJALANAN.md`, then the screen in `src/app/`, the server action, the RPC in `supabase/migrations/` (use the `pintar-impact` skill) |
+| **Operate or recover PINTAR** | [OPERATIONS-AND-RECOVERY](OPERATIONS-AND-RECOVERY.md); [G · Release](G-release.md); [JOBS-AND-SERVICES](JOBS-AND-SERVICES.md) |
+| **Lead the work, and know what you may decide** | [B · Governance](B-governance.md); `docs/completion-4.1/ACTIVE-GOVERNANCE.md` (§1 who decides; §2 the owner's gates); [I · Roadmap](I-roadmap.md); how a handover works: `docs/coordination/handover/` |
+| **Find what is missing** | [GAPS](GAPS.md) |
 
 ## 2 · Domains
 
@@ -31,9 +42,13 @@ PINTAR belongs to its mission. It must never depend on one person, AI or provide
 | H | [Design and human experience](H-experience.md) | Daisy |
 | I | [Roadmap and outstanding work](I-roadmap.md) | Bob |
 | J | [Engineering lessons and common causes](J-lessons.md) | Bob |
+| — | [Operating and recovering PINTAR](OPERATIONS-AND-RECOVERY.md) | Bob and Sharon |
 
 ### Reference pages (cross-domain)
 
+- [00-WHAT-IS-PINTAR.md](00-WHAT-IS-PINTAR.md): the plain-language opening.
+- [DECISIONS-AND-REASONS.md](DECISIONS-AND-REASONS.md): decisions with their reasons and rejected alternatives.
+- [GAPS.md](GAPS.md): what is documented, what needs verification, what could not be established.
 - [ARCHITECTURE-OVERVIEW.md](ARCHITECTURE-OVERVIEW.md): orientation to main as it stands.
 - [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md): when evidence is enough, and the three outcomes.
 - [JOBS-AND-SERVICES.md](JOBS-AND-SERVICES.md): scheduled jobs (including which are switched off) and external services.

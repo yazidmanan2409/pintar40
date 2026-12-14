@@ -1,25 +1,27 @@
-# Gaps: what is still missing for someone joining cold
+# Gaps: what a newcomer still cannot get from the knowledge base
 
-**As of 14 Dec 2026 (main `407c5eed`).** A short list, not a plan. Every item is labelled with who can close it. «TO VERIFY: <owner>» means the line was written from the plan of record and has not yet had its owner's accuracy check.
+**As of 14 Dec 2026 (main `407c5eed`). The one gap list.** For each subject the brief names: what is **documented**, what **needs verification** (written from the records, not yet checked by the person who owns the fact; each marked «TO VERIFY: <owner>» on its page), and what **could not be established** from the records. «Owner» is who can close the item. Verification is batched by Bob between F/G/H units; no development unit waits on this list.
 
-## Must close before the knowledge base is declared complete
+## 1 · By subject
 
-1. **Setup from zero (gap 2).** A fresh session with no prior context runs [DEV-SETUP](DEV-SETUP.md) from zero, green. The 7 Dec test drive found three corrections; whether they are applied is TO VERIFY: Second Eye.
-2. **Accuracy checks on this update.** The lines marked «TO VERIFY» in [HANDOVER](HANDOVER.md), [I-roadmap](I-roadmap.md), [J-lessons](J-lessons.md) and [H-experience](H-experience.md). Bob batches them to the owners between F/G/H units.
-3. **The per-batch word records are on a branch.** `ARD2`, `ARD3`, `ARE` and later KATA records and their `alat/*-harapan.json` files live on `lane-daisy`, not main. Owner: Bob and Daisy.
-4. **Pete's design folder reaches main** with PR #56. Until then it is read on its branch. Owner: Bob.
-5. **Domain pages A to G (C, D, E, F, G in particular) were last refreshed on 7 Dec.** They have not been compared with AR-D2 to AR-E: new tables, the registry counts, the content check, key reports, the head-of-department reporting read. Owners: Second Eye (C, D, F), Sharon (E), Bob (G).
+| Subject | Documented (and where) | Needs verification | Could not be established |
+|---|---|---|---|
+| **Purpose and philosophy** | [00-WHAT-IS-PINTAR](00-WHAT-IS-PINTAR.md); [A · Product](A-product.md) (the founder's message, verbatim); the binding philosophy; the product commitments (ACTIVE-GOVERNANCE §5) | Dr Gladys's role and the retake wording in 00 (Bob, Daisy) | **Where the product's remit ends** is spread over the commitments, the rulings and the design rules; no single boundary statement exists |
+| **Product and human journeys** | The twelve journeys (script by Daisy); D · Functional; H · Experience incl. the design grammar (§6) | **A current state-by-state capability table** is absent: SCOPE-REGISTER stops at 9 Nov, so current capability is read across the ledger, the plan of record and HANDOVER (Second Eye, Bob) | Business rules and exceptions **by role in one place**; a journey map of screens and recovery for J1 to J12 (Daisy) |
+| **Architecture, security, integrity** | ARCHITECTURE-OVERVIEW; C; E; the 25 ADRs; [DECISIONS-AND-REASONS](DECISIONS-AND-REASONS.md) | C, D, E, F, G were last refreshed on 7 Dec and not compared with AR-D2 to AR-E: new tables, the registry counts, the content check, key reports, the head-of-department reporting read (Second Eye, Sharon, Bob). ADR one-line reasons (Second Eye) | A **data-model diagram** (the tables have grown since the freeze); a **per-function catalogue** (the registry and migrations are the catalogue); **known technical debt as a list** (it is spread across the ledger and the plan of record); ADRs for the **4.1 decisions** (none exist) |
+| **Developing and verifying** | DEV-SETUP; F · Development; the skills (`pintar-impact`, `pintar-verification`, `pintar-release-governance`); J · Lessons; CLAUDE.md | The three DEV-SETUP corrections from the 7 Dec test drive (Second Eye) | **Setup from zero run green by someone with no context** (gap 2). The cold-takeover exercise will test it |
+| **Operating and recovering** | [OPERATIONS-AND-RECOVERY](OPERATIONS-AND-RECOVERY.md); G; JOBS-AND-SERVICES; `docs/recovery/*` | Whether the 6 Oct «NOT PASS» recovery verdict has since changed (Sharon); that page's table against the register | **Authorised-access procedure (O-1)**; **maintenance procedure (O-2)**; **alerting and who is told (O-3)**; **incident response (O-4)**. Restore of files, Auth and SMTP settings and secrets (PR-8) is not demonstrated |
+| **Governance and direction** | B; ACTIVE-GOVERNANCE (§1 who decides, §2 gates); I · Roadmap incl. post-4.1 items; handover packs and the continuity check | The status of PR #57 and of production (Bob). Release-doctrine wording in I (Bob) | **How conflicting records are resolved** is stated in README §4 and INVENTORY §4 but not as one rule a newcomer finds first; the incoming lead's decision authority is now summarised in [B · Governance](B-governance.md) §1a (TO VERIFY: Bob) |
+| **Current state and history** | [HANDOVER](HANDOVER.md); J · Lessons 1 to 31; the plan of record | Lessons 18 to 31 wording (Bob) | A **short «latest N entries» pointer** into the 3,400-line plan of record; the per-batch word records are on a branch, not main (Daisy, Bob) |
 
-## Known absent, and where it will come from
+## 2 · Items that block the cold-takeover exercise
 
-6. **«Built from» on the five design block pages** (Second Eye; after the shared components exist).
-7. **The state-by-state journey map** J1 to J12 (Daisy; [H-experience](H-experience.md) §7).
-8. **The restricted repository (KB-A)** is approved but not yet created (owner creates; Sharon maintains). Restricted finding detail and anything sensitive belongs there, not here.
-9. **The roadmap is behind the decisions.** Revision 3.3 governs; Revision 3.4 is a proposal. The post-4.1 items are indexed in [I-roadmap](I-roadmap.md) §2a, and enter the roadmap only when the owner reconciles them.
-10. **No single production-release note.** Items for it are scattered in the plan of record (for example the existing APPROVED packages that have no content-check run). Owner: Bob, when the owner opens production planning.
-11. **Sol's two assessments (KB-F)** wait on the gaps above.
-12. **The plan of record is long (3,400+ lines) and is the only source for 8 to 14 Dec.** A reader needs the index in [HANDOVER](HANDOVER.md) and [I-roadmap](I-roadmap.md) first, then the dated entries; a fixed «latest N entries» pointer would help. Owner: Bob.
+1. Setup from zero, run green (above).
+2. The four operating gaps O-1 to O-4 (a successor cannot learn, from the repository, how to get access, declare maintenance, be alerted or respond to an incident).
+3. ~~«What you may decide alone»~~ Drafted in B · Governance §1a; awaits Bob's check.
+4. The per-batch word records and Pete's design folder reaching main (PR #56).
+5. Accuracy checks on the pages marked «TO VERIFY».
 
-## Not a gap
+## 3 · Not a gap
 
-F/G/H planning, the narrower head-of-department read, least privilege for learner evidence, and the Paper contract are open owner decisions, not missing documentation. They are listed in [HANDOVER](HANDOVER.md) §6.
+F/G/H planning, the narrower head-of-department read, least privilege for learner evidence and the Paper contract are open owner decisions, not missing documentation ([HANDOVER](HANDOVER.md) §6). The restricted repository (KB-A) is approved and not yet created: restricted detail belongs there, and a public page names its class only.
