@@ -17,6 +17,7 @@ import {
   CATATAN_MAKS, KUNCI_GALAT_LAPORAN, kodeLaporanDariGalat, KUNCI_HASIL, KUNCI_SEBAB, KUNCI_STATUS, POTONGAN_SAYA, SEBAB, type StatusLaporan, type Tutup,
 } from "@/lib/laporan-kunci-kontrak";
 import { laporKunciAksi } from "./laporan-kunci-aksi";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/pimpinan/[simpul]/soal");
 
@@ -103,7 +104,7 @@ export default async function SoalSimpul({
           <p className="pin-intro">{s("pimpinan.soal.arti")}</p>
           {soal.length > 0 ? (
             <p className="pin-meta" data-menampilkan="">
-              {s("pimpinan.soal.menampilkan").replace("{dari}", n(mulai)).replace("{sampai}", n(mulai + soal.length - 1))}
+              {isi(s("pimpinan.soal.menampilkan"), { dari: n(mulai), sampai: n(mulai + soal.length - 1) })}
             </p>
           ) : null}
         </div>
@@ -121,7 +122,7 @@ export default async function SoalSimpul({
               return (
                 <li key={q.item_id} className="pin-sec pin-soal-baris">
                   <section aria-labelledby={kepala} id={`soal-${q.item_id}`} data-lapor-kunci={q.item_id}>
-                    <h2 id={kepala} className="pin-ml" tabIndex={-1}>{s("pimpinan.soal.nomor").replace("{n}", n(mulai + i))}</h2>
+                    <h2 id={kepala} className="pin-ml" tabIndex={-1}>{isi(s("pimpinan.soal.nomor"), { n: n(mulai + i) })}</h2>
                     {q.stimulus ? <p className="pin-meta"><TeksBaris teks={q.stimulus} /></p> : null}
                     <p className="pin-soal-tanya"><TeksBaris teks={q.stem} /></p>
                     <p className="pin-meta">{s(q.presented === 1 ? "pimpinan.soal.dikerjakan.satu" : "pimpinan.soal.dikerjakan.banyak").replace("{n}", n(q.presented))}</p>
