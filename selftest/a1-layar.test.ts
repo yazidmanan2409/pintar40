@@ -823,11 +823,45 @@ rollback;
             && teks(fj).includes("Murid yang sedang mengerjakan tetap memakai batas waktunya sendiri."), `the «Ubah jadwal» panel (a date and a time each, labelled WITA, with the echo): ${teks(fj).slice(0, 240)}`);
           const hari = (n: number) => psql(`select ((now() at time zone 'Asia/Makassar')::date + ${n})::text`);
           const tetap = psql(`select authoritative_deadline from public.assessment_sessions where id = ${lit(s.tahan)}`);
-          const rj0 = await guru.kirim(`/mengajar/${d.kelas}`, { form: formDengan(hj, `data-jadwal="${d.la}"`, { mulai: `${hari(-2)}T07:30`, sampai: `${hari(-1)}T10:00`, alasan: ALASAN }) as Record<string, string> });
-          c.expect(/kode=WINDOW_INVALID/.test(ke(rj0)) && ke(rj0).endsWith("#jadwal"), `a window that has already closed: ${rj0.status} ${ke(rj0)}`);
-          c.expect(teks(await (await guru.halaman(ke(rj0))).text()).includes("Waktu tutup harus setelah waktu buka dan setelah saat ini."), "the refused window's sentence is not on the panel");
-          const rjx = await guru.kirim(`/mengajar/${d.kelas}`, { form: formDengan(hj, `data-jadwal="${d.la}"`, { mulai: `${hari(-2)}T07:30`, sampai: `${hari(9)}T25:99`, alasan: ALASAN }) as Record<string, string> });
-          c.expect(/kode=WINDOW_INVALID/.test(ke(rjx)), `a closing time that is not a time is read as «no end»: ${rjx.status} ${ke(rjx)}`);
+          // AR-F (F1): a refusal comes back as the form's own state (a 200 page, not a redirect that loses what was typed): the sentence by the
+          // field it is about or on the one line at the top, announced, the field marked, and every value typed given back
+          c.expect(/<form[^>]*\bnovalidate\b/i.test(fj) && /<textarea[^>]*\brequired\b/i.test(fj) && /<input[^>]*id="jadwal-mulai"[^>]*\brequired\b|<input[^>]*\brequired\b[^>]*id="jadwal-mulai"/i.test(fj),
+            "the «Ubah jadwal» form does not carry noValidate with `required` kept on its fields");
+          const kirimJadwal = async (isi: Record<string, string>) => {
+            // a form posted without script goes to the page it is on (the panel is open there), and that page answers with the form's state
+            const r = await guru.kirim(`/mengajar/${d.kelas}?jadwal=${d.la}`, { form: formDengan(hj, `data-jadwal="${d.la}"`, isi) as Record<string, string> });
+            return { r, h: r.status === 200 ? rapi(await r.text()) : "" };
+          };
+          const mulaiLampau = `${hari(-2)}T07:30`, sampaiLampau = `${hari(-1)}T10:00`;
+          const x0 = await kirimJadwal({ mulai: mulaiLampau, sampai: sampaiLampau, alasan: ALASAN });
+          const tutup = "Waktu tutup harus setelah waktu buka dan setelah saat ini.";
+          c.expect(x0.r.status === 200 && teks(x0.h).includes(tutup) && /id="jadwal-galat"[^>]*role="alert"|role="alert"[^>]*id="jadwal-galat"/.test(x0.h) && /id="jadwal-galat"[^>]*tabindex="-1"|tabindex="-1"[^>]*id="jadwal-galat"/.test(x0.h),
+            `a window that has already closed: ${x0.r.status}; the one line at the top (announced, focusable) with the closing-time sentence is not drawn`);
+          c.expect(x0.h.includes(`value="${mulaiLampau}"`) && x0.h.includes(`value="${sampaiLampau}"`) && new RegExp(`<textarea[^>]*>${ALASAN.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</textarea>`).test(x0.h), "the refused window did not give back the times and the reason that were typed");
+          // what was typed comes back only in this response, which is never stored for another reader (as the other form responses)
+          c.expect(/no-store|private|no-cache/i.test(x0.r.headers.get("cache-control") ?? "") && !/public|max-age=[1-9]/i.test(x0.r.headers.get("cache-control") ?? ""), `the refused form's response may be cached: cache-control «${x0.r.headers.get("cache-control")}»`);
+          c.expect(!/set-cookie/i.test([...x0.r.headers.keys()].join(",")) || !(x0.r.headers.getSetCookie?.() ?? []).some((k) => k.includes(encodeURIComponent(ALASAN)) || k.includes(ALASAN)), "the typed reason was set in a cookie");
+          c.expect((x0.h.match(/role="alert"/g) ?? []).length === 1, `a refusal draws more than one announced line: ${(x0.h.match(/role="alert"/g) ?? []).length}`);
+          const xx = await kirimJadwal({ mulai: mulaiLampau, sampai: `${hari(9)}T25:99`, alasan: ALASAN });
+          c.expect(xx.r.status === 200 && /<input[^>]*id="jadwal-sampai"[^>]*aria-invalid="true"|<input[^>]*aria-invalid="true"[^>]*id="jadwal-sampai"/.test(xx.h)
+            && /id="jadwal-sampai-galat"[^>]*role="alert"|role="alert"[^>]*id="jadwal-sampai-galat"/.test(xx.h) && teks(xx.h).includes(tutup) && xx.h.includes(`value="${hari(9)}T25:99"`),
+            `a closing time that is not a time is read as «no end»: ${xx.r.status}; the sentence by the closing field, the field marked and the typed value are not all there`);
+          const xa = await kirimJadwal({ mulai: mulaiLampau, sampai: `${hari(9)}T15:45`, alasan: "" });
+          c.expect(xa.r.status === 200 && /<textarea[^>]*aria-invalid="true"/.test(xa.h) && /<textarea[^>]*aria-describedby="[^"]*jadwal-alasan-galat/.test(xa.h)
+            && /id="jadwal-alasan-galat"[^>]*role="alert"/.test(xa.h) && teks(xa.h).includes("Tuliskan alasannya, 10 sampai 300 karakter.")
+            && xa.h.includes(`value="${mulaiLampau}"`) && xa.h.includes(`value="${hari(9)}T15:45"`),
+            `an empty reason: ${xa.r.status}; the sentence by the reason (announced, the field marked and described by it) with the times kept is not drawn`);
+          const xb = await kirimJadwal({ mulai: mulaiLampau, sampai: `${hari(9)}T15:45`, alasan: "zq7x" });
+          c.expect(xb.r.status === 200 && teks(xb.h).includes("Tuliskan alasannya, 10 sampai 300 karakter.") && /<textarea[^>]*>zq7x<\/textarea>/.test(xb.h), "a reason that is too short: the sentence, or the typed reason, is not drawn");
+          // noValidate hands the server what the browser used to stop: every required field empty and a length-limited field over its limit, posted without script,
+          // is the form's refusal (a 200 with a line), never a 500 and never a half-saved act
+          const xm = await kirimJadwal({ mulai: "", sampai: `${hari(9)}T15:45`, alasan: ALASAN });
+          c.expect(xm.r.status === 200 && /role="alert"/.test(xm.h) && teks(xm.h).includes(tutup) && /<textarea[^>]*>[^<]*<\/textarea>/.test(xm.h), `an empty opening: ${xm.r.status}; the form's refusal is not drawn`);
+          const xl = await kirimJadwal({ mulai: mulaiLampau, sampai: `${hari(9)}T15:45`, alasan: "x".repeat(301) });
+          c.expect(xl.r.status === 200 && teks(xl.h).includes("Tuliskan alasannya, 10 sampai 300 karakter."), `a reason over 300 characters: ${xl.r.status}; the form's refusal is not drawn`);
+          const xk = await kirimJadwal({ mulai: "", sampai: "", alasan: "" });
+          c.expect(xk.r.status === 200 && /role="alert"/.test(xk.h), `every field empty: ${xk.r.status}; the form's refusal is not drawn`);
+          c.expect(psql(`select count(*) from public.audit_log l where l.action = 'learning_assignment.window_changed' and l.target_id = ${lit(d.la)}`) === "0", "a refused change was written to the audit log");
           // 07.30 and 15.45 WITA are 23.30 and 07.45 UTC: stored as those instants, to the minute, on the lesson and both assessments
           const rj = await guru.kirim(`/mengajar/${d.kelas}`, { form: formDengan(hj, `data-jadwal="${d.la}"`, { mulai: `${hari(-2)}T07:30`, sampai: `${hari(9)}T15:45`, alasan: ALASAN }) as Record<string, string> });
           const harap = `${psql(`select (${lit(hari(-2) + " 07:30")}::timestamp at time zone 'Asia/Makassar')::text`)}|${psql(`select (${lit(hari(9) + " 15:45")}::timestamp at time zone 'Asia/Makassar')::text`)}`;
