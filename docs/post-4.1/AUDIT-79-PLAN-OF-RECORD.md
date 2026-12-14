@@ -3849,3 +3849,4 @@ Order: AR-E's existing closure gates first.
   - Bob's 21:55Z note («the KB PR opens after F1 and #83») was about merge timing under the strict up-to-date rule. It is not an acceptance link, and no unit's acceptance cites the KB.
 - **14 Dec 22:12Z — KB: CONFIDENTIALITY PASS at f91485d8.** Sharon checked the extra removals and searched the head: no removed detail remains. The PR may open, in a gap between unit merges, with no F/G/H dependency.
   - **Owner's call, not urgent:** the founder's name already appears elsewhere (A-product, E-security's safeguarding row, and a spec file name on main). Whether to anonymise fully is the owner's decision; it is not a confidentiality condition.
+- **14 Dec 22:15Z — Owner: the founder's name stays as it is.** There is no further anonymisation. The KB's role-only wording stands, and the existing mentions stay.
