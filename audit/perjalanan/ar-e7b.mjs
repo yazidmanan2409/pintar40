@@ -122,6 +122,7 @@ for (const lebar of LEBAR) {
       P.nyatakan(`E7B-${nama === "diterima" ? 1 : 2}-raise`, "the raise", !!lap.diajukan && !!lap.form && lap.form.form && lap.form.radios === 4 && lap.form.wajib && lap.form.catatan && !lap.form.catatan.wajib && lap.form.formulir_lain === 1 && lap.status === "OPEN" && lap.label_belum, { raise: lap });
     });
   }
+  for (const [nama, n] of [["diterima", 1], ["sendiri", 2]]) ITEMS[nama] ??= j.lama(`E7B-${n}`)?.data?.raise?.item;   // a resumed walk: the raised question of a carried step
   await j.langkah("E7B-3", "a head of ANOTHER department: own node yes, the first department's questions refused like a missing node", async ({ foto, data }) => {
     fotoFn = foto;
     await masukSebagai("ds.a.kaprodi2"); await tekanPasangan(W.pasangan);

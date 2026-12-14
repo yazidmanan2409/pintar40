@@ -17,7 +17,7 @@ import { gerbang, periksaMigrasi } from "./gerbang.mjs";
 import { tulisPaket } from "./paket.mjs";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -36,6 +36,12 @@ const SAMPAI = process.env.AUDIT_SAMPAI ?? null;
 // Only steps that sign in for themselves resume safely (a step that relies on the state an earlier step left must be named in the same run).
 const MULAI_DARI = process.env.AUDIT_MULAI_DARI ?? null;
 const LEWATI = new Set((process.env.AUDIT_LEWATI ?? "").split(",").map((x) => x.trim()).filter(Boolean));
+// Resume a STOPPED walk (F/G/H safeguard): AUDIT_LANJUT=1 keeps the width's folder, carries over every step already recorded SAMPAI (not re-walked, marked `lanjut`),
+// drops the assertion rows the stopped step had written (rows stamped after its start), and runs the stopped step and the ones after it. The verdict is
+// read from the same package as a full run's, so a resumed walk that ends clean is ACCEPTED exactly as a full one would be. Honest limits: run it for the stopped
+// width only (AUDIT_LEBAR=<width>) with the world as the stopped run left it (no reload); a step that stopped half-way through a data-changing act must be
+// walked afresh instead; a step that hands a value to a later one through a script variable reads it back with j.lama(id).
+const LANJUT = process.env.AUDIT_LANJUT === "1";
 const LALUAN_SAH = ["standar", "pembaca-layar", "jaringan-lambat", "gerak-dikurangi"];
 if (!LALUAN_SAH.includes(LALUAN)) throw new Error(`AUDIT_LALUAN must be one of ${LALUAN_SAH.join(", ")}`);
 const TINGGI = { 1280: 900, 390: 844, 320: 640 };
@@ -60,8 +66,31 @@ export function baca(sql) {
  */
 export async function jalan({ perjalanan, lebar, zona = "WIB", nama, label = [] }) {
   const out = join(process.env.AUDIT_OUT ?? "audit-out/perjalanan", perjalanan, `${LALUAN}-${BAHASA}-${lebar}`);
-  rmSync(out, { recursive: true, force: true });   // a walk's folder holds that walk only
-  mkdirSync(out, { recursive: true });
+  // a walk's folder holds that walk only, unless AUDIT_LANJUT=1 resumes a stopped one
+  let lama = null;   // the stopped run's record, when resuming
+  const dibawa = new Map();   // step id -> its earlier record (SAMPAI, before the first step that did not reach its end)
+  let nMulai = 0;
+  if (LANJUT && existsSync(join(out, "langkah.json"))) {
+    try {
+      lama = JSON.parse(readFileSync(join(out, "langkah.json"), "utf8"));
+      const iBerhenti = lama.langkah.findIndex((l) => l.hasil !== "SAMPAI");
+      const batas = iBerhenti < 0 ? lama.langkah.length : iBerhenti;
+      const t0 = iBerhenti < 0 ? null : lama.langkah[iBerhenti].t0 ?? null;
+      if (iBerhenti >= 0 && !t0) lama = null;   // an older record without its start time: walk afresh
+      else {
+        for (const l of lama.langkah.slice(0, batas)) dibawa.set(l.id, l);
+        const simpan = new Set(lama.langkah.slice(0, batas).flatMap((l) => l.layar ?? []));
+        for (const f of readdirSync(out)) {
+          if (f.endsWith(".png") || f.endsWith(".aria.yml")) { const dasar = f.replace(/\.(png|aria\.yml)$/, ""); if (!simpan.has(dasar)) rmSync(join(out, f), { force: true }); else nMulai = Math.max(nMulai, Number(dasar.slice(0, 2)) || 0); }
+          if (f.endsWith(".jsonl") && t0) {
+            const baris = readFileSync(join(out, f), "utf8").split("\n").filter(Boolean).filter((b) => { try { return !(JSON.parse(b).waktu > t0); } catch { return true; } });
+            writeFileSync(join(out, f), baris.length ? baris.join("\n") + "\n" : "");
+          }
+        }
+      }
+    } catch { lama = null; dibawa.clear(); }
+  }
+  if (!lama) { rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true }); }
   const browser = await chromium.launch();
   const ctx = await browser.newContext({
     viewport: { width: lebar, height: TINGGI[lebar] ?? 900 },
@@ -82,7 +111,7 @@ export async function jalan({ perjalanan, lebar, zona = "WIB", nama, label = [] 
   // today's guards, or OFFICIAL evidence in the dev/CI bootstrap tenant. Kept in langkah.json and in LABEL.txt.
   const catatan = { perjalanan, nama, lebar, zona, bahasa: BAHASA, laluan: LALUAN, label, mulai: new Date().toISOString(), langkah: [] };
   if (label.length) writeFileSync(join(out, "LABEL.txt"), label.join("\n") + "\n");
-  let n = 0;
+  let n = nMulai;
   let berhenti = null;
   let belumMulai = !!MULAI_DARI;   // AUDIT_MULAI_DARI: skipping until that step
   let cukup = false;   // AUDIT_SAMPAI=<step id>: a partial walk, ended after that step (a capture added to a journey)
@@ -133,7 +162,12 @@ export async function jalan({ perjalanan, lebar, zona = "WIB", nama, label = [] 
   };
 
   async function langkah(id, judul, fn) {
-    const rec = { id, judul, hasil: "SAMPAI", layar: [], amatan: [], data: {}, tab: 0 };
+    const rec = { id, judul, hasil: "SAMPAI", layar: [], amatan: [], data: {}, tab: 0, t0: new Date().toISOString() };
+    if (dibawa.has(id) && !berhenti) {   // AUDIT_LANJUT: this step reached its end in the stopped run; its record is carried, not re-walked
+      const e = { ...dibawa.get(id), lanjut: true }; e.amatan = [...(e.amatan ?? []), "carried over from the stopped run (AUDIT_LANJUT=1), not re-walked"];
+      catatan.langkah.push(e); catatan.lanjutan = `resumed: ${[...dibawa.keys()].length} step(s) carried over`;
+      console.log(`${"DIBAWA".padEnd(12)} ${perjalanan} ${lebar} ${id.padEnd(4)} ${judul}`); return e;
+    }
     if (berhenti) { rec.hasil = "TIDAK_DIJALAN"; rec.amatan.push(`the walk stopped at ${berhenti}`); catatan.langkah.push(rec); return rec; }
     if (belumMulai && id === MULAI_DARI) belumMulai = false;
     if (belumMulai || LEWATI.has(id)) { rec.hasil = "TIDAK_DIJALAN"; rec.amatan.push(`a resumed walk: ${belumMulai ? `AUDIT_MULAI_DARI=${MULAI_DARI}` : "AUDIT_LEWATI"} (not evidence)`); catatan.langkah.push(rec); catatan.sebagian = `resumed (AUDIT_MULAI_DARI / AUDIT_LEWATI): some steps were not walked`; return rec; }
@@ -165,7 +199,7 @@ export async function jalan({ perjalanan, lebar, zona = "WIB", nama, label = [] 
     await browser.close();
     return catatan;
   }
-  return { page, langkah, selesai, ...ctxJalan };
+  return { page, langkah, selesai, lama: (id) => dibawa.get(id) ?? null, ...ctxJalan };
 }
 
 /** The language toggle (ID/EN) by keyboard, when the walk is in EN. */
@@ -269,6 +303,7 @@ export async function masukEmail(j, orang, perangkat = "pribadi") {
  * audit/dunia/muat.sh (a reset and the whole world, through the loader's local-only guard), then the fixtures named.
  */
 export function muatUlang(...fiksasi) {
+  if (LANJUT) { console.log("AUDIT_LANJUT=1: the world is not reloaded (a resumed walk continues in the state the stopped one left)"); return; }
   const muat = join(AKAR, "audit", "dunia", "muat.sh");
   const jalankan = (args) => {
     try { execFileSync(muat, args, { stdio: "pipe", encoding: "utf8" }); }

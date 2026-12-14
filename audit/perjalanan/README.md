@@ -47,3 +47,15 @@ its screens, and on its line in `RINGKASAN.txt` (Bob, 24 Nov):
 `AUDIT_MULAI_DARI=<step id>` skips every step before that one; `AUDIT_LEWATI=<id,id,...>` skips the named steps. A skipped step is recorded
 TIDAK_DIJALAN, which the package counts as stopped, so a resumed run is always VOID: it cannot be taken for an ACCEPTED walk. Use it with
 `AUDIT_<WALK>_TANPA_MUAT=1` (the world already loaded) and only for steps that sign in for themselves.
+
+## Resuming a STOPPED walk, with a verdict (F/G/H safeguard)
+
+`AUDIT_LANJUT=1` (with `AUDIT_LEBAR=<the stopped width>`, the same `AUDIT_OUT`, the world left as the stopped run left it: it is NOT reloaded) keeps the
+width's folder, carries over every step already recorded SAMPAI (marked `lanjut`, printed `DIBAWA`, not re-walked), drops the assertion rows the stopped
+step had written (rows stamped after its start), and walks the stopped step and the steps after it. The package reads the merged record exactly as it reads a
+full run's, so a resumed run that ends clean is ACCEPTED and one that does not is VOID/FAILED, by the same rules. A script reads a carried step's values with
+`j.lama(stepId)?.data` (`ar-e7b.mjs` does, for the raised question). Limits: a step that stopped half-way through a data-changing act is walked afresh
+instead (reload the world, full run); the later widths run as ordinary full runs; a record from before this feature (no step start time) is not resumed.
+
+Proof (`lanjut-bukti.mjs`, no product, five steps on `data:` pages): full run → ACCEPTED, 5 steps, 10 assertions S1-a…S5-b; the same run with step 3 stopped →
+VOID (3 steps stopped); `AUDIT_LANJUT=1` → S1, S2 carried, S3–S5 walked → ACCEPTED, 5 steps, the same 10 assertions in the same order. Same verdict, same record.
