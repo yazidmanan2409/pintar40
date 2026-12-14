@@ -3641,3 +3641,7 @@ Order: AR-E's existing closure gates first.
   - Local T-md5 equals staging.
   - Carry-forward: a sitting with responses in Kelas A in bob43's world, when that file is next touched.
   - **F/G/H: 1 of 12 units done.**
+- **14 Dec 14:30Z — Daisy ACCEPTED {jam_zona}:**
+  - One token in config.pemeliharaan.perpanjang.sekarang (ID and EN), filled by jamPm(…).
+  - The rendered sentence stays byte-identical; the no-break space moves inside the filled value.
+  - Listed as a token-only change beside the 29. No other key is touched.
