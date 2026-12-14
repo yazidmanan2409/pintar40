@@ -233,12 +233,12 @@ end $f$`;
  * decimal and hexadecimal forms. A function whose arguments it cannot supply is LISTED, with the argument, never silently skipped.
  */
 const SEED_D = `
-create function pg_temp.rand_seed_d(p_kanari bigint, p_siapa jsonb) returns jsonb language plpgsql as $f$
+create function pg_temp.rand_seed_d(p_kanari bigint, p_siapa jsonb, p_rs text) returns jsonb language plpgsql as $f$
 declare
   f record; w jsonb; i int; v_n int; v_nama text; v_tipe oid; v_mode text; v_argn int; v_pakai text[]; v_hilang text[]; v_pos int;
   v_id text; v_sql text; v_res text; v_dec text := p_kanari::text; v_hex text := to_hex(p_kanari);
   v_bocor jsonb := '[]'::jsonb; v_tak jsonb := '[]'::jsonb; v_fn int := 0; v_panggil int := 0; v_in int; v_def int;
-  v_rs text := current_setting('c1.rs'); v_pi text; v_item text;
+  v_rs text := p_rs; v_pi text; v_item text;
 begin
   select x.id, x.item_id into v_pi, v_item from public.presented_items x where x.session_id = v_rs::uuid order by x.position limit 1;
   for f in select p.oid, p.proname, p.proargnames, p.proargmodes, p.proallargtypes, p.proargtypes, p.pronargs, p.pronargdefaults, pg_get_function_identity_arguments(p.oid) ia
@@ -341,12 +341,40 @@ begin
   return v;
 end $f$`;
 
+
+/** the draw restated from the spec the engine's comment gives (the mix by band, then the rest, each by seeded_index(seed, 'item', question)), compared with what was drawn */
+const TARIKAN = `
+create function pg_temp.rand_tarikan(p_s uuid, p_seed bigint) returns boolean language plpgsql as $f$
+declare v_s public.assessment_sessions; v_d public.assessment_definitions; v_chosen uuid[] := '{}'; v_got int; v_band text; v_want int; r record; v_groups uuid[] := '{}';
+begin
+  select * into v_s from public.assessment_sessions where id = p_s;
+  select * into v_d from public.assessment_definitions where id = v_s.assessment_definition_id;
+  create temp table rand_pool on commit drop as
+    select c.item_id, i.parallel_group, public.difficulty_band(i.predicted_difficulty) as band, public.seeded_index(p_seed, 'item', c.item_id::text) as ord
+      from public.drawable_items_for_definition(v_s.assessment_definition_id, v_s.person_id, v_s.cohort_node_id, v_s.learning_assignment_id) c join public.items i on i.id = c.item_id;
+  for v_band, v_want in select key, value::integer from jsonb_each_text(coalesce(v_d.difficulty_mix, '{}'::jsonb)) order by key collate "C" loop
+    v_got := 0;
+    for r in select * from rand_pool p where p.band = v_band order by p.ord loop
+      exit when v_got >= v_want;
+      continue when r.item_id = any (v_chosen) or (r.parallel_group is not null and r.parallel_group = any (v_groups));
+      v_chosen := v_chosen || r.item_id; if r.parallel_group is not null then v_groups := v_groups || r.parallel_group; end if; v_got := v_got + 1;
+    end loop;
+  end loop;
+  for r in select * from rand_pool p order by p.ord loop
+    exit when coalesce(array_length(v_chosen, 1), 0) >= v_d.item_count;
+    continue when r.item_id = any (v_chosen) or (r.parallel_group is not null and r.parallel_group = any (v_groups));
+    v_chosen := v_chosen || r.item_id; if r.parallel_group is not null then v_groups := v_groups || r.parallel_group; end if;
+  end loop;
+  drop table rand_pool;
+  return (select array_agg(x order by x) from unnest(v_chosen) x) is not distinct from (select array_agg(y.item_id order by y.item_id) from public.presented_items y where y.session_id = p_s);
+end $f$`;
+
 /** The world: the paper, its release, the class's assignment, two learners, the first one's sitting started (c1.rs). */
 function dunia(tambah: string[] = [], sebelum: string[] = []): string[] {
   return [
     `perform selftest.as_owner();`,
     `execute ${q(PAKET)};`, `execute ${q(MULAI)};`, `execute ${q(POS)};`,
-    `execute ${q(COBA)};`, `execute ${q(JAWAB)};`, `execute ${q(URUTAN)};`, `execute ${q(OPSI)};`, `execute ${q(PANGGIL)};`, `execute ${q(SEED_A)};`, `execute ${q(SEED_B)};`, `execute ${q(SEED_C)};`, `execute ${q(SEED_D)};`,
+    `execute ${q(COBA)};`, `execute ${q(TARIKAN)};`, `execute ${q(JAWAB)};`, `execute ${q(URUTAN)};`, `execute ${q(OPSI)};`, `execute ${q(PANGGIL)};`, `execute ${q(SEED_A)};`, `execute ${q(SEED_B)};`, `execute ${q(SEED_C)};`, `execute ${q(SEED_D)};`,
     `declare r record; begin
        select * into r from selftest.f13_release(current_setting('c1.inst')::uuid, pg_temp.rand_paket('RAND ' || current_setting('c1.tag'), ${BANYAK_TUNGGAL}, ${BANYAK_GANDA}, ${BANYAK_OPSI}));
        perform selftest.pass_mark(current_setting('c1.inst')::uuid, r.course);
@@ -434,15 +462,19 @@ const ORANG_SEED = [
      select * into r from selftest.wp6_pd(current_setting('c1.inst')::uuid, (select o.id from public.org_nodes o where o.institution_id = current_setting('c1.inst')::uuid and o.kind = 'FACULTY' order by o.created_at limit 1),
                                           current_setting('c1.p_pdpeserta')::uuid, current_setting('c1.u_admin')::uuid);
      perform set_config('c1.pdnode', r.node::text, true);
+     perform set_config('c1.rs_pd', selftest.wp6_pd_session(current_setting('c1.rs')::uuid, current_setting('c1.p_pdpeserta')::uuid, r.enrolment, r.release)::text, true);
    end;`,
   `perform pg_temp.c1_orang('pdkepala', 'HEAD_OF_DEPARTMENT', current_setting('c1.pdnode')::uuid);`,
 ];
 const PROBE_SEED = [
-  paksa(`update public.assessment_sessions set shuffle_seed = ${KANARI} where id = ${SESI}`),
+  paksa(`update public.assessment_sessions set shuffle_seed = ${KANARI} where id in (${SESI}, current_setting('c1.rs_pd')::uuid)`),
   langkah("sa", null, `select pg_temp.rand_seed_a()::text`),
   langkah("sb", null, `select pg_temp.rand_seed_b(${SESI}, ${SIAPA})::text`),
   langkah("sc", null, `select pg_temp.rand_seed_c()::text`),
-  langkah("sd", null, `select pg_temp.rand_seed_d(${KANARI}, ${SIAPA})::text`),
+  langkah("sd", null, `select pg_temp.rand_seed_d(${KANARI}, ${SIAPA}, current_setting('c1.rs'))::text`),
+  langkah("sd_pd", null, `select pg_temp.rand_seed_d(${KANARI}, ${SIAPA}, current_setting('c1.rs_pd'))::text`),
+  langkah("sb_pd", null, `select pg_temp.rand_seed_b(current_setting('c1.rs_pd')::uuid, ${SIAPA})::text`),
+  langkah("sb_pd_baris", null, `select string_agg(w.nama || '=' || pg_temp.rand_panggil(w.uid::uuid, w.nama = 'anon', format('select count(*)::text from public.assessment_sessions where id = %L', current_setting('c1.rs_pd'))), ' ; ') from jsonb_to_recordset(${SIAPA}) as w(nama text, uid text)`),
 ];
 const PLANT_SEED: Array<{ nama: string; ubah: string[]; merah: Array<"a" | "b" | "c" | "d"> }> = [
   { nama: "P-SEED-1 the seed column is granted to authenticated (the owner's plant)", merah: ["a", "b"],
@@ -478,9 +510,14 @@ function periksaSeed(c: Checks, m: Record<string, string> | null, siapa: string)
   if (cc.utuh.length) C.push(`executable functions serialise a bare row beside the sitting table and are not named with a reason: ${cc.utuh.join(", ")}`);
   if (cc.dalam_ada !== 4) C.push(`${cc.dalam_ada} of the four internal functions found by name, expected 4`);
   if (cc.dalam.length) C.push(`internal functions an app role can execute: ${cc.dalam.join(", ")}`);
+  const bpd = json(m?.sb_pd), dpd = json(m?.sd_pd);
+  if (!bpd || !dpd) { c.expect(false, `${siapa}: the professional-learning probes returned nothing readable`); return null; }
+  if (!/(^|; )sys=ok:1(\s|;|$)/.test(String(m?.sb_pd_baris).replace(/^ok:/, ""))) B.push(`the platform administrator does not read the professional-learning sitting's row (${String(m?.sb_pd_baris).slice(0, 80)}), so the proof of «the row without the seed» would show nothing`);
+  for (const x of bpd as Array<{ nama: string; kolom: string; semua: string }>) if (!String(x.kolom).startsWith("42501:") || mengandung(String(x.kolom))) B.push(`a professional-learning sitting, ${SIAPA_LABEL[x.nama]}: the column was not refused with 42501 (${String(x.kolom).slice(0, 60)})`);
+  for (const x of dpd.bocor as Array<{ fungsi: string; siapa: string; di: string }>) D.push(`${x.fungsi} leaks a professional-learning sitting's seed to ${SIAPA_LABEL[x.siapa] ?? x.siapa} in ${x.di}`);
   for (const x of d.bocor as Array<{ fungsi: string; siapa: string; di: string }>) D.push(`${x.fungsi} leaks the seed to ${SIAPA_LABEL[x.siapa] ?? x.siapa} in ${x.di}`);
   if (d.fungsi < 60) D.push(`only ${d.fungsi} functions were exercised; the set was 83 when this proof was written and may grow, never shrink below 60 unnoticed`);
-  return { a: A, b: B, c: C, d: D, info: `${d.fungsi} functions exercised (${d.panggilan} calls as ${SIAPA_NAMA.length + 1} identities), ${d.tak.length} listed as not callable, ${cc.n} functions executable by an app role checked by the catalog rule` };
+  return { a: A, b: B, c: C, d: D, info: `the platform administrator reads the professional-learning sitting's row (${String(m?.sb_pd_baris).replace(/^ok:/, "").match(/sys=ok:(\d)/)?.[1] ?? "?"} row) and no seed; ${d.fungsi} functions exercised (${d.panggilan} calls as ${SIAPA_NAMA.length + 1} identities), ${d.tak.length} listed as not callable, ${cc.n} functions executable by an app role checked by the catalog rule` };
 }
 
 
@@ -491,7 +528,8 @@ const BUTIR = "11111111-1111-4111-8111-111111111111";
 /**
  * THE GOLDEN VECTOR. The option order is only as stable as seeded_index's hash: a server upgrade that changed it would silently reshuffle every open
  * sitting. These literals were produced once from the function on PostgreSQL 17.6 and reviewed before they were committed. «This order is part of what
- * a learner was shown; a change here is a decision, not a side effect.»
+ * a learner was shown; a change here is a decision, not a side effect.» The hash is hashtextextended, which PostgreSQL does NOT guarantee across
+ * major versions or platforms: the pin, run again on the target before any major upgrade (the readiness register's gate), is the guard.
  */
 const EMAS = {
   pilihan: { A: "-1127190832481836327", B: "-7201562534959402802", C: "762956107570687639", D: "-4658312624884698220", E: "3237381039622537689" },
@@ -508,6 +546,34 @@ const PROBE_EMAS = [
   langkah("e_tarikan", null, `select public.seeded_index(${BIBIT}::bigint, 'item', '${BUTIR}')::text`),
   langkah("e_urutan", null, `select string_agg(d.label, ',' order by d.display_position) from public.option_display_order(${SESI}, '${BUTIR}'::uuid) d`),
 ];
+
+
+/** the other two salts are used when a sitting is ASSEMBLED, so their effect is read by assembling a sitting again under the pinned seed: the paper's order, and which questions are drawn */
+const PROBE_RAKIT = [
+  `declare r record; begin
+     perform selftest.as_user_uid(${G("u_guru")});
+     select * into r from public.launch_quick_assessment(${G("kelas")}, (select m.id from public.modules m where m.course_id = ${G("rp")} limit 1), 5, 15);
+     perform selftest.as_owner();
+     perform selftest.as_user_uid(${G("u_m2")});
+     perform set_config('c1.rsq', public.start_learning_session(r.assessment_assignment_id)::text, true);
+     perform selftest.as_owner();
+   end;`,
+  paksa(`update public.assessment_sessions set shuffle_seed = ${BIBIT} where id in (${SESI}, ${G("rsq")})`),
+  paksa(`delete from public.presented_items where session_id in (${SESI}, ${G("rsq")})`),
+  `perform public.assemble_session(${SESI}); perform public.assemble_session(${G("rsq")});`,
+  // the paper's order is the order of seeded_index(seed, 'paper', question)
+  langkah("r_kertas", null, `select ((select string_agg(x.item_id::text, ',' order by x.position) from public.presented_items x where x.session_id = ${SESI})
+      = (select string_agg(x.item_id::text, ',' order by public.seeded_index(${BIBIT}::bigint, 'paper', x.item_id::text), x.item_id::text) from public.presented_items x where x.session_id = ${SESI}))::text`),
+  // the draw: the questions drawn are those the engine's rule picks by seeded_index(seed, 'item', question), for the quick test (a pool larger than the paper) and for the post-test
+  langkah("r_tarikan", null, `select pg_temp.rand_tarikan(${G("rsq")}, ${BIBIT}::bigint)::text`),
+  langkah("r_tarikan2", null, `select pg_temp.rand_tarikan(${SESI}, ${BIBIT}::bigint)::text`),
+];
+function periksaRakit(m: Record<string, string>): string[] {
+  const salah: string[] = [];
+  if (m.r_kertas !== "ok:true") salah.push(`the order of an assembled paper is not the order of seeded_index(seed, 'paper', question): ${m.r_kertas}`);
+  if (m.r_tarikan !== "ok:true" || m.r_tarikan2 !== "ok:true") salah.push(`the questions drawn are not those the rule picks by seeded_index(seed, 'item', question): ${m.r_tarikan} / ${m.r_tarikan2}`);
+  return salah;
+}
 
 const KERTAS = (k: string) => langkah(k, "m1", `select (select jsonb_agg(jsonb_build_object('pi', t.presented_item_id, 'q', t.posisi, 'opsi', t.muatan -> 'opsi') order by t.posisi) from public.session_paper(${SESI}) t)::text`);
 /** the sitting read as the learner (her paper) and as the owner (the labels), with time and a second sign-in between, and under the three policies */
@@ -846,12 +912,20 @@ export const randTests: SelfTest[] = [
     requires: ["db"],
     run: async ({ repoRoot }) => {
       const c = new Checks();
-      const m = lari(c, repoRoot, "emas", () => dunia(PROBE_EMAS));
-      if (m) for (const x of periksaEmas(m)) c.expect(false, x);
-      // the plant: one character of the salt joiner inside seeded_index; the vector must go red
-      const mp = lari(c, repoRoot, "emas:tanam", () => dunia([tanam("public.seeded_index(bigint,text,text)", "p_salt || '|' || p_key", "p_salt || '!' || p_key"), ...PROBE_EMAS]));
-      if (mp) c.expect(periksaEmas(mp).length > 0, "PLANT_MISSED: changing the salt joiner of seeded_index did not turn the golden vector red");
-      return c.verdict(`seeded_index is pinned for ${Object.keys(EMAS.pilihan).length} option ranks, the paper salt and the draw salt on a fixed seed and question, and option_display_order for that question is ${EMAS.urutan}; the plant (one character of the salt) turns it red`);
+      const m = lari(c, repoRoot, "emas", () => dunia([...PROBE_EMAS, ...PROBE_RAKIT]));
+      if (m) for (const x of [...periksaEmas(m), ...periksaRakit(m)]) c.expect(false, x);
+      // each salt has its own plant: one character of it changed turns ITS vector red
+      const plants: Array<{ nama: string; fn: string; dari: string; jadi: string; cek: (m: Record<string, string>) => string[] }> = [
+        { nama: "the joiner of seeded_index", fn: "public.seeded_index(bigint,text,text)", dari: "p_salt || '|' || p_key", jadi: "p_salt || '!' || p_key", cek: periksaEmas },
+        { nama: "the option salt (the question)", fn: OPTION_FN, dari: "public.seeded_index(s.shuffle_seed, p_item::text, o.label)", jadi: "public.seeded_index(s.shuffle_seed, p_item::text || 'x', o.label)", cek: periksaEmas },
+        { nama: "the paper salt", fn: "public.assemble_session(uuid)", dari: "'paper'", jadi: "'papez'", cek: periksaRakit },
+        { nama: "the draw salt", fn: "public.assemble_session(uuid)", dari: "seeded_index(v_seed, 'item'", jadi: "seeded_index(v_seed, 'itex'", cek: periksaRakit },
+      ];
+      for (const x of plants) {
+        const mp = lari(c, repoRoot, `emas:${x.nama}`, () => dunia([tanam(x.fn, x.dari, x.jadi), ...PROBE_EMAS, ...PROBE_RAKIT]));
+        if (mp) c.expect(x.cek(mp).length > 0, `PLANT_MISSED: changing ${x.nama} did not turn its vector red`);
+      }
+      return c.verdict(`seeded_index is pinned (PostgreSQL 17.6) for ${Object.keys(EMAS.pilihan).length} option ranks, the paper salt and the draw salt on a fixed seed and question; option_display_order for that question is ${EMAS.urutan}; an assembled paper follows the paper salt and the questions drawn follow the draw salt; four plants, one per salt and one for the joiner, each turn their vector red`);
     },
   },
   {
