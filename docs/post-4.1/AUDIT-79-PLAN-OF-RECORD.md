@@ -3512,3 +3512,17 @@ Order: AR-E's existing closure gates first.
 - **«Two full runs» CONFIRMED** as S2 local full plus S3 CI full, on the same frozen commit, with the tree hash quoted. A test that differs between the two runs is a defect, never a re-run. The journeys run is its own gate. Any commit after review means both runs again.
 - **RAND-POS and RAND-SEED** confirmed in principle.
 - **P1 is now open.** Both gates are in. Second Eye builds it under the acceptance sequence and Sharon's P1 conditions. W1 still waits for the call-site review, which is next.
+
+### 14 Dec 09:58Z — Sharon: W1 call-site method ACCEPTED with nine conditions (W1-CALLSITE-REVIEW-b2945068.md); all three gates in
+
+- **Her conditions:**
+  1. A sink column in the site table, with an injection test for every non-JSX sink. No markup is built from strings.
+  2. A script lists every changed hunk outside the converted sites. Zero is expected, and she reviews each one.
+  3. Repeated keys, null-able values and the six L2 mismatches are decided before conversion. Nothing prints «undefined» or a bare placeholder.
+  4. L3 uses synthetic fixtures only. Sign-in, activation, recovery, certificate, verification and refusal-mapper sites may not be left unexercised.
+  5. She individually reviews the hand-converted sites in those files.
+  6. A run-time-pattern rule R6, or a branded sentence type, with R1–R5 kept as a belt.
+  7. G2a is enforced on a pinned positive list that each unit extends. It never merges as a failing test.
+  8. galat-kontrak.ts is converted and checked alone and first.
+  9. FINAL per her evidence rules, with G1 and G2b in separate commits.
+- **All three of Sharon's gates are now in.** P1 is open. W1 follows P1's merge, in order. W1 preparation may run ahead.
