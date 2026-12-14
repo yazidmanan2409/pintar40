@@ -36,6 +36,7 @@ import { belumDisimpan, sameAnswer, soalAwal, type Answer, type Entry } from "@/
 import { ALAMAT_PERIKSA, dijawabDiHalaman, jedaAwal, jedaBantuan, periksaSaatLuring } from "@/lib/bantuan-terjadwal";
 import AlasanNonaktif from "@/components/AlasanNonaktif";
 import { KUNCI_AKHIR_PEMAIN, akhirDariGalat, akhirDariKeadaan, kalimatSisaJadwal, kunciLewat, perluSisaLima, selisihJam, type AkhirPemain, type PengerjaanSaya } from "@/lib/pengerjaan-kontrak";
+import { isi } from "@/lib/isi";
 
 export type ItemPlayerProps = {
   sessionId: string;
@@ -672,7 +673,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
       <section className="pin-pending" role="status" data-dilanjutkan-lain="">
         <h2>{kata("pengerjaan.pulih.lain_judul")}</h2>
         <p>{kata("pengerjaan.galat.sitting_not_controller")}</p>
-        {pending > 0 ? <p data-belum-tersimpan={pending}>{kata("pengerjaan.pulih.belum_tersimpan").replace("{n}", format.number(pending, props.locale))}</p> : null}
+        {pending > 0 ? <p data-belum-tersimpan={pending}>{isi(kata("pengerjaan.pulih.belum_tersimpan"), { n: format.number(pending, props.locale) })}</p> : null}
         <div className="pin-actions"><Link className="pin-btn" href="/belajar" data-lain-kembali="">{kata("tolak.kembali")}</Link></div>
       </section>
     );
@@ -883,7 +884,7 @@ export default function ItemPlayer(props: ItemPlayerProps) {
 
       {/* ------------------------------------------------------ move / finish */}
       {/* A1: time the teacher added is said without taking focus; the sitting goes on */}
-      {tambahan && !diakhiri ? <p className="pin-meta" role="status" data-waktu-ditambah={tambahan}>{kata("sync.waktu_ditambah").replace("{n}", format.number(tambahan, props.locale))}</p> : null}
+      {tambahan && !diakhiri ? <p className="pin-meta" role="status" data-waktu-ditambah={tambahan}>{isi(kata("sync.waktu_ditambah"), { n: format.number(tambahan, props.locale) })}</p> : null}
       {(notice || closed) && (
         <p className="pin-pending" role="status" ref={pemberitahuan} tabIndex={diakhiri ? -1 : undefined} data-diakhiri={diakhiri ? "" : undefined} data-akhir={akhir ?? undefined}>
           {kata(closed && !akhir ? "sync.sesi_ditutup" : (notice as HleEvent))}
