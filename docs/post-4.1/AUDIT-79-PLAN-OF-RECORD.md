@@ -3462,3 +3462,4 @@ Order: AR-E's existing closure gates first.
   - Second Eye adds both to the proofs plan.
 - **Order:** P1 → W1 → F1 → H1 → K1 → M1 → S1 → S2a → S2b → S3a → S3b → S4. No unit opens before Sharon's review for that unit. Production remains the owner's.
 - **Knowledge base:** Pete continues independently. The operating procedures stay marked as proposals until verified and authorised.
+- **Sequencing (owner, 14 Dec):** Sharon's verification-method review gates every unit. P1 opens only when both its own privacy review and the verification review are in. W1 additionally needs the call-site review. The knowledge base continues independently.
