@@ -3334,3 +3334,10 @@ Owner decision, in substance:
 - Measures: fewer repeated preflights, fewer infrastructure interruptions, less rework, shorter acceptance cycles, lower usage.
 - Process lesson recorded now: diagnose a repeated failure before retrying; a retry spent on a persistent fault buys nothing.
 - During 4.1: only the bounded CI gate repair. No broader infrastructure work.
+
+### 14 Dec 03:20Z — CI gate repair merged; E7b paging defect found and fixed
+
+- PR #80 (proof-reuse gate repair) merged 02:34Z, sha-pinned to a1666249 after Sharon FINAL: PR ci 49193144969 success 19/19, CI-W04 PASS, selftest 1769/0 (+1). Main def837d3 (parents e16a29c8, a1666249); main ci 49199273853 success 19/19 at 03:19Z. The repaired gate ran from the PR's own merge ref; no bootstrap was needed.
+- E7b evidence on 9197d2b2: journeys 49189792942 success (RELEASE_SHA confirmed); Daisy words and screens PASS; Z-UX ACCEPTED. Not used for acceptance: the head will change.
+- Daisy's ordering observation exposed a real defect: the page cursor included report state, so a first report between page loads could make a page walk skip a question. E7B-D07 written first, red on 9197d2b2. Fix: pages keyed by question id alone; a reported question is first within its own page. Sharon content MET; Z-UX accepted the trade-off and will re-walk the new head.
+- New E7b head 2cef414a (merge of main def837d3 onto the fix): 5 of the 15 E7b files changed (migration page key, cursor checks, tests); the other 10 byte-identical to 9197d2b2. Push after the builder's full preflight passes. Then ci, journeys once, Daisy confirmation, Z-UX re-walk, Sharon FINAL, staging before/after, sha-pinned merge.
