@@ -3883,3 +3883,12 @@ Order: AR-E's existing closure gates first.
   - **Sharon:** reviews H1 step 0 when it arrives. Ahead of that, pre-reviews M1 (records only: which files in the 13-file exclusion class it may touch, what each refusal and reset line must keep, and the red-first checks), and answers whether K1's Tingkat needs a new read.
   - **Daisy:** the K1 words addendum (G5 «kamu» with its guard, «gurumu»), plus a whole-table baseline taken on 5576e3e6. After that, a draft M1 addendum that flags only, with no new wording for refusals.
   - **Z-UX:** the H1 before-walk on 5576e3e6, then the K1 before-walk.
+- **14 Dec 23:51Z — H1 step 0 OUT.** Second Eye: ar79/h1-records 83e5ee30, cut from main 5576e3e6 (records only).
+  - **Contents:** scripts/h1/pill-sites.mjs and docs/post-4.1/h1/H1-STEP0-MAP.md. The map covers 23 AR-H findings in 8 commits, each with a red-first check.
+  - **Measure first.** H1-0 measures on main at 320/390/1280; a finding that does not reproduce gets no code. K-3 and K-4 look partly met already, by reading.
+  - **H2:** 54 pill sites; all 43 elements carry text. The CSS is gathered into one block, with computed styles identical before and after.
+  - The layout.tsx MASIH_ADA entry (count 2) is removed in the last commit.
+  - **Recipients:** Sharon (review), Z-UX (walk plan), and Daisy, since 3 commits may change words.
+  - F1 leftovers: none; every worktree is clean and pushed.
+- **23:52Z — The no-store helper.** Second Eye asked which file it is. Bob's answer: it is `jawab` in src/app/api/aktifkan/_jawab.ts, the L-142/BOB-26 helper, which other routes import as `jawabRahasia`. Guarding all four cache-header files (src/proxy.ts, _jawab.ts, masuk/kartu/route.ts, mulai/route.ts) as a red-first file-list check is stricter than the rule, and correct. Sharon's ruling prevails.
+- **23:53Z — CI.** Main run 49417829408 on 5576e3e6 and KB #85 run 49419684706 on e4128902 both stand at 17 jobs passed and 1 running.
