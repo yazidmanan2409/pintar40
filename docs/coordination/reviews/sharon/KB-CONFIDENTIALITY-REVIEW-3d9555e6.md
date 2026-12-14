@@ -14,3 +14,7 @@ Email addresses; tokens and keys (JWT prefix, key names, secret assignments); se
 
 ## Verdict
 CONFIDENTIALITY: PASS once 1 and 2 are done (or the owner decides otherwise in writing for 1); 3 and 4 are one-line checks. No finding is a secret, a credential or personal data.
+
+## Re-read at head f91485d8 (Pete's edits; KB only) · CONFIDENTIALITY: PASS
+The edits I asked for are in: the production watch, backup and restore aggregation is now a pointer to the readiness register with the attacker-relevant detail left to KB-A; the E-security line states the principle without naming the roles that hold access; the person's title in GAPS, 00 and I is now «the educational adviser». The two extra removals (GAPS' operating row; one cross-reference in PROPOSALS-OPERATIONS) read as intended and re-create no aggregation. A search of the head for the removed details (the recovery verdict, the not-monitored statement, the watch's exact checks, backup states) finds none. No new secret, identifier or personal data.
+Note, not a condition: the founder's name still appears in A-product.md (the founder's message, verbatim), in E-security's safeguarding row and in the name of a product spec file already on main, so the partial anonymisation is not needed for confidentiality; whether to make it complete is the owner's.
