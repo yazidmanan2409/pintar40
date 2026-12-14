@@ -31,7 +31,9 @@ for (const [file, sites] of [...byFile].sort()) {
   const text = fs.readFileSync(abs, "utf8");
   const sf = ts.createSourceFile(abs, text, ts.ScriptTarget.Latest, true, file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   let bound = false;
+  const hasOurImport = sf.statements.some((st) => ts.isImportDeclaration(st) && st.moduleSpecifier.getText().slice(1, -1) === "@/lib/isi");
   const scan = (n) => {
+    if (ts.isImportSpecifier(n) && n.name.text === "isi" && n.parent.parent.parent.moduleSpecifier.getText().slice(1, -1) === "@/lib/isi") return;
     if ((ts.isVariableDeclaration(n) || ts.isFunctionDeclaration(n) || ts.isParameter(n) || ts.isImportSpecifier(n) || ts.isBindingElement(n)) && n.name && ts.isIdentifier(n.name) && n.name.text === "isi") bound = true;
     ts.forEachChild(n, scan);
   };
@@ -98,7 +100,7 @@ for (const [file, sites] of [...byFile].sort()) {
   // the import goes after the last import (its end is before every edit unless an edit is inside the import list, which it is not)
   const shifted = applied.filter((e) => e.to <= insertAt).reduce((n2, e) => n2 + (e.out.length - (e.to - e.from)), 0);
   const at = insertAt + shifted;
-  outText = outText.slice(0, at) + `\nimport { isi } from "@/lib/isi";` + outText.slice(at);
+  if (!hasOurImport) outText = outText.slice(0, at) + `\nimport { isi } from "@/lib/isi";` + outText.slice(at);
   void delta;
   if (write) fs.writeFileSync(abs, outText);
 }

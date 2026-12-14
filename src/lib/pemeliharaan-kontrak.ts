@@ -11,6 +11,7 @@
  */
 
 import { bagianJakarta, geserZona, jam, kataZona, tanggal } from "./tanggal";
+import { isi } from "@/lib/isi";
 
 export const HALAMAN_PEMELIHARAAN = "/pemeliharaan";
 
@@ -65,7 +66,7 @@ export function kodeAlasan(v: unknown): KodeAlasan | null {
 export function barisAlasan(j: Pick<JendelaSaya, "alasanKode" | "alasan">, s: (k: "pemeliharaan.alasan.baris" | `pemeliharaan.alasan.${KodeAlasan}`) => string): string | null {
   const k = kunciAlasan(j.alasanKode ?? null);
   const teksAlasan = k ? s(k) : j.alasan ?? null;
-  return teksAlasan ? s("pemeliharaan.alasan.baris").replace("{alasan}", teksAlasan) : null;
+  return teksAlasan ? isi(s("pemeliharaan.alasan.baris"), { alasan: teksAlasan }) : null;
 }
 /** The copy key of a coded reason, or null for free text (an old row's, or LAINNYA's own words). */
 export function kunciAlasan(kode: KodeAlasan | null | undefined): `pemeliharaan.alasan.${KodeAlasan}` | null {

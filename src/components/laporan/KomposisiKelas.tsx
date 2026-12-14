@@ -6,6 +6,7 @@ import { kunciMuncul } from "@/components/bukti/muncul";
 import NilaiLaporan from "@/components/bukti/NilaiLaporan";
 import { daftarKata, JudulBagian } from "@/components/laporan/tata";
 import { angkaBoleh, banyakTes } from "@/lib/kisi-sel";
+import { isi } from "@/lib/isi";
 
 /**
  * CONTOH LAPORAN 2-guru / 2b (Daisy, «DESIGN DIRECTION APPROVED», 7 Nov): THE CLASS REPORT AS ONE COMPOSITION.
@@ -183,7 +184,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
     ? " " + s(topikTertahan === 1 ? "laporan.komposisi.topik_tertahan.satu" : "laporan.komposisi.topik_tertahan.banyak").replace("{k}", format.number(topikTertahan, locale))
     : "";
   if (baris.length > 0 && berangka.length === 0) {
-    kalimat = s("laporan.komposisi.topik_tertahan_semua").replace("{k}", format.number(topikTertahan, locale));
+    kalimat = isi(s("laporan.komposisi.topik_tertahan_semua"), { k: format.number(topikTertahan, locale) });
   } else if (baris.length > 0) {
     if (target !== null && bawah.length > 0) {
       kalimat = s(`laporan.komposisi.topik_di_bawah${sebagian}`).replace("{n}", format.number(bawah.length, locale))
@@ -201,19 +202,25 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
         .replace("{m}", format.number(berangka.length, locale));
     } else {
       const rendah = [...berangka].sort((a, b) => Number(a.mean_score) - Number(b.mean_score))[0];
-      if (rendah) kalimat = s("laporan.komposisi.topik_terendah").replace("{nama}", namaTopik(rendah));
+      if (rendah) kalimat = isi(s("laporan.komposisi.topik_terendah"), { nama: namaTopik(rendah) });
     }
     if (kalimat) kalimat += ekor;
   }
   const sub: Array<{ teks: string; entri?: string }> = [];
   if (dinilai > 0) {
-    sub.push({ teks: s("laporan.komposisi.pita_ringkas").replace("{baik}", format.number(hitung("mantap") + hitung("berkembang"), locale))
-      .replace("{n}", format.number(dinilai, locale)).replace("{kurang}", format.number(hitung("penguatan"), locale))
-      .replace("{mantap}", s("kesiapan.siap_sertifikasi")).replace("{berkembang}", s("kesiapan.perlu_review")) });
+    sub.push({ teks: isi(s("laporan.komposisi.pita_ringkas"), {
+      baik: format.number(hitung("mantap") + hitung("berkembang"), locale),
+      n: format.number(dinilai, locale),
+      kurang: format.number(hitung("penguatan"), locale),
+      mantap: s("kesiapan.siap_sertifikasi"),
+      berkembang: s("kesiapan.perlu_review"),
+    }) });
   }
   if (dalamKalimat && paham) {
-    sub.push({ teks: s("laporan.komposisi.rata_rata").replace("{label}", labelMetrik(paham, untuk, locale))
-      .replace("{nilai}", persenJujur(Number(paham.value), locale, [target])), entri: labelMetrik(paham, untuk, locale) });
+    sub.push({ teks: isi(s("laporan.komposisi.rata_rata"), {
+      label: labelMetrik(paham, untuk, locale),
+      nilai: persenJujur(Number(paham.value), locale, [target]),
+    }), entri: labelMetrik(paham, untuk, locale) });
   }
 
   const hLead = semuaTertahan ? huruf() : "";
@@ -248,10 +255,13 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
         <section className="pin-lk-bagian" data-lk="tertahan" aria-labelledby="lk-tertahan">
           {kepala(hLead, s("laporan.komposisi.tertahan_judul"), "lk-tertahan")}
           <div className="pin-lk-inti">
-            <p className="pin-lk-kalimat" data-lk-kalimat="">{s("laporan.komposisi.tertahan").replace("{kelas}", namaKelas)}</p>
+            <p className="pin-lk-kalimat" data-lk-kalimat="">{isi(s("laporan.komposisi.tertahan"), { kelas: namaKelas })}</p>
             {leadJauh && typeof perlu === "number" ? (
-              <p className="pin-lk-kalimat-sub">{s("laporan.komposisi.tertahan_sub").replace("{n}", format.number(Number(pop?.assessed), locale))
-                .replace("{m}", format.number(Number(pop?.placed), locale)).replace("{perlu}", format.number(perlu, locale))}</p>
+              <p className="pin-lk-kalimat-sub">{isi(s("laporan.komposisi.tertahan_sub"), {
+                n: format.number(Number(pop?.assessed), locale),
+                m: format.number(Number(pop?.placed), locale),
+                perlu: format.number(perlu, locale),
+              })}</p>
             ) : null}
             {pita ? <PopulasiKelas populasi={pita.population} locale={locale} entri={entriPeserta} /> : null}
           </div>
@@ -305,7 +315,10 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                       return (
                         <li key={b.objective_id ?? b.code ?? i} data-tertahan="">
                           <span className="pin-lk-nama">{namaTopik(b)}{b.title ? <small className="pin-lk-pernyataan">{b.competency}</small> : null}</span>
-                          <span className="pin-lk-nilai">{s("laporan.bab.belum").replace("{n}", format.number(Number(b.learners ?? 0), locale)).replace("{m}", format.number(Number(b.needed ?? 0), locale))}</span>
+                          <span className="pin-lk-nilai">{isi(s("laporan.bab.belum"), {
+                            n: format.number(Number(b.learners ?? 0), locale),
+                            m: format.number(Number(b.needed ?? 0), locale),
+                          })}</span>
                         </li>
                       );
                     }
@@ -328,7 +341,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                   })}
                 </ul>
               </div>
-              {target !== null ? <p className="pin-lk-arti">{s("laporan.komposisi.target_arti").replace("{p}", persen(target))}</p> : null}
+              {target !== null ? <p className="pin-lk-arti">{isi(s("laporan.komposisi.target_arti"), { p: persen(target) })}</p> : null}
               {target !== null && baris.some((b) => { const v = angkaBoleh(b); return v !== null && v < target; })
                 ? <p className="pin-lk-arti" data-lk-ket-bawah="">{s("laporan.komposisi.bawah_ket")}</p> : null}
             </div>
@@ -343,7 +356,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
           {semuaTertahan ? null : <PopulasiKelas populasi={pita.population} locale={locale} entri={entriPeserta} />}
           {pita.status === "ok" && dinilai > 0 ? (
             <div className="pin-lk-pita">
-              <p className="pin-lk-arti">{s("kesiapan.pita.judul").replace("{n}", format.number(dinilai, locale))}</p>
+              <p className="pin-lk-arti">{isi(s("kesiapan.pita.judul"), { n: format.number(dinilai, locale) })}</p>
               <div className="pin-lk-pita-batang" aria-hidden="true">
                 {(["mantap", "berkembang", "penguatan"] as const).map((p) => hitung(p) > 0 ? (
                   <span key={p} data-pita={p} style={{ flex: hitung(p) }}>{format.number(hitung(p), locale)}</span>
@@ -351,8 +364,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
               </div>
               <ul className="pin-lk-pita-ket">
                 {sebaran.map(([k, c]) => (
-                  <li key={k}><i data-pita={PITA[k]} aria-hidden="true" />{s(k)} <strong>{format.tunggal(s("laporan.komposisi.pita_ket")
-                    .replace("{n}", format.number(Number(c), locale)).replace("{p}", persen(Number(c) / dinilai)), locale)}</strong></li>
+                  <li key={k}><i data-pita={PITA[k]} aria-hidden="true" />{s(k)} <strong>{format.tunggal(isi(s("laporan.komposisi.pita_ket"), { n: format.number(Number(c), locale), p: persen(Number(c) / dinilai) }), locale)}</strong></li>
                 ))}
               </ul>
               {tumpuk.length > 0 ? (
@@ -367,7 +379,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                   <div className="pin-lk-skala-garis pin-lk-strip-skala" aria-hidden="true">
                     {[0, 0.2, 0.4, 0.6, 0.8, 1].map((x) => <span key={x} style={{ left: `${x * 100}%` }} data-antara={x > 0 && x < 1 ? "" : undefined}>{persen(x)}</span>)}
                   </div>
-                  <p className="pin-lk-arti">{s("laporan.komposisi.titik_arti").replace("{n}", format.number(tumpuk.length, locale))}</p>
+                  <p className="pin-lk-arti">{isi(s("laporan.komposisi.titik_arti"), { n: format.number(tumpuk.length, locale) })}</p>
                 </div>
               ) : null}
               <p className="pin-lk-arti">{s("kesiapan.catatan")}</p>
@@ -388,10 +400,13 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                         {b.withheld === "definitions"
                           ? s("laporan.bab.banyak_tes")
                           : v === null
-                          ? s("laporan.bab.belum").replace("{n}", format.number(Number(b.learners ?? 0), locale)).replace("{m}", format.number(Number(b.needed ?? 0), locale))
+                          ? isi(s("laporan.bab.belum"), {
+                            n: format.number(Number(b.learners ?? 0), locale),
+                            m: format.number(Number(b.needed ?? 0), locale),
+                          })
                           // A6 (owner, 9 Nov): «below target» belongs to the figure, so a screen reader hears it beside the
                           // percentage, never after the learners («6 murid di bawah target» reads as six learners below it)
-                          : <>{persen(v)}{bawah ? <span className="pin-sr"> ({s("mengajar.murid1.di_bawah_target")})</span> : null} · {format.tunggal(s("laporan.bab.murid").replace("{n}", format.number(Number(b.learners ?? 0), locale)), locale)}</>}
+                          : <>{persen(v)}{bawah ? <span className="pin-sr"> ({s("mengajar.murid1.di_bawah_target")})</span> : null} · {format.tunggal(isi(s("laporan.bab.murid"), { n: format.number(Number(b.learners ?? 0), locale) }), locale)}</>}
                       </span>
                     </li>
                   );
@@ -412,8 +427,11 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                 <p className="pin-lk-angka-nilai">{nilaiMetrik("class.net_gain", Number(naik.value), locale)}</p>
                 {typeof naik.sample === "number" ? (
                   <p>{typeof naik.pairs === "number"
-                    ? s("laporan.komposisi.kenaikan_dari_pasangan").replace("{p}", format.number(naik.pairs, locale)).replace("{n}", format.number(naik.sample, locale))
-                    : s("laporan.komposisi.kenaikan_dari").replace("{n}", format.number(naik.sample, locale))}</p>
+                    ? isi(s("laporan.komposisi.kenaikan_dari_pasangan"), {
+                      p: format.number(naik.pairs, locale),
+                      n: format.number(naik.sample, locale),
+                    })
+                    : isi(s("laporan.komposisi.kenaikan_dari"), { n: format.number(naik.sample, locale) })}</p>
                 ) : null}
               </div>
             </div>
@@ -456,7 +474,7 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                 <li key={k.code ?? i}>
                   <span>{k.label}</span>
                   <span className="pin-lk-nilai">{format.number(Number(k.occurrences ?? 0), locale)} {s("mengajar.bukti.kali")}</span>
-                  {k.remediation ? <p className="pin-lk-saran">{s("laporan.komposisi.saran").replace("{saran}", k.remediation)}</p> : null}
+                  {k.remediation ? <p className="pin-lk-saran">{isi(s("laporan.komposisi.saran"), { saran: k.remediation })}</p> : null}
                 </li>
               ))}
             </ul>
@@ -464,16 +482,18 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
           {keliru.status === "ok" && Array.isArray(keliru.value) && keliru.value.length > KELIRU_MAKS ? (
             <p className="pin-lk-arti" data-lk-keliru-lain="">
               {buktiHref
-                ? <a href={buktiHref}>{s("laporan.komposisi.keliru_lainnya").replace("{n}", format.number(keliru.value.length - KELIRU_MAKS, locale))}</a>
-                : s("laporan.komposisi.keliru_lainnya").replace("{n}", format.number(keliru.value.length - KELIRU_MAKS, locale))}
+                ? <a href={buktiHref}>{isi(s("laporan.komposisi.keliru_lainnya"), { n: format.number(keliru.value.length - KELIRU_MAKS, locale) })}</a>
+                : isi(s("laporan.komposisi.keliru_lainnya"), { n: format.number(keliru.value.length - KELIRU_MAKS, locale) })}
             </p>
           ) : keliru.status === "ok" ? (Array.isArray(keliru.value) && keliru.value.length === 0
             ? <p className="pin-lk-arti" data-lk-keliru-belum="">{s(keliru.withheld?.reason === "patterns" && typeof keliru.withheld.count === "number" && keliru.withheld.count > 0
                 ? "laporan.komposisi.keliru_belum" : "laporan.komposisi.keliru_kosong")}</p> : null) : tiada(keliru)}
           {/* owner approval (9 Nov): a pattern seen in fewer learners than the class minimum is no class pattern; said, never counted */}
           {keliru.status === "ok" && keliru.withheld?.reason === "patterns" && typeof keliru.withheld.count === "number" && typeof keliru.withheld.needed === "number" ? (
-            <p className="pin-lk-arti" data-lk-keliru-tertahan="">{s("laporan.komposisi.keliru_tertahan")
-              .replace("{n}", format.number(keliru.withheld.count, locale)).replace("{m}", format.number(keliru.withheld.needed, locale))}</p>
+            <p className="pin-lk-arti" data-lk-keliru-tertahan="">{isi(s("laporan.komposisi.keliru_tertahan"), {
+              n: format.number(keliru.withheld.count, locale),
+              m: format.number(keliru.withheld.needed, locale),
+            })}</p>
           ) : null}
         </section>
       ) : null}
@@ -481,9 +501,9 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
       {adaPenguatan && penguatan ? (
         <section className="pin-lk-bagian" data-lk="penguatan" aria-labelledby="lk-penguatan">
           {kepala(hPenguatan, s("laporan.komposisi.penguatan_judul"), "lk-penguatan")}
-          <p className="pin-lk-arti">{s("laporan.komposisi.penguatan_arti").replace("{pita}", s("kesiapan.butuh_pendampingan"))}</p>
+          <p className="pin-lk-arti">{isi(s("laporan.komposisi.penguatan_arti"), { pita: s("kesiapan.butuh_pendampingan") })}</p>
           {penguatan.length === 0 ? (
-            <p className="pin-lk-arti">{s("laporan.komposisi.penguatan_nihil").replace("{pita}", s("kesiapan.butuh_pendampingan"))}</p>
+            <p className="pin-lk-arti">{isi(s("laporan.komposisi.penguatan_nihil"), { pita: s("kesiapan.butuh_pendampingan") })}</p>
           ) : (
             <ul className="pin-lk-daftar" data-lk-penguatan="">
               {penguatan.map((o) => (
@@ -494,11 +514,13 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
                     {o.ulang === null
                       ? <small>{s("mengajar.murid1.tujuan_gagal")}</small>
                       : o.ulang.length > 0
-                      ? <small>{s("laporan.komposisi.penguatan_ulang").replace("{daftar}", daftarKata(o.ulang.map((u) => judulPendek.get(u) ?? u), locale))}</small> : null}
+                      ? <small>{isi(s("laporan.komposisi.penguatan_ulang"), {
+                        daftar: daftarKata(o.ulang.map((u) => judulPendek.get(u) ?? u), locale),
+                      })}</small> : null}
                   </span>
                   <span className="pin-lk-nilai">
                     {typeof o.benar === "number" && typeof o.total === "number"
-                      ? s("laporan.komposisi.penguatan_soal").replace("{b}", format.number(o.benar, locale)).replace("{t}", format.number(o.total, locale)) : null}
+                      ? isi(s("laporan.komposisi.penguatan_soal"), { b: format.number(o.benar, locale), t: format.number(o.total, locale) }) : null}
                     {o.soalWajibTepat === false ? <small className="pin-lk-bawah">{s("laporan.komposisi.soal_wajib_belum")}</small> : null}
                   </span>
                 </li>
@@ -535,15 +557,15 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
         <ul className="pin-lk-langkah">
           <li>
             {buktiHref
-              ? <a href={buktiHref}>{s("laporan.komposisi.berikutnya_bukti").replace("{kelas}", namaKelas)}</a>
-              : s("laporan.komposisi.berikutnya_bukti").replace("{kelas}", namaKelas)}
+              ? <a href={buktiHref}>{isi(s("laporan.komposisi.berikutnya_bukti"), { kelas: namaKelas })}</a>
+              : isi(s("laporan.komposisi.berikutnya_bukti"), { kelas: namaKelas })}
           </li>
           {semuaTertahan && typeof perlu === "number"
-            ? <li>{s("laporan.komposisi.berikutnya_tertahan").replace("{perlu}", format.number(perlu, locale))}</li> : null}
+            ? <li>{isi(s("laporan.komposisi.berikutnya_tertahan"), { perlu: format.number(perlu, locale) })}</li> : null}
           {keliru?.status === "ok" && Array.isArray(keliru.value) && keliru.value.length > 0
-            ? <li>{s("laporan.komposisi.berikutnya_keliru").replace("{huruf}", hKeliru)}</li> : null}
+            ? <li>{isi(s("laporan.komposisi.berikutnya_keliru"), { huruf: hKeliru })}</li> : null}
           {adaPenguatan && penguatan && penguatan.length > 0
-            ? <li>{s("laporan.komposisi.berikutnya_penguatan").replace("{huruf}", hPenguatan)}</li> : null}
+            ? <li>{isi(s("laporan.komposisi.berikutnya_penguatan"), { huruf: hPenguatan })}</li> : null}
         </ul>
       </section>
     </div>

@@ -7,6 +7,7 @@ import { barisAlasan, jamPenuh, jendelaUtama, kapitalAwal, statusSaya } from "@/
 import MerekPintar from "@/components/MerekPintar";
 import PengalihBahasa from "@/components/PengalihBahasa";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/pemeliharaan");
 
@@ -49,7 +50,7 @@ export default async function Pemeliharaan({ searchParams }: { searchParams: Pro
             told the stop reaches them there too, only where true */}
         {w?.jenis === "EMERGENCY" && w.kelas ? (
           <>
-            <h1 className="pin-mh1">{s("pemeliharaan.darurat.judul_kelas").replace("{kelas}", w.kelas.join(", "))}</h1>
+            <h1 className="pin-mh1">{isi(s("pemeliharaan.darurat.judul_kelas"), { kelas: w.kelas.join(", ") })}</h1>
             <p className="pin-lede-m">{s("pemeliharaan.darurat.arti_kelas")}</p>
             {w.kelasLain ? <p className="pin-lede-m">{s("pemeliharaan.darurat.kelas_lain")}</p> : null}
           </>
@@ -96,12 +97,12 @@ export default async function Pemeliharaan({ searchParams }: { searchParams: Pro
   } else if (w && w.jenis === "PLANNED" && w.keadaan === "AKTIF" && w.cakupan === "TEMPAT") {
     // A2b (R-1; Daisy, A2B-C2W-KATA.md D8-2): a class or school window under way stops only that place's work, never
     // the person: the page names the place and says the rest of PINTAR stays usable (the banner's own approved keys)
-    const untuk = w.kelas ? s("pemeliharaan.tempat.kelas").replace("{kelas}", w.kelas.join(", "))
-      : s("pemeliharaan.tempat.sekolah").replace("{sekolah}", w.sekolah ?? "");
+    const untuk = w.kelas ? isi(s("pemeliharaan.tempat.kelas"), { kelas: w.kelas.join(", ") })
+      : isi(s("pemeliharaan.tempat.sekolah"), { sekolah: w.sekolah ?? "" });
     isiHalaman = (
       <>
-        <h1 className="pin-mh1" data-cakupan="TEMPAT">{s("pemeliharaan.tempat.berlangsung").replace("{untuk}", untuk)}</h1>
-        <p className="pin-lede-m">{kapitalAwal(s("pemeliharaan.tempat.arti").replace("{untuk}", untuk))}</p>
+        <h1 className="pin-mh1" data-cakupan="TEMPAT">{isi(s("pemeliharaan.tempat.berlangsung"), { untuk })}</h1>
+        <p className="pin-lede-m">{kapitalAwal(isi(s("pemeliharaan.tempat.arti"), { untuk }))}</p>
         <p className="pin-lede-m">
           {s("pemeliharaan.sejak")} {jam(w.mulai)}.{" "}
           {w.selesai ? <>{s("pemeliharaan.kira")} {jam(w.selesai)}.</> : s("pemeliharaan.kira_belum")}

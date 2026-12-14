@@ -1,6 +1,7 @@
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import { daftarKata, JudulBagian } from "@/components/laporan/tata";
 import type { CatatanPengembangan, KeadaanUji, PaketPeserta, PesertaCatatan } from "@/lib/pengembangan-kontrak";
+import { isi } from "@/lib/isi";
 
 /**
  * CONTOH LAPORAN 6-fasilitator (Daisy, «DESIGN DIRECTION APPROVED», 7 Nov; owner D-195(3)): EVERY PARTICIPANT'S STEPS,
@@ -57,7 +58,7 @@ export default function KomposisiPengembangan({ isi: catatan, locale }: { isi: C
         <JudulBagian huruf={"A"} judul={s("pengembangan.langkah")} id="pd-a" persona={"staff"} locale={locale} />
         <div className="pin-lk-inti">
         {belumMulai.length > 0 ? (
-          <p className="pin-lk-kalimat" data-lk-kalimat="">{s("pengembangan.belum_mulai").replace("{daftar}", daftarKata(belumMulai, locale))}</p>
+          <p className="pin-lk-kalimat" data-lk-kalimat="">{isi(s("pengembangan.belum_mulai"), { daftar: daftarKata(belumMulai, locale) })}</p>
         ) : null}
         <p className="pin-lk-arti">{s(penuh ? "pengembangan.urutan_hasil" : "pengembangan.urutan")}</p>
         {paket.map(({ judul, baris }) => (
@@ -88,7 +89,10 @@ export default function KomposisiPengembangan({ isi: catatan, locale }: { isi: C
                     {penuh ? (
                       <td>{p.pelajaran
                         ? tanda(p.pelajaran.jumlah > 0 && p.pelajaran.selesai >= p.pelajaran.jumlah,
-                          s("pengembangan.pelajaran_dari").replace("{n}", format.number(p.pelajaran.selesai, locale)).replace("{m}", format.number(p.pelajaran.jumlah, locale)), true)
+                          isi(s("pengembangan.pelajaran_dari"), {
+                            n: format.number(p.pelajaran.selesai, locale),
+                            m: format.number(p.pelajaran.jumlah, locale),
+                          }), true)
                         : <span className="pin-lk-sel-kosong">—</span>}</td>
                     ) : null}
                     <td>{uji(p.penguasaan)}</td>
@@ -107,7 +111,7 @@ export default function KomposisiPengembangan({ isi: catatan, locale }: { isi: C
           </div>
         ))}
         {tanpaPaket.length > 0 ? (
-          <p className="pin-lk-arti" data-pd-tanpa-paket="">{s("pengembangan.tanpa_paket").replace("{daftar}", tanpaPaket.map((o) => o.nama).join(", "))}</p>
+          <p className="pin-lk-arti" data-pd-tanpa-paket="">{isi(s("pengembangan.tanpa_paket"), { daftar: tanpaPaket.map((o) => o.nama).join(", ") })}</p>
         ) : null}
         <p className="pin-lk-arti">{s("pengembangan.tanda")}</p>
         </div>
