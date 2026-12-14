@@ -3780,3 +3780,14 @@ Order: AR-E's existing closure gates first.
   5. For any action whose messages change, the visible text of each refusal code is equal before and after (the W1-G01 method).
   6. The usual evidence: S2 and S3 on one commit, plants, ids.
   - Second Eye is copied. F-2 (the server-action check, no browser copy) is answered by condition 4.
+- **14 Dec 19:34Z — W1 closed on main's side.** Main ci 49363149330 on 1c3d6829: success, 19/19 jobs. Sharon is asked for her closure line.
+- **14 Dec 19:34Z — F1 proofs commit built** (ar79/f1-proofs 5c1f2a7b, from 1c3d6829; test-only).
+  - New file selftest/rand-db.test.ts (908 lines), plus manifest and static lines. Nothing under supabase/, src/ or the protected paths.
+  - All eight ids pass on main's code: RAND-POS, SEED, GOLD, F1, F2, F3, F4A and F4C. Every plant was seen red first.
+  - **Eight corrections to the draft plan, none a defect in main.** Among them:
+    - the draft F1 plant would have stayed green;
+    - the release gate in start_learning_session has two arms;
+    - P-SEED-4 flags two executable functions, named with reasons in the test;
+    - 20 functions could not be reached by the canary, and are listed.
+  - The build record is on ar79/f1-records at 93c62537. Sharon reviews the golden literals and the plants.
+  - The form part comes next, under Z-UX's 8 and Sharon's 6 conditions. Then one S2 on the final tree.
