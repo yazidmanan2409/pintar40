@@ -3381,3 +3381,12 @@ To be incorporated in the consolidated plan:
 6. The narrower heads-of-department read stays conditional on a complete dependency inventory and Sharon's review.
 
 Order: AR-E's existing closure gates first.
+
+### 14 Dec 05:28Z — E7b CLOSED; AR-E complete (17/17)
+
+- **#79 merged** sha-pinned to 2cef414a at 04:48Z: merge commit 407c5eed, parents def837d3 (main, unmoved) and 2cef414a.
+- **Gates on 2cef414a:** preflight PASS; ci 49208558008 19/19, selftest 1777/0; journeys 49208811238 with RELEASE_SHA confirmed; Daisy words and screens PASS; Z-UX re-walk ACCEPTED; Sharon FINAL.
+- **After merge:** staging workflow 49214803498 success; main ci 49214803549 on 407c5eed success, 19/19.
+- **Staging AFTER (read-only)** matches Sharon's list: helper {postgres} only; kunci_pelapor_sekolah {postgres} only and now calls the helper; the two client reads {postgres, authenticated} only; registry 346→348 (SCOPE / HEAD_OF_DEPARTMENT); presented_items indexes unchanged; authenticated statement_timeout 8s unchanged; the three neighbouring functions byte-identical to BEFORE; migrations 336, latest 20270201100000.
+- Sent to Sharon to close S8 on her branch.
+- **Next:** the consolidated F/G/H plan to the owner, incorporating the owner's provisional positions (f2f871ad) and plan-review observations (d934bb1a). No F/G/H unit opens before the owner approves it.
