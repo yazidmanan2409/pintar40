@@ -1,4 +1,5 @@
 import { tanggal } from "@/lib/tanggal";
+import { isi } from "@/lib/isi";
 
 /**
  * AR-D2 · THE CELL RULE (docs/post-4.1/ar79/ar-d2/ARD2-DESIGN.md §4; Daisy's ARD2-KATA.md). Pure, no I/O.
@@ -103,9 +104,9 @@ export function kalimatSelesai(dari: string | null, sampai: string | null, local
   if (!dari || !sampai) return null;
   const a = tanggal(dari, "baca", locale), z = tanggal(sampai, "baca", locale);
   if (!a || !z) return null;
-  if (a === z) return s("kisi.tanggal.selesai").replace("{tanggal}", z);
+  if (a === z) return isi(s("kisi.tanggal.selesai"), { tanggal: z });
   // the year is said once when both ends share it
   const tahun = dari.slice(0, 4) === sampai.slice(0, 4) ? ` ${dari.slice(0, 4)}` : "";
   const awal = tahun && a.endsWith(tahun) ? a.slice(0, -tahun.length) : a;
-  return s("kisi.tanggal.selesai_rentang").replace("{dari}", awal).replace("{sampai}", z);
+  return isi(s("kisi.tanggal.selesai_rentang"), { dari: awal, sampai: z });
 }
