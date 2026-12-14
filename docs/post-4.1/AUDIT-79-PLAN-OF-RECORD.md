@@ -3699,3 +3699,8 @@ Order: AR-E's existing closure gates first.
     - Z-UX's family walks;
     - Sharon's review of the HAND entries and the 25 restated pins;
     - UNEXERCISED closed: FormAktivasi, FormCabut and FormTerbitUlang each need a targeted test or a reason she accepts.
+- **14 Dec 16:57Z — W1 PR #82 opened** (ar79/w1-fill → main; head af0983d8; base 8598a1e5; 113 files in src/ and selftest/).
+  - Preflight PASS on af0983d8: 1793/0/0, plus 1 justified skip. The 074d2eb0 run was void, because of F06-S04 manifest wording, since fixed.
+  - **af0983d8 is not the final head.** Sharon's 15:32Z G2a tightenings have not been applied: MASIH_ADA still records a reason per file, not a count. Her three named forms are still unexercised.
+  - Second Eye is to push the count-equality check, its two plants, and targeted tests for FormAktivasi, FormCabut and FormTerbitUlang. S2 then runs again on the new head.
+  - Journeys wait for the final head. Bob is watching #82.
