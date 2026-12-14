@@ -132,19 +132,19 @@ Neighbours run: `ARC-K01`, `ARC-K02`, `E7B-A01`, `F22-P05`, `D2R-H18`, `UX1-*`, 
 - **Risks.** The sweep is wide (70 files) and the mitigation is mechanical (L1 to L3) not review. Daisy's record is the long pole for G2b; G1 does not wait for it. The six L2 mismatches may include a placeholder shown unfilled today; that is a behaviour change and is decided before the conversion, not found after it. L3 depends on the walk scripts reaching the sites; UNEXERCISED is the honest measure of what they did not.
 - **Not done by this design:** the SD «kamu» variant; any wording beyond the 29 keys; any layout; the repair of the pages' readers (their units, §6).
 
-## 10 · Routes the conversion reaches, for ownership by journey (with Z-UX)
+## 10 · Routes the conversion reaches, for ownership by journey (agreed with Z-UX, 14 Dec)
 
-**Method.** For each of the 78 files W1 touches (the 70 files with a fill call and the others with a placeholder literal outside the table), the routes that import it, directly or through other modules, found from the import graph of `src/` on `407c5eed` and matched to the routes and units of Z-UX's S4 route list (`e0ada790`). Every route reached is in his list. **This is reach by import, an upper bound on what a conversion can change:** a shared module (a helper in `src/lib`, a layout) reaches every page of its unit, so the unit totals below saturate (all 11 Studio pages, all 8 Konfigurasi pages). The per-file counts are the better guide: a file reaching one or two pages is a page-level change, a file reaching dozens is shared.
+**Method.** For each of the 78 files W1 touches (the 70 files with a fill call and the others with a placeholder literal outside the table), the routes that import it, directly or through other modules, found from the import graph of `src/` on `407c5eed` and matched to the routes and units of Z-UX's **current** S4 route list (`audit/79/S4-ROUTE-LIST-DRAFT.md` at `f85127b8`, by journey; an earlier version of this section used his `e0ada790` list, in which `/aktivasi` and its handlers were M1 and handlers sat in S4; Z-UX corrected that). Every route reached is in the current list. **This is reach by import, an upper bound on what a conversion can change:** a shared module (a helper in `src/lib`, a layout) reaches every page of its unit, so the unit totals saturate (all 11 Studio pages, all 8 Konfigurasi pages). The per-file counts are the better guide.
 
 | Unit | Pages reached | Handlers reached |
 |---|---|---|
-| M1 | 4 | 0 |
-| S1 | 11 | 0 |
-| S2a | 8 | 0 |
-| S2b | 12 | 0 |
-| S3a | 13 | 0 |
+| M1 | 3 | 21 |
+| S1 | 11 | 1 |
+| S2a | 8 | 3 |
+| S2b | 13 | 4 |
+| S3a | 14 | 0 |
 | S3b | 14 | 0 |
-| S4 | 5 | 33 |
+| S4 | 4 | 4 |
 | **all** | **67** | **33** |
 
 | File | Pages | Handlers | Units of the pages |
@@ -183,9 +183,9 @@ Neighbours run: `ARC-K01`, `ARC-K02`, `E7B-A01`, `F22-P05`, `D2R-H18`, `UX1-*`, 
 | `app/studio/unggah/page.tsx` | 1 | 0 | S1 |
 | `app/verifikasi/[token]/page.tsx` | 1 | 0 | S3b |
 | `components/CatatanHitungUlang.tsx` | 1 | 0 | S3a |
-| `components/aktivasi/CariTunggu.tsx` | 1 | 0 | M1 |
-| `components/aktivasi/FormAktivasi.tsx` | 1 | 0 | M1 |
-| `components/aktivasi/KartuUlang.tsx` | 1 | 0 | M1 |
+| `components/aktivasi/CariTunggu.tsx` | 1 | 0 | S2b |
+| `components/aktivasi/FormAktivasi.tsx` | 1 | 0 | S2b |
+| `components/aktivasi/KartuUlang.tsx` | 1 | 0 | S2b |
 | `components/bentuk/BidangBerkas.tsx` | 4 | 0 | S1, S2b, S4 |
 | `components/bukti/KartuKetiadaan.tsx` | 24 | 0 | S2b, S3a, S3b |
 | `components/bukti/NilaiLaporan.tsx` | 5 | 0 | S2b, S3a, S3b |
@@ -195,7 +195,7 @@ Neighbours run: `ARC-K01`, `ARC-K02`, `E7B-A01`, `F22-P05`, `D2R-H18`, `UX1-*`, 
 | `components/laporan/KisiTopik.tsx` | 1 | 0 | S2b |
 | `components/laporan/KomposisiKelas.tsx` | 4 | 0 | S2b, S3a, S3b |
 | `components/laporan/KomposisiMurid.tsx` | 1 | 0 | S3b |
-| `components/laporan/KomposisiPengembangan.tsx` | 2 | 0 | S2b, S3a |
+| `components/laporan/KomposisiPengembangan.tsx` | 2 | 0 | S3a |
 | `components/laporan/KomposisiSekolah.tsx` | 1 | 0 | S2b |
 | `components/mengajar/AkhiriPenugasan.tsx` | 1 | 0 | S3a |
 | `components/mengajar/AturPengerjaan.tsx` | 1 | 0 | S3a |
@@ -222,10 +222,20 @@ Neighbours run: `ARC-K01`, `ARC-K02`, `E7B-A01`, `F22-P05`, `D2R-H18`, `UX1-*`, 
 | `lib/kisi-sel.ts` | 6 | 0 | S2b, S3a, S3b |
 | `lib/menunggu.ts` | 6 | 0 | S1, S2b, S3a |
 | `lib/pemeliharaan-kontrak.ts` | 9 | 0 | S2a, S3a, S3b, S4 |
-| `lib/pendataan-kontrak.ts` | 12 | 0 | M1, S2a, S2b |
+| `lib/pendataan-kontrak.ts` | 12 | 0 | S2a, S2b |
 | `lib/pengerjaan-kontrak.ts` | 31 | 0 | S1, S2a, S2b, S3a, S3b |
 | `lib/saran-bab.ts` | 3 | 0 | S3b |
 | `lib/siklus.ts` | 31 | 0 | S1, S2a, S2b, S3a, S3b |
 | `lib/soal-layar.ts` | 4 | 0 | S1, S2a, S3a |
 
-**Reading it.** `src/components/pemeliharaan/PengingatPemeliharaan.tsx` reaches no route by import (a dynamic or unused path; the build confirms before converting it). The 33 handlers are reached through shared libraries, not edited as handlers; each follows the unit of the page that calls it, as the route list already says, and a handler whose output carries a converted sentence (an email, a printed page) is walked through the journey that sends or prints it. **L-31's two reporting pages are reached:** `/lapor` by a page-level component (`src/components/bentuk/BidangBerkas.tsx`, which reaches 4 pages in all) and by the shared `src/lib/galat-kontrak.ts`; `/lapor/saya` only by that shared library (which reaches 99 pages). They therefore need the explicit coverage the owner asked for, in the post-conversion walk, not an assumption that they are untouched. (An earlier message of mine to Z-UX said they were not reached; that was wrong and is corrected there.) Ownership of the 11 routes Z-UX marks DECIDE is his and the Chief Architect's; this table lists which of them a conversion reaches.
+**Reading it.** `src/components/pemeliharaan/PengingatPemeliharaan.tsx` reaches no route by import (the build confirms before converting it). Handlers are reached through shared libraries, not edited as handlers.
+
+**L-31's two reporting pages are reached:** `/lapor` by a page-level component (`src/components/bentuk/BidangBerkas.tsx`, which reaches 4 pages in all) and by the shared `src/lib/galat-kontrak.ts`; `/lapor/saya` only by that shared library (which reaches 99 pages). They therefore get the explicit coverage the owner asked for in the post-conversion walk (Z-UX's five-point walk), not an assumption that they are untouched.
+
+**Agreed with Z-UX (his answers of 14 Dec 09:19Z):**
+1. **Page families, walked after the conversion in ID and EN at 1280, 390 and 320, one page each:** kenaikan (S2a); laporan and the printed certificate (S3b result page and print); konfigurasi (S2a, the page with the 182 locale-less reads); aktivasi (S2b); studio (S1); mengajar (S3a); the pendataan page (S2b); the learner's result and the learning player (S3b); `/verifikasi/[token]`, the public certificate check (S3b); `/pemeliharaan` (S4); and `/lapor` and `/lapor/saya` (S4). A shared module that reaches 31 to 99 pages (`siklus`, `pengerjaan-kontrak`, `galat-kontrak`) is covered by **one page per unit**, not one per page.
+2. **DECIDE routes a conversion reaches through a page-level file:** `/aktivasi` (FormAktivasi, KartuUlang, CariTunggu) → S2b; `/edukator/ringkasan` → S3a; `/verifikasi/[token]` → S3b. The others on his list (`/terkunci`, `/aktifkan`, `/auth/callback`, `/keluar`, `/id`, `/akun`, `/pengembangan`, `/aktivasi/orang`) are reached only through `lib/galat-kontrak` (the form-error line), so their owner is chosen on journey alone and the conversion asks no walk beyond their unit's refusal step.
+3. **Handlers** follow the unit of the page that calls them; a handler whose output carries a converted sentence (an email, a printed page) is walked through the journey that sends or prints it.
+4. **Missing-locale findings:** Z-UX's English walks hold one: the Konfigurasi body in Indonesian in an English session (E5; Daisy ruled it unintended; S2a). That is **consistent with** the 182 locale-less reads of §6, but it is not proved to be the same cause until the S2a repair is walked. He holds no finding for `/evaluasi` or for Studio's dates because he has not walked them in English; they stay as §6 states them (measured in the code, not walked) and are not routed by guess.
+
+Ownership of the 11 routes Z-UX marks DECIDE is his and the Chief Architect's.
