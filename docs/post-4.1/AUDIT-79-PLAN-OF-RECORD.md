@@ -3874,3 +3874,6 @@ Order: AR-E's existing closure gates first.
   - Run 49410322162 on 81eaafd8 was cancelled at 23:17Z: the #83 merge started a newer main run, and CI's concurrency rule cancels the older one. 17 jobs had passed by then; selftest and verdict were the two cancelled. That is a superseded run, not a failure.
   - F1's main closure therefore rests on run 49417829408, on 5576e3e6, whose tree includes F1. It is still running.
   - KB PR #85 has not run CI yet: under D-025 the lane starts it with a dispatch. Pete has been asked to dispatch once at e4128902.
+- **14 Dec 23:38Z — H1 not yet started; Bob asked Second Eye to start it.**
+  - At 23:38Z there was no H1 records branch and no H1 PR. Second Eye's session had been idle since 21:37Z, with "starting H1 step 0 next" as its last note. (The old branch claude/h1 dates from 24 Nov and has nothing to do with this unit.)
+  - Bob asked Second Eye to start H1 step 0 now: records only, on a new branch cut from main 5576e3e6. Step 0 is the static map covering the layout components, H2's pin-pill classes, the colour/text-twin check, the pages touched, and one commit per concern. It goes to Sharon for review, to Z-UX for the walk plan, and to Daisy if any words change. No H1 code before Sharon's review, and no-store stays untouched.
