@@ -42,17 +42,17 @@ Drafted 14 Dec 2026 by Pete from the repository and the plan of record. TO VERIF
 
 ## O-3 · Being alerted, and who is told
 
-**The gap.** A watch is designed and switched off; who would see its alert, and an application-level view, are undecided.
+**The gap.** A production watch is built and switched off, and who would see an alert, how fast, and what an application-level signal would be, are undecided. The state of the watch is in the readiness register, and the detail of what it does and does not cover is kept for the restricted knowledge base (KB-A), not here.
 
-**What exists.** `production-watch.yml`, hourly and read-only: the sign-in page answers and is PINTAR's; Auth health answers; the TLS certificate has at least 14 days left; the latest completed backup is at most 26 hours old. On failure it opens or comments on **one GitHub issue**, closed when green; GitHub notifies the repository's watchers. `environment-facts.yml` (daily) and `actions-spend.yml` are running. **There is no error-monitoring service**, so a fault inside the application that leaves those checks green is not detected. The watch is off until the owner sets its variable (see the safeguards named in the readiness register).
+**Built from.** The readiness register's monitoring and backup rows; `.github/workflows/production-watch.yml` and the other scheduled jobs ([JOBS-AND-SERVICES](JOBS-AND-SERVICES.md)); ACTIVE-GOVERNANCE §5 (no response-time promise without a process behind it).
 
-**What the proposal would say.** Switch-on conditions (the register's switch-on tests), who must be a watcher of the repository, an expected reaction time that is honest about what a person can promise (ACTIVE-GOVERNANCE §5: no response-time promise without a process behind it), an escalation when an issue stays open, and a first look at the smallest possible application-level signal that needs no new paid service (spending is the owner's).
+**What the proposal would say.** The switch-on conditions the register already sets; who must watch for alerts; an expected reaction time that is honest about what a person can promise; an escalation when an alert stays open; and whether a further signal is wanted at all (spending is the owner's).
 
 **Questions only the owner can answer.**
-- Who watches the repository, and who covers when they cannot?
+- Who watches for alerts, and who covers when they cannot?
 - Is an alert acceptable out of hours, and to whom?
-- Is an application-level monitor wanted at all before the pilot, and within what spending?
-- What is the acceptable time between failure and a person knowing?
+- Is further monitoring wanted before the pilot, and within what spending?
+- What is the acceptable time between a failure and a person knowing?
 
 ---
 
@@ -60,7 +60,7 @@ Drafted 14 Dec 2026 by Pete from the repository and the plan of record. TO VERIF
 
 **The gap.** No document defines an incident, who declares one, who may contain it, whom to tell, or how to review it.
 
-**Built from.** The escalation table (ACTIVE-GOVERNANCE §1: Sharon classifies security, privacy and integrity; Critical findings go to the owner); the owner's reserved list (§2: production changes, destructive data operations, material security changes); the containment tools that exist (account suspension, closure and reinstatement with their rules; per-person emergency containment; the maintenance emergency stop, O-2); the recovery runbooks (`docs/recovery/RUNBOOK-NATIVE-RESTORE.md`; the secondary logical path) and what is demonstrated about them ([OPERATIONS-AND-RECOVERY](OPERATIONS-AND-RECOVERY.md) §4); the privacy rule that security findings are never public; the lessons record (J) and the plan of record for review.
+**Built from.** The escalation table (ACTIVE-GOVERNANCE §1: Sharon classifies security, privacy and integrity; Critical findings go to the owner); the owner's reserved list (§2: production changes, destructive data operations, material security changes); the containment tools that exist (account suspension, closure and reinstatement with their rules; per-person emergency containment; the maintenance emergency stop, O-2); the recovery runbooks (`docs/recovery/RUNBOOK-NATIVE-RESTORE.md`; the secondary logical path) and what is demonstrated about them ([OPERATIONS-AND-RECOVERY](OPERATIONS-AND-RECOVERY.md) §3 and the readiness register); the privacy rule that security findings are never public; the lessons record (J) and the plan of record for review.
 
 **What the proposal would say.** A short ladder: detect (the watch, a report, a person); classify (Sharon, in neutral wording); contain (the least tool that stops the harm: a person, a class, a school, the platform); preserve evidence before any change; tell (the owner always; affected schools; counsel where personal data may be involved; users in plain words, never in security detail); recover (the runbook, reconstruct and verify); review (what happened, why, what changed, recorded in the plan of record and J). It would name the roles that act when the owner or a specialist is unavailable, so that no step depends on one person or one AI session.
 
