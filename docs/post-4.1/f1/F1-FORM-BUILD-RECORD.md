@@ -63,3 +63,10 @@ Bob's count is thirteen; the regex finds twelve files with a form, so one of his
 
 ## Added after Sharon's six conditions (c25510eb, 58412273)
 F1-B04 (secrets, echo, class), F1-B05 (36 refusal codes' sentences), and A1-A01 now also holds that the refused response is not cacheable (no-store/private) and sets no cookie with the typed reason.
+
+## Sharon's notes on F-1 (20:22Z), answered
+1. **The one text change:** a refusal code that is not one of the sitting contract's used to show no line; it now shows `pengerjaan.galat.sitting_failed` (`kalimatKode`). Every one of the 36 contract codes says exactly what it said (F1-B05).
+2. **The secret guard:** F1-B01 runs the helper over twelve secret-like names (password, kata_sandi, pin, pin_baru, token, otp, kode_sekali_pakai, recovery_code, kode_pulih, kartu, card_secret, kata_rahasia): each throws; and over names that only look like them (mulai, sampai, alasan, spinner, pinggir): each is given back. F1-B04's plants add a secret name to the form's list (red) and to a helper's call (unreadable names, red).
+3. **noValidate hands the server what the browser used to stop** (A1-A01, posted without script): empty reason → `xa` (the reason's line, times kept); a reason of 4 characters → `xb`; a reason of 301 characters → `xl`; an empty opening → `xm`; every field empty → `xk`; an unreadable closing time → `xx`; a closed window → `x0`. Each is a 200 page with the form's refusal, and a refused change writes no audit row.
+4. Each further form comes to Sharon as its list of field names and refusal codes before it is built; the sign-in, activation, recovery and card forms stay out.
+5. The salts addition is confirmed on the final tree with the ids and CI lines at FINAL.
