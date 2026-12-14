@@ -3762,3 +3762,13 @@ Order: AR-E's existing closure gates first.
   - L-90 and the L-125 control are confirmed at their unit's step 0.
   - **Bob:** F1's «one form» is UbahJadwal. F1 converts it on the foundation. S3a still closes L-120 after it rewrites the page.
   - **The foundation:** a refusal line per field (aria-describedby and aria-invalid), focus moved to the refusal, and typed values returned. The rule stays in the server action. F-1 still waits for Sharon and Z-UX.
+- **14 Dec 19:04Z — Z-UX on F-1 (noValidate): accepted with eight conditions.** Today, 19 of 149 forms already use noValidate. BarisHasil today moves no focus and sets no aria-invalid. The conditions:
+  1. focus moves once, to the first bad field or to the line;
+  2. role=alert stays, and a repeated identical refusal is still announced (the line is re-keyed per submit); aria-invalid and aria-describedby are set and cleared;
+  3. `required` stays on the field;
+  4. typed values come back from the action's result (a password never does);
+  5. there is no client pre-check;
+  6. without script, the server renders the same line;
+  7. at 320 and 390 the line sits by the field, the focus ring shows, and nothing scrolls sideways;
+  8. one line, not a summary as well.
+  - Her later walk: one form per family, keyboard only, ID and EN at three widths, a screen-reader pass, and plants that remove focus or values. Sharon's ruling is still pending.
