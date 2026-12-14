@@ -838,6 +838,9 @@ rollback;
           c.expect(x0.r.status === 200 && teks(x0.h).includes(tutup) && /id="jadwal-galat"[^>]*role="alert"|role="alert"[^>]*id="jadwal-galat"/.test(x0.h) && /id="jadwal-galat"[^>]*tabindex="-1"|tabindex="-1"[^>]*id="jadwal-galat"/.test(x0.h),
             `a window that has already closed: ${x0.r.status}; the one line at the top (announced, focusable) with the closing-time sentence is not drawn`);
           c.expect(x0.h.includes(`value="${mulaiLampau}"`) && x0.h.includes(`value="${sampaiLampau}"`) && new RegExp(`<textarea[^>]*>${ALASAN.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</textarea>`).test(x0.h), "the refused window did not give back the times and the reason that were typed");
+          // what was typed comes back only in this response, which is never stored for another reader (as the other form responses)
+          c.expect(/no-store|private|no-cache/i.test(x0.r.headers.get("cache-control") ?? "") && !/public|max-age=[1-9]/i.test(x0.r.headers.get("cache-control") ?? ""), `the refused form's response may be cached: cache-control «${x0.r.headers.get("cache-control")}»`);
+          c.expect(!/set-cookie/i.test([...x0.r.headers.keys()].join(",")) || !(x0.r.headers.getSetCookie?.() ?? []).some((k) => k.includes(encodeURIComponent(ALASAN)) || k.includes(ALASAN)), "the typed reason was set in a cookie");
           c.expect((x0.h.match(/role="alert"/g) ?? []).length === 1, `a refusal draws more than one announced line: ${(x0.h.match(/role="alert"/g) ?? []).length}`);
           const xx = await kirimJadwal({ mulai: mulaiLampau, sampai: `${hari(9)}T25:99`, alasan: ALASAN });
           c.expect(xx.r.status === 200 && /<input[^>]*id="jadwal-sampai"[^>]*aria-invalid="true"|<input[^>]*aria-invalid="true"[^>]*id="jadwal-sampai"/.test(xx.h)
