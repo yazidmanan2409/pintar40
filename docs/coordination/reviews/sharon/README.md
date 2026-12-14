@@ -8,7 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
-| 2026-12-14 12:42Z | P1 (PR #81) | content MET; ci 49277492746 success 1782/0, journeys 49277669950 success RELEASE_SHA dae1f78a; FINAL waits for one number (bob43 floor 12 → 10 vs measured) | dae1f78a | [P1-REVIEW-dae1f78a.md](P1-REVIEW-dae1f78a.md) |
+| 2026-12-14 12:42Z | P1 (PR #81) | content MET; ci 49277492746 success 1782/0, journeys 49277669950 success RELEASE_SHA dae1f78a; FINAL (bob43 floor measured 12 → 10, tight) | dae1f78a | [P1-REVIEW-dae1f78a.md](P1-REVIEW-dae1f78a.md) |
 | 2026-12-14 10:00Z | RAND-POS and RAND-SEED (F1-F4 plan §3a) | confirmed; platform administrator covered by name; additions: professional-learning identities, real claims, P-SEED-4 whole-row serialisation | 3b41b281 | [RAND-POS-SEED-REVIEW-3b41b281.md](RAND-POS-SEED-REVIEW-3b41b281.md) |
 | 2026-12-14 10:45Z | W1 call-site proof (design) | accepted with 9 conditions (sink column, non-site hunks, no failing G2a test merged, R6 or branded type, synthetic L3) | b2945068 | [W1-CALLSITE-REVIEW-b2945068.md](W1-CALLSITE-REVIEW-b2945068.md) |
 | 2026-12-14 10:15Z | VERIFICATION-METHOD.md vs my requirements | accepted with six additions; «two full runs» = S2 + S3 on the same commit confirmed | f661945a..b2945068 | [VERIFICATION-METHOD-REVIEW-f661945a.md](VERIFICATION-METHOD-REVIEW-f661945a.md) |
