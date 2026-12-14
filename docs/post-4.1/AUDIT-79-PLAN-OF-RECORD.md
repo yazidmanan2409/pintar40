@@ -3715,3 +3715,8 @@ Order: AR-E's existing closure gates first.
   - CI run 49340790678 on af0983d8 decides nothing.
   - **On the new sha:** CI, journeys, S2 and S3. Z-UX's family walks run on af0983d8 now and carry to the new sha on a test-only diff with its file list attached (her requirement 6).
   - The L-23 record is already made (c57b38f5).
+- **14 Dec 17:46Z — W1 new head 50db5074** (PR #82; base 8598a1e5; mergeable clean).
+  - The diff since af0983d8 is test-only: selftest/arc-lokal.test.ts and selftest/manifest.json. It holds the counted G2a ratchet and its plants. The three-form render tests were added and then reverted, since Sharon accepted the reasons.
+  - ci 49344044600 success, 19/19 jobs.
+  - Journeys dispatched as run 49351947217 with ref 50db5074 and no plant.
+  - Awaiting: S2 on 50db5074 (Second Eye), Z-UX's walks with the carry file list, Sharon FINAL.
