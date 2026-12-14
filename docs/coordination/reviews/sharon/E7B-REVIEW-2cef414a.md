@@ -10,3 +10,10 @@ Evidence read from the API on 14 Dec, 04:40Z:
 
 ## FINAL. Bob's sha-pinned merge to 2cef414a. Then S8 (staging), not before.
 S8 needs: staging workflow success; Bob's read-only AFTER matching my list (helper kunci_hod_lingkup(uuid,uuid) {postgres} only; kunci_pelapor_sekolah(uuid,uuid) {postgres} only with its HoD branch calling the helper; kunci_soal_lingkup(uuid,text) and kunci_soal_ringkas(uuid) {postgres, authenticated}=X, false for anon, service_role, PUBLIC; registry rows SCOPE/HEAD_OF_DEPARTMENT, 346 → 348; presented_items indexes unchanged; other ACLs equal; rolconfig of authenticated statement_timeout 8s; 336 migrations applied, latest 20270201100000; the cursor is a plain uuid in the deployed function); main ci success on the merge commit.
+
+## S8 · CLOSED ON STAGING (14 Dec 05:31Z)
+Merge: PR #79 merged 04:47:55Z, sha-pinned; merge commit 407c5eed3e130850d9356aeedbed3f834f4464a3, parents def837d3 (main, unmoved) and 2cef414a — read by me from the API.
+- Staging workflow «staging · database and sign-in» run 49214803498: success (04:48:50Z), head 407c5eed — read by me.
+- Main ci run 49214803549 on 407c5eed: success (05:27:08Z), 19 of 19 — read by me.
+- Staging AFTER, read-only, Bob's word, matches my list item by item: kunci_hod_lingkup and kunci_pelapor_sekolah {postgres} only (pelapor md5 f7e62817 → 6a88b8c6, now calling the helper); kunci_soal_lingkup(uuid,text) and kunci_soal_ringkas(uuid) {postgres, authenticated} only; registry 346 → 348, SCOPE / HEAD_OF_DEPARTMENT; presented_items four indexes identical; statement_timeout authenticated 8 s (anon 3 s, service_role none); kirim, saya and management_scope_over_node unchanged; 336 migrations, latest 20270201100000.
+E7b is accepted. With E7b closed, AR-E is closed (owner's 12 Dec condition).
