@@ -1,0 +1,242 @@
+{
+  "perjalanan": "ar-e7b",
+  "nama": "AR-E E7b · a head of department raises a wrong key within their own department",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah + dep-kedua + bootstrap (sintetis)"
+  ],
+  "mulai": "2026-12-14T04:04:55.829Z",
+  "langkah": [
+    {
+      "id": "E7B-1",
+      "judul": "a head of department over diterima material: the journey and a raise",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-e7b-diterima-simpul",
+        "02-e7b-diterima-sesudah-raise"
+      ],
+      "amatan": [],
+      "data": {
+        "perjalanan": {
+          "p0": [
+            "Saya mengajar · SMP Sintetis Rajawali",
+            "Saya memimpin bagian sekolah · SMP Sintetis Rajawali"
+          ],
+          "mengajar": {
+            "ditekan": true,
+            "navSebelum": 0
+          },
+          "pim": {
+            "ditekan": true,
+            "label": "Saya memimpin bagian sekolah · SMP Sintetis Rajawali"
+          },
+          "navSesudah": 1,
+          "bagian": {
+            "ada": false,
+            "tombol": "",
+            "href": null,
+            "ringkas": false
+          },
+          "soal": {
+            "ada": false,
+            "soal": [],
+            "h1": "",
+            "menampilkan": "",
+            "nama_murid": []
+          }
+        },
+        "raise": {
+          "diajukan": false
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/78ac0ad2-3f09-4c2b-8aa5-fa52db8dd625",
+      "ms": 11871
+    },
+    {
+      "id": "E7B-2",
+      "judul": "a head of department over sendiri material: the journey and a raise",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-e7b-sendiri-simpul",
+        "04-e7b-sendiri-sesudah-raise"
+      ],
+      "amatan": [],
+      "data": {
+        "perjalanan": {
+          "p0": [
+            "Saya mengajar · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)",
+            "Saya memimpin bagian sekolah · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          ],
+          "mengajar": {
+            "ditekan": true,
+            "navSebelum": 0
+          },
+          "pim": {
+            "ditekan": true,
+            "label": "Saya memimpin bagian sekolah · PINTAR Bootstrap (OFFICIAL evidence — development and CI only)"
+          },
+          "navSesudah": 1,
+          "bagian": {
+            "ada": false,
+            "tombol": "",
+            "href": null,
+            "ringkas": false
+          },
+          "soal": {
+            "ada": false,
+            "soal": [],
+            "h1": "",
+            "menampilkan": "",
+            "nama_murid": []
+          }
+        },
+        "raise": {
+          "diajukan": false
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/3568cdff-7586-4621-bf04-698f4582d82d",
+      "ms": 11985
+    },
+    {
+      "id": "E7B-3",
+      "judul": "a head of ANOTHER department: own node yes, the first department's questions refused like a missing node",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-e7b-kaprodi-lain"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "node_sendiri_bagian": false,
+          "sendiri": {
+            "ada": false,
+            "soal": 0,
+            "teks": ""
+          },
+          "node_lain": {
+            "ada": false,
+            "soal": 0
+          },
+          "refusal_sama_dengan_node_tidak_ada": true
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/00000000-0000-4000-8000-0000000000bb/soal",
+      "ms": 13343
+    },
+    {
+      "id": "E7B-4",
+      "judul": "a dean, a teacher, a learner and a signed-out visitor see no questions and no form",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-e7b-dekan",
+        "07-e7b-guru",
+        "08-e7b-murid",
+        "09-e7b-tanpa-masuk"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "dekan": {
+            "url": "/pimpinan/3568cdff-7586-4621-bf04-698f4582d82d/soal",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          },
+          "guru": {
+            "url": "/pimpinan/78ac0ad2-3f09-4c2b-8aa5-fa52db8dd625/soal",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          },
+          "murid": {
+            "url": "/pimpinan/78ac0ad2-3f09-4c2b-8aa5-fa52db8dd625/soal",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          },
+          "tanpa-masuk": {
+            "url": "/",
+            "ada": false,
+            "soal": 0,
+            "form": 0
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/",
+      "ms": 56913
+    },
+    {
+      "id": "E7B-5",
+      "judul": "LAST: the owner's admin (received) and the school's admin (own) dismiss",
+      "hasil": "SAMPAI",
+      "layar": [
+        "10-e7b-pemilik-diterima",
+        "11-e7b-sekolah-sendiri"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "pemilik-diterima": {
+            "form": 0,
+            "url": "/studio/tinjau"
+          },
+          "sekolah-sendiri": {
+            "form": 0,
+            "url": "/studio/tinjau"
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/studio/tinjau",
+      "ms": 17506
+    },
+    {
+      "id": "E7B-6",
+      "judul": "the heads read the outcome: the question first, the label and the outcome line, the decided-count line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-e7b-hasil-diterima",
+        "13-e7b-hasil-sendiri"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil": {
+          "diterima": {
+            "ringkas": {
+              "ada": false,
+              "teks": ""
+            },
+            "pertama_adalah_yang_dilaporkan": false,
+            "status": null,
+            "label": false,
+            "garis_hasil": false,
+            "teks": ""
+          },
+          "sendiri": {
+            "ringkas": {
+              "ada": false,
+              "teks": ""
+            },
+            "pertama_adalah_yang_dilaporkan": false,
+            "status": null,
+            "label": false,
+            "garis_hasil": false,
+            "teks": ""
+          }
+        }
+      },
+      "tab": 0,
+      "url": "/pimpinan/3568cdff-7586-4621-bf04-698f4582d82d/soal",
+      "ms": 201711
+    }
+  ],
+  "selesai": "2026-12-14T04:10:09.206Z",
+  "sampai_akhir": true
+}
