@@ -3606,3 +3606,15 @@ Order: AR-E's existing closure gates first.
 - **Carry-forward, not a condition:** give bob43's world a sitting with responses in Kelas A when that file is next touched.
 - **Merge:** sha-pinned at dae1f78a, merge commit 8598a1e5, parents 407c5eed and dae1f78a.
 - **Next:** the staging workflow, main ci, and staging AFTER per Sharon's list.
+- **14 Dec ~13:50Z — P1 S8:**
+  - Staging workflow 49295851821 success. Main ci 49295851743 success, 20/20 on 8598a1e5.
+  - **Staging AFTER (read-only):**
+    - migrations 337, latest 20270202100000;
+    - policy texts with their table name replaced by T: md5 149d60d7 for BOTH tables, so equal modulo table (raw qual md5 ca771871 / 58cb74be, changed from BEFORE);
+    - 2 policies;
+    - grants md5 d2091103, unchanged;
+    - registry 348, unchanged;
+    - authenticated {statement_timeout=8s}, unchanged;
+    - can_on_node 73e17fff, is_system_admin 76c965bd, jawaban_untuk_pemeriksaan 53a4588a, release_is_professional f9bfc447, all identical to BEFORE.
+  - Remaining: Second Eye computes the same T-md5 on a local database built from 8598a1e5, expected 149d60d7, for Sharon's S8.
+- **W1 opens** after P1's merge, per the approved order.
