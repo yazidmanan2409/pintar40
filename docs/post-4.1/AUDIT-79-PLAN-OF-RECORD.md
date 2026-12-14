@@ -3318,3 +3318,11 @@ Owner decision, in substance:
 - E7b design final 0c54f0ef: Sharon, Daisy and Z-UX confirmed. Build-ready conditions met on paper (Sharon, 23:38Z).
 - Staging BEFORE addendum (read-only): presented_items indexes = pkey, (session_id, position), (session_id, item_id), presented_items_item_idx (item_id). Role config: authenticated statement_timeout=8s, anon 3s, service_role none.
 - Expected AFTER: client_rpc_registry 346 -> 348; indexes unchanged; role config unchanged; pin 336.
+
+### 14 Dec 01:25Z — E7b PR #79 frozen; CI gate blocked; owner-approved gate repair
+
+- PR #79 (draft) frozen at 9197d2b2 (tree 42c63f24, base main e16a29c8). 15 files, no protected paths. Builder preflight PASS (suite 1774/0).
+- CI 49189133475 failed twice at the proof-reuse gate before any test ran: the historical successful-run lookup could not read one earlier run's job list (persistent HTTP 502 from the API). The single permitted re-run is spent. No E7b test evidence exists yet on this sha.
+- Owner approved a separate, narrowly scoped fix to audit/ci/proof-reuse.mjs: PRs to main skip the historical lookup entirely and always run in full; starvation check and aggregate verdict unchanged; an unreadable historical job list is never proof; focused regression tests; no workflow change. Sharon reviews before merge.
+- The pull_request job checks out the PR's merge ref, so the fix's own CI runs the fixed script. If it is still blocked, that is reported; any bootstrap needs separate owner approval.
+- After the fix merges and main is green: #79 updated against main, new head pinned, all applicable CI, security and journey checks repeated. No E7b merge or acceptance before that.
