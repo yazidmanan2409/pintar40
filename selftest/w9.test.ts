@@ -54,7 +54,8 @@ export const w9Tests: SelfTest[] = [
         c.expect(/value=\{nilaiMetrik\(e\.metric_id, e\.value, locale\)\}/.test(src) && !/function nilai\(/.test(src) && !/value=\{nilai\(/.test(src),
           `${p.join("/")} still guesses a unit from the value`);
       }
-      const bukti = baca("src", "app", "mengajar", "[kelas]", "bukti", "page.tsx");
+      // AR-D3: the page's Pemahaman/Kenaikan pair moved into PasanganBukti (so a test can render it); «Lihat bukti» is both files
+      const bukti = baca("src", "app", "mengajar", "[kelas]", "bukti", "page.tsx") + "\n" + baca("src", "components", "bukti", "PasanganBukti.tsx");
       c.expect(/nilaiMetrik\("class\.comprehension", v, locale\)/.test(bukti) && /nilaiMetrik\("class\.net_gain", v, locale\)/.test(bukti)
           && !/mengajar\.bukti\.poin/.test(bukti),
         "«Lihat bukti» formats its two figures by itself rather than through the one rule");

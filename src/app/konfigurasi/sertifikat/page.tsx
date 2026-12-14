@@ -19,6 +19,7 @@ import { judulHalaman } from "@/lib/judul-halaman";
 import { KODE_CABUT, KODE_GANTI, KEADAAN_SERTIFIKAT, type KeadaanSertifikat, type KodeCabut, type KodeGanti } from "@/lib/sertifikat-cabut-kontrak";
 import { kalimatHasil } from "@/lib/galat-kontrak";
 import TombolKirim from "@/components/TombolKirim";
+import AlasanNonaktif from "@/components/AlasanNonaktif";
 import KonfirmasiBahaya from "@/components/KonfirmasiBahaya";
 import { putuskanTinjauanAksi } from "@/app/studio/soal-actions";
 import { kodeKoreksiDariGalat, kunciKodeKoreksi, KODE_KOREKSI, type KodeKoreksi } from "@/lib/soal-kontrak";
@@ -34,7 +35,9 @@ type Sertifikat = {
 };
 type Sp = { cari?: string; hal?: string; pilih?: string; hasil?: string; kode?: string; jenis?: string; tinjau?: string; ref?: string; baris?: string; sertifikat?: string };
 type Ditinjau = { tinjauan: string; sertifikat: string; nomor: string; nama: string; paket: string | null; dibuka_pada: string;
-  sebelum: number | null; sesudah: number | null; target: number | null; boleh_putuskan: boolean };
+  sebelum: number | null; sesudah: number | null; target: number | null; boleh_putuskan: boolean;
+  /** whether the result in force still passes (the database's sertifikat_hasil_lulus); absent from an older read */
+  hasil_masih_lulus?: boolean | null };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -184,8 +187,11 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
                       <textarea id={`tinjau-alasan-${r.tinjauan}`} name="alasan" className="pin-input pin-alasan-isian" required minLength={10} maxLength={300}
                         aria-describedby={`tinjau-arti-${r.tinjauan}`} />
                     </div>
+                    {/* E4c: the database's own answer, before the press (the same rule as the refusal); «Cabut» stays available */}
+                    {r.hasil_masih_lulus === false ? <AlasanNonaktif id={`tinjau-tidak-lulus-${r.tinjauan}`}>{s("studio.koreksi.sertifikat.tidak_lulus")}</AlasanNonaktif> : null}
                     <div className="pin-actions">
-                      <TombolKirim className="pin-btn pin-primary" sibuk={s("tombol.memproses")} name="keputusan" value="CONFIRMED">
+                      <TombolKirim className="pin-btn pin-primary" sibuk={s("tombol.memproses")} name="keputusan" value="CONFIRMED"
+                        disabled={r.hasil_masih_lulus === false} aria-describedby={r.hasil_masih_lulus === false ? `tinjau-tidak-lulus-${r.tinjauan}` : undefined}>
                         {s("config.tinjau_sertifikat.konfirmasi")}<span className="pin-sr"> · {r.nomor}</span>
                       </TombolKirim>
                       <KonfirmasiBahaya id={`cabut-${r.tinjauan}`} tombol={s("config.tinjau_sertifikat.cabut")}

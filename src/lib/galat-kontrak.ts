@@ -41,12 +41,15 @@ export const KODE_GALAT = [
  * - RELEASE_MOVE_STARTED: a learner has already started the assignment, so a
  *   correction is a new assignment (INV-24);
  * - RELEASE_MOVE_NO_CYCLE_DEFINITION: the target release has no pre-test and
- *   post-test for the cycle to move with.
+ *   post-test for the cycle to move with;
+ * - RELEASE_MOVE_TARGET_UNAVAILABLE (E4a): the target can no longer be chosen for this class: not in the line, not owned or
+ *   distributed, or not published. ONE code for the three on purpose (no per-cause code: nothing to enumerate); its sqlstate is
+ *   the refusal's own (the two older ones keep theirs), so it is read by its DETAIL alone.
  * PR060's other refusal (SESSION_RELEASE_MISMATCH) and PR061's
  * (QUICK_RULES_FIXED) are not a reader's to act on: they stay ACTION_FAILED,
  * with a reference, whatever their message says.
  */
-export const KODE_PINDAH = ["RELEASE_MOVE_STARTED", "RELEASE_MOVE_NO_CYCLE_DEFINITION"] as const;
+export const KODE_PINDAH = ["RELEASE_MOVE_STARTED", "RELEASE_MOVE_NO_CYCLE_DEFINITION", "RELEASE_MOVE_TARGET_UNAVAILABLE"] as const;
 
 /**
  * D-085 M9: THE FOUR REFUSALS OF A CLASS MOVE, from Konfigurasi's «Pindah
@@ -113,6 +116,8 @@ export const KODE_ANTAR_SEKOLAH = [
   "TRANSFER_ALREADY_ENROLLED",
   // Z V5 (R-24, 20270123150000): an authorised transfer whose sending-school enrolment has closed since
   "TRANSFER_SOURCE_CLOSED",
+  // E5 (L-38): the same refusal told to the RECEIVING school, with none of the sender's facts (its words: galat.transfer_tak_dapat_dijalankan)
+  "TRANSFER_TAK_DAPAT_DIJALANKAN",
 ] as const;
 export const KODE_ANTAR_SEKOLAH_DARI_DB: Record<string, (typeof KODE_ANTAR_SEKOLAH)[number]> = {
   DESTINATION_INVALID: "TRANSFER_DESTINATION_INVALID",
@@ -128,6 +133,7 @@ export const KODE_ANTAR_SEKOLAH_DARI_DB: Record<string, (typeof KODE_ANTAR_SEKOL
   PLACE_INVALID: "TRANSFER_PLACE_INVALID",
   TRANSFER_ALREADY_ENROLLED: "TRANSFER_ALREADY_ENROLLED",
   TRANSFER_SOURCE_CLOSED: "TRANSFER_SOURCE_CLOSED",
+  TRANSFER_NOT_EXECUTABLE: "TRANSFER_TAK_DAPAT_DIJALANKAN",
 };
 
 /** BOB-44: enrolling a person for professional learning, refused by PR090 with the code in DETAIL. */
@@ -202,6 +208,9 @@ export const KODE_KONTEN = [
   // Daisy F8 (8 Nov; UX-01): «Tandai lolos pemeriksaan» runs the content check first, and an ERROR it finds holds the
   // step: an ERROR is repaired, never acknowledged away (acknowledge_finding)
   "CONTENT_CHECK_ERRORS",
+  // E2a: the database holds the check at the mark, the approval, the seal and the publication (20270131120000)
+  "CONTENT_CHECK_NOT_RUN", "CONTENT_MARK_STALE",
+  "CONTENT_APPROVE_CHECK_ERRORS", "CONTENT_SEAL_CHECK_ERRORS", "CONTENT_PUBLISH_CHECK_ERRORS",
   // F1-R1b (§3 point 5): a question whose key was corrected moves on once each option has its rationale again
   "CONTENT_RATIONALE_OWED",
 ] as const;
@@ -359,6 +368,8 @@ export function kodeGalat(e: GalatDb): KodeGalat {
   if (state === "PR020" && e?.details === "STRUCTURE_PLACE_INACTIVE") return "ACTION_PLACE_INACTIVE";
   // DAISY-31: a release move's two refusals by their DETAIL; every other PR060
   // and PR061 is ACTION_FAILED before any message pattern can reword it
+  // E4a: the target's three refusals (not in the line, not owned or distributed, not published) carry ONE detail code, whatever their sqlstate
+  if (e?.details === "RELEASE_MOVE_TARGET_UNAVAILABLE") return "RELEASE_MOVE_TARGET_UNAVAILABLE";
   if (state === "PR060" && (KODE_PINDAH as readonly string[]).includes(e?.details ?? "")) return e!.details as KodePindah;
   if (state === "PR060" || state === "PR061") return "ACTION_FAILED";
   // D-088(b): no school pass mark for the lesson
@@ -405,6 +416,13 @@ export function kodeGalat(e: GalatDb): KodeGalat {
 const POLA_KONTEN: ReadonlyArray<readonly [RegExp, KodeKonten]> = [
   [/^content rows are created at INGESTED/, "CONTENT_CREATED_NOT_INGESTED"],
   [/^illegal content transition /, "CONTENT_TRANSITION_INVALID"],
+  // E2a (content_check_assert, 20270131120000): the database's own check at each step
+  [/^the content check has not been run on the package as it is now/, "CONTENT_CHECK_NOT_RUN"],
+  [/^the package changed after its content check/, "CONTENT_MARK_STALE"],
+  [/^the content check found errors that must be fixed/, "CONTENT_CHECK_ERRORS"],
+  [/^the content check, run again at approval, found errors/, "CONTENT_APPROVE_CHECK_ERRORS"],
+  [/^the content check, run again when the release is sealed, found errors/, "CONTENT_SEAL_CHECK_ERRORS"],
+  [/^the content check, run again before publishing, found errors/, "CONTENT_PUBLISH_CHECK_ERRORS"],
   [/^approving content requires CAN_REVIEW/, "CONTENT_REVIEW_NOT_ALLOWED"],
   [/^APPROVED requires a reviewer/, "CONTENT_REVIEWER_REQUIRED"],
   [/^APPROVED requires a known author/, "CONTENT_AUTHOR_UNKNOWN"],

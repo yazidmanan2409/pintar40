@@ -122,6 +122,7 @@ export const retroTests: SelfTest[] = [
       // Every element that draws an empty sentence (a key with «kosong») is the Empty state, or declared here
       const SEBARIS: Record<string, string> = {
         "src/app/belajar/page.tsx#pembelajaran.kosong_arti": "the second line under a Kosong: what would fill it",
+        "src/app/mengajar/[kelas]/uji-cepat/page.tsx#mengajar.cepat.bab.kosong.jalan": "E4b3 (Daisy): the second line under a Kosong: the way on, what would fill it",
         "src/app/studio/paket/[course]/page.tsx#studio.soal.kosong": "A1: an empty lesson opened from the jump shows its title and this line (A1 §states)",
         "src/components/struktur/PanelStruktur.tsx#config.struktur.kosong": "imported outside Next by its tests (experience): no next/link",
         "src/components/bukti/KeadaanHariIni.tsx#mengajar.bukti.kosong": "imported outside Next by its tests (W8-K01)",

@@ -115,6 +115,8 @@ function skenario(c: Checks, repoRoot: string): Record<string, string> | null {
     langkah("c36_z", "guru", putuskan(G("z"), "HAPUS")),
     langkah("c36_asal", "guru", `select string_agg(concat_ws(':', e ->> 'keputusan', e ->> 'diubah', e ->> 'model'), ',' order by e ->> 'keputusan')
         from jsonb_array_elements(public.ai_asal_paket(${G("d1")})) e`),
+    // RESTATED (E2a, 20270131120000): the database holds the content check at the mark; the author runs it first, as the screen does
+    langkah("c36_periksa", "guru", `select public.validate_course_content(${G("d1")}) + public.run_mcq_quality(${G("d1")}) >= 0`),
     langkah("c36_aju", "guru", `select public.langkah_konten(${G("d1")}, 'STRUCTURED')::text || '|' || public.langkah_konten(${G("d1")}, 'VALIDATED')::text
         || '|' || public.langkah_konten(${G("d1")}, 'IN_REVIEW')::text`),
     langkah("c36_setuju", "kadep", `select public.langkah_konten(${G("d1")}, 'APPROVED')::text`),

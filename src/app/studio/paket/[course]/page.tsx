@@ -9,7 +9,7 @@ import LangkahTerbit from "@/components/studio/LangkahTerbit";
 import { LANGKAH, bolehMengambil, kunciSalinan, posisiPaket } from "@/components/studio/langkah";
 import { enumLabel, format, t, type HleEvent } from "@/lib/hle";
 import { KODE_HAMBATAN, kalimatHambatan, type Hambatan } from "@/lib/terbitan-kontrak";
-import { bacaHasil, kalimatHasil, rujukan } from "@/lib/galat-kontrak";
+import { bacaHasil, kalimatHasil, kunciKode, rujukan, KODE_PINDAH } from "@/lib/galat-kontrak";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolah } from "@/lib/zona-sekolah";
 import { button, can, card, field, label, studioInstitutions } from "../../_lib";
@@ -17,7 +17,9 @@ import {
   moveReleaseAction, runValidationAction,
 } from "../../actions";
 import TombolKirim from "@/components/TombolKirim";
+import AlasanNonaktif from "@/components/AlasanNonaktif";
 import HasilDi from "@/components/HasilDi";
+import { barisHasilTanpaFormulir } from "@/lib/koreksi-hasil";
 import BarisHasil from "@/components/BarisHasil";
 import Kosong from "@/components/Kosong";
 import TemuanKelompok from "@/components/studio/TemuanKelompok";
@@ -152,7 +154,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
   const [{ data: rilisGaris }, { data: assignments }] = await Promise.all([
     supabase.from("plp_releases").select("id, course_id, version_label, status, published_at")
       .in("course_id", garis.length > 0 ? garis : [courseId]).order("published_at", { ascending: true }),
-    supabase.from("learning_assignments").select("id, plp_release_id, status, node_id")
+    supabase.from("learning_assignments").select("id, plp_release_id, status, node_id, institution_id")
       .in("course_id", garis.length > 0 ? garis : [courseId]).eq("status", "ACTIVE"),
   ]);
   // a course this one has been corrected by: the newest of the line after it, when there is one
@@ -340,13 +342,34 @@ export default async function Paket({ params, searchParams }: { params: Params; 
   // C1w (C1-R2): a published correction REPLACES its predecessor (C1w's publish_release), which then no longer reads as
   // published, so «two published releases» stopped being the condition: an assignment may move when the line holds a
   // published release other than the one it is on
-  const bolehPindah = can(inst, "CAN_ASSIGN_LEARNING")
-    && (assignments ?? []).some((a) => published.some((r) => r.id !== a.plp_release_id));
-  const kelasIds = bolehPindah ? [...new Set((assignments ?? []).map((a) => a.node_id as string))] : [];
+  // E4a: the move is the ASSIGNMENT's school's act (the database's move asks CAN_ASSIGN_LEARNING there, on content the school owns
+  // or holds by distribution), so the page asks the same can() in each assignment's own school, never in the course owner's; an
+  // assignment of a school the reader holds no such capability in is not drawn at all (no form, no class name)
+  const pindahan = (assignments ?? []).filter((a) =>
+    can(institutions.find((i) => i.id === a.institution_id), "CAN_ASSIGN_LEARNING"));
+  const bolehPindah = pindahan.some((a) => published.some((r) => r.id !== a.plp_release_id));
+  // Sharon's Addendum 2 (E4a): the same cause as Pustaka's: a press answered for a class whose last option has gone leaves no form, so no
+  // section, and the answer stood nowhere. ONE rule (src/lib/koreksi-hasil.ts): the heading and that one line, for a row the page lists
+  const hasilTanpaForm = barisHasilTanpaFormulir(sp, pindahan.map((a) => a.id as string), bolehPindah ? pindahan.map((a) => a.id as string) : []);
+  const kelasIds = bolehPindah ? [...new Set(pindahan.map((a) => a.node_id as string))] : [];
   const { data: kelasRows } = kelasIds.length > 0
     ? await supabase.from("org_nodes").select("id, name").in("id", kelasIds)
     : { data: [] as Array<{ id: string; name: string }> };
   const namaKelas = new Map(((kelasRows ?? []) as Array<{ id: string; name: string }>).map((k) => [k.id, k.name]));
+  // E2a: whether the content check still holds on the package as it is now (the database's own read; null for a reader who may not ask)
+  const periksaKeadaan = await supabase.rpc("content_check_state", { p_course: courseId })
+    .then(({ data, error }) => (!error && (data === "FRESH" || data === "STALE" || data === "NONE") ? data : null));
+  // E3a: the move's OWN refusal codes, asked of the database before the button is drawn (release_move_readiness); the database still
+  // decides when the button is pressed, and a refusal then is the same code, shown by name. A read that fails or says nothing
+  // draws the button as before.
+  const pindahKode = new Map<string, string[]>();
+  if (bolehPindah) {
+    await Promise.all(pindahan.flatMap((a) => published.filter((r) => r.id !== a.plp_release_id).map(async (r) => {
+      const { data, error } = await supabase.rpc("release_move_readiness", { p_assignment: a.id as string, p_to_release: r.id as string });
+      const kode = error || !Array.isArray(data) ? [] : (data as unknown[]).filter((k): k is string => typeof k === "string" && (KODE_PINDAH as readonly string[]).includes(k));
+      pindahKode.set(`${a.id}|${r.id}`, kode);
+    })));
+  }
   const sekarangDi = (rilis: string) => (rilisGaris ?? []).find((r) => r.id === rilis)?.published_at as string | null | undefined;
 
   return (
@@ -642,6 +665,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
         zona={zona}
         hasilIsi={hasilIsi}
         drafAiBelum={drafAiBelum}
+        periksa={periksaKeadaan}
         kembali={kembali}
         unggahPerbaikan={unggahPerbaikan}
       />
@@ -744,14 +768,21 @@ export default async function Paket({ params, searchParams }: { params: Params; 
         </section>
       ) : null}
 
-      {bolehPindah ? (
+      {bolehPindah || hasilTanpaForm.length > 0 ? (
         <section className={card} id="koreksi">
           {/* Polish batch 2 (UX-16): this moves an assignment that exists, and
               each form says which class it moves and where that class is now. */}
           <h2 className="pin-studio-h3">{s("studio.paket.pindah.judul")}</h2>
           {/* E-K4: a move is answered in its assignment's block; here only when it names none on this page */}
-          <HasilDi q={sp} bagian="koreksi" kalimat={banner} barisDiHalaman={(assignments ?? []).map((a) => a.id as string)} />
-          {(assignments ?? []).map((a) => (
+          {hasilTanpaForm.map((id) => <HasilDi key={id} q={sp} bagian="koreksi" baris={id} kalimat={banner} />)}
+          {bolehPindah ? pindahan.map((a) => {
+            const tujuanA = published.filter((r) => r.id !== a.plp_release_id);
+            const kodeDi = (r: { id: unknown }) => pindahKode.get(`${a.id}|${r.id}`) ?? [];
+            // a started class cannot move to any release; a release with no cycle definition is refused as a target
+            const sudahMulai = tujuanA.some((r) => kodeDi(r).includes("RELEASE_MOVE_STARTED"));
+            const tanpaSiklus = tujuanA.some((r) => kodeDi(r).includes("RELEASE_MOVE_NO_CYCLE_DEFINITION"));
+            const semuaTertutup = tujuanA.length > 0 && tujuanA.every((r) => kodeDi(r).length > 0);
+            return (
             <div key={a.id}>
             <form action={moveReleaseAction} id={`koreksi-${a.id}`} className="pin-baris-aksi">
               <input type="hidden" name="course" value={courseId} />
@@ -764,10 +795,10 @@ export default async function Paket({ params, searchParams }: { params: Params; 
               </p>
               <label className={label}>
                 <span>{s("studio.paket.pindah.tujuan")}</span>
-                <select className={field} name="release" defaultValue="">
+                <select className={field} name="release" defaultValue="" disabled={sudahMulai} aria-describedby={sudahMulai || semuaTertutup ? `koreksi-alasan-${a.id}` : undefined}>
                   <option value="" disabled>—</option>
-                  {published.filter((r) => r.id !== a.plp_release_id).map((r) => (
-                    <option key={r.id} value={r.id}>{when(r.published_at)}</option>
+                  {tujuanA.map((r) => (
+                    <option key={r.id} value={r.id} disabled={kodeDi(r).length > 0}>{when(r.published_at)}</option>
                   ))}
                 </select>
               </label>
@@ -775,12 +806,16 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                 <span>{s("studio.paket.koreksi_alasan")}</span>
                 <input className={field} name="alasan" required />
               </label>
-              <TombolKirim className={button} sibuk={s("tombol.menyimpan")}>{s("studio.paket.pindah.tombol")}</TombolKirim>
+              <TombolKirim className={button} sibuk={s("tombol.menyimpan")} disabled={sudahMulai || semuaTertutup} aria-describedby={sudahMulai || semuaTertutup ? `koreksi-alasan-${a.id}` : undefined}>{s("studio.paket.pindah.tombol")}</TombolKirim>
             </form>
+            {/* E3a, E4b1: the offered state says why, by the move's own code (the words the refusal uses), through AlasanNonaktif and named by the button and the select */}
+            {sudahMulai ? <AlasanNonaktif id={`koreksi-alasan-${a.id}`}>{s(kunciKode("RELEASE_MOVE_STARTED"))}</AlasanNonaktif>
+              : tanpaSiklus ? <AlasanNonaktif id={`koreksi-alasan-${a.id}`}>{s(kunciKode("RELEASE_MOVE_NO_CYCLE_DEFINITION"))}</AlasanNonaktif> : null}
             <SimpanIsian form={`koreksi-${a.id}`} ditolak={ditolak("koreksi")} pemilik={pemilik} />
             <HasilDi q={sp} bagian="koreksi" baris={a.id as string} kalimat={banner} />
             </div>
-          ))}
+            );
+          }) : null}
         </section>
       ) : null}
     </div>

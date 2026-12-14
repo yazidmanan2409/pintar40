@@ -118,6 +118,26 @@ exception when others then
   if sqlerrm !~ 'security-definer' then raise; end if;
 end $$;
 
+-- T1: a school a fixture numbers gets a code (institutions.namespace) of its own. One school per call: a second call
+-- runs as its own statement, so it sees the first school's code and cannot take it; two schools in ONE update read
+-- the same snapshot and can both pick one code (institutions_namespace_unique, L1F4-K01..K08 on main 6671ab42).
+-- Letters A-Z from the seed's md5 bytes; a school that already has a code keeps it.
+create or replace function selftest.kode_sekolah(p_inst uuid, p_benih text) returns text
+language plpgsql set search_path = public, pg_temp as $$
+declare v text;
+begin
+  select i.namespace into v from public.institutions i where i.id = p_inst;
+  if v is not null then return v; end if;
+  select q.x into v from generate_series(1, 1000) g,
+    lateral (select string_agg(chr(65 + get_byte(decode(md5(p_benih || ':' || g), 'hex'), k) % 26), '' order by k) x
+               from generate_series(0, 2) k) q
+   where not exists (select 1 from public.institutions t where upper(t.namespace) = q.x)
+   order by g limit 1;
+  if v is null then raise exception 'no free school code for seed %', p_benih; end if;
+  update public.institutions set namespace = v where id = p_inst;
+  return v;
+end $$;
+
 -- Privileges the harness needs on its own schema (CI-01). The helpers above
 -- switch the session role (`set local role authenticated` / `anon`), so every
 -- later `selftest.*` call in run_fable01() is made as that role, not as the

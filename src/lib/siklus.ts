@@ -534,6 +534,23 @@ export function habisBoleh(adaSesuatu: boolean, target: Putusan | null | undefin
   return !adaSesuatu && !hasilTanpaPutusan({ keadaan: target ?? null });
 }
 
+/**
+ * AR-E (E1, ARE-K01): the honest end's words for a learner whose Uji Penguasaan is «Belum lulus» (or below target) with nothing on
+ * offer: the chapter is finished and cannot be taken again yet, never «everything is finished». Pure.
+ */
+export function belumLulus(target: Putusan | null | undefined): boolean {
+  return target === "BELUM" || target === "BELUM_CAPAI";
+}
+/** The honest end on `/lanjut`: its heading and line. A chapter not passed says it cannot be taken again yet; every other keeps the old words. */
+export function kataHabis(target: Putusan | null | undefined): { judul: string; isi: string } {
+  return belumLulus(target) ? { judul: "siklus.habis.belum_judul", isi: "siklus.habis.belum_isi" } : { judul: "siklus.habis.judul", isi: "siklus.habis.isi" };
+}
+/** The honest end on the home: the line (the heading stays): the chapters' results are below when any is not passed. */
+export function barisHabisBeranda(capaian: Iterable<Putusan | null | undefined>): string {
+  for (const c of capaian) if (belumLulus(c)) return "siklus.habis.belum_beranda";
+  return "siklus.habis.isi";
+}
+
 /** AR-C row 5b, Daisy R5-D: the lead panel's heading and line: a 5b state's own (hasil.*, its _arti), else the step's. Pure. */
 export function kataPanel(p: Posisi, tanpaPutusan: KeadaanTanpaPutusan | null | undefined): { judul: string; arti: string | null } {
   if (tanpaPutusan === "TIDAK_DIHITUNG") return { judul: "hasil.tidak_dihitung", arti: "hasil.tidak_dihitung_arti" };

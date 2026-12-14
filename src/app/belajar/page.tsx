@@ -9,7 +9,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { currentViewer } from "@/lib/auth";
 import { currentLocale } from "@/lib/locale";
 import * as engine from "@/lib/assessment-engine";
-import { posisi, peringkat, utamaDenganTanpaPutusan, catatanTampil, kalimatKesempatan, teksKesempatan, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
+import { barisHabisBeranda, posisi, peringkat, utamaDenganTanpaPutusan, catatanTampil, kalimatKesempatan, teksKesempatan, lessonRead, putusan, tanpaPemetaan, sesiTerbuka, perluCekTawaran, tanpaMulai, type Kandidat, type Putusan } from "@/lib/siklus";
 import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import Tur from "@/components/tur/Tur";
@@ -343,13 +343,14 @@ export default async function Belajar({
             persona={persona}
             catatan={tanpaPutusan ? null : barisKartu(utama, catatanTampil(utama.posisi, catatan.get(utama.tugas.learning_assignment_id)))}
             tanpaPutusan={tanpaPutusan}
+            target={capaian.get(utama.tugas.learning_assignment_id) ?? null}
           />
         ) : tugas.length > 0 && !menunggu ? (
           /* THE HONEST END (J6.13), on the home as on «Apa berikutnya»: the same words, standing where the next step would. */
           <section className="pin-sec" id="pin-habis" aria-labelledby="pin-habis-judul">
             <h2 id="pin-habis-judul">{s("siklus.habis.judul")}</h2>
             <div className="pin-tugas">
-              <span className="pin-tstatus">{s("siklus.habis.isi")}</span>
+              <span className="pin-tstatus">{s(barisHabisBeranda(capaian.values()) as HleEvent)}</span>
             </div>
           </section>
         ) : null}

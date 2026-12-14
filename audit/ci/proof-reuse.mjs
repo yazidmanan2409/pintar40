@@ -22,7 +22,13 @@
 //        lies: tsconfig compiles every **/*.ts and **/*.mts, and lint reads every script, docs/ included. Renames
 //        count as both of their paths (--no-renames).
 //    CI-W02 keeps this true: it fails if anything CI executes starts reading these paths.
-//    Never for a pull request into main: that run is the merge gate, and main's ruleset requires its own verdict.
+//    Never for a pull request into main: that run is the merge gate, and main's ruleset requires its own verdict. For such a
+//    pull request this job does not even ask: it makes NO request about earlier runs or their jobs (14 Dec: GitHub kept
+//    answering HTTP 502 for the job list of one old run, and a lookup that could never matter killed the proof job and
+//    with it every test job of the pull request).
+//    Where reuse is permitted, a historical run list or job list that cannot be read is NEVER proof: that candidate (or the
+//    whole list) is not reusable, the summary says so, and CI runs in full. Not reading evidence can only make CI test
+//    more, never less; the search never turns an error into a success, and `verdict` still requires every job to succeed.
 //
 // THE RULE: an outcome of this job is never success with skipped proof. DEFERRED and ALREADY PROVEN both cancel the
 // run, so its conclusion is `cancelled`. If the cancellation does not take hold within 90 s, this job fails, so the
@@ -79,6 +85,44 @@ export function reusable({ onMain, mergeGate = false, run, selftestConclusion, c
   return { ok: true, why: changed.length ? `differs only in ${changed.length} unread document(s)` : "is the same commit" };
 }
 
+/**
+ * The search for an earlier run that proves this commit (step 2). `api(path)` and `diff(sha)` are injected so a test can drive it
+ * without a network. Returns `{ run, why }` for the first reusable run, or null (CI runs in full). It never throws on an
+ * unreadable history, and an unreadable history is never proof.
+ */
+export async function searchProof({ api, onMain, mergeGate, sha, runId, now, maxAgeHours = 72, diff, say = () => {} }) {
+  // a pull request into main is the merge gate and runs in full whatever history says: it asks nothing about history
+  if (mergeGate) return null;
+  let done;
+  try {
+    done = await api(onMain
+      ? `/actions/workflows/ci.yml/runs?status=success&head_sha=${sha}&per_page=30`
+      : `/actions/workflows/ci.yml/runs?status=success&per_page=30`);
+  } catch (e) {
+    say(`The list of earlier successful runs could not be read (${e.message}): nothing is proven from it, so CI runs in full.`);
+    return null;
+  }
+  const unreadable = [];
+  for (const run of done.workflow_runs ?? []) {
+    if (String(run.id) === String(runId)) continue;
+    let runJobs;
+    try {
+      runJobs = (await api(`/actions/runs/${run.id}/jobs?per_page=100`)).jobs;
+    } catch (e) {
+      // an unreadable job list is not evidence that the strict selftest ran: this candidate is not reusable
+      unreadable.push(run.id);
+      say(`Earlier run ${run.id}: its job list could not be read (${e.message}), so it is not reusable evidence.`);
+      continue;
+    }
+    const selftestConclusion = runJobs.find((j) => j.name === SELFTEST_JOB)?.conclusion ?? "missing";
+    const changed = diff(run.head_sha);
+    const v = reusable({ onMain, mergeGate, run, selftestConclusion, changed, now, maxAgeHours });
+    if (v.ok) return { run, why: v.why };
+  }
+  if (unreadable.length) say(`${unreadable.length} earlier run(s) were skipped because their job list could not be read; none of them counts as proof.`);
+  return null;
+}
+
 async function main() {
   const { GH_TOKEN, REPO, GITHUB_REF_NAME, GITHUB_SHA, GITHUB_RUN_ID, GITHUB_OUTPUT, GITHUB_STEP_SUMMARY } = process.env;
   const minutes = Number(process.env.STARVED_MINUTES || 10);
@@ -126,24 +170,16 @@ async function main() {
   // 2. already proven. On main (E1, D-128) only a successful run on this exact commit qualifies; elsewhere, as before.
   const onMain = GITHUB_REF_NAME === "main";
   const mergeGate = process.env.GITHUB_EVENT_NAME === "pull_request" && process.env.GITHUB_BASE_REF === "main";
-  const done = await api(onMain
-    ? `/actions/workflows/ci.yml/runs?status=success&head_sha=${GITHUB_SHA}&per_page=30`
-    : `/actions/workflows/ci.yml/runs?status=success&per_page=30`);
-  for (const run of done.workflow_runs) {
-    if (String(run.id) === String(GITHUB_RUN_ID)) continue;
-    const runJobs = (await api(`/actions/runs/${run.id}/jobs?per_page=100`)).jobs;
-    const selftestConclusion = runJobs.find((j) => j.name === SELFTEST_JOB)?.conclusion ?? "missing";
-    let changed = null;
-    try {
-      changed = execFileSync("git", DIFF_ARGS(run.head_sha, GITHUB_SHA), { encoding: "utf8" }).split("\n").filter(Boolean);
-    } catch { /* that commit is not in this checkout's history */ }
-    const v = reusable({ onMain, mergeGate, run, selftestConclusion, changed, now: Date.now(), maxAgeHours });
-    if (v.ok) {
-      say(`**ALREADY PROVEN** by CI run ${run.id} on \`${run.head_sha.slice(0, 7)}\` (${run.html_url}), whose strict selftest ran ` +
-          `and succeeded: this commit ${v.why}. This run cancels itself and is not evidence; run ${run.id} is.`);
-      out("proven", "true"); out("proven_by", run.id);
-      await cancelSelf();
-    }
+  const found = await searchProof({
+    api, onMain, mergeGate, sha: GITHUB_SHA, runId: GITHUB_RUN_ID, now: Date.now(), maxAgeHours, say,
+    diff: (from) => { try { return execFileSync("git", DIFF_ARGS(from, GITHUB_SHA), { encoding: "utf8" }).split("\n").filter(Boolean); } catch { return null; /* that commit is not in this checkout's history */ } },
+  });
+  if (found) {
+    const { run, why } = found;
+    say(`**ALREADY PROVEN** by CI run ${run.id} on \`${run.head_sha.slice(0, 7)}\` (${run.html_url}), whose strict selftest ran ` +
+        `and succeeded: this commit ${why}. This run cancels itself and is not evidence; run ${run.id} is.`);
+    out("proven", "true"); out("proven_by", run.id);
+    await cancelSelf();
   }
   say("Not proven by an earlier authoritative run: CI runs in full.");
 }

@@ -246,8 +246,8 @@ export default async function Kelas({
                   {keadaanRilis.get(x.id)?.keadaan === "DIGANTIKAN" ? (
                     <span className="pin-meta" data-rilis-diperbaiki="">
                       {s("mengajar.materi.ada_perbaikan").replace("{tanggal}", tanggal(keadaanRilis.get(x.id)!.penggantiTerbit ?? keadaanRilis.get(x.id)!.sejak, "hari", locale, zona))}
-                      {keadaanRilis.get(x.id)!.kursusKepala ? (
-                        <> · <Link className="pin-tautan" href={`/studio/paket/${keadaanRilis.get(x.id)!.kursusKepala}#koreksi`}>
+                      {keadaanRilis.get(x.id)!.tempat === "PUSTAKA" || keadaanRilis.get(x.id)!.kursusKepala ? (
+                        <> · <Link className="pin-tautan" href={keadaanRilis.get(x.id)!.tempat === "PUSTAKA" ? "/studio/kanonik#koreksi" : `/studio/paket/${keadaanRilis.get(x.id)!.kursusKepala}#koreksi`}>
                           {s("mengajar.materi.pindahkan")}<span className="pin-sr"> · {judulMateri(x.kursus)}</span>
                         </Link></>
                       ) : null}

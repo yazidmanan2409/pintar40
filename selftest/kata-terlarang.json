@@ -18,10 +18,6 @@
         {
           "kunci": "mengajar.murid1.dikoreksi_alasan",
           "alasan": "Describes one correction event, with its own reason (ARB-KATA addendum)."
-        },
-        {
-          "kunci": "config.koreksi_kunci.pemberitahuan",
-          "alasan": "Describes one correction event, with its date."
         }
       ],
       "flags": "i"
@@ -39,10 +35,6 @@
       "izin": [
         {
           "kunci": "mengajar.murid1.dikoreksi_alasan",
-          "alasan": "One correction event."
-        },
-        {
-          "kunci": "config.koreksi_kunci.pemberitahuan",
           "alasan": "One correction event."
         }
       ]

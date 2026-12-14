@@ -36,8 +36,9 @@ export const j613Tests: SelfTest[] = [
       }
       c.expect(/tugas\.length > 0 && menunggu \? \(\s*<p className="pin-intro">\{s\("siklus\.hari_ini"\)\}<\/p>/.test(src),
         "the home says «Ini yang sedang berjalan hari ini.» whether or not anything is waiting");
+      // RESTATED (E1, ARE-K01b): the heading is unchanged; the line is the old one unless a chapter is not passed (barisHabisBeranda)
       const habis = /\) : tugas\.length > 0 && !menunggu \? \(([\s\S]*?)\) : null\}/.exec(src)?.[1] ?? "";
-      c.expect(/id="pin-habis"/.test(habis) && /s\("siklus\.habis\.judul"\)/.test(habis) && /s\("siklus\.habis\.isi"\)/.test(habis),
+      c.expect(/id="pin-habis"/.test(habis) && /s\("siklus\.habis\.judul"\)/.test(habis) && /s\(barisHabisBeranda\(capaian\.values\(\)\) as HleEvent\)/.test(habis),
         "with every chapter finished and nothing waiting, the home does not say «Tidak ada lagi yang menunggu» where the next step would stand");
       c.expect(src.indexOf('id="pin-habis"') > src.indexOf("<PanelLanjut") && src.indexOf('id="pin-habis"') < src.indexOf('id="pin-diminta"'),
         "the honest end does not stand in the next step's place");

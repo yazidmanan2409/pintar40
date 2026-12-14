@@ -278,7 +278,7 @@ export const c1wLayarTests: SelfTest[] = [
         ["config.tinjau_sertifikat.baris", "{nama} · {paket} · hasil dihitung ulang {asli} → {baru}, target {t} · sejak {tanggal}", "staff"],
         ["config.tinjau_sertifikat.konfirmasi", "Konfirmasi berlaku", "staff"], ["config.tinjau_sertifikat.cabut", "Cabut", "staff"],
         ["config.tinjau_sertifikat.dikonfirmasi", "Dikonfirmasi setelah dihitung ulang · {alasan}", "staff"],
-        ["config.koreksi_kunci.pemberitahuan", "Penilaian satu soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", "staff"],
+        ["config.koreksi_kunci.pemberitahuan", "Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", "staff"],
       ];
       for (const [k, kata, untuk] of DAISY) {
         c.expect(id(k, untuk) === kata, `«${k}» is not Daisy's wording: «${id(k, untuk)}»`);
@@ -673,10 +673,11 @@ export const c1wLayarTests: SelfTest[] = [
           && sertifikatTepat && sertifikatDulu && !/data-baca-lagi/.test(m1)
           && !/\d+\s?%/.test(isi) && !/Hasil asli:\s*\d/.test(isi) && !isi.includes(id("siklus.delta_arti", "learner")),
           `the learner's result page (certificate ${keadaan || "none"}; order ${urut.join(",")}): «${isi.slice(0, 700)}»`);
-        // the class page: the assignment moved to the corrected release; nothing says «Ditarik»
+        // the class page. RESTATED (KC1, owner 7 Dec): the class has started (the learner sat above), so its assignment STAYS on its
+        // release and its test; nothing says «Ditarik». The corrected key still marks every sitting (the result above).
         const g2 = await (await guru.halaman(`/mengajar/${d.kelas}`)).text();
-        c.expect(!/data-rilis-dihentikan/.test(g2) && psql(`select plp_release_id <> ${lit(rel)} from public.learning_assignments where id = ${lit(la)}`) === "t",
-          "the class's assignment did not move to the corrected release");
+        c.expect(!/data-rilis-dihentikan/.test(g2) && psql(`select plp_release_id = ${lit(rel)} from public.learning_assignments where id = ${lit(la)}`) === "t",
+          "the class that had started did not stay on its release (KC1)");
         return c.verdict("«a wrong key, found and corrected», through the running app with no engineer: the author writes the question's key (mistyped) in the editor; the head of "
           + "department approves and locks, the admin publishes; the class sits (the learner answers the truly right option, sealed 50%); the content owner opens «Kunci "
           + "jawaban keliru?» and walks the three steps, step 2 giving the exact counts and the learner by name; she sees «Menunggu konfirmasi orang kedua» and, on the "

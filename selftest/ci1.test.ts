@@ -52,7 +52,7 @@ const tertulis = `select coalesce((select v.decision from public.certificate_rev
   || (select c.status::text from public.certificates c where c.id = ${G("cert")})`;
 
 /** C1W-S06's world: the bootstrap learner's sealed certificate under review through one governed key correction. */
-const dunia = (): string[] => [
+export const dunia = (): string[] => [
   `if ${S("boot")} = '' then raise exception 'the bootstrap school is absent'; end if;`,
   `perform selftest.purge_certificates();`,
   `perform set_config('c1.bs', selftest.boot_attempt(true)::text, true);`,
@@ -69,7 +69,7 @@ const dunia = (): string[] => [
   `perform set_config('c1.rm', public.hasil_murid_id(${G("bs")})::text, true);`,
 ];
 /** The harness's hand: the result in force below the mark (the sitting's mark raised above it). */
-const diBawahBatas = paksa(`update public.assessment_sessions set pass_mark = 0.99 where id = current_setting('c1.bs')::uuid`);
+export const diBawahBatas = paksa(`update public.assessment_sessions set pass_mark = 0.99 where id = current_setting('c1.bs')::uuid`);
 /** The harness's hand: the result in force keeps its mastery, its gate fails. */
 const gerbangGagal = paksa(`update public.assessment_results set safety_gate_passed = false where id = current_setting('c1.rm')::uuid`);
 /** The harness's hand: a newer row on the sitting that is not the result in force, passing or failing as asked. */

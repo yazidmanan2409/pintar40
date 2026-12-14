@@ -4054,6 +4054,11 @@
       "proves": "The CI efficiency gate (6 Oct): executes audit/ci/actions-spend.mjs's classify, judge and report on jobs shaped as GitHub's API returns them (selftest/ciwaste.test.ts). A job that never got a runner (no runner, no step) counts as queue time and costs nothing: the 5 Oct shape, 26 minutes queued, is 0 billable where the old measure said 26. A job that ran counts its runner minutes, rounded up per job for the estimate, and its wait as queue; a cancelled job that had started counts as cancelled after start; a skipped job counts for nothing. The waste alarm is red at 10 jobs that never got a runner after waiting over 5 minutes (not at 9), while 17 jobs a newer run superseded before a runner (0.6 minutes, no cost) are counted apart and are not waste, at a 16-minute wait, at a third attempt and at one commit run twice, even when it costs nothing, and not for a superseded (cancelled) run; over the advisory 600-minute reference the consumption is reported and never red on its own, and the report calls the estimate consumption, not a bill, with the billed amount on the owner's billing page (owner directives, 2 Dec); a job on a chargeable runner (neither the standard hosted group nor self-hosted) is red, a standard hosted or self-hosted one is not; the report gives compute, queue and the estimate apart."
     },
     {
+      "id": "CI-W04",
+      "runner": "static",
+      "proves": "CI-W04 (14 Dec), selftest/ciproof.test.ts, drives searchProof of audit/ci/proof-reuse.mjs with an injected api and reads its source: a pull request into main makes zero requests about earlier runs or jobs; where reuse is permitted an unreadable job list (HTTP 502) is never proof and never crashes the gate (the run is skipped and said so, a later readable run still proves; every list unreadable, or the run list itself, proves nothing and CI runs in full); a skipped, absent or failed strict selftest is not proof; the pull-request, code-change and main identical-commit rules still refuse; starvation, the merge-gate reading and cancel-on-proof are unchanged"
+    },
+    {
       "id": "CI-W02",
       "runner": "static",
       "proves": "The CI efficiency gate (D-119), that neither guard can make CI falsely green or falsely proven: executes audit/ci/proof-reuse.mjs's sameCode, DIFF_ARGS, reusable and starved, and reads the module and .github/workflows/ci.yml (selftest/ciwaste.test.ts). Only inert documents in docs/coordination, docs/reports and docs/deployment, and the staging request files, count as the same code; a code file there (.mts, .mjs, .ts, .json) never does, because tsconfig compiles every **/*.mts and lint reads every script; changed paths are listed with --no-renames, so a rename counts as both paths. Reuse needs a successful run on a branch, started by a push or a dispatch so that it tested its own head, whose strict selftest ran and succeeded, at most 72 hours old: never on main, never for a pull request run into main (the merge gate, whose verdict main's ruleset requires), never a pull request run (it tests a merge) or a run of unknown event, never a failed, cancelled or skipped-proof run, never a commit outside the history or a code change. A queued job of another run over 10 minutes old is starvation; a younger or running one is not. DEFERRED (starved) and ALREADY PROVEN both cancel the run, and a cancellation that does not take hold ends in exit 1, so neither is ever success. No file CI executes reads an unread path outside a comment. ci.yml runs the guard first (able to cancel its run), gates migrations and red cases on lint, typecheck and build, caps red cases at 15, supersedes per branch, filters exactly the inert unread documents, and ends in a verdict that needs every job and fails unless each succeeded."
@@ -6204,6 +6209,106 @@
       "id": "B0-C01",
       "runner": "static",
       "proves": "B0 (blocker 2), selftest/b0.test.ts, over two real connections, against migration 20270113170000: two administrators revoke each other. The first holds its transaction open; the second waits on the school's row (the platform's for SYSTEM_ADMIN) and is refused as the last usable holder once the first commits, by revoke_role, «Akhiri tugas» and «Ubah peran» at a school and by revoke_role at the platform, so concurrent revocations cannot reach zero usable administrators. The refused side rolls back whatever it was answered; the seeded administrators stand afterwards"
+    },
+    {
+      "id": "E7B-A01",
+      "runner": "static",
+      "proves": "E7b (C-8, L-71), selftest/e7b-app.test.ts, reads the source of src/app/pimpinan/[simpul]/soal (page and action) and src/app/pimpinan/[simpul]/page.tsx: Daisy's 15 words exactly in both languages; the page reads only kunci_soal_lingkup and the reporter's state in chunks (no table, no learner source); one report link per question opens that question's form (fieldset in a region labelled by its heading, button described by it), never a details element; the key marked by its word, the corrected line the new key; next a real link with the cursor; the action authorises nothing; the node page asks kunci_soal_ringkas; five plants seen"
+    },
+    {
+      "id": "E7B-D07",
+      "runner": "static",
+      "proves": "E7b (C-8, L-71), selftest/e7b-db.test.ts, in the database, rolled back, against migration 20270201100000: a raise BETWEEN two pages: the paging key is the question id alone (total, unique, the cursor's own tuple), so a load with no change is the same page byte for byte, and a question reported between two pages stays on the page it was on (never skipped, never repeated, reported-first only within its page) and the traversal of both pages is the same set before and after"
+    },
+    {
+      "id": "E7B-D01",
+      "runner": "static",
+      "proves": "E7b (C-8, L-71), selftest/e7b-db.test.ts, in the database, rolled back, against migration 20270201100000: kunci_soal_lingkup, the head of department's read of the questions at or below a node: the department's head, a second head and a head over the school read; the sibling department's head, a dean, a teacher, the school's admin, a learner, another school's admin and head, a signed-out caller, a missing and a null node, a malformed cursor and a revoked appointment all get PR230 REPORT_NOT_ALLOWED; the answer, every question and every option carry exactly the listed fields (key-set equality: no learner, sitting, class, answer, option count or score); a question presented inside and outside is counted inside only; one presented only outside, and one of the same course presented by no sitting in the scope, are absent (never listed with a count of 0); reported questions come first; a cursor naming a question of another school is only a position"
+    },
+    {
+      "id": "E7B-D02",
+      "runner": "static",
+      "proves": "E7b (C-8, L-71), selftest/e7b-db.test.ts, in the database, rolled back, against migration 20270201100000: the raise agrees with the read (kunci_pelapor_sekolah asks the one helper kunci_hod_lingkup): the department's head and a head over the school raise; the sibling department's head, a dean and a head whose appointment was revoked are refused; for every person the read and the raise give the same verdict; the reporter's state is read only by those who may raise"
+    },
+    {
+      "id": "E7B-D03",
+      "runner": "static",
+      "proves": "E7b (C-8, L-71), selftest/e7b-db.test.ts, in the database, rolled back, against migration 20270201100000: kunci_soal_ringkas, the node page's two counts (reported, decided) and the outcome a head reads on the question after the owner's decider dismisses; every non-case gets PR230 REPORT_NOT_ALLOWED"
+    },
+    {
+      "id": "E7B-D04",
+      "runner": "static",
+      "proves": "E7b (C-8, L-71), selftest/e7b-db.test.ts, against migration 20270201100000: the two client reads are executable by authenticated alone (aclexplode: no PUBLIC, anon or service_role), the helper and kunci_pelapor_sekolah by nobody, each client read registered once as SCOPE / HEAD_OF_DEPARTMENT, no school or person argument, every function pins its search_path"
+    },
+    {
+      "id": "E7B-D05",
+      "runner": "static",
+      "proves": "E7b (C-8, L-71), selftest/e7b-db.test.ts, in the database, rolled back, against migration 20270201100000: plants each seen against the changed code: a dean admitted by the helper, the scope containment removed, a second disagreeing copy of the check in the read, a field added to the answer, an item id added to the counts, every question of the course listed, an out-of-scope sitting counted, the old school-wide raise restored"
+    },
+    {
+      "id": "E7B-D06",
+      "runner": "static",
+      "proves": "E7b (C-8, L-71), selftest/e7b-db.test.ts, in the database, rolled back, against migration 20270201100000: paging: with more than 200 questions in the department (the harness adds 205 presented questions) a page holds exactly 200 and a keyset cursor, the next page holds the rest with no cursor, no question appears twice and none is dropped, and every page carries exactly the listed fields"
+    },
+    {
+      "id": "E7-D01",
+      "runner": "static",
+      "proves": "E7 (C-8, L-71), selftest/e7-db.test.ts, in the database, rolled back, against migration 20270131180000: who may raise a wrong key (kunci_pelapor_sekolah, the one authority): the class's teacher, a second teacher and the school's head of department are accepted (one open report, one raise per reporter, the repeat adds nothing); a learner, the school's admin, another school's admin and head of department, a signed-out caller, a missing question, a null one, one the class never met, a teacher of another class and a teacher whose sitting is not finished all get the same PR230 REPORT_NOT_ALLOWED; the reason, the 300-character note and the daily cap are refused in the database after the authorisation; a raise writes no correction and ajukan_koreksi_kunci still refuses a teacher and a head of department"
+    },
+    {
+      "id": "E7-D02",
+      "runner": "static",
+      "proves": "E7, selftest/e7-db.test.ts, in the database, rolled back, against migration 20270131180000: the school's own reads and the waiting count over key_reports: the school's admin reads reporter, reason, note, question and course for owned content; a teacher, a head of department, a learner, another school's admin and a signed-out caller read the empty answer; the waiting count (menunggu_saya, kind koreksi) is one per question for the owner's decider and nothing for anyone else; the owner's proposal turns the report PROPOSED and clears the count; the owner's decider dismisses an open report with a closed code (KEY_STANDS, OTHER), audited and clearing the count, and a teacher or another school's admin cannot; the raises and the proposal are audited and the note is in no audit row"
+    },
+    {
+      "id": "E7-D03",
+      "runner": "static",
+      "proves": "E7, selftest/e7-db.test.ts, in the database, rolled back, against migration 20270131180000: distributed content: the owner reads one row per question (schools, raises, the four closed reasons with counts) with no school, reporter or note anywhere in its answer, with one school and with two; the receiving school's admin reads its own reporters and notes and no question to open; each school reads only its own reports; the owner's waiting count is one however many schools reported the question and a receiving school's report adds nothing to its own admin's count"
+    },
+    {
+      "id": "E7-D04",
+      "runner": "static",
+      "proves": "E7, selftest/e7-db.test.ts, in the database, rolled back: key_reports and key_report_raises are INSTITUTION_SCOPED, under RLS with no client grant; the database refuses an unknown reason, a note of 301 characters and a raise naming an anonymised person; after a reporter is anonymised their school still reads the note and no name; the five client functions are executable by authenticated alone, the helpers by nobody, each registered once with its kind and requirement (client_rpc_registry), none taking a school or a reporter as an argument"
+    },
+    {
+      "id": "E7-D05",
+      "runner": "static",
+      "proves": "E7, selftest/e7-db.test.ts, in the database, rolled back, against migration 20270131180000, plants each seen against the changed code in kunci_laporan_masuk, kunci_laporan_kirim and menunggu_saya: the owner's check taken out of the counts (another school's admin then reads the owner's counts), the note carried to the owner's counts, a receiving school's report counted for its own admin's waiting count (and not the owner's), the authorisation skipped in the raise (a learner's raise is accepted), a required free note (a raise without a note is refused)"
+    },
+    {
+      "id": "E7-A01",
+      "runner": "static",
+      "proves": "E7 (C-8, L-71), selftest/e7-app.test.ts, which executes t() and reads the source: Daisy's 22 words (ARE7-KATA) exactly in both languages through t(); the four reasons map to the form's four labels; a refusal is read by its PR230 DETAIL only and only REPORT_NOT_ALLOWED has a sentence; src/app/mengajar/laporan-kunci-aksi.ts holds no service-role client and carries the question, a closed reason and the note only; the form on src/app/mengajar/[kelas]/soal/page.tsx is a POST with a closed reason, a note of at most 300 characters and no key or school field and says menunggu for an open report; src/app/studio/tinjau/page.tsx draws the section only for CAN_PUBLISH through kunci_laporan_sekolah and kunci_laporan_masuk, Buka soal for an owned report only, the penerima line for a receiving school; plants: the section gated on CAN_REVIEW, Buka soal for a report not owned, a key field in the form, a note read from the owner's count"
+    },
+    {
+      "id": "E6B-C01",
+      "runner": "static",
+      "proves": "E6b (F-2), selftest/e6b-db.test.ts, over two real connections, against supabase/migrations/20270123170000_a_school_keeps_a_usable_administrator.sql (minta_akun): two school administrators closing their own accounts at once: unplanted the second connection waits on the school's advisory lock (an ungranted lock of its backend read in pg_locks, no sleep) five runs of five; with the kunci_admin_sekolah call taken out of minta_akun it does not wait and is answered accepted while the first has not committed, five of five; minta_akun is restored exactly (definition compared at the start and the end) and waits again; nothing is committed by the race; the plant is refused against any database but the local one"
+    },
+    {
+      "id": "E6B-C02",
+      "runner": "static",
+      "proves": "E6b (F-1), selftest/e6b-db.test.ts, over two real connections, against the migrations that define akhiri_tugas_staf and peran_terakhir_kode: the guard's school locks proved for «Akhiri tugas»: the first administrator revokes the second administrator's role while the second ends the first: unplanted the loser waits and is refused ROLE_LAST_SCHOOL_ADMIN; with only akhiri_tugas_staf's own lock on the person it ends taken out the loser still waits, on the school's advisory lock, and is refused (this state going red on a later cleanup of the school locks is by design: a change of the guard's locks must change E6b on purpose); with that lock and both school locks of peran_terakhir_kode taken out the loser does not wait and is accepted; five runs of each state, each function restored exactly (definitions compared at the start and the end), local stack only"
+    },
+    {
+      "id": "E6B-C03",
+      "runner": "static",
+      "proves": "E6b (F-1), selftest/e6b-db.test.ts, over two real connections, against the migrations that define ubah_peran and peran_terakhir_kode: the same for «Ubah peran»: unplanted the loser waits and is refused ROLE_LAST_SCHOOL_ADMIN; with only ubah_peran's own lock on the person it changes taken out the loser still waits on the school's advisory lock and is refused (this state going red on a later cleanup of the school locks is by design: a change of the guard's locks must change E6b on purpose); with that lock and both school locks of peran_terakhir_kode taken out the loser does not wait and is accepted; five runs of each state, each function restored exactly, local stack only"
+    },
+    {
+      "id": "E6B-C04",
+      "runner": "static",
+      "proves": "E6b (F-1, four administrators), selftest/e6b-db.test.ts, over two real connections, against the migrations that define akhiri_tugas_staf and peran_terakhir_kode: with four school administrators and two disjoint acts (one administrator ends the second while the third ends the fourth: different actors, different targets, so neither the person-row lock nor the revoked_by key-share can serialise them) the second act waits on the school's advisory lock when unplanted and is accepted once the first rolls back; with both school locks of peran_terakhir_kode taken out it does not wait; five runs of each state, each function restored exactly, local stack only, nothing committed by the race"
+    },
+    {
+      "id": "E6B-C05",
+      "runner": "static",
+      "proves": "E6b (F-1, four administrators), selftest/e6b-db.test.ts, over two real connections, against the migrations that define ubah_peran and peran_terakhir_kode: the same two disjoint acts through «Ubah peran»: unplanted the second waits on the school's advisory lock; with both school locks of peran_terakhir_kode taken out it does not wait; five runs of each state, each function restored exactly, local stack only, nothing committed by the race"
+    },
+    {
+      "id": "E6-C01",
+      "runner": "static",
+      "proves": "E6 (L-152), selftest/e6-db.test.ts, over two real connections, against supabase/migrations/20270123170000_a_school_keeps_a_usable_administrator.sql (peran_terakhir_kode): B0-C01 is green unplanted five runs of five; with the school's two locks (the administrator advisory lock and the school row's lock) taken out of peran_terakhir_kode it is red five runs of five, naming the revoke_role race and not the platform; with the platform row's lock taken out it is red five runs of five, naming the platform and not the revoke_role race; after each plant the function reads exactly as before and B0-C01 is green again five of five; the definition at the end equals the one at the start; the plant is refused against any database but the local one"
     },
     {
       "id": "B0-K01",
@@ -8638,6 +8743,676 @@
       "runner": "static",
       "requires": ["db"],
       "proves": "The service-account correction (Sharon, HARDENING-SERVICE-ROLE-SWEEP.md, Low; migration 20270130100000), red first, selftest/service-role-grants.test.ts reads the catalogue: daftar_pengerjaan(uuid, uuid) is executable by authenticated alone (authenticated|service_role|anon|PUBLIC exactly true|false|false|false, PUBLIC through aclexplode(coalesce(proacl, acldefault(...)))), so the service_role grant from 20270128190000 is gone; execute re-granted to service_role in a rolled-back transaction is seen by the same read, and the grant is back after the rollback"
+    },
+    {
+      "id": "ARD2-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: a mixed cell at the minimum: union facts only, mean, test_key null, withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD2-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: one definition: below the minimum every new key is null; at it, set, test_key = the definition"
+    },
+    {
+      "id": "ARD2-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: PRECEDENCE: a 4-learner cell on two definitions says nothing new; plant: withheld decided before the minimum"
+    },
+    {
+      "id": "ARD2-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: the LOCAL day (Asia/Jakarta): 23:30Z is the next day, 03:00Z the same; plant: a UTC cast"
+    },
+    {
+      "id": "ARD2-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: the conservative limit, both calculators: 5 on one test plus 1 on another is withheld whole"
+    },
+    {
+      "id": "ARD2-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: a 5-learner cell split 3 + 2: every key and value pinned, no per-version number"
+    },
+    {
+      "id": "ARD2-D07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: one definition above the minimum: every existing key byte-identical to the unrestated function's output"
+    },
+    {
+      "id": "ARD2-D08",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: an ambiguous code (two objectives, one code) is unidentified; plant: «the first» (limit 1) again"
+    },
+    {
+      "id": "ARD2-D09",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: the shape: exactly 13 keys; test_key equal on one definition, different on two both «version 1» sharing an objective, null wherever the mean is; the seeded sittings' recorded version equals the definition's"
+    },
+    {
+      "id": "ARD2-D10",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: a forged ad-hoc POST_TEST definition reaches no cell; plant: the predicate removed"
+    },
+    {
+      "id": "ARD2-D11",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_class_topic_mastery: grants: no client role, PUBLIC included, may execute either calculator"
+    },
+    {
+      "id": "ARD2-S01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S1/S1b: three classes on ONE test pool exactly as the unrestated function; plant: withholding by class count"
+    },
+    {
+      "id": "ARD2-S02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S2/S1b: two and three classes on TWO tests are withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD2-S03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S3/S3b: a small mixed row says only 'learners', with no new key; plant: 'definitions' decided first"
+    },
+    {
+      "id": "ARD2-S04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S4: a small class cell is 'class'; a mover is 'moved', never 'definitions'; a pure mixed row is never 'moved'; plant: the old fallthrough on the mean"
+    },
+    {
+      "id": "ARD2-S05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: §7.1: every existing withheld row ('learners', 'class', 'moved') and every shown row is byte-identical to the unrestated function's output, the whole envelope"
+    },
+    {
+      "id": "ARD2-S06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S5: an ambiguous code is unidentified, keyed by code; plant: limit 1"
+    },
+    {
+      "id": "ARD2-S07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D2 (ARD2-DESIGN.md; migration 20270130110000), red first, selftest/ard2-db.test.ts over a rolled-back world, calc_institution_competency_outcomes: S6: a forged ad-hoc POST_TEST definition reaches no row; plant: the predicate removed"
+    },
+    {
+      "id": "ARD2-A01",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): the cell rule (src/lib/kisi-sel.ts): letters in column order; a mixed cell words only; an unidentified topic its own row in its own column; the note only on a difference of test or version among FIGURED cells, never on a withheld cell and never on time; an unknown withholding word never a figure"
+    },
+    {
+      "id": "ARD2-A02",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): the /pimpinan grid (KisiTopik) rendered: «Lebih dari satu tes», «Tes A · versi 1 · selesai …», the row note, the reason line, the unidentified row without its code, the date under every figure"
+    },
+    {
+      "id": "ARD2-A03",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): the teacher's class report (KomposisiKelas): a mixed topic reads Daisy's sentence, never «{n} dari {m}» nor the dash; the lead's denominators and tail stay true; plant: the unchanged row"
+    },
+    {
+      "id": "ARD2-A04",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): NilaiLaporan, both envelopes: a mixed row says «Lebih dari satu tes», never «—» nor a figure"
+    },
+    {
+      "id": "ARD2-A05",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): S7: KomposisiSekolah counts a mixed objective under its own reason, never «kurang dari {m} murid»; plant: the unchanged count"
+    },
+    {
+      "id": "ARD2-A06",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): the readers: every file that names either envelope is one examined here (a new one fails)"
+    },
+    {
+      "id": "ARD2-A07",
+      "runner": "static",
+      "proves": "AR-D2 (ARD2-DESIGN.md §2, §4, §5; Daisy's ARD2-KATA.md), red first, selftest/ard2-app.test.ts, the rendered output (or, for the rule, the executed source file): word and source agree: the day is finalized_at's, the word «selesai»; every AR-D2 key has ID and EN"
+    },
+    {
+      "id": "ARD3-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_class_chapter_mastery: a chapter at the minimum on two tests shows no mean and says withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD3-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_class_chapter_mastery: PRECEDENCE: a chapter below the minimum on two tests says nothing new; plant: 'definitions' decided before the minimum"
+    },
+    {
+      "id": "ARD3-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, the three calculators on one test: byte-identical to the unrestated functions, net gain shown"
+    },
+    {
+      "id": "ARD3-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_class_comprehension: one mixed chapter withholds the whole figure as 'definitions' with the chapter count; below the minimum it is still 'subgroup'; plant: averages anyway"
+    },
+    {
+      "id": "ARD3-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_class_net_gain: one pre and one post test show; two post tests or two pre tests are withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD3-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, a forged ad-hoc POST_TEST definition reaches no chapter cell (all three); plant: the predicate removed"
+    },
+    {
+      "id": "ARD3-D07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, grants: none of the three calculators is executable by authenticated, service_role, anon or PUBLIC"
+    },
+    {
+      "id": "ARD3-A01",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-app.test.ts, the rendered output (or, for the key, the source file): the evidence card: a figure withheld for more than one test (Pemahaman, Kenaikan) draws its label and Daisy's class line and counts no learners; tanpaKalimat draws no line; a subgroup figure is unchanged; plant: the branch removed"
+    },
+    {
+      "id": "ARD3-A02",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-app.test.ts, the rendered output (or, for the key, the source file): the teacher's class report (KomposisiKelas): a mixed chapter row reads «Lebih dari satu tes», never a count or a dash; plant: the branch removed"
+    },
+    {
+      "id": "ARD3-A03",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-app.test.ts, the rendered output (or, for the key, the source file): word and source agree: Daisy's four keys have exactly her Indonesian and English text (ard3-harapan.json, lane-daisy 7b70ff77)"
+    },
+    {
+      "id": "ARD3-A04",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-app.test.ts, the rendered output (or, for the key, the source file): the class report over withheld Pemahaman and Kenaikan: label and the one class line, no percentage, no poin, no pairs line, no before→after line, A's lead drops the Pemahaman clause; plant: the branch removed"
+    },
+    {
+      "id": "ARD3-A05",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-app.test.ts, the rendered output (or, for the key, the source file): the /pimpinan grid: a mixed class's Kenaikan cell says «Lebih dari satu tes» and the row says why once; the other class keeps its figure; plant: the branch removed"
+    },
+    {
+      "id": "ARD3-D08",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, kenaikan_awal_akhir: the before-and-after pair answers nothing unless the reader's own Kenaikan is ok, so a mixed class gets no pair; plant: the gate taken out"
+    },
+    {
+      "id": "ARD3-D09",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1), red first, selftest/ard3-db.test.ts over a rolled-back world, a class with one mixed chapter and one clean chapter: the class figure is withheld, the clean chapter row keeps its figure; two single-test chapters are byte-identical to the unrestated functions; plants: the class guard and the row guard taken out"
+    },
+    {
+      "id": "ARD3-D10",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1 and her sweep review), red first, selftest/ard3-db.test.ts over a rolled-back world, calc_institution_net_gain: 1 pre + 1 post across classes shows and equals the unrestated function; 1 pre + 2 post and 2 pre + 1 post are withheld 'definitions'; plant: averages anyway"
+    },
+    {
+      "id": "ARD3-D11",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1 and her sweep review), red first, selftest/ard3-db.test.ts over a rolled-back world, the closure (assert_metric_closure, F06-P08): the restated calculators read through no helper function, only declared relations; plant: a helper function called from each"
+    },
+    {
+      "id": "ARD3-M01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 sweep (Sharon's integrity question), selftest/ard3-db.test.ts over a rolled-back world on the migrated schema, class.misconceptions: an OBSERVATION pinned, whether the figure counts the answers of a sitting that is not OFFICIAL (read-only; not an AR-D3 change)"
+    },
+    {
+      "id": "PFL-01",
+      "runner": "static",
+      "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: a fixture repository, cloned shallow and cloned full: the shallow clone gives «NOT RUN forward-only», `preflight: VOID (… not run: forward-only …)`, exit 3 and no PASS row; the full clone still passes"
+    },
+    {
+      "id": "PFL-02",
+      "runner": "static",
+      "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: plants, each in the same fixture, each must turn PFL-01's shallow check red: the NOT RUN exit code turned into a pass; the verdict that ignores a row that did not run; a NOT RUN row printed as PASS"
+    },
+    {
+      "id": "PFL-03",
+      "runner": "static",
+      "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: this repository, cloned shallow (depth 1): baseline assertions 4 and 5 cannot be evaluated, so the baseline row is NOT RUN and the run is VOID (the real baseline-parity.mjs over a real shallow clone)"
+    },
+    {
+      "id": "PFL-04",
+      "runner": "static",
+      "proves": "The preflight never prints PASS for a row that did not run (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1), red first, selftest/preflight-not-run.test.ts executes scripts/dev/preflight.sh in a real git clone (no database, no docker) and reads its output and the SUMMARY.txt file: no local stack (a siap.sh that says INFRA): every [db] row is NOT RUN, the stack-free row still runs and passes, and the run is VOID, exit 3, never `preflight: PASS (not run: …)` with exit 0"
+    },
+    {
+      "id": "E4B1-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4b1 and E4b4 (migration 20270131150000), red first, selftest/e4b1-db.test.ts executes against the database over C1W product calls, rolled back: the page's read assign_readiness says what assign_release says, state by state: a second release of the line (ASSIGN_LINE_HELD), the same release (ASSIGN_EXISTS), a release not published (the press raises the first code), a clean class, another line, an ENDED and a DRAFT assignment, an exposed lesson in a real school"
+    },
+    {
+      "id": "E4B1-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4b1 and E4b4, selftest/e4b1-db.test.ts executes against the database and the schema's grants: another school's administrator, a learner, a missing class and a missing release get the same empty answer; the read to authenticated alone and registered; the one rule and its helper reach no client role; the press asks the one rule and takes the lock, with no second copy of its checks"
+    },
+    {
+      "id": "E4B1-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4b1 and E4b4, selftest/e4b1-db.test.ts executes against the database over the same world with a definition replaced inside a rolled-back transaction: the line check dropped, a check that counts only ACTIVE, a read that skips its authorisation, and the exposure rule dropped are each seen"
+    },
+    {
+      "id": "E4B1-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4b1 and E4b4, selftest/e4b1-db.test.ts executes against the database over the receiving school's world (canonical content, a correction distributed onward): the press refuses a second release of a distributed line with ASSIGN_LINE_HELD, the read says the same first, another school's admin, a learner and a release the school neither owns nor holds get the same empty answer, and the plants (the line check dropped, a read widened past the school) are each seen"
+    },
+    {
+      "id": "E4B4-C01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4b4, selftest/e4b1-db.test.ts executes against the database on two real connections with a committed world removed again: the second assignment of a release of one line to one class waits (an advisory lock not granted, read in pg_locks, no sleep), is refused ASSIGN_LINE_HELD after the first commits and succeeds after it rolls back; a different line and a different class are not blocked"
+    },
+    {
+      "id": "E4B4-C02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4b4, selftest/e4b1-db.test.ts executes against the database on two real connections: the plant that removes the lock from assign_release is seen (the second connection does not wait and the class ends holding two live releases of one line), and the function is restored to its own definition"
+    },
+    {
+      "id": "E4B1-A01",
+      "runner": "static",
+      "proves": "E4b1 and E4b4, red first, selftest/e4b1-app.test.ts over the copy table (src/lib/hle.ts) and the source of the Siapkan page, the reader (src/lib/pengajar.ts) and the package page: Daisy's two lines exactly; Siapkan asks the database for each candidate and keeps no copy of the chapter's line, draws the first code through AlasanNonaktif and disables the commit button naming it; the Koreksi row draws its cause through AlasanNonaktif; plants for the description removed, the button left enabled and the page's own copy put back"
+    },
+    {
+      "id": "SIP-01",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: every running stack container is on the lock's digest for its repository (one carrying a registry host in its image name still judged by its digest): «digests ok», exit 0, a line each"
+    },
+    {
+      "id": "SIP-02",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: a container carrying another digest than the lock's (a retag of foreign bytes) is FOREIGN: INFRA image, exit 3, named; the others stay ok"
+    },
+    {
+      "id": "SIP-03",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: an unpinned container, one whose repository is not in images.lock (supabase/mailpit:v1.30.2, which a start path that does not exclude Mailpit runs), makes C3 red: FOREIGN with its reason, INFRA image, exit 3, named"
+    },
+    {
+      "id": "SIP-04",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: C2: dipin refuses every pull reference that is not <repo>@sha256:<64 hex> (a tag, a short or non-hex digest) with exit 3, and accepts one that is, with or without a registry host"
+    },
+    {
+      "id": "SIP-05",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: a stack with no container is INFRA stack, never ok; and the gate runs the digest check after the stack check and before the port check"
+    },
+    {
+      "id": "SIP-06",
+      "runner": "static",
+      "proves": "The readiness gate checks what runs and pulls only by digest (Sharon, ENV-GHCR-HOSTS.md C2 and C3, and her gap-2 ruling 2), red first, selftest/siap-digest.test.ts executes the real scripts/dev/siap.sh against a stub docker: 4 plants, each caught: an off-lock container not collected, a foreign digest taken as ok, the pin guard turned off, the flow without the digest check"
+    },
+    {
+      "id": "ARD3-D12",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon's ruling of 18:36Z), red first, selftest/ard3-db.test.ts over a rolled-back world, kenaikan_awal_akhir called DIRECTLY as the class's own teacher: zero rows for a mixed-test class, one row for a single-test class, the withheld class.net_gain reads below_minimum; plant: the gate on the reader's own Kenaikan taken out"
+    },
+    {
+      "id": "ARD3-A06",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon O1 and her sweep review), red first, selftest/ard3-app.test.ts, the rendered output: the school report: a withheld institution.net_gain draws its label and Daisy's school line, no class wording, no count or pairs line; plant: the branch removed"
+    },
+    {
+      "id": "ARD3-A07",
+      "runner": "static",
+      "proves": "AR-D3 (migration 20270130120000, Sharon's ruling of 19:07Z), red first, selftest/ard3-app.test.ts, the rendered output: /bukti's pair (PasanganBukti): a mixed-test class draws its labels and the one class line, no figure and no too-few words; a class below the minimum keeps its old words; one-test figures are as today; plant: the line removed"
+    },
+    {
+      "id": "KC1-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "KC1 (migration 20270131100000), red first, selftest/kc1-db.test.ts over a rolled-back C1W schema world by product calls: after a confirmed key correction the class that had started stays on its release, its definitions and its record, and the class that had not started moves; the plant that takes the started check out of koreksi_kunci_pindah is seen"
+    },
+    {
+      "id": "KC1-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "KC1 (migration 20270131100000), selftest/kc1-db.test.ts over the schema: a skipped assignment is never silent, the outcome, the audit log row and the returned result carry the count and the list (assignment, class, STARTED) for the corrected content's own school; the plant that does not write the list is seen"
+    },
+    {
+      "id": "KC1-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "KC1 (migration 20270131100000), selftest/kc1-db.test.ts over the schema and its prosrc: the release move still refuses a started assignment with the same SQLSTATE, detail and text, now by the one assignment_has_started predicate; the plant that stops the move reading it is seen"
+    },
+    {
+      "id": "KC1-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "KC1 (migration 20270131100000), selftest/kc1-db.test.ts over a rolled-back schema world: scoring is unchanged, the corrected key marks every sitting, in the skipped class (open at the correction, started after) and in the moved class (started after)"
+    },
+    {
+      "id": "KC1-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "KC1 (migration 20270131100000), selftest/kc1-db.test.ts over the schema's grants: assignment_has_started and koreksi_kunci_pindah reach no client role (anon, authenticated, service_role, PUBLIC)"
+    },
+    {
+      "id": "KC1-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "KC1 (migration 20270131100000, Sharon 8 Dec), selftest/kc1-db.test.ts over a rolled-back schema world of three schools: the confirmer reads other schools' skipped classes as one total and nothing else, each school's administrator reads its own skipped classes by name from its own notice, its own audit log row carries them, and the schema refuses every other school's notice; the plant that lists every school is seen"
+    },
+    {
+      "id": "KC1-A01",
+      "runner": "static",
+      "proves": "KC1, selftest/kc1-app.test.ts over the copy table (src/lib/hle.ts): Daisy's three KC1 lines and the reworded school notice have exactly her Indonesian and English text, and the retired phrase is gone"
+    },
+    {
+      "id": "KC1-A02",
+      "runner": "static",
+      "proves": "KC1, selftest/kc1-app.test.ts over the source of the correction page: the confirmation line before the button, the result line only above 0, satu or banyak by the count"
+    },
+    {
+      "id": "KC1-A03",
+      "runner": "static",
+      "proves": "KC1, selftest/kc1-app.test.ts over the source of /konfigurasi: the school notice draws the classes line only above 0 with the school's own class names, keeps a notice for a school with skipped classes and no recalculated result, and draws the recalculation line only when it had results recalculated"
+    },
+    {
+      "id": "ARE1-A01",
+      "runner": "static",
+      "proves": "AR-E E1 (ARE-K01), selftest/are1-app.test.ts over the copy table (src/lib/hle.ts): Daisy's five keys have exactly her Indonesian and English text, and the old retake sentence is gone"
+    },
+    {
+      "id": "ARE1-A02",
+      "runner": "static",
+      "proves": "AR-E E1, selftest/are1-app.test.ts over the executed output of src/lib/siklus.ts: the honest end says it cannot be taken again yet for BELUM and BELUM_CAPAI on /lanjut and on the home, every other verdict keeps the old words; the plant that removes the rule is seen"
+    },
+    {
+      "id": "ARE1-A03",
+      "runner": "static",
+      "proves": "AR-E E1, selftest/are1-app.test.ts over the rendered html of the lead panel: it says Selesai and the verdict for a finished chapter with a verdict, nothing for another step or a chapter not counted; the plant that removes the suffix is seen"
+    },
+    {
+      "id": "ARE1-A04",
+      "runner": "static",
+      "proves": "AR-E E1, selftest/are1-app.test.ts over the source of /lanjut and the home: the honest end is drawn through the verdict rules and the panel is handed its verdict"
+    },
+    {
+      "id": "E2A-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), red first, selftest/e2a-db.test.ts over a rolled-back C1W schema world by product calls and the data API: a package is not marked without a check on its current content or with an open ERROR; the plant that takes the rule out of the status guard is seen"
+    },
+    {
+      "id": "E2A-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), selftest/e2a-db.test.ts over the schema world: the mark holds on a check of the current content, an edit after it or no run at all makes the next edge refuse, a fresh clean run is approved"
+    },
+    {
+      "id": "E2A-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), selftest/e2a-db.test.ts over the schema world: the approval and the seal run the check again and refuse an open ERROR whatever the mark says, leaving the stored findings as they were; the plant is seen"
+    },
+    {
+      "id": "E2A-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), selftest/e2a-db.test.ts over the schema world: an ERROR finding is never acknowledged or downgraded by an author, a reviewer or a person holding both capabilities"
+    },
+    {
+      "id": "E2A-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), selftest/e2a-db.test.ts over the schema's grants and a schema world: the run record and the rule's helpers are not readable, writable or callable by any client role"
+    },
+    {
+      "id": "E2A-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), selftest/e2a-db.test.ts over a rolled-back schema world and the schema's grants: the state read says NONE, FRESH or STALE for the people who work on the package and nothing to anyone else, granted to authenticated alone and registered"
+    },
+    {
+      "id": "E2A-D07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E2a (migration 20270131120000), red first, selftest/e2a-db.test.ts executes against the database over a rolled-back schema world: the status guard exempts the key-correction path only on the correction's own authority (koreksi_kunci_berwenang), so a session that sets pintar.koreksi_kunci to an arbitrary value or to a random uuid is still refused at the mark; the plant that puts the loose flag test back is seen"
+    },
+    {
+      "id": "E2A-A01",
+      "runner": "static",
+      "proves": "E2a, selftest/e2a-app.test.ts over the copy table (src/lib/hle.ts) and the contract in src/lib/galat-kontrak.ts: Daisy's nine E2 keys have exactly her text (her pending-draft key is not added: that refusal keeps AI_BELUM_DITERIMA) and each database refusal of the content check is read to its own code"
+    },
+    {
+      "id": "E2A-A02",
+      "runner": "static",
+      "proves": "E2a, selftest/e2a-app.test.ts over the source of the step list and the package page: the mark's state is drawn beside the mark, the submit and the approval, and Daisy's sentence on the approval step, from the database's own read"
+    },
+    {
+      "id": "E3A-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E3a (migration 20270131110000), red first, selftest/e3a-db.test.ts over a rolled-back C1W schema world by product calls: release_move_readiness says the same code as move_learning_assignment_release in every state (started, no approved definition in the target, clean)"
+    },
+    {
+      "id": "E3A-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E3a (migration 20270131110000), selftest/e3a-db.test.ts over a rolled-back schema world: an outsider, a learner, a missing assignment and a missing release get the same empty list from release_move_readiness, and the answer is codes only"
+    },
+    {
+      "id": "E3A-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E3a (migration 20270131110000), selftest/e3a-db.test.ts over the schema's grants and registry: the read is granted to authenticated alone and registered, the rule reaches no client role, both pin search_path and use no dynamic SQL"
+    },
+    {
+      "id": "E3A-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E3a (migration 20270131110000), selftest/e3a-db.test.ts over a rolled-back schema world: after a learner starts the press is refused with RELEASE_MOVE_STARTED and the read now says the same code"
+    },
+    {
+      "id": "E3A-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E3a (migration 20270131110000), selftest/e3a-db.test.ts over a rolled-back schema world: a read that ignores a started class disagrees with the press and a move that does not ask the rule accepts a started class, both seen"
+    },
+    {
+      "id": "E3A-A01",
+      "runner": "static",
+      "proves": "E3a, selftest/e3a-app.test.ts over the source of the Studio package page: it asks release_move_readiness for each assignment and target, draws the refusal's existing words for the move's two codes, disables what the move would refuse, and the action does not use the read"
+    },
+    {
+      "id": "E4B3-A01",
+      "runner": "static",
+      "proves": "E4b3 (button #8), red first, selftest/e4b3-app.test.ts over the copy table (src/lib/hle.ts), the source of soalUjiCepat (src/lib/pengajar.ts) and the Uji Cepat page: Daisy's two keys have exactly her text; a database error is reported as a failed read and never as an empty list; the page draws three different states (no chapter with its way on, a chapter with no questions, a list that could not be loaded); both plants are seen"
+    },
+    {
+      "id": "E4C-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4c (migration 20270131130000), red first, selftest/e4c-db.test.ts executes against the database over CI-1's world, rolled back: the review queue row carries lulus from the refusal's own rule (sertifikat_hasil_lulus), so a result below the mark reads false and its confirmation is refused PR190 CERT_REVIEW_RESULT_NO_LONGER_PASSES, a passing result reads true and confirms, an outsider is refused as before; the plants (a read that always says true, always false) are caught"
+    },
+    {
+      "id": "E4C-A01",
+      "runner": "static",
+      "proves": "E4c, red first, selftest/e4c-app.test.ts over the copy table (src/lib/hle.ts) and the source of the certificate review page: Daisy's sentence is in the copy table as she wrote it; the page draws it for a result the database says no longer passes, disables only «Konfirmasi berlaku» and names the sentence from it, and leaves «Cabut» and an unanswered row as they were; the three plants are each seen"
+    },
+    {
+      "id": "E4B2-A01",
+      "runner": "static",
+      "proves": "E4b2 (button #3), red first, selftest/e4b2-app.test.ts over the source of the reader (src/lib/pengajar.ts), the Uji Cepat page and the action: the page asks the database's own pass-mark read for the chosen chapter's lesson, says the existing line before the button is pressed, names it from the disabled commit button, and the action does not use the read; the plants that remove the description and leave the button enabled are each seen"
+    },
+    {
+      "id": "E5-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E5, selftest/e5-db.test.ts executes against the database over the two-school world: transfer_actions says TRANSFER_EXECUTABLE to both sides while the source is usable, and once it closes the sending school's admin and Admin platform the true cause and the receiving school's admin only TRANSFER_NOT_EXECUTABLE, one code and nothing else, and a teacher, a learner and a missing transfer the same empty answer"
+    },
+    {
+      "id": "E5-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E5, selftest/e5-db.test.ts executes against the database over the two-school world: transfer_execute tells the sending side its true cause as before and the receiving side PR040 TRANSFER_NOT_EXECUTABLE whose raw code, detail, message and hint carry none of the sender's facts, and writes nothing either way"
+    },
+    {
+      "id": "E5-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E5, selftest/e5-db.test.ts executes against the database over the two-school world with a REQUESTED transfer whose source enrolment has closed: every other door the receiving school has onto it (pindah_masuk while REQUESTED and AUTHORIZED, the transfer row, the audit rows it may read, transfer_authorize and transfer_reject raw) carries none of the sender's enrolment facts, and a pindah_masuk that did would be seen"
+    },
+    {
+      "id": "E5-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E5, selftest/e5-db.test.ts executes against the database: transfer_actions and transfer_source_usable are closed to the roles they must not reach, registered and pinned to the transfer alone, transfer_execute's grants are unchanged, and the plants (a second copy of the rule, the wrong side, the sender's reason in the answer, a raw message with the sender's fact) are each seen"
+    },
+    {
+      "id": "E5-A02",
+      "runner": "static",
+      "proves": "E5, selftest/e5-app.test.ts reads the source of every migration: the only functions that write transfers.reason, by each function's last definition, are transfer_request and transfer_minta (the sender's request reason, meant for the receiver), transfer_reject writes rejection_reason, a new writer fails until it is classified, and the plants (an unclassified insert, an unclassified update, transfer_reject writing reason again) are each seen"
+    },
+    {
+      "id": "E5-A01",
+      "runner": "static",
+      "proves": "E5, selftest/e5-app.test.ts executes kodeAntarSekolah, kunciKode and t over the two refusals and reads the source of the transfers list: the receiver's neutral words are Daisy's exactly and hold none of the sender's facts, the sender's key is unchanged, the list asks transfer_actions and chooses the key by the returned code, and the plants are each seen"
+    },
+    {
+      "id": "E4D-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database over the receiving school's world: ulang_bahan gives the receiving school's teacher and admin the chapter title and lessons the owner's own read shows, nothing more, every other caller and object the same NULL, and a withdrawn distribution does not interrupt a started class"
+    },
+    {
+      "id": "E4D-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database over the receiving school's world: keadaan_terbitan tells a receiving school's class its move is made in Pustaka and hands it no owner course, the owner's class the owner's package page"
+    },
+    {
+      "id": "E4D-D04",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database over the receiving school's world: asesmen_ringkas gives staff over the class the title, mode, count and ad-hoc flag of its assessments the owner's read shows, omits every other caller's, is closed to anon, PUBLIC and service_role and registered, and the plant that skips its authorisation is seen"
+    },
+    {
+      "id": "E4D-D05",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database over the receiving school's world: the existing outline and choices reads give a receiving teacher the distributed chapter and its questions for Uji Cepat, give a learner and another school nothing, and nothing new once the distribution is withdrawn"
+    },
+    {
+      "id": "E4D-D06",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database over the owner's own world: the owner's own class goes through ulang_bahan and asesmen_ringkas and its own teacher and admin get exactly what the owner's direct read shows, its own learner, another school and the Pemetaan Awal get nothing, and the plants that skip the authorisation are each seen"
+    },
+    {
+      "id": "E4D-D07",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database: asesmen_ringkas answers a call of 500 ids and answers empty for 501, which is why the page asks in pieces of 500"
+    },
+    {
+      "id": "E4D-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4d, selftest/e4d-db.test.ts executes against the database: ulang_bahan's grants, registry row and signature, and the plants (authorisation skipped, an owner field returned, an owner course handed to a receiver) are each seen"
+    },
+    {
+      "id": "E4D-A01",
+      "runner": "static",
+      "proves": "E4d, selftest/e4d-app.test.ts executes pintarDariDistribusi, lengkapiKunci and pilihSatuHal: a receiving teacher with an ACTIVE distribution is suggested it and is not without its carried subject, stage and grade, a withdrawn, another school's and a replaced release never are, and the source of bahanUlang, the class page's link and the home draw no owner fact"
+    },
+    {
+      "id": "E4D-S01",
+      "runner": "static",
+      "proves": "E4d, selftest/e4d-app.test.ts reads the source of src/: every direct read of the nine content tables is classified with its reason and count, no screen a receiving school reaches reads them, and a direct read added to a Mengajar file is seen"
+    },
+    {
+      "id": "E4A-A01",
+      "runner": "static",
+      "proves": "E4a, red first, selftest/e4a-app.test.ts over the source of the Studio package page, the move action and the shared target lookup: the page asks CAN_ASSIGN_LEARNING in each assignment's own school and draws only those assignments (no form or class name of another school), and the move's context check is aimed at the assignment's school; the plants that put back the owner-school gate and the owner-school target are each seen"
+    },
+    {
+      "id": "E4A-A02",
+      "runner": "static",
+      "proves": "E4a (Daisy's §2(3)), red first, selftest/e4a-app.test.ts executes kodeGalat and kunciKode (src/lib/galat-kontrak.ts) over the three target refusals of the move (not in the line, not owned or distributed, not published), each carrying the one detail code RELEASE_MOVE_TARGET_UNAVAILABLE: mapped and drawn through Daisy's line, never ACTION_FAILED; another PR060 is still ACTION_FAILED; plants for the code out of KODE_PINDAH and the mapper's line out"
+    },
+    {
+      "id": "E4A-A03",
+      "runner": "static",
+      "proves": "E4a (Sharon's Addendum 2), red first, selftest/e4a-app.test.ts executes barisHasilTanpaFormulir (src/lib/koreksi-hasil.ts) and reads the source of Pustaka and the owner's package page: a press answered for a class whose last option has gone is answered by ONE rule on both pages, with the section's heading and that one line, for a row the page lists and no other (another school's row and a forged id draw nothing, heading included); the sentence is the page's own; plants for the heading rule dropped and the list check dropped"
+    },
+    {
+      "id": "E4A-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4a rebuild (migration 20270131140000), red first, selftest/e4a-db.test.ts executes against the database over CI-1-style C1W product calls in a two-school world, rolled back: the receiving school's admin is offered the options and the move's own codes for its own classes and only four fields, a third school's admin, a learner, the library's admin and a missing assignment get the same empty answer, the receiver still reads zero rows of the owner's courses, releases and items, and the press agrees with the read"
+    },
+    {
+      "id": "E4A-D02",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4a rebuild, selftest/e4a-db.test.ts executes against the schema's grants and its function definitions: the read is granted to authenticated alone and registered with its capability, the one target rule reaches no client role, both pin their search_path and use no dynamic SQL, and the move, the readiness and the options all ask the one rule"
+    },
+    {
+      "id": "E4A-D03",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E4a rebuild, selftest/e4a-db.test.ts executes against the database over the same world with the read's definition replaced inside a rolled-back transaction: a read that skips its authorisation and a read that widens its candidates past the school's own and distributed releases are each seen"
+    },
+    {
+      "id": "E3B-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "E3b (check only, L-76), selftest/e3b-db.test.ts executes against the database, rolled back, through recovery_by_pin: a suspended person and a closed person, each given their right PIN, answer exactly as a wrong PIN and an unknown PINTAR ID do (WRONG, no notice, no owner, no recovery grant, one failure on the ladder) while a live person's right PIN opens; the plant that drops recovery_attempt's suspension condition is seen"
+    },
+    {
+      "id": "T1-D01",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "T1, red first, selftest/t1-db.test.ts executes against the database, rolled back: selftest.kode_sekolah gives two schools given ONE seed two distinct school codes A-Z, one school per call, while the old one-statement shape (l1f4.sql before T1) with that seed raises 23505 on institutions_namespace_unique; the plant that removes the helper's exclusion of codes already taken is seen"
+    },
+
+    {
+      "id": "ARD3-D13",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Z-UX's product-only path of 19:51Z), red first, selftest/ard3-db.test.ts over a rolled-back world, by product calls (ajukan_koreksi_kunci then tegaskan_koreksi_kunci): the corrected release is a new release of the same chapter, so the class's Pemahaman and Kenaikan are withheld definitions across the two releases; a class with no correction is unchanged; plants: the lineage taken out of each figure"
+    },
+    {
+      "id": "ARD3-D14",
+      "runner": "static",
+      "requires": ["db"],
+      "proves": "AR-D3 (migration 20270130120000, Sharon's condition a), red first, selftest/ard3-db.test.ts over a rolled-back world, the lineage key inside the calculators: two corrections in a row reach the root and the chapter is mixed; a cyclic chain ends and is withheld; plant: the depth of the walk cut"
     }
   ]
 }

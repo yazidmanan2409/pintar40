@@ -61,7 +61,7 @@ type Kabar = { jenis: "langkah"; langkah: KunciLangkah[] } | { jenis: "kembali" 
  */
 export default function LangkahTerbit({
   locale, course, fakta, terbitan, kemampuan, saya, penyusun, hasilIsi = null, kembali = null, unggahPerbaikan = null,
-  jawabanAwal = null, zona, drafAiBelum = 0,
+  jawabanAwal = null, zona, drafAiBelum = 0, periksa = null,
 }: {
   locale: Locale;
   course: string;
@@ -74,6 +74,8 @@ export default function LangkahTerbit({
   penyusun: string | null;
   /** C3w-1: the package's AI-generated drafts still awaiting a decision; «Ajukan» is held while any does (Daisy §3) */
   drafAiBelum?: number;
+  /** E2a: whether the content check still holds on the package as it is now (content_check_state); null when the reader may not ask */
+  periksa?: "FRESH" | "STALE" | "NONE" | null;
   /** The course's school's zone (the owner's ruling, 10 Nov): its release's date on that clock; WIB when none. */
   zona?: string | null;
   /** A content step's result, as the page read it back from the address (codes only, the copy table's sentence). */
@@ -179,7 +181,7 @@ export default function LangkahTerbit({
     </form>
   );
 
-  const tombolIsi = (l: Langkah & { jalan: { isi: string } }) => l.kunci === "ajukan" && drafAiBelum > 0 ? (
+  const tombolIsiDasar = (l: Langkah & { jalan: { isi: string } }) => l.kunci === "ajukan" && drafAiBelum > 0 ? (
     // C3w-1 (Daisy, TAMBAHAN §3): held, with its reason tied to it; the database refuses the same (AI_BELUM_DITERIMA)
     <>
       <button type="button" className="pin-btn pin-primary" disabled aria-describedby="lt-ai-belum">{s(kunciSalinan(l.kunci, "tombol"))}</button>
@@ -192,6 +194,20 @@ export default function LangkahTerbit({
       <TombolKirim className="pin-btn pin-primary" sibuk={s("studio.langkah.sibuk")}>{s(kunciSalinan(l.kunci, "tombol"))}</TombolKirim>
     </form>
   );
+
+  // E2a (Daisy, ARE2-KATA): the mark's three states beside «Tandai lolos pemeriksaan» and on the submit and approval steps, and on the
+  // approval one sentence that the author's mark does not replace the check PINTAR runs again
+  const barisPeriksa = (l: Langkah & { jalan: { isi: string } }) => {
+    if (!periksa || !["VALIDATED", "IN_REVIEW", "APPROVED"].includes(l.jalan.isi)) return null;
+    const kunci: HleEvent = periksa === "FRESH" ? "studio.langkah.periksa.keadaan.berlaku" : periksa === "STALE" ? "studio.langkah.periksa.keadaan.basi" : "studio.langkah.periksa.keadaan.belum";
+    return (
+      <>
+        <p className="pin-meta" data-periksa={periksa}>{s(kunci)}</p>
+        {l.jalan.isi === "APPROVED" ? <p className="pin-meta" data-setujui-pemeriksaan="">{s("studio.langkah.setujui.pemeriksaan")}</p> : null}
+      </>
+    );
+  };
+  const tombolIsi = (l: Langkah & { jalan: { isi: string } }) => (<>{tombolIsiDasar(l)}{barisPeriksa(l)}</>);
 
   // W1.6: the reviewer's other outcome, beside «Setujui isi»; looking never commits (opening it changes nothing)
   const bolehKembali = (l: Langkah) => l.kunci === "setujui" && bolehMengambil(l, kemampuan, saya, penyusun) === "boleh";

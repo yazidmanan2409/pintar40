@@ -294,15 +294,18 @@ export async function moveReleaseAction(fd: FormData): Promise<void> {
   const course = uuidOrNull(str(fd, "course"));
   const assignment = uuidOrNull(str(fd, "assignment"));
   const release = uuidOrNull(str(fd, "release"));
-  if (!course || !assignment || !release) back("/studio", "koreksi", KURANG);
+  // E4a rebuild: a receiving school moves ITS OWN class from Pustaka (it cannot open the owner's package page), so the form says so
+  const dariKanonik = str(fd, "dari") === "kanonik";
+  if ((!course && !dariKanonik) || !assignment || !release) back("/studio", "koreksi", KURANG);
   // E-K4: the section the package page reads («koreksi»; `koreksi-<id>` matched nothing)
-  await wajibDalamKonteks({ sekolah: await sekolahDari("kursus", course) }, "koreksi");
+  // E4a: the target is the ASSIGNMENT's school, not the course owner's: on distributed content they differ
+  await wajibDalamKonteks({ sekolah: await sekolahDari("penugasan", assignment) }, "koreksi");
   const supabase = await supabaseServer();
   const { error } = await supabase.rpc("move_learning_assignment_release", {
     p_assignment: assignment, p_to_release: release, p_reason: str(fd, "alasan"),
   });
   fd.set("baris", assignment!);
-  back(`/studio/paket/${course}`, "koreksi", error ? ditolak("move_learning_assignment_release", error) : { ok: true, kode: "ASSIGNMENT_MOVED" }, fd);
+  back(dariKanonik ? "/studio/kanonik" : `/studio/paket/${course}`, "koreksi", error ? ditolak("move_learning_assignment_release", error) : { ok: true, kode: "ASSIGNMENT_MOVED" }, fd);
 }
 
 // ------------------------------------------------------------- distribution

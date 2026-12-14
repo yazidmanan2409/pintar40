@@ -2,6 +2,7 @@ import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import { nilaiIsi, nilaiMetrik, urutkanPita } from "@/lib/nilai-metrik";
 import type { Envelope } from "./types";
 import PopulasiKelas from "./PopulasiKelas";
+import { angkaBoleh, banyakTes } from "@/lib/kisi-sel";
 
 /**
  * W9 (J7.3, J7.4) — A FIGURE AS A READER READS IT, ROWS INCLUDED.
@@ -46,10 +47,14 @@ export default function NilaiLaporan({ entry, locale, tempat = {}, persona = "ed
             );
           }
           if (typeof row.competency === "string") {
+            // AR-D2: a figure only where nothing is withheld; more than one test behind it reads as such, never «—»
+            // (the word for «not enough data»); any other withholding word draws no figure
             return (
-              <li key={i}>
+              <li key={i} data-banyak-tes={banyakTes(row) ? "" : undefined}>
                 <span>{row.competency}</span>
-                <span className="pin-num">{[persen(row.mean_score), jumlah(row.learners)].filter(Boolean).join(" · ")}</span>
+                <span className="pin-num">{banyakTes(row)
+                  ? s("kisi.tes.banyak")
+                  : [persen(angkaBoleh(row)), jumlah(row.learners)].filter(Boolean).join(" · ")}</span>
               </li>
             );
           }

@@ -19,8 +19,9 @@
 #   plants, redcase  [db]                    «red case · …»: the plants and the injected defects
 #
 # In order:
-#   1. bersih.sh --hapus, then siap.sh. The [db] steps run only once siap prints READY. If it prints INFRA, there is
-#      no local stack: the other steps still run (as in ci, they need none), and every [db] step is NOT RUN, named.
+#   1. With a [db] step asked for: bersih.sh --hapus, then siap.sh. The [db] steps run only once siap prints READY. If it
+#      prints INFRA, there is no local stack: the other steps still run (as in ci, they need none), every [db] step is
+#      NOT RUN, and the run is VOID. With no [db] step asked for, the stack is not started at all.
 #   2. Each step in turn. The suite and the plants are each preceded by a FORCED `supabase db reset --local`, so a db
 #      suite never runs on a world another run has used (I-2). `--tanpa-reset` skips it, for replaying I-2 only: those
 #      steps carry an INFRA (world) row, and under S-1 such a run is never GREEN (RED if a row fails, else VOID), its FAIL rows not attributed to the code until a reset run reproduces them.
@@ -43,9 +44,14 @@
 # suite's rows with their class), HEARTBEAT.txt, and one log per step. The local stack's keys are redacted from them.
 # Exit: 0 GREEN, 1 RED, 3 VOID.
 #
+# A requested row that did not run is NOT RUN, with its reason, and is never a PASS: the forward-only and upgrade rows
+# in a clone with no previous schema (a shallow clone), baseline assertions 4 and 5 in a clone with no previous manifest,
+# and every [db] row with no local stack. While one stands the run is VOID (exit 3), never PASS and never exit 0
+# (Sharon, ENV-GHCR-HOSTS.md). To ask only for the rows that can run here, name them: --langkah=lint,typecheck,scan.
+#
 # The LAST LINE is the one answer: `preflight: PASS`, `preflight: FAIL (<steps>)` or `preflight: VOID (<cause>)`, with
-# `(not run: <names>: <why>)` beside it whenever a step, or part of one, did not run. Never a bare PASS over something
-# that did not run: `preflight: PASS (not run: migrations, upgrade, suite, plants, redcase: no local stack: ...)`.
+# `(not run: <names>: <why>)` beside it whenever a row did not run, and `(only the steps asked: ...)` after a --langkah
+# subset: `preflight: VOID (not run: migrations, upgrade, suite, plants, redcase: no local stack: ...)`.
 # ---------------------------------------------------------------------------
 set -uo pipefail
 
@@ -89,12 +95,27 @@ redact() { # no kept file holds a key: the stack's own values, and every key sha
   done
 }
 row() { echo "$1" | tee -a "$SUM"; }
-VOID=0; FAILED=0; STACK=1; STACK_WHY=""; NOSTACK=""; FAILS=""
-export PREFLIGHT_BELUM="$OUT/.belum"; : > "$PREFLIGHT_BELUM"   # a step that could not run part of itself names it here
+VOID=0; FAILED=0; STACK=1; STACK_WHY=""; FAILS=""; NOTRUN=0; NR_NAMES=(); NR_WHY=()
+# A requested row that did not run is NOT RUN, never a PASS, and the run is never PASS and never exit 0 while one stands
+# (Sharon, ENV-GHCR-HOSTS.md, gap-2 item 1): every such row goes through here.
+not_run() { # <step> <reason>
+  row "NOT RUN $1  ($2)"
+  NOTRUN=1; NR_NAMES+=("$1"); NR_WHY+=("$2")
+}
+nr_text() { # the rows that did not run, grouped by their reason: «a, b: why; c: why»
+  local why seen="" i names out=""
+  for why in "${NR_WHY[@]}"; do
+    case "$seen" in *"|$why|"*) continue ;; esac
+    seen="$seen|$why|"; names=""
+    for i in "${!NR_WHY[@]}"; do [ "${NR_WHY[$i]}" = "$why" ] && names="${names:+$names, }${NR_NAMES[$i]}"; done
+    out="${out:+$out; }$names: $why"
+  done
+  printf '%s' "$out"
+}
 
 finish() {
   local verdict code
-  verdict="$(putusan "$FAILED" "$VOID")"
+  verdict="$(putusan "$FAILED" "$(( VOID | NOTRUN ))")"
   case "$verdict" in RED) code=1 ;; VOID) code=3 ;; *) code=0 ;; esac
   { echo "finished $(date -u +%FT%TZ)"; echo "RUN $verdict"; } >> "$SUM"
   if [ "$verdict" = RED ] && [ "$RESET" = 0 ]; then
@@ -102,18 +123,16 @@ finish() {
   elif [ "$verdict" = RED ] && [ "$VOID" = 1 ]; then
     echo "RED, with INFRA beside it: the FAIL rows above are findings about the code; the INFRA rows listed with them say what the machine also did." >> "$SUM"
   fi
-  [ "$verdict" = VOID ] && echo "VOID, not a result: an INFRA row above says what the machine did, and no row failed. Fix that and repeat the run on the same commit." >> "$SUM"
+  [ "$verdict" = VOID ] && echo "VOID, not a result: an INFRA or NOT RUN row above says why, and no row failed. Fix that and repeat the run on the same commit." >> "$SUM"
   rm -f "$JEJAK_DIR/berjalan"
   redact
-  local line notrun=""
+  local line
   case "$verdict" in
     GREEN) line=PASS ;;
     RED) line="FAIL (${FAILS# })" ;;
-    *) line="VOID ($(grep -m1 -E '^INFRA ' "$SUM" | sed -E 's/^INFRA +//' | cut -c1-160))" ;;
+    *) if [ "$VOID" = 1 ]; then line="VOID ($(grep -m1 -E '^INFRA ' "$SUM" | sed -E 's/^INFRA +//' | cut -c1-160))"; else line="VOID"; fi ;;
   esac
-  [ -n "$NOSTACK" ] && notrun="${NOSTACK//,/, }: no local stack: $STACK_WHY"
-  [ -s "$PREFLIGHT_BELUM" ] && notrun="${notrun:+$notrun; }$(paste -sd';' "$PREFLIGHT_BELUM" | sed 's/;/; /g')"
-  [ -n "$notrun" ] && line="$line (not run: $notrun)"
+  [ "$NOTRUN" = 1 ] && line="$line (not run: $(nr_text))"
   [ "$STEPS" != "$ALL" ] && line="$line (only the steps asked: ${STEPS//,/, })"
   echo "preflight: $line" >> "$SUM"
   echo "evidence: $OUT"
@@ -162,16 +181,24 @@ fi
 export SIAP_RUN="$OUT"
 
 # ---- 1. cleanup and readiness ----------------------------------------------------------------------------------
-bash scripts/dev/bersih.sh --hapus > "$OUT/bersih.log" 2>&1
-row "== bersih: $(tail -1 "$OUT/bersih.log")"
-bash scripts/dev/siap.sh > "$OUT/siap.log" 2>&1
-GATE="$(tail -1 "$OUT/siap.log")"
-grep -E 'ended by a REBOOT|restarted since the last check' "$OUT/siap.log" | sed 's/^siap: /== previous: /' | tee -a "$SUM"
-echo "$OUT" > "$JEJAK_DIR/berjalan"
-row "== siap: $GATE"
-if [ "$GATE" != READY ]; then
-  STACK=0; STACK_WHY="${GATE#INFRA }"
-  row "== no local stack ($STACK_WHY): the steps that need none run; the [db] steps are NOT RUN, named in the last line"
+DB_WANTED=0
+for st in ${STEPS//,/ }; do [[ "$DB_STEPS" == *" $st "* ]] && DB_WANTED=1; done
+if [ "$DB_WANTED" = 0 ]; then
+  # no [db] step asked for: nothing here needs the stack, so it is not started (and nothing is said to have run on it)
+  STACK=0; STACK_WHY="not needed"
+  row "== no database step asked for: the local stack is not started"
+else
+  bash scripts/dev/bersih.sh --hapus > "$OUT/bersih.log" 2>&1
+  row "== bersih: $(tail -1 "$OUT/bersih.log")"
+  bash scripts/dev/siap.sh > "$OUT/siap.log" 2>&1
+  GATE="$(tail -1 "$OUT/siap.log")"
+  grep -E 'ended by a REBOOT|restarted since the last check' "$OUT/siap.log" | sed 's/^siap: /== previous: /' | tee -a "$SUM"
+  echo "$OUT" > "$JEJAK_DIR/berjalan"
+  row "== siap: $GATE"
+  if [ "$GATE" != READY ]; then
+    STACK=0; STACK_WHY="${GATE#INFRA }"
+    row "== no local stack ($STACK_WHY): the steps that need none run; each [db] step is NOT RUN, and the run is VOID, never PASS"
+  fi
 fi
 
 # The stack's address and keys for the app; the values are never printed.
@@ -184,7 +211,7 @@ export CARD_PEPPER=synthetic-card-pepper-fable01-32plus CARD_EMAIL_DOMAIN=cards.
 export CERT_SECRET_KEY_V1=synthetic-certificate-key-fable04-32plus
 export PINTAR_SMTP_HOST=127.0.0.1 PINTAR_SMTP_PORT=54325 PINTAR_SMTP_USER=noreply@pintarselalu.test PINTAR_SMTP_PASSWORD=sink-accepts-any
 if [ "$STACK" = 1 ] && [ -z "$SUPABASE_DB_URL" ]; then
-  STACK=0; STACK_WHY="supabase status gave no database URL"; row "== no local stack ($STACK_WHY): the [db] steps are NOT RUN"
+  STACK=0; STACK_WHY="supabase status gave no database URL"; row "== no local stack ($STACK_WHY): each [db] step is NOT RUN, and the run is VOID, never PASS"
 fi
 
 # ---- 2. the steps, each under the heartbeat --------------------------------------------------------------------
@@ -199,11 +226,14 @@ cmd_for() {
       "NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 NEXT_PUBLIC_SUPABASE_ANON_KEY=ci-placeholder" \
       "NEXT_PUBLIC_APP_URL=http://127.0.0.1:3999 PINTAR_BUILD_SHA=$SHA npm run --silent build" ;;
     scan) echo "node scripts/guard/sensitive-scan.mjs --tree" ;;
-    # ci checks out the full history for it; a shallow clone cannot evaluate its assertions 4 and 5: named, not passed
+    # ci checks out the full history for it; a shallow clone cannot evaluate its assertions 4 and 5, and that is NOT RUN (exit 3)
     baseline) cat <<'C'
-node scripts/baseline-parity.mjs > "$PREFLIGHT_BELUM.baseline" 2>&1; rc=$?; cat "$PREFLIGHT_BELUM.baseline"
-grep -q 'not evaluated' "$PREFLIGHT_BELUM.baseline" && echo "baseline 4-5 (no previous manifest: a shallow clone)" >> "$PREFLIGHT_BELUM"
-rm -f "$PREFLIGHT_BELUM.baseline"; exit $rc
+out="$(node scripts/baseline-parity.mjs 2>&1)"; rc=$?; printf '%s\n' "$out"
+[ "$rc" = 3 ] && rc=1
+if [ "$rc" = 0 ] && grep -q 'not evaluated' <<< "$out"; then
+  echo "NOT RUN: baseline assertions 4-5 (no previous manifest in the history: a shallow clone; git fetch --unshallow); assertions 1-3 passed"; exit 3
+fi
+exit $rc
 C
       ;;
     forward-only) echo "bash scripts/dev/migrasi.sh --maju" ;;
@@ -284,6 +314,11 @@ run_step() { # <name>
   if [ -n "$lost" ]; then
     row "INFRA  $name  heartbeat lost after $(( $(date +%s) - t0 ))s: $lost (step stopped)"; VOID=1; return
   fi
+  # a row that could not run says so by its exit code (3) and a «NOT RUN: <reason>» line: never a PASS, whatever else it printed
+  if [ "$rc" = 3 ] && [[ " baseline forward-only upgrade " == *" $name "* ]]; then
+    local why; why="$(grep -m1 '^NOT RUN: ' "$log" | sed 's/^NOT RUN: //')"
+    not_run "$name" "${why:-the step reported NOT RUN without a reason}"; return
+  fi
   # the machine's health through the step: every beat READY (a lost one stopped it above) and READY at its end
   local hb sehat=1 k
   hb="$(heartbeat)" || sehat=0
@@ -323,9 +358,8 @@ run_step() { # <name>
 IFS=, read -r -a LIST <<< "$STEPS"
 for s in "${LIST[@]}"; do
   if [ "$VOID" = 1 ]; then row "NOT RUN $s  (an INFRA row above: the machine is not to be trusted for the rest)"; continue; fi
-  if [ "$STACK" = 0 ] && [[ "$DB_STEPS" == *" $s "* ]]; then row "NOT RUN $s  (no local stack: $STACK_WHY)"; NOSTACK="$NOSTACK,$s"; continue; fi
+  if [ "$STACK" = 0 ] && [[ "$DB_STEPS" == *" $s "* ]]; then not_run "$s" "no local stack: $STACK_WHY"; continue; fi
   run_step "$s"
   grep -qE "^FAIL +$s " "$SUM" && FAILS="$FAILS $s"
 done
-NOSTACK="${NOSTACK#,}"
 finish

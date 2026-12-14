@@ -232,6 +232,11 @@ begin
   -- Approve AS the Head of Department. From 0057 an approval is a capability
   -- act performed by the reviewer of record; the authoring above stays the
   -- educator's, which is why the two are separated here rather than merged.
+  -- E2a: the database holds the content check; the author runs it, as the screen does, before the approval
+  perform set_config('request.jwt.claim.sub', u_guru::text, true);
+  perform set_config('request.jwt.claims', json_build_object('sub', u_guru, 'role','authenticated')::text, true);
+  perform public.validate_course_content(course);
+  perform public.run_mcq_quality(course);
   perform set_config('request.jwt.claim.sub', u_hod::text, true);
   perform set_config('request.jwt.claims',
     json_build_object('sub', u_hod, 'role','authenticated')::text, true);

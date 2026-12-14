@@ -700,7 +700,7 @@ jobs:
           do $d$
           declare src text; orig text;
           begin
-            orig := pg_get_functiondef('public.move_learning_assignment_release(uuid,uuid,text)'::regprocedure);
+            orig := pg_get_functiondef('public.release_move_target_reason(uuid,uuid,uuid)'::regprocedure);
             src := replace(orig, 'where c.course_id = v_target.course_id) then', 'where true) then');
             if src = orig then raise exception 'the plant did not neutralise the lineage check'; end if;
             execute src;

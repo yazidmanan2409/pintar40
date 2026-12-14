@@ -140,6 +140,11 @@ export type HleEvent =
   | "ketiadaan.dilindungi.kelas.murid" | "ketiadaan.dilindungi.kelas.peserta"
   | "laporan.metrik.tidak_berlaku" | "laporan.sekolah.dasar_gerbang_tidak_berlaku" | "laporan.sekolah.dasar_gerbang_murid" | "ketiadaan.dilindungi.bab_pasangan.murid" | "ketiadaan.dilindungi.bab_pasangan.peserta" | "laporan.komposisi.awal_akhir_dilindungi" | "laporan.komposisi.keliru_tertahan" | "laporan.komposisi.keliru_belum" | "laporan.komposisi.keliru_kosong" | "mengajar.bukti.bagian_tertahan" | "hasil.safety.tidak_ada" | "pimpinan.kelas.bukti_saja" | "laporan.sekolah.ranah_tertahan_semua" | "laporan.komposisi.kenaikan_dari_pasangan" | "mengajar.murid1.dihitung_ulang" | "mengajar.murid1.dihitung_ulang_alasan" | "hasil.dihitung_ulang" | "hasil.diakhiri_guru" | "hasil.review.kunci_terkini" | "map.kunci_terkini" | "laporan.kisi.arti_tanpa_target" | "laporan.kisi.arti_sebagian" | "laporan.kisi.kunci_sebagian"
   | "laporan.komposisi.topik_di_bawah_sebagian" | "laporan.komposisi.topik_di_bawah_banyak_sebagian" | "laporan.komposisi.topik_semua_sebagian" | "laporan.komposisi.topik_tertahan.satu" | "laporan.komposisi.topik_tertahan.banyak" | "laporan.komposisi.topik_tertahan_semua"
+  // AR-D2 (Daisy, ARD2-KATA.md v2, accepted by Sharon 04:18Z): a figure says which test and when, and a mixed one is withheld
+  | "kisi.tes.banyak" | "kisi.tes.banyak_alasan" | "kisi.tes.banyak_sr" | "kisi.tanggal.selesai" | "kisi.tanggal.selesai_rentang"
+  | "kisi.tes.label" | "kisi.tes.catatan" | "kisi.topik.belum_ditentukan" | "kisi.topik.belum_ditentukan_dasar" | "laporan.bab.beberapa_tes" | "laporan.kelas.banyak_tes" | "laporan.bab.banyak_tes" | "kisi.kenaikan.banyak_alasan" | "laporan.sekolah.banyak_tes" | "mengajar.bukti.bagian_banyak_tes"
+  | "laporan.sekolah.ranah_tertahan.uji.satu" | "laporan.sekolah.ranah_tertahan.uji.banyak"
+  | "laporan.sekolah.ranah_tertahan_semua.uji.satu" | "laporan.sekolah.ranah_tertahan_semua.uji.banyak"
   | "laporan.kelas.judul" | "laporan.institusi.judul"
   | "laporan.kosong" | "laporan.tak_ada_angka" | "laporan.cetak" | "laporan.cetak.kaki.resmi" | "laporan.cetak.kaki.peramban" | "laporan.cetak.kaki.pendek" | "laporan.cetak.gagal" | "laporan.cetak.ditolak" | "laporan.cetak.ditolak.konteks" | "laporan.metrik.tanpa_nama" | "laporan.kelas.pd_arti"
   | "laporan.cakupan.kelas" | "laporan.cakupan.sekolah"
@@ -208,6 +213,7 @@ export type HleEvent =
   | "pimpinan.kesiapan.cukup" | "pimpinan.kesiapan.belum_cukup" | "pimpinan.kesiapan.belum_ada"
   | "pimpinan.bukti.judul" | "pimpinan.bukti.kosong" | "pimpinan.bukti.di_kelas" | "pimpinan.bukti.dari"
   | "pimpinan.murid.judul" | "pimpinan.murid.sub" | "pimpinan.murid.kosong" | "pimpinan.murid.buka"
+  | "pimpinan.soal.bagian" | "pimpinan.soal.bagian.arti" | "pimpinan.soal.buka" | "pimpinan.soal.judul" | "pimpinan.soal.arti" | "pimpinan.soal.kosong" | "pimpinan.soal.nomor" | "pimpinan.soal.dikerjakan.satu" | "pimpinan.soal.dikerjakan.banyak" | "pimpinan.soal.kunci_diperbaiki" | "pimpinan.soal.berikutnya" | "pimpinan.soal.kembali" | "pimpinan.soal.menampilkan" | "pimpinan.soal.diputuskan.satu" | "pimpinan.soal.diputuskan.banyak"
   | "pimpinan.rincian.judul" | "pimpinan.rincian.tercatat" | "pimpinan.rincian.status"
   | "pimpinan.rincian.periode" | "pimpinan.rincian.program" | "pimpinan.rincian.penempatan"
   | "pimpinan.rincian.riwayat" | "pimpinan.rincian.sampai"
@@ -526,6 +532,7 @@ export type HleEvent =
   | "studio.koreksi.galat.cert_review_decision_invalid"
   | "studio.koreksi.galat.cert_review_reason_required"
   | "studio.koreksi.galat.cert_review_result_no_longer_passes"
+  | "studio.koreksi.sertifikat.tidak_lulus"
   | "studio.koreksi.galat.correction_failed"
   | "verifikasi.status.DITINJAU"
   | "verifikasi.status.DITINJAU.arti"
@@ -627,6 +634,42 @@ export type HleEvent =
   | "studio.catatan.galat.note_not_current"
   | "studio.catatan.galat.note_exists"
   | "studio.kunci.keliru"
+  | "mengajar.kunci.lapor"
+  | "mengajar.kunci.lapor.arti"
+  | "mengajar.kunci.lapor.sebab"
+  | "mengajar.kunci.lapor.sebab.salah"
+  | "mengajar.kunci.lapor.sebab.dua"
+  | "mengajar.kunci.lapor.sebab.tidak_ada"
+  | "mengajar.kunci.lapor.sebab.tidak_jelas"
+  | "mengajar.kunci.lapor.catatan_arti"
+  | "mengajar.kunci.lapor.kirim"
+  | "mengajar.kunci.lapor.terkirim"
+  | "mengajar.kunci.lapor.menunggu"
+  | "mengajar.kunci.lapor.galat.tidak_berwenang"
+  | "studio.kunci.laporan.judul"
+  | "studio.kunci.laporan.jumlah.satu"
+  | "studio.kunci.laporan.jumlah.banyak"
+  | "mengajar.kunci.lapor.galat.batas_harian"
+  | "mengajar.kunci.lapor.status.label.menunggu"
+  | "mengajar.kunci.lapor.status.label.diusulkan"
+  | "mengajar.kunci.lapor.status.label.ditutup"
+  | "mengajar.kunci.lapor.status.menunggu_pemilik"
+  | "mengajar.kunci.lapor.status.diusulkan"
+  | "studio.tinjau.laporan.tutup"
+  | "studio.tinjau.laporan.tutup.sebab"
+  | "studio.tinjau.laporan.tutup.selesai"
+  | "studio.tinjau.laporan.tutup.sebab.kunci_tetap"
+  | "studio.tinjau.laporan.tutup.sebab.lainnya"
+  | "mengajar.kunci.lapor.hasil.kunci_tetap"
+  | "mengajar.kunci.lapor.hasil.lainnya"
+  | "mengajar.kunci.lapor.arti.diterima"
+  | "studio.tinjau.laporan.judul"
+  | "studio.tinjau.laporan.baris"
+  | "studio.tinjau.laporan.catatan"
+  | "studio.tinjau.laporan.buka"
+  | "studio.tinjau.laporan.arti.pemilik"
+  | "studio.tinjau.laporan.arti.penerima"
+  | "studio.tinjau.laporan.kosong"
   | "studio.kunci.judul"
   | "studio.kunci.langkah"
   | "studio.kunci.l1"
@@ -661,6 +704,7 @@ export type HleEvent =
   | "studio.kunci.pengaju"
   | "studio.kunci.konfirmasi"
   | "studio.kunci.konfirmasi.tanya"
+  | "studio.kunci.konfirmasi.kelas_mulai"
   | "studio.kunci.konfirmasi.ya"
   | "studio.kunci.tolak"
   | "studio.kunci.tolak.alasan"
@@ -668,6 +712,8 @@ export type HleEvent =
   | "studio.kunci.ditolak"
   | "studio.kunci.orang_kedua"
   | "studio.kunci.selesai"
+  | "studio.kunci.selesai.kelas_mulai.satu"
+  | "studio.kunci.selesai.kelas_mulai.banyak"
   | "studio.kunci.terkirim"
   | "studio.kunci.tolak.ok"
   | "studio.kunci.halaman"
@@ -688,6 +734,9 @@ export type HleEvent =
   | "config.tinjau_sertifikat.ok_cabut"
   | "config.tinjau_sertifikat.dikonfirmasi"
   | "config.koreksi_kunci.pemberitahuan"
+  | "config.koreksi_kunci.pemberitahuan.kelas_tetap.satu"
+  | "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak"
+  | "config.koreksi_kunci.pemberitahuan.tanpa_hasil"
   | "config.koreksi_kunci.buka"
   | "config.koreksi_kunci.audit"
   | "atur.instrumen"
@@ -1295,6 +1344,7 @@ export type HleEvent =
   | "studio.terbitan.kode.release_not_allowed"
   | "studio.terbitan.kode.release_move_started"
   | "studio.terbitan.kode.release_move_no_cycle_definition"
+  | "studio.terbitan.kode.release_move_target_unavailable"
   | "studio.terbitan.kode.release_publish_not_allowed"
   | "studio.terbitan.kode.release_school_not_allowed"
   | "studio.terbitan.kode.release_course_not_approved"
@@ -1563,6 +1613,9 @@ export type HleEvent =
   | "siklus.terbuka_kini"
   | "siklus.habis.judul"
   | "siklus.habis.isi"
+  | "siklus.habis.belum_judul"
+  | "siklus.habis.belum_isi"
+  | "siklus.habis.belum_beranda"
   | "siklus.lihat_sertifikat"
   | "sync.offline"
   | "sync.pending"
@@ -2074,6 +2127,15 @@ export type HleEvent =
   | "studio.konten.kode.content_author_unknown"
   | "studio.konten.kode.content_reviewer_is_author"
   | "studio.konten.kode.content_check_errors" | "studio.konten.kode.content_rationale_owed"
+  | "studio.konten.kode.content_check_not_run"
+  | "studio.konten.kode.content_mark_stale"
+  | "studio.konten.kode.content_approve_check_errors"
+  | "studio.konten.kode.content_seal_check_errors"
+  | "studio.konten.kode.content_publish_check_errors"
+  | "studio.langkah.periksa.keadaan.berlaku"
+  | "studio.langkah.periksa.keadaan.basi"
+  | "studio.langkah.periksa.keadaan.belum"
+  | "studio.langkah.setujui.pemeriksaan"
   | "studio.konten.kode.content_reviewer_not_caller"
   | "studio.konten.kode.content_seal_not_allowed"
   | "studio.konten.kode.content_publish_not_allowed"
@@ -2151,6 +2213,7 @@ export type HleEvent =
   | "audit.aksi.INTEGRITY_SIGNAL_REVIEWED"
   | "audit.aksi.LEARNING_ASSIGNED"
   | "audit.aksi.LEARNING_RELEASE_MOVED"
+  | "audit.aksi.LEARNING_RELEASE_LEFT"
   | "audit.aksi.QUESTION_HEALTH_REVIEWED"
   | "audit.aksi.RELEASE_CREATED"
   | "audit.aksi.RELEASE_DISTRIBUTION_GRANTED"
@@ -2469,7 +2532,7 @@ export type HleEvent =
   | "mengajar.sedia.kode.assign_post_test_too_short"
   | "mengajar.sedia.kode.assign_cycle_overlap"
   | "mengajar.siap.asal.pintar" | "mengajar.siap.asal.sekolah"
-  | "mengajar.sedia.kode.assign_pass_mark_missing" | "mengajar.sedia.kode.assign_exposed_content" | "mengajar.sedia.batas" | "mengajar.sedia.batas_belum"
+  | "mengajar.sedia.kode.assign_pass_mark_missing" | "mengajar.sedia.kode.assign_exposed_content" | "mengajar.sedia.kode.assign_line_held" | "mengajar.sedia.batas" | "mengajar.sedia.batas_belum"
   | "mengajar.sedia.kode.assign_input_invalid"
   | "mengajar.sedia.kode.assign_failed"
   | "cycle.pemetaan.belum_ada"
@@ -2623,6 +2686,8 @@ export type HleEvent =
   | "mengajar.cepat.bab"
   | "mengajar.cepat.bab.arti"
   | "mengajar.cepat.bab.kosong"
+  | "mengajar.cepat.bab.kosong.jalan"
+  | "mengajar.cepat.soal.gagal"
   | "mengajar.cepat.jumlah"
   | "mengajar.cepat.jumlah.antara"
   | "mengajar.cepat.jumlah.dan"
@@ -3483,6 +3548,7 @@ export type HleEvent =
   | "studio.ai.jumlah_ai"
   // Z-A: stream A's new keys (Z-PARALLEL-PLAN.md: A adds only here; stream B owns every existing key)
   | "galat.transfer_source_closed"
+  | "galat.transfer_tak_dapat_dijalankan"
   // Z3-A (K-01 one verdict, the gate-unknown state, V2): Daisy's final words (SAPU-KATA-RULING-78.md, via Bob)
   | "hasil.target.belum_gerbang"
   | "mengajar.murid1.gerbang"
@@ -3819,6 +3885,10 @@ const table: Table = {
   // is doing, and both deliberately avoid a word that could be read as one.
   "laporan.metrik.belum_ada_bukti": { default: "Belum ada bukti yang memenuhi syarat untuk angka ini.", en: "No qualifying evidence for this figure yet." },
   // owner decision 7: evidence exists and is counted, but a combined figure is WITHHELD so a smaller part cannot be worked out
+  "laporan.kelas.banyak_tes": { default: "Lebih dari satu tes. Ada bab di kelas ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "More than one test. A chapter in this class was tested with more than one test, so the figures are not combined." },
+  "laporan.bab.banyak_tes": { default: "Lebih dari satu tes. Bab ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "More than one test. This chapter was tested with more than one test, so the figures are not combined." },
+  "kisi.kenaikan.banyak_alasan": { default: "Kenaikan kelas yang mengerjakan lebih dari satu tes tidak ditampilkan, karena angkanya tidak digabung.", en: "A class that sat more than one test has no Gain shown, because the figures are not combined." },
+  "laporan.sekolah.banyak_tes": { default: "Lebih dari satu tes. Ada bab di sekolah ini yang diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "More than one test. A chapter in this school was tested with more than one test, so the figures are not combined." },
   "laporan.metrik.dilindungi": { default: "Angka gabungan ini tidak ditampilkan agar hasil bagian yang dikerjakan sedikit murid tidak dapat dihitung darinya.", en: "This combined figure is not shown, so that the result of a part taken by few students cannot be worked out from it." },
   "laporan.metrik.tidak_berlaku": { default: "Tidak berlaku: Uji Penguasaan yang sudah dikerjakan di sini tidak memuat soal wajib, jadi tidak ada soal wajib yang perlu dijawab benar.", en: "Not applicable: the Mastery Checks taken here hold no required item, so there is no required item to answer correctly." },
   "ketiadaan.dilindungi.bab.murid": { default: "Sudah {have} murid mengerjakan Uji Penguasaan; ada bab yang baru dikerjakan kurang dari {needed} murid.", en: "{have} students have taken the Mastery Check; at least one chapter has been taken by fewer than {needed}." },
@@ -3939,6 +4009,23 @@ const table: Table = {
   "laporan.sekolah.ranah_tertahan.pindah.banyak": { default: "{n} tujuan pembelajaran lain belum ditampilkan karena ada murid yang pindah kelas lalu mengerjakannya lagi, sehingga hasil murid itu dapat terbaca dari angka sekolah.", en: "{n} more learning objectives are not shown because students moved class and took them again, so their results could be read from the school figure." },
   "laporan.sekolah.ranah_tertahan_semua.pindah.satu": { default: "1 di antaranya dikerjakan lagi oleh murid yang pindah kelas, sehingga hasil murid itu dapat terbaca dari angka sekolah.", en: "1 of them was taken again by a student who moved class, so that student's result could be read from the school figure." },
   "laporan.sekolah.ranah_tertahan_semua.pindah.banyak": { default: "{n} di antaranya dikerjakan lagi oleh murid yang pindah kelas, sehingga hasil murid itu dapat terbaca dari angka sekolah.", en: "{n} of them were taken again by students who moved class, so their results could be read from the school figure." },
+  // AR-D2 (Daisy, ARD2-KATA.md v2): the source is finalized_at, so the date word is «selesai» (word and source agree)
+  "kisi.tes.banyak": { default: "Lebih dari satu tes", en: "More than one test" },
+  "kisi.tes.banyak_alasan": { default: "Sel «Lebih dari satu tes» tidak menampilkan angka: kelas itu mengerjakan lebih dari satu tes pada topik ini, dan angkanya tidak digabung.", en: "A cell marked «More than one test» shows no figure: that class sat more than one test on this topic, and the figures are not combined." },
+  "kisi.tes.banyak_sr": { default: "Lebih dari satu tes. Tidak ada angka.", en: "More than one test. No figure." },
+  "kisi.tanggal.selesai": { default: "selesai {tanggal}", en: "finished {tanggal}" },
+  "kisi.tanggal.selesai_rentang": { default: "selesai {dari} – {sampai}", en: "finished {dari} – {sampai}" },
+  "kisi.tes.label": { default: "Tes {huruf} · versi {n}", en: "Test {huruf} · version {n}" },
+  "kisi.tes.catatan": { default: "Kelas di baris ini mengerjakan tes yang berbeda, jadi angkanya tidak dibandingkan. Huruf tes hanya berlaku di baris ini.", en: "The classes in this row sat different tests, so their figures are not compared. A test letter applies only in this row." },
+  "kisi.topik.belum_ditentukan": { default: "Topik belum dapat ditentukan", en: "Topic cannot be determined yet" },
+  "kisi.topik.belum_ditentukan_dasar": { default: "Hasil ini tidak digabung dengan topik lain.", en: "These results are not combined with any other topic." },
+  "laporan.bab.beberapa_tes": { default: "Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "More than one test. This topic was tested with more than one test, so the figures are not combined." },
+  // Daisy (lane-daisy 36af15b3): the evidence page's parts are learning objectives, so a part is never called a topic
+  "mengajar.bukti.bagian_banyak_tes": { default: "{nama}: Lebih dari satu tes. Bagian ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "{nama}: More than one test. This part was tested with more than one test, so the figures are not combined." },
+  "laporan.sekolah.ranah_tertahan.uji.satu": { default: "1 tujuan pembelajaran lain belum ditampilkan karena diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "1 more learning objective is not shown because it was tested with more than one test, so the figures are not combined." },
+  "laporan.sekolah.ranah_tertahan.uji.banyak": { default: "{n} tujuan pembelajaran lain belum ditampilkan karena masing-masing diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.", en: "{n} more learning objectives are not shown because each was tested with more than one test, so the figures are not combined." },
+  "laporan.sekolah.ranah_tertahan_semua.uji.satu": { default: "1 di antaranya diuji dengan lebih dari satu tes.", en: "1 of them was tested with more than one test." },
+  "laporan.sekolah.ranah_tertahan_semua.uji.banyak": { default: "{n} di antaranya masing-masing diuji dengan lebih dari satu tes.", en: "{n} of them were each tested with more than one test." },
   "laporan.sekolah.ranah_tertahan_semua": { default: "Sudah ada hasil untuk {n} tujuan pembelajaran, tetapi belum ada yang dapat ditampilkan.", en: "There are results for {n} learning objectives, but none can be shown yet." },
   "mengajar.bukti.bagian_tertahan": { default: "{n} tujuan pembelajaran lain baru dikerjakan kurang dari {m} murid, jadi angkanya tidak ditampilkan.", en: "{n} more learning objectives have been taken by fewer than {m} students, so their figures are not shown." },
   "laporan.sekolah.angkatan_belum.murid": { default: "{nama}: belum ditampilkan — kurang dari {m} murid.", en: "{nama}: not shown — fewer than {m} students." },
@@ -4063,6 +4150,21 @@ const table: Table = {
   // a reader can weigh is a number whose evidence they can see.
   "pimpinan.bukti.dari": { default: "dari", en: "from" },
 
+  "pimpinan.soal.bagian": { default: "Soal yang sudah dikerjakan", en: "Questions students have answered" },
+  "pimpinan.soal.bagian.arti": { default: "Lihat soal dan kuncinya. Bila kunci tampak keliru, Anda dapat melaporkannya.", en: "See the questions and their keys. If a key looks wrong, you can report it." },
+  "pimpinan.soal.buka": { default: "Lihat soal", en: "See the questions" },
+  "pimpinan.soal.judul": { default: "Soal yang sudah dikerjakan", en: "Questions students have answered" },
+  "pimpinan.soal.arti": { default: "Soal dari asesmen yang sudah dikumpulkan di sini, dengan kunci yang berlaku sekarang. Halaman ini tidak menampilkan nama murid, jawaban murid, atau nilai.", en: "Questions from assessments handed in here, with the key now in force. This page shows no student names, answers or scores." },
+  "pimpinan.soal.kosong": { default: "Belum ada soal dari asesmen yang sudah dikumpulkan di sini.", en: "No questions from assessments handed in here yet." },
+  "pimpinan.soal.nomor": { default: "Soal {n}", en: "Question {n}" },
+  "pimpinan.soal.dikerjakan.satu": { default: "Muncul di {n} lembar jawaban yang sudah dikumpulkan", en: "Appeared in {n} answer sheet handed in" },
+  "pimpinan.soal.dikerjakan.banyak": { default: "Muncul di {n} lembar jawaban yang sudah dikumpulkan", en: "Appeared in {n} answer sheets handed in" },
+  "pimpinan.soal.kunci_diperbaiki": { default: "Kunci soal ini sudah diperbaiki.", en: "This question's key was corrected." },
+  "pimpinan.soal.berikutnya": { default: "Soal berikutnya", en: "Next questions" },
+  "pimpinan.soal.kembali": { default: "Kembali ke ringkasan", en: "Back to the summary" },
+  "pimpinan.soal.menampilkan": { default: "Menampilkan soal {dari} sampai {sampai}", en: "Showing questions {dari} to {sampai}" },
+  "pimpinan.soal.diputuskan.satu": { default: "{n} laporan sekolah ini atas soal di sini sudah ada keputusannya.", en: "{n} of this school's reports on questions here has a decision." },
+  "pimpinan.soal.diputuskan.banyak": { default: "{n} laporan sekolah ini atas soal di sini sudah ada keputusannya.", en: "{n} of this school's reports on questions here have a decision." },
   "pimpinan.murid.judul": { default: "Murid dalam lingkup ini", en: "Students here" },
   // The deliberateness, said plainly. No dialog, no purpose code, no
   // justification field: the ruling says the opening needs none of those, and it
@@ -4619,6 +4721,7 @@ const table: Table = {
   "studio.koreksi.galat.cert_review_reason_required": { default: "Tuliskan alasan keputusan, 10 sampai 300 karakter.", en: "Write the reason for the decision, 10 to 300 characters." },
   // CI-1 S-1 (ruling 97): Daisy's words (CI1-KATA.md, fb6c0958)
   "studio.koreksi.galat.cert_review_result_no_longer_passes": { default: "Sertifikat ini tidak dapat dikonfirmasi berlaku: hasilnya setelah dihitung ulang tidak lagi memenuhi kriteria kelulusan. Keputusan yang tersisa adalah «Cabut». Tidak ada yang diubah.", en: "This certificate can't be confirmed as valid: its recalculated result no longer meets the passing criteria. The decision left is «Revoke». Nothing was changed." },
+  "studio.koreksi.sertifikat.tidak_lulus": { default: "Hasil ini, setelah dihitung ulang, tidak lagi memenuhi kriteria kelulusan, jadi sertifikatnya tidak dapat dikonfirmasi berlaku. Keputusan yang tersisa adalah «Cabut».", en: "This result, recalculated, no longer meets the passing criteria, so its certificate cannot be confirmed as valid. The decision left is «Revoke»." },
   "studio.koreksi.galat.correction_failed": { default: "Koreksi belum tersimpan. Coba lagi.", en: "The correction was not saved. Try again." },
   // C1w on the screens (Daisy, TINJAUAN-A1-C1W: Q5, Q6, §C1·N1, §C1·N2, C1-B1, C1-B2, C1-R1..R5)
   "verifikasi.status.DITINJAU": { default: "Sedang ditinjau", en: "Under review" },
@@ -4724,6 +4827,42 @@ const table: Table = {
   "studio.catatan.galat.note_not_current": { default: "Catatan ini baru saja diganti oleh peninjau lain. Muat ulang halaman untuk membaca catatan terbarunya. Tidak ada yang disimpan.", en: "Another reviewer has just replaced this note. Reload the page to read the latest note. Nothing was saved." },
   "studio.catatan.galat.note_exists": { default: "Pilihan ini baru saja diberi catatan oleh peninjau lain. Muat ulang halaman untuk membacanya. Tidak ada yang disimpan.", en: "Another reviewer has just written a note on this option. Reload the page to read it. Nothing was saved." },
   "studio.kunci.keliru": { default: "Kunci jawaban keliru?", en: "Answer key wrong?" },
+  "mengajar.kunci.lapor": { default: "Laporkan kunci keliru", en: "Report a wrong key" },
+  "mengajar.kunci.lapor.arti": { default: "Admin sekolah yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain.", en: "A school administrator decides. Reporting does not change this question's key, and you do not propose another one." },
+  "mengajar.kunci.lapor.sebab": { default: "Apa yang tampak keliru?", en: "What looks wrong?" },
+  "mengajar.kunci.lapor.sebab.salah": { default: "Kunci tampak salah", en: "The key looks wrong" },
+  "mengajar.kunci.lapor.sebab.dua": { default: "Lebih dari satu pilihan tampak benar", en: "More than one option looks right" },
+  "mengajar.kunci.lapor.sebab.tidak_ada": { default: "Tidak ada pilihan yang tampak benar", en: "No option looks right" },
+  "mengajar.kunci.lapor.sebab.tidak_jelas": { default: "Soalnya tidak jelas", en: "The question is unclear" },
+  "mengajar.kunci.lapor.catatan_arti": { default: "Catatan untuk Admin sekolah Anda (boleh dikosongkan, paling banyak 300 karakter). Hanya sekolah Anda yang membacanya.", en: "A note for your school administrator (optional, up to 300 characters). Only your school reads it." },
+  "mengajar.kunci.lapor.kirim": { default: "Kirim ke Admin sekolah", en: "Send to the school administrator" },
+  "mengajar.kunci.lapor.terkirim": { default: "Laporan Anda sudah sampai ke Admin sekolah. Kunci soal ini belum berubah.", en: "Your report has reached the school administrator. This question's key has not changed." },
+  "mengajar.kunci.lapor.menunggu": { default: "Soal ini sudah dilaporkan. Admin sekolah belum memutuskan.", en: "This question has been reported. The school administrator has not decided yet." },
+  "mengajar.kunci.lapor.galat.tidak_berwenang": { default: "Laporan kunci hanya dapat dikirim oleh Guru atau Kepala departemen yang memakai soal ini.", en: "Only a teacher or head of department who uses this question can report its key." },
+  "studio.kunci.laporan.judul": { default: "Laporan kunci dari sekolah yang menerima materi ini", en: "Key reports from schools that received this material" },
+  "studio.kunci.laporan.jumlah.satu": { default: "{n} laporan", en: "{n} report" },
+  "studio.kunci.laporan.jumlah.banyak": { default: "{n} laporan", en: "{n} reports" },
+  "mengajar.kunci.lapor.galat.batas_harian": { default: "Anda sudah mencapai batas laporan kunci untuk hari ini. Coba lagi besok.", en: "You have reached today's limit of key reports. Try again tomorrow." },
+  "mengajar.kunci.lapor.status.label.menunggu": { default: "Belum diputuskan", en: "Not decided yet" },
+  "mengajar.kunci.lapor.status.label.diusulkan": { default: "Perbaikan diusulkan", en: "Correction proposed" },
+  "mengajar.kunci.lapor.status.label.ditutup": { default: "Kunci tidak diubah", en: "Key not changed" },
+  "mengajar.kunci.lapor.status.menunggu_pemilik": { default: "Laporan ini sudah sampai ke pemilik materi. Belum ada keputusan.", en: "This report has reached the material's owner. No decision yet." },
+  "mengajar.kunci.lapor.status.diusulkan": { default: "Pemilik materi sudah mengusulkan perbaikan kunci soal ini. Perbaikan berlaku setelah dikonfirmasi orang kedua.", en: "The owner has proposed a correction of this question's key. It takes effect once a second person confirms it." },
+  "studio.tinjau.laporan.tutup": { default: "Tidak mengubah kunci", en: "Leave the key unchanged" },
+  "studio.tinjau.laporan.tutup.sebab": { default: "Pilih alasannya", en: "Choose the reason" },
+  "studio.tinjau.laporan.tutup.selesai": { default: "Laporan ditutup tanpa mengubah kunci. Pelapor akan melihat alasannya.", en: "Report closed without changing the key. The reporter will see the reason." },
+  "studio.tinjau.laporan.tutup.sebab.kunci_tetap": { default: "Kunci tetap berlaku", en: "The key stands" },
+  "studio.tinjau.laporan.tutup.sebab.lainnya": { default: "Alasan lain", en: "Another reason" },
+  "mengajar.kunci.lapor.hasil.kunci_tetap": { default: "Kunci soal ini sudah diperiksa dan tetap berlaku.", en: "This question's key was checked and stands." },
+  "mengajar.kunci.lapor.hasil.lainnya": { default: "Laporan ini sudah diperiksa dan kunci soal tidak diubah.", en: "This report was reviewed and the question's key was not changed." },
+  "mengajar.kunci.lapor.arti.diterima": { default: "Pemilik materi yang memutuskan. Dengan melapor, Anda tidak mengubah kunci soal ini dan tidak mengusulkan kunci lain.", en: "The material's owner decides. Reporting does not change this question's key, and you do not propose another one." },
+  "studio.tinjau.laporan.judul": { default: "Laporan kunci jawaban keliru", en: "Wrong answer-key reports" },
+  "studio.tinjau.laporan.baris": { default: "{pelapor} melaporkan satu soal. Alasan: {sebab}", en: "{pelapor} reported a question. Reason: {sebab}" },
+  "studio.tinjau.laporan.catatan": { default: "Catatan: {catatan}", en: "Note: {catatan}" },
+  "studio.tinjau.laporan.buka": { default: "Buka soal", en: "Open the question" },
+  "studio.tinjau.laporan.arti.pemilik": { default: "Anda yang memutuskan apakah kunci soal diperbaiki. Melapor tidak mengubah kunci.", en: "You decide whether the question's key is corrected. A report does not change the key." },
+  "studio.tinjau.laporan.arti.penerima": { default: "Kunci materi ini hanya dapat diperbaiki oleh pemilik materi. Laporan ini sampai kepadanya sebagai hitungan, tanpa nama dan tanpa catatan.", en: "Only the material's owner can correct its key. This report reaches the owner as a count, with no name and no note." },
+  "studio.tinjau.laporan.kosong": { default: "Belum ada laporan kunci jawaban.", en: "No answer-key reports yet." },
   "studio.kunci.judul": { default: "Perbaiki kunci jawaban", en: "Correct the answer key" },
   "studio.kunci.langkah": { default: "Langkah {i} dari 3", en: "Step {i} of 3" },
   "studio.kunci.l1": { default: "Kunci yang benar", en: "The correct key" },
@@ -4761,6 +4900,7 @@ const table: Table = {
   "studio.kunci.pengaju": { default: "Diusulkan oleh", en: "Proposed by" },
   "studio.kunci.konfirmasi": { default: "Konfirmasi perbaikan", en: "Confirm the correction" },
   "studio.kunci.konfirmasi.tanya": { default: "Hasil {n} sesi dihitung ulang. Hasil asli tetap tersimpan.", en: "The results of {n} sittings are recalculated. The original results are kept." },
+  "studio.kunci.konfirmasi.kelas_mulai": { default: "Kelas yang muridnya sudah mulai mengerjakan tes ini tetap mengerjakan tes yang sama, dan hasilnya tetap dinilai dengan kunci yang diperbaiki. Hanya kelas yang belum mulai yang berpindah ke terbitan yang diperbaiki.", en: "Classes whose students have already started this test keep working on the same test, and their results are still marked with the corrected key. Only classes that have not started move to the corrected release." },
   "studio.kunci.konfirmasi.ya": { default: "Konfirmasi perbaikan", en: "Confirm the correction" },
   "studio.kunci.tolak": { default: "Tolak", en: "Decline" },
   "studio.kunci.tolak.alasan": { default: "Alasan menolak", en: "Reason for declining" },
@@ -4768,6 +4908,8 @@ const table: Table = {
   "studio.kunci.ditolak": { default: "Perbaikan ini ditolak oleh {nama}: {alasan}", en: "This correction was declined by {nama}: {alasan}" },
   "studio.kunci.orang_kedua": { default: "Anda yang mengusulkan perbaikan ini. Orang kedua yang mengonfirmasinya.", en: "You proposed this correction. A second person confirms it." },
   "studio.kunci.selesai": { default: "Selesai. {n} hasil dihitung ulang pada {waktu}. Hasil asli dan jawaban murid tetap tersimpan.", en: "Done. {n} results recalculated at {waktu}. The original results and the students' answers are kept." },
+  "studio.kunci.selesai.kelas_mulai.satu": { default: "1 penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "1 class assignment had already started, so it stays on the same test; its results are still marked with the corrected key." },
+  "studio.kunci.selesai.kelas_mulai.banyak": { default: "{n} penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "{n} class assignments had already started, so they stay on the same test; their results are still marked with the corrected key." },
   "studio.kunci.terkirim": { default: "Perbaikan terkirim untuk dikonfirmasi orang kedua.", en: "The correction was sent for a second person to confirm." },
   "studio.kunci.tolak.ok": { default: "Perbaikan ditolak. Pengusulnya melihat alasan Anda.", en: "The correction was declined. Its proposer sees your reason." },
   "studio.kunci.halaman": { default: "Perbaikan kunci jawaban", en: "Answer-key correction" },
@@ -4787,7 +4929,10 @@ const table: Table = {
   "config.tinjau_sertifikat.ok_konfirmasi": { default: "Sertifikat {nomor} ({nama}) dikonfirmasi berlaku.", en: "Certificate {nomor} ({nama}) is confirmed valid." },
   "config.tinjau_sertifikat.ok_cabut": { default: "Sertifikat {nomor} ({nama}) dicabut.", en: "Certificate {nomor} ({nama}) is revoked." },
   "config.tinjau_sertifikat.dikonfirmasi": { default: "Dikonfirmasi setelah dihitung ulang · {alasan}", en: "Confirmed after recalculation · {alasan}" },
-  "config.koreksi_kunci.pemberitahuan": { default: "Penilaian satu soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", en: "The marking of one question in {paket} was corrected on {tanggal}. {a} results at this school were recalculated; {c} certificates are under review." },
+  "config.koreksi_kunci.pemberitahuan": { default: "Penilaian soal di {paket} diperbaiki pada {tanggal}. {a} hasil di sekolah ini dihitung ulang; {c} sertifikat sedang ditinjau.", en: "The marking in {paket} was corrected on {tanggal}. {a} results at this school were recalculated; {c} certificates are under review." },
+  "config.koreksi_kunci.pemberitahuan.kelas_tetap.satu": { default: "Kelas yang tetap memakai tes yang sama: {kelas}. Hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "The class that stays on the same test: {kelas}. Its results are still marked with the corrected key." },
+  "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak": { default: "Kelas yang tetap memakai tes yang sama: {kelas}. Hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "The classes that stay on the same test: {kelas}. Their results are still marked with the corrected key." },
+  "config.koreksi_kunci.pemberitahuan.tanpa_hasil": { default: "Penilaian soal di {paket} diperbaiki pada {tanggal}. Tidak ada hasil di sekolah ini yang perlu dihitung ulang.", en: "The marking in {paket} was corrected on {tanggal}. No result at this school needed recalculating." },
   "config.koreksi_kunci.buka": { default: "Buka «Sedang ditinjau»", en: "Open «Under review»" },
   "config.koreksi_kunci.audit": { default: "Lihat catatan audit", en: "See the audit record" },
   // A1 on the screens: the teacher's list and act panel, the schedule, the approver's queue, the learner's notices, the audit labels
@@ -4998,7 +5143,7 @@ const table: Table = {
   "rekomendasi.dari.penguasaan": { default: "Saran dari Uji Penguasaan, Kesempatan ke-{n}", en: "Suggested by the Mastery Check, Attempt {n}" },
   // AR-C (Daisy's ARC-KATA §5; L-56, L-57): replaces hasil.ulang_boleh once a retake is approved, with siklus.aksi.penguasaan
   "hasil.ulang_disetujui": { default: "Kesempatan berikutnya sudah disetujui.", en: "Your next attempt has been approved." },
-  "hasil.ulang_boleh": { default: "Anda dapat mengerjakan Uji Penguasaan lagi sesuai aturan sekolah. Tanyakan kepada guru Anda kapan dapat mengulang.", en: "You can take the Mastery Check again under your school's rules. Ask your teacher when you can retake it." },
+  "hasil.ulang_boleh": { default: "Uji Penguasaan ini belum dapat dikerjakan lagi. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.", en: "This Mastery Check can't be taken again yet. Ask your teacher whether an extra attempt can be requested." },
   "hasil.dijawab_tepat": { default: "dijawab tepat", en: "answered right" },
   "hasil.tidak_ditampilkan": { default: "Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan.", en: "In a Mastery Check, the right answers and the result of each question are not shown." },
   // D2-R R-f: PROVISIONAL, for Daisy (no string of record yet): the attempt ordinal on the learner's result
@@ -5878,6 +6023,7 @@ const table: Table = {
   // DAISY-31 (BOB-35): Studio's «Koreksi» refused, by its two causes; the second names the tests by the titles learners see
   "studio.terbitan.kode.release_move_started": { default: "Penugasan ini tidak bisa dipindahkan: sudah ada murid yang mulai mengerjakannya. Untuk memakai terbitan lain, buat penugasan baru.", en: "This assignment cannot be moved: a student has already started it. To use another release, make a new assignment." },
   "studio.terbitan.kode.release_move_no_cycle_definition": { default: "Terbitan tujuan belum punya Pemetaan Awal dan Uji Penguasaan, jadi penugasan tidak bisa dipindahkan ke sana. Pilih terbitan lain.", en: "The target release has no Initial Mapping and Mastery Check yet, so the assignment cannot be moved there. Choose another release." },
+  "studio.terbitan.kode.release_move_target_unavailable": { default: "Terbitan tujuan ini sudah tidak dapat dipilih untuk kelas ini. Muat ulang halaman untuk melihat pilihan yang ada sekarang.", en: "This release can no longer be chosen for this class. Reload the page to see the choices available now." },
   "studio.terbitan.kode.release_not_allowed": { default: "Anda tidak berwenang membuat atau mengunci terbitan di sekolah ini.", en: "You are not allowed to create or lock releases in this school." },
   "studio.terbitan.kode.release_publish_not_allowed": { default: "Anda tidak berwenang menerbitkan atau menarik terbitan di sekolah ini.", en: "You are not allowed to publish or withdraw releases in this school." },
   "studio.terbitan.kode.release_school_not_allowed": { default: "Terbitan dibuat dari Paket Pembelajaran sekolah, bukan dari pustaka nasional.", en: "A release is made from a school's package, not from the national library." },
@@ -6231,6 +6377,9 @@ const table: Table = {
   "siklus.habis.judul": { default: "Tidak ada lagi yang menunggu", en: "Nothing else is waiting" },
   // DAISY-25 (D-019): PINTAR sends a learner no notification and cannot know whether more is coming, so the line says where new work would appear, and nothing more
   "siklus.habis.isi": { default: "Semua yang disediakan untuk Anda sudah selesai. Materi baru, jika ada, akan muncul di halaman Belajar.", en: "Everything assigned to you is finished. Anything new will appear on your Learning page." },
+  "siklus.habis.belum_judul": { default: "Uji Penguasaan ini belum dapat dikerjakan lagi", en: "This Mastery Check can't be taken again yet" },
+  "siklus.habis.belum_isi": { default: "Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.", en: "Ask your teacher whether an extra attempt can be requested." },
+  "siklus.habis.belum_beranda": { default: "Hasil tiap bab tertulis di bawah. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.", en: "Each chapter's result is shown below. Ask your teacher whether an extra attempt can be requested." },
   "siklus.lihat_sertifikat": { default: "Lihat sertifikat", en: "See the certificate" },
 
   "sync.offline": { default: "Sedang luring. Jawaban Anda disimpan dan dikirim saat tersambung lagi.", en: "You are offline. Your answers are saved and sent once you are back on." },
@@ -6782,6 +6931,15 @@ const table: Table = {
   "studio.konten.kode.content_check_errors": { default: "Pemeriksaan isi sudah dijalankan dan menemukan hal yang wajib diperbaiki, jadi paket belum ditandai lolos. Lihat Temuan di bawah: perbaiki yang wajib diperbaiki, lalu tandai lolos pemeriksaan lagi.", en: "The content check has run and found things that must be fixed, so the package is not marked as passed yet. See Findings below: fix what must be fixed, then mark the check as passed again." },
   // F1-R1b, engineer's draft for Daisy (§6 line 2's consequence): the step is held until the explanations are written
   "studio.konten.kode.content_rationale_owed": { default: "Kunci salah satu soal di paket ini sudah diperbaiki, tetapi alasan pilihannya belum ditulis lagi. Tuliskan alasan untuk setiap pilihan yang bertanda «Alasan pilihan … ditarik», lalu lanjutkan langkah ini.", en: "The key of a question in this package was corrected, but its options' explanations have not been written again. Write an explanation for each option marked «The explanation for option … was withdrawn», then take this step again." },
+  "studio.konten.kode.content_check_not_run": { default: "Pemeriksaan isi belum dijalankan pada isi paket yang sekarang, jadi paket belum dapat ditandai lolos. Jalankan «Periksa isi sekarang» di bagian Temuan, lalu tandai lolos pemeriksaan.", en: "The content check has not been run on the package as it is now, so it cannot be marked as passed. Run «Check the content now» in the Findings section, then mark the check as passed." },
+  "studio.konten.kode.content_mark_stale": { default: "Isi paket berubah sesudah ditandai lolos, jadi tandanya tidak berlaku lagi. Minta penyusun memeriksa isinya lagi, lalu ulangi langkah ini.", en: "The package changed after it was marked as passed, so the mark no longer holds. Ask the author to check the content again, then repeat this step." },
+  "studio.konten.kode.content_approve_check_errors": { default: "Pemeriksaan isi dijalankan lagi saat Anda menyetujui dan menemukan hal yang wajib diperbaiki, jadi isi belum dapat disetujui. Penyusun perlu memperbaikinya (lihat Temuan), lalu memeriksa isinya lagi.", en: "The content check was run again when you approved and found things that must be fixed, so the content cannot be approved yet. The author needs to fix them (see Findings), then check the content again." },
+  "studio.konten.kode.content_seal_check_errors": { default: "Pemeriksaan isi dijalankan lagi saat terbitan dikunci dan menemukan hal yang wajib diperbaiki, jadi terbitan belum dapat dikunci. Lihat Temuan.", en: "The content check was run again when the release was locked and found things that must be fixed, so the release cannot be locked yet. See Findings." },
+  "studio.konten.kode.content_publish_check_errors": { default: "Pemeriksaan isi dijalankan lagi sebelum terbit dan menemukan hal yang wajib diperbaiki, jadi paket belum dapat diterbitkan. Lihat Temuan.", en: "The content check was run again before publishing and found things that must be fixed, so the package cannot be published yet. See Findings." },
+  "studio.langkah.periksa.keadaan.berlaku": { default: "Lolos pemeriksaan pada isi paket yang sekarang.", en: "Passed the check on the package as it is now." },
+  "studio.langkah.periksa.keadaan.basi": { default: "Tanda lolos tidak berlaku lagi: isi berubah sesudah diperiksa. Periksa lagi.", en: "The pass mark no longer holds: the content changed after it was checked. Check it again." },
+  "studio.langkah.periksa.keadaan.belum": { default: "Belum diperiksa pada isi paket yang sekarang.", en: "Not checked on the package as it is now." },
+  "studio.langkah.setujui.pemeriksaan": { default: "PINTAR menjalankan pemeriksaan isi sekali lagi saat Anda menyetujui. Tanda lolos dari penyusun tidak menggantikannya.", en: "PINTAR runs the content check once more when you approve. The author's pass mark does not replace it." },
   "studio.konten.kode.content_reviewer_not_caller": { default: "Persetujuan hanya dapat dicatat atas nama Anda sendiri, bukan atas nama orang lain.", en: "An approval can only be recorded in your own name, not in someone else\u2019s." },
   "studio.konten.kode.content_seal_not_allowed": { default: "Mengunci terbitan bukan wewenang Anda di sekolah ini. Minta orang yang disebut di langkah Kunci terbitan.", en: "Locking the release is not yours to do in this school. Ask someone named at the Lock the release step." },
   "studio.konten.kode.content_publish_not_allowed": { default: "Menerbitkan bukan wewenang Anda di sekolah ini. Minta orang yang disebut di langkah Terbitkan.", en: "Publishing is not yours to do in this school. Ask someone named at the Publish step." },
@@ -7686,6 +7844,7 @@ const table: Table = {
   "audit.aksi.INTEGRITY_SIGNAL_REVIEWED": { default: "Tanda integritas ditinjau", en: "Integrity signal reviewed" },
   "audit.aksi.LEARNING_ASSIGNED": { default: "Materi disediakan untuk kelas", en: "Content made available to a class" },
   "audit.aksi.LEARNING_RELEASE_MOVED": { default: "Kelas dipindah ke terbitan materi lain", en: "Class moved to another content release" },
+  "audit.aksi.LEARNING_RELEASE_LEFT": { default: "Kelas tetap memakai tes yang sama setelah kunci jawaban diperbaiki", en: "Class stayed on the same test after an answer-key correction" },
   "audit.aksi.QUESTION_HEALTH_REVIEWED": { default: "Kesehatan soal ditinjau", en: "Question health reviewed" },
   "audit.aksi.RELEASE_CREATED": { default: "Terbitan materi dibuat", en: "Content release created" },
   "audit.aksi.RELEASE_DISTRIBUTION_GRANTED": { default: "Terbitan materi dibagikan ke sekolah", en: "Content release shared with a school" },
@@ -8077,8 +8236,10 @@ const table: Table = {
   "mengajar.sedia.kode.assign_pre_test_too_short": { default: "Soal Pemetaan awal di materi ini kurang dari yang diminta.", en: "This material has fewer Initial Mapping questions than it asks for." },
   "mengajar.sedia.kode.assign_post_test_too_short": { default: "Soal Cek penguasaan di materi ini kurang dari yang diminta.", en: "This material has fewer Mastery Check questions than it asks for." },
   "mengajar.sedia.kode.assign_cycle_overlap": { default: "Soal Cek penguasaan berada di kelompok paralel yang sama dengan soal Pemetaan awal, sehingga tidak bisa dipakai. Pisahkan kelompoknya di buku kerja, unggah sebagai versi berikutnya di Studio, lalu terbitkan lagi.", en: "The Mastery Check questions share a parallel group with the Initial Mapping questions, so they cannot be used. Separate the groups and publish again." },
-  // D-183 (F-4(f)): proposed words, awaiting Dr Gladys (K1 B35)
-  "mengajar.sedia.kode.assign_exposed_content": { default: "Soal Pemetaan Awal dan Cek penguasaan pelajaran ini pernah terbuka untuk umum, jadi tidak dapat dipakai sebagai asesmen di sekolah. Gunakan versi pelajaran yang soalnya sudah diganti.", en: "This lesson's Pemetaan Awal and Cek penguasaan questions were once made public, so they cannot be used as an assessment in a school. Use a version of the lesson whose questions have been replaced." },
+  // D-183 (F-4(f)); E4b1: Daisy's words (ARE4B-KATA), the next step works for the owner school and a receiving school alike
+  "mengajar.sedia.kode.assign_exposed_content": { default: "Soal Pemetaan Awal dan Uji Penguasaan pelajaran ini pernah terbuka untuk umum, jadi tidak dapat dipakai sebagai asesmen di sekolah. Pilih terbitan lain yang soalnya sudah diganti; jika tidak ada, tanyakan kepada admin sekolah Anda.", en: "This lesson's Initial Mapping and Mastery Check questions were once made public, so they cannot be used as an assessment in a school. Choose another release whose questions have been replaced; if there is none, ask your school admin." },
+  // E4b4: a class that already holds another release of the same lesson (Daisy, ARE4B-KATA)
+  "mengajar.sedia.kode.assign_line_held": { default: "Kelas ini sudah memakai terbitan lain dari pelajaran yang sama, jadi terbitan ini tidak dapat disediakan juga. Untuk berganti terbitan, pindahkan penugasan yang ada («Pindahkan penugasan ke terbitan lain»); kelas yang sudah dimulai murid tidak dapat dipindahkan.", en: "This class already uses another release of the same lesson, so this release cannot be made available as well. To change release, move the existing assignment («Move an assignment to another release»); a class a student has started cannot be moved." },
   "mengajar.sedia.kode.assign_pass_mark_missing": { default: "Batas ketuntasan pelajaran ini belum ditetapkan, jadi pelajaran ini belum bisa disediakan untuk kelas. Admin sekolah menetapkannya di Konfigurasi → Batas ketuntasan.", en: "This lesson has no pass mark yet, so it cannot be given to a class. The school admin sets it in Configuration → Pass mark." },
   "mengajar.sedia.batas": { default: "Batas ketuntasan:", en: "Pass mark:" },
   "mengajar.siap.asal.pintar": { default: "Materi PINTAR", en: "PINTAR material" },
@@ -8284,6 +8445,8 @@ const table: Table = {
   "mengajar.cepat.bab": { default: "Bab", en: "Chapter" },
   "mengajar.cepat.bab.arti": { default: "Soal diambil dari terbitan yang sudah diterbitkan sekolah untuk bab ini.", en: "Items come from the release the school has published for this chapter." },
   "mengajar.cepat.bab.kosong": { default: "Belum ada bab yang disediakan untuk kelas ini, jadi belum ada soal yang bisa diambil.", en: "No chapter has been made available to this class yet, so there are no items to draw from." },
+  "mengajar.cepat.bab.kosong.jalan": { default: "Bab muncul di sini bila sudah disediakan untuk kelas ini di «Siapkan» dan isinya masih tersedia bagi sekolah Anda. Jika bab yang tadinya ada tidak muncul lagi, tanyakan kepada admin sekolah Anda.", en: "A chapter appears here when it has been made available to this class in «Prepare» and its content is still available to your school. If a chapter that was here no longer appears, ask your school admin." },
+  "mengajar.cepat.soal.gagal": { default: "Daftar soal belum bisa dimuat. Muat ulang halaman, lalu coba lagi.", en: "The list of questions could not be loaded. Reload the page and try again." },
   "mengajar.cepat.jumlah": { default: "Jumlah soal", en: "Number of items" },
   // DAISY-26 (UX-32): the range as the teacher's choice, «Antara 3 dan 20 soal.», not the machinery behind it
   "mengajar.cepat.jumlah.antara": { default: "Antara", en: "Between" },
@@ -8440,6 +8603,8 @@ const table: Table = {
   // Z V5 (R-24): an authorised transfer whose sending-school enrolment has closed since (TRANSFER_SOURCE_CLOSED). Daisy's
   // final words (Bob 11:02Z): the next step names who acts, the sending school, which alone can request again.
   "galat.transfer_source_closed": { default: "Pendaftaran murid ini di sekolah asalnya sudah ditutup setelah permintaan pindah ini dibuat, misalnya karena kenaikan kelas. Perpindahan tidak dijalankan, dan tidak ada yang berubah. Sekolah asal perlu mengajukan perpindahan baru dari pendaftaran murid yang berlaku sekarang.", en: "This student's enrolment at the sending school closed after this transfer was requested, for example at the year-end promotion. The transfer was not carried out, and nothing changed. The sending school needs to request a new transfer from the student's current enrolment." },
+  // E5 (L-38): what the RECEIVING school is told of a transfer that cannot be carried out: that, and whom to ask, nothing of the sending school's record. Daisy's words (ARE5-KATA.md, are5-harapan.json).
+  "galat.transfer_tak_dapat_dijalankan": { default: "Perpindahan ini tidak dapat dijalankan saat ini. Tanyakan kepada admin sekolah asal.", en: "This transfer cannot be carried out right now. Ask the sending school's admin." },
   // Z3-A: K-01 (one verdict: the gate as the reason), the gate-unknown state (Sharon's Q3), V2's retake line. Daisy's final words.
   // D2-R (Daisy's D2R-KATA.md §3): the K-01 gate line ends «belum lulus»
   "hasil.target.belum_gerbang": { default: "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada guru Anda langkah berikutnya.", en: "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your teacher about the next step." },

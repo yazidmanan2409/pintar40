@@ -102,7 +102,34 @@ import { arcL166KataTests } from "./arc-l166-kata.test";
 import { ardMenungguDbTests } from "./ard-menunggu-db.test";
 import { ardMenungguAppTests } from "./ard-menunggu-app.test";
 import { serviceRoleGrantTests } from "./service-role-grants.test";
+import { ard2DbTests } from "./ard2-db.test";
+import { ard2AppTests } from "./ard2-app.test";
+import { ard3DbTests } from "./ard3-db.test";
+import { ard3AppTests } from "./ard3-app.test";
+import { kc1DbTests } from "./kc1-db.test";
+import { kc1AppTests } from "./kc1-app.test";
+import { are1AppTests } from "./are1-app.test";
+import { e2aDbTests } from "./e2a-db.test";
+import { e2aAppTests } from "./e2a-app.test";
+import { e3aDbTests } from "./e3a-db.test";
+import { e3aAppTests } from "./e3a-app.test";
+import { e4b2AppTests } from "./e4b2-app.test";
+import { e4aAppTests } from "./e4a-app.test";
+import { e5AppTests } from "./e5-app.test";
+import { e5DbTests } from "./e5-db.test";
+import { e4dDbTests } from "./e4d-db.test";
+import { e4dAppTests } from "./e4d-app.test";
+import { e4aDbTests } from "./e4a-db.test";
+import { e3bDbTests } from "./e3b-db.test";
+import { e4cDbTests } from "./e4c-db.test";
+import { e4cAppTests } from "./e4c-app.test";
+import { e4b3AppTests } from "./e4b3-app.test";
+import { e4b1DbTests } from "./e4b1-db.test";
+import { e4b1AppTests } from "./e4b1-app.test";
+import { t1DbTests } from "./t1-db.test";
 import { arbL134Tests } from "./arb-l134.test";
+import { preflightNotRunTests } from "./preflight-not-run.test";
+import { siapDigestTests } from "./siap-digest.test";
 import { arbL134LayarTests } from "./arb-l134-layar.test";
 import { arbMasukTests } from "./arb-masuk.test";
 import { arbL99Tests } from "./arb-l99.test";
@@ -172,6 +199,7 @@ import { dr150bTests } from "./dr150b.test";
 import { dr150cTests } from "./dr150c.test";
 import { rilis40Tests } from "./rilis40.test";
 import { ciwasteTests } from "./ciwaste.test";
+import { ciProofTests } from "./ciproof.test";
 import { secguardTests } from "./secguard.test";
 import { cr91Tests } from "./cr91.test";
 import { ux2Tests } from "./ux2.test";
@@ -193,6 +221,12 @@ import { b6cTests } from "./b6c.test";
 import { b6kTests } from "./b6k.test";
 import { d168Tests } from "./d168.test";
 import { b0Tests } from "./b0.test";
+import { e6Tests } from "./e6-db.test";
+import { e6bTests } from "./e6b-db.test";
+import { e7DbTests } from "./e7-db.test";
+import { e7AppTests } from "./e7-app.test";
+import { e7bDbTests } from "./e7b-db.test";
+import { e7bAppTests } from "./e7b-app.test";
 import { a1Tests } from "./a1.test";
 import { a1LayarTests } from "./a1-layar.test";
 import { c1wTests } from "./c1w.test";
@@ -2289,7 +2323,34 @@ export const staticTests: SelfTest[] = [
   ...ardMenungguDbTests,
   ...ardMenungguAppTests,
   ...serviceRoleGrantTests,
+  ...ard2DbTests,
+  ...ard2AppTests,
+  ...ard3DbTests,
+  ...ard3AppTests,
+  ...kc1DbTests,
+  ...kc1AppTests,
+  ...are1AppTests,
+  ...e2aDbTests,
+  ...e2aAppTests,
+  ...e3aDbTests,
+  ...e3aAppTests,
+  ...e4b2AppTests,
+  ...e4aAppTests,
+  ...e5DbTests,
+  ...e5AppTests,
+  ...e4dDbTests,
+  ...e4dAppTests,
+  ...e4aDbTests,
+  ...e3bDbTests,
+  ...e4cDbTests,
+  ...e4cAppTests,
+  ...e4b3AppTests,
+  ...e4b1DbTests,
+  ...e4b1AppTests,
+  ...t1DbTests,
   ...arbL134Tests,
+  ...preflightNotRunTests,
+  ...siapDigestTests,
   ...arbL134LayarTests,
   ...arbMasukTests,
   ...arbL99Tests,
@@ -2361,6 +2422,7 @@ export const staticTests: SelfTest[] = [
   ...dr150cTests,
   ...rilis40Tests,
   ...ciwasteTests,
+  ...ciProofTests,
   ...secguardTests,
   ...apiTests,
   ...cr91Tests,
@@ -2386,6 +2448,12 @@ export const staticTests: SelfTest[] = [
   ...b6kTests,
   ...d168Tests,
   ...b0Tests,
+  ...e6Tests,
+  ...e6bTests,
+  ...e7DbTests,
+  ...e7AppTests,
+  ...e7bDbTests,
+  ...e7bAppTests,
   ...b0LayarTests.filter((x) => x.id === "B0-K02"),
   ...a1Tests,
   ...a1LayarTests.filter((x) => ["A1-K02", "A1-S08", "A1-S09"].includes(x.id)),

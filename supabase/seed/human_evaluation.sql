@@ -262,6 +262,13 @@ begin
     update public.courses set status = t::public.content_status where id = course;
   end loop;
 
+  -- E2a: the database holds the content check; the author runs it, as the screen does, before the approval
+  perform set_config('request.jwt.claim.sub', u_guru::text, true);
+  perform set_config('request.jwt.claims', json_build_object('sub', u_guru, 'role','authenticated')::text, true);
+  perform public.validate_course_content(course);
+  perform public.run_mcq_quality(course);
+  perform set_config('request.jwt.claim.sub', '', true);
+  perform set_config('request.jwt.claims', '', true);
   -- Approved AS the reviewer persona, because approval is a capability act by
   -- the reviewer of record and the authoring above is the educator's. Those two
   -- perspectives are exactly what the evaluator switches between.
