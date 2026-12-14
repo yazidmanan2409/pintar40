@@ -9418,6 +9418,21 @@
       "runner": "static",
       "requires": ["db"],
       "proves": "AR-D3 (migration 20270130120000, Sharon's condition a), red first, selftest/ard3-db.test.ts over a rolled-back world, the lineage key inside the calculators: two corrections in a row reach the root and the chapter is mixed; a cyclic chain ends and is withheld; plant: the depth of the walk cut"
+    },
+    {
+      "id": "W1-I01",
+      "runner": "static",
+      "proves": "AR-79 W1 G1 (Sharon's call-site review, condition 1), red first, selftest/w1-isi.test.ts over src/lib/isi.ts, the one fill helper: a value is inserted as typed (the $ family, markup, quotes, an ampersand, a gap name inside a value), a gap that occurs twice is filled both times, a gap with no value stays, null and undefined fill as empty and never as the word, a value holding a gap name is not filled again."
+    },
+    {
+      "id": "W1-I02",
+      "runner": "static",
+      "proves": "AR-79 W1 G1, selftest/w1-isi.test.ts: isiSambung returns the sentence in parts in order, text and the given nodes, markup written in the sentence stays text, a gap with no node stays as written; adaCelah finds a gap by its name only."
+    },
+    {
+      "id": "W1-I03",
+      "runner": "static",
+      "proves": "AR-79 W1 G1, selftest/w1-isi.test.ts plants: String.replace with a string value, sequential split and join, and the word «undefined» written for a missing value are each caught by the same cases."
     }
   ]
 }
