@@ -18,6 +18,7 @@ import DaftarNama from "@/components/pendataan/DaftarNama";
 import { semuaNama } from "../nama";
 import { tawarkanSekolahLain } from "@/lib/konteks-server";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/pendataan/[pekerjaan]");
 
@@ -170,7 +171,7 @@ export default async function SatuPendataan({
               <>
                 <h3 className="pin-ml">{s("pendataan.pratinjau.peran")}</h3>
                 <p className="pin-data-peran" data-staf="">
-                  {s("pendataan.pratinjau.staf").replace("{n}", format.number(Number(pratinjau.row_count ?? 0), locale))}
+                  {isi(s("pendataan.pratinjau.staf"), { n: format.number(Number(pratinjau.row_count ?? 0), locale) })}
                 </p>
               </>
             ) : pratinjau.by_role && typeof pratinjau.by_role === "object" ? (
@@ -203,7 +204,7 @@ export default async function SatuPendataan({
                       <p className="pin-meta" data-pilihan="">
                         {p.keputusan === "BERBEDA"
                           ? s("pendataan.mungkin_ganda.berbeda")
-                          : s("pendataan.mungkin_ganda.sama").replace("{b}", format.number(p.b, locale))}
+                          : isi(s("pendataan.mungkin_ganda.sama"), { b: format.number(p.b, locale) })}
                         {" · "}{s("pendataan.mungkin_ganda.dicatat")}
                       </p>
                     ) : (
@@ -221,7 +222,7 @@ export default async function SatuPendataan({
                           <input type="hidden" name="b" value={p.b} />
                           <input type="hidden" name="keputusan" value="SAMA" />
                           <TombolKirim className="pin-btn" sibuk={s("tombol.memproses")}>
-                            {s("pendataan.mungkin_ganda.sama").replace("{b}", format.number(p.b, locale))}
+                            {isi(s("pendataan.mungkin_ganda.sama"), { b: format.number(p.b, locale) })}
                           </TombolKirim>
                         </form>
                       </div>
@@ -273,13 +274,13 @@ export default async function SatuPendataan({
                 {/* AR-B L-127: the pairs still open, above the approval that waits for them */}
                 {sisaPasangan > 0 ? (
                   <p className="pin-msg pin-msg-note" data-pasangan-sisa="">
-                    {s("pendataan.mungkin_ganda.sisa").replace("{n}", format.number(sisaPasangan, locale))}
+                    {isi(s("pendataan.mungkin_ganda.sisa"), { n: format.number(sisaPasangan, locale) })}
                   </p>
                 ) : null}
                 {/* AR-B L-151: the flagged names still unchecked, above the approval that waits for them */}
                 {sisaNama > 0 ? (
                   <p className="pin-msg pin-msg-note" data-nama-sisa="">
-                    {s("pendataan.periksa_nama.sisa").replace("{n}", format.number(sisaNama, locale))}
+                    {isi(s("pendataan.periksa_nama.sisa"), { n: format.number(sisaNama, locale) })}
                   </p>
                 ) : null}
                 <form action={konfirmasiAksi}>
@@ -350,7 +351,7 @@ export default async function SatuPendataan({
             <h2 id="pin-usai">{s("pendataan.selesai.judul")}</h2>
             {stafUsai ? (
               <p className="pin-lede" data-staf-selesai="">
-                {s("pendataan.staf.selesai").replace("{n}", format.number(kemajuan.completed, locale))}
+                {isi(s("pendataan.staf.selesai"), { n: format.number(kemajuan.completed, locale) })}
               </p>
             ) : (
               <p className="pin-lede">
