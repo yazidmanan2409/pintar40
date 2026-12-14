@@ -3531,3 +3531,9 @@ Order: AR-E's existing closure gates first.
   - The service role and the database owner read the seed by design. This is recorded as a stated boundary, not an exception.
   - Additions: two professional-learning identities; real claims per identity; 42501 asserted with the value absent from the message; P-SEED-4, a catalog rule and plant for functions that serialise the whole sitting row.
   - All four of Sharon's reviews are delivered.
+- **14 Dec 10:03Z — Clone spike (Second Eye, ar79/fgh-prep e45110f1, VERIFICATION-METHOD §9):** isolation holds for database-only suites.
+  - Dump-and-restore base about 2.5 s per tree; about 100 ms per clone.
+  - Fidelity hashes match the primary. Privileges must be kept: restoring with --no-privileges loses the table grants, and a test caught it.
+  - Contamination was reproduced on a shared clone and removed on a fresh one.
+  - Limits: the seven pg_cron files and application-facility tests run on the primary. Not yet tested: the whole suite on clones, parallel clones, and the upgrade test.
+  - **Adopted for S1 only,** within decision 6 and under Sharon's addition 4: a clone result counts only after the two-order check passes on that tree, and whatever a clone does not carry runs on the primary. S2 and S3 stay unchanged.
