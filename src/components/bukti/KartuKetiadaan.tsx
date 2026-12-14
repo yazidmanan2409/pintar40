@@ -3,6 +3,7 @@ import type { Envelope } from "./types";
 import { kunciMuncul, SYARAT_METRIK } from "./muncul";
 import type { JenisAnggota } from "@/lib/mengajar";
 import { labelMetrik } from "./label";
+import { isi } from "@/lib/isi";
 
 /**
  * KartuKetiadaan — the absence card, in four variants.
@@ -72,9 +73,9 @@ export function kalimatJumlah(entry: Envelope, locale: Locale = "id", persona: "
   if (entry.metric_id === "institution.safety_gate_pass_rate") {
     const s = (k: string) => t(k as HleEvent, persona, { locale });
     return [
-      format.tunggal(s("ketiadaan.jumlah.gerbang").replace("{have}", format.number(entry.have ?? 0, locale)).replace("{needed}", format.number(entry.needed, locale)), locale),
+      format.tunggal(isi(s("ketiadaan.jumlah.gerbang"), { have: format.number(entry.have ?? 0, locale), needed: format.number(entry.needed, locale) }), locale),
       typeof entry.not_applicable === "number" && entry.not_applicable > 0
-        ? s("laporan.sekolah.dasar_gerbang_tidak_berlaku").replace("{k}", format.number(entry.not_applicable, locale)) : null,
+        ? isi(s("laporan.sekolah.dasar_gerbang_tidak_berlaku"), { k: format.number(entry.not_applicable, locale) }) : null,
     ].filter(Boolean).join(" ");
   }
   return kalimatJumlahOrang(entry.have ?? 0, entry.needed, jenis, locale, persona);
