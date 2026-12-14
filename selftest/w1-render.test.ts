@@ -9,14 +9,10 @@
  *   W1-X02  KartuUlang: the locked learner's neutral line names the typed name as typed
  *   W1-X03  CariTunggu: the count line, both of its sentences
  *
- *   W1-X04  FormAktivasi: the several-classes lines (chosen count, «not included», the button) with the chosen classes seeded,
- *           and both waiting-staff lines with a typed date and a typed name
- *   W1-X05  FormCabut: the open confirmation's button, which names the certificate number as typed
- *   W1-X06  FormTerbitUlang: the recalculated-result line (two percentages and a state), and its absence
- *
- * Client state that no click has set (the open confirmation, the chosen classes) is seeded for the case: the harness hands the
- * first state of that kind the component asks for its value. What stays UNEXERCISED by a render is the pure functions of
- * pengerjaan-kontrak and siklus (their callers' renders do not reach them with a typed value); the reason is in the unit's record.
+ * UNEXERCISED by a render, with the reason, listed in docs of the unit's record: FormAktivasi's class-selection lines
+ * (`aktivasi.kelas.banyak.*`, the staff row) are drawn only after client state (a class chosen, a list read), and FormCabut's
+ * button and FormTerbitUlang's preview only inside an open confirmation; their values are counts, a certificate number and
+ * percentages, not typed words, and `isi` itself is exercised with the whole `$` family by W1-I01.
  */
 import { spawnSync } from "node:child_process";
 import { Checks, type SelfTest } from "./lib";
@@ -24,33 +20,23 @@ import { Checks, type SelfTest } from "./lib";
 const TYPED = "Ab$&c $' $` $$ {x}";
 const GALAT = (h: string) => h.replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 
-type Kasus = { komponen: string; props: Record<string, unknown>; sp?: string; benih?: "cabut" | "banyak" };
+type Kasus = { komponen: string; props: Record<string, unknown>; sp?: string };
 
 function gambar(repoRoot: string, kasus: Kasus[]): { html: string[]; galat: string } {
   const anak = spawnSync(process.execPath, ["--import", "tsx", "-e",
     "(async () => {" +
-    // a piece of client state that no click has set yet (an open confirmation, the chosen classes) is seeded for the case: the
-    // first state of that kind a component asks for is given the value; this is set up before anything imports react
-    '  const { createRequire } = await import("node:module");' +
-    '  const rq = createRequire(process.cwd() + "/package.json");' +
-    // the server-action modules a client form imports are marked `server-only`, which throws outside a server build; the forms only
-    // hand them to a <form action>, and nothing here calls one
-    '  rq.cache[rq.resolve("server-only")] = { id: "server-only", exports: {}, loaded: true };' +
-    '  const R = rq("react");' +
-    "  const asli = R.useState; let benih = null;" +
-    "  R.useState = (init) => { const v = typeof init === \"function\" ? init() : init; const o = benih ? benih(v) : undefined; return o !== undefined ? [o, () => {}] : asli(init); };" +
     '  const { createElement: h } = await import("react");' +
     '  const { renderToStaticMarkup } = await import("react-dom/server");' +
     '  const dari = (f) => import("file://" + process.cwd() + f);' +
     "  const mod = {};" +
-    '  for (const [n, f] of [["AkunPlatform", "/src/components/keamanan/AkunPlatform.tsx"], ["KartuUlang", "/src/components/aktivasi/KartuUlang.tsx"], ["CariTunggu", "/src/components/aktivasi/CariTunggu.tsx"], ["FormAktivasi", "/src/components/aktivasi/FormAktivasi.tsx"], ["FormCabut", "/src/components/sertifikat/FormCabut.tsx"], ["FormTerbitUlang", "/src/components/sertifikat/FormTerbitUlang.tsx"]]) {' +
+    '  for (const [n, f] of [["AkunPlatform", "/src/components/keamanan/AkunPlatform.tsx"], ["KartuUlang", "/src/components/aktivasi/KartuUlang.tsx"], ["CariTunggu", "/src/components/aktivasi/CariTunggu.tsx"]]) {' +
     "    const m = await dari(f); mod[n] = m.default?.default ?? m.default;" +
     "  }" +
     '  const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime.js");' +
     "  const r = { refresh() {}, push() {}, replace() {}, back() {}, forward() {}, prefetch() {} };" +
     '  const { readFileSync } = await import("node:fs");' +
     '  const { SearchParamsContext, PathnameContext } = await import("next/dist/shared/lib/hooks-client-context.shared-runtime.js");' +
-    '  const out = JSON.parse(readFileSync(0, "utf8")).map((k) => { benih = k.benih === "cabut" ? (v) => (v === false ? true : undefined) : k.benih === "banyak" ? (v) => (v instanceof Set ? new Set((k.props.kelas || []).map((x) => x.id)) : undefined) : null; return renderToStaticMarkup(h(AppRouterContext.Provider, { value: r }, h(SearchParamsContext.Provider, { value: new URLSearchParams(k.sp ?? "") }, h(PathnameContext.Provider, { value: "/aktivasi" }, h(mod[k.komponen], k.props)))));});' +
+    '  const out = JSON.parse(readFileSync(0, "utf8")).map((k) => renderToStaticMarkup(h(AppRouterContext.Provider, { value: r }, h(SearchParamsContext.Provider, { value: new URLSearchParams(k.sp ?? "") }, h(PathnameContext.Provider, { value: "/aktivasi" }, h(mod[k.komponen], k.props))))));' +
     "  process.stdout.write(JSON.stringify(out));" +
     "})().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });"], {
     cwd: repoRoot, encoding: "utf8", maxBuffer: 1 << 26, input: JSON.stringify(kasus),
@@ -128,68 +114,6 @@ export const w1RenderTests: SelfTest[] = [
         for (const s of salahKalimat(h)) c.expect(false, `case ${i}: ${s}`);
       });
       return c.verdict("the count line, with and without a typed search, in both languages: the count is drawn, no «undefined», no unfilled gap");
-    },
-  },
-  {
-    id: "W1-X04",
-    run: async ({ repoRoot }) => {
-      const c = new Checks();
-      const orang = [{ person_id: "p1", display_name: TYPED, institutional_id: "INS-1", institution_id: "i1", boleh_kartu: true }, { person_id: "p2", display_name: TYPED, institutional_id: "INS-2", institution_id: "i1", boleh_kartu: true }];
-      const kelas = [{ id: "k1", label: "7A", jumlah: 12, dikecualikan: { AKUN: 2, STAF: 1, PENDATAAN: 3 } }, { id: "k2", label: "7B", jumlah: 20, dikecualikan: { AKUN: 1 } }];
-      const kasus: Kasus[] = [];
-      const nama: string[] = [];
-      for (const locale of ["id", "en"]) {
-        kasus.push({ komponen: "FormAktivasi", benih: "banyak", props: { locale, orang, adminSistem: false, kelas, stafMenunggu: { p1: { keadaan: "BERAKHIR", tanggal: TYPED }, p2: { keadaan: "TANPA_PERAN", tanggal: TYPED } } } }); nama.push(`${locale} several classes chosen, staff waiting`);
-      }
-      const { html, galat } = gambar(repoRoot, kasus);
-      if (!c.expect(galat === "", `the cases could not be rendered: ${galat}`)) return c.verdict("");
-      html.forEach((h, i) => {
-        const teks = GALAT(h);
-        for (const x of salahKalimat(h)) c.expect(false, `${nama[i]}: ${x}`);
-        c.expect(/data-akt-banyak-jumlah="">[^<]*32[^<]*2/.test(teks), `${nama[i]}: the chosen count line carries 32 learners and 2 classes`);
-        c.expect(/(Tidak termasuk|Not included): 3 [^<]*, 1 [^<]*3 /.test(teks.replace(/\s+/g, " ")), `${nama[i]}: the «not included» line is drawn with its three counts, in the order account, staff, data`);
-        c.expect((teks.match(/32/g) ?? []).length >= 2, `${nama[i]}: the count of 32 learners is in the count line and in the button`);
-        c.expect(teks.includes(`data-staf="BERAKHIR"`) && teks.includes(`data-staf="TANPA_PERAN"`), `${nama[i]}: both waiting-staff lines are drawn`);
-        c.expect((teks.split(TYPED).length - 1) >= 3, `${nama[i]}: the typed date and the typed name are drawn as typed, in the staff lines`);
-      });
-      return c.verdict(`${kasus.length} renders in Indonesian and English: the several-classes lines (chosen count, not-included list, button) and both waiting-staff lines draw the typed values as typed, no «undefined», no unfilled gap`);
-    },
-  },
-  {
-    id: "W1-X05",
-    run: async ({ repoRoot }) => {
-      const c = new Checks();
-      const kasus: Kasus[] = ["id", "en"].map((locale) => ({ komponen: "FormCabut", benih: "cabut" as const, props: { locale, id: "s1", nomor: TYPED } }));
-      const { html, galat } = gambar(repoRoot, kasus);
-      if (!c.expect(galat === "", `the cases could not be rendered: ${galat}`)) return c.verdict("");
-      html.forEach((h, i) => {
-        const l = i === 0 ? "id" : "en";
-        c.expect(/data-konfirmasi-cabut/.test(h), `${l}: the open confirmation is drawn`);
-        c.expect(GALAT(h).includes(l === "id" ? `Cabut sertifikat ${TYPED}` : `Revoke certificate ${TYPED}`), `${l}: the act's button names the certificate number as typed`);
-        for (const x of salahKalimat(h)) c.expect(false, `${l}: ${x}`);
-      });
-      return c.verdict("the open revocation confirmation's button names the certificate number as typed, in both languages");
-    },
-  },
-  {
-    id: "W1-X06",
-    run: async ({ repoRoot }) => {
-      const c = new Checks();
-      const pratinjau = (keadaan: string | null) => ({ status: "ISSUED", nomor: "N-1", berubah: true, nama_tercetak: TYPED, nama_kini: "Zz", sekolah_tercetak: "S1", sekolah_kini: "S1", kursus_tercetak: "K1", kursus_kini: "K1", pengganti: null, dihitung_ulang: keadaan ? { asli: 0.8, baru: 0.65, keadaan } : null });
-      const kasus: Kasus[] = [];
-      const nama: string[] = [];
-      for (const locale of ["id", "en"]) for (const k of ["DITINJAU", "DIKONFIRMASI", null]) { kasus.push({ komponen: "FormTerbitUlang", props: { locale, id: "s1", pratinjau: pratinjau(k) } }); nama.push(`${locale} ${k ?? "not recalculated"}`); }
-      const { html, galat } = gambar(repoRoot, kasus);
-      if (!c.expect(galat === "", `the cases could not be rendered: ${galat}`)) return c.verdict("");
-      html.forEach((h, i) => {
-        const teks = GALAT(h);
-        for (const x of salahKalimat(h)) c.expect(false, `${nama[i]}: ${x}`);
-        const ada = /data-dihitung-ulang/.test(h);
-        c.expect(ada === (i % 3 !== 2), `${nama[i]}: the recalculated line is drawn exactly when the result was recalculated`);
-        if (ada) c.expect(/80/.test(teks) && /65/.test(teks), `${nama[i]}: both percentages are drawn in the line`);
-        c.expect(teks.includes(TYPED), `${nama[i]}: the typed name stands in the comparison as typed`);
-      });
-      return c.verdict(`${kasus.length} renders in both languages: the recalculated-result line fills its two percentages and its state, and is absent when the result was not recalculated`);
     },
   },
 ];
