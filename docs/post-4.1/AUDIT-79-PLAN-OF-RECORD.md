@@ -3581,3 +3581,13 @@ Order: AR-E's existing closure gates first.
   - Journeys 49277669950 success, with RELEASE_SHA dae1f78a in every job.
   - mergeable_state clean.
   - Awaiting Sharon FINAL. Then a sha-pinned merge, main CI, and staging AFTER.
+- **14 Dec 12:49Z — Sharon on P1 #81 (P1-REVIEW-dae1f78a.md):** content MET against her nine conditions. FINAL waits on one number.
+  - BOB43-D01's floor was lowered 12 → 10 with the reason «the platform administrator's two sets». The head of department's two sets should also be empty, so the floor would drop by 4, not 2.
+  - Second Eye measures setara_isi on 407c5eed and on dae1f78a. If it is 10, FINAL stands on dae1f78a. Otherwise one commit sets the floor to the measured value, followed by CI, journeys and S2 again.
+  - The PR's two open points need no action.
+- **Staging BEFORE, added for S8:** pg_get_functiondef md5 of the four unchanged functions:
+  - can_on_node 73e17fff;
+  - is_system_admin 76c965bd;
+  - jawaban_untuk_pemeriksaan 53a4588a;
+  - release_is_professional f9bfc447.
+  The AFTER policy check is the md5 of each policy text with its own table name replaced by T, equal on both tables and equal to the same computation on a local database built from the merged sha.
