@@ -3728,3 +3728,4 @@ Order: AR-E's existing closure gates first.
   - 32 harapan keys: BEDA 32 on main, SAMA 32 on 50db5074. No other hle.ts row differs. INTERNAL_WORDS is clean.
   - The three {jam_zona} sentences were not seen on screen. Their byte identity rests on the render test.
   - «Mastery by topic» stays for G3b, as planned.
+- **14 Dec 18:21Z — W1 journeys 49351947217 success.** Both jobs (A and B) show RELEASE_SHA 50db5074. Awaiting S2 on 50db5074 (Second Eye) and Sharon FINAL.
