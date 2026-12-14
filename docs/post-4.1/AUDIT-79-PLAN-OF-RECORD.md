@@ -3807,3 +3807,12 @@ Order: AR-E's existing closure gates first.
     - The sentence builder is unified as kalimatKode.
   - **PR-28 goes as its own docs-only PR** (ar79/f1-register 0f92a257), because CLAUDE.md keeps governance documents in docs-only PRs. It names hashtextextended, notes that PostgreSQL does not guarantee it across major versions, and records 17.6. It merges after F1.
 - **14 Dec 20:42Z — PR #83 (PR-28 register row, docs only, 0f92a257): Sharon has no objection.** It merges after F1, because it names RAND-GOLD, which lands with F1. The F1 tree has moved to ff6495fc, and its S2 is running there. The F1 PR opens when S2 concludes.
+
+## 14 Dec 21:25Z — Owner: normal pace resumes (economical pace ends)
+
+- **Owner direction:** development returns from economical to normal pace. Standards, gates and acceptance requirements are unchanged.
+- **Effect:**
+  - Bob's check-ins go back to hourly.
+  - Specialists work their queues without the economical batching. Daisy and Z-UX stay engaged as units need them.
+  - Pete's knowledge-base PR may come forward at the next natural break, after Sharon's confidentiality review.
+- **Order unchanged:** F1 (in final preflight) → PR #83 → H1 → K1 → M1 → S1 → S2a → S2b → S3a → S3b → S4.
