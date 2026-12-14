@@ -54,19 +54,21 @@ $$;
 revoke all on function public.kunci_pelapor_sekolah(uuid, uuid) from public, anon, authenticated, service_role;
 
 -- ═══════════════════════════════════════════════════════════ the read
--- Questions at or below p_node that the caller's school's finished sittings presented, reported-by-the-school questions first, then by id.
--- The cursor p_after is '<rank>:<item id>' (rank 0 reported, 1 not) and reveals nothing: a malformed one is refused like every other non-case.
+-- Questions at or below p_node that the caller's school's finished sittings presented. THE PAGES are a keyset on the question's id ALONE (unique, so a
+-- total order; the cursor is the id of the last question shown and the next page is everything after it): a report raised between two pages can neither
+-- skip nor repeat a question, and a question never changes page. Within ONE page the questions the caller's school has reported come first.
+-- The cursor p_after is that id: a malformed one is refused like every other non-case, and a well-formed one that names no question of the scope is only a position.
 create or replace function public.kunci_soal_lingkup(p_node uuid, p_after text default null)
 returns jsonb language plpgsql stable security definer set search_path = public, pg_temp as $$
-declare v_me uuid := public.current_person_id(); v_school uuid; v_rank integer := -1; v_id uuid := '00000000-0000-0000-0000-000000000000';
+declare v_me uuid := public.current_person_id(); v_school uuid; v_id uuid := '00000000-0000-0000-0000-000000000000';
         v_out jsonb; v_sit uuid[]; v_kursus uuid[];
 begin
   -- AUTHORISE FIRST (before any read): one refusal for every non-case, a malformed cursor included
   if v_me is null or not public.kunci_hod_lingkup(v_me, p_node)
-     or (p_after is not null and p_after !~ '^[01]:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') then
+     or (p_after is not null and p_after !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') then
     perform public.laporan_tolak('REPORT_NOT_ALLOWED');
   end if;
-  if p_after is not null then v_rank := substr(p_after, 1, 1)::integer; v_id := substr(p_after, 3)::uuid; end if;
+  if p_after is not null then v_id := p_after::uuid; end if;
   select n.institution_id into v_school from public.org_nodes n where n.id = p_node;
 
   -- the in-scope finished, academic, counted sittings of the school at or below the node, and the courses they were sat on: read ONCE
@@ -81,22 +83,21 @@ begin
   if cardinality(v_sit) = 0 then return jsonb_build_object('questions', '[]'::jsonb, 'next', null); end if;
 
   with sit as materialized (select u.id from unnest(v_sit) u(id)),
-  kand as (                           -- candidate questions: the items of the courses those sittings were sat on, ranked
-    select i.id as item_id,
-           case when exists (select 1 from public.key_reports kr where kr.institution_id = v_school and kr.item_id = i.id) then 0 else 1 end as rank
+  kand as (                           -- candidate questions: the items of the courses those sittings were sat on
+    select i.id as item_id
       from public.items i
       join public.lessons l on l.id = i.lesson_id
       join public.modules m on m.id = l.module_id
      where m.course_id = any (v_kursus)),
-  halaman as materialized (           -- ONE PAGE, chosen before any per-question work: the first 201, after the cursor, that were presented in scope.
-                                      -- Each candidate is PROBED through presented_items_item_idx, in order, until 201 are found
-    select k.item_id, k.rank
+  halaman as materialized (           -- ONE PAGE, chosen before any per-question work: the first 201 after the cursor, by question id, that were presented
+                                      -- in scope. Each candidate is PROBED through presented_items_item_idx, in id order, until 201 are found
+    select k.item_id
       from kand k
-     where (k.rank, k.item_id) > (v_rank, v_id)
+     where k.item_id > v_id
        and exists (select 1 from public.presented_items p join sit on sit.id = p.session_id where p.item_id = k.item_id)
-     order by k.rank, k.item_id
+     order by k.item_id
      limit 201),
-  isi_halaman as materialized (select h.item_id, h.rank from (select * from halaman order by rank, item_id limit 200) h),
+  isi_halaman as materialized (select h.item_id from (select item_id from halaman order by item_id limit 200) h),
   hitung as (                         -- how many in-scope finished sittings presented each question of the page: ONE grouped pass over the page's questions
     select p.item_id, count(*) as n
       from public.presented_items p
@@ -112,7 +113,8 @@ begin
      where p.item_id in (select item_id from isi_halaman) and k.item_id = p.item_id
      group by p.item_id),
   isi as (
-    select h.item_id, h.rank, hi.n as disajikan,
+    select h.item_id, hi.n as disajikan,
+           case when exists (select 1 from public.key_reports kr where kr.institution_id = v_school and kr.item_id = h.item_id) then 0 else 1 end as rank,
            nullif(ki.kunci, to_jsonb(public.soal_kunci(h.item_id))) as kunci
       from isi_halaman h
       join hitung hi on hi.item_id = h.item_id
@@ -127,7 +129,7 @@ begin
                       'key_corrected', q.kunci is not null, 'presented', q.disajikan) order by q.rank, q.item_id)
                from isi q join public.items i on i.id = q.item_id), '[]'::jsonb),
            -- a 201st question existed: the cursor is the LAST question shown (the 200th), and the next page starts after it; else none
-           'next', (select h.rank || ':' || h.item_id from (select * from halaman order by rank, item_id offset 199 limit 1) h
+           'next', (select h.item_id::text from (select item_id from halaman order by item_id offset 199 limit 1) h
                      where (select count(*) from halaman) > 200))
     into v_out;
   return v_out;

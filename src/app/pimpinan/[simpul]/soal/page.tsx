@@ -35,7 +35,7 @@ export const dynamic = "force-dynamic";
  * shown and is never read as a position.
  */
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const KURSOR = /^[01]:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const KURSOR = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 type Opsi = { label: string; body: string; is_key: boolean };
 type Soal = { item_id: string; stem: string; stimulus: string | null; options: Opsi[]; key_corrected: boolean; presented: number };
@@ -179,7 +179,7 @@ export default async function SoalSimpul({
             })}
           </ol>
         )}
-        {hal.next && UUID.test(hal.next.slice(2)) ? (
+        {hal.next && UUID.test(hal.next) ? (
           <p>
             <Link className="pin-btn" href={`${dasar}?sesudah=${hal.next}&mulai=${mulai + soal.length}#soal-h-awal`}>
               {s("pimpinan.soal.berikutnya")}

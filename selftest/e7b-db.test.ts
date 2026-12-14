@@ -114,8 +114,8 @@ function probe(): string[] {
     baca("b_hilang", "kadep", "gen_random_uuid()"),
     baca("b_nol", "kadep", "null::uuid"),
     baca("b_kursor_buruk", "kadep", dept, "bukan-kursor"),
-    baca("b_kursor_buruk2", "kadep", dept, "2:00000000-0000-0000-0000-000000000000"),
-    baca("b_lain_node", "hodlain", dept, "0:00000000-0000-0000-0000-000000000000"),
+    baca("b_kursor_buruk2", "kadep", dept, "1:00000000-0000-0000-0000-000000000000"),
+    baca("b_lain_node", "hodlain", dept, "00000000-0000-0000-0000-000000000000"),
     // the sibling's head reads the SIBLING department: authorised, and only the moved sitting is inside it
     baca("b_hodlain_sendiri", "hodlain", G("dept2")),
     // 2. the raise and the read agree
@@ -128,7 +128,7 @@ function probe(): string[] {
     // a FOREIGN cursor (the id of a question of another school) is only a position: it reveals nothing about that question
     lakukan(null, `select set_config('c1.luar', (select i.id::text from public.items i where i.institution_id <> current_setting('c1.inst')::uuid order by i.id limit 1), true)`),
     langkah("luar_id", null, hitung(`select current_setting('c1.luar')`)),
-    langkah("b_kursor_luar", "kadep", `select public.kunci_soal_lingkup(${dept}, '1:' || current_setting('c1.luar'))::text`),
+    langkah("b_kursor_luar", "kadep", `select public.kunci_soal_lingkup(${dept}, current_setting('c1.luar'))::text`),
     langkah("n_halaman", null, hitung(`select count(*) from public.items i join public.lessons l on l.id = i.lesson_id join public.modules m on m.id = l.module_id where m.course_id = ${G("p1")}`)),
     // 5. the node page's counts
     ringkas("r_0", "kadep", dept), ringkas("r_hodlain", "hodlain", dept), ringkas("r_dekan", "dekan", dept), ringkas("r_guru", "guru", dept), ringkas("r_anon", null, dept),
@@ -174,6 +174,23 @@ function probePaging(): string[] {
   ];
 }
 
+/** a raise BETWEEN two pages, in the paging world: the cursor of page 1 is kept, the first question of page 2 is reported, page 2 is read again with the SAME cursor */
+function probeEntreHalaman(): string[] {
+  return [
+    ...probePaging().slice(0, 3),
+    baca("a_hal1", "kadep", dept),
+    baca("a_hal1_lagi", "kadep", dept),                                   // no state change: the same page, byte for byte
+    lakukan("kadep", `select set_config('c1.kursor', public.kunci_soal_lingkup(${dept}, null)::jsonb ->> 'next', true)`),
+    langkah("a_kursor", null, hitung(`select current_setting('c1.kursor')`)),
+    langkah("a_hal2", "kadep", `select public.kunci_soal_lingkup(${dept}, current_setting('c1.kursor'))::text`),
+    lakukan("kadep", `select set_config('c1.r', (public.kunci_soal_lingkup(${dept}, current_setting('c1.kursor'))::jsonb -> 'questions' -> 0 ->> 'item_id'), true)`),
+    langkah("a_r", null, hitung(`select current_setting('c1.r')`)),
+    kirim("a_raise", "kadep", `current_setting('c1.r')::uuid`),            // reported BETWEEN the two pages
+    langkah("a_hal2_sesudah", "kadep", `select public.kunci_soal_lingkup(${dept}, current_setting('c1.kursor'))::text`),
+    baca("a_hal1_sesudah", "kadep", dept),
+  ];
+}
+
 const dasar = () => dunia([], probe());
 const satu = (c: Checks, repoRoot: string) => lari(c, repoRoot, "dasar", dasar);
 
@@ -193,6 +210,33 @@ function bentukBenar(r: any): string | null {
 
 export const e7bDbTests: SelfTest[] = [
   {
+    id: "E7B-D07",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = lari(c, repoRoot, "entre", () => dunia([], probeEntreHalaman()));
+      if (!m) return c.verdict("");
+      const ids = (v: string | undefined) => (json(v)?.questions ?? []).map((q: any) => q.item_id as string);
+      const p1 = ids(m.a_hal1), p2 = ids(m.a_hal2), p2s = ids(m.a_hal2_sesudah), p1s = ids(m.a_hal1_sesudah);
+      const r = (m.a_r ?? "").replace(/^ok:/, "");
+      c.expect(p1.length === 200 && p2.length > 0 && r.length === 36, `the world has two pages (${p1.length} + ${p2.length}) and a question to report (${r})`);
+      // a load with no state change in between is the same page, byte for byte (the order is deterministic)
+      c.expect(m.a_hal1 === m.a_hal1_lagi, "two loads of the same page with no change in between differ");
+      // reported between the two pages: the question must stay where the traversal expects it, never skipped, never repeated
+      c.expect(m.a_raise !== undefined && /"ok": true/.test(m.a_raise), `the raise between the pages was not accepted: ${m.a_raise}`);
+      c.expect(p2s.includes(r), "the question reported between two pages vanished from the page it was on (the traversal would skip it, and its confirmation would have no question to sit on)");
+      const traversal = [...p1, ...p2s];
+      c.expect(new Set(traversal).size === traversal.length, "a question appears on two pages of one traversal after a raise between them");
+      const aantal = new Set([...p1, ...p2]);
+      c.expect(traversal.length === aantal.size && traversal.every((x) => aantal.has(x)), `the traversal after the raise (${traversal.length}) is not the set it was before (${aantal.size}): a question was skipped or invented`);
+      // reported questions come first WITHIN the page that holds them; the reported one is on the page it was on
+      c.expect(p2s[0] === r, `after the raise the reported question is first within its own page (first: ${p2s[0]?.slice(0, 4)}, reported: ${r.slice(0, 4)})`);
+      c.expect(!p1s.includes(r), "the reported question was also put on page 1 (duplicated across pages)");
+      return c.verdict("the paging key is the question's id alone (unique, total, the same tuple as the cursor): a load with no change is the same page byte for byte; a question reported BETWEEN two pages stays on the page it was on (never skipped, never repeated, its "
+        + "confirmation keeps its question), moves to the top of that page only, and the traversal of both pages is the same set before and after");
+    },
+  },
+  {
     id: "E7B-D06",
     requires: ["db"],
     run: async ({ repoRoot }) => {
@@ -202,7 +246,7 @@ export const e7bDbTests: SelfTest[] = [
       const p1 = json(m.hal1); const p2 = json(m.hal2);
       const n1 = p1?.questions?.length ?? -1; const n2 = p2?.questions?.length ?? -1;
       c.expect(n1 === 200, `the first page holds 200 questions; read ${n1}`);
-      c.expect(typeof p1?.next === "string" && /^[01]:[0-9a-f-]{36}$/.test(p1.next), `the first page carries a cursor: ${p1?.next}`);
+      c.expect(typeof p1?.next === "string" && /^[0-9a-f-]{36}$/.test(p1.next), `the first page carries a cursor: ${p1?.next}`);
       c.expect(n2 > 0, `the second page holds the rest; read ${n2}`);
       const ids = [...(p1?.questions ?? []), ...(p2?.questions ?? [])].map((q: any) => q.item_id);
       c.expect(new Set(ids).size === ids.length, "no question appears on two pages");
@@ -222,7 +266,7 @@ export const e7bDbTests: SelfTest[] = [
       const harap = (k: string, nilai: string, sebab: string) => c.expect(m[k] === nilai, `${sebab}: read ${m[k]}; expected ${nilai}`);
       for (const [k, w] of [["b_hodlain", "a head of the SIBLING department"], ["b_dekan", "a dean"], ["b_guru", "a teacher"], ["b_admin", "the school's admin"], ["b_m1", "a learner"],
         ["b_lain", "another school's admin"], ["b_bkadep", "a head of another school"], ["b_anon", "a signed-out caller"], ["b_hilang", "a missing node"], ["b_nol", "a null node"],
-        ["b_kursor_buruk", "a malformed cursor"], ["b_kursor_buruk2", "a cursor with a rank that is not 0 or 1"], ["b_lain_node", "the sibling's head naming the first department with a cursor"],
+        ["b_kursor_buruk", "a malformed cursor"], ["b_kursor_buruk2", "a cursor in the old «rank:id» form"], ["b_lain_node", "the sibling's head naming the first department with a cursor"],
         ["b_kadep2_dicabut", "a head whose appointment was revoked"]]) harap(k, REFUSED, `${w} reading the department's questions`);
       const baik = ["b_kadep", "b_kadep2", "b_hodakar"];
       for (const k of baik) {
@@ -258,7 +302,7 @@ export const e7bDbTests: SelfTest[] = [
       c.expect(!adaLain || urut.slice(0, pertama).every((q: any) => lapor.includes(q.item_id)) && urut.slice(pertama).every((q: any) => !lapor.includes(q.item_id)),
         `reported questions come first: ${urut.map((q: any) => q.item_id.slice(0, 4) + (lapor.includes(q.item_id) ? "*" : "")).join(" ")}`);
       const luarId = (m.luar_id ?? "").replace(/^ok:/, "");
-      const harapLuar = urut.filter((q: any) => !lapor.includes(q.item_id) && q.item_id > luarId).map((q: any) => q.item_id);
+      const harapLuar = urut.filter((q: any) => q.item_id > luarId).map((q: any) => q.item_id);
       const dapatLuar = (json(m.b_kursor_luar)?.questions ?? []).map((q: any) => q.item_id);
       c.expect(luarId.length === 36 && JSON.stringify(dapatLuar) === JSON.stringify(harapLuar), `a cursor naming a question of another school is a position only: read ${dapatLuar.length} question(s) [${dapatLuar.map((x: string) => x.slice(0, 4))}], expected the ${harapLuar.length} after it [${harapLuar.map((x: string) => x.slice(0, 4))}] (cursor ${luarId.slice(0, 4)}; reported ${lapor.map((x: string) => x.slice(0, 4))}; page ${urut.map((q: any) => q.item_id.slice(0, 4))})`);
       c.expect(json(m.b_urut)?.next === null, `the cursor is null when every question fits on the page: ${json(m.b_urut)?.next}`);
@@ -352,7 +396,7 @@ export const e7bDbTests: SelfTest[] = [
         { nama: "luar", tanam: { fn: BACA, dari: "     and pl.jalur @> array[p_node]\n", jadi: "\n" } },
         { nama: "sembarang", tanam: [{ fn: BACA, dari: "       and exists (select 1 from public.presented_items p join sit on sit.id = p.session_id where p.item_id = k.item_id)\n", jadi: "\n" },
           { fn: BACA, dari: "      join hitung hi on hi.item_id = h.item_id", jadi: "      left join hitung hi on hi.item_id = h.item_id" },
-          { fn: BACA, dari: "select h.item_id, h.rank, hi.n as disajikan,", jadi: "select h.item_id, h.rank, coalesce(hi.n, 0) as disajikan," }] },
+          { fn: BACA, dari: "select h.item_id, hi.n as disajikan,", jadi: "select h.item_id, coalesce(hi.n, 0) as disajikan," }] },
         { nama: "ringkas", tanam: { fn: RINGKAS, dari: "jsonb_build_object('dilaporkan', count(*),", jadi: "jsonb_build_object('item', min(r.item_id), 'dilaporkan', count(*)," } },
         { nama: "sekolah", tanam: { fn: PELAPOR, dari: "or public.kunci_hod_lingkup(p_person, coalesce(s.class_node_id, s.cohort_node_id))", jadi: "or exists (select 1 from public.role_assignments ra where ra.person_id = p_person and ra.role = 'HEAD_OF_DEPARTMENT' and ra.revoked_at is null and ra.institution_id = s.institution_id)" } },
       ];

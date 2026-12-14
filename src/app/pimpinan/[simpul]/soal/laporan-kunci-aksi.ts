@@ -12,7 +12,7 @@ import { CATATAN_MAKS, SEBAB, kodeLaporanDariGalat, type Sebab } from "@/lib/lap
  * and an optional note (0 to 300 characters) and returns to the same question on the same page (the cursor stays in the address).
  */
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const KURSOR = /^[01]:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const KURSOR = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const teks = (v: FormDataEntryValue | null) => (typeof v === "string" ? v.trim() : "");
 
 export async function laporKunciAksi(fd: FormData) {

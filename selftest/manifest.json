@@ -6211,6 +6211,11 @@
       "proves": "E7b (C-8, L-71), selftest/e7b-app.test.ts, reads the source of src/app/pimpinan/[simpul]/soal (page and action) and src/app/pimpinan/[simpul]/page.tsx: Daisy's 15 words exactly in both languages; the page reads only kunci_soal_lingkup and the reporter's state in chunks (no table, no learner source); one report link per question opens that question's form (fieldset in a region labelled by its heading, button described by it), never a details element; the key marked by its word, the corrected line the new key; next a real link with the cursor; the action authorises nothing; the node page asks kunci_soal_ringkas; five plants seen"
     },
     {
+      "id": "E7B-D07",
+      "runner": "static",
+      "proves": "E7b (C-8, L-71), selftest/e7b-db.test.ts, in the database, rolled back, against migration 20270201100000: a raise BETWEEN two pages: the paging key is the question id alone (total, unique, the cursor's own tuple), so a load with no change is the same page byte for byte, and a question reported between two pages stays on the page it was on (never skipped, never repeated, reported-first only within its page) and the traversal of both pages is the same set before and after"
+    },
+    {
       "id": "E7B-D01",
       "runner": "static",
       "proves": "E7b (C-8, L-71), selftest/e7b-db.test.ts, in the database, rolled back, against migration 20270201100000: kunci_soal_lingkup, the head of department's read of the questions at or below a node: the department's head, a second head and a head over the school read; the sibling department's head, a dean, a teacher, the school's admin, a learner, another school's admin and head, a signed-out caller, a missing and a null node, a malformed cursor and a revoked appointment all get PR230 REPORT_NOT_ALLOWED; the answer, every question and every option carry exactly the listed fields (key-set equality: no learner, sitting, class, answer, option count or score); a question presented inside and outside is counted inside only; one presented only outside, and one of the same course presented by no sitting in the scope, are absent (never listed with a count of 0); reported questions come first; a cursor naming a question of another school is only a position"
