@@ -8,6 +8,8 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-15 00:20Z | K1: does the learner's Tingkat need a new read? | preliminary: no, the learner already reads own placements and the school's nodes; conditions if a function is wanted | 5576e3e6 | [K1-TINGKAT-READ-ANSWER.md](K1-TINGKAT-READ-ANSWER.md) |
+| 2026-12-15 00:20Z | M1 pre-review (sign-in and recovery screens, records only) | the 13-file class split into tiers A, B, C; what must stay equal; red-first checks | 5576e3e6 | [M1-PREREVIEW-5576e3e6.md](M1-PREREVIEW-5576e3e6.md) |
 | 2026-12-14 22:27Z | F1 (PR #84) | FINAL on ff6495fc (ci 49399055752 success 1807/0; journeys 49399755099 success RELEASE_SHA ff6495fc; S2 PASS; Z-UX and Daisy accepted; no migration, no S8) | ff6495fc | [F1-REVIEW-ff6495fc.md](F1-REVIEW-ff6495fc.md) |
 | 2026-12-14 21:55Z | F1 (PR #84) whole-diff review | content MET (proofs incl. the salts addition; form foundation on UbahJadwal; secrets guard; no-script refusals); FINAL waits for ci 49399055752, journeys, Z-UX's pass, Daisy | ff6495fc | [F1-REVIEW-ff6495fc.md](F1-REVIEW-ff6495fc.md) |
 | 2026-12-14 21:50Z | Knowledge-base PR (confidentiality) | PASS at f91485d8 (the two trims are done; neutral record) | 3d9555e6 | [KB-CONFIDENTIALITY-REVIEW-3d9555e6.md](KB-CONFIDENTIALITY-REVIEW-3d9555e6.md) |
