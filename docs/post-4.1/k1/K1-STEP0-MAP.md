@@ -1,0 +1,69 @@
+# K1 · step 0: the static map (records only, no product code)
+
+Cut from main `5576e3e6`. Unit: AR-G «kamu» on SD learner screens (Daisy's decision `docs/coordination/ux/completion-4.1/KEPUTUSAN-KAMU-SD.md`, a9cc9c0c; plan AR-G; rides with L-158). Everything below is a code or text reading made by grep and a count script, and is a **hypothesis until the page is walked**. The counts are lower bounds where marked.
+
+## 1 · What exists on main
+
+| Fact | Where | Reading |
+|---|---|---|
+| a stage-variant mechanism already exists | `src/lib/hle.ts:3586-3640`: `Stage = "SD"\|"SMP"\|"SMA"\|"UNIVERSITAS"`, `TellingContext.stage`, `stageTable` (5 keys), consulted in `t()` (≈8652) **only when `persona === "learner"`** | this is the «id-SD variant»; K1 extends it, no second mechanism |
+| nobody passes a stage | `grep` of `stage` in `src/app/belajar`, `src/components`: no `t(…, { stage })` caller; `HalamanKomitmen` takes `stage` and does `void stage` | the table is dead today: no learner ever gets a stage variant |
+| the SD tour exists but is never chosen | `tur.ts:90` `BELAJAR_SD`; `varianBelajar(tahapResmi)`; its only caller passes `null` (`src/app/belajar/page.tsx:542`); comment: «PINTAR 4.0 has no such source» | the learner's Tingkat is the missing source (§4) |
+| «kamu» does not exist in the table | `hle.ts`: 4063 rows, **414 contain «Anda»**, **0 contain «kamu»/«-mu»**; no row has a `learner:` override | the register is new text, not a switch |
+| the register is drafted in the voice guide | `docs/product/PINTAR-VOICE-GUIDE.md`: 22 lines with «kamu», «gurumu», «tugasmu» (e.g. `sesi.tanpa_akses` line 363, `hasil.tautan_kedaluwarsa` line 439) | Daisy's source for the «gurumu» register |
+| learner-area keys that say «Anda» | literal key references in `src/app/belajar`, `components/{pelajaran,siklus,tur,kesempatan,sesi}`: **77** keys (lower bound: templated keys are missed). By prefix: siklus 14, sertifikat 11, pengerjaan 7, hasil 5, perangkat 5, umpanbalik 5, sync 5, kunci 4, pembelajaran 4, hasilbelajar 3, map 3, others ≤ 2 | the candidate set, before Daisy's KATA |
+
+## 2 · G5: «kamu» and its guard
+
+- **Mechanism:** extend `stageTable` with `SD` rows for the keys Daisy's KATA lists. Learner-only is already enforced by `t()` (a staff or public reading never consults it). EN follows the same rows (the decision: only sentence length and vocabulary change; `en` of an SD row may equal the neutral EN).
+- **The guard (Daisy's):** no SD text on an official-record key: `sertifikat.*`, `verifikasi.*`, `email.*`, `cetak.*`. A static test over `stageTable` keys, with a plant (an SD row on `sertifikat.x` turns it red). A second assertion: every SD row's text carries no «Anda» and, for the register rule «one register per page», no learner page renders both: that part is a render check on the pages in §5.
+- **A conflict already on main, for Daisy to rule:** `stageTable` today has `"sertifikat.sedang_disiapkan"` with an SD row («Sertifikat Anda sedang disiapkan…»). It is an official-record prefix, so the guard as written fails it on day one. Either the row goes (it says «Anda», so removing it changes no visible word), or the guard's list is narrowed. I propose removing it and recording that.
+- **A second conflict:** the learner's `/belajar/sertifikat` list page carries 11 `sertifikat.*` keys that stay «Anda» while the page's other keys would turn «kamu». Rule 1 («one register per page») says the two never meet on one learner page. Daisy to rule which page wins (the list page whole «Anda» as an official-records page, or its chrome «kamu» with the record rows «Anda»).
+- Pages that are shared with an adult stay «Anda» whatever the Tingkat (sign-in, the shared-computer lock, «Bukan akun Anda?», the sync/perangkat/kunci keys: 14 of the 77 are these prefixes).
+
+## 3 · The «gurumu» register
+
+«gurumu» (your teacher) belongs only inside an SD variant, never in the neutral text, and only where a learner is told whom to ask. Today the neutral text says «guru», «pengelola kelas» or «pengelola program» (voice guide shows both columns). K1 would add the SD sentences only; EN unchanged («your teacher» is already EN). The set of such keys is Daisy's KATA; step 0 only notes that both example keys in the voice guide are refusal keys (`sesi.tanpa_akses`, `hasil.tautan_kedaluwarsa`), so they sit with the refusals and need her wording before code. **Words before code.**
+
+## 4 · Does the learner's Tingkat need a new read?
+
+What a learner can read today, with no new function:
+- own `memberships` rows (`belajar/page.tsx:112`, row security, own rows), each pointing at an `org_nodes` row;
+- `org_nodes` rows of their own institution (`org_nodes_select`: `is_member_of_institution`), so a Kelas's parent Tingkat (`kind` `COHORT` is a Tingkat, `CLASS` a Kelas) is readable by a plain select.
+
+So the learner's Tingkat **name** needs no new RPC and no grant (a read-only select of what row security already allows; I list it for Sharon as a read, not a new surface).
+
+What is **not** recorded anywhere: «SD». `institutions` has no stage column; `org_nodes` has none; a Tingkat is a free-text name chosen by the school («Kelas 5», «Tingkat 5», «5»; `namaTingkat` in `kenaikan.ts:85` only normalises the heading). The only recorded stage is on **courses** (`courses.stage`, e.g. `SD`), which `tur.ts:157` and Daisy's decision both forbid as a source (a course is not the learner). So "decided by the learner's Tingkat" has no stored value to decide by. Two ways, a decision for Bob, Sharon and Daisy, not mine:
+
+| | A. record the stage | B. derive from the Tingkat's number, fail closed |
+|---|---|---|
+| what | a stage on the Tingkat node set by the school's administrator (migration + admin form) | a pure function `tahapDariTingkat(nama)`: «SD» only when the name's number is 1–6 and every open placement of the learner agrees; otherwise null (neutral «Anda») |
+| authority | the structure, one place | a naming convention read in TypeScript, a guess the school can defeat by naming |
+| scope | a migration, an RPC change, a screen: beyond AR-79's «correction of existing behaviour» | no migration; one reader in `src/lib`, one call per learner page |
+| failure | none to a learner; an unset stage reads «Anda» | a Tingkat named «Kelas A» reads «Anda» (safe); a SMP Tingkat named «1» reads «kamu» (wrong direction) |
+
+My lean is B only if the owner accepts that it is a convention and not a record, with the unrecognised case failing to «Anda»; otherwise A, as its own unit. Either way: never from age, never chosen by the learner, never from the course.
+
+## 5 · Pages K1 touches
+
+Learner chrome and screens only: `/belajar` (list), `/belajar/[tugas]` (map, lessons, the sittings), `/belajar/[tugas]/hasil`, Hasil Belajar, the tour (Belajar·SD), the learner's prompts, errors and refusals. **Not** touched: sertifikat pages (§2 conflict), `/masuk`, the shared-computer lock, every staff page, every email, the public check.
+
+## 6 · Commit plan (one concern each, red first)
+
+| # | Concern | Files (expected) | Red-first check |
+|---|---|---|---|
+| K1-0 | words first: Daisy's KATA, the SD rows in `stageTable` (text only, not yet reachable) | `src/lib/hle.ts` | the guard test (no SD row on an official key; no «Anda» in an SD row) plant-red; both locales present |
+| K1-1 | the reader: learner's Tingkat → stage (A or B per the ruling) | one new `src/lib/` file; (A: migration + RPC, Sharon first) | unit test of the mapping (table of names incl. «Kelas A», «Tingkat 5», two placements disagreeing → null); red before the reader exists |
+| K1-2 | pass the stage at the learner pages' `t()` calls and to `varianBelajar` | `src/app/belajar/**`, `tur` call site | render test: an SD learner's page has no «Anda» and carries «kamu»; a neutral learner's page is byte-identical to main; one register per page |
+| K1-3 | EN unchanged assertion; the 4 existing SD keys re-pointed | `selftest/*` | the EN output of every touched page equals main's |
+
+## 7 · Overlap with H1 (Bob's rule: never two PRs touching one file)
+
+K1 expects `src/lib/hle.ts` and `src/app/belajar/**` pages. H1 commits 3, 6, 7 may add keys to `hle.ts` and touch learner screens (L-87 «Soal 1/3», L-52 step dots, L-04). That is a shared file. Proposed: H1 merges first (as ruled); K1's branch is updated to main after, its `hle.ts` edit confined to the `stageTable` block and its own rows; and K1 starts its learner-page edits only after H1's learner-screen commits have merged. Bob to confirm.
+
+## 8 · Questions
+
+1. **Bob / Sharon / Daisy:** §4, A or B for the Tingkat → «SD» source. This decides whether K1 is a words-and-read unit or carries a migration.
+2. **Sharon:** the Tingkat name read (own memberships → org_nodes, plain select under row security) as a read; no new function in B.
+3. **Daisy:** §2 the two register conflicts; §3 the KATA set, including «gurumu».
+4. **Bob:** §7 file overlap.
