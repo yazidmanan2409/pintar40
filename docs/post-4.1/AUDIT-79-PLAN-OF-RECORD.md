@@ -3841,3 +3841,9 @@ Order: AR-E's existing closure gates first.
   - Sharon's list is done exactly, plus two removals that keep the aggregation from being re-created in GAPS, and a stale cross-reference fixed. Sharon is asked to glance at those two hunks.
   - **Bob:** the product role words in the open-decision lines stay. They name a product decision, not today's database access.
   - The PR opens after F1 and #83 merge.
+- **14 Dec 22:05Z — Owner: the knowledge base is not an F/G/H dependency.** «The knowledge-base confidentiality review and its eventual PR should not become an acceptance dependency for F/G/H.»
+  - **Effect:**
+    - no F/G/H unit waits on the KB review or the KB PR;
+    - Sharon takes KB work only when no F/G/H review is waiting;
+    - the KB PR goes to main whenever main is between unit merges, and is never sequenced ahead of a unit that is ready to merge.
+  - Bob's 21:55Z note («the KB PR opens after F1 and #83») was about merge timing under the strict up-to-date rule. It is not an acceptance link, and no unit's acceptance cites the KB.
