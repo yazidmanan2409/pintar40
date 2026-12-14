@@ -7,6 +7,16 @@
  *   RAND-POS   a click on a displayed position through record_answer records the option SHOWN at that position, for every question and every
  *              position of a 40-question paper (34 single choice, 6 multiple choice, five options each); a vacuity guard and a count guard
  *   RAND-SEED  no learner and no staff role can read a sitting's shuffle seed, by a table read or through a function
+ *   RAND-GOLD  seeded_index and option_display_order are pinned to literals produced once from the function: a changed hash is a decision
+ *   RAND-F1    the order of the paper and of every question's options is the same on a second read, after a pause, on a second sign-in
+ *   RAND-F2    the order is independent per learner and per sitting (four sittings, a retake each); with forced seeds it follows the seed
+ *   RAND-F3    a key correction confirmed under a shuffled paper rescoring depends on the labels chosen, not on where the options were drawn
+ *   RAND-F4A   a release that is not sealed-and-published cannot be sat (a learning assignment and a quick test); one writer of a sitting
+ *   RAND-F4C   once a sitting is open nothing changes the order shown or the label a click records (sealed course, quick test)
+ *
+ * Where main differs from the draft plan (F1-STEP0-DECISIONS.md §2): three salts in seeded_index; the release gate is in start_learning_session
+ * (two arms), not open_assessment_session; a withdrawal is only possible on a SUPERSEDED release; a plant that adds a constant to the sort key
+ * reorders nothing, so RAND-F1's plant uses a read-time input; the shared fixture has two-option questions, so the paper is built here.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Checks, type SelfTest } from "./lib";
@@ -692,9 +702,95 @@ function periksaF4A(m: Record<string, string>): string[] {
   return salah;
 }
 
+// ------------------------------------------------------------------ RAND-F4C
+type Jenis = { kunci: string; label: string; sesi: string; murid: string; acakMin: number };
+const JENIS_F4C: Jenis[] = [
+  { kunci: "s", label: "a sealed course's assessment", sesi: SESI, murid: "m1", acakMin: 20 },
+  { kunci: "q", label: "a quick test (its rules fixed once a sitting cites it)", sesi: G("rsq"), murid: "m2", acakMin: 3 },
+];
+const BIBIT_DEF = (j: Jenis) => `(select s.assessment_definition_id from public.assessment_sessions s where s.id = ${j.sesi})`;
+const ITEM_F4C = (j: Jenis) => G(`f4c_it_${j.kunci}`);
+/** the sitting as a person can read it, as one fingerprint: the paper's order, every question's option order, the label one click recorded and its text, and the shuffle setting */
+const SIDIK_F4C = (j: Jenis) => `select md5(pg_temp.rand_urutan(${j.sesi})::text || '|' || coalesce((select r.value ->> 'pilihan' || '=' || coalesce((select o.body from public.item_options o where o.item_id = ${ITEM_F4C(j)} and o.label = r.value ->> 'pilihan'), '-')
+    from public.responses r where r.presented_item_id = ${G(`f4c_pi_${j.kunci}`)} and r.client_seq = 9001), '-') || '|' || (select d.shuffle_policy from public.assessment_definitions d where d.id = ${BIBIT_DEF(j)}))`;
+const COBAAN = (siapa: string | null, sql: string) => `select pg_temp.rand_coba(${siapa ? G(`u_${siapa}`) : "null"}, ${qq(sql)})`;
+const USAHA = [
+  { n: 1, nama: "a direct update of the shuffle setting", siapa: null as string | null, sql: (j: Jenis) => `update public.assessment_definitions set shuffle_policy = 'NONE' where id = ${BIBIT_DEF(j)}` },
+  { n: 2, nama: "the same through save_assessment_definition", siapa: "admin", sql: (j: Jenis) => `select * from public.save_assessment_definition(${BIBIT_DEF(j)}, jsonb_build_object('shuffle_policy', 'NONE'))` },
+  { n: 3, nama: "editing an option's label", siapa: null, sql: (j: Jenis) => `update public.item_options set label = 'Z' where item_id = ${ITEM_F4C(j)} and label = 'A'` },
+  { n: 4, nama: "adding an option", siapa: null, sql: (j: Jenis) => `insert into public.item_options (item_id, institution_id, label, body, rationale) values (${ITEM_F4C(j)}, current_setting('c1.inst')::uuid, 'F', 'Pilihan F', 'Alasan F.')` },
+  { n: 5, nama: "deleting an option", siapa: null, sql: (j: Jenis) => `delete from public.item_options where item_id = ${ITEM_F4C(j)} and label = 'E'` },
+] as const;
+
+function probeF4C(): string[] {
+  const L: string[] = [
+    `perform pg_temp.c1_murid('m3');`,
+    `declare r record; begin
+       perform selftest.as_user_uid(${G("u_guru")});
+       select * into r from public.launch_quick_assessment(${G("kelas")}, (select m.id from public.modules m where m.course_id = ${G("rp")} limit 1), 5, 15);
+       perform selftest.as_owner();
+       perform set_config('c1.qa', r.assessment_assignment_id::text, true);
+       perform set_config('c1.qd', r.assessment_definition_id::text, true);
+       perform selftest.as_user_uid(${G("u_m2")});
+       perform set_config('c1.rsq', public.start_learning_session(r.assessment_assignment_id)::text, true);
+       perform selftest.as_owner();
+     end;`,
+  ];
+  for (const j of JENIS_F4C) {
+    L.push(
+      `perform set_config('c1.f4c_pi_${j.kunci}', (select x.id::text from public.presented_items x join public.items i on i.id = x.item_id where x.session_id = ${j.sesi} and i.item_type = 'MCQ_SINGLE' order by x.position limit 1), true);`,
+      `perform set_config('c1.f4c_it_${j.kunci}', (select x.item_id::text from public.presented_items x where x.id = ${G(`f4c_pi_${j.kunci}`)}), true);`,
+      lakukan(j.murid, `select public.record_answer(${G(`f4c_pi_${j.kunci}`)}, 9001, jsonb_build_object('posisi', 1))`),
+      langkah(`c_${j.kunci}_0`, null, `${SIDIK_F4C(j)}::text`),
+      langkah(`c_${j.kunci}_acak`, null, `select (select count(*) from jsonb_array_elements(pg_temp.rand_urutan(${j.sesi})) x where x ->> 'opsi' <> (select string_agg(l, ',' order by l collate "C") from unnest(string_to_array(x ->> 'opsi', ',')) l))::text`),
+      langkah(`c_${j.kunci}_kebijakan`, null, `select d.shuffle_policy || '|' || d.is_ad_hoc::text from public.assessment_definitions d where d.id = ${BIBIT_DEF(j)}`),
+    );
+    for (const u of USAHA) {
+      L.push(langkah(`c_${j.kunci}_${u.n}_hasil`, null, COBAAN(u.siapa, u.sql(j))), langkah(`c_${j.kunci}_${u.n}`, null, `${SIDIK_F4C(j)}::text`));
+    }
+  }
+  return L;
+}
+function periksaF4C(m: Record<string, string>): string[] {
+  const salah: string[] = [];
+  const v = (k: string) => String(m[k]).replace(/^ok:/, "");
+  for (const j of JENIS_F4C) {
+    if (!/^[0-9a-f]{32}$/.test(v(`c_${j.kunci}_0`))) { salah.push(`${j.label}: the first record could not be made: ${String(m[`c_${j.kunci}_0`]).slice(0, 100)}`); continue; }
+    if (Number(v(`c_${j.kunci}_acak`)) < j.acakMin) salah.push(`${j.label}: not shuffled enough to prove anything (${v(`c_${j.kunci}_acak`)} questions out of label order, at least ${j.acakMin} required)`);
+    if (!/^ITEMS_AND_OPTIONS\|/.test(v(`c_${j.kunci}_kebijakan`))) salah.push(`${j.label}: the definition's shuffle setting is ${v(`c_${j.kunci}_kebijakan`)}`);
+    let sebelum = v(`c_${j.kunci}_0`);
+    for (const u of USAHA) {
+      const hasil = v(`c_${j.kunci}_${u.n}_hasil`), sesudah = v(`c_${j.kunci}_${u.n}`);
+      if (hasil === "ok" && sesudah !== sebelum) salah.push(`${j.label}: ${u.nama} was accepted and changed what the learner was shown or what the click recorded`);
+      sebelum = sesudah;
+    }
+    if (v(`c_${j.kunci}_5`) !== v(`c_${j.kunci}_0`)) salah.push(`${j.label}: after the five attempts the orders, the recorded label or the shuffle setting differ from the first record`);
+  }
+  return salah;
+}
+
 export const randTests: SelfTest[] = [
   {
+    id: "RAND-F4C",
+    requires: ["db"],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = lari(c, repoRoot, "f4c", () => dunia(probeF4C()));
+      if (m) for (const x of periksaF4C(m)) c.expect(false, x);
+      const plants = [
+        { nama: "the sealed-course immutability triggers are dropped", ubah: [lakukan(null, `drop trigger assessment_definitions_taught_immutable on public.assessment_definitions`), lakukan(null, `drop trigger item_options_taught_immutable on public.item_options`)], cek: /a sealed course's assessment: .* was accepted/ },
+        { nama: "the quick-test rule trigger is dropped", ubah: [lakukan(null, `drop trigger assessment_definitions_quick_rules_fixed on public.assessment_definitions`)], cek: /a quick test .*: .* was accepted/ },
+      ];
+      for (const x of plants) {
+        const mp = lari(c, repoRoot, `f4c:${x.nama}`, () => dunia([...x.ubah, ...probeF4C()]));
+        if (mp) c.expect(periksaF4C(mp).some((y) => x.cek.test(y)), `PLANT_MISSED: «${x.nama}» did not turn the matching case of RAND-F4C red: ${mp ? periksaF4C(mp).slice(0, 2).join(" | ") : ""}`);
+      }
+      return c.verdict("once a sitting is open, for a sealed course's assessment and for a quick test, a direct update of the shuffle setting, the same through save_assessment_definition, an edit of an option's label, an added option and a deleted option are each refused or leave the paper's order, every question's option order, the label one click recorded and its text exactly as first read; the two plants (the sealed-course triggers, the quick-test trigger dropped) turn the matching case red");
+    },
+  },
+  {
     id: "RAND-F4A",
+    requires: ["db"],
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const m = lari(c, repoRoot, "f4a", () => dunia(PROBE_F4A));
@@ -712,6 +808,7 @@ export const randTests: SelfTest[] = [
   },
   {
     id: "RAND-F3",
+    requires: ["db"],
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const m = lari(c, repoRoot, "f3", () => dunia(probeF3()));
@@ -728,6 +825,7 @@ export const randTests: SelfTest[] = [
   },
   {
     id: "RAND-F2",
+    requires: ["db"],
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const m = lari(c, repoRoot, "f2", () => dunia(PROBE_F2));
@@ -745,6 +843,7 @@ export const randTests: SelfTest[] = [
   },
   {
     id: "RAND-GOLD",
+    requires: ["db"],
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const m = lari(c, repoRoot, "emas", () => dunia(PROBE_EMAS));
@@ -757,6 +856,7 @@ export const randTests: SelfTest[] = [
   },
   {
     id: "RAND-F1",
+    requires: ["db"],
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const m = lari(c, repoRoot, "f1", () => dunia(PROBE_F1));
@@ -769,6 +869,7 @@ export const randTests: SelfTest[] = [
   },
   {
     id: "RAND-SEED",
+    requires: ["db"],
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const mundur = () => [...ORANG_SEED, ...PROBE_SEED];
@@ -786,6 +887,7 @@ export const randTests: SelfTest[] = [
   },
   {
     id: "RAND-POS",
+    requires: ["db"],
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const m = lari(c, repoRoot, "pos", () => dunia(PROBE_POS));
