@@ -9453,6 +9453,16 @@
       "id": "W1-R02",
       "runner": "static",
       "proves": "AR-79 W1 G1, selftest/arc-isi.test.ts executes the rules on scratch source, one plant per rule, each caught by its own rule; the helper and the table are the only allowed files; ordinary code passes."
+    },
+    {
+      "id": "W1-L01",
+      "runner": "static",
+      "proves": "AR-79 W1 G2a (Sharon's call-site review, condition 7), red first on the base tree, selftest/arc-lokal.test.ts reads every source file of src/ by AST and the type checker: every call of the copy lookup t() is given a locale, and a function whose locale parameter defaults to id is not called without it from a page or component; the check is enforced on every file except the five files that carry a finding today (the known list, owned by the units that repair those pages), which may only shrink."
+    },
+    {
+      "id": "W1-L02",
+      "runner": "static",
+      "proves": "AR-79 W1 G2a, selftest/arc-lokal.test.ts executes the check on scratch source with plants: a t() with no locale and a defaulted-locale function called without it are each caught, and the calls that give the locale are not."
     }
   ]
 }
