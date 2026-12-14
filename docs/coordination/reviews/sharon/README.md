@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-14 04:42Z | E7b (PR #79) | content MET; FINAL on 2cef414a (ci 49208558008 success 1777/0, journeys 49208811238 success RELEASE_SHA 2cef414a, Daisy PASS, Z-UX accepted); S8 after merge | 2cef414a | [E7B-REVIEW-2cef414a.md](E7B-REVIEW-2cef414a.md) |
 | 2026-12-14 01:55Z | CI proof-reuse repair (PR #80) | content MET; FINAL on a1666249 (ci 49193144969 success, 1769/0) | a1666249 | [CI-PROOF-REUSE-REVIEW-a1666249.md](CI-PROOF-REUSE-REVIEW-a1666249.md) |
 | 2026-12-13 22:12Z | Paper + Post-Assessment rules | review note (~300 words): identification, corrections, privacy, evidence separation, discussion sheets, Post-Assessment guards; owner/legal flags | [PAPER-AND-POST-ASSESSMENT-RULES.md](PAPER-AND-POST-ASSESSMENT-RULES.md) |
 | 2026-12-13 22:12Z | Randomisation F1-F4 | all four missing proofs, no defect found; F4 is a guarded structural weakness (live policy read) with HIGH impact if any path existed; test-only proofs fit F/G/H; hardening needs the owner | [RANDOMISATION-ASSESSMENT.md](RANDOMISATION-ASSESSMENT.md) |
