@@ -20,6 +20,7 @@ import { CATATAN_MAKS, KUNCI_GALAT_LAPORAN, KUNCI_HASIL, KUNCI_SEBAB, KUNCI_STAT
 import { laporKunciAksi } from "../../laporan-kunci-aksi";
 import BarisHasil from "@/components/BarisHasil";
 import TombolKirim from "@/components/TombolKirim";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/soal");
 
@@ -134,7 +135,7 @@ export default async function SoalKelas({
                 </ul>
                 {q.key_corrected ? (
                   <p className="pin-meta" data-kunci-diperbaiki="">
-                    {s("mengajar.soal.kunci_diperbaiki").replace("{asli}", q.options.filter((o) => o.was_key).map((o) => o.label).join(", "))}
+                    {isi(s("mengajar.soal.kunci_diperbaiki"), { asli: q.options.filter((o) => o.was_key).map((o) => o.label).join(", ") })}
                   </p>
                 ) : null}
                 {/* E7 (C-8, L-71): report a wrong key to the school administrator. Proposes no key, shows no content beyond what is above. */}
