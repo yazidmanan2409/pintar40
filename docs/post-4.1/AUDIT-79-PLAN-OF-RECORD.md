@@ -3919,3 +3919,18 @@ Order: AR-E's existing closure gates first.
     - plus Z-UX's walk and Daisy's lines.
   - **Design note:** keep SimpanIsian on the client, and keep the anonymous identity out of server state and URLs.
   - **K1** (reviews/sharon K1-TINGKAT-READ-ANSWER.md): preliminary answer, NO new read is needed. Own-row policies already let a learner read their own memberships and enrollments, and org_nodes_select lets any member read the school's nodes. If the register is derived in the page, the SD rule must be stated (which Tingkat counts, where the mapping lives, a learner in two placements), with one test per case. If it is a function, her conditions are on record.
+- **14 Dec 23:58Z — Sharon: H1 step 0 ACCEPTED** (ar79/h1-records 83e5ee30; record reviews/sharon H1-STEP0-REVIEW-83e5ee30.md). Measuring first is agreed. H1 may open on seven conditions:
+  1. **L-01, links.** The global `a` rule is not flipped. Only `.pin-tautan` (54 uses in 22 files) and links inside result lines and prose containers opt in.
+     - A computed-style digest shows the chrome, session strip, buttons, row and card links, pills, brand, tabs, breadcrumb and pagination unchanged.
+     - The sign-in, activation and recovery screens (8 of the 22 files) are excluded by selector until M1; otherwise their before-and-after joins H1's evidence.
+     - H1 edits no file in the L-76/L-78 class.
+  2. **The cache/auth guard is structural, not a four-file list.** It works on the PR diff.
+     - No changed line matches cache-control, no-store, headers( or Vary.
+     - No changed path is src/proxy.ts, next.config.ts, src/app/api/**, src/lib/supabase/**, a server-action or route file, or _jawab.ts and its importers.
+     - Each commit has a path allow-list. Sharon reads the PR's file list at FINAL.
+     - This supersedes Bob's four-file answer.
+  3. **Session and account chrome** (L-40, L-53, L-42): markup and CSS only. The controls do not change. Render tests at 320/390/1280 show each control present, named and reachable, with a plant that hides one.
+  4. **Accessible names of learner states** (L-87, L-50, L-51, L-52, L-04): they show position and state only, never correctness, the key, a rationale or a result before release. A static check covers the new strings, with a plant. Daisy rules first.
+  5. **Commit 8 (generateMetadata):** a digest of every route's title in ID and EN, before and after. The MASIH_ADA entry is removed in the same commit. No new read beyond the locale.
+  6. **H2 and the text twin** are accepted as mapped. Security-state pills (revoked, suspended, held) are named in the classified table.
+  7. **Evidence:** synthetic captures only; S2 and S3 on one commit; ci and journeys with RELEASE_SHA; Z-UX per surface; Daisy for words.
