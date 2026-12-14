@@ -3674,3 +3674,6 @@ Order: AR-E's existing closure gates first.
   - scripts/w1 and docs/post-4.1/w1 move to ar79/w1-records before the PR, in one plain commit.
   - Daisy is asked about the two extra {jam_zona} keys; the change is reverted if she declines.
   - The note says "20 other uses" against the regenerated 23. Second Eye is asked to reconcile the difference in the conversion record.
+- **14 Dec 15:08Z — Daisy accepts the two extra {jam_zona} keys:** galat.maintenance_extended and galat.maintenance_extend_not_later.
+  - The change is token-only in ID and EN, and the filled sentence is byte-identical.
+  - The W1 expectations now cover 32 keys (the 29 plus these 3). The two pair sites left open by R1–R6 are cleared.
