@@ -9463,6 +9463,21 @@
       "id": "W1-L02",
       "runner": "static",
       "proves": "AR-79 W1 G2a, selftest/arc-lokal.test.ts executes the check on scratch source with plants: a t() with no locale and a defaulted-locale function called without it are each caught, and the calls that give the locale are not."
+    },
+    {
+      "id": "W1-X01",
+      "runner": "static",
+      "proves": "AR-79 W1 L3 (Sharon's call-site review, condition 4), selftest/w1-render.test.ts renders AkunPlatform in a child process, in Indonesian and English, with a synthetic typed name holding the dollar family and a gap: the new-credential line and its link, the already-suspended and already-closed refusals with their date, the refusal without one; the output draws the name as typed, never the word undefined, never an unfilled gap."
+    },
+    {
+      "id": "W1-X02",
+      "runner": "static",
+      "proves": "AR-79 W1 L3, selftest/w1-render.test.ts renders KartuUlang, the locked learner's neutral line names the typed name (the dollar family and a gap) as typed, in both languages."
+    },
+    {
+      "id": "W1-X03",
+      "runner": "static",
+      "proves": "AR-79 W1 L3, selftest/w1-render.test.ts renders CariTunggu, the count line with and without a typed search, in both languages: the count is drawn, never the word undefined, never an unfilled gap."
     }
   ]
 }

@@ -85,6 +85,7 @@ import { arbL151Tests } from "./arb-l151.test";
 import { w1IsiTests } from "./w1-isi.test";
 import { arcIsiTests } from "./arc-isi.test";
 import { arcLokalTests } from "./arc-lokal.test";
+import { w1RenderTests } from "./w1-render.test";
 import { w1GalatKontrakTests } from "./w1-galat-kontrak.test";
 import { arbL151LayarTests } from "./arb-l151-layar.test";
 import { arbL142Tests } from "./arb-l142.test";
@@ -2311,6 +2312,7 @@ export const staticTests: SelfTest[] = [
   ...w1IsiTests,
   ...arcIsiTests,
   ...arcLokalTests,
+  ...w1RenderTests,
   ...w1GalatKontrakTests,
   ...arbL151LayarTests,
   ...arbL142Tests,
