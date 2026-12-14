@@ -3390,3 +3390,9 @@ Order: AR-E's existing closure gates first.
 - **Staging AFTER (read-only)** matches Sharon's list: helper {postgres} only; kunci_pelapor_sekolah {postgres} only and now calls the helper; the two client reads {postgres, authenticated} only; registry 346→348 (SCOPE / HEAD_OF_DEPARTMENT); presented_items indexes unchanged; authenticated statement_timeout 8s unchanged; the three neighbouring functions byte-identical to BEFORE; migrations 336, latest 20270201100000.
 - Sent to Sharon to close S8 on her branch.
 - **Next:** the consolidated F/G/H plan to the owner, incorporating the owner's provisional positions (f2f871ad) and plan-review observations (d934bb1a). No F/G/H unit opens before the owner approves it.
+
+### 14 Dec 08:15Z — Heads-of-department read: dependency inventory reviewed
+
+- Sharon accepted Second Eye's dependency inventory (ar79/fgh-prep 93c5a666) as the inventory, checked against main's migrations. Her record: reviews/sharon HOD-INVENTORY-REVIEW-93c5a666.md.
+- Four additions required before any placement: reach independent of screens; the responses table in the same scope question; a per-function column (case, reason and audit required, or a role at the node only); the 48-file test classification by script.
+- Pre-existing; not an E7b matter; classification unchanged. Scope and placement remain the owner's decision, which includes a second, wider-reaching role. Sitting rows and the integrity review itself are out of scope unless the owner decides otherwise.
