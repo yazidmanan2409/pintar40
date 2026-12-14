@@ -1,0 +1,195 @@
+[
+  {
+    "file": "src/lib/galat-kontrak.ts",
+    "removed": [
+      "kalimat | {n}=String(h.n)"
+    ],
+    "added": [
+      "kalimat | {n}=h.n"
+    ],
+    "reason": "the helper writes a number as String(value); the explicit String() is dropped. Output equal: W1-G01 over 198 codes."
+  },
+  {
+    "file": "src/lib/pemeliharaan-kontrak.ts",
+    "removed": [
+      "\"pemeliharaan.alasan.baris\" | {alasan}=isi"
+    ],
+    "added": [
+      "\"pemeliharaan.alasan.baris\" | {alasan}=teksAlasan"
+    ],
+    "reason": "the local variable named isi is renamed teksAlasan (the helper's name is free in the file); the same value."
+  },
+  {
+    "file": "src/app/studio/paket/[course]/page.tsx",
+    "removed": [],
+    "added": [
+      "\"studio.soal.buang.tanya\" | {judul}=course.title ; {n}=format.number(totalSoal, locale)"
+    ],
+    "reason": "the local helper isiK (a split/join filler, one call) is retired; the call uses the shared isi(s(key), values); same key and values."
+  },
+  {
+    "file": "src/components/aktivasi/FormAktivasi.tsx",
+    "removed": [
+      "t0 | `{${a}}`=String(v)"
+    ],
+    "added": [],
+    "reason": "the local replaceAll filler (the reduce shape) is retired; its two calls were converted as helper calls (equal) and the definition has no site of its own."
+  },
+  {
+    "file": "src/components/pendataan/PeriksaDaftar.tsx",
+    "removed": [
+      "k | /\\{(a|b|nis|nama)\\}/g=(_m, x: string) => (typeof v[x] === \"number\" ? format.number(v[x] as number, locale) : String(v[x] ?? \"\"))"
+    ],
+    "added": [],
+    "reason": "the local regex filler over {a|b|nis|nama} is retired; isiBaris(k, v) calls the shared isi(s(k), values) after formatting a number value with the locale, as the regex did. Data-driven key and values (k.kunci, k.isi): proved by the render test for the intake check, not by signature."
+  },
+  {
+    "file": "src/lib/pendataan-kontrak.ts",
+    "removed": [
+      "teks | /\\{([a-z_]+)\\}/g=(semua, kunci: string) => (Object.prototype.hasOwnProperty.call(isi, kunci) ? isi[kunci] : semua)"
+    ],
+    "added": [],
+    "reason": "isiKalimat (a one-pass regex filler) is retired into src/lib/isi.ts, same semantics (own keys only, unknown gap stays); its pinned test L151-S06 is restated to execute isi with the same cases."
+  },
+  {
+    "file": "src/app/konfigurasi/page.tsx",
+    "removed": [
+      "t(\"config.koreksi_kunci.pemberitahuan\", \"staff\", { locale }) | {a}=format.number(n.jumlah_sesi, locale) ; {c}=format.number(n.tinjauan_menunggu, locale)",
+      "(n.jumlah_sesi > 0 || n.tinjauan_menunggu > 0 ? t(\"config.koreksi_kunci.pemberitahuan\", \"staff\", { locale }).replace(\"{a}\", format.number(n.jumlah_sesi, locale)).replace(\"{c}\", format.number(n.tinjauan_menunggu, locale)) : t(\"config.koreksi_kunci.pemberitahuan.tanpa_hasil\", \"staff\", { locale })) | {paket}=n.paket ?? \"—\" ; {tanggal}=tanggal(n.pada, \"baca\", locale, zonaPemberitahuan)"
+    ],
+    "added": [
+      "n.jumlah_sesi > 0 || n.tinjauan_menunggu > 0 ? t(\"config.koreksi_kunci.pemberitahuan\", \"staff\", { locale }) : t(\"config.koreksi_kunci.pemberitahuan.tanpa_hasil\", \"staff\", { locale }) | {a}=format.number(n.jumlah_sesi, locale) ; {c}=format.number(n.tinjauan_menunggu, locale) ; {paket}=n.paket ?? \"—\" ; {tanggal}=tanggal(n.pada, \"baca\", locale, zonaPemberitahuan)"
+    ],
+    "reason": "HAND (decision 2 of the step-0 record): the two chains on the correction notice (a,c then paket,tanggal, and the classes line) become one isi call over the chosen sentence; the other sentence holds neither a nor c, so the fills are the same. The two {jam} {zona} pair sites (W1-S001, W1-S005) are NOT converted yet: they wait for Daisy's {jam_zona} decision."
+  },
+  {
+    "file": "src/app/mengajar/[kelas]/murid/[orang]/page.tsx",
+    "removed": [
+      "(pb.putusan === null ? s(\"mengajar.baris.angka\") : s(\"mengajar.baris.putusan\").replace(\"{putusan}\", s(`siklus.putusan.${pb.putusan}` as HleEvent))) | {nilai}=nilai ; {target}=format.percent(h.batas, locale)"
+    ],
+    "added": [
+      "pb.putusan === null ? s(\"mengajar.baris.angka\") : isi(s(\"mengajar.baris.putusan\"), { putusan: s(`siklus.putusan.${pb.putusan}` as HleEvent) }) | {nilai}=nilai ; {target}=format.percent(h.batas, locale)"
+    ],
+    "reason": "HAND: the verdict sentence is filled with the verdict word first (inner isi), then the figure and target over the whole (outer isi): the same order as the chain."
+  },
+  {
+    "file": "src/app/mengajar/[kelas]/page.tsx",
+    "removed": [
+      "garis | {tanggal}=\"\""
+    ],
+    "added": [],
+    "reason": "HAND: the removal of ' {tanggal}' from a sentence with no date is tanpaCelah(garis, 'tanggal', ' '), the helper's own function; no fill changes."
+  },
+  {
+    "file": "src/app/mengajar/[kelas]/ulang/page.tsx",
+    "removed": [
+      "(pb.putusan === null ? s(\"mengajar.baris.angka\") : s(\"mengajar.baris.putusan\").replace(\"{putusan}\", s(`siklus.putusan.${pb.putusan}` as HleEvent))) | {nilai}=nilai ; {target}=format.percent(bahan.batas, locale)"
+    ],
+    "added": [
+      "pb.putusan === null ? s(\"mengajar.baris.angka\") : isi(s(\"mengajar.baris.putusan\"), { putusan: s(`siklus.putusan.${pb.putusan}` as HleEvent) }) | {nilai}=nilai ; {target}=format.percent(bahan.batas, locale)"
+    ],
+    "reason": "HAND: same as the learner page: inner isi for the verdict word, outer for the figure and target."
+  },
+  {
+    "file": "src/app/studio/integritas/page.tsx",
+    "removed": [],
+    "added": [
+      "nLain === 1 ? \"studio.integritas.menunggu_lain_satu\" : \"studio.integritas.menunggu_lain\" | {n}=format.number(nLain, locale)"
+    ],
+    "reason": "split/join filler (an 'other use' of step 0) converted to isi; same sentence and value."
+  },
+  {
+    "file": "src/app/studio/paket/[course]/page.tsx",
+    "removed": [],
+    "added": [
+      "\"studio.state.explain.ACTION_REQUIRED\" | {langkah}=s(kunciSalinan(langkahKini.kunci, \"judul\"))",
+      "\"studio.soal.buang.tanya\" | {judul}=course.title ; {n}=format.number(totalSoal, locale)"
+    ],
+    "reason": "split/join fillers (other uses) and the retired local helper isiK converted to isi; same sentences and values."
+  },
+  {
+    "file": "src/components/aktivasi/FormAktivasi.tsx",
+    "removed": [
+      "t0 | `{${a}}`=String(v)",
+      "sesudah | {tanggal}=staf.tanggal"
+    ],
+    "added": [
+      "staf.keadaan === \"BERAKHIR\" ? \"aktivasi.staf.peran_berakhir\" : \"aktivasi.staf.tanpa_peran\" | {tanggal}=staf.tanggal"
+    ],
+    "reason": "the retired local fillers: the date is filled before the name element is placed (isiSambung over the pre-filled sentence); in both sentences the date comes after the name, so the output is the same."
+  },
+  {
+    "file": "src/components/keamanan/AkunPlatform.tsx",
+    "removed": [
+      "`akun.tinggal.galat.${(kode ?? \"ACCOUNT_FAILED\").toLowerCase()}` as HleEvent | sejak {tanggal}=\"\""
+    ],
+    "added": [
+      "tanpaCentang(s(akun.kartu ? \"akun.dibuka.kredensial_murid\" : \"akun.dibuka.kredensial_staf\")) | {nama}=akun.nama ?? \"—\"",
+      "\"akun.dibuka.kredensial_murid_tautan\" | {nama}=akun.nama ?? \"—\""
+    ],
+    "reason": "HAND: ' sejak {tanggal}' removed by tanpaCelah with its lead-in; the leading tick removed by tanpaCentang; the name filled by isi. R4 refuses any other .replace/.split on a copy-table sentence."
+  },
+  {
+    "file": "src/components/pemeliharaan/PengingatPemeliharaan.tsx",
+    "removed": [
+      "\"pemeliharaan.basi.kelas\" | {kelas}=jendela.kelas.join(\", \")",
+      "(jendela.kelas ? s(\"pemeliharaan.basi.kelas\").replace(\"{kelas}\", jendela.kelas.join(\", \")) : tempat ? s(\"pemeliharaan.basi.sekolah\") : s(\"pemeliharaan.basi.platform\")) | {jam_baca}=bacaTerakhir ? jamJendela(bacaTerakhir, jendela) : \"—\" ; {jam}=jamPenuh(jendela.mulai, jendela, kini, locale)"
+    ],
+    "added": [
+      "jendela.kelas ? s(\"pemeliharaan.basi.kelas\") : tempat ? s(\"pemeliharaan.basi.sekolah\") : s(\"pemeliharaan.basi.platform\") | {jam_baca}=bacaTerakhir ? jamJendela(bacaTerakhir, jendela) : \"—\" ; {jam}=jamPenuh(jendela.mulai, jendela, kini, locale) ; {kelas}=jendela.kelas?.join(\", \")"
+    ],
+    "reason": "HAND: the two chains of the last-check sentence become one isi over the chosen sentence; kelas is given for all three, and only the kelas sentence holds it (declared placeholders read from the copy table)."
+  },
+  {
+    "file": "src/components/sertifikat/CetakKeadaan.tsx",
+    "removed": [
+      "kunci | ?=tanggalIso ? tanggal(tanggalIso) : \"\" ; {nomor}=nomor ; {sekolah}=sekolah ?? \"\" ; {tanggal_terbit}=tanggal(terbitIso)"
+    ],
+    "added": [
+      "kunci | {nomor}=nomor ; {sekolah}=sekolah ?? \"\" ; {tanggal_cabut}=tanggalAkhir ; {tanggal_ganti}=tanggalAkhir ; {tanggal_terbit}=tanggal(terbitIso)"
+    ],
+    "reason": "HAND: the conditional token (tanggal_cabut or tanggal_ganti) becomes both keys with the same value; each state's sentence holds exactly one of the two."
+  },
+  {
+    "file": "src/app/mengajar/page.tsx",
+    "removed": [],
+    "added": [
+      "\"mengajar.berjalan.menunggu\" | {n}=format.number(menungguBaris.get(b.id) ?? 0, locale)"
+    ],
+    "reason": "split/join filler (other use) converted to isi; same sentence and value."
+  },
+  {
+    "file": "src/components/aktivasi/KartuUlang.tsx",
+    "removed": [],
+    "added": [
+      "\"aktivasi.kartu_ulang.tidak_dapat_dipakai\" | {nama}=p.display_name"
+    ],
+    "reason": "split/join filler (other use) converted to isi; same sentence and value."
+  },
+  {
+    "file": "src/lib/berjalan-tampil.ts",
+    "removed": [],
+    "added": [
+      "\"mengajar.berjalan.dibuka\" | {tanggal}=buka",
+      "\"mengajar.berjalan.ditutup\" | {tanggal}=tutup"
+    ],
+    "reason": "two split/join fillers (other uses) converted to isi; same sentences and values."
+  },
+  {
+    "file": "src/lib/menunggu.ts",
+    "removed": [],
+    "added": [
+      "KUNCI[b.jenis] | {n}=format.number(b.n, locale)"
+    ],
+    "reason": "split/join filler (other use) converted to isi; same sentence and value."
+  },
+  {
+    "file": "src/lib/siklus.ts",
+    "removed": [],
+    "added": [
+      "k.batas === null ? teks.tanpaBatas : isi(teks.batas, { batas: angka(k.batas) }) | {n}=angka(k.n)",
+      "teks.batas | {batas}=angka(k.batas)"
+    ],
+    "reason": "split/join fillers (other uses): the limit first, then the count, as before."
+  }
+]
