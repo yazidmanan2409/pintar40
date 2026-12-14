@@ -3902,3 +3902,20 @@ Order: AR-E's existing closure gates first.
   - **Sharon** is asked to confirm, for B: no new read or function, and a server-side derivation from the learner's own placements only.
   - **H1/K1 overlap (src/lib/hle.ts and the learner pages), agreed.** H1 merges first. K1 then updates to main, with its hle.ts edit confined to the stageTable block. K1's learner-page edits start after H1's learner-screen commits have merged.
 - **23:55Z — CI.** Main run 49417829408 and KB #85 run 49419684706 both stand at 17 passed and 1 running.
+- **14 Dec 23:55Z — Sharon: M1 pre-review and K1 read answer** (records branch claude/gracious-lamport-0m1qjr; heads are listed in its README).
+  - **M1 scope** (reviews/sharon M1-PREREVIEW-5576e3e6.md): L-77 and L-88c, the reopening request form (masuk/buka-kembali page, its door route, lib/buka-kembali.ts).
+  - **The 13-file class, by tier.**
+    - **Tier A, the target:** buka-kembali/page.tsx.
+    - **Tier B, touched for H1/K1 adoption only, every hunk listed and read by Sharon:** masuk/page.tsx, LayarMasuk, LupaPassword, MintaKode, PinBaru, Langkah and WizardAktivasi. No hunk may touch a line that chooses or draws a refusal, status or reset text, nor any branch, order or timing.
+    - **Tier C, not sign-in and not M1:** aktivasi/orang, FormKoreksiEmail, KartuJadiEmail, keamanan/PemulihanPin and pimpinan/KartuKeputusan. Each comes to Sharon as a field-and-code list before conversion (S4 and S2b).
+    - **Never in M1:** the api/masuk/* doors and the code and PIN-recovery routes, akun-terkunci.ts, kartu-masuk, and supabase/.
+  - **Must stay equal, line by line:** the sign-in non-match and its two static lines; the eight STATUS_LUPA_PIN texts and the equality whereby a suspended account reads as a wrong PIN; the code-request confirmations; the number of distinct activation texts; the reopening form's four lines; and no secret echoed.
+  - **Red-first checks:**
+    - a before-and-after digest of every refusal, status and reset text;
+    - CI2, L76-S01, E3B-D01 and arb-masuk renders unchanged;
+    - no-script posts in which an unknown and a closed identity are byte-identical and the wait floor holds;
+    - no echo of the identity or message in a URL, header, cookie or log;
+    - a static closed-set check on the door's kode values;
+    - plus Z-UX's walk and Daisy's lines.
+  - **Design note:** keep SimpanIsian on the client, and keep the anonymous identity out of server state and URLs.
+  - **K1** (reviews/sharon K1-TINGKAT-READ-ANSWER.md): preliminary answer, NO new read is needed. Own-row policies already let a learner read their own memberships and enrollments, and org_nodes_select lets any member read the school's nodes. If the register is derived in the page, the SD rule must be stated (which Tingkat counts, where the mapping lives, a learner in two placements), with one test per case. If it is a function, her conditions are on record.
