@@ -9433,6 +9433,16 @@
       "id": "W1-I03",
       "runner": "static",
       "proves": "AR-79 W1 G1, selftest/w1-isi.test.ts plants: String.replace with a string value, sequential split and join, and the word «undefined» written for a missing value are each caught by the same cases."
+    },
+    {
+      "id": "W1-G01",
+      "runner": "static",
+      "proves": "AR-79 W1 step 8 (Sharon's call-site review, condition 8), selftest/w1-galat-kontrak.test.ts: galat-kontrak.ts converted alone and first; the banner sentence (kalimatHasil) of every code the file knows, ok and refused, with no count, 0, 1 and 25, in Indonesian and English, and once with a reference and a package problem, digest-equal per code to the digests captured from the file before the conversion (main 8598a1e5)."
+    },
+    {
+      "id": "W1-G02",
+      "runner": "static",
+      "proves": "AR-79 W1 step 8, selftest/w1-galat-kontrak.test.ts: the digest sees one changed character in one code's sentence and only that code's; a code the contract does not know gives no code sentence."
     }
   ]
 }
