@@ -1,6 +1,6 @@
 # PINTAR Knowledge Base: start here
 
-**Status: IN COMPLETION. Updated 14 Dec 2026 to main `407c5eed` (Pete; accuracy checks marked TO VERIFY). The gaps are listed in [GAPS.md](GAPS.md).** Earlier status (Bob, 7 Dec 2026): All ten domain pages exist; the 7 Dec consolidation brings the working records to main. Open: gap 2 (setup from zero, re-run by a fresh session), the domain owners' AR-C and AR-D updates, and their branch records (HANDOVER §4). Then Bob declares the knowledge base complete, and **the owner assesses it independently for continuity, completeness and accuracy** (owner, 7 Dec).
+**Status: IN COMPLETION. Updated 14 Dec 2026 to main `407c5eed`.** Lines not yet checked by the person who owns the fact are marked «TO VERIFY: <owner>»; what is missing is in [GAPS.md](GAPS.md). When the gaps close, Bob declares the knowledge base complete, and **the owner assesses it independently for continuity, completeness and accuracy** (owner, 7 Dec).
 
 ## What this is
 
@@ -105,7 +105,7 @@ A file being on main does not make it approved. Each document's own header says 
 - **At every completed milestone,** the affected domains and HANDOVER are updated, and the working records reach main by a docs-only PR. Sharon reviews it for confidentiality first.
 - **Significant decisions are recorded with their rationale when they are made,** in the plan of record (decisions) or ACTIVE-GOVERNANCE (rules).
 - **Approved, proposed and historical stay distinct:** every item is labelled APPROVED (who, when), PROPOSAL, OBSERVATION or HISTORICAL REASONING.
-- **Before a session retires,** it reconciles its knowledge into these records (`docs/coordination/handover/RECONCILIATION.md`).
+- **Before a session retires,** it reconciles its knowledge into these records (`docs/coordination/handover/RECONCILIATION.md`; on the consolidation branch, not yet on main at `407c5eed`; TO VERIFY: Bob).
 
 **After every PINTAR version or major accepted milestone, and before the next development phase**, this knowledge base is brought up to date with the actual accepted architecture, capabilities, educational policies, engineering lessons, outstanding work and environment state. This is part of normal version closure, not an extra process (owner, 1 Dec; ACTIVE-GOVERNANCE §4).
 

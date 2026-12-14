@@ -13,7 +13,7 @@
   - PINTAR Support's direction (ruling 90b).
 - **Proposals and open decisions inside it stay proposals and open decisions** until the owner explicitly approves them.
 - **The sequence:** `docs/roadmap/MASTER-SEQUENCE-4.1-TO-5.0.md` (ruling 71) orders the work and points to the same roadmap. It authorises no implementation.
-- **Proposed, not approved: Revision 3.4** (`docs/roadmap/PINTAR-ROADMAP-REV3.4-PROPOSED.md`) and the direction documents (`docs/roadmap/direction/`: continuity, Karya 5.0–6.0, Report Studio 4.5–6.0). **Their presence on main records the proposal; it is not approval** (owner, 7 Dec). Revision 3.3 governs until the owner approves 3.4. Partner and pricing details are withheld from the public versions (owner, 5 Dec).
+- **Proposed, not approved: Revision 3.4** (`docs/roadmap/PINTAR-ROADMAP-REV3.4-PROPOSED.md`) and the direction documents (`docs/roadmap/direction/`: continuity, Karya 5.0–6.0, Report Studio 4.5–6.0). **At main `407c5eed` these files are not on main** (they are on the consolidation branch, in PR #56 or later; TO VERIFY: Bob). The sentence below about their presence on main applies once they are. **Their presence on main records the proposal; it is not approval** (owner, 7 Dec). Revision 3.3 governs until the owner approves 3.4. Partner and pricing details are withheld from the public versions (owner, 5 Dec).
 - **Historical:** the 11 Nov roadmap (`PINTAR-ROADMAP.md`, on `claude/roadmap-45-50`) is kept as evidence of the earlier direction.
 - The record of this decision is ACTIVE-GOVERNANCE §6.
 

@@ -46,7 +46,7 @@ A summary for orientation. **ACTIVE-GOVERNANCE §1 and §2 govern;** read them b
 
 - **Knowledge-base currency closes every milestone** (ACTIVE-GOVERNANCE §2 and §4). Decisions are recorded with their rationale when made; approved, proposed and historical items stay labelled and distinct.
 - **Sessions are renewed at each completed batch,** with role packs in `docs/coordination/handover/` and the three-point continuity check. A handover transfers responsibility; it does not reproduce conversation history.
-- **No session retires before knowledge reconciliation** (`handover/RECONCILIATION.md`).
+- **No session retires before knowledge reconciliation** (`handover/RECONCILIATION.md`, not yet on main at `407c5eed`; TO VERIFY: Bob).
 - **Acceptance belongs to the exact version released.**
 - **Restricted material is never published by completing the public knowledge base.**
 

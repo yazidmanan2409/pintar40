@@ -22,7 +22,7 @@
 - **Open owner decisions on that plan (provisional positions, not approvals):** W1 converts all 297 template-fill points; F1–F4 randomisation proofs (owner, 13 Dec: missing proofs, no migration in 4.1) as one test-only commit; least privilege for learner evidence (`presented_items`, `responses`) for heads of department and the platform administrator; verification-efficiency method; route ownership by journey (L-31 explicit).
 - **Awaiting the owner's merge:** PR #57, the one-line CLAUDE.md clarification (open at last record; TO VERIFY: Bob).
 - **Then:** Audit 79 Part II; rationalisation (see [I-roadmap](I-roadmap.md)); then 4.5.
-- **Pace:** normal pace restored 8 Dec; the day-close rule (save sessions, do not renew) applies when the owner calls it.
+- **Pace:** economical from 14 Dec 12:00Z through the night (owner); the day-close rule (save sessions, do not renew) applies when the owner calls it.
 
 ## 3 · The team and how work moves
 
