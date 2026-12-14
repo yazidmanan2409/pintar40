@@ -3655,3 +3655,9 @@ Order: AR-E's existing closure gates first.
   - It is one-off sweep code: the extractor and the hunk listing. It stays as evidence on the W1 records branch, with its outputs (site table, sinks, hunk listing) committed under docs/post-4.1/w1/.
   - The lasting guards that merge are R1–R6 and the lookup check.
   - Reason: no unmaintained code on main. The evidence stays reproducible from the records branch at its sha.
+- **14 Dec 14:41Z — W1 progress (ar79/w1-fill 86a75f4d):**
+  - Done: the helper src/lib/isi.ts with W1-I01..I03 and plants.
+  - galat-kontrak.ts converted alone and first. All 198 refusal banners are equal before and after (W1-G01/G02, plant caught).
+  - 226 of 274 sites converted by codemod. L1 shows 0 unapproved differences; the 6 approved ones are listed.
+  - **Finding:** step 0's extractor missed fillers built from template tokens. There are nine hand-rolled fillers in 8 files, with 58 calls; the design had said three. All are retired into the one helper within W1's objective. The extractor and site table are regenerated, and the R5 shape covers them.
+  - Remaining: 48 hand sites and 23 other uses, each shown to Sharon; then R1–R6 with plants, G2a, the hunk run, L3, the targeted render tests and the full preflight. G2b stays a separate commit.
