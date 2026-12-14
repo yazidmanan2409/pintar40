@@ -3806,3 +3806,4 @@ Order: AR-E's existing closure gates first.
     - F1-B05: all 36 refusal codes, in ID and EN, equal a digest taken before the change; 2 plants.
     - The sentence builder is unified as kalimatKode.
   - **PR-28 goes as its own docs-only PR** (ar79/f1-register 0f92a257), because CLAUDE.md keeps governance documents in docs-only PRs. It names hashtextextended, notes that PostgreSQL does not guarantee it across major versions, and records 17.6. It merges after F1.
+- **14 Dec 20:42Z — PR #83 (PR-28 register row, docs only, 0f92a257): Sharon has no objection.** It merges after F1, because it names RAND-GOLD, which lands with F1. The F1 tree has moved to ff6495fc, and its S2 is running there. The F1 PR opens when S2 concludes.
