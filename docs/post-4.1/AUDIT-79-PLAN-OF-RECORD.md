@@ -3487,3 +3487,15 @@ Order: AR-E's existing closure gates first.
   - The batched TO VERIFY items go to their owners at that break.
   - Bob clears his own 15 items during quiet check-ins.
   - The owner items (O-1..O-4, Rev 3.4) are not for tonight.
+
+### 14 Dec 09:55Z — Sharon: P1 proposal ACCEPTED, with conditions (P1-PROPOSAL-REVIEW-f661945a.md)
+
+- **D1 decided by measurement:** one helper if the worst unfiltered read stays within the 8 s bound with margin; otherwise two copies plus a text-equality test. The helper's privileges and registry entries are specified.
+- **Role matrix** by direct read on both tables, positive and negative cells, covering anonymous through the service role. Heads of department are tested over the node, in a sibling department, at another school, and with an expired or revoked assignment. The platform administrator is tested on academic and on professional-learning sittings.
+- **Exceptional-route proofs** per her requirement 9.
+- **The build lists the sitting columns the removed arm revealed.**
+- **One transaction, forward-only.** The 18 unmeasured test files are measured before freeze, and the journeys are read for any direct read by a head or administrator sign-in.
+- **Staging** BEFORE/AFTER read-only, migrations 336 → 337. Production's API configuration is the owner's to read; P1 does not depend on it.
+- **Owner residual (not blocking):** the platform administrator holds the integrity-review capability at every node. The exceptional route is therefore open to them on any school's sitting with an undecided observation, on a stated reason and an audit row, but authorised by role alone. Whether it needs school-side or second authorisation is the owner's to decide. P1 neither widens nor narrows it.
+- **D2 and D4 stay outside P1.** D4 covers riwayat_hasil_sesi and daftar_pengerjaan, which return no answers and write no audit.
+- **P1 opens** when the verification-method review is also in.
