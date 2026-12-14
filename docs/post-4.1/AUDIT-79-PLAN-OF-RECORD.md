@@ -3837,3 +3837,7 @@ Order: AR-E's existing closure gates first.
   - The KB PR opens after F1 (#84) and #83 merge, so it doesn't make F1 stale under the strict up-to-date rule.
 - **14 Dec 21:58Z — Sharon, F1 #84 whole-diff review: CONTENT MET** (reviews/sharon F1-REVIEW-ff6495fc.md).
   - FINAL waits only for conclusions: ci 49399055752, journeys 49399755099 (RELEASE_SHA ff6495fc), Z-UX's walk, and Daisy's line (given at 21:52Z).
+- **14 Dec 22:01Z — KB edits made** (claude/kb-update-14dec-kb 85771d6a, KB only).
+  - Sharon's list is done exactly, plus two removals that keep the aggregation from being re-created in GAPS, and a stale cross-reference fixed. Sharon is asked to glance at those two hunks.
+  - **Bob:** the product role words in the open-decision lines stay. They name a product decision, not today's database access.
+  - The PR opens after F1 and #83 merge.
