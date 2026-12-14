@@ -10,7 +10,7 @@
  *           each caught by the same cases
  */
 import { Checks, type SelfTest } from "./lib";
-import { isi, isiSambung, adaCelah, tanpaCelah, pecahDiCelah, tanpaCentang } from "../src/lib/isi";
+import { isi, isiSambung, adaCelah, tanpaCelah, pecahDiCelah, tanpaCentang, pecahLabel } from "../src/lib/isi";
 
 type Isi = (k: string, n: Record<string, string | number | null | undefined>) => string;
 
@@ -65,7 +65,9 @@ export const w1IsiTests: SelfTest[] = [
       const pc = pecahDiCelah("Pada: {kursus}. Selesai.", "kursus");
       c.expect(pc !== null && pc.sebelum === "Pada: " && pc.sesudah === ". Selesai." && pecahDiCelah("tanpa", "kursus") === null, "pecahDiCelah cuts at the first gap of that name, null when there is none");
       c.expect(tanpaCentang("✓  Disimpan.") === "Disimpan." && tanpaCentang("Disimpan ✓") === "Disimpan ✓", "tanpaCentang takes only a leading tick");
-      return c.verdict("isiSambung, adaCelah, tanpaCelah, pecahDiCelah and tanpaCentang");
+      const pl = pecahLabel("Cepat: nilai langsung: tanpa jeda");
+      c.expect(pl.depan === "Cepat" && pl.sisa === "nilai langsung: tanpa jeda" && pecahLabel("Cepat").sisa === null, "pecahLabel cuts at the first colon and space only");
+      return c.verdict("isiSambung, adaCelah, tanpaCelah, pecahDiCelah, tanpaCentang and pecahLabel");
     },
   },
   {

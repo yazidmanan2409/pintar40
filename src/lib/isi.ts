@@ -73,3 +73,9 @@ export function pecahDiCelah(kalimat: string, kunci: string): { sebelum: string;
 export function tanpaCentang(kalimat: string): string {
   return kalimat.replace(/^✓\s*/, "");
 }
+
+/** A sentence written «Label: description», cut at its first colon and space; `sisa` is null when it has no description. */
+export function pecahLabel(kalimat: string): { depan: string; sisa: string | null } {
+  const i = kalimat.indexOf(": ");
+  return i < 0 ? { depan: kalimat, sisa: null } : { depan: kalimat.slice(0, i), sisa: kalimat.slice(i + 2) };
+}

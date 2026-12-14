@@ -9443,6 +9443,16 @@
       "id": "W1-G02",
       "runner": "static",
       "proves": "AR-79 W1 step 8, selftest/w1-galat-kontrak.test.ts executes src/lib/galat-kontrak.ts: the digest sees one changed character in one code's sentence and only that code's; a code the contract does not know gives no code sentence."
+    },
+    {
+      "id": "W1-R01",
+      "runner": "static",
+      "proves": "AR-79 W1 G1 (Sharon's call-site review, conditions 1 and 6; P-151-1), red first on the base tree, selftest/arc-isi.test.ts reads every source file of src/ by AST: no sentence of the copy table is filled, cut or tested for a gap anywhere but src/lib/isi.ts (R1 replace with a gap, R2 split, indexOf, includes, match, RegExp with a gap, R3 a gap in a string literal, R4 replace, split or indexOf on a copy-lookup value, R5 a gap built in a template, R6 a run-time pattern, call, apply, bind, element access, an alias or a destructured replace)."
+    },
+    {
+      "id": "W1-R02",
+      "runner": "static",
+      "proves": "AR-79 W1 G1, selftest/arc-isi.test.ts executes the rules on scratch source, one plant per rule, each caught by its own rule; the helper and the table are the only allowed files; ordinary code passes."
     }
   ]
 }
