@@ -55,7 +55,7 @@ Learner chrome and screens only: `/belajar` (list), `/belajar/[tugas]` (map, les
 | K1-0 | words first: Daisy's KATA, the SD rows in `stageTable` (text only, not yet reachable) | `src/lib/hle.ts` | the guard test (no SD row on an official key; no «Anda» in an SD row) plant-red; both locales present |
 | K1-1 | the reader: learner's Tingkat → stage (A or B per the ruling) | one new `src/lib/` file; (A: migration + RPC, Sharon first) | unit test of the mapping (table of names incl. «Kelas A», «Tingkat 5», two placements disagreeing → null); red before the reader exists |
 | K1-2 | pass the stage at the learner pages' `t()` calls and to `varianBelajar` | `src/app/belajar/**`, `tur` call site | render test: an SD learner's page has no «Anda» and carries «kamu»; a neutral learner's page is byte-identical to main; one register per page |
-| K1-3 | EN unchanged assertion; the 4 existing SD keys re-pointed | `selftest/*` | the EN output of every touched page equals main's |
+| K1-3 | EN unchanged assertion; the existing SD rows (4 after the §2 removal) re-pointed | `selftest/*` | the EN output of every touched page equals main's |
 
 ## 7 · Overlap with H1 (Bob's rule: never two PRs touching one file)
 
