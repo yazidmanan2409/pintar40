@@ -3481,3 +3481,9 @@ Order: AR-E's existing closure gates first.
 - **Randomisation ids (Second Eye):** ar79/fgh-prep head 3b41b281 adds RAND-POS and RAND-SEED as new ids, three planted faults each. They ride F1 with the other proofs.
 - **Question-frequency count (owner):** E7b's count stays as it is for 4.1. It is how many completed or scored sittings presented each question, without identifying learners. Open sittings are not included, because including them would change what the figure means. P1 proceeds independently.
 - **Carried into Sharon's review (owner):** RAND-SEED must cover all learner and staff roles. Confirm whether the platform administrator is covered, or record an explicitly authorised exception.
+- **Knowledge base:** Pete judges claude/kb-update-14dec-kb ready for a PR at head 3d9555e6, from main 407c5eed. Bob checked it: 24 files, all under docs/knowledge-base/, and no ids, costs or credentials.
+  - Pete stops new work.
+  - The PR waits for a natural break, after P1 merges and Sharon's three reviews are in. It is docs-only, and Sharon's confidentiality review comes first.
+  - The batched TO VERIFY items go to their owners at that break.
+  - Bob clears his own 15 items during quiet check-ins.
+  - The owner items (O-1..O-4, Rev 3.4) are not for tonight.
