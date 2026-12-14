@@ -3422,3 +3422,21 @@ Order: AR-E's existing closure gates first.
   - documents only under docs/knowledge-base/, on claude/kb-update-14dec, branched from claude/kb-consolidation-7dec with main merged in; no PR without Bob's go;
   - it must not compete with F/G/H: no review requests to Sharon, Second Eye, Daisy or Z-UX during F/G/H planning; accuracy checks are marked TO VERIFY and batched between units.
 - **Scope:** HANDOVER current to main 407c5eed; I-roadmap (4.1 remaining, post-4.1 items; Revision 3.3 unchanged); J-lessons (14 Dec); H-experience; a gap list.
+
+### 14 Dec ~09:25Z — Owner's knowledge-base brief
+
+- **Purpose:** make PINTAR understandable and operable without the people, AI sessions or providers that built it. «PINTAR's knowledge belongs to PINTAR.»
+- **Pete owns the knowledge base** as an independent editorial workstream: read, reconcile, organise and explain existing material; a plain-language opening for a newcomer; one home per subject, linking to authoritative detail; coherent from the beginning and usable as a reference.
+- **Seven areas:**
+  1. purpose and philosophy;
+  2. product and human journeys, including the design grammar across digital and paper;
+  3. architecture, security and integrity;
+  4. developing and verifying;
+  5. operating and recovering, separating demonstrated from unverified procedures;
+  6. governance and direction;
+  7. current state and engineering history.
+- **Reasoning is preserved:** what was decided, why, the alternatives rejected, the driving constraint, and links from rules to their origin.
+- **Independence:** unverifiable claims are marked with the evidence needed, and work continues. Bob arranges specialist checks at natural breaks. Knowledge-base work is never a condition for closing a development unit.
+- **Deliverable:** a clean branch off main with knowledge-base changes only, and one short gap list.
+- **Acceptance (later):** a cold-takeover exercise.
+- **Pete reports to this coordination line** (owner, 09:20Z).
