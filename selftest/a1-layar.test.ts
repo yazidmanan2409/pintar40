@@ -853,6 +853,14 @@ rollback;
             `an empty reason: ${xa.r.status}; the sentence by the reason (announced, the field marked and described by it) with the times kept is not drawn`);
           const xb = await kirimJadwal({ mulai: mulaiLampau, sampai: `${hari(9)}T15:45`, alasan: "zq7x" });
           c.expect(xb.r.status === 200 && teks(xb.h).includes("Tuliskan alasannya, 10 sampai 300 karakter.") && /<textarea[^>]*>zq7x<\/textarea>/.test(xb.h), "a reason that is too short: the sentence, or the typed reason, is not drawn");
+          // noValidate hands the server what the browser used to stop: every required field empty and a length-limited field over its limit, posted without script,
+          // is the form's refusal (a 200 with a line), never a 500 and never a half-saved act
+          const xm = await kirimJadwal({ mulai: "", sampai: `${hari(9)}T15:45`, alasan: ALASAN });
+          c.expect(xm.r.status === 200 && /role="alert"/.test(xm.h) && teks(xm.h).includes(tutup) && /<textarea[^>]*>[^<]*<\/textarea>/.test(xm.h), `an empty opening: ${xm.r.status}; the form's refusal is not drawn`);
+          const xl = await kirimJadwal({ mulai: mulaiLampau, sampai: `${hari(9)}T15:45`, alasan: "x".repeat(301) });
+          c.expect(xl.r.status === 200 && teks(xl.h).includes("Tuliskan alasannya, 10 sampai 300 karakter."), `a reason over 300 characters: ${xl.r.status}; the form's refusal is not drawn`);
+          const xk = await kirimJadwal({ mulai: "", sampai: "", alasan: "" });
+          c.expect(xk.r.status === 200 && /role="alert"/.test(xk.h), `every field empty: ${xk.r.status}; the form's refusal is not drawn`);
           c.expect(psql(`select count(*) from public.audit_log l where l.action = 'learning_assignment.window_changed' and l.target_id = ${lit(d.la)}`) === "0", "a refused change was written to the audit log");
           // 07.30 and 15.45 WITA are 23.30 and 07.45 UTC: stored as those instants, to the minute, on the lesson and both assessments
           const rj = await guru.kirim(`/mengajar/${d.kelas}`, { form: formDengan(hj, `data-jadwal="${d.la}"`, { mulai: `${hari(-2)}T07:30`, sampai: `${hari(9)}T15:45`, alasan: ALASAN }) as Record<string, string> });

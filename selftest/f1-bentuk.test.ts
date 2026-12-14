@@ -170,9 +170,13 @@ export const f1BentukTests: SelfTest[] = [
       c.expect(JSON.stringify(Object.keys(a.nilai).sort()) === '["alasan","mulai"]' && a.nilai.alasan === "abc" && a.nilai.mulai === "2026-12-14T08:00", `only the named fields are given back: ${JSON.stringify(a.nilai)}`);
       const b = tolakBentuk(a, fd, ["mulai", "alasan"], "SITTING_REASON_REQUIRED", "alasan");
       c.expect(b.nomor === 2, "the same refusal twice is a new result (number 2), so its line is drawn and announced again");
-      let ditolak = "";
-      try { tolakBentuk(null, fd, ["password"], "X", null); } catch (e) { ditolak = String((e as Error).message); }
-      c.expect(/never returns/.test(ditolak), "a field named like a secret was given back");
+      // every kind of secret field: a password, a PIN, a one-time code, a recovery code, a token, a card's secret: each throws, none is given back
+      for (const nama of ["password", "kata_sandi", "pin", "pin_baru", "token", "otp", "kode_sekali_pakai", "recovery_code", "kode_pulih", "kartu", "card_secret", "kata_rahasia"]) {
+        let ditolak = "";
+        try { tolakBentuk(null, fd, [nama], "X", null); } catch (e) { ditolak = String((e as Error).message); }
+        c.expect(/never returns/.test(ditolak), `a field named «${nama}» was given back`);
+      }
+      for (const nama of ["mulai", "sampai", "alasan", "spinner", "pinggir"]) c.expect(tolakBentuk(null, fd, [nama], "X", null).nilai[nama] !== undefined, `a field named «${nama}» is not a secret and must be given back`);
       const kosong = tolakBentuk(null, new FormData(), ["alasan"], "X", null);
       c.expect(kosong.nilai.alasan === "" && kosong.bidang === null, "a missing field is given back as empty, and a refusal about no field names none");
       c.expect(idBidang("jadwal", "alasan") === "jadwal-alasan" && idGalat("jadwal", "alasan") === "jadwal-alasan-galat" && idGalat("jadwal", null) === "jadwal-galat", "the ids the line, the field and the focus share do not agree");

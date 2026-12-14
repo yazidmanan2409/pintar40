@@ -11,7 +11,7 @@
 export type HasilBentuk = { kode: string; bidang: string | null; nilai: Record<string, string>; nomor: number } | null;
 
 /** A field that holds a secret is never sent back to a form, whatever it is called here. */
-const RAHASIA = /pass|sandi|pin\b|secret|rahasia|token|otp/i;
+const RAHASIA = /pass|sandi|(^|[_-])pin($|[_-])|secret|rahasia|token|otp|recovery|pulih|kartu|kode_?sekali|one_?time/i;
 
 /** The refusal for a form: the typed values of the NAMED fields only (never a secret), and the next number. */
 export function tolakBentuk(prev: HasilBentuk, fd: FormData, nama: readonly string[], kode: string, bidang: string | null): NonNullable<HasilBentuk> {
