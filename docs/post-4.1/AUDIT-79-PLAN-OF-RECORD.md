@@ -3463,3 +3463,15 @@ Order: AR-E's existing closure gates first.
 - **Order:** P1 → W1 → F1 → H1 → K1 → M1 → S1 → S2a → S2b → S3a → S3b → S4. No unit opens before Sharon's review for that unit. Production remains the owner's.
 - **Knowledge base:** Pete continues independently. The operating procedures stay marked as proposals until verified and authorised.
 - **Sequencing (owner, 14 Dec):** Sharon's verification-method review gates every unit. P1 opens only when both its own privacy review and the verification review are in. W1 additionally needs the call-site review. The knowledge base continues independently.
+
+## 14 Dec — Economical pace from 12:00Z (19:00 GMT+7), through the night
+
+- **Owner direction:** productive, uninterrupted progress while conserving usage, within the approved F/G/H plan. Security, functionality, verification and acceptance requirements are unchanged. Escalate only material blockers, risks or decisions that need the owner.
+- **Allocation:**
+  - **Sharon:** the three reviews, in gate order: verification method (gates every unit), then P1, then W1 call sites. Also confirm the two randomisation assertions once they are pushed.
+  - **Second Eye:** the two randomisation assertions (docs). Then the one-suite clone spike (decision 6), which is preparation only. Once Sharon's verification and P1 reviews are in: build P1 through the existing acceptance sequence. W1 preparation may run ahead; final proof and merge stay in order.
+  - **Daisy and Z-UX:** dormant until W1 opens. P1 has no words or screens.
+  - **Pete:** the knowledge base, independently. One report when he judges it ready for a PR.
+  - **Bob:** coordination; check-ins every ~3 hours instead of hourly.
+- **Communication:** one report per milestone (review delivered, head pushed, unit green), plus blockers. No progress narration. Questions go to the specialist who can answer, not to the owner.
+- **Efficiency:** no repeated analysis of settled points; no re-reads of evidence already recorded on an unchanged sha. Gates are never skipped, and verification follows the approved staged method.
