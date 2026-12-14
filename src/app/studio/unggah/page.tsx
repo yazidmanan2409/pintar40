@@ -14,6 +14,7 @@ import TombolKirim from "@/components/TombolKirim";
 import HasilDi from "@/components/HasilDi";
 import SimpanIsian from "@/components/SimpanIsian";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/studio/unggah");
 
@@ -206,7 +207,7 @@ export default async function Unggah({ searchParams }: { searchParams: Search })
                   .map((q, i) => <li key={i}>{q}</li>)}
               </ul>
               {(menimpa.get(b.id) ?? 0) > 0 ? (
-                <p className="pin-meta" data-unggah-menimpa={menimpa.get(b.id)}>{s("studio.soal.unggah_menimpa").replace("{n}", String(menimpa.get(b.id)))}</p>
+                <p className="pin-meta" data-unggah-menimpa={menimpa.get(b.id)}>{isi(s("studio.soal.unggah_menimpa"), { n: String(menimpa.get(b.id)) })}</p>
               ) : null}
               <form action={confirmMappingAction}>
                 <input type="hidden" name="batch" value={b.id} />

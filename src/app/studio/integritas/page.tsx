@@ -16,6 +16,7 @@ import Penomoran, { halamanDiminta, tautanHalaman } from "@/components/koleksi/P
 import { tampilPintarId } from "@/lib/aktivasi-kontrak";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { langkahRujukan, type Tinjauan } from "@/lib/integritas-kontrak";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/studio/integritas");
 
@@ -194,7 +195,10 @@ export default async function Integritas({ searchParams }: { searchParams: Searc
                       <p className="pin-ket">{enumLabel("integritas", g.category, locale)} · {when(g.observed_at, locale, zonaDari(g.institution_id))}</p>
                       <p><span className="pin-pill pin-neutral">{s(`studio.integritas.${g.decision}` as never)}</span></p>
                       <p className="pin-meta">
-                        {s("studio.integritas.oleh").replace("{nama}", g.reviewer_name ?? "—").replace("{waktu}", when(g.reviewed_at, locale, zonaDari(g.institution_id)))}
+                        {isi(s("studio.integritas.oleh"), {
+                          nama: g.reviewer_name ?? "—",
+                          waktu: when(g.reviewed_at, locale, zonaDari(g.institution_id)),
+                        })}
                       </p>
                       {g.note ? <p className="pin-meta">{s("studio.integritas.catatan_tercatat")} {g.note}</p> : null}
                       {g.case_id ? <Rujukan g={g} s={s} locale={locale} zona={zonaDari(g.institution_id)} /> : null}
@@ -232,7 +236,7 @@ function Rujukan({ g, s, locale, zona }: { g: Tinjauan; s: ReturnType<typeof kat
       {g.case_state === "DECIDED" && g.case_outcome ? (
         <>
           <p data-hasil-rujukan={g.case_outcome}>
-            {s("studio.integritas.rujukan.hasil").replace("{hasil}", s(`studio.integritas.rujukan.hasil.${g.case_outcome}` as never))}
+            {isi(s("studio.integritas.rujukan.hasil"), { hasil: s(`studio.integritas.rujukan.hasil.${g.case_outcome}` as never) })}
             {g.case_decided_at ? ` · ${when(g.case_decided_at, locale, zona)}` : ""}
           </p>
           {g.case_note ? <p className="pin-meta">{s("studio.integritas.rujukan.catatan")} {g.case_note}</p> : null}
