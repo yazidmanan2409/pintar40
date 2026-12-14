@@ -3864,3 +3864,6 @@ Order: AR-E's existing closure gates first.
   - There is no migration, so there is no S8. Main's ci on 81eaafd8 is to be read and sent to Sharon for closure.
   - F/G/H stands at 3 of 12 done. Next unit: H1.
 - **PR #83 (PR-28) updated to main** with a plain merge, head caa9798b. It merges after its CI. Then Pete's KB PR opens in that gap.
+- **14 Dec 23:18Z — PR #83 (PR-28) merged,** pinned to caa9798b. CI was 19/19 on F1's main plus the register row. Merge commit 5576e3e6.
+  - Pete is told to refresh the KB branch to main and open the KB PR in this gap. It is not an F/G/H dependency.
+  - Main's ci 49410322162 on F1's merge 81eaafd8 is still running, for Sharon's closure line.
