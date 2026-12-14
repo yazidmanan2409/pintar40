@@ -3526,3 +3526,8 @@ Order: AR-E's existing closure gates first.
   8. galat-kontrak.ts is converted and checked alone and first.
   9. FINAL per her evidence rules, with G1 and G2b in separate commits.
 - **All three of Sharon's gates are now in.** P1 is open. W1 follows P1's merge, in order. W1 preparation may run ahead.
+- **14 Dec 10:02Z — Sharon CONFIRMED RAND-POS and RAND-SEED** (RAND-POS-SEED-REVIEW-3b41b281.md).
+  - The platform administrator is among RAND-SEED's eight identities, so no exception is needed.
+  - The service role and the database owner read the seed by design. This is recorded as a stated boundary, not an exception.
+  - Additions: two professional-learning identities; real claims per identity; 42501 asserted with the value absent from the message; P-SEED-4, a catalog rule and plant for functions that serialise the whole sitting row.
+  - All four of Sharon's reviews are delivered.
