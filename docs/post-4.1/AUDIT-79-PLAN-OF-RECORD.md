@@ -3499,3 +3499,16 @@ Order: AR-E's existing closure gates first.
 - **Owner residual (not blocking):** the platform administrator holds the integrity-review capability at every node. The exceptional route is therefore open to them on any school's sitting with an undecided observation, on a stated reason and an audit row, but authorised by role alone. Whether it needs school-side or second authorisation is the owner's to decide. P1 neither widens nor narrows it.
 - **D2 and D4 stay outside P1.** D4 covers riwayat_hasil_sesi and daftar_pengerjaan, which return no answers and write no audit.
 - **P1 opens** when the verification-method review is also in.
+
+### 14 Dec 09:57Z — Sharon: verification method ACCEPTED with six additions (VERIFICATION-METHOD-REVIEW-f661945a.md); P1 opens
+
+- Her additions:
+  1. The role × object matrix and the exceptional-access checks are required S1 content for any unit that changes a grant, policy, definer read or sign-in rule.
+  2. S0 carries a canary on every run. Dynamic names and string-built SQL count as touched.
+  3. Security-evidence closure is transitive to a fixpoint.
+  4. What a database clone does not carry (per-role and cluster settings, roles) runs on the primary. Clone results count only after the two-order check passes on that tree.
+  5. The static function check imports D2R-H18's lists rather than copying them, and D2R-H18 stays the gate. Local profiles hold synthetic values only. Anything under scripts/guard or .github/workflows is hers to review.
+  6. «Never carries» covers CI and journeys conclusions, staging reads, and results not read from their last line with the time.
+- **«Two full runs» CONFIRMED** as S2 local full plus S3 CI full, on the same frozen commit, with the tree hash quoted. A test that differs between the two runs is a defect, never a re-run. The journeys run is its own gate. Any commit after review means both runs again.
+- **RAND-POS and RAND-SEED** confirmed in principle.
+- **P1 is now open.** Both gates are in. Second Eye builds it under the acceptance sequence and Sharon's P1 conditions. W1 still waits for the call-site review, which is next.
