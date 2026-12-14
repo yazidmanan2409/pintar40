@@ -3794,3 +3794,8 @@ Order: AR-E's existing closure gates first.
 - **14 Dec 19:58Z — Sharon on the F1 proofs (5c1f2a7b): accepted, with the golden vector verified independently.** She reimplemented hash_bytes_extended in Python and reproduced all seven literals and the order B,D,A,C,E.
   - **One test-only addition before FINAL:** RAND-GOLD gets a behavioural link from stored presented_items order and the drawn set to seeded_index ranks, with a plant changing each salt literal in assemble_session.
   - **Bob's register line:** a new row, PR-28, in PRODUCTION-READINESS-REGISTER. Before a PostgreSQL major upgrade, or a restore on another architecture, RAND-GOLD runs on the target, and any difference stops the change. It rides the F1 PR as its own docs commit.
+- **14 Dec 20:04Z — F1 built** (ar79/f1-proofs 6cf6d993).
+  - **Proofs, with Sharon's additions:** RAND-GOLD reads the salts by assembling a sitting again; RAND-SEED adds the platform administrator reading a professional-learning sitting.
+  - **Form foundation:** src/lib/bentuk.ts, useBentuk and GarisBidang, applied to UbahJadwal. 8 src files, +127 −17, with no new words and no migration.
+  - **Tests:** A1-A01 without script, with 3 plants; F1-B01..B03 with 13 plants; a keyboard walk in a real browser, in ID and EN at three widths, 6 PASS with plants red. The local static gate is clean.
+  - **Not yet the final tree.** Missing: evidence for Sharon's six security conditions (no secret echoed, no-store, the exclusion class untouched, refusal text equal before and after) and the PR-28 register row. The 19:59Z S2 will not count. Second Eye is told.
