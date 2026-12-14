@@ -3620,3 +3620,19 @@ Order: AR-E's existing closure gates first.
 - **W1 opens** after P1's merge, per the approved order.
 - **14 Dec 14:09Z — P1 local T-md5 matches:** 149d60d7 on both policies, on a local synthetic stack reset from 8598a1e5. This equals staging. Awaiting Sharon's S8 close.
 - **W1 step 0 started:** Second Eye, branch ar79/w1-fill from 8598a1e5.
+
+### 14 Dec 14:20Z — W1 step 0 done (ar79/w1-fill 47986baf, W1-STEP0-DECISIONS.md)
+
+- **Count, final, from the committed AST extractor:** 301 lines in 70 files resolve to **274 fill sites**, plus **23 other uses**: 297 rows. 222 are converted by codemod and 52 by hand. 0 matching lines are without a site.
+  - Superseded: «275» counted a regular expression in lib/kenaikan.ts:89 as a site. «25 uses» double-counted two ternary tokens.
+  - Sharon's 46 equals the non-literal-key sites. 52 = 46 + the 6 L2 mismatches.
+- **Done:**
+  - sink column (167 JSX text, 10 attribute, 1 plain text by path, 96 string sinks to trace at build);
+  - non-site hunk script, with a plant;
+  - hand-site decisions;
+  - the null-value policy: 0 of 391 fills can be null or undefined; at run time an empty value fills as empty;
+  - R6 chosen over a branded type, with the reason recorded;
+  - G2a as a pinned positive list of 532 of 537 files.
+- **Needs Daisy:** konfigurasi:1612 is proposed to become one token {jam_zona} in one key (ID and EN), with an alternative given.
+- **Discipline note (Second Eye's own report):** his plant run used --no-verify on a local throw-away branch, never pushed and since deleted. No hook is bypassed anywhere, including locally; this is restated to the team.
+- **Next:** galat-kontrak.ts alone and first, then the G1 helper with injection tests. Sharon reviews the decisions record.
