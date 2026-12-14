@@ -123,7 +123,7 @@ Rules that stay as they are (CI-enforced from AR-C): the three outcomes never sh
 
 The unit that builds these adds the `HleEvent` entries for `.satu`; the page picks the form by the count (the same mechanism the report keys use). `studio.kunci.dampak.bila` is a list of four counts after a colon («{a} results change · …»); it reads correctly at 1 only as a noun-less list, so it keeps its form and is checked on the screen.
 
-## 5 · What is on `main` today (29 keys from the six AR-G rules, plus the families above)
+## 5 · What is on `main` today (29 keys from the seven AR-G rules, plus the families above)
 
 Same table as `ARG-KATA-PERSIAPAN.md` (2 Dec), re-counted on `main` `407c5eed`: **29 hits, unchanged**. The replacements there stand. In short: `kartu PINTAR` → `Kartu PINTAR` (`lupa.pin.lede`, `idpage.lede`) · `Peserta` → `Murid` / `Students` on leaders' pages (`metrik.peserta.label`, `metrik.peserta_institusi.label`, `laporan.komposisi.tertahan_judul`) · `percobaan` → `kesempatan` (`studio.definisi.unit.percobaan`, `studio.definisi.f.percobaan`) · EN `learner` → `student` (11 keys) · `surel` → `email` (`orang.email.ok.aktif`) · EN `academic year` → `school year` (9 keys) · `Demonstrasi` → `Peragaan publik` (`mengajar.instrumen.PUBLIC_DEMO`).
 
