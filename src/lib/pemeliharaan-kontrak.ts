@@ -64,8 +64,8 @@ export function kodeAlasan(v: unknown): KodeAlasan | null {
  *  (LAINNYA's, or an old row's); null when the window gives none (an emergency). `s` is the caller's copy reader. */
 export function barisAlasan(j: Pick<JendelaSaya, "alasanKode" | "alasan">, s: (k: "pemeliharaan.alasan.baris" | `pemeliharaan.alasan.${KodeAlasan}`) => string): string | null {
   const k = kunciAlasan(j.alasanKode ?? null);
-  const isi = k ? s(k) : j.alasan ?? null;
-  return isi ? s("pemeliharaan.alasan.baris").replace("{alasan}", isi) : null;
+  const teksAlasan = k ? s(k) : j.alasan ?? null;
+  return teksAlasan ? s("pemeliharaan.alasan.baris").replace("{alasan}", teksAlasan) : null;
 }
 /** The copy key of a coded reason, or null for free text (an old row's, or LAINNYA's own words). */
 export function kunciAlasan(kode: KodeAlasan | null | undefined): `pemeliharaan.alasan.${KodeAlasan}` | null {

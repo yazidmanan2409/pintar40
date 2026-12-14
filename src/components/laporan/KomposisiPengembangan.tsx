@@ -19,9 +19,9 @@ const urutNama = (a: { nama: string }, b: { nama: string }) => a.nama.localeComp
 export type BarisPaket = { orang: PesertaCatatan; paket: PaketPeserta };
 
 /** The record as one group per package (by its title), its participants alphabetical; who has none listed apart. */
-export function susunCatatan(isi: CatatanPengembangan): { paket: Array<{ judul: string; baris: BarisPaket[] }>; tanpaPaket: PesertaCatatan[] } {
+export function susunCatatan(catatan: CatatanPengembangan): { paket: Array<{ judul: string; baris: BarisPaket[] }>; tanpaPaket: PesertaCatatan[] } {
   const peta = new Map<string, BarisPaket[]>();
-  for (const orang of [...isi.peserta].sort(urutNama)) {
+  for (const orang of [...catatan.peserta].sort(urutNama)) {
     for (const paket of orang.paket) {
       const kunci = paket.judul;
       peta.set(kunci, [...(peta.get(kunci) ?? []), { orang, paket }]);
@@ -29,14 +29,14 @@ export function susunCatatan(isi: CatatanPengembangan): { paket: Array<{ judul: 
   }
   return {
     paket: [...peta.entries()].sort(([a], [b]) => a.localeCompare(b, "id")).map(([judul, baris]) => ({ judul, baris })),
-    tanpaPaket: isi.peserta.filter((o) => o.paket.length === 0).sort(urutNama),
+    tanpaPaket: catatan.peserta.filter((o) => o.paket.length === 0).sort(urutNama),
   };
 }
 
-export default function KomposisiPengembangan({ isi, locale }: { isi: CatatanPengembangan; locale: Locale }) {
+export default function KomposisiPengembangan({ isi: catatan, locale }: { isi: CatatanPengembangan; locale: Locale }) {
   const s = (k: string) => t(k as HleEvent, "staff", { locale });
-  const { paket, tanpaPaket } = susunCatatan(isi);
-  const penuh = isi.kolom === "FULL";
+  const { paket, tanpaPaket } = susunCatatan(catatan);
+  const penuh = catatan.kolom === "FULL";
   // X5-3/4 (Daisy's patch d86f61b3): a filled dot when done, a short dash when not yet, the words of a step not yet done
   // quieter; the mark and its first word never part, and a count («5 dari 5», `utuh`) is one value that never wraps
   const tanda = (selesai: boolean, teks: string, utuh = false) => {
@@ -49,7 +49,7 @@ export default function KomposisiPengembangan({ isi, locale }: { isi: CatatanPen
     );
   };
   const uji = (k: KeadaanUji) => tanda(k === "SELESAI", s(`pengembangan.status.${k}`));
-  const belumMulai = [...new Set(isi.peserta.filter((o) => o.paket.length > 0 && o.paket.every((p) => !p.mulai)).map((o) => o.nama))];
+  const belumMulai = [...new Set(catatan.peserta.filter((o) => o.paket.length > 0 && o.paket.every((p) => !p.mulai)).map((o) => o.nama))];
 
   return (
     <div className="pin-lk">

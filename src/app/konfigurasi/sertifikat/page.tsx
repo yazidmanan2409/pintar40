@@ -232,8 +232,8 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
             const tindakan = c.status === "ISSUED"
               ? <Link key="a" className="pin-tautan" href={tautanPilih(c.id)} data-cabut-sertifikat={c.id}>{s("sertifikat.kelola.cabut")}</Link>
               : <span key="a" className="pin-meta">—</span>;
-            const label = (k: HleEvent, isi: React.ReactNode, kunci: string) => (
-              <p key={kunci} className="pin-koleksi-tumpuk-baris"><span className="pin-koleksi-tumpuk-label">{s(k)}</span> {isi}</p>
+            const label = (k: HleEvent, bagian: React.ReactNode, kunci: string) => (
+              <p key={kunci} className="pin-koleksi-tumpuk-baris"><span className="pin-koleksi-tumpuk-label">{s(k)}</span> {bagian}</p>
             );
             return {
             kunci: c.id,

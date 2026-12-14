@@ -228,12 +228,12 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
   const hBerikut = huruf();
   // KESETIAAN #6: the dots stack where learners share a score (2% steps), so every learner is one visible dot
   const tumpuk = (() => {
-    const isi = new Map<number, number>();
+    const isiPerLangkah = new Map<number, number>();
     return [...(titik ?? [])].sort((a, b) => a.mastery - b.mastery).map((d) => {
       // 4% steps: wide enough that a phone keeps every dot apart; each dot is drawn at its step's centre
       const langkah = Math.round(Math.max(0, Math.min(1, d.mastery)) * 25);
-      const ke = isi.get(langkah) ?? 0;
-      isi.set(langkah, ke + 1);
+      const ke = isiPerLangkah.get(langkah) ?? 0;
+      isiPerLangkah.set(langkah, ke + 1);
       return { ...d, ke, x: langkah / 25 };
     });
   })();
