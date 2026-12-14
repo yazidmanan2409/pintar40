@@ -26,7 +26,6 @@ let checked = 0;
 for (const [file, sites] of byFile) {
   const sf = program.getSourceFile(path.join(root, file));
   if (!sf) continue;
-  const want = new Map(sites.map((s) => [s.id, s]));
   const visit = (n) => {
     if (isRep(n) && !(ts.isPropertyAccessExpression(n.parent) && REP.includes(n.parent.name.text))) {
       const line = sf.getLineAndCharacterOfPosition(n.expression.name.getStart()).line + 1;

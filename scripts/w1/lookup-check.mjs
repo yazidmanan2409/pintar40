@@ -7,7 +7,6 @@
  * The check that ships (selftest) is enforced on the PINNED list, a positive list each unit extends; the full-set findings
  * are the red-first record in the unit's evidence, not a test left red.
  */
-import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 
