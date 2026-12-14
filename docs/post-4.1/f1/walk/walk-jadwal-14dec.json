@@ -1,0 +1,116 @@
+[
+ {
+  "id": "id-1280",
+  "judul": "refusal by keyboard, id, 1280px",
+  "verdict": "PASS",
+  "catatan": [
+   "ok the form carries novalidate",
+   "ok the reason keeps `required`",
+   "ok Tab reaches the send button",
+   "ok focus is on the reason after the refusal (jadwal-alasan)",
+   "ok the reason is marked invalid and described by its line (true; jadwal-alasan-arti jadwal-alasan-galat)",
+   "ok the line is announced: «Tuliskan alasannya, 10 sampai 300 karakter.»",
+   "ok what was typed is back (reason «zq7x», opening 2026-12-15T02:58)",
+   "ok one announced line, not a summary beside it (1)",
+   "ok no horizontal scroll (1280 within 1280)",
+   "ok the focus ring is visible on the reason",
+   "ok an identical second refusal draws the line afresh and focus returns to the field (jadwal-alasan; 1 line)",
+   "ok typing in the field clears aria-invalid (null)"
+  ]
+ },
+ {
+  "id": "id-390",
+  "judul": "refusal by keyboard, id, 390px",
+  "verdict": "PASS",
+  "catatan": [
+   "ok the form carries novalidate",
+   "ok the reason keeps `required`",
+   "ok Tab reaches the send button",
+   "ok focus is on the reason after the refusal (jadwal-alasan)",
+   "ok the reason is marked invalid and described by its line (true; jadwal-alasan-arti jadwal-alasan-galat)",
+   "ok the line is announced: «Tuliskan alasannya, 10 sampai 300 karakter.»",
+   "ok what was typed is back (reason «zq7x», opening 2026-12-15T02:58)",
+   "ok one announced line, not a summary beside it (1)",
+   "ok no horizontal scroll (390 within 390)",
+   "ok the focus ring is visible on the reason",
+   "ok an identical second refusal draws the line afresh and focus returns to the field (jadwal-alasan; 1 line)",
+   "ok typing in the field clears aria-invalid (null)"
+  ]
+ },
+ {
+  "id": "id-320",
+  "judul": "refusal by keyboard, id, 320px",
+  "verdict": "PASS",
+  "catatan": [
+   "ok the form carries novalidate",
+   "ok the reason keeps `required`",
+   "ok Tab reaches the send button",
+   "ok focus is on the reason after the refusal (jadwal-alasan)",
+   "ok the reason is marked invalid and described by its line (true; jadwal-alasan-arti jadwal-alasan-galat)",
+   "ok the line is announced: «Tuliskan alasannya, 10 sampai 300 karakter.»",
+   "ok what was typed is back (reason «zq7x», opening 2026-12-15T02:58)",
+   "ok one announced line, not a summary beside it (1)",
+   "ok no horizontal scroll (320 within 320)",
+   "ok the focus ring is visible on the reason",
+   "ok an identical second refusal draws the line afresh and focus returns to the field (jadwal-alasan; 1 line)",
+   "ok typing in the field clears aria-invalid (null)"
+  ]
+ },
+ {
+  "id": "en-1280",
+  "judul": "refusal by keyboard, en, 1280px",
+  "verdict": "PASS",
+  "catatan": [
+   "ok the form carries novalidate",
+   "ok the reason keeps `required`",
+   "ok Tab reaches the send button",
+   "ok focus is on the reason after the refusal (jadwal-alasan)",
+   "ok the reason is marked invalid and described by its line (true; jadwal-alasan-arti jadwal-alasan-galat)",
+   "ok the line is announced: «Write the reason, 10 to 300 characters.»",
+   "ok what was typed is back (reason «zq7x», opening 2026-12-15T02:58)",
+   "ok one announced line, not a summary beside it (1)",
+   "ok no horizontal scroll (1280 within 1280)",
+   "ok the focus ring is visible on the reason",
+   "ok an identical second refusal draws the line afresh and focus returns to the field (jadwal-alasan; 1 line)",
+   "ok typing in the field clears aria-invalid (null)"
+  ]
+ },
+ {
+  "id": "en-390",
+  "judul": "refusal by keyboard, en, 390px",
+  "verdict": "PASS",
+  "catatan": [
+   "ok the form carries novalidate",
+   "ok the reason keeps `required`",
+   "ok Tab reaches the send button",
+   "ok focus is on the reason after the refusal (jadwal-alasan)",
+   "ok the reason is marked invalid and described by its line (true; jadwal-alasan-arti jadwal-alasan-galat)",
+   "ok the line is announced: «Write the reason, 10 to 300 characters.»",
+   "ok what was typed is back (reason «zq7x», opening 2026-12-15T02:58)",
+   "ok one announced line, not a summary beside it (1)",
+   "ok no horizontal scroll (390 within 390)",
+   "ok the focus ring is visible on the reason",
+   "ok an identical second refusal draws the line afresh and focus returns to the field (jadwal-alasan; 1 line)",
+   "ok typing in the field clears aria-invalid (null)"
+  ]
+ },
+ {
+  "id": "en-320",
+  "judul": "refusal by keyboard, en, 320px",
+  "verdict": "PASS",
+  "catatan": [
+   "ok the form carries novalidate",
+   "ok the reason keeps `required`",
+   "ok Tab reaches the send button",
+   "ok focus is on the reason after the refusal (jadwal-alasan)",
+   "ok the reason is marked invalid and described by its line (true; jadwal-alasan-arti jadwal-alasan-galat)",
+   "ok the line is announced: «Write the reason, 10 to 300 characters.»",
+   "ok what was typed is back (reason «zq7x», opening 2026-12-15T02:58)",
+   "ok one announced line, not a summary beside it (1)",
+   "ok no horizontal scroll (320 within 320)",
+   "ok the focus ring is visible on the reason",
+   "ok an identical second refusal draws the line afresh and focus returns to the field (jadwal-alasan; 1 line)",
+   "ok typing in the field clears aria-invalid (null)"
+  ]
+ }
+]
