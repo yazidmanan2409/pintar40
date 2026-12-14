@@ -14,8 +14,8 @@
  *
  * The check is enforced on every file EXCEPT the files that fail today. That list is the red-first record of the unit and the
  * repair list of the units that own those pages (S1, S2a, S4 and the shell and the lesson page); each unit removes its entries,
- * so a new file cannot join it unnoticed: the test fails when a file outside the list has a finding, and when a file on the list
- * no longer has one (the list may only shrink).
+ * so a new file cannot join it unnoticed: the test fails when a file outside the list has a finding, and when a listed file has
+ * more or fewer findings than its recorded count (the list may only shrink, one repair at a time).
  *
  *   W1-L01  no finding outside the known list; the known list holds exactly today's findings
  *   W1-L02  the plants: a t() with no locale, a defaulted-locale function called without it, and a call that does give it
@@ -26,14 +26,32 @@ import { Checks, type SelfTest } from "./lib";
 
 type Temuan = { berkas: string; baris: number; jenis: "t-tanpa-locale" | "bawaan-id"; teks: string };
 
-/** the files that carry a finding today (8598a1e5), with the unit that owns the repair */
-export const MASIH_ADA: Record<string, string> = {
-  "src/app/studio/_lib.ts": "S1 (the unused reader s at line 20 and the date helpers that default to id)",
-  "src/app/layout.tsx": "the shell (app.name, drawn in the document language)",
-  "src/components/pelajaran/Halaman.tsx": "the lesson page (pelajaran.visual.pecahan)",
-  "src/app/evaluasi/page.tsx": "S4 (the whole page is Indonesian)",
-  "src/app/konfigurasi/page.tsx": "S2a (the reader s, 182 uses, and the transfers language L-135, L-136, L-140)",
+/**
+ * The files that carry a finding today (8598a1e5): the COUNT of findings per file (a ratchet, Sharon's ruling on 074d2eb0) and
+ * the unit that owns the repair. A new finding in a listed file turns the check red, and so does a repair, until the number is
+ * lowered: the list can only shrink, and no one extends it without the owner.
+ */
+export const MASIH_ADA: Record<string, { jumlah: number; pemilik: string }> = {
+  "src/app/studio/_lib.ts": { jumlah: 1, pemilik: "S1 (the unused reader s at line 20 and the date helpers that default to id)" },
+  "src/app/layout.tsx": { jumlah: 2, pemilik: "the shell (app.name, drawn in the document language)" },
+  "src/components/pelajaran/Halaman.tsx": { jumlah: 1, pemilik: "the lesson page (pelajaran.visual.pecahan)" },
+  "src/app/evaluasi/page.tsx": { jumlah: 1, pemilik: "S4 (the whole page is Indonesian)" },
+  "src/app/konfigurasi/page.tsx": { jumlah: 2, pemilik: "S2a (the reader s, 182 uses, and the transfers language L-135, L-136, L-140)" },
 };
+
+/** the problems of a set of findings against a known list; empty when they agree exactly, file by file and count by count */
+export function bandingkanDenganDaftar(temuan: Temuan[], daftar: Record<string, { jumlah: number; pemilik: string }>): string[] {
+  const per = new Map<string, Temuan[]>();
+  for (const t of temuan) per.set(t.berkas, [...(per.get(t.berkas) ?? []), t]);
+  const out: string[] = [];
+  for (const [f, ts] of per) {
+    if (!(f in daftar)) out.push(`a file outside the known list draws words without the reader's language: ${ts.slice(0, 3).map((t) => `${f}:${t.baris} ${t.teks}`).join(" | ")}`);
+    else if (ts.length > daftar[f].jumlah) out.push(`${f} has ${ts.length} finding(s), the list records ${daftar[f].jumlah}: a new finding in an exempt file (${ts.slice(0, 6).map((t) => `${t.baris} ${t.teks}`).join(" | ")})`);
+    else if (ts.length < daftar[f].jumlah) out.push(`${f} has ${ts.length} finding(s), the list records ${daftar[f].jumlah}: a repair; lower the number in MASIH_ADA (or remove the entry at 0)`);
+  }
+  for (const f of Object.keys(daftar)) if (!per.has(f)) out.push(`a file on the known list no longer has a finding; remove it from MASIH_ADA: ${f}`);
+  return out;
+}
 
 export function periksaLokal(ts: typeof import("typescript"), root: string, daftarBerkas: string[]): Temuan[] {
   const cfg = ts.readConfigFile(join(root, "tsconfig.json"), ts.sys.readFile);
@@ -84,12 +102,9 @@ export const arcLokalTests: SelfTest[] = [
       const c = new Checks();
       const ts = createRequire(join(repoRoot, "package.json"))("typescript") as typeof import("typescript");
       const temuan = periksaLokal(ts, repoRoot, []);
-      const berkasAda = new Set(temuan.map((t) => t.berkas));
-      const baru = [...berkasAda].filter((f) => !(f in MASIH_ADA));
-      const hilang = Object.keys(MASIH_ADA).filter((f) => !berkasAda.has(f));
-      c.expect(baru.length === 0, `a file outside the known list draws words without the reader's language: ${temuan.filter((t) => baru.includes(t.berkas)).slice(0, 6).map((t) => `${t.berkas}:${t.baris} ${t.teks}`).join(" | ")}`);
-      c.expect(hilang.length === 0, `a file on the known list no longer has a finding; remove it from MASIH_ADA: ${hilang.join(", ")}`);
-      return c.verdict(`${temuan.length} finding(s) in ${berkasAda.size} file(s), exactly the known list; every other file of src/ draws its words in the reader's language`);
+      const masalah = bandingkanDenganDaftar(temuan, MASIH_ADA);
+      c.expect(masalah.length === 0, masalah.join(" || "));
+      return c.verdict(`${temuan.length} finding(s) in ${Object.keys(MASIH_ADA).length} file(s), exactly the known list with its counts; every other file of src/ draws its words in the reader's language`);
     },
   },
   {
@@ -121,7 +136,16 @@ export const arcLokalTests: SelfTest[] = [
       const per = (j: string) => temuan.filter((t) => t.jenis === j).map((t) => t.baris);
       c.expect(JSON.stringify(per("t-tanpa-locale")) === "[2]", `PLANT_MISSED: a t() with no locale is caught, and the two that give one are not: ${JSON.stringify(per("t-tanpa-locale"))}`);
       c.expect(JSON.stringify(per("bawaan-id")) === "[6]", `PLANT_MISSED: a function whose locale defaults to id, called without it, is caught, and the call that gives it is not: ${JSON.stringify(per("bawaan-id"))}`);
-      return c.verdict("the check sees a lookup without a locale and a defaulted-locale call without it, and passes the calls that give one");
+      // the ratchet's own plants: a sixth file on the list, and an extra finding in an exempt file, are each caught; the exact list is not
+      const f = (berkas: string, baris: number): Temuan => ({ berkas, baris, jenis: "t-tanpa-locale", teks: "t(x)" });
+      const daftar = { "src/a.ts": { jumlah: 1, pemilik: "x" }, "src/b.ts": { jumlah: 2, pemilik: "y" } };
+      const sama = [f("src/a.ts", 1), f("src/b.ts", 1), f("src/b.ts", 2)];
+      c.expect(bandingkanDenganDaftar(sama, daftar).length === 0, "PLANT_MISSED: the list that agrees exactly is reported as a problem");
+      c.expect(bandingkanDenganDaftar([...sama, f("src/c.ts", 1)], daftar).length === 1, "PLANT_MISSED: a sixth file with a finding, not on the list, is not caught");
+      c.expect(bandingkanDenganDaftar(sama, { ...daftar, "src/c.ts": { jumlah: 1, pemilik: "z" } }).length === 1, "PLANT_MISSED: a sixth file added to the list with no finding is not caught");
+      c.expect(bandingkanDenganDaftar([...sama, f("src/b.ts", 3)], daftar).length === 1, "PLANT_MISSED: an extra finding in an exempt file is not caught");
+      c.expect(bandingkanDenganDaftar(sama.slice(0, 2), daftar).length === 1, "PLANT_MISSED: a repair (one finding fewer) is not caught");
+      return c.verdict("the check sees a lookup without a locale and a defaulted-locale call without it, and passes the calls that give one; the counted list catches a sixth file, an extra finding in an exempt file and a repair");
     },
   },
 ];
