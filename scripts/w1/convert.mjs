@@ -11,8 +11,9 @@ import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 
-const [sitesFile, prefix, flag] = process.argv.slice(2);
-const write = flag === "--write";
+const [sitesFile, prefix, ...flags] = process.argv.slice(2);
+const write = flags.includes("--write");
+const flat = flags.includes("--flat"); // only the files directly in the directory, not its subdirectories
 const root = process.cwd();
 const d = JSON.parse(fs.readFileSync(sitesFile, "utf8"));
 const REP = ["replace", "replaceAll"];
@@ -20,6 +21,7 @@ const isRep = (n) => ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.e
 const byFile = new Map();
 for (const s of d.sites) {
   if (!s.file.startsWith("src/" + prefix)) continue;
+  if (flat && s.file.slice(("src/" + prefix).length).includes("/")) continue;
   (byFile.get(s.file) ?? byFile.set(s.file, []).get(s.file)).push(s);
 }
 const skipped = [];
