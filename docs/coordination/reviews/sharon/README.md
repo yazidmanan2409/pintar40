@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-15 00:05Z | H1 step 0 (records only) | accepted with 7 conditions (opt-in link scope, structural cache guard, session chrome, accessible names, metadata digest, evidence) | 83e5ee30 | [H1-STEP0-REVIEW-83e5ee30.md](H1-STEP0-REVIEW-83e5ee30.md) |
 | 2026-12-15 00:20Z | K1: does the learner's Tingkat need a new read? | preliminary: no, the learner already reads own placements and the school's nodes; conditions if a function is wanted | 5576e3e6 | [K1-TINGKAT-READ-ANSWER.md](K1-TINGKAT-READ-ANSWER.md) |
 | 2026-12-15 00:20Z | M1 pre-review (sign-in and recovery screens, records only) | the 13-file class split into tiers A, B, C; what must stay equal; red-first checks | 5576e3e6 | [M1-PREREVIEW-5576e3e6.md](M1-PREREVIEW-5576e3e6.md) |
 | 2026-12-14 22:27Z | F1 (PR #84) | FINAL on ff6495fc (ci 49399055752 success 1807/0; journeys 49399755099 success RELEASE_SHA ff6495fc; S2 PASS; Z-UX and Daisy accepted; no migration, no S8) | ff6495fc | [F1-REVIEW-ff6495fc.md](F1-REVIEW-ff6495fc.md) |
