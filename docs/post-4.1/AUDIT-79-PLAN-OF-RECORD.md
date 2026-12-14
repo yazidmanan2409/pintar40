@@ -3594,3 +3594,8 @@ Order: AR-E's existing closure gates first.
 - **14 Dec 13:01Z — BOB43-D01 measured** on the local synthetic stack (builder container): setara_isi is 12 on main 407c5eed and 10 on dae1f78a. Sharon's condition holds: FINAL stands on dae1f78a, with no commit.
   - Which two sets dropped is not yet named, so her «why not four» question is open.
   - Second Eye prints the sets on both sides with no commit. The merge is held until Sharon has seen them.
+- **14 Dec 13:12Z — The BOB43-D01 sets named** (Second Eye, local synthetic stack, no commit):
+  - The two that dropped are platform×responses and platform×presented_items.
+  - The head of department (kaprodi) exists in bob43's world and holds all three capabilities at its node. Its responses and presented_items sets were already empty on main, because no sitting with responses sits in its node. The learners' own sittings also have no responses.
+  - So bob43 is not evidence for P1's effect on the head of department. That evidence is P1-D01 and fable37, which were red first and pass on dae1f78a.
+  - Sharon decides: FINAL on dae1f78a as is, or a bob43 world change (a new commit and S2). Bob holds the merge until she answers.
