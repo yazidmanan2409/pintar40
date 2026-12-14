@@ -3645,3 +3645,13 @@ Order: AR-E's existing closure gates first.
   - One token in config.pemeliharaan.perpanjang.sekarang (ID and EN), filled by jamPm(…).
   - The rendered sentence stays byte-identical; the no-break space moves inside the filled value.
   - Listed as a token-only change beside the 29. No other key is touched.
+- **14 Dec 14:36Z — Sharon ACCEPTED W1 step 0** (W1-STEP0-REVIEW-47986baf.md).
+  - The six L2 cases are named approved cases.
+  - {jam_zona} is a separate line in Daisy's record, with a character-exact ID/EN compare. Daisy accepted it at 14:30Z.
+  - R6 adds the Reflect.apply and optional-call forms, each with a plant. The R6 hit count on 8598a1e5 is reported as red-first, with no allowlist.
+  - Second Eye is to confirm the scratch ref is deleted.
+  - Still open until conversion: her conditions 4, 5, 8 and 9.
+- **Bob's decision (asked by Sharon): scripts/w1 does not merge.**
+  - It is one-off sweep code: the extractor and the hunk listing. It stays as evidence on the W1 records branch, with its outputs (site table, sinks, hunk listing) committed under docs/post-4.1/w1/.
+  - The lasting guards that merge are R1–R6 and the lookup check.
+  - Reason: no unmaintained code on main. The evidence stays reproducible from the records branch at its sha.
