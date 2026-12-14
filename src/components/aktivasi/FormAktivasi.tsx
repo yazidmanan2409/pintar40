@@ -12,7 +12,7 @@ import { bolehKartu, jumlahDikecualikan, type KelasKartu } from "./kelas";
 import { daftarKata } from "@/components/laporan/tata";
 import { anggotaKelasMenungguAksi } from "@/app/aktivasi/actions";
 
-import { isi } from "@/lib/isi";
+import { isi, isiSambung } from "@/lib/isi";
 type Orang = { person_id: string; display_name: string; institutional_id: string; institution_id: string; boleh_kartu: boolean };
 
 /** AR-B L-142: the one card sheet on screen: the classes run, every card made on this page, the last run's failures. */
@@ -308,10 +308,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
                   // AR-B L-155 (Daisy's ARB-KATA): a staff person says why they wait; the name is text, never markup
                   <p data-staf={staf.keadaan}>
                     {/* Daisy (10:30Z): the name bold, as in the other rows */}
-                    {(() => {
-                      const [sebelum, sesudah = ""] = s(staf.keadaan === "BERAKHIR" ? "aktivasi.staf.peran_berakhir" : "aktivasi.staf.tanpa_peran").split("{nama}");
-                      return <>{sebelum}<strong>{o.display_name}</strong>{isi(sesudah, { tanggal: staf.tanggal })}</>;
-                    })()}
+                    {isiSambung(isi(s(staf.keadaan === "BERAKHIR" ? "aktivasi.staf.peran_berakhir" : "aktivasi.staf.tanpa_peran"), { tanggal: staf.tanggal }), { nama: <strong>{o.display_name}</strong> })}
                     {" · "}<span className="pin-num">{o.institutional_id}</span>
                   </p>
                 ) : (

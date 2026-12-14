@@ -205,7 +205,7 @@ export const retroTests: SelfTest[] = [
       c.expect(/!soal\.ok \?[\s\S]{0,200}<BarisHasil nada="gagal">\{sl\("studio\.soal\.gagal"\)\}/.test(bag), "a failed read is not said (A1 «gagal»)");
       c.expect(/totalSoal === 0 \?[\s\S]{0,80}<Kosong jenis="belum" kalimat=\{sl\("studio\.soal\.kosong"\)\} \/>/.test(bag), "a package without questions is not the Empty state");
       c.expect(/const l = pelajaranSoal\[iniPelajaran - 1\]/.test(bag) && !/pelajaranSoal\.map\(\(l\b/.test(bag), "more than one lesson is drawn at once");
-      c.expect(/studio\.soal\.posisi", \{ i: format\.number\(sebelumIni \+ qi \+ 1, locale\), n: format\.number\(totalSoal, locale\) \}/.test(bag), "the numbering is not package-wide («Soal i dari n»)");
+      c.expect(/studio\.soal\.posisi"\), \{ i: format\.number\(sebelumIni \+ qi \+ 1, locale\), n: format\.number\(totalSoal, locale\) \}/.test(bag), "the numbering is not package-wide («Soal i dari n»)");
       c.expect(/<form method="get" className="pin-soal-lompat">[\s\S]*?<label htmlFor="pin-soal-pilih">[\s\S]*?<select id="pin-soal-pilih" name="pelajaran"[\s\S]*?<button type="submit"[^>]*>\{sl\("studio\.soal\.buka"\)\}<\/button>/.test(bag)
         && !/onChange/.test(bag), "the jump is not a labelled Select with a button, as a plain GET (never on change)");
       c.expect(/<FokusSoal pelajaran=\{iniPelajaran\} \/>/.test(bag) && /<h3 id="pin-soal-pelajaran" tabIndex=\{-1\}/.test(bag), "after the jump or the pager, focus is not put on the lesson's heading");
@@ -221,7 +221,7 @@ export const retroTests: SelfTest[] = [
         "the key is not marked by badge, icon and word (never colour alone, WCAG 1.4.1)");
       // RESTATED, F1-R1b (INV-03 as amended, ADR-0025): an option has its reason, or names the key correction that withdrew
       // it. Under every option the page shows the reason, or in its place the marker that it is owed; never nothing
-      c.expect(/\{q\.opsi\.map\(\(o\) => \([\s\S]{0,1600}\{o\.alasan === null \? \(\s*<p className="pin-opsi-alasan" data-alasan-ditarik=""><strong>\{sl\("studio\.soal\.alasan_ditarik"\)\.replace\("\{x\}", o\.label\)\}<\/strong><\/p>\s*\) : \(\s*<p className="pin-opsi-alasan">\{sl\("studio\.soal\.alasan"\)\}: <TeksBaris teks=\{o\.alasan\} \/><\/p>\s*\)\}/.test(bag),
+      c.expect(/\{q\.opsi\.map\(\(o\) => \([\s\S]{0,1600}\{o\.alasan === null \? \(\s*<p className="pin-opsi-alasan" data-alasan-ditarik=""><strong>\{isi\(sl\("studio\.soal\.alasan_ditarik"\), \{ x: o\.label \}\)\}<\/strong><\/p>\s*\) : \(\s*<p className="pin-opsi-alasan">\{sl\("studio\.soal\.alasan"\)\}: <TeksBaris teks=\{o\.alasan\} \/><\/p>\s*\)\}/.test(bag),
         "an option's reason, or the marker that it is owed, is not always shown under it");
       return c.verdict("runs soalPaket over a planted client with the API's 1,000-row limit: 2,500 questions in 500 lessons are all read, an empty lesson kept, and a failed read of any table is a failure, never a list; reads the package page: one whole lesson per view with no disclosure, package-wide numbering, a labelled GET jump with a button, focus on the lesson heading after a move, a named pager with disabled ends, the key by badge, icon and word, and every option's reason shown, or the marker that a withdrawn one is owed");
     },
@@ -277,7 +277,7 @@ export const retroTests: SelfTest[] = [
       // A5 C6 (reverse reconciliation): a filtered Bank Soal with nothing left is the Collection's own empty state, with
       // its one way back «Hapus pencarian dan saringan» (koleksi.kosong.reset), no new key; unfiltered, «not yet»
       const bank = readFileSync(join(repoRoot, "src/app/studio/bank/page.tsx"), "utf8");
-      c.expect(/<Kosong jenis="tidak_cocok" kalimat=\{s\("koleksi\.kosong\.judul"\)\.replace\("\{benda\}", s\("studio\.soal\.jumlah"\)\)\}\s*aksi=\{\{ href: "\/studio\/bank", label: s\("koleksi\.kosong\.reset"\) \}\} \/>/.test(bank),
+      c.expect(/<Kosong jenis="tidak_cocok" kalimat=\{isi\(s\("koleksi\.kosong\.judul"\), \{ benda: s\("studio\.soal\.jumlah"\) \}\)\}\s*aksi=\{\{ href: "\/studio\/bank", label: s\("koleksi\.kosong\.reset"\) \}\} \/>/.test(bank),
         "a filtered empty Bank Soal offers no «Hapus pencarian dan saringan» (A5 C6)");
       // B1 (D-166(a)) «No environment row: the «Lingkungan» panel is omitted, never «—»» (reverse reconciliation)
       const konf = readFileSync(join(repoRoot, "src/app/konfigurasi/page.tsx"), "utf8");

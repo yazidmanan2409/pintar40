@@ -78,7 +78,7 @@ export const b5aTests: SelfTest[] = [
           && /<p className="pin-eyebrow">\{judul\}<\/p>/.test(src), `${h.f} does not name the report above its heading`);
         c.expect(new RegExp(`\\? kepalaLaporan\\(${h.param}\\)`).test(src), `${h.f} does not read what the report is of`);
         // RESTATED (owner, 10 Nov: school-context dates on the school's clock): when it was calculated, on the school's clock (zona)
-        c.expect(new RegExp(`s\\("${h.cakupan.replace(/\./g, "\\.")}", ${P}, locale\\)\\.replace\\("\\{waktu\\}", tanggal\\(dihitung, "cap", locale, zona\\)\\)`).test(src)
+        c.expect(new RegExp(`isi\\(s\\("${h.cakupan.replace(/\./g, "\\.")}", ${P}, locale\\), \\{ waktu: tanggal\\(dihitung, "cap", locale, zona\\) \\}\\)`).test(src)
           && /const dihitung = new Date\(\);/.test(src), `${h.f} does not say what the figures cover and when they were calculated`);
         // RESTATED FOR E-K1 (D-173(d)): the way back is the history-back, named as one
         // RESTATED, B2 (THE PLAN §5.2): the same way back and «Cetak», which now records the print (its action, footer, scope)
@@ -437,13 +437,13 @@ export const b5aTests: SelfTest[] = [
       // 2-6. the PD summary: the same frame, the sentence, the record this reader is given, and none of the academic parts
       const awal = halaman.indexOf("async function RingkasanPengembangan(");
       const fn = awal >= 0 ? halaman.slice(awal) : "";
-      c.expect(fn.length > 0 && /catatan\(kelas\)/.test(fn) && /<KomposisiPengembangan isi=\{isi\} locale=\{locale\} \/>/.test(fn)
+      c.expect(fn.length > 0 && /catatan\(kelas\)/.test(fn) && /<KomposisiPengembangan isi=\{ringkasanIsi\} locale=\{locale\} \/>/.test(fn)
         && /s\("laporan\.kelas\.pd_arti", "staff", locale\)/.test(fn) && /<p className="pin-intro" data-pd-arti="">/.test(fn) && !/pin-banner/.test(fn),
         "the PD summary does not draw the sentence and the professional-learning record");
       c.expect(!/KomposisiKelas|perluPenguatan|sebaranKelas|awalAkhirKelas|targetKelas|generate_report|kunciMuncul|laporan\.muncul|tak_ada_angka/.test(fn),
         "the PD summary draws or asks for an academic figure, a band, a score line, «Perlu penguatan» or a promise that figures will come");
-      c.expect(/isi === null \? \(\s*<Kosong jenis="belum" kalimat=\{s\("pengembangan\.ditolak", "staff", locale\)\} \/>/.test(fn)
-        && /isi\.peserta\.length === 0 \? \(\s*<Kosong jenis="belum" kalimat=\{s\("pengembangan\.kosong", "staff", locale\)\} \/>/.test(fn),
+      c.expect(/ringkasanIsi === null \? \(\s*<Kosong jenis="belum" kalimat=\{s\("pengembangan\.ditolak", "staff", locale\)\} \/>/.test(fn)
+        && /ringkasanIsi\.peserta\.length === 0 \? \(\s*<Kosong jenis="belum" kalimat=\{s\("pengembangan\.kosong", "staff", locale\)\} \/>/.test(fn),
         "a refused reader or a class with no participant is not said in words");
       c.expect(/<KepalaCetak bagian=/.test(fn) && /<BarisLingkup /.test(fn) && /<AksiLaporan /.test(fn) && /<p className="pin-eyebrow">\{judul\}<\/p>/.test(fn),
         "the PD summary lost the report's frame (whose report, the way back, print)");

@@ -9422,17 +9422,17 @@
     {
       "id": "W1-I01",
       "runner": "static",
-      "proves": "AR-79 W1 G1 (Sharon's call-site review, condition 1), red first, selftest/w1-isi.test.ts over src/lib/isi.ts, the one fill helper: a value is inserted as typed (the $ family, markup, quotes, an ampersand, a gap name inside a value), a gap that occurs twice is filled both times, a gap with no value stays, null and undefined fill as empty and never as the word, a value holding a gap name is not filled again."
+      "proves": "AR-79 W1 G1 (Sharon's call-site review, condition 1), red first, selftest/w1-isi.test.ts executes src/lib/isi.ts, the one fill helper: a value is inserted as typed (the $ family, markup, quotes, an ampersand, a gap name inside a value), a gap that occurs twice is filled both times, a gap with no value stays, null and undefined fill as empty and never as the word, a value holding a gap name is not filled again."
     },
     {
       "id": "W1-I02",
       "runner": "static",
-      "proves": "AR-79 W1 G1, selftest/w1-isi.test.ts: isiSambung returns the sentence in parts in order, text and the given nodes, markup written in the sentence stays text, a gap with no node stays as written; adaCelah finds a gap by its name only."
+      "proves": "AR-79 W1 G1, selftest/w1-isi.test.ts executes src/lib/isi.ts: isiSambung returns the sentence in parts in order, text and the given nodes, markup written in the sentence stays text, a gap with no node stays as written; adaCelah finds a gap by its name only."
     },
     {
       "id": "W1-I03",
       "runner": "static",
-      "proves": "AR-79 W1 G1, selftest/w1-isi.test.ts plants: String.replace with a string value, sequential split and join, and the word «undefined» written for a missing value are each caught by the same cases."
+      "proves": "AR-79 W1 G1, selftest/w1-isi.test.ts executes src/lib/isi.ts against plants: String.replace with a string value, sequential split and join, and the word «undefined» written for a missing value are each caught by the same cases."
     },
     {
       "id": "W1-G01",
@@ -9442,7 +9442,7 @@
     {
       "id": "W1-G02",
       "runner": "static",
-      "proves": "AR-79 W1 step 8, selftest/w1-galat-kontrak.test.ts: the digest sees one changed character in one code's sentence and only that code's; a code the contract does not know gives no code sentence."
+      "proves": "AR-79 W1 step 8, selftest/w1-galat-kontrak.test.ts executes src/lib/galat-kontrak.ts: the digest sees one changed character in one code's sentence and only that code's; a code the contract does not know gives no code sentence."
     }
   ]
 }

@@ -1,0 +1,36 @@
+# W1 · conversion record (what changed, by hand, and which pinned tests were restated)
+
+**Status: record of the build on `ar79/w1-fill`, from main `8598a1e5`. L1 (`scripts/w1/l1.mjs`) has 0 unapproved differences against step 0; every approved difference and its reason is in `W1-L1-APPROVED.json`. The two sites that fill the pair `{jam}`+NBSP+`{zona}` (`konfigurasi/page.tsx:166` and `:1622`) are NOT converted: they wait for Daisy's `{jam_zona}` decision (step-0 record, §2).**
+
+## 1 · What was converted, and how
+- **Tool (`scripts/w1/convert.mjs`):** 226 chain sites by AST rewrite, per directory, typecheck and L1 before each commit. The helper's value type is `string | number | null | undefined`; a value of any other type fails the typecheck, so none was converted silently.
+- **By hand (listed in the L1 approval file):** the chains split across a ternary or a partner (correction notice, putusan rows, the last-check sentence, the certificate state sentence), the three removals of a gap with its lead-in (`tanpaCelah`), the leading-tick removal (`tanpaCentang`), the cut-at-a-gap layouts (`pecahDiCelah`), and every `split("{x}")` filler or element placement of the 20 other uses (`isi`, `isiSambung`).
+- **Retired fillers (nine definitions, 58 calls):** local `isi` in `uji-cepat/hasil`, `studio/paket` (`isi`, `isiK`), `FormAktivasi`, `SoalKerja`, `CatatanPeninjau`, `AsalAi`; `Koleksi.kata`; `pengerjaan-tampil.isi` (four importers); `pendataan-kontrak.isiKalimat`; the regex filler in `PeriksaDaftar` (now `isiBaris`, which formats a number with the locale and calls `isi`).
+- **Helper additions beyond step 0 (all in `src/lib/isi.ts`, with cases in `W1-I02`):** `tanpaCelah`, `pecahDiCelah`, `tanpaCentang`. They exist because rule R4 refuses any `.replace`, `.split` or `.indexOf` on a copy-table sentence outside the helper module.
+- **Six local names `isi` renamed** (`ringkasanIsi`, `bagian`, `isiHalaman`, `isiPerLangkah`, `teksAlasan`, and the prop destructure `isi: catatan` in `KomposisiPengembangan`) so the helper's name is free; no behaviour change.
+
+## 2 · Pinned tests restated (source-form pins; the intent of each is unchanged, only the text it reads)
+Each reads a page or component source and pinned the old chain text. The restatement keeps the same sentence key and the same fills, in the new form. None was skipped, loosened or deleted. Found by the full static run (25 failures, all caused by this change; the 8 environment failures of the local static gate are identical on clean main).
+
+| Test | File | What the pin reads now |
+|---|---|---|
+| ARC-C203, C204, C208 | `arc-c2.test.ts` | `isi(s("hasil.ulang_berjalan"), { m, n })`; `isi(s("mengajar.kesempatan.sebelumnya"), { n`; `isi(s("mengajar.baris.putusan"), { putusan: s(\`siklus.putusan.…\`) })` |
+| ARC-L1668 | `arc-l166-kata.test.ts` | `: isi(s(kunciKodePengerjaan(k)), { kelas: kelasNama ?? "" })` |
+| ZONA-03 | `zona.test.ts` | four `isi(sl("config.pemeliharaan.…"), { zona: kataZona(zonaPm) })` |
+| MENGAJAR3-HASIL-01 | `mengajar3.test.ts` | `isi(s("mengajar.cepat.hasil.dasar"), { n, total, benda })` |
+| B5A-LAPORAN-K01, LAPORAN-KELAS-PD-01 | `b5a.test.ts` | `isi(s("laporan.cakupan.…"), { waktu })`; the renamed `ringkasanIsi` |
+| B5-CABUT-K01 | `b5.test.ts` | `{isi(s("sertifikat.cabut.tombol"), { nomor })}` |
+| B6C-PRINT-01, D168-D2-1 | `b6c`, `d168` | `namaBerkas(isi(t("sertifikat.berkas", …), { kursus: course }))` |
+| R3-SOAL-01, R3-A5-01 | `retro.test.ts` | `studio.soal.posisi"), { i, n }`; `isi(sl("studio.soal.alasan_ditarik"), { x })`; `isi(s("koleksi.kosong.judul"), { benda })` |
+| A1-K02 | `a1-layar.test.ts` | `{isi(kata("sync.waktu_ditambah")` |
+| C1W-K02 | `c1w-layar.test.ts` | `isi(s(status.meaning), { sekolah: row?.institution ?? "—" })` |
+| A2B-B01, H01, C01, E03 | `a2b-batas.test.ts` | the one `isi` over the chosen last-check sentence; `jam: jamPenuh(…)`; `kapitalAwal(isi(s("…arti"), { untuk }))` and the «every use fills {untuk}» lookahead now `(?!, { untuk })`; `daruratKelas ? isi(sl(…akhiri_tanya"), …` |
+| Z-M1M2-01 | `z-ux.test.ts` | `<BarisHasil nada="netral">{isi(kata("pengerjaan.pulih.perlu_izin_isi"), { judul })` |
+| C3W-K01 | `c3w-jalur.test.ts` | `{isi(s("studio.ai.bekerja"), { n })}` |
+| ARD-A07 | `ard-menunggu-app.test.ts` | `isi(s("studio.state.explain.ACTION_REQUIRED"), { langkah:` |
+| KC1-A02, KC1-A03 | `kc1-app.test.ts` | `n: angka(d.penugasan_dilewati`; `{ kelas: n.kelas_dilewati.join(", ") }` |
+| L151-S06 | `arb-l151-layar.test.ts` | executes `isi` of `src/lib/isi.ts` (folded `isiKalimat`) with the same six cases; reads `isi(s("pendataan.…` |
+| F06-S04 | the manifest | the `proves` text of the new W1 entries now names the artefact it executes |
+
+## 3 · Still to do
+The two pair sites (Daisy); the rules R1–R6 with a plant each (the red is the base tree: 274 + 9 + 20); G2a (parts ii and iii) on the pinned list; the non-site hunk run over the whole branch; L3 on synthetic fixtures and the targeted render tests with `$` values for the files Sharon named; the family walks; G2b (Daisy's 29 words) as its own commit; the full preflight on the frozen tree.

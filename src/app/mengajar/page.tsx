@@ -25,6 +25,7 @@ import { judulAsesmen } from "@/lib/judul-asesmen";
 import { labelTanggal } from "@/lib/berjalan-tampil";
 import { supabaseServer } from "@/lib/supabase/server";
 
+import { isi } from "@/lib/isi";
 export const generateMetadata = judulHalaman("/mengajar");
 
 export const dynamic = "force-dynamic";
@@ -269,7 +270,7 @@ export default async function BerandaPengajar({
                     )}
                     {(menungguBaris.get(b.id) ?? 0) > 0 ? (
                       <span data-menunggu-baris={menungguBaris.get(b.id)}>
-                        {format.tunggal(s("mengajar.berjalan.menunggu").split("{n}").join(format.number(menungguBaris.get(b.id) ?? 0, locale)), locale)}
+                        {format.tunggal(isi(s("mengajar.berjalan.menunggu"), { n: format.number(menungguBaris.get(b.id) ?? 0, locale) }), locale)}
                       </span>
                     ) : null}
                   </span>

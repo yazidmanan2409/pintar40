@@ -3,6 +3,7 @@ import { melayani, type Pasangan } from "@/lib/konteks";
 import { ALAMAT_ANTREAN } from "@/lib/pengerjaan-kontrak";
 import { KEMAMPUAN_STUDIO, tabStudio, type TabStudio } from "@/lib/studio-tab";
 
+import { isi } from "@/lib/isi";
 /**
  * AR-D (C-4; L-45, L-58, L-69): «MENUNGGU ANDA», ONE READING FOR EVERY SURFACE.
  *
@@ -92,7 +93,7 @@ export function garisKosong(baris: BarisMenunggu[] | null, jenis?: readonly Jeni
 
 /** One row's sentence: the kind's words with the count in them, singular in English («1 student»). */
 export function kalimat(b: Pick<BarisMenunggu, "jenis" | "n"> & Partial<BarisMenunggu>, s: (k: HleEvent) => string, locale: Locale): string {
-  return format.tunggal(s(KUNCI[b.jenis]).split("{n}").join(format.number(b.n, locale)), locale);
+  return format.tunggal(isi(s(KUNCI[b.jenis]), { n: format.number(b.n, locale) }), locale);
 }
 
 /**

@@ -417,7 +417,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
               // AR-D (L-83, Daisy §5): in «Perlu tindakan» the head names the next step, the one the steps below show as
               // current (langkahKini); with no step to name it says nothing rather than an unfilled placeholder
               : state.surface_state === "ACTION_REQUIRED"
-                ? (langkahKini ? s("studio.state.explain.ACTION_REQUIRED").split("{langkah}").join(s(kunciSalinan(langkahKini.kunci, "judul"))) : "")
+                ? (langkahKini ? isi(s("studio.state.explain.ACTION_REQUIRED"), { langkah: s(kunciSalinan(langkahKini.kunci, "judul")) }) : "")
                 : s(`studio.state.explain.${state.surface_state}` as never)) : ""}
         </p>
 

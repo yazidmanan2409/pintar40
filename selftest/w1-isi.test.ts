@@ -10,7 +10,7 @@
  *           each caught by the same cases
  */
 import { Checks, type SelfTest } from "./lib";
-import { isi, isiSambung, adaCelah } from "../src/lib/isi";
+import { isi, isiSambung, adaCelah, tanpaCelah, pecahDiCelah, tanpaCentang } from "../src/lib/isi";
 
 type Isi = (k: string, n: Record<string, string | number | null | undefined>) => string;
 
@@ -59,7 +59,13 @@ export const w1IsiTests: SelfTest[] = [
       c.expect(q[0] === "<b>x</b> " && q[q.length - 1] === " {b}", `markup in the sentence stays text, a gap with no node stays: ${teks(q)}`);
       c.expect(isiSambung("tanpa celah", {}).join("") === "tanpa celah", "a sentence with no gap is one text part");
       c.expect(adaCelah("a {n} b", "n") && !adaCelah("a {n} b", "m") && !adaCelah("a { n } b", "n"), "adaCelah finds a gap by its name only");
-      return c.verdict("isiSambung and adaCelah");
+      c.expect(tanpaCelah("Ditutup sejak {tanggal}.", "tanggal", " sejak ") === "Ditutup.", "tanpaCelah takes the gap and its lead-in out");
+      c.expect(tanpaCelah("Ditarik {tanggal}", "tanggal", " ") === "Ditarik" && tanpaCelah("Tanpa celah.", "tanggal", " ") === "Tanpa celah.", "tanpaCelah leaves a sentence without the gap alone");
+      c.expect(tanpaCelah("a {x} b {tanggal}", "tanggal", " ") === "a {x} b", "tanpaCelah leaves the other gaps");
+      const pc = pecahDiCelah("Pada: {kursus}. Selesai.", "kursus");
+      c.expect(pc !== null && pc.sebelum === "Pada: " && pc.sesudah === ". Selesai." && pecahDiCelah("tanpa", "kursus") === null, "pecahDiCelah cuts at the first gap of that name, null when there is none");
+      c.expect(tanpaCentang("✓  Disimpan.") === "Disimpan." && tanpaCentang("Disimpan ✓") === "Disimpan ✓", "tanpaCentang takes only a leading tick");
+      return c.verdict("isiSambung, adaCelah, tanpaCelah, pecahDiCelah and tanpaCentang");
     },
   },
   {

@@ -1597,7 +1597,7 @@ export const a2bBatasTests: SelfTest[] = [
         "the read must be the boundary timeout's first act, counted, and a read the browser cannot complete (no connection: the call throws) must count as a failed read (commit 10)");
       c.expect(/bacaan\.current < BACA_ULANG_MAKS/.test(src) && /jendelaDiumumkan\(jendela, jam\(\)\)/.test(src),
         "the boundary must be armed only while a window is announced and under the cap");
-      c.expect(/const detik = gagal \? undefined : window\.setInterval/.test(src) && /setGagal\(!baru\)/.test(src) && /\{gagal \? <><strong>\{\(jendela\.kelas \? s\("pemeliharaan\.basi\.kelas"\)/.test(src),
+      c.expect(/const detik = gagal \? undefined : window\.setInterval/.test(src) && /setGagal\(!baru\)/.test(src) && /\{gagal \? <><strong>\{isi\(\s*jendela\.kelas \? s\("pemeliharaan\.basi\.kelas"\)/.test(src),
         "after a failed re-read the minutes must stop and the last-known start alone be shown (the owner's ruling, PLAN c82444b8)");
       const lain = berkasSrc(join(repoRoot, "src")).filter((f) => !/PengingatPemeliharaan\.tsx$|pemeliharaan[\/]actions\.ts$/.test(f)
         && readFileSync(f, "utf8").includes("bacaUlangStatusSaya"));
@@ -1622,7 +1622,7 @@ export const a2bBatasTests: SelfTest[] = [
       c.expect(jz === "17.14\u00a0WITA", `a time and its zone word are joined by a non-breaking space (Daisy, 16 Nov): ${JSON.stringify(jz)}`);
       c.expect(hariLain("2026-11-16T15:45:00Z", wita, kini) === "", "a time later the same day adds nothing");
       const pita = readFileSync(join(repoRoot, "src/components/pemeliharaan/PengingatPemeliharaan.tsx"), "utf8");
-      c.expect(/\.replace\("\{jam\}", jamPenuh\(jendela\.mulai, jendela, kini, locale\)\)/.test(pita),
+      c.expect(/jam: jamPenuh\(jendela\.mulai, jendela, kini, locale\) \}/.test(pita),
         "the last-check line must date the window's start when it falls on another day");
       return c.verdict(`a maintenance time on another day carries its date, read in the window's zone (an hour after 22.30 WIB is the same day in WIB and the next in WITA: «${id}»); the banner's last-check line dates the window's start with it (D4's sentence, which also used it, is removed by the Chief Architect's D4 ruling)`);
     },
@@ -1687,13 +1687,13 @@ rollback;`);
         // Daisy (16 Nov): the EN has one form, «{untuk}'s work»
         c.expect(en.includes("{untuk}'s work") && !/work of \{untuk\}/.test(en), `${k}'s EN must use the one form «{untuk}'s work»: «${en}»`);
       }
-      const tanpaGanti = [...`${pita}\n${jeda}`.matchAll(/s\("pemeliharaan\.tempat\.(arti|biasa)"\)(?!\.replace\("\{untuk\}", untuk\))/g)].length;
+      const tanpaGanti = [...`${pita}\n${jeda}`.matchAll(/s\("pemeliharaan\.tempat\.(arti|biasa)"\)(?!, \{ untuk \})/g)].length;
       // a sentence that opens with its place starts with a capital («Class 5S's work …»): every use of .arti
-      const artiTanpaKapital = [...`${pita}\n${jeda}`.matchAll(/(.{0,12})s\("pemeliharaan\.tempat\.arti"\)/g)].filter((m) => !m[1].endsWith("kapitalAwal(")).length;
+      const artiTanpaKapital = [...`${pita}\n${jeda}`.matchAll(/(.{0,16})s\("pemeliharaan\.tempat\.arti"\)/g)].filter((m) => !m[1].endsWith("kapitalAwal(isi(")).length;
       c.expect(artiTanpaKapital === 0 && kapitalAwal("class 5S's work") === "Class 5S's work", `every use of pemeliharaan.tempat.arti must capitalise its opening: ${artiTanpaKapital} do not`);
       c.expect(tanpaGanti === 0, `every use of pemeliharaan.tempat.arti and .biasa must fill {untuk}: ${tanpaGanti} do not`);
       // C-2: while the last-check line shows, the stage's own start sentence is dropped
-      c.expect(/\{gagal \? null : <>\{tempat \? s\("pemeliharaan\.tempat\.pukul"\)/.test(pita), "while the last-check line shows, the stage's start sentence must be dropped");
+      c.expect(/\{gagal \? null : <>\{tempat \? isi\(s\("pemeliharaan\.tempat\.pukul"\)/.test(pita), "while the last-check line shows, the stage's start sentence must be dropped");
       // C-3: every shown window time carries its day when it is another: one helper, on the banner and the page
       const bare = [...pita.matchAll(/jamJendela\(([^)]*)\)/g)].map((m) => m[1]).filter((a) => !/^bacaTerakhir,/.test(a));
       c.expect(bare.length === 0, `the banner must show every window time through jamPenuh (only the read's own time, {jam_baca}, is today's): ${bare.join(" | ")}`);
@@ -1997,7 +1997,7 @@ rollback;`);
       const v = t("galat.maintenance_emergency_lift_only" as HleEvent, "staff", { locale: "id" });
       c.expect(v === "Penghentian darurat tidak dapat diperpanjang atau diakhiri di sini. Tidak ada yang diubah.", `the emergency refusal must say Daisy's sentence: «${v}»`);
       const halaman = readFileSync(join(repoRoot, "src/app/konfigurasi/page.tsx"), "utf8");
-      c.expect(/const tanyaAkhiri = daruratKelas \?/.test(halaman) || /daruratKelas \? sl\("config\.pemeliharaan\.darurat\.akhiri_tanya"\)/.test(halaman),
+      c.expect(/const tanyaAkhiri = daruratKelas \?/.test(halaman) || /daruratKelas \? isi\(sl\("config\.pemeliharaan\.darurat\.akhiri_tanya"\)/.test(halaman),
         "an emergency row keeps A2a's own lift and its confirmation");
       c.expect(/w\.jenis === "PLANNED"[^\n]*kunciAkhiriTanya|kunciAkhiriTanya\(w\)/.test(halaman), "the scope confirmation is a planned window's only");
       return c.verdict("A8 on the screen: an emergency row keeps A2a's lift and offers neither «Perpanjang» nor the planned early end (bolehPerpanjang refuses it, E01); a direct call is refused in Daisy's words");

@@ -165,7 +165,7 @@ export const c3wJalurTests: SelfTest[] = [
       const c = new Checks();
       // C-3 (Daisy, round 2): the working line is a note while it works, never a result: neutral tone, no ✓
       const sumber = readFileSync(join(repoRoot, "src", "components", "studio", "DrafAi.tsx"), "utf8");
-      const baris = /<BarisHasil\b[^>]*>\{s\("studio\.ai\.bekerja"\)/.exec(sumber)?.[0] ?? "";
+      const baris = /<BarisHasil\b[^>]*>\{isi\(s\("studio\.ai\.bekerja"\)/.exec(sumber)?.[0] ?? "";
       c.expect(baris !== "", "the working line «Menyusun {n} draf soal…» is not drawn through BarisHasil");
       c.expect(/nada="netral"/.test(baris), `the working line's tone: ${baris} (nada="netral": no ✓ while still working)`);
       // and BarisHasil draws its ✓ only for the ok tone, so a neutral line carries none

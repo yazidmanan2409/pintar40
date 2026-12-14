@@ -131,7 +131,7 @@ export default async function Integritas({ searchParams }: { searchParams: Searc
             reader's own list: a bare count of what waits in other departments, a sentence (no link, no figure styling),
             shown only when something waits, since the count never says whether other departments exist */}
         {nLain > 0 ? (
-          <p className="pin-ket" data-integritas-lain={nLain}>{s(nLain === 1 ? "studio.integritas.menunggu_lain_satu" : "studio.integritas.menunggu_lain").split("{n}").join(format.number(nLain, locale))}</p>
+          <p className="pin-ket" data-integritas-lain={nLain}>{isi(s(nLain === 1 ? "studio.integritas.menunggu_lain_satu" : "studio.integritas.menunggu_lain"), { n: format.number(nLain, locale) })}</p>
         ) : null}
       </div>
       {/* DAISY-18: one form per item; the answer heads the list it came from */}

@@ -224,7 +224,7 @@ export const zUxStaticTests: SelfTest[] = [
     run: async ({ repoRoot }) => {
       const c = new Checks();
       const l = buang(readFileSync(join(repoRoot, "src", "app", "belajar", "_components", "LanjutkanDiSini.tsx"), "utf8"));
-      c.expect(/<BarisHasil nada="netral">\{kata\("pengerjaan\.pulih\.perlu_izin_isi"\)/.test(l), "M1: NOT_AUTHORISED's body is still drawn as an error (nada=\"gagal\")");
+      c.expect(/<BarisHasil nada="netral">\{isi\(kata\("pengerjaan\.pulih\.perlu_izin_isi"\)/.test(l), "M1: NOT_AUTHORISED's body is still drawn as an error (nada=\"gagal\")");
       c.expect(/<BarisHasil nada=\{kode === "OFFLINE" \|\| !TENANG\.includes\(kode\) \? "gagal" : "netral"\}>/.test(l)
         && /const TENANG(?:: [^=]+)? = \[\s*"RECOVERY_AUTHORISATION_EXPIRED", "RECOVERY_AUTHORISATION_USED", "RECOVERY_NOTHING",\s*\]/.test(l),
         "M1: EXPIRED, USED and NOTHING are not neutral, or OFFLINE and an unexpected code are not an error");

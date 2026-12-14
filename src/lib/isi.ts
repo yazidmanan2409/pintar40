@@ -53,3 +53,23 @@ export function adaCelah(kalimat: string, kunci: string): boolean {
   for (const m of kalimat.matchAll(GAP)) if (m[1] === kunci) return true;
   return false;
 }
+
+/**
+ * The sentence with one gap taken out together with the words that lead into it («… sejak {tanggal}» without its date):
+ * for a sentence that has no value for that gap. The lead-in is given as typed in the copy, spaces included.
+ */
+export function tanpaCelah(kalimat: string, kunci: string, awalan = ""): string {
+  return kalimat.split(`${awalan}{${kunci}}`).join("");
+}
+
+/** The sentence cut at its first gap of this name, for a gap that is filled by something the caller lays out itself; null when there is none. */
+export function pecahDiCelah(kalimat: string, kunci: string): { sebelum: string; sesudah: string } | null {
+  const penanda = `{${kunci}}`;
+  const i = kalimat.indexOf(penanda);
+  return i < 0 ? null : { sebelum: kalimat.slice(0, i), sesudah: kalimat.slice(i + penanda.length) };
+}
+
+/** The sentence without the tick the result line draws itself («✓ Disimpan» → «Disimpan»). */
+export function tanpaCentang(kalimat: string): string {
+  return kalimat.replace(/^✓\s*/, "");
+}

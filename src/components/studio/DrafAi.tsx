@@ -7,7 +7,7 @@ import BarisHasil from "@/components/BarisHasil";
 import { t, format, type HleEvent, type Locale } from "@/lib/hle";
 import { Tebal } from "@/components/studio/ai-kata";
 import { kodeAi, kunciKode } from "@/lib/galat-kontrak";
-import { isi } from "@/lib/isi";
+import { isi, isiSambung } from "@/lib/isi";
 
 const MAKS_TEKS = 20000;
 
@@ -91,9 +91,10 @@ export default function DrafAi({
         const di = sasaran !== lessonKini;
         // the target named and linked when it is not the lesson on screen (TAMBAHAN §1); else focus moves to the first card
         const ke = pelajaran.find((p) => p.id === sasaran)?.ke ?? 1;
-        const [awal, akhir] = (n === 1 ? s("studio.ai.siap_di_satu") : s("studio.ai.siap_di").replace("{n}", format.number(n, locale))).split("{judul}");
         const kal: ReactNode = di
-          ? <>{awal}<Link href={`/studio/paket/${encodeURIComponent(course)}?pelajaran=${ke}#pin-soal-pelajaran`} data-draf-ai-sasaran="">{judulSasaran}</Link>{akhir}</>
+          ? <>{isiSambung(n === 1 ? s("studio.ai.siap_di_satu") : isi(s("studio.ai.siap_di"), { n: format.number(n, locale) }), {
+              judul: <Link href={`/studio/paket/${encodeURIComponent(course)}?pelajaran=${ke}#pin-soal-pelajaran`} data-draf-ai-sasaran="">{judulSasaran}</Link>,
+            })}</>
           : (n === 1 ? s("studio.ai.siap_satu") : isi(s("studio.ai.siap"), { n: format.number(n, locale) }));
         setHasil({ nada: "ok", isi: kal });
         const pertama = Array.isArray(j.items) && typeof j.items[0] === "string" ? j.items[0] : null;

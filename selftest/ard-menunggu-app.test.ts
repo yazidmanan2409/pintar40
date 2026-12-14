@@ -280,7 +280,7 @@ export const ardMenungguAppTests: SelfTest[] = [
       const src = sumber(repoRoot, "src/app/studio/paket/[course]/page.tsx");
       c.expect(/surface_state\s*===\s*"ACTION_REQUIRED"/.test(src), "the head tells ACTION_REQUIRED apart from the other states");
       c.expect(/ACTION_REQUIRED[\s\S]{0,400}langkahKini[\s\S]{0,200}kunciSalinan\(\s*langkahKini\.kunci/.test(src), "and names the step the steps show as current (langkahKini) through its own title");
-      c.expect(/split\("\{langkah\}"\)|replace\("\{langkah\}"/.test(src.slice(src.search(/surface_state\s*===\s*"ACTION_REQUIRED"/))), "the placeholder is filled");
+      c.expect(/isi\(s\("studio\.state\.explain\.ACTION_REQUIRED"\), \{ langkah:/.test(src.slice(src.search(/surface_state\s*===\s*"ACTION_REQUIRED"/))), "the placeholder is filled");
       c.expect(!/Ada yang bisa Anda selesaikan sekarang di Studio|There is something you can finish now in the Studio/.test(readFileSync(join(repoRoot, "src/lib/hle.ts"), "utf8")), "the old sentence is gone from the copy table");
       for (const k of ["studio.state.explain.READY", "studio.state.explain.BLOCKED", "studio.state.explain.TERBIT", "studio.state.explain.MENUNGGU"])
         if (k !== "studio.state.explain.MENUNGGU") c.expect(!/\{langkah\}/.test(kata(k, "id", "staff")), `${k} carries no {langkah}`);

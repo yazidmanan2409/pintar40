@@ -126,9 +126,10 @@ export default function PengingatPemeliharaan({ locale, status: awal, staf = fal
       baris.push(
         <p key="menjelang">
           {/* after a failed re-read, no countdown: the last-known start, as of the last read (R-B; Daisy §4) */}
-          {gagal ? <><strong>{(jendela.kelas ? s("pemeliharaan.basi.kelas").replace("{kelas}", jendela.kelas.join(", "))
-              : tempat ? s("pemeliharaan.basi.sekolah") : s("pemeliharaan.basi.platform"))
-              .replace("{jam_baca}", bacaTerakhir ? jamJendela(bacaTerakhir, jendela) : "—").replace("{jam}", jamPenuh(jendela.mulai, jendela, kini, locale))}</strong>{" "}</>
+          {gagal ? <><strong>{isi(
+              jendela.kelas ? s("pemeliharaan.basi.kelas") : tempat ? s("pemeliharaan.basi.sekolah") : s("pemeliharaan.basi.platform"),
+              { kelas: jendela.kelas?.join(", "), jam_baca: bacaTerakhir ? jamJendela(bacaTerakhir, jendela) : "—", jam: jamPenuh(jendela.mulai, jendela, kini, locale) },
+            )}</strong>{" "}</>
             : <><strong>{s("pemeliharaan.pita.dalam")} {menitTersisa(jendela.mulai, kini)} {s("pemeliharaan.pita.menit")}.</strong>{" "}</>}
           {/* while the last-check line shows, the stage's own start sentence is dropped: it would repeat the start (Daisy, C-2) */}
           {gagal ? null : <>{tempat ? isi(s("pemeliharaan.tempat.pukul"), { untuk }) : s("pemeliharaan.pita.pukul")} {jamPenuh(jendela.mulai, jendela, kini, locale)}.{" "}</>}

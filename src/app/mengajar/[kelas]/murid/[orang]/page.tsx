@@ -97,9 +97,11 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
       <dd className="pin-num">
         {pb && h.batas !== null ? (
           <span data-putusan={pb.putusan ?? "angka"}>
-            {(pb.putusan === null ? s("mengajar.baris.angka")
-              : s("mengajar.baris.putusan").replace("{putusan}", s(`siklus.putusan.${pb.putusan}` as HleEvent)))
-              .replace("{nilai}", nilai).replace("{target}", format.percent(h.batas, locale))}
+            {isi(
+              pb.putusan === null ? s("mengajar.baris.angka")
+                : isi(s("mengajar.baris.putusan"), { putusan: s(`siklus.putusan.${pb.putusan}` as HleEvent) }),
+              { nilai, target: format.percent(h.batas, locale) },
+            )}
           </span>
         ) : nilai}
         {/* owner decisions E1, D14: a recalculated sitting is explained directly under its figure, with its reason */}

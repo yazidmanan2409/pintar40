@@ -30,7 +30,7 @@ import KakiPintar from "@/components/KakiPintar";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { namaBerkas } from "@/lib/nama-berkas";
 import { zonaSekolah } from "@/lib/zona-sekolah";
-import { isi } from "@/lib/isi";
+import { isi, isiSambung } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/sertifikat");
 
@@ -357,9 +357,9 @@ export default async function SertifikatTugas({ params, searchParams }: {
         </div>
         {digantiOlehIni ? (
           <p className="pin-meta pin-noprint" data-menggantikan={digantiOlehIni.id}>
-            {s("sertifikat.menggantikan").split("{nomor}")[0]}
-            <Link href={`/belajar/${tugas}/sertifikat?sertifikat=${digantiOlehIni.id}`}>{digantiOlehIni.certificate_number}</Link>
-            {s("sertifikat.menggantikan").split("{nomor}")[1] ?? ""}
+            {isiSambung(s("sertifikat.menggantikan"), {
+              nomor: <Link href={`/belajar/${tugas}/sertifikat?sertifikat=${digantiOlehIni.id}`}>{digantiOlehIni.certificate_number}</Link>,
+            })}
           </p>
         ) : null}
 

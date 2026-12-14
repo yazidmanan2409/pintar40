@@ -71,7 +71,7 @@ export const b5Tests: SelfTest[] = [
         "«Lanjutkan» is not a plain button that only shows the confirmation once the reason is written");
       c.expect(/className="pin-konfirmasi pin-konfirmasi-bahaya" role="group" aria-labelledby="cabut-tanya"/.test(form),
         "the confirmation is not the destructive in-page Confirmation, named by its question");
-      c.expect(/<TombolKirim className="pin-btn pin-bahaya-pasti"[^>]*>\s*\{s\("sertifikat\.cabut\.tombol"\)\.replace\("\{nomor\}", nomor\)\}/.test(form),
+      c.expect(/<TombolKirim className="pin-btn pin-bahaya-pasti"[^>]*>\s*\{isi\(s\("sertifikat\.cabut\.tombol"\), \{ nomor \}\)\}/.test(form),
         "the act's button is not the solid red naming the certificate");
       c.expect(/if \(yakin\) batal\.current\?\.focus\(\)/.test(form), "focus does not start on «Batal»");
       c.expect(/sertifikat\.cabut\.aman/.test(form) && /sertifikat\.cabut\.akibat/.test(form), "the confirmation does not say what happens and what stays safe");

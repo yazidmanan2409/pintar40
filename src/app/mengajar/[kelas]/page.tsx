@@ -28,7 +28,7 @@ import Ikon from "@/components/Ikon";
 import MenungguAnda from "@/components/menunggu/MenungguAnda";
 import { menungguSaya, rute } from "@/lib/menunggu";
 import { tempatSaya } from "@/lib/konteks-server";
-import { isi } from "@/lib/isi";
+import { isi, tanpaCelah } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]");
 
@@ -307,7 +307,7 @@ export default async function Kelas({
                     <div key={x.id} className="pin-row" data-materi-riwayat={x.id} data-materi-jenis={x.status}>
                       <span className="pin-title">{judulMateri(x.kursus)}</span>
                       <span className="pin-rowmeta">
-                        <span>{kapan ? isi(garis, { tanggal: kapan }) : garis.replace(" {tanggal}", "")}</span>
+                        <span>{kapan ? isi(garis, { tanggal: kapan }) : tanpaCelah(garis, "tanggal", " ")}</span>
                         {r?.alasan ? <span>{isi(s("mengajar.materi.alasan"), { alasan: r.alasan })}</span> : null}
                       </span>
                       {/* Daisy (bcecb425, B1): no pill in a folded row; its meta already begins «Ditarik …» / «Diakhiri …» */}
