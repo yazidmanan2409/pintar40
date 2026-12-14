@@ -30,6 +30,6 @@ The documents trail the code. When they disagree, **main governs**:
 ## 4 · What now exists, and what is still missing
 
 - **Closed since 1 Dec:** the current overview ([ARCHITECTURE-OVERVIEW](ARCHITECTURE-OVERVIEW.md); its counts date from 1 Dec, TO VERIFY: Second Eye), the map of scheduled jobs and external services ([JOBS-AND-SERVICES](JOBS-AND-SERVICES.md)) and the infrastructure faults (F · Development §3).
-- **Facts that move, read from main:** 336 migrations at `407c5eed`; staging at migration 336; production at 111. Re-count with `ls supabase/migrations | wc -l`.
+- **Facts that move, read from main:** 337 migrations at `1c3d6829` (latest `20270202100000`); staging at migration 337; production at 111. Re-count with `ls supabase/migrations | wc -l`.
 - **Still missing:** a prose catalogue of tables and grants (read the registry and migrations), and a maintained diagram of the data model. A generated table-relationship page, dated and tied to a named migration, is [DATA-MODEL.md](DATA-MODEL.md). The reasons behind the architecture are in [DECISIONS-AND-REASONS](DECISIONS-AND-REASONS.md).
 - **Refresh status:** this page was refreshed 14 Dec by Pete from the repository; TO VERIFY: Second Eye.

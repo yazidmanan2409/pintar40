@@ -1,6 +1,6 @@
 # Data model: tables and their foreign keys
 
-**Generated, not drawn.** From `supabase/migrations/` on main `407c5eed`: **336 migration files, the latest `20270201100000_a_head_of_department_reports_a_wrong_key_within_their_own_department.sql`**. Generated 14 Dec 2026 by Pete with the script at the end of this page. **Orientation only: the migrations are the schema.** TO VERIFY: Second Eye (the method below is a static reading of the SQL, not a database).
+**Generated, not drawn.** From `supabase/migrations/` on main `1c3d6829`: **337 migration files, the latest `20270202100000_a_learner_reads_their_own_evidence_rows_and_no_role_reads_anothers_by_the_table.sql`**. Generated 14 Dec 2026 by Pete with the script at the end of this page. **Orientation only: the migrations are the schema.** TO VERIFY: Second Eye (the method below is a static reading of the SQL, not a database).
 
 ## What this is, and what it is not
 
@@ -79,18 +79,19 @@ flowchart LR
   enrollments --> org_nodes
   enrollments --> persons
   feedback_cycles --> academic_periods
-  feedback_cycles --> feedback_question_sets
   feedback_cycles --> institutions
   feedback_cycles --> org_nodes
   feedback_cycles --> persons
-  feedback_question_sets --> persons
   generated_reports --> institutions
   generated_reports --> metric_catalogue
   generated_reports --> persons
   generated_reports --> report_templates
+  import_jobs --> institutions
+  import_jobs --> persons
   items --> institutions
   items --> lessons
   items --> persons
+  items --> source_versions
   key_corrections --> courses
   key_corrections --> institutions
   key_corrections --> items
@@ -106,16 +107,13 @@ flowchart LR
   learning_assignments --> org_nodes
   learning_assignments --> persons
   learning_assignments --> plp_releases
-  lesson_progress --> institutions
-  lesson_progress --> lessons
-  lesson_progress --> persons
-  lesson_progress --> plp_releases
   lesson_review_requests --> institutions
   lesson_review_requests --> learning_assignments
   lesson_review_requests --> org_nodes
   lesson_review_requests --> persons
   lessons --> institutions
   lessons --> modules
+  lessons --> source_versions
   metric_catalogue --> persons
   modules --> courses
   modules --> institutions
@@ -132,6 +130,7 @@ flowchart LR
   school_pass_marks --> courses
   school_pass_marks --> institutions
   school_pass_marks --> persons
+  source_versions --> institutions
   transfers --> academic_periods
   transfers --> enrollments
   transfers --> institutions
@@ -301,7 +300,7 @@ flowchart LR
 
 ## The script
 
-Run from the repository root with Python 3 (it reads the migration files only). It is reproduced here so the page can be regenerated; it is not part of the product. It was run on 14 Dec 2026 against main `407c5eed`.
+Run from the repository root with Python 3 (it reads the migration files only). It is reproduced here so the page can be regenerated; it is not part of the product. It was run on 14 Dec 2026 against main `1c3d6829`.
 
 ```python
 import re,glob,os,collections,sys
@@ -337,7 +336,7 @@ core=sorted(live,key=lambda k:-deg[k])[:35]
 cs=set(core)
 L=[]
 L.append("# Data model: tables and their foreign keys\n")
-L.append("**Generated, not drawn.** From `supabase/migrations/` on main `407c5eed`: **%d migration files, the latest `%s`**. Generated 14 Dec 2026 by Pete with the script at the end of this page. **Orientation only: the migrations are the schema.** TO VERIFY: Second Eye (the method below is a static reading of the SQL, not a database)."%(len(files),latest))
+L.append("**Generated, not drawn.** From `supabase/migrations/` on main `1c3d6829`: **%d migration files, the latest `%s`**. Generated 14 Dec 2026 by Pete with the script at the end of this page. **Orientation only: the migrations are the schema.** TO VERIFY: Second Eye (the method below is a static reading of the SQL, not a database)."%(len(files),latest))
 L.append("\n## What this is, and what it is not\n")
 L.append("- It lists the **%d tables** created in `public` by the migrations and not later dropped, and **%d foreign-key relationships** between them (declared in `create table` or added with `alter table`), plus references to other schemas (the platform's `auth` schema: %d)."%(len(live),len(edges),sum(external.values())))
 L.append("- **It misses** anything the SQL builds dynamically (inside `DO` blocks or `execute`), columns, views, functions, policies, grants and triggers. A table's rules live in its migration and in the grants and registry (E · Security §4).")
@@ -358,7 +357,7 @@ for k in sorted(live):
     r=', '.join(refs+ext) if (refs or ext) else '—'
     L.append("| `%s` | %s | %s | %d |"%(k,tables[k],r,ind[k]))
 L.append("\n## The script\n")
-L.append("Run from the repository root with Python 3 (it reads the migration files only). It is reproduced here so the page can be regenerated; it is not part of the product. It was run on 14 Dec 2026 against main `407c5eed`.\n")
+L.append("Run from the repository root with Python 3 (it reads the migration files only). It is reproduced here so the page can be regenerated; it is not part of the product. It was run on 14 Dec 2026 against main `1c3d6829`.\n")
 L.append("```python\n"+open(__file__).read()+"```")
 open('docs/knowledge-base/DATA-MODEL.md','w').write('\n'.join(L)+'\n')
 print(len(live),len(edges),sum(external.values()),latest)

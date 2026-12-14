@@ -2,7 +2,7 @@
 
 **Owner: Bob. Accuracy read by Second Eye (C's owner), 2 Dec: five corrections applied.** This closes INVENTORY §3, gap 1. It is **an orientation, not a specification.** It describes main as read on 1 Dec 2026 (main `e9567c40`, 318 migrations). The frozen baseline (`docs/rebuild/00`–`16`) and the ADRs are the specifications; the code and migrations are the truth. **Where this page and the code differ, the code is right and this page is corrected.**
 
-> **Refreshed 14 Dec (Pete):** counts below date from 1 Dec unless marked. On main `407c5eed` there are **336 migrations** (latest `20270201100000`), 57 workflow files and the selftest suites have grown (read `selftest/manifest.json`). The tables and their keys: [DATA-MODEL](DATA-MODEL.md). TO VERIFY: Second Eye.
+> **Refreshed 14 Dec (Pete):** counts below date from 1 Dec unless marked. On main `1c3d6829` there are **337 migrations** (latest `20270202100000`), 57 workflow files and the selftest suites have grown (read `selftest/manifest.json`). The tables and their keys: [DATA-MODEL](DATA-MODEL.md). TO VERIFY: Second Eye.
 
 ## 1 · The stack
 

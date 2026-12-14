@@ -1,6 +1,6 @@
 # PINTAR Knowledge Base: start here
 
-**Status: IN COMPLETION. Updated 14 Dec 2026 to main `407c5eed`.** Lines not yet checked by the person who owns the fact are marked «TO VERIFY: <owner>»; what is missing is in [GAPS.md](GAPS.md). When the gaps close, Bob declares the knowledge base complete, and **the owner assesses it independently for continuity, completeness and accuracy** (owner, 7 Dec).
+**Status: IN COMPLETION. Updated 14 Dec 2026 (evening) to main `1c3d6829`.** Lines not yet checked by the person who owns the fact are marked «TO VERIFY: <owner>»; what is missing is in [GAPS.md](GAPS.md). When the gaps close, Bob declares the knowledge base complete, and **the owner assesses it independently for continuity, completeness and accuracy** (owner, 7 Dec).
 
 ## What this is
 

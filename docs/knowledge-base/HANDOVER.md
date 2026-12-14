@@ -1,13 +1,13 @@
 # HANDOVER · the current state of PINTAR
 
-**As of 14 Dec 2026, main `407c5eed` (updated by Pete from the plan of record, 14 Dec 09:00Z; TO VERIFY: Bob, before it is declared current).** Earlier text: 7 Dec 11:50Z (Bob). Refreshed at every completed milestone; that is a closure condition (ACTIVE-GOVERNANCE §2 and §4, owner 7 Dec). **If this date is old, read the latest entries of the plan of record** (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`) on the working branch `claude/bob-41-master-plan`. Until the next consolidation, they are work in progress.
+**As of 14 Dec 2026, evening, main `1c3d6829` (updated by Pete from the plan of record, 14 Dec 21:30Z; TO VERIFY: Bob, before it is declared current).** Earlier text: 7 Dec 11:50Z (Bob). Refreshed at every completed milestone; that is a closure condition (ACTIVE-GOVERNANCE §2 and §4, owner 7 Dec). **If this date is old, read the latest entries of the plan of record** (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`) on the working branch `claude/bob-41-master-plan`. Until the next consolidation, they are work in progress.
 
 ## 1 · Versions
 
 | | Where | State |
 |---|---|---|
-| **main** | `407c5eed` (E7b, PR #79, merged 14 Dec 04:48Z, sha-pinned to `2cef414a`) | main ci on it: success, 19/19. Code, migrations, CI and skills: always read main |
-| **staging** | `pintar-staging`, migration **336**, latest `20270201100000` | Every AR batch to E7b is closed on staging. Synthetic data only |
+| **main** | `1c3d6829` (W1, PR #82; before it P1, PR #81, `8598a1e5`; E7b, PR #79, `407c5eed`) | main ci on `1c3d6829`: success, 19/19 (plan of record, 14 Dec 19:34Z). Code, migrations, CI and skills: always read main |
+| **staging** | `pintar-staging`, migration **337**, latest `20270202100000` | Every unit to P1 is closed on staging (W1 has no migration). Synthetic data only |
 | **production** | `pintar-prod`, migration **111** | **Untouched** (last stated in the plan of record, 8 Dec; TO VERIFY: Bob). Every promotion needs the owner's separate authorisation; gate PR-22 is open |
 
 ## 2 · Active work
@@ -18,11 +18,15 @@
   - **KC1** (key-correction rule): merged 8 Dec, PR #63, main `ec4b494a`, staging 327. KC2 was withdrawn as a walk gap, not a defect.
   - **AR-E, E1 to E7b**: E1 (#65), T1 (#66, test-world collision), E2a (#67, content check; E2b closed as a check), E3a (#64), E3b (#68, test-only), E4a (#69, Pustaka and the owner page), E4b1+E4b4, E4b2, E4b3, E4c (#71), E4d (#74), E5, E6 (test-only), E7 (#77, key reports), E7b (#79, the head-of-department reporting screen).
   - **#80**, the CI proof-reuse gate repair (14 Dec): the historical lookup is skipped for PRs to main; an unreadable job list is never proof.
-- **In planning, no unit open: AR-F/G/H as restructured** (owner approved 9 Dec, 16 units to 11): W1 (the `isi()` conversion with its static ban), F1 (shared form-error line), H1 (shared layout and pin-pill classes), K1 («kamu» register), M1 (sign-in and recovery), S1 (Studio), S2a (Konfigurasi), S2b (Pendataan, Pimpinan, Dekan), S3a (Mengajar), S3b (learner and certificate pages), S4 (the rest, route by route). The consolidated plan goes to the owner first. **No unit opens until he approves it** (owner, 14 Dec).
-- **Open owner decisions on that plan (provisional positions, not approvals):** W1 converts all 297 template-fill points; F1–F4 randomisation proofs (owner, 13 Dec: missing proofs, no migration in 4.1) as one test-only commit; least privilege for learner evidence (`presented_items`, `responses`) for heads of department and the platform administrator; verification-efficiency method; route ownership by journey (L-31 explicit).
+- **AR-F/G/H as restructured: approved by the owner on 14 Dec (decisions 1 to 8 as corrected; 9 to 11 stay deferred), merging strictly in this order:** P1 → W1 → F1 → H1 → K1 → M1 → S1 → S2a → S2b → S3a → S3b → S4. No unit opens before Sharon's review for that unit; Sharon's verification-method review gates every unit. Production remains the owner's.
+  - **P1: merged** (#81, main `8598a1e5`, 14 Dec 13:21Z). A least-privilege correction to the read policies on the tables that hold presented questions and learners' answers: migration `20270202100000`, no grant, function or registry change. Staging AFTER matched (337).
+  - **W1: merged** (#82, main `1c3d6829`): every user-facing sentence is filled by one helper, its gaps named and its values as text, with static rules and a lookup check. Main ci 19/19 on `1c3d6829`; Sharon's closure line was pending at 19:34Z.
+  - **F1: in final preflight.** The randomisation proofs (test-only, eight ids) and the shared form-error foundation. **PR #83** adds the readiness-register row PR-28 (docs only; merges after F1).
+  - **Still ahead:** H1 (shared layout and pin-pill classes), K1 («kamu» register), M1 (sign-in and recovery), S1 (Studio), S2a (Konfigurasi), S2b (Pendataan, Pimpinan, Dekan), S3a (Mengajar), S3b (learner and certificate pages), S4 (everything left, route by route).
+- **Still open for the owner:** decisions 9 to 11 of the F/G/H plan; the narrower head-of-department read (scope and placement); the Paper contract (approved in principle, no implementation); Revision 3.4 (a proposal).
 - **Awaiting the owner's merge:** PR #57, the one-line CLAUDE.md clarification (open at last record; TO VERIFY: Bob).
 - **Then:** Audit 79 Part II; rationalisation (see [I-roadmap](I-roadmap.md)); then 4.5.
-- **Pace:** economical from 14 Dec 12:00Z through the night (owner); the day-close rule (save sessions, do not renew) applies when the owner calls it.
+- **Pace:** normal pace resumed 14 Dec 21:25Z (owner), after an economical night; the day-close rule (save sessions, do not renew) applies when the owner calls it.
 
 ## 3 · The team and how work moves
 
@@ -84,7 +88,7 @@
 
 See ACTIVE-GOVERNANCE §7 and `docs/roadmap/DECISIONS-TO-TRACK.md`. In short:
 - production authorisation (PR-22);
-- the consolidated F/G/H plan (scope, order, W1, least privilege for learner evidence);
+- decisions 9 to 11 of the F/G/H plan (deferred by the owner);
 - the placement of the narrower head-of-department read, which waits for Sharon's accepted dependency inventory (`93c5a666`) and her four additions;
 - the Paper / Post-Assessment recommendation: approved in principle with ten refinements for future roadmap reconciliation; Revision 3.3 is unchanged;
 - merging PR #57;
