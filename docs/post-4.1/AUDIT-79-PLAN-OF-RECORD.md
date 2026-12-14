@@ -3816,3 +3816,6 @@ Order: AR-E's existing closure gates first.
   - Specialists work their queues without the economical batching. Daisy and Z-UX stay engaged as units need them.
   - Pete's knowledge-base PR may come forward at the next natural break, after Sharon's confidentiality review.
 - **Order unchanged:** F1 (in final preflight) → PR #83 → H1 → K1 → M1 → S1 → S2a → S2b → S3a → S3b → S4.
+- **14 Dec 21:36Z — KB branch refreshed.** claude/kb-update-14dec-kb is at 0c1599ab, with main 1c3d6829 merged in. 24 files, all under docs/knowledge-base. Bob checked it: no ids, costs or keys.
+  - The PR comes from this branch, not the older claude/kb-update-14dec.
+  - It goes to Sharon for confidentiality review after F1 FINAL. Pete refreshes it once more before the PR opens.
