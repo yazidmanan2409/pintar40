@@ -37,7 +37,7 @@ All run in the rolled-back world of `selftest/c1w.test.ts` (`jalankan`, the `c1_
 - *Check B (deterministic):* with two different **forced** seeds on the same paper, the option orders differ in at least one question; with the **same** forced seed they are identical. That separates «the order follows the seed» from «the seed is random».
 - *Plant:* set the seed default to a constant. Check A red (all equal). A second plant: remove the item id from the salt; check B red (the same label ranks the same in every question).
 
-**F3 · a confirmed key correction under a shuffled paper**
+**F3 · a confirmed key correction under a shuffled paper** (relies on `RAND-POS`, §3a: the harness answers by label here; `RAND-POS` is where the click-to-label mapping itself is proved)
 - *Check:* two sittings of the same paper with different forced seeds; both answer the same labels (the harness answers by label); a key correction is confirmed through the real path; `hitung_ulang_koreksi_kunci` runs; the two sittings' recalculated results are equal, and equal to the result computed by hand from the labels.
 - *Plant:* make the rescoring map a click through the display position instead of the label (the faulty variant of `sesi_peta_kunci` or the evaluation function, chosen at build from the text on main). The two sittings then disagree; red.
 
@@ -50,9 +50,50 @@ All run in the rolled-back world of `selftest/c1w.test.ts` (`jalankan`, the `c1_
 - *Plants:* drop the sealed-course immutability trigger; drop the quick-test rule trigger. Each plant turns the matching case red.
 - If F4 (a) ever shows a sitting on a definition the guards do not cover, that is a finding, not a test: it comes to the Chief Architect and Sharon as a defect, and this plan's «no migration» stops applying to that item only.
 
+## 3a · Two properties the owner asks to see named (14 Dec): answer-by-position mapping and seed secrecy
+
+Both are **new ids**, `RAND-POS` and `RAND-SEED`, not assertions inside `RAND-F1` or `RAND-F3`. Reason: a failure must say which property broke. `RAND-F3` (a key correction under a shuffled paper) *relies* on `RAND-POS` (the click is recorded as the option that was shown); if the two were one id, a red `RAND-F3` could not tell a rescoring fault from a mapping fault. `RAND-F1` is about order being stable; `RAND-SEED` is about the seed not being readable. Each is a proof of a property that, on `407c5eed`, holds by my reading (below); it is not a fix, and a red on the unplanted code would be a finding for the Chief Architect and Sharon, not a test to adjust.
+
+### `RAND-POS` · a click on a displayed position records the option shown there
+
+**Property.** For every question of a shuffled sitting and every displayed position, a click on that position through `record_answer` records the option whose text the learner was shown at that position.
+
+**What the code does** (read on main): the learner's screen gets each option as `{posisi, teks}` from `session_paper` (built from `option_display_order(session, item)`); the label is **not** shown. `record_answer` takes `{"posisi": n}` (single choice) or a list of positions (multiple choice), maps each position to a label through the same `option_display_order(v_session, v_item)` at answer time, and stores the **label**.
+
+**Assertion.** With the policy `ITEMS_AND_OPTIONS`, a paper of at least 30 single-choice questions of 4 or 5 options and at least 5 multiple-choice questions, one sitting started as the learner:
+1. **Precondition (a vacuity guard):** within every question the option texts are distinct, and for at least 20 of the 30 single-choice questions the displayed order differs from the label order; otherwise the test fails with «not shuffled enough to prove anything».
+2. For each question `q` and each displayed position `p` (read from `session_paper`, as the learner): click `p` with `record_answer` (a fresh client sequence each time); read the stored response as the owner; the stored label's **option text equals the text shown at `p`**.
+3. For each multiple-choice question: each single position, and one fixed pair of positions; the stored label set equals the labels of the texts shown at those positions.
+4. **Count guard:** the number of (question, position) pairs checked is reported and must equal the sum of the options over the questions, so a loop that silently checks nothing is red.
+5. A position that does not exist is refused (the existing behaviour, one line).
+
+**Plants (each must turn the test red, naming the question and position):**
+- **P-POS-1 (the owner's plant):** the answer path maps the position through the **unshuffled** order: in `record_answer`, the single-choice lookup `select d.label … from public.option_display_order(v_session, v_item) d where d.display_position = …` is replaced by the same lookup over `item_options` ordered by label (a function-text replacement in the rolled-back world, with the harness's `PLANT_MISSED` guard if the text drifts).
+- **P-POS-2:** the same for the multiple-choice branch (the `display_position in (…)` lookup).
+- **P-POS-3:** display and answer disagree: the paper is built from an order that differs from the one the answer path uses (a tie-break changed for display only).
+
+### `RAND-SEED` · no role can read a sitting's shuffle seed
+
+**Property.** No learner and no staff role can read `assessment_sessions.shuffle_seed`, by a direct table read or through any function they can execute.
+
+**Measured on `407c5eed` (local database built from main's migrations):** the column exists only on `assessment_sessions` (`bigint`, default a random value); `authenticated` holds column-level `SELECT` on 24 columns of that table and **the seed is not one of them**; `anon` holds none; `has_column_privilege` is false for both; the data API therefore cannot select it. Only three functions name the column (`assemble_session`, `enforce_session_provenance`, `option_display_order`), and none is executable by `authenticated`, `anon` or `PUBLIC` (`seeded_index`, which turns it into a rank, is not either). Functions that load a whole sitting row into a variable (`session_outcome`, `session_review`, `terminate_session`, `extend_session_deadline`) return fixed columns or a built object, not the row. **This reading is lexical and is not the proof; the assertion below is.**
+
+**Assertion (four parts):**
+- **(a) the catalog:** no row of `information_schema.column_privileges` gives `anon`, `authenticated` or `PUBLIC` a privilege on `shuffle_seed`; `has_column_privilege` is false for `anon` and `authenticated`; the set of relations that have the column is exactly `{assessment_sessions}` (no view or copy).
+- **(b) direct reads as each identity** (an unrelated learner, the sitting's learner, a teacher, a head of department, the school administrator, the dean, the platform administrator, and `anon`): `select shuffle_seed from public.assessment_sessions` is refused with `42501`, and so is `select *` (stated: the data API's `select=*` therefore fails, and clients must name columns).
+- **(c) the function surface, by the catalog:** no function executable by `anon`, `authenticated` or `PUBLIC` names `shuffle_seed` in its body or returns the sitting row type or a set of it, and the four internal functions (`assemble_session`, `enforce_session_provenance`, `option_display_order`, `seeded_index`) are **explicitly** not executable by those three, so a later grant is caught. The rule over-approximates and never claims more than it checks.
+- **(d) a canary, as each identity:** a distinctive seed value is set on a test sitting (a forced edit, as the other tests do); every function executable by `authenticated` whose signature takes a sitting, presented item, class or assignment is **enumerated from the catalog** and called with the fixture's ids; the results are searched, as text, for the canary's decimal and hexadecimal forms; none may contain it. The test **reports how many functions it exercised and lists those it could not call** (arguments it cannot supply), so a shrinking set is visible and a function added later is included automatically.
+
+**Plants:**
+- **P-SEED-1 (the owner's plant):** `grant select (shuffle_seed) on public.assessment_sessions to authenticated`, so the seed is readable to the learner: (a) and (b) turn red.
+- **P-SEED-2:** a function executable by `authenticated` that returns the seed (`session_state` rebuilt with `'seed', v_s.shuffle_seed` in its object): (c) and (d) turn red.
+- **P-SEED-3:** a view over `assessment_sessions` that selects the seed, granted to `authenticated`: (a) turns red (a second relation has the column).
+
+**Limits, stated:** the canary exercises the functions it can call; a leak through a path that needs arguments the test cannot supply is not seen, which is why (c) is a catalog rule and not left to (d). The service role and the database owner read the seed by design (the engine needs it); they are not «learner or staff roles». Logs and backups are outside the test.
+
 ## 4 · Files and ids
 
-- One new file `selftest/<name>-db.test.ts` (the build names it), ids `RAND-F1`, `RAND-F2`, `RAND-F3`, `RAND-F4A`, `RAND-F4C`, `RAND-GOLD`; manifest entries (each `proves` names an artefact), registration in `static.test.ts`; the migration-count pin is unchanged because there is no migration.
+- One new file `selftest/<name>-db.test.ts` (the build names it), ids `RAND-F1`, `RAND-F2`, `RAND-F3`, `RAND-F4A`, `RAND-F4C`, `RAND-GOLD`, **`RAND-POS`** and **`RAND-SEED`**; manifest entries (each `proves` names an artefact), registration in `static.test.ts`; the migration-count pin is unchanged because there is no migration.
 - A DB test: the static gate does not run it, so it is run with the harness installed and the database reset (`--only=` its ids), and in the preflight suite.
 - No change under `supabase/`, `src/`, `.github`, `.claude`, `CLAUDE.md`.
 
@@ -60,7 +101,7 @@ All run in the rolled-back world of `selftest/c1w.test.ts` (`jalankan`, the `c1_
 
 Preflight is a full run per unit whatever it holds, so a proof that rides a unit costs no extra preflight, and a proof in a unit of its own costs one. W1 (G1 + G2) is words only and touches no database file; the proofs would be a second concern in it.
 
-**Recommendation: all six ride unit F (forms)**, as one commit of their own, test-only, so the unit's diff keeps the proofs apart from the form changes and the proofs can be read, and if need be reverted, as a unit. Reasons: F is the first of the three units that has a database-facing preflight to run anyway; none of the proofs depends on a form change; and they do not need to wait for H.
+**Recommendation: all eight ride unit F (forms; F1 in the owner's order of 14 Dec, P1 → W1 → F1 → H1 → K1 → M1 → S1 → S2a → S2b → S3a → S3b → S4)**, as one commit of their own, test-only, so the unit's diff keeps the proofs apart from the form changes and the proofs can be read, and if need be reverted, as a unit. Reasons: F is the first of the three units that has a database-facing preflight to run anyway; none of the proofs depends on a form change; and they do not need to wait for H.
 - *Alternative:* split F4 (a) and (c) to unit G or H if the unit F is already large when it opens. They share no code with F1–F3.
 - *Alternative, not recommended:* a unit of its own with no other change: one extra full preflight, for tests the owner has already decided carry no change.
 
