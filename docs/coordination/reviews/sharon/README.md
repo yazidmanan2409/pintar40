@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-14 21:50Z | Knowledge-base PR (confidentiality) | clean of secrets and personal data; PASS once two aggregation/wording trims are done (neutral record) | 3d9555e6 | [KB-CONFIDENTIALITY-REVIEW-3d9555e6.md](KB-CONFIDENTIALITY-REVIEW-3d9555e6.md) |
 | 2026-12-14 19:50Z | F1 proofs (selftest/rand-db.test.ts) | golden vector VERIFIED independently (PostgreSQL's hash reimplemented; 7 literals and the order match); accepted; one addition: pin the salts as assemble_session uses them | 5c1f2a7b | [F1-PROOFS-REVIEW-5c1f2a7b.md](F1-PROOFS-REVIEW-5c1f2a7b.md) |
 | 2026-12-14 19:40Z | W1 closure | CLOSED: merge 1c3d6829, main ci 49363149330 success 19/19; no S8 | 1c3d6829 | [W1-REVIEW-af0983d8.md](W1-REVIEW-af0983d8.md) |
 | 2026-12-14 18:32Z | W1 (PR #82) | FINAL on 50db5074 (ci 49344044600 success 1794/0; journeys 49351947217 success RELEASE_SHA 50db5074; S2 PASS; Z-UX and Daisy PASS carried; no migration, no S8) | 50db5074 | [W1-REVIEW-af0983d8.md](W1-REVIEW-af0983d8.md) |
