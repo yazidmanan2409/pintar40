@@ -163,7 +163,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
   // the new one once extended, the current one when the new end was not later. The page's own copy reader is the
   // module's, filling that one token pair from the row acted on (set below, once it is read) for this request only.
   const isiPm: { jam: string | null } = { jam: null };
-  const s = (event: HleEvent) => { const v = t(event, "staff"); return isiPm.jam ? v.replace("{jam}\u00a0{zona}", isiPm.jam) : v; };
+  const s = (event: HleEvent) => { const v = t(event, "staff"); return isiPm.jam ? isi(v, { jam_zona: isiPm.jam }) : v; };
   // The viewer (DAISY-02/03); their roles are read by the shared navigation (NavKonfigurasi, R-10).
   const viewer = await currentViewer();
   const supabase = await supabaseServer();
@@ -1624,7 +1624,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                           <div className="grid gap-2 rounded-[var(--radius-1)] bg-surface-2 px-3 py-2" role="group" aria-labelledby={`perpanjang-${w.id}`} data-perpanjang="">
                             <h3 id={`perpanjang-${w.id}`} className="font-medium">{sl("config.pemeliharaan.perpanjang.judul")}</h3>
                             {barisPm.ends_at ? (
-                              <p className="text-ink-2">{sl("config.pemeliharaan.perpanjang.sekarang").replace("{jam}\u00a0{zona}", jamPm(barisPm.ends_at, zonaBarisPm))}</p>
+                              <p className="text-ink-2">{isi(sl("config.pemeliharaan.perpanjang.sekarang"), { jam_zona: jamPm(barisPm.ends_at, zonaBarisPm) })}</p>
                             ) : null}
                             <form method="get" action="/konfigurasi/pemeliharaan#pin-pm-daftar" className="flex flex-wrap items-end gap-2">
                               <input type="hidden" name="panjang" value={w.id} />

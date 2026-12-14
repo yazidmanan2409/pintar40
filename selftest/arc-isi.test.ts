@@ -78,6 +78,8 @@ export function periksaIsi(ts: typeof import("typescript"), berkas: string, teks
           while (ts.isParenthesizedExpression(r) || ts.isNonNullExpression(r) || ts.isAsExpression(r)) r = r.expression;
           if (ts.isCallExpression(r) && ts.isIdentifier(r.expression) && LOOKUP.includes(r.expression.text)) lapor("R4", n);
         }
+        // R6: Reflect.apply(String.prototype.replace, …)
+        if (n.expression.expression.getText() === "Reflect" && n.expression.name.text === "apply" && a0 && ts.isPropertyAccessExpression(a0) && [...REP, "split"].includes(a0.name.text)) lapor("R6", n);
         // R6: through .call / .apply / .bind
         if (["call", "apply", "bind"].includes(nama)) {
           const inner = n.expression.expression;
@@ -114,6 +116,9 @@ const PLANTS: Array<[string, string, string]> = [
   ["R6", "String.prototype.replace.call(s('x.y'), a, b);", ".replace reached through .call"],
   ["R6", "const r = s('x.y')[\"replace\"](a, b);", "element access to replace"],
   ["R6", "const { replace } = text; replace.call(text, a, b);", "a destructured replace"],
+  ["R6", "Reflect.apply(String.prototype.replace, s('x.y'), [a, b]);", "Reflect.apply of replace"],
+  ["R1", "s('x.y').replace?.('{n}', v);", "an optional call of replace"],
+  ["R1", "s('x.y')?.replace('{n}', v);", "an optional chain to replace"],
 ];
 
 export const arcIsiTests: SelfTest[] = [
