@@ -3537,3 +3537,7 @@ Order: AR-E's existing closure gates first.
   - Contamination was reproduced on a shared clone and removed on a fresh one.
   - Limits: the seven pg_cron files and application-facility tests run on the primary. Not yet tested: the whole suite on clones, parallel clones, and the upgrade test.
   - **Adopted for S1 only,** within decision 6 and under Sharon's addition 4: a clone result counts only after the two-order check passes on that tree, and whatever a clone does not carry runs on the primary. S2 and S3 stay unchanged.
+- **14 Dec 10:06Z — W1 site table** (ar79/fgh-prep 6f7f8fdd, W1-SITE-TABLE.md):
+  - 274 fill sites and 25 other placeholder uses: 222 mechanical, 52 by hand, 75 filling a word a person typed.
+  - The six L2 mismatches were read; none shows a placeholder unfilled. One (the maintenance {jam}+{zona} pair) needs a conversion decision with Daisy.
+  - The plan's «326 sites» was counted from lines (301 lines + 25). Second Eye is asked to reconcile lines with sites in the table, and the plan's figure will be corrected from his reconciliation. The scope is unchanged: every matching line is covered.
