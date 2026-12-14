@@ -17,3 +17,13 @@ My ruling of 15:32Z (W1-RULINGS-074d2eb0.md) accepted the exemption of five file
 2. ci and journeys conclusions with RELEASE_SHA; S2 and S3 on the same commit.
 3. Z-UX's family walks and Daisy's screens PASS on the sha walked; the three `{jam_zona}` keys accepted by Daisy (the PR says so).
 4. The L-23 / ruling 8 record by Bob and Daisy.
+
+## FINAL on 50db507441c8e17a2542851dc372ae8b21e1efa9 (PR #82, base main 8598a1e5, unmoved), read 14 Dec ~18:30Z
+- Net diff since af0983d8 (the sha I reviewed): `selftest/arc-lokal.test.ts` and `selftest/manifest.json` only (read from the file list; the render tests for FormAktivasi/FormCabut/FormTerbitUlang that Second Eye had added were removed by a plain revert). `src/` identical to af0983d8. Whole PR: 113 files under `src/` and `selftest/` only.
+- My G2a tightening is in: per-file counts (1, 2, 1, 1, 2 = 7) with equality, and W1-L02's plants (a sixth file on the list, a sixth file with a finding, an extra finding in an exempt file, a repair).
+- ci run 49344044600 on 50db5074: success (17:46:20Z), 19 of 19 jobs; selftest log: W1-I01..I03, W1-G01/G02, W1-R01/R02, W1-L01/L02, W1-X01..X03, ARC-K01, B5A-PIMPINAN-K01, L151-S06, D2R-H18 PASS; 1794 passed, 0 failed, 0 skipped.
+- journeys run 49351947217: success (18:20:20Z), jobs A and B success, RELEASE_SHA 50db5074 in both job logs.
+- S2 local: `preflight: PASS` on the exact tree, read by Second Eye at 18:20Z (suite 1793 passed + 1 justified local skip = the 1794 of CI); S3 is the ci run above; same commit.
+- Z-UX: 19 pages, ID+EN, 1280/390/320, no findings, plant red, on 52dfd3e3 (src identical to this head). Daisy: words and screens PASS on 52dfd3e3, carried (src unchanged; two selftest files differ), 32 keys.
+- L-23 supersedes Terminology v1 ruling 8 on the leaders' pages: recorded in the plan of record, ruling 8 struck through. B5A-PIMPINAN-K01 confirmed.
+- HAND sites and restated pins reviewed individually above. **FINAL.** No migration, so no S8. Merge sha-pinned is Bob's.

@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-14 18:32Z | W1 (PR #82) | FINAL on 50db5074 (ci 49344044600 success 1794/0; journeys 49351947217 success RELEASE_SHA 50db5074; S2 PASS; Z-UX and Daisy PASS carried; no migration, no S8) | 50db5074 | [W1-REVIEW-af0983d8.md](W1-REVIEW-af0983d8.md) |
 | 2026-12-14 17:05Z | W1 (PR #82) content review | content MET (helper, HAND sites, 25 pins, unexercised files); one in-scope finding: G2a per-file counts and two plants are not in this sha; FINAL waits for a new test-only sha | af0983d8 | [W1-REVIEW-af0983d8.md](W1-REVIEW-af0983d8.md) |
 | 2026-12-14 15:40Z | W1 rulings: G2a exemption of five files; B5A-PIMPINAN-K01 Peserta → Murid | exemption accepted as a ratchet with per-file counts and two plants; restatement confirmed if L-23 is recorded as superseding ruling 8 | 074d2eb0 | [W1-RULINGS-074d2eb0.md](W1-RULINGS-074d2eb0.md) |
 | 2026-12-14 14:40Z | W1 step 0 decisions record | accepted; 274 sites, six L2 cases named, R6 chosen (additions), pinned G2a list; conditions 4, 5, 8, 9 open until conversion | 47986baf | [W1-STEP0-REVIEW-47986baf.md](W1-STEP0-REVIEW-47986baf.md) |
