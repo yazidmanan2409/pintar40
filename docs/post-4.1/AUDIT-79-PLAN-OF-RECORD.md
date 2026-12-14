@@ -3599,3 +3599,10 @@ Order: AR-E's existing closure gates first.
   - The head of department (kaprodi) exists in bob43's world and holds all three capabilities at its node. Its responses and presented_items sets were already empty on main, because no sitting with responses sits in its node. The learners' own sittings also have no responses.
   - So bob43 is not evidence for P1's effect on the head of department. That evidence is P1-D01 and fable37, which were red first and pass on dae1f78a.
   - Sharon decides: FINAL on dae1f78a as is, or a bob43 world change (a new commit and S2). Bob holds the merge until she answers.
+
+### 14 Dec 13:21Z — P1 MERGED (#81, main 8598a1e5)
+
+- **Sharon FINAL on dae1f78a** (P1-REVIEW-dae1f78a.md; her branch head 8d34b4d2). The floor of 10 is tight.
+- **Carry-forward, not a condition:** give bob43's world a sitting with responses in Kelas A when that file is next touched.
+- **Merge:** sha-pinned at dae1f78a, merge commit 8598a1e5, parents 407c5eed and dae1f78a.
+- **Next:** the staging workflow, main ci, and staging AFTER per Sharon's list.
