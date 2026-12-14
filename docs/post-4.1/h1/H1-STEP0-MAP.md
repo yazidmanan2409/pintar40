@@ -80,7 +80,7 @@ Commits 3 to 7 shrink or vanish where H1-0 shows a finding does not reproduce. *
 
 ## 7 · Constraints H1 keeps
 
-- **H1 never touches the no-store helper.** The files that set cache headers today are `src/proxy.ts`, `src/app/api/aktifkan/_jawab.ts`, `src/app/api/masuk/kartu/route.ts` and `src/app/mulai/route.ts` (`grep -ril cache-control src`). I read «the no-store helper» as these; a static guard lists them and fails a diff that includes one. Bob to name the helper if it is another file.
+- **H1 never touches the no-store helper.** Bob's answer (23:53Z, Sharon's ruling final if she reads it differently): the helper is `jawab` in `src/app/api/aktifkan/_jawab.ts`, the one no-store helper of L-142 / BOB-26, through which every response carrying a secret goes; `src/app/api/akun/foto/route.ts` and `src/app/api/masuk/kartu/route.ts` import it as `jawabRahasia`, and AR-B's static guard keeps it that way. H1 is layout and CSS, so it touches none of the cache-header files (`src/proxy.ts`, `_jawab.ts`, `src/app/api/akun/foto/route.ts`, `src/app/api/masuk/kartu/route.ts`, `src/app/mulai/route.ts`) and no file under `src/app/api/`. That is stricter than the rule and kept on purpose. **The guard is a red-first check:** a static test over each H1 commit's file list (`git diff --name-only <base>..<commit>`) that fails when the list holds any of those five files or any path under `src/app/api/`; its plant is a commit-list fixture that includes `src/proxy.ts`, which must turn it red.
 - No migration, no RPC, no grant. No new dependency. No change to the sign-in, activation, recovery or card forms (L-76/L-78 class).
 - Plan §0a: the learner bar is checked at 320, not only `/konfigurasi`.
 - Screen-reader pass per changed surface is Z-UX's; the plan's AR-H assertion is captures at 320, 390 and 1280 plus that pass.
@@ -90,4 +90,4 @@ Commits 3 to 7 shrink or vanish where H1-0 shows a finding does not reproduce. *
 - **Sharon:** the scope of commit 1 (L-01 is app-wide: which links count as «in running text»), the guard in §7, and that no cache or auth path is in the diff.
 - **Z-UX:** the walk plan: pages (§4), widths, ID/EN, the capture names, the screen-reader pass per commit.
 - **Daisy:** the candidate strings of commits 3, 6, 7, before any code.
-- **Bob:** the helper's name (§7).
+- **Bob:** answered, see §7.
