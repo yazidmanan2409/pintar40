@@ -1,6 +1,6 @@
 # F1–F4 · proofs plan: the order a learner saw is the order that is recorded (test-only)
 
-**Status: DRAFT for the Chief Architect. Preparation only: nothing is built, no unit is open, nothing is merged.** Author: Second Eye, 14 Dec 2026. Base: main `def837d3`. Owner decision (13 Dec): **test-only, no migration, no change to the engine**. Sources: `RANDOMISATION-REVIEW.md` and `F4-WALK.md` (records branch `ar79/maps-e4d-e5-e7`, 13 Dec), the functions named below as they stand on main.
+**Status: DRAFT 2, preparation only: nothing is built, no unit is open, nothing is merged.** Author: Second Eye. Draft 1 was written on `def837d3`; this one is re-read on main **`407c5eed`**: the functions named below all exist in the database built from main's migrations (`seeded_index`, `option_display_order`, `record_answer`, `open_assessment_session`, `start_learning_session`, `save_assessment_definition`, `hitung_ulang_koreksi_kunci`, `sesi_peta_kunci`), and E7b's migration names none of them (searched). Owner position (14 Dec ~05:00Z, provisional, not an approval): **the proofs are agreed as one test-only commit; no migration, no speculative architecture, no product change unless a test uncovers an actual defect.** Owner decision (13 Dec): test-only. Sources: `RANDOMISATION-REVIEW.md` and `F4-WALK.md` (records branch `ar79/maps-e4d-e5-e7`, 13 Dec), the functions named below as they stand on main.
 
 ## 1 · What each proof states
 
