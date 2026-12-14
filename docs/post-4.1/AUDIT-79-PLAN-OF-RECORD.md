@@ -3636,3 +3636,8 @@ Order: AR-E's existing closure gates first.
 - **Needs Daisy:** konfigurasi:1612 is proposed to become one token {jam_zona} in one key (ID and EN), with an alternative given.
 - **Discipline note (Second Eye's own report):** his plant run used --no-verify on a local throw-away branch, never pushed and since deleted. No hook is bypassed anywhere, including locally; this is restated to the team.
 - **Next:** galat-kontrak.ts alone and first, then the G1 helper with injection tests. Sharon reviews the decisions record.
+- **14 Dec 14:21Z — P1 CLOSED ON STAGING (Sharon S8).**
+  - Her read: main ci on 8598a1e5 19/19. Bob's earlier 20/20 counted all check runs on the commit.
+  - Local T-md5 equals staging.
+  - Carry-forward: a sitting with responses in Kelas A in bob43's world, when that file is next touched.
+  - **F/G/H: 1 of 12 units done.**
