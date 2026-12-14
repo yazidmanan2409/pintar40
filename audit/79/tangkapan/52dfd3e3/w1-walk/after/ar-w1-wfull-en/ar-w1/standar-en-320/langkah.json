@@ -1,0 +1,320 @@
+{
+  "perjalanan": "ar-w1",
+  "nama": "AR-F/G/H W1 · the family walks",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia dua sekolah + bootstrap (sintetis)"
+  ],
+  "mulai": "2026-12-14T17:44:08.342Z",
+  "langkah": [
+    {
+      "id": "W1-konfigurasi",
+      "judul": "konfigurasi: /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-W1-konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/konfigurasi"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:44:16.027Z",
+      "url": "/konfigurasi",
+      "ms": 2617
+    },
+    {
+      "id": "W1-kenaikan",
+      "judul": "kenaikan (inside konfigurasi): /konfigurasi#kenaikan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-W1-kenaikan"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/konfigurasi"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:44:18.645Z",
+      "url": "/konfigurasi",
+      "ms": 952
+    },
+    {
+      "id": "W1-sertifikat",
+      "judul": "konfigurasi/sertifikat: /konfigurasi/sertifikat",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-W1-sertifikat"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/konfigurasi/sertifikat"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:44:19.598Z",
+      "url": "/konfigurasi/sertifikat",
+      "ms": 2056
+    },
+    {
+      "id": "W1-staf",
+      "judul": "konfigurasi/staf: /konfigurasi/staf",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-W1-staf"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/konfigurasi/staf"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:44:21.654Z",
+      "url": "/konfigurasi/staf",
+      "ms": 2050
+    },
+    {
+      "id": "W1-aktivasi",
+      "judul": "aktivasi: /aktivasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-W1-aktivasi"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/aktivasi"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:44:23.704Z",
+      "url": "/aktivasi",
+      "ms": 2055
+    },
+    {
+      "id": "W1-pendataan",
+      "judul": "pendataan: /pendataan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-W1-pendataan"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/pendataan"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:44:25.759Z",
+      "url": "/pendataan",
+      "ms": 1918
+    },
+    {
+      "id": "W1-pemeliharaan",
+      "judul": "pemeliharaan: /pemeliharaan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-W1-pemeliharaan"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/pemeliharaan"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:44:27.677Z",
+      "url": "/pemeliharaan",
+      "ms": 1776
+    },
+    {
+      "id": "W1-studio",
+      "judul": "studio: /studio",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-W1-studio"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/studio"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:44:38.277Z",
+      "url": "/studio",
+      "ms": 2175
+    },
+    {
+      "id": "W1-studio-bank",
+      "judul": "studio/bank: /studio/bank",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-W1-studio-bank"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/studio/bank"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:44:40.452Z",
+      "url": "/studio/bank",
+      "ms": 1997
+    },
+    {
+      "id": "W1-studio-tinjau",
+      "judul": "studio/tinjau: /studio/tinjau",
+      "hasil": "SAMPAI",
+      "layar": [
+        "10-W1-studio-tinjau"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/studio/tinjau"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:44:49.962Z",
+      "url": "/studio/tinjau",
+      "ms": 2116
+    },
+    {
+      "id": "W1-mengajar",
+      "judul": "mengajar: /mengajar",
+      "hasil": "SAMPAI",
+      "layar": [
+        "11-W1-mengajar"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/mengajar"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:45:00.098Z",
+      "url": "/mengajar",
+      "ms": 2562
+    },
+    {
+      "id": "W1-mengajar-kelas",
+      "judul": "mengajar/[kelas]: /mengajar/51c4e759-654b-4b2d-a3bd-332c5d001b0b",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-W1-mengajar-kelas"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/mengajar/51c4e759-654b-4b2d-a3bd-332c5d001b0b"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:45:02.660Z",
+      "url": "/mengajar/51c4e759-654b-4b2d-a3bd-332c5d001b0b",
+      "ms": 2426
+    },
+    {
+      "id": "W1-edukator",
+      "judul": "edukator/ringkasan: /edukator/ringkasan?kelas=51c4e759-654b-4b2d-a3bd-332c5d001b0b&dari=kelas",
+      "hasil": "SAMPAI",
+      "layar": [
+        "13-W1-edukator"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/edukator/ringkasan"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:45:05.086Z",
+      "url": "/edukator/ringkasan",
+      "ms": 2013
+    },
+    {
+      "id": "W1-pimpinan",
+      "judul": "pimpinan (laporan): /pimpinan/a98a74df-9b36-433e-ac4a-243979f2d13b",
+      "hasil": "SAMPAI",
+      "layar": [
+        "14-W1-pimpinan"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/pimpinan/a98a74df-9b36-433e-ac4a-243979f2d13b"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:45:14.644Z",
+      "url": "/pimpinan/a98a74df-9b36-433e-ac4a-243979f2d13b",
+      "ms": 2077
+    },
+    {
+      "id": "W1-dekan",
+      "judul": "dekan/ringkasan: /dekan/ringkasan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "15-W1-dekan"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/dekan/ringkasan"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:45:24.494Z",
+      "url": "/dekan/ringkasan",
+      "ms": 1805
+    },
+    {
+      "id": "W1-belajar",
+      "judul": "belajar: /belajar",
+      "hasil": "SAMPAI",
+      "layar": [
+        "16-W1-belajar"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:45:33.940Z",
+      "url": "/belajar",
+      "ms": 2288
+    },
+    {
+      "id": "W1-belajar-hasil",
+      "judul": "belajar/hasil: /belajar/hasil",
+      "hasil": "SAMPAI",
+      "layar": [
+        "17-W1-belajar-hasil"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/hasil"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:45:36.228Z",
+      "url": "/belajar/hasil",
+      "ms": 2082
+    },
+    {
+      "id": "W1-lapor",
+      "judul": "lapor: /lapor",
+      "hasil": "SAMPAI",
+      "layar": [
+        "18-W1-lapor"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/lapor"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:45:45.498Z",
+      "url": "/lapor",
+      "ms": 1840
+    },
+    {
+      "id": "W1-lapor-saya",
+      "judul": "lapor/saya: /lapor/saya",
+      "hasil": "SAMPAI",
+      "layar": [
+        "19-W1-lapor-saya"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/lapor/saya"
+      },
+      "tab": 0,
+      "t0": "2026-12-14T17:45:47.338Z",
+      "url": "/lapor/saya",
+      "ms": 1827
+    }
+  ],
+  "selesai": "2026-12-14T17:45:49.165Z",
+  "sampai_akhir": true
+}

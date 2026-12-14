@@ -1,0 +1,32 @@
+EVIDENCE PACKAGE · AR-F/G/H W1 family walks
+Run validity: ACCEPTED
+Product commit: 8598a1e5ebb8c915ea093dcab37c81fee13f57d0 (siap.sh --app READY: siap: disk ok (46.4G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 5525 from /home/user/ard2, stamped 8598a1e5ebb8); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-w1-wmain-en); READY; last migration after load 20270202100000)
+Script commit: 6654c3e2053352155df28ae419d8cd29fbc347fe
+Run: 2026-12-14T17:17:28.409Z to 2026-12-14T17:20:33.590Z. Chromium, EN.
+Viewports: 1280x900
+Remote head: main: 8598a1e5ebb8c915ea093dcab37c81fee13f57d0 at the start (2026-12-14T17:17:29.813Z), 8598a1e5ebb8c915ea093dcab37c81fee13f57d0 at the end (2026-12-14T17:20:33.051Z); asked 8598a1e5ebb8c915ea093dcab37c81fee13f57d0: SAME
+Steps: 19 REACHED, 0 STOPPED. Assertions: 19 HIJAU, 0 MERAH (1 file(s) ar-w1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 19 PNG(s).
+Stated limit: the certificate print and /verifikasi/[token] are walked by j2; the before/after word comparison is audit/perjalanan/w1-banding.py; the L-31 five-point walk is S4's, not W1's; no report is submitted here
+Files:
+  ar-w1/standar-en-1280/ar-w1.jsonl
+  ar-w1/standar-en-1280/langkah.json
+  ar-w1/standar-en-1280/01-W1-konfigurasi.png
+  ar-w1/standar-en-1280/02-W1-kenaikan.png
+  ar-w1/standar-en-1280/03-W1-sertifikat.png
+  ar-w1/standar-en-1280/04-W1-staf.png
+  ar-w1/standar-en-1280/05-W1-aktivasi.png
+  ar-w1/standar-en-1280/06-W1-pendataan.png
+  ar-w1/standar-en-1280/07-W1-pemeliharaan.png
+  ar-w1/standar-en-1280/08-W1-studio.png
+  ar-w1/standar-en-1280/09-W1-studio-bank.png
+  ar-w1/standar-en-1280/10-W1-studio-tinjau.png
+  ar-w1/standar-en-1280/11-W1-mengajar.png
+  ar-w1/standar-en-1280/12-W1-mengajar-kelas.png
+  ar-w1/standar-en-1280/13-W1-edukator.png
+  ar-w1/standar-en-1280/14-W1-pimpinan.png
+  ar-w1/standar-en-1280/15-W1-dekan.png
+  ar-w1/standar-en-1280/16-W1-belajar.png
+  ar-w1/standar-en-1280/17-W1-belajar-hasil.png
+  ar-w1/standar-en-1280/18-W1-lapor.png
+  ar-w1/standar-en-1280/19-W1-lapor-saya.png
