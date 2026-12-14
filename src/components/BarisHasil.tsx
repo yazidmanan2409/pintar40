@@ -28,6 +28,7 @@ export default function BarisHasil({
   children,
   id,
   kelas,
+  fokus,
 }: {
   /** ok: it was done; gagal: it was not; netral: neither, a note. */
   nada: "ok" | "gagal" | "netral";
@@ -35,13 +36,15 @@ export default function BarisHasil({
   id?: string;
   /** A block result's own class, in place of the line's. */
   kelas?: string;
+  /** F1: the line can be the target of focus (a refusal about the whole form moves focus here once). */
+  fokus?: boolean;
 }) {
   const baris = useRef<HTMLDivElement>(null);
   useEffect(() => {
     baris.current?.scrollIntoView({ block: "nearest" });
   }, []);
   return (
-    <div ref={baris} id={id} className={`${kelas ?? "pin-msg pin-hasil"} pin-hasil-${nada}`} role={nada === "gagal" ? "alert" : "status"}>
+    <div ref={baris} id={id} tabIndex={fokus ? -1 : undefined} className={`${kelas ?? "pin-msg pin-hasil"} pin-hasil-${nada}`} role={nada === "gagal" ? "alert" : "status"}>
       {nada === "ok" && !kelas ? <span className="pin-centang" aria-hidden="true">✓</span> : null}
       {children}
     </div>

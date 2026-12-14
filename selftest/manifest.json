@@ -9478,6 +9478,71 @@
       "id": "W1-X03",
       "runner": "static",
       "proves": "AR-79 W1 L3, selftest/w1-render.test.ts executes a render of CariTunggu, and its rendered output: the count line with and without a typed search, in both languages: the count is drawn, never the word undefined, never an unfilled gap."
+    },
+    {
+      "id": "RAND-POS",
+      "runner": "static",
+      "proves": "AR-79 F1, selftest/rand-db.test.ts executes the real functions in the database, rolled back, and reads their output, on a 40-question paper of five options each (34 single choice, 6 multiple choice) through the real upload, release, assignment and start path: for every question and every displayed position, a click through record_answer stores the option whose text session_paper showed at that position (multiple choice: each single position and the pair 2 and 4); a vacuity guard (at least 20 of 34 single-choice questions drawn out of label order, no two options of a question with the same text) and a count guard (200 clicks checked); positions 0 and 6 are refused; three plants (the single-choice and the multiple-choice answer path mapped through the unshuffled order, and the paper drawing two options' texts crossed) each turn it red and name the question and position"
+    },
+    {
+      "id": "RAND-SEED",
+      "runner": "static",
+      "proves": "AR-79 F1 (Sharon's RAND-SEED addition), selftest/rand-db.test.ts executes the real functions in the database, rolled back, and reads their output: no learner and no staff role can read a sitting's shuffle seed, as nine people each with a sign-in (an unrelated learner, the sitting's learner, a teacher, a head of department, the school administrator, the dean, the platform administrator, a professional-learning participant and head) and a signed-out caller (ten identities): (a) the catalog gives anon, authenticated and PUBLIC no privilege on the column and only the sitting table carries it, (b) a direct read of the column and a select of every column are refused with 42501 and the refusal does not carry the value, (c) no function executable by an app role names the column, returns the sitting row type or serialises a bare row beside it unless named with a reason, and the four internal functions are executable by nobody, (d) a canary seed is searched for, as text, in the answer or refusal of every function taking a sitting, presented item, class or assignment; the count of functions exercised and those that could not be called are reported; four plants (the column granted, a function returning it, a view selecting it, a function serialising the whole row) each turn their parts red"
+    },
+    {
+      "id": "RAND-GOLD",
+      "runner": "static",
+      "proves": "AR-79 F1 (Sharon's condition on the golden vector), selftest/rand-db.test.ts executes the real functions in the database, rolled back, and reads their output: seeded_index and option_display_order are pinned to literals produced once from the function (a fixed seed and question: the five option ranks, the paper salt, the draw salt, and the resulting order of the five options), so a change of the hash or its salt is a decision, not a side effect; the plant (one character of the salt joiner) turns it red"
+    },
+    {
+      "id": "RAND-F1",
+      "runner": "static",
+      "proves": "AR-79 F1, selftest/rand-db.test.ts executes the real functions in the database, rolled back, and reads their output: the order of the 40 questions and of every question's options a learner sees is the same on the first read, after a pause with an answer given and a second sign-in, and on a third read, and the learner's own paper (option texts by position) is the same twice; a vacuity guard requires the paper to be shuffled; NONE and ITEMS leave the options in label order; the plant (an option order that takes a read-time input) turns it red"
+    },
+    {
+      "id": "RAND-F2",
+      "runner": "static",
+      "proves": "AR-79 F1, selftest/rand-db.test.ts executes the real functions in the database, rolled back, and reads their output: the order is independent per learner and per sitting: four sittings through the real start path (two learners, each with a first attempt and a retake) draw seeds that are not all equal and are shown option orders that differ wherever the seeds differ (check A); with forced seeds the order follows the seed (the same seed gives the same order on any sitting, two seeds give two orders) and the arrangement differs from question to question (check B); two plants (a constant seed default, the question left out of the salt) each turn it red"
+    },
+    {
+      "id": "RAND-F3",
+      "runner": "static",
+      "proves": "AR-79 F1, selftest/rand-db.test.ts executes the real functions in the database, rolled back, and reads their output: when a key correction is confirmed under a shuffled paper, the result depends on the labels a learner chose, not on where the options were drawn: two sittings of one paper under different forced seeds, both answering the same labels, are rescored through the real path (proposed by the school's administrator, confirmed by a head of department, hitung_ulang_koreksi_kunci) to the same result, which equals the result worked out by hand from the labels; the plant (the rescoring reading the key through the sitting's display position) turns it red"
+    },
+    {
+      "id": "RAND-F4A",
+      "runner": "static",
+      "proves": "AR-79 F1, selftest/rand-db.test.ts executes the real functions in the database, rolled back, and reads their output: an unsealed or withdrawn release cannot be sat: through start_learning_session, for a learning assignment and for a quick test, a start on a release that is INGESTED, STRUCTURED, VALIDATED, VALIDATION_FAILED, IN_REVIEW, APPROVED, FROZEN or SUPERSEDED-and-withdrawn is refused for the release and no sitting row exists afterwards; a PUBLISHED and a SUPERSEDED release are admitted as controls; by the catalog, open_assessment_session is executable by no app role and only start_learning_session and assert_engine_takes_no_identity name it; two plants (each arm's release condition relaxed) turn it red"
+    },
+    {
+      "id": "RAND-F4C",
+      "runner": "static",
+      "proves": "AR-79 F1 (the owner's regression test), selftest/rand-db.test.ts executes the real functions in the database, rolled back, and reads their output: once a sitting is open, nothing a person can do changes which label a learner's click records or the order shown: for a sealed course's assessment and for a quick test whose rules are fixed once cited, a direct update of the shuffle setting, the same through save_assessment_definition, an edit of an option's label, an added option and a deleted option are each refused or leave the paper's order, every question's option order, the recorded label with its text and the shuffle setting exactly as first read; the two plants (the sealed-course triggers dropped, the quick-test trigger dropped) turn the matching case red"
+    },
+    {
+      "id": "F1-B01",
+      "runner": "static",
+      "proves": "AR-79 F1 (AR-F), selftest/f1-bentuk.test.ts executes the shared helper src/lib/bentuk.ts: a refused form returns the typed values of the named fields only, never a secret (it throws), numbers its results so the same refusal twice is a new result, and the ids the line, the field and the focus share agree"
+    },
+    {
+      "id": "F1-B02",
+      "runner": "static",
+      "proves": "AR-79 F1 (AR-F), selftest/f1-bentuk.test.ts executes a server render of the shared pieces: the line by a field is announced (role alert) with its id, the whole-form line is announced and focusable (tabindex -1), an ordinary result line stays unfocusable, and the form carries noValidate; the rendered output is read"
+    },
+    {
+      "id": "F1-B03",
+      "runner": "static",
+      "proves": "AR-79 F1 (AR-F, Z-UX's eight conditions on noValidate), selftest/f1-bentuk.test.ts reads the source files of the Ubah jadwal form, its hook and its action: noValidate with required kept, no client pre-check, focus moved once per result to the field or the line, the line keyed per result and announced, aria-invalid and aria-describedby set and cleared on input, the typed values restored through defaultValue, one line only, a refusal returned as state and never a redirect, no secret field; thirteen plants (the source with one condition broken) each turn it red"
+    },
+    {
+      "id": "F1-B04",
+      "runner": "static",
+      "proves": "AR-79 F1 (Sharon's security conditions on echoing typed values), selftest/f1-bentuk.test.ts reads every source file of src/: every call of the form helper is read with the field names it gives back (no secret among them, none unreadable), the typed values stay in the action's result (the helper, the hook and the action have no log, store, address, cookie or request for them), and the sign-in, activation, recovery and card forms (L-76, L-78) do not use the foundation; six plants each turn it red"
+    },
+    {
+      "id": "F1-B05",
+      "runner": "static",
+      "proves": "AR-79 F1 (Sharon's W1-G01-style condition), selftest/f1-bentuk.test.ts executes the refusal sentence of every code of the sitting contract in Indonesian and English and compares a digest per code with selftest/f1-bentuk.golden.json captured from the page's own fill before the form showed it by its field; two plants change the digest"
     }
   ]
 }
