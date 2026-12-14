@@ -4,7 +4,7 @@ import Link from "next/link";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import type { Penugasan } from "@/lib/pengajar";
 import { kunciKodePengerjaan, kodePengerjaanDari } from "@/lib/pengerjaan-kontrak";
-import { idBidang, idGalat } from "@/lib/bentuk";
+import { idGalat } from "@/lib/bentuk";
 import { isi } from "@/lib/isi";
 import { bagianJakarta, geserZona, kataZona } from "@/lib/tanggal";
 import { ubahJadwalAksi } from "@/app/mengajar/pengerjaan-aksi";
@@ -61,16 +61,16 @@ export default function UbahJadwal({ kelasId, kelasNama, tugas, zona, locale }: 
       {b.umum ? <BarisHasil key={putaran} nada="gagal" id={idGalat("jadwal", null)} fokus>{b.umum}</BarisHasil> : null}
       <div className="pin-isian">
         <label htmlFor="jadwal-mulai">{isi(s("jadwal.mulai"), { zona: kata })}</label>
-        <TanggalDenganGema key={`mulai${putaran}`} jenis="datetime-local" id={idBidang("jadwal", "mulai")} name="mulai" required defaultValue={b.nilai("mulai", waktu(tugas.mulai) || kini)} galat={b.galat("mulai")} locale={locale} untuk="educator" zona={zona} />
+        <TanggalDenganGema key={`mulai${putaran}`} jenis="datetime-local" id="jadwal-mulai" name="mulai" required defaultValue={b.nilai("mulai", waktu(tugas.mulai) || kini)} galat={b.galat("mulai")} locale={locale} untuk="educator" zona={zona} />
       </div>
       <div className="pin-isian">
         <label htmlFor="jadwal-sampai">{isi(s("jadwal.sampai"), { zona: kata })}</label>
-        <TanggalDenganGema key={`sampai${putaran}`} jenis="datetime-local" id={idBidang("jadwal", "sampai")} name="sampai" min={kini} defaultValue={b.nilai("sampai", waktu(tugas.sampai))} galat={b.galat("sampai")} keterangan="jadwal-sampai-arti" kosong={s("mengajar.siap.sampai.kosong")} locale={locale} untuk="educator" zona={zona} />
+        <TanggalDenganGema key={`sampai${putaran}`} jenis="datetime-local" id="jadwal-sampai" name="sampai" min={kini} defaultValue={b.nilai("sampai", waktu(tugas.sampai))} galat={b.galat("sampai")} keterangan="jadwal-sampai-arti" kosong={s("mengajar.siap.sampai.kosong")} locale={locale} untuk="educator" zona={zona} />
         <p id="jadwal-sampai-arti" className="pin-hint">{s("jadwal.sampai.arti")}</p>
       </div>
       <div className="pin-isian">
         <label htmlFor="jadwal-alasan">{s("mengajar.akhiri.alasan")}</label>
-        <textarea key={`alasan${putaran}`} id={idBidang("jadwal", "alasan")} name="alasan" className="pin-input" rows={3} minLength={10} maxLength={300} required defaultValue={b.nilai("alasan")} {...b.sifat("alasan", "jadwal-alasan-arti")} />
+        <textarea key={`alasan${putaran}`} id="jadwal-alasan" name="alasan" className="pin-input" rows={3} minLength={10} maxLength={300} required defaultValue={b.nilai("alasan")} {...b.sifat("alasan", "jadwal-alasan-arti")} />
         <p id="jadwal-alasan-arti" className="pin-hint">{s("mengajar.akhiri.alasan.arti")}</p>
         {b.galat("alasan") ? <GarisBidang key={putaran} id={idGalat("jadwal", "alasan")}>{b.galat("alasan")}</GarisBidang> : null}
       </div>

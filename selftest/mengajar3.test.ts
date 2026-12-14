@@ -175,7 +175,7 @@ export const mengajar3Tests: SelfTest[] = [
         const input = /<input\b[^>]*>/.exec(r.html)?.[0] ?? "";
         c.expect(/aria-invalid="true"/.test(input) && /aria-describedby="pin-sampai-gema pin-sampai-galat"/.test(input),
           `the field is not marked invalid and described by its refusal after its echo: ${input}`);
-        c.expect(new RegExp(`<p class="pin-galat-bidang" id="pin-sampai-galat"><svg[^>]*>.*</svg><span>${kalimat}</span></p>`).test(r.html)
+        c.expect(new RegExp(`<div id="pin-sampai-galat" class="pin-galat-bidang pin-hasil-gagal" role="alert"><svg[^>]*>.*</svg><span>${kalimat}</span></div>`).test(r.html)
           && r.html.indexOf("pin-galat-bidang") > r.html.indexOf("pin-gema"),
           "the refusal is not under the field, after the echo, with the alert icon and the server's sentence");
       }

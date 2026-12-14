@@ -49,7 +49,7 @@ export function periksaBentuk(s: Sumber): string[] {
   ada(/\.focus\(\)/.test(s.hook) && /idBidang\(awalan, hasil\.bidang\)/.test(s.hook) && /idGalat\(awalan, null\)/.test(s.hook) && /\[nomor\]/.test(s.hook),
     "focus is not moved to the field (or the whole-form line) once per result (condition 1)");
   ada(/<GarisBidang key=\{putaran\}/.test(s.ubah) && /<BarisHasil key=\{putaran\}/.test(s.ubah), "a line is not keyed per result, so a repeated refusal would not be announced again (condition 2)");
-  ada(/<p className="pin-galat-bidang" id=\{id\} role="alert">/.test(s.garis) && /<BarisHasil key=\{putaran\} nada="gagal" id=\{idGalat\("jadwal", null\)\} fokus>/.test(s.ubah), "the line is not an alert, or the whole-form line is not the focus target (conditions 1, 2)");
+  ada(/<BarisHasil nada="gagal" id=\{id\} kelas="pin-galat-bidang">/.test(s.garis) && /<BarisHasil key=\{putaran\} nada="gagal" id=\{idGalat\("jadwal", null\)\} fokus>/.test(s.ubah), "the line is not an alert, or the whole-form line is not the focus target (conditions 1, 2)");
   ada(/"aria-invalid"/.test(s.hook) && /"aria-describedby"/.test(s.hook) && /onInput/.test(s.hook) && /\.\.\.b\.sifat\("alasan"/.test(s.ubah),
     "the field is not marked invalid and described by its line, or the mark is not cleared on input (condition 2)");
   ada(/defaultValue=\{b\.nilai\("alasan"\)\}/.test(s.ubah) && /defaultValue=\{b\.nilai\("mulai"/.test(s.ubah) && /defaultValue=\{b\.nilai\("sampai"/.test(s.ubah),
@@ -68,7 +68,7 @@ const PLANT: Array<{ nama: string; berkas: keyof Sumber; dari: string | RegExp; 
   { nama: "the result number is no longer what moves focus", berkas: "hook", dari: "}, [nomor]);", jadi: "});" },
   { nama: "the field line is not keyed per result", berkas: "ubah", dari: "<GarisBidang key={putaran} ", jadi: "<GarisBidang " },
   { nama: "the whole-form line is not keyed per result", berkas: "ubah", dari: "<BarisHasil key={putaran} nada", jadi: "<BarisHasil nada" },
-  { nama: "the line is not announced", berkas: "garis", dari: ' role="alert"', jadi: "" },
+  { nama: "the line is not the announced result line", berkas: "garis", dari: 'nada="gagal"', jadi: 'nada="ok"' },
   { nama: "aria-invalid dropped", berkas: "hook", dari: '"aria-invalid": salah(nama) ? ("true" as const) : undefined,', jadi: "" },
   { nama: "the mark is never cleared on input", berkas: "hook", dari: "onInput: () =>", jadi: "onKeyDown: () =>" },
   { nama: "the typed reason is not given back", berkas: "ubah", dari: 'defaultValue={b.nilai("alasan")}', jadi: "defaultValue=\"\"" },
@@ -125,7 +125,7 @@ export const f1BentukTests: SelfTest[] = [
       const c = new Checks();
       const { html, galat } = gambar(repoRoot);
       if (!c.expect(galat === "", `the shared pieces could not be rendered: ${galat}`)) return c.verdict("");
-      c.expect(/id="jadwal-alasan-galat"/.test(html.garis) && /role="alert"/.test(html.garis) && /Tuliskan alasannya\./.test(html.garis) && /pin-galat-bidang/.test(html.garis), `the line by a field is not an announced line with its id: ${html.garis}`);
+      c.expect(/id="jadwal-alasan-galat"/.test(html.garis) && /role="alert"/.test(html.garis) && /Tuliskan alasannya\./.test(html.garis) && /pin-galat-bidang/.test(html.garis) && /<svg/.test(html.garis), `the line by a field is not an announced line with its id: ${html.garis}`);
       c.expect(/id="jadwal-galat"/.test(html.umum) && /role="alert"/.test(html.umum) && /tabindex="-1"/.test(html.umum), `the whole-form line is not an announced, focusable line: ${html.umum}`);
       c.expect(!/tabindex/.test(html.biasa) && /role="alert"/.test(html.biasa), `an ordinary result line became focusable: ${html.biasa}`);
       const s = baca(repoRoot);
