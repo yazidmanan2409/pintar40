@@ -3414,3 +3414,11 @@ Order: AR-E's existing closure gates first.
 - **Divergent counts between specialists** (six versus seven rules). Reconcile early, from one machine-generated list.
 - **Session permission boundaries** stopped one push until the owner approved it. Known in advance, that costs minutes, not an hour.
 - **Environment friction** (database resets, an order-dependent deadlock, fixture contamination) made runs repeat. Rationalisation candidate: deterministic fixture isolation, plus a pre-run reset built into the harness.
+
+### 14 Dec 09:07Z — Owner: Pete resumes; knowledge-base work resumed for Pete only
+
+- **Owner's request:** Pete updates and completes the knowledge base while the others continue with F/G/H. This lifts the 7 Dec knowledge-base pause for Pete's work only.
+- **Terms (Bob):**
+  - documents only under docs/knowledge-base/, on claude/kb-update-14dec, branched from claude/kb-consolidation-7dec with main merged in; no PR without Bob's go;
+  - it must not compete with F/G/H: no review requests to Sharon, Second Eye, Daisy or Z-UX during F/G/H planning; accuracy checks are marked TO VERIFY and batched between units.
+- **Scope:** HANDOVER current to main 407c5eed; I-roadmap (4.1 remaining, post-4.1 items; Revision 3.3 unchanged); J-lessons (14 Dec); H-experience; a gap list.
