@@ -8,6 +8,7 @@ import {
   permukaanAsesmen, tahapBerikutMs, tahapPeringatan, tahapSetelahBaca, type StatusSaya,
 } from "@/lib/pemeliharaan-kontrak";
 import { bacaUlangStatusSaya } from "@/app/pemeliharaan/actions";
+import { isi } from "@/lib/isi";
 
 /**
  * #148 (D-094(c)(d)(e), D-100(b)): THE MAINTENANCE LINE, timed by the browser.
@@ -103,14 +104,14 @@ export default function PengingatPemeliharaan({ locale, status: awal, staf = fal
     const asesmen = permukaanAsesmen(path);
     const tempat = jendela.cakupan === "TEMPAT";
     // A2b: the class (or school) a work-scoped window is for, in its words
-    const untuk = jendela.kelas ? s("pemeliharaan.tempat.kelas").replace("{kelas}", jendela.kelas.join(", "))
-      : s("pemeliharaan.tempat.sekolah").replace("{sekolah}", jendela.sekolah ?? "");
+    const untuk = jendela.kelas ? isi(s("pemeliharaan.tempat.kelas"), { kelas: jendela.kelas.join(", ") })
+      : isi(s("pemeliharaan.tempat.sekolah"), { sekolah: jendela.sekolah ?? "" });
     if (tahap === 0 && tempat) {
       baris.push(
         <p key="aktif">
-          <strong>{s("pemeliharaan.tempat.berlangsung").replace("{untuk}", untuk)}</strong>{" "}
+          <strong>{isi(s("pemeliharaan.tempat.berlangsung"), { untuk })}</strong>{" "}
           {/* N-1 (R-12): on the player the reassurance leads, and the class's restriction is not the learner's news there */}
-          {asesmen ? s("pemeliharaan.pita.asesmen") : kapitalAwal(s("pemeliharaan.tempat.arti").replace("{untuk}", untuk))}{" "}
+          {asesmen ? s("pemeliharaan.pita.asesmen") : kapitalAwal(isi(s("pemeliharaan.tempat.arti"), { untuk }))}{" "}
           {jendela.selesai ? <>{s("pemeliharaan.pita.selesai_kira")} {jamPenuh(jendela.selesai, jendela, kini, locale)}.</> : null}
         </p>,
       );
@@ -130,12 +131,12 @@ export default function PengingatPemeliharaan({ locale, status: awal, staf = fal
               .replace("{jam_baca}", bacaTerakhir ? jamJendela(bacaTerakhir, jendela) : "—").replace("{jam}", jamPenuh(jendela.mulai, jendela, kini, locale))}</strong>{" "}</>
             : <><strong>{s("pemeliharaan.pita.dalam")} {menitTersisa(jendela.mulai, kini)} {s("pemeliharaan.pita.menit")}.</strong>{" "}</>}
           {/* while the last-check line shows, the stage's own start sentence is dropped: it would repeat the start (Daisy, C-2) */}
-          {gagal ? null : <>{tempat ? s("pemeliharaan.tempat.pukul").replace("{untuk}", untuk) : s("pemeliharaan.pita.pukul")} {jamPenuh(jendela.mulai, jendela, kini, locale)}.{" "}</>}
+          {gagal ? null : <>{tempat ? isi(s("pemeliharaan.tempat.pukul"), { untuk }) : s("pemeliharaan.pita.pukul")} {jamPenuh(jendela.mulai, jendela, kini, locale)}.{" "}</>}
           {jendela.selesai ? <>{s("pemeliharaan.pita.selesai_kira")} {jamPenuh(jendela.selesai, jendela, kini, locale)}. </> : null}
           {/* AR-B L-99 (C-11; Daisy's ARB-KATA): a learner is never told to sign out. With a sitting under way (on the
               player, or berjalan elsewhere) the sitting's line; with none, the learner's own line; «… dan keluar …» is
               a staff member's only */}
-          {asesmen ? s("pemeliharaan.pita.asesmen") : tempat ? s("pemeliharaan.tempat.biasa").replace("{untuk}", untuk)
+          {asesmen ? s("pemeliharaan.pita.asesmen") : tempat ? isi(s("pemeliharaan.tempat.biasa"), { untuk })
             : staf ? s("pemeliharaan.pita.biasa") : jendela.berjalan ? s("pemeliharaan.pita.asesmen") : s("pemeliharaan.pita.murid")}{" "}
           {tahap === 15 ? s(staf ? "pemeliharaan.pita.asesmen_baru_staf" : "pemeliharaan.pita.asesmen_baru") : null}
         </p>,
