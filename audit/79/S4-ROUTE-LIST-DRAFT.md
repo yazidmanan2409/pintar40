@@ -22,7 +22,7 @@ S4 shrinks from 7 pages + 40 handlers to what no journey unit owns. Each row nam
 |---|---|---|---|
 | `/akun` | page | Account page of EVERY role, reached from the account menu on every screen (BarisSesi/MenuAkun); photo, own card for staff, «Komputer ini», sign out everywhere. No role unit owns it: a learner reaches it as well as a teacher or a dean. One dedicated account walk (ID+EN, three widths, a learner and a staff person). | genuine S4 |
 | `/api/akun/foto` | handler | Called only by FotoProfil on /akun. | with /akun |
-| `/api/akun/kartu` | handler | Two callers: /akun (staff's own card: AkunSaya, IdentitasSaya) and /aktivasi (KartuUlang, KartuJadiEmail). | SHARED /akun (S4) and /aktivasi (S2b): code dependency decides; assign to S4 with /akun, S2b asserts the call from /aktivasi |
+| `/api/akun/kartu` | handler | Two callers: /akun (staff's own card: AkunSaya, IdentitasSaya) and /aktivasi (KartuUlang, KartuJadiEmail). | SHARED /akun (S4) and the /aktifkan wizard (M1): assigned to S4 with /akun, M1 asserts the call from the wizard |
 | `/api/assets/read-url` | handler | Callers across /studio, /belajar, /akun, /konfigurasi: one storage door. | shared infrastructure, as above |
 | `/api/assets/upload-url` | handler | THREE journeys call it: Studio upload (PanelUnggah), the profile photo (/akun) and the report's screenshot (/lapor). One storage door, no single journey. | shared infrastructure: each caller's walk exercises it in its own unit; S4 holds only its authorisation test |
 | `/api/dev/[[...tool]]` | handler | Developer tooling behind the proxy (src/proxy.ts, lib/asal.ts); no human journey. Check: absent or refused in production. | genuine S4 |
@@ -182,7 +182,7 @@ Callers were found by grepping `src/` and `scripts/` for each handler's path and
 | S3b | `/verifikasi/[token]` | page | The public certificate check: the page a certificate's QR opens (INV-38). The certificate journey ends here. |  |
 | S4 | `/akun` | page | Account page of EVERY role, reached from the account menu on every screen (BarisSesi/MenuAkun); photo, own card for staff, «Komputer ini», sign out everywhere. No role unit owns it: a learner reaches it as well as a teacher or a dean. One dedicated account walk (ID+EN, three widths, a learner and a staff person). | genuine S4 |
 | S4 | `/api/akun/foto` | handler | Called only by FotoProfil on /akun. | with /akun |
-| S4 | `/api/akun/kartu` | handler | Two callers: /akun (staff's own card: AkunSaya, IdentitasSaya) and /aktivasi (KartuUlang, KartuJadiEmail). | SHARED /akun (S4) and /aktivasi (S2b): code dependency decides; assign to S4 with /akun, S2b asserts the call from /aktivasi |
+| S4 | `/api/akun/kartu` | handler | Two callers: /akun (staff's own card: AkunSaya, IdentitasSaya) and /aktivasi (KartuUlang, KartuJadiEmail). | SHARED /akun (S4) and the /aktifkan wizard (M1): assigned to S4 with /akun, M1 asserts the call from the wizard |
 | S4 | `/api/assets/read-url` | handler | Callers across /studio, /belajar, /akun, /konfigurasi: one storage door. | shared infrastructure, as above |
 | S4 | `/api/assets/upload-url` | handler | THREE journeys call it: Studio upload (PanelUnggah), the profile photo (/akun) and the report's screenshot (/lapor). One storage door, no single journey. | shared infrastructure: each caller's walk exercises it in its own unit; S4 holds only its authorisation test |
 | S4 | `/api/dev/[[...tool]]` | handler | Developer tooling behind the proxy (src/proxy.ts, lib/asal.ts); no human journey. Check: absent or refused in production. | genuine S4 |
@@ -195,7 +195,8 @@ Callers were found by grepping `src/` and `scripts/` for each handler's path and
 
 ## For Second Eye to confirm (code dependencies decide)
 
-- `/api/akun/kartu` (callers `/akun` and `/aktivasi`): I put it with S4's `/akun`, S2b asserting the call.
+- `/api/akun/kartu` (callers `/akun` and the `/aktifkan` wizard, NOT `/aktivasi`): CONFIRMED by Second Eye with this correction: S4 with `/akun`, M1 asserts the wizard's call.
+- Second Eye confirmed the other three: `/api/assets/*` (upload-url: Studio upload, `/akun`, `/lapor`; read-url: S2a, S3b, S4, S1), `/api/certificates/issue` (S3b), `/api/sesi/*` (M1; keluar-semua with `/akun`).
 - `/api/assets/*` (several callers): shared infrastructure in S4, exercised by each caller's walk.
 - `/api/certificates/issue` (called by the learner player and `lib/sertifikat.ts`): S3b.
 - `/api/sesi/*` (PenjagaSesi in the root layout): the sign-in/session journey, M1; `keluar-semua` with `/akun`.
