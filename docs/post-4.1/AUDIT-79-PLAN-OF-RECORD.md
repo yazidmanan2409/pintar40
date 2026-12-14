@@ -3361,3 +3361,11 @@ Owner decision, in substance:
   - Daisy, after her E7b screens line: the single words record (G3a–c, G4) and the S2a transfers-language correction.
   - Z-UX: walk-runner resume and the S4 route list, on his evidence branch.
   - Sharon reviews the designs after her E7b FINAL. Pete stays dormant.
+
+### 14 Dec ~05:00Z — Owner's provisional positions on the F/G/H preparation (not yet approvals)
+
+The owner will decide formally on the consolidated F/G/H plan. Positions to shape it, based on Second Eye's reported findings:
+- **W1, convert all 297 template-fill points:** favoured, subject to Sharon's review of the helper's design. Converting only 77 would leave two patterns. Principle: design once, build once, verify once, reuse everywhere, extend when necessary. Conditions: existing behaviour preserved except approved terminology corrections; all 297 points verified; the 29 banned-word occurrences resolved through Daisy's canonical word list before enforcement is switched on; the static rule prevents future bypasses.
+- **F1–F4 randomisation proofs:** agreed as one test-only commit. No migration, no speculative architecture, no product change unless a test uncovers an actual defect.
+- **Narrower heads-of-department read:** not automatically placed after F. First a complete inventory of affected reads, legitimate human journeys, security implications and scope; then the owner decides F/G/H or rationalisation.
+- **Parallel preparation:** continue.
