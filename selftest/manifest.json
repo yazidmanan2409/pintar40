@@ -9457,12 +9457,12 @@
     {
       "id": "W1-L01",
       "runner": "static",
-      "proves": "AR-79 W1 G2a (Sharon's call-site review, condition 7), red first on the base tree, selftest/arc-lokal.test.ts reads every source file of src/ by AST and the type checker: every call of the copy lookup t() is given a locale, and a function whose locale parameter defaults to id is not called without it from a page or component; the check is enforced on every file except the five files that carry a finding today (the known list, owned by the units that repair those pages), which may only shrink."
+      "proves": "AR-79 W1 G2a (Sharon's call-site review, condition 7), red first on the base tree, selftest/arc-lokal.test.ts reads every source file of src/ by AST and the type checker: every call of the copy lookup t() is given a locale, and a function whose locale parameter defaults to id is not called without it from a page or component; the check is enforced on every file except the five files that carry a finding today (the known list, owned by the units that repair those pages), which records the finding count per file (7 in all) and may only shrink: a new finding in an exempt file, and a repair, are red until the number is changed."
     },
     {
       "id": "W1-L02",
       "runner": "static",
-      "proves": "AR-79 W1 G2a, selftest/arc-lokal.test.ts executes the check on scratch source with plants: a t() with no locale and a defaulted-locale function called without it are each caught, and the calls that give the locale are not."
+      "proves": "AR-79 W1 G2a, selftest/arc-lokal.test.ts executes the check on scratch source with plants: a t() with no locale and a defaulted-locale function called without it are each caught, and the calls that give the locale are not; and it executes the counted list against scratch findings: a sixth file with a finding, a sixth file added to the list, an extra finding inside an exempt file, and a repair are each caught, the exact list is not."
     },
     {
       "id": "W1-X01",
