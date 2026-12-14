@@ -314,7 +314,10 @@ begin
           -- rule says; the readers it reports differently from the old school-wide shape are the ones SI-D01 removes.
           when 'lesson_progress' then 'not pg_temp.pd_rilis(t.plp_release_id) and (t.person_id = public.current_person_id() or exists (select 1 from public.learning_assignments la where la.plp_release_id = t.plp_release_id and la.institution_id = t.institution_id and public.can_on_node(''CAN_ASSIGN_LEARNING'', la.node_id) and exists (select 1 from public.memberships m join public.enrollments e on e.id = m.enrollment_id join public.org_nodes n on n.id = m.node_id where e.person_id = t.person_id and e.institution_id = t.institution_id and n.jalur @> array[la.node_id])))'
           when 'integrity_signals' then 'not pg_temp.pd_sesi(t.session_id) and exists (select 1 from public.assessment_sessions s where s.id = t.session_id and coalesce(s.class_node_id, s.cohort_node_id) is not null and public.can_on_node(''CAN_REVIEW_INTEGRITY'', coalesce(s.class_node_id, s.cohort_node_id)))'
-          else 'not pg_temp.pd_sesi(t.session_id) and exists (select 1 from public.assessment_sessions s where s.id = t.session_id and (s.person_id = public.current_person_id() or (coalesce(s.class_node_id, s.cohort_node_id) is not null and public.can_on_node(''CAN_REVIEW_INTEGRITY'', coalesce(s.class_node_id, s.cohort_node_id)) and public.can_on_node(''CAN_VIEW_LEARNER_RESULT'', coalesce(s.class_node_id, s.cohort_node_id)))))'
+          -- RESTATED FOR P1 (migration 20270202100000; owner direction of 14 Dec): the two tables this branch reads, responses and
+          -- presented_items, are read on an ACADEMIC sitting by the sitting's own learner ONLY; the head over the node and the platform
+          -- administrator, who read them through the third arm before, no longer do (their exceptional path is jawaban_untuk_pemeriksaan)
+          else 'not pg_temp.pd_sesi(t.session_id) and exists (select 1 from public.assessment_sessions s where s.id = t.session_id and s.person_id = public.current_person_id())'
         end) into v_lama;
       perform selftest.as_owner();
       if v_rls <> '-' then v_min := v_min + 1; end if;
@@ -633,7 +636,9 @@ export const bob43Tests: SelfTest[] = [
       // RESTATED 15 -> 12 for SI-D01 and D5 (owner, 9 Nov): the floor keeps this check from passing on empty sets; the
       // narrowed rule empties sets by design (the Admin sekolah's answers and questions shown, D5; sitting and progress
       // rows of readers outside the sitting's place), so 12 non-empty reader x table sets remain on this world.
-      c.expect(JSON.stringify(v.setara) === "{}" && Number(v.setara_isi) >= 12,
+      // RESTATED 12 -> 10 for P1 (migration 20270202100000): the platform administrator no longer reads responses or presented_items
+      // on an academic sitting, so those two sets are empty by design and 10 non-empty sets remain on this world.
+      c.expect(JSON.stringify(v.setara) === "{}" && Number(v.setara_isi) >= 10,
         `academic rows differ from the previous policies for: ${JSON.stringify(v.setara)} (${v.setara_isi} non-empty reader×table sets)`);
       // BOB-47. RESTATED FOR D-121(c): MC-6 is MC-5 copied forward (the not-yet state), PD admission unchanged.
       // RESTATED FOR CR-81 (D-123(3)): MC-7 is MC-6 copied forward (bands and floor over the assessed)
