@@ -11,18 +11,19 @@
 | Staging (`pintar-staging`) | Synthetic data only | The staging workflow, when a migration merges; reads within an authorised step |
 | Production (`pintar-prod`) | Not yet promoted; no real results held (last stated 7 Dec; TO VERIFY: Bob) | **The owner, separately, every time** |
 
-**How to obtain authorised access:** not documented in the repository. The owner grants access and enters every credential personally; no one else asks for or stores one. **Gap:** a successor needs a written, restricted-location procedure for who may request what, from whom (see GAPS, item O-1).
+**How to obtain authorised access:** not documented in the repository. The owner grants access and enters every credential personally; no one else asks for or stores one. **Gap:** a successor needs a written procedure, kept in the restricted location, for who may request what, from whom (proposal O-1, [PROPOSALS-OPERATIONS](PROPOSALS-OPERATIONS.md)).
 
 ## 2 · Deploying and maintaining
 
 - **Deployment:** the sequence is in `.claude/skills/pintar-release-governance/SKILL.md` and [G · Release](G-release.md) §2. Production deploys start only from a change to the owner's request files or a manual run, never from an ordinary pull request.
-- **Maintenance mode** exists in the request path (`src/proxy.ts`): scoped to work, and a staff warning precedes it. Emergency containment is per person (ACTIVE-GOVERNANCE §5). The operating procedure for declaring maintenance is **not written down in one place** (GAPS, O-2).
+- **Maintenance is a product feature** (migration `20261120100000`, D-094 and D-100). A **planned window** is scheduled by a school's administrator for their own school, or by the platform administrator for chosen schools or the whole platform: from 15 minutes before, no new affected sitting starts; from the start, affected people's requests are refused by the database except a sitting already running, which can finish and be handed in; the person who controls a window can always end it. An **emergency stop** is the platform administrator's alone, confirmed by a typed phrase and a reason; it stops affected activity at once, finalising and discarding nothing, and can cover one class. Every schedule, start, end and stop is an audit row. **What is not written down is the operating procedure:** when to use which, who decides, and how long a notice is. That is proposal O-2 ([PROPOSALS-OPERATIONS](PROPOSALS-OPERATIONS.md)).
 - **Scheduled jobs:** [JOBS-AND-SERVICES](JOBS-AND-SERVICES.md). Database jobs are declared once and installed by one installer; after a restore they must be reinstalled.
 
 ## 3 · Monitoring
 
 - **Built, switched off:** `production-watch.yml` (hourly, read-only, from outside). **Running:** `environment-facts.yml` (daily, reads what each environment runs) and `actions-spend.yml`.
-- **Absent by design at last reading:** no error-monitoring service. So there is **no alerting path** that tells a person when production misbehaves. Not yet established: who is told, how fast (GAPS, O-3). No response-time promise is made without a process behind it (ACTIVE-GOVERNANCE §5).
+- **How an alert would reach a person (designed, switched off):** `production-watch.yml` checks, from outside and read-only, that the production sign-in page answers and is PINTAR's, that the platform's Auth health answers, that the TLS certificate has at least 14 days left, and that the latest completed backup is no older than 26 hours. On a failure it opens (or comments on) **one GitHub issue**, which GitHub sends to the repository's watchers; when everything is green it closes it. It assumes no paid alerting service and no named person.
+- **Absent by design at last reading:** no error-monitoring service, so a fault inside the application that does not break those four checks is not detected. **Not established:** who watches the repository, how often, and out of hours (the owner's decision, `production-watch.yml` header). No response-time promise is made without a process behind it (ACTIVE-GOVERNANCE §5). See proposal O-3.
 
 ## 4 · Backup and restoration
 
@@ -42,7 +43,7 @@
 
 ## 5 · Incidents
 
-- **A written incident-response procedure does not exist** in the knowledge base: what counts as an incident, who declares it, who decides containment, how users and the owner are told, how it is reviewed. The nearest records are the security rules (E · Security), maintenance and containment (above), and the escalation rules in ACTIVE-GOVERNANCE §1 and §2. Recorded as a gap, O-4. **Security findings are reported privately and never on the public repository.**
+- **A written incident-response procedure does not exist** in the knowledge base: what counts as an incident, who declares it, who decides containment, how users and the owner are told, how it is reviewed. The nearest records are the security rules (E · Security), maintenance and containment (above), and the escalation rules in ACTIVE-GOVERNANCE §1 and §2. Recorded as a gap and drafted as proposal O-4 ([PROPOSALS-OPERATIONS](PROPOSALS-OPERATIONS.md)). **Security findings are reported privately and never on the public repository.**
 - **Operating without one person** (PR-18): every promotion, restore and approval waits on the owner by design; the register asks that who executes each runbook step is documented so no step depends on one session. Open.
 
 ## 6 · Troubleshooting

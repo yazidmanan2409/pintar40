@@ -1,0 +1,78 @@
+# Operating procedures: four proposals for the owner
+
+> **PROPOSAL — not adopted; no authority to act on it.**
+> Nothing on this page is a procedure, a rule or an approval. Each item records a gap in what PINTAR can do without its builders, what the proposal is built from in the existing records, and the questions only the owner can answer. Until the owner adopts one, it stays in [GAPS](GAPS.md) as «could not be established». Production changes, spending and scope remain the owner's (ACTIVE-GOVERNANCE §2). No credential, key or secret is, or may be, written here: «access» means the **route to ask**, never the secret.
+
+Drafted 14 Dec 2026 by Pete from the repository and the plan of record. TO VERIFY: Sharon and Bob (accuracy of what exists); the owner (every question below).
+
+---
+
+## O-1 · Obtaining authorised access
+
+**The gap.** The repository states who may decide (ACTIVE-GOVERNANCE §1 and §2) and that the owner enters every credential, but not how an authorised successor or new team member gets access to GitHub, the hosting and database platforms, the backup storage or the mail service, or how access is withdrawn.
+
+**Built from.** [JOBS-AND-SERVICES](JOBS-AND-SERVICES.md) §3 (the services and where each is configured); ACTIVE-GOVERNANCE §3 (read-only staging within an authorised step; no credentials in repositories); the readiness register PR-18 (operating without one person: «document who executes each runbook step so no step depends on one session») and PR-27 and the recovery-key custody in `docs/recovery/` (recovery keys with several custodians; a quarterly check that each still works); the KB-A conditions (successors can obtain restricted knowledge without depending on any AI session).
+
+**What the proposal would say.** (1) For each platform and storage, the *role* that holds administration, the *role* that may request access, and the least privilege each activity needs (reading staging evidence, merging, promoting, restoring). (2) That a request is made to the owner or the owner's named delegate, states the purpose, the scope and the period, and is recorded without the credential. (3) That the owner (or delegate) grants and enters credentials personally, in the platform's own secret store. (4) That access is reviewed on a schedule and withdrawn when a role ends. (5) That a successor reads the restricted index (KB-A) once it exists, and is introduced to the recovery-key custodians.
+
+**Questions only the owner can answer.**
+- Who holds administration of each platform today, and who is the named delegate if the owner is unavailable?
+- Who may grant access, and does Bob's delegated authority include any of it?
+- Who are the recovery-key custodians, and how is a successor added?
+- Where is the restricted index kept before the restricted repository (KB-A) exists?
+- What is the break-glass route if the owner cannot be reached, and who may use it?
+
+---
+
+## O-2 · Declaring maintenance
+
+**The gap.** Maintenance is a built product feature, but no document tells an operator when to use it.
+
+**What exists** (migration `20261120100000`; D-094, D-100). A **planned window** is scheduled by a school's administrator for their school, or by the platform administrator for chosen schools or the whole platform. From 15 minutes before, no new affected sitting starts; from the start, affected requests are refused except a sitting already running, which may finish and be handed in; the controller can always end the window; it ends by itself at its end time. An **emergency stop** is the platform administrator's alone, confirmed by a typed phrase and a reason, and stops affected activity at once without finalising or discarding anything; it can cover a single class. Notices are one line, read once per page. Every step is an audit row. See also journey J4 (an interrupted sitting) for what the learner and teacher see.
+
+**What the proposal would say.** When a planned window is used (for example a database migration on production, which is itself the owner's authorisation), how long a notice is given, who checks that no certifying sitting is scheduled across it, who ends it and verifies afterwards, and when an emergency stop is justified (a confirmed integrity or security event) rather than a planned window.
+
+**Questions only the owner can answer.**
+- How much notice must users receive, and by what channel?
+- Does a production deployment always need a window?
+- Who may call an emergency stop outside working hours, and who must be told at once?
+- What is told to a school whose window was extended?
+
+---
+
+## O-3 · Being alerted, and who is told
+
+**The gap.** A watch is designed and switched off; who would see its alert, and an application-level view, are undecided.
+
+**What exists.** `production-watch.yml`, hourly and read-only: the sign-in page answers and is PINTAR's; Auth health answers; the TLS certificate has at least 14 days left; the latest completed backup is at most 26 hours old. On failure it opens or comments on **one GitHub issue**, closed when green; GitHub notifies the repository's watchers. `environment-facts.yml` (daily) and `actions-spend.yml` are running. **There is no error-monitoring service**, so a fault inside the application that leaves those checks green is not detected. The watch is off until the owner sets its variable (see the safeguards named in the readiness register).
+
+**What the proposal would say.** Switch-on conditions (the register's switch-on tests), who must be a watcher of the repository, an expected reaction time that is honest about what a person can promise (ACTIVE-GOVERNANCE §5: no response-time promise without a process behind it), an escalation when an issue stays open, and a first look at the smallest possible application-level signal that needs no new paid service (spending is the owner's).
+
+**Questions only the owner can answer.**
+- Who watches the repository, and who covers when they cannot?
+- Is an alert acceptable out of hours, and to whom?
+- Is an application-level monitor wanted at all before the pilot, and within what spending?
+- What is the acceptable time between failure and a person knowing?
+
+---
+
+## O-4 · Responding to an incident
+
+**The gap.** No document defines an incident, who declares one, who may contain it, whom to tell, or how to review it.
+
+**Built from.** The escalation table (ACTIVE-GOVERNANCE §1: Sharon classifies security, privacy and integrity; Critical findings go to the owner); the owner's reserved list (§2: production changes, destructive data operations, material security changes); the containment tools that exist (account suspension, closure and reinstatement with their rules; per-person emergency containment; the maintenance emergency stop, O-2); the recovery runbooks (`docs/recovery/RUNBOOK-NATIVE-RESTORE.md`; the secondary logical path) and what is demonstrated about them ([OPERATIONS-AND-RECOVERY](OPERATIONS-AND-RECOVERY.md) §4); the privacy rule that security findings are never public; the lessons record (J) and the plan of record for review.
+
+**What the proposal would say.** A short ladder: detect (the watch, a report, a person); classify (Sharon, in neutral wording); contain (the least tool that stops the harm: a person, a class, a school, the platform); preserve evidence before any change; tell (the owner always; affected schools; counsel where personal data may be involved; users in plain words, never in security detail); recover (the runbook, reconstruct and verify); review (what happened, why, what changed, recorded in the plan of record and J). It would name the roles that act when the owner or a specialist is unavailable, so that no step depends on one person or one AI session.
+
+**Questions only the owner can answer.**
+- What counts as an incident, and what are the severity levels?
+- Who declares, who contains, and who may act alone for the first hour?
+- What are PINTAR's obligations to notify schools, users or authorities if personal data is affected? (This needs counsel: readiness items PR-1 and PR-19.)
+- Who speaks to schools and learners, and in what words (Daisy for wording)?
+- Which recovery procedures must be rehearsed before this can be adopted (readiness items PR-7 and PR-8)?
+
+---
+
+## How these become real
+
+If the owner adopts a proposal, it moves to the knowledge page that owns the subject ([OPERATIONS-AND-RECOVERY](OPERATIONS-AND-RECOVERY.md) for O-2 to O-4; restricted storage for the parts of O-1 that name holders), the adoption is recorded in the plan of record with its date, and its GAPS row changes from «could not be established» to «documented».

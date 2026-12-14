@@ -24,7 +24,7 @@ PINTAR belongs to its mission. It must never depend on one person, AI or provide
 | **Understand the system and why it is safe** | [ARCHITECTURE-OVERVIEW](ARCHITECTURE-OVERVIEW.md); [C · Architecture](C-architecture.md); [E · Security](E-security.md); [EDUCATIONAL-EVIDENCE-POLICY](EDUCATIONAL-EVIDENCE-POLICY.md); [DECISIONS-AND-REASONS](DECISIONS-AND-REASONS.md) |
 | **Set up an isolated environment and verify a change** | [DEV-SETUP](DEV-SETUP.md) (from an empty workspace); [F · Development](F-dev-verification.md); the skills `pintar-impact` and `pintar-verification` (`.claude/skills/`); [J · Lessons](J-lessons.md) |
 | **Trace a real user journey** | A journey in `AUDIT-79-SKRIP-PERJALANAN.md`, then the screen in `src/app/`, the server action, the RPC in `supabase/migrations/` (use the `pintar-impact` skill) |
-| **Operate or recover PINTAR** | [OPERATIONS-AND-RECOVERY](OPERATIONS-AND-RECOVERY.md); [G · Release](G-release.md); [JOBS-AND-SERVICES](JOBS-AND-SERVICES.md) |
+| **Operate or recover PINTAR** | [OPERATIONS-AND-RECOVERY](OPERATIONS-AND-RECOVERY.md) (and the four unadopted proposals in [PROPOSALS-OPERATIONS](PROPOSALS-OPERATIONS.md)); [G · Release](G-release.md); [JOBS-AND-SERVICES](JOBS-AND-SERVICES.md) |
 | **Lead the work, and know what you may decide** | [B · Governance](B-governance.md); `docs/completion-4.1/ACTIVE-GOVERNANCE.md` (§1 who decides; §2 the owner's gates); [I · Roadmap](I-roadmap.md); how a handover works: `docs/coordination/handover/` |
 | **Find what is missing** | [GAPS](GAPS.md) |
 
@@ -48,6 +48,8 @@ PINTAR belongs to its mission. It must never depend on one person, AI or provide
 
 - [00-WHAT-IS-PINTAR.md](00-WHAT-IS-PINTAR.md): the plain-language opening.
 - [DECISIONS-AND-REASONS.md](DECISIONS-AND-REASONS.md): decisions with their reasons and rejected alternatives.
+- [DATA-MODEL.md](DATA-MODEL.md): tables and foreign keys, generated from the migrations.
+- [PROPOSALS-OPERATIONS.md](PROPOSALS-OPERATIONS.md): four operating procedures as PROPOSALS for the owner (not adopted).
 - [GAPS.md](GAPS.md): what is documented, what needs verification, what could not be established.
 - [ARCHITECTURE-OVERVIEW.md](ARCHITECTURE-OVERVIEW.md): orientation to main as it stands.
 - [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md): when evidence is enough, and the three outcomes.
