@@ -3819,3 +3819,10 @@ Order: AR-E's existing closure gates first.
 - **14 Dec 21:36Z — KB branch refreshed.** claude/kb-update-14dec-kb is at 0c1599ab, with main 1c3d6829 merged in. 24 files, all under docs/knowledge-base. Bob checked it: no ids, costs or keys.
   - The PR comes from this branch, not the older claude/kb-update-14dec.
   - It goes to Sharon for confidentiality review after F1 FINAL. Pete refreshes it once more before the PR opens.
+- **14 Dec 21:40Z — F1 PR #84 opened** (ar79/f1-proofs; head ff6495fc; base 1c3d6829; 16 files, none protected).
+  - S2 PASS on ff6495fc: 1806 passed, 0 failed, plus 1 justified skip.
+  - Bob is watching #84. Journeys dispatched as run 49399755099 with ref ff6495fc.
+    - An earlier dispatch, 49399730654, carried a malformed ref through Bob's typing slip. It was cancelled at once and is evidence for nothing.
+  - **Z-UX** is asked for the F-1 keyboard and screen-reader walk on UbahJadwal at ff6495fc.
+  - **Daisy** is asked to confirm the existing key pengerjaan.galat.sitting_failed as the fallback for an unknown refusal code. This is the only new text path.
+  - Second Eye starts H1 step 0 on a records branch.
