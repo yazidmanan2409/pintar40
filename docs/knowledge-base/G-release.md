@@ -17,7 +17,8 @@ The exact sequence and its checks are in `.claude/skills/pintar-release-governan
 2. **Step 0 and BEFORE:** read staging's state, and the migration shas Sharon passed, **before** the merge.
 3. **Merge**, without history rewrite. Bring main in by a merge commit if the branch is behind.
 4. **The promotion, then AFTER** and the after-promotion checks, all reported.
-5. **Sharon's promotion verdict.** Record it in the plan of record. **The knowledge base is updated at closure** (ACTIVE-GOVERNANCE §4).
+5. **Sharon's promotion verdict.** Record it in the plan of record.
+6. **The knowledge base is made current** (affected domains, HANDOVER, the docs-only PR with Sharon's confidentiality review). **Only then is the milestone closed** (ACTIVE-GOVERNANCE §2 and §4, owner 7 Dec).
 
 Worked examples with evidence: `docs/completion-4.1/batches/*/…-promotion/`, `docs/post-4.1/ci-1/promotion/` and `docs/post-4.1/ci-2/promotion/`.
 

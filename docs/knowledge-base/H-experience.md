@@ -2,7 +2,14 @@
 
 **Owner: Daisy.** This page points to the authoritative records for words, screens, accessibility and the learner's and educator's experience. It is an index: the records it names govern, and this page rewrites none of them.
 
-**Status (1 Dec 2026):** the binding H records are listed here at their paths on `ux-1/daisy-experience`. Step 1b copies them to main at the same paths. Until that lands, read them from `ux-1/daisy-experience`.
+**Status (7 Dec 2026, Daisy; updated for AR-C and AR-D as closed):**
+- AR-C closed on staging, 7 Dec 02:19Z.
+- AR-D merged at `49399e9d`, 7 Dec 08:18Z, and is on staging.
+- The H records are listed at their paths. The per-batch KATA files (ARC, ARD, ARD2, ARE) live on `lane-daisy` until Bob copies the authoritative set to main; until then, read them there.
+- **Labels on this and the other H pages:**
+  - **APPROVED** (who, when): decided and in force;
+  - **PROPOSAL**: written, not yet decided or built;
+  - **OBSERVATION**: what was seen or measured, not a rule.
 
 ## 1 · Read first
 
@@ -26,7 +33,9 @@
 | Shared phrases: «as of», «as issued», correction, «not concluded», refusals | `docs/coordination/ux/completion-4.1/KOSAKATA-RIWAYAT-DAN-PENOLAKAN.md` | **binding** |
 | Register: «kamu» on SD learners' own screens, «Anda» elsewhere, one register per page | `docs/coordination/ux/completion-4.1/KEPUTUSAN-KAMU-SD.md` | **binding, decided; not yet built** (AR-G, L-158) |
 | Recovery screens: one screen, one sentence, one next step | `docs/coordination/ux/completion-4.1/A3-KODE-PEMULIHAN.md` | **binding** |
-| Words per batch, written before the code. Each records what was decided and why | `completion-4.1/ARA-KATA.md`, `ARB-KATA.md`, `ARC-KATA.md`, `CI1B-KATA.md`; `roadmap/CI1-KATA.md`, `CI2-KATA.md`; D2R, Z-V2, C3W, A2 | **records**. The latest batch's record wins where they differ (e.g. ARC §1 corrects ARA's EN «Not passed» to «Not passed yet») |
+| Words per batch, written before the code. Each records what was decided and why | `completion-4.1/ARA-KATA.md`, `ARB-KATA.md`, `ARC-KATA.md`, `ARD-KATA.md`, `ARD2-KATA.md`, `ARE-KATA.md`, `CI1B-KATA.md`; `roadmap/CI1-KATA.md`, `CI2-KATA.md`; D2R, Z-V2, C3W, A2 | **records**. The latest batch's record wins where they differ (e.g. ARC §1 corrects ARA's EN «Not passed» to «Not passed yet») |
+| AR-D's screen acceptance: M1–M4, the findings and how the evidence was read | `completion-4.1/ARD-WALK-DAISY.md` (with its 7 Dec addendum) | **record**. APPROVED (Daisy, 7 Dec 06:55Z, on `ee51e051`, Z-UX walk `79e2c10e`) |
+| Expected strings for the word check, one file per batch | `completion-4.1/alat/{arc,ard,ard2,are}-harapan.json`, run with `alat/periksa-kata.py` | **current** |
 | Design system: tokens v3, colour, type, layout, motion, accessibility (WCAG 2.2 AA, 44px targets), components, journey compositions | `docs/coordination/ux/sistem-desain/` (README, `project/01–13`, `tokens.json`, `components/`) | **binding** (approved in principle 5 Oct; application ready 8 Oct). Implemented in `src/app/globals.css` and `src/app/experience.css` on main |
 | Design doctrine for builders: terminology, states, responsive, accessibility, checklist | `docs/coordination/design/PINTAR-DESIGN-SKILL-SPEC.md` (main) | **binding as doctrine**; specification only; §18 non-canonical |
 | Word skill for builders | `.claude/skills/pintar-words/SKILL.md` (main) | **current**; points to the records above |
@@ -60,6 +69,15 @@
 | Recovery: an interrupted or moved sitting, permissions, nothing to resume | learner and teacher | `docs/coordination/ux/completion-4.1/A3-KODE-PEMULIHAN.md` |
 | Time running out, held, ended, past the deadline | learner and teacher | `ARC-KATA.md` §9 and rows 3 and 4 |
 
-## 6 · Gaps (known)
+## 6 · Gaps and open items (known)
 
-- **A state-by-state map** of each journey (J1–J12 against its screens and recovery), drawn from the script and the batch records. To come after AR-C.
+- **A state-by-state map** of each journey (J1–J12 against its screens and recovery), drawn from the script and the batch records. Still to come; AR-C and AR-D are now closed.
+- **PROPOSAL (AR-E, not built):** the used-up, not-passed end.
+  - ARE-K01 covers `/lanjut`, the result page and the home card.
+  - ARE-K01b covers the home's honest end.
+  - Words: `ARE-KATA.md`; placement by Bob, 7 Dec 02:53Z and 08:52Z.
+- **PROPOSAL (AR-D2, in build on `ar79/ar-d2`):** the `/pimpinan` class × topic grid words (`ARD2-KATA.md`). The word check reads 14/14 on `b666f199`; one more key follows. The screens are not yet accepted.
+- **Carried to AR-H (APPROVED as carried, Bob):**
+  - the held row's duplicated «menunggu keputusan Anda»;
+  - the tour notice at 320 and 1280;
+  - the greeting heading's focus ring.

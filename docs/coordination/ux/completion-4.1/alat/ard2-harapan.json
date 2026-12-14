@@ -1,0 +1,61 @@
+{
+  "sumber": "ARD2-KATA.md v2 (7 Dec 2026), keys as named by Second Eye on ar79/ar-d2 b666f199; placeholders use the code's names in both languages ({tanggal}, {dari}, {sampai}, {huruf}, {n}); kisi.tes.banyak_sr is the kata's «Reads aloud as» line",
+  "kunci": {
+    "kisi.tes.banyak": [
+      "Lebih dari satu tes",
+      "More than one test"
+    ],
+    "kisi.tes.banyak_alasan": [
+      "Sel «Lebih dari satu tes» tidak menampilkan angka: kelas itu mengerjakan lebih dari satu tes pada topik ini, dan angkanya tidak digabung.",
+      "A cell marked «More than one test» shows no figure: that class sat more than one test on this topic, and the figures are not combined."
+    ],
+    "kisi.tes.banyak_sr": [
+      "Lebih dari satu tes. Tidak ada angka.",
+      "More than one test. No figure."
+    ],
+    "kisi.tanggal.selesai": [
+      "selesai {tanggal}",
+      "finished {tanggal}"
+    ],
+    "kisi.tanggal.selesai_rentang": [
+      "selesai {dari} – {sampai}",
+      "finished {dari} – {sampai}"
+    ],
+    "kisi.tes.label": [
+      "Tes {huruf} · versi {n}",
+      "Test {huruf} · version {n}"
+    ],
+    "kisi.tes.catatan": [
+      "Kelas di baris ini mengerjakan tes yang berbeda, jadi angkanya tidak dibandingkan. Huruf tes hanya berlaku di baris ini.",
+      "The classes in this row sat different tests, so their figures are not compared. A test letter applies only in this row."
+    ],
+    "kisi.topik.belum_ditentukan": [
+      "Topik belum dapat ditentukan",
+      "Topic cannot be determined yet"
+    ],
+    "kisi.topik.belum_ditentukan_dasar": [
+      "Hasil ini tidak digabung dengan topik lain.",
+      "These results are not combined with any other topic."
+    ],
+    "laporan.bab.beberapa_tes": [
+      "Lebih dari satu tes. Topik ini diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.",
+      "More than one test. This topic was tested with more than one test, so the figures are not combined."
+    ],
+    "laporan.sekolah.ranah_tertahan.uji.satu": [
+      "1 tujuan pembelajaran lain belum ditampilkan karena diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.",
+      "1 more learning objective is not shown because it was tested with more than one test, so the figures are not combined."
+    ],
+    "laporan.sekolah.ranah_tertahan.uji.banyak": [
+      "{n} tujuan pembelajaran lain belum ditampilkan karena masing-masing diuji dengan lebih dari satu tes, jadi angkanya tidak digabung.",
+      "{n} more learning objectives are not shown because each was tested with more than one test, so the figures are not combined."
+    ],
+    "laporan.sekolah.ranah_tertahan_semua.uji.satu": [
+      "1 di antaranya diuji dengan lebih dari satu tes.",
+      "1 of them was tested with more than one test."
+    ],
+    "laporan.sekolah.ranah_tertahan_semua.uji.banyak": [
+      "{n} di antaranya masing-masing diuji dengan lebih dari satu tes.",
+      "{n} of them were each tested with more than one test."
+    ]
+  }
+}

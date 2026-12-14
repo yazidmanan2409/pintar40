@@ -866,6 +866,559 @@ select p.proname,
 - **Required at the freeze, unchanged:** ci and the journeys green, read from the API.
 - **AR-C stopped for the day.** Row 5 is agreed by Daisy and me (D5-1 plus Daisy's KUAT-card correction) and starts red-first tomorrow (ARC-C501–C506). **No open verdict of mine is outstanding on pushed AR-C rows.**
 
+## Row 5 (C-5 + L-59): MET on code at 79eaad1e (ar79/ar-c 6dc6e8f2). D5-1 met as equality; its second clause becomes a finding, C-R5-1 (2026-12-01 ~20:30Z)
+- **Scope since 8f063ff9:** page and library code plus tests. **No change under `supabase/`.** 319 `e4543431…` and 320 `79c03aed…`, recomputed at 6dc6e8f2, are unchanged, so the staging set stands.
+- **What I read:** `src/lib/saran-bab.ts`, which is pure.
+  - `kartuPemetaan` drops every BACA_LAGI row, and drops KUAT only beside a certifying result.
+  - `bacaLagiHasil` reads only the shown sitting's outcome and map. A certifying result gives the server's codes; otherwise it is `bagianUlang` below the mark, the same call the non-certifying result page keeps.
+  - `judulSaranPenguasaan` takes `{n}` from the **shown** sitting's `percobaan_ke`, and says nothing if it has none.
+  - **C-5 conditions 1–5: met.** ARC-C501–C505 static pins, with the `post_in_force` plant caught.
+- **D5-1, first clause («the post block shows exactly what the result page shows»): MET.** There is one function for both, and ARC-C506 (app) shows equality on the bootstrap learner for (a) official, (b) set aside, and (c) non-official.
+- **/peta:** no runtime case is required. The bootstrap chapter has no Pemetaan Awal, so /peta rightly answers «tidak ada». Its equality is proven by C501 and C504 (the same components, the same reads) and by the chapter page at runtime. **Accepted.** Daisy's /peta captures need a world with a Pemetaan Awal; that's for her and the builder, with no seed on ar79/ar-c.
+- **D78-B01 restated** (the «map.kunci_terkini» note now sits before the Pemetaan Awal block, while it draws): same claim. **Accepted.**
+- **My local evidence at 6dc6e8f2** (scratch worktree, removed): eslint on the 8 touched files exits 0, and `tsc --noEmit` exits 0.
+- **The builder's r21 on 79eaad1e (read 20:08:08Z), a local run:** static 1086/0, sweep 1455/0, app 250/0 with 1 justified skip, C1W-J02 PASS. **The API reading is still required at the freeze.**
+- ~~**D5-1, second clause: «never a «Baca lagi» list drawn from a sitting the record does not count».**~~ *(Struck ~20:30Z. It cannot be met inside row 5: the builder found the **result page itself** lists «Baca lagi» for an in-force sitting that is set aside or non-official, because the learner's outcome and map reads carry no set-aside signal. Equality is the right build for row 5.)*
+- **C-R5-1 (a finding, for Bob to place; I recommend AR-C): the learner's own result reads are not L-134-aware.**
+  - **What I verified:** AR-B's L-134 ruling (20270128140000:1–4) binds «every teacher read, **and the learner's own**» to read «not countable». F2 made `pengerjaan_saya` agree.
+    - But `session_outcome` and `reading_map` (20270124100000) do not ask `sesi_disisihkan_bagi_saya`. So the learner's result page, and now the chapter page by equality, give «Baca lagi» advice drawn from a set-aside sitting.
+    - Meanwhile the learner's own list says it cannot be counted. **Two learner-facing reads disagree about one sitting.**
+  - **To establish first (the builder, from ARC-C506's case (b)):** does the learner's result page also show a **verdict word** («Belum lulus»/«Lulus») for the set-aside sitting? If it does, the severity rises.
+  - **Severity: Medium-low.** Nothing is disclosed to anyone else; it is a learner-facing inconsistency against a binding ruling. **The non-official channel (c) is different:** a sitting with no official result is «Tidak ada hasil resmi». Whether advice may be shown there is Daisy's call, not an L-134 matter.
+  - **Required fix, wherever it is placed:**
+    - the learner's outcome read for an in-force set-aside sitting returns the «Tidak dapat dihitung» state, with no verdict, no score and no «Baca lagi»;
+    - one helper decides, `sesi_disisihkan_bagi_saya`, as everywhere else;
+    - a migration, red first; Daisy's words.
+    - The chapter block then follows by D5-1's equality, so it needs no extra code.
+  - *Could reasonably have been anticipated:* yes, by me. In AR-B I listed F2 (`pengerjaan_saya`) as the learner's read and didn't sweep the learner's result page reads (`session_outcome`, `reading_map`) for the same predicate.
+- **Row 5: MET on code**, pending Daisy's PASS on the captures. C-R5-1 is open, with placement Bob's.
+
+## C-R5-1 re-rated: the verdict word shows. **Medium**, and case (c) is added (2026-12-01 ~20:50Z)
+- **The builder's fact (20:38Z; the running app at 79eaad1e, read through a local probe that was not committed):** in ARC-C506 case (b), the in-force sitting set aside, the learner's result page shows **«Belum lulus.»** (`data-keputusan="belum-lulus"`) and lists «Baca lagi». **«Tidak dapat dihitung» appears nowhere.** Case (c), the non-official channel, reads the same.
+- **Source, as reported** (I have not yet read 20261102100000 myself): HasilBersertifikasi draws the verdict from `session_outcome.lulus`, and `session_outcome` reads `assessment_results` with no set-aside check.
+- **Re-rated: Medium.** The learner is shown a verdict word, not only advice, for a sitting the record does not count. Their own list (`pengerjaan_saya`) says «tidak dapat dihitung», so one child gets two contradictory statements about one sitting, against a binding ruling (L-134, «the learner's own»).
+  - **Not affected:** certificates. Issuance reads official sittings only (V-6a). Nothing is disclosed to anyone else.
+- **The scope widens to include (c).** A sitting with no official result is «Tidak ada hasil resmi untuk kesempatan ini» in Daisy's three-outcomes table (EDUCATIONAL-EVIDENCE-POLICY §2, on main), **never a verdict.** Today it shows «Belum lulus».
+- **Required for row 5b** (placed in AR-C by Bob, 20:16Z). **Required before AR-C's freeze:**
+  1. The learner's own outcome read for the sitting in force returns:
+     - for an **L-134 set-aside**: «Tidak dapat dihitung», with no verdict, score lines or «Baca lagi»;
+     - for a **non-official** sitting: «Tidak ada hasil resmi…», with no verdict;
+     - for an official one: unchanged.
+  2. **One helper decides the set-aside** (`sesi_disisihkan_bagi_saya`, as everywhere else). The official test is the existing official-evidence predicate, never a page-side flag.
+  3. **A migration** restating `session_outcome` from its latest definition (pg_get_functiondef at the base head), with terminal DO asserts, red first.
+     - ARC-C506 (b) and (c) are restated to expect the new states.
+     - (a) stays «Belum lulus».
+     - The chapter block follows by D5-1's equality.
+  4. Daisy's words. Every caller of `session_outcome` is swept first (`src`, `scripts`, `audit`, `.github`): the teacher and admin readers must not change behaviour unless intended.
+- *Could reasonably have been anticipated:* yes, by me (recorded at 20:30Z: my AR-B sweep of «the learner's own» reads stopped at F2).
+
+## Row 5b (C-R5-1) design: APPROVED with two conditions, D5B-1 and D5B-2; Q1, Q2 and Daisy's point answered (2026-12-01 ~21:10Z)
+- **What I verified:**
+  - `session_outcome`'s latest definition is 20270124100000:618: SECURITY DEFINER, refusing a non-owner (`session_is_mine`), reading `assessment_results` through `hasil_murid_id`.
+  - `official_sessions` (20260912194513:111) is `effective_evidence_class(s.id) = 'OFFICIAL'`, a security-invoker view with no context or boundary filter. **Inside the definer function it reads every sitting**, so an educator's professional sitting won't falsely read as non-official. That is the INV-20 predicate certificate eligibility uses.
+  - The builder's caller sweep: only `engine.outcome`, all learner pages, the l1 perf timing, and ci.yml's plant. No staff reader.
+- **The design meets requirements 1–4:**
+  - set-aside first, then non-official, then unchanged plus `keadaan: 'RESMI'`;
+  - one helper;
+  - the official predicate, never a page flag;
+  - the earlier DO source pins re-asserted.
+  - PRE_TEST is excluded, because it carries no verdict.
+- **D5B-1 (required): every app consumer of an outcome treats a non-RESMI state explicitly.**
+  - **Today 31 places in `src` read outcome fields** (`lulus`, `ketuntasan()`, `putusan()`, `per_domain`, `bersertifikasi`): the retake offer, `posisi`, the home's word, Hasil Belajar, «Apa berikutnya», the certificate page and the result page.
+  - **None may read a missing `lulus` as «not passed».** For example, a retake or «sekali lagi» offer, a «Belum lulus» word, or a next step keyed on failure. **An integrity set-aside is the teacher's to resolve; the screen offers nothing on its own.**
+  - **Pinned:** `ketuntasan()` returns null for TIDAK_DIHITUNG and TANPA_HASIL_RESMI (executed). A static sweep finds no consumer branching on `lulus === false` / `!lulus` without the state check. The home, «Apa berikutnya» and Hasil Belajar are captured in ARC-C506 (b) and (c).
+- **D5B-2 (required): the new states disclose nothing beyond the state.**
+  - Only `diagnostik`, `keadaan` and `percobaan_ke`, as designed: no reviewer, reason, override row, evidence class name or score.
+  - **ARC-C5B1 asserts the exact key set** for both states.
+- **Daisy's point: YES.** `disampingSertifikasi` = `bersertifikasi === true && keadaan === 'RESMI'`, made explicit. An excluded or non-official result is not a certifying result in force, so the Pemetaan Awal keeps its KUAT cards beside it.
+- **Q1 (a set-aside or non-official Pemetaan Awal): agreed, not in 5b.** PRE_TEST returns a diagnostic with no verdict, and C-R5-1 is about the result in force.
+  - **For the ledger, low:** a set-aside Pemetaan Awal's map still advises from its answers. It is advice, not a count. Daisy and Bob may consider it in AR-H.
+- **Q2 (the certificate page): OK.** Issuance stays with `certificate_eligibility` (official only). For these states the display falls to the existing «no certificate» path, **shown in the app test.**
+- **Red first as planned:**
+  - ARC-C5B1 (db): three states, the key sets, a non-owner refused, and two plants (the set-aside branch removed; the official check replaced by a flag);
+  - the static pins;
+  - ARC-C506 (b) and (c) restated.
+  - **Then the migration's sha comes to me, and the staging set gains it.**
+
+## Row 5b scope question (non-official inside a synthetic tenant): ruled (a), with conditions (2026-12-01 ~21:20Z)
+- **The finding (the builder, 21:09Z), verified in source:** `derive_evidence_class` (20260912133821) returns SYNTHETIC for **every** sitting in an `is_synthetic` institution, unconditionally and first. Read literally, my «not in `official_sessions` → TANPA_HASIL_RESMI» would blank every verdict in every synthetic test, rehearsal or demo school.
+- **`is_synthetic` cannot be flipped by a school.** 20261110100000 (S16) closed the institution admin's write. Founding goes through `operator_found_school` (SECURITY DEFINER). So the flag is an operator declaration, not a school's lever.
+- **Ruled (a):** TANPA_HASIL_RESMI applies only when the sitting's effective class is not OFFICIAL **and** its institution is **not** `is_synthetic`. That covers PUBLIC_DEMO, PREVIEW, and a SYNTHETIC-class sitting inside a real school.
+  - A wholly synthetic school keeps its verdicts: it is non-official by declaration, it never issues, and certificates read official sittings only.
+  - **TIDAK_DIHITUNG (L-134) applies everywhere and is checked first.**
+- **Conditions:**
+  1. **`is_synthetic` is read in the function from `institutions` for the sitting's own `institution_id`,** the same source `derive_evidence_class` reads. Never a page or client value, never a session column.
+  2. **ARC-C5B1 adds both sides:**
+     - a SYNTHETIC-class sitting in a real school gives TANPA_HASIL_RESMI;
+     - a sitting in an `is_synthetic` school gives RESMI with its verdict;
+     - a plant that drops the `is_synthetic` clause is caught, as the literal reading would be.
+  3. **ARC-C506 (c) stays** a SYNTHETIC-class sitting in the OFFICIAL bootstrap school.
+  4. The terminal DO asserts that the new branch reads `is_synthetic` from `institutions`.
+- *Could reasonably have been anticipated:* yes, by me. I wrote «not official» without checking how the class is derived for synthetic tenants.
+
+## R5-C (Daisy's row 5 captures): ruled (a). Beside a certifying «Lulus» in force, the Pemetaan Awal block is not drawn (2026-12-01 ~22:00Z)
+- **The case** (dimas-campur at ee6c07b4): a certifying «Lulus.» in force sits beside the Pemetaan Awal's two «Perlu dibaca» cards. That is the mirror of the KUAT contradiction that C-5 condition 3 removed.
+- **Ruled (a), Daisy's rule.** The reason C-5 condition 3 drops KUAT also applies here: beside a **certifying** result, a strength line from the earlier diagnostic reads as a competing verdict.
+  - «Perlu dibaca» beside «Lulus» suggests the certified pass is doubtful.
+  - A certified pass supersedes the diagnostic advice, and hiding it withholds nothing the learner needs to act on.
+  - Beside «Belum lulus», the non-KUAT cards stay, as built.
+- **Conditions:**
+  1. **The only new fact the Pemetaan Awal block learns is that the certifying result beside it passed.** It is taken from the **same** in-force sitting's outcome as the existing flag: `keadaan === 'RESMI' && bersertifikasi === true && lulus === true`. **Never computed from the Uji Penguasaan block's cards.** C-5 condition 4 holds.
+  2. **A non-RESMI state** (TIDAK_DIHITUNG or TANPA_HASIL_RESMI) is not «beside a certifying result», so the Pemetaan Awal draws as without one. That is consistent with Daisy's point at 21:10Z.
+  3. **Red first:**
+     - ARC-C503 restated, executing three cases: a pass gives no cards; a not-passed result keeps the non-KUAT cards; no certifying result keeps everything;
+     - ARC-C504's pin restated for the input;
+     - Dimas recaptured for Daisy.
+- **R5-A and R5-B** are Daisy's wording and layout. No security point.
+
+## Row 5b (C-R5-1) and R5-C: MET on code at 4fd511c4 (ar79/ar-c fc737b76). Migration 321 joins the staging set (2026-12-01 ~23:20Z)
+- **My five checks:**
+  1. **The sha:** `20270128180000_a_sitting_not_counted_says_so.sql` recomputes to **`c800f2106c129abb0a9034212c47b1004483c9a28a5089ee8f6a228b9563e301`**. 319 `e4543431…` and 320 `79c03aed…` are unchanged. It is the only change under `supabase/` since ee6c07b4.
+  2. **The body:** I diffed the restated `session_outcome` against 20270124100000:618. The **only** changes are the two added branches, placed after the Pemetaan Awal's return, and the `'keadaan', 'RESMI'` key. Everything else is identical.
+     - **Set-aside first** (`sesi_disisihkan_bagi_saya`), returning exactly `{diagnostik:false, keadaan:'TIDAK_DIHITUNG', percobaan_ke}`.
+     - **Then** `not exists (official_sessions)` **and** `not institutions.is_synthetic` for `v_s.institution_id`, returning exactly the TANPA_HASIL_RESMI keys.
+     - Grants restated: authenticated and service_role, revoked from public and anon. DDL only.
+  3. **The DO asserts:** the order (PRE_TEST before set-aside before official), the exact key sets (D5B-2), the `is_synthetic` read (ruling (a) condition 4), `keadaan RESMI`, `hasil_murid_id` and `tujuan_gerbang_terlewat` kept, and the grants. **Ruling (a) conditions 1–4 are met.**
+  4. **D5B-1:** `hasilTanpaPutusan` gates `ketuntasan` (null), `putusan` (returns the state) and `bacaLagiHasil`. The one unguarded `lulus === false` read in `putusan` is now behind the state check. «Apa berikutnya», Hasil Belajar and the result page answer the state before any review read.
+  5. **Lint and tsc** in a scratch worktree at fc737b76 (removed): eslint on the touched src and selftest files gives 0 errors (2 warnings), and `tsc --noEmit` exits 0.
+- **R5-C, to ruling (a)** (red 5fd07fcd, fix 322de439): «passed» is `bersertifikasi === true && keadaan === 'RESMI' && lulus === true`, on both pages, from the same in-force outcome. **C503, C504 and C507 restated: accepted.**
+- **The builder's r27 on 4fd511c4 (read 23:02:11Z), a local run:** static 1093/0, sweep 1456/0, app 250/0 with 1 justified skip, C1W-J02 PASS. It includes ARC-C5B1 with its three plants and C506 (b) and (c).
+- **Row 5b: MET on code, and C-R5-1 is closed on code.** The words are Daisy's. **Required at the freeze:** ci and the journeys from the API.
+- **Note:** the builder's 23:04Z message lists my «/peta D5-1 ruling» as still open. **It was ruled at 20:30Z** (the row 5 MET section): source pins plus the chapter page at runtime, with no runtime /peta case.
+
+## Rows 5c and 7, reviewed together (Bob 01:53Z): MET on code; row 7's runs are still to come (2026-12-02 ~02:10Z)
+- **Row 5c** (code b9591ce4; diff from 1d8978db: 6 files, +76, no deletions, **no migration**):
+  - `AturPengerjaan.tsx` gains one conditional line: an OPEN, untimed sitting with no close reads `atur.tanpa_batas_polos`. It uses only fields the panel already holds;
+  - `hle.ts` gains the key;
+  - ARC-C5C1 is static, with a plant (red on bf278ec2, green on 31ab2c0d).
+  - **Display only. No RPC, grant, RLS or data path is touched. MET.** The words are Daisy's.
+- **Row 7** (journey 0be7d015; b9591ce4 is its ancestor; `audit/journey.mjs` +169 plus the record):
+  - **Every act is a click as the real role:** magic-link teacher and school admin, card student. Each `sql(...)` call in the diff is a `select`: the person, sitting and assignment ids, `attempt_requests.status`, and the sitting's `status|closure_kind`. **No writes, and no service-role act on the product's behalf.**
+  - The interpolated values in those reads come from the journey's own fixture ids on the local stack. Acceptable for a read-only test harness.
+  - **The independence rule is exercised** (approver ≠ requester ≠ learner): the teacher requests and the school admin approves.
+  - **MET on code.** **Required:** the red on main 5cbf08cf, then green on 0be7d015, both on the audit builder's stack, with their outputs to me. Then CI and the journeys from the API at the freeze.
+- No change under `supabase/`. 319, 320 and 321 still match ARC-STAGING-CHECKLIST.md.
+
+## Daisy's R5-D and R5-E (ar79/ar-c 7fc63af7; red 8445d468, fix ecd603b8): row 5b's MET carries (2026-12-02 ~04:10Z)
+- **`git diff 0be7d015 7fc63af7 -- src`:** display only. **No change under `supabase/`**, and 319, 320 and 321 recompute unchanged (`e4543431…`, `79c03aed…`, `c800f210…`). No RPC, grant or data path changes.
+- **What it does:**
+  - **R5-D:** a finished chapter in a 5b state leads the home when nothing else does. «Tidak ada lagi yang menunggu» is never said beside it. Its panel shows the state's heading and line with **«Lihat semua langkah» alone. It offers no step of its own** (`aksi` is null).
+  - **R5-E:** Hasil Belajar says `hasilbelajar.belum_berlaku` rather than «belum ada».
+- **Consistent with D5B-1:** for a sitting the record does not count, nothing offers a retake or a next step keyed on failure. That remains the teacher's to resolve.
+- **Row 5b: MET carries.**
+
+## Row 7 runs, interim (the audit builder, 05:14Z): no counted run yet. Both stops are harness faults (2026-12-02 ~05:20Z)
+- **The runs:** local job B replays on main 5cbf08cf with the row 7 steps.
+  - **Run 1:** BLOCKED. `tugasBab()` picked a newer assignment made by S26. It was fixed in 3bd09b29 by pinning her own sitting.
+  - **Run 2:** void (the pause).
+  - **Run 3:** «S21k FAIL», because the journey had already replaced Kelas 1A's teacher (Budi's EDUCATOR role revoked, 05:01:19), and S21k still signs in as Budi.
+- **Run 3's refusal is correct product behaviour, and it is worth keeping.** A teacher whose role was revoked gets «Halaman ini belum tersedia untuk akun Anda» on «Atur» for a learner who is no longer theirs. That is the authority-at-effect rule holding (V6).
+  - The harness fix must change who acts in S21k (the class's current teacher). **It must not weaken or skip that refusal.**
+- **Still required:** a counted red (main) and green (7fc63af7 or later), with step outputs. I'll judge them when they arrive.
+
+## Row 7's journey fix at 4e92139e (code 383cd813): accepted; the counted runs are still awaited (2026-12-02 ~05:30Z)
+- **`git diff 7fc63af7 4e92139e`:** only `audit/journey.mjs` and the record. **No product code and no `supabase/` change.** 319, 320 and 321 recompute unchanged.
+- **The changes:**
+  - the steps now run after S23q, before the teacher replacement;
+  - the actors are read as the class's **current** EDUCATOR and the school's current INSTITUTION_ADMIN from `role_assignments`;
+  - **every added `sql()` is a SELECT.** The independence rule still holds: the teacher requests and the admin approves.
+- **The revoked-teacher refusal path is untouched**, as required. **Accepted.**
+- **Still required:** the audit builder's counted red (main 5cbf08cf plus the journey diff) and green (4e92139e), with their step outputs.
+
+## Row 7 runs, second interim (the audit builder, 06:41Z): neither counts; two harness faults, with conditions on their fixes (2026-12-02 ~07:05Z)
+- **The runs:**
+  - red (main 5cbf08cf + the 4e92139e steps): PASS 82, FAIL 1, BLOCKED 3;
+  - green (4e92139e): PASS 81, FAIL 2, BLOCKED 3.
+  - **Neither counts.** BD11 is blocked locally for want of Firefox and WebKit.
+- **S21k (both runs):** «Minta satu kesempatan lagi» is offered only once the learner's attempts are used up. Eka has 1 of 2. That rule is the same on main and AR-C, so **the refusal is correct product behaviour, and the precondition is the harness's.**
+  - **Condition:** the fix brings Eka to the state where a retake request is legitimate **through the product, as the real roles** (a second sitting taken and handed in by clicks, or an assessment with `attempt_limit` = 1 chosen by its existing fixture).
+  - **Never by an SQL write to her sittings or to `attempt_limit`.** It must not loosen the «attempts used up» rule.
+- **S22b (green only):** AR-C rightly reworded Eka's line, from «di bawah target · 50%» to «Belum lulus · 50% (target 60%)».
+  - **Condition:** the restated check asserts the new verdict word, the 50% figure and the 60% target **exactly**, not a looser pattern.
+- **Still required:** the counted red and green on the fix sha, with step outputs.
+
+## Row 7 round 4 (journey 3be9744b, head ffe87609) and Daisy's EN fix (8c97c458): both accepted; the counted runs are still awaited (2026-12-02 ~07:15Z)
+- **Row 7, to my 07:05Z conditions:**
+  - **S21k:** Eka uses up her attempts **by her own sittings, through clicks**, until `percobaan_terpakai` = `attempt_limit`. The three new `sql()` calls are all SELECTs. Nothing writes to her sittings or the limit, and the «minta» rule is untouched.
+  - **S22b** asserts exactly «Eka Murid Belum lulus · 50% (target 60%)».
+  - **Conditions met in code. Accepted.**
+- **Daisy's EN fix** (red 19848d9a ARC-C212, fix 8c97c458): one copy string in `hle.ts`, «student» for «learner» in EN only. No security surface.
+- **The branch now carries main** (the KB PRs, #48, #50). Against main, `supabase/` differs only in 319, 320 and 321, and all three recompute unchanged at ffe87609. **The staging checklist stands.**
+- **Still required:** the audit builder's counted red and green on 330bdda2 (or later), with step outputs.
+
+## Row 7 green on ffe87609 (the audit builder, 07:33Z): not counted. S21k's prelude has hit a possible PRODUCT gap; ruled two ways (2026-12-02 ~07:45Z)
+- **The run:** PASS 82, FAIL 1, BLOCKED 3. **S22b passes on the exact line.**
+- **S21k's prelude:** Eka, with 1 of 2 attempts used, is sent to /penguasaan to sit her second attempt, and **no «Mulai» is offered.**
+  - **What I verified in code at ffe87609:** `penguasaan/page.tsx` redirects a FINALIZED Uji Penguasaan to /hasil unless `kesempatanSaya` (an approved extra attempt) is true.
+  - **And** `tindakanUntuk` (`pengerjaan-kontrak.ts:145`) offers the teacher «minta» only when `percobaan_terpakai >= batas_percobaan`.
+  - **If no other surface offers a within-limit attempt,** a learner with attempts left can neither start one nor be granted one. That is a deadlock.
+  - **Not yet established:** whether another surface offers it (the home, «Apa berikutnya», the result page), and whether the database's start (`may_start`) would accept it.
+- **Ruling 1, to unblock row 7 now:** S21k uses the other route my 07:05Z condition already allowed. **An existing fixture Uji Penguasaan with `attempt_limit` = 1,** sat and handed in by Eka through clicks, so «minta» is legitimate. No SQL write and no loosening, as before. **Row 7's purpose (the retake flow) doesn't depend on the gap.**
+- **Ruling 2, the gap is a separate finding, PROPOSED L-166, for Bob to place:**
+  - «A within-limit Uji Penguasaan attempt may have no way in».
+  - **First, the facts (Second Eye, by reading the code only):** every surface that could offer the second attempt, and `may_start`'s answer for a learner at 1 of 2.
+  - **Then the owner of the rule decides:** is a further attempt within the limit meant to be learner-started, or always teacher-requested? If the latter, `tindakanUntuk` must offer «minta» below the limit too.
+  - It is functional and integrity-adjacent: **learners may be blocked from attempts they are entitled to.** Not a disclosure. **My severity, if confirmed: Medium.**
+  - *Could reasonably have been anticipated:* yes, by the team. C-7 («actions offered only when their prerequisites hold», AR-E) is exactly this class, so AR-E may be its natural home.
+
+## L-166 (a within-limit attempt has no way in): authority confirmed. Option (A) ruled, with conditions L166-1 to L166-5 (2026-12-02 ~07:55Z)
+- **What I verified in the database at ffe87609:** `may_start_assessment` is latest at 20270121210000:449.
+  - It refuses only when `attempts >= attempt_limit + percobaan_izin_jumlah(...)` (`ATTEMPT_LIMIT_REACHED`), counted across versions (ruling 46). A school's own ending doesn't count as an attempt.
+  - **With no approval, it allows a learner below the limit to start.** `start_assessment` asks it (INV-27).
+  - **So a learner-initiated attempt within `attempt_limit` is the intended rule.** The limit is the assessment's published, frozen rule (INV-29). Only the surfaces are missing it.
+  - Second Eye's reading is confirmed. **Pre-existing on main.**
+- **Ruled (A), in AR-C under C-2.** While the database would allow a start, the learner is offered «Mulai Uji Penguasaan», and /penguasaan doesn't redirect. **Conditions:**
+  - **L166-1 (one authority):** the offer is gated on the database's own answer, `may_start_assessment(...).ok` (or the existing start-check read). **Never** on a count recomputed in the page. The database still decides at the moment of start (INV-27).
+  - **L166-2 (no offer after a pass):** offer it only when the result in force is RESMI and **not passed**, or when there is no result yet.
+    - After a certifying pass, a further attempt could replace the result in force. Whether that is ever wanted is the owner's (rulings 46 and 74), not AR-C's. **So the screen offers nothing after a pass,** even though the database would allow it.
+    - That is **for the owner as a question; no change to the database.**
+  - **L166-3 (not for an excluded sitting):** TIDAK_DIHITUNG gives no offer, because it is the teacher's to resolve (D5B-1). TANPA_HASIL_RESMI follows the same rule as RESMI not-passed only if the database allows; **Daisy words it.**
+  - **L166-4 (the teacher side):** `tindakanUntuk`'s «minta» stays **only when the attempts are used up**. A request below the limit isn't needed and isn't added. That is a choice, not a gap.
+  - **L166-5 (red first):**
+    - learner at 1 of 2, not passed: offered, and starts through the product;
+    - at 2 of 2: not offered, and the database still refuses;
+    - after a pass: not offered;
+    - with an excluded sitting in force: not offered;
+    - **a plant** that recomputes the limit in the page instead of asking the database is caught.
+  - Then row 7's S21k can use the original route (her own second sitting, by clicks).
+- **Severity: Medium** (entitled attempts blocked). It is functional, not a disclosure.
+- **Addendum (~08:00Z):**
+  - Bob's **C-R7-1** is this finding; one ID, his.
+  - **The suspended account:** `may_start_assessment` doesn't check suspension, but a suspended learner can't sign in (Auth ban). **Add a red-first case anyway:** a suspended learner gets no offer and the start refuses.
+  - **Closed assignment, outside the window, withdrawn release:** already refused by `may_start_assessment` (ASSIGNMENT_*, OUTSIDE_WINDOW, RELEASE_WITHDRAWN), so gating on `.ok` covers them.
+
+## L-166 / C-R7-1, the owner's answer (07:43Z via Bob): no voluntary retake after a pass, enforced in the database. Migration 322: my conditions (2026-12-02 ~08:15Z)
+**The owner's rule:**
+- retakes within the limit without approval **until passing**;
+- **no voluntary retake after a pass**;
+- materials and practice stay available;
+- governed procedures (invalidated results, reassessment, legitimate exceptions) are unaffected;
+- enforced at the database **and** the application, never by hiding a button.
+
+**This supersedes L166-2's screen-only form:** the database now refuses, and the screens follow `may_start().ok`.
+
+**1 · What counts as «passed» (one helper, named, reader-independent)**
+- **New internal helper** `lulus_berlaku(p_person, p_learning_assignment)`: SECURITY DEFINER, `search_path` pinned, revoked from every client role and pinned in `exec_release`. It is true **only** when the Uji Penguasaan sitting in force (`sesi_berlaku(p_person, la, 'POST_TEST')`):
+  - is **certifying** (`bersertifikasi`);
+  - is **counted**, meaning the same rule as 321's RESMI branch read **independently of the reader**: no row in `evidence_class_overrides`, **and** (in `official_sessions` **or** its institution `is_synthetic`). **Never** `sesi_disisihkan_bagi_saya`, whose answer depends on who calls;
+  - **passed by its result in force:** the row `hasil_murid_id(session)` points to, which is the governed key-correction result, never the sealed original, with the same pass rule `session_outcome` uses for `lulus` (the safety gate and the mark against the sitting's `pass_mark`, including `tujuan_gerbang_terlewat`).
+- **Equality pinned:** for every RESMI certifying sitting in the db test, `lulus_berlaku` equals `(session_outcome(s) ->> 'lulus')::boolean`, read as the learner. **A divergence fails.**
+
+**2 · The refusal**
+- In `may_start_assessment`, for a POST_TEST of a learning assignment: `if lulus_berlaku(v_person, v_aa.learning_assignment_id) and not <an approved, UNUSED grant exists> then ok := false; reason := 'PASSED_IN_FORCE'`.
+- **Placed before** the `ATTEMPT_LIMIT_REACHED` check, so the true cause is named (C-12).
+- `start_assessment` raises with it, as it does for every reason (INV-27).
+- **The code: `PASSED_IN_FORCE`.**
+
+**3 · Exceptions the refusal must NOT catch (Bob's list, answered)**
+- **(a) An approved, unused retake grant:** a governed exception. Unused means the same predicate as `percobaan_saya` and `daftar_pengerjaan.izin_belum_dipakai`: APPROVED and no sitting carries its `attempt_request_id`. **One helper, not a third copy.** Note that `percobaan_izin_jumlah` counts used grants too, so it is **not** the right test here.
+- **(b) A set-aside or invalidated pass:** not counted, so `lulus_berlaku` is false, and the learner may sit within the limit. Resolving it is the teacher's or the school's (D5B-1).
+- **(c) A non-official sitting in a real school** (TANPA_HASIL_RESMI): not counted, so no block.
+- **(d) A key correction (recalculation):**
+  - pass → fail unblocks, because it reads `hasil_murid_id`;
+  - fail → pass blocks thereafter.
+- **(e) The governed reset or reassessment route:** if one exists or is added, it must create its sitting through a grant (a) or through its own authorised path. **No such route is created in 322, and none is invented here.** Anything else is the owner's.
+- **Not caught by design:**
+  - **PRE_TEST:** no verdict, unchanged;
+  - **non-certifying Uji Penguasaan:** unchanged in 322. The owner's rule names passing a certifying assessment. ~~Whether a non-certifying «target met» also blocks is **a question for Bob to put to the owner**, and is not built.~~ *(Answered by the owner at 07:42Z, ACTIVE-GOVERNANCE §5: non-certifying practice stays available, so it does **not** block. Pinned by case 7a.)*
+
+**4 · Red first (db, rolled back, as the learner) and plants**
+- **Cases:**
+  1. 1 of 2, not passed → ok;
+  2. 1 of 2, a certifying counted pass → `PASSED_IN_FORCE`, and `start_assessment` refuses;
+  3. case 2 plus an approved unused grant → ok; after that grant is used → refused again;
+  4. case 2 with the pass set aside (an override row) → ok within the limit;
+  5. a key correction flipping pass → fail → ok; fail → pass → refused;
+  6. a passed sitting in an `is_synthetic` school → refused; a non-official passed sitting in a real school → ok;
+  7. ~~non-certifying passed → unchanged; PRE_TEST → unchanged;~~ *(Restated ~08:20Z, after the owner's decision of 07:42Z, ACTIVE-GOVERNANCE §5: «non-certifying practice remain[s] available». The question is answered.)* **7a.** A **non-certifying Uji Penguasaan with target met still starts** (`ok`; no PASSED_IN_FORCE): this pins the certifying-only boundary. **7b.** PRE_TEST is unchanged.
+  8. a pass at 2 of 2 → the reason is `PASSED_IN_FORCE`, not `ATTEMPT_LIMIT_REACHED`;
+  9. the `lulus_berlaku` ≡ `session_outcome.lulus` equality.
+- **Plants**, each caught:
+  - the pass check removed (2 → ok);
+  - the original result read instead of `hasil_murid_id` (5 fails);
+  - `sesi_disisihkan_bagi_saya` or a raw read used instead of the override row (4 fails);
+  - `percobaan_izin_jumlah` used instead of «unused» (3's second half fails);
+  - the check placed after the limit (8 fails).
+- **App:** the screens follow `.ok`. ARC-C506-style app cases cover a pass with no offer, and the result page's line (Daisy's words) never promises a voluntary retake after a pass.
+- **The terminal DO asserts:**
+  - `may_start_assessment`'s source calls `lulus_berlaku` before the limit check;
+  - `lulus_berlaku` reads `sesi_berlaku`, `hasil_murid_id`, `evidence_class_overrides` and `official_sessions`;
+  - `lulus_berlaku` is revoked from clients;
+  - `may_start_assessment`'s grants are unchanged (authenticated and service_role).
+
+**5 · Staging:** 322 is added to ARC-STAGING-CHECKLIST.md as PENDING its sha.
+
+## 322 exception (a) reconciled with Daisy (Bob 07:59Z): ruled. Pre-pass grants lapse; minta refuses after a pass at the RPC (2026-12-02 ~08:15Z)
+- **What I verified:** `minta_percobaan` (20270121210000:835) does **not** require the attempts to be used up. Only the screen's `tindakanUntuk` does, and only below the limit. **At 2 of 2 a passed learner is offered «minta» today,** and the RPC would accept it. That is the gap Bob's point closes.
+- **Ruled, Bob's reconciliation, with exact terms:**
+  1. **A grant approved BEFORE the pass in force lapses.** «Before» means the grant's decision time is not after the **in-force result's** `computed_at`, the row `hasil_murid_id` points to. So a key correction that flips fail → pass also lapses an earlier grant.
+     - **Plant:** a pre-pass, approved, unused grant must **not** unblock PASSED_IN_FORCE.
+  2. **`minta_percobaan` refuses `PASSED_IN_FORCE`** when `lulus_berlaku` is true. That uses the same helper, at the RPC, not only the screen.
+     - **`daftar_pengerjaan` exposes it,** either the refusal reason or a flag, so `tindakanUntuk` offers no «minta» for a passed learner **from the database's own word**, never a page-side pass test.
+     - **`izin_belum_dipakai` reads false for a lapsed grant,** so the teacher never sees an unusable grant as pending.
+  3. **A grant decided AFTER the pass in force still unblocks** in `may_start`. With (2), **no route creates one today**, so the clause is **dormant by design**: a future governed reassessment or exception route the owner creates needs no change to `may_start`. **That route is the owner's,** and 322 creates none.
+- **What this means:** after a certifying pass, nothing in the product today can start another attempt. That matches «no voluntary retake after a pass». Invalidation (a set-aside or a correction to a fail) unblocks, as before.
+- **Added red-first cases:**
+  - **10.** A pre-pass approved unused grant, then a pass, gives PASSED_IN_FORCE (the plant above).
+  - **11.** `minta_percobaan` on a passed learner gives PASSED_IN_FORCE at the RPC, at both 1 of 2 and 2 of 2.
+  - **12.** For a passed learner, `daftar_pengerjaan` shows no «minta» offer and `izin_belum_dipakai` false.
+  - **13.** A correction fail → pass lapses an earlier grant.
+- **Staging:** 322 now also restates `minta_percobaan` and `daftar_pengerjaan`. The checklist gains both in its catalogue (`prosrc` contains `lulus_berlaku`), with `service_exec` unchanged.
+
+## 322 first build (local; sha 187742f6…, red 0a582156, green 463eeb24, not pushed): two rulings, and it must take my 08:15Z terms (2026-12-02 ~08:25Z)
+- **Crossed messages:** the build (08:08Z) predates my reconciliation ruling (08:15Z). **322 must also carry those terms before it is pushed:**
+  1. **`izin_belum_dipakai` counts a grant only if it was decided after the in-force result's `computed_at`** (the `hasil_murid_id` row). So a pre-pass grant lapses (cases 10 and 13).
+  2. **`minta_percobaan` refuses PASSED_IN_FORCE** via `lulus_berlaku` (case 11).
+  3. **`daftar_pengerjaan` is restated onto the one `izin_belum_dipakai` helper,** so a lapsed grant reads false and «minta» is not offered for a passed learner (case 12).
+     - **This answers Second Eye's question: in 322, not later.** Leaving the inline copy would be a second rule for the same fact, and it would disagree after a pass.
+- **The suspended learner: CONFIRMED, and a real finding.** The database allowed `may_start` and `start_learning_session` for a learner with an open `person_suspensions` row.
+  - The Auth ban stops sign-in, so it was not reachable from the product. **But the rule belongs in the database (defence in depth).**
+  - **`PERSON_SUSPENDED` is accepted** as the code: checked right after NO_PERSON, using the existing `orang_ditangguhkan`, and DO-asserted. **Keep it in 322.**
+  - *Could reasonably have been anticipated:* yes, by me. My AR-B suspension sweep covered sign-in and the screens, not the start predicate.
+- **Case 4s** (a pass set aside in a synthetic school, pinning the override-row read): **accepted.** It is the right way to make the plant catchable.
+- **The app side:** `ulangDalamBatas` reads `may_start_assessment(post).ok` directly, not `assessment_orientation`. **Accepted.** /penguasaan names the refusal in Daisy's words rather than a silent redirect, which is also accepted and better.
+- **On push:**
+  - the final sha;
+  - the body checked against `pg_get_functiondef` of each restated function (`may_start_assessment` 20270121210000; `minta_percobaan` 20270121210000:835; `daftar_pengerjaan` latest at 320; `percobaan_saya`);
+  - the DO asserts;
+  - cases 1–13 plus 4s and the plants;
+  - lint and tsc.
+  - Then 322 is completed in the checklist.
+
+## PERSON_SUSPENDED and live sessions (Daisy a91a3c57 via Bob 08:11Z): answered from the record. The app maps it to the generic sign-out, never named (2026-12-02 ~08:35Z)
+- **1. Does a suspension end live sessions? YES.** The path:
+  - `tangguhkan_akun` (20270114100000:692; also 20270113130000:133) calls `akun_kunci(p_person, true)`;
+  - that calls `akun_rotasi` (20270126100000), which:
+    - rotates the Auth password to a random secret;
+    - clears every one-time and flow token;
+    - **ends every session** (`sesi_akhiri_orang`, PINTAR's own `device_sessions` record);
+    - **deletes every refresh token**.
+  - **The effect:** the proxy's session and device guard refuses the next request, and the learner is sent to sign-in. An already-issued access token is still checked against the ended session row by the proxy, so the learner cannot continue mid-flow.
+- **2. So PERSON_SUSPENDED is defence in depth.** It is reachable only in a narrow race (a request already past the proxy when the suspension commits). **Not a separate finding.**
+- **Ruling, for the app:**
+  - **PERSON_SUSPENDED is never named to the learner.** The app maps it, wherever `may_start` or `start_assessment` returns or raises it, **to the generic sign-out → sign-in path, exactly as an ended session is handled.** No mid-assessment notice and no distinct wording.
+  - That is consistent with rulings 17, 96 and 98, and with L-78 / CI-2: a suspended state is never disclosed from outside.
+  - **Daisy: no learner words.** Agreed.
+  - **Pinned in 322's app half:** a static or app case shows PERSON_SUSPENDED takes the sign-out path, and that no `hle` key names a suspension on any learner surface.
+- **The staff side is unchanged:** teachers already see `murid_aktif` and the held state. The code is for the database and logs only.
+
+## 322 round 2 (local: red 4a00bdab, green 31709243; app 63a74b30/e6c381f0): Second Eye's putuskan finding ACCEPTED; the daftar_pengerjaan column ACCEPTED with a disclosure gate, D322-1 (2026-12-02 ~08:45Z)
+- **The finding: `putuskan_percobaan` creates a post-pass grant.** A request still PENDING when the learner passes, approved afterwards, has `decided_at` after the pass, so it unblocks.
+  - That breaks my «no route creates one» (08:15Z), which I strike in substance here. **Correct, and it is Daisy's realistic path.**
+  - **Ruled: `putuskan_percobaan` refuses APPROVE** when `lulus_berlaku` holds for the request's learner and line. **DECLINE stays allowed.**
+  - A restated body, a DO assert, and a red case: a pending request, then a pass, then approve is refused and decline is ok. **13b then stays truly dormant.**
+  - *Could reasonably have been anticipated:* yes, by me. I looked at `minta` and not at the decide step.
+- **`daftar_pengerjaan` gains a trailing column for the pass: ACCEPTED, but its name and its value are gated (D322-1).**
+  - **What I verified:** `CAN_MANAGE_SITTINGS` is held by EDUCATOR, HEAD_OF_DEPARTMENT **and INSTITUTION_ADMIN** (20270114100000:1140–1145).
+  - **But INSTITUTION_ADMIN does not hold `CAN_VIEW_LEARNER_RESULT`** («an administrator is not an examiner», 20260924100000 R6). So «a teacher who can manage sittings already sees the result» **is not true for every reader of this list.**
+  - **D322-1:** the column carries the pass **only for a reader who may view the learner's result:** `case when can_on_node('CAN_VIEW_LEARNER_RESULT', p_kelas) then lulus_berlaku(...) end`, and **null** otherwise. Name it accordingly, e.g. `lulus_berlaku` with that gate stated in the registry note.
+  - **For a reader without the capability:**
+    - `tindakanUntuk` must **not** offer «minta» when the column is null and the row otherwise qualifies. The simplest form is to offer «minta» only when the column is **false**, never on null. A reader who can't see results can't judge a retake on merit in any case.
+    - `kesempatan.gugur_lulus` is never shown on null.
+  - **The refusal codes follow the same gate.** `minta_percobaan` and `putuskan_percobaan` raise `PASSED_IN_FORCE` **only to a reader who may view the result.** Any other actor gets the existing generic refusal (`SITTING_NOT_ALLOWED`), so a refusal never discloses a verdict.
+    - In practice the screen no longer offers it to them, so this is defence in depth.
+  - **Red cases:** as an institution admin in the class, the passed learner's column is null and gives no «minta»; `minta` refuses generically, not with PASSED_IN_FORCE. As the teacher, the column is true and the refusal is PASSED_IN_FORCE.
+- **Case reconciliation:**
+  - **10, the setup grant decided 1h before the in-force computed_at:** accepted. It is the same predicate. I don't need the full product path for 10, because 13 now covers the product path.
+  - **11:** 1 of 2 and 2 of 2, accepted.
+  - **12:** every row, plus the executed `tindakanUntuk` half, accepted.
+  - **13:** accepted as rewritten.
+  - **13b:** accepted.
+- **F03-T08 restated** (the first sitting non-certifying, INV-11 still proven): **accepted.** It relied on a retake after a pass, which the owner has now ruled out. Restating it is correct, not a weakening.
+- **PERSON_SUSPENDED:** confirmed at 08:35Z. Suspension ends live sessions (`akun_rotasi`), and the app maps the code to the generic sign-out.
+- **Then the final sha,** and I review the whole of 322.
+
+## A request PENDING when the learner passes (Daisy c80373fd via Bob 08:31Z): the DERIVED lapse is ruled sufficient, with D322-1 applied to its words (2026-12-02 ~08:55Z)
+- **Derived, not a stored LAPSED state.** Approving is refused (PASSED_IN_FORCE) while `lulus_berlaku` holds, and declining stays allowed. **This is better than a stored state:**
+  - if the pass is later invalidated (a set-aside, or a correction to a fail), `lulus_berlaku` turns false and the still-PENDING request becomes decidable again, **as it should**;
+  - a stored LAPSED would have to be undone by hand.
+- **The audit trail stays whole:** the request row is unchanged (who asked, when, why), and an eventual decision is recorded as now. Nothing is rewritten.
+- **D322-1 applies to the words.** «…murid sudah lulus…» discloses a verdict.
+  - It is shown **only to a reader who may view the learner's result** (`CAN_VIEW_LEARNER_RESULT` over the class; `percobaan_antrean` already gates its result figure the same way).
+  - Anyone else reads a neutral «Permintaan ini tidak lagi menunggu keputusan.», with no reason.
+  - The refusal code follows the same gate: PASSED_IN_FORCE to an authorised reader, SITTING_NOT_ALLOWED otherwise.
+  - Daisy words the neutral form.
+- **Inherited by AR-D (recorded here and in ARD-PREREVIEW-CONDITIONS.md):** kind C (extra-attempt requests) in `menunggu_saya` excludes a request whose learner has a pass in force (`lulus_berlaku`). That is D-3 (actionable only): approving is refused, so it isn't «waiting for you».
+- **Red cases (in 322):**
+  - pending → pass → approve as the approver is refused (PASSED_IN_FORCE if they may view the result, generic otherwise);
+  - decline is ok;
+  - after a set-aside of the pass, approve is ok again.
+
+## 322 round 3 (local: red 0831e966, green 8cafdd1e): 10f accepted; the pengerjaan_tolak restatement accepted; the PENDING-at-pass request ruled (b), a derived lapse (2026-12-02 ~09:05Z)
+- **10f, the correction to term 1: ACCEPTED, and it is the intended reading.**
+  - The time bound applies **only while `lulus_berlaku` holds**. A grant decided before a FAIL in force (a recomputation landing later) stays live.
+  - My 08:15Z wording («decided after the in-force result's `computed_at`») was the rule *for a pass*. **I didn't make that explicit, and A1-S05 rightly caught the over-broad build.**
+  - The plant (the bound without the pass) being caught is required.
+- **`pengerjaan_tolak` restated** (from 20270121220000) with PASSED_IN_FORCE's message, service_role only and DO-asserted, and the code added to `KODE_PENGERJAAN_DB`, so the A1-K01 contract holds: **accepted.**
+  - **The D322-1 branches stay explicit if/else**, so each raised code is visible to the contract.
+  - **On push I check** that its body is otherwise identical to the 20270121220000 base and that its grants are unchanged.
+- **A request PENDING when the learner passes: ruled (b), Daisy's lapse. This supersedes my 08:55Z (a).**
+  - **The reason:** it is the same rule as the lapsed grant, and no approver is asked to «decline» what nobody judged.
+  - **Still derived. No write, no new status:**
+    - `percobaan_antrean` leaves out a request whose learner has `lulus_berlaku`;
+    - `putuskan_percobaan` refuses **both** decisions after a pass (PASSED_IN_FORCE to a reader who may view the result, SITTING_NOT_ALLOWED otherwise; D322-1);
+    - the row stays PENDING in the table, and the pass's result row is the record.
+  - **Reversible by itself:** if the pass is invalidated (a set-aside, or a correction to a fail), the request reappears in the queue and becomes decidable. **A red case is required for that.**
+  - **The teacher's row** (PENDING with a pass in force) reads `kesempatan.gugur_lulus_diminta` **only for a reader who may view the result** (D322-1), and the neutral form otherwise.
+  - **AR-D kind C** drops it with the queue, as inherited.
+  - **Red cases:** approve and decline both refused after a pass; the queue leaves it out; after a set-aside it is back and decidable; the D322-1 split by reader; **a plant** (decline left allowed) is caught.
+- **Then:** Daisy's words, a fresh full run, and the final sha.
+
+## 322 final, announced (~09:10Z): sha 761693da… declared; review waits for the push; Z-K01-01 ruled (2026-12-02 ~09:20Z)
+- **Declared:** `supabase/migrations/20270128190000_no_voluntary_retake_after_a_pass.sql`, sha256 `761693dac7438376c3c34caad7d307aad23dea5b7c589957680123cbad3ca41b`. The head is 519801e2 (local).
+  - **At 09:20Z the remote ar79/ar-c is still at 6ff7a507,** with no 322 file, so nothing is verified yet. Bob's «built and green (618489b1)» and the 1464/4 runs are the builder's word.
+  - **Required, once pushed:**
+    - the sha recomputed;
+    - each restated body diffed against the base Second Eye named (may_start and minta @20270121210000; putuskan @20270114100000; antrean @20270123130000; daftar @320; tolak @20270121220000);
+    - grants and registry unchanged except as stated;
+    - `lulus_berlaku` and `izin_belum_dipakai` revoked from every client role and DO-asserted;
+    - ci green from the API on the pushed head.
+  - The four local failures: DR-S14 and DR-D02 are named as CI-only. **They count only if CI shows them green.**
+- **Z-K01-01, a fixture restated** (a sealed PASS original, then a later ordinary recalculation to 0.1):
+  - **What the code says** (20270115110000:493–502, O41-21 with D14): `hasil_murid_id` is the latest *governed* correction, else the sealed original. An ordinary recalculation keeps the learner's original (D14). The certificate decision reads the same pointer (:1119–1122). The teacher's queue reads the chain end (`hasil_terkini_id`).
+  - **So the disagreement is designed (D14), not a defect, and 322 follows the learner's result and the certificate:** one rule for «passed». I keep my condition. **No new finding.**
+  - **Recorded as an observation, O-322-1 (Low).** Where an ordinary recalculation lowers a sealed pass, the learner is passed (and certifiable) while staff reports read the lower figure.
+    - The request leaves the queue, so no approver meets a «fail» figure with a «passed» refusal **on the queue**.
+    - **Whether D14 should still govern the retake rule** is the owner's. It goes to them through Bob, and nothing blocks.
+    - *Could reasonably have been anticipated:* yes. D14's split was known when I set the condition at 08:15Z, and I didn't name its effect on the queue.
+  - **Restating the fixture is accepted only if:**
+    - (i) D11's own assertion (the queue's figure is the chain end) is unchanged;
+    - (ii) the original world is **kept as a new case**, «a sealed pass, then a lower ordinary recalculation → `lulus_berlaku` true, the request lapsed, `may_start` refuses», so D14 under 322 is pinned rather than written out of the suite;
+    - (iii) the audit builder, who owns Z-K01, acknowledges both restatements (-01 and -03) in writing.
+
+## 322 at d458de39: VERIFIED except one grant widening. NOT MET until it is fixed (2026-12-02 ~09:55Z)
+**How it was read:** the pushed head d458de39 was checked out, and migrations 1–321 were applied from empty to a local Postgres 16 (with the shape file and pg_cron). I took `pg_get_functiondef`, the privileges and the registry for the nine functions, applied 322, and read them again. The diffs below are BEFORE (the 321 head, the latest restatement) against AFTER.
+- **The sha: MET.** Recomputed from the pushed file: `761693dac7438376c3c34caad7d307aad23dea5b7c589957680123cbad3ca41b`. It equals the declared one.
+- **The bodies: MET.** Each restated body equals its 321-head definition **plus only the stated block**; no later restatement was lost.
+  - `may_start_assessment`: PERSON_SUSPENDED first; PASSED_IN_FORCE before the limit, unless `izin_belum_dipakai`.
+  - `percobaan_saya` and `daftar_pengerjaan`: the copied grant test is replaced by the one helper. `daftar_pengerjaan` gains a trailing `lulus_berlaku`, null unless the reader holds CAN_VIEW_LEARNER_RESULT on `p_kelas` (D322-1).
+  - `minta_percobaan`: the pass check, with the D322-1 if/else.
+  - `putuskan_percobaan`: both decisions are refused after a pass, (b). The check comes after the authorisation, the already-decided check and the reason checks, so nothing is disclosed before `boleh_putuskan_percobaan`.
+  - `percobaan_antrean`: the one filter.
+  - `pengerjaan_tolak`: one message line added.
+- **The new helpers: MET.**
+  - `lulus_berlaku` reads `sesi_berlaku`, `hasil_murid_id`, the override row and `official_sessions`, with `is_synthetic` per scope ruling (a). It never reads the reader-relative set-aside.
+  - `izin_belum_dipakai` applies the time bound only under `lulus_berlaku` (10f).
+  - Both are definer, and revoked from PUBLIC, anon, authenticated **and service_role**.
+- **The registry: MET.** Only `daftar_pengerjaan`'s note changes; its exposure and authorisation are unchanged.
+- **FINDING 322-G1 (Low): an undeclared grant widening. Not met.**
+  - `service_role` EXECUTE goes **f → t** on `minta_percobaan(uuid,text)` (322:494) and `putuskan_percobaan(uuid,boolean,text)` (322:354). It was `authenticated` only since 20270114100000:827/871 and 20270121210000:891.
+  - **No reason is given in the migration, and no caller needs it.** The callers are `src/app/mengajar/pengerjaan-aksi.ts:70` and `src/app/konfigurasi/kesempatan/actions.ts:29`, both through the user's session; nothing in `scripts/`, `audit/`, `.github/` or `src/proxy.ts`.
+  - **Impact:** small today, because both refuse with no `current_person_id()`. But it is the exact f → t that the staging checklist (§4) stops on, and ADR-0021 closes by construction.
+  - The DO asserts don't pin `service_role` for these two, which is why the tests didn't see it.
+  - **Required:** grant both to `authenticated` only, as at their bases (or a written reason in the migration, for my ruling). Add a DO assert that `service_role` lacks them, and a plant. Then a new sha.
+  - *Could reasonably have been anticipated:* yes. The grant line was rewritten beside `may_start_assessment`'s, which does carry `service_role`, and the asserts check only authenticated and anon.
+- **A question, not a finding (Q-322-1):** `izin_belum_dipakai` takes the bound's `computed_at` from the result in force for **the assignment's own mode** (`d.mode`), while `lulus_berlaku` is the POST_TEST pass.
+  - For a POST_TEST assignment (the only case `may_start` asks), these are the same sitting.
+  - For another mode's assignment, read through `percobaan_saya` or `daftar_pengerjaan`, the bound compares against that mode's result time.
+  - Please confirm this is intended, or restrict the bound to `d.mode = 'POST_TEST'`. A case either way.
+- **Lint and tsc:** not run by me (no dependencies installed here). **Required: ci green, from the API, on the final head.**
+- ~~**Still open:** the Z-K01 acknowledgement by the audit builder (iii); CI from the API on the final head.~~
+- *(~10:05Z)* **Z-K01 conditions (i)–(iii): MET.**
+  - (iii) Z-UX acknowledged in writing (09:14Z to Second Eye, 09:42Z to me).
+  - I read the d458de39 diff myself:
+    - (a) Z-K01-03 asserts `antrean === "none"` explicitly for both learner (ii→right) and the untouched sitting. Nothing is skipped or removed.
+    - (b) Z-K01-01 changes only the fixture (the original's mastery set to 0.3); D11's assertion is untouched.
+    - (c) `selftest/arc-l166-izin.test.ts:226–228`: 14d asserts queue 0, approve and decline refused PASSED_IN_FORCE, and may_start refused PASSED_IN_FORCE. It runs in the suite (:250).
+- **Still open:** 322-G1 (a new sha); Q-322-1; ci green from the API on the final head.
+
+## 322 at a143b3ec, sha 086604ac…: MET in code. Required: ci green from the API (2026-12-02 ~10:30Z)
+- **Read the same way as before:** from empty to 321 on a local Postgres 16, the catalogue, 322 applied, the catalogue again. Only 322 changed between d458de39 and a143b3ec under `supabase/` (+16/−4).
+- **The sha: MET.** Recomputed `086604ace5a10736ba4b210fcf984ce70851cefeb5baa46f067c25e398b8fe95`, equal to the declared one. It supersedes 761693da….
+- **322-G1: MET.**
+  - `minta_percobaan` and `putuskan_percobaan` have exactly their base privileges: authenticated t, anon f, service_role f. **The grant diff from 321 to 322 is now only the two new helpers** (f/f/f, definer).
+  - The DO assert and plant were reported by Second Eye: red 29a7a5a1, green 44d8e1f2.
+  - **The cause, accepted:** under Supabase's default privileges service_role already held both, so the explicit grant looked like no change.
+  - **For staging:** if §3's BEFORE shows `service_exec` **t** for these two (the platform default), the AFTER **f** is this fix, a narrowing, and expected. Any other change still comes to me.
+- **Q-322-1: answered, MET.** It was not intended. The only body change from the previous 322 is `and d.mode = 'POST_TEST'` in `izin_belum_dipakai`'s bound, so a Pemetaan Awal grant no longer lapses at a pass.
+  - Case 10p and its plant were reported red then green.
+  - *Could reasonably have been anticipated:* yes. My 08:15Z term (1) said «the result in force» without naming the mode.
+- **Every other body is identical to the d458de39 build I verified at ~09:55Z.**
+- **The Z-K01 conditions stay MET.** The tests are unchanged under `supabase/`, and Z-UX re-reads them on a143b3ec.
+- **Verdict on 322's code: MET.** **Required: ci green from the API on the final frozen head** (lint and tsc included, and DR-S14 and DR-D02, which run in CI only). The 1466/2 run is the builder's word.
+
+## Row 7 world, W18 restated for 322 (audit-79-world 52de2f41): ACCEPTED (2026-12-02 ~10:35Z)
+- **What changed:** `audit/dunia/12-w18.sql`. Lukman's first R2 sitting in 8R is now below the target (both answers wrong), so his 8Q sitting is a retake within the limit and not after a pass. Before, the world failed to load on PASSED_IN_FORCE. **This is 322 working,** not a defect in it.
+- **W18's point is unchanged.** The cases it carries are R2 withheld as «moved» (a cell of 1 in 8R) and 8R under the minimum sample (1 of 5). They count learners and sittings by class, not scores, and the current sittings stay 5 in 8P and 5 in 8Q. The old sitting's score doesn't enter a withheld mean.
+- **No guard is bypassed:** the sitting goes through `dunia.duduk` with chosen answers.
+- **The Z-K01 tests on a143b3ec:** Z-UX reports them byte-identical to d458de39, and 14d untouched. That matches my own read.
+- **Required, as before:** row 7's counted runs, preflight then journeys, as API conclusions.
+
+## Row 7: the audit builder's journey B evidence (audit-79-world 743cd536) read; the code verdict, with what still has to be counted (2026-12-06 ~22:30Z)
+**What I read:** `audit/79/tangkapan/01709119/row7-journey-b/` (BACA.txt, both logs, both journey.json, the red patch), and `git diff a143b3ec 01709119`.
+- **The product is unchanged since the 322 head I verified.** a143b3ec to 01709119 (and to 404d176f) touches only `audit/journey.mjs` and the ARC-BUILD record. So 322 MET at 086604ac stands for the frozen code.
+- **GREEN, 85 pass, 0 fail, 1 blocked (BD11, environment).** S21k, S21l, S21m, S21d, S22b and S26b all PASS. BD11 is blocked for want of Firefox and WebKit (Chromium's two halves pass). **A blocked step is not a pass.**
+- **RED on main 5cbf08cf plus the same journey diff: 80 / 3 / 3.** Each FAIL is main lacking the change, for the product reason the log names:
+  - S21d: the home card reads «Selesai · belum mencapai target» and no second attempt is offered;
+  - S22b: main says «di bawah target · 50%», AR-C says «Belum lulus · 50% (target 60%)»;
+  - S21k: «Mulai Uji Penguasaan» is not offered on main.
+  S21l and S21m are BLOCKED from S21k, so they are not red on their own. **The red is valid for S21d, S22b and S21k.**
+- **The journey.mjs changes since a143b3ec (read line by line):**
+  - **S21d is stronger:** it asserts the exact sentence «Kesempatan ke-2 dari 2 dapat dikerjakan.» and a home that is not «Selesai · Belum lulus».
+  - **S21k:** it waits for the record (PENDING, then APPROVED). Waits only.
+  - **S21l:** it confirms its answer with «Simpan jawaban ini» and waits for IN_PROGRESS, as S21 does. The step's assertions are unchanged.
+  - **S26b is restated:** it was «the class figure equals the plan's comprehension (HARAP.paham)» and is now «Sari reads exactly the percentages Budi read before the change» (non-empty). It tests the same inheritance. **It no longer asserts an absolute figure,** but S22 still asserts the plan's figures independently, so nothing is left unguarded. **Accepted.**
+- **Not counted, by my rule:** this is a local run, so it is the builder's word. The seven earlier runs they list as not counted (two precondition runs, 06:56Z, 09:38Z VOID, 09:41Z, 10:29Z) stay out.
+- **Verdict:** **row 7's code and its steps: ACCEPTED.** The counts become row 7's counted green only when the journeys workflow shows them **from the API on the frozen head**. BD11 must be green there too (Firefox and WebKit run in CI). **I don't count a BLOCKED BD11.**
+- **Open for row 7:** the L-166 walk (the audit builder, running); the API journeys on the frozen head; CI green on the same head.
+- *Could reasonably have been anticipated:* the S21d and S22b expectations were restated for L-166, which I should have asked for in my 08:15Z terms. The old steps could only pass on a world 322 now refuses.
+
+## Row 7: the L-166 walk (audit-79-world 8832b7dd) read (2026-12-06 ~22:40Z)
+- **What it shows:** GREEN locally on 404d176f (product a143b3ec), Chromium, ID, at 1280, 390 and 320. 24 steps reached, 11 assertions per width, all green, exit 0.
+  - L1: within the limit, the offer is on the home, result, chapter and /lanjut with «Kesempatan ke-2 dari 2 dapat dikerjakan.», and «Mulai» opens a new sitting.
+  - L2: after a pass, nothing is offered, and /penguasaan shows «Anda sudah lulus…» with no form.
+  - L3: «minta» only at used-up, never for the school admin (D322-1).
+  - L4: the lapsed grant. Her teacher reads «Tidak lagi diperlukan…»; the admin sees neither that line nor «minta»; she gets the passed page.
+- **It exercises my 322 conditions through the screens:** the pass refuses a start, the lapse, and D322-1 (no verdict to a reader without CAN_VIEW_LEARNER_RESULT). L3-admin and L4-admin are the two I most wanted.
+- **Red first:** recorded on ffe87609 (eec5fdc1): 6 of 11 red by themselves, 5 by plant. **One note:** L1-kesempatan's read was changed after that red (e49a8c3f), so its red was by the earlier, stricter read. The same sentence is asserted by S21d, which is red on main, so nothing is unguarded. **Accepted.**
+- **Not counted (a local run).** Same requirement as above: the API journeys on the frozen head, BD11 included, plus ci green. **Row 7's counted verdict is still pending those.**
+
+## Product change after my reading: ar79/ar-c 1cc17a7a (Daisy F1; ARC-L1669): presentation only, CONFIRMED (2026-12-06 ~23:45Z)
+- **`git diff 404d176f 1cc17a7a -- src supabase scripts .github src/proxy.ts package.json` is one hunk:** `src/app/belajar/[tugas]/lanjut/page.tsx`, the guard `!disetujui && (target …)` becomes `!disetujui && !ulangBatas && (target …)`. **Nothing under supabase, scripts, .github or src/proxy.ts, and no dependency change.**
+- **Presentation only:** `ulangBatas` is the value the page already computes from `ulangDalamBatas` (the database's own `may_start_assessment` answer) at line 59. Nothing is read, granted or refused differently.
+- **It fails safe:** `ulangBatas` is null when the retake is approved, or when the call errors (`.catch(() => null)`). The verdict card then shows as before, so an error shows more and never less.
+- **The tests restated** (arc-c3 ARC-C307; journey S21d's `belumTarget`) pin the new behaviour, and S21d is stronger: the offer present, no `[data-target="belum"]`, no «Belum lulus», one review link inside the offer block.
+- **Consequence for evidence:** S21d changed, so **the frozen head moves to 1cc17a7a, and S21d's green on 01709119 no longer covers it.** The counted journeys and ci must be from the API on 1cc17a7a. The earlier local evidence stays the builder's word.
+- **322 MET at 086604ac is unaffected** (no supabase change).
+
+## Row 7: Daisy's stale-page cases L5 and L6 (audit-79-world b12f4bb6) read (2026-12-06 ~00:05Z)
+- **What it shows:** green locally on 089831a8, 9/9 at 1280, 390 and 320; red on ffe87609, 9/9.
+  - **L5:** a stale «Atur»: «minta» after the pass shows the passed-in-force sentence, and **no request is recorded**.
+  - **L6:** a stale queue on /pimpinan: «Setujui» and «Tolak» after the pass both show the sentence, and **the request stays PENDING** (neither APPROVED nor DECLINED). This is my round-3 (b), seen through the screen.
+- **Product relation:** 089831a8 is an ancestor of ar-c, and the product diff from it to the current head 1cc17a7a is the one `lanjut/page.tsx` guard I confirmed earlier. So the evidence applies to L5 and L6 unchanged.
+- **D322-1 on this screen:** the approver in the capture is the head of school (DEAN), who holds CAN_VIEW_LEARNER_RESULT (20260924100000:153), so the pass sentence is correct for them. **These cases don't show the generic refusal for a reader without that capability.** That case is covered by ARC-L1664 (D322-1) and the walk's L3-admin and L4-admin, so there's no gap.
+- **Status:** accepted as evidence, **local, not counted.** Row 7's counted verdict still needs the API journeys on 1cc17a7a (BD11 included) and ci green.
+
+## Row 7: L1 on the current head (audit-79-world bae47513) read (2026-12-07 ~00:10Z)
+- **GREEN locally on 1cc17a7a, 15/15 at 1280, 390 and 320.** The app was stamped 1cc17a7a inside the run's own gate. **F1 is fixed on screen:** no amber verdict card under the in-limit offer on /lanjut, and its plant still turns the check red.
+- **L5 and L6 were not re-run on 1cc17a7a.** That's accepted: the product diff from 089831a8 to 1cc17a7a is the one `lanjut` guard, which doesn't touch the «Atur» or queue paths.
+- **Local, not counted.** Row 7's counted verdict still needs the API journeys (BD11 included) and ci green on 1cc17a7a.
+
+## AR-C FREEZE VERIFIED, and ROW 7 COUNTED: MET, on PR #51 head 1cc17a7a (2026-12-07 ~01:20Z)
+**Every figure below is read by me from the API (`gh api` REST), not from a report.**
+- **The head:** PR #51 is open, base main, **head `1cc17a7a1add5cbd2f7adece930242f0f5e36ca8`**, mergeable_state **clean**, 219 ahead of main and 0 behind (main 9927cfbf). It is the head the evidence was taken on, with no later push.
+- **ci (pull_request), run 47721509674: completed / success,** 00:18:25Z to 00:58:07Z, on that sha. **All 21 check runs on the commit are success** (`check-runs`: total 21, 0 not success).
+  - `install · lint · typecheck · build` (146310523325): success, completed 00:22:41Z. **Lint and tsc are green.**
+  - `selftest contract (strict, local stack)` (146316072103): success, 00:57:59Z. **The log reads «1610 passed, 0 failed, 0 skipped, 0 contract problem(s) → GREEN».** DR-S14 and DR-D02 both PASS in it.
+  - Both migration jobs (the upgrade path and the clean database plus seed), the guard, the baseline and the red-case jobs: success.
+- **Journeys, run 47721527993 (workflow_dispatch, «audit · end-to-end journeys (local stack)»): completed / success,** 00:18:35Z to 00:54:23Z, on that sha.
+  - **Job A** (146310049601), «every role's screens in the seeded world»: 90 steps PASS in its log, with no FAIL or BLOCKED.
+  - **Job B** (146310049205), «Gladys's path from an empty production-like database»: **`TALLY {"PASS":86}`**, no FAIL or BLOCKED.
+  - **BD11 PASS** in Chromium, Firefox and WebKit (job B installs all three).
+  - **Row 7's steps S21d, S21k, S21l, S21m and S26b: PASS** in the log.
+- **ROW 7: MET.** The red was recorded on main (80 / 3 / 3: S21d, S22b and S21k fail for the product reason, S21l and S21m blocked from S21k), and the green is now counted from the API with BD11 green. The L-166 walk, L1, L5 and L6 stay the builder's local evidence, which I accepted but do not count. Their steps run in the journeys above.
+- **Freeze verification, MET:**
+  - the head is the frozen head;
+  - **322 is unchanged at sha `086604ace5a10736ba4b210fcf984ce70851cefeb5baa46f067c25e398b8fe95`** (no supabase change since a143b3ec, checked on the 1cc17a7a diff);
+  - ci and the journeys are green on that sha, from the API.
+- **Remaining before staging:** (1) **my promotion verdict needs one more API reading on the merge commit:** ci green on it, and `staging · database and sign-in` green on the merge. (2) **At the frozen head, I recompute the shas of 319, 320, 321 and 322.** (3) Bob runs the checklist's step 0 and the BEFORE reads. (4) The merge is the owner's.
+- *Could reasonably have been anticipated:* nothing new in this section.
+
+## Freeze walk on 1cc17a7a (audit-79-world 689f70bc) read (2026-12-07 ~01:40Z)
+- **Z-UX's report:** J3 with AR-C, 24 assertions green; J4 with AR-C, 18 green; L-166 L1 to L6, 45 green, **now including L5 and L6 on 1cc17a7a** (stale «Atur»; stale queue, setuju and tolak: the exact passed-in-force sentence, no request added, no decision recorded). Each part's gate read READY on the stamped 1cc17a7a build with migration 20270128190000. A first attempt at 00:31:43Z is VOID (Docker down before any step), and is not counted.
+- **Status:** a local run, so the builder's word. I accept it as **supplementary evidence only.** It closes my earlier gap that L5 and L6 ran on 089831a8: they are now also seen on the frozen head.
+- **My counted freeze verification stands on the API runs (ci 47721509674, journeys 47721527993),** unchanged. No product red.
+
 ## AR-C staging step 0 and BEFORE/AFTER: ONE CURRENT SET (kept current; supersedes the scattered drafts above) (2026-12-01 ~10:00Z; shas and shape updated ~10:20Z)
 **Read-only, counts and catalogue only, no names. Run by Bob in the morning batch. I don't query staging.**
 - ~~**319** `20270128160000_one_rule_for_the_result_in_force.sql`: the sha **will change** (C-B1 and C-B2 pending). Last verified `ebdc2adc…`.~~ *(Superseded ~10:20Z.)*
@@ -874,6 +1427,9 @@ select p.proname,
 - **320** `20270128170000_the_learner_is_told_when_it_ended.sql`: **`a72b4c3de19de2eefa6bee3f84af12239960db40d6d9cc693814d750abafd956`**, verified at 0bbf936a. It differs from `501dce5a…` in two header comment lines only.
   - ~~**PENDING (~11:20Z):** 320 is to be amended in place again, adding `pengerjaan_saya.berbatas_waktu`. Not for staging until the new sha is verified here.~~ *(Resolved ~11:40Z.)*
 - **320, CURRENT (~11:40Z):** **`79c03aed841f62659fe75994f7172569bb64b2a1cbb1f83b458ce1a6f6f2908b`**, verified at 23868e95. It supersedes `a72b4c3d…` above.
+- **321, ADDED (~23:20Z):** `20270128180000_a_sitting_not_counted_says_so.sql`: **`c800f2106c129abb0a9034212c47b1004483c9a28a5089ee8f6a228b9563e301`**, verified at fc737b76. DDL only (restates `session_outcome`); it writes no data. **Add `'session_outcome'` to the catalogue query's `proname in (…)` list.**
+  - **Expected BEFORE:** auth t, anon f, definer t; `asks_l134` f; `prosrc` contains no `official_sessions` and no `is_synthetic`.
+  - **Expected AFTER:** auth t, anon f, definer t; `asks_l134` **t**; `prosrc` contains `official_sessions`, `is_synthetic` and `'keadaan', 'RESMI'`; `service_exec` equals BEFORE; the result type is unchanged (`jsonb`).
 - **Neither writes learner or school data.** 319 updates the registry note for `my_cycle_state` and inserts the `berlaku_murid_kelas` registry row.
 
 ```sql

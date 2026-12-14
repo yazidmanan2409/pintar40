@@ -710,3 +710,385 @@ This replaces my R3-D player wording, which assumed nothing was still sending. E
   - the Atur panel's three stacked forms;
   - the 320 header height;
   - the EN time separator.
+
+## Row 5 words (`6dc6e8f2`, code `79eaad1e`, r21 green), 1 Dec 20:20Z
+
+- **Word check:** 38 SAMA, 0 BEDA, 0 BELUM. Every AR-C key is now built in my words. kata-terlarang's AR-C rules give 0 hits.
+- **No eyebrow when there's no ordinal,** never a raw «{n}». Right.
+- **Order: the Uji Penguasaan block first, then the Pemetaan Awal. Keep it.** The latest result's «Baca lagi» is the learner's next step; the Pemetaan Awal is the earlier picture. Read top-down, the page says first what to do now.
+- **The h2 «Peta bacaan Anda» stays** over both blocks. Both blocks are reading guidance, and the name matches the cycle's step «Peta Bacaan Personal». A new word would add churn without adding meaning; the eyebrows already say where each block came from.
+- **Row 5 words: PASS.** The screens wait for the captures.
+
+## Row 5b: the learner's result with no verdict (Sharon C-R5-1; Second Eye 20:45Z), 1 Dec 20:55Z
+
+On the learner's result page, each state below replaces the verdict banner, the count line and «Baca lagi». The headings are the same words the teacher and Hasil Belajar already use, so every surface says one thing.
+
+**1. Set aside by an integrity review (L-134):**
+- `hasil.tidak_dihitung`, heading:
+  - ID: «Tidak dapat dihitung»
+  - EN: «Can't be counted»
+- `hasil.tidak_dihitung_arti`, meaning:
+  - ID: «Kesempatan ini tidak dihitung sebagai hasil. Tanyakan langkah berikutnya kepada guru Anda.»
+  - EN: «This attempt isn't counted as a result. Ask your teacher what comes next.»
+- **Why these words:**
+  - it never says why, as for the teacher;
+  - it does name the next step, because a learner with no verdict and no next step is stranded;
+  - it says nothing about whether an attempt was used, because that isn't the learner's to infer here.
+- **Not to be confused with `siklus.kartu.tidak_dihitung`**, which is the teacher-ended case, a different cause with its own words.
+
+**2. Non-official channel (no official result):**
+- `hasil.tanpa_hasil_resmi`, heading:
+  - ID: «Tidak ada hasil resmi»
+  - EN: «No official result»
+- `hasil.tanpa_hasil_resmi_arti`, meaning:
+  - ID: «Kesempatan ini bukan pengerjaan resmi, jadi tidak ada hasil yang dicatat untuk bab ini.»
+  - EN: «This was not an official sitting, so no result is recorded for this chapter.»
+
+**3. The home card and Hasil Belajar reuse the heading as their short word:** «Tidak dapat dihitung» / «Tidak ada hasil resmi». No third word.
+
+**4. «Kesempatan ke-{n}» is kept, alone** (`hasil.percobaan_ke`), under the heading.
+- The count «{b} dari {t} soal dijawab tepat» goes, since it is a score line.
+- The retake line («Anda dapat mengerjakan … lagi …») goes too; the `_arti` already gives the next step.
+
+**On the chapter page and /peta:** the Uji Penguasaan block isn't drawn, as you said, and the Pemetaan Awal block draws as if no certifying result were beside it (KUAT kept). An excluded or non-official result isn't a certifying result in force.
+
+**kata-terlarang v3.3** adds both families to their rules. These words give 0 hits.
+
+## Row 5 captures judged (`ee6c07b4`, code `3b8d047e`, r22 green, `layar-row5/`), 1 Dec 21:43Z
+
+**Right:**
+- **The eyebrows** «Saran dari Uji Penguasaan, Kesempatan ke-1» and «Saran dari Pemetaan Awal» are on the chapter page, on /peta and on the result page. With a retake open, the eyebrow still says Kesempatan ke-1, the attempt shown.
+- **The KUAT cards are dropped** beside a certifying result. An all-KUAT block isn't drawn. The tier note shows only under shown marks.
+- **The order** is the Uji Penguasaan block first.
+- **Hana (Lulus):** with nothing to read, no «Peta bacaan Anda» is drawn at all. Calm and right.
+- **The result page** (Sinta): the eyebrow, Baca lagi, the retake line as its own block, and the counts.
+
+**R5-A, blocking: «Mulailah dari kartu paling atas» on «Selesai»** (dimas-campur, 01-bab).
+- After a pass, the step card says «Selesai», then «Mulailah dari kartu paling atas. Urutannya sudah disusun untuk Anda.», then «Lihat hasil».
+- That's R3-A's rule again: the map's intro belongs to the reading steps only. «Selesai» isn't a reading step, and «Mulailah» tells a learner who has finished to start.
+- **The fix:** on «Selesai», the step card shows its heading and its button only, as Hana's does. ARC-C507's «while the block draws cards» stays for the reading steps.
+
+**R5-B, blocking: /peta speaks of cards it doesn't draw** (sinta-ulang and sinta-belum, 02-peta).
+- The header reads «PEMETAAN SELESAI. PETA BACAAN ANDA SUDAH SIAP.» and «Mulailah dari kartu paling atas…».
+- But the page shows no Pemetaan Awal card, only the Uji Penguasaan's «Baca lagi». With a retake open, «Pemetaan selesai…» is also stale news.
+- **The fix:** on /peta, the eyebrow and the intro line belong to the Pemetaan Awal block. They show only while that block draws cards. The h1 «Peta Bacaan Personal» stays.
+
+**R5-C, a question for Sharon (C-5 is hers), with my recommendation: «Perlu dibaca» beside «Lulus»** (dimas-campur).
+- After a certifying pass, the Pemetaan Awal's «Perlu dibaca» cards still show.
+- The eyebrow «Saran dari Pemetaan Awal» and the note «bukan pernyataan penguasaan» soften it. But a learner who has just read «Lulus» and then «Perlu dibaca» hears the mirror image of the contradiction C-5 removed for KUAT.
+- **My recommendation:** beside a certifying «Lulus» in force, the Pemetaan Awal block isn't drawn. The map has done its job, and the pass is the latest truth. Beside «Belum lulus», the non-KUAT cards stay, since they help with the retake.
+- If Sharon prefers to keep the cards, they stay as built, and I accept that.
+
+**Verdict:** row 5 screens are not yet a PASS. R5-A and R5-B block. R5-C waits on Sharon.
+- **Recapture:** dimas-campur 01-bab, and 02-peta for sinta-belum and sinta-ulang, at 390 and 320.
+
+## Row 5b, Hasil Belajar (Second Eye 21:36Z)
+
+- **Confirmed:** a chapter that isn't counted shows only its word, with no bar or count. It's left out of the summary sentence's counts.
+- The summary speaks of chapters with a verdict («Semua bab yang selesai …», §2 L-14). A chapter with no verdict counted as «belum dapat ditentukan» would break the three-outcome rule.
+
+## R5-C ruled (Sharon 21:53Z: my rule), and an empty /peta needs one line, 1 Dec 22:05Z
+
+- **Sharon ruled for my recommendation.** Beside a certifying «Lulus» in force, no Pemetaan Awal block is drawn. Beside «Belum lulus», the non-KUAT cards stay. A sitting that isn't counted, or has no official result, counts as no certifying result. R5-A and R5-B are built (ARC-C508, ARC-C509).
+- **A consequence to word:** /peta can now have nothing to draw: Dimas after his pass, or anyone with nothing left to read. A page with an h1 and nothing under it reads as broken.
+- **New key `map.kosong`**, shown on /peta only when neither block draws:
+  - ID: «Tidak ada bagian yang disarankan untuk dibaca sekarang. Semua pelajaran tetap bisa dibuka kapan saja.»
+  - EN: «Nothing is suggested for reading right now. Every lesson can still be opened at any time.»
+- It's true, it's calm, and it doesn't call a passed learner «done with learning». The lessons stay open.
+- The chapter page needs nothing new: «Peta bacaan Anda» simply isn't drawn there, as for Hana.
+- **Word check:** kata-terlarang v3.3 gives 0 hits.
+
+## Atur: an untimed sitting with no scheduled close (the audit builder via Bob, 01:22Z), 2 Dec 01:28Z
+
+- **Silence isn't acceptable.** A teacher who opens «Atur» to add time and finds nothing about time doesn't know whether the sitting has no limit or the page is missing something.
+- **The fix:** say what is true.
+- **New key `atur.tanpa_batas_polos`**, in the same place, drawn when the sitting is untimed and has no close:
+  - ID: «Tanpa batas waktu»
+  - EN: «No time limit»
+- `atur.tanpa_batas` («… · jadwal ditutup {tanggal}») stays for the case with a close. Neither shows «Tambah waktu».
+- **Word check:** kata-terlarang v3.3 gives 0 hits.
+
+## Rows 5, 5b, 5c recapture judged (Z-UX; `claude/audit-79-world` `acbcf76d`, code `ar79/ar-c` `0be7d015`), 2 Dec 03:42Z
+
+**Row 5: PASS.**
+- **R5-A:** Dimas's «Selesai» shows its heading and «Lihat hasil» only.
+- **R5-B:** Sinta's /peta shows no Pemetaan Awal intro, only «Saran dari Uji Penguasaan, Kesempatan ke-1» and Baca lagi.
+- **R5-C:** beside «Lulus», no Pemetaan Awal block. Dimas's /peta shows `map.kosong` with «Buka pelajarannya».
+
+**Row 5c: PASS.** «Atur» reads «Tanpa batas waktu · jadwal ditutup 31 Mei 2027, 10.35 WIB» (W2) and «Tanpa batas waktu» (W3), with no «Tambah waktu». At 320 the panel's top sits under the sticky header in the full-page capture, so I read the W3 line from langkah.json.
+
+**Row 5b: NOT YET.** The result page is right for both states (the heading, its `_arti`, «Kesempatan ke-1», no counts). Two other surfaces contradict it:
+
+**R5-D, blocking: «Tidak ada lagi yang menunggu» beside a 5b state** (home 02, and «Apa berikutnya» 03, for both learners).
+- «Apa berikutnya» says «Tidak dapat dihitung … Tanyakan langkah berikutnya kepada guru Anda.», then «Tidak ada lagi yang menunggu. Semua yang disediakan untuk Anda sudah selesai.».
+- The home says the same closure above a chapter card reading «Selesai · Tidak dapat dihitung».
+- «Ask your teacher what's next» and «everything is finished» can't both be true. For a non-official sitting, «sudah selesai» is also false, since nothing official was done.
+- **The fix:** while a chapter's latest sitting is in a 5b state, `siklus.habis.*` doesn't show. This is the same rule as an approved retake (§5).
+  - **The home's top card** is that chapter, with heading `hasil.tidak_dihitung` or `hasil.tanpa_hasil_resmi`, its `_arti`, and «Lihat semua langkah». It's the same shape as the berakhir card.
+  - **«Apa berikutnya»** shows the 5b notice only.
+
+**R5-E, blocking: Hasil Belajar says the chapter is «sedang dikerjakan»** (04, both learners).
+- It reads «Belum ada bab yang selesai. Bab yang sedang dikerjakan ada di bawah.», while the home calls the same chapter «Selesai» and it isn't under way.
+- **New key `hasilbelajar.belum_berlaku`**, used when no chapter has a verdict and at least one is in a 5b state:
+  - ID: «Belum ada bab dengan hasil yang berlaku. Keterangan tiap bab ada di bawah.»
+  - EN: «No chapter has a result in force yet. Each chapter's state is below.»
+- `hasilbelajar.belum_ada` stays for chapters that really are under way.
+
+**Capture note:** the home captures carry the first-visit tour over the page. Please dismiss it in the recapture.
+
+**Recapture at 390 and 320**, for both 5b learners: the home (02), «Apa berikutnya» (03) and Hasil Belajar (04).
+
+## Row 5b fixes, the builder's two readings (`6fa3a9d5`), 2 Dec 04:02Z
+
+Both readings are confirmed:
+1. **Real work leads the home.** A lesson under way or a test to take still leads (W18). The 5b chapter stays in the list with its word, and `siklus.habis` isn't shown. The 5b card leads only when nothing else does.
+2. **«Ini yang sedang berjalan hari ini.» is withheld** when the 5b chapter leads, because nothing is under way. «Halo, {nama}» followed by the 5b card is honest.
+
+The recapture goes to the audit builder via Bob. I'll judge it when it lands.
+
+## Row 5b PASS (Z-UX recapture `02b12b0a`, code `7fc63af7`), 2 Dec 04:28Z
+
+- **R5-D:**
+  - The home's «Langkah berikutnya» is the 5b chapter: «Tidak dapat dihitung» or «Tidak ada hasil resmi», its `_arti`, and «Lihat semua langkah». The card reads «Selesai · …».
+  - «Apa berikutnya» shows the 5b notice only. There's no «Tidak ada lagi yang menunggu» anywhere.
+- **R5-E:** Hasil Belajar reads «Belum ada bab dengan hasil yang berlaku. Keterangan tiap bab ada di bawah.», with the chapter's 5b word.
+- **Rows 5, 5b and 5c, words and screens: PASS.**
+- **Carried to AR-H, not blocking:** «Ini yang sedang berjalan hari ini.» still shows above the 5b card. Agreed reading 2 isn't built.
+  - The same line also sat above the «sudah berakhir» card in row 3, which I passed.
+  - So the right fix is one rule for every home state with nothing under way (5b, berakhir, dikumpulkan, waktu habis), made once in AR-H, rather than one state now.
+
+## A correction to my own R2-B wording (found by kata-terlarang's AR-G rule), 2 Dec 06:40Z
+
+- **The EN of `mengajar.murid1.tujuan_arti_dihitung`** says «From this learner's Mastery Checks …». The glossary's EN word is **«student»** (TINJAUAN §2 L-21; rule `learner-en`). My error.
+- **Corrected EN:** «From this student's Mastery Checks in this class that count: the objectives not reached yet, including those from important questions not right yet. This is what to study again, not a judgement of the student.»
+- The ID is unchanged. `arc-harapan.json` gains the key.
+
+## Prepared, not sent: the possible dead end at 1 of 2 attempts (Bob 07:33Z, facts pending), 2 Dec 07:40Z
+
+**The question:** a not-passed learner with 1 of 2 attempts used may have no way to the next one. My answer depends on which fact Second Eye finds.
+
+**(a) If an attempt within the limit is the learner's to start** (no approval needed):
+- The same surfaces as an approved retake (§5) offer it: the home's top card, the chapter panel, «Apa berikutnya» and the result page.
+- **Words:**
+  - card line: `siklus.kartu.sekali_lagi` «Uji Penguasaan dapat dikerjakan sekali lagi.», which already exists and is true for the last allowed attempt. Where more than one remains, a new `siklus.kartu.kesempatan_tersedia`: «Kesempatan ke-{n} dari {batas} dapat dikerjakan.» / «Attempt {n} of {batas} can be taken.»
+  - the action: `siklus.aksi.penguasaan` «Mulai Uji Penguasaan».
+  - on the result page, in place of `hasil.ulang_boleh`, which tells the learner to ask the teacher and would then be false: `hasil.ulang_tersedia` «Kesempatan berikutnya sudah tersedia.» / «Your next attempt is available.», with «Mulai Uji Penguasaan».
+  - `siklus.habis` never shows while an attempt is available.
+
+**(b) If the school's rule means the teacher opens each retake:**
+- Then the dead end is the teacher's side. The teacher must be able to open the next attempt while one remains within the limit.
+- The learner's `hasil.ulang_boleh` («… Tanyakan kepada guru Anda kapan dapat mengulang.») is then true and stays.
+- The teacher's row shows the act in «Atur». The words follow when the act exists.
+
+**Either way:** a learner is never left with a result page that names a next step nobody can take.
+
+## The 1-of-2 dead end: my read on intent, and the words for (A) (Second Eye 07:37Z), 2 Dec 07:45Z
+
+**The fact** (pre-existing, on main too): with attempts left under the school's limit, nothing lets the learner start the next one. Yet the result page tells her to «Tanyakan kepada guru Anda kapan dapat mengulang», and the teacher has no act to take.
+
+**My read: (A) is what the product intends.** Bob and Sharon rule.
+- **«Batas kesempatan» is the learner's allowance,** set by the school. The teacher's controls are the schedule (when it opens and closes), holding a sitting, and ending one. Beyond the limit sits the request-and-approve path (§5).
+- **A gate inside the limit is what that path exists to remove.** Nothing in the word list or the cycle asks a learner to get permission for an attempt the school already allows.
+- **Pedagogy is kept by order, not by a gate.** «Baca lagi» comes before the retake line on the result page (§3), so revisiting comes first.
+- **`hasil.ulang_boleh`'s «sesuai aturan sekolah»** is the school's limit. «Tanyakan kepada guru» was written when the learner could do nothing; it's the part that's false.
+
+**The words for (A)**, used on every surface while an attempt within the limit remains:
+
+| Key | ID | EN |
+|---|---|---|
+| New `siklus.kartu.kesempatan_tersedia` | «Kesempatan ke-{n} dari {batas} dapat dikerjakan.» | «Attempt {n} of {batas} can be taken.» |
+
+- **{n}** is the next attempt's number and **{batas}** is the school's limit. When n = {batas} the learner can see it is the last, with no pressure wording.
+- **The home and the chapter page:**
+  - the step is «Siap untuk Uji Penguasaan» (`siklus.di.penguasaan`), never «Selesai»;
+  - the line is `siklus.kartu.kesempatan_tersedia`;
+  - the action is «Mulai Uji Penguasaan» (`siklus.aksi.penguasaan`);
+  - `siklus.habis` never shows.
+- **The result page:** `hasil.ulang_boleh` is replaced in this state by `siklus.kartu.kesempatan_tersedia` and «Mulai Uji Penguasaan». It keeps its §3 place after «Baca lagi», as its own block.
+- **«Apa berikutnya»:** the same shape as an approved retake (R3-B):
+  - the line `siklus.kartu.kesempatan_tersedia`;
+  - «Mulai Uji Penguasaan»;
+  - «Lihat bagian yang perlu dipelajari lagi» as a secondary link;
+  - no «Bab ini sudah selesai dikerjakan» card.
+- **`hasil.ulang_boleh` stays** only where a further attempt needs the request path (the limit is used up): there «Tanyakan kepada guru Anda» is true.
+- **Word check:** kata-terlarang v3.3 gives 0 hits.
+
+**If (B) is ruled instead:** `hasil.ulang_boleh` stays as it is, and the teacher's new act needs its words when it's designed. Until then, the learner page is honest only if the teacher can act, so (B) can't ship without that act.
+
+## L-166 (Sharon ruled (A), 07:38Z): the surface-by-surface map (Second Eye 07:43Z), 2 Dec 07:48Z
+
+**One new key, everything else reused.** The new key is `siklus.kartu.kesempatan_tersedia`: «Kesempatan ke-{n} dari {batas} dapat dikerjakan.» / «Attempt {n} of {batas} can be taken.» ({n} is the attempt she would start, as the database counts it).
+
+| Surface | Heading | Line | Button |
+|---|---|---|---|
+| 1. Result page (certifying, in the `[data-ulang]` block after «Baca lagi») | none | `siklus.kartu.kesempatan_tersedia`, in place of `hasil.ulang_boleh` | `siklus.aksi.penguasaan` «Mulai Uji Penguasaan» |
+| 2. Home, «Langkah berikutnya» | `siklus.di.penguasaan` «Siap untuk Uji Penguasaan» (reused, with no new «lagi» heading) | `siklus.kartu.kesempatan_tersedia`, **not** `siklus.siap.arti` («Semua pelajaran sudah dibaca» can be false here) | «Mulai Uji Penguasaan» |
+| 3. Chapter page | same as the home | same | same |
+| 4. «Apa berikutnya» | none | `siklus.kartu.kesempatan_tersedia` | «Mulai Uji Penguasaan», then «Lihat bagian yang perlu dipelajari lagi» as a secondary link, with no verdict card (R3-B shape) |
+| 5. TANPA_HASIL_RESMI (`HasilTanpaPutusan`) | its heading and `_arti`, unchanged | then `siklus.kartu.kesempatan_tersedia` | «Mulai Uji Penguasaan» |
+
+**The «no result yet» state** uses rows 2–4 unchanged.
+
+**Notes:**
+- **After the last allowed attempt** (attempts used up), `hasil.ulang_boleh` stays and is true there; «minta» stays the teacher's path.
+- **TIDAK_DIHITUNG:** no offer, as Sharon ruled. `hasil.tidak_dihitung_arti` («Tanyakan langkah berikutnya kepada guru Anda.») stays true, since the teacher resolves it.
+- **On TANPA_HASIL_RESMI,** the offer sits under «… tidak ada hasil yang dicatat untuk bab ini.». The two read as cause, then next step, with no contradiction: nothing official was recorded, so an official attempt is open.
+- **Word check:** kata-terlarang v3.3 gives 0 hits.
+
+## L-166 after a pass: no voluntary retake (the owner's decision, via Bob 07:43Z), 2 Dec 07:48Z
+
+**The rule:** within the limit, retakes need no approval until the learner passes (070120b4 stands). After a pass, that certifying Uji Penguasaan isn't taken again. The lessons and their practice stay open.
+
+### (a) A passed learner reaches `/belajar/[tugas]/penguasaan` (direct link, bookmark, back button)
+
+Not a redirect. The page renders its own short state, with the chapter's heading as usual:
+
+| Key | ID | EN |
+|---|---|---|
+| New `siklus.di.penguasaan_sudah_lulus` (h1/h2 of the state) | «Anda sudah lulus Uji Penguasaan bab ini» | «You have passed this chapter's Mastery Check» |
+| New `siklus.di.penguasaan_sudah_lulus_arti` | «Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran bab ini dan latihannya tetap terbuka untuk Anda.» | «A Mastery Check you have passed isn't taken again. This chapter's lessons and their practice stay open to you.» |
+| New `siklus.aksi.pelajaran_buka` (primary, to the chapter page's lessons) | «Buka pelajaran bab ini» | «Open this chapter's lessons» |
+| Existing `siklus.aksi.hasil` (secondary, to `/hasil`) | «Lihat hasil» | «See the result» |
+
+- **Why these words:**
+  - The heading is the learner's own fact, in the binding verdict word «lulus». It's the first thing they need, and it's true.
+  - «tidak dikerjakan lagi» states the rule plainly, without «tidak boleh» or «ditolak». Nobody did anything wrong by opening a bookmark.
+  - It names what is still open. There's no «kapan saja», because a class or a school year can close the chapter, and PINTAR never promises what isn't true.
+  - «Buka», not «Lanjutkan»: nothing is unfinished.
+- **The database's named refusal code** (a start after a pass) maps to this same state, never to a generic error and never to a recovery code. If the start is refused from a page that showed «Mulai» (a stale tab), the page moves focus to this heading.
+- **No start control is rendered** in this state: no disabled «Mulai Uji Penguasaan» and no answer hint (H-PERIKSA §4, «a locked state»).
+- **The «kamu» form** (AR-G): «Kamu sudah lulus Uji Penguasaan bab ini» / «Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran bab ini dan latihannya tetap terbuka untukmu.»
+
+### (b) The result page and the chapter page for a passed learner: no retake, nothing implying one
+
+**What shows:**
+- **Result page:** «Lulus.» + `hasil.lulus_arti`, the figure, and «Saran dari …» if any.
+- **Chapter page:** the step «Selesai» (`siklus.di.hasil`) with «Lihat hasil» (`siklus.aksi.hasil`). The lessons stay reachable.
+
+**What must not show,** anywhere a passed learner looks (result page, chapter page, home card, «Apa berikutnya»):
+- `siklus.kartu.kesempatan_tersedia` («Kesempatan ke-{n} dari {batas} dapat dikerjakan.»);
+- `hasil.ulang_boleh`, `hasil.ulang_disetujui` and `siklus.kartu.sekali_lagi`;
+- `siklus.aksi.penguasaan` («Mulai Uji Penguasaan») and `siklus.di.penguasaan` («Siap untuk Uji Penguasaan»);
+- any «sisa kesempatan» count.
+
+**Nothing is added to the result page.** «Lulus.» with its meaning is complete. A line saying «you can't retake» would put a refusal on a pass the learner didn't ask about (H-PRINSIP §7). The rule is said only where someone actually reaches for a retake, which is (a).
+
+**The staff side, to anticipate:**
+- The teacher's «minta kesempatan tambahan» control is not offered for a passed learner.
+- No retake row ever counts a passed learner (ARD-KATA §2 and §3).
+- If an approved-but-unstarted extra attempt exists when the learner passes, it lapses silently for the learner. That case can't arise if a pass ends the cycle; Second Eye to confirm.
+
+### Checks I'll want (captures at 1280, 390 and 320)
+
+1. **The passed learner opens `/penguasaan` by URL:** the state in (a), with focus on its heading, both links, no start control and 0px overflow.
+2. **The passed learner's `/hasil` and chapter page:** none of the must-not keys above, as a must-not seen red by a plant.
+3. **A start forced after a pass** (the refusal code): the same state as (a), not an error.
+
+**Word check:** kata-terlarang v3.3 gives 0 hits in scope. «lulus» matches only the scoped rules `tidak-dihitung-tanpa-putusan` and `tanpa-hasil-resmi-netral`, whose scopes don't include these keys, and rightly so: this is a real pass.
+
+### Answers to Second Eye 08:08Z (it crossed my 07:58Z message), 2 Dec 08:10Z
+
+1. **PASSED_IN_FORCE** maps to the state in (a) above: `siklus.di.penguasaan_sudah_lulus` with its `_arti`, the primary «Buka pelajaran bab ini» and the secondary «Lihat hasil». It isn't a redirect, and there's no start control.
+2. **The result page after a certifying pass: nothing is right.** «Lulus.» + `hasil.lulus_arti` is complete, and nothing about retakes is added. The must-not list is in (b).
+3. **No limit set (`attempt_limit` null):**
+
+| Key | ID | EN |
+|---|---|---|
+| New `siklus.kartu.kesempatan_tersedia_tanpa_batas` | «Kesempatan ke-{n} dapat dikerjakan.» | «Attempt {n} can be taken.» |
+
+- The ordinal stays: it tells the learner which attempt this is, and it's the same fact the result page names.
+- **«tanpa batas» isn't said to the learner.** Saying it adds nothing they need, and it would invite treating the Mastery Check as something to repeat until it passes. Staff see the setting on Atur (`atur.tanpa_batas_polos` is a different fact).
+- It's used in the same places as `kesempatan_tersedia`. It never appears after a pass.
+
+**PERSON_SUSPENDED:** agreed, no learner words, provided suspending a learner also ends their live sessions. If a signed-in learner could still reach a start after being suspended, it should end the session and land on the sign-in page's existing line. It shouldn't name the suspension mid-assessment. That's Sharon's to confirm, since it touches what the learner is told about their own status.
+
+### A pass while holding an approved, unused extra attempt (Second Eye 08:12Z), 2 Dec 08:13Z
+
+**When it happens:** only one path is realistic. The last attempt is handed in and its result isn't out yet (for example, essays being marked). The teacher asks for an extra attempt, expecting a «Belum lulus», and the approver agrees. Then the result comes back «Lulus». The grant was made for a failure that didn't happen.
+
+**My recommendation from the experience side: (ii).** A pass lapses an unused grant, with a reason, and the approver is told. Sharon and Bob rule.
+- **The ten-year-old:** «Lulus.» followed by «Kesempatan berikutnya sudah disetujui.» reads as «you have to do it again». One screen would say two contrary things (H-PRINSIP §4).
+- **The owner's rule:** a retake after a pass would be voluntary, which is exactly what the 07:43Z decision ends.
+- **Sharon's condition is still met:** the approver's decision isn't *silently* cancelled. It lapses visibly, with a reason, and the approver is told.
+
+**Words for (ii):**
+
+| Key | ID | EN | Where |
+|---|---|---|---|
+| New `kesempatan.gugur_lulus` | «Tidak lagi diperlukan: murid sudah lulus sebelum memakai kesempatan tambahan ini.» | «No longer needed: the student passed before using this extra attempt.» | The grant's row on the approver's and the teacher's pages, in place of «disetujui» |
+
+- **The learner sees nothing about it.** Their screens are exactly the passed state, (a) and (b).
+- **The approver is told on the row itself.** «Menunggu Anda» doesn't count it, because nothing waits.
+- **Sharon to confirm** that the row discloses nothing beyond what the approver already holds. It names no result figure, only that the learner passed, which the approver can already see.
+
+**If (i) is ruled instead** (the exception stays): I can't write the learner's line until one fact is fixed. If the learner takes that attempt and it comes back «Belum lulus», which result stands? Any line has to say it truthfully, and without that fact any line risks a broken promise. Until then, the interim build of (i) shows the learner only `hasil.ulang_disetujui`, never the (a) state, exactly as Second Eye proposes. I'll judge that as provisional, not PASS.
+
+**The stale tab:** no line before it. A refused start shows the same (a) state, and focus moves to its heading. A line like «Halaman ini sudah berubah» would explain the machinery, not the learner's situation, and the heading already does that.
+
+### Settled by Sharon's ruling at 08:02Z (via Second Eye 08:13Z and Bob 08:17Z, who accepts the words), 2 Dec 08:15Z
+
+- **A pass lapses any grant decided before it.** `minta_percobaan` refuses after a pass. **(b) holds with no exception.** My (i) note above is moot.
+- **`kesempatan.gugur_lulus` still applies:** a lapsed grant's row on the teacher's and approver's pages reads it in place of «disetujui», so the lapse is never silent to staff.
+- **A grant decided after a correction turns a pass into a not-pass** still works. That learner has no pass in force, so the ordinary «Belum lulus» path and `kesempatan_tersedia` apply.
+
+### A request still PENDING when the learner passes (Second Eye 08:26Z), 2 Dec 08:28Z
+
+**My recommendation: the request lapses at the pass, the same way a grant does.** It leaves the approver's queue. Sharon rules.
+- **Nothing is left to decide.** Asking the approver to approve or decline a moot request is a decision that isn't one. It would also sit in «Menunggu Anda» as something waiting when nothing is (ARD-KATA's reason for being).
+- **Offering only «Tolak» is worse.** A decline reads as a judgement on the teacher's request, which was reasonable when it was made. A prefilled reason makes the approver sign a decision they didn't take.
+- **The record stays honest.** The request shows as lapsed, with its reason, on the teacher's row, so nobody is left wondering.
+
+| Key | ID | EN | Where |
+|---|---|---|---|
+| New `kesempatan.gugur_lulus_diminta` | «Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan.» | «No longer needed: the student passed before this request was decided.» | The teacher's class row, in place of `atur.meta.diminta` |
+| New `kesempatan.sudah_tidak_menunggu` | «Permintaan ini tidak lagi menunggu keputusan: murid sudah lulus.» | «This request is no longer waiting for a decision: the student has passed.» | The approver's refusal when «Setujui» or «Tolak» is pressed on a stale page. `role="alert"`; the row then leaves the queue, and focus goes to the queue heading |
+
+- **The approver's count** (`menunggu.pimpinan.ulang` and the Bagian A count line) drops the lapsed request at the same moment.
+- **If Sharon keeps the request decidable** (approve refused, decline possible): the queue row shows «Murid ini sudah lulus.» above its actions, offers «Tolak» alone with no prefilled reason, and a stale «Setujui» gets `kesempatan.sudah_tidak_menunggu`. I'd judge that as workable but weaker, because the approver is still asked to act on a moot request.
+
+### Sharon's ruling at 08:27Z on PENDING requests (via Second Eye 08:47Z), 2 Dec 08:49Z
+
+**The rule:** after a pass, approving is refused and declining stays possible. The refusal is named PASSED_IN_FORCE only to a reader with CAN_VIEW_LEARNER_RESULT; anyone else gets SITTING_NOT_ALLOWED. It supersedes my lapse recommendation (08:28Z). `kesempatan.gugur_lulus_diminta` and `kesempatan.sudah_tidak_menunggu` are **withdrawn**.
+
+| Key | ID | EN | Where |
+|---|---|---|---|
+| `pengerjaan.galat.passed_in_force` (replaces the provisional text) | «Murid ini sudah lulus Uji Penguasaan ini, jadi kesempatan tambahan tidak lagi dapat diminta atau disetujui.» | «This student has passed this Mastery Check, so an extra attempt can no longer be requested or approved.» | The refusal banner for a stale «minta» (teacher) or «Setujui» (approver) |
+| New `kesempatan.antrean.sudah_lulus` | «Murid ini sudah lulus Uji Penguasaan ini, jadi kesempatan tambahan tidak lagi diperlukan.» | «This student has passed this Mastery Check, so an extra attempt is no longer needed.» | The approver's queue row, above its actions, when `lulus_berlaku` is true |
+
+**Why these words:**
+- **«Uji Penguasaan ini», not «asesmen ini».** The rule is about the certifying Mastery Check. «asesmen» would suggest every assessment.
+- **«tidak lagi»** says it changed after the request was made. Nobody did anything wrong.
+- **«diminta atau disetujui»** covers both refusals in one sentence, and «disetujui» matches the verb of the act.
+
+**The queue row:**
+- Under that line, **«Setujui» isn't offered.** A button that can only fail is a dead end (H-PRINSIP §3). «Tolak» stays, with **no prefilled reason**, so the approver writes their own or leaves it blank, as the act allows.
+- **Corrected by Sharon's D-3 ruling at 08:33Z (via Bob 08:51Z): it does not count in «Menunggu Anda».** No decision the approver could take would change an outcome, so counting it would be a false «waiting».
+  - The row stays visible in the queue list, below the «Menunggu Anda» block, so the approver can tidy it with «Tolak» if they want.
+  - It doesn't stop `menunggu.kosong` from showing. The empty line and the row don't contradict each other, because the row itself says nothing is needed.
+  - If the pass is later invalidated, the request counts again on its own (derived).
+- Where `lulus_berlaku` is null (no CAN_VIEW_LEARNER_RESULT), the row is unchanged. A stale «Setujui» there gets the generic SITTING_NOT_ALLOWED words, as ruled.
+
+kata-terlarang v3.3: 0 hits in scope.
+
+### Sharon's round 3 at 08:39Z: (b), the lapse (via Second Eye 08:57Z), 2 Dec 08:58Z
+
+**Two accounts conflict.** Second Eye reports that Sharon's round 3 (ARC-BUILD.md, 08:39Z) ruled (b), superseding her 08:27Z (a). That's built and green: red 2b8801da, green 618489b1. Bob's 08:51Z message describes (a) with the D-3 count exclusion. **Bob decides which stands.** My words for each case:
+
+**Under (b), as built:**
+- A PENDING request leaves the approver's queue when the pass lands. `putuskan_percobaan` refuses both approve and decline.
+- **`kesempatan.gugur_lulus_diminta` stands (my 08:49Z withdrawal is reversed):** «Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan.» / «No longer needed: the student passed before this request was decided.» It goes on the teacher's class row in place of `atur.meta.diminta`, for an examiner. A null reader sees the neutral «diminta».
+- **A stale «Setujui» or «Tolak»** gets `pengerjaan.galat.passed_in_force`, which is true for both buttons. `kesempatan.sudah_tidak_menunggu` stays withdrawn, because one sentence is enough.
+- **`kesempatan.antrean.sudah_lulus` isn't built,** because there's no row for it. It's kept here only for the case where Bob settles on (a).
+- In ARD-KATA, kind C follows the queue: nothing is counted and nothing is shown.
+
+**Under (a) with D-3 (Bob 08:51Z):** the 08:54Z note above applies. The row stays in the queue with `kesempatan.antrean.sudah_lulus` and «Tolak» only, uncounted.
+
+**My preference is still (b).** It leaves no moot row for the approver to tidy, and the teacher's row carries the record.
+
+### Settled: (b), as built (Bob 08:58Z, Sharon round 3 at 08:39Z), 2 Dec 09:01Z
+
+- **A PENDING request lapses at the pass.** It leaves the approver's queue, and it's neither listed nor counted. Both decide actions are refused. It reverses itself if the pass is invalidated.
+- **`kesempatan.gugur_lulus_diminta` is restored** on the teacher's class row, gated by D322-1: «Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan.»
+- **`kesempatan.antrean.sudah_lulus` is retired,** and so is `kesempatan.sudah_tidak_menunggu`.
+- **A stale «Setujui» or «Tolak»** gets `pengerjaan.galat.passed_in_force` for an examiner, and SITTING_NOT_ALLOWED otherwise.
+- **The 08:49Z queue-row section and its 08:54Z D-3 note are superseded.** The two preceding sections stay only as the history of the decision.

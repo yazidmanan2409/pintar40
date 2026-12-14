@@ -72,3 +72,57 @@ Sources: `docs/coordination/ux/roadmap/TINJAUAN-AR79-PLAN.md` §2 (the binding l
   - for SMP and above.
 - **One register per page.** No cheering, exclamation marks or emoji. EN is unchanged.
 - *Decided; not yet built* (it goes in AR-G).
+
+## 6 · «Menunggu Anda»: what waits for this person (ARD-KATA; AR-D)
+
+**APPROVED (Daisy, ARD-KATA, 2 Dec; built and accepted on `ee51e051`, 7 Dec 06:55Z; merged `49399e9d`, 7 Dec 08:18Z).**
+
+**The rule:**
+- A person sees one «Menunggu Anda» that counts every kind of decision they own.
+- The empty line appears only when every kind is 0.
+- A waiting decision comes before any suggestion.
+
+| Kind | Key | ID | EN |
+|---|---|---|---|
+| Block heading | `menunggu.judul` | Menunggu Anda | Waiting for you |
+| Empty, only when every kind is 0 | `menunggu.kosong` | Tidak ada yang menunggu keputusan Anda. | Nothing is waiting on your decision. |
+| Teacher: held sittings | `menunggu.guru.lepas` | {n} pengerjaan ditahan, menunggu keputusan Anda | {n} held sittings waiting for your decision |
+| Teacher: requests to continue | `menunggu.guru.lanjut` | {n} murid meminta izin melanjutkan | {n} students asking to continue |
+| Approver: management decisions | `menunggu.pimpinan.keputusan` | {n} keputusan pimpinan menunggu Anda | {n} management decisions waiting for you |
+| Approver: retake requests | `menunggu.pimpinan.ulang` | {n} permintaan kesempatan tambahan menunggu persetujuan Anda | {n} requests for an extra attempt waiting for your approval |
+| Second person: key corrections | `menunggu.koreksi` | {n} perbaikan kunci menunggu konfirmasi Anda | {n} key corrections waiting for your confirmation |
+| Integrity notes | `menunggu.integritas` | {n} catatan integritas menunggu tinjauan Anda | {n} integrity notes waiting for your review |
+| A «Sedang berjalan» row's marker | `mengajar.berjalan.menunggu` | {n} menunggu keputusan Anda | {n} waiting for your decision |
+| A running row's dates | `mengajar.berjalan.dibuka` / `.ditutup` / `.tanpa_tutup` | dibuka {tanggal} · jadwal ditutup {tanggal} · tanpa jadwal tutup | opened … · the schedule closes … · no scheduled close |
+| A running row's learner link (M4) | `mengajar.langkah.f1` + count | Lihat murid yang belum mengumpulkan — {n} murid | See the students who have not submitted — {n} students |
+
+- **A kind with 0 is not drawn.** There is no «0 …» row.
+- **Never counted for the proposer:** a correction never waits «for» the person who proposed it.
+- **A request whose learner has a pass in force lapses.** It is not counted, and the class row reads `kesempatan.gugur_lulus_diminta`.
+- **«hari ini» is dropped:** a request does not stop waiting at midnight.
+- **«PINTAR mengusulkan, manusia memutuskan.»** (`pimpinan.memutuskan`) is drawn only under real decision cards; see H-PRINSIP §9, M2.
+
+## 7 · The result in force and the retake (ARC-KATA; AR-C)
+
+**APPROVED (Daisy, ARC-KATA, 30 Nov–2 Dec; L-166 ruled (A) by Sharon, 2 Dec 07:38Z; AR-C closed on staging 7 Dec 02:19Z).**
+
+| Meaning | Key | ID | EN |
+|---|---|---|---|
+| The result's own label | `hasil.percobaan_ke` | Kesempatan ke-{n} | Attempt {n} |
+| A retake open; the result shown is the earlier one | `hasil.ulang_berjalan` | Kesempatan ke-{m} sedang berjalan. Hasil di bawah ini dari Kesempatan ke-{n}. | Attempt {m} is in progress. The result below is from Attempt {n}. |
+| Teacher: the row in force, first | `mengajar.kesempatan.berlaku` | Hasil yang berlaku | Result in force |
+| Teacher: earlier attempts, folded | `mengajar.kesempatan.sebelumnya` | Kesempatan sebelumnya ({n}) | Earlier attempts ({n}) |
+| A retake approved | `hasil.ulang_disetujui` + «Mulai Uji Penguasaan» | Kesempatan berikutnya sudah disetujui. | Your next attempt has been approved. |
+| An attempt left within the limit (L-166) | `siklus.kartu.kesempatan_tersedia` | Kesempatan ke-{n} dari {batas} dapat dikerjakan. | Attempt {n} of {batas} can be taken. |
+| No limit set | `siklus.kartu.kesempatan_tersedia_tanpa_batas` | Kesempatan ke-{n} dapat dikerjakan. | Attempt {n} can be taken. |
+| A retake request no longer needed | `kesempatan.gugur_lulus_diminta` | Tidak lagi diperlukan: murid sudah lulus sebelum permintaan ini diputuskan. | No longer needed: the student passed before this request was decided. |
+| A sitting with no official result | `hasil.tanpa_hasil_resmi` + `_arti` | Tidak ada hasil resmi · Kesempatan ini bukan pengerjaan resmi, jadi tidak ada hasil yang dicatat untuk bab ini. | No official result · This was not an official sitting, so no result is recorded for this chapter. |
+
+- **The result page never 404s while a retake is open.** It shows the result in force, under `hasil.ulang_berjalan`.
+- **No retake line while a retake is open:** neither `hasil.ulang_boleh` nor `hasil.ulang_disetujui` is drawn then.
+- **`siklus.habis.*`** («Tidak ada lagi yang menunggu») never shows beside an approved retake or an offer within the limit.
+- **The ordinal never reaches a certificate** or the public check.
+- **PROPOSAL (ARE-K01 and K01b; AR-E, not built):** when no attempt is on offer and the chapter is not passed:
+  - `hasil.ulang_boleh` becomes «Uji Penguasaan ini belum dapat dikerjakan lagi. Tanyakan kepada guru Anda apakah kesempatan tambahan dapat diajukan.»;
+  - `/lanjut` and the home's honest end change with it.
+  - See `ARE-KATA.md`. Until AR-E merges, today's words stand.
