@@ -3591,3 +3591,6 @@ Order: AR-E's existing closure gates first.
   - jawaban_untuk_pemeriksaan 53a4588a;
   - release_is_professional f9bfc447.
   The AFTER policy check is the md5 of each policy text with its own table name replaced by T, equal on both tables and equal to the same computation on a local database built from the merged sha.
+- **14 Dec 13:01Z — BOB43-D01 measured** on the local synthetic stack (builder container): setara_isi is 12 on main 407c5eed and 10 on dae1f78a. Sharon's condition holds: FINAL stands on dae1f78a, with no commit.
+  - Which two sets dropped is not yet named, so her «why not four» question is open.
+  - Second Eye prints the sets on both sides with no commit. The merge is held until Sharon has seen them.
