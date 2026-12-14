@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-14 08:20Z | Dependency inventory, narrower question-level read (docs only) | reviewed; complete enough to decide scope with 4 additions (neutral record; detail to the Chief Architect) | 93c5a666 | [HOD-INVENTORY-REVIEW-93c5a666.md](HOD-INVENTORY-REVIEW-93c5a666.md) |
 | 2026-12-14 06:10Z | F/G/H prep: W1 `isi()` + F1-F4 proofs plan (design, docs only) | accepted with conditions (8 + 7); HoD inventory is next | 2015dc42 | [FGH-PREP-REVIEW-2015dc42.md](FGH-PREP-REVIEW-2015dc42.md) |
 | 2026-12-14 05:31Z | E7b S8 | CLOSED ON STAGING (merge 407c5eed; staging 49214803498 success; main ci 49214803549 success 19/19; AFTER matches) | 407c5eed | [E7B-REVIEW-2cef414a.md](E7B-REVIEW-2cef414a.md) |
 | 2026-12-14 04:42Z | E7b (PR #79) | content MET; FINAL on 2cef414a (ci 49208558008 success 1777/0, journeys 49208811238 success RELEASE_SHA 2cef414a, Daisy PASS, Z-UX accepted); S8 after merge | 2cef414a | [E7B-REVIEW-2cef414a.md](E7B-REVIEW-2cef414a.md) |
