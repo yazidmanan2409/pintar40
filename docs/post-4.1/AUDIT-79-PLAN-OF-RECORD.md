@@ -3396,3 +3396,21 @@ Order: AR-E's existing closure gates first.
 - Sharon accepted Second Eye's dependency inventory (ar79/fgh-prep 93c5a666) as the inventory, checked against main's migrations. Her record: reviews/sharon HOD-INVENTORY-REVIEW-93c5a666.md.
 - Four additions required before any placement: reach independent of screens; the responses table in the same scope question; a per-function column (case, reason and audit required, or a role at the node only); the 48-file test classification by script.
 - Pre-existing; not an E7b matter; classification unchanged. Scope and placement remain the owner's decision, which includes a second, wider-reaching role. Sitting rows and the integrity review itself are out of scope unless the owner decides otherwise.
+
+### 14 Dec ~08:45Z — Owner direction for the consolidated F/G/H plan (no implementation authorised)
+
+1. **Least privilege for learner evidence.** Addressed early in F/G/H, not deferred. presented_items and responses go into one authority review. Least privilege applies to heads of department AND the platform administrator: administrative authority alone does not confer unrestricted access to individual students' answers; exceptional access is purpose-bound, authorised and audited. Legitimate educational and operational journeys, learners' access to their own evidence and professional-learning requirements are preserved. Exact scope, impact and verification approach come to the owner in the plan for approval.
+2. **Verification efficiency.** Rigour is necessary; avoidable repetition is not. Review the methodology with Second Eye (static dependency classification, targeted runtime verification, deterministic fixture isolation, then comprehensive regression on the implementation candidate). Evidence requirements agreed with Sharon; no reduction in security assurance and no acceptance of unreliable results. Preparation stays proportionate to an implementation plan.
+3. **Route ownership** by human journeys and functional dependencies, not path names. Avoid accumulating integration verification in S4. L-31 gets explicit journey coverage.
+4. **Engineering discipline.** Record root causes and lessons from today's verification difficulties for rationalisation. Keep asking: what's next, and then what, what else did that change, can we get the same assurance more efficiently.
+
+### 14 Dec — Lessons from AR-E's closing days (for rationalisation)
+
+- **An optimisation became a single point of failure.** The proof-reuse gate stopped all CI on one upstream 5xx. Repaired (#80); its starvation step still fails closed on a persistent 5xx (Sharon's note).
+- **Retry before diagnosis.** The single allowed re-run was spent before the failure was read. Rule: diagnose a repeated failure first.
+- **Evidence pinned to a sha resets wholesale.** A one-query fix, plus a required update from main, reset every specialist's evidence three times. Candidate: a written rule, agreed in advance with Sharon, for which evidence carries over when a delta demonstrably does not touch it.
+- **Late discovery.** The paging defect surfaced after freeze. Cross-page behaviour belongs in design review.
+- **Counting from truncated listings.** «41 files» (actually 70) and «looks closed» (not closed) came from cut-off or search-only readings. Counts come from scripts, with the full output retained.
+- **Divergent counts between specialists** (six versus seven rules). Reconcile early, from one machine-generated list.
+- **Session permission boundaries** stopped one push until the owner approved it. Known in advance, that costs minutes, not an hour.
+- **Environment friction** (database resets, an order-dependent deadlock, fixture contamination) made runs repeat. Rationalisation candidate: deterministic fixture isolation, plus a pre-run reset built into the harness.
