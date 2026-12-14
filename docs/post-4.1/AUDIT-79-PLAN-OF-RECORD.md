@@ -3576,3 +3576,8 @@ Order: AR-E's existing closure gates first.
   - The plan's «326» added lines to uses. Decision 4's figure is corrected to 275 + 25; scope is unchanged.
   - Also pushed: the pg_cron-through-a-function-body note (S0 searches function bodies to a fixpoint), and W1-SINKS.md (Sharon's condition 1: 108 sites need an injection test; galat-kontrak.ts has one fill site).
   - Open for W1 step 0: Sharon's «46 hand sites» against the table's 53.
+- **14 Dec 12:23Z — P1 #81 green on dae1f78a:**
+  - CI 19/19 success; selftest 1782 passed, 0 failed, 0 skipped (job 151621584044).
+  - Journeys 49277669950 success, with RELEASE_SHA dae1f78a in every job.
+  - mergeable_state clean.
+  - Awaiting Sharon FINAL. Then a sha-pinned merge, main CI, and staging AFTER.
