@@ -9472,12 +9472,12 @@
     {
       "id": "W1-X02",
       "runner": "static",
-      "proves": "AR-79 W1 L3, selftest/w1-render.test.ts renders KartuUlang, the locked learner's neutral line names the typed name (the dollar family and a gap) as typed, in both languages."
+      "proves": "AR-79 W1 L3, selftest/w1-render.test.ts executes a render of KartuUlang, and its rendered output: the locked learner's neutral line names the typed name (the dollar family and a gap) as typed, in both languages."
     },
     {
       "id": "W1-X03",
       "runner": "static",
-      "proves": "AR-79 W1 L3, selftest/w1-render.test.ts renders CariTunggu, the count line with and without a typed search, in both languages: the count is drawn, never the word undefined, never an unfilled gap."
+      "proves": "AR-79 W1 L3, selftest/w1-render.test.ts executes a render of CariTunggu, and its rendered output: the count line with and without a typed search, in both languages: the count is drawn, never the word undefined, never an unfilled gap."
     }
   ]
 }
