@@ -61,6 +61,14 @@
     - **The `gh api` trap:** `gh api -f k=v` with no `-X GET` turns a list call into a POST (a 422 «base wasn't supplied» on a PR list). Use `gh api -X GET path -f k=v`. GraphQL and the `gh pr` family are refused in the cloud sessions; REST only.
     - **A push to an `ar79/*` branch can be refused by the session's permission classifier** until the owner allows it. Say so, keep the commit local and unchanged, and ask; do not look for another route (7 Dec: the owner allowed `bd91d359`).
 
+## 2a · What changed since 7 Dec (TO VERIFY: Second Eye)
+
+- **`npm run preflight`** (`scripts/dev/preflight.sh`, PR #54) is the local mirror of CI. **Push only after it passes, quoting its last line with the head** (standard practice, owner 7 Dec). Its database half also runs in CI.
+- **Acceptance walks carry guards:** a walk prints STALE when the remote head moves and exits 4 on VOID or STALE, so an out-of-date commit is never mistaken for acceptance.
+- **`audit-journeys.yml` audits the version given as input;** confirm `RELEASE_SHA` in its log before citing it.
+- **A job is re-run once, and only if it died before any test body ran;** diagnose a repeated failure first (J · Lessons 6, 18). The CI proof-reuse gate was repaired in #80 (14 Dec).
+- **The 1 Dec test-drive corrections above** have not been confirmed applied (see DEV-SETUP and GAPS).
+
 ## 3 · Known infrastructure faults and their handling (gap 5)
 
 The live record is `docs/post-4.1/AUDIT-79-COMMON-CAUSES.md`; HANDOVER §5 carries the short form.

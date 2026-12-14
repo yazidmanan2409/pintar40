@@ -93,27 +93,16 @@ The documents describe the intent. **The database and CI are the truth.** To kno
   - **Neither repository holds credentials, passwords, keys or tokens.**
 - **The public-history sweep** (KB-E, 1 Dec) found no live credential in any branch's history. **PR refs, forks, comments, Actions logs and artifacts, binary files, home addresses and generic high-entropy strings were not examined, so they are not verified clean.**
 
-## 6 · State at AR-D (7 Dec 2026)
+## 6 · State at 14 Dec 2026 (main `407c5eed`)
 
-Each line carries its standing: **APPROVED** (who, when), **PROPOSAL** (not yet decided) or **OBSERVATION** (a reading, not a decision). Records are Sharon's unless named; «staging» means the shared synthetic staging project, never production.
+Written by Pete from the plan of record; each line is Sharon's record summarised, **TO VERIFY: Sharon**. «Staging» means the shared synthetic staging project, never production. Detail that would help an attacker is not recorded here (KB-A).
 
-### Closed on staging
-- **AR-C: closed on staging.** APPROVED (Sharon's staging verdict; merge `2fb7a377`, migrations 319–322; record `ARC-STAGING-CHECKLIST.md` §8–10). Production promotion is the owner's.
-- **AR-D: CLOSED.** APPROVED (Sharon, 7 Dec ~08:58Z). FINAL on `bd91d359`, merge `49399e9d`, staging run success with 323 migrations, Bob's read-only AFTER, and main `ci` green on `49399e9d` (record `ARD-BUILD.md`). Production promotion is the owner's.
-- **`menunggu_saya()` (AR-D, «waiting for you»): executable by `authenticated` alone.** Not by `anon` or `service_role`. It is declared once in `client_rpc_registry`, and it returns counts only: no learner, no identifier. The migration (20270129100000) asserts its own grants, and a run that applies it fails if they do not hold. APPROVED (Sharon, AR-D FINAL and staging verdict).
-- **319-S1 (Low): closed on staging.** `berlaku_murid_kelas` is no longer executable by `service_role`; `authenticated` holds execute, `anon` does not. Read on staging by Bob (read-only) and matched to the migration's own assert. APPROVED (Sharon, AR-D staging verdict, 7 Dec ~08:30Z).
-- **The service-account sweep (Low): closed on staging.** Three learner reads (`my_cycle_state`, `session_outcome`, `daftar_pengerjaan`) are now executable by `authenticated` alone. `service_role` held execute from Supabase's default privileges, with no caller that needed it. Migration 20270130100000 (PR #55, merged 7 Dec 10:56Z) revokes it and asserts the result, and tests HSR-01..03 each plant a re-grant that must be caught. Read on staging by Bob (read-only) and matched to the migration's own assert. APPROVED (Sharon, FINAL and staging verdict, 7 Dec ~11:40Z). Production is the owner's. Record: `HARDENING-SERVICE-ROLE-SWEEP.md`.
-
-### In progress
-- **The rule this teaches:** a function that is dropped and created again regains Supabase's default grants. Every restatement revokes from `public, anon, authenticated, service_role` by name and asserts the result (ADR-0021; the families 322-G1, 319-S1 and this sweep).
-- **AR-D2 (a class figure says which test and when it was earned): MET in code at `b666f199`, not yet FINAL** (Sharon, 7 Dec ~09:55Z). Its two calculators are executable by no client role, `service_role` included, and are reached only through `metric_evaluate`. The new per-cell metadata is null wherever the figure is suppressed, and is never broken down per test. Record: `CLASS-GRID-VERSION-RESPONSE.md`.
-
-### Local evidence
-- **The local stack's images: pinned and checked.** `scripts/dev/siap.sh` pulls only by the digest in `scripts/dev/images.lock`, with a fallback to ghcr.io by the same digest, and fails closed. After start-up it checks every running stack container's image against the lock (conditions C2 and C3).
-  - **Standing:** MET (Sharon, 7 Dec ~09:20Z) on `claude/audit-79-world` `42e4c2c8`. It is **not on main yet**, and reaches main through its own reviewed PR.
-  - **What it allows:** a local database result whose siap log shows «digests ok» may be cited as evidence of behaviour on the pinned stack. **It never stands in for `ci`.** Every merge gate counts only the API's conclusion (governance §3).
-  - Record: `ENV-GHCR-HOSTS.md`.
-- **The cloud development environment** may reach ghcr.io and its blob host for those pulls. APPROVED for review purposes (Sharon, condition C1: those two exact hosts, no credential, network still limited). Adding them to an environment is the owner's act. OBSERVATION: that environment is shared by all the owner's sessions; one per repository would be narrower.
+- **Everything through AR-E (E1 to E7b), AR-D2, AR-D3, KC1 and the CI gate repair is closed on staging or merged,** with Sharon's FINAL on the exact commit and the read-only BEFORE and AFTER checked. Production is the owner's and untouched.
+- **The standing grant rule, as the units keep applying it:** a new function is closed to `anon`, `authenticated`, `service_role` and PUBLIC by name, and opened only to the role that needs it, with a registry row and a terminal assertion (ADR-0021). Examples recorded at their units: the AR-D2 and AR-D3 calculators are executable by no client role and are reached through the metric route; the E2a content-check helpers are closed to all four, and its state read is `authenticated` only; the E7 report tables have RLS on and no client grant, its helpers are executable by the owner role only, and its client functions by `authenticated`; E7b's scope helper is executable by the owner role only, its two client reads by `authenticated`, and the client registry grew from 346 to 348 rows.
+- **A function that is dropped and created again regains the platform's default grants.** Every restatement revokes by name and asserts the result (the lesson of 322-G1, 319-S1 and the service-account sweep).
+- **Local evidence:** the local stack's images are pinned and checked (`scripts/dev/siap.sh`, `images.lock`; MET 7 Dec). A local result whose log shows «digests ok» may be cited as evidence of behaviour on the pinned stack; **it never stands in for CI**.
+- **Least privilege for learner evidence (owner direction, 14 Dec):** early in the remaining 4.1 work, the tables that hold presented questions and learners' answers go into one authority review. Administrative authority alone does not confer unrestricted access to individual learners' answers, for heads of department and for the platform administrator; exceptional access is purpose-bound, authorised and audited. A narrower head-of-department read depends on a reviewed dependency inventory and the owner's decision on scope. **Not yet decided or built.**
+- **What the 7 Dec state recorded** (AR-C, AR-D closures, `menunggu_saya` executable by `authenticated` alone, 319-S1, the service-account sweep) remains true and is in the plan of record.
 
 ## 7 · Gaps, and who owns them
 

@@ -2,6 +2,8 @@
 
 **Owner: Bob. Accuracy read by Second Eye (C's owner), 2 Dec: five corrections applied.** This closes INVENTORY §3, gap 1. It is **an orientation, not a specification.** It describes main as read on 1 Dec 2026 (main `e9567c40`, 318 migrations). The frozen baseline (`docs/rebuild/00`–`16`) and the ADRs are the specifications; the code and migrations are the truth. **Where this page and the code differ, the code is right and this page is corrected.**
 
+> **Refreshed 14 Dec (Pete):** counts below date from 1 Dec unless marked. On main `407c5eed` there are **336 migrations** (latest `20270201100000`), 57 workflow files and the selftest suites have grown (read `selftest/manifest.json`). The tables and their keys: [DATA-MODEL](DATA-MODEL.md). TO VERIFY: Second Eye.
+
 ## 1 · The stack
 
 - **Next.js 16** (App Router, Turbopack) and **React 19**, in TypeScript, hosted on **Vercel** (region `sin1`, Singapore; `vercel.json`).
@@ -71,7 +73,7 @@ From the frozen baseline and the ADRs; the sources govern:
 ## 6 · Facts an incoming engineer gets wrong
 
 From Second Eye (C's owner):
-- **Production is at migration 111; main and staging are at 318.** Most of what this page describes is not in production yet. See HANDOVER.
+- **Production is at migration 111; main and staging are at 336 (14 Dec; 318 when this page was written).** Most of what this page describes is not in production yet. See HANDOVER.
 - **The newest migration that defines a function is its definition.** Older files show history, not behaviour.
 - **One helper per truth.** The result in force is read through one SQL helper, `hasil_murid_id`, and nothing adds a second. The same goes for scheduled jobs: one declaration, one installer.
 - **Branches that haven't merged are not the system.** Read code only from main.

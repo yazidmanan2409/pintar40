@@ -18,7 +18,7 @@ The exact sequence and its checks are in `.claude/skills/pintar-release-governan
 3. **Merge**, without history rewrite. Bring main in by a merge commit if the branch is behind.
 4. **The promotion, then AFTER** and the after-promotion checks, all reported.
 5. **Sharon's promotion verdict.** Record it in the plan of record.
-6. **The knowledge base is made current** (affected domains, HANDOVER, the docs-only PR with Sharon's confidentiality review). **Only then is the milestone closed** (ACTIVE-GOVERNANCE §2 and §4, owner 7 Dec).
+6. **The knowledge base:** it was a closure step from 1 Dec; on 7 Dec (19:10Z) the owner approved closing a unit **without** it, and from 14 Dec it is kept current by its own editorial workstream, alongside development. **It is never a condition for closing a development unit.** Updates still reach main through a docs-only PR after a confidentiality review.
 
 Worked examples with evidence: `docs/completion-4.1/batches/*/…-promotion/`, `docs/post-4.1/ci-1/promotion/` and `docs/post-4.1/ci-2/promotion/`.
 
@@ -34,6 +34,12 @@ Worked examples with evidence: `docs/completion-4.1/batches/*/…-promotion/`, `
 | `production-watch.yml` | Read-only production watch |
 
 **Restricted:** the production environment's protection items (PRQ-4) are recorded at class level only. The list is held in the restricted location (KB-A), maintained by Sharon.
+
+## 3a · What changed in the release path since 7 Dec
+
+- **Preflight before push** is standard practice; its database half also runs in CI (owner, 7 Dec).
+- **The CI proof-reuse gate** was repaired (#80, 14 Dec): pull requests into main skip the historical-run lookup and always run in full; an unreadable job list is never proof.
+- **Each merge is sha-pinned** and its changed files read for protected paths first; staging BEFORE and AFTER are read-only reads checked against the migration's own assertions. TO VERIFY: Sharon.
 
 ## 4 · Known faults during release
 

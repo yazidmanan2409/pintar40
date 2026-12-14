@@ -16,7 +16,7 @@
 
 | Record | Standing |
 |---|---|
-| `docs/handoff/codex-2026-10-09/*` | **Historical.** Written 8 Oct from main `8202139`, which had 177 migrations. Main `98601a9a` has 318, so the handoff is 141 migrations behind. INVENTORY says «about 200»; the measured figure is 141. Read it for orientation and history, never for current behaviour |
+| `docs/handoff/codex-2026-10-09/*` | **Historical.** Written 8 Oct from main `8202139`, which had 177 migrations. Main `407c5eed` has 336 migrations (latest `20270201100000`), so the handoff is 159 migrations behind (it was 141 behind at 318 on 1 Dec). Read it for orientation and history, never for current behaviour |
 
 ## 3 · How to read the live truth from main
 
@@ -27,8 +27,9 @@ The documents trail the code. When they disagree, **main governs**:
 3. **What is proved:** `selftest/manifest.json`. It lists every self-test and what each one proves, by the artefact it inspects. A behaviour with no row there is not proved by the self-tests.
 4. **Code:** `src/`. Branch heads that have not merged (for example `ar79/ar-c`) are work in progress, not the architecture.
 
-## 4 · Gaps (named, not filled)
+## 4 · What now exists, and what is still missing
 
-- **No current architecture overview** (INVENTORY §3, item 1). The nearest is the codex handoff above, 141 migrations behind.
-- **No map of scheduled jobs and external services** (INVENTORY §3, item 4).
-- **No doc for CI-W54322** or the other known infra faults and their handling (INVENTORY §3, item 5). This belongs with F · Development.
+- **Closed since 1 Dec:** the current overview ([ARCHITECTURE-OVERVIEW](ARCHITECTURE-OVERVIEW.md); its counts date from 1 Dec, TO VERIFY: Second Eye), the map of scheduled jobs and external services ([JOBS-AND-SERVICES](JOBS-AND-SERVICES.md)) and the infrastructure faults (F · Development §3).
+- **Facts that move, read from main:** 336 migrations at `407c5eed`; staging at migration 336; production at 111. Re-count with `ls supabase/migrations | wc -l`.
+- **Still missing:** a prose catalogue of tables and grants (read the registry and migrations), and a maintained diagram of the data model. A generated table-relationship page, dated and tied to a named migration, is [DATA-MODEL.md](DATA-MODEL.md). The reasons behind the architecture are in [DECISIONS-AND-REASONS](DECISIONS-AND-REASONS.md).
+- **Refresh status:** this page was refreshed 14 Dec by Pete from the repository; TO VERIFY: Second Eye.
