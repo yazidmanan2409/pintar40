@@ -6,6 +6,10 @@
  *           and 25, in Indonesian and English, and once with a reference and a package problem, is digest-equal to the
  *           digests captured from the file BEFORE the conversion (selftest/w1-galat-kontrak.golden.json, written from
  *           main 8598a1e5). One digest per code, so a difference names its code.
+ *           RESTATED IN THE G2b COMMIT: six digests (AI_DATA_PRIBADI, MAINTENANCE_EXTENDED, MAINTENANCE_EXTEND_NOT_LATER,
+ *           MOVE_OTHER_YEAR, ROLLOVER_DONE, ROLLOVER_INPUT_INCOMPLETE) were recaptured because Daisy's AR-G words ("learner" to
+ *           "student", "academic year" to "school year") and the {jam_zona} token changed those codes' own sentences; the other
+ *           192 digests are the ones captured before the conversion.
  *   W1-G02  the digest is sensitive: one character changed in one code's sentence changes that code's digest, and a
  *           code the file does not know still gives the generic sentence
  */

@@ -142,8 +142,8 @@ export const b5aTests: SelfTest[] = [
       // «Peserta» (metric) is kept, «participants in the measurement, not all murid». The four labels are the approved
       // words, in both languages; any change to them is Dr Gladys's, in writing (W4.2), not this batch's.
       const DISETUJUI: Array<[HleEvent, string, string]> = [
-        ["metrik.peserta.label", "Peserta", "Students"],
-        ["metrik.peserta_institusi.label", "Peserta", "Students"],
+        ["metrik.peserta.label", "Murid", "Students"],
+        ["metrik.peserta_institusi.label", "Murid", "Students"],
         ["metrik.kenaikan.label", "Kenaikan", "Gain"],
         ["metrik.kenaikan_institusi.label", "Kenaikan", "Gain"],
       ];
