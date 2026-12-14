@@ -3892,3 +3892,13 @@ Order: AR-E's existing closure gates first.
   - F1 leftovers: none; every worktree is clean and pushed.
 - **23:52Z — The no-store helper.** Second Eye asked which file it is. Bob's answer: it is `jawab` in src/app/api/aktifkan/_jawab.ts, the L-142/BOB-26 helper, which other routes import as `jawabRahasia`. Guarding all four cache-header files (src/proxy.ts, _jawab.ts, masuk/kartu/route.ts, mulai/route.ts) as a red-first file-list check is stricter than the rule, and correct. Sharon's ruling prevails.
 - **23:53Z — CI.** Main run 49417829408 on 5576e3e6 and KB #85 run 49419684706 on e4128902 both stand at 17 jobs passed and 1 running.
+- **14 Dec 23:54Z — K1 step 0 OUT.** Second Eye: ar79/k1-records 548bddfa, cut from main 5576e3e6 (records only), sent to Sharon and Daisy.
+  - **Finding: nothing in the data records «SD».** Institutions and org_nodes have no stage. A Tingkat is a free-text name. The only stage is on courses, which KEPUTUSAN-KAMU-SD and tur.ts rule out as a source.
+  - **Daisy rules under ruling 117:**
+    - (A) A recorded stage: needs a migration plus an admin form, so it is its own unit and the owner's call.
+    - (B) Derive from the Tingkat's number: SD only for 1 to 6 with every placement agreeing; otherwise «Anda». No migration.
+    - (C) Hold «kamu» and ship «gurumu» only.
+    - Bob recommends B: when in doubt the learner sees «Anda», which is today's behaviour. If B, KEPUTUSAN is amended to name the rule.
+  - **Sharon** is asked to confirm, for B: no new read or function, and a server-side derivation from the learner's own placements only.
+  - **H1/K1 overlap (src/lib/hle.ts and the learner pages), agreed.** H1 merges first. K1 then updates to main, with its hle.ts edit confined to the stageTable block. K1's learner-page edits start after H1's learner-screen commits have merged.
+- **23:55Z — CI.** Main run 49417829408 and KB #85 run 49419684706 both stand at 17 passed and 1 running.
