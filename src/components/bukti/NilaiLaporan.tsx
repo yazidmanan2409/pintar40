@@ -3,6 +3,7 @@ import { nilaiIsi, nilaiMetrik, urutkanPita } from "@/lib/nilai-metrik";
 import type { Envelope } from "./types";
 import PopulasiKelas from "./PopulasiKelas";
 import { angkaBoleh, banyakTes } from "@/lib/kisi-sel";
+import { isi } from "@/lib/isi";
 
 /**
  * W9 (J7.3, J7.4) — A FIGURE AS A READER READS IT, ROWS INCLUDED.
@@ -77,7 +78,7 @@ export default function NilaiLaporan({ entry, locale, tempat = {}, persona = "ed
       <>
       {/* CR-81 (GQ1, 11-validation.md §4): the bands' heading names the population they are drawn over */}
       {pita && entry.population ? (
-        <p className="pin-ml">{s("kesiapan.pita.judul").replace("{n}", format.number(Number(entry.population.assessed) || 0, locale))}</p>
+        <p className="pin-ml">{isi(s("kesiapan.pita.judul"), { n: format.number(Number(entry.population.assessed) || 0, locale) })}</p>
       ) : null}
       <dl className="pin-lap-isi">
         {baris.map(([k, n]) => (

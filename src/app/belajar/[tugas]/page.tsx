@@ -13,6 +13,7 @@ import { BlokPemetaan, BlokPenguasaan } from "@/components/siklus/BlokSaran";
 import { bacaLagiHasil, judulSaranPenguasaan, kartuPemetaan } from "@/lib/saran-bab";
 import { labelTujuan } from "@/components/siklus/aksi";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]");
 
@@ -57,7 +58,7 @@ export default async function Tugas({ params }: { params: Promise<{ tugas: strin
   // the line's words: the approved retake names its instrument; Daisy (ARC-KATA): the attempt left says its number, and
   // with no number from the database there is no line
   const teksBaris = !baris ? null
-    : baris === "siklus.kartu.sekali_lagi" ? s(baris as HleEvent).replace("{instrumen}", s("jenis.mode.POST_TEST"))
+    : baris === "siklus.kartu.sekali_lagi" ? isi(s(baris as HleEvent), { instrumen: s("jenis.mode.POST_TEST") })
     : baris === "siklus.kartu.kesempatan_tersedia" ? kalimatKesempatan(teksKesempatan(s), kesempatan, (x) => format.number(x, locale))
     : s(baris as HleEvent);
 

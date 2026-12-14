@@ -180,7 +180,7 @@ export const zonaTests: SelfTest[] = [
       for (const k of ["config.pemeliharaan.mulai", "config.pemeliharaan.selesai", "config.pemeliharaan.pengumuman.terbit", "config.pemeliharaan.pengumuman.sampai"] as const) {
         c.expect(t(k, "staff").includes("{zona}") && t(k, "staff", { locale: "en" }).includes("{zona}") && !/WIB/.test(t(k, "staff")), `«${k}» still says WIB whatever the school`);
       }
-      c.expect((konf.match(/\.replace\("\{zona\}", kataZona\(zonaPm\)\)/g) ?? []).length === 4, "Konfigurasi does not name the maintenance form's zone in its four time labels");
+      c.expect((konf.match(/isi\(sl\("config\.pemeliharaan\.[a-z.]+"\), \{ zona: kataZona\(zonaPm\) \}\)/g) ?? []).length === 4, "Konfigurasi does not name the maintenance form's zone in its four time labels");
       c.expect((konf.match(/locale=\{locale\} zona=\{zonaPm\}/g) ?? []).length === 4, "the maintenance form's echoes do not write the form's zone");
       return c.verdict("the school pages and components write every date with their school's zone; the wrappers (Konfigurasi, Studio, judulAsesmen, the certificate card) carry it; the audit trail writes each row on its own school's clock; the teacher's home reads today on the school's clock; no comment claims the school's zone over WIB; the maintenance form names its zone");
     },

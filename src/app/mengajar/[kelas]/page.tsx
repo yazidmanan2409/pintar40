@@ -28,6 +28,7 @@ import Ikon from "@/components/Ikon";
 import MenungguAnda from "@/components/menunggu/MenungguAnda";
 import { menungguSaya, rute } from "@/lib/menunggu";
 import { tempatSaya } from "@/lib/konteks-server";
+import { isi, tanpaCelah } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]");
 
@@ -245,7 +246,9 @@ export default async function Kelas({
                   ) : <span className={`pin-pill ${ajar.nadaMateri(ajar.statusMateri(x))}`}>{s(ajar.statusMateri(x))}</span>}
                   {keadaanRilis.get(x.id)?.keadaan === "DIGANTIKAN" ? (
                     <span className="pin-meta" data-rilis-diperbaiki="">
-                      {s("mengajar.materi.ada_perbaikan").replace("{tanggal}", tanggal(keadaanRilis.get(x.id)!.penggantiTerbit ?? keadaanRilis.get(x.id)!.sejak, "hari", locale, zona))}
+                      {isi(s("mengajar.materi.ada_perbaikan"), {
+                        tanggal: tanggal(keadaanRilis.get(x.id)!.penggantiTerbit ?? keadaanRilis.get(x.id)!.sejak, "hari", locale, zona),
+                      })}
                       {keadaanRilis.get(x.id)!.tempat === "PUSTAKA" || keadaanRilis.get(x.id)!.kursusKepala ? (
                         <> · <Link className="pin-tautan" href={keadaanRilis.get(x.id)!.tempat === "PUSTAKA" ? "/studio/kanonik#koreksi" : `/studio/paket/${keadaanRilis.get(x.id)!.kursusKepala}#koreksi`}>
                           {s("mengajar.materi.pindahkan")}<span className="pin-sr"> · {judulMateri(x.kursus)}</span>
@@ -293,7 +296,7 @@ export default async function Kelas({
           )}
           {selesaiTugas.length > 0 ? (
             <details className="pin-disclosure pin-materi-berakhir" data-materi-berakhir={selesaiTugas.length}>
-              <summary>{s("mengajar.materi.berakhir").replace("{n}", format.number(selesaiTugas.length, locale))}<Ikon nama="chevron-down" kelas="pin-chevron" /></summary>
+              <summary>{isi(s("mengajar.materi.berakhir"), { n: format.number(selesaiTugas.length, locale) })}<Ikon nama="chevron-down" kelas="pin-chevron" /></summary>
               <div className="pin-list">
                 {selesaiTugas.map((x) => {
                   const r = riwayat.get(x.id);
@@ -304,8 +307,8 @@ export default async function Kelas({
                     <div key={x.id} className="pin-row" data-materi-riwayat={x.id} data-materi-jenis={x.status}>
                       <span className="pin-title">{judulMateri(x.kursus)}</span>
                       <span className="pin-rowmeta">
-                        <span>{kapan ? garis.replace("{tanggal}", kapan) : garis.replace(" {tanggal}", "")}</span>
-                        {r?.alasan ? <span>{s("mengajar.materi.alasan").replace("{alasan}", r.alasan)}</span> : null}
+                        <span>{kapan ? isi(garis, { tanggal: kapan }) : tanpaCelah(garis, "tanggal", " ")}</span>
+                        {r?.alasan ? <span>{isi(s("mengajar.materi.alasan"), { alasan: r.alasan })}</span> : null}
                       </span>
                       {/* Daisy (bcecb425, B1): no pill in a folded row; its meta already begins «Ditarik …» / «Diakhiri …» */}
                     </div>

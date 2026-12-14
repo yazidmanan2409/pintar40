@@ -16,6 +16,7 @@ import { cetakLaporan } from "@/app/laporan/cetak/actions";
 import KakiPintar from "@/components/KakiPintar";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { tanggal } from "@/lib/tanggal";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/belajar/hasil");
 
@@ -45,7 +46,7 @@ export default async function HasilBelajar() {
       <main id="isi" tabIndex={-1} className="pin-col">
         <div className="pin-head">
           <h1 className="pin-h1">{s("hasilbelajar.judul")}</h1>
-          <p className="pin-intro">{s("hasilbelajar.cakupan").replace("{waktu}", tanggal(new Date(), "cap", locale))}</p>
+          <p className="pin-intro">{isi(s("hasilbelajar.cakupan"), { waktu: tanggal(new Date(), "cap", locale) })}</p>
         </div>
         {/* B2 (§5.2 F; the defect found by the engineer): an empty report offers no «Cetak laporan» */}
         <AksiLaporan kembali={s("nav.belajar")} ke="/belajar" cetak={s("laporan.cetak")} aksi={cetakLaporan} kaki={kataKaki(locale, persona)}

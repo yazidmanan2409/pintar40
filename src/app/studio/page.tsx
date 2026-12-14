@@ -14,6 +14,7 @@ import BarisHasil from "@/components/BarisHasil";
 import Ikon from "@/components/Ikon";
 import TandaTautan from "@/components/TandaTautan";
 import type { TabStudio } from "@/lib/studio-tab";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/studio");
 
@@ -153,7 +154,7 @@ export default async function StudioBeranda({ searchParams }: { searchParams: Pr
       <section className="pin-studio-halaman" id="paket">
         <h2 className="pin-studio-h3">{s("studio.paket.judul")}</h2>
         {/* C1w (Daisy Q5): after «Buang draf ini» the author lands here, told which draft went */}
-        {typeof sp.dibuang === "string" ? <BarisHasil nada="ok">{s("studio.soal.dibuang").replace("{judul}", sp.dibuang.slice(0, 200))}</BarisHasil> : null}
+        {typeof sp.dibuang === "string" ? <BarisHasil nada="ok">{isi(s("studio.soal.dibuang"), { judul: sp.dibuang.slice(0, 200) })}</BarisHasil> : null}
         {daftar ? (
           <p className="pin-meta">
             {s(`studio.bucket.${daftar}` as HleEvent)}

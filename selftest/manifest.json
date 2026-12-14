@@ -4771,7 +4771,7 @@
     {
       "id": "B5A-PIMPINAN-K01",
       "runner": "static",
-      "proves": "W3.9 (Batch 5; RV-9; X.5, J9.3), selftest/b5a.test.ts: RESTATED AT THE PROMOTION GATE (owner, 3 Nov): the class and school figures keep Terminology v1's approved words, «Peserta» (ruling 8) and «Kenaikan», in both languages, in the copy table (src/lib/hle.ts); rendered, the report pages' absence sentence (src/app/_intel.ts omissionText) carries no «(0/5)» and kalimatJumlah (src/components/bukti/KartuKetiadaan.tsx) says «Sekarang 0 murid; perlu 5.», drawn by both report pages; /pimpinan and /pimpinan/[simpul] stack their figures and absence cards in .pin-bukti-tumpuk (grid gap, a space token)."
+      "proves": "W3.9 (Batch 5; RV-9; X.5, J9.3), selftest/b5a.test.ts: RESTATED AT THE PROMOTION GATE (owner, 3 Nov): the class and school figures keep the approved words, «Murid» (AR-G rule peserta-di-halaman-pimpinan, L-23, restated by W1; Terminology v1 and ruling 8 had «Peserta») and «Kenaikan», in both languages, in the copy table (src/lib/hle.ts); rendered, the report pages' absence sentence (src/app/_intel.ts omissionText) carries no «(0/5)» and kalimatJumlah (src/components/bukti/KartuKetiadaan.tsx) says «Sekarang 0 murid; perlu 5.», drawn by both report pages; /pimpinan and /pimpinan/[simpul] stack their figures and absence cards in .pin-bukti-tumpuk (grid gap, a space token)."
     },
     {
       "id": "B5A-TAKLIMAT-K01",
@@ -8428,7 +8428,7 @@
     {
       "id": "L151-S06",
       "runner": "static",
-      "proves": "AR-79 AR-B L-151 screens, Sharon C151-2, red first, selftest/arb-l151-layar.test.ts executes isiKalimat (src/lib/pendataan-kontrak.ts) and reads the source of the intake page: a name holding $&, $`, $', $$, $1 or {tanggal} is shown exactly as stored; the flagged-name and possible-pair sentences are filled by it, never by a string .replace(\"{nama}\", ...)."
+      "proves": "AR-79 AR-B L-151 screens, Sharon C151-2, red first, selftest/arb-l151-layar.test.ts executes isi (src/lib/isi.ts, which folded isiKalimat) and reads the source of the intake page: a name holding $&, $`, $', $$, $1 or {tanggal} is shown exactly as stored; the flagged-name and possible-pair sentences are filled by it, never by a string .replace(\"{nama}\", ...)."
     },
     {
       "id": "P142-S01",
@@ -9418,6 +9418,66 @@
       "runner": "static",
       "requires": ["db"],
       "proves": "AR-D3 (migration 20270130120000, Sharon's condition a), red first, selftest/ard3-db.test.ts over a rolled-back world, the lineage key inside the calculators: two corrections in a row reach the root and the chapter is mixed; a cyclic chain ends and is withheld; plant: the depth of the walk cut"
+    },
+    {
+      "id": "W1-I01",
+      "runner": "static",
+      "proves": "AR-79 W1 G1 (Sharon's call-site review, condition 1), red first, selftest/w1-isi.test.ts executes src/lib/isi.ts, the one fill helper: a value is inserted as typed (the $ family, markup, quotes, an ampersand, a gap name inside a value), a gap that occurs twice is filled both times, a gap with no value stays, null and undefined fill as empty and never as the word, a value holding a gap name is not filled again."
+    },
+    {
+      "id": "W1-I02",
+      "runner": "static",
+      "proves": "AR-79 W1 G1, selftest/w1-isi.test.ts executes src/lib/isi.ts: isiSambung returns the sentence in parts in order, text and the given nodes, markup written in the sentence stays text, a gap with no node stays as written; adaCelah finds a gap by its name only."
+    },
+    {
+      "id": "W1-I03",
+      "runner": "static",
+      "proves": "AR-79 W1 G1, selftest/w1-isi.test.ts executes src/lib/isi.ts against plants: String.replace with a string value, sequential split and join, and the word «undefined» written for a missing value are each caught by the same cases."
+    },
+    {
+      "id": "W1-G01",
+      "runner": "static",
+      "proves": "AR-79 W1 step 8 (Sharon's call-site review, condition 8), selftest/w1-galat-kontrak.test.ts: galat-kontrak.ts converted alone and first; the banner sentence (kalimatHasil) of every code the file knows, ok and refused, with no count, 0, 1 and 25, in Indonesian and English, and once with a reference and a package problem, digest-equal per code to the digests captured from the file before the conversion (main 8598a1e5)."
+    },
+    {
+      "id": "W1-G02",
+      "runner": "static",
+      "proves": "AR-79 W1 step 8, selftest/w1-galat-kontrak.test.ts executes src/lib/galat-kontrak.ts: the digest sees one changed character in one code's sentence and only that code's; a code the contract does not know gives no code sentence."
+    },
+    {
+      "id": "W1-R01",
+      "runner": "static",
+      "proves": "AR-79 W1 G1 (Sharon's call-site review, conditions 1 and 6; P-151-1), red first on the base tree, selftest/arc-isi.test.ts reads every source file of src/ by AST: no sentence of the copy table is filled, cut or tested for a gap anywhere but src/lib/isi.ts (R1 replace with a gap, R2 split, indexOf, includes, match, RegExp with a gap, R3 a gap in a string literal, R4 replace, split or indexOf on a copy-lookup value, R5 a gap built in a template, R6 a run-time pattern, call, apply, bind, element access, an alias or a destructured replace)."
+    },
+    {
+      "id": "W1-R02",
+      "runner": "static",
+      "proves": "AR-79 W1 G1, selftest/arc-isi.test.ts executes the rules on scratch source, one plant per rule, each caught by its own rule; the helper and the table are the only allowed files; ordinary code passes."
+    },
+    {
+      "id": "W1-L01",
+      "runner": "static",
+      "proves": "AR-79 W1 G2a (Sharon's call-site review, condition 7), red first on the base tree, selftest/arc-lokal.test.ts reads every source file of src/ by AST and the type checker: every call of the copy lookup t() is given a locale, and a function whose locale parameter defaults to id is not called without it from a page or component; the check is enforced on every file except the five files that carry a finding today (the known list, owned by the units that repair those pages), which records the finding count per file (7 in all) and may only shrink: a new finding in an exempt file, and a repair, are red until the number is changed."
+    },
+    {
+      "id": "W1-L02",
+      "runner": "static",
+      "proves": "AR-79 W1 G2a, selftest/arc-lokal.test.ts executes the check on scratch source with plants: a t() with no locale and a defaulted-locale function called without it are each caught, and the calls that give the locale are not; and it executes the counted list against scratch findings: a sixth file with a finding, a sixth file added to the list, an extra finding inside an exempt file, and a repair are each caught, the exact list is not."
+    },
+    {
+      "id": "W1-X01",
+      "runner": "static",
+      "proves": "AR-79 W1 L3 (Sharon's call-site review, condition 4), selftest/w1-render.test.ts renders AkunPlatform in a child process, in Indonesian and English, with a synthetic typed name holding the dollar family and a gap: the new-credential line and its link, the already-suspended and already-closed refusals with their date, the refusal without one; the output draws the name as typed, never the word undefined, never an unfilled gap."
+    },
+    {
+      "id": "W1-X02",
+      "runner": "static",
+      "proves": "AR-79 W1 L3, selftest/w1-render.test.ts executes a render of KartuUlang, and its rendered output: the locked learner's neutral line names the typed name (the dollar family and a gap) as typed, in both languages."
+    },
+    {
+      "id": "W1-X03",
+      "runner": "static",
+      "proves": "AR-79 W1 L3, selftest/w1-render.test.ts executes a render of CariTunggu, and its rendered output: the count line with and without a typed search, in both languages: the count is drawn, never the word undefined, never an unfilled gap."
     }
   ]
 }

@@ -4,6 +4,7 @@ import { nilaiMetrik } from "@/lib/nilai-metrik";
 import { persenJujur } from "@/components/laporan/KomposisiKelas";
 import { daftarKata, JudulBagian } from "@/components/laporan/tata";
 import { kalimatSelesai, susunBarisKisi, type BarisKisi, type ElemenTopik } from "@/lib/kisi-sel";
+import { isi } from "@/lib/isi";
 
 /**
  * CONTOH LAPORAN 3-kadep (Daisy, «DESIGN DIRECTION APPROVED», 7 Nov): TOPICS × CLASSES, FOR A PATTERN OR ONE CLASS.
@@ -73,7 +74,7 @@ function IsiSel({ r, k, locale, s }: { r: BarisKisi; k: KolomKisi; locale: Local
   if (sel.jenis === "ditahan") return <span data-kisi-ditahan="">—</span>;
   const tg = typeof k.target === "number" ? k.target : null;
   const bawah = tg !== null && sel.nilai < tg;
-  const label = sel.label ? s("kisi.tes.label").replace("{huruf}", sel.label.huruf).replace("{n}", sel.label.versi ?? "—") : null;
+  const label = sel.label ? isi(s("kisi.tes.label"), { huruf: sel.label.huruf, n: sel.label.versi ?? "—" }) : null;
   const selesai = kalimatSelesai(sel.dari, sel.sampai, locale, (x) => s(x));
   const keterangan = [label, selesai].filter(Boolean).join(" · ");
   return (
@@ -120,8 +121,8 @@ export default function KisiTopik({ kolom, locale, huruf = "A" }: { kolom: reado
           {berangka > 0 && bertarget >= 2 ? (
             <p className="pin-lk-kalimat" data-lk-kalimat="">
               {pola.length > 2
-                ? s("laporan.kisi.pola_banyak").replace("{n}", format.number(pola.length, locale))
-                : pola.length > 0 ? s("laporan.kisi.pola").replace("{daftar}", daftarKata(pola, locale)) : s("laporan.kisi.tanpa_pola")}
+                ? isi(s("laporan.kisi.pola_banyak"), { n: format.number(pola.length, locale) })
+                : pola.length > 0 ? isi(s("laporan.kisi.pola"), { daftar: daftarKata(pola, locale) }) : s("laporan.kisi.tanpa_pola")}
             </p>
           ) : null}
           <p className="pin-lk-arti" data-kisi-arti={artiKunci}>{s(artiKunci)}</p>
@@ -138,9 +139,9 @@ export default function KisiTopik({ kolom, locale, huruf = "A" }: { kolom: reado
                       <th key={k.id} scope="col" data-kisi-kelas={k.id}>
                         {k.nama}
                         {punya && typeof pop?.assessed === "number" && typeof pop?.placed === "number"
-                          ? <small data-kisi-dasar="">{s("laporan.kisi.dasar").replace("{n}", format.number(pop.assessed, locale)).replace("{m}", format.number(pop.placed, locale))}</small> : null}
+                          ? <small data-kisi-dasar="">{isi(s("laporan.kisi.dasar"), { n: format.number(pop.assessed, locale), m: format.number(pop.placed, locale) })}</small> : null}
                         {punya && typeof k.target === "number"
-                          ? <small>{s("laporan.komposisi.target").replace("{p}", format.percent(k.target, locale))}</small> : null}
+                          ? <small>{isi(s("laporan.komposisi.target"), { p: format.percent(k.target, locale) })}</small> : null}
                         {/* KESETIAAN #13: a class without enough evidence says so once, here; its cells are «—» */}
                         {!punya ? <small data-kisi-belum="">{(k.topik && kalimatJumlah(k.topik, locale, "staff")) || s("laporan.kisi.belum")}</small> : null}
                       </th>
@@ -192,8 +193,8 @@ export default function KisiTopik({ kolom, locale, huruf = "A" }: { kolom: reado
                     <dd>
                       {[
                         punya && typeof pop?.assessed === "number" && typeof pop?.placed === "number"
-                          ? s("laporan.kisi.dasar").replace("{n}", format.number(pop.assessed, locale)).replace("{m}", format.number(pop.placed, locale)) : null,
-                        punya && typeof k.target === "number" ? s("laporan.komposisi.target").replace("{p}", format.percent(k.target, locale)) : null,
+                          ? isi(s("laporan.kisi.dasar"), { n: format.number(pop.assessed, locale), m: format.number(pop.placed, locale) }) : null,
+                        punya && typeof k.target === "number" ? isi(s("laporan.komposisi.target"), { p: format.percent(k.target, locale) }) : null,
                         !punya ? (k.topik && kalimatJumlah(k.topik, locale, "staff")) || s("laporan.kisi.belum") : null,
                       ].filter(Boolean).join(" · ")}
                     </dd>

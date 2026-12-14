@@ -530,7 +530,7 @@ export const d168Tests: SelfTest[] = [
       c.expect(panjang.length <= BATAS_NAMA_BERKAS && panjang.length >= BATAS_NAMA_BERKAS - 30 && !/\s$/.test(panjang) && BATAS_NAMA_BERKAS === 150, `a 200-character title gives ${panjang.length} characters`);
       c.expect(namaBerkas("Sertifikat Penguasaan · Matematika") === "Sertifikat Penguasaan · Matematika", "a clean title is changed");
       const hal = kode(readFileSync(join(repoRoot, "src/app/belajar/[tugas]/sertifikat/page.tsx"), "utf8"));
-      c.expect(/const judulBerkas = namaBerkas\(t\("sertifikat\.berkas", "learner", \{ locale: bahasaSertifikat \}\)\.replace\("\{kursus\}", course\)\);/.test(hal), "the certificate's PDF is not named through namaBerkas from the package's title");
+      c.expect(/const judulBerkas = namaBerkas\(isi\(t\("sertifikat\.berkas", "learner", \{ locale: bahasaSertifikat \}\), \{ kursus: course \}\)\);/.test(hal), "the certificate's PDF is not named through namaBerkas from the package's title");
       const aksi = kode(readFileSync(join(repoRoot, "src/components/sertifikat/AksiCetak.tsx"), "utf8"));
       c.expect(/const semula = document\.title;\s*if \(judulBerkas\) document\.title = judulBerkas;\s*window\.print\(\);\s*document\.title = semula;/.test(aksi)
         && /addEventListener\("afterprint", sesudah\)/.test(aksi), "the tab's title is not put back after a print or a cancelled print");

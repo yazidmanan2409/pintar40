@@ -12,6 +12,7 @@ import BarisHasil from "@/components/BarisHasil";
 import TombolKirim from "@/components/TombolKirim";
 import SimpanIsian from "@/components/SimpanIsian";
 import { tutupLaporanKunciAksi } from "../laporan-kunci-aksi";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/studio/tinjau");
 
@@ -90,8 +91,13 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
               <Link key={k.koreksi} href={`/studio/tinjau/kunci/${k.koreksi}`} className="pin-row" data-koreksi={k.koreksi}>
                 <span className="pin-title">{s("studio.kunci.halaman")}</span>
                 <span className="pin-rowmeta">
-                  <span>{s("studio.kunci.antrean.baris").replace("{paket}", k.paket ?? "—").replace("{lama}", k.kunci_lama.join(", "))
-                    .replace("{baru}", k.kunci_baru.join(", ")).replace("{nama}", k.nama_pengaju).replace("{waktu}", when(k.diajukan_pada, locale, zonaDari(k.sekolah)))}</span>
+                  <span>{isi(s("studio.kunci.antrean.baris"), {
+                    paket: k.paket ?? "—",
+                    lama: k.kunci_lama.join(", "),
+                    baru: k.kunci_baru.join(", "),
+                    nama: k.nama_pengaju,
+                    waktu: when(k.diajukan_pada, locale, zonaDari(k.sekolah)),
+                  })}</span>
                   {k.milik_sendiri ? <span>{s("studio.kunci.orang_kedua")}</span> : null}
                 </span>
               </Link>
@@ -114,12 +120,12 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
                 {laporanSekolah.map((l, i) => (
                   <div key={l.angkat} className="pin-row" data-laporan={l.milik ? "pemilik" : "penerima"} data-laporan-status={l.status}>
                     <span className="pin-title">
-                      {s("studio.tinjau.laporan.baris").replace("{pelapor}", l.pelapor ?? "—").replace("{sebab}", s(KUNCI_SEBAB[l.sebab]))}
+                      {isi(s("studio.tinjau.laporan.baris"), { pelapor: l.pelapor ?? "—", sebab: s(KUNCI_SEBAB[l.sebab]) })}
                     </span>
                     <span className="pin-rowmeta">
                       {/* D5B-1: the state is a label beside its line; a closed report says how it was closed */}
                       <strong>{s(KUNCI_STATUS[l.status])}{l.status === "DISMISSED" && l.kode ? ` · ${s(KUNCI_TUTUP_SEBAB[l.kode])}` : ""}</strong>
-                      {l.catatan ? <span>{s("studio.tinjau.laporan.catatan").replace("{catatan}", l.catatan)}</span> : null}
+                      {l.catatan ? <span>{isi(s("studio.tinjau.laporan.catatan"), { catatan: l.catatan })}</span> : null}
                       {l.milik && l.course ? <Link href={`/studio/paket/${l.course}`}>{s("studio.tinjau.laporan.buka")}</Link> : null}
                       {l.milik && l.item && l.status === "OPEN" && laporanSekolah.findIndex((x) => x.item === l.item && x.status === "OPEN") === i
                         ? <FormTutup item={l.item} s={s} ditolak={tutup === "gagal" && soalTutup === l.item} pemilik={me ?? ""} /> : null}
@@ -130,7 +136,9 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
                   <div key={m.item} id={`laporan-${m.item}`} className="pin-row" data-laporan-masuk={m.item}>
                     <span className="pin-title">{s("studio.kunci.laporan.judul")}</span>
                     <span className="pin-rowmeta">
-                      <span>{s(m.laporan === 1 ? "studio.kunci.laporan.jumlah.satu" : "studio.kunci.laporan.jumlah.banyak").replace("{n}", String(m.laporan))}</span>
+                      <span>{isi(s(m.laporan === 1 ? "studio.kunci.laporan.jumlah.satu" : "studio.kunci.laporan.jumlah.banyak"), {
+                        n: String(m.laporan),
+                      })}</span>
                       {SEBAB.filter((k) => (m.sebab[k] ?? 0) > 0).map((k) => <span key={k}>{s(KUNCI_SEBAB[k])}: {m.sebab[k]}</span>)}
                       <Link href={`/studio/paket/${m.course}`}>{s("studio.tinjau.laporan.buka")}</Link>
                       <FormTutup item={m.item} s={s} ditolak={tutup === "gagal" && soalTutup === m.item} pemilik={me ?? ""} />

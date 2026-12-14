@@ -30,6 +30,7 @@ import KakiPintar from "@/components/KakiPintar";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { namaBerkas } from "@/lib/nama-berkas";
 import { zonaSekolah } from "@/lib/zona-sekolah";
+import { isi, isiSambung } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/sertifikat");
 
@@ -250,14 +251,15 @@ export default async function SertifikatTugas({ params, searchParams }: {
     ? await db.rpc("hasil_koreksi_saya", { p_session: sesi }).then((x) => (x.error ? null : x.data as FaktaKoreksi | null), () => null)
     : null;
   const tigaFakta = koreksi?.dikoreksi === true && koreksi.asli && typeof koreksi.asli.benar === "number" ? [
-    s("sertifikat.fakta.terbit").replace("{b_asli}", String(koreksi.asli.benar)).replace("{t_asli}", String(koreksi.asli.total)),
-    ...(typeof koreksi.lulus === "boolean" && typeof koreksi.benar === "number" ? [s("sertifikat.fakta.dihitung_ulang")
-      .replace("{b_baru}", String(koreksi.benar)).replace("{t_baru}", String(koreksi.total))
-      .replace("{keputusan}", s(koreksi.lulus ? "sertifikat.fakta.keputusan.LULUS" : "sertifikat.fakta.keputusan.BELUM"))]
+    isi(s("sertifikat.fakta.terbit"), { b_asli: String(koreksi.asli.benar), t_asli: String(koreksi.asli.total) }),
+    ...(typeof koreksi.lulus === "boolean" && typeof koreksi.benar === "number" ? [isi(s("sertifikat.fakta.dihitung_ulang"), {
+      b_baru: String(koreksi.benar),
+      t_baru: String(koreksi.total),
+      keputusan: s(koreksi.lulus ? "sertifikat.fakta.keputusan.LULUS" : "sertifikat.fakta.keputusan.BELUM"),
+    })]
       // AR-A (Sharon a223bb3c, ruling 112): the read gives no verdict (null) once the sitting's evidence is no longer
       // OFFICIAL: the count alone, no verdict word and no reason (Daisy §16 (a)); the certificate's own state says the rest
-      : koreksi.lulus === null && typeof koreksi.benar === "number" ? [s("sertifikat.fakta.dihitung_ulang_jumlah")
-      .replace("{b_baru}", String(koreksi.benar)).replace("{t_baru}", String(koreksi.total))] : []),
+      : koreksi.lulus === null && typeof koreksi.benar === "number" ? [isi(s("sertifikat.fakta.dihitung_ulang_jumlah"), { b_baru: String(koreksi.benar), t_baru: String(koreksi.total) })] : []),
     ...(detail.status === "ISSUED" && tinjauan === "TIDAK" && koreksi.dikonfirmasi === true ? [s("sertifikat.fakta.dikonfirmasi")] : []),
   ] : [];
   // AR-A (L-106; Daisy §6): the certificate this one replaces, by its own page
@@ -274,7 +276,7 @@ export default async function SertifikatTugas({ params, searchParams }: {
   const konteks: KonteksSertifikat = "akademik";
   // DAISY-36(3): the saved PDF's name, in the certificate's language; the course, never the person
   // E-D2-1: the title the saved PDF is named by, made a name every system can hold (namaBerkas)
-  const judulBerkas = namaBerkas(t("sertifikat.berkas", "learner", { locale: bahasaSertifikat }).replace("{kursus}", course));
+  const judulBerkas = namaBerkas(isi(t("sertifikat.berkas", "learner", { locale: bahasaSertifikat }), { kursus: course }));
 
   return (
     <>
@@ -355,9 +357,9 @@ export default async function SertifikatTugas({ params, searchParams }: {
         </div>
         {digantiOlehIni ? (
           <p className="pin-meta pin-noprint" data-menggantikan={digantiOlehIni.id}>
-            {s("sertifikat.menggantikan").split("{nomor}")[0]}
-            <Link href={`/belajar/${tugas}/sertifikat?sertifikat=${digantiOlehIni.id}`}>{digantiOlehIni.certificate_number}</Link>
-            {s("sertifikat.menggantikan").split("{nomor}")[1] ?? ""}
+            {isiSambung(s("sertifikat.menggantikan"), {
+              nomor: <Link href={`/belajar/${tugas}/sertifikat?sertifikat=${digantiOlehIni.id}`}>{digantiOlehIni.certificate_number}</Link>,
+            })}
           </p>
         ) : null}
 

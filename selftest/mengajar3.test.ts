@@ -109,7 +109,7 @@ export const mengajar3Tests: SelfTest[] = [
       const iTabel = hasil.indexOf("<Koleksi");
       c.expect(iKelas > 0 && iTabel > iKelas, "the class figure does not stand above the learners' Table");
       c.expect(/<span className="pin-mv pin-num">\{format\.percent\(hasil\.kelas\.nilai, locale\)\}<\/span>/.test(hasil)
-        && /"mengajar\.cepat\.hasil\.dasar", \{ n: n\(hasil\.kelas\.dinilai\), total: n\(hasil\.kelas\.terdaftar\), benda \}/.test(hasil),
+        && /isi\(s\("mengajar\.cepat\.hasil\.dasar"\), \{ n: n\(hasil\.kelas\.dinilai\), total: n\(hasil\.kelas\.terdaftar\), benda \}/.test(hasil),
         "the class figure is not in t-stat with its base («n dari N»)");
       c.expect(/hasil\.kelas\.dinilai === 0 \? \(\s*<Kosong jenis="belum" kalimat=\{s\("mengajar\.cepat\.hasil\.belum"\)\} \/>/.test(hasil),
         "with no score the page does not say so in an Empty state");

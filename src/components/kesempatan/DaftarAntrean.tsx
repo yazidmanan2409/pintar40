@@ -7,7 +7,7 @@ import Kosong from "@/components/Kosong";
 import TombolKirim from "@/components/TombolKirim";
 import { antreanKesempatan } from "@/lib/pengerjaan";
 import { kodePengerjaanDari, kunciHasilAntrean, kunciKodePengerjaan, type TempatAntrean } from "@/lib/pengerjaan-kontrak";
-import { isi } from "@/lib/pengerjaan-tampil";
+import { isi } from "@/lib/isi";
 import { putuskanKesempatanAksi } from "@/app/konfigurasi/kesempatan/actions";
 
 /**

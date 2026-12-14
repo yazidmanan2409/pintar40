@@ -6,6 +6,7 @@
  */
 import { t, format, type HleEvent } from "./hle";
 import { tanggal } from "./tanggal";
+import { isi } from "@/lib/isi";
 
 /** Every code a signed-in caller can be answered (PR170, code in DETAIL). The scheduler's own code never reaches a screen. */
 export const KODE_PENGERJAAN_DB = [
@@ -262,7 +263,7 @@ export function kalimatDiakhiriGuru(k: Pick<PengerjaanSaya, "penutupan" | "berak
   const waktu = tanggal(k.berakhir_pada, "cap", locale, k.zona ?? null);
   if (!waktu) return null;
   const instrumen = t(`jenis.mode.${mode}` as HleEvent, "learner", { locale });
-  return t("hasil.diakhiri_guru", "learner", { locale }).replace("{instrumen}", instrumen).replace("{waktu}", waktu);
+  return isi(t("hasil.diakhiri_guru", "learner", { locale }), { instrumen, waktu });
 }
 
 /** AR-C row 4 (Sharon's Q2.1, 04:42Z): the schedule is still open, now < closes_at, decided on the server. Pure. */
@@ -278,7 +279,7 @@ export function masihTerbuka(closes: string | null | undefined, kini: number): b
  */
 export function kalimatDitutupSisa(closes: string | null | undefined, locale: "id" | "en", kini: number): string | null {
   if (!closes || !masihTerbuka(closes, kini)) return null;
-  return t("siklus.ditutup_sisa", "learner", { locale }).replace("{durasi}", format.sisa((Date.parse(closes) - kini) / 1000, locale));
+  return isi(t("siklus.ditutup_sisa", "learner", { locale }), { durasi: format.sisa((Date.parse(closes) - kini) / 1000, locale) });
 }
 
 /**
@@ -289,7 +290,7 @@ export function kalimatSisaJadwal(tenggat: string | null | undefined, kini: numb
   const t0 = tenggat ? Date.parse(tenggat) : NaN;
   // Sharon C-R3-G1 (10:46Z): never a time left once the deadline has passed (no «kurang dari 1 menit» after zero)
   if (!Number.isFinite(t0) || t0 <= kini) return null;
-  return t("pengerjaan.sisa_jadwal", "learner", { locale }).replace("{durasi}", format.sisa((t0 - kini) / 1000, locale));
+  return isi(t("pengerjaan.sisa_jadwal", "learner", { locale }), { durasi: format.sisa((t0 - kini) / 1000, locale) });
 }
 
 /**

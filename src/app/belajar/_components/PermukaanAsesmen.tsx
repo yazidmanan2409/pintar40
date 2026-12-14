@@ -20,6 +20,7 @@ import BarisLanjut from "./BarisLanjut";
 import { kiniPermintaan, pengerjaanSaya } from "@/lib/pengerjaan";
 import { arahTolakMulai } from "@/lib/pemeliharaan-kontrak";
 import { lewatTenggat } from "@/lib/pengerjaan-kontrak";
+import { isi } from "@/lib/isi";
 
 /**
  * ONE ASSESSMENT EXPERIENCE, THREE WAYS IN.
@@ -221,7 +222,7 @@ export default async function PermukaanAsesmen({
         {keadaan?.dilepas_henti ? (
           <p className="pin-mm" role="status" data-dilepas-henti="">
             {keadaan.tenggat
-              ? s("pengerjaan.dilepas_henti").replace("{durasi}", format.sisa(detikTersisa(keadaan.tenggat), locale))
+              ? isi(s("pengerjaan.dilepas_henti"), { durasi: format.sisa(detikTersisa(keadaan.tenggat), locale) })
               : s("pengerjaan.dilepas_henti_tanpa")}
           </p>
         ) : null}

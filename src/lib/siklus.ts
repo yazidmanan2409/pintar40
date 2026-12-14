@@ -21,6 +21,7 @@
 import type { CycleState } from "@/lib/assessment-engine";
 import type { AssignmentEntry, LessonEntry, Outcome } from "@/lib/assessment-engine/types";
 
+import { isi } from "@/lib/isi";
 /** The five steps of one learning cycle, in the order they happen. */
 export const LANGKAH = ["PEMETAAN", "PETA", "PELAJARAN", "PENGUASAAN", "HASIL"] as const;
 export type Langkah = (typeof LANGKAH)[number];
@@ -490,8 +491,7 @@ const perluUlangMenurutPutusan = (p: Putusan | string | null | undefined) => p !
  */
 export function kalimatKesempatan(teks: { batas: string; tanpaBatas: string }, k: { n: number | null; batas: number | null } | null | undefined, angka: (x: number) => string = String): string | null {
   if (!k || k.n === null) return null;
-  const isi = k.batas === null ? teks.tanpaBatas : teks.batas.split("{batas}").join(angka(k.batas));
-  return isi.split("{n}").join(angka(k.n));
+  return isi(k.batas === null ? teks.tanpaBatas : isi(teks.batas, { batas: angka(k.batas) }), { n: angka(k.n) });
 }
 
 /** The two lines kalimatKesempatan chooses between, in the reader's language (the page's own copy function). */

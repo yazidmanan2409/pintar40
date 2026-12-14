@@ -1,4 +1,5 @@
 import { format, t, type Locale } from "@/lib/hle";
+import { isi } from "@/lib/isi";
 
 /** The prefix tegaskan_koreksi_kunci writes before a governed correction's reason (recomputation_reason). */
 export const AWALAN_KOREKSI = "KOREKSI_KUNCI: ";
@@ -29,9 +30,11 @@ export default function CatatanHitungUlang({ baru, asli, alasan, locale = "id" }
   const sebab = dikoreksi ? mentah.slice(AWALAN_KOREKSI.length).trim() : mentah;
   return (
     <small className="pin-meta pin-hitung-ulang" data-dihitung-ulang="" data-dikoreksi={dikoreksi ? "" : undefined}>
-      {s(dikoreksi ? "mengajar.murid1.dikoreksi" : "mengajar.murid1.dihitung_ulang")
-        .replace("{baru}", format.percent(baru, locale)).replace("{asli}", format.percent(asli, locale))}
-      {sebab ? <> {s(dikoreksi ? "mengajar.murid1.dikoreksi_alasan" : "mengajar.murid1.dihitung_ulang_alasan").replace("{alasan}", sebab)}</> : null}
+      {isi(s(dikoreksi ? "mengajar.murid1.dikoreksi" : "mengajar.murid1.dihitung_ulang"), {
+        baru: format.percent(baru, locale),
+        asli: format.percent(asli, locale),
+      })}
+      {sebab ? <> {isi(s(dikoreksi ? "mengajar.murid1.dikoreksi_alasan" : "mengajar.murid1.dihitung_ulang_alasan"), { alasan: sebab })}</> : null}
     </small>
   );
 }

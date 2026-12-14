@@ -6,6 +6,7 @@ import TautanKembali from "@/components/TautanKembali";
 import BarisHasil from "@/components/BarisHasil";
 import { waktuPerangkat } from "@/lib/tanggal";
 import type { HasilCetak, PermintaanCetak } from "@/lib/akuntabilitas-kontrak";
+import { isi } from "@/lib/isi";
 
 /**
  * HOD-J09: A REPORT HAS A WAY BACK AND CAN BE PRINTED. «Kembali» returns to the page the reader came from, with its place
@@ -64,7 +65,7 @@ export default function AksiLaporan({ kembali, cetak, ke = "/", cetakSebagai, ak
   useEffect(() => {
     // any print that is not «Cetak laporan»: the browser line, with the device's time, for that print only
     const sebelum = () => {
-      if (!resmi.current && gaya.current) gaya.current.textContent = css(kaki.peramban.replace("{waktu}", waktuPerangkat(new Date(), kaki.locale)));
+      if (!resmi.current && gaya.current) gaya.current.textContent = css(isi(kaki.peramban, { waktu: waktuPerangkat(new Date(), kaki.locale) }));
     };
     window.addEventListener("beforeprint", sebelum);
     window.addEventListener("afterprint", pulihkan);
@@ -88,7 +89,7 @@ export default function AksiLaporan({ kembali, cetak, ke = "/", cetakSebagai, ak
       return;
     }
     resmi.current = true;
-    if (gaya.current) gaya.current.textContent = css(kaki.resmi.replace("{nama}", h.nama).replace("{waktu}", h.waktu).replace("{ref}", h.ref));
+    if (gaya.current) gaya.current.textContent = css(isi(kaki.resmi, { nama: h.nama, waktu: h.waktu, ref: h.ref }));
     try {
       window.print();
     } finally {

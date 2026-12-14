@@ -1,10 +1,11 @@
 import { t, type HleEvent, type Locale, type Persona } from "@/lib/hle";
 import type { KataKaki } from "@/components/laporan/AksiLaporan";
 
+import { pecahDiCelah } from "@/lib/isi";
 /** Daisy's B2-R-A1 line, split around its {pilih}: the chooser's own name is the link. */
 function bagi(kalimat: string, tautan: string): { sebelum: string; tautan: string; sesudah: string } {
-  const i = kalimat.indexOf("{pilih}");
-  return i < 0 ? { sebelum: kalimat, tautan: "", sesudah: "" } : { sebelum: kalimat.slice(0, i), tautan, sesudah: kalimat.slice(i + "{pilih}".length) };
+  const bagian = pecahDiCelah(kalimat, "pilih");
+  return bagian ? { sebelum: bagian.sebelum, tautan, sesudah: bagian.sesudah } : { sebelum: kalimat, tautan: "", sesudah: "" };
 }
 
 /** B2: the footer's words and the print's result lines, in the page's language and persona, for AksiLaporan. */

@@ -23,6 +23,7 @@ import { s, card, type Entry } from "../../_intel";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { catatan } from "@/lib/pengembangan";
 import KomposisiPengembangan from "@/components/laporan/KomposisiPengembangan";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/edukator/ringkasan");
 
@@ -135,7 +136,7 @@ export default async function RingkasanKelas({
           <h1 className="pin-h1">{kepala?.tempat ?? judul}</h1>
           {report ? (
             <p className="pin-intro">
-              {s("laporan.cakupan.kelas", untuk, locale).replace("{waktu}", tanggal(dihitung, "cap", locale, zona))}
+              {isi(s("laporan.cakupan.kelas", untuk, locale), { waktu: tanggal(dihitung, "cap", locale, zona) })}
             </p>
           ) : null}
         </div>
@@ -174,7 +175,7 @@ export default async function RingkasanKelas({
  */
 async function RingkasanPengembangan({ kelas, asal }: { kelas: string; asal: ReturnType<typeof asalLaporan> }) {
   const locale = await currentLocale();
-  const [isi, kepala, nav] = await Promise.all([
+  const [ringkasanIsi, kepala, nav] = await Promise.all([
     catatan(kelas), kepalaLaporan(kelas), navKonteks({ locale, persona: "staff", bentuk: "nav" }),
   ]);
   const judul = s("laporan.kelas.judul", "staff", locale);
@@ -192,13 +193,13 @@ async function RingkasanPengembangan({ kelas, asal }: { kelas: string; asal: Ret
           <p className="pin-intro" data-pd-arti="">{s("laporan.kelas.pd_arti", "staff", locale)}</p>
         </div>
         <AksiLaporan kembali={s(asal.nama, "staff", locale)} ke={asal.ke} cetak={s("laporan.cetak", "staff", locale)} aksi={cetakLaporan} kaki={kataKaki(locale, "staff")}
-          cetakSebagai={isi && isi.peserta.length > 0 ? { laporan: "ringkasan.pengembangan", simpul: kelas } : null} />
-        {isi === null ? (
+          cetakSebagai={ringkasanIsi && ringkasanIsi.peserta.length > 0 ? { laporan: "ringkasan.pengembangan", simpul: kelas } : null} />
+        {ringkasanIsi === null ? (
           <Kosong jenis="belum" kalimat={s("pengembangan.ditolak", "staff", locale)} />
-        ) : isi.peserta.length === 0 ? (
+        ) : ringkasanIsi.peserta.length === 0 ? (
           <Kosong jenis="belum" kalimat={s("pengembangan.kosong", "staff", locale)} />
         ) : (
-          <KomposisiPengembangan isi={isi} locale={locale} />
+          <KomposisiPengembangan isi={ringkasanIsi} locale={locale} />
         )}
       </main>
       <KakiPintar className="pin-noprint" />

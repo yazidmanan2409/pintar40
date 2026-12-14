@@ -16,6 +16,7 @@ import { tanggal } from "@/lib/tanggal";
 import { zonaSekolah } from "@/lib/zona-sekolah";
 import { supabaseServer } from "@/lib/supabase/server";
 
+import { isi } from "@/lib/isi";
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/ulang");
 
 export const dynamic = "force-dynamic";
@@ -127,9 +128,11 @@ export default async function UlangKelas({
                               const nilai = m.penguasaan === null ? "—" : format.percent(m.penguasaan, locale);
                               const pb = bahan.batas === null ? null : ajar.putusanBaris({ mode: "POST_TEST", penguasaan: m.penguasaan, batas: bahan.batas, gerbang: true, bersertifikasi: m.bersertifikasi });
                               if (!pb || bahan.batas === null) return nilai;
-                              return (pb.putusan === null ? s("mengajar.baris.angka")
-                                : s("mengajar.baris.putusan").replace("{putusan}", s(`siklus.putusan.${pb.putusan}` as HleEvent)))
-                                .replace("{nilai}", nilai).replace("{target}", format.percent(bahan.batas, locale));
+                              return isi(
+                                pb.putusan === null ? s("mengajar.baris.angka")
+                                  : isi(s("mengajar.baris.putusan"), { putusan: s(`siklus.putusan.${pb.putusan}` as HleEvent) }),
+                                { nilai, target: format.percent(bahan.batas, locale) },
+                              );
                             })()}
                         </small>
                       </span>

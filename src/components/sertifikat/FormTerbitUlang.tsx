@@ -1,5 +1,6 @@
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import TombolKirim from "@/components/TombolKirim";
+import { isi } from "@/lib/isi";
 
 /** What sertifikat_koreksi_pratinjau returns, as the panel reads it. */
 export type PratinjauGanti = {
@@ -58,10 +59,11 @@ export default function FormTerbitUlang({ locale, id, pratinjau }: { locale: Loc
               {s("sertifikat.ganti.hasil_arti")}
               {/* AR-A (L-70; Daisy §5): a reissue never recalculates, and when the result was recalculated the panel says so */}
               {pratinjau.dihitung_ulang?.keadaan ? (
-                <span className="pin-meta" data-dihitung-ulang=""> {s("sertifikat.ganti.hasil_dihitung_ulang")
-                  .replace("{asli}", pratinjau.dihitung_ulang.asli === null ? "—" : format.percent(pratinjau.dihitung_ulang.asli, locale))
-                  .replace("{baru}", pratinjau.dihitung_ulang.baru === null ? "—" : format.percent(pratinjau.dihitung_ulang.baru, locale))
-                  .replace("{keadaan}", s(`sertifikat.ganti.keadaan.${pratinjau.dihitung_ulang.keadaan}` as HleEvent))}</span>
+                <span className="pin-meta" data-dihitung-ulang=""> {isi(s("sertifikat.ganti.hasil_dihitung_ulang"), {
+                  asli: pratinjau.dihitung_ulang.asli === null ? "—" : format.percent(pratinjau.dihitung_ulang.asli, locale),
+                  baru: pratinjau.dihitung_ulang.baru === null ? "—" : format.percent(pratinjau.dihitung_ulang.baru, locale),
+                  keadaan: s(`sertifikat.ganti.keadaan.${pratinjau.dihitung_ulang.keadaan}` as HleEvent),
+                })}</span>
               ) : null}
             </td>
             <td>{s("sertifikat.ganti.sama_kata")}</td>

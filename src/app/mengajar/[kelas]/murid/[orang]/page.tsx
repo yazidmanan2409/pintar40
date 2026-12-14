@@ -12,6 +12,7 @@ import { BarisLingkup, KartuKetiadaan } from "@/components/bukti";
 import { TeksBaris } from "@/components/teks/Teks";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { adaBuktiSoal } from "@/lib/mengajar";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/murid/[orang]");
 
@@ -96,9 +97,11 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
       <dd className="pin-num">
         {pb && h.batas !== null ? (
           <span data-putusan={pb.putusan ?? "angka"}>
-            {(pb.putusan === null ? s("mengajar.baris.angka")
-              : s("mengajar.baris.putusan").replace("{putusan}", s(`siklus.putusan.${pb.putusan}` as HleEvent)))
-              .replace("{nilai}", nilai).replace("{target}", format.percent(h.batas, locale))}
+            {isi(
+              pb.putusan === null ? s("mengajar.baris.angka")
+                : isi(s("mengajar.baris.putusan"), { putusan: s(`siklus.putusan.${pb.putusan}` as HleEvent) }),
+              { nilai, target: format.percent(h.batas, locale) },
+            )}
           </span>
         ) : nilai}
         {/* owner decisions E1, D14: a recalculated sitting is explained directly under its figure, with its reason */}
@@ -180,7 +183,7 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
                   <dt>{ajar.namaInstrumen("POST_TEST", catatan.tugas.find((x) => x.id === k.tugas)?.judul ?? null, () => s("mengajar.instrumen.POST_TEST" as HleEvent))}</dt>
                   <dd data-hasil-berlaku="">
                     <span className="pin-pill pin-neutral">{s("mengajar.kesempatan.berlaku")}</span>
-                    {typeof k.berlaku.percobaanKe === "number" ? <small className="pin-meta"> {s("hasil.percobaan_ke").replace("{n}", format.number(k.berlaku.percobaanKe, locale))}</small> : null}
+                    {typeof k.berlaku.percobaanKe === "number" ? <small className="pin-meta"> {isi(s("hasil.percobaan_ke"), { n: format.number(k.berlaku.percobaanKe, locale) })}</small> : null}
                   </dd>
                   {k.berlaku.tidakDihitung ? (
                     <dd data-tidak-dihitung="">{s("mengajar.baris.tidak_dihitung")}</dd>
@@ -192,11 +195,11 @@ export default async function MuridSatu({ params }: { params: Promise<{ kelas: s
                   {k.sebelumnya.length > 0 ? (
                     <dd>
                       <details className="pin-disclosure" data-kesempatan-sebelumnya="">
-                        <summary>{s("mengajar.kesempatan.sebelumnya").replace("{n}", format.number(k.sebelumnya.length, locale))}<Ikon nama="chevron-down" kelas="pin-chevron" /></summary>
+                        <summary>{isi(s("mengajar.kesempatan.sebelumnya"), { n: format.number(k.sebelumnya.length, locale) })}<Ikon nama="chevron-down" kelas="pin-chevron" /></summary>
                         <dl className="pin-facts pin-facts-satu">
                           {k.sebelumnya.map((x) => (
                             <div key={x.sesi}>
-                              <dt>{typeof x.percobaanKe === "number" ? s("hasil.percobaan_ke").replace("{n}", format.number(x.percobaanKe, locale)) : "—"}</dt>
+                              <dt>{typeof x.percobaanKe === "number" ? isi(s("hasil.percobaan_ke"), { n: format.number(x.percobaanKe, locale) }) : "—"}</dt>
                               {x.tidakDihitung ? <dd data-tidak-dihitung="">{s("mengajar.baris.tidak_dihitung")}</dd>
                                 : x.tanpaBukti ? <dd data-tanpa-bukti="">{s("mengajar.baris.tanpa_hasil_resmi")}</dd> : barisHasil(x, false)}
                             </div>

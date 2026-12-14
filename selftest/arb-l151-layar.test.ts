@@ -8,7 +8,7 @@
  *             and «Nama ini benar» (benarkanNamaAksi -> import_benarkan_nama); a checked name says «Nama ini benar ·
  *             Pilihan ini dicatat.»; periksa_nama.sisa stands above «Ya, catat orang-orang ini», held while it or the
  *             pairs' count is above 0
- *   L151-S06  (Sharon C151-2) a name is shown exactly as stored: isiKalimat fills every placeholder in one pass with a
+ *   L151-S06  (Sharon C151-2) a name is shown exactly as stored: isi (src/lib/isi.ts, which folded isiKalimat) fills every placeholder in one pass with a
  *             function replacer, so «$&», «$`», «$'», «$$» or a «{tanggal}» inside a name stays as written; both intake
  *             sentences (the flagged name, the possible pair) are filled by it, never by .replace("{nama}", …)
  */
@@ -57,20 +57,21 @@ export const arbL151LayarTests: SelfTest[] = [
     id: "L151-S06",
     run: async ({ repoRoot }) => {
       const c = new Checks();
-      const isi = (kontrak as unknown as { isiKalimat?: (t: string, v: Record<string, string>) => string }).isiKalimat;
-      if (c.expect(typeof isi === "function", "pendataan-kontrak exports isiKalimat")) {
+      // RESTATED FOR W1: the fill is the one helper src/lib/isi.ts (isiKalimat is folded into it); the cases are unchanged
+      const { isi } = await import("../src/lib/isi");
+      if (c.expect(typeof isi === "function", "src/lib/isi.ts exports isi")) {
         const kalimat = "Baris {a}: nama «{nama}» lahir {tanggal}.";
         for (const nama of ["Citra $& Dewi", "Ab$`cd", "Ef$'gh", "Ij$$kl", "Mn {tanggal} op", "Qr $1 st"]) {
-          const hasil = isi!(kalimat, { a: "3", nama, tanggal: "1 Mei 2015" });
+          const hasil = isi(kalimat, { a: "3", nama, tanggal: "1 Mei 2015" });
           c.expect(hasil === `Baris 3: nama «${nama}» lahir 1 Mei 2015.`, `«${nama}» is shown as stored: ${hasil}`);
         }
       }
       const hal = baca(repoRoot, "src/app/pendataan/[pekerjaan]/page.tsx");
       c.expect(!/\.replace\("\{nama\}"/.test(hal), "the intake page fills no {nama} with a string replacement");
-      c.expect((hal.match(/isiKalimat\(s\("pendataan\.(?:periksa_nama|mungkin_ganda\.[a-z]+)"/g) ?? []).length >= 1
-        && /isiKalimat\(s\("pendataan\.periksa_nama"\)/.test(hal) && /isiKalimat\(\s*s\(p\.jenis === "LAHIR"/.test(hal),
-        "the flagged name's sentence and the pair's sentence are filled by isiKalimat");
-      return c.verdict("executes isiKalimat (src/lib/pendataan-kontrak.ts) and reads the intake page's source: a name with $&, $`, $', $$, $1 or {tanggal} is shown exactly as stored; both name sentences are filled by it");
+      c.expect((hal.match(/isi\(s\("pendataan\.(?:periksa_nama|mungkin_ganda\.[a-z]+)"/g) ?? []).length >= 1
+        && /isi\(s\("pendataan\.periksa_nama"\)/.test(hal) && /isi\(\s*s\(p\.jenis === "LAHIR"/.test(hal),
+        "the flagged name's sentence and the pair's sentence are filled by isi (src/lib/isi.ts)");
+      return c.verdict("executes isi (src/lib/isi.ts) and reads the intake page's source: a name with $&, $`, $', $$, $1 or {tanggal} is shown exactly as stored; both name sentences are filled by it");
     },
   },
   {

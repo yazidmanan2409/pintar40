@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { t, type Locale } from "@/lib/hle";
 import TombolKirim from "@/components/TombolKirim";
 import { cabutSertifikatAksi } from "@/app/konfigurasi/sertifikat/actions";
+import { isi } from "@/lib/isi";
 
 /**
  * W2.5 (Batch 5; CR-05): «CABUT SERTIFIKAT», as Daisy rules a consequential act that needs a reason (components/
@@ -39,7 +40,7 @@ export default function FormCabut({ locale, id, nomor }: { locale: Locale; id: s
           <p>{s("sertifikat.cabut.aman")}</p>
           <div className="pin-actions">
             <TombolKirim className="pin-btn pin-bahaya-pasti" sibuk={s("tombol.memproses")}>
-              {s("sertifikat.cabut.tombol").replace("{nomor}", nomor)}
+              {isi(s("sertifikat.cabut.tombol"), { nomor })}
             </TombolKirim>
             <button ref={batal} type="button" className="pin-btn pin-quiet"
               onClick={() => { setYakin(false); requestAnimationFrame(() => lanjut.current?.focus()); }}>
