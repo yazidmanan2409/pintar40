@@ -3799,3 +3799,10 @@ Order: AR-E's existing closure gates first.
   - **Form foundation:** src/lib/bentuk.ts, useBentuk and GarisBidang, applied to UbahJadwal. 8 src files, +127 −17, with no new words and no migration.
   - **Tests:** A1-A01 without script, with 3 plants; F1-B01..B03 with 13 plants; a keyboard walk in a real browser, in ID and EN at three widths, 6 PASS with plants red. The local static gate is clean.
   - **Not yet the final tree.** Missing: evidence for Sharon's six security conditions (no secret echoed, no-store, the exclusion class untouched, refusal text equal before and after) and the PR-28 register row. The 19:59Z S2 will not count. Second Eye is told.
+- **14 Dec 20:09Z — F1 final tree c25510eb** (ar79/f1-proofs). S2 started at 20:05Z; the local static gate shows 713 passed.
+  - Sharon's RAND-GOLD salt link has been in since 50024fcd, with the 'paper' and 'item' plants red.
+  - **Her six security conditions, built:**
+    - F1-B04: no secret field is given back; values appear only in the action result; the sign-in, activation, recovery and card forms are not on the foundation; 6 plants.
+    - F1-B05: all 36 refusal codes, in ID and EN, equal a digest taken before the change; 2 plants.
+    - The sentence builder is unified as kalimatKode.
+  - **PR-28 goes as its own docs-only PR** (ar79/f1-register 0f92a257), because CLAUDE.md keeps governance documents in docs-only PRs. It names hashtextextended, notes that PostgreSQL does not guarantee it across major versions, and records 17.6. It merges after F1.
