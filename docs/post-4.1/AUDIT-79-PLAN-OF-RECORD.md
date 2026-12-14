@@ -3724,3 +3724,7 @@ Order: AR-E's existing closure gates first.
   - 19 pages plus the j2 path (through to /verifikasi), each in ID and EN at 1280, 390 and 320 wide. 0 red anywhere, and no leaked placeholders. The plant was caught with 2 red.
   - Before against after, compared with main: 52 text blocks are identical and 8 differ. All 8 are explained: the L-23 «Murid» heading, plus random certificate numbers and tokens, plus bank question order.
   - Not walked: the L-31 walk, which belongs to S4. Evidence is at claude/audit-79-world fabb0573.
+- **14 Dec 18:20Z — Daisy: W1 WORDS PASS and SCREENS PASS.** Given on 52dfd3e3 and carried to 50db5074, where the only change is in selftest.
+  - 32 harapan keys: BEDA 32 on main, SAMA 32 on 50db5074. No other hle.ts row differs. INTERNAL_WORDS is clean.
+  - The three {jam_zona} sentences were not seen on screen. Their byte identity rests on the render test.
+  - «Mastery by topic» stays for G3b, as planned.
