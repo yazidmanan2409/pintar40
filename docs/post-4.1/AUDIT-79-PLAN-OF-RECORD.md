@@ -3720,3 +3720,7 @@ Order: AR-E's existing closure gates first.
   - ci 49344044600 success, 19/19 jobs.
   - Journeys dispatched as run 49351947217 with ref 50db5074 and no plant.
   - Awaiting: S2 on 50db5074 (Second Eye), Z-UX's walks with the carry file list, Sharon FINAL.
+- **14 Dec 18:10Z — Z-UX's W1 family walks: findings none.** Walked on 52dfd3e3; the walk carries to 50db5074 because the product code is identical and the diff is selftest/ only.
+  - 19 pages plus the j2 path (through to /verifikasi), each in ID and EN at 1280, 390 and 320 wide. 0 red anywhere, and no leaked placeholders. The plant was caught with 2 red.
+  - Before against after, compared with main: 52 text blocks are identical and 8 differ. All 8 are explained: the L-23 «Murid» heading, plus random certificate numbers and tokens, plus bank question order.
+  - Not walked: the L-31 walk, which belongs to S4. Evidence is at claude/audit-79-world fabb0573.
