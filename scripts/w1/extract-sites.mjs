@@ -77,8 +77,10 @@ function sinkOf(n, relPath) {
   return "string value, to trace";
 }
 
+const norm = (x) => x.replace(/\s+/g, " ").trim();
 const sites = [];
 const other = [];
+const isiCalls = [];
 for (const f of files) {
   const sf = parse(f);
   const rp = rel(f);
@@ -124,6 +126,7 @@ for (const f of files) {
           fills,
           declared,
           l2: declared === null ? "key not literal" : mismatch ? "MISMATCH" : "match",
+          sig: norm(recv.getText()) + " | " + links.map((l) => norm(patOf(l.arguments[0]) ?? "?") + "=" + norm(l.arguments[1]?.getText() ?? "")).sort().join(" ; "),
           person: fills.some((x) => PERSON.test(x.ph)),
           sink: sinkOf(n, rp),
         });
@@ -132,6 +135,19 @@ for (const f of files) {
     ts.forEachChild(n, visit);
   };
   visit(sf);
+  // the converted form: isi(sentence, { a: x, b: y }) of src/lib/isi.ts; its signature equals the chain's for the same fills
+  const vi = (n) => {
+    if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === "isi" && n.arguments.length === 2 && ts.isObjectLiteralExpression(n.arguments[1]) && /from "@\/lib\/isi"/.test(sf.text)) {
+      const props = n.arguments[1].properties.map((p) => {
+        if (ts.isShorthandPropertyAssignment(p)) return "{" + p.name.text + "}=" + p.name.text;
+        if (ts.isPropertyAssignment(p)) return "{" + p.name.getText().replace(/^["']|["']$/g, "") + "}=" + norm(p.initializer.getText());
+        return "?";
+      });
+      isiCalls.push({ file: rp, line: line(n.getStart()), sig: norm(n.arguments[0].getText()) + " | " + props.sort().join(" ; ") });
+    }
+    ts.forEachChild(n, vi);
+  };
+  vi(sf);
 
   if (rp !== "src/lib/hle.ts") {
     const v2 = (n) => {
@@ -174,5 +190,6 @@ const summary = {
   personTypedSites: sites.filter((s) => s.person).length,
   bySink: count(sites, (s) => s.sink),
 };
-if (outFile) fs.writeFileSync(outFile, JSON.stringify({ summary, sites, other }, null, 1) + "\n");
+summary.isiCalls = isiCalls.length;
+if (outFile) fs.writeFileSync(outFile, JSON.stringify({ summary, sites, other, isiCalls }, null, 1) + "\n");
 console.log(JSON.stringify(summary, null, 1));

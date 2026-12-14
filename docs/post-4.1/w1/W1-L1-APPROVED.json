@@ -1,0 +1,8 @@
+[
+  {
+    "file": "src/lib/galat-kontrak.ts",
+    "removed": ["kalimat | {n}=String(h.n)"],
+    "added": ["kalimat | {n}=h.n"],
+    "reason": "the helper writes a number as String(value); the explicit String() is dropped. Output equal: W1-G01 over 198 codes."
+  }
+]
