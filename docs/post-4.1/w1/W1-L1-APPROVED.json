@@ -1,8 +1,22 @@
 [
   {
     "file": "src/lib/galat-kontrak.ts",
-    "removed": ["kalimat | {n}=String(h.n)"],
-    "added": ["kalimat | {n}=h.n"],
+    "removed": [
+      "kalimat | {n}=String(h.n)"
+    ],
+    "added": [
+      "kalimat | {n}=h.n"
+    ],
     "reason": "the helper writes a number as String(value); the explicit String() is dropped. Output equal: W1-G01 over 198 codes."
+  },
+  {
+    "file": "src/lib/pemeliharaan-kontrak.ts",
+    "removed": [
+      "s(\"pemeliharaan.alasan.baris\") | {alasan}=isi"
+    ],
+    "added": [
+      "s(\"pemeliharaan.alasan.baris\") | {alasan}=teksAlasan"
+    ],
+    "reason": "the local variable named isi is renamed teksAlasan (the helper's name is free in the file); the same value."
   }
 ]
