@@ -3446,3 +3446,19 @@ Order: AR-E's existing closure gates first.
 - The consolidated plan was given to the owner privately: twelve units, merged strictly in order (P1 → W1 → F1 → H1 → K1 → M1 → S1 → S2a → S2b → S3a → S3b → S4), with eleven decisions.
 - Still open: Sharon's reviews of the P1 proposal, the verification method and the W1 call sites. No unit opens until its review is in and the owner approves.
 - No implementation is authorised.
+
+## 14 Dec — Owner approval: F/G/H plan, decisions 1–8 as corrected
+
+- Before approval, the owner reviewed the plan and asked for corrections. All were made from the source records:
+  - the exact rule for learner-answer access, its role-by-role proof, and where the heads-of-department question-frequency view already exists (E7b's per-question key report);
+  - one W1 site table of 326 sites, with the 29 wording changes kept apart;
+  - the six named randomisation checks;
+  - what the two full runs are, and that every gate is kept;
+  - the account-card handler (S4 owns it; M1 asserts the wizard's call), the 11 route decisions and the L-31 entry points and checks.
+- **Approved:** decisions 1–8 as corrected, subject to Sharon's three outstanding reviews (P1 proposal, verification method, W1 call sites). Decisions 9–11 stay deferred.
+- **Carried into Sharon's review:**
+  - Answer-by-position mapping: a named assertion, with a planted fault that maps the position through the unshuffled order and must turn the test red.
+  - Seed secrecy: a named assertion that no learner or staff role can read the seed, by table or function, with a planted fault.
+  - Second Eye adds both to the proofs plan.
+- **Order:** P1 → W1 → F1 → H1 → K1 → M1 → S1 → S2a → S2b → S3a → S3b → S4. No unit opens before Sharon's review for that unit. Production remains the owner's.
+- **Knowledge base:** Pete continues independently. The operating procedures stay marked as proposals until verified and authorised.
