@@ -3570,3 +3570,9 @@ Order: AR-E's existing closure gates first.
   - both policy texts changed, and equal to each other apart from the table name;
   - grants md5 unchanged; registry 348 unchanged; rolconfig unchanged.
 - **Open items Second Eye names in the PR body:** four application-facility ids were not measured for non-owner reads, only read statically; the clone relation-ACL difference was not re-verified on this tree.
+- **14 Dec 12:03Z — W1 count reconciled (Second Eye, ar79/fgh-prep 8a03f904):**
+  - The 301 matching lines resolve to **275 fill sites**, plus 25 other placeholder uses: 300 rows, 53 by hand and 222 by codemod.
+  - One chain the extractor had missed (CetakKeadaan.tsx:38-42) is now row W1-S275. No matching line is left without a row.
+  - The plan's «326» added lines to uses. Decision 4's figure is corrected to 275 + 25; scope is unchanged.
+  - Also pushed: the pg_cron-through-a-function-body note (S0 searches function bodies to a fixpoint), and W1-SINKS.md (Sharon's condition 1: 108 sites need an injection test; galat-kontrak.ts has one fill site).
+  - Open for W1 step 0: Sharon's «46 hand sites» against the table's 53.
