@@ -42,3 +42,24 @@ The other eight rows of the finding table close in their own pass (S1: L-84, L-1
 
 ## Gates
 Local static gate on the final tree: 711 passed, 8 failed (the eight environment failures that fail identically on clean main), 0 contract problems. A1-A01 green on the final markup. The one S2 preflight is running on `6cf6d993`; its conclusion is quoted from its last line when it ends.
+
+## The L-76/L-78 single-line class, untouched (F1-B04 holds it)
+By the inventory's rule (a file with a form on a sign-in, activation, recovery or card path) the class is these 12 files on the final tree; none imports the foundation, none is in the diff:
+
+- `src/app/aktivasi/orang/page.tsx`
+- `src/app/masuk/buka-kembali/page.tsx`
+- `src/app/masuk/page.tsx`
+- `src/components/aktifkan/Langkah.tsx`
+- `src/components/aktifkan/LupaPassword.tsx`
+- `src/components/aktifkan/MintaKode.tsx`
+- `src/components/aktifkan/PinBaru.tsx`
+- `src/components/aktifkan/WizardAktivasi.tsx`
+- `src/components/aktivasi/FormKoreksiEmail.tsx`
+- `src/components/aktivasi/KartuJadiEmail.tsx`
+- `src/components/keamanan/PemulihanPin.tsx`
+- `src/components/masuk/LayarMasuk.tsx`
+
+Bob's count is thirteen; the regex finds twelve files with a form, so one of his thirteen carries no form of its own (or sits outside the paths named). F1-B04 requires at least eight and checks every one it finds.
+
+## Added after Sharon's six conditions (c25510eb, 58412273)
+F1-B04 (secrets, echo, class), F1-B05 (36 refusal codes' sentences), and A1-A01 now also holds that the refused response is not cacheable (no-store/private) and sets no cookie with the typed reason.
