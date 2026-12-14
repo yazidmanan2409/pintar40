@@ -19,6 +19,7 @@ import {
   CARA_MASUK, JENIS_AKUNTABILITAS, UKURAN_AKUNTABILITAS, ditolakMembaca, kunciCara, kunciHasil, kunciJenis, rujukanCetakDari,
   type BarisAkuntabilitas, type JenisAkuntabilitas,
 } from "@/lib/akuntabilitas-kontrak";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/konfigurasi/catatan-masuk");
 export const dynamic = "force-dynamic";
@@ -129,7 +130,10 @@ export default async function CatatanMasuk({ searchParams }: { searchParams: Pro
         {/* Daisy (B2 visit): the banner is a grid (icon, content); the sentence and the link are one child, in the content column */}
         {tidakLengkap ? (
           <p className="pin-banner pin-attention" role="status" data-akuntabilitas-tidak-lengkap={tidakLengkap.n}>
-            <span>{s("akuntabilitas.tidak_lengkap").replace("{n}", format.number(tidakLengkap.n, locale)).replace("{waktu}", tanggal(tidakLengkap.terakhir, "cap", locale))}{" "}
+            <span>{isi(s("akuntabilitas.tidak_lengkap"), {
+              n: format.number(tidakLengkap.n, locale),
+              waktu: tanggal(tidakLengkap.terakhir, "cap", locale),
+            })}{" "}
             <Link href="/konfigurasi?periksa=skema">{s("akuntabilitas.tidak_lengkap.tautan")}</Link></span>
           </p>
         ) : null}
@@ -172,10 +176,10 @@ export default async function CatatanMasuk({ searchParams }: { searchParams: Pro
         ) : baris.length === 0 && hal === 1 ? (
           rujukan
             // B1-R5: the filter's own «Hapus saringan» is the one way back; the empty state adds none
-            ? <Kosong jenis="tidak_cocok" kalimat={s("akuntabilitas.rujukan_hilang").replace("{tanggal}", sejakKata)} />
+            ? <Kosong jenis="tidak_cocok" kalimat={isi(s("akuntabilitas.rujukan_hilang"), { tanggal: sejakKata })} />
             : tersaring
               ? <Kosong jenis="tidak_cocok" kalimat={s("akuntabilitas.tidak_cocok")} />
-              : <Kosong jenis="belum" kalimat={s("akuntabilitas.kosong").replace("{tanggal}", sejakKata)} />
+              : <Kosong jenis="belum" kalimat={isi(s("akuntabilitas.kosong"), { tanggal: sejakKata })} />
         ) : (
           <div className="pin-koleksi pin-akuntabilitas">
             <div className="pin-tabel-bingkai" id="catatan" role="region" tabIndex={0} aria-label={s("akuntabilitas.judul")}>
@@ -198,7 +202,7 @@ export default async function CatatanMasuk({ searchParams }: { searchParams: Pro
                       <td data-label={s("akuntabilitas.kolom.orang")} data-akuntabilitas-orang="">{siapa(b)}
                         {platformIni ? <><br /><span className="pin-meta" data-akuntabilitas-sekolah="">{sekolahBaris(b)}</span></> : null}</td>
                       <td data-label={s("akuntabilitas.kolom.apa")}>{kataJenis(b)}{b.print_ref
-                        ? <span className="pin-meta pin-num" data-rujukan-cetak={b.print_ref}> · {s("akuntabilitas.rujukan").replace("{ref}", b.print_ref)}</span> : null}</td>
+                        ? <span className="pin-meta pin-num" data-rujukan-cetak={b.print_ref}> · {isi(s("akuntabilitas.rujukan"), { ref: b.print_ref })}</span> : null}</td>
                       <td data-label={s("akuntabilitas.kolom.cara")}>{kataCara(b)}</td>
                       <td data-label={s("akuntabilitas.kolom.hasil")} data-akuntabilitas-hasil={b.outcome}>{b.kind === "SIGN_IN_FAILED" ? kataHasil(b) : s("akuntabilitas.hasil.ok")}</td>
                       {kolomAsal ? <td data-label={s("akuntabilitas.kolom.asal")} className="pin-num">{b.network_origin ?? ""}</td> : null}
