@@ -1,0 +1,7411 @@
+{
+ "summary": {
+  "root": "w1",
+  "tableKeys": 4339,
+  "sites": 274,
+  "siteFiles": 70,
+  "matchingLines": 301,
+  "matchingLinesWithoutASite": [],
+  "otherUses": 23,
+  "otherUseFiles": 15,
+  "byKind": {
+   "literal": 228,
+   "call-dynamic-key": 33,
+   "variable": 9,
+   "other-expression": 4
+  },
+  "l2": {
+   "match": 222,
+   "key not literal": 46,
+   "MISMATCH": 6
+  },
+  "personTypedSites": 76,
+  "bySink": {
+   "JSX text": 167,
+   "string value, to trace": 96,
+   "attribute (JSX)": 10,
+   "plain text (email, print, PDF or file): by file path": 1
+  }
+ },
+ "sites": [
+  {
+   "file": "src/app/belajar/[tugas]/hasil/page.tsx",
+   "line": 171,
+   "lines": [
+    171
+   ],
+   "kind": "literal",
+   "key": "hasil.ulang_berjalan",
+   "sentence": "s(\"hasil.ulang_berjalan\")",
+   "fills": [
+    {
+     "ph": "m",
+     "value": "format.number(state.post_percobaan_ke, locale)",
+     "line": 171
+    },
+    {
+     "ph": "n",
+     "value": "format.number(outcome.percobaan_ke, locale)",
+     "line": 171
+    }
+   ],
+   "declared": [
+    "m",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S001"
+  },
+  {
+   "file": "src/app/belajar/[tugas]/hasil/page.tsx",
+   "line": 198,
+   "lines": [
+    198
+   ],
+   "kind": "literal",
+   "key": "hasil.dikoreksi.asli",
+   "sentence": "s(\"hasil.dikoreksi.asli\")",
+   "fills": [
+    {
+     "ph": "asli",
+     "value": "format.percent(outcome.koreksi.penguasaan_asli, locale)",
+     "line": 198
+    }
+   ],
+   "declared": [
+    "asli"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S002"
+  },
+  {
+   "file": "src/app/belajar/[tugas]/hasil/page.tsx",
+   "line": 272,
+   "lines": [
+    272
+   ],
+   "kind": "literal",
+   "key": "hasil.review.kunci_terkini",
+   "sentence": "s(\"hasil.review.kunci_terkini\")",
+   "fills": [
+    {
+     "ph": "benar",
+     "value": "format.number(hitungan.benar, locale)",
+     "line": 272
+    },
+    {
+     "ph": "total",
+     "value": "format.number(hitungan.total, locale)",
+     "line": 272
+    }
+   ],
+   "declared": [
+    "benar",
+    "total"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S003"
+  },
+  {
+   "file": "src/app/belajar/[tugas]/page.tsx",
+   "line": 60,
+   "lines": [
+    60
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(baris as HleEvent)",
+   "fills": [
+    {
+     "ph": "instrumen",
+     "value": "s(\"jenis.mode.POST_TEST\")",
+     "line": 60
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S004"
+  },
+  {
+   "file": "src/app/belajar/[tugas]/sertifikat/page.tsx",
+   "line": 253,
+   "lines": [
+    253
+   ],
+   "kind": "literal",
+   "key": "sertifikat.fakta.terbit",
+   "sentence": "s(\"sertifikat.fakta.terbit\")",
+   "fills": [
+    {
+     "ph": "b_asli",
+     "value": "String(koreksi.asli.benar)",
+     "line": 253
+    },
+    {
+     "ph": "t_asli",
+     "value": "String(koreksi.asli.total)",
+     "line": 253
+    }
+   ],
+   "declared": [
+    "b_asli",
+    "t_asli"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S005"
+  },
+  {
+   "file": "src/app/belajar/[tugas]/sertifikat/page.tsx",
+   "line": 255,
+   "lines": [
+    255,
+    256
+   ],
+   "kind": "literal",
+   "key": "sertifikat.fakta.dihitung_ulang",
+   "sentence": "s(\"sertifikat.fakta.dihitung_ulang\")",
+   "fills": [
+    {
+     "ph": "b_baru",
+     "value": "String(koreksi.benar)",
+     "line": 255
+    },
+    {
+     "ph": "t_baru",
+     "value": "String(koreksi.total)",
+     "line": 255
+    },
+    {
+     "ph": "keputusan",
+     "value": "s(koreksi.lulus ? \"sertifikat.fakta.keputusan.LULUS\" : \"sertifikat.fakta.keputusan.BELUM\")",
+     "line": 256
+    }
+   ],
+   "declared": [
+    "b_baru",
+    "keputusan",
+    "t_baru"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S006"
+  },
+  {
+   "file": "src/app/belajar/[tugas]/sertifikat/page.tsx",
+   "line": 260,
+   "lines": [
+    260
+   ],
+   "kind": "literal",
+   "key": "sertifikat.fakta.dihitung_ulang_jumlah",
+   "sentence": "s(\"sertifikat.fakta.dihitung_ulang_jumlah\")",
+   "fills": [
+    {
+     "ph": "b_baru",
+     "value": "String(koreksi.benar)",
+     "line": 260
+    },
+    {
+     "ph": "t_baru",
+     "value": "String(koreksi.total)",
+     "line": 260
+    }
+   ],
+   "declared": [
+    "b_baru",
+    "t_baru"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S007"
+  },
+  {
+   "file": "src/app/belajar/[tugas]/sertifikat/page.tsx",
+   "line": 277,
+   "lines": [
+    277
+   ],
+   "kind": "literal",
+   "key": "sertifikat.berkas",
+   "sentence": "t(\"sertifikat.berkas\", \"learner\", { locale: bahasaSertifikat })",
+   "fills": [
+    {
+     "ph": "kursus",
+     "value": "course",
+     "line": 277
+    }
+   ],
+   "declared": [
+    "kursus"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S008"
+  },
+  {
+   "file": "src/app/belajar/_components/ItemPlayer.tsx",
+   "line": 675,
+   "lines": [
+    675
+   ],
+   "kind": "literal",
+   "key": "pengerjaan.pulih.belum_tersimpan",
+   "sentence": "kata(\"pengerjaan.pulih.belum_tersimpan\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(pending, props.locale)",
+     "line": 675
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S009"
+  },
+  {
+   "file": "src/app/belajar/_components/ItemPlayer.tsx",
+   "line": 886,
+   "lines": [
+    886
+   ],
+   "kind": "literal",
+   "key": "sync.waktu_ditambah",
+   "sentence": "kata(\"sync.waktu_ditambah\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(tambahan, props.locale)",
+     "line": 886
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S010"
+  },
+  {
+   "file": "src/app/belajar/_components/LanjutkanDiSini.tsx",
+   "line": 109,
+   "lines": [
+    109
+   ],
+   "kind": "literal",
+   "key": "pengerjaan.pulih.perlu_izin_isi",
+   "sentence": "kata(\"pengerjaan.pulih.perlu_izin_isi\")",
+   "fills": [
+    {
+     "ph": "judul",
+     "value": "judul",
+     "line": 109
+    }
+   ],
+   "declared": [
+    "judul"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S011"
+  },
+  {
+   "file": "src/app/belajar/_components/LanjutkanDiSini.tsx",
+   "line": 114,
+   "lines": [
+    114
+   ],
+   "kind": "literal",
+   "key": "pengerjaan.pulih.diperiksa",
+   "sentence": "kata(\"pengerjaan.pulih.diperiksa\")",
+   "fills": [
+    {
+     "ph": "jam",
+     "value": "diperiksa",
+     "line": 114
+    }
+   ],
+   "declared": [
+    "jam"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S012"
+  },
+  {
+   "file": "src/app/belajar/_components/PermukaanAsesmen.tsx",
+   "line": 224,
+   "lines": [
+    224
+   ],
+   "kind": "literal",
+   "key": "pengerjaan.dilepas_henti",
+   "sentence": "s(\"pengerjaan.dilepas_henti\")",
+   "fills": [
+    {
+     "ph": "durasi",
+     "value": "format.sisa(detikTersisa(keadaan.tenggat), locale)",
+     "line": 224
+    }
+   ],
+   "declared": [
+    "durasi"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S013"
+  },
+  {
+   "file": "src/app/belajar/hasil/page.tsx",
+   "line": 48,
+   "lines": [
+    48
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.cakupan",
+   "sentence": "s(\"hasilbelajar.cakupan\")",
+   "fills": [
+    {
+     "ph": "waktu",
+     "value": "tanggal(new Date(), \"cap\", locale)",
+     "line": 48
+    }
+   ],
+   "declared": [
+    "waktu"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S014"
+  },
+  {
+   "file": "src/app/belajar/page.tsx",
+   "line": 248,
+   "lines": [
+    248
+   ],
+   "kind": "literal",
+   "key": "sync.lanjut_sisa",
+   "sentence": "s(\"sync.lanjut_sisa\")",
+   "fills": [
+    {
+     "ph": "durasi",
+     "value": "format.sisa(cat.sisaMenit * 60, locale)",
+     "line": 248
+    }
+   ],
+   "declared": [
+    "durasi"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S015"
+  },
+  {
+   "file": "src/app/belajar/page.tsx",
+   "line": 291,
+   "lines": [
+    291
+   ],
+   "kind": "literal",
+   "key": "siklus.kartu.sekali_lagi",
+   "sentence": "s(\"siklus.kartu.sekali_lagi\")",
+   "fills": [
+    {
+     "ph": "instrumen",
+     "value": "s(`jenis.mode.${cat.instrumen}` as HleEvent)",
+     "line": 291
+    }
+   ],
+   "declared": [
+    "instrumen"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S016"
+  },
+  {
+   "file": "src/app/belajar/page.tsx",
+   "line": 482,
+   "lines": [
+    482
+   ],
+   "kind": "literal",
+   "key": "sync.lanjut_sisa",
+   "sentence": "s(\"sync.lanjut_sisa\")",
+   "fills": [
+    {
+     "ph": "durasi",
+     "value": "format.sisa(detikTersisa(a.tenggat), locale)",
+     "line": 482
+    }
+   ],
+   "declared": [
+    "durasi"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S017"
+  },
+  {
+   "file": "src/app/dekan/ringkasan/page.tsx",
+   "line": 111,
+   "lines": [
+    111
+   ],
+   "kind": "literal",
+   "key": "laporan.cakupan.sekolah",
+   "sentence": "s(\"laporan.cakupan.sekolah\", \"staff\", locale)",
+   "fills": [
+    {
+     "ph": "waktu",
+     "value": "tanggal(dihitung, \"cap\", locale, zona)",
+     "line": 111
+    }
+   ],
+   "declared": [
+    "waktu"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S018"
+  },
+  {
+   "file": "src/app/edukator/ringkasan/page.tsx",
+   "line": 138,
+   "lines": [
+    138
+   ],
+   "kind": "literal",
+   "key": "laporan.cakupan.kelas",
+   "sentence": "s(\"laporan.cakupan.kelas\", untuk, locale)",
+   "fills": [
+    {
+     "ph": "waktu",
+     "value": "tanggal(dihitung, \"cap\", locale, zona)",
+     "line": 138
+    }
+   ],
+   "declared": [
+    "waktu"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S019"
+  },
+  {
+   "file": "src/app/konfigurasi/catatan-masuk/page.tsx",
+   "line": 132,
+   "lines": [
+    132
+   ],
+   "kind": "literal",
+   "key": "akuntabilitas.tidak_lengkap",
+   "sentence": "s(\"akuntabilitas.tidak_lengkap\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(tidakLengkap.n, locale)",
+     "line": 132
+    },
+    {
+     "ph": "waktu",
+     "value": "tanggal(tidakLengkap.terakhir, \"cap\", locale)",
+     "line": 132
+    }
+   ],
+   "declared": [
+    "n",
+    "waktu"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S020"
+  },
+  {
+   "file": "src/app/konfigurasi/catatan-masuk/page.tsx",
+   "line": 175,
+   "lines": [
+    175
+   ],
+   "kind": "literal",
+   "key": "akuntabilitas.rujukan_hilang",
+   "sentence": "s(\"akuntabilitas.rujukan_hilang\")",
+   "fills": [
+    {
+     "ph": "tanggal",
+     "value": "sejakKata",
+     "line": 175
+    }
+   ],
+   "declared": [
+    "tanggal"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "attribute (JSX)",
+   "id": "W1-S021"
+  },
+  {
+   "file": "src/app/konfigurasi/catatan-masuk/page.tsx",
+   "line": 178,
+   "lines": [
+    178
+   ],
+   "kind": "literal",
+   "key": "akuntabilitas.kosong",
+   "sentence": "s(\"akuntabilitas.kosong\")",
+   "fills": [
+    {
+     "ph": "tanggal",
+     "value": "sejakKata",
+     "line": 178
+    }
+   ],
+   "declared": [
+    "tanggal"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "attribute (JSX)",
+   "id": "W1-S022"
+  },
+  {
+   "file": "src/app/konfigurasi/catatan-masuk/page.tsx",
+   "line": 201,
+   "lines": [
+    201
+   ],
+   "kind": "literal",
+   "key": "akuntabilitas.rujukan",
+   "sentence": "s(\"akuntabilitas.rujukan\")",
+   "fills": [
+    {
+     "ph": "ref",
+     "value": "b.print_ref",
+     "line": 201
+    }
+   ],
+   "declared": [
+    "ref"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S023"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 165,
+   "lines": [
+    165
+   ],
+   "kind": "variable",
+   "key": null,
+   "sentence": "v",
+   "fills": [
+    {
+     "ph": "jam",
+     "value": "isiPm.jam",
+     "line": 165
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S024"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 690,
+   "lines": [
+    690
+   ],
+   "kind": "literal",
+   "key": "config.koreksi_kunci.pemberitahuan",
+   "sentence": "t(\"config.koreksi_kunci.pemberitahuan\", \"staff\", { locale })",
+   "fills": [
+    {
+     "ph": "a",
+     "value": "format.number(n.jumlah_sesi, locale)",
+     "line": 690
+    },
+    {
+     "ph": "c",
+     "value": "format.number(n.tinjauan_menunggu, locale)",
+     "line": 690
+    }
+   ],
+   "declared": [
+    "a",
+    "c",
+    "paket",
+    "tanggal"
+   ],
+   "l2": "MISMATCH",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S025"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 692,
+   "lines": [
+    692
+   ],
+   "kind": "other-expression",
+   "key": null,
+   "sentence": "(n.jumlah_sesi > 0 || n.tinjauan_menunggu > 0\n          ? t(\"config.koreksi_kunci.pemberitahuan\", \"s",
+   "fills": [
+    {
+     "ph": "paket",
+     "value": "n.paket ?? \"—\"",
+     "line": 692
+    },
+    {
+     "ph": "tanggal",
+     "value": "tanggal(n.pada, \"baca\", locale, zonaPemberitahuan)",
+     "line": 692
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S026"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 694,
+   "lines": [
+    694
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "t(n.jumlah_dilewati === 1 ? \"config.koreksi_kunci.pemberitahuan.kelas_tetap.satu\" : \"config.koreksi_",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "n.kelas_dilewati.join(\", \")",
+     "line": 694
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S027"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 822,
+   "lines": [
+    822,
+    823
+   ],
+   "kind": "literal",
+   "key": "audit.kenaikan.judul",
+   "sentence": "s(\"audit.kenaikan.judul\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "namaNode.get(String(r.target_id)) ?? TANPA_NAMA",
+     "line": 822
+    },
+    {
+     "ph": "dari",
+     "value": "tahunPendek(namaTahun.get(y.dari ?? \"\") ?? \"\") || TANPA_NAMA",
+     "line": 823
+    },
+    {
+     "ph": "ke",
+     "value": "tahunPendek(namaTahun.get(y.ke ?? \"\") ?? \"\") || TANPA_NAMA",
+     "line": 823
+    }
+   ],
+   "declared": [
+    "dari",
+    "ke",
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S028"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1008,
+   "lines": [
+    1008
+   ],
+   "kind": "literal",
+   "key": "config.persiapan.murid.tanpa_kelas",
+   "sentence": "sl(\"config.persiapan.murid.tanpa_kelas\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(l.tanpaKelas)",
+     "line": 1008
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S029"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1023,
+   "lines": [
+    1023
+   ],
+   "kind": "literal",
+   "key": "config.persiapan.staf_tanpa_peran",
+   "sentence": "sl(\"config.persiapan.staf_tanpa_peran\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(nStafTanpaPeran)",
+     "line": 1023
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S030"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1453,
+   "lines": [
+    1453
+   ],
+   "kind": "literal",
+   "key": "config.pemeliharaan.mulai",
+   "sentence": "sl(\"config.pemeliharaan.mulai\")",
+   "fills": [
+    {
+     "ph": "zona",
+     "value": "kataZona(zonaPm)",
+     "line": 1453
+    }
+   ],
+   "declared": [
+    "zona"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S031"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1457,
+   "lines": [
+    1457
+   ],
+   "kind": "literal",
+   "key": "config.pemeliharaan.selesai",
+   "sentence": "sl(\"config.pemeliharaan.selesai\")",
+   "fills": [
+    {
+     "ph": "zona",
+     "value": "kataZona(zonaPm)",
+     "line": 1457
+    }
+   ],
+   "declared": [
+    "zona"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S032"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1535,
+   "lines": [
+    1535,
+    1536,
+    1537
+   ],
+   "kind": "literal",
+   "key": "config.pemeliharaan.darurat.baris",
+   "sentence": "sl(\"config.pemeliharaan.darurat.baris\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "(w.kelas ?? []).join(\", \")",
+     "line": 1535
+    },
+    {
+     "ph": "jam",
+     "value": "jam(w.sejak ?? w.mulai, zonaJendela(w.platform))",
+     "line": 1536
+    },
+    {
+     "ph": "zona",
+     "value": "kataZona(zonaJendela(w.platform))",
+     "line": 1536
+    },
+    {
+     "ph": "nama",
+     "value": "w.oleh ?? TANPA_NAMA",
+     "line": 1537
+    }
+   ],
+   "declared": [
+    "jam",
+    "kelas",
+    "nama",
+    "zona"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S033"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1545,
+   "lines": [
+    1545
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.tempat.kelas",
+   "sentence": "sl(\"pemeliharaan.tempat.kelas\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "w.kelas.join(\", \")",
+     "line": 1545
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S034"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1554,
+   "lines": [
+    1554
+   ],
+   "kind": "literal",
+   "key": "config.pemeliharaan.dijadwalkan_oleh",
+   "sentence": "sl(\"config.pemeliharaan.dijadwalkan_oleh\")",
+   "fills": [
+    {
+     "ph": "nama",
+     "value": "w.oleh",
+     "line": 1554
+    }
+   ],
+   "declared": [
+    "nama"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S035"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1558,
+   "lines": [
+    1558
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.alasan.baris",
+   "sentence": "sl(\"pemeliharaan.alasan.baris\")",
+   "fills": [
+    {
+     "ph": "alasan",
+     "value": "kataAlasan(w)",
+     "line": 1558
+    }
+   ],
+   "declared": [
+    "alasan"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S036"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1579,
+   "lines": [
+    1579
+   ],
+   "kind": "literal",
+   "key": "config.pemeliharaan.darurat.akhiri_tanya",
+   "sentence": "sl(\"config.pemeliharaan.darurat.akhiri_tanya\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "(w.kelas ?? []).join(\", \")",
+     "line": 1579
+    },
+    {
+     "ph": "m",
+     "value": "String(w.ditahan ?? 0)",
+     "line": 1579
+    }
+   ],
+   "declared": [
+    "kelas",
+    "m"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "attribute (JSX)",
+   "id": "W1-S037"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1581,
+   "lines": [
+    1581
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "sl(kunciAkhiriTanya(w))",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "(w.kelas ?? []).join(\", \")",
+     "line": 1581
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": true,
+   "sink": "attribute (JSX)",
+   "id": "W1-S038"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1612,
+   "lines": [
+    1612
+   ],
+   "kind": "literal",
+   "key": "config.pemeliharaan.perpanjang.sekarang",
+   "sentence": "sl(\"config.pemeliharaan.perpanjang.sekarang\")",
+   "fills": [
+    {
+     "ph": "jam",
+     "value": "jamPm(barisPm.ends_at, zonaBarisPm)",
+     "line": 1612
+    }
+   ],
+   "declared": [
+    "jam",
+    "zona"
+   ],
+   "l2": "MISMATCH",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S039"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1619,
+   "lines": [
+    1619
+   ],
+   "kind": "literal",
+   "key": "config.pemeliharaan.perpanjang.selesai_baru",
+   "sentence": "sl(\"config.pemeliharaan.perpanjang.selesai_baru\")",
+   "fills": [
+    {
+     "ph": "zona",
+     "value": "kataZona(zonaBarisPm)",
+     "line": 1619
+    }
+   ],
+   "declared": [
+    "zona"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S040"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1730,
+   "lines": [
+    1730
+   ],
+   "kind": "literal",
+   "key": "config.pemeliharaan.pengumuman.terbit",
+   "sentence": "sl(\"config.pemeliharaan.pengumuman.terbit\")",
+   "fills": [
+    {
+     "ph": "zona",
+     "value": "kataZona(zonaPm)",
+     "line": 1730
+    }
+   ],
+   "declared": [
+    "zona"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S041"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1734,
+   "lines": [
+    1734
+   ],
+   "kind": "literal",
+   "key": "config.pemeliharaan.pengumuman.sampai",
+   "sentence": "sl(\"config.pemeliharaan.pengumuman.sampai\")",
+   "fills": [
+    {
+     "ph": "zona",
+     "value": "kataZona(zonaPm)",
+     "line": 1734
+    }
+   ],
+   "declared": [
+    "zona"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S042"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 1776,
+   "lines": [
+    1776,
+    1777
+   ],
+   "kind": "literal",
+   "key": "config.pemeliharaan.darurat.dampak",
+   "sentence": "sl(\"config.pemeliharaan.darurat.dampak\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "namaKelasHk || TANPA_NAMA",
+     "line": 1776
+    },
+    {
+     "ph": "sekolah",
+     "value": "namaSekolahHk",
+     "line": 1776
+    },
+    {
+     "ph": "n",
+     "value": "String(dampak.orang)",
+     "line": 1777
+    },
+    {
+     "ph": "m",
+     "value": "String(dampak.asesmen)",
+     "line": 1777
+    }
+   ],
+   "declared": [
+    "kelas",
+    "m",
+    "n",
+    "sekolah"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S043"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 2124,
+   "lines": [
+    2124
+   ],
+   "kind": "literal",
+   "key": "peran.berakhir.jumlah",
+   "sentence": "sl(\"peran.berakhir.jumlah\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(berakhir.length)",
+     "line": 2124
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S044"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 2158,
+   "lines": [
+    2158
+   ],
+   "kind": "literal",
+   "key": "peran.perpanjang.sampai_arti",
+   "sentence": "sl(\"peran.perpanjang.sampai_arti\")",
+   "fills": [
+    {
+     "ph": "tanggal",
+     "value": "when(diperpanjang.valid_until, \"baca\", zonaBaris(diperpanjang.institution_id))",
+     "line": 2158
+    }
+   ],
+   "declared": [
+    "tanggal"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S045"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 2369,
+   "lines": [
+    2369
+   ],
+   "kind": "literal",
+   "key": "audit.berlaku",
+   "sentence": "s(\"audit.berlaku\")",
+   "fills": [
+    {
+     "ph": "tanggal",
+     "value": "when(a.berlaku, \"baca\", zonaBaris(r.institution_id))",
+     "line": 2369
+    }
+   ],
+   "declared": [
+    "tanggal"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S046"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 2373,
+   "lines": [
+    2373
+   ],
+   "kind": "literal",
+   "key": "audit.kenaikan.bagian",
+   "sentence": "s(\"audit.kenaikan.bagian\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "namaNode.get(k)!",
+     "line": 2373
+    },
+    {
+     "ph": "tanggal",
+     "value": "when(r.at as string, \"baca\", zonaBaris(r.institution_id))",
+     "line": 2373
+    }
+   ],
+   "declared": [
+    "kelas",
+    "tanggal"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S047"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 2383,
+   "lines": [
+    2383
+   ],
+   "kind": "literal",
+   "key": "audit.kenaikan.naik",
+   "sentence": "s(\"audit.kenaikan.naik\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "tujuan",
+     "line": 2383
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S048"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 2384,
+   "lines": [
+    2384
+   ],
+   "kind": "literal",
+   "key": "audit.kenaikan.tinggal",
+   "sentence": "s(\"audit.kenaikan.tinggal\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "tujuan",
+     "line": 2384
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S049"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 2391,
+   "lines": [
+    2391
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(`audit.kenaikan.n.${k.toLowerCase()}` as HleEvent)",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(n)",
+     "line": 2391
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S050"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 2394,
+   "lines": [
+    2394
+   ],
+   "kind": "literal",
+   "key": "audit.kenaikan.ringkas",
+   "sentence": "s(\"audit.kenaikan.ringkas\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(hs.length)",
+     "line": 2394
+    },
+    {
+     "ph": "rincian",
+     "value": "rincian",
+     "line": 2394
+    }
+   ],
+   "declared": [
+    "n",
+    "rincian"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S051"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 2404,
+   "lines": [
+    2404
+   ],
+   "kind": "literal",
+   "key": "audit.kenaikan.terkait",
+   "sentence": "s(\"audit.kenaikan.terkait\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(nBaris)",
+     "line": 2404
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S052"
+  },
+  {
+   "file": "src/app/konfigurasi/page.tsx",
+   "line": 2418,
+   "lines": [
+    2418
+   ],
+   "kind": "literal",
+   "key": "audit.kenaikan.terkait",
+   "sentence": "s(\"audit.kenaikan.terkait\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(nBaris)",
+     "line": 2418
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S053"
+  },
+  {
+   "file": "src/app/konfigurasi/sertifikat/page.tsx",
+   "line": 123,
+   "lines": [
+    123
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(k)",
+   "fills": [
+    {
+     "ph": "nomor",
+     "value": "diputuskan.certificate_number",
+     "line": 123
+    },
+    {
+     "ph": "nama",
+     "value": "diputuskan.holder_name",
+     "line": 123
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S054"
+  },
+  {
+   "file": "src/app/konfigurasi/sertifikat/page.tsx",
+   "line": 144,
+   "lines": [
+    144
+   ],
+   "kind": "literal",
+   "key": "sertifikat.ganti.ok",
+   "sentence": "s(\"sertifikat.ganti.ok\")",
+   "fills": [
+    {
+     "ph": "nomor",
+     "value": "ganti?.pengganti?.nomor ?? \"\"",
+     "line": 144
+    }
+   ],
+   "declared": [
+    "nomor"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S055"
+  },
+  {
+   "file": "src/app/konfigurasi/sertifikat/page.tsx",
+   "line": 147,
+   "lines": [
+    147
+   ],
+   "kind": "literal",
+   "key": "sertifikat.cabut.ok",
+   "sentence": "s(\"sertifikat.cabut.ok\")",
+   "fills": [
+    {
+     "ph": "nomor",
+     "value": "dipilih.certificate_number",
+     "line": 147
+    }
+   ],
+   "declared": [
+    "nomor"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S056"
+  },
+  {
+   "file": "src/app/konfigurasi/sertifikat/page.tsx",
+   "line": 169,
+   "lines": [
+    169
+   ],
+   "kind": "literal",
+   "key": "config.tinjau_sertifikat.judul",
+   "sentence": "s(\"config.tinjau_sertifikat.judul\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(ditinjau.length, locale)",
+     "line": 169
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S057"
+  },
+  {
+   "file": "src/app/konfigurasi/sertifikat/page.tsx",
+   "line": 176,
+   "lines": [
+    176,
+    177,
+    178
+   ],
+   "kind": "literal",
+   "key": "config.tinjau_sertifikat.baris",
+   "sentence": "s(\"config.tinjau_sertifikat.baris\")",
+   "fills": [
+    {
+     "ph": "nama",
+     "value": "r.nama",
+     "line": 176
+    },
+    {
+     "ph": "paket",
+     "value": "r.paket ?? \"—\"",
+     "line": 176
+    },
+    {
+     "ph": "asli",
+     "value": "pct(r.sebelum)",
+     "line": 177
+    },
+    {
+     "ph": "baru",
+     "value": "pct(r.sesudah)",
+     "line": 177
+    },
+    {
+     "ph": "t",
+     "value": "pct(r.target)",
+     "line": 177
+    },
+    {
+     "ph": "tanggal",
+     "value": "tanggal(r.dibuka_pada, \"baca\", locale, zonaTinjau)",
+     "line": 178
+    }
+   ],
+   "declared": [
+    "asli",
+    "baru",
+    "nama",
+    "paket",
+    "t",
+    "tanggal"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S058"
+  },
+  {
+   "file": "src/app/konfigurasi/sertifikat/page.tsx",
+   "line": 198,
+   "lines": [
+    198
+   ],
+   "kind": "literal",
+   "key": "config.tinjau_sertifikat.cabut.tanya",
+   "sentence": "s(\"config.tinjau_sertifikat.cabut.tanya\")",
+   "fills": [
+    {
+     "ph": "nomor",
+     "value": "r.nomor",
+     "line": 198
+    }
+   ],
+   "declared": [
+    "nomor"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "attribute (JSX)",
+   "id": "W1-S059"
+  },
+  {
+   "file": "src/app/konfigurasi/sertifikat/page.tsx",
+   "line": 229,
+   "lines": [
+    229
+   ],
+   "kind": "literal",
+   "key": "config.tinjau_sertifikat.dikonfirmasi",
+   "sentence": "s(\"config.tinjau_sertifikat.dikonfirmasi\")",
+   "fills": [
+    {
+     "ph": "alasan",
+     "value": "dikonfirmasi.get(c.id)!",
+     "line": 229
+    }
+   ],
+   "declared": [
+    "alasan"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S060"
+  },
+  {
+   "file": "src/app/konfigurasi/sertifikat/page.tsx",
+   "line": 276,
+   "lines": [
+    276
+   ],
+   "kind": "literal",
+   "key": "sertifikat.panel.judul",
+   "sentence": "s(\"sertifikat.panel.judul\")",
+   "fills": [
+    {
+     "ph": "nomor",
+     "value": "dipilih.certificate_number",
+     "line": 276
+    }
+   ],
+   "declared": [
+    "nomor"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S061"
+  },
+  {
+   "file": "src/app/konfigurasi/sertifikat/page.tsx",
+   "line": 293,
+   "lines": [
+    293
+   ],
+   "kind": "literal",
+   "key": "sertifikat.ganti.digantikan_oleh",
+   "sentence": "s(\"sertifikat.ganti.digantikan_oleh\")",
+   "fills": [
+    {
+     "ph": "nomor",
+     "value": "ganti.pengganti.nomor",
+     "line": 293
+    }
+   ],
+   "declared": [
+    "nomor"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S062"
+  },
+  {
+   "file": "src/app/konfigurasi/sertifikat/page.tsx",
+   "line": 297,
+   "lines": [
+    297
+   ],
+   "kind": "literal",
+   "key": "sertifikat.cabut.dicabut_pada",
+   "sentence": "s(\"sertifikat.cabut.dicabut_pada\")",
+   "fills": [
+    {
+     "ph": "tanggal",
+     "value": "dipilih.revoked_at ? tanggal(dipilih.revoked_at, \"cap\", locale, zonaDari(dipilih.instituti",
+     "line": 297
+    }
+   ],
+   "declared": [
+    "tanggal"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S063"
+  },
+  {
+   "file": "src/app/konfigurasi/staf/page.tsx",
+   "line": 203,
+   "lines": [
+    203
+   ],
+   "kind": "literal",
+   "key": "staf.ubah.antrean_arti",
+   "sentence": "s(\"staf.ubah.antrean_arti\")",
+   "fills": [
+    {
+     "ph": "tempat",
+     "value": "a.tempat",
+     "line": 203
+    },
+    {
+     "ph": "n",
+     "value": "format.number(a.menunggu, locale)",
+     "line": 203
+    }
+   ],
+   "declared": [
+    "n",
+    "tempat"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S064"
+  },
+  {
+   "file": "src/app/konfigurasi/staf/page.tsx",
+   "line": 265,
+   "lines": [
+    265
+   ],
+   "kind": "literal",
+   "key": "staf.akhiri.tanya",
+   "sentence": "s(\"staf.akhiri.tanya\")",
+   "fills": [
+    {
+     "ph": "nama",
+     "value": "orang.nama ?? \"—\"",
+     "line": 265
+    },
+    {
+     "ph": "sekolah",
+     "value": "namaSekolah",
+     "line": 265
+    }
+   ],
+   "declared": [
+    "nama",
+    "sekolah"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "attribute (JSX)",
+   "id": "W1-S065"
+  },
+  {
+   "file": "src/app/konfigurasi/staf/page.tsx",
+   "line": 266,
+   "lines": [
+    266
+   ],
+   "kind": "literal",
+   "key": "staf.akhiri.peran_berakhir",
+   "sentence": "s(\"staf.akhiri.peran_berakhir\")",
+   "fills": [
+    {
+     "ph": "daftar",
+     "value": "daftarKata(orang.peran.map((p) => `${peranKata(p.role)} ${p.tempat}`), locale)",
+     "line": 266
+    }
+   ],
+   "declared": [
+    "daftar"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S066"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/bukti/page.tsx",
+   "line": 106,
+   "lines": [
+    106
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.keliru_tertahan",
+   "sentence": "s(\"laporan.komposisi.keliru_tertahan\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(keliru.withheld.count, locale)",
+     "line": 106
+    },
+    {
+     "ph": "m",
+     "value": "format.number(keliru.withheld.needed, locale)",
+     "line": 106
+    }
+   ],
+   "declared": [
+    "m",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S067"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/bukti/page.tsx",
+   "line": 179,
+   "lines": [
+    179
+   ],
+   "kind": "literal",
+   "key": "mengajar.bukti.bagian_banyak_tes",
+   "sentence": "s(\"mengajar.bukti.bagian_banyak_tes\")",
+   "fills": [
+    {
+     "ph": "nama",
+     "value": "b.title && b.title.trim() !== \"\" ? b.title : b.competency",
+     "line": 179
+    }
+   ],
+   "declared": [
+    "nama"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S068"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/bukti/page.tsx",
+   "line": 184,
+   "lines": [
+    184
+   ],
+   "kind": "literal",
+   "key": "mengajar.bukti.bagian_tertahan",
+   "sentence": "s(\"mengajar.bukti.bagian_tertahan\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(bagianTertahan.length, locale)",
+     "line": 184
+    },
+    {
+     "ph": "m",
+     "value": "format.number(Number(bagianTertahan[0].needed), locale)",
+     "line": 184
+    }
+   ],
+   "declared": [
+    "m",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S069"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/murid/[orang]/page.tsx",
+   "line": 100,
+   "lines": [
+    100
+   ],
+   "kind": "literal",
+   "key": "mengajar.baris.putusan",
+   "sentence": "s(\"mengajar.baris.putusan\")",
+   "fills": [
+    {
+     "ph": "putusan",
+     "value": "s(`siklus.putusan.${pb.putusan}` as HleEvent)",
+     "line": 100
+    }
+   ],
+   "declared": [
+    "nilai",
+    "putusan",
+    "target"
+   ],
+   "l2": "MISMATCH",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S070"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/murid/[orang]/page.tsx",
+   "line": 101,
+   "lines": [
+    101
+   ],
+   "kind": "other-expression",
+   "key": null,
+   "sentence": "(pb.putusan === null ? s(\"mengajar.baris.angka\")\n              : s(\"mengajar.baris.putusan\").replace",
+   "fills": [
+    {
+     "ph": "nilai",
+     "value": "nilai",
+     "line": 101
+    },
+    {
+     "ph": "target",
+     "value": "format.percent(h.batas, locale)",
+     "line": 101
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S071"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/murid/[orang]/page.tsx",
+   "line": 183,
+   "lines": [
+    183
+   ],
+   "kind": "literal",
+   "key": "hasil.percobaan_ke",
+   "sentence": "s(\"hasil.percobaan_ke\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(k.berlaku.percobaanKe, locale)",
+     "line": 183
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S072"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/murid/[orang]/page.tsx",
+   "line": 195,
+   "lines": [
+    195
+   ],
+   "kind": "literal",
+   "key": "mengajar.kesempatan.sebelumnya",
+   "sentence": "s(\"mengajar.kesempatan.sebelumnya\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(k.sebelumnya.length, locale)",
+     "line": 195
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S073"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/murid/[orang]/page.tsx",
+   "line": 199,
+   "lines": [
+    199
+   ],
+   "kind": "literal",
+   "key": "hasil.percobaan_ke",
+   "sentence": "s(\"hasil.percobaan_ke\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(x.percobaanKe, locale)",
+     "line": 199
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S074"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/page.tsx",
+   "line": 248,
+   "lines": [
+    248
+   ],
+   "kind": "literal",
+   "key": "mengajar.materi.ada_perbaikan",
+   "sentence": "s(\"mengajar.materi.ada_perbaikan\")",
+   "fills": [
+    {
+     "ph": "tanggal",
+     "value": "tanggal(keadaanRilis.get(x.id)!.penggantiTerbit ?? keadaanRilis.get(x.id)!.sejak, \"hari\", ",
+     "line": 248
+    }
+   ],
+   "declared": [
+    "tanggal"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S075"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/page.tsx",
+   "line": 296,
+   "lines": [
+    296
+   ],
+   "kind": "literal",
+   "key": "mengajar.materi.berakhir",
+   "sentence": "s(\"mengajar.materi.berakhir\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(selesaiTugas.length, locale)",
+     "line": 296
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S076"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/page.tsx",
+   "line": 307,
+   "lines": [
+    307
+   ],
+   "kind": "variable",
+   "key": null,
+   "sentence": "garis",
+   "fills": [
+    {
+     "ph": "tanggal",
+     "value": "kapan",
+     "line": 307
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S077"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/page.tsx",
+   "line": 307,
+   "lines": [
+    307
+   ],
+   "kind": "variable",
+   "key": null,
+   "sentence": "garis",
+   "fills": [
+    {
+     "ph": "tanggal",
+     "value": "\"\"",
+     "line": 307
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S078"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/page.tsx",
+   "line": 308,
+   "lines": [
+    308
+   ],
+   "kind": "literal",
+   "key": "mengajar.materi.alasan",
+   "sentence": "s(\"mengajar.materi.alasan\")",
+   "fills": [
+    {
+     "ph": "alasan",
+     "value": "r.alasan",
+     "line": 308
+    }
+   ],
+   "declared": [
+    "alasan"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S079"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/soal/page.tsx",
+   "line": 137,
+   "lines": [
+    137
+   ],
+   "kind": "literal",
+   "key": "mengajar.soal.kunci_diperbaiki",
+   "sentence": "s(\"mengajar.soal.kunci_diperbaiki\")",
+   "fills": [
+    {
+     "ph": "asli",
+     "value": "q.options.filter((o) => o.was_key).map((o) => o.label).join(\", \")",
+     "line": 137
+    }
+   ],
+   "declared": [
+    "asli"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S080"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/uji-cepat/hasil/page.tsx",
+   "line": 106,
+   "lines": [
+    106
+   ],
+   "kind": "literal",
+   "key": "mengajar.cepat.hasil.masih_ditahan",
+   "sentence": "s(\"mengajar.cepat.hasil.masih_ditahan\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "n(masih.murid)",
+     "line": 106
+    },
+    {
+     "ph": "jam",
+     "value": "jam(masih.sampai, zona)",
+     "line": 106
+    },
+    {
+     "ph": "zona",
+     "value": "kataZona(zona)",
+     "line": 106
+    }
+   ],
+   "declared": [
+    "jam",
+    "n",
+    "zona"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S081"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/ulang/page.tsx",
+   "line": 131,
+   "lines": [
+    131
+   ],
+   "kind": "literal",
+   "key": "mengajar.baris.putusan",
+   "sentence": "s(\"mengajar.baris.putusan\")",
+   "fills": [
+    {
+     "ph": "putusan",
+     "value": "s(`siklus.putusan.${pb.putusan}` as HleEvent)",
+     "line": 131
+    }
+   ],
+   "declared": [
+    "nilai",
+    "putusan",
+    "target"
+   ],
+   "l2": "MISMATCH",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S082"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/ulang/page.tsx",
+   "line": 132,
+   "lines": [
+    132
+   ],
+   "kind": "other-expression",
+   "key": null,
+   "sentence": "(pb.putusan === null ? s(\"mengajar.baris.angka\")\n                                : s(\"mengajar.baris",
+   "fills": [
+    {
+     "ph": "nilai",
+     "value": "nilai",
+     "line": 132
+    },
+    {
+     "ph": "target",
+     "value": "format.percent(bahan.batas, locale)",
+     "line": 132
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S083"
+  },
+  {
+   "file": "src/app/pemeliharaan/page.tsx",
+   "line": 52,
+   "lines": [
+    52
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.darurat.judul_kelas",
+   "sentence": "s(\"pemeliharaan.darurat.judul_kelas\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "w.kelas.join(\", \")",
+     "line": 52
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S084"
+  },
+  {
+   "file": "src/app/pemeliharaan/page.tsx",
+   "line": 99,
+   "lines": [
+    99
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.tempat.kelas",
+   "sentence": "s(\"pemeliharaan.tempat.kelas\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "w.kelas.join(\", \")",
+     "line": 99
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S085"
+  },
+  {
+   "file": "src/app/pemeliharaan/page.tsx",
+   "line": 100,
+   "lines": [
+    100
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.tempat.sekolah",
+   "sentence": "s(\"pemeliharaan.tempat.sekolah\")",
+   "fills": [
+    {
+     "ph": "sekolah",
+     "value": "w.sekolah ?? \"\"",
+     "line": 100
+    }
+   ],
+   "declared": [
+    "sekolah"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S086"
+  },
+  {
+   "file": "src/app/pemeliharaan/page.tsx",
+   "line": 103,
+   "lines": [
+    103
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.tempat.berlangsung",
+   "sentence": "s(\"pemeliharaan.tempat.berlangsung\")",
+   "fills": [
+    {
+     "ph": "untuk",
+     "value": "untuk",
+     "line": 103
+    }
+   ],
+   "declared": [
+    "untuk"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S087"
+  },
+  {
+   "file": "src/app/pemeliharaan/page.tsx",
+   "line": 104,
+   "lines": [
+    104
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.tempat.arti",
+   "sentence": "s(\"pemeliharaan.tempat.arti\")",
+   "fills": [
+    {
+     "ph": "untuk",
+     "value": "untuk",
+     "line": 104
+    }
+   ],
+   "declared": [
+    "untuk"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S088"
+  },
+  {
+   "file": "src/app/pendataan/[pekerjaan]/page.tsx",
+   "line": 173,
+   "lines": [
+    173
+   ],
+   "kind": "literal",
+   "key": "pendataan.pratinjau.staf",
+   "sentence": "s(\"pendataan.pratinjau.staf\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(Number(pratinjau.row_count ?? 0), locale)",
+     "line": 173
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S089"
+  },
+  {
+   "file": "src/app/pendataan/[pekerjaan]/page.tsx",
+   "line": 206,
+   "lines": [
+    206
+   ],
+   "kind": "literal",
+   "key": "pendataan.mungkin_ganda.sama",
+   "sentence": "s(\"pendataan.mungkin_ganda.sama\")",
+   "fills": [
+    {
+     "ph": "b",
+     "value": "format.number(p.b, locale)",
+     "line": 206
+    }
+   ],
+   "declared": [
+    "b"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S090"
+  },
+  {
+   "file": "src/app/pendataan/[pekerjaan]/page.tsx",
+   "line": 224,
+   "lines": [
+    224
+   ],
+   "kind": "literal",
+   "key": "pendataan.mungkin_ganda.sama",
+   "sentence": "s(\"pendataan.mungkin_ganda.sama\")",
+   "fills": [
+    {
+     "ph": "b",
+     "value": "format.number(p.b, locale)",
+     "line": 224
+    }
+   ],
+   "declared": [
+    "b"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S091"
+  },
+  {
+   "file": "src/app/pendataan/[pekerjaan]/page.tsx",
+   "line": 276,
+   "lines": [
+    276
+   ],
+   "kind": "literal",
+   "key": "pendataan.mungkin_ganda.sisa",
+   "sentence": "s(\"pendataan.mungkin_ganda.sisa\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(sisaPasangan, locale)",
+     "line": 276
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S092"
+  },
+  {
+   "file": "src/app/pendataan/[pekerjaan]/page.tsx",
+   "line": 282,
+   "lines": [
+    282
+   ],
+   "kind": "literal",
+   "key": "pendataan.periksa_nama.sisa",
+   "sentence": "s(\"pendataan.periksa_nama.sisa\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(sisaNama, locale)",
+     "line": 282
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S093"
+  },
+  {
+   "file": "src/app/pendataan/[pekerjaan]/page.tsx",
+   "line": 353,
+   "lines": [
+    353
+   ],
+   "kind": "literal",
+   "key": "pendataan.staf.selesai",
+   "sentence": "s(\"pendataan.staf.selesai\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(kemajuan.completed, locale)",
+     "line": 353
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S094"
+  },
+  {
+   "file": "src/app/pimpinan/[simpul]/page.tsx",
+   "line": 132,
+   "lines": [
+    132
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(soalRingkas.diputuskan === 1 ? \"pimpinan.soal.diputuskan.satu\" : \"pimpinan.soal.diputuskan.banyak\"",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(soalRingkas.diputuskan)",
+     "line": 132
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S095"
+  },
+  {
+   "file": "src/app/pimpinan/[simpul]/soal/page.tsx",
+   "line": 106,
+   "lines": [
+    106
+   ],
+   "kind": "literal",
+   "key": "pimpinan.soal.menampilkan",
+   "sentence": "s(\"pimpinan.soal.menampilkan\")",
+   "fills": [
+    {
+     "ph": "dari",
+     "value": "n(mulai)",
+     "line": 106
+    },
+    {
+     "ph": "sampai",
+     "value": "n(mulai + soal.length - 1)",
+     "line": 106
+    }
+   ],
+   "declared": [
+    "dari",
+    "sampai"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S096"
+  },
+  {
+   "file": "src/app/pimpinan/[simpul]/soal/page.tsx",
+   "line": 124,
+   "lines": [
+    124
+   ],
+   "kind": "literal",
+   "key": "pimpinan.soal.nomor",
+   "sentence": "s(\"pimpinan.soal.nomor\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "n(mulai + i)",
+     "line": 124
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S097"
+  },
+  {
+   "file": "src/app/pimpinan/[simpul]/soal/page.tsx",
+   "line": 127,
+   "lines": [
+    127
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(q.presented === 1 ? \"pimpinan.soal.dikerjakan.satu\" : \"pimpinan.soal.dikerjakan.banyak\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "n(q.presented)",
+     "line": 127
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S098"
+  },
+  {
+   "file": "src/app/studio/bank/page.tsx",
+   "line": 176,
+   "lines": [
+    176
+   ],
+   "kind": "literal",
+   "key": "koleksi.kosong.judul",
+   "sentence": "s(\"koleksi.kosong.judul\")",
+   "fills": [
+    {
+     "ph": "benda",
+     "value": "s(\"studio.soal.jumlah\")",
+     "line": 176
+    }
+   ],
+   "declared": [
+    "benda"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "attribute (JSX)",
+   "id": "W1-S099"
+  },
+  {
+   "file": "src/app/studio/bank/page.tsx",
+   "line": 206,
+   "lines": [
+    206
+   ],
+   "kind": "literal",
+   "key": "studio.soal.alasan_ditarik",
+   "sentence": "s(\"studio.soal.alasan_ditarik\")",
+   "fills": [
+    {
+     "ph": "x",
+     "value": "o.label",
+     "line": 206
+    }
+   ],
+   "declared": [
+    "x"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S100"
+  },
+  {
+   "file": "src/app/studio/integritas/page.tsx",
+   "line": 197,
+   "lines": [
+    197
+   ],
+   "kind": "literal",
+   "key": "studio.integritas.oleh",
+   "sentence": "s(\"studio.integritas.oleh\")",
+   "fills": [
+    {
+     "ph": "nama",
+     "value": "g.reviewer_name ?? \"—\"",
+     "line": 197
+    },
+    {
+     "ph": "waktu",
+     "value": "when(g.reviewed_at, locale, zonaDari(g.institution_id))",
+     "line": 197
+    }
+   ],
+   "declared": [
+    "nama",
+    "waktu"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S101"
+  },
+  {
+   "file": "src/app/studio/integritas/page.tsx",
+   "line": 235,
+   "lines": [
+    235
+   ],
+   "kind": "literal",
+   "key": "studio.integritas.rujukan.hasil",
+   "sentence": "s(\"studio.integritas.rujukan.hasil\")",
+   "fills": [
+    {
+     "ph": "hasil",
+     "value": "s(`studio.integritas.rujukan.hasil.${g.case_outcome}` as never)",
+     "line": 235
+    }
+   ],
+   "declared": [
+    "hasil"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S102"
+  },
+  {
+   "file": "src/app/studio/page.tsx",
+   "line": 156,
+   "lines": [
+    156
+   ],
+   "kind": "literal",
+   "key": "studio.soal.dibuang",
+   "sentence": "s(\"studio.soal.dibuang\")",
+   "fills": [
+    {
+     "ph": "judul",
+     "value": "sp.dibuang.slice(0, 200)",
+     "line": 156
+    }
+   ],
+   "declared": [
+    "judul"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S103"
+  },
+  {
+   "file": "src/app/studio/paket/[course]/page.tsx",
+   "line": 403,
+   "lines": [
+    403
+   ],
+   "kind": "literal",
+   "key": "studio.ai.jumlah_ai",
+   "sentence": "s(\"studio.ai.jumlah_ai\")",
+   "fills": [
+    {
+     "ph": "a",
+     "value": "format.number(asalAi.length, locale)",
+     "line": 403
+    },
+    {
+     "ph": "b",
+     "value": "format.number(totalSoal, locale)",
+     "line": 403
+    }
+   ],
+   "declared": [
+    "a",
+    "b"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S104"
+  },
+  {
+   "file": "src/app/studio/paket/[course]/page.tsx",
+   "line": 412,
+   "lines": [
+    412,
+    413
+   ],
+   "kind": "literal",
+   "key": "studio.state.explain.MENUNGGU",
+   "sentence": "s(\"studio.state.explain.MENUNGGU\")",
+   "fills": [
+    {
+     "ph": "langkah",
+     "value": "s(kunciSalinan(menunggu.kunci, \"judul\"))",
+     "line": 412
+    },
+    {
+     "ph": "siapa",
+     "value": "namaPeran(menunggu.peran) + (menunggu.orangKedua ? `, ${s(\"studio.langkah.bukan_penyusun\")",
+     "line": 413
+    }
+   ],
+   "declared": [
+    "langkah",
+    "siapa"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S105"
+  },
+  {
+   "file": "src/app/studio/paket/[course]/page.tsx",
+   "line": 547,
+   "lines": [
+    547
+   ],
+   "kind": "literal",
+   "key": "studio.soal.alasan_ditarik",
+   "sentence": "sl(\"studio.soal.alasan_ditarik\")",
+   "fills": [
+    {
+     "ph": "x",
+     "value": "o.label",
+     "line": 547
+    }
+   ],
+   "declared": [
+    "x"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S106"
+  },
+  {
+   "file": "src/app/studio/tinjau/kunci/[koreksi]/page.tsx",
+   "line": 98,
+   "lines": [
+    98
+   ],
+   "kind": "literal",
+   "key": "studio.kunci.selesai",
+   "sentence": "s(\"studio.kunci.selesai\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "angka(d.sesi_selesai)",
+     "line": 98
+    },
+    {
+     "ph": "waktu",
+     "value": "when(d.diputuskan_pada, locale)",
+     "line": 98
+    }
+   ],
+   "declared": [
+    "n",
+    "waktu"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S107"
+  },
+  {
+   "file": "src/app/studio/tinjau/kunci/[koreksi]/page.tsx",
+   "line": 101,
+   "lines": [
+    101
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(d.penugasan_dilewati === 1 ? \"studio.kunci.selesai.kelas_mulai.satu\" : \"studio.kunci.selesai.kelas",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "angka(d.penugasan_dilewati ?? 0)",
+     "line": 101
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S108"
+  },
+  {
+   "file": "src/app/studio/tinjau/kunci/[koreksi]/page.tsx",
+   "line": 105,
+   "lines": [
+    105
+   ],
+   "kind": "literal",
+   "key": "studio.kunci.ditolak",
+   "sentence": "s(\"studio.kunci.ditolak\")",
+   "fills": [
+    {
+     "ph": "nama",
+     "value": "d.nama_pemutus ?? \"—\"",
+     "line": 105
+    },
+    {
+     "ph": "alasan",
+     "value": "d.alasan_tolak ?? \"—\"",
+     "line": 105
+    }
+   ],
+   "declared": [
+    "alasan",
+    "nama"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S109"
+  },
+  {
+   "file": "src/app/studio/tinjau/kunci/[koreksi]/page.tsx",
+   "line": 111,
+   "lines": [
+    111
+   ],
+   "kind": "literal",
+   "key": "studio.kunci.menunggu",
+   "sentence": "s(\"studio.kunci.menunggu\")",
+   "fills": [
+    {
+     "ph": "waktu",
+     "value": "when(d.diajukan_pada, locale)",
+     "line": 111
+    }
+   ],
+   "declared": [
+    "waktu"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S110"
+  },
+  {
+   "file": "src/app/studio/tinjau/kunci/[koreksi]/page.tsx",
+   "line": 116,
+   "lines": [
+    116
+   ],
+   "kind": "literal",
+   "key": "studio.kunci.konfirmasi.tanya",
+   "sentence": "s(\"studio.kunci.konfirmasi.tanya\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "angka(d.sesi_selesai)",
+     "line": 116
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S111"
+  },
+  {
+   "file": "src/app/studio/tinjau/page.tsx",
+   "line": 93,
+   "lines": [
+    93,
+    94
+   ],
+   "kind": "literal",
+   "key": "studio.kunci.antrean.baris",
+   "sentence": "s(\"studio.kunci.antrean.baris\")",
+   "fills": [
+    {
+     "ph": "paket",
+     "value": "k.paket ?? \"—\"",
+     "line": 93
+    },
+    {
+     "ph": "lama",
+     "value": "k.kunci_lama.join(\", \")",
+     "line": 93
+    },
+    {
+     "ph": "baru",
+     "value": "k.kunci_baru.join(\", \")",
+     "line": 94
+    },
+    {
+     "ph": "nama",
+     "value": "k.nama_pengaju",
+     "line": 94
+    },
+    {
+     "ph": "waktu",
+     "value": "when(k.diajukan_pada, locale, zonaDari(k.sekolah))",
+     "line": 94
+    }
+   ],
+   "declared": [
+    "baru",
+    "lama",
+    "nama",
+    "paket",
+    "waktu"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S112"
+  },
+  {
+   "file": "src/app/studio/tinjau/page.tsx",
+   "line": 117,
+   "lines": [
+    117
+   ],
+   "kind": "literal",
+   "key": "studio.tinjau.laporan.baris",
+   "sentence": "s(\"studio.tinjau.laporan.baris\")",
+   "fills": [
+    {
+     "ph": "pelapor",
+     "value": "l.pelapor ?? \"—\"",
+     "line": 117
+    },
+    {
+     "ph": "sebab",
+     "value": "s(KUNCI_SEBAB[l.sebab])",
+     "line": 117
+    }
+   ],
+   "declared": [
+    "pelapor",
+    "sebab"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S113"
+  },
+  {
+   "file": "src/app/studio/tinjau/page.tsx",
+   "line": 122,
+   "lines": [
+    122
+   ],
+   "kind": "literal",
+   "key": "studio.tinjau.laporan.catatan",
+   "sentence": "s(\"studio.tinjau.laporan.catatan\")",
+   "fills": [
+    {
+     "ph": "catatan",
+     "value": "l.catatan",
+     "line": 122
+    }
+   ],
+   "declared": [
+    "catatan"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S114"
+  },
+  {
+   "file": "src/app/studio/tinjau/page.tsx",
+   "line": 133,
+   "lines": [
+    133
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(m.laporan === 1 ? \"studio.kunci.laporan.jumlah.satu\" : \"studio.kunci.laporan.jumlah.banyak\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(m.laporan)",
+     "line": 133
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S115"
+  },
+  {
+   "file": "src/app/studio/unggah/page.tsx",
+   "line": 209,
+   "lines": [
+    209
+   ],
+   "kind": "literal",
+   "key": "studio.soal.unggah_menimpa",
+   "sentence": "s(\"studio.soal.unggah_menimpa\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(menimpa.get(b.id))",
+     "line": 209
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S116"
+  },
+  {
+   "file": "src/app/verifikasi/[token]/page.tsx",
+   "line": 118,
+   "lines": [
+    118
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(status.meaning)",
+   "fills": [
+    {
+     "ph": "sekolah",
+     "value": "row?.institution ?? \"—\"",
+     "line": 118
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S117"
+  },
+  {
+   "file": "src/components/CatatanHitungUlang.tsx",
+   "line": 33,
+   "lines": [
+    33
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(dikoreksi ? \"mengajar.murid1.dikoreksi\" : \"mengajar.murid1.dihitung_ulang\")",
+   "fills": [
+    {
+     "ph": "baru",
+     "value": "format.percent(baru, locale)",
+     "line": 33
+    },
+    {
+     "ph": "asli",
+     "value": "format.percent(asli, locale)",
+     "line": 33
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S118"
+  },
+  {
+   "file": "src/components/CatatanHitungUlang.tsx",
+   "line": 34,
+   "lines": [
+    34
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(dikoreksi ? \"mengajar.murid1.dikoreksi_alasan\" : \"mengajar.murid1.dihitung_ulang_alasan\")",
+   "fills": [
+    {
+     "ph": "alasan",
+     "value": "sebab",
+     "line": 34
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S119"
+  },
+  {
+   "file": "src/components/aktivasi/CariTunggu.tsx",
+   "line": 23,
+   "lines": [
+    23
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(dicari ? \"aktivasi.tunggu.cocok\" : \"aktivasi.tunggu.jumlah\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(total)",
+     "line": 23
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S120"
+  },
+  {
+   "file": "src/components/aktivasi/FormAktivasi.tsx",
+   "line": 218,
+   "lines": [
+    218
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(k)",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(kecuali[a])",
+     "line": 218
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S121"
+  },
+  {
+   "file": "src/components/aktivasi/FormAktivasi.tsx",
+   "line": 220,
+   "lines": [
+    220
+   ],
+   "kind": "variable",
+   "key": null,
+   "sentence": "t0",
+   "fills": [
+    {
+     "ph": "a",
+     "value": "String(v)",
+     "line": 220
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S122"
+  },
+  {
+   "file": "src/components/aktivasi/FormAktivasi.tsx",
+   "line": 275,
+   "lines": [
+    275
+   ],
+   "kind": "literal",
+   "key": "aktivasi.kelas.banyak.tidak_termasuk",
+   "sentence": "s(\"aktivasi.kelas.banyak.tidak_termasuk\")",
+   "fills": [
+    {
+     "ph": "daftar",
+     "value": "daftarKata(bagianKecuali, locale)",
+     "line": 275
+    }
+   ],
+   "declared": [
+    "daftar"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S123"
+  },
+  {
+   "file": "src/components/aktivasi/FormAktivasi.tsx",
+   "line": 315,
+   "lines": [
+    315
+   ],
+   "kind": "variable",
+   "key": null,
+   "sentence": "sesudah",
+   "fills": [
+    {
+     "ph": "tanggal",
+     "value": "staf.tanggal",
+     "line": 315
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S124"
+  },
+  {
+   "file": "src/components/bentuk/BidangBerkas.tsx",
+   "line": 61,
+   "lines": [
+    61
+   ],
+   "kind": "literal",
+   "key": "berkas.banyak",
+   "sentence": "s(\"berkas.banyak\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(nama.length)",
+     "line": 61
+    },
+    {
+     "ph": "nama",
+     "value": "nama.join(\", \")",
+     "line": 61
+    }
+   ],
+   "declared": [
+    "n",
+    "nama"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S125"
+  },
+  {
+   "file": "src/components/bukti/KartuKetiadaan.tsx",
+   "line": 75,
+   "lines": [
+    75
+   ],
+   "kind": "literal",
+   "key": "ketiadaan.jumlah.gerbang",
+   "sentence": "s(\"ketiadaan.jumlah.gerbang\")",
+   "fills": [
+    {
+     "ph": "have",
+     "value": "format.number(entry.have ?? 0, locale)",
+     "line": 75
+    },
+    {
+     "ph": "needed",
+     "value": "format.number(entry.needed, locale)",
+     "line": 75
+    }
+   ],
+   "declared": [
+    "have",
+    "needed"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S126"
+  },
+  {
+   "file": "src/components/bukti/KartuKetiadaan.tsx",
+   "line": 77,
+   "lines": [
+    77
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.dasar_gerbang_tidak_berlaku",
+   "sentence": "s(\"laporan.sekolah.dasar_gerbang_tidak_berlaku\")",
+   "fills": [
+    {
+     "ph": "k",
+     "value": "format.number(entry.not_applicable, locale)",
+     "line": 77
+    }
+   ],
+   "declared": [
+    "k"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S127"
+  },
+  {
+   "file": "src/components/bukti/KartuKetiadaan.tsx",
+   "line": 89,
+   "lines": [
+    89,
+    90
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "t(`ketiadaan.dilindungi.${bagian}.${orang}` as HleEvent, persona, { locale })",
+   "fills": [
+    {
+     "ph": "have",
+     "value": "format.number(entry.have ?? 0, locale)",
+     "line": 89
+    },
+    {
+     "ph": "needed",
+     "value": "format.number(Number(entry.withheld?.needed ?? entry.needed), locale)",
+     "line": 90
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S128"
+  },
+  {
+   "file": "src/components/bukti/KartuKetiadaan.tsx",
+   "line": 100,
+   "lines": [
+    100,
+    101
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "t(jenis === \"PARTICIPANT\" ? \"ketiadaan.jumlah.peserta\" : \"ketiadaan.jumlah.murid\", persona, { locale",
+   "fills": [
+    {
+     "ph": "have",
+     "value": "format.number(have, locale)",
+     "line": 100
+    },
+    {
+     "ph": "needed",
+     "value": "format.number(needed, locale)",
+     "line": 101
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S129"
+  },
+  {
+   "file": "src/components/bukti/NilaiLaporan.tsx",
+   "line": 80,
+   "lines": [
+    80
+   ],
+   "kind": "literal",
+   "key": "kesiapan.pita.judul",
+   "sentence": "s(\"kesiapan.pita.judul\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(Number(entry.population.assessed) || 0, locale)",
+     "line": 80
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S130"
+  },
+  {
+   "file": "src/components/keamanan/AkunPlatform.tsx",
+   "line": 35,
+   "lines": [
+    35
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(akun.tangguh.kategori === \"CLOSED_AT_REQUEST\" ? \"akun.tinggal.galat.account_already_closed\" : \"aku",
+   "fills": [
+    {
+     "ph": "tanggal",
+     "value": "tanggal(akun.tangguh.sejak, \"baca\", locale)",
+     "line": 35
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S131"
+  },
+  {
+   "file": "src/components/keamanan/AkunPlatform.tsx",
+   "line": 37,
+   "lines": [
+    37
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(`akun.tinggal.galat.${(kode ?? \"ACCOUNT_FAILED\").toLowerCase()}` as HleEvent)",
+   "fills": [
+    {
+     "ph": "sejak",
+     "value": "\"\"",
+     "line": 37
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S132"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 63,
+   "lines": [
+    63
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(kunciKode(sp.kn_kode))",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "/^\\d+$/.test(sp.kn_n ?? \"\") ? sp.kn_n! : \"\"",
+     "line": 63
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S133"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 67,
+   "lines": [
+    67
+   ],
+   "kind": "literal",
+   "key": "kenaikan.langkah",
+   "sentence": "s(\"kenaikan.langkah\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(n)",
+     "line": 67
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S134"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 104,
+   "lines": [
+    104
+   ],
+   "kind": "literal",
+   "key": "kenaikan.kelas.sudah",
+   "sentence": "s(\"kenaikan.kelas.sudah\")",
+   "fills": [
+    {
+     "ph": "tanggal",
+     "value": "tanggal(pada, \"baca\", locale, zona)",
+     "line": 104
+    }
+   ],
+   "declared": [
+    "tanggal"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S135"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 126,
+   "lines": [
+    126
+   ],
+   "kind": "literal",
+   "key": "kenaikan.selesai.berikut",
+   "sentence": "s(\"kenaikan.selesai.berikut\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "kelasDenganTahun(berikut.name, tahunList.find((y) => y.id === berikut.academic_period_id)?",
+     "line": 126
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S136"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 146,
+   "lines": [
+    146
+   ],
+   "kind": "literal",
+   "key": "kenaikan.selesai.ok",
+   "sentence": "s(\"kenaikan.selesai.ok\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(h.hasil.length)",
+     "line": 146
+    },
+    {
+     "ph": "waktu",
+     "value": "tanggal(h.pada, \"cap\", locale, zona)",
+     "line": 146
+    }
+   ],
+   "declared": [
+    "n",
+    "waktu"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S137"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 151,
+   "lines": [
+    151
+   ],
+   "kind": "literal",
+   "key": "kenaikan.selesai.tidak_sesuai",
+   "sentence": "s(\"kenaikan.selesai.tidak_sesuai\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(tidak.length)",
+     "line": 151
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S138"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 179,
+   "lines": [
+    179,
+    180
+   ],
+   "kind": "literal",
+   "key": "kenaikan.selesai.guru_kosong",
+   "sentence": "s(\"kenaikan.selesai.guru_kosong\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(h.guru_kosong.length)",
+     "line": 179
+    },
+    {
+     "ph": "tahun",
+     "value": "tahunPendek(tahunTujuan)",
+     "line": 179
+    },
+    {
+     "ph": "daftar",
+     "value": "h.guru_kosong.join(\", \")",
+     "line": 180
+    }
+   ],
+   "declared": [
+    "daftar",
+    "n",
+    "tahun"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S139"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 215,
+   "lines": [
+    215
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(kunciKode(error.code === \"PR070\" && error.details ? error.details : \"ACTION_FAILED\"))",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "/^\\d+$/.test(error.hint ?? \"\") ? error.hint! : \"\"",
+     "line": 215
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S140"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 234,
+   "lines": [
+    234
+   ],
+   "kind": "literal",
+   "key": "kenaikan.tinjau.intro",
+   "sentence": "s(\"kenaikan.tinjau.intro\")",
+   "fills": [
+    {
+     "ph": "tahun",
+     "value": "tahunPendek(tahun.nama)",
+     "line": 234
+    }
+   ],
+   "declared": [
+    "tahun"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S141"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 243,
+   "lines": [
+    243
+   ],
+   "kind": "literal",
+   "key": "kenaikan.hasil.asesmen",
+   "sentence": "s(\"kenaikan.hasil.asesmen\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(m.asesmen_diakhiri)",
+     "line": 243
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S142"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 256,
+   "lines": [
+    256
+   ],
+   "kind": "literal",
+   "key": "kenaikan.hasil.asesmen",
+   "sentence": "s(\"kenaikan.hasil.asesmen\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(m.asesmen_diakhiri)",
+     "line": 256
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S143"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 283,
+   "lines": [
+    283
+   ],
+   "kind": "literal",
+   "key": "kenaikan.guru.tahu_tanpa",
+   "sentence": "s(\"kenaikan.guru.tahu_tanpa\")",
+   "fills": [
+    {
+     "ph": "daftar",
+     "value": "daftarKata(tanpaGuru.map((k) => k.nama), locale) + ` · ${tahunPendek(tahun.nama)}`",
+     "line": 283
+    }
+   ],
+   "declared": [
+    "daftar"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S144"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 287,
+   "lines": [
+    287
+   ],
+   "kind": "literal",
+   "key": "kenaikan.tinjau.kalimat",
+   "sentence": "s(\"kenaikan.tinjau.kalimat\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(hasil.length)",
+     "line": 287
+    },
+    {
+     "ph": "ringkas",
+     "value": "ringkas",
+     "line": 287
+    }
+   ],
+   "declared": [
+    "n",
+    "ringkas"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S145"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 309,
+   "lines": [
+    309
+   ],
+   "kind": "literal",
+   "key": "kenaikan.opsi.naik",
+   "sentence": "s(\"kenaikan.opsi.naik\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "kt(k)",
+     "line": 309
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S146"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 309,
+   "lines": [
+    309
+   ],
+   "kind": "literal",
+   "key": "kenaikan.hitung.naik",
+   "sentence": "s(\"kenaikan.hitung.naik\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "kt(k)",
+     "line": 309
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S147"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 310,
+   "lines": [
+    310
+   ],
+   "kind": "literal",
+   "key": "kenaikan.opsi.tinggal",
+   "sentence": "s(\"kenaikan.opsi.tinggal\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "kt(k)",
+     "line": 310
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S148"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 339,
+   "lines": [
+    339
+   ],
+   "kind": "literal",
+   "key": "kenaikan.semua.diterapkan",
+   "sentence": "s(\"kenaikan.semua.diterapkan\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(diisi)",
+     "line": 339
+    },
+    {
+     "ph": "sisa",
+     "value": "String(r.murid.length - diisi)",
+     "line": 339
+    }
+   ],
+   "declared": [
+    "n",
+    "sisa"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S149"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 340,
+   "lines": [
+    340
+   ],
+   "kind": "literal",
+   "key": "kenaikan.semua.diterapkan_semua",
+   "sentence": "s(\"kenaikan.semua.diterapkan_semua\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(diisi)",
+     "line": 340
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S150"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 352,
+   "lines": [
+    352
+   ],
+   "kind": "literal",
+   "key": "kenaikan.murid.intro",
+   "sentence": "s(\"kenaikan.murid.intro\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(r.murid.length)",
+     "line": 352
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S151"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 362,
+   "lines": [
+    362
+   ],
+   "kind": "literal",
+   "key": "kenaikan.hasil.naik",
+   "sentence": "s(\"kenaikan.hasil.naik\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "kelasT",
+     "line": 362
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S152"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 363,
+   "lines": [
+    363
+   ],
+   "kind": "literal",
+   "key": "kenaikan.hasil.tinggal",
+   "sentence": "s(\"kenaikan.hasil.tinggal\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "kelasT",
+     "line": 363
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S153"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 375,
+   "lines": [
+    375
+   ],
+   "kind": "literal",
+   "key": "kenaikan.hitung.naik",
+   "sentence": "s(\"kenaikan.hitung.naik\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "kelasT",
+     "line": 375
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S154"
+  },
+  {
+   "file": "src/components/kenaikan/KenaikanKelas.tsx",
+   "line": 376,
+   "lines": [
+    376
+   ],
+   "kind": "literal",
+   "key": "kenaikan.hitung.tinggal_di",
+   "sentence": "s(\"kenaikan.hitung.tinggal_di\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "kelasT",
+     "line": 376
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S155"
+  },
+  {
+   "file": "src/components/laporan/AksiLaporan.tsx",
+   "line": 67,
+   "lines": [
+    67
+   ],
+   "kind": "variable",
+   "key": null,
+   "sentence": "kaki.peramban",
+   "fills": [
+    {
+     "ph": "waktu",
+     "value": "waktuPerangkat(new Date(), kaki.locale)",
+     "line": 67
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S156"
+  },
+  {
+   "file": "src/components/laporan/AksiLaporan.tsx",
+   "line": 91,
+   "lines": [
+    91
+   ],
+   "kind": "variable",
+   "key": null,
+   "sentence": "kaki.resmi",
+   "fills": [
+    {
+     "ph": "nama",
+     "value": "h.nama",
+     "line": 91
+    },
+    {
+     "ph": "waktu",
+     "value": "h.waktu",
+     "line": 91
+    },
+    {
+     "ph": "ref",
+     "value": "h.ref",
+     "line": 91
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S157"
+  },
+  {
+   "file": "src/components/laporan/KisiTopik.tsx",
+   "line": 76,
+   "lines": [
+    76
+   ],
+   "kind": "literal",
+   "key": "kisi.tes.label",
+   "sentence": "s(\"kisi.tes.label\")",
+   "fills": [
+    {
+     "ph": "huruf",
+     "value": "sel.label.huruf",
+     "line": 76
+    },
+    {
+     "ph": "n",
+     "value": "sel.label.versi ?? \"—\"",
+     "line": 76
+    }
+   ],
+   "declared": [
+    "huruf",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S158"
+  },
+  {
+   "file": "src/components/laporan/KisiTopik.tsx",
+   "line": 123,
+   "lines": [
+    123
+   ],
+   "kind": "literal",
+   "key": "laporan.kisi.pola_banyak",
+   "sentence": "s(\"laporan.kisi.pola_banyak\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(pola.length, locale)",
+     "line": 123
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S159"
+  },
+  {
+   "file": "src/components/laporan/KisiTopik.tsx",
+   "line": 124,
+   "lines": [
+    124
+   ],
+   "kind": "literal",
+   "key": "laporan.kisi.pola",
+   "sentence": "s(\"laporan.kisi.pola\")",
+   "fills": [
+    {
+     "ph": "daftar",
+     "value": "daftarKata(pola, locale)",
+     "line": 124
+    }
+   ],
+   "declared": [
+    "daftar"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S160"
+  },
+  {
+   "file": "src/components/laporan/KisiTopik.tsx",
+   "line": 141,
+   "lines": [
+    141
+   ],
+   "kind": "literal",
+   "key": "laporan.kisi.dasar",
+   "sentence": "s(\"laporan.kisi.dasar\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(pop.assessed, locale)",
+     "line": 141
+    },
+    {
+     "ph": "m",
+     "value": "format.number(pop.placed, locale)",
+     "line": 141
+    }
+   ],
+   "declared": [
+    "m",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S161"
+  },
+  {
+   "file": "src/components/laporan/KisiTopik.tsx",
+   "line": 143,
+   "lines": [
+    143
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.target",
+   "sentence": "s(\"laporan.komposisi.target\")",
+   "fills": [
+    {
+     "ph": "p",
+     "value": "format.percent(k.target, locale)",
+     "line": 143
+    }
+   ],
+   "declared": [
+    "p"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S162"
+  },
+  {
+   "file": "src/components/laporan/KisiTopik.tsx",
+   "line": 195,
+   "lines": [
+    195
+   ],
+   "kind": "literal",
+   "key": "laporan.kisi.dasar",
+   "sentence": "s(\"laporan.kisi.dasar\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(pop.assessed, locale)",
+     "line": 195
+    },
+    {
+     "ph": "m",
+     "value": "format.number(pop.placed, locale)",
+     "line": 195
+    }
+   ],
+   "declared": [
+    "m",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S163"
+  },
+  {
+   "file": "src/components/laporan/KisiTopik.tsx",
+   "line": 196,
+   "lines": [
+    196
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.target",
+   "sentence": "s(\"laporan.komposisi.target\")",
+   "fills": [
+    {
+     "ph": "p",
+     "value": "format.percent(k.target, locale)",
+     "line": 196
+    }
+   ],
+   "declared": [
+    "p"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S164"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 183,
+   "lines": [
+    183
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(topikTertahan === 1 ? \"laporan.komposisi.topik_tertahan.satu\" : \"laporan.komposisi.topik_tertahan.",
+   "fills": [
+    {
+     "ph": "k",
+     "value": "format.number(topikTertahan, locale)",
+     "line": 183
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S165"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 186,
+   "lines": [
+    186
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.topik_tertahan_semua",
+   "sentence": "s(\"laporan.komposisi.topik_tertahan_semua\")",
+   "fills": [
+    {
+     "ph": "k",
+     "value": "format.number(topikTertahan, locale)",
+     "line": 186
+    }
+   ],
+   "declared": [
+    "k"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S166"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 189,
+   "lines": [
+    189,
+    190,
+    191
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(`laporan.komposisi.topik_di_bawah${sebagian}`)",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(bawah.length, locale)",
+     "line": 189
+    },
+    {
+     "ph": "m",
+     "value": "format.number(berangka.length, locale)",
+     "line": 190
+    },
+    {
+     "ph": "daftar",
+     "value": "daftarKata(bawah.map((b) => namaTopik(b)), locale)",
+     "line": 191
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S167"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 195,
+   "lines": [
+    195,
+    196,
+    197
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(`laporan.komposisi.topik_di_bawah_banyak${sebagian}`)",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(bawah.length, locale)",
+     "line": 195
+    },
+    {
+     "ph": "m",
+     "value": "format.number(berangka.length, locale)",
+     "line": 196
+    },
+    {
+     "ph": "nama",
+     "value": "namaTopik(rendah)",
+     "line": 196
+    },
+    {
+     "ph": "p",
+     "value": "persenJujur(Number(rendah.mean_score), locale, [target])",
+     "line": 197
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S168"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 200,
+   "lines": [
+    200,
+    201
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(`laporan.komposisi.topik_semua${sebagian}`)",
+   "fills": [
+    {
+     "ph": "target",
+     "value": "persen(target)",
+     "line": 200
+    },
+    {
+     "ph": "m",
+     "value": "format.number(berangka.length, locale)",
+     "line": 201
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S169"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 204,
+   "lines": [
+    204
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.topik_terendah",
+   "sentence": "s(\"laporan.komposisi.topik_terendah\")",
+   "fills": [
+    {
+     "ph": "nama",
+     "value": "namaTopik(rendah)",
+     "line": 204
+    }
+   ],
+   "declared": [
+    "nama"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S170"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 210,
+   "lines": [
+    210,
+    211,
+    212
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.pita_ringkas",
+   "sentence": "s(\"laporan.komposisi.pita_ringkas\")",
+   "fills": [
+    {
+     "ph": "baik",
+     "value": "format.number(hitung(\"mantap\") + hitung(\"berkembang\"), locale)",
+     "line": 210
+    },
+    {
+     "ph": "n",
+     "value": "format.number(dinilai, locale)",
+     "line": 211
+    },
+    {
+     "ph": "kurang",
+     "value": "format.number(hitung(\"penguatan\"), locale)",
+     "line": 211
+    },
+    {
+     "ph": "mantap",
+     "value": "s(\"kesiapan.siap_sertifikasi\")",
+     "line": 212
+    },
+    {
+     "ph": "berkembang",
+     "value": "s(\"kesiapan.perlu_review\")",
+     "line": 212
+    }
+   ],
+   "declared": [
+    "baik",
+    "berkembang",
+    "kurang",
+    "mantap",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S171"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 215,
+   "lines": [
+    215,
+    216
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.rata_rata",
+   "sentence": "s(\"laporan.komposisi.rata_rata\")",
+   "fills": [
+    {
+     "ph": "label",
+     "value": "labelMetrik(paham, untuk, locale)",
+     "line": 215
+    },
+    {
+     "ph": "nilai",
+     "value": "persenJujur(Number(paham.value), locale, [target])",
+     "line": 216
+    }
+   ],
+   "declared": [
+    "label",
+    "nilai"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S172"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 251,
+   "lines": [
+    251
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.tertahan",
+   "sentence": "s(\"laporan.komposisi.tertahan\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "namaKelas",
+     "line": 251
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S173"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 253,
+   "lines": [
+    253,
+    254
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.tertahan_sub",
+   "sentence": "s(\"laporan.komposisi.tertahan_sub\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(Number(pop?.assessed), locale)",
+     "line": 253
+    },
+    {
+     "ph": "m",
+     "value": "format.number(Number(pop?.placed), locale)",
+     "line": 254
+    },
+    {
+     "ph": "perlu",
+     "value": "format.number(perlu, locale)",
+     "line": 254
+    }
+   ],
+   "declared": [
+    "m",
+    "n",
+    "perlu"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S174"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 308,
+   "lines": [
+    308
+   ],
+   "kind": "literal",
+   "key": "laporan.bab.belum",
+   "sentence": "s(\"laporan.bab.belum\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(Number(b.learners ?? 0), locale)",
+     "line": 308
+    },
+    {
+     "ph": "m",
+     "value": "format.number(Number(b.needed ?? 0), locale)",
+     "line": 308
+    }
+   ],
+   "declared": [
+    "m",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S175"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 331,
+   "lines": [
+    331
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.target_arti",
+   "sentence": "s(\"laporan.komposisi.target_arti\")",
+   "fills": [
+    {
+     "ph": "p",
+     "value": "persen(target)",
+     "line": 331
+    }
+   ],
+   "declared": [
+    "p"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S176"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 346,
+   "lines": [
+    346
+   ],
+   "kind": "literal",
+   "key": "kesiapan.pita.judul",
+   "sentence": "s(\"kesiapan.pita.judul\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(dinilai, locale)",
+     "line": 346
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S177"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 355,
+   "lines": [
+    355
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.pita_ket",
+   "sentence": "s(\"laporan.komposisi.pita_ket\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(Number(c), locale)",
+     "line": 355
+    },
+    {
+     "ph": "p",
+     "value": "persen(Number(c) / dinilai)",
+     "line": 355
+    }
+   ],
+   "declared": [
+    "n",
+    "p"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S178"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 370,
+   "lines": [
+    370
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.titik_arti",
+   "sentence": "s(\"laporan.komposisi.titik_arti\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(tumpuk.length, locale)",
+     "line": 370
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S179"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 391,
+   "lines": [
+    391
+   ],
+   "kind": "literal",
+   "key": "laporan.bab.belum",
+   "sentence": "s(\"laporan.bab.belum\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(Number(b.learners ?? 0), locale)",
+     "line": 391
+    },
+    {
+     "ph": "m",
+     "value": "format.number(Number(b.needed ?? 0), locale)",
+     "line": 391
+    }
+   ],
+   "declared": [
+    "m",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S180"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 394,
+   "lines": [
+    394
+   ],
+   "kind": "literal",
+   "key": "laporan.bab.murid",
+   "sentence": "s(\"laporan.bab.murid\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(Number(b.learners ?? 0), locale)",
+     "line": 394
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S181"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 415,
+   "lines": [
+    415
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.kenaikan_dari_pasangan",
+   "sentence": "s(\"laporan.komposisi.kenaikan_dari_pasangan\")",
+   "fills": [
+    {
+     "ph": "p",
+     "value": "format.number(naik.pairs, locale)",
+     "line": 415
+    },
+    {
+     "ph": "n",
+     "value": "format.number(naik.sample, locale)",
+     "line": 415
+    }
+   ],
+   "declared": [
+    "n",
+    "p"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S182"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 416,
+   "lines": [
+    416
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.kenaikan_dari",
+   "sentence": "s(\"laporan.komposisi.kenaikan_dari\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(naik.sample, locale)",
+     "line": 416
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S183"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 459,
+   "lines": [
+    459
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.saran",
+   "sentence": "s(\"laporan.komposisi.saran\")",
+   "fills": [
+    {
+     "ph": "saran",
+     "value": "k.remediation",
+     "line": 459
+    }
+   ],
+   "declared": [
+    "saran"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S184"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 467,
+   "lines": [
+    467
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.keliru_lainnya",
+   "sentence": "s(\"laporan.komposisi.keliru_lainnya\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(keliru.value.length - KELIRU_MAKS, locale)",
+     "line": 467
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S185"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 468,
+   "lines": [
+    468
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.keliru_lainnya",
+   "sentence": "s(\"laporan.komposisi.keliru_lainnya\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(keliru.value.length - KELIRU_MAKS, locale)",
+     "line": 468
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S186"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 476,
+   "lines": [
+    476
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.keliru_tertahan",
+   "sentence": "s(\"laporan.komposisi.keliru_tertahan\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(keliru.withheld.count, locale)",
+     "line": 476
+    },
+    {
+     "ph": "m",
+     "value": "format.number(keliru.withheld.needed, locale)",
+     "line": 476
+    }
+   ],
+   "declared": [
+    "m",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S187"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 484,
+   "lines": [
+    484
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.penguatan_arti",
+   "sentence": "s(\"laporan.komposisi.penguatan_arti\")",
+   "fills": [
+    {
+     "ph": "pita",
+     "value": "s(\"kesiapan.butuh_pendampingan\")",
+     "line": 484
+    }
+   ],
+   "declared": [
+    "pita"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S188"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 486,
+   "lines": [
+    486
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.penguatan_nihil",
+   "sentence": "s(\"laporan.komposisi.penguatan_nihil\")",
+   "fills": [
+    {
+     "ph": "pita",
+     "value": "s(\"kesiapan.butuh_pendampingan\")",
+     "line": 486
+    }
+   ],
+   "declared": [
+    "pita"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S189"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 497,
+   "lines": [
+    497
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.penguatan_ulang",
+   "sentence": "s(\"laporan.komposisi.penguatan_ulang\")",
+   "fills": [
+    {
+     "ph": "daftar",
+     "value": "daftarKata(o.ulang.map((u) => judulPendek.get(u) ?? u), locale)",
+     "line": 497
+    }
+   ],
+   "declared": [
+    "daftar"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S190"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 501,
+   "lines": [
+    501
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.penguatan_soal",
+   "sentence": "s(\"laporan.komposisi.penguatan_soal\")",
+   "fills": [
+    {
+     "ph": "b",
+     "value": "format.number(o.benar, locale)",
+     "line": 501
+    },
+    {
+     "ph": "t",
+     "value": "format.number(o.total, locale)",
+     "line": 501
+    }
+   ],
+   "declared": [
+    "b",
+    "t"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S191"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 538,
+   "lines": [
+    538
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.berikutnya_bukti",
+   "sentence": "s(\"laporan.komposisi.berikutnya_bukti\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "namaKelas",
+     "line": 538
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S192"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 539,
+   "lines": [
+    539
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.berikutnya_bukti",
+   "sentence": "s(\"laporan.komposisi.berikutnya_bukti\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "namaKelas",
+     "line": 539
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S193"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 542,
+   "lines": [
+    542
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.berikutnya_tertahan",
+   "sentence": "s(\"laporan.komposisi.berikutnya_tertahan\")",
+   "fills": [
+    {
+     "ph": "perlu",
+     "value": "format.number(perlu, locale)",
+     "line": 542
+    }
+   ],
+   "declared": [
+    "perlu"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S194"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 544,
+   "lines": [
+    544
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.berikutnya_keliru",
+   "sentence": "s(\"laporan.komposisi.berikutnya_keliru\")",
+   "fills": [
+    {
+     "ph": "huruf",
+     "value": "hKeliru",
+     "line": 544
+    }
+   ],
+   "declared": [
+    "huruf"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S195"
+  },
+  {
+   "file": "src/components/laporan/KomposisiKelas.tsx",
+   "line": 546,
+   "lines": [
+    546
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.berikutnya_penguatan",
+   "sentence": "s(\"laporan.komposisi.berikutnya_penguatan\")",
+   "fills": [
+    {
+     "ph": "huruf",
+     "value": "hPenguatan",
+     "line": 546
+    }
+   ],
+   "declared": [
+    "huruf"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S196"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 49,
+   "lines": [
+    49
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.capai",
+   "sentence": "s(\"hasilbelajar.capai\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(capai, locale)",
+     "line": 49
+    },
+    {
+     "ph": "m",
+     "value": "format.number(terhitung.length, locale)",
+     "line": 49
+    }
+   ],
+   "declared": [
+    "m",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S197"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 50,
+   "lines": [
+    50
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.belum_ditentukan",
+   "sentence": "s(\"hasilbelajar.belum_ditentukan\")",
+   "fills": [
+    {
+     "ph": "k",
+     "value": "format.number(terhitung.length - dinilai.length, locale)",
+     "line": 50
+    }
+   ],
+   "declared": [
+    "k"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S198"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 52,
+   "lines": [
+    52
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.selesai",
+   "sentence": "s(\"hasilbelajar.selesai\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(terhitung.length, locale)",
+     "line": 52
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S199"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 67,
+   "lines": [
+    67
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.ulang",
+   "sentence": "s(\"hasilbelajar.ulang\")",
+   "fills": [
+    {
+     "ph": "daftar",
+     "value": "daftarUlang",
+     "line": 67
+    }
+   ],
+   "declared": [
+    "daftar"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S200"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 68,
+   "lines": [
+    68
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.ulang_banyak",
+   "sentence": "s(\"hasilbelajar.ulang_banyak\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(nUlang, locale)",
+     "line": 68
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S201"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 69,
+   "lines": [
+    69
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.baca_lagi",
+   "sentence": "s(\"hasilbelajar.baca_lagi\")",
+   "fills": [
+    {
+     "ph": "daftar",
+     "value": "daftarBaca",
+     "line": 69
+    }
+   ],
+   "declared": [
+    "daftar"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S202"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 70,
+   "lines": [
+    70
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.baca_lagi_banyak",
+   "sentence": "s(\"hasilbelajar.baca_lagi_banyak\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(nBaca, locale)",
+     "line": 70
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S203"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 86,
+   "lines": [
+    86
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.ditutup_awal",
+   "sentence": "s(\"hasilbelajar.ditutup_awal\")",
+   "fills": [
+    {
+     "ph": "persen",
+     "value": "b.awal !== null ? format.percent(b.awal, locale) : \"\"",
+     "line": 86
+    }
+   ],
+   "declared": [
+    "persen"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S204"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 123,
+   "lines": [
+    123
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.nilai",
+   "sentence": "s(\"hasilbelajar.nilai\")",
+   "fills": [
+    {
+     "ph": "b",
+     "value": "format.number(b.benar, locale)",
+     "line": 123
+    },
+    {
+     "ph": "t",
+     "value": "format.number(b.total, locale)",
+     "line": 123
+    }
+   ],
+   "declared": [
+    "b",
+    "t"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S205"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 166,
+   "lines": [
+    166
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.nilai",
+   "sentence": "s(\"hasilbelajar.nilai\")",
+   "fills": [
+    {
+     "ph": "b",
+     "value": "format.number(g.benar, locale)",
+     "line": 166
+    },
+    {
+     "ph": "t",
+     "value": "format.number(g.total, locale)",
+     "line": 166
+    }
+   ],
+   "declared": [
+    "b",
+    "t"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S206"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 195,
+   "lines": [
+    195
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.lanjutkan",
+   "sentence": "s(\"hasilbelajar.lanjutkan\")",
+   "fills": [
+    {
+     "ph": "judul",
+     "value": "b.judul",
+     "line": 195
+    }
+   ],
+   "declared": [
+    "judul"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S207"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 197,
+   "lines": [
+    197
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.berikutnya_ulang",
+   "sentence": "s(\"hasilbelajar.berikutnya_ulang\")",
+   "fills": [
+    {
+     "ph": "daftar",
+     "value": "ulangBelum.map((b) => b.judul).join(\", \")",
+     "line": 197
+    }
+   ],
+   "declared": [
+    "daftar"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S208"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 198,
+   "lines": [
+    198
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.berikutnya_baca_lagi",
+   "sentence": "s(\"hasilbelajar.berikutnya_baca_lagi\")",
+   "fills": [
+    {
+     "ph": "daftar",
+     "value": "bacaBelum.map((b) => b.judul).join(\", \")",
+     "line": 198
+    }
+   ],
+   "declared": [
+    "daftar"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S209"
+  },
+  {
+   "file": "src/components/laporan/KomposisiMurid.tsx",
+   "line": 200,
+   "lines": [
+    200
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.buka_bab",
+   "sentence": "s(\"hasilbelajar.buka_bab\")",
+   "fills": [
+    {
+     "ph": "judul",
+     "value": "b.judul",
+     "line": 200
+    }
+   ],
+   "declared": [
+    "judul"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S210"
+  },
+  {
+   "file": "src/components/laporan/KomposisiPengembangan.tsx",
+   "line": 60,
+   "lines": [
+    60
+   ],
+   "kind": "literal",
+   "key": "pengembangan.belum_mulai",
+   "sentence": "s(\"pengembangan.belum_mulai\")",
+   "fills": [
+    {
+     "ph": "daftar",
+     "value": "daftarKata(belumMulai, locale)",
+     "line": 60
+    }
+   ],
+   "declared": [
+    "daftar"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S211"
+  },
+  {
+   "file": "src/components/laporan/KomposisiPengembangan.tsx",
+   "line": 91,
+   "lines": [
+    91
+   ],
+   "kind": "literal",
+   "key": "pengembangan.pelajaran_dari",
+   "sentence": "s(\"pengembangan.pelajaran_dari\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(p.pelajaran.selesai, locale)",
+     "line": 91
+    },
+    {
+     "ph": "m",
+     "value": "format.number(p.pelajaran.jumlah, locale)",
+     "line": 91
+    }
+   ],
+   "declared": [
+    "m",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S212"
+  },
+  {
+   "file": "src/components/laporan/KomposisiPengembangan.tsx",
+   "line": 110,
+   "lines": [
+    110
+   ],
+   "kind": "literal",
+   "key": "pengembangan.tanpa_paket",
+   "sentence": "s(\"pengembangan.tanpa_paket\")",
+   "fills": [
+    {
+     "ph": "daftar",
+     "value": "tanpaPaket.map((o) => o.nama).join(\", \")",
+     "line": 110
+    }
+   ],
+   "declared": [
+    "daftar"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S213"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 92,
+   "lines": [
+    92
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.zona",
+   "sentence": "s(\"laporan.sekolah.zona\")",
+   "fills": [
+    {
+     "ph": "penguatan",
+     "value": "s(\"kesiapan.butuh_pendampingan\")",
+     "line": 92
+    },
+    {
+     "ph": "berkembang",
+     "value": "s(\"kesiapan.perlu_review\")",
+     "line": 92
+    },
+    {
+     "ph": "mantap",
+     "value": "s(\"kesiapan.siap_sertifikasi\")",
+     "line": 92
+    }
+   ],
+   "declared": [
+    "berkembang",
+    "mantap",
+    "penguatan"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S214"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 117,
+   "lines": [
+    117
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.bawah_ket",
+   "sentence": "s(\"laporan.sekolah.bawah_ket\")",
+   "fills": [
+    {
+     "ph": "pita",
+     "value": "s(pitaDari(0))",
+     "line": 117
+    }
+   ],
+   "declared": [
+    "pita"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S215"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 133,
+   "lines": [
+    133
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(kunci)",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(n, locale)",
+     "line": 133
+    },
+    {
+     "ph": "m",
+     "value": "format.number(minimumDomain, locale)",
+     "line": 133
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S216"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 151,
+   "lines": [
+    151
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.naik",
+   "sentence": "s(\"laporan.sekolah.naik\")",
+   "fills": [
+    {
+     "ph": "nilai",
+     "value": "nilaiMetrik(\"institution.net_gain\", Number(naik.value), locale)",
+     "line": 151
+    }
+   ],
+   "declared": [
+    "nilai"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S217"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 155,
+   "lines": [
+    155,
+    156
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.perhatian_banyak",
+   "sentence": "s(\"laporan.sekolah.perhatian_banyak\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(rendah.length, locale)",
+     "line": 155
+    },
+    {
+     "ph": "pita",
+     "value": "s(\"kesiapan.butuh_pendampingan\")",
+     "line": 155
+    },
+    {
+     "ph": "nama",
+     "value": "namaDomain(rendah[rendah.length - 1])",
+     "line": 156
+    },
+    {
+     "ph": "p",
+     "value": "format.percent(Number(rendah[rendah.length - 1].mean_score), locale)",
+     "line": 156
+    }
+   ],
+   "declared": [
+    "n",
+    "nama",
+    "p",
+    "pita"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S218"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 157,
+   "lines": [
+    157
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.perhatian",
+   "sentence": "s(\"laporan.sekolah.perhatian\")",
+   "fills": [
+    {
+     "ph": "daftar",
+     "value": "daftarKata(rendah.map((d) => namaDomain(d)), locale)",
+     "line": 157
+    },
+    {
+     "ph": "pita",
+     "value": "s(\"kesiapan.butuh_pendampingan\")",
+     "line": 157
+    }
+   ],
+   "declared": [
+    "daftar",
+    "pita"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S219"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 170,
+   "lines": [
+    170
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.kenaikan_dari_pasangan",
+   "sentence": "s(\"laporan.komposisi.kenaikan_dari_pasangan\")",
+   "fills": [
+    {
+     "ph": "p",
+     "value": "format.number(e.pairs, locale)",
+     "line": 170
+    },
+    {
+     "ph": "n",
+     "value": "format.number(n2, locale)",
+     "line": 170
+    }
+   ],
+   "declared": [
+    "n",
+    "p"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S220"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 171,
+   "lines": [
+    171
+   ],
+   "kind": "literal",
+   "key": "laporan.komposisi.kenaikan_dari",
+   "sentence": "s(\"laporan.komposisi.kenaikan_dari\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(n2, locale)",
+     "line": 171
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S221"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 176,
+   "lines": [
+    176
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.dasar_gerbang",
+   "sentence": "s(\"laporan.sekolah.dasar_gerbang\")",
+   "fills": [
+    {
+     "ph": "s",
+     "value": "format.number(e.sittings, locale)",
+     "line": 176
+    },
+    {
+     "ph": "n",
+     "value": "format.number(n2, locale)",
+     "line": 176
+    }
+   ],
+   "declared": [
+    "n",
+    "s"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S222"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 177,
+   "lines": [
+    177
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.dasar_gerbang_murid",
+   "sentence": "s(\"laporan.sekolah.dasar_gerbang_murid\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(n2, locale)",
+     "line": 177
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S223"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 179,
+   "lines": [
+    179
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.dasar_gerbang_tidak_berlaku",
+   "sentence": "s(\"laporan.sekolah.dasar_gerbang_tidak_berlaku\")",
+   "fills": [
+    {
+     "ph": "k",
+     "value": "format.number(e.not_applicable, locale)",
+     "line": 179
+    }
+   ],
+   "declared": [
+    "k"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S224"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 183,
+   "lines": [
+    183,
+    184
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.dasar_sertifikat",
+   "sentence": "s(\"laporan.sekolah.dasar_sertifikat\")",
+   "fills": [
+    {
+     "ph": "v",
+     "value": "format.number(v, locale)",
+     "line": 183
+    },
+    {
+     "ph": "n",
+     "value": "format.number(n2, locale)",
+     "line": 184
+    },
+    {
+     "ph": "d",
+     "value": "format.number(Math.max(0, n2 - v), locale)",
+     "line": 184
+    }
+   ],
+   "declared": [
+    "d",
+    "n",
+    "v"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S225"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 198,
+   "lines": [
+    198,
+    199
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.ranah_baik",
+   "sentence": "s(\"laporan.sekolah.ranah_baik\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(baik, locale)",
+     "line": 198
+    },
+    {
+     "ph": "m",
+     "value": "format.number(urut.length, locale)",
+     "line": 198
+    },
+    {
+     "ph": "berkembang",
+     "value": "s(\"kesiapan.perlu_review\")",
+     "line": 199
+    },
+    {
+     "ph": "mantap",
+     "value": "s(\"kesiapan.siap_sertifikasi\")",
+     "line": 199
+    }
+   ],
+   "declared": [
+    "berkembang",
+    "m",
+    "mantap",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S226"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 215,
+   "lines": [
+    215
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.ranah_tertahan_semua",
+   "sentence": "s(\"laporan.sekolah.ranah_tertahan_semua\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(domain.length, locale)",
+     "line": 215
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S227"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 260,
+   "lines": [
+    260,
+    261
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(r.withheld === \"class\" ? \"laporan.sekolah.angkatan_belum.kelas\" : r.withheld === \"moved\" ? \"lapora",
+   "fills": [
+    {
+     "ph": "nama",
+     "value": "r.cohort_node_id ? (tempat[r.cohort_node_id] || \"—\") : s(\"laporan.sekolah.angkatan_tak_ter",
+     "line": 260
+    },
+    {
+     "ph": "m",
+     "value": "format.number(Number(r.needed ?? 0), locale)",
+     "line": 261
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S228"
+  },
+  {
+   "file": "src/components/laporan/KomposisiSekolah.tsx",
+   "line": 301,
+   "lines": [
+    301
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.berikutnya_kesiapan",
+   "sentence": "s(\"laporan.sekolah.berikutnya_kesiapan\")",
+   "fills": [
+    {
+     "ph": "huruf",
+     "value": "hKesiapan",
+     "line": 301
+    }
+   ],
+   "declared": [
+    "huruf"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S229"
+  },
+  {
+   "file": "src/components/mengajar/AkhiriPenugasan.tsx",
+   "line": 98,
+   "lines": [
+    98
+   ],
+   "kind": "literal",
+   "key": "mengajar.akhiri.tanya",
+   "sentence": "s(\"mengajar.akhiri.tanya\")",
+   "fills": [
+    {
+     "ph": "kursus",
+     "value": "kursus",
+     "line": 98
+    }
+   ],
+   "declared": [
+    "kursus"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "attribute (JSX)",
+   "id": "W1-S230"
+  },
+  {
+   "file": "src/components/mengajar/AkhiriPenugasan.tsx",
+   "line": 102,
+   "lines": [
+    102
+   ],
+   "kind": "literal",
+   "key": "mengajar.akhiri.tanya_tarik",
+   "sentence": "s(\"mengajar.akhiri.tanya_tarik\")",
+   "fills": [
+    {
+     "ph": "kursus",
+     "value": "kursus",
+     "line": 102
+    }
+   ],
+   "declared": [
+    "kursus"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "attribute (JSX)",
+   "id": "W1-S231"
+  },
+  {
+   "file": "src/components/mengajar/AturPengerjaan.tsx",
+   "line": 63,
+   "lines": [
+    63
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(kunciKodePengerjaan(k))",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "kelasNama ?? \"\"",
+     "line": 63
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S232"
+  },
+  {
+   "file": "src/components/mengajar/UbahJadwal.tsx",
+   "line": 46,
+   "lines": [
+    46
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(kunciKodePengerjaan(kode))",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "kelasNama ?? \"\"",
+     "line": 46
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S233"
+  },
+  {
+   "file": "src/components/pelajaran/Halaman.tsx",
+   "line": 39,
+   "lines": [
+    39
+   ],
+   "kind": "literal",
+   "key": "pelajaran.visual.pecahan",
+   "sentence": "t(\"pelajaran.visual.pecahan\", \"learner\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(num)",
+     "line": 39
+    },
+    {
+     "ph": "m",
+     "value": "String(den)",
+     "line": 39
+    }
+   ],
+   "declared": [
+    "m",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "attribute (JSX)",
+   "id": "W1-S234"
+  },
+  {
+   "file": "src/components/pemeliharaan/PengingatPemeliharaan.tsx",
+   "line": 106,
+   "lines": [
+    106
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.tempat.kelas",
+   "sentence": "s(\"pemeliharaan.tempat.kelas\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "jendela.kelas.join(\", \")",
+     "line": 106
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S235"
+  },
+  {
+   "file": "src/components/pemeliharaan/PengingatPemeliharaan.tsx",
+   "line": 107,
+   "lines": [
+    107
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.tempat.sekolah",
+   "sentence": "s(\"pemeliharaan.tempat.sekolah\")",
+   "fills": [
+    {
+     "ph": "sekolah",
+     "value": "jendela.sekolah ?? \"\"",
+     "line": 107
+    }
+   ],
+   "declared": [
+    "sekolah"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S236"
+  },
+  {
+   "file": "src/components/pemeliharaan/PengingatPemeliharaan.tsx",
+   "line": 111,
+   "lines": [
+    111
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.tempat.berlangsung",
+   "sentence": "s(\"pemeliharaan.tempat.berlangsung\")",
+   "fills": [
+    {
+     "ph": "untuk",
+     "value": "untuk",
+     "line": 111
+    }
+   ],
+   "declared": [
+    "untuk"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S237"
+  },
+  {
+   "file": "src/components/pemeliharaan/PengingatPemeliharaan.tsx",
+   "line": 113,
+   "lines": [
+    113
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.tempat.arti",
+   "sentence": "s(\"pemeliharaan.tempat.arti\")",
+   "fills": [
+    {
+     "ph": "untuk",
+     "value": "untuk",
+     "line": 113
+    }
+   ],
+   "declared": [
+    "untuk"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S238"
+  },
+  {
+   "file": "src/components/pemeliharaan/PengingatPemeliharaan.tsx",
+   "line": 128,
+   "lines": [
+    128
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.basi.kelas",
+   "sentence": "s(\"pemeliharaan.basi.kelas\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "jendela.kelas.join(\", \")",
+     "line": 128
+    }
+   ],
+   "declared": [
+    "jam",
+    "jam_baca",
+    "kelas"
+   ],
+   "l2": "MISMATCH",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S239"
+  },
+  {
+   "file": "src/components/pemeliharaan/PengingatPemeliharaan.tsx",
+   "line": 130,
+   "lines": [
+    130
+   ],
+   "kind": "other-expression",
+   "key": null,
+   "sentence": "(jendela.kelas ? s(\"pemeliharaan.basi.kelas\").replace(\"{kelas}\", jendela.kelas.join(\", \"))\n         ",
+   "fills": [
+    {
+     "ph": "jam_baca",
+     "value": "bacaTerakhir ? jamJendela(bacaTerakhir, jendela) : \"—\"",
+     "line": 130
+    },
+    {
+     "ph": "jam",
+     "value": "jamPenuh(jendela.mulai, jendela, kini, locale)",
+     "line": 130
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S240"
+  },
+  {
+   "file": "src/components/pemeliharaan/PengingatPemeliharaan.tsx",
+   "line": 133,
+   "lines": [
+    133
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.tempat.pukul",
+   "sentence": "s(\"pemeliharaan.tempat.pukul\")",
+   "fills": [
+    {
+     "ph": "untuk",
+     "value": "untuk",
+     "line": 133
+    }
+   ],
+   "declared": [
+    "untuk"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S241"
+  },
+  {
+   "file": "src/components/pemeliharaan/PengingatPemeliharaan.tsx",
+   "line": 138,
+   "lines": [
+    138
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.tempat.biasa",
+   "sentence": "s(\"pemeliharaan.tempat.biasa\")",
+   "fills": [
+    {
+     "ph": "untuk",
+     "value": "untuk",
+     "line": 138
+    }
+   ],
+   "declared": [
+    "untuk"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S242"
+  },
+  {
+   "file": "src/components/pendataan/BacaDanPetakan.tsx",
+   "line": 189,
+   "lines": [
+    189
+   ],
+   "kind": "literal",
+   "key": "pendataan.peta.tanpa_kelas",
+   "sentence": "s(\"pendataan.peta.tanpa_kelas\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(nTanpaTempat, locale)",
+     "line": 189
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S243"
+  },
+  {
+   "file": "src/components/pendataan/PeriksaDaftar.tsx",
+   "line": 60,
+   "lines": [
+    60
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(k)",
+   "fills": [
+    {
+     "ph": "a",
+     "value": "(_m, x: string) => (typeof v[x] === \"number\" ? format.number(v[x] as number, locale) : Str",
+     "line": 60
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S244"
+  },
+  {
+   "file": "src/components/peran/PeranSayaBerakhir.tsx",
+   "line": 32,
+   "lines": [
+    32
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(kunci)",
+   "fills": [
+    {
+     "ph": "peran",
+     "value": "peran(r.role)",
+     "line": 32
+    },
+    {
+     "ph": "tempat",
+     "value": "r.tempat ?? \"\"",
+     "line": 32
+    },
+    {
+     "ph": "tanggal",
+     "value": "tanggal(r.valid_until, \"baca\", locale, r.zona)",
+     "line": 32
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S245"
+  },
+  {
+   "file": "src/components/pimpinan/KesiapanMapel.tsx",
+   "line": 24,
+   "lines": [
+    24
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.mapel_cukup",
+   "sentence": "s(\"laporan.sekolah.mapel_cukup\")",
+   "fills": [
+    {
+     "ph": "mapel",
+     "value": "m.mapel",
+     "line": 24
+    },
+    {
+     "ph": "n",
+     "value": "format.number(m.cukup, locale)",
+     "line": 24
+    },
+    {
+     "ph": "m",
+     "value": "format.number(m.semua, locale)",
+     "line": 24
+    }
+   ],
+   "declared": [
+    "m",
+    "mapel",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S246"
+  },
+  {
+   "file": "src/components/pimpinan/KesiapanMapel.tsx",
+   "line": 27,
+   "lines": [
+    27
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.mapel_belum_ada",
+   "sentence": "s(\"laporan.sekolah.mapel_belum_ada\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "r.kelas",
+     "line": 27
+    }
+   ],
+   "declared": [
+    "kelas"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S247"
+  },
+  {
+   "file": "src/components/pimpinan/KesiapanMapel.tsx",
+   "line": 28,
+   "lines": [
+    28
+   ],
+   "kind": "literal",
+   "key": "laporan.sekolah.mapel_belum_cukup",
+   "sentence": "s(\"laporan.sekolah.mapel_belum_cukup\")",
+   "fills": [
+    {
+     "ph": "kelas",
+     "value": "r.kelas",
+     "line": 28
+    },
+    {
+     "ph": "ada",
+     "value": "format.number(r.ada, locale)",
+     "line": 28
+    },
+    {
+     "ph": "perlu",
+     "value": "format.number(r.perlu, locale)",
+     "line": 28
+    }
+   ],
+   "declared": [
+    "ada",
+    "kelas",
+    "perlu"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S248"
+  },
+  {
+   "file": "src/components/sertifikat/CetakKeadaan.tsx",
+   "line": 39,
+   "lines": [
+    39,
+    40,
+    41,
+    42
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(kunci)",
+   "fills": [
+    {
+     "ph": "nomor",
+     "value": "nomor",
+     "line": 39
+    },
+    {
+     "ph": "sekolah",
+     "value": "sekolah ?? \"\"",
+     "line": 40
+    },
+    {
+     "ph": "tanggal_terbit",
+     "value": "tanggal(terbitIso)",
+     "line": 41
+    },
+    {
+     "ph": "?",
+     "value": "tanggalIso ? tanggal(tanggalIso) : \"\"",
+     "line": 42
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": true,
+   "sink": "plain text (email, print, PDF or file): by file path",
+   "id": "W1-S249"
+  },
+  {
+   "file": "src/components/sertifikat/FormCabut.tsx",
+   "line": 42,
+   "lines": [
+    42
+   ],
+   "kind": "literal",
+   "key": "sertifikat.cabut.tombol",
+   "sentence": "s(\"sertifikat.cabut.tombol\")",
+   "fills": [
+    {
+     "ph": "nomor",
+     "value": "nomor",
+     "line": 42
+    }
+   ],
+   "declared": [
+    "nomor"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "JSX text",
+   "id": "W1-S250"
+  },
+  {
+   "file": "src/components/sertifikat/FormTerbitUlang.tsx",
+   "line": 62,
+   "lines": [
+    62,
+    63,
+    64
+   ],
+   "kind": "literal",
+   "key": "sertifikat.ganti.hasil_dihitung_ulang",
+   "sentence": "s(\"sertifikat.ganti.hasil_dihitung_ulang\")",
+   "fills": [
+    {
+     "ph": "asli",
+     "value": "pratinjau.dihitung_ulang.asli === null ? \"—\" : format.percent(pratinjau.dihitung_ulang.asl",
+     "line": 62
+    },
+    {
+     "ph": "baru",
+     "value": "pratinjau.dihitung_ulang.baru === null ? \"—\" : format.percent(pratinjau.dihitung_ulang.bar",
+     "line": 63
+    },
+    {
+     "ph": "keadaan",
+     "value": "s(`sertifikat.ganti.keadaan.${pratinjau.dihitung_ulang.keadaan}` as HleEvent)",
+     "line": 64
+    }
+   ],
+   "declared": [
+    "asli",
+    "baru",
+    "keadaan"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S251"
+  },
+  {
+   "file": "src/components/siklus/HasilBersertifikasi.tsx",
+   "line": 113,
+   "lines": [
+    113
+   ],
+   "kind": "literal",
+   "key": "hasilbelajar.nilai",
+   "sentence": "s(\"hasilbelajar.nilai\")",
+   "fills": [
+    {
+     "ph": "b",
+     "value": "format.number(hitungan.benar, locale)",
+     "line": 113
+    },
+    {
+     "ph": "t",
+     "value": "format.number(hitungan.total, locale)",
+     "line": 113
+    }
+   ],
+   "declared": [
+    "b",
+    "t"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S252"
+  },
+  {
+   "file": "src/components/siklus/HasilBersertifikasi.tsx",
+   "line": 115,
+   "lines": [
+    115
+   ],
+   "kind": "literal",
+   "key": "hasil.percobaan_ke",
+   "sentence": "s(\"hasil.percobaan_ke\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(outcome.percobaan_ke, locale)",
+     "line": 115
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S253"
+  },
+  {
+   "file": "src/components/siklus/HasilTanpaPutusan.tsx",
+   "line": 21,
+   "lines": [
+    21
+   ],
+   "kind": "literal",
+   "key": "hasil.percobaan_ke",
+   "sentence": "t(\"hasil.percobaan_ke\", \"learner\", { locale })",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(percobaanKe, locale)",
+     "line": 21
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S254"
+  },
+  {
+   "file": "src/components/studio/DrafAi.tsx",
+   "line": 93,
+   "lines": [
+    93
+   ],
+   "kind": "literal",
+   "key": "studio.ai.siap_di",
+   "sentence": "s(\"studio.ai.siap_di\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(n, locale)",
+     "line": 93
+    }
+   ],
+   "declared": [
+    "judul",
+    "n"
+   ],
+   "l2": "MISMATCH",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S255"
+  },
+  {
+   "file": "src/components/studio/DrafAi.tsx",
+   "line": 96,
+   "lines": [
+    96
+   ],
+   "kind": "literal",
+   "key": "studio.ai.siap",
+   "sentence": "s(\"studio.ai.siap\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(n, locale)",
+     "line": 96
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S256"
+  },
+  {
+   "file": "src/components/studio/DrafAi.tsx",
+   "line": 149,
+   "lines": [
+    149
+   ],
+   "kind": "literal",
+   "key": "studio.ai.teks_petunjuk",
+   "sentence": "s(\"studio.ai.teks_petunjuk\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(MAKS_TEKS, locale)",
+     "line": 149
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S257"
+  },
+  {
+   "file": "src/components/studio/DrafAi.tsx",
+   "line": 171,
+   "lines": [
+    171
+   ],
+   "kind": "literal",
+   "key": "studio.ai.bekerja",
+   "sentence": "s(\"studio.ai.bekerja\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(jumlah, locale)",
+     "line": 171
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S258"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 373,
+   "lines": [
+    373
+   ],
+   "kind": "literal",
+   "key": "studio.kunci.dampak.penjelasan_hilang",
+   "sentence": "s(\"studio.kunci.dampak.penjelasan_hilang\")",
+   "fills": [
+    {
+     "ph": "x",
+     "value": "o.label",
+     "line": 373
+    }
+   ],
+   "declared": [
+    "x"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "JSX text",
+   "id": "W1-S259"
+  },
+  {
+   "file": "src/components/studio/ai-kata.tsx",
+   "line": 14,
+   "lines": [
+    14
+   ],
+   "kind": "literal",
+   "key": "galat.ai_belum_diterima",
+   "sentence": "s(\"galat.ai_belum_diterima\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(n, locale)",
+     "line": 14
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S260"
+  },
+  {
+   "file": "src/lib/galat-kontrak.ts",
+   "line": 563,
+   "lines": [
+    563
+   ],
+   "kind": "variable",
+   "key": null,
+   "sentence": "kalimat",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "String(h.n)",
+     "line": 563
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S261"
+  },
+  {
+   "file": "src/lib/kisi-sel.ts",
+   "line": 106,
+   "lines": [
+    106
+   ],
+   "kind": "literal",
+   "key": "kisi.tanggal.selesai",
+   "sentence": "s(\"kisi.tanggal.selesai\")",
+   "fills": [
+    {
+     "ph": "tanggal",
+     "value": "z",
+     "line": 106
+    }
+   ],
+   "declared": [
+    "tanggal"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S262"
+  },
+  {
+   "file": "src/lib/kisi-sel.ts",
+   "line": 110,
+   "lines": [
+    110
+   ],
+   "kind": "literal",
+   "key": "kisi.tanggal.selesai_rentang",
+   "sentence": "s(\"kisi.tanggal.selesai_rentang\")",
+   "fills": [
+    {
+     "ph": "dari",
+     "value": "awal",
+     "line": 110
+    },
+    {
+     "ph": "sampai",
+     "value": "z",
+     "line": 110
+    }
+   ],
+   "declared": [
+    "dari",
+    "sampai"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S263"
+  },
+  {
+   "file": "src/lib/pemeliharaan-kontrak.ts",
+   "line": 68,
+   "lines": [
+    68
+   ],
+   "kind": "literal",
+   "key": "pemeliharaan.alasan.baris",
+   "sentence": "s(\"pemeliharaan.alasan.baris\")",
+   "fills": [
+    {
+     "ph": "alasan",
+     "value": "isi",
+     "line": 68
+    }
+   ],
+   "declared": [
+    "alasan"
+   ],
+   "l2": "match",
+   "person": true,
+   "sink": "string value, to trace",
+   "id": "W1-S264"
+  },
+  {
+   "file": "src/lib/pendataan-kontrak.ts",
+   "line": 438,
+   "lines": [
+    438
+   ],
+   "kind": "variable",
+   "key": null,
+   "sentence": "teks",
+   "fills": [
+    {
+     "ph": "a",
+     "value": "(semua, kunci: string) => (Object.prototype.hasOwnProperty.call(isi, kunci) ? isi[kunci] :",
+     "line": 438
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S265"
+  },
+  {
+   "file": "src/lib/pengerjaan-kontrak.ts",
+   "line": 265,
+   "lines": [
+    265
+   ],
+   "kind": "literal",
+   "key": "hasil.diakhiri_guru",
+   "sentence": "t(\"hasil.diakhiri_guru\", \"learner\", { locale })",
+   "fills": [
+    {
+     "ph": "instrumen",
+     "value": "instrumen",
+     "line": 265
+    },
+    {
+     "ph": "waktu",
+     "value": "waktu",
+     "line": 265
+    }
+   ],
+   "declared": [
+    "instrumen",
+    "waktu"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S266"
+  },
+  {
+   "file": "src/lib/pengerjaan-kontrak.ts",
+   "line": 281,
+   "lines": [
+    281
+   ],
+   "kind": "literal",
+   "key": "siklus.ditutup_sisa",
+   "sentence": "t(\"siklus.ditutup_sisa\", \"learner\", { locale })",
+   "fills": [
+    {
+     "ph": "durasi",
+     "value": "format.sisa((Date.parse(closes) - kini) / 1000, locale)",
+     "line": 281
+    }
+   ],
+   "declared": [
+    "durasi"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S267"
+  },
+  {
+   "file": "src/lib/pengerjaan-kontrak.ts",
+   "line": 292,
+   "lines": [
+    292
+   ],
+   "kind": "literal",
+   "key": "pengerjaan.sisa_jadwal",
+   "sentence": "t(\"pengerjaan.sisa_jadwal\", \"learner\", { locale })",
+   "fills": [
+    {
+     "ph": "durasi",
+     "value": "format.sisa((t0 - kini) / 1000, locale)",
+     "line": 292
+    }
+   ],
+   "declared": [
+    "durasi"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S268"
+  },
+  {
+   "file": "src/lib/saran-bab.ts",
+   "line": 60,
+   "lines": [
+    60
+   ],
+   "kind": "literal",
+   "key": "rekomendasi.dari.penguasaan",
+   "sentence": "t(\"rekomendasi.dari.penguasaan\", \"learner\", { locale })",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "format.number(percobaanKe, locale)",
+     "line": 60
+    }
+   ],
+   "declared": [
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S269"
+  },
+  {
+   "file": "src/lib/soal-layar.ts",
+   "line": 84,
+   "lines": [
+    84
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(k)",
+   "fills": [
+    {
+     "ph": "x",
+     "value": "m.label ?? \"\"",
+     "line": 84
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S270"
+  },
+  {
+   "file": "src/lib/soal-layar.ts",
+   "line": 119,
+   "lines": [
+    119
+   ],
+   "kind": "call-dynamic-key",
+   "key": null,
+   "sentence": "s(k)",
+   "fills": [
+    {
+     "ph": "x",
+     "value": "v",
+     "line": 119
+    }
+   ],
+   "declared": null,
+   "l2": "key not literal",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S271"
+  },
+  {
+   "file": "src/lib/soal-layar.ts",
+   "line": 120,
+   "lines": [
+    120
+   ],
+   "kind": "literal",
+   "key": "studio.soal.riwayat.kunci",
+   "sentence": "s(\"studio.soal.riwayat.kunci\")",
+   "fills": [
+    {
+     "ph": "dari",
+     "value": "p.key.from.join(\", \") || \"—\"",
+     "line": 120
+    },
+    {
+     "ph": "ke",
+     "value": "p.key.to.join(\", \") || \"—\"",
+     "line": 120
+    }
+   ],
+   "declared": [
+    "dari",
+    "ke"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S272"
+  },
+  {
+   "file": "src/lib/soal-layar.ts",
+   "line": 137,
+   "lines": [
+    137
+   ],
+   "kind": "literal",
+   "key": "studio.kunci.dampak",
+   "sentence": "s(\"studio.kunci.dampak\")",
+   "fills": [
+    {
+     "ph": "n",
+     "value": "angka(d.sesi_selesai)",
+     "line": 137
+    },
+    {
+     "ph": "k",
+     "value": "angka(d.sekolah)",
+     "line": 137
+    }
+   ],
+   "declared": [
+    "k",
+    "n"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S273"
+  },
+  {
+   "file": "src/lib/soal-layar.ts",
+   "line": 138,
+   "lines": [
+    138,
+    139
+   ],
+   "kind": "literal",
+   "key": "studio.kunci.dampak.bila",
+   "sentence": "s(\"studio.kunci.dampak.bila\")",
+   "fills": [
+    {
+     "ph": "a",
+     "value": "angka(d.hasil_berubah)",
+     "line": 138
+    },
+    {
+     "ph": "b",
+     "value": "angka(d.putusan_target_berubah)",
+     "line": 138
+    },
+    {
+     "ph": "c",
+     "value": "angka(d.sertifikat_ditinjau)",
+     "line": 139
+    },
+    {
+     "ph": "d",
+     "value": "angka(d.sertifikat_baru_layak)",
+     "line": 139
+    }
+   ],
+   "declared": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "l2": "match",
+   "person": false,
+   "sink": "string value, to trace",
+   "id": "W1-S274"
+  }
+ ],
+ "other": [
+  {
+   "file": "src/app/belajar/[tugas]/sertifikat/page.tsx",
+   "line": 358,
+   "text": "{nomor}",
+   "via": "s(\"sertifikat.menggantikan\").split(\"{nomor}\")[0]",
+   "id": "W1-U001"
+  },
+  {
+   "file": "src/app/belajar/[tugas]/sertifikat/page.tsx",
+   "line": 360,
+   "text": "{nomor}",
+   "via": "s(\"sertifikat.menggantikan\").split(\"{nomor}\")[1]",
+   "id": "W1-U002"
+  },
+  {
+   "file": "src/app/mengajar/page.tsx",
+   "line": 272,
+   "text": "{n}",
+   "via": "s(\"mengajar.berjalan.menunggu\").split(\"{n}\").join",
+   "id": "W1-U003"
+  },
+  {
+   "file": "src/app/studio/integritas/page.tsx",
+   "line": 133,
+   "text": "{n}",
+   "via": "s(nLain === 1 ? \"studio.integritas.menunggu_lain_satu\" : \"studio.integritas.menunggu_lain\").split(\"{",
+   "id": "W1-U004"
+  },
+  {
+   "file": "src/app/studio/paket/[course]/page.tsx",
+   "line": 418,
+   "text": "{langkah}",
+   "via": "s(\"studio.state.explain.ACTION_REQUIRED\").split(\"{langkah}\").join",
+   "id": "W1-U005"
+  },
+  {
+   "file": "src/components/aktivasi/FormAktivasi.tsx",
+   "line": 314,
+   "text": "{nama}",
+   "via": "[sebelum, sesudah = \"\"] = s(staf.keadaan === \"BERAKHIR\" ? \"aktivasi.staf.peran_berakhir\" : \"aktivasi",
+   "id": "W1-U006"
+  },
+  {
+   "file": "src/components/aktivasi/KartuUlang.tsx",
+   "line": 111,
+   "text": "{nama}",
+   "via": "s(\"aktivasi.kartu_ulang.tidak_dapat_dipakai\").split(\"{nama}\").join",
+   "id": "W1-U007"
+  },
+  {
+   "file": "src/components/keamanan/AkunPlatform.tsx",
+   "line": 49,
+   "text": "{nama}",
+   "via": "s(akun.kartu ? \"akun.dibuka.kredensial_murid\" : \"akun.dibuka.kredensial_staf\").replace(/^✓\\s*/, \"\").",
+   "id": "W1-U008"
+  },
+  {
+   "file": "src/components/keamanan/AkunPlatform.tsx",
+   "line": 53,
+   "text": "{nama}",
+   "via": "s(\"akun.dibuka.kredensial_murid_tautan\").split(\"{nama}\").join",
+   "id": "W1-U009"
+  },
+  {
+   "file": "src/components/sertifikat/CetakKeadaan.tsx",
+   "line": 43,
+   "text": "{alamat}",
+   "via": "[periksaAwal, periksaAkhir] = s(\"cetak.periksa\").split(\"{alamat}\")",
+   "id": "W1-U010"
+  },
+  {
+   "file": "src/components/sertifikat/CetakKeadaan.tsx",
+   "line": 65,
+   "text": "{tanggal_cetak}",
+   "via": "[sebelum, sesudah] = sisa.split(\"{tanggal_cetak}\")",
+   "id": "W1-U011"
+  },
+  {
+   "file": "src/components/sertifikat/CetakKeadaan.tsx",
+   "line": 75,
+   "text": "{tanggal_cetak}",
+   "via": "[sebelum, sesudah] = t(\"cetak.tanggal_cetak\", \"learner\", { locale }).split(\"{tanggal_cetak}\")",
+   "id": "W1-U012"
+  },
+  {
+   "file": "src/components/sertifikat/KartuSertifikat.tsx",
+   "line": 181,
+   "text": "{kursus}",
+   "via": "i = kalimat.indexOf(\"{kursus}\")",
+   "id": "W1-U013"
+  },
+  {
+   "file": "src/components/sertifikat/KartuSertifikat.tsx",
+   "line": 186,
+   "text": "{kursus}",
+   "via": "i + \"{kursus}\".length",
+   "id": "W1-U014"
+  },
+  {
+   "file": "src/components/studio/DrafAi.tsx",
+   "line": 93,
+   "text": "{judul}",
+   "via": "[awal, akhir] = (n === 1 ? s(\"studio.ai.siap_di_satu\") : s(\"studio.ai.siap_di\").replace(\"{n}\", forma",
+   "id": "W1-U015"
+  },
+  {
+   "file": "src/lib/berjalan-tampil.ts",
+   "line": 18,
+   "text": "{tanggal}",
+   "via": "s(\"mengajar.berjalan.dibuka\").split(\"{tanggal}\").join",
+   "id": "W1-U016"
+  },
+  {
+   "file": "src/lib/berjalan-tampil.ts",
+   "line": 20,
+   "text": "{tanggal}",
+   "via": "s(\"mengajar.berjalan.ditutup\").split(\"{tanggal}\").join",
+   "id": "W1-U017"
+  },
+  {
+   "file": "src/lib/galat-kontrak.ts",
+   "line": 563,
+   "text": "{n}",
+   "via": "h.n !== null && kalimat.includes(\"{n}\")",
+   "id": "W1-U018"
+  },
+  {
+   "file": "src/lib/kaki-cetak.ts",
+   "line": 6,
+   "text": "{pilih}",
+   "via": "i = kalimat.indexOf(\"{pilih}\")",
+   "id": "W1-U019"
+  },
+  {
+   "file": "src/lib/kaki-cetak.ts",
+   "line": 7,
+   "text": "{pilih}",
+   "via": "i + \"{pilih}\".length",
+   "id": "W1-U020"
+  },
+  {
+   "file": "src/lib/menunggu.ts",
+   "line": 95,
+   "text": "{n}",
+   "via": "s(KUNCI[b.jenis]).split(\"{n}\").join",
+   "id": "W1-U021"
+  },
+  {
+   "file": "src/lib/siklus.ts",
+   "line": 493,
+   "text": "{batas}",
+   "via": "teks.batas.split(\"{batas}\").join",
+   "id": "W1-U022"
+  },
+  {
+   "file": "src/lib/siklus.ts",
+   "line": 494,
+   "text": "{n}",
+   "via": "isi.split(\"{n}\").join",
+   "id": "W1-U023"
+  }
+ ]
+}
