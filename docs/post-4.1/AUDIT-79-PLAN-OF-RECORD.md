@@ -3860,3 +3860,7 @@ Order: AR-E's existing closure gates first.
   - ci 49399055752: success, 19/19.
   - journeys 49399755099: success, with RELEASE_SHA ff6495fc in both jobs.
   - With S2, Z-UX and Daisy, the package is complete and sent to Sharon for FINAL.
+- **14 Dec 22:36Z — F1 merged.** PR #84 merged pinned to ff6495fc, after Sharon's FINAL at 22:35Z. Merge commit 81eaafd8.
+  - There is no migration, so there is no S8. Main's ci on 81eaafd8 is to be read and sent to Sharon for closure.
+  - F/G/H stands at 3 of 12 done. Next unit: H1.
+- **PR #83 (PR-28) updated to main** with a plain merge, head caa9798b. It merges after its CI. Then Pete's KB PR opens in that gap.
