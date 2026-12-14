@@ -3733,3 +3733,10 @@ Order: AR-E's existing closure gates first.
   - The net diff since af0983d8 is test-only, and the counted ratchet's plants were all seen red.
   - The three render tests went in and were reverted plainly (52dfd3e3, then 7c683829), because Bob's two notes crossed. There was no force-push and no hook bypass.
   - All of W1's gates are in except Sharon FINAL. She was sent the full evidence at 18:21Z.
+- **14 Dec 18:41Z — W1 merged.** PR #82 was merged pinned to 50db5074, with merge commit 1c3d6829, after Sharon's FINAL at 18:40Z.
+  - The diff is 113 files: no workflow, .claude, CLAUDE.md or supabase files. There is no migration, so there is no S8.
+  - Main's CI on the merge commit is to be read and reported to Sharon, who adds the closure line.
+  - **Carry-forwards to the owner's list:**
+    - each owning unit (S1, S2a, S4, the shell, the lesson page) removes its MASIH_ADA entry when that unit is accepted;
+    - FormAktivasi, FormCabut and FormTerbitUlang have no render test, by decision.
+  - F/G/H stands at 2 of 12 done. Next unit: F1.
