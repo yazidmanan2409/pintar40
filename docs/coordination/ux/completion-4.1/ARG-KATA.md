@@ -10,7 +10,7 @@
 2. **A rename lands in the unit that already changes its page** (Sharon's page-bounded rule, 7 Dec): each page changes once. The *page group* column says which unit that is. Where two units touch one page, the earlier one carries the key and the later one only re-checks it.
 3. **The guard stays.** Every words check of mine includes the `INTERNAL_WORDS` guard (a key outside the staff prefixes `studio.`, `config.`, `pimpinan.`, `pendataan.`, `audit.`, `menunggu.` must never show «Menunggu», «Wrong», «Failed», «Salah», «Incorrect», «Penalty», FROZEN and the rest).
 4. **Staff-only pages follow the same words.** A staff prefix exempts a key from the `INTERNAL_WORDS` guard only. It never exempts it from the concept list below.
-5. **No new CI rule is written from this record.** The six AR-G rules already in `kata-terlarang.json` become *enforced* as each unit lands (their `berlaku_sejak` says AR-G). Rules for the rows marked «reading check» cannot be machine-decided and stay with me.
+5. **No new CI rule is written from this record.** The seven AR-G rules already in `kata-terlarang.json` become *enforced* as each unit lands (their `berlaku_sejak` says AR-G). Rules for the rows marked «reading check» cannot be machine-decided and stay with me.
 6. **The unit's walk asks one question of every changed key:** is the word on screen the word in this record, in ID and EN at 1280, 390 and 320. I judge that from Z-UX's captures of the exact sha, as before.
 
 ## 1 · G3a: roles and people
@@ -127,6 +127,43 @@ The unit that builds these adds the `HleEvent` entries for `.satu`; the page pic
 
 Same table as `ARG-KATA-PERSIAPAN.md` (2 Dec), re-counted on `main` `407c5eed`: **29 hits, unchanged**. The replacements there stand. In short: `kartu PINTAR` → `Kartu PINTAR` (`lupa.pin.lede`, `idpage.lede`) · `Peserta` → `Murid` / `Students` on leaders' pages (`metrik.peserta.label`, `metrik.peserta_institusi.label`, `laporan.komposisi.tertahan_judul`) · `percobaan` → `kesempatan` (`studio.definisi.unit.percobaan`, `studio.definisi.f.percobaan`) · EN `learner` → `student` (11 keys) · `surel` → `email` (`orang.email.ok.aktif`) · EN `academic year` → `school year` (9 keys) · `Demonstrasi` → `Peragaan publik` (`mengajar.instrumen.PUBLIC_DEMO`).
 
+### 5.1 The 29 keys, with their replacement text (W1 turns the AR-G rules on with exactly these)
+
+Each text is today's, with only the retired word changed; the sentence is otherwise the same. «unchanged» means that language has no hit. I re-ran the seven AR-G rules on the new texts: **0 hits**. Two ENs differ from a plain word swap and are decided here: `laporan.komposisi.tertahan_judul` EN «Participants» → **Students** (the ID «Peserta» → «Murid» is the same count of students on a leaders' page), and `mengajar.instrumen.PUBLIC_DEMO` EN «Demonstration» → **Public Demonstration** (the glossary's EN). None of the 29 is an official-record key (a certificate, a letter, an email body): `orang.email.ok.aktif` is an on-screen confirmation line, not the email sent. The «kamu» guard therefore has nothing to do in W1. `config.kesehatan.cek.learner_rpcs_guarded_ok` is not among the 29 (the rule's `izin` allows it).
+
+| Key | ID | EN |
+|---|---|---|
+| `lupa.pin.lede` | «Ketik PINTAR ID yang ada di Kartu PINTAR Anda dan PIN pribadi Anda. Setelah itu Anda membuat password baru.» | unchanged |
+| `idpage.lede` | «Ini PINTAR ID dari sebuah Kartu PINTAR. PINTAR ID bukan kunci: untuk masuk, pemiliknya memakai email atau nama pengguna dan password.» | unchanged |
+| `metrik.peserta.label` | «Murid» | unchanged |
+| `metrik.peserta_institusi.label` | «Murid» | unchanged |
+| `laporan.komposisi.tertahan_judul` | «Murid» | «Students» |
+| `studio.definisi.unit.percobaan` | «kesempatan paling banyak» | unchanged |
+| `studio.definisi.f.percobaan` | «Batas kesempatan» | unchanged |
+| `pengerjaan.galat.sitting_not_allowed` | unchanged | «You cannot manage students' sittings in this class.» |
+| `pengerjaan.galat.sitting_learner_suspended` | unchanged | «This sitting can be resumed or ended only after the student's account is active again.» |
+| `pengerjaan.galat.attempt_sitting_open` | unchanged | «This student still has an open sitting. End or resume it before requesting another attempt.» |
+| `pengerjaan.galat.attempt_not_needed` | unchanged | «This student can still start this assessment.» |
+| `pengerjaan.galat.attempt_request_open` | unchanged | «A request for this student and assessment is already waiting for a decision.» |
+| `atur.izinkan.tidak_ada` | unchanged | «This student is no longer working on this assessment. Nothing was allowed.» |
+| `studio.soal.galat.release_state_not_visible` | unchanged | «This material's state is read only by its class's teachers and students.» |
+| `studio.catatan.petunjuk` | unchanged | «What does this option show about how students think? Do not name any student or include any student's data. Students never see this note, and it changes no question or score. Up to 1000 characters.» |
+| `masuk.dibuka_kembali_baru` | unchanged | «An account that was just reopened uses a new password or PIN. Staff: make a new password with «Forgot your password?». Students: ask your school for a new PIN.» |
+| `galat.ai_data_pribadi` | unchanged | «This source seems to contain a student's name or data, so it was not sent. Remove student data from the source, then try again.» |
+| `studio.ai.teks_petunjuk` | unchanged | «Do not paste any student's name or data. Up to {n} characters.» |
+| `orang.email.ok.aktif` | «Email dikoreksi. Orangnya masuk dengan alamat baru; PINTAR mengirim email keamanan ke alamat lama dan alamat baru.» | unchanged |
+| `config.pindah.arti` | unchanged | «Move a student to another Kelas in this school, in the same school year, or place a student recorded in a Tingkat into one of its classes. They stay the same student. What they have already done stays recorded with the class where they did it, and their old class no longer counts them as a current student.» |
+| `config.pindah.tanpa_tujuan` | unchanged | «There is no other Kelas in this school year. Create the destination Kelas under School structure first.» |
+| `config.label.period_from` | unchanged | «From school year» |
+| `config.label.period_to` | unchanged | «To school year» |
+| `config.struktur.galat.tahun_di_luar` | unchanged | «Use the current school year, the one before or the one after.» |
+| `galat.rollover_input_incomplete` | unchanged | «Choose the school years to move from and to, then a destination class for at least one class.» |
+| `galat.move_other_year` | unchanged | «The destination class is in another school year. Students move into the next school year through the school-year rollover.» |
+| `galat.rollover_done` | unchanged | «Class memberships moved to the new school year:» |
+| `mengajar.sedia.kode.assign_class_invalid` | unchanged | «This class is inactive or has no school year.» |
+| `mengajar.instrumen.PUBLIC_DEMO` | «Peragaan publik» | «Public Demonstration» |
+
+
 **Found on re-reading `main` (not in the 2 Dec table), each with its decision:**
 
 | Key group | Today | Decision |
@@ -154,3 +191,13 @@ Same table as `ARG-KATA-PERSIAPAN.md` (2 Dec), re-counted on `main` `407c5eed`: 
 Nothing blocks W1. Two things are worth Sharon's eye when she reads the record, because they change a shipped, accepted page:
 1. **The «topik» family (§2.1)** replaces words that AR-D3 shipped and passed. It is in the owner's list (L-17) and in AR-G's approved scope, so it is not a scope change, but it is the largest visible change in G.
 2. **«peserta» stays for professional learning (§1)** while it goes for students. If the owner prefers one word for both, the professional-learning rows would take «peserta pengembangan» in every key; I recommend not, because the two groups are different people and a leaders' page must never mix them.
+
+## 8 · Answers to W1-DESIGN §6 (read at `ar79/fgh-prep` `2015dc42`)
+
+1. **A replacement for each of the 29 keys:** §5.1 above, ID and EN; none needs an `izin` exception.
+2. **EN for «learner» and «academic year» in the staff error and hint lines:** the sentences are in §5.1 (student; school year). The glossary decides the word, and the table gives the whole sentence.
+3. **«Peserta», «percobaan», «Demonstrasi», «surel»:** replacements in §5.1 (Murid; kesempatan; Peragaan publik, EN Public Demonstration; email). None is an official-record key.
+4. **Does any sentence of a converted page change in W1?** The default is **none**: W1 changes the 29 keys of §5.1 and nothing else. Every other word in this record (§1 to §4, the «topik» family, the singular forms) belongs to its own G3/G4 unit and is walked there. A word changed in passing during W1 is a separate line, named before the unit.
+5. **The allowed non-words list for the lookup check (§3.2):** the dash and separators `—` `–` `·` `/` `|` `…` `+` `×`; the percent sign `%`; the fixed labels **ID** and **EN** (the language switch, which is deliberately not translated) and the brand **PINTAR**; file-type tags **PDF**, **CSV**, **QR**; and a bare number. Anything with a letter outside this list comes from the lookup. A letter-bearing string that is a person's own text (a name, a school's title) is data, not a literal, and does not occur in JSX text.
+
+**Rule count:** `kata-terlarang.json` v3.3 has **seven** rules whose `berlaku_sejak` is AR-G (the six I wrote on 2 Dec in `ARG-KATA-PERSIAPAN.md` was wrong by one: `learner-en` and `academic-year` are two rules, and the table there grouped nine rows). The 29 hits are the same.
