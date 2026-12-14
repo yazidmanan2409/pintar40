@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-14 22:27Z | F1 (PR #84) | FINAL on ff6495fc (ci 49399055752 success 1807/0; journeys 49399755099 success RELEASE_SHA ff6495fc; S2 PASS; Z-UX and Daisy accepted; no migration, no S8) | ff6495fc | [F1-REVIEW-ff6495fc.md](F1-REVIEW-ff6495fc.md) |
 | 2026-12-14 21:55Z | F1 (PR #84) whole-diff review | content MET (proofs incl. the salts addition; form foundation on UbahJadwal; secrets guard; no-script refusals); FINAL waits for ci 49399055752, journeys, Z-UX's pass, Daisy | ff6495fc | [F1-REVIEW-ff6495fc.md](F1-REVIEW-ff6495fc.md) |
 | 2026-12-14 21:50Z | Knowledge-base PR (confidentiality) | PASS at f91485d8 (the two trims are done; neutral record) | 3d9555e6 | [KB-CONFIDENTIALITY-REVIEW-3d9555e6.md](KB-CONFIDENTIALITY-REVIEW-3d9555e6.md) |
 | 2026-12-14 19:50Z | F1 proofs (selftest/rand-db.test.ts) | golden vector VERIFIED independently (PostgreSQL's hash reimplemented; 7 literals and the order match); accepted; one addition: pin the salts as assemble_session uses them | 5c1f2a7b | [F1-PROOFS-REVIEW-5c1f2a7b.md](F1-PROOFS-REVIEW-5c1f2a7b.md) |

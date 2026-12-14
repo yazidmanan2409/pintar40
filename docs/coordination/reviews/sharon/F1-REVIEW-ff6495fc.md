@@ -13,3 +13,10 @@ Read 14 Dec ~21:50Z from the tree. 16 files: `src/` (8 files, the form foundatio
 2. S2 (Second Eye: PASS read 21:36Z, 1806 passed, plants and redcase PASS) and S3 = the ci run, same commit.
 3. Z-UX's keyboard and screen-reader pass on the form, in both languages and at the three widths; Daisy's line for the text change.
 4. PR #83 (register row PR-28) merges after this PR.
+
+## FINAL on ff6495fcfde4744f79ec799bffcceab65e0f7acb (PR #84, base main 1c3d6829 unmoved, mergeable clean), read 14 Dec ~22:25Z
+- ci run 49399055752: success (updated 22:17:25Z), attempt 1, 19 of 19 jobs. Selftest log: RAND-POS, RAND-SEED, RAND-GOLD, RAND-F1, RAND-F2, RAND-F3, RAND-F4A, RAND-F4C, F1-B01..B05, A1-A01, D2R-H18, W1-R01/R02, W1-L01/L02 PASS; **1807 passed, 0 failed, 0 skipped** (main 1794 at W1; the local run read 1806 + 1 justified local skip).
+- journeys run 49399755099: success; jobs A and B both log RELEASE_SHA ff6495fcfde4744f79ec799bffcceab65e0f7acb (read by me).
+- S2: `preflight: PASS` read 21:36Z by Second Eye on the exact tree (1806 passed, 0 failed; plants and redcase PASS); S3 = the ci run above; one commit.
+- Z-UX: UbahJadwal walked on ff6495fc, ID and EN, 1280/390/320, keyboard only, no findings, red first on main, focus and value plants red, the unknown-code line announced and focused (82be7ff8). Daisy: the fallback line accepted (21:52Z).
+- Golden literals verified independently (F1-PROOFS-REVIEW-5c1f2a7b); the salts addition and the form notes are in, as reviewed. No migration: no S8. **FINAL.** Merge sha-pinned is Bob's, then #83.
