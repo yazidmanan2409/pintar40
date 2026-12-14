@@ -3677,3 +3677,9 @@ Order: AR-E's existing closure gates first.
 - **14 Dec 15:08Z — Daisy accepts the two extra {jam_zona} keys:** galat.maintenance_extended and galat.maintenance_extend_not_later.
   - The change is token-only in ID and EN, and the filled sentence is byte-identical.
   - The W1 expectations now cover 32 keys (the 29 plus these 3). The two pair sites left open by R1–R6 are cleared.
+- **14 Dec 15:20Z — W1 frozen for S2 (ar79/w1-fill 074d2eb0):**
+  - Other uses reconciled: all 23 are converted. 20 were in the hand pass; 3 were converted with their sites (galat-kontrak {n}, CetakKeadaan {alamat}, DrafAi {judul}). The record is on ar79/w1-records at 66acf6b3.
+  - Done: G2b (29 words), L3 render tests W1-X01..X03 with a plant, and the hunk listing (77 hunks in 19 files, each classed).
+  - scripts/w1 and the W1 docs are off the unit branch. The unit diff against 8598a1e5 is 113 files, all in src/ and selftest/.
+  - S2 preflight started at 15:10Z on the frozen tree. Daisy's 15:08Z acceptance means the tree stands.
+  - Sharon is to rule on G2a's exact exemption (7 findings in 5 files). The alternative is to repair those five pages now, which is S1/S2a/S4 work.
