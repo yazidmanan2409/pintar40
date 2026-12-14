@@ -4,7 +4,7 @@
  * putuskan_percobaan, percobaan_antrean, ubah_jadwal_penugasan, daftar_pengerjaan, pengerjaan_saya).
  * Pure: no database, no React.
  */
-import { t, format, type HleEvent } from "./hle";
+import { t, format, type HleEvent, type Locale } from "./hle";
 import { tanggal } from "./tanggal";
 import { isi } from "@/lib/isi";
 
@@ -45,6 +45,16 @@ export function kodePengerjaanDariGalat(e: { code?: string | null; details?: str
 export function kunciKodePengerjaan(kode: KodePengerjaan): HleEvent {
   if (kode === "RECOVERY_NOT_NEEDED") return "galat.action_not_allowed";
   return `pengerjaan.galat.${kode.toLowerCase()}` as HleEvent;
+}
+
+/**
+ * The sentence a refusal code is said in on a teacher's screen: the code's own words with the class's name filled in, and the neutral
+ * «could not be saved» for anything that is not one of this contract's codes. One place, so a form that shows the refusal by its field
+ * (AR-F, F1) says exactly what the page said when it showed it on top; F1-B05 holds every code's text equal to what it was.
+ */
+export function kalimatKode(kode: string, locale: Locale, kelas: string): string {
+  const k = kodePengerjaanDari(kode);
+  return k ? isi(t(kunciKodePengerjaan(k), "educator", { locale }), { kelas }) : t("pengerjaan.galat.sitting_failed", "educator", { locale });
 }
 
 /** Whether a code is one of this contract's (a page told a code by its address reads it back through this). */

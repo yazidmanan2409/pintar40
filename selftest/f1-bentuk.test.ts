@@ -11,15 +11,22 @@
  *           (the source with one condition broken) that must turn the predicate red: noValidate, `required` kept, no client pre-check, focus moved
  *           once per result to the field or the line, the line keyed per result, aria-invalid and aria-describedby set and cleared on input,
  *           the typed values restored, one line only, a refusal returned as state and never a redirect, no secret returned
+ *   F1-B04  Sharon's security conditions: no action result returns a field named like a secret (every call of the helper in src/ is read, with the
+ *           names it is given), the typed values live only in the action's result (the helper and the hook neither log, store, cache, put them in an
+ *           address or a cookie), and the sign-in, activation, recovery and card forms (L-76/L-78) do not use the foundation; each with a plant
+ *   F1-B05  the sentence of every refusal code is exactly what it was (a digest per code in id and en, captured from the page's own fill before the
+ *           form took it by its field), with a plant
  *
  * Where a condition is a browser's behaviour (focus actually moving, the alert read out, no horizontal scroll at 320), these read the source
  * that does it; Z-UX's walk and A1-A01 (the running app, a form posted without script) show the behaviour itself.
  */
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { join, relative } from "node:path";
 import { spawnSync } from "node:child_process";
 import { Checks, type SelfTest } from "./lib";
 import { tolakBentuk, idBidang, idGalat } from "../src/lib/bentuk";
+import { KODE_PENGERJAAN, kalimatKode } from "../src/lib/pengerjaan-kontrak";
 
 const BERKAS = {
   ubah: "src/components/mengajar/UbahJadwal.tsx",
@@ -96,6 +103,60 @@ function gambar(repoRoot: string): { html: Record<string, string>; galat: string
   return { html, galat: anak.status === 0 && html.garis ? "" : (anak.stderr || "no output").split("\n").slice(0, 3).join(" ") };
 }
 
+const RAHASIA = /pass|sandi|pin\b|secret|rahasia|token|otp|kode_?(pulih|sekali|akses)|recovery|kartu/i;
+const semuaTsx = (dir: string): string[] => readdirSync(dir).flatMap((n) => { const f = join(dir, n); return statSync(f).isDirectory() ? semuaTsx(f) : /\.(tsx?|ts)$/.test(n) ? [f] : []; });
+/** every call of tolakBentuk in the given sources, with the field names it is given (an inline list, or a const list of the same file) */
+export function namaYangDikembalikan(sumber: Record<string, string>): Array<{ berkas: string; nama: string[] }> {
+  const out: Array<{ berkas: string; nama: string[] }> = [];
+  for (const [berkas, src] of Object.entries(sumber)) {
+    for (const m of src.matchAll(/tolakBentuk\(\s*[^,]+,\s*[^,]+,\s*([^,]+),/g)) {
+      const arg = m[1].trim();
+      let daftar = arg.startsWith("[") ? arg : (new RegExp(`const ${arg}\\s*(?::[^=]+)?=\\s*(\\[[^\\]]*\\])`).exec(src)?.[1] ?? "");
+      if (!daftar) daftar = "?";
+      out.push({ berkas, nama: daftar === "?" ? ["?"] : [...daftar.matchAll(/"([^"]+)"/g)].map((x) => x[1]) });
+    }
+  }
+  return out;
+}
+/** the files that are L-76/L-78's single-line class: every file with a form on a sign-in, activation, recovery or card path (the inventory's SEPARATE class) */
+const KECUALI = /(\/masuk\/|\/aktifkan\/|\/aktivasi\/|LayarMasuk|LupaPassword|MintaKode|Pemulihan|pulih|kartu)/i;
+export function periksaKeamanan(repoRoot: string, ganti: Record<string, (s: string) => string> = {}): string[] {
+  const salah: string[] = [];
+  const src = join(repoRoot, "src");
+  const berkas = semuaTsx(src).map((f) => relative(repoRoot, f).split("\\").join("/"));
+  const isi = (f: string) => (ganti[f] ?? ((x: string) => x))(readFileSync(join(repoRoot, f), "utf8"));
+  const pakai = berkas.filter((f) => /tolakBentuk\(/.test(isi(f)) && f !== "src/lib/bentuk.ts");
+  if (pakai.length === 0) salah.push("no action uses the helper, so nothing was read");
+  for (const x of namaYangDikembalikan(Object.fromEntries(pakai.map((f) => [f, isi(f)])))) {
+    if (x.nama.includes("?") || x.nama.length === 0) salah.push(`${x.berkas}: the field names given back could not be read, so a secret could hide among them`);
+    for (const n of x.nama) if (RAHASIA.test(n)) salah.push(`${x.berkas}: an action result gives back «${n}», a secret field`);
+  }
+  for (const f of ["src/lib/bentuk.ts", "src/components/bentuk/useBentuk.ts"]) {
+    const t = isi(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+    if (/console\.|localStorage|sessionStorage|document\.cookie|cookies\(|searchParams|URLSearchParams|history\.|router\.|fetch\(|sendBeacon/.test(t)) salah.push(`${f}: the typed values may leave the result (a log, a store, an address, a cookie, a request)`);
+  }
+  const aksi = (() => { const a = isi("src/app/mengajar/pengerjaan-aksi.ts"); const i = a.indexOf("export async function ubahJadwalAksi("); return a.slice(i, a.indexOf("\n}\n", i)); })();
+  if (/console\.[a-z]+\([^)]*(nilai|fd\b|alasan|mulai|sampai)/.test(aksi)) salah.push("the action logs what the person typed");
+  const kelas = berkas.filter((f) => /\.tsx$/.test(f) && KECUALI.test(f) && /<form\b/.test(isi(f)));
+  if (kelas.length < 8) salah.push(`only ${kelas.length} sign-in, activation, recovery and card forms found; the class is thirteen files`);
+  for (const f of kelas) if (/useBentuk|GarisBidang|tolakBentuk|@\/lib\/bentuk/.test(isi(f))) salah.push(`${f}: a sign-in, activation, recovery or card form uses the foundation (L-76/L-78 are Sharon's)`);
+  return salah;
+}
+const PLANT_AMAN: Array<{ nama: string; berkas: string; dari: string; jadi: string }> = [
+  { nama: "a secret field named in an action's result", berkas: "src/app/mengajar/pengerjaan-aksi.ts", dari: 'const NAMA_JADWAL = ["mulai", "sampai", "alasan"]', jadi: 'const NAMA_JADWAL = ["mulai", "sampai", "alasan", "pin"]' },
+  { nama: "the names given back are not readable", berkas: "src/app/mengajar/pengerjaan-aksi.ts", dari: "tolakBentuk(prev, fd, NAMA_JADWAL, \"WINDOW_INVALID\"", jadi: "tolakBentuk(prev, fd, semuaNama(fd), \"WINDOW_INVALID\"" },
+  { nama: "the typed values are logged", berkas: "src/lib/bentuk.ts", dari: "return { kode, bidang, nilai,", jadi: "console.log(nilai); return { kode, bidang, nilai," },
+  { nama: "the typed values are put in an address", berkas: "src/components/bentuk/useBentuk.ts", dari: "const nomor = hasil?.nomor ?? 0;", jadi: "const nomor = hasil?.nomor ?? 0; if (hasil) history.replaceState(null, '', '?' + new URLSearchParams(hasil.nilai));" },
+  { nama: "the action logs what was typed", berkas: "src/app/mengajar/pengerjaan-aksi.ts", dari: 'console.error("[jadwal] ubah_jadwal_penugasan failed", error?.code, error?.message);', jadi: 'console.error("[jadwal]", fd.get("alasan"));' },
+  { nama: "the sign-in form uses the foundation", berkas: "src/components/masuk/LayarMasuk.tsx", dari: '"use client";', jadi: '"use client";\nimport { useBentuk } from "@/components/bentuk/useBentuk";' },
+];
+const GOLDEN = "selftest/f1-bentuk.golden.json";
+export function digestKode(): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const k of KODE_PENGERJAAN) out[k] = createHash("md5").update((["id", "en"] as const).map((l) => kalimatKode(k, l, "Kelas 7A")).join("\u0001")).digest("hex");
+  return out;
+}
+
 export const f1BentukTests: SelfTest[] = [
   {
     id: "F1-B01",
@@ -146,6 +207,38 @@ export const f1BentukTests: SelfTest[] = [
         c.expect(periksaBentuk(rusak).length > 0, `PLANT_MISSED: «${p.nama}» did not turn the form's conditions red`);
       }
       return c.verdict(`the source of the form, its hook and its action meet the eight conditions (noValidate with required kept, no client pre-check, focus once per result, a line keyed per result and announced, aria-invalid and aria-describedby set and cleared, the typed values restored, one line, a refusal returned as state, no secret); ${PLANT.length} plants each turn it red`);
+    },
+  },
+  {
+    id: "F1-B04",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      for (const x of periksaKeamanan(repoRoot)) c.expect(false, x);
+      for (const p of PLANT_AMAN) {
+        const asli = readFileSync(join(repoRoot, p.berkas), "utf8");
+        if (!c.expect(asli.includes(p.dari), `PLANT_MISSED: «${p.nama}»: the text to break is not in ${p.berkas}`)) continue;
+        c.expect(periksaKeamanan(repoRoot, { [p.berkas]: (x) => x.replace(p.dari, p.jadi) }).length > 0, `PLANT_MISSED: «${p.nama}» did not turn the security conditions red`);
+      }
+      return c.verdict(`every call of the helper in src/ is read with the field names it gives back (no secret among them, none unreadable); the typed values stay in the action's result (no log, store, address, cookie or request in the helper, the hook or the action); the sign-in, activation, recovery and card forms do not use the foundation; ${PLANT_AMAN.length} plants each turn it red`);
+    },
+  },
+  {
+    id: "F1-B05",
+    requires: [],
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const emas = JSON.parse(readFileSync(join(repoRoot, GOLDEN), "utf8")) as { kelas: string; digest: Record<string, string> };
+      const kini = digestKode();
+      c.expect(Object.keys(kini).length === KODE_PENGERJAAN.length && Object.keys(emas.digest).length === KODE_PENGERJAAN.length, `the golden holds ${Object.keys(emas.digest).length} codes, the contract ${KODE_PENGERJAAN.length}`);
+      const beda = Object.keys(kini).filter((k) => kini[k] !== emas.digest[k]);
+      c.expect(beda.length === 0, `the sentence of ${beda.length} refusal code(s) is no longer what it was (id and en): ${beda.slice(0, 6).join(", ")}`);
+      // the plant: the sentence built in one language only
+      const rusak = createHash("md5").update((["id", "id"] as const).map((l) => kalimatKode("WINDOW_INVALID", l, "Kelas 7A")).join("\u0001")).digest("hex");
+      c.expect(rusak !== emas.digest.WINDOW_INVALID, "PLANT_MISSED: a sentence built in one language only did not change the digest");
+      const tanpaKelas = createHash("md5").update((["id", "en"] as const).map((l) => kalimatKode("SITTING_CLASS_STOPPED", l, "")).join("\u0001")).digest("hex");
+      c.expect(tanpaKelas !== emas.digest.SITTING_CLASS_STOPPED, "PLANT_MISSED: a sentence without the class's name did not change the digest");
+      return c.verdict(`the sentence of every one of the ${KODE_PENGERJAAN.length} refusal codes is exactly what the page said before the form took it (a digest per code over Indonesian and English, captured from the page's own fill); two plants (one language only, the class's name left out) change the digest`);
     },
   },
 ];

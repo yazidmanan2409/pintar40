@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import type { Penugasan } from "@/lib/pengajar";
-import { kunciKodePengerjaan, kodePengerjaanDari } from "@/lib/pengerjaan-kontrak";
+import { kalimatKode } from "@/lib/pengerjaan-kontrak";
 import { idGalat } from "@/lib/bentuk";
 import { isi } from "@/lib/isi";
 import { bagianJakarta, geserZona, kataZona } from "@/lib/tanggal";
@@ -45,10 +45,7 @@ export default function UbahJadwal({ kelasId, kelasNama, tugas, zona, locale }: 
   };
   const kini = waktu(new Date());
   const kata = kataZona(zona);
-  const kalimat = (kode: string) => {
-    const k = kodePengerjaanDari(kode);
-    return k ? isi(s(kunciKodePengerjaan(k)), { kelas: kelasNama ?? "" }) : s("pengerjaan.galat.sitting_failed");
-  };
+  const kalimat = (kode: string) => kalimatKode(kode, locale, kelasNama ?? "");
   const b = useBentuk(ubahJadwalAksi, "jadwal", kalimat);
   const putaran = b.nomor;
   return (
