@@ -3835,3 +3835,5 @@ Order: AR-E's existing closure gates first.
     - two one-line checks.
   - Pete makes exactly these edits. No second pass is needed.
   - The KB PR opens after F1 (#84) and #83 merge, so it doesn't make F1 stale under the strict up-to-date rule.
+- **14 Dec 21:58Z — Sharon, F1 #84 whole-diff review: CONTENT MET** (reviews/sharon F1-REVIEW-ff6495fc.md).
+  - FINAL waits only for conclusions: ci 49399055752, journeys 49399755099 (RELEASE_SHA ff6495fc), Z-UX's walk, and Daisy's line (given at 21:52Z).
