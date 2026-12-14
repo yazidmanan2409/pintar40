@@ -91,3 +91,16 @@ Commits 3 to 7 shrink or vanish where H1-0 shows a finding does not reproduce. *
 - **Z-UX:** the walk plan: pages (§4), widths, ID/EN, the capture names, the screen-reader pass per commit.
 - **Daisy:** the candidate strings of commits 3, 6, 7, before any code.
 - **Bob:** answered, see §7.
+
+## 9 · H1-0, part one: what token arithmetic says (not walked; Z-UX's captures decide)
+
+Computed from `globals.css` token values on main `5576e3e6` (WCAG relative-luminance formula; `--line-strong` is `rgba(31,42,51,.24)`, blended over the surface):
+
+| Question | Value | Reading |
+|---|---|---|
+| L-01: link colour against the text around it (`--pintar-primary #245F55` vs `--ink-1 #1F2A33`) | **1.98 : 1** | below the 3 : 1 that lets colour alone tell a link from its text (WCAG 1.4.1, with no underline at rest: `globals.css:435`). **L-01 reproduces by arithmetic.** |
+| L-41/K-3: «Keluar» border, `.pin-sesi-keluar` uses `--line-strong` | **1.61 : 1** on `#FFFFFF`, 1.61 : 1 on `#FBFAF7` | below the 3 : 1 of WCAG 1.4.11 for a boundary that identifies a control. `--line-control #808a91` is **3.52 : 1** on white and **3.37 : 1** on the canvas, and 6 other controls already use it (`experience.css:734, 1032, 1104, 1343, 1828, 2106`). **K-3 reproduces by arithmetic; the fix is the existing token, no new colour.** The ledger's «label carries the control, not a 1.4.11 blocker» (Daisy) stands as the severity, not as a reason to leave the token. |
+| L-42/K-4: ID / EN | buttons `--control-md` = 44 px | the 24 px target is met by reading; the group has no outline (`--surface-2` on the canvas is about 1.1 : 1) and the selected state is `--pintar-primary` fill. The label carries the control. Z-UX to measure the rendered target and the unselected state. |
+| H2: pill text against its soft fill | ok 5.27, attention 4.89, blocked 6.11, info 6.00, neutral 6.26 | every tone passes 4.5 : 1 for text. The pill's colour is not the only carrier (text on all 43 elements). |
+
+So commit 1 (links) and the K-3 part of commit 3 are justified by arithmetic before any capture. The rest of §0 is still measured by Z-UX's «H1-measure» pass on main.
