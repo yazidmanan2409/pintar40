@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-14 10:00Z | RAND-POS and RAND-SEED (F1-F4 plan §3a) | confirmed; platform administrator covered by name; additions: professional-learning identities, real claims, P-SEED-4 whole-row serialisation | 3b41b281 | [RAND-POS-SEED-REVIEW-3b41b281.md](RAND-POS-SEED-REVIEW-3b41b281.md) |
 | 2026-12-14 10:45Z | W1 call-site proof (design) | accepted with 9 conditions (sink column, non-site hunks, no failing G2a test merged, R6 or branded type, synthetic L3) | b2945068 | [W1-CALLSITE-REVIEW-b2945068.md](W1-CALLSITE-REVIEW-b2945068.md) |
 | 2026-12-14 10:15Z | VERIFICATION-METHOD.md vs my requirements | accepted with six additions; «two full runs» = S2 + S3 on the same commit confirmed | f661945a..b2945068 | [VERIFICATION-METHOD-REVIEW-f661945a.md](VERIFICATION-METHOD-REVIEW-f661945a.md) |
 | 2026-12-14 10:15Z | P1 proposal (least privilege on per-learner evidence reads) | accepted; opens on 9 conditions (helper only if measured; role matrix; exceptional-path tests; owner residuals) | f661945a..b2945068 | [P1-PROPOSAL-REVIEW-f661945a.md](P1-PROPOSAL-REVIEW-f661945a.md) |
