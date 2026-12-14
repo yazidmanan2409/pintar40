@@ -1,0 +1,133 @@
+{
+ "sumber": "ARG-KATA.md §5.1 (the 29 keys of the seven AR-G rules) plus the three {jam_zona} token-only keys (W1-STEP0-DECISIONS item 2, accepted 14 Dec). Daisy, 14 Dec 2026.",
+ "kunci": {
+  "lupa.pin.lede": [
+   "Ketik PINTAR ID yang ada di Kartu PINTAR Anda dan PIN pribadi Anda. Setelah itu Anda membuat password baru.",
+   "Type the PINTAR ID on your PINTAR card and your personal PIN. Then you make a new password."
+  ],
+  "idpage.lede": [
+   "Ini PINTAR ID dari sebuah Kartu PINTAR. PINTAR ID bukan kunci: untuk masuk, pemiliknya memakai email atau nama pengguna dan password.",
+   "This is the PINTAR ID from a PINTAR card. A PINTAR ID is not a key: to sign in, its owner uses their email or username and password."
+  ],
+  "metrik.peserta.label": [
+   "Murid",
+   "Students"
+  ],
+  "metrik.peserta_institusi.label": [
+   "Murid",
+   "Students"
+  ],
+  "laporan.komposisi.tertahan_judul": [
+   "Murid",
+   "Students"
+  ],
+  "studio.definisi.unit.percobaan": [
+   "kesempatan paling banyak",
+   "attempts at most"
+  ],
+  "studio.definisi.f.percobaan": [
+   "Batas kesempatan",
+   "Attempt limit"
+  ],
+  "pengerjaan.galat.sitting_not_allowed": [
+   "Anda tidak dapat mengatur sesi murid di kelas ini.",
+   "You cannot manage students' sittings in this class."
+  ],
+  "pengerjaan.galat.sitting_learner_suspended": [
+   "Sesi ini baru dapat dilanjutkan atau diakhiri setelah akun murid aktif kembali.",
+   "This sitting can be resumed or ended only after the student's account is active again."
+  ],
+  "pengerjaan.galat.attempt_sitting_open": [
+   "Murid ini masih memiliki sesi yang terbuka. Akhiri atau lanjutkan dulu sebelum meminta kesempatan lagi.",
+   "This student still has an open sitting. End or resume it before requesting another attempt."
+  ],
+  "pengerjaan.galat.attempt_not_needed": [
+   "Murid ini masih dapat memulai asesmen ini.",
+   "This student can still start this assessment."
+  ],
+  "pengerjaan.galat.attempt_request_open": [
+   "Permintaan untuk murid dan asesmen ini sudah menunggu keputusan.",
+   "A request for this student and assessment is already waiting for a decision."
+  ],
+  "atur.izinkan.tidak_ada": [
+   "Murid ini tidak sedang mengerjakan asesmen ini lagi. Tidak ada yang diizinkan.",
+   "This student is no longer working on this assessment. Nothing was allowed."
+  ],
+  "studio.soal.galat.release_state_not_visible": [
+   "Keadaan materi ini hanya dapat dibaca oleh guru dan murid kelasnya.",
+   "This material's state is read only by its class's teachers and students."
+  ],
+  "studio.catatan.petunjuk": [
+   "Apa yang ditunjukkan pilihan ini tentang cara berpikir murid? Jangan menyebut nama atau data murid mana pun. Catatan ini tidak dilihat murid dan tidak mengubah soal atau nilai. Sampai 1000 karakter.",
+   "What does this option show about how students think? Do not name any student or include any student's data. Students never see this note, and it changes no question or score. Up to 1000 characters."
+  ],
+  "masuk.dibuka_kembali_baru": [
+   "Akun yang baru dibuka kembali memakai password atau PIN baru. Staf: buat password baru lewat «Lupa password?». Murid: minta PIN baru kepada sekolah.",
+   "An account that was just reopened uses a new password or PIN. Staff: make a new password with «Forgot your password?». Students: ask your school for a new PIN."
+  ],
+  "galat.ai_data_pribadi": [
+   "Sumber ini tampaknya memuat nama atau data murid, jadi tidak dikirim. Hapus data murid dari sumbernya, lalu coba lagi.",
+   "This source seems to contain a student's name or data, so it was not sent. Remove student data from the source, then try again."
+  ],
+  "studio.ai.teks_petunjuk": [
+   "Jangan menempel nama atau data murid mana pun. Sampai {n} karakter.",
+   "Do not paste any student's name or data. Up to {n} characters."
+  ],
+  "orang.email.ok.aktif": [
+   "Email dikoreksi. Orangnya masuk dengan alamat baru; PINTAR mengirim email keamanan ke alamat lama dan alamat baru.",
+   "The email is corrected. The person signs in with the new address; PINTAR sends a security email to the old and the new address."
+  ],
+  "config.pindah.arti": [
+   "Pindahkan seorang murid ke Kelas lain di sekolah ini, pada tahun ajaran yang sama, atau tempatkan murid yang dicatat di sebuah Tingkat ke salah satu Kelasnya. Ia tetap murid yang sama. Apa yang sudah ia kerjakan tetap tercatat di kelas tempat ia mengerjakannya, dan kelas lamanya tidak lagi menghitungnya sebagai muridnya sekarang.",
+   "Move a student to another Kelas in this school, in the same school year, or place a student recorded in a Tingkat into one of its classes. They stay the same student. What they have already done stays recorded with the class where they did it, and their old class no longer counts them as a current student."
+  ],
+  "config.pindah.tanpa_tujuan": [
+   "Tidak ada Kelas lain pada tahun ajaran ini. Buat Kelas tujuannya dulu di Struktur sekolah.",
+   "There is no other Kelas in this school year. Create the destination Kelas under School structure first."
+  ],
+  "config.label.period_from": [
+   "Dari tahun ajaran",
+   "From school year"
+  ],
+  "config.label.period_to": [
+   "Ke tahun ajaran",
+   "To school year"
+  ],
+  "config.struktur.galat.tahun_di_luar": [
+   "Gunakan tahun ajaran yang sedang berjalan, yang sebelumnya, atau yang berikutnya.",
+   "Use the current school year, the one before or the one after."
+  ],
+  "galat.rollover_input_incomplete": [
+   "Pilih tahun ajaran asal dan tujuan, lalu kelas tujuan untuk sedikitnya satu kelas.",
+   "Choose the school years to move from and to, then a destination class for at least one class."
+  ],
+  "galat.move_other_year": [
+   "Kelas tujuan ada di tahun ajaran lain. Murid pindah ke tahun ajaran berikutnya lewat Pergantian tahun ajaran.",
+   "The destination class is in another school year. Students move into the next school year through the school-year rollover."
+  ],
+  "galat.rollover_done": [
+   "Keanggotaan kelas yang dipindahkan ke tahun ajaran baru:",
+   "Class memberships moved to the new school year:"
+  ],
+  "mengajar.sedia.kode.assign_class_invalid": [
+   "Kelas ini tidak aktif atau belum punya tahun ajaran.",
+   "This class is inactive or has no school year."
+  ],
+  "mengajar.instrumen.PUBLIC_DEMO": [
+   "Peragaan publik",
+   "Public Demonstration"
+  ],
+  "config.pemeliharaan.perpanjang.sekarang": [
+   "Sekarang diperkirakan selesai pukul {jam_zona}.",
+   "Now expected to end at {jam_zona}."
+  ],
+  "galat.maintenance_extended": [
+   "Pemeliharaan diperpanjang sampai pukul {jam_zona}. Yang terdampak akan melihat waktu selesai yang baru.",
+   "Maintenance extended to {jam_zona}. Those affected will see the new end."
+  ],
+  "galat.maintenance_extend_not_later": [
+   "Waktu selesai baru harus lebih lambat dari pukul {jam_zona}. Tidak ada yang diubah.",
+   "The new end must be later than {jam_zona}. Nothing was changed."
+  ]
+ }
+}
