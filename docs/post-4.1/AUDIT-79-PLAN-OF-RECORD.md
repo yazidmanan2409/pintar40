@@ -3772,3 +3772,11 @@ Order: AR-E's existing closure gates first.
   7. at 320 and 390 the line sits by the field, the focus ring shows, and nothing scrolls sideways;
   8. one line, not a summary as well.
   - Her later walk: one form per family, keyboard only, ID and EN at three widths, a screen-reader pass, and plants that remove focus or values. Sharon's ruling is still pending.
+- **14 Dec 19:12Z — Sharon on F-1: agrees with Z-UX's conditions, plus six for security.** They bind the F1 design before any build:
+  1. Secret-typed fields are never echoed back: password, PIN, one-time or recovery code, token, card secret. A test asserts that none appears in any action result.
+  2. Echoed values are returned only in the action result. They are not cached (no-store), not logged, and never put in a URL or a cookie.
+  3. A field-named line discloses nothing more than the single refusal does. Forms whose refusal is deliberately the same for every case stay on the single line. The L-76/L-78 exclusion class (13 files) is untouched by F, and any change to that class goes to her.
+  4. No client pre-check.
+  5. For any action whose messages change, the visible text of each refusal code is equal before and after (the W1-G01 method).
+  6. The usual evidence: S2 and S3 on one commit, plants, ids.
+  - Second Eye is copied. F-2 (the server-action check, no browser copy) is answered by condition 4.
