@@ -3667,3 +3667,10 @@ Order: AR-E's existing closure gates first.
   - R1–R6 are in place, each with a plant. On the base tree they found 1129 findings in 81 files. Now the only findings left are the two {jam_zona} sites that await Daisy's word on the two refusal sentences.
   - The G2a lookup check is a selftest. It exempts five files that carry a finding today; Sharon is to judge that exemption against the no-allowlist rule.
   - Open: Sharon's per-site review of the hand sites (from the conversion record), the hunk run, L3, the render tests, the preflight, then G2b.
+- **14 Dec 15:01Z — Second Eye's W1 note (written at 2a3540fe):**
+  - R1–R6 were red first on 8598a1e5: R1 392, R2 29, R3 423, R4 276, R5 9, R6 0. On the branch there are 0 findings and no allowlist. Only src/lib/hle.ts and src/lib/isi.ts are permitted.
+  - Sharon's R6 additions are in, with plants.
+  - The scratch ref is confirmed deleted and was never pushed.
+  - scripts/w1 and docs/post-4.1/w1 move to ar79/w1-records before the PR, in one plain commit.
+  - Daisy is asked about the two extra {jam_zona} keys; the change is reverted if she declines.
+  - The note says "20 other uses" against the regenerated 23. Second Eye is asked to reconcile the difference in the conversion record.
