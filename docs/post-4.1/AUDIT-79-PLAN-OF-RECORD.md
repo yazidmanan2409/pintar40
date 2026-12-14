@@ -3369,3 +3369,15 @@ The owner will decide formally on the consolidated F/G/H plan. Positions to shap
 - **F1–F4 randomisation proofs:** agreed as one test-only commit. No migration, no speculative architecture, no product change unless a test uncovers an actual defect.
 - **Narrower heads-of-department read:** not automatically placed after F. First a complete inventory of affected reads, legitimate human journeys, security implications and scope; then the owner decides F/G/H or rationalisation.
 - **Parallel preparation:** continue.
+
+### 14 Dec ~05:10Z — Owner's plan-review observations for the consolidated F/G/H plan (not approval to build or expand scope)
+
+To be incorporated in the consolidated plan:
+1. W1: all 297 conversions favoured, but the plan must prove the actual call sites and preserve intended behaviour, not only copy-table equality.
+2. Reconcile the seven pending AR-G word rules (Second Eye) with the six in Daisy's reference.
+3. Route the missing-locale findings in Konfigurasi, Studio and Evaluasi to their units.
+4. The resumable walk runner is provisional until real-journey and evidence-provenance safeguards are demonstrated; full reruns remain the fallback.
+5. API handlers are allocated by the journeys they support. L-31's two reporting pages (/lapor, /lapor/saya) get explicit coverage.
+6. The narrower heads-of-department read stays conditional on a complete dependency inventory and Sharon's review.
+
+Order: AR-E's existing closure gates first.
