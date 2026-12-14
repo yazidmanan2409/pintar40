@@ -6,6 +6,7 @@
 //   F1-1 open the panel by keyboard (the link «data-jadwal-buka», Enter): the panel is there and holds the focus
 //   F1-2 refusal 1 (reason «abc»): the eight conditions above, judged on the page that comes back
 //   F1-3 the same refusal again: announced again (a new line node); the value kept again
+//   F1-0 the class page's own words (before/after comparison with main); F1-3b typing clears the refusal
 //   F1-4 LAST (data-changing): a good reason: the success line
 import { appendFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -55,10 +56,16 @@ for (const lebar of LEBAR) {
       baris_terlihat: !!r && r.bottom > 0 && r.top < window.innerHeight,
       gulir_datar: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
       jumlah_baris: f?.querySelectorAll("[role=alert]").length ?? 0,
+      cincin: (() => { if (!ae) return false; const c = getComputedStyle(ae); return (c.outlineStyle !== "none" && parseFloat(c.outlineWidth) > 0) || (c.boxShadow && c.boxShadow !== "none"); })(),
     };
   });
   const kirimDenganKeyboard = async () => { const tb = panel().locator("button[type=submit], button:not([type])").first(); await j.tekan(tb, 120); await tunggu(); };
   const sekitar = async () => RAPI(await panel().locator("..").ariaSnapshot().catch(() => ""));
+  await j.langkah("F1-0", "the class page before the panel: its words, for the before/after comparison", async ({ foto }) => {
+    const teks = RAPI(await j.page.locator("main").first().innerText().catch(() => ""));
+    await foto("f1-kelas");
+    P.nyatakan("F1-0", "the class page", teks.length > 200 && !/\{[a-z_0-9]+\}|\bundefined\b/.test(teks), { teks: teks.slice(0, 7000) });
+  });
   await j.langkah("F1-1", "open the panel by keyboard", async ({ foto, data }) => {
     const tautan = j.page.locator("[data-jadwal-buka]").first();
     const ada = await tautan.count();
@@ -72,11 +79,11 @@ for (const lebar of LEBAR) {
     if (TANAM.has("nilai")) await j.page.evaluate(() => { const a = document.getElementById("jadwal-alasan"); if (a) a.value = ""; });
   };
   const nilaiAwal = "abc";
-  const tolak = async (kode, nomor) => {
+  const tolak = async (kode, nomor, isi = true) => {
     await j.langkah(kode, `refusal ${nomor}: a reason that is too short, sent by keyboard`, async ({ foto, data }) => {
       const a = j.page.locator("#jadwal-alasan");
       if (await a.count() === 0) { P.nyatakan(kode, "refusal", false, { alasan: "the panel is not on the page" }); return; }
-      await j.ketik(a, "", 60).catch(() => {}); await a.fill(nilaiAwal);
+      if (isi) { await j.tabKe(a, 80).catch(() => {}); await a.fill(nilaiAwal); }
       const mulaiAwal = await j.page.locator("#jadwal-mulai").inputValue().catch(() => null);
       await j.page.evaluate(() => { window.__baris = document.querySelector("form#jadwal [role=alert]"); window.__tanda = 1; });
       await kirimDenganKeyboard();
@@ -91,13 +98,21 @@ for (const lebar of LEBAR) {
         aria_invalid: k.invalid, describedby: k.describedby_baris, wajib_tetap: k.wajib,
         nilai_tetap: k.nilai_alasan === nilaiAwal && !!k.nilai_mulai && k.nilai_mulai === mulaiAwal,
         baris_baru_diumumkan: barisBaru, satu_baris: k.jumlah_baris === 1, terlihat: k.baris_terlihat, tanpa_gulir_datar: !k.gulir_datar,
-        pembaca_layar_melihat_alert: /alert/i.test(sr),
+        pembaca_layar_melihat_alert: /alert/i.test(sr), cincin_terlihat: k.cincin,
       };
       P.nyatakan(kode, "the refusal is announced, focused, described and keeps the values", Object.values(syarat).every(Boolean), { syarat, keadaan: k });
     });
   };
   await tolak("F1-2", 1);
-  await tolak("F1-3", 2);
+  await tolak("F1-3", 2, false);   // the SAME refusal again, nothing retyped: the line must be announced again
+  await j.langkah("F1-3b", "typing in the field clears its refusal", async ({ foto, data }) => {
+    const a = j.page.locator("#jadwal-alasan");
+    if (await a.count() === 0) { P.nyatakan("F1-3b", "cleared on typing", false, { alasan: "no field" }); return; }
+    await j.tabKe(a, 80).catch(() => {}); await j.page.keyboard.type("d"); await j.page.waitForTimeout(500);
+    const k = await keadaan(); data("keadaan", k); await foto("f1-diketik");
+    if (TANAM.size) return;
+    P.nyatakan("F1-3b", "typing clears aria-invalid and the line", !k.invalid && !k.baris, { keadaan: k });
+  });
   if (!TANAM.size) await j.langkah("F1-4", "LAST: a good reason ends in the success line", async ({ foto, data }) => {
     const a = j.page.locator("#jadwal-alasan");
     await a.fill("Sintetis: jadwal digeser untuk audit F1."); await kirimDenganKeyboard();

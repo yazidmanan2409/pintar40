@@ -12,7 +12,7 @@ def norm(s):
     return re.sub(r'\s+', ' ', s).strip()
 def baca(d):
     out = {}
-    for f in glob.glob(os.path.join(d, '**', 'ar-w1.jsonl'), recursive=True):
+    for f in [p for n in ('ar-w1.jsonl', 'ar-f1.jsonl') for p in glob.glob(os.path.join(d, '**', n), recursive=True)]:
         lang = re.search(r'standar-(id|en)-(\d+)', f)
         if not lang or lang.group(2) != '1280': continue
         for l in open(f):
@@ -22,7 +22,7 @@ def baca(d):
         lang = re.search(r'standar-(id|en)-(\d+)', f)
         if not lang or lang.group(2) != '1280': continue
         c = json.load(open(f)); nm = c.get('perjalanan', '?')
-        if nm == 'ar-w1': continue
+        if nm in ('ar-w1', 'ar-f1'): continue
         for s in c['langkah']:
             for k, v in (s.get('data') or {}).items():
                 if isinstance(v, str) and len(v) > 12: out[(lang.group(1), f"{nm}:{s['id']}:{k}")] = norm(v)
