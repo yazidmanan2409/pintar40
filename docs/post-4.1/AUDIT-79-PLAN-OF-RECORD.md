@@ -3877,3 +3877,9 @@ Order: AR-E's existing closure gates first.
 - **14 Dec 23:38Z — H1 not yet started; Bob asked Second Eye to start it.**
   - At 23:38Z there was no H1 records branch and no H1 PR. Second Eye's session had been idle since 21:37Z, with "starting H1 step 0 next" as its last note. (The old branch claude/h1 dates from 24 Nov and has nothing to do with this unit.)
   - Bob asked Second Eye to start H1 step 0 now: records only, on a new branch cut from main 5576e3e6. Step 0 is the static map covering the layout components, H2's pin-pill classes, the colour/text-twin check, the pages touched, and one commit per concern. It goes to Sharon for review, to Z-UX for the walk plan, and to Daisy if any words change. No H1 code before Sharon's review, and no-store stays untouched.
+- **14 Dec 23:40Z — Owner: «parallelism where and when possible».**
+  - **Rule.** Preparation and review now run ahead of the merge queue. Merges stay strictly in order, each pinned to a sha, after Sharon's FINAL and green gates. A unit opens only after Sharon has reviewed it. No two open PRs touch the same file. Every gate stays as it is.
+  - **Second Eye:** H1 step 0 first. While Sharon reviews it, the K1 static map. Then the H1 build. K1 code may start after Sharon's K1 review, and is updated to main after H1 merges.
+  - **Sharon:** reviews H1 step 0 when it arrives. Ahead of that, pre-reviews M1 (records only: which files in the 13-file exclusion class it may touch, what each refusal and reset line must keep, and the red-first checks), and answers whether K1's Tingkat needs a new read.
+  - **Daisy:** the K1 words addendum (G5 «kamu» with its guard, «gurumu»), plus a whole-table baseline taken on 5576e3e6. After that, a draft M1 addendum that flags only, with no new wording for refusals.
+  - **Z-UX:** the H1 before-walk on 5576e3e6, then the K1 before-walk.
