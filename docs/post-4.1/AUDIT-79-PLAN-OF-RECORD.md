@@ -3552,3 +3552,21 @@ Order: AR-E's existing closure gates first.
 - **S1 on clones is green,** and the two-order check passed. fable05 needs pg_cron through a function body, so it ran on the primary (25/25). This is an instance of the documented limit.
 - **Next:** the preflight's last line, then push, PR and CI.
 - **Wording clarification (owner, 14 Dec):** in the clone-spike and P1 entries above, «the primary» means the primary database of the builder's **local synthetic stack**, not staging or production. The spike report said nothing in staging or production was touched. fable05 (25/25), the pg_cron group and the application-facility tests ran there. The P1 PR evidence names the environment explicitly. The model of a builder session is not changed mid-batch; acceptance rests on Sharon's independent review, the exact-commit evidence and the staging checks.
+
+### 14 Dec ~11:50Z — P1 PR #81 open; journeys dispatched; staging BEFORE
+
+- **PR #81:** head dae1f78a, tree 065c8221, base main 407c5eed. 8 files, none protected.
+- **Second Eye's preflight:** `preflight: PASS`, read at 11:36:52Z, suite 1781/1781 with 1 justified local-only skip. Local runs are named in the PR body as the primary database of the local synthetic stack (builder container).
+- **CI:** running on the head. Journeys dispatched once on dae1f78a.
+- **Staging BEFORE (read-only), on project keijhmdtsgrfvnvocfvk:**
+  - migrations 336, latest 20270201100000;
+  - presented_items_select qual md5 6bf7ed14, responses_select qual md5 c0209424;
+  - 2 policies on the two tables;
+  - table-grant md5 d2091103;
+  - client_rpc_registry 348;
+  - authenticated rolconfig {statement_timeout=8s}.
+- **Expected AFTER:**
+  - migrations 337;
+  - both policy texts changed, and equal to each other apart from the table name;
+  - grants md5 unchanged; registry 348 unchanged; rolconfig unchanged.
+- **Open items Second Eye names in the PR body:** four application-facility ids were not measured for non-owner reads, only read statically; the clone relation-ACL difference was not re-verified on this tree.
