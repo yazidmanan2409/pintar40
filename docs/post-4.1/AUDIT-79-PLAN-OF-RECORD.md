@@ -3347,3 +3347,17 @@ Owner decision, in substance:
 - Decision: replace the existing learner-level read for heads of department with a narrower one. Heads of department see which questions were presented in their area and how often, which supports their question-review role. Access to an individual learner's sitting history serves a specific, separately authorised purpose.
 - Kept separate from E7b: the access predates it and does not block it.
 - Handling: a separate bounded unit after E7b closes, design before code (Second Eye design; Sharon security review; the usual gates). Placement in the F/G/H programme to be proposed to the owner with the F/G/H plan. No work starts before then.
+
+### 14 Dec 04:47Z — E7b on 2cef414a: CI, journeys, walk and words green; F/G/H preparation approved
+
+- **E7b (#79) at 2cef414a** (tree 5acd48f0, base main def837d3), pushed plain by Second Eye under the owner's one-off approval for that branch and commit. Preflight PASS (1776/0 plus one local-only justified skip).
+  - ci 49208558008 SUCCESS, 19/19; selftest 1777 passed, 0 failed (main 1769; +8 = E7B-D01–D07 and E7B-A01).
+  - journeys 49208811238 SUCCESS, both jobs; RELEASE_SHA 2cef414a in the logs.
+  - Daisy WORDS PASS; Z-UX re-walk ACCEPTED (ID and EN at 1280/390/320; red first on main 7, DOM plant 4).
+  - Staging BEFORE re-read equals the 13 Dec baseline.
+  - Waiting on Daisy SCREENS and Sharon FINAL. No merge before both.
+- **Owner approved F/G/H preparation** while E7b closes: design documents and walk tooling only, nothing merged, no F/G/H unit opens until E7b is merged and the owner has seen the F/G/H plan.
+  - Second Eye: W1 design, the F1–F4 test-only proofs plan, a first note on the narrower heads-of-department read (docs-only branch).
+  - Daisy, after her E7b screens line: the single words record (G3a–c, G4) and the S2a transfers-language correction.
+  - Z-UX: walk-runner resume and the S4 route list, on his evidence branch.
+  - Sharon reviews the designs after her E7b FINAL. Pete stays dormant.
