@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { t, type Locale, type Persona } from "@/lib/hle";
 import { gemaTanggal } from "@/lib/tanggal";
 import Ikon from "@/components/Ikon";
+import BarisHasil from "@/components/BarisHasil";
 
 /**
  * W3.3 · Date and time with its echo (Batch 2; Daisy, components/DateTime; RV-16).
@@ -94,10 +95,10 @@ export default function TanggalDenganGema({
         <span id={idGema} className={kata ? undefined : "is-kosong"}>{kata || kosong || t("tanggal.belum", untuk, { locale })}</span>
       </p>
       {salah ? (
-        <p className="pin-galat-bidang" id={idGalat}>
+        <BarisHasil nada="gagal" id={idGalat} kelas="pin-galat-bidang">
           <Ikon nama="circle-alert" />
           <span>{galat}</span>
-        </p>
+        </BarisHasil>
       ) : null}
     </>
   );

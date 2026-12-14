@@ -12,7 +12,6 @@ import { BarisLingkup } from "@/components/bukti";
 import PemilihKelas from "@/components/mengajar/PemilihKelas";
 import AkhiriPenugasan from "@/components/mengajar/AkhiriPenugasan";
 import UbahJadwal from "@/components/mengajar/UbahJadwal";
-import { kodePengerjaanDari } from "@/lib/pengerjaan-kontrak";
 import { kodePenugasanDari } from "@/lib/penugasan-kontrak";
 import Koleksi from "@/components/koleksi/Koleksi";
 import { halamanKoleksi, kueriDiminta, susunKoleksi } from "@/components/koleksi/aturan";
@@ -322,7 +321,7 @@ export default async function Kelas({
           ) : null}
         </div>
 
-        {dijadwal ? <UbahJadwal kelasId={id} kelasNama={ctx.ini.nama} tugas={dijadwal} zona={zona} kode={kodePengerjaanDari(sp.kode)} locale={locale} /> : null}
+        {dijadwal ? <UbahJadwal kelasId={id} kelasNama={ctx.ini.nama} tugas={dijadwal} zona={zona} locale={locale} /> : null}
 
         {diakhiri && pratinjau ? (
           <AkhiriPenugasan kelasId={id} tugas={diakhiri} pratinjau={pratinjau} kode={kodePenugasanDari(sp.kode)} locale={locale} />
