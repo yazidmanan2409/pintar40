@@ -94,7 +94,7 @@ export default function TanggalDenganGema({
         <span id={idGema} className={kata ? undefined : "is-kosong"}>{kata || kosong || t("tanggal.belum", untuk, { locale })}</span>
       </p>
       {salah ? (
-        <p className="pin-galat-bidang" id={idGalat}>
+        <p className="pin-galat-bidang" id={idGalat} role="alert">
           <Ikon nama="circle-alert" />
           <span>{galat}</span>
         </p>

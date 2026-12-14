@@ -9518,6 +9518,21 @@
       "id": "RAND-F4C",
       "runner": "static",
       "proves": "AR-79 F1 (the owner's regression test), selftest/rand-db.test.ts executes the real functions in the database, rolled back, and reads their output: once a sitting is open, nothing a person can do changes which label a learner's click records or the order shown: for a sealed course's assessment and for a quick test whose rules are fixed once cited, a direct update of the shuffle setting, the same through save_assessment_definition, an edit of an option's label, an added option and a deleted option are each refused or leave the paper's order, every question's option order, the recorded label with its text and the shuffle setting exactly as first read; the two plants (the sealed-course triggers dropped, the quick-test trigger dropped) turn the matching case red"
+    },
+    {
+      "id": "F1-B01",
+      "runner": "static",
+      "proves": "AR-79 F1 (AR-F), selftest/f1-bentuk.test.ts executes the shared helper src/lib/bentuk.ts: a refused form returns the typed values of the named fields only, never a secret (it throws), numbers its results so the same refusal twice is a new result, and the ids the line, the field and the focus share agree"
+    },
+    {
+      "id": "F1-B02",
+      "runner": "static",
+      "proves": "AR-79 F1 (AR-F), selftest/f1-bentuk.test.ts executes a server render of the shared pieces: the line by a field is announced (role alert) with its id, the whole-form line is announced and focusable (tabindex -1), an ordinary result line stays unfocusable, and the form carries noValidate; the rendered output is read"
+    },
+    {
+      "id": "F1-B03",
+      "runner": "static",
+      "proves": "AR-79 F1 (AR-F, Z-UX's eight conditions on noValidate), selftest/f1-bentuk.test.ts reads the source files of the Ubah jadwal form, its hook and its action: noValidate with required kept, no client pre-check, focus moved once per result to the field or the line, the line keyed per result and announced, aria-invalid and aria-describedby set and cleared on input, the typed values restored through defaultValue, one line only, a refusal returned as state and never a redirect, no secret field; thirteen plants (the source with one condition broken) each turn it red"
     }
   ]
 }
