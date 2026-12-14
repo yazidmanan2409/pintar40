@@ -1,0 +1,62 @@
+{
+ "pimpinan.soal.bagian": [
+  "Soal yang sudah dikerjakan",
+  "Questions students have answered"
+ ],
+ "pimpinan.soal.bagian.arti": [
+  "Lihat soal dan kuncinya. Bila kunci tampak keliru, Anda dapat melaporkannya.",
+  "See the questions and their keys. If a key looks wrong, you can report it."
+ ],
+ "pimpinan.soal.buka": [
+  "Lihat soal",
+  "See the questions"
+ ],
+ "pimpinan.soal.judul": [
+  "Soal yang sudah dikerjakan",
+  "Questions students have answered"
+ ],
+ "pimpinan.soal.arti": [
+  "Soal dari asesmen yang sudah dikumpulkan di sini, dengan kunci yang berlaku sekarang. Halaman ini tidak menampilkan nama murid, jawaban murid, atau nilai.",
+  "Questions from assessments handed in here, with the key now in force. This page shows no student names, answers or scores."
+ ],
+ "pimpinan.soal.kosong": [
+  "Belum ada soal dari asesmen yang sudah dikumpulkan di sini.",
+  "No questions from assessments handed in here yet."
+ ],
+ "pimpinan.soal.nomor": [
+  "Soal {n}",
+  "Question {n}"
+ ],
+ "pimpinan.soal.dikerjakan.satu": [
+  "Muncul di {n} lembar jawaban yang sudah dikumpulkan",
+  "Appeared in {n} answer sheet handed in"
+ ],
+ "pimpinan.soal.dikerjakan.banyak": [
+  "Muncul di {n} lembar jawaban yang sudah dikumpulkan",
+  "Appeared in {n} answer sheets handed in"
+ ],
+ "pimpinan.soal.kunci_diperbaiki": [
+  "Kunci soal ini sudah diperbaiki.",
+  "This question's key was corrected."
+ ],
+ "pimpinan.soal.berikutnya": [
+  "Soal berikutnya",
+  "Next questions"
+ ],
+ "pimpinan.soal.kembali": [
+  "Kembali ke ringkasan",
+  "Back to the summary"
+ ],
+ "pimpinan.soal.menampilkan": [
+  "Menampilkan soal {dari} sampai {sampai}",
+  "Showing questions {dari} to {sampai}"
+ ],
+ "pimpinan.soal.diputuskan.satu": [
+  "{n} laporan sekolah ini atas soal di sini sudah ada keputusannya.",
+  "{n} of this school's reports on questions here has a decision."
+ ],
+ "pimpinan.soal.diputuskan.banyak": [
+  "{n} laporan sekolah ini atas soal di sini sudah ada keputusannya.",
+  "{n} of this school's reports on questions here have a decision."
+ ]
+}

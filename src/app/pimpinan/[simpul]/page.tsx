@@ -13,6 +13,7 @@ import RingkasKesiapan from "@/components/pimpinan/RingkasKesiapan";
 import AngkaTerkelola from "@/components/pimpinan/AngkaTerkelola";
 import { BarisLingkup, KartuKetiadaan } from "@/components/bukti";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { supabaseServer } from "@/lib/supabase/server";
 
 export const generateMetadata = judulHalaman("/pimpinan/[simpul]");
 
@@ -58,9 +59,12 @@ export default async function SimpulPimpinan({
     );
   }
 
-  const [bukti, bawah] = await Promise.all([
+  const [bukti, bawah, soalRingkas] = await Promise.all([
     pim.buktiPimpinan(node.id, node.institusi),
     pim.cabang([node.id]),
+    // E7b: the head of department's questions, and how many of the school's reports on them are decided. The database refuses everyone who is
+    // not a head of department over this node (a dean, say): the section is then simply not offered, and the refusal tells nothing
+    supabaseServer().then((d) => d.rpc("kunci_soal_ringkas", { p_node: node.id })).then((r) => (r.error ? null : (r.data as { dilaporkan: number; diputuskan: number } | null))),
   ]);
 
   const angka = bukti.filter((e) => e.status === "ok");
@@ -116,6 +120,22 @@ export default async function SimpulPimpinan({
         </section>
 
         <RingkasKesiapan entries={bukti} locale={locale} />
+
+        {/* E7b: the questions of this part of the school, for a head of department; the outcome of a report is read here (no notification) */}
+        {soalRingkas ? (
+          <section className="pin-sec" id="pin-soal" aria-labelledby="pin-soal-h">
+            <h2 id="pin-soal-h">{s("pimpinan.soal.bagian")}</h2>
+            <p className="pin-mm">{s("pimpinan.soal.bagian.arti")}</p>
+            {soalRingkas.diputuskan > 0 ? (
+              <p className="pin-meta" data-soal-ringkas="">
+                <Link href={`/pimpinan/${encodeURIComponent(node.id)}/soal`}>
+                  {s(soalRingkas.diputuskan === 1 ? "pimpinan.soal.diputuskan.satu" : "pimpinan.soal.diputuskan.banyak").replace("{n}", String(soalRingkas.diputuskan))}
+                </Link>
+              </p>
+            ) : null}
+            <Link className="pin-btn" href={`/pimpinan/${encodeURIComponent(node.id)}/soal`}>{s("pimpinan.soal.buka")}</Link>
+          </section>
+        ) : null}
 
         {/* WP7C. One more thing this part of the school has, reached the same
             way the roster is. It is a LIST of rounds, one class and one

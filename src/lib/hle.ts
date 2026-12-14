@@ -213,6 +213,7 @@ export type HleEvent =
   | "pimpinan.kesiapan.cukup" | "pimpinan.kesiapan.belum_cukup" | "pimpinan.kesiapan.belum_ada"
   | "pimpinan.bukti.judul" | "pimpinan.bukti.kosong" | "pimpinan.bukti.di_kelas" | "pimpinan.bukti.dari"
   | "pimpinan.murid.judul" | "pimpinan.murid.sub" | "pimpinan.murid.kosong" | "pimpinan.murid.buka"
+  | "pimpinan.soal.bagian" | "pimpinan.soal.bagian.arti" | "pimpinan.soal.buka" | "pimpinan.soal.judul" | "pimpinan.soal.arti" | "pimpinan.soal.kosong" | "pimpinan.soal.nomor" | "pimpinan.soal.dikerjakan.satu" | "pimpinan.soal.dikerjakan.banyak" | "pimpinan.soal.kunci_diperbaiki" | "pimpinan.soal.berikutnya" | "pimpinan.soal.kembali" | "pimpinan.soal.menampilkan" | "pimpinan.soal.diputuskan.satu" | "pimpinan.soal.diputuskan.banyak"
   | "pimpinan.rincian.judul" | "pimpinan.rincian.tercatat" | "pimpinan.rincian.status"
   | "pimpinan.rincian.periode" | "pimpinan.rincian.program" | "pimpinan.rincian.penempatan"
   | "pimpinan.rincian.riwayat" | "pimpinan.rincian.sampai"
@@ -4149,6 +4150,21 @@ const table: Table = {
   // a reader can weigh is a number whose evidence they can see.
   "pimpinan.bukti.dari": { default: "dari", en: "from" },
 
+  "pimpinan.soal.bagian": { default: "Soal yang sudah dikerjakan", en: "Questions students have answered" },
+  "pimpinan.soal.bagian.arti": { default: "Lihat soal dan kuncinya. Bila kunci tampak keliru, Anda dapat melaporkannya.", en: "See the questions and their keys. If a key looks wrong, you can report it." },
+  "pimpinan.soal.buka": { default: "Lihat soal", en: "See the questions" },
+  "pimpinan.soal.judul": { default: "Soal yang sudah dikerjakan", en: "Questions students have answered" },
+  "pimpinan.soal.arti": { default: "Soal dari asesmen yang sudah dikumpulkan di sini, dengan kunci yang berlaku sekarang. Halaman ini tidak menampilkan nama murid, jawaban murid, atau nilai.", en: "Questions from assessments handed in here, with the key now in force. This page shows no student names, answers or scores." },
+  "pimpinan.soal.kosong": { default: "Belum ada soal dari asesmen yang sudah dikumpulkan di sini.", en: "No questions from assessments handed in here yet." },
+  "pimpinan.soal.nomor": { default: "Soal {n}", en: "Question {n}" },
+  "pimpinan.soal.dikerjakan.satu": { default: "Muncul di {n} lembar jawaban yang sudah dikumpulkan", en: "Appeared in {n} answer sheet handed in" },
+  "pimpinan.soal.dikerjakan.banyak": { default: "Muncul di {n} lembar jawaban yang sudah dikumpulkan", en: "Appeared in {n} answer sheets handed in" },
+  "pimpinan.soal.kunci_diperbaiki": { default: "Kunci soal ini sudah diperbaiki.", en: "This question's key was corrected." },
+  "pimpinan.soal.berikutnya": { default: "Soal berikutnya", en: "Next questions" },
+  "pimpinan.soal.kembali": { default: "Kembali ke ringkasan", en: "Back to the summary" },
+  "pimpinan.soal.menampilkan": { default: "Menampilkan soal {dari} sampai {sampai}", en: "Showing questions {dari} to {sampai}" },
+  "pimpinan.soal.diputuskan.satu": { default: "{n} laporan sekolah ini atas soal di sini sudah ada keputusannya.", en: "{n} of this school's reports on questions here has a decision." },
+  "pimpinan.soal.diputuskan.banyak": { default: "{n} laporan sekolah ini atas soal di sini sudah ada keputusannya.", en: "{n} of this school's reports on questions here have a decision." },
   "pimpinan.murid.judul": { default: "Murid dalam lingkup ini", en: "Students here" },
   // The deliberateness, said plainly. No dialog, no purpose code, no
   // justification field: the ruling says the opening needs none of those, and it

@@ -329,6 +329,7 @@ const RESET_SURFACES = [
   "src/app/pimpinan/page.tsx",
   "src/app/pimpinan/[simpul]/page.tsx",
   "src/app/pimpinan/[simpul]/murid/page.tsx",
+  "src/app/pimpinan/[simpul]/soal/page.tsx",
   "src/app/pimpinan/[simpul]/murid/[orang]/page.tsx",
   // UX-1 Slice 3 — the educator's teaching surface, A-F.
   "src/app/mengajar/page.tsx",
@@ -2321,6 +2322,7 @@ export const experienceTests: SelfTest[] = [
       // grants revoked from service_role; no words)
       // MOVED TO 325, AR-D2: a class figure says which test and when it was earned (20270130110000): no brand or copy
       // change in the migration (two calculators restated; the words are in hle.ts, ARD2-A07)
+      // MOVED TO 336, E7b: a head of department reports within their own appointment (20270201100000): no brand or tour; two reads registered
       // MOVED TO 335, E7: a teacher raises a wrong key and only the school administrator decides (20270131180000): no brand or tour; five reads registered
       // (was) MOVED TO 334, E5: the receiving school is told only that a transfer cannot be carried out (20270131170000): no brand or tour; one read registered
       // (transfer_actions), one new key (galat.transfer_tak_dapat_dijalankan, Daisy's, E5-A01).
@@ -2338,7 +2340,7 @@ export const experienceTests: SelfTest[] = [
       // (was) MOVED TO 327, KC1: a started class stays on its test when a key is corrected (20270131100000): no brand, tour or screen RPC.
       // (was) MOVED TO 326, AR-D3: a chapter figure never combines the results of more than one test (20270130120000): no brand
       // or copy change in the migration (three calculators restated; the word is in hle.ts, ARD3-A03)
-      c.expect(migrations.length === 335, `${migrations.length} migrations; the frozen baseline has 335`);
+      c.expect(migrations.length === 336, `${migrations.length} migrations; the frozen baseline has 336`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -4299,6 +4301,7 @@ export const experienceTests: SelfTest[] = [
       // MOVED TO 324, the service-account correction's 20270130100000 is not a tour RPC (RESTATED).
       // MOVED TO 325, AR-D2's 20270130110000 is not a tour RPC (RESTATED, AR-D2).
       // (was) MOVED TO 331, the E4a rebuild's 20270131140000 is not a tour RPC (RESTATED, E4a).
+      // MOVED TO 336, E7b's 20270201100000 is not a tour RPC (RESTATED, E7b).
       // MOVED TO 335, E7's 20270131180000 is not a tour RPC (RESTATED, E7).
       // (was) MOVED TO 334, E5's 20270131170000 is not a tour RPC (RESTATED, E5).
       // (was) MOVED TO 333, E4d's 20270131160000 is not a tour RPC (RESTATED, E4d).
@@ -4308,7 +4311,7 @@ export const experienceTests: SelfTest[] = [
       // (was) MOVED TO 328, E3a's 20270131110000 is not a tour RPC (RESTATED, E3a).
       // (was) MOVED TO 327, KC1's 20270131100000 is not a tour RPC (RESTATED, KC1).
       // (was) MOVED TO 326, AR-D3's 20270130120000 is not a tour RPC (RESTATED, AR-D3).
-      c.expect(migs.length === 335, `${migs.length} migrations; the baseline has 335`);
+      c.expect(migs.length === 336, `${migs.length} migrations; the baseline has 336`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";
@@ -5831,12 +5834,12 @@ export const experienceTests: SelfTest[] = [
       //    about how many pages Management ought to have: its value is that a
       //    route added without a gate cannot slip in unnoticed. MOVED 4 -> 6
       //    for WP7C's two class-feedback routes, and 6 -> 7 for WP7D's
-      //    per-class operating page. Every one of them asks
+      //    per-class operating page, and 7 -> 8 for E7b's head-of-department Questions page. Every one of them asks
       //    `simpulDalamLingkup` and refuses through the one refusal page, and
       //    is therefore held to this rule alongside WP4's four.
       const halaman = files.filter((f) => /^src\/app\/pimpinan\/.*page\.tsx$/.test(f));
-      c.expect(halaman.length === 7,
-        `${halaman.length} Management page(s); WP4 builds four, WP7C two and WP7D one`);
+      c.expect(halaman.length === 8,
+        `${halaman.length} Management page(s); WP4 builds four, WP7C two, WP7D one and E7b one (the head of department's Questions)`);
       for (const f of halaman) {
         const body = src.get(f) ?? "";
         c.expect(/lingkupPimpinan\(\)|simpulDalamLingkup\(/.test(body),
