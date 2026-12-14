@@ -27,3 +27,6 @@ My ruling of 15:32Z (W1-RULINGS-074d2eb0.md) accepted the exemption of five file
 - Z-UX: 19 pages, ID+EN, 1280/390/320, no findings, plant red, on 52dfd3e3 (src identical to this head). Daisy: words and screens PASS on 52dfd3e3, carried (src unchanged; two selftest files differ), 32 keys.
 - L-23 supersedes Terminology v1 ruling 8 on the leaders' pages: recorded in the plan of record, ruling 8 struck through. B5A-PIMPINAN-K01 confirmed.
 - HAND sites and restated pins reviewed individually above. **FINAL.** No migration, so no S8. Merge sha-pinned is Bob's.
+
+## W1 CLOSED (14 Dec, read from the API ~19:40Z)
+PR #82 merged sha-pinned: merge commit 1c3d6829b2b54764e8029da5486c123c5142e07a (head 50db5074). Main ci run 49363149330 on that commit: success, 19 of 19 jobs. No migration: no staging step, no S8. Carry-forwards as listed in the FINAL (MASIH_ADA entries removed by their owning units; no render test for FormAktivasi, FormCabut, FormTerbitUlang by decision).
