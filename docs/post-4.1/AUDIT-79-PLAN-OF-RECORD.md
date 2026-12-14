@@ -3541,3 +3541,13 @@ Order: AR-E's existing closure gates first.
   - 274 fill sites and 25 other placeholder uses: 222 mechanical, 52 by hand, 75 filling a word a person typed.
   - The six L2 mismatches were read; none shows a placeholder unfilled. One (the maintenance {jam}+{zona} pair) needs a conversion decision with Daisy.
   - The plan's «326 sites» was counted from lines (301 lines + 25). Second Eye is asked to reconcile lines with sites in the table, and the plan's figure will be corrected from his reconciliation. The scope is unchanged: every matching line is covered.
+
+### 14 Dec 10:31Z — P1 build-ready; full preflight running
+
+- **Build:** ar79/p1-evidence-read, local commit dae1f78a, tree 065c8221, base main 407c5eed. Not pushed until the preflight's last line.
+- **What it changes:** migration 20270202100000 restates both read policies without arm 3. No grant, function or registry change.
+- **D1 measured:** the single helper took about 10.1 s per unfiltered read on about 103k rows, over the 8 s bound. The inline two-arm text took 64–67 ms. Decision: two copies, with a text-equality test (P1-D04).
+- **Red first:** P1-D01, D04 and D05 fail without the migration; all five pass with it. Seven plants were seen. The role matrix and exceptional-path proofs follow Sharon's conditions 2–3.
+- **Tests restated:** BOB43-D01, F37-D01, the journey probes T03/T04 (found by reading the journeys), and the migration-count pins 336 → 337.
+- **S1 on clones is green,** and the two-order check passed. fable05 needs pg_cron through a function body, so it ran on the primary (25/25). This is an instance of the documented limit.
+- **Next:** the preflight's last line, then push, PR and CI.
