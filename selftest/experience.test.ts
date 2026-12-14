@@ -2340,7 +2340,8 @@ export const experienceTests: SelfTest[] = [
       // (was) MOVED TO 327, KC1: a started class stays on its test when a key is corrected (20270131100000): no brand, tour or screen RPC.
       // (was) MOVED TO 326, AR-D3: a chapter figure never combines the results of more than one test (20270130120000): no brand
       // or copy change in the migration (three calculators restated; the word is in hle.ts, ARD3-A03)
-      c.expect(migrations.length === 336, `${migrations.length} migrations; the frozen baseline has 336`);
+      // MOVED TO 337, P1: the direct read of per-learner evidence (20270202100000): two policies restated, no function, no grant, no brand, tour or screen RPC.
+      c.expect(migrations.length === 337, `${migrations.length} migrations; the frozen baseline has 337`);
       // BOTH SHAPES A COLUMN CAN ARRIVE IN. The first version of this matched
       // only a create-table definition, so a planted `alter table … add column
       // logo_url text` sailed past it — a guard that misses the thing it exists
@@ -4311,7 +4312,8 @@ export const experienceTests: SelfTest[] = [
       // (was) MOVED TO 328, E3a's 20270131110000 is not a tour RPC (RESTATED, E3a).
       // (was) MOVED TO 327, KC1's 20270131100000 is not a tour RPC (RESTATED, KC1).
       // (was) MOVED TO 326, AR-D3's 20270130120000 is not a tour RPC (RESTATED, AR-D3).
-      c.expect(migs.length === 336, `${migs.length} migrations; the baseline has 336`);
+      // MOVED TO 337, P1's 20270202100000 is not a tour RPC (RESTATED, P1): two policies restated, no function.
+      c.expect(migs.length === 337, `${migs.length} migrations; the baseline has 337`);
       const tourMig = migs.find((f) => f.includes("tour_state_follows_the_person"));
       c.expect(Boolean(tourMig), "the tour persistence migration is not in the tree");
       const sql = tourMig ? readFileSync(tourMig, "utf8") : "";

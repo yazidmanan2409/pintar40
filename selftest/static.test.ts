@@ -227,6 +227,7 @@ import { e7DbTests } from "./e7-db.test";
 import { e7AppTests } from "./e7-app.test";
 import { e7bDbTests } from "./e7b-db.test";
 import { e7bAppTests } from "./e7b-app.test";
+import { p1DbTests } from "./p1-db.test";
 import { a1Tests } from "./a1.test";
 import { a1LayarTests } from "./a1-layar.test";
 import { c1wTests } from "./c1w.test";
@@ -2454,6 +2455,7 @@ export const staticTests: SelfTest[] = [
   ...e7AppTests,
   ...e7bDbTests,
   ...e7bAppTests,
+  ...p1DbTests,
   ...b0LayarTests.filter((x) => x.id === "B0-K02"),
   ...a1Tests,
   ...a1LayarTests.filter((x) => ["A1-K02", "A1-S08", "A1-S09"].includes(x.id)),
