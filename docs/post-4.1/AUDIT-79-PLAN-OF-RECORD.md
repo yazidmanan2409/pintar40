@@ -3440,3 +3440,9 @@ Order: AR-E's existing closure gates first.
 - **Deliverable:** a clean branch off main with knowledge-base changes only, and one short gap list.
 - **Acceptance (later):** a cold-takeover exercise.
 - **Pete reports to this coordination line** (owner, 09:20Z).
+
+## 14 Dec — consolidated F/G/H plan presented for approval
+
+- The consolidated plan was given to the owner privately: twelve units, merged strictly in order (P1 → W1 → F1 → H1 → K1 → M1 → S1 → S2a → S2b → S3a → S3b → S4), with eleven decisions.
+- Still open: Sharon's reviews of the P1 proposal, the verification method and the W1 call sites. No unit opens until its review is in and the owner approves.
+- No implementation is authorised.
