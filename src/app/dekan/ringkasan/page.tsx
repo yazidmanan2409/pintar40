@@ -19,6 +19,7 @@ import { cetakLaporan } from "@/app/laporan/cetak/actions";
 import KomposisiSekolah from "@/components/laporan/KomposisiSekolah";
 import { s, card, type Entry } from "../../_intel";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/dekan/ringkasan");
 
@@ -108,7 +109,7 @@ export default async function RingkasanSekolah({
           <h1 className="pin-h1">{kepala?.sekolah ?? judul}</h1>
           {report ? (
             <p className="pin-intro">
-              {s("laporan.cakupan.sekolah", "staff", locale).replace("{waktu}", tanggal(dihitung, "cap", locale, zona))}
+              {isi(s("laporan.cakupan.sekolah", "staff", locale), { waktu: tanggal(dihitung, "cap", locale, zona) })}
             </p>
           ) : null}
         </div>
