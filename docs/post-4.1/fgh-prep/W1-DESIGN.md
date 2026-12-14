@@ -131,3 +131,101 @@ Neighbours run: `ARC-K01`, `ARC-K02`, `E7B-A01`, `F22-P05`, `D2R-H18`, `UX1-*`, 
 - **Order inside the unit:** the extractor and the helper first; the conversion in commits **per directory** (a failure names its directory); the rules R1–R5 last, so they are green by construction; G2a's red list stands until its units repair the pages; the AR-G rules switch on in the commit that carries Daisy's 29 words.
 - **Risks.** The sweep is wide (70 files) and the mitigation is mechanical (L1 to L3) not review. Daisy's record is the long pole for G2b; G1 does not wait for it. The six L2 mismatches may include a placeholder shown unfilled today; that is a behaviour change and is decided before the conversion, not found after it. L3 depends on the walk scripts reaching the sites; UNEXERCISED is the honest measure of what they did not.
 - **Not done by this design:** the SD «kamu» variant; any wording beyond the 29 keys; any layout; the repair of the pages' readers (their units, §6).
+
+## 10 · Routes the conversion reaches, for ownership by journey (with Z-UX)
+
+**Method.** For each of the 78 files W1 touches (the 70 files with a fill call and the others with a placeholder literal outside the table), the routes that import it, directly or through other modules, found from the import graph of `src/` on `407c5eed` and matched to the routes and units of Z-UX's S4 route list (`e0ada790`). Every route reached is in his list. **This is reach by import, an upper bound on what a conversion can change:** a shared module (a helper in `src/lib`, a layout) reaches every page of its unit, so the unit totals below saturate (all 11 Studio pages, all 8 Konfigurasi pages). The per-file counts are the better guide: a file reaching one or two pages is a page-level change, a file reaching dozens is shared.
+
+| Unit | Pages reached | Handlers reached |
+|---|---|---|
+| M1 | 4 | 0 |
+| S1 | 11 | 0 |
+| S2a | 8 | 0 |
+| S2b | 12 | 0 |
+| S3a | 13 | 0 |
+| S3b | 14 | 0 |
+| S4 | 5 | 33 |
+| **all** | **67** | **33** |
+
+| File | Pages | Handlers | Units of the pages |
+|---|---|---|---|
+| `app/belajar/[tugas]/hasil/page.tsx` | 1 | 0 | S3b |
+| `app/belajar/[tugas]/page.tsx` | 1 | 0 | S3b |
+| `app/belajar/[tugas]/sertifikat/page.tsx` | 1 | 0 | S3b |
+| `app/belajar/_components/ItemPlayer.tsx` | 3 | 0 | S3b |
+| `app/belajar/_components/LanjutkanDiSini.tsx` | 3 | 0 | S3b |
+| `app/belajar/_components/PermukaanAsesmen.tsx` | 3 | 0 | S3b |
+| `app/belajar/hasil/page.tsx` | 1 | 0 | S3b |
+| `app/belajar/page.tsx` | 1 | 0 | S3b |
+| `app/dekan/ringkasan/page.tsx` | 1 | 0 | S2b |
+| `app/edukator/ringkasan/page.tsx` | 1 | 0 | S3a |
+| `app/konfigurasi/catatan-masuk/page.tsx` | 1 | 0 | S2a |
+| `app/konfigurasi/page.tsx` | 2 | 0 | S2a |
+| `app/konfigurasi/sertifikat/page.tsx` | 1 | 0 | S2a |
+| `app/konfigurasi/staf/page.tsx` | 1 | 0 | S2a |
+| `app/mengajar/[kelas]/bukti/page.tsx` | 1 | 0 | S3a |
+| `app/mengajar/[kelas]/murid/[orang]/page.tsx` | 1 | 0 | S3a |
+| `app/mengajar/[kelas]/page.tsx` | 1 | 0 | S3a |
+| `app/mengajar/[kelas]/soal/page.tsx` | 1 | 0 | S3a |
+| `app/mengajar/[kelas]/uji-cepat/hasil/page.tsx` | 1 | 0 | S3a |
+| `app/mengajar/[kelas]/ulang/page.tsx` | 1 | 0 | S3a |
+| `app/mengajar/page.tsx` | 1 | 0 | S3a |
+| `app/pemeliharaan/page.tsx` | 1 | 0 | S4 |
+| `app/pendataan/[pekerjaan]/page.tsx` | 1 | 0 | S2b |
+| `app/pimpinan/[simpul]/page.tsx` | 1 | 0 | S2b |
+| `app/pimpinan/[simpul]/soal/page.tsx` | 1 | 0 | S2b |
+| `app/studio/bank/page.tsx` | 1 | 0 | S1 |
+| `app/studio/integritas/page.tsx` | 1 | 0 | S1 |
+| `app/studio/page.tsx` | 1 | 0 | S1 |
+| `app/studio/paket/[course]/page.tsx` | 1 | 0 | S1 |
+| `app/studio/tinjau/kunci/[koreksi]/page.tsx` | 1 | 0 | S1 |
+| `app/studio/tinjau/page.tsx` | 1 | 0 | S1 |
+| `app/studio/unggah/page.tsx` | 1 | 0 | S1 |
+| `app/verifikasi/[token]/page.tsx` | 1 | 0 | S3b |
+| `components/CatatanHitungUlang.tsx` | 1 | 0 | S3a |
+| `components/aktivasi/CariTunggu.tsx` | 1 | 0 | M1 |
+| `components/aktivasi/FormAktivasi.tsx` | 1 | 0 | M1 |
+| `components/aktivasi/KartuUlang.tsx` | 1 | 0 | M1 |
+| `components/bentuk/BidangBerkas.tsx` | 4 | 0 | S1, S2b, S4 |
+| `components/bukti/KartuKetiadaan.tsx` | 24 | 0 | S2b, S3a, S3b |
+| `components/bukti/NilaiLaporan.tsx` | 5 | 0 | S2b, S3a, S3b |
+| `components/keamanan/AkunPlatform.tsx` | 1 | 0 | S2a |
+| `components/kenaikan/KenaikanKelas.tsx` | 2 | 0 | S2a |
+| `components/laporan/AksiLaporan.tsx` | 3 | 0 | S2b, S3a, S3b |
+| `components/laporan/KisiTopik.tsx` | 1 | 0 | S2b |
+| `components/laporan/KomposisiKelas.tsx` | 4 | 0 | S2b, S3a, S3b |
+| `components/laporan/KomposisiMurid.tsx` | 1 | 0 | S3b |
+| `components/laporan/KomposisiPengembangan.tsx` | 2 | 0 | S2b, S3a |
+| `components/laporan/KomposisiSekolah.tsx` | 1 | 0 | S2b |
+| `components/mengajar/AkhiriPenugasan.tsx` | 1 | 0 | S3a |
+| `components/mengajar/AturPengerjaan.tsx` | 1 | 0 | S3a |
+| `components/mengajar/UbahJadwal.tsx` | 1 | 0 | S3a |
+| `components/pelajaran/Halaman.tsx` | 2 | 0 | S1, S3b |
+| `components/pemeliharaan/PengingatPemeliharaan.tsx` | 0 | 0 | – |
+| `components/pendataan/BacaDanPetakan.tsx` | 1 | 0 | S2b |
+| `components/pendataan/PeriksaDaftar.tsx` | 1 | 0 | S2b |
+| `components/peran/PeranSayaBerakhir.tsx` | 4 | 0 | S2a, S2b, S3a |
+| `components/pimpinan/KesiapanMapel.tsx` | 1 | 0 | S2b |
+| `components/sertifikat/CetakKeadaan.tsx` | 1 | 0 | S3b |
+| `components/sertifikat/FormCabut.tsx` | 1 | 0 | S2a |
+| `components/sertifikat/FormTerbitUlang.tsx` | 1 | 0 | S2a |
+| `components/sertifikat/KartuSertifikat.tsx` | 1 | 0 | S3b |
+| `components/siklus/HasilBersertifikasi.tsx` | 1 | 0 | S3b |
+| `components/siklus/HasilTanpaPutusan.tsx` | 1 | 0 | S3b |
+| `components/studio/DrafAi.tsx` | 1 | 0 | S1 |
+| `components/studio/SoalKerja.tsx` | 2 | 0 | S1 |
+| `components/studio/ai-kata.tsx` | 1 | 0 | S1 |
+| `lib/berjalan-tampil.ts` | 2 | 0 | S3a |
+| `lib/galat-kontrak.ts` | 66 | 33 | M1, S1, S2a, S2b, S3a, S3b, S4 |
+| `lib/kaki-cetak.ts` | 3 | 0 | S2b, S3a, S3b |
+| `lib/kenaikan.ts` | 2 | 0 | S2a |
+| `lib/kisi-sel.ts` | 6 | 0 | S2b, S3a, S3b |
+| `lib/menunggu.ts` | 6 | 0 | S1, S2b, S3a |
+| `lib/pemeliharaan-kontrak.ts` | 9 | 0 | S2a, S3a, S3b, S4 |
+| `lib/pendataan-kontrak.ts` | 12 | 0 | M1, S2a, S2b |
+| `lib/pengerjaan-kontrak.ts` | 31 | 0 | S1, S2a, S2b, S3a, S3b |
+| `lib/saran-bab.ts` | 3 | 0 | S3b |
+| `lib/siklus.ts` | 31 | 0 | S1, S2a, S2b, S3a, S3b |
+| `lib/soal-layar.ts` | 4 | 0 | S1, S2a, S3a |
+
+**Reading it.** `src/components/pemeliharaan/PengingatPemeliharaan.tsx` reaches no route by import (a dynamic or unused path; the build confirms before converting it). The 33 handlers are reached through shared libraries, not edited as handlers; each follows the unit of the page that calls it, as the route list already says, and a handler whose output carries a converted sentence (an email, a printed page) is walked through the journey that sends or prints it. Ownership of the 11 routes Z-UX marks DECIDE is his and the Chief Architect's; this table lists which of them a conversion reaches.
