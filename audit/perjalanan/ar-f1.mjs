@@ -103,6 +103,25 @@ for (const lebar of LEBAR) {
       P.nyatakan(kode, "the refusal is announced, focused, described and keeps the values", Object.values(syarat).every(Boolean), { syarat, keadaan: k });
     });
   };
+  if (process.env.AUDIT_F1_KODE === "1") {
+    // Daisy's condition (Bob 21:54Z): the fallback for an UNKNOWN refusal code, pengerjaan.galat.sitting_failed, drawn as an announced line at the top that takes focus.
+    // The code is made unknown by an uncommitted worktree plant in the action (never committed); this step judges what the page then draws.
+    await j.langkah("F1-K", "an unknown refusal code: the fallback line is at the top, announced, focused", async ({ foto, data }) => {
+      const a = j.page.locator("#jadwal-alasan");
+      if (await a.count() === 0) { P.nyatakan("F1-K", "unknown code", false, { alasan: "the panel is not on the page" }); return; }
+      await j.tabKe(a, 80).catch(() => {}); await a.fill("abc");
+      await kirimDenganKeyboard();
+      const k = await keadaan();
+      const r = await j.page.evaluate(() => {
+        const f = document.querySelector("form#jadwal"); const b = f?.querySelector("[role=alert]"); const m = document.getElementById("jadwal-mulai");
+        return { teks: (b?.textContent ?? "").replace(/\s+/g, " ").trim(), di_atas: !!b && !!m && b.getBoundingClientRect().top < m.getBoundingClientRect().top, id: b?.id ?? "" };
+      });
+      const diharap = process.env.AUDIT_BAHASA === "en" ? "The change was not saved. Try again." : "Perubahan belum tersimpan. Coba lagi.";
+      const sr = await sekitar(); data("keadaan", k); data("baris", r); await foto("f1-kode-tak-dikenal");
+      P.nyatakan("F1-K", "the fallback line", r.teks.includes(diharap) && r.di_atas && k.baris && k.fokus_pada_baris && k.jumlah_baris === 1 && /alert/i.test(sr), { baris: r, keadaan: k, diharap });
+    });
+    await j.selesai(); merahSemua += P.merah(); continue;
+  }
   await tolak("F1-2", 1);
   await tolak("F1-3", 2, false);   // the SAME refusal again, nothing retyped: the line must be announced again
   await j.langkah("F1-3b", "typing in the field clears its refusal", async ({ foto, data }) => {
