@@ -3828,3 +3828,10 @@ Order: AR-E's existing closure gates first.
   - Second Eye starts H1 step 0 on a records branch.
 - **14 Dec 21:52Z — Daisy accepts the F1 fallback:** pengerjaan.galat.sitting_failed for an unknown refusal code («Perubahan belum tersimpan. Coba lagi.» / «The change was not saved. Try again.»).
   - Her condition: it is drawn as an announced result line. Z-UX adds an unknown-code plant to the F1 walk to show it on screen.
+- **14 Dec 21:55Z — Sharon's KB confidentiality review covers 0c1599ab:** nothing new found.
+  - **Conditions unchanged:**
+    - trim the production watch/backup aggregation to a pointer, or move it to KB-A;
+    - state least privilege in E-security §6 without naming roles;
+    - two one-line checks.
+  - Pete makes exactly these edits. No second pass is needed.
+  - The KB PR opens after F1 (#84) and #83 merge, so it doesn't make F1 stale under the strict up-to-date rule.
