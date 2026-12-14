@@ -10,7 +10,7 @@
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Checks, type SelfTest } from "./lib";
-import { jalankan, G, langkah, lakukan, paksa, q } from "./c1w.test";
+import { jalankan, G, langkah, lakukan, paksa, q, ajukan, simpanKoreksi, tegaskan, item } from "./c1w.test";
 
 const lit = (x: string) => `'${x.replace(/'/g, "''")}'`;
 /** A faulty variant of one function: its text with one piece replaced (the plant is refused if the piece is not there). */
@@ -49,9 +49,10 @@ returns jsonb language sql immutable as $f$
               'options', jsonb_build_array(jsonb_build_object('label', 'A', 'body', 'Tepat', 'is_correct', true, 'rationale', 'x'),
                                            jsonb_build_object('label', 'B', 'body', 'Lain', 'is_correct', false, 'rationale', 'y'))))
              from generate_series(1, 3) k), '[]'::jsonb)
-          || jsonb_build_array(jsonb_build_object('stem', 'Pertanyaan latihan?', 'options', jsonb_build_array(
-                jsonb_build_object('label', 'A', 'body', 'Tepat', 'is_correct', true, 'rationale', 'x'),
-                jsonb_build_object('label', 'B', 'body', 'Lain', 'is_correct', false, 'rationale', 'y'))))
+          || coalesce((select jsonb_agg(jsonb_build_object('stem', format('Soal latihan nomor %s tentang pecahan?', k), 'difficulty', '0.3',
+              'options', (select jsonb_agg(jsonb_build_object('label', chr(64 + j), 'body', format('Latihan %s pilihan %s', k, chr(64 + j)), 'is_correct', j = 1, 'rationale', 'Alasan.') order by j)
+                            from generate_series(1, p_opsi) j)))
+             from generate_series(1, 6) k), '[]'::jsonb)
       )))))))
 $f$`;
 
@@ -294,12 +295,48 @@ create function pg_temp.rand_opsi(p_s uuid) returns jsonb language sql as $f$
     from public.presented_items x where x.session_id = p_s
 $f$`;
 
+
+/** a learner answers every question BY LABEL (A for a single-choice question, A and B for a multiple-choice one), whatever positions the shuffle gave them, and hands the sitting in */
+const JAWAB = `
+create function pg_temp.rand_jawab(p_s uuid, p_murid uuid) returns void language plpgsql as $f$
+declare r record; v_seq int := 2000; v_pos int[];
+begin
+  for r in select x.id as pi, x.item_id, i.item_type from public.presented_items x join public.items i on i.id = x.item_id where x.session_id = p_s order by x.position loop
+    perform selftest.as_owner();
+    if r.item_type = 'MCQ_MULTI' then
+      select array_agg(d.display_position order by d.display_position) into v_pos from public.option_display_order(p_s, r.item_id) d where d.label in ('A', 'B');
+    else
+      select array_agg(d.display_position) into v_pos from public.option_display_order(p_s, r.item_id) d where d.label = 'A';
+    end if;
+    v_seq := v_seq + 1;
+    perform selftest.as_user_uid(p_murid);
+    perform public.record_answer(r.pi, v_seq, jsonb_build_object('posisi', case when r.item_type = 'MCQ_MULTI' then to_jsonb(v_pos) else to_jsonb(v_pos[1]) end));
+  end loop;
+  perform public.finish_my_session(p_s);
+  perform selftest.as_owner();
+end $f$`;
+
+
+/** an attempt that is NOT undone: a refusal leaves nothing, a success stays so the state it changed can be read */
+const COBA = `
+create function pg_temp.rand_coba(p_uid uuid, p_sql text) returns text language plpgsql as $f$
+declare v text;
+begin
+  begin
+    if p_uid is not null then perform selftest.as_user_uid(p_uid); else perform selftest.as_owner(); end if;
+    execute p_sql;
+    v := 'ok';
+  exception when others then v := sqlstate || ':' || left(sqlerrm, 160); end;
+  perform selftest.as_owner();
+  return v;
+end $f$`;
+
 /** The world: the paper, its release, the class's assignment, two learners, the first one's sitting started (c1.rs). */
 function dunia(tambah: string[] = [], sebelum: string[] = []): string[] {
   return [
     `perform selftest.as_owner();`,
     `execute ${q(PAKET)};`, `execute ${q(MULAI)};`, `execute ${q(POS)};`,
-    `execute ${q(URUTAN)};`, `execute ${q(OPSI)};`, `execute ${q(PANGGIL)};`, `execute ${q(SEED_A)};`, `execute ${q(SEED_B)};`, `execute ${q(SEED_C)};`, `execute ${q(SEED_D)};`,
+    `execute ${q(COBA)};`, `execute ${q(JAWAB)};`, `execute ${q(URUTAN)};`, `execute ${q(OPSI)};`, `execute ${q(PANGGIL)};`, `execute ${q(SEED_A)};`, `execute ${q(SEED_B)};`, `execute ${q(SEED_C)};`, `execute ${q(SEED_D)};`,
     `declare r record; begin
        select * into r from selftest.f13_release(current_setting('c1.inst')::uuid, pg_temp.rand_paket('RAND ' || current_setting('c1.tag'), ${BANYAK_TUNGGAL}, ${BANYAK_GANDA}, ${BANYAK_OPSI}));
        perform selftest.pass_mark(current_setting('c1.inst')::uuid, r.course);
@@ -551,7 +588,144 @@ function periksaF2(m: Record<string, string>): string[] {
   return salah;
 }
 
+// ------------------------------------------------------------------ RAND-F3
+const SESI_B = G("rs2");
+const SOAL_X = item("rp", "Soal akhir nomor 1 tentang");
+const MASTERY = (sesi: string) => `select r.mastery::text from public.assessment_results r where r.id = public.hasil_terkini_id(${sesi})`;
+/** two sittings of one paper under different forced seeds, both answering the same LABELS; a key correction is confirmed through the real path */
+function probeF3(sebelumKoreksi: string[] = []): string[] {
+  return [
+    `perform pg_temp.rand_mulai('m2', 'rs2');`,
+    paksa(`update public.assessment_sessions set shuffle_seed = 111111111111 where id = ${SESI}`),
+    paksa(`update public.assessment_sessions set shuffle_seed = 987654321987 where id = ${SESI_B}`),
+    langkah("f3_sidik1", null, `select md5(pg_temp.rand_opsi(${SESI})::text)`),
+    langkah("f3_sidik2", null, `select md5(pg_temp.rand_opsi(${SESI_B})::text)`),
+    `perform pg_temp.rand_jawab(${SESI}, ${G("u_m1")}); perform pg_temp.rand_jawab(${SESI_B}, ${G("u_m2")});`,
+    langkah("f3_awal1", null, MASTERY(SESI)), langkah("f3_awal2", null, MASTERY(SESI_B)),
+    ...sebelumKoreksi,
+    // the question's key is A today; the correction names B (proposed by the school's administrator, confirmed by a head of department)
+    langkah("f3_aju", "admin", `${ajukan(SOAL_X, "B")} is not null`),
+    simpanKoreksi("k1", SOAL_X, "B"),
+    langkah("f3_tegas", "kadep", tegaskan("k1")),
+    langkah("f3_akhir1", null, MASTERY(SESI)), langkah("f3_akhir2", null, MASTERY(SESI_B)),
+  ];
+}
+function periksaF3(m: Record<string, string>): string[] {
+  const salah: string[] = [];
+  const n = (k: string) => Number(String(m[k]).replace(/^ok:/, ""));
+  if (m.f3_sidik1 === m.f3_sidik2) salah.push("the two sittings were shown the same option orders, so the proof would show nothing");
+  const soal = BANYAK_TUNGGAL + BANYAK_GANDA;
+  // by hand, from the labels: every question answered by its original key (A; A and B), so the result is 40 of 40; after the correction the one
+  // question whose key became B is wrong for a learner who chose A, so 39 of 40, whatever positions the shuffle gave each sitting
+  const awal = soal / soal, akhir = (soal - 1) / soal;
+  if (!(n("f3_awal1") === awal && n("f3_awal2") === awal)) salah.push(`before the correction the results are ${m.f3_awal1} and ${m.f3_awal2}, by hand ${awal}`);
+  if (!String(m.f3_tegas).startsWith("ok:")) salah.push(`the correction was not confirmed: ${String(m.f3_tegas).slice(0, 100)}`);
+  if (n("f3_akhir1") !== n("f3_akhir2")) salah.push(`after the correction the two sittings disagree: ${m.f3_akhir1} and ${m.f3_akhir2}`);
+  if (!(Math.abs(n("f3_akhir1") - akhir) < 1e-9 && Math.abs(n("f3_akhir2") - akhir) < 1e-9)) salah.push(`after the correction the results are ${m.f3_akhir1} and ${m.f3_akhir2}, by hand from the labels ${akhir}`);
+  return salah;
+}
+
+// ------------------------------------------------------------------ RAND-F4A
+const RELEASE_ID = G("rp_rel");
+/** a second dollar-quote tag, for a statement carried inside a step that is itself quoted with the first */
+const qq = (x: string) => "$i$" + x + "$i$";
+const MULAI_LA = (murid: string) => `select pg_temp.rand_coba(${G(`u_${murid}`)}, ${qq(`select public.start_learning_session(${G("rp_post")})`)})`;
+const MULAI_QA = (murid: string) => `select pg_temp.rand_coba(${G(`u_${murid}`)}, ${qq(`select public.start_learning_session(current_setting('c1.qa')::uuid)`)})`;
+/** every state of a release in which no new sitting may begin; withdrawn is a superseded release whose publisher withdrew it (the table allows a withdrawal only on a SUPERSEDED release) */
+const KEADAAN = ["INGESTED", "STRUCTURED", "VALIDATED", "VALIDATION_FAILED", "IN_REVIEW", "APPROVED", "FROZEN", "SUPERSEDED+withdrawn"] as const;
+const PAKSA_KEADAAN = (k: string) => k === "SUPERSEDED+withdrawn"
+  ? paksa(`update public.plp_releases set status = 'SUPERSEDED', withdrawn_at = now() where id = ${RELEASE_ID}`)
+  : paksa(`update public.plp_releases set status = '${k}', withdrawn_at = null where id = ${RELEASE_ID}`);
+const PULIHKAN = paksa(`update public.plp_releases set status = 'PUBLISHED', withdrawn_at = null where id = ${RELEASE_ID}`);
+const HITUNG_MURID = `select count(*)::text from public.assessment_sessions s where s.person_id in (${G("p_m2")}, ${G("p_m3")}, ${G("p_m4")}, ${G("p_m5")}) and s.assessment_assignment_id in (${G("rp_post")}, current_setting('c1.qa')::uuid)`;
+
+/** learners made ready while the release is published (the pre-test finished), a quick test launched by the teacher, then each state tried, then the controls */
+const PROBE_F4A = [
+  `perform pg_temp.c1_murid('m3'); perform pg_temp.c1_murid('m4'); perform pg_temp.c1_murid('m5');`,
+  `perform selftest.as_user_uid(${G("u_m2")}); perform selftest.pre_finished_for(${G("rp_post")}); perform selftest.as_owner();`,
+  `perform selftest.as_user_uid(${G("u_m4")}); perform selftest.pre_finished_for(${G("rp_post")}); perform selftest.as_owner();`,
+  `declare r record; begin
+     perform selftest.as_user_uid(${G("u_guru")});
+     select * into r from public.launch_quick_assessment(${G("kelas")}, (select m.id from public.modules m where m.course_id = ${G("rp")} limit 1), 5, 15);
+     perform selftest.as_owner();
+     perform set_config('c1.qa', r.assessment_assignment_id::text, true);
+   end;`,
+  ...KEADAAN.flatMap((k, i) => [
+    PAKSA_KEADAAN(k),
+    langkah(`a_la_${i}`, null, MULAI_LA("m2")),
+    langkah(`a_qa_${i}`, null, MULAI_QA("m3")),
+  ]),
+  langkah("a_sisa", null, HITUNG_MURID),
+  // the controls: PUBLISHED, and SUPERSEDED not withdrawn, are admitted (a different learner for each, so one attempt does not refuse the next)
+  PULIHKAN,
+  langkah("a_ok_la", null, MULAI_LA("m2")), langkah("a_ok_qa", null, MULAI_QA("m3")),
+  paksa(`update public.plp_releases set status = 'SUPERSEDED', withdrawn_at = null where id = ${RELEASE_ID}`),
+  langkah("a_sup_la", null, MULAI_LA("m4")), langkah("a_sup_qa", null, MULAI_QA("m5")),
+  langkah("a_total", null, HITUNG_MURID),
+  // the one writer, by the catalog
+  langkah("a_penulis", null, `select jsonb_build_object('app', (select count(*) from pg_proc p where p.proname = 'open_assessment_session' and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute')
+       or exists (select 1 from aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) x where x.grantee = 0 and x.privilege_type = 'EXECUTE'))),
+     'ada', (select count(*) from pg_proc p where p.proname = 'open_assessment_session' and p.pronamespace = 'public'::regnamespace),
+     'pemanggil', (select jsonb_agg(p.proname order by p.proname) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prosrc ~* 'open_assessment_session' and p.proname <> 'open_assessment_session'))::text`),
+];
+const PEMANGGIL_DIHARAPKAN = ["assert_engine_takes_no_identity", "start_learning_session"];
+function periksaF4A(m: Record<string, string>): string[] {
+  const salah: string[] = [];
+  const MENOLAK = /publish|RELEASE|cannot begin|cannot be used|cannot use/i;
+  KEADAAN.forEach((k, i) => {
+    for (const [arm, kunci] of [["a learning assignment", `a_la_${i}`], ["a quick test", `a_qa_${i}`]] as const) {
+      const v = String(m[kunci]).replace(/^ok:/, "");
+      if (v === "ok") salah.push(`${arm}: a sitting was started on a release that is ${k}`);
+      else if (!MENOLAK.test(v)) salah.push(`${arm}: the release being ${k} was refused for another reason: ${v.slice(0, 90)}`);
+    }
+  });
+  if (String(m.a_sisa).replace(/^ok:/, "") !== "0") salah.push(`${m.a_sisa} sitting row(s) exist after the refused starts, expected none`);
+  for (const k of ["a_ok_la", "a_ok_qa", "a_sup_la", "a_sup_qa"]) if (String(m[k]).replace(/^ok:/, "") !== "ok") salah.push(`the control ${k} was refused: ${String(m[k]).slice(0, 110)}`);
+  if (String(m.a_total).replace(/^ok:/, "") !== "4") salah.push(`${m.a_total} sitting rows after the four controls, expected 4`);
+  const w = json(m.a_penulis);
+  if (!w) salah.push(`the catalog read returned nothing: ${m.a_penulis}`);
+  else {
+    if (w.ada !== 1) salah.push(`open_assessment_session was found ${w.ada} times, expected once`);
+    if (w.app !== 0) salah.push("open_assessment_session is executable by an app role");
+    if (JSON.stringify(w.pemanggil) !== JSON.stringify(PEMANGGIL_DIHARAPKAN)) salah.push(`the functions that name open_assessment_session are ${JSON.stringify(w.pemanggil)}, expected ${JSON.stringify(PEMANGGIL_DIHARAPKAN)}: a new path to the one writer`);
+  }
+  return salah;
+}
+
 export const randTests: SelfTest[] = [
+  {
+    id: "RAND-F4A",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = lari(c, repoRoot, "f4a", () => dunia(PROBE_F4A));
+      if (m) for (const x of periksaF4A(m)) c.expect(false, x);
+      const plants = [
+        { nama: "the learning-assignment arm admits any release", fn: "public.release_starts_new_sessions(uuid)", dari: "(r.status = 'PUBLISHED' or (r.status = 'SUPERSEDED' and r.withdrawn_at is null))", jadi: "true", cek: /a learning assignment: a sitting was started/ },
+        { nama: "the quick-test arm admits any release", fn: "public.start_learning_session(uuid)", dari: "r.status in ('PUBLISHED', 'SUPERSEDED') and r.withdrawn_at is null", jadi: "true", cek: /a quick test: a sitting was started|a quick test: .* refused for another reason/ },
+      ];
+      for (const x of plants) {
+        const mp = lari(c, repoRoot, `f4a:${x.nama}`, () => dunia([tanam(x.fn, x.dari, x.jadi), ...PROBE_F4A]));
+        if (mp) c.expect(periksaF4A(mp).some((y) => x.cek.test(y)), `PLANT_MISSED: «${x.nama}» did not turn RAND-F4A red where it should`);
+      }
+      return c.verdict(`a sitting is refused, through start_learning_session, for a learning assignment and for a quick test, on a release that is ${KEADAAN.join(", ")}; no sitting row exists afterwards; a PUBLISHED and a SUPERSEDED release are admitted; open_assessment_session is executable by no app role and named only by ${PEMANGGIL_DIHARAPKAN.join(" and ")}; the two plants (each arm relaxed) turn it red`);
+    },
+  },
+  {
+    id: "RAND-F3",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = lari(c, repoRoot, "f3", () => dunia(probeF3()));
+      if (m) for (const x of periksaF3(m)) c.expect(false, x);
+      // the plant: the rescoring takes the key as a DISPLAY POSITION of the sitting (and maps it back to a letter), not as the label
+      const mp = lari(c, repoRoot, "f3:tanam", () => dunia(probeF3([tanam("public.sesi_peta_kunci(uuid,jsonb)", "else public.soal_kunci(u.ujung) end",
+        "else array(select chr(64 + d.display_position) from public.option_display_order(p_session, x.item_id) d where d.label = any (public.soal_kunci(u.ujung)) order by 1) end")])));
+      if (mp) {
+        const salah = periksaF3(mp);
+        c.expect(salah.some((x) => /disagree|by hand/.test(x)), `PLANT_MISSED: a rescoring that reads the key through the display position did not turn RAND-F3 red`);
+      }
+      return c.verdict("two sittings of one paper under different seeds, both answering the same labels, are rescored by a confirmed key correction to the same result, which equals the result worked out by hand from the labels (39 of 40); the plant (the key read through the display position) turns it red");
+    },
+  },
   {
     id: "RAND-F2",
     run: async ({ repoRoot }) => {

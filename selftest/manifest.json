@@ -9503,6 +9503,16 @@
       "id": "RAND-F2",
       "runner": "static",
       "proves": "AR-79 F1, selftest/rand-db.test.ts, in the database, rolled back: the order is independent per learner and per sitting: four sittings through the real start path (two learners, each with a first attempt and a retake) draw seeds that are not all equal and are shown option orders that differ wherever the seeds differ (check A); with forced seeds the order follows the seed (the same seed gives the same order on any sitting, two seeds give two orders) and the arrangement differs from question to question (check B); two plants (a constant seed default, the question left out of the salt) each turn it red"
+    },
+    {
+      "id": "RAND-F3",
+      "runner": "static",
+      "proves": "AR-79 F1, selftest/rand-db.test.ts, in the database, rolled back: when a key correction is confirmed under a shuffled paper, the result depends on the labels a learner chose, not on where the options were drawn: two sittings of one paper under different forced seeds, both answering the same labels, are rescored through the real path (proposed by the school's administrator, confirmed by a head of department, hitung_ulang_koreksi_kunci) to the same result, which equals the result worked out by hand from the labels; the plant (the rescoring reading the key through the sitting's display position) turns it red"
+    },
+    {
+      "id": "RAND-F4A",
+      "runner": "static",
+      "proves": "AR-79 F1, selftest/rand-db.test.ts, in the database, rolled back: an unsealed or withdrawn release cannot be sat: through start_learning_session, for a learning assignment and for a quick test, a start on a release that is INGESTED, STRUCTURED, VALIDATED, VALIDATION_FAILED, IN_REVIEW, APPROVED, FROZEN or SUPERSEDED-and-withdrawn is refused for the release and no sitting row exists afterwards; a PUBLISHED and a SUPERSEDED release are admitted as controls; by the catalog, open_assessment_session is executable by no app role and only start_learning_session and assert_engine_takes_no_identity name it; two plants (each arm's release condition relaxed) turn it red"
     }
   ]
 }
