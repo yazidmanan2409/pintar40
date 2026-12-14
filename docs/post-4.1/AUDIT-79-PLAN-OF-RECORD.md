@@ -3850,3 +3850,9 @@ Order: AR-E's existing closure gates first.
 - **14 Dec 22:12Z — KB: CONFIDENTIALITY PASS at f91485d8.** Sharon checked the extra removals and searched the head: no removed detail remains. The PR may open, in a gap between unit merges, with no F/G/H dependency.
   - **Owner's call, not urgent:** the founder's name already appears elsewhere (A-product, E-security's safeguarding row, and a spec file name on main). Whether to anonymise fully is the owner's decision; it is not a confidentiality condition.
 - **14 Dec 22:15Z — Owner: the founder's name stays as it is.** There is no further anonymisation. The KB's role-only wording stands, and the existing mentions stay.
+- **14 Dec 22:16Z — Z-UX: F1 walk ACCEPTED on ff6495fc, no findings.**
+  - The keyboard and accessibility-tree pass covers ID and EN at all three widths, and the identical refusal is re-announced.
+  - Checked red first on main. The focus and value plants both went red.
+  - The unknown-code plant shows Daisy's line, announced and focused: her condition is met.
+  - The rest of the class page is unchanged. Evidence is at claude/audit-79-world 82be7ff8.
+  - F1 now waits only on ci 49399055752 and journeys 49399755099.
