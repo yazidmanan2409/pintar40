@@ -3326,3 +3326,11 @@ Owner decision, in substance:
 - Owner approved a separate, narrowly scoped fix to audit/ci/proof-reuse.mjs: PRs to main skip the historical lookup entirely and always run in full; starvation check and aggregate verdict unchanged; an unreadable historical job list is never proof; focused regression tests; no workflow change. Sharon reviews before merge.
 - The pull_request job checks out the PR's merge ref, so the fix's own CI runs the fixed script. If it is still blocked, that is reported; any bootstrap needs separate owner approval.
 - After the fix merges and main is green: #79 updated against main, new head pinned, all applicable CI, security and journey checks repeated. No E7b merge or acceptance before that.
+
+### 14 Dec — Owner direction: engineering resilience (for rationalisation)
+
+- Principle: an optimisation must never become a single point of failure. Degraded operation may be slower but must keep development possible without weakening correctness or security (reuse evidence -> run full verification; resume -> restart affected stages safely; cache -> retrieve or restore; parallel -> controlled sequential).
+- Rationalisation gains an explicit objective: engineering resilience and verification efficiency. Scope: a focused examination of the failures actually experienced in 4.1 (container restarts during verification, shared fixtures contaminating tests, missing environment variables, late specialist findings triggering extra preflights, late function-classification omissions, external API dependencies blocking CI), their root causes and preventive measures. Not a broad audit.
+- Measures: fewer repeated preflights, fewer infrastructure interruptions, less rework, shorter acceptance cycles, lower usage.
+- Process lesson recorded now: diagnose a repeated failure before retrying; a retry spent on a persistent fault buys nothing.
+- During 4.1: only the bounded CI gate repair. No broader infrastructure work.
