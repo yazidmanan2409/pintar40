@@ -3704,3 +3704,14 @@ Order: AR-E's existing closure gates first.
   - **af0983d8 is not the final head.** Sharon's 15:32Z G2a tightenings have not been applied: MASIH_ADA still records a reason per file, not a count. Her three named forms are still unexercised.
   - Second Eye is to push the count-equality check, its two plants, and targeted tests for FormAktivasi, FormCabut and FormTerbitUlang. S2 then runs again on the new head.
   - Journeys wait for the final head. Bob is watching #82.
+- **14 Dec 17:06Z — Sharon's W1 review of af0983d8 (reviews/sharon W1-REVIEW-af0983d8.md):**
+  - **Content MET:**
+    - the helper;
+    - the HAND entries and her named files, read as diffs;
+    - the 25 restated pins, none loosened;
+    - R1–R6, the 29 words, X01–X03, and the galat-kontrak golden.
+  - **Unexercised files accepted with their reasons** (FormAktivasi, FormCabut, FormTerbitUlang and the pure functions). Bob's ask for extra tests is withdrawn.
+  - **One finding, fixed inside W1:** MASIH_ADA in G2a lacks the per-file counts and the two plants. It gets one test-only commit, and that commit makes the new final sha.
+  - CI run 49340790678 on af0983d8 decides nothing.
+  - **On the new sha:** CI, journeys, S2 and S3. Z-UX's family walks run on af0983d8 now and carry to the new sha on a test-only diff with its file list attached (her requirement 6).
+  - The L-23 record is already made (c57b38f5).
