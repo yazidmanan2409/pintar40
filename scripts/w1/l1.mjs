@@ -14,7 +14,7 @@ const base = JSON.parse(fs.readFileSync(baseF, "utf8"));
 const now = JSON.parse(fs.readFileSync(nowF, "utf8"));
 const approved = apprF && fs.existsSync(apprF) ? JSON.parse(fs.readFileSync(apprF, "utf8")) : [];
 const by = (list, f) => list.reduce((m, x) => ((m[x.file] ??= []).push(f(x)), m), {});
-const oldBy = by(base.sites, (s) => s.sig);
+const oldBy = by([...base.sites, ...(base.isiCalls ?? [])], (s) => s.sig);
 const newBy = by([...now.sites, ...(now.isiCalls ?? [])], (s) => s.sig);
 const diffs = [];
 for (const file of new Set([...Object.keys(oldBy), ...Object.keys(newBy)])) {

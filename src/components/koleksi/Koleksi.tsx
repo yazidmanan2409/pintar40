@@ -6,6 +6,7 @@ import TandaTautan from "@/components/TandaTautan";
 import FormKoleksi from "./FormKoleksi";
 import { PARAM_BAKU, SEMUA, posisiHalaman, tautanKoleksi, type ParamKoleksi, type Posisi } from "./aturan";
 
+import { isi } from "@/lib/isi";
 /**
  * W3.4 · TABLE / COLLECTION (Batch 2; CR-88; Daisy, components/Table, Table rows, Search, Pagination, Segmented
  * control, Empty state; composed in J2Kelas). One frame for rows people read: a search and at most one filter above,
@@ -49,11 +50,8 @@ export type BarisKoleksi = {
 
 type Tautan = { jalan: string; tetap?: Record<string, string>; param?: ParamKoleksi; jangkar?: string };
 
-function kata(kunci: HleEvent, untuk: Persona, locale: Locale, isi: Record<string, string | number> = {}): string {
-  let s = t(kunci, untuk, { locale });
-  // the query is put in last, so nothing a person typed is read as a placeholder
-  for (const [k, v] of Object.entries(isi).sort(([a], [b]) => (a === "q" ? 1 : b === "q" ? -1 : 0))) s = s.split(`{${k}}`).join(String(v));
-  return s;
+function kata(kunci: HleEvent, untuk: Persona, locale: Locale, nilai: Record<string, string | number> = {}): string {
+  return isi(t(kunci, untuk, { locale }), nilai);
 }
 
 /**

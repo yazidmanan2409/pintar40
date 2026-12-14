@@ -3,6 +3,7 @@ import TombolKirim from "@/components/TombolKirim";
 import { putuskanDrafAiAksi } from "@/app/studio/soal-actions";
 import type { HleEvent } from "@/lib/hle";
 
+import { isi } from "@/lib/isi";
 /** One generated draft's provenance, as ai_asal_paket answers it (20270122180000). */
 export type AsalAi = {
   item: string;
@@ -39,10 +40,9 @@ export default function AsalAiKartu({
   bolehPutuskan: boolean;
   waktu: (iso: string) => string;
 }) {
-  const isi = (k: HleEvent, v: Record<string, string>) => Object.entries(v).reduce((x, [p, q]) => x.split(`{${p}}`).join(q), s(k));
-  const sumber = a.sumber === "PELAJARAN" ? isi("studio.ai.asal.pelajaran", { judul: a.sumber_judul ?? "—" }) : s("studio.ai.asal.tempel");
-  const chip = a.keputusan === "ACCEPTED" ? isi("studio.ai.diterima", { nama: a.oleh ?? "—" })
-    : a.keputusan === "EDITED" ? isi("studio.ai.diubah_diterima", { nama: a.oleh ?? "—" })
+  const sumber = a.sumber === "PELAJARAN" ? isi(s("studio.ai.asal.pelajaran"), { judul: a.sumber_judul ?? "—" }) : s("studio.ai.asal.tempel");
+  const chip = a.keputusan === "ACCEPTED" ? isi(s("studio.ai.diterima"), { nama: a.oleh ?? "—" })
+    : a.keputusan === "EDITED" ? isi(s("studio.ai.diubah_diterima"), { nama: a.oleh ?? "—" })
     : s("studio.ai.chip");
   // C-2: «Hapus» names its draft for a screen reader, as «Terima» does
   const hapusNama = <>{s("studio.ai.hapus")}<span className="pin-sr"> · {posisi}</span></>;
@@ -57,7 +57,7 @@ export default function AsalAiKartu({
   return (
     <div className="pin-draf-ai-asal" data-draf-ai-asal={a.item}>
       <p><span className="pin-pill" data-draf-ai-chip={a.keputusan ?? "BELUM"}>{chip}</span></p>
-      <p className="pin-meta">{isi("studio.ai.asal", { model: a.model, sumber, nama: a.pemohon ?? "—", waktu: waktu(a.diminta_pada) })}</p>
+      <p className="pin-meta">{isi(s("studio.ai.asal"), { model: a.model, sumber, nama: a.pemohon ?? "—", waktu: waktu(a.diminta_pada) })}</p>
       {a.keputusan === null ? (
         <>
           <p className="pin-meta" data-draf-ai-menunggu="">{s(a.diubah ? "studio.ai.menunggu_diubah" : "studio.ai.menunggu")}</p>

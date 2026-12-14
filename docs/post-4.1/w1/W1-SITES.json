@@ -26,7 +26,8 @@
    "attribute (JSX)": 10,
    "plain text (email, print, PDF or file): by file path": 1
   },
-  "isiCalls": 0
+  "isiCalls": 58,
+  "helperDefs": 9
  },
  "sites": [
   {
@@ -55,7 +56,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"hasil.ulang_berjalan\") | {m}=format.number(state.post_percobaan_ke, locale) ; {n}=format.number(outcome.percobaan_ke, locale)",
+   "sig": "\"hasil.ulang_berjalan\" | {m}=format.number(state.post_percobaan_ke, locale) ; {n}=format.number(outcome.percobaan_ke, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S001"
@@ -80,7 +81,7 @@
     "asli"
    ],
    "l2": "match",
-   "sig": "s(\"hasil.dikoreksi.asli\") | {asli}=format.percent(outcome.koreksi.penguasaan_asli, locale)",
+   "sig": "\"hasil.dikoreksi.asli\" | {asli}=format.percent(outcome.koreksi.penguasaan_asli, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S002"
@@ -111,7 +112,7 @@
     "total"
    ],
    "l2": "match",
-   "sig": "s(\"hasil.review.kunci_terkini\") | {benar}=format.number(hitungan.benar, locale) ; {total}=format.number(hitungan.total, locale)",
+   "sig": "\"hasil.review.kunci_terkini\" | {benar}=format.number(hitungan.benar, locale) ; {total}=format.number(hitungan.total, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S003"
@@ -134,7 +135,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(baris as HleEvent) | {instrumen}=s(\"jenis.mode.POST_TEST\")",
+   "sig": "baris as HleEvent | {instrumen}=s(\"jenis.mode.POST_TEST\")",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S004"
@@ -165,7 +166,7 @@
     "t_asli"
    ],
    "l2": "match",
-   "sig": "s(\"sertifikat.fakta.terbit\") | {b_asli}=String(koreksi.asli.benar) ; {t_asli}=String(koreksi.asli.total)",
+   "sig": "\"sertifikat.fakta.terbit\" | {b_asli}=String(koreksi.asli.benar) ; {t_asli}=String(koreksi.asli.total)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S005"
@@ -203,7 +204,7 @@
     "t_baru"
    ],
    "l2": "match",
-   "sig": "s(\"sertifikat.fakta.dihitung_ulang\") | {b_baru}=String(koreksi.benar) ; {keputusan}=s(koreksi.lulus ? \"sertifikat.fakta.keputusan.LULUS\" : \"sertifikat.fakta.keputusan.BELUM\") ; {t_baru}=String(koreksi.total)",
+   "sig": "\"sertifikat.fakta.dihitung_ulang\" | {b_baru}=String(koreksi.benar) ; {keputusan}=s(koreksi.lulus ? \"sertifikat.fakta.keputusan.LULUS\" : \"sertifikat.fakta.keputusan.BELUM\") ; {t_baru}=String(koreksi.total)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S006"
@@ -234,7 +235,7 @@
     "t_baru"
    ],
    "l2": "match",
-   "sig": "s(\"sertifikat.fakta.dihitung_ulang_jumlah\") | {b_baru}=String(koreksi.benar) ; {t_baru}=String(koreksi.total)",
+   "sig": "\"sertifikat.fakta.dihitung_ulang_jumlah\" | {b_baru}=String(koreksi.benar) ; {t_baru}=String(koreksi.total)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S007"
@@ -384,7 +385,7 @@
     "durasi"
    ],
    "l2": "match",
-   "sig": "s(\"pengerjaan.dilepas_henti\") | {durasi}=format.sisa(detikTersisa(keadaan.tenggat), locale)",
+   "sig": "\"pengerjaan.dilepas_henti\" | {durasi}=format.sisa(detikTersisa(keadaan.tenggat), locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S013"
@@ -409,7 +410,7 @@
     "waktu"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.cakupan\") | {waktu}=tanggal(new Date(), \"cap\", locale)",
+   "sig": "\"hasilbelajar.cakupan\" | {waktu}=tanggal(new Date(), \"cap\", locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S014"
@@ -434,7 +435,7 @@
     "durasi"
    ],
    "l2": "match",
-   "sig": "s(\"sync.lanjut_sisa\") | {durasi}=format.sisa(cat.sisaMenit * 60, locale)",
+   "sig": "\"sync.lanjut_sisa\" | {durasi}=format.sisa(cat.sisaMenit * 60, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S015"
@@ -459,7 +460,7 @@
     "instrumen"
    ],
    "l2": "match",
-   "sig": "s(\"siklus.kartu.sekali_lagi\") | {instrumen}=s(`jenis.mode.${cat.instrumen}` as HleEvent)",
+   "sig": "\"siklus.kartu.sekali_lagi\" | {instrumen}=s(`jenis.mode.${cat.instrumen}` as HleEvent)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S016"
@@ -484,7 +485,7 @@
     "durasi"
    ],
    "l2": "match",
-   "sig": "s(\"sync.lanjut_sisa\") | {durasi}=format.sisa(detikTersisa(a.tenggat), locale)",
+   "sig": "\"sync.lanjut_sisa\" | {durasi}=format.sisa(detikTersisa(a.tenggat), locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S017"
@@ -565,7 +566,7 @@
     "waktu"
    ],
    "l2": "match",
-   "sig": "s(\"akuntabilitas.tidak_lengkap\") | {n}=format.number(tidakLengkap.n, locale) ; {waktu}=tanggal(tidakLengkap.terakhir, \"cap\", locale)",
+   "sig": "\"akuntabilitas.tidak_lengkap\" | {n}=format.number(tidakLengkap.n, locale) ; {waktu}=tanggal(tidakLengkap.terakhir, \"cap\", locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S020"
@@ -590,7 +591,7 @@
     "tanggal"
    ],
    "l2": "match",
-   "sig": "s(\"akuntabilitas.rujukan_hilang\") | {tanggal}=sejakKata",
+   "sig": "\"akuntabilitas.rujukan_hilang\" | {tanggal}=sejakKata",
    "person": false,
    "sink": "attribute (JSX)",
    "id": "W1-S021"
@@ -615,7 +616,7 @@
     "tanggal"
    ],
    "l2": "match",
-   "sig": "s(\"akuntabilitas.kosong\") | {tanggal}=sejakKata",
+   "sig": "\"akuntabilitas.kosong\" | {tanggal}=sejakKata",
    "person": false,
    "sink": "attribute (JSX)",
    "id": "W1-S022"
@@ -640,7 +641,7 @@
     "ref"
    ],
    "l2": "match",
-   "sig": "s(\"akuntabilitas.rujukan\") | {ref}=b.print_ref",
+   "sig": "\"akuntabilitas.rujukan\" | {ref}=b.print_ref",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S023"
@@ -785,7 +786,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"audit.kenaikan.judul\") | {dari}=tahunPendek(namaTahun.get(y.dari ?? \"\") ?? \"\") || TANPA_NAMA ; {kelas}=namaNode.get(String(r.target_id)) ?? TANPA_NAMA ; {ke}=tahunPendek(namaTahun.get(y.ke ?? \"\") ?? \"\") || TANPA_NAMA",
+   "sig": "\"audit.kenaikan.judul\" | {dari}=tahunPendek(namaTahun.get(y.dari ?? \"\") ?? \"\") || TANPA_NAMA ; {kelas}=namaNode.get(String(r.target_id)) ?? TANPA_NAMA ; {ke}=tahunPendek(namaTahun.get(y.ke ?? \"\") ?? \"\") || TANPA_NAMA",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S028"
@@ -810,7 +811,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "sl(\"config.persiapan.murid.tanpa_kelas\") | {n}=String(l.tanpaKelas)",
+   "sig": "\"config.persiapan.murid.tanpa_kelas\" | {n}=String(l.tanpaKelas)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S029"
@@ -835,7 +836,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "sl(\"config.persiapan.staf_tanpa_peran\") | {n}=String(nStafTanpaPeran)",
+   "sig": "\"config.persiapan.staf_tanpa_peran\" | {n}=String(nStafTanpaPeran)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S030"
@@ -860,7 +861,7 @@
     "zona"
    ],
    "l2": "match",
-   "sig": "sl(\"config.pemeliharaan.mulai\") | {zona}=kataZona(zonaPm)",
+   "sig": "\"config.pemeliharaan.mulai\" | {zona}=kataZona(zonaPm)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S031"
@@ -885,7 +886,7 @@
     "zona"
    ],
    "l2": "match",
-   "sig": "sl(\"config.pemeliharaan.selesai\") | {zona}=kataZona(zonaPm)",
+   "sig": "\"config.pemeliharaan.selesai\" | {zona}=kataZona(zonaPm)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S032"
@@ -930,7 +931,7 @@
     "zona"
    ],
    "l2": "match",
-   "sig": "sl(\"config.pemeliharaan.darurat.baris\") | {jam}=jam(w.sejak ?? w.mulai, zonaJendela(w.platform)) ; {kelas}=(w.kelas ?? []).join(\", \") ; {nama}=w.oleh ?? TANPA_NAMA ; {zona}=kataZona(zonaJendela(w.platform))",
+   "sig": "\"config.pemeliharaan.darurat.baris\" | {jam}=jam(w.sejak ?? w.mulai, zonaJendela(w.platform)) ; {kelas}=(w.kelas ?? []).join(\", \") ; {nama}=w.oleh ?? TANPA_NAMA ; {zona}=kataZona(zonaJendela(w.platform))",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S033"
@@ -955,7 +956,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "sl(\"pemeliharaan.tempat.kelas\") | {kelas}=w.kelas.join(\", \")",
+   "sig": "\"pemeliharaan.tempat.kelas\" | {kelas}=w.kelas.join(\", \")",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S034"
@@ -980,7 +981,7 @@
     "nama"
    ],
    "l2": "match",
-   "sig": "sl(\"config.pemeliharaan.dijadwalkan_oleh\") | {nama}=w.oleh",
+   "sig": "\"config.pemeliharaan.dijadwalkan_oleh\" | {nama}=w.oleh",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S035"
@@ -1005,7 +1006,7 @@
     "alasan"
    ],
    "l2": "match",
-   "sig": "sl(\"pemeliharaan.alasan.baris\") | {alasan}=kataAlasan(w)",
+   "sig": "\"pemeliharaan.alasan.baris\" | {alasan}=kataAlasan(w)",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S036"
@@ -1036,7 +1037,7 @@
     "m"
    ],
    "l2": "match",
-   "sig": "sl(\"config.pemeliharaan.darurat.akhiri_tanya\") | {kelas}=(w.kelas ?? []).join(\", \") ; {m}=String(w.ditahan ?? 0)",
+   "sig": "\"config.pemeliharaan.darurat.akhiri_tanya\" | {kelas}=(w.kelas ?? []).join(\", \") ; {m}=String(w.ditahan ?? 0)",
    "person": true,
    "sink": "attribute (JSX)",
    "id": "W1-S037"
@@ -1059,7 +1060,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "sl(kunciAkhiriTanya(w)) | {kelas}=(w.kelas ?? []).join(\", \")",
+   "sig": "kunciAkhiriTanya(w) | {kelas}=(w.kelas ?? []).join(\", \")",
    "person": true,
    "sink": "attribute (JSX)",
    "id": "W1-S038"
@@ -1085,7 +1086,7 @@
     "zona"
    ],
    "l2": "MISMATCH",
-   "sig": "sl(\"config.pemeliharaan.perpanjang.sekarang\") | {jam} {zona}=jamPm(barisPm.ends_at, zonaBarisPm)",
+   "sig": "\"config.pemeliharaan.perpanjang.sekarang\" | {jam} {zona}=jamPm(barisPm.ends_at, zonaBarisPm)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S039"
@@ -1110,7 +1111,7 @@
     "zona"
    ],
    "l2": "match",
-   "sig": "sl(\"config.pemeliharaan.perpanjang.selesai_baru\") | {zona}=kataZona(zonaBarisPm)",
+   "sig": "\"config.pemeliharaan.perpanjang.selesai_baru\" | {zona}=kataZona(zonaBarisPm)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S040"
@@ -1135,7 +1136,7 @@
     "zona"
    ],
    "l2": "match",
-   "sig": "sl(\"config.pemeliharaan.pengumuman.terbit\") | {zona}=kataZona(zonaPm)",
+   "sig": "\"config.pemeliharaan.pengumuman.terbit\" | {zona}=kataZona(zonaPm)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S041"
@@ -1160,7 +1161,7 @@
     "zona"
    ],
    "l2": "match",
-   "sig": "sl(\"config.pemeliharaan.pengumuman.sampai\") | {zona}=kataZona(zonaPm)",
+   "sig": "\"config.pemeliharaan.pengumuman.sampai\" | {zona}=kataZona(zonaPm)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S042"
@@ -1204,7 +1205,7 @@
     "sekolah"
    ],
    "l2": "match",
-   "sig": "sl(\"config.pemeliharaan.darurat.dampak\") | {kelas}=namaKelasHk || TANPA_NAMA ; {m}=String(dampak.asesmen) ; {n}=String(dampak.orang) ; {sekolah}=namaSekolahHk",
+   "sig": "\"config.pemeliharaan.darurat.dampak\" | {kelas}=namaKelasHk || TANPA_NAMA ; {m}=String(dampak.asesmen) ; {n}=String(dampak.orang) ; {sekolah}=namaSekolahHk",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S043"
@@ -1229,7 +1230,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "sl(\"peran.berakhir.jumlah\") | {n}=String(berakhir.length)",
+   "sig": "\"peran.berakhir.jumlah\" | {n}=String(berakhir.length)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S044"
@@ -1254,7 +1255,7 @@
     "tanggal"
    ],
    "l2": "match",
-   "sig": "sl(\"peran.perpanjang.sampai_arti\") | {tanggal}=when(diperpanjang.valid_until, \"baca\", zonaBaris(diperpanjang.institution_id))",
+   "sig": "\"peran.perpanjang.sampai_arti\" | {tanggal}=when(diperpanjang.valid_until, \"baca\", zonaBaris(diperpanjang.institution_id))",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S045"
@@ -1279,7 +1280,7 @@
     "tanggal"
    ],
    "l2": "match",
-   "sig": "s(\"audit.berlaku\") | {tanggal}=when(a.berlaku, \"baca\", zonaBaris(r.institution_id))",
+   "sig": "\"audit.berlaku\" | {tanggal}=when(a.berlaku, \"baca\", zonaBaris(r.institution_id))",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S046"
@@ -1310,7 +1311,7 @@
     "tanggal"
    ],
    "l2": "match",
-   "sig": "s(\"audit.kenaikan.bagian\") | {kelas}=namaNode.get(k)! ; {tanggal}=when(r.at as string, \"baca\", zonaBaris(r.institution_id))",
+   "sig": "\"audit.kenaikan.bagian\" | {kelas}=namaNode.get(k)! ; {tanggal}=when(r.at as string, \"baca\", zonaBaris(r.institution_id))",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S047"
@@ -1335,7 +1336,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"audit.kenaikan.naik\") | {kelas}=tujuan",
+   "sig": "\"audit.kenaikan.naik\" | {kelas}=tujuan",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S048"
@@ -1360,7 +1361,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"audit.kenaikan.tinggal\") | {kelas}=tujuan",
+   "sig": "\"audit.kenaikan.tinggal\" | {kelas}=tujuan",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S049"
@@ -1383,7 +1384,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(`audit.kenaikan.n.${k.toLowerCase()}` as HleEvent) | {n}=String(n)",
+   "sig": "`audit.kenaikan.n.${k.toLowerCase()}` as HleEvent | {n}=String(n)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S050"
@@ -1414,7 +1415,7 @@
     "rincian"
    ],
    "l2": "match",
-   "sig": "s(\"audit.kenaikan.ringkas\") | {n}=String(hs.length) ; {rincian}=rincian",
+   "sig": "\"audit.kenaikan.ringkas\" | {n}=String(hs.length) ; {rincian}=rincian",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S051"
@@ -1439,7 +1440,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"audit.kenaikan.terkait\") | {n}=String(nBaris)",
+   "sig": "\"audit.kenaikan.terkait\" | {n}=String(nBaris)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S052"
@@ -1464,7 +1465,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"audit.kenaikan.terkait\") | {n}=String(nBaris)",
+   "sig": "\"audit.kenaikan.terkait\" | {n}=String(nBaris)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S053"
@@ -1492,7 +1493,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(k) | {nama}=diputuskan.holder_name ; {nomor}=diputuskan.certificate_number",
+   "sig": "k | {nama}=diputuskan.holder_name ; {nomor}=diputuskan.certificate_number",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S054"
@@ -1517,7 +1518,7 @@
     "nomor"
    ],
    "l2": "match",
-   "sig": "s(\"sertifikat.ganti.ok\") | {nomor}=ganti?.pengganti?.nomor ?? \"\"",
+   "sig": "\"sertifikat.ganti.ok\" | {nomor}=ganti?.pengganti?.nomor ?? \"\"",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S055"
@@ -1542,7 +1543,7 @@
     "nomor"
    ],
    "l2": "match",
-   "sig": "s(\"sertifikat.cabut.ok\") | {nomor}=dipilih.certificate_number",
+   "sig": "\"sertifikat.cabut.ok\" | {nomor}=dipilih.certificate_number",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S056"
@@ -1567,7 +1568,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"config.tinjau_sertifikat.judul\") | {n}=format.number(ditinjau.length, locale)",
+   "sig": "\"config.tinjau_sertifikat.judul\" | {n}=format.number(ditinjau.length, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S057"
@@ -1624,7 +1625,7 @@
     "tanggal"
    ],
    "l2": "match",
-   "sig": "s(\"config.tinjau_sertifikat.baris\") | {asli}=pct(r.sebelum) ; {baru}=pct(r.sesudah) ; {nama}=r.nama ; {paket}=r.paket ?? \"—\" ; {tanggal}=tanggal(r.dibuka_pada, \"baca\", locale, zonaTinjau) ; {t}=pct(r.target)",
+   "sig": "\"config.tinjau_sertifikat.baris\" | {asli}=pct(r.sebelum) ; {baru}=pct(r.sesudah) ; {nama}=r.nama ; {paket}=r.paket ?? \"—\" ; {tanggal}=tanggal(r.dibuka_pada, \"baca\", locale, zonaTinjau) ; {t}=pct(r.target)",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S058"
@@ -1649,7 +1650,7 @@
     "nomor"
    ],
    "l2": "match",
-   "sig": "s(\"config.tinjau_sertifikat.cabut.tanya\") | {nomor}=r.nomor",
+   "sig": "\"config.tinjau_sertifikat.cabut.tanya\" | {nomor}=r.nomor",
    "person": true,
    "sink": "attribute (JSX)",
    "id": "W1-S059"
@@ -1674,7 +1675,7 @@
     "alasan"
    ],
    "l2": "match",
-   "sig": "s(\"config.tinjau_sertifikat.dikonfirmasi\") | {alasan}=dikonfirmasi.get(c.id)!",
+   "sig": "\"config.tinjau_sertifikat.dikonfirmasi\" | {alasan}=dikonfirmasi.get(c.id)!",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S060"
@@ -1699,7 +1700,7 @@
     "nomor"
    ],
    "l2": "match",
-   "sig": "s(\"sertifikat.panel.judul\") | {nomor}=dipilih.certificate_number",
+   "sig": "\"sertifikat.panel.judul\" | {nomor}=dipilih.certificate_number",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S061"
@@ -1724,7 +1725,7 @@
     "nomor"
    ],
    "l2": "match",
-   "sig": "s(\"sertifikat.ganti.digantikan_oleh\") | {nomor}=ganti.pengganti.nomor",
+   "sig": "\"sertifikat.ganti.digantikan_oleh\" | {nomor}=ganti.pengganti.nomor",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S062"
@@ -1749,7 +1750,7 @@
     "tanggal"
    ],
    "l2": "match",
-   "sig": "s(\"sertifikat.cabut.dicabut_pada\") | {tanggal}=dipilih.revoked_at ? tanggal(dipilih.revoked_at, \"cap\", locale, zonaDari(dipilih.institution_id)) : \"—\"",
+   "sig": "\"sertifikat.cabut.dicabut_pada\" | {tanggal}=dipilih.revoked_at ? tanggal(dipilih.revoked_at, \"cap\", locale, zonaDari(dipilih.institution_id)) : \"—\"",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S063"
@@ -1780,7 +1781,7 @@
     "tempat"
    ],
    "l2": "match",
-   "sig": "s(\"staf.ubah.antrean_arti\") | {n}=format.number(a.menunggu, locale) ; {tempat}=a.tempat",
+   "sig": "\"staf.ubah.antrean_arti\" | {n}=format.number(a.menunggu, locale) ; {tempat}=a.tempat",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S064"
@@ -1811,7 +1812,7 @@
     "sekolah"
    ],
    "l2": "match",
-   "sig": "s(\"staf.akhiri.tanya\") | {nama}=orang.nama ?? \"—\" ; {sekolah}=namaSekolah",
+   "sig": "\"staf.akhiri.tanya\" | {nama}=orang.nama ?? \"—\" ; {sekolah}=namaSekolah",
    "person": true,
    "sink": "attribute (JSX)",
    "id": "W1-S065"
@@ -1836,7 +1837,7 @@
     "daftar"
    ],
    "l2": "match",
-   "sig": "s(\"staf.akhiri.peran_berakhir\") | {daftar}=daftarKata(orang.peran.map((p) => `${peranKata(p.role)} ${p.tempat}`), locale)",
+   "sig": "\"staf.akhiri.peran_berakhir\" | {daftar}=daftarKata(orang.peran.map((p) => `${peranKata(p.role)} ${p.tempat}`), locale)",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S066"
@@ -1867,7 +1868,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.keliru_tertahan\") | {m}=format.number(keliru.withheld.needed, locale) ; {n}=format.number(keliru.withheld.count, locale)",
+   "sig": "\"laporan.komposisi.keliru_tertahan\" | {m}=format.number(keliru.withheld.needed, locale) ; {n}=format.number(keliru.withheld.count, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S067"
@@ -1892,7 +1893,7 @@
     "nama"
    ],
    "l2": "match",
-   "sig": "s(\"mengajar.bukti.bagian_banyak_tes\") | {nama}=b.title && b.title.trim() !== \"\" ? b.title : b.competency",
+   "sig": "\"mengajar.bukti.bagian_banyak_tes\" | {nama}=b.title && b.title.trim() !== \"\" ? b.title : b.competency",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S068"
@@ -1923,7 +1924,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"mengajar.bukti.bagian_tertahan\") | {m}=format.number(Number(bagianTertahan[0].needed), locale) ; {n}=format.number(bagianTertahan.length, locale)",
+   "sig": "\"mengajar.bukti.bagian_tertahan\" | {m}=format.number(Number(bagianTertahan[0].needed), locale) ; {n}=format.number(bagianTertahan.length, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S069"
@@ -1950,7 +1951,7 @@
     "target"
    ],
    "l2": "MISMATCH",
-   "sig": "s(\"mengajar.baris.putusan\") | {putusan}=s(`siklus.putusan.${pb.putusan}` as HleEvent)",
+   "sig": "\"mengajar.baris.putusan\" | {putusan}=s(`siklus.putusan.${pb.putusan}` as HleEvent)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S070"
@@ -2003,7 +2004,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"hasil.percobaan_ke\") | {n}=format.number(k.berlaku.percobaanKe, locale)",
+   "sig": "\"hasil.percobaan_ke\" | {n}=format.number(k.berlaku.percobaanKe, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S072"
@@ -2028,7 +2029,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"mengajar.kesempatan.sebelumnya\") | {n}=format.number(k.sebelumnya.length, locale)",
+   "sig": "\"mengajar.kesempatan.sebelumnya\" | {n}=format.number(k.sebelumnya.length, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S073"
@@ -2053,7 +2054,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"hasil.percobaan_ke\") | {n}=format.number(x.percobaanKe, locale)",
+   "sig": "\"hasil.percobaan_ke\" | {n}=format.number(x.percobaanKe, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S074"
@@ -2078,7 +2079,7 @@
     "tanggal"
    ],
    "l2": "match",
-   "sig": "s(\"mengajar.materi.ada_perbaikan\") | {tanggal}=tanggal(keadaanRilis.get(x.id)!.penggantiTerbit ?? keadaanRilis.get(x.id)!.sejak, \"hari\", locale, zona)",
+   "sig": "\"mengajar.materi.ada_perbaikan\" | {tanggal}=tanggal(keadaanRilis.get(x.id)!.penggantiTerbit ?? keadaanRilis.get(x.id)!.sejak, \"hari\", locale, zona)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S075"
@@ -2103,7 +2104,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"mengajar.materi.berakhir\") | {n}=format.number(selesaiTugas.length, locale)",
+   "sig": "\"mengajar.materi.berakhir\" | {n}=format.number(selesaiTugas.length, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S076"
@@ -2174,7 +2175,7 @@
     "alasan"
    ],
    "l2": "match",
-   "sig": "s(\"mengajar.materi.alasan\") | {alasan}=r.alasan",
+   "sig": "\"mengajar.materi.alasan\" | {alasan}=r.alasan",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S079"
@@ -2199,7 +2200,7 @@
     "asli"
    ],
    "l2": "match",
-   "sig": "s(\"mengajar.soal.kunci_diperbaiki\") | {asli}=q.options.filter((o) => o.was_key).map((o) => o.label).join(\", \")",
+   "sig": "\"mengajar.soal.kunci_diperbaiki\" | {asli}=q.options.filter((o) => o.was_key).map((o) => o.label).join(\", \")",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S080"
@@ -2236,7 +2237,7 @@
     "zona"
    ],
    "l2": "match",
-   "sig": "s(\"mengajar.cepat.hasil.masih_ditahan\") | {jam}=jam(masih.sampai, zona) ; {n}=n(masih.murid) ; {zona}=kataZona(zona)",
+   "sig": "\"mengajar.cepat.hasil.masih_ditahan\" | {jam}=jam(masih.sampai, zona) ; {n}=n(masih.murid) ; {zona}=kataZona(zona)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S081"
@@ -2263,7 +2264,7 @@
     "target"
    ],
    "l2": "MISMATCH",
-   "sig": "s(\"mengajar.baris.putusan\") | {putusan}=s(`siklus.putusan.${pb.putusan}` as HleEvent)",
+   "sig": "\"mengajar.baris.putusan\" | {putusan}=s(`siklus.putusan.${pb.putusan}` as HleEvent)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S082"
@@ -2316,7 +2317,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"pemeliharaan.darurat.judul_kelas\") | {kelas}=w.kelas.join(\", \")",
+   "sig": "\"pemeliharaan.darurat.judul_kelas\" | {kelas}=w.kelas.join(\", \")",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S084"
@@ -2341,7 +2342,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"pemeliharaan.tempat.kelas\") | {kelas}=w.kelas.join(\", \")",
+   "sig": "\"pemeliharaan.tempat.kelas\" | {kelas}=w.kelas.join(\", \")",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S085"
@@ -2366,7 +2367,7 @@
     "sekolah"
    ],
    "l2": "match",
-   "sig": "s(\"pemeliharaan.tempat.sekolah\") | {sekolah}=w.sekolah ?? \"\"",
+   "sig": "\"pemeliharaan.tempat.sekolah\" | {sekolah}=w.sekolah ?? \"\"",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S086"
@@ -2391,7 +2392,7 @@
     "untuk"
    ],
    "l2": "match",
-   "sig": "s(\"pemeliharaan.tempat.berlangsung\") | {untuk}=untuk",
+   "sig": "\"pemeliharaan.tempat.berlangsung\" | {untuk}=untuk",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S087"
@@ -2416,7 +2417,7 @@
     "untuk"
    ],
    "l2": "match",
-   "sig": "s(\"pemeliharaan.tempat.arti\") | {untuk}=untuk",
+   "sig": "\"pemeliharaan.tempat.arti\" | {untuk}=untuk",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S088"
@@ -2441,7 +2442,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"pendataan.pratinjau.staf\") | {n}=format.number(Number(pratinjau.row_count ?? 0), locale)",
+   "sig": "\"pendataan.pratinjau.staf\" | {n}=format.number(Number(pratinjau.row_count ?? 0), locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S089"
@@ -2466,7 +2467,7 @@
     "b"
    ],
    "l2": "match",
-   "sig": "s(\"pendataan.mungkin_ganda.sama\") | {b}=format.number(p.b, locale)",
+   "sig": "\"pendataan.mungkin_ganda.sama\" | {b}=format.number(p.b, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S090"
@@ -2491,7 +2492,7 @@
     "b"
    ],
    "l2": "match",
-   "sig": "s(\"pendataan.mungkin_ganda.sama\") | {b}=format.number(p.b, locale)",
+   "sig": "\"pendataan.mungkin_ganda.sama\" | {b}=format.number(p.b, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S091"
@@ -2516,7 +2517,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"pendataan.mungkin_ganda.sisa\") | {n}=format.number(sisaPasangan, locale)",
+   "sig": "\"pendataan.mungkin_ganda.sisa\" | {n}=format.number(sisaPasangan, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S092"
@@ -2541,7 +2542,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"pendataan.periksa_nama.sisa\") | {n}=format.number(sisaNama, locale)",
+   "sig": "\"pendataan.periksa_nama.sisa\" | {n}=format.number(sisaNama, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S093"
@@ -2566,7 +2567,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"pendataan.staf.selesai\") | {n}=format.number(kemajuan.completed, locale)",
+   "sig": "\"pendataan.staf.selesai\" | {n}=format.number(kemajuan.completed, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S094"
@@ -2589,7 +2590,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(soalRingkas.diputuskan === 1 ? \"pimpinan.soal.diputuskan.satu\" : \"pimpinan.soal.diputuskan.banyak\") | {n}=String(soalRingkas.diputuskan)",
+   "sig": "soalRingkas.diputuskan === 1 ? \"pimpinan.soal.diputuskan.satu\" : \"pimpinan.soal.diputuskan.banyak\" | {n}=String(soalRingkas.diputuskan)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S095"
@@ -2620,7 +2621,7 @@
     "sampai"
    ],
    "l2": "match",
-   "sig": "s(\"pimpinan.soal.menampilkan\") | {dari}=n(mulai) ; {sampai}=n(mulai + soal.length - 1)",
+   "sig": "\"pimpinan.soal.menampilkan\" | {dari}=n(mulai) ; {sampai}=n(mulai + soal.length - 1)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S096"
@@ -2645,7 +2646,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"pimpinan.soal.nomor\") | {n}=n(mulai + i)",
+   "sig": "\"pimpinan.soal.nomor\" | {n}=n(mulai + i)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S097"
@@ -2668,7 +2669,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(q.presented === 1 ? \"pimpinan.soal.dikerjakan.satu\" : \"pimpinan.soal.dikerjakan.banyak\") | {n}=n(q.presented)",
+   "sig": "q.presented === 1 ? \"pimpinan.soal.dikerjakan.satu\" : \"pimpinan.soal.dikerjakan.banyak\" | {n}=n(q.presented)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S098"
@@ -2693,7 +2694,7 @@
     "benda"
    ],
    "l2": "match",
-   "sig": "s(\"koleksi.kosong.judul\") | {benda}=s(\"studio.soal.jumlah\")",
+   "sig": "\"koleksi.kosong.judul\" | {benda}=s(\"studio.soal.jumlah\")",
    "person": false,
    "sink": "attribute (JSX)",
    "id": "W1-S099"
@@ -2718,7 +2719,7 @@
     "x"
    ],
    "l2": "match",
-   "sig": "s(\"studio.soal.alasan_ditarik\") | {x}=o.label",
+   "sig": "\"studio.soal.alasan_ditarik\" | {x}=o.label",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S100"
@@ -2749,7 +2750,7 @@
     "waktu"
    ],
    "l2": "match",
-   "sig": "s(\"studio.integritas.oleh\") | {nama}=g.reviewer_name ?? \"—\" ; {waktu}=when(g.reviewed_at, locale, zonaDari(g.institution_id))",
+   "sig": "\"studio.integritas.oleh\" | {nama}=g.reviewer_name ?? \"—\" ; {waktu}=when(g.reviewed_at, locale, zonaDari(g.institution_id))",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S101"
@@ -2774,7 +2775,7 @@
     "hasil"
    ],
    "l2": "match",
-   "sig": "s(\"studio.integritas.rujukan.hasil\") | {hasil}=s(`studio.integritas.rujukan.hasil.${g.case_outcome}` as never)",
+   "sig": "\"studio.integritas.rujukan.hasil\" | {hasil}=s(`studio.integritas.rujukan.hasil.${g.case_outcome}` as never)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S102"
@@ -2799,7 +2800,7 @@
     "judul"
    ],
    "l2": "match",
-   "sig": "s(\"studio.soal.dibuang\") | {judul}=sp.dibuang.slice(0, 200)",
+   "sig": "\"studio.soal.dibuang\" | {judul}=sp.dibuang.slice(0, 200)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S103"
@@ -2830,7 +2831,7 @@
     "b"
    ],
    "l2": "match",
-   "sig": "s(\"studio.ai.jumlah_ai\") | {a}=format.number(asalAi.length, locale) ; {b}=format.number(totalSoal, locale)",
+   "sig": "\"studio.ai.jumlah_ai\" | {a}=format.number(asalAi.length, locale) ; {b}=format.number(totalSoal, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S104"
@@ -2862,7 +2863,7 @@
     "siapa"
    ],
    "l2": "match",
-   "sig": "s(\"studio.state.explain.MENUNGGU\") | {langkah}=s(kunciSalinan(menunggu.kunci, \"judul\")) ; {siapa}=namaPeran(menunggu.peran) + (menunggu.orangKedua ? `, ${s(\"studio.langkah.bukan_penyusun\")}` : \"\")",
+   "sig": "\"studio.state.explain.MENUNGGU\" | {langkah}=s(kunciSalinan(menunggu.kunci, \"judul\")) ; {siapa}=namaPeran(menunggu.peran) + (menunggu.orangKedua ? `, ${s(\"studio.langkah.bukan_penyusun\")}` : \"\")",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S105"
@@ -2887,7 +2888,7 @@
     "x"
    ],
    "l2": "match",
-   "sig": "sl(\"studio.soal.alasan_ditarik\") | {x}=o.label",
+   "sig": "\"studio.soal.alasan_ditarik\" | {x}=o.label",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S106"
@@ -2918,7 +2919,7 @@
     "waktu"
    ],
    "l2": "match",
-   "sig": "s(\"studio.kunci.selesai\") | {n}=angka(d.sesi_selesai) ; {waktu}=when(d.diputuskan_pada, locale)",
+   "sig": "\"studio.kunci.selesai\" | {n}=angka(d.sesi_selesai) ; {waktu}=when(d.diputuskan_pada, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S107"
@@ -2941,7 +2942,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(d.penugasan_dilewati === 1 ? \"studio.kunci.selesai.kelas_mulai.satu\" : \"studio.kunci.selesai.kelas_mulai.banyak\") | {n}=angka(d.penugasan_dilewati ?? 0)",
+   "sig": "d.penugasan_dilewati === 1 ? \"studio.kunci.selesai.kelas_mulai.satu\" : \"studio.kunci.selesai.kelas_mulai.banyak\" | {n}=angka(d.penugasan_dilewati ?? 0)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S108"
@@ -2972,7 +2973,7 @@
     "nama"
    ],
    "l2": "match",
-   "sig": "s(\"studio.kunci.ditolak\") | {alasan}=d.alasan_tolak ?? \"—\" ; {nama}=d.nama_pemutus ?? \"—\"",
+   "sig": "\"studio.kunci.ditolak\" | {alasan}=d.alasan_tolak ?? \"—\" ; {nama}=d.nama_pemutus ?? \"—\"",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S109"
@@ -2997,7 +2998,7 @@
     "waktu"
    ],
    "l2": "match",
-   "sig": "s(\"studio.kunci.menunggu\") | {waktu}=when(d.diajukan_pada, locale)",
+   "sig": "\"studio.kunci.menunggu\" | {waktu}=when(d.diajukan_pada, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S110"
@@ -3022,7 +3023,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"studio.kunci.konfirmasi.tanya\") | {n}=angka(d.sesi_selesai)",
+   "sig": "\"studio.kunci.konfirmasi.tanya\" | {n}=angka(d.sesi_selesai)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S111"
@@ -3072,7 +3073,7 @@
     "waktu"
    ],
    "l2": "match",
-   "sig": "s(\"studio.kunci.antrean.baris\") | {baru}=k.kunci_baru.join(\", \") ; {lama}=k.kunci_lama.join(\", \") ; {nama}=k.nama_pengaju ; {paket}=k.paket ?? \"—\" ; {waktu}=when(k.diajukan_pada, locale, zonaDari(k.sekolah))",
+   "sig": "\"studio.kunci.antrean.baris\" | {baru}=k.kunci_baru.join(\", \") ; {lama}=k.kunci_lama.join(\", \") ; {nama}=k.nama_pengaju ; {paket}=k.paket ?? \"—\" ; {waktu}=when(k.diajukan_pada, locale, zonaDari(k.sekolah))",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S112"
@@ -3103,7 +3104,7 @@
     "sebab"
    ],
    "l2": "match",
-   "sig": "s(\"studio.tinjau.laporan.baris\") | {pelapor}=l.pelapor ?? \"—\" ; {sebab}=s(KUNCI_SEBAB[l.sebab])",
+   "sig": "\"studio.tinjau.laporan.baris\" | {pelapor}=l.pelapor ?? \"—\" ; {sebab}=s(KUNCI_SEBAB[l.sebab])",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S113"
@@ -3128,7 +3129,7 @@
     "catatan"
    ],
    "l2": "match",
-   "sig": "s(\"studio.tinjau.laporan.catatan\") | {catatan}=l.catatan",
+   "sig": "\"studio.tinjau.laporan.catatan\" | {catatan}=l.catatan",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S114"
@@ -3151,7 +3152,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(m.laporan === 1 ? \"studio.kunci.laporan.jumlah.satu\" : \"studio.kunci.laporan.jumlah.banyak\") | {n}=String(m.laporan)",
+   "sig": "m.laporan === 1 ? \"studio.kunci.laporan.jumlah.satu\" : \"studio.kunci.laporan.jumlah.banyak\" | {n}=String(m.laporan)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S115"
@@ -3176,7 +3177,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"studio.soal.unggah_menimpa\") | {n}=String(menimpa.get(b.id))",
+   "sig": "\"studio.soal.unggah_menimpa\" | {n}=String(menimpa.get(b.id))",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S116"
@@ -3199,7 +3200,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(status.meaning) | {sekolah}=row?.institution ?? \"—\"",
+   "sig": "status.meaning | {sekolah}=row?.institution ?? \"—\"",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S117"
@@ -3227,7 +3228,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(dikoreksi ? \"mengajar.murid1.dikoreksi\" : \"mengajar.murid1.dihitung_ulang\") | {asli}=format.percent(asli, locale) ; {baru}=format.percent(baru, locale)",
+   "sig": "dikoreksi ? \"mengajar.murid1.dikoreksi\" : \"mengajar.murid1.dihitung_ulang\" | {asli}=format.percent(asli, locale) ; {baru}=format.percent(baru, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S118"
@@ -3250,7 +3251,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(dikoreksi ? \"mengajar.murid1.dikoreksi_alasan\" : \"mengajar.murid1.dihitung_ulang_alasan\") | {alasan}=sebab",
+   "sig": "dikoreksi ? \"mengajar.murid1.dikoreksi_alasan\" : \"mengajar.murid1.dihitung_ulang_alasan\" | {alasan}=sebab",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S119"
@@ -3273,7 +3274,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(dicari ? \"aktivasi.tunggu.cocok\" : \"aktivasi.tunggu.jumlah\") | {n}=String(total)",
+   "sig": "dicari ? \"aktivasi.tunggu.cocok\" : \"aktivasi.tunggu.jumlah\" | {n}=String(total)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S120"
@@ -3296,7 +3297,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(k) | {n}=String(kecuali[a])",
+   "sig": "k | {n}=String(kecuali[a])",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S121"
@@ -3344,7 +3345,7 @@
     "daftar"
    ],
    "l2": "match",
-   "sig": "s(\"aktivasi.kelas.banyak.tidak_termasuk\") | {daftar}=daftarKata(bagianKecuali, locale)",
+   "sig": "\"aktivasi.kelas.banyak.tidak_termasuk\" | {daftar}=daftarKata(bagianKecuali, locale)",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S123"
@@ -3398,7 +3399,7 @@
     "nama"
    ],
    "l2": "match",
-   "sig": "s(\"berkas.banyak\") | {nama}=nama.join(\", \") ; {n}=String(nama.length)",
+   "sig": "\"berkas.banyak\" | {nama}=nama.join(\", \") ; {n}=String(nama.length)",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S125"
@@ -3429,7 +3430,7 @@
     "needed"
    ],
    "l2": "match",
-   "sig": "s(\"ketiadaan.jumlah.gerbang\") | {have}=format.number(entry.have ?? 0, locale) ; {needed}=format.number(entry.needed, locale)",
+   "sig": "\"ketiadaan.jumlah.gerbang\" | {have}=format.number(entry.have ?? 0, locale) ; {needed}=format.number(entry.needed, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S126"
@@ -3454,7 +3455,7 @@
     "k"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.dasar_gerbang_tidak_berlaku\") | {k}=format.number(entry.not_applicable, locale)",
+   "sig": "\"laporan.sekolah.dasar_gerbang_tidak_berlaku\" | {k}=format.number(entry.not_applicable, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S127"
@@ -3537,7 +3538,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"kesiapan.pita.judul\") | {n}=format.number(Number(entry.population.assessed) || 0, locale)",
+   "sig": "\"kesiapan.pita.judul\" | {n}=format.number(Number(entry.population.assessed) || 0, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S130"
@@ -3560,7 +3561,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(akun.tangguh.kategori === \"CLOSED_AT_REQUEST\" ? \"akun.tinggal.galat.account_already_closed\" : \"akun.tinggal.galat.account_already_suspended\") | {tanggal}=tanggal(akun.tangguh.sejak, \"baca\", locale)",
+   "sig": "akun.tangguh.kategori === \"CLOSED_AT_REQUEST\" ? \"akun.tinggal.galat.account_already_closed\" : \"akun.tinggal.galat.account_already_suspended\" | {tanggal}=tanggal(akun.tangguh.sejak, \"baca\", locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S131"
@@ -3583,7 +3584,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(`akun.tinggal.galat.${(kode ?? \"ACCOUNT_FAILED\").toLowerCase()}` as HleEvent) | sejak {tanggal}=\"\"",
+   "sig": "`akun.tinggal.galat.${(kode ?? \"ACCOUNT_FAILED\").toLowerCase()}` as HleEvent | sejak {tanggal}=\"\"",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S132"
@@ -3606,7 +3607,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(kunciKode(sp.kn_kode)) | {n}=/^\\d+$/.test(sp.kn_n ?? \"\") ? sp.kn_n! : \"\"",
+   "sig": "kunciKode(sp.kn_kode) | {n}=/^\\d+$/.test(sp.kn_n ?? \"\") ? sp.kn_n! : \"\"",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S133"
@@ -3631,7 +3632,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.langkah\") | {n}=String(n)",
+   "sig": "\"kenaikan.langkah\" | {n}=String(n)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S134"
@@ -3656,7 +3657,7 @@
     "tanggal"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.kelas.sudah\") | {tanggal}=tanggal(pada, \"baca\", locale, zona)",
+   "sig": "\"kenaikan.kelas.sudah\" | {tanggal}=tanggal(pada, \"baca\", locale, zona)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S135"
@@ -3681,7 +3682,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.selesai.berikut\") | {kelas}=kelasDenganTahun(berikut.name, tahunList.find((y) => y.id === berikut.academic_period_id)?.name)",
+   "sig": "\"kenaikan.selesai.berikut\" | {kelas}=kelasDenganTahun(berikut.name, tahunList.find((y) => y.id === berikut.academic_period_id)?.name)",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S136"
@@ -3712,7 +3713,7 @@
     "waktu"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.selesai.ok\") | {n}=String(h.hasil.length) ; {waktu}=tanggal(h.pada, \"cap\", locale, zona)",
+   "sig": "\"kenaikan.selesai.ok\" | {n}=String(h.hasil.length) ; {waktu}=tanggal(h.pada, \"cap\", locale, zona)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S137"
@@ -3737,7 +3738,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.selesai.tidak_sesuai\") | {n}=String(tidak.length)",
+   "sig": "\"kenaikan.selesai.tidak_sesuai\" | {n}=String(tidak.length)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S138"
@@ -3775,7 +3776,7 @@
     "tahun"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.selesai.guru_kosong\") | {daftar}=h.guru_kosong.join(\", \") ; {n}=String(h.guru_kosong.length) ; {tahun}=tahunPendek(tahunTujuan)",
+   "sig": "\"kenaikan.selesai.guru_kosong\" | {daftar}=h.guru_kosong.join(\", \") ; {n}=String(h.guru_kosong.length) ; {tahun}=tahunPendek(tahunTujuan)",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S139"
@@ -3798,7 +3799,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(kunciKode(error.code === \"PR070\" && error.details ? error.details : \"ACTION_FAILED\")) | {n}=/^\\d+$/.test(error.hint ?? \"\") ? error.hint! : \"\"",
+   "sig": "kunciKode(error.code === \"PR070\" && error.details ? error.details : \"ACTION_FAILED\") | {n}=/^\\d+$/.test(error.hint ?? \"\") ? error.hint! : \"\"",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S140"
@@ -3823,7 +3824,7 @@
     "tahun"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.tinjau.intro\") | {tahun}=tahunPendek(tahun.nama)",
+   "sig": "\"kenaikan.tinjau.intro\" | {tahun}=tahunPendek(tahun.nama)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S141"
@@ -3848,7 +3849,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.hasil.asesmen\") | {n}=String(m.asesmen_diakhiri)",
+   "sig": "\"kenaikan.hasil.asesmen\" | {n}=String(m.asesmen_diakhiri)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S142"
@@ -3873,7 +3874,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.hasil.asesmen\") | {n}=String(m.asesmen_diakhiri)",
+   "sig": "\"kenaikan.hasil.asesmen\" | {n}=String(m.asesmen_diakhiri)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S143"
@@ -3898,7 +3899,7 @@
     "daftar"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.guru.tahu_tanpa\") | {daftar}=daftarKata(tanpaGuru.map((k) => k.nama), locale) + ` · ${tahunPendek(tahun.nama)}`",
+   "sig": "\"kenaikan.guru.tahu_tanpa\" | {daftar}=daftarKata(tanpaGuru.map((k) => k.nama), locale) + ` · ${tahunPendek(tahun.nama)}`",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S144"
@@ -3929,7 +3930,7 @@
     "ringkas"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.tinjau.kalimat\") | {n}=String(hasil.length) ; {ringkas}=ringkas",
+   "sig": "\"kenaikan.tinjau.kalimat\" | {n}=String(hasil.length) ; {ringkas}=ringkas",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S145"
@@ -3954,7 +3955,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.opsi.naik\") | {kelas}=kt(k)",
+   "sig": "\"kenaikan.opsi.naik\" | {kelas}=kt(k)",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S146"
@@ -3979,7 +3980,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.hitung.naik\") | {kelas}=kt(k)",
+   "sig": "\"kenaikan.hitung.naik\" | {kelas}=kt(k)",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S147"
@@ -4004,7 +4005,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.opsi.tinggal\") | {kelas}=kt(k)",
+   "sig": "\"kenaikan.opsi.tinggal\" | {kelas}=kt(k)",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S148"
@@ -4035,7 +4036,7 @@
     "sisa"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.semua.diterapkan\") | {n}=String(diisi) ; {sisa}=String(r.murid.length - diisi)",
+   "sig": "\"kenaikan.semua.diterapkan\" | {n}=String(diisi) ; {sisa}=String(r.murid.length - diisi)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S149"
@@ -4060,7 +4061,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.semua.diterapkan_semua\") | {n}=String(diisi)",
+   "sig": "\"kenaikan.semua.diterapkan_semua\" | {n}=String(diisi)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S150"
@@ -4085,7 +4086,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.murid.intro\") | {n}=String(r.murid.length)",
+   "sig": "\"kenaikan.murid.intro\" | {n}=String(r.murid.length)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S151"
@@ -4110,7 +4111,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.hasil.naik\") | {kelas}=kelasT",
+   "sig": "\"kenaikan.hasil.naik\" | {kelas}=kelasT",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S152"
@@ -4135,7 +4136,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.hasil.tinggal\") | {kelas}=kelasT",
+   "sig": "\"kenaikan.hasil.tinggal\" | {kelas}=kelasT",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S153"
@@ -4160,7 +4161,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.hitung.naik\") | {kelas}=kelasT",
+   "sig": "\"kenaikan.hitung.naik\" | {kelas}=kelasT",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S154"
@@ -4185,7 +4186,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"kenaikan.hitung.tinggal_di\") | {kelas}=kelasT",
+   "sig": "\"kenaikan.hitung.tinggal_di\" | {kelas}=kelasT",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S155"
@@ -4272,7 +4273,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"kisi.tes.label\") | {huruf}=sel.label.huruf ; {n}=sel.label.versi ?? \"—\"",
+   "sig": "\"kisi.tes.label\" | {huruf}=sel.label.huruf ; {n}=sel.label.versi ?? \"—\"",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S158"
@@ -4297,7 +4298,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.kisi.pola_banyak\") | {n}=format.number(pola.length, locale)",
+   "sig": "\"laporan.kisi.pola_banyak\" | {n}=format.number(pola.length, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S159"
@@ -4322,7 +4323,7 @@
     "daftar"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.kisi.pola\") | {daftar}=daftarKata(pola, locale)",
+   "sig": "\"laporan.kisi.pola\" | {daftar}=daftarKata(pola, locale)",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S160"
@@ -4353,7 +4354,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.kisi.dasar\") | {m}=format.number(pop.placed, locale) ; {n}=format.number(pop.assessed, locale)",
+   "sig": "\"laporan.kisi.dasar\" | {m}=format.number(pop.placed, locale) ; {n}=format.number(pop.assessed, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S161"
@@ -4378,7 +4379,7 @@
     "p"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.target\") | {p}=format.percent(k.target, locale)",
+   "sig": "\"laporan.komposisi.target\" | {p}=format.percent(k.target, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S162"
@@ -4409,7 +4410,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.kisi.dasar\") | {m}=format.number(pop.placed, locale) ; {n}=format.number(pop.assessed, locale)",
+   "sig": "\"laporan.kisi.dasar\" | {m}=format.number(pop.placed, locale) ; {n}=format.number(pop.assessed, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S163"
@@ -4434,7 +4435,7 @@
     "p"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.target\") | {p}=format.percent(k.target, locale)",
+   "sig": "\"laporan.komposisi.target\" | {p}=format.percent(k.target, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S164"
@@ -4457,7 +4458,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(topikTertahan === 1 ? \"laporan.komposisi.topik_tertahan.satu\" : \"laporan.komposisi.topik_tertahan.banyak\") | {k}=format.number(topikTertahan, locale)",
+   "sig": "topikTertahan === 1 ? \"laporan.komposisi.topik_tertahan.satu\" : \"laporan.komposisi.topik_tertahan.banyak\" | {k}=format.number(topikTertahan, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S165"
@@ -4482,7 +4483,7 @@
     "k"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.topik_tertahan_semua\") | {k}=format.number(topikTertahan, locale)",
+   "sig": "\"laporan.komposisi.topik_tertahan_semua\" | {k}=format.number(topikTertahan, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S166"
@@ -4517,7 +4518,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(`laporan.komposisi.topik_di_bawah${sebagian}`) | {daftar}=daftarKata(bawah.map((b) => namaTopik(b)), locale) ; {m}=format.number(berangka.length, locale) ; {n}=format.number(bawah.length, locale)",
+   "sig": "`laporan.komposisi.topik_di_bawah${sebagian}` | {daftar}=daftarKata(bawah.map((b) => namaTopik(b)), locale) ; {m}=format.number(berangka.length, locale) ; {n}=format.number(bawah.length, locale)",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S167"
@@ -4557,7 +4558,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(`laporan.komposisi.topik_di_bawah_banyak${sebagian}`) | {m}=format.number(berangka.length, locale) ; {nama}=namaTopik(rendah) ; {n}=format.number(bawah.length, locale) ; {p}=persenJujur(Number(rendah.mean_score), locale, [target])",
+   "sig": "`laporan.komposisi.topik_di_bawah_banyak${sebagian}` | {m}=format.number(berangka.length, locale) ; {nama}=namaTopik(rendah) ; {n}=format.number(bawah.length, locale) ; {p}=persenJujur(Number(rendah.mean_score), locale, [target])",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S168"
@@ -4586,7 +4587,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(`laporan.komposisi.topik_semua${sebagian}`) | {m}=format.number(berangka.length, locale) ; {target}=persen(target)",
+   "sig": "`laporan.komposisi.topik_semua${sebagian}` | {m}=format.number(berangka.length, locale) ; {target}=persen(target)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S169"
@@ -4611,7 +4612,7 @@
     "nama"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.topik_terendah\") | {nama}=namaTopik(rendah)",
+   "sig": "\"laporan.komposisi.topik_terendah\" | {nama}=namaTopik(rendah)",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S170"
@@ -4662,7 +4663,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.pita_ringkas\") | {baik}=format.number(hitung(\"mantap\") + hitung(\"berkembang\"), locale) ; {berkembang}=s(\"kesiapan.perlu_review\") ; {kurang}=format.number(hitung(\"penguatan\"), locale) ; {mantap}=s(\"kesiapan.siap_sertifikasi\") ; {n}=format.number(dinilai, locale)",
+   "sig": "\"laporan.komposisi.pita_ringkas\" | {baik}=format.number(hitung(\"mantap\") + hitung(\"berkembang\"), locale) ; {berkembang}=s(\"kesiapan.perlu_review\") ; {kurang}=format.number(hitung(\"penguatan\"), locale) ; {mantap}=s(\"kesiapan.siap_sertifikasi\") ; {n}=format.number(dinilai, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S171"
@@ -4694,7 +4695,7 @@
     "nilai"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.rata_rata\") | {label}=labelMetrik(paham, untuk, locale) ; {nilai}=persenJujur(Number(paham.value), locale, [target])",
+   "sig": "\"laporan.komposisi.rata_rata\" | {label}=labelMetrik(paham, untuk, locale) ; {nilai}=persenJujur(Number(paham.value), locale, [target])",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S172"
@@ -4719,7 +4720,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.tertahan\") | {kelas}=namaKelas",
+   "sig": "\"laporan.komposisi.tertahan\" | {kelas}=namaKelas",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S173"
@@ -4757,7 +4758,7 @@
     "perlu"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.tertahan_sub\") | {m}=format.number(Number(pop?.placed), locale) ; {n}=format.number(Number(pop?.assessed), locale) ; {perlu}=format.number(perlu, locale)",
+   "sig": "\"laporan.komposisi.tertahan_sub\" | {m}=format.number(Number(pop?.placed), locale) ; {n}=format.number(Number(pop?.assessed), locale) ; {perlu}=format.number(perlu, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S174"
@@ -4788,7 +4789,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.bab.belum\") | {m}=format.number(Number(b.needed ?? 0), locale) ; {n}=format.number(Number(b.learners ?? 0), locale)",
+   "sig": "\"laporan.bab.belum\" | {m}=format.number(Number(b.needed ?? 0), locale) ; {n}=format.number(Number(b.learners ?? 0), locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S175"
@@ -4813,7 +4814,7 @@
     "p"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.target_arti\") | {p}=persen(target)",
+   "sig": "\"laporan.komposisi.target_arti\" | {p}=persen(target)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S176"
@@ -4838,7 +4839,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"kesiapan.pita.judul\") | {n}=format.number(dinilai, locale)",
+   "sig": "\"kesiapan.pita.judul\" | {n}=format.number(dinilai, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S177"
@@ -4869,7 +4870,7 @@
     "p"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.pita_ket\") | {n}=format.number(Number(c), locale) ; {p}=persen(Number(c) / dinilai)",
+   "sig": "\"laporan.komposisi.pita_ket\" | {n}=format.number(Number(c), locale) ; {p}=persen(Number(c) / dinilai)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S178"
@@ -4894,7 +4895,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.titik_arti\") | {n}=format.number(tumpuk.length, locale)",
+   "sig": "\"laporan.komposisi.titik_arti\" | {n}=format.number(tumpuk.length, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S179"
@@ -4925,7 +4926,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.bab.belum\") | {m}=format.number(Number(b.needed ?? 0), locale) ; {n}=format.number(Number(b.learners ?? 0), locale)",
+   "sig": "\"laporan.bab.belum\" | {m}=format.number(Number(b.needed ?? 0), locale) ; {n}=format.number(Number(b.learners ?? 0), locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S180"
@@ -4950,7 +4951,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.bab.murid\") | {n}=format.number(Number(b.learners ?? 0), locale)",
+   "sig": "\"laporan.bab.murid\" | {n}=format.number(Number(b.learners ?? 0), locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S181"
@@ -4981,7 +4982,7 @@
     "p"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.kenaikan_dari_pasangan\") | {n}=format.number(naik.sample, locale) ; {p}=format.number(naik.pairs, locale)",
+   "sig": "\"laporan.komposisi.kenaikan_dari_pasangan\" | {n}=format.number(naik.sample, locale) ; {p}=format.number(naik.pairs, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S182"
@@ -5006,7 +5007,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.kenaikan_dari\") | {n}=format.number(naik.sample, locale)",
+   "sig": "\"laporan.komposisi.kenaikan_dari\" | {n}=format.number(naik.sample, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S183"
@@ -5031,7 +5032,7 @@
     "saran"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.saran\") | {saran}=k.remediation",
+   "sig": "\"laporan.komposisi.saran\" | {saran}=k.remediation",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S184"
@@ -5056,7 +5057,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.keliru_lainnya\") | {n}=format.number(keliru.value.length - KELIRU_MAKS, locale)",
+   "sig": "\"laporan.komposisi.keliru_lainnya\" | {n}=format.number(keliru.value.length - KELIRU_MAKS, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S185"
@@ -5081,7 +5082,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.keliru_lainnya\") | {n}=format.number(keliru.value.length - KELIRU_MAKS, locale)",
+   "sig": "\"laporan.komposisi.keliru_lainnya\" | {n}=format.number(keliru.value.length - KELIRU_MAKS, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S186"
@@ -5112,7 +5113,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.keliru_tertahan\") | {m}=format.number(keliru.withheld.needed, locale) ; {n}=format.number(keliru.withheld.count, locale)",
+   "sig": "\"laporan.komposisi.keliru_tertahan\" | {m}=format.number(keliru.withheld.needed, locale) ; {n}=format.number(keliru.withheld.count, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S187"
@@ -5137,7 +5138,7 @@
     "pita"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.penguatan_arti\") | {pita}=s(\"kesiapan.butuh_pendampingan\")",
+   "sig": "\"laporan.komposisi.penguatan_arti\" | {pita}=s(\"kesiapan.butuh_pendampingan\")",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S188"
@@ -5162,7 +5163,7 @@
     "pita"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.penguatan_nihil\") | {pita}=s(\"kesiapan.butuh_pendampingan\")",
+   "sig": "\"laporan.komposisi.penguatan_nihil\" | {pita}=s(\"kesiapan.butuh_pendampingan\")",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S189"
@@ -5187,7 +5188,7 @@
     "daftar"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.penguatan_ulang\") | {daftar}=daftarKata(o.ulang.map((u) => judulPendek.get(u) ?? u), locale)",
+   "sig": "\"laporan.komposisi.penguatan_ulang\" | {daftar}=daftarKata(o.ulang.map((u) => judulPendek.get(u) ?? u), locale)",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S190"
@@ -5218,7 +5219,7 @@
     "t"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.penguatan_soal\") | {b}=format.number(o.benar, locale) ; {t}=format.number(o.total, locale)",
+   "sig": "\"laporan.komposisi.penguatan_soal\" | {b}=format.number(o.benar, locale) ; {t}=format.number(o.total, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S191"
@@ -5243,7 +5244,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.berikutnya_bukti\") | {kelas}=namaKelas",
+   "sig": "\"laporan.komposisi.berikutnya_bukti\" | {kelas}=namaKelas",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S192"
@@ -5268,7 +5269,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.berikutnya_bukti\") | {kelas}=namaKelas",
+   "sig": "\"laporan.komposisi.berikutnya_bukti\" | {kelas}=namaKelas",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S193"
@@ -5293,7 +5294,7 @@
     "perlu"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.berikutnya_tertahan\") | {perlu}=format.number(perlu, locale)",
+   "sig": "\"laporan.komposisi.berikutnya_tertahan\" | {perlu}=format.number(perlu, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S194"
@@ -5318,7 +5319,7 @@
     "huruf"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.berikutnya_keliru\") | {huruf}=hKeliru",
+   "sig": "\"laporan.komposisi.berikutnya_keliru\" | {huruf}=hKeliru",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S195"
@@ -5343,7 +5344,7 @@
     "huruf"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.berikutnya_penguatan\") | {huruf}=hPenguatan",
+   "sig": "\"laporan.komposisi.berikutnya_penguatan\" | {huruf}=hPenguatan",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S196"
@@ -5374,7 +5375,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.capai\") | {m}=format.number(terhitung.length, locale) ; {n}=format.number(capai, locale)",
+   "sig": "\"hasilbelajar.capai\" | {m}=format.number(terhitung.length, locale) ; {n}=format.number(capai, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S197"
@@ -5399,7 +5400,7 @@
     "k"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.belum_ditentukan\") | {k}=format.number(terhitung.length - dinilai.length, locale)",
+   "sig": "\"hasilbelajar.belum_ditentukan\" | {k}=format.number(terhitung.length - dinilai.length, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S198"
@@ -5424,7 +5425,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.selesai\") | {n}=format.number(terhitung.length, locale)",
+   "sig": "\"hasilbelajar.selesai\" | {n}=format.number(terhitung.length, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S199"
@@ -5449,7 +5450,7 @@
     "daftar"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.ulang\") | {daftar}=daftarUlang",
+   "sig": "\"hasilbelajar.ulang\" | {daftar}=daftarUlang",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S200"
@@ -5474,7 +5475,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.ulang_banyak\") | {n}=format.number(nUlang, locale)",
+   "sig": "\"hasilbelajar.ulang_banyak\" | {n}=format.number(nUlang, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S201"
@@ -5499,7 +5500,7 @@
     "daftar"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.baca_lagi\") | {daftar}=daftarBaca",
+   "sig": "\"hasilbelajar.baca_lagi\" | {daftar}=daftarBaca",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S202"
@@ -5524,7 +5525,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.baca_lagi_banyak\") | {n}=format.number(nBaca, locale)",
+   "sig": "\"hasilbelajar.baca_lagi_banyak\" | {n}=format.number(nBaca, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S203"
@@ -5549,7 +5550,7 @@
     "persen"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.ditutup_awal\") | {persen}=b.awal !== null ? format.percent(b.awal, locale) : \"\"",
+   "sig": "\"hasilbelajar.ditutup_awal\" | {persen}=b.awal !== null ? format.percent(b.awal, locale) : \"\"",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S204"
@@ -5580,7 +5581,7 @@
     "t"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.nilai\") | {b}=format.number(b.benar, locale) ; {t}=format.number(b.total, locale)",
+   "sig": "\"hasilbelajar.nilai\" | {b}=format.number(b.benar, locale) ; {t}=format.number(b.total, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S205"
@@ -5611,7 +5612,7 @@
     "t"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.nilai\") | {b}=format.number(g.benar, locale) ; {t}=format.number(g.total, locale)",
+   "sig": "\"hasilbelajar.nilai\" | {b}=format.number(g.benar, locale) ; {t}=format.number(g.total, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S206"
@@ -5636,7 +5637,7 @@
     "judul"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.lanjutkan\") | {judul}=b.judul",
+   "sig": "\"hasilbelajar.lanjutkan\" | {judul}=b.judul",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S207"
@@ -5661,7 +5662,7 @@
     "daftar"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.berikutnya_ulang\") | {daftar}=ulangBelum.map((b) => b.judul).join(\", \")",
+   "sig": "\"hasilbelajar.berikutnya_ulang\" | {daftar}=ulangBelum.map((b) => b.judul).join(\", \")",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S208"
@@ -5686,7 +5687,7 @@
     "daftar"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.berikutnya_baca_lagi\") | {daftar}=bacaBelum.map((b) => b.judul).join(\", \")",
+   "sig": "\"hasilbelajar.berikutnya_baca_lagi\" | {daftar}=bacaBelum.map((b) => b.judul).join(\", \")",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S209"
@@ -5711,7 +5712,7 @@
     "judul"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.buka_bab\") | {judul}=b.judul",
+   "sig": "\"hasilbelajar.buka_bab\" | {judul}=b.judul",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S210"
@@ -5736,7 +5737,7 @@
     "daftar"
    ],
    "l2": "match",
-   "sig": "s(\"pengembangan.belum_mulai\") | {daftar}=daftarKata(belumMulai, locale)",
+   "sig": "\"pengembangan.belum_mulai\" | {daftar}=daftarKata(belumMulai, locale)",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S211"
@@ -5767,7 +5768,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"pengembangan.pelajaran_dari\") | {m}=format.number(p.pelajaran.jumlah, locale) ; {n}=format.number(p.pelajaran.selesai, locale)",
+   "sig": "\"pengembangan.pelajaran_dari\" | {m}=format.number(p.pelajaran.jumlah, locale) ; {n}=format.number(p.pelajaran.selesai, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S212"
@@ -5792,7 +5793,7 @@
     "daftar"
    ],
    "l2": "match",
-   "sig": "s(\"pengembangan.tanpa_paket\") | {daftar}=tanpaPaket.map((o) => o.nama).join(\", \")",
+   "sig": "\"pengembangan.tanpa_paket\" | {daftar}=tanpaPaket.map((o) => o.nama).join(\", \")",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S213"
@@ -5829,7 +5830,7 @@
     "penguatan"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.zona\") | {berkembang}=s(\"kesiapan.perlu_review\") ; {mantap}=s(\"kesiapan.siap_sertifikasi\") ; {penguatan}=s(\"kesiapan.butuh_pendampingan\")",
+   "sig": "\"laporan.sekolah.zona\" | {berkembang}=s(\"kesiapan.perlu_review\") ; {mantap}=s(\"kesiapan.siap_sertifikasi\") ; {penguatan}=s(\"kesiapan.butuh_pendampingan\")",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S214"
@@ -5854,7 +5855,7 @@
     "pita"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.bawah_ket\") | {pita}=s(pitaDari(0))",
+   "sig": "\"laporan.sekolah.bawah_ket\" | {pita}=s(pitaDari(0))",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S215"
@@ -5882,7 +5883,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(kunci) | {m}=format.number(minimumDomain, locale) ; {n}=format.number(n, locale)",
+   "sig": "kunci | {m}=format.number(minimumDomain, locale) ; {n}=format.number(n, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S216"
@@ -5907,7 +5908,7 @@
     "nilai"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.naik\") | {nilai}=nilaiMetrik(\"institution.net_gain\", Number(naik.value), locale)",
+   "sig": "\"laporan.sekolah.naik\" | {nilai}=nilaiMetrik(\"institution.net_gain\", Number(naik.value), locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S217"
@@ -5951,7 +5952,7 @@
     "pita"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.perhatian_banyak\") | {nama}=namaDomain(rendah[rendah.length - 1]) ; {n}=format.number(rendah.length, locale) ; {pita}=s(\"kesiapan.butuh_pendampingan\") ; {p}=format.percent(Number(rendah[rendah.length - 1].mean_score), locale)",
+   "sig": "\"laporan.sekolah.perhatian_banyak\" | {nama}=namaDomain(rendah[rendah.length - 1]) ; {n}=format.number(rendah.length, locale) ; {pita}=s(\"kesiapan.butuh_pendampingan\") ; {p}=format.percent(Number(rendah[rendah.length - 1].mean_score), locale)",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S218"
@@ -5982,7 +5983,7 @@
     "pita"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.perhatian\") | {daftar}=daftarKata(rendah.map((d) => namaDomain(d)), locale) ; {pita}=s(\"kesiapan.butuh_pendampingan\")",
+   "sig": "\"laporan.sekolah.perhatian\" | {daftar}=daftarKata(rendah.map((d) => namaDomain(d)), locale) ; {pita}=s(\"kesiapan.butuh_pendampingan\")",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S219"
@@ -6013,7 +6014,7 @@
     "p"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.kenaikan_dari_pasangan\") | {n}=format.number(n2, locale) ; {p}=format.number(e.pairs, locale)",
+   "sig": "\"laporan.komposisi.kenaikan_dari_pasangan\" | {n}=format.number(n2, locale) ; {p}=format.number(e.pairs, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S220"
@@ -6038,7 +6039,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.komposisi.kenaikan_dari\") | {n}=format.number(n2, locale)",
+   "sig": "\"laporan.komposisi.kenaikan_dari\" | {n}=format.number(n2, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S221"
@@ -6069,7 +6070,7 @@
     "s"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.dasar_gerbang\") | {n}=format.number(n2, locale) ; {s}=format.number(e.sittings, locale)",
+   "sig": "\"laporan.sekolah.dasar_gerbang\" | {n}=format.number(n2, locale) ; {s}=format.number(e.sittings, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S222"
@@ -6094,7 +6095,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.dasar_gerbang_murid\") | {n}=format.number(n2, locale)",
+   "sig": "\"laporan.sekolah.dasar_gerbang_murid\" | {n}=format.number(n2, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S223"
@@ -6119,7 +6120,7 @@
     "k"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.dasar_gerbang_tidak_berlaku\") | {k}=format.number(e.not_applicable, locale)",
+   "sig": "\"laporan.sekolah.dasar_gerbang_tidak_berlaku\" | {k}=format.number(e.not_applicable, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S224"
@@ -6157,7 +6158,7 @@
     "v"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.dasar_sertifikat\") | {d}=format.number(Math.max(0, n2 - v), locale) ; {n}=format.number(n2, locale) ; {v}=format.number(v, locale)",
+   "sig": "\"laporan.sekolah.dasar_sertifikat\" | {d}=format.number(Math.max(0, n2 - v), locale) ; {n}=format.number(n2, locale) ; {v}=format.number(v, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S225"
@@ -6201,7 +6202,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.ranah_baik\") | {berkembang}=s(\"kesiapan.perlu_review\") ; {mantap}=s(\"kesiapan.siap_sertifikasi\") ; {m}=format.number(urut.length, locale) ; {n}=format.number(baik, locale)",
+   "sig": "\"laporan.sekolah.ranah_baik\" | {berkembang}=s(\"kesiapan.perlu_review\") ; {mantap}=s(\"kesiapan.siap_sertifikasi\") ; {m}=format.number(urut.length, locale) ; {n}=format.number(baik, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S226"
@@ -6226,7 +6227,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.ranah_tertahan_semua\") | {n}=format.number(domain.length, locale)",
+   "sig": "\"laporan.sekolah.ranah_tertahan_semua\" | {n}=format.number(domain.length, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S227"
@@ -6255,7 +6256,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(r.withheld === \"class\" ? \"laporan.sekolah.angkatan_belum.kelas\" : r.withheld === \"moved\" ? \"laporan.sekolah.angkatan_belum.pindah\" : \"laporan.sekolah.angkatan_belum.murid\") | {m}=format.number(Number(r.needed ?? 0), locale) ; {nama}=r.cohort_node_id ? (tempat[r.cohort_node_id] || \"—\") : s(\"laporan.sekolah.angkatan_tak_tercatat\")",
+   "sig": "r.withheld === \"class\" ? \"laporan.sekolah.angkatan_belum.kelas\" : r.withheld === \"moved\" ? \"laporan.sekolah.angkatan_belum.pindah\" : \"laporan.sekolah.angkatan_belum.murid\" | {m}=format.number(Number(r.needed ?? 0), locale) ; {nama}=r.cohort_node_id ? (tempat[r.cohort_node_id] || \"—\") : s(\"laporan.sekolah.angkatan_tak_tercatat\")",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S228"
@@ -6280,7 +6281,7 @@
     "huruf"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.berikutnya_kesiapan\") | {huruf}=hKesiapan",
+   "sig": "\"laporan.sekolah.berikutnya_kesiapan\" | {huruf}=hKesiapan",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S229"
@@ -6305,7 +6306,7 @@
     "kursus"
    ],
    "l2": "match",
-   "sig": "s(\"mengajar.akhiri.tanya\") | {kursus}=kursus",
+   "sig": "\"mengajar.akhiri.tanya\" | {kursus}=kursus",
    "person": true,
    "sink": "attribute (JSX)",
    "id": "W1-S230"
@@ -6330,7 +6331,7 @@
     "kursus"
    ],
    "l2": "match",
-   "sig": "s(\"mengajar.akhiri.tanya_tarik\") | {kursus}=kursus",
+   "sig": "\"mengajar.akhiri.tanya_tarik\" | {kursus}=kursus",
    "person": true,
    "sink": "attribute (JSX)",
    "id": "W1-S231"
@@ -6353,7 +6354,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(kunciKodePengerjaan(k)) | {kelas}=kelasNama ?? \"\"",
+   "sig": "kunciKodePengerjaan(k) | {kelas}=kelasNama ?? \"\"",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S232"
@@ -6376,7 +6377,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(kunciKodePengerjaan(kode)) | {kelas}=kelasNama ?? \"\"",
+   "sig": "kunciKodePengerjaan(kode) | {kelas}=kelasNama ?? \"\"",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S233"
@@ -6432,7 +6433,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"pemeliharaan.tempat.kelas\") | {kelas}=jendela.kelas.join(\", \")",
+   "sig": "\"pemeliharaan.tempat.kelas\" | {kelas}=jendela.kelas.join(\", \")",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S235"
@@ -6457,7 +6458,7 @@
     "sekolah"
    ],
    "l2": "match",
-   "sig": "s(\"pemeliharaan.tempat.sekolah\") | {sekolah}=jendela.sekolah ?? \"\"",
+   "sig": "\"pemeliharaan.tempat.sekolah\" | {sekolah}=jendela.sekolah ?? \"\"",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S236"
@@ -6482,7 +6483,7 @@
     "untuk"
    ],
    "l2": "match",
-   "sig": "s(\"pemeliharaan.tempat.berlangsung\") | {untuk}=untuk",
+   "sig": "\"pemeliharaan.tempat.berlangsung\" | {untuk}=untuk",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S237"
@@ -6507,7 +6508,7 @@
     "untuk"
    ],
    "l2": "match",
-   "sig": "s(\"pemeliharaan.tempat.arti\") | {untuk}=untuk",
+   "sig": "\"pemeliharaan.tempat.arti\" | {untuk}=untuk",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S238"
@@ -6534,7 +6535,7 @@
     "kelas"
    ],
    "l2": "MISMATCH",
-   "sig": "s(\"pemeliharaan.basi.kelas\") | {kelas}=jendela.kelas.join(\", \")",
+   "sig": "\"pemeliharaan.basi.kelas\" | {kelas}=jendela.kelas.join(\", \")",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S239"
@@ -6587,7 +6588,7 @@
     "untuk"
    ],
    "l2": "match",
-   "sig": "s(\"pemeliharaan.tempat.pukul\") | {untuk}=untuk",
+   "sig": "\"pemeliharaan.tempat.pukul\" | {untuk}=untuk",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S241"
@@ -6612,7 +6613,7 @@
     "untuk"
    ],
    "l2": "match",
-   "sig": "s(\"pemeliharaan.tempat.biasa\") | {untuk}=untuk",
+   "sig": "\"pemeliharaan.tempat.biasa\" | {untuk}=untuk",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S242"
@@ -6637,7 +6638,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"pendataan.peta.tanpa_kelas\") | {n}=format.number(nTanpaTempat, locale)",
+   "sig": "\"pendataan.peta.tanpa_kelas\" | {n}=format.number(nTanpaTempat, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S243"
@@ -6660,7 +6661,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(k) | /\\{(a|b|nis|nama)\\}/g=(_m, x: string) => (typeof v[x] === \"number\" ? format.number(v[x] as number, locale) : String(v[x] ?? \"\"))",
+   "sig": "k | /\\{(a|b|nis|nama)\\}/g=(_m, x: string) => (typeof v[x] === \"number\" ? format.number(v[x] as number, locale) : String(v[x] ?? \"\"))",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S244"
@@ -6693,7 +6694,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(kunci) | {peran}=peran(r.role) ; {tanggal}=tanggal(r.valid_until, \"baca\", locale, r.zona) ; {tempat}=r.tempat ?? \"\"",
+   "sig": "kunci | {peran}=peran(r.role) ; {tanggal}=tanggal(r.valid_until, \"baca\", locale, r.zona) ; {tempat}=r.tempat ?? \"\"",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S245"
@@ -6730,7 +6731,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.mapel_cukup\") | {mapel}=m.mapel ; {m}=format.number(m.semua, locale) ; {n}=format.number(m.cukup, locale)",
+   "sig": "\"laporan.sekolah.mapel_cukup\" | {mapel}=m.mapel ; {m}=format.number(m.semua, locale) ; {n}=format.number(m.cukup, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S246"
@@ -6755,7 +6756,7 @@
     "kelas"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.mapel_belum_ada\") | {kelas}=r.kelas",
+   "sig": "\"laporan.sekolah.mapel_belum_ada\" | {kelas}=r.kelas",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S247"
@@ -6792,7 +6793,7 @@
     "perlu"
    ],
    "l2": "match",
-   "sig": "s(\"laporan.sekolah.mapel_belum_cukup\") | {ada}=format.number(r.ada, locale) ; {kelas}=r.kelas ; {perlu}=format.number(r.perlu, locale)",
+   "sig": "\"laporan.sekolah.mapel_belum_cukup\" | {ada}=format.number(r.ada, locale) ; {kelas}=r.kelas ; {perlu}=format.number(r.perlu, locale)",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S248"
@@ -6833,7 +6834,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(kunci) | ?=tanggalIso ? tanggal(tanggalIso) : \"\" ; {nomor}=nomor ; {sekolah}=sekolah ?? \"\" ; {tanggal_terbit}=tanggal(terbitIso)",
+   "sig": "kunci | ?=tanggalIso ? tanggal(tanggalIso) : \"\" ; {nomor}=nomor ; {sekolah}=sekolah ?? \"\" ; {tanggal_terbit}=tanggal(terbitIso)",
    "person": true,
    "sink": "plain text (email, print, PDF or file): by file path",
    "id": "W1-S249"
@@ -6858,7 +6859,7 @@
     "nomor"
    ],
    "l2": "match",
-   "sig": "s(\"sertifikat.cabut.tombol\") | {nomor}=nomor",
+   "sig": "\"sertifikat.cabut.tombol\" | {nomor}=nomor",
    "person": true,
    "sink": "JSX text",
    "id": "W1-S250"
@@ -6897,7 +6898,7 @@
     "keadaan"
    ],
    "l2": "match",
-   "sig": "s(\"sertifikat.ganti.hasil_dihitung_ulang\") | {asli}=pratinjau.dihitung_ulang.asli === null ? \"—\" : format.percent(pratinjau.dihitung_ulang.asli, locale) ; {baru}=pratinjau.dihitung_ulang.baru === null ? \"—\" : format.percent(pratinjau.dihitung_ulang.baru, locale) ; {keadaan}=s(`sertifikat.ganti.keadaan.${pratinjau.dihitung_ulang.keadaan}` as HleEvent)",
+   "sig": "\"sertifikat.ganti.hasil_dihitung_ulang\" | {asli}=pratinjau.dihitung_ulang.asli === null ? \"—\" : format.percent(pratinjau.dihitung_ulang.asli, locale) ; {baru}=pratinjau.dihitung_ulang.baru === null ? \"—\" : format.percent(pratinjau.dihitung_ulang.baru, locale) ; {keadaan}=s(`sertifikat.ganti.keadaan.${pratinjau.dihitung_ulang.keadaan}` as HleEvent)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S251"
@@ -6928,7 +6929,7 @@
     "t"
    ],
    "l2": "match",
-   "sig": "s(\"hasilbelajar.nilai\") | {b}=format.number(hitungan.benar, locale) ; {t}=format.number(hitungan.total, locale)",
+   "sig": "\"hasilbelajar.nilai\" | {b}=format.number(hitungan.benar, locale) ; {t}=format.number(hitungan.total, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S252"
@@ -6953,7 +6954,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"hasil.percobaan_ke\") | {n}=format.number(outcome.percobaan_ke, locale)",
+   "sig": "\"hasil.percobaan_ke\" | {n}=format.number(outcome.percobaan_ke, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S253"
@@ -7004,7 +7005,7 @@
     "n"
    ],
    "l2": "MISMATCH",
-   "sig": "s(\"studio.ai.siap_di\") | {n}=format.number(n, locale)",
+   "sig": "\"studio.ai.siap_di\" | {n}=format.number(n, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S255"
@@ -7029,7 +7030,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"studio.ai.siap\") | {n}=format.number(n, locale)",
+   "sig": "\"studio.ai.siap\" | {n}=format.number(n, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S256"
@@ -7054,7 +7055,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"studio.ai.teks_petunjuk\") | {n}=format.number(MAKS_TEKS, locale)",
+   "sig": "\"studio.ai.teks_petunjuk\" | {n}=format.number(MAKS_TEKS, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S257"
@@ -7079,7 +7080,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"studio.ai.bekerja\") | {n}=format.number(jumlah, locale)",
+   "sig": "\"studio.ai.bekerja\" | {n}=format.number(jumlah, locale)",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S258"
@@ -7104,7 +7105,7 @@
     "x"
    ],
    "l2": "match",
-   "sig": "s(\"studio.kunci.dampak.penjelasan_hilang\") | {x}=o.label",
+   "sig": "\"studio.kunci.dampak.penjelasan_hilang\" | {x}=o.label",
    "person": false,
    "sink": "JSX text",
    "id": "W1-S259"
@@ -7129,7 +7130,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"galat.ai_belum_diterima\") | {n}=format.number(n, locale)",
+   "sig": "\"galat.ai_belum_diterima\" | {n}=format.number(n, locale)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S260"
@@ -7177,7 +7178,7 @@
     "tanggal"
    ],
    "l2": "match",
-   "sig": "s(\"kisi.tanggal.selesai\") | {tanggal}=z",
+   "sig": "\"kisi.tanggal.selesai\" | {tanggal}=z",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S262"
@@ -7208,7 +7209,7 @@
     "sampai"
    ],
    "l2": "match",
-   "sig": "s(\"kisi.tanggal.selesai_rentang\") | {dari}=awal ; {sampai}=z",
+   "sig": "\"kisi.tanggal.selesai_rentang\" | {dari}=awal ; {sampai}=z",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S263"
@@ -7233,7 +7234,7 @@
     "alasan"
    ],
    "l2": "match",
-   "sig": "s(\"pemeliharaan.alasan.baris\") | {alasan}=isi",
+   "sig": "\"pemeliharaan.alasan.baris\" | {alasan}=isi",
    "person": true,
    "sink": "string value, to trace",
    "id": "W1-S264"
@@ -7385,7 +7386,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(k) | {x}=m.label ?? \"\"",
+   "sig": "k | {x}=m.label ?? \"\"",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S270"
@@ -7408,7 +7409,7 @@
    ],
    "declared": null,
    "l2": "key not literal",
-   "sig": "s(k) | {x}=v",
+   "sig": "k | {x}=v",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S271"
@@ -7439,7 +7440,7 @@
     "ke"
    ],
    "l2": "match",
-   "sig": "s(\"studio.soal.riwayat.kunci\") | {dari}=p.key.from.join(\", \") || \"—\" ; {ke}=p.key.to.join(\", \") || \"—\"",
+   "sig": "\"studio.soal.riwayat.kunci\" | {dari}=p.key.from.join(\", \") || \"—\" ; {ke}=p.key.to.join(\", \") || \"—\"",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S272"
@@ -7470,7 +7471,7 @@
     "n"
    ],
    "l2": "match",
-   "sig": "s(\"studio.kunci.dampak\") | {k}=angka(d.sekolah) ; {n}=angka(d.sesi_selesai)",
+   "sig": "\"studio.kunci.dampak\" | {k}=angka(d.sekolah) ; {n}=angka(d.sesi_selesai)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S273"
@@ -7514,7 +7515,7 @@
     "d"
    ],
    "l2": "match",
-   "sig": "s(\"studio.kunci.dampak.bila\") | {a}=angka(d.hasil_berubah) ; {b}=angka(d.putusan_target_berubah) ; {c}=angka(d.sertifikat_ditinjau) ; {d}=angka(d.sertifikat_baru_layak)",
+   "sig": "\"studio.kunci.dampak.bila\" | {a}=angka(d.hasil_berubah) ; {b}=angka(d.putusan_target_berubah) ; {c}=angka(d.sertifikat_ditinjau) ; {d}=angka(d.sertifikat_baru_layak)",
    "person": false,
    "sink": "string value, to trace",
    "id": "W1-S274"
@@ -7683,5 +7684,343 @@
    "id": "W1-U023"
   }
  ],
- "isiCalls": []
+ "isiCalls": [
+  {
+   "file": "src/app/mengajar/[kelas]/siapa/page.tsx",
+   "line": 205,
+   "sig": "kunciHasil | {nama}=untuk.nama ; {n}=menitHasil ; {waktu}=sp.hasil === \"diizinkan\" ? (untuk.izin_berlaku_sampai ? `${jam(untuk.izin_berlaku_sampai, zona)}\\u00a0${kataZona(zona)}` : \"\") : waktuSekolah(untuk.tenggat, zona, locale)"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/uji-cepat/hasil/page.tsx",
+   "line": 118,
+   "sig": "\"mengajar.cepat.hasil.muncul\" | {benda}=benda"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/uji-cepat/hasil/page.tsx",
+   "line": 120,
+   "sig": "\"mengajar.cepat.hasil.dasar\" | {benda}=benda ; {n}=n(hasil.kelas.dinilai) ; {total}=n(hasil.kelas.terdaftar)"
+  },
+  {
+   "file": "src/app/mengajar/[kelas]/uji-cepat/hasil/page.tsx",
+   "line": 128,
+   "sig": "\"mengajar.cepat.hasil.dasar\" | {benda}=benda ; {n}=n(hasil.kelas.dinilai) ; {total}=n(hasil.kelas.terdaftar)"
+  },
+  {
+   "file": "src/app/pendataan/[pekerjaan]/page.tsx",
+   "line": 106,
+   "sig": "p.jenis === \"LAHIR\" ? \"pendataan.mungkin_ganda.lahir\" : \"pendataan.mungkin_ganda.tanpa\" | {a}=format.number(p.a, locale) ; {b}=format.number(p.b, locale) ; {nama}=p.nama ?? \"\" ; {tanggal}=p.tanggal ?? \"\""
+  },
+  {
+   "file": "src/app/pendataan/[pekerjaan]/page.tsx",
+   "line": 241,
+   "sig": "\"pendataan.periksa_nama\" | {a}=format.number(n.ordinal, locale) ; {nama}=n.nama ?? \"\""
+  },
+  {
+   "file": "src/app/studio/paket/[course]/page.tsx",
+   "line": 479,
+   "sig": "\"studio.soal.ringkas\" | {pelajaran}=format.number(pelajaranSoal.length, locale) ; {soal}=format.number(totalSoal, locale)"
+  },
+  {
+   "file": "src/app/studio/paket/[course]/page.tsx",
+   "line": 505,
+   "sig": "\"studio.soal.posisi\" | {i}=format.number(sebelumIni + qi + 1, locale) ; {n}=format.number(totalSoal, locale)"
+  },
+  {
+   "file": "src/app/studio/paket/[course]/page.tsx",
+   "line": 512,
+   "sig": "\"studio.soal.ubah.judul\" | {posisi}=posisi"
+  },
+  {
+   "file": "src/app/studio/paket/[course]/page.tsx",
+   "line": 571,
+   "sig": "\"studio.soal.diubah_oleh\" | {nama}=sunt.nama_pengubah ?? \"—\" ; {waktu}=when(sunt.diubah_pada)"
+  },
+  {
+   "file": "src/app/studio/paket/[course]/page.tsx",
+   "line": 623,
+   "sig": "\"studio.soal.tambah.judul\" | {pelajaran}=l.judul"
+  },
+  {
+   "file": "src/app/studio/paket/[course]/page.tsx",
+   "line": 643,
+   "sig": "\"studio.soal.pelajaran_dari\" | {i}=format.number(iniPelajaran, locale) ; {n}=format.number(pelajaranSoal.length, locale)"
+  },
+  {
+   "file": "src/components/aktivasi/FormAktivasi.tsx",
+   "line": 271,
+   "sig": "\"aktivasi.kelas.banyak.terpilih\" | {kelas}=kelasBanyak.length ; {murid}=muridBanyak"
+  },
+  {
+   "file": "src/components/aktivasi/FormAktivasi.tsx",
+   "line": 285,
+   "sig": "\"aktivasi.kelas.banyak.tombol\" | {murid}=muridBanyak"
+  },
+  {
+   "file": "src/components/kesempatan/DaftarAntrean.tsx",
+   "line": 60,
+   "sig": "\"kesempatan.baris.dipakai\" | {n}=format.number(r.percobaan_terpakai, locale)"
+  },
+  {
+   "file": "src/components/kesempatan/DaftarAntrean.tsx",
+   "line": 65,
+   "sig": "kunciHasil | ? ; {hasil}=persen(Number(r.hasil_terakhir))"
+  },
+  {
+   "file": "src/components/kesempatan/DaftarAntrean.tsx",
+   "line": 71,
+   "sig": "\"kesempatan.baris.diminta\" | {alasan}=r.alasan ; {guru}=r.nama_peminta ; {tanggal}=tanggal(r.diminta_pada, \"baca\", locale, zona)"
+  },
+  {
+   "file": "src/components/mengajar/AturPengerjaan.tsx",
+   "line": 82,
+   "sig": "\"atur.panel.judul\" | {nama}=nama"
+  },
+  {
+   "file": "src/components/mengajar/AturPengerjaan.tsx",
+   "line": 95,
+   "sig": "\"atur.waktu.menit\" | {n}=n"
+  },
+  {
+   "file": "src/components/mengajar/AturPengerjaan.tsx",
+   "line": 104,
+   "sig": "\"atur.waktu.tanya\" | {nama}=nama ; {n}=n ; {waktu}=waktuSekolah(baris.tenggat ? new Date(Date.parse(baris.tenggat) + n * 60_000).toISOString() : null, zona, locale)"
+  },
+  {
+   "file": "src/components/mengajar/AturPengerjaan.tsx",
+   "line": 112,
+   "sig": "\"atur.tanpa_batas\" | {tanggal}=waktuSekolah(baris.tenggat, zona, locale)"
+  },
+  {
+   "file": "src/components/mengajar/AturPengerjaan.tsx",
+   "line": 136,
+   "sig": "\"atur.akhiri.tanya_nilai\" | {instrumen}=instrumen ; {nama}=nama"
+  },
+  {
+   "file": "src/components/mengajar/AturPengerjaan.tsx",
+   "line": 140,
+   "sig": "\"atur.akhiri.tanya_tidak\" | {instrumen}=instrumen ; {nama}=nama"
+  },
+  {
+   "file": "src/components/mengajar/AturPengerjaan.tsx",
+   "line": 150,
+   "sig": "\"atur.lanjut.arti\" | {durasi}=format.sisa(baris.sisa_ditahan_detik ?? 0, locale)"
+  },
+  {
+   "file": "src/components/mengajar/AturPengerjaan.tsx",
+   "line": 165,
+   "sig": "\"atur.akhiri.tanya_tidak\" | {instrumen}=instrumen ; {nama}=nama"
+  },
+  {
+   "file": "src/components/mengajar/AturPengerjaan.tsx",
+   "line": 188,
+   "sig": "\"atur.izinkan.tanya\" | {judul}=instrumen ; {nama}=nama"
+  },
+  {
+   "file": "src/components/mengajar/UbahJadwal.tsx",
+   "line": 44,
+   "sig": "\"jadwal.judul\" | {kursus}=kursus"
+  },
+  {
+   "file": "src/components/mengajar/UbahJadwal.tsx",
+   "line": 48,
+   "sig": "\"jadwal.mulai\" | {zona}=kata"
+  },
+  {
+   "file": "src/components/mengajar/UbahJadwal.tsx",
+   "line": 52,
+   "sig": "\"jadwal.sampai\" | {zona}=kata"
+  },
+  {
+   "file": "src/components/studio/AsalAi.tsx",
+   "line": 43,
+   "sig": "\"studio.ai.asal.pelajaran\" | {judul}=a.sumber_judul ?? \"—\""
+  },
+  {
+   "file": "src/components/studio/AsalAi.tsx",
+   "line": 44,
+   "sig": "\"studio.ai.diterima\" | {nama}=a.oleh ?? \"—\""
+  },
+  {
+   "file": "src/components/studio/AsalAi.tsx",
+   "line": 45,
+   "sig": "\"studio.ai.diubah_diterima\" | {nama}=a.oleh ?? \"—\""
+  },
+  {
+   "file": "src/components/studio/AsalAi.tsx",
+   "line": 60,
+   "sig": "\"studio.ai.asal\" | {model}=a.model ; {nama}=a.pemohon ?? \"—\" ; {sumber}=sumber ; {waktu}=waktu(a.diminta_pada)"
+  },
+  {
+   "file": "src/components/studio/CatatanPeninjau.tsx",
+   "line": 65,
+   "sig": "\"studio.catatan.oleh_guru\" | {nama}=nama(c) ; {tanggal}=day(c.pada)"
+  },
+  {
+   "file": "src/components/studio/CatatanPeninjau.tsx",
+   "line": 66,
+   "sig": "\"studio.catatan.oleh\" | {nama}=nama(c) ; {n}=String(c.versi) ; {tanggal}=day(c.pada)"
+  },
+  {
+   "file": "src/components/studio/CatatanPeninjau.tsx",
+   "line": 69,
+   "sig": "mode === \"guru\" ? \"studio.catatan.i5_guru\" : \"studio.catatan.i5\" | {kunci_kini}=c.kunci_kini ?? \"—\" ; {kunci_saat_itu}=c.kunci_saat_itu ?? \"—\" ; {n}=String(c.versi)"
+  },
+  {
+   "file": "src/components/studio/CatatanPeninjau.tsx",
+   "line": 76,
+   "sig": "\"studio.catatan.judul\" | {n}=String(kini)"
+  },
+  {
+   "file": "src/components/studio/CatatanPeninjau.tsx",
+   "line": 84,
+   "sig": "\"studio.catatan.pilihan\" | {label}=b.label"
+  },
+  {
+   "file": "src/components/studio/CatatanPeninjau.tsx",
+   "line": 99,
+   "sig": "\"studio.catatan.sebelumnya\" | {n}=String(b.lama.length)"
+  },
+  {
+   "file": "src/components/studio/CatatanPeninjau.tsx",
+   "line": 105,
+   "sig": "\"studio.catatan.diganti_pada\" | {tanggal}=day(c.digantikan_pada)"
+  },
+  {
+   "file": "src/components/studio/CatatanPeninjau.tsx",
+   "line": 124,
+   "sig": "\"studio.catatan.label\" | {label}=b.label"
+  },
+  {
+   "file": "src/components/studio/CatatanPeninjau.tsx",
+   "line": 142,
+   "sig": "\"studio.catatan.pilihan\" | {label}=b.label"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 102,
+   "sig": "\"studio.soal.basi\" | {nama}=basi"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 144,
+   "sig": "\"studio.soal.f.pilihan_x\" | {x}=x"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 156,
+   "sig": "\"studio.soal.f.pilihan_x\" | {x}=x"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 166,
+   "sig": "\"studio.soal.f.alasan_x\" | {x}=x"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 178,
+   "sig": "\"studio.soal.f.miskonsepsi_x\" | {x}=x"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 235,
+   "sig": "\"studio.soal.riwayat\" | {n}=String(versi.length)"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 245,
+   "sig": "\"studio.soal.riwayat.versi\" | {n}=String(v.versi)"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 248,
+   "sig": "\"studio.soal.riwayat.diunggah\" | {nama}=v.nama_pembuat ?? \"—\" ; {tanggal}=day(v.dibuat_pada)"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 249,
+   "sig": "\"studio.soal.riwayat.diperbaiki\" | {nama}=v.nama_pengubah ?? v.nama_pembuat ?? \"—\" ; {tanggal}=day(v.diubah_pada ?? v.dibuat_pada)"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 251,
+   "sig": "\"studio.soal.riwayat.terbit\" | {tanggal}=day(v.terbitan.terbit_pada)"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 256,
+   "sig": "\"studio.soal.riwayat.versi\" | {n}=String(v.versi)"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 259,
+   "sig": "\"studio.soal.riwayat.versi\" | {n}=String(v.versi)"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 304,
+   "sig": "\"studio.kunci.langkah\" | {i}=String(langkah)"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 342,
+   "sig": "\"studio.kunci.dampak.terbuka\" | {n}=angka(dampak.sesi_terbuka)"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 415,
+   "sig": "\"studio.kunci.menunggu\" | {waktu}=when(k.diajukan_pada)"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 421,
+   "sig": "\"studio.kunci.ditolak\" | {alasan}=k.alasan_tolak ?? \"—\" ; {nama}=k.nama_pemutus ?? \"—\""
+  }
+ ],
+ "helperDefs": [
+  {
+   "file": "src/app/mengajar/[kelas]/uji-cepat/hasil/page.tsx",
+   "line": 77,
+   "text": "a.split(`{${kunci}}`)"
+  },
+  {
+   "file": "src/app/studio/paket/[course]/page.tsx",
+   "line": 296,
+   "text": "x.split(`{${a2}}`)"
+  },
+  {
+   "file": "src/app/studio/paket/[course]/page.tsx",
+   "line": 466,
+   "text": "x.split(`{${a}}`)"
+  },
+  {
+   "file": "src/components/aktivasi/FormAktivasi.tsx",
+   "line": 220,
+   "text": "t0.replaceAll(`{${a}}`, String(v))"
+  },
+  {
+   "file": "src/components/koleksi/Koleksi.tsx",
+   "line": 55,
+   "text": "s.split(`{${k}}`)"
+  },
+  {
+   "file": "src/components/studio/AsalAi.tsx",
+   "line": 42,
+   "text": "x.split(`{${p}}`)"
+  },
+  {
+   "file": "src/components/studio/CatatanPeninjau.tsx",
+   "line": 34,
+   "text": "x.split(`{${a}}`)"
+  },
+  {
+   "file": "src/components/studio/SoalKerja.tsx",
+   "line": 49,
+   "text": "x.split(`{${a}}`)"
+  },
+  {
+   "file": "src/lib/pengerjaan-tampil.ts",
+   "line": 13,
+   "text": "s.split(`{${k}}`)"
+  }
+ ]
 }

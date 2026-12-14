@@ -78,9 +78,13 @@ function sinkOf(n, relPath) {
 }
 
 const norm = (x) => x.replace(/\s+/g, " ").trim();
+// the sentence expression without the translator wrapper: s("k"), sl("k") and a bare "k" are the same sentence
+const normKey = (n) => (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && ["s", "sl"].includes(n.expression.text) && n.arguments.length === 1 ? norm(n.arguments[0].getText()) : norm(n.getText()));
+const propsOf = (o) => o.properties.map((p) => (ts.isShorthandPropertyAssignment(p) ? "{" + p.name.text + "}=" + p.name.text : ts.isPropertyAssignment(p) ? "{" + p.name.getText().replace(/^["']|["']$/g, "") + "}=" + norm(p.initializer.getText()) : "?")).sort().join(" ; ");
 const sites = [];
 const other = [];
 const isiCalls = [];
+const helperDefs = [];
 for (const f of files) {
   const sf = parse(f);
   const rp = rel(f);
@@ -126,7 +130,7 @@ for (const f of files) {
           fills,
           declared,
           l2: declared === null ? "key not literal" : mismatch ? "MISMATCH" : "match",
-          sig: norm(recv.getText()) + " | " + links.map((l) => norm(patOf(l.arguments[0]) ?? "?") + "=" + norm(l.arguments[1]?.getText() ?? "")).sort().join(" ; "),
+          sig: normKey(recv) + " | " + links.map((l) => norm(patOf(l.arguments[0]) ?? "?") + "=" + norm(l.arguments[1]?.getText() ?? "")).sort().join(" ; "),
           person: fills.some((x) => PERSON.test(x.ph)),
           sink: sinkOf(n, rp),
         });
@@ -136,14 +140,21 @@ for (const f of files) {
   };
   visit(sf);
   // the converted form: isi(sentence, { a: x, b: y }) of src/lib/isi.ts; its signature equals the chain's for the same fills
+  // the helpers that fill a sentence in the base tree: the shared one (src/lib/isi.ts), the old pengerjaan-tampil.isi, isiKalimat,
+  // and a local arrow named isi that fills by split/join or replaceAll. Their calls are sites of the same kind, compared by the same signature.
+  const importsOld = /import \{[^}]*\bisi\b[^}]*\} from "(@\/lib|\.)\/pengerjaan-tampil"/.test(sf.text);
+  const localHelper = /const isi = \([^)]*\) =>[\s\S]{0,160}\{\$\{/.test(sf.text) || /const isi = \(teks: string, v: Record<string, string>\)/.test(sf.text);
+  const vd = (n) => {
+    // a hand-rolled filler: .split(`{${k}}`) or .replaceAll(`{${k}}`, v) with the token built at run time
+    if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && ["split", "replaceAll", "replace"].includes(n.expression.name.text) && n.arguments[0] && ts.isTemplateExpression(n.arguments[0]) && /\{\$\{/.test(n.arguments[0].getText()))
+      helperDefs.push({ file: rp, line: line(n.getStart()), text: norm(n.getText()).slice(0, 120) });
+    ts.forEachChild(n, vd);
+  };
+  vd(sf);
   const vi = (n) => {
-    if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === "isi" && n.arguments.length === 2 && ts.isObjectLiteralExpression(n.arguments[1]) && /from "@\/lib\/isi"/.test(sf.text)) {
-      const props = n.arguments[1].properties.map((p) => {
-        if (ts.isShorthandPropertyAssignment(p)) return "{" + p.name.text + "}=" + p.name.text;
-        if (ts.isPropertyAssignment(p)) return "{" + p.name.getText().replace(/^["']|["']$/g, "") + "}=" + norm(p.initializer.getText());
-        return "?";
-      });
-      isiCalls.push({ file: rp, line: line(n.getStart()), sig: norm(n.arguments[0].getText()) + " | " + props.sort().join(" ; ") });
+    if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && ["isi", "isiKalimat"].includes(n.expression.text) && n.arguments.length === 2 && ts.isObjectLiteralExpression(n.arguments[1])
+        && (/from "@\/lib\/isi"/.test(sf.text) || importsOld || localHelper || n.expression.text === "isiKalimat")) {
+      isiCalls.push({ file: rp, line: line(n.getStart()), sig: normKey(n.arguments[0]) + " | " + propsOf(n.arguments[1]) });
     }
     ts.forEachChild(n, vi);
   };
@@ -191,5 +202,6 @@ const summary = {
   bySink: count(sites, (s) => s.sink),
 };
 summary.isiCalls = isiCalls.length;
-if (outFile) fs.writeFileSync(outFile, JSON.stringify({ summary, sites, other, isiCalls }, null, 1) + "\n");
+summary.helperDefs = helperDefs.length;
+if (outFile) fs.writeFileSync(outFile, JSON.stringify({ summary, sites, other, isiCalls, helperDefs }, null, 1) + "\n");
 console.log(JSON.stringify(summary, null, 1));

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import type { Penugasan } from "@/lib/pengajar";
 import { kunciKodePengerjaan, type KodePengerjaan } from "@/lib/pengerjaan-kontrak";
-import { isi } from "@/lib/pengerjaan-tampil";
+import { isi } from "@/lib/isi";
 import { bagianJakarta, geserZona, kataZona } from "@/lib/tanggal";
 import { ubahJadwalAksi } from "@/app/mengajar/pengerjaan-aksi";
 import TombolKirim from "@/components/TombolKirim";

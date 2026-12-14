@@ -17,6 +17,7 @@ import { zonaSekolah } from "@/lib/zona-sekolah";
 import { supabaseServer } from "@/lib/supabase/server";
 import { jam, kataZona } from "@/lib/tanggal";
 
+import { isi } from "@/lib/isi";
 export const generateMetadata = judulHalaman("/mengajar/[kelas]/uji-cepat/hasil");
 
 export const dynamic = "force-dynamic";
@@ -73,9 +74,6 @@ export default async function HasilUjiCepat({
   ]);
   const masih = masihData && typeof masihData === "object" ? (masihData as { murid: number; sampai: string | null }) : null;
   const benda = s(kataAnggota("mengajar.bukti.murid", ctx.ini.jenis));
-  const isi = (k: HleEvent, ganti: Record<string, string>) =>
-    Object.entries(ganti).reduce((a, [kunci, v]) => a.split(`{${kunci}}`).join(v), s(k));
-
   const cari = kueriDiminta(sp.cari);
   const saring = saringDiminta(sp.saring, URUTAN_KEADAAN, sp.saring_tadi);
   const halaman = susunKoleksi(hasil.murid, {
@@ -103,7 +101,7 @@ export default async function HasilUjiCepat({
         {/* A2a, Daisy (A2A-DITUTUP-BERJALAN.md §2): closed by its own time while held sittings still run */}
         {masih && masih.murid > 0 && masih.sampai ? (
           <p className="pin-mm" role="status" data-masih-ditahan="">
-            {s("mengajar.cepat.hasil.masih_ditahan").replace("{n}", n(masih.murid)).replace("{jam}", jam(masih.sampai, zona)).replace("{zona}", kataZona(zona))}
+            {isi(s("mengajar.cepat.hasil.masih_ditahan"), { n: n(masih.murid), jam: jam(masih.sampai, zona), zona: kataZona(zona) })}
           </p>
         ) : null}
 
@@ -115,9 +113,9 @@ export default async function HasilUjiCepat({
             <span className="pin-ml">{s("mengajar.cepat.hasil.kelas")}</span>
             <span className="pin-abs">{s("mengajar.cepat.hasil.belum_cukup")}</span>
             <span className="pin-ma">{kalimatJumlahOrang(hasil.kelas.dinilai, AMBANG_NILAI_KELAS, ctx.ini.jenis, locale)}</span>
-            <span className="pin-ma">{isi("mengajar.cepat.hasil.muncul", { benda })}</span>
+            <span className="pin-ma">{isi(s("mengajar.cepat.hasil.muncul"), { benda })}</span>
             <span className="pin-mm">
-              {isi("mengajar.cepat.hasil.dasar", { n: n(hasil.kelas.dinilai), total: n(hasil.kelas.terdaftar), benda })}
+              {isi(s("mengajar.cepat.hasil.dasar"), { n: n(hasil.kelas.dinilai), total: n(hasil.kelas.terdaftar), benda })}
             </span>
           </div>
         ) : (
@@ -125,7 +123,7 @@ export default async function HasilUjiCepat({
             <span className="pin-ml">{s("mengajar.cepat.hasil.kelas")}</span>
             <span className="pin-mv pin-num">{format.percent(hasil.kelas.nilai, locale)}</span>
             <span className="pin-mm">
-              {isi("mengajar.cepat.hasil.dasar", { n: n(hasil.kelas.dinilai), total: n(hasil.kelas.terdaftar), benda })}
+              {isi(s("mengajar.cepat.hasil.dasar"), { n: n(hasil.kelas.dinilai), total: n(hasil.kelas.terdaftar), benda })}
             </span>
             <span className="pin-ms">{s("mengajar.cepat.hasil.arti")}</span>
           </div>

@@ -12,11 +12,43 @@
   {
     "file": "src/lib/pemeliharaan-kontrak.ts",
     "removed": [
-      "s(\"pemeliharaan.alasan.baris\") | {alasan}=isi"
+      "\"pemeliharaan.alasan.baris\" | {alasan}=isi"
     ],
     "added": [
-      "s(\"pemeliharaan.alasan.baris\") | {alasan}=teksAlasan"
+      "\"pemeliharaan.alasan.baris\" | {alasan}=teksAlasan"
     ],
     "reason": "the local variable named isi is renamed teksAlasan (the helper's name is free in the file); the same value."
+  },
+  {
+    "file": "src/app/studio/paket/[course]/page.tsx",
+    "removed": [],
+    "added": [
+      "\"studio.soal.buang.tanya\" | {judul}=course.title ; {n}=format.number(totalSoal, locale)"
+    ],
+    "reason": "the local helper isiK (a split/join filler, one call) is retired; the call uses the shared isi(s(key), values); same key and values."
+  },
+  {
+    "file": "src/components/aktivasi/FormAktivasi.tsx",
+    "removed": [
+      "t0 | `{${a}}`=String(v)"
+    ],
+    "added": [],
+    "reason": "the local replaceAll filler (the reduce shape) is retired; its two calls were converted as helper calls (equal) and the definition has no site of its own."
+  },
+  {
+    "file": "src/components/pendataan/PeriksaDaftar.tsx",
+    "removed": [
+      "k | /\\{(a|b|nis|nama)\\}/g=(_m, x: string) => (typeof v[x] === \"number\" ? format.number(v[x] as number, locale) : String(v[x] ?? \"\"))"
+    ],
+    "added": [],
+    "reason": "the local regex filler over {a|b|nis|nama} is retired; isiBaris(k, v) calls the shared isi(s(k), values) after formatting a number value with the locale, as the regex did. Data-driven key and values (k.kunci, k.isi): proved by the render test for the intake check, not by signature."
+  },
+  {
+    "file": "src/lib/pendataan-kontrak.ts",
+    "removed": [
+      "teks | /\\{([a-z_]+)\\}/g=(semua, kunci: string) => (Object.prototype.hasOwnProperty.call(isi, kunci) ? isi[kunci] : semua)"
+    ],
+    "added": [],
+    "reason": "isiKalimat (a one-pass regex filler) is retired into src/lib/isi.ts, same semantics (own keys only, unknown gap stays); its pinned test L151-S06 is restated to execute isi with the same cases."
   }
 ]

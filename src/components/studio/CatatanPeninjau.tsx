@@ -9,6 +9,7 @@ import type { HleEvent } from "@/lib/hle";
 import { URUTAN_BLOK, blokCatatan, catatanKiniDi, type Catatan } from "@/lib/catatan-kontrak";
 import { tulisCatatanAksi } from "@/app/studio/soal-actions";
 
+import { isi } from "@/lib/isi";
 /**
  * C2w · «Catatan peninjau» (Daisy, C2W-CATATAN-KATA.md at 535561ed; PLAN-A2B-C2W.md §3.4 B3; Sharon's D4).
  *
@@ -31,8 +32,6 @@ import { tulisCatatanAksi } from "@/app/studio/soal-actions";
  */
 
 type S = (k: HleEvent) => string;
-const isi = (teks: string, v: Record<string, string>) => Object.entries(v).reduce((x, [a, b]) => x.split(`{${a}}`).join(b), teks);
-
 export type FormCatatan = {
   course: string; pelajaran: number; pemilik: string;
   /** the option whose form the address opened, and a refusal said to it */

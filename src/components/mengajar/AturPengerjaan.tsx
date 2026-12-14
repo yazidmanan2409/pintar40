@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import { MENIT_TAMBAHAN, kunciKodePengerjaan, menitDari, tindakanUntuk, type BarisPengerjaan, type KodePengerjaan, type Tindakan } from "@/lib/pengerjaan-kontrak";
-import { isi, waktuSekolah } from "@/lib/pengerjaan-tampil";
+import { waktuSekolah } from "@/lib/pengerjaan-tampil";
+import { isi } from "@/lib/isi";
 import { akhiriSesiAksi, izinkanLanjutAksi, lanjutkanSesiAksi, mintaKesempatanAksi, tambahWaktuAksi, tutupDitahanAksi } from "@/app/mengajar/pengerjaan-aksi";
 import KonfirmasiBahaya from "@/components/KonfirmasiBahaya";
 import TombolKirim from "@/components/TombolKirim";
