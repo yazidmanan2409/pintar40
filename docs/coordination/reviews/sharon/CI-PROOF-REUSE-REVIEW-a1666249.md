@@ -16,3 +16,6 @@ Step 1 (starvation) still lists live runs and their jobs and throws on a persist
 1. ci conclusion success on a1666249, read with its time; head and base unmoved; the proof job success on this PR (that is the 502 case in situ).
 2. CI-W04 PASS in the selftest log, and the selftest total moved by exactly the one new test.
 3. Four files only at merge.
+
+## FINAL on a1666249fb3d55e0f44ace121427dcf88deb149e (read from the API 14 Dec 02:28Z)
+ci run 49193144969 (pull_request, attempt 1): conclusion success, updated 02:23:44Z; 19 of 19 jobs success (proof job included). Selftest log: CI-W01..W04 PASS; 1769 passed, 0 failed, 0 skipped (main's last: 1768, up by exactly one). PR head a1666249 and base e16a29c8 unmoved; main e16a29c8; four files. Content MET stands. FINAL. Merge sha-pinned to a1666249 is Bob's. After the merge: main's ci conclusion on the merge commit, then #79 updated onto main (new head, fresh pass).
