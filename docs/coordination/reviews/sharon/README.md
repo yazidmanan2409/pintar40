@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-14 14:40Z | W1 step 0 decisions record | accepted; 274 sites, six L2 cases named, R6 chosen (additions), pinned G2a list; conditions 4, 5, 8, 9 open until conversion | 47986baf | [W1-STEP0-REVIEW-47986baf.md](W1-STEP0-REVIEW-47986baf.md) |
 | 2026-12-14 14:12Z | P1 S8 | CLOSED ON STAGING (merge 8598a1e5; staging 49295851821 success; main ci 49295851743 success; T-md5 149d60d7 local = staging) | 8598a1e5 | [P1-REVIEW-dae1f78a.md](P1-REVIEW-dae1f78a.md) |
 | 2026-12-14 12:42Z | P1 (PR #81) | content MET; ci 49277492746 success 1782/0, journeys 49277669950 success RELEASE_SHA dae1f78a; FINAL (bob43 floor measured 12 → 10, tight) | dae1f78a | [P1-REVIEW-dae1f78a.md](P1-REVIEW-dae1f78a.md) |
 | 2026-12-14 10:00Z | RAND-POS and RAND-SEED (F1-F4 plan §3a) | confirmed; platform administrator covered by name; additions: professional-learning identities, real claims, P-SEED-4 whole-row serialisation | 3b41b281 | [RAND-POS-SEED-REVIEW-3b41b281.md](RAND-POS-SEED-REVIEW-3b41b281.md) |
