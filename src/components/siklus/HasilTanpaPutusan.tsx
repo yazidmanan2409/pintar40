@@ -1,6 +1,7 @@
 import Ikon from "@/components/Ikon";
 import { format, t, type Locale } from "@/lib/hle";
 import type { KeadaanTanpaPutusan } from "@/lib/siklus";
+import { isi } from "@/lib/isi";
 
 /**
  * AR-C row 5b (C-R5-1; Sharon D5B-1, D5B-2; Daisy's words): A UJI PENGUASAAN THE RECORD DOES NOT COUNT SAYS SO, AND
@@ -18,7 +19,7 @@ export default function HasilTanpaPutusan({ keadaan, percobaanKe, locale }: { ke
         <p><strong>{t(judul, "learner", { locale })}</strong> {t(arti, "learner", { locale })}</p>
       </div>
       {typeof percobaanKe === "number" ? (
-        <p className="pin-meta" data-percobaan-ke="">{t("hasil.percobaan_ke", "learner", { locale }).replace("{n}", format.number(percobaanKe, locale))}</p>
+        <p className="pin-meta" data-percobaan-ke="">{isi(t("hasil.percobaan_ke", "learner", { locale }), { n: format.number(percobaanKe, locale) })}</p>
       ) : null}
     </>
   );

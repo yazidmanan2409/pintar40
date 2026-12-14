@@ -5,6 +5,7 @@ import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import type { LessonEntry, Outcome, ReadingMapCard } from "@/lib/assessment-engine/types";
 import { alasanBelum, hitunganSegel, ketuntasan } from "@/lib/siklus";
 import { bacaLagiHasil, judulSaranPenguasaan } from "@/lib/saran-bab";
+import { isi } from "@/lib/isi";
 
 /**
  * D2-R (R-h, ruling 74, 74a, 74b; Daisy's D2R-KATA.md §3 and §6): A CERTIFYING RESULT, IN COUNTS ONLY.
@@ -110,9 +111,9 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
 
       {/* 4. The counts, secondary; the attempt this was (R-f). */}
       <p className="pin-meta pin-num" data-hitungan="">
-        {s("hasilbelajar.nilai").replace("{b}", format.number(hitungan.benar, locale)).replace("{t}", format.number(hitungan.total, locale))}{" "}
+        {isi(s("hasilbelajar.nilai"), { b: format.number(hitungan.benar, locale), t: format.number(hitungan.total, locale) })}{" "}
         {s("hasil.dijawab_tepat")}
-        {typeof outcome.percobaan_ke === "number" ? <> · <span data-percobaan-ke="">{s("hasil.percobaan_ke").replace("{n}", format.number(outcome.percobaan_ke, locale))}</span></> : null}
+        {typeof outcome.percobaan_ke === "number" ? <> · <span data-percobaan-ke="">{isi(s("hasil.percobaan_ke"), { n: format.number(outcome.percobaan_ke, locale) })}</span></> : null}
       </p>
       {outcome.dikoreksi ? (
         <p className="pin-meta" data-dikoreksi=""><span className="pin-pill pin-neutral">{s("hasil.dikoreksi.tanda")}</span> {s("hasil.dikoreksi")}</p>
