@@ -29,6 +29,7 @@ import { zonaSimpulBanyak } from "@/lib/zona-sekolah";
 import { adaHasilTertutup } from "@/lib/hasil-belajar";
 import { catatanBab, ulangDalamBatas, type Kesempatan } from "@/lib/pengerjaan";
 import type { CatatanBab } from "@/lib/pengerjaan-kontrak";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/belajar");
 
@@ -245,7 +246,7 @@ export default async function Belajar({
     // (the step's own name stays the button's key; the A1 state gives the words it is drawn with)
     if (cat?.jenis === "lanjut") {
       return denganKata(`/belajar/${id}/${instrumen}`, label,
-        cat.sisaMenit === null ? s("sync.lanjut_polos") : s("sync.lanjut_sisa").replace("{durasi}", format.sisa(cat.sisaMenit * 60, locale)));
+        cat.sisaMenit === null ? s("sync.lanjut_polos") : isi(s("sync.lanjut_sisa"), { durasi: format.sisa(cat.sisaMenit * 60, locale) }));
     }
     // an approval offers its instrument's own action, never a bare «Mulai» (Daisy 49c0c4b2)
     if (cat?.jenis === "sekali_lagi") return { href: `/belajar/${id}/${instrumen}`, labelKey: labelTujuan(cat.instrumen === "PRE_TEST" ? "PEMETAAN" : "PENGUASAAN") };
@@ -288,7 +289,7 @@ export default async function Belajar({
       case "tidak_dihitung": return s("siklus.kartu.tidak_dihitung");
       case "waktu_habis": return s("sync.waktu_habis");
       case "lewat_tenggat": return null;   // said by the step's own heading and line (Sharon 10:57Z)
-      case "sekali_lagi": return s("siklus.kartu.sekali_lagi").replace("{instrumen}", s(`jenis.mode.${cat.instrumen}` as HleEvent));
+      case "sekali_lagi": return isi(s("siklus.kartu.sekali_lagi"), { instrumen: s(`jenis.mode.${cat.instrumen}` as HleEvent) });
       default: return null;
     }
   }
@@ -479,7 +480,7 @@ export default async function Belajar({
                 <div className="pin-tfoot">
                   <span className="pin-tstatus">{format.number(a.item_count, locale)} {s("siklus.soal")} · {a.node_name}</span>
                   <Link className="pin-btn" href={`/belajar/asesmen/${a.assessment_assignment_id}`}>
-                    {s("sync.lanjut_sisa").replace("{durasi}", format.sisa(detikTersisa(a.tenggat), locale))}
+                    {isi(s("sync.lanjut_sisa"), { durasi: format.sisa(detikTersisa(a.tenggat), locale) })}
                   </Link>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 import { format, t, type Locale } from "@/lib/hle";
 import type { LessonEntry, Outcome, ReadingMapCard } from "@/lib/assessment-engine/types";
 import { bagianUlang, hasilTanpaPutusan, ketuntasan, type BagianUlang } from "@/lib/siklus";
+import { isi } from "@/lib/isi";
 
 /**
  * AR-C row 5 (C-5 + L-59; the design in ARC-BUILD.md «Row 5», Sharon 12:24Z with D5-1, Daisy 12:27Z): A CHAPTER'S TWO
@@ -57,7 +58,7 @@ export function judulSaranPemetaan(locale: Locale): string {
  */
 export function judulSaranPenguasaan(percobaanKe: number | null | undefined, locale: Locale): string | null {
   if (typeof percobaanKe !== "number") return null;
-  return t("rekomendasi.dari.penguasaan", "learner", { locale }).replace("{n}", format.number(percobaanKe, locale));
+  return isi(t("rekomendasi.dari.penguasaan", "learner", { locale }), { n: format.number(percobaanKe, locale) });
 }
 
 export type { BagianUlang, LessonEntry };

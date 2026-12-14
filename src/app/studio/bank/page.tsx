@@ -14,6 +14,7 @@ import SimpanIsian from "@/components/SimpanIsian";
 import { TeksBaris } from "@/components/teks/Teks";
 import { pilihanTinjauan, SEDANG_DITINJAU } from "@/lib/kesehatan-soal";
 import { judulHalaman } from "@/lib/judul-halaman";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/studio/bank");
 
@@ -173,7 +174,7 @@ export default async function Bank({ searchParams }: { searchParams: Search }) {
         // W3.2 (Empty state); A5 C6 (Daisy, accepted D-173(a)): narrowed, the Collection's own «nothing matches» with its
         // one way back, «Hapus pencarian dan saringan» (P12, no new key); not narrowed, «not yet»
         bank || tingkat ? (
-          <Kosong jenis="tidak_cocok" kalimat={s("koleksi.kosong.judul").replace("{benda}", s("studio.soal.jumlah"))}
+          <Kosong jenis="tidak_cocok" kalimat={isi(s("koleksi.kosong.judul"), { benda: s("studio.soal.jumlah") })}
             aksi={{ href: "/studio/bank", label: s("koleksi.kosong.reset") }} />
         ) : <Kosong jenis="belum" kalimat={s("studio.paket.kosong")} />
       ) : (
@@ -203,7 +204,7 @@ export default async function Bank({ searchParams }: { searchParams: Search }) {
                           {o.is_correct ? <strong className="pin-ket"> · {s("studio.soal.kunci")}</strong> : null}
                           {/* F1-R1b: withdrawn by a confirmed key correction (INV-03 as amended) */}
                           {o.rationale === null
-                            ? <p className="pin-ket" data-alasan-ditarik=""><strong>{s("studio.soal.alasan_ditarik").replace("{x}", o.label)}</strong></p>
+                            ? <p className="pin-ket" data-alasan-ditarik=""><strong>{isi(s("studio.soal.alasan_ditarik"), { x: o.label })}</strong></p>
                             : <p className="pin-ket">{s("studio.soal.alasan")}: <TeksBaris teks={o.rationale} /></p>}
                         </li>
                       ))}

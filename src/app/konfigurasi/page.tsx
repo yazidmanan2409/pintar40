@@ -59,6 +59,7 @@ import { judulHalaman } from "@/lib/judul-halaman";
 import { transferMintaAction, transferTerimaAction } from "./actions";
 import KonfirmasiBahaya from "@/components/KonfirmasiBahaya";
 import KenaikanKelas, { type ParamKenaikan } from "@/components/kenaikan/KenaikanKelas";
+import { isi } from "@/lib/isi";
 
 /** E3 «Akhiri pendaftaran»: the reasons a school records here (akhiri_pendaftaran's list; Daisy's, owner-approved). */
 const ALASAN_AKHIRI = ["GRADUATED", "WITHDRAWN", "TRANSFER_EXTERNAL", "MOVED_ABROAD", "DECEASED", "OTHER"] as const;
@@ -162,7 +163,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
   // the new one once extended, the current one when the new end was not later. The page's own copy reader is the
   // module's, filling that one token pair from the row acted on (set below, once it is read) for this request only.
   const isiPm: { jam: string | null } = { jam: null };
-  const s = (event: HleEvent) => { const v = t(event, "staff"); return isiPm.jam ? v.replace("{jam}\u00a0{zona}", isiPm.jam) : v; };
+  const s = (event: HleEvent) => { const v = t(event, "staff"); return isiPm.jam ? isi(v, { jam_zona: isiPm.jam }) : v; };
   // The viewer (DAISY-02/03); their roles are read by the shared navigation (NavKonfigurasi, R-10).
   const viewer = await currentViewer();
   const supabase = await supabaseServer();
@@ -686,12 +687,17 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
       // Daisy (dbaa2113): the base sentence when this school had results recalculated or certificates under review; INSTEAD of it
       // «no result needed recalculating» when both are 0 (a school with only started classes); the classes line follows, only above 0
       teks: [
-        (n.jumlah_sesi > 0 || n.tinjauan_menunggu > 0
-          ? t("config.koreksi_kunci.pemberitahuan", "staff", { locale }).replace("{a}", format.number(n.jumlah_sesi, locale)).replace("{c}", format.number(n.tinjauan_menunggu, locale))
-          : t("config.koreksi_kunci.pemberitahuan.tanpa_hasil", "staff", { locale }))
-          .replace("{paket}", n.paket ?? "—").replace("{tanggal}", tanggal(n.pada, "baca", locale, zonaPemberitahuan)),
-        n.jumlah_dilewati > 0 ? t(n.jumlah_dilewati === 1 ? "config.koreksi_kunci.pemberitahuan.kelas_tetap.satu" : "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak",
-          "staff", { locale }).replace("{kelas}", n.kelas_dilewati.join(", ")) : "",
+        isi(
+          n.jumlah_sesi > 0 || n.tinjauan_menunggu > 0
+            ? t("config.koreksi_kunci.pemberitahuan", "staff", { locale })
+            : t("config.koreksi_kunci.pemberitahuan.tanpa_hasil", "staff", { locale }),
+          {
+            a: format.number(n.jumlah_sesi, locale), c: format.number(n.tinjauan_menunggu, locale),
+            paket: n.paket ?? "—", tanggal: tanggal(n.pada, "baca", locale, zonaPemberitahuan),
+          },
+        ),
+        n.jumlah_dilewati > 0 ? isi(t(n.jumlah_dilewati === 1 ? "config.koreksi_kunci.pemberitahuan.kelas_tetap.satu" : "config.koreksi_kunci.pemberitahuan.kelas_tetap.banyak",
+          "staff", { locale }), { kelas: n.kelas_dilewati.join(", ") }) : "",
       ].filter(Boolean).join(" "),
     })),
   ].filter((m) => m.n > 0);
@@ -819,8 +825,11 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
   const namaTahun = new Map(((tahunRunRows ?? []) as Array<{ id: string; name: string }>).map((n) => [n.id, n.name]));
   const judulRun = (r: { target_id: unknown; summary: unknown }) => {
     const y = tahunRun(r.summary);
-    return s("audit.kenaikan.judul").replace("{kelas}", namaNode.get(String(r.target_id)) ?? TANPA_NAMA)
-      .replace("{dari}", tahunPendek(namaTahun.get(y.dari ?? "") ?? "") || TANPA_NAMA).replace("{ke}", tahunPendek(namaTahun.get(y.ke ?? "") ?? "") || TANPA_NAMA);
+    return isi(s("audit.kenaikan.judul"), {
+      kelas: namaNode.get(String(r.target_id)) ?? TANPA_NAMA,
+      dari: tahunPendek(namaTahun.get(y.dari ?? "") ?? "") || TANPA_NAMA,
+      ke: tahunPendek(namaTahun.get(y.ke ?? "") ?? "") || TANPA_NAMA,
+    });
   };
   // the record a row is about, in words: a run by its Kelas and years, any other row by its table and school
   const sasaranJejak = (r: { action: unknown; target_table: unknown; target_id: unknown; summary: unknown; institution_id: unknown }) =>
@@ -1005,7 +1014,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                     {!l.selesai ? (
                       l.kunci === "murid" ? (
                         l.tanpaKelas > 0
-                          ? <a href={alamatBagian("pindah", undefined, "tempatkan")} className={tautanTempat}>{sl("config.persiapan.murid.tanpa_kelas").replace("{n}", String(l.tanpaKelas))}</a>
+                          ? <a href={alamatBagian("pindah", undefined, "tempatkan")} className={tautanTempat}>{isi(sl("config.persiapan.murid.tanpa_kelas"), { n: String(l.tanpaKelas) })}</a>
                           : <span className="text-ink-2">{sl("config.persiapan.murid.cara")}</span>
                       ) : (
                         <a href={alamatBagian(l.kunci === "guru" ? "roles" : "struktur")} className={tautanTempat}>{sl(`config.persiapan.${l.kunci}.cara` as HleEvent)}</a>
@@ -1020,7 +1029,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                     className="grid gap-1 rounded-[var(--radius-1)] bg-surface-2 px-3 py-2">
                     <span className="text-ink-1">
                       <strong className="pin-pill pin-neutral">{sl("config.persiapan.belum")}</strong>
-                      {" "}{sl("config.persiapan.staf_tanpa_peran").replace("{n}", String(nStafTanpaPeran))}
+                      {" "}{isi(sl("config.persiapan.staf_tanpa_peran"), { n: String(nStafTanpaPeran) })}
                     </span>
                     <a href={alamatBagian("roles")} className={tautanTempat}>{sl("config.persiapan.staf_tanpa_peran.cara")}</a>
                   </li>
@@ -1450,11 +1459,11 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                 ) : null}
                 <div className="pin-baris-isian">
                   <div className={label}>
-                    <label htmlFor="cfg-pm-mulai">{sl("config.pemeliharaan.mulai").replace("{zona}", kataZona(zonaPm))}</label>
+                    <label htmlFor="cfg-pm-mulai">{isi(sl("config.pemeliharaan.mulai"), { zona: kataZona(zonaPm) })}</label>
                     <TanggalDenganGema jenis="datetime-local" id="cfg-pm-mulai" name="pm_mulai" className={field} defaultValue={sp.pm_mulai ?? ""} locale={locale} zona={zonaPm} />
                   </div>
                   <div className={label}>
-                    <label htmlFor="cfg-pm-selesai">{sl("config.pemeliharaan.selesai").replace("{zona}", kataZona(zonaPm))}</label>
+                    <label htmlFor="cfg-pm-selesai">{isi(sl("config.pemeliharaan.selesai"), { zona: kataZona(zonaPm) })}</label>
                     <TanggalDenganGema jenis="datetime-local" id="cfg-pm-selesai" name="pm_selesai" className={field} defaultValue={sp.pm_selesai ?? ""} locale={locale} zona={zonaPm} />
                   </div>
                 </div>
@@ -1532,9 +1541,12 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                       className={`grid gap-1 rounded-[var(--radius-1)] px-3 py-2 ${ubah === w.id ? "bg-surface-2" : "border-b border-line-1"}`}>
                       {daruratKelas ? (
                         <span className="text-ink-1" data-baris-henti="">
-                          <strong>{sl("config.pemeliharaan.darurat.baris").replace("{kelas}", (w.kelas ?? []).join(", "))
-                            .replace("{jam}", jam(w.sejak ?? w.mulai, zonaJendela(w.platform))).replace("{zona}", kataZona(zonaJendela(w.platform)))
-                            .replace("{nama}", w.oleh ?? TANPA_NAMA)}</strong>
+                          <strong>{isi(sl("config.pemeliharaan.darurat.baris"), {
+                            kelas: (w.kelas ?? []).join(", "),
+                            jam: jam(w.sejak ?? w.mulai, zonaJendela(w.platform)),
+                            zona: kataZona(zonaJendela(w.platform)),
+                            nama: w.oleh ?? TANPA_NAMA,
+                          })}</strong>
                           {" · "}{w.sekolah.join(", ")}
                         </span>
                       ) : (
@@ -1542,7 +1554,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                         <strong>{sl(`config.pemeliharaan.keadaan.${w.keadaan}` as HleEvent)}</strong>
                         {" · "}{sl(`config.pemeliharaan.jenis.${w.jenis}` as HleEvent)}
                         {/* A2b (Daisy, BL-2): a class window names its class(es) in its row, before the confirmation does */}
-                        {w.kelas && w.kelas.length > 0 ? <>{" · "}{sl("pemeliharaan.tempat.kelas").replace("{kelas}", w.kelas.join(", "))}</> : null}
+                        {w.kelas && w.kelas.length > 0 ? <>{" · "}{isi(sl("pemeliharaan.tempat.kelas"), { kelas: w.kelas.join(", ") })}</> : null}
                         {" · "}{w.platform ? sl("config.pemeliharaan.platform") : w.sekolah.join(", ")}
                       </span>
                       )}
@@ -1551,11 +1563,11 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                       </span>
                       {w.pesan ? <span className="text-ink-2">{w.pesan}</span> : null}
                       {/* A2b (Daisy, BL-2; THE PLAN §5.3 F): who scheduled it */}
-                      {w.jenis === "PLANNED" && w.oleh ? <span className="text-xs text-ink-3">{sl("config.pemeliharaan.dijadwalkan_oleh").replace("{nama}", w.oleh)}</span> : null}
+                      {w.jenis === "PLANNED" && w.oleh ? <span className="text-xs text-ink-3">{isi(sl("config.pemeliharaan.dijadwalkan_oleh"), { nama: w.oleh })}</span> : null}
                       {/* A2b (Daisy, C-5): a coded reason is shown to the affected, so it reads «Alasan: …»; an old free text keeps
                           «Alasan (dicatat): …» */}
                       <span className="text-xs text-ink-3">{w.jenis === "PLANNED" && kunciAlasan(kodeAlasan(w.alasan))
-                        ? sl("pemeliharaan.alasan.baris").replace("{alasan}", kataAlasan(w)) : `${sl("config.pemeliharaan.alasan")}: ${w.alasan}`}</span>
+                        ? isi(sl("pemeliharaan.alasan.baris"), { alasan: kataAlasan(w) }) : `${sl("config.pemeliharaan.alasan")}: ${w.alasan}`}</span>
                       {w.menguasai && w.keadaan !== "BERAKHIR" ? (
                         ubah !== w.id ? (
                           <div>
@@ -1576,9 +1588,12 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                               <TombolKirim className={button} name="aksi" value="MULAI" sibuk={s("tombol.memproses")}>{sl("config.pemeliharaan.mulai_sekarang")}</TombolKirim>
                             ) : null}
                             <KonfirmasiBahaya sibuk={s("tombol.memproses")} id={`jendela-${w.id}`} tombol={kata}
-                              tanya={daruratKelas ? sl("config.pemeliharaan.darurat.akhiri_tanya").replace("{kelas}", (w.kelas ?? []).join(", ")).replace("{m}", String(w.ditahan ?? 0))
+                              tanya={daruratKelas ? isi(sl("config.pemeliharaan.darurat.akhiri_tanya"), {
+                                kelas: (w.kelas ?? []).join(", "),
+                                m: String(w.ditahan ?? 0),
+                              })
                                 // A2b (Daisy, A2B-PERPANJANG-KATA §2): a planned window under way says what follows, in its scope
-                                : w.jenis === "PLANNED" && w.keadaan === "AKTIF" ? sl(kunciAkhiriTanya(w)).replace("{kelas}", (w.kelas ?? []).join(", "))
+                                : w.jenis === "PLANNED" && w.keadaan === "AKTIF" ? isi(sl(kunciAkhiriTanya(w)), { kelas: (w.kelas ?? []).join(", ") })
                                 : sl("config.pemeliharaan.akhiri.tanya")} ya={kata}
                               batal={s("bahaya.batal")} nama="aksi" nilai="AKHIRI"
                               // A2b (Daisy, C-6): a planned window's early end opens as its confirmation, the reason inside it
@@ -1609,14 +1624,14 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                           <div className="grid gap-2 rounded-[var(--radius-1)] bg-surface-2 px-3 py-2" role="group" aria-labelledby={`perpanjang-${w.id}`} data-perpanjang="">
                             <h3 id={`perpanjang-${w.id}`} className="font-medium">{sl("config.pemeliharaan.perpanjang.judul")}</h3>
                             {barisPm.ends_at ? (
-                              <p className="text-ink-2">{sl("config.pemeliharaan.perpanjang.sekarang").replace("{jam}\u00a0{zona}", jamPm(barisPm.ends_at, zonaBarisPm))}</p>
+                              <p className="text-ink-2">{isi(sl("config.pemeliharaan.perpanjang.sekarang"), { jam_zona: jamPm(barisPm.ends_at, zonaBarisPm) })}</p>
                             ) : null}
                             <form method="get" action="/konfigurasi/pemeliharaan#pin-pm-daftar" className="flex flex-wrap items-end gap-2">
                               <input type="hidden" name="panjang" value={w.id} />
                               {typeof sp.sekolah === "string" && sp.sekolah ? <input type="hidden" name="sekolah" value={sp.sekolah} /> : null}
                               {typeof sp.hal_jendela === "string" && sp.hal_jendela ? <input type="hidden" name="hal_jendela" value={sp.hal_jendela} /> : null}
                               <div className={label}>
-                                <label htmlFor="cfg-pp-selesai">{sl("config.pemeliharaan.perpanjang.selesai_baru").replace("{zona}", kataZona(zonaBarisPm))}</label>
+                                <label htmlFor="cfg-pp-selesai">{isi(sl("config.pemeliharaan.perpanjang.selesai_baru"), { zona: kataZona(zonaBarisPm) })}</label>
                                 <TanggalDenganGema jenis="datetime-local" id="cfg-pp-selesai" name="pp_selesai" className={field} defaultValue={sp.pp_selesai ?? ""} locale={locale} zona={zonaBarisPm} />
                               </div>
                               <button type="submit" className={button}>{sl("config.pemeliharaan.periksa")}</button>
@@ -1727,11 +1742,11 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                 </label>
                 <div className="pin-baris-isian">
                   <div className={label}>
-                    <label htmlFor="cfg-pengumuman-terbit">{sl("config.pemeliharaan.pengumuman.terbit").replace("{zona}", kataZona(zonaPm))}</label>
+                    <label htmlFor="cfg-pengumuman-terbit">{isi(sl("config.pemeliharaan.pengumuman.terbit"), { zona: kataZona(zonaPm) })}</label>
                     <TanggalDenganGema jenis="datetime-local" id="cfg-pengumuman-terbit" name="terbit" className={field} defaultValue={sp.pu_terbit ?? ""} locale={locale} zona={zonaPm} />
                   </div>
                   <div className={label}>
-                    <label htmlFor="cfg-pengumuman-sampai">{sl("config.pemeliharaan.pengumuman.sampai").replace("{zona}", kataZona(zonaPm))}</label>
+                    <label htmlFor="cfg-pengumuman-sampai">{isi(sl("config.pemeliharaan.pengumuman.sampai"), { zona: kataZona(zonaPm) })}</label>
                     <TanggalDenganGema jenis="datetime-local" id="cfg-pengumuman-sampai" name="sampai" className={field} defaultValue={sp.pu_sampai ?? ""} required locale={locale} zona={zonaPm} />
                   </div>
                 </div>
@@ -1773,8 +1788,12 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                   <BarisHasil nada="gagal">{sl("galat.maintenance_node_invalid")}</BarisHasil>
                 ) : dampak ? (
                   <p role="status" className="max-w-[var(--measure-narrow)] rounded-[var(--radius-1)] bg-surface-2 px-3 py-2 text-sm" data-dampak="1">
-                    {sl("config.pemeliharaan.darurat.dampak").replace("{kelas}", namaKelasHk || TANPA_NAMA).replace("{sekolah}", namaSekolahHk)
-                      .replace("{n}", String(dampak.orang)).replace("{m}", String(dampak.asesmen))}
+                    {isi(sl("config.pemeliharaan.darurat.dampak"), {
+                      kelas: namaKelasHk || TANPA_NAMA,
+                      sekolah: namaSekolahHk,
+                      n: String(dampak.orang),
+                      m: String(dampak.asesmen),
+                    })}
                   </p>
                 ) : null}
                 <form action={hentikanSekarangAction} className="grid max-w-[var(--measure-narrow)] gap-2"><input type="hidden" name="asal" value="henti" />
@@ -2121,7 +2140,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
               <div className="pin-banner pin-attention mt-3" role="status" aria-labelledby="pin-peran-berakhir" data-peran-berakhir={berakhir.length}>
                 <Ikon nama="triangle-alert" />
                 <h3 id="pin-peran-berakhir" className="font-medium">{sl("peran.berakhir.judul")}</h3>
-                <p className="text-sm text-ink-1">{sl("peran.berakhir.jumlah").replace("{n}", String(berakhir.length))}</p>
+                <p className="text-sm text-ink-1">{isi(sl("peran.berakhir.jumlah"), { n: String(berakhir.length) })}</p>
                 <ul className="mt-1 grid gap-1 text-sm">
                   {berakhir.map((r) => (
                     <li key={r.id} className="flex flex-wrap items-center justify-between gap-2" data-berakhir={r.id} data-sisa-hari={r.sisa_hari}>
@@ -2155,7 +2174,9 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                 <div className={`${label} content-start`}>
                   <label htmlFor="cfg-perpanjang-sampai">{sl("peran.perpanjang.sampai_baru")}</label>
                   <span className="text-xs text-ink-3" id="cfg-perpanjang-sampai-arti">
-                    {sl("peran.perpanjang.sampai_arti").replace("{tanggal}", when(diperpanjang.valid_until, "baca", zonaBaris(diperpanjang.institution_id)))}
+                    {isi(sl("peran.perpanjang.sampai_arti"), {
+                      tanggal: when(diperpanjang.valid_until, "baca", zonaBaris(diperpanjang.institution_id)),
+                    })}
                   </span>
                   <TanggalDenganGema id="cfg-perpanjang-sampai" name="valid_until" className={field} required locale={locale}
                     min={hariSetelah(diperpanjang.valid_until, zonaBaris(diperpanjang.institution_id))} keterangan="cfg-perpanjang-sampai-arti" fokus />
@@ -2366,11 +2387,14 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                             // Sharon (ruling 8 on 7a2c1751): on a transfer row the unnamed actor is the other school's
                             || s(String(r.action).startsWith("transfer.") ? "audit.oleh.sekolah_lain" : "audit.oleh.tidak_terlihat")
                             : s("audit.oleh.sistem")}</td>
-                          <td data-jejak-alasan="">{[a.alasan, a.berlaku ? s("audit.berlaku").replace("{tanggal}", when(a.berlaku, "baca", zonaBaris(r.institution_id))) : null,
+                          <td data-jejak-alasan="">{[a.alasan, a.berlaku ? isi(s("audit.berlaku"), { tanggal: when(a.berlaku, "baca", zonaBaris(r.institution_id)) }) : null,
                             lipat.bagianRun.has(r.id) ? (() => {
                               // §4.4.4: which run, and that its own row is on another page
                               const k = kelasRunLain(r);
-                              return k && namaNode.get(k) ? s("audit.kenaikan.bagian").replace("{kelas}", namaNode.get(k)!).replace("{tanggal}", when(r.at as string, "baca", zonaBaris(r.institution_id)))
+                              return k && namaNode.get(k) ? isi(s("audit.kenaikan.bagian"), {
+                                kelas: namaNode.get(k)!,
+                                tanggal: when(r.at as string, "baca", zonaBaris(r.institution_id)),
+                              })
                                 : s("audit.kenaikan.bagian_umum");
                             })() : null].filter(Boolean).join(" · ") || ""}
                             {r.action === "promotion.applied" ? (() => {
@@ -2380,18 +2404,18 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                               // §4.4.1: the destination with its year, in the review's own phrases
                               const keputusanKata = (h: (typeof hs)[number]) => {
                                 const tujuan = h.kelas_tujuan ? kelasDenganTahun(namaNode.get(h.kelas_tujuan) ?? TANPA_NAMA, ke) : null;
-                                if (h.keputusan === "NAIK" && tujuan) return s("audit.kenaikan.naik").replace("{kelas}", tujuan);
-                                if (h.keputusan === "TINGGAL" && tujuan) return s("audit.kenaikan.tinggal").replace("{kelas}", tujuan);
+                                if (h.keputusan === "NAIK" && tujuan) return isi(s("audit.kenaikan.naik"), { kelas: tujuan });
+                                if (h.keputusan === "TINGGAL" && tujuan) return isi(s("audit.kenaikan.tinggal"), { kelas: tujuan });
                                 // Daisy (bcecb425, B9.3): in the run's list every decision is lowercase («keluar: mengundurkan diri»,
                                 // beside «lulus» and «naik ke …»); the reason's own words begin with a capital on the review
                                 if (h.keputusan === "KELUAR" && h.alasan) { const k = s(`kenaikan.alasan.${h.alasan.toLowerCase()}` as HleEvent); return k.charAt(0).toLocaleLowerCase(locale) + k.slice(1); }
                                 return s(`kenaikan.keputusan.${h.keputusan.toLowerCase()}` as HleEvent);
                               };
                               // §4.4.2: the counts by outcome, as approved («6 murid: 4 naik, 1 tinggal kelas, 1 keluar»)
-                              const rincian = hitungKeputusan(hs).map(([k, n]) => s(`audit.kenaikan.n.${k.toLowerCase()}` as HleEvent).replace("{n}", String(n))).join(", ");
+                              const rincian = hitungKeputusan(hs).map(([k, n]) => isi(s(`audit.kenaikan.n.${k.toLowerCase()}` as HleEvent), { n: String(n) })).join(", ");
                               return (<>
                                 {hs.length ? (<details className="pin-disclosure mt-1" data-jejak-run={hs.length}>
-                                  <summary className="cursor-pointer text-ink-3">{s("audit.kenaikan.ringkas").replace("{n}", String(hs.length)).replace("{rincian}", rincian)}<Ikon nama="chevron-down" kelas="pin-chevron" /></summary>
+                                  <summary className="cursor-pointer text-ink-3">{isi(s("audit.kenaikan.ringkas"), { n: String(hs.length), rincian })}<Ikon nama="chevron-down" kelas="pin-chevron" /></summary>
                                   <ul className="mt-1 grid gap-1 text-ink-2">{hs.map((h) => (
                                     <li key={h.person_id} data-murid={h.person_id}>{namaPelaku.get(h.person_id) ?? TANPA_NAMA} · {keputusanKata(h)}</li>
                                   ))}</ul>
@@ -2401,7 +2425,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                                     record, the learner and the Kelas. A link, so the open run has an address and the page returns to it */}
                                 {runBaris && nBaris !== 0 && !bukaBaris ? (
                                   // a count that could not be read hides nothing: the run still offers its related rows, unnumbered
-                                  <p className="mt-1"><Link className="pin-tautan" href={tautanRun(jalanIni, sp, runBaris, 1)} data-jejak-run-buka-tautan="">{nBaris === null ? s("audit.kenaikan.terkait_buka") : s("audit.kenaikan.terkait").replace("{n}", String(nBaris))}</Link></p>
+                                  <p className="mt-1"><Link className="pin-tautan" href={tautanRun(jalanIni, sp, runBaris, 1)} data-jejak-run-buka-tautan="">{nBaris === null ? s("audit.kenaikan.terkait_buka") : isi(s("audit.kenaikan.terkait"), { n: String(nBaris) })}</Link></p>
                                 ) : null}
                               </>);
                             })() : null}</td>
@@ -2415,7 +2439,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                       // learner and the Kelas
                       <tr className="pin-jejak-anak-baris" data-jejak-run-baris={runBaris}>
                         <td colSpan={adaVersi ? 6 : 5}>
-                          <p className="text-ink-3" data-jejak-run-buka="">{nBaris === null ? s("audit.kenaikan.terkait_buka") : s("audit.kenaikan.terkait").replace("{n}", String(nBaris))} · <Link className="pin-tautan" href={tautanTutupRun(jalanIni, sp, runBaris)}>{s("audit.kenaikan.tutup")}</Link></p>
+                          <p className="text-ink-3" data-jejak-run-buka="">{nBaris === null ? s("audit.kenaikan.terkait_buka") : isi(s("audit.kenaikan.terkait"), { n: String(nBaris) })} · <Link className="pin-tautan" href={tautanTutupRun(jalanIni, sp, runBaris)}>{s("audit.kenaikan.tutup")}</Link></p>
                           <ul className="pin-jejak-anak mt-1 grid gap-1 text-ink-2">{anakRun!.baris.map((x) => (
                             <li key={String(x.id)} data-jejak-anak="">{[when(x.at as string, "cap", zonaBaris(r.institution_id)), kataAksiAudit(x.action as string, locale), kataTabelAudit(x.target_table as string, locale),
                               orangRun(x as never) ? namaPelaku.get(orangRun(x as never)!) ?? TANPA_NAMA : null, kelasRun(x as never) ? namaNode.get(kelasRun(x as never)!) ?? null : null].filter(Boolean).join(" · ")}</li>

@@ -12,6 +12,7 @@ import { bolehKartu, jumlahDikecualikan, type KelasKartu } from "./kelas";
 import { daftarKata } from "@/components/laporan/tata";
 import { anggotaKelasMenungguAksi } from "@/app/aktivasi/actions";
 
+import { isi, isiSambung } from "@/lib/isi";
 type Orang = { person_id: string; display_name: string; institutional_id: string; institution_id: string; boleh_kartu: boolean };
 
 /** AR-B L-142: the one card sheet on screen: the classes run, every card made on this page, the last run's failures. */
@@ -215,10 +216,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
   const terbaca = kelasBanyak.length > 0 && kelasBanyak.every((k) => k.dikecualikan !== undefined);
   const kecuali = jumlahDikecualikan(kelasBanyak);
   const bagianKecuali = ([["AKUN", "aktivasi.kelas.banyak.akun"], ["STAF", "aktivasi.kelas.banyak.staf"], ["PENDATAAN", "aktivasi.kelas.banyak.pendataan"]] as const)
-    .filter(([a]) => kecuali[a] > 0).map(([a, k]) => s(k).replace("{n}", String(kecuali[a])));
-  const isi = (k: HleEvent, n: Record<string, number>) =>
-    Object.entries(n).reduce((t0, [a, v]) => t0.replaceAll(`{${a}}`, String(v)), s(k));
-
+    .filter(([a]) => kecuali[a] > 0).map(([a, k]) => isi(s(k), { n: String(kecuali[a]) }));
   const kelasDipilih = kelas.find((x) => x.id === pilihKelas);
   return (
     <>
@@ -268,11 +266,11 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
                 ))}
               </ul>
               <p className="pin-meta" aria-live="polite" data-akt-banyak-jumlah="">
-                {isi("aktivasi.kelas.banyak.terpilih", { murid: muridBanyak, kelas: kelasBanyak.length })}
+                {isi(s("aktivasi.kelas.banyak.terpilih"), { murid: muridBanyak, kelas: kelasBanyak.length })}
               </p>
               {terbaca && bagianKecuali.length > 0 ? (
                 <p className="pin-meta" aria-live="polite" data-akt-banyak-kecuali="">
-                  {s("aktivasi.kelas.banyak.tidak_termasuk").replace("{daftar}", daftarKata(bagianKecuali, locale))}
+                  {isi(s("aktivasi.kelas.banyak.tidak_termasuk"), { daftar: daftarKata(bagianKecuali, locale) })}
                 </p>
               ) : null}
               <p className="pin-meta">{s("aktivasi.kelas.banyak.dikecualikan")}</p>
@@ -282,7 +280,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
                   onClick={() => void kartuKelas(kelasBanyak, "banyak")}>
                   {kemajuan && sibuk === "banyak"
                     ? `${s("aktivasi.kelas.membuat")} ${kemajuan.selesai}/${kemajuan.total}`
-                    : isi("aktivasi.kelas.banyak.tombol", { murid: muridBanyak })}
+                    : isi(s("aktivasi.kelas.banyak.tombol"), { murid: muridBanyak })}
                 </button>
               </div>
             </fieldset>
@@ -310,10 +308,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
                   // AR-B L-155 (Daisy's ARB-KATA): a staff person says why they wait; the name is text, never markup
                   <p data-staf={staf.keadaan}>
                     {/* Daisy (10:30Z): the name bold, as in the other rows */}
-                    {(() => {
-                      const [sebelum, sesudah = ""] = s(staf.keadaan === "BERAKHIR" ? "aktivasi.staf.peran_berakhir" : "aktivasi.staf.tanpa_peran").split("{nama}");
-                      return <>{sebelum}<strong>{o.display_name}</strong>{sesudah.replace("{tanggal}", staf.tanggal)}</>;
-                    })()}
+                    {isiSambung(isi(s(staf.keadaan === "BERAKHIR" ? "aktivasi.staf.peran_berakhir" : "aktivasi.staf.tanpa_peran"), { tanggal: staf.tanggal }), { nama: <strong>{o.display_name}</strong> })}
                     {" · "}<span className="pin-num">{o.institutional_id}</span>
                   </p>
                 ) : (

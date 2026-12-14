@@ -96,7 +96,7 @@ export function salahTolakLulus(m: ModKontrak, src: SumberTolak): string[] {
   if (!/kode=\{kodePengerjaanDari\(sp\.kode\)\}[^>]*tindakan=\{sp\.tindakan/.test(kode(src.halamanSiapa))) out.push("the class page does not hand the panel the code and the act");
   if (!/\(kode && tindakan === untuk \? <BarisHasil nada="gagal">\{pesan\(kode\)\}/.test(panel) || !/\{galat\("minta"\)\}/.test(panel)) out.push("the «minta» form does not say the refusal");
   if (!/\{kode && !\(ada as string\[\]\)\.includes\(tindakan \?\? ""\) \? <BarisHasil nada="gagal">\{pesan\(kode\)\}/.test(panel)) out.push("the panel says nothing once «minta» is no longer offered (the page re-drawn after a pass)");
-  if (!/: s\(kunciKodePengerjaan\(k\)\)/.test(panel)) out.push("the panel does not say the code through kunciKodePengerjaan");
+  if (!/: isi\(s\(kunciKodePengerjaan\(k\)\), \{ kelas: kelasNama \?\? "" \}\)/.test(panel)) out.push("the panel does not say the code through kunciKodePengerjaan");
   // «Setujui» / «Tolak»: the decision's refusal goes to the queue as k_kode, which the queue reads back
   if (!/const kode = kodePengerjaanDariGalat\(error\)/.test(aksiPutus) || !/k_kode: kode, untuk: id/.test(aksiPutus)) out.push("putuskanKesempatanAksi does not carry the refusal's code to the queue (k_kode)");
   if (!/kodePengerjaanDari\(kodeMentah\)/.test(antrean)) out.push("the queue does not read the code back");

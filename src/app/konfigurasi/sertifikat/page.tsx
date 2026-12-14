@@ -24,6 +24,7 @@ import KonfirmasiBahaya from "@/components/KonfirmasiBahaya";
 import { putuskanTinjauanAksi } from "@/app/studio/soal-actions";
 import { kodeKoreksiDariGalat, kunciKodeKoreksi, KODE_KOREKSI, type KodeKoreksi } from "@/lib/soal-kontrak";
 import { isSystemAdmin } from "@/lib/auth";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/konfigurasi/sertifikat");
 export const dynamic = "force-dynamic";
@@ -120,7 +121,7 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
     ? await supabase.rpc("sertifikat_sekolah", { p_sekolah: lingkup, p_cari: null, p_hal: 1, p_id: diputuskanId })
     : { data: null };
   const diputuskan = ((Array.isArray(diputuskanData) ? diputuskanData : []) as Sertifikat[]).find((c) => c.id === diputuskanId) ?? null;
-  const namai = (k: HleEvent) => diputuskan ? s(k).replace("{nomor}", diputuskan.certificate_number).replace("{nama}", diputuskan.holder_name) : null;
+  const namai = (k: HleEvent) => diputuskan ? isi(s(k), { nomor: diputuskan.certificate_number, nama: diputuskan.holder_name }) : null;
   const hasilTinjau = sp.tinjau === "dikonfirmasi" ? namai("config.tinjau_sertifikat.ok_konfirmasi")
     : sp.tinjau === "dicabut" ? namai("config.tinjau_sertifikat.ok_cabut")
     : sp.tinjau === "gagal" ? s(kunciKodeKoreksi(kodeTinjau)) + (sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${s("galat.rujukan")}: ${sp.ref}.` : "")
@@ -141,10 +142,10 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
     ? <BarisHasil nada={sp.hasil === "ok" ? "ok" : "gagal"}>
         {gantiKini && sp.kode !== "CONTEXT_OTHER_PLACE"
           ? (sp.hasil === "ok"
-              ? s("sertifikat.ganti.ok").replace("{nomor}", ganti?.pengganti?.nomor ?? "")
+              ? isi(s("sertifikat.ganti.ok"), { nomor: ganti?.pengganti?.nomor ?? "" })
               : s(`sertifikat.ganti.gagal.${kodeGanti.toLowerCase()}` as HleEvent))
           : sp.hasil === "ok"
-          ? s("sertifikat.cabut.ok").replace("{nomor}", dipilih.certificate_number)
+          ? isi(s("sertifikat.cabut.ok"), { nomor: dipilih.certificate_number })
           // E-K4 / L3: a revocation of another school's certificate, refused in this context, says so (not «service down»)
           : sp.kode === "CONTEXT_OTHER_PLACE"
             ? kalimatHasil(sp, (k) => s(k), { ok: "config.result.ok", gagal: "config.result.failed" })
@@ -166,16 +167,21 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
         {hasilTinjau && ditinjau.length === 0 ? <BarisHasil nada={sp.tinjau === "gagal" ? "gagal" : "ok"}>{hasilTinjau}</BarisHasil> : null}
         {ditinjau.length > 0 ? (
           <section className="pin-sec pin-sertifikat-ditinjau" id="ditinjau" aria-labelledby="pin-ditinjau-judul" data-sertifikat-ditinjau={ditinjau.length}>
-            <h2 id="pin-ditinjau-judul">{s("config.tinjau_sertifikat.judul").replace("{n}", format.number(ditinjau.length, locale))}</h2>
+            <h2 id="pin-ditinjau-judul">{isi(s("config.tinjau_sertifikat.judul"), { n: format.number(ditinjau.length, locale) })}</h2>
             <p className="pin-sub">{s("config.tinjau_sertifikat.arti")}</p>
             {hasilTinjau ? <BarisHasil nada={sp.tinjau === "gagal" ? "gagal" : "ok"}>{hasilTinjau}</BarisHasil> : null}
             <ul className="pin-daftar">
               {ditinjau.map((r) => (
                 <li key={r.tinjauan} className="pin-panel" data-tinjauan={r.tinjauan}>
                   <p className="pin-judul-baris">
-                    {s("config.tinjau_sertifikat.baris").replace("{nama}", r.nama).replace("{paket}", r.paket ?? "—")
-                      .replace("{asli}", pct(r.sebelum)).replace("{baru}", pct(r.sesudah)).replace("{t}", pct(r.target))
-                      .replace("{tanggal}", tanggal(r.dibuka_pada, "baca", locale, zonaTinjau))}
+                    {isi(s("config.tinjau_sertifikat.baris"), {
+                      nama: r.nama,
+                      paket: r.paket ?? "—",
+                      asli: pct(r.sebelum),
+                      baru: pct(r.sesudah),
+                      t: pct(r.target),
+                      tanggal: tanggal(r.dibuka_pada, "baca", locale, zonaTinjau),
+                    })}
                   </p>
                   <p className="pin-meta pin-num">{r.nomor}</p>
                   <form action={putuskanTinjauanAksi} className="pin-formulir" id={`tinjau-${r.tinjauan}`}>
@@ -195,7 +201,7 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
                         {s("config.tinjau_sertifikat.konfirmasi")}<span className="pin-sr"> · {r.nomor}</span>
                       </TombolKirim>
                       <KonfirmasiBahaya id={`cabut-${r.tinjauan}`} tombol={s("config.tinjau_sertifikat.cabut")}
-                        tanya={s("config.tinjau_sertifikat.cabut.tanya").replace("{nomor}", r.nomor)}
+                        tanya={isi(s("config.tinjau_sertifikat.cabut.tanya"), { nomor: r.nomor })}
                         ya={s("config.tinjau_sertifikat.cabut")} batal={s("sertifikat.cabut.batal")} sibuk={s("tombol.memproses")}
                         nama="keputusan" nilai="REVOKED" />
                     </div>
@@ -226,14 +232,14 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
                 <span className={dipersoalkan.has(c.id) && c.status === "ISSUED" ? "pin-pill pin-neutral" : nada(c.status)}>
                   {dipersoalkan.has(c.id) && c.status === "ISSUED" ? s("verifikasi.status.DITINJAU") : keadaan(c.status)}
                 </span>
-                {dikonfirmasi.has(c.id) ? <span className="pin-meta" data-dikonfirmasi-ulang=""> {s("config.tinjau_sertifikat.dikonfirmasi").replace("{alasan}", dikonfirmasi.get(c.id)!)}</span> : null}
+                {dikonfirmasi.has(c.id) ? <span className="pin-meta" data-dikonfirmasi-ulang=""> {isi(s("config.tinjau_sertifikat.dikonfirmasi"), { alasan: dikonfirmasi.get(c.id)! })}</span> : null}
               </span>
             );
             const tindakan = c.status === "ISSUED"
               ? <Link key="a" className="pin-tautan" href={tautanPilih(c.id)} data-cabut-sertifikat={c.id}>{s("sertifikat.kelola.cabut")}</Link>
               : <span key="a" className="pin-meta">—</span>;
-            const label = (k: HleEvent, isi: React.ReactNode, kunci: string) => (
-              <p key={kunci} className="pin-koleksi-tumpuk-baris"><span className="pin-koleksi-tumpuk-label">{s(k)}</span> {isi}</p>
+            const label = (k: HleEvent, bagian: React.ReactNode, kunci: string) => (
+              <p key={kunci} className="pin-koleksi-tumpuk-baris"><span className="pin-koleksi-tumpuk-label">{s(k)}</span> {bagian}</p>
             );
             return {
             kunci: c.id,
@@ -273,7 +279,7 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
         {dipilih ? (
           <section className="pin-sec" id="cabut" aria-labelledby="pin-cabut-judul" data-sertifikat={dipilih.id}>
             {/* AR-A (L-108; Daisy §5): the panel is the certificate's; «Cabut sertifikat» and «Terbitkan ulang» are its sections */}
-            <h2 id="pin-cabut-judul">{s("sertifikat.panel.judul").replace("{nomor}", dipilih.certificate_number)}</h2>
+            <h2 id="pin-cabut-judul">{isi(s("sertifikat.panel.judul"), { nomor: dipilih.certificate_number })}</h2>
             <dl className="pin-facts">
               <div><dt>{s("sertifikat.kelola.kolom.pemegang")}</dt><dd>{dipilih.holder_name}</dd></div>
               <div><dt>{s("sertifikat.kelola.kolom.kursus")}</dt><dd>{dipilih.course_title || "—"}</dd></div>
@@ -290,11 +296,13 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
               </>
             ) : digantikan && ganti?.pengganti ? (
               <p className="pin-meta" data-digantikan-oleh={ganti.pengganti.id}>
-                {s("sertifikat.ganti.digantikan_oleh").replace("{nomor}", ganti.pengganti.nomor)}
+                {isi(s("sertifikat.ganti.digantikan_oleh"), { nomor: ganti.pengganti.nomor })}
               </p>
             ) : dipilih.status === "REVOKED" ? (
               <p className="pin-meta" data-sudah-dicabut="">
-                {s("sertifikat.cabut.dicabut_pada").replace("{tanggal}", dipilih.revoked_at ? tanggal(dipilih.revoked_at, "cap", locale, zonaDari(dipilih.institution_id)) : "—")}
+                {isi(s("sertifikat.cabut.dicabut_pada"), {
+                  tanggal: dipilih.revoked_at ? tanggal(dipilih.revoked_at, "cap", locale, zonaDari(dipilih.institution_id)) : "—",
+                })}
                 {" "}{s("sertifikat.cabut.alasan_tercatat")} {dipilih.revoked_reason ?? "—"}
               </p>
             ) : (

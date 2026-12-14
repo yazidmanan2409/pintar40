@@ -12,6 +12,7 @@ import type { DampakKoreksi, MasalahSoal, PerubahanSoal } from "@/lib/soal-kontr
 import { LABEL_PILIHAN, bidangMasalah, kalimatDampak, kalimatMasalah, kataPerubahan } from "@/lib/soal-layar";
 import { ajukanKoreksiAksi, hapusSoalAksi, simpanSoalAksi, tambahSoalAksi } from "@/app/studio/soal-actions";
 
+import { isi } from "@/lib/isi";
 /**
  * C1w on the screens: one question of «Soal dalam paket ini» at work (Daisy, TINJAUAN-A1-C1W Q5 and Q6).
  *
@@ -46,8 +47,6 @@ export type KoreksiTerakhir = {
 };
 
 type S = (k: HleEvent) => string;
-const isi = (teks: string, v: Record<string, string>) => Object.entries(v).reduce((x, [a, b]) => x.split(`{${a}}`).join(b), teks);
-
 // ───────────────────────────────────────────────────────────── the form (edit and add)
 
 export function FormSoal({
@@ -370,7 +369,7 @@ export function PerbaikiKunci({
 export function PenjelasanHilang({ s, daftar }: { s: S; daftar: NonNullable<DampakKoreksi["penjelasan_hilang"]> }) {
   return (
     <ul className="pin-ket" data-penjelasan-hilang={daftar.length}>
-      {daftar.map((o) => <li key={o.label}>{s("studio.kunci.dampak.penjelasan_hilang").replace("{x}", o.label)}</li>)}
+      {daftar.map((o) => <li key={o.label}>{isi(s("studio.kunci.dampak.penjelasan_hilang"), { x: o.label })}</li>)}
     </ul>
   );
 }

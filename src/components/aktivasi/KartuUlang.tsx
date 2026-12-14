@@ -9,6 +9,7 @@ import LembarKartu, { type KartuCetak } from "./LembarKartu";
 import { useCariDiAlamat } from "./cari-pemegang";
 import { kataAman } from "@/lib/pemegang-kartu";
 
+import { isi } from "@/lib/isi";
 export type PemegangKartu = { person_id: string; display_name: string; institutional_id: string; card_last4: string; terkunci?: boolean };
 
 /**
@@ -108,7 +109,7 @@ export default function KartuUlang({ locale, pemegang, ada, dicari }: { locale: 
                     // the button, naming no reason, so no card is drawn and no PIN that cannot work is shown or printed. The
                     // database decides at the press regardless
                     <span className="pin-meta" data-kartu-terkunci="ya">
-                      {s("aktivasi.kartu_ulang.tidak_dapat_dipakai").split("{nama}").join(p.display_name)}
+                      {isi(s("aktivasi.kartu_ulang.tidak_dapat_dipakai"), { nama: p.display_name })}
                     </span>
                   ) : dipilih ? (
                     <span>

@@ -1,5 +1,6 @@
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import { JudulBagian } from "@/components/laporan/tata";
+import { isi } from "@/lib/isi";
 
 /**
  * KESETIAAN #18 (owner GO, 7 Nov): EVIDENCE READINESS PER SUBJECT, as the Dekan's school report draws it. Per subject,
@@ -21,11 +22,15 @@ export default function KesiapanMapel({ mapel, locale, huruf }: { mapel: readonl
       <ul className="pin-lk-daftar" data-lk-kesiapan-mapel="">
         {mapel.map((m) => (
           <li key={m.mapel}>
-            <span>{s("laporan.sekolah.mapel_cukup").replace("{mapel}", m.mapel).replace("{n}", format.number(m.cukup, locale)).replace("{m}", format.number(m.semua, locale))}</span>
+            <span>{isi(s("laporan.sekolah.mapel_cukup"), { mapel: m.mapel, n: format.number(m.cukup, locale), m: format.number(m.semua, locale) })}</span>
             {m.belum.length > 0 ? (
               <small>{m.belum.map((r) => r.ada === 0
-                ? s("laporan.sekolah.mapel_belum_ada").replace("{kelas}", r.kelas)
-                : s("laporan.sekolah.mapel_belum_cukup").replace("{kelas}", r.kelas).replace("{ada}", format.number(r.ada, locale)).replace("{perlu}", format.number(r.perlu, locale))).join("; ")}</small>
+                ? isi(s("laporan.sekolah.mapel_belum_ada"), { kelas: r.kelas })
+                : isi(s("laporan.sekolah.mapel_belum_cukup"), {
+                  kelas: r.kelas,
+                  ada: format.number(r.ada, locale),
+                  perlu: format.number(r.perlu, locale),
+                })).join("; ")}</small>
             ) : null}
           </li>
         ))}

@@ -57,9 +57,12 @@ const PANGGIL = [
   { id: "T01", apa: "5D's results read from the table, other people's", f: (c, aku) => c.from("assessment_results").select("id").in("session_id", SES5D).neq("person_id", aku), boleh: ["kadep"],
     ada: () => n(`select count(*) from public.assessment_results where session_id in (${LAIN5D})`) > 0 },
   { id: "T02", apa: "certificates read from the table", f: (c) => c.from("certificates").select("id, person_id"), boleh: ["*"], milik: true },
-  { id: "T03", apa: "5D's answers read from the table, other people's", f: (c, aku) => c.from("responses").select("id").in("session_id", SES5D_LAIN(aku)), boleh: ["kadep"],
+  // RESTATED FOR P1 (migration 20270202100000; owner direction of 14 Dec): nobody but the sitting's own learner reads another person's answers
+  // or questions shown BY THE TABLE any more, the head of department included (their exceptional path is jawaban_untuk_pemeriksaan: a stated
+  // case, a stated reason and an audit record). The `ada` guard still proves the rows exist, so «empty» is not a pass on an empty world.
+  { id: "T03", apa: "5D's answers read from the table, other people's", f: (c, aku) => c.from("responses").select("id").in("session_id", SES5D_LAIN(aku)), boleh: [],
     ada: () => n(`select count(*) from public.responses where session_id in (${LAIN5D})`) > 0 },
-  { id: "T04", apa: "5D's questions as shown, other people's", f: (c, aku) => c.from("presented_items").select("id").in("session_id", SES5D_LAIN(aku)), boleh: ["kadep"],
+  { id: "T04", apa: "5D's questions as shown, other people's", f: (c, aku) => c.from("presented_items").select("id").in("session_id", SES5D_LAIN(aku)), boleh: [],
     ada: () => n(`select count(*) from public.presented_items where session_id in (${LAIN5D})`) > 0 },
   { id: "T05", apa: "5D's integrity observations", f: (c, aku) => c.from("integrity_signals").select("id").in("session_id", SES5D_LAIN(aku)), boleh: ["kadep", "admin"],
     ada: () => n(`select count(*) from public.integrity_signals where session_id in (${LAIN5D})`) > 0 },

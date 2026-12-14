@@ -82,6 +82,11 @@ import { arbJagaTests } from "./arb-jaga.test";
 import { arbL155LayarTests } from "./arb-l155-layar.test";
 import { arbL127LayarTests } from "./arb-l127-layar.test";
 import { arbL151Tests } from "./arb-l151.test";
+import { w1IsiTests } from "./w1-isi.test";
+import { arcIsiTests } from "./arc-isi.test";
+import { arcLokalTests } from "./arc-lokal.test";
+import { w1RenderTests } from "./w1-render.test";
+import { w1GalatKontrakTests } from "./w1-galat-kontrak.test";
 import { arbL151LayarTests } from "./arb-l151-layar.test";
 import { arbL142Tests } from "./arb-l142.test";
 import { arbL142LayarTests } from "./arb-l142-layar.test";
@@ -227,6 +232,7 @@ import { e7DbTests } from "./e7-db.test";
 import { e7AppTests } from "./e7-app.test";
 import { e7bDbTests } from "./e7b-db.test";
 import { e7bAppTests } from "./e7b-app.test";
+import { p1DbTests } from "./p1-db.test";
 import { a1Tests } from "./a1.test";
 import { a1LayarTests } from "./a1-layar.test";
 import { c1wTests } from "./c1w.test";
@@ -2303,6 +2309,11 @@ export const staticTests: SelfTest[] = [
   ...arbL155LayarTests,
   ...arbL127LayarTests,
   ...arbL151Tests,
+  ...w1IsiTests,
+  ...arcIsiTests,
+  ...arcLokalTests,
+  ...w1RenderTests,
+  ...w1GalatKontrakTests,
   ...arbL151LayarTests,
   ...arbL142Tests,
   ...arbL142LayarTests,
@@ -2454,6 +2465,7 @@ export const staticTests: SelfTest[] = [
   ...e7AppTests,
   ...e7bDbTests,
   ...e7bAppTests,
+  ...p1DbTests,
   ...b0LayarTests.filter((x) => x.id === "B0-K02"),
   ...a1Tests,
   ...a1LayarTests.filter((x) => ["A1-K02", "A1-S08", "A1-S09"].includes(x.id)),

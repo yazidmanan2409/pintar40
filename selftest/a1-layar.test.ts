@@ -596,7 +596,7 @@ rollback;
       // A1-R1: the open player asks every 45 seconds and on every send; added time is a status line that takes no focus
       c.expect(/window\.setInterval\(\(\) => \{ void periksaKeadaan\(\); \}, 45_000\)/.test(ip) && /if \(o !== "offline"\) void periksaKeadaan\(\);/.test(ip),
         "the open player does not ask how its sitting stands every 45 seconds and on every send");
-      c.expect(/role="status" data-waktu-ditambah=\{tambahan\}>\{kata\("sync\.waktu_ditambah"\)/.test(ip), "added time is not said in a status line");
+      c.expect(/role="status" data-waktu-ditambah=\{tambahan\}>\{isi\(kata\("sync\.waktu_ditambah"\)/.test(ip), "added time is not said in a status line");
       c.expect(/rpc\("pengerjaan_saya", \{ p_session: sessionId \}\)/.test(baca(repoRoot, "src/app/belajar/actions.ts")), "the player's check does not ask pengerjaan_saya");
       // a chapter's card: held, resumed, not counted, at its deadline, one more attempt; nothing for a waiting or declined request
       const cat = (st: string | null, x: Partial<PengerjaanSaya> | null, izin = false) => catatanDari("POST_TEST", st, x ? k(x) : null, izin, Date.parse("2026-11-12T02:48:00Z"))?.jenis ?? null;

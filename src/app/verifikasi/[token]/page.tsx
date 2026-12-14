@@ -6,6 +6,7 @@ import CangkangPengalaman from "@/components/CangkangPengalaman";
 import KakiPintar from "@/components/KakiPintar";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { tanggal } from "@/lib/tanggal";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/verifikasi/[token]");
 
@@ -115,7 +116,7 @@ export default async function VerifikasiPage({
           <section className={`pin-status ${status.tone}`}>
             <p className="pin-eyebrow">{s("verifikasi.status")}</p>
             <p className="pin-big">{s(status.word)}</p>
-            <p>{s(status.meaning).replace("{sekolah}", row?.institution ?? "—")}</p>
+            <p>{isi(s(status.meaning), { sekolah: row?.institution ?? "—" })}</p>
           </section>
         ) : (
           <section className="pin-status pin-neutral">

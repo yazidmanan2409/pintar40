@@ -429,11 +429,3 @@ export function kunciMasalah(teks: string): string {
  */
 export const PERAN_PENDATAAN = ["STUDENT"] as const;
 
-/**
- * AR-B L-151, Sharon C151-2: A NAME IS SHOWN EXACTLY AS STORED. Every «{kunci}» in a sentence is filled in one pass,
- * through a function replacer: a string replacement would expand «$&», «$`», «$'» or «$$» inside the name, and a
- * chained one would fill a «{tanggal}» the name itself holds. An unknown placeholder stays as written.
- */
-export function isiKalimat(teks: string, isi: Record<string, string>): string {
-  return teks.replace(/\{([a-z_]+)\}/g, (semua, kunci: string) => (Object.prototype.hasOwnProperty.call(isi, kunci) ? isi[kunci] : semua));
-}

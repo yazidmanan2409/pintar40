@@ -5,6 +5,7 @@ import BarisHasil from "@/components/BarisHasil";
 import Kosong from "@/components/Kosong";
 import { aktifkanKembaliAksi, bukaKembaliAksi, tangguhkanAkunAksi } from "@/app/konfigurasi/keamanan/actions";
 import { KATEGORI_TANGGUH, type KodeAkun } from "@/lib/akun-kontrak";
+import { isi, tanpaCelah, tanpaCentang } from "@/lib/isi";
 
 export type KeadaanAkun = {
   person_id: string; nama: string | null; pintar_id: string | null; anonim: boolean;
@@ -31,10 +32,11 @@ export default function AkunPlatform({ locale, pid, pidKetik, pidSalah = false, 
   // because restoring a suspension and reopening a closure are different acts
   const galat = () => {
     if (kode === "ACCOUNT_ALREADY_SUSPENDED" && akun?.tangguh) {
-      return s(akun.tangguh.kategori === "CLOSED_AT_REQUEST" ? "akun.tinggal.galat.account_already_closed" : "akun.tinggal.galat.account_already_suspended")
-        .replace("{tanggal}", tanggal(akun.tangguh.sejak, "baca", locale));
+      return isi(s(akun.tangguh.kategori === "CLOSED_AT_REQUEST" ? "akun.tinggal.galat.account_already_closed" : "akun.tinggal.galat.account_already_suspended"), {
+        tanggal: tanggal(akun.tangguh.sejak, "baca", locale),
+      });
     }
-    return s(`akun.tinggal.galat.${(kode ?? "ACCOUNT_FAILED").toLowerCase()}` as HleEvent).replace(" sejak {tanggal}", "");
+    return tanpaCelah(s(`akun.tinggal.galat.${(kode ?? "ACCOUNT_FAILED").toLowerCase()}` as HleEvent), "tanggal", " sejak ");
   };
   return (
     <section className="pin-sec" id="akun-platform" aria-labelledby="pin-akun-platform">
@@ -46,11 +48,11 @@ export default function AkunPlatform({ locale, pid, pidKetik, pidSalah = false, 
         <BarisHasil nada="ok">
           <span data-kredensial-baru={akun.kartu ? "murid" : "staf"}>
             {/* Daisy's «✓ » is the result line's own tick (BarisHasil draws it) */}
-            {s(akun.kartu ? "akun.dibuka.kredensial_murid" : "akun.dibuka.kredensial_staf").replace(/^✓\s*/, "").split("{nama}").join(akun.nama ?? "—")}
+            {isi(tanpaCentang(s(akun.kartu ? "akun.dibuka.kredensial_murid" : "akun.dibuka.kredensial_staf")), { nama: akun.nama ?? "—" })}
           </span>
           {akun.kartu ? (
             <>{" "}<a className="pin-tautan" href={`/aktivasi?cari_kartu=${encodeURIComponent(akun.nama ?? "")}#pin-akt-ulang`}>
-              {s("akun.dibuka.kredensial_murid_tautan").split("{nama}").join(akun.nama ?? "—")}
+              {isi(s("akun.dibuka.kredensial_murid_tautan"), { nama: akun.nama ?? "—" })}
             </a></>
           ) : null}
         </BarisHasil>

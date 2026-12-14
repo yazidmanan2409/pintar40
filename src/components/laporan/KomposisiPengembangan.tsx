@@ -1,6 +1,7 @@
 import { format, t, type HleEvent, type Locale } from "@/lib/hle";
 import { daftarKata, JudulBagian } from "@/components/laporan/tata";
 import type { CatatanPengembangan, KeadaanUji, PaketPeserta, PesertaCatatan } from "@/lib/pengembangan-kontrak";
+import { isi } from "@/lib/isi";
 
 /**
  * CONTOH LAPORAN 6-fasilitator (Daisy, «DESIGN DIRECTION APPROVED», 7 Nov; owner D-195(3)): EVERY PARTICIPANT'S STEPS,
@@ -19,9 +20,9 @@ const urutNama = (a: { nama: string }, b: { nama: string }) => a.nama.localeComp
 export type BarisPaket = { orang: PesertaCatatan; paket: PaketPeserta };
 
 /** The record as one group per package (by its title), its participants alphabetical; who has none listed apart. */
-export function susunCatatan(isi: CatatanPengembangan): { paket: Array<{ judul: string; baris: BarisPaket[] }>; tanpaPaket: PesertaCatatan[] } {
+export function susunCatatan(catatan: CatatanPengembangan): { paket: Array<{ judul: string; baris: BarisPaket[] }>; tanpaPaket: PesertaCatatan[] } {
   const peta = new Map<string, BarisPaket[]>();
-  for (const orang of [...isi.peserta].sort(urutNama)) {
+  for (const orang of [...catatan.peserta].sort(urutNama)) {
     for (const paket of orang.paket) {
       const kunci = paket.judul;
       peta.set(kunci, [...(peta.get(kunci) ?? []), { orang, paket }]);
@@ -29,14 +30,14 @@ export function susunCatatan(isi: CatatanPengembangan): { paket: Array<{ judul: 
   }
   return {
     paket: [...peta.entries()].sort(([a], [b]) => a.localeCompare(b, "id")).map(([judul, baris]) => ({ judul, baris })),
-    tanpaPaket: isi.peserta.filter((o) => o.paket.length === 0).sort(urutNama),
+    tanpaPaket: catatan.peserta.filter((o) => o.paket.length === 0).sort(urutNama),
   };
 }
 
-export default function KomposisiPengembangan({ isi, locale }: { isi: CatatanPengembangan; locale: Locale }) {
+export default function KomposisiPengembangan({ isi: catatan, locale }: { isi: CatatanPengembangan; locale: Locale }) {
   const s = (k: string) => t(k as HleEvent, "staff", { locale });
-  const { paket, tanpaPaket } = susunCatatan(isi);
-  const penuh = isi.kolom === "FULL";
+  const { paket, tanpaPaket } = susunCatatan(catatan);
+  const penuh = catatan.kolom === "FULL";
   // X5-3/4 (Daisy's patch d86f61b3): a filled dot when done, a short dash when not yet, the words of a step not yet done
   // quieter; the mark and its first word never part, and a count («5 dari 5», `utuh`) is one value that never wraps
   const tanda = (selesai: boolean, teks: string, utuh = false) => {
@@ -49,7 +50,7 @@ export default function KomposisiPengembangan({ isi, locale }: { isi: CatatanPen
     );
   };
   const uji = (k: KeadaanUji) => tanda(k === "SELESAI", s(`pengembangan.status.${k}`));
-  const belumMulai = [...new Set(isi.peserta.filter((o) => o.paket.length > 0 && o.paket.every((p) => !p.mulai)).map((o) => o.nama))];
+  const belumMulai = [...new Set(catatan.peserta.filter((o) => o.paket.length > 0 && o.paket.every((p) => !p.mulai)).map((o) => o.nama))];
 
   return (
     <div className="pin-lk">
@@ -57,7 +58,7 @@ export default function KomposisiPengembangan({ isi, locale }: { isi: CatatanPen
         <JudulBagian huruf={"A"} judul={s("pengembangan.langkah")} id="pd-a" persona={"staff"} locale={locale} />
         <div className="pin-lk-inti">
         {belumMulai.length > 0 ? (
-          <p className="pin-lk-kalimat" data-lk-kalimat="">{s("pengembangan.belum_mulai").replace("{daftar}", daftarKata(belumMulai, locale))}</p>
+          <p className="pin-lk-kalimat" data-lk-kalimat="">{isi(s("pengembangan.belum_mulai"), { daftar: daftarKata(belumMulai, locale) })}</p>
         ) : null}
         <p className="pin-lk-arti">{s(penuh ? "pengembangan.urutan_hasil" : "pengembangan.urutan")}</p>
         {paket.map(({ judul, baris }) => (
@@ -88,7 +89,10 @@ export default function KomposisiPengembangan({ isi, locale }: { isi: CatatanPen
                     {penuh ? (
                       <td>{p.pelajaran
                         ? tanda(p.pelajaran.jumlah > 0 && p.pelajaran.selesai >= p.pelajaran.jumlah,
-                          s("pengembangan.pelajaran_dari").replace("{n}", format.number(p.pelajaran.selesai, locale)).replace("{m}", format.number(p.pelajaran.jumlah, locale)), true)
+                          isi(s("pengembangan.pelajaran_dari"), {
+                            n: format.number(p.pelajaran.selesai, locale),
+                            m: format.number(p.pelajaran.jumlah, locale),
+                          }), true)
                         : <span className="pin-lk-sel-kosong">—</span>}</td>
                     ) : null}
                     <td>{uji(p.penguasaan)}</td>
@@ -107,7 +111,7 @@ export default function KomposisiPengembangan({ isi, locale }: { isi: CatatanPen
           </div>
         ))}
         {tanpaPaket.length > 0 ? (
-          <p className="pin-lk-arti" data-pd-tanpa-paket="">{s("pengembangan.tanpa_paket").replace("{daftar}", tanpaPaket.map((o) => o.nama).join(", "))}</p>
+          <p className="pin-lk-arti" data-pd-tanpa-paket="">{isi(s("pengembangan.tanpa_paket"), { daftar: tanpaPaket.map((o) => o.nama).join(", ") })}</p>
         ) : null}
         <p className="pin-lk-arti">{s("pengembangan.tanda")}</p>
         </div>

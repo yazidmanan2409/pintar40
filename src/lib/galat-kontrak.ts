@@ -1,5 +1,6 @@
 import type { HleEvent } from "@/lib/hle";
 import { istilah } from "@/lib/istilah-menunggu";
+import { adaCelah, isi } from "@/lib/isi";
 import { KODE_PERAN, type KodePeran } from "@/lib/peran-kontrak";
 import { KODE_TERBITAN_DB, kunciKodeTerbitan, type KodeTerbitan } from "@/lib/terbitan-kontrak";
 import {
@@ -560,7 +561,7 @@ export function kalimatHasil(
   if (h.kode && menunggu !== null) {
     const kalimat = menunggu ?? s(kunciKode(h.kode));
     // A2a: a sentence that places its count ({n}) says it there; any other still ends with it
-    bagian.push(h.n !== null && kalimat.includes("{n}") ? kalimat.replace("{n}", String(h.n)) : kalimat + (h.n !== null ? ` ${h.n}.` : ""));
+    bagian.push(h.n !== null && adaCelah(kalimat, "n") ? isi(kalimat, { n: h.n }) : kalimat + (h.n !== null ? ` ${h.n}.` : ""));
   }
   for (const m of h.masalah) {
     bagian.push(s(kunciMasalahPaket(m.code)) + (m.sheet ? ` (${m.sheet}${m.row ? ` ${m.row}` : ""})` : ""));

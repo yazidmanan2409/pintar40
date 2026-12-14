@@ -3,6 +3,7 @@
 import { useId, useState, type ChangeEvent } from "react";
 import { t, type Locale, type Persona } from "@/lib/hle";
 import Ikon from "@/components/Ikon";
+import { isi } from "@/lib/isi";
 
 /**
  * W3.3 · FileField (Batch 2; Daisy, components/FileField; closes RV-5 «Choose File / No file chosen»).
@@ -58,7 +59,7 @@ export default function BidangBerkas({
       </span>
       <p className="pin-berkas-nama" id={`${id}-nama`} aria-live="polite">
         <Ikon nama="file" />
-        <span>{nama.length === 0 ? s("berkas.belum") : nama.length === 1 ? nama[0] : s("berkas.banyak").replace("{n}", String(nama.length)).replace("{nama}", nama.join(", "))}</span>
+        <span>{nama.length === 0 ? s("berkas.belum") : nama.length === 1 ? nama[0] : isi(s("berkas.banyak"), { n: String(nama.length), nama: nama.join(", ") })}</span>
       </p>
       {batas ? <p className="pin-hint" id={`${id}-batas`}>{batas}</p> : null}
       {galat ? <p className="pin-berkas-galat" id={`${id}-galat`}>{galat}</p> : null}

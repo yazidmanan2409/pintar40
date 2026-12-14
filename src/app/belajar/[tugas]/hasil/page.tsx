@@ -18,6 +18,7 @@ import HasilTanpaPutusan from "@/components/siklus/HasilTanpaPutusan";
 import { keadaanSertifikat } from "@/lib/sertifikat-kontrak";
 import { kesempatanSaya, pengerjaanSaya, ulangDalamBatas } from "@/lib/pengerjaan";
 import { kalimatDiakhiriGuru } from "@/lib/pengerjaan-kontrak";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/belajar/[tugas]/hasil");
 
@@ -168,7 +169,10 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
         {ulangBerjalan ? (
           <div className="pin-banner pin-attention" role="status" data-ulang-berjalan="">
             <Ikon nama="info" />
-            <p>{s("hasil.ulang_berjalan").replace("{m}", format.number(state.post_percobaan_ke, locale)).replace("{n}", format.number(outcome.percobaan_ke, locale))}</p>
+            <p>{isi(s("hasil.ulang_berjalan"), {
+              m: format.number(state.post_percobaan_ke, locale),
+              n: format.number(outcome.percobaan_ke, locale),
+            })}</p>
             <p><Link href={`/belajar/${tugas}/penguasaan`}>{s("siklus.aksi.penguasaan_lanjut")}</Link></p>
           </div>
         ) : null}
@@ -195,7 +199,7 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
             <div className="pin-meta" data-dikoreksi="">
               <p><span className="pin-pill pin-neutral">{s("hasil.dikoreksi.tanda")}</span> {s("hasil.dikoreksi")}</p>
               {typeof outcome.koreksi?.penguasaan_asli === "number" ? (
-                <p className="pin-num" data-hasil-asli="">{s("hasil.dikoreksi.asli").replace("{asli}", format.percent(outcome.koreksi.penguasaan_asli, locale))}</p>
+                <p className="pin-num" data-hasil-asli="">{isi(s("hasil.dikoreksi.asli"), { asli: format.percent(outcome.koreksi.penguasaan_asli, locale) })}</p>
               ) : null}
             </div>
           ) : dihitungUlang ? <p className="pin-meta" data-dihitung-ulang="">{s("hasil.dihitung_ulang")}</p> : null}
@@ -269,7 +273,10 @@ export default async function Hasil({ params }: { params: Promise<{ tugas: strin
           <h2>{s("hasil.review")}</h2>
           {kunciBerbeda ? (
             <p className="pin-banner pin-neutral" role="note" data-kunci-terkini="">
-              {s("hasil.review.kunci_terkini").replace("{benar}", format.number(hitungan.benar, locale)).replace("{total}", format.number(hitungan.total, locale))}
+              {isi(s("hasil.review.kunci_terkini"), {
+                benar: format.number(hitungan.benar, locale),
+                total: format.number(hitungan.total, locale),
+              })}
             </p>
           ) : null}
           <div className="pin-tinjau">

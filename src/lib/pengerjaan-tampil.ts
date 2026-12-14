@@ -5,15 +5,7 @@
 import { format, t, type HleEvent, type Locale } from "./hle";
 import { bagianJakarta, geserZona, jam, kataZona, tanggal } from "./tanggal";
 import { type BarisPengerjaan } from "./pengerjaan-kontrak";
-
-/** A copy-table sentence with its {placeholders} filled; a person's words go in last, so nothing typed is read as one. */
-export function isi(kalimat: string, nilai: Record<string, string | number>): string {
-  let s = kalimat;
-  for (const [k, v] of Object.entries(nilai).sort(([a], [b]) => (a === "alasan" || a === "nama" ? 1 : b === "alasan" || b === "nama" ? -1 : 0))) {
-    s = s.split(`{${k}}`).join(String(v));
-  }
-  return s;
-}
+import { isi } from "./isi";
 
 /** A moment on the school's clock: «10.05 WITA» today, «12 Nov 2026, 10.05 WITA» on another day; "" for none. */
 export function waktuSekolah(nilai: string | null | undefined, zona: string | null | undefined, locale: Locale, sekarang: Date = new Date()): string {

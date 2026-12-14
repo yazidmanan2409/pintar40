@@ -6,6 +6,7 @@ import { akhiriPenugasanAction } from "@/app/mengajar/actions";
 import KonfirmasiBahaya from "@/components/KonfirmasiBahaya";
 import BarisHasil from "@/components/BarisHasil";
 import Kosong from "@/components/Kosong";
+import { isi } from "@/lib/isi";
 
 /**
  * W2.21 (owner, 9 Nov): «Akhiri penugasan» on the class page, opened from one material's row.
@@ -95,11 +96,11 @@ export default function AkhiriPenugasan({ kelasId, tugas, pratinjau, kode, local
           opener and confirm, a quiet «Batal»). Both are drawn; the stylesheet shows the one the chosen kind names. */}
       <div className="pin-actions" data-akhiri-untuk="ENDED">
         <KonfirmasiBahaya id={`akhiri-${tugas.id}`} sibuk={s("tombol.memproses")} tombol={s("mengajar.akhiri.tombol")} ya={s("mengajar.akhiri.tombol")}
-          batal={s("mengajar.akhiri.batal")} tanya={s("mengajar.akhiri.tanya").replace("{kursus}", kursus)} akibat={<p>{s("mengajar.akhiri.akibat")}</p>} />
+          batal={s("mengajar.akhiri.batal")} tanya={isi(s("mengajar.akhiri.tanya"), { kursus })} akibat={<p>{s("mengajar.akhiri.akibat")}</p>} />
       </div>
       <div className="pin-actions" data-akhiri-untuk="WITHDRAWN">
         <KonfirmasiBahaya id={`tarik-${tugas.id}`} sibuk={s("tombol.memproses")} tombol={s("mengajar.akhiri.tombol_tarik")} ya={s("mengajar.akhiri.tombol_tarik")}
-          batal={s("mengajar.akhiri.batal")} tanya={s("mengajar.akhiri.tanya_tarik").replace("{kursus}", kursus)} akibat={<p>{s("mengajar.akhiri.akibat_tarik")}</p>} />
+          batal={s("mengajar.akhiri.batal")} tanya={isi(s("mengajar.akhiri.tanya_tarik"), { kursus })} akibat={<p>{s("mengajar.akhiri.akibat_tarik")}</p>} />
       </div>
       <p><Link className="pin-btn pin-quiet" href={`/mengajar/${encodeURIComponent(kelasId)}#materi`}>{s("mengajar.akhiri.tutup")}</Link></p>
     </form>

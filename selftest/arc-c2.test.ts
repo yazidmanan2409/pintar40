@@ -178,7 +178,7 @@ export const arcC2Tests: SelfTest[] = [
       c.expect(/post_percobaan_ke: number \| null/.test(/export type CycleState = \{([\s\S]*?)\};/.exec(mesin)?.[1] ?? "") && /post_percobaan_ke: null/.test(mesin),
         "CycleState does not carry post_percobaan_ke (319's ninth column), or cycleState()'s empty answer does not name it");
       const hasil = baca("src/app/belajar/[tugas]/hasil/page.tsx");
-      c.expect(/s\("hasil\.ulang_berjalan"\)[\s\S]{0,40}\.replace\("\{m\}", format\.number\(state\.post_percobaan_ke, locale\)\)[\s\S]{0,40}\.replace\("\{n\}", format\.number\(outcome\.percobaan_ke, locale\)\)/.test(hasil),
+      c.expect(/isi\(s\("hasil\.ulang_berjalan"\), \{\s*m: format\.number\(state\.post_percobaan_ke, locale\),\s*n: format\.number\(outcome\.percobaan_ke, locale\),?\s*\}\)/.test(hasil),
         "the result page does not fill {m} from state.post_percobaan_ke and {n} from the result in force's percobaan_ke");
       c.expect(/const ulangBerjalan = [^;]*typeof state\.post_percobaan_ke === "number" && typeof outcome\.percobaan_ke === "number"/.test(hasil),
         "the result page can draw the numbered sentence without both ordinals (a raw {m} or {n} on screen)");
@@ -244,7 +244,7 @@ export const arcC2Tests: SelfTest[] = [
         "the teacher's record does not take «Tidak dapat dihitung» from the database's L-134 signal (daftar_pengerjaan, per sitting)");
       const murid = baca("src/app/mengajar/[kelas]/murid/[orang]/page.tsx");
       c.expect(/data-hasil-berlaku=""[\s\S]{0,300}mengajar\.kesempatan\.berlaku/.test(murid), "the teacher's page does not label the row in force «Hasil yang berlaku»");
-      c.expect(/<details[^>]*data-kesempatan-sebelumnya=""[\s\S]{0,300}mengajar\.kesempatan\.sebelumnya"\)\.replace\("\{n\}"/.test(murid), "earlier attempts are not folded under «Kesempatan sebelumnya ({n})»");
+      c.expect(/<details[^>]*data-kesempatan-sebelumnya=""[\s\S]{0,300}isi\(s\("mengajar\.kesempatan\.sebelumnya"\), \{ n:/.test(murid), "earlier attempts are not folded under «Kesempatan sebelumnya ({n})»");
       c.expect((murid.match(/hasil\.percobaan_ke/g) ?? []).length >= 2, "the in-force row and the earlier attempts do not each say «Kesempatan ke-{n}»");
       c.expect(/k\.berlaku\.tidakDihitung \?[\s\S]{0,300}mengajar\.baris\.tidak_dihitung/.test(murid), "an overridden sitting in force is not read «Tidak dapat dihitung»");
       c.expect(/k\.berlaku\.tanpaBukti \? \(\s*<dd data-tanpa-bukti=""/.test(murid) && /x\.tanpaBukti \? <dd data-tanpa-bukti=""/.test(murid)
@@ -470,7 +470,7 @@ export const arcC2Tests: SelfTest[] = [
         c.expect(r.uji[0]?.berlaku.bersertifikasi === true, "kelompokHasil does not carry the read's bersertifikasi onto the row");
       }
       const murid = baca("src/app/mengajar/[kelas]/murid/[orang]/page.tsx");
-      c.expect(/s\("mengajar\.baris\.putusan"\)\.replace\("\{putusan\}", s\(`siklus\.putusan\.\$\{[^}]+\}`/.test(murid), "the teacher's row does not say its verdict word first, through mengajar.baris.putusan and siklus.putusan.*");
+      c.expect(/isi\(s\("mengajar\.baris\.putusan"\), \{ putusan: s\(`siklus\.putusan\.\$\{[^}]+\}`/.test(murid), "the teacher's row does not say its verdict word first, through mengajar.baris.putusan and siklus.putusan.*");
       c.expect(/alasan === "GERBANG" \?[\s\S]{0,200}s\("mengajar\.murid1\.gerbang"\)/.test(murid), "a missed must-be-right question's reason is not on its own line");
       c.expect(/alasan === "TAK_DIKETAHUI" \?[\s\S]{0,200}mengajar\.murid1\.gerbang_tak_diketahui_arti/.test(murid) && !/s\("mengajar\.murid1\.gerbang_tak_diketahui"\)/.test(murid),
         "an unreadable gate does not draw its _arti line alone (Daisy: leave the reason line out where _arti is drawn)");

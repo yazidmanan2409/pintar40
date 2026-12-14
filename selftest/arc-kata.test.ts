@@ -28,7 +28,7 @@ import { allKeys, renderAll, telling, type HleEvent } from "../src/lib/hle";
 import { Checks, type SelfTest } from "./lib";
 
 /** The batches whose rules fail the build: merged to main, or this branch's own. */
-const DITEGAKKAN = new Set(["AR-A", "AR-B", "AR-C"]);
+const DITEGAKKAN = new Set(["AR-A", "AR-B", "AR-C", "AR-G"]);
 
 type Izin = { kunci: string; alasan: string };
 type Aturan = {
@@ -129,6 +129,25 @@ export const arcKataTests: SelfTest[] = [
       c.expect(tangkap3.has("tiga-hasil-satu-teks") && tangkap3.has("belum-lulus-pasti"),
         `planted: «Belum lulus · belum dapat ditentukan» in hasil.belum_lulus is not refused by both tiga-hasil-satu-teks and belum-lulus-pasti (caught by: ${[...tangkap3].join(", ") || "none"})`);
       c.expect(berkas.versi >= 3, `kata-terlarang.json is v${berkas.versi}, not Daisy's v3 (the three outcomes apart)`);
+
+      // W1 G2b: one plant per AR-G rule, the retired word put back into one key (Daisy's 29 texts are in; the rules are on)
+      const tanamG: Array<[string, "id" | "en", string, string]> = [
+        ["lupa.pin.lede", "id", "Ketik PINTAR ID yang ada di kartu PINTAR Anda dan PIN pribadi Anda.", "kartu-pintar-huruf-kecil"],
+        ["metrik.peserta.label", "id", "Peserta", "peserta-di-halaman-pimpinan"],
+        ["studio.definisi.f.percobaan", "id", "Batas percobaan", "percobaan-untuk-kesempatan"],
+        ["galat.ai_data_pribadi", "en", "This source seems to contain a learner's name or data, so it was not sent.", "learner-en"],
+        ["orang.email.ok.aktif", "id", "Alamat surel dikoreksi. Orangnya masuk dengan alamat baru.", "surel"],
+        ["config.label.period_from", "en", "From academic year", "academic-year"],
+        ["mengajar.instrumen.PUBLIC_DEMO", "id", "Demonstrasi", "demonstrasi"],
+      ];
+      for (const [kunci, bhs, isi, aturanId] of tanamG) {
+        const asalG = teks.get(kunci as HleEvent);
+        if (!c.expect(!!asalG, `${kunci} is in the copy table (the ${aturanId} plant's key)`)) continue;
+        const salinan: Teks = new Map(teks);
+        salinan.set(kunci, { id: bhs === "id" ? [isi] : asalG!.id, en: bhs === "en" ? [isi] : asalG!.en });
+        const kenaG = periksa(tegak, salinan).filter((h) => h.kunci === kunci && h.aturan === aturanId);
+        c.expect(kenaG.length >= 1, `PLANT_MISSED: the retired word put back into ${kunci} is not refused by ${aturanId}`);
+      }
 
       const lapor = [...perAturan].map(([k, n]) => `${k} ${n}`).join(", ") || "none";
       return c.verdict(`${berkas.aturan.length} rules (${tegak.length} enforced: ${[...DITEGAKKAN].join(", ")}) over ${teks.size} keys; the plant refused; later batches report: ${lapor}`);

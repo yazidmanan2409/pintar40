@@ -18,6 +18,7 @@ import { judulHalaman } from "@/lib/judul-halaman";
 import { kodePeranDari, kunciKodePeran } from "@/lib/peran-kontrak";
 import { URUTAN_KATEGORI, PERAN_SEKOLAH, kodeStafDari, kodeStafDariGalat, kunciTanggungJawab, tambahanPeran, type KodeStaf } from "@/lib/staf-kontrak";
 import { akhiriTugasAksi, ubahPeranAksi } from "./actions";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/konfigurasi/staf");
 export const dynamic = "force-dynamic";
@@ -200,7 +201,7 @@ export default async function StafSekolah({ searchParams }: { searchParams: Prom
                   <h4>{s("staf.ubah.antrean")}</h4>
                   {/* Daisy (TINJAUAN-6faef690 §3): the page's most important sentence names the place and the number */}
                   {tinjau.antrean.map((a) => (
-                    <p key={a.tempat} data-staf-antrean-tempat="">{s("staf.ubah.antrean_arti").replace("{tempat}", a.tempat).replace("{n}", format.number(a.menunggu, locale))}</p>
+                    <p key={a.tempat} data-staf-antrean-tempat="">{isi(s("staf.ubah.antrean_arti"), { tempat: a.tempat, n: format.number(a.menunggu, locale) })}</p>
                   ))}
                 </div>
               ) : null}
@@ -262,8 +263,10 @@ export default async function StafSekolah({ searchParams }: { searchParams: Prom
               <div className="pin-actions">
                 {/* approved (TINJAUAN-89374424): the confirmation names the person, the school and every role that ends */}
                 <KonfirmasiBahaya id="staf-akhiri" sibuk={s("tombol.memproses")} tombol={s("staf.akhiri.tombol")} ya={s("staf.akhiri.tombol")} batal={s("staf.ubah.batal")}
-                  tanya={s("staf.akhiri.tanya").replace("{nama}", orang.nama ?? "—").replace("{sekolah}", namaSekolah)}
-                  akibat={<p data-staf-akhiri-peran="">{s("staf.akhiri.peran_berakhir").replace("{daftar}", daftarKata(orang.peran.map((p) => `${peranKata(p.role)} ${p.tempat}`), locale))}</p>} />
+                  tanya={isi(s("staf.akhiri.tanya"), { nama: orang.nama ?? "—", sekolah: namaSekolah })}
+                  akibat={<p data-staf-akhiri-peran="">{isi(s("staf.akhiri.peran_berakhir"), {
+                    daftar: daftarKata(orang.peran.map((p) => `${peranKata(p.role)} ${p.tempat}`), locale),
+                  })}</p>} />
               </div>
             </form>
           </section>

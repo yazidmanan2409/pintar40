@@ -11,6 +11,7 @@ import TombolKirim from "@/components/TombolKirim";
 import { ALASAN_KELUAR, adalahUuid, kelasDenganTahun, kelompokkan, namaTingkat, urutRingkas, nilaiDari, tahunPendek, urai, type KeputusanMurid } from "@/lib/kenaikan";
 import DaftarKeputusan, { type OpsiKeputusan } from "@/components/kenaikan/DaftarKeputusan";
 import { terapkanKenaikanAksi } from "@/app/konfigurasi/kenaikan-aksi";
+import { isi } from "@/lib/isi";
 
 /**
  * «KENAIKAN KELAS DAN KELULUSAN» (Daisy's approved flow; owner, 9 Nov; ACCOUNT-LIFECYCLE-INVENTORY.md §10), on
@@ -60,11 +61,11 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
   const kelas = adalahUuid(sp.kn_kelas) ? sp.kn_kelas : null;
   const langkah = sp.kn_langkah === "tinjau" || sp.kn_langkah === "selesai" ? sp.kn_langkah : "keputusan";
   const tolak = sp.kn_kode ? (
-    <BarisHasil nada="gagal">{s(kunciKode(sp.kn_kode)).replace("{n}", /^\d+$/.test(sp.kn_n ?? "") ? sp.kn_n! : "")}{sp.kn_ref ? ` ${s("galat.rujukan")}: ${sp.kn_ref}.` : ""}</BarisHasil>
+    <BarisHasil nada="gagal">{isi(s(kunciKode(sp.kn_kode)), { n: /^\d+$/.test(sp.kn_n ?? "") ? sp.kn_n! : "" })}{sp.kn_ref ? ` ${s("galat.rujukan")}: ${sp.kn_ref}.` : ""}</BarisHasil>
   ) : null;
   const ulang = (extra: Record<string, string>) => `/konfigurasi/rollover?${new URLSearchParams(extra).toString()}#rollover`;
   const langkahKe = (n: 1 | 2 | 3, nama: HleEvent) => (
-    <p className="pin-meta" data-kenaikan-step={n}>{s("kenaikan.langkah").replace("{n}", String(n))} · {s(nama)}</p>
+    <p className="pin-meta" data-kenaikan-step={n}>{isi(s("kenaikan.langkah"), { n: String(n) })} · {s(nama)}</p>
   );
 
   // the Kelas of this school already processed (K4): each promotion.applied row names its Kelas and when
@@ -101,7 +102,7 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
                       {di.map((n) => {
                         const pada = sudah.get(n.id);
                         return <option key={n.id} value={n.id} disabled={Boolean(pada)} data-sudah={pada ? "" : undefined}>
-                          {kelasDenganTahun(n.name, y.name)}{pada ? ` · ${s("kenaikan.kelas.sudah").replace("{tanggal}", tanggal(pada, "baca", locale, zona))}` : ""}
+                          {kelasDenganTahun(n.name, y.name)}{pada ? ` · ${isi(s("kenaikan.kelas.sudah"), { tanggal: tanggal(pada, "baca", locale, zona) })}` : ""}
                         </option>;
                       })}
                     </optgroup>
@@ -123,7 +124,9 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
     return (
       <div className="pin-actions" data-kenaikan-lanjut="">
         {berikut ? <Link className={primer} href={ulang({ kn_kelas: berikut.id })} data-kenaikan-berikut={berikut.id}>
-          {s("kenaikan.selesai.berikut").replace("{kelas}", kelasDenganTahun(berikut.name, tahunList.find((y) => y.id === berikut.academic_period_id)?.name))}</Link> : null}
+          {isi(s("kenaikan.selesai.berikut"), {
+            kelas: kelasDenganTahun(berikut.name, tahunList.find((y) => y.id === berikut.academic_period_id)?.name),
+          })}</Link> : null}
         <Link className="pin-tautan" href={ulang({})}>{s("kenaikan.selesai.lagi")}</Link>
       </div>
     );
@@ -143,12 +146,12 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
     return (
       <div className="pin-kenaikan" data-kenaikan-langkah="selesai">
         <BarisHasil nada="ok">
-          {s("kenaikan.selesai.ok").replace("{n}", String(h.hasil.length)).replace("{waktu}", tanggal(h.pada, "cap", locale, zona))}
+          {isi(s("kenaikan.selesai.ok"), { n: String(h.hasil.length), waktu: tanggal(h.pada, "cap", locale, zona) })}
           {tidak.length === 0 ? ` ${s("kenaikan.selesai.sesuai")}` : ""}
         </BarisHasil>
         {tidak.length > 0 ? (
           <BarisHasil nada="gagal">
-            <span data-kenaikan-tidak-sesuai={tidak.length}>{s("kenaikan.selesai.tidak_sesuai").replace("{n}", String(tidak.length))}</span>{" "}
+            <span data-kenaikan-tidak-sesuai={tidak.length}>{isi(s("kenaikan.selesai.tidak_sesuai"), { n: String(tidak.length) })}</span>{" "}
             {tidak.map((m) => `${m.nama}: ${s("kenaikan.selesai.keputusan")} ${kalimat(s, m, tahunTujuan)}, ${s("kenaikan.selesai.tercatat")} ${tercatat(s, m, locale, zona)}`).join("; ")}.{" "}
             {s("kenaikan.selesai.periksa")}
           </BarisHasil>
@@ -176,8 +179,11 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
         ) : null}
         {h.guru_kosong.length > 0 ? (
           <p className="pin-kenaikan-teks" data-kenaikan-guru-kosong={h.guru_kosong.length}>
-            {s("kenaikan.selesai.guru_kosong").replace("{n}", String(h.guru_kosong.length)).replace("{tahun}", tahunPendek(tahunTujuan))
-              .replace("{daftar}", h.guru_kosong.join(", "))}{" "}
+            {isi(s("kenaikan.selesai.guru_kosong"), {
+              n: String(h.guru_kosong.length),
+              tahun: tahunPendek(tahunTujuan),
+              daftar: h.guru_kosong.join(", "),
+            })}{" "}
             <Link className="pin-tautan" href="/konfigurasi/roles#roles">{s("kenaikan.guru.ke_peran")}</Link>
           </p>
         ) : null}
@@ -212,7 +218,9 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
     });
     if (error) {
       return (
-        <div className="pin-kenaikan">{judulKelas}<BarisHasil nada="gagal">{s(kunciKode(error.code === "PR070" && error.details ? error.details : "ACTION_FAILED")).replace("{n}", /^\d+$/.test(error.hint ?? "") ? error.hint! : "")}</BarisHasil>
+        <div className="pin-kenaikan">{judulKelas}<BarisHasil nada="gagal">{isi(s(kunciKode(error.code === "PR070" && error.details ? error.details : "ACTION_FAILED")), {
+          n: /^\d+$/.test(error.hint ?? "") ? error.hint! : "",
+        })}</BarisHasil>
           <p><Link className="pin-tautan" href={ulang({ kn_kelas: kelas, kn_tahun: tahun.id, kn_d: sp.kn_d ?? "" })}>{s("kenaikan.tinjau.ubah")}</Link></p></div>
       );
     }
@@ -231,7 +239,7 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
       <div className="pin-kenaikan" data-kenaikan-langkah="tinjau">
         {langkahKe(3, "kenaikan.langkah.tinjau")}
         {judulKelas}
-        <p className="pin-kenaikan-teks">{s("kenaikan.tinjau.intro").replace("{tahun}", tahunPendek(tahun.nama))}</p>
+        <p className="pin-kenaikan-teks">{isi(s("kenaikan.tinjau.intro"), { tahun: tahunPendek(tahun.nama) })}</p>
         <p className="pin-kenaikan-hitung" data-kenaikan-ringkas="">{ringkas}</p>
         {g.pengecualian.length > 0 ? (
           <section className="pin-kenaikan-kelompok" data-kenaikan-pengecualian={g.pengecualian.length}>
@@ -240,7 +248,7 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
               {g.pengecualian.map((m) => (
                 <li key={m.person_id} data-murid={m.person_id}>
                   {m.nama} · {m.sumber === "TINGKAT" ? `${s("kenaikan.tinjau.dari_tingkat")} · ` : ""}{kalimat(s, m, tahun.nama)}
-                  {m.asesmen_diakhiri ? <span className="pin-meta" data-asesmen-diakhiri={m.asesmen_diakhiri}> · {s("kenaikan.hasil.asesmen").replace("{n}", String(m.asesmen_diakhiri))}</span> : null}
+                  {m.asesmen_diakhiri ? <span className="pin-meta" data-asesmen-diakhiri={m.asesmen_diakhiri}> · {isi(s("kenaikan.hasil.asesmen"), { n: String(m.asesmen_diakhiri) })}</span> : null}
                 </li>
               ))}
             </ul>
@@ -253,7 +261,7 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
             <ul className="pin-kenaikan-murid">
               {utamaNama.map((m) => (
                 <li key={m.person_id} data-murid={m.person_id}>{m.nama}
-                  {m.asesmen_diakhiri ? <span className="pin-meta" data-asesmen-diakhiri={m.asesmen_diakhiri}> · {s("kenaikan.hasil.asesmen").replace("{n}", String(m.asesmen_diakhiri))}</span> : null}
+                  {m.asesmen_diakhiri ? <span className="pin-meta" data-asesmen-diakhiri={m.asesmen_diakhiri}> · {isi(s("kenaikan.hasil.asesmen"), { n: String(m.asesmen_diakhiri) })}</span> : null}
                 </li>
               ))}
             </ul>
@@ -280,11 +288,13 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
             <label className="pin-kenaikan-centang">
               <input type="checkbox" name="guru_ditinjau" value="ya" required />
               <span data-kenaikan-tanpa-guru={tanpaGuru.length}>{tanpaGuru.length
-                ? s("kenaikan.guru.tahu_tanpa").replace("{daftar}", daftarKata(tanpaGuru.map((k) => k.nama), locale) + ` · ${tahunPendek(tahun.nama)}`)
+                ? isi(s("kenaikan.guru.tahu_tanpa"), {
+                  daftar: daftarKata(tanpaGuru.map((k) => k.nama), locale) + ` · ${tahunPendek(tahun.nama)}`,
+                })
                 : s("kenaikan.guru.semua_ada")}</span>
             </label>
           ) : null}
-          <p className="pin-kenaikan-teks" data-kenaikan-kalimat="">{s("kenaikan.tinjau.kalimat").replace("{n}", String(hasil.length)).replace("{ringkas}", ringkas)}</p>
+          <p className="pin-kenaikan-teks" data-kenaikan-kalimat="">{isi(s("kenaikan.tinjau.kalimat"), { n: String(hasil.length), ringkas })}</p>
           {tolak}
           <div className="pin-actions">
             <TombolKirim className={primer} sibuk={s("tombol.memproses")}>{s("kenaikan.tinjau.konfirmasi")}</TombolKirim>
@@ -306,8 +316,8 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
   };
   const diisi = r.murid.filter(dariSemua).length;
   const opsi: OpsiKeputusan[] = [
-    { label: s("kenaikan.opsi.naik_grup"), opsi: tahun.kelas.map((k) => ({ value: `NAIK:${k.id}`, label: s("kenaikan.opsi.naik").replace("{kelas}", kt(k)), ringkas: s("kenaikan.hitung.naik").replace("{kelas}", kt(k)) })) },
-    { label: s("kenaikan.opsi.tinggal_grup"), opsi: tahun.kelas.map((k) => ({ value: `TINGGAL:${k.id}`, label: s("kenaikan.opsi.tinggal").replace("{kelas}", kt(k)), ringkas: s("kenaikan.hitung.tinggal") })) },
+    { label: s("kenaikan.opsi.naik_grup"), opsi: tahun.kelas.map((k) => ({ value: `NAIK:${k.id}`, label: isi(s("kenaikan.opsi.naik"), { kelas: kt(k) }), ringkas: isi(s("kenaikan.hitung.naik"), { kelas: kt(k) }) })) },
+    { label: s("kenaikan.opsi.tinggal_grup"), opsi: tahun.kelas.map((k) => ({ value: `TINGGAL:${k.id}`, label: isi(s("kenaikan.opsi.tinggal"), { kelas: kt(k) }), ringkas: s("kenaikan.hitung.tinggal") })) },
     { label: s("kenaikan.opsi.lulus_grup"), opsi: [{ value: "LULUS", label: s("kenaikan.opsi.lulus"), ringkas: s("kenaikan.hitung.lulus") }] },
     { label: s("kenaikan.opsi.keluar_grup"), opsi: ALASAN_KELUAR.map((a) => ({ value: `KELUAR:${a}`, label: s(`kenaikan.alasan.${a.toLowerCase()}` as HleEvent), ringkas: s("kenaikan.hitung.keluar") })) },
   ];
@@ -336,8 +346,8 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
         <p role="status" className="pin-meta" data-kenaikan-diterapkan={diisi}>
           {/* Daisy (bcecb425, B8.4): «0 tidak diubah karena …» is not said */}
           {r.murid.length - diisi > 0
-            ? s("kenaikan.semua.diterapkan").replace("{n}", String(diisi)).replace("{sisa}", String(r.murid.length - diisi))
-            : s("kenaikan.semua.diterapkan_semua").replace("{n}", String(diisi))}
+            ? isi(s("kenaikan.semua.diterapkan"), { n: String(diisi), sisa: String(r.murid.length - diisi) })
+            : isi(s("kenaikan.semua.diterapkan_semua"), { n: String(diisi) })}
         </p>
       ) : null}
       {r.murid.length === 0 ? <Kosong jenis="belum" kalimat={s("kenaikan.murid.kosong")} /> : (
@@ -349,7 +359,7 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
           }))}
           kata={{ pilih: s("kenaikan.pilih"), keputusanUntuk: s("kenaikan.murid.keputusan_untuk"), pengecualian: s("kenaikan.murid.pengecualian"),
                   belum: s("kenaikan.hitung.belum"), belumNama: s("kenaikan.hitung.belum_nama"), tinjau: s("kenaikan.murid.tinjau"),
-                  intro: s("kenaikan.murid.intro").replace("{n}", String(r.murid.length)) }} />
+                  intro: isi(s("kenaikan.murid.intro"), { n: String(r.murid.length) }) }} />
       )}
     </div>
   );
@@ -359,8 +369,8 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
 function kalimat(s: (k: HleEvent) => string, m: Hasil, tahun: string | null): string {
   const kelasT = m.kelas_tujuan_nama ? kelasDenganTahun(m.kelas_tujuan_nama, tahun) : "—";
   switch (m.keputusan) {
-    case "NAIK": return s("kenaikan.hasil.naik").replace("{kelas}", kelasT);
-    case "TINGGAL": return s("kenaikan.hasil.tinggal").replace("{kelas}", kelasT);
+    case "NAIK": return isi(s("kenaikan.hasil.naik"), { kelas: kelasT });
+    case "TINGGAL": return isi(s("kenaikan.hasil.tinggal"), { kelas: kelasT });
     case "LULUS": return s("kenaikan.hasil.lulus");
     // the reason's own words already say «Keluar: …»
     case "KELUAR": return m.alasan ? s(`kenaikan.alasan.${m.alasan.toLowerCase()}` as HleEvent) : s("kenaikan.hasil.keluar");
@@ -372,8 +382,8 @@ function kalimat(s: (k: HleEvent) => string, m: Hasil, tahun: string | null): st
 function judulKelompok(s: (k: HleEvent) => string, m: Hasil, n: number, tahun: string | null): string {
   const kelasT = m.kelas_tujuan_nama ? kelasDenganTahun(m.kelas_tujuan_nama, tahun) : "—";
   switch (m.keputusan) {
-    case "NAIK": return `${n} ${s("kenaikan.hitung.naik").replace("{kelas}", kelasT)}`;
-    case "TINGGAL": return `${n} ${s("kenaikan.hitung.tinggal_di").replace("{kelas}", kelasT)}`;
+    case "NAIK": return `${n} ${isi(s("kenaikan.hitung.naik"), { kelas: kelasT })}`;
+    case "TINGGAL": return `${n} ${isi(s("kenaikan.hitung.tinggal_di"), { kelas: kelasT })}`;
     case "LULUS": return `${n} ${s("kenaikan.hitung.lulus")}`;
     case "KELUAR": return `${n} ${s("kenaikan.hitung.keluar")}`;
     case "PINDAH": return `${n} ${s("kenaikan.hitung.pindah")}`;

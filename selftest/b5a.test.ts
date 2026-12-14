@@ -78,7 +78,7 @@ export const b5aTests: SelfTest[] = [
           && /<p className="pin-eyebrow">\{judul\}<\/p>/.test(src), `${h.f} does not name the report above its heading`);
         c.expect(new RegExp(`\\? kepalaLaporan\\(${h.param}\\)`).test(src), `${h.f} does not read what the report is of`);
         // RESTATED (owner, 10 Nov: school-context dates on the school's clock): when it was calculated, on the school's clock (zona)
-        c.expect(new RegExp(`s\\("${h.cakupan.replace(/\./g, "\\.")}", ${P}, locale\\)\\.replace\\("\\{waktu\\}", tanggal\\(dihitung, "cap", locale, zona\\)\\)`).test(src)
+        c.expect(new RegExp(`isi\\(s\\("${h.cakupan.replace(/\./g, "\\.")}", ${P}, locale\\), \\{ waktu: tanggal\\(dihitung, "cap", locale, zona\\) \\}\\)`).test(src)
           && /const dihitung = new Date\(\);/.test(src), `${h.f} does not say what the figures cover and when they were calculated`);
         // RESTATED FOR E-K1 (D-173(d)): the way back is the history-back, named as one
         // RESTATED, B2 (THE PLAN §5.2): the same way back and «Cetak», which now records the print (its action, footer, scope)
@@ -142,8 +142,8 @@ export const b5aTests: SelfTest[] = [
       // «Peserta» (metric) is kept, «participants in the measurement, not all murid». The four labels are the approved
       // words, in both languages; any change to them is Dr Gladys's, in writing (W4.2), not this batch's.
       const DISETUJUI: Array<[HleEvent, string, string]> = [
-        ["metrik.peserta.label", "Peserta", "Students"],
-        ["metrik.peserta_institusi.label", "Peserta", "Students"],
+        ["metrik.peserta.label", "Murid", "Students"],
+        ["metrik.peserta_institusi.label", "Murid", "Students"],
         ["metrik.kenaikan.label", "Kenaikan", "Gain"],
         ["metrik.kenaikan_institusi.label", "Kenaikan", "Gain"],
       ];
@@ -293,9 +293,9 @@ export const b5aTests: SelfTest[] = [
         c.expect(/>A<[\s\S]*>B<[\s\S]*>C<[\s\S]*>D<[\s\S]*>E</.test(isi) && !/>F</.test(isi) && /href="\/mengajar\/k\/bukti"/.test(isi), "the sections are not lettered A–E, or «Lihat bukti» is not linked");
         c.expect((isi.match(/<span class="pin-lk-huruf"><span class="pin-sr">Bagian <\/span>[A-E]<\/span>/g) ?? []).length === 5 && !/aria-hidden="true">[A-F]</.test(isi)
           && !/class="pin-lk-inti"[^>]*>\s*<h2/.test(isi), "a section letter is hidden from a screen reader, or a heading sits inside its card");
-        c.expect(!/data-lk="lain"/.test(isi) && !/Peserta 29/.test(t1), "a «Peserta» tile repeats the population line");
+        c.expect(!/data-lk="lain"/.test(isi) && !/Murid 29/.test(t1), "a «Murid» tile (the participants figure's label, «Peserta» before AR-G) repeats the population line");
         // …and the participants figure IS that line: it keeps its labelled place, so the template's entries stay countable (journey S23t)
-        c.expect((isi.match(/data-lk-entri="Peserta"/g) ?? []).length === 1 && /<p class="pin-meta" data-lk-entri="Peserta">31 murid di kelas ini/.test(isi),
+        c.expect((isi.match(/data-lk-entri="Murid"/g) ?? []).length === 1 && /<p class="pin-meta" data-lk-entri="Murid">31 murid di kelas ini/.test(isi),
           "the population line does not carry the participants figure's label");
         // KESETIAAN #2: no advice line under any figure
         c.expect(!/data-lk-tindakan/.test(isi) && !/Tidak perlu diulang|Fokuskan waktu tambahan/.test(t1), "an advice line is drawn under a figure");
@@ -437,13 +437,13 @@ export const b5aTests: SelfTest[] = [
       // 2-6. the PD summary: the same frame, the sentence, the record this reader is given, and none of the academic parts
       const awal = halaman.indexOf("async function RingkasanPengembangan(");
       const fn = awal >= 0 ? halaman.slice(awal) : "";
-      c.expect(fn.length > 0 && /catatan\(kelas\)/.test(fn) && /<KomposisiPengembangan isi=\{isi\} locale=\{locale\} \/>/.test(fn)
+      c.expect(fn.length > 0 && /catatan\(kelas\)/.test(fn) && /<KomposisiPengembangan isi=\{ringkasanIsi\} locale=\{locale\} \/>/.test(fn)
         && /s\("laporan\.kelas\.pd_arti", "staff", locale\)/.test(fn) && /<p className="pin-intro" data-pd-arti="">/.test(fn) && !/pin-banner/.test(fn),
         "the PD summary does not draw the sentence and the professional-learning record");
       c.expect(!/KomposisiKelas|perluPenguatan|sebaranKelas|awalAkhirKelas|targetKelas|generate_report|kunciMuncul|laporan\.muncul|tak_ada_angka/.test(fn),
         "the PD summary draws or asks for an academic figure, a band, a score line, «Perlu penguatan» or a promise that figures will come");
-      c.expect(/isi === null \? \(\s*<Kosong jenis="belum" kalimat=\{s\("pengembangan\.ditolak", "staff", locale\)\} \/>/.test(fn)
-        && /isi\.peserta\.length === 0 \? \(\s*<Kosong jenis="belum" kalimat=\{s\("pengembangan\.kosong", "staff", locale\)\} \/>/.test(fn),
+      c.expect(/ringkasanIsi === null \? \(\s*<Kosong jenis="belum" kalimat=\{s\("pengembangan\.ditolak", "staff", locale\)\} \/>/.test(fn)
+        && /ringkasanIsi\.peserta\.length === 0 \? \(\s*<Kosong jenis="belum" kalimat=\{s\("pengembangan\.kosong", "staff", locale\)\} \/>/.test(fn),
         "a refused reader or a class with no participant is not said in words");
       c.expect(/<KepalaCetak bagian=/.test(fn) && /<BarisLingkup /.test(fn) && /<AksiLaporan /.test(fn) && /<p className="pin-eyebrow">\{judul\}<\/p>/.test(fn),
         "the PD summary lost the report's frame (whose report, the way back, print)");

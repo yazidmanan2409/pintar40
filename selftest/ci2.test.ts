@@ -64,7 +64,7 @@ export const KATA_CI2 = {
   },
   "masuk.dibuka_kembali_baru": {
     default: "Akun yang baru dibuka kembali memakai password atau PIN baru. Staf: buat password baru lewat «Lupa password?». Murid: minta PIN baru kepada sekolah.",
-    en: "An account that was just reopened uses a new password or PIN. Staff: make a new password with «Forgot your password?». Learners: ask your school for a new PIN.",
+    en: "An account that was just reopened uses a new password or PIN. Staff: make a new password with «Forgot your password?». Students: ask your school for a new PIN.",
   },
   "masuk.f6": { default: "Bila akun Anda ditutup atau ditangguhkan, Anda dapat meminta dibuka kembali." },
   "masuk.f6_murid": {

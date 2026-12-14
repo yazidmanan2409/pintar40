@@ -2,7 +2,7 @@ import Link from "next/link";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import type { Penugasan } from "@/lib/pengajar";
 import { kunciKodePengerjaan, type KodePengerjaan } from "@/lib/pengerjaan-kontrak";
-import { isi } from "@/lib/pengerjaan-tampil";
+import { isi } from "@/lib/isi";
 import { bagianJakarta, geserZona, kataZona } from "@/lib/tanggal";
 import { ubahJadwalAksi } from "@/app/mengajar/pengerjaan-aksi";
 import TombolKirim from "@/components/TombolKirim";
@@ -43,7 +43,7 @@ export default function UbahJadwal({ kelasId, kelasNama, tugas, zona, kode, loca
       <input type="hidden" name="penugasan" value={tugas.id} />
       <h2 id="pin-jadwal-judul">{isi(s("jadwal.judul"), { kursus })}</h2>
       <p className="pin-sub">{s("jadwal.catatan")}</p>
-      {kode ? <BarisHasil nada="gagal">{s(kunciKodePengerjaan(kode)).replace("{kelas}", kelasNama ?? "")}</BarisHasil> : null}
+      {kode ? <BarisHasil nada="gagal">{isi(s(kunciKodePengerjaan(kode)), { kelas: kelasNama ?? "" })}</BarisHasil> : null}
       <div className="pin-isian">
         <label htmlFor="jadwal-mulai">{isi(s("jadwal.mulai"), { zona: kata })}</label>
         <TanggalDenganGema jenis="datetime-local" id="jadwal-mulai" name="mulai" required defaultValue={waktu(tugas.mulai) || kini} locale={locale} untuk="educator" zona={zona} />

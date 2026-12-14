@@ -321,7 +321,7 @@ export const c1wLayarTests: SelfTest[] = [
       const verifikasi = baca(ctx.repoRoot, "src/app/verifikasi/[token]/page.tsx");
       c.expect(/DITINJAU: \{ word: "verifikasi\.status\.DITINJAU", meaning: "verifikasi\.status\.DITINJAU\.arti", tone: "pin-neutral" \}/.test(verifikasi)
         && /BERLAKU: \{ word: "verifikasi\.status\.BERLAKU", meaning: "verifikasi\.status\.BERLAKU\.arti", tone: "" \}/.test(verifikasi)
-        && /\.replace\("\{sekolah\}", row\?\.institution \?\? "—"\)/.test(verifikasi), "the public page has no neutral «Sedang ditinjau»");
+        && /isi\(s\(status\.meaning\), \{ sekolah: row\?\.institution \?\? "—" \}\)/.test(verifikasi), "the public page has no neutral «Sedang ditinjau»");
       // C1-B1: the learner's result shows the corrected one as current, marked, with the original traceable
       const hasil = baca(ctx.repoRoot, "src/app/belajar/[tugas]/hasil/page.tsx");
       c.expect(/outcome\.dikoreksi \? \(/.test(hasil) && /s\("hasil\.dikoreksi\.tanda"\)/.test(hasil) && /hasil\.dikoreksi\.asli/.test(hasil) && /data-hasil-asli/.test(hasil),

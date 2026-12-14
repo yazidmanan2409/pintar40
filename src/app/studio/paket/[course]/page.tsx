@@ -47,6 +47,7 @@ import { kalimatBelumDiterima } from "@/components/studio/ai-kata";
 import AsalAiKartu, { bacaAsalAi, type AsalAi } from "@/components/studio/AsalAi";
 import { KODE_CATATAN, bacaCatatan, bacaSasaranCatatan, kunciKodeCatatan, tanggalUtuh, type Catatan, type KodeCatatan } from "@/lib/catatan-kontrak";
 
+import { isi } from "@/lib/isi";
 export const generateMetadata = judulHalaman("/studio/paket/[course]");
 
 /**
@@ -293,7 +294,6 @@ export default async function Paket({ params, searchParams }: { params: Params; 
   const adaKegunaan = [...new Set(pelajaranSoal.flatMap((l) => l.soal.map((q) => q.peran)).filter((x): x is "PRE_TEST" | "POST_TEST" => x === "PRE_TEST" || x === "POST_TEST"))];
   const day = (iso: string | null | undefined) => (iso ? tanggal(iso, "baca", locale, zona) : "—");
 
-  const isiK = (k: HleEvent, v: Record<string, string>) => Object.entries(v).reduce((x, [a2, b2]) => x.split(`{${a2}}`).join(b2), s(k));
   const state = (Array.isArray(stateRows) ? stateRows[0] : stateRows) as
     | { surface_state: string; reasons: Hambatan[]; preview_lesson_id: string | null } | undefined;
 
@@ -400,7 +400,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
 
         {/* C3w-1 (Daisy §4): how many of the package's questions were drafted with AI, staff only, when any */}
         {asalAi.length > 0 ? (
-          <p className="pin-meta" data-draf-ai-jumlah="">{s("studio.ai.jumlah_ai").replace("{a}", format.number(asalAi.length, locale)).replace("{b}", format.number(totalSoal, locale))}</p>
+          <p className="pin-meta" data-draf-ai-jumlah="">{isi(s("studio.ai.jumlah_ai"), { a: format.number(asalAi.length, locale), b: format.number(totalSoal, locale) })}</p>
         ) : null}
         <p className="pin-studio-h2">
           {/* RV-10 (D-140): a published package with nothing to fix reads as published, not «siap diterbitkan» */}
@@ -409,13 +409,15 @@ export default async function Paket({ params, searchParams }: { params: Params; 
         </p>
         <p className="pin-ket" data-menunggu={menunggu ? menunggu.kunci : undefined}>
           {menunggu
-            ? s("studio.state.explain.MENUNGGU").replace("{langkah}", s(kunciSalinan(menunggu.kunci, "judul")))
-                .replace("{siapa}", namaPeran(menunggu.peran) + (menunggu.orangKedua ? `, ${s("studio.langkah.bukan_penyusun")}` : ""))
+            ? isi(s("studio.state.explain.MENUNGGU"), {
+              langkah: s(kunciSalinan(menunggu.kunci, "judul")),
+              siapa: namaPeran(menunggu.peran) + (menunggu.orangKedua ? `, ${s("studio.langkah.bukan_penyusun")}` : ""),
+            })
             : state ? (terbitSiap ? s("studio.state.explain.TERBIT")
               // AR-D (L-83, Daisy §5): in «Perlu tindakan» the head names the next step, the one the steps below show as
               // current (langkahKini); with no step to name it says nothing rather than an unfilled placeholder
               : state.surface_state === "ACTION_REQUIRED"
-                ? (langkahKini ? s("studio.state.explain.ACTION_REQUIRED").split("{langkah}").join(s(kunciSalinan(langkahKini.kunci, "judul"))) : "")
+                ? (langkahKini ? isi(s("studio.state.explain.ACTION_REQUIRED"), { langkah: s(kunciSalinan(langkahKini.kunci, "judul")) }) : "")
                 : s(`studio.state.explain.${state.surface_state}` as never)) : ""}
         </p>
 
@@ -463,7 +465,6 @@ export default async function Paket({ params, searchParams }: { params: Params; 
           ) : (() => {
             const l = pelajaranSoal[iniPelajaran - 1];
             const ke = (n: number) => `/studio/paket/${encodeURIComponent(courseId)}?pelajaran=${n}#pin-soal-pelajaran`;
-            const isi = (k: HleEvent, v: Record<string, string>) => Object.entries(v).reduce((x, [a, b]) => x.split(`{${a}}`).join(b), sl(k));
             const gerak = (arah: "sebelum" | "sesudah") => {
               const n = arah === "sebelum" ? iniPelajaran - 1 : iniPelajaran + 1;
               const kata = sl(arah === "sebelum" ? "koleksi.sebelumnya" : "koleksi.berikutnya");
@@ -476,7 +477,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
             };
             return (
               <>
-                <p className="pin-meta" data-soal-ringkas="">{isi("studio.soal.ringkas", { soal: format.number(totalSoal, locale), pelajaran: format.number(pelajaranSoal.length, locale) })}</p>
+                <p className="pin-meta" data-soal-ringkas="">{isi(sl("studio.soal.ringkas"), { soal: format.number(totalSoal, locale), pelajaran: format.number(pelajaranSoal.length, locale) })}</p>
                 {/* the jump: a labelled Select and a button (never on change, WCAG 3.2.2); a plain GET to this page, so it works
                     with no script; FokusSoal then puts focus on the lesson's heading */}
                 <form method="get" className="pin-soal-lompat">
@@ -502,14 +503,14 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                   {l.soal.length === 0 ? <p className="pin-ket">{sl("studio.soal.kosong")}</p> : (
                     <ol className="pin-soal-daftar">
                       {l.soal.map((q, qi) => {
-                        const posisi = isi("studio.soal.posisi", { i: format.number(sebelumIni + qi + 1, locale), n: format.number(totalSoal, locale) });
+                        const posisi = isi(sl("studio.soal.posisi"), { i: format.number(sebelumIni + qi + 1, locale), n: format.number(totalSoal, locale) });
                         const sunt = suntinganDari.get(q.id) ?? null;
                         const koreksiQ = koreksiDari.get(q.id) ?? null;
                         if (ubahIni === q.id) {
                           return (
                             <li key={q.id} className="pin-soal" id={`soal-${q.id}`}>
                               <FormSoal s={sl} course={courseId} pelajaran={iniPelajaran}
-                                judul={isi("studio.soal.ubah.judul", { posisi })} soal={q} lesson={l.id} suntingan={sunt}
+                                judul={isi(sl("studio.soal.ubah.judul"), { posisi })} soal={q} lesson={l.id} suntingan={sunt}
                                 tujuan={tujuanPaket} objektifKini={objektif.get(q.id) ?? []} masalah={c1Masalah} basi={basiOleh}
                                 pemilik={pemilik} ditolak={sp.c1h === "gagal" && sp.c1s === q.id} bolehHapus adaKegunaan={[]} />
                             </li>
@@ -544,7 +545,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                                       </p>
                                       {/* F1-R1b: a rationale a confirmed key correction withdrew is owed, and says so (INV-03 as amended) */}
                                       {o.alasan === null ? (
-                                        <p className="pin-opsi-alasan" data-alasan-ditarik=""><strong>{sl("studio.soal.alasan_ditarik").replace("{x}", o.label)}</strong></p>
+                                        <p className="pin-opsi-alasan" data-alasan-ditarik=""><strong>{isi(sl("studio.soal.alasan_ditarik"), { x: o.label })}</strong></p>
                                       ) : (
                                         <p className="pin-opsi-alasan">{sl("studio.soal.alasan")}: <TeksBaris teks={o.alasan} /></p>
                                       )}
@@ -568,7 +569,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                               ) : null}
                               {/* Daisy Q5: the attribution the page requires, once a question was changed in the app */}
                               {sunt?.diubah_pada ? (
-                                <p className="pin-ket-3" data-soal-diubah={q.id}>{isi("studio.soal.diubah_oleh", { nama: sunt.nama_pengubah ?? "—", waktu: when(sunt.diubah_pada) })}</p>
+                                <p className="pin-ket-3" data-soal-diubah={q.id}>{isi(sl("studio.soal.diubah_oleh"), { nama: sunt.nama_pengubah ?? "—", waktu: when(sunt.diubah_pada) })}</p>
                               ) : null}
                               {asalDari.has(q.id) ? (
                                 <AsalAiKartu s={sl} a={asalDari.get(q.id)!} course={courseId} pelajaran={iniPelajaran} posisi={posisi}
@@ -620,7 +621,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                     tambahIni === l.id ? (
                       <div id={`tambah-${l.id}`}>
                         <FormSoal s={sl} course={courseId} pelajaran={iniPelajaran}
-                          judul={isi("studio.soal.tambah.judul", { pelajaran: l.judul })} soal={null} lesson={l.id} suntingan={null}
+                          judul={isi(sl("studio.soal.tambah.judul"), { pelajaran: l.judul })} soal={null} lesson={l.id} suntingan={null}
                           tujuan={tujuanPaket} objektifKini={[]} masalah={c1Masalah} basi={null}
                           pemilik={pemilik} ditolak={sp.c1h === "gagal" && sp.tambah === l.id} bolehHapus={false} adaKegunaan={adaKegunaan} />
                       </div>
@@ -640,7 +641,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
                   <nav className="pin-pager" aria-label={sl("studio.soal.pager_label")} data-soal-pager="">
                     <span className="pin-pager-gerak">
                       {gerak("sebelum")}
-                      <span className="pin-pager-posisi" aria-live="polite">{isi("studio.soal.pelajaran_dari", { i: format.number(iniPelajaran, locale), n: format.number(pelajaranSoal.length, locale) })}</span>
+                      <span className="pin-pager-posisi" aria-live="polite">{isi(sl("studio.soal.pelajaran_dari"), { i: format.number(iniPelajaran, locale), n: format.number(pelajaranSoal.length, locale) })}</span>
                       {gerak("sesudah")}
                     </span>
                   </nav>
@@ -762,7 +763,7 @@ export default async function Paket({ params, searchParams }: { params: Params; 
           <form action={buangDrafAksi} className="pin-actions">
             <input type="hidden" name="course" value={courseId} />
             <KonfirmasiBahaya id="buang-draf" tombol={sl("studio.soal.buang")}
-              tanya={isiK("studio.soal.buang.tanya", { judul: course.title, n: format.number(totalSoal, locale) })}
+              tanya={isi(s("studio.soal.buang.tanya"), { judul: course.title, n: format.number(totalSoal, locale) })}
               ya={sl("studio.soal.buang.ya")} batal={sl("studio.soal.batal")} sibuk={s("tombol.memproses")} />
           </form>
         </section>
