@@ -4,6 +4,7 @@ import { t, type HleEvent, type Locale, type Persona } from "@/lib/hle";
 import { tanggal } from "@/lib/tanggal";
 import { supabaseServer } from "@/lib/supabase/server";
 import { HARI_PERINGATAN, type PeranBerakhir } from "@/lib/peran-kontrak";
+import { isi } from "@/lib/isi";
 
 /**
  * B0 · THE HOLDER'S OWN NOTICE. On a role holder's home, from seven days before one of their own roles ends
@@ -29,7 +30,7 @@ export default async function PeranSayaBerakhir({ locale, persona = "staff" }: {
         const kunci: HleEvent = sendiri ? "peran.saya.berakhir_sendiri" : r.role === "SYSTEM_ADMIN" || !r.tempat ? "peran.saya.berakhir_platform" : "peran.saya.berakhir";
         return (
           <p key={r.id} data-peran-saya-baris={r.id} data-sisa-hari={r.sisa_hari}>
-            {s(kunci).replace("{peran}", peran(r.role)).replace("{tempat}", r.tempat ?? "").replace("{tanggal}", tanggal(r.valid_until, "baca", locale, r.zona))}
+            {isi(s(kunci), { peran: peran(r.role), tempat: r.tempat ?? "", tanggal: tanggal(r.valid_until, "baca", locale, r.zona) })}
             {sendiri ? <> <Link className="pin-tautan" href={`/konfigurasi/roles?perpanjang=${r.id}#perpanjang`}>{s("peran.saya.buka")}</Link></> : null}
           </p>
         );

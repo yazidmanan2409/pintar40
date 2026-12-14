@@ -216,7 +216,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
   const terbaca = kelasBanyak.length > 0 && kelasBanyak.every((k) => k.dikecualikan !== undefined);
   const kecuali = jumlahDikecualikan(kelasBanyak);
   const bagianKecuali = ([["AKUN", "aktivasi.kelas.banyak.akun"], ["STAF", "aktivasi.kelas.banyak.staf"], ["PENDATAAN", "aktivasi.kelas.banyak.pendataan"]] as const)
-    .filter(([a]) => kecuali[a] > 0).map(([a, k]) => s(k).replace("{n}", String(kecuali[a])));
+    .filter(([a]) => kecuali[a] > 0).map(([a, k]) => isi(s(k), { n: String(kecuali[a]) }));
   const kelasDipilih = kelas.find((x) => x.id === pilihKelas);
   return (
     <>
@@ -310,7 +310,7 @@ export default function FormAktivasi({ locale, orang, adminSistem, kelas = [], p
                     {/* Daisy (10:30Z): the name bold, as in the other rows */}
                     {(() => {
                       const [sebelum, sesudah = ""] = s(staf.keadaan === "BERAKHIR" ? "aktivasi.staf.peran_berakhir" : "aktivasi.staf.tanpa_peran").split("{nama}");
-                      return <>{sebelum}<strong>{o.display_name}</strong>{sesudah.replace("{tanggal}", staf.tanggal)}</>;
+                      return <>{sebelum}<strong>{o.display_name}</strong>{isi(sesudah, { tanggal: staf.tanggal })}</>;
                     })()}
                     {" · "}<span className="pin-num">{o.institutional_id}</span>
                   </p>

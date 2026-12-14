@@ -13,6 +13,8 @@ import ts from "typescript";
 
 const [sitesFile, prefix, ...flags] = process.argv.slice(2);
 const write = flags.includes("--write");
+const any = flags.includes("--any"); // also computed-key, variable and other-shape sentences (the fills are checked structurally by L1; L2 for a computed key is the hand check)
+const skip = new Set((flags.find((f) => f.startsWith("--skip=")) ?? "").slice(7).split(",").filter(Boolean));
 const flat = flags.includes("--flat"); // only the files directly in the directory, not its subdirectories
 const root = process.cwd();
 const d = JSON.parse(fs.readFileSync(sitesFile, "utf8"));
@@ -47,7 +49,7 @@ for (const [file, sites] of [...byFile].sort()) {
       while (isRep(c)) { links.unshift(c); c = c.expression.expression; }
       const first = Math.min(...links.map((l) => sf.getLineAndCharacterOfPosition(l.expression.name.getStart()).line + 1));
       const s = mine.get(first);
-      if (s && s.kind === "literal" && s.l2 === "match") {
+      if (s && !skip.has(s.file.replace(/^src\//, "") + ":" + s.line) && ((s.kind === "literal" && s.l2 === "match") || (any && s.l2 !== "MISMATCH"))) {
         const why = [];
         if (bound) why.push("the name isi is bound in the file");
         const phs = [];

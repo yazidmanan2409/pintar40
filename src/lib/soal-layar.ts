@@ -82,7 +82,7 @@ export function bidangMasalah(m: MasalahSoal): string {
 
 /** Daisy's three sentences where she wrote them; her pattern for the reason; the upload's own sentence otherwise. */
 export function kalimatMasalah(m: MasalahSoal, s: (k: HleEvent) => string): string {
-  const x = (k: HleEvent) => s(k).replace("{x}", m.label ?? "");
+  const x = (k: HleEvent) => isi(s(k), { x: m.label ?? "" });
   switch (m.code) {
     case "ITEM_CORRECT_MISSING": case "ITEM_CORRECT_TOO_MANY": return s("studio.soal.v.kunci");
     case "ITEM_QUESTION_MISSING": return s("studio.soal.v.pertanyaan_kosong");
@@ -117,7 +117,7 @@ export function kalimatKodeC1(kode: string | undefined, s: (k: HleEvent) => stri
 export function kataPerubahan(p: PerubahanSoal | null | undefined, s: (k: HleEvent) => string): string[] {
   if (!p) return [];
   const out: string[] = [];
-  const x = (k: HleEvent, v: string) => s(k).replace("{x}", v);
+  const x = (k: HleEvent, v: string) => isi(s(k), { x: v });
   if (p.key) out.push(isi(s("studio.soal.riwayat.kunci"), { dari: p.key.from.join(", ") || "—", ke: p.key.to.join(", ") || "—" }));
   if (p.stimulus) out.push(s("studio.soal.riwayat.bacaan"));
   if (p.stem) out.push(s("studio.soal.riwayat.pertanyaan"));

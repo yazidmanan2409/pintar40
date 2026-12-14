@@ -99,7 +99,9 @@ export default async function KoreksiKunci({ params, searchParams }: {
             <p data-kunci-selesai="">{isi(s("studio.kunci.selesai"), { n: angka(d.sesi_selesai), waktu: when(d.diputuskan_pada, locale) })}</p>
             {/* KC1: a class that had started stays on its test; never drawn at 0 */}
             {(d.penugasan_dilewati ?? 0) > 0 ? (
-              <p data-kunci-kelas-mulai="">{s(d.penugasan_dilewati === 1 ? "studio.kunci.selesai.kelas_mulai.satu" : "studio.kunci.selesai.kelas_mulai.banyak").replace("{n}", angka(d.penugasan_dilewati ?? 0))}</p>
+              <p data-kunci-kelas-mulai="">{isi(s(d.penugasan_dilewati === 1 ? "studio.kunci.selesai.kelas_mulai.satu" : "studio.kunci.selesai.kelas_mulai.banyak"), {
+                n: angka(d.penugasan_dilewati ?? 0),
+              })}</p>
             ) : null}
           </>
         ) : d.status === "DECLINED" ? (

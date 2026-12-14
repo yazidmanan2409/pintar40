@@ -1588,7 +1588,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                                 m: String(w.ditahan ?? 0),
                               })
                                 // A2b (Daisy, A2B-PERPANJANG-KATA §2): a planned window under way says what follows, in its scope
-                                : w.jenis === "PLANNED" && w.keadaan === "AKTIF" ? sl(kunciAkhiriTanya(w)).replace("{kelas}", (w.kelas ?? []).join(", "))
+                                : w.jenis === "PLANNED" && w.keadaan === "AKTIF" ? isi(sl(kunciAkhiriTanya(w)), { kelas: (w.kelas ?? []).join(", ") })
                                 : sl("config.pemeliharaan.akhiri.tanya")} ya={kata}
                               batal={s("bahaya.batal")} nama="aksi" nilai="AKHIRI"
                               // A2b (Daisy, C-6): a planned window's early end opens as its confirmation, the reason inside it
@@ -2407,7 +2407,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
                                 return s(`kenaikan.keputusan.${h.keputusan.toLowerCase()}` as HleEvent);
                               };
                               // §4.4.2: the counts by outcome, as approved («6 murid: 4 naik, 1 tinggal kelas, 1 keluar»)
-                              const rincian = hitungKeputusan(hs).map(([k, n]) => s(`audit.kenaikan.n.${k.toLowerCase()}` as HleEvent).replace("{n}", String(n))).join(", ");
+                              const rincian = hitungKeputusan(hs).map(([k, n]) => isi(s(`audit.kenaikan.n.${k.toLowerCase()}` as HleEvent), { n: String(n) })).join(", ");
                               return (<>
                                 {hs.length ? (<details className="pin-disclosure mt-1" data-jejak-run={hs.length}>
                                   <summary className="cursor-pointer text-ink-3">{isi(s("audit.kenaikan.ringkas"), { n: String(hs.length), rincian })}<Ikon nama="chevron-down" kelas="pin-chevron" /></summary>

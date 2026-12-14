@@ -136,7 +136,9 @@ export default async function Tinjau({ searchParams }: { searchParams: Promise<{
                   <div key={m.item} id={`laporan-${m.item}`} className="pin-row" data-laporan-masuk={m.item}>
                     <span className="pin-title">{s("studio.kunci.laporan.judul")}</span>
                     <span className="pin-rowmeta">
-                      <span>{s(m.laporan === 1 ? "studio.kunci.laporan.jumlah.satu" : "studio.kunci.laporan.jumlah.banyak").replace("{n}", String(m.laporan))}</span>
+                      <span>{isi(s(m.laporan === 1 ? "studio.kunci.laporan.jumlah.satu" : "studio.kunci.laporan.jumlah.banyak"), {
+                        n: String(m.laporan),
+                      })}</span>
                       {SEBAB.filter((k) => (m.sebab[k] ?? 0) > 0).map((k) => <span key={k}>{s(KUNCI_SEBAB[k])}: {m.sebab[k]}</span>)}
                       <Link href={`/studio/paket/${m.course}`}>{s("studio.tinjau.laporan.buka")}</Link>
                       <FormTutup item={m.item} s={s} ditolak={tutup === "gagal" && soalTutup === m.item} pemilik={me ?? ""} />

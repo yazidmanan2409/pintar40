@@ -5,6 +5,7 @@ import BarisHasil from "@/components/BarisHasil";
 import Kosong from "@/components/Kosong";
 import { aktifkanKembaliAksi, bukaKembaliAksi, tangguhkanAkunAksi } from "@/app/konfigurasi/keamanan/actions";
 import { KATEGORI_TANGGUH, type KodeAkun } from "@/lib/akun-kontrak";
+import { isi } from "@/lib/isi";
 
 export type KeadaanAkun = {
   person_id: string; nama: string | null; pintar_id: string | null; anonim: boolean;
@@ -31,8 +32,9 @@ export default function AkunPlatform({ locale, pid, pidKetik, pidSalah = false, 
   // because restoring a suspension and reopening a closure are different acts
   const galat = () => {
     if (kode === "ACCOUNT_ALREADY_SUSPENDED" && akun?.tangguh) {
-      return s(akun.tangguh.kategori === "CLOSED_AT_REQUEST" ? "akun.tinggal.galat.account_already_closed" : "akun.tinggal.galat.account_already_suspended")
-        .replace("{tanggal}", tanggal(akun.tangguh.sejak, "baca", locale));
+      return isi(s(akun.tangguh.kategori === "CLOSED_AT_REQUEST" ? "akun.tinggal.galat.account_already_closed" : "akun.tinggal.galat.account_already_suspended"), {
+        tanggal: tanggal(akun.tangguh.sejak, "baca", locale),
+      });
     }
     return s(`akun.tinggal.galat.${(kode ?? "ACCOUNT_FAILED").toLowerCase()}` as HleEvent).replace(" sejak {tanggal}", "");
   };

@@ -61,7 +61,7 @@ export default function AturPengerjaan({ kelasId, kelasNama, penugasan, baris, i
   );
   // A3 (Daisy §1): the teacher meets RECOVERY_NOTHING in their own sentence (the sitting finished or closed meanwhile)
   const pesan = (k: KodePengerjaan) => (k === "RECOVERY_NOTHING" ? s("atur.izinkan.tidak_ada")
-    : s(kunciKodePengerjaan(k)).replace("{kelas}", kelasNama ?? ""));
+    : isi(s(kunciKodePengerjaan(k)), { kelas: kelasNama ?? "" }));
   const galat = (untuk: Tindakan) => (kode && tindakan === untuk ? <BarisHasil nada="gagal">{pesan(kode)}</BarisHasil> : null);
   const pilihan = (kunci: HleEvent, nilai: string) => {
     const [depan, ...sisa] = s(kunci).split(": ");

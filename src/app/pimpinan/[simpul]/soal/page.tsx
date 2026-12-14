@@ -125,7 +125,7 @@ export default async function SoalSimpul({
                     <h2 id={kepala} className="pin-ml" tabIndex={-1}>{isi(s("pimpinan.soal.nomor"), { n: n(mulai + i) })}</h2>
                     {q.stimulus ? <p className="pin-meta"><TeksBaris teks={q.stimulus} /></p> : null}
                     <p className="pin-soal-tanya"><TeksBaris teks={q.stem} /></p>
-                    <p className="pin-meta">{s(q.presented === 1 ? "pimpinan.soal.dikerjakan.satu" : "pimpinan.soal.dikerjakan.banyak").replace("{n}", n(q.presented))}</p>
+                    <p className="pin-meta">{isi(s(q.presented === 1 ? "pimpinan.soal.dikerjakan.satu" : "pimpinan.soal.dikerjakan.banyak"), { n: n(q.presented) })}</p>
                     <ul className="pin-soal-opsi">
                       {q.options.map((o) => (
                         <li key={o.label} className={o.is_key ? "pin-opsi-kunci" : undefined}>

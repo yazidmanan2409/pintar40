@@ -61,7 +61,7 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
   const kelas = adalahUuid(sp.kn_kelas) ? sp.kn_kelas : null;
   const langkah = sp.kn_langkah === "tinjau" || sp.kn_langkah === "selesai" ? sp.kn_langkah : "keputusan";
   const tolak = sp.kn_kode ? (
-    <BarisHasil nada="gagal">{s(kunciKode(sp.kn_kode)).replace("{n}", /^\d+$/.test(sp.kn_n ?? "") ? sp.kn_n! : "")}{sp.kn_ref ? ` ${s("galat.rujukan")}: ${sp.kn_ref}.` : ""}</BarisHasil>
+    <BarisHasil nada="gagal">{isi(s(kunciKode(sp.kn_kode)), { n: /^\d+$/.test(sp.kn_n ?? "") ? sp.kn_n! : "" })}{sp.kn_ref ? ` ${s("galat.rujukan")}: ${sp.kn_ref}.` : ""}</BarisHasil>
   ) : null;
   const ulang = (extra: Record<string, string>) => `/konfigurasi/rollover?${new URLSearchParams(extra).toString()}#rollover`;
   const langkahKe = (n: 1 | 2 | 3, nama: HleEvent) => (
@@ -218,7 +218,9 @@ export default async function KenaikanKelas({ sekolah, sp, locale }: { sekolah: 
     });
     if (error) {
       return (
-        <div className="pin-kenaikan">{judulKelas}<BarisHasil nada="gagal">{s(kunciKode(error.code === "PR070" && error.details ? error.details : "ACTION_FAILED")).replace("{n}", /^\d+$/.test(error.hint ?? "") ? error.hint! : "")}</BarisHasil>
+        <div className="pin-kenaikan">{judulKelas}<BarisHasil nada="gagal">{isi(s(kunciKode(error.code === "PR070" && error.details ? error.details : "ACTION_FAILED")), {
+          n: /^\d+$/.test(error.hint ?? "") ? error.hint! : "",
+        })}</BarisHasil>
           <p><Link className="pin-tautan" href={ulang({ kn_kelas: kelas, kn_tahun: tahun.id, kn_d: sp.kn_d ?? "" })}>{s("kenaikan.tinjau.ubah")}</Link></p></div>
       );
     }

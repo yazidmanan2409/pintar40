@@ -121,7 +121,7 @@ export default async function SertifikatSekolah({ searchParams }: { searchParams
     ? await supabase.rpc("sertifikat_sekolah", { p_sekolah: lingkup, p_cari: null, p_hal: 1, p_id: diputuskanId })
     : { data: null };
   const diputuskan = ((Array.isArray(diputuskanData) ? diputuskanData : []) as Sertifikat[]).find((c) => c.id === diputuskanId) ?? null;
-  const namai = (k: HleEvent) => diputuskan ? s(k).replace("{nomor}", diputuskan.certificate_number).replace("{nama}", diputuskan.holder_name) : null;
+  const namai = (k: HleEvent) => diputuskan ? isi(s(k), { nomor: diputuskan.certificate_number, nama: diputuskan.holder_name }) : null;
   const hasilTinjau = sp.tinjau === "dikonfirmasi" ? namai("config.tinjau_sertifikat.ok_konfirmasi")
     : sp.tinjau === "dicabut" ? namai("config.tinjau_sertifikat.ok_cabut")
     : sp.tinjau === "gagal" ? s(kunciKodeKoreksi(kodeTinjau)) + (sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${s("galat.rujukan")}: ${sp.ref}.` : "")

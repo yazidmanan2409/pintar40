@@ -14,6 +14,7 @@ import AngkaTerkelola from "@/components/pimpinan/AngkaTerkelola";
 import { BarisLingkup, KartuKetiadaan } from "@/components/bukti";
 import { judulHalaman } from "@/lib/judul-halaman";
 import { supabaseServer } from "@/lib/supabase/server";
+import { isi } from "@/lib/isi";
 
 export const generateMetadata = judulHalaman("/pimpinan/[simpul]");
 
@@ -129,7 +130,9 @@ export default async function SimpulPimpinan({
             {soalRingkas.diputuskan > 0 ? (
               <p className="pin-meta" data-soal-ringkas="">
                 <Link href={`/pimpinan/${encodeURIComponent(node.id)}/soal`}>
-                  {s(soalRingkas.diputuskan === 1 ? "pimpinan.soal.diputuskan.satu" : "pimpinan.soal.diputuskan.banyak").replace("{n}", String(soalRingkas.diputuskan))}
+                  {isi(s(soalRingkas.diputuskan === 1 ? "pimpinan.soal.diputuskan.satu" : "pimpinan.soal.diputuskan.banyak"), {
+                    n: String(soalRingkas.diputuskan),
+                  })}
                 </Link>
               </p>
             ) : null}

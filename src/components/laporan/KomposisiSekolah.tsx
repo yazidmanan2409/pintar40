@@ -134,7 +134,7 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
     const n = tertahanKarena(alasan);
     if (n === 0) return [];
     const kunci = `laporan.sekolah.ranah_tertahan${tidakAdaTampil ? "_semua" : ""}.${alasan === "class" ? "kelas" : alasan === "moved" ? "pindah" : alasan === "definitions" ? "uji" : "murid"}.${n === 1 ? "satu" : "banyak"}`;
-    return [s(kunci).replace("{n}", format.number(n, locale)).replace("{m}", format.number(minimumDomain, locale))];
+    return [isi(s(kunci), { n: format.number(n, locale), m: format.number(minimumDomain, locale) })];
   });
   const urut = [...domain].filter((d) => typeof d.mean_score === "number").sort((a, b) => Number(b.mean_score) - Number(a.mean_score));
   const rendah = urut.filter((d) => Number(d.mean_score) < ZONA[0]);
@@ -274,9 +274,10 @@ export default function KomposisiSekolah({ entries, locale, tempat = {}, kesiapa
               {/* D5, D6: a row under its minimum gives its learners and no mean; sittings that recorded no Angkatan are said so */}
               {(kohort.value as Angkatan[]).filter((r) => typeof r.mean_mastery !== "number").map((r, i) => (
                 <p key={r.cohort_node_id ?? `x${i}`} className="pin-lk-arti" data-lk-tertahan="">
-                  {s(r.withheld === "class" ? "laporan.sekolah.angkatan_belum.kelas" : r.withheld === "moved" ? "laporan.sekolah.angkatan_belum.pindah" : "laporan.sekolah.angkatan_belum.murid")
-                    .replace("{nama}", r.cohort_node_id ? (tempat[r.cohort_node_id] || "—") : s("laporan.sekolah.angkatan_tak_tercatat"))
-                    .replace("{m}", format.number(Number(r.needed ?? 0), locale))}
+                  {isi(s(r.withheld === "class" ? "laporan.sekolah.angkatan_belum.kelas" : r.withheld === "moved" ? "laporan.sekolah.angkatan_belum.pindah" : "laporan.sekolah.angkatan_belum.murid"), {
+                    nama: r.cohort_node_id ? (tempat[r.cohort_node_id] || "—") : s("laporan.sekolah.angkatan_tak_tercatat"),
+                    m: format.number(Number(r.needed ?? 0), locale),
+                  })}
                 </p>
               ))}
             </>

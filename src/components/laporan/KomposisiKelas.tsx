@@ -181,25 +181,31 @@ export default function KomposisiKelas({ entries, locale, persona, jenis, target
   const topikTertahan = baris.length - berangka.length;
   const sebagian = topikTertahan > 0 ? "_sebagian" : "";
   const ekor = topikTertahan > 0
-    ? " " + s(topikTertahan === 1 ? "laporan.komposisi.topik_tertahan.satu" : "laporan.komposisi.topik_tertahan.banyak").replace("{k}", format.number(topikTertahan, locale))
+    ? " " + isi(s(topikTertahan === 1 ? "laporan.komposisi.topik_tertahan.satu" : "laporan.komposisi.topik_tertahan.banyak"), {
+      k: format.number(topikTertahan, locale),
+    })
     : "";
   if (baris.length > 0 && berangka.length === 0) {
     kalimat = isi(s("laporan.komposisi.topik_tertahan_semua"), { k: format.number(topikTertahan, locale) });
   } else if (baris.length > 0) {
     if (target !== null && bawah.length > 0) {
-      kalimat = s(`laporan.komposisi.topik_di_bawah${sebagian}`).replace("{n}", format.number(bawah.length, locale))
-        .replace("{m}", format.number(berangka.length, locale))
-        .replace("{daftar}", daftarKata(bawah.map((b) => namaTopik(b)), locale));
+      kalimat = isi(s(`laporan.komposisi.topik_di_bawah${sebagian}`), {
+        n: format.number(bawah.length, locale),
+        m: format.number(berangka.length, locale),
+        daftar: daftarKata(bawah.map((b) => namaTopik(b)), locale),
+      });
       // V2: above two, the count, the lowest and where the rest are (the list below), not a paragraph of objectives
       if (bawah.length > 2) {
         const rendah = [...bawah].sort((a, b) => Number(a.mean_score) - Number(b.mean_score))[0];
-        kalimat = s(`laporan.komposisi.topik_di_bawah_banyak${sebagian}`).replace("{n}", format.number(bawah.length, locale))
-          .replace("{m}", format.number(berangka.length, locale)).replace("{nama}", namaTopik(rendah))
-          .replace("{p}", persenJujur(Number(rendah.mean_score), locale, [target]));
+        kalimat = isi(s(`laporan.komposisi.topik_di_bawah_banyak${sebagian}`), {
+          n: format.number(bawah.length, locale),
+          m: format.number(berangka.length, locale),
+          nama: namaTopik(rendah),
+          p: persenJujur(Number(rendah.mean_score), locale, [target]),
+        });
       }
     } else if (target !== null) {
-      kalimat = s(`laporan.komposisi.topik_semua${sebagian}`).replace("{target}", persen(target))
-        .replace("{m}", format.number(berangka.length, locale));
+      kalimat = isi(s(`laporan.komposisi.topik_semua${sebagian}`), { target: persen(target), m: format.number(berangka.length, locale) });
     } else {
       const rendah = [...berangka].sort((a, b) => Number(a.mean_score) - Number(b.mean_score))[0];
       if (rendah) kalimat = isi(s("laporan.komposisi.topik_terendah"), { nama: namaTopik(rendah) });
