@@ -1,0 +1,461 @@
+/**
+ * AR-79 · F1 · THE RANDOMISATION PROOFS, the database half (F1-F4-PROOFS-PLAN.md, with Sharon's RAND-POS-SEED additions). Test-only: nothing
+ * under supabase/ or src/ changes. The behaviour is on main today; each id states a property of it, so a regression is a red test, and each
+ * carries PLANTS (a faulty variant of one function, installed in the rolled-back world) that must turn it red, so a proof that cannot fail is
+ * not a proof. The world is c1w.test.ts's: the seeded learning-cycle school, real sittings, every scenario one transaction, rolled back.
+ *
+ *   RAND-POS   a click on a displayed position through record_answer records the option SHOWN at that position, for every question and every
+ *              position of a 40-question paper (34 single choice, 6 multiple choice, five options each); a vacuity guard and a count guard
+ *   RAND-SEED  no learner and no staff role can read a sitting's shuffle seed, by a table read or through a function
+ */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { Checks, type SelfTest } from "./lib";
+import { jalankan, G, langkah, lakukan, paksa, q } from "./c1w.test";
+
+const lit = (x: string) => `'${x.replace(/'/g, "''")}'`;
+/** A faulty variant of one function: its text with one piece replaced (the plant is refused if the piece is not there). */
+const tanam = (fn: string, dari: string, jadi: string) =>
+  lakukan(null, `do $p$ declare v text := pg_get_functiondef('${fn}'::regprocedure); begin
+     if position(${lit(dari)} in v) = 0 then raise exception 'PLANT_MISSED in ${fn}'; end if;
+     execute replace(v, ${lit(dari)}, ${lit(jadi)}); end $p$`);
+type Tanam = { fn: string; dari: string; jadi: string };
+
+const BANYAK_TUNGGAL = 34;
+const BANYAK_GANDA = 6;
+const BANYAK_OPSI = 5;
+
+// ------------------------------------------------------------------ the world's own helpers (created in the scenario, in pg_temp)
+/** A paper through the real upload path: single and multiple-choice questions of five options, and the pre-test the post-test needs. */
+const PAKET = `
+create function pg_temp.rand_paket(p_title text, p_single int, p_multi int, p_opsi int)
+returns jsonb language sql immutable as $f$
+  select jsonb_build_object('courses', jsonb_build_array(jsonb_build_object(
+    'title', p_title, 'subject', 'Matematika', 'stage', 'SD', 'grade_label', 'Kelas 5',
+    'modules', jsonb_build_array(jsonb_build_object('title', 'Bab satu', 'lessons', jsonb_build_array(
+      jsonb_build_object('title', 'Pelajaran satu', 'body_markdown', 'Isi pelajaran untuk murid kelas lima.',
+        'items',
+          coalesce((select jsonb_agg(jsonb_build_object(
+              '_row', jsonb_build_object('sheet', 'Soal', 'row', k + 1),
+              'stem', format('Soal akhir nomor %s tentang pecahan?', k), 'use', 'POST_TEST',
+              'item_type', case when k > p_single then 'MCQ_MULTI' else 'MCQ_SINGLE' end,
+              'parallel_group', 'B' || k,
+              'options', (select jsonb_agg(jsonb_build_object('label', chr(64 + j), 'body', format('Teks pilihan %s untuk soal %s', chr(64 + j), k),
+                                 'is_correct', case when k > p_single then j <= 2 else j = 1 end, 'rationale', 'Alasan.') order by j)
+                            from generate_series(1, p_opsi) j)))
+             from generate_series(1, p_single + p_multi) k), '[]'::jsonb)
+          || coalesce((select jsonb_agg(jsonb_build_object(
+              '_row', jsonb_build_object('sheet', 'Soal', 'row', 200 + k), 'stem', format('Soal awal nomor %s tentang pecahan?', k),
+              'use', 'PRE_TEST', 'parallel_group', 'A' || k,
+              'options', jsonb_build_array(jsonb_build_object('label', 'A', 'body', 'Tepat', 'is_correct', true, 'rationale', 'x'),
+                                           jsonb_build_object('label', 'B', 'body', 'Lain', 'is_correct', false, 'rationale', 'y'))))
+             from generate_series(1, 3) k), '[]'::jsonb)
+          || jsonb_build_array(jsonb_build_object('stem', 'Pertanyaan latihan?', 'options', jsonb_build_array(
+                jsonb_build_object('label', 'A', 'body', 'Tepat', 'is_correct', true, 'rationale', 'x'),
+                jsonb_build_object('label', 'B', 'body', 'Lain', 'is_correct', false, 'rationale', 'y'))))
+      )))))))
+$f$`;
+
+/** A learner starts the post-test (the pre-test finished first); the sitting's id is kept under c1.<p_kunci>. */
+const MULAI = `
+create function pg_temp.rand_mulai(p_murid text, p_kunci text)
+returns void language plpgsql as $f$
+declare v_s uuid; v_aa uuid := current_setting('c1.rp_post')::uuid;
+begin
+  perform selftest.as_user_uid(current_setting('c1.u_' || p_murid)::uuid);
+  perform selftest.pre_finished_for(v_aa);
+  v_s := public.start_learning_session(v_aa);
+  perform selftest.as_owner();
+  perform set_config('c1.' || p_kunci, v_s::text, true);
+end $f$`;
+
+/**
+ * RAND-POS's probe. The paper as the learner reads it (session_paper); then, for every question and every displayed position, a click through
+ * record_answer (a fresh client sequence each time), the stored label read as the owner, and the text of that label compared with the text the
+ * learner was shown at that position. Multiple choice: each single position and one fixed pair (positions 2 and 4).
+ */
+const POS = `
+create function pg_temp.rand_pos(p_s uuid, p_murid uuid)
+returns jsonb language plpgsql as $f$
+declare
+  v_paper jsonb; k jsonb; e jsonb; v_seq int := 1000; v_pi uuid; v_item uuid; v_type text; v_opsi jsonb; v_n int; p int;
+  v_stored jsonb; v_teks text; v_dicek int := 0; v_harap int := 0; v_pasang int := 0; v_buruk jsonb := '[]'::jsonb; v_kembar int := 0;
+  v_acak int := 0; v_tunggal int := 0; v_lab text[]; v_urut text[]; v_baca text[]; v_set text[]; v_pi1 uuid; v_nol text; v_lebih text;
+begin
+  perform selftest.as_user_uid(p_murid);
+  select jsonb_agg(jsonb_build_object('pi', t.presented_item_id, 'q', t.posisi, 'm', t.muatan) order by t.posisi) into v_paper
+    from public.session_paper(p_s) t;
+  perform selftest.as_owner();
+  for k in select * from jsonb_array_elements(v_paper) loop
+    v_pi := (k ->> 'pi')::uuid; v_opsi := k -> 'm' -> 'opsi'; v_type := k -> 'm' ->> 'item_type'; v_n := jsonb_array_length(v_opsi);
+    select x.item_id into v_item from public.presented_items x where x.id = v_pi;
+    v_harap := v_harap + v_n;
+    if (select count(distinct o ->> 'teks') from jsonb_array_elements(v_opsi) o) <> v_n then v_kembar := v_kembar + 1; end if;
+    if v_type = 'MCQ_SINGLE' then
+      v_tunggal := v_tunggal + 1;
+      if v_pi1 is null then v_pi1 := v_pi; end if;
+      select array_agg(d.label order by d.display_position) into v_lab from public.option_display_order(p_s, v_item) d;
+      select array_agg(l order by l collate "C") into v_urut from unnest(v_lab) l;
+      if v_lab <> v_urut then v_acak := v_acak + 1; end if;
+    end if;
+    for e in select * from jsonb_array_elements(v_opsi) loop
+      p := (e ->> 'posisi')::int; v_seq := v_seq + 1;
+      perform selftest.as_user_uid(p_murid);
+      perform public.record_answer(v_pi, v_seq, jsonb_build_object('posisi', case when v_type = 'MCQ_MULTI' then jsonb_build_array(p) else to_jsonb(p) end));
+      perform selftest.as_owner();
+      select r.value -> 'pilihan' into v_stored from public.responses r where r.presented_item_id = v_pi and r.client_seq = v_seq;
+      select o.body into v_teks from public.item_options o
+       where o.item_id = v_item and o.label = case when v_type = 'MCQ_MULTI' then v_stored ->> 0 else v_stored #>> '{}' end;
+      v_dicek := v_dicek + 1;
+      if v_teks is distinct from (e ->> 'teks') or (v_type = 'MCQ_MULTI' and jsonb_array_length(v_stored) <> 1) then
+        v_buruk := v_buruk || jsonb_build_object('soal', (k ->> 'q')::int, 'posisi', p::text, 'jenis', v_type);
+      end if;
+    end loop;
+    if v_type = 'MCQ_MULTI' then
+      v_seq := v_seq + 1;
+      perform selftest.as_user_uid(p_murid);
+      perform public.record_answer(v_pi, v_seq, jsonb_build_object('posisi', jsonb_build_array(2, 4)));
+      perform selftest.as_owner();
+      select r.value -> 'pilihan' into v_stored from public.responses r where r.presented_item_id = v_pi and r.client_seq = v_seq;
+      select array_agg(o.body order by o.body) into v_baca from public.item_options o
+       where o.item_id = v_item and o.label in (select jsonb_array_elements_text(v_stored));
+      select array_agg(x ->> 'teks' order by x ->> 'teks') into v_set from jsonb_array_elements(v_opsi) x where (x ->> 'posisi')::int in (2, 4);
+      v_pasang := v_pasang + 1;
+      if v_baca is distinct from v_set then v_buruk := v_buruk || jsonb_build_object('soal', (k ->> 'q')::int, 'posisi', '2+4', 'jenis', v_type); end if;
+    end if;
+  end loop;
+  -- a position that does not exist is refused: none, and one past the last
+  begin
+    perform selftest.as_user_uid(p_murid);
+    perform public.record_answer(v_pi1, v_seq + 1, jsonb_build_object('posisi', 0));
+    v_nol := 'ACCEPTED';
+  exception when others then v_nol := sqlerrm; end;
+  begin
+    perform selftest.as_user_uid(p_murid);
+    perform public.record_answer(v_pi1, v_seq + 2, jsonb_build_object('posisi', 6));
+    v_lebih := 'ACCEPTED';
+  exception when others then v_lebih := sqlerrm; end;
+  perform selftest.as_owner();
+  return jsonb_build_object('soal', jsonb_array_length(v_paper), 'dicek', v_dicek, 'harap', v_harap, 'pasang', v_pasang, 'buruk', v_buruk,
+    'kembar', v_kembar, 'acak', v_acak, 'tunggal', v_tunggal, 'nol', v_nol, 'lebih', v_lebih);
+end $f$`;
+
+
+// ------------------------------------------------------------------ RAND-SEED's helpers
+/** One probe as an identity (a person with a sign-in, or anon), run inside a sub-transaction that is rolled back; the answer or the refusal is kept as text. */
+const PANGGIL = `
+create function pg_temp.rand_panggil(p_uid uuid, p_anon boolean, p_sql text)
+returns text language plpgsql as $f$
+declare v_out text; v_val text;
+begin
+  begin
+    if p_anon then perform selftest.as_anon(); elsif p_uid is not null then perform selftest.as_user_uid(p_uid); else perform selftest.as_owner(); end if;
+    execute p_sql into v_val;
+    v_out := 'ok:' || coalesce(v_val, '');
+    raise exception 'RAND_UNDO';
+  exception when others then
+    if sqlerrm <> 'RAND_UNDO' then v_out := sqlstate || ':' || sqlerrm; end if;
+  end;
+  perform selftest.as_owner();
+  return v_out;
+end $f$`;
+
+/** (a) the catalog: who holds a privilege on the column, and which relations carry it */
+const SEED_A = `
+create function pg_temp.rand_seed_a() returns jsonb language sql as $f$
+  select jsonb_build_object(
+    'baris', (select count(*) from information_schema.column_privileges where column_name = 'shuffle_seed' and grantee in ('anon', 'authenticated', 'PUBLIC')),
+    'anon', has_column_privilege('anon', 'public.assessment_sessions', 'shuffle_seed', 'select'),
+    'auth', has_column_privilege('authenticated', 'public.assessment_sessions', 'shuffle_seed', 'select'),
+    'relasi', (select coalesce(jsonb_agg(n.nspname || '.' || c.relname order by n.nspname, c.relname), '[]'::jsonb)
+                 from pg_attribute a join pg_class c on c.oid = a.attrelid join pg_namespace n on n.oid = c.relnamespace
+                where a.attname = 'shuffle_seed' and not a.attisdropped and a.attnum > 0 and c.relkind in ('r', 'v', 'm', 'f', 'p')))
+$f$`;
+
+/** the functions that name the sitting row and serialise a bare row whole, and are not the sitting's row: each named with its reason */
+const DINAMAI: Record<string, string> = {
+  jawaban_untuk_pemeriksaan: "serialises v_kasus, the list of integrity signals, for the audit row; not the sitting",
+  penghentian_dampak: "serialises p_kelas, an array of class ids, for a maintenance window; not the sitting",
+};
+
+/** (c) the function surface, by the catalog, over every function an app role can execute (anon, authenticated, or PUBLIC through either) */
+const SEED_C = `
+create function pg_temp.rand_seed_c() returns jsonb language sql as $f$
+  with f as (
+    select p.oid, n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' as nama, p.proname, p.prosrc, p.prorettype, p.proargnames
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname not in ('pg_catalog', 'information_schema', 'selftest') and n.nspname !~ '^pg_(temp|toast)'
+       and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute')))
+  select jsonb_build_object(
+    'n', (select count(*) from f),
+    'nama', (select coalesce(jsonb_agg(f.nama order by f.nama), '[]'::jsonb) from f
+              where f.prosrc ~* 'shuffle_seed' or 'shuffle_seed' = any (coalesce(f.proargnames, '{}'::text[]))),
+    'baris', (select coalesce(jsonb_agg(f.nama order by f.nama), '[]'::jsonb) from f
+               where f.prorettype in ('public.assessment_sessions'::regtype, (select t.typarray from pg_type t where t.oid = 'public.assessment_sessions'::regtype))),
+    'utuh', (select coalesce(jsonb_agg(f.nama order by f.nama), '[]'::jsonb) from f
+              where f.prosrc ~* 'assessment_sessions' and f.prosrc ~* '(to_jsonb|to_json|row_to_json)\\(\\s*[a-z_][a-z_0-9]*\\s*\\)'
+                and f.proname <> all (array[${Object.keys(DINAMAI).map(lit).join(", ")}])),
+    'dalam_ada', (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace
+                    and p.proname in ('assemble_session', 'enforce_session_provenance', 'option_display_order', 'seeded_index')),
+    'dalam', (select coalesce(jsonb_agg(p.proname order by p.proname), '[]'::jsonb) from pg_proc p where p.pronamespace = 'public'::regnamespace
+               and p.proname in ('assemble_session', 'enforce_session_provenance', 'option_display_order', 'seeded_index')
+               and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute')
+                    or exists (select 1 from aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) x where x.grantee = 0 and x.privilege_type = 'EXECUTE'))))
+$f$`;
+
+/** (b) a direct read of the column, and a select of every column, as each identity: refused with 42501, the value in neither the answer nor the message */
+const SEED_B = `
+create function pg_temp.rand_seed_b(p_s uuid, p_siapa jsonb) returns jsonb language plpgsql as $f$
+declare w jsonb; out jsonb := '[]'::jsonb; a boolean; u uuid;
+begin
+  for w in select * from jsonb_array_elements(p_siapa) loop
+    a := (w ->> 'nama') = 'anon'; u := nullif(w ->> 'uid', '')::uuid;
+    out := out || jsonb_build_object('nama', w ->> 'nama',
+      'kolom', pg_temp.rand_panggil(u, a, format('select shuffle_seed::text from public.assessment_sessions where id = %L', p_s)),
+      'semua', pg_temp.rand_panggil(u, a, 'select count(*)::text from (select * from public.assessment_sessions) x'));
+  end loop;
+  return out;
+end $f$`;
+
+/**
+ * (d) the canary. Every function in public that an authenticated person can execute and whose signature takes a sitting, a presented item, a
+ * class or an assignment is called, as each identity, with the fixture's ids; the answer or the refusal is searched, as text, for the seed's
+ * decimal and hexadecimal forms. A function whose arguments it cannot supply is LISTED, with the argument, never silently skipped.
+ */
+const SEED_D = `
+create function pg_temp.rand_seed_d(p_kanari bigint, p_siapa jsonb) returns jsonb language plpgsql as $f$
+declare
+  f record; w jsonb; i int; v_n int; v_nama text; v_tipe oid; v_mode text; v_argn int; v_pakai text[]; v_hilang text[]; v_pos int;
+  v_id text; v_sql text; v_res text; v_dec text := p_kanari::text; v_hex text := to_hex(p_kanari);
+  v_bocor jsonb := '[]'::jsonb; v_tak jsonb := '[]'::jsonb; v_fn int := 0; v_panggil int := 0; v_in int; v_def int;
+  v_rs text := current_setting('c1.rs'); v_pi text; v_item text;
+begin
+  select x.id, x.item_id into v_pi, v_item from public.presented_items x where x.session_id = v_rs::uuid order by x.position limit 1;
+  for f in select p.oid, p.proname, p.proargnames, p.proargmodes, p.proallargtypes, p.proargtypes, p.pronargs, p.pronargdefaults, pg_get_function_identity_arguments(p.oid) ia
+             from pg_proc p
+            where p.pronamespace = 'public'::regnamespace and p.prokind = 'f' and has_function_privilege('authenticated', p.oid, 'execute')
+              and coalesce(array_to_string(p.proargnames, ','), '') ~* 'session|sesi|presented|class|kelas|assign|penugasan|p_aa|p_la'
+            order by p.proname, p.oid loop
+    v_pakai := '{}'; v_hilang := '{}'; v_in := 0;
+    v_n := coalesce(array_length(f.proallargtypes, 1), f.pronargs);
+    select count(*) into v_argn from generate_series(1, v_n) g where coalesce(f.proargmodes[g], 'i') in ('i', 'b', 'v');
+    v_def := f.pronargdefaults;
+    for i in 1..v_n loop
+      v_mode := coalesce(f.proargmodes[i], 'i');
+      continue when v_mode not in ('i', 'b', 'v');
+      v_in := v_in + 1;
+      v_nama := f.proargnames[i];
+      v_tipe := coalesce(f.proallargtypes[i], f.proargtypes[i - 1]);
+      v_id := case
+        when v_nama is null or v_tipe <> 'uuid'::regtype then null
+        when v_nama ~* 'presented' then v_pi
+        when v_nama ~* 'session|sesi' then v_rs
+        when v_nama ~* 'kelas|class' then current_setting('c1.kelas')
+        when v_nama ~* 'assessment|aa' then current_setting('c1.rp_post')
+        when v_nama ~* 'assign|penugasan|^p_la' then current_setting('c1.rp_la')
+        when v_nama ~* 'item' then v_item
+        else null end;
+      if v_id is not null then v_pakai := v_pakai || format('%I => %L::uuid', v_nama, v_id);
+      elsif v_nama is not null and v_tipe = 'text'::regtype then v_pakai := v_pakai || format('%I => %L::text', v_nama, 'rand');
+      elsif v_nama is not null and v_tipe in ('integer'::regtype, 'smallint'::regtype, 'bigint'::regtype) then v_pakai := v_pakai || format('%I => 1::%s', v_nama, format_type(v_tipe, null));
+      elsif v_nama is not null and v_tipe = 'boolean'::regtype then v_pakai := v_pakai || format('%I => false', v_nama);
+      elsif v_nama is not null and v_tipe = 'jsonb'::regtype then v_pakai := v_pakai || format('%I => %L::jsonb', v_nama, '{}');
+      elsif v_nama is not null and v_tipe = 'timestamp with time zone'::regtype then v_pakai := v_pakai || format('%I => now()', v_nama);
+      elsif v_in > v_argn - v_def then null;
+      else v_hilang := v_hilang || (coalesce(v_nama, '$' || v_in) || ' ' || format_type(v_tipe, null)); end if;
+    end loop;
+    if cardinality(v_hilang) > 0 then
+      v_tak := v_tak || to_jsonb(f.proname || '(' || f.ia || '): needs ' || array_to_string(v_hilang, ', '));
+      continue;
+    end if;
+    v_sql := format('select coalesce(string_agg(x::text, %L), %L) from public.%I(%s) x', '|', '', f.proname, array_to_string(v_pakai, ', '));
+    v_fn := v_fn + 1;
+    for w in select * from jsonb_array_elements(p_siapa) loop
+      v_res := pg_temp.rand_panggil(nullif(w ->> 'uid', '')::uuid, (w ->> 'nama') = 'anon', v_sql);
+      v_panggil := v_panggil + 1;
+      if position(v_dec in v_res) > 0 or position(v_hex in lower(v_res)) > 0 then
+        v_bocor := v_bocor || jsonb_build_object('fungsi', f.proname, 'siapa', w ->> 'nama', 'di', case when v_res like 'ok:%' then 'the answer' else 'the refusal' end);
+      end if;
+    end loop;
+  end loop;
+  return jsonb_build_object('fungsi', v_fn, 'panggilan', v_panggil, 'bocor', v_bocor, 'tak', v_tak);
+end $f$`;
+
+/** The world: the paper, its release, the class's assignment, two learners, the first one's sitting started (c1.rs). */
+function dunia(tambah: string[] = []): string[] {
+  return [
+    `perform selftest.as_owner();`,
+    `execute ${q(PAKET)};`, `execute ${q(MULAI)};`, `execute ${q(POS)};`,
+    `execute ${q(PANGGIL)};`, `execute ${q(SEED_A)};`, `execute ${q(SEED_B)};`, `execute ${q(SEED_C)};`, `execute ${q(SEED_D)};`,
+    `declare r record; begin
+       select * into r from selftest.f13_release(current_setting('c1.inst')::uuid, pg_temp.rand_paket('RAND ' || current_setting('c1.tag'), ${BANYAK_TUNGGAL}, ${BANYAK_GANDA}, ${BANYAK_OPSI}));
+       perform selftest.pass_mark(current_setting('c1.inst')::uuid, r.course);
+       perform set_config('c1.rp', r.course::text, true);
+       perform set_config('c1.rp_rel', r.release::text, true);
+     end;`,
+    `perform pg_temp.c1_beri('rp');`,
+    `perform pg_temp.c1_murid('m1'); perform pg_temp.c1_murid('m2');`,
+    `perform pg_temp.rand_mulai('m1', 'rs');`,
+    ...tambah,
+  ];
+}
+
+const memo = new Map<string, Record<string, string> | null>();
+function lari(c: Checks, repoRoot: string, kunci: string, badan: () => string[]): Record<string, string> | null {
+  if (memo.has(kunci)) {
+    if (memo.get(kunci) === null) c.expect(false, `the scenario «${kunci}» could not run (its first reader says why)`);
+    return memo.get(kunci)!;
+  }
+  const m = jalankan(c, repoRoot, badan());
+  memo.set(kunci, m);
+  return m;
+}
+const json = (v: string | undefined): any => {
+  try { return JSON.parse((v ?? "").replace(/^ok:/, "")); } catch { return undefined; }
+};
+
+// ------------------------------------------------------------------ RAND-POS
+const SESI = G("rs");
+const PROBE_POS = [langkah("pos", null, `select pg_temp.rand_pos(${SESI}, ${G("u_m1")})::text`)];
+const RECORD_ANSWER = "public.record_answer(uuid,integer,jsonb,timestamp with time zone,public.receipt_mode)";
+const SESSION_PAPER = "public.session_paper(uuid)";
+const LOOKUP_TUNGGAL = "select d.label into v_label from public.option_display_order(v_session, v_item) d";
+const LOOKUP_GANDA = "into v_labels\n      from public.option_display_order(v_session, v_item) d";
+
+/** the plants: where the answer path or the paper stops agreeing with itself (the owner's P-POS-1, and P-POS-2 and P-POS-3 beside it) */
+const PLANT_POS: Array<{ nama: string; tanam: Tanam }> = [
+  { nama: "P-POS-1 the single-choice answer path maps the position through the UNSHUFFLED order (the owner's plant)",
+    tanam: { fn: RECORD_ANSWER, dari: LOOKUP_TUNGGAL,
+      jadi: `select d.label into v_label from (select o.label, (row_number() over (order by o.label collate "C"))::integer as display_position from public.item_options o where o.item_id = v_item) d` } },
+  { nama: "P-POS-2 the multiple-choice answer path maps its positions through the unshuffled order",
+    tanam: { fn: RECORD_ANSWER, dari: LOOKUP_GANDA,
+      jadi: `into v_labels\n      from (select o.label, (row_number() over (order by o.label collate "C"))::integer as display_position from public.item_options o where o.item_id = v_item) d` } },
+  { nama: "P-POS-3 the paper and the answer path disagree: the paper draws option A's text where option B sits, and the reverse",
+    tanam: { fn: SESSION_PAPER, dari: "o.label = d.label",
+      jadi: "o.label = case d.label when 'A' then 'B' when 'B' then 'A' else d.label end" } },
+];
+
+function bacaPos(c: Checks, m: Record<string, string> | null, siapa: string): any {
+  const p = json(m?.pos);
+  if (!c.expect(p !== undefined, `${siapa}: the probe returned nothing readable: ${m?.pos}`)) return null;
+  return p;
+}
+/** what the unplanted code must satisfy, and what a plant must break */
+function periksaPos(c: Checks, p: any, siapa: string): string[] {
+  const salah: string[] = [];
+  const harap = (BANYAK_TUNGGAL + BANYAK_GANDA) * BANYAK_OPSI;
+  if (p.soal !== BANYAK_TUNGGAL + BANYAK_GANDA) salah.push(`the paper holds ${p.soal} questions, expected ${BANYAK_TUNGGAL + BANYAK_GANDA}`);
+  if (p.kembar !== 0) salah.push(`${p.kembar} question(s) show two options with the same text, so a position could not tell them apart`);
+  if (p.tunggal !== BANYAK_TUNGGAL) salah.push(`${p.tunggal} single-choice questions, expected ${BANYAK_TUNGGAL}`);
+  if (p.acak < 20) salah.push(`not shuffled enough to prove anything: ${p.acak} of ${p.tunggal} single-choice questions are drawn out of label order, at least 20 are required`);
+  if (p.dicek !== harap || p.harap !== harap) salah.push(`count guard: ${p.dicek} clicks were checked, ${p.harap} options were shown, ${harap} expected`);
+  if (p.pasang !== BANYAK_GANDA) salah.push(`count guard: ${p.pasang} position pairs checked, ${BANYAK_GANDA} expected`);
+  if (!/no option at display position/.test(p.nol)) salah.push(`position 0 was not refused as a missing option: ${p.nol}`);
+  if (!/no option at display position/.test(p.lebih)) salah.push(`position 6 was not refused as a missing option: ${p.lebih}`);
+  for (const b of p.buruk as Array<{ soal: number; posisi: string; jenis: string }>) salah.push(`question ${b.soal} (${b.jenis}) position ${b.posisi}: the stored option is not the one shown there`);
+  return salah.map((s) => `${siapa}: ${s}`);
+}
+
+
+// ------------------------------------------------------------------ RAND-SEED
+const KANARI = 7283910465827361;
+const SIAPA_NAMA = ["m2", "m1", "guru", "kadep", "admin", "dekan", "sys", "pdpeserta", "pdkepala"] as const;
+const SIAPA_LABEL: Record<string, string> = {
+  m2: "an unrelated learner", m1: "the sitting's learner", guru: "a teacher", kadep: "a head of department", admin: "the school administrator",
+  dekan: "the dean", sys: "the platform administrator", pdpeserta: "a professional-learning participant", pdkepala: "a professional-learning head", anon: "a signed-out caller",
+};
+const SIAPA = `jsonb_build_array(${SIAPA_NAMA.map((n) => `jsonb_build_object('nama', '${n}', 'uid', current_setting('c1.u_${n}'))`).join(", ")}, jsonb_build_object('nama', 'anon', 'uid', null))`;
+/** the people: each a real person with a sign-in (selftest.f11_user), the professional-learning pair through the fixture that expresses entitlement as enrolment and membership */
+const ORANG_SEED = [
+  `perform pg_temp.c1_orang('dekan', 'DEAN', (select n.parent_id from public.org_nodes n where n.id = current_setting('c1.kelas_lama')::uuid));`,
+  `perform pg_temp.c1_orang('pdpeserta', 'EDUCATOR', (select o.id from public.org_nodes o where o.institution_id = current_setting('c1.inst')::uuid and o.kind = 'INSTITUTION'));`,
+  `declare r record; begin
+     select * into r from selftest.wp6_pd(current_setting('c1.inst')::uuid, (select o.id from public.org_nodes o where o.institution_id = current_setting('c1.inst')::uuid and o.kind = 'FACULTY' order by o.created_at limit 1),
+                                          current_setting('c1.p_pdpeserta')::uuid, current_setting('c1.u_admin')::uuid);
+     perform set_config('c1.pdnode', r.node::text, true);
+   end;`,
+  `perform pg_temp.c1_orang('pdkepala', 'HEAD_OF_DEPARTMENT', current_setting('c1.pdnode')::uuid);`,
+];
+const PROBE_SEED = [
+  paksa(`update public.assessment_sessions set shuffle_seed = ${KANARI} where id = ${SESI}`),
+  langkah("sa", null, `select pg_temp.rand_seed_a()::text`),
+  langkah("sb", null, `select pg_temp.rand_seed_b(${SESI}, ${SIAPA})::text`),
+  langkah("sc", null, `select pg_temp.rand_seed_c()::text`),
+  langkah("sd", null, `select pg_temp.rand_seed_d(${KANARI}, ${SIAPA})::text`),
+];
+const PLANT_SEED: Array<{ nama: string; ubah: string[]; merah: Array<"a" | "b" | "c" | "d"> }> = [
+  { nama: "P-SEED-1 the seed column is granted to authenticated (the owner's plant)", merah: ["a", "b"],
+    ubah: [lakukan(null, `grant select (shuffle_seed) on public.assessment_sessions to authenticated`)] },
+  { nama: "P-SEED-2 an executable function returns the seed (session_state's stage is prefixed with it)", merah: ["c", "d"],
+    ubah: [tanam("public.session_state(uuid)", "(select c.stage from public.presented_items p", "s.shuffle_seed::text || (select c.stage from public.presented_items p")] },
+  { nama: "P-SEED-3 a view over the sitting table selects the seed and is granted to authenticated", merah: ["a"],
+    ubah: [lakukan(null, `create view public.rand_tanam_v as select s.id, s.shuffle_seed from public.assessment_sessions s`), lakukan(null, `grant select on public.rand_tanam_v to authenticated`)] },
+  { nama: "P-SEED-4 an executable function serialises the whole sitting row, without naming the seed", merah: ["c", "d"],
+    ubah: [lakukan(null, `create function public.rand_tanam_f(p_session uuid) returns jsonb language sql security definer set search_path = public as $$ select to_jsonb(s) from public.assessment_sessions s where s.id = p_session $$`),
+           lakukan(null, `grant execute on function public.rand_tanam_f(uuid) to authenticated`)] },
+];
+
+/** what the four parts find in one world (empty lists everywhere is the unplanted code) */
+function periksaSeed(c: Checks, m: Record<string, string> | null, siapa: string): { a: string[]; b: string[]; c: string[]; d: string[]; info: string } | null {
+  const a = json(m?.sa), b = json(m?.sb), cc = json(m?.sc), d = json(m?.sd);
+  if (!c.expect(a !== undefined && b !== undefined && cc !== undefined && d !== undefined, `${siapa}: a probe returned nothing readable: ${[m?.sa, m?.sb, m?.sc, m?.sd].map((x) => String(x).slice(0, 120)).join(" / ")}`)) return null;
+  const dec = String(KANARI), hex = KANARI.toString(16);
+  const mengandung = (t: string) => t.includes(dec) || t.toLowerCase().includes(hex);
+  const A: string[] = [], B: string[] = [], C: string[] = [], D: string[] = [];
+  if (a.baris > 0) A.push(`${a.baris} row(s) of column_privileges give anon, authenticated or PUBLIC a privilege on shuffle_seed`);
+  if (a.anon || a.auth) A.push(`has_column_privilege says anon=${a.anon} authenticated=${a.auth}`);
+  if (JSON.stringify(a.relasi) !== JSON.stringify(["public.assessment_sessions"])) A.push(`the relations carrying the column are ${JSON.stringify(a.relasi)}, not only public.assessment_sessions`);
+  if (b.length !== SIAPA_NAMA.length + 1) B.push(`${b.length} identities probed, expected ${SIAPA_NAMA.length + 1}`);
+  for (const x of b as Array<{ nama: string; kolom: string; semua: string }>) {
+    for (const [k, v] of [["the column", x.kolom], ["select *", x.semua]] as const) {
+      if (!String(v).startsWith("42501:")) B.push(`${SIAPA_LABEL[x.nama]}: ${k} was not refused with 42501: ${String(v).slice(0, 80)}`);
+      else if (mengandung(String(v))) B.push(`${SIAPA_LABEL[x.nama]}: the refusal of ${k} carries the value`);
+    }
+  }
+  if (cc.nama.length) C.push(`executable functions name the column: ${cc.nama.join(", ")}`);
+  if (cc.baris.length) C.push(`executable functions return the sitting row type: ${cc.baris.join(", ")}`);
+  if (cc.utuh.length) C.push(`executable functions serialise a bare row beside the sitting table and are not named with a reason: ${cc.utuh.join(", ")}`);
+  if (cc.dalam_ada !== 4) C.push(`${cc.dalam_ada} of the four internal functions found by name, expected 4`);
+  if (cc.dalam.length) C.push(`internal functions an app role can execute: ${cc.dalam.join(", ")}`);
+  for (const x of d.bocor as Array<{ fungsi: string; siapa: string; di: string }>) D.push(`${x.fungsi} leaks the seed to ${SIAPA_LABEL[x.siapa] ?? x.siapa} in ${x.di}`);
+  if (d.fungsi < 60) D.push(`only ${d.fungsi} functions were exercised; the set was 83 when this proof was written and may grow, never shrink below 60 unnoticed`);
+  return { a: A, b: B, c: C, d: D, info: `${d.fungsi} functions exercised (${d.panggilan} calls as ${SIAPA_NAMA.length + 1} identities), ${d.tak.length} listed as not callable, ${cc.n} functions executable by an app role checked by the catalog rule` };
+}
+
+export const randTests: SelfTest[] = [
+  {
+    id: "RAND-SEED",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const mundur = () => [...ORANG_SEED, ...PROBE_SEED];
+      const m = lari(c, repoRoot, "seed", () => dunia(mundur()));
+      const r = m ? periksaSeed(c, m, "unplanted") : null;
+      if (r) for (const k of ["a", "b", "c", "d"] as const) for (const x of r[k]) c.expect(false, `(${k}) ${x}`);
+      for (const x of PLANT_SEED) {
+        const mp = lari(c, repoRoot, `seed:${x.nama}`, () => dunia([...ORANG_SEED, ...x.ubah, ...PROBE_SEED]));
+        const rp = mp ? periksaSeed(c, mp, x.nama) : null;
+        if (!rp) continue;
+        for (const k of x.merah) c.expect(rp[k].length > 0, `PLANT_MISSED: ${x.nama} did not turn part (${k}) red`);
+      }
+      return c.verdict(`${r?.info ?? "?"}; no learner and no staff role (nine people with sign-ins and a signed-out caller) reads the seed by a table read, a select of every column or a function; the four plants each turn their parts red`);
+    },
+  },
+  {
+    id: "RAND-POS",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = lari(c, repoRoot, "pos", () => dunia(PROBE_POS));
+      const p = m ? bacaPos(c, m, "unplanted") : null;
+      if (p) for (const s of periksaPos(c, p, "unplanted")) c.expect(false, s);
+      for (const x of PLANT_POS) {
+        const mp = lari(c, repoRoot, `pos:${x.nama}`, () => dunia([tanam(x.tanam.fn, x.tanam.dari, x.tanam.jadi), ...PROBE_POS]));
+        const pp = mp ? bacaPos(c, mp, x.nama) : null;
+        if (!pp) continue;
+        const salah = periksaPos(c, pp, x.nama);
+        c.expect(salah.length > 0, `PLANT_MISSED: ${x.nama} did not turn RAND-POS red`);
+        c.expect(salah.some((s) => /question \d+ \(.*\) position/.test(s)), `${x.nama}: the red does not name a question and a position: ${salah.slice(0, 2).join(" | ")}`);
+      }
+      return c.verdict(`${p?.dicek ?? "?"} clicks on ${p?.soal ?? "?"} questions (${p?.acak ?? "?"} of ${p?.tunggal ?? "?"} single-choice questions out of label order): each stored option is the one shown at the clicked position; the three plants each turn it red and name the question and position`);
+    },
+  },
+];
+export type { Tanam };

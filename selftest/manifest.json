@@ -9478,6 +9478,16 @@
       "id": "W1-X03",
       "runner": "static",
       "proves": "AR-79 W1 L3, selftest/w1-render.test.ts executes a render of CariTunggu, and its rendered output: the count line with and without a typed search, in both languages: the count is drawn, never the word undefined, never an unfilled gap."
+    },
+    {
+      "id": "RAND-POS",
+      "runner": "static",
+      "proves": "AR-79 F1, selftest/rand-db.test.ts, in the database, rolled back, on a 40-question paper of five options each (34 single choice, 6 multiple choice) through the real upload, release, assignment and start path: for every question and every displayed position, a click through record_answer stores the option whose text session_paper showed at that position (multiple choice: each single position and the pair 2 and 4); a vacuity guard (at least 20 of 34 single-choice questions drawn out of label order, no two options of a question with the same text) and a count guard (200 clicks checked); positions 0 and 6 are refused; three plants (the single-choice and the multiple-choice answer path mapped through the unshuffled order, and the paper drawing two options' texts crossed) each turn it red and name the question and position"
+    },
+    {
+      "id": "RAND-SEED",
+      "runner": "static",
+      "proves": "AR-79 F1 (Sharon's RAND-SEED addition), selftest/rand-db.test.ts, in the database, rolled back: no learner and no staff role can read a sitting's shuffle seed, as nine people each with a sign-in (an unrelated learner, the sitting's learner, a teacher, a head of department, the school administrator, the dean, the platform administrator, a professional-learning participant and head) and a signed-out caller (ten identities): (a) the catalog gives anon, authenticated and PUBLIC no privilege on the column and only the sitting table carries it, (b) a direct read of the column and a select of every column are refused with 42501 and the refusal does not carry the value, (c) no function executable by an app role names the column, returns the sitting row type or serialises a bare row beside it unless named with a reason, and the four internal functions are executable by nobody, (d) a canary seed is searched for, as text, in the answer or refusal of every function taking a sitting, presented item, class or assignment; the count of functions exercised and those that could not be called are reported; four plants (the column granted, a function returning it, a view selecting it, a function serialising the whole row) each turn their parts red"
     }
   ]
 }
