@@ -30,3 +30,22 @@
 15. **A sleeping session reads messages 20–40 minutes late.** Name the exact sha in every instruction, and check the head before acting on one.
 16. **A page anchor needs scroll-margin under a sticky header,** and a focus ring needs room not to be clipped (AR-D). The 321–389 px band is still unmeasured (AR-H).
 17. **Knowledge lives in records, not in sessions.** Reconcile before retiring; renewed sessions start from the packs (7 Dec).
+
+## 3 · Lessons from 8 to 14 Dec (from the plan of record; for rationalisation)
+
+18. **Diagnose a repeated failure before retrying.** A retry spent on a persistent fault buys nothing. On 14 Dec the one permitted re-run was used before the failure was read (the proof-reuse gate, #80).
+19. **An optimisation must never become a single point of failure.** The proof-reuse gate stopped all CI on one upstream error. Degraded operation may be slower, but it must stay correct and secure: reuse evidence, else run full verification; resume, else restart the affected stages; cache, else restore; parallel, else controlled sequential. The starvation step still fails closed on a persistent error.
+20. **Evidence pinned to a sha resets wholesale.** One small fix plus a required update from main reset every specialist's evidence three times. Candidate rule, agreed in advance with Sharon: which evidence carries over when a delta demonstrably does not touch it.
+21. **Cross-page behaviour belongs in design review.** E7b's paging defect (a cursor that included report state) surfaced after freeze. Write the failing test first (it was red on the frozen head), then fix.
+22. **Counts come from scripts, with the full output kept.** «41 files» was actually 70, and «looks closed» was not closed: both came from cut-off or search-only readings.
+23. **Reconcile counts between specialists early,** from one machine-generated list (six rules against seven).
+24. **Test-world collisions are real failures.** Two fixtures shared a code and turned main ci red (8 Dec). The fix guarantees distinct codes and the test forces the clash (T1).
+25. **Main must not move under a frozen batch.** Merges are ordered; a strict up-to-date rule means an early merge forces a re-freeze (AR-D3, 8 Dec).
+26. **Check the state before retrying a call that returned nothing.** A merge call returned an empty body and had not merged (E4c); the state was read first, then the retry merged normally.
+27. **A merge is sha-pinned, and the changed files are read for protected paths first** (`.github/workflows`, `CLAUDE.md`, `.claude`, `supabase/config.toml`).
+28. **Checks follow the run's finish time, not a fixed interval,** and the walk brief names the batch's own changed screens at freeze (KC1).
+29. **Environment friction repeats runs:** database resets, an order-dependent deadlock, fixture contamination. Rationalisation candidate: deterministic fixture isolation and a pre-run reset in the harness.
+30. **Session permission boundaries can stop a push** until the owner approves it. Known in advance, that costs minutes, not an hour.
+31. **Push only after a full local preflight, quoting its last line with the head.** AR-D2 reached merge with no push after freeze and no red ci on its first cycle (7 Dec). The preflight's database half also runs in CI.
+
+TO VERIFY: Bob, that 18 to 31 match the plan of record's wording; the records above govern.

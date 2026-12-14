@@ -1,6 +1,6 @@
 # PINTAR Knowledge Base: start here
 
-**Status: IN COMPLETION (Bob, 7 Dec 2026).** All ten domain pages exist; the 7 Dec consolidation brings the working records to main. Open: gap 2 (setup from zero, re-run by a fresh session), the domain owners' AR-C and AR-D updates, and their branch records (HANDOVER §4). Then Bob declares the knowledge base complete, and **the owner assesses it independently for continuity, completeness and accuracy** (owner, 7 Dec).
+**Status: IN COMPLETION. Updated 14 Dec 2026 to main `407c5eed` (Pete; accuracy checks marked TO VERIFY). The gaps are listed in [GAPS.md](GAPS.md).** Earlier status (Bob, 7 Dec 2026): All ten domain pages exist; the 7 Dec consolidation brings the working records to main. Open: gap 2 (setup from zero, re-run by a fresh session), the domain owners' AR-C and AR-D updates, and their branch records (HANDOVER §4). Then Bob declares the knowledge base complete, and **the owner assesses it independently for continuity, completeness and accuracy** (owner, 7 Dec).
 
 ## What this is
 
