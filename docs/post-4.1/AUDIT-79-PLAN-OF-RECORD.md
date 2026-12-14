@@ -3341,3 +3341,9 @@ Owner decision, in substance:
 - E7b evidence on 9197d2b2: journeys 49189792942 success (RELEASE_SHA confirmed); Daisy words and screens PASS; Z-UX ACCEPTED. Not used for acceptance: the head will change.
 - Daisy's ordering observation exposed a real defect: the page cursor included report state, so a first report between page loads could make a page walk skip a question. E7B-D07 written first, red on 9197d2b2. Fix: pages keyed by question id alone; a reported question is first within its own page. Sharon content MET; Z-UX accepted the trade-off and will re-walk the new head.
 - New E7b head 2cef414a (merge of main def837d3 onto the fix): 5 of the 15 E7b files changed (migration page key, cursor checks, tests); the other 10 byte-identical to 9197d2b2. Push after the builder's full preflight passes. Then ci, journeys once, Daisy confirmation, Z-UX re-walk, Sharon FINAL, staging before/after, sha-pinned merge.
+
+### 14 Dec 03:35Z — Owner decision: management read scope over sitting question lists
+
+- Decision: replace the existing learner-level read for heads of department with a narrower one. Heads of department see which questions were presented in their area and how often, which supports their question-review role. Access to an individual learner's sitting history serves a specific, separately authorised purpose.
+- Kept separate from E7b: the access predates it and does not block it.
+- Handling: a separate bounded unit after E7b closes, design before code (Second Eye design; Sharon security review; the usual gates). Placement in the F/G/H programme to be proposed to the owner with the F/G/H plan. No work starts before then.
