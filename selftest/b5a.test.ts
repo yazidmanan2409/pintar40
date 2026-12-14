@@ -293,9 +293,9 @@ export const b5aTests: SelfTest[] = [
         c.expect(/>A<[\s\S]*>B<[\s\S]*>C<[\s\S]*>D<[\s\S]*>E</.test(isi) && !/>F</.test(isi) && /href="\/mengajar\/k\/bukti"/.test(isi), "the sections are not lettered A–E, or «Lihat bukti» is not linked");
         c.expect((isi.match(/<span class="pin-lk-huruf"><span class="pin-sr">Bagian <\/span>[A-E]<\/span>/g) ?? []).length === 5 && !/aria-hidden="true">[A-F]</.test(isi)
           && !/class="pin-lk-inti"[^>]*>\s*<h2/.test(isi), "a section letter is hidden from a screen reader, or a heading sits inside its card");
-        c.expect(!/data-lk="lain"/.test(isi) && !/Peserta 29/.test(t1), "a «Peserta» tile repeats the population line");
+        c.expect(!/data-lk="lain"/.test(isi) && !/Murid 29/.test(t1), "a «Murid» tile (the participants figure's label, «Peserta» before AR-G) repeats the population line");
         // …and the participants figure IS that line: it keeps its labelled place, so the template's entries stay countable (journey S23t)
-        c.expect((isi.match(/data-lk-entri="Peserta"/g) ?? []).length === 1 && /<p class="pin-meta" data-lk-entri="Peserta">31 murid di kelas ini/.test(isi),
+        c.expect((isi.match(/data-lk-entri="Murid"/g) ?? []).length === 1 && /<p class="pin-meta" data-lk-entri="Murid">31 murid di kelas ini/.test(isi),
           "the population line does not carry the participants figure's label");
         // KESETIAAN #2: no advice line under any figure
         c.expect(!/data-lk-tindakan/.test(isi) && !/Tidak perlu diulang|Fokuskan waktu tambahan/.test(t1), "an advice line is drawn under a figure");
