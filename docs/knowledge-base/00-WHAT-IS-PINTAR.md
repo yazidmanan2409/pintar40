@@ -59,9 +59,9 @@ Things that go wrong are part of the design, not afterthoughts: a lost connectio
 
 ## 6 · Why it exists
 
-PINTAR was built from a pedagogy designed with Dr Gladys (the learning cycle: diagnose, map, learn, test, measure), and from a conviction that schools hold knowledge and examination evidence they cannot easily use. The founder's aim is a product that makes a teacher discover something meaningful about a learner that would otherwise stay hidden among papers and spreadsheets, and that tells a learner not only that an answer was wrong but what to learn next, without discouragement. «Perfection is the aspiration. Trustworthiness is the standard.» (the founder's First Experience message, [A · Product](A-product.md)).
+PINTAR was built from a pedagogy designed with its educational adviser (the learning cycle: diagnose, map, learn, test, measure), and from a conviction that schools hold knowledge and examination evidence they cannot easily use. The founder's aim is a product that makes a teacher discover something meaningful about a learner that would otherwise stay hidden among papers and spreadsheets, and that tells a learner not only that an answer was wrong but what to learn next, without discouragement. «Perfection is the aspiration. Trustworthiness is the standard.» (the founder's First Experience message, [A · Product](A-product.md)).
 
-TO VERIFY: Bob, that this paragraph states Dr Gladys's role accurately (the governance records her educational acceptance of the complete platform as pending).
+TO VERIFY: Bob, that this paragraph states the educational adviser's role accurately (the governance records the adviser's educational acceptance of the complete platform as pending).
 
 ## 7 · What to read next
 
