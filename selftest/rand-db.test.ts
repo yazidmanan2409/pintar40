@@ -280,12 +280,26 @@ begin
   return jsonb_build_object('fungsi', v_fn, 'panggilan', v_panggil, 'bocor', v_bocor, 'tak', v_tak);
 end $f$`;
 
+
+/** every question of a sitting, in the order it stands on the paper, with the option labels in the order the learner is shown them */
+const URUTAN = `
+create function pg_temp.rand_urutan(p_s uuid) returns jsonb language sql as $f$
+  select coalesce(jsonb_agg(jsonb_build_object('q', x.position, 'item', x.item_id, 'opsi', (select string_agg(d.label, ',' order by d.display_position) from public.option_display_order(p_s, x.item_id) d)) order by x.position), '[]'::jsonb)
+    from public.presented_items x where x.session_id = p_s
+$f$`;
+/** the same, keyed by the question and not by its place on this sitting's paper, so two sittings of one paper can be compared question by question */
+const OPSI = `
+create function pg_temp.rand_opsi(p_s uuid) returns jsonb language sql as $f$
+  select coalesce(jsonb_agg(jsonb_build_object('item', x.item_id, 'opsi', (select string_agg(d.label, ',' order by d.display_position) from public.option_display_order(p_s, x.item_id) d)) order by x.item_id), '[]'::jsonb)
+    from public.presented_items x where x.session_id = p_s
+$f$`;
+
 /** The world: the paper, its release, the class's assignment, two learners, the first one's sitting started (c1.rs). */
-function dunia(tambah: string[] = []): string[] {
+function dunia(tambah: string[] = [], sebelum: string[] = []): string[] {
   return [
     `perform selftest.as_owner();`,
     `execute ${q(PAKET)};`, `execute ${q(MULAI)};`, `execute ${q(POS)};`,
-    `execute ${q(PANGGIL)};`, `execute ${q(SEED_A)};`, `execute ${q(SEED_B)};`, `execute ${q(SEED_C)};`, `execute ${q(SEED_D)};`,
+    `execute ${q(URUTAN)};`, `execute ${q(OPSI)};`, `execute ${q(PANGGIL)};`, `execute ${q(SEED_A)};`, `execute ${q(SEED_B)};`, `execute ${q(SEED_C)};`, `execute ${q(SEED_D)};`,
     `declare r record; begin
        select * into r from selftest.f13_release(current_setting('c1.inst')::uuid, pg_temp.rand_paket('RAND ' || current_setting('c1.tag'), ${BANYAK_TUNGGAL}, ${BANYAK_GANDA}, ${BANYAK_OPSI}));
        perform selftest.pass_mark(current_setting('c1.inst')::uuid, r.course);
@@ -294,6 +308,7 @@ function dunia(tambah: string[] = []): string[] {
      end;`,
     `perform pg_temp.c1_beri('rp');`,
     `perform pg_temp.c1_murid('m1'); perform pg_temp.c1_murid('m2');`,
+    ...sebelum,
     `perform pg_temp.rand_mulai('m1', 'rs');`,
     ...tambah,
   ];
@@ -421,7 +436,163 @@ function periksaSeed(c: Checks, m: Record<string, string> | null, siapa: string)
   return { a: A, b: B, c: C, d: D, info: `${d.fungsi} functions exercised (${d.panggilan} calls as ${SIAPA_NAMA.length + 1} identities), ${d.tak.length} listed as not callable, ${cc.n} functions executable by an app role checked by the catalog rule` };
 }
 
+
+// ------------------------------------------------------------------ RAND-GOLD and RAND-F1
+const OPTION_FN = "public.option_display_order(uuid,uuid)";
+const BIBIT = "424242424242";
+const BUTIR = "11111111-1111-4111-8111-111111111111";
+/**
+ * THE GOLDEN VECTOR. The option order is only as stable as seeded_index's hash: a server upgrade that changed it would silently reshuffle every open
+ * sitting. These literals were produced once from the function on PostgreSQL 17.6 and reviewed before they were committed. «This order is part of what
+ * a learner was shown; a change here is a decision, not a side effect.»
+ */
+const EMAS = {
+  pilihan: { A: "-1127190832481836327", B: "-7201562534959402802", C: "762956107570687639", D: "-4658312624884698220", E: "3237381039622537689" },
+  kertas: "-4446309741043659729",
+  tarikan: "7558380621902929876",
+  urutan: "B,D,A,C,E",
+};
+const PROBE_EMAS = [
+  // a fixed question with five options, written as the harness's forced edit (no items row is needed: option_display_order reads the options and the sitting)
+  ...["A", "B", "C", "D", "E"].map((l) => paksa(`insert into public.item_options (item_id, institution_id, label, body, rationale) values ('${BUTIR}', current_setting('c1.inst')::uuid, '${l}', 'Pilihan ${l}', 'Alasan ${l}.')`)),
+  paksa(`update public.assessment_sessions set shuffle_seed = ${BIBIT} where id = ${SESI}`),
+  ...["A", "B", "C", "D", "E"].map((l) => langkah(`e_${l}`, null, `select public.seeded_index(${BIBIT}::bigint, '${BUTIR}', '${l}')::text`)),
+  langkah("e_kertas", null, `select public.seeded_index(${BIBIT}::bigint, 'paper', '${BUTIR}')::text`),
+  langkah("e_tarikan", null, `select public.seeded_index(${BIBIT}::bigint, 'item', '${BUTIR}')::text`),
+  langkah("e_urutan", null, `select string_agg(d.label, ',' order by d.display_position) from public.option_display_order(${SESI}, '${BUTIR}'::uuid) d`),
+];
+
+const KERTAS = (k: string) => langkah(k, "m1", `select (select jsonb_agg(jsonb_build_object('pi', t.presented_item_id, 'q', t.posisi, 'opsi', t.muatan -> 'opsi') order by t.posisi) from public.session_paper(${SESI}) t)::text`);
+/** the sitting read as the learner (her paper) and as the owner (the labels), with time and a second sign-in between, and under the three policies */
+const PROBE_F1 = [
+  langkah("f1_baca1", null, `select pg_temp.rand_urutan(${SESI})::text`),
+  KERTAS("f1_kertas1"),
+  `perform pg_sleep(0.05);`,
+  // «another device», «after a pause»: the person signs in again (a new identity switch) and has answered something in between
+  `perform set_config('c1.pi1', (select x.id::text from public.presented_items x join public.items i on i.id = x.item_id where x.session_id = ${SESI} and i.item_type = 'MCQ_SINGLE' order by x.position limit 1), true);`,
+  lakukan("m1", `select public.record_answer(${G("pi1")}, 5001, jsonb_build_object('posisi', 1))`),
+  `perform pg_sleep(0.05);`,
+  KERTAS("f1_kertas2"),
+  `perform pg_sleep(0.05);`,
+  KERTAS("f1_kertas3"),
+  langkah("f1_baca3", null, `select pg_temp.rand_urutan(${SESI})::text`),
+  // the policy decides: NONE and ITEMS leave the options in label order (the definition is changed by the harness's forced edit)
+  paksa(`update public.assessment_definitions set shuffle_policy = 'NONE' where id = (select s.assessment_definition_id from public.assessment_sessions s where s.id = ${SESI})`),
+  langkah("f1_none", null, `select pg_temp.rand_urutan(${SESI})::text`),
+  paksa(`update public.assessment_definitions set shuffle_policy = 'ITEMS' where id = (select s.assessment_definition_id from public.assessment_sessions s where s.id = ${SESI})`),
+  langkah("f1_items", null, `select pg_temp.rand_urutan(${SESI})::text`),
+];
+
+function acak(urutan: Array<{ opsi: string }>): number {
+  return urutan.filter((u) => u.opsi !== u.opsi.split(",").sort().join(",")).length;
+}
+function periksaF1(m: Record<string, string>): string[] {
+  const salah: string[] = [];
+  const b1 = json(m.f1_baca1), b3 = json(m.f1_baca3), none = json(m.f1_none), items = json(m.f1_items);
+  if (!b1 || !b3 || !none || !items) return [`the reads returned nothing readable: ${[m.f1_baca1, m.f1_baca3, m.f1_none, m.f1_items].map((x) => String(x).slice(0, 80)).join(" / ")}`];
+  if (b1.length !== BANYAK_TUNGGAL + BANYAK_GANDA) salah.push(`the paper holds ${b1.length} questions`);
+  if (acak(b1) < 20) salah.push(`not shuffled enough to prove anything: ${acak(b1)} of ${b1.length} questions are out of label order`);
+  if (JSON.stringify(b1) !== JSON.stringify(b3)) salah.push(`the labels in order read again, after a pause with an answer given, differ from the first read (${b1.filter((u: any, i: number) => u.opsi !== b3[i].opsi).length} question(s) differ in their options)`);
+  if (m.f1_kertas1 !== m.f1_kertas2) salah.push("the learner's own paper (the question order and the option texts by position) differs after a pause and a second sign-in");
+  if (m.f1_kertas2 !== m.f1_kertas3) salah.push("the learner's own paper differs between two further reads");
+  if (!/^ok:\[\{/.test(m.f1_kertas1)) salah.push(`the learner's paper could not be read: ${m.f1_kertas1?.slice(0, 80)}`);
+  if (acak(none) !== 0) salah.push(`under NONE ${acak(none)} question(s) have options out of label order`);
+  if (acak(items) !== 0) salah.push(`under ITEMS ${acak(items)} question(s) have options out of label order`);
+  return salah;
+}
+
+function periksaEmas(m: Record<string, string>): string[] {
+  const salah: string[] = [];
+  for (const [l, v] of Object.entries(EMAS.pilihan)) if (m[`e_${l}`] !== `ok:${v}`) salah.push(`seeded_index(${BIBIT}, ${BUTIR}, '${l}') is ${m[`e_${l}`]}, pinned ${v}`);
+  if (m.e_kertas !== `ok:${EMAS.kertas}`) salah.push(`the paper salt gives ${m.e_kertas}, pinned ${EMAS.kertas}`);
+  if (m.e_tarikan !== `ok:${EMAS.tarikan}`) salah.push(`the draw salt gives ${m.e_tarikan}, pinned ${EMAS.tarikan}`);
+  if (m.e_urutan !== `ok:${EMAS.urutan}`) salah.push(`option_display_order for the pinned question and seed is ${m.e_urutan}, pinned ${EMAS.urutan}`);
+  return salah;
+}
+
+// ------------------------------------------------------------------ RAND-F2
+const SESI_2 = G("rs2"), SESI_3 = G("rs3"), SESI_4 = G("rs4");
+/** a learner answers one question, then hands the sitting in (a created sitting cannot be handed in unanswered) */
+const AKHIRI = (murid: string, sesi: string): string[] => [
+  `perform set_config('c1.pia', (select x.id::text from public.presented_items x join public.items i on i.id = x.item_id where x.session_id = ${sesi} and i.item_type = 'MCQ_SINGLE' order by x.position limit 1), true);`,
+  lakukan(murid, `select public.record_answer(${G("pia")}, 7001, jsonb_build_object('posisi', 1))`),
+  lakukan(murid, `select public.finish_my_session(${sesi})`),
+];
+const SIDIK = (k: string, sesi: string) => langkah(k, null, `select md5(pg_temp.rand_opsi(${sesi})::text)`);
+/** four sittings through the real path (two learners, each with a first attempt and a retake), then the same paper under forced seeds */
+const PROBE_F2 = [
+  `perform pg_temp.rand_mulai('m2', 'rs2');`,
+  ...AKHIRI("m1", SESI),
+  `perform pg_temp.rand_mulai('m1', 'rs3');`,
+  ...AKHIRI("m2", SESI_2),
+  `perform pg_temp.rand_mulai('m2', 'rs4');`,
+  langkah("f2_biji", null, `select string_agg(s.shuffle_seed::text, ',' order by s.id) from public.assessment_sessions s where s.id in (${SESI}, ${SESI_2}, ${SESI_3}, ${SESI_4})`),
+  langkah("f2_orang", null, `select count(distinct s.person_id) || ',' || count(*) from public.assessment_sessions s where s.id in (${SESI}, ${SESI_2}, ${SESI_3}, ${SESI_4})`),
+  SIDIK("f2_s1", SESI), SIDIK("f2_s2", SESI_2), SIDIK("f2_s3", SESI_3), SIDIK("f2_s4", SESI_4),
+  // check B: with forced seeds the order follows the seed, whatever the sitting
+  paksa(`update public.assessment_sessions set shuffle_seed = 111111111111 where id in (${SESI}, ${SESI_2})`),
+  SIDIK("f2_b_sama1", SESI), SIDIK("f2_b_sama2", SESI_2),
+  langkah("f2_b_beda_perm", null, `select count(distinct x ->> 'opsi')::text from jsonb_array_elements(pg_temp.rand_opsi(${SESI})) x`),
+  paksa(`update public.assessment_sessions set shuffle_seed = 222222222222 where id = ${SESI}`),
+  SIDIK("f2_b_beda", SESI),
+];
+function periksaF2(m: Record<string, string>): string[] {
+  const salah: string[] = [];
+  const biji = String(m.f2_biji).replace(/^ok:/, "").split(",");
+  const [orang, baris] = String(m.f2_orang).replace(/^ok:/, "").split(",").map(Number);
+  if (biji.length !== 4 || baris !== 4 || orang !== 2) return [`the four sittings were not made: ${m.f2_biji} / ${m.f2_orang}`];
+  if (new Set(biji).size === 1) salah.push(`check A: the four sittings (two learners, a retake each) all drew the same seed ${biji[0]}`);
+  const sidik = ["f2_s1", "f2_s2", "f2_s3", "f2_s4"].map((k) => m[k]);
+  for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (biji[i] !== biji[j] && sidik[i] === sidik[j]) salah.push(`check A: sittings ${i + 1} and ${j + 1} have different seeds but the same option orders`);
+  if (m.f2_b_sama1 !== m.f2_b_sama2) salah.push("check B: the same forced seed gives two different option orders on the same paper");
+  if (m.f2_b_sama1 === m.f2_b_beda) salah.push("check B: two different forced seeds give the same option orders");
+  const perm = Number(String(m.f2_b_beda_perm).replace(/^ok:/, ""));
+  if (!(perm >= 20)) salah.push(`check B: only ${perm} different arrangements of the five options among the 40 questions, so the arrangement does not depend on the question`);
+  return salah;
+}
+
 export const randTests: SelfTest[] = [
+  {
+    id: "RAND-F2",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = lari(c, repoRoot, "f2", () => dunia(PROBE_F2));
+      if (m) for (const x of periksaF2(m)) c.expect(false, x);
+      const plants: Array<{ nama: string; sebelum: string[]; tambah: string[]; cek: RegExp }> = [
+        { nama: "the seed default is a constant", sebelum: [lakukan(null, `alter table public.assessment_sessions alter column shuffle_seed set default 42`)], tambah: [], cek: /check A/ },
+        { nama: "the question is left out of the option salt", sebelum: [], tambah: [tanam(OPTION_FN, "public.seeded_index(s.shuffle_seed, p_item::text, o.label)", "public.seeded_index(s.shuffle_seed, ''::text, o.label)")], cek: /check B: only/ },
+      ];
+      for (const x of plants) {
+        const mp = lari(c, repoRoot, `f2:${x.nama}`, () => dunia([...x.tambah, ...PROBE_F2], x.sebelum));
+        if (mp) c.expect(periksaF2(mp).some((y) => x.cek.test(y)), `PLANT_MISSED: «${x.nama}» did not turn RAND-F2 red where it should`);
+      }
+      return c.verdict("four sittings of two learners, each with a retake, drew different seeds and were shown different option orders; with a forced seed the order follows the seed (the same seed gives the same order on any sitting, two seeds give two orders) and differs from question to question; the two plants (a constant seed default, the question left out of the salt) each turn it red");
+    },
+  },
+  {
+    id: "RAND-GOLD",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = lari(c, repoRoot, "emas", () => dunia(PROBE_EMAS));
+      if (m) for (const x of periksaEmas(m)) c.expect(false, x);
+      // the plant: one character of the salt joiner inside seeded_index; the vector must go red
+      const mp = lari(c, repoRoot, "emas:tanam", () => dunia([tanam("public.seeded_index(bigint,text,text)", "p_salt || '|' || p_key", "p_salt || '!' || p_key"), ...PROBE_EMAS]));
+      if (mp) c.expect(periksaEmas(mp).length > 0, "PLANT_MISSED: changing the salt joiner of seeded_index did not turn the golden vector red");
+      return c.verdict(`seeded_index is pinned for ${Object.keys(EMAS.pilihan).length} option ranks, the paper salt and the draw salt on a fixed seed and question, and option_display_order for that question is ${EMAS.urutan}; the plant (one character of the salt) turns it red`);
+    },
+  },
+  {
+    id: "RAND-F1",
+    run: async ({ repoRoot }) => {
+      const c = new Checks();
+      const m = lari(c, repoRoot, "f1", () => dunia(PROBE_F1));
+      if (m) for (const x of periksaF1(m)) c.expect(false, x);
+      // the plant: the option order takes a read-time input (chance, not a stored value); two reads then differ
+      const mp = lari(c, repoRoot, "f1:tanam", () => dunia([tanam(OPTION_FN, "public.seeded_index(s.shuffle_seed, p_item::text, o.label)", "(random() * 1000000)::bigint"), ...PROBE_F1]));
+      if (mp) c.expect(periksaF1(mp).some((x) => /differs/.test(x)), "PLANT_MISSED: an option order that depends on a read-time input did not turn RAND-F1 red");
+      return c.verdict("the order of the 40 questions and of every question's options is the same on the first read, after a pause with an answer given and a second sign-in, and on a third read; the learner's own paper is the same twice; NONE and ITEMS leave the options in label order; the plant turns it red");
+    },
+  },
   {
     id: "RAND-SEED",
     run: async ({ repoRoot }) => {

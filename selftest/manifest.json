@@ -9488,6 +9488,21 @@
       "id": "RAND-SEED",
       "runner": "static",
       "proves": "AR-79 F1 (Sharon's RAND-SEED addition), selftest/rand-db.test.ts, in the database, rolled back: no learner and no staff role can read a sitting's shuffle seed, as nine people each with a sign-in (an unrelated learner, the sitting's learner, a teacher, a head of department, the school administrator, the dean, the platform administrator, a professional-learning participant and head) and a signed-out caller (ten identities): (a) the catalog gives anon, authenticated and PUBLIC no privilege on the column and only the sitting table carries it, (b) a direct read of the column and a select of every column are refused with 42501 and the refusal does not carry the value, (c) no function executable by an app role names the column, returns the sitting row type or serialises a bare row beside it unless named with a reason, and the four internal functions are executable by nobody, (d) a canary seed is searched for, as text, in the answer or refusal of every function taking a sitting, presented item, class or assignment; the count of functions exercised and those that could not be called are reported; four plants (the column granted, a function returning it, a view selecting it, a function serialising the whole row) each turn their parts red"
+    },
+    {
+      "id": "RAND-GOLD",
+      "runner": "static",
+      "proves": "AR-79 F1 (Sharon's condition on the golden vector), selftest/rand-db.test.ts, in the database, rolled back: seeded_index and option_display_order are pinned to literals produced once from the function (a fixed seed and question: the five option ranks, the paper salt, the draw salt, and the resulting order of the five options), so a change of the hash or its salt is a decision, not a side effect; the plant (one character of the salt joiner) turns it red"
+    },
+    {
+      "id": "RAND-F1",
+      "runner": "static",
+      "proves": "AR-79 F1, selftest/rand-db.test.ts, in the database, rolled back: the order of the 40 questions and of every question's options a learner sees is the same on the first read, after a pause with an answer given and a second sign-in, and on a third read, and the learner's own paper (option texts by position) is the same twice; a vacuity guard requires the paper to be shuffled; NONE and ITEMS leave the options in label order; the plant (an option order that takes a read-time input) turns it red"
+    },
+    {
+      "id": "RAND-F2",
+      "runner": "static",
+      "proves": "AR-79 F1, selftest/rand-db.test.ts, in the database, rolled back: the order is independent per learner and per sitting: four sittings through the real start path (two learners, each with a first attempt and a retake) draw seeds that are not all equal and are shown option orders that differ wherever the seeds differ (check A); with forced seeds the order follows the seed (the same seed gives the same order on any sitting, two seeds give two orders) and the arrangement differs from question to question (check B); two plants (a constant seed default, the question left out of the salt) each turn it red"
     }
   ]
 }
