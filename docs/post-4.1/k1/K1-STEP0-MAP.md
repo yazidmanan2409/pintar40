@@ -67,3 +67,13 @@ K1 expects `src/lib/hle.ts` and `src/app/belajar/**` pages. H1 commits 3, 6, 7 m
 2. **Sharon:** the Tingkat name read (own memberships → org_nodes, plain select under row security) as a read; no new function in B.
 3. **Daisy:** §2 the two register conflicts; §3 the KATA set, including «gurumu».
 4. **Bob:** §7 file overlap.
+
+## 9 · Sharon's rulings on this map (23:59Z, `reviews/sharon` K1-STEP0-RULINGS-548bddfa.md)
+
+Recorded here so the build follows them. **Daisy's ruling on A / B / C is still to come (Bob: it is hers under ruling 117); no K1 code before it.**
+
+1. **Option B** (derive «SD» from the Tingkat's number), not A (a new write path and a migration, beyond AR-79's correction scope; the owner may choose A later, with her pre-build review). Conditions: one pure function over the learner's open placements; «kamu» only when **every** open placement is a Tingkat whose number is 1 to 6 by a **stated closed set of name shapes**; anything else (disagreement, no placement, null, 0, 7 or more, an error) is «Anda», never an exception, never «kamu» by default; the name is parsed for digits only, never echoed or logged; a table-driven test of every case with a plant («kamu» returned on error: red); the register is chosen on the server for the learner persona only, and `t(key, "public", { stage })` ignores a stage for every key (a register that varied by account on a sign-in or refusal line would be a signal about the person); one function, imported by the learner pages.
+2. **Guard:** the SD row on `sertifikat.sedang_disiapkan` is removed (no visible change). The guard extends beyond `sertifikat.*`, `verifikasi.*`, `email.*`, `cetak.*` to `auth.*`, `masuk.*`, `lupa.*`, `aktifkan.*`, `buka_kembali.*`, the `*.galat.*` keys of the sign-in and recovery screens, and every key drawn on a printed page, letter or email, **found by a script from where the key is used**, not by prefix alone; a plant per class.
+3. **Evidence:** the mapping test; the guard with plants; a before/after digest of every learner-persona key for a non-SD learner (equal); the SD key list in Daisy's addendum; Z-UX's walk of one SD learner page, ID and EN, three widths; S2 and S3 on one commit; ci and journeys with RELEASE_SHA; her FINAL. No migration under B.
+
+Consequences for §6: K1-0 also holds the usage-based guard script and its plants; K1-1's «closed set of name shapes» is a list Daisy and Sharon see before the function is written (proposed: `Kelas N`, `Tingkat N`, `Grade N`, `N`, with an optional trailing year range, N an integer 1 to 6 with no sign or leading zero); K1-2 adds the non-SD digest.
