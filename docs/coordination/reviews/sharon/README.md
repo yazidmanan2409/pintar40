@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-14 09:10Z | Verification method: evidence I require | nine requirements; carry-over only with a script, a closure check and a one-line acceptance | n/a | [VERIFICATION-EVIDENCE-REQUIREMENTS.md](VERIFICATION-EVIDENCE-REQUIREMENTS.md) |
 | 2026-12-14 08:45Z | AR-G 29 replacements: sign-in, suspended-account and refusal texts | MET: word swaps only; no change to what any text discloses | 8cfb9ea7 | [ARG-KATA-SIGNIN-REVIEW-8cfb9ea7.md](ARG-KATA-SIGNIN-REVIEW-8cfb9ea7.md) |
 | 2026-12-14 08:20Z | Dependency inventory, narrower question-level read (docs only) | reviewed; complete enough to decide scope with 4 additions (neutral record; detail to the Chief Architect) | 93c5a666 | [HOD-INVENTORY-REVIEW-93c5a666.md](HOD-INVENTORY-REVIEW-93c5a666.md) |
 | 2026-12-14 06:10Z | F/G/H prep: W1 `isi()` + F1-F4 proofs plan (design, docs only) | accepted with conditions (8 + 7); HoD inventory is next | 2015dc42 | [FGH-PREP-REVIEW-2015dc42.md](FGH-PREP-REVIEW-2015dc42.md) |
