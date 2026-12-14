@@ -3740,3 +3740,16 @@ Order: AR-E's existing closure gates first.
     - each owning unit (S1, S2a, S4, the shell, the lesson page) removes its MASIH_ADA entry when that unit is accepted;
     - FormAktivasi, FormCabut and FormTerbitUlang have no render test, by decision.
   - F/G/H stands at 2 of 12 done. Next unit: F1.
+- **14 Dec 18:54Z — F1 step 0** (ar79/f1-records 8f7c89e9, measured on main 1c3d6829; nothing built yet).
+  - **Bob, decision A:** per the units table, one PR in two parts. The eight proofs come first, as their own test-only commit: RAND-F1, F2, F3, F4A, F4C, GOLD, POS and SEED. The AR-F form foundation comes second.
+  - **Scope of the form part:** F1 builds the foundation on BarisHasil (already used in 59 files) and converts the forms that no later pass owns. A form on a page that a later unit rewrites (S1, S2a, …) converts in that unit, on this foundation.
+  - **No finding is dropped.** Each of L-77, L-84, L-88, L-90, L-91, L-120, L-125, L-130 and L-150 will be listed with the unit that closes it, and each unit's acceptance closes its rows by name.
+  - Sign-in, recovery and card forms are out of F1, pending Sharon.
+  - **Corrections to the proofs plan:**
+    - seeded_index has three salts;
+    - shuffle_policy has three values;
+    - the release gate is in start_learning_session, so the F4(a) plant moves;
+    - the plant uses clock_timestamp(), because now() stays green inside a single transaction;
+    - a new fixture is needed.
+  - **Sharon rules on:** P-1..P-5 and S-1. She also rules on F-1 (noValidate, with PINTAR as the one authority) and F-2 (the server-action check with no browser copy); Z-UX reads F-1 for accessibility.
+  - The proofs commit starts now.
