@@ -3729,3 +3729,7 @@ Order: AR-E's existing closure gates first.
   - The three {jam_zona} sentences were not seen on screen. Their byte identity rests on the render test.
   - «Mastery by topic» stays for G3b, as planned.
 - **14 Dec 18:21Z — W1 journeys 49351947217 success.** Both jobs (A and B) show RELEASE_SHA 50db5074. Awaiting S2 on 50db5074 (Second Eye) and Sharon FINAL.
+- **14 Dec 18:24Z — W1 S2 preflight PASS on 50db5074** (1793 passed, 0 failed, 1 justified skip; plants and redcase PASS).
+  - The net diff since af0983d8 is test-only, and the counted ratchet's plants were all seen red.
+  - The three render tests went in and were reverted plainly (52dfd3e3, then 7c683829), because Bob's two notes crossed. There was no force-push and no hook bypass.
+  - All of W1's gates are in except Sharon FINAL. She was sent the full evidence at 18:21Z.
