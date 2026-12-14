@@ -3753,3 +3753,12 @@ Order: AR-E's existing closure gates first.
     - a new fixture is needed.
   - **Sharon rules on:** P-1..P-5 and S-1. She also rules on F-1 (noValidate, with PINTAR as the one authority) and F-2 (the server-action check with no browser copy); Z-UX reads F-1 for accessibility.
   - The proofs commit starts now.
+- **14 Dec 19:02Z — AR-F finding table** (ar79/f1-records e61e360d, F1-FINDING-TABLE.md). Nine findings in ten rows; none dropped. Each unit closes its rows by name when it is accepted:
+  - **M1:** L-77, L-88c;
+  - **S1:** L-84, L-125;
+  - **S2a:** L-88a, L-90, L-91, L-130, L-150;
+  - **S2b:** L-88b;
+  - **S3a:** L-120.
+  - L-90 and the L-125 control are confirmed at their unit's step 0.
+  - **Bob:** F1's «one form» is UbahJadwal. F1 converts it on the foundation. S3a still closes L-120 after it rewrites the page.
+  - **The foundation:** a refusal line per field (aria-describedby and aria-invalid), focus moved to the refusal, and typed values returned. The rule stays in the server action. F-1 still waits for Sharon and Z-UX.
