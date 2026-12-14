@@ -3661,3 +3661,9 @@ Order: AR-E's existing closure gates first.
   - 226 of 274 sites converted by codemod. L1 shows 0 unapproved differences; the 6 approved ones are listed.
   - **Finding:** step 0's extractor missed fillers built from template tokens. There are nine hand-rolled fillers in 8 files, with 58 calls; the design had said three. All are retired into the one helper within W1's objective. The extractor and site table are regenerated, and the R5 shape covers them.
   - Remaining: 48 hand sites and 23 other uses, each shown to Sharon; then R1–R6 with plants, G2a, the hunk run, L3, the targeted render tests and the full preflight. G2b stays a separate commit.
+- **14 Dec 15:00Z — check-in. W1 (ar79/w1-fill ddc825d9):**
+  - Counts are unchanged by the filler finding: 274 sites in 70 files, plus 23 other uses. The 58 filler calls in 9 definitions are counted separately and are not new sites.
+  - All sites are converted: the codemod's 226 plus the hand sites (33 by its --any mode, the rest by hand, with 25 source-form pins restated). The conversion record is W1-CONVERSION-RECORD.md.
+  - R1–R6 are in place, each with a plant. On the base tree they found 1129 findings in 81 files. Now the only findings left are the two {jam_zona} sites that await Daisy's word on the two refusal sentences.
+  - The G2a lookup check is a selftest. It exempts five files that carry a finding today; Sharon is to judge that exemption against the no-allowlist rule.
+  - Open: Sharon's per-site review of the hand sites (from the conversion record), the hunk run, L3, the render tests, the preflight, then G2b.
