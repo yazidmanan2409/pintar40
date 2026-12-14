@@ -3618,3 +3618,5 @@ Order: AR-E's existing closure gates first.
     - can_on_node 73e17fff, is_system_admin 76c965bd, jawaban_untuk_pemeriksaan 53a4588a, release_is_professional f9bfc447, all identical to BEFORE.
   - Remaining: Second Eye computes the same T-md5 on a local database built from 8598a1e5, expected 149d60d7, for Sharon's S8.
 - **W1 opens** after P1's merge, per the approved order.
+- **14 Dec 14:09Z — P1 local T-md5 matches:** 149d60d7 on both policies, on a local synthetic stack reset from 8598a1e5. This equals staging. Awaiting Sharon's S8 close.
+- **W1 step 0 started:** Second Eye, branch ar79/w1-fill from 8598a1e5.
