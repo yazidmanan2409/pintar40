@@ -1,159 +1,201 @@
-# S4 route-by-route list — Z-UX, cut by the plan of record's units
+# S4 route list, revised by journey — Z-UX, from e0ada790 (main 407c5eed)
 
-Re-measured on main `407c5eed` (E7b merged): **115 routes, 74 pages and 41 route handlers.** Units from `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`, entry «9 Dec 22:20Z» (as Bob's 04:59Z message names them): M1 sign-in and recovery screens; S1 Studio; S2a Konfigurasi; S2b Pendataan, Pimpinan, Dekan; S3a Mengajar and the teacher chrome; S3b learner and certificate pages; W1/F1/H1/K1 cross-cutting, no routes of their own; **S4 = every route left.** I assigned by the route's first segment; a route whose owner I could not settle from its path is marked **DECIDE** for Bob, with my default.
+**Documents only; no implementation.** 115 routes (74 pages, 41 handlers). Per the owner's direction, routes and handlers are assigned by the human journey they serve and by who CALLS them, read in `src/`, not by path name. Units as in the plan of record (entry «9 Dec 22:20Z»). Where a code dependency decides, Second Eye is asked to confirm (see the end).
 
 ## Summary
 
-| Unit | pages | handlers |
+| Unit | pages | handlers | what it holds |
+|---|---|---|---|
+| M1 | 9 | 23 | sign-in, arriving, recovery, activation wizard, locked/device screens, sign-out, QR recovery door |
+| S1 | 11 | 1 | Studio |
+| S2a | 8 | 4 | Konfigurasi and what it calls |
+| S2b | 13 | 4 | Pendataan, Pimpinan, Dekan, and the class-card desk /aktivasi |
+| S3a | 14 | 0 | Mengajar, with professional-learning and class-intelligence pages |
+| S3b | 14 | 2 | learner pages, the certificate issue and the public check |
+| S4 | 5 | 7 | what no journey unit owns |
+
+## S4 after the revision, and why each stays
+
+S4 shrinks from 7 pages + 40 handlers to what no journey unit owns. Each row names the reason it belongs to none, and who verifies what (so S4 does not become an integration pile: a shared handler is exercised by each caller's own walk; S4 keeps only its own authorisation test).
+
+| Route | Kind | Why no unit owns it | Note |
+|---|---|---|---|
+| `/akun` | page | Account page of EVERY role, reached from the account menu on every screen (BarisSesi/MenuAkun); photo, own card for staff, «Komputer ini», sign out everywhere. No role unit owns it: a learner reaches it as well as a teacher or a dean. One dedicated account walk (ID+EN, three widths, a learner and a staff person). | genuine S4 |
+| `/api/akun/foto` | handler | Called only by FotoProfil on /akun. | with /akun |
+| `/api/akun/kartu` | handler | Two callers: /akun (staff's own card: AkunSaya, IdentitasSaya) and /aktivasi (KartuUlang, KartuJadiEmail). | SHARED /akun (S4) and /aktivasi (S2b): code dependency decides; assign to S4 with /akun, S2b asserts the call from /aktivasi |
+| `/api/assets/read-url` | handler | Callers across /studio, /belajar, /akun, /konfigurasi: one storage door. | shared infrastructure, as above |
+| `/api/assets/upload-url` | handler | THREE journeys call it: Studio upload (PanelUnggah), the profile photo (/akun) and the report's screenshot (/lapor). One storage door, no single journey. | shared infrastructure: each caller's walk exercises it in its own unit; S4 holds only its authorisation test |
+| `/api/dev/[[...tool]]` | handler | Developer tooling behind the proxy (src/proxy.ts, lib/asal.ts); no human journey. Check: absent or refused in production. | genuine S4 |
+| `/api/evaluation/assume` | handler | Called by the Evaluation Hub (/evaluasi) and lib/evaluation.ts; with /evaluasi, the evaluator's journey. | genuine S4 |
+| `/api/sesi/keluar-semua` | handler | Called by KeluarSemua on /akun and MenuAkun; the account journey. | with /akun |
+| `/evaluasi` | page | Evaluation Hub for evaluators (a facility outside production, ADR-0020); the evaluator's journey is no learner, teacher, head or admin journey, so no unit owns it. Reached from the evaluation banner and /api/evaluation/assume. | genuine S4 |
+| `/lapor` | page | «Laporkan masalah»: drawn on every screen (TautanLapor, the shell); the reporter's journey crosses all units. See the L-31 section. | genuine S4 (L-31) |
+| `/lapor/saya` | page | «Laporan saya»: the reporter's own reports, opened from the account menu and from the confirmation. See the L-31 section. | genuine S4 (L-31) |
+| `/pemeliharaan` | page | The one page the proxy sends EVERYONE to during planned or emergency maintenance (its header); a state every unit's users can meet, owned by none. Walk: planned and emergency, signed in and out. | genuine S4 |
+
+## The 11 DECIDE routes, with a recommendation and the journey reason
+
+| Route | Recommend | Journey reason |
 |---|---|---|
-| M1 | 8 | 1 |
-| S1 | 11 | 0 |
-| S2a | 8 | 0 |
-| S2b | 12 | 0 |
-| S3a | 13 | 0 |
-| S3b | 15 | 0 |
-| S4 | 7 | 40 |
+| `/terkunci` | M1 | Where a locked session is sent; the PIN resumes it, «Bukan akun Anda?» signs out and returns to the sign-in (its own header). Caller: the proxy, PenjagaSesi. |
+| `/aktifkan` | M1 | First-time activation wizard (code, name, username, password, PIN, done); reached from the sign-in code screen (/api/aktifkan/kode called by /masuk). |
+| `/aktivasi` | S2b | The administrators' desk for issuing class cards and activating people; linked from Pendataan (pendataan/[pekerjaan] «Aktivasi»), Konfigurasi's waiting list and the staff navigation. Journey: enrol a person, then give them a card. |
+| `/aktivasi/orang` | S2b | The same desk's per-person e-mail correction (FormKoreksiEmail); reached only from /aktivasi. |
+| `/auth/callback` | M1 | The e-mail sign-in link lands here (masuk/actions.ts emailRedirectTo) and exchanges the code; part of the sign-in journey. |
+| `/keluar` | M1 | Sign-out ends the session the sign-in began; called from the session menu, /akun, /terkunci, /masuk, /pemeliharaan, the proxy and 5 handlers; one door for all roles, so it is judged with the sign-in edge screens. |
+| `/verifikasi/[token]` | S3b | The public certificate check: the page a certificate's QR opens (INV-38). The certificate journey ends here. |
+| `/id/[pintarId]` | M1 | The page a PINTAR card's QR opens; its only action is the same door as /masuk/lupa/pin (PIN recovery), public. A recovery entry, not a Pendataan or learner page. |
+| `/edukator/ringkasan` | S3a | Class Learning Intelligence; opened from the class page («mengajar/[kelas]»), and also from Pimpinan and Konfigurasi. The teacher's class is the primary journey; the other two links assert entry only. |
+| `/pengembangan/[simpul]` | S3a | Professional-learning record; entered from a teacher's Bukti page (mengajar/[kelas]/bukti) and the learner row's refusal back-link. The ruled audiences (facilitator, Kepala departemen, Dekan, admin) get the same page: S3a walks it, with the HoD/Dekan personas added. |
+| `/akun` | S4 | Account page of EVERY role, reached from the account menu on every screen (BarisSesi/MenuAkun); photo, own card for staff, «Komputer ini», sign out everywhere. No role unit owns it: a learner reaches it as well as a teacher or a dean. One dedicated account walk (ID+EN, three widths, a learner and a staff person). |
 
-«Walk script naming it» is only a pointer (a script that names the path may merely sign in or redirect through it), not coverage proof.
+## L-31 — explicit journey coverage («Laporkan masalah», `/lapor`, `/lapor/saya`)
 
-## L-31
+**Who reaches it.** Any signed-in staff person, and a learner only as far as the page that tells them to tell their teacher (D-037); a signed-out visitor is not offered it.
+**From where.** (a) The «Laporkan masalah» link `TautanLapor` draws on every screen of every unit (and the shell, `CangkangPengalaman`); it carries the page and any error reference in the address. (b) The account menu's «Laporan saya» (`MenuAkun`) → `/lapor/saya`. (c) The confirmation after sending → `/lapor/saya`. (d) An error page with a reference.
+**What one dedicated walk asserts** (ID and EN, 1280/390/320; S4 owns the pages, each unit only asserts that its screens offer the link):
+1. From a screen of another unit (a Studio page, a Mengajar page, a Pendataan page) the link opens `/lapor` with that page and the error reference prefilled; the form has the four fields and the optional screenshot.
+2. A teacher or admin sends it: the answer is immediate (received, and where to follow it); the screenshot goes through `/api/assets/upload-url` (the shared handler's caller).
+3. `/lapor/saya` lists exactly that report, newest first, status «Diterima» and the next step; another reporter's report never appears.
+4. **The L-31 promise:** the page says «dalam satu hari sekolah» / «hari sekolah yang sama» only for as long as PR-12/PR-15 stand; the walk records the sentence verbatim and the state of the register, and goes RED if the promise is on screen while PR-12/PR-15 are open (the ledger's finding) — or GREEN with the softened wording once the register decides.
+5. A learner account: the page that says to tell the teacher, never the form; a signed-out visitor is not offered the link.
+Plants: a form shown to a learner; another reporter's row in «Laporan saya»; the promise string kept after the register's wording changes.
 
-`/lapor` and `/lapor/saya` are in S4 (no walk script names either); the «Laporkan masalah» link itself is drawn on every screen by `TautanLapor` and the shell, so each unit's pass will see it, and the wording fix belongs to the PR-12/PR-15 register.
+## The resumable runner (`AUDIT_LANJUT`): provisional
 
-## Routes by unit
+It stays provisional; a full rerun is the fallback and the only thing a verdict may rest on until the following is shown. What would demonstrate **real-journey use**:
+- a stopped REAL walk (an INFRA stop, not the proof script) resumed on the same frozen sha, and the resumed package compared step by step with a full run's on that sha: same step ids, same assertion ids, same verdict;
+- a resumed run on a walk with data-changing steps (E7b) showing the limit holds (half-done act → full rerun);
+- the carried steps' evidence unchanged (hashes of their PNGs and rows before and after resuming).
+What would show **evidence provenance**: each carried step marked `lanjut` with the run id and start time it came from, the BACA.txt line «Resumed from run … at …; N step(s) carried», the remote-head check (before and after) covering BOTH runs, and the world's state at resume (a database fingerprint taken at the stop and at the resume, equal). A resumed run missing any of these is VOID; a full rerun replaces it.
 
-| Unit | Route | Kind | Walk script naming it | Owner unit |
+## Handlers, by caller (what I read)
+
+Callers were found by grepping `src/` and `scripts/` for each handler's path and reading which page mounts the calling component. Handlers with no caller found in `src/`: `/api/aktifkan/periksa`, `/api/masuk/lupa/*`, `/api/masuk/buka-kembali/kirim` are named only through a contract file (`components/aktifkan/kontrak.ts`) or a form `action`; I assigned them to the screen that posts to them.
+
+## Routes
+
+| Unit | Route | Kind | Journey reason (caller read) | Note |
 |---|---|---|---|---|
-| M1 | `/aktifkan` | page | j10 | **DECIDE:** M1 (first sign-in/activation) or S4 |
-| M1 | `/aktivasi` | page | j7, j8, j8-pin | **DECIDE:** M1 (first sign-in/activation) or S4 |
-| M1 | `/aktivasi/orang` | page | — | **DECIDE:** M1 (first sign-in/activation) or S4 |
-| M1 | `/auth/callback` | page | — | **DECIDE:** M1 (sign-in callback) or S4 |
-| M1 | `/keluar` | handler | lib | **DECIDE:** M1 (sign-out) or S4 |
-| M1 | `/masuk` | page | ar-c-l166, ar-d, ar-d2, ar-d3, ar-ds-sonde, ar-e1, ar-e2a, ar-e3a, ar-e3a-ds, ar-e3b, ar-e3b-pin, ar-e4a, ar-e4a-pemilik, ar-e4b1, ar-e4b2, ar-e4b3, ar-e4c, ar-e4d, ar-e4d-kontrol, ar-e4d-sonde, ar-e4d-sonde2, ar-e5, ar-e7, ar-e7-sonde, ar-e7b, ar-kc1, ar-kc1-kata, ar-kc2, ar-kc2-pilih, arc-layar-daisy, j1, j10, j11, j12, j2, j3, j4, j5, j6, j7, j8, j9, lib | settled by path |
-| M1 | `/masuk/buka-kembali` | page | — | settled by path |
-| M1 | `/masuk/lupa` | page | ar-e3b-pin, j10 | settled by path |
-| M1 | `/terkunci` | page | j10 | **DECIDE:** M1 (PIN-recovery lock) or S4 |
-| S1 | `/studio` | page | ar-d, ar-ds-sonde, ar-e2a, ar-e3a, ar-e3a-ds, ar-e3b, ar-e4a, ar-e4a-pemilik, ar-e4b1, ar-e4d, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, ar-e7-sonde, ar-e7b, ar-kc1-kata, ar-kc2, ar-kc2-pilih, j6, j7, j8 | settled by path |
-| S1 | `/studio/bank` | page | — | settled by path |
-| S1 | `/studio/definisi` | page | j8 | settled by path |
-| S1 | `/studio/integritas` | page | ar-d | settled by path |
-| S1 | `/studio/kanonik` | page | ar-e4a, ar-e4a-pemilik, ar-e4d, ar-e4d-sonde, ar-e4d-sonde2 | settled by path |
-| S1 | `/studio/kanonik/[terbitan]` | page | ar-e4a, ar-e4a-pemilik, ar-e4d, ar-e4d-sonde, ar-e4d-sonde2 | settled by path |
-| S1 | `/studio/paket/[course]` | page | ar-d, ar-ds-sonde, ar-e2a, ar-e3a, ar-e3a-ds, ar-e3b, ar-e4a-pemilik, ar-e4b1, ar-e4d, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, j6, j7 | settled by path |
-| S1 | `/studio/pratinjau/[pelajaran]` | page | ar-e4d, ar-e4d-sonde, ar-e4d-sonde2 | settled by path |
-| S1 | `/studio/tinjau` | page | ar-d, ar-e7, ar-e7-sonde, ar-e7b, ar-kc1-kata, ar-kc2, ar-kc2-pilih, j7 | settled by path |
-| S1 | `/studio/tinjau/kunci/[koreksi]` | page | ar-d, ar-kc1-kata, ar-kc2, ar-kc2-pilih, j7 | settled by path |
-| S1 | `/studio/unggah` | page | — | settled by path |
-| S2a | `/konfigurasi` | page | ar-a-periksa, ar-e4c, ar-e4d-sonde, ar-e4d-sonde2, ar-e5, ar-kc1-kata, j12, j5, j7, j8, j8-pin, j9 | settled by path |
-| S2a | `/konfigurasi/[bagian]` | page | ar-a-periksa, ar-e4c, ar-e4d-sonde, ar-e4d-sonde2, ar-e5, ar-kc1-kata, j12, j5, j7, j8, j8-pin, j9 | settled by path |
-| S2a | `/konfigurasi/catatan-masuk` | page | — | settled by path |
-| S2a | `/konfigurasi/email-uji` | page | j12 | settled by path |
-| S2a | `/konfigurasi/keamanan` | page | — | settled by path |
-| S2a | `/konfigurasi/kesempatan` | page | — | settled by path |
-| S2a | `/konfigurasi/sertifikat` | page | ar-e4c, j7 | settled by path |
-| S2a | `/konfigurasi/staf` | page | — | settled by path |
-| S2b | `/dekan/ringkasan` | page | ar-d2, j11 | settled by path |
-| S2b | `/pendataan` | page | j8 | settled by path |
-| S2b | `/pendataan/[pekerjaan]` | page | j8 | settled by path |
-| S2b | `/pengembangan/[simpul]` | page | — | **DECIDE:** S2b (Pimpinan-like) or S4 |
-| S2b | `/pimpinan` | page | ar-d, ar-d2, ar-e7b, j11, j3, j7 | settled by path |
-| S2b | `/pimpinan/[simpul]` | page | ar-d, ar-d2, ar-e7b, j11, j3, j7 | settled by path |
-| S2b | `/pimpinan/[simpul]/murid` | page | ar-d, ar-d2, ar-e7b, j11, j3, j7 | settled by path |
-| S2b | `/pimpinan/[simpul]/murid/[orang]` | page | ar-d, ar-d2, ar-e7b, j11, j3, j7 | settled by path |
-| S2b | `/pimpinan/[simpul]/soal` | page | ar-d, ar-d2, ar-e7b, j11, j3, j7 | settled by path |
-| S2b | `/pimpinan/[simpul]/umpan-balik` | page | ar-d, ar-d2, ar-e7b, j11, j3, j7 | settled by path |
-| S2b | `/pimpinan/[simpul]/umpan-balik/[siklus]` | page | ar-d, ar-d2, ar-e7b, j11, j3, j7 | settled by path |
-| S2b | `/pimpinan/[simpul]/umpan-balik/kelas/[kelas]` | page | ar-d, ar-d2, ar-e7b, j11, j3, j7 | settled by path |
-| S3a | `/edukator/ringkasan` | page | — | **DECIDE:** S3a (teacher chrome?) or S4 |
-| S3a | `/mengajar` | page | ar-c-l166, ar-c-periksa, ar-d, ar-d2, ar-d3, ar-e4b1, ar-e4b2, ar-e4b3, ar-e4d, ar-e4d-kontrol, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, ar-kc1, arc-layar-daisy, j10, j12, j3, j4, j5 | settled by path |
-| S3a | `/mengajar/[kelas]` | page | ar-c-l166, ar-c-periksa, ar-d, ar-d2, ar-d3, ar-e4b1, ar-e4b2, ar-e4b3, ar-e4d, ar-e4d-kontrol, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, ar-kc1, arc-layar-daisy, j10, j12, j3, j4, j5 | settled by path |
-| S3a | `/mengajar/[kelas]/bukti` | page | ar-c-l166, ar-c-periksa, ar-d, ar-d2, ar-d3, ar-e4b1, ar-e4b2, ar-e4b3, ar-e4d, ar-e4d-kontrol, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, ar-kc1, arc-layar-daisy, j10, j12, j3, j4, j5 | settled by path |
-| S3a | `/mengajar/[kelas]/langkah` | page | ar-c-l166, ar-c-periksa, ar-d, ar-d2, ar-d3, ar-e4b1, ar-e4b2, ar-e4b3, ar-e4d, ar-e4d-kontrol, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, ar-kc1, arc-layar-daisy, j10, j12, j3, j4, j5 | settled by path |
-| S3a | `/mengajar/[kelas]/murid/[orang]` | page | ar-c-l166, ar-c-periksa, ar-d, ar-d2, ar-d3, ar-e4b1, ar-e4b2, ar-e4b3, ar-e4d, ar-e4d-kontrol, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, ar-kc1, arc-layar-daisy, j10, j12, j3, j4, j5 | settled by path |
-| S3a | `/mengajar/[kelas]/siapa` | page | ar-c-l166, ar-c-periksa, ar-d, ar-d2, ar-d3, ar-e4b1, ar-e4b2, ar-e4b3, ar-e4d, ar-e4d-kontrol, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, ar-kc1, arc-layar-daisy, j10, j12, j3, j4, j5 | settled by path |
-| S3a | `/mengajar/[kelas]/siapkan` | page | ar-c-l166, ar-c-periksa, ar-d, ar-d2, ar-d3, ar-e4b1, ar-e4b2, ar-e4b3, ar-e4d, ar-e4d-kontrol, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, ar-kc1, arc-layar-daisy, j10, j12, j3, j4, j5 | settled by path |
-| S3a | `/mengajar/[kelas]/soal` | page | ar-c-l166, ar-c-periksa, ar-d, ar-d2, ar-d3, ar-e4b1, ar-e4b2, ar-e4b3, ar-e4d, ar-e4d-kontrol, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, ar-kc1, arc-layar-daisy, j10, j12, j3, j4, j5 | settled by path |
-| S3a | `/mengajar/[kelas]/uji-cepat` | page | ar-c-l166, ar-c-periksa, ar-d, ar-d2, ar-d3, ar-e4b1, ar-e4b2, ar-e4b3, ar-e4d, ar-e4d-kontrol, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, ar-kc1, arc-layar-daisy, j10, j12, j3, j4, j5 | settled by path |
-| S3a | `/mengajar/[kelas]/uji-cepat/hasil` | page | ar-c-l166, ar-c-periksa, ar-d, ar-d2, ar-d3, ar-e4b1, ar-e4b2, ar-e4b3, ar-e4d, ar-e4d-kontrol, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, ar-kc1, arc-layar-daisy, j10, j12, j3, j4, j5 | settled by path |
-| S3a | `/mengajar/[kelas]/ulang` | page | ar-c-l166, ar-c-periksa, ar-d, ar-d2, ar-d3, ar-e4b1, ar-e4b2, ar-e4b3, ar-e4d, ar-e4d-kontrol, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, ar-kc1, arc-layar-daisy, j10, j12, j3, j4, j5 | settled by path |
-| S3a | `/mengajar/[kelas]/umpan-balik` | page | ar-c-l166, ar-c-periksa, ar-d, ar-d2, ar-d3, ar-e4b1, ar-e4b2, ar-e4b3, ar-e4d, ar-e4d-kontrol, ar-e4d-sonde, ar-e4d-sonde2, ar-e7, ar-kc1, arc-layar-daisy, j10, j12, j3, j4, j5 | settled by path |
-| S3b | `/belajar` | page | ar-a-periksa, ar-c-l166, ar-c-periksa, ar-e1, ar-e4d-sonde2, arc-layar-daisy, j1, j10, j12, j2, j3, j4, j5, j7 | settled by path |
-| S3b | `/belajar/[tugas]` | page | ar-a-periksa, ar-c-l166, ar-c-periksa, ar-e1, ar-e4d-sonde2, arc-layar-daisy, j1, j10, j12, j2, j3, j4, j5, j7 | settled by path |
-| S3b | `/belajar/[tugas]/hasil` | page | ar-a-periksa, ar-c-l166, ar-c-periksa, ar-e1, ar-e4d-sonde2, arc-layar-daisy, j1, j10, j12, j2, j3, j4, j5, j7 | settled by path |
-| S3b | `/belajar/[tugas]/lanjut` | page | ar-a-periksa, ar-c-l166, ar-c-periksa, ar-e1, ar-e4d-sonde2, arc-layar-daisy, j1, j10, j12, j2, j3, j4, j5, j7 | settled by path |
-| S3b | `/belajar/[tugas]/pelajaran/[pelajaran]` | page | ar-a-periksa, ar-c-l166, ar-c-periksa, ar-e1, ar-e4d-sonde2, arc-layar-daisy, j1, j10, j12, j2, j3, j4, j5, j7 | settled by path |
-| S3b | `/belajar/[tugas]/pemetaan` | page | ar-a-periksa, ar-c-l166, ar-c-periksa, ar-e1, ar-e4d-sonde2, arc-layar-daisy, j1, j10, j12, j2, j3, j4, j5, j7 | settled by path |
-| S3b | `/belajar/[tugas]/penguasaan` | page | ar-a-periksa, ar-c-l166, ar-c-periksa, ar-e1, ar-e4d-sonde2, arc-layar-daisy, j1, j10, j12, j2, j3, j4, j5, j7 | settled by path |
-| S3b | `/belajar/[tugas]/peta` | page | ar-a-periksa, ar-c-l166, ar-c-periksa, ar-e1, ar-e4d-sonde2, arc-layar-daisy, j1, j10, j12, j2, j3, j4, j5, j7 | settled by path |
-| S3b | `/belajar/[tugas]/sertifikat` | page | ar-a-periksa, ar-c-l166, ar-c-periksa, ar-e1, ar-e4d-sonde2, arc-layar-daisy, j1, j10, j12, j2, j3, j4, j5, j7 | settled by path |
-| S3b | `/belajar/asesmen/[penugasan]` | page | j5 | settled by path |
-| S3b | `/belajar/hasil` | page | ar-e4d-sonde2, arc-layar-daisy | settled by path |
-| S3b | `/belajar/sertifikat` | page | ar-a-periksa | settled by path |
-| S3b | `/belajar/umpan-balik/[siklus]` | page | — | settled by path |
-| S3b | `/id/[pintarId]` | page | — | **DECIDE:** S3b (learner ID card?) or S4 |
-| S3b | `/verifikasi/[token]` | page | ar-a-periksa, j2, j7 | **DECIDE:** S3b (certificate public check) or S4 |
-| S4 | `/` | page | — | settled by path |
-| S4 | `/akun` | page | j10, j8, j8-pin | **DECIDE:** shared by every role: S4, or follows each role's unit |
-| S4 | `/api/aktifkan/keadaan` | handler | — | handler: follows the unit of its page if that unit edits it (/api/aktifkan) |
-| S4 | `/api/aktifkan/kode` | handler | — | handler: follows the unit of its page if that unit edits it (/api/aktifkan) |
-| S4 | `/api/aktifkan/nama` | handler | — | handler: follows the unit of its page if that unit edits it (/api/aktifkan) |
-| S4 | `/api/aktifkan/password` | handler | — | handler: follows the unit of its page if that unit edits it (/api/aktifkan) |
-| S4 | `/api/aktifkan/periksa` | handler | — | handler: follows the unit of its page if that unit edits it (/api/aktifkan) |
-| S4 | `/api/aktifkan/pin` | handler | — | handler: follows the unit of its page if that unit edits it (/api/aktifkan) |
-| S4 | `/api/aktifkan/selesai` | handler | — | handler: follows the unit of its page if that unit edits it (/api/aktifkan) |
-| S4 | `/api/aktifkan/username` | handler | — | handler: follows the unit of its page if that unit edits it (/api/aktifkan) |
-| S4 | `/api/akun/aktivasi` | handler | — | handler: follows the unit of its page if that unit edits it (/api/akun) |
-| S4 | `/api/akun/email` | handler | — | handler: follows the unit of its page if that unit edits it (/api/akun) |
-| S4 | `/api/akun/foto` | handler | — | handler: follows the unit of its page if that unit edits it (/api/akun) |
-| S4 | `/api/akun/hapus-data` | handler | — | handler: follows the unit of its page if that unit edits it (/api/akun) |
-| S4 | `/api/akun/kartu` | handler | — | handler: follows the unit of its page if that unit edits it (/api/akun) |
-| S4 | `/api/akun/kartu-ke-email` | handler | — | handler: follows the unit of its page if that unit edits it (/api/akun) |
-| S4 | `/api/akun/kartu-kelas` | handler | — | handler: follows the unit of its page if that unit edits it (/api/akun) |
-| S4 | `/api/akun/kartu/kirim` | handler | — | handler: follows the unit of its page if that unit edits it (/api/akun) |
-| S4 | `/api/akun/pin` | handler | — | handler: follows the unit of its page if that unit edits it (/api/akun) |
-| S4 | `/api/assets/read-url` | handler | — | handler: follows the unit of its page if that unit edits it (/api/assets) |
-| S4 | `/api/assets/upload-url` | handler | — | handler: follows the unit of its page if that unit edits it (/api/assets) |
-| S4 | `/api/certificates/issue` | handler | — | handler: follows the unit of its page if that unit edits it (/api/certificates) |
-| S4 | `/api/dev/[[...tool]]` | handler | — | handler: follows the unit of its page if that unit edits it (/api/dev) |
-| S4 | `/api/draf-ai` | handler | j6 | handler: follows the unit of its page if that unit edits it (/api/draf-ai) |
-| S4 | `/api/email/uji` | handler | — | handler: follows the unit of its page if that unit edits it (/api/email) |
-| S4 | `/api/evaluation/assume` | handler | — | handler: follows the unit of its page if that unit edits it (/api/evaluation) |
-| S4 | `/api/keamanan/pemulihan` | handler | — | handler: follows the unit of its page if that unit edits it (/api/keamanan) |
-| S4 | `/api/masuk/buka-kembali/kirim` | handler | — | handler: follows the unit of its page if that unit edits it (/api/masuk) |
-| S4 | `/api/masuk/kartu` | handler | — | handler: follows the unit of its page if that unit edits it (/api/masuk) |
-| S4 | `/api/masuk/lupa/kode` | handler | — | handler: follows the unit of its page if that unit edits it (/api/masuk) |
-| S4 | `/api/masuk/lupa/password` | handler | — | handler: follows the unit of its page if that unit edits it (/api/masuk) |
-| S4 | `/api/masuk/lupa/periksa` | handler | — | handler: follows the unit of its page if that unit edits it (/api/masuk) |
-| S4 | `/api/masuk/lupa/pin` | handler | — | handler: follows the unit of its page if that unit edits it (/api/masuk) |
-| S4 | `/api/masuk/password` | handler | — | handler: follows the unit of its page if that unit edits it (/api/masuk) |
-| S4 | `/api/sertifikat/ganti` | handler | — | handler: follows the unit of its page if that unit edits it (/api/sertifikat) |
-| S4 | `/api/sesi/buka` | handler | — | handler: follows the unit of its page if that unit edits it (/api/sesi) |
-| S4 | `/api/sesi/detak` | handler | j10 | handler: follows the unit of its page if that unit edits it (/api/sesi) |
-| S4 | `/api/sesi/keluar-semua` | handler | — | handler: follows the unit of its page if that unit edits it (/api/sesi) |
-| S4 | `/api/sesi/kunci` | handler | — | handler: follows the unit of its page if that unit edits it (/api/sesi) |
-| S4 | `/api/sesi/perangkat` | handler | — | handler: follows the unit of its page if that unit edits it (/api/sesi) |
-| S4 | `/api/verifikasi/[token]` | handler | ar-a-periksa | handler: follows the unit of its page if that unit edits it (/api/verifikasi) |
-| S4 | `/evaluasi` | page | — | settled by path |
-| S4 | `/lapor` | page | — | settled by path |
-| S4 | `/lapor/saya` | page | — | settled by path |
-| S4 | `/mulai` | handler | — | settled by path |
-| S4 | `/pemeliharaan` | page | j12, j5 | settled by path |
-| S4 | `/perangkat` | page | j10, j12, lib | settled by path |
+| M1 | `/` | page | The arriving chooser: every sign-in ends at /mulai and then here («Saya mengajar · …»); the E7b walk starts here. |  |
+| M1 | `/aktifkan` | page | First-time activation wizard (code, name, username, password, PIN, done); reached from the sign-in code screen (/api/aktifkan/kode called by /masuk). |  |
+| M1 | `/api/aktifkan/keadaan` | handler | Activation wizard step (components/aktifkan/kontrak.ts names each); the wizard is /aktifkan, reached from the sign-in code screen. |  |
+| M1 | `/api/aktifkan/kode` | handler | Activation wizard step (components/aktifkan/kontrak.ts names each); the wizard is /aktifkan, reached from the sign-in code screen. |  |
+| M1 | `/api/aktifkan/nama` | handler | Activation wizard step (components/aktifkan/kontrak.ts names each); the wizard is /aktifkan, reached from the sign-in code screen. |  |
+| M1 | `/api/aktifkan/password` | handler | Activation wizard step (components/aktifkan/kontrak.ts names each); the wizard is /aktifkan, reached from the sign-in code screen. |  |
+| M1 | `/api/aktifkan/periksa` | handler | Activation wizard step (components/aktifkan/kontrak.ts names each); the wizard is /aktifkan, reached from the sign-in code screen. |  |
+| M1 | `/api/aktifkan/pin` | handler | Activation wizard step (components/aktifkan/kontrak.ts names each); the wizard is /aktifkan, reached from the sign-in code screen. |  |
+| M1 | `/api/aktifkan/selesai` | handler | Activation wizard step (components/aktifkan/kontrak.ts names each); the wizard is /aktifkan, reached from the sign-in code screen. |  |
+| M1 | `/api/aktifkan/username` | handler | Activation wizard step (components/aktifkan/kontrak.ts names each); the wizard is /aktifkan, reached from the sign-in code screen. |  |
+| M1 | `/api/akun/kartu/kirim` | handler | Called only by the activation wizard's contract (aktifkan/kontrak.ts). |  |
+| M1 | `/api/akun/pin` | handler | Called only by the activation wizard's contract (aktifkan/kontrak.ts): sets the PIN. |  |
+| M1 | `/api/masuk/buka-kembali/kirim` | handler | Sign-in / recovery door: called from /masuk, /masuk/buka-kembali, the card sign-in and the recovery code screens. |  |
+| M1 | `/api/masuk/kartu` | handler | Sign-in / recovery door: called from /masuk, /masuk/buka-kembali, the card sign-in and the recovery code screens. |  |
+| M1 | `/api/masuk/lupa/kode` | handler | Sign-in / recovery door: called from /masuk, /masuk/buka-kembali, the card sign-in and the recovery code screens. |  |
+| M1 | `/api/masuk/lupa/password` | handler | Sign-in / recovery door: called from /masuk, /masuk/buka-kembali, the card sign-in and the recovery code screens. |  |
+| M1 | `/api/masuk/lupa/periksa` | handler | Sign-in / recovery door: called from /masuk, /masuk/buka-kembali, the card sign-in and the recovery code screens. |  |
+| M1 | `/api/masuk/lupa/pin` | handler | Sign-in / recovery door: called from /masuk, /masuk/buka-kembali, the card sign-in and the recovery code screens. |  |
+| M1 | `/api/masuk/password` | handler | Sign-in / recovery door: called from /masuk, /masuk/buka-kembali, the card sign-in and the recovery code screens. |  |
+| M1 | `/api/sesi/buka` | handler | Called by LayarTerkunci (/terkunci): the PIN that resumes a locked session. |  |
+| M1 | `/api/sesi/detak` | handler | Called by PenjagaSesi (heartbeat) in the root layout: keeps the session; same journey. |  |
+| M1 | `/api/sesi/kunci` | handler | Called by PenjagaSesi in the root layout: locks an idle session; the journey continues at /terkunci. |  |
+| M1 | `/api/sesi/perangkat` | handler | Called by PilihPerangkat on /perangkat. |  |
+| M1 | `/auth/callback` | page | The e-mail sign-in link lands here (masuk/actions.ts emailRedirectTo) and exchanges the code; part of the sign-in journey. |  |
+| M1 | `/id/[pintarId]` | page | The page a PINTAR card's QR opens; its only action is the same door as /masuk/lupa/pin (PIN recovery), public. A recovery entry, not a Pendataan or learner page. |  |
+| M1 | `/keluar` | handler | Sign-out ends the session the sign-in began; called from the session menu, /akun, /terkunci, /masuk, /pemeliharaan, the proxy and 5 handlers; one door for all roles, so it is judged with the sign-in edge screens. | shared caller set: decided by journey (end of session), not by count |
+| M1 | `/masuk` | page | Sign-in screen / recovery screen (the unit's own screens). |  |
+| M1 | `/masuk/buka-kembali` | page | Sign-in screen / recovery screen (the unit's own screens). |  |
+| M1 | `/masuk/lupa` | page | Sign-in screen / recovery screen (the unit's own screens). |  |
+| M1 | `/mulai` | handler | «Every sign-in ends here» (its own header): password, card, link, activation, recovery all pass through it; callers /masuk, root page, konteks.ts. |  |
+| M1 | `/perangkat` | page | «Komputer siapa ini?», asked of a staff person right after sign-in on a browser that has not answered (the proxy sends them here); also opened from Akun saya. | also reached from /akun |
+| M1 | `/terkunci` | page | Where a locked session is sent; the PIN resumes it, «Bukan akun Anda?» signs out and returns to the sign-in (its own header). Caller: the proxy, PenjagaSesi. |  |
+| S1 | `/api/draf-ai` | handler | Called only by DrafAi on /studio/paket/[course]: the author's AI draft. |  |
+| S1 | `/studio` | page | The unit's own screens. |  |
+| S1 | `/studio/bank` | page | The unit's own screens. |  |
+| S1 | `/studio/definisi` | page | The unit's own screens. |  |
+| S1 | `/studio/integritas` | page | The unit's own screens. |  |
+| S1 | `/studio/kanonik` | page | The unit's own screens. |  |
+| S1 | `/studio/kanonik/[terbitan]` | page | The unit's own screens. |  |
+| S1 | `/studio/paket/[course]` | page | The unit's own screens. |  |
+| S1 | `/studio/pratinjau/[pelajaran]` | page | The unit's own screens. |  |
+| S1 | `/studio/tinjau` | page | The unit's own screens. |  |
+| S1 | `/studio/tinjau/kunci/[koreksi]` | page | The unit's own screens. |  |
+| S1 | `/studio/unggah` | page | The unit's own screens. |  |
+| S2a | `/api/akun/hapus-data` | handler | Called by AkunPlatform on /konfigurasi/keamanan (delete my data). |  |
+| S2a | `/api/email/uji` | handler | Called by FormEmailUji on /konfigurasi/email-uji. |  |
+| S2a | `/api/keamanan/pemulihan` | handler | Called by PemulihanPin on /konfigurasi/keamanan. |  |
+| S2a | `/api/sertifikat/ganti` | handler | Called only by FormTerbitUlang on /konfigurasi/sertifikat: the admin re-issues a certificate. | touches the certificate journey (S3b reads the replacement) |
+| S2a | `/konfigurasi` | page | The unit's own screens. |  |
+| S2a | `/konfigurasi/[bagian]` | page | The unit's own screens. |  |
+| S2a | `/konfigurasi/catatan-masuk` | page | The unit's own screens. |  |
+| S2a | `/konfigurasi/email-uji` | page | The unit's own screens. |  |
+| S2a | `/konfigurasi/keamanan` | page | The unit's own screens. |  |
+| S2a | `/konfigurasi/kesempatan` | page | The unit's own screens. |  |
+| S2a | `/konfigurasi/sertifikat` | page | The unit's own screens. |  |
+| S2a | `/konfigurasi/staf` | page | The unit's own screens. |  |
+| S2b | `/aktivasi` | page | The administrators' desk for issuing class cards and activating people; linked from Pendataan (pendataan/[pekerjaan] «Aktivasi»), Konfigurasi's waiting list and the staff navigation. Journey: enrol a person, then give them a card. | Konfigurasi also links it (waiting count): S2b walks it, S2a only asserts the link |
+| S2b | `/aktivasi/orang` | page | The same desk's per-person e-mail correction (FormKoreksiEmail); reached only from /aktivasi. |  |
+| S2b | `/api/akun/aktivasi` | handler | Called by FormAktivasi, LembarKartu on /aktivasi. |  |
+| S2b | `/api/akun/email` | handler | Called by FormKoreksiEmail on /aktivasi/orang. |  |
+| S2b | `/api/akun/kartu-ke-email` | handler | Called by KartuJadiEmail on /aktivasi. |  |
+| S2b | `/api/akun/kartu-kelas` | handler | Called by KartuUlang on /aktivasi. |  |
+| S2b | `/dekan/ringkasan` | page | The unit's own screens. |  |
+| S2b | `/pendataan` | page | The unit's own screens. |  |
+| S2b | `/pendataan/[pekerjaan]` | page | The unit's own screens. |  |
+| S2b | `/pimpinan` | page | The unit's own screens. |  |
+| S2b | `/pimpinan/[simpul]` | page | The unit's own screens. |  |
+| S2b | `/pimpinan/[simpul]/murid` | page | The unit's own screens. |  |
+| S2b | `/pimpinan/[simpul]/murid/[orang]` | page | The unit's own screens. |  |
+| S2b | `/pimpinan/[simpul]/soal` | page | The unit's own screens. |  |
+| S2b | `/pimpinan/[simpul]/umpan-balik` | page | The unit's own screens. |  |
+| S2b | `/pimpinan/[simpul]/umpan-balik/[siklus]` | page | The unit's own screens. |  |
+| S2b | `/pimpinan/[simpul]/umpan-balik/kelas/[kelas]` | page | The unit's own screens. |  |
+| S3a | `/edukator/ringkasan` | page | Class Learning Intelligence; opened from the class page («mengajar/[kelas]»), and also from Pimpinan and Konfigurasi. The teacher's class is the primary journey; the other two links assert entry only. | callers in S2a/S2b assert the link only |
+| S3a | `/mengajar` | page | The unit's own screens. |  |
+| S3a | `/mengajar/[kelas]` | page | The unit's own screens. |  |
+| S3a | `/mengajar/[kelas]/bukti` | page | The unit's own screens. |  |
+| S3a | `/mengajar/[kelas]/langkah` | page | The unit's own screens. |  |
+| S3a | `/mengajar/[kelas]/murid/[orang]` | page | The unit's own screens. |  |
+| S3a | `/mengajar/[kelas]/siapa` | page | The unit's own screens. |  |
+| S3a | `/mengajar/[kelas]/siapkan` | page | The unit's own screens. |  |
+| S3a | `/mengajar/[kelas]/soal` | page | The unit's own screens. |  |
+| S3a | `/mengajar/[kelas]/uji-cepat` | page | The unit's own screens. |  |
+| S3a | `/mengajar/[kelas]/uji-cepat/hasil` | page | The unit's own screens. |  |
+| S3a | `/mengajar/[kelas]/ulang` | page | The unit's own screens. |  |
+| S3a | `/mengajar/[kelas]/umpan-balik` | page | The unit's own screens. |  |
+| S3a | `/pengembangan/[simpul]` | page | Professional-learning record; entered from a teacher's Bukti page (mengajar/[kelas]/bukti) and the learner row's refusal back-link. The ruled audiences (facilitator, Kepala departemen, Dekan, admin) get the same page: S3a walks it, with the HoD/Dekan personas added. | S2b persona pass may add readers: decide |
+| S3b | `/api/certificates/issue` | handler | Called by the learner's player (belajar/_components/ItemPlayer) and lib/sertifikat.ts when the learner finishes: the certificate is issued at the end of the learner journey. |  |
+| S3b | `/api/verifikasi/[token]` | handler | Holds the signing secret and recomputes the HMAC; called only by /verifikasi/[token] (and the proxy). |  |
+| S3b | `/belajar` | page | The unit's own screens. |  |
+| S3b | `/belajar/[tugas]` | page | The unit's own screens. |  |
+| S3b | `/belajar/[tugas]/hasil` | page | The unit's own screens. |  |
+| S3b | `/belajar/[tugas]/lanjut` | page | The unit's own screens. |  |
+| S3b | `/belajar/[tugas]/pelajaran/[pelajaran]` | page | The unit's own screens. |  |
+| S3b | `/belajar/[tugas]/pemetaan` | page | The unit's own screens. |  |
+| S3b | `/belajar/[tugas]/penguasaan` | page | The unit's own screens. |  |
+| S3b | `/belajar/[tugas]/peta` | page | The unit's own screens. |  |
+| S3b | `/belajar/[tugas]/sertifikat` | page | The unit's own screens. |  |
+| S3b | `/belajar/asesmen/[penugasan]` | page | The unit's own screens. |  |
+| S3b | `/belajar/hasil` | page | The unit's own screens. |  |
+| S3b | `/belajar/sertifikat` | page | The unit's own screens. |  |
+| S3b | `/belajar/umpan-balik/[siklus]` | page | The unit's own screens. |  |
+| S3b | `/verifikasi/[token]` | page | The public certificate check: the page a certificate's QR opens (INV-38). The certificate journey ends here. |  |
+| S4 | `/akun` | page | Account page of EVERY role, reached from the account menu on every screen (BarisSesi/MenuAkun); photo, own card for staff, «Komputer ini», sign out everywhere. No role unit owns it: a learner reaches it as well as a teacher or a dean. One dedicated account walk (ID+EN, three widths, a learner and a staff person). | genuine S4 |
+| S4 | `/api/akun/foto` | handler | Called only by FotoProfil on /akun. | with /akun |
+| S4 | `/api/akun/kartu` | handler | Two callers: /akun (staff's own card: AkunSaya, IdentitasSaya) and /aktivasi (KartuUlang, KartuJadiEmail). | SHARED /akun (S4) and /aktivasi (S2b): code dependency decides; assign to S4 with /akun, S2b asserts the call from /aktivasi |
+| S4 | `/api/assets/read-url` | handler | Callers across /studio, /belajar, /akun, /konfigurasi: one storage door. | shared infrastructure, as above |
+| S4 | `/api/assets/upload-url` | handler | THREE journeys call it: Studio upload (PanelUnggah), the profile photo (/akun) and the report's screenshot (/lapor). One storage door, no single journey. | shared infrastructure: each caller's walk exercises it in its own unit; S4 holds only its authorisation test |
+| S4 | `/api/dev/[[...tool]]` | handler | Developer tooling behind the proxy (src/proxy.ts, lib/asal.ts); no human journey. Check: absent or refused in production. | genuine S4 |
+| S4 | `/api/evaluation/assume` | handler | Called by the Evaluation Hub (/evaluasi) and lib/evaluation.ts; with /evaluasi, the evaluator's journey. | genuine S4 |
+| S4 | `/api/sesi/keluar-semua` | handler | Called by KeluarSemua on /akun and MenuAkun; the account journey. | with /akun |
+| S4 | `/evaluasi` | page | Evaluation Hub for evaluators (a facility outside production, ADR-0020); the evaluator's journey is no learner, teacher, head or admin journey, so no unit owns it. Reached from the evaluation banner and /api/evaluation/assume. | genuine S4 |
+| S4 | `/lapor` | page | «Laporkan masalah»: drawn on every screen (TautanLapor, the shell); the reporter's journey crosses all units. See the L-31 section. | genuine S4 (L-31) |
+| S4 | `/lapor/saya` | page | «Laporan saya»: the reporter's own reports, opened from the account menu and from the confirmation. See the L-31 section. | genuine S4 (L-31) |
+| S4 | `/pemeliharaan` | page | The one page the proxy sends EVERYONE to during planned or emergency maintenance (its header); a state every unit's users can meet, owned by none. Walk: planned and emergency, signed in and out. | genuine S4 |
 
-## DECIDE (owner unit ambiguous)
+## For Second Eye to confirm (code dependencies decide)
 
-- `/aktifkan` (page): default M1; M1 (first sign-in/activation) or S4
-- `/aktivasi` (page): default M1; M1 (first sign-in/activation) or S4
-- `/aktivasi/orang` (page): default M1; M1 (first sign-in/activation) or S4
-- `/auth/callback` (page): default M1; M1 (sign-in callback) or S4
-- `/keluar` (handler): default M1; M1 (sign-out) or S4
-- `/terkunci` (page): default M1; M1 (PIN-recovery lock) or S4
-- `/pengembangan/[simpul]` (page): default S2b; S2b (Pimpinan-like) or S4
-- `/edukator/ringkasan` (page): default S3a; S3a (teacher chrome?) or S4
-- `/id/[pintarId]` (page): default S3b; S3b (learner ID card?) or S4
-- `/verifikasi/[token]` (page): default S3b; S3b (certificate public check) or S4
-- `/akun` (page): default S4; shared by every role: S4, or follows each role's unit
-
-## API handlers
-
-41 route handlers sit in S4 by default. A handler is judged by the database/API tests, not by a walk; if a unit changes the page that calls it, the handler follows that unit. Marked in the table by its `/api/<area>` prefix.
+- `/api/akun/kartu` (callers `/akun` and `/aktivasi`): I put it with S4's `/akun`, S2b asserting the call.
+- `/api/assets/*` (several callers): shared infrastructure in S4, exercised by each caller's walk.
+- `/api/certificates/issue` (called by the learner player and `lib/sertifikat.ts`): S3b.
+- `/api/sesi/*` (PenjagaSesi in the root layout): the sign-in/session journey, M1; `keluar-semua` with `/akun`.
