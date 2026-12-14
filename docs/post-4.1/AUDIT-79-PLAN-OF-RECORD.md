@@ -3856,3 +3856,7 @@ Order: AR-E's existing closure gates first.
   - The unknown-code plant shows Daisy's line, announced and focused: her condition is met.
   - The rest of the class page is unchanged. Evidence is at claude/audit-79-world 82be7ff8.
   - F1 now waits only on ci 49399055752 and journeys 49399755099.
+- **14 Dec 22:18Z — F1 gates green on ff6495fc** (mergeable clean; main unmoved).
+  - ci 49399055752: success, 19/19.
+  - journeys 49399755099: success, with RELEASE_SHA ff6495fc in both jobs.
+  - With S2, Z-UX and Daisy, the package is complete and sent to Sharon for FINAL.
