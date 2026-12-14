@@ -3826,3 +3826,5 @@ Order: AR-E's existing closure gates first.
   - **Z-UX** is asked for the F-1 keyboard and screen-reader walk on UbahJadwal at ff6495fc.
   - **Daisy** is asked to confirm the existing key pengerjaan.galat.sitting_failed as the fallback for an unknown refusal code. This is the only new text path.
   - Second Eye starts H1 step 0 on a records branch.
+- **14 Dec 21:52Z — Daisy accepts the F1 fallback:** pengerjaan.galat.sitting_failed for an unknown refusal code («Perubahan belum tersimpan. Coba lagi.» / «The change was not saved. Try again.»).
+  - Her condition: it is drawn as an announced result line. Z-UX adds an unknown-code plant to the F1 walk to show it on screen.
