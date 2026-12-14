@@ -3475,3 +3475,9 @@ Order: AR-E's existing closure gates first.
   - **Bob:** coordination; check-ins every ~3 hours instead of hourly.
 - **Communication:** one report per milestone (review delivered, head pushed, unit green), plus blockers. No progress narration. Questions go to the specialist who can answer, not to the owner.
 - **Efficiency:** no repeated analysis of settled points; no re-reads of evidence already recorded on an unchanged sha. Gates are never skipped, and verification follows the approved staged method.
+
+### 14 Dec ~10:00Z — Randomisation ids added; question-frequency count kept
+
+- **Randomisation ids (Second Eye):** ar79/fgh-prep head 3b41b281 adds RAND-POS and RAND-SEED as new ids, three planted faults each. They ride F1 with the other proofs.
+- **Question-frequency count (owner):** E7b's count stays as it is for 4.1. It is how many completed or scored sittings presented each question, without identifying learners. Open sittings are not included, because including them would change what the figure means. P1 proceeds independently.
+- **Carried into Sharon's review (owner):** RAND-SEED must cover all learner and staff roles. Confirm whether the platform administrator is covered, or record an explicitly authorised exception.
