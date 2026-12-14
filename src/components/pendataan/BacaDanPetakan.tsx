@@ -9,6 +9,7 @@ import {
 } from "@/lib/pendataan-kontrak";
 import type { Tempat } from "@/lib/pendataan";
 import TombolKirim from "@/components/TombolKirim";
+import { isi } from "@/lib/isi";
 
 /**
  * THE FILE, AND WHICH COLUMN IS WHICH. Nothing here provisions anything.
@@ -186,7 +187,7 @@ export default function BacaDanPetakan({
 
           {nTanpaTempat > 0 ? (
             <div className="pin-msg pin-msg-note" data-tanpa-kelas="">
-              <p>{s("pendataan.peta.tanpa_kelas").replace("{n}", format.number(nTanpaTempat, locale))}</p>
+              <p>{isi(s("pendataan.peta.tanpa_kelas"), { n: format.number(nTanpaTempat, locale) })}</p>
               <label className="pin-pilihan">
                 <input type="checkbox" checked={tanpaKelas} onChange={(e) => setTanpaKelas(e.target.checked)} />
                 <span>{s("pendataan.peta.tanpa_kelas_ya")}</span>
