@@ -1,6 +1,6 @@
 # Gaps: what a newcomer still cannot get from the knowledge base
 
-**As of 14 Dec 2026, evening (main `5576e3e6`). The one gap list.** For each subject the brief names: what is **documented**, what **needs verification** (written from the records, not yet checked by the person who owns the fact; each marked «TO VERIFY: <owner>» on its page), and what **could not be established** from the records. «Owner» is who can close the item. Verification is batched by Bob between F/G/H units; no development unit waits on this list.
+**As of 15 Dec 2026, night (main `86acf88b`). The one gap list.** For each subject the brief names: what is **documented**, what **needs verification** (written from the records, not yet checked by the person who owns the fact; each marked «TO VERIFY: <owner>» on its page), and what **could not be established** from the records. «Owner» is who can close the item. Verification is batched by Bob between F/G/H units; no development unit waits on this list.
 
 ## 1 · By subject
 
