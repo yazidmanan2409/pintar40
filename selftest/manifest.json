@@ -9578,6 +9578,21 @@
       "id": "H1-L50",
       "runner": "static",
       "proves": "AR-79 H1 (L-50), selftest/h1-hasil.test.ts reads src/components/siklus/HasilBersertifikasi.tsx and src/app/experience.css and reads its output: the certified result's three closing paragraphs carry pin-hasil-baris and the class gives them a top margin of at least --space-2; five source plants each turn the predicate red; no word changes"
+    },
+    {
+      "id": "H1-L87",
+      "runner": "static",
+      "proves": "AR-79 H1 (L-87), selftest/h1-posisi.test.ts executes the lookup in both languages and reads src/app/belajar/_components/ItemPlayer.tsx and reads its output: the question dots are hidden from the reader instead of an image and the position is said once in a visually hidden line, Soal 1 dari 3 and Question 1 of 3; three source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-L04",
+      "runner": "static",
+      "proves": "AR-79 H1 (L-04), selftest/h1-posisi.test.ts executes the lookup in both languages and reads src/app/mengajar/[kelas]/ulang/page.tsx and reads its output: the retake page states the target as a sentence with the formatted figure and the lone lowercase word is gone; two source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-L51",
+      "runner": "static",
+      "proves": "AR-79 H1 (L-51), selftest/h1-posisi.test.ts executes src/lib/posisi-pelajaran.ts in both languages over every combination of lesson and page counts and reads src/app/belajar/_components/LessonPlayer.tsx and the lesson page and reads its output: one polite position line, the reduced forms, nothing when both counts are one, and the two old counters gone; four source plants each turn the predicate red"
     }
   ]
 }

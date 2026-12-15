@@ -20,6 +20,7 @@
  * which the data layer already requires (FABLE-02 §6's CHECK), so there is
  * never a track here without one.
  */
+import { kalimatPosisiPelajaran } from "@/lib/posisi-pelajaran";
 import { useEffect, useMemo, useRef, useState } from "react";
 import TautanBerkas from "@/components/pelajaran/TautanBerkas";
 import { useRouter } from "next/navigation";
@@ -44,6 +45,9 @@ export type LessonPlayerProps = {
   savedNote: string;
   /** J6.14 (STU-20): the reader's language for the player's own words; the lesson's text is never translated. */
   locale: Locale;
+  /** H1 · L-51: which lesson of how many this is, for the one position line under the page */
+  pelajaranKe: number;
+  pelajaranTotal: number;
   /**
    * D-085 M3 (J5.12): opened from a teacher's request to read again. The lesson starts at its first page, whatever
    * was reached before, and its last page marks the lesson read again, once.
@@ -129,7 +133,10 @@ export default function LessonPlayer(props: LessonPlayerProps) {
       <HalamanPelajaran baris={pages[page]} />
 
       <p className="pin-lpos">
-        <span>{kata("lesson.page_of")} {page + 1}/{pages.length}</span>
+        {/* H1 · L-51: ONE line, announced politely when the page changes; the dots are the picture of the page */}
+        <span role="status" aria-live="polite" data-posisi="">
+          {kalimatPosisiPelajaran({ pelajaranKe: props.pelajaranKe, pelajaranTotal: props.pelajaranTotal, halamanKe: page + 1, halamanTotal: pages.length }, props.locale)}
+        </span>
         <span className="pin-dots" aria-hidden="true">
           {pages.map((_, i) => (
             <span key={i} className={`pin-ldot${i === page ? " pin-at" : i < page ? " pin-done" : ""}`} />

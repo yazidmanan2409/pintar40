@@ -78,7 +78,7 @@ export default async function UlangKelas({
           {/* Daisy (821d3853): on a closed chapter the closed sentence replaces the invitation and the target */}
           {bahan.tertutup ? null : <p className="pin-intro">{s("mengajar.ulang.arti")}</p>}
           {!bahan.tertutup && bahan.batas !== null ? (
-            <p className="pin-meta">{s("mengajar.murid1.target")} {format.percent(bahan.batas, locale)}</p>
+            <p className="pin-meta">{isi(s("mengajar.ulang.target_bab"), { n: format.percent(bahan.batas, locale) })}</p>
           ) : null}
         </div>
 
