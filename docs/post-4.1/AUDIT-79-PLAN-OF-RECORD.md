@@ -4103,3 +4103,7 @@ Order: AR-E's existing closure gates first.
   - **Review:** Sharon's confidentiality pass was at f91485d8. Bob checked every later delta as factual: e4128902, da29223a and 0b511ff5.
   - **Merged in a gap:** no unit was ready ahead of it, and it was no F/G/H dependency.
   - **Main is now f0831aa1.** Every open unit branch updates to it before its PR.
+- **15 Dec 01:10Z — Sharon on the 00:58Z rule 3:** accepted in part, with one condition. An unparseable school Tingkat is ignored only if it has no digit and no roman numeral. Example: a 1–6 school plus «Kelas 7 Pagi» must read «Anda».
+  - It crossed with Daisy's 01:08Z supersession, which removes the read of the school's other Tingkat entirely, so the condition no longer applies.
+  - Bob's 01:10Z message already asked Sharon to review the affirmative-evidence delta instead.
+  - **Note for that delta:** the learner's own placement must still refuse «Kelas 7 Pagi» and similar names (rule 3, grade 1–6).
