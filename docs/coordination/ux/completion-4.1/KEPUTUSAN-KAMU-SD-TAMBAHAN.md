@@ -21,7 +21,7 @@ A learner is SD only when there is **affirmative evidence** that the school or t
 
 ## The Tingkat names the parser must handle
 
-The number is the **first** numeral in the name, read after stripping the words «Kelas», «Tingkat», «Grade», «Kls», «Tk» and punctuation. **First strip a trailing school-year suffix** of the shape `— TA 2026/2027`, `TA 2026/2027` or `2026/2027` (the structure writes a Tingkat as «Kelas 8 — TA 2026/2027»; those year numerals are not the grade). Then a name with two different numerals (e.g. «Kelas 1 SMP») is not read.
+The number is the **first** numeral in the name, read after stripping the words «Kelas», «Tingkat», «Grade», «Kls», «Tk» and punctuation. **First strip a trailing school-year suffix** of the shape `— TA 2026/2027`, `TA 2026/2027`, `2026/2027` or the short `— 2026/27` (the seeds store a Tingkat as «Kelas 5 — 2026/27», and `kenaikan.ts` already strips it; the second year must follow the first) (the structure writes a Tingkat as «Kelas 8 — TA 2026/2027»; those year numerals are not the grade). Then a name with two different numerals (e.g. «Kelas 1 SMP») is not read.
 
 | Name as typed | Reads as | SD? |
 |---|---|---|
