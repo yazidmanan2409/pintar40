@@ -181,6 +181,19 @@ for (const lebar of LEBAR) {
     }
     return { reproduksi: laporan.some((x) => x.ganda && x.ganda.length > 0), laporan };
   });
+  // ── L-01c (Second Eye's definition): CLASSLESS links inside p, li, small, .pin-meta, .pin-hint, .pin-msg, outside nav/header/footer/tablists/.pin-auth/.pin-masuk: is each underlined?
+  for (const [pk, kt, hals] of [["w14.admin", ["Saya mengelola", "I manage", "Saya mengajar", "I teach"], ["/konfigurasi", "/konfigurasi/sertifikat", "/konfigurasi/staf", "/pendataan", "/aktivasi"]], ["ds.a.guru", ["Saya mengajar", "I teach"], ["/mengajar", "@kelas", "@edukator", "/lapor", "/lapor/saya"]], ["ds.a.murid1", ["Saya belajar", "I learn"], ["/belajar", "/belajar/hasil", "/akun"]]]) {
+    if (!PILIH("L-01c")) break;
+    await sebagai(pk, kt);
+    for (const h of hals) {
+      const jalur = h === "@kelas" ? `/mengajar/${id("ds.a.kelas")}` : h === "@edukator" ? `/edukator/ringkasan?kelas=${id("ds.a.kelas")}&dari=kelas` : h;
+      await ukur(`L-01c-${jalur.replace(/[^a-z0-9]+/gi, "_").slice(0, 24)}`, jalur, () => j.page.evaluate(() => {
+        const a = [...document.querySelectorAll("main a")].filter((e) => !e.getAttribute("class") && e.closest("p, li, small, .pin-meta, .pin-hint, .pin-msg") && !e.closest("nav, header, footer, [role=tablist], .pin-auth, .pin-masuk") && e.getBoundingClientRect().width > 0);
+        const m = a.slice(0, 15).map((e) => ({ teks: (e.textContent ?? "").trim().slice(0, 40), garis: getComputedStyle(e).textDecorationLine }));
+        return { reproduksi: m.length ? m.some((x) => x.garis === "none") : null, tautan: a.length, tanpa_garis: m.filter((x) => x.garis === "none").length, contoh: m.slice(0, 5) };
+      }));
+    }
+  }
   // ── L-06d: PanelStruktur at /konfigurasi/struktur (Second Eye's pointer): a refusal inside a polite region AND an alert? Refuse (a) a name already used under the same parent, (b) an empty name.
   await ukur("L-06d-struktur", "/konfigurasi/struktur", async () => {
     const hitung = () => j.page.evaluate(() => { const l = [...document.querySelectorAll("[role=alert], [role=status], [aria-live=polite], [aria-live=assertive]")].map((e) => ({ peran: e.getAttribute("role") ?? ("live:" + e.getAttribute("aria-live")), teks: (e.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 110) })).filter((x) => x.teks); const h = {}; for (const x of l) h[x.teks] = (h[x.teks] ?? 0) + 1; return { simpul_live: l, kalimat_ganda: Object.entries(h).filter(([, c]) => c > 1).map(([k, c]) => ({ kalimat: k, kali: c })) }; });
