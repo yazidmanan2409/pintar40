@@ -88,6 +88,10 @@ for (const lebar of LEBAR) {
     const bd = rgb(s.borderTopColor); const la = lum(bd), lb = lum(bg); const nisbah = Math.round(((Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)) * 100) / 100;
     return { reproduksi: parseFloat(s.borderTopWidth) === 0 || nisbah < 3, border_px: s.borderTopWidth, border_warna: s.borderTopColor, nisbah_batas: nisbah, ukuran: [Math.round(k.getBoundingClientRect().width), Math.round(k.getBoundingClientRect().height)] };
   }); });
+  await ukur("L-41b", "/konfigurasi", async () => { await bukaBar(); return j.page.evaluate(() => {
+    const c = [...document.querySelectorAll("a, button")].filter((e) => /keluar|sign out|log out/i.test((e.textContent ?? "").trim()) && e.getBoundingClientRect().width > 0).map((e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); const anc = []; for (let p = e.parentElement; p && anc.length < 4; p = p.parentElement) anc.push((p.tagName.toLowerCase() + "." + [...p.classList].slice(0, 2).join(".")).slice(0, 40)); return { tag: e.tagName.toLowerCase(), kelas: [...e.classList].join(" ").slice(0, 60), id: e.id, teks: (e.textContent ?? "").trim().slice(0, 50), kotak: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], border: s.borderTopWidth + " " + s.borderTopColor, induk: anc, di_header: !!e.closest("header"), di_main: !!e.closest("main") }; });
+    return { reproduksi: null, calon: c };
+  }); });
   await ukur("L-42", "/konfigurasi", async () => { await bukaBar(); return j.page.evaluate(() => {
     const g = [...document.querySelectorAll(".pin-lang button, [class*=lang] button, [class*=bahasa] button")].filter((b) => b.getBoundingClientRect().width > 0); if (!g.length) return { reproduksi: null, alasan: "language buttons not visible" };
     const uk = g.map((b) => ({ teks: (b.textContent ?? "").trim(), w: Math.round(b.getBoundingClientRect().width), h: Math.round(b.getBoundingClientRect().height), tekan: b.getAttribute("aria-pressed") }));
@@ -143,6 +147,20 @@ for (const lebar of LEBAR) {
     const u = await j.page.evaluate(() => { const k = document.querySelector(".pin-tur-kartu"); if (!k) return { ada: false }; const r = k.getBoundingClientRect(); const potong = [...k.querySelectorAll("*")].filter((e) => { const q = e.getBoundingClientRect(); return q.width > 0 && (q.right > r.right + 1 || q.left < r.left - 1 || q.bottom > r.bottom + 1); }).length + ([k, ...k.querySelectorAll("*")].filter((e) => getComputedStyle(e).overflowX !== "visible" && e.scrollWidth > e.clientWidth + 1 || getComputedStyle(e).overflowY !== "visible" && e.scrollHeight > e.clientHeight + 1).length); return { ada: true, kotak: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], jendela: [innerWidth, innerHeight], keluar_jendela: r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1, anak_terpotong: potong, teks: (k.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 120) }; });
     await foto("h1-L-159-tur"); data("ukuran", u);
     P.nyatakan("H1-L-159", "tour", true, { reproduksi: u.ada ? (u.keluar_jendela || u.anak_terpotong > 0) : null, ...u });
+  });
+  // ── L-06b: forms refused empty, in the staff pages that draw a result line AND another live region: do any two live nodes say the same sentence?
+  await sebagai("w14.admin", ["Saya mengelola", "I manage", "Saya mengajar", "I teach"]);
+  for (const hal of ["/aktivasi", "/konfigurasi/staf", "/konfigurasi/sertifikat", "/konfigurasi", "/pendataan"]) await ukur("L-06b" + hal.replace(/[^a-z]/gi, ""), hal, async () => {
+    const n = await j.page.locator("main form").count(); const laporan = [];
+    for (let i = 0; i < Math.min(n, 8); i++) {
+      await ke(hal);
+      const f = j.page.locator("main form").nth(i); const tb = f.locator("button[type=submit], button:not([type=button])").first();
+      if (await tb.count() === 0 || !(await tb.isVisible().catch(() => false))) { laporan.push({ form: i, dilewati: "no visible submit" }); continue; }
+      await f.evaluate((e) => { e.noValidate = true; }); await tb.click().catch(() => {}); await tunggu(); await j.page.waitForTimeout(1200);
+      const u = await j.page.evaluate(() => { const l = [...document.querySelectorAll("[role=alert], [role=status], [aria-live=polite], [aria-live=assertive]")].map((e) => ({ peran: e.getAttribute("role") ?? e.getAttribute("aria-live"), teks: (e.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 100) })).filter((x) => x.teks); const h = {}; for (const x of l) h[x.teks] = (h[x.teks] ?? 0) + 1; return { regio: l.length, ganda: Object.entries(h).filter(([, c]) => c > 1).map(([k, c]) => ({ kalimat: k, kali: c })) }; });
+      laporan.push({ form: i, url: new URL(j.page.url()).pathname, ...u });
+    }
+    return { reproduksi: laporan.some((x) => x.ganda && x.ganda.length > 0), formulir: n, laporan };
   });
   // ── L-06: a refused workbook, the two live regions
   let punyaInput = false;
