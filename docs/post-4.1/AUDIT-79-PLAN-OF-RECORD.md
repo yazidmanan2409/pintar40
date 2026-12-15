@@ -4137,3 +4137,48 @@ Order: AR-E's existing closure gates first.
   - **One addition:** both names must be ASCII only; any non-ASCII gives «Anda». This subsumes C3.
   - **The module verdict is open again** until she reviews 18c4735a..the new head; the build is at 2d3cd672 plus the C3/ASCII plants.
   - **Correction:** her staging note («no SD-named school») predates Bob's measurement. Staging has 2 SD-named schools, so K1 can be walked without any seed change.
+
+### 15 Dec 01:30Z — Owner: revision discipline for specifications (in force now)
+
+**Owner, verbatim:** «introduce a lightweight revision-control discipline using the existing plan of record: 1. Maintain one authoritative specification revision per active work unit. 2. Pin implementation and review assignments to the applicable specification revision and code commit. 3. Require agents to check revision freshness before starting work and before submitting their findings or approvals. 4. When a specification changes, explicitly supersede affected assignments. Preserve applicable findings and unaffected work. 5. Do not accept approvals against superseded specifications as approval of the current implementation.» «Messages should notify agents of changes; the plan of record remains authoritative.» «No new infrastructure, elaborate procedures or additional approval layers.»
+
+**The rules (five, no more):**
+
+1. **One revision per unit.** Each active unit has one current revision, named `<unit>-r<N>`, in the ACTIVE REVISIONS block below. A revision lists the records that make up the spec, each pinned to its branch and sha. Only Bob raises N, and he does so by appending a new block here.
+2. **Every assignment and every verdict is pinned.** A message that assigns work, and every finding, MET, PASS or FINAL, names `<unit>-r<N>` and the code sha it was made on. A verdict without both is not counted.
+3. **Check freshness twice.** Before starting, and again before sending a finding or approval, the agent reads the latest ACTIVE REVISIONS block (`git fetch origin claude/bob-41-master-plan`, then the last block in this file). If its revision is not the current one, the agent stops, re-reads the spec, and redoes only the part that changed.
+4. **Supersession is explicit.** When N rises, the new block says what is superseded and what carries over. A finding, test or commit that the change does not touch keeps its standing, and nobody redoes it.
+5. **No inherited approval.** An approval made against `rN` counts as approval of `rN+1` only for the parts the new block lists as unchanged. Everything else needs a fresh verdict on the new revision and sha.
+
+**Messages notify; this file decides.** When a message and this file disagree, this file wins, and the agent asks Bob.
+
+**ACTIVE REVISIONS (15 Dec 01:30Z)**
+
+| Unit | Revision | Spec (records) | Code |
+|---|---|---|---|
+| H1 | **H1-r1** | Second Eye's step-0 map, ar79/h1-records 83e5ee30 (later records commits b87b3a71); Sharon's 7 conditions, H1-STEP0-REVIEW-83e5ee30.md; Z-UX's before-walk, claude/audit-79-world 401612fe (FINDINGS-ON-MAIN.md: 7 findings reproduce, 13 do not, 4 not measured) | ar79/h1-layout b995e33b (c0, c1, c2, c8); c3–c7 in progress; main f0831aa1 to be merged in before S2 |
+| K1 | **K1-r3** | Daisy's KEPUTUSAN-KAMU-SD-TAMBAHAN (affirmative evidence), lane-daisy-k1-prep fbb8ef4b, plus the matching rule ff5cf2d2 (uppercase abbreviations, long forms any case, all-lowercase gives «Anda»); the words ARK1-KATA and alat/ark1-harapan.json, 845010fe; Sharon's narrowed read with ASCII only, K1-AFFIRMATIVE-READ-ANSWER.md; her earlier K1-STEP0-RULINGS-548bddfa (a)–(e) | ar79/k1-stage a5c5c368 (at 01:30Z). Sharon's verdict on K1-r3 is open |
+| M1 | **M1-r1** | Sharon's M1-PREREVIEW-5576e3e6.md plus M1-LUPA-PIN-KEYS-ANSWER.md (no finding; 3 red-first items); Daisy's ARM1-KATA (flags only) | none yet |
+
+**Superseded for K1.** These are no longer the spec:
+- **K1-r1:** the number-only rule (Bob, 00:06Z).
+- **K1-r2:** Daisy's 18bd219f, the «has a 6» rule, and 8249b99d, the «highest is 4–6» rule.
+
+Their consequences:
+- **No longer counts for K1-r3:** Sharon's MET at 18c4735a and her C2/C3 on 372d08ee, both made against K1-r1/r2.
+- **Carries over unchanged:**
+  - Sharon's C1 (own-key roman numerals);
+  - the year-suffix stripping and the learner-only lookup;
+  - UX1-S0-SAPAAN-01 with K1-G01/G02;
+  - Daisy's 59 SD word rows, the tour decision and the 4336/439/0 baseline;
+  - the guard over official, sign-in, recovery, printed and mailed keys.
+- **C3's intent** (non-ASCII and the case of roman numerals) is now inside K1-r3 through Sharon's ASCII-only rule.
+
+**Engineering lesson (for future PINTAR work and for handover).**
+- **What happened.** Specifications that changed quickly while several sessions were working in parallel produced crossed messages, work built on stale specs, and reviews of rules that had already been superseded:
+  - K1-1 was built before the safeguards existed;
+  - rule 3 was reviewed after it had been replaced;
+  - a staging note was out of date.
+- **The cause.** Messages carried the spec, and messages cross.
+- **The fix.** One revision per unit, recorded here; every assignment and verdict pinned to a revision and a sha; a freshness check before starting and before submitting; explicit supersession that keeps unaffected work; and no approval inherited across a change it did not see.
+- **For the knowledge base:** this lesson belongs in the next KB refresh (Pete).
