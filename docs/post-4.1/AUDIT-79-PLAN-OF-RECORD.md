@@ -4107,3 +4107,18 @@ Order: AR-E's existing closure gates first.
   - It crossed with Daisy's 01:08Z supersession, which removes the read of the school's other Tingkat entirely, so the condition no longer applies.
   - Bob's 01:10Z message already asked Sharon to review the affirmative-evidence delta instead.
   - **Note for that delta:** the learner's own placement must still refuse «Kelas 7 Pagi» and similar names (rule 3, grade 1–6).
+- **15 Dec 01:15Z — Z-UX: H1 before-walk on 5576e3e6** (claude/audit-79-world 401612fe, audit/79/tangkapan/5576e3e6/h1-before/).
+  - **Baseline:** 6 surfaces × ID/EN × 3 widths; 24 pages drawn; 0 horizontal scroll; 60 pills, all with text; 0 colour-only candidates; 126 accessibility trees, with 0 empty lists and 0 unnamed regions.
+  - **Reproduces:** L-01, L-04, L-41/L-53 («Keluar» border ≈1.6:1 at 320/390), L-50, L-51, L-52, L-87.
+  - **Not reproduced:** L-02, L-03 (signed-out pages), L-05 (the ulang page), L-07, L-39, L-40, L-42, L-110, L-111, L-153, L-159, L-139.
+  - **Not measured:** L-06, L-41 at 1280, L-03 on staff pages, L-05 on other breadcrumbs.
+  - The invalid first measure pass is marked as replaced.
+  - **For the build:** measure first, so a finding that does not reproduce gets no code.
+- **01:16Z — K1 walk personas updated** to Daisy's affirmative-evidence rule:
+  - «SD …» + Kelas 5 → kamu
+  - «Sekolah …» + Kelas 5 → Anda
+  - «SMP …» + Kelas 2 → Anda
+  - «SD-SMP» → Anda
+  - two placements → Anda
+  - a card account with no enrollment → Anda
+  - The certificate pages stay «Anda».
