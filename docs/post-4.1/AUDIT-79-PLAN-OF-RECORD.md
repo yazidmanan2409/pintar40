@@ -4133,3 +4133,7 @@ Order: AR-E's existing closure gates first.
   - **All-lowercase names:** a name typed wholly in lowercase gives no evidence, so «Anda».
   - **Table rows:** «Pagi Mi Kasih» and «Ma Kelas 5» carry no stage word; «MI Nurul Huda» is primary.
   - **Gap with the code:** Second Eye's 379b0151 matches contrary words in any case, while Daisy has the contrary abbreviations in uppercase only. Both fail safe, but the table rows must follow Daisy's record. Second Eye was copied.
+- **15 Dec 01:22Z — Sharon confirms the narrowed K1 read** (record K1-AFFIRMATIVE-READ-ANSWER.md, her branch f5bfdc35). The read is the institution's name plus the learner's own placements and their Tingkat names, and nothing else of the school.
+  - **One addition:** both names must be ASCII only; any non-ASCII gives «Anda». This subsumes C3.
+  - **The module verdict is open again** until she reviews 18c4735a..the new head; the build is at 2d3cd672 plus the C3/ASCII plants.
+  - **Correction:** her staging note («no SD-named school») predates Bob's measurement. Staging has 2 SD-named schools, so K1 can be walked without any seed change.
