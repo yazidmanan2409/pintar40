@@ -4001,3 +4001,8 @@ Order: AR-E's existing closure gates first.
 - **00:17Z — Bob lifts the K1 pause.**
   - **Order:** H1 first. In parallel, only if H1 does not slow, K1-1 is revised to Daisy's rows (18bd219f) and Sharon's (a)–(e) and sent to Sharon.
   - **Pages and PR:** pages are wired only after H1's learner commits merge; no K1 PR before that.
+- **15 Dec 00:18Z — Sharon: K1 rule 3 = option (i), ALLOWED.** This amends her earlier line «never list the school's nodes». The derivation may read the Tingkat-kind nodes of the learner's one institution: id, name and kind only. Her 00:16Z limits stand.
+  - **Added test case:** a school whose SMP grades are «Kelas 1–3» (it has no 6) gives «Anda».
+  - **Rule 4:** confirmed, no new read needed.
+  - K1 builds all five of Daisy's rules.
+  - The rule as written into the K1 map goes to Sharon before any K1 code is wired.
