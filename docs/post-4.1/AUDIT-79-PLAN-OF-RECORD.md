@@ -4266,3 +4266,15 @@ Their consequences:
 - The spec record is lane-daisy-k1-prep **f329a6ac**, which contains 692f2548. Its rule 5 makes the list closed, with three rows that give «Anda»: U+2011, U+200B and U+2212.
 - This is a correction of the record pointer, not a new revision: Sharon's acceptance already stated «closed list».
 - Unchanged: affirmative form fbb8ef4b, matching 37ec15aa, words 845010fe.
+
+**15 Dec 02:06Z: K1 is module-MET at K1-r5.**
+- **Sharon's verdict «K1-r5 @ 82d1fca5»: normalisation step MET.** Record: K1-r5-VERDICT-82d1fca5.md.
+- **Code head:** ar79/k1-stage 82d1fca5.
+- **Optional note, not a condition:** the placement's SD-evidence call reads the raw name, so an SD placement written with no-break spaces reads null. This fails safe, giving «Anda». Second Eye may normalise that call too, within K1-r5; it needs no new revision, and Sharon checks it on the frozen sha.
+- **FINAL waits for:**
+  - a PR after H1 merges, on a frozen sha;
+  - ci and journeys;
+  - Daisy and Z-UX;
+  - the learner-JWT run with a two-period school;
+  - the file-list check;
+  - the learner-key digest.
