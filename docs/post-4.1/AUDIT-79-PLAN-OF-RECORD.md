@@ -4464,3 +4464,4 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
   - **The S2-equivalent evidence is therefore ci 49478825872** on 829668c9, whose «selftest contract (strict, local stack)» job runs the full suite on that exact tree. Gate 1 accepts the suite from any run, so no extra local S2 is needed if that job is green.
   - **State at 06:47Z:** ci on 829668c9 has 18 jobs green and the suite job still running; journeys 49479409273 are running.
   - Both are recorded on completion. No merge during the pause.
+- **06:48Z: Sharon requires S2 on 829668c9.** ci1b, d168 and studio3b read audit/journey.mjs, so it is «two full runs on the sha»: S2 plus ci, with the journeys in addition. Accepted. Because of the owner's pause, the S2 runs first thing after resume. H1's FINAL and merge wait until then.
