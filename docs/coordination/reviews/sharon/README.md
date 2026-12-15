@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-15 | K1 module 2d3cd672 (affirmative form): read narrowed MET, Daisy cases MET, C4 (look-alike in institution name hides a contrary word) | K1-MODULE-REVIEW-2d3cd672.md |
 | 2026-12-15 | K1 affirmative-evidence form (Daisy fbb8ef4b): narrowed read confirmed; ASCII-only institution name and plants | K1-AFFIRMATIVE-READ-ANSWER.md |
 | 2026-12-15 | K1 rule 3 hybrid 372d08ee: accepted with C3 (full-width digit and lower-case roman still ignored) | K1-RULE3-REVIEW-372d08ee.md |
 | 2026-12-15 | K1 module 18c4735a: C1, C2, year suffix, restated SAPAAN test, guard: content MET (PR gates open) | K1-MODULE-REVIEW-18c4735a.md |
