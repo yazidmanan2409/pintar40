@@ -4182,3 +4182,14 @@ Their consequences:
 - **The cause.** Messages carried the spec, and messages cross.
 - **The fix.** One revision per unit, recorded here; every assignment and verdict pinned to a revision and a sha; a freshness check before starting and before submitting; explicit supersession that keeps unaffected work; and no approval inherited across a change it did not see.
 - **For the knowledge base:** this lesson belongs in the next KB refresh (Pete).
+
+**ACTIVE REVISIONS (15 Dec 01:32Z): K1 raised to K1-r4.** H1-r1 and M1-r1 are unchanged.
+
+| Unit | Revision | Change from the previous revision |
+|---|---|---|
+| K1 | **K1-r4** | One item changes: the matching rule in Daisy's 37ec15aa, which replaces ff5cf2d2. Primary abbreviations match in capitals only. Contrary words match in ANY case, so a lowercase «smp negeri» never slips through, EXCEPT MA, MAN and MAS, which stay capitals-only because they are ordinary words and a name element. |
+
+- **Superseded:** the matching row of K1-r3 (ff5cf2d2), where the contrary abbreviations were uppercase only.
+- **Carries over unchanged:** everything else in K1-r3, namely affirmative evidence (fbb8ef4b), the words (845010fe), Sharon's narrowed read with ASCII only, (a)–(e), C1, the year suffix, the learner-only lookup, UX1-S0-SAPAAN-01, and Daisy's baseline.
+- **Code:** ar79/k1-stage 379b0151 already matches contrary words in any case. Only the MA/MAN/MAS exception and its table rows need adding.
+- **Sharon's verdict** is due on «K1-r4 @ sha».
