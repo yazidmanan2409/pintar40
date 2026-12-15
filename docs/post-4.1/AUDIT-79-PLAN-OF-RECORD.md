@@ -4353,3 +4353,11 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
 - K1-r5: after H1 merges, Second Eye merges main into ar79/k1-stage and runs the full static gate on that tree before S2. K1 changes the learner screens' words, which other tests read.
 - M1-r1 and later units: the same gates from the start.
 - Pete puts the gates into the KB refresh as entry conditions, not as history.
+- **04:36Z: Sharon's «H1-r1 @ 1ae787aa», content MET** on her content conditions. Record: H1-r1-REVIEW-1ae787aa.md.
+  - Gate 3: pinned and fresh, so it counts.
+  - **Her FINAL is owed:**
+    - S2 PASS on a frozen sha (a later head needs its delta file list);
+    - ci and journeys with RELEASE_SHA;
+    - Z-UX's after-walk with the computed-style digest, the reachability check at 320/390/1280 and the per-route title digest;
+    - Daisy's pass.
+  - Head is still 1ae787aa, with S2 running.
