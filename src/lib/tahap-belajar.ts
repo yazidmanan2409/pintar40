@@ -17,7 +17,7 @@
  *
  * THE NAMES ARE USED TO COMPUTE ONE BOOLEAN ON THE SERVER AND NEVER LEAVE: the functions return a number or "SD" or null, nothing is echoed, logged or
  * put in an error, and nothing about the school's structure reaches the client. The reader makes the minimum reads: the learner's own open memberships;
- * the nodes of those memberships by id (a Kelas through its parent, by id); the institution's name. It is a plain read under the learner's own row
+ * the nodes of those memberships by id (a Kelas through its parent, by id), all in ONE academic period (two periods, or none, is «Anda»); the institution's name. It is a plain read under the learner's own row
  * security, per request, never stored; a page that asks twice wraps it in React's `cache` (K1's wiring), which keeps it per request.
  */
 
@@ -42,6 +42,9 @@ function adaKataSD(nama: string | null | undefined, kata: ReadonlySet<string>): 
     || t.some((k, i) => k === "sekolah" && t[i + 1] === "dasar");
 }
 const ROMAWI: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 };
+
+/** printable ASCII only: a look-alike letter (a Cyrillic «S» in «SD-ЅMP») must not hide a stage word, so any other character makes the name unreadable (Sharon) */
+const ASCII = /^[\x20-\x7E]*$/;
 
 /** ASCII-only lower case: toLowerCase would also fold look-alikes (the Kelvin sign is a «k») */
 const kecil = (s: string) => s.replace(/[A-Z]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 32));
@@ -78,9 +81,11 @@ function buangTahunAjaran(nama: string): string {
  */
 export function bacaNomor(nama: string | null | undefined): number | null {
   if (typeof nama !== "string" || nama.length > 40) return null;
+  const inti = buangTahunAjaran(nama); // the suffix is set aside first: its dash may be an em or en dash, the one non-ASCII character a school-year suffix has
+  if (!ASCII.test(inti)) return null;
   if (adaKataBukanSD(nama)) return null;
   const angka: number[] = [];
-  for (const k of pecah(buangTahunAjaran(nama))) {
+  for (const k of pecah(inti)) {
     if (KATA_PENGANTAR.has(kecil(k))) continue;
     const d = /^(0|[1-9]\d{0,1})([A-Za-z]?)$/.exec(k);
     if (d) { angka.push(Number(d[1])); continue; }
@@ -106,7 +111,7 @@ export function tahapBelajar(namaPenempatan: ReadonlyArray<string | null | undef
   try {
     if (!Array.isArray(namaPenempatan) || namaPenempatan.length === 0) return null;
     if (!namaPenempatan.every((n) => tahapDariNama(n) !== null)) return null; // rule 3 (a stage word reads as no number: rule 2 for a Tingkat name)
-    if (typeof namaLembaga !== "string" || namaLembaga.trim() === "" || namaLembaga.length > 120 || adaKataBukanSD(namaLembaga)) return null; // rule 2, rule 4
+    if (typeof namaLembaga !== "string" || namaLembaga.trim() === "" || namaLembaga.length > 120 || !ASCII.test(namaLembaga) || adaKataBukanSD(namaLembaga)) return null; // rule 2, rule 4
     const bukti = adaKataSD(namaLembaga, KATA_SD_LEMBAGA) || namaPenempatan.every((n) => adaKataSD(n, KATA_SD_TINGKAT)); // rule 1
     return bukti ? "SD" : null;
   } catch {
@@ -134,6 +139,13 @@ function satuLembaga(baris: Baris[]): string | null {
   return ids.size === 1 && typeof id === "string" ? id : null;
 }
 
+/** the one academic period the learner's own placement nodes sit in, or null: two periods, or none, is «Anda» (only the current period counts) */
+function satuPeriode(baris: Baris[]): string | null {
+  const ids = new Set(baris.map((r) => r.academic_period_id));
+  const id = [...ids][0];
+  return ids.size === 1 && typeof id === "string" ? id : null;
+}
+
 /**
  * The learner's stage, read under their own row security. Null on any failure, empty read or doubt (a person with no enrollment at the school, a card
  * account, reads «Anda» here).
@@ -144,10 +156,12 @@ export async function tahapPembelajar(db: PembacaTahap): Promise<"SD" | null> {
     if (m.error || !m.data || m.data.length === 0) return null;
     if (m.data.some((r) => typeof r.node_id !== "string")) return null;
     const idNode = [...new Set(m.data.map((r) => r.node_id as string))];
-    const n = await db.from("org_nodes").select("id, kind, parent_id, name, institution_id").in("id", idNode);
+    const n = await db.from("org_nodes").select("id, kind, parent_id, name, institution_id, academic_period_id").in("id", idNode);
     if (n.error || !n.data || n.data.length !== idNode.length) return null;
     const lembaga = satuLembaga(n.data);
     if (!lembaga) return null;
+    const periode = satuPeriode(n.data);
+    if (!periode) return null;
     const penempatan: Array<string | null> = [];
     const idInduk: string[] = [];
     for (const r of n.data) {
@@ -157,11 +171,11 @@ export async function tahapPembelajar(db: PembacaTahap): Promise<"SD" | null> {
     }
     if (idInduk.length > 0) {
       const ids = [...new Set(idInduk)];
-      const p = await db.from("org_nodes").select("id, kind, parent_id, name, institution_id").in("id", ids);
+      const p = await db.from("org_nodes").select("id, kind, parent_id, name, institution_id, academic_period_id").in("id", ids);
       if (p.error || !p.data) return null;
       for (const id of idInduk) {
         const baris = p.data.find((r) => r.id === id);
-        penempatan.push(baris && baris.kind === "COHORT" && baris.institution_id === lembaga && typeof baris.name === "string" ? baris.name : null);
+        penempatan.push(baris && baris.kind === "COHORT" && baris.institution_id === lembaga && baris.academic_period_id === periode && typeof baris.name === "string" ? baris.name : null);
       }
     }
     const l = await db.from("institutions").select("name").eq("id", lembaga).limit(1);

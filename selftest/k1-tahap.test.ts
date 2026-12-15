@@ -84,15 +84,13 @@ export const k1TahapTests: SelfTest[] = [
         ["a suffix that is not consecutive is set aside", "m[2]!.length === 4 ? b === a + 1 : b === (a + 1) % 100", "true"],
         ["a leading zero is read", "(0|[1-9]\\d{0,1})", "(\\d{1,2})"],
         ["a name of any length is read", "nama.length > 40", "nama.length > 6000"],
-        ["a look-alike letter is folded (the Kelvin sign)", "const kecil = (s: string) => s.replace(/[A-Z]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 32));", "const kecil = (s: string) => s.toLowerCase();"],
-        ["a non-breaking space splits a name", "nama.split(/[ \\t\\-–—_.,;:/()]+/)", "nama.split(/[\\s\\-–—_.,;:/()]+/)"],
         ["lower-case roman is read", "if (Object.hasOwn(ROMAWI, k)) { angka.push(ROMAWI[k]!); continue; }", "if (k.toUpperCase() in ROMAWI) { angka.push(ROMAWI[k.toUpperCase()]!); continue; }"],
       ];
       for (const [kata, dari, ke] of plants) {
         const rusak = jalan(muat(tanam(src, dari, ke)));
         c.expect(rusak.length > 0, `plant not caught: ${kata}`);
       }
-      return c.verdict("Daisy's table is read row by row (every SD shape reads, every refused shape does not) and the closed set refuses what it does not list, returning a digit and nothing of the name; eleven plants (a school-year suffix kept, a non-consecutive suffix set aside, roman VII as 6, a second numeral, no class letter, an unknown word allowed, a leading zero, no length cap, lower-case roman, a folded look-alike, a non-breaking space) each turn the table red");
+      return c.verdict("Daisy's table is read row by row (every SD shape reads, every refused shape does not) and the closed set refuses what it does not list, returning a digit and nothing of the name; nine plants (a school-year suffix kept, a non-consecutive suffix set aside, roman VII as 6, a second numeral, no class letter, an unknown word allowed, a leading zero, no length cap, lower-case roman) each turn the table red");
     },
   },
   {
@@ -145,6 +143,13 @@ export const k1TahapTests: SelfTest[] = [
         ["«Kelas 4 Sekolah Dasar»", ["Kelas 4 Sekolah Dasar"], "Sekolah Cendekia", "SD"],
         ["the Tingkat name says MI (only SD, Sekolah Dasar and Ibtidaiyah count there)", ["Kelas 4 MI"], "Sekolah Cendekia", null],
         // failures and doubts
+        ["a Cyrillic S hides the contrary word: «SD-ЅMP Satu Atap» (Sharon)", ["Kelas 5"], "SD-\u0405MP Satu Atap", null],
+        ["a full-width letter in the institution's name: «ＳＤ Negeri»", ["Kelas 5"], "\uFF33\uFF24 Negeri", null],
+        ["a non-ASCII character anywhere in the institution's name, beside a real SD word", ["Kelas 5"], "SD Negeri 1 Pekanbaru\u00e9", null],
+        ["a non-breaking space in the institution's name", ["Kelas 5"], "SD\u00a0Negeri", null],
+        ["«Admi» holds «mi» but not as a word", ["Kelas 5"], "Admi Sekolah", null],
+        ["«SD Admi» carries the evidence by «SD» alone", ["Kelas 5"], "SD Admi", "SD"],
+        ["«Sekolah Dasar» in lower case with an ASCII name", ["Kelas 5"], "sekolah dasar negeri 3", "SD"],
         ["an institution with no name", ["Kelas 5"], "  ", null],
         ["an institution name that was not read", ["Kelas 5"], null, null],
         ["an institution name over 120 characters", ["Kelas 5"], "SD " + "Sintetis ".repeat(14), null],
@@ -164,6 +169,7 @@ export const k1TahapTests: SelfTest[] = [
         ["evidence from one placement is enough", "namaPenempatan.every((n) => adaKataSD(n, KATA_SD_TINGKAT))", "namaPenempatan.some((n) => adaKataSD(n, KATA_SD_TINGKAT))"],
         ["no placement reads SD", "if (!Array.isArray(namaPenempatan) || namaPenempatan.length === 0) return null;", "if (!Array.isArray(namaPenempatan)) return null;"],
         ["abbreviations count in any case", "asli[i] === asli[i]!.replace(/[a-z]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 32))", "true"],
+        ["a non-ASCII institution name is read", " || !ASCII.test(namaLembaga) || adaKataBukanSD(namaLembaga)", " || adaKataBukanSD(namaLembaga)"],
         ["a word that only contains SD counts", "t.some((k, i) => kata.has(k) && (", "t.some((k, i) => [...kata].some((w) => k.includes(w)) && ("],
         ["madrasah forms are not stage words", "\"MTs\", \"MTsN\", \"MTsS\", ", ""],
         ["the two words «Sekolah Dasar» are not read side by side", " || t.some((k, i) => k === \"sekolah\" && t[i + 1] === \"dasar\")", ""],
@@ -208,8 +214,9 @@ export const k1TahapTests: SelfTest[] = [
         }),
       } as unknown as PembacaTahap);
       const I = "inst1";
-      const tk = (id: string, nama: string, inst = I): Baris => ({ id, kind: "COHORT", parent_id: I, name: nama, institution_id: inst });
-      const kl = (id: string, induk: string, inst = I): Baris => ({ id, kind: "CLASS", parent_id: induk, name: "5A", institution_id: inst });
+      const P = "per1";
+      const tk = (id: string, nama: string, inst = I, per: string | null = P): Baris => ({ id, kind: "COHORT", parent_id: I, name: nama, institution_id: inst, academic_period_id: per });
+      const kl = (id: string, induk: string, inst = I, per: string | null = P): Baris => ({ id, kind: "CLASS", parent_id: induk, name: "5A", institution_id: inst, academic_period_id: per });
       const dasar = (): Dunia => ({ memberships: [{ node_id: "k1" }], nodes: { k1: kl("k1", "t5"), t5: tk("t5", "Kelas 5") }, lembaga: [{ name: LEMBAGA_SD }] });
       const kasus: Array<[string, () => Dunia, "SD" | null]> = [
         ["a Kelas under Kelas 5 in an SD institution", dasar, "SD"],
@@ -221,10 +228,13 @@ export const k1TahapTests: SelfTest[] = [
         ["an SMP institution", () => ({ ...dasar(), lembaga: [{ name: "SMP Sintetis Rajawali" }] }), null],
         ["no open placement (a card account)", () => ({ ...dasar(), memberships: [] }), null],
         ["a Tingkat with no number", () => ({ ...dasar(), nodes: { k1: kl("k1", "t5"), t5: tk("t5", "Reguler") } }), null],
-        ["a Kelas whose parent is not a Tingkat", () => ({ ...dasar(), nodes: { k1: kl("k1", "d1"), d1: { id: "d1", kind: "DEPARTMENT", name: "Kelas 5", institution_id: I } } }), null],
+        ["a Kelas whose parent is not a Tingkat", () => ({ ...dasar(), nodes: { k1: kl("k1", "d1"), d1: { id: "d1", kind: "DEPARTMENT", name: "Kelas 5", institution_id: I, academic_period_id: P } } }), null],
         ["a Kelas whose parent cannot be read", () => ({ ...dasar(), nodes: { k1: kl("k1", "hilang") } }), null],
         ["a Kelas whose parent is in another institution", () => ({ ...dasar(), nodes: { k1: kl("k1", "t5"), t5: tk("t5", "Kelas 5", "inst2") } }), null],
         ["nodes in two institutions", () => ({ ...dasar(), memberships: [{ node_id: "t5" }, { node_id: "u5" }], nodes: { t5: tk("t5", "Kelas 5"), u5: tk("u5", "Kelas 5", "inst2") } }), null],
+        ["the learner's placements are in two periods", () => ({ ...dasar(), memberships: [{ node_id: "t5" }, { node_id: "t4" }], nodes: { t5: tk("t5", "Kelas 5"), t4: tk("t4", "Kelas 4", I, "lama") } }), null],
+        ["a placement node with no period", () => ({ ...dasar(), nodes: { k1: kl("k1", "t5", I, null), t5: tk("t5", "Kelas 5", I, null) } }), null],
+        ["a parent Tingkat in another period than its Kelas", () => ({ ...dasar(), nodes: { k1: kl("k1", "t5"), t5: tk("t5", "Kelas 5", I, "lama") } }), null],
         ["a membership whose node cannot be read", () => ({ ...dasar(), memberships: [{ node_id: "x" }] }), null],
         ["a membership with no node id", () => ({ ...dasar(), memberships: [{ node_id: null }] }), null],
         ["the memberships read fails", () => ({ ...dasar(), memberships: "galat" }), null],
@@ -233,7 +243,7 @@ export const k1TahapTests: SelfTest[] = [
         ["the institution read fails but still returns a row", () => ({ ...dasar(), lembaga: "galat-dengan-baris" }), null],
         ["the institution read is empty", () => ({ ...dasar(), lembaga: [] }), null],
         ["the institution has no name", () => ({ ...dasar(), lembaga: [{ name: null }] }), null],
-        ["a node of another kind", () => ({ ...dasar(), nodes: { k1: { id: "k1", kind: "INSTITUTION", name: "Kelas 5", institution_id: I } } }), null],
+        ["a node of another kind", () => ({ ...dasar(), nodes: { k1: { id: "k1", kind: "INSTITUTION", name: "Kelas 5", institution_id: I, academic_period_id: P } } }), null],
       ];
       const jalan = async (m: Modul) => { const salah: string[] = []; for (const [k, buat, hasil] of kasus) { const r = await m.tahapPembelajar(palsu(buat())).catch(() => "THREW"); if (r !== hasil) salah.push(k); } return salah; };
       const nyata = await jalan(NYATA);
@@ -244,8 +254,8 @@ export const k1TahapTests: SelfTest[] = [
       const bacaan = (d.bacaan ?? []).join(" | ");
       const diharapkan = [
         "memberships.select(node_id).is",
-        "org_nodes.select(id, kind, parent_id, name, institution_id).in(id)",
-        "org_nodes.select(id, kind, parent_id, name, institution_id).in(id)",
+        "org_nodes.select(id, kind, parent_id, name, institution_id, academic_period_id).in(id)",
+        "org_nodes.select(id, kind, parent_id, name, institution_id, academic_period_id).in(id)",
         "institutions.select(name).eq(id).limit(1)",
       ].join(" | ");
       c.expect(bacaan === diharapkan, `the reads were not the minimum: ${bacaan}`);
@@ -258,13 +268,15 @@ export const k1TahapTests: SelfTest[] = [
         ["nodes in two institutions are read as one", "return ids.size === 1 && typeof id === \"string\" ? id : null;", "return typeof id === \"string\" ? id : null;"],
         ["a parent in another institution is read", "baris.institution_id === lembaga && ", ""],
         ["a non-Tingkat parent is read by its name", "baris && baris.kind === \"COHORT\" && ", "baris && "],
+        ["placements in two periods are read as one", "return ids.size === 1 && typeof id === \"string\" ? id : null;\n}\n\n/**\n * The learner's stage", "return typeof id === \"string\" ? id : null;\n}\n\n/**\n * The learner's stage"],
+        ["a parent in another period is read", "baris.academic_period_id === periode && ", ""],
         ["the institution read error is ignored", "if (l.error || !l.data || l.data.length !== 1) return null;", "if (!l.data || l.data.length !== 1) return null;"],
       ];
       for (const [kata, dari, ke] of plants) {
         const rusak = await jalan(muat(tanam(src, dari, ke)));
         c.expect(rusak.length > 0, `plant not caught: ${kata}`);
       }
-      return c.verdict("the reader makes the minimum reads (own open memberships, the nodes by id and a Kelas's parent by id, the institution's name) and no other Tingkat of the school, and gives null for every failure or empty read, for nodes in two institutions, a parent that is not a Tingkat of the same institution, and an institution without affirmative evidence; five plants (SD on an error, two institutions as one, a parent in another institution, a non-Tingkat parent, an ignored institution read error) each turn the table red");
+      return c.verdict("the reader makes the minimum reads (own open memberships, the nodes by id and a Kelas's parent by id, the institution's name) and no other Tingkat of the school, and gives null for every failure or empty read, for nodes in two institutions, a parent that is not a Tingkat of the same institution, and an institution without affirmative evidence; seven plants (SD on an error, two institutions as one, a parent in another institution, a non-Tingkat parent, two periods as one, a parent in another period, an ignored institution read error) each turn the table red");
     },
   },
 ];
