@@ -4399,3 +4399,4 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
   2. The PR opens on 1ae787aa now, in parallel. Gate 2 is checked: no [skip ci]. CI gives an independent run of A2A-L03; the sha does not change, so nothing is redone.
   3. Merge only after S2 PASS, ci and journeys, and Sharon's FINAL.
   4. If A2A-L03 fails again, it is real. The plant's race is made deterministic (B starts only once A holds the lock) without loosening the assertion, and Sharon reviews it.
+- **05:30Z: Sharon on «Keluar».** 3:1 (WCAG 1.4.11) is the bar, and 3.37:1 and 3.52:1 meet it, so she attaches no condition. She also accepts Daisy's pass carried from f81e98c3 to 1ae787aa for the H1 FINAL list. L-41 and L-53 are closed.
