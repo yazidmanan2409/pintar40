@@ -4378,3 +4378,14 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
   - gates 1 and 4 match the 04:45Z block;
   - no «last line» wording remains in F, G, HANDOVER or J.
   - The PR still waits for the gap after H1.
+
+**15 Dec 05:16Z: H1-r1 status.**
+- **Daisy's «H1-r1» verdict: WORDS PASS and SCREENS PASS** on f81e98c3, carried to 1ae787aa. Between the two shas only five selftest files changed, nothing under src; she checked this, and so did I at 04:20Z. Under rule 5 the carry stands.
+  - Her screens are read from Z-UX's walk at claude/audit-79-world abcaf6af.
+  - She read the count combinations from posisi-pelajaran.ts and its four-case test; she asks for no one-lesson fixture.
+  - On «Keluar», 3.37:1 on the page colour meets the 3:1 non-text rule; Sharon may rule otherwise.
+  - Nothing else is pending from Daisy on H1.
+- **S2 on 1ae787aa is still running** (since 04:15Z). Second Eye's session reports one suite row failing so far: A2A-L03, a database concurrency test that passed in earlier preflights and is outside H1's files.
+  - Gate 4: he is working, so no interruption.
+  - The row is to be root-caused in his S2 report, not re-run blindly.
+- **No PR yet.**
