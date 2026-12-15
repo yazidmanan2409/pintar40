@@ -10,6 +10,8 @@
 | **staging** | `.github/workflows/staging.yml` runs on a push to main that changes `supabase/migrations/**`, `supabase/auth-identitas.json` or the workflow itself, or when run by hand. It applies main's migrations to staging. Staging holds synthetic data only | ACTIVE-GOVERNANCE §2 and §3 |
 | **production** | **Only the owner's separate authorisation, every time.** The production deploy workflows start from a change to the request files `.github/*-request.txt` on main, which nobody else touches (CLAUDE.md «Never»), or from a manual run | the readiness register; rulings; the owner |
 
+> **Entry conditions for the path below** ([B · Governance §2b](B-governance.md)): the **head commit of a pull request carries no «[skip ci]»**, because the required verdict comes only from a pull_request-event run; every verdict is pinned to «unit-rN @ sha» after a freshness check; S2 is accepted only with the full static gate's last line on the frozen tree.
+
 ## 2 · How a batch reaches staging
 
 The exact sequence and its checks are in `.claude/skills/pintar-release-governance/SKILL.md`. In short:

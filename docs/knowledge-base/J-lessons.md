@@ -52,3 +52,4 @@
 34. **A governance row rides its own docs-only PR.** The readiness-register row (PR-28) was split from the code unit because governance documents change only through docs-only pull requests (14 Dec).
 
 TO VERIFY: Bob, that 18 to 34 match the plan of record's wording; the records above govern.
+35. **Lessons are applied as gates, not filed.** From 15 Dec the entry conditions in [B · Governance §2b](B-governance.md) (the full static gate before S2, no «[skip ci]» on a pull request's head, verdicts pinned to «unit-rN @ sha» after a freshness check, no mutual waiting) are conditions a unit must meet. What stands behind them: a head commit tagged «[skip ci]» suppresses the pull_request run, so the required verdict never appears (KB PR #85); and where specifications changed quickly across parallel sessions, messages carried the specification and crossed, which produced work built on stale specifications and reviews of rules already superseded (K1, 15 Dec).

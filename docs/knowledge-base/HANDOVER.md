@@ -36,6 +36,7 @@
   2. its exact task and commit;
   3. its acceptance conditions and prohibited actions.
   The outgoing session first reconciles its knowledge into the permanent records (mandatory, owner 7 Dec).
+- **Entry conditions apply throughout** ([B · Governance §2b](B-governance.md)): every assignment and verdict is pinned to «unit-rN @ sha» after a freshness check against the plan of record's ACTIVE REVISIONS block; the full static gate's last line is quoted on the tree S2 freezes; a pull request's head commit carries no «[skip ci]»; no two parties wait on each other.
 - **Each batch, in order:**
   1. the pre-settle checklist;
   2. Z-UX's independent walk on the exact remote head;

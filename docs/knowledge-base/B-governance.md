@@ -50,6 +50,26 @@ A summary for orientation. **ACTIVE-GOVERNANCE §1 and §2 govern;** read them b
 - **Acceptance belongs to the exact version released.**
 - **Restricted material is never published by completing the public knowledge base.**
 
+## 2b · Entry conditions and the revision discipline (read before you start a unit)
+
+**These are conditions a unit must meet, not lessons.** They were adopted on 15 Dec 2026 on the owner's direction («we really need to apply lessons learned and not just jot them down as a paper exercise»). **The authoritative text is the plan of record** (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`, entries «15 Dec 01:30Z» and «15 Dec 04:30Z»), whose latest ACTIVE REVISIONS block decides. **Bob checks each gate; a step that skips one does not count.** No evidence on the same sha means the step does not count. A knowledge-base pull request is never an acceptance dependency for a development unit.
+
+| Gate | The condition | Who checks |
+|---|---|---|
+| **Before S2** | The **full static gate's last line**, on the exact tree S2 will freeze, is quoted with its sha. Targeted tests alone do not count. | Bob accepts S2 only with that line |
+| **Before opening a pull request** | The **head commit carries no «[skip ci]»**. A pull request into main needs a pull_request-event run to produce the required verdict; a head commit with that tag suppresses it, a dispatched run does not substitute, and the merge is refused. | Bob reads the head commit's message before subscribing |
+| **Before any verdict** | A **freshness check** against the last ACTIVE REVISIONS block, and the verdict **pinned to «unit-rN @ sha»**. | Bob does not count an unpinned verdict |
+| **At every check-in** | **No mutual waiting:** no two parties idle while each waits for the other. **A measure counts as delivered only when the builder confirms the result.** | Bob compares each session's state with the plan and breaks a stall at once |
+
+**The revision discipline (owner, 15 Dec 01:30Z; five rules, no more):**
+1. **One revision per unit**, named `<unit>-r<N>`, kept in the plan of record's ACTIVE REVISIONS block. It lists the records that make up the specification, each pinned to a branch and sha. Only Bob raises N, by appending a new block.
+2. **Every assignment and every verdict is pinned** to `<unit>-r<N>` and the code sha it was made on. A verdict without both is not counted.
+3. **Check freshness twice:** before starting, and again before sending a finding or approval (fetch the plan-of-record branch and read the last block). If the revision is not the current one, stop, re-read the specification, and redo only the part that changed.
+4. **Supersession is explicit.** When N rises, the new block says what is superseded and what carries over; a finding, test or commit the change does not touch keeps its standing.
+5. **No inherited approval.** An approval made against `rN` counts for `rN+1` only for the parts the new block lists as unchanged.
+
+**Messages notify; the plan of record decides.** When a message and the plan of record disagree, the plan of record wins, and the agent asks Bob.
+
 ## 3 · Historical decision registers (read for history, not for current rules)
 
 | Register | Standing |
