@@ -9552,12 +9552,12 @@
     {
       "id": "K1-T02",
       "runner": "static",
-      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapBelajar over placements, the institution's Tingkat names and its name and reads its output: SD only when every placement reads 1 to 6, among the school's Tingkat the highest is 4, 5 or 6 and none reads above 6 (a name that is no grade and claims none is ignored, one that claims to be a grade and does not read makes the school unreadable), and no stage word or over-long name is in a placement, a Tingkat or the institution's name; null otherwise, never a throw; ten source plants each turn the table red"
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapBelajar over placements and the institution's name and reads its output: SD only with affirmative evidence (a primary word as a whole word in the institution's name, or in every placement's Tingkat name), no contrary stage word in either, and every placement reading as a grade 1 to 6, Daisy's institution cases row by row; null otherwise, never a throw; nine source plants each turn the table red"
     },
     {
       "id": "K1-T03",
       "runner": "static",
-      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes the reader tahapPembelajar against a stand-in for the client and reads its output and the reads it made: own open memberships, nodes by id, one institution's Tingkat of the learner's current period by id, name and kind, its name; null on every failure, empty read, second period or second institution; eight source plants each turn the table red"
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes the reader tahapPembelajar against a stand-in for the client and reads its output and the reads it made: own open memberships, nodes by id and a Kelas's parent by id, the institution's name, and no other Tingkat of the school; null on every failure, empty read, second institution or institution without evidence; five source plants each turn the table red"
     },
     {
       "id": "K1-G01",
