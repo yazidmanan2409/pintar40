@@ -237,6 +237,7 @@ import { h1PagarTests } from "./h1-pagar.test";
 import { h1TautanTests } from "./h1-tautan.test";
 import { h1KeluarTests } from "./h1-keluar.test";
 import { h1PilTests } from "./h1-pil.test";
+import { h1JudulTests } from "./h1-judul.test";
 import { e7bAppTests } from "./e7b-app.test";
 import { p1DbTests } from "./p1-db.test";
 import { a1Tests } from "./a1.test";
@@ -2476,6 +2477,7 @@ export const staticTests: SelfTest[] = [
   ...h1TautanTests,
   ...h1KeluarTests,
   ...h1PilTests,
+  ...h1JudulTests,
   ...e7bAppTests,
   ...p1DbTests,
   ...b0LayarTests.filter((x) => x.id === "B0-K02"),
