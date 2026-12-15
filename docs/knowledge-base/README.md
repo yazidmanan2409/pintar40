@@ -1,6 +1,6 @@
 # PINTAR Knowledge Base: start here
 
-**Status: IN COMPLETION (Bob, 1 Dec 2026).** All ten domain pages exist. One gap stays open: the setup runbook (F §2) failed parts of its test-drive and is being amended. Remaining: the restricted repository (the owner), then Sol's two assessments.
+**Status: IN COMPLETION. Updated 14 Dec 2026 (evening) to main `5576e3e6`.** Lines not yet checked by the person who owns the fact are marked «TO VERIFY: <owner>»; what is missing is in [GAPS.md](GAPS.md). When the gaps close, Bob declares the knowledge base complete, and **the owner assesses it independently for continuity, completeness and accuracy** (owner, 7 Dec).
 
 ## What this is
 
@@ -8,14 +8,25 @@ This is the entry point for any engineer, human or AI, taking over or joining PI
 
 PINTAR belongs to its mission. It must never depend on one person, AI or provider.
 
-## 1 · Read in this order (about 2 hours)
+## 1 · Reading paths
 
-1. **[HANDOVER.md](HANDOVER.md):** the actual current state today. Main, staging and production versions; the active batch; what's next; blockers.
-2. **[A · Product and philosophy](A-product.md):** what PINTAR is for, and why.
+**If you know nothing about PINTAR, read these four, in order (about 90 minutes):**
+1. **[00-WHAT-IS-PINTAR](00-WHAT-IS-PINTAR.md):** what PINTAR is and is not, in plain language.
+2. **[HANDOVER](HANDOVER.md):** what is true today: versions, active work, open decisions.
 3. **[B · Governance](B-governance.md):** who decides what, and what needs the owner. **Nothing here authorises production changes.**
-4. **[F · Development and verification](F-dev-verification.md):** set up, run, verify.
-5. **[J · Lessons](J-lessons.md):** mistakes already paid for. Don't repeat them.
-6. Then whichever of C, D, E, G, H and I your task touches.
+4. **[DECISIONS-AND-REASONS](DECISIONS-AND-REASONS.md):** the decisions behind the rules, with their reasons.
+
+**Then follow the goal you have:**
+
+| I need to… | Read |
+|---|---|
+| **Explain the product** to someone | [00-WHAT-IS-PINTAR](00-WHAT-IS-PINTAR.md); [A · Product](A-product.md); [D · Functional](D-functional.md); the twelve journeys (`docs/coordination/ux/roadmap/AUDIT-79-SKRIP-PERJALANAN.md`); [H · Experience](H-experience.md) for the words, accessibility and design grammar |
+| **Understand the system and why it is safe** | [ARCHITECTURE-OVERVIEW](ARCHITECTURE-OVERVIEW.md); [C · Architecture](C-architecture.md); [E · Security](E-security.md); [EDUCATIONAL-EVIDENCE-POLICY](EDUCATIONAL-EVIDENCE-POLICY.md); [DECISIONS-AND-REASONS](DECISIONS-AND-REASONS.md) |
+| **Set up an isolated environment and verify a change** | [DEV-SETUP](DEV-SETUP.md) (from an empty workspace); [F · Development](F-dev-verification.md); the skills `pintar-impact` and `pintar-verification` (`.claude/skills/`); [J · Lessons](J-lessons.md) |
+| **Trace a real user journey** | A journey in `AUDIT-79-SKRIP-PERJALANAN.md`, then the screen in `src/app/`, the server action, the RPC in `supabase/migrations/` (use the `pintar-impact` skill) |
+| **Operate or recover PINTAR** | [OPERATIONS-AND-RECOVERY](OPERATIONS-AND-RECOVERY.md) (and the four unadopted proposals in [PROPOSALS-OPERATIONS](PROPOSALS-OPERATIONS.md)); [G · Release](G-release.md); [JOBS-AND-SERVICES](JOBS-AND-SERVICES.md) |
+| **Lead the work, and know what you may decide** | [B · Governance](B-governance.md); `docs/completion-4.1/ACTIVE-GOVERNANCE.md` (§1 who decides; §2 the owner's gates); [I · Roadmap](I-roadmap.md); how a handover works: `docs/coordination/handover/` |
+| **Find what is missing** | [GAPS](GAPS.md) |
 
 ## 2 · Domains
 
@@ -31,9 +42,15 @@ PINTAR belongs to its mission. It must never depend on one person, AI or provide
 | H | [Design and human experience](H-experience.md) | Daisy |
 | I | [Roadmap and outstanding work](I-roadmap.md) | Bob |
 | J | [Engineering lessons and common causes](J-lessons.md) | Bob |
+| — | [Operating and recovering PINTAR](OPERATIONS-AND-RECOVERY.md) | Bob and Sharon |
 
 ### Reference pages (cross-domain)
 
+- [00-WHAT-IS-PINTAR.md](00-WHAT-IS-PINTAR.md): the plain-language opening.
+- [DECISIONS-AND-REASONS.md](DECISIONS-AND-REASONS.md): decisions with their reasons and rejected alternatives.
+- [DATA-MODEL.md](DATA-MODEL.md): tables and foreign keys, generated from the migrations.
+- [PROPOSALS-OPERATIONS.md](PROPOSALS-OPERATIONS.md): four operating procedures as PROPOSALS for the owner (not adopted).
+- [GAPS.md](GAPS.md): what is documented, what needs verification, what could not be established.
 - [ARCHITECTURE-OVERVIEW.md](ARCHITECTURE-OVERVIEW.md): orientation to main as it stands.
 - [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md): when evidence is enough, and the three outcomes.
 - [JOBS-AND-SERVICES.md](JOBS-AND-SERVICES.md): scheduled jobs (including which are switched off) and external services.
@@ -78,8 +95,17 @@ A file being on main does not make it approved. Each document's own header says 
 - **Historical record:** dated `STATUS-*`, `OWNER-RETURN-*`, `POST-REVIEW-*`, the batch and promotion evidence (`batches/**`, `*-evidence/`, `rehearsal/`), and `THE-PLAN.md` with its addendum and the `PLAN-*` files, which ACTIVE-GOVERNANCE and the plan of record supersede where they differ.
 - **Proposal or assessment, not a decision:** `*-PROPOSAL.md`, `*-ASSESSMENT.md`, `E-*` and `C3*` provider work. The decision, if any, is the ruling that cites it.
 - **Not authorisation:** nothing here authorises a production deployment, migration or configuration change. That needs the owner's separate authorisation every time.
+- **Two distinctions the owner requires (7 Dec):**
+  - **Completing the public knowledge base does not authorise publishing restricted material.** Restricted items (security weaknesses, production protection items, commercial and partner details, anything Sharon restricts) stay in the restricted location (KB-A). A public page names their class only. Sharon reviews confidentiality before every consolidation reaches main.
+  - **A roadmap record on main is not an approval.** `PINTAR-ROADMAP-REV3.4-PROPOSED.md` and `docs/roadmap/direction/*` are **proposals**. Revision 3.3, with the later rulings, stays authoritative until the owner explicitly approves 3.4.
 
 ## 5 · Keeping it current
+
+**A permanent responsibility, across every future version (owner, 7 Dec): «PINTAR must never depend on the memory of any individual, agent or provider.»** Knowledge-base currency is a **milestone closure condition** (ACTIVE-GOVERNANCE §2 and §4):
+- **At every completed milestone,** the affected domains and HANDOVER are updated, and the working records reach main by a docs-only PR. Sharon reviews it for confidentiality first.
+- **Significant decisions are recorded with their rationale when they are made,** in the plan of record (decisions) or ACTIVE-GOVERNANCE (rules).
+- **Approved, proposed and historical stay distinct:** every item is labelled APPROVED (who, when), PROPOSAL, OBSERVATION or HISTORICAL REASONING.
+- **Before a session retires,** it reconciles its knowledge into these records (`docs/coordination/handover/RECONCILIATION.md`; on the consolidation branch, not yet on main at `5576e3e6`, checked by Bob 15 Dec 00:21Z).
 
 **After every PINTAR version or major accepted milestone, and before the next development phase**, this knowledge base is brought up to date with the actual accepted architecture, capabilities, educational policies, engineering lessons, outstanding work and environment state. This is part of normal version closure, not an extra process (owner, 1 Dec; ACTIVE-GOVERNANCE §4).
 
