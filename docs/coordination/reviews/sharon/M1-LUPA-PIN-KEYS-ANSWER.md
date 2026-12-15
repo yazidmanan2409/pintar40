@@ -6,7 +6,7 @@ Read from main 5576e3e6, code only (hypothesis until M1's red-first walk).
 
 **Who reaches them.** Any caller, no sign-in, for any well-formed ID, held or not. A held ID and an unheld ID walk the same steps (wrong x3, lock 1 h, 4 h, suspended) and answer the same keys. Locked, closed and anonymised persons answer WRONG and count, so account state is not disclosed.
 
-**Classification.** Not the L-78 shape (the answer does not depend on the account's state). The existing disclosure test is preserved: held and unheld IDs are indistinguishable. Residual (pre-existing design, per-address pace limits it): a stranger can push an ID's PIN recovery into lock or suspension; email recovery stays. The owner is told only for a held ID (notice), never for an unheld one.
+**Classification.** Not the L-78 shape (the answer does not depend on the account's state). The existing disclosure test is preserved: held and unheld IDs are indistinguishable. Residual: the design question on the count is held by message and on the owner's list in neutral words; it is not part of M1. The owner is told only for a held ID (notice), never for an unheld one.
 
 **AKUN_BELUM_AKTIF** (NOT_ELIGIBLE) needs the right PIN, so it is reachable only by the PIN's holder.
 
