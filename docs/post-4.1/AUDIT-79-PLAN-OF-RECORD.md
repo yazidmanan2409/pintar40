@@ -4465,3 +4465,4 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
   - **State at 06:47Z:** ci on 829668c9 has 18 jobs green and the suite job still running; journeys 49479409273 are running.
   - Both are recorded on completion. No merge during the pause.
 - **06:48Z: Sharon requires S2 on 829668c9.** ci1b, d168 and studio3b read audit/journey.mjs, so it is «two full runs on the sha»: S2 plus ci, with the journeys in addition. Accepted. Because of the owner's pause, the S2 runs first thing after resume. H1's FINAL and merge wait until then.
+- **06:56Z: S2 on 829668c9 was VOID: nothing ran.** Second Eye started it at 06:47Z, before my pause note arrived. The local database stack was down, so the result is not a pass and not a fail. He has not restarted it, per the pause. On resume, he brings the stack up and runs S2 once on 829668c9.
