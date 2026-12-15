@@ -2,7 +2,7 @@
 
 ## Where I stopped
 - **H1-r1**, branch `ar79/h1-layout`, **PR #86**, head `829668c9` (pushed; no `[skip ci]`). `829668c9` = `1ae787aa` + `audit/journey.mjs` only (S21g and S22b restated to the one lesson position line). `src` is unchanged since `f81e98c3`.
-- **S2 on `829668c9`** was started 06:47Z (worktree `/home/user/h1`, log in the scratchpad `h1-preflight5.log`); left to finish by the pause rule. Its last line is NOT yet read: read `preflight: PASS|FAIL|VOID` and its time from the log and the evidence folder `/root/pintar-preflight/829668c9-*/` before quoting anything. Nothing is to be edited in that worktree while it runs.
+- **S2 on `829668c9`**: started 06:47Z, read **`preflight: VOID`** at 06:49Z («no local stack: supabase status gave no database URL»; evidence `/root/pintar-preflight/829668c9-20261215T064733Z`). Nothing ran: there is NO S2 result on this sha. Not restarted under the owner's pause. On resume: bring the local stack up, then run S2 once on `829668c9` (Sharon requires it: `ci1b`, `d168`, `studio3b` read `audit/journey.mjs`).
 - **K1-r5**, branch `ar79/k1-stage`, head `e1a93ed8`, pushed, no PR (K1 waits for H1's merge). Sharon's re-review on «K1-r5 @ e1a93ed8» was pending.
 
 ## Done (with the facts I can source)
@@ -12,7 +12,7 @@
 - Reviews: Sharon content MET on `1ae787aa` (conditions 1 to 5); Z-UX MET on `f81e98c3` carried to `1ae787aa` by identical src; Daisy words and screens PASS carried. ci on `1ae787aa` 19/19 (Bob read it). Journeys on `1ae787aa`: 84 PASS / 2 FAIL (S21g, S22b), now restated.
 
 ## Open
-1. S2 line on `829668c9` (above). Sharon ruled the `1ae787aa` S2 does not carry because `ci1b`, `d168` and `studio3b` read `audit/journey.mjs`.
+1. S2 on `829668c9`: VOID, to be run on resume (above). Sharon ruled the `1ae787aa` S2 does not carry because `ci1b`, `d168` and `studio3b` read `audit/journey.mjs`.
 2. ci `49478825872` and journeys `49479409273` on `829668c9`: GitHub's, Bob records them. Re-read from the API; never carry «green».
 3. Sharon asked for a plant that puts the old counter back to turn the journey checks red (her 06:35Z note). That would be a new selftest reading `audit/journey.mjs` and a new sha; not built, awaiting Bob and Sharon.
 4. A2A-L03 is a known race (fixed sleeps): its deterministic fix is its own unit on main, not H1 (Sharon's ruling).
