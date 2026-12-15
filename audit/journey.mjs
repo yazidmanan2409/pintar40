@@ -1923,7 +1923,7 @@ await step("S21f", "a student with every chapter finished and nothing else waiti
     const panel = await s.locator("section.pin-lanjut").count();
     const kartu = norm(await s.locator('[data-tur="daftar"] .pin-tstatus').first().innerText().catch(() => ""));
     rec.shots.push(await shot(s, "j6-13-tidak-ada-lagi"));
-    const ok = /Tidak ada lagi yang menunggu/i.test(habis) && /akan muncul di halaman Belajar/.test(habis)
+    const ok = /Tidak ada lagi yang menunggu/i.test(habis) && /Materi baru, kalau ada, muncul di halaman Belajar\./.test(habis)  // K1-r5: this learner's stage is SD (school «SD Zayd Pintar Selalu», Tingkat «Kelas 1»), the SD sentence has no «akan» (K1-J01)
       && !/sedang berjalan hari ini/.test(kepala) && panel === 0 && /^Selesai/.test(kartu);
     if (!ok) rec.verdict = "FAIL";
     await sc.close();
@@ -2568,7 +2568,7 @@ await step("S22m", "the teacher reads the misunderstandings that recur in Kelas 
 
 // D-085 M3 (J5.12): the teacher may give material back to the learners who need it. From «Lihat bukti», Bab 1's Uji
 // Penguasaan leads to «Minta membaca lagi»: Eka (4 of 8, under the school's 60%) is listed first and ticked, the others
-// not; the teacher keeps two lessons and sends it. Eka finds «Diminta guru Anda» on her home, opens the first lesson
+// not; the teacher keeps two lessons and sends it. Eka finds «Diminta gurumu» (K1-r5, stage SD) on her home, opens the first lesson
 // from it, which starts at its first page although she had read it, reads to its last page, and it reads «sudah dibaca
 // lagi»; the teacher's page counts one of two read.
 await step("S22b", "the teacher asks the learner under the target to read two lessons again from «Lihat bukti»; she finds the request on her home, reads the first lesson again from its first page to its last, and the teacher sees it counted (D-085 M3, J5.12)", async (rec) => {
@@ -3966,7 +3966,9 @@ await step("S21m", "AR-C row 7 · a sitting ended by the teacher: the teacher en
     const kalimat = norm(await s.locator("[data-diakhiri-guru]").first().innerText().catch(() => ""));
     rec.shots.push(await shot(s, "ar7-hasil-diakhiri"));
     notes.push(`learner: «${kalimat}»`);
-    if (!/diakhiri oleh guru Anda pada .+(WIB|WITA|WIT)\./.test(kalimat)) rec.verdict = "FAIL";
+    // K1-r5: this learner's school is «SD Zayd Pintar Selalu» (an SD word) and her Tingkat «Kelas 1» (built on the Struktur screen, S7) reads grade 1,
+    // so the stage is SD and she is told «gurumu»; the exact form, not an alternation, so a K1 regression to «guru Anda» turns this red (K1-J01)
+    if (!/diakhiri oleh gurumu pada .+(WIB|WITA|WIT)\./.test(kalimat)) rec.verdict = "FAIL";
   } finally { await sc.close(); }
   return notes.join("; ");
 });

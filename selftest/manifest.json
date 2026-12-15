@@ -9568,6 +9568,11 @@
       "id": "K1-G02",
       "runner": "static",
       "proves": "AR-79 K1, selftest/k1-kata.test.ts executes the lookup t() for every key of the stage table in both languages and every persona and reads its output: only the learner persona is given a stage row, the SD texts say no Anda and differ from the base, and the English of Daisy's rows is the neutral English"
+    },
+    {
+      "id": "K1-J01",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-jalan.test.ts reads audit/journey.mjs and reads its output, and executes the lookup with and without a stage: the journey script asserts the exact SD sentences for the learners of «SD Zayd Pintar Selalu» (diakhiri oleh gurumu pada, Materi baru kalau ada muncul di halaman Belajar), the same keys with no stage still read guru Anda, untuk Anda and akan muncul, and four source plants (the old form restored on each line, an alternation, the SD sentence changed) each turn the predicate red"
     }
   ]
 }

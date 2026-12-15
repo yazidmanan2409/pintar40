@@ -7,7 +7,7 @@
  *           per class (a row on a certificate key, a verification key, an e-mail key, a print key, an auth key, a sign-in key, a recovery key, an
  *           activation key, a key used in an e-mail file, a key used on the certificate pages).
  *   K1-G02  the lookup executes with a stage: only the learner persona is given a stage row (public, educator and staff are not, whatever stage is
- *           passed); the SD text is Daisy's exactly (59 rows, no «Anda», «kamu» register); the English of every SD row is the neutral English unchanged;
+ *           passed); the SD text is Daisy's exactly (58 rows, no «Anda», «kamu» register); the English of every SD row is the neutral English unchanged;
  *           the text of a learner without a stage is the text it was (the base row)
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -56,7 +56,7 @@ export const k1KataTests: SelfTest[] = [
       const c = new Checks();
       const hle = readFileSync(join(repoRoot, "src/lib/hle.ts"), "utf8");
       const kunci = kunciTahap(hle);
-      c.expect(kunci.length >= 59, `the stage table holds ${kunci.length} keys; 59 are expected`);
+      c.expect(kunci.length >= 58, `the stage table holds ${kunci.length} keys; 58 are expected`);
       const berkas = semuaBerkas(repoRoot).filter((f) => f !== "src/lib/hle.ts");
       const isi = new Map(berkas.map((f) => [f, readFileSync(join(repoRoot, f), "utf8")]));
       const dipakai = (k: string) => berkas.filter((f) => isi.get(f)!.includes(`"${k}"`) || isi.get(f)!.includes(`'${k}'`) || isi.get(f)!.includes(`\`${k}\``));
@@ -90,7 +90,7 @@ export const k1KataTests: SelfTest[] = [
       const kunci = kunciTahap(hle) as HleEvent[];
       const blok = hle.slice(hle.indexOf("const stageTable:"), hle.indexOf("\n};\n", hle.indexOf("const stageTable:")));
       const sd = kunci.filter((k) => { const a = blok.indexOf(`  "${k}": {`); return blok.slice(a, blok.indexOf("\n  },", a)).includes("SD: {"); });
-      c.expect(sd.length === 59 + 1, `${sd.length} keys with an SD row; 59 of Daisy's plus the shipped posttest.intro are expected`);
+      c.expect(sd.length === 58 + 1, `${sd.length} keys with an SD row; 58 of Daisy's plus the shipped posttest.intro are expected`);
       for (const k of kunci) {
         for (const persona of ["public", "educator", "staff"] as const) for (const locale of ["id", "en"] as const) {
           c.expect(t(k, persona, { locale, stage: "SD" }) === t(k, persona, { locale }), `${persona} was given a stage row for ${k} (${locale})`);

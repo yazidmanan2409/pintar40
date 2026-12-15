@@ -8775,9 +8775,6 @@ const stageTable: Partial<Record<HleEvent, Partial<Record<Stage, { id: string; e
   "tur.sd.7.isi": {
     SD: { id: "Tur ini bisa dibuka lagi dari sini. Kalau masih bingung, tanyakan kepada gurumu.", en: "You can open this tour again from here. If you're still unsure, ask your teacher." },
   },
-  "tur.tip.lagi": {
-    SD: { id: "Tur muncul lagi waktu kamu masuk berikutnya. Kamu juga bisa membukanya dari Bantuan kapan saja.", en: "The tour will appear again next time you sign in. You can also open it from Help any time." },
-  },
   "posttest.intro": {
     SD: { id: "Kerjakan pelan-pelan. Soal boleh ditandai dan dikerjakan lagi nanti.", en: "Take your time. You can flag a question and come back to it later." },
     UNIVERSITAS: { id: "Kerjakan dengan tenang. Anda dapat menandai soal dan kembali lagi.", en: "Work through it calmly. You can flag a question and return to it." },
