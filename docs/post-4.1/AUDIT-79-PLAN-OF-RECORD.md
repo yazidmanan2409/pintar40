@@ -4458,3 +4458,9 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
 - **K1-r5:** module MET at e1a93ed8. Daisy's change-impact inventory, if started, stops at a clean point.
 - **KB gates:** claude/kb-gates-15dec fa821ee0, held.
 - **Resume:** on the owner's word, from this block.
+- **06:47Z: Sharon accepts 829668c9's delta as a restatement (MET).**
+  - **Her condition for carrying S2 over:** show by grep that no selftest reads audit/journey.mjs.
+  - **I checked: the condition is NOT met.** selftest/d168.test.ts:887 and studio3b.test.ts:263 read journey.mjs. They read other steps, Pindah kelas and S22m, not S21g or S22b. Even so, the carry-over by file list does not hold.
+  - **The S2-equivalent evidence is therefore ci 49478825872** on 829668c9, whose «selftest contract (strict, local stack)» job runs the full suite on that exact tree. Gate 1 accepts the suite from any run, so no extra local S2 is needed if that job is green.
+  - **State at 06:47Z:** ci on 829668c9 has 18 jobs green and the suite job still running; journeys 49479409273 are running.
+  - Both are recorded on completion. No merge during the pause.
