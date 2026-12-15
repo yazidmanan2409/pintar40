@@ -4014,3 +4014,19 @@ Order: AR-E's existing closure gates first.
   - **Delta:** Bob checked it. It is exactly 2 lines, in B-governance.md and README.md («5576e3e6, checked by Bob»). There is no [skip ci] and no trailer.
   - **CI:** pull_request ci run 49428455954 started on it.
   - **Next:** merge, pinned to 0b511ff5, once it is green, unless a unit is ready ahead of it.
+- **15 Dec 00:25Z — Daisy's K1 and M1 preparation** (lane-daisy-k1-prep 381bcd66; records only).
+  - **ARK1-KATA.** It covers 55 learner-read keys with their id-SD text, what stays «Anda», and the «gurumu» register; that register closes carry item 2.
+  - **Her scan:** six rules it can catch; two it cannot. A page that mixes the registers, and the wrong learner getting the SD text, both fall to Z-UX's walk.
+  - **Still open:** the tour text waits on the choice between tur.nt and tur.sm (Daisy and Second Eye).
+  - **ARK1-BASELINE on 5576e3e6:** 4,336 rows, digest 79338830…36a9, 0 banned-word hits, harapan 199 SAMA / 0 BEDA / 10 BELUM (named), «kamu» in 0 keys and «Anda» in 439.
+  - **ARM1-KATA:** a flag list only, with no new wording.
+    - The L-76 line exists as lupa.pin.reset_sekolah; M1 must draw it on every PIN-recovery refusal.
+    - Two state-specific PIN-recovery keys are referred to Sharon, to confirm which persona can reach them.
+- **00:26Z — Bob.**
+  - **Sharon:** asked to rule from the code on who can reach those two keys. If only the holder can, M1 proceeds as pre-reviewed. Otherwise it is a finding and goes into M1 red-first.
+  - **Z-UX:** asked to plan the K1 walk with four synthetic personas, walked on every Belajar page at all three widths:
+    - an SD learner;
+    - an SMP learner whose school numbers its grades «Kelas 1–3»;
+    - a learner in disagreeing placements;
+    - a card account with no enrollment.
+    - The certificate pages must stay «Anda» throughout.
