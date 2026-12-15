@@ -85,7 +85,7 @@ The documents describe the intent. **The database and CI are the truth.** To kno
 
 ## 5 · Verdicts and restricted records
 
-- **Sharon's review index:** `docs/coordination/reviews/sharon/README.md`, on branch `claude/gracious-lamport-0m1qjr` until step 1b brings its public records to main. It holds one row per verdict (PASS, FAIL or MET), with its commit, and the open conditions with their owners. **A FAIL blocks a merge** until it is resolved or the owner accepts the risk in writing.
+- **Sharon's review index:** `docs/coordination/reviews/sharon/README.md` on main is the public copy (step 1b, PR #46, 1 Dec; refreshed at each consolidation). Work since the last consolidation is on branch `claude/gracious-lamport-0m1qjr`, marked as such. The index holds one row per verdict (PASS, FAIL, MET or FINAL), with its commit, and the open conditions with their owners. **A FAIL blocks a merge** until it is resolved or the owner accepts the risk in writing.
 - **Restricted records:**
   - Security-finding detail, exploitable configuration facts and owner-restricted assessments are kept **off this public repository**.
   - They go to a private repository, `pintar-restricted`, maintained by Sharon, with the owner as sole administrator. **It is approved in principle (KB-A) and not yet created.**
@@ -93,7 +93,18 @@ The documents describe the intent. **The database and CI are the truth.** To kno
   - **Neither repository holds credentials, passwords, keys or tokens.**
 - **The public-history sweep** (KB-E, 1 Dec) found no live credential in any branch's history. **PR refs, forks, comments, Actions logs and artifacts, binary files, home addresses and generic high-entropy strings were not examined, so they are not verified clean.**
 
-## 6 · Gaps, and who owns them
+## 6 · State at 14 Dec 2026, evening (main `1c3d6829`)
+
+Written by Pete from the plan of record; each line is Sharon's record summarised, **TO VERIFY: Sharon**. «Staging» means the shared synthetic staging project, never production. Detail that would help an attacker is not recorded here (KB-A).
+
+- **Everything through AR-E (E1 to E7b), AR-D2, AR-D3, KC1 and the CI gate repair is closed on staging or merged,** with Sharon's FINAL on the exact commit and the read-only BEFORE and AFTER checked. Production is the owner's and untouched.
+- **The standing grant rule, as the units keep applying it:** a new function is closed to `anon`, `authenticated`, `service_role` and PUBLIC by name, and opened only to the role that needs it, with a registry row and a terminal assertion (ADR-0021). Examples recorded at their units: the AR-D2 and AR-D3 calculators are executable by no client role and are reached through the metric route; the E2a content-check helpers are closed to all four, and its state read is `authenticated` only; the E7 report tables have RLS on and no client grant, its helpers are executable by the owner role only, and its client functions by `authenticated`; E7b's scope helper is executable by the owner role only, its two client reads by `authenticated`, and the client registry grew from 346 to 348 rows.
+- **A function that is dropped and created again regains the platform's default grants.** Every restatement revokes by name and asserts the result (the lesson of 322-G1, 319-S1 and the service-account sweep).
+- **Local evidence:** the local stack's images are pinned and checked (`scripts/dev/siap.sh`, `images.lock`; MET 7 Dec). A local result whose log shows «digests ok» may be cited as evidence of behaviour on the pinned stack; **it never stands in for CI**.
+- **Least privilege for learner evidence (owner direction, 14 Dec):** access to individual learners' answers is limited to what a legitimate educational or operational purpose needs; administrative authority alone does not confer it, and exceptional access is purpose-bound, authorised and audited. The read policies on the tables that hold presented questions and learners' answers were restated for this (P1, #81, merged 14 Dec; migration `20270202100000`; no grant, function or registry change). Further narrowing depends on a reviewed dependency inventory and the owner's decision on scope: **not yet decided or built.**
+- **What the 7 Dec state recorded** (AR-C, AR-D closures, `menunggu_saya` executable by `authenticated` alone, 319-S1, the service-account sweep) remains true and is in the plan of record.
+
+## 7 · Gaps, and who owns them
 
 | Gap | Owner | State |
 |---|---|---|

@@ -23,3 +23,32 @@
 8. **A recurring fixture failure stays visible as a test-reliability issue,** never an accepted exception (owner, 1 Dec; T-F22-K06).
 9. **Keep the three outcomes distinct:** «Belum lulus», «Belum dapat ditentukan» and «Tidak dapat dihitung» (Daisy).
 10. **One system, not a collection of features** (`STANDING-PRINCIPLE-ONE-SYSTEM.md`): ask what else a change affects.
+11. **Acceptance belongs to the exact sha.** A walk on a superseded head (8bd4ca79, 7 Dec) was rejected. Walks print STALE when the remote head moves, and exit 4 on VOID or STALE (AR-D).
+12. **Announce before pushing to a frozen head.** A push re-opens the freeze: the runs and reviews on the old sha no longer count (#55, 7 Dec).
+13. **Migration-count tests move with every migration.** When two PRs each add one, the second to merge updates the count. Check this at freeze, against main and every PR merging ahead.
+14. **Read grants with the catalogue's own functions:** `has_function_privilege` per role, and PUBLIC via `aclexplode(...) where grantee = 0`. A text match on `=X/` also matches named roles.
+15. **A sleeping session reads messages 20–40 minutes late.** Name the exact sha in every instruction, and check the head before acting on one.
+16. **A page anchor needs scroll-margin under a sticky header,** and a focus ring needs room not to be clipped (AR-D). The 321–389 px band is still unmeasured (AR-H).
+17. **Knowledge lives in records, not in sessions.** Reconcile before retiring; renewed sessions start from the packs (7 Dec).
+
+## 3 · Lessons from 8 to 14 Dec (from the plan of record; for rationalisation)
+
+18. **Diagnose a repeated failure before retrying.** A retry spent on a persistent fault buys nothing. On 14 Dec the one permitted re-run was used before the failure was read (the proof-reuse gate, #80).
+19. **An optimisation must never become a single point of failure.** The proof-reuse gate stopped all CI on one upstream error. Degraded operation may be slower, but it must stay correct and secure: reuse evidence, else run full verification; resume, else restart the affected stages; cache, else restore; parallel, else controlled sequential. The starvation step still fails closed on a persistent error.
+20. **Evidence pinned to a sha resets wholesale.** One small fix plus a required update from main reset every specialist's evidence three times. Candidate rule, agreed in advance with Sharon: which evidence carries over when a delta demonstrably does not touch it.
+21. **Cross-page behaviour belongs in design review.** E7b's paging defect (a cursor that included report state) surfaced after freeze. Write the failing test first (it was red on the frozen head), then fix.
+22. **Counts come from scripts, with the full output kept.** «41 files» was actually 70, and «looks closed» was not closed: both came from cut-off or search-only readings.
+23. **Reconcile counts between specialists early,** from one machine-generated list (six rules against seven).
+24. **Test-world collisions are real failures.** Two fixtures shared a code and turned main ci red (8 Dec). The fix guarantees distinct codes and the test forces the clash (T1).
+25. **Main must not move under a frozen batch.** Merges are ordered; a strict up-to-date rule means an early merge forces a re-freeze (AR-D3, 8 Dec).
+26. **Check the state before retrying a call that returned nothing.** A merge call returned an empty body and had not merged (E4c); the state was read first, then the retry merged normally.
+27. **A merge is sha-pinned, and the changed files are read for protected paths first** (`.github/workflows`, `CLAUDE.md`, `.claude`, `supabase/config.toml`).
+28. **Checks follow the run's finish time, not a fixed interval,** and the walk brief names the batch's own changed screens at freeze (KC1).
+29. **Environment friction repeats runs:** database resets, an order-dependent deadlock, fixture contamination. Rationalisation candidate: deterministic fixture isolation and a pre-run reset in the harness.
+30. **Session permission boundaries can stop a push** until the owner approves it. Known in advance, it delays a push by minutes, not an hour.
+31. **Push only after a full local preflight, quoting its last line with the head.** AR-D2 reached merge with no push after freeze and no red ci on its first cycle (7 Dec). The preflight's database half also runs in CI.
+32. **Measure before you reuse.** P1's design reused one shared helper in two policies; measured, it took about 10 seconds per unfiltered read against an 8-second bound, while the inline text took about 65 milliseconds. The decision was two copies with a test that they stay equal. «One helper per truth» has an exception where the measurement says so (14 Dec).
+33. **A draft plan is a hypothesis too.** F1's draft plant would have stayed green; building it surfaced eight corrections, none a defect in main. A plant is evidence only after it has been seen red (14 Dec).
+34. **A governance row rides its own docs-only PR.** The readiness-register row (PR-28) was split from the code unit because governance documents change only through docs-only pull requests (14 Dec).
+
+TO VERIFY: Bob, that 18 to 34 match the plan of record's wording; the records above govern.

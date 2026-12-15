@@ -43,6 +43,21 @@ Read the status words in README §3 first: implemented, verified, accepted, on s
 | What is true today (main, staging, production) | [HANDOVER.md](HANDOVER.md) |
 | What must be true before production | `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` |
 
+## 3a · What changed since 7 Dec (units closed on staging)
+
+TO VERIFY: Second Eye and Daisy, for each capability description; the unit titles are from the plan of record (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`), whose dated entries govern.
+
+| Unit | What it changed (as recorded) |
+|---|---|
+| **AR-D2** | A class figure on /pimpinan says which test and when it was earned; a mixed-test cell never shows a combined percentage; school-level figures pool across classes but never across tests |
+| **AR-D3** | The chapter figure across tests, as a preventive guard |
+| **KC1** | The key-correction rule (a correction notifies the affected people; key corrections clear stale explanations) |
+| **E2a / E2b** | The content check: a package carries a check state before it can be approved; nobody acknowledges or downgrades an ERROR |
+| **E4a, E4c** | E4a: the Pustaka (library) page and the owner page (reports and their stale-press behaviour). E4c: the certificate-review queue and the «result still in force» figure. **E4d:** subject not summarised here; see the plan of record, 11 Dec |
+| **E7** | A teacher can report a wrong answer key; the owner school's administrator can dismiss; the reporter's school sees the outcome |
+| **E7b** | A head of department can report a wrong key within their own department, through a bounded, paged read |
+| **E1, E3a, E3b, E5, E6, T1, #80** | Not summarised here: see HANDOVER §2 and the plan of record. E3b, E6 and T1 are test-only; #80 repairs the CI gate |
+
 ## 4 · Gaps (named, not filled)
 
 - **No single current capability-state table.** SCOPE-REGISTER's «State» column stops at 9 Nov; the current state has to be read across the ledger, the plan of record and HANDOVER.
