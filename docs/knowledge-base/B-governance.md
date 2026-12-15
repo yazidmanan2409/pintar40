@@ -68,6 +68,8 @@ A summary for orientation. **ACTIVE-GOVERNANCE §1 and §2 govern;** read them b
 4. **Supersession is explicit.** When N rises, the new block says what is superseded and what carries over; a finding, test or commit the change does not touch keeps its standing.
 5. **No inherited approval.** An approval made against `rN` counts for `rN+1` only for the parts the new block lists as unchanged.
 
+**How the team is expected to work (owner, 15 Dec ~20:50Z, as recorded in the plan of record):** think before acting: what else changes, what depends on it, have we seen this before, can a cheap check prevent an expensive one. One coordinated team. Deliver findings as soon as they exist, and make unresolved dependencies known at once. Prevention over cure. No new process layers. Bob is accountable for coordination, and every specialist for the implications of their own change.
+
 **Messages notify; the plan of record decides.** When a message and the plan of record disagree, the plan of record wins, and the agent asks Bob.
 
 ## 3 · Historical decision registers (read for history, not for current rules)
