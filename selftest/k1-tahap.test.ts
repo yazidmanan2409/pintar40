@@ -149,6 +149,9 @@ export const k1TahapTests: SelfTest[] = [
         ["the Tingkat name says MI (only SD, Sekolah Dasar and Ibtidaiyah count there)", ["Kelas 4 MI"], "Sekolah Cendekia", null],
         // failures and doubts
         ["a Cyrillic S hides the contrary word: «SD-ЅMP Satu Atap» (Sharon)", ["Kelas 5"], "SD-\u0405MP Satu Atap", null],
+        ["Sharon C4: «SD СMA Negeri» with a Cyrillic С", ["Kelas 5"], "SD \u0421MA Negeri", null],
+        ["Sharon C4: «SD ＳMP» with a full-width S", ["Kelas 5"], "SD \uFF33MP", null],
+        ["«SD Sintetis» stays SD", ["Kelas 5"], "SD Sintetis", "SD"],
         ["a full-width letter in the institution's name: «ＳＤ Negeri»", ["Kelas 5"], "\uFF33\uFF24 Negeri", null],
         ["a non-ASCII character anywhere in the institution's name, beside a real SD word", ["Kelas 5"], "SD Negeri 1 Pekanbaru\u00e9", null],
         ["a non-breaking space in the institution's name", ["Kelas 5"], "SD\u00a0Negeri", null],
