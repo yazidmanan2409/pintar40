@@ -1,0 +1,14 @@
+EVIDENCE PACKAGE · AR-F/G/H H1-MEASURE on main
+Run validity: ACCEPTED
+Product commit: f0831aa1f1357e71b73bee8d120f378d4a96bf9a (siap.sh --app READY: siap: disk ok (46.1G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 5922 from /home/user/ard2, stamped f0831aa1f135); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-h1-ukur-h1u4-en); READY; last migration after load 20270202100000)
+Script commit: 9c0a98b26eea2840bb645c6910c253cfd3986b0e
+Run: 2026-12-15T01:53:21.346Z to 2026-12-15T01:55:24.423Z. Chromium, EN.
+Viewports: 1280x900
+Remote head: main: f0831aa1f1357e71b73bee8d120f378d4a96bf9a at the start (2026-12-15T01:53:22.752Z), f0831aa1f1357e71b73bee8d120f378d4a96bf9a at the end (2026-12-15T01:55:24.050Z); asked f0831aa1f1357e71b73bee8d120f378d4a96bf9a: SAME
+Steps: 1 REACHED, 0 STOPPED. Assertions: 1 HIJAU, 0 MERAH (1 file(s) ar-h1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 1 PNG(s).
+Stated limit: a MEASURE: every row carries reproduksi (true/false/null); L-50 L-51 L-52 L-87 are read from j2's screen-reader run; L-139 from the saved trees; the tour is judged on the persona's first sign-in
+Files:
+  ar-h1-ukur/standar-en-1280/ar-h1.jsonl
+  ar-h1-ukur/standar-en-1280/langkah.json
+  ar-h1-ukur/standar-en-1280/01-h1-L-41b-_konfigurasi.png

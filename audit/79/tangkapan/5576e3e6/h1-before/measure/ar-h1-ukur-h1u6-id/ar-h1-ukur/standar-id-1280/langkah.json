@@ -1,0 +1,46 @@
+{
+  "perjalanan": "ar-h1-ukur",
+  "nama": "AR-F/G/H H1-MEASURE on main",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "UKUR sebelum H1, bukti SYNTHETIC (sintetis)"
+  ],
+  "mulai": "2026-12-15T02:00:51.300Z",
+  "langkah": [
+    {
+      "id": "H1-L-06c-struktur",
+      "judul": "L-06c-struktur on /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-h1-L-06c-struktur-_konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "laporan": [
+            {
+              "kunci": "tambah",
+              "dilewati": "form not on the page",
+              "url": "/konfigurasi"
+            },
+            {
+              "kunci": "ubah",
+              "dilewati": "form not on the page",
+              "url": "/konfigurasi"
+            }
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T02:01:25.500Z",
+      "url": "/konfigurasi",
+      "ms": 8904
+    }
+  ],
+  "selesai": "2026-12-15T02:01:34.404Z",
+  "sampai_akhir": true
+}

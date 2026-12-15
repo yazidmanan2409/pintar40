@@ -1,0 +1,144 @@
+{
+  "perjalanan": "ar-h1-ukur",
+  "nama": "AR-F/G/H H1-MEASURE on main",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "UKUR sebelum H1, bukti SYNTHETIC (sintetis)"
+  ],
+  "mulai": "2026-12-15T01:56:41.140Z",
+  "langkah": [
+    {
+      "id": "H1-L-06b-aktivasi",
+      "judul": "L-06b-aktivasi on /aktivasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-h1-L-06b-aktivasi-_aktivasi"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "formulir": 0,
+          "laporan": []
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T01:57:06.957Z",
+      "url": "/aktivasi",
+      "ms": 2328
+    },
+    {
+      "id": "H1-L-06b-konfigurasistaf",
+      "judul": "L-06b-konfigurasistaf on /konfigurasi/staf",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-h1-L-06b-konfigurasistaf-_konfigurasi_staf"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "formulir": 1,
+          "laporan": [
+            {
+              "form": 0,
+              "url": "/",
+              "regio": 0,
+              "ganda": []
+            }
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T01:57:09.286Z",
+      "url": "/",
+      "ms": 7108
+    },
+    {
+      "id": "H1-L-06b-konfigurasisertifikat",
+      "judul": "L-06b-konfigurasisertifikat on /konfigurasi/sertifikat",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-h1-L-06b-konfigurasisertifikat-_konfigurasi_sertifikat"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "formulir": 1,
+          "laporan": [
+            {
+              "form": 0,
+              "url": "/masuk",
+              "regio": 1,
+              "ganda": []
+            }
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T01:57:16.394Z",
+      "url": "/masuk",
+      "ms": 5294
+    },
+    {
+      "id": "H1-L-06b-konfigurasi",
+      "judul": "L-06b-konfigurasi on /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-h1-L-06b-konfigurasi-_konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "formulir": 1,
+          "laporan": [
+            {
+              "form": 0,
+              "url": "/masuk",
+              "regio": 1,
+              "ganda": []
+            }
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T01:57:21.688Z",
+      "url": "/masuk",
+      "ms": 5180
+    },
+    {
+      "id": "H1-L-06b-pendataan",
+      "judul": "L-06b-pendataan on /pendataan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-h1-L-06b-pendataan-_pendataan"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "formulir": 1,
+          "laporan": [
+            {
+              "form": 0,
+              "url": "/masuk",
+              "regio": 1,
+              "ganda": []
+            }
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T01:57:26.868Z",
+      "url": "/masuk",
+      "ms": 5234
+    }
+  ],
+  "selesai": "2026-12-15T01:57:32.102Z",
+  "sampai_akhir": true
+}

@@ -1,0 +1,5 @@
+{"id":"H1-L-06b-aktivasi","titik":"/aktivasi","hasil":"HIJAU","jalur":"/aktivasi","reproduksi":false,"formulir":0,"laporan":[],"waktu":"2026-12-15T01:57:09.285Z"}
+{"id":"H1-L-06b-konfigurasistaf","titik":"/konfigurasi/staf","hasil":"HIJAU","jalur":"/konfigurasi/staf","reproduksi":false,"formulir":1,"laporan":[{"form":0,"url":"/","regio":0,"ganda":[]}],"waktu":"2026-12-15T01:57:16.393Z"}
+{"id":"H1-L-06b-konfigurasisertifikat","titik":"/konfigurasi/sertifikat","hasil":"HIJAU","jalur":"/konfigurasi/sertifikat","reproduksi":false,"formulir":1,"laporan":[{"form":0,"url":"/masuk","regio":1,"ganda":[]}],"waktu":"2026-12-15T01:57:21.687Z"}
+{"id":"H1-L-06b-konfigurasi","titik":"/konfigurasi","hasil":"HIJAU","jalur":"/konfigurasi","reproduksi":false,"formulir":1,"laporan":[{"form":0,"url":"/masuk","regio":1,"ganda":[]}],"waktu":"2026-12-15T01:57:26.867Z"}
+{"id":"H1-L-06b-pendataan","titik":"/pendataan","hasil":"HIJAU","jalur":"/pendataan","reproduksi":false,"formulir":1,"laporan":[{"form":0,"url":"/masuk","regio":1,"ganda":[]}],"waktu":"2026-12-15T01:57:32.102Z"}

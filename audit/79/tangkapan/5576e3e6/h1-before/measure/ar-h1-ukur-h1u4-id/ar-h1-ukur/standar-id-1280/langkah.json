@@ -1,0 +1,78 @@
+{
+  "perjalanan": "ar-h1-ukur",
+  "nama": "AR-F/G/H H1-MEASURE on main",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "UKUR sebelum H1, bukti SYNTHETIC (sintetis)"
+  ],
+  "mulai": "2026-12-15T01:52:19.922Z",
+  "langkah": [
+    {
+      "id": "H1-L-41b",
+      "judul": "L-41b on /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-h1-L-41b-_konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": null,
+          "calon": [
+            {
+              "tag": "button",
+              "kelas": "pin-menu-butir pin-menu-bahaya",
+              "id": "",
+              "teks": "Keluar dari semua perangkat…",
+              "kotak": [
+                16,
+                724,
+                221,
+                44
+              ],
+              "border": "0px rgb(140, 59, 59)",
+              "induk": [
+                "div.pin-menu",
+                "span.pin-menu-induk",
+                "span.pin-sesi-ket",
+                "div.pin-sesi.pin-sesi-kepala"
+              ],
+              "di_header": true,
+              "di_main": false
+            },
+            {
+              "tag": "button",
+              "kelas": "pin-sesi-keluar",
+              "id": "",
+              "teks": "KeluarKeluar",
+              "kotak": [
+                12,
+                840,
+                223,
+                44
+              ],
+              "border": "1px rgba(31, 42, 51, 0.24)",
+              "induk": [
+                "form.",
+                "div.pin-sesi.pin-sesi-kepala",
+                "header.pin-top.pin-shell",
+                "body.min-h-dvh.bg-surface-0"
+              ],
+              "di_header": true,
+              "di_main": false
+            }
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T01:52:29.994Z",
+      "url": "/konfigurasi",
+      "ms": 33686
+    }
+  ],
+  "selesai": "2026-12-15T01:53:20.683Z",
+  "sampai_akhir": true
+}

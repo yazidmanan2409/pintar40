@@ -150,7 +150,7 @@ for (const lebar of LEBAR) {
   });
   // ── L-06b: forms refused empty, in the staff pages that draw a result line AND another live region: do any two live nodes say the same sentence?
   await sebagai("w14.admin", ["Saya mengelola", "I manage", "Saya mengajar", "I teach"]);
-  for (const hal of ["/aktivasi", "/konfigurasi/staf", "/konfigurasi/sertifikat", "/konfigurasi", "/pendataan"]) await ukur("L-06b" + hal.replace(/[^a-z]/gi, ""), hal, async () => {
+  for (const hal of ["/aktivasi", "/konfigurasi/staf", "/konfigurasi/sertifikat", "/konfigurasi", "/pendataan"]) await ukur("L-06b-" + hal.replace(/[^a-z]/gi, ""), hal, async () => {
     const n = await j.page.locator("main form").count(); const laporan = [];
     for (let i = 0; i < Math.min(n, 8); i++) {
       await ke(hal);
@@ -161,6 +161,25 @@ for (const lebar of LEBAR) {
       laporan.push({ form: i, url: new URL(j.page.url()).pathname, ...u });
     }
     return { reproduksi: laporan.some((x) => x.ganda && x.ganda.length > 0), formulir: n, laporan };
+  });
+  // ── L-06c: PanelStruktur on /konfigurasi: add a node under an existing name, rename a node to an existing name; do two live nodes say the same sentence?
+  await sebagai("w14.admin", ["Saya mengelola", "I manage", "Saya mengajar", "I teach"]);
+  await ukur("L-06c-struktur", "/konfigurasi", async () => {
+    const laporan = [];
+    const hitung = () => j.page.evaluate(() => { const l = [...document.querySelectorAll("[role=alert], [role=status], [aria-live=polite], [aria-live=assertive]")].map((e) => ({ peran: e.getAttribute("role") ?? e.getAttribute("aria-live"), teks: (e.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 100) })).filter((x) => x.teks); const h = {}; for (const x of l) h[x.teks] = (h[x.teks] ?? 0) + 1; return { regio: l, ganda: Object.entries(h).filter(([, c]) => c > 1).map(([k, c]) => ({ kalimat: k, kali: c })) }; });
+    for (const [kunci, sel] of [["tambah", "form.pin-str-tambah-form"], ["ubah", "form.pin-str-ubah"]]) {
+      await ke("/konfigurasi");
+      const f = j.page.locator(sel).first();
+      if (await f.count() === 0) { laporan.push({ kunci, dilewati: "form not on the page", url: new URL(j.page.url()).pathname }); continue; }
+      await f.evaluate((e) => { for (let p = e.parentElement; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true; });
+      const n = f.locator("input[name=nama]").first(); await n.scrollIntoViewIfNeeded().catch(() => {});
+      const nama = await j.page.evaluate(() => [...document.querySelectorAll("main li, main td, main span, main strong")].map((e) => (e.textContent ?? "").trim()).find((t) => /^\d[A-Z]$/.test(t)) ?? "9A");
+      await n.fill(nama).catch(() => {});
+      const tb = f.locator("button[type=submit], button:not([type=button])").first();
+      await tb.click({ timeout: 4000 }).catch(() => {}); await tunggu(); await j.page.waitForTimeout(1500);
+      const u = await hitung(); laporan.push({ kunci, nama_dipakai: nama, url: new URL(j.page.url()).pathname, ...u });
+    }
+    return { reproduksi: laporan.some((x) => x.ganda && x.ganda.length > 0), laporan };
   });
   // ── L-06: a refused workbook, the two live regions
   let punyaInput = false;
