@@ -4521,3 +4521,4 @@ State verified before acting: PR #86 head 829668c9, up to date with main f0831aa
 - Pete: §2b paragraph prepared on claude/kb-gates-15dec now; state lines after #86 merges; PR opens once.
 
 - 21:05Z: KB §2b paragraph verified at claude/kb-gates-15dec fc3299ee (B-governance.md +2, no trailers, no [skip ci]); wording kept. State lines and PR wait for #86.
+- 21:10Z Sharon: K1 restatement experience.test.ts:2455 (UX1-S0-SAPAAN-01) ACCEPTED, carries into K1-r5 (skips only stage-SD tellings; held by K1-G01, K1-G02). H1: no third suite run; her FINAL needs journeys 49644690093 green with RELEASE_SHA 829668c9, Z-UX's after-walk, and the verbatim 1ae787aa redcase line (asked of Second Eye, 21:10Z).
