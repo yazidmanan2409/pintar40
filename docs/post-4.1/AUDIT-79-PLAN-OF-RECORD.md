@@ -4322,3 +4322,4 @@ Their consequences:
   - S2 restarts on the head that carries the change, and the PR opens on that head.
   - Second Eye already has this instruction (03:28Z).
   - This is within H1-r1, so there is no new revision.
+- **03:46Z: H1-r1 head is f81e98c3.** It adds the L-04 placement inside the «Murid» group, tied by aria-describedby; its test H1-L04 has 6 cases, red on the old source. S2 on a6456190 was stopped before it concluded. S2 restarted on f81e98c3 at 03:41Z, and the PR opens on PASS.
