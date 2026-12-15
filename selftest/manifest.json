@@ -9543,6 +9543,11 @@
       "id": "F1-B05",
       "runner": "static",
       "proves": "AR-79 F1 (Sharon's W1-G01-style condition), selftest/f1-bentuk.test.ts executes the refusal sentence of every code of the sitting contract in Indonesian and English and compares a digest per code with selftest/f1-bentuk.golden.json captured from the page's own fill before the form showed it by its field; two plants change the digest"
+    },
+    {
+      "id": "H1-G01",
+      "runner": "static",
+      "proves": "AR-79 H1, selftest/h1-pagar.test.ts executes the structural cache and auth guard (selftest/h1-pagar.ts) over fixture diffs and reads its output: every cache or auth path shape, every changed line that names a cache or header rule, an importer of the no-store helper and a path outside the allow-list is refused, clean layout and CSS diffs pass; seven source plants each let a forbidden diff through and are caught"
     }
   ]
 }
