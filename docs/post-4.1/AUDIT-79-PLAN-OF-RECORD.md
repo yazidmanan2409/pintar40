@@ -4128,3 +4128,8 @@ Order: AR-E's existing closure gates first.
   - Bob redirected her review to 18c4735a..2d3cd672, with C3 carried over. Second Eye adds the plants and then sends Sharon the new sha.
 - **H1:** Second Eye finishes c3–c7 on the findings that reproduce (Z-UX's 01:15Z walk), and merges main f0831aa1 before S2.
 - **Hourly check-in re-armed for 02:20Z.**
+- **15 Dec 01:20Z — Daisy confirms the matching rule** (lane-daisy-k1-prep ff5cf2d2).
+  - **Matching:** abbreviations are UPPERCASE whole words only, for both the SD and the contrary lists (MTs and MTsN as written). Long forms match in any case.
+  - **All-lowercase names:** a name typed wholly in lowercase gives no evidence, so «Anda».
+  - **Table rows:** «Pagi Mi Kasih» and «Ma Kelas 5» carry no stage word; «MI Nurul Huda» is primary.
+  - **Gap with the code:** Second Eye's 379b0151 matches contrary words in any case, while Daisy has the contrary abbreviations in uppercase only. Both fail safe, but the table rows must follow Daisy's record. Second Eye was copied.
