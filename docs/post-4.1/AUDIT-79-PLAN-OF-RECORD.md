@@ -4373,3 +4373,8 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
 - **Gate 4, refined:** 30 minutes without movement **triggers a look, not an interruption**. Bob first checks the session state and branch activity.
   - A specialist doing legitimate work is left alone.
   - Bob steps in only when he finds a real mutual wait or a lost handoff.
+- **04:50Z: KB gates amended.** claude/kb-gates-15dec is now at 6ad493ef. I verified it:
+  - the owner's objective line is present;
+  - gates 1 and 4 match the 04:45Z block;
+  - no «last line» wording remains in F, G, HANDOVER or J.
+  - The PR still waits for the gap after H1.
