@@ -4194,3 +4194,12 @@ Their consequences:
 - **Code:** ar79/k1-stage 379b0151 already matches contrary words in any case. Only the MA/MAN/MAS exception and its table rows need adding.
 - **Sharon's verdict** is due on «K1-r4 @ sha».
 - **Correction (01:34Z):** Second Eye has already made that change. ar79/k1-stage **08c76ebc** implements K1-r4's matching rule. Sharon's verdict is due on «K1-r4 @ 08c76ebc» or a later head.
+
+**15 Dec 01:36Z: K1 status. K1-r4 still stands.**
+- **Sharon's review** (K1-MODULE-REVIEW-2d3cd672.md, her head 128de838) covers 18c4735a..2d3cd672 and predates the revision rule.
+  - Her MET items are items that carry over unchanged into K1-r4: the narrowed read, Daisy's cases, capitals-only primary abbreviations, and look-alike characters in the learner's Tingkat reading «Anda».
+  - They count as K1-r4 work in progress. The binding verdict is still her final «K1-r4 @ sha».
+- **Open (C4):** the ASCII-only rule (already in K1-r3 and K1-r4) is not yet applied to the institution's name. This is an implementation gap, not a spec change. Second Eye has Sharon's fix and test cases.
+- **Proposed, not adopted:** Daisy's normalisation in 692f2548 rule 5. Em dash and en dash would read as «-», and a no-break space as a space, before the ASCII check, because the seeded Tingkat «Kelas 5 — 2026/27» uses an em dash.
+  - This conflicts with Sharon's no-break-space test case, which expects «Anda».
+  - Sharon rules on it. If she accepts, K1 goes to r5, carrying over everything else. Until then the code does not normalise.
