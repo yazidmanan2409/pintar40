@@ -4290,3 +4290,14 @@ Their consequences:
   - the four count combinations at 1280, 390 and 320;
   - «Target bab ini» inside its group.
 - Z-UX sends the walk path and the accessibility snapshot to Daisy directly.
+
+**15 Dec 02:21Z: check-in.**
+- **main:** f0831aa1.
+- **H1-r1: ar79/h1-layout 66fb7ca5.**
+  - Daisy's words PASS.
+  - Waiting on Z-UX's walk of that sha: L-52, «Keluar» at 1280, L-06, and Daisy's four screen points.
+  - Then S2 and the PR.
+- **K1-r5: ar79/k1-stage e1a93ed8.**
+  - This head is test rows only (U+2011 and U+2212 on institution names), on top of Sharon's MET at 82d1fca5.
+  - Module-MET; the PR waits for H1's merge.
+- **Open PRs:** #57, #56 and #9 are outside the F/G/H queue and unchanged; nothing to act on.
