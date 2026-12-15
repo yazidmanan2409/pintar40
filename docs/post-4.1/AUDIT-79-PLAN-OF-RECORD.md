@@ -3947,3 +3947,13 @@ Order: AR-E's existing closure gates first.
   - **Options:** C is also safe. A needs Sharon's pre-build review and the owner. Daisy's ruling is pending; Sharon reports that Daisy leans to B.
   - **Overlap:** agreed as recorded. One addition: K1's before-and-after digest of the learner-persona keys is taken on main after H1 has merged.
   - **Order:** M1 stays after K1. The H1 no-store item is settled by her item-2 structural rule.
+- **15 Dec 00:05Z — Daisy's K1 word rulings** (ARK1-KATA.md on lane-daisy-k1-prep 381bcd66), sent to Second Eye.
+  - **Certificates:** the SD row on sertifikat.sedang_disiapkan is removed, since it is an official-record key. /belajar/sertifikat and /belajar/[tugas]/sertifikat stay «Anda» throughout and do not consult stageTable.
+  - **Every other Belajar page uses «kamu».** The existing «Anda» SD rows (cycle.title, pretest.intro, cycle.none) are replaced by the KATA's text. The SD text goes in stageTable only and the base refusal keys are untouched, so F1's digests do not move.
+  - **Other screens:** sync becomes «kamu». perangkat, kunci, pembelajaran, akun and lapor stay «Anda».
+  - **Left for Daisy and Second Eye to settle:** which tour set an SD learner sees, and the row-count method.
+- **00:06Z — Bob rules K1 «SD» = OPTION B.** Daisy had left the Tingkat question to Sharon and Bob, and Sharon had confirmed B for security.
+  - **The rule:** SD only when every one of the learner's own open placements has a Tingkat numbered 1 to 6 and they all agree; otherwise «Anda».
+  - B keeps KEPUTUSAN-KAMU-SD intact: the stage comes from the school's structure, never from age or the learner's choice.
+  - **Conditions:** Sharon's K1-STEP0-RULINGS conditions, in full.
+  - **Before K1 code:** Second Eye writes the rule, its name shapes and the fallback into the K1 map. K1 merges after H1.
