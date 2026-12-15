@@ -4193,3 +4193,4 @@ Their consequences:
 - **Carries over unchanged:** everything else in K1-r3, namely affirmative evidence (fbb8ef4b), the words (845010fe), Sharon's narrowed read with ASCII only, (a)–(e), C1, the year suffix, the learner-only lookup, UX1-S0-SAPAAN-01, and Daisy's baseline.
 - **Code:** ar79/k1-stage 379b0151 already matches contrary words in any case. Only the MA/MAN/MAS exception and its table rows need adding.
 - **Sharon's verdict** is due on «K1-r4 @ sha».
+- **Correction (01:34Z):** Second Eye has already made that change. ar79/k1-stage **08c76ebc** implements K1-r4's matching rule. Sharon's verdict is due on «K1-r4 @ 08c76ebc» or a later head.
