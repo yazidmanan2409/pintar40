@@ -194,7 +194,18 @@ for (const lebar of LEBAR) {
       }));
     }
   }
+  // ── L-04b: where «Target bab ini: …» sits: inside the «Murid» group under its heading? (Daisy's ruling 03:40Z)
+  await sebagai("ds.a.guru", ["Saya mengajar", "I teach"]);
+  await ukur("L-04b", `/mengajar/${id("ds.a.kelas")}/ulang?penugasan=${J("ds.a.tugas8a").post_assignment}&murid=${J("ds.a.murid1").person}`, () => j.page.evaluate(() => {
+    const s = [...document.querySelectorAll("main *")].filter((e) => e.children.length === 0 && /^(Target bab ini|This chapter's target):/.test((e.textContent ?? "").trim()))[0];
+    if (!s) return { reproduksi: null, alasan: "no target sentence" };
+    const g = s.closest("fieldset, [role=group]"); const h = [...document.querySelectorAll("main h2, main h3, main legend, main [class*=judul]")].find((e) => /^(Murid|Students|Learners)$/.test((e.textContent ?? "").trim()));
+    const rs = s.getBoundingClientRect(), rh = h?.getBoundingClientRect();
+    const desc = g ? (g.getAttribute("aria-describedby") ?? "") : "";
+    return { reproduksi: null, kalimat: (s.textContent ?? "").trim(), x_kalimat: Math.round(rs.left), x_judul_grup: rh ? Math.round(rh.left) : null, di_atas_judul: rh ? rs.top < rh.top : null, di_dalam_grup: !!g, grup: g ? g.tagName.toLowerCase() : null, fieldset_dijelaskan_kalimat: !!g && !!s.id && desc.split(/\s+/).includes(s.id), gulir_datar: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1, lebar_dokumen: document.documentElement.scrollWidth };
+  }));
   // ── L-06d: PanelStruktur at /konfigurasi/struktur (Second Eye's pointer): a refusal inside a polite region AND an alert? Refuse (a) a name already used under the same parent, (b) an empty name.
+  await sebagai("w14.admin", ["Saya mengelola", "I manage", "Saya mengajar", "I teach"]);
   await ukur("L-06d-struktur", "/konfigurasi/struktur", async () => {
     const hitung = () => j.page.evaluate(() => { const l = [...document.querySelectorAll("[role=alert], [role=status], [aria-live=polite], [aria-live=assertive]")].map((e) => ({ peran: e.getAttribute("role") ?? ("live:" + e.getAttribute("aria-live")), teks: (e.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 110) })).filter((x) => x.teks); const h = {}; for (const x of l) h[x.teks] = (h[x.teks] ?? 0) + 1; return { simpul_live: l, kalimat_ganda: Object.entries(h).filter(([, c]) => c > 1).map(([k, c]) => ({ kalimat: k, kali: c })) }; });
     const laporan = [];
