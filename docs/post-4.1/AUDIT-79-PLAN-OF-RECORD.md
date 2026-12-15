@@ -4519,3 +4519,5 @@ State verified before acting: PR #86 head 829668c9, up to date with main f0831aa
 - Bob checked the walk itself: «Angkatan 2026» is W1's fallback SQL (journey.mjs:584), run only when S7 did not build the tree. S7 passes in every recent run and builds COHORT «Kelas 1» with CLASS «Kelas 1A» on screen; W1 logs «skipped» (49479409273 job B). «Kelas 1» parses 1, so the journey learners are expected to turn «kamu» under K1 with no world change. No K1-r6; option (a) not needed.
 - Consequence before K1's suite run: the candidate carries journey.mjs:3969 («guru Anda|gurumu») and the experience.test.ts:2455 restatement (Sharon rules). Open, settled by a local check, not a journeys run: does the screen-built COHORT carry the class's academic period, and can the learner read it (Second Eye). Daisy re-reads ARK1-DAMPAK.md's journey column for the «Kelas 1» world.
 - Pete: §2b paragraph prepared on claude/kb-gates-15dec now; state lines after #86 merges; PR opens once.
+
+- 21:05Z: KB §2b paragraph verified at claude/kb-gates-15dec fc3299ee (B-governance.md +2, no trailers, no [skip ci]); wording kept. State lines and PR wait for #86.
