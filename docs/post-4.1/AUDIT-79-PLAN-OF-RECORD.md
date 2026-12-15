@@ -4061,3 +4061,8 @@ Order: AR-E's existing closure gates first.
     - (b) loosen it to "no Tingkat above 6", which leaves the SMP «Kelas 1–3» case to rules 2 and 4; or
     - (c) something else.
   - **Second Eye:** holds the rule-3 implementation until Daisy answers; the rest of the module proceeds. The table test gains the staging shapes (kind COHORT). H1 first.
+- **15 Dec 00:49Z — Owner on K1 rule 3, as guidance:** do not automatically choose option (b), which reintroduces the «Kelas 1–3» ambiguity. Prefer a (c) that uses stronger affirmative evidence that an institution is primary-level, keeps «Anda» whenever the evidence is ambiguous, and never forces schools to create fictional year levels.
+  - The decision stays Daisy's under ruling 117, with Sharon checking it. Bob passed the owner's view to her.
+  - **Owner:** «let Daisy settle K1, let Second Eye continue H1, and let Bob manage the queue.»
+- **Owner, on the residual in Sharon's 00:40Z record:** it deserves eventual attention. It is recorded as a deferred item outside M1's scope; the detail stays outside the repository.
+- **KB #85:** pull_request ci 49428455954 is running on head 0b511ff5. That run is the one assessed for the merge.
