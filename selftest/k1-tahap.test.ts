@@ -43,7 +43,7 @@ const NAMA: Array<[string | null | undefined, number | null]> = [
   // the closed set: what Daisy's table does not list is not read
   ["Kelas 5 Pagi", null], ["kelas iv", null], ["Kelas 07", null], ["Kelas 05", null], ["03", null], ["Kelas -5", 5], ["Kelas 5.0", null], ["Kelas lima", null], ["Kelas 4 V", null],
   ["Tingkat 5 — 2026/27", 5], ["", null], ["   ", null], [null, null], [undefined, null], ["Kelas" + " ".repeat(70) + "5", null], ["Kelas 5; drop table", null],
-  ["Tk 4", 4], ["  Kelas   2  ", 2], ["Kelas 4 Ibtidaiyah", 4], ["Kelas 4 Sekolah Dasar", 4],
+  ["Kelas \uFF17", null], ["Kelas \u2166", null], ["viii", null], ["Kelas viii", null], ["Kelas 5 " + "x".repeat(34), null], ["Tk 4", 4], ["  Kelas   2  ", 2], ["Kelas 4 Ibtidaiyah", 4], ["Kelas 4 Sekolah Dasar", 4],
   // the Tingkat names measured on staging (Bob, 00:47Z): only «Kelas 5» is a grade
   ["Angkatan Guru 2026", null], ["Tingkat Beban B8", null], ["Tingkat Beban L1", null], ["Tingkat Uji Kinerja", null],
   // inherited object names are not roman numerals (Sharon, C1)
@@ -125,7 +125,12 @@ export const k1TahapTests: SelfTest[] = [
         ["«mi sedap» is a noodle, not a school", ["Kelas 5"], "Warung mi sedap", null],
         ["«sekolah dasar negeri» in lower case: the long form counts in any case", ["Kelas 5"], "sekolah dasar negeri", "SD"],
         ["«madrasah ibtidaiyah» in lower case", ["Kelas 5"], "madrasah ibtidaiyah al-hikmah", "SD"],
-        ["«SD smp» with a contrary word in lower case is still contrary", ["Kelas 5"], "SD smp satu atap", null],
+        ["a contrary abbreviation counts only in capitals (Daisy): «SD smp satu atap» carries none", ["Kelas 5"], "SD smp satu atap", "SD"],
+        ["«Pagi Mi Kasih» carries no stage word and no evidence", ["Kelas 5"], "Pagi Mi Kasih", null],
+        ["«SD Pagi Mi Kasih»: evidence, and «Mi» is no stage word", ["Kelas 5"], "SD Pagi Mi Kasih", "SD"],
+        ["«Ma Kelas 5» carries no stage word", ["Kelas 5"], "SD Ma Kelas 5", "SD"],
+        ["«MA» in capitals is contrary", ["Kelas 5"], "SD MA Satu Atap", null],
+        ["a long form is contrary in any case: «sekolah menengah»", ["Kelas 5"], "SD sekolah menengah", null],
         ["«Kelas 4 sd» in lower case carries no evidence in the Tingkat name", ["Kelas 4 sd"], "Sekolah Cendekia", null],
         ["a word that only contains SD («SDK Harapan»)", ["Kelas 5"], "SDK Harapan", null],
         ["a word that only contains MI («Mitra Belajar»)", ["Kelas 5"], "Mitra Belajar", null],
@@ -160,7 +165,7 @@ export const k1TahapTests: SelfTest[] = [
         ["no placement reads SD", "if (!Array.isArray(namaPenempatan) || namaPenempatan.length === 0) return null;", "if (!Array.isArray(namaPenempatan)) return null;"],
         ["abbreviations count in any case", "asli[i] === asli[i]!.replace(/[a-z]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 32))", "true"],
         ["a word that only contains SD counts", "t.some((k, i) => kata.has(k) && (", "t.some((k, i) => [...kata].some((w) => k.includes(w)) && ("],
-        ["madrasah forms are not stage words", "\"mts\", \"mtsn\", \"mtss\",", ""],
+        ["madrasah forms are not stage words", "\"MTs\", \"MTsN\", \"MTsS\", ", ""],
         ["the two words «Sekolah Dasar» are not read side by side", " || t.some((k, i) => k === \"sekolah\" && t[i + 1] === \"dasar\")", ""],
       ];
       for (const [kata, dari, ke] of plants) {

@@ -21,10 +21,10 @@
  * security, per request, never stored; a page that asks twice wraps it in React's `cache` (K1's wiring), which keeps it per request.
  */
 
-const KATA_BUKAN_SD = new Set([
-  "smp", "smpn", "sma", "sman", "smk", "smkn", "mts", "mtsn", "mtss", "sltp", "slta", "ma", "man", "mas",
-  "menengah", "universitas", "semester", "tsanawiyah", "aliyah",
-]);
+/** the non-primary stage ABBREVIATIONS count as contrary evidence only as written, in capitals («SMP», «MTs», «MTsN»): a name typed «Ma Kelas 5» or «Pagi Mi Kasih» carries none (Daisy, 15 Dec 01:20Z) */
+const SINGKATAN_BUKAN_SD = new Set(["SMP", "SMPN", "SLTP", "MTs", "MTsN", "MTsS", "SMA", "SMAN", "SLTA", "SMK", "SMKN", "MA", "MAN", "MAS"]);
+/** the long forms count in any case */
+const KATA_BUKAN_SD_PANJANG = new Set(["menengah", "universitas", "semester", "tsanawiyah", "aliyah"]);
 /** words that may stand beside the number: the level's own word (and «SD», which is allowed and not required) */
 const KATA_PENGANTAR = new Set(["kelas", "kls", "tingkat", "tk", "grade", "sd", "sekolah", "dasar", "ibtidaiyah"]);
 /** the primary-level words: an institution's name may carry any of these as a whole word, a Tingkat name only SD, Sekolah Dasar or Ibtidaiyah */
@@ -53,7 +53,7 @@ function pecah(nama: string): string[] {
 /** a name that carries a non-SD stage word (the words above, as whole words, case-insensitive) */
 export function adaKataBukanSD(nama: string | null | undefined): boolean {
   if (typeof nama !== "string") return false;
-  return pecah(nama).some((k) => KATA_BUKAN_SD.has(kecil(k)));
+  return pecah(nama).some((k) => SINGKATAN_BUKAN_SD.has(k) || KATA_BUKAN_SD_PANJANG.has(kecil(k)));
 }
 
 /**
