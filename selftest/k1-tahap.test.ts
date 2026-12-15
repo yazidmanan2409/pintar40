@@ -123,7 +123,12 @@ export const k1TahapTests: SelfTest[] = [
         ["«mi sedap» is a noodle, not a school", ["Kelas 5"], "Warung mi sedap", null],
         ["«sekolah dasar negeri» in lower case: the long form counts in any case", ["Kelas 5"], "sekolah dasar negeri", "SD"],
         ["«madrasah ibtidaiyah» in lower case", ["Kelas 5"], "madrasah ibtidaiyah al-hikmah", "SD"],
-        ["a contrary abbreviation counts only in capitals (Daisy): «SD smp satu atap» carries none", ["Kelas 5"], "SD smp satu atap", "SD"],
+        ["a contrary stage word counts in any case: «SD smp satu atap»", ["Kelas 5"], "SD smp satu atap", null],
+        ["«smp negeri 2» in lower case", ["Kelas 5"], "smp negeri 2", null],
+        ["«sd negeri 1» in lower case: no evidence", ["Kelas 5"], "sd negeri 1", null],
+        ["«SD Mas Agung»: «Mas» is a name element, not a stage word", ["Kelas 5"], "SD Mas Agung", "SD"],
+        ["«SD MAS Agung»: MAS in capitals is contrary", ["Kelas 5"], "SD MAS Agung", null],
+        ["«SD man» in lower case is a word, not MAN", ["Kelas 5"], "SD man Agung", "SD"],
         ["«Pagi Mi Kasih» carries no stage word and no evidence", ["Kelas 5"], "Pagi Mi Kasih", null],
         ["«SD Pagi Mi Kasih»: evidence, and «Mi» is no stage word", ["Kelas 5"], "SD Pagi Mi Kasih", "SD"],
         ["«Ma Kelas 5» carries no stage word", ["Kelas 5"], "SD Ma Kelas 5", "SD"],
@@ -171,7 +176,8 @@ export const k1TahapTests: SelfTest[] = [
         ["abbreviations count in any case", "asli[i] === asli[i]!.replace(/[a-z]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 32))", "true"],
         ["a non-ASCII institution name is read", " || !ASCII.test(namaLembaga) || adaKataBukanSD(namaLembaga)", " || adaKataBukanSD(namaLembaga)"],
         ["a word that only contains SD counts", "t.some((k, i) => kata.has(k) && (", "t.some((k, i) => [...kata].some((w) => k.includes(w)) && ("],
-        ["madrasah forms are not stage words", "\"MTs\", \"MTsN\", \"MTsS\", ", ""],
+        ["madrasah forms are not stage words", "\"mts\", \"mtsn\", \"mtss\", ", ""],
+        ["MAS is contrary in any case", "new Set([\"MA\", \"MAN\", \"MAS\"])", "new Set<string>([])"],
         ["the two words «Sekolah Dasar» are not read side by side", " || t.some((k, i) => k === \"sekolah\" && t[i + 1] === \"dasar\")", ""],
       ];
       for (const [kata, dari, ke] of plants) {

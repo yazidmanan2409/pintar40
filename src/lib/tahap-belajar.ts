@@ -21,10 +21,10 @@
  * security, per request, never stored; a page that asks twice wraps it in React's `cache` (K1's wiring), which keeps it per request.
  */
 
-/** the non-primary stage ABBREVIATIONS count as contrary evidence only as written, in capitals («SMP», «MTs», «MTsN»): a name typed «Ma Kelas 5» or «Pagi Mi Kasih» carries none (Daisy, 15 Dec 01:20Z) */
-const SINGKATAN_BUKAN_SD = new Set(["SMP", "SMPN", "SLTP", "MTs", "MTsN", "MTsS", "SMA", "SMAN", "SLTA", "SMK", "SMKN", "MA", "MAN", "MAS"]);
-/** the long forms count in any case */
-const KATA_BUKAN_SD_PANJANG = new Set(["menengah", "universitas", "semester", "tsanawiyah", "aliyah"]);
+/** MA, MAN and MAS are ordinary words and name elements («Mas Agung»): they are contrary evidence only as written, in capitals (Daisy, 15 Dec 01:30Z) */
+const SINGKATAN_BUKAN_SD = new Set(["MA", "MAN", "MAS"]);
+/** every other stage word is contrary in ANY case: a lower-case «smp negeri» must never slip through */
+const KATA_BUKAN_SD_PANJANG = new Set(["smp", "smpn", "sltp", "mts", "mtsn", "mtss", "sma", "sman", "slta", "smk", "smkn", "menengah", "universitas", "semester", "tsanawiyah", "aliyah"]);
 /** words that may stand beside the number: the level's own word (and «SD», which is allowed and not required) */
 const KATA_PENGANTAR = new Set(["kelas", "kls", "tingkat", "tk", "grade", "sd", "sekolah", "dasar", "ibtidaiyah"]);
 /** the primary-level words: an institution's name may carry any of these as a whole word, a Tingkat name only SD, Sekolah Dasar or Ibtidaiyah */
