@@ -1,0 +1,23 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Studio
+  - group "The account signed in":
+    - button "Sign out"
+  - button "Open menu"
+- main:
+  - heading "Studio" [level=1]
+  - navigation "Studio":
+    - link "Home":
+      - /url: /studio
+    - link "Create a package":
+      - /url: /studio/unggah
+    - link "PINTAR Library":
+      - /url: /studio/kanonik
+    - link "Item bank":
+      - /url: /studio/bank
+  - paragraph: Nothing in the Studio is waiting for you.
+  - heading "Learning Package" [level=2]
+  - link "Barisan Bilangan Kanon Matematika · Kelas 8 · PINTAR Kurikulum Nasional ✓ Published":
+    - /url: /studio/paket/58d7404c-7160-4b62-9404-59fdec8b853a
+- alert

@@ -1,0 +1,19 @@
+- link "Skip to content":
+  - /url: "#isi"
+- main:
+  - text: PINTAR
+  - heading "This staff record cannot be opened. It may no longer exist, or it is not for you." [level=1]
+  - paragraph: If you think this is a mistake, ask whoever looks after PINTAR at your school.
+  - link "Configuration":
+    - /url: /konfigurasi/roles
+  - group "The account signed in":
+    - text: Signed in as
+    - button "Yohana Simanjuntak":
+      - strong: Yohana Simanjuntak
+    - button "Sign out"
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

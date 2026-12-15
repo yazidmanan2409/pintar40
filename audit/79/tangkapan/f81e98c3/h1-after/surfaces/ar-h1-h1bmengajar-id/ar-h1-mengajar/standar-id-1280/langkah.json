@@ -1,0 +1,96 @@
+{
+  "perjalanan": "ar-h1-mengajar",
+  "nama": "AR-F/G/H H1 BEFORE · mengajar",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "BASELINE sebelum H1, bukti SYNTHETIC (sintetis)"
+  ],
+  "mulai": "2026-12-15T04:30:28.161Z",
+  "langkah": [
+    {
+      "id": "H1-mengajar-mengajar",
+      "judul": "mengajar: /mengajar",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-H1-mengajar-mengajar"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/mengajar"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:30:36.091Z",
+      "url": "/mengajar",
+      "ms": 2414
+    },
+    {
+      "id": "H1-mengajar-mengajar_1f72df40_0f33_4f23_8376_4b8a0f5",
+      "judul": "mengajar: /mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-H1-mengajar-mengajar_1f72df40_0f33_4f23_8376_4b8a0f5"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:30:38.505Z",
+      "url": "/mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9",
+      "ms": 2689
+    },
+    {
+      "id": "H1-mengajar-edukator_ringkasan_kelas_1f72df40_0f33_4",
+      "judul": "mengajar: /edukator/ringkasan?kelas=1f72df40-0f33-4f23-8376-4b8a0f5356c9&dari=kelas",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-H1-mengajar-edukator_ringkasan_kelas_1f72df40_0f33_4"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/edukator/ringkasan"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:30:41.194Z",
+      "url": "/edukator/ringkasan",
+      "ms": 2350
+    },
+    {
+      "id": "H1-mengajar-lapor",
+      "judul": "mengajar: /lapor",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-H1-mengajar-lapor"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/lapor"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:30:43.544Z",
+      "url": "/lapor",
+      "ms": 2111
+    },
+    {
+      "id": "H1-mengajar-lapor_saya",
+      "judul": "mengajar: /lapor/saya",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-H1-mengajar-lapor_saya"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/lapor/saya"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:30:45.655Z",
+      "url": "/lapor/saya",
+      "ms": 2089
+    }
+  ],
+  "selesai": "2026-12-15T04:30:47.744Z",
+  "sampai_akhir": true
+}

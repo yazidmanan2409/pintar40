@@ -1,0 +1,61 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - button "Ciutkan navigasi" [expanded]
+  - navigation "Tempat kerja Anda":
+    - strong: SMP Sintetis Rajawali
+    - link "Mau ke mana hari ini?":
+      - /url: /
+    - link "Pimpinan":
+      - /url: /pimpinan
+    - link "Studio":
+      - /url: /studio
+  - link "Laporkan masalah":
+    - /url: /lapor?dari=%2Fpimpinan%2Fd5abf6ba-fa3c-4c2b-93cf-b7045af9e9b6
+  - group "Bahasa antarmuka":
+    - button "ID" [pressed]
+    - button "EN"
+  - group "Akun yang sedang masuk":
+    - text: Masuk sebagai
+    - button "Yusuf Maulana":
+      - strong: Yusuf Maulana
+    - button "Keluar"
+- main:
+  - link "← Pimpinan":
+    - /url: /pimpinan
+  - text: Umum
+  - paragraph: Pimpinan
+  - heading "Umum" [level=1]
+  - region "Yang didukung bukti":
+    - heading "Yang didukung bukti" [level=2]
+    - paragraph: Belum ada angka yang bisa ditampilkan untuk lingkup ini.
+  - region "Soal yang sudah dikerjakan":
+    - heading "Soal yang sudah dikerjakan" [level=2]
+    - paragraph: Lihat soal dan kuncinya. Bila kunci tampak keliru, Anda dapat melaporkannya.
+    - link "Lihat soal":
+      - /url: /pimpinan/d5abf6ba-fa3c-4c2b-93cf-b7045af9e9b6/soal
+  - region "Murid dalam lingkup ini":
+    - heading "Murid dalam lingkup ini" [level=2]
+    - paragraph: Daftar nama menurut abjad. Membuka catatan satu murid adalah tindakan tersendiri, dan tercatat.
+    - link "Murid dalam lingkup ini":
+      - /url: /pimpinan/d5abf6ba-fa3c-4c2b-93cf-b7045af9e9b6/murid
+  - region "Lingkup yang Anda pimpin":
+    - heading "Lingkup yang Anda pimpin" [level=2]
+    - list:
+      - listitem:
+        - link "8A":
+          - /url: /pimpinan/e5f5a62d-c784-4b23-94a0-debc2dae77f2
+      - listitem:
+        - link "8B":
+          - /url: /pimpinan/fab4e7a8-6700-4e17-8603-256ed5f245d9
+      - listitem:
+        - link "Kelas 8 — TA 2026/2027":
+          - /url: /pimpinan/540b5a0c-a599-4cea-a3a3-2886f721f5c6
+- contentinfo:
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

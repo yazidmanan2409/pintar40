@@ -1,0 +1,35 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - group "Interface language":
+    - button "ID"
+    - button "EN" [pressed]
+  - group "The account signed in":
+    - link "My account":
+      - /url: /akun
+    - text: Not your account?
+    - button "Sign out"
+- main:
+  - text: "Time left: 179 days"
+  - button "Save & pause"
+  - button "Question list"
+  - article:
+    - heading "Berapakah y jika 5y − 4 = 21?" [level=2]
+    - list:
+      - listitem:
+        - button "A 25"
+      - listitem:
+        - button "B 5"
+      - listitem:
+        - button "C 3,4"
+      - listitem:
+        - button "D 17"
+    - button "Save this answer" [disabled]
+    - button "Flag this question"
+    - paragraph: Choose one answer first.
+    - status
+  - navigation:
+    - button "Back" [disabled]
+    - button "Next"
+- alert

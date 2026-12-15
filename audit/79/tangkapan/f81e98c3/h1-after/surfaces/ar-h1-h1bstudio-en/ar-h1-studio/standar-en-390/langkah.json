@@ -1,0 +1,64 @@
+{
+  "perjalanan": "ar-h1-studio",
+  "nama": "AR-F/G/H H1 BEFORE · studio",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "BASELINE sebelum H1, bukti SYNTHETIC (sintetis)"
+  ],
+  "mulai": "2026-12-15T04:36:46.282Z",
+  "langkah": [
+    {
+      "id": "H1-studio-studio",
+      "judul": "studio: /studio",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-H1-studio-studio"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/studio"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:36:53.389Z",
+      "url": "/studio",
+      "ms": 2159
+    },
+    {
+      "id": "H1-studio-studio_bank",
+      "judul": "studio: /studio/bank",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-H1-studio-studio_bank"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/studio/bank"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:36:55.548Z",
+      "url": "/studio/bank",
+      "ms": 1966
+    },
+    {
+      "id": "H1-studio-studio_tinjau",
+      "judul": "studio: /studio/tinjau",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-H1-studio-studio_tinjau"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/studio/tinjau"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:37:05.112Z",
+      "url": "/studio/tinjau",
+      "ms": 1937
+    }
+  ],
+  "selesai": "2026-12-15T04:37:07.049Z",
+  "sampai_akhir": true
+}

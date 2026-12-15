@@ -1,0 +1,37 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Intake
+  - group "The account signed in":
+    - button "Sign out"
+  - button "Open menu"
+- main:
+  - paragraph: School administration
+  - heading "Adding people" [level=1]
+  - paragraph: Upload a list from a spreadsheet. PINTAR checks it, shows you what will happen, then asks for your approval before it records anybody.
+  - region "School code":
+    - heading "School code" [level=2]
+    - paragraph: X9W
+    - paragraph: This code is already part of issued school registration numbers, so it can no longer be changed.
+    - paragraph: "Example School Registration Number: X9W000001AB"
+    - paragraph: This person's registration number at that school. Different from the PINTAR ID and the NIS/NISN. It does not say whether that person is a student, a teacher or management.
+  - region "Earlier intakes":
+    - heading "Earlier intakes" [level=2]
+    - paragraph: No intakes yet.
+  - region "The list of people":
+    - heading "The list of people" [level=2]
+    - paragraph: The first row holds the column names. Commas, semicolons and tabs are all readable.
+    - paragraph: "One list per class. A single «nama» column is enough. Once the list is read, choose its class once for every row: under Place, choose «One choice for everyone» and then the class. From a spreadsheet, save it as CSV or copy its rows into the box below."
+    - text: nama Ani Lestari Budi Santoso Citra Dewi Choose a file
+    - button "Choose a file"
+    - paragraph: Nothing chosen yet
+    - text: Or paste from a spreadsheet
+    - textbox "Or paste from a spreadsheet"
+    - paragraph: No rows have been read yet.
+- contentinfo:
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

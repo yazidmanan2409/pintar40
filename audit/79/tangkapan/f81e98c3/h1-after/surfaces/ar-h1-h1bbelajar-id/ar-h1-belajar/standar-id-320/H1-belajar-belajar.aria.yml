@@ -1,0 +1,48 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - navigation "Belajar":
+    - link "Belajar":
+      - /url: /belajar
+    - link "Sertifikat":
+      - /url: /belajar/sertifikat
+  - button "Bantuan"
+  - group "Bahasa antarmuka":
+    - button "ID" [pressed]
+    - button "EN"
+  - group "Akun yang sedang masuk":
+    - link "Akun saya":
+      - /url: /akun
+    - text: Bukan akun Anda?
+    - button "Keluar"
+- main:
+  - paragraph: Belajar
+  - heading "Halo, Arif" [level=1]
+  - paragraph: Ini yang sedang berjalan hari ini.
+  - paragraph: Langkah berikutnya
+  - paragraph: Matematika · Barisan Bilangan Kanon
+  - heading "Siap untuk Uji Penguasaan" [level=2]
+  - list:
+    - listitem: Pemetaan Awal
+    - listitem: Peta Bacaan Personal
+    - listitem: Pelajaran
+    - listitem: Uji Penguasaan
+    - listitem: Hasil
+  - paragraph: Kesempatan ke-2 dari 2 dapat dikerjakan.
+  - link "Mulai Uji Penguasaan":
+    - /url: /belajar/da229c9d-e785-42da-a064-21be53739835/penguasaan
+  - link "Lihat semua langkah":
+    - /url: /belajar/da229c9d-e785-42da-a064-21be53739835
+  - heading "Pembelajaran Anda" [level=2]
+  - article: Matematika · Kelas 8 Barisan Bilangan Kanon Siap untuk Uji Penguasaan
+  - heading "Hasil belajar" [level=2]
+  - paragraph: Semua bab yang sudah Anda kerjakan dalam satu halaman, dengan bagian yang perlu dipelajari lagi.
+  - link "Lihat hasil belajar":
+    - /url: /belajar/hasil
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

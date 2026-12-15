@@ -1,0 +1,85 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Studio
+  - group "The account signed in":
+    - button "Sign out"
+  - button "Open menu"
+- main:
+  - heading "Studio" [level=1]
+  - navigation "Studio":
+    - link "Home":
+      - /url: /studio
+    - link "Create a package":
+      - /url: /studio/unggah
+    - link "PINTAR Library":
+      - /url: /studio/kanonik
+    - link "Item bank":
+      - /url: /studio/bank
+  - heading "Item Bank" [level=2]
+  - paragraph: The questions in your school's bank. Figures from student work appear only once enough students have answered a question; when they flag one, a reviewer records the decision here. To change a question, upload a corrected workbook in Create a package.
+  - text: Used for
+  - combobox "Used for":
+    - option "All" [selected]
+    - option "Practice"
+    - option "Assessment"
+    - option "Exam"
+  - text: The author's estimate
+  - combobox "The author's estimate":
+    - option "All" [selected]
+    - option "Easy"
+    - option "Medium"
+    - option "Hard"
+  - button "Show"
+  - list:
+    - listitem:
+      - paragraph: Suku berikutnya dari 4, 9, 14 adalah?
+      - paragraph: Assessment
+      - paragraph: "The author's estimate: Easy"
+      - group: Key and reasons
+    - listitem:
+      - paragraph: Suku berikutnya dari 7, 11, 15 adalah?
+      - paragraph: Assessment
+      - paragraph: "The author's estimate: Medium"
+      - group: Key and reasons
+    - listitem:
+      - paragraph: Beda barisan 1, 3, 5, 7 adalah?
+      - paragraph: Assessment
+      - paragraph: "The author's estimate: Easy"
+      - group: Key and reasons
+    - listitem:
+      - paragraph: Beda barisan 2, 5, 8, 11 adalah?
+      - paragraph: Assessment
+      - paragraph: "The author's estimate: Easy"
+      - group: Key and reasons
+    - listitem:
+      - paragraph: Suku berikutnya dari 2, 4, 6 adalah?
+      - paragraph: Assessment
+      - paragraph: "The author's estimate: Easy"
+      - group: Key and reasons
+    - listitem:
+      - paragraph: Beda barisan 1, 3, 5, 7 adalah?
+      - paragraph: Assessment
+      - paragraph: "The author's estimate: Easy"
+      - group: Key and reasons
+    - listitem:
+      - paragraph: Suku berikutnya dari 2, 4, 6 adalah?
+      - paragraph: Assessment
+      - paragraph: "The author's estimate: Easy"
+      - group: Key and reasons
+    - listitem:
+      - paragraph: Beda barisan 2, 5, 8, 11 adalah?
+      - paragraph: Assessment
+      - paragraph: "The author's estimate: Easy"
+      - group: Key and reasons
+    - listitem:
+      - paragraph: Suku berikutnya dari 4, 9, 14 adalah?
+      - paragraph: Assessment
+      - paragraph: "The author's estimate: Easy"
+      - group: Key and reasons
+    - listitem:
+      - paragraph: Suku berikutnya dari 7, 11, 15 adalah?
+      - paragraph: Assessment
+      - paragraph: "The author's estimate: Medium"
+      - group: Key and reasons
+- alert

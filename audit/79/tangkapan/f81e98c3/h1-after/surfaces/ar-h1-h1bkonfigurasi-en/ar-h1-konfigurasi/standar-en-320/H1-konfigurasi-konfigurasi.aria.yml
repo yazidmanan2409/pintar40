@@ -1,0 +1,84 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Configuration
+  - group "The account signed in":
+    - button "Sign out"
+  - button "Open menu"
+- main:
+  - heading "Configuration" [level=1]
+  - paragraph:
+    - text: "School:"
+    - strong: PINTAR Bootstrap (OFFICIAL evidence — development and CI only)
+  - region "School setup":
+    - heading "School setup" [level=2]
+    - paragraph: What is ready at this school, and what still needs doing before teachers and students begin.
+    - list:
+      - listitem:
+        - strong: Done
+        - text: Active classes · 7
+      - listitem:
+        - strong: Done
+        - text: Students placed in a class · 16
+      - listitem:
+        - strong: Done
+        - text: Every class has a teacher
+  - navigation "Configuration":
+    - region "School and school year":
+      - heading "School and school year" [level=2]
+      - list:
+        - listitem:
+          - link "Struktur sekolah":
+            - /url: /konfigurasi/struktur
+        - listitem:
+          - link "Batas ketuntasan":
+            - /url: /konfigurasi/ketuntasan
+        - listitem:
+          - link "Kenaikan kelas dan kelulusan":
+            - /url: /konfigurasi/rollover
+        - listitem:
+          - link "Sistem & Konfigurasi":
+            - /url: /konfigurasi/system
+    - region "Students":
+      - heading "Students" [level=2]
+      - list:
+        - listitem:
+          - link "Pindah kelas":
+            - /url: /konfigurasi/pindah
+        - listitem:
+          - link "Perpindahan murid":
+            - /url: /konfigurasi/transfers
+    - region "Staff and access":
+      - heading "Staff and access" [level=2]
+      - list:
+        - listitem:
+          - link "Peran & akses":
+            - /url: /konfigurasi/roles
+        - listitem:
+          - link "Peserta pengembangan profesi":
+            - /url: /konfigurasi/peserta
+        - listitem:
+          - link "Jejak audit":
+            - /url: /konfigurasi/audit
+        - listitem:
+          - link "Catatan masuk dan cetak":
+            - /url: /konfigurasi/catatan-masuk
+    - region "Reports and templates":
+      - heading "Reports and templates" [level=2]
+      - list:
+        - listitem:
+          - link "Laporan":
+            - /url: /konfigurasi/laporan
+        - listitem:
+          - link "Report templates":
+            - /url: /konfigurasi/intelligence
+    - region "Support":
+      - heading "Support" [level=2]
+      - list:
+        - listitem:
+          - link "Laporan masalah":
+            - /url: /konfigurasi/laporan-masalah
+        - listitem:
+          - link "Pemeliharaan dan pengumuman":
+            - /url: /konfigurasi/pemeliharaan
+- alert

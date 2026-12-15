@@ -1,0 +1,42 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - button "Ciutkan navigasi" [expanded]
+  - navigation "Tempat kerja Anda":
+    - strong: PINTAR Kurikulum Nasional
+    - link "Studio":
+      - /url: /studio
+  - link "Laporkan masalah":
+    - /url: /lapor?dari=%2Fstudio%2Ftinjau
+  - group "Bahasa antarmuka":
+    - button "ID" [pressed]
+    - button "EN"
+  - group "Akun yang sedang masuk":
+    - text: Masuk sebagai
+    - button "Dina Lestari":
+      - strong: Dina Lestari
+    - button "Keluar"
+- main:
+  - heading "Studio" [level=1]
+  - navigation "Studio":
+    - link "Studio":
+      - /url: /studio
+    - link "Buat Paket":
+      - /url: /studio/unggah
+    - link "Antrean Tinjauan":
+      - /url: /studio/tinjau
+    - link "Pustaka PINTAR":
+      - /url: /studio/kanonik
+    - link "Aturan Asesmen":
+      - /url: /studio/definisi
+    - link "Bank Soal":
+      - /url: /studio/bank
+    - link "Tinjauan Integritas":
+      - /url: /studio/integritas
+  - heading "Antrean Tinjauan" [level=2]
+  - region "Laporan kunci jawaban keliru":
+    - heading "Laporan kunci jawaban keliru" [level=3]
+    - paragraph: Belum ada laporan kunci jawaban.
+  - paragraph: Tidak ada yang menunggu tinjauan Anda.
+- alert

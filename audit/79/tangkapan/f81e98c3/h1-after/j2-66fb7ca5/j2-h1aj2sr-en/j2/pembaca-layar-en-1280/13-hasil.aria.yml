@@ -1,0 +1,40 @@
+- link "Skip to content":
+  - /url: "#isi"
+- alert: Result
+- banner:
+  - text: PINTAR
+  - navigation "Learning":
+    - link "Learning":
+      - /url: /belajar
+    - link "Certificates":
+      - /url: /belajar/sertifikat
+  - button "Help"
+  - group "Interface language":
+    - button "ID"
+    - button "EN" [pressed]
+  - group "The account signed in":
+    - link "My account":
+      - /url: /akun
+    - text: Not your account?
+    - button "Sign out"
+- main:
+  - link "← Your learning journey":
+    - /url: /belajar/dfe10de6-4c6f-4d31-bcd2-fda425653d75
+  - paragraph: Matematika · Persamaan Linear Satu Variabel
+  - heading "Result" [level=1]
+  - status:
+    - paragraph:
+      - strong: Passed.
+      - text: This Mastery Check result meets this chapter's passing criteria.
+  - paragraph:
+    - link "See the certificate":
+      - /url: /belajar/dfe10de6-4c6f-4d31-bcd2-fda425653d75/sertifikat
+  - paragraph: 6 of 6 questions answered right · Attempt 1
+  - paragraph: In a Mastery Check, the right answers and the result of each question are not shown.
+  - link "What next →":
+    - /url: /belajar/dfe10de6-4c6f-4d31-bcd2-fda425653d75/lanjut
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com

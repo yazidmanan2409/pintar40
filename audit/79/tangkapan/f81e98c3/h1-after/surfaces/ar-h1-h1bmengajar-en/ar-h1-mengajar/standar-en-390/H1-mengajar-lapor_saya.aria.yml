@@ -1,0 +1,20 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Report a problem
+  - group "The account signed in":
+    - button "Sign out"
+  - button "Open menu"
+- main:
+  - link "← Classes":
+    - /url: /mengajar
+  - paragraph: Help
+  - heading "My reports" [level=1]
+  - paragraph: Each of your reports, with its status and the next step.
+  - paragraph: You have not sent a report yet.
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

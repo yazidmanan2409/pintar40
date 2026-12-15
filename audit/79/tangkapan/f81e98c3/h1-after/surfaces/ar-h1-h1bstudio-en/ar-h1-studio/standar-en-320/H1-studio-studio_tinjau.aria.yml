@@ -1,0 +1,30 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Studio
+  - group "The account signed in":
+    - button "Sign out"
+  - button "Open menu"
+- main:
+  - heading "Studio" [level=1]
+  - navigation "Studio":
+    - link "Home":
+      - /url: /studio
+    - link "Create a package":
+      - /url: /studio/unggah
+    - link "Review queue":
+      - /url: /studio/tinjau
+    - link "PINTAR Library":
+      - /url: /studio/kanonik
+    - link "Assessment rules":
+      - /url: /studio/definisi
+    - link "Item bank":
+      - /url: /studio/bank
+    - link "Integrity review":
+      - /url: /studio/integritas
+  - heading "Review Queue" [level=2]
+  - region "Wrong answer-key reports":
+    - heading "Wrong answer-key reports" [level=3]
+    - paragraph: No answer-key reports yet.
+  - paragraph: Nothing is waiting on your review.
+- alert

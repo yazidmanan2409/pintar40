@@ -1,0 +1,20 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Konfigurasi
+  - group "Akun yang sedang masuk":
+    - button "Keluar"
+  - button "Buka menu"
+- main:
+  - link "← Konfigurasi":
+    - /url: /konfigurasi
+  - paragraph: Konfigurasi
+  - heading "Sertifikat sekolah" [level=1]
+  - paragraph: Sertifikat yang sudah diterbitkan sekolah Anda. Sertifikat yang keliru diterbitkan dapat dicabut di sini; pemeriksaan keasliannya lalu menyatakannya dicabut.
+  - paragraph: Belum ada sertifikat yang diterbitkan.
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

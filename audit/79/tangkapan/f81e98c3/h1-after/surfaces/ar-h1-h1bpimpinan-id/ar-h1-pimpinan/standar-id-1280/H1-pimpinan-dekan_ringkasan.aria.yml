@@ -1,0 +1,32 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - button "Ciutkan navigasi" [expanded]
+  - navigation "Tempat kerja Anda":
+    - strong: PINTAR Bootstrap (OFFICIAL evidence — development and CI only)
+    - link "Pimpinan":
+      - /url: /pimpinan
+  - link "Laporkan masalah":
+    - /url: /lapor?dari=%2Fdekan%2Fringkasan
+  - group "Bahasa antarmuka":
+    - button "ID" [pressed]
+    - button "EN"
+  - group "Akun yang sedang masuk":
+    - text: Masuk sebagai
+    - button "Retno Wulandari":
+      - strong: Retno Wulandari
+    - button "Keluar"
+- main:
+  - paragraph: Ringkasan Sekolah
+  - heading "Ringkasan Sekolah" [level=1]
+  - link "← Kembali ke halaman sebelumnya":
+    - /url: /
+  - paragraph: Belum ada angka yang bisa ditampilkan untuk Anda di sini.
+- contentinfo:
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

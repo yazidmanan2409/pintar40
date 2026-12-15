@@ -1,0 +1,69 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Mengajar
+  - group "Akun yang sedang masuk":
+    - button "Keluar"
+  - button "Buka menu"
+- main:
+  - link "← Mengajar":
+    - /url: /mengajar
+  - text: SMP Sintetis Rajawali 8A TA 2026/2027
+  - paragraph: Anda sedang melihat
+  - heading "8A" [level=1]
+  - paragraph: Kelas ini tampil karena sekolah menugaskan Anda ke lingkup yang mencakupnya. Daftar murid berasal dari pendaftaran sekolah, bukan dari PINTAR.
+  - paragraph: Tidak ada yang menunggu keputusan Anda.
+  - term: Mata pelajaran
+  - definition: Matematika
+  - term: Murid terdaftar
+  - definition: "1"
+  - term: Materi tersedia
+  - definition: "1"
+  - link "Siapkan materi":
+    - /url: /mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9/siapkan
+  - link "Uji Cepat":
+    - /url: /mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9/uji-cepat
+  - link "Lihat bukti":
+    - /url: /mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9/bukti
+  - link "Ringkasan Kelas":
+    - /url: /edukator/ringkasan?kelas=1f72df40-0f33-4f23-8376-4b8a0f5356c9&dari=kelas
+  - link "Langkah berikutnya":
+    - /url: /mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9/langkah
+  - heading "Yang sedang berjalan di kelas ini" [level=2]
+  - text: Pemetaan Awal — Barisan Bilangan Kanon dibuka Senin, 14 Des 2026 jadwal ditutup Minggu, 13 Jun 2027 1/1 mengumpulkan Berjalan Uji Penguasaan — Barisan Bilangan Kanon dibuka Senin, 14 Des 2026 jadwal ditutup Minggu, 13 Jun 2027 1/1 mengumpulkan Berjalan
+  - heading "Materi untuk kelas ini" [level=2]
+  - paragraph: Urutan mengikuti kurikulum sekolah. Menyediakan materi tidak sama dengan menerbitkannya; penerbitan dilakukan sekolah.
+  - text: Barisan Bilangan Kanon Mulai Senin, 14 Des 2026 Sampai Minggu, 13 Jun 2027 ✓ Tersedia Ada perbaikan · terbit Selasa, 15 Des 2026 ·
+  - link "Pindahkan penugasan · Barisan Bilangan Kanon":
+    - /url: /studio/kanonik#koreksi
+  - link "Akhiri atau tarik · Barisan Bilangan Kanon":
+    - /url: /mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9?akhiri=8159ba55-38d2-46d9-8879-4bfc42e0166c#akhiri
+  - link "Ubah jadwal · Barisan Bilangan Kanon":
+    - /url: /mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9?jadwal=8159ba55-38d2-46d9-8879-4bfc42e0166c#jadwal
+  - link "Barisan Bilangan Kanon Diterbitkan sekolah 15 Des 2026 Siap disediakan":
+    - /url: /mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9/siapkan?terbitan=fb50747e-fa48-4de2-80bc-f14d16dec14a
+  - heading "Murid" [level=2]
+  - paragraph: 1 murid terdaftar. Nama diurutkan abjad; tidak ada peringkat. Perubahan terakhir 15 Des 2026.
+  - searchbox "Cari murid"
+  - region "Murid · 8A":
+    - table "Murid · 8A":
+      - caption: Murid · 8A
+      - rowgroup:
+        - row "Nama":
+          - columnheader "Nama"
+      - rowgroup:
+        - row "Arif Nugroho":
+          - rowheader "Arif Nugroho":
+            - link "Arif Nugroho":
+              - /url: /mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9/murid/3dfc2afd-0192-4c1a-af58-a0cd5e22fe47
+  - navigation "Halaman daftar murid":
+    - text: Menampilkan 1–1 dari 1 murid
+    - link "Halaman sebelumnya" [disabled]: Sebelumnya
+    - text: 1 / 1
+    - link "Halaman berikutnya" [disabled]: Berikutnya
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

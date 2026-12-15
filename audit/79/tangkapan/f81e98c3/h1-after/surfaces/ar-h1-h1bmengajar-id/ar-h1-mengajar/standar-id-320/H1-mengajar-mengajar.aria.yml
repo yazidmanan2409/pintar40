@@ -1,0 +1,28 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Mengajar
+  - group "Akun yang sedang masuk":
+    - button "Keluar"
+  - button "Buka menu"
+- main:
+  - text: SMP Sintetis Rajawali TA 2026/2027
+  - paragraph: Selasa, 15 Des 2026
+  - heading "Selamat siang, Lina Marlina" [level=1]
+  - paragraph: Satu hal yang paling layak dikerjakan lebih dulu, lalu kelas dalam lingkup mengajar Anda.
+  - paragraph: Tidak ada yang menunggu keputusan Anda.
+  - heading "Kelas dalam lingkup mengajar Anda" [level=2]
+  - paragraph: Berdasarkan penugasan dari sekolah. PINTAR tidak menandai kelas sebagai milik seseorang; yang tampil adalah kelas yang tercakup dalam penugasan Anda.
+  - link "8A Matematika 1 murid Siapkan materi berikutnya untuk kelas ini":
+    - /url: /mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9
+  - heading "Sedang berjalan" [level=2]
+  - link "Pemetaan Awal — Barisan Bilangan Kanon · 8A dibuka Senin, 14 Des 2026 jadwal ditutup Minggu, 13 Jun 2027 1/1 mengumpulkan Berjalan":
+    - /url: /mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9/siapa?penugasan=36182f51-7d86-498d-907c-d40e9c95264e
+  - link "Uji Penguasaan — Barisan Bilangan Kanon · 8A dibuka Senin, 14 Des 2026 jadwal ditutup Minggu, 13 Jun 2027 1/1 mengumpulkan Berjalan":
+    - /url: /mengajar/1f72df40-0f33-4f23-8376-4b8a0f5356c9/siapa?penugasan=ffe64222-9e98-48a3-a226-446205b28baf
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

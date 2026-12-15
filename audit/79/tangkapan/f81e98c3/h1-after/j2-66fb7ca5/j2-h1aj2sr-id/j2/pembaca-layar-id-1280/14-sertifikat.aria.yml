@@ -1,0 +1,49 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - navigation "Belajar":
+    - link "Belajar":
+      - /url: /belajar
+    - link "Sertifikat":
+      - /url: /belajar/sertifikat
+  - button "Bantuan"
+  - group "Bahasa antarmuka":
+    - button "ID" [pressed]
+    - button "EN"
+  - group "Akun yang sedang masuk":
+    - link "Akun saya":
+      - /url: /akun
+    - text: Bukan akun Anda?
+    - button "Keluar"
+- main:
+  - link "← Semua sertifikat":
+    - /url: /belajar/sertifikat
+  - article:
+    - paragraph: PINTAR Bootstrap (OFFICIAL evidence — development and CI only)
+    - paragraph: Sertifikat
+    - heading "Hana Wirawan" [level=1]
+    - paragraph: "Telah dinyatakan memenuhi kriteria kelulusan yang ditetapkan berdasarkan hasil asesmen pada Materi Pembelajaran:"
+    - paragraph: Matematika · Persamaan Linear Satu Variabel.
+    - separator
+    - term: Tanggal terbit
+    - definition: 15 Desember 2026
+    - term: Nomor sertifikat
+    - definition: Z9NVPKZ3/00001
+    - separator
+    - img "Periksa keaslian"
+    - heading "Periksa keaslian" [level=3]
+    - paragraph: Pindai kode ini atau buka tautannya. Halaman itu menunjukkan apakah sertifikat ini benar diterbitkan dan bagaimana keadaannya sekarang.
+    - code: http://127.0.0.1:3999/verifikasi/oHlXQOMjHTSjOlNW4r0Yzgm0ynKSW2xYlMQlJ-a7B0I
+  - button "Cetak atau simpan PDF"
+  - button "Salin tautan pemeriksaan"
+  - link "Buka halaman pemeriksaan":
+    - /url: /verifikasi/oHlXQOMjHTSjOlNW4r0Yzgm0ynKSW2xYlMQlJ-a7B0I
+  - heading "Sertifikat · A4" [level=2]
+  - paragraph: Sertifikat yang sama, diatur untuk kertas A4.
+  - text: PINTAR Bootstrap (OFFICIAL evidence — development and CI only) Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

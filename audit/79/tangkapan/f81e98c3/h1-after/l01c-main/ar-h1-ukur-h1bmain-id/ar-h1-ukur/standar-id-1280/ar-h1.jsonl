@@ -1,0 +1,13 @@
+{"id":"H1-L-01c-_konfigurasi","titik":"/konfigurasi","hasil":"HIJAU","jalur":"/konfigurasi","reproduksi":null,"tautan":0,"tanpa_garis":0,"contoh":[],"waktu":"2026-12-15T04:51:14.635Z"}
+{"id":"H1-L-01c-_konfigurasi_sertifikat","titik":"/konfigurasi/sertifikat","hasil":"HIJAU","jalur":"/konfigurasi/sertifikat","reproduksi":null,"tautan":0,"tanpa_garis":0,"contoh":[],"waktu":"2026-12-15T04:51:17.029Z"}
+{"id":"H1-L-01c-_konfigurasi_staf","titik":"/konfigurasi/staf","hasil":"HIJAU","jalur":"/konfigurasi/staf","reproduksi":null,"tautan":0,"tanpa_garis":0,"contoh":[],"waktu":"2026-12-15T04:51:19.095Z"}
+{"id":"H1-L-01c-_pendataan","titik":"/pendataan","hasil":"HIJAU","jalur":"/pendataan","reproduksi":null,"tautan":0,"tanpa_garis":0,"contoh":[],"waktu":"2026-12-15T04:51:21.555Z"}
+{"id":"H1-L-01c-_aktivasi","titik":"/aktivasi","hasil":"HIJAU","jalur":"/aktivasi","reproduksi":null,"tautan":0,"tanpa_garis":0,"contoh":[],"waktu":"2026-12-15T04:51:23.891Z"}
+{"id":"H1-L-01c-_mengajar","titik":"/mengajar","hasil":"HIJAU","jalur":"/mengajar","reproduksi":null,"tautan":0,"tanpa_garis":0,"contoh":[],"waktu":"2026-12-15T04:51:34.898Z"}
+{"id":"H1-L-01c-_mengajar_21e210bb_41b3_","titik":"/mengajar/21e210bb-41b3-4cd3-8134-7146fb6bd956","hasil":"HIJAU","jalur":"/mengajar/21e210bb-41b3-4cd3-8134-7146fb6bd956","reproduksi":null,"tautan":0,"tanpa_garis":0,"contoh":[],"waktu":"2026-12-15T04:51:37.561Z"}
+{"id":"H1-L-01c-_edukator_ringkasan_kela","titik":"/edukator/ringkasan?kelas=21e210bb-41b3-4cd3-8134-7146fb6bd956&dari=kelas","hasil":"HIJAU","jalur":"/edukator/ringkasan?kelas=21e210bb-41b3-4cd3-8134-7146fb6bd956&dari=kelas","reproduksi":true,"tautan":1,"tanpa_garis":1,"contoh":[{"teks":"Di PINTAR: 8A › «Lihat bukti» memuat jaw","garis":"none"}],"waktu":"2026-12-15T04:51:39.807Z"}
+{"id":"H1-L-01c-_lapor","titik":"/lapor","hasil":"HIJAU","jalur":"/lapor","reproduksi":null,"tautan":0,"tanpa_garis":0,"contoh":[],"waktu":"2026-12-15T04:51:41.937Z"}
+{"id":"H1-L-01c-_lapor_saya","titik":"/lapor/saya","hasil":"HIJAU","jalur":"/lapor/saya","reproduksi":null,"tautan":0,"tanpa_garis":0,"contoh":[],"waktu":"2026-12-15T04:51:44.022Z"}
+{"id":"H1-L-01c-_belajar","titik":"/belajar","hasil":"HIJAU","jalur":"/belajar","reproduksi":null,"tautan":0,"tanpa_garis":0,"contoh":[],"waktu":"2026-12-15T04:52:07.305Z"}
+{"id":"H1-L-01c-_belajar_hasil","titik":"/belajar/hasil","hasil":"HIJAU","jalur":"/belajar/hasil","reproduksi":true,"tautan":1,"tanpa_garis":1,"contoh":[{"teks":"Hasil lengkap Matematika · Barisan Bilan","garis":"none"}],"waktu":"2026-12-15T04:52:09.448Z"}
+{"id":"H1-L-01c-_akun","titik":"/akun","hasil":"HIJAU","jalur":"/akun","reproduksi":null,"tautan":0,"tanpa_garis":0,"contoh":[],"waktu":"2026-12-15T04:52:11.312Z"}

@@ -1,0 +1,26 @@
+EVIDENCE PACKAGE · AR-F/G/H H1-MEASURE on main
+Run validity: ACCEPTED
+Product commit: f0831aa1f1357e71b73bee8d120f378d4a96bf9a (siap.sh --app READY: siap: disk ok (45.8G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 4487 from /home/user/ard2, stamped f0831aa1f135); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-h1-ukur-h1bmain-en); READY; last migration after load 20270202100000)
+Script commit: 2c78435cd99e1524721bb11c62f2fb1a31c1ac4d
+Run: 2026-12-15T04:52:40.543Z to 2026-12-15T04:55:37.418Z. Chromium, EN.
+Viewports: 1280x900
+Remote head: main: f0831aa1f1357e71b73bee8d120f378d4a96bf9a at the start (2026-12-15T04:52:41.890Z), f0831aa1f1357e71b73bee8d120f378d4a96bf9a at the end (2026-12-15T04:55:37.061Z); asked f0831aa1f1357e71b73bee8d120f378d4a96bf9a: SAME
+Steps: 13 REACHED, 0 STOPPED. Assertions: 13 HIJAU, 0 MERAH (1 file(s) ar-h1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 13 PNG(s).
+Stated limit: a MEASURE: every row carries reproduksi (true/false/null); L-50 L-51 L-52 L-87 are read from j2's screen-reader run; L-139 from the saved trees; the tour is judged on the persona's first sign-in
+Files:
+  ar-h1-ukur/standar-en-1280/ar-h1.jsonl
+  ar-h1-ukur/standar-en-1280/langkah.json
+  ar-h1-ukur/standar-en-1280/01-h1-L-01c-_konfigurasi-_konfigurasi.png
+  ar-h1-ukur/standar-en-1280/02-h1-L-01c-_konfigurasi_sertifikat-_konfigurasi_sertifikat.png
+  ar-h1-ukur/standar-en-1280/03-h1-L-01c-_konfigurasi_staf-_konfigurasi_staf.png
+  ar-h1-ukur/standar-en-1280/04-h1-L-01c-_pendataan-_pendataan.png
+  ar-h1-ukur/standar-en-1280/05-h1-L-01c-_aktivasi-_aktivasi.png
+  ar-h1-ukur/standar-en-1280/06-h1-L-01c-_mengajar-_mengajar.png
+  ar-h1-ukur/standar-en-1280/07-h1-L-01c-_mengajar_0b1ae122_4d8e_-_mengajar_0b1ae122_4d8e_.png
+  ar-h1-ukur/standar-en-1280/08-h1-L-01c-_edukator_ringkasan_kela-_edukator_ringkasan_kela.png
+  ar-h1-ukur/standar-en-1280/09-h1-L-01c-_lapor-_lapor.png
+  ar-h1-ukur/standar-en-1280/10-h1-L-01c-_lapor_saya-_lapor_saya.png
+  ar-h1-ukur/standar-en-1280/11-h1-L-01c-_belajar-_belajar.png
+  ar-h1-ukur/standar-en-1280/12-h1-L-01c-_belajar_hasil-_belajar_hasil.png
+  ar-h1-ukur/standar-en-1280/13-h1-L-01c-_akun-_akun.png

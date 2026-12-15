@@ -1,0 +1,179 @@
+{
+  "perjalanan": "j2",
+  "nama": "Hana Wirawan",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "pembaca-layar",
+  "label": [
+    "bukti OFFICIAL di tenant bootstrap dev/CI (sintetis)"
+  ],
+  "mulai": "2026-12-15T02:32:47.703Z",
+  "langkah": [
+    {
+      "id": "L1",
+      "judul": "the Pemetaan Awal",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-belajar",
+        "02-pemetaan-awal",
+        "03-pa-soal-1",
+        "04-pa-soal-terakhir",
+        "05-pa-selesai"
+      ],
+      "amatan": [],
+      "data": {
+        "signed_in": {
+          "mendarat": "/belajar",
+          "perangkat": "pribadi"
+        },
+        "answered": {
+          "soal": 3,
+          "bantuan_ditawarkan_di": []
+        },
+        "sitting": "FINALIZED",
+        "landed": "/belajar/72aca8ed-0054-4dfa-875f-4f8d9be8e5c4/peta"
+      },
+      "tab": 51,
+      "t0": "2026-12-15T02:32:47.703Z",
+      "url": "/belajar/72aca8ed-0054-4dfa-875f-4f8d9be8e5c4/peta",
+      "ms": 40149
+    },
+    {
+      "id": "L2",
+      "judul": "the Peta Bacaan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-peta-bacaan"
+      ],
+      "amatan": [],
+      "data": {
+        "has_sudah_kuat": true,
+        "text": "← Perjalanan belajar Anda PEMETAAN SELESAI. PETA BACAAN ANDA SUDAH SIAP. Peta Bacaan Personal Mulailah dari kartu paling atas. Urutannya sudah disusun untuk Anda. SARAN DARI PEMETAAN AWAL SUDAH KUAT Mengenali persamaan linear satu variabel. Jawaban Anda di Pemetaan Awal untuk bagian ini sudah tepat. Anda boleh membacanya sekilas. SUDAH KUAT Menyelesaikan persamaan linear satu variabel. Jawaban Anda di Pemetaan Awal untuk bagian ini sudah tepat. Anda boleh membacanya sekilas. SUDAH KUAT Menyusun persamaan dari soal cerita. Jawaban Anda di Pemetaan Awal untuk bagian ini sudah tepat. Anda boleh membacanya sekilas. Tanda ini adalah saran urutan membaca dari hasil Pemetaan Awal. Tanda ini bukan n"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T02:33:27.852Z",
+      "url": "/belajar/72aca8ed-0054-4dfa-875f-4f8d9be8e5c4/peta",
+      "ms": 1319
+    },
+    {
+      "id": "L3",
+      "judul": "a lesson, with its stepwise help",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-pelajaran",
+        "08-pelajaran-bantuan"
+      ],
+      "amatan": [],
+      "data": {
+        "lesson_url": "/belajar/<id>/pelajaran/<id>",
+        "lesson_buttons": [
+          "Halaman sebelumnya",
+          "Halaman berikutnya",
+          "Tampilkan langkah berikutnya"
+        ],
+        "help_opened": "Tampilkan langkah berikutnya"
+      },
+      "tab": 21,
+      "t0": "2026-12-15T02:33:29.172Z",
+      "url": "/belajar/72aca8ed-0054-4dfa-875f-4f8d9be8e5c4/pelajaran/cd7ddae3-11fa-4ae4-b950-c76f58dfa4c2",
+      "ms": 1320
+    },
+    {
+      "id": "L4",
+      "judul": "the Uji Penguasaan offered (D2-R's advisory line)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-uji-penguasaan"
+      ],
+      "amatan": [],
+      "data": {
+        "text": "← Perjalanan belajar Anda MATEMATIKA · KELAS 8 · PERSAMAAN LINEAR SATU VARIABEL Uji Penguasaan Kerjakan dengan tenang. Anda bisa menandai soal dan kembali lagi. Selama Uji Penguasaan, petunjuk, contoh, dan arah berpikir tidak tersedia. JUMLAH SOAL 6 DITUTUP Minggu, 13 Jun 2027, 09.32 WIB Sisa 179 hari YANG BISA DILAKUKAN Menandai soal dan kembali lagi Menyimpan dan menjeda, lalu melanjutkan nanti Tentang catatan sesi Selama asesmen, aktivitas sesi tertentu dapat dicatat untuk menjaga integritas proses. Catatan ini merupakan observasi dan tidak menentukan hasil Anda secara otomatis. Mulai Uji Penguasaan Nanti saja Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T02:33:30.492Z",
+      "url": "/belajar/72aca8ed-0054-4dfa-875f-4f8d9be8e5c4/penguasaan",
+      "ms": 1242
+    },
+    {
+      "id": "L5",
+      "judul": "the test (no help)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "10-up-soal-1",
+        "11-up-soal-terakhir",
+        "12-up-konfirmasi"
+      ],
+      "amatan": [],
+      "data": {
+        "up_confirm_words": "Kumpulkan sekarang? Setelah dikumpulkan, jawaban tidak bisa diubah. Kumpulkan Periksa lagi",
+        "answered": {
+          "soal": 6,
+          "bantuan_ditawarkan_di": []
+        },
+        "help_offered_on": [],
+        "sitting": "FINALIZED"
+      },
+      "tab": 130,
+      "t0": "2026-12-15T02:33:31.734Z",
+      "url": "/belajar/72aca8ed-0054-4dfa-875f-4f8d9be8e5c4/hasil",
+      "ms": 38278
+    },
+    {
+      "id": "L6",
+      "judul": "the result",
+      "hasil": "SAMPAI",
+      "layar": [
+        "13-hasil"
+      ],
+      "amatan": [],
+      "data": {
+        "verdict": "Lulus.",
+        "text": "← Perjalanan belajar Anda MATEMATIKA · PERSAMAAN LINEAR SATU VARIABEL Hasil Lulus. Hasil Uji Penguasaan ini memenuhi kriteria kelulusan bab ini. Lihat sertifikat 6 dari 6 soal dijawab tepat · Kesempatan ke-1 Pada Uji Penguasaan, jawaban yang tepat dan hasil tiap soal tidak ditampilkan. Apa berikutnya → Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "result_row": "1.0000 gate true"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T02:34:10.012Z",
+      "url": "/belajar/72aca8ed-0054-4dfa-875f-4f8d9be8e5c4/hasil",
+      "ms": 120
+    },
+    {
+      "id": "L7",
+      "judul": "the certificate",
+      "hasil": "SAMPAI",
+      "layar": [
+        "14-sertifikat"
+      ],
+      "amatan": [],
+      "data": {
+        "text": "← Semua sertifikat PINTAR Bootstrap (OFFICIAL evidence — development and CI only) SERTIFIKAT Hana Wirawan Telah dinyatakan memenuhi kriteria kelulusan yang ditetapkan berdasarkan hasil asesmen pada Materi Pembelajaran: Matematika · Persamaan Linear Satu Variabel. TANGGAL TERBIT 15 Desember 2026 NOMOR SERTIFIKAT Z9NVPKZ3/00001 Periksa keaslian Pindai kode ini atau buka tautannya. Halaman itu menunjukkan apakah sertifikat ini benar diterbitkan dan bagaimana keadaannya sekarang. http://127.0.0.1:3999/verifikasi/oHlXQOMjHTSjOlNW4r0Yzgm0ynKSW2xYlMQlJ-a7B0I Cetak atau simpan PDF Salin tautan pemeriksaan Buka halaman pemeriksaan Sertifikat · A4 Sertifikat yang sama, diatur untuk kertas A4. SERTIFIKAT PINTAR Hana Wirawan Telah dinyatakan memenuhi kriteria kelulusan yang ditetapkan berdasarkan hasil asesmen pada Materi Pembelajaran: Matematika · Persamaan Linear Satu Variabel. TANGGAL TERBIT 15 D",
+        "certificate": "ISSUED",
+        "public_link": "/verifikasi/oHlXQOMjHTSjOlNW4r0Yzgm0ynKSW2xYlMQlJ-a7B0I"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T02:34:10.132Z",
+      "url": "/belajar/72aca8ed-0054-4dfa-875f-4f8d9be8e5c4/sertifikat",
+      "ms": 2868
+    },
+    {
+      "id": "L8",
+      "judul": "the public check (signed out)",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [
+        "last screen: the public check (/verifikasi/<token>)"
+      ],
+      "data": {
+        "public_text": "Langsung ke isi PINTAR Pemeriksaan sertifikat ID EN PEMERIKSAAN Verifikasi Sertifikat Hasil pemeriksaan untuk tautan yang Anda buka. STATUS Berlaku Sertifikat ini benar diterbitkan dan masih berlaku. HASIL Lulus DITERBITKAN OLEH PINTAR Bootstrap (OFFICIAL evidence — development and CI only) TANGGAL TERBIT 15 Des 2026 Halaman ini memastikan sertifikat yang Anda pegang benar diterbitkan. Nama pemegang tertera pada sertifikatnya. Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU info@pintarselalu.com pintarselalu.com",
+        "public_says_lulus": true,
+        "public_shows_name": false
+      },
+      "tab": 0,
+      "t0": "2026-12-15T02:34:13.001Z",
+      "url": "/belajar/72aca8ed-0054-4dfa-875f-4f8d9be8e5c4/sertifikat",
+      "ms": 788
+    }
+  ],
+  "selesai": "2026-12-15T02:34:13.789Z",
+  "sampai_akhir": true
+}

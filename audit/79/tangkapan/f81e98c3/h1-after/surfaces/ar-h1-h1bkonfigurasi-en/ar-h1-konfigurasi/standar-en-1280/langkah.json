@@ -1,0 +1,96 @@
+{
+  "perjalanan": "ar-h1-konfigurasi",
+  "nama": "AR-F/G/H H1 BEFORE · konfigurasi",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "BASELINE sebelum H1, bukti SYNTHETIC (sintetis)"
+  ],
+  "mulai": "2026-12-15T04:28:20.200Z",
+  "langkah": [
+    {
+      "id": "H1-konfigurasi-konfigurasi",
+      "judul": "konfigurasi: /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-H1-konfigurasi-konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/konfigurasi"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:28:28.756Z",
+      "url": "/konfigurasi",
+      "ms": 3143
+    },
+    {
+      "id": "H1-konfigurasi-konfigurasi_sertifikat",
+      "judul": "konfigurasi: /konfigurasi/sertifikat",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-H1-konfigurasi-konfigurasi_sertifikat"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/konfigurasi/sertifikat"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:28:31.899Z",
+      "url": "/konfigurasi/sertifikat",
+      "ms": 2520
+    },
+    {
+      "id": "H1-konfigurasi-konfigurasi_staf",
+      "judul": "konfigurasi: /konfigurasi/staf",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-H1-konfigurasi-konfigurasi_staf"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/konfigurasi/staf"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:28:34.419Z",
+      "url": "/konfigurasi/staf",
+      "ms": 2094
+    },
+    {
+      "id": "H1-konfigurasi-aktivasi",
+      "judul": "konfigurasi: /aktivasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-H1-konfigurasi-aktivasi"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/aktivasi"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:28:36.513Z",
+      "url": "/aktivasi",
+      "ms": 2335
+    },
+    {
+      "id": "H1-konfigurasi-pendataan",
+      "judul": "konfigurasi: /pendataan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-H1-konfigurasi-pendataan"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/pendataan"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:28:38.848Z",
+      "url": "/pendataan",
+      "ms": 2462
+    }
+  ],
+  "selesai": "2026-12-15T04:28:41.310Z",
+  "sampai_akhir": true
+}
