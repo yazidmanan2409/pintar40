@@ -4046,3 +4046,10 @@ Order: AR-E's existing closure gates first.
   - **Row count agreed:** 4336/439/0.
   - **Name-shape correction:** Tingkat names carry «— TA yyyy/yyyy», which is stripped before parsing. Passed to Second Eye with table rows.
   - Daisy had not yet seen Sharon's 00:16Z/00:18Z allowance of rule 3. Bob confirmed it to her: all five safeguards stand.
+- **15 Dec 00:40Z — Sharon: the two PIN-recovery keys raise NO finding** (code on 5576e3e6; record M1-LUPA-PIN-KEYS-ANSWER.md, her branch 0dcdf7d9).
+  - The answer does not depend on account state: every ID walks the same steps and gets the same keys. Not the L-78 shape. M1 proceeds as pre-reviewed.
+  - **A pre-existing design residual** is recorded in her record, and is to be raised with the owner outside the repository.
+  - **M1 red-first items added:**
+    1. Held and unheld IDs give the same key at every step.
+    2. lupa.pin.reset_sekolah is drawn on every PIN-recovery refusal.
+    3. No wording says that the ID exists or is held.
