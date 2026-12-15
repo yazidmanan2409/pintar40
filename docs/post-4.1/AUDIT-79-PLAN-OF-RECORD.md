@@ -4336,3 +4336,20 @@ Their consequences:
 - **Static gate:** 724 passed, 8 failed (the known 8), 0 contract problems.
 - **S2** restarted on 1ae787aa at 04:15Z. It supersedes a6456190 and f81e98c3.
 - **Lesson:** a unit that changes shared markup runs the full static gate before S2, not only targeted tests. S1 includes the whole suite whenever markup that other tests read changes.
+
+**15 Dec 04:30Z: Owner: «avoidable? yes. we really really need to apply lesson learned and not just jotting down as a paper exercise.»**
+
+Today's lessons are now **entry conditions**. Bob checks each one before a unit moves on; a step that skips one does not count.
+
+| Gate | Condition (no evidence on the same sha means the step does not count) | Checked by |
+|---|---|---|
+| Before S2 | The full static gate's last line on the exact tree S2 will freeze, not targeted tests only. | Bob: S2 is accepted only with that line quoted with its sha. |
+| Before opening a PR | The head commit carries no [skip ci]. | Bob reads the head commit message before subscribing. |
+| Before any verdict | A freshness check against the last ACTIVE REVISIONS block, with the verdict pinned to «unit-rN @ sha». | Bob does not count unpinned verdicts. |
+| Every check-in | No two parties idle while each waits for the other. A measure counts as delivered only when the builder confirms the result. | Bob compares each session's state with the plan and breaks a stall at once. |
+
+**Applied now:**
+- H1-r1: S2 on 1ae787aa is accepted only with the static-gate line on 1ae787aa (724/8/0 quoted, same sha).
+- K1-r5: after H1 merges, Second Eye merges main into ar79/k1-stage and runs the full static gate on that tree before S2. K1 changes the learner screens' words, which other tests read.
+- M1-r1 and later units: the same gates from the start.
+- Pete puts the gates into the KB refresh as entry conditions, not as history.
