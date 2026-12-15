@@ -46,7 +46,8 @@ for (const lebar of LEBAR) {
       await j.page.goto(`${APP}${jalur}`).catch(() => {}); await tunggu();
       // pass A: Tab from a FRESH load (menu closed): the skip link and the visible controls
       const dicapai = new Set(); const luar = [];
-      const jejak = async (n) => { for (let i = 0; i < n; i++) { await j.page.keyboard.press("Tab"); const f = await j.page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const r = e.getBoundingClientRect(); return { teks: ((e.getAttribute("aria-label") || (e.innerText ?? "")).replace(/\s+/g, " ").trim()).slice(0, 36), header: !!e.closest("header, .pin-top") || e.getAttribute("href") === "#isi", dalam: r.left >= -1 && r.right <= window.innerWidth + 1 && r.bottom > 0 && r.top < window.innerHeight }; }); if (f && f.header) { dicapai.add(f.teks); if (!f.dalam) luar.push(f.teks); } } };
+      const baca = () => j.page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const r = e.getBoundingClientRect(); return { teks: ((e.getAttribute("aria-label") || (e.innerText ?? "")).replace(/\s+/g, " ").trim()).slice(0, 36), header: !!e.closest("header, .pin-top") || e.getAttribute("href") === "#isi", dalam: r.left >= -1 && r.right <= window.innerWidth + 1 && r.bottom > 0 && r.top < window.innerHeight }; });
+      const jejak = async (n) => { for (let i = 0; i < n; i++) { await j.page.keyboard.press("Tab"); let f = await baca(); if (f && f.header && !f.dalam) { await j.page.waitForTimeout(300); f = await baca(); } if (f && f.header) { dicapai.add(f.teks); if (!f.dalam) luar.push(f.teks); } } };
       await jejak(40);
       // open the narrow menu by ITS button, by name
       const tombol = j.page.getByRole("button", { name: /^(Buka menu|Open menu|Menu)$/i }).first();
