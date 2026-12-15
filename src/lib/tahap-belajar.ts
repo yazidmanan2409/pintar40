@@ -44,6 +44,20 @@ export function adaKataBukanSD(nama: string | null | undefined): boolean {
 }
 
 /**
+ * A school-year suffix is set aside FIRST (Daisy: the structure writes «Kelas 8 — TA 2026/2027», and the year numerals would otherwise look like a
+ * second grade): «— TA 2026/2027», «TA 2026/2027», «2026/2027», also «2026/27», only when the second year follows the first. A year that is not a range
+ * («TA 2026») or not consecutive is not a known suffix, and the name falls to «Anda».
+ */
+const TAHUN_AJARAN = /(?:[ \t]*[—–-][ \t]*|[ \t]+)(?:TA[ \t]*)?(\d{4})[ \t]*\/[ \t]*(\d{4}|\d{2})$/;
+function buangTahunAjaran(nama: string): string {
+  const m = TAHUN_AJARAN.exec(nama);
+  if (!m) return nama;
+  const a = Number(m[1]), b = Number(m[2]);
+  const berurutan = m[2]!.length === 4 ? b === a + 1 : b === (a + 1) % 100;
+  return berurutan ? nama.slice(0, m.index) : nama;
+}
+
+/**
  * The number a Tingkat name states, any size, or null: the first and only numeral after the level's own words are set aside (digits, or roman I V X up
  * to XII in capitals), with one class letter allowed beside it («Kelas 1A», «Kelas 4-B»). A stage word, two numerals, a word that is not a level word or a
  * class letter, a leading zero, a name over 60 characters, or no numeral at all reads as null: a closed set, so a school that names its levels another
@@ -53,7 +67,7 @@ export function bacaNomor(nama: string | null | undefined): number | null {
   if (typeof nama !== "string" || nama.length > 40) return null;
   if (adaKataBukanSD(nama)) return null;
   const angka: number[] = [];
-  for (const k of pecah(nama)) {
+  for (const k of pecah(buangTahunAjaran(nama))) {
     if (KATA_PENGANTAR.has(kecil(k))) continue;
     const d = /^(0|[1-9]\d{0,1})([A-Za-z]?)$/.exec(k);
     if (d) { angka.push(Number(d[1])); continue; }

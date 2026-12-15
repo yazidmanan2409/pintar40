@@ -42,8 +42,11 @@ const NAMA: Array<[string | null | undefined, number | null]> = [
   ["Kelas 1 dan 2", null], ["1-3", null], ["Kelas 0", null], ["Kelas 13", null], ["Kelas 7A", null],
   // the closed set: what Daisy's table does not list is not read
   ["Kelas 5 Pagi", null], ["kelas iv", null], ["Kelas 07", null], ["Kelas 05", null], ["03", null], ["Kelas -5", 5], ["Kelas 5.0", null], ["Kelas lima", null], ["Kelas 4 V", null],
-  ["Tingkat 5 — 2026/27", null], ["", null], ["   ", null], [null, null], [undefined, null], ["Kelas" + " ".repeat(70) + "5", null], ["Kelas 5; drop table", null],
+  ["Tingkat 5 — 2026/27", 5], ["", null], ["   ", null], [null, null], [undefined, null], ["Kelas" + " ".repeat(70) + "5", null], ["Kelas 5; drop table", null],
   ["Tk 4", 4], ["  Kelas   2  ", 2],
+  // a school-year suffix is set aside first (the structure writes «Kelas 8 — TA 2026/2027»); one that is not a consecutive range is not a known suffix
+  ["Kelas 4 — TA 2026/2027", 4], ["Kelas 4 TA 2026/2027", 4], ["Kelas 4 2026/2027", 4], ["4 - 2026/27", 4], ["Kelas VI — TA 2026/2027", 6], ["Kelas 8 — TA 2026/2027", null],
+  ["Kelas 4 TA 2026", null], ["Kelas 4 — TA 2026/2029", null], ["Kelas 4 — TA 2026/28", null], ["Kelas 4 2026/2027 2027/2028", null], ["2026/2027", null], ["Kelas 4 — TA 2026 / 2027 x", null],
   // Sharon's closed set: ASCII digits and letters only; a Unicode digit or a look-alike is not read
   ["Kelas \uFF15", null], ["Kelas \u0665", null], ["Kelas \u2163", null], ["\u041Aelas 5", null], ["\u212Aelas 5", null], ["Kelas\u00a05", null],
   ["Kelas 5\u200b", null], ["Kelas \u0035\u0301", null],
@@ -74,6 +77,8 @@ export const k1TahapTests: SelfTest[] = [
         ["a second numeral is ignored", "return angka.length === 1 ? angka[0]! : null;", "return angka.length >= 1 ? angka[0]! : null;"],
         ["a class letter is not allowed", "if (/^[A-Za-z]$/.test(k)) continue; // a class letter", "if (/^[A-Za-z]$/.test(k)) return null;"],
         ["a word that is not a level word is allowed", "    return null;\n  }\n  return angka", "    continue;\n  }\n  return angka"],
+        ["a school-year suffix is not set aside", "return berurutan ? nama.slice(0, m.index) : nama;", "return nama;"],
+        ["a suffix that is not consecutive is set aside", "m[2]!.length === 4 ? b === a + 1 : b === (a + 1) % 100", "true"],
         ["a leading zero is read", "(0|[1-9]\\d{0,1})", "(\\d{1,2})"],
         ["a name of any length is read", "nama.length > 40", "nama.length > 6000"],
         ["a look-alike letter is folded (the Kelvin sign)", "const kecil = (s: string) => s.replace(/[A-Z]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 32));", "const kecil = (s: string) => s.toLowerCase();"],
@@ -84,7 +89,7 @@ export const k1TahapTests: SelfTest[] = [
         const rusak = jalan(muat(tanam(src, dari, ke)));
         c.expect(rusak.length > 0, `plant not caught: ${kata}`);
       }
-      return c.verdict("Daisy's table is read row by row (every SD shape reads, every refused shape does not) and the closed set refuses what it does not list, returning a digit and nothing of the name; nine plants (roman VII as 6, a second numeral, no class letter, an unknown word allowed, a leading zero, no length cap, lower-case roman, a folded look-alike, a non-breaking space) each turn the table red");
+      return c.verdict("Daisy's table is read row by row (every SD shape reads, every refused shape does not) and the closed set refuses what it does not list, returning a digit and nothing of the name; eleven plants (a school-year suffix kept, a non-consecutive suffix set aside, roman VII as 6, a second numeral, no class letter, an unknown word allowed, a leading zero, no length cap, lower-case roman, a folded look-alike, a non-breaking space) each turn the table red");
     },
   },
   {
