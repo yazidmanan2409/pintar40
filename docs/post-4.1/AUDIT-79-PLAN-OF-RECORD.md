@@ -4203,3 +4203,14 @@ Their consequences:
 - **Proposed, not adopted:** Daisy's normalisation in 692f2548 rule 5. Em dash and en dash would read as «-», and a no-break space as a space, before the ASCII check, because the seeded Tingkat «Kelas 5 — 2026/27» uses an em dash.
   - This conflicts with Sharon's no-break-space test case, which expects «Anda».
   - Sharon rules on it. If she accepts, K1 goes to r5, carrying over everything else. Until then the code does not normalise.
+
+**15 Dec 01:43Z: K1-r4 spec record pinned.** These records are confirmed by Daisy.
+- **K1-r4's spec record** is lane-daisy-k1-prep **692f2548**, which builds on 37ec15aa. It includes:
+  - the parser accepting Sekolah, Dasar and Ibtidaiyah beside the number;
+  - the ASCII-only rule on both names;
+  - Daisy's new table-test rows.
+- **Excluded until Sharon rules:**
+  - the dash and no-break-space normalisation;
+  - the two rows that depend on it («Kelas 5 — 2026/27» readable; a no-break space read as a space).
+- **H1-r1:** eca5c809 only adds H1 words (alat/arh1-harapan.json, five keys). It joins H1-r1's spec for the c6/c7 strings and changes nothing in K1.
+- **M1-r1:** unchanged (Daisy's ARM1-KATA 381bcd66).
