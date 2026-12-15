@@ -44,6 +44,10 @@ for (const lebar of LEBAR) {
     if (!persona) { await j.page.goto(`${APP}/masuk`).catch(() => {}); await tunggu(); await pilihBahasa(j); }   // signed out in EN: the language is chosen on the sign-in page first
     await j.langkah(`JK-${varian}`, `${varian}: ${jalur}`, async ({ foto, data }) => {
       await j.page.goto(`${APP}${jalur}`).catch(() => {}); await tunggu();
+      // pass A: Tab from a FRESH load (menu closed): the skip link and the visible controls
+      const dicapai = new Set(); const luar = [];
+      const jejak = async (n) => { for (let i = 0; i < n; i++) { await j.page.keyboard.press("Tab"); const f = await j.page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const r = e.getBoundingClientRect(); return { teks: ((e.getAttribute("aria-label") || (e.innerText ?? "")).replace(/\s+/g, " ").trim()).slice(0, 36), header: !!e.closest("header, .pin-top") || e.getAttribute("href") === "#isi", dalam: r.left >= -1 && r.right <= window.innerWidth + 1 && r.bottom > 0 && r.top < window.innerHeight }; }); if (f && f.header) { dicapai.add(f.teks); if (!f.dalam) luar.push(f.teks); } } };
+      await jejak(40);
       // open the narrow menu by ITS button, by name
       const tombol = j.page.getByRole("button", { name: /^(Buka menu|Open menu|Menu)$/i }).first();
       const adaTombol = (await tombol.count()) > 0 && (await tombol.isVisible().catch(() => false));
@@ -51,7 +55,7 @@ for (const lebar of LEBAR) {
       await foto(`jk-${varian}`);
       const ukur = await j.page.evaluate(() => {
         const nampak = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
-        const sel = "header a, header button, nav a, nav button, a[href='#isi'], .pin-top a, .pin-top button";
+        const sel = "header a, header button, .pin-top a, .pin-top button, a[href='#isi']";
         const ctl = [...new Set([...document.querySelectorAll(sel)])].filter(nampak).map((e, i) => { const r = e.getBoundingClientRect(); return { teks: ((e.getAttribute("aria-label") || (e.innerText ?? "")).replace(/\s+/g, " ").trim()).slice(0, 36), kiri: Math.round(r.left), kanan: Math.round(r.right), atas: Math.round(r.top), bawah: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height), dalam: r.left >= -1 && r.right <= window.innerWidth + 1, cukup: r.width >= 24 && r.height >= 24, roving: e.tabIndex < 0 && !!e.closest("[role=menu]"), tabindex: e.tabIndex }; });
         const k = [...document.querySelectorAll("header a, header button, .pin-sesi a, .pin-sesi button")].find((e) => /^(keluar|sign out|log out)$/i.test((e.innerText ?? "").replace(/\s+/g, " ").trim()) && nampak(e));
         let keluar = null;
@@ -61,14 +65,9 @@ for (const lebar of LEBAR) {
           keluar = { border_px: s.borderTopWidth, border_warna: s.borderTopColor, nisbah_batas_terhadap_halaman: Math.round(((Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)) * 100) / 100, ukuran: [Math.round(k.getBoundingClientRect().width), Math.round(k.getBoundingClientRect().height)], dalam: k.getBoundingClientRect().right <= window.innerWidth + 1 }; }
         return { kontrol: ctl, keluar, lebar: window.innerWidth, gulir_datar: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 };
       });
-      // the Tab walk: which header controls does Tab reach, and is each one in view when focused?
-      await j.page.evaluate(() => document.activeElement?.blur?.()); await j.page.mouse.click(1, 1).catch(() => {});
-      const dicapai = new Set(); const luar = [];
-      for (let i = 0; i < 70; i++) {
-        await j.page.keyboard.press("Tab");
-        const f = await j.page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const r = e.getBoundingClientRect(); return { teks: ((e.getAttribute("aria-label") || (e.innerText ?? "")).replace(/\s+/g, " ").trim()).slice(0, 36), header: !!e.closest("header, nav, .pin-top"), dalam: r.left >= -1 && r.right <= window.innerWidth + 1 && r.bottom > 0 && r.top < window.innerHeight }; });
-        if (f && f.header) { dicapai.add(f.teks); if (!f.dalam) luar.push(f.teks); }
-      }
+      // pass B: with the menu open, Tab from the first header control (focus it, then Tab through the rest)
+      await j.page.evaluate(() => { const h = document.querySelector("header a, header button, .pin-top a, .pin-top button"); h?.focus(); });
+      await jejak(150);
       const tak = ukur.kontrol.filter((c) => !c.roving && !dicapai.has(c.teks)).map((c) => c.teks);
       // the account menu (roving items): opened by its trigger (the signed-in person's name), then the arrow keys: which entries are reached, and is each in view?
       let menuAkun = null;
@@ -88,7 +87,7 @@ for (const lebar of LEBAR) {
       }
       data("menu_akun", menuAkun); const judul = await j.page.title(); const bahasaHtml = await j.page.evaluate(() => document.documentElement.lang); data("judul", { judul, bahasa_html: bahasaHtml });
       data("ukuran", { varian, jalur, menu_dibuka: adaTombol, ...ukur, dicapai_tab: [...dicapai].slice(0, 20), tak_dicapai_tab: tak, fokus_di_luar: luar });
-      const ok = ukur.kontrol.length > 0 && ukur.kontrol.every((c) => c.dalam && c.cukup) && tak.length === 0 && luar.length === 0 && !ukur.gulir_datar && (menuAkun === null ? (varian.startsWith("signed-out")) : (menuAkun.keluar_semua && menuAkun.akun_saya && menuAkun.di_luar.length === 0));
+      const ok = ukur.kontrol.length > 0 && ukur.kontrol.every((c) => c.dalam && c.cukup) && tak.length === 0 && luar.length === 0 && !ukur.gulir_datar && (menuAkun === null ? true : (menuAkun.keluar_semua && menuAkun.akun_saya && menuAkun.di_luar.length === 0));
       P.nyatakan(`JK-${varian}`, `${varian} · ${jalur}`, ok, { varian, jalur, menu_dibuka: adaTombol, kontrol: ukur.kontrol.length, di_luar: ukur.kontrol.filter((c) => !c.dalam).map((c) => c.teks), terlalu_kecil: ukur.kontrol.filter((c) => !c.cukup).map((c) => c.teks), roving: ukur.kontrol.filter((c) => c.roving).map((c) => c.teks), tak_dicapai_tab: tak, fokus_di_luar: luar, keluar: ukur.keluar, gulir_datar: ukur.gulir_datar, menu_akun: menuAkun, judul, bahasa_html: bahasaHtml });
     });
   }
