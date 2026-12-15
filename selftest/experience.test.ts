@@ -2452,7 +2452,10 @@ export const experienceTests: SelfTest[] = [
       c.expect(informal("Anda bertemu guru yang berilmu.").length === 0, "the guard trips on an ordinary word ending in -mu");
 
       // HALF ONE: what the copy table renders to a learner or to the public.
-      const rendered = renderAll().filter((r) => r.locale === "id" && (r.persona === "learner" || r.persona === "public"));
+      // RESTATED, AR-79 K1 (Daisy's KEPUTUSAN-KAMU-SD, 30 Nov, ruling 117; Daisy's harapan ARK1-KATA): an SD learner's own screens speak «kamu», so a
+      // stage-SD telling is NOT held to «Anda» here. It is held by K1-G01 (never on a record, sign-in, recovery, printed or mailed key) and K1-G02
+      // (only the learner persona, no «Anda» in it, the English unchanged). Every other telling, every other stage included, stays under this rule.
+      const rendered = renderAll().filter((r) => r.locale === "id" && (r.persona === "learner" || r.persona === "public") && r.stage !== "SD");
       c.expect(rendered.length > 200, `only ${rendered.length} learner/public Indonesian telling(s) swept`);
       for (const r of rendered) {
         const hits = informal(r.text);

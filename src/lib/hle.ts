@@ -3596,54 +3596,6 @@ export type Stage = "SD" | "SMP" | "SMA" | "UNIVERSITAS";
 
 export type TellingContext = { locale?: Locale; stage?: Stage };
 
-/**
- * Stage overrides, LEARNER KEYS ONLY.
- *
- * A separate table rather than more fields on the row, because a stage is a
- * property of the reader and not of the key — and because keeping it out of
- * `table` leaves the copy-scanning regular expressions above intact.
- *
- * `t()` refuses to consult this for any persona other than `learner`: a
- * teacher reading about a Year 4 class is not a Year 4 child, and softening a
- * staff sentence by the stage of the children in it would be the surface
- * guessing at its reader.
- */
-const stageTable: Partial<Record<HleEvent, Partial<Record<Stage, { id: string; en: string }>>>> = {
-  "cycle.title": {
-    SD: { id: "Perjalanan belajar Anda", en: "Your learning journey" },
-    UNIVERSITAS: { id: "Perjalanan belajar Anda", en: "Your learning journey" },
-  },
-  "cycle.none": {
-    SD: { id: "Belum ada yang perlu dikerjakan hari ini.", en: "There is nothing to do today yet." },
-    UNIVERSITAS: { id: "Belum ada materi yang disediakan untuk Anda.", en: "Nothing has been made available to you yet." },
-  },
-  "pretest.intro": {
-    SD: {
-      id: "Ini bukan ulangan. Jawaban Anda dipakai untuk memilih bacaan yang pas.",
-      en: "This is not a test. Your answers are used to choose reading that fits you.",
-    },
-    UNIVERSITAS: {
-      id: "Ini bukan ujian. Jawaban Anda dipakai untuk menyusun peta bacaan yang sesuai dengan Anda.",
-      en: "This is not an exam. Your answers are used to build a reading map that fits you.",
-    },
-  },
-  "posttest.intro": {
-    SD: {
-      id: "Kerjakan pelan-pelan. Soal boleh ditandai dan dikerjakan lagi nanti.",
-      en: "Take your time. You can flag a question and come back to it later.",
-    },
-    UNIVERSITAS: {
-      id: "Kerjakan dengan tenang. Anda dapat menandai soal dan kembali lagi.",
-      en: "Work through it calmly. You can flag a question and return to it.",
-    },
-  },
-  "sertifikat.sedang_disiapkan": {
-    SD: {
-      id: "Sertifikat Anda sedang disiapkan. Tidak ada yang perlu dilakukan.",
-      en: "Your certificate is being prepared. There is nothing you need to do.",
-    },
-  },
-};
 
 const table: Table = {
   // B1 · the sign-in and print record (src/lib/akuntabilitas-kontrak.ts): each failure outcome in the sign-in screen's own words
@@ -8628,6 +8580,210 @@ const table: Table = {
   "hasilbelajar.gerbang": { default: "Ada soal penting yang belum tepat, jadi Uji Penguasaan bab ini belum lulus.", en: "An important question is not right yet, so this chapter's Mastery Check is not passed yet." },
 };
 
+/*
+ * AR-79 · K1: THE STAGE TELLINGS sit AFTER the copy table on purpose. Nothing may read a stage row before the table above; a test that finds a key's
+ * first line in this file (D78-B01) must find the table's row, not a stage row; and W1-R01 allows templates only in this file and isi.ts.
+ * Daisy's id-SD register (ARK1-KATA §2); the English of every SD row is the neutral English unchanged.
+ */
+/**
+ * Stage overrides, LEARNER KEYS ONLY.
+ *
+ * A separate table rather than more fields on the row, because a stage is a
+ * property of the reader and not of the key — and because keeping it out of
+ * `table` leaves the copy-scanning regular expressions above intact.
+ *
+ * `t()` refuses to consult this for any persona other than `learner`: a
+ * teacher reading about a Year 4 class is not a Year 4 child, and softening a
+ * staff sentence by the stage of the children in it would be the surface
+ * guessing at its reader.
+ */
+const stageTable: Partial<Record<HleEvent, Partial<Record<Stage, { id: string; en: string }>>>> = {
+  "siklus.kartu.ditahan": {
+    SD: { id: "Asesmen ini ditahan. Gurumu yang memutuskan kelanjutannya.", en: "This assessment is on hold. Your teacher will decide what happens next." },
+  },
+  "siklus.kartu.mulai_lagi": {
+    SD: { id: "Kamu bisa mulai lagi selama jadwalnya masih terbuka.", en: "You can start again while the schedule is still open." },
+  },
+  "siklus.kartu.tidak_dihitung": {
+    SD: { id: "Asesmen ini tidak dihitung dan tidak memakai kesempatanmu. Jawaban yang sudah tersimpan tetap ada.", en: "This assessment is not counted and does not use one of your attempts. The answers already saved are kept." },
+  },
+  "siklus.di.penguasaan_sudah_lulus": {
+    SD: { id: "Kamu sudah lulus Uji Penguasaan bab ini", en: "You have passed this chapter's Mastery Check" },
+  },
+  "siklus.di.penguasaan_sudah_lulus_arti": {
+    SD: { id: "Uji Penguasaan yang sudah lulus tidak dikerjakan lagi. Pelajaran dan latihan bab ini tetap terbuka untukmu.", en: "A Mastery Check you have passed isn't taken again. This chapter's lessons and their practice stay open to you." },
+  },
+  "siklus.diminta.judul": {
+    SD: { id: "Diminta gurumu", en: "Your teacher's request" },
+  },
+  "siklus.diminta.meminta": {
+    SD: { id: "memintamu membaca lagi:", en: "asked you to read these again:" },
+  },
+  "siklus.diminta.arti": {
+    SD: { id: "Gurumu memintamu membaca lagi:", en: "Your teacher asked you to read these again:" },
+  },
+  "siklus.milik_anda": {
+    SD: { id: "Pembelajaranmu", en: "Your learning" },
+  },
+  "siklus.di.penguasaan_dikumpulkan_arti": {
+    SD: { id: "Hasilnya sedang disiapkan. Kamu tidak perlu melakukan apa pun.", en: "Its result is being prepared. You don't need to do anything." },
+  },
+  "siklus.di.penguasaan_berakhir_arti": {
+    SD: { id: "Tanyakan langkah berikutnya kepada gurumu.", en: "Ask your teacher what comes next." },
+  },
+  "siklus.sekarang": {
+    SD: { id: "Langkahmu sekarang", en: "Where you are now" },
+  },
+  "siklus.peta_anda": {
+    SD: { id: "Peta bacaanmu", en: "Your reading map" },
+  },
+  "siklus.delta_arti": {
+    SD: { id: "Penguasaanmu di Pemetaan Awal dibandingkan dengan Uji Penguasaan. Perbandingan ini muncul hanya setelah keduanya selesai.", en: "Your mastery on the Initial Mapping compared with the Mastery Check. This comparison appears only once both are finished." },
+  },
+  "siklus.catatan.isi": {
+    SD: { id: "Saat asesmen, aktivitas tertentu di layarmu dapat dicatat untuk menjaga kejujuran proses. Catatan ini hanya pengamatan dan tidak otomatis menentukan hasilmu.", en: "During the assessment, certain session activity may be recorded to support process integrity. These records are observations and do not automatically determine your result." },
+  },
+  "siklus.terbuka_kini": {
+    SD: { id: "Yang terbuka untukmu sekarang.", en: "What is open to you now." },
+  },
+  "siklus.habis.isi": {
+    SD: { id: "Semua yang disediakan untukmu sudah selesai. Materi baru, kalau ada, muncul di halaman Belajar.", en: "Everything assigned to you is finished. Anything new will appear on your Learning page." },
+  },
+  "siklus.habis.belum_isi": {
+    SD: { id: "Tanyakan kepada gurumu apakah kesempatan tambahan bisa diajukan.", en: "Ask your teacher whether an extra attempt can be requested." },
+  },
+  "siklus.habis.belum_beranda": {
+    SD: { id: "Hasil tiap bab ada di bawah. Tanyakan kepada gurumu apakah kesempatan tambahan bisa diajukan.", en: "Each chapter's result is shown below. Ask your teacher whether an extra attempt can be requested." },
+  },
+  "cycle.title": {
+    SD: { id: "Perjalanan belajarmu", en: "Your learning journey" },
+    UNIVERSITAS: { id: "Perjalanan belajar Anda", en: "Your learning journey" },
+  },
+  "cycle.none": {
+    SD: { id: "Belum ada materi yang disediakan untukmu.", en: "Nothing has been made available to you yet." },
+    UNIVERSITAS: { id: "Belum ada materi yang disediakan untuk Anda.", en: "Nothing has been made available to you yet." },
+  },
+  "belajar.tanpa_kelas": {
+    SD: { id: "Kamu belum masuk kelas mana pun, jadi belum ada materi untukmu. Admin sekolahmu bisa memasukkanmu ke kelas.", en: "You are not in any class yet, so there is no material for you. Your school administrator can place you in a class." },
+  },
+  "map.intro": {
+    SD: { id: "Mulailah dari kartu paling atas. Urutannya sudah disusun untukmu.", en: "Start from the card at the top. The order has already been arranged for you." },
+  },
+  "map.kuat.arti": {
+    SD: { id: "Jawabanmu di Pemetaan Awal untuk bagian ini sudah tepat. Kamu boleh membacanya sekilas.", en: "Your Initial Mapping answers for this part were right. You may skim it." },
+  },
+  "map.kunci_terkini": {
+    SD: { id: "Peta ini mengikuti jawaban benar yang sudah diperbaiki, jadi bisa berbeda dari hasil Pemetaan Awalmu.", en: "This map follows the corrected answers, so it can differ from your Initial Mapping result." },
+  },
+  "pretest.intro": {
+    SD: { id: "Ini bukan ujian. Jawabanmu dipakai untuk menyusun peta bacaan yang pas.", en: "This is not an exam. Your answers are used to build a reading map that fits you." },
+    UNIVERSITAS: { id: "Ini bukan ujian. Jawaban Anda dipakai untuk menyusun peta bacaan yang sesuai dengan Anda.", en: "This is not an exam. Your answers are used to build a reading map that fits you." },
+  },
+  "pretest.done": {
+    SD: { id: "Pemetaan selesai. Peta bacaanmu sudah siap.", en: "Mapping finished. Your reading map is ready." },
+  },
+  "pengerjaan.galat.recovery_not_authorised": {
+    SD: { id: "Asesmen ini perlu diizinkan gurumu supaya bisa dilanjutkan.", en: "This assessment needs your teacher's permission to continue." },
+  },
+  "pengerjaan.galat.recovery_authorisation_expired": {
+    SD: { id: "Izin dari gurumu sudah lewat waktunya. Minta gurumu mengizinkan sekali lagi, lalu pilih Coba lagi.", en: "Your teacher's permission has expired. Ask your teacher to allow it once more, then choose Try again." },
+  },
+  "pengerjaan.galat.recovery_authorisation_used": {
+    SD: { id: "Izin dari gurumu sudah dipakai sekali untuk asesmen ini. Supaya bisa lanjut lagi di sini, minta gurumu mengizinkan sekali lagi, lalu pilih Coba lagi.", en: "Your teacher's permission has already been used once for this assessment. To continue here again, ask your teacher to allow it once more, then choose Try again." },
+  },
+  "pengerjaan.pulih.tanya_isi": {
+    SD: { id: "Kamu masuk lagi, jadi asesmen ini dilanjutkan di layar yang baru. Jawaban yang sudah tersimpan tetap ada.", en: "You signed in again, so this assessment continues in a new session. Answers already saved are kept." },
+  },
+  "pengerjaan.pulih.sendiri": {
+    SD: { id: "Kamu melanjutkan di sini. Jawaban yang tersimpan sebelumnya ada di sini.", en: "You are continuing here. The answers saved before are here." },
+  },
+  "pengerjaan.pulih.guru": {
+    SD: { id: "Kamu melanjutkan di sini. Jangan keluar dari akunmu sampai asesmen ini selesai: kalau mau lanjut lagi, gurumu perlu mengizinkan sekali lagi.", en: "You are continuing here. Do not sign out until this assessment is finished: to continue again, your teacher would need to allow it once more." },
+  },
+  "pengerjaan.pulih.perlu_izin_isi": {
+    SD: { id: "Karena kamu masuk lagi atau berganti perangkat, Uji Penguasaan ini hanya bisa dilanjutkan kalau gurumu mengizinkannya. Permintaanmu tampil di daftar kelas gurumu. Beri tahu gurumu juga: {judul}. Setelah gurumu mengizinkan, pilih Coba lagi.", en: "Because you signed in again or changed device, this Mastery Check can only continue if your teacher allows it. Your request shows on your teacher's class list. Tell your teacher too: {judul}. Once your teacher allows it, choose Try again." },
+  },
+  "pengerjaan.waktu_habis_kirim": {
+    SD: { id: "Waktu sudah habis. Jawabanmu sedang dikirim. Biarkan halaman ini terbuka.", en: "Time is up. Your answers are being sent. Keep this page open." },
+  },
+  "pengerjaan.dilepas_henti": {
+    SD: { id: "Asesmen ini ditahan selama penghentian. Sisa waktumu: {durasi}.", en: "This assessment was held during the stop. Your time left: {durasi}." },
+  },
+  "sync.diakhiri_guru_dinilai": {
+    SD: { id: "Gurumu mengakhiri asesmen ini. Jawaban yang sudah tersimpan dinilai.", en: "Your teacher ended this assessment. The answers already saved are scored." },
+  },
+  "sync.diakhiri_guru_tidak_dihitung": {
+    SD: { id: "Gurumu mengakhiri asesmen ini. Asesmen ini tidak dihitung dan tidak memakai kesempatanmu. Jawaban yang sudah tersimpan tetap ada.", en: "Your teacher ended this assessment. It is not counted and does not use one of your attempts. The answers already saved are kept." },
+  },
+  "sync.waktu_ditambah": {
+    SD: { id: "Waktumu ditambah {n} menit.", en: "You were given {n} more minutes." },
+  },
+  "sync.offline": {
+    SD: { id: "Kamu sedang luring. Jawabanmu disimpan dan dikirim saat tersambung lagi.", en: "You are offline. Your answers are saved and sent once you are back on." },
+  },
+  "sync.belum_terkirim": {
+    SD: { id: "Belum tersambung. Jawabanmu tetap tersimpan di perangkat ini; coba lagi saat tersambung.", en: "Not connected yet. Your answers stay saved on this device; try again once you are connected." },
+  },
+  "sync.diakhiri_sekolah": {
+    SD: { id: "Asesmen ini sudah ditutup dan tidak dinilai. Jawaban yang sudah tersimpan tetap ada. Kalau ada pertanyaan, tanyakan kepada gurumu.", en: "This assessment has been closed and is not scored. The answers already saved are kept. If you have a question, ask your teacher." },
+  },
+  "hasil.baca_lagi_arti": {
+    SD: { id: "Bagian ini sebaiknya dibaca lagi. Ini saran, bukan nilai atas penguasaanmu di bagian ini.", en: "These parts are suggested for reading again. This is advice, not a judgement of your mastery of them." },
+  },
+  "hasil.ulang_boleh": {
+    SD: { id: "Uji Penguasaan ini belum bisa dikerjakan lagi. Tanyakan kepada gurumu apakah kesempatan tambahan bisa diajukan.", en: "This Mastery Check can't be taken again yet. Ask your teacher whether an extra attempt can be requested." },
+  },
+  "hasil.answer_yours": {
+    SD: { id: "Jawabanmu", en: "Your answer" },
+  },
+  "hasil.diakhiri_guru": {
+    SD: { id: "{instrumen} ini diakhiri oleh gurumu pada {waktu}. Jawaban yang sudah tersimpan dinilai.", en: "Your teacher ended this {instrumen} on {waktu}. The answers already saved were scored." },
+  },
+  "hasil.tidak_dihitung_arti": {
+    SD: { id: "Kesempatan ini tidak dihitung sebagai hasil. Tanyakan langkah berikutnya kepada gurumu.", en: "This attempt isn't counted as a result. Ask your teacher what comes next." },
+  },
+  "hasil.target.belum_gerbang": {
+    SD: { id: "Persentase penguasaan bab ini sudah memenuhi target, tetapi ada soal penting yang belum dijawab dengan tepat. Karena itu Uji Penguasaan ini belum lulus. Tanyakan kepada gurumu langkah berikutnya.", en: "Your mastery percentage for this chapter meets the target, but an important question was not answered correctly. So this Mastery Check is not passed yet. Ask your teacher about the next step." },
+  },
+  "hasilbelajar.cakupan": {
+    SD: { id: "Semua bab yang sudah kamu kerjakan, sampai {waktu}. Hanya hasilmu sendiri.", en: "Every chapter you have worked on, up to {waktu}. Your own results only." },
+  },
+  "hasilbelajar.kosong": {
+    SD: { id: "Belum ada bab yang kamu kerjakan. Mulai dari Belajar.", en: "You have not worked on a chapter yet. Start from Learning." },
+  },
+  "hasilbelajar.buka_arti": {
+    SD: { id: "Semua bab yang sudah kamu kerjakan dalam satu halaman, dengan bagian yang perlu dipelajari lagi.", en: "Every chapter you have worked on, on one page, with the parts to study again." },
+  },
+  "hasilbelajar.ditarik": {
+    SD: { id: "Gurumu menarik tugas ini. Hasilmu tetap tersimpan di sini.", en: "Your teacher withdrew this assignment. Your result stays here." },
+  },
+  "umpanbalik.murid.ajakan": {
+    SD: { id: "Kelasmu sedang dimintai pendapat tentang cara mengajar gurunya.", en: "Your class is being asked about its teaching." },
+  },
+  "umpanbalik.murid.sudah": {
+    SD: { id: "Sudah kamu kirim.", en: "You have sent yours." },
+  },
+  "umpanbalik.kirim.sudah": {
+    SD: { id: "Jawabanmu untuk kelas ini sudah tercatat sebelumnya.", en: "Your answers for this class were already recorded." },
+  },
+  "umpanbalik.kirim.bukan_milik": {
+    SD: { id: "Tidak ada umpan balik yang bisa kamu isi di sini.", en: "There is no feedback here for you to give." },
+  },
+  "umpanbalik.selesai.arti": {
+    SD: { id: "Jawabanmu digabung dengan jawaban teman sekelasmu menjadi satu ringkasan.", en: "Your answers join your classmates' into a single summary." },
+  },
+  "tur.sd.7.isi": {
+    SD: { id: "Tur ini bisa dibuka lagi dari sini. Kalau masih bingung, tanyakan kepada gurumu.", en: "You can open this tour again from here. If you're still unsure, ask your teacher." },
+  },
+  "tur.tip.lagi": {
+    SD: { id: "Tur muncul lagi waktu kamu masuk berikutnya. Kamu juga bisa membukanya dari Bantuan kapan saja.", en: "The tour will appear again next time you sign in. You can also open it from Help any time." },
+  },
+  "posttest.intro": {
+    SD: { id: "Kerjakan pelan-pelan. Soal boleh ditandai dan dikerjakan lagi nanti.", en: "Take your time. You can flag a question and come back to it later." },
+    UNIVERSITAS: { id: "Kerjakan dengan tenang. Anda dapat menandai soal dan kembali lagi.", en: "Work through it calmly. You can flag a question and return to it." },
+  },
+};
+
 /** Words that must never appear on a learner-facing surface (doc 12 "complexity leaking"). */
 export const INTERNAL_WORDS = [
   "PINTAR 4.0", "FROZEN", "SUPERSEDED", "VALIDATION_FAILED", "IN_REVIEW", "INGESTED", "STRUCTURED",
@@ -8841,8 +8997,8 @@ export function isStaffOnly(event: HleEvent): boolean {
 export const LOCALES: readonly Locale[] = ["id", "en"] as const;
 export const STAGES: readonly Stage[] = ["SD", "SMP", "SMA", "UNIVERSITAS"] as const;
 
-export function renderAll(): Array<{ event: HleEvent; persona: Persona; locale: Locale; text: string }> {
-  const out: Array<{ event: HleEvent; persona: Persona; locale: Locale; text: string }> = [];
+export function renderAll(): Array<{ event: HleEvent; persona: Persona; locale: Locale; text: string; stage?: Stage }> {
+  const out: Array<{ event: HleEvent; persona: Persona; locale: Locale; text: string; stage?: Stage }> = [];
   for (const event of Object.keys(table) as HleEvent[]) {
     const personas: Persona[] = isStaffOnly(event)
       ? ["educator", "staff"]
@@ -8855,7 +9011,7 @@ export function renderAll(): Array<{ event: HleEvent; persona: Persona; locale: 
         if (persona === "learner" && stageTable[event]) {
           for (const stage of STAGES) {
             if (stageTable[event]?.[stage]) {
-              out.push({ event, persona, locale, text: t(event, persona, { locale, stage }) });
+              out.push({ event, persona, locale, text: t(event, persona, { locale, stage }), stage });
             }
           }
         }

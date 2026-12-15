@@ -9558,6 +9558,16 @@
       "id": "K1-T03",
       "runner": "static",
       "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes the reader tahapPembelajar against a stand-in for the client and reads its output and the reads it made: own open memberships, nodes by id, one institution's Tingkat of the learner's current period by id, name and kind, its name; null on every failure, empty read, second period or second institution; eight source plants each turn the table red"
+    },
+    {
+      "id": "K1-G01",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-kata.test.ts reads src/lib/hle.ts and every .ts and .tsx file under src/ and reads its output: no stage row sits on an official, sign-in, recovery, printed or mailed key, looked up by prefix and by every file that writes the key; fifteen plants, one per class, are each caught"
+    },
+    {
+      "id": "K1-G02",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-kata.test.ts executes the lookup t() for every key of the stage table in both languages and every persona and reads its output: only the learner persona is given a stage row, the SD texts say no Anda and differ from the base, and the English of Daisy's rows is the neutral English"
     }
   ]
 }
