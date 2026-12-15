@@ -6,7 +6,7 @@
 
 | | Where | State |
 |---|---|---|
-| **main** | `5576e3e6` (F1, PR #84, with the register row PR-28, PR #83; before them W1, PR #82, `1c3d6829`; P1, PR #81, `8598a1e5`; E7b, PR #79, `407c5eed`) | main ci on `1c3d6829`: success, 19/19 (plan of record, 14 Dec 19:34Z); on `5576e3e6` TO VERIFY: Bob. Code, migrations, CI and skills: always read main |
+| **main** | `5576e3e6` (F1, PR #84, with the register row PR-28, PR #83; before them W1, PR #82, `1c3d6829`; P1, PR #81, `8598a1e5`; E7b, PR #79, `407c5eed`) | main ci on `1c3d6829`: success, 19/19 (plan of record, 14 Dec 19:34Z); on `5576e3e6`: success, 19/19 (run 49417829408, read by Bob 15 Dec 00:15Z). Code, migrations, CI and skills: always read main |
 | **staging** | `pintar-staging`, migration **337**, latest `20270202100000` | Every unit to P1 is closed on staging (W1 has no migration). Synthetic data only |
 | **production** | `pintar-prod`, migration **111** | **Untouched** (last stated in the plan of record, 8 Dec; TO VERIFY: Bob). Every promotion needs the owner's separate authorisation; gate PR-22 is open |
 
