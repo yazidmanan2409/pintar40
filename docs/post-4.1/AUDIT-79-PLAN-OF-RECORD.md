@@ -4504,3 +4504,12 @@ Exact resumption point (after the owner's session on preparation):
 - Journey lines that can change under K1: only journey.mjs:3969 (pattern must then accept «guru Anda|gurumu») and the comment at 2571; Bob's other listed lines are not SD keys.
 - experience.test.ts:2455 (UX1-S0-SAPAAN-01) fails on «kamu» by design; candidate restatement is with Sharon. renderAll() sweeps: 0 banned-word hits over the 58 SD texts.
 - Open for Second Eye at resume: cohort or class as the Tingkat (decides whether the journey exercises K1 at all).
+
+### 15 Dec ~20:53Z · resumed (owner)
+Owner's expectations, in short: think before acting (what else changes, what depends on it, have we seen this before, can a cheap check prevent an expensive one); one coordinated team; deliver findings as soon as they exist, make unresolved dependencies known at once; prevention over cure; lessons shown in behaviour, not documents; no new process layers; Bob accountable for coordination, every specialist for the implications of their own change.
+
+State verified before acting: PR #86 head 829668c9, up to date with main f0831aa1, mergeable clean; no .github/.claude/CLAUDE.md/harness diff; no [skip ci]. The branch's journeys workflow is main's and checks the harness out from the dispatch ref.
+- H1: journeys 49644690093 dispatched from ar79/h1-layout (harness and app both 829668c9). In parallel: Z-UX after-walk on 829668c9; Sharon prepares FINAL on «H1-r1 @ 829668c9». No local S2 (ci suite counts).
+- K1, design question resolved before any expensive run: Second Eye answers cohort or class as the Tingkat to Daisy and Bob now; the candidate carries journey.mjs:3969 and the experience.test.ts:2455 restatement (Sharon rules it now) before S2 if the answer is class.
+- M1: Daisy prepares the dependency inventory against main now.
+- KB gates PR: Pete opens it only after #86 merges (merging first would put #86 behind main and force its runs again).
