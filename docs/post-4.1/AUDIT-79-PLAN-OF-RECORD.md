@@ -4317,3 +4317,8 @@ Their consequences:
   - **Open, not code:**
     - L-04 placement: Daisy's screen point 4 already says the sentence sits inside its group.
     - L-41 border: 3.52:1 on white, 3.37:1 on the off-white page. Both pass 3:1, so it stays as is unless Sharon or Daisy set a higher bar.
+- **03:41Z: L-04 needs a layout change.** Daisy ruled that «Target bab ini» goes inside the «Murid» group, under its heading, tied to it as its description. Placement only; no word changes.
+  - The change is in src/app/mengajar/[kelas]/ulang/page.tsx, so a6456190 is not the frozen sha.
+  - S2 restarts on the head that carries the change, and the PR opens on that head.
+  - Second Eye already has this instruction (03:28Z).
+  - This is within H1-r1, so there is no new revision.
