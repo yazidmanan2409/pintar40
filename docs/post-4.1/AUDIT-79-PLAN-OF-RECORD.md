@@ -4214,3 +4214,20 @@ Their consequences:
   - the two rows that depend on it («Kelas 5 — 2026/27» readable; a no-break space read as a space).
 - **H1-r1:** eca5c809 only adds H1 words (alat/arh1-harapan.json, five keys). It joins H1-r1's spec for the c6/c7 strings and changes nothing in K1.
 - **M1-r1:** unchanged (Daisy's ARM1-KATA 381bcd66).
+
+**15 Dec 01:43Z: K1 and H1 status (Second Eye).**
+
+**K1-r4 code head: ar79/k1-stage e1ebc8a8.**
+- Sharon's C4 is in. The institution's name and every Tingkat name must be ASCII only, and the look-alike cases give «Anda».
+- The matching row follows Daisy's 37ec15aa.
+- Static gate: 718 passed, 8 failed (the known 8), 0 contract problems.
+
+**The r5 question narrows.** The year suffix is stripped before the check, so «Kelas 5 — 2026/27» already reads as Kelas 5. The em dash does not block the pilot. Sharon's open ruling therefore reduces to:
+- the no-break space;
+- dashes outside the year suffix.
+
+**H1-r1 code head: ar79/h1-layout 4354b36d** (main f0831aa1 merged).
+- Done: c0, c1 with K-3, c2, c8 and L-50.
+- Waiting on Daisy's words for L-87, L-04 and L-51 (see eca5c809, five H1 keys).
+- Waiting on Z-UX for L-52, «Keluar» at 1280 and L-06.
+- No PR yet.
