@@ -57,6 +57,17 @@
 9. **Before building a surface:** `npm run preflight:rpc -- --db-url=… --rpc=<name>` checks the actor → RPC → argument → governed source chain against `client_rpc_registry`.
 10. **Journeys:** the crawler is `audit/crawl.mjs` (with its siblings in `audit/`). CI runs it in `audit-journeys.yml`, dispatched with the candidate's full 40-character sha; never a branch name.
 11. **Remote:** push, then read ci and journeys on the exact sha from the API. Quote the `conclusion` and the time you read it.
+    - **OBSERVATION (outgoing Second Eye session, 7 Dec; AR-D, PR #53):** opening a PR starts `ci` by itself (`pull_request`), so do not also dispatch it; `audit-journeys.yml` is `workflow_dispatch` only, with the required input `ref` (the exact 40-character sha) and `plant` (`none` for acceptance). A run on an earlier sha does not count: when a fix changes the head, even a test-file-only one, the acceptance reads the runs on the new head (PR #53: `ee51e051` journeys were green, and the frozen head `bd91d359` was read from its own `ci` and journeys runs).
+    - **The `gh api` trap:** `gh api -f k=v` with no `-X GET` turns a list call into a POST (a 422 «base wasn't supplied» on a PR list). Use `gh api -X GET path -f k=v`. GraphQL and the `gh pr` family are refused in the cloud sessions; REST only.
+    - **A push to an `ar79/*` branch can be refused by the session's permission classifier** until the owner allows it. Say so, keep the commit local and unchanged, and ask; do not look for another route (7 Dec: the owner allowed `bd91d359`).
+
+## 2a · What changed since 7 Dec (TO VERIFY: Second Eye)
+
+- **`npm run preflight`** (`scripts/dev/preflight.sh`, PR #54) is the local mirror of CI. **Push only after it passes, quoting its last line with the head** (standard practice, owner 7 Dec). Its database half also runs in CI.
+- **Acceptance walks carry guards:** a walk prints STALE when the remote head moves and exits 4 on VOID or STALE, so an out-of-date commit is never mistaken for acceptance.
+- **`audit-journeys.yml` audits the version given as input;** confirm `RELEASE_SHA` in its log before citing it.
+- **A job is re-run once, and only if it died before any test body ran;** diagnose a repeated failure first (J · Lessons 6, 18). The CI proof-reuse gate was repaired in #80 (14 Dec).
+- **The 1 Dec test-drive corrections above** have not been confirmed applied (see DEV-SETUP and GAPS).
 
 ## 3 · Known infrastructure faults and their handling (gap 5)
 

@@ -9409,7 +9409,7 @@ export const experienceTests: SelfTest[] = [
         const baris = (x: string, nama: string) => {
           const i = x.indexOf(`<strong class="pin-str-nama">${nama}</strong>`);
           const a = i < 0 ? -1 : x.lastIndexOf('<div class="pin-str-baris', i);
-          const b = i < 0 ? -1 : x.indexOf('<div aria-live="polite">', i);
+          const b = i < 0 ? -1 : x.indexOf('<div>', i);
           return a >= 0 && b > a ? x.slice(a, b) : "";
         };
         const formDengan = (x: string, nama: string, id: string) => {

@@ -33,7 +33,6 @@ type Temuan = { berkas: string; baris: number; jenis: "t-tanpa-locale" | "bawaan
  */
 export const MASIH_ADA: Record<string, { jumlah: number; pemilik: string }> = {
   "src/app/studio/_lib.ts": { jumlah: 1, pemilik: "S1 (the unused reader s at line 20 and the date helpers that default to id)" },
-  "src/app/layout.tsx": { jumlah: 2, pemilik: "the shell (app.name, drawn in the document language)" },
   "src/components/pelajaran/Halaman.tsx": { jumlah: 1, pemilik: "the lesson page (pelajaran.visual.pecahan)" },
   "src/app/evaluasi/page.tsx": { jumlah: 1, pemilik: "S4 (the whole page is Indonesian)" },
   "src/app/konfigurasi/page.tsx": { jumlah: 2, pemilik: "S2a (the reader s, 182 uses, and the transfers language L-135, L-136, L-140)" },

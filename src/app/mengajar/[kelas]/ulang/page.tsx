@@ -77,9 +77,6 @@ export default async function UlangKelas({
           <h1 className="pin-h1">{s("mengajar.ulang.judul")}</h1>
           {/* Daisy (821d3853): on a closed chapter the closed sentence replaces the invitation and the target */}
           {bahan.tertutup ? null : <p className="pin-intro">{s("mengajar.ulang.arti")}</p>}
-          {!bahan.tertutup && bahan.batas !== null ? (
-            <p className="pin-meta">{s("mengajar.murid1.target")} {format.percent(bahan.batas, locale)}</p>
-          ) : null}
         </div>
 
         {sp.ulang === "ok" ? (
@@ -103,8 +100,12 @@ export default async function UlangKelas({
           <input type="hidden" name="penugasan" value={bahan.penugasan} />
           <input type="hidden" name="tugas" value={bahan.tugas} />
 
-          <fieldset className="pin-ulang-murid">
+          {/* Daisy (H1-r1, L-04): the target is the yardstick for the learners listed, so the sentence sits inside this group, under its heading, and describes it */}
+          <fieldset className="pin-ulang-murid" aria-describedby={bahan.batas !== null ? "ulang-target" : undefined}>
             <legend>{s("mengajar.ulang.murid")}</legend>
+            {bahan.batas !== null ? (
+              <p className="pin-hint pin-ulang-target" id="ulang-target">{isi(s("mengajar.ulang.target_bab"), { n: format.percent(bahan.batas, locale) })}</p>
+            ) : null}
             {bahan.murid.length === 0 ? (
               <Kosong jenis="belum" kalimat={s("mengajar.ulang.murid_kosong")} />
             ) : (

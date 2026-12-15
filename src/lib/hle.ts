@@ -1478,6 +1478,7 @@ export type HleEvent =
   | "pretest.title"
   | "pretest.intro"
   | "pretest.progress"
+  | "pretest.posisi"
   | "pretest.next"
   | "pretest.back"
   | "pretest.finish"
@@ -1494,6 +1495,9 @@ export type HleEvent =
   | "map.to_lesson"
   | "lesson.title"
   | "lesson.page_of"
+  | "pelajaran.posisi"
+  | "pelajaran.posisi_halaman"
+  | "pelajaran.posisi_pelajaran"
   | "koleksi.berikutnya" | "koleksi.ubah"
   | "lesson.prev"
   | "lesson.next"
@@ -1600,6 +1604,7 @@ export type HleEvent =
   | "siklus.ambang"
   | "siklus.ambang_belum"
   | "mengajar.murid1.target" | "mengajar.murid1.di_bawah_target"
+  | "mengajar.ulang.target_bab"
   | "hasil.target.tercapai" | "hasil.target.tercapai_arti" | "hasil.target.belum" | "hasil.target.belum_arti" | "hasil.target.ulang"
   | "siklus.target.lanjut_belum" | "siklus.target.lihat_ulang"
   // AR-C (ARC-KATA §1): one verdict word per bersertifikasi, the chapter card and Hasil Belajar alike
@@ -6130,6 +6135,8 @@ const table: Table = {
     en: "This is not an exam. Your answers are used to build a reading map that fits you.",
   },
   "pretest.progress": { default: "Soal", en: "Question" },
+  // H1 · L-87 (Daisy, arh1-harapan): the position said in words for a reader who does not see the dots; position only
+  "pretest.posisi": { default: "Soal {i} dari {n}", en: "Question {i} of {n}" },
   "pretest.next": { default: "Berikutnya", en: "Next" },
   "pretest.back": { default: "Kembali", en: "Back" },
   "pretest.finish": { default: "Selesaikan pemetaan", en: "Finish the mapping" },
@@ -6153,6 +6160,10 @@ const table: Table = {
 
   "lesson.title": { default: "Pelajaran", en: "Lesson" },
   "lesson.page_of": { default: "Halaman", en: "Page" },
+  // H1 · L-51 (Daisy, arh1-harapan): ONE line for where the reader is in a lesson; the reduced forms say no number that means nothing
+  "pelajaran.posisi": { default: "Pelajaran {i} dari {n}, halaman {p} dari {q}", en: "Lesson {i} of {n}, page {p} of {q}" },
+  "pelajaran.posisi_halaman": { default: "Halaman {p} dari {q}", en: "Page {p} of {q}" },
+  "pelajaran.posisi_pelajaran": { default: "Pelajaran {i} dari {n}", en: "Lesson {i} of {n}" },
   // L4 (CR-88): a staff list's pages, in words the copy table already has (pretest.back, pretest.next)
   "koleksi.berikutnya": { default: "Berikutnya", en: "Next" },
   // L4 (CR-88): the explicit edit of a row, as Akun saya says it (akun.perangkat.ubah)
@@ -6288,6 +6299,8 @@ const table: Table = {
   "siklus.ambang": { default: "Target untuk bab ini:", en: "The target for this chapter:" },
   "siklus.ambang_belum": { default: "Batas ketuntasan belum ditetapkan.", en: "No pass mark has been set." },
   "mengajar.murid1.target": { default: "target", en: "target" },
+  // H1 · L-04 (Daisy, arh1-harapan): a sentence that states the target, not a lone lowercase word and a figure
+  "mengajar.ulang.target_bab": { default: "Target bab ini: {n}.", en: "This chapter's target: {n}." },
   "mengajar.murid1.dihitung_ulang_alasan": { default: "Alasan yang dicatat: {alasan}", en: "Reason recorded: {alasan}" },
   // D14 (owner, 9 Nov): the learner is told, neutrally, that reports may read a recalculated figure; their own result does not change.
   // C1w (C1-B1, O41-21): no line here speaks for the certificate any more, which a governed correction may put under review

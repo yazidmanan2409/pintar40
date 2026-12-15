@@ -1,56 +1,97 @@
 # HANDOVER · the current state of PINTAR
 
-**As of 1 Dec 2026, 21:10Z (Bob).** Refreshed at each daily or milestone consolidation onto main. **If this date is old, read the plan of record's latest entries on the working branch** (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`). They are work in progress until the next consolidation.
+**As of 14 Dec 2026, night, main `5576e3e6` (updated by Pete from the plan of record and the merge reports, 14 Dec 23:25Z; TO VERIFY: Bob, before it is declared current).** Earlier text: 7 Dec 11:50Z (Bob). Refreshed at every completed milestone; that is a closure condition (ACTIVE-GOVERNANCE §2 and §4, owner 7 Dec). **If this date is old, read the latest entries of the plan of record** (`docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`) on the working branch `claude/bob-41-master-plan`. Until the next consolidation, they are work in progress.
 
 ## 1 · Versions
 
 | | Where | State |
 |---|---|---|
-| **main** | `8d4a0bfa` (PR #48, the scanner correction; PR #45, Daisy's H pages, at `fe52bee1`) | ci green. Code, migrations, CI and skills: always read main |
-| **staging** | `pintar-staging`, migration 318 (`20270128150000`) | AR-B closed on staging. Synthetic data only |
-| **production** | `pintar-prod`, migration **111** | **Untouched.** Every promotion needs the owner's separate authorisation, and gate PR-22 is open |
+| **main** | `5576e3e6` (F1, PR #84, with the register row PR-28, PR #83; before them W1, PR #82, `1c3d6829`; P1, PR #81, `8598a1e5`; E7b, PR #79, `407c5eed`) | main ci on `1c3d6829`: success, 19/19 (plan of record, 14 Dec 19:34Z); on `5576e3e6`: success, 19/19 (run 49417829408, read by Bob 15 Dec 00:15Z). Code, migrations, CI and skills: always read main |
+| **staging** | `pintar-staging`, migration **337**, latest `20270202100000` | Every unit to P1 is closed on staging (W1 has no migration). Synthetic data only |
+| **production** | `pintar-prod`, migration **111** | **Untouched** (last stated in the plan of record, 8 Dec; TO VERIFY: Bob). Every promotion needs the owner's separate authorisation; gate PR-22 is open |
 
 ## 2 · Active work
 
-- **AR-C, «the result in force and the retake»** (Audit 79 Part I), on branch `ar79/ar-c` (`6dc6e8f2`, code head `79eaad1e`):
-  - **rows 0 to 6 are met on code.** Row 5 (C-5 plus L-59) is green on the builder's local full run r21; it waits on Daisy's capture PASS and on Sharon's ruling on the proof for /peta;
-  - **row 5b, C-R5-1 (Sharon, Medium), is required before the freeze.** For a set-aside sitting in force, the learner's own result page shows the verdict «Belum lulus» and «Baca lagi», while their list says «Tidak dapat dihitung». The learner's result reads don't consult the set-aside helper. The non-official channel is in scope too («Tidak ada hasil resmi»). It is a small migration, red first, with Daisy's words. Certificates are unaffected, and nothing is disclosed to others;
-  - row 7 follows rows 5 and 5b;
-  - migrations 319 and 320 have passed Sharon's review and are queued for staging, by exact sha in the plan of record;
-  - the build record: `ARC-BUILD.md` on the branch.
-- **Next:** the pre-settle checklist, then «settled», then the independent walk on the frozen sha, then merge and staging under ACTIVE-GOVERNANCE §2.
-- **After AR-C:** AR-D to AR-H (`AUDIT-79-AR79-PLAN.md`).
+- **Audit 79 Part I, AR-E: complete, 17 of 17 units** (E7b closed 14 Dec 05:28Z). Closed since 7 Dec, in order:
+  - **AR-D2** (the /pimpinan grid integrity, owner option A): merged 7 Dec, main `18e238b9`, closed on staging 7 Dec 18:02Z.
+  - **AR-D3** (the chapter figure across tests, a preventive guard): merged 8 Dec, PR #61, main `5d0e2fb1`, staging 326.
+  - **KC1** (key-correction rule): merged 8 Dec, PR #63, main `ec4b494a`, staging 327. KC2 was withdrawn as a walk gap, not a defect.
+  - **AR-E, E1 to E7b**: E1 (#65), T1 (#66, test-world collision), E2a (#67, content check; E2b closed as a check), E3a (#64), E3b (#68, test-only), E4a (#69, Pustaka and the owner page), E4b1+E4b4, E4b2, E4b3, E4c (#71), E4d (#74), E5, E6 (test-only), E7 (#77, key reports), E7b (#79, the head-of-department reporting screen).
+  - **#80**, the CI proof-reuse gate repair (14 Dec): the historical lookup is skipped for PRs to main; an unreadable job list is never proof.
+- **AR-F/G/H as restructured: approved by the owner on 14 Dec (decisions 1 to 8 as corrected; 9 to 11 stay deferred), merging strictly in this order:** P1 → W1 → F1 → H1 → K1 → M1 → S1 → S2a → S2b → S3a → S3b → S4. No unit opens before Sharon's review for that unit; Sharon's verification-method review gates every unit. Production remains the owner's.
+  - **P1: merged** (#81, main `8598a1e5`, 14 Dec 13:21Z). A least-privilege correction to the read policies on the tables that hold presented questions and learners' answers: migration `20270202100000`, no grant, function or registry change. Staging AFTER matched (337).
+  - **W1: merged** (#82, main `1c3d6829`): every user-facing sentence is filled by one helper, its gaps named and its values as text, with static rules and a lookup check. Main ci 19/19 on `1c3d6829`; Sharon's closure line was pending at 19:34Z.
+  - **F1: merged** (#84). The randomisation proofs (test-only, eight ids) and the shared form-error foundation. **PR #83** (merged) adds the readiness-register row PR-28 (docs only).
+  - **Still ahead (H1 is next):** H1 (shared layout and pin-pill classes), K1 («kamu» register), M1 (sign-in and recovery), S1 (Studio), S2a (Konfigurasi), S2b (Pendataan, Pimpinan, Dekan), S3a (Mengajar), S3b (learner and certificate pages), S4 (everything left, route by route).
+- **Still open for the owner:** decisions 9 to 11 of the F/G/H plan; the narrower head-of-department read (scope and placement); the Paper contract (approved in principle, no implementation); Revision 3.4 (a proposal).
+- **Awaiting the owner's merge:** PR #57, the one-line CLAUDE.md clarification (open at last record; TO VERIFY: Bob).
+- **Then:** Audit 79 Part II; rationalisation (see [I-roadmap](I-roadmap.md)); then 4.5.
+- **Pace:** normal pace resumed 14 Dec 21:25Z (owner), after an economical night; the day-close rule (save sessions, do not renew) applies when the owner calls it.
 
-## 3 · Knowledge base and continuity (owner decisions KB-A to KB-G, 1 Dec)
+## 3 · The team and how work moves
 
-- **On main:** step 1a (PR #41), the consolidations (PRs #42, #43, #47), the domain pages A to J, Sharon's public review records (PR #46), Daisy's binding experience records (PR #45), and the narrowly scoped scanner correction (PR #48, KB-E ii).
-- **Gap 2, test-driven setup:** every runbook step has now been run locally by the audit builder (preflight RUN GREEN; the journeys GREEN, with two local fixes recorded in DEV-SETUP §9a on `claude/audit-79-world`). What remains is the F §2 amendment and a re-run from zero.
-- **Recorded in ACTIVE-GOVERNANCE (§5 and §6):** the owner's guidance principle and two research items kept for later, from Pete's assessment.
-- A restricted private repository is approved. It needs the owner to create it; Sharon maintains it.
-- Sol's two independent assessments come once the knowledge base is complete.
+- **Roles and current sessions:** `docs/coordination/handover/` has one pack per role (Bob, Second Eye, Sharon, Daisy, Z-UX, Pete), a README with the standing constraints and messaging mechanics, and RECONCILIATION.md.
+- **Sessions** are renewed from the packs at a completed batch, or saved and continued at a day close (owner, 8 Dec). A new session passes the three-point continuity check:
+  1. its sources;
+  2. its exact task and commit;
+  3. its acceptance conditions and prohibited actions.
+  The outgoing session first reconciles its knowledge into the permanent records (mandatory, owner 7 Dec).
+- **Each batch, in order:**
+  1. the pre-settle checklist;
+  2. Z-UX's independent walk on the exact remote head;
+  3. Daisy;
+  4. Sharon MET;
+  5. «settled»;
+  6. the PR, with ci and journeys once;
+  7. Sharon FINAL from the API;
+  8. a merge commit at the exact sha;
+  9. staging AFTER and Sharon's verdict;
+  10. the owner informed;
+  11. ~~the knowledge base made current~~ *Paused as a closure step by the owner on 7 Dec 19:10Z; the KB is refreshed in its own pass (this one, 14 Dec).*
+- **Standing instruction (owner, 8 Dec):** Bob leads and assigns. Any team member may open pull requests for assigned 4.1 work; **only Bob merges**. Protected files, security safeguards and production restrictions are unchanged. Reserved to the owner: production releases, spending, material scope changes.
+- **Pushing:** a full local `npm run preflight` first; the last line quoted with the head (standard practice since 7 Dec). The preflight's database half also runs in CI.
+- **Local evidence:** `npm run preflight` and `scripts/dev/siap.sh`. siap.sh pulls images by the lock's digest and verifies them against the lock (C2/C3).
+  - Local database results from a run whose log shows «digests ok» may be cited on the pinned stack, with the log attached.
+  - They never stand in for ci.
 
-## 4 · Waiting on the owner
+## 4 · Knowledge base and continuity
+
+- **On main:** the domain pages A to J and the reference pages.
+- **The 7 Dec consolidation (PR #56, with waves 2 to 4) brought:**
+  - governance;
+  - the plan of record and the ledger to 7 Dec;
+  - the handover packs and RECONCILIATION;
+  - Rev 3.4 PROPOSED;
+  - the roadmap direction documents;
+  - DEV-SETUP §9a.
+- **Gap 2, setup from zero:**
+  - the 7 Dec test drive reported three placements for DEV-SETUP corrections (plan of record, 7 Dec 12:32Z); whether they are applied is TO VERIFY: Second Eye;
+  - a fresh session must still run DEV-SETUP from zero, green, to close it.
+- **Still on branches**, to come through their owners:
+  - Sharon's public review records since PR #46;
+  - Daisy's current word lists and reviews (`lane-daisy`);
+  - Pete's design direction (`docs/design/ux-elevate`, proposals; standing headers added 7 Dec; in PR #56, so on main once that merges; TO VERIFY: Bob);
+  - the walk tooling and guards (`claude/audit-79-world`, through a scripts/dev PR).
+- **The restricted repository (KB-A)** is approved; the owner creates it and Sharon maintains it (still pending at last record; TO VERIFY: Bob).
+- **Sol's two assessments** come once the gaps close (KB-F).
+
+## 5 · Known faults and traps
+
+- **CI-W54322**, the Docker port already in use: infrastructure. A job gets one re-run at most, and only when it died before any test body ran.
+- **The hosting reclaims an idle sandbox** and reboots it on the next message (23 of 23 boots). siap.sh recovers. A build straight after recovery can fail once.
+- **Message latency:** a sleeping session reads a message 20–40 minutes late, sometimes after its correction. Every instruction names the exact sha it applies to.
+- **A job gets one re-run, and only after the failure has been read.** On 14 Dec the single re-run was spent on a persistent upstream error; diagnose first ([J-lessons](J-lessons.md)).
+- **Test-world collisions** between fixtures made main ci red once (8 Dec, repaired by T1): fixtures must carry distinct codes.
+- **Baseline-count tests** (the migration count in `selftest/experience.test.ts`) move with every migration. When two PRs each add one, the second to merge updates the count.
+
+## 6 · Waiting on the owner
 
 See ACTIVE-GOVERNANCE §7 and `docs/roadmap/DECISIONS-TO-TRACK.md`. In short:
 - production authorisation (PR-22);
+- decisions 9 to 11 of the F/G/H plan (deferred by the owner);
+- the placement of the narrower head-of-department read, which waits for Sharon's accepted dependency inventory (`93c5a666`) and her four additions;
+- the Paper / Post-Assessment recommendation: approved in principle with ten refinements for future roadmap reconciliation; Revision 3.3 is unchanged;
+- merging PR #57;
 - creating the restricted repository;
-- the role address for the staging teacher account;
-- R-2 retention and deletion, with counsel;
-- the open decisions inside the authoritative roadmap (see I · Roadmap).
-
-## 5 · Known infrastructure faults
-
-- **CI-W54322:** in CI, the Docker port 54322 is «address already in use». It is infrastructure, not a defect: one re-run is allowed, and only when the job died before any test body ran.
-- **A recycled cloud container voids a local run.** Run it again; never count a run that didn't finish.
-
-## 6 · The team today
-
-- **Bob:** Chief Architect; the plan, the sequence and this record.
-- **Second Eye:** builder of the AR batches.
-- **Sharon:** security; her verdicts bind.
-- **Daisy:** words and screens; her verdicts bind.
-- **The audit builder:** the independent journey walks.
-- **Pete:** catalogue, handbook and website; paused.
-- **Sol:** the owner's independent advisor.
-
-**No member's conversation is the record. The repository is.**
+- approval of Roadmap Revision 3.4, which is a proposal until then;
+- R-2 retention and deletion, with counsel.

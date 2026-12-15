@@ -128,7 +128,7 @@
 | `docs/rebuild/15-FABLE-5.1-START-HERE.md` | Orientation to the rebuild baseline (historical context) |
 | `docs/completion-4.1/STANDING-PRINCIPLE-ONE-SYSTEM.md` | In force: one system, never a collection of features |
 
-**A known gap** (INVENTORY §3, item 3): there is no single statement of the educational policy on evidence sufficiency and uncertainty. It is scattered across the D2 certificate spec, ADR-0006, ADR-0007, ADR-0009 and rebuild/06. **To be written**, as pointers rather than a rewrite.
+**That gap is closed:** the educational policy on evidence sufficiency and uncertainty is [EDUCATIONAL-EVIDENCE-POLICY.md](EDUCATIONAL-EVIDENCE-POLICY.md), as pointers rather than a rewrite. For a plain-language account of the product, read [00-WHAT-IS-PINTAR](00-WHAT-IS-PINTAR.md).
 
 ## 3 · Where PINTAR 4.0 came from
 

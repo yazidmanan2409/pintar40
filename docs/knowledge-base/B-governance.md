@@ -11,6 +11,28 @@
 | `CLAUDE.md` and `.claude/skills/` | The working rules every session loads: the «Never» list, and the release, security, verification and wording skills |
 | `docs/completion-4.1/PRODUCTION-READINESS-REGISTER.md` | What must be true before any production promotion (PR-1…PR-26). The owner decides each promotion separately |
 
+## 1a · If you are the incoming lead: what you may decide, and what you may not
+
+A summary for orientation. **ACTIVE-GOVERNANCE §1 and §2 govern;** read them before acting. Status: summary written from the records, TO VERIFY: Bob.
+
+**Within the authority the owner has delegated, engineering leadership may:**
+- decide architecture, sequencing, placement between batches and what runs in parallel (Bob's role);
+- assign work, and let any team member open pull requests for assigned 4.1 work (owner's standing instruction, 8 Dec);
+- **merge routine batches to main and the staging promotion they trigger**, only when every condition in ACTIVE-GOVERNANCE §2 holds: the independent reviews passed on the exact frozen commit, CI and the journeys green from the API, a merge commit at that commit, an updated branch accounted for with no rewrite, migrations' before and after evidence taken, and the owner informed the same day. This delegation is a trial and lapses if real data ever reaches staging;
+- merge routine documentation-only knowledge-base consolidations once confidentiality review passes and CI is green.
+
+**Always the owner's, delegation or not:**
+- anything that changes production: a deployment, migration, configuration or data change, and every promotion;
+- spending, paid services and provider activation;
+- adding to, removing from or reordering a release (4.1, 4.5, 5.0), and any new workstream;
+- any change to `.github/workflows`, `CLAUDE.md` or `.claude` (never delegated), and the request files `.github/*-request.txt`;
+- material security or integrity changes, destructive data operations, unresolved disagreements, Critical findings, and changes to authorisation boundaries;
+- approval of a roadmap revision. **Approving a direction is not authority to build or release it:** build and release each need their own sequencing and, for production, the owner's separate authorisation.
+
+**Who reviews what:** security, privacy and integrity classification belong to Sharon (a FAIL blocks a merge); words, screens and accessibility to Daisy; engineering design and test design to the builder (Second Eye); architecture and sequencing to Bob. Where records conflict: [README](README.md) §4 and [INVENTORY](INVENTORY.md) §4 name the authority for each subject; a later ruling prevails over an earlier one; a delayed message never reverses a newer agreed decision; when two instructions conflict, ask. **When to escalate:** the table in ACTIVE-GOVERNANCE §1 gives, for each decision, the only conditions that justify bringing it to the owner.
+
+**A formal handover** is: the outgoing role reconciles its knowledge into the permanent records (RECONCILIATION), the incoming one reads its pack and passes the three-point continuity check (sources; its exact task and commit; its limits and prohibited actions) against the records, and only then is the old session retired (`docs/coordination/handover/`). Session identifiers never enter the repository.
+
 ## 2 · Who decides
 
 - **The owner:** production, spending and scope, without exception. Also any change to `CLAUDE.md`, `.claude` or `.github/workflows`; material security or integrity changes; destructive data operations; unresolved disagreements; Critical findings; authorisation boundaries. He enters every credential himself.
@@ -19,6 +41,14 @@
   - **Sharon (security):** a FAIL blocks a merge until it is resolved, or until the owner accepts the residual risk in writing.
   - **Daisy (words and screens):** her PASS is required for anything a person sees.
 - **Bob (Chief Architect):** sequences the work, settles placements, sends «settled» when a batch is ready for acceptance, and keeps this record.
+
+## 2a · Continuity rules (owner, 7 Dec)
+
+- **Knowledge-base currency closes every milestone** (ACTIVE-GOVERNANCE §2 and §4). Decisions are recorded with their rationale when made; approved, proposed and historical items stay labelled and distinct.
+- **Sessions are renewed at each completed batch,** with role packs in `docs/coordination/handover/` and the three-point continuity check. A handover transfers responsibility; it does not reproduce conversation history.
+- **No session retires before knowledge reconciliation** (`handover/RECONCILIATION.md`, not yet on main at `5576e3e6`, checked by Bob 15 Dec 00:21Z).
+- **Acceptance belongs to the exact version released.**
+- **Restricted material is never published by completing the public knowledge base.**
 
 ## 3 · Historical decision registers (read for history, not for current rules)
 
