@@ -4323,3 +4323,16 @@ Their consequences:
   - Second Eye already has this instruction (03:28Z).
   - This is within H1-r1, so there is no new revision.
 - **03:46Z: H1-r1 head is f81e98c3.** It adds the L-04 placement inside the «Murid» group, tied by aria-describedby; its test H1-L04 has 6 cases, red on the old source. S2 on a6456190 was stopped before it concluded. S2 restarted on f81e98c3 at 03:41Z, and the PR opens on PASS.
+
+**15 Dec 04:20Z: H1-r1 S2 failed on f81e98c3, fixed.**
+- **Why it failed:** five existing selftests still asserted the old markup that H1 changes on purpose. They were:
+  - b5b: dots role=img;
+  - j614: «Halaman 1/2»;
+  - experience: the aria-live wrapper used as the row boundary;
+  - ux2: the title as a constant;
+  - d2r: the bare data-sertifikat line.
+- **Fix: head 1ae787aa.** Second Eye restated those five predicates to the new markup.
+- **I read the diff f81e98c3..1ae787aa.** Five selftest files changed, +11/−7. Each assertion now states the new markup. None is skipped or weakened; the experience test's row boundary is a locator, not an assertion.
+- **Static gate:** 724 passed, 8 failed (the known 8), 0 contract problems.
+- **S2** restarted on 1ae787aa at 04:15Z. It supersedes a6456190 and f81e98c3.
+- **Lesson:** a unit that changes shared markup runs the full static gate before S2, not only targeted tests. S1 includes the whole suite whenever markup that other tests read changes.
