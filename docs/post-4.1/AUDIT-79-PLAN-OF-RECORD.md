@@ -4400,3 +4400,11 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
   3. Merge only after S2 PASS, ci and journeys, and Sharon's FINAL.
   4. If A2A-L03 fails again, it is real. The plant's race is made deterministic (B starts only once A holds the lock) without loosening the assertion, and Sharon reviews it.
 - **05:30Z: Sharon on «Keluar».** 3:1 (WCAG 1.4.11) is the bar, and 3.37:1 and 3.52:1 meet it, so she attaches no condition. She also accepts Daisy's pass carried from f81e98c3 to 1ae787aa for the H1 FINAL list. L-41 and L-53 are closed.
+- **05:39Z: PR #86 open (H1-r1 @ 1ae787aa).**
+  - Gate 2: the head commit carries no [skip ci], so it is checked.
+  - The file list touches no protected path: no .github, CLAUDE.md, .claude, config.toml or request files.
+  - Bob is subscribed to the PR.
+  - ci (pull_request) run 49471715824 is in progress.
+  - Journeys were dispatched on the full sha: run 49472540014. RELEASE_SHA is to be checked in the log.
+  - The S2 rerun is in progress.
+  - Merge waits for S2 PASS, ci, journeys and Sharon's FINAL.
