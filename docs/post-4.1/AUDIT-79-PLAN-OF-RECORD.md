@@ -4010,3 +4010,7 @@ Order: AR-E's existing closure gates first.
   - **Bob checked:** docs/coordination/handover/RECONCILIATION.md is not on main at 5576e3e6.
   - **Pete asked to:** commit that second fact (B-governance.md line 49 and README.md line 108, «407c5eed; TO VERIFY: Bob» → «5576e3e6, checked by Bob») with no [skip ci], so the pull_request ci runs.
   - **Lesson:** a docs-only PR into main needs one commit without [skip ci] to get its required verdict.
+- **15 Dec 00:25Z — KB #85, new head 0b511ff5** (parent da29223a).
+  - **Delta:** Bob checked it. It is exactly 2 lines, in B-governance.md and README.md («5576e3e6, checked by Bob»). There is no [skip ci] and no trailer.
+  - **CI:** pull_request ci run 49428455954 started on it.
+  - **Next:** merge, pinned to 0b511ff5, once it is green, unless a unit is ready ahead of it.
