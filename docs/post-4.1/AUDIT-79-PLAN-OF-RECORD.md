@@ -3983,3 +3983,9 @@ Order: AR-E's existing closure gates first.
     - The module goes to Sharon before any page is wired. No K1 PR before that.
   - **H1:** Second Eye had missed Sharon's 23:58Z acceptance. Bob restated her seven conditions. H1 is the critical path and comes first.
   - **K1 map:** it now carries the SD rule (ar79/k1-records eeb8796d, §11).
+- **15 Dec 00:16Z — KB #85: merge refused by the ruleset.**
+  - The dispatched ci 49419684706 on e4128902 was green, 19/19, but the merge returned «Required status check "verdict" is expected».
+  - **Cause:** no pull_request-event run was created when #85 opened. The ruleset accepts the verdict only from such a run (compare #83, whose verdict came from pull_request run 49410348019).
+  - **No bypass.** Pete makes one genuine factual commit: HANDOVER.md line 9, «main ci on 5576e3e6 TO VERIFY: Bob» becomes «success, 19/19 (run 49417829408)». Its push fires the pull_request ci.
+  - Bob checks that the delta is that one line, then merges once the run is green.
+  - **Lesson for future docs-only PRs:** a PR needs its own pull_request run; a dispatch alone does not satisfy main's ruleset.
