@@ -4429,3 +4429,16 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
   - Running now: ci pull_request run 49478825872, and journeys re-dispatched as run 49479409273.
   - The S2 rerun on 1ae787aa so far: suite PASS 1817/0, so A2A-L03 passed; plants PASS; redcase is still running.
   - Sharon's FINAL is due on «H1-r1 @ 829668c9», with the delta file list.
+
+**15 Dec 06:42Z: Owner: «prevention is better than cure».** The weakness is incomplete change-impact analysis: when wording is replaced, its readers must be found before verification, not by failing runs.
+
+**Corrections to how I described PR #86:**
+- «Journey-script-only» describes the delta 1ae787aa..829668c9, not the PR. PR #86 changes 28 files, including application code.
+- Sharon's FINAL is her written review record, pinned to a sha. It is not a GitHub PR review. I keep the two distinct when I report.
+
+**Prevention applied to the next unit, before it has a candidate:**
+- K1 changes learner wording. The journey world's school is «SD Zayd Pintar Selalu», Kelas 1A, so under K1-r5 its learners read «kamu».
+- journey.mjs asserts learner-facing «Anda» wording in at least lines 1358, 2237, 2571–2889, 3192–3210 and 3969.
+- Daisy now produces the inventory: for each K1 key, every reader in src, selftest, audit and scripts, with its persona, and whether it changes in the journey world.
+- Second Eye fixes every changing reader inside the K1 candidate before S2. Bob checks the inventory against the K1 diff before S2 starts.
+- This is a read-only grep plus a persona judgement, done now in parallel while H1's checks run. It adds no new run.
