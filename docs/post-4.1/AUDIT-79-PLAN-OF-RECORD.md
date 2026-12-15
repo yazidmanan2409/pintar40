@@ -4310,3 +4310,10 @@ Their consequences:
 - **main:** f0831aa1, unchanged.
 - **Open PRs:** #57, #56 and #9 are outside the queue.
 - **Lesson:** two parties each waiting on the other is the same failure as crossed messages. A measure is not delivered until the builder has its result.
+- **03:28Z: H1-r1 moving again.**
+  - **Head: ar79/h1-layout a6456190.** It has a plain merge of main f0831aa1, and there was no unpushed work.
+  - **L-06 reproduces.** Z-UX measured two live regions per sentence. Second Eye fixed it: plain divs in PanelStruktur, test H1-L06, red on the old source.
+  - **S2** started at 03:22Z on a6456190. On PASS, the PR opens.
+  - **Open, not code:**
+    - L-04 placement: Daisy's screen point 4 already says the sentence sits inside its group.
+    - L-41 border: 3.52:1 on white, 3.37:1 on the off-white page. Both pass 3:1, so it stays as is unless Sharon or Daisy set a higher bar.
