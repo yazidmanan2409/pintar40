@@ -88,3 +88,32 @@ Consequences for §6: K1-0 also holds the usage-based guard script and its plant
 **Correction of my counts (§1).** My regex took lower-case keys only and missed 269 rows whose key holds an upper-case letter (`sertifikat.status.ISSUED`, `verifikasi.status.DITINJAU`…). Method now: the lines of `const table: Table = {` to its closing `};` (`hle.ts:3648-8629` on `5576e3e6`); a row starts at `^  "[A-Za-z0-9_.]+": \{`; a row is counted when an ID field (`default`, `learner`, `educator`, `staff`, `public`; never `en`/`en_*`) matches `\bAnda\b`. Result: **4336 rows; 439 rows with «Anda» (441 ID texts); 0 rows with «kamu»**, which equals Daisy's 4336 and 439. The earlier 4063 / 414 / «77 learner-area keys» are superseded; the 77 must be recounted with the same method before the before/after.
 
 **The tour (from the code).** `varianBelajar(null)` is the only call (`belajar/page.tsx:542`), so today every learner gets `netral` = `tur.nt.*`. `tur.sm.*` is `menengah`, shown only for `"menengah"`. An SD learner, once the stage is passed, is shown **`sd` = `tur.sd.*`** (`BELAJAR_SD`, 7 steps; judul/isi, `kosong` on step 1). `tur.sd.*` holds no «Anda» today; `tur.nt.*` holds 3. So the K1 harapan covers `tur.sd.*` whole; `tur.nt.*` and `tur.sm.*` are not touched by K1.
+
+## 11 · The rule, as ruled (Bob 00:07Z, with Sharon's conditions; option B)
+
+**Rule.** A learner is read as «SD» only when **every one** of their own open placements has a Tingkat whose number is 1 to 6, and they all agree. Otherwise «Anda»: any disagreement, no placement, a name with no clear number, any error. The stage comes from the school's structure only: never from age, never chosen by the learner, never from a course.
+
+**How the Tingkat is found (Sharon).** The nodes are fetched **by the ids of the learner's own open memberships** (`memberships` with `valid_to is null`, own rows), never by listing the school's nodes. A membership on a Kelas (`CLASS`) names its Tingkat through `parent_id`; that parent id is read from the node already fetched and fetched in one more `in (…)` by id. A membership directly on a Tingkat (`COHORT`) uses that node. A parent that is not a `COHORT`, or a node that cannot be read, is a placement with no number → «Anda».
+
+**The closed set of name shapes** (a pure function `tahapDariNama(nama): 1..6 | null`, case-insensitive, whitespace trimmed, one match or null):
+
+| Shape | Examples read | Number |
+|---|---|---|
+| `Kelas N`, `Tingkat N`, `Grade N`, `Class N`, `Level N` | «Kelas 5», «Tingkat 5», «grade 3» | N |
+| `N` alone | «5» | N |
+| any of the above followed by a year range: `— 2026/27`, `- TA 2026/2027`, ` 2026/2027` | «Tingkat 5 — 2026/27» | N |
+
+N is one digit `1`–`6`, no sign, no leading zero, no other digit beside it. Everything else is `null`: «Kelas 5A», «Kelas A», «Kelas V» (roman), «Kelas 10», «Kelas 07», «Kelas 0», «Kelas 7», «Kelas 5 dan 6», «5-6», an empty or missing name. Only the matched digit leaves the function; **the name is never echoed, logged or put in an error**.
+
+**The function over placements** (`tahapBelajar(namaTingkatList): "SD" | null`): `"SD"` only for a non-empty list in which every name parses to 1–6 (they may differ in number: Kelas 4 and Kelas 5 are both SD; a 6 beside a 7 is `null`). No exception ever leaves it (a `try/catch` returns `null`).
+
+**Where it is used.** One reader in `src/lib/` (it reads the placements and calls the pure function), imported by the learner pages only; the stage is passed to `t()` for the **learner persona only**. `t(key, "public", { stage })` ignores a stage for every key (Sharon: a register that varied by account on a sign-in or refusal line would be a signal about the person). No migration, no RPC, no grant: plain selects under the learner's own row security.
+
+**Tests (red first, each with a plant).**
+1. `tahapDariNama`: a table, one case per shape above and per refusal listed (about 25 rows); plant: a match that echoes a wide digit class (`\d+`) turns «Kelas 10» → 1 red; plant: returning 6 for null.
+2. `tahapBelajar`: no placement; one placement SD; two placements both SD; two placements 5 and 7; one unreadable; an error thrown by the reader; plant: «SD» on error is red.
+3. `t()`: a `public` persona with a stage gets the base text for every key with a stage row (plant: public honours stage → red).
+4. The guard of §9 (usage-based, a plant per class).
+5. The digest: every learner-persona key for a learner with no stage equals main's text.
+
+K1 code may start on a branch from main once this rule is in the map (this section). K1 merges after H1; its `hle.ts` edit stays inside the `stageTable` block. Words (§10) are Daisy's harapan; K1-1 (the pure function and its test, no visible word) does not depend on them.
