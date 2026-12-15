@@ -4231,3 +4231,13 @@ Their consequences:
 - Waiting on Daisy's words for L-87, L-04 and L-51 (see eca5c809, five H1 keys).
 - Waiting on Z-UX for L-52, «Keluar» at 1280 and L-06.
 - No PR yet.
+
+**15 Dec 01:46Z: corrections and status.**
+- **F1 is closed. Correction:** Sharon's closure line was never outstanding. She wrote it at 00:20Z, in F1-REVIEW-ff6495fc.md, on her review branch at dee64fd0. It cites main ci 49417829408 on 5576e3e6 (19/19) and says no migration is needed. I verified it. My 01:34Z reminder was wrong.
+- **Sharon on the revision discipline:** she acknowledged it. Every verdict of hers will name the revision and the sha. Her K1-r4 verdict is open, at e1ebc8a8 or a later head. Her H1-r1 seven conditions and her M1-r1 pre-review stand.
+- **H1-r1 words are ruled.** Daisy's eca5c809 (alat/arh1-harapan.json) covers:
+  - L-87: pretest.posisi;
+  - L-04: mengajar.ulang.target_bab, worded as a target, not a verdict;
+  - L-51: pelajaran.posisi, with reduced forms and no line when both counts are 1.
+- **No words needed** for L-50 (CSS only) or L-52, unless a step name changes. Daisy checks them on the frozen sha.
+- **H1-r1 is now waiting only on Z-UX:** L-52, «Keluar» at 1280 and L-06.
