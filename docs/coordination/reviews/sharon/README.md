@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-15 | K1 module db109a39: two conditions (inherited-key numeral, unreadable school Tingkat ignored), both reproduced | K1-MODULE-REVIEW-db109a39.md |
 | 2026-12-15 | M1 lupa.pin.terkunci / ditangguhkan: reachable by any caller, held and unheld IDs identical, not L-78; M1 proceeds | M1-LUPA-PIN-KEYS-ANSWER.md |
 | 2026-12-15 00:22Z | F1 closure | CLOSED: #84 merged 81eaafd8, #83 merged 5576e3e6; main ci 49417829408 on 5576e3e6 success 19/19 (23:59:42Z); the run on 81eaafd8 was cancelled by concurrency, superseded; no S8 | 5576e3e6 | [F1-REVIEW-ff6495fc.md](F1-REVIEW-ff6495fc.md) |
 | 2026-12-15 00:15Z | K1 step 0 rulings | option B (derive from the Tingkat number, fail to «Anda») accepted with 5 conditions; the guard extended to sign-in and recovery keys | 548bddfa | [K1-STEP0-RULINGS-548bddfa.md](K1-STEP0-RULINGS-548bddfa.md) |
