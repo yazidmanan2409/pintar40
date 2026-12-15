@@ -4466,3 +4466,10 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
   - Both are recorded on completion. No merge during the pause.
 - **06:48Z: Sharon requires S2 on 829668c9.** ci1b, d168 and studio3b read audit/journey.mjs, so it is «two full runs on the sha»: S2 plus ci, with the journeys in addition. Accepted. Because of the owner's pause, the S2 runs first thing after resume. H1's FINAL and merge wait until then.
 - **06:56Z: S2 on 829668c9 was VOID: nothing ran.** Second Eye started it at 06:47Z, before my pause note arrived. The local database stack was down, so the result is not a pass and not a fail. He has not restarted it, per the pause. On resume, he brings the stack up and runs S2 once on 829668c9.
+- **07:01Z: Sharon's ruling on S2 for 829668c9.** Either a local S2 after resume, or ci's «selftest contract» job concluding success on the exact head, counts as the suite run on that sha. If the ci job is green, no local S2 is needed.
+  - **Her FINAL on «H1-r1 @ 829668c9» then needs:**
+    - ci 49478825872 and journeys 49479409273 green from the API, with RELEASE_SHA;
+    - the 1ae787aa redcase line;
+    - Z-UX's after-walk, with the pill and title digests and the 320/390/1280 reachability check;
+    - Daisy carried.
+  - Sharon is saved at f2ef9602 and paused. At 07:01Z ci (the suite job) and the journeys were still running.
