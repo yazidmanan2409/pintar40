@@ -3989,3 +3989,15 @@ Order: AR-E's existing closure gates first.
   - **No bypass.** Pete makes one genuine factual commit: HANDOVER.md line 9, «main ci on 5576e3e6 TO VERIFY: Bob» becomes «success, 19/19 (run 49417829408)». Its push fires the pull_request ci.
   - Bob checks that the delta is that one line, then merges once the run is green.
   - **Lesson for future docs-only PRs:** a PR needs its own pull_request run; a dispatch alone does not satisfy main's ruleset.
+- **15 Dec 00:16Z — Sharon clears Daisy's SD safeguards, rule 3 included** (read from main's migrations).
+  - **What a learner can already read.** institutions_select and org_nodes_select (20260912004431_authorization.sql) both use is_member_of_institution, and no later migration changes either select policy. So a learner can already read the institution's Tingkat nodes and its name. No new read, function or grant.
+  - **Conditions (a)–(e):**
+    - (a) A card account with no enrollment gets «Anda».
+    - (b) Minimum reads: own open memberships by id; that institution's Tingkat-kind nodes (id, name and kind only); the institution's name. One boolean is computed on the server; nothing is rendered, echoed or logged.
+    - (c) One pure function with closed shapes and a table-driven test, with plants: «kamu» on error, the none-above-6 rule ignored, the stage word ignored.
+    - (d) Cached per request, never stored.
+    - (e) Nothing about the school's structure reaches the client.
+  - Any failed or empty read means «Anda».
+- **00:17Z — Bob lifts the K1 pause.**
+  - **Order:** H1 first. In parallel, only if H1 does not slow, K1-1 is revised to Daisy's rows (18bd219f) and Sharon's (a)–(e) and sent to Sharon.
+  - **Pages and PR:** pages are wired only after H1's learner commits merge; no K1 PR before that.
