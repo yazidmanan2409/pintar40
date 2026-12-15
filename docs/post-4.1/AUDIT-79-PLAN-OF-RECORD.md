@@ -3970,3 +3970,16 @@ Order: AR-E's existing closure gates first.
   - **Bob** accepts the safeguards. They replace the 00:06Z simpler rule.
   - **Rule 3 is referred to Sharon.** It needs the institution's other Tingkat names, which conflicts with her condition that the school's nodes are never listed. She may allow it in a bounded form (a yes/no computed server-side, with no names sent), or K1 builds rules 1, 2, 4 and 5 and rule 3 waits for A; Daisy accepts either. Sharon is also asked to confirm rule 4 needs no new read.
   - No K1 code before Sharon's ruling.
+- **15 Dec 00:15Z — Main ci 49417829408 on 5576e3e6: SUCCESS, 19/19.**
+  - Its tree contains F1 (merge 81eaafd8, plus #83). It replaces the superseded 49410322162 as F1's main evidence.
+  - Sent to Sharon for her F1 closure line.
+- **00:14Z — Second Eye pushed K1-1** on ar79/k1-stage 3a1a2b53 (from 5576e3e6).
+  - **What it is:** src/lib/tahap-belajar.ts, plus selftest/k1-tahap.test.ts K1-T01..T03 with 12 plants. Red-first was shown. 4 passed and 0 failed locally; tsc is clean.
+  - **What it is not:** no page wiring, no words, no hle.ts change, no migration and no PR.
+  - **Why it is early:** it crossed with Bob's 00:10Z note and predates Daisy's safeguards and Sharon's rule-3 ruling.
+  - **Bob's instruction:**
+    - Keep the branch and stop K1 code until Sharon rules.
+    - Then revise the module and its table test to Daisy's rows, one plant per safeguard.
+    - The module goes to Sharon before any page is wired. No K1 PR before that.
+  - **H1:** Second Eye had missed Sharon's 23:58Z acceptance. Bob restated her seven conditions. H1 is the critical path and comes first.
+  - **K1 map:** it now carries the SD rule (ar79/k1-records eeb8796d, §11).
