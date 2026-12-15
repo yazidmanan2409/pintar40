@@ -1,0 +1,100 @@
+{
+  "perjalanan": "ar-h1-ukur",
+  "nama": "AR-F/G/H H1-MEASURE on main",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "UKUR sebelum H1, bukti SYNTHETIC (sintetis)"
+  ],
+  "mulai": "2026-12-15T04:19:33.235Z",
+  "langkah": [
+    {
+      "id": "H1-L-04b",
+      "judul": "L-04b on /mengajar/b9430fec-cac5-4546-9e70-4b9aa1f67e36/ulang?penugasan=833885e6-85ec-4fcd-b1bd-992b95b6b006&murid=f762bda9-b6d9-4f8b-acc6-40b2e7b2039e",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-h1-L-04b-_mengajar_b9430fec_cac5_"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": null,
+          "kalimat": "Target bab ini: 70%.",
+          "x_kalimat": 56,
+          "x_judul_grup": 56,
+          "di_atas_judul": false,
+          "di_dalam_grup": true,
+          "grup": "fieldset",
+          "fieldset_dijelaskan_kalimat": true,
+          "gulir_datar": false,
+          "lebar_dokumen": 320
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:20:11.094Z",
+      "url": "/mengajar/b9430fec-cac5-4546-9e70-4b9aa1f67e36/ulang",
+      "ms": 2047
+    },
+    {
+      "id": "H1-L-06d-struktur",
+      "judul": "L-06d-struktur on /konfigurasi/struktur",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-h1-L-06d-struktur-_konfigurasi_struktur"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "laporan": [
+            {
+              "langkah": "halaman",
+              "url": "/konfigurasi/struktur",
+              "form_ubah": 0,
+              "form_tambah": 8,
+              "nama_simpul": []
+            },
+            {
+              "kode": "a-ubah-nama-sudah-dipakai",
+              "dilewati": "form not on the page"
+            },
+            {
+              "kode": "b-ubah-kosong",
+              "dilewati": "form not on the page"
+            },
+            {
+              "kode": "a-tambah-nama-sudah-dipakai",
+              "nama_dipakai": "Umum",
+              "simpul_live": [
+                {
+                  "peran": "alert",
+                  "teks": "Nama itu sudah dipakai. Pilih nama lain."
+                }
+              ],
+              "kalimat_ganda": []
+            },
+            {
+              "kode": "b-tambah-kosong",
+              "nama_dipakai": "",
+              "simpul_live": [
+                {
+                  "peran": "alert",
+                  "teks": "Isi nama, paling banyak 80 karakter."
+                }
+              ],
+              "kalimat_ganda": []
+            }
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T04:20:20.459Z",
+      "url": "/konfigurasi/struktur",
+      "ms": 18075
+    }
+  ],
+  "selesai": "2026-12-15T04:20:38.534Z",
+  "sampai_akhir": true
+}

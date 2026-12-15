@@ -1,0 +1,23 @@
+EVIDENCE PACKAGE · AR-F/G/H H1-MEASURE on main
+Run validity: STALE (the head of ar79/h1-layout is 1ae787aa, not the f81e98c3 asked for): ask which head to walk
+Product commit: f81e98c3905707543555ae3c77ba3c2faf90a792 (siap.sh --app READY: siap: disk ok (45.9G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 6110 from /home/user/ard2, stamped f81e98c39057); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-h1-ukur-h1bsolo-en); READY; last migration after load 20270202100000)
+Script commit: 6ccd14a9f014d11df10269cb6f0080c85f44d0ce
+Run: 2026-12-15T04:20:39.138Z to 2026-12-15T04:25:08.754Z. Chromium, EN.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/h1-layout: 1ae787aa930e042a8ac1a2e4afffbbcc5e7f5ada at the start (2026-12-15T04:20:40.539Z), 1ae787aa930e042a8ac1a2e4afffbbcc5e7f5ada at the end (2026-12-15T04:25:08.393Z); asked f81e98c3905707543555ae3c77ba3c2faf90a792: STALE
+Steps: 6 REACHED, 0 STOPPED. Assertions: 6 HIJAU, 0 MERAH (3 file(s) ar-h1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 6 PNG(s).
+Stated limit: a MEASURE: every row carries reproduksi (true/false/null); L-50 L-51 L-52 L-87 are read from j2's screen-reader run; L-139 from the saved trees; the tour is judged on the persona's first sign-in
+Files:
+  ar-h1-ukur/standar-en-1280/ar-h1.jsonl
+  ar-h1-ukur/standar-en-320/ar-h1.jsonl
+  ar-h1-ukur/standar-en-390/ar-h1.jsonl
+  ar-h1-ukur/standar-en-1280/langkah.json
+  ar-h1-ukur/standar-en-320/langkah.json
+  ar-h1-ukur/standar-en-390/langkah.json
+  ar-h1-ukur/standar-en-1280/01-h1-L-04b-_mengajar_1f05996e_70ea_.png
+  ar-h1-ukur/standar-en-1280/02-h1-L-06d-struktur-_konfigurasi_struktur.png
+  ar-h1-ukur/standar-en-320/01-h1-L-04b-_mengajar_1f05996e_70ea_.png
+  ar-h1-ukur/standar-en-320/02-h1-L-06d-struktur-_konfigurasi_struktur.png
+  ar-h1-ukur/standar-en-390/01-h1-L-04b-_mengajar_1f05996e_70ea_.png
+  ar-h1-ukur/standar-en-390/02-h1-L-06d-struktur-_konfigurasi_struktur.png
