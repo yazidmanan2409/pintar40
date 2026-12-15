@@ -4361,3 +4361,8 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
     - Z-UX's after-walk with the computed-style digest, the reachability check at 320/390/1280 and the per-route title digest;
     - Daisy's pass.
   - Head is still 1ae787aa, with S2 running.
+- **04:38Z: The gates are in the KB as working rules.**
+  - Pete's branch claude/kb-gates-15dec 076606fe changes 5 KB files, +26 lines.
+  - B-governance §2b carries the gate table and the five revision rules. F, G and HANDOVER point to it; J-lessons records the causes.
+  - I verified the wording against the 04:30Z block: it matches.
+  - Its PR goes in the gap after H1 merges. It is never an F/G/H dependency.
