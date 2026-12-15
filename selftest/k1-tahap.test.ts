@@ -127,6 +127,8 @@ export const k1TahapTests: SelfTest[] = [
         ["«smp negeri 2» in lower case", ["Kelas 5"], "smp negeri 2", null],
         ["«sd negeri 1» in lower case: no evidence", ["Kelas 5"], "sd negeri 1", null],
         ["«SD Mas Agung»: «Mas» is a name element, not a stage word", ["Kelas 5"], "SD Mas Agung", "SD"],
+        ["Sharon: «SD MA Negeri» is contrary", ["Kelas 5"], "SD MA Negeri", null],
+        ["Sharon: «SD Ma Negeri» carries no stage word", ["Kelas 5"], "SD Ma Negeri", "SD"],
         ["«SD MAS Agung»: MAS in capitals is contrary", ["Kelas 5"], "SD MAS Agung", null],
         ["«SD man» in lower case is a word, not MAN", ["Kelas 5"], "SD man Agung", "SD"],
         ["«Pagi Mi Kasih» carries no stage word and no evidence", ["Kelas 5"], "Pagi Mi Kasih", null],
