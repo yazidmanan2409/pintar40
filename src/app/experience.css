@@ -263,6 +263,13 @@
 .pin-pill.pin-neutral { background: var(--surface-2); color: var(--ink-2); }
 .pin-pill.pin-attention { background: var(--status-attention-soft); color: var(--status-attention); }
 .pin-pill.pin-blocked { background: var(--status-blocked-soft); color: var(--status-blocked); }
+/* H1 · H2: THE PILL IS DEFINED HERE, ONCE (its base, its five tones, the ✓ of success, the form that carries its own icon). Elsewhere only
+   a component's own place for it (.pin-row, .pin-ganti-banding) may name .pin-pill: layout, never the pill itself. */
+/* Badge (components/Badge): success says ✓ where the others have the dot. */
+.pin-pill.pin-ok::before { content: "✓"; width: auto; height: auto; border-radius: 0; background: none; }
+/* B1: a badge that carries its own icon (attention, «Menghentikan kelas») draws no dot as well */
+.pin-pill.pin-pill-ikon::before { display: none; }
+.pin-pill.pin-pill-ikon .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 
 /* --------------------------------------------------------------------- list */
 .pin-list { border: 1px solid var(--line); border-radius: var(--radius-2); overflow: hidden; }
@@ -3301,8 +3308,6 @@ select:not([multiple]):not([size]) {
   width: var(--icon-md); height: var(--icon-md); flex: none; margin: 0; accent-color: var(--pintar-primary);
 }
 .pin-tur-centang input { width: var(--icon-md); height: var(--icon-md); }
-/* Badge (components/Badge): success says ✓ where the others have the dot. */
-.pin-pill.pin-ok::before { content: "✓"; width: auto; height: auto; border-radius: 0; background: none; }
 /* Alert (components/Alert): the icon carries the kind beside the title; no stripe. */
 .pin-perhatian { grid-template-columns: var(--icon-md) minmax(0, 1fr); column-gap: var(--space-3); }
 .pin-perhatian > * { grid-column: 2; }
@@ -3768,9 +3773,6 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 [data-bagian-ini] > section > h2:first-child { display: none; }
 /* B1 (TableRows): a table's stripes reach the paper */
 @media print { .pin-tabel tbody tr > * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
-/* B1: a badge that carries its own icon (attention, «Menghentikan kelas») draws no dot as well */
-.pin-pill.pin-pill-ikon::before { display: none; }
-.pin-pill.pin-pill-ikon .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 /* authored content (TeksBaris, TeksBlok) is marked for the learner-surface check; the mark draws nothing */
 .pin-isi-materi { display: contents; }
 /* B1 FormLayout: two short fields share a row, the design system's pds-grid-2 (auto-fit at 220 px, never wider than

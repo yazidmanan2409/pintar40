@@ -9558,6 +9558,16 @@
       "id": "H1-K03",
       "runner": "static",
       "proves": "AR-79 H1 (K-3, L-41, L-53), selftest/h1-keluar.test.ts reads the rule .pin-sesi-keluar in src/app/experience.css and the token in src/app/globals.css and reads its output: the boundary of Keluar is --line-control at 3:1 or more on both surfaces and no later rule weakens it; three source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-PIL",
+      "runner": "static",
+      "proves": "AR-79 H1 (H2), selftest/h1-pil.test.ts reads src/app/experience.css and reads its output: the pill's base, five tones, the success mark and the icon form are each defined exactly once in one block, and every other rule naming the pill is a component's layout only; four source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-PILL-TEKS",
+      "runner": "static",
+      "proves": "AR-79 H1 (H2, text twin), selftest/h1-pil.test.ts reads every .tsx file under src/ and reads its output: every element that draws a pill carries text of its own, so a tone never stands alone; three source plants (no text, an icon alone, a map-taken class with no text) are seen"
     }
   ]
 }
