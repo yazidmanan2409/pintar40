@@ -4473,3 +4473,7 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
     - Z-UX's after-walk, with the pill and title digests and the 320/390/1280 reachability check;
     - Daisy carried.
   - Sharon is saved at f2ef9602 and paused. At 07:01Z ci (the suite job) and the journeys were still running.
+
+### 15 Dec ~07:05Z · paused, record only
+- Daisy saved and paused. K1 change-impact inventory: lane-daisy-k1-prep 0d2bdf82 (ARK1-DAMPAK.md). Restart note: lane-daisy fac3ef8d. Open K1 question carried to resume: which node the module reads as the Tingkat (cohort «Angkatan 2026» gives no journey change; class «Kelas 1A» turns the journey learners to «kamu»). Bob checks the inventory against the K1 diff before K1's S2.
+- H1 on 829668c9: ci 49478825872 still running («selftest contract» job in progress); journeys 49479409273 still running (dispatched from main, input ref 829668c9). Results to be recorded when GitHub reports them. No merge, nothing new, until the owner resumes.
