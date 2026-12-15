@@ -60,7 +60,7 @@ function buangTahunAjaran(nama: string): string {
 /**
  * The number a Tingkat name states, any size, or null: the first and only numeral after the level's own words are set aside (digits, or roman I V X up
  * to XII in capitals), with one class letter allowed beside it («Kelas 1A», «Kelas 4-B»). A stage word, two numerals, a word that is not a level word or a
- * class letter, a leading zero, a name over 60 characters, or no numeral at all reads as null: a closed set, so a school that names its levels another
+ * class letter, a leading zero, a name over 40 characters, or no numeral at all reads as null: a closed set, so a school that names its levels another
  * way reads «Anda».
  */
 export function bacaNomor(nama: string | null | undefined): number | null {
@@ -71,7 +71,7 @@ export function bacaNomor(nama: string | null | undefined): number | null {
     if (KATA_PENGANTAR.has(kecil(k))) continue;
     const d = /^(0|[1-9]\d{0,1})([A-Za-z]?)$/.exec(k);
     if (d) { angka.push(Number(d[1])); continue; }
-    if (k in ROMAWI) { angka.push(ROMAWI[k]!); continue; }
+    if (Object.hasOwn(ROMAWI, k)) { angka.push(ROMAWI[k]!); continue; }
     if (/^[A-Za-z]$/.test(k)) continue; // a class letter
     return null;
   }
@@ -96,8 +96,10 @@ export function tahapBelajar(namaPenempatan: ReadonlyArray<string | null | undef
     if (!namaPenempatan.every((n) => tahapDariNama(n) !== null)) return null; // rules 1 and 2 (a stage word reads as no number)
     if (!Array.isArray(namaTingkatSekolah) || namaTingkatSekolah.length === 0) return null;
     if (namaTingkatSekolah.some((n) => typeof n !== "string" || n.length > 40 || adaKataBukanSD(n))) return null;
-    const nomor = namaTingkatSekolah.map((n) => bacaNomor(n)).filter((n): n is number => n !== null);
-    if (!nomor.includes(6) || Math.max(...nomor) > 6) return null; // rule 3
+    const nomor = namaTingkatSekolah.map((n) => bacaNomor(n));
+    if (nomor.some((n) => n === null)) return null; // a school Tingkat that does not read as a number makes the whole school unreadable (Sharon, C2)
+    const angka = nomor as number[];
+    if (!angka.includes(6) || Math.max(...angka) > 6) return null; // rule 3
     if (typeof namaLembaga !== "string" || namaLembaga.trim() === "" || namaLembaga.length > 120 || adaKataBukanSD(namaLembaga)) return null; // rule 4
     return "SD";
   } catch {

@@ -44,6 +44,8 @@ const NAMA: Array<[string | null | undefined, number | null]> = [
   ["Kelas 5 Pagi", null], ["kelas iv", null], ["Kelas 07", null], ["Kelas 05", null], ["03", null], ["Kelas -5", 5], ["Kelas 5.0", null], ["Kelas lima", null], ["Kelas 4 V", null],
   ["Tingkat 5 — 2026/27", 5], ["", null], ["   ", null], [null, null], [undefined, null], ["Kelas" + " ".repeat(70) + "5", null], ["Kelas 5; drop table", null],
   ["Tk 4", 4], ["  Kelas   2  ", 2],
+  // inherited object names are not roman numerals (Sharon, C1)
+  ["constructor", null], ["__proto__", null], ["hasOwnProperty", null], ["toString", null], ["valueOf", null], ["Kelas constructor", null], ["Kelas 5 __proto__", null],
   // a school-year suffix is set aside first (the structure writes «Kelas 8 — TA 2026/2027»); one that is not a consecutive range is not a known suffix
   ["Kelas 4 — TA 2026/2027", 4], ["Kelas 4 TA 2026/2027", 4], ["Kelas 4 2026/2027", 4], ["4 - 2026/27", 4], ["Kelas VI — TA 2026/2027", 6], ["Kelas 8 — TA 2026/2027", null],
   ["Kelas 4 TA 2026", null], ["Kelas 4 — TA 2026/2029", null], ["Kelas 4 — TA 2026/28", null], ["Kelas 4 2026/2027 2027/2028", null], ["2026/2027", null], ["Kelas 4 — TA 2026 / 2027 x", null],
@@ -83,7 +85,7 @@ export const k1TahapTests: SelfTest[] = [
         ["a name of any length is read", "nama.length > 40", "nama.length > 6000"],
         ["a look-alike letter is folded (the Kelvin sign)", "const kecil = (s: string) => s.replace(/[A-Z]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 32));", "const kecil = (s: string) => s.toLowerCase();"],
         ["a non-breaking space splits a name", "nama.split(/[ \\t\\-–—_.,;:/()]+/)", "nama.split(/[\\s\\-–—_.,;:/()]+/)"],
-        ["lower-case roman is read", "if (k in ROMAWI) { angka.push(ROMAWI[k]!); continue; }", "if (k.toUpperCase() in ROMAWI) { angka.push(ROMAWI[k.toUpperCase()]!); continue; }"],
+        ["lower-case roman is read", "if (Object.hasOwn(ROMAWI, k)) { angka.push(ROMAWI[k]!); continue; }", "if (k.toUpperCase() in ROMAWI) { angka.push(ROMAWI[k.toUpperCase()]!); continue; }"],
       ];
       for (const [kata, dari, ke] of plants) {
         const rusak = jalan(muat(tanam(src, dari, ke)));
@@ -102,7 +104,14 @@ export const k1TahapTests: SelfTest[] = [
         ["one Kelas 5, a school of Tingkat 1 to 6", ["Kelas 5"], TINGKAT_1_6, LEMBAGA_SD, "SD"],
         ["two placements that agree", ["Kelas 4", "Tingkat 5"], TINGKAT_1_6, LEMBAGA_SD, "SD"],
         ["roman Tingkat names 1 to 6", ["Kelas IV"], ["I", "II", "III", "IV", "V", "VI"], "SD Negeri 1", "SD"],
-        ["the school also has a Tingkat with no number", ["Kelas 5"], [...TINGKAT_1_6, "Kelompok Bermain"], LEMBAGA_SD, "SD"],
+        ["the school also has a Tingkat with no number (Sharon, C2: the whole school is unreadable)", ["Kelas 5"], [...TINGKAT_1_6, "Kelompok Bermain"], LEMBAGA_SD, null],
+        ["a school Tingkat «Kelas 7 Pagi»", ["Kelas 5"], [...TINGKAT_1_6, "Kelas 7 Pagi"], LEMBAGA_SD, null],
+        ["a school Tingkat «Grade 7 Honors»", ["Kelas 5"], [...TINGKAT_1_6, "Grade 7 Honors"], LEMBAGA_SD, null],
+        ["a school Tingkat «Pra-Kelas»", ["Kelas 5"], [...TINGKAT_1_6, "Pra-Kelas"], LEMBAGA_SD, null],
+        ["a school Tingkat «constructor» (an inherited name)", ["Kelas 5"], [...TINGKAT_1_6, "constructor"], LEMBAGA_SD, null],
+        ["a school Tingkat «__proto__»", ["Kelas 5"], [...TINGKAT_1_6, "__proto__"], LEMBAGA_SD, null],
+        ["a school Tingkat «hasOwnProperty»", ["Kelas 5"], [...TINGKAT_1_6, "hasOwnProperty"], LEMBAGA_SD, null],
+        ["the school's Tingkat carry the year as the structure writes it", ["Kelas 4 — 2026/27"], TINGKAT_1_6.map((n) => `${n} — 2026/27`), LEMBAGA_SD, "SD"],
         ["one SD and one non-SD placement (safeguard: every placement)", ["Kelas 5", "Kelas 7"], TINGKAT_1_6, LEMBAGA_SD, null],
         ["one SD and one placement that does not read", ["Kelas 5", "Kelas Ceria"], TINGKAT_1_6, LEMBAGA_SD, null],
         ["a placement named with a stage word", ["Kelas 2 SMP"], TINGKAT_1_6, LEMBAGA_SD, null],
@@ -132,20 +141,20 @@ export const k1TahapTests: SelfTest[] = [
       const plants: Array<[string, string, string]> = [
         ["SD on an error", "    return \"SD\";\n  } catch {\n    return null;\n  }\n}\n\ntype Baris", "    return \"SD\";\n  } catch {\n    return \"SD\";\n  }\n}\n\ntype Baris"],
         ["some placement, not every", "namaPenempatan.every((n)", "namaPenempatan.some((n)"],
-        ["the none-above-6 rule is ignored", " || Math.max(...nomor) > 6) return null; // rule 3", ") return null; // rule 3"],
-        ["the need for a Tingkat 6 is ignored", "if (!nomor.includes(6) ||", "if ("],
+        ["the none-above-6 rule is ignored", " || Math.max(...angka) > 6) return null; // rule 3", ") return null; // rule 3"],
+        ["the need for a Tingkat 6 is ignored", "if (!angka.includes(6) ||", "if ("],
         ["the institution's stage word is ignored", " || adaKataBukanSD(namaLembaga)) return null; // rule 4", ") return null; // rule 4"],
-        ["a stage word in the school's Tingkat is ignored", "n.length > 40 || adaKataBukanSD(n)", "n.length > 40"],
         ["no placement reads SD", "if (!Array.isArray(namaPenempatan) || namaPenempatan.length === 0) return null;", "if (!Array.isArray(namaPenempatan)) return null;"],
-        ["a long Tingkat name of the school is read", "n.length > 40 || adaKataBukanSD(n)", "adaKataBukanSD(n)"],
         ["a long institution name is read", "namaLembaga.length > 120 || ", ""],
+        ["an unreadable school Tingkat is dropped before the maximum", "const nomor = namaTingkatSekolah.map((n) => bacaNomor(n));\n    if (nomor.some((n) => n === null)) return null; // a school Tingkat that does not read as a number makes the whole school unreadable (Sharon, C2)\n    const angka = nomor as number[];", "const angka = namaTingkatSekolah.map((n) => bacaNomor(n)).filter((n): n is number => n !== null);"],
+        ["inherited object names read as roman numerals", "if (Object.hasOwn(ROMAWI, k)) {", "if (k in ROMAWI) {"],
         ["madrasah forms are not stage words", "\"mts\", \"mtsn\", \"mtss\",", ""],
       ];
       for (const [kata, dari, ke] of plants) {
         const rusak = jalan(muat(tanam(src, dari, ke)));
         c.expect(rusak.length > 0, `plant not caught: ${kata}`);
       }
-      return c.verdict("«SD» only when every placement reads 1 to 6, the school has a Tingkat 6 and none above, no stage word is in a placement, a Tingkat of the school or the institution's name, and every read was made; no placement, an unreadable name or a thrown error give null; eight plants (SD on error, some for every, the none-above-6 rule, the need for a 6, the institution's stage word, a Tingkat's stage word, an empty placement list, the madrasah forms) each turn the table red");
+      return c.verdict("«SD» only when every placement reads 1 to 6, the school has a Tingkat 6 and none above, no stage word is in a placement, a Tingkat of the school or the institution's name, and every read was made; no placement, an unreadable name or a thrown error give null; ten plants (SD on error, some for every, the none-above-6 rule, the need for a 6, the institution's stage word, an empty placement list, an unreadable school Tingkat dropped, inherited names read as numerals, the madrasah forms, a long institution name) each turn the table red");
     },
   },
   {
