@@ -9552,7 +9552,7 @@
     {
       "id": "K1-T02",
       "runner": "static",
-      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapBelajar over placements and the institution's name and reads its output: SD only with affirmative evidence (a primary word as a whole word in the institution's name, or in every placement's Tingkat name), no contrary stage word in either, and every placement reading as a grade 1 to 6, Daisy's institution cases row by row; null otherwise, never a throw; nine source plants each turn the table red"
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapBelajar over placements and the institution's name and reads its output: SD only with affirmative evidence (a primary word as a whole word in the institution's name, or in every placement's Tingkat name), no contrary stage word in either, and every placement reading as a grade 1 to 6, Daisy's institution cases row by row; null otherwise, never a throw; ten source plants each turn the table red"
     },
     {
       "id": "K1-T03",
