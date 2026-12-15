@@ -162,6 +162,8 @@ export const k1TahapTests: SelfTest[] = [
         ["an en dash beside a contrary word: «SD – SMP» is still contrary", ["Kelas 5"], "SD \u2013 SMP Satu Atap", null],
         ["a non-breaking hyphen is not a separator: «SD\u2011Negeri»", ["Kelas 5"], "SD\u2011Negeri", null],
         ["an ideographic space is not a separator: «SD\u3000Negeri»", ["Kelas 5"], "SD\u3000Negeri", null],
+        ["K1-r5 closed list: U+2212 in the institution's name: «SD\u2212Negeri»", ["Kelas 5"], "SD\u2212Negeri", null],
+        ["K1-r5 closed list: U+2011 in the institution's name beside the placement: «SD \u2011 Negeri»", ["Kelas 5"], "SD \u2011 Negeri", null],
         ["a zero-width space hides nothing: «SD\u200bNegeri»", ["Kelas 5"], "SD\u200bNegeri", null],
         ["«Admi» holds «mi» but not as a word", ["Kelas 5"], "Admi Sekolah", null],
         ["«SD Admi» carries the evidence by «SD» alone", ["Kelas 5"], "SD Admi", "SD"],
