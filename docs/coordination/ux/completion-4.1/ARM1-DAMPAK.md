@@ -5,8 +5,8 @@
 ## What I found that sharpens the flags in ARM1-KATA
 
 1. **The L-76 line is drawn under every PIN-recovery refusal already, by construction.** `PesanPemulihanPin` (`src/components/aktifkan/LupaPassword.tsx:41-48`) takes the refusal's sentence and nothing else, and draws `lupa.pin.reset_sekolah` (`data-l76`) beneath it, so nothing about the account or the reason can decide whether it is shown. `selftest/arb-masuk.test.ts:108-138` asserts its exact words in ID and EN and that it appears once per refusal. My earlier question («is it drawn on every refusal?») is answered: yes, for every refusal drawn through this component. M1's step 0 only needs to confirm that no PIN-recovery refusal is drawn another way.
-2. **`lupa.pin.terkunci` and `lupa.pin.ditangguhkan` do not disclose an account's state; they disclose the ladder's.** `recovery_attempt` (migration `20270116130000`, line ~42) inserts a ladder row for **any well-formed typed ID**, whether or not a person holds it, and «the PIN of a person who is suspended or closed never matches, so the answer is WRONG and the ladder counts it, exactly as for a wrong PIN». `PIN_TERKUNCI` is «the third wrong at a level, or tried while locked»; `PIN_DITANGGUHKAN` is «the ladder's own stop after too many wrong PINs». So an unknown ID, a closed account and a live one all climb the same ladder and meet the same two sentences: the words reveal **nothing about whether the ID exists or what state the account is in**. That is what L-78 is about, and in words it is met. (Whether the *timing* and the count are identical for an unknown ID is the database's property; `selftest/bob28.test.ts` and `selftest/db/fable16.sql` are the tests; I did not read them as a proof.)
-3. **What remains, and it is a design question, not a words one:** a stranger can drive any typed ID up the ladder and so lock **PIN recovery for the real owner** of that ID (a denial of one recovery route), and the sentence then tells the owner that «beberapa PIN tidak cocok» were typed (true, and useful to the owner). The lines already say the way on («Anda tetap bisa memulihkan akun lewat email»). Whether a lock that anyone can cause is acceptable is for Sharon and Second Eye; it changes no word.
+2. **On the PIN-recovery screens, the refusal sentences were read against L-78 and, as worded, do not disclose an account's state.** The code path behind them is not described here.
+3. **One open design question on the PIN-recovery screens is held off the repository for Sharon and Second Eye.** It changes no word.
 4. **One refusal missing from ARM1-KATA:** `PIN_TUNGGU` («lupa.pin.sering», the per-address wait, `pemulihan.ts:293`). It is uniform per address (`kunciIdentitas("pulih-pin-alamat", …)`), carries the wait the route gave, and is drawn through the same component, so it also gets the L-76 line. No flag; add it to the uniform list.
 
 ## Readers and dependents, by key
@@ -15,7 +15,7 @@
 |---|---|---|---|
 | `lupa.pin.reset_sekolah` | `LupaPassword.tsx:47` (public persona) | `arb-masuk.test.ts:110-111, 138` (exact ID and EN; once per refusal) | red: `arb-masuk` |
 | `lupa.pin.salah` | `jawaban.ts:194` (`PIN_TIDAK_COCOK`) | via the `KALIMAT` map (`kalimat()`); the sweeps over the copy table | no test pins the words; the sweeps only |
-| `lupa.pin.terkunci` | `jawaban.ts:230` (`PIN_TERKUNCI`, with the wait) | `bob28.test.ts` (the ladder), `kalimatTunggu` format | the wait clause must still follow («…, lalu coba lagi.») |
+| `lupa.pin.terkunci` | `jawaban.ts:230` (`PIN_TERKUNCI`, with the wait) | `bob28.test.ts`, `kalimatTunggu` format | the wait clause must still follow («…, lalu coba lagi.») |
 | `lupa.pin.ditangguhkan` | `jawaban.ts:195` (`PIN_DITANGGUHKAN`) | `bob28.test.ts` | none pinned beyond the code mapping |
 | `lupa.pin.id_salah` | `jawaban.ts:192`; also `src/components/keamanan/AkunPlatform.tsx:73` (a different page, `akun-pid-salah`) | none by text | a change also changes the account page's PINTAR-ID line |
 | `lupa.pin.sering` (PIN_TUNGGU) | `jawaban.ts:231` | `bob28.test.ts` | same wait clause |
@@ -29,6 +29,6 @@ The screens' neighbours, unchanged and not M1's: `masuk.dibuka_kembali_baru` (W1
 ## Open design questions M1's step 0 should answer now (none is mine to word)
 
 1. **Is every PIN-recovery refusal drawn through `PesanPemulihanPin`?** (Finding 1.) If yes, L-76 is closed in code and the test already proves it.
-2. **Is a lock that any stranger can cause on a typed ID acceptable?** (Finding 3: Sharon and Second Eye.) The alternatives are code or database design (per-address rather than per-ID counting, a longer wait, or a notice to the owner by email, which `alat.kabari(peristiwa, …)` in `pemulihan.ts:306` already sends for a notice); no word changes under any of them.
+2. **The question held off the repository (finding 3)**: for Sharon and Second Eye; it changes no word.
 3. **L-78's remaining surface is not in these screens' words.** The other half of L-78 (a locked account's state detectable from outside Auth) is the migration's `banned_until` and the sign-in refusals, which `auth.pw_gagal` and `auth.card_failed` already answer uniformly; the open work is CI-2's, a database matter.
 4. **Nothing on the screens is neither a refusal nor the reset line that I have not already covered;** if M1 wants to rewrite a label or a hint, bring it to me, and the table above says which tests to move with it.
