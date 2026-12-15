@@ -1886,6 +1886,14 @@ html.pin-tuntun body { background: var(--pintar-primary-soft); }
 /* Daisy (9 Nov, «1murid»): a flex box drops the space between a count and its word, so the gap is the box's own; it
    wraps at 320 px rather than overflow */
 a.pin-tautan { display: inline-flex; align-items: center; column-gap: var(--space-1); }
+/* H1 · L-01 (WCAG 1.4.1): a link in running text is told from its text by more than colour (the link teal is 1.98:1 against the ink).
+   OPT-IN, not a flip of the global `a` (Sharon): a link that carries no class of its own, inside a paragraph, a list item, a small line, a
+   meta or hint line or a result line, and NOT inside navigation, a header, a footer, a tab strip, or the sign-in, activation and recovery
+   screens (.pin-auth, .pin-masuk: M1 owns them). Classed links (buttons, rows, cards, pills, back links, tabs, the brand) are not matched
+   because they carry a class. The zero-specificity :where() keeps every class rule above in charge. */
+:where(p, li, small, .pin-meta, .pin-hint, .pin-msg):not(:is(nav, header, footer, [role="navigation"], [role="tablist"], .pin-auth, .pin-masuk) *) a:not([class]) {
+  text-decoration: underline; text-underline-offset: 3px;
+}
 .pin-kembali {
   justify-self: start;
   background: none; border: 0; padding: var(--space-2) 0;

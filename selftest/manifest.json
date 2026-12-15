@@ -9548,6 +9548,11 @@
       "id": "H1-G01",
       "runner": "static",
       "proves": "AR-79 H1, selftest/h1-pagar.test.ts executes the structural cache and auth guard (selftest/h1-pagar.ts) over fixture diffs and reads its output: every cache or auth path shape, every changed line that names a cache or header rule, an importer of the no-store helper and a path outside the allow-list is refused, clean layout and CSS diffs pass; seven source plants each let a forbidden diff through and are caught"
+    },
+    {
+      "id": "H1-L01",
+      "runner": "static",
+      "proves": "AR-79 H1 (L-01), selftest/h1-tautan.test.ts reads the rule in src/app/experience.css and src/app/globals.css and reads its output: a classless link in running text is underlined, navigation, header, footer, tab strips and the sign-in screens are excluded, the global link rule is not flipped; six source plants each turn the predicate red"
     }
   ]
 }
