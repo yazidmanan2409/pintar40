@@ -181,6 +181,29 @@ for (const lebar of LEBAR) {
     }
     return { reproduksi: laporan.some((x) => x.ganda && x.ganda.length > 0), laporan };
   });
+  // ── L-06d: PanelStruktur at /konfigurasi/struktur (Second Eye's pointer): a refusal inside a polite region AND an alert? Refuse (a) a name already used under the same parent, (b) an empty name.
+  await ukur("L-06d-struktur", "/konfigurasi/struktur", async () => {
+    const hitung = () => j.page.evaluate(() => { const l = [...document.querySelectorAll("[role=alert], [role=status], [aria-live=polite], [aria-live=assertive]")].map((e) => ({ peran: e.getAttribute("role") ?? ("live:" + e.getAttribute("aria-live")), teks: (e.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 110) })).filter((x) => x.teks); const h = {}; for (const x of l) h[x.teks] = (h[x.teks] ?? 0) + 1; return { simpul_live: l, kalimat_ganda: Object.entries(h).filter(([, c]) => c > 1).map(([k, c]) => ({ kalimat: k, kali: c })) }; });
+    const laporan = [];
+    await ke("/konfigurasi/struktur");
+    const nama = await j.page.evaluate(() => [...document.querySelectorAll("form.pin-str-ubah input[name=nama]")].map((i) => i.value).filter(Boolean));
+    const formUbah = await j.page.locator("form.pin-str-ubah").count(); const formTambah = await j.page.locator("form.pin-str-tambah-form").count();
+    laporan.push({ langkah: "halaman", url: new URL(j.page.url()).pathname, form_ubah: formUbah, form_tambah: formTambah, nama_simpul: nama.slice(0, 6) });
+    const coba = async (kode, sel, isi) => {
+      await ke("/konfigurasi/struktur");
+      const f = j.page.locator(sel).first(); if (await f.count() === 0) { laporan.push({ kode, dilewati: "form not on the page" }); return; }
+      await f.evaluate((e) => { for (let p = e.parentElement; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true; e.noValidate = true; });
+      const n = f.locator("input[name=nama]").first(); await n.fill(isi).catch(() => {});
+      await f.locator("button[type=submit], button:not([type=button])").first().click({ timeout: 4000 }).catch(() => {}); await tunggu(); await j.page.waitForTimeout(1500);
+      laporan.push({ kode, nama_dipakai: isi, ...(await hitung()) });
+    };
+    const bekas = nama[1] ?? nama[0] ?? "Umum";
+    await coba("a-ubah-nama-sudah-dipakai", "form.pin-str-ubah", bekas);
+    await coba("b-ubah-kosong", "form.pin-str-ubah", "");
+    await coba("a-tambah-nama-sudah-dipakai", "form.pin-str-tambah-form", bekas);
+    await coba("b-tambah-kosong", "form.pin-str-tambah-form", "");
+    return { reproduksi: laporan.some((x) => x.kalimat_ganda && x.kalimat_ganda.length > 0) ? true : (laporan.some((x) => x.simpul_live && x.simpul_live.length > 0) ? false : null), laporan };
+  });
   // ── L-06: a refused workbook, the two live regions
   let punyaInput = false;
   for (const [pk, kt] of [["w14.kaprodi", ["Saya menyusun", "I author", "Studio", "Saya memimpin", "I lead"]], ["w14.admin", ["Studio", "Saya menyusun", "I author"]], ["kanon.penulis", ["Saya menyusun", "I author", "Studio"]]]) {
