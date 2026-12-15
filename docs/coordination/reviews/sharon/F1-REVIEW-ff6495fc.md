@@ -20,3 +20,6 @@ Read 14 Dec ~21:50Z from the tree. 16 files: `src/` (8 files, the form foundatio
 - S2: `preflight: PASS` read 21:36Z by Second Eye on the exact tree (1806 passed, 0 failed; plants and redcase PASS); S3 = the ci run above; one commit.
 - Z-UX: UbahJadwal walked on ff6495fc, ID and EN, 1280/390/320, keyboard only, no findings, red first on main, focus and value plants red, the unknown-code line announced and focused (82be7ff8). Daisy: the fallback line accepted (21:52Z).
 - Golden literals verified independently (F1-PROOFS-REVIEW-5c1f2a7b); the salts addition and the form notes are in, as reviewed. No migration: no S8. **FINAL.** Merge sha-pinned is Bob's, then #83.
+
+## F1 CLOSED (15 Dec, read from the API ~00:20Z)
+PR #84 merged sha-pinned: merge commit 81eaafd88d379e5d52760b65d624202e5fd241ef (head ff6495fc). PR #83 (register row PR-28) merged on top: 5576e3e6c632e3fd23f20be4c26946196034fec6. Main ci run 49417829408 on 5576e3e6 (which contains F1 in full): success, 19 of 19 jobs, concluded 23:59:42Z. The earlier main run on 81eaafd8 (49410322162) was cancelled at 23:17:57Z by the concurrency rule when #83's merge started a newer run: superseded, not failed; 49417829408 is the main evidence that replaces it. No migration: no S8.

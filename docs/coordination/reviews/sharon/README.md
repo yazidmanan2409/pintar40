@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-15 00:22Z | F1 closure | CLOSED: #84 merged 81eaafd8, #83 merged 5576e3e6; main ci 49417829408 on 5576e3e6 success 19/19 (23:59:42Z); the run on 81eaafd8 was cancelled by concurrency, superseded; no S8 | 5576e3e6 | [F1-REVIEW-ff6495fc.md](F1-REVIEW-ff6495fc.md) |
 | 2026-12-15 00:15Z | K1 step 0 rulings | option B (derive from the Tingkat number, fail to «Anda») accepted with 5 conditions; the guard extended to sign-in and recovery keys | 548bddfa | [K1-STEP0-RULINGS-548bddfa.md](K1-STEP0-RULINGS-548bddfa.md) |
 | 2026-12-15 00:05Z | H1 step 0 (records only) | accepted with 7 conditions (opt-in link scope, structural cache guard, session chrome, accessible names, metadata digest, evidence) | 83e5ee30 | [H1-STEP0-REVIEW-83e5ee30.md](H1-STEP0-REVIEW-83e5ee30.md) |
 | 2026-12-15 00:20Z | K1: does the learner's Tingkat need a new read? | preliminary: no, the learner already reads own placements and the school's nodes; conditions if a function is wanted | 5576e3e6 | [K1-TINGKAT-READ-ANSWER.md](K1-TINGKAT-READ-ANSWER.md) |
