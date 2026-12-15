@@ -4422,3 +4422,10 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
   - Bob re-dispatches the journeys;
   - Sharon gets the delta file list;
   - no new S2 for a journey-script-only delta. The S2 rerun on 1ae787aa finishes and is quoted.
+- **06:28Z: PR #86 head is 829668c9.**
+  - Gate 2: no [skip ci], so it is checked.
+  - The delta from 1ae787aa is audit/journey.mjs only, +9/−3; I verified it. S21g and S22b are restated to the full new form; nothing is loosened.
+  - Second Eye's sweep of audit/, selftest/ and scripts/ for every replaced string found no other reader.
+  - Running now: ci pull_request run 49478825872, and journeys re-dispatched as run 49479409273.
+  - The S2 rerun on 1ae787aa so far: suite PASS 1817/0, so A2A-L03 passed; plants PASS; redcase is still running.
+  - Sharon's FINAL is due on «H1-r1 @ 829668c9», with the delta file list.
