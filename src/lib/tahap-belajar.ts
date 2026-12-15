@@ -10,6 +10,11 @@
  *   4. the institution's name carries no non-SD stage word;
  *   5. otherwise null: no placement, an unreadable name, a failed or empty read, an error.
  *
+ * A NAME IS READ LINEARLY AND ONLY IF SHORT: ASCII only (no Unicode digit, no look-alike letter, no non-breaking space), at most 40 characters for a
+ * Tingkat (120 for the institution's name, which is searched for stage words only); a longer name is «cannot read», so «Anda». The period is the learner's
+ * CURRENT one: the one their open placements sit in, and the school's Tingkat are read in that period only (a stale «6» from an old period could wrongly
+ * confirm «SD»); placements in two periods, or in none, read «Anda» (Sharon, 15 Dec 00:24Z).
+ *
  * THE NAMES ARE USED TO COMPUTE ONE BOOLEAN ON THE SERVER AND NEVER LEAVE: the functions return a number or "SD" or null, nothing is echoed, logged or
  * put in an error, and nothing about the school's structure reaches the client. The reader makes the minimum reads: the learner's own open memberships;
  * the nodes of those memberships by id (a Kelas through its parent, by id); that one institution's Tingkat nodes (id, name, kind), capped; the
@@ -25,14 +30,17 @@ const KATA_BUKAN_SD = new Set([
 const KATA_PENGANTAR = new Set(["kelas", "kls", "tingkat", "tk", "grade", "sd"]);
 const ROMAWI: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 };
 
+/** ASCII-only lower case: toLowerCase would also fold look-alikes (the Kelvin sign is a «k») */
+const kecil = (s: string) => s.replace(/[A-Z]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 32));
+/** the tokens of a name: split on ASCII space, tab and punctuation only, so a non-breaking space or other look-alike stays inside a token and the name is unreadable */
 function pecah(nama: string): string[] {
-  return nama.trim().split(/[\s\-–—_.,;:/()]+/).filter((x) => x !== "");
+  return nama.split(/[ \t\-–—_.,;:/()]+/).filter((x) => x !== "");
 }
 
 /** a name that carries a non-SD stage word (the words above, as whole words, case-insensitive) */
 export function adaKataBukanSD(nama: string | null | undefined): boolean {
   if (typeof nama !== "string") return false;
-  return pecah(nama.slice(0, 120)).some((k) => KATA_BUKAN_SD.has(k.toLowerCase()));
+  return pecah(nama).some((k) => KATA_BUKAN_SD.has(kecil(k)));
 }
 
 /**
@@ -42,11 +50,11 @@ export function adaKataBukanSD(nama: string | null | undefined): boolean {
  * way reads «Anda».
  */
 export function bacaNomor(nama: string | null | undefined): number | null {
-  if (typeof nama !== "string" || nama.length > 60) return null;
+  if (typeof nama !== "string" || nama.length > 40) return null;
   if (adaKataBukanSD(nama)) return null;
   const angka: number[] = [];
   for (const k of pecah(nama)) {
-    if (KATA_PENGANTAR.has(k.toLowerCase())) continue;
+    if (KATA_PENGANTAR.has(kecil(k))) continue;
     const d = /^(0|[1-9]\d{0,1})([A-Za-z]?)$/.exec(k);
     if (d) { angka.push(Number(d[1])); continue; }
     if (k in ROMAWI) { angka.push(ROMAWI[k]!); continue; }
@@ -73,10 +81,10 @@ export function tahapBelajar(namaPenempatan: ReadonlyArray<string | null | undef
     if (!Array.isArray(namaPenempatan) || namaPenempatan.length === 0) return null;
     if (!namaPenempatan.every((n) => tahapDariNama(n) !== null)) return null; // rules 1 and 2 (a stage word reads as no number)
     if (!Array.isArray(namaTingkatSekolah) || namaTingkatSekolah.length === 0) return null;
-    if (namaTingkatSekolah.some((n) => adaKataBukanSD(n))) return null;
+    if (namaTingkatSekolah.some((n) => typeof n !== "string" || n.length > 40 || adaKataBukanSD(n))) return null;
     const nomor = namaTingkatSekolah.map((n) => bacaNomor(n)).filter((n): n is number => n !== null);
     if (!nomor.includes(6) || Math.max(...nomor) > 6) return null; // rule 3
-    if (typeof namaLembaga !== "string" || namaLembaga.trim() === "" || adaKataBukanSD(namaLembaga)) return null; // rule 4
+    if (typeof namaLembaga !== "string" || namaLembaga.trim() === "" || namaLembaga.length > 120 || adaKataBukanSD(namaLembaga)) return null; // rule 4
     return "SD";
   } catch {
     return null;
@@ -85,15 +93,14 @@ export function tahapBelajar(namaPenempatan: ReadonlyArray<string | null | undef
 
 type Baris = Record<string, unknown>;
 type Hasil = PromiseLike<{ data: Baris[] | null; error: unknown }>;
+type Rantai = { eq: (kolom: string, nilai: string | boolean) => Rantai; limit: (n: number) => Hasil };
 /** the part of the Supabase client the reader uses */
 export type PembacaTahap = {
   from: (tabel: string) => {
     select: (kolom: string) => {
       is: (kolom: string, nilai: null) => Hasil;
       in: (kolom: string, nilai: string[]) => Hasil;
-      eq: (kolom: string, nilai: string | boolean) => {
-        eq: (kolom: string, nilai: string | boolean) => { eq: (kolom: string, nilai: string | boolean) => { limit: (n: number) => Hasil } };
-      } & { limit: (n: number) => Hasil };
+      eq: (kolom: string, nilai: string | boolean) => Rantai;
     };
   };
 };
@@ -108,6 +115,13 @@ function satuLembaga(baris: Baris[]): string | null {
   return ids.size === 1 && typeof id === "string" ? id : null;
 }
 
+/** the one academic period the learner's own placement nodes sit in, or null (two periods, or none, is «Anda»: only the current period is read) */
+function satuPeriode(baris: Baris[]): string | null {
+  const ids = new Set(baris.map((r) => r.academic_period_id));
+  const id = [...ids][0];
+  return ids.size === 1 && typeof id === "string" ? id : null;
+}
+
 /**
  * The learner's stage, read under their own row security. Null on any failure, empty read or doubt (a person with no enrollment at the school, a card
  * account, reads «Anda» here).
@@ -118,10 +132,12 @@ export async function tahapPembelajar(db: PembacaTahap): Promise<"SD" | null> {
     if (m.error || !m.data || m.data.length === 0) return null;
     if (m.data.some((r) => typeof r.node_id !== "string")) return null;
     const idNode = [...new Set(m.data.map((r) => r.node_id as string))];
-    const n = await db.from("org_nodes").select("id, kind, parent_id, name, institution_id").in("id", idNode);
+    const n = await db.from("org_nodes").select("id, kind, parent_id, name, institution_id, academic_period_id").in("id", idNode);
     if (n.error || !n.data || n.data.length !== idNode.length) return null;
     const lembaga = satuLembaga(n.data);
     if (!lembaga) return null;
+    const periode = satuPeriode(n.data);
+    if (!periode) return null;
     const penempatan: Array<string | null> = [];
     const idInduk: string[] = [];
     for (const r of n.data) {
@@ -131,14 +147,14 @@ export async function tahapPembelajar(db: PembacaTahap): Promise<"SD" | null> {
     }
     if (idInduk.length > 0) {
       const ids = [...new Set(idInduk)];
-      const p = await db.from("org_nodes").select("id, kind, parent_id, name, institution_id").in("id", ids);
+      const p = await db.from("org_nodes").select("id, kind, parent_id, name, institution_id, academic_period_id").in("id", ids);
       if (p.error || !p.data) return null;
       for (const id of idInduk) {
         const baris = p.data.find((r) => r.id === id);
-        penempatan.push(baris && baris.kind === "COHORT" && baris.institution_id === lembaga && typeof baris.name === "string" ? baris.name : null);
+        penempatan.push(baris && baris.kind === "COHORT" && baris.institution_id === lembaga && baris.academic_period_id === periode && typeof baris.name === "string" ? baris.name : null);
       }
     }
-    const t = await db.from("org_nodes").select("id, name, kind").eq("institution_id", lembaga).eq("kind", "COHORT").eq("is_active", true).limit(BATAS_TINGKAT + 1);
+    const t = await db.from("org_nodes").select("id, name, kind").eq("institution_id", lembaga).eq("kind", "COHORT").eq("is_active", true).eq("academic_period_id", periode).limit(BATAS_TINGKAT + 1);
     if (t.error || !t.data || t.data.length === 0 || t.data.length > BATAS_TINGKAT) return null;
     const namaTingkat = t.data.map((r) => (typeof r.name === "string" ? r.name : null));
     if (namaTingkat.some((x) => x === null)) return null;

@@ -9547,17 +9547,17 @@
     {
       "id": "K1-T01",
       "runner": "static",
-      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapDariNama over Daisy's table of Tingkat names row by row, plus the shapes the closed set refuses, and reads its output: a digit 1 to 6 or null, nothing of the name; seven source plants each turn the table red"
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapDariNama over Daisy's table of Tingkat names row by row, the shapes the closed set refuses (Unicode digits and look-alikes, a name over 40 characters) and 10,000-character and pathological names with a time bound, and reads its output: a digit 1 to 6 or null, nothing of the name; nine source plants each turn the table red"
     },
     {
       "id": "K1-T02",
       "runner": "static",
-      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapBelajar over placements, the institution's Tingkat names and its name and reads its output: SD only when every placement reads 1 to 6, the school has a Tingkat 6 and none above, and no stage word is in a placement, a Tingkat or the institution's name; null otherwise, never a throw; eight source plants each turn the table red"
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapBelajar over placements, the institution's Tingkat names and its name and reads its output: SD only when every placement reads 1 to 6, the school has a Tingkat 6 and none above, and no stage word or over-long name is in a placement, a Tingkat or the institution's name; null otherwise, never a throw; ten source plants each turn the table red"
     },
     {
       "id": "K1-T03",
       "runner": "static",
-      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes the reader tahapPembelajar against a stand-in for the client and reads its output and the reads it made: own open memberships, nodes by id, one institution's Tingkat by id, name and kind, its name; null on every failure or empty read; six source plants each turn the table red"
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes the reader tahapPembelajar against a stand-in for the client and reads its output and the reads it made: own open memberships, nodes by id, one institution's Tingkat of the learner's current period by id, name and kind, its name; null on every failure, empty read, second period or second institution; eight source plants each turn the table red"
     }
   ]
 }
