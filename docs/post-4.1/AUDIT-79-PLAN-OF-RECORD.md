@@ -4006,3 +4006,7 @@ Order: AR-E's existing closure gates first.
   - **Rule 4:** confirmed, no new read needed.
   - K1 builds all five of Daisy's rules.
   - The rule as written into the K1 map goes to Sharon before any K1 code is wired.
+- **15 Dec 00:21Z — KB #85.** Pete's da29223a is the one-line factual change, and Bob checked it. But its message carried [skip ci], so no pull_request run started.
+  - **Bob checked:** docs/coordination/handover/RECONCILIATION.md is not on main at 5576e3e6.
+  - **Pete asked to:** commit that second fact (B-governance.md line 49 and README.md line 108, «407c5eed; TO VERIFY: Bob» → «5576e3e6, checked by Bob») with no [skip ci], so the pull_request ci runs.
+  - **Lesson:** a docs-only PR into main needs one commit without [skip ci] to get its required verdict.
