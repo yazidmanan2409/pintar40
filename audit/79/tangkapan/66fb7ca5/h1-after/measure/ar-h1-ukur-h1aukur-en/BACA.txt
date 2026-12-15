@@ -1,0 +1,116 @@
+EVIDENCE PACKAGE · AR-F/G/H H1-MEASURE on main
+Run validity: ACCEPTED
+Product commit: 66fb7ca59a8dd133badd8f1ca8a73d8e7c61da1c (siap.sh --app READY: siap: disk ok (46.0G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 10430 from /home/user/ard2, stamped 66fb7ca59a8d); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-h1-ukur-h1aukur-en); READY; last migration after load 20270202100000)
+Script commit: 48c3f2d1c74f6955cbdb1d1b1c819ffa025134ff
+Run: 2026-12-15T02:54:47.466Z to 2026-12-15T03:12:49.009Z. Chromium, EN.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/h1-layout: 66fb7ca59a8dd133badd8f1ca8a73d8e7c61da1c at the start (2026-12-15T02:54:49.049Z), 66fb7ca59a8dd133badd8f1ca8a73d8e7c61da1c at the end (2026-12-15T03:12:48.616Z); asked 66fb7ca59a8dd133badd8f1ca8a73d8e7c61da1c: SAME
+Steps: 99 REACHED, 0 STOPPED. Assertions: 99 HIJAU, 0 MERAH (3 file(s) ar-h1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 99 PNG(s).
+Stated limit: a MEASURE: every row carries reproduksi (true/false/null); L-50 L-51 L-52 L-87 are read from j2's screen-reader run; L-139 from the saved trees; the tour is judged on the persona's first sign-in
+Files:
+  ar-h1-ukur/standar-en-1280/ar-h1.jsonl
+  ar-h1-ukur/standar-en-320/ar-h1.jsonl
+  ar-h1-ukur/standar-en-390/ar-h1.jsonl
+  ar-h1-ukur/standar-en-1280/langkah.json
+  ar-h1-ukur/standar-en-320/langkah.json
+  ar-h1-ukur/standar-en-390/langkah.json
+  ar-h1-ukur/standar-en-1280/01-h1-L-02masuk-_masuk.png
+  ar-h1-ukur/standar-en-1280/02-h1-L-03masuk-_masuk.png
+  ar-h1-ukur/standar-en-1280/03-h1-L-02masukbukakembali-_masuk_buka_kembali.png
+  ar-h1-ukur/standar-en-1280/04-h1-L-03masukbukakembali-_masuk_buka_kembali.png
+  ar-h1-ukur/standar-en-1280/05-h1-L-02masuklupa-_masuk_lupa.png
+  ar-h1-ukur/standar-en-1280/06-h1-L-03masuklupa-_masuk_lupa.png
+  ar-h1-ukur/standar-en-1280/07-h1-L-02pemeliharaan-_pemeliharaan.png
+  ar-h1-ukur/standar-en-1280/08-h1-L-03pemeliharaan-_pemeliharaan.png
+  ar-h1-ukur/standar-en-1280/09-h1-L-02verifikasitidakadatokenini-_verifikasi_tidak_ada_to.png
+  ar-h1-ukur/standar-en-1280/10-h1-L-03verifikasitidakadatokenini-_verifikasi_tidak_ada_to.png
+  ar-h1-ukur/standar-en-1280/11-h1-L-07-_konfigurasi.png
+  ar-h1-ukur/standar-en-1280/12-h1-L-40-_konfigurasi.png
+  ar-h1-ukur/standar-en-1280/13-h1-L-41-_konfigurasi.png
+  ar-h1-ukur/standar-en-1280/14-h1-L-41b-_konfigurasi.png
+  ar-h1-ukur/standar-en-1280/15-h1-L-42-_konfigurasi.png
+  ar-h1-ukur/standar-en-1280/16-h1-L-01-_konfigurasi.png
+  ar-h1-ukur/standar-en-1280/17-h1-L-153b-_konfigurasi_staf.png
+  ar-h1-ukur/standar-en-1280/18-h1-L-153-_akun.png
+  ar-h1-ukur/standar-en-1280/19-h1-L-110-_konfigurasi.png
+  ar-h1-ukur/standar-en-1280/20-h1-L-111-_edukator_ringkasan_kela.png
+  ar-h1-ukur/standar-en-1280/21-h1-L-05-_mengajar_227c9fd0_94e0_.png
+  ar-h1-ukur/standar-en-1280/22-h1-L-39mengajarcfde-_mengajar_227c9fd0_94e0_.png
+  ar-h1-ukur/standar-en-1280/23-h1-L-39konfigurasi-_konfigurasi.png
+  ar-h1-ukur/standar-en-1280/24-h1-L-04-ulang.png
+  ar-h1-ukur/standar-en-1280/25-h1-L-159-tur.png
+  ar-h1-ukur/standar-en-1280/26-h1-L-06b-aktivasi-_aktivasi.png
+  ar-h1-ukur/standar-en-1280/27-h1-L-06b-konfigurasistaf-_konfigurasi_staf.png
+  ar-h1-ukur/standar-en-1280/28-h1-L-06b-konfigurasisertifikat-_konfigurasi_sertifikat.png
+  ar-h1-ukur/standar-en-1280/29-h1-L-06b-konfigurasi-_konfigurasi.png
+  ar-h1-ukur/standar-en-1280/30-h1-L-06b-pendataan-_pendataan.png
+  ar-h1-ukur/standar-en-1280/31-h1-L-06c-struktur-_konfigurasi.png
+  ar-h1-ukur/standar-en-1280/32-h1-L-06d-struktur-_konfigurasi_struktur.png
+  ar-h1-ukur/standar-en-1280/33-h1-L-06-unggah.png
+  ar-h1-ukur/standar-en-320/01-h1-L-02masuk-_masuk.png
+  ar-h1-ukur/standar-en-320/02-h1-L-03masuk-_masuk.png
+  ar-h1-ukur/standar-en-320/03-h1-L-02masukbukakembali-_masuk_buka_kembali.png
+  ar-h1-ukur/standar-en-320/04-h1-L-03masukbukakembali-_masuk_buka_kembali.png
+  ar-h1-ukur/standar-en-320/05-h1-L-02masuklupa-_masuk_lupa.png
+  ar-h1-ukur/standar-en-320/06-h1-L-03masuklupa-_masuk_lupa.png
+  ar-h1-ukur/standar-en-320/07-h1-L-02pemeliharaan-_pemeliharaan.png
+  ar-h1-ukur/standar-en-320/08-h1-L-03pemeliharaan-_pemeliharaan.png
+  ar-h1-ukur/standar-en-320/09-h1-L-02verifikasitidakadatokenini-_verifikasi_tidak_ada_to.png
+  ar-h1-ukur/standar-en-320/10-h1-L-03verifikasitidakadatokenini-_verifikasi_tidak_ada_to.png
+  ar-h1-ukur/standar-en-320/11-h1-L-07-_konfigurasi.png
+  ar-h1-ukur/standar-en-320/12-h1-L-40-_konfigurasi.png
+  ar-h1-ukur/standar-en-320/13-h1-L-41-_konfigurasi.png
+  ar-h1-ukur/standar-en-320/14-h1-L-41b-_konfigurasi.png
+  ar-h1-ukur/standar-en-320/15-h1-L-42-_konfigurasi.png
+  ar-h1-ukur/standar-en-320/16-h1-L-01-_konfigurasi.png
+  ar-h1-ukur/standar-en-320/17-h1-L-153b-_konfigurasi_staf.png
+  ar-h1-ukur/standar-en-320/18-h1-L-153-_akun.png
+  ar-h1-ukur/standar-en-320/19-h1-L-110-_konfigurasi.png
+  ar-h1-ukur/standar-en-320/20-h1-L-111-_edukator_ringkasan_kela.png
+  ar-h1-ukur/standar-en-320/21-h1-L-05-_mengajar_227c9fd0_94e0_.png
+  ar-h1-ukur/standar-en-320/22-h1-L-39mengajarcfde-_mengajar_227c9fd0_94e0_.png
+  ar-h1-ukur/standar-en-320/23-h1-L-39konfigurasi-_konfigurasi.png
+  ar-h1-ukur/standar-en-320/24-h1-L-04-ulang.png
+  ar-h1-ukur/standar-en-320/25-h1-L-159-tur.png
+  ar-h1-ukur/standar-en-320/26-h1-L-06b-aktivasi-_aktivasi.png
+  ar-h1-ukur/standar-en-320/27-h1-L-06b-konfigurasistaf-_konfigurasi_staf.png
+  ar-h1-ukur/standar-en-320/28-h1-L-06b-konfigurasisertifikat-_konfigurasi_sertifikat.png
+  ar-h1-ukur/standar-en-320/29-h1-L-06b-konfigurasi-_konfigurasi.png
+  ar-h1-ukur/standar-en-320/30-h1-L-06b-pendataan-_pendataan.png
+  ar-h1-ukur/standar-en-320/31-h1-L-06c-struktur-_konfigurasi.png
+  ar-h1-ukur/standar-en-320/32-h1-L-06d-struktur-_konfigurasi_struktur.png
+  ar-h1-ukur/standar-en-320/33-h1-L-06-unggah.png
+  ar-h1-ukur/standar-en-390/01-h1-L-02masuk-_masuk.png
+  ar-h1-ukur/standar-en-390/02-h1-L-03masuk-_masuk.png
+  ar-h1-ukur/standar-en-390/03-h1-L-02masukbukakembali-_masuk_buka_kembali.png
+  ar-h1-ukur/standar-en-390/04-h1-L-03masukbukakembali-_masuk_buka_kembali.png
+  ar-h1-ukur/standar-en-390/05-h1-L-02masuklupa-_masuk_lupa.png
+  ar-h1-ukur/standar-en-390/06-h1-L-03masuklupa-_masuk_lupa.png
+  ar-h1-ukur/standar-en-390/07-h1-L-02pemeliharaan-_pemeliharaan.png
+  ar-h1-ukur/standar-en-390/08-h1-L-03pemeliharaan-_pemeliharaan.png
+  ar-h1-ukur/standar-en-390/09-h1-L-02verifikasitidakadatokenini-_verifikasi_tidak_ada_to.png
+  ar-h1-ukur/standar-en-390/10-h1-L-03verifikasitidakadatokenini-_verifikasi_tidak_ada_to.png
+  ar-h1-ukur/standar-en-390/11-h1-L-07-_konfigurasi.png
+  ar-h1-ukur/standar-en-390/12-h1-L-40-_konfigurasi.png
+  ar-h1-ukur/standar-en-390/13-h1-L-41-_konfigurasi.png
+  ar-h1-ukur/standar-en-390/14-h1-L-41b-_konfigurasi.png
+  ar-h1-ukur/standar-en-390/15-h1-L-42-_konfigurasi.png
+  ar-h1-ukur/standar-en-390/16-h1-L-01-_konfigurasi.png
+  ar-h1-ukur/standar-en-390/17-h1-L-153b-_konfigurasi_staf.png
+  ar-h1-ukur/standar-en-390/18-h1-L-153-_akun.png
+  ar-h1-ukur/standar-en-390/19-h1-L-110-_konfigurasi.png
+  ar-h1-ukur/standar-en-390/20-h1-L-111-_edukator_ringkasan_kela.png
+  ar-h1-ukur/standar-en-390/21-h1-L-05-_mengajar_227c9fd0_94e0_.png
+  ar-h1-ukur/standar-en-390/22-h1-L-39mengajarcfde-_mengajar_227c9fd0_94e0_.png
+  ar-h1-ukur/standar-en-390/23-h1-L-39konfigurasi-_konfigurasi.png
+  ar-h1-ukur/standar-en-390/24-h1-L-04-ulang.png
+  ar-h1-ukur/standar-en-390/25-h1-L-159-tur.png
+  ar-h1-ukur/standar-en-390/26-h1-L-06b-aktivasi-_aktivasi.png
+  ar-h1-ukur/standar-en-390/27-h1-L-06b-konfigurasistaf-_konfigurasi_staf.png
+  ar-h1-ukur/standar-en-390/28-h1-L-06b-konfigurasisertifikat-_konfigurasi_sertifikat.png
+  ar-h1-ukur/standar-en-390/29-h1-L-06b-konfigurasi-_konfigurasi.png
+  ar-h1-ukur/standar-en-390/30-h1-L-06b-pendataan-_pendataan.png
+  ar-h1-ukur/standar-en-390/31-h1-L-06c-struktur-_konfigurasi.png
+  ar-h1-ukur/standar-en-390/32-h1-L-06d-struktur-_konfigurasi_struktur.png
+  ar-h1-ukur/standar-en-390/33-h1-L-06-unggah.png

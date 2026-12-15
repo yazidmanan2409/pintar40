@@ -1,0 +1,45 @@
+- link "Skip to content":
+  - /url: "#isi"
+- alert
+- banner:
+  - text: PINTAR
+  - navigation "Learning":
+    - link "Learning":
+      - /url: /belajar
+    - link "Certificates":
+      - /url: /belajar/sertifikat
+  - button "Help"
+  - group "Interface language":
+    - button "ID"
+    - button "EN" [pressed]
+  - group "The account signed in":
+    - link "My account":
+      - /url: /akun
+    - text: Not your account?
+    - button "Sign out"
+- main:
+  - link "← Your learning journey":
+    - /url: /belajar/dfe10de6-4c6f-4d31-bcd2-fda425653d75
+  - paragraph: Matematika · Kelas 8 · Persamaan Linear Satu Variabel
+  - heading "Initial Mapping" [level=1]
+  - paragraph: This is not an exam. Your answers are used to build a reading map that fits you.
+  - term: Questions
+  - definition: "3"
+  - term: Closes
+  - definition: Sunday, 13 Jun 2027, 09.35 WIB
+  - definition: 179 days left
+  - paragraph: What you can do
+  - list:
+    - listitem: Flag a question and come back to it
+    - listitem: Ask for a direction to think in when a question feels stuck
+  - strong: About session records
+  - text: During the assessment, certain session activity may be recorded to support process integrity. These records are observations and do not automatically determine your result.
+  - button "Start Initial Mapping"
+  - status
+  - link "Not now":
+    - /url: /belajar/dfe10de6-4c6f-4d31-bcd2-fda425653d75
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com

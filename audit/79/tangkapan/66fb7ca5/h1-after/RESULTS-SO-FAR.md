@@ -1,0 +1,8 @@
+# H1-r1 @ 66fb7ca5: after-walk readings so far (Z-UX, 15 Dec 03:2xZ). Not the verdict: the verdict waits for Second Eye to name the PR sha.
+
+- L-06 REPRODUCES (measured on 66fb7ca5; PanelStruktur is not in the diff, so it holds for main): /konfigurasi/struktur as the school admin, ID+EN at 1280/390/320. A refused «Tambah» (empty name, used name) puts the same sentence in a `live:polite` container AND `role=alert`; the success line «✓Umum ditambahkan.» in `live:polite` AND `role=status`. Evidence: measure/ar-h1-ukur-h1aukur-*/ar-h1-ukur/standar-<lang>-<w>/ar-h1.jsonl, row H1-L-06d-struktur. Rename form not on the page for this admin: not measured.
+- L-52 NOT reproduced (as corrected in 45df0ee5): the /belajar tree lists the five steps by name at 390 and 1280.
+- «Keluar» at 1280: `button.pin-sesi-keluar` (223x44); before: border 1px rgba(31,42,51,0.24) (1.6:1); on 66fb7ca5 border 1px rgb(128,138,145) (3.37:1 against the page colour). The borderless 221px control seen earlier is the account-menu item `.pin-menu-bahaya`. Row H1-L-41b.
+- L-87: no `img "Soal n/3"`; `text: Soal 1 dari 3` / `Question 1 of 3` present (j2/j2-h1aj2sr-*/.../03-pa-soal-1.aria.yml). L-51: one `status: Pelajaran 1 dari 3, halaman 1 dari 2` / `Lesson 1 of 3, page 1 of 2` (07-pelajaran.aria.yml). L-50: the result page's three lines are separated (j2/j2-h1aj2-id/j2/standar-id-390/13-hasil.png).
+- L-04: «Target bab ini: 70%.» is a sentence now, but still outdented above the «Murid» group (x 408 vs 432), not inside it (measure/.../24-h1-L-04-ulang.png).
+- L-01: not yet judged (my probe sampled navigation links; needs a classless prose link).

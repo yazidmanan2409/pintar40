@@ -1,0 +1,29 @@
+- link "Skip to content":
+  - /url: "#isi"
+- alert
+- banner:
+  - text: PINTAR
+  - group "Interface language":
+    - button "ID"
+    - button "EN" [pressed]
+  - group "The account signed in":
+    - link "My account":
+      - /url: /akun
+    - text: Not your account?
+    - button "Sign out"
+- main:
+  - text: Question 3 of 3
+  - article:
+    - heading "Manakah yang merupakan persamaan linear satu variabel?" [level=2]
+    - list:
+      - listitem:
+        - button "A x + y = 5"
+      - listitem:
+        - button "B 3 + 4 = 7"
+      - listitem:
+        - button "C x² = 16"
+      - listitem:
+        - button "D x + 4 = 9" [pressed]
+  - navigation:
+    - button "Back"
+    - button "Finish the mapping"
