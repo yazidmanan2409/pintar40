@@ -4241,3 +4241,22 @@ Their consequences:
   - L-51: pelajaran.posisi, with reduced forms and no line when both counts are 1.
 - **No words needed** for L-50 (CSS only) or L-52, unless a step name changes. Daisy checks them on the frozen sha.
 - **H1-r1 is now waiting only on Z-UX:** L-52, «Keluar» at 1280 and L-06.
+
+**ACTIVE REVISIONS (15 Dec 01:51Z): K1 raised to K1-r5.** H1-r1 and M1-r1 are unchanged.
+
+**Sharon's verdict «K1-r4 @ e1ebc8a8»: module content MET.** Record: K1-r4-VERDICT-e1ebc8a8.md.
+
+**Her ruling (01:35Z): Daisy's normalisation is ACCEPTED, exactly as follows.**
+- U+2014 and U+2013 read as «-».
+- U+00A0 reads as a space.
+- This happens before the ASCII-only check, and nothing wider is normalised.
+
+| Unit | Revision | Change from the previous revision |
+|---|---|---|
+| K1 | **K1-r5** | One addition: the normalisation above (Daisy 692f2548 rule 5), with its two table rows («Kelas 5 — 2026/27» readable; a no-break space read as a space). |
+
+- **Carries over unchanged:** the rest of K1-r4 and Sharon's MET at e1ebc8a8, for everything except the normalisation step and the ASCII-check path it touches.
+- **Superseded:** nothing in K1-r4. The no-break-space «Anda» row becomes «read as a space».
+- **Code:** pending. Second Eye adds the step and the rows at a natural break in H1; H1 keeps priority.
+- **Sharon's re-review** is limited to that change, on «K1-r5 @ sha».
+- **FINAL** remains as Sharon listed it: a PR on a frozen sha after H1's merge; ci and journeys; Daisy and Z-UX; the learner-JWT run with a two-period school; the file-list check; and the learner-key digest on main after H1.
