@@ -69,9 +69,26 @@ for (const lebar of LEBAR) {
         if (f && f.header) { dicapai.add(f.teks); if (!f.dalam) luar.push(f.teks); }
       }
       const tak = ukur.kontrol.filter((c) => !c.roving && !dicapai.has(c.teks)).map((c) => c.teks);
+      // the account menu (roving items): opened by its trigger (the signed-in person's name), then the arrow keys: which entries are reached, and is each in view?
+      let menuAkun = null;
+      if (varian !== "signed-out" && varian !== "signed-out-2") {
+        const pemicu = j.page.locator(".pin-sesi button").filter({ hasText: /\S/ }).first();
+        if (await pemicu.count()) {
+          await pemicu.click().catch(() => {}); await j.page.waitForTimeout(500);
+          const dicapaiPanah = new Set(); const luarPanah = [];
+          for (let i = 0; i < 9; i++) {
+            await j.page.keyboard.press("ArrowDown"); await j.page.waitForTimeout(120);
+            const f = await j.page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const r = e.getBoundingClientRect(); return { teks: ((e.getAttribute("aria-label") || (e.innerText ?? "")).replace(/\s+/g, " ").trim()).slice(0, 40), menu: !!e.closest("[role=menu]"), dalam: r.left >= -1 && r.right <= window.innerWidth + 1 && r.top >= -1 && r.bottom <= window.innerHeight + 1 }; });
+            if (f && f.menu) { dicapaiPanah.add(f.teks); if (!f.dalam) luarPanah.push(f.teks); }
+          }
+          menuAkun = { dicapai_panah: [...dicapaiPanah], di_luar: luarPanah, keluar_semua: [...dicapaiPanah].some((x) => /semua perangkat|every device/i.test(x)), akun_saya: [...dicapaiPanah].some((x) => /akun saya|my account/i.test(x)) };
+          await j.page.keyboard.press("Escape").catch(() => {});
+        }
+      }
+      data("menu_akun", menuAkun);
       data("ukuran", { varian, jalur, menu_dibuka: adaTombol, ...ukur, dicapai_tab: [...dicapai].slice(0, 20), tak_dicapai_tab: tak, fokus_di_luar: luar });
-      const ok = ukur.kontrol.length > 0 && ukur.kontrol.every((c) => c.dalam && c.cukup) && tak.length === 0 && luar.length === 0 && !ukur.gulir_datar;
-      P.nyatakan(`JK-${varian}`, `${varian} · ${jalur}`, ok, { varian, jalur, menu_dibuka: adaTombol, kontrol: ukur.kontrol.length, di_luar: ukur.kontrol.filter((c) => !c.dalam).map((c) => c.teks), terlalu_kecil: ukur.kontrol.filter((c) => !c.cukup).map((c) => c.teks), roving: ukur.kontrol.filter((c) => c.roving).map((c) => c.teks), tak_dicapai_tab: tak, fokus_di_luar: luar, keluar: ukur.keluar, gulir_datar: ukur.gulir_datar });
+      const ok = ukur.kontrol.length > 0 && ukur.kontrol.every((c) => c.dalam && c.cukup) && tak.length === 0 && luar.length === 0 && !ukur.gulir_datar && (menuAkun === null ? (varian.startsWith("signed-out")) : (menuAkun.keluar_semua && menuAkun.akun_saya && menuAkun.di_luar.length === 0));
+      P.nyatakan(`JK-${varian}`, `${varian} · ${jalur}`, ok, { varian, jalur, menu_dibuka: adaTombol, kontrol: ukur.kontrol.length, di_luar: ukur.kontrol.filter((c) => !c.dalam).map((c) => c.teks), terlalu_kecil: ukur.kontrol.filter((c) => !c.cukup).map((c) => c.teks), roving: ukur.kontrol.filter((c) => c.roving).map((c) => c.teks), tak_dicapai_tab: tak, fokus_di_luar: luar, keluar: ukur.keluar, gulir_datar: ukur.gulir_datar, menu_akun: menuAkun });
     });
   }
   await j.selesai();
