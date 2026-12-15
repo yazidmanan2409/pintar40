@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-15 | K1-r5 @ 82d1fca5: normalisation step MET (one fail-safe note) | K1-r5-VERDICT-82d1fca5.md |
 | 2026-12-15 | K1-r4 @ e1ebc8a8: module content MET; PR gates and K1-r5 (normalisation) open | K1-r4-VERDICT-e1ebc8a8.md |
 | 2026-12-15 | K1 module a5c5c368: C4 MET; one rule left (contrary abbreviations case split) | K1-MODULE-REVIEW-a5c5c368.md |
 | 2026-12-15 | K1 module 2d3cd672 (affirmative form): read narrowed MET, Daisy cases MET, C4 (look-alike in institution name hides a contrary word) | K1-MODULE-REVIEW-2d3cd672.md |
