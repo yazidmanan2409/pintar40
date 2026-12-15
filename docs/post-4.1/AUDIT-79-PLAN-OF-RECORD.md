@@ -4260,3 +4260,4 @@ Their consequences:
 - **Code:** pending. Second Eye adds the step and the rows at a natural break in H1; H1 keeps priority.
 - **Sharon's re-review** is limited to that change, on «K1-r5 @ sha».
 - **FINAL** remains as Sharon listed it: a PR on a frozen sha after H1's merge; ci and journeys; Daisy and Z-UX; the learner-JWT run with a two-period school; the file-list check; and the learner-key digest on main after H1.
+- **K1-r5 ruling, in Sharon's words (01:35Z, confirmed 01:50Z):** «the list is closed». The three characters are separators, never letters or digits, so none can hide a stage word or a numeral. Her test cases are with Second Eye, as code points.
