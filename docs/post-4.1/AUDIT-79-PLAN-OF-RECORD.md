@@ -4302,3 +4302,11 @@ Their consequences:
   - Module-MET; the PR waits for H1's merge.
 - **Open PRs:** #57, #56 and #9 are outside the F/G/H queue and unchanged; nothing to act on.
 - **02:23Z:** Sharon moved her verdict to «K1-r5 @ e1a93ed8». Between 82d1fca5 and e1a93ed8 only the selftest changed; I verified this. Her verdict, normalisation step MET, now stands on e1a93ed8.
+
+**15 Dec 03:22Z: check-in. H1-r1 stalled on a handoff, now unblocked.**
+- **The stall:** Second Eye (66fb7ca5, idle since 02:25Z) was waiting for Z-UX's L-06 result. Z-UX (idle, verdict held for the PR sha) had pushed only the L-06 measure script (48c3f2d1) and the L-52 correction (45df0ee5).
+- **What I did:** asked Z-UX to send Second Eye a one-line result per item, and asked Second Eye to push his unpushed work, then go to S2 and the PR (closing L-06 as not reproduced if that is the result).
+- **K1-r5:** e1a93ed8, unchanged.
+- **main:** f0831aa1, unchanged.
+- **Open PRs:** #57, #56 and #9 are outside the queue.
+- **Lesson:** two parties each waiting on the other is the same failure as crossed messages. A measure is not delivered until the builder has its result.
