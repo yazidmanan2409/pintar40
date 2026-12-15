@@ -4483,3 +4483,18 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
 - journeys 49479409273: A PASS; B 84/2 (S21g, S22b), RELEASE_SHA 829668c9 confirmed. NOT a product failure and NOT evidence about the fix: the run was dispatched with ref=main, so the walk script (harness/audit/journey.mjs) came from main, and only the app was checked out at 829668c9. The observed lines («Pelajaran 1 dari 4, halaman 1 dari 3», «Lesson 1 of 4, page 1 of 3», first page to «halaman 3 dari 3») satisfy the 829668c9 predicates; they fail main's old «Halaman» predicates.
 - Cause: Bob's dispatch recipe (ref=main) is wrong whenever the candidate changes audit/. It was also how 1ae787aa's run was dispatched. A knowable error, Bob's own; said plainly, no new rule.
 - On resume: dispatch journeys with ref=ar79/h1-layout and inputs[ref]=829668c9 (harness and app from the same commit), then check RELEASE_SHA and that the harness checkout is 829668c9. Until that is green, H1 is not complete.
+
+### 15 Dec ~07:15Z · owner: stop for today; resumption point
+Owner: leave it until tomorrow; no further work today, including verification reruns. Preparation and the application of lessons learned are addressed collectively before development resumes.
+
+Completed results (preserved):
+- main f0831aa1: P1, W1, F1, #83, KB #85 merged.
+- H1-r1, PR #86, head 829668c9 (branch ar79/h1-layout): ci 49478825872 SUCCESS 19/19 incl. «selftest contract» (counts as the full suite, Sharon's ruling). Sharon content MET at 1ae787aa, delta to 829668c9 MET. Daisy words and screens PASS (carried). Z-UX walk on f81e98c3 (carried). «Keluar» contrast closed (L-41, L-53). 1ae787aa: S2 rerun PASS 1817/0, plants and redcase PASS.
+- Journeys 49479409273 on 829668c9: not valid evidence (walk script from main); see ~07:10Z.
+- K1-r5: module MET at e1a93ed8; spec record f329a6ac; change-impact inventory 0d2bdf82 (ARK1-DAMPAK.md); Daisy restart note fac3ef8d. Second Eye resume note ar79/h1-records 91f5f5b6. Sharon saved at f2ef9602.
+
+Exact resumption point (after the owner's session on preparation):
+1. H1: journeys dispatched with ref=ar79/h1-layout, inputs[ref]=829668c9; confirm RELEASE_SHA and harness commit are both 829668c9.
+2. H1: Z-UX after-walk (pill and title digests; 320/390/1280 reachability), then Sharon's FINAL on «H1-r1 @ 829668c9», then sha-pinned merge of #86.
+3. After H1: Pete's KB gates PR (claude/kb-gates-15dec fa821ee0); K1 merges main, open question for Second Eye (which node is the Tingkat), Bob checks 0d2bdf82 against the K1 diff, then S2 and PR.
+4. Later: A2A-L03 as its own unit; M1-r1 unchanged (381bcd66).
