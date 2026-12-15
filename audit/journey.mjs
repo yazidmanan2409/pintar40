@@ -1974,9 +1974,11 @@ await step("S21g", "a student switches the screens to English with «EN» and ba
     const en = await bacaPelajaran();
     rec.shots.push(await shot(s, "j6-14-pelajaran-en"));
     await s.locator(".pin-lang").getByRole("button", { name: "ID", exact: true }).first().click();
-    await s.locator("p.pin-lpos span", { hasText: "Halaman" }).first().waitFor({ timeout: SLOW });
+    await s.locator("p.pin-lpos span", { hasText: /^Pelajaran \d+ dari \d+, halaman \d+ dari \d+$/ }).first().waitFor({ timeout: SLOW });
     const id2 = norm(await s.locator("p.pin-lpos span").first().innerText().catch(() => ""));
-    const ok = /^Halaman /.test(id1.posisi) && /^Page /.test(en.posisi) && /^Halaman /.test(id2)
+    // H1-r1 (L-51): the lesson says where the reader is in ONE line, lesson and page, in the reader's language
+    const BENTUK_ID = /^Pelajaran \d+ dari \d+, halaman \d+ dari \d+$/;
+    const ok = BENTUK_ID.test(id1.posisi) && /^Lesson \d+ of \d+, page \d+ of \d+$/.test(en.posisi) && BENTUK_ID.test(id2)
       && !!id1.isi && en.isi === id1.isi;
     if (!ok) rec.verdict = "FAIL";
     await sc.close();
@@ -2655,7 +2657,11 @@ await step("S22b", "the teacher asks the learner under the target to read two le
     const tandaBeranda = await s.locator(`#pin-diminta li[data-dibaca="ya"]`).count();
     rec.shots.push(await shot(s, "m3-ulang-dibaca"));
     notes.push(`the lesson opened at "${awal}" and was read to "${akhir}"; marked read again: ${dibaca}; her home shows ${tandaBeranda} read`);
-    if (!/^Halaman 1\//.test(awal) || dibaca !== "1" || tandaBeranda !== 1) rec.verdict = "FAIL";
+    // H1-r1 (L-51): the one position line: opens on the first page and ends on the last page of the same lesson
+    const mAwal = /^Pelajaran \d+ dari \d+, halaman 1 dari (\d+)$/.exec(awal);
+    const mAkhir = /^Pelajaran \d+ dari \d+, halaman (\d+) dari (\d+)$/.exec(akhir);
+    const awalDanAkhirBenar = !!mAwal && !!mAkhir && mAkhir[1] === mAkhir[2] && mAkhir[2] === mAwal[1] && Number(mAwal[1]) > 1;
+    if (!awalDanAkhirBenar || dibaca !== "1" || tandaBeranda !== 1) rec.verdict = "FAIL";
   } finally {
     await sc.close();
   }

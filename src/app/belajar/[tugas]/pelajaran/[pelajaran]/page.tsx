@@ -76,10 +76,8 @@ export default async function Pelajaran(
           ← {s("cycle.title")}
         </Link>
         <div className="pin-head">
-          <p className="pin-eyebrow">
-            {s("lesson.title")} {format.number(idx + 1, locale)} {s("siklus.dari")}{" "}
-            {format.number(all.length, locale)} · {lesson.modul}
-          </p>
+          {/* H1 · L-51: the lesson and page counts are one line under the page (LessonPlayer), not two competing numbers */}
+          {lesson.modul ? <p className="pin-eyebrow">{lesson.modul}</p> : null}
           <h1 className="pin-h1">{lesson.judul}</h1>
           {lesson.ringkasan ? <p className="pin-intro"><TeksBaris teks={lesson.ringkasan} /></p> : null}
           {lesson.halaman ? (
@@ -102,6 +100,8 @@ export default async function Pelajaran(
             saveProgress={saveLessonProgress}
             savedNote={s("lesson.saved")}
             locale={locale}
+            pelajaranKe={idx + 1}
+            pelajaranTotal={all.length}
             ulang={ulang}
             tandaiUlang={ulang ? tandaiBacaUlang : null}
           />

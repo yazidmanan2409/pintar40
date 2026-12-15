@@ -9543,6 +9543,61 @@
       "id": "F1-B05",
       "runner": "static",
       "proves": "AR-79 F1 (Sharon's W1-G01-style condition), selftest/f1-bentuk.test.ts executes the refusal sentence of every code of the sitting contract in Indonesian and English and compares a digest per code with selftest/f1-bentuk.golden.json captured from the page's own fill before the form showed it by its field; two plants change the digest"
+    },
+    {
+      "id": "H1-G01",
+      "runner": "static",
+      "proves": "AR-79 H1, selftest/h1-pagar.test.ts executes the structural cache and auth guard (selftest/h1-pagar.ts) over fixture diffs and reads its output: every cache or auth path shape, every changed line that names a cache or header rule, an importer of the no-store helper and a path outside the allow-list is refused, clean layout and CSS diffs pass; seven source plants each let a forbidden diff through and are caught"
+    },
+    {
+      "id": "H1-L01",
+      "runner": "static",
+      "proves": "AR-79 H1 (L-01), selftest/h1-tautan.test.ts reads the rule in src/app/experience.css and src/app/globals.css and reads its output: a classless link in running text is underlined, navigation, header, footer, tab strips and the sign-in screens are excluded, the global link rule is not flipped; six source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-K03",
+      "runner": "static",
+      "proves": "AR-79 H1 (K-3, L-41, L-53), selftest/h1-keluar.test.ts reads the rule .pin-sesi-keluar in src/app/experience.css and the token in src/app/globals.css and reads its output: the boundary of Keluar is --line-control at 3:1 or more on both surfaces and no later rule weakens it; three source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-PIL",
+      "runner": "static",
+      "proves": "AR-79 H1 (H2), selftest/h1-pil.test.ts reads src/app/experience.css and reads its output: the pill's base, five tones, the success mark and the icon form are each defined exactly once in one block, and every other rule naming the pill is a component's layout only; four source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-PILL-TEKS",
+      "runner": "static",
+      "proves": "AR-79 H1 (H2, text twin), selftest/h1-pil.test.ts reads every .tsx file under src/ and reads its output: every element that draws a pill carries text of its own, so a tone never stands alone; three source plants (no text, an icon alone, a map-taken class with no text) are seen"
+    },
+    {
+      "id": "H1-JUDUL",
+      "runner": "static",
+      "proves": "AR-79 H1 (commit 8), selftest/h1-judul.test.ts executes the title template with t() in both languages and reads src/app/layout.tsx and reads its output: the title digest is equal in Indonesian and English to what it was, the name is taken through the page's own locale with no read of its own, and the ratchet no longer lists the file; three source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-L50",
+      "runner": "static",
+      "proves": "AR-79 H1 (L-50), selftest/h1-hasil.test.ts reads src/components/siklus/HasilBersertifikasi.tsx and src/app/experience.css and reads its output: the certified result's three closing paragraphs carry pin-hasil-baris and the class gives them a top margin of at least --space-2; five source plants each turn the predicate red; no word changes"
+    },
+    {
+      "id": "H1-L87",
+      "runner": "static",
+      "proves": "AR-79 H1 (L-87), selftest/h1-posisi.test.ts executes the lookup in both languages and reads src/app/belajar/_components/ItemPlayer.tsx and reads its output: the question dots are hidden from the reader instead of an image and the position is said once in a visually hidden line, Soal 1 dari 3 and Question 1 of 3; three source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-L04",
+      "runner": "static",
+      "proves": "AR-79 H1 (L-04), selftest/h1-posisi.test.ts executes the lookup in both languages and reads src/app/mengajar/[kelas]/ulang/page.tsx and reads its output: the retake page states the target as a sentence with the formatted figure and the lone lowercase word is gone; the target sentence sits inside the Murid group under its heading, as the group's hint and its description (aria-describedby), and not in the page head; six source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-L51",
+      "runner": "static",
+      "proves": "AR-79 H1 (L-51), selftest/h1-posisi.test.ts executes src/lib/posisi-pelajaran.ts in both languages over every combination of lesson and page counts and reads src/app/belajar/_components/LessonPlayer.tsx and the lesson page and reads its output: one polite position line, the reduced forms, nothing when both counts are one, and the two old counters gone; four source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-L06",
+      "runner": "static",
+      "proves": "AR-79 H1 (L-06), selftest/h1-struktur-hasil.test.ts reads src/components/struktur/PanelStruktur.tsx and reads its output: the structure panel's two result lines sit in wrappers with no live-region attribute so a refusal or a success is announced once by the line's own role; three source plants each turn the predicate red; no word changes"
     }
   ]
 }

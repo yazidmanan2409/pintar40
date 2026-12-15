@@ -233,6 +233,14 @@ import { e7AppTests } from "./e7-app.test";
 import { e7bDbTests } from "./e7b-db.test";
 import { randTests } from "./rand-db.test";
 import { f1BentukTests } from "./f1-bentuk.test";
+import { h1PagarTests } from "./h1-pagar.test";
+import { h1TautanTests } from "./h1-tautan.test";
+import { h1KeluarTests } from "./h1-keluar.test";
+import { h1PilTests } from "./h1-pil.test";
+import { h1JudulTests } from "./h1-judul.test";
+import { h1HasilTests } from "./h1-hasil.test";
+import { h1PosisiTests } from "./h1-posisi.test";
+import { h1StrukturHasilTests } from "./h1-struktur-hasil.test";
 import { e7bAppTests } from "./e7b-app.test";
 import { p1DbTests } from "./p1-db.test";
 import { a1Tests } from "./a1.test";
@@ -2468,6 +2476,14 @@ export const staticTests: SelfTest[] = [
   ...e7bDbTests,
   ...randTests,
   ...f1BentukTests,
+  ...h1PagarTests,
+  ...h1TautanTests,
+  ...h1KeluarTests,
+  ...h1PilTests,
+  ...h1JudulTests,
+  ...h1HasilTests,
+  ...h1PosisiTests,
+  ...h1StrukturHasilTests,
   ...e7bAppTests,
   ...p1DbTests,
   ...b0LayarTests.filter((x) => x.id === "B0-K02"),

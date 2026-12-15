@@ -735,10 +735,13 @@ export default function ItemPlayer(props: ItemPlayerProps) {
           </span>
         ) : (
           // §1: dots, never a percent bar and never a countdown-feeling timer
-          <span className="pin-dots" role="img" aria-label={`${kata("pretest.progress")} ${index + 1}/${paper.length}`}>
+          <span className="pin-dots">
+            {/* H1 · L-87: the dots are a picture, hidden from the reader; the position is said once, in words */}
+            <span className="pin-sr">{isi(kata("pretest.posisi"), { i: index + 1, n: paper.length })}</span>
             {paper.map((p, i) => (
               <span
                 key={p.presentedItemId}
+                aria-hidden="true"
                 className={`pin-ldot${i === index ? " pin-at" : accepted[p.presentedItemId] ? " pin-done" : ""}`}
               />
             ))}
