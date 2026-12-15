@@ -1,0 +1,34 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - group "Interface language":
+    - button "ID"
+    - button "EN" [pressed]
+  - group "The account signed in":
+    - link "My account":
+      - /url: /akun
+    - text: Not your account?
+    - button "Sign out"
+- main:
+  - text: "Time left: 179 days"
+  - button "Save & pause"
+  - button "Question list"
+  - article:
+    - heading "Pilih SEMUA langkah yang benar untuk menyelesaikan 4x − 8 = 12." [level=2]
+    - list:
+      - listitem:
+        - 'button "A Kurangi 8 dari ruas kanan saja: 4x = 4"'
+      - listitem:
+        - 'button "B Tambahkan 8 pada kedua ruas: 4x = 20" [pressed]'
+      - listitem:
+        - 'button "C Bagi ruas kiri saja dengan 4: x − 8 = 12"'
+      - listitem:
+        - 'button "D Bagi kedua ruas dengan 4: x = 5" [pressed]'
+    - button "Saved" [disabled]
+    - button "Flag this question"
+    - status: "Answered: 6 of 6."
+  - navigation:
+    - button "Back"
+    - button "Submit"
+- alert

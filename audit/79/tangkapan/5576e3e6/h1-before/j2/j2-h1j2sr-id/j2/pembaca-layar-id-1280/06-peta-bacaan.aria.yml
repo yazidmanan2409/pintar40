@@ -1,0 +1,35 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - navigation "Belajar":
+    - link "Belajar":
+      - /url: /belajar
+    - link "Sertifikat":
+      - /url: /belajar/sertifikat
+  - button "Bantuan"
+  - group "Bahasa antarmuka":
+    - button "ID" [pressed]
+    - button "EN"
+  - group "Akun yang sedang masuk":
+    - link "Akun saya":
+      - /url: /akun
+    - text: Bukan akun Anda?
+    - button "Keluar"
+- main:
+  - link "← Perjalanan belajar Anda":
+    - /url: /belajar/289ba659-a6e1-46fa-bc5a-f1edf4eca29f
+  - paragraph: Pemetaan selesai. Peta bacaan Anda sudah siap.
+  - heading "Peta Bacaan Personal" [level=1]
+  - paragraph: Mulailah dari kartu paling atas. Urutannya sudah disusun untuk Anda.
+  - paragraph: Saran dari Pemetaan Awal
+  - text: Sudah kuat Mengenali persamaan linear satu variabel. Jawaban Anda di Pemetaan Awal untuk bagian ini sudah tepat. Anda boleh membacanya sekilas. Sudah kuat Menyelesaikan persamaan linear satu variabel. Jawaban Anda di Pemetaan Awal untuk bagian ini sudah tepat. Anda boleh membacanya sekilas. Sudah kuat Menyusun persamaan dari soal cerita. Jawaban Anda di Pemetaan Awal untuk bagian ini sudah tepat. Anda boleh membacanya sekilas.
+  - paragraph: Tanda ini adalah saran urutan membaca dari hasil Pemetaan Awal. Tanda ini bukan nilai dan bukan pernyataan penguasaan.
+  - link "Buka pelajarannya":
+    - /url: /belajar/289ba659-a6e1-46fa-bc5a-f1edf4eca29f/pelajaran/4f1df9b8-b7bd-4bcc-918f-48b5da1a8916
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

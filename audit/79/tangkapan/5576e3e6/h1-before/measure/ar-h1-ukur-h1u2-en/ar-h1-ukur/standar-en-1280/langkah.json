@@ -1,0 +1,632 @@
+{
+  "perjalanan": "ar-h1-ukur",
+  "nama": "AR-F/G/H H1-MEASURE on main",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "UKUR sebelum H1, bukti SYNTHETIC (sintetis)"
+  ],
+  "mulai": "2026-12-15T00:47:16.092Z",
+  "langkah": [
+    {
+      "id": "H1-L-02masuk",
+      "judul": "L-02masuk on /masuk",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-h1-L-02masuk-_masuk"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "h1_px": 30,
+          "badan_px": 16,
+          "h1": "Selamat datang di PINTAR"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:47:17.438Z",
+      "url": "/masuk",
+      "ms": 1543
+    },
+    {
+      "id": "H1-L-03masuk",
+      "judul": "L-03masuk on /masuk",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-h1-L-03masuk-_masuk"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "kata_patah": [],
+          "lebar_h1": 400
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:47:18.981Z",
+      "url": "/masuk",
+      "ms": 1544
+    },
+    {
+      "id": "H1-L-02masukbukakembali",
+      "judul": "L-02masukbukakembali on /masuk/buka-kembali",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-h1-L-02masukbukakembali-_masuk_buka_kembali"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "h1_px": 30,
+          "badan_px": 16,
+          "h1": "Minta akun dibuka kembali"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:47:20.525Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 1512
+    },
+    {
+      "id": "H1-L-03masukbukakembali",
+      "judul": "L-03masukbukakembali on /masuk/buka-kembali",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-h1-L-03masukbukakembali-_masuk_buka_kembali"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "kata_patah": [],
+          "lebar_h1": 400
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:47:22.037Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 1517
+    },
+    {
+      "id": "H1-L-02masuklupa",
+      "judul": "L-02masuklupa on /masuk/lupa",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-h1-L-02masuklupa-_masuk_lupa"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "h1_px": 30,
+          "badan_px": 16,
+          "h1": "Lupa password"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:47:23.554Z",
+      "url": "/masuk/lupa",
+      "ms": 1537
+    },
+    {
+      "id": "H1-L-03masuklupa",
+      "judul": "L-03masuklupa on /masuk/lupa",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-h1-L-03masuklupa-_masuk_lupa"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "kata_patah": [],
+          "lebar_h1": 400
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:47:25.091Z",
+      "url": "/masuk/lupa",
+      "ms": 1533
+    },
+    {
+      "id": "H1-L-02pemeliharaan",
+      "judul": "L-02pemeliharaan on /pemeliharaan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-h1-L-02pemeliharaan-_pemeliharaan"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "h1_px": 30,
+          "badan_px": 16,
+          "h1": "Selamat datang di PINTAR"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:47:26.624Z",
+      "url": "/masuk",
+      "ms": 1538
+    },
+    {
+      "id": "H1-L-03pemeliharaan",
+      "judul": "L-03pemeliharaan on /pemeliharaan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-h1-L-03pemeliharaan-_pemeliharaan"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "kata_patah": [],
+          "lebar_h1": 400
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:47:28.162Z",
+      "url": "/masuk",
+      "ms": 1530
+    },
+    {
+      "id": "H1-L-02verifikasitidakadatokenini",
+      "judul": "L-02verifikasitidakadatokenini on /verifikasi/tidak-ada-token-ini",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-h1-L-02verifikasitidakadatokenini-_verifikasi_tidak_ada_to"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "h1_px": 30,
+          "badan_px": 16,
+          "h1": "Verifikasi Sertifikat"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:47:29.692Z",
+      "url": "/verifikasi/tidak-ada-token-ini",
+      "ms": 1528
+    },
+    {
+      "id": "H1-L-03verifikasitidakadatokenini",
+      "judul": "L-03verifikasitidakadatokenini on /verifikasi/tidak-ada-token-ini",
+      "hasil": "SAMPAI",
+      "layar": [
+        "10-h1-L-03verifikasitidakadatokenini-_verifikasi_tidak_ada_to"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "kata_patah": [],
+          "lebar_h1": 512
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:47:31.221Z",
+      "url": "/verifikasi/tidak-ada-token-ini",
+      "ms": 1514
+    },
+    {
+      "id": "H1-L-07",
+      "judul": "L-07 on /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "11-h1-L-07-_konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": true,
+          "baris": 2,
+          "tautan_terlihat": 1,
+          "teks": "Report a problemReport a problem",
+          "lebar": 162
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:47:40.568Z",
+      "url": "/konfigurasi",
+      "ms": 33538
+    },
+    {
+      "id": "H1-L-40",
+      "judul": "L-40 on /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-h1-L-40-_konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "label": [
+            12,
+            82,
+            789
+          ],
+          "nama": [
+            90,
+            207,
+            800
+          ],
+          "jarak_px": 8,
+          "satu_baris": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:48:14.106Z",
+      "url": "/konfigurasi",
+      "ms": 33619
+    },
+    {
+      "id": "H1-L-41",
+      "judul": "L-41 on /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "13-h1-L-41-_konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": true,
+          "border_px": "0px",
+          "border_warna": "rgb(140, 59, 59)",
+          "nisbah_batas": 7.49,
+          "ukuran": [
+            212,
+            44
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:48:47.725Z",
+      "url": "/konfigurasi",
+      "ms": 33791
+    },
+    {
+      "id": "H1-L-42",
+      "judul": "L-42 on /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "14-h1-L-42-_konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "tombol": [
+            {
+              "teks": "ID",
+              "w": 44,
+              "h": 44,
+              "tekan": "false"
+            },
+            {
+              "teks": "EN",
+              "w": 49,
+              "h": 44,
+              "tekan": "true"
+            }
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:49:21.516Z",
+      "url": "/konfigurasi",
+      "ms": 33821
+    },
+    {
+      "id": "H1-L-01",
+      "judul": "L-01 on /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "15-h1-L-01-_konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": true,
+          "tautan": 12,
+          "tanpa_garis": 12,
+          "contoh": [
+            {
+              "teks": "Struktur sekolah",
+              "garis": "none"
+            },
+            {
+              "teks": "Batas ketuntasan",
+              "garis": "none"
+            },
+            {
+              "teks": "Kenaikan kelas dan kelulusan",
+              "garis": "none"
+            },
+            {
+              "teks": "Sistem & Konfigurasi",
+              "garis": "none"
+            }
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:49:55.337Z",
+      "url": "/konfigurasi",
+      "ms": 3338
+    },
+    {
+      "id": "H1-L-153b",
+      "judul": "L-153b on /konfigurasi/staf",
+      "hasil": "SAMPAI",
+      "layar": [
+        "16-h1-L-153b-_konfigurasi_staf"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "tumpang": [],
+          "kartu": 1
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:49:58.675Z",
+      "url": "/konfigurasi/staf",
+      "ms": 2126
+    },
+    {
+      "id": "H1-L-153",
+      "judul": "L-153 on /akun",
+      "hasil": "SAMPAI",
+      "layar": [
+        "17-h1-L-153-_akun"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "tumpang": [],
+          "kartu": 8
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:50:00.801Z",
+      "url": "/akun",
+      "ms": 2481
+    },
+    {
+      "id": "H1-L-110",
+      "judul": "L-110 on /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "18-h1-L-110-_konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "terbuka": 2,
+          "di_luar": [],
+          "jendela": [
+            1280,
+            900
+          ]
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:50:03.282Z",
+      "url": "/konfigurasi",
+      "ms": 34405
+    },
+    {
+      "id": "H1-L-111",
+      "judul": "L-111 on /edukator/ringkasan?kelas=a0afca94-4983-4e65-85b6-b41cda362a76&dari=kelas",
+      "hasil": "SAMPAI",
+      "layar": [
+        "19-h1-L-111-_edukator_ringkasan_kela"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "judul_tanpa_spasi_untuk_pembaca": 0,
+          "judul": [
+            {
+              "teks": "Section AStudents",
+              "teks_visivel": "Section ⏎ A ⏎ Students",
+              "rapat_di_pembaca": false,
+              "atas": 348
+            },
+            {
+              "teks": "Section BMastery by topic",
+              "teks_visivel": "Section ⏎ B ⏎ Mastery by topic",
+              "rapat_di_pembaca": false,
+              "atas": 671
+            },
+            {
+              "teks": "Section CSpread of Mastery Check results",
+              "teks_visivel": "Section ⏎ C ⏎ Spread of Mastery Check results",
+              "rapat_di_pembaca": false,
+              "atas": 787
+            },
+            {
+              "teks": "Section DGain",
+              "teks_visivel": "Section ⏎ D ⏎ Gain",
+              "rapat_di_pembaca": false,
+              "atas": 903
+            },
+            {
+              "teks": "Section ERecurring misunderstandings",
+              "teks_visivel": "Section ⏎ E ⏎ Recurring misunderstandings",
+              "rapat_di_pembaca": false,
+              "atas": 1019
+            },
+            {
+              "teks": "Section FOther figures",
+              "teks_visivel": "Section ⏎ F ⏎ Other figures",
+              "rapat_di_pembaca": false,
+              "atas": 1135
+            },
+            {
+              "teks": "Comprehension",
+              "teks_visivel": "Comprehension",
+              "rapat_di_pembaca": false,
+              "atas": 1200
+            },
+            {
+              "teks": "Section GWhat next",
+              "teks_visivel": "Section ⏎ G ⏎ What next",
+              "rapat_di_pembaca": false,
+              "atas": 1309
+            }
+          ],
+          "rapat": [],
+          "footer": {
+            "kiri": 272,
+            "kanan": 1256,
+            "lebar_jendela": 1280
+          }
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:50:46.209Z",
+      "url": "/edukator/ringkasan",
+      "ms": 2337
+    },
+    {
+      "id": "H1-L-05",
+      "judul": "L-05 on /mengajar/a0afca94-4983-4e65-85b6-b41cda362a76/ulang?penugasan=c71b623d-bae0-44b5-9b3e-e4c897c78881&murid=27f6475b-1646-43e8-bbd5-d2d89fa725ab",
+      "hasil": "SAMPAI",
+      "layar": [
+        "20-h1-L-05-_mengajar_a0afca94_4983_"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "pemisah": 2,
+          "di_awal_baris": 0
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:50:48.546Z",
+      "url": "/mengajar/a0afca94-4983-4e65-85b6-b41cda362a76/ulang",
+      "ms": 2443
+    },
+    {
+      "id": "H1-L-39mengajaraafc",
+      "judul": "L-39mengajaraafc on /mengajar/a0afca94-4983-4e65-85b6-b41cda362a76",
+      "hasil": "SAMPAI",
+      "layar": [
+        "21-h1-L-39mengajaraafc-_mengajar_a0afca94_4983_"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "chevron": 1,
+          "tidak_di_tepi_kanan": 0
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:50:50.989Z",
+      "url": "/mengajar/a0afca94-4983-4e65-85b6-b41cda362a76",
+      "ms": 2677
+    },
+    {
+      "id": "H1-L-39konfigurasi",
+      "judul": "L-39konfigurasi on /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "22-h1-L-39konfigurasi-_konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "chevron": 1,
+          "tidak_di_tepi_kanan": 0
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:50:53.666Z",
+      "url": "/konfigurasi",
+      "ms": 2064
+    },
+    {
+      "id": "H1-L-04",
+      "judul": "«Minta membaca lagi»: the lone «target» line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "23-h1-L-04-ulang"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "ada": 1,
+          "teks": [
+            "target 70%"
+          ],
+          "huruf_kecil": true
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:50:55.730Z",
+      "url": "/mengajar/a0afca94-4983-4e65-85b6-b41cda362a76/ulang",
+      "ms": 2395
+    },
+    {
+      "id": "H1-L-159",
+      "judul": "the tour card at first sign-in",
+      "hasil": "SAMPAI",
+      "layar": [
+        "24-h1-L-159-tur"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "ada": true,
+          "kotak": [
+            276,
+            152,
+            696,
+            418
+          ],
+          "jendela": [
+            1280,
+            900
+          ],
+          "keluar_jendela": false,
+          "anak_terpotong": 1,
+          "teks": "PINTAR tourStep 1 of 71 / 7IDSkip tourStart from this listEverything assigned is here, already in order. Begin with the "
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:50:58.483Z",
+      "url": "/belajar",
+      "ms": 4509
+    },
+    {
+      "id": "H1-L-06",
+      "judul": "a refused workbook: the same sentence in two live regions?",
+      "hasil": "SAMPAI",
+      "layar": [],
+      "amatan": [],
+      "data": {},
+      "tab": 0,
+      "t0": "2026-12-15T00:51:10.709Z",
+      "url": "/studio/unggah",
+      "ms": 2006
+    }
+  ],
+  "selesai": "2026-12-15T00:51:12.715Z",
+  "sampai_akhir": true
+}

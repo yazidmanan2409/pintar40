@@ -1,0 +1,29 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- alert
+- banner:
+  - text: PINTAR
+  - group "Bahasa antarmuka":
+    - button "ID" [pressed]
+    - button "EN"
+  - group "Akun yang sedang masuk":
+    - link "Akun saya":
+      - /url: /akun
+    - text: Bukan akun Anda?
+    - button "Keluar"
+- main:
+  - img "Soal 3/3"
+  - article:
+    - heading "Manakah yang merupakan persamaan linear satu variabel?" [level=2]
+    - list:
+      - listitem:
+        - button "A x + y = 5"
+      - listitem:
+        - button "B x² = 16"
+      - listitem:
+        - button "C x + 4 = 9" [pressed]
+      - listitem:
+        - button "D 3 + 4 = 7"
+  - navigation:
+    - button "Kembali"
+    - button "Selesaikan pemetaan"

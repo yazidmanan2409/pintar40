@@ -1,0 +1,32 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Account activation
+  - group "The account signed in":
+    - button "Sign out"
+  - button "Open menu"
+- main:
+  - paragraph: Accounts
+  - heading "Activate accounts" [level=1]
+  - paragraph:
+    - text: "People your school has recorded who cannot sign in yet. Choose how each one signs in: with email, or with a class card and PIN. For teachers and staff, give their role in Roles & access first, then activate them with email. PINTAR sends no email or message of any kind when the account is made. For an email account, ask the person to activate it at"
+    - strong: 127.0.0.1:3999/aktifkan
+    - text: .
+  - paragraph:
+    - link "Correct a person's details":
+      - /url: /aktivasi/orang
+    - text: · A wrong email, a name or a username of someone who already has an account.
+  - paragraph: Nobody is waiting for an account. People newly recorded on Pendataan appear here.
+  - region "Lost or damaged card":
+    - heading "Lost or damaged card" [level=2]
+    - paragraph: Issue a new card for a student whose card is lost or damaged. The old card stops working at once; their account, class and all their learning stay.
+    - paragraph: No student has a class card yet.
+  - region "A student who becomes staff":
+    - heading "A student who becomes staff" [level=2]
+    - paragraph: "A class card is for students only. When a student becomes staff, turn their card into an email account first. They stay the same person: the same school registration number, classes and all their learning stay. Once they have activated that email account, give them their role."
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

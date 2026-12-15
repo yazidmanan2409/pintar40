@@ -1,0 +1,23 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Studio
+  - group "Akun yang sedang masuk":
+    - button "Keluar"
+  - button "Buka menu"
+- main:
+  - heading "Studio" [level=1]
+  - navigation "Studio":
+    - link "Studio":
+      - /url: /studio
+    - link "Buat Paket":
+      - /url: /studio/unggah
+    - link "Pustaka PINTAR":
+      - /url: /studio/kanonik
+    - link "Bank Soal":
+      - /url: /studio/bank
+  - paragraph: Tidak ada yang menunggu tindakan Anda di Studio.
+  - heading "Paket Pembelajaran" [level=2]
+  - link "Barisan Bilangan Kanon Matematika · Kelas 8 · PINTAR Kurikulum Nasional ✓ Terbit":
+    - /url: /studio/paket/0e608e90-550a-4fe1-9dfd-3389dc500c82
+- alert

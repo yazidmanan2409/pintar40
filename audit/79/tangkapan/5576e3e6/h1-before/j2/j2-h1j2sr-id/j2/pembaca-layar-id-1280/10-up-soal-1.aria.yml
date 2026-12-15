@@ -1,0 +1,35 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - group "Bahasa antarmuka":
+    - button "ID" [pressed]
+    - button "EN"
+  - group "Akun yang sedang masuk":
+    - link "Akun saya":
+      - /url: /akun
+    - text: Bukan akun Anda?
+    - button "Keluar"
+- main:
+  - text: Sisa waktu 179 hari
+  - button "Simpan & Jeda"
+  - button "Daftar soal"
+  - article:
+    - heading "Berapakah x jika 2x + 3 = 11?" [level=2]
+    - list:
+      - listitem:
+        - button "A 7"
+      - listitem:
+        - button "B 8"
+      - listitem:
+        - button "C 14"
+      - listitem:
+        - button "D 4"
+    - button "Simpan jawaban ini" [disabled]
+    - button "Tandai soal ini"
+    - paragraph: Pilih satu jawaban dulu.
+    - status
+  - navigation:
+    - button "Kembali" [disabled]
+    - button "Berikutnya"
+- alert

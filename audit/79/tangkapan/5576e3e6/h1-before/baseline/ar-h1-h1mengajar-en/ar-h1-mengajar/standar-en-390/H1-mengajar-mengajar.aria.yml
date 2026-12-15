@@ -1,0 +1,28 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Classes
+  - group "The account signed in":
+    - button "Sign out"
+  - button "Open menu"
+- main:
+  - text: SMP Sintetis Rajawali TA 2026/2027
+  - paragraph: Tuesday, 15 Dec 2026
+  - heading "Good morning, Lina Marlina" [level=1]
+  - paragraph: The one thing most worth doing first, then the classes in your teaching scope.
+  - paragraph: Nothing is waiting on your decision.
+  - heading "Classes in your teaching scope" [level=2]
+  - paragraph: Based on the school's assignments. PINTAR does not mark a class as anyone's; what appears is the classes covered by your assignment.
+  - link "8A Matematika 1 student Prepare the next material for this class":
+    - /url: /mengajar/40ad4eb8-c610-4f88-8a2c-7b507a35f2b0
+  - heading "Currently open" [level=2]
+  - link "Pemetaan Awal — Barisan Bilangan Kanon · 8A opened Monday, 14 Dec 2026 the schedule closes Sunday, 13 Jun 2027 1/1 submitted Open":
+    - /url: /mengajar/40ad4eb8-c610-4f88-8a2c-7b507a35f2b0/siapa?penugasan=a2689405-c4e3-47e2-b948-7e0009eff077
+  - link "Uji Penguasaan — Barisan Bilangan Kanon · 8A opened Monday, 14 Dec 2026 the schedule closes Sunday, 13 Jun 2027 1/1 submitted Open":
+    - /url: /mengajar/40ad4eb8-c610-4f88-8a2c-7b507a35f2b0/siapa?penugasan=f31bee0a-cdb3-40e8-b450-614efcb287f0
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

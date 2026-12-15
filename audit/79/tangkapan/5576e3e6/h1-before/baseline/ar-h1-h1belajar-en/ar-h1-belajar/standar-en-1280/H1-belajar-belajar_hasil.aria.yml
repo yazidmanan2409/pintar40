@@ -1,0 +1,48 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - navigation "Learning":
+    - link "Learning":
+      - /url: /belajar
+    - link "Certificates":
+      - /url: /belajar/sertifikat
+  - button "Help"
+  - group "Interface language":
+    - button "ID"
+    - button "EN" [pressed]
+  - group "The account signed in":
+    - link "My account":
+      - /url: /akun
+    - text: Not your account?
+    - button "Sign out"
+- main:
+  - heading "Learning results" [level=1]
+  - paragraph: Every chapter you have worked on, up to 15 Dec 2026, 07.06 WIB. Your own results only.
+  - link "← Learning":
+    - /url: /belajar
+  - button "Print report"
+  - region "Section A Results by chapter":
+    - heading "Section A Results by chapter" [level=2]
+    - paragraph: 0 of 1 finished chapters have passed or reached their target.
+    - paragraph: "Suggested for reading again: Menentukan beda barisan aritmetika (Matematika · Barisan Bilangan Kanon)."
+    - list:
+      - listitem: Matematika · Barisan Bilangan Kanon Not passed yet · 2 of 3 questions
+  - heading "Section B Parts of each chapter" [level=2]
+  - paragraph: Each square is one question answered right in the Mastery Check.
+  - heading "Matematika · Barisan Bilangan Kanon" [level=3]
+  - list:
+    - listitem: Menentukan beda barisan aritmetika. read again
+  - heading "Section C What next" [level=2]
+  - list:
+    - listitem: Read again the parts marked «read again» (Matematika · Barisan Bilangan Kanon), then ask your teacher for the next step.
+    - listitem:
+      - link "Full result of Matematika · Barisan Bilangan Kanon":
+        - /url: /belajar/cdb6ab31-d5fc-446e-82a8-e2f66324d9ff/hasil
+- contentinfo:
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

@@ -1,0 +1,45 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Management
+  - group "The account signed in":
+    - button "Sign out"
+  - button "Open menu"
+- main:
+  - link "← Management":
+    - /url: /pimpinan
+  - text: Umum
+  - paragraph: Management
+  - heading "Umum" [level=1]
+  - region "What the evidence supports":
+    - heading "What the evidence supports" [level=2]
+    - paragraph: There are no figures to show for this part of the school yet.
+  - region "Questions students have answered":
+    - heading "Questions students have answered" [level=2]
+    - paragraph: See the questions and their keys. If a key looks wrong, you can report it.
+    - link "See the questions":
+      - /url: /pimpinan/2f141f26-9087-4c1e-bc97-6476c993df28/soal
+  - region "Students here":
+    - heading "Students here" [level=2]
+    - paragraph: Names in alphabetical order. Opening one student’s record is a separate act, and it is recorded.
+    - link "Students here":
+      - /url: /pimpinan/2f141f26-9087-4c1e-bc97-6476c993df28/murid
+  - region "The part of the school you lead":
+    - heading "The part of the school you lead" [level=2]
+    - list:
+      - listitem:
+        - link "8A":
+          - /url: /pimpinan/99e9fbf7-2899-470d-b6dd-c04ac0504ce6
+      - listitem:
+        - link "8B":
+          - /url: /pimpinan/118c7a41-4aff-445e-96f2-aa6628f0ccbe
+      - listitem:
+        - link "Kelas 8 — TA 2026/2027":
+          - /url: /pimpinan/fb49160f-d5b5-49f3-aa70-43139a90f29c
+- contentinfo:
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

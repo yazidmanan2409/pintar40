@@ -1,0 +1,55 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - button "Ciutkan navigasi" [expanded]
+  - navigation "Tempat kerja Anda":
+    - strong: PINTAR Bootstrap (OFFICIAL evidence — development and CI only)
+    - link "Konfigurasi":
+      - /url: /konfigurasi
+    - link "Pendataan":
+      - /url: /pendataan
+    - link "Aktivasi akun":
+      - /url: /aktivasi
+    - link "Studio":
+      - /url: /studio
+  - link "Laporkan masalah":
+    - /url: /lapor?dari=%2Fpendataan
+  - group "Bahasa antarmuka":
+    - button "ID" [pressed]
+    - button "EN"
+  - group "Akun yang sedang masuk":
+    - text: Masuk sebagai
+    - button "Yohana Simanjuntak":
+      - strong: Yohana Simanjuntak
+    - button "Keluar"
+- main:
+  - paragraph: Administrasi sekolah
+  - heading "Menambahkan orang" [level=1]
+  - paragraph: Unggah daftar dari spreadsheet. PINTAR memeriksanya, menunjukkan apa yang akan terjadi, lalu meminta persetujuan Anda sebelum mencatat siapa pun.
+  - region "Kode sekolah":
+    - heading "Kode sekolah" [level=2]
+    - paragraph: X9W
+    - paragraph: Kode ini sudah dipakai pada nomor registrasi sekolah yang diterbitkan, jadi tidak bisa diubah lagi.
+    - paragraph: "Contoh No. Registrasi Sekolah: X9W000001AB"
+    - paragraph: Nomor registrasi orang ini di sekolah tersebut. Berbeda dari PINTAR ID dan NIS/NISN. Nomor ini tidak menyatakan apakah orangnya murid, guru, atau pimpinan.
+  - region "Pendataan sebelumnya":
+    - heading "Pendataan sebelumnya" [level=2]
+    - paragraph: Belum ada pendataan.
+  - region "Daftar orang":
+    - heading "Daftar orang" [level=2]
+    - paragraph: Baris pertama berisi nama kolom. Koma, titik koma, atau tab sama-sama terbaca.
+    - paragraph: "Satu daftar untuk satu kelas. Cukup satu kolom «nama». Setelah daftar terbaca, pilih kelasnya sekali untuk semua baris: pada Tempat, pilih «Satu pilihan untuk semua» lalu kelasnya. Dari spreadsheet, simpan sebagai CSV atau salin barisnya ke kotak di bawah."
+    - text: nama Ani Lestari Budi Santoso Citra Dewi Pilih berkas
+    - button "Pilih berkas"
+    - paragraph: Belum dipilih
+    - text: Atau tempelkan dari spreadsheet
+    - textbox "Atau tempelkan dari spreadsheet"
+    - paragraph: Belum ada baris yang terbaca.
+- contentinfo:
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

@@ -1,0 +1,20 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Ringkasan Sekolah
+  - group "Akun yang sedang masuk":
+    - button "Keluar"
+  - button "Buka menu"
+- main:
+  - paragraph: Ringkasan Sekolah
+  - heading "Ringkasan Sekolah" [level=1]
+  - link "← Kembali ke halaman sebelumnya":
+    - /url: /
+  - paragraph: Belum ada angka yang bisa ditampilkan untuk Anda di sini.
+- contentinfo:
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

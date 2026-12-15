@@ -1,0 +1,46 @@
+- link "Skip to content":
+  - /url: "#isi"
+- alert: Learning · PINTAR
+- banner:
+  - text: PINTAR
+  - navigation "Learning":
+    - link "Learning":
+      - /url: /belajar
+    - link "Certificates":
+      - /url: /belajar/sertifikat
+  - button "Help"
+  - group "Interface language":
+    - button "ID"
+    - button "EN" [pressed]
+  - group "The account signed in":
+    - link "My account":
+      - /url: /akun
+    - text: Not your account?
+    - button "Sign out"
+- main:
+  - link "← Your learning journey":
+    - /url: /belajar/d0803143-5953-44d6-a1fe-a0fac2c86d96
+  - paragraph: Lesson 1 of 3 · Persamaan Linear Satu Variabel
+  - heading "Kalimat Terbuka dan Persamaan" [level=1]
+  - paragraph: Persamaan adalah kalimat terbuka yang memakai tanda sama dengan.
+  - paragraph: Reading section Bagian 1
+  - article:
+    - heading "Kalimat terbuka" [level=3]
+    - paragraph: Kalimat terbuka memuat variabel, sehingga benar atau salahnya belum diketahui.
+  - paragraph: Page 1/2
+  - navigation:
+    - button "Previous page" [disabled]
+    - button "Next page"
+  - 'heading "Contoh: apakah x + 4 = 9 persamaan linear satu variabel?" [level=3]'
+  - list:
+    - listitem: "1 Cari tanda sama dengan: ada, jadi ini persamaan."
+    - listitem: "2 Hitung variabelnya: hanya x, jadi satu variabel."
+  - button "Show the next step"
+  - paragraph: Your place is saved.
+  - link "Next lesson":
+    - /url: /belajar/d0803143-5953-44d6-a1fe-a0fac2c86d96/pelajaran/72da4bfc-b305-4860-92da-b807cbb6131c
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com

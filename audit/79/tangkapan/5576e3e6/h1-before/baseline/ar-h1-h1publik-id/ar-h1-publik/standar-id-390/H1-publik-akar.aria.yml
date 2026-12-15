@@ -1,0 +1,12 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- main:
+  - paragraph: PINTAR
+  - heading "Mau ke mana hari ini?" [level=1]
+  - link "Saya mau belajar":
+    - /url: /masuk?pintu=belajar
+  - link "Saya mengajar":
+    - /url: /masuk?pintu=mengajar
+  - link "Saya mengelola sekolah":
+    - /url: /masuk?pintu=mengelola
+- alert

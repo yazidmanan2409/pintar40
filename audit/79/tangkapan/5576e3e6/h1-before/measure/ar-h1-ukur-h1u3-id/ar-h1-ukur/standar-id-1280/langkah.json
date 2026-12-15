@@ -1,0 +1,57 @@
+{
+  "perjalanan": "ar-h1-ukur",
+  "nama": "AR-F/G/H H1-MEASURE on main",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "UKUR sebelum H1, bukti SYNTHETIC (sintetis)"
+  ],
+  "mulai": "2026-12-15T01:01:07.219Z",
+  "langkah": [
+    {
+      "id": "H1-L-07",
+      "judul": "L-07 on /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-h1-L-07-_konfigurasi"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "reproduksi": false,
+          "baris": 1,
+          "tautan_terlihat": 1,
+          "teks": "Laporkan masalahLaporkan masalah",
+          "lebar": 166
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T01:01:16.233Z",
+      "url": "/konfigurasi",
+      "ms": 33239
+    },
+    {
+      "id": "H1-L-06",
+      "judul": "a refused workbook: the same sentence in two live regions?",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-h1-L-06-unggah"
+      ],
+      "amatan": [],
+      "data": {
+        "ukuran": {
+          "regio": [],
+          "kalimat_ganda": []
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T01:02:06.696Z",
+      "url": "/",
+      "ms": 6022
+    }
+  ],
+  "selesai": "2026-12-15T01:02:12.718Z",
+  "sampai_akhir": true
+}

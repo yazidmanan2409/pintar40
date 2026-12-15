@@ -1,0 +1,32 @@
+EVIDENCE PACKAGE · AR-F/G/H H1 BEFORE walk · mengajar
+Run validity: ACCEPTED
+Product commit: 5576e3e6c632e3fd23f20be4c26946196034fec6 (siap.sh --app READY: siap: disk ok (46.2G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 5331 from /home/user/ard2, stamped 5576e3e6c632); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-h1-h1mengajar-id); READY; last migration after load 20270202100000)
+Script commit: 2dc6f1072d5572f13414a19aed61c2eb6d1dffad
+Run: 2026-12-14T23:55:50.176Z to 2026-12-14T23:57:44.024Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: main: 5576e3e6c632e3fd23f20be4c26946196034fec6 at the start (2026-12-14T23:55:51.520Z), 5576e3e6c632e3fd23f20be4c26946196034fec6 at the end (2026-12-14T23:57:43.576Z); asked 5576e3e6c632e3fd23f20be4c26946196034fec6: SAME
+Steps: 15 REACHED, 0 STOPPED. Assertions: 15 HIJAU, 0 MERAH (3 file(s) ar-h1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 15 PNG(s).
+Stated limit: a BASELINE: nothing is judged except that each page drew; pills, chrome and colour-only candidates are recorded for the after-walk diff; the screen reader pass is the accessibility tree, not a live reader
+Files:
+  ar-h1-mengajar/standar-id-1280/ar-h1.jsonl
+  ar-h1-mengajar/standar-id-320/ar-h1.jsonl
+  ar-h1-mengajar/standar-id-390/ar-h1.jsonl
+  ar-h1-mengajar/standar-id-1280/langkah.json
+  ar-h1-mengajar/standar-id-320/langkah.json
+  ar-h1-mengajar/standar-id-390/langkah.json
+  ar-h1-mengajar/standar-id-1280/01-H1-mengajar-mengajar.png
+  ar-h1-mengajar/standar-id-1280/02-H1-mengajar-mengajar_02c6740c_a4ec_486a_b3ab_8c460c4.png
+  ar-h1-mengajar/standar-id-1280/03-H1-mengajar-edukator_ringkasan_kelas_02c6740c_a4ec_4.png
+  ar-h1-mengajar/standar-id-1280/04-H1-mengajar-lapor.png
+  ar-h1-mengajar/standar-id-1280/05-H1-mengajar-lapor_saya.png
+  ar-h1-mengajar/standar-id-320/01-H1-mengajar-mengajar.png
+  ar-h1-mengajar/standar-id-320/02-H1-mengajar-mengajar_02c6740c_a4ec_486a_b3ab_8c460c4.png
+  ar-h1-mengajar/standar-id-320/03-H1-mengajar-edukator_ringkasan_kelas_02c6740c_a4ec_4.png
+  ar-h1-mengajar/standar-id-320/04-H1-mengajar-lapor.png
+  ar-h1-mengajar/standar-id-320/05-H1-mengajar-lapor_saya.png
+  ar-h1-mengajar/standar-id-390/01-H1-mengajar-mengajar.png
+  ar-h1-mengajar/standar-id-390/02-H1-mengajar-mengajar_02c6740c_a4ec_486a_b3ab_8c460c4.png
+  ar-h1-mengajar/standar-id-390/03-H1-mengajar-edukator_ringkasan_kelas_02c6740c_a4ec_4.png
+  ar-h1-mengajar/standar-id-390/04-H1-mengajar-lapor.png
+  ar-h1-mengajar/standar-id-390/05-H1-mengajar-lapor_saya.png

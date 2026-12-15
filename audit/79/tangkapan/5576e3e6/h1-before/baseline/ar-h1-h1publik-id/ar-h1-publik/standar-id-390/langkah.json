@@ -1,0 +1,80 @@
+{
+  "perjalanan": "ar-h1-publik",
+  "nama": "AR-F/G/H H1 BEFORE · publik",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "BASELINE sebelum H1, bukti SYNTHETIC (sintetis)"
+  ],
+  "mulai": "2026-12-15T00:08:37.526Z",
+  "langkah": [
+    {
+      "id": "H1-publik-akar",
+      "judul": "publik: /",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-H1-publik-akar"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:08:38.949Z",
+      "url": "/",
+      "ms": 1583
+    },
+    {
+      "id": "H1-publik-masuk",
+      "judul": "publik: /masuk",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-H1-publik-masuk"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/masuk"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:08:40.532Z",
+      "url": "/masuk",
+      "ms": 1539
+    },
+    {
+      "id": "H1-publik-pemeliharaan",
+      "judul": "publik: /pemeliharaan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-H1-publik-pemeliharaan"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/masuk"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:08:42.071Z",
+      "url": "/masuk",
+      "ms": 1553
+    },
+    {
+      "id": "H1-publik-verifikasi_tidak_ada_token_ini",
+      "judul": "publik: /verifikasi/tidak-ada-token-ini",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-H1-publik-verifikasi_tidak_ada_token_ini"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/verifikasi/tidak-ada-token-ini"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T00:08:43.624Z",
+      "url": "/verifikasi/tidak-ada-token-ini",
+      "ms": 1560
+    }
+  ],
+  "selesai": "2026-12-15T00:08:45.184Z",
+  "sampai_akhir": true
+}

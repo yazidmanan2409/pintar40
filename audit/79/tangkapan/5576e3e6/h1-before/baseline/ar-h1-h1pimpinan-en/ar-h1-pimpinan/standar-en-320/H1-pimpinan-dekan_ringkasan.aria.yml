@@ -1,0 +1,20 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR School Summary
+  - group "The account signed in":
+    - button "Sign out"
+  - button "Open menu"
+- main:
+  - paragraph: School Summary
+  - heading "School Summary" [level=1]
+  - link "← Back to the previous page":
+    - /url: /
+  - paragraph: There are no figures to show you here yet.
+- contentinfo:
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

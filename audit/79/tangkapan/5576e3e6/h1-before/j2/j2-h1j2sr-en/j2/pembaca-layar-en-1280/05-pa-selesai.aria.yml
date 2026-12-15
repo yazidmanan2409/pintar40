@@ -1,0 +1,35 @@
+- link "Skip to content":
+  - /url: "#isi"
+- alert: Personal Reading Map
+- banner:
+  - text: PINTAR
+  - navigation "Learning":
+    - link "Learning":
+      - /url: /belajar
+    - link "Certificates":
+      - /url: /belajar/sertifikat
+  - button "Help"
+  - group "Interface language":
+    - button "ID"
+    - button "EN" [pressed]
+  - group "The account signed in":
+    - link "My account":
+      - /url: /akun
+    - text: Not your account?
+    - button "Sign out"
+- main:
+  - link "← Your learning journey":
+    - /url: /belajar/d0803143-5953-44d6-a1fe-a0fac2c86d96
+  - paragraph: Mapping finished. Your reading map is ready.
+  - heading "Personal Reading Map" [level=1]
+  - paragraph: Start from the card at the top. The order has already been arranged for you.
+  - paragraph: Suggested by the Initial Mapping
+  - text: Already strong Mengenali persamaan linear satu variabel. Your Initial Mapping answers for this part were right. You may skim it. Already strong Menyelesaikan persamaan linear satu variabel. Your Initial Mapping answers for this part were right. You may skim it. Already strong Menyusun persamaan dari soal cerita. Your Initial Mapping answers for this part were right. You may skim it.
+  - paragraph: These marks suggest an order of reading, from the Initial Mapping. They are not a score, and not a statement of mastery.
+  - link "Open the lesson":
+    - /url: /belajar/d0803143-5953-44d6-a1fe-a0fac2c86d96/pelajaran/551d0868-000c-42ca-b5fb-d126322823b7
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
