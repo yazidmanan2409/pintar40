@@ -4366,3 +4366,10 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
   - B-governance §2b carries the gate table and the five revision rules. F, G and HANDOVER point to it; J-lessons records the causes.
   - I verified the wording against the 04:30Z block: it matches.
   - Its PR goes in the gap after H1 merges. It is never an F/G/H dependency.
+
+**15 Dec 04:45Z: Owner's caution on the gates, applied.** «The objective is to eliminate avoidable waiting and rework, not introduce additional administrative overhead.» Two gates are refined; the other two are unchanged.
+
+- **Gate 1, refined:** the evidence is **one full-suite result on the exact candidate, from whatever run produced it**. If the preflight (S2) already runs the full suite on that tree, its result is the evidence; no separate run is needed. The rule is only that a candidate is not declared frozen on targeted tests alone.
+- **Gate 4, refined:** 30 minutes without movement **triggers a look, not an interruption**. Bob first checks the session state and branch activity.
+  - A specialist doing legitimate work is left alone.
+  - Bob steps in only when he finds a real mutual wait or a lost handoff.
