@@ -9543,6 +9543,21 @@
       "id": "F1-B05",
       "runner": "static",
       "proves": "AR-79 F1 (Sharon's W1-G01-style condition), selftest/f1-bentuk.test.ts executes the refusal sentence of every code of the sitting contract in Indonesian and English and compares a digest per code with selftest/f1-bentuk.golden.json captured from the page's own fill before the form showed it by its field; two plants change the digest"
+    },
+    {
+      "id": "K1-T01",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapDariNama over a table of Tingkat names (every shape read, every shape refused) and reads its output: a digit 1 to 6 or null, nothing of the name; five source plants each turn the table red"
+    },
+    {
+      "id": "K1-T02",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapBelajar over a table of placement lists and reads its output: SD only when every name reads, null for none, a disagreement, a non-list or an error, never a throw; three source plants each turn the table red"
+    },
+    {
+      "id": "K1-T03",
+      "runner": "static",
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes the reader tahapPembelajar against a stand-in for the client and reads its output: own open memberships, nodes fetched by those ids and a Kelas's parent by id, null on every failure; four source plants each turn the table red"
     }
   ]
 }
