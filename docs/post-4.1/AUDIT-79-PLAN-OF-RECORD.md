@@ -4053,3 +4053,11 @@ Order: AR-E's existing closure gates first.
     1. Held and unheld IDs give the same key at every step.
     2. lupa.pin.reset_sekolah is drawn on every PIN-recovery refusal.
     3. No wording says that the ID exists or is held.
+- **15 Dec 00:46Z — Bob measured stored Tingkat names on staging** (read-only, synthetic data).
+  - **Stored names:** none of the 175 org_nodes carries «— TA yyyy/yyyy»; the suffix is composed for display. The Tingkat level is kind COHORT, and its names are «Kelas 5» ×22 plus four test and teacher cohorts.
+  - **Rule 3's reach:** no school has a «Kelas 6», so under rule 3 as written no staging learner would get «kamu». A pilot school that sets up only the grades it uses would be the same, and today's content is SD 5.
+  - **Asked of Daisy (ruling 117, Sharon copied):**
+    - (a) keep rule 3, with the seed adding «Kelas 6»; or
+    - (b) loosen it to "no Tingkat above 6", which leaves the SMP «Kelas 1–3» case to rules 2 and 4; or
+    - (c) something else.
+  - **Second Eye:** holds the rule-3 implementation until Daisy answers; the rest of the module proceeds. The table test gains the staging shapes (kind COHORT). H1 first.
