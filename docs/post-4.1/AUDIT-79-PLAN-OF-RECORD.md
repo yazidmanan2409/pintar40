@@ -4098,3 +4098,8 @@ Order: AR-E's existing closure gates first.
 - **01:09Z — Bob measured staging** (read-only, synthetic data): 2 of 27 institution names carry an SD word and no contrary word, 1 carries a contrary word, and 24 carry neither. K1 can be walked without any seed change.
   - **Precision proposed to Daisy:** abbreviations match as uppercase whole words; long forms match case-insensitively.
   - **Second Eye:** remove the sibling read and send Sharon the delta from her MET at 18c4735a. Bob withdrew his 01:07Z request to review 372d08ee.
+- **15 Dec 01:10Z — KB PR #85 MERGED.** Pinned to 0b511ff5; merge commit f0831aa1; base 5576e3e6.
+  - **Checks:** pull_request ci 49428455954 success, 19/19; 24 files, all under docs/knowledge-base.
+  - **Review:** Sharon's confidentiality pass was at f91485d8. Bob checked every later delta as factual: e4128902, da29223a and 0b511ff5.
+  - **Merged in a gap:** no unit was ready ahead of it, and it was no F/G/H dependency.
+  - **Main is now f0831aa1.** Every open unit branch updates to it before its PR.
