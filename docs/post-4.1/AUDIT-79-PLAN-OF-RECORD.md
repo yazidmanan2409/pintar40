@@ -4498,3 +4498,9 @@ Exact resumption point (after the owner's session on preparation):
 2. H1: Z-UX after-walk (pill and title digests; 320/390/1280 reachability), then Sharon's FINAL on «H1-r1 @ 829668c9», then sha-pinned merge of #86.
 3. After H1: Pete's KB gates PR (claude/kb-gates-15dec fa821ee0); K1 merges main, open question for Second Eye (which node is the Tingkat), Bob checks 0d2bdf82 against the K1 diff, then S2 and PR.
 4. Later: A2A-L03 as its own unit; M1-r1 unchanged (381bcd66).
+
+### 15 Dec 07:20Z · Daisy's scheduled K1 note received (recorded only; no action today)
+- ARK1-DAMPAK.md at 0d2bdf82: 58 keys, 177 reader rows. tur.tip.lagi removed (already an SD key, no «Anda»).
+- Journey lines that can change under K1: only journey.mjs:3969 (pattern must then accept «guru Anda|gurumu») and the comment at 2571; Bob's other listed lines are not SD keys.
+- experience.test.ts:2455 (UX1-S0-SAPAAN-01) fails on «kamu» by design; candidate restatement is with Sharon. renderAll() sweeps: 0 banned-word hits over the 58 SD texts.
+- Open for Second Eye at resume: cohort or class as the Tingkat (decides whether the journey exercises K1 at all).
