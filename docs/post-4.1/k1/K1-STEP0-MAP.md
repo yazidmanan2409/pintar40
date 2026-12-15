@@ -117,3 +117,22 @@ N is one digit `1`–`6`, no sign, no leading zero, no other digit beside it. Ev
 5. The digest: every learner-persona key for a learner with no stage equals main's text.
 
 K1 code may start on a branch from main once this rule is in the map (this section). K1 merges after H1; its `hle.ts` edit stays inside the `stageTable` block. Words (§10) are Daisy's harapan; K1-1 (the pure function and its test, no visible word) does not depend on them.
+
+## 12 · Daisy's addendum replaces §11's rule (Bob 00:10Z; `KEPUTUSAN-KAMU-SD-TAMBAHAN.md`, `lane-daisy-k1-prep` 18bd219f). Option B with safeguards
+
+**The rule (a learner is SD only if ALL hold; any doubt, missing read or error gives «Anda»):**
+1. every current placement's Tingkat name parses to 1 to 6, and all give an SD reading;
+2. no placement's name carries a non-SD stage word: `SMP`, `MTs`, `SMA`, `SMK`, `MA`, `SLTP`, `SLTA`, `Menengah`, `Universitas`, `Semester`;
+3. **the institution has a Tingkat that parses to 6 and none above 6** (a school numbering 1 to 3 or 1 to 4 is not SD even for a «Kelas 2»: a pre-2013 SMP numbered its grades 1, 2, 3);
+4. the institution's name carries no non-SD stage word from rule 2 («SMP Sintetis Rajawali» is never SD);
+5. no placement, an unreadable name or a failed read: «Anda».
+
+**The name shapes are Daisy's table, not the §11 set.** The number is the first numeral after stripping «Kelas», «Tingkat», «Grade», «Kls», «Tk» and punctuation; a name with two different numerals is not read. Read as SD: `1`, `Kelas 3`, `Kls 4`, `Tingkat 5`, `Grade 2`, roman `I V X` uppercase up to `VI` (`Kelas IV`, `VI`), `Kelas 1 SD`, `SD Kelas 4`, and a class letter is dropped (`Kelas 1A`, `Kelas 4-B`). Not read: `VII`/`VIII`/`IX`/`X`/`XI`/`XII`, `7`, `9`, `10`, `12`, `Kelas 0`, `Kelas 13`, `Kelas 7A`, any stage word (`Kelas 1 SMP`, `2 MTs`, `1 SMA`, `3 SMK`), no number (`Kelas Ceria`, `Tingkat Dasar`, `Kelompok A`, `TK B`), more than one numeral (`Kelas 1 dan 2`, `1-3`). Tests: her table row by row, a plant per safeguard (an SMP institution with a «Kelas 2»; a school with Tingkat 1 to 3 only; one SD and one non-SD placement), an unreadable Tingkat; never cached across schools or a change of placement.
+
+**What this does to the code already pushed (`ar79/k1-stage` 3a1a2b53, built to §11, no PR).** K1-1's structure stays (a pure parser, a pure combiner, a reader that fails to null, plants), but: the parser is replaced by Daisy's shapes (roman numerals, `Kls`, a dropped class letter, the first-numeral rule, `SD` allowed, stage words refused), and the combiner gains rules 2, 3 and 4. A name of the form `Kelas 5A` is **read as 5** under her table and was **refused** under §11 (a direct difference between the two sets; Sharon's «stated closed set of name shapes» is satisfied by her table only if Sharon confirms it as that set). I make **no further K1 code until Sharon has ruled**.
+
+**Questions to Sharon (rule 3 and the shapes):**
+- **Rule 3 needs the institution's Tingkat names.** The learner can read them by row security (`org_nodes_select` is `is_member_of_institution(institution_id)`, and `institutions_select` the same for rule 4's name), so no new grant. But her condition forbids **listing the school's nodes**. A bounded form I can offer: one select of `org_nodes` where `institution_id` is the institution **of the learner's own nodes** (the id read from those nodes, never a parameter), `kind = 'COHORT'`, `is_active`, selecting `name` only, capped (say at 60 rows; more than the cap → «Anda»); the names are parsed and discarded, never returned, echoed or logged. If she does not allow it, K1 builds rules 1, 2, 4, 5 and rule 3 waits for option A (Daisy: rule 3 then moves to a server-side flag).
+- Rule 4's institution name: one select of `institutions.name` by the institution id read from the learner's own nodes, parsed for stage words only, never returned.
+- Her confirmation that Daisy's table is the closed set of shapes (§11's closed set is withdrawn).
+- Which Tingkat nodes count for rule 3: active ones only, in any academic period, or the learner's current period only (my lean: active, any period: an SD school's structure of 1 to 6 should not vanish between years).
