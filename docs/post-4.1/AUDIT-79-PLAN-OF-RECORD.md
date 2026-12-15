@@ -4446,3 +4446,15 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
   - Both runs are quoted in the PR #86 body.
   - A2A-L03 (the first run's timing race) becomes its own unit on main, per Sharon's ruling; it is not part of H1.
   - Still open on 829668c9: ci run 49478825872, journeys run 49479409273, and Sharon's FINAL (the S2 reuse proposal sent 06:37Z).
+
+**15 Dec 06:45Z: Owner: pause.** «Find a good point to pause; if a walk, ci or journey is running, pause when it has completed.»
+
+**State at the pause:**
+- **H1-r1, PR #86, head 829668c9.**
+  - S2 PASS on 1ae787aa; ci on 1ae787aa 19/19.
+  - Still running on 829668c9: ci run 49478825872 and journeys run 49479409273. Their results are recorded when they finish.
+  - Sharon's FINAL is open (the S2 reuse question).
+  - No merge during the pause.
+- **K1-r5:** module MET at e1a93ed8. Daisy's change-impact inventory, if started, stops at a clean point.
+- **KB gates:** claude/kb-gates-15dec fa821ee0, held.
+- **Resume:** on the owner's word, from this block.
