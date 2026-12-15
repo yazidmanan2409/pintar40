@@ -4066,3 +4066,15 @@ Order: AR-E's existing closure gates first.
   - **Owner:** «let Daisy settle K1, let Second Eye continue H1, and let Bob manage the queue.»
 - **Owner, on the residual in Sharon's 00:40Z record:** it deserves eventual attention. It is recorded as a deferred item outside M1's scope; the detail stays outside the repository.
 - **KB #85:** pull_request ci 49428455954 is running on head 0b511ff5. That run is the one assessed for the merge.
+- **15 Dec 00:58Z — Daisy rules K1 rule 3 = (c)** (lane-daisy-k1-prep 8249b99d, KEPUTUSAN-KAMU-SD-TAMBAHAN.md rule 3).
+  - **The rule:** among the institution's COHORT names that parse to a grade, the highest must be 4, 5 or 6, and none may parse above 6. Names that do not parse are ignored; the learner's own placement must still parse.
+  - **Why it works:** it includes a school set up with only «Kelas 5», and excludes an old-style SMP or SMA numbered «Kelas 1–3». No fictional year levels are needed, which is in line with the owner's guidance (affirmative evidence; «Anda» when ambiguous).
+  - **Table cases:**
+    - «Kelas 5» only → SD
+    - «Kelas 5» + «Angkatan Guru 2026» → SD
+    - «Kelas 1–3» only → «Anda»
+    - «Kelas 5» + «Kelas 7» → «Anda»
+    - «Kelas 5» in a school named «SMP …» → «Anda»
+  - **Sharon's read is unchanged;** only the boolean's computation changes.
+  - **Residual:** a school whose Tingkat names are all written in words gives «Anda», which is the safe direction.
+  - **Bob accepts.** Second Eye implements rule 3 so. Sharon was copied by Daisy.
