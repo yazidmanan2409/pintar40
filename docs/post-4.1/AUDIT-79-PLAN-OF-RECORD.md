@@ -4442,3 +4442,7 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
 - Daisy now produces the inventory: for each K1 key, every reader in src, selftest, audit and scripts, with its persona, and whether it changes in the journey world.
 - Second Eye fixes every changing reader inside the K1 candidate before S2. Bob checks the inventory against the K1 diff before S2 starts.
 - This is a read-only grep plus a persona judgement, done now in parallel while H1's checks run. It adds no new run.
+- **06:37Z: The S2 rerun on 1ae787aa reads «preflight: PASS».** The suite was 1817/0, and plants and redcase passed. Gate 1 is met.
+  - Both runs are quoted in the PR #86 body.
+  - A2A-L03 (the first run's timing race) becomes its own unit on main, per Sharon's ruling; it is not part of H1.
+  - Still open on 829668c9: ci run 49478825872, journeys run 49479409273, and Sharon's FINAL (the S2 reuse proposal sent 06:37Z).
