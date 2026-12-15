@@ -235,6 +235,7 @@ import { randTests } from "./rand-db.test";
 import { f1BentukTests } from "./f1-bentuk.test";
 import { h1PagarTests } from "./h1-pagar.test";
 import { h1TautanTests } from "./h1-tautan.test";
+import { h1KeluarTests } from "./h1-keluar.test";
 import { e7bAppTests } from "./e7b-app.test";
 import { p1DbTests } from "./p1-db.test";
 import { a1Tests } from "./a1.test";
@@ -2472,6 +2473,7 @@ export const staticTests: SelfTest[] = [
   ...f1BentukTests,
   ...h1PagarTests,
   ...h1TautanTests,
+  ...h1KeluarTests,
   ...e7bAppTests,
   ...p1DbTests,
   ...b0LayarTests.filter((x) => x.id === "B0-K02"),

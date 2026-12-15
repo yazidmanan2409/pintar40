@@ -9553,6 +9553,11 @@
       "id": "H1-L01",
       "runner": "static",
       "proves": "AR-79 H1 (L-01), selftest/h1-tautan.test.ts reads the rule in src/app/experience.css and src/app/globals.css and reads its output: a classless link in running text is underlined, navigation, header, footer, tab strips and the sign-in screens are excluded, the global link rule is not flipped; six source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-K03",
+      "runner": "static",
+      "proves": "AR-79 H1 (K-3, L-41, L-53), selftest/h1-keluar.test.ts reads the rule .pin-sesi-keluar in src/app/experience.css and the token in src/app/globals.css and reads its output: the boundary of Keluar is --line-control at 3:1 or more on both surfaces and no later rule weakens it; three source plants each turn the predicate red"
     }
   ]
 }

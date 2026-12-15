@@ -84,7 +84,8 @@
 .pin-sesi-keluar {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding: 0 var(--space-3);
-  border: 1px solid var(--line-strong); border-radius: var(--radius-1);
+  /* H1 · K-3 / L-41 / L-53 (WCAG 1.4.11): the boundary that makes «Keluar» a control is --line-control (3.4:1), not --line-strong (1.6:1) */
+  border: 1px solid var(--line-control); border-radius: var(--radius-1);
   background: var(--surface-1); color: var(--ink-1);
   font: inherit; font-size: var(--type-fine); font-weight: var(--weight-strong);
   cursor: pointer; white-space: nowrap;
