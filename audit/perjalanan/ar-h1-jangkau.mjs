@@ -41,6 +41,7 @@ for (const lebar of LEBAR) {
   for (const [persona, kata, jalur, varian] of VARIAN) {
     await keluar(j).catch(() => {});
     if (persona) { await j.page.goto(`${APP}/masuk`).catch(() => {}); await tunggu(); await pilihBahasa(j); await masukEmail(j, D[persona]); await lewatiTur(j); await j.page.goto(`${APP}/`).catch(() => {}); await tunggu(); await tekan(kata); }
+    if (!persona) { await j.page.goto(`${APP}/masuk`).catch(() => {}); await tunggu(); await pilihBahasa(j); }   // signed out in EN: the language is chosen on the sign-in page first
     await j.langkah(`JK-${varian}`, `${varian}: ${jalur}`, async ({ foto, data }) => {
       await j.page.goto(`${APP}${jalur}`).catch(() => {}); await tunggu();
       // open the narrow menu by ITS button, by name
@@ -85,10 +86,10 @@ for (const lebar of LEBAR) {
           await j.page.keyboard.press("Escape").catch(() => {});
         }
       }
-      data("menu_akun", menuAkun);
+      data("menu_akun", menuAkun); const judul = await j.page.title(); const bahasaHtml = await j.page.evaluate(() => document.documentElement.lang); data("judul", { judul, bahasa_html: bahasaHtml });
       data("ukuran", { varian, jalur, menu_dibuka: adaTombol, ...ukur, dicapai_tab: [...dicapai].slice(0, 20), tak_dicapai_tab: tak, fokus_di_luar: luar });
       const ok = ukur.kontrol.length > 0 && ukur.kontrol.every((c) => c.dalam && c.cukup) && tak.length === 0 && luar.length === 0 && !ukur.gulir_datar && (menuAkun === null ? (varian.startsWith("signed-out")) : (menuAkun.keluar_semua && menuAkun.akun_saya && menuAkun.di_luar.length === 0));
-      P.nyatakan(`JK-${varian}`, `${varian} · ${jalur}`, ok, { varian, jalur, menu_dibuka: adaTombol, kontrol: ukur.kontrol.length, di_luar: ukur.kontrol.filter((c) => !c.dalam).map((c) => c.teks), terlalu_kecil: ukur.kontrol.filter((c) => !c.cukup).map((c) => c.teks), roving: ukur.kontrol.filter((c) => c.roving).map((c) => c.teks), tak_dicapai_tab: tak, fokus_di_luar: luar, keluar: ukur.keluar, gulir_datar: ukur.gulir_datar, menu_akun: menuAkun });
+      P.nyatakan(`JK-${varian}`, `${varian} · ${jalur}`, ok, { varian, jalur, menu_dibuka: adaTombol, kontrol: ukur.kontrol.length, di_luar: ukur.kontrol.filter((c) => !c.dalam).map((c) => c.teks), terlalu_kecil: ukur.kontrol.filter((c) => !c.cukup).map((c) => c.teks), roving: ukur.kontrol.filter((c) => c.roving).map((c) => c.teks), tak_dicapai_tab: tak, fokus_di_luar: luar, keluar: ukur.keluar, gulir_datar: ukur.gulir_datar, menu_akun: menuAkun, judul, bahasa_html: bahasaHtml });
     });
   }
   await j.selesai();
