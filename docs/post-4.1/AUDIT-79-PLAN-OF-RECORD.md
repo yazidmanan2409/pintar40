@@ -4087,3 +4087,14 @@ Order: AR-E's existing closure gates first.
     - ci, journeys, Daisy and Z-UX, all on the PR's frozen sha.
   - K1 opens after H1 merges.
 - **01:06Z — Rule-3 delta to Sharon.** The branch has since moved to 372d08ee (01:03Z), which implements Daisy's rule 3 (c). Bob sent the 18c4735a..372d08ee delta to Sharon for MET at the new head.
+- **15 Dec 01:08Z — Daisy adopts the owner's affirmative-evidence form for K1 «SD»** (lane-daisy-k1-prep fbb8ef4b). It supersedes her 00:58Z rule 3.
+  - **A learner is SD only when all of these hold:**
+    1. The institution's name, or the learner's own Tingkat name, carries an SD word.
+    2. Neither name carries a contrary word.
+    3. Every placement parses to a grade 1–6.
+    4. Anything else gives «Anda».
+  - **Read narrowed:** the school's other Tingkat are no longer read. The read is the institution's name plus the learner's own placements.
+  - **Cost:** a primary school with no SD word in its name stays «Anda» until its level is recorded (option A). This is the safe direction and the owner's stated trade.
+- **01:09Z — Bob measured staging** (read-only, synthetic data): 2 of 27 institution names carry an SD word and no contrary word, 1 carries a contrary word, and 24 carry neither. K1 can be walked without any seed change.
+  - **Precision proposed to Daisy:** abbreviations match as uppercase whole words; long forms match case-insensitively.
+  - **Second Eye:** remove the sibling read and send Sharon the delta from her MET at 18c4735a. Bob withdrew his 01:07Z request to review 372d08ee.
