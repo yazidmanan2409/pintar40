@@ -35,6 +35,11 @@ export function periksaItem(src: string): string[] {
 export function periksaUlang(src: string): string[] {
   const salah: string[] = [];
   if (!/\{isi\(s\("mengajar\.ulang\.target_bab"\), \{ n: format\.percent\(bahan\.batas, locale\) \}\)\}/.test(src)) salah.push("the target is not a sentence through mengajar.ulang.target_bab");
+  const kelompok = /<fieldset className="pin-ulang-murid"[^>]*>[\s\S]*?<\/fieldset>/.exec(src)?.[0] ?? "";
+  if (!/<fieldset className="pin-ulang-murid" aria-describedby=\{bahan\.batas !== null \? "ulang-target" : undefined\}>/.test(kelompok)) salah.push("the Murid group is not described by the target sentence");
+  if (!/<p className="pin-hint pin-ulang-target" id="ulang-target">\{isi\(s\("mengajar\.ulang\.target_bab"\)/.test(kelompok)) salah.push("the target sentence is not inside the Murid group");
+  const kepala = /<div className="pin-head">[\s\S]*?<\/div>/.exec(src)?.[0] ?? "";
+  if (/target_bab/.test(kepala)) salah.push("the target sentence is back in the page head, outside its group");
   if (/\{s\("mengajar\.murid1\.target"\)\} \{format\.percent/.test(src)) salah.push("the lone «target» and figure are back");
   return salah;
 }
@@ -85,12 +90,16 @@ export const h1PosisiTests: SelfTest[] = [
       const tanam: Array<[string, string, string]> = [
         ["the lone word and figure are back", '{isi(s("mengajar.ulang.target_bab"), { n: format.percent(bahan.batas, locale) })}', '{s("mengajar.murid1.target")} {format.percent(bahan.batas, locale)}'],
         ["the sentence loses its figure", '{ n: format.percent(bahan.batas, locale) }', '{ n: "" }'],
+        ["the group is no longer described by the sentence", ' aria-describedby={bahan.batas !== null ? "ulang-target" : undefined}', ""],
+        ["the sentence stands in the page head again", '<h1 className="pin-h1">', '<p className="pin-meta">{isi(s("mengajar.ulang.target_bab"), { n: "" })}</p><h1 className="pin-h1">'],
+        ["the sentence loses its id", ' id="ulang-target"', ""],
+        ["the sentence is a plain paragraph, not the group hint", 'className="pin-hint pin-ulang-target"', 'className="pin-meta"'],
       ];
       for (const [kata, dari, ke] of tanam) {
         if (!src.includes(dari)) throw new Error(`PLANT_MISSED: ${kata}`);
         c.expect(periksaUlang(src.replace(dari, ke)).length > 0, `plant not caught: ${kata}`);
       }
-      return c.verdict("the retake page states the target as a sentence, «Target bab ini: 70%.» and «This chapter's target: 70%.» from the lookup, with the formatted figure, and the lone lowercase word and figure are gone; two plants (the old line back, the figure dropped) each turn it red");
+      return c.verdict("the retake page states the target as a sentence, «Target bab ini: 70%.» and «This chapter's target: 70%.» from the lookup, with the formatted figure, and the lone lowercase word and figure are gone; six plants (the old line back, the figure dropped) each turn it red");
     },
   },
   {

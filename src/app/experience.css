@@ -3054,6 +3054,7 @@ a.pin-tautan { display: inline-flex; align-items: center; column-gap: var(--spac
 /* D-085 M3 (J5.12): «Minta membaca lagi», and the learner's «Diminta guru Anda» */
 .pin-ulang fieldset { border: 0; padding: 0; margin: 0 0 var(--space-4); }
 .pin-ulang legend { font-weight: var(--weight-strong); margin-bottom: var(--space-2); }
+.pin-ulang .pin-ulang-target { margin: calc(-1 * var(--space-1)) 0 var(--space-2); }
 .pin-ulang ul, .pin-ulang ol { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
 .pin-ulang small[data-status="bawah"] { color: var(--status-blocked); }
 .pin-ulang-tautan { display: block; margin-top: var(--space-1); font-size: var(--type-meta); }

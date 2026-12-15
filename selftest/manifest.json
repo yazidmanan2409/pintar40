@@ -9587,7 +9587,7 @@
     {
       "id": "H1-L04",
       "runner": "static",
-      "proves": "AR-79 H1 (L-04), selftest/h1-posisi.test.ts executes the lookup in both languages and reads src/app/mengajar/[kelas]/ulang/page.tsx and reads its output: the retake page states the target as a sentence with the formatted figure and the lone lowercase word is gone; two source plants each turn the predicate red"
+      "proves": "AR-79 H1 (L-04), selftest/h1-posisi.test.ts executes the lookup in both languages and reads src/app/mengajar/[kelas]/ulang/page.tsx and reads its output: the retake page states the target as a sentence with the formatted figure and the lone lowercase word is gone; the target sentence sits inside the Murid group under its heading, as the group's hint and its description (aria-describedby), and not in the page head; six source plants each turn the predicate red"
     },
     {
       "id": "H1-L51",
