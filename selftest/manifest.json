@@ -9573,6 +9573,11 @@
       "id": "H1-JUDUL",
       "runner": "static",
       "proves": "AR-79 H1 (commit 8), selftest/h1-judul.test.ts executes the title template with t() in both languages and reads src/app/layout.tsx and reads its output: the title digest is equal in Indonesian and English to what it was, the name is taken through the page's own locale with no read of its own, and the ratchet no longer lists the file; three source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-L50",
+      "runner": "static",
+      "proves": "AR-79 H1 (L-50), selftest/h1-hasil.test.ts reads src/components/siklus/HasilBersertifikasi.tsx and src/app/experience.css and reads its output: the certified result's three closing paragraphs carry pin-hasil-baris and the class gives them a top margin of at least --space-2; five source plants each turn the predicate red; no word changes"
     }
   ]
 }

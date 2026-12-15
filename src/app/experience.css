@@ -165,6 +165,8 @@
 }
 .pin-intro { font-size: var(--type-body); color: var(--ink-2); max-width: 60ch; margin: 0; }
 .pin-meta { font-size: var(--type-meta); color: var(--ink-3); }
+/* H1 · L-50: the result's closing lines (the certificate link, the count and attempt, what is not shown) were three paragraphs with no space between them at 390 */
+.pin-hasil-baris { margin-block-start: var(--space-3); }
 .pin-head .pin-eyebrow { display: block; margin-bottom: var(--space-2); }
 .pin-head .pin-h1 { margin-bottom: var(--space-3); }
 .pin-head .pin-intro { margin-bottom: var(--space-6); }
