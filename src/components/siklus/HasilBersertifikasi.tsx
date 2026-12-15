@@ -63,7 +63,7 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
           Not yet: «Sertifikat Anda sedang disiapkan.» and the same link, one line (never sertifikat.disiapkan.arti, whose
           «akan muncul di sini» means the certificate page) */}
       {keputusan === "TERCAPAI" && sertifikat ? (
-        <p data-sertifikat="">
+        <p className="pin-hasil-baris" data-sertifikat="">
           {sertifikat === "DISIAPKAN" ? <>{s("sertifikat.disiapkan.judul")}. </> : null}
           {/* N-22: a link is screen-only; in print it would read as bare words */}
           <Link className="pin-noprint" href={`/belajar/${tugas}/sertifikat`}>{s("siklus.lihat_sertifikat")}</Link>
@@ -110,7 +110,7 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
       ) : null}
 
       {/* 4. The counts, secondary; the attempt this was (R-f). */}
-      <p className="pin-meta pin-num" data-hitungan="">
+      <p className="pin-meta pin-num pin-hasil-baris" data-hitungan="">
         {isi(s("hasilbelajar.nilai"), { b: format.number(hitungan.benar, locale), t: format.number(hitungan.total, locale) })}{" "}
         {s("hasil.dijawab_tepat")}
         {typeof outcome.percobaan_ke === "number" ? <> · <span data-percobaan-ke="">{isi(s("hasil.percobaan_ke"), { n: format.number(outcome.percobaan_ke, locale) })}</span></> : null}
@@ -120,7 +120,7 @@ export default function HasilBersertifikasi({ outcome, peta, pelajaran, tugas, l
       ) : dihitungUlang ? <p className="pin-meta" data-dihitung-ulang="">{s("hasil.dihitung_ulang")}</p> : null}
 
       {/* 5. What is not shown, said once. */}
-      <p className="pin-meta" data-tidak-ditampilkan="">{s("hasil.tidak_ditampilkan")}</p>
+      <p className="pin-meta pin-hasil-baris" data-tidak-ditampilkan="">{s("hasil.tidak_ditampilkan")}</p>
     </>
   );
 }

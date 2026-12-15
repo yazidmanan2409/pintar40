@@ -71,7 +71,8 @@ export const ux2Tests: SelfTest[] = [
       const c = new Checks();
       const app = join(ctx.repoRoot, "src/app");
       const tata = readFileSync(join(app, "layout.tsx"), "utf8");
-      c.expect(/title:\s*\{\s*template:\s*`%s · \$\{t\("app\.name"/.test(tata), "the root layout holds no «%s · PINTAR» title template");
+      // H1-r1 (commit 8): the template is now built by generateMetadata with the page's own locale (H1-JUDUL runs it in both languages)
+      c.expect(/const nama = t\("app\.name"[^;]*;[\s\S]*?title:\s*\{\s*template:\s*`%s · \$\{nama\}`/.test(tata), "the root layout holds no «%s · PINTAR» title template");
       const { JUDUL_HALAMAN, judulDari } = await import("../src/lib/judul-halaman");
       const { TANPA_SALINAN } = await import("../src/lib/hle");
       const halaman = berkas(app, /^page\.tsx$/);

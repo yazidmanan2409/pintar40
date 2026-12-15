@@ -368,7 +368,8 @@ export const d2rTests: SelfTest[] = [
       if (!c.expect(siap.ok && ada.ok && tiada.ok && belum.ok, `HasilBersertifikasi could not be rendered: ${siap.err || ada.err || tiada.err || belum.err}`)) return c.verdict("");
       const baris = (h: string) => {
         const akhir = h.indexOf("</div>", h.indexOf('data-keputusan="lulus"'));
-        const i = h.indexOf('<p data-sertifikat=""');
+        // H1-r1 (L-50): the line now carries the spacing class pin-hasil-baris before the attribute
+        const i = h.search(/<p [^>]*data-sertifikat=""/);
         return { tepat: akhir >= 0 && i === akhir + "</div>".length, isi: i >= 0 ? h.slice(i, h.indexOf("</p>", i) + 4) : "" };
       };
       const lihat = id("siklus.lihat_sertifikat");

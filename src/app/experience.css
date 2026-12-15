@@ -84,7 +84,8 @@
 .pin-sesi-keluar {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding: 0 var(--space-3);
-  border: 1px solid var(--line-strong); border-radius: var(--radius-1);
+  /* H1 · K-3 / L-41 / L-53 (WCAG 1.4.11): the boundary that makes «Keluar» a control is --line-control (3.4:1), not --line-strong (1.6:1) */
+  border: 1px solid var(--line-control); border-radius: var(--radius-1);
   background: var(--surface-1); color: var(--ink-1);
   font: inherit; font-size: var(--type-fine); font-weight: var(--weight-strong);
   cursor: pointer; white-space: nowrap;
@@ -164,6 +165,8 @@
 }
 .pin-intro { font-size: var(--type-body); color: var(--ink-2); max-width: 60ch; margin: 0; }
 .pin-meta { font-size: var(--type-meta); color: var(--ink-3); }
+/* H1 · L-50: the result's closing lines (the certificate link, the count and attempt, what is not shown) were three paragraphs with no space between them at 390 */
+.pin-hasil-baris { margin-block-start: var(--space-3); }
 .pin-head .pin-eyebrow { display: block; margin-bottom: var(--space-2); }
 .pin-head .pin-h1 { margin-bottom: var(--space-3); }
 .pin-head .pin-intro { margin-bottom: var(--space-6); }
@@ -262,6 +265,13 @@
 .pin-pill.pin-neutral { background: var(--surface-2); color: var(--ink-2); }
 .pin-pill.pin-attention { background: var(--status-attention-soft); color: var(--status-attention); }
 .pin-pill.pin-blocked { background: var(--status-blocked-soft); color: var(--status-blocked); }
+/* H1 · H2: THE PILL IS DEFINED HERE, ONCE (its base, its five tones, the ✓ of success, the form that carries its own icon). Elsewhere only
+   a component's own place for it (.pin-row, .pin-ganti-banding) may name .pin-pill: layout, never the pill itself. */
+/* Badge (components/Badge): success says ✓ where the others have the dot. */
+.pin-pill.pin-ok::before { content: "✓"; width: auto; height: auto; border-radius: 0; background: none; }
+/* B1: a badge that carries its own icon (attention, «Menghentikan kelas») draws no dot as well */
+.pin-pill.pin-pill-ikon::before { display: none; }
+.pin-pill.pin-pill-ikon .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 
 /* --------------------------------------------------------------------- list */
 .pin-list { border: 1px solid var(--line); border-radius: var(--radius-2); overflow: hidden; }
@@ -1886,6 +1896,14 @@ html.pin-tuntun body { background: var(--pintar-primary-soft); }
 /* Daisy (9 Nov, «1murid»): a flex box drops the space between a count and its word, so the gap is the box's own; it
    wraps at 320 px rather than overflow */
 a.pin-tautan { display: inline-flex; align-items: center; column-gap: var(--space-1); }
+/* H1 · L-01 (WCAG 1.4.1): a link in running text is told from its text by more than colour (the link teal is 1.98:1 against the ink).
+   OPT-IN, not a flip of the global `a` (Sharon): a link that carries no class of its own, inside a paragraph, a list item, a small line, a
+   meta or hint line or a result line, and NOT inside navigation, a header, a footer, a tab strip, or the sign-in, activation and recovery
+   screens (.pin-auth, .pin-masuk: M1 owns them). Classed links (buttons, rows, cards, pills, back links, tabs, the brand) are not matched
+   because they carry a class. The zero-specificity :where() keeps every class rule above in charge. */
+:where(p, li, small, .pin-meta, .pin-hint, .pin-msg):not(:is(nav, header, footer, [role="navigation"], [role="tablist"], .pin-auth, .pin-masuk) *) a:not([class]) {
+  text-decoration: underline; text-underline-offset: 3px;
+}
 .pin-kembali {
   justify-self: start;
   background: none; border: 0; padding: var(--space-2) 0;
@@ -3036,6 +3054,7 @@ a.pin-tautan { display: inline-flex; align-items: center; column-gap: var(--spac
 /* D-085 M3 (J5.12): «Minta membaca lagi», and the learner's «Diminta guru Anda» */
 .pin-ulang fieldset { border: 0; padding: 0; margin: 0 0 var(--space-4); }
 .pin-ulang legend { font-weight: var(--weight-strong); margin-bottom: var(--space-2); }
+.pin-ulang .pin-ulang-target { margin: calc(-1 * var(--space-1)) 0 var(--space-2); }
 .pin-ulang ul, .pin-ulang ol { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
 .pin-ulang small[data-status="bawah"] { color: var(--status-blocked); }
 .pin-ulang-tautan { display: block; margin-top: var(--space-1); font-size: var(--type-meta); }
@@ -3292,8 +3311,6 @@ select:not([multiple]):not([size]) {
   width: var(--icon-md); height: var(--icon-md); flex: none; margin: 0; accent-color: var(--pintar-primary);
 }
 .pin-tur-centang input { width: var(--icon-md); height: var(--icon-md); }
-/* Badge (components/Badge): success says ✓ where the others have the dot. */
-.pin-pill.pin-ok::before { content: "✓"; width: auto; height: auto; border-radius: 0; background: none; }
 /* Alert (components/Alert): the icon carries the kind beside the title; no stripe. */
 .pin-perhatian { grid-template-columns: var(--icon-md) minmax(0, 1fr); column-gap: var(--space-3); }
 .pin-perhatian > * { grid-column: 2; }
@@ -3759,9 +3776,6 @@ a.pin-konteks-pilih .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 [data-bagian-ini] > section > h2:first-child { display: none; }
 /* B1 (TableRows): a table's stripes reach the paper */
 @media print { .pin-tabel tbody tr > * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
-/* B1: a badge that carries its own icon (attention, «Menghentikan kelas») draws no dot as well */
-.pin-pill.pin-pill-ikon::before { display: none; }
-.pin-pill.pin-pill-ikon .pin-ikon { width: var(--icon-sm); height: var(--icon-sm); }
 /* authored content (TeksBaris, TeksBlok) is marked for the learner-surface check; the mark draws nothing */
 .pin-isi-materi { display: contents; }
 /* B1 FormLayout: two short fields share a row, the design system's pds-grid-2 (auto-fit at 220 px, never wider than

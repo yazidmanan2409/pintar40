@@ -7,11 +7,19 @@ import PenjagaSesi from "@/components/PenjagaSesi";
 import FokusRute from "@/components/FokusRute";
 import PitaPemeliharaan from "@/components/pemeliharaan/PitaPemeliharaan";
 
-export const metadata: Metadata = {
-  // W3.1: each page names itself (src/lib/judul-halaman.ts); «PINTAR» alone only where a page does not
-  title: { template: `%s · ${t("app.name", "public")}`, default: t("app.name", "public") },
-  description: "Belajar dengan tenang. Bukti yang bisa dipercaya.",
-};
+/**
+ * W3.1: each page names itself (src/lib/judul-halaman.ts); «PINTAR» alone only where a page does not. The product's name is drawn in the
+ * reader's language like every other word (AR-79 H1: it was drawn with the default language at module scope); it is the same word in both,
+ * so no title changes, and the locale is the one the page itself reads (the interface-language cookie), nothing more.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await currentLocale();
+  const nama = t("app.name", "public", { locale });
+  return {
+    title: { template: `%s · ${nama}`, default: nama },
+    description: "Belajar dengan tenang. Bukti yang bisa dipercaya.",
+  };
+}
 
 /**
  * `lang` is read server-side from the interface-language cookie (S0.3), so the
