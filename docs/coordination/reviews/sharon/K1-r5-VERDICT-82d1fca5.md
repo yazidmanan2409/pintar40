@@ -9,3 +9,6 @@ Ran as code points: «Kelas 5 U+2014 2026/27» and with U+2013 read 5; «Kelas U
 **Note, no condition (fail-safe):** the placement's SD evidence (`adaKataSD(n, KATA_SD_TINGKAT)`) reads the raw name, so «Kelas 4 SD» written with no-break spaces reads null (no evidence) although its grade reads 4. Normalising that call too would make the step uniform; leaving it only costs «Anda».
 
 Everything else of K1-r4/r5 carries as in K1-r4-VERDICT-e1ebc8a8.md. FINAL gates are unchanged: the PR on a frozen sha after H1, ci and journeys with RELEASE_SHA, Daisy and Z-UX, the learner-JWT two-period run, the file-list check, the digest after H1.
+
+## Carried to e1a93ed8 (K1-r5, 15 Dec 02:1xZ)
+Diff 82d1fca5..e1a93ed8: `selftest/k1-tahap.test.ts` only (git diff --name-only; no change under src). The additions are rows: U+2212 and U+2011 in an institution's name and U+2011, U+200B, U+2212 in Tingkat names, each giving Anda. They are the closed-list rows of Daisy's f329a6ac; the module I ran is unchanged, so the verdict **K1-r5 @ e1a93ed8: normalisation step MET** is the same as at 82d1fca5. Gate last line is Second Eye's (718 passed, 8 failed, usual 8), not re-read by me.
