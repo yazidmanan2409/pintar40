@@ -1,0 +1,698 @@
+{
+  "perjalanan": "ar-h1-jangkau",
+  "nama": "AR-F/G/H H1 reachability",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC (sintetis)"
+  ],
+  "mulai": "2026-12-15T23:30:50.304Z",
+  "langkah": [
+    {
+      "id": "JK-staff",
+      "judul": "staff: /konfigurasi",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-jk-staff"
+      ],
+      "amatan": [],
+      "data": {
+        "menu_akun": {
+          "dicapai_panah": [
+            "My reports",
+            "Sign out of every device…",
+            "My account"
+          ],
+          "di_luar": [],
+          "keluar_semua": true,
+          "akun_saya": true
+        },
+        "judul": {
+          "judul": "Configuration · PINTAR",
+          "bahasa_html": "en"
+        },
+        "ukuran": {
+          "varian": "staff",
+          "jalur": "/konfigurasi",
+          "menu_dibuka": false,
+          "kontrol": [
+            {
+              "teks": "Skip to content",
+              "kiri": 12,
+              "kanan": 162,
+              "atas": -60,
+              "bawah": -16,
+              "w": 150,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Collapse navigation",
+              "kiri": 183,
+              "kanan": 227,
+              "atas": 16,
+              "bawah": 60,
+              "w": 44,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Configuration",
+              "kiri": 12,
+              "kanan": 235,
+              "atas": 166,
+              "bawah": 210,
+              "w": 223,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Intake",
+              "kiri": 12,
+              "kanan": 235,
+              "atas": 212,
+              "bawah": 256,
+              "w": 223,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Account activation",
+              "kiri": 12,
+              "kanan": 235,
+              "atas": 258,
+              "bawah": 302,
+              "w": 223,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Studio",
+              "kiri": 12,
+              "kanan": 235,
+              "atas": 304,
+              "bawah": 348,
+              "w": 223,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Account security",
+              "kiri": 12,
+              "kanan": 235,
+              "atas": 350,
+              "bawah": 394,
+              "w": 223,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "School certificates",
+              "kiri": 12,
+              "kanan": 235,
+              "atas": 396,
+              "bawah": 440,
+              "w": 223,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Report a problem",
+              "kiri": 12,
+              "kanan": 174,
+              "atas": 671,
+              "bawah": 715,
+              "w": 162,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "ID",
+              "kiri": 12,
+              "kanan": 56,
+              "atas": 723,
+              "bawah": 767,
+              "w": 44,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "EN",
+              "kiri": 56,
+              "kanan": 105,
+              "atas": 723,
+              "bawah": 767,
+              "w": 49,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Yohana Simanjuntak",
+              "kiri": 82,
+              "kanan": 235,
+              "atas": 788,
+              "bawah": 832,
+              "w": 153,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Sign out",
+              "kiri": 12,
+              "kanan": 235,
+              "atas": 840,
+              "bawah": 884,
+              "w": 223,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            }
+          ],
+          "keluar": {
+            "border_px": "1px",
+            "border_warna": "rgb(128, 138, 145)",
+            "nisbah_batas_terhadap_halaman": null,
+            "ukuran": [
+              223,
+              44
+            ],
+            "dalam": true
+          },
+          "lebar": 1280,
+          "gulir_datar": false,
+          "dicapai_tab": [
+            "Skip to content",
+            "Collapse navigation",
+            "Configuration",
+            "Intake",
+            "Account activation",
+            "Studio",
+            "Account security",
+            "School certificates",
+            "Report a problem",
+            "ID",
+            "EN",
+            "Yohana Simanjuntak",
+            "Sign out"
+          ],
+          "tak_dicapai_tab": [],
+          "fokus_di_luar": []
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T23:30:59.042Z",
+      "url": "/konfigurasi",
+      "ms": 5525
+    },
+    {
+      "id": "JK-teacher",
+      "judul": "teacher: /mengajar",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-jk-teacher"
+      ],
+      "amatan": [],
+      "data": {
+        "menu_akun": {
+          "dicapai_panah": [
+            "My reports",
+            "Sign out of every device…",
+            "My account"
+          ],
+          "di_luar": [],
+          "keluar_semua": true,
+          "akun_saya": true
+        },
+        "judul": {
+          "judul": "Classes · PINTAR",
+          "bahasa_html": "en"
+        },
+        "ukuran": {
+          "varian": "teacher",
+          "jalur": "/mengajar",
+          "menu_dibuka": false,
+          "kontrol": [
+            {
+              "teks": "Skip to content",
+              "kiri": 12,
+              "kanan": 162,
+              "atas": -508,
+              "bawah": -464,
+              "w": 150,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Collapse navigation",
+              "kiri": 183,
+              "kanan": 227,
+              "atas": 16,
+              "bawah": 60,
+              "w": 44,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Classes",
+              "kiri": 12,
+              "kanan": 235,
+              "atas": 150,
+              "bawah": 194,
+              "w": 223,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Studio",
+              "kiri": 12,
+              "kanan": 235,
+              "atas": 196,
+              "bawah": 240,
+              "w": 223,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "? Help",
+              "kiri": 12,
+              "kanan": 92,
+              "atas": 619,
+              "bawah": 663,
+              "w": 80,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Report a problem",
+              "kiri": 12,
+              "kanan": 174,
+              "atas": 671,
+              "bawah": 715,
+              "w": 162,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "ID",
+              "kiri": 12,
+              "kanan": 56,
+              "atas": 723,
+              "bawah": 767,
+              "w": 44,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "EN",
+              "kiri": 56,
+              "kanan": 105,
+              "atas": 723,
+              "bawah": 767,
+              "w": 49,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Lina Marlina",
+              "kiri": 91,
+              "kanan": 205,
+              "atas": 788,
+              "bawah": 832,
+              "w": 114,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Sign out",
+              "kiri": 12,
+              "kanan": 235,
+              "atas": 840,
+              "bawah": 884,
+              "w": 223,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            }
+          ],
+          "keluar": {
+            "border_px": "1px",
+            "border_warna": "rgb(128, 138, 145)",
+            "nisbah_batas_terhadap_halaman": null,
+            "ukuran": [
+              223,
+              44
+            ],
+            "dalam": true
+          },
+          "lebar": 1280,
+          "gulir_datar": false,
+          "dicapai_tab": [
+            "Skip to content",
+            "Collapse navigation",
+            "Classes",
+            "Studio",
+            "? Help",
+            "Report a problem",
+            "ID",
+            "EN",
+            "Lina Marlina",
+            "Sign out"
+          ],
+          "tak_dicapai_tab": [],
+          "fokus_di_luar": []
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T23:31:11.723Z",
+      "url": "/mengajar",
+      "ms": 4886
+    },
+    {
+      "id": "JK-learner",
+      "judul": "learner: /belajar",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-jk-learner"
+      ],
+      "amatan": [],
+      "data": {
+        "menu_akun": {
+          "dicapai_panah": [],
+          "di_luar": [],
+          "keluar_semua": false,
+          "akun_saya": false
+        },
+        "judul": {
+          "judul": "Where would you like to go today?",
+          "bahasa_html": "en"
+        },
+        "ukuran": {
+          "varian": "learner",
+          "jalur": "/belajar",
+          "menu_dibuka": false,
+          "kontrol": [
+            {
+              "teks": "Skip to content",
+              "kiri": 12,
+              "kanan": 162,
+              "atas": 1,
+              "bawah": 45,
+              "w": 150,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Learning",
+              "kiri": 143,
+              "kanan": 209,
+              "atas": -3,
+              "bawah": 53,
+              "w": 67,
+              "h": 56,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Certificates",
+              "kiri": 233,
+              "kanan": 322,
+              "atas": -3,
+              "bawah": 53,
+              "w": 89,
+              "h": 56,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "? Help",
+              "kiri": 676,
+              "kanan": 754,
+              "atas": 3,
+              "bawah": 47,
+              "w": 78,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "ID",
+              "kiri": 786,
+              "kanan": 830,
+              "atas": 3,
+              "bawah": 47,
+              "w": 44,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "EN",
+              "kiri": 830,
+              "kanan": 878,
+              "atas": 3,
+              "bawah": 47,
+              "w": 49,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "My account",
+              "kiri": 910,
+              "kanan": 1005,
+              "atas": 3,
+              "bawah": 47,
+              "w": 95,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            },
+            {
+              "teks": "Sign out",
+              "kiri": 1143,
+              "kanan": 1248,
+              "atas": 3,
+              "bawah": 47,
+              "w": 105,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            }
+          ],
+          "keluar": {
+            "border_px": "1px",
+            "border_warna": "rgb(128, 138, 145)",
+            "nisbah_batas_terhadap_halaman": null,
+            "ukuran": [
+              105,
+              44
+            ],
+            "dalam": true
+          },
+          "lebar": 1280,
+          "gulir_datar": false,
+          "dicapai_tab": [
+            "Skip to content",
+            "Learning",
+            "Certificates",
+            "? Help",
+            "ID",
+            "EN",
+            "My account",
+            "Sign out"
+          ],
+          "tak_dicapai_tab": [],
+          "fokus_di_luar": []
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T23:31:23.978Z",
+      "url": "/",
+      "ms": 5281
+    },
+    {
+      "id": "JK-signed-out",
+      "judul": "signed-out: /masuk",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-jk-signed-out"
+      ],
+      "amatan": [],
+      "data": {
+        "menu_akun": null,
+        "judul": {
+          "judul": "Welcome to PINTAR",
+          "bahasa_html": "en"
+        },
+        "ukuran": {
+          "varian": "signed-out",
+          "jalur": "/masuk",
+          "menu_dibuka": false,
+          "kontrol": [
+            {
+              "teks": "Skip to content",
+              "kiri": 12,
+              "kanan": 162,
+              "atas": -60,
+              "bawah": -16,
+              "w": 150,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            }
+          ],
+          "keluar": null,
+          "lebar": 1280,
+          "gulir_datar": false,
+          "dicapai_tab": [
+            "Skip to content"
+          ],
+          "tak_dicapai_tab": [],
+          "fokus_di_luar": []
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T23:31:31.946Z",
+      "url": "/masuk",
+      "ms": 2564
+    },
+    {
+      "id": "JK-signed-out-2",
+      "judul": "signed-out-2: /pemeliharaan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-jk-signed-out-2"
+      ],
+      "amatan": [],
+      "data": {
+        "menu_akun": null,
+        "judul": {
+          "judul": "Welcome to PINTAR",
+          "bahasa_html": "en"
+        },
+        "ukuran": {
+          "varian": "signed-out-2",
+          "jalur": "/pemeliharaan",
+          "menu_dibuka": false,
+          "kontrol": [
+            {
+              "teks": "Skip to content",
+              "kiri": 12,
+              "kanan": 162,
+              "atas": -56,
+              "bawah": -12,
+              "w": 150,
+              "h": 44,
+              "dalam": true,
+              "cukup": true,
+              "roving": false,
+              "tabindex": 0
+            }
+          ],
+          "keluar": null,
+          "lebar": 1280,
+          "gulir_datar": false,
+          "dicapai_tab": [
+            "Skip to content"
+          ],
+          "tak_dicapai_tab": [],
+          "fokus_di_luar": []
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-15T23:31:37.107Z",
+      "url": "/masuk",
+      "ms": 2557
+    }
+  ],
+  "selesai": "2026-12-15T23:31:39.664Z",
+  "sampai_akhir": true
+}

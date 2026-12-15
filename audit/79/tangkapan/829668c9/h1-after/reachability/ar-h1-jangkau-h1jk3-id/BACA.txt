@@ -1,0 +1,32 @@
+EVIDENCE PACKAGE · AR-F/G/H H1 reachability
+Run validity: FAILED (3 assertion(s) MERAH)
+Product commit: 829668c95eb5f41c4c2afbe96f44d06d6027c3ea (siap.sh --app READY: siap: disk ok (45.7G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 4789 from /home/user/ard2, stamped 829668c95eb5); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-h1-jangkau-h1jk3-id); READY; last migration after load 20270202100000)
+Script commit: 6337e665b4250412b0ce75b773d8342d2bf62ee8
+Run: 2026-12-15T23:26:38.787Z to 2026-12-15T23:29:58.888Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/h1-layout: 829668c95eb5f41c4c2afbe96f44d06d6027c3ea at the start (2026-12-15T23:26:39.785Z), 829668c95eb5f41c4c2afbe96f44d06d6027c3ea at the end (2026-12-15T23:29:58.514Z); asked 829668c95eb5f41c4c2afbe96f44d06d6027c3ea: SAME
+Steps: 15 REACHED, 0 STOPPED. Assertions: 12 HIJAU, 3 MERAH (3 file(s) ar-h1-jangkau.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 15 PNG(s).
+Stated limit: one page per shell variant; a roving menu's items (tabindex -1) are listed apart and reached by the arrow keys, which this walk does not press
+Files:
+  ar-h1-jangkau/standar-id-1280/ar-h1-jangkau.jsonl
+  ar-h1-jangkau/standar-id-320/ar-h1-jangkau.jsonl
+  ar-h1-jangkau/standar-id-390/ar-h1-jangkau.jsonl
+  ar-h1-jangkau/standar-id-1280/langkah.json
+  ar-h1-jangkau/standar-id-320/langkah.json
+  ar-h1-jangkau/standar-id-390/langkah.json
+  ar-h1-jangkau/standar-id-1280/01-jk-staff.png
+  ar-h1-jangkau/standar-id-1280/02-jk-teacher.png
+  ar-h1-jangkau/standar-id-1280/03-jk-learner.png
+  ar-h1-jangkau/standar-id-1280/04-jk-signed-out.png
+  ar-h1-jangkau/standar-id-1280/05-jk-signed-out-2.png
+  ar-h1-jangkau/standar-id-320/01-jk-staff.png
+  ar-h1-jangkau/standar-id-320/02-jk-teacher.png
+  ar-h1-jangkau/standar-id-320/03-jk-learner.png
+  ar-h1-jangkau/standar-id-320/04-jk-signed-out.png
+  ar-h1-jangkau/standar-id-320/05-jk-signed-out-2.png
+  ar-h1-jangkau/standar-id-390/01-jk-staff.png
+  ar-h1-jangkau/standar-id-390/02-jk-teacher.png
+  ar-h1-jangkau/standar-id-390/03-jk-learner.png
+  ar-h1-jangkau/standar-id-390/04-jk-signed-out.png
+  ar-h1-jangkau/standar-id-390/05-jk-signed-out-2.png
