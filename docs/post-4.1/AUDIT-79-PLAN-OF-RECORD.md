@@ -4301,3 +4301,4 @@ Their consequences:
   - This head is test rows only (U+2011 and U+2212 on institution names), on top of Sharon's MET at 82d1fca5.
   - Module-MET; the PR waits for H1's merge.
 - **Open PRs:** #57, #56 and #9 are outside the F/G/H queue and unchanged; nothing to act on.
+- **02:23Z:** Sharon moved her verdict to «K1-r5 @ e1a93ed8». Between 82d1fca5 and e1a93ed8 only the selftest changed; I verified this. Her verdict, normalisation step MET, now stands on e1a93ed8.
