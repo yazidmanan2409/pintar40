@@ -113,7 +113,8 @@ export const b5bTests: SelfTest[] = [
         "the learner's tabs are not named «Belajar» (J4Murid)");
       c.expect(!/aria-label=\{t\("app\.name", "learner"/.test(akhir), "the learner's tabs are named «PINTAR», which says nothing about them");
       const pemain = kode(baca(ctx.repoRoot, "src/app/belajar/_components/ItemPlayer.tsx"));
-      c.expect(/<span className="pin-dots" role="img" aria-label=\{/.test(pemain), "the assessment's progress dots carry a name no role exposes");
+      // H1-r1 (L-87): the dots are hidden from the reader and the position is said once in a hidden line (H1-L87 runs the lookup in both languages)
+      c.expect(!/<span className="pin-dots" role="img"/.test(pemain) && /aria-hidden="true"\s+className=\{`pin-ldot/.test(pemain) && /<span className="pin-sr">\{isi\(kata\("pretest\.posisi"\)/.test(pemain), "the assessment's progress dots are not hidden with the position said once in words");
       const pelajaran = kode(baca(ctx.repoRoot, "src/app/belajar/_components/LessonPlayer.tsx"));
       c.expect(/<span className="pin-dots" aria-hidden="true">/.test(pelajaran), "the lesson's page dots are read out as well as the words beside them");
       const gaya = css(baca(ctx.repoRoot, "src/app/experience.css"));
@@ -121,7 +122,7 @@ export const b5bTests: SelfTest[] = [
       c.expect(telepon.length >= 2 && telepon.every((b) => !/display:\s*none/.test(b)),
         "on a phone the trail's step names are display:none, so a screen reader meets five unnamed steps");
       c.expect(telepon.some((b) => /clip-path:\s*inset\(50%\)/.test(b)), "the trail's step names are not kept for a screen reader on a phone");
-      return c.verdict("the learner's tabs are named «Belajar», the Uji Penguasaan's progress dots are role=img with their name, the "
+      return c.verdict("the learner's tabs are named «Belajar», the Uji Penguasaan's progress dots are hidden and said once in a hidden line, the "
         + "lesson's page dots are hidden beside their words, and on a phone the trail's step names are hidden from the eye only");
     },
   },
