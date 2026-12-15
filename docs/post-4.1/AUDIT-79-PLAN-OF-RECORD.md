@@ -4040,3 +4040,9 @@ Order: AR-E's existing closure gates first.
   - **Checks so far:** tsc is clean; targeted runs only. The full preflight runs on the final tree.
   - **Remaining:** c3 to c7 wait on Z-UX's baseline and finding captures, to show which need code. The c6 and c7 strings go to Daisy first.
   - Z-UX is working on the H1 before-walk.
+- **15 Dec 00:35Z — Daisy: K1 words ready** (lane-daisy-k1-prep 845010fe).
+  - **Words:** alat/ark1-harapan.json has 59 SD rows, plus one key that must have no SD row. alat/periksa-kata-sd.py is red on main: 0 SAMA, 3 BEDA, 56 BELUM, 1 SD_TERLARANG.
+  - **Tour:** tur.sd.* stays as shipped, except tur.sd.7.isi («gurumu»); tur.tip.lagi gains an SD row.
+  - **Row count agreed:** 4336/439/0.
+  - **Name-shape correction:** Tingkat names carry «— TA yyyy/yyyy», which is stripped before parsing. Passed to Second Eye with table rows.
+  - Daisy had not yet seen Sharon's 00:16Z/00:18Z allowance of rule 3. Bob confirmed it to her: all five safeguards stand.
