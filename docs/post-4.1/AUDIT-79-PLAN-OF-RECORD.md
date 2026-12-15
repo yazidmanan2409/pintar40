@@ -4543,3 +4543,4 @@ State verified before acting: PR #86 head 829668c9, up to date with main f0831aa
 - Freshness at merge: PR head 829668c9, base f0831aa1 = main, mergeable clean, no .github/.claude/CLAUDE.md path. Merged sha-pinned: merge commit 86acf88b = main.
 - H1 in one valid pass after the restatement: ci 19/19 and journeys 86/86 on the same sha, first time each.
 - Next: main ci on 86acf88b read from the API; Pete opens the KB gates PR (docs only); K1-r5 go on ar79/k1-stage (merge main, wire, learner-JWT run, digest, one full suite after the grep sweep incl. H1-changed learner lines, S2, PR); then M1.
+- Correction 23:53Z: Sharon's FINAL message was not lost; she scheduled it for 23:52Z after committing the record at 23:41Z, and it arrived then. Bob acted on the identical branch record a few minutes earlier. No handoff failure.
