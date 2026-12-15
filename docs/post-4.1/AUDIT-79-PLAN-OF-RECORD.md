@@ -3934,3 +3934,16 @@ Order: AR-E's existing closure gates first.
   5. **Commit 8 (generateMetadata):** a digest of every route's title in ID and EN, before and after. The MASIH_ADA entry is removed in the same commit. No new read beyond the locale.
   6. **H2 and the text twin** are accepted as mapped. Security-state pills (revoked, suspended, held) are named in the classified table.
   7. **Evidence:** synthetic captures only; S2 and S3 on one commit; ci and journeys with RELEASE_SHA; Z-UX per surface; Daisy for words.
+- **15 Dec 00:03Z — Sharon: K1 option B confirmed for security** (reviews/sharon K1-STEP0-RULINGS-548bddfa.md).
+  - **Nothing new:** no new read, function, grant or migration.
+  - **How the register is derived.** Server-side, from the learner's own open placements only, for accounts and classroom cards alike. The nodes are fetched by the ids of the learner's own open memberships; the school's nodes are never listed.
+  - **Fallback to «Anda»:** on any error, on no placement, when placements disagree, or when the number is outside 1–6.
+  - **Conditions:**
+    - a pure function, with closed name shapes;
+    - digits parsed, never echoed;
+    - a table-driven test, with a plant;
+    - the public persona is never given a stage;
+    - the «kamu» guard is extended to the sign-in and recovery keys and to printed and mailed keys.
+  - **Options:** C is also safe. A needs Sharon's pre-build review and the owner. Daisy's ruling is pending; Sharon reports that Daisy leans to B.
+  - **Overlap:** agreed as recorded. One addition: K1's before-and-after digest of the learner-persona keys is taken on main after H1 has merged.
+  - **Order:** M1 stays after K1. The H1 no-store item is settled by her item-2 structural rule.
