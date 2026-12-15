@@ -3957,3 +3957,16 @@ Order: AR-E's existing closure gates first.
   - B keeps KEPUTUSAN-KAMU-SD intact: the stage comes from the school's structure, never from age or the learner's choice.
   - **Conditions:** Sharon's K1-STEP0-RULINGS conditions, in full.
   - **Before K1 code:** Second Eye writes the rule, its name shapes and the fallback into the K1 map. K1 merges after H1.
+- **15 Dec 00:08Z — Daisy rules K1 «SD» = B WITH safeguards** (lane-daisy-k1-prep 18bd219f, KEPUTUSAN-KAMU-SD-TAMBAHAN.md).
+  - **Why number alone is not safe:** before the 2013 curriculum, many SMP and SMA schools numbered their grades «Kelas 1–3».
+  - **SD only if ALL hold:**
+    1. Every current placement's Tingkat name parses to 1–6.
+    2. No non-SD stage word appears in the placement name (SMP, MTs, SMA, SMK, MA, SLTP, SLTA, Menengah, Universitas, Semester).
+    3. The institution has a Tingkat that parses to 6, and none above 6.
+    4. No non-SD stage word appears in the institution's name.
+    5. Otherwise «Anda».
+  - **Tests:** the name shapes and refusals are listed in the addendum. A table test, plus one plant per safeguard.
+  - **Options:** A stays open, and would replace the derivation. C is not needed.
+  - **Bob** accepts the safeguards. They replace the 00:06Z simpler rule.
+  - **Rule 3 is referred to Sharon.** It needs the institution's other Tingkat names, which conflicts with her condition that the school's nodes are never listed. She may allow it in a bounded form (a yes/no computed server-side, with no names sent), or K1 builds rules 1, 2, 4 and 5 and rule 3 waits for A; Daisy accepts either. Sharon is also asked to confirm rule 4 needs no new read.
+  - No K1 code before Sharon's ruling.
