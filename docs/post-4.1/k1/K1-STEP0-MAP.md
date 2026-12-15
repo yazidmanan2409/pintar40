@@ -136,3 +136,14 @@ K1 code may start on a branch from main once this rule is in the map (this secti
 - Rule 4's institution name: one select of `institutions.name` by the institution id read from the learner's own nodes, parsed for stage words only, never returned.
 - Her confirmation that Daisy's table is the closed set of shapes (§11's closed set is withdrawn).
 - Which Tingkat nodes count for rule 3: active ones only, in any academic period, or the learner's current period only (my lean: active, any period: an SD school's structure of 1 to 6 should not vanish between years).
+
+## 13 · Sharon's rulings on §12 (00:24Z) and the module as built (`ar79/k1-stage` db109a39)
+
+Sharon accepted rule 3's bounded read, rule 4's read and Daisy's table as the closed set, with additions. As built:
+
+- **Rule 3's read:** one select of `org_nodes` with `institution_id` taken from the learner's own nodes (never a parameter), `kind = 'COHORT'`, `is_active`, **the learner's current period** (`academic_period_id`), columns `id, name, kind`, capped at 60 rows (more reads «Anda»). **The period is taken from the learner's own open placement nodes; placements in two periods, or in none, read «Anda»** (her reason: an old period can bring a stale «6» into a school that now holds only 1 to 3, the unsafe direction; current-only can only miss a 6 or a 7, the safe one). A parent Tingkat in another institution or period than its Kelas reads «Anda».
+- **Rule 4's read:** `institutions.name` by the same institution id, parsed for stage words only; a name over 120 characters is not read.
+- **Names:** ASCII only (a Unicode digit, a full-width digit, a roman-numeral character, a Cyrillic or Kelvin look-alike and a non-breaking space are all refused: lower-casing is ASCII-only and the split is on ASCII space, tab and punctuation); at most 40 characters for a Tingkat name; parsing is linear (a 10,000-character name and pathological repeats read «Anda» within a time bound in the test).
+- **The table** is Daisy's, written out in the test row by row, with the three behaviours as cases (`Kelas 5A` reads 5; two different numerals are not read; a stage word is refused). Anything not in it is «Anda».
+- **Tests:** K1-T01 (the table and the long/Unicode names, 9 plants), K1-T02 (the rules over what was read, 10 plants), K1-T03 (the reader against a stand-in client, asserting the exact reads, 8 plants): 27 plants, each caught. Three plants that changed nothing observable (equivalent mutants) were dropped rather than kept as decoration. Before the module existed the suite did not load; each rule was then shown red by its plant.
+- **Not yet:** no page wired, no `hle.ts` change, no per-request `cache` wrapper (added at wiring), no PR. K1 merges after H1; the wiring waits for H1's learner commits.
