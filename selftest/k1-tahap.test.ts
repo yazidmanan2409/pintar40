@@ -44,6 +44,8 @@ const NAMA: Array<[string | null | undefined, number | null]> = [
   ["Kelas 5 Pagi", null], ["kelas iv", null], ["Kelas 07", null], ["Kelas 05", null], ["03", null], ["Kelas -5", 5], ["Kelas 5.0", null], ["Kelas lima", null], ["Kelas 4 V", null],
   ["Tingkat 5 — 2026/27", 5], ["", null], ["   ", null], [null, null], [undefined, null], ["Kelas" + " ".repeat(70) + "5", null], ["Kelas 5; drop table", null],
   ["Tk 4", 4], ["  Kelas   2  ", 2],
+  // the Tingkat names measured on staging (Bob, 00:47Z): only «Kelas 5» is a grade
+  ["Angkatan Guru 2026", null], ["Tingkat Beban B8", null], ["Tingkat Beban L1", null], ["Tingkat Uji Kinerja", null],
   // inherited object names are not roman numerals (Sharon, C1)
   ["constructor", null], ["__proto__", null], ["hasOwnProperty", null], ["toString", null], ["valueOf", null], ["Kelas constructor", null], ["Kelas 5 __proto__", null],
   // a school-year suffix is set aside first (the structure writes «Kelas 8 — TA 2026/2027»); one that is not a consecutive range is not a known suffix
@@ -104,13 +106,23 @@ export const k1TahapTests: SelfTest[] = [
         ["one Kelas 5, a school of Tingkat 1 to 6", ["Kelas 5"], TINGKAT_1_6, LEMBAGA_SD, "SD"],
         ["two placements that agree", ["Kelas 4", "Tingkat 5"], TINGKAT_1_6, LEMBAGA_SD, "SD"],
         ["roman Tingkat names 1 to 6", ["Kelas IV"], ["I", "II", "III", "IV", "V", "VI"], "SD Negeri 1", "SD"],
-        ["the school also has a Tingkat with no number (Sharon, C2: the whole school is unreadable)", ["Kelas 5"], [...TINGKAT_1_6, "Kelompok Bermain"], LEMBAGA_SD, null],
+        ["the school also has a Tingkat that is no grade and makes no claim to be one (ignored)", ["Kelas 5"], [...TINGKAT_1_6, "Kelompok Bermain"], LEMBAGA_SD, "SD"],
+        // Daisy's rule 3 cases (00:58Z)
+        ["a school with only «Kelas 5»", ["Kelas 5"], ["Kelas 5"], LEMBAGA_SD, "SD"],
+        ["«Kelas 5» and «Angkatan Guru 2026»", ["Kelas 5"], ["Kelas 5", "Angkatan Guru 2026"], LEMBAGA_SD, "SD"],
+        ["the Tingkat of staging as measured", ["Kelas 5"], ["Kelas 5", "Angkatan Guru 2026", "Tingkat Beban B8", "Tingkat Beban L1", "Tingkat Uji Kinerja"], LEMBAGA_SD, "SD"],
+        ["«Kelas 1» to «Kelas 3» only", ["Kelas 2"], ["Kelas 1", "Kelas 2", "Kelas 3"], LEMBAGA_SD, null],
+        ["«Kelas 5» and «Kelas 7»", ["Kelas 5"], ["Kelas 5", "Kelas 7"], LEMBAGA_SD, null],
+        ["an SMP institution with «Kelas 5»", ["Kelas 5"], ["Kelas 5"], "SMP Sintetis Rajawali", null],
+        ["a school whose highest is 4", ["Kelas 2"], ["Kelas 1", "Kelas 2", "Kelas 3", "Kelas 4"], LEMBAGA_SD, "SD"],
         ["a school Tingkat «Kelas 7 Pagi»", ["Kelas 5"], [...TINGKAT_1_6, "Kelas 7 Pagi"], LEMBAGA_SD, null],
         ["a school Tingkat «Grade 7 Honors»", ["Kelas 5"], [...TINGKAT_1_6, "Grade 7 Honors"], LEMBAGA_SD, null],
-        ["a school Tingkat «Pra-Kelas»", ["Kelas 5"], [...TINGKAT_1_6, "Pra-Kelas"], LEMBAGA_SD, null],
-        ["a school Tingkat «constructor» (an inherited name)", ["Kelas 5"], [...TINGKAT_1_6, "constructor"], LEMBAGA_SD, null],
-        ["a school Tingkat «__proto__»", ["Kelas 5"], [...TINGKAT_1_6, "__proto__"], LEMBAGA_SD, null],
-        ["a school Tingkat «hasOwnProperty»", ["Kelas 5"], [...TINGKAT_1_6, "hasOwnProperty"], LEMBAGA_SD, null],
+        ["a school Tingkat «Pra-Kelas» (no grade-like token: ignored; Sharon to confirm)", ["Kelas 5"], [...TINGKAT_1_6, "Pra-Kelas"], LEMBAGA_SD, "SD"],
+        ["a school Tingkat «Kelas VII Pagi» (a roman claim)", ["Kelas 5"], [...TINGKAT_1_6, "Kelas VII Pagi"], LEMBAGA_SD, null],
+        ["a school Tingkat «7 Pagi» (a bare claim)", ["Kelas 5"], [...TINGKAT_1_6, "7 Pagi"], LEMBAGA_SD, null],
+        ["a school Tingkat «constructor» (an inherited name, no claim: ignored)", ["Kelas 5"], [...TINGKAT_1_6, "constructor"], LEMBAGA_SD, "SD"],
+        ["a school Tingkat «__proto__» (ignored)", ["Kelas 5"], [...TINGKAT_1_6, "__proto__"], LEMBAGA_SD, "SD"],
+        ["a school Tingkat «hasOwnProperty» (ignored)", ["Kelas 5"], [...TINGKAT_1_6, "hasOwnProperty"], LEMBAGA_SD, "SD"],
         ["the school's Tingkat carry the year as the structure writes it", ["Kelas 4 — 2026/27"], TINGKAT_1_6.map((n) => `${n} — 2026/27`), LEMBAGA_SD, "SD"],
         ["one SD and one non-SD placement (safeguard: every placement)", ["Kelas 5", "Kelas 7"], TINGKAT_1_6, LEMBAGA_SD, null],
         ["one SD and one placement that does not read", ["Kelas 5", "Kelas Ceria"], TINGKAT_1_6, LEMBAGA_SD, null],
@@ -118,9 +130,10 @@ export const k1TahapTests: SelfTest[] = [
         ["an SMP institution with a Kelas 2 and Tingkat 1 to 3", ["Kelas 2"], ["Kelas 1", "Kelas 2", "Kelas 3"], "SMP Sintetis Rajawali", null],
         ["an SMP institution whose structure is Tingkat 1 to 6 (safeguard: the institution's name)", ["Kelas 2"], TINGKAT_1_6, "SMP Sintetis Rajawali", null],
         ["a school of Tingkat 1 to 3 only (safeguard: a Tingkat 6)", ["Kelas 2"], ["Kelas 1", "Kelas 2", "Kelas 3"], LEMBAGA_SD, null],
-        ["a school that numbers 1 to 4", ["Kelas 2"], ["Kelas 1", "Kelas 2", "Kelas 3", "Kelas 4"], LEMBAGA_SD, null],
+        ["a school that numbers 1 to 3 and a Tingkat Beban", ["Kelas 2"], ["Kelas 1", "Kelas 2", "Kelas 3", "Tingkat Beban L1"], LEMBAGA_SD, null],
         ["a school with a Tingkat above 6 (safeguard: none above 6)", ["Kelas 5"], [...TINGKAT_1_6, "Kelas 7"], LEMBAGA_SD, null],
         ["a school with a Tingkat 10", ["Kelas 5"], [...TINGKAT_1_6, "10"], LEMBAGA_SD, null],
+        ["a school with a Tingkat «Kelas X» (roman 10)", ["Kelas 5"], [...TINGKAT_1_6, "Kelas X"], LEMBAGA_SD, null],
         ["a school with a Tingkat carrying a stage word", ["Kelas 5"], [...TINGKAT_1_6, "Kelas 7 SMP"], LEMBAGA_SD, null],
         ["an institution named with a stage word in a madrasah form", ["Kelas 5"], TINGKAT_1_6, "MTsN 2 Sintetis", null],
         ["an institution with no name", ["Kelas 5"], TINGKAT_1_6, "  ", null],
@@ -141,12 +154,12 @@ export const k1TahapTests: SelfTest[] = [
       const plants: Array<[string, string, string]> = [
         ["SD on an error", "    return \"SD\";\n  } catch {\n    return null;\n  }\n}\n\ntype Baris", "    return \"SD\";\n  } catch {\n    return \"SD\";\n  }\n}\n\ntype Baris"],
         ["some placement, not every", "namaPenempatan.every((n)", "namaPenempatan.some((n)"],
-        ["the none-above-6 rule is ignored", " || Math.max(...angka) > 6) return null; // rule 3", ") return null; // rule 3"],
-        ["the need for a Tingkat 6 is ignored", "if (!angka.includes(6) ||", "if ("],
+        ["the none-above-6 rule is ignored", "if (!(tertinggi >= 4 && tertinggi <= 6)) return null;", "if (!(tertinggi >= 4)) return null;"],
+        ["a highest Tingkat under 4 is read", "if (!(tertinggi >= 4 && tertinggi <= 6)) return null;", "if (!(tertinggi <= 6)) return null;"],
         ["the institution's stage word is ignored", " || adaKataBukanSD(namaLembaga)) return null; // rule 4", ") return null; // rule 4"],
         ["no placement reads SD", "if (!Array.isArray(namaPenempatan) || namaPenempatan.length === 0) return null;", "if (!Array.isArray(namaPenempatan)) return null;"],
         ["a long institution name is read", "namaLembaga.length > 120 || ", ""],
-        ["an unreadable school Tingkat is dropped before the maximum", "const nomor = namaTingkatSekolah.map((n) => bacaNomor(n));\n    if (nomor.some((n) => n === null)) return null; // a school Tingkat that does not read as a number makes the whole school unreadable (Sharon, C2)\n    const angka = nomor as number[];", "const angka = namaTingkatSekolah.map((n) => bacaNomor(n)).filter((n): n is number => n !== null);"],
+        ["a Tingkat that claims to be a grade but does not read is ignored", "      else if (mengakuTingkat(n as string)) return null;\n", ""],
         ["inherited object names read as roman numerals", "if (Object.hasOwn(ROMAWI, k)) {", "if (k in ROMAWI) {"],
         ["madrasah forms are not stage words", "\"mts\", \"mtsn\", \"mtss\",", ""],
       ];
@@ -154,7 +167,7 @@ export const k1TahapTests: SelfTest[] = [
         const rusak = jalan(muat(tanam(src, dari, ke)));
         c.expect(rusak.length > 0, `plant not caught: ${kata}`);
       }
-      return c.verdict("«SD» only when every placement reads 1 to 6, the school has a Tingkat 6 and none above, no stage word is in a placement, a Tingkat of the school or the institution's name, and every read was made; no placement, an unreadable name or a thrown error give null; ten plants (SD on error, some for every, the none-above-6 rule, the need for a 6, the institution's stage word, an empty placement list, an unreadable school Tingkat dropped, inherited names read as numerals, the madrasah forms, a long institution name) each turn the table red");
+      return c.verdict("«SD» only when every placement reads 1 to 6, among the school's Tingkat the highest is 4, 5 or 6 and none reads above 6, no stage word is in a placement, a Tingkat of the school or the institution's name, and every read was made; no placement, an unreadable name or a thrown error give null; ten plants (SD on error, some for every, the none-above-6 rule, the need for a 6, the institution's stage word, an empty placement list, a Tingkat that claims to be a grade and is ignored, a highest under 4, inherited names read as numerals, the madrasah forms, a long institution name) each turn the table red");
     },
   },
   {

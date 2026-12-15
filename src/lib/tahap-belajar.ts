@@ -6,7 +6,8 @@
  * A learner is SD only if ALL hold:
  *   1. every open placement's Tingkat name reads as a number 1 to 6;
  *   2. no placement's name carries a non-SD stage word (SMP, MTs, SMA, SMK, MA, SLTP, SLTA, Menengah, Universitas, Semester);
- *   3. the institution has a Tingkat that reads as 6 and none that reads above 6 (and none with a stage word);
+ *   3. among the institution's Tingkat, those that read as a grade are read: the highest is 4, 5 or 6 and none reads above 6; a name that does not
+ *      read and makes no claim to being a grade is ignored, one that does (a grade-like token) or carries a stage word makes the school unreadable;
  *   4. the institution's name carries no non-SD stage word;
  *   5. otherwise null: no placement, an unreadable name, a failed or empty read, an error.
  *
@@ -78,6 +79,11 @@ export function bacaNomor(nama: string | null | undefined): number | null {
   return angka.length === 1 ? angka[0]! : null;
 }
 
+/** a name that makes a claim to being a grade without reading as one: it holds a one- or two-digit number or a roman numeral as a word of its own */
+function mengakuTingkat(nama: string): boolean {
+  return pecah(nama).some((k) => /^\d{1,2}[A-Za-z]?$/.test(k) || Object.hasOwn(ROMAWI, k));
+}
+
 /** the Tingkat number 1 to 6 a name states, or null */
 export function tahapDariNama(nama: string | null | undefined): number | null {
   const n = bacaNomor(nama);
@@ -96,10 +102,18 @@ export function tahapBelajar(namaPenempatan: ReadonlyArray<string | null | undef
     if (!namaPenempatan.every((n) => tahapDariNama(n) !== null)) return null; // rules 1 and 2 (a stage word reads as no number)
     if (!Array.isArray(namaTingkatSekolah) || namaTingkatSekolah.length === 0) return null;
     if (namaTingkatSekolah.some((n) => typeof n !== "string" || n.length > 40 || adaKataBukanSD(n))) return null;
-    const nomor = namaTingkatSekolah.map((n) => bacaNomor(n));
-    if (nomor.some((n) => n === null)) return null; // a school Tingkat that does not read as a number makes the whole school unreadable (Sharon, C2)
-    const angka = nomor as number[];
-    if (!angka.includes(6) || Math.max(...angka) > 6) return null; // rule 3
+    // rule 3 (Daisy, 15 Dec 00:58Z): among the school's Tingkat, those that read as a grade are read; the highest is 4, 5 or 6 and none reads above 6.
+    // A name that does not read as a grade is ignored («Angkatan Guru 2026», «Tingkat Beban B8») ONLY if it makes no claim to being one: a name with a
+    // grade-like token that does not read («Kelas 7 Pagi», «Grade 7 Honors») makes the whole school unreadable (Sharon, C2: it would hide a grade above 6).
+    const angka: number[] = [];
+    for (const n of namaTingkatSekolah) {
+      const k = bacaNomor(n);
+      if (k !== null) angka.push(k);
+      else if (mengakuTingkat(n as string)) return null;
+    }
+    if (angka.length === 0) return null;
+    const tertinggi = Math.max(...angka);
+    if (!(tertinggi >= 4 && tertinggi <= 6)) return null;
     if (typeof namaLembaga !== "string" || namaLembaga.trim() === "" || namaLembaga.length > 120 || adaKataBukanSD(namaLembaga)) return null; // rule 4
     return "SD";
   } catch {
