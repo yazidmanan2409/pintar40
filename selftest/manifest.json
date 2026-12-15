@@ -9593,6 +9593,11 @@
       "id": "H1-L51",
       "runner": "static",
       "proves": "AR-79 H1 (L-51), selftest/h1-posisi.test.ts executes src/lib/posisi-pelajaran.ts in both languages over every combination of lesson and page counts and reads src/app/belajar/_components/LessonPlayer.tsx and the lesson page and reads its output: one polite position line, the reduced forms, nothing when both counts are one, and the two old counters gone; four source plants each turn the predicate red"
+    },
+    {
+      "id": "H1-L06",
+      "runner": "static",
+      "proves": "AR-79 H1 (L-06), selftest/h1-struktur-hasil.test.ts reads src/components/struktur/PanelStruktur.tsx and reads its output: the structure panel's two result lines sit in wrappers with no live-region attribute so a refusal or a success is announced once by the line's own role; three source plants each turn the predicate red; no word changes"
     }
   ]
 }

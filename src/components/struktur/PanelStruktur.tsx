@@ -269,7 +269,7 @@ function FormTambah({
           {s("config.struktur.tahun_ikut")} <span className="pin-num">{tahunPendek(tahunIkut)}</span>
         </p>
       ) : null}
-      <div aria-live="polite">
+      <div>
         <Pesan jejak={jejak} apa="dibuat" locale={locale} />
       </div>
     </div>
@@ -366,7 +366,7 @@ function BarisSimpul({ simpul, locale }: { simpul: SimpulStruktur; locale: Local
           batal={() => setMode("lihat")}
         />
       )}
-      <div aria-live="polite">
+      <div>
         <Pesan jejak={jejak} apa={terakhir} locale={locale} />
       </div>
     </div>
