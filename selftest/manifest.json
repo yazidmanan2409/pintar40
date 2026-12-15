@@ -9547,17 +9547,17 @@
     {
       "id": "K1-T01",
       "runner": "static",
-      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapDariNama over a table of Tingkat names (every shape read, every shape refused) and reads its output: a digit 1 to 6 or null, nothing of the name; five source plants each turn the table red"
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapDariNama over Daisy's table of Tingkat names row by row, plus the shapes the closed set refuses, and reads its output: a digit 1 to 6 or null, nothing of the name; seven source plants each turn the table red"
     },
     {
       "id": "K1-T02",
       "runner": "static",
-      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapBelajar over a table of placement lists and reads its output: SD only when every name reads, null for none, a disagreement, a non-list or an error, never a throw; three source plants each turn the table red"
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes tahapBelajar over placements, the institution's Tingkat names and its name and reads its output: SD only when every placement reads 1 to 6, the school has a Tingkat 6 and none above, and no stage word is in a placement, a Tingkat or the institution's name; null otherwise, never a throw; eight source plants each turn the table red"
     },
     {
       "id": "K1-T03",
       "runner": "static",
-      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes the reader tahapPembelajar against a stand-in for the client and reads its output: own open memberships, nodes fetched by those ids and a Kelas's parent by id, null on every failure; four source plants each turn the table red"
+      "proves": "AR-79 K1, selftest/k1-tahap.test.ts executes the reader tahapPembelajar against a stand-in for the client and reads its output and the reads it made: own open memberships, nodes by id, one institution's Tingkat by id, name and kind, its name; null on every failure or empty read; six source plants each turn the table red"
     }
   ]
 }

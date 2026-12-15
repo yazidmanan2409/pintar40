@@ -1,54 +1,116 @@
 /**
- * AR-79 · K1 · WHICH REGISTER A LEARNER'S OWN SCREENS SPEAK IN (KEPUTUSAN-KAMU-SD; Sharon's conditions, K1-STEP0-RULINGS-548bddfa; Bob, 15 Dec).
+ * AR-79 · K1 · WHICH REGISTER A LEARNER'S OWN SCREENS SPEAK IN (KEPUTUSAN-KAMU-SD and its amendment, Daisy 15 Dec; Sharon's conditions (a) to (e),
+ * Bob 15 Dec 00:18Z). Nothing records a school's stage, so «SD» is DERIVED from names, and every doubt falls to «Anda» (null): the cost of a wrong «Anda»
+ * is a formal sentence to a child, the cost of a wrong «kamu» is a familiar one to a teenager.
  *
- * «SD» only when EVERY one of the learner's own open placements has a Tingkat whose number is 1 to 6. Anything else — a placement that
- * disagrees, no placement, a name with no clear number, an unreadable node, any error — is null, which every caller reads as «Anda». The
- * stage comes from the school's structure only: never from age, never chosen by the learner, never from a course.
+ * A learner is SD only if ALL hold:
+ *   1. every open placement's Tingkat name reads as a number 1 to 6;
+ *   2. no placement's name carries a non-SD stage word (SMP, MTs, SMA, SMK, MA, SLTP, SLTA, Menengah, Universitas, Semester);
+ *   3. the institution has a Tingkat that reads as 6 and none that reads above 6 (and none with a stage word);
+ *   4. the institution's name carries no non-SD stage word;
+ *   5. otherwise null: no placement, an unreadable name, a failed or empty read, an error.
  *
- * THE NAME IS READ FOR ONE DIGIT AND NEVER LEAVES. `tahapDariNama` returns 1..6 or null; the name is not echoed, logged or put in an error.
- * The set of shapes it reads is CLOSED (below). A school that names its Tingkat another way reads «Anda»: the safe direction.
- *
- * THE NODES ARE FETCHED BY THE IDS OF THE LEARNER'S OWN OPEN MEMBERSHIPS, never by listing the school's. A Kelas names its Tingkat through
- * its parent, fetched by that id in one more read.
+ * THE NAMES ARE USED TO COMPUTE ONE BOOLEAN ON THE SERVER AND NEVER LEAVE: the functions return a number or "SD" or null, nothing is echoed, logged or
+ * put in an error, and nothing about the school's structure reaches the client. The reader makes the minimum reads: the learner's own open memberships;
+ * the nodes of those memberships by id (a Kelas through its parent, by id); that one institution's Tingkat nodes (id, name, kind), capped; the
+ * institution's name. It is a plain read under the learner's own row security, per request, never stored; a page that asks twice wraps it in
+ * React's `cache` (K1's wiring), which keeps it per request.
  */
 
-/**
- * The closed set of name shapes: an optional word (Kelas, Tingkat, Grade, Class, Level), ONE digit 1-6, and optionally a year range after a
- * separator («Tingkat 5 — 2026/27», «5 TA 2026/2027»). No sign, no leading zero, no second digit, no letter after the digit.
- */
-const BENTUK = /^(?:(?:kelas|tingkat|grade|class|level)\s+)?([1-6])(?:(?:\s*[—–-]\s*|\s+)(?:TA\s*)?\d{4}\s*\/\s*\d{2,4})?$/i;
+const KATA_BUKAN_SD = new Set([
+  "smp", "smpn", "sma", "sman", "smk", "smkn", "mts", "mtsn", "mtss", "sltp", "slta", "ma", "man", "mas",
+  "menengah", "universitas", "semester", "tsanawiyah", "aliyah",
+]);
+/** words that may stand beside the number: the level's own word (and «SD», which is allowed and not required) */
+const KATA_PENGANTAR = new Set(["kelas", "kls", "tingkat", "tk", "grade", "sd"]);
+const ROMAWI: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 };
 
-/** the Tingkat number 1 to 6 a name states, or null; the name itself never leaves */
-export function tahapDariNama(nama: string | null | undefined): number | null {
-  if (typeof nama !== "string" || nama.length > 60) return null;
-  const m = BENTUK.exec(nama.trim());
-  return m ? Number(m[1]) : null;
+function pecah(nama: string): string[] {
+  return nama.trim().split(/[\s\-–—_.,;:/()]+/).filter((x) => x !== "");
 }
 
-/** «SD» only for a non-empty list in which every name states a number 1 to 6; otherwise null. Never throws. */
-export function tahapBelajar(namaTingkat: ReadonlyArray<string | null | undefined>): "SD" | null {
+/** a name that carries a non-SD stage word (the words above, as whole words, case-insensitive) */
+export function adaKataBukanSD(nama: string | null | undefined): boolean {
+  if (typeof nama !== "string") return false;
+  return pecah(nama.slice(0, 120)).some((k) => KATA_BUKAN_SD.has(k.toLowerCase()));
+}
+
+/**
+ * The number a Tingkat name states, any size, or null: the first and only numeral after the level's own words are set aside (digits, or roman I V X up
+ * to XII in capitals), with one class letter allowed beside it («Kelas 1A», «Kelas 4-B»). A stage word, two numerals, a word that is not a level word or a
+ * class letter, a leading zero, a name over 60 characters, or no numeral at all reads as null: a closed set, so a school that names its levels another
+ * way reads «Anda».
+ */
+export function bacaNomor(nama: string | null | undefined): number | null {
+  if (typeof nama !== "string" || nama.length > 60) return null;
+  if (adaKataBukanSD(nama)) return null;
+  const angka: number[] = [];
+  for (const k of pecah(nama)) {
+    if (KATA_PENGANTAR.has(k.toLowerCase())) continue;
+    const d = /^(0|[1-9]\d{0,1})([A-Za-z]?)$/.exec(k);
+    if (d) { angka.push(Number(d[1])); continue; }
+    if (k in ROMAWI) { angka.push(ROMAWI[k]!); continue; }
+    if (/^[A-Za-z]$/.test(k)) continue; // a class letter
+    return null;
+  }
+  return angka.length === 1 ? angka[0]! : null;
+}
+
+/** the Tingkat number 1 to 6 a name states, or null */
+export function tahapDariNama(nama: string | null | undefined): number | null {
+  const n = bacaNomor(nama);
+  return n !== null && n >= 1 && n <= 6 ? n : null;
+}
+
+/**
+ * The five rules over what was read. Null for anything short of all of them; never throws.
+ *   namaPenempatan: the Tingkat name of each of the learner's open placements
+ *   namaTingkatSekolah: the names of the institution's Tingkat nodes
+ *   namaLembaga: the institution's name
+ */
+export function tahapBelajar(namaPenempatan: ReadonlyArray<string | null | undefined>, namaTingkatSekolah: ReadonlyArray<string | null | undefined>, namaLembaga: string | null | undefined): "SD" | null {
   try {
-    if (!Array.isArray(namaTingkat) || namaTingkat.length === 0) return null;
-    return namaTingkat.every((n) => tahapDariNama(n) !== null) ? "SD" : null;
+    if (!Array.isArray(namaPenempatan) || namaPenempatan.length === 0) return null;
+    if (!namaPenempatan.every((n) => tahapDariNama(n) !== null)) return null; // rules 1 and 2 (a stage word reads as no number)
+    if (!Array.isArray(namaTingkatSekolah) || namaTingkatSekolah.length === 0) return null;
+    if (namaTingkatSekolah.some((n) => adaKataBukanSD(n))) return null;
+    const nomor = namaTingkatSekolah.map((n) => bacaNomor(n)).filter((n): n is number => n !== null);
+    if (!nomor.includes(6) || Math.max(...nomor) > 6) return null; // rule 3
+    if (typeof namaLembaga !== "string" || namaLembaga.trim() === "" || adaKataBukanSD(namaLembaga)) return null; // rule 4
+    return "SD";
   } catch {
     return null;
   }
 }
 
 type Baris = Record<string, unknown>;
-/** the part of the Supabase client the reader uses: a select with `.is` and `.in` */
+type Hasil = PromiseLike<{ data: Baris[] | null; error: unknown }>;
+/** the part of the Supabase client the reader uses */
 export type PembacaTahap = {
   from: (tabel: string) => {
     select: (kolom: string) => {
-      is: (kolom: string, nilai: null) => PromiseLike<{ data: Baris[] | null; error: unknown }>;
-      in: (kolom: string, nilai: string[]) => PromiseLike<{ data: Baris[] | null; error: unknown }>;
+      is: (kolom: string, nilai: null) => Hasil;
+      in: (kolom: string, nilai: string[]) => Hasil;
+      eq: (kolom: string, nilai: string | boolean) => {
+        eq: (kolom: string, nilai: string | boolean) => { eq: (kolom: string, nilai: string | boolean) => { limit: (n: number) => Hasil } };
+      } & { limit: (n: number) => Hasil };
     };
   };
 };
 
+/** more Tingkat nodes than this in one institution is read as «not a school we can read»: «Anda» */
+export const BATAS_TINGKAT = 60;
+
+/** one institution's id from a set of nodes, or null when they are not all in one */
+function satuLembaga(baris: Baris[]): string | null {
+  const ids = new Set(baris.map((r) => r.institution_id));
+  const id = [...ids][0];
+  return ids.size === 1 && typeof id === "string" ? id : null;
+}
+
 /**
- * The learner's stage, read under their own row security: own open memberships, then the nodes by those ids, then the Kelas's parents by id.
- * Null on any failure or doubt.
+ * The learner's stage, read under their own row security. Null on any failure, empty read or doubt (a person with no enrollment at the school, a card
+ * account, reads «Anda» here).
  */
 export async function tahapPembelajar(db: PembacaTahap): Promise<"SD" | null> {
   try {
@@ -56,25 +118,34 @@ export async function tahapPembelajar(db: PembacaTahap): Promise<"SD" | null> {
     if (m.error || !m.data || m.data.length === 0) return null;
     if (m.data.some((r) => typeof r.node_id !== "string")) return null;
     const idNode = [...new Set(m.data.map((r) => r.node_id as string))];
-    const n = await db.from("org_nodes").select("id, kind, parent_id, name").in("id", idNode);
+    const n = await db.from("org_nodes").select("id, kind, parent_id, name, institution_id").in("id", idNode);
     if (n.error || !n.data || n.data.length !== idNode.length) return null;
-    const nama: Array<string | null> = [];
+    const lembaga = satuLembaga(n.data);
+    if (!lembaga) return null;
+    const penempatan: Array<string | null> = [];
     const idInduk: string[] = [];
     for (const r of n.data) {
-      if (r.kind === "COHORT") nama.push(typeof r.name === "string" ? r.name : null);
+      if (r.kind === "COHORT") penempatan.push(typeof r.name === "string" ? r.name : null);
       else if (r.kind === "CLASS" && typeof r.parent_id === "string") idInduk.push(r.parent_id);
       else return null;
     }
     if (idInduk.length > 0) {
       const ids = [...new Set(idInduk)];
-      const p = await db.from("org_nodes").select("id, kind, parent_id, name").in("id", ids);
+      const p = await db.from("org_nodes").select("id, kind, parent_id, name, institution_id").in("id", ids);
       if (p.error || !p.data) return null;
       for (const id of idInduk) {
         const baris = p.data.find((r) => r.id === id);
-        nama.push(baris && baris.kind === "COHORT" && typeof baris.name === "string" ? baris.name : null);
+        penempatan.push(baris && baris.kind === "COHORT" && baris.institution_id === lembaga && typeof baris.name === "string" ? baris.name : null);
       }
     }
-    return tahapBelajar(nama);
+    const t = await db.from("org_nodes").select("id, name, kind").eq("institution_id", lembaga).eq("kind", "COHORT").eq("is_active", true).limit(BATAS_TINGKAT + 1);
+    if (t.error || !t.data || t.data.length === 0 || t.data.length > BATAS_TINGKAT) return null;
+    const namaTingkat = t.data.map((r) => (typeof r.name === "string" ? r.name : null));
+    if (namaTingkat.some((x) => x === null)) return null;
+    const l = await db.from("institutions").select("name").eq("id", lembaga).limit(1);
+    if (l.error || !l.data || l.data.length !== 1) return null;
+    const nama = l.data[0]!.name;
+    return tahapBelajar(penempatan, namaTingkat, typeof nama === "string" ? nama : null);
   } catch {
     return null;
   }
