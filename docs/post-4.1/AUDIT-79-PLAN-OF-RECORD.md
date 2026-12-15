@@ -4122,3 +4122,9 @@ Order: AR-E's existing closure gates first.
   - two placements → Anda
   - a card account with no enrollment → Anda
   - The certificate pages stay «Anda».
+- **15 Dec 01:20Z — K1 module.**
+  - Second Eye built the affirmative-evidence rule at ar79/k1-stage: cc57d2d5 (rule), 379b0151 (SD abbreviations in capitals only), 2d3cd672 (manifest). There is no sibling Tingkat read.
+  - Sharon reviewed the superseded 372d08ee and raised C3, an input-normalisation condition on the parser. C3 also applies to the names the new rule reads.
+  - Bob redirected her review to 18c4735a..2d3cd672, with C3 carried over. Second Eye adds the plants and then sends Sharon the new sha.
+- **H1:** Second Eye finishes c3–c7 on the findings that reproduce (Z-UX's 01:15Z walk), and merges main f0831aa1 before S2.
+- **Hourly check-in re-armed for 02:20Z.**
