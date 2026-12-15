@@ -103,9 +103,13 @@ The 40-odd keys below carry «Anda» today and are read by a learner. The target
 
 **«Penugasan» in `hasilbelajar.ditarik`:** the shipped word is «penugasan» (assignment); the target says «tugas», the word `siklus` keys use for what the learner is given. If the builder prefers to keep «penugasan» in this one line, only the address changes. My call: «tugas», for one word for one thing on a learner page.
 
-### 2.2 The tour (the learner tours `tur.nt.*` and `tur.sm.*`; `tur.tip.lagi`)
+### 2.2 The tour (settled from the code, 15 Dec: Second Eye's K1-STEP0-MAP §10)
 
-Two seven-step learner tours exist in the table (`tur.nt.1`…`.7` titled «Mulai dari daftar ini», «Setiap materi punya lima langkah», …; `tur.sm.1`…`.7` titled «Yang perlu dikerjakan», «Lima langkah di setiap materi», …). **K1's step 0 must say from the code which of them an SD learner is shown** (the tour is chosen by something other than the key name; I could not tell from the table). Whichever it is, the SD learner's tour is rewritten whole: every step's `judul` and `isi`, in the same step order, same facts. The `tur.pg.*` set is the teacher's tour and stays «Anda». I write the SD tour text when K1 names the set, from the current text, in the K1 harapan file; it is not drafted here because drafting 14 steps without knowing which set is read would be guessing. The two lines that are known to carry «Anda» today are: `tur.nt.1.isi` / `tur.sm.1.isi` («Semua yang disediakan untuk Anda ada di sini, sudah diurutkan…») and `tur.tip.lagi` («Tur akan muncul lagi saat Anda masuk berikutnya…» → «Tur muncul lagi waktu kamu masuk berikutnya. Kamu juga bisa membukanya dari Bantuan kapan saja.»).
+Today every learner is shown the neutral tour `tur.nt.*`; `tur.sm.*` is the «menengah» variant; an SD learner, once the stage is passed, is shown **`tur.sd.*`** (7 steps, title and text, and a «kosong» line on step 1). K1 therefore touches neither `tur.nt.*` nor `tur.sm.*`.
+
+**`tur.sd.*` already holds no «Anda» and no cheering:** it speaks in short imperatives («Pilih satu jawaban. Lalu tekan tombol di bawahnya.»), which is a valid SD register and one register for the whole tour. **Ruling: it stays as shipped, every word, except one line,** `tur.sd.7.isi`: «…tanyakan kepada guru.» becomes «…tanyakan kepada **gurumu**.», so the teacher is named the same way on every SD page (§5). Rewriting a shipped, accepted tour to add «kamu» would change messages, not only the address, and the decision says the register is not a different message.
+
+One more key an SD learner reads from the tour: `tur.tip.lagi` («Tur akan muncul lagi saat Anda masuk berikutnya…»), shown to all learners, so it needs an SD row: «Tur muncul lagi waktu kamu masuk berikutnya. Kamu juga bisa membukanya dari Bantuan kapan saja.»
 
 ### 2.3 What stays «Anda» even on a Belajar-adjacent page
 
@@ -134,9 +138,9 @@ Two seven-step learner tours exist in the table (`tur.nt.1`…`.7` titled «Mula
 
 **I run the key rules myself** on the K1 frozen sha with `periksa-kata` (the harapan file below) and the banned-word scan; **Z-UX's walk** carries the two rows the scan cannot.
 
-## 4 · The K1 harapan, when K1 opens
+## 4 · The K1 harapan (written: `alat/ark1-harapan.json`, and its checker)
 
-I write `alat/ark1-harapan.json` before K1's code: the exact `id-SD` text for each key of §2.1 (and the tour set once named), plus the base text unchanged for the same keys, so `periksa-kata` is red first (BELUM, the variants do not exist yet) and green when every variant is SAMA. The variant table needs a place in `periksa-kata`'s input (a second language column, `id-SD`); that is a one-line change to the tool, mine, made when K1's step 0 names where the variants live in `hle.ts`.
+`alat/ark1-harapan.json` holds the **59 SD rows** K1 must have: the 57 keys of §2.1 plus `tur.sd.7.isi` and `tur.tip.lagi` (§2.2), each with its exact id-SD text and the neutral EN unchanged; and one key that must have **no** SD row (`sertifikat.sedang_disiapkan`, ruling 1). **`alat/periksa-kata-sd.py <hle.ts> alat/ark1-harapan.json`** reads the `stageTable` block of `hle.ts` and prints SAMA / BEDA / BELUM per key, plus `SD_TERLARANG` for a guarded key that has an SD row. **Red on `main` `5576e3e6`: 0 SAMA, 3 BEDA (the three existing SD rows that still say «Anda»: `cycle.title`, `cycle.none`, `pretest.intro`), 56 BELUM, 1 SD_TERLARANG.** K1 is green when all 59 are SAMA and SD_TERLARANG is 0. The existing `posttest.intro` SD row is not in the harapan and is kept as shipped (it holds no «Anda»); the checker notes any other SD row that says «Anda».
 
 ## 5 · «gurumu» (the register of the teacher's name)
 
