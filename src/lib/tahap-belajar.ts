@@ -30,12 +30,16 @@ const KATA_PENGANTAR = new Set(["kelas", "kls", "tingkat", "tk", "grade", "sd", 
 /** the primary-level words: an institution's name may carry any of these as a whole word, a Tingkat name only SD, Sekolah Dasar or Ibtidaiyah */
 const KATA_SD_LEMBAGA = new Set(["sd", "sdn", "sds", "sdit", "sdi", "mi", "min", "mis", "mit", "ibtidaiyah"]);
 const KATA_SD_TINGKAT = new Set(["sd", "ibtidaiyah"]);
+/** the abbreviations count as evidence only in capitals («SD», not «sd» or «Sd»: «mi» is also a noodle); the long forms count in any case (Bob, 15 Dec 01:10Z) */
+const SINGKATAN_SD = new Set(["sd", "sdn", "sds", "sdit", "sdi", "mi", "min", "mis", "mit"]);
 
 /** the name holds one of these words as a whole word, or the two words «Sekolah Dasar» side by side (ASCII lower case, split on ASCII space and punctuation) */
 function adaKataSD(nama: string | null | undefined, kata: ReadonlySet<string>): boolean {
   if (typeof nama !== "string" || nama.length > 120) return false;
-  const t = pecah(nama).map(kecil);
-  return t.some((k) => kata.has(k)) || t.some((k, i) => k === "sekolah" && t[i + 1] === "dasar");
+  const asli = pecah(nama);
+  const t = asli.map(kecil);
+  return t.some((k, i) => kata.has(k) && (!SINGKATAN_SD.has(k) || asli[i] === asli[i]!.replace(/[a-z]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 32))))
+    || t.some((k, i) => k === "sekolah" && t[i + 1] === "dasar");
 }
 const ROMAWI: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 };
 

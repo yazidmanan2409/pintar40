@@ -120,7 +120,13 @@ export const k1TahapTests: SelfTest[] = [
         ["«Sekolah Dasar Negeri 1»", ["Kelas 5"], "Sekolah Dasar Negeri 1", "SD"],
         ["«Madrasah Ibtidaiyah Al-Hikmah»", ["Kelas 5"], "Madrasah Ibtidaiyah Al-Hikmah", "SD"],
         ["«SDIT Cahaya»", ["Kelas 5"], "SDIT Cahaya", "SD"], ["«SDS Harapan»", ["Kelas 5"], "SDS Harapan", "SD"], ["«MIN 2 Kota»", ["Kelas 5"], "MIN 2 Kota", "SD"],
-        ["«sd negeri» in lower case", ["Kelas 5"], "sd negeri", "SD"],
+        ["«sd negeri» in lower case: an abbreviation counts only in capitals", ["Kelas 5"], "sd negeri", null],
+        ["«Sd Negeri» in mixed case", ["Kelas 5"], "Sd Negeri", null],
+        ["«mi sedap» is a noodle, not a school", ["Kelas 5"], "Warung mi sedap", null],
+        ["«sekolah dasar negeri» in lower case: the long form counts in any case", ["Kelas 5"], "sekolah dasar negeri", "SD"],
+        ["«madrasah ibtidaiyah» in lower case", ["Kelas 5"], "madrasah ibtidaiyah al-hikmah", "SD"],
+        ["«SD smp» with a contrary word in lower case is still contrary", ["Kelas 5"], "SD smp satu atap", null],
+        ["«Kelas 4 sd» in lower case carries no evidence in the Tingkat name", ["Kelas 4 sd"], "Sekolah Cendekia", null],
         ["a word that only contains SD («SDK Harapan»)", ["Kelas 5"], "SDK Harapan", null],
         ["a word that only contains MI («Mitra Belajar»)", ["Kelas 5"], "Mitra Belajar", null],
         ["«Sekolah Menengah Pertama» is contrary", ["Kelas 5"], "Sekolah Menengah SD", null],
@@ -152,7 +158,8 @@ export const k1TahapTests: SelfTest[] = [
         ["the institution's stage word is ignored", " || adaKataBukanSD(namaLembaga)) return null; // rule 2, rule 4", ") return null; // rule 2, rule 4"],
         ["evidence from one placement is enough", "namaPenempatan.every((n) => adaKataSD(n, KATA_SD_TINGKAT))", "namaPenempatan.some((n) => adaKataSD(n, KATA_SD_TINGKAT))"],
         ["no placement reads SD", "if (!Array.isArray(namaPenempatan) || namaPenempatan.length === 0) return null;", "if (!Array.isArray(namaPenempatan)) return null;"],
-        ["a word that only contains SD counts", "t.some((k) => kata.has(k))", "t.some((k) => [...kata].some((w) => k.includes(w)))"],
+        ["abbreviations count in any case", "asli[i] === asli[i]!.replace(/[a-z]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 32))", "true"],
+        ["a word that only contains SD counts", "t.some((k, i) => kata.has(k) && (", "t.some((k, i) => [...kata].some((w) => k.includes(w)) && ("],
         ["madrasah forms are not stage words", "\"mts\", \"mtsn\", \"mtss\",", ""],
         ["the two words «Sekolah Dasar» are not read side by side", " || t.some((k, i) => k === \"sekolah\" && t[i + 1] === \"dasar\")", ""],
       ];
@@ -160,7 +167,7 @@ export const k1TahapTests: SelfTest[] = [
         const rusak = jalan(muat(tanam(src, dari, ke)));
         c.expect(rusak.length > 0, `plant not caught: ${kata}`);
       }
-      return c.verdict("«SD» only with affirmative evidence (an institution name that holds a primary word as a whole word, or every placement's Tingkat name holding SD, Sekolah Dasar or Ibtidaiyah), no contrary stage word in the institution's name or a placement, and every placement reading as a grade 1 to 6; Daisy's institution cases are rows of the table; no placement, a doubt, an unreadable or over-long name and a thrown error give null; nine plants (SD on an error, some for every, no evidence needed, the institution's stage word, one placement's evidence, no placement, a word that only contains SD, the madrasah forms, «Sekolah Dasar» side by side) each turn the table red");
+      return c.verdict("«SD» only with affirmative evidence (an institution name that holds a primary word as a whole word, or every placement's Tingkat name holding SD, Sekolah Dasar or Ibtidaiyah), no contrary stage word in the institution's name or a placement, and every placement reading as a grade 1 to 6; Daisy's institution cases are rows of the table; no placement, a doubt, an unreadable or over-long name and a thrown error give null; ten plants (abbreviations counted in any case, SD on an error, some for every, no evidence needed, the institution's stage word, one placement's evidence, no placement, a word that only contains SD, the madrasah forms, «Sekolah Dasar» side by side) each turn the table red");
     },
   },
   {
