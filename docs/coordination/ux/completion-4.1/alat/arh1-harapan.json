@@ -1,0 +1,25 @@
+{
+ "sumber": "H1 words first (Second Eye 15 Dec 2026, from Z-UX's measure on main 401612fe): L-87, L-04, L-51. Position and facts only; no correctness, key or result in a name. Daisy.",
+ "kunci": {
+  "pretest.posisi": [
+   "Soal {i} dari {n}",
+   "Question {i} of {n}"
+  ],
+  "mengajar.ulang.target_bab": [
+   "Target bab ini: {n}.",
+   "This chapter's target: {n}."
+  ],
+  "pelajaran.posisi": [
+   "Pelajaran {i} dari {n}, halaman {p} dari {q}",
+   "Lesson {i} of {n}, page {p} of {q}"
+  ],
+  "pelajaran.posisi_halaman": [
+   "Halaman {p} dari {q}",
+   "Page {p} of {q}"
+  ],
+  "pelajaran.posisi_pelajaran": [
+   "Pelajaran {i} dari {n}",
+   "Lesson {i} of {n}"
+  ]
+ }
+}
