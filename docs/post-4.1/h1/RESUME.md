@@ -22,3 +22,12 @@
 
 ## Rules I kept
 No commits on H1 or K1 after the pause notice. Messages to teammates go by one trigger each, future `run_once_at`, no session ids written in the repository.
+
+## S2 rerun on 1ae787aa, verbatim (copied from the preflight output and its SUMMARY.txt; evidence `/root/pintar-preflight/1ae787aa-20261215T052316Z`)
+```
+PASS   redcase  rc=0 (2271s)
+evidence: /root/pintar-preflight/1ae787aa-20261215T052316Z
+preflight: PASS
+```
+`SUMMARY.txt` of that run: `finished 2026-12-15T06:31:29Z`, `RUN GREEN`, suite `1817 passed, 0 failed, 0 skipped, 1 justified skips accepted (local only), 0 contract problem(s)`. (The line was read at 06:31Z; Bob's note says 06:37Z, the file says 06:31:29Z.) The first run on the same tree: `preflight: FAIL (suite)`, one row A2A-L03, read 05:23Z (`/root/pintar-preflight/1ae787aa-20261215T041507Z`).
+S2 on 829668c9: `preflight: VOID` at 06:49Z (no local stack), not a result; Sharon's FINAL rests on ci 49478825872 (19/19 suite) for that sha.
