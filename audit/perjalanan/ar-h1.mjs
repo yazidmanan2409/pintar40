@@ -71,7 +71,7 @@ for (const lebar of LEBAR) {
     }).slice(0, 20).map((e) => ({ tag: e.tagName.toLowerCase(), kelas: [...e.classList].join(" ").slice(0, 100), latar: getComputedStyle(e).backgroundColor, ukuran: Math.round(e.getBoundingClientRect().width) + "x" + Math.round(e.getBoundingClientRect().height), induk: (e.parentElement?.className ?? "").toString().slice(0, 60), teks_induk: teks(e.parentElement ?? e).slice(0, 60) }));
     const lms = [...document.querySelectorAll("header, nav, main, footer, aside, [role=banner], [role=navigation], [role=main], [role=contentinfo], [role=complementary], [role=search]")].filter(nampak).map((e) => `${e.tagName.toLowerCase()}${e.getAttribute("role") ? "[" + e.getAttribute("role") + "]" : ""}${e.getAttribute("aria-label") ? "«" + e.getAttribute("aria-label").slice(0, 30) + "»" : ""}`);
     const lewat = document.querySelector('a[href="#isi"], a.pin-skip, a[class*="skip"], a[class*="lewati"]');
-    return { h1: [...document.querySelectorAll("h1")].map((h) => teks(h).slice(0, 80)), landmark: lms, tautan_lewati: !!lewat, bahasa_html: document.documentElement.lang, tombol_bahasa: [...document.querySelectorAll("button, a")].filter((b) => /^(ID|EN)$/.test(teks(b))).length, saat_ini: [...document.querySelectorAll("[aria-current]")].map((e) => teks(e).slice(0, 40)), jumlah_pil: pil.length, pil, status, hanya_warna: hanyaWarna, gulir_datar: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 };
+    return { judul: document.title, h1: [...document.querySelectorAll("h1")].map((h) => teks(h).slice(0, 80)), landmark: lms, tautan_lewati: !!lewat, bahasa_html: document.documentElement.lang, tombol_bahasa: [...document.querySelectorAll("button, a")].filter((b) => /^(ID|EN)$/.test(teks(b))).length, saat_ini: [...document.querySelectorAll("[aria-current]")].map((e) => teks(e).slice(0, 40)), jumlah_pil: pil.length, pil, status, hanya_warna: hanyaWarna, gulir_datar: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 };
   });
   for (const [persona, kata, halaman] of PERMUKAAN_DAFTAR[PERMUKAAN]) {
     await sebagai(persona, kata);
@@ -84,6 +84,13 @@ for (const lebar of LEBAR) {
         // the screen-reader pass, its own step per page: the accessibility tree of the page
         const aria = await j.page.locator("body").ariaSnapshot().catch((e) => `(no ARIA snapshot: ${e.message})`);
         writeFileSync(join(j.out, `${kode}.aria.yml`), aria);
+        // reachability of the chrome controls with the narrow menu OPENED (after the capture, so the capture stays as the baseline's): each control inside the viewport width, at least 24px, focusable
+        await j.page.locator("header button[aria-expanded='false']").first().click().catch(() => {}); await j.page.waitForTimeout(500);
+        u.jangkauan = await j.page.evaluate(() => {
+          const nampak = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
+          const ctl = [...document.querySelectorAll("header a, header button, nav a, nav button, a[href='#isi']")].filter(nampak).map((e) => { const r = e.getBoundingClientRect(); return { teks: ((e.getAttribute("aria-label") || (e.innerText ?? "")).replace(/\s+/g, " ").trim()).slice(0, 30), kiri: Math.round(r.left), kanan: Math.round(r.right), w: Math.round(r.width), h: Math.round(r.height), dalam: r.left >= -1 && r.right <= window.innerWidth + 1, cukup: r.width >= 24 && r.height >= 24, fokus: e.tabIndex >= 0 && !e.closest("[aria-hidden=true]") && !e.disabled }; });
+          return { kontrol: ctl.length, di_luar: ctl.filter((c) => !c.dalam).length, terlalu_kecil: ctl.filter((c) => !c.cukup).length, tak_terfokus: ctl.filter((c) => !c.fokus).length, daftar: ctl.slice(0, 14) };
+        });
         data("url", new URL(j.page.url()).pathname);
         const ok = u.h1.length >= 1 || jalur === "/";
         P.nyatakan(kode, `${PERMUKAAN} · ${jalur}`, ok, { jalur, url: new URL(j.page.url()).pathname, ...u, pil: u.pil.slice(0, 40), status: u.status.slice(0, 20), aria_baris: aria.split("\n").length });
