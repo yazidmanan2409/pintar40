@@ -16,7 +16,7 @@ The effect when a school is SD but records its structure oddly (a Tingkat with n
 
 ## The Tingkat names the parser must handle
 
-The number is the **first** numeral in the name, read after stripping the words «Kelas», «Tingkat», «Grade», «Kls», «Tk» and punctuation. A name with two different numerals (e.g. «Kelas 1 SMP») is not read.
+The number is the **first** numeral in the name, read after stripping the words «Kelas», «Tingkat», «Grade», «Kls», «Tk» and punctuation. **First strip a trailing school-year suffix** of the shape `— TA 2026/2027`, `TA 2026/2027` or `2026/2027` (the structure writes a Tingkat as «Kelas 8 — TA 2026/2027»; those year numerals are not the grade). Then a name with two different numerals (e.g. «Kelas 1 SMP») is not read.
 
 | Name as typed | Reads as | SD? |
 |---|---|---|
@@ -26,6 +26,8 @@ The number is the **first** numeral in the name, read after stripping the words 
 | `Kelas I`, `Kelas IV`, `Kelas VI` | 1, 4, 6 | yes |
 | `I`, `III`, `VI` | 1, 3, 6 | yes |
 | `Kelas 1 SD`, `1 SD`, `SD Kelas 4` | 1, 1, 4 | yes (the word SD is allowed, not required) |
+| `Kelas 4 — TA 2026/2027`, `Kelas 4 - TA 2026/2027`, `4 2026/2027` | 4 | yes (the year suffix is stripped first) |
+| `Kelas 4 — TA 2026` (a year that is not a range) | not a known suffix: two numerals | **no** |
 | `Kelas 1A`, `Kelas 4-B` (a class letter) | 1, 4 | yes: the letter is dropped; the Tingkat is the number |
 | `Kelas VII`, `VIII`, `IX`, `7`, `9` | 7, 8, 9 | **no** (SMP) |
 | `Kelas X`, `XI`, `XII`, `10`, `12` | 10, 11, 12 | **no** (SMA) |
