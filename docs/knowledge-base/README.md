@@ -105,7 +105,7 @@ A file being on main does not make it approved. Each document's own header says 
 - **At every completed milestone,** the affected domains and HANDOVER are updated, and the working records reach main by a docs-only PR. Sharon reviews it for confidentiality first.
 - **Significant decisions are recorded with their rationale when they are made,** in the plan of record (decisions) or ACTIVE-GOVERNANCE (rules).
 - **Approved, proposed and historical stay distinct:** every item is labelled APPROVED (who, when), PROPOSAL, OBSERVATION or HISTORICAL REASONING.
-- **Before a session retires,** it reconciles its knowledge into these records (`docs/coordination/handover/RECONCILIATION.md`; on the consolidation branch, not yet on main at `407c5eed`; TO VERIFY: Bob).
+- **Before a session retires,** it reconciles its knowledge into these records (`docs/coordination/handover/RECONCILIATION.md`; on the consolidation branch, not yet on main at `5576e3e6`, checked by Bob 15 Dec 00:21Z).
 
 **After every PINTAR version or major accepted milestone, and before the next development phase**, this knowledge base is brought up to date with the actual accepted architecture, capabilities, educational policies, engineering lessons, outstanding work and environment state. This is part of normal version closure, not an extra process (owner, 1 Dec; ACTIVE-GOVERNANCE §4).
 
