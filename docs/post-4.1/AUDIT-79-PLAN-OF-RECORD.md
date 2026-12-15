@@ -4278,3 +4278,15 @@ Their consequences:
   - the learner-JWT run with a two-period school;
   - the file-list check;
   - the learner-key digest.
+
+**15 Dec 02:09Z: H1-r1 words PASS.**
+- **Daisy's words verdict «H1-r1 @ 66fb7ca5»: PASS.**
+  - The five eca5c809 keys are SAMA 5 / BEDA 0.
+  - hle.ts has 4,336 rows on main and 4,341 on this head; no existing row changed.
+  - The banned-word scan finds 0 hits, and INTERNAL_WORDS is clean.
+- **Her screens verdict waits for Z-UX's walk of the same sha.** Daisy will judge four points from the captures and the accessibility tree:
+  - the hidden «Soal i dari n» line;
+  - the single position line on lesson screens;
+  - the four count combinations at 1280, 390 and 320;
+  - «Target bab ini» inside its group.
+- Z-UX sends the walk path and the accessibility snapshot to Daisy directly.
