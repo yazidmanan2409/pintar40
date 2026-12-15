@@ -4408,3 +4408,17 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
   - Journeys were dispatched on the full sha: run 49472540014. RELEASE_SHA is to be checked in the log.
   - The S2 rerun is in progress.
   - Merge waits for S2 PASS, ci, journeys and Sharon's FINAL.
+
+**15 Dec 06:20Z: PR #86 (H1-r1 @ 1ae787aa) results.**
+- **ci** pull_request run 49471715824: SUCCESS, 19/19, including the suite. A2A-L03 passed there, which supports the timing hypothesis for the S2 row.
+- **Journeys** run 49472540014: RELEASE_SHA is 1ae787aa (checked in the log). Job A passed. Job B FAILED, 84/2.
+  - The two failures, S21g and S22b, are audit/journey.mjs assertions on the old position line («^Halaman », «^Halaman 1/»). The screens themselves show the new ruled line, and the rest of each row held.
+  - This is the same class as the five selftests at 04:07Z: readers of replaced markup outside the paths swept.
+- **Fix:** restate both to the new truth, with no loosening.
+- **Gate 1 extended, at no extra cost:** before freezing, grep every replaced string across selftest/ AND audit/, and fix every reader found.
+- **Evidence on the new sha, reusing what exists:**
+  - the delta is audit/journey.mjs only;
+  - ci on the new sha supplies the full suite;
+  - Bob re-dispatches the journeys;
+  - Sharon gets the delta file list;
+  - no new S2 for a journey-script-only delta. The S2 rerun on 1ae787aa finishes and is quoted.
