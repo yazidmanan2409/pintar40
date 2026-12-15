@@ -4030,3 +4030,13 @@ Order: AR-E's existing closure gates first.
     - a learner in disagreeing placements;
     - a card account with no enrollment.
     - The certificate pages must stay «Anda» throughout.
+- **15 Dec 00:27Z — H1 build progress.** Second Eye, ar79/h1-layout b995e33b, from 5576e3e6; no PR yet. Each commit has a red-first test with plants.
+  - **c0:** the structural cache/auth guard, H1-G01, with 7 plants, per Sharon's rule.
+  - **c1:**
+    - L-01 links, H1-L01. An opt-in rule for classless links in prose containers, outside nav, header, footer, tablist, .pin-auth and .pin-masuk. The global `a` is unchanged.
+    - K-3, «Keluar» border, from 1.61:1 to 3.5:1 (H1-K03).
+  - **c2:** H2 pills gathered into one block (H1-PIL, H1-PILL-TEKS); all 46 pill elements carry text. A Chromium computed-style digest over 109,980 properties shows 0 differences; a plant gives 156.
+  - **c8:** generateMetadata; the title digest is equal in ID and EN. The layout.tsx MASIH_ADA entry is removed (H1-JUDUL; W1-L01 and L02 green).
+  - **Checks so far:** tsc is clean; targeted runs only. The full preflight runs on the final tree.
+  - **Remaining:** c3 to c7 wait on Z-UX's baseline and finding captures, to show which need code. The c6 and c7 strings go to Daisy first.
+  - Z-UX is working on the H1 before-walk.
