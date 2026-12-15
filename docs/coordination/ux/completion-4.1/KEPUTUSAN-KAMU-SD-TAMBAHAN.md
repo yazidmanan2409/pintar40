@@ -8,7 +8,7 @@
 
 1. **Every current placement** of the learner is in a Tingkat whose name parses (below) to a number from **1 to 6**, and all of them give an SD reading (no placement says otherwise).
 2. **No stage word** that is not SD appears in the Tingkat name: `SMP`, `MTs`, `SMA`, `SMK`, `MA`, `SLTP`, `SLTA`, `Menengah`, `Universitas`, `Semester`.
-3. **The school's own structure agrees (safeguard 1):** the institution has Tingkat that parse to **6** and to no number **above 6** (a school that numbers 1 to 3 or 1 to 4 is not read as SD even for a «Kelas 2»).
+3. **The school's own structure agrees (safeguard 1, revised 15 Dec after the staging measurement):** among the institution's Tingkat names (stored kind `COHORT`), **those that parse to a grade** are read; the highest of them is **4, 5 or 6**, and **none parses above 6**. Names that do not parse («Angkatan Guru 2026», «Tingkat Beban B8») are ignored for this rule (they never decide it either way); the learner's *own* placement must still parse (rule 1). A school that numbers only 1 to 3 is not SD, which is what this rule is for: before 2013 many SMP and SMA schools wrote «Kelas 1, 2, 3», and none of them had a 4. A school that has set up only the grades that use PINTAR («Kelas 5» alone, as every staging school does) **is** SD, unless rules 2 or 4 say otherwise. (The first wording required a Tingkat 6; the staging data showed that no school has one, so K1 would never have been seen in a pilot.)
 4. **The institution's name does not carry a non-SD stage word** from rule 2 (safeguard 2): «SMP Sintetis Rajawali» is never SD, whatever its classes are called.
 5. A learner with **no placement**, an unreadable Tingkat, or a read the screen cannot make is **not SD**. A failed read is never guessed.
 
@@ -45,7 +45,7 @@ The learner already reads their own placements and the Tingkat name through row 
 
 ## Tests the build must include (names, not a mechanism)
 
-A table test over exactly the rows above, each with its expected answer; a plant per safeguard (an SMP institution with a «Kelas 2» → «Anda»; a school with Tingkat 1 to 3 only → «Anda»; a learner with one SD and one non-SD placement → «Anda»); an unreadable Tingkat → «Anda». The result is never cached across schools or across a change of placement.
+A table test over exactly the rows above, each with its expected answer; a plant per safeguard (an SMP institution with a «Kelas 2» → «Anda»; a school with Tingkat 1 to 3 only → «Anda»; a school with «Kelas 5» only → SD; a school with «Kelas 5» and an unparseable cohort («Angkatan Guru 2026») → SD; a school with «Kelas 5» and «Kelas 7» → «Anda»; a learner with one SD and one non-SD placement → «Anda»); an unreadable Tingkat → «Anda». The result is never cached across schools or across a change of placement.
 
 ## Option A stays open
 
