@@ -4477,3 +4477,9 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
 ### 15 Dec ~07:05Z · paused, record only
 - Daisy saved and paused. K1 change-impact inventory: lane-daisy-k1-prep 0d2bdf82 (ARK1-DAMPAK.md). Restart note: lane-daisy fac3ef8d. Open K1 question carried to resume: which node the module reads as the Tingkat (cohort «Angkatan 2026» gives no journey change; class «Kelas 1A» turns the journey learners to «kamu»). Bob checks the inventory against the K1 diff before K1's S2.
 - H1 on 829668c9: ci 49478825872 still running («selftest contract» job in progress); journeys 49479409273 still running (dispatched from main, input ref 829668c9). Results to be recorded when GitHub reports them. No merge, nothing new, until the owner resumes.
+
+### 15 Dec ~07:10Z · H1 runs on 829668c9 finished (recorded during the pause)
+- ci 49478825872 (pull_request, head 829668c9): SUCCESS, 19/19 incl. «selftest contract (strict, local stack)» and «verdict». Per Sharon's ruling this is the full-suite result on the exact head; no local S2 is needed.
+- journeys 49479409273: A PASS; B 84/2 (S21g, S22b), RELEASE_SHA 829668c9 confirmed. NOT a product failure and NOT evidence about the fix: the run was dispatched with ref=main, so the walk script (harness/audit/journey.mjs) came from main, and only the app was checked out at 829668c9. The observed lines («Pelajaran 1 dari 4, halaman 1 dari 3», «Lesson 1 of 4, page 1 of 3», first page to «halaman 3 dari 3») satisfy the 829668c9 predicates; they fail main's old «Halaman» predicates.
+- Cause: Bob's dispatch recipe (ref=main) is wrong whenever the candidate changes audit/. It was also how 1ae787aa's run was dispatched. A knowable error, Bob's own; said plainly, no new rule.
+- On resume: dispatch journeys with ref=ar79/h1-layout and inputs[ref]=829668c9 (harness and app from the same commit), then check RELEASE_SHA and that the harness checkout is 829668c9. Until that is green, H1 is not complete.
