@@ -1,0 +1,98 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - button "Ciutkan navigasi" [expanded]
+  - navigation "Tempat kerja Anda":
+    - text: Mengajar
+    - strong: PINTAR Kurikulum Nasional
+    - link "Studio":
+      - /url: /studio
+  - link "Laporkan masalah":
+    - /url: /lapor?dari=%2Fstudio%2Fbank
+  - group "Bahasa antarmuka":
+    - button "ID" [pressed]
+    - button "EN"
+  - group "Akun yang sedang masuk":
+    - text: Masuk sebagai
+    - button "Wulan Sasmita":
+      - strong: Wulan Sasmita
+    - button "Keluar"
+- main:
+  - heading "Studio" [level=1]
+  - navigation "Studio":
+    - link "Studio":
+      - /url: /studio
+    - link "Buat Paket":
+      - /url: /studio/unggah
+    - link "Pustaka PINTAR":
+      - /url: /studio/kanonik
+    - link "Bank Soal":
+      - /url: /studio/bank
+  - heading "Bank Soal" [level=2]
+  - paragraph: Soal-soal di bank sekolah Anda. Angka dari pengerjaan murid baru muncul setelah cukup murid menjawab sebuah soal; bila angka itu menandai soal, peninjau mencatat keputusannya di sini. Untuk mengubah soal, unggah buku kerja yang sudah diperbaiki di Buat Paket.
+  - text: Dipakai untuk
+  - combobox "Dipakai untuk":
+    - option "Semua" [selected]
+    - option "Latihan"
+    - option "Asesmen"
+    - option "Ujian"
+  - text: Perkiraan penyusun
+  - combobox "Perkiraan penyusun":
+    - option "Semua" [selected]
+    - option "Mudah"
+    - option "Sedang"
+    - option "Sulit"
+  - button "Tampilkan"
+  - list:
+    - listitem:
+      - paragraph: Suku berikutnya dari 2, 4, 6 adalah?
+      - paragraph: Asesmen
+      - paragraph: "Perkiraan penyusun: Mudah"
+      - group: Kunci dan alasan
+    - listitem:
+      - paragraph: Suku berikutnya dari 4, 9, 14 adalah?
+      - paragraph: Asesmen
+      - paragraph: "Perkiraan penyusun: Mudah"
+      - group: Kunci dan alasan
+    - listitem:
+      - paragraph: Suku berikutnya dari 7, 11, 15 adalah?
+      - paragraph: Asesmen
+      - paragraph: "Perkiraan penyusun: Sedang"
+      - group: Kunci dan alasan
+    - listitem:
+      - paragraph: Beda barisan 2, 5, 8, 11 adalah?
+      - paragraph: Asesmen
+      - paragraph: "Perkiraan penyusun: Mudah"
+      - group: Kunci dan alasan
+    - listitem:
+      - paragraph: Beda barisan 1, 3, 5, 7 adalah?
+      - paragraph: Asesmen
+      - paragraph: "Perkiraan penyusun: Mudah"
+      - group: Kunci dan alasan
+    - listitem:
+      - paragraph: Beda barisan 1, 3, 5, 7 adalah?
+      - paragraph: Asesmen
+      - paragraph: "Perkiraan penyusun: Mudah"
+      - group: Kunci dan alasan
+    - listitem:
+      - paragraph: Suku berikutnya dari 2, 4, 6 adalah?
+      - paragraph: Asesmen
+      - paragraph: "Perkiraan penyusun: Mudah"
+      - group: Kunci dan alasan
+    - listitem:
+      - paragraph: Beda barisan 2, 5, 8, 11 adalah?
+      - paragraph: Asesmen
+      - paragraph: "Perkiraan penyusun: Mudah"
+      - group: Kunci dan alasan
+    - listitem:
+      - paragraph: Suku berikutnya dari 4, 9, 14 adalah?
+      - paragraph: Asesmen
+      - paragraph: "Perkiraan penyusun: Mudah"
+      - group: Kunci dan alasan
+    - listitem:
+      - paragraph: Suku berikutnya dari 7, 11, 15 adalah?
+      - paragraph: Asesmen
+      - paragraph: "Perkiraan penyusun: Sedang"
+      - group: Kunci dan alasan
+- alert

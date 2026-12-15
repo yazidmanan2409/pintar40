@@ -1,0 +1,23 @@
+EVIDENCE PACKAGE · AR-F/G/H H1 BEFORE walk · belajar
+Run validity: ACCEPTED
+Product commit: 829668c95eb5f41c4c2afbe96f44d06d6027c3ea (siap.sh --app READY: siap: disk ok (45.8G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 5281 from /home/user/ard2, stamped 829668c95eb5); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-h1-h1dbelajar-en); READY; last migration after load 20270202100000)
+Script commit: 5c10a683c871b6c2773a304826dc6ed31be32168
+Run: 2026-12-15T22:19:51.624Z to 2026-12-15T22:24:19.821Z. Chromium, EN.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/h1-layout: 829668c95eb5f41c4c2afbe96f44d06d6027c3ea at the start (2026-12-15T22:19:52.586Z), 829668c95eb5f41c4c2afbe96f44d06d6027c3ea at the end (2026-12-15T22:24:19.352Z); asked 829668c95eb5f41c4c2afbe96f44d06d6027c3ea: SAME
+Steps: 6 REACHED, 0 STOPPED. Assertions: 6 HIJAU, 0 MERAH (3 file(s) ar-h1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 6 PNG(s).
+Stated limit: a BASELINE: nothing is judged except that each page drew; pills, chrome and colour-only candidates are recorded for the after-walk diff; the screen reader pass is the accessibility tree, not a live reader
+Files:
+  ar-h1-belajar/standar-en-1280/ar-h1.jsonl
+  ar-h1-belajar/standar-en-320/ar-h1.jsonl
+  ar-h1-belajar/standar-en-390/ar-h1.jsonl
+  ar-h1-belajar/standar-en-1280/langkah.json
+  ar-h1-belajar/standar-en-320/langkah.json
+  ar-h1-belajar/standar-en-390/langkah.json
+  ar-h1-belajar/standar-en-1280/01-H1-belajar-belajar.png
+  ar-h1-belajar/standar-en-1280/02-H1-belajar-belajar_hasil.png
+  ar-h1-belajar/standar-en-320/01-H1-belajar-belajar.png
+  ar-h1-belajar/standar-en-320/02-H1-belajar-belajar_hasil.png
+  ar-h1-belajar/standar-en-390/01-H1-belajar-belajar.png
+  ar-h1-belajar/standar-en-390/02-H1-belajar-belajar_hasil.png

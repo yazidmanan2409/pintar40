@@ -1,0 +1,48 @@
+{
+  "perjalanan": "ar-h1-pimpinan",
+  "nama": "AR-F/G/H H1 BEFORE · pimpinan",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "BASELINE sebelum H1, bukti SYNTHETIC (sintetis)"
+  ],
+  "mulai": "2026-12-15T22:51:33.861Z",
+  "langkah": [
+    {
+      "id": "H1-pimpinan-pimpinan_c4212b90_cef8_4532_919c_1b686a2",
+      "judul": "pimpinan: /pimpinan/c4212b90-cef8-4532-919c-1b686a23607c",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-H1-pimpinan-pimpinan_c4212b90_cef8_4532_919c_1b686a2"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/pimpinan/c4212b90-cef8-4532-919c-1b686a23607c"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T22:51:40.059Z",
+      "url": "/pimpinan/c4212b90-cef8-4532-919c-1b686a23607c",
+      "ms": 32531
+    },
+    {
+      "id": "H1-pimpinan-dekan_ringkasan",
+      "judul": "pimpinan: /dekan/ringkasan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-H1-pimpinan-dekan_ringkasan"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/dekan/ringkasan"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T22:52:19.771Z",
+      "url": "/dekan/ringkasan",
+      "ms": 32209
+    }
+  ],
+  "selesai": "2026-12-15T22:52:51.980Z",
+  "sampai_akhir": true
+}

@@ -1,0 +1,72 @@
+## Pill digest: 108 page·language·width records in both; identical 108; different 0; only in after 18; only in before 18
+
+## Titles: 42 page·language pairs; titles that are empty, hold undefined/null or lack the «· PINTAR» template: 18
+  H1-publik-akar id 390 'Mau ke mana hari ini?'
+  H1-publik-masuk id 390 'Selamat datang di PINTAR'
+  H1-publik-pemeliharaan id 390 'Selamat datang di PINTAR'
+  H1-publik-akar id 1280 'Mau ke mana hari ini?'
+  H1-publik-masuk id 1280 'Selamat datang di PINTAR'
+  H1-publik-pemeliharaan id 1280 'Selamat datang di PINTAR'
+  H1-publik-akar id 320 'Mau ke mana hari ini?'
+  H1-publik-masuk id 320 'Selamat datang di PINTAR'
+  H1-publik-pemeliharaan id 320 'Selamat datang di PINTAR'
+  H1-publik-akar en 1280 'Mau ke mana hari ini?'
+  H1-publik-masuk en 1280 'Selamat datang di PINTAR'
+  H1-publik-pemeliharaan en 1280 'Selamat datang di PINTAR'
+  H1-belajar-belajar en: ['Learning · PINTAR']
+  H1-belajar-belajar id: ['Belajar · PINTAR']
+  H1-belajar-belajar_hasil en: ['Learning results · PINTAR']
+  H1-belajar-belajar_hasil id: ['Hasil belajar · PINTAR']
+  H1-konfigurasi-aktivasi en: ['Activate accounts · PINTAR']
+  H1-konfigurasi-aktivasi id: ['Aktifkan akun · PINTAR']
+  H1-konfigurasi-konfigurasi en: ['Configuration · PINTAR']
+  H1-konfigurasi-konfigurasi id: ['Konfigurasi · PINTAR']
+  H1-konfigurasi-konfigurasi_sertifikat en: ['School certificates · PINTAR']
+  H1-konfigurasi-konfigurasi_sertifikat id: ['Sertifikat sekolah · PINTAR']
+  H1-konfigurasi-konfigurasi_staf en: ['Roles and responsibilities · PINTAR']
+  H1-konfigurasi-konfigurasi_staf id: ['Peran dan tanggung jawab · PINTAR']
+  H1-konfigurasi-pendataan en: ['Adding people · PINTAR']
+  H1-konfigurasi-pendataan id: ['Menambahkan orang · PINTAR']
+  H1-mengajar-edukator_ringkasan_kelas_03468a56_4467_4 id: ['Ringkasan Kelas · PINTAR']
+  H1-mengajar-edukator_ringkasan_kelas_f159799f_56e1_4 en: ['Class Summary · PINTAR']
+  H1-mengajar-lapor en: ['Report a problem · PINTAR']
+  H1-mengajar-lapor id: ['Laporkan masalah · PINTAR']
+  H1-mengajar-lapor_saya en: ['My reports · PINTAR']
+  H1-mengajar-lapor_saya id: ['Laporan saya · PINTAR']
+  H1-mengajar-mengajar en: ['Classes · PINTAR']
+  H1-mengajar-mengajar id: ['Mengajar · PINTAR']
+  H1-mengajar-mengajar_03468a56_4467_4f13_a73f_672fc9d id: ['Mengajar · PINTAR']
+  H1-mengajar-mengajar_f159799f_56e1_4b21_9676_f2844f5 en: ['Classes · PINTAR']
+  H1-pimpinan-dekan_ringkasan en: ['School Summary · PINTAR']
+  H1-pimpinan-dekan_ringkasan id: ['Ringkasan Sekolah · PINTAR']
+  H1-pimpinan-pimpinan_2ef3f441_ea33_4cb7_bac9_23eb3ac en: ['Management · PINTAR']
+  H1-pimpinan-pimpinan_c4212b90_cef8_4532_919c_1b686a2 id: ['Pimpinan · PINTAR']
+  H1-publik-akar en: ['Mau ke mana hari ini?']
+  H1-publik-akar id: ['Mau ke mana hari ini?']
+  H1-publik-masuk en: ['Selamat datang di PINTAR']
+  H1-publik-masuk id: ['Selamat datang di PINTAR']
+  H1-publik-pemeliharaan en: ['Selamat datang di PINTAR']
+  H1-publik-pemeliharaan id: ['Selamat datang di PINTAR']
+  H1-publik-verifikasi_tidak_ada_token_ini en: ['Verifikasi Sertifikat · PINTAR']
+  H1-publik-verifikasi_tidak_ada_token_ini id: ['Verifikasi Sertifikat · PINTAR']
+  H1-studio-studio en: ['Learning Package · PINTAR']
+  H1-studio-studio id: ['Paket Pembelajaran · PINTAR']
+  H1-studio-studio_bank en: ['Item Bank · PINTAR']
+  H1-studio-studio_bank id: ['Bank Soal · PINTAR']
+
+## Reachability (menu opened): 126 page·language·width records; with a control outside the viewport, under 24px, not focusable, or no control at all: 40
+  ('H1-konfigurasi-aktivasi', 'en', '1280') {'kontrol': 14, 'di_luar': 0, 'terlalu_kecil': 0, 'tak_terfokus': 3} ['My account', 'My reports', 'Sign out of every device…']
+  ('H1-konfigurasi-aktivasi', 'id', '1280') {'kontrol': 14, 'di_luar': 0, 'terlalu_kecil': 0, 'tak_terfokus': 3} ['Akun saya', 'Laporan saya', 'Keluar dari semua perangkat…']
+  ('H1-konfigurasi-konfigurasi', 'en', '1280') {'kontrol': 30, 'di_luar': 0, 'terlalu_kecil': 0, 'tak_terfokus': 3} ['My account', 'My reports']
+  ('H1-konfigurasi-konfigurasi', 'id', '1280') {'kontrol': 30, 'di_luar': 0, 'terlalu_kecil': 0, 'tak_terfokus': 3} ['Akun saya', 'Laporan saya']
+  ('H1-konfigurasi-konfigurasi_sertifikat', 'en', '1280') {'kontrol': 16, 'di_luar': 0, 'terlalu_kecil': 0, 'tak_terfokus': 3} ['My account', 'My reports']
+  ('H1-konfigurasi-konfigurasi_sertifikat', 'id', '1280') {'kontrol': 16, 'di_luar': 0, 'terlalu_kecil': 0, 'tak_terfokus': 3} ['Akun saya', 'Laporan saya']
+  ('H1-konfigurasi-pendataan', 'en', '1280') {'kontrol': 14, 'di_luar': 0, 'terlalu_kecil': 0, 'tak_terfokus': 3} ['My account', 'My reports', 'Sign out of every device…']
+  ('H1-konfigurasi-pendataan', 'id', '1280') {'kontrol': 14, 'di_luar': 0, 'terlalu_kecil': 0, 'tak_terfokus': 3} ['Akun saya', 'Laporan saya', 'Keluar dari semua perangkat…']
+  ('H1-mengajar-edukator_ringkasan_kelas_03468a56_4467_4', 'id', '1280') {'kontrol': 12, 'di_luar': 0, 'terlalu_kecil': 0, 'tak_terfokus': 3} ['Akun saya', 'Laporan saya', 'Keluar dari semua perangkat…']
+  ('H1-mengajar-edukator_ringkasan_kelas_f159799f_56e1_4', 'en', '1280') {'kontrol': 12, 'di_luar': 0, 'terlalu_kecil': 0, 'tak_terfokus': 3} ['My account', 'My reports', 'Sign out of every device…']
+  ('H1-mengajar-lapor', 'en', '1280') {'kontrol': 13, 'di_luar': 0, 'terlalu_kecil': 0, 'tak_terfokus': 3} ['My account', 'My reports', 'Sign out of every device…']
+  ('H1-mengajar-lapor', 'id', '1280') {'kontrol': 13, 'di_luar': 0, 'terlalu_kecil': 0, 'tak_terfokus': 3} ['Akun saya', 'Laporan saya', 'Keluar dari semua perangkat…']
+  width 1280: controls per page min 1 max 30 over 42 records
+  width 390: controls per page min 1 max 17 over 42 records
+  width 320: controls per page min 1 max 17 over 42 records

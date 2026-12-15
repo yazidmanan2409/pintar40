@@ -1,0 +1,20 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Configuration
+  - group "The account signed in":
+    - button "Sign out"
+  - button "Open menu"
+- main:
+  - link "← Configuration":
+    - /url: /konfigurasi
+  - paragraph: Configuration
+  - heading "School certificates" [level=1]
+  - paragraph: The certificates your school has issued. A certificate issued in error can be revoked here; its authenticity check then says it was revoked.
+  - paragraph: No certificate has been issued yet.
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

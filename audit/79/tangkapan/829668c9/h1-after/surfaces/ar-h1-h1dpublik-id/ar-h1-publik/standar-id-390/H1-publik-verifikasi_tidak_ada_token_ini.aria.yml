@@ -1,0 +1,21 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - group "Bahasa antarmuka":
+    - button "ID" [pressed]
+    - button "EN"
+- main:
+  - paragraph: Pemeriksaan
+  - heading "Verifikasi Sertifikat" [level=1]
+  - paragraph: Hasil pemeriksaan untuk tautan yang Anda buka.
+  - paragraph: Status
+  - paragraph: Sertifikat dengan tautan ini tidak ditemukan.
+  - paragraph: Periksa kembali tautan atau kode yang Anda terima.
+  - paragraph: Halaman ini memastikan sertifikat yang Anda pegang benar diterbitkan. Nama pemegang tertera pada sertifikatnya.
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

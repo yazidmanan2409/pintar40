@@ -1,0 +1,48 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - navigation "Belajar":
+    - link "Belajar":
+      - /url: /belajar
+    - link "Sertifikat":
+      - /url: /belajar/sertifikat
+  - button "Bantuan"
+  - group "Bahasa antarmuka":
+    - button "ID" [pressed]
+    - button "EN"
+  - group "Akun yang sedang masuk":
+    - link "Akun saya":
+      - /url: /akun
+    - text: Bukan akun Anda?
+    - button "Keluar"
+- main:
+  - heading "Hasil belajar" [level=1]
+  - paragraph: Semua bab yang sudah Anda kerjakan, sampai 16 Des 2026, 05.16 WIB. Hanya hasil Anda sendiri.
+  - link "← Belajar":
+    - /url: /belajar
+  - button "Cetak laporan"
+  - region "Bagian A Hasil per bab":
+    - heading "Bagian A Hasil per bab" [level=2]
+    - paragraph: 0 dari 1 bab yang selesai sudah lulus atau mencapai target.
+    - paragraph: "Disarankan dibaca lagi: Menentukan beda barisan aritmetika (Matematika · Barisan Bilangan Kanon)."
+    - list:
+      - listitem: Matematika · Barisan Bilangan Kanon Belum lulus · 2 dari 3 soal
+  - heading "Bagian B Bagian per bab" [level=2]
+  - paragraph: Setiap kotak satu soal yang dijawab tepat pada Uji Penguasaan.
+  - heading "Matematika · Barisan Bilangan Kanon" [level=3]
+  - list:
+    - listitem: Menentukan beda barisan aritmetika. baca lagi
+  - heading "Bagian C Apa berikutnya" [level=2]
+  - list:
+    - listitem: Baca lagi bagian yang ditandai «baca lagi» (Matematika · Barisan Bilangan Kanon), lalu tanyakan kepada guru langkah berikutnya.
+    - listitem:
+      - link "Hasil lengkap Matematika · Barisan Bilangan Kanon":
+        - /url: /belajar/5acfae03-5d24-43f3-a409-344308e54d32/hasil
+- contentinfo:
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

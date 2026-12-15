@@ -1,0 +1,50 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - button "Collapse navigation" [expanded]
+  - navigation "Your places":
+    - text: Classes
+    - strong: SMP Sintetis Rajawali
+    - link "Classes":
+      - /url: /mengajar
+    - link "Studio":
+      - /url: /studio
+  - button "Help"
+  - link "Report a problem":
+    - /url: /lapor?dari=%2F
+  - group "Interface language":
+    - button "ID"
+    - button "EN" [pressed]
+  - group "The account signed in":
+    - text: Signed in as
+    - button "Lina Marlina":
+      - strong: Lina Marlina
+    - button "Sign out"
+- main:
+  - link "← Classes":
+    - /url: /mengajar
+  - paragraph: Help
+  - heading "Report a problem" [level=1]
+  - paragraph: Tell us what happened. PINTAR attaches this page, your role and school, the app version, the time and your device automatically.
+  - paragraph: "Page: Start page"
+  - text: What did you do?
+  - textbox "What did you do?"
+  - text: What did you expect to happen?
+  - textbox "What did you expect to happen?"
+  - text: What happened?
+  - textbox "What happened?"
+  - checkbox "This problem is stopping my class now"
+  - text: This problem is stopping my class now Screenshot (optional)
+  - button "Screenshot (optional)"
+  - paragraph: Nothing chosen yet
+  - paragraph: PNG, JPG or WebP, at most 5 MB. Include only what needs to be seen.
+  - button "Send report"
+  - status
+  - paragraph: Reports stay inside PINTAR and are read only by you, your school admin and the PINTAR team.
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

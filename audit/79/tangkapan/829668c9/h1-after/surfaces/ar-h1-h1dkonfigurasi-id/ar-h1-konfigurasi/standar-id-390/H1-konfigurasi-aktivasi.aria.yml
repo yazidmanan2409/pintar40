@@ -1,0 +1,32 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Aktivasi akun
+  - group "Akun yang sedang masuk":
+    - button "Keluar"
+  - button "Buka menu"
+- main:
+  - paragraph: Akun
+  - heading "Aktifkan akun" [level=1]
+  - paragraph:
+    - text: "Orang yang sudah didata sekolah Anda tetapi belum bisa masuk. Pilih caranya untuk masing-masing: dengan email, atau dengan kartu kelas dan PIN. Untuk guru dan staf, berikan perannya di Peran & akses lebih dulu, lalu aktifkan dengan email. PINTAR tidak mengirim email atau pesan apa pun saat akun dibuat. Untuk akun email, minta orangnya mengaktifkan akunnya di"
+    - strong: 127.0.0.1:3999/aktifkan
+    - text: .
+  - paragraph:
+    - link "Koreksi data orang":
+      - /url: /aktivasi/orang
+    - text: · Email yang salah, nama, atau username orang yang sudah punya akun.
+  - paragraph: Tidak ada orang yang menunggu akun. Orang yang baru dicatat di Pendataan muncul di sini.
+  - region "Kartu hilang atau rusak":
+    - heading "Kartu hilang atau rusak" [level=2]
+    - paragraph: Terbitkan kartu baru untuk murid yang kehilangan kartunya atau kartunya rusak. Kartu lama langsung berhenti berlaku; akun, kelas dan semua hasil belajarnya tetap.
+    - paragraph: Belum ada murid yang punya kartu kelas.
+  - region "Murid yang menjadi staf":
+    - heading "Murid yang menjadi staf" [level=2]
+    - paragraph: "Kartu kelas hanya untuk murid. Bila seorang murid menjadi staf, ubah kartunya menjadi akun email lebih dulu. Orangnya tetap sama: nomor registrasi sekolah, kelas dan semua hasil belajarnya tetap. Setelah ia mengaktifkan akun email itu, berikan perannya."
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

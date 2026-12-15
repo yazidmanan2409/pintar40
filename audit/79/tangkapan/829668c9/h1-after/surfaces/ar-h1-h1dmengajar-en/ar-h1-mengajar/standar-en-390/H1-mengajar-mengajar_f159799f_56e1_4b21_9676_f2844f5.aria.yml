@@ -1,0 +1,69 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Classes
+  - group "The account signed in":
+    - button "Sign out"
+  - button "Open menu"
+- main:
+  - link "← Classes":
+    - /url: /mengajar
+  - text: SMP Sintetis Rajawali 8A TA 2026/2027
+  - paragraph: You are viewing
+  - heading "8A" [level=1]
+  - paragraph: This class appears because the school assigned you to a scope that contains it. The student list comes from the school's enrolment, not from PINTAR.
+  - paragraph: Nothing is waiting on your decision.
+  - term: Subject
+  - definition: Matematika
+  - term: Enrolled students
+  - definition: "1"
+  - term: Material available
+  - definition: "1"
+  - link "Prepare learning":
+    - /url: /mengajar/f159799f-56e1-4b21-9676-f2844f536aa6/siapkan
+  - link "Quick Assessment":
+    - /url: /mengajar/f159799f-56e1-4b21-9676-f2844f536aa6/uji-cepat
+  - link "See evidence":
+    - /url: /mengajar/f159799f-56e1-4b21-9676-f2844f536aa6/bukti
+  - link "Class Summary":
+    - /url: /edukator/ringkasan?kelas=f159799f-56e1-4b21-9676-f2844f536aa6&dari=kelas
+  - link "What next":
+    - /url: /mengajar/f159799f-56e1-4b21-9676-f2844f536aa6/langkah
+  - heading "Open in this class right now" [level=2]
+  - text: Pemetaan Awal — Barisan Bilangan Kanon opened Tuesday, 15 Dec 2026 the schedule closes Monday, 14 Jun 2027 1/1 submitted Open Uji Penguasaan — Barisan Bilangan Kanon opened Tuesday, 15 Dec 2026 the schedule closes Monday, 14 Jun 2027 1/1 submitted Open
+  - heading "Material for this class" [level=2]
+  - paragraph: Order follows the school's curriculum. Making material available is not the same as publishing it; the school publishes.
+  - text: Barisan Bilangan Kanon From Tuesday, 15 Dec 2026 Until Monday, 14 Jun 2027 ✓ Available A correction is available · published Wednesday, 16 Dec 2026 ·
+  - link "Move the assignment · Barisan Bilangan Kanon":
+    - /url: /studio/kanonik#koreksi
+  - link "End or withdraw · Barisan Bilangan Kanon":
+    - /url: /mengajar/f159799f-56e1-4b21-9676-f2844f536aa6?akhiri=38c5ecbe-bbe8-4e4f-9f75-9b623647a478#akhiri
+  - link "Change schedule · Barisan Bilangan Kanon":
+    - /url: /mengajar/f159799f-56e1-4b21-9676-f2844f536aa6?jadwal=38c5ecbe-bbe8-4e4f-9f75-9b623647a478#jadwal
+  - link "Barisan Bilangan Kanon Published by the school 16 Dec 2026 Ready to make available":
+    - /url: /mengajar/f159799f-56e1-4b21-9676-f2844f536aa6/siapkan?terbitan=08252abe-87eb-4f36-adb2-2744340c32f1
+  - heading "Students" [level=2]
+  - paragraph: 1 enrolled students. Names in alphabetical order; there is no ranking. Last changed 16 Dec 2026.
+  - searchbox "Search students"
+  - region "Students · 8A":
+    - table "Students · 8A":
+      - caption: Students · 8A
+      - rowgroup:
+        - row "Name":
+          - columnheader "Name"
+      - rowgroup:
+        - row "Arif Nugroho":
+          - rowheader "Arif Nugroho":
+            - link "Arif Nugroho":
+              - /url: /mengajar/f159799f-56e1-4b21-9676-f2844f536aa6/murid/467eec0e-e77e-45fc-ab1e-c1fac0f8eb2e
+  - navigation "Pages of the students list":
+    - text: Showing 1–1 of 1 students
+    - link "Previous page" [disabled]: Previous
+    - text: 1 / 1
+    - link "Next page" [disabled]: Next
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

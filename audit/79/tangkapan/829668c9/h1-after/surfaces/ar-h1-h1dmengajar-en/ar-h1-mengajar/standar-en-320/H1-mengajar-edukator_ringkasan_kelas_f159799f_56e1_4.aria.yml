@@ -1,0 +1,47 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Class Summary
+  - group "The account signed in":
+    - button "Sign out"
+  - button "Open menu"
+- main:
+  - text: SMP Sintetis Rajawali 8A TA 2026/2027
+  - paragraph: Class Summary
+  - heading "8A" [level=1]
+  - paragraph: Figures calculated 16 Dec 2026, 05.13 WIB from all of this class's evidence up to then.
+  - link "← Classes":
+    - /url: /mengajar
+  - button "Print report"
+  - paragraph: This report carries no figures, but the notes below say why, one by one.
+  - region "Section A Students":
+    - heading "Section A Students" [level=2]
+    - paragraph: There is not yet enough evidence to conclude anything about 8A.
+    - paragraph: Only 0 of 0 students have sat the Mastery Check. The class figures appear once at least 5 have.
+    - paragraph: 0 students in this class · 0 have taken the Mastery Check · 0 have not taken it yet
+  - region "Section B Mastery by topic":
+    - heading "Section B Mastery by topic" [level=2]
+    - paragraph: No qualifying evidence for this figure yet. 0 students so far; 5 needed.
+  - heading "Section C Spread of Mastery Check results" [level=2]
+  - paragraph: No qualifying evidence for this figure yet. 0 students so far; 5 needed.
+  - heading "Section D Gain" [level=2]
+  - paragraph: No qualifying evidence for this figure yet. 0 students so far; 5 needed.
+  - heading "Section E Recurring misunderstandings" [level=2]
+  - paragraph: No qualifying evidence for this figure yet.
+  - heading "Section F Other figures" [level=2]
+  - heading "Comprehension" [level=3]
+  - paragraph: No qualifying evidence for this figure yet. 0 students so far; 5 needed.
+  - heading "Section G What next" [level=2]
+  - paragraph: PINTAR shows; you decide the next step.
+  - list:
+    - listitem:
+      - 'link "In PINTAR: 8A › «See evidence» holds each student''s answer to each question."':
+        - /url: /mengajar/f159799f-56e1-4b21-9676-f2844f536aa6/bukti
+    - listitem: In PINTAR, the class figures appear by themselves once at least 5 students have sat the Mastery Check. Nothing needs doing now.
+- contentinfo:
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

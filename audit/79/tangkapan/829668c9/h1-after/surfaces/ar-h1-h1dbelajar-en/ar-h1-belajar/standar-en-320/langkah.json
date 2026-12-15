@@ -1,0 +1,48 @@
+{
+  "perjalanan": "ar-h1-belajar",
+  "nama": "AR-F/G/H H1 BEFORE · belajar",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "BASELINE sebelum H1, bukti SYNTHETIC (sintetis)"
+  ],
+  "mulai": "2026-12-15T22:23:07.504Z",
+  "langkah": [
+    {
+      "id": "H1-belajar-belajar",
+      "judul": "belajar: /belajar",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-H1-belajar-belajar"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T22:23:14.210Z",
+      "url": "/belajar",
+      "ms": 32545
+    },
+    {
+      "id": "H1-belajar-belajar_hasil",
+      "judul": "belajar: /belajar/hasil",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-H1-belajar-belajar_hasil"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/hasil"
+      },
+      "tab": 0,
+      "t0": "2026-12-15T22:23:46.755Z",
+      "url": "/belajar/hasil",
+      "ms": 32551
+    }
+  ],
+  "selesai": "2026-12-15T22:24:19.307Z",
+  "sampai_akhir": true
+}

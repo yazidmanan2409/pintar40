@@ -1,0 +1,62 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - button "Ciutkan navigasi" [expanded]
+  - navigation "Tempat kerja Anda":
+    - text: Mengajar
+    - strong: SMP Sintetis Rajawali
+    - link "Mengajar":
+      - /url: /mengajar
+    - link "Studio":
+      - /url: /studio
+  - link "Laporkan masalah":
+    - /url: /lapor?dari=%2Fedukator%2Fringkasan
+  - group "Bahasa antarmuka":
+    - button "ID" [pressed]
+    - button "EN"
+  - group "Akun yang sedang masuk":
+    - text: Masuk sebagai
+    - button "Lina Marlina":
+      - strong: Lina Marlina
+    - button "Keluar"
+- main:
+  - text: SMP Sintetis Rajawali 8A TA 2026/2027
+  - paragraph: Ringkasan Kelas
+  - heading "8A" [level=1]
+  - paragraph: Angka dihitung 16 Des 2026, 05.02 WIB dari semua bukti kelas ini sampai saat itu.
+  - link "← Mengajar":
+    - /url: /mengajar
+  - button "Cetak laporan"
+  - paragraph: Tidak ada angka pada laporan ini, tetapi keterangan di bawah menjelaskan alasannya satu per satu.
+  - region "Bagian A Murid":
+    - heading "Bagian A Murid" [level=2]
+    - paragraph: Belum cukup bukti untuk menyimpulkan apa pun tentang 8A.
+    - paragraph: Baru 0 dari 0 murid mengerjakan Uji Penguasaan. Angka kelas muncul setelah paling sedikit 5 murid mengerjakannya.
+    - paragraph: 0 murid di kelas ini · 0 sudah mengerjakan Uji Penguasaan · 0 belum mengerjakan
+  - region "Bagian B Penguasaan per topik":
+    - heading "Bagian B Penguasaan per topik" [level=2]
+    - paragraph: Belum ada bukti yang memenuhi syarat untuk angka ini. Sekarang 0 murid; perlu 5.
+  - heading "Bagian C Sebaran hasil Uji Penguasaan" [level=2]
+  - paragraph: Belum ada bukti yang memenuhi syarat untuk angka ini. Sekarang 0 murid; perlu 5.
+  - heading "Bagian D Kenaikan" [level=2]
+  - paragraph: Belum ada bukti yang memenuhi syarat untuk angka ini. Sekarang 0 murid; perlu 5.
+  - heading "Bagian E Pemahaman keliru yang berulang" [level=2]
+  - paragraph: Belum ada bukti yang memenuhi syarat untuk angka ini.
+  - heading "Bagian F Angka lain" [level=2]
+  - heading "Pemahaman" [level=3]
+  - paragraph: Belum ada bukti yang memenuhi syarat untuk angka ini. Sekarang 0 murid; perlu 5.
+  - heading "Bagian G Apa berikutnya" [level=2]
+  - paragraph: PINTAR menunjukkan; langkah berikutnya Anda yang memutuskan.
+  - list:
+    - listitem:
+      - 'link "Di PINTAR: 8A › «Lihat bukti» memuat jawaban setiap murid per soal."':
+        - /url: /mengajar/03468a56-4467-4f13-a73f-672fc9d46f14/bukti
+    - listitem: Di PINTAR, angka kelas muncul sendiri setelah paling sedikit 5 murid mengerjakan Uji Penguasaan. Tidak ada yang perlu dilakukan sekarang.
+- contentinfo:
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

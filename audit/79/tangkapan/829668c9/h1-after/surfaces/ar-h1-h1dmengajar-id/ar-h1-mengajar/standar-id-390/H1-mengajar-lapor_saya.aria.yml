@@ -1,0 +1,20 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Laporkan masalah
+  - group "Akun yang sedang masuk":
+    - button "Keluar"
+  - button "Buka menu"
+- main:
+  - link "← Mengajar":
+    - /url: /mengajar
+  - paragraph: Bantuan
+  - heading "Laporan saya" [level=1]
+  - paragraph: Setiap laporan Anda, dengan statusnya dan langkah berikutnya.
+  - paragraph: Anda belum pernah mengirim laporan.
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

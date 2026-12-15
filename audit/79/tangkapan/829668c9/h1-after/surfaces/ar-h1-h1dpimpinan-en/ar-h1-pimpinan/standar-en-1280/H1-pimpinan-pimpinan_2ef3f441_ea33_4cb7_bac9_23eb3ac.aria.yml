@@ -1,0 +1,61 @@
+- link "Skip to content":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR
+  - button "Collapse navigation" [expanded]
+  - navigation "Your places":
+    - strong: SMP Sintetis Rajawali
+    - link "Where would you like to go today?":
+      - /url: /
+    - link "Management":
+      - /url: /pimpinan
+    - link "Studio":
+      - /url: /studio
+  - link "Report a problem":
+    - /url: /lapor?dari=%2Fpimpinan%2F2ef3f441-ea33-4cb7-bac9-23eb3ace46d3
+  - group "Interface language":
+    - button "ID"
+    - button "EN" [pressed]
+  - group "The account signed in":
+    - text: Signed in as
+    - button "Yusuf Maulana":
+      - strong: Yusuf Maulana
+    - button "Sign out"
+- main:
+  - link "← Management":
+    - /url: /pimpinan
+  - text: Umum
+  - paragraph: Management
+  - heading "Umum" [level=1]
+  - region "What the evidence supports":
+    - heading "What the evidence supports" [level=2]
+    - paragraph: There are no figures to show for this part of the school yet.
+  - region "Questions students have answered":
+    - heading "Questions students have answered" [level=2]
+    - paragraph: See the questions and their keys. If a key looks wrong, you can report it.
+    - link "See the questions":
+      - /url: /pimpinan/2ef3f441-ea33-4cb7-bac9-23eb3ace46d3/soal
+  - region "Students here":
+    - heading "Students here" [level=2]
+    - paragraph: Names in alphabetical order. Opening one student’s record is a separate act, and it is recorded.
+    - link "Students here":
+      - /url: /pimpinan/2ef3f441-ea33-4cb7-bac9-23eb3ace46d3/murid
+  - region "The part of the school you lead":
+    - heading "The part of the school you lead" [level=2]
+    - list:
+      - listitem:
+        - link "8A":
+          - /url: /pimpinan/3fa2d5fe-6072-4de5-804a-45c346ae1b6a
+      - listitem:
+        - link "8B":
+          - /url: /pimpinan/b8deff06-fc75-4ffc-95af-cd63ed9fe42d
+      - listitem:
+        - link "Kelas 8 — TA 2026/2027":
+          - /url: /pimpinan/40c2b06f-e688-4d06-8d01-2847fcf0f753
+- contentinfo:
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert

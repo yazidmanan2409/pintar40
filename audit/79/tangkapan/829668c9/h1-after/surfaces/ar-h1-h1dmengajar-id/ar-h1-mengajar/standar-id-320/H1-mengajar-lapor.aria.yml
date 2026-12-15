@@ -1,0 +1,34 @@
+- link "Langsung ke isi":
+  - /url: "#isi"
+- banner:
+  - text: PINTAR Laporkan masalah
+  - group "Akun yang sedang masuk":
+    - button "Keluar"
+  - button "Buka menu"
+- main:
+  - link "← Mengajar":
+    - /url: /mengajar
+  - paragraph: Bantuan
+  - heading "Laporkan masalah" [level=1]
+  - paragraph: Ceritakan apa yang terjadi. PINTAR menyertakan halaman ini, peran dan sekolah Anda, versi aplikasi, waktu dan perangkat Anda secara otomatis.
+  - paragraph: "Halaman: Halaman awal"
+  - text: Apa yang Anda lakukan?
+  - textbox "Apa yang Anda lakukan?"
+  - text: Apa yang Anda harapkan terjadi?
+  - textbox "Apa yang Anda harapkan terjadi?"
+  - text: Apa yang terjadi?
+  - textbox "Apa yang terjadi?"
+  - checkbox "Masalah ini menghentikan kelas saya sekarang"
+  - text: Masalah ini menghentikan kelas saya sekarang Tangkapan layar (opsional)
+  - button "Tangkapan layar (opsional)"
+  - paragraph: Belum dipilih
+  - paragraph: PNG, JPG atau WebP, paling besar 5 MB. Sertakan hanya yang perlu dilihat.
+  - button "Kirim laporan"
+  - status
+  - paragraph: Laporan disimpan di dalam PINTAR dan hanya dibaca oleh Anda, Admin sekolah Anda dan tim PINTAR.
+  - text: Dr. dr. Gladys DT Tubarad, M.Pd.Ked PT ZAYD PINTAR SELALU
+  - link "info@pintarselalu.com":
+    - /url: mailto:info@pintarselalu.com
+  - link "pintarselalu.com":
+    - /url: https://pintarselalu.com
+- alert
