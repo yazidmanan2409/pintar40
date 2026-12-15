@@ -43,7 +43,8 @@ const NAMA: Array<[string | null | undefined, number | null]> = [
   // the closed set: what Daisy's table does not list is not read
   ["Kelas 5 Pagi", null], ["kelas iv", null], ["Kelas 07", null], ["Kelas 05", null], ["03", null], ["Kelas -5", 5], ["Kelas 5.0", null], ["Kelas lima", null], ["Kelas 4 V", null],
   ["Tingkat 5 — 2026/27", 5], ["", null], ["   ", null], [null, null], [undefined, null], ["Kelas" + " ".repeat(70) + "5", null], ["Kelas 5; drop table", null],
-  ["Kelas \uFF17", null], ["Kelas \u2166", null], ["viii", null], ["Kelas viii", null], ["Kelas 5 " + "x".repeat(34), null], ["Tk 4", 4], ["  Kelas   2  ", 2], ["Kelas 4 Ibtidaiyah", 4], ["Kelas 4 Sekolah Dasar", 4],
+  ["Kelas \uFF17", null], ["Kelas \u2166", null], ["viii", null], ["Kelas viii", null], ["Kelas 5 " + "x".repeat(34), null], ["Kelas 5 \u2014 2026/27", 5], ["Kelas 5 \u2013 2026/27", 5], ["Kelas 5", 5], ["Kelas 5 \u2011 x", null], ["Kelas\u20115", null], ["Kelas5", null], ["Kelas\u200b5", null], ["Kelas \u22125", null], ["Kelas\u30005", null],
+  ["Tk 4", 4], ["  Kelas   2  ", 2], ["Kelas 4 Ibtidaiyah", 4], ["Kelas 4 Sekolah Dasar", 4],
   // the Tingkat names measured on staging (Bob, 00:47Z): only «Kelas 5» is a grade
   ["Angkatan Guru 2026", null], ["Tingkat Beban B8", null], ["Tingkat Beban L1", null], ["Tingkat Uji Kinerja", null],
   // inherited object names are not roman numerals (Sharon, C1)
@@ -52,7 +53,7 @@ const NAMA: Array<[string | null | undefined, number | null]> = [
   ["Kelas 4 — TA 2026/2027", 4], ["Kelas 4 TA 2026/2027", 4], ["Kelas 4 2026/2027", 4], ["4 - 2026/27", 4], ["Kelas VI — TA 2026/2027", 6], ["Kelas 8 — TA 2026/2027", null],
   ["Kelas 4 TA 2026", null], ["Kelas 4 — TA 2026/2029", null], ["Kelas 4 — TA 2026/28", null], ["Kelas 4 2026/2027 2027/2028", null], ["2026/2027", null], ["Kelas 4 — TA 2026 / 2027 x", null],
   // Sharon's closed set: ASCII digits and letters only; a Unicode digit or a look-alike is not read
-  ["Kelas \uFF15", null], ["Kelas \u0665", null], ["Kelas \u2163", null], ["\u041Aelas 5", null], ["\u212Aelas 5", null], ["Kelas\u00a05", null],
+  ["Kelas \uFF15", null], ["Kelas \u0665", null], ["Kelas \u2163", null], ["\u041Aelas 5", null], ["\u212Aelas 5", null], ["Kelas\u00a05", 5],
   ["Kelas 5\u200b", null], ["Kelas \u0035\u0301", null],
   // a name over 40 characters is not read
   ["Kelas 5 " + "A ".repeat(18), null], ["1".repeat(41), null],
@@ -90,7 +91,7 @@ export const k1TahapTests: SelfTest[] = [
         const rusak = jalan(muat(tanam(src, dari, ke)));
         c.expect(rusak.length > 0, `plant not caught: ${kata}`);
       }
-      return c.verdict("Daisy's table is read row by row (every SD shape reads, every refused shape does not) and the closed set refuses what it does not list, returning a digit and nothing of the name; nine plants (a school-year suffix kept, a non-consecutive suffix set aside, roman VII as 6, a second numeral, no class letter, an unknown word allowed, a leading zero, no length cap, lower-case roman) each turn the table red");
+      return c.verdict("Daisy's table is read row by row (every SD shape reads, every refused shape does not) and the closed set refuses what it does not list, returning a digit and nothing of the name; ten plants (the normalisation reading more dashes, a school-year suffix kept, a non-consecutive suffix set aside, roman VII as 6, a second numeral, no class letter, an unknown word allowed, a leading zero, no length cap, lower-case roman) each turn the table red");
     },
   },
   {
@@ -156,7 +157,12 @@ export const k1TahapTests: SelfTest[] = [
         ["«SD Sintetis» stays SD", ["Kelas 5"], "SD Sintetis", "SD"],
         ["a full-width letter in the institution's name: «ＳＤ Negeri»", ["Kelas 5"], "\uFF33\uFF24 Negeri", null],
         ["a non-ASCII character anywhere in the institution's name, beside a real SD word", ["Kelas 5"], "SD Negeri 1 Pekanbaru\u00e9", null],
-        ["a non-breaking space in the institution's name", ["Kelas 5"], "SD\u00a0Negeri", null],
+        ["a no-break space in the institution's name reads as a space (Sharon, 01:47Z)", ["Kelas 5"], "SD\u00a0Negeri", "SD"],
+        ["an em dash in the institution's name reads as «-»: «SD—Negeri»", ["Kelas 5"], "SD\u2014Negeri", "SD"],
+        ["an en dash beside a contrary word: «SD – SMP» is still contrary", ["Kelas 5"], "SD \u2013 SMP Satu Atap", null],
+        ["a non-breaking hyphen is not a separator: «SD\u2011Negeri»", ["Kelas 5"], "SD\u2011Negeri", null],
+        ["an ideographic space is not a separator: «SD\u3000Negeri»", ["Kelas 5"], "SD\u3000Negeri", null],
+        ["a zero-width space hides nothing: «SD\u200bNegeri»", ["Kelas 5"], "SD\u200bNegeri", null],
         ["«Admi» holds «mi» but not as a word", ["Kelas 5"], "Admi Sekolah", null],
         ["«SD Admi» carries the evidence by «SD» alone", ["Kelas 5"], "SD Admi", "SD"],
         ["«Sekolah Dasar» in lower case with an ASCII name", ["Kelas 5"], "sekolah dasar negeri 3", "SD"],
@@ -175,11 +181,12 @@ export const k1TahapTests: SelfTest[] = [
         ["SD on an error", "    return bukti ? \"SD\" : null;\n  } catch {\n    return null;\n  }", "    return bukti ? \"SD\" : null;\n  } catch {\n    return \"SD\";\n  }"],
         ["some placement, not every", "namaPenempatan.every((n) => tahapDariNama(n) !== null)", "namaPenempatan.some((n) => tahapDariNama(n) !== null)"],
         ["no affirmative evidence is needed", "return bukti ? \"SD\" : null;", "return \"SD\";"],
-        ["the institution's stage word is ignored", " || adaKataBukanSD(namaLembaga)) return null; // rule 2, rule 4", ") return null; // rule 2, rule 4"],
+        ["the institution's stage word is ignored", " || adaKataBukanSD(normal(namaLembaga))) return null; // rule 2, rule 4", ") return null; // rule 2, rule 4"],
         ["evidence from one placement is enough", "namaPenempatan.every((n) => adaKataSD(n, KATA_SD_TINGKAT))", "namaPenempatan.some((n) => adaKataSD(n, KATA_SD_TINGKAT))"],
         ["no placement reads SD", "if (!Array.isArray(namaPenempatan) || namaPenempatan.length === 0) return null;", "if (!Array.isArray(namaPenempatan)) return null;"],
+        ["the normalisation reads more dashes than the em and en dash", "s.replace(/[\\u2013\\u2014]/g, \"-\")", "s.replace(/[\\u2011\\u2013\\u2014]/g, \"-\")"],
         ["abbreviations count in any case", "asli[i] === asli[i]!.replace(/[a-z]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 32))", "true"],
-        ["a non-ASCII institution name is read", " || !ASCII.test(namaLembaga) || adaKataBukanSD(namaLembaga)", " || adaKataBukanSD(namaLembaga)"],
+        ["a non-ASCII institution name is read", " || !ASCII.test(normal(namaLembaga)) || adaKataBukanSD(normal(namaLembaga))", " || adaKataBukanSD(normal(namaLembaga))"],
         ["a word that only contains SD counts", "t.some((k, i) => kata.has(k) && (", "t.some((k, i) => [...kata].some((w) => k.includes(w)) && ("],
         ["madrasah forms are not stage words", "\"mts\", \"mtsn\", \"mtss\", ", ""],
         ["MAS is contrary in any case", "new Set([\"MA\", \"MAN\", \"MAS\"])", "new Set<string>([])"],

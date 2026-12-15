@@ -46,6 +46,13 @@ const ROMAWI: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6
 /** printable ASCII only: a look-alike letter (a Cyrillic «S» in «SD-ЅMP») must not hide a stage word, so any other character makes the name unreadable (Sharon) */
 const ASCII = /^[\x20-\x7E]*$/;
 
+/**
+ * THE ONE NORMALISATION, BEFORE THE ASCII CHECK (Daisy's rule 5, Sharon's ruling 15 Dec 01:47Z; exactly this and nothing wider): the em dash and en dash
+ * (U+2014, U+2013) read as «-» and the no-break space (U+00A0) as a space. All three are separators, never a letter or a digit, so none can hide a word or a
+ * numeral; it lets the stored seed «Kelas 5 — 2026/27» read. Every other non-ASCII character (U+2011, U+2212, U+3000, U+200B, accents, look-alikes) is still «Anda».
+ */
+const normal = (s: string) => s.replace(/[\u2013\u2014]/g, "-").replace(/\u00A0/g, " ");
+
 /** ASCII-only lower case: toLowerCase would also fold look-alikes (the Kelvin sign is a «k») */
 const kecil = (s: string) => s.replace(/[A-Z]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 32));
 /** the tokens of a name: split on ASCII space, tab and punctuation only, so a non-breaking space or other look-alike stays inside a token and the name is unreadable */
@@ -81,9 +88,10 @@ function buangTahunAjaran(nama: string): string {
  */
 export function bacaNomor(nama: string | null | undefined): number | null {
   if (typeof nama !== "string" || nama.length > 40) return null;
-  const inti = buangTahunAjaran(nama); // the suffix is set aside first: its dash may be an em or en dash, the one non-ASCII character a school-year suffix has
+  const nn = normal(nama);
+  const inti = buangTahunAjaran(nn); // the school-year suffix is set aside first
   if (!ASCII.test(inti)) return null;
-  if (adaKataBukanSD(nama)) return null;
+  if (adaKataBukanSD(nn)) return null;
   const angka: number[] = [];
   for (const k of pecah(inti)) {
     if (KATA_PENGANTAR.has(kecil(k))) continue;
@@ -111,8 +119,8 @@ export function tahapBelajar(namaPenempatan: ReadonlyArray<string | null | undef
   try {
     if (!Array.isArray(namaPenempatan) || namaPenempatan.length === 0) return null;
     if (!namaPenempatan.every((n) => tahapDariNama(n) !== null)) return null; // rule 3 (a stage word reads as no number: rule 2 for a Tingkat name)
-    if (typeof namaLembaga !== "string" || namaLembaga.trim() === "" || namaLembaga.length > 120 || !ASCII.test(namaLembaga) || adaKataBukanSD(namaLembaga)) return null; // rule 2, rule 4
-    const bukti = adaKataSD(namaLembaga, KATA_SD_LEMBAGA) || namaPenempatan.every((n) => adaKataSD(n, KATA_SD_TINGKAT)); // rule 1
+    if (typeof namaLembaga !== "string" || namaLembaga.trim() === "" || namaLembaga.length > 120 || !ASCII.test(normal(namaLembaga)) || adaKataBukanSD(normal(namaLembaga))) return null; // rule 2, rule 4
+    const bukti = adaKataSD(normal(namaLembaga), KATA_SD_LEMBAGA) || namaPenempatan.every((n) => adaKataSD(n, KATA_SD_TINGKAT)); // rule 1
     return bukti ? "SD" : null;
   } catch {
     return null;
