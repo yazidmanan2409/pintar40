@@ -4389,3 +4389,13 @@ Today's lessons are now **entry conditions**. Bob checks each one before a unit 
   - Gate 4: he is working, so no interruption.
   - The row is to be root-caused in his S2 report, not re-run blindly.
 - **No PR yet.**
+
+**15 Dec 05:29Z: H1-r1 S2 on 1ae787aa: FAIL on one row, A2A-L03.**
+- **The row:** the plant side, «with the old order, no deadlock». Everything else passed, including the five rows fixed after f81e98c3.
+- **About the test:** it is a two-connection lock-order race with fixed 0.5 s / 1.5 s sleeps. It reads no file H1 touches, and it passed in the f81e98c3 S2 on the same database code.
+- **Hypothesis:** the timing overlap was missed under load. This is not yet shown. Second Eye did not edit the test.
+- **Decision:**
+  1. The S2 rerun on the unchanged 1ae787aa continues (started 05:26Z).
+  2. The PR opens on 1ae787aa now, in parallel. Gate 2 is checked: no [skip ci]. CI gives an independent run of A2A-L03; the sha does not change, so nothing is redone.
+  3. Merge only after S2 PASS, ci and journeys, and Sharon's FINAL.
+  4. If A2A-L03 fails again, it is real. The plant's race is made deterministic (B starts only once A holds the lock) without loosening the assertion, and Sharon reviews it.
