@@ -12,6 +12,18 @@ For each form, refuse it THREE times in a row (refuse, edit a field, refuse agai
 5. no horizontal scroll at 320; the line is in view.
 Also the shared-device step on one Konfigurasi form (variants a/b/c of S1-X) once the form wrapper is shared.
 
+## A2 · Owner's precision (Bob 20:33Z): «typed input comes back» means ONLY ELIGIBLE fields
+Destructive confirmations (`konfirmasi`, `konfirmasi_admin`, `yakin`, the maintenance stop phrase, confirm checkboxes) and sensitive recovery inputs (AkunPlatform's fields, PemulihanPin's person id and reset inputs) must stay CLEARED after a refusal. One explicit row per such form:
+| Row | Form | Step | Judged |
+|---|---|---|---|
+| A2-1 | staff role change (`konfirmasi_admin`) | refuse it with the confirmation typed/ticked | after the refusal the confirmation field is EMPTY/unticked; no `pintar:isian:` entry for the form holds it (key names and field NAMES read in tab storage, never values); nothing in the address or the page source |
+| A2-2 | maintenance stop (the stop phrase) | refuse with the phrase typed | phrase field empty; storage holds no entry with it |
+| A2-3 | removal/confirm forms in PanelStruktur (`yakin`/confirm checkbox) | refuse | unticked; storage clean |
+| A2-4 | AkunPlatform (4 forms) | refuse each | every field empty; nothing stored |
+| A2-5 | PemulihanPin (person id, reset) | refuse | empty; nothing stored; the page shows no value |
+| A2-6 | any other form with a field named konfirmasi / yakin / confirm | found by a scan of the candidate's field names (name starts with konfirm, yakin, confirm) | same |
+Each row has a PLANT that would restore it (write the entry back into tab storage after the refusal, or set the field's value in the DOM) and must turn the row red (red first). The eligible fields of the same forms are checked as in A (they DO come back); the check is per field: eligible back, ineligible empty. Storage is read as key names plus the form's field NAMES; typed values are never recorded in the evidence.
+
 ## B · Which forms (page, persona, refusal to take, expected shape). Personas and worlds are confirmed on the first load of the candidate; «?» = to confirm
 | Form (page) | Persona | How to refuse it | Expected |
 |---|---|---|---|
