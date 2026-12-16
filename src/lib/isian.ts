@@ -39,7 +39,7 @@ export const PULIH: readonly string[] = [
   "alasan_kode", "pesan", "umumkan",
 ];
 /** the second net: a pattern of names that are never kept, whatever the form declares */
-export const TIDAK_DIPULIHKAN = /konfirm|yakin|(^|_)pin($|_)|pid|sandi|password|^kode$|kode_(masuk|verifikasi|pemulihan|sekali)|otp|identitas|^email$|^username$/i;
+export const TIDAK_DIPULIHKAN = /konfirm|yakin|(^|_)pin($|_)|pid|sandi|password|^kode$|kode_(masuk|verifikasi|pemulihan|sekali)|otp|kartu|token|rahasia|secret|identitas|^email$|^username$/i;
 /**
  * Every other field name in src/app and src/components, DECLARED not eligible (S2a commit 1: the names of forms that keep nothing, the hidden identity
  * fields, the filters, the credentials and recovery inputs, the confirmations, the buttons). A name is moved to PULIH only with its form's conversion

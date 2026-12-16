@@ -6,7 +6,8 @@
  *            the framework and the client stubbed, a canary in EVERY text field of the form and in the database's own message, details and hint, once with
  *            no refusal and once per refusal shape: no address carries the canary, and every query key of every address is on the closed list below with
  *            its shape (a row's uuid, a closed code, a bounded number, a real calendar date or date-time in its strict shape, "1"): any other key, and any
- *            value outside its shape, is red.
+ *            value outside its shape, is red. A date-time in the strict shape yyyy-mm-ddThh:mm is a real moment on the clock of the school the form is for
+ *            (WIB for the platform or several schools: zonaPemeliharaan), checked as a real calendar moment here (Sharon 23:58Z (1)).
  */
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";

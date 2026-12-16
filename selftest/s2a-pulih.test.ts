@@ -91,7 +91,7 @@ export const s2aPulihTests: SelfTest[] = [
       c.expect(periksaKlasifikasi(nama, [...m.PULIH, "pin"], m.TIDAK_PULIH.filter((n) => n !== "pin"), m.TIDAK_DIPULIHKAN).length > 0, "plant not caught: a PIN declared eligible");
       c.expect(periksaKlasifikasi(nama, [...m.PULIH, "konfirmasi"], m.TIDAK_PULIH.filter((n) => n !== "konfirmasi"), m.TIDAK_DIPULIHKAN).length > 0, "plant not caught: a confirmation declared eligible");
       c.expect(periksaKlasifikasi(nama, m.PULIH, [...m.TIDAK_PULIH, "sudah_tidak_ada"], m.TIDAK_DIPULIHKAN).length > 0, "plant not caught: a stale entry");
-      for (const wajib of ["pin", "password", "konfirmasi", "konfirmasi_admin", "yakin", "pid", "kode", "username", "email"]) {
+      for (const wajib of ["pin", "password", "konfirmasi", "konfirmasi_admin", "yakin", "pid", "kode", "username", "email", "kartu", "token", "rahasia", "secret"]) {
         c.expect(m.TIDAK_DIPULIHKAN.test(wajib) && !m.PULIH.includes(wajib), `${wajib} must be never-restore and not eligible`);
       }
       return c.verdict("reads every literal field name drawn in src/app and src/components (input, select, textarea and the form components; an icon's or form's name is not a field) and the two lists of src/lib/isian.ts: each name is declared eligible (PULIH) or not eligible (TIDAK_PULIH), none in both, none eligible that matches the never-restore pattern (PIN, password, confirmation, identifier, one-time code), none listed that no form draws; five plants (a new unclassified field, a name in both lists, a PIN and a confirmation declared eligible, a stale entry) are each red");
