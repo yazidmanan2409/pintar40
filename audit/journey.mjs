@@ -1675,7 +1675,8 @@ await step("S21", "five students take Bab 1's pre-test and post-test to plan; st
       }
       if (j68) {
         const l = post.luring;
-        const luringOk = !!l && /Sedang luring/.test(l.tanda) && !l.ditutup && !l.disebutTersimpan && l.diPerangkat > 0 && l.tersimpanLagi && l.tandaHilang;
+        // K1-r5: this learner's school is «SD Zayd Pintar Selalu» and her Tingkat «Kelas 1» (S7), so she is SD and reads the SD sentence, exactly (as at 3969; K1-J01)
+        const luringOk = !!l && /^Kamu sedang luring\. Jawabanmu disimpan dan dikirim saat tersambung lagi\.$/.test(l.tanda) && !l.ditutup && !l.disebutTersimpan && l.diPerangkat > 0 && l.tersimpanLagi && l.tandaHilang;
         if (!luringOk) rec.verdict = "FAIL";
         out.push(`J6.8 ${k.nama} offline at question 2: ${JSON.stringify(l)}${luringOk ? "" : " MISMATCH"}`);
       }
