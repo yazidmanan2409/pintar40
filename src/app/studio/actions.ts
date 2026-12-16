@@ -345,8 +345,9 @@ export async function grantDistributionAction(fd: FormData): Promise<void> {
   const institution = uuidOrNull(str(fd, "institution"));
   // E-K4: each form is answered at itself (its CONTEXT_OTHER_PLACE return already named it, «izin-beri» / «izin-tarik»)
   const pulang = (h: HasilAksi, bidang?: string): never => back("/studio/kanonik", "izin-beri", h, undefined, bidang);
-  if (!release) back("/studio/kanonik", "izin-beri", KURANG);
-  // the school is the choice made on the form: a missing one is said by its field, in place
+  // the package and the school are both choices made on the form (Pustaka's grant draws both as selects): the first one missing is said by its field,
+  // in place (Z-UX's walk: with neither chosen the form-level line was drawn, with no field marked)
+  if (!release) pulang(KURANG, "release");
   if (!institution) pulang(KURANG, "institution");
   // L3 (§2.11, C7): giving the library is the library's act, in Pustaka PINTAR's context; the school is named here
   await wajibDalamKonteks({ sekolah: await sekolahDari("terbitan", release) }, "izin-beri");

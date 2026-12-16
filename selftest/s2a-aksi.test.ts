@@ -53,6 +53,7 @@ async function jalankan(root: string, ubahSumber?: (s: string) => string): Promi
       ["pindah tanpa tujuan dari Pustaka", "moveReleaseAction", { dari: "kanonik", assignment: U(2), release: "", alasan: "SECRET-1" }],
       ["pindah tanpa kelas (kiriman tangan)", "moveReleaseAction", { course: U(1), assignment: "", release: U(3), alasan: "x" }],
       ["izin tanpa sekolah", "grantDistributionAction", { release: U(3), institution: "", alasan: "SECRET-2" }],
+      ["izin tanpa paket dan tanpa sekolah", "grantDistributionAction", { release: "", institution: "", alasan: "SECRET-2" }],
     ];
     for (const [nama, fn, isi] of kasus) {
       hasil[nama] = [];
@@ -78,6 +79,8 @@ function periksa(h: Record<string, string[]>): string[] {
   const izin = dua("izin tanpa sekolah");
   if (!/^\/studio\/kanonik/.test(izin)) salah.push(`izin tanpa sekolah: the refusal leaves the form, to ${izin.slice(0, 70)}`);
   else if (new URL(izin, "http://x").searchParams.get("bidang") !== "institution") salah.push(`izin tanpa sekolah: the address does not name the field «institution»: ${izin.slice(0, 90)}`);
+  const kosongDua = dua("izin tanpa paket dan tanpa sekolah");
+  if (!/^\/studio\/kanonik/.test(kosongDua) || new URL(kosongDua, "http://x").searchParams.get("bidang") !== "release") salah.push(`izin tanpa paket dan tanpa sekolah: the first missing choice (the package) is not named by its field: ${kosongDua.slice(0, 90)}`);
   for (const [k, a] of Object.entries(h)) for (const u of a) if (u.includes("SECRET")) salah.push(`${k}: a typed value is in the address`);
   return salah;
 }
@@ -94,6 +97,7 @@ export const s2aAksiTests: SelfTest[] = [
       const tanam: Array<[string, string, string]> = [
         ["the empty target sent home", 'if ((!course && !dariKanonik) || !assignment) back(', 'if ((!course && !dariKanonik) || !assignment || !release) back('],
         ["the empty school sent home", 'if (!institution) pulang(KURANG, "institution");', 'if (!institution) back("/studio", "izin-beri", KURANG);'],
+        ["the empty package left form-level", 'if (!release) pulang(KURANG, "release");\n  if (!institution)', 'if (!release) back("/studio/kanonik", "izin-beri", KURANG);\n  if (!institution)'],
       ];
       const asliSrc = readFileSync(join(repoRoot, "src/app/studio/actions.ts"), "utf8");
       for (const [kata, dari, ke] of tanam) {

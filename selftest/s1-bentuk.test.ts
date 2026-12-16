@@ -23,7 +23,8 @@ const walk = (d: string): string[] => readdirSync(d).flatMap((n) => { const f = 
 /** the field names each converted action may put in an address (the closed lists), and the page's section of each */
 export const NAMA_DITERIMA: Record<string, string[]> = {
   moveReleaseAction: ["release"],
-  grantDistributionAction: ["institution"],
+  // RESTATED, S2a (Z-UX's walk): Pustaka's grant draws both the package (release) and the school (institution) as choices, so a missing one is named by its field
+  grantDistributionAction: ["institution", "release"],
   withdrawDistributionAction: ["distribusi"],
   recordIntegrityReviewAction: ["keputusan"],
   recordQuestionHealthReviewAction: ["keputusan"],
