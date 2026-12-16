@@ -16,10 +16,10 @@ export const BERKAS = [
 ];
 /** what a log or a throw may not be built from */
 const TERLARANG = /\b(fd|str\(|num\(|alamat|redirect|url|Location|tulis|alasan|catatan|isi|judul|sebab|keputusan|nilai|body)\b|fd\.get|formData/i;
-const PANGGILAN = /\b(console\.[a-z]+|logger\.[a-z]+|log\.(?:info|warn|error|debug)|throw new \w*Error)\(/g;
+export const PANGGILAN = /\b(console\.[a-z]+|logger\.[a-z]+|log\.(?:info|warn|error|debug)|throw new \w*Error)\(/g;
 
 /** a log of the database's own message, details, hint, stack or the bare error object: they can carry what was typed, so only its code (and a constraint's name, through catatGalat) may be logged */
-const PESAN_DB = /\??\.(?:message|details|hint|stack)\b|(?:^|[\s,(])(?:error|e|err)\s*(?:,|$)/;
+export const PESAN_DB = /\??\.(?:message|details|hint|stack)\b|(?:^|[\s,(])(?:error|e|err)\s*(?:,|$)/;
 
 export function periksaLog(berkas: Record<string, string>): string[] {
   const salah: string[] = [];

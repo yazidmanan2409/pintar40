@@ -13,7 +13,7 @@ import Penomoran, { UKURAN, halamanDiminta, rentang, satuHalaman, tautanHalaman 
 const UKURAN_JEJAK = 50;
 /** W2.17: the people pickers offer at most this many, the newest or those a name search finds. */
 const UKURAN_ORANG = 50;
-import { asalHasil, kalimatHasil, rujukan } from "@/lib/galat-kontrak";
+import { asalHasil, kalimatHasil, rujukan, catatGalat } from "@/lib/galat-kontrak";
 import { nilaiSkema } from "@/lib/kesehatan-skema";
 import KartuKesehatan, { type KeadaanKesehatan } from "@/components/konfigurasi/KartuKesehatan";
 import { currentViewer, isSystemAdmin } from "@/lib/auth";
@@ -511,7 +511,7 @@ export default async function Konfigurasi({ searchParams, params }: { searchPara
   else if (sp.periksa !== "skema") kesehatan = { jenis: "belum" };
   else if (lintError || !lint || typeof lint !== "object") {
     const ref = rujukan();
-    console.error(`[konfigurasi ${ref}] platform_schema_lint failed`, lintError?.code, lintError?.message);
+    catatGalat("konfigurasi", ref, "platform_schema_lint", lintError);
     kesehatan = { jenis: "gagal", rujukan: ref };
   } else kesehatan = { jenis: "diperiksa", hasil: nilaiSkema(lint as Record<string, unknown>) };
   const myInstitutions = (institutions ?? []).filter((i) => dikelola(i.id));
