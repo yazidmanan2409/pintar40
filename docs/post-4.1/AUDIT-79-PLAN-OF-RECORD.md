@@ -4851,3 +4851,19 @@ The biggest cost was re-verifying new candidates. Causes: a three-line evidence-
 
 ### 16 Dec 12:55Z · S1 MERGED (Bob)
 All verdicts pinned «S1-r1 @ fd1260d2»: Sharon FINAL (Pindahkan named gap; carried items listed), Daisy words PASS and §2 PASS, Z-UX walks PASS (bff1dcf4 full, fd1260d2 one line). Evidence on fd1260d2: ci 49789404623 pull_request attempt 1 success 19/19, «1854 passed, 0 failed, 0 skipped»; journeys 49790201357 success, RELEASE_SHA fd1260d2, 18/18, TALLY PASS 86. Fresh check: head fd1260d2, main c09c6eb9, mergeable clean; no change under .github, CLAUDE.md, .claude or supabase. PR #93 merged sha-pinned (merge commit) as 1dbd4144. Main push ci 49801264461 running; S1 closes when it is green.
+
+### 16 Dec 13:46Z · S1 CLOSED (Bob)
+Main push ci 49801264461 on merge commit 1dbd4144: success, attempt 1, 19/19, completed 13:43:31Z. S1 is formally closed: seven of twelve F/G/H units done (P1, W1, F1, H1, K1, M1, S1); five remain (S2a, S2b, S3a, S3b, S4). The team pauses for the day on the owner's instruction.
+
+### 16 Dec 13:47Z · RESTART RECORD (Bob)
+**State.** main 1dbd4144, ci green. No PR open of ours except #56 (held) and #57, #9 (older, untouched). Plan of record and ACTIVE-GOVERNANCE live on claude/bob-41-master-plan (this file), not yet on main.
+
+**Owner decisions today (ACTIVE-GOVERNANCE).** Verification rule (§4: CI as full-suite evidence under conditions; Sharon's precisions; S1 lessons as working practice, 07276d2d); Daisy's wording pre-check before full CI and journeys; sequence after 4.1 with Part II and rationalisation in parallel where independent (§7); eight operational policies (§7); KB-A decisions (§7).
+
+**Next, in order (each proposal goes to the owner first where it changes the agreed sequence):**
+1. Owner: Sharon's logging inventory unit (about 20 sites, the activation route first), proposed before S2a and paired with carry item 19 (a reference code promised but not shown on a real failure).
+2. S2a (Second Eye; Sharon's step-0 rulings S2A-STEP0-REVIEW-90cf0f9e). First walk item: the release-move blank reason with a synthetic movable-release fixture (S1 named gap). In the shared layer: confirm buttons do not call the browser's validation on noValidate forms; the second identical refusal tested through the real component (a DOM library is a new dependency for Sharon's review). Apply the S1 lessons: evidence finished before freeze; cheap pre-freeze checks (real counts, real routes, consecutive refusals); local-versus-CI coverage agreed before the unit starts; Bob confirms the remote head before journeys and reviews.
+3. Documentation workstream, independent of development: #56 refresh or a focused reviewed update to bring these records to main; Pete's handover PR as one new commit on main; then the fresh reader from that main commit.
+4. Owner: the test-only guard unit (preflight to ci step parity and a static-only mode).
+
+**Owner items open.** KB-A choice (Sharon's options by message). The recovery authorisation is held unsigned by the owner pending clarifications; detail is restricted and not recorded here. The attribution footer test stopped at creating its base branch; resume, then delete claude/attribution-test.
