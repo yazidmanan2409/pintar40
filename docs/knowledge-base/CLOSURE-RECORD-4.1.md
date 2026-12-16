@@ -59,12 +59,11 @@ _The list above is what the records show on 16 Dec. At closure, Bob and each own
 
 ## 4 · The first authorised work after 4.1
 
-**What the records say today, and where they disagree:**
-- The owner's direction of 7 Dec (06:30Z): the shared component foundation and design grammar are the **first priority of rationalisation, immediately after 4.1 and before any 4.5 build**.
-- ACTIVE-GOVERNANCE §6 and §7: Audit 79 Part II is approved in principle, with its scope set after Part I closes; rationalisation follows Part II and precedes substantive 4.5 work (ruling 54).
-- The release doctrine recorded for the roadmap: 4.1, then engineering rationalisation, then 4.5, 4.8, 5.0, Beta 1, Beta 2, Release Candidate, Public Release.
+**Decided (owner, 16 Dec): after formal 4.1 closure, rationalisation is the first development priority, beginning with the shared-component foundation.** This reaffirms the direction of 7 Dec (06:30Z) and supersedes ruling 54's order where the two conflict. The owner also asked that Audit 79 Part II work is preserved and sequenced, not dropped. **Part II placement: TO VERIFY: Bob.** Bob sorts Part II items into four kinds (4.1-closure assurance, rationalisation examination, preserved Part II work with its place, 4.5) and sends the one sequence for I-roadmap, GAPS and this section.
 
-**To fill at closure (the owner's decision, recorded with its date):** the first piece of work, and its authority to build. **Approval of a direction is not authority to build or release it** ([B · Governance §1a](B-governance.md)). Recommendation for the owner's list: state in one line which of Part II or the rationalisation foundation opens first, because the two records above can be read either way.
+Earlier records, kept for the history: ~~ACTIVE-GOVERNANCE §6 and §7 and ruling 54: Part II first, then rationalisation, then substantive 4.5 work.~~ The release doctrine recorded for the roadmap: 4.1, then engineering rationalisation, then 4.5, 4.8, 5.0, Beta 1, Beta 2, Release Candidate, Public Release.
+
+**Still to fill at closure:** the date and authority to build. **Approval of a direction is not authority to build or release it** ([B · Governance §1a](B-governance.md)).
 
 ## 5 · Who confirms the closing baseline
 
