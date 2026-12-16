@@ -1,0 +1,37 @@
+{
+ "sumber": "S1-r1 words first (Daisy, 16 Dec 2026, from main e9df266c). L-84 line and the Studio key-correction page's «sesi» and singular forms. Position and count words only.",
+ "kunci": {
+  "studio.ai.diterima_baris": [
+   "Soal {i} diterima.",
+   "Question {i} accepted."
+  ],
+  "studio.kunci.dampak": [
+   "Soal ini ada di {n} pengerjaan yang sudah selesai. Jumlah sekolah: {k}.",
+   "This question is in {n} finished sittings. Schools: {k}."
+  ],
+  "studio.kunci.dampak.satu": [
+   "Soal ini ada di 1 pengerjaan yang sudah selesai. Jumlah sekolah: {k}.",
+   "This question is in 1 finished sitting. Schools: {k}."
+  ],
+  "studio.kunci.dampak.terbuka": [
+   "{n} pengerjaan yang belum selesai dihitung dengan kunci yang benar saat selesai.",
+   "{n} sittings not yet finished are scored with the correct key when they finish."
+  ],
+  "studio.kunci.dampak.terbuka.satu": [
+   "1 pengerjaan yang belum selesai dihitung dengan kunci yang benar saat selesai.",
+   "1 sitting not yet finished is scored with the correct key when it finishes."
+  ],
+  "studio.kunci.konfirmasi.tanya": [
+   "Hasil {n} pengerjaan dihitung ulang. Hasil asli tetap tersimpan.",
+   "The results of {n} sittings are recalculated. The original results are kept."
+  ],
+  "studio.kunci.konfirmasi.tanya.satu": [
+   "Hasil 1 pengerjaan dihitung ulang. Hasil asli tetap tersimpan.",
+   "The result of 1 sitting is recalculated. The original result is kept."
+  ],
+  "studio.kunci.selesai.satu": [
+   "Selesai. 1 hasil dihitung ulang pada {waktu}. Hasil asli dan jawaban murid tetap tersimpan.",
+   "Done. 1 result recalculated at {waktu}. The original result and the students' answers are kept."
+  ]
+ }
+}
