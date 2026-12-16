@@ -75,7 +75,7 @@ for (const lebar of LEBAR) {
       await j.langkah(kode, `${kunci}: ${hal}`, async ({ foto, data }) => {
         await j.page.goto(`${APP}${hal}`).catch(() => {}); await tunggu();
         const teks = await baca(); const kamu = teks.match(KAMU) ?? []; const anda = teks.match(ANDA) ?? [];
-        const sertifikat = /\/sertifikat(\/|$|\?)/.test(new URL(j.page.url()).pathname) || /sertifikat/.test(hal);
+        const sertifikat = /\/sertifikat(\/|$|\?)/.test(new URL(j.page.url()).pathname) || /sertifikat/.test(hal) || /^\/akun(\/|$|\?)/.test(hal);   // pages that STAY «Anda» for everyone: the certificate pages and the account page (/akun is not a K1 page: not in Daisy's impact table)
         await foto(kode); data("url", new URL(j.page.url()).pathname);
         const ada = teks.length > 20 && !/tidak ditemukan|not found/i.test(teks.slice(0, 80));
         let ok = ada;
