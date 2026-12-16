@@ -207,12 +207,24 @@ Additionally:
   2. **Audit 79 Part II, preserved:** approved in principle (117); its scope is set by the owner after Part I closes. It is an audit, so it adds assurance, not development. Part II work already done inside F/G/H is named in the closure record and not repeated.
   3. **Rationalisation (54), the first development priority after formal 4.1 closure:** it begins with the shared component foundation and design grammar (owner, 7 Dec), then the focused examination of engineering resilience and verification efficiency (owner, 14 Dec) and test isolation (owner, 11 Dec). Each structural change is a reviewed unit.
   4. **Substantive 4.5 development,** after rationalisation's foundation and the owner's approval.
-  - Older wording («follows Audit 79 Part II», «immediately after 4.1») is read through this line: Part II is assurance and rationalisation is the first development. Whether foundation work may run alongside Part II, rather than after it, is the owner's call when he sets Part II's scope.
+  - Older wording («follows Audit 79 Part II», «immediately after 4.1») is read through this line: Part II is assurance and rationalisation is the first development.
+  - **Parallel where independent (owner, 16 Dec):** all approved audit obligations are preserved. Part II and rationalisation may run in parallel where their dependencies permit. Where an audit examination could materially affect a rationalisation decision, that examination is completed first. No blanket sequential execution where work is genuinely independent, and no change ahead of the assurance findings relevant to it. Bob brings the owner the proposed Part II scope and its dependencies at the appropriate time.
+  - **Rationalisation candidate (owner, 16 Dec):** repeated verification caused by documentation-only changes to a candidate is examined during rationalisation. The current acceptance rules are unchanged until then.
 - **Rationalisation milestone (54):** see the sequence above; it comes before substantive 4.5 development.
   - **First priority within it (owner, 7 Dec):** «Design once. Build once. Verify once. Reuse everywhere.» The design grammar and a shared component architecture come first, immediately after 4.1 and before any 4.5 build, as a priority rather than a backlog item.
   - The aim is that fundamental behaviours are guaranteed once by shared components, each tested once: anchor landing, focus visibility, tap targets and wrapping, and block presentation. The evidence is plan of record dea50629.
   - Each guarantee is verified once, at its proper level (unit, component or browser), and named with that level in the inventory. The shared foundation is rationalisation's **first deliverable**, not something introduced gradually during 4.5. **From 4.5 onward, every new screen inherits these guarantees by default** (owner, 7 Dec).
   - Until 4.1 closes, only non-code preparation is allowed: the grammar (Pete and Daisy), the «Never» lines (Sharon), and a «Built from» component inventory (Second Eye, between batches). There is no product change in 4.1.
+- **Operational policies (owner, 16 Dec; decisions on the eight recommendations in the knowledge base's operations proposals).** Adopted as policy; each becomes operational only when its procedure is written, reviewed and, where stated, demonstrated:
+  1. **APPROVED:** a named human stand-in, within the stated containment, inspection and credential restrictions. The name is recorded privately, not in this repository.
+  2. **APPROVED WITH CLARIFICATION:** emergency containment begins with the narrowest effective scope. Authority to stop an incident does not authorise access to confidential answer evidence; that access needs separate authorisation.
+  3. **APPROVED:** at least 24 hours' notice of planned maintenance, protecting scheduled certifying sittings, with an emergency exception.
+  4. **APPROVED WITH CLARIFICATION:** two named watchers and a business-hours human response commitment. Automated monitoring and alerting continue outside business hours, with an emergency escalation route for serious incidents. Staffed 24/7 coverage is not promised.
+  5. **APPROVED:** no additional paid monitoring service before the pilot; reassessed on actual evidence.
+  6. **APPROVED:** incident severity reflects the nature of harm as well as the number of people affected. The stated immediate escalation and legal-review requirements are preserved.
+  7. **APPROVED IN PRINCIPLE:** a standing emergency recovery authorisation is prepared for the owner's review, defining triggers, permitted actions, custody, revocation, review and accountability. Recovery stays restricted to a separate environment. No production overwrite, traffic redirection or promotion without the owner's explicit authorisation.
+  8. **APPROVED:** a timed restore rehearsal before real data enters production, verifying restored application functionality, educational evidence and access boundaries, and recording the demonstrated recovery time and recoverable data point.
+  - The operational and knowledge-base workstreams stay independent of current development.
 - **R-2, retention and deletion (PR-2):** including backup retention (O11), a restore resurrecting deleted data (M-2), and its extension to support records **and to the knowledge base and operational records** (owner, 1 Dec, KB-C: covered without pre-empting the policy or legal decisions). An outstanding policy and production-readiness requirement; counsel per PRQ-3.
 - **Knowledge base and continuity (owner, 1 Dec).** Keep it comprehensive in substance and simple in structure; reuse authoritative records; no new governance layer. AR-C stays the priority.
   - **KB-A · Restricted knowledge:** a separate private GitHub repository is approved in principle. Sharon proposes:
@@ -228,6 +240,12 @@ Additionally:
     - authorised successors can obtain the restricted knowledge without depending on any AI session;
     - sensitive records are kept out of AI-session contexts that don't need them;
     - historical public-exposure concerns go to the owner separately.
+  - **KB-A decisions (owner, 16 Dec):**
+    - The private restricted repository is created under the owner's ownership, with the proposed confidentiality restrictions.
+    - Before access is finalised, Sharon establishes the minimum permissions actually required. Elevated access for the shared engineering account is not granted by default.
+    - Technically enforced branch protection is preferred over review by practice. The options, their costs and any simpler secure alternative go to the owner before any expenditure.
+    - An owner-controlled local clone, an encrypted offsite backup and private human succession arrangements are supported in principle. The specific backup workflow change comes to the owner for approval before implementation.
+    - No credentials, keys, tokens or personal data in either repository.
   - **KB-G · Consolidating working records (owner, 1 Dec):** working records reach main daily or at milestones, through docs-only PRs. **Main holds the latest authoritative record.** Work in progress since that merge is on the working branch, clearly marked as such.
   - **Merging daily knowledge-base consolidations (owner, 1 Dec):**
     - **Bob may merge routine documentation-only knowledge-base consolidations** once Sharon passes the confidentiality review and CI is green.
