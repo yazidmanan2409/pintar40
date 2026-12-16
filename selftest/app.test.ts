@@ -37,6 +37,7 @@ import { penutupanAppTests } from "./penutupan.test";
 import { b4AppTests } from "./b4.test";
 import { cabutAppTests } from "./cabut.test";
 import { kenaikanAppTests } from "./kenaikan.test";
+import { m1FormTests } from "./m1-form.test";
 import { b0LayarTests } from "./b0-layar.test";
 import { a1LayarTests } from "./a1-layar.test";
 import { a3LayarAppTests } from "./a3-layar.test";
@@ -3624,6 +3625,7 @@ export const appTests: SelfTest[] = [
   ...cabutAppTests,
   // «Kenaikan kelas dan kelulusan» (Daisy's approved flow; owner, 9 Nov), through the screen
   ...kenaikanAppTests,
+  ...m1FormTests,
   ...b0LayarTests.filter((x) => x.id !== "B0-K02"),
   ...a1LayarTests.filter((x) => !["A1-K02", "A1-S08", "A1-S09"].includes(x.id)),
   ...a3LayarAppTests,
