@@ -9782,7 +9782,7 @@
     {
       "id": "L1-N01",
       "runner": "static",
-      "proves": "AR-79 L1 (the owner's order after S1; Sharon's spec), selftest/l1-log.test.ts reads the source of every .ts and .tsx file under src, comments stripped: no console call and no logger call logs a database or Auth message, details, hint, stack or a bare error object; the allow-list of exceptions is empty and the test is red if it is not; plants (the message put back at the first failure log of each of the ten converted files, a bare error object, the details, a log in a file that never had one) are each red, and a log of a code only passes"
+      "proves": "AR-79 L1 (the owner's order after S1; Sharon's spec), selftest/l1-log.test.ts reads the source of every .ts and .tsx file under src, comments stripped: no console call and no logger call logs a database or Auth message, details, hint, stack or a bare error object; the allow-list holds exactly one entry (the engine's thrown message, owned by the separate unit L2; it can only shrink) and the test is red if it holds anything else; plants (the message put back at the first failure log of each of the ten converted files, a bare error object, the details, a log in a file that never had one) are each red, and a log of a code only passes"
     },
     {
       "id": "L1-A01",
