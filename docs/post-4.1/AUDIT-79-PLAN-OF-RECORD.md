@@ -4830,3 +4830,6 @@ S1 is completed with every existing verification requirement intact, no shortcut
 
 ### 16 Dec 09:01Z · S1 manifest defect found and fixed (Second Eye)
 Second Eye reported his own defect: resolving the merge conflict in selftest/manifest.json by script dropped the S1-N01 entry (valid JSON, duplicate keys), so S1-N01 ran neither in the quoted static gate nor in any ci on a921bc1a or 847c924d. Fixed in acffab4d (main's 1838 entries byte-equal plus 15 S1 ids); stated in the PR. Lesson: a conflict resolved by script is verified by program against both sides, and a cheap duplicate-key or entry-count guard is considered. His interim log change (c23984d1) is reworked to Sharon's helper ruling. An activation-route log of the database message, outside S1, goes to the later logging inventory; Sharon asked whether it needs priority.
+
+### 16 Dec 09:04Z · Policy 7 draft reviewed (Sharon)
+Sharon reviewed the restricted recovery draft r2: her edits are in as meant and nothing in it is unsafe; five further additions and the owner's two points go into the next revision, which she reads in full. Detail held by message only. She agrees that Pete's handover PR is built as one commit on main; no commit message, PR text or README line describes the earlier draft. S1: R1 prevention ships only with a test through the real component, otherwise it is dropped.
