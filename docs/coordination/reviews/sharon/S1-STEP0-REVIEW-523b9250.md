@@ -15,3 +15,6 @@ Freshness: S1-r1 as opened in the plan of record (entry f5d383be, 16 Dec 04:35Z;
 
 ## What FINAL will need
 The PR file list against these rulings (no `src/lib/supabase`, `api` except none, grant or migration file; no handler change), ci and journeys on the frozen sha, Daisy on the new words, Z-UX's walk of the 11 pages (keyboard and screen reader on the converted forms, the L-84 line, the L-125 case) in both languages, the returned-field test and its plants, and the ratchet entry removed. No S8 (no migration).
+
+## Forward note (16 Dec 07:10Z)
+Item 5's «(S2 optional; if it runs, one line quoted)» is WITHDRAWN. For S1 the full local preflight (S2) is required before the freeze head is pushed, as ACTIVE-GOVERNANCE §4 (owner, 7 Dec) says; my FINAL will cite its last line on the exact tree, besides ci and journeys. The text above is not deleted.

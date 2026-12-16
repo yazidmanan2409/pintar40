@@ -29,3 +29,7 @@ Bob merges sha-pinned to 4c65424c, FIRST of the two (order change of 04:12Z: M1,
 
 ## Closure (16 Dec 06:08Z): M1 is CLOSED
 Main's ci run 49725251202 (push, run_attempt 1, head_sha 901a6647bc2487011474f718ab1f9f07b68257f9 = the CI-T1 #90 merge, which holds M1) concluded **success** at 06:00:13Z: 19 of 19 jobs success, selftest 05:36:45Z to 06:00:08Z (23.4 min), verdict success 06:00:12Z; read from the API at 06:05Z. M1 merge e9df266c782ba85a59c2d3ff3d86dc4282012618 (#89, pinned 4c65424c) is an ancestor of main (checked); its own main run 49717493288 was CANCELLED at the 30-minute limit with tests running (selftest 04:38:20Z to 05:08:36Z, verdict failed) and was not re-run; this later complete run is the closing evidence by the owner's rule. No migration, no S8.
+
+
+## Forward note (16 Dec 07:10Z)
+The statement above that the suite on this sha is ci's selftest contract job «by my ruling» is an acceptance of evidence for MY verdict in this case. It is not authority to replace the full local preflight that ACTIVE-GOVERNANCE §4 (owner, 7 Dec) requires before a candidate is pushed, and it does not say that preflight is unnecessary. Nothing above is deleted.

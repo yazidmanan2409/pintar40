@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-16 | Forward notes on H1-r1, K1-r5, M1-r1 FINAL and S1 step 0: my evidence acceptance of ci for the suite was case-specific, not authority over §4; S1 item 5 «S2 optional» withdrawn | the four records |
 | 2026-12-16 | **KB-16DEC @ 0b29579d PASS** (KB PR #92, docs only): confidentiality; scanner 0 findings; one wording recommendation by message | KB-16DEC-PASS-0b29579d.md |
 | 2026-12-16 | **K1 and M1 CLOSED**: main ci run 49725251202 on 901a6647 (CI-T1 merge) success 06:00:13Z, 19/19; K1 710b5148, M1 e9df266c, CI-T1 901a6647 | K1-r5-FINAL-460b0f89.md, M1-r1-FINAL-4c65424c.md |
 | 2026-12-16 | **CI-T2-r1 @ 7a55462f FINAL** (PR #91): diagnostic and preventive for the stack's host ports, plus per-test times; five owner conditions met; ci 19/19 (selftest 22.8 min, 1838 passed); 4 nits; CI-W54322 stays open | CI-T2-r1-FINAL-7a55462f.md |

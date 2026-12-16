@@ -28,3 +28,7 @@ Bob merges sha-pinned to 460b0f89 after a fresh check that the head and main (5a
 
 ## Closure (16 Dec 06:08Z): K1 is CLOSED
 Main's ci on the first main commit after K1 and M1 with the 45-minute limit: run 49725251202 (push, run_attempt 1, head_sha 901a6647bc2487011474f718ab1f9f07b68257f9 = the CI-T1 #90 merge), conclusion **success**, completed 06:00:13Z, 19 of 19 jobs success, «selftest contract (strict, local stack)» 05:36:45Z to 06:00:08Z (23.4 min), verdict success 06:00:12Z; read from the API at 06:05Z. Exact commits (all ancestors of main, checked): K1 merge 710b51487fa70278a4e8b855f890ec722f9d51e3 (#88, pinned 460b0f89); M1 merge e9df266c782ba85a59c2d3ff3d86dc4282012618 (#89); CI-T1 merge 901a6647bc2487011474f718ab1f9f07b68257f9 (#90). The two earlier main runs on 710b5148 (49705703980) and e9df266c (49717493288) stay recorded as CANCELLED at the 30-minute limit with tests running; they were not re-run (owner's ruling). K1 closes on this run by the owner's rule (a successful complete main ci on the CI-T1 merge commit, commits recorded). No migration, no S8.
+
+
+## Forward note (16 Dec 07:10Z)
+The statement above that the suite on this sha is ci's selftest contract job «by my ruling» is an acceptance of evidence for MY verdict in this case. It is not authority to replace the full local preflight that ACTIVE-GOVERNANCE §4 (owner, 7 Dec) requires before a candidate is pushed, and it does not say that preflight is unnecessary. Nothing above is deleted.
