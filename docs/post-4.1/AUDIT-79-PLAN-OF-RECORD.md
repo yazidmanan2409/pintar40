@@ -4785,3 +4785,6 @@ Sharon confirmed condition 4 at 07:47Z from her own reading of preflight.sh and 
 
 ### 16 Dec 07:54Z · S1 full preflight VOID by reboot (Second Eye)
 The full preflight on 3a2203d2 passed nine steps, then the machine rebooted at 07:45:28Z (oom_kill=0); the run is VOID, neither red nor green. Restarted at 07:46Z. This crossed with Bob's 07:50Z word that the confirmed equivalence applies, so the static checks plus the PR's complete CI replace it. The 3a2203d2 table is on ar79/s1-equivalence-review (no PR); ar79/s1-studio is unmoved at ce705f23. Recorded as rationalisation evidence (container restarts during verification, owner 14 Dec).
+
+### 16 Dec 08:08Z · S1-r1 open as PR #93 (Second Eye, Bob)
+Head a921bc1a (main c09c6eb9 merged plainly). The PR body quotes Sharon's six conditions at that head: static checks by step name PASS (08:03Z); static selftest gate 753 passed, 0 failed, 414 db-facility skips (Sharon to judge); preflight:rpc exit 0; Bob verified the compare has no change under supabase/, .github/, src/lib/supabase or preflight.sh. PR ci running; journeys run 49749974270 on the full sha. Sharon (FINAL), Daisy (words/§2) and Z-UX (sheet 137fa8bd) asked to review at that head. Subscribed. The platform appends an AI footer to every PR body and it cannot be removed through the API (as on #90-#92).
