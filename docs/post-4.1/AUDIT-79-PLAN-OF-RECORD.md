@@ -4632,3 +4632,10 @@ Each unit's step 0 pins the affected pages, shared callers, expected behaviour a
 - **S3b · Learner experience:** the same learner traced through home, test player, results and certificate. The existing journeys verify progress and answer recovery, the result in force and certificate eligibility. Include the places where K1 deliberately keeps «Anda».
 - **S4 · Final sweep:** the existing route table shows where each of the 11 decisions was verified. The account-card handler is covered on both /akun and the M1 activation wizard. Each exemption is removed when its owning unit demonstrates coverage.
 - **Standing:** the case-insensitive wording search across unit tests and journey scripts before freeze; cheap targeted checks while the next work is in preparation; planned main changes sequenced before the full run where feasible, so the team verifies the commit it intends to merge (so: CI-T1 merges before S1 freezes). A2A-L03 stays its own unit.
+
+### 16 Dec 04:40Z: Daisy S1-r1 words addendum (lane-daisy-k1-prep 8ec731ef, ARS1-KATA.md, ars1-harapan.json: 8 keys ID/EN; red first on e9df266c: 0 SAMA, 3 BEDA, 5 BELUM)
+- L-84: new key studio.ai.diterima_baris «Soal {i} diterima.» / «Question {i} accepted.», no «✓» in the text (BarisHasil adds it); Z-UX to confirm it is read once, as focus also moves to the card.
+- Key-correction page: «sesi» → «pengerjaan» and the EN singular forms; studio.kunci.dampak becomes «Jumlah sekolah: {k}».
+- Missing locale in Studio: NONE left on main (her read); a dead export s in src/app/studio/_lib.ts:20. Step 0 confirms; the owner's «both languages» check then covers the new and changed keys.
+- Carry 17 (typed /studio/pratinjau without ?kanonik=1) uses the existing refusal line.
+- Refusal lines: she needs the code-to-field list from Second Eye's step-0 map, then words any missing line the same day.
