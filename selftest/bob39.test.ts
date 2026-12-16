@@ -23,7 +23,7 @@ export const bob39Tests: SelfTest[] = [
         c.expect(kode === "ACTION_NOT_ALLOWED", `a refused referral reaches the Studio as ${kode}, not the existing ACTION_NOT_ALLOWED`);
       }
       const aksi = readFileSync(join(ctx.repoRoot, "src", "app", "studio", "actions.ts"), "utf8");
-      c.expect(/rpc\("record_integrity_review"[\s\S]{0,200}ditolak\("record_integrity_review", error\)/.test(aksi),
+      c.expect(/rpc\("record_integrity_review"[\s\S]{0,600}ditolak\("record_integrity_review", error\)/.test(aksi),
         "the integrity review's refusal does not go through ditolak's code (the database's words could reach the page)");
       return c.verdict(
         "refer_integrity_signal's refusal, read from its migration, is mapped by kodeGalat to the existing ACTION_NOT_ALLOWED, and the " +

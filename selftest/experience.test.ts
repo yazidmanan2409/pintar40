@@ -11106,16 +11106,20 @@ export const experienceTests: SelfTest[] = [
       const periksa = (src: string) => {
         const salah: string[] = [];
         let n = 0;
-        for (const m of src.matchAll(/<form\b([^>]*)>/g)) {
-          if (!/\baction=\{/.test(m[1])) continue;
-          n++;
-          const akhir = src.indexOf("</form>", m.index!);
+        // RESTATED FOR S1: a Studio form is drawn as <FormStudio aksi={…}> (its <form> is the one wrapper in FormStudio.tsx, which draws
+        // whatever its page puts inside it): the button is checked in each such block, and the wrapper's own <form> is not a form of its own
+        for (const m of src.matchAll(/<(form|FormStudio)\b([^>]*)>/g)) {
+          const bungkus = m[1] === "FormStudio";
+          if (!new RegExp(bungkus ? "\\baksi=\\{" : "\\baction=\\{").test(m[2])) continue;
+          const akhir = src.indexOf(bungkus ? "</FormStudio>" : "</form>", m.index!);
           const isi = src.slice(m.index! + m[0].length, akhir < 0 ? undefined : akhir);
+          if (!bungkus && /\{children\}/.test(isi) && /\baction=\{b\.kirim\}/.test(m[2])) continue;
+          n++;
           const polos = [...isi.matchAll(/<button\b[^>]*>/g)].map((b) => b[0]).filter((b) => !/type="button"/.test(b));
           // Readiness B4 (Daisy, 8 Nov): a destructive act submits through KonfirmasiBahaya, whose confirmed act is its own
           // TombolKirim (checked below); its first press is a type="button"
           if (polos.length || /<input\b[^>]*type="submit"/.test(isi) || !/<(TombolKirim|KonfirmasiBahaya)\b/.test(isi)) {
-            salah.push(`<form action={${/\baction=\{([^}]*)\}/.exec(m[1])?.[1]}}>: ${polos[0] ?? (/<TombolKirim\b/.test(isi) ? "an input submit" : "no TombolKirim")}`);
+            salah.push(`<${m[1]} ${bungkus ? "aksi" : "action"}={${/\b(?:action|aksi)=\{([^}]*)\}/.exec(m[2])?.[1]}}>: ${polos[0] ?? (/<TombolKirim\b/.test(isi) ? "an input submit" : "no TombolKirim")}`);
           }
         }
         return { n, salah };
@@ -11143,8 +11147,10 @@ export const experienceTests: SelfTest[] = [
       const ditanam = periksa(`<form action={simpan}><input name="x" /><button className="pin-btn">Simpan</button></form>`);
       const tanpaTipe = periksa(`<form action={simpan}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim><button>Lagi</button></form>`);
       const baik = periksa(`<form action={simpan}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim><button type="button">Batal</button></form>`);
-      c.expect(ditanam.salah.length === 1 && tanpaTipe.salah.length === 1 && baik.salah.length === 0,
-        "the control: a planted plain button, or a second untyped button, is not caught, or a cancel button is");
+      const studioTanpa = periksa(`<FormStudio aksi={simpan} awalan="x" locale={locale}><TeksStudio nama="a" label="A" /></FormStudio>`);
+      const studioBaik = periksa(`<FormStudio aksi={simpan} awalan="x" locale={locale}><TombolKirim sibuk={s("tombol.menyimpan")}>Simpan</TombolKirim></FormStudio>`);
+      c.expect(ditanam.salah.length === 1 && tanpaTipe.salah.length === 1 && baik.salah.length === 0 && studioTanpa.salah.length === 1 && studioBaik.salah.length === 0,
+        "the control: a planted plain button, or a second untyped button, or a Studio form without its button, is not caught, or a cancel button is");
 
       /**
        * 2. THE BUTTON ITSELF: it reads its own form's status, is disabled and
@@ -12546,7 +12552,7 @@ export const experienceTests: SelfTest[] = [
        */
       for (const f of [["src", "app", "studio", "kanonik", "page.tsx"]]) {
         const src = baca(...f);
-        c.expect(/<span>\{s\("studio\.sekolah"\)\}<\/span>\s*<select className=\{field\} name="institution"/.test(src) && !/config\.section\.roles/.test(src),
+        c.expect(/<PilihStudio nama="institution" label=\{s\("studio\.sekolah"\)\}/.test(src) && !/config\.section\.roles/.test(src),
           `${f.slice(2).join("/")}: the school picker is not labelled «Sekolah»`);
       }
       c.expect(!/name="institution"/.test(baca("src", "app", "studio", "definisi", "page.tsx")),
@@ -12604,7 +12610,8 @@ export const experienceTests: SelfTest[] = [
        *    and each form names the class it moves.
        */
       c.expect(/<h2 className="pin-studio-h3">\{s\("studio\.paket\.pindah\.judul"\)\}<\/h2>/.test(paket)
-        && /<span>\{s\("studio\.paket\.pindah\.tujuan"\)\}<\/span>/.test(paket)
+        // RESTATED FOR S1: the picker is a PilihStudio field whose label is the same word
+        && /<PilihStudio nama="release" label=\{s\("studio\.paket\.pindah\.tujuan"\)\}/.test(paket)
         && /\{s\("studio\.paket\.pindah\.tombol"\)\}<\/TombolKirim>/.test(paket)
         && /\{namaKelas\.get\(a\.node_id as string\) \?\? "—"\}/.test(paket) && !/studio\.paket\.tugaskan/.test(paket),
         "the move form is not headed, labelled and buttoned as a move, or does not name the class it moves");

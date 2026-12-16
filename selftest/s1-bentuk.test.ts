@@ -31,7 +31,7 @@ export function blokForm(sumber: Record<string, string>): Blok[] {
     for (const m of src.matchAll(/<FormStudio\s+aksi=\{(\w+)\}[\s\S]*?<\/FormStudio>/g)) {
       const b = m[0];
       const tersembunyi = [...b.matchAll(/<input[^>]*type="hidden"[^>]*name="([^"]+)"/g), ...b.matchAll(/<input[^>]*name="([^"]+)"[^>]*type="hidden"/g)].map((x) => x[1]!);
-      const tampak = [...b.matchAll(/<(?:TeksStudio|PilihStudio|RadioStudio)\s+nama="([^"]+)"/g)].map((x) => x[1]!);
+      const tampak = [...b.matchAll(/<(?:TeksStudio|PilihStudio|RadioStudio|CentangStudio)\s+nama="([^"]+)"/g)].map((x) => x[1]!);
       out.push({ berkas, aksi: m[1]!, tampak, tersembunyi });
     }
   }
@@ -96,6 +96,13 @@ export function periksaPraPeriksa(actions: string, lib: string): string[] {
   sebelumRpc("recordIntegrityReviewAction", /if \(!\(KEPUTUSAN_INTEGRITAS as readonly string\[\]\)\.includes\(str\(fd, "keputusan"\)\)\) return tolakBentuk\(prev, fd, NAMA_TINJAUAN_INTEGRITAS, "ACTION_INPUT_INVALID", "keputusan"\);/, "record_integrity_review");
   sebelumRpc("recordQuestionHealthReviewAction", /if \(!\(KEPUTUSAN_KESEHATAN as readonly string\[\]\)\.includes\(str\(fd, "keputusan"\)\)\) return tolakBentuk\(prev, fd, NAMA_TINJAUAN_KESEHATAN, "ACTION_INPUT_INVALID", "keputusan"\);/, "record_question_health_review");
   sebelumRpc("tutupLaporanKunciAksi", /if \(!\(TUTUP as readonly string\[\]\)\.includes\(sebab\)\) return tolakBentuk\(prev, fd, NAMA_TUTUP, "ACTION_INPUT_INVALID", "sebab"\);/, "kunci_laporan_tolak");
+  sebelumRpc("saveDefinitionAction", /if \(!existing && !course\) return tolakBentuk\(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "course"\);/, "save_assessment_definition");
+  sebelumRpc("saveDefinitionAction", /if \(!existing && str\(fd, "judul"\) === ""\) return tolakBentuk\(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "judul"\);/, "save_assessment_definition");
+  sebelumRpc("saveDefinitionAction", /if \(!existing && num\(fd, "jumlah"\) === null\) return tolakBentuk\(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "jumlah"\);/, "save_assessment_definition");
+  // the two refusals whose own code names one field, drawn by that field, and only for the form that has the field (a row has no safety field)
+  const def = badan("saveDefinitionAction");
+  if (!/kode === "DEFINITION_MIX_TOTAL" && \(!existing \|\| num\(fd, "jumlah"\) !== null\)\) return tolakBentuk\(prev, fd, NAMA_DEFINISI, kode, "jumlah"\)/.test(def)) salah.push("saveDefinitionAction: the mix refusal is not drawn by its number-of-questions field");
+  if (!/kode === "DEFINITION_SAFETY_OVER" && !existing\) return tolakBentuk\(prev, fd, NAMA_DEFINISI, kode, "keselamatan"\)/.test(def)) salah.push("saveDefinitionAction: the safety refusal is not drawn by its field (for the new-rule form only)");
   sebelumRpc("tolakKoreksiAksi", /if \(panjang < 10 \|\| panjang > 300\) return tolakBentuk\(prev, fd, NAMA_TOLAK_KOREKSI, "CORRECTION_REASON_REQUIRED", "alasan"\);/, "tolak_koreksi_kunci");
   if (!/"ACTION_INPUT_INVALID:alasan": "studio\.terbitan\.kode\.release_move_reason_required"/.test(lib)) salah.push("a blank reason on a move is not drawn with Daisy's sentence");
   return salah;
@@ -123,6 +130,8 @@ export const s1BentukTests: SelfTest[] = [
         ["the reason pre-check removed", '  if (alasan === "") return tolakBentuk(prev, fd, NAMA_PINDAH, "ACTION_INPUT_INVALID", "alasan");\n', ""],
         ["the reason named by the wrong field", 'return tolakBentuk(prev, fd, NAMA_PINDAH, "ACTION_INPUT_INVALID", "alasan");', 'return tolakBentuk(prev, fd, NAMA_PINDAH, "ACTION_INPUT_INVALID", "release");'],
         ["the dismissal pre-check removed", '  if (!(TUTUP as readonly string[]).includes(sebab)) return tolakBentuk(prev, fd, NAMA_TUTUP, "ACTION_INPUT_INVALID", "sebab");\n', ""],
+        ["the new rule's blank title reaches the database", '  if (!existing && str(fd, "judul") === "") return tolakBentuk(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "judul");\n', ""],
+        ["the safety refusal drawn on a row that has no such field", 'kode === "DEFINITION_SAFETY_OVER" && !existing', 'kode === "DEFINITION_SAFETY_OVER"'],
         ["the withdrawal pre-check moved after the database", '  if (str(fd, "alasan") === "") return tolakBentuk(prev, fd, NAMA_TARIK_IZIN, "ACTION_INPUT_INVALID", "alasan");\n', ""],
         ["the rpc no longer called", 'supabase.rpc("grant_release_distribution"', 'supabase.rpc("grant_release_distributionx"'],
         ["the key-decline range loosened", "if (panjang < 10 || panjang > 300)", "if (panjang < 1 || panjang > 3000)"],
@@ -149,6 +158,7 @@ export const s1BentukTests: SelfTest[] = [
       const tanam: Array<[string, string, string]> = [
         ["a hidden id added to an allow-list", 'const NAMA_PINDAH = ["release", "alasan"] as const;', 'const NAMA_PINDAH = ["release", "alasan", "assignment"] as const;'],
         ["a secret name added", 'const NAMA_TARIK_IZIN = ["distribusi", "alasan"] as const;', 'const NAMA_TARIK_IZIN = ["distribusi", "alasan", "token"] as const;'],
+        ["a hidden mark added to the rule allow-list", '"komposisi_SULIT", "acak", "jeda", "luring",\n] as const;', '"komposisi_SULIT", "acak", "jeda", "luring", "jeda_ada",\n] as const;'],
         ["a visible field left out", 'const NAMA_BERI_IZIN = ["release", "institution", "alasan"] as const;', 'const NAMA_BERI_IZIN = ["release", "alasan"] as const;'],
         ["the form data logged", "  const distribution = uuidOrNull(str(fd, \"distribusi\"));\n  if (!distribution) return tolakBentuk(prev, fd, NAMA_TARIK_IZIN", "  console.log(fd);\n  const distribution = uuidOrNull(str(fd, \"distribusi\"));\n  if (!distribution) return tolakBentuk(prev, fd, NAMA_TARIK_IZIN"],
       ];

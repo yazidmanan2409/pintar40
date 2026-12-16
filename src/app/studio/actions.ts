@@ -563,14 +563,24 @@ export async function konfirmasiPaketAksi(_prev: HasilPaket | null, fd: FormData
 
 // ------------------------------------------------------------------ panels
 
-export async function saveDefinitionAction(fd: FormData): Promise<void> {
+/** the typed fields a refused assessment-rule form gives back: the new-rule form's, which holds the row's two (S1 allow-list) */
+const NAMA_DEFINISI = [
+  "course", "judul", "mode", "bank", "jumlah", "keselamatan", "ragu", "tenggang_menit", "percobaan",
+  "komposisi_MUDAH", "komposisi_SEDANG", "komposisi_SULIT", "acak", "jeda", "luring",
+] as const;
+
+export async function saveDefinitionAction(prev: HasilBentuk, fd: FormData): Promise<HasilBentuk> {
   const supabase = await supabaseServer();
   const existing = uuidOrNull(str(fd, "definisi"));
   const payload: Record<string, unknown> = {};
   const put = (k: string, v: unknown) => { if (v !== null && v !== "" && v !== undefined) payload[k] = v; };
   // CR-84 (4): the school is the chapter's own, never a second choice that could disagree with it (INV-13)
   const course = uuidOrNull(str(fd, "course"));
-  if (!existing && !course) back("/studio/definisi", "definisi", KURANG);
+  // S1: a new rule's three required fields, named by their field from the typed input alone before the database is asked (a blank
+  // one reached it unnamed); a row's edit leaves a blank field as it is (the rpc keeps its own checks, below)
+  if (!existing && !course) return tolakBentuk(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "course");
+  if (!existing && str(fd, "judul") === "") return tolakBentuk(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "judul");
+  if (!existing && num(fd, "jumlah") === null) return tolakBentuk(prev, fd, NAMA_DEFINISI, "ACTION_INPUT_INVALID", "jumlah");
   if (existing && !course) await wajibDalamKonteks({ sekolah: await sekolahDari("definisi", existing) }, "definisi");
   if (course) {
     const { data: bab } = await supabase.from("courses").select("institution_id").eq("id", course).maybeSingle();
@@ -606,6 +616,13 @@ export async function saveDefinitionAction(fd: FormData): Promise<void> {
     p_definition: existing, p_payload: payload,
   });
   const row = Array.isArray(data) ? data[0] : data;
+  // S1: the two refusals whose code names one field are drawn by that field (the mix and the number of questions, the safety
+  // minimum); a row's form has no safety field, so that one stays the row's line below. Anything else is as it was.
+  if (error) {
+    const kode = kodeGalatKonten(error);
+    if (kode === "DEFINITION_MIX_TOTAL" && (!existing || num(fd, "jumlah") !== null)) return tolakBentuk(prev, fd, NAMA_DEFINISI, kode, "jumlah");
+    if (kode === "DEFINITION_SAFETY_OVER" && !existing) return tolakBentuk(prev, fd, NAMA_DEFINISI, kode, "keselamatan");
+  }
   // L4 (CR-88, CR-84 (3)): a row's edit returns to its own page; a refused edit also reopens that row, so the form whose
   // typed values SimpanIsian gives back is there. A saved edit opens no row (a new version leaves the old one listed).
   // A new rule returns to the first page.

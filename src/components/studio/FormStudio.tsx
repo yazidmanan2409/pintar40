@@ -67,17 +67,18 @@ function Garis({ nama }: { nama: string }) {
 }
 
 /** a text field (one line or several) with its label, hint and refusal line; the value typed is given back */
-export function TeksStudio({ nama, label, kelasLabel, kelas, textarea, rows, maxLength, minLength, required, hint, awal, type }: {
+export function TeksStudio({ nama, label, kelasLabel, kelas, textarea, rows, maxLength, minLength, required, hint, awal, type, inputMode, min, step, opsional }: {
   nama: string; label: ReactNode; kelasLabel?: string; kelas?: string; textarea?: boolean; rows?: number; maxLength?: number; minLength?: number;
-  required?: boolean; hint?: { id: string; teks: ReactNode }; awal?: string; type?: "text" | "number"
+  required?: boolean; hint?: { id: string; teks: ReactNode }; awal?: string; type?: "text" | "number";
+  inputMode?: "numeric" | "decimal"; min?: number; step?: number; opsional?: string
 }) {
   const { b, awalan } = useStudio();
   const sifat = b.sifat(nama, ...(hint ? [hint.id] : []));
-  const umum = { id: idBidang(awalan, nama), name: nama, className: kelas, maxLength, minLength, required, defaultValue: b.nilai(nama, awal ?? ""), ...sifat };
+  const umum = { id: idBidang(awalan, nama), name: nama, className: kelas, maxLength, minLength, required, defaultValue: b.nilai(nama, awal ?? ""), inputMode, min, step, ...sifat };
   return (
     <>
       <label className={kelasLabel}>
-        <span>{label}</span>
+        <span>{label}{opsional ? <span className="pin-opsional"> {opsional}</span> : null}</span>
         {textarea ? <textarea key={`${nama}${b.nomor}`} rows={rows ?? 3} {...umum} /> : <input key={`${nama}${b.nomor}`} type={type ?? "text"} {...umum} />}
       </label>
       {hint ? <p id={hint.id} className="pin-hint">{hint.teks}</p> : null}
@@ -108,23 +109,39 @@ export function PilihStudio({ nama, label, kelasLabel, kelas, pilihan, required,
 }
 
 /** a closed choice drawn as a group of radio buttons under one legend; the choice made is given back and a refusal is drawn under the group */
-export function RadioStudio({ nama, legenda, pilihan, kelasPilihan, required }: {
-  nama: string; legenda: ReactNode; pilihan: Array<{ nilai: string; teks: string }>; kelasPilihan?: string; required?: boolean
+export function RadioStudio({ nama, legenda, pilihan, kelasPilihan, kelas, required, awal }: {
+  nama: string; legenda: ReactNode; pilihan: Array<{ nilai: string; teks: ReactNode }>; kelasPilihan?: string; kelas?: string; required?: boolean; awal?: string
 }) {
   const { b } = useStudio();
   const sifat = b.sifat(nama);
-  const dipilih = b.nilai(nama, "");
+  const dipilih = b.nilai(nama, awal ?? "");
   return (
     <>
-      <fieldset key={`${nama}${b.nomor}`} {...sifat}>
+      <fieldset key={`${nama}${b.nomor}`} className={kelas} {...sifat}>
         <legend>{legenda}</legend>
         {pilihan.map((p) => (
           <label key={p.nilai} className={kelasPilihan}>
-            <input type="radio" name={nama} value={p.nilai} required={required} defaultChecked={dipilih === p.nilai} /> {p.teks}
+            <input type="radio" name={nama} value={p.nilai} required={required} defaultChecked={dipilih === p.nilai} /> <span>{p.teks}</span>
           </label>
         ))}
       </fieldset>
       <Garis nama={nama} />
     </>
+  );
+}
+
+/** a tick box with its words and its small help; a refused form gives back whether it was ticked ("on") or not (""), the first state is `awal` */
+export function CentangStudio({ nama, label, bantuan, kelasPilihan, awal }: {
+  nama: string; label: ReactNode; bantuan?: ReactNode; kelasPilihan?: string; awal?: boolean
+}) {
+  const { b } = useStudio();
+  const sifat = b.sifat(nama);
+  const nilai = b.nilai(nama, awal ? "on" : "");
+  return (
+    <label className={kelasPilihan}>
+      <input key={`${nama}${b.nomor}`} type="checkbox" name={nama} defaultChecked={nilai === "on"} {...sifat} />
+      <span>{label}</span>
+      {bantuan ? <small>{bantuan}</small> : null}
+    </label>
   );
 }
