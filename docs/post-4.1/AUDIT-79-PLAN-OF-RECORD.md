@@ -4917,3 +4917,6 @@ The owner created the restricted repository under his account: private, no exter
 
 ### 17 Dec 21:32Z · KB-A initial transfer complete (owner)
 The owner transferred the first restricted records into KB-A himself: 5 record groups, 12 source files (7 whole, 5 extracts) and an index; whole files matched their source fingerprints; all 13 read back. No public record, permission or setting changed. Next: the owner's manual backup; Sharon's independent fingerprint verification (by blob ids supplied by the owner, since KB-A is owner-only); only then are the public versions trimmed.
+
+### 17 Dec 21:46Z · Second key custodian: candidate identified (owner)
+The owner has a candidate for the second recovery key and will confirm after speaking to them. The name is recorded privately by the owner, not here. Sharon prepares the possession-and-decryption proof steps once the custodian has agreed.
