@@ -32,7 +32,7 @@ Codes every form can also return and none of which names a field: `ACTION_NOT_AL
 
 - **Wordable now** (a code names its field and its line exists or is one sentence): row 7 alasan; row 13 alasan; row 18 isi; row 21 alasan ×2; row 23 (all exist); row 25 baru/alasan; row 28 tujuan.
 - **Wait for the plan's rule** (a code covers several fields, or none does): rows 1/4 (catatan has no code), 2/3 (the four bound sentences share one code), 5/8 (a blank `alasan` has no named code), 11, 14/15 (`institution` vs `revisi`), 19.
-- **Needs a measure first** (answers I do not have from the sources): what the database returns for a blank `alasan` on a release move (rows 5/8) and for a blank or over-long finding note (row 19).
+- **Measured by reading since (see the last section):** the blank reason on a release move (a table check, `ACTION_INPUT_INVALID`); the reason ranges. **Still not measured:** a blank or over-long finding note (row 19).
 
 ## Measured by reading, 16 Dec 04:55Z (Daisy's two questions)
 - **«Tarik izin» (kanonik, `withdraw_release_distribution`):** the reason must be non-empty after `btrim`, **no length range** (`20260915110000`, line 8). Its refusal is `ACTION_INPUT_INVALID` via «a withdrawal records why»: the sentence that fits is the one without a limit; **«10 sampai 300 karakter» would claim a bound the database does not enforce.**
