@@ -40,3 +40,6 @@ No new key is owed until the plan names the field for each code. What exists and
 
 ## 7 · Open, recorded for later (Bob, 16 Dec 09:25Z): carry item 19
 **Real-failure path: the line promises a code that is not shown.** On a real database failure of the report close, `galat.action_failed` («…sampaikan kode rujukan berikut…») is drawn with no reference code. Pre-existing, not introduced by S1, not in S1 (head frozen at bff1dcf4). Its own small unit, to pair with the logging inventory unit: either the close carries a reference like the key-correction actions do (no string change), or the line is drawn without the promise. Words unchanged until then.
+
+## 8 · Found on the walk (Z-UX, 16 Dec, bff1dcf4): EN «1 results change»
+`studio.kunci.dampak.bila` (drawn on the kunci page and in the request panel) reads «If the key is corrected: 1 results change · …» at a count of one. I had left the key as is («checked on the screen»); the screen shows the fault. ID is fine at any count and stays byte for byte. New EN, agreement-free at every count: «If the key is corrected: results that change: {a} · target decisions that change: {b} · certificates their schools will review: {c} · new certificates that can be issued: {d}.» The harapan is 11 keys with it.

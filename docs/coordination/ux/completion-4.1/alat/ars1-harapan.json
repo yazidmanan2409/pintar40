@@ -40,6 +40,10 @@
   "studio.kunci.dampak.kosong": [
    "Tidak ada pengerjaan selesai yang memakai soal ini. Perbaikan berlaku untuk pengerjaan berikutnya.",
    "No finished sitting used this question. The correction applies to the next sittings."
+  ],
+  "studio.kunci.dampak.bila": [
+   "Bila kunci diperbaiki: {a} hasil berubah · {b} keputusan target berubah · {c} sertifikat akan ditinjau sekolahnya · {d} sertifikat baru dapat diterbitkan.",
+   "If the key is corrected: results that change: {a} · target decisions that change: {b} · certificates their schools will review: {c} · new certificates that can be issued: {d}."
   ]
  }
 }
