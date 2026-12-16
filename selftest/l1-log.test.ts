@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /**
  * AR-79 · L1 · NO LOG CARRIES THE DATABASE'S OR AUTH'S OWN MESSAGE (the owner's order after S1; Sharon's 15 Dec spec).
  *
