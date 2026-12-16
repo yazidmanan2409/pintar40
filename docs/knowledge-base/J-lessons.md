@@ -18,7 +18,7 @@
 3. **"Callers" includes the workflows, `scripts/`, the journey walks under `audit/` and the proxy,** not just `src/` (AR-B).
 4. **Freeze, then verify once.** A walk or a run on a moving head is wasted (AR-A).
 5. **Red first.** A test that has never been seen failing proves nothing. Show the red, then the fix.
-6. **"Flake" is not a cause.** A job is re-run at most once, and only when it died before any test ran (CI-W54322, the Docker port fault).
+6. **"Flake" is not a cause.** A job is re-run at most once, and only when it died before any test ran (CI-W54322, the Docker port fault). **Check the known faults ([F · Development](F-dev-verification.md) §3) before classifying an infrastructure failure;** a truncated log line hid a known occurrence on 16 Dec.
 7. **An acceptance-cycle target never suppresses or reclassifies a finding** (owner, 1 Dec).
 8. **A recurring fixture failure stays visible as a test-reliability issue,** never an accepted exception (owner, 1 Dec; T-F22-K06).
 9. **Keep the three outcomes distinct:** «Belum lulus», «Belum dapat ditentukan» and «Tidak dapat dihitung» (Daisy).

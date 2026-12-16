@@ -19,7 +19,7 @@
 
 ## 2 · What is happening now (14 Dec 2026)
 
-- **Audit 79 Part I, the AR batches:** AR-A to AR-E are closed. **What remains of 4.1 is AR-F, AR-G and AR-H as restructured: 12 units, approved by the owner on 14 Dec (decisions 1 to 8; 9 to 11 deferred), merged strictly in order:** P1 (merged) → W1 (merged) → F1 (merged) → H1 (merged) → K1 → M1 → S1 → S2a → S2b → S3a → S3b → S4. No unit opens before Sharon's review of it.
+- **Audit 79 Part I, the AR batches:** AR-A to AR-E are closed. **What remains of 4.1 is AR-F, AR-G and AR-H as restructured: 12 units, approved by the owner on 14 Dec (decisions 1 to 8; 9 to 11 deferred), merged strictly in order:** P1 (merged) → W1 (merged) → F1 (merged) → H1 (merged) → K1 (merged) → M1 (merged) → S1 → S2a → S2b → S3a → S3b → S4. No unit opens before Sharon's review of it.
   - Plan: `docs/post-4.1/AUDIT-79-AR79-PLAN.md`.
   - Running log: `docs/post-4.1/AUDIT-79-PLAN-OF-RECORD.md`.
   - Findings: `docs/post-4.1/AUDIT-79-LEDGER.md`.
