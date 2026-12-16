@@ -4592,3 +4592,8 @@ State verified before acting: PR #86 head 829668c9, up to date with main f0831aa
 - Basis: Z-UX run 2 (aff01c20), ID and EN at 1280/390/320, 42/42 green each, remote head the same at start and end. Run 1 superseded. Both wrong gives one line on the first field, accepted. Disclosures carried: accessibility tree, not a live screen reader; layout shift judged by focus and scroll.
 - M1 journeys 49708663626 verified: head 4c65424c, RELEASE_SHA x14 and x24, TALLY PASS 86.
 - Remaining for M1: ci attempt 2 green (selftest limit 04:14:35Z), Sharon FINAL.
+
+### 16 Dec 04:00Z: Sharon on main ci 710b5148
+- K1 NOT closed: no main run that holds K1 has concluded success. Cut at 30.2 min with test bodies running; no test result failed.
+- She asks one re-run of the failed job on 49705703980. That falls outside our re-run rule (no test body ran), so it goes to the owner with the limit question.
+- Her durations add 5a18d49b (main) 29.9 min, passed: headroom is gone. Permanent fix is its own unit under .github/workflows (raise the limit, or split the manifest across two jobs with the same coverage), owner approval, her review; never inside a unit PR.
