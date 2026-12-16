@@ -28,7 +28,7 @@ These are the decisions that need the owner's authority. **Each recommendation i
 
 | # | Decision | Recommendation |
 |---|---|---|
-| 1 | Who is the owner's named delegate when the owner is unavailable (for access requests and the first hour of an incident)? | Name one delegate in the engineering-lead role, with authority limited to containment and read-only inspection, never production changes. |
+| 1 | Who is the owner's named delegate when the owner is unavailable (for access requests and the first hour of an incident)? | Name one delegate, **a named person** (not a role an AI session could hold: successors must not depend on any AI session), with authority limited to containment and read-only inspection, never production changes. Coordinator's change, 16 Dec. |
 | 2 | Who may call an emergency stop, and who must be told? | The platform administrator may act alone for a confirmed security or integrity event; the owner is told at once. Planned maintenance still follows the owner's authorisation of the underlying change. |
 | 3 | How much notice for planned maintenance? | At least 24 hours, no certifying sitting scheduled across the window, by a notice on the platform. Emergencies excepted. |
 | 4 | Who watches for alerts, and when? | Switch the production watch on at the start of the pilot with two named watchers and a business-hours response promise only; no round-the-clock promise without a process behind it. |

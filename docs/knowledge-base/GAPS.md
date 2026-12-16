@@ -22,17 +22,17 @@
 |---|---|---|---|---|
 | 1 | ~~**Live governance and plan records are not on main.**~~ Not an owner decision: the owner already decided it (KB-G, 1 Dec): main holds the latest authoritative record, and working records reach main through docs-only PRs at milestones. #56 was held outside the queue on 7 Dec and not brought back. Main's plan of record stops at 2 Dec; the branch copy runs to 16 Dec | A newcomer who reads main reads old rules until #56 merges | Bob (his lapse, by his own account) | At the break after S1 merges Bob refreshes #56 (main's copy where main is newer; current plan of record and working records added; Sharon's KB-E FINAL; own ci), then consolidates at every unit merge. Until then the README and HANDOVER pointer («live copy: branch, last-read date») stands; **a follow-up PR removes it after #56 merges** (Pete) |
 | 2 | **Operating procedures O-1 to O-4** (access, maintenance, alerting, incident response) are PROPOSALS, not adopted | No one is authorised to act on them | Owner | The eight policy decisions with a recommendation each are in [PROPOSALS-OPERATIONS](PROPOSALS-OPERATIONS.md) |
-| 3 | **The 8 Dec standing instruction** (lead's command; team may open PRs; only the lead merges; escalate only production, spending, material scope) is written in the plan of record, **not** in ACTIVE-GOVERNANCE | The incoming lead's authority rests on a log entry | Owner | Add it to ACTIVE-GOVERNANCE through a docs-only PR (guidance paths need Sharon's review) |
+| 3 | ~~**The 8 Dec standing instruction** is written in the plan of record, not in ACTIVE-GOVERNANCE.~~ Not an owner decision: it is the recording of an approved decision. | The incoming lead's authority rests on a log entry until recorded | Bob | Bob adds it in the #56 refresh (Sharon reviews guidance paths) |
 | 4 | **First authorised work after 4.1.** Records conflict: rationalisation first (owner, 7 Dec) versus Part II then rationalisation (ACTIVE-GOVERNANCE) | The incoming lead does not know what opens first | Owner | State which opens first; [CLOSURE-RECORD-4.1](CLOSURE-RECORD-4.1.md) §4 |
 | 5 | **Last verified production state** | Production is owner-gated; the KB does not assert it | Bob, owner | Fill [CLOSURE-RECORD-4.1](CLOSURE-RECORD-4.1.md) §2 from the register |
-| 6 | **Restricted repository (KB-A)** is approved, not created | Restricted detail has no home; public pages name its class only | Owner, Sharon | Create it; then add the pointer list (§4 below) |
+| 6 | **Restricted repository (KB-A)** approved 1 Dec, not created; creation needs the owner's hand on the account. KB-A requires that successors do not depend on any AI session | Restricted detail has no home; public pages name its class only | Owner | Create it; then add the pointer list (§4 below) |
 | 7 | Policy and legal items inside the proposals: notification duties on an incident, retention | Counsel's judgment, not documentation | Owner, counsel | Named in the proposals' decision table |
 
 ## 3 · Carried forward, with a named follow-up
 
 | Item | Follow-up (owner) |
 |---|---|
-| Cold-takeover exercise on the closing commit, including setup from zero by a reader with no context | Bob appoints reader and observer; [COLD-TAKEOVER](COLD-TAKEOVER.md); run record stays empty until then |
+| Cold-takeover exercise on the closing commit, including setup from zero by a reader with no context | Reader approved by the owner (own environment, synthetic data, no credentials, own scratch branch); starts after S1 merges, created by Bob; brief in [FRESH-READER-BRIEF](FRESH-READER-BRIEF.md); observer by Bob; [COLD-TAKEOVER](COLD-TAKEOVER.md); run record stays empty until then |
 | Rehearsed restore, timed (proposal 8) | Owner approval, then the coordinator and custodians |
 | Pages marked «TO VERIFY» (C, D, E, F, G refreshed 14 Dec; ARCHITECTURE-OVERVIEW still at 1 Dec counts) | Second Eye, Sharon, Bob; Bob batches them between units |
 | A current capability table by role (SCOPE-REGISTER stops at 9 Nov) | Second Eye, Bob |
