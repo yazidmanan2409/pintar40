@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-16 | **CI-T2-r1 @ 7a55462f FINAL** (PR #91): diagnostic and preventive for the stack's host ports, plus per-test times; five owner conditions met; ci 19/19 (selftest 22.8 min, 1838 passed); 4 nits; CI-W54322 stays open | CI-T2-r1-FINAL-7a55462f.md |
 | 2026-12-16 | **CI-T1-r1 @ a1f4c4c3 FINAL** (PR #90): one line, selftest limit 30 to 45; ci 19/19 (selftest 22.7 min); my five checks met | CI-T1-r1-FINAL-a1f4c4c3.md |
 | 2026-12-16 | S1-r1 step 0 @ 523b9250: five rulings (13 short-text forms, L-125, L-84, locale, whole suite); no authority change | S1-STEP0-REVIEW-523b9250.md |
 | 2026-12-16 | **M1-r1 @ 4c65424c FINAL** (PR #89): ci attempt 2 19/19 (attempt 1: CI-W54322 runner fault), journeys 86 PASS RELEASE_SHA 4c65424c, walk and words; no S8; closes on main ci success after CI-T1 | M1-r1-FINAL-4c65424c.md |
