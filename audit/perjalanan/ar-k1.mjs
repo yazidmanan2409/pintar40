@@ -37,24 +37,37 @@ for (const lebar of LEBAR) {
   const P = pemeriksa(j);
   const tunggu = async () => { await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(900); };
   const J = (k) => (typeof D[k] === "string" && D[k].startsWith("{") ? JSON.parse(D[k]) : D[k]);
+  let kartuKunci = "", kartuHarap = "";
+  // the tour card as a first sign-in sees it (SD learners read the SD tour): recorded before it is skipped
+  const bacaTur = async (kunci, harap) => {
+    const kartuTur = j.page.locator(".pin-tur-kartu").first();
+    if (!(await kartuTur.isVisible().catch(() => false))) { P.nyatakan(`K1-${kunci.replace(/\./g, "_")}-tur`, `${kunci} (${harap}) · tour`, true, { persona: kunci, diharap: harap, jalur: "(tour)", tur_ada: false, kamu: 0, anda: 0, bentuk_kamu: [], campur: false, panjang: 0, sertifikat: false }); return; }
+    const teks = RAPI(await kartuTur.innerText().catch(() => "")); const kamu = teks.match(KAMU) ?? []; const anda = teks.match(ANDA) ?? [];
+    let ok = true; if (SESUDAH) ok = !(kamu.length > 0 && anda.length > 0) && (harap === "kamu" ? anda.length === 0 : kamu.length === 0);
+    P.nyatakan(`K1-${kunci.replace(/\./g, "_")}-tur`, `${kunci} (${harap}) · tour`, ok, { persona: kunci, diharap: harap, jalur: "(tour)", tur_ada: true, kamu: kamu.length, anda: anda.length, bentuk_kamu: [...new Set(kamu.map((x) => x.toLowerCase()))].slice(0, 8), campur: kamu.length > 0 && anda.length > 0, panjang: teks.length, sertifikat: false, teks: teks.slice(0, 300) });
+  };
   const masukKartu = async (kartu, pin) => {
     await keluar(j).catch(() => {});
     await j.page.goto(`${APP}/masuk`).catch(() => {}); await tunggu(); await pilihBahasa(j);
     if (!(await j.page.locator("#kartu").isVisible().catch(() => false))) { await j.page.getByRole("button", { name: /kartu kelas|class card/i }).first().click(); await j.page.locator("#kartu").waitFor({ timeout: 15000 }); }
-    await j.page.locator("#kartu").fill(kartu); await j.page.locator("#pin").fill(pin); await j.page.keyboard.press("Enter"); await tunggu(); await lewatiTur(j);
+    await j.page.locator("#kartu").fill(kartu); await j.page.locator("#pin").fill(pin); await j.page.keyboard.press("Enter"); await tunggu(); await bacaTur(kartuKunci, kartuHarap); await lewatiTur(j);
   };
   const baca = async () => { const m = await j.page.locator("main").first().innerText().catch(() => ""); return RAPI(m); };
   for (const [kunci, harap, kartu] of PERSONA) {
     const info = J(kunci);
     await keluar(j).catch(() => {});
+    kartuKunci = kunci; kartuHarap = harap;
     if (kartu) await masukKartu(String(info.kartu), String(info.pin));
-    else { await j.page.goto(`${APP}/masuk`).catch(() => {}); await tunggu(); await pilihBahasa(j); await masukEmail(j, info); await lewatiTur(j); }
+    else { await j.page.goto(`${APP}/masuk`).catch(() => {}); await tunggu(); await pilihBahasa(j); await masukEmail(j, info); await tunggu(); await bacaTur(kunci, harap); await lewatiTur(j); }
     await j.page.goto(`${APP}/`).catch(() => {}); await tunggu();
     const pair = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); if (await pair.count()) { await pair.first().click(); await tunggu(); await j.page.waitForTimeout(1000); }
     let halaman = ["/belajar", "/belajar/hasil", "/belajar/sertifikat", "/akun"];
     await j.page.goto(`${APP}/belajar`).catch(() => {}); await tunggu();
-    const tautan = await j.page.evaluate(() => [...new Set([...document.querySelectorAll("main a[href^='/belajar/']")].map((a) => a.getAttribute("href")))].filter((h) => !/^\/belajar\/(hasil|sertifikat)$/.test(h)).slice(0, 6));
-    halaman = [...halaman, ...tautan];
+    const ambilTautan = () => j.page.evaluate(() => [...new Set([...document.querySelectorAll("main a[href^='/belajar/']")].map((a) => a.getAttribute("href").split("#")[0]))].filter((h) => !/^\/belajar\/(hasil|sertifikat)$/.test(h) && !/\/(pemetaan|penguasaan)(\/|$|\?)|\/asesmen\//.test(h)));
+    const tautan = (await ambilTautan()).slice(0, 6); const dalam = [];
+    // depth 2: the pages those pages link to (a chapter's map, a lesson, its result, the feedback page); the sittings themselves (Pemetaan, Penguasaan, asesmen) are not opened: opening one starts a sitting
+    for (const h of tautan) { await j.page.goto(`${APP}${h}`).catch(() => {}); await tunggu(); for (const x of (await ambilTautan()).slice(0, 8)) if (!tautan.includes(x) && !dalam.includes(x)) dalam.push(x); }
+    halaman = [...halaman, ...tautan, ...dalam.slice(0, 10)];
     for (const hal of halaman) {
       const kode = `K1-${kunci.replace(/\./g, "_")}-${hal.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "").slice(0, 36)}`;
       await j.langkah(kode, `${kunci}: ${hal}`, async ({ foto, data }) => {
