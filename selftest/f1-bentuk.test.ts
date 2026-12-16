@@ -149,7 +149,7 @@ const PLANT_AMAN: Array<{ nama: string; berkas: string; dari: string; jadi: stri
   { nama: "the names given back are not readable", berkas: "src/app/mengajar/pengerjaan-aksi.ts", dari: "tolakBentuk(prev, fd, NAMA_JADWAL, \"WINDOW_INVALID\"", jadi: "tolakBentuk(prev, fd, semuaNama(fd), \"WINDOW_INVALID\"" },
   { nama: "the typed values are logged", berkas: "src/lib/bentuk.ts", dari: "return { kode, bidang, nilai,", jadi: "console.log(nilai); return { kode, bidang, nilai," },
   { nama: "the typed values are put in an address", berkas: "src/components/bentuk/useBentuk.ts", dari: "const nomor = hasil?.nomor ?? 0;", jadi: "const nomor = hasil?.nomor ?? 0; if (hasil) history.replaceState(null, '', '?' + new URLSearchParams(hasil.nilai));" },
-  { nama: "the action logs what was typed", berkas: "src/app/mengajar/pengerjaan-aksi.ts", dari: 'console.error("[jadwal] ubah_jadwal_penugasan failed", error?.code, error?.message);', jadi: 'console.error("[jadwal]", fd.get("alasan"));' },
+  { nama: "the action logs what was typed", berkas: "src/app/mengajar/pengerjaan-aksi.ts", dari: 'catatGalat("jadwal", null, "ubah_jadwal_penugasan", error);', jadi: 'console.error("[jadwal]", fd.get("alasan"));' },
   { nama: "the sign-in form uses the foundation", berkas: "src/components/masuk/LayarMasuk.tsx", dari: '"use client";', jadi: '"use client";\nimport { useBentuk } from "@/components/bentuk/useBentuk";' },
 ];
 const GOLDEN = "selftest/f1-bentuk.golden.json";

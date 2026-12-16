@@ -126,7 +126,7 @@ function refused(fn: string, error: { code?: string | null; message?: string | n
 
 function gagalBuat(created: { code?: string | null; status?: number; message?: string | null }) {
   const ref = rujukan();
-  catatGalat("aktivasi", ref, "auth.admin.createUser", { code: created.code ?? String(created.status ?? ""), message: created.message });
+  catatGalat("aktivasi", ref, "auth.admin.createUser", { ...created, code: created.code ?? String(created.status ?? "") });
   // S-15: an address already registered is said apart from an outage or a limit (galatBuat)
   return jawab({ status: 409, body: { ok: false, error: galatBuat(created), ref } });
 }
