@@ -4923,3 +4923,6 @@ The owner has a candidate for the second recovery key and will confirm after spe
 
 ### 17 Dec 21:56Z · KB-A copies verified by the owner; Sharon to confirm (owner)
 The owner created his local mirror of KB-A at its current commit; all seven whole files match Sharon's expected fingerprints, and the five extracts, rebuilt from the pinned sources, match the committed copies. Sharon confirms independently before trimming the public versions. KB-A stays owner-only.
+
+### 17 Dec 21:58Z · CI-T3 MERGED (Bob)
+Sharon FINAL «CI-T3-r1 @ 05abe971» (supply chain MET; ci 49903963212 success 19/19 with the sink pulled from ghcr.io; journeys 49903974722 success). Fresh check: head 05abe971, main 1dbd4144, clean. PR #95 merged sha-pinned as 96367553. CI-W54322 stays open (the Supabase stack images still come from their own registry). L1: Second Eye merges main into ar79/l1-logs; then journeys on the new head and Sharon's FINAL.
