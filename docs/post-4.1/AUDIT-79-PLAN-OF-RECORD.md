@@ -4938,3 +4938,6 @@ Branch ar79/kb-a-trim at 9715d6b1 (from main 96367553): Sharon's consolidated cu
 
 ### 17 Dec 22:50Z · L1 evidence green; main ci after CI-T3 green (Bob)
 L1 head 897c1e57: ci 49916093024 success 19/19 attempt 1, «1857 passed, 0 failed, 0 skipped»; journeys 49917430680 success, RELEASE_SHA = that sha. Main push ci 49914432231 on 96367553 (CI-T3): success. Sharon's FINAL on L1 requested. Docs trim branch: Sharon confidentiality PASS «KB-TRIM-r1 @ 9715d6b1».
+
+### 17 Dec 23:03Z · L1 merged; trim PR opened (Bob)
+Sharon FINAL «L1-r1 @ 897c1e57» (record 78b225c6). Fresh check: head 897c1e57, main 96367553, mergeable clean, no workflow/CLAUDE.md/.claude files. Pinned merge of #94 → ef43813b. Main merged into ar79/kb-a-trim → 73bed196; the 14 trim files are blob-identical to 9715d6b1 (Sharon PASS stands). Docs-only PR #96 opened, body states public history keeps the old text. Next: main ci on ef43813b; #96 ci; S2a go to Second Eye.
