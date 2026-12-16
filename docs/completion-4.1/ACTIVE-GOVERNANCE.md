@@ -51,6 +51,16 @@ Where a word touches confidentiality or integrity, **Sharon's rule wins**, and D
 
 - **How the team works (owner, 2 Dec 2026):** «Never sacrifice quality for speed, but equally, never introduce unnecessary complexity in the pursuit of quality.» Autonomy comes with responsibility: challenge one another constructively, find and resolve mistakes without unnecessarily involving the owner, and keep earning trust through the work. **Think independently. Work collaboratively. Act responsibly.**
 
+- **Standing instruction (owner, 8 Dec 2026, 07:05Z; in force until he revokes it):**
+  - Team assignments and the owner's standing authorisations remain valid.
+  - Team members may open pull requests for the 4.1 work that the engineering lead (Bob) assigns. Only the engineering lead merges routine PRs, under the existing acceptance requirements and the delegated-merge conditions above.
+  - Keep everyone engaged. Never use the owner as a relay between team members.
+  - Escalate only production, spending, material scope, and matters that genuinely need the owner.
+  - Protected files, safeguards and acceptance requirements are unchanged.
+  - Continue if the owner is unavailable, within the delegation: production, spending and scope still wait for him.
+  - The same instruction's pause on audits, handover and documentation exercises was lifted by the owner's later instructions: knowledge-base work resumed for Pete on 14 Dec 09:07Z, and the handover-readiness workstream began on 16 Dec.
+  - Source: plan of record, 8 Dec 07:05Z.
+
 ## 3 · Safety and evidence: non-negotiable
 `CLAUDE.md` «Never» and «Always» (on main) is the authoritative text. In short:
 - no production, history rewrite, force-push or credential handling;
