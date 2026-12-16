@@ -15,7 +15,7 @@
 | Security verdict (FINAL) pinned to «unit-rN @ sha» | _to fill_ | Sharon's review record (`docs/coordination/reviews/sharon/`) | Sharon |
 | Words and screens verdict pinned to the same | _to fill_ | Daisy's record | Daisy |
 | Independent walk | _to fill_ | the walk record | Z-UX |
-| The full local preflight's last line on the closing tree | _to fill_ | the preflight run directory | Second Eye |
+| The full-suite evidence on the closing tree (the preflight's last line, or the complete PR CI, per ACTIVE-GOVERNANCE §4 as amended 16 Dec) | _to fill_ | the preflight run directory | Second Eye |
 | Staging S8 verdict (read-only AFTER matched BEFORE) | _to fill_ | Sharon's S8 record | Sharon |
 
 **Entry conditions:** every row above is pinned to a unit revision and a sha, as [B · Governance §2b](B-governance.md) requires.
