@@ -3,7 +3,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { t, type HleEvent, type Locale } from "@/lib/hle";
 import { tanggal } from "@/lib/tanggal";
 import { zonaSekolahBanyak } from "@/lib/zona-sekolah";
-import { kalimatHasil, kunciKode, type QueryHasil } from "@/lib/galat-kontrak";
+import { kalimatHasil, type QueryHasil } from "@/lib/galat-kontrak";
 import { peranSaya } from "@/lib/tur-negara";
 import { KEMAMPUAN_STUDIO, tabStudio, type TabStudio } from "@/lib/studio-tab";
 import { konteksHalaman } from "@/lib/konteks-server";
