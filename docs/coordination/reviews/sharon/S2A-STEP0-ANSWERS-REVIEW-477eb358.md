@@ -1,6 +1,6 @@
 # S2a step 0 · review of Second Eye's answers (S2A-STEP0-ANSWERS.md @ 477eb358, on ar79/s2a-records; by reading main 1dbd4144)
 
-Given 20:51Z, 16 Dec 2026 (clock read). Read-only; I read src/app/konfigurasi/actions.ts lines 36-48 and 617-634.
+Given 20:49Z, 16 Dec 2026 (clock read). Read-only; I read src/app/konfigurasi/actions.ts lines 36-48 and 617-634.
 
 ## Answers to the three open questions
 - (i) FormTerbitUlang / FormCabut (/api/sertifikat/ganti): NOT S2a. An API route and the certificate journey, with typed reasons; its own unit with my field-by-field review before it builds (S3b, with the replacement read). S2a stays inside /konfigurasi.
