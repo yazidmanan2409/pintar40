@@ -135,7 +135,10 @@ export function kalimatDampak(d: Pick<DampakKoreksi, "sesi_selesai" | "sekolah" 
   | "sertifikat_ditinjau" | "sertifikat_baru_layak">, s: (k: HleEvent) => string, angka: (n: number) => string): string[] {
   if (d.sesi_selesai === 0) return [s("studio.kunci.dampak.kosong")];
   return [
-    isi(s("studio.kunci.dampak"), { n: angka(d.sesi_selesai), k: angka(d.sekolah) }),
+    // Daisy (ARS1): the singular is its own sentence, so the English never says «1 sittings»
+    d.sesi_selesai === 1
+      ? isi(s("studio.kunci.dampak.satu"), { k: angka(d.sekolah) })
+      : isi(s("studio.kunci.dampak"), { n: angka(d.sesi_selesai), k: angka(d.sekolah) }),
     isi(s("studio.kunci.dampak.bila"), {
       a: angka(d.hasil_berubah),
       b: angka(d.putusan_target_berubah),

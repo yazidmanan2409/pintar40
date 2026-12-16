@@ -256,12 +256,12 @@ export const c1wLayarTests: SelfTest[] = [
         ["studio.kunci.keliru", "Kunci jawaban keliru?", "staff"], ["studio.kunci.judul", "Perbaiki kunci jawaban", "staff"],
         ["studio.kunci.langkah", "Langkah {i} dari 3", "staff"], ["studio.kunci.sekarang", "kunci sekarang", "staff"],
         ["studio.kunci.l2", "Yang terdampak", "staff"], ["studio.kunci.l3", "Kirim untuk konfirmasi", "staff"],
-        ["studio.kunci.dampak", "Soal ini ada di {n} sesi yang sudah selesai, di {k} sekolah.", "staff"],
+        ["studio.kunci.dampak", "Soal ini ada di {n} pengerjaan yang sudah selesai. Jumlah sekolah: {k}.", "staff"],
         ["studio.kunci.dampak.bila", "Bila kunci diperbaiki: {a} hasil berubah · {b} keputusan target berubah · {c} sertifikat akan ditinjau sekolahnya · {d} sertifikat baru dapat diterbitkan.", "staff"],
         ["studio.kunci.dampak.kosong", "Tidak ada sesi selesai yang memakai soal ini. Perbaikan berlaku untuk pengerjaan berikutnya.", "staff"],
         ["studio.kunci.menunggu", "Menunggu konfirmasi orang kedua · diusulkan {waktu}", "staff"],
         ["studio.kunci.antrean", "Perbaikan kunci menunggu konfirmasi", "staff"], ["studio.kunci.konfirmasi", "Konfirmasi perbaikan", "staff"],
-        ["studio.kunci.konfirmasi.tanya", "Hasil {n} sesi dihitung ulang. Hasil asli tetap tersimpan.", "staff"], ["studio.kunci.tolak", "Tolak", "staff"],
+        ["studio.kunci.konfirmasi.tanya", "Hasil {n} pengerjaan dihitung ulang. Hasil asli tetap tersimpan.", "staff"], ["studio.kunci.tolak", "Tolak", "staff"],
         ["studio.kunci.orang_kedua", "Anda yang mengusulkan perbaikan ini. Orang kedua yang mengonfirmasinya.", "staff"],
         ["studio.kunci.selesai", "Selesai. {n} hasil dihitung ulang pada {waktu}. Hasil asli dan jawaban murid tetap tersimpan.", "staff"],
         ["mengajar.materi.dihentikan_penerbit", "Dihentikan penerbit · tidak dapat dimulai lagi; hasil tetap dihitung", "educator"],
@@ -315,7 +315,7 @@ export const c1wLayarTests: SelfTest[] = [
       const n0 = { sesi_selesai: 0, sekolah: 0, hasil_berubah: 0, putusan_target_berubah: 0, sertifikat_ditinjau: 0, sertifikat_baru_layak: 0 };
       c.expect(kalimatDampak(n0, sx, String).join(" ") === id("studio.kunci.dampak.kosong"), "nothing affected is not the «Tidak ada sesi selesai…» state");
       c.expect(kalimatDampak({ ...n0, sesi_selesai: 4, sekolah: 1, hasil_berubah: 3, putusan_target_berubah: 1, sertifikat_ditinjau: 0, sertifikat_baru_layak: 1 }, sx, String).join(" ")
-        === "Soal ini ada di 4 sesi yang sudah selesai, di 1 sekolah. Bila kunci diperbaiki: 3 hasil berubah · 1 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 1 sertifikat baru dapat diterbitkan.",
+        === "Soal ini ada di 4 pengerjaan yang sudah selesai. Jumlah sekolah: 1. Bila kunci diperbaiki: 3 hasil berubah · 1 keputusan target berubah · 0 sertifikat akan ditinjau sekolahnya · 1 sertifikat baru dapat diterbitkan.",
         "step 2's counts are not Daisy's two sentences");
       // §C1·N1: DITINJAU a third state, neutral (never the ✓ of «Berlaku»), the school's name filled, no reason
       const verifikasi = baca(ctx.repoRoot, "src/app/verifikasi/[token]/page.tsx");
@@ -600,7 +600,7 @@ export const c1wLayarTests: SelfTest[] = [
         const q2 = new URLSearchParams({ pelajaran: "1", kunci: item, langkah: "2", baru: "A", alasan: ALASAN }).toString();
         const p2 = await (await admin.halaman(paketDi(d.course, `?${q2}`))).text();
         const t2 = teks(p2);
-        c.expect(/data-perbaiki-kunci="2"/.test(p2) && t2.includes("Soal ini ada di 1 sesi yang sudah selesai, di 1 sekolah.")
+        c.expect(/data-perbaiki-kunci="2"/.test(p2) && t2.includes("Soal ini ada di 1 pengerjaan yang sudah selesai. Jumlah sekolah: 1.")
           && t2.includes("Bila kunci diperbaiki: 1 hasil berubah · ") && t2.includes(" · 0 sertifikat akan ditinjau sekolahnya · ") && t2.includes(d.nama),
           `step 2's exact counts: «${t2.slice(t2.indexOf("Yang terdampak"), t2.indexOf("Yang terdampak") + 400)}»`);
         const q3 = new URLSearchParams({ pelajaran: "1", kunci: item, langkah: "3", baru: "A", alasan: ALASAN }).toString();

@@ -681,9 +681,11 @@ export type HleEvent =
   | "studio.kunci.lanjut"
   | "studio.kunci.kembali"
   | "studio.kunci.dampak"
+  | "studio.kunci.dampak.satu"
   | "studio.kunci.dampak.bila"
   | "studio.kunci.dampak.kosong"
   | "studio.kunci.dampak.terbuka"
+  | "studio.kunci.dampak.terbuka.satu"
   | "studio.kunci.dampak.platform"
   | "studio.kunci.dampak.kolom.murid"
   | "studio.kunci.dampak.kolom.kelas"
@@ -704,6 +706,7 @@ export type HleEvent =
   | "studio.kunci.pengaju"
   | "studio.kunci.konfirmasi"
   | "studio.kunci.konfirmasi.tanya"
+  | "studio.kunci.konfirmasi.tanya.satu"
   | "studio.kunci.konfirmasi.kelas_mulai"
   | "studio.kunci.konfirmasi.ya"
   | "studio.kunci.tolak"
@@ -712,6 +715,7 @@ export type HleEvent =
   | "studio.kunci.ditolak"
   | "studio.kunci.orang_kedua"
   | "studio.kunci.selesai"
+  | "studio.kunci.selesai.satu"
   | "studio.kunci.selesai.kelas_mulai.satu"
   | "studio.kunci.selesai.kelas_mulai.banyak"
   | "studio.kunci.terkirim"
@@ -1353,6 +1357,7 @@ export type HleEvent =
   | "studio.terbitan.kode.release_same_person"
   | "studio.terbitan.kode.release_not_ready"
   | "studio.terbitan.kode.release_reason_required"
+  | "studio.terbitan.kode.release_move_reason_required"
   | "studio.terbitan.kode.release_input_invalid"
   | "studio.terbitan.kode.release_failed"
   | "studio.paket.buat_terbitan"
@@ -3552,6 +3557,7 @@ export type HleEvent =
   | "studio.ai.diubah_diterima"
   | "studio.ai.hapus_tanya"
   | "studio.ai.dihapus"
+  | "studio.ai.diterima_baris"
   | "studio.ai.jumlah_ai"
   // Z-A: stream A's new keys (Z-PARALLEL-PLAN.md: A adds only here; stream B owns every existing key)
   | "galat.transfer_source_closed"
@@ -4832,10 +4838,12 @@ const table: Table = {
   "studio.kunci.alasan.arti": { default: "10 sampai 300 karakter. Dicatat dan ditunjukkan kepada orang kedua.", en: "10 to 300 characters. Recorded and shown to the second person." },
   "studio.kunci.lanjut": { default: "Lanjut", en: "Continue" },
   "studio.kunci.kembali": { default: "Kembali ke langkah sebelumnya", en: "Back to the previous step" },
-  "studio.kunci.dampak": { default: "Soal ini ada di {n} sesi yang sudah selesai, di {k} sekolah.", en: "This question is in {n} finished sittings, at {k} schools." },
+  "studio.kunci.dampak": { default: "Soal ini ada di {n} pengerjaan yang sudah selesai. Jumlah sekolah: {k}.", en: "This question is in {n} finished sittings. Schools: {k}." },
+  "studio.kunci.dampak.satu": { default: "Soal ini ada di 1 pengerjaan yang sudah selesai. Jumlah sekolah: {k}.", en: "This question is in 1 finished sitting. Schools: {k}." },
   "studio.kunci.dampak.bila": { default: "Bila kunci diperbaiki: {a} hasil berubah · {b} keputusan target berubah · {c} sertifikat akan ditinjau sekolahnya · {d} sertifikat baru dapat diterbitkan.", en: "If the key is corrected: {a} results change · {b} target decisions change · {c} certificates will be reviewed by their schools · {d} new certificates can be issued." },
   "studio.kunci.dampak.kosong": { default: "Tidak ada sesi selesai yang memakai soal ini. Perbaikan berlaku untuk pengerjaan berikutnya.", en: "No finished sitting used this question. The correction applies to the next sittings." },
-  "studio.kunci.dampak.terbuka": { default: "{n} sesi yang belum selesai dihitung dengan kunci yang benar saat selesai.", en: "{n} sittings not yet finished are scored with the correct key when they finish." },
+  "studio.kunci.dampak.terbuka": { default: "{n} pengerjaan yang belum selesai dihitung dengan kunci yang benar saat selesai.", en: "{n} sittings not yet finished are scored with the correct key when they finish." },
+  "studio.kunci.dampak.terbuka.satu": { default: "1 pengerjaan yang belum selesai dihitung dengan kunci yang benar saat selesai.", en: "1 sitting not yet finished is scored with the correct key when it finishes." },
   "studio.kunci.dampak.platform": { default: "Untuk materi platform, sekolah lain ditunjukkan sebagai jumlah saja.", en: "For platform material, other schools are shown as counts only." },
   "studio.kunci.dampak.kolom.murid": { default: "Murid", en: "Student" },
   "studio.kunci.dampak.kolom.kelas": { default: "Kelas", en: "Class" },
@@ -4858,7 +4866,8 @@ const table: Table = {
   "studio.kunci.kunci_baru": { default: "Kunci yang diusulkan", en: "Proposed key" },
   "studio.kunci.pengaju": { default: "Diusulkan oleh", en: "Proposed by" },
   "studio.kunci.konfirmasi": { default: "Konfirmasi perbaikan", en: "Confirm the correction" },
-  "studio.kunci.konfirmasi.tanya": { default: "Hasil {n} sesi dihitung ulang. Hasil asli tetap tersimpan.", en: "The results of {n} sittings are recalculated. The original results are kept." },
+  "studio.kunci.konfirmasi.tanya": { default: "Hasil {n} pengerjaan dihitung ulang. Hasil asli tetap tersimpan.", en: "The results of {n} sittings are recalculated. The original results are kept." },
+  "studio.kunci.konfirmasi.tanya.satu": { default: "Hasil 1 pengerjaan dihitung ulang. Hasil asli tetap tersimpan.", en: "The result of 1 sitting is recalculated. The original result is kept." },
   "studio.kunci.konfirmasi.kelas_mulai": { default: "Kelas yang muridnya sudah mulai mengerjakan tes ini tetap mengerjakan tes yang sama, dan hasilnya tetap dinilai dengan kunci yang diperbaiki. Hanya kelas yang belum mulai yang berpindah ke terbitan yang diperbaiki.", en: "Classes whose students have already started this test keep working on the same test, and their results are still marked with the corrected key. Only classes that have not started move to the corrected release." },
   "studio.kunci.konfirmasi.ya": { default: "Konfirmasi perbaikan", en: "Confirm the correction" },
   "studio.kunci.tolak": { default: "Tolak", en: "Decline" },
@@ -4867,6 +4876,7 @@ const table: Table = {
   "studio.kunci.ditolak": { default: "Perbaikan ini ditolak oleh {nama}: {alasan}", en: "This correction was declined by {nama}: {alasan}" },
   "studio.kunci.orang_kedua": { default: "Anda yang mengusulkan perbaikan ini. Orang kedua yang mengonfirmasinya.", en: "You proposed this correction. A second person confirms it." },
   "studio.kunci.selesai": { default: "Selesai. {n} hasil dihitung ulang pada {waktu}. Hasil asli dan jawaban murid tetap tersimpan.", en: "Done. {n} results recalculated at {waktu}. The original results and the students' answers are kept." },
+  "studio.kunci.selesai.satu": { default: "Selesai. 1 hasil dihitung ulang pada {waktu}. Hasil asli dan jawaban murid tetap tersimpan.", en: "Done. 1 result recalculated at {waktu}. The original result and the students' answers are kept." },
   "studio.kunci.selesai.kelas_mulai.satu": { default: "1 penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "1 class assignment had already started, so it stays on the same test; its results are still marked with the corrected key." },
   "studio.kunci.selesai.kelas_mulai.banyak": { default: "{n} penugasan kelas sudah dimulai, jadi tetap memakai tes yang sama; hasilnya tetap dinilai dengan kunci yang diperbaiki.", en: "{n} class assignments had already started, so they stay on the same test; their results are still marked with the corrected key." },
   "studio.kunci.terkirim": { default: "Perbaikan terkirim untuk dikonfirmasi orang kedua.", en: "The correction was sent for a second person to confirm." },
@@ -5992,6 +6002,7 @@ const table: Table = {
   "studio.terbitan.kode.release_same_person": { default: "Penyusun paket tidak bisa mengunci terbitannya sendiri. Minta rekan yang lain.", en: "The author of a package cannot lock its own release. Ask a colleague." },
   "studio.terbitan.kode.release_not_ready": { default: "Paket ini belum siap terbit. Selesaikan temuan yang tercantum di halaman ini.", en: "This package is not ready to publish. Resolve the findings listed on this page." },
   "studio.terbitan.kode.release_reason_required": { default: "Tuliskan alasan penarikan.", en: "Write the reason for the withdrawal." },
+  "studio.terbitan.kode.release_move_reason_required": { default: "Tuliskan alasan pemindahannya.", en: "Write the reason for the move." },
   "studio.terbitan.kode.release_input_invalid": { default: "Terbitan atau paket tidak dikenali.", en: "The release or package was not recognised." },
   "studio.terbitan.kode.release_failed": { default: "Langkah ini belum berhasil. Coba lagi sebentar lagi.", en: "This step did not go through. Try again in a moment." },
   "studio.paket.buat_terbitan": { default: "Buat terbitan", en: "Create release" },
@@ -8525,7 +8536,7 @@ const table: Table = {
   "galat.ai_jatah_habis": { default: "Batas pembuatan draf dengan AI sudah tercapai untuk periode ini. Tidak ada yang dikirim. Admin sekolah Anda dapat menanyakannya kepada Admin PINTAR. Anda tetap dapat menulis soal sendiri.", en: "The limit for drafting with AI has been reached for this period. Nothing was sent. Your school's administrator can ask an Admin PINTAR about it. You can still write questions yourself." },
   "galat.ai_plafon": { default: "Pembuatan draf dengan AI sedang tidak dapat dipakai untuk sementara. Ini tidak mengurangi jatah sekolah Anda. Tidak ada yang dikirim. Coba lagi nanti, atau tulis soal sendiri.", en: "Drafting with AI cannot be used for the moment. This does not use up your school's allowance. Nothing was sent. Try again later, or write questions yourself." },
   "galat.ai_hak_sumber": { default: "Centang pernyataan tentang hak memakai sumber ini lebih dulu. Tidak ada yang dikirim.", en: "Tick the statement about the right to use this source first. Nothing was sent." },
-  "galat.ai_data_pribadi": { default: "Sumber ini tampaknya memuat nama atau data murid, jadi tidak dikirim. Hapus data murid dari sumbernya, lalu coba lagi.", en: "This source seems to contain a student's name or data, so it was not sent. Remove student data from the source, then try again." },
+  "galat.ai_data_pribadi": { default: "Sumber ini tidak dapat dikirim. Pernyataan hak tidak dicentang lagi. Periksa sumbernya, centang pernyataan itu lagi, lalu coba lagi.", en: "This source could not be sent. The rights statement has been unticked. Check the source, tick the statement again, then try again." },
   "galat.ai_gagal": { default: "Tidak ada soal yang dibuat. Coba lagi, atau tulis soal sendiri.", en: "No questions were created. Try again, or write questions yourself." },
   "galat.ai_keluaran_tidak_sah": { default: "Hasilnya tidak dapat dipakai, jadi tidak ada soal yang dibuat. Coba lagi, atau tulis soal sendiri.", en: "The result could not be used, so no questions were created. Try again, or write questions yourself." },
   "galat.ai_paket_lolos_periksa": { default: "Paket ini sudah ditandai lolos pemeriksaan, jadi draf soal dengan AI tidak dibuat. Soal baru akan membuat paket perlu diperiksa lagi. Tidak ada yang dikirim.", en: "This package is already marked as passing the check, so no AI drafts were made. New questions would mean checking the package again. Nothing was sent." },
@@ -8568,6 +8579,7 @@ const table: Table = {
   "studio.ai.diubah_diterima": { default: "Diubah lalu diterima oleh {nama}", en: "Edited, then accepted by {nama}" },
   "studio.ai.hapus_tanya": { default: "Hapus draf ini? Draf yang dihapus tidak dapat dikembalikan.", en: "Delete this draft? A deleted draft cannot be brought back." },
   "studio.ai.dihapus": { default: "Draf dihapus.", en: "Draft deleted." },
+  "studio.ai.diterima_baris": { default: "Soal {i} diterima.", en: "Question {i} accepted." },
   "studio.ai.jumlah_ai": { default: "{a} dari {b} soal disusun dengan AI", en: "{a} of {b} questions drafted with AI" },
   // ── Z-A: stream A's new keys (Z-PARALLEL-PLAN.md). Words are Daisy's; a line marked PROPOSED waits for hers.
   // Z V5 (R-24): an authorised transfer whose sending-school enrolment has closed since (TRANSFER_SOURCE_CLOSED). Daisy's

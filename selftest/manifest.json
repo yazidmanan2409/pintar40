@@ -9683,6 +9683,16 @@
       "id": "M1-D01",
       "runner": "static",
       "proves": "AR-79 M1 (Sharon's M1-STEP0-REVIEW condition 6), selftest/m1-ringkas.test.ts reads the copy table src/lib/hle.ts and digests every entry (ID and EN) of the families lupa., masuk., buka_kembali. and aktifkan. (PIN-recovery statuses, sign-in's static non-match lines, the four reopening lines, code requests and activation codes) and finds the digest and count equal to those of main 710b5148, the tree before M1, apart from the two named new entries; two plants (one character changed, one entry removed) are each red"
+    },
+    {
+      "id": "S1-K01",
+      "runner": "static",
+      "proves": "AR-79 S1 (Daisy's ARS1 words, Sharon's ruling), selftest/s1-kata.test.ts reads the copy table src/lib/hle.ts (the ten texts, Indonesian and English: the accepted-draft line, the key-correction page's \u00abpengerjaan\u00bb and its singular forms, the L-125 sentence that says the statement is unticked and describes nothing that matched, the blank-reason line of a release move) and finds each exactly the expected text; no key-correction text says \u00absesi\u00bb and no singular English form says \u00absittings\u00bb; three plants are each red"
+    },
+    {
+      "id": "S1-K02",
+      "runner": "static",
+      "proves": "AR-79 S1, selftest/s1-kata.test.ts executes kalimatDampak (src/lib/soal-layar.ts) on one and two finished sittings in both languages with the real copy table and reads the key-correction page's and SoalKerja's source: the done line, the confirmation question and the open-sittings line each take their singular key at a count of one; three plants are each red"
     }
   ]
 }

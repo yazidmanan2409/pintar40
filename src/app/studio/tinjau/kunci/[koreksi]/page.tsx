@@ -96,7 +96,7 @@ export default async function KoreksiKunci({ params, searchParams }: {
         {kalimat ? <BarisHasil nada={sp.hasil === "ok" ? "ok" : "gagal"}>{kalimat}{sp.ref && /^[A-Z0-9]{6}$/.test(sp.ref) ? ` ${s("galat.rujukan")}: ${sp.ref}.` : ""}</BarisHasil> : null}
         {d.status === "CONFIRMED" ? (
           <>
-            <p data-kunci-selesai="">{isi(s("studio.kunci.selesai"), { n: angka(d.sesi_selesai), waktu: when(d.diputuskan_pada, locale) })}</p>
+            <p data-kunci-selesai="">{d.sesi_selesai === 1 ? isi(s("studio.kunci.selesai.satu"), { waktu: when(d.diputuskan_pada, locale) }) : isi(s("studio.kunci.selesai"), { n: angka(d.sesi_selesai), waktu: when(d.diputuskan_pada, locale) })}</p>
             {/* KC1: a class that had started stays on its test; never drawn at 0 */}
             {(d.penugasan_dilewati ?? 0) > 0 ? (
               <p data-kunci-kelas-mulai="">{isi(s(d.penugasan_dilewati === 1 ? "studio.kunci.selesai.kelas_mulai.satu" : "studio.kunci.selesai.kelas_mulai.banyak"), {
@@ -116,7 +116,7 @@ export default async function KoreksiKunci({ params, searchParams }: {
               <input type="hidden" name="koreksi" value={d.koreksi} />
               <input type="hidden" name="course" value={d.course ?? ""} />
               <KonfirmasiDialog id="kunci-konfirmasi" tombol={s("studio.kunci.konfirmasi")} judul={s("studio.kunci.konfirmasi")}
-                isi={`${isi(s("studio.kunci.konfirmasi.tanya"), { n: angka(d.sesi_selesai) })} ${s("studio.kunci.konfirmasi.kelas_mulai")}`}
+                isi={`${d.sesi_selesai === 1 ? s("studio.kunci.konfirmasi.tanya.satu") : isi(s("studio.kunci.konfirmasi.tanya"), { n: angka(d.sesi_selesai) })} ${s("studio.kunci.konfirmasi.kelas_mulai")}`}
                 ya={<TombolKirim className="pin-btn pin-primary" sibuk={s("tombol.memproses")}>{s("studio.kunci.konfirmasi.ya")}</TombolKirim>}
                 batal={s("studio.soal.batal")} />
             </form>
