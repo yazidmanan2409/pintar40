@@ -135,15 +135,15 @@ export const l4Tests: SelfTest[] = [
       // Aturan Penilaian: no typed JSON; the bank in its words; one page of rules; edit by «Ubah»
       const def = baca("src", "app", "studio", "definisi", "page.tsx");
       const aksi = baca("src", "app", "studio", "actions.ts");
-      // RESTATED FOR S1: the three bands are three fields of the form (TeksStudio), each a number in the band's own word
-      c.expect(["MUDAH", "SEDANG", "SULIT"].every((b) => new RegExp(`<TeksStudio nama="komposisi_${b}" type="number"`).test(def) && new RegExp(`s\\("mengajar\\.cepat\\.tingkat\\.${b}"\\)`).test(def))
+      // RESTATED FOR S1: the three bands are three fields of the form (TeksAksi), each a number in the band's own word
+      c.expect(["MUDAH", "SEDANG", "SULIT"].every((b) => new RegExp(`<TeksAksi nama="komposisi_${b}" type="number"`).test(def) && new RegExp(`s\\("mengajar\\.cepat\\.tingkat\\.${b}"\\)`).test(def))
         && !/placeholder='komposisi/.test(def), "the difficulty mix is still asked for as typed JSON");
       c.expect(/for \(const b of \["MUDAH", "SEDANG", "SULIT"\]\) \{ const n = num\(fd, `komposisi_\$\{b\}`\)/.test(aksi) && !/JSON\.parse\(mix\)/.test(aksi),
         "the rule's action does not build the mix from one number per band");
       // RESTATED FOR W1.9 (Batch 3): the bank's words in the reader's language (UX-25); still its words, never the value
       c.expect(/enumLabel\("bank", b(?:, locale)?\)/.test(def), "Aturan Penilaian draws the bank's value instead of its words");
       c.expect(/\.range\(\.\.\.rentang\(halaman\)\)/.test(def) && /<Penomoran halaman=\{halaman\}/.test(def)
-        && /bukaUbah\(d\.id\) \? \(\s*<FormStudio aksi=\{saveDefinitionAction\}/.test(def) && /s\("koleksi\.ubah"\)/.test(def),
+        && /bukaUbah\(d\.id\) \? \(\s*<FormAksi aksi=\{saveDefinitionAction\}/.test(def) && /s\("koleksi\.ubah"\)/.test(def),
         "Aturan Penilaian is not one page at a time with its edit opened by «Ubah»");
       // Bank Soal: the author's word for the difficulty, by the database's band rule
       const { pitaKesulitan } = await import("../src/lib/unggah-kontrak");

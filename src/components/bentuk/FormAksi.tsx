@@ -5,7 +5,7 @@ import { idBidang, idGalat } from "@/lib/bentuk";
 import GarisBidang from "@/components/bentuk/GarisBidang";
 
 /**
- * AR-79 · S1 · A STUDIO FORM THAT SAYS ITS REFUSAL BY THE FIELD (M1's pattern; Sharon's 05:11Z ruling, Bob's 05:12Z): NO TYPED TEXT IS EVER
+ * AR-79 · S1 · A FORM THAT SAYS ITS REFUSAL BY THE FIELD (built for Studio; lifted into the shared layer by S2a, no behaviour changed) (M1's pattern; Sharon's 05:11Z ruling, Bob's 05:12Z): NO TYPED TEXT IS EVER
  * IN A RESPONSE. The server action decides (a pre-check from the typed input alone, then the database through the same rpc, which keeps
  * its own authority check as the last line) and answers with a redirect that carries the CODE and, where the code names one field, that
  * field's NAME from the form's closed list: never a typed value. The page reads both (hasilBidang, _lib.ts), says the sentence of the
@@ -19,9 +19,9 @@ import GarisBidang from "@/components/bentuk/GarisBidang";
 export type HasilForm = { bidang: string; kalimat: string } | null;
 type Ctx = { hasil: HasilForm; awalan: string; diubah: string[]; ubah: (nama: string) => void };
 const Konteks = createContext<Ctx | null>(null);
-const useStudio = () => {
+const useAksi = () => {
   const k = useContext(Konteks);
-  if (!k) throw new Error("a Studio field is drawn outside its FormStudio");
+  if (!k) throw new Error("a form field is drawn outside its FormAksi");
   return k;
 };
 /** what a field needs of its form: its mark, its line, the id its line has */
@@ -39,7 +39,7 @@ function sifatBidang(k: Ctx, nama: string, ...hint: string[]) {
 
 /** the field's view of its form: the first value is the page's own (what was typed is put back by SimpanIsian, never by a response) */
 function useB() {
-  const k = useStudio();
+  const k = useAksi();
   return {
     awalan: k.awalan,
     b: {
@@ -51,7 +51,7 @@ function useB() {
   };
 }
 
-export default function FormStudio({ aksi, awalan, hasil = null, id, className, data, children }: {
+export default function FormAksi({ aksi, awalan, hasil = null, id, className, data, children }: {
   aksi: (fd: FormData) => Promise<void>;
   /** the prefix of this form's field and line ids (idBidang / idGalat) */
   awalan: string;
@@ -88,7 +88,7 @@ function Garis({ nama }: { nama: string }) {
 }
 
 /** a text field (one line or several) with its label, hint and refusal line; the value typed is given back */
-export function TeksStudio({ nama, label, kelasLabel, kelas, textarea, rows, maxLength, minLength, required, hint, awal, type, inputMode, min, step, opsional }: {
+export function TeksAksi({ nama, label, kelasLabel, kelas, textarea, rows, maxLength, minLength, required, hint, awal, type, inputMode, min, step, opsional }: {
   nama: string; label: ReactNode; kelasLabel?: string; kelas?: string; textarea?: boolean; rows?: number; maxLength?: number; minLength?: number;
   required?: boolean; hint?: { id: string; teks: ReactNode }; awal?: string; type?: "text" | "number";
   inputMode?: "numeric" | "decimal"; min?: number; step?: number; opsional?: string
@@ -109,7 +109,7 @@ export function TeksStudio({ nama, label, kelasLabel, kelas, textarea, rows, max
 }
 
 /** a choice from a list the server drew, with the first (empty) option disabled; the choice made is given back */
-export function PilihStudio({ nama, label, kelasLabel, kelas, pilihan, required, disabled, describedBy, awal }: {
+export function PilihAksi({ nama, label, kelasLabel, kelas, pilihan, required, disabled, describedBy, awal }: {
   nama: string; label: ReactNode; kelasLabel?: string; kelas?: string; pilihan: Array<{ nilai: string; teks: string; mati?: boolean }>;
   required?: boolean; disabled?: boolean; describedBy?: string; awal?: string
 }) {
@@ -130,7 +130,7 @@ export function PilihStudio({ nama, label, kelasLabel, kelas, pilihan, required,
 }
 
 /** a closed choice drawn as a group of radio buttons under one legend; the choice made is given back and a refusal is drawn under the group */
-export function RadioStudio({ nama, legenda, pilihan, kelasPilihan, kelas, required, awal }: {
+export function RadioAksi({ nama, legenda, pilihan, kelasPilihan, kelas, required, awal }: {
   nama: string; legenda: ReactNode; pilihan: Array<{ nilai: string; teks: ReactNode }>; kelasPilihan?: string; kelas?: string; required?: boolean; awal?: string
 }) {
   const { b, awalan } = useB();
@@ -152,7 +152,7 @@ export function RadioStudio({ nama, legenda, pilihan, kelasPilihan, kelas, requi
 }
 
 /** a tick box with its words and its small help; a refused form gives back whether it was ticked ("on") or not (""), the first state is `awal` */
-export function CentangStudio({ nama, label, bantuan, kelasPilihan, awal }: {
+export function CentangAksi({ nama, label, bantuan, kelasPilihan, awal }: {
   nama: string; label: ReactNode; bantuan?: ReactNode; kelasPilihan?: string; awal?: boolean
 }) {
   const { b, awalan } = useB();

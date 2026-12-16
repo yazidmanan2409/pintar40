@@ -22,7 +22,44 @@ export type Isian = { pemilik: string; nilai: Record<string, string> };
 
 export const KUNCI_ISIAN = "pintar:isian:";
 
-const disimpan = (b: Bidang) => b.name !== "" && b.type !== "file" && b.type !== "submit" && b.type !== "button" && b.type !== "password";
+/**
+ * S2a (Sharon 20:47Z, her allow-list is the rule): A REFUSED FORM RESTORES ONLY ELIGIBLE FIELDS. Eligibility is declared per field name HERE and the
+ * default is NOT eligible: a field nobody classified is cleared, never kept and never put back. Never kept, whatever the form: destructive
+ * confirmations (a typed phrase, a confirm box), passwords and one-time codes, sensitive recovery inputs (a person's PINTAR ID or other identifier
+ * typed in a recovery or lookup form), files and buttons. `TIDAK_DIPULIHKAN` is the second net (a name pattern): a name that matches it is never kept
+ * even if it is listed as eligible, and the test is red if one is listed. A test (S2A-B01) reads every input name in src/app and src/components and is
+ * red for any name that is in neither list.
+ */
+export const PULIH: readonly string[] = [
+  // the typed or chosen values of Studio's forms. A hidden field is kept only so that a restore can see the form is the same one (it is matched, never restored) and needs no entry here
+  "acak", "alasan", "bacaan", "bank", "baru", "catatan", "course", "distribusi", "institution", "isi", "jeda", "judul", "jumlah", "kegunaan",
+  "keputusan", "keselamatan", "komposisi_MUDAH", "komposisi_SEDANG", "komposisi_SULIT", "kunci", "luring", "mode", "pelajaran", "percobaan",
+  "pertanyaan", "ragu", "release", "sebab", "sumber", "tenggang_menit", "tingkat", "tujuan",
+];
+/** the second net: a pattern of names that are never kept, whatever the form declares */
+export const TIDAK_DIPULIHKAN = /konfirm|yakin|(^|_)pin($|_)|pid|sandi|password|(^|_)kode($|_)|otp|identitas|^email$|^username$/i;
+/**
+ * Every other field name in src/app and src/components, DECLARED not eligible (S2a commit 1: the names of forms that keep nothing, the hidden identity
+ * fields, the filters, the credentials and recovery inputs, the confirmations, the buttons). A name is moved to PULIH only with its form's conversion
+ * and the test (S2A-B01) that makes both lists complete.
+ */
+export const TIDAK_PULIH: readonly string[] = [
+  "a", "akhiri_berjalan", "aksi", "alasan_kode", "asal", "assignment", "b", "bab", "bagian", "baris", "batch", "berkas", "butir", "cabut", "cara",
+  "cari", "cari_orang", "cari_sekolah", "d", "dari", "darurat", "definisi", "diverifikasi", "email", "finding", "from_enrollment", "guru_ditinjau",
+  "hal", "hal_jendela", "hal_lapor", "hal_pengumuman", "hal_peran", "hal_pindah", "harapan", "hasil", "hentikan", "hk_kelas", "hk_sekolah", "id",
+  "identitas", "institusi", "item", "jeda_ada", "jendela", "jenis", "kartu", "kategori", "ke", "kelas", "kelas_banyak", "kembali", "keterangan",
+  "kind", "kn_kelas", "kn_semua", "kn_tahun", "kode", "konfirmasi", "konfirmasi_admin", "koreksi", "kursus", "lakukan", "langkah", "lanjut",
+  "laporan", "lesson", "luring_ada", "menggantikan", "menit", "mulai", "murid", "nama", "nilai", "opsi", "orang", "ordinal", "panjang", "pasangan",
+  "password", "pekerjaan", "pendaftaran", "penempatan", "pengumuman", "penugasan", "permintaan", "persen", "person", "persona_id", "pesan", "pid",
+  "pin", "platform", "pm_cek", "pm_kelas", "pm_mulai", "pm_platform", "pm_sekolah", "pm_selesai", "pp_selesai", "putusan", "reason", "ref", "revisi",
+  "ringkasan", "role", "sampai", "scope", "sekolah", "selesai", "sertifikat", "sesi", "sesudah", "sidik", "simpul", "sinyal", "soal", "staf",
+  "standard_report", "status", "tahap", "tahun", "tahun_ajaran", "tambah_peran", "tambah_sampai", "tambah_tempat", "tanggal", "tangkapan", "tempat",
+  "terbit", "terbitan", "terjadi", "terus", "tinjau", "tinjauan", "title_key", "to", "to_institution", "to_period", "to_place", "to_programme",
+  "transfer", "tugas", "ulang", "umumkan", "untuk", "username", "valid_until", "yakin", "zona",
+];
+export const boleh = (nama: string): boolean => PULIH.includes(nama) && !TIDAK_DIPULIHKAN.test(nama);
+
+const disimpan = (b: Bidang) => b.name !== "" && b.type !== "file" && b.type !== "submit" && b.type !== "button" && b.type !== "password" && !TIDAK_DIPULIHKAN.test(b.name) && (b.type === "hidden" || boleh(b.name));
 
 /** What a form holds now: every named field but files and buttons; a checkbox as "on" or "". */
 export function isianDari(bidang: Iterable<Bidang>, pemilik: string): Isian {

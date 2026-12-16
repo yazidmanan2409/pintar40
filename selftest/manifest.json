@@ -9712,7 +9712,7 @@
     {
       "id": "S1-F01",
       "runner": "static",
-      "proves": "AR-79 S1 (M1's pattern; Sharon 05:11Z, 05:17Z; Bob 05:55Z), selftest/s1-bentuk.test.ts reads the source of every FormStudio block of the Studio pages, the Studio action files and the shared query in src/lib/galat-kontrak.ts: each form's action is a plain server action, none takes the foundation's value return, no address of a converted action carries a typed value, the field names a refusal may carry are a closed list per form (the action's, the page's read-back, a visible field of the form, no hidden id), and the address built with a canary in every field carries none of it and drops a name of another shape; five plants are each red"
+      "proves": "AR-79 S1 (M1's pattern; Sharon 05:11Z, 05:17Z; Bob 05:55Z), selftest/s1-bentuk.test.ts reads the source of every FormAksi block of the Studio pages, the Studio action files and the shared query in src/lib/galat-kontrak.ts: each form's action is a plain server action, none takes the foundation's value return, no address of a converted action carries a typed value, the field names a refusal may carry are a closed list per form (the action's, the page's read-back, a visible field of the form, no hidden id), and the address built with a canary in every field carries none of it and drops a name of another shape; five plants are each red"
     },
     {
       "id": "S1-F02",
@@ -9747,7 +9747,7 @@
     {
       "id": "S1-N01",
       "runner": "static",
-      "proves": "AR-79 S1 (Sharon 06:43Z, condition 3), selftest/s1-nolog.test.ts reads the source of the converted action files in src/app/studio, the shared address builder src/lib/galat-kontrak.ts and the files that keep typed text (src/lib/isian.ts, SimpanIsian, FormStudio, CatatanPeninjau, LangkahTerbit): no console call, no logger call and no thrown message is built from form data, a typed field's name or the address; three plants and a control are each red"
+      "proves": "AR-79 S1 (Sharon 06:43Z, condition 3), selftest/s1-nolog.test.ts reads the source of the converted action files in src/app/studio, the shared address builder src/lib/galat-kontrak.ts and the files that keep typed text (src/lib/isian.ts, SimpanIsian, FormAksi, CatatanPeninjau, LangkahTerbit): no console call, no logger call and no thrown message is built from form data, a typed field's name or the address; three plants and a control are each red"
     },
     {
       "id": "CIT2-D01",
@@ -9767,7 +9767,7 @@
     {
       "id": "S1-F03",
       "runner": "static",
-      "proves": "AR-79 S1 (Sharon 06:02Z), selftest/s1-render.test.ts renders the real FormStudio and its four field components in src/components/studio to html in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red"
+      "proves": "AR-79 S1 (Sharon 06:02Z), selftest/s1-render.test.ts renders the real FormAksi and its four field components in src/components/studio to html in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red"
     },
     {
       "id": "S1-F05",
@@ -9793,6 +9793,16 @@
       "id": "L1-A02",
       "runner": "static",
       "proves": "AR-79 L1 (the owner's usefulness rule; Sharon 20:23Z), selftest/l1-log.test.ts executes the shared log helpers on each class of failure with a canary in the database's message, a details string that is not a code token, the hint and an address in the Auth message: the line keeps the label, reference, function, code, constraint name, the detail only as a closed code token, and for Auth the status, code and class name in their closed shapes; and executes the real activation route in its three modes with stubbed clients: lines carry the mode and those fields, never the canary or the address, and no response carries them"
+    },
+    {
+      "id": "S2A-B01",
+      "runner": "static",
+      "proves": "AR-79 S2a (Sharon 20:47Z, the owner's S2a rule 3), selftest/s2a-pulih.test.ts reads the source of every .tsx file under src/app and src/components for every literal field name (input, select, textarea and the form components) and the two lists in src/lib/isian.ts: each name is declared eligible or not eligible, none in both, none eligible that matches the never-restore pattern (PIN, password, confirmation, identifier, one-time code), none listed that no form draws; five plants are each red"
+    },
+    {
+      "id": "S2A-B02",
+      "runner": "static",
+      "proves": "AR-79 S2a, selftest/s2a-pulih.test.ts executes src/lib/isian.ts (compiled in memory) on a form with an eligible field, a hidden identity field, an unclassified field, a PIN, a confirmation, a password and a file: the save keeps the eligible field and the hidden identity only, and the restore puts back the eligible field only; three plants are each red"
     }
   ]
 }

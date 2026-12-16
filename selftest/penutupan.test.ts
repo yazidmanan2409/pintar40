@@ -532,9 +532,9 @@ export const penutupanTests: SelfTest[] = [
       c.expect(/const mayGrant = isSys === true && peran\.includes\("SYSTEM_ADMIN"\) && pustakaIni\.length > 0;/.test(h),
         "the grant form is not Admin platform's alone");
       c.expect(!/placeholder="id|id sekolah|id izin|\.slice\(0, 8\)/.test(h), "the grant form still asks for an id or shows an id fragment");
-      c.expect(/<PilihStudio nama="release"[\s\S]*?paketPustaka\.map/.test(h)
-        && /<PilihStudio nama="institution"[\s\S]*?sekolahTujuan\.map/.test(h)
-        && /<PilihStudio nama="distribusi"[\s\S]*?izinBerlaku\.map/.test(h),
+      c.expect(/<PilihAksi nama="release"[\s\S]*?paketPustaka\.map/.test(h)
+        && /<PilihAksi nama="institution"[\s\S]*?sekolahTujuan\.map/.test(h)
+        && /<PilihAksi nama="distribusi"[\s\S]*?izinBerlaku\.map/.test(h),
         "the package, the school and the grant to withdraw are not chosen by name");
       // RESTATED, C2w A2B-R2 (Second Eye, this test's author): the open grants are still a read made for the form, now
       // through distribusi_berlaku, the controller-only read (the direct read of release_distributions was always empty:
@@ -572,7 +572,7 @@ export const penutupanTests: SelfTest[] = [
       const c = new Checks();
       const h = readFileSync(join(ctx.repoRoot, "src", "app", "studio", "definisi", "page.tsx"), "utf8");
       const aksi = readFileSync(join(ctx.repoRoot, "src", "app", "studio", "actions.ts"), "utf8");
-      c.expect(/const draf = \(courses \?\? \[\]\)\.filter\(\(c\) => c\.status === "INGESTED"\);/.test(h) && /\.\.\.draf\.map\(\(c\) => \(\{ nilai:/.test(h), // RESTATED FOR S1: the chapters are the list a PilihStudio field is given
+      c.expect(/const draf = \(courses \?\? \[\]\)\.filter\(\(c\) => c\.status === "INGESTED"\);/.test(h) && /\.\.\.draf\.map\(\(c\) => \(\{ nilai:/.test(h), // RESTATED FOR S1: the chapters are the list a PilihAksi field is given
         
         "Aturan Penilaian offers chapters that are no longer being drafted");
       c.expect(!/name="institution"|nama="institution"/.test(h), "Aturan Penilaian still asks for a school apart from the chapter");
@@ -580,8 +580,8 @@ export const penutupanTests: SelfTest[] = [
       c.expect(/const MODE_SIKLUS = \["PRE_TEST", "POST_TEST"\];/.test(h) && /filter\(\(b\) => MODE_SIKLUS\.includes\(b\.mode\)\)/.test(h),
         "Aturan Penilaian offers modes the learning cycle never reads");
       // RESTATED FOR L4 (CR-88): the row's form opens by «Ubah» (bukaUbah), and still only while the chapter is a draft
-      c.expect(/\{bab\?\.status === "INGESTED" && bukaUbah\(d\.id\) \? \(\s*<FormStudio aksi=\{saveDefinitionAction\}/.test(h)
-        && !/\{bab\?\.status === "INGESTED" \? \(\s*<FormStudio aksi=\{saveDefinitionAction\}/.test(h),
+      c.expect(/\{bab\?\.status === "INGESTED" && bukaUbah\(d\.id\) \? \(\s*<FormAksi aksi=\{saveDefinitionAction\}/.test(h)
+        && !/\{bab\?\.status === "INGESTED" \? \(\s*<FormAksi aksi=\{saveDefinitionAction\}/.test(h),
         "a saved rule can be changed after its chapter has moved on");
       c.expect(/const \{ data: bab \} = await supabase\.from\("courses"\)\.select\("institution_id"\)\.eq\("id", course\)\.maybeSingle\(\);/.test(aksi)
         && /put\("institution_id", bab\.institution_id\);/.test(aksi), "the rule's school is not the chapter's own");
@@ -654,11 +654,11 @@ export const penutupanTests: SelfTest[] = [
           const nama = id.startsWith('"') ? id : id;
           c.expect(src.includes(`<SimpanIsian form=${nama} ditolak={`), `${f}: the ${m[1]} form ${nama} does not keep what was sent`);
         }
-        // RESTATED (S1-r1, flagged to Sharon): a Studio form is a <FormStudio aksi={…}> block whose fields are Studio field components; it says a refusal
+        // RESTATED (S1-r1, flagged to Sharon): a Studio form is a <FormAksi aksi={…}> block whose fields are Studio field components; it says a refusal
         // by its field from the address (the code and the field's name), and SimpanIsian puts back what was typed (nothing typed comes from the
         // server): so it is counted and held to the same two conditions as a plain form
-        for (const m of src.matchAll(/<FormStudio\s+aksi=\{(\w+)\}([^>]*)>([\s\S]*?)<\/FormStudio>/g)) {
-          if (!/<(?:TeksStudio|PilihStudio|RadioStudio|CentangStudio|input|select|textarea)\b/.test(m[3].replace(/<input[^>]*type="hidden"[^>]*\/>/g, ""))) continue;
+        for (const m of src.matchAll(/<FormAksi\s+aksi=\{(\w+)\}([^>]*)>([\s\S]*?)<\/FormAksi>/g)) {
+          if (!/<(?:TeksAksi|PilihAksi|RadioAksi|CentangAksi|input|select|textarea)\b/.test(m[3].replace(/<input[^>]*type="hidden"[^>]*\/>/g, ""))) continue;
           n++;
           const id = /\bid=(\{`[^`]+`\}|"[^"]+")/.exec(m[2])?.[1];
           c.expect(!!id, `${f}: the ${m[1]} form has no id to keep what was sent`);
