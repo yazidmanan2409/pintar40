@@ -26,3 +26,6 @@ The screen reader is read through the accessibility tree, not a live reader; «n
 
 ## Merge conditions
 Bob merges sha-pinned to 4c65424c, FIRST of the two (order change of 04:12Z: M1, then CI-T1), after a fresh check that the head and main (710b5148) have not moved; a move lapses this FINAL. No migration, no grant, so no staging step and no S8. The main ci on M1's merge commit may meet the thirty-minute limit (K1's did); my rule stands: no re-run for a timeout with tests running. M1, like K1, closes on the first main ci run that concludes success on a main commit holding M1 (by the plan: the CI-T1 merge commit), read from the API with the commits recorded.
+
+## Closure (16 Dec 06:08Z): M1 is CLOSED
+Main's ci run 49725251202 (push, run_attempt 1, head_sha 901a6647bc2487011474f718ab1f9f07b68257f9 = the CI-T1 #90 merge, which holds M1) concluded **success** at 06:00:13Z: 19 of 19 jobs success, selftest 05:36:45Z to 06:00:08Z (23.4 min), verdict success 06:00:12Z; read from the API at 06:05Z. M1 merge e9df266c782ba85a59c2d3ff3d86dc4282012618 (#89, pinned 4c65424c) is an ancestor of main (checked); its own main run 49717493288 was CANCELLED at the 30-minute limit with tests running (selftest 04:38:20Z to 05:08:36Z, verdict failed) and was not re-run; this later complete run is the closing evidence by the owner's rule. No migration, no S8.
