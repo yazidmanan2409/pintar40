@@ -36,6 +36,11 @@ begin
   s := dunia.sekolah('k1sdl', 'SD Sintetis smp Nusantara', 'dunia-sd-nusantara', 'NSN', 'Asia/Jakarta', 'Sekolah Dasar', 'Kelas 5', '5A');
   perform dunia.staf('k1sdl.admin', 'admin.nusantara@dunia.pintar.test', 'Sintetis-NusantaraAdmin-83!', 'Lukman Hakim', 'INSTITUTION_ADMIN', s);
   perform dunia.murid_email('k1.sdlawan', 'murid.sdlawan@dunia.pintar.test', 'Sintetis-K1Sdl-84!', 'Mira Safitri', 'k1sdl.sekolah', 'k1sdl.ta', 'k1sdl.prog', array['k1sdl.ang', 'k1sdl.kelas'], 'k1sdl.admin', true);
+  -- 8 Bob's «Kelas 1» case (16 Dec 01:03Z), as the journey's S7 builds it: an «SD Sintetis …» school whose COHORT is named exactly «Kelas 1» (no «— TA» suffix) with a CLASS «Kelas 1A» under it → kamu
+  s := dunia.sekolah('k1sd1', 'SD Sintetis Kenanga', 'dunia-sd-kenanga', 'KNG', 'Asia/Jakarta', 'Sekolah Dasar', 'Kelas 1', 'Kelas 1A');
+  update public.org_nodes set name = 'Kelas 1' where id = dunia.ambil('k1sd1.ang')::uuid;
+  perform dunia.staf('k1sd1.admin', 'admin.kenanga@dunia.pintar.test', 'Sintetis-KenangaAdmin-85!', 'Nina Kartika', 'INSTITUTION_ADMIN', s);
+  perform dunia.murid_email('k1.kelas1', 'murid.kelas1@dunia.pintar.test', 'Sintetis-K1Kelas1-86!', 'Oki Firmansyah', 'k1sd1.sekolah', 'k1sd1.ta', 'k1sd1.prog', array['k1sd1.ang', 'k1sd1.kelas'], 'k1sd1.admin', true);
   -- 6 a class card with no enrolment → Anda
   insert into public.persons (display_name) values ('Indra Kartu Tanpa Kelas') returning id into p;
   perform dunia.sebagai('k1sd.admin');
@@ -46,5 +51,5 @@ begin
   update public.account_setup set state = 'COMPLETE', completed_at = now(), password_set_at = now(), name_confirmed_at = now()
    where account_id = (select id from public.accounts where auth_user_id = u);
   perform dunia.simpan('k1.kartu', jsonb_build_object('nama', 'Indra Kartu Tanpa Kelas', 'kartu', '9100000001', 'pin', '482915', 'person', p)::text);
-  raise notice 'dunia: K1: eight learners (SD, Sekolah, SMP, SD-SMP, two placements, a card with no enrolment, lowercase «sd», SD with a lowercase «smp»)';
+  raise notice 'dunia: K1: nine learners (SD, Sekolah, SMP, SD-SMP, two placements, a card with no enrolment, lowercase «sd», SD with a lowercase «smp»)';
 end $$;
