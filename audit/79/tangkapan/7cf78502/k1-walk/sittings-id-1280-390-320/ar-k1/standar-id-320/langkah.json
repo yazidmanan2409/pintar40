@@ -1,0 +1,384 @@
+{
+  "perjalanan": "ar-k1",
+  "nama": "AR-F/G/H K1 · the «kamu» register",
+  "lebar": 320,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia + K1 (sintetis)"
+  ],
+  "mulai": "2026-12-16T01:20:21.537Z",
+  "langkah": [
+    {
+      "id": "K1-k1_kelas1-belajar",
+      "judul": "k1.kelas1: /belajar",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-K1-k1_kelas1-belajar"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:20:32.497Z",
+      "url": "/belajar",
+      "ms": 2081
+    },
+    {
+      "id": "K1-k1_kelas1-belajar_hasil",
+      "judul": "k1.kelas1: /belajar/hasil",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-K1-k1_kelas1-belajar_hasil"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/hasil"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:20:34.578Z",
+      "url": "/belajar/hasil",
+      "ms": 2002
+    },
+    {
+      "id": "K1-k1_kelas1-belajar_sertifikat",
+      "judul": "k1.kelas1: /belajar/sertifikat",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-K1-k1_kelas1-belajar_sertifikat"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/sertifikat"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:20:36.580Z",
+      "url": "/belajar/sertifikat",
+      "ms": 2016
+    },
+    {
+      "id": "K1-k1_kelas1-akun",
+      "judul": "k1.kelas1: /akun",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-K1-k1_kelas1-akun"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/akun"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:20:38.596Z",
+      "url": "/akun",
+      "ms": 1807
+    },
+    {
+      "id": "K1-k1_smp7-belajar",
+      "judul": "k1.smp7: /belajar",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-K1-k1_smp7-belajar"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:20:50.370Z",
+      "url": "/belajar",
+      "ms": 2090
+    },
+    {
+      "id": "K1-k1_smp7-belajar_hasil",
+      "judul": "k1.smp7: /belajar/hasil",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-K1-k1_smp7-belajar_hasil"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/hasil"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:20:52.460Z",
+      "url": "/belajar/hasil",
+      "ms": 2036
+    },
+    {
+      "id": "K1-k1_smp7-belajar_sertifikat",
+      "judul": "k1.smp7: /belajar/sertifikat",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-K1-k1_smp7-belajar_sertifikat"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/sertifikat"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:20:54.496Z",
+      "url": "/belajar/sertifikat",
+      "ms": 2016
+    },
+    {
+      "id": "K1-k1_smp7-akun",
+      "judul": "k1.smp7: /akun",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-K1-k1_smp7-akun"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/akun"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:20:56.512Z",
+      "url": "/akun",
+      "ms": 1808
+    },
+    {
+      "id": "K1-w1_murid1-belajar",
+      "judul": "w1.murid1: /belajar",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-K1-w1_murid1-belajar"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:11.776Z",
+      "url": "/belajar",
+      "ms": 2054
+    },
+    {
+      "id": "K1-w1_murid1-belajar_hasil",
+      "judul": "w1.murid1: /belajar/hasil",
+      "hasil": "SAMPAI",
+      "layar": [
+        "10-K1-w1_murid1-belajar_hasil"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/hasil"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:13.831Z",
+      "url": "/belajar/hasil",
+      "ms": 2013
+    },
+    {
+      "id": "K1-w1_murid1-belajar_sertifikat",
+      "judul": "w1.murid1: /belajar/sertifikat",
+      "hasil": "SAMPAI",
+      "layar": [
+        "11-K1-w1_murid1-belajar_sertifikat"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/sertifikat"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:15.844Z",
+      "url": "/belajar/sertifikat",
+      "ms": 2033
+    },
+    {
+      "id": "K1-w1_murid1-akun",
+      "judul": "w1.murid1: /akun",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-K1-w1_murid1-akun"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/akun"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:17.877Z",
+      "url": "/akun",
+      "ms": 1773
+    },
+    {
+      "id": "K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76",
+      "judul": "w1.murid1: /belajar/f34e48be-ce51-485e-ba62-7d76d6bcaeea",
+      "hasil": "SAMPAI",
+      "layar": [
+        "13-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/f34e48be-ce51-485e-ba62-7d76d6bcaeea"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:19.650Z",
+      "url": "/belajar/f34e48be-ce51-485e-ba62-7d76d6bcaeea",
+      "ms": 2130
+    },
+    {
+      "id": "K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76",
+      "judul": "w1.murid1: /belajar/f34e48be-ce51-485e-ba62-7d76d6bcaeea/pelajaran/d1ac4e2f-f88d-4181-91b6-ff9ac18cb535",
+      "hasil": "SAMPAI",
+      "layar": [
+        "14-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/f34e48be-ce51-485e-ba62-7d76d6bcaeea/pelajaran/d1ac4e2f-f88d-4181-91b6-ff9ac18cb535"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:21.780Z",
+      "url": "/belajar/f34e48be-ce51-485e-ba62-7d76d6bcaeea/pelajaran/d1ac4e2f-f88d-4181-91b6-ff9ac18cb535",
+      "ms": 2084
+    },
+    {
+      "id": "K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76",
+      "judul": "w1.murid1: /belajar/f34e48be-ce51-485e-ba62-7d76d6bcaeea/pelajaran/e47e8936-2310-4e00-9243-cddc3db75aee",
+      "hasil": "SAMPAI",
+      "layar": [
+        "15-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/f34e48be-ce51-485e-ba62-7d76d6bcaeea/pelajaran/e47e8936-2310-4e00-9243-cddc3db75aee"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:23.864Z",
+      "url": "/belajar/f34e48be-ce51-485e-ba62-7d76d6bcaeea/pelajaran/e47e8936-2310-4e00-9243-cddc3db75aee",
+      "ms": 2067
+    },
+    {
+      "id": "K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76",
+      "judul": "w1.murid1: /belajar/f34e48be-ce51-485e-ba62-7d76d6bcaeea/pemetaan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "16-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/f34e48be-ce51-485e-ba62-7d76d6bcaeea/pemetaan"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:25.931Z",
+      "url": "/belajar/f34e48be-ce51-485e-ba62-7d76d6bcaeea/pemetaan",
+      "ms": 2067
+    },
+    {
+      "id": "K1-ds_a_murid1-belajar",
+      "judul": "ds.a.murid1: /belajar",
+      "hasil": "SAMPAI",
+      "layar": [
+        "17-K1-ds_a_murid1-belajar"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:41.834Z",
+      "url": "/belajar",
+      "ms": 2063
+    },
+    {
+      "id": "K1-ds_a_murid1-belajar_hasil",
+      "judul": "ds.a.murid1: /belajar/hasil",
+      "hasil": "SAMPAI",
+      "layar": [
+        "18-K1-ds_a_murid1-belajar_hasil"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/hasil"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:43.897Z",
+      "url": "/belajar/hasil",
+      "ms": 2036
+    },
+    {
+      "id": "K1-ds_a_murid1-belajar_sertifikat",
+      "judul": "ds.a.murid1: /belajar/sertifikat",
+      "hasil": "SAMPAI",
+      "layar": [
+        "19-K1-ds_a_murid1-belajar_sertifikat"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/sertifikat"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:45.933Z",
+      "url": "/belajar/sertifikat",
+      "ms": 1993
+    },
+    {
+      "id": "K1-ds_a_murid1-akun",
+      "judul": "ds.a.murid1: /akun",
+      "hasil": "SAMPAI",
+      "layar": [
+        "20-K1-ds_a_murid1-akun"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/akun"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:47.926Z",
+      "url": "/akun",
+      "ms": 1807
+    },
+    {
+      "id": "K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4",
+      "judul": "ds.a.murid1: /belajar/4c1697c1-12d8-41d1-9760-bba4f62a39d5",
+      "hasil": "SAMPAI",
+      "layar": [
+        "21-K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/4c1697c1-12d8-41d1-9760-bba4f62a39d5"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:49.733Z",
+      "url": "/belajar/4c1697c1-12d8-41d1-9760-bba4f62a39d5",
+      "ms": 2064
+    },
+    {
+      "id": "K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4",
+      "judul": "ds.a.murid1: /belajar/4c1697c1-12d8-41d1-9760-bba4f62a39d5/pelajaran/cae53fa3-68f9-4c15-a4c5-e1c5fcebb2a2",
+      "hasil": "SAMPAI",
+      "layar": [
+        "22-K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/4c1697c1-12d8-41d1-9760-bba4f62a39d5/pelajaran/cae53fa3-68f9-4c15-a4c5-e1c5fcebb2a2"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:51.797Z",
+      "url": "/belajar/4c1697c1-12d8-41d1-9760-bba4f62a39d5/pelajaran/cae53fa3-68f9-4c15-a4c5-e1c5fcebb2a2",
+      "ms": 2047
+    },
+    {
+      "id": "K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4",
+      "judul": "ds.a.murid1: /belajar/4c1697c1-12d8-41d1-9760-bba4f62a39d5/penguasaan",
+      "hasil": "SAMPAI",
+      "layar": [
+        "23-K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4"
+      ],
+      "amatan": [],
+      "data": {
+        "url": "/belajar/4c1697c1-12d8-41d1-9760-bba4f62a39d5/penguasaan"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T01:21:53.844Z",
+      "url": "/belajar/4c1697c1-12d8-41d1-9760-bba4f62a39d5/penguasaan",
+      "ms": 2071
+    }
+  ],
+  "selesai": "2026-12-16T01:21:55.915Z",
+  "sampai_akhir": true
+}

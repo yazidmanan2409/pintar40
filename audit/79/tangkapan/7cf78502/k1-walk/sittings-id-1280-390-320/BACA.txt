@@ -1,0 +1,86 @@
+EVIDENCE PACKAGE · AR-F/G/H K1 AFTER walk
+Run validity: ACCEPTED
+Product commit: 7cf78502927bf76c4d7e97ef14698dbeb79ae57d (siap.sh --app READY: siap: disk ok (45.7G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 941 from /home/user/ard2, stamped 7cf78502927b); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-k1-k1sit5-id); READY; last migration after load 20270202100000)
+Script commit: 78fcb322e7b7d84b8101e558be4f7ba6b22a554c
+Run: 2026-12-16T01:16:00.292Z to 2026-12-16T01:21:56.414Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/k1-stage: 7cf78502927bf76c4d7e97ef14698dbeb79ae57d at the start (2026-12-16T01:16:01.445Z), 7cf78502927bf76c4d7e97ef14698dbeb79ae57d at the end (2026-12-16T01:21:55.956Z); asked 7cf78502927bf76c4d7e97ef14698dbeb79ae57d: SAME
+Steps: 69 REACHED, 0 STOPPED. Assertions: 81 HIJAU, 0 MERAH (3 file(s) ar-k1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 69 PNG(s).
+Stated limit: the lesson, test and certificate pages that need an assignment or a certificate are walked for w1.murid1 only as far as /belajar links them; no certificate exists for any K1 persona, so the certificate pages are read as their empty state; EN has no register
+Files:
+  ar-k1/standar-id-1280/ar-k1.jsonl
+  ar-k1/standar-id-320/ar-k1.jsonl
+  ar-k1/standar-id-390/ar-k1.jsonl
+  ar-k1/standar-id-1280/langkah.json
+  ar-k1/standar-id-320/langkah.json
+  ar-k1/standar-id-390/langkah.json
+  ar-k1/standar-id-1280/01-K1-k1_kelas1-belajar.png
+  ar-k1/standar-id-1280/02-K1-k1_kelas1-belajar_hasil.png
+  ar-k1/standar-id-1280/03-K1-k1_kelas1-belajar_sertifikat.png
+  ar-k1/standar-id-1280/04-K1-k1_kelas1-akun.png
+  ar-k1/standar-id-1280/05-K1-k1_smp7-belajar.png
+  ar-k1/standar-id-1280/06-K1-k1_smp7-belajar_hasil.png
+  ar-k1/standar-id-1280/07-K1-k1_smp7-belajar_sertifikat.png
+  ar-k1/standar-id-1280/08-K1-k1_smp7-akun.png
+  ar-k1/standar-id-1280/09-K1-w1_murid1-belajar.png
+  ar-k1/standar-id-1280/10-K1-w1_murid1-belajar_hasil.png
+  ar-k1/standar-id-1280/11-K1-w1_murid1-belajar_sertifikat.png
+  ar-k1/standar-id-1280/12-K1-w1_murid1-akun.png
+  ar-k1/standar-id-1280/13-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76.png
+  ar-k1/standar-id-1280/14-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76.png
+  ar-k1/standar-id-1280/15-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76.png
+  ar-k1/standar-id-1280/16-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76.png
+  ar-k1/standar-id-1280/17-K1-ds_a_murid1-belajar.png
+  ar-k1/standar-id-1280/18-K1-ds_a_murid1-belajar_hasil.png
+  ar-k1/standar-id-1280/19-K1-ds_a_murid1-belajar_sertifikat.png
+  ar-k1/standar-id-1280/20-K1-ds_a_murid1-akun.png
+  ar-k1/standar-id-1280/21-K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4.png
+  ar-k1/standar-id-1280/22-K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4.png
+  ar-k1/standar-id-1280/23-K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4.png
+  ar-k1/standar-id-320/01-K1-k1_kelas1-belajar.png
+  ar-k1/standar-id-320/02-K1-k1_kelas1-belajar_hasil.png
+  ar-k1/standar-id-320/03-K1-k1_kelas1-belajar_sertifikat.png
+  ar-k1/standar-id-320/04-K1-k1_kelas1-akun.png
+  ar-k1/standar-id-320/05-K1-k1_smp7-belajar.png
+  ar-k1/standar-id-320/06-K1-k1_smp7-belajar_hasil.png
+  ar-k1/standar-id-320/07-K1-k1_smp7-belajar_sertifikat.png
+  ar-k1/standar-id-320/08-K1-k1_smp7-akun.png
+  ar-k1/standar-id-320/09-K1-w1_murid1-belajar.png
+  ar-k1/standar-id-320/10-K1-w1_murid1-belajar_hasil.png
+  ar-k1/standar-id-320/11-K1-w1_murid1-belajar_sertifikat.png
+  ar-k1/standar-id-320/12-K1-w1_murid1-akun.png
+  ar-k1/standar-id-320/13-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76.png
+  ar-k1/standar-id-320/14-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76.png
+  ar-k1/standar-id-320/15-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76.png
+  ar-k1/standar-id-320/16-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76.png
+  ar-k1/standar-id-320/17-K1-ds_a_murid1-belajar.png
+  ar-k1/standar-id-320/18-K1-ds_a_murid1-belajar_hasil.png
+  ar-k1/standar-id-320/19-K1-ds_a_murid1-belajar_sertifikat.png
+  ar-k1/standar-id-320/20-K1-ds_a_murid1-akun.png
+  ar-k1/standar-id-320/21-K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4.png
+  ar-k1/standar-id-320/22-K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4.png
+  ar-k1/standar-id-320/23-K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4.png
+  ar-k1/standar-id-390/01-K1-k1_kelas1-belajar.png
+  ar-k1/standar-id-390/02-K1-k1_kelas1-belajar_hasil.png
+  ar-k1/standar-id-390/03-K1-k1_kelas1-belajar_sertifikat.png
+  ar-k1/standar-id-390/04-K1-k1_kelas1-akun.png
+  ar-k1/standar-id-390/05-K1-k1_smp7-belajar.png
+  ar-k1/standar-id-390/06-K1-k1_smp7-belajar_hasil.png
+  ar-k1/standar-id-390/07-K1-k1_smp7-belajar_sertifikat.png
+  ar-k1/standar-id-390/08-K1-k1_smp7-akun.png
+  ar-k1/standar-id-390/09-K1-w1_murid1-belajar.png
+  ar-k1/standar-id-390/10-K1-w1_murid1-belajar_hasil.png
+  ar-k1/standar-id-390/11-K1-w1_murid1-belajar_sertifikat.png
+  ar-k1/standar-id-390/12-K1-w1_murid1-akun.png
+  ar-k1/standar-id-390/13-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76.png
+  ar-k1/standar-id-390/14-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76.png
+  ar-k1/standar-id-390/15-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76.png
+  ar-k1/standar-id-390/16-K1-w1_murid1-belajar_f34e48be_ce51_485e_ba62_7d76.png
+  ar-k1/standar-id-390/17-K1-ds_a_murid1-belajar.png
+  ar-k1/standar-id-390/18-K1-ds_a_murid1-belajar_hasil.png
+  ar-k1/standar-id-390/19-K1-ds_a_murid1-belajar_sertifikat.png
+  ar-k1/standar-id-390/20-K1-ds_a_murid1-akun.png
+  ar-k1/standar-id-390/21-K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4.png
+  ar-k1/standar-id-390/22-K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4.png
+  ar-k1/standar-id-390/23-K1-ds_a_murid1-belajar_4c1697c1_12d8_41d1_9760_bba4.png
