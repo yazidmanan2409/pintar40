@@ -349,17 +349,23 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
     await keluar(j).catch(() => {}); await masuk(j, "w18.kaprodi", tunggu);
     const ids = String(baca("select k.id || ':' || k.status from public.key_corrections k order by k.status, k.id")).trim().split(/\s+/).filter(Boolean);
     const kata = /(hasil berubah|results? change)/;
-    let satuAda = false;
+    let satuAda = false; let banyakAda = false;
     for (const [i, x] of ids.entries()) {
       const [id] = x.split(":");
       await ke(`/studio/tinjau/kunci/${id}`);
       const r = await j.page.evaluate(() => { const d = document.querySelector("[data-kunci-dampak]"); return { n: d?.getAttribute("data-sesi") ?? null, bila: [...(d?.querySelectorAll("p") ?? [])].map((p) => (p.textContent ?? "").replace(/\s+/g, " ").trim()).find((t) => /Bila kunci|If the key/.test(t)) ?? null }; });
-      if (r.bila && /: 1 (hasil|result)/.test(r.bila)) { satuAda = true; P.nyatakan(`S1-BILA-kunci-${i}`, "kunci page, impact line at a count of 1", true, { id: id.slice(0, 8), n: r.n, bila: r.bila }); }
+      if (r.bila) {
+        const BENAR = process.env.AUDIT_BAHASA === "en" ? /^If the key is corrected: results that change: \d+ · /.test(r.bila) : /^Bila kunci diperbaiki: \d+ hasil berubah · /.test(r.bila);
+        const jumlah = (r.bila.match(/(\d+)/) ?? [])[1];
+        if (jumlah === "1") satuAda = true; else if (jumlah && jumlah !== "0") banyakAda = true;
+        P.nyatakan(`S1-BILA-kunci-${i}`, `kunci page, impact line at a count of ${jumlah}`, SEBELUM ? true : BENAR, { id: id.slice(0, 8), n: r.n, bila: r.bila, jumlah });
+      }
     }
-    if (!satuAda) P.nyatakan("S1-BILA-kunci", "no kunci page with a count of 1 was found", false, { ids: ids.length });
+    if (!satuAda) P.nyatakan("S1-BILA-kunci-1", "no kunci page with a count of 1 was found", false, { ids: ids.length });
+    if (!banyakAda) P.nyatakan("S1-BILA-kunci-banyak", "no kunci page with a count above 1 was found", false, { ids: ids.length });
     // the panel: a question with exactly one finished sitting
     await keluar(j).catch(() => {}); await masuk(j, "w14.admin", tunggu);
-    const baris = String(baca("select m.course_id || ':' || p.item_id from public.presented_items p join public.assessment_sessions s on s.id = p.session_id join public.items i on i.id = p.item_id join public.lessons l on l.id = i.lesson_id join public.modules m on m.id = l.module_id where s.status = 'FINISHED' group by m.course_id, p.item_id having count(distinct s.id) = 1 order by 1 limit 6")).trim().split(/\s+/).filter(Boolean);
+    const baris = String(baca("select m.course_id || ':' || p.item_id from public.presented_items p join public.assessment_sessions s on s.id = p.session_id join public.items i on i.id = p.item_id join public.lessons l on l.id = i.lesson_id join public.modules m on m.id = l.module_id where public.hasil_terkini_id(s.id) is not null group by m.course_id, p.item_id having count(distinct s.id) = 1 order by 1 limit 25")).trim().split(/\s+/).filter(Boolean);
     let panelSatu = false;
     for (const [i, b] of baris.entries()) {
       const [kursus, item] = b.split(":");
@@ -369,11 +375,21 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
         await ke(`/studio/paket/${kursus}?pelajaran=${pel}&kunci=${item}&langkah=2&baru=B&alasan=${encodeURIComponent("Sintetis: kunci diperiksa ulang untuk audit S1.")}#kunci-${item}`);
         const r = await j.page.evaluate((item) => { const d = document.getElementById(`kunci-${item}`)?.querySelector("[data-kunci-dampak]"); return d ? [...d.querySelectorAll("p")].map((p) => (p.textContent ?? "").replace(/\s+/g, " ").trim()) : null; }, item);
         const bila = (r ?? []).find((t) => /Bila kunci|If the key/.test(t));
-        if (bila && /: 1 (hasil|result)/.test(bila)) { panelSatu = true; P.nyatakan(`S1-BILA-panel-${i}`, "request panel, impact line at a count of 1", true, { kursus: kursus.slice(0, 8), item: item.slice(0, 8), baris: r }); break; }
+        if (bila && /(: 1 (hasil|result)|results that change: 1 )/.test(bila)) { panelSatu = true; const BENAR = process.env.AUDIT_BAHASA === "en" ? /^If the key is corrected: results that change: 1 · /.test(bila) : /^Bila kunci diperbaiki: 1 hasil berubah · /.test(bila); P.nyatakan(`S1-BILA-panel-${i}`, "request panel, impact line at a count of 1", SEBELUM ? true : BENAR, { kursus: kursus.slice(0, 8), item: item.slice(0, 8), baris: r }); break; }
       }
       if (panelSatu) break;
     }
     if (!panelSatu) P.nyatakan("S1-BILA-panel", "no question with a count of 1 reachable in the panel", false, { dicoba: baris.length });
+    {
+      const wv = D["w14.bab"]; const w = typeof wv === "string" ? JSON.parse(wv) : wv; const A = String(D["s1.soal_a"]).replace(/"/g, "");
+      await ke(`/studio/paket/${w.kursus}`);
+      const par = await j.page.evaluate(() => ((document.querySelector("a[href*='pelajaran=']")?.getAttribute("href") ?? "").match(/pelajaran=([^&#]+)/) ?? [])[1] ?? "1");
+      await ke(`/studio/paket/${w.kursus}?pelajaran=${par}&kunci=${A}&langkah=2&baru=B&alasan=${encodeURIComponent("Sintetis: kunci diperiksa ulang untuk audit S1.")}#kunci-${A}`);
+      const r = await j.page.evaluate((A) => { const d = document.getElementById(`kunci-${A}`)?.querySelector("[data-kunci-dampak]"); return d ? [...d.querySelectorAll("p")].map((p) => (p.textContent ?? "").replace(/\s+/g, " ").trim()) : null; }, A);
+      const bila = (r ?? []).find((t) => /Bila kunci|If the key/.test(t)) ?? "";
+      const BENAR = process.env.AUDIT_BAHASA === "en" ? /^If the key is corrected: results that change: (?!1 )\d+ · /.test(bila) : /^Bila kunci diperbaiki: (?!1 )\d+ hasil berubah · /.test(bila);
+      P.nyatakan("S1-BILA-panel-banyak", "request panel, impact line at a count above 1", SEBELUM ? true : BENAR, { baris: r });
+    }
   }
   if (BAGIAN === "peta") {
     const pilihKonteks = async () => { const b = j.page.locator("[data-pemilih=konteks] button[data-konteks]"); const n = await b.count(); const nama = []; for (let i = 0; i < Math.min(n, 12); i++) nama.push(RAPI(await b.nth(i).innerText().catch(() => ""))); return { n, nama }; };

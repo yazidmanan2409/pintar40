@@ -1,0 +1,15 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · bila",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-16T12:24:57.497Z",
+  "langkah": [],
+  "selesai": "2026-12-16T12:26:07.901Z",
+  "sampai_akhir": true
+}
