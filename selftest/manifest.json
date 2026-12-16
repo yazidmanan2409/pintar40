@@ -9803,6 +9803,11 @@
       "id": "S2A-B02",
       "runner": "static",
       "proves": "AR-79 S2a, selftest/s2a-pulih.test.ts executes src/lib/isian.ts (compiled in memory) on a form with an eligible field, a hidden identity field, an unclassified field, a PIN, a confirmation, a password and a file: the save keeps the eligible field and the hidden identity only, and the restore puts back the eligible field only; three plants are each red"
+    },
+    {
+      "id": "S2A-A01",
+      "runner": "static",
+      "proves": "AR-79 S2a (Bob 20:29Z; Z-UX's 20:23Z finding), selftest/s2a-aksi.test.ts executes the real Studio actions (src/app/studio/actions.ts) with only the framework and the client stubbed: pressing Pindahkan with no target chosen (from the package page and from Pustaka) and the library grant with no school chosen are refused where the form is, by the field the form names, never at /studio, and the same press twice gives the same address; a post without the page's own hidden ids still goes to /studio; no typed value is in any address"
     }
   ]
 }
