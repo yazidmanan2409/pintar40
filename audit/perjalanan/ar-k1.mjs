@@ -26,7 +26,7 @@ const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi
 const KAMU = /\b(?:kamu|kau|\w{2,}mu)\b/gi;
 const ANDA = /\bAnda\b/g;
 const PERSONA = [
-  ...(SITTINGS ? [["k1.kelas1", "kamu", false], ["w1.murid1", "kamu", true], ["ds.a.murid1", "anda", false]] : [["k1.sd", "kamu", false], ["k1.kelas1", "kamu", false], ["k1.sek", "anda", false], ["k1.smp", "anda", false], ["k1.sdsmp", "anda", false], ["k1.dua", "anda", false], ["k1.sdkecil", "anda", false], ["k1.sdlawan", "anda", false], ["k1.kartu", "anda", true], ["w1.murid1", "kamu", true]]),
+  ...(SITTINGS ? [["k1.kelas1", "kamu", false], ["k1.smp7", "anda", false], ["w1.murid1", "kamu", true], ["ds.a.murid1", "anda", false]] : [["k1.sd", "kamu", false], ["k1.kelas1", "kamu", false], ["k1.smp7", "anda", false], ["k1.sek", "anda", false], ["k1.smp", "anda", false], ["k1.sdsmp", "anda", false], ["k1.dua", "anda", false], ["k1.sdkecil", "anda", false], ["k1.sdlawan", "anda", false], ["k1.kartu", "anda", true], ["w1.murid1", "kamu", true]]),
 ];
 let D;
 let merahSemua = 0;

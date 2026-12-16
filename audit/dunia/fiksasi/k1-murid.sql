@@ -41,6 +41,11 @@ begin
   update public.org_nodes set name = 'Kelas 1' where id = dunia.ambil('k1sd1.ang')::uuid;
   perform dunia.staf('k1sd1.admin', 'admin.kenanga@dunia.pintar.test', 'Sintetis-KenangaAdmin-85!', 'Nina Kartika', 'INSTITUTION_ADMIN', s);
   perform dunia.murid_email('k1.kelas1', 'murid.kelas1@dunia.pintar.test', 'Sintetis-K1Kelas1-86!', 'Oki Firmansyah', 'k1sd1.sekolah', 'k1sd1.ta', 'k1sd1.prog', array['k1sd1.ang', 'k1sd1.kelas'], 'k1sd1.admin', true);
+  -- 9 Daisy's «Kelas 7» case (16 Dec 01:08Z): an «SMP Sintetis …» school whose COHORT is named exactly «Kelas 7» (no «— TA» suffix), CLASS «Kelas 7A» → Anda, and its own tour
+  s := dunia.sekolah('k1smp7', 'SMP Sintetis Teratai', 'dunia-smp-teratai', 'TRT', 'Asia/Jakarta', 'SMP', 'Kelas 7', 'Kelas 7A');
+  update public.org_nodes set name = 'Kelas 7' where id = dunia.ambil('k1smp7.ang')::uuid;
+  perform dunia.staf('k1smp7.admin', 'admin.teratai@dunia.pintar.test', 'Sintetis-TerataiAdmin-87!', 'Putri Anggun', 'INSTITUTION_ADMIN', s);
+  perform dunia.murid_email('k1.smp7', 'murid.smp7@dunia.pintar.test', 'Sintetis-K1Smp7-88!', 'Rina Maharani', 'k1smp7.sekolah', 'k1smp7.ta', 'k1smp7.prog', array['k1smp7.ang', 'k1smp7.kelas'], 'k1smp7.admin', true);
   -- 6 a class card with no enrolment → Anda
   insert into public.persons (display_name) values ('Indra Kartu Tanpa Kelas') returning id into p;
   perform dunia.sebagai('k1sd.admin');
@@ -51,5 +56,5 @@ begin
   update public.account_setup set state = 'COMPLETE', completed_at = now(), password_set_at = now(), name_confirmed_at = now()
    where account_id = (select id from public.accounts where auth_user_id = u);
   perform dunia.simpan('k1.kartu', jsonb_build_object('nama', 'Indra Kartu Tanpa Kelas', 'kartu', '9100000001', 'pin', '482915', 'person', p)::text);
-  raise notice 'dunia: K1: nine learners (SD, Sekolah, SMP, SD-SMP, two placements, a card with no enrolment, lowercase «sd», SD with a lowercase «smp»)';
+  raise notice 'dunia: K1: ten learners (SD, Sekolah, SMP, SD-SMP, two placements, a card with no enrolment, lowercase «sd», SD with a lowercase «smp»)';
 end $$;
