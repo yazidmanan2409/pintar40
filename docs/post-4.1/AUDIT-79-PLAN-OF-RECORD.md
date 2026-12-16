@@ -4882,3 +4882,6 @@ Z-UX built a synthetic movable-release fixture (s2a-pindah.sql) and walked the r
 
 ### 17 Dec · KB-A access held (owner)
 The owner creates the empty private restricted repository and locks it down first. No access is granted until Sharon names the exact GitHub identity meant by «the engineering account» and whether it is dedicated or shared. If shared, KB-A stays owner-only for now (inviting a shared identity would give every session using it access, which reverses the decision to keep the shared account out). For the GitHub App: only the restricted repository selected, permissions reviewed before granting. Each account holder completes their own sign-in and two-factor setup.
+
+### 17 Dec · KB-A owner-only; restricted-message discipline; S2a eligible fields (owner)
+KB-A is created private and owner-only for now: no collaborator and no app while the engineering identity is confirmed. Restricted material: messages carry summaries, section numbers and record IDs only; the owner enters full text into KB-A through his own sign-in; drafts in sessions are deleted once he confirms entry. S2a: walking each converted form before freeze is the approach; «typed input comes back» means only eligible fields, while destructive confirmations and sensitive recovery inputs stay cleared (explicit walk rows with plants); final verification stays on the frozen commit.
