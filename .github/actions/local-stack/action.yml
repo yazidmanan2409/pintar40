@@ -30,24 +30,33 @@ runs:
       working-directory: ${{ inputs.working-directory }}
       run: |
         npx --no-install supabase --version
-        # Fix at the cause (12 Nov; journeys run 43272615741, the third «address already in use» on 54322 after 7 Nov's
-        # CI 42376999983 and 42377635978): the stack's host ports 54320-54329 lie in Linux's ephemeral range (32768-60999),
-        # so an outbound connection made before the stack starts (npm ci, Docker's image pulls) can be given 54322 as its
-        # source port, and the database then cannot bind it. Reserved here, no outbound connection is given one of them.
-        sudo sysctl -q -w net.ipv4.ip_local_reserved_ports=54320-54329
+        # the stack's host ports are kept out of the ephemeral range: appended to the setting, read back, a miss fails (CI-T2)
+        bash "$GITHUB_ACTION_PATH/reserve-ports.sh"
+        # CI-T2 (diagnostic): what holds the stack's host ports, said when a start fails. Only ports 54320-54329 are named;
+        # nothing else of the host (no environment, no other socket, no process list) is printed. `ss -tanpe` shows
+        # listening AND connected sockets (a connected socket holds its local port; `ss -l` cannot show one), with the
+        # owning process where visible (it needs root); the reserved-ports value is read back; each line is best effort
+        # and can never fail the step.
+        porta() {
+          echo "::group::who holds the stack's host ports 54320-54329 (diagnostic)"
+          (echo "net.ipv4.ip_local_reserved_ports = $(sysctl -n net.ipv4.ip_local_reserved_ports)") || true
+          (echo "net.ipv4.ip_local_port_range = $(sysctl -n net.ipv4.ip_local_port_range)") || true
+          (sudo -n ss -tanpe '( sport ge :54320 and sport le :54329 ) or ( dport ge :54320 and dport le :54329 )' 2>&1 || ss -tane '( sport ge :54320 and sport le :54329 ) or ( dport ge :54320 and dport le :54329 )' 2>&1) || true
+          (docker ps -a --format '{{.Names}} {{.Status}} {{.Ports}}') || true
+          echo "::endgroup::"
+        }
         if [ -n "$(docker ps -q --filter name=supabase_db_)" ]; then
           echo "The job's stack is running: reused. The reset below gives this use a fresh database."
         else
           npx --no-install supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta,mailpit || {
             # 7 Nov (CI 42376999983, 42377635978): on a fresh runner Docker refused the database's host port 54322 as
             # «already in use» before anything of ours ran. Say who holds it, clear the half-started stack, try once more;
-            # a second refusal fails the step as before.
+            # a second refusal says it again and fails the step as before.
             echo "::warning::supabase start failed; the ports and containers as found, then one retry"
-            (ss -ltnp 2>/dev/null | grep -E ':543[0-9][0-9]\b' || true)
-            (docker ps -a --format '{{.Names}} {{.Status}} {{.Ports}}' || true)
+            porta
             npx --no-install supabase stop --no-backup || true
             sleep 10
-            npx --no-install supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta,mailpit
+            npx --no-install supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta,mailpit || { echo "::warning::the retry failed too; the ports as found"; porta; exit 1; }
           }
         fi
     - name: Reset database (clean install of every migration + synthetic seed)
