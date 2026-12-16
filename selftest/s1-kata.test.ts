@@ -1,7 +1,7 @@
 /**
- * AR-79 · S1 · THE WORDS (Daisy's ARS1-KATA.md and alat/ars1-harapan.json, 16 Dec, eleven keys; Sharon's S1 ruling).
+ * AR-79 · S1 · THE WORDS (Daisy's ARS1-KATA.md and alat/ars1-harapan.json, 16 Dec, ten keys; Sharon's S1 ruling).
  *
- *   S1-K01  the eleven texts, Indonesian and English, are exactly the expected ones in src/lib/hle.ts: the accepted-draft line, the
+ *   S1-K01  the ten texts, Indonesian and English, are exactly the expected ones in src/lib/hle.ts: the accepted-draft line, the
  *           key-correction page's «pengerjaan» (never «sesi» for a sitting) and its singular forms, the L-125 sentence that says the
  *           statement is unticked and describes nothing that matched; a plant changes
  *           one character of each of three texts and is red.
@@ -60,7 +60,7 @@ export const s1KataTests: SelfTest[] = [
         const tanam = (kk: string, l: "id" | "en") => baca(kk, l).replace(/e/, "E");
         c.expect(bedaDariHarapan((kk, l) => (kk === k ? tanam(kk, l) : baca(kk, l))).length > 0, `plant not caught: one character of ${k} changed`);
       }
-      return c.verdict("reads the copy table src/lib/hle.ts (the eleven texts, Indonesian and English, of Daisy's ARS1 words: the accepted-draft line, the key-correction page's «pengerjaan» and its singular forms, the L-125 sentence that says the statement is unticked and describes nothing that matched) and finds each exactly the expected text; no key-correction text says «sesi» and none of the singular English forms says «sittings»; three plants (one character of three texts changed) are each red");
+      return c.verdict("reads the copy table src/lib/hle.ts (the ten texts, Indonesian and English, of Daisy's ARS1 words: the accepted-draft line, the key-correction page's «pengerjaan» and its singular forms, the L-125 sentence that says the statement is unticked and describes nothing that matched) and finds each exactly the expected text; no key-correction text says «sesi» and none of the singular English forms says «sittings»; three plants (one character of three texts changed) are each red");
     },
   },
   {
