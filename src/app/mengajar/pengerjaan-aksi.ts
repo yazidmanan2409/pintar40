@@ -8,6 +8,7 @@ import { waktuSekolah } from "@/lib/pemeliharaan-kontrak";
 import { CARA_AKHIRI, MENIT_TAMBAHAN, kodePengerjaanDariGalat } from "@/lib/pengerjaan-kontrak";
 import { catatPenolakanHenti } from "@/lib/henti-catat";
 import { tolakBentuk, type HasilBentuk } from "@/lib/bentuk";
+import { catatGalat } from "@/lib/galat-kontrak";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -37,7 +38,7 @@ const siapa = (t: Tujuan, isi: Record<string, string>, jangkar: string): never =
 const tolak = async (db: any, t: Tujuan, tindakan: string, error: { code?: string | null; details?: string | null; message?: string } | null,
   isian: Record<string, string> = {}): Promise<never> => {
   const kode = kodePengerjaanDariGalat(error);
-  if (kode === "SITTING_FAILED") console.error(`[atur] ${tindakan} failed`, error?.code, error?.message);
+  if (kode === "SITTING_FAILED") catatGalat("atur", null, tindakan, error);
   await catatPenolakanHenti(db, t.sesi, kode, `atur ${tindakan}`);
   return siapa(t, { sesi: t.sesi, tindakan, kode, ...isian }, "atur");
 };
@@ -112,7 +113,7 @@ export async function ubahJadwalAksi(prev: HasilBentuk, fd: FormData): Promise<H
   });
   if (error) {
     const kode = kodePengerjaanDariGalat(error);
-    if (kode === "SITTING_FAILED") console.error("[jadwal] ubah_jadwal_penugasan failed", error?.code, error?.message);
+    if (kode === "SITTING_FAILED") catatGalat("jadwal", null, "ubah_jadwal_penugasan", error);
     await catatPenolakanHenti(db, la, kode, "jadwal");
     return tolakBentuk(prev, fd, NAMA_JADWAL, kode, kode === "SITTING_REASON_REQUIRED" ? "alasan" : null);
   }

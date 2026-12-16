@@ -3,7 +3,7 @@ import { randomInt } from "node:crypto";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseService } from "@/lib/supabase/service";
 import { cardEmail, deriveCardSecret } from "@/lib/card";
-import { rujukan } from "@/lib/galat-kontrak";
+import { catatGalat, catatGalatAuth, rujukan } from "@/lib/galat-kontrak";
 import { sasaranDalamKonteks, sekolahOrang } from "@/lib/konteks-server";
 import { galatBuat } from "@/components/aktivasi/hasil";
 
@@ -36,8 +36,9 @@ import { galatBuat } from "@/components/aktivasi/hasil";
  * any school's under «Seluruh platform», and a new person only there. A narrowing, never a permit; otherwise
  * CONTEXT_OTHER_PLACE (409), and nothing is asked or created.
  */
+type Mode = "EMAIL" | "CLASSROOM_CARD" | "NEW_PERSON";
 type Body = {
-  mode?: "EMAIL" | "CLASSROOM_CARD" | "NEW_PERSON";
+  mode?: Mode;
   person_id?: string;
   email?: string;
   display_name?: string;
@@ -64,11 +65,11 @@ export async function POST(request: Request) {
     const { data: name, error } = await caller.rpc("authorize_new_person", {
       p_display_name: body.display_name ?? "", p_email: email,
     });
-    if (error || typeof name !== "string") return refused("authorize_new_person", error);
+    if (error || typeof name !== "string") return refused("NEW_PERSON", "authorize_new_person", error);
     const { error: created } = await service.auth.admin.createUser({
       email, email_confirm: true, user_metadata: { display_name: name },
     });
-    if (created) return gagalBuat(created);
+    if (created) return gagalBuat("NEW_PERSON", created);
     return jawab({ status: 200, body: { ok: true, mode: body.mode } });
   }
 
@@ -85,11 +86,11 @@ export async function POST(request: Request) {
 
   if (body.mode === "EMAIL") {
     const { row, error } = await authorize("EMAIL", email, null);
-    if (error || !row) return refused("authorize_account_activation", error);
+    if (error || !row) return refused("EMAIL", "authorize_account_activation", error);
     const { error: created } = await service.auth.admin.createUser({
       email, email_confirm: true, user_metadata: { display_name: row.display_name },
     });
-    if (created) return gagalBuat(created);
+    if (created) return gagalBuat("EMAIL", created);
     return jawab({ status: 200, body: { ok: true, mode: body.mode } });
   }
 
@@ -100,14 +101,14 @@ export async function POST(request: Request) {
     const card = String(randomInt(1_000_000_000, 9_999_999_999));
     const pin = String(randomInt(0, 1_000_000)).padStart(6, "0");
     const { row, error } = await authorize("CLASSROOM_CARD", cardEmail(card), card);
-    if (error || !row) return refused("authorize_account_activation", error);
+    if (error || !row) return refused("CLASSROOM_CARD", "authorize_account_activation", error);
     const { error: created } = await service.auth.admin.createUser({
       email: cardEmail(card), password: deriveCardSecret(card, pin), email_confirm: true,
       user_metadata: { display_name: row.display_name },
     });
     if (!created) return jawab({ status: 200, body: { ok: true, mode: body.mode, card, pin } });
     if (!/already|exists|registered/i.test(created.message)) {
-      return gagalBuat(created);
+      return gagalBuat("CLASSROOM_CARD", created);
     }
   }
   return jawab({ status: 409, body: { ok: false, error: "create_failed" } });
@@ -118,15 +119,15 @@ export async function POST(request: Request) {
  * the database's or Auth's own sentence goes to the server log beside it and
  * never into the response (the screen never showed it: src/components/aktivasi/hasil.ts).
  */
-function refused(fn: string, error: { code?: string | null; message?: string | null } | null) {
+function refused(mode: Mode, fn: string, error: { code?: string | null; message?: string | null; details?: string | null } | null) {
   const ref = rujukan();
-  console.error(`[aktivasi ${ref}] ${fn} refused`, error?.code, error?.message);
+  catatGalat(`aktivasi ${mode}`, ref, fn, error);
   return jawab({ status: 403, body: { ok: false, error: "refused", ref } });
 }
 
-function gagalBuat(created: { code?: string | null; status?: number; message?: string | null }) {
+function gagalBuat(mode: Mode, created: { code?: string | null; status?: number; name?: string; message?: string | null }) {
   const ref = rujukan();
-  console.error(`[aktivasi ${ref}] auth.admin.createUser failed`, created.code ?? created.status, created.message);
+  catatGalatAuth(`aktivasi ${mode}`, ref, "auth.admin.createUser", created);
   // S-15: an address already registered is said apart from an outage or a limit (galatBuat)
   return jawab({ status: 409, body: { ok: false, error: galatBuat(created), ref } });
 }

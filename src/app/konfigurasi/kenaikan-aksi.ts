@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import { wajibDalamKonteks } from "@/lib/konteks-server";
-import { kodeGalat, rujukan } from "@/lib/galat-kontrak";
+import { kodeGalat, rujukan, catatGalat } from "@/lib/galat-kontrak";
 import { catatPenolakanHenti } from "@/lib/henti-catat";
 import { adalahUuid, dariForm, kodekan, urai } from "@/lib/kenaikan";
 
@@ -33,7 +33,7 @@ function kodeDari(error: { code?: string | null; message?: string | null; detail
   if (kode === "PROMO_STOPPED") return { kn_kode: kode, kn_n: /^\d+$/.test(error?.hint ?? "") ? error!.hint! : "" };
   if (kode !== "ACTION_FAILED") return { kn_kode: kode };
   const ref = rujukan();
-  console.error(`[kenaikan ${ref}] ${fn} failed`, error?.code, error?.message);
+  catatGalat("kenaikan", ref, fn, error);
   return { kn_kode: kode, kn_ref: ref };
 }
 
