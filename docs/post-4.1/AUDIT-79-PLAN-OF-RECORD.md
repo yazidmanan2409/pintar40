@@ -4911,3 +4911,6 @@ Sharon reviewed Second Eye's S2a answers (477eb358): the certificate forms move 
 
 ### 17 Dec 21:08Z · Second key custodian and unverified stop (owner)
 The owner starts identifying the second key's custodian now: that unblocks the nightly encrypted production backup but does not by itself give enforced two-person recovery. The unverified stop holds indefinitely for now, to be revisited after rehearsal; any future expiry would only end the pause, with the custodians still confirming every restore condition and the stand-in a contact only. The authorisation stays unsigned until the intended custodians demonstrate an isolated restore with their actual access.
+
+### 17 Dec 21:20Z · KB-A created (owner)
+The owner created the restricted repository under his account: private, no external collaborators, no installed apps, no deploy keys, no webhooks, hosting integration excluded. Sharon provides the exact transfer list (record IDs, commit-pinned source links); the owner performs the transfer and manual backup himself. No public record is trimmed until he confirms the restricted copies are complete. L1 and S2a continue independently.
