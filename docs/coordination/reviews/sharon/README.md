@@ -8,6 +8,7 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 
 | Work | Verdict | Commit | File |
 |---|---|---|---|
+| 2026-12-16 | H1-r1 CLOSED: #86 merged 86acf88b, main ci 49677782822 success 19/19 (00:33:31Z); no S8 | H1-r1-FINAL-829668c9.md |
 | 2026-12-15 | **H1-r1 @ 829668c9 FINAL** (PR #86): ci, journeys, Daisy, Z-UX walk, my 7 conditions; no migration, no S8 | H1-r1-FINAL-829668c9.md |
 | 2026-12-15 | Restart note: owner's pause, state of K1-r5, M1-r1, H1-r1 (S2 ruling for the resume) | RESTART-NOTE.md |
 | 2026-12-15 | H1-r1 @ 1ae787aa: content review, conditions 1 to 5 met; FINAL gates open | H1-r1-REVIEW-1ae787aa.md |
