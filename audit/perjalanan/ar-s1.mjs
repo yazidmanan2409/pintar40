@@ -1,0 +1,265 @@
+// S1-r1 walk (Z-UX): sheet audit/79/S1-VERIFICATION-SHEET-DRAFT.md. AUDIT_S1_PART = terbuka | form | berbagi (shared device) | jalan (the author journey). AUDIT_S1_MODE=sebelum records only.
+import { appendFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { gerbang, periksaMigrasi } from "./gerbang.mjs";
+import { tulisPaket, kodeKeluar } from "./paket.mjs";
+import { APP, LEBAR, dunia, jalan, keluar, lewatiTur, masukEmail, muatUlang, pilihBahasa } from "./lib.mjs";
+
+const RAPI = (t) => (t ?? "").replace(/\s+/g, " ").trim();
+const BAGIAN = process.env.AUDIT_S1_PART ?? "terbuka";
+const SEBELUM = process.env.AUDIT_S1_MODE === "sebelum";
+const TANAM = new Set((process.env.AUDIT_S1_TANAM ?? "").split(",").map((x) => x.trim()).filter(Boolean));
+const MULAI_RUN = new Date().toISOString();
+const OUT_RUN = process.env.AUDIT_OUT ?? "audit-out/perjalanan";
+const AKAR_RUN = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+let GERBANG;
+try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); } catch (e) { console.error(e.message); process.exit(3); }
+const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
+let D; let merahSemua = 0;
+const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [] }[BAGIAN] ?? [];
+for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.split(",").map(Number) : LEBAR)) {
+  muat(...FIKSASI);
+  D = dunia();
+  const j = await jalan({ perjalanan: "ar-s1", lebar, zona: "WIB", nama: `S1-r1 · ${BAGIAN}`, label: ["bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"] });
+  const P = pemeriksa(j);
+  const tunggu = async () => { await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(900); };
+  const ke = async (path) => { await j.page.goto(`${APP}${path}`, { waitUntil: "domcontentloaded" }).catch(() => {}); await tunggu(); };
+  await keluar(j).catch(() => {});
+  await masuk(j, BAGIAN === "form" || BAGIAN === "berbagi" ? "smp.admin" : "w14.admin", tunggu);
+  if (BAGIAN === "terbuka") {
+    const wv = D["w14.bab"]; const w = typeof wv === "string" ? JSON.parse(wv) : (wv ?? {});
+    const kursus = w.kursus;
+    const A = String(D["s1.soal_a"]).replace(/"/g, ""), B = String(D["s1.soal_b"]).replace(/"/g, "");
+    await ke(`/studio/paket/${kursus}`);
+    const pel = await j.page.evaluate(() => { const a = [...document.querySelectorAll("a[href*='pelajaran=']")].map((x) => x.getAttribute("href")); return a; });
+    j.catat?.("pelajaran-tautan", pel.slice(0, 5));
+    P.nyatakan("S1-T0", "the package page opens for w14.admin", pel.length > 0, { kursus, A, B, tautan: pel.slice(0, 6) });
+    const par = (pel[0] ?? "").match(/pelajaran=([^&#]+)/)?.[1] ?? "1";
+    for (const [nama, id, harap] of [["A", A, 2], ["B", B, 1]]) {
+      await j.langkah(`S1-T-${nama}`, `the request panel, step 2, for question ${nama}`, async ({ foto, data }) => {
+        await ke(`/studio/paket/${kursus}?pelajaran=${par}&kunci=${id}&langkah=2&baru=B&alasan=${encodeURIComponent("Sintetis: kunci diperiksa ulang untuk audit S1.")}#kunci-${id}`);
+        const r = await j.page.evaluate((id) => { const p = document.getElementById(`kunci-${id}`); const d = p?.querySelector("[data-kunci-dampak]"); return { panel: !!p, teks: (d?.textContent ?? "").replace(/\s+/g, " ").trim(), paragraf: [...(d?.querySelectorAll("p") ?? [])].map((x) => (x.textContent ?? "").replace(/\s+/g, " ").trim()) }; }, id);
+        data("panel", r); await foto(`s1-terbuka-${nama}`);
+        const terbuka = r.paragraf.find((x) => /belum selesai|not yet finished/.test(x)) ?? "";
+        P.nyatakan(`S1-T-${nama}`, `open-sitting line for ${nama}`, r.panel && terbuka.length > 0 && (harap === 1 ? /^1 /.test(terbuka) : new RegExp(`^${harap} `).test(terbuka)), { harap, terbuka, paragraf: r.paragraf });
+      });
+    }
+  }
+  if (BAGIAN === "form") {
+    const keadaan = async () => j.page.evaluate(() => {
+      const f = document.getElementById("definisi-baru"); const ae = document.activeElement;
+      const bid = (n) => { const e = document.getElementById(`definisi-baru-${n}`); if (!e) return null; const d = (e.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
+        return { nilai: e.value, invalid: e.getAttribute("aria-invalid") === "true", describedby: d, fokus: ae === e, garis: d.map((x) => { const g = document.getElementById(x); return g ? { id: x, alert: g.getAttribute("role") === "alert" || !!g.closest("[role=alert]"), teks: (g.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 160) } : null; }).filter(Boolean) }; };
+      const alerts = [...document.querySelectorAll("[role=alert]")].map((a) => ({ id: a.id, teks: (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 160), dalam: !!f && f.contains(a) }));
+      return { form: !!f, novalidate: !!f && f.noValidate, course: bid("course"), judul: bid("judul"), jumlah: bid("jumlah"), alerts, url: location.pathname + location.search, gulir_datar: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1, fokus_di: ae ? `${ae.tagName.toLowerCase()}#${ae.id || "-"}` : null,
+        isian: Object.keys(sessionStorage).filter((k) => k.startsWith("pintar:isian:")) };
+    });
+    const tolak = async (kode, judulLangkah, judul, jumlah, bidang, pilihCourse = true) => {
+      await j.langkah(kode, judulLangkah, async ({ foto, data }) => {
+        await ke("/studio/definisi");
+        const sel = j.page.locator("#definisi-baru-course"); const opsi = await sel.locator("option:not([disabled])").first().getAttribute("value").catch(() => null);
+        if (opsi && pilihCourse) await sel.selectOption(opsi);
+        await j.page.locator("#definisi-baru-judul").fill(judul); await j.page.locator("#definisi-baru-jumlah").fill(String(jumlah));
+        const tb = j.page.locator("#definisi-baru button[type=submit], #definisi-baru button:not([type])").first(); await j.tekan(tb, 120); await tunggu();
+        await j.page.waitForTimeout(600);
+        if (TANAM.has("garis")) await j.page.evaluate(() => { for (const e of document.querySelectorAll("#definisi-baru [aria-invalid]")) { e.removeAttribute("aria-invalid"); e.removeAttribute("aria-describedby"); } });
+        if (TANAM.has("pulih")) await j.page.evaluate(() => { for (const e of document.querySelectorAll("#definisi-baru input[type=text], #definisi-baru input:not([type])")) e.value = ""; });
+        const k = await keadaan(); const k2 = await (async () => { await j.page.waitForTimeout(700); return keadaan(); })();
+        data("keadaan", k); await foto(`s1-${kode.toLowerCase()}`);
+        const f = bidang ? k[bidang] : null; const lain = bidang === "judul" ? k.jumlah : bidang === "jumlah" ? k.judul : k.judul; const opsiAda = opsi !== null; data("opsi_course", opsiAda);
+        const syarat = { satu_garis_alert: k.alerts.length === 1 && k.alerts[0].dalam, invalid: !!f?.invalid, describedby_garis: !!f?.garis?.some((g) => g.alert && g.id === k.alerts[0]?.id), fokus_di_bidang: !!f?.fokus && k2.fokus_di === k.fokus_di,
+          nilai_dipulihkan_dari_tab: k.judul?.nilai === judul && String(k.jumlah?.nilai) === String(jumlah), ada_pilihan_course: opsiAda || !pilihCourse, lain_tidak_invalid: !lain?.invalid, novalidate: k.novalidate,
+          tanpa_teks_di_url: (judul === "" || !k.url.includes(encodeURIComponent(judul))) && !/judul=|jumlah=/.test(k.url), tanpa_gulir_datar: !k.gulir_datar };
+        const syaratFormTingkat = { satu_garis_alert: k.alerts.length === 1, tidak_ada_bidang_invalid: ![k.course, k.judul, k.jumlah].some((x) => x?.invalid), nilai_dipulihkan_dari_tab: syarat.nilai_dipulihkan_dari_tab, tanpa_teks_di_url: syarat.tanpa_teks_di_url, tanpa_gulir_datar: syarat.tanpa_gulir_datar, novalidate: k.novalidate };
+        const pakai = bidang ? syarat : syaratFormTingkat;
+        P.nyatakan(kode, judulLangkah, SEBELUM ? true : Object.values(pakai).every(Boolean), { syarat: pakai, bentuk: bidang ? "by the field" : "form-level line (the code names no field)", keadaan: k, label: "browser-restored (walk)" });
+      });
+    };
+    await tolak("S1-F-0", "definisi-baru: no chapter chosen", "Sintetis: aturan uji S1", 10, "course", false);
+    await tolak("S1-F-1", "definisi-baru: empty title", "", 10, "judul");
+    await tolak("S1-F-2", "definisi-baru: question count out of range", "Sintetis: aturan uji S1", 0, null);
+  }
+  if (BAGIAN === "berbagi") {
+    const RAHASIA = "Sintetis: teks rahasia akun satu";
+    const isianKunci = () => j.page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.startsWith("pintar:isian:")));
+    // account 1 types into «definisi-baru» and sends it so that it is refused; the entry the form wrote at the moment of sending is captured on the way (the POST is held) and put back after the refusal page has consumed it,
+    // so that the device holds what an interrupted sign-out, a lapse or a direct switch would leave behind (disclosed: the plant of a leftover entry is the walk's lever)
+    const tanamEntri = async () => {
+      await ke("/studio/definisi");
+      const sel = j.page.locator("#definisi-baru-course"); const opsi = await sel.locator("option:not([disabled])").first().getAttribute("value").catch(() => null);
+      if (opsi) await sel.selectOption(opsi);
+      await j.page.locator("#definisi-baru-judul").fill(RAHASIA); await j.page.locator("#definisi-baru-jumlah").fill("0");
+      let tangkap = null;
+      await j.page.route("**/studio/definisi**", async (r) => {
+        if (r.request().method() === "POST" && !tangkap) tangkap = await j.page.evaluate(() => Object.fromEntries(Object.keys(sessionStorage).filter((k) => k.startsWith("pintar:isian:")).map((k) => [k, sessionStorage.getItem(k)])));
+        await r.continue();
+      });
+      const tb = j.page.locator("#definisi-baru button[type=submit], #definisi-baru button:not([type])").first(); await j.tekan(tb, 120); await tunggu(); await j.page.waitForTimeout(800);
+      await j.page.unroute("**/studio/definisi**");
+      const sisa = await isianKunci();
+      if (tangkap) await j.page.evaluate((t) => { for (const [k, v] of Object.entries(t)) sessionStorage.setItem(k, v); }, tangkap);
+      return { ditangkap: Object.keys(tangkap ?? {}), sisa_setelah_penolakan: sisa, ditanam: (await isianKunci()) };
+    };
+    const periksaAkunDua = async (kode, perantara) => {
+      await ke("/studio/definisi"); await j.page.waitForTimeout(700);
+      if (TANAM.has("kembali")) await j.page.evaluate((r) => sessionStorage.setItem("pintar:isian:definisi-baru", JSON.stringify({ pemilik: "akun-satu", nilai: { judul: r } })), RAHASIA);
+      const r = await j.page.evaluate((rahasia) => ({ judul: document.getElementById("definisi-baru-judul")?.value ?? null, jumlah: document.getElementById("definisi-baru-jumlah")?.value ?? null,
+        teks_halaman_memuat_rahasia: document.body.innerText.includes(rahasia), html_memuat_rahasia: document.documentElement.outerHTML.includes(rahasia), kunci: Object.keys(sessionStorage).filter((k) => k.startsWith("pintar:isian:")),
+        nilai_memuat_rahasia: Object.keys(sessionStorage).some((k) => (sessionStorage.getItem(k) ?? "").includes(rahasia)), url: location.pathname + location.search }), RAHASIA);
+      return { ...r, perantara };
+    };
+    for (const v of ["a", "b", "c"]) {
+      await j.langkah(`S1-X${v}`, `shared device, variant ${v}`, async ({ foto, data }) => {
+        await keluar(j).catch(() => {}); await masuk(j, "smp.admin", tunggu);
+        const t = await tanamEntri(); data("tanam", t);
+        let perantara = {};
+        if (v === "a") { await keluar(j); await j.page.waitForTimeout(500); perantara = { setelah_keluar_kunci: await isianKunci(), url: new URL(j.page.url()).pathname }; }
+        else if (v === "b") { await j.page.context().clearCookies(); await j.page.goto(`${APP}/masuk`, { waitUntil: "domcontentloaded" }).catch(() => {}); await tunggu(); perantara = { kunci_setelah_cookie_dihapus: await isianKunci(), url: new URL(j.page.url()).pathname }; }
+        else { await j.page.goto(`${APP}/masuk`, { waitUntil: "domcontentloaded" }).catch(() => {}); await tunggu(); perantara = { url_setelah_buka_masuk_saat_masuk: new URL(j.page.url()).pathname, bidang_masuk_terlihat: await j.page.locator("#identitas").isVisible().catch(() => false), kunci: await isianKunci() }; }
+        await masuk(j, "w14.admin", tunggu);
+        const r = await periksaAkunDua(`S1-X${v}`, perantara); data("akun_dua", r); await foto(`s1-x${v}`);
+        const ok = r.judul === "" && r.jumlah !== "0" && !r.teks_halaman_memuat_rahasia && !r.html_memuat_rahasia && r.kunci.length === 0 && !r.nilai_memuat_rahasia;
+        P.nyatakan(`S1-X${v}`, `nothing of account 1 reaches account 2 (variant ${v})`, SEBELUM ? true : ok, { ...r, tanam: t, label: "browser-restored (walk)" });
+      });
+    }
+  }
+  if (BAGIAN === "jalan") {
+    await keluar(j).catch(() => {}); await masuk(j, "smp.guru8a", tunggu);
+    const wv = D["w12.paket"]; const w = typeof wv === "string" ? JSON.parse(wv) : (wv ?? {});
+    const halaman = `/studio/paket/${w.kursus}?pelajaran=1`;
+    const form = () => j.page.locator("form[data-draf-ai-form]");
+    const keadaanAi = async () => j.page.evaluate(() => {
+      const f = document.querySelector("form[data-draf-ai-form]"); if (!f) return { form: false };
+      const ta = f.querySelector("textarea"); const jm = f.querySelector("input[type=number]"); const hak = f.querySelector("input[aria-describedby='draf-ai-hak-arti']");
+      const tujuan = [...f.querySelectorAll("fieldset:nth-of-type(2) input[type=checkbox], input[type=checkbox]:not([aria-describedby])")].map((x) => x.checked);
+      const baris = [...f.querySelectorAll("[role=status],[role=alert]")].map((x) => ({ peran: x.getAttribute("role"), teks: (x.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 240) }));
+      const ae = document.activeElement;
+      return { form: true, teks_panjang: ta?.value.length ?? null, jumlah: jm?.value ?? null, hak: !!hak?.checked, tujuan, baris, fokus_di: ae ? `${ae.tagName.toLowerCase()}${ae.id ? "#" + ae.id : ""}` : null, url: location.pathname + location.search,
+        kartu: document.querySelectorAll("[data-ai-asal], [data-asal-ai]").length, gulir_datar: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 };
+    });
+    const kirimAi = async () => { await j.tekan(form().locator("button[type=submit]").first(), 120); await j.page.waitForTimeout(2500); await tunggu(); };
+    await j.langkah("S1-J0", "open the package and the AI form by keyboard", async ({ foto, data }) => {
+      await ke(halaman);
+      const tombol = j.page.locator("[data-draf-ai]").first();
+      P.nyatakan("S1-J0a", "the AI button is on the page (W12)", await tombol.count() > 0, { ada: await tombol.count() });
+      await j.tekan(tombol, 120); await j.page.waitForTimeout(500);
+      const k = await keadaanAi(); data("keadaan", k); await foto("s1-j0");
+      P.nyatakan("S1-J0", "the AI form opens by keyboard", k.form, { keadaan: k });
+    });
+    const TEKS = "Sintetis: bahan ajar tentang perbandingan senilai, untuk audit S1. Dua kali lipat bahan berarti dua kali lipat hasil.";
+    await j.langkah("S1-L125a", "refusal with the rights tick off: what was typed is kept", async ({ foto, data }) => {
+      await j.page.getByLabel(/tempel|paste/i).first().check().catch(async () => { await form().locator("input[type=radio]").nth(1).check(); });
+      await form().locator("textarea").fill(TEKS);
+      const sebelum = await keadaanAi();
+      await kirimAi();
+      const k = await keadaanAi(); data("sebelum", sebelum); data("sesudah", k); await foto("s1-l125a");
+      P.nyatakan("S1-L125a", "one announced refusal line; text, number and objectives kept", k.form && k.baris.length === 1 && k.baris[0].peran === "alert" && k.teks_panjang === TEKS.length && k.jumlah === sebelum.jumlah && JSON.stringify(k.tujuan) === JSON.stringify(sebelum.tujuan), { sebelum, sesudah: k, kalimat: k.baris[0]?.teks, label: "browser-state (component), no server echo" });
+    });
+    await j.langkah("S1-L125b", "tick the rights statement and send again without retyping", async ({ foto, data }) => {
+      await form().locator("input[aria-describedby='draf-ai-hak-arti']").check();
+      await kirimAi(); await j.page.waitForTimeout(1500);
+      const k = await keadaanAi(); data("sesudah", k); await foto("s1-l125b");
+      P.nyatakan("S1-L125b", "the resend succeeds without retyping", k.form && k.baris.some((b) => /siap|ready/i.test(b.teks)), { sesudah: k });
+    });
+    await j.langkah("S1-L84", "accept a draft: one announced confirmation", async ({ foto, data }) => {
+      await ke(halaman);
+      await j.page.evaluate(() => {
+        window.__pengumuman = [];
+        const SEL = "[role=status],[role=alert],[aria-live]";
+        const catat = (e, jenis) => window.__pengumuman.push({ jenis, peran: e.getAttribute("role") ?? e.getAttribute("aria-live"), teks: (e.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 160), t: Date.now() });
+        const mo = new MutationObserver((ms) => {
+          for (const m of ms) {
+            for (const n of m.addedNodes) {
+              if (!(n instanceof Element)) continue;
+              if (n.matches(SEL)) catat(n, "baru");
+              for (const e of n.querySelectorAll(SEL)) catat(e, "baru");
+            }
+            const el = m.target instanceof Element ? m.target : m.target.parentElement;
+            const live = el ? el.closest(SEL) : null;
+            if (live && m.addedNodes.length === 0) catat(live, "isi-berubah");
+          }
+        });
+        mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+      });
+      const terima = j.page.getByRole("button", { name: /^(Terima|Accept)/ }).first();
+      const ada = await terima.count();
+      const sisaSebelum = await j.page.getByRole("button", { name: /^(Terima|Accept)/ }).count();
+      if (!ada) { P.nyatakan("S1-L84", "accept", false, { alasan: "no Terima button: no draft waiting" }); return; }
+      await j.tekan(terima, 120); await j.page.waitForTimeout(2500); await tunggu();
+      if (TANAM.has("siar")) await j.page.evaluate(() => { const e = [...document.querySelectorAll("[role=status]")].find((x) => /diterima|accepted/i.test(x.textContent ?? "")); if (e) { const c = e.cloneNode(true); e.parentElement.appendChild(c); window.__pengumuman.push({ jenis: "baru", peran: "status", teks: (c.textContent ?? "").trim(), t: Date.now() }); } });
+      const hasil = await j.page.evaluate(() => { const p = window.__pengumuman ?? []; const baris = [...document.querySelectorAll("[role=status]")].map((x) => (x.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 160)); const ae = document.activeElement; return { pengumuman: p, baris_status: baris, fokus_di: ae ? `${ae.tagName.toLowerCase()}${ae.id ? "#" + ae.id : ""}` : null, url: location.pathname + location.search }; });
+      const sisaSesudah = await j.page.getByRole("button", { name: /^(Terima|Accept)/ }).count();
+      data("hasil", hasil); await foto("s1-l84");
+      const kal = hasil.pengumuman.filter((x) => /diterima|accepted/i.test(x.teks));
+      P.nyatakan("S1-L84", "one announced confirmation", SEBELUM ? true : kal.length === 1 && hasil.baris_status.filter((x) => /diterima|accepted/i.test(x)).length === 1 && sisaSesudah === sisaSebelum - 1, { sisaSebelum, sisaSesudah, diumumkan: kal, rinci: hasil, label: "live-region additions counted after the press (observer), not heard" });
+      // the same page reloaded: still one line
+      await ke(`${hasil.url}`);
+      const lagi = await j.page.evaluate(() => [...document.querySelectorAll("[role=status]")].map((x) => (x.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 160)).filter((t) => /diterima|accepted/i.test(t)));
+      P.nyatakan("S1-L84b", "reload of the same address: still exactly one line", SEBELUM ? true : lagi.length === 1, { lagi });
+    });
+    await j.langkah("S1-L125d", "any other refusal keeps the rights tick (no objective chosen)", async ({ foto, data }) => {
+      await ke(halaman);
+      await j.tekan(j.page.locator("[data-draf-ai]").first(), 120); await j.page.waitForTimeout(500);
+      await form().locator("input[type=radio]").nth(1).check();
+      await form().locator("textarea").fill("Sintetis: bahan ajar tentang skala peta, untuk audit S1.");
+      await form().locator("input[aria-describedby='draf-ai-hak-arti']").check();
+      for (const c of await form().locator("fieldset input[type=checkbox]").all()) await c.uncheck().catch(() => {});
+      await kirimAi();
+      const k = await keadaanAi(); data("sesudah", k); await foto("s1-l125d");
+      P.nyatakan("S1-L125d", "refused for another reason: the tick is kept, the text is kept", SEBELUM ? true : k.form && k.hak === true && k.teks_panjang > 0 && k.baris.length <= 1, { sesudah: k, kalimat: k.baris[0]?.teks, tanda_baris: k.baris.length });
+    });
+    await j.langkah("S1-L125c", "AI_DATA_PRIBADI: the rights statement is unticked and the sentence says so", async ({ foto, data }) => {
+      await ke(halaman);
+      await j.tekan(j.page.locator("[data-draf-ai]").first(), 120); await j.page.waitForTimeout(500);
+      await form().locator("input[type=radio]").nth(1).check();
+      await form().locator("textarea").fill("Sintetis: hubungi Budi Santoso di budi.santoso@contoh.invalid atau 0812-3456-7890 tentang perbandingan senilai.");
+      await form().locator("input[aria-describedby='draf-ai-hak-arti']").check();
+      await kirimAi();
+      const k = await keadaanAi(); data("sesudah", k); await foto("s1-l125c");
+      P.nyatakan("S1-L125c", "recorded: refusal line and tick state after the personal-data refusal", SEBELUM ? true : k.form && k.baris.length === 1 && k.hak === false, { sesudah: k, kalimat: k.baris[0]?.teks });
+    });
+  }
+  if (BAGIAN === "intip2") {
+    await keluar(j).catch(() => {}); await masuk(j, "smp.guru8a", tunggu);
+    const wv = D["w12.paket"]; const w = typeof wv === "string" ? JSON.parse(wv) : (wv ?? {});
+    await ke(`/studio/paket/${w.kursus}`);
+    const info = await j.page.evaluate(() => { const b = document.querySelector("[data-draf-ai], form.pin-draf-ai, details"); return { url: location.pathname + location.search, h1: document.querySelector("h1")?.textContent, drafai: !!document.querySelector("[data-draf-ai]"),
+      teks_ai: [...document.querySelectorAll("button, summary, a")].map((x) => (x.textContent ?? "").trim()).filter((t) => /AI|draf/i.test(t)).slice(0, 10), tautan_pel: [...document.querySelectorAll("a[href*='pelajaran=']")].map((a) => a.getAttribute("href")).slice(0, 4) }; });
+    P.nyatakan("INTIP2-0", "the package page for the W12 author", true, { info, w });
+    const h = await j.page.evaluate(() => (document.querySelector("[data-draf-ai]")?.outerHTML ?? "").slice(0, 3000)); P.nyatakan("INTIP2-1", "DrafAi markup", true, { h });
+  }
+  if (BAGIAN === "intip") {
+    for (const [kunci, rute] of [["w14.admin", "/studio/definisi"], ["w14.admin", "/studio/unggah"], ["w14.admin", "/studio/kanonik"], ["w14.admin", "/studio/bank"], ["w14.admin", "/studio/integritas"], ["w14.admin", "/studio/tinjau"], ["w14.admin", "/studio"], ["pintar.admin1", "/studio/kanonik"]]) {
+      if (kunci !== "w14.admin") { await keluar(j).catch(() => {}); await masuk(j, kunci, tunggu); }
+      await ke(rute);
+      const f = await j.page.evaluate(() => [...document.querySelectorAll("form")].map((f) => ({ id: f.id, noval: f.noValidate, aksi: f.getAttribute("action") ?? "(fn)", bidang: [...f.querySelectorAll("input,select,textarea")].filter((x) => x.type !== "hidden").map((x) => `${x.tagName.toLowerCase()}#${x.id}[${x.name}${x.required ? ",req" : ""}]`).slice(0, 14), tombol: [...f.querySelectorAll("button")].map((b) => (b.textContent ?? "").trim().slice(0, 24)) })));
+      P.nyatakan(`INTIP-${rute}`, `forms on ${rute} as ${kunci}`, true, { url: j.page.url().replace(APP, ""), judul: await j.page.title(), forms: f });
+    }
+  }
+  await j.selesai(); merahSemua += P.merah();
+}
+console.log(`ar-s1: ${merahSemua} red assertion(s)`);
+const SAH_RUN = tulisPaket({ out: OUT_RUN, nama: `S1-r1 walk ${BAGIAN}`, mulai: MULAI_RUN, gerbang: GERBANG, jsonl: "ar-s1.jsonl", batas: "the screen reader is read through the browser's accessibility tree, not a live reader" });
+console.log(`S1 check: ${SAH_RUN}`);
+process.exit(kodeKeluar(SAH_RUN));
+
+function pemeriksa(j) {
+  const berkas = join(j.out, "ar-s1.jsonl"); let merah = 0;
+  return {
+    nyatakan(id, titik, ok, rincian) { if (!ok) merah++; appendFileSync(berkas, JSON.stringify({ id, titik, hasil: ok ? "HIJAU" : "MERAH", ...rincian, waktu: new Date().toISOString() }) + "\n"); return ok; },
+    merah: () => merah,
+  };
+}
+async function masuk(j, kunci, tunggu) {
+  for (let r = 0; r < 2; r++) { await keMasuk(j); if (r === 0) await pilihBahasa(j); }
+  await masukEmail(j, D[kunci]); await lewatiTur(j);
+}
+async function keMasuk(j) {
+  for (let i = 0; i < 5; i++) {
+    if (new URL(j.page.url()).pathname.startsWith("/masuk") && await j.page.locator("#identitas").isVisible().catch(() => false)) return;
+    await j.page.goto(`${APP}/masuk`, { waitUntil: "domcontentloaded" }).catch(() => {});
+    await j.page.waitForLoadState("networkidle").catch(() => {});
+    await j.page.waitForTimeout(800);
+  }
+}
