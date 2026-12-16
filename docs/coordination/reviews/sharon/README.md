@@ -72,11 +72,11 @@ an exact 40-character commit, and is named for that commit. Hub: `docs/completio
 | J12 L-155 staff offered a learner card | Significant; card rule given | main | [J12-L155-STAFF-CARD.md](J12-L155-STAFF-CARD.md) |
 | J8 L-151 / L-149 access | L-151 data quality (rule given); L-149 boundary given | main | [J8-L151-L149-ACCESS.md](J8-L151-L149-ACCESS.md) |
 | CI-2 independent verification (PR #31) | PASS with 2 conditions: V-1 card_holders exposes suspension category (make neutral); V-2 G01 uses prosrc (use pg_get_functiondef + BEGIN ATOMIC plant); 5 preservations confirmed; oracle closed | 9c6aae62 | [AUDIT79-CI2-VERIFY.md](AUDIT79-CI2-VERIFY.md) |
-| Audit 79 L-112 (tour keeps shared computer unlocked) | HIGH; cause: idle lock counts scroll (programmatic/layout) as activity; class-wide; AR-79 with conditions | 6b248975 | [AUDIT79-L112.md](AUDIT79-L112.md) |
+| Audit 79 L-112 (tour keeps shared computer unlocked) | fixed (AR-B); detail held in KB-A (restricted) | 6b248975 | [AUDIT79-L112.md](AUDIT79-L112.md) |
 | Audit 79 L-105 (revoked cert prints clean) | HIGH; print must carry state (CI-1 principle); small follow-up CI-1b, before first real certificate | 5e0d0392 | [AUDIT79-L105.md](AUDIT79-L105.md) |
 | CI-1 independent verification (PR #30) | PASS, conditional on ci 45424228769 + journeys 45424259782 green attempt 1 | dfab09b6 | [CI-1-VERIFY-dfab09b6.md](CI-1-VERIFY-dfab09b6.md) |
 | CI-2 pre-build (L-78 fix) | correct direction; 4 additions (guard trigger, admin_akun_dapat_masuk, all lock paths, banned_until null); (a)–(d) answered; 5 confirmations conditional; plants Q1–Q9 | 918ed195 | [CI-2-PREBUILD-918ed195.md](CI-2-PREBUILD-918ed195.md) |
-| Audit 79 L-78 (Auth reveals locked account) | HIGH now, Critical by nature with real minors; production BLOCKER for mig 221+; fix (iii) rotate+revoke not ban; own correction CI-2; L-75 withdrawn for a generic line | e59276ce | [AUDIT79-L78.md](AUDIT79-L78.md) |
+| Audit 79 L-78 (Auth reveals locked account) | fixed (CI-2); detail held in KB-A (restricted) | e59276ce | [AUDIT79-L78.md](AUDIT79-L78.md) |
 | CI-1 pre-build (L-67 fix) | correct; (a) DICABUT only with a revocation, else DITINJAU; (b) one helper for public+learner+staff readers; (c) lock; plants P1–P7 | d99fa8d3 | [CI-1-PREBUILD-d99fa8d3.md](CI-1-PREBUILD-d99fa8d3.md) |
 | Audit 79 J10 L-75/L-76 (recovery disclosure) | L-75 OK for password after proof (blocking Auth user_banned order test; re-key on reopen); NOT for PIN; L-76 reveals nothing | 4dd5afc3 | [AUDIT79-J10-L75-L76.md](AUDIT79-J10-L75-L76.md) |
 | Audit 79 J7-1 (cert confirmed on now-failing result) | HIGH (Critical once real certs possible); refuse CONFIRMED in DB; prod absent (mig 229 > 111); staging count query | 2002b662 | [AUDIT79-J7-1.md](AUDIT79-J7-1.md) |

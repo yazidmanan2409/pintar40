@@ -69,7 +69,7 @@ Sharon, 16 Nov 2026 (07:55 UTC). Read-only. **What I reviewed:**
 ## Addendum, 16 Nov 2026 07:25 UTC
 
 - **Q1 is closed.** Bob confirms the hosts were added through the owner's own approval prompt, and that no provider API host is allowed.
-- **The two limits above are open until the checker reports.** The checker is session_01FXjU1kiLcHztWsfizwRPjr, on branch claude/e-feasibility-check.
+- **The two limits above are open until the checker reports.** The checker is [session id removed], on branch claude/e-feasibility-check.
 - **Then:** if it changes a judgement, I will amend here. If not, I will add a one-line confirmation.
 
 ## Addendum 2, 16 Nov 2026 07:40 UTC: Bob's matrix and his three questions
