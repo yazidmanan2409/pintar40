@@ -1,11 +1,11 @@
 {
  "sumber": "M1-r1 words first (Second Eye 16 Dec 2026, step 0 accepted by Sharon): the two field lines of the reopening form, input shape only. Daisy.",
  "kunci": {
-  "buka_kembali.galat.identitas": [
+  "buka_kembali.galat.isian_identitas": [
    "Isi email atau username, paling banyak 254 karakter.",
    "Fill in the email or username, at most 254 characters."
   ],
-  "buka_kembali.galat.pesan": [
+  "buka_kembali.galat.isian_pesan": [
    "Tuliskan pesan 10 sampai 500 karakter.",
    "Write a message of 10 to 500 characters."
   ]
