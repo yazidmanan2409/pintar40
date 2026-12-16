@@ -4587,3 +4587,8 @@ State verified before acting: PR #86 head 829668c9, up to date with main f0831aa
 - Selftest durations: 15 Dec 23.1 min; 16 Dec 00:10 22.9, 00:14 22.6; K1 PR 26.5; main >30. The suite now sits within a few minutes of the limit; an ordinary slower runner crosses it.
 - K1 is not closed until main ci is green on 710b5148. Decision needed from the owner: raising the limit touches .github/workflows.
 - M1 ci attempt 2: every pre-job green; selftest started 03:44:35Z, limit 04:14:35Z. Same risk.
+
+### 16 Dec 03:58Z: M1-r1 @ 4c65424c, Daisy §2 screens PASS
+- Basis: Z-UX run 2 (aff01c20), ID and EN at 1280/390/320, 42/42 green each, remote head the same at start and end. Run 1 superseded. Both wrong gives one line on the first field, accepted. Disclosures carried: accessibility tree, not a live screen reader; layout shift judged by focus and scroll.
+- M1 journeys 49708663626 verified: head 4c65424c, RELEASE_SHA x14 and x24, TALLY PASS 86.
+- Remaining for M1: ci attempt 2 green (selftest limit 04:14:35Z), Sharon FINAL.
