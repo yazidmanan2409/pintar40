@@ -4867,3 +4867,6 @@ Main push ci 49801264461 on merge commit 1dbd4144: success, attempt 1, 19/19, co
 4. Owner: the test-only guard unit (preflight to ci step parity and a static-only mode).
 
 **Owner items open.** KB-A choice (Sharon's options by message). The recovery authorisation is held unsigned by the owner pending clarifications; detail is restricted and not recorded here. The attribution footer test stopped at creating its base branch; resume, then delete claude/attribution-test.
+
+### 17 Dec · Restart (owner, Bob)
+All five teammates confirmed saved and stopped yesterday (Second Eye and Z-UX by their restart notes at 13:51Z). Main 1dbd4144 unchanged. Owner decisions at restart, recorded in ACTIVE-GOVERNANCE §7: logging unit L1 before S2a (activation route first); guard unit after S2a; KB-A on the free plan with detection and a manual backup. Recovery authorisation: the owner's three clarifications go to Pete for r5 and then Sharon, by message only.
