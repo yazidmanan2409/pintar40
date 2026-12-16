@@ -34,6 +34,12 @@ Absent AI button (W13) is a short step inside S1-A's second world; the AI_PLAFON
 6. S1-F forms (the F1 foundation, each Studio form): noValidate, one announced line by the field or one top line per code, aria-invalid and aria-describedby, focus once, values kept: the AI request, add and edit question, validation run, drop draft, release move, upload, key correction. Non-destructive refusals first; data-changing presses last; one destructive press (drop draft) final.
 7. S1-9 Close: the head of the frozen branch read at the start and the end of each invocation (the gate), package exit code, VERDICT.md pinned «S1-r1 @ sha».
 
+## 4b · Revision after Bob's 04:41Z note (owner direction, Daisy)
+- **S1-A is ONE author journey**, in this order inside one invocation per language: open the package; accept an AI draft (S1-L84: announced confirmation exactly once, counted); then, from the same page, send the AI request form so that it is refused (rights tick off), correct it and resubmit (S1-L125: typed input kept; nothing sensitive in the URL or the page). B to D stay as drafted.
+- **S1-L84 counting rule (Daisy):** the line's text is «Soal {i} diterima.» / its EN twin, WITHOUT a tick: the component draws the ✓ (BarisHasil). Focus also moves to the card. So the announcement is counted from the accessibility tree and the live region: exactly one live-region node carrying the sentence, one announcement after the press (a MutationObserver on the live regions counts additions and text changes after the press), not one for the line and one more for the focused card's name; the ✓ is read from the drawn mark, not required in the text.
+- **L-144 (held «Ajukan»):** observation only; the owner authorised no scope change; recorded in S1-1, never judged.
+- (a) and (b) go to Second Eye's step-0 map (the AI-draft source in the walk world; the personas for kanonik, integritas and tinjau); I take them from there.
+
 ## 5 · Evidence and discipline
 - Evidence: audit/79/tangkapan/<sha8>/s1-walk/<invocation>/, VERDICT.md, pushed before any message; verdict messages by create_trigger to Bob and Sharon, copy Daisy.
 - Freshness: git fetch and read the last ACTIVE REVISIONS block before starting and before sending; the verdict names S1-r1 and the code sha.
