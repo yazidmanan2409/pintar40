@@ -249,6 +249,7 @@ import { h1PosisiTests } from "./h1-posisi.test";
 import { h1StrukturHasilTests } from "./h1-struktur-hasil.test";
 import { e7bAppTests } from "./e7b-app.test";
 import { m1LupaTests } from "./m1-lupa.test";
+import { m1PintuTests } from "./m1-pintu.test";
 import { p1DbTests } from "./p1-db.test";
 import { a1Tests } from "./a1.test";
 import { a1LayarTests } from "./a1-layar.test";
@@ -2499,6 +2500,7 @@ export const staticTests: SelfTest[] = [
   ...h1StrukturHasilTests,
   ...e7bAppTests,
   ...m1LupaTests,
+  ...m1PintuTests,
   ...p1DbTests,
   ...b0LayarTests.filter((x) => x.id === "B0-K02"),
   ...a1Tests,

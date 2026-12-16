@@ -9658,6 +9658,16 @@
       "id": "M1-L03",
       "runner": "static",
       "proves": "AR-79 M1 (Sharon's red-first item 3), selftest/m1-lupa.test.ts executes the lookup and reads the eight lupa.pin sentences that a refusal, the lock, the stop or the way on can show, in both languages: none says that an id exists, is held, is unknown or is not registered; four plants (not registered, does not exist, is held, no such account) are each seen"
+    },
+    {
+      "id": "M1-F03",
+      "runner": "static",
+      "proves": "AR-79 M1 (Sharon's M1-STEP0-REVIEW condition 3), selftest/m1-pintu.test.ts reads src/app/api/masuk/buka-kembali/kirim/route.ts and src/app/masuk/buka-kembali/page.tsx and reads its output: every redirect code of the reopening door is in the closed set (DITOLAK, ISIAN, ISIAN_IDENTITAS, ISIAN_PESAN, TUNGGU, GAGAL), the door answers both field codes and the page draws both by their field; two source plants (a code added to the door, a field code the page does not draw) are each red"
+    },
+    {
+      "id": "M1-F04",
+      "runner": "static",
+      "proves": "AR-79 M1 (Sharon's M1-STEP0-REVIEW condition 1), selftest/m1-pintu.test.ts executes bidangIsianBukaKembali from the transpiled source of src/lib/buka-kembali.ts and reads its output: it gives IDENTITAS or PESAN or nothing exactly as the database's btrim and character count would (254 and 255, 9, 10, 500 and 501, spaces only, a tab kept, an emoji counted as one, the identity first when both fail) and isianBukaKembaliSah agrees; four source plants (a bound moved twice, a trim that takes tabs, a UTF-16 count) are each red"
     }
   ]
 }
