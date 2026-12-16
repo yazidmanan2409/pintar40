@@ -2207,6 +2207,9 @@ jobs:
           PINTAR_SMTP_PASSWORD: sink-accepts-any
           PINTAR_BUILD_SHA: ${{ github.sha }}
           SELFTEST_APP_PORT: 3999
+          # CI-T2 (c): one JSON line per test and per section, written beside the results and never instead of them
+          # (selftest/waktu.ts); uploaded below as the baseline for the rationalisation phase
+          SELFTEST_TIMING_FILE: ${{ runner.temp }}/selftest-timing.jsonl
           SELFTEST_CI_UPSTREAM: >-
             {"check":"${{ needs.check.result }}",
              "migrations-clean":"${{ needs.migrations-clean.result }}",
@@ -2217,6 +2220,14 @@ jobs:
         # it (selftest/build-identity.ts). A separate `npm run build` here would
         # carry no fingerprint and be built a second time.
         run: npm run selftest
+      - name: "The run's times (CI-T2, one JSON line per test and per section)"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selftest-timing
+          path: ${{ runner.temp }}/selftest-timing.jsonl
+          if-no-files-found: ignore
+          retention-days: 30
 
   # The run is green only when every job ran and succeeded (D-119): a skipped,
   # failed or cancelled job makes this fail. On a cancelled run (superseded,

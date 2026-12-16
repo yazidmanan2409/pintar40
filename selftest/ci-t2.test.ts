@@ -11,10 +11,17 @@
  *             read back, and fails the step on a miss (.github/actions/local-stack/reserve-ports.sh); the same lines are the FIRST
  *             step of every job, in every workflow, that starts a stack (the local-stack action or `supabase start`), and no
  *             workflow or action still carries the replacing form; the local-stack action calls the script as well.
+ *
+ *   CIT2-T01  TIMES: with SELFTEST_TIMING_FILE set, selftest/run.ts writes one JSON line per test (id, runner, status, ms), one per
+ *             section (db, build, static, app, total) and one header; unset, it writes nothing; a write that fails is dropped and is
+ *             never a failure; the result each test adds is unchanged; the CI selftest job sets the file and uploads it whatever the
+ *             result, and uploads that file alone.
  */
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Checks, type SelfTest } from "./lib";
+import { baris, catat, type CatatanWaktu } from "./waktu";
 
 const ACTION = ".github/actions/local-stack/action.yml";
 const SKRIP = ".github/actions/local-stack/reserve-ports.sh";
@@ -102,6 +109,53 @@ export function periksaPekerjaan(daftar: Pekerjaan[], skrip: string, action: str
   return salah;
 }
 
+/** the problems of run.ts's wiring and of the CI job, as text */
+export function periksaWaktu(runTs: string, ci: string): string[] {
+  const salah: string[] = [];
+  if (!/const WAKTU = process\.env\.SELFTEST_TIMING_FILE \|\| undefined;/.test(runTs)) salah.push("run.ts does not read SELFTEST_TIMING_FILE");
+  if (!/catat\(WAKTU, \{ kind: "test", id: test\.id, runner, status: v\.ok \? "PASS" : "FAIL", ms: sejak\(t0\) \}\);/.test(runTs)) salah.push("run.ts does not time each test");
+  for (const n of ["db", "build", "static", "app", "total"]) {
+    if (!new RegExp(`catat\\(WAKTU, \\{ kind: "section", name: "${n}", ms: sejak\\(`).test(runTs)) salah.push(`run.ts does not time the ${n} section`);
+  }
+  if (!/catat\(WAKTU, \{ kind: "run", contract:/.test(runTs)) salah.push("run.ts writes no header line");
+  if (!/\n    out\.push\(\{ id: test\.id, runner, status: v\.ok \? "PASS" : "FAIL", detail: v\.detail \}\);\n/.test(runTs)) salah.push("the result each test adds is no longer exactly what it was");
+  const job = ci.slice(ci.indexOf("  selftest:"), ci.indexOf("  verdict:"));
+  if (!/SELFTEST_TIMING_FILE: \$\{\{ runner\.temp \}\}\/selftest-timing\.jsonl/.test(job)) salah.push("the CI selftest job does not set the timing file");
+  const up = /- name: "The run's times[^\n]*\n\s+if: always\(\)\n\s+uses: actions\/upload-artifact@v4\n\s+with:\n\s+name: selftest-timing\n\s+path: \$\{\{ runner\.temp \}\}\/selftest-timing\.jsonl\n/.exec(job);
+  if (!up) salah.push("the CI selftest job does not upload the timing file alone, whatever the result");
+  return salah;
+}
+
+/** the helper's behaviour, run: returns problems */
+export function periksaPembantu(): string[] {
+  const salah: string[] = [];
+  const dir = mkdtempSync(join(tmpdir(), "waktu-"));
+  try {
+    const f = join(dir, "t.jsonl");
+    const rek: CatatanWaktu[] = [
+      { kind: "run", contract: "x", started_at: "2026-12-16T00:00:00.000Z" },
+      { kind: "test", id: "A-01", runner: "static", status: "PASS", ms: 3 },
+      { kind: "section", name: "static", ms: 10 },
+    ];
+    for (const r of rek) catat(f, r);
+    const isi = existsSync(f) ? readFileSync(f, "utf8").trim().split("\n") : [];
+    if (isi.length !== 3) salah.push(`the file holds ${isi.length} line(s), not 3`);
+    else {
+      isi.forEach((l, i) => { if (l !== baris(rek[i]!)) salah.push(`line ${i + 1} is not the record's JSON`); });
+      const t = JSON.parse(isi[1]!) as Record<string, unknown>;
+      if (Object.keys(t).sort().join() !== "id,kind,ms,runner,status") salah.push("a test line does not carry exactly id, kind, ms, runner, status");
+    }
+    catat(undefined, rek[1]!);
+    catat(join(dir, "no", "such", "dir", "t.jsonl"), rek[1]!);
+    if (existsSync(join(dir, "no"))) salah.push("a write to a missing folder created it");
+  } catch (e) {
+    salah.push(`the helper threw: ${(e as Error).message}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+  return salah;
+}
+
 export const ciT2Tests: SelfTest[] = [
   {
     id: "CIT2-D01",
@@ -161,6 +215,36 @@ export const ciT2Tests: SelfTest[] = [
       for (const [kata, lain] of rusakJob) c.expect(periksaPekerjaan(lain, skrip, action).length > 0, `plant not caught: ${kata}`);
       c.expect(periksaPekerjaan(daftar, skrip, action.replace('bash "$GITHUB_ACTION_PATH/reserve-ports.sh"', "true")).length > 0, "plant not caught: the action does not run the script");
       return c.verdict("reads .github/actions/local-stack/reserve-ports.sh and every workflow job that starts a stack: the script appends 54320-54329 to the setting it finds (never replaces), reads it back and fails on a miss; the same lines are the first step of every stack-starting job in every workflow file, in the same words as the script, and no workflow or action still carries the replacing form; the local-stack action runs the script; seven plants (replaced, no read-back, a miss that does not fail, not the first step, lines that differ, the replacing form back, a job without the step, the action without the script) are each red");
+    },
+  },
+  {
+    id: "CIT2-T01",
+    requires: [],
+    run: async (ctx) => {
+      const c = new Checks();
+      const runTs = readFileSync(join(ctx.repoRoot, "selftest", "run.ts"), "utf8");
+      const ci = readFileSync(join(ctx.repoRoot, ".github", "workflows", "ci.yml"), "utf8");
+      const a = periksaWaktu(runTs, ci);
+      c.expect(a.length === 0, a.join("; "));
+      const b = periksaPembantu();
+      c.expect(b.length === 0, b.join("; "));
+      if (a.length > 0 || b.length > 0) return c.verdict("");
+      const tanam: Array<[string, string, string, "run" | "ci"]> = [
+        ["a test is not timed", 'catat(WAKTU, { kind: "test", id: test.id, runner, status: v.ok ? "PASS" : "FAIL", ms: sejak(t0) });', "", "run"],
+        ["the file is read from nowhere", "const WAKTU = process.env.SELFTEST_TIMING_FILE || undefined;", "const WAKTU = undefined;", "run"],
+        ["the section total is missing", 'catat(WAKTU, { kind: "section", name: "total"', 'catat(WAKTU, { kind: "section", name: "totalx"', "run"],
+        ["the result a test adds changes", '\n    out.push({ id: test.id, runner, status: v.ok ? "PASS" : "FAIL", detail: v.detail });\n', '\n    out.push({ id: test.id, runner, status: "PASS", detail: v.detail });\n', "run"],
+        ["the CI job does not set the file", "SELFTEST_TIMING_FILE: ${{ runner.temp }}/selftest-timing.jsonl", "SELFTEST_X: 1", "ci"],
+        ["the upload only on success", "        if: always()\n        uses: actions/upload-artifact@v4\n        with:\n          name: selftest-timing", "        uses: actions/upload-artifact@v4\n        with:\n          name: selftest-timing", "ci"],
+        ["the upload takes more than the file", "path: ${{ runner.temp }}/selftest-timing.jsonl\n          if-no-files-found", "path: ${{ runner.temp }}\n          if-no-files-found", "ci"],
+      ];
+      for (const [kata, dari, ke, mana] of tanam) {
+        const sumber = mana === "run" ? runTs : ci;
+        if (!sumber.includes(dari)) throw new Error(`PLANT_MISSED: ${kata}`);
+        const lain = sumber.split(dari).join(ke);
+        c.expect((mana === "run" ? periksaWaktu(lain, ci) : periksaWaktu(runTs, lain)).length > 0, `plant not caught: ${kata}`);
+      }
+      return c.verdict("reads selftest/run.ts and the CI selftest job, and runs the helper in selftest/waktu.ts: with SELFTEST_TIMING_FILE set, one JSON line is written per test (exactly id, kind, ms, runner, status), per section (db, build, static, app, total) and one header; unset, nothing is written; a write to a missing folder is dropped without error and without creating it; the result line each test adds is byte for byte what it was; the CI selftest job sets the file and uploads that file alone, whatever the result; seven plants (a test not timed, the file read from nowhere, no total, the result changed, the CI file not set, an upload only on success, an upload of more than the file) are each red");
     },
   },
 ];

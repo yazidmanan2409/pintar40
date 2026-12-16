@@ -9693,6 +9693,11 @@
       "id": "CIT2-P01",
       "runner": "static",
       "proves": "CI-T2 (owner approval 16 Dec), selftest/ci-t2.test.ts reads .github/actions/local-stack/reserve-ports.sh and every job of every .github/workflows file that starts a stack: the script appends 54320-54329 to the reserved-ports setting it finds (never replaces), reads it back and fails on a miss; the same lines are the first step of every stack-starting job, in the same words, and no workflow or action still carries the replacing form; the local-stack action runs the script; eight plants are each red. Preventive, not a proven root-cause correction of CI-W54322"
+    },
+    {
+      "id": "CIT2-T01",
+      "runner": "static",
+      "proves": "CI-T2 (owner approval 16 Dec), selftest/ci-t2.test.ts reads selftest/run.ts and the CI selftest job in .github/workflows/ci.yml and runs the helper in selftest/waktu.ts: with SELFTEST_TIMING_FILE set, one JSON line is written per test (exactly id, kind, ms, runner, status), per section (db, build, static, app, total) and one header; unset, nothing is written; a write to a missing folder is dropped without error; the result line each test adds is unchanged; the CI job sets the file and uploads that file alone, whatever the result; seven plants are each red. Instrumentation only, no results or tests changed"
     }
   ]
 }
