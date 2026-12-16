@@ -18,3 +18,5 @@ The PR file list against these rulings (no `src/lib/supabase`, `api` except none
 
 ## Forward note (16 Dec 07:10Z)
 Item 5's «(S2 optional; if it runs, one line quoted)» is WITHDRAWN. For S1 the full local preflight (S2) is required before the freeze head is pushed, as ACTIVE-GOVERNANCE §4 (owner, 7 Dec) says; my FINAL will cite its last line on the exact tree, besides ci and journeys. The text above is not deleted.
+
+**Second forward note (16 Dec 07:25Z).** The rule in force from 16 Dec 07:10Z (owner) is ACTIVE-GOVERNANCE §4 as amended: the builder runs the required local static checks before push, and the complete PR CI on the exact frozen candidate is the full-suite evidence, under its seven conditions, one of which (coverage equivalence, condition 4) Second Eye and I must still confirm. Until both confirm, S1 keeps the full local preflight before push. The evidence acceptance recorded above was case-specific and was not authority at the time; it is not reopened (its complete evidence exists).

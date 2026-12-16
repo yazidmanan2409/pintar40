@@ -33,3 +33,5 @@ Main's ci run 49725251202 (push, run_attempt 1, head_sha 901a6647bc2487011474f71
 
 ## Forward note (16 Dec 07:10Z)
 The statement above that the suite on this sha is ci's selftest contract job «by my ruling» is an acceptance of evidence for MY verdict in this case. It is not authority to replace the full local preflight that ACTIVE-GOVERNANCE §4 (owner, 7 Dec) requires before a candidate is pushed, and it does not say that preflight is unnecessary. Nothing above is deleted.
+
+**Second forward note (16 Dec 07:25Z).** The rule in force from 16 Dec 07:10Z (owner) is ACTIVE-GOVERNANCE §4 as amended: the builder runs the required local static checks before push, and the complete PR CI on the exact frozen candidate is the full-suite evidence, under its seven conditions, one of which (coverage equivalence, condition 4) Second Eye and I must still confirm. Until both confirm, S1 keeps the full local preflight before push. The evidence acceptance recorded above was case-specific and was not authority at the time; it is not reopened (its complete evidence exists).
