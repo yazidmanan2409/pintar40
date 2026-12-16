@@ -110,7 +110,7 @@ The K1 lesson applies: before freeze, a sweep of `audit/` and `scripts/` for eve
 1. **L-84:** a confirmation line on «Terima» in `soal-layar.ts` + the page, announced (`BarisHasil nada="ok"`), focus where `AI_DIHAPUS` puts it; one new key (Daisy's words; EN too).
 2. **L-125:** per §3, a ruling needed; my recommendation: keep the tick for every refusal, and for `AI_DATA_PRIBADI` untick it **and** say so in the refusal's sentence (one sentence change, Daisy's) or keep it ticked; Z-UX walks the case first.
 3. **Form conversion (F1 foundation):** a ruling needed on the set. By my reading the 15 F1-candidates in §2 convert in one pattern; the 9 button-only forms need no field line; `DrafAi` and `SoalKerja` stay on their own results (DrafAi is a client fetch to a handler, SoalKerja already `noValidate` with its own `MASALAH` list) unless Sharon rules otherwise. The cost to name: every conversion changes the markup that the tests in §7 read.
-4. **Locale:** remove `_lib.s`; pass the reader's locale (and the school's zone where the page has one) to the eight `when()` sites; drop the `MASIH_ADA` entry; the ratchet then reads empty for Studio.
+4. **Locale:** remove `_lib.s`; pass the reader's locale (and the school's zone where the page has one) to the seven `when()` sites; drop the `MASIH_ADA` entry; the ratchet then reads empty for Studio.
 5. **No migration, no grant, no handler change** (`/api/draf-ai` and `/api/assets/*` untouched).
 
 ## 8b · Code → field list
