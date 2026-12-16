@@ -4791,3 +4791,10 @@ Head a921bc1a (main c09c6eb9 merged plainly). The PR body quotes Sharon's six co
 
 ### 16 Dec 08:16Z · KB-A options received (Sharon); policy 7 draft to Sharon
 Sharon's KB-A advice, sent by message only and recorded here without detail: minimum access for the shared engineering account is write, not maintain; options for technically enforced protection and for the backup arrangement go to the owner by message, with no costs in the repository. Nothing is created or granted until the owner decides. Pete's policy 7 draft (c7955f74 on claude/kb-handover-16dec, no PR) is with Sharon for security and placement review after S1.
+
+### 16 Dec 08:17Z · Owner observations; S1 candidate is 847c924d (owner, Bob)
+- Unit count corrected: six units closed (P1, W1, F1, H1, K1, M1); S1 is the seventh, under verification; five remain (S2a, S2b, S3a, S3b, S4). Bob's 08:15Z summary said seven merged: wrong. The detailed plan is unchanged; a unit count is not an effort estimate.
+- S1: Second Eye pushed 847c924d at 08:08Z (+2/-1, equivalence table only, verified by compare) after Bob had sent reviewers a921bc1a. Bob missed the move until the owner pointed it out: a freshness-check lapse. The ci run on a921bc1a was cancelled; the counted run is 49751086105 on 847c924d. Bob cancelled journeys run 49749974270 (a921bc1a) and dispatched 49751396044 with ref 847c924d. Sharon, Daisy and Z-UX told to pin to «S1-r1 @ 847c924d»; Second Eye re-runs the static checks on 847c924d; the head is frozen.
+- Parallel after S1 (owner): governance consolidation, Pete's handover PR and the fresh reader do not delay S2a. S2a step-0 preparation (read-only) proceeds now; shared-main merges are coordinated so they do not invalidate expensive verification evidence.
+- AI attribution footer on PR bodies: being investigated as a small independent configuration correction, not assumed to be a GitHub requirement; S1 is not delayed by it.
+- Owner's provisional preferences for the recovery authorisation (not final): recorded privately with the draft, not here.
