@@ -61,7 +61,7 @@ How a refusal travels today (three mechanisms, read in `actions.ts`, `soal-actio
 | 28 | DrafAi | `draf-ai` | `fetch /api/draf-ai` | sumber (radio), **teks**, tujuan (checkboxes), jumlah, **hak** (checkbox) | D, own result slot (`role=alert`) | **L-125** (below); not a server action |
 | – | bank, paket | GET filters | none | select | – | no refusal |
 
-Counts: 26 forms + the picker + the GET filters; 9 are buttons with hidden fields only; 12 carry free typed text or numbers (F1-candidates by a first reading); 3 are special (SoalKerja ×2, DrafAi). **F1's rule** (plan of record, 14 Dec): a form on a page a later unit rewrites converts in that unit on the foundation; the F1 foundation is `useBentuk` (client) + `tolakBentuk` (server) + `BidangTeks`/`GarisBidang`/`BidangBerkas`, used today only by `UbahJadwal` and, since M1, the reopening page's `GarisBidang` alone.
+Counts (rows 1–28 of the table, by my reading): 9 are buttons with hidden fields only (9, 10, 12, 16, 20, 22, 24, 26, 27); 15 carry free typed text or numbers and are F1-candidates (1–8, 11, 13, 14, 15, 18, 19, 21); 4 are special (17 the file picker, 23 and 25 in `SoalKerja`, 28 `DrafAi`). The two GET filters are not counted. **F1's rule** (plan of record, 14 Dec): a form on a page a later unit rewrites converts in that unit on the foundation; the F1 foundation is `useBentuk` (client) + `tolakBentuk` (server) + `BidangTeks`/`GarisBidang`/`BidangBerkas`, used today only by `UbahJadwal` and, since M1, the reopening page's `GarisBidang` alone.
 
 ## 3 · The two findings, where they live
 
@@ -109,13 +109,13 @@ The K1 lesson applies: before freeze, a sweep of `audit/` and `scripts/` for eve
 
 1. **L-84:** a confirmation line on «Terima» in `soal-layar.ts` + the page, announced (`BarisHasil nada="ok"`), focus where `AI_DIHAPUS` puts it; one new key (Daisy's words; EN too).
 2. **L-125:** per §3, a ruling needed; my recommendation: keep the tick for every refusal, and for `AI_DATA_PRIBADI` untick it **and** say so in the refusal's sentence (one sentence change, Daisy's) or keep it ticked; Z-UX walks the case first.
-3. **Form conversion (F1 foundation):** a ruling needed on the set. By my reading the 12 F1-candidates in §2 convert in one pattern; the 9 button-only forms need no field line; `DrafAi` and `SoalKerja` stay on their own results (DrafAi is a client fetch to a handler, SoalKerja already `noValidate` with its own `MASALAH` list) unless Sharon rules otherwise. The cost to name: every conversion changes the markup that the tests in §7 read.
+3. **Form conversion (F1 foundation):** a ruling needed on the set. By my reading the 15 F1-candidates in §2 convert in one pattern; the 9 button-only forms need no field line; `DrafAi` and `SoalKerja` stay on their own results (DrafAi is a client fetch to a handler, SoalKerja already `noValidate` with its own `MASALAH` list) unless Sharon rules otherwise. The cost to name: every conversion changes the markup that the tests in §7 read.
 4. **Locale:** remove `_lib.s`; pass the reader's locale (and the school's zone where the page has one) to the eight `when()` sites; drop the `MASIH_ADA` entry; the ratchet then reads empty for Studio.
 5. **No migration, no grant, no handler change** (`/api/draf-ai` and `/api/assets/*` untouched).
 
 ## 9 · Questions
 
-1. **Form set** (§8.3): which of the 12 convert, and do `DrafAi` and `SoalKerja` stay out? This decides the size of the whole-suite restatement list.
+1. **Form set** (§8.3): which of the 15 convert, and do `DrafAi` and `SoalKerja` stay out? This decides the size of the whole-suite restatement list.
 2. **L-125** (§3): reading says nine of ten refusals already keep the tick. Is `AI_DATA_PRIBADI`'s untick the finding, and which of the finding's two answers does Sharon want?
 3. **L-84 wording and focus:** a new key for Daisy, and the focus rule (the card, as for the discard).
 4. **Locale sites** (§4): eight `when()` calls without a locale are on the same finding by my reading, while the ratchet counts one. Does S1 close them (my proposal), and does the ratchet's scanner get an extension (outside S1: it is a test)?
