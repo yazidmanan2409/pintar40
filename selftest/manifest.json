@@ -9683,6 +9683,11 @@
       "id": "M1-D01",
       "runner": "static",
       "proves": "AR-79 M1 (Sharon's M1-STEP0-REVIEW condition 6), selftest/m1-ringkas.test.ts reads the copy table src/lib/hle.ts and digests every entry (ID and EN) of the families lupa., masuk., buka_kembali. and aktifkan. (PIN-recovery statuses, sign-in's static non-match lines, the four reopening lines, code requests and activation codes) and finds the digest and count equal to those of main 710b5148, the tree before M1, apart from the two named new entries; two plants (one character changed, one entry removed) are each red"
+    },
+    {
+      "id": "CIT2-D01",
+      "runner": "static",
+      "proves": "CI-T2 (owner approval 16 Dec), selftest/ci-t2.test.ts reads .github/actions/local-stack/action.yml: when a stack start fails the step prints, for ports 54320-54329 only, the listening and the connected sockets with their owning process (ss -tanpe), the reserved-ports value read back and the containers, at the first failure and again when the retry fails; each line ends in || true so it cannot fail the step, and the action holds no environment dump, secret or process list; six plants are each red. A diagnostic, not a proven root-cause correction of CI-W54322"
     }
   ]
 }
