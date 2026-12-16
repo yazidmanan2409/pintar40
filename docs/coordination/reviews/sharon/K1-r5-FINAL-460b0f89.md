@@ -1,0 +1,27 @@
+# K1-r5 @ 460b0f89 (PR #88, ar79/k1-stage): FINAL
+
+Given 16 Dec 02:55Z. Freshness: the last ACTIVE REVISIONS block (15 Dec 01:51Z, K1-r5; H1-r1 closed, M1-r1 unchanged) read before and after the review. PR #88 head 460b0f89979c6180327537bafe1730dee740b05c (parent 7cf78502), base 5a18d49b = main, mergeable_state clean; read from the API at 02:51Z.
+
+## Runs, read from the API (nothing rerun; nothing carried)
+- **ci** run 49697918131 (pull_request, head_sha 460b0f89): conclusion **success**, completed 02:47:56Z, 19 of 19 jobs success, including «selftest contract (strict, local stack)» (02:47:51Z) and «verdict · green only when every job ran and succeeded» (02:47:56Z).
+- **journeys** run 49697984876 (workflow_dispatch from ar79/k1-stage; head_sha 460b0f89): conclusion **success**, completed 02:37:20Z. Job A success, job B success, TALLY PASS 86; `RELEASE_SHA: 460b0f89979c6180327537bafe1730dee740b05c` in both jobs' logs (24 and 14 lines). S21 (J6.8), S21f, S21g and S22b read PASS in job B.
+- Earlier on 7cf78502 (not evidence for this sha): ci run 49692662807 cancelled (superseded by the push, 02:02:25Z); journeys run 49692218049 FAILED at S21 (stale reader at audit/journey.mjs:1678), which is what 460b0f89 restates.
+- **S2** (local preflight) on 7cf78502 was VOID (container reboot, 01:16:05Z); none on 460b0f89. The suite on this sha is ci's selftest contract job, by my ruling of 16 Dec 01:25Z.
+
+## Delta 7cf78502..460b0f89, by file list
+`audit/journey.mjs` (line 1678 asserts the exact SD sentence, anchored; plus a comment) and `selftest/k1-jalan.test.ts` (+4 lines: K1-J01 holds 1678, 1926 and 3969 with a plant). No file under src/ and no hle.ts. So Daisy's words and §2 screens PASS (on 7cf78502) and Z-UX's walk (7cf78502, head SAME at the start and end of each run) carry, as Daisy's own condition states («any new src/ or hle.ts change voids this»: there is none).
+
+## What K1 is, read against my conditions
+- **The reader (tahap-belajar.ts):** four reads only; affirmative evidence; ASCII-only names with the three-character normalisation (closed list); contrary words any case, MA/MAN/MAS capitals only; every placement a grade 1 to 6; one academic period; any doubt, failure or empty read is «Anda». K1-T01..T03.
+- **Wiring:** `tahapSaya()` is a per-request cache, called only from learner pages; the lookup gives a stage to the learner persona only; a teacher who also holds a learner placement reads as a teacher. The one behaviour change beyond words (the tour variant from the learner's own derived stage) I ruled YES; the restated UX1-TUR-TAHAP-01 is an exact-string match, so a course stage, an age or a literal «sd» stay refused.
+- **File list (38 files vs main, plus the two above):** none in a sign-in, recovery, card, certificate page, e-mail, print, api, proxy, migration, grant, workflow or protected path (K1-W01 and K1-G01 hold this; their plants are in the PR).
+- **The restated governed test UX1-S0-SAPAAN-01:** skips only tellings whose stage is SD; every other telling and stage stays under «Anda, not kamu»; K1-G01 and K1-G02 hold the SD class.
+- **Digest (ar79/k1-records 957d6697, read, not re-run):** `t(key, persona, { locale })` with no stage over 4344 keys × 2 locales, one SHA-256 per persona, byte-identical on main 86acf88b and K1 for learner, educator, staff and public. K1-D01, the learner-JWT run under the seeded learner's own login, is stated there (cohort and class membership read under the learner's own row security; a second period gives «Anda»; another school's nodes and name: 0 rows; signed out: null); I did not re-run it.
+- **Walk (Z-UX, claude/audit-79-world, audit/79/tangkapan/7cf78502/k1-walk/):** 81 rows green plus the tour rows; SD learners read «kamu» with the certificate in «Anda»; non-SD learners (k1.sek «Kelas 5 — TA 2026/2027», k1.smp, an SD-SMP school, a lowercase «sd» school, an SD school with a «smp» word, a learner with two placements, a card learner with no enrolment, SMP Rajawali sittings) read 0 «kamu». I read VERDICT-SITTINGS.md and the raw partial-1 rows. Disclosed: partial 1 exited FAILED only because of a wrong `/akun` criterion (2 red rows per width on SD learners, `/akun` is not a K1 page and stays «Anda»); every K1 page in it is green.
+- **Journey readers:** lines 1678, 1926, 3969 now in exact SD form; the mechanical sweep (neutral text runs, case-insensitive, comments included; script and output on ar79/k1-records 5c77c426d, 37 hits) found no other stale reader; I spot-checked three of the 34 non-SD-step hits (b8-jalan.mjs:185, journey.mjs:1579, :3702): a card-sign-in text, a teacher button, a head's text; each is not an SD learner step.
+
+## Disclosed limits (none blocks)
+Daisy's and Z-UX's results other than the files named above are their messages, not documents I opened. The walks are of synthetic schools in Indonesian (English and a main baseline are not part of the K1 walk; the English text of every SD row is the neutral English, held by K1-G02). A school whose name carries no SD word stays «Anda» until its level is recorded (option A), the owner's trade. Staging has 2 of 27 schools with an SD word (Bob, read-only), so K1 will be visible on a few schools only until the level is recorded.
+
+## Merge conditions
+Bob merges sha-pinned to 460b0f89 after a fresh check that the head and main (5a18d49b) have not moved; a head or base move lapses this FINAL. No migration, no grant, so no staging step and no S8. After the merge I need main's ci on the merge commit concluded, read from the API.
