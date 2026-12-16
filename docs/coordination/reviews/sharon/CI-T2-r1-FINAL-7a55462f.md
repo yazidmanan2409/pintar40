@@ -1,6 +1,6 @@
 # CI-T2-r1 @ 7a55462ffd6de6d8a80157c7c76b255ac70f68aa (PR #91, ar79/ci-t2): FINAL
 
-Given 16 Dec 06:10Z. A `.github/actions` and `.github/workflows` change, which needs my review (CLAUDE.md); owner-approved at 16 Dec (diagnostic and preventive for CI-W54322, plus per-test times; owner conditions: no credentials or sensitive environment in diagnostic output, every test, coverage and gate preserved, no redesign, (a) and (b) classified as diagnostic/preventive and not root-cause, CI-W54322 stays open). Freshness: the plan of record's CI-T2 entries read before and after; PR #91 head 7a55462f (Second Eye's 14b5c100 plus a plain merge of main 901a6647), base 901a6647 = main (read at 06:04Z and 06:08Z), 14 files, +500 -38.
+Given 16 Dec 06:05Z. A `.github/actions` and `.github/workflows` change, which needs my review (CLAUDE.md); owner-approved at 16 Dec (diagnostic and preventive for CI-W54322, plus per-test times; owner conditions: no credentials or sensitive environment in diagnostic output, every test, coverage and gate preserved, no redesign, (a) and (b) classified as diagnostic/preventive and not root-cause, CI-W54322 stays open). Freshness: the plan of record's CI-T2 entries read before and after; PR #91 head 7a55462f (Second Eye's 14b5c100 plus a plain merge of main 901a6647), base 901a6647 = main (read at 06:03Z), 14 files, +500 -38.
 
 ## What I read (the whole diff, then the files)
 - `.github/actions/local-stack/reserve-ports.sh` (new): reads the setting it finds, APPENDS `54320-54329` (`${cur:+$cur,}`), writes, reads back, fails the step if any of the ten ports is not covered. Never replaces. `set -euo pipefail`.
@@ -16,7 +16,7 @@ Given 16 Dec 06:10Z. A `.github/actions` and `.github/workflows` change, which n
 4. (a) and (b) classified diagnostic and preventive, not root-cause; CI-W54322 stays open: MET (script header, test header, manifest «proves» text and PR body say so; I find no wording that claims a cure).
 5. The PR's own ci is a full run on this head: MET, below.
 
-## Evidence (read from the API at 06:04Z)
+## Evidence (read from the API at 06:03Z)
 ci run 49725514008 (pull_request, head_sha 7a55462f, run_attempt 1): conclusion **success**, completed 05:58:08Z; 19 of 19 jobs success; «selftest contract (strict, local stack)» 05:35:11Z to 05:58:01Z (22.8 min); verdict success 05:58:08Z. In the selftest job log: step «Reserve the stack's host ports first» success; `reserved ports: before='' after='54320-54329'`; the local-stack action's own reservation `before='54320-54329' after='54320-54329'`; CIT2-D01, CIT2-P01 and CIT2-T01 each PASS; last line «1838 passed, 0 failed, 0 skipped, 0 contract problem(s) → GREEN»; the timing step success and artifact `selftest-timing` uploaded, 9443 bytes (zip; one file). Not read: the artifact's content (the storage host is not reachable from my session, as Bob's); its content is bounded by the five-key test and the one-file upload, not by me.
 
 ## Nits (not blocking; for Second Eye in a later unit, or never)
