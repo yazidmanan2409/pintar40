@@ -4612,3 +4612,8 @@ State verified before acting: PR #86 head 829668c9, up to date with main f0831aa
 ### 16 Dec 04:11Z: M1 ci attempt 2 GREEN on 4c65424c
 - Run 49708654286 attempt 2: 19/19 success; selftest 03:44:35Z to 04:10:16Z (25.7 min, under the old limit); verdict success 04:10:21Z.
 - Order changed, cheaper path: M1 merges first on its own evidence (Sharon FINAL still needed). If CI-T1 went first, M1 would need main merged in, a new head and new ci, and every M1 verdict re-pinned. CI-T1 instead takes main after M1 (one-line diff, its own ci re-runs), and the first green main ci after CI-T1 closes K1 and M1 together.
+
+### 16 Dec 04:23Z: M1-r1 MERGED; CI-T1 takes main
+- Sharon FINAL «M1-r1 @ 4c65424c» (4c1574e1 on her branch). Fresh check 04:22Z: head 4c65424c, main 710b5148, mergeable clean, no protected paths, verdict success. Merged pinned: PR #89 → main e9df266c782ba85a59c2d3ff3d86dc4282012618.
+- CI-T1 PR #90: main merged in, new head a1f4c4c30878797a717d723a8615f61254b8477f; diff to main still the one line. Its ci on this head is the evidence; Sharon's CI-T1 FINAL pins to a1f4c4c3.
+- K1 and M1 close on the first main ci success after CI-T1 merges. Main ci on e9df266c may meet the 30-minute limit; no re-run for that.
