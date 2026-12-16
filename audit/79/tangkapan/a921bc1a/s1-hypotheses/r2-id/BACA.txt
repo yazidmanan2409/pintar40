@@ -1,0 +1,17 @@
+EVIDENCE PACKAGE · S1-r1 walk r2
+Run validity: STALE (the head of ar79/s1-studio is 847c924d, not the a921bc1a asked for): ask which head to walk
+Product commit: a921bc1adadfc78f4f0d26b1b259119e48301bcf (siap.sh --app READY: siap: disk ok (45.6G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 4813 from /home/user/ard2, stamped a921bc1adadf); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-s1-r2a-id); READY; last migration after load 20270202100000)
+Script commit: 5053bd413e6bc0b9de5d91bca08b9e5baae79aad
+Run: 2026-12-16T08:44:54.406Z to 2026-12-16T08:47:11.540Z. Chromium, ID.
+Viewports: 1280x900, 390x844
+Remote head: ar79/s1-studio: 847c924d8583c74fbee58d2ba8bebca03fb4c0ac at the start (2026-12-16T08:44:55.924Z), 847c924d8583c74fbee58d2ba8bebca03fb4c0ac at the end (2026-12-16T08:47:11.278Z); asked a921bc1adadfc78f4f0d26b1b259119e48301bcf: STALE
+Steps: 2 REACHED, 0 STOPPED. Assertions: 2 HIJAU, 0 MERAH (2 file(s) ar-s1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 2 PNG(s).
+Stated limit: the screen reader is read through the browser's accessibility tree, not a live reader
+Files:
+  ar-s1/standar-id-1280/ar-s1.jsonl
+  ar-s1/standar-id-390/ar-s1.jsonl
+  ar-s1/standar-id-1280/langkah.json
+  ar-s1/standar-id-390/langkah.json
+  ar-s1/standar-id-1280/01-s1-r2.png
+  ar-s1/standar-id-390/01-s1-r2.png

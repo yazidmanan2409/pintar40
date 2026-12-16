@@ -17,7 +17,7 @@ let GERBANG;
 try { GERBANG = gerbang({ appDir: AKAR_RUN, out: OUT_RUN }); } catch (e) { console.error(e.message); process.exit(3); }
 const muat = (...f) => { muatUlang(...f); try { GERBANG.migrasi = periksaMigrasi(AKAR_RUN); } catch (e) { console.error(e.message); process.exit(3); } };
 let D; let merahSemua = 0;
-const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [] }[BAGIAN] ?? [];
+const FIKSASI = { terbuka: ["s1-terbuka"], form: ["s1-terbuka"], berbagi: [], jalan: [], r1: [], r2: ["s1-terbuka", "s1-laporan"] }[BAGIAN] ?? [];
 for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.split(",").map(Number) : LEBAR)) {
   muat(...FIKSASI);
   D = dunia();
@@ -26,7 +26,7 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
   const tunggu = async () => { await j.page.waitForLoadState("networkidle").catch(() => {}); await j.page.waitForTimeout(900); };
   const ke = async (path) => { await j.page.goto(`${APP}${path}`, { waitUntil: "domcontentloaded" }).catch(() => {}); await tunggu(); };
   await keluar(j).catch(() => {});
-  await masuk(j, BAGIAN === "form" || BAGIAN === "berbagi" ? "smp.admin" : "w14.admin", tunggu);
+  await masuk(j, BAGIAN === "form" || BAGIAN === "berbagi" || BAGIAN === "r1" ? "smp.admin" : "w14.admin", tunggu);
   if (BAGIAN === "terbuka") {
     const wv = D["w14.bab"]; const w = typeof wv === "string" ? JSON.parse(wv) : (wv ?? {});
     const kursus = w.kursus;
@@ -218,6 +218,64 @@ for (const lebar of (process.env.AUDIT_S1_LEBAR ? process.env.AUDIT_S1_LEBAR.spl
       await kirimAi();
       const k = await keadaanAi(); data("sesudah", k); await foto("s1-l125c");
       P.nyatakan("S1-L125c", "recorded: refusal line and tick state after the personal-data refusal", SEBELUM ? true : k.form && k.baris.length === 1 && k.hak === false, { sesudah: k, kalimat: k.baris[0]?.teks });
+    });
+  }
+  if (BAGIAN === "r1") {
+    // R1 (Sharon, Bob 08:26Z): refuse, edit, refuse AGAIN with the same code and field: the line, the mark (aria-invalid), the focus and the restored text, each looked for. With script and without, wide and narrow.
+    const baca = async (pg) => pg.evaluate(() => {
+      const f = document.getElementById("definisi-baru"); const ae = document.activeElement; const e = document.getElementById("definisi-baru-judul"); const jm = document.getElementById("definisi-baru-jumlah");
+      const d = (e?.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean); const garis = d.map((x) => document.getElementById(x)).filter(Boolean);
+      return { garis_ada: garis.some((g) => g.getAttribute("role") === "alert" || !!g.closest("[role=alert]")), garis_teks: garis.map((g) => (g.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 100)), jumlah_alert: [...document.querySelectorAll("[role=alert]")].length,
+        tanda_invalid: e?.getAttribute("aria-invalid") === "true", fokus_di_judul: ae === e, fokus_di: ae ? `${ae.tagName.toLowerCase()}${ae.id ? "#" + ae.id : ""}` : null, judul: e?.value ?? null, jumlah: jm?.value ?? null, url: location.pathname + location.search, form: !!f };
+    });
+    const isiAwal = async (pg) => { const sel = pg.locator("#definisi-baru-course"); const opsi = await sel.locator("option:not([disabled])").first().getAttribute("value").catch(() => null); if (opsi) await sel.selectOption(opsi, { timeout: 8000 }).catch(async () => { await pg.evaluate((v) => { const e = document.getElementById("definisi-baru-course"); e.value = v; }, opsi); }); await pg.locator("#definisi-baru-jumlah").click({ clickCount: 3 }); await pg.keyboard.type("10"); };
+    const kirim = async (pg) => { await pg.locator("#definisi-baru button[type=submit], #definisi-baru button:not([type])").first().click(); await pg.waitForLoadState("networkidle").catch(() => {}); await pg.waitForTimeout(1500); };
+    await j.langkah("S1-R1-js", "R1 with script: refuse, edit the same field, refuse again, again", async ({ foto, data }) => {
+      await ke("/studio/definisi"); await isiAwal(j.page); await kirim(j.page); const a1 = await baca(j.page);
+      await j.page.locator("#definisi-baru-judul").focus(); await j.page.keyboard.type("a"); await j.page.keyboard.press("Backspace"); await j.page.locator("#definisi-baru-jumlah").fill("11"); await kirim(j.page); const a2 = await baca(j.page); await foto("s1-r1-js-2");
+      await kirim(j.page); const a3 = await baca(j.page);
+      data("percobaan", { a1, a2, a3 });
+      const empat = (a, jumlah) => ({ garis: a.garis_ada && a.jumlah_alert === 1, tanda: a.tanda_invalid, fokus: a.fokus_di_judul, teks_dipulihkan: a.jumlah === jumlah });
+      const e1 = empat(a1, "10"), e2 = empat(a2, "11"), e3 = empat(a3, "11");
+      P.nyatakan("S1-R1-js", "second and third refusal of the same code and field: line, mark, focus, restored text", SEBELUM ? true : [e1, e2, e3].every((e) => Object.values(e).every(Boolean)), { pertama: e1, kedua: e2, ketiga: e3, mentah: { a1, a2, a3 }, label: "which of the four is missing, per refusal" });
+    });
+    await j.langkah("S1-R1-tanpa", "R1 without script (JavaScript off): refuse, edit, refuse again", async ({ foto, data }) => {
+      const kuki = await j.page.context().cookies();
+      const ctx = await j.page.context().browser().newContext({ javaScriptEnabled: false, viewport: { width: lebar, height: 900 } });
+      await ctx.addCookies(kuki);
+      const pg = await ctx.newPage();
+      try {
+        await pg.goto(`${APP}/studio/definisi`, { waitUntil: "domcontentloaded" }); await pg.waitForTimeout(800);
+        data("awal", { url: pg.url().replace(APP, ""), judul: await pg.title(), ada_form: await pg.locator("#definisi-baru").count(), opsi: await pg.locator("#definisi-baru-course option").count() });
+        await isiAwal(pg); await kirim(pg); const a1 = await baca(pg);
+        await pg.locator("#definisi-baru-judul").click(); await pg.keyboard.type("a"); await pg.keyboard.press("Backspace"); await pg.locator("#definisi-baru-jumlah").click({ clickCount: 3 }); await pg.keyboard.type("11"); await kirim(pg); const a2 = await baca(pg);
+        data("percobaan", { a1, a2 });
+        P.nyatakan("S1-R1-tanpa", "without script: what each refusal shows (recorded; focus and restored text cannot be expected without script)", true, { pertama: { garis: a1.garis_ada, tanda: a1.tanda_invalid, fokus: a1.fokus_di_judul, jumlah: a1.jumlah }, kedua: { garis: a2.garis_ada, tanda: a2.tanda_invalid, fokus: a2.fokus_di_judul, jumlah: a2.jumlah }, mentah: { a1, a2 } });
+      } finally { await ctx.close(); }
+    });
+  }
+  if (BAGIAN === "r2") {
+    await keluar(j).catch(() => {}); await masuk(j, "w14.admin", tunggu);
+    await j.langkah("S1-R2", "R2: close a report without choosing a reason (radio group sebab)", async ({ foto, data }) => {
+      await ke("/studio/tinjau");
+      const ada = await j.page.evaluate(() => [...document.querySelectorAll("form[id^='tutup-']")].map((f) => f.id));
+      if (!ada.length) { P.nyatakan("S1-R2", "a close form is on the page", false, { alasan: "no tutup- form for w14.admin" }); return; }
+      const fid = ada[0];
+      // keyboard: tab to the send button of the form and press it
+      const tb = j.page.locator(`#${fid} button[type=submit], #${fid} button:not([type])`).first();
+      await j.tekan(tb, 120); await tunggu(); await j.page.waitForTimeout(800);
+      const k = await j.page.evaluate((fid) => {
+        const f = document.getElementById(fid); const ae = document.activeElement; const fs = f?.querySelector("fieldset"); const radios = [...(f?.querySelectorAll("input[type=radio]") ?? [])];
+        const d = (fs?.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean); const garis = d.map((x) => document.getElementById(x)).filter(Boolean);
+        const desk = (el) => el ? `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${el.getAttribute?.("name") ? "[" + el.getAttribute("name") + "]" : ""}` : null;
+        return { url: location.pathname + location.search, fokus_di: desk(ae), fokus_dalam_form: !!f && f.contains(ae), fokus_di_body: ae === document.body,
+          invalid_pada_fieldset: fs?.getAttribute("aria-invalid") === "true", invalid_pada_radio: radios.map((r) => r.getAttribute("aria-invalid") === "true"), fieldset_id: fs?.id || null, describedby_fieldset: d,
+          garis: garis.map((g) => ({ id: g.id, alert: g.getAttribute("role") === "alert" || !!g.closest("[role=alert]"), teks: (g.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 140) })), alerts: [...document.querySelectorAll("[role=alert]")].map((a) => (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 140)), id_sasaran_fokus_ada: !!document.getElementById(fid.replace("tutup-", "tutup-") + "-sebab") };
+      }, fid);
+      await j.page.keyboard.press("Tab"); const tab1 = await j.page.evaluate(() => { const a = document.activeElement; return a ? `${a.tagName.toLowerCase()}${a.id ? "#" + a.id : ""}${a.getAttribute("name") ? "[" + a.getAttribute("name") + "]" : ""}` : null; });
+      const sr = RAPI(await j.page.locator(`#${fid}`).ariaSnapshot().catch(() => ""));
+      data("keadaan", k); data("sr", sr.slice(0, 900)); await foto("s1-r2");
+      P.nyatakan("S1-R2", "where focus goes and where aria-invalid sits after a refusal of the radio group", true, { form: fid, keadaan: k, tab_berikutnya: tab1, pohon_aksesibilitas: sr.slice(0, 900), label: "recorded for the fix (evidence, not a verdict)" });
     });
   }
   if (BAGIAN === "intip2") {

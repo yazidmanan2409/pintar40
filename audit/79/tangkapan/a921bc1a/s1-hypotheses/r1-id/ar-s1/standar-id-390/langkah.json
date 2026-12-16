@@ -1,0 +1,99 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · r1",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-16T08:44:00.661Z",
+  "langkah": [
+    {
+      "id": "S1-R1-js",
+      "judul": "R1 with script: refuse, edit the same field, refuse again, again",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s1-r1-js-2"
+      ],
+      "amatan": [],
+      "data": {
+        "percobaan": {
+          "a1": {
+            "garis_ada": true,
+            "garis_teks": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "jumlah_alert": 1,
+            "tanda_invalid": true,
+            "fokus_di_judul": true,
+            "fokus_di": "input#definisi-baru-judul",
+            "judul": "",
+            "jumlah": "10",
+            "url": "/studio/definisi?bagian=definisi&hasil=gagal&kode=ACTION_INPUT_INVALID&bidang=judul",
+            "form": true
+          },
+          "a2": {
+            "garis_ada": true,
+            "garis_teks": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "jumlah_alert": 1,
+            "tanda_invalid": true,
+            "fokus_di_judul": true,
+            "fokus_di": "input#definisi-baru-judul",
+            "judul": "",
+            "jumlah": "11",
+            "url": "/studio/definisi?bagian=definisi&hasil=gagal&kode=ACTION_INPUT_INVALID&bidang=judul",
+            "form": true
+          },
+          "a3": {
+            "garis_ada": true,
+            "garis_teks": [
+              "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            ],
+            "jumlah_alert": 1,
+            "tanda_invalid": true,
+            "fokus_di_judul": true,
+            "fokus_di": "input#definisi-baru-judul",
+            "judul": "",
+            "jumlah": "11",
+            "url": "/studio/definisi?bagian=definisi&hasil=gagal&kode=ACTION_INPUT_INVALID&bidang=judul",
+            "form": true
+          }
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T08:44:04.001Z",
+      "url": "/studio/definisi",
+      "ms": 6552
+    },
+    {
+      "id": "S1-R1-tanpa",
+      "judul": "R1 without script (JavaScript off): refuse, edit, refuse again",
+      "hasil": "BERHENTI",
+      "layar": [
+        "02-S1-R1-tanpa-berhenti"
+      ],
+      "amatan": [
+        "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#definisi-baru-jumlah')\u001b[22m\n\u001b[2m    - locator resolved to <input min=\"1\" value=\"\" required=\"\" type=\"number\" name=\"jumlah\" class=\"pin-input\" inputmode=\"numeric\" id=\"definisi-baru-jumlah\" aria-describedby=\"definisi-jumlah-petunjuk\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n"
+      ],
+      "data": {
+        "awal": {
+          "url": "/studio/definisi",
+          "judul": "Aturan Asesmen · PINTAR",
+          "ada_form": 1,
+          "opsi": 3
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T08:44:10.553Z",
+      "url": "/studio/definisi",
+      "teks_layar": "Langsung ke isi PINTAR Studio Keluar Buka menu Studio Studio Buat Paket Antrean Tinjauan Pustaka PINTAR Aturan Asesmen Bank Soal Tinjauan Integritas Aturan Asesmen Batas yang berlaku Pemetaan Awal: antara 3 dan 60 soal · tenggang kirim paling lama 15 menit · kesempatan paling banyak 5 Uji Penguasaan: antara 3 dan 60 soal · tenggang kirim paling lama 15 menit · kesempatan paling banyak 5 Uji Cepat: antara 3 dan 20 soal · tenggang kirim paling lama 5 menit · kesempatan paling banyak 1 Asesmen Mandiri: antara 3 dan 60 soal · tenggang kirim paling lama 15 menit · kesempatan paling banyak 5 Latihan",
+      "ms": 39111
+    }
+  ],
+  "selesai": "2026-12-16T08:44:49.664Z",
+  "sampai_akhir": false
+}

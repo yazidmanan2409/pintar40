@@ -1,0 +1,59 @@
+{
+  "perjalanan": "ar-s1",
+  "nama": "S1-r1 · r2",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, dunia W14 + s1-terbuka (sintetis)"
+  ],
+  "mulai": "2026-12-16T08:46:59.928Z",
+  "langkah": [
+    {
+      "id": "S1-R2",
+      "judul": "R2: close a report without choosing a reason (radio group sebab)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-s1-r2"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "url": "/studio/tinjau?tutup=gagal&q=ab4dd13d-acc8-4284-8e43-f63a3f6cd6b0&bidang=sebab",
+          "fokus_di": "body",
+          "fokus_dalam_form": false,
+          "fokus_di_body": true,
+          "invalid_pada_fieldset": true,
+          "invalid_pada_radio": [
+            false,
+            false
+          ],
+          "fieldset_id": null,
+          "describedby_fieldset": [
+            "tutup-ab4dd13d-acc8-4284-8e43-f63a3f6cd6b0-sebab-galat"
+          ],
+          "garis": [
+            {
+              "id": "tutup-ab4dd13d-acc8-4284-8e43-f63a3f6cd6b0-sebab-galat",
+              "alert": true,
+              "teks": "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+            }
+          ],
+          "alerts": [
+            "Ada kendala di PINTAR. Coba sekali lagi. Bila masih terjadi, sampaikan kode rujukan berikut kepada yang mengurus PINTAR di sekolah Anda.",
+            "Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi."
+          ],
+          "id_sasaran_fokus_ada": false
+        },
+        "sr": "- group \"Pilih alasannya\": - text: Pilih alasannya - radio \"Kunci tetap berlaku\" - text: Kunci tetap berlaku - radio \"Alasan lain\" - text: Alasan lain - alert: Ada isian yang kosong atau belum sesuai. Periksa, lalu coba lagi. - button \"Tidak mengubah kunci\" - status"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T08:47:07.534Z",
+      "url": "/studio/tinjau",
+      "ms": 3706
+    }
+  ],
+  "selesai": "2026-12-16T08:47:11.240Z",
+  "sampai_akhir": true
+}
