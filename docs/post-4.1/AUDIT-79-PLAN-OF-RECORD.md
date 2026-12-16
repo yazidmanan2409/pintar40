@@ -4557,3 +4557,4 @@ State verified before acting: PR #86 head 829668c9, up to date with main f0831aa
 - 00:45Z K1-r5 FROZEN @ 7cf78502 (878bad0b + plain merge of main 5a18d49b; Bob checked: the merge adds docs/knowledge-base only, no [skip ci], remote head matches). S2 running on that sha, the one full-suite run; expected ~01:50Z. PR on PASS only.
 
 - 16 Dec 00:51Z check-in: main 5a18d49b unchanged; ar79/k1-stage 7cf78502 (K1-r5 frozen); Second Eye working, S2 on that sha, closing lines expected ~01:50Z. No open unit PR. Nothing actionable; next check-in ~01:55Z.
+- 16 Dec 00:52Z: Daisy K1-r5 WORDS PASS @ 7cf78502 (58 SAMA, 0 BEDA, 0 BELUM, 0 SD_TERLARANG; neutral table digest equal to main; banned-word and internal-word scans 0). Screens verdict waits on Z-UX walk of the same sha, already running in parallel with S2; Daisy's capture list (SD and non-SD learner, 9 learner pages, 1280/390/320, sertifikat/sign-in/lock/staff stay Anda) passed to Z-UX so one walk serves both.
