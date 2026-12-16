@@ -4788,3 +4788,6 @@ The full preflight on 3a2203d2 passed nine steps, then the machine rebooted at 0
 
 ### 16 Dec 08:08Z · S1-r1 open as PR #93 (Second Eye, Bob)
 Head a921bc1a (main c09c6eb9 merged plainly). The PR body quotes Sharon's six conditions at that head: static checks by step name PASS (08:03Z); static selftest gate 753 passed, 0 failed, 414 db-facility skips (Sharon to judge); preflight:rpc exit 0; Bob verified the compare has no change under supabase/, .github/, src/lib/supabase or preflight.sh. PR ci running; journeys run 49749974270 on the full sha. Sharon (FINAL), Daisy (words/§2) and Z-UX (sheet 137fa8bd) asked to review at that head. Subscribed. The platform appends an AI footer to every PR body and it cannot be removed through the API (as on #90-#92).
+
+### 16 Dec 08:16Z · KB-A options received (Sharon); policy 7 draft to Sharon
+Sharon's KB-A advice, sent by message only and recorded here without detail: minimum access for the shared engineering account is write, not maintain; options for technically enforced protection and for the backup arrangement go to the owner by message, with no costs in the repository. Nothing is created or granted until the owner decides. Pete's policy 7 draft (c7955f74 on claude/kb-handover-16dec, no PR) is with Sharon for security and placement review after S1.
