@@ -41,7 +41,7 @@ export function periksaMarkup(html: string, salah: string | null): string[] {
   for (const n of NAMA) {
     if (!new RegExp(`name="${n}"`).test(html)) m.push(`the field «${n}» does not carry name="${n}"`);
   }
-  for (const n of ["alasan", "judul", "release"]) if (!new RegExp(`id="f-${n}"`).test(html)) m.push(`the field «${n}» does not carry id="f-${n}"`);
+  for (const n of NAMA) if (!new RegExp(`id="f-${n}"`).test(html)) m.push(`the field «${n}» does not carry id="f-${n}"`);
   const tanda = (n: string) => new RegExp(`<(?:input|textarea|select|fieldset)[^>]*(?:id="f-${n}"|name="${n}")[^>]*aria-invalid="true"|<(?:input|textarea|select|fieldset)[^>]*aria-invalid="true"[^>]*(?:id="f-${n}"|name="${n}")`).test(html);
   const ditandai = NAMA.filter(tanda);
   if (salah === null) {
@@ -70,6 +70,12 @@ export const s1RenderTests: SelfTest[] = [
       const n1 = periksaMarkup(a.html, null), n2 = periksaMarkup(b.html, "alasan");
       c.expect(n1.length === 0, n1.join("; "));
       c.expect(n2.length === 0, n2.join("; "));
+      // every kind of field, each as the one a refusal is about: the text field, the select, the radio group and the tick box
+      for (const n of ["judul", "release", "sebab", "jeda"]) {
+        const r = render(repoRoot, { bidang: n, kalimat: "Ada isian yang kosong atau belum sesuai." });
+        const p = r.ok ? periksaMarkup(r.html, n) : [`the render failed: ${r.err}`];
+        c.expect(p.length === 0, `(${n}) ${p.join("; ")}`);
+      }
       if (n1.length + n2.length > 0) return c.verdict("");
       const tanam: Array<[string, string, string, string | null]> = [
         ["a field's name changed", a.html, 'name="release"', null],
@@ -87,7 +93,7 @@ export const s1RenderTests: SelfTest[] = [
           : html.replace(dari, '<input value="KANARI"');
         c.expect(periksaMarkup(doktor, salah).length > 0, `plant not caught: ${kata}`);
       }
-      return c.verdict("renders the real FormStudio and its four field components (TeksStudio, PilihStudio, RadioStudio, CentangStudio) to markup in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red");
+      return c.verdict("renders the real FormStudio and its four field components (TeksStudio, PilihStudio, RadioStudio, CentangStudio) to markup in a child process, with and without a refusal about one field: every field carries the name the action reads and its id, with no refusal nothing is marked and no line is drawn, with a refusal only that field is invalid and described by its alert line saying the code's sentence, and no typed value is in the markup; five plants are each red; each of the four kinds of field (text, select, radio group, tick box) is also rendered as the one a refusal is about, with its id, its mark and its line");
     },
   },
 ];

@@ -494,6 +494,9 @@ export function asalHasil(v: unknown): string | null {
   return typeof v === "string" && ASAL_HASIL.test(v) ? v : null;
 }
 
+/** S1: a mark that makes each refusal's address its own (so a second refusal with the same code and field is still a new answer to draw and announce): six random characters, never typed text */
+export const tandaJawaban = (): string => Math.random().toString(36).slice(2, 8).padEnd(6, "0");
+
 export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData, bidang?: string): URLSearchParams {
   const q = new URLSearchParams({ bagian, hasil: h.ok ? "ok" : "gagal" });
   const asal = asalHasil(fd?.get("asal"));
@@ -507,7 +510,7 @@ export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData, bidang?:
   }
   if (h.kode) q.set("kode", h.kode);
   // S1: the NAME of the field a refusal is about (the form's own closed list; a name of another shape is dropped): never a typed value
-  if (!h.ok && bidang && /^[A-Za-z][A-Za-z_]{0,23}$/.test(bidang)) q.set("bidang", bidang);
+  if (!h.ok && bidang && /^[A-Za-z][A-Za-z_]{0,23}$/.test(bidang)) { q.set("bidang", bidang); q.set("u", tandaJawaban()); }
   if (h.ok && typeof h.n === "number" && Number.isFinite(h.n)) q.set("n", String(Math.trunc(h.n)));
   if (!h.ok && h.ref) q.set("ref", h.ref);
   if (!h.ok && h.masalah?.length) {
@@ -517,7 +520,7 @@ export function queryHasil(bagian: string, h: HasilAksi, fd?: FormData, bidang?:
   return q;
 }
 
-export type QueryHasil = { hasil?: string; kode?: string; ref?: string; n?: string; masalah?: string; bidang?: string };
+export type QueryHasil = { hasil?: string; kode?: string; ref?: string; n?: string; masalah?: string; bidang?: string; u?: string };
 
 /**
  * The query read back, trusting nothing: a code it does not know, a reference

@@ -654,11 +654,11 @@ export const penutupanTests: SelfTest[] = [
           const nama = id.startsWith('"') ? id : id;
           c.expect(src.includes(`<SimpanIsian form=${nama} ditolak={`), `${f}: the ${m[1]} form ${nama} does not keep what was sent`);
         }
-        // RESTATED (S1-r1, flagged to Sharon): a form on the AR-F foundation is a <FormStudio aksi={…}> block whose fields are TeksStudio/PilihStudio;
-        // it gives back what was typed itself for a refusal the contract names, and keeps SimpanIsian for the one it does not (a failure with a
-        // reference redirects): so it is counted and held to the same two conditions as a plain form
+        // RESTATED (S1-r1, flagged to Sharon): a Studio form is a <FormStudio aksi={…}> block whose fields are Studio field components; it says a refusal
+        // by its field from the address (the code and the field's name), and SimpanIsian puts back what was typed (nothing typed comes from the
+        // server): so it is counted and held to the same two conditions as a plain form
         for (const m of src.matchAll(/<FormStudio\s+aksi=\{(\w+)\}([^>]*)>([\s\S]*?)<\/FormStudio>/g)) {
-          if (!/<(?:TeksStudio|PilihStudio|input|select|textarea)\b/.test(m[3].replace(/<input[^>]*type="hidden"[^>]*\/>/g, ""))) continue;
+          if (!/<(?:TeksStudio|PilihStudio|RadioStudio|CentangStudio|input|select|textarea)\b/.test(m[3].replace(/<input[^>]*type="hidden"[^>]*\/>/g, ""))) continue;
           n++;
           const id = /\bid=(\{`[^`]+`\}|"[^"]+")/.exec(m[2])?.[1];
           c.expect(!!id, `${f}: the ${m[1]} form has no id to keep what was sent`);

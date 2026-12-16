@@ -38,7 +38,7 @@ type Dampak = DampakKoreksi & {
  * sentence and no button. The database decides every one of these (tegaskan_koreksi_kunci, tolak_koreksi_kunci).
  */
 export default async function KoreksiKunci({ params, searchParams }: {
-  params: Promise<{ koreksi: string }>; searchParams: Promise<{ hasil?: string; kode?: string; ref?: string; bidang?: string }>;
+  params: Promise<{ koreksi: string }>; searchParams: Promise<{ hasil?: string; kode?: string; ref?: string; bidang?: string; u?: string }>;
 }) {
   const { koreksi } = await params;
   const sp = await searchParams;
