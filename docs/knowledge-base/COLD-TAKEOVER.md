@@ -62,3 +62,5 @@ Touching staging, production or any hosted project; asking for, handling or logg
 | Not yet run on the closing commit | | | | | | |
 
 TO VERIFY: Bob (when the exercise is scheduled, and who observes).
+
+**Setup-from-zero part.** The reader's brief is [FRESH-READER-BRIEF](FRESH-READER-BRIEF.md): owner-approved terms of 16 Dec (own isolated environment, synthetic data, no credentials, own scratch branch). Not yet run.
