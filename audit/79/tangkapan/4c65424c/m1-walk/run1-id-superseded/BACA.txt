@@ -1,0 +1,59 @@
+EVIDENCE PACKAGE · M1-r1 reopening form walk
+Run validity: FAILED (12 assertion(s) MERAH)
+Product commit: 4c65424c17c867f1421c8f111a8c80b7b51a019e (siap.sh --app READY: siap: disk ok (45.7G free, minimum 10G); siap: runtime ok; siap: images ok (6 present, all pinned by digest); siap: stack ok (database, Auth, Mailpit); siap: digest supabase_db_pintar40 ok (supabase/postgres@sha256:6942962433a5…); siap: digest mailpit ok (axllent/mailpit@sha256:ed9b00c609e7…); siap: digest supabase_storage_pintar40 ok (supabase/storage-api@sha256:105a2584129c…); siap: digest supabase_rest_pintar40 ok (postgrest/postgrest@sha256:85258123312d…); siap: digest supabase_auth_pintar40 ok (supabase/gotrue@sha256:c0c25187a6b8…); siap: digest supabase_kong_pintar40 ok (kong@sha256:1b53405d8680…); siap: digests ok (6 running stack containers on the lock's digests); siap: migrations ok (20270202100000); siap: app ok (pid 4278 from /home/user/ard2, stamped 4c65424c17c8); siap: output ok (/tmp/claude-0/s/760892064585/scratchpad/jm/ar-m1-m1w-id); READY; last migration after load 20270202100000)
+Script commit: a86bb112da30878b4de993826fc778db5668e977
+Run: 2026-12-16T03:23:13.412Z to 2026-12-16T03:28:47.021Z. Chromium, ID.
+Viewports: 1280x900, 390x844, 320x640
+Remote head: ar79/m1-masuk: 4c65424c17c867f1421c8f111a8c80b7b51a019e at the start (2026-12-16T03:23:14.599Z), 4c65424c17c867f1421c8f111a8c80b7b51a019e at the end (2026-12-16T03:28:46.646Z); asked 4c65424c17c867f1421c8f111a8c80b7b51a019e: SAME
+Steps: 42 REACHED, 0 STOPPED. Assertions: 30 HIJAU, 12 MERAH (3 file(s) ar-m1.jsonl).
+Visible text: 0 words_* record(s) in langkah.json. Screens: 42 PNG(s).
+Stated limit: one signed-out form (/masuk/buka-kembali); the screen reader is read through the browser's accessibility tree (ariaSnapshot), not a live reader
+Files:
+  ar-m1/standar-id-1280/ar-m1.jsonl
+  ar-m1/standar-id-320/ar-m1.jsonl
+  ar-m1/standar-id-390/ar-m1.jsonl
+  ar-m1/standar-id-1280/langkah.json
+  ar-m1/standar-id-320/langkah.json
+  ar-m1/standar-id-390/langkah.json
+  ar-m1/standar-id-1280/01-m1-buka.png
+  ar-m1/standar-id-1280/02-m1-tab.png
+  ar-m1/standar-id-1280/03-m1-m1-2.png
+  ar-m1/standar-id-1280/04-m1-m1-3.png
+  ar-m1/standar-id-1280/05-m1-m1-2b.png
+  ar-m1/standar-id-1280/06-m1-m1-2c.png
+  ar-m1/standar-id-1280/07-m1-m1-2d.png
+  ar-m1/standar-id-1280/08-m1-m1-4.png
+  ar-m1/standar-id-1280/09-m1-m1-5.png
+  ar-m1/standar-id-1280/10-m1-m1-5b.png
+  ar-m1/standar-id-1280/11-m1-5c.png
+  ar-m1/standar-id-1280/12-m1-6.png
+  ar-m1/standar-id-1280/13-m1-kode-lain.png
+  ar-m1/standar-id-1280/14-m1-terkirim.png
+  ar-m1/standar-id-320/01-m1-buka.png
+  ar-m1/standar-id-320/02-m1-tab.png
+  ar-m1/standar-id-320/03-m1-m1-2.png
+  ar-m1/standar-id-320/04-m1-m1-3.png
+  ar-m1/standar-id-320/05-m1-m1-2b.png
+  ar-m1/standar-id-320/06-m1-m1-2c.png
+  ar-m1/standar-id-320/07-m1-m1-2d.png
+  ar-m1/standar-id-320/08-m1-m1-4.png
+  ar-m1/standar-id-320/09-m1-m1-5.png
+  ar-m1/standar-id-320/10-m1-m1-5b.png
+  ar-m1/standar-id-320/11-m1-5c.png
+  ar-m1/standar-id-320/12-m1-6.png
+  ar-m1/standar-id-320/13-m1-kode-lain.png
+  ar-m1/standar-id-320/14-m1-terkirim.png
+  ar-m1/standar-id-390/01-m1-buka.png
+  ar-m1/standar-id-390/02-m1-tab.png
+  ar-m1/standar-id-390/03-m1-m1-2.png
+  ar-m1/standar-id-390/04-m1-m1-3.png
+  ar-m1/standar-id-390/05-m1-m1-2b.png
+  ar-m1/standar-id-390/06-m1-m1-2c.png
+  ar-m1/standar-id-390/07-m1-m1-2d.png
+  ar-m1/standar-id-390/08-m1-m1-4.png
+  ar-m1/standar-id-390/09-m1-m1-5.png
+  ar-m1/standar-id-390/10-m1-m1-5b.png
+  ar-m1/standar-id-390/11-m1-5c.png
+  ar-m1/standar-id-390/12-m1-6.png
+  ar-m1/standar-id-390/13-m1-kode-lain.png
+  ar-m1/standar-id-390/14-m1-terkirim.png

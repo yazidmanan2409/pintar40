@@ -1,0 +1,802 @@
+{
+  "perjalanan": "ar-m1",
+  "nama": "M1-r1 · keyboard and screen-reader walk on /masuk/buka-kembali",
+  "lebar": 390,
+  "zona": "WIB",
+  "bahasa": "id",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, tanpa akun"
+  ],
+  "mulai": "2026-12-16T03:25:59.900Z",
+  "langkah": [
+    {
+      "id": "M1-0",
+      "judul": "the page as it opens",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-m1-buka"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 0,
+            "invalid": false,
+            "describedby": [],
+            "wajib": true,
+            "fokus": false,
+            "garis": []
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 0,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter."
+              }
+            ]
+          },
+          "alerts": [],
+          "jumlah_alert": 0,
+          "fokus_di": "body#-",
+          "url": "/masuk/buka-kembali",
+          "gulir_datar": false,
+          "cincin": false
+        },
+        "attr": {
+          "id_wajib": true,
+          "id_max": 254,
+          "pesan_wajib": true,
+          "pesan_min": 10,
+          "pesan_max": 500,
+          "pesan_desc": "bk-pesan-arti"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:01.708Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 1857
+    },
+    {
+      "id": "M1-1",
+      "judul": "keyboard order",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-m1-tab"
+      ],
+      "amatan": [],
+      "data": {
+        "urut": [
+          "a#-",
+          "button#-",
+          "button#-",
+          "input#bk-identitas",
+          "textarea#bk-pesan",
+          "button#-",
+          "a#-",
+          "body#-",
+          "a#-"
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:03.565Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 1839
+    },
+    {
+      "id": "M1-2",
+      "judul": "empty identity, a good message",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-m1-m1-2"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 0,
+            "invalid": true,
+            "describedby": [
+              "bk-identitas-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-identitas-galat",
+                "alert": true,
+                "teks": "Isi email atau username, paling banyak 254 karakter."
+              }
+            ]
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 35,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-identitas-galat",
+              "teks": "Isi email atau username, paling banyak 254 karakter.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "input#bk-identitas",
+          "url": "/masuk/buka-kembali?kode=ISIAN_IDENTITAS",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Bahasa antarmuka\": - button \"ID\" [pressed] - button \"EN\" - heading \"Minta akun dibuka kembali\" [level=1] - paragraph: Akun yang sudah ditutup tidak dibuka dengan sendirinya. Admin PINTAR membaca permintaan ini, memastikan bahwa Anda pemilik akun itu, lalu memutuskan. Catatan Anda tetap tersimpan selama akun tertutup. - text: Email atau username - textbox \"Email atau username\" [invalid] - alert: Isi email atau username, paling banyak 254 karakter. - text: Pesan untuk Admin PINTAR - paragraph: Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter. - textbox \"Pesan untuk Admin PINTAR\": \"Sintetis: pesan uji untuk audit M1.\" - button \"Kirim permintaan\" - status - paragraph: - link \"Kembali ke halaman masuk\": - /url: /masuk - paragraph: Pendidikan yang lebih adil, untuk lebih banyak kesempatan."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:05.404Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3899
+    },
+    {
+      "id": "M1-3",
+      "judul": "the SAME refusal again, nothing retyped",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-m1-m1-3"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 0,
+            "invalid": true,
+            "describedby": [
+              "bk-identitas-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-identitas-galat",
+                "alert": true,
+                "teks": "Isi email atau username, paling banyak 254 karakter."
+              }
+            ]
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 35,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-identitas-galat",
+              "teks": "Isi email atau username, paling banyak 254 karakter.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "input#bk-identitas",
+          "url": "/masuk/buka-kembali?kode=ISIAN_IDENTITAS",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Bahasa antarmuka\": - button \"ID\" [pressed] - button \"EN\" - heading \"Minta akun dibuka kembali\" [level=1] - paragraph: Akun yang sudah ditutup tidak dibuka dengan sendirinya. Admin PINTAR membaca permintaan ini, memastikan bahwa Anda pemilik akun itu, lalu memutuskan. Catatan Anda tetap tersimpan selama akun tertutup. - text: Email atau username - textbox \"Email atau username\" [invalid] - alert: Isi email atau username, paling banyak 254 karakter. - text: Pesan untuk Admin PINTAR - paragraph: Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter. - textbox \"Pesan untuk Admin PINTAR\": \"Sintetis: pesan uji untuk audit M1.\" - button \"Kirim permintaan\" - status - paragraph: - link \"Kembali ke halaman masuk\": - /url: /masuk - paragraph: Pendidikan yang lebih adil, untuk lebih banyak kesempatan."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:09.303Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 2100
+    },
+    {
+      "id": "M1-2b",
+      "judul": "an identity of exactly 255 characters",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-m1-m1-2b"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": false,
+          "novalidate": false,
+          "identitas": null,
+          "pesan": null,
+          "alerts": [],
+          "jumlah_alert": 0,
+          "fokus_di": "body#-",
+          "url": "/masuk/buka-kembali?hasil=terkirim",
+          "gulir_datar": false,
+          "cincin": false
+        },
+        "aria": "- main: - text: PINTAR - group \"Bahasa antarmuka\": - button \"ID\" [pressed] - button \"EN\" - heading \"Minta akun dibuka kembali\" [level=1] - paragraph: Akun yang sudah ditutup tidak dibuka dengan sendirinya. Admin PINTAR membaca permintaan ini, memastikan bahwa Anda pemilik akun itu, lalu memutuskan. Catatan Anda tetap tersimpan selama akun tertutup. - status: Terima kasih. Jika akun itu memang sudah ditutup, permintaan Anda kini menunggu di Admin PINTAR. Akun dibuka kembali hanya setelah Admin PINTAR memastikan identitas Anda. - paragraph: - link \"Kembali ke halaman masuk\": - /url: /masuk - paragraph: Pendidikan yang lebih adil, untuk lebih banyak kesempatan."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:11.403Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3882
+    },
+    {
+      "id": "M1-2c",
+      "judul": "an identity of 300 characters",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-m1-m1-2c"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 254,
+            "invalid": false,
+            "describedby": [],
+            "wajib": true,
+            "fokus": false,
+            "garis": []
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 35,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "",
+              "teks": "Tunggu sebentar, lalu coba lagi.",
+              "dalam_form": false,
+              "terlihat": true,
+              "atas_form": true
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "body#-",
+          "url": "/masuk/buka-kembali?kode=TUNGGU",
+          "gulir_datar": false,
+          "cincin": false
+        },
+        "aria": "- main: - text: PINTAR - group \"Bahasa antarmuka\": - button \"ID\" [pressed] - button \"EN\" - heading \"Minta akun dibuka kembali\" [level=1] - paragraph: Akun yang sudah ditutup tidak dibuka dengan sendirinya. Admin PINTAR membaca permintaan ini, memastikan bahwa Anda pemilik akun itu, lalu memutuskan. Catatan Anda tetap tersimpan selama akun tertutup. - alert: Tunggu sebentar, lalu coba lagi. - text: Email atau username - textbox \"Email atau username\": bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb - text: Pesan untuk Admin PINTAR - paragraph: Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter. - textbox \"Pesan untuk Admin PINTAR\": \"Sintetis: pesan uji untuk audit M1.\" - button \"Kirim permintaan\" - status - paragraph: - link \"Kembali ke halaman masuk\": - /url: /masuk - paragraph: Pendidikan yang lebih adil, untuk lebih banyak kesempatan."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:15.285Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3884
+    },
+    {
+      "id": "M1-2d",
+      "judul": "an identity of spaces only",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-m1-m1-2d"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 5,
+            "invalid": true,
+            "describedby": [
+              "bk-identitas-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-identitas-galat",
+                "alert": true,
+                "teks": "Isi email atau username, paling banyak 254 karakter."
+              }
+            ]
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 35,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-identitas-galat",
+              "teks": "Isi email atau username, paling banyak 254 karakter.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "input#bk-identitas",
+          "url": "/masuk/buka-kembali?kode=ISIAN_IDENTITAS",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Bahasa antarmuka\": - button \"ID\" [pressed] - button \"EN\" - heading \"Minta akun dibuka kembali\" [level=1] - paragraph: Akun yang sudah ditutup tidak dibuka dengan sendirinya. Admin PINTAR membaca permintaan ini, memastikan bahwa Anda pemilik akun itu, lalu memutuskan. Catatan Anda tetap tersimpan selama akun tertutup. - text: Email atau username - textbox \"Email atau username\" [invalid] - alert: Isi email atau username, paling banyak 254 karakter. - text: Pesan untuk Admin PINTAR - paragraph: Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter. - textbox \"Pesan untuk Admin PINTAR\": \"Sintetis: pesan uji untuk audit M1.\" - button \"Kirim permintaan\" - status - paragraph: - link \"Kembali ke halaman masuk\": - /url: /masuk - paragraph: Pendidikan yang lebih adil, untuk lebih banyak kesempatan."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:19.169Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3901
+    },
+    {
+      "id": "M1-4",
+      "judul": "a message of 9 characters",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-m1-m1-4"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 26,
+            "invalid": false,
+            "describedby": [],
+            "wajib": true,
+            "fokus": false,
+            "garis": []
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 9,
+            "invalid": true,
+            "describedby": [
+              "bk-pesan-arti",
+              "bk-pesan-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter."
+              },
+              {
+                "id": "bk-pesan-galat",
+                "alert": true,
+                "teks": "Tuliskan pesan 10 sampai 500 karakter."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-pesan-galat",
+              "teks": "Tuliskan pesan 10 sampai 500 karakter.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "textarea#bk-pesan",
+          "url": "/masuk/buka-kembali?kode=ISIAN_PESAN",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Bahasa antarmuka\": - button \"ID\" [pressed] - button \"EN\" - heading \"Minta akun dibuka kembali\" [level=1] - paragraph: Akun yang sudah ditutup tidak dibuka dengan sendirinya. Admin PINTAR membaca permintaan ini, memastikan bahwa Anda pemilik akun itu, lalu memutuskan. Catatan Anda tetap tersimpan selama akun tertutup. - text: Email atau username - textbox \"Email atau username\": sintetis.m1@contoh.invalid - text: Pesan untuk Admin PINTAR - paragraph: Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter. - textbox \"Pesan untuk Admin PINTAR\" [invalid]: \"123456789\" - alert: Tuliskan pesan 10 sampai 500 karakter. - button \"Kirim permintaan\" - status - paragraph: - link \"Kembali ke halaman masuk\": - /url: /masuk - paragraph: Pendidikan yang lebih adil, untuk lebih banyak kesempatan."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:23.070Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3882
+    },
+    {
+      "id": "M1-5",
+      "judul": "a message of 501 characters",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-m1-m1-5"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 26,
+            "invalid": false,
+            "describedby": [],
+            "wajib": true,
+            "fokus": false,
+            "garis": []
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 501,
+            "invalid": true,
+            "describedby": [
+              "bk-pesan-arti",
+              "bk-pesan-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter."
+              },
+              {
+                "id": "bk-pesan-galat",
+                "alert": true,
+                "teks": "Tuliskan pesan 10 sampai 500 karakter."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-pesan-galat",
+              "teks": "Tuliskan pesan 10 sampai 500 karakter.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "textarea#bk-pesan",
+          "url": "/masuk/buka-kembali?kode=ISIAN_PESAN",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Bahasa antarmuka\": - button \"ID\" [pressed] - button \"EN\" - heading \"Minta akun dibuka kembali\" [level=1] - paragraph: Akun yang sudah ditutup tidak dibuka dengan sendirinya. Admin PINTAR membaca permintaan ini, memastikan bahwa Anda pemilik akun itu, lalu memutuskan. Catatan Anda tetap tersimpan selama akun tertutup. - text: Email atau username - textbox \"Email atau username\": sintetis.m1@contoh.invalid - text: Pesan untuk Admin PINTAR - paragraph: Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter. - textbox \"Pesan untuk Admin PINTAR\" [invalid]: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx - alert: Tuliskan pesa"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:26.952Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3917
+    },
+    {
+      "id": "M1-5b",
+      "judul": "a message of spaces only",
+      "hasil": "SAMPAI",
+      "layar": [
+        "10-m1-m1-5b"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 26,
+            "invalid": false,
+            "describedby": [],
+            "wajib": true,
+            "fokus": false,
+            "garis": []
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 14,
+            "invalid": true,
+            "describedby": [
+              "bk-pesan-arti",
+              "bk-pesan-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter."
+              },
+              {
+                "id": "bk-pesan-galat",
+                "alert": true,
+                "teks": "Tuliskan pesan 10 sampai 500 karakter."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-pesan-galat",
+              "teks": "Tuliskan pesan 10 sampai 500 karakter.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "textarea#bk-pesan",
+          "url": "/masuk/buka-kembali?kode=ISIAN_PESAN",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Bahasa antarmuka\": - button \"ID\" [pressed] - button \"EN\" - heading \"Minta akun dibuka kembali\" [level=1] - paragraph: Akun yang sudah ditutup tidak dibuka dengan sendirinya. Admin PINTAR membaca permintaan ini, memastikan bahwa Anda pemilik akun itu, lalu memutuskan. Catatan Anda tetap tersimpan selama akun tertutup. - text: Email atau username - textbox \"Email atau username\": sintetis.m1@contoh.invalid - text: Pesan untuk Admin PINTAR - paragraph: Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter. - textbox \"Pesan untuk Admin PINTAR\" [invalid] - alert: Tuliskan pesan 10 sampai 500 karakter. - button \"Kirim permintaan\" - status - paragraph: - link \"Kembali ke halaman masuk\": - /url: /masuk - paragraph: Pendidikan yang lebih adil, untuk lebih banyak kesempatan."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:30.869Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3883
+    },
+    {
+      "id": "M1-5c",
+      "judul": "the same line for an existing and an unknown identity (message of 9 characters)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "11-m1-5c"
+      ],
+      "amatan": [],
+      "data": {
+        "baris": {
+          "tak_dikenal": {
+            "teks": "Tuliskan pesan 10 sampai 500 karakter.",
+            "jumlah": 1,
+            "url": "/masuk/buka-kembali?kode=ISIAN_PESAN"
+          },
+          "ada": {
+            "teks": "Tuliskan pesan 10 sampai 500 karakter.",
+            "jumlah": 1,
+            "url": "/masuk/buka-kembali?kode=ISIAN_PESAN"
+          }
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:34.752Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 6250
+    },
+    {
+      "id": "M1-6",
+      "judul": "both fields wrong at once",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-m1-6"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 0,
+            "invalid": true,
+            "describedby": [
+              "bk-identitas-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-identitas-galat",
+                "alert": true,
+                "teks": "Isi email atau username, paling banyak 254 karakter."
+              }
+            ]
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 9,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-identitas-galat",
+              "teks": "Isi email atau username, paling banyak 254 karakter.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "input#bk-identitas",
+          "url": "/masuk/buka-kembali?kode=ISIAN_IDENTITAS",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Bahasa antarmuka\": - button \"ID\" [pressed] - button \"EN\" - heading \"Minta akun dibuka kembali\" [level=1] - paragraph: Akun yang sudah ditutup tidak dibuka dengan sendirinya. Admin PINTAR membaca permintaan ini, memastikan bahwa Anda pemilik akun itu, lalu memutuskan. Catatan Anda tetap tersimpan selama akun tertutup. - text: Email atau username - textbox \"Email atau username\" [invalid] - alert: Isi email atau username, paling banyak 254 karakter. - text: Pesan untuk Admin PINTAR - paragraph: Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter. - textbox \"Pesan untuk Admin PINTAR\": \"123456789\" - button \"Kirim permintaan\" - status - paragraph: - link \"Kembali ke halaman masuk\": - /url: /masuk - paragraph: Pendidikan yang lebih adil, untuk lebih banyak kesempatan."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:41.003Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3182
+    },
+    {
+      "id": "M1-7",
+      "judul": "the other lines unchanged: one top line, nothing by a field",
+      "hasil": "SAMPAI",
+      "layar": [
+        "13-m1-kode-lain"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil_kode": {
+          "TUNGGU": {
+            "jumlah_alert": 1,
+            "teks": "Tunggu sebentar, lalu coba lagi.",
+            "atas_form": true,
+            "dalam_form": false,
+            "id_invalid": false,
+            "pesan_invalid": false
+          },
+          "GAGAL": {
+            "jumlah_alert": 1,
+            "teks": "Permintaan belum terkirim. Coba lagi.",
+            "atas_form": true,
+            "dalam_form": false,
+            "id_invalid": false,
+            "pesan_invalid": false
+          },
+          "DITOLAK": {
+            "jumlah_alert": 1,
+            "teks": "Permintaan belum terkirim. Coba lagi.",
+            "atas_form": true,
+            "dalam_form": false,
+            "id_invalid": false,
+            "pesan_invalid": false
+          },
+          "ISIAN": {
+            "jumlah_alert": 1,
+            "teks": "Isi email atau username, dan pesan 10 sampai 500 karakter.",
+            "atas_form": true,
+            "dalam_form": false,
+            "id_invalid": false,
+            "pesan_invalid": false
+          },
+          "ZZZ": {
+            "jumlah_alert": 1,
+            "teks": "Permintaan belum terkirim. Coba lagi.",
+            "atas_form": true,
+            "dalam_form": false,
+            "id_invalid": false,
+            "pesan_invalid": false
+          }
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:44.185Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 8800
+    },
+    {
+      "id": "M1-8",
+      "judul": "LAST: a good send ends in the terkirim line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "14-m1-terkirim"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 26,
+            "invalid": false,
+            "describedby": [],
+            "wajib": true,
+            "fokus": false,
+            "garis": []
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 44,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Tuliskan mengapa Anda ingin kembali dan bagaimana Admin PINTAR dapat menghubungi Anda untuk memastikan identitas Anda. 10 sampai 500 karakter."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "",
+              "teks": "Tunggu sebentar, lalu coba lagi.",
+              "dalam_form": false,
+              "terlihat": true,
+              "atas_form": true
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "body#-",
+          "url": "/masuk/buka-kembali?kode=TUNGGU",
+          "gulir_datar": false,
+          "cincin": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:26:52.985Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3066
+    }
+  ],
+  "selesai": "2026-12-16T03:26:56.051Z",
+  "sampai_akhir": true
+}

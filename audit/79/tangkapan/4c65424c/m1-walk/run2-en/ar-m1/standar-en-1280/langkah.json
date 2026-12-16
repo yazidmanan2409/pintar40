@@ -1,0 +1,818 @@
+{
+  "perjalanan": "ar-m1",
+  "nama": "M1-r1 · keyboard and screen-reader walk on /masuk/buka-kembali",
+  "lebar": 1280,
+  "zona": "WIB",
+  "bahasa": "en",
+  "laluan": "standar",
+  "label": [
+    "bukti SYNTHETIC, tanpa akun"
+  ],
+  "mulai": "2026-12-16T03:41:39.007Z",
+  "langkah": [
+    {
+      "id": "M1-0",
+      "judul": "the page as it opens",
+      "hasil": "SAMPAI",
+      "layar": [
+        "01-m1-buka"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 0,
+            "invalid": false,
+            "describedby": [],
+            "wajib": true,
+            "fokus": false,
+            "garis": []
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 0,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters."
+              }
+            ]
+          },
+          "alerts": [],
+          "jumlah_alert": 0,
+          "fokus_di": "body#-",
+          "url": "/masuk/buka-kembali",
+          "gulir_datar": false,
+          "cincin": false
+        },
+        "attr": {
+          "id_wajib": true,
+          "id_max": 254,
+          "pesan_wajib": true,
+          "pesan_min": 10,
+          "pesan_max": 500,
+          "pesan_desc": "bk-pesan-arti"
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:41:40.932Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 1851
+    },
+    {
+      "id": "M1-1",
+      "judul": "keyboard order",
+      "hasil": "SAMPAI",
+      "layar": [
+        "02-m1-tab"
+      ],
+      "amatan": [],
+      "data": {
+        "urut": [
+          "a#-",
+          "button#-",
+          "button#-",
+          "input#bk-identitas",
+          "textarea#bk-pesan",
+          "button#-",
+          "a#-",
+          "body#-",
+          "a#-"
+        ]
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:41:42.783Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 1845
+    },
+    {
+      "id": "M1-2",
+      "judul": "empty identity, a good message",
+      "hasil": "SAMPAI",
+      "layar": [
+        "03-m1-m1-2"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 0,
+            "invalid": true,
+            "describedby": [
+              "bk-identitas-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-identitas-galat",
+                "alert": true,
+                "teks": "Fill in the email or username, at most 254 characters."
+              }
+            ]
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 35,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-identitas-galat",
+              "teks": "Fill in the email or username, at most 254 characters.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "input#bk-identitas",
+          "url": "/masuk/buka-kembali?kode=ISIAN_IDENTITAS",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Interface language\": - button \"ID\" - button \"EN\" [pressed] - heading \"Ask for your account to be reopened\" [level=1] - paragraph: A closed account is never reopened by itself. An Admin PINTAR reads this request, makes sure you are the account's owner, then decides. Your records stay kept while the account is closed. - text: Email or username - textbox \"Email or username\" [invalid] - alert: Fill in the email or username, at most 254 characters. - text: Message for the Admin PINTAR - paragraph: Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters. - textbox \"Message for the Admin PINTAR\": \"Sintetis: pesan uji untuk audit M1.\" - button \"Send the request\" - status - paragraph: - link \"Back to sign-in\": - /url: /masuk - paragraph: Fairer education, for more opportunity. - region \"Learning with evidence. Understand before deciding.\": - heading \"Learning with evidence. Understand before deciding.\" [level=2] - paragraph: PINTAR helps make sense of what is happening in the learning process. The decision stays with people."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:41:44.629Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3916
+    },
+    {
+      "id": "M1-3",
+      "judul": "the SAME refusal again, nothing retyped",
+      "hasil": "SAMPAI",
+      "layar": [
+        "04-m1-m1-3"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 0,
+            "invalid": true,
+            "describedby": [
+              "bk-identitas-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-identitas-galat",
+                "alert": true,
+                "teks": "Fill in the email or username, at most 254 characters."
+              }
+            ]
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 35,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-identitas-galat",
+              "teks": "Fill in the email or username, at most 254 characters.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "input#bk-identitas",
+          "url": "/masuk/buka-kembali?kode=ISIAN_IDENTITAS",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Interface language\": - button \"ID\" - button \"EN\" [pressed] - heading \"Ask for your account to be reopened\" [level=1] - paragraph: A closed account is never reopened by itself. An Admin PINTAR reads this request, makes sure you are the account's owner, then decides. Your records stay kept while the account is closed. - text: Email or username - textbox \"Email or username\" [invalid] - alert: Fill in the email or username, at most 254 characters. - text: Message for the Admin PINTAR - paragraph: Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters. - textbox \"Message for the Admin PINTAR\": \"Sintetis: pesan uji untuk audit M1.\" - button \"Send the request\" - status - paragraph: - link \"Back to sign-in\": - /url: /masuk - paragraph: Fairer education, for more opportunity. - region \"Learning with evidence. Understand before deciding.\": - heading \"Learning with evidence. Understand before deciding.\" [level=2] - paragraph: PINTAR helps make sense of what is happening in the learning process. The decision stays with people."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:41:48.545Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 2114
+    },
+    {
+      "id": "M1-2b",
+      "judul": "an identity of exactly 255 characters",
+      "hasil": "SAMPAI",
+      "layar": [
+        "05-m1-m1-2b"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 255,
+            "invalid": true,
+            "describedby": [
+              "bk-identitas-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-identitas-galat",
+                "alert": true,
+                "teks": "Fill in the email or username, at most 254 characters."
+              }
+            ]
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 35,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-identitas-galat",
+              "teks": "Fill in the email or username, at most 254 characters.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "input#bk-identitas",
+          "url": "/masuk/buka-kembali?kode=ISIAN_IDENTITAS",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Interface language\": - button \"ID\" - button \"EN\" [pressed] - heading \"Ask for your account to be reopened\" [level=1] - paragraph: A closed account is never reopened by itself. An Admin PINTAR reads this request, makes sure you are the account's owner, then decides. Your records stay kept while the account is closed. - text: Email or username - textbox \"Email or username\" [invalid]: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - alert: Fill in the email or username, at most 254 characters. - text: Message for the Admin PINTAR - paragraph: Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters. - textbox \"Message for the Admin PINTAR\": \"Sintetis: pesan uji untuk audit M1.\" - button \"Send the request\" - status - paragraph: - link \"Back to sign-in\": - /url: /masuk - paragraph: Fairer education, for more opportunity. - region \"Learning with evidence. Understand before deciding.\": - heading \""
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:41:50.659Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3917
+    },
+    {
+      "id": "M1-2c",
+      "judul": "an identity of 300 characters",
+      "hasil": "SAMPAI",
+      "layar": [
+        "06-m1-m1-2c"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 300,
+            "invalid": true,
+            "describedby": [
+              "bk-identitas-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-identitas-galat",
+                "alert": true,
+                "teks": "Fill in the email or username, at most 254 characters."
+              }
+            ]
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 35,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-identitas-galat",
+              "teks": "Fill in the email or username, at most 254 characters.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "input#bk-identitas",
+          "url": "/masuk/buka-kembali?kode=ISIAN_IDENTITAS",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Interface language\": - button \"ID\" - button \"EN\" [pressed] - heading \"Ask for your account to be reopened\" [level=1] - paragraph: A closed account is never reopened by itself. An Admin PINTAR reads this request, makes sure you are the account's owner, then decides. Your records stay kept while the account is closed. - text: Email or username - textbox \"Email or username\" [invalid]: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb - alert: Fill in the email or username, at most 254 characters. - text: Message for the Admin PINTAR - paragraph: Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters. - textbox \"Message for the Admin PINTAR\": \"Sintetis: pesan uji untuk audit M1.\" - button \"Send the request\" - status - paragraph: - link \"Back to sign-in\": - /url: /masuk - paragraph: Fairer education, for more opportunity. - region \"Learning with eviden"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:41:54.576Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3900
+    },
+    {
+      "id": "M1-2d",
+      "judul": "an identity of spaces only",
+      "hasil": "SAMPAI",
+      "layar": [
+        "07-m1-m1-2d"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 5,
+            "invalid": true,
+            "describedby": [
+              "bk-identitas-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-identitas-galat",
+                "alert": true,
+                "teks": "Fill in the email or username, at most 254 characters."
+              }
+            ]
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 35,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-identitas-galat",
+              "teks": "Fill in the email or username, at most 254 characters.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "input#bk-identitas",
+          "url": "/masuk/buka-kembali?kode=ISIAN_IDENTITAS",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Interface language\": - button \"ID\" - button \"EN\" [pressed] - heading \"Ask for your account to be reopened\" [level=1] - paragraph: A closed account is never reopened by itself. An Admin PINTAR reads this request, makes sure you are the account's owner, then decides. Your records stay kept while the account is closed. - text: Email or username - textbox \"Email or username\" [invalid] - alert: Fill in the email or username, at most 254 characters. - text: Message for the Admin PINTAR - paragraph: Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters. - textbox \"Message for the Admin PINTAR\": \"Sintetis: pesan uji untuk audit M1.\" - button \"Send the request\" - status - paragraph: - link \"Back to sign-in\": - /url: /masuk - paragraph: Fairer education, for more opportunity. - region \"Learning with evidence. Understand before deciding.\": - heading \"Learning with evidence. Understand before deciding.\" [level=2] - paragraph: PINTAR helps make sense of what is happening in the learning process. The decision stays with people."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:41:58.476Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3934
+    },
+    {
+      "id": "M1-4",
+      "judul": "a message of 9 characters",
+      "hasil": "SAMPAI",
+      "layar": [
+        "08-m1-m1-4"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 26,
+            "invalid": false,
+            "describedby": [],
+            "wajib": true,
+            "fokus": false,
+            "garis": []
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 9,
+            "invalid": true,
+            "describedby": [
+              "bk-pesan-arti",
+              "bk-pesan-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters."
+              },
+              {
+                "id": "bk-pesan-galat",
+                "alert": true,
+                "teks": "Write a message of 10 to 500 characters."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-pesan-galat",
+              "teks": "Write a message of 10 to 500 characters.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "textarea#bk-pesan",
+          "url": "/masuk/buka-kembali?kode=ISIAN_PESAN",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Interface language\": - button \"ID\" - button \"EN\" [pressed] - heading \"Ask for your account to be reopened\" [level=1] - paragraph: A closed account is never reopened by itself. An Admin PINTAR reads this request, makes sure you are the account's owner, then decides. Your records stay kept while the account is closed. - text: Email or username - textbox \"Email or username\": sintetis.m1@contoh.invalid - text: Message for the Admin PINTAR - paragraph: Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters. - textbox \"Message for the Admin PINTAR\" [invalid]: \"123456789\" - alert: Write a message of 10 to 500 characters. - button \"Send the request\" - status - paragraph: - link \"Back to sign-in\": - /url: /masuk - paragraph: Fairer education, for more opportunity. - region \"Learning with evidence. Understand before deciding.\": - heading \"Learning with evidence. Understand before deciding.\" [level=2] - paragraph: PINTAR helps make sense of what is happening in the learning process. The decision stays with people."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:42:02.410Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3899
+    },
+    {
+      "id": "M1-5",
+      "judul": "a message of 501 characters",
+      "hasil": "SAMPAI",
+      "layar": [
+        "09-m1-m1-5"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 26,
+            "invalid": false,
+            "describedby": [],
+            "wajib": true,
+            "fokus": false,
+            "garis": []
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 501,
+            "invalid": true,
+            "describedby": [
+              "bk-pesan-arti",
+              "bk-pesan-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters."
+              },
+              {
+                "id": "bk-pesan-galat",
+                "alert": true,
+                "teks": "Write a message of 10 to 500 characters."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-pesan-galat",
+              "teks": "Write a message of 10 to 500 characters.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "textarea#bk-pesan",
+          "url": "/masuk/buka-kembali?kode=ISIAN_PESAN",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Interface language\": - button \"ID\" - button \"EN\" [pressed] - heading \"Ask for your account to be reopened\" [level=1] - paragraph: A closed account is never reopened by itself. An Admin PINTAR reads this request, makes sure you are the account's owner, then decides. Your records stay kept while the account is closed. - text: Email or username - textbox \"Email or username\": sintetis.m1@contoh.invalid - text: Message for the Admin PINTAR - paragraph: Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters. - textbox \"Message for the Admin PINTAR\" [invalid]: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx - alert: Write a message of 10 to 500 characters"
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:42:06.309Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3901
+    },
+    {
+      "id": "M1-5b",
+      "judul": "a message of spaces only",
+      "hasil": "SAMPAI",
+      "layar": [
+        "10-m1-m1-5b"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 26,
+            "invalid": false,
+            "describedby": [],
+            "wajib": true,
+            "fokus": false,
+            "garis": []
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 14,
+            "invalid": true,
+            "describedby": [
+              "bk-pesan-arti",
+              "bk-pesan-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters."
+              },
+              {
+                "id": "bk-pesan-galat",
+                "alert": true,
+                "teks": "Write a message of 10 to 500 characters."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-pesan-galat",
+              "teks": "Write a message of 10 to 500 characters.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "textarea#bk-pesan",
+          "url": "/masuk/buka-kembali?kode=ISIAN_PESAN",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Interface language\": - button \"ID\" - button \"EN\" [pressed] - heading \"Ask for your account to be reopened\" [level=1] - paragraph: A closed account is never reopened by itself. An Admin PINTAR reads this request, makes sure you are the account's owner, then decides. Your records stay kept while the account is closed. - text: Email or username - textbox \"Email or username\": sintetis.m1@contoh.invalid - text: Message for the Admin PINTAR - paragraph: Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters. - textbox \"Message for the Admin PINTAR\" [invalid] - alert: Write a message of 10 to 500 characters. - button \"Send the request\" - status - paragraph: - link \"Back to sign-in\": - /url: /masuk - paragraph: Fairer education, for more opportunity. - region \"Learning with evidence. Understand before deciding.\": - heading \"Learning with evidence. Understand before deciding.\" [level=2] - paragraph: PINTAR helps make sense of what is happening in the learning process. The decision stays with people."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:42:10.210Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3918
+    },
+    {
+      "id": "M1-5c",
+      "judul": "the same line for an existing and an unknown identity (message of 9 characters)",
+      "hasil": "SAMPAI",
+      "layar": [
+        "11-m1-5c"
+      ],
+      "amatan": [],
+      "data": {
+        "baris": {
+          "tak_dikenal": {
+            "teks": "Write a message of 10 to 500 characters.",
+            "jumlah": 1,
+            "url": "/masuk/buka-kembali?kode=ISIAN_PESAN"
+          },
+          "ada": {
+            "teks": "Write a message of 10 to 500 characters.",
+            "jumlah": 1,
+            "url": "/masuk/buka-kembali?kode=ISIAN_PESAN"
+          }
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:42:14.128Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 6281
+    },
+    {
+      "id": "M1-6",
+      "judul": "both fields wrong at once",
+      "hasil": "SAMPAI",
+      "layar": [
+        "12-m1-6"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": true,
+          "novalidate": true,
+          "identitas": {
+            "ada": true,
+            "nilai_panjang": 0,
+            "invalid": true,
+            "describedby": [
+              "bk-identitas-galat"
+            ],
+            "wajib": true,
+            "fokus": true,
+            "garis": [
+              {
+                "id": "bk-identitas-galat",
+                "alert": true,
+                "teks": "Fill in the email or username, at most 254 characters."
+              }
+            ]
+          },
+          "pesan": {
+            "ada": true,
+            "nilai_panjang": 9,
+            "invalid": false,
+            "describedby": [
+              "bk-pesan-arti"
+            ],
+            "wajib": true,
+            "fokus": false,
+            "garis": [
+              {
+                "id": "bk-pesan-arti",
+                "alert": false,
+                "teks": "Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters."
+              }
+            ]
+          },
+          "alerts": [
+            {
+              "id": "bk-identitas-galat",
+              "teks": "Fill in the email or username, at most 254 characters.",
+              "dalam_form": true,
+              "terlihat": true,
+              "atas_form": false
+            }
+          ],
+          "jumlah_alert": 1,
+          "fokus_di": "input#bk-identitas",
+          "url": "/masuk/buka-kembali?kode=ISIAN_IDENTITAS",
+          "gulir_datar": false,
+          "cincin": true
+        },
+        "aria": "- main: - text: PINTAR - group \"Interface language\": - button \"ID\" - button \"EN\" [pressed] - heading \"Ask for your account to be reopened\" [level=1] - paragraph: A closed account is never reopened by itself. An Admin PINTAR reads this request, makes sure you are the account's owner, then decides. Your records stay kept while the account is closed. - text: Email or username - textbox \"Email or username\" [invalid] - alert: Fill in the email or username, at most 254 characters. - text: Message for the Admin PINTAR - paragraph: Say why you want to come back and how an Admin PINTAR can reach you to confirm who you are. 10 to 500 characters. - textbox \"Message for the Admin PINTAR\": \"123456789\" - button \"Send the request\" - status - paragraph: - link \"Back to sign-in\": - /url: /masuk - paragraph: Fairer education, for more opportunity. - region \"Learning with evidence. Understand before deciding.\": - heading \"Learning with evidence. Understand before deciding.\" [level=2] - paragraph: PINTAR helps make sense of what is happening in the learning process. The decision stays with people."
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:42:20.409Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3229
+    },
+    {
+      "id": "M1-7",
+      "judul": "the other lines unchanged: one top line, nothing by a field",
+      "hasil": "SAMPAI",
+      "layar": [
+        "13-m1-kode-lain"
+      ],
+      "amatan": [],
+      "data": {
+        "hasil_kode": {
+          "TUNGGU": {
+            "jumlah_alert": 1,
+            "teks": "Wait a little, then try again.",
+            "atas_form": true,
+            "dalam_form": false,
+            "id_invalid": false,
+            "pesan_invalid": false
+          },
+          "GAGAL": {
+            "jumlah_alert": 1,
+            "teks": "The request was not sent. Try again.",
+            "atas_form": true,
+            "dalam_form": false,
+            "id_invalid": false,
+            "pesan_invalid": false
+          },
+          "DITOLAK": {
+            "jumlah_alert": 1,
+            "teks": "The request was not sent. Try again.",
+            "atas_form": true,
+            "dalam_form": false,
+            "id_invalid": false,
+            "pesan_invalid": false
+          },
+          "ISIAN": {
+            "jumlah_alert": 1,
+            "teks": "Fill in the email or username, and a message of 10 to 500 characters.",
+            "atas_form": true,
+            "dalam_form": false,
+            "id_invalid": false,
+            "pesan_invalid": false
+          },
+          "ZZZ": {
+            "jumlah_alert": 1,
+            "teks": "The request was not sent. Try again.",
+            "atas_form": true,
+            "dalam_form": false,
+            "id_invalid": false,
+            "pesan_invalid": false
+          }
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:42:23.638Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 8803
+    },
+    {
+      "id": "M1-8",
+      "judul": "LAST: a good send ends in the terkirim line",
+      "hasil": "SAMPAI",
+      "layar": [
+        "14-m1-terkirim"
+      ],
+      "amatan": [],
+      "data": {
+        "keadaan": {
+          "form": false,
+          "novalidate": false,
+          "identitas": null,
+          "pesan": null,
+          "alerts": [],
+          "jumlah_alert": 0,
+          "fokus_di": "body#-",
+          "url": "/masuk/buka-kembali?hasil=terkirim",
+          "gulir_datar": false,
+          "cincin": false
+        }
+      },
+      "tab": 0,
+      "t0": "2026-12-16T03:42:32.441Z",
+      "url": "/masuk/buka-kembali",
+      "ms": 3199
+    }
+  ],
+  "selesai": "2026-12-16T03:42:35.640Z",
+  "sampai_akhir": true
+}
