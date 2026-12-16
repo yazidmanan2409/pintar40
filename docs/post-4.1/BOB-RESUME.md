@@ -3,14 +3,14 @@
 # Bob · resume record (long-weekend pause, from 26 Nov 2026 08:10Z, on the owner's instruction)
 
 **Development resumes only on the owner's instruction.** **Instructed (ruling 107 as amended, 29 Nov): Bob checks main at 05:00 WIB on Mon 30 Nov (29 Nov 22:00Z); only after that does the team resume development.** Scheduled:
-- Bob's check of main at 05:00 WIB (`trig_01ERWKiRacmo998ufAehdPiE`). If main has moved or is red, it disables the team's resume messages and tells the owner first.
+- Bob's check of main at 05:00 WIB (`[trigger id removed]`). If main has moved or is red, it disables the team's resume messages and tells the owner first.
 - The team's resume messages at 05:10 WIB:
-  - Second Eye: `trig_01Y9gmCeYqJqEiE7Aj2zR1Mf`
-  - Daisy: `trig_01F2eTD2qoogk7X5gRBufPZi`
-  - Sharon: `trig_01S5pfFfWbMFxa6E5XoU5H18`
-  - Audit builder: `trig_01TTq5SEy2ojaMecQp7Sfmv3`
+  - Second Eye: `[trigger id removed]`
+  - Daisy: `[trigger id removed]`
+  - Sharon: `[trigger id removed]`
+  - Audit builder: `[trigger id removed]`
 - The earlier 04:00 messages are withdrawn and disabled.
-- The driver `trig_01WheS53MVmTRwbKs3itPKNQ`, re-enabled from 07:00 WIB. Until then:
+- The driver `[trigger id removed]`, re-enabled from 07:00 WIB. Until then:
 - no development, no new assessments or discretionary reviews, no architectural change;
 - no merges or deployments, and no growth in scope;
 - staging and production stay untouched;
@@ -75,7 +75,7 @@
 ## On resumption (mechanics)
 
 1. Read the notifications. Confirm main is still `2c96bdd2` and its ci conclusion is success (API).
-2. **Re-enable the driver** `trig_01WheS53MVmTRwbKs3itPKNQ`. It was disabled at this pause; its prompt is still the ruling-99 text.
+2. **Re-enable the driver** `[trigger id removed]`. It was disabled at this pause; its prompt is still the ruling-99 text.
 3. Send each teammate the owner's resume instruction. Then start AR-A at step 1 above.
 
 ## Standing rules
